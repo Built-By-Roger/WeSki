@@ -3094,6 +3094,9 @@ async function onClick(e) {
     case 'meet-here': {
       const [lat, lon] = S.geo.toLatLon(S.pin.x, S.pin.y);
       S.group.client.setMeet({ lat, lon, name: 'Meeting point' });
+      // the pin has become the flag: leave one marker there, so a tap on it opens the meeting point
+      const tg = S.nav?.target;
+      if (!(tg?.type === 'pin' && tg.x === S.pin.x && tg.y === S.pin.y)) { S.pin = null; S.map.setPin(null); }
       toast('Meeting point shared with your group.'); closeSheet();
       break;
     }
