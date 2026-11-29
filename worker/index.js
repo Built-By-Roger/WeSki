@@ -8,6 +8,7 @@ import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEma
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
 import { cleanSummary, cleanReport } from './evidence.js';
 import { fromR2 } from './maps.js';
+import { studioResponse } from './studio.js';
 import { weatherResponse, historyResponse, ENSEMBLE_STORE } from './capture.js';
 import { statusResponse } from './resort-status.js';
 import { feedbackResponse, archiveExportResponse, networkOf } from './calibration.js';
@@ -87,6 +88,12 @@ async function api(request, env, url, ctx) {
   if (method === 'POST' && path !== '/api/paddle/webhook' && path !== '/api/apple/notifications') {
     const origin = request.headers.get('origin');
     if (origin && origin !== url.origin) return json({ error: 'Wrong origin' }, 403);
+  }
+  if (path.startsWith('/api/studio/')) {
+    // the Map Studio (worker/studio.js): owner accounts only; every change must come from this site's own page
+    const origin = request.headers.get('origin');
+    if (method !== 'GET' && origin !== url.origin) return json({ error: 'Wrong origin' }, 403);
+    return studioResponse(request, env, url, { ownerEmail: () => accounts(env).ownerEmail(session(request)) });
   }
   if (path === '/api/admin/usage' && method === 'GET') return usageResponse(request, url, env);
   if (path === '/api/admin/usage/mail' && method === 'POST') return mailResponse(request, env);

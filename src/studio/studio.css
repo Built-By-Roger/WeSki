@@ -1,0 +1,76 @@
+/* Map Studio (docs/MAP_STUDIO.md): a desktop page for the owners. */
+:root { --bg: #0b1a2e; --panel: #12243d; --line: #29405f; --text: #e8eef7; --muted: #94a6bf; --teal: #19c3b1; --warn: #e5534b; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, -apple-system, Segoe UI, sans-serif; }
+a { color: #7cc4ff; }
+button, select, input { font: inherit; color: var(--text); background: #1b3252; border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--teal); }
+button:disabled { opacity: .45; cursor: default; }
+button.go { background: var(--teal); color: #032; border-color: var(--teal); font-weight: 600; }
+button.warn { border-color: #7a2e2b; }
+input[type=checkbox] { padding: 0; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+
+#bar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+#bar .brand { font-size: 16px; }
+#bar .grow { flex: 1; }
+#resort { max-width: 340px; }
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; }
+.seg button:first-child { border-radius: 6px 0 0 6px; }
+.seg button:last-child { border-radius: 0 6px 6px 0; }
+.seg button.on { background: var(--teal); color: #032; }
+.status { color: var(--muted); max-width: 520px; }
+
+main { display: flex; height: calc(100% - 50px); position: relative; }
+#map { flex: 1; background: #24364f; }
+body.tooling #map { cursor: crosshair; }
+#side { width: 380px; border-left: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
+.tabs { display: flex; flex-wrap: wrap; gap: 2px; padding: 6px; border-bottom: 1px solid var(--line); }
+.tabs button { border: none; background: transparent; padding: 5px 8px; }
+.tabs button.on { background: #1b3252; color: var(--teal); }
+.tab { display: none; padding: 12px; overflow: auto; flex: 1; }
+.tab.on { display: block; }
+.tab h3 { margin: 0 0 6px; }
+.tab h4 { margin: 12px 0 4px; }
+.row { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+.row.wrap { flex-wrap: wrap; }
+.row label { display: flex; gap: 6px; align-items: center; flex: 1; }
+.row input { flex: 1; min-width: 0; }
+.facts { color: var(--muted); margin: 0 0 8px; }
+.flag { padding: 4px 8px; border-radius: 6px; margin: 4px 0; background: #1b3252; font-size: 13px; }
+.flag.grey { background: #3a3f47; }
+.flag.ok { background: #144d33; }
+.flag.warn { background: #5a4012; }
+.flag.own { background: #3f2466; }
+.edits { padding-left: 20px; }
+.edits li { margin: 4px 0; }
+.x { padding: 0 6px; margin-left: 4px; }
+.probs { list-style: none; padding: 0; margin: 0; }
+.probs li { padding: 6px 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.probs li:hover { background: #1b3252; }
+.hist { list-style: none; padding: 0; }
+.hist li { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
+#m-view img { width: 100%; margin-top: 8px; border-radius: 6px; }
+#m-view iframe { width: 100%; height: 480px; border: 0; margin-top: 8px; background: #fff; }
+.sw { display: inline-block; width: 18px; height: 5px; border-radius: 2px; vertical-align: middle; }
+
+.tools { position: absolute; left: 60px; top: 10px; z-index: 1000; display: flex; gap: 8px; align-items: center; background: rgba(18, 36, 61, .92);
+  padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); max-width: calc(100% - 520px); flex-wrap: wrap; }
+.tools .hint { color: #ffd479; }
+.vx { background: #00e5ff; border: 2px solid #032; border-radius: 50%; }
+.leaflet-tooltip.lbl { background: rgba(0, 0, 0, .55); color: #fff; border: none; box-shadow: none; font-size: 11px; padding: 1px 4px; }
+.leaflet-tooltip.lbl::before { display: none; }
+.leaflet-control-layers-expanded { max-height: 70vh; overflow: auto; color: #222; }
+
+.gate { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(6, 14, 26, .92); z-index: 5000; }
+.gate .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px 28px; max-width: 440px; }
+
+@media (max-width: 900px) {
+  main { flex-direction: column; }
+  #side { width: auto; height: 45%; border-left: none; border-top: 1px solid var(--line); }
+  .tools { max-width: calc(100% - 70px); }
+}

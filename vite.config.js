@@ -34,7 +34,8 @@ function swManifest() {
             const url = '/' + relative(dist, p).replace(/\\/g, '/');
             // each resort's map (data/<id>/...) is fetched and cached when that resort is opened,
             // not up front: only the app shell, globe and resort list are precached
-            if (!/^\/(data\/[^/]+|forecast)\//.test(url)) files.push(url);
+            // the owners' Map Studio (/studio/) is not part of the app and never goes on phones
+            if (!/^\/(data\/[^/]+|forecast|studio)\//.test(url)) files.push(url);
           }
         }
       };
@@ -53,7 +54,18 @@ function swManifest() {
 }
 
 export default defineConfig({
-  build: { target: 'es2020', chunkSizeWarningLimit: 1200 },
+  build: {
+    target: 'es2020', chunkSizeWarningLimit: 1200,
+    rollupOptions: {
+      // the app, and the owners' Map Studio (docs/MAP_STUDIO.md), whose files all go under /studio/
+      input: { main: 'index.html', studio: 'studio/index.html' },
+      output: {
+        entryFileNames: (c) => (c.name === 'studio' ? 'studio/assets/[name]-[hash].js' : 'assets/[name]-[hash].js'),
+        chunkFileNames: (c) => (c.moduleIds.some((m) => /leaflet|src\/studio\//.test(m)) ? 'studio/assets/[name]-[hash].js' : 'assets/[name]-[hash].js'),
+        assetFileNames: (a) => ((a.names || [a.name]).some((n) => /studio|leaflet|layers/.test(n || '')) ? 'studio/assets/[name]-[hash][extname]' : 'assets/[name]-[hash][extname]'),
+      },
+    },
+  },
   plugins: [swManifest()],
   server: { proxy: { '/api': { target: 'http://127.0.0.1:8787', ws: true } } },
   test: { environment: 'node' },
