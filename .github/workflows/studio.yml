@@ -43,7 +43,6 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       GH_TOKEN: ${{ secrets.STUDIO_GITHUB_TOKEN || github.token }}
-      PIPE_WORK: ${{ runner.temp }}/pipe
       GLOBE_NPM_DIR: ${{ github.workspace }}/node_modules
     steps:
       - name: Check the input
@@ -55,6 +54,11 @@ jobs:
           [[ "$ID" =~ ^[a-z0-9-]{2,60}$ ]] || { echo "bad id"; exit 1; }
           [[ "$MODE" == build || "$MODE" == check ]] || { echo "bad mode"; exit 1; }
           [[ -z "$EDITS" || "$EDITS" =~ ^studio/edits/[a-z0-9-]+/[0-9TZ]+\.json$ ]] || { echo "bad edits key"; exit 1; }
+
+      # PIPE_WORK (downloads and logs of the rebuild) is set here, not in the job's env above: the runner's temporary
+      # folder is only known inside steps, and naming it in the job's env makes GitHub reject the whole file (#183).
+      - name: Choose the working folder
+        run: echo "PIPE_WORK=$RUNNER_TEMP/pipe" >> "$GITHUB_ENV"
 
       - uses: actions/checkout@v4
         with:
