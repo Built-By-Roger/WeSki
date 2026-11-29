@@ -2,6 +2,7 @@
 // top-down 2D mode. Trails, lifts, buildings, POIs, friends, routes and tracks are
 // all placed at their real coordinates.
 import * as THREE from 'three';
+import { pickHit } from './taphit.js';
 import { t } from './i18n.js';
 import { placeTr } from './placenames.js';
 import { MapControls } from 'three/examples/jsm/controls/MapControls.js';
@@ -1763,10 +1764,9 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
       down = null;
       if (!ok) return;
       const r = el.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
-      let best = null;
-      for (const h of this.hits) { const d = Math.hypot(h.x - sx, h.y - sy); if (d < h.r && (!best || d - h.r < best.s)) best = { h, s: d - h.r }; }
+      const hit = pickHit(this.hits, sx, sy);
       let ev;
-      if (best) ev = best.h.ev;
+      if (hit) ev = hit.ev;
       else { const g = this.pickGround(sx, sy); if (!g) return; ev = { type: 'ground', x: g[0], y: g[1] }; }
       for (const fn of this.tapHandlers) fn(ev);
     });
@@ -2122,7 +2122,10 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
       ctx.globalAlpha = 0.45 + 0.55 * seen(obj, obj.position, 3, true);
       text(name, p.x, p.y + (is3 ? 12 : 18), color, 11, 700);
       ctx.globalAlpha = 1;
-      this.hits.push({ x: p.x, y: p.y - (is3 ? 10 : 0), r: 28, ev });
+      // in 3D the whole flag or pin answers a tap, from its foot to its top, not only the ground under it
+      const top = is3 ? this.project(obj.position.clone().add(new THREE.Vector3(0, 3.4 * obj.scale.y, 0))) : null;
+      if (top) this.hits.push({ x: (p.x + top.x) / 2, y: (p.y + top.y) / 2, r: Math.max(28, Math.hypot(top.x - p.x, top.y - p.y) / 2 + 12), ev });
+      else this.hits.push({ x: p.x, y: p.y - (is3 ? 10 : 0), r: 28, ev });
     };
     if (this.pin) marker(this.pin, this.pinObj, '#d92d20', t('Pin'), { type: 'pin' });
     if (this.navPinShown) marker(this.navPin, this.navPinObj, '#d92d20', t('Pin'), { type: 'navpin' });

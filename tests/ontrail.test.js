@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { trailAt, halfWidth } from '../src/ontrail.js';
+import { trailAt, halfWidth, hereNow } from '../src/ontrail.js';
 
 // two parallel runs 60 m apart, running north to south
 const A = { id: 0, name: 'A', pts: [0, 500, 0, 0] };
@@ -25,5 +25,23 @@ describe('which run someone is on', () => {
   it('uses a measured width when the build has one', () => {
     expect(halfWidth({ w: 80 })).toBe(40);
     expect(halfWidth({ glade: true })).toBeLessThan(halfWidth({}));
+  });
+});
+
+describe('what the bottom bar names', () => {
+  const r = { trails: [A, B, { id: 2, name: 'Secret', hide: 'unlisted', pts: [300, 500, 300, 0] }], areas: [], lifts: [{ id: 7, name: 'Quad' }, { id: 8, name: 'Hidden', hide: 'x' }] };
+  it('names the run you are on', () => {
+    expect(hereNow(r, { x: 2, y: 250, acc: 5 }, null)?.run.name).toBe('A');
+  });
+  it('names the lift while riding one, even above a run', () => {
+    expect(hereNow(r, { x: 2, y: 250, acc: 5 }, { id: 7 })?.lift.name).toBe('Quad');
+  });
+  it('names nothing off the runs, on a hidden run or on a hidden lift', () => {
+    expect(hereNow(r, { x: -80, y: 250, acc: 5 }, null)).toBe(null);
+    expect(hereNow(r, { x: 300, y: 250, acc: 5 }, null)).toBe(null);
+    expect(hereNow(r, { x: 2, y: 250, acc: 5 }, { id: 8 })).toBe(null);
+  });
+  it('keeps the run you were on between two neighbours', () => {
+    expect(hereNow(r, { x: 33, y: 250, acc: 5 }, null, A)?.run.name).toBe('A');
   });
 });

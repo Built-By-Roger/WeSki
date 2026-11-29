@@ -967,3 +967,6 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="paddle_frame"], iframe[src*="paddle.com"]) {
   top: calc(var(--sat) + 56px) !important; height: calc(100% - var(--sat) - 56px) !important; }
 .fc-taste-head .fc-change { display: flex; margin-top: 10px; }
+
+/* bottom bar: rating symbol in front of the run you are on */
+#infobar .nm .here-sym { display: inline-block; margin-right: 8px; font-size: 1.05em; }
