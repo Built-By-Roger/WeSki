@@ -592,11 +592,6 @@ img.thumb.photo { object-fit: cover; background: #23415f; }
 #topbar .pills { flex-direction: column; align-items: flex-end; flex-wrap: nowrap; gap: 6px; }
 #topbar .pills .pill { padding: 5px 10px; font-size: 12.5px; }
 
-/* three choices under the search box: Use my location | Favorites | History */
-.start-filters { gap: 0; }
-.start-filters button { gap: 6px; padding: 6px 9px; font-size: 14.5px; }
-.start-filters button svg { width: 19px; height: 19px; }
-.start-filters .sep { margin: 0 3px; }
 .mrow.day small + small { margin-top: 1px; }
 
 /* Home globe: tap to zoom in; this button (top right) zooms back out */
@@ -970,3 +965,43 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
 
 /* bottom bar: rating symbol in front of the run you are on */
 #infobar .nm .here-sym { display: inline-block; margin-right: 8px; font-size: 1.05em; }
+
+/* Filters (2026-11-29): a row of chips under each search. On the start screen the row scrolls sideways and
+   "Filters" opens more choices; inside a mountain the chips pick a kind, with a second row for runs or lifts. */
+.start-filters { justify-content: flex-start; gap: 7px; margin: 12px -14px 8px; padding: 2px 14px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x; flex: none; }
+.start-filters::-webkit-scrollbar, .fchips.scroll::-webkit-scrollbar { display: none; }
+.start-filters button { flex: none; gap: 6px; padding: 7px 12px; font-size: 14.5px; font-weight: 600; white-space: nowrap; box-shadow: inset 0 0 0 1.5px var(--edge2); }
+.start-filters button svg { width: 18px; height: 18px; }
+.start-filters button.on { background: var(--teal-soft); box-shadow: inset 0 0 0 1.5px var(--teal); color: #fff; }
+#filt-n { min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--teal); color: var(--teal-ink); font-size: 12px; font-weight: 800; line-height: 19px; text-align: center; }
+#start-more { flex: none; margin: 2px 0 6px; padding: 10px 12px 12px; border-radius: 16px; border: 1px solid var(--edge2); background: var(--card); max-height: 46vh; overflow-y: auto; touch-action: pan-y; }
+.frow + .frow { margin-top: 10px; }
+.flab { display: block; margin: 0 2px 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; color: var(--cap, var(--muted)); }
+.fchips { display: flex; flex-wrap: wrap; gap: 7px; }
+.fchips.scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x; margin: 10px -14px 0; padding: 1px 14px; }
+.fchips.scroll.two { margin-top: 8px; }
+.fchip { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; font-size: 14.5px; font-weight: 600; white-space: nowrap; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--edge2); }
+.fchip.on { background: var(--teal-soft); box-shadow: inset 0 0 0 1.5px var(--teal); }
+.fchip.sym b { font-size: 13px; line-height: 1; }
+#start .fchip { color: #e8f0f8; } #start .fchip.on { color: #fff; }
+.fsel { width: 100%; height: 42px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--edge2); background: rgba(5, 16, 28, .5); color: #e8f0f8; font: inherit; font-size: 15.5px; font-weight: 600; }
+.fsel.on { border-color: var(--teal); }
+.fsel option, .fsel optgroup { color: #14202c; background: #fff; }
+#start-count { flex: none; display: flex; align-items: center; justify-content: space-between; margin: 2px 4px 6px; font-size: 14px; color: var(--cap, #a8c1d8); }
+#start-count button { padding: 4px 10px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--teal); }
+#search-chips { margin-bottom: 2px; }
+.found { margin: 10px 4px 0; font-size: 13.5px; color: var(--muted); }
+.sbadge.park { color: #f0a13a; }
+#start-more .fchips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 1px 12px; touch-action: pan-x; }
+#start-more .fchips::-webkit-scrollbar { display: none; }
+#start-more .fchip { padding: 6px 11px; font-size: 14px; }
+#start-more .frow + .frow { margin-top: 9px; }
+/* inside a mountain: the Filters button opens the choices and closes them again */
+.sf-bar { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.fchip.filt svg { color: var(--teal); } .fchip .chev { font-style: normal; font-size: 12px; opacity: .75; }
+.fchip .fn { min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--teal); color: var(--teal-ink); font-size: 12px; font-weight: 800; line-height: 19px; text-align: center; }
+.sf-sum { flex: 1; min-width: 0; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sf-clear { flex: none; padding: 4px 8px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--teal); }
+.fpanel { margin-top: 8px; padding: 10px 12px 12px; border-radius: 16px; border: 1px solid var(--edge2); background: var(--card); }
+.fpanel .fchip { padding: 6px 11px; font-size: 14px; }
+.fpanel .fdone { display: block; margin: 12px 0 0 auto; }

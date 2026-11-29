@@ -13,6 +13,7 @@ import { Tracker, LiftSense, computeStats, smoothSpeed, ST } from './tracker.js'
 import { SkiMap, COLORS, ZONES, fmtAge } from './map.js';
 import { Locator } from './location.js';
 import { scheme, cls, runColor, runSym, runCss, runName, levelName, classesUsed } from './rating.js';
+import { regionChoices, placeMatches, panelCount, sortPlaces, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
 import { GroupClient, createGroup } from './group.js';
 import { sessions, kv, prefs, persist } from './store.js';
 import { loadWeather, describeCode, hourIndex, skiNotes } from './weather.js';
@@ -98,6 +99,8 @@ const S = {
   pin: null,
   tab: 'map', sheet: null,
   favs: new Set(prefs.get('favorites', [])), favOnly: false, nearMe: null,
+  mf: { downloaded: false, checked: false, region: '', size: '', vert: '', sort: '' }, mfOpen: false,   // start-screen filters
+  sf: { kind: 'all', cls: [], glade: false, groom: false, lit: false, lg: '' }, sfOpen: false,                      // filters of a mountain's own search
   player: null,
 };
 prefs.set('profile', S.profile);
@@ -596,27 +599,58 @@ function renderResortList(q) {
   q = (q ?? $('#f-resort').value).trim().toLowerCase();
   $('#hist-btn').classList.toggle('on', !!S.histOnly);
   if (S.histOnly) { renderDayList(q); return; }
-  let list = PLACES.filter((r) => !q || r.name.toLowerCase().includes(q) || r.region.toLowerCase().includes(q));
-  if (S.favOnly) list = list.filter((r) => S.favs.has(r.id));
+  const f = { q, fav: S.favOnly, ...S.mf };
+  const ctx = { favs: S.favs, downloaded: new Set(Object.keys(offlineMaps())), imperial: imp() };
+  let list = PLACES.filter((r) => placeMatches(r, f, ctx));
   const near = S.nearMe;
   const dist = (r) => (near ? kmBetween(near.lat, near.lon, r.lat, r.lon) : 0);
   const last = prefs.get('lastResort', null);
-  // With "Use my location" the list is purely nearest first (the last mountain visited keeps its tag but
-  // takes its place by distance). Otherwise the last mountain visited comes first, then favourites, then
-  // ready maps, in the usual order.
-  list = list.map((r, i) => ({ r, i, d: dist(r) })).sort((a, b) => (near ? a.d - b.d : ((b.r.id === last) - (a.r.id === last)) || (S.favs.has(b.r.id) - S.favs.has(a.r.id)) || (b.r.available - a.r.available) || a.i - b.i));
+  // The order chosen under Filters wins. Otherwise "Near me" lists purely nearest first (the last mountain visited
+  // keeps its tag but takes its place by distance), and without either the last mountain visited comes first, then
+  // favourites, then ready maps, in the usual order.
+  list = sortPlaces(list.map((r, i) => ({ r, i, d: dist(r) })), S.mf.sort || (near ? 'near' : ''), { last, favs: S.favs });
+  const filtered = S.favOnly || S.mf.downloaded || S.mf.checked || S.mf.region || S.mf.size || S.mf.vert;
+  renderStartFilters(filtered ? list.length : null);
   const away = (km) => (imp() ? `${Math.round(km / 1.609).toLocaleString()} mi` : `${Math.round(km).toLocaleString()} km`);
   $('#near-btn').classList.toggle('on', !!near);
   $('#fav-btn').classList.toggle('on', !!S.favOnly);
   $('#resort-list').innerHTML = list.length
     ? list.map(({ r, d }) => `<button class="mrow ${r.id === last ? 'sel' : ''}" data-act="pick-resort" data-id="${r.id}">${thumbPic(r)}<span class="grow"><span class="nm"><b>${esc(r.name)}</b>${S.favs.has(r.id) ? '<span class="star">★</span>' : ''}${r.id === last ? '<span class="lastv">Last visited</span>' : ''}</span><small>${esc(r.region)}${near ? ` · ${away(d)}` : ''}</small>${r.available ? '' : '<em class="soon-tag">Map coming soon</em>'}</span><i>›</i></button>`).join('')
-    : `<p class="start-empty">${S.favOnly && !S.favs.size ? 'No favorites yet. Open a mountain and tap its star to add it here.' : 'No mountain matches that search yet.'}</p>`;
+    : `<p class="start-empty">${S.favOnly && !S.favs.size ? 'No favorites yet. Open a mountain and tap its star to add it here.' : S.mf.downloaded && !ctx.downloaded.size ? 'No mountains downloaded yet.' : filtered ? 'No mountain matches these filters.' : 'No mountain matches that search yet.'}</p>`;
   if (globe && !$('#start').classList.contains('focus') && !$('#start-panel').classList.contains('hidden')) requestAnimationFrame(() => layoutGlobe(true));
+}
+
+/** The chip row under the start screen's search, the choices that open under "Filters", and the count of matches.
+ *  count: how many mountains pass the filters, or null when no filter is set (or History is showing). */
+function renderStartFilters(count) {
+  const n = panelCount(S.mf), hist = !!S.histOnly;
+  $('#filt-btn').classList.toggle('on', !hist && (S.mfOpen || n > 0));
+  $('#filt-btn').setAttribute('aria-expanded', String(!hist && S.mfOpen));
+  $('#filt-n').textContent = n || ''; $('#filt-n').classList.toggle('hidden', !n || hist);
+  $('#dl-btn').classList.toggle('on', !hist && S.mf.downloaded);
+  $('#chk-btn').classList.toggle('on', !hist && S.mf.checked);
+  const more = $('#start-more');
+  more.classList.toggle('hidden', hist || !S.mfOpen);
+  if (!hist && S.mfOpen) {
+    const chip = (k, v, label, on = S.mf[k] === v) => `<button class="fchip${on ? ' on' : ''}" data-act="mf-set" data-k="${k}" data-v="${v}">${label}</button>`;
+    const ft = (m) => `${Math.round(m * 3.28084).toLocaleString()} ft`, [lo, hi] = imp() ? [ft(304.8), ft(762)] : ['300 m', '750 m'];
+    const regions = regionChoices(PLACES).map((c) => `<optgroup label="${esc(c.country)}"><option value="c:${esc(c.country)}"${S.mf.region === 'c:' + c.country ? ' selected' : ''}>${t('All of {0}', esc(c.country))} (${c.n})</option>${c.states.map((st) => { const v = `s:${st.name}|${c.country}`; return `<option value="${esc(v)}"${S.mf.region === v ? ' selected' : ''}>${esc(st.name)} (${st.n})</option>`; }).join('')}</optgroup>`).join('');
+    // not redrawn while the region list is open under the finger
+    const html = `<div class="frow"><span class="flab">${t('Region')}</span><select id="f-region" class="fsel${S.mf.region ? ' on' : ''}" translate="no"><option value="">${t('Anywhere')}</option>${regions}</select></div>
+      <div class="frow"><span class="flab">${t('Size')}</span><div class="fchips">${chip('size', 's', t('Under 40 runs'))}${chip('size', 'm', t('40 to 99 runs'))}${chip('size', 'l', t('100+ runs'))}</div></div>
+      <div class="frow"><span class="flab">${t('Vertical drop')}</span><div class="fchips">${chip('vert', 'lo', t('Under {0}', lo))}${chip('vert', 'mid', `${lo.replace(/ (ft|m)$/, '')}–${hi}`)}${chip('vert', 'hi', t('Over {0}', hi))}</div></div>
+      <div class="frow"><span class="flab">${t('Sort by')}</span><div class="fchips">${chip('sort', '', t('Suggested'), !S.mf.sort && !S.nearMe)}${chip('sort', 'near', t('Nearest'), !S.mf.sort && !!S.nearMe)}${chip('sort', 'name', t('Name'))}${chip('sort', 'runs', t('Most runs'))}${chip('sort', 'vert', t('Biggest vertical'))}</div></div>`;
+    if (more.dataset.h !== html) { more.dataset.h = html; more.innerHTML = html; }
+  }
+  const c = $('#start-count');
+  c.classList.toggle('hidden', hist || (count == null && !n));
+  c.innerHTML = `<span>${count == null ? '' : count === 1 ? t('1 mountain') : t('{0} mountains', count.toLocaleString())}</span><button data-act="mf-clear">${t('Clear filters')}</button>`;
 }
 
 /** Home screen "History": every saved ski day on this phone, newest first, any mountain. */
 async function renderDayList(q) {
   $('#near-btn').classList.remove('on'); $('#fav-btn').classList.remove('on');
+  renderStartFilters(null);
   if (!S.allDays) {
     $('#resort-list').innerHTML = '<p class="start-empty">Loading…</p>';
     try { S.allDays = (await sessions.list()).filter((s) => !s.active); } catch { S.allDays = []; }
@@ -744,7 +778,7 @@ function nearMe() {
   $('#near-btn').classList.add('on');
   toast('Finding your location…', 2500);
   navigator.geolocation.getCurrentPosition(
-    (p) => { S.nearMe = { lat: p.coords.latitude, lon: p.coords.longitude }; S.favOnly = false; globe?.setMe(S.nearMe.lat, S.nearMe.lon); renderResortList(); toast('Nearest mountains first.'); },
+    (p) => { S.nearMe = { lat: p.coords.latitude, lon: p.coords.longitude }; globe?.setMe(S.nearMe.lat, S.nearMe.lon); renderResortList(); toast('Nearest mountains first.'); },
     (e) => { $('#near-btn').classList.remove('on'); toast(e.code === 1 ? 'Location is blocked. Allow it for this site in Settings to sort by distance.' : 'Could not find your location. Try again outside or near a window.', 5000); },
     { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 },
   );
@@ -2500,27 +2534,80 @@ function sheetLegend() {
 const POI_KIND = { lodge: 'Lodge', lift: 'Lift base', lifttop: 'Lift top', food: 'Food & drink', peak: 'Summit', service: 'Service', parking: 'Parking', shelter: 'Shelter' };
 function searchIndex() {
   if (S.searchIdx?.id === S.place.id) return S.searchIdx.items;
+  Object.assign(S.sf, { kind: 'all', cls: [], glade: false, groom: false, lit: false, lg: '' });   // another mountain: its own filters
   const items = [];
-  for (const p of S.resort.pois) if (p.name) items.push({ k: 'poi', v: p.id, name: p.name, sub: POI_KIND[p.kind] || 'Place', badge: '<span class="sbadge poi">⌂</span>' });
+  for (const p of S.resort.pois) if (p.name) items.push({ k: 'poi', v: p.id, name: p.name, sub: POI_KIND[p.kind] || 'Place', badge: '<span class="sbadge poi">⌂</span>', pk: p.kind, pos: [[p.x, p.y]] });
   const runs = new Map();
   // a stretch two runs share is found under both names
-  for (const t of S.resort.trails) if (t.name && !t.hide) for (const n of [t.name, ...(t.also || [])]) { const e = runs.get(n) || { ids: [], d: t.d, c: t.c, u: t.u, bb: t.bb }; e.ids.push(t.id); runs.set(n, e); }
-  for (const [name, e] of runs) items.push({ k: 'trail', v: e.ids.join(','), name, sub: 'Run · ' + levelName(S.resort, e.d), badge: `<span class="sbadge ${runCss(S.resort, e)}">${runSym(S.resort, e)}</span>` });
-  for (const l of S.resort.lifts) if (l.name && !l.hide) items.push({ k: 'lift', v: l.id, name: l.name, sub: 'Lift', badge: `<span class="sbadge" style="color:${COLORS.lift}">↑</span>` });
+  for (const t of S.resort.trails) if (t.name && !t.hide) for (const n of [t.name, ...(t.also || [])]) {
+    const e = runs.get(n) || { ids: [], d: t.d, c: t.c, u: t.u, bb: t.bb, pos: [] };
+    e.ids.push(t.id); e.glade ||= !!t.glade; e.groom ||= isGroomed(t.groom); e.lit ||= !!t.lit;
+    const m = (t.pts.length >> 2) * 2; e.pos.push([t.pts[0], t.pts[1]], [t.pts[m], t.pts[m + 1]], [t.pts.at(-2), t.pts.at(-1)]);
+    runs.set(n, e);
+  }
+  for (const [name, e] of runs) items.push({ k: 'trail', v: e.ids.join(','), name, sub: 'Run · ' + levelName(S.resort, e.d), badge: `<span class="sbadge ${runCss(S.resort, e)}">${runSym(S.resort, e)}</span>`, cls: cls(S.resort, e), glade: e.glade, groom: e.groom, lit: e.lit, pos: e.pos });
+  for (const l of S.resort.lifts) if (l.name && !l.hide) items.push({ k: 'lift', v: l.id, name: l.name, sub: 'Lift', badge: `<span class="sbadge" style="color:${COLORS.lift}">↑</span>`, lg: liftGroup(l.kind), pos: [[l.pts[0], l.pts[1]]] });
+  (S.resort.parks || []).forEach((p, n) => { if (p.name && p.pts?.length > 1) items.push({ k: 'park', v: n, name: p.name, sub: 'Terrain park', badge: '<span class="sbadge park">▲</span>', pos: [[p.pts[0], p.pts[1]]] }); });
   items.sort((a, b) => a.name.localeCompare(b.name));
   S.searchIdx = { id: S.place.id, items };
   return items;
 }
+/** Under a mountain's search: a "Filters" button that opens the choices and closes them again, so the list gets the
+ *  room back; closed, the row says what is chosen. Only kinds of thing this mountain has are offered. */
+function searchChips() {
+  const all = searchIndex(), f = S.sf, R = S.resort, sc = scheme(R);
+  const has = (fn) => all.some(fn);
+  const chip = (act, v, label, on, extra = '') => `<button class="fchip${on ? ' on' : ''} ${extra}" data-act="${act}" data-v="${v}">${label}</button>`;
+  const KIND = { all: 'All', trail: 'Runs', lift: 'Lifts', food: 'Food', lodge: 'Lodges', parking: 'Parking', shelter: 'Shelters', service: 'Services', park: 'Terrain parks' };
+  const LG = { chair: 'Chairs', cabin: 'Gondolas & trams', surface: 'Surface lifts' }, FLAG = { glade: 'Glades', groom: 'Groomed', lit: 'Night skiing' };
+  const n = (f.kind !== 'all' ? 1 : 0) + f.cls.length + (f.glade ? 1 : 0) + (f.groom ? 1 : 0) + (f.lit ? 1 : 0) + (f.lg ? 1 : 0);
+  const chosen = f.kind === 'all' ? [] : [t(KIND[f.kind]), ...f.cls.slice().sort().map((c) => t(sc.names[c])), ...Object.keys(FLAG).filter((k) => f[k]).map((k) => t(FLAG[k])), ...(f.lg ? [t(LG[f.lg])] : [])];
+  const bar = `<div class="sf-bar"><button class="fchip filt${S.sfOpen || n ? ' on' : ''}" data-act="sf-open" aria-expanded="${!!S.sfOpen}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg><span>${t('Filters')}</span>${n ? `<b class="fn">${n}</b>` : ''}<i class="chev">${S.sfOpen ? '▴' : '▾'}</i></button><span class="sf-sum">${chosen.map(esc).join(' · ')}</span>${n ? `<button class="sf-clear" data-act="sf-clear">${t('Clear')}</button>` : ''}</div>`;
+  if (!S.sfOpen) return bar;
+  const kind = (v) => chip('sf-kind', v, t(KIND[v]), f.kind === v);
+  const kinds = kind('all') + (has((i) => i.k === 'trail') ? kind('trail') : '') + (has((i) => i.k === 'lift') ? kind('lift') : '')
+    + PLACE_CHIPS.filter((k) => has((i) => i.pk === k)).map(kind).join('') + (has((i) => i.k === 'park') ? kind('park') : '');
+  let more = '';
+  if (f.kind === 'trail') {
+    const used = [...new Set(all.filter((i) => i.k === 'trail').map((i) => i.cls))].sort();
+    const flags = Object.keys(FLAG).filter((k) => has((i) => i[k])).map((k) => chip('sf-flag', k, (k === 'lit' ? '☾ ' : '') + t(FLAG[k]), f[k])).join('');
+    more = `<div class="frow"><span class="flab">${t('Rating')}</span><div class="fchips">${used.map((c) => chip('sf-cls', c, `<b class="${sc.css[c]}">${sc.syms[c]}</b>${t(sc.names[c])}`, f.cls.includes(c), 'sym')).join('')}</div></div>`
+      + (flags ? `<div class="frow"><span class="flab">${t('Kind of run')}</span><div class="fchips">${flags}</div></div>` : '');
+  } else if (f.kind === 'lift') {
+    const groups = Object.keys(LG).filter((g) => has((i) => i.lg === g));
+    if (groups.length > 1) more = `<div class="frow"><span class="flab">${t('Kind of lift')}</span><div class="fchips">${groups.map((g) => chip('sf-lg', g, t(LG[g]), f.lg === g)).join('')}</div></div>`;
+  }
+  return `${bar}<div class="fpanel"><div class="frow"><span class="flab">${t('Show')}</span><div class="fchips">${kinds}</div></div>${more}<button class="btn sm alt fdone" data-act="sf-open">${t('Done')}</button></div>`;
+}
 function searchResults() {
   const q = (S.searchQ || '').trim().toLowerCase();
-  const all = searchIndex();
-  const hit = q ? all.filter((i) => i.name.toLowerCase().includes(q)).sort((a, b) => (b.name.toLowerCase().startsWith(q) - a.name.toLowerCase().startsWith(q))) : all;
-  if (!hit.length) return '<p class="sub" style="margin:14px 4px">Nothing on this mountain matches that name.</p>';
-  return hit.slice(0, 80).map((i) => { const m = i.k !== 'trail' && placeTr(i.name); return `<button class="srow" data-act="search-go" data-k="${i.k}" data-v="${i.v}">${i.badge}<span class="grow"><b translate="no">${esc(i.name)}</b>${m ? `<small class="means" translate="no">(${esc(m)})</small>` : ''}<small>${esc(i.sub)}</small></span><i>›</i></button>`; }).join('');
+  const all = searchIndex(), f = S.sf;
+  const hit = all.filter((i) => itemMatches(i, f) && (!q || i.name.toLowerCase().includes(q)));
+  const filtered = f.kind !== 'all';
+  if (!hit.length) return `<p class="sub" style="margin:14px 4px">${filtered ? t('Nothing on this mountain matches these filters.') : t('Nothing on this mountain matches that name.')}</p>`;
+  // nearest first when we know where the skier is on this mountain, otherwise A to Z
+  const me = S.me && S.me.inBounds && Date.now() - S.me.t < 60000 ? S.me : null;
+  const rows = orderItems(hit, q, me);
+  const head = filtered ? `<p class="found">${rows.length === 1 ? t('1 found') : t('{0} found', rows.length)}${me ? ' · ' + t('nearest first') : ''}</p>` : '';
+  return head + rows.slice(0, 80).map(({ it: i, d }) => { const m = i.k !== 'trail' && placeTr(i.name); return `<button class="srow" data-act="search-go" data-k="${i.k}" data-v="${i.v}">${i.badge}<span class="grow"><b translate="no">${esc(i.name)}</b>${m ? `<small class="means" translate="no">(${esc(m)})</small>` : ''}<small>${esc(i.sub)}${me && Number.isFinite(d) ? ` · ${fmtDist(d)}` : ''}</small></span><i>›</i></button>`; }).join('');
 }
 function sheetSearch() {
   return [`Search ${S.place.name}`, `<label class="search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg><input id="f-search" type="search" placeholder="Lodges, runs, lifts, food…" value="${esc(S.searchQ || '')}" autocomplete="off" autocorrect="off" spellcheck="false" /></label>
+    <div id="search-chips">${searchChips()}</div>
     <div id="search-list">${searchResults()}</div>`];
+}
+/** A chip of the mountain's search was tapped: redraw the chips and the list, never the field (it keeps the keyboard). */
+function searchFilter(act, v) {
+  const f = S.sf;
+  if (act === 'sf-kind') Object.assign(f, { kind: v, cls: [], glade: false, groom: false, lit: false, lg: '' });
+  else if (act === 'sf-cls') { const c = +v; f.cls = f.cls.includes(c) ? f.cls.filter((x) => x !== c) : [...f.cls, c]; }
+  else if (act === 'sf-flag') f[v] = !f[v];
+  else if (act === 'sf-lg') f.lg = f.lg === v ? '' : v;
+  else if (act === 'sf-open') S.sfOpen = !S.sfOpen;
+  else if (act === 'sf-clear') Object.assign(f, { kind: 'all', cls: [], glade: false, groom: false, lit: false, lg: '' });
+  $('#search-chips').innerHTML = searchChips();
+  $('#search-list').innerHTML = searchResults();
+  if (act !== 'sf-open') $('#sheet-body')?.scrollTo?.(0, 0);
 }
 /** Show a search result: frame it on the map and offer directions to it. */
 function searchGo(k, v) {
@@ -2537,6 +2624,9 @@ function searchGo(k, v) {
     // directions go to the top of the run, where you would start skiing it
     const top = ts.reduce((a, b) => (b.top > a.top ? b : a));
     [x, y] = [top.pts[0], top.pts[1]]; name = top.name;
+  } else if (k === 'park') {
+    const p = S.resort.parks[+v];
+    pts = p.pts; [x, y] = [p.pts[0], p.pts[1]]; name = p.name;
   } else {
     const l = S.resort.lifts[+v];
     pts = l.pts; [x, y] = [l.pts[0], l.pts[1]]; name = l.name;   // a lift starts at its bottom station
@@ -2824,6 +2914,7 @@ function onInput(e) {
   const t = e.target;
   if (t.id?.startsWith('fc-')) { fcUi.onInput(t, e.type); return; }
   if (t.id === 'f-search') { if (e.type === 'input') { S.searchQ = t.value; $('#search-list').innerHTML = searchResults(); } return; } // not on blur: that would redraw under the tap
+  if (t.id === 'f-region') { if (e.type === 'change') { S.mf.region = t.value; renderResortList(); } return; }
   if (t.id === 'f-resort') { if (e.type === 'input') renderResortList(t.value); return; } // not on blur: that would redraw under the tap
   if (t.id === 'f-lang') { if (e.type === 'change') setLang(t.value); return; }
   if (t.id === 'f-name') { S.profile.name = t.value.trim().slice(0, 20); prefs.set('profile', S.profile); if (e.type === 'change' && S.group) S.group.client.updateProfile(S.profile); }
@@ -2911,9 +3002,20 @@ async function onClick(e) {
     case 'ski-here': skiHere(b); break;
     case 'resort-back': keepMapGate(); $('#resort-card').classList.add('hidden'); $('#start-panel').classList.remove('hidden'); $('#start').classList.remove('focus'); if (S.listWas === 'mini') goStart('mini', null, startGeom(), true); globe?.release(); requestAnimationFrame(() => layoutGlobe(true)); break;
     case 'fav': toggleFav(d.id); break;
-    case 'favs': S.favOnly = !S.favOnly; if (S.favOnly) { S.nearMe = null; S.histOnly = false; } renderResortList(); break;
+    case 'favs': S.favOnly = !S.favOnly; if (S.favOnly) S.histOnly = false; renderResortList(); break;
+    case 'start-dl': S.mf.downloaded = !S.mf.downloaded; S.histOnly = false; renderResortList(); break;
+    case 'start-chk': S.mf.checked = !S.mf.checked; S.histOnly = false; renderResortList(); break;
+    case 'start-filt':
+      S.mfOpen = S.histOnly ? true : !S.mfOpen; S.histOnly = false;
+      if (S.mfOpen && startState() !== 'full') goStart('full');      // the choices need the room
+      renderResortList(); break;
+    case 'mf-set':
+      if (d.k === 'sort' && d.v === 'near') { S.mf.sort = ''; if (!S.nearMe) nearMe(); else renderResortList(); break; }
+      if (d.k === 'sort' && d.v === '') { S.mf.sort = ''; S.nearMe = null; renderResortList(); break; }
+      S.mf[d.k] = S.mf[d.k] === d.v ? '' : d.v; renderResortList(); break;
+    case 'mf-clear': S.favOnly = false; Object.assign(S.mf, { downloaded: false, checked: false, region: '', size: '', vert: '', sort: '' }); renderResortList(); break;
     case 'near-me': S.histOnly = false; nearMe(); break;
-    case 'start-hist': S.histOnly = !S.histOnly; if (S.histOnly) { S.favOnly = false; S.nearMe = null; S.allDays = null; } renderResortList(); break;
+    case 'start-hist': S.histOnly = !S.histOnly; if (S.histOnly) { S.favOnly = false; S.nearMe = null; S.allDays = null; S.mfOpen = false; } renderResortList(); break;
     case 'start-day': openDay(d.r, d.id); break;
     case 'start-join': startJoinAsk(); break;
     case 'start-forecast': $('#sheet').classList.add('over-start'); fcUi.setHere(null); openSheet('forecast'); break;
@@ -3083,6 +3185,7 @@ async function onClick(e) {
     case 'nav-poi': startNav({ type: 'poi', id: +d.id, name: S.resort.pois[+d.id].name }); break;
     case 'nav-pin': if (S.pin) startNav({ type: 'pin', name: S.pin.name || 'Dropped pin', x: S.pin.x, y: S.pin.y }); break;
     case 'search': if (S.sheet === 'search') closeSheet(); else { openSheet('search'); setTimeout(() => $('#f-search')?.focus({ preventScroll: true }), 60); } break;
+    case 'sf-kind': case 'sf-cls': case 'sf-flag': case 'sf-lg': case 'sf-open': case 'sf-clear': searchFilter(act, d.v); break;
     case 'search-go': $('#f-search')?.blur(); searchGo(d.k, d.v); break;
     case 'nav-meet': startNav({ type: 'meet', name: S.map.meet?.name || 'Meeting point' }); break;
     case 'end-nav': endNav(); break;
