@@ -136,8 +136,9 @@ try {
   if (Math.abs(withOne.height - withMany.height) > 1 || Math.abs(withOne.top - withMany.top) > 1) fail(`search panel moved or shrank as results got fewer (top ${withMany.top} -> ${withOne.top}, height ${withMany.height} -> ${withOne.height})`);
   const first = await rect('#search-list .srow');
   if (!first || first.bottom > KB.height) fail(`the remaining result is hidden under the keyboard (bottom ${first?.bottom}, keyboard from ${KB.height})`);
-  const f3 = await rect('#f-search');
-  if (first && first.top - f3.bottom > 40) fail(`the result is not at the top of the panel (${first.top - f3.bottom} px below the field)`);
+  // the Filters row sits between the field and the list (closed, one line): the first result comes right under it
+  const f3 = await rect('#search-chips') || await rect('#f-search');
+  if (first && first.top - f3.bottom > 40) fail(`the result is not at the top of the panel (${first.top - f3.bottom} px below the Filters row)`);
   await shot('search-one');
 
   // ---- 2. the X
