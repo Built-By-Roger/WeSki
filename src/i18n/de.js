@@ -693,4 +693,6 @@ export default {
   1698: 'Art des Lifts',
   1699: 'Mindest-Höhenunterschied',
   1700: 'Beliebig',
+  1701: 'Skipass',
+  1702: 'Berge mit Tagen im Pass für die Saison {0}. Vor der Reise beim Pass-Anbieter prüfen.',
 };

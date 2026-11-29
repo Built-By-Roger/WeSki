@@ -693,4 +693,6 @@ export default {
   1698: 'Type de remontée',
   1699: 'Dénivelé minimum',
   1700: 'Tous',
+  1701: 'Forfait saison',
+  1702: 'Stations avec des jours inclus dans le forfait pour la saison {0}. Vérifiez auprès du forfait avant de partir.',
 };

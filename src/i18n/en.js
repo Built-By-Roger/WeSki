@@ -1199,4 +1199,6 @@ export default {
   1698: 'Kind of lift',
   1699: 'Minimum vertical drop',
   1700: 'Any',
+  1701: 'Ski pass',
+  1702: 'Mountains with days on the pass for the {0} season. Check with the pass before you go.',
 };

@@ -45,7 +45,8 @@ export function inRegion(r, choice) {
 export const dropOf = (r) => (Number.isFinite(r.top) && Number.isFinite(r.base) ? r.top - r.base : null);
 
 /** Does a mountain pass the start screen's search text and filters?
- *  f: { q, fav, downloaded, checked, region, vmin (least vertical drop, metres) }; ctx: { favs: Set, downloaded: Set }. */
+ *  f: { q, fav, downloaded, checked, region, pass, vmin (least vertical drop, metres) }; ctx: { favs: Set, downloaded: Set,
+ *  passes: { <pass key>: Set of mountain ids } (src/passes.json) }. */
 export function placeMatches(r, f, ctx = {}) {
   const q = (f.q || '').trim().toLowerCase();
   if (q && !r.name.toLowerCase().includes(q) && !String(r.region || '').toLowerCase().includes(q)) return false;
@@ -53,12 +54,13 @@ export function placeMatches(r, f, ctx = {}) {
   if (f.downloaded && !ctx.downloaded?.has(r.id)) return false;
   if (f.checked && !(r.available && r.checked)) return false;
   if (!inRegion(r, f.region)) return false;
+  if (f.pass && !ctx.passes?.[f.pass]?.has(r.id)) return false;
   if (f.vmin > 0 && !(dropOf(r) >= f.vmin)) return false;
   return true;
 }
 
 /** How many of the Filters panel's choices are set (the number on the Filters button). */
-export const panelCount = (f) => (f.region ? 1 : 0) + (f.vmin > 0 ? 1 : 0) + (f.sort ? 1 : 0);
+export const panelCount = (f) => (f.region ? 1 : 0) + (f.pass ? 1 : 0) + (f.vmin > 0 ? 1 : 0) + (f.sort ? 1 : 0);
 
 /** Order for the mountain list. rows: [{ r, i, d }] (i: usual position, d: km away or 0).
  *  sort: '' (last visited, favourites, ready maps, usual order), 'near', 'name', 'runs', 'vert'. */

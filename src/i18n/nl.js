@@ -693,4 +693,6 @@ export default {
   1698: 'Soort lift',
   1699: 'Minimaal hoogteverschil',
   1700: 'Alle',
+  1701: 'Skipas',
+  1702: 'Bergen met dagen op de pas voor seizoen {0}. Controleer bij de pas voordat je gaat.',
 };

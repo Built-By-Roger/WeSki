@@ -693,4 +693,6 @@ export default {
   1698: 'Tipo de teleférico',
   1699: 'Desnível mínimo',
   1700: 'Qualquer',
+  1701: 'Passe de esqui',
+  1702: 'Montanhas com dias incluídos no passe para a época {0}. Confirma com o passe antes de ires.',
 };

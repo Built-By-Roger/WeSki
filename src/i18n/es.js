@@ -693,4 +693,6 @@ export default {
   1698: 'Tipo de remonte',
   1699: 'Desnivel mínimo',
   1700: 'Cualquiera',
+  1701: 'Forfait de temporada',
+  1702: 'Montañas con días incluidos en el pase para la temporada {0}. Confírmalo con el pase antes de ir.',
 };

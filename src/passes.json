@@ -1,0 +1,13 @@
+{
+ "_about": "Which mountains each multi-resort ski pass covers, for the start screen's pass filter. A mountain is listed when the pass includes days there (unlimited or limited). Update every season from the passes' own lists and record the sources and the date checked.",
+ "season": "2026-27",
+ "checked": "",
+ "sources": {},
+ "passes": [
+  { "key": "epic", "name": "Epic" },
+  { "key": "ikon", "name": "Ikon" },
+  { "key": "indy", "name": "Indy" },
+  { "key": "mc", "name": "Mountain Collective" }
+ ],
+ "on": { "epic": [], "ikon": [], "indy": [], "mc": [] }
+}

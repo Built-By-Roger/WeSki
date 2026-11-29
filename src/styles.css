@@ -1014,3 +1014,5 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
 .fslide::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--teal); }
 .fslide::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; border: 2px solid #fff; background: var(--teal); box-shadow: 0 1px 5px rgba(0, 0, 0, .45); }
 .fslide::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; background: var(--teal); box-shadow: 0 1px 5px rgba(0, 0, 0, .45); }
+
+.fnote { margin: 7px 2px 0; font-size: 12.5px; line-height: 1.35; color: var(--muted); }

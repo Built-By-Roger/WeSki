@@ -693,4 +693,6 @@ export default {
   1698: 'Tipo di impianto',
   1699: 'Dislivello minimo',
   1700: 'Qualsiasi',
+  1701: 'Skipass',
+  1702: 'Montagne con giorni inclusi nel pass per la stagione {0}. Verifica con il pass prima di partire.',
 };

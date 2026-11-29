@@ -14,6 +14,7 @@ import { SkiMap, COLORS, ZONES, fmtAge } from './map.js';
 import { Locator } from './location.js';
 import { scheme, cls, runColor, runSym, runCss, runName, levelName, classesUsed } from './rating.js';
 import { regionChoices, placeMatches, panelCount, sortPlaces, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
+import PASSES from './passes.json';
 import { GroupClient, createGroup } from './group.js';
 import { sessions, kv, prefs, persist } from './store.js';
 import { loadWeather, describeCode, hourIndex, skiNotes } from './weather.js';
@@ -99,7 +100,7 @@ const S = {
   pin: null,
   tab: 'map', sheet: null,
   favs: new Set(prefs.get('favorites', [])), favOnly: false, nearMe: null,
-  mf: { downloaded: false, checked: false, region: '', vmin: 0, sort: '' }, mfOpen: false,   // start-screen filters
+  mf: { downloaded: false, checked: false, region: '', pass: '', vmin: 0, sort: '' }, mfOpen: false,   // start-screen filters
   sf: { kind: 'all', cls: [], glade: false, groom: false, lit: false, lg: '' }, sfOpen: false,                      // filters of a mountain's own search
   player: null,
 };
@@ -600,7 +601,7 @@ function renderResortList(q) {
   $('#hist-btn').classList.toggle('on', !!S.histOnly);
   if (S.histOnly) { renderDayList(q); return; }
   const f = { q, fav: S.favOnly, ...S.mf };
-  const ctx = { favs: S.favs, downloaded: new Set(Object.keys(offlineMaps())) };
+  const ctx = { favs: S.favs, downloaded: new Set(Object.keys(offlineMaps())), passes: PASS_IDS };
   let list = PLACES.filter((r) => placeMatches(r, f, ctx));
   const near = S.nearMe;
   const dist = (r) => (near ? kmBetween(near.lat, near.lon, r.lat, r.lon) : 0);
@@ -609,7 +610,7 @@ function renderResortList(q) {
   // keeps its tag but takes its place by distance), and without either the last mountain visited comes first, then
   // favourites, then ready maps, in the usual order.
   list = sortPlaces(list.map((r, i) => ({ r, i, d: dist(r) })), S.mf.sort || (near ? 'near' : ''), { last, favs: S.favs });
-  const filtered = S.favOnly || S.mf.downloaded || S.mf.checked || S.mf.region || S.mf.vmin > 0;
+  const filtered = S.favOnly || S.mf.downloaded || S.mf.checked || S.mf.region || S.mf.pass || S.mf.vmin > 0;
   renderStartFilters(filtered ? list.length : null);
   const away = (km) => (imp() ? `${Math.round(km / 1.609).toLocaleString()} mi` : `${Math.round(km).toLocaleString()} km`);
   $('#near-btn').classList.toggle('on', !!near);
@@ -637,6 +638,7 @@ function renderStartFilters(count) {
     const regions = regionChoices(PLACES).map((c) => `<optgroup label="${esc(c.country)}"><option value="c:${esc(c.country)}"${S.mf.region === 'c:' + c.country ? ' selected' : ''}>${t('All of {0}', esc(c.country))} (${c.n})</option>${c.states.map((st) => { const v = `s:${st.name}|${c.country}`; return `<option value="${esc(v)}"${S.mf.region === v ? ' selected' : ''}>${esc(st.name)} (${st.n})</option>`; }).join('')}</optgroup>`).join('');
     // not redrawn while the region list is open under the finger
     const html = `<div class="frow"><span class="flab">${t('Region')}</span><select id="f-region" class="fsel${S.mf.region ? ' on' : ''}" translate="no"><option value="">${t('Anywhere')}</option>${regions}</select></div>
+      <div class="frow"><span class="flab">${t('Ski pass')}</span><div class="fchips">${PASSES.passes.map((p) => `<button class="fchip${S.mf.pass === p.key ? ' on' : ''}" data-act="mf-set" data-k="pass" data-v="${p.key}" translate="no">${esc(p.name)}</button>`).join('')}</div>${S.mf.pass ? `<p class="fnote">${t('Mountains with days on the pass for the {0} season. Check with the pass before you go.', PASSES.season)}</p>` : ''}</div>
       <div class="frow"><span class="flab">${t('Minimum vertical drop')} <b id="f-vmin-v"></b></span><input id="f-vmin" class="fslide" type="range" min="0" max="${vs.max}" step="${vs.step}" aria-label="${t('Minimum vertical drop')}"></div>
       <div class="frow"><span class="flab">${t('Sort by')}</span><div class="fchips">${chip('sort', '', t('Suggested'), !S.mf.sort && !S.nearMe)}${chip('sort', 'near', t('Nearest'), !S.mf.sort && !!S.nearMe)}${chip('sort', 'name', t('Name'))}${chip('sort', 'runs', t('Most runs'))}${chip('sort', 'vert', t('Biggest vertical'))}</div></div>`;
     if (more.dataset.h !== html) { more.dataset.h = html; more.innerHTML = html; }
@@ -650,6 +652,9 @@ function renderStartFilters(count) {
   c.classList.toggle('hidden', hist || (count == null && !n));
   c.innerHTML = `<span>${count == null ? '' : count === 1 ? t('1 mountain') : t('{0} mountains', count.toLocaleString())}</span><button data-act="mf-clear">${t('Clear filters')}</button>`;
 }
+
+/** The mountains on each ski pass (src/passes.json), as sets of ids for the pass filter. */
+const PASS_IDS = Object.fromEntries(Object.entries(PASSES.on).map(([k, ids]) => [k, new Set(ids)]));
 
 /** The minimum-vertical slider in the reader's units: 0 to 4,000 ft in steps of 250, or 0 to 1,200 m in steps of 50. */
 const vertSlider = () => (imp() ? { max: 4000, step: 250, unit: 0.3048, label: 'ft' } : { max: 1200, step: 50, unit: 1, label: 'm' });
@@ -3020,8 +3025,9 @@ async function onClick(e) {
     case 'mf-set':
       if (d.k === 'sort' && d.v === 'near') { S.mf.sort = ''; if (!S.nearMe) nearMe(); else renderResortList(); break; }
       // any other order switches "Near me" off: the two would disagree about what the list shows
+      if (d.k === 'pass') { S.mf.pass = S.mf.pass === d.v ? '' : d.v; renderResortList(); break; }
       S.mf.sort = d.k === 'sort' && S.mf.sort !== d.v ? d.v : ''; S.nearMe = null; renderResortList(); break;
-    case 'mf-clear': S.favOnly = false; Object.assign(S.mf, { downloaded: false, checked: false, region: '', vmin: 0, sort: '' }); renderResortList(); break;
+    case 'mf-clear': S.favOnly = false; Object.assign(S.mf, { downloaded: false, checked: false, region: '', pass: '', vmin: 0, sort: '' }); renderResortList(); break;
     case 'near-me': S.histOnly = false; S.mf.sort = ''; nearMe(); break;
     case 'start-hist': S.histOnly = !S.histOnly; if (S.histOnly) { S.favOnly = false; S.nearMe = null; S.allDays = null; S.mfOpen = false; } renderResortList(); break;
     case 'start-day': openDay(d.r, d.id); break;
