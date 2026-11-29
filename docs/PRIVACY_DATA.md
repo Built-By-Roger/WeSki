@@ -66,6 +66,17 @@ counts, since repeat visits add to the same squares.
 - **Published** at `GET /api/waits/<id>`: per lift the usual wait (the middle band) over all hours and per hour, each
   only where at least `K_ANON` (5) different ski days reached it. The app loads it when a mountain opens and directions
   use it in place of the general 2.5-minute allowance (`opts.waits` in `src/routing.js`).
+- **Live waits (same switch, same day).** When `LiftSense` says the skier is on a lift and a ski day is being tracked,
+  `sendLiveWait` (`src/main.js`) measures the line just finished (`waitJustNow`) and posts
+  `{resort, lift, min, key}` to `POST /api/waits/now`. `key` is 128 random bits made on the phone, new every day, so
+  one phone counts once; it is not tied to an account, the install id or the day-after summary's key. Not sent in
+  simulated-location mode. The server (`ResortLog.addLive`, table `live`) keeps a report one hour, drops a phone's
+  repeat for the same lift within 4 minutes, allows 120 a day per network, and answers `now` in `GET /api/waits/<id>`:
+  per lift the middle wait, only when at least 2 different keys reported it in the last 30 minutes (`liveNow`,
+  `LIVE_MIN`, `LIVE_WINDOW_S`). The owner chose live data with the usual wait as fallback (2026-11-29); the bar of two
+  phones was Claude's recommendation, not yet confirmed by the owner. What a live figure reveals: that two or more
+  unnamed opted-in skiers boarded that lift in the last half hour. The request's IP address is used only for the daily
+  rate limit, as a salted hash that changes daily, like the other map-help uploads.
 - **Why the hour is acceptable:** it is one of 24 values attached to a lift, never to a person, key or position, and it
   is only ever published as part of a count of five or more ski days. It is still more than the old promise ("no
   times"), which is why the wording changed to "no exact times" and existing users are asked again.

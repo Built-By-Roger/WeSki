@@ -478,6 +478,7 @@ export class Router {
         const st = steps[steps.length - 1], w = opts.waits?.[e.r];
         // the usual queue here at this hour (seconds), when known and not already riding; and whether the group must split
         if (Number.isFinite(w) && !riding) st.wait = w;
+        if (st.wait != null && opts.live?.[e.r]) st.live = opts.live[e.r];   // reported by this many skiers in the last half hour
         if (opts.group > 1 && this.resort.lifts[e.r].seats > 0) { st.seats = this.resort.lifts[e.r].seats; st.split = this.splits(e.r, opts); }
       }
       else { walk.push(seg.slice()); push('walk', null, -1, -1, len, m, seg); }

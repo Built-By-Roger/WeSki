@@ -718,4 +718,7 @@ export default {
   1723: '{0} en cola en {1} subidas',
   1724: 'Unos {0} en colas de remontes, medidos en {1} de {2} subidas.',
   1725: 'Con «Incluir esperas en los remontes» activado, también indica cuánto esperaste antes de cada subida y la hora del día. La espera habitual de un remonte solo se muestra cuando al menos 5 días de esquí distintos la han comunicado.',
+  1726: 'espera actual {0}',
+  1727: 'según {0} esquiadores',
+  1728: 'Cada espera se envía también al subir al remonte, para que otros vean la cola en este momento; se borran al cabo de una hora.',
 };

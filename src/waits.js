@@ -15,6 +15,11 @@ export const MAX_WAIT_ROWS = 80;      // the most lift rides one ski day sends
 // Minutes waited are counted in these bands (upper edge, minutes); the usual wait is the middle band's typical value.
 export const WAIT_BANDS = [1, 3, 6, 10, 15, 20, 30];
 const BAND_MID_S = [30, 120, 270, 480, 750, 1050, 1500];
+export const LIVE_WINDOW_S = 30 * 60; // a live wait is built from reports this recent
+export const LIVE_MIN = 2;            // and shown only when this many different phones reported the lift
+export const LIVE_KEEP_S = 60 * 60;   // the server deletes a live report after this long
+export const LIFT_KEY_RE = /^(\d{1,15}|n:[^\u0000-\u001f<>]{1,50})$/;
+const LEAVE_S = 25;                   // riding out of the loading area, taken off a live wait
 const MATCH_M = 60;                   // a ride's middle must be this close to a lift line to be that lift
 const ARRIVE_S = 90;                  // the skier must have been skiing this shortly before reaching the line
 
@@ -42,25 +47,82 @@ export function liftWaits(P, lifts) {
       const tx = q[q.length - 2], ty = q[q.length - 1];
       if (Math.hypot(a[1] - tx, a[2] - ty) < Math.hypot(a[1] - bx, a[2] - by)) { bx = tx; by = ty; }
     }
-    const near = (p) => Math.hypot(p[1] - bx, p[2] - by) <= WAIT_BASE_M;
-    if (!near(a)) continue;                                   // the ride was picked up part-way: its start was not seen
-    let k = ride.i0, ok = true;
-    while (k > 0 && near(P[k - 1])) {
-      if (P[k][5] || P[k - 1][4] === ST.LIFT) { ok = false; break; }   // a GPS gap, or straight off another lift
-      k--;
-    }
-    if (!ok || k === 0 || P[k][5]) continue;                  // arrival not seen
-    let skied = false;
-    for (let j = k - 1; j >= 0 && P[k][0] - P[j][0] <= ARRIVE_S * 1000; j--) {
-      if (P[j + 1][5]) break;
-      if (P[j][4] === ST.SKI) { skied = true; break; }
-    }
-    if (!skied) continue;
-    const wait = (a[0] - P[k][0]) / 1000;
-    if (wait < 0 || wait > WAIT_MAX_S) continue;
+    const wait = waitBefore(P, ride.i0, bx, by);
+    if (wait == null) continue;
     out.push({ lift: best, key: liftKey(L), wait: Math.round(wait), t: a[0] });
   }
   return out;
+}
+
+/** Seconds spent within WAIT_BASE_M of the loading end (bx, by) up to point i, or null when the whole wait was not seen. */
+function waitBefore(P, i, bx, by) {
+  const near = (p) => Math.hypot(p[1] - bx, p[2] - by) <= WAIT_BASE_M;
+  if (!near(P[i])) return null;                             // the ride was picked up part-way: its start was not seen
+  let k = i;
+  while (k > 0 && near(P[k - 1])) {
+    if (P[k][5] || P[k - 1][4] === ST.LIFT) return null;    // a GPS gap, or straight off another lift
+    k--;
+  }
+  if (k === 0 || P[k][5]) return null;                      // arrival not seen
+  let skied = false;
+  for (let j = k - 1; j >= 0 && P[k][0] - P[j][0] <= ARRIVE_S * 1000; j--) {
+    if (P[j + 1][5]) break;
+    if (P[j][4] === ST.SKI) { skied = true; break; }
+  }
+  if (!skied) return null;
+  const wait = (P[i][0] - P[k][0]) / 1000;
+  return wait < 0 || wait > WAIT_MAX_S ? null : wait;
+}
+
+/**
+ * The wait just finished, for a live report: called once the phone knows it is riding lift L (LiftSense), with the
+ * track so far. Looks back up to five minutes for the last point still at the loading end and measures the line before
+ * it, less the few seconds it takes to ride out of the loading area. Returns seconds, or null when it was not seen whole.
+ */
+export function waitJustNow(P, L, down = false) {
+  if (!P || P.length < 3 || !L?.pts) return null;
+  const q = L.pts, top = down && L.both;
+  const bx = top ? q[q.length - 2] : q[0], by = top ? q[q.length - 1] : q[1];
+  const last = P[P.length - 1][0];
+  for (let i = P.length - 1; i > 0 && last - P[i][0] <= 300e3; i--) {
+    if (P[i][5]) return null;
+    // the last point at the loading end that is not already marked as riding
+    if (P[i][4] === ST.LIFT || Math.hypot(P[i][1] - bx, P[i][2] - by) > WAIT_BASE_M) continue;
+    const w = waitBefore(P, i, bx, by);
+    return w == null ? null : Math.max(0, Math.round(w - LEAVE_S));
+  }
+  return null;
+}
+
+/**
+ * Live waits from the reports of the last LIVE_WINDOW_S seconds. rows: [{at ms, k lift key, min, key phone's day key}].
+ * A lift is given only when at least LIVE_MIN different phones reported it; each phone counts once, with its newest
+ * report. Returns {lift key: {wait seconds (middle report), n phones, age seconds since the newest}}.
+ */
+export function liveNow(rows, now = Date.now()) {
+  const by = new Map();
+  for (const r of rows) {
+    if (now - r.at > LIVE_WINDOW_S * 1000 || r.at > now + 60e3) continue;
+    const m = by.get(r.k) || by.set(r.k, new Map()).get(r.k), old = m.get(r.key);
+    if (!old || r.at > old.at) m.set(r.key, r);
+  }
+  const out = {};
+  for (const [k, m] of by) {
+    if (m.size < LIVE_MIN) continue;
+    const list = [...m.values()];
+    out[k] = { wait: median(list.map((r) => r.min)) * 60, n: list.length, age: Math.max(0, Math.round((now - Math.max(...list.map((r) => r.at))) / 1000)) };
+  }
+  return out;
+}
+
+/** Check a live report: {resort, lift, min, key}. Returns {ok, resort, row: {k, min, key}} or {error}. */
+export function cleanLive(b) {
+  if (!b || typeof b !== 'object') return { error: 'bad body' };
+  if (!/^[a-z0-9-]{2,40}$/.test(b.resort || '')) return { error: 'bad resort' };
+  if (typeof b.lift !== 'string' || !LIFT_KEY_RE.test(b.lift)) return { error: 'bad lift' };
+  if (!Number.isInteger(b.min) || b.min < 0 || b.min > WAIT_MAX_S / 60) return { error: 'bad wait' };
+  if (!/^[0-9a-f]{32}$/.test(b.key || '')) return { error: 'bad key' };
+  return { ok: true, resort: b.resort, row: { k: b.lift, min: b.min, key: b.key } };
 }
 
 /** Rows for the day-after summary: [lift key, whole minutes waited, hour of day 0-23 on the phone's clock]. */
@@ -118,6 +180,19 @@ export function publicWaits(totals = {}, k = 5) {
     lifts[key] = { any: usual(L.any), n, c };
   }
   return { k, lifts };
+}
+
+/**
+ * The wait to plan with at each lift: the live one where skiers reported it in the last half hour (pub.now), else the
+ * usual one for this hour. Returns {waits: {lift index: seconds}, live: {lift index: number of reports}}.
+ */
+export function currentWaits(pub, lifts, when = new Date()) {
+  const waits = usualWaits(pub, lifts, when), live = {};
+  if (pub?.now) lifts.forEach((l, i) => {
+    const e = pub.now[liftKey(l)];
+    if (e && Number.isFinite(e.wait)) { waits[i] = e.wait; live[i] = e.n; }
+  });
+  return { waits, live };
 }
 
 /**

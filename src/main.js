@@ -7,7 +7,7 @@ const noZ16 = new Set();
 import { trailAt, hereNow } from './ontrail.js';
 import { matchProblem, problemsAt, sentByMe } from './reportmatch.js';
 import { daySummary, blockedPlaces, contribBody } from './contrib.js';
-import { liftWaits, waitRows, usualWaits } from './waits.js';
+import { liftWaits, waitRows, currentWaits, waitJustNow, liftKey } from './waits.js';
 import { Router, suggestMeetingPoint, DIFF_NAMES, TOLERANCE, GRADE_NAMES } from './routing.js';
 import { Guide, Speaker } from './voice.js';
 import { Tracker, LiftSense, computeStats, smoothSpeed, ST } from './tracker.js';
@@ -1197,6 +1197,7 @@ function onFix(fix) {
   const was = S.lift?.id;
   S.lift = S.me.inBounds && !(fix.acc > 60) ? S.sense.update(x, y, fix.t) : null;
   if (S.lift?.id !== was && S.nav) S.nav.lastCalc = 0;   // getting on or off a lift changes the route at once
+  if (S.lift && S.lift.id !== was) sendLiveWait(S.lift);
   const riding = speed > 1.2 && !S.lift;
   S.map.setMe(S.me.inBounds ? { x, y, heading, avatar: S.profile.avatar, color: S.profile.color, moving: riding, lift: S.lift } : null);
   if (S.group && S.sharing) {
@@ -1237,6 +1238,7 @@ function askLiftWaits() {
   $('#modal').innerHTML = `<div class="modal-box maphelp">
     <h2>Map help can now include lift waits</h2>
     <p>You are helping improve the maps. May the app also send how long you waited at each lift, with the hour of day? It is used to show the usual wait at each lift and to pick quicker lifts in directions.</p>
+    <p class="sub">Each wait is also sent as you board, so others see the line right now; those are deleted after one hour.</p>
     <p class="sub">Never your track, exact times, speed or who you are. A lift’s usual wait is shown only once at least 5 different ski days reported it. Change it any time in More → Privacy &amp; map help.</p>
     <button class="btn" data-act="liftwaits" data-v="1">Yes, include lift waits</button>
     <button class="btn alt" data-act="liftwaits" data-v="0">No, keep it as it is</button>
@@ -1251,6 +1253,7 @@ function askMapHelp() {
     <p>SkiWithMe uses your location on this phone to show where you are, which run you are on, directions and your stats. It stays on your phone.</p>
     <h3 style="margin:14px 0 4px">Help improve the maps?</h3>
     <p class="sub">After each ski day, send which runs you skied, the spots you skied off the mapped runs, and how long you waited at each lift with the hour of day. Never your track, exact times, speed or who you are, and nothing from lodges or car parks. Change it any time in More → Privacy &amp; map help.</p>
+    <p class="sub">Each wait is also sent as you board, so others see the line right now; those are deleted after one hour.</p>
     <button class="btn" data-act="maphelp" data-v="1">Yes, help improve the maps</button>
     <button class="btn alt" data-act="maphelp" data-v="0">No thanks</button>
     <p class="note" style="text-align:center"><a href="/legal/privacy" target="_blank">Privacy policy</a></p></div>`;
@@ -1506,7 +1509,22 @@ function setClosures(set, share = true) {
 /** How many people directions should seat together on a lift: the group's size, when the Group tab's switch is on. */
 const fitGroupOn = () => prefs.get('fitGroup', true);
 const groupSize = () => (S.group && fitGroupOn() ? S.group.state?.members.length || 1 : 1);
-const routeOpts = () => ({ maxDiff: S.maxDiff, closed: S.closures, tol: S.uphill, unofficial: S.unofficial, waits: S.resort && S.waitsPub ? usualWaits(S.waitsPub, S.resort.lifts) : undefined, group: groupSize() });
+const routeOpts = () => {
+  const w = S.resort && S.waitsPub ? currentWaits(S.waitsPub, S.resort.lifts) : {};
+  return { maxDiff: S.maxDiff, closed: S.closures, tol: S.uphill, unofficial: S.unofficial, waits: w.waits, live: w.live, group: groupSize() };
+};
+
+/** Tell the server the wait just finished, as the skier boards (only with "Include lift waits" on). Nothing identifying:
+ *  the lift, whole minutes, and a random key that changes every day so one phone counts once. */
+function sendLiveWait(lift) {
+  if (!prefs.get('contribW', null) || !S.tracker || S.testMode || !navigator.onLine) return;
+  const L = S.resort.lifts[lift.id], sec = waitJustNow(S.tracker.points, L, lift.down);
+  if (sec == null) return;
+  const day = new Date().toLocaleDateString('en-CA');
+  let k = prefs.get('liveKey', null);
+  if (k?.day !== day) { k = { day, key: [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('') }; prefs.set('liveKey', k); }
+  fetch('/api/waits/now', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ resort: S.place.id, lift: liftKey(L), min: Math.round(sec / 60), key: k.key }) }).catch(() => {});
+}
 
 /** Usual lift waits for this mountain (built from opted-in skiers' days; empty until enough days exist). */
 async function loadWaits(id) {
@@ -1521,7 +1539,7 @@ async function loadWaits(id) {
 function liftNote(s) {
   if (s.kind !== 'lift') return '';
   let x = '';
-  if (s.wait != null) x += ` · ${esc(t('usual wait {0}', s.wait < 60 ? t('under 1 min') : fmtDur(s.wait)))}`;
+  if (s.wait != null) x += ` · ${esc(t(s.live ? '{0} wait now' : 'usual wait {0}', s.wait < 60 ? t('under 1 min') : fmtDur(s.wait)))}${s.live ? ` (${esc(t('{0} skiers reported', s.live))})` : ''}`;
   if (s.seats) x += ` · ${s.split ? `<b class="danger-ink">${esc(t('seats {0}: your group of {1} would split up', s.seats, groupSize()))}</b>` : esc(t('seats {0}: fits your group', s.seats))}`;
   return x;
 }
@@ -2332,7 +2350,7 @@ function sheetPass(why) {
 function sheetPrivacy() {
   return ['Privacy & map help', `
     <div class="card"><div class="rowf"><div class="grow"><h4 style="margin:0">Help improve the maps</h4><div class="sub">After each ski day, send which runs you skied and which spots off the mapped runs you crossed. Never your track, exact times or speed, and never who you are.</div></div><label class="switch"><input type="checkbox" id="f-contrib" ${prefs.get('contrib', null) ? 'checked' : ''} /><i></i></label></div>
-      ${prefs.get('contrib', null) ? `<div class="rowf" style="margin-top:10px"><div class="grow"><b>Include lift waits</b><div class="sub">Also send how long you waited at each lift, with the hour of day (for example “6 minutes, 10 o’clock”). Used for the usual wait shown in directions.</div></div><label class="switch"><input type="checkbox" id="f-contribw" ${prefs.get('contribW', null) ? 'checked' : ''} /><i></i></label></div>` : ''}
+      ${prefs.get('contrib', null) ? `<div class="rowf" style="margin-top:10px"><div class="grow"><b>Include lift waits</b><div class="sub">Also send how long you waited at each lift, with the hour of day (for example “6 minutes, 10 o’clock”). Used for the usual wait shown in directions.</div><div class="sub">Each wait is also sent as you board, so others see the line right now; those are deleted after one hour.</div></div><label class="switch"><input type="checkbox" id="f-contribw" ${prefs.get('contribW', null) ? 'checked' : ''} /><i></i></label></div>` : ''}
       ${S.learn?.contrib ? '' : '<button class="learn" data-act="learn" data-k="contrib">How it works<i>›</i></button>'}
       ${S.learn?.contrib ? '<p class="learn-text">Off unless you switch it on. The day after a ski day, the phone sends a summary of the parts that look like skiing: moving at ski speed on the mountain, not on a lift, not standing still, and not in or near lodges, other buildings or car parks. It lists the run numbers you skied and the 20 m squares off the mapped runs you skied through. There is no account, device number or time on it. Our server only adds up counts, and a square or run is used only once at least 5 different ski days reached it, so one person’s day cannot be picked out. We use the counts to find runs missing from the map and lines drawn in the wrong place. Switching it off stops it at once.</p><p class="learn-text">With “Include lift waits” on, it also lists how long you waited before each lift ride and the hour of day. A lift’s usual wait is shown only once at least 5 different ski days reported it.</p>' : ''}</div>
     <div class="card"><h4>Ski-day feedback</h4><p class="sub">After a saved ski day you can rate it from 1 to 5 and tag what it was like. It is optional and asked once per day. Only the mountain, the date, your rating and tags are sent. No name, account, location or time of day.</p></div>
@@ -3351,5 +3369,7 @@ function tick() {
   if (S.crumbsOn && (S.tracker || S.crumbRec) && ticks % 4 === 0) showTracks();
   if (S.crumbRec && ticks % 30 === 0) saveTracks(true);
   if (ticks % 5 === 0) renderChrome();
+  // live lift waits: fresh every 3 minutes while the app is in front (sooner while following directions)
+  if (S.place && S.resort && ticks % (S.nav ? 90 : 180) === 0 && document.visibilityState === 'visible') loadWaits(S.place.id).catch(() => {});
   if (S.sheet === 'track' && S.tracker) renderTrackLive();
 }

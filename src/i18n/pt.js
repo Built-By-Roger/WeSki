@@ -718,4 +718,7 @@ export default {
   1723: '{0} na fila em {1} subidas',
   1724: 'Cerca de {0} em filas, medidos em {1} de {2} subidas.',
   1725: 'Com «Incluir esperas nos meios mecânicos» ligado, indica também quanto esperaste antes de cada subida e a hora do dia. A espera habitual só é mostrada depois de pelo menos 5 dias de esqui diferentes.',
+  1726: 'espera atual {0}',
+  1727: 'segundo {0} esquiadores',
+  1728: 'Cada espera é também enviada quando embarcas, para que outros vejam a fila neste momento; são apagadas ao fim de uma hora.',
 };

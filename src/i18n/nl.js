@@ -718,4 +718,7 @@ export default {
   1723: '{0} in de rij bij {1} ritten',
   1724: 'Ongeveer {0} in liftrijen, gemeten bij {1} van {2} ritten.',
   1725: 'Met “Wachttijden bij liften meesturen” aan staat er ook in hoe lang je voor elke liftrit hebt gewacht en het uur van de dag. De gebruikelijke wachttijd van een lift wordt pas getoond als minstens 5 verschillende skidagen die hebben gemeld.',
+  1726: 'nu {0} wachttijd',
+  1727: 'gemeld door {0} skiërs',
+  1728: 'Elke wachttijd wordt ook bij het instappen verstuurd, zodat anderen de rij van nu zien; ze worden na een uur verwijderd.',
 };

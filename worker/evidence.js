@@ -11,8 +11,10 @@
 //   reached it, so no single person's day can be read back.
 // - Lift waits (opt-in inside map help, "Include lift waits"): rows of [lift, minutes waited, hour of day]. No clock
 //   time finer than the hour, no order, no place. Kept as counts per lift and hour; a lift's usual wait is published
-//   only once at least K different ski days reached it (src/waits.js).
-import { addWaits, publicWaits, MAX_WAIT_ROWS, WAIT_MAX_S } from '../src/waits.js';
+//   only once at least K different ski days reached it (src/waits.js). With the same switch on, each wait is also sent
+//   as the skier boards (lift, minutes, a random key that changes daily): kept one hour, shown as the live wait only
+//   when two or more phones reported that lift in the last half hour.
+import { addWaits, publicWaits, MAX_WAIT_ROWS, WAIT_MAX_S, LIFT_KEY_RE } from '../src/waits.js';
 
 export const K_ANON = 5;
 export const CELL_M = 20;
@@ -70,7 +72,7 @@ export function cleanSummary(b, now = Date.now()) {
   if (b.waits != null) {
     if (!Array.isArray(b.waits) || b.waits.length > MAX_WAIT_ROWS) return { error: 'bad waits' };
     for (const w of b.waits) {
-      if (!Array.isArray(w) || typeof w[0] !== 'string' || !/^(\d{1,15}|n:[^\u0000-\u001f<>]{1,50})$/.test(w[0])) continue;
+      if (!Array.isArray(w) || typeof w[0] !== 'string' || !LIFT_KEY_RE.test(w[0])) continue;
       if (isInt(w[1], 0, WAIT_MAX_S / 60) && isInt(w[2], 0, 23)) waits.push([w[0], w[1], w[2]]);
     }
   }

@@ -718,4 +718,7 @@ export default {
   1723: '{0} in coda su {1} risalite',
   1724: 'Circa {0} in coda agli impianti, misurati su {1} di {2} risalite.',
   1725: 'Con «Includi le attese agli impianti» attivo, indica anche quanto hai atteso prima di ogni risalita e l’ora del giorno. L’attesa abituale di un impianto è mostrata solo dopo almeno 5 giornate di sci diverse.',
+  1726: 'attesa attuale {0}',
+  1727: 'segnalato da {0} sciatori',
+  1728: 'Ogni attesa viene inviata anche quando sali sull’impianto, così gli altri vedono la coda in tempo reale; vengono eliminate dopo un’ora.',
 };

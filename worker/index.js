@@ -7,6 +7,7 @@ import { applyMessage, publicState, newRoom, roomInfo, IDLE_MS } from './room.js
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sha256, SESSION_TTL_MS } from './accounts.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
 import { cleanSummary, cleanReport } from './evidence.js';
+import { cleanLive } from '../src/waits.js';
 import { fromR2 } from './maps.js';
 import { studioResponse } from './studio.js';
 import { weatherResponse, historyResponse, ENSEMBLE_STORE, keepHistory } from './capture.js';
@@ -239,6 +240,12 @@ async function api(request, env, url, ctx) {
   }
   const heat = path.match(/^\/api\/heat\/([a-z0-9-]{2,40})$/);
   if (heat && method === 'GET') return json(await resortLog(env, heat[1]).heat());
+  if (path === '/api/waits/now' && method === 'POST') {
+    const w = cleanLive(await readJson(request, 2000));
+    if (w.error) return json({ error: w.error }, 400);
+    if (!isKnownResort(w.resort)) return json({ error: 'unknown mountain' }, 400);
+    return json(await resortLog(env, w.resort).addLive(w.row, await ipKey(request, env)));
+  }
   const waits = path.match(/^\/api\/waits\/([a-z0-9-]{2,40})$/);
   if (waits && method === 'GET') {
     if (!isKnownResort(waits[1])) return json({ error: 'unknown mountain' }, 404);

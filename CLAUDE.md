@@ -649,8 +649,11 @@ Calling has not been tried on a real phone or in the TestFlight app.
   each lift ride; with "Include lift waits" on (part of map help, its own consent: people who had map help on before are
   asked once, `askLiftWaits`) the day-after summary carries [lift, minutes, hour of day]. The server keeps counts per lift
   and hour and publishes a usual wait only from 5 ski days (`/api/waits/<id>`); directions use it (`opts.waits`) in place
-  of the fixed 2.5 minutes and the lift step shows it. No live same-day waits yet. Until skiers have sent days, every
-  mountain is empty and directions behave as before.
+  of the fixed 2.5 minutes and the lift step shows it. **Live waits** (owner, 2026-11-29: live first, usual as the
+  fallback): with the same switch, the phone posts each wait as the skier boards (`POST /api/waits/now`), kept one hour;
+  a lift's live wait shows from 2 phones in the last 30 minutes (`now` in the same answer; the app refetches every 3
+  minutes). The preview passes only GET calls to the live server, so live reports cannot be tried there before release.
+  Until skiers have sent reports, every mountain is empty and directions behave as before.
 - **Group tab "Prefer lifts that fit the whole group"** (`prefs fitGroup`, on by default): `opts.group` = member count;
   a lift with fewer seats costs the search 5 extra minutes (`SPLIT_COST`) and its step says the group would split.
   About a third of lifts have no seat count in OpenStreetMap (`seats: 0`) and are treated as fitting.

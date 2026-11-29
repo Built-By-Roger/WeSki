@@ -4,6 +4,7 @@ import {
   sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
 } from './accounts.js';
 import { addSummary, publicTotals, publicLiftWaits, CELL_M } from './evidence.js';
+import { liveNow, LIVE_WINDOW_S, LIVE_KEEP_S } from '../src/waits.js';
 import { HistoryStore } from './history.js';
 import { ensembleStep, ensembleRecord } from './meteoswiss.js';
 import { keepResort } from './capture.js';
@@ -364,6 +365,7 @@ export class ResortLog extends DurableObject {
       CREATE TABLE IF NOT EXISTS feedback (day TEXT PRIMARY KEY, ratings TEXT, tags TEXT);
       CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT);
       CREATE TABLE IF NOT EXISTS digest_due (resort TEXT PRIMARY KEY, at INTEGER);
+      CREATE TABLE IF NOT EXISTS live (at INTEGER, k TEXT, min INTEGER, key TEXT);
     `);
     // columns added for #112 (older objects have the first version of the table)
     const cols = new Set([...this.sql.exec('PRAGMA table_info(reports)')].map((r) => r.name));
@@ -450,11 +452,21 @@ export class ResortLog extends DurableObject {
     return publicTotals(t);
   }
 
-  /** Usual lift waits, only for lifts and hours at least K_ANON ski days reached. */
-  liftWaits() {
+  /** Usual lift waits (lifts and hours at least K_ANON ski days reached) and `now`: live waits from the last half hour. */
+  liftWaits(now = Date.now()) {
     const t = this.load();
     for (const { s } of this.pendingRows()) addSummary(t, s);
-    return publicLiftWaits(t);
+    const rows = [...this.sql.exec('SELECT at, k, min, key FROM live WHERE at >= ?', now - LIVE_WINDOW_S * 1000)];
+    return { ...publicLiftWaits(t), now: liveNow(rows, now) };
+  }
+
+  /** One live wait, sent as a skier boards. Kept LIVE_KEEP_S; a phone's repeat for the same lift within 4 minutes is dropped. */
+  addLive(row, ipKey, now = Date.now()) {
+    if (!this.allow('live:' + ipKey, 120, 86400e3)) return { error: 'too_many' };
+    this.sql.exec('DELETE FROM live WHERE at < ?', now - LIVE_KEEP_S * 1000);
+    if ([...this.sql.exec('SELECT at FROM live WHERE key = ? AND k = ? AND at >= ?', row.key, row.k, now - 240e3)].length) return { ok: true, duplicate: true };
+    this.sql.exec('INSERT INTO live VALUES (?, ?, ?, ?)', now, row.k, row.min, row.key);
+    return { ok: true };
   }
 
   /** `r.dev` must already be the per-mountain hash of the phone's install id (see worker/index.js), or ''. */

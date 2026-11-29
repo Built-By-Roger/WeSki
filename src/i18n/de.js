@@ -718,4 +718,7 @@ export default {
   1723: '{0} in der Schlange bei {1} Fahrten',
   1724: 'Etwa {0} in Liftschlangen, gemessen bei {1} von {2} Fahrten.',
   1725: 'Mit „Lift-Wartezeiten einschließen“ enthält sie auch, wie lange du vor jeder Liftfahrt gewartet hast, und die Stunde des Tages. Die übliche Wartezeit eines Lifts wird erst gezeigt, wenn mindestens 5 verschiedene Skitage sie gemeldet haben.',
+  1726: 'aktuell {0} Wartezeit',
+  1727: 'von {0} Skifahrern gemeldet',
+  1728: 'Jede Wartezeit wird auch beim Einsteigen gesendet, damit andere die Schlange in Echtzeit sehen; sie wird nach einer Stunde gelöscht.',
 };

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { liftWaits, waitRows, addWaits, publicWaits, usualWaits, liftKey, isWeekend } from '../src/waits.js';
+import { liftWaits, waitRows, addWaits, publicWaits, usualWaits, liftKey, isWeekend, waitJustNow, liveNow, cleanLive, currentWaits } from '../src/waits.js';
 import { ST } from '../src/tracker.js';
 import { cleanSummary, addSummary, publicLiftWaits } from '../worker/evidence.js';
 import { Router } from '../src/routing.js';
@@ -114,5 +114,37 @@ describe('directions with waits and a group', () => {
     const r = go({ waits: { 0: 900, 1: 60 } });
     expect(ride(r).name).toBe('6 seater');
     expect(ride(r).wait).toBe(60);
+    expect(ride(r).live).toBeUndefined();
+    expect(ride(go({ waits: { 0: 900, 1: 60 }, live: { 1: 2 } })).live).toBe(2);
+  });
+});
+
+describe('live waits', () => {
+  it('measures the line as the skier boards, without waiting for the ride to end', () => {
+    const P = day({ waitS: 300 }).filter((p) => !(p[4] === ST.LIFT && p[2] > 200));   // only the first 200 m of the ride
+    const P2 = P.slice(0, P.findIndex((p) => p[4] === ST.LIFT) + 8);
+    const w = waitJustNow(P2, LIFTS[0]);
+    expect(w).toBeGreaterThan(240);
+    expect(w).toBeLessThan(330);
+    expect(waitJustNow(day({ from: 'lodge' }).slice(0, 80), LIFTS[0])).toBe(null);
+  });
+  it('shows a lift only when two different phones reported it in the last half hour', () => {
+    const now = 1e9, m = 60e3, A = 'a'.repeat(32), B = 'b'.repeat(32), C = 'c'.repeat(32);
+    expect(liveNow([{ at: now - 5 * m, k: '77', min: 9, key: A }, { at: now - 2 * m, k: '77', min: 9, key: A }], now)).toEqual({});
+    expect(liveNow([{ at: now - 5 * m, k: '77', min: 9, key: A }, { at: now - 40 * m, k: '77', min: 3, key: B }], now)).toEqual({});
+    const out = liveNow([{ at: now - 20 * m, k: '77', min: 2, key: A }, { at: now - 5 * m, k: '77', min: 9, key: A }, { at: now - 3 * m, k: '77', min: 7, key: B }, { at: now - m, k: '77', min: 30, key: C }], now);
+    expect(out['77']).toEqual({ wait: 540, n: 3, age: 60 });   // each phone's newest: 9, 7, 30 -> middle 9 min
+  });
+  it('checks a live report', () => {
+    const ok = { resort: 'stowe', lift: '77', min: 6, key: 'a'.repeat(32) };
+    expect(cleanLive(ok)).toEqual({ ok: true, resort: 'stowe', row: { k: '77', min: 6, key: ok.key } });
+    expect(cleanLive({ ...ok, min: 45 }).error).toBe('bad wait');
+    expect(cleanLive({ ...ok, lift: '<x>' }).error).toBe('bad lift');
+    expect(cleanLive({ ...ok, key: 'me' }).error).toBe('bad key');
+  });
+  it('directions take the live wait over the usual one and say so', () => {
+    const pub = { lifts: { 77: { any: 120, n: 9, c: {} } }, now: { 77: { wait: 600, n: 3, age: 60 } } };
+    expect(currentWaits(pub, LIFTS)).toEqual({ waits: { 0: 600 }, live: { 0: 3 } });
+    expect(currentWaits({ lifts: pub.lifts }, LIFTS)).toEqual({ waits: { 0: 120 }, live: {} });
   });
 });

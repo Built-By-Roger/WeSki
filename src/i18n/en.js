@@ -1224,4 +1224,7 @@ export default {
   1723: '{0} in line over {1} rides',
   1724: 'About {0} in lift lines, measured for {1} of {2} rides.',
   1725: 'With “Include lift waits” on, it also lists how long you waited before each lift ride and the hour of day. A lift’s usual wait is shown only once at least 5 different ski days reported it.',
+  1726: '{0} wait now',
+  1727: '{0} skiers reported',
+  1728: 'Each wait is also sent as you board, so others see the line right now; those are deleted after one hour.',
 };

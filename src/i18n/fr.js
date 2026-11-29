@@ -718,4 +718,7 @@ export default {
   1723: '{0} d’attente sur {1} montées',
   1724: 'Environ {0} dans les files d’attente, mesuré sur {1} des {2} montées.',
   1725: 'Avec « Inclure l’attente aux remontées » activé, il indique aussi votre attente avant chaque montée et l’heure de la journée. L’attente habituelle d’une remontée n’est affichée qu’à partir de 5 journées de ski différentes.',
+  1726: 'attente actuelle {0}',
+  1727: 'signalé par {0} skieurs',
+  1728: 'Chaque attente est aussi envoyée à l’embarquement, pour que les autres voient la file en temps réel ; elles sont supprimées au bout d’une heure.',
 };
