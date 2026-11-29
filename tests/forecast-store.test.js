@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { HistoryStore, forecastRows, pendingRows, settlePending, mergeRows, PENDING_HOURS, toOpenMeteo, ARCHIVE_KEEP_MS, ARCHIVE_MIN_GAP_MS, HISTORY_HOURS } from '../worker/history.js';
 import { claimTotals, observationRows, pickStation, siteObservations, STATION_MAX_KM } from '../worker/observations.js';
 import { weatherResponse as weatherRaw, historyResponse as historyRaw, samePlace } from '../worker/capture.js';
+import { keepSlice, keepResort } from '../worker/capture.js';
 import { forecast, hourGrid, resolutionKm } from '../worker/weather.js';
 import { scoreForecast, SCORING_VERSION } from '../src/forecast/score/index.js';
 
@@ -679,5 +680,41 @@ describe('model resolution', () => {
     expect(resolutionKm('met', 61.2, 8.4)).toBe(2.5);
     expect(resolutionKm('met', 46.0, 7.7)).toBe(9);
     expect(resolutionKm('met', -41.1, 175.5)).toBe(9);
+  });
+});
+
+describe('the history keeper (scheduled recording of mapped mountains)', () => {
+  it('walks the list a few at a time and comes round again', () => {
+    const ids = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'], slot = 5 * 60e3;
+    expect(keepSlice(ids, 0)).toEqual(['a', 'b', 'c', 'd']);
+    expect(keepSlice(ids, slot)).toEqual(['e', 'f', 'g', 'h']);
+    expect(keepSlice(ids, 2 * slot)).toEqual(['i', 'j', 'a', 'b']);
+    const seen = new Set();
+    for (let k = 0; k < 5; k++) keepSlice(ids, k * slot).forEach((id) => seen.add(id));
+    expect(seen.size).toBe(10);
+    expect(keepSlice(['a', 'b'], 0)).toEqual(['a', 'b']);
+    expect(keepSlice([], 0)).toEqual([]);
+  });
+
+  it('records a listed mountain without anyone asking, with the hours still ahead kept for later', async () => {
+    const { env, store, storage } = fakeEnv();
+    const observe = vi.fn(async () => ({ station: null, rows: [] }));
+    const out = await keepResort(env, 'stowe', NOW, { forecastFn: async () => result(), observe, resolve });
+    expect(out).toMatchObject({ id: 'stowe', kept: true });
+    expect((await store.history(NOW)).coverage.base.hours).toBeGreaterThanOrEqual(10);
+    const pending = (await storage.get('hist')).pending.base;
+    expect(pending.length).toBeGreaterThan(20);
+    expect(pending.every((r) => r.ms + HOUR > NOW)).toBe(true);
+    // the same mountain again inside 30 minutes fetches nothing
+    const forecastFn = vi.fn(async () => result());
+    expect(await keepResort(env, 'stowe', NOW + 10 * 60e3, { forecastFn, observe, resolve })).toMatchObject({ kept: false });
+    expect(forecastFn).not.toHaveBeenCalled();
+  });
+
+  it('skips an id that is not on the resort list, and a failed source breaks nothing', async () => {
+    const { env, store } = fakeEnv();
+    expect(await keepResort(env, 'nowhere', NOW, { forecastFn: async () => result(), resolve })).toMatchObject({ kept: false, why: 'not on the resort list' });
+    expect(await keepResort(env, 'stowe', NOW, { forecastFn: async () => { throw new Error('down'); }, resolve })).toMatchObject({ kept: false, why: 'down' });
+    expect(await store.history(NOW)).toBeNull();
   });
 });

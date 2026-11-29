@@ -643,6 +643,29 @@ search (the pages themselves could not be opened from the container); 54 of 60 h
 Mount Southington, Ski Sundown, Pizol (resort uses the EchoSOS app), Saalbach and SkiWelt (report at lift stations).
 Calling has not been tried on a real phone or in the TestFlight app.
 
+## Lift waits, group seats, ski pass filter (2026-11-29, #185, #187)
+
+- **Lift waits** (`src/waits.js`, read "Lift waits" in `docs/PRIVACY_DATA.md` first): the phone measures the line before
+  each lift ride; with "Include lift waits" on (part of map help, its own consent: people who had map help on before are
+  asked once, `askLiftWaits`) the day-after summary carries [lift, minutes, hour of day]. The server keeps counts per lift
+  and hour and publishes a usual wait only from 5 ski days (`/api/waits/<id>`); directions use it (`opts.waits`) in place
+  of the fixed 2.5 minutes and the lift step shows it. **Live waits** (owner, 2026-11-29: live first, usual as the
+  fallback): with the same switch, the phone posts each wait as the skier boards (`POST /api/waits/now`), kept one hour;
+  a lift's live wait shows from 2 phones in the last 30 minutes (`now` in the same answer; the app refetches every 3
+  minutes). The preview passes only GET calls to the live server, so live reports cannot be tried there before release.
+  Until skiers have sent reports, every mountain is empty and directions behave as before.
+  Quality rules (owner, 2026-11-29): a wait is dropped when the skier stood on one spot 3 minutes away from the
+  loading point, or spent a minute inside a mapped building; a lift's own station buildings are exempt (`offLimits`:
+  Stowe's gondola barn). Live: every phone counts once; 3+ phones in 15 minutes win over older reports; a report over
+  three times the middle is left out. Details in `docs/PRIVACY_DATA.md`.
+- **Group tab "Prefer lifts that fit the whole group"** (`prefs fitGroup`, on by default): `opts.group` = member count;
+  a lift with fewer seats costs the search 5 extra minutes (`SPLIT_COST`) and its step says the group would split.
+  About a third of lifts have no seat count in OpenStreetMap (`seats: 0`) and are treated as fitting.
+- **Ski pass filter** (start screen Filters, "Ski pass"): `src/passes.json` lists the app's mountains with days on Epic,
+  Ikon, Indy and Mountain Collective for the season named there, with the source of each list. Redo it each spring and
+  autumn (passes change partners): Indy and Mountain Collective from their own sites, Ikon from its site map, Epic from
+  Wikipedia plus news (epicpass.com refuses automated clients). Add new mountains' ids when a batch is built.
+
 ## Forecast (built 2026-11-22)
 
 A Forecast tab (also a button on the start screen; behind the pass since 2026-11-23 apart from today and tomorrow at one mountain): a watchlist of any of 4,792 catalog resorts or map pins, a

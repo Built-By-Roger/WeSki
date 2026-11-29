@@ -219,6 +219,24 @@ Do these once Part C is done. Claude builds the app side at the same time.
   `https://skiwithme.builtbyroger.app/legal/privacy`. In the app's version page, put the terms link in the
   description: "Terms of use: https://skiwithme.builtbyroger.app/legal/terms".
 
+**D4b. Apple's "App Privacy" questions (the privacy label), checked 2026-11-29 against `public/legal/privacy.html`.**
+- Do: App Store Connect → SkiWithMe → **App Privacy** → Data Types. Answer "Yes, we collect data", then tick only these.
+  For every one: **not used to track you**, no advertising, no third-party sharing.
+
+  | Apple's data type | What it is in the app | Linked to the person? | Purpose |
+  | --- | --- | --- | --- |
+  | Contact Info → Email Address | sign-in | Yes | App Functionality |
+  | Purchases → Purchase History | which pass you have | Yes | App Functionality |
+  | Identifiers → User ID | the account and its code on App Store purchases | Yes | App Functionality |
+  | Location → Precise Location | position shared with your group while sharing is on | No | App Functionality |
+  | Usage Data → Product Interaction | "Help improve the maps" day summaries and lift waits (usual and live), ski-day feedback | No | App Functionality, Analytics |
+  | User Content → Other User Content | map-mistake reports | No | App Functionality |
+
+- Lift waits (added 2026-11-29) fall under the Usage Data row: no new data type. If that row is already ticked,
+  nothing changes on Apple's page.
+- Location permission: the app asks for "While Using" and "Always" (to keep recording with the screen locked). Lift
+  waits use the same permission; no new permission is requested.
+
 **D5. Tell Apple where to send "someone paid" messages.**
 - Do: SkiWithMe → App Information → **App Store Server Notifications** →
   - Production Server URL: `https://skiwithme.builtbyroger.app/api/apple/notifications`

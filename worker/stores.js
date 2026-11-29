@@ -3,9 +3,11 @@ import { DurableObject } from 'cloudflare:workers';
 import {
   sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
 } from './accounts.js';
-import { addSummary, publicTotals, CELL_M } from './evidence.js';
+import { addSummary, publicTotals, publicLiftWaits, CELL_M } from './evidence.js';
+import { liveNow, LIVE_WINDOW_S, LIVE_KEEP_S } from '../src/waits.js';
 import { HistoryStore } from './history.js';
 import { ensembleStep, ensembleRecord } from './meteoswiss.js';
+import { keepResort } from './capture.js';
 import { addFeedbackCounts, FEEDBACK_PER_NETWORK_PER_DAY } from './calibration.js';
 import { CONFIDENCE, scoreProblems } from './confidence.js';
 
@@ -25,6 +27,9 @@ export class ForecastHistory extends DurableObject {
   // can start with an underscore). The scheduled job runs its steps here, so the file reading is done by the object.
   ensembleStep(now) { return ensembleStep(this.ctx.storage, (url, init) => fetch(url, init), now); }
   ensembleFor(id, now) { return ensembleRecord(this.ctx.storage, id, now); }
+  // The history keeper (issue #186) does its fetching in one more instance, '_keeper': a Durable Object call has its own
+  // allowance of CPU time and outside requests, which the scheduled job itself does not have room for.
+  keep(id, now) { return keepResort(this.env, id, now); }
 }
 
 export class Accounts extends DurableObject {
@@ -360,6 +365,7 @@ export class ResortLog extends DurableObject {
       CREATE TABLE IF NOT EXISTS feedback (day TEXT PRIMARY KEY, ratings TEXT, tags TEXT);
       CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT);
       CREATE TABLE IF NOT EXISTS digest_due (resort TEXT PRIMARY KEY, at INTEGER);
+      CREATE TABLE IF NOT EXISTS live (at INTEGER, k TEXT, min INTEGER, key TEXT);
     `);
     // columns added for #112 (older objects have the first version of the table)
     const cols = new Set([...this.sql.exec('PRAGMA table_info(reports)')].map((r) => r.name));
@@ -398,10 +404,10 @@ export class ResortLog extends DurableObject {
   // Each upload is stored as one row in "pending"; every few minutes they are added into the totals, which are
   // kept in 1 km bands. Few storage writes, and nothing is lost if the object is unloaded in between.
   load() {
-    const t = { runs: {}, cells: {}, days: 0, daily: {} };
+    const t = { runs: {}, cells: {}, days: 0, daily: {}, waits: {} };
     for (const r of this.sql.exec('SELECT k, v FROM buckets')) {
       const v = JSON.parse(r.v);
-      if (r.k === 'meta') { t.runs = v.runs; t.days = v.days; } else if (r.k === 'daily') t.daily = v; else Object.assign(t.cells, v);
+      if (r.k === 'meta') { t.runs = v.runs; t.days = v.days; } else if (r.k === 'daily') t.daily = v; else if (r.k === 'waits') t.waits = v; else Object.assign(t.cells, v);
     }
     return t;
   }
@@ -409,7 +415,7 @@ export class ResortLog extends DurableObject {
   pendingRows() {
     return [...this.sql.exec('SELECT id, v FROM pending ORDER BY id')].map((r) => {
       const v = JSON.parse(r.v);
-      return { id: r.id, s: { runs: new Set(v.runs), cells: new Set(v.cells), day: v.day, on: v.on ?? null } };
+      return { id: r.id, s: { runs: new Set(v.runs), cells: new Set(v.cells), day: v.day, on: v.on ?? null, waits: v.waits || [] } };
     });
   }
 
@@ -418,7 +424,7 @@ export class ResortLog extends DurableObject {
     this.sql.exec('DELETE FROM seen WHERE at < ?', Date.now() - 3 * 86400e3);
     if ([...this.sql.exec('SELECT key FROM seen WHERE key = ?', s.key)].length) return { ok: true, duplicate: true };
     this.sql.exec('INSERT INTO seen VALUES (?, ?)', s.key, Date.now());
-    this.sql.exec('INSERT INTO pending (v) VALUES (?)', JSON.stringify({ runs: [...s.runs], cells: [...s.cells], day: s.day, on: s.on ?? null }));
+    this.sql.exec('INSERT INTO pending (v) VALUES (?)', JSON.stringify({ runs: [...s.runs], cells: [...s.cells], day: s.day, on: s.on ?? null, waits: s.waits?.length ? s.waits : undefined }));
     if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 5 * 60e3);
     return { ok: true };
   }
@@ -430,6 +436,8 @@ export class ResortLog extends DurableObject {
     this.sql.exec('INSERT OR REPLACE INTO buckets VALUES (?, ?)', 'meta', JSON.stringify({ runs: t.runs, days: t.days }));
     // per-day totals for the on-map share (#112): small (one row of three numbers per day), rewritten whole
     this.sql.exec('INSERT OR REPLACE INTO buckets VALUES (?, ?)', 'daily', JSON.stringify(t.daily));
+    // usual lift waits: counts per lift and hour (src/waits.js), small, rewritten whole
+    if (rows.some(({ s }) => s.waits.length)) this.sql.exec('INSERT OR REPLACE INTO buckets VALUES (?, ?)', 'waits', JSON.stringify(t.waits));
     for (const b of bands) {
       const part = {};
       for (const [c, n] of Object.entries(t.cells)) if (band(c) === b) part[c] = n;
@@ -442,6 +450,23 @@ export class ResortLog extends DurableObject {
     const t = this.load();
     for (const { s } of this.pendingRows()) addSummary(t, s);
     return publicTotals(t);
+  }
+
+  /** Usual lift waits (lifts and hours at least K_ANON ski days reached) and `now`: live waits from the last half hour. */
+  liftWaits(now = Date.now()) {
+    const t = this.load();
+    for (const { s } of this.pendingRows()) addSummary(t, s);
+    const rows = [...this.sql.exec('SELECT at, k, min, key FROM live WHERE at >= ?', now - LIVE_WINDOW_S * 1000)];
+    return { ...publicLiftWaits(t), now: liveNow(rows, now) };
+  }
+
+  /** One live wait, sent as a skier boards. Kept LIVE_KEEP_S; a phone's repeat for the same lift within 4 minutes is dropped. */
+  addLive(row, ipKey, now = Date.now()) {
+    if (!this.allow('live:' + ipKey, 120, 86400e3)) return { error: 'too_many' };
+    this.sql.exec('DELETE FROM live WHERE at < ?', now - LIVE_KEEP_S * 1000);
+    if ([...this.sql.exec('SELECT at FROM live WHERE key = ? AND k = ? AND at >= ?', row.key, row.k, now - 240e3)].length) return { ok: true, duplicate: true };
+    this.sql.exec('INSERT INTO live VALUES (?, ?, ?, ?)', now, row.k, row.min, row.key);
+    return { ok: true };
   }
 
   /** `r.dev` must already be the per-mountain hash of the phone's install id (see worker/index.js), or ''. */

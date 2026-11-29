@@ -7,9 +7,10 @@ import { applyMessage, publicState, newRoom, roomInfo, IDLE_MS } from './room.js
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sha256, SESSION_TTL_MS } from './accounts.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
 import { cleanSummary, cleanReport } from './evidence.js';
+import { cleanLive } from '../src/waits.js';
 import { fromR2 } from './maps.js';
 import { studioResponse } from './studio.js';
-import { weatherResponse, historyResponse, ENSEMBLE_STORE } from './capture.js';
+import { weatherResponse, historyResponse, ENSEMBLE_STORE, keepHistory } from './capture.js';
 import { statusResponse } from './resort-status.js';
 import { feedbackResponse, archiveExportResponse, networkOf } from './calibration.js';
 import { elevationResponse } from './elevation.js';
@@ -17,7 +18,11 @@ import { count, flush, routeKey, usageResponse, mailResponse } from './usage.js'
 // DIGEST_CRON lives in digest.js: a Worker module's named exports must be functions, classes or handlers, and
 // local workerd (wrangler dev) refuses to start on an exported string.
 import { runDigest, DIGEST_INDEX, DIGEST_CRON, isKnownResort } from './digest.js';
+import mappedPlaces from '../public/data/index.json';
 export { Accounts, ResortLog, ForecastHistory } from './stores.js';
+
+// every mountain with a map: the snow-history keeper records these on a schedule
+const MAPPED_IDS = mappedPlaces.map((p) => p.id);
 
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O/1/I/L
 const CODE_RE = /^[A-Z2-9]{6}$/;
@@ -235,6 +240,17 @@ async function api(request, env, url, ctx) {
   }
   const heat = path.match(/^\/api\/heat\/([a-z0-9-]{2,40})$/);
   if (heat && method === 'GET') return json(await resortLog(env, heat[1]).heat());
+  if (path === '/api/waits/now' && method === 'POST') {
+    const w = cleanLive(await readJson(request, 2000));
+    if (w.error) return json({ error: w.error }, 400);
+    if (!isKnownResort(w.resort)) return json({ error: 'unknown mountain' }, 400);
+    return json(await resortLog(env, w.resort).addLive(w.row, await ipKey(request, env)));
+  }
+  const waits = path.match(/^\/api\/waits\/([a-z0-9-]{2,40})$/);
+  if (waits && method === 'GET') {
+    if (!isKnownResort(waits[1])) return json({ error: 'unknown mountain' }, 404);
+    return json(await resortLog(env, waits[1]).liftWaits());
+  }
   if (path === '/api/reports' && method === 'POST') {
     const r = cleanReport(await readJson(request, 4000));
     if (r.error) return json({ error: r.error }, 400);
@@ -265,7 +281,8 @@ export async function runEnsemble(env, now = Date.now()) {
 }
 
 export default {
-  // Cron Triggers (wrangler configs "triggers"): every 5 minutes a MeteoSwiss ensemble step (worker/meteoswiss.js);
+  // Cron Triggers (wrangler configs "triggers"): every 5 minutes a MeteoSwiss ensemble step (worker/meteoswiss.js)
+  // and a step of the snow-history keeper (worker/capture.js);
   // once a day (DIGEST_CRON) the email of new map-mistake reports (worker/digest.js).
   async scheduled(controller, env, ctx) {
     const now = controller.scheduledTime || Date.now();
@@ -276,6 +293,8 @@ export default {
       return;
     }
     ctx.waitUntil(runEnsemble(env, now));
+    // the history keeper: the next few mapped mountains' forecasts go into their snow history (docs/FORECAST_HISTORY.md)
+    ctx.waitUntil(keepHistory(env, MAPPED_IDS, now).catch((e) => console.error('history keeper failed', e?.message || e)));
   },
 
   async fetch(request, env, ctx) {

@@ -43,36 +43,83 @@ async function observationsFor(site, now, observe) {
   }
 }
 
+/** Writes one fetched forecast (and, in the USA, the stations' measurements) into the resort's store.
+ *  pendingToo: also keep the forecast hours still ahead for a US resort, so its history has no gaps between recordings. */
+async function recordResult(env, listed, result, now, observe, pendingToo = false) {
+  const { lat, lon, top, base, blat, blon } = listed.place;
+  const { grid, summit, base: basePoints } = result.hours;
+  const issuedAt = Date.parse(result.issuedAt);
+  const tag = { issuedMs: issuedAt, source: result.source, model: result.model, now };
+  const observing = result.source === 'nws';
+  const [summitObs, baseObs] = await Promise.all([
+    observing ? observationsFor({ lat, lon, alt: top }, now, observe) : [],
+    observing ? observationsFor({ lat: blat, lon: blon, alt: base }, now, observe) : [],
+  ]);
+  const weather = { ...result };
+  delete weather.hours;
+  return store(env, listed.id).record({
+    id: listed.id, place: listed.place, source: result.source, model: result.model, issuedAt, fetchedAt: Date.parse(result.fetchedAt), ms0: grid[0],
+    forecast: { summit: forecastRows(summit, grid, tag), base: forecastRows(basePoints, grid, tag) }, observed: { summit: summitObs, base: baseObs }, weather,
+    pending: observing && !pendingToo ? undefined : { summit: pendingRows(summit, grid, tag), base: pendingRows(basePoints, grid, tag) },
+  }, now);
+}
+
 async function capture(env, id, url, result, now, observe, resolve) {
   try {
     const listed = await resolve(env, id, now);
     if (!listed || !samePlace(listed.place, placeFrom(url))) return;
     if (await gateClosed(listed.id, now)) return;
-    const { lat, lon, top, base, blat, blon } = listed.place;
-    const { grid, summit, base: basePoints } = result.hours;
-    const issuedAt = Date.parse(result.issuedAt);
-    const history = store(env, listed.id);
-    if (!(await history.due(now))) {
+    if (!(await store(env, listed.id).due(now))) {
       await closeGate(listed.id, now);
       return;
     }
-    const tag = { issuedMs: issuedAt, source: result.source, model: result.model, now };
-    const observing = result.source === 'nws';
-    const [summitObs, baseObs] = await Promise.all([
-      observing ? observationsFor({ lat, lon, alt: top }, now, observe) : [],
-      observing ? observationsFor({ lat: blat, lon: blon, alt: base }, now, observe) : [],
-    ]);
-    const weather = { ...result };
-    delete weather.hours;
-    const outcome = await history.record({
-      id: listed.id, place: listed.place, source: result.source, model: result.model, issuedAt, fetchedAt: Date.parse(result.fetchedAt), ms0: grid[0],
-      forecast: { summit: forecastRows(summit, grid, tag), base: forecastRows(basePoints, grid, tag) }, observed: { summit: summitObs, base: baseObs }, weather,
-      pending: observing ? undefined : { summit: pendingRows(summit, grid, tag), base: pendingRows(basePoints, grid, tag) },
-    }, now);
+    const outcome = await recordResult(env, listed, result, now, observe);
     if (outcome.recorded) await closeGate(listed.id, now);
   } catch (e) {
     console.error('history capture failed', { id, message: e.message });
   }
+}
+
+// ---- the history keeper (issue #186): records the mapped mountains on a schedule, whether or not anyone is looking
+
+/** Mountains recorded per run of the 5 minute scheduled job. 4 a run takes every mapped mountain about every 4.5 hours. */
+export const KEEP_PER_RUN = 4;
+/** The store that does the keeper's fetching (an extra ForecastHistory instance; no resort id starts with an underscore). */
+export const KEEPER_STORE = '_keeper';
+const KEEP_EVERY_MS = 5 * 60e3;
+
+/** Which ids a run takes: the list is walked in order, KEEP_PER_RUN at a time, by the run's 5 minute slot. */
+export function keepSlice(ids, now, per = KEEP_PER_RUN) {
+  if (!ids.length) return [];
+  const start = (Math.floor(now / KEEP_EVERY_MS) * per) % ids.length;
+  return [...new Set(Array.from({ length: Math.min(per, ids.length) }, (_, k) => ids[(start + k) % ids.length]))];
+}
+
+/** Fetch and record one listed resort's forecast now (runs inside the keeper's Durable Object, see ForecastHistory.keep). */
+export async function keepResort(env, id, now = Date.now(), { forecastFn = forecast, observe = siteObservations, resolve = resortPlace } = {}) {
+  try {
+    const listed = await resolve(env, id, now);
+    if (!listed) return { id, kept: false, why: 'not on the resort list' };
+    if (!(await store(env, listed.id).due(now))) return { id, kept: false, why: 'recorded in the last 30 minutes' };
+    const p = listed.place, url = new URL('https://keeper.invalid/api/weather');
+    for (const [k, v] of Object.entries({ lat: p.lat, lon: p.lon, blat: p.blat, blon: p.blon, top: Math.round(p.top), base: Math.round(p.base), tz: p.tz })) url.searchParams.set(k, v);
+    const result = await forecastFn(url, now);
+    if (result.error) return { id, kept: false, why: result.error };
+    const outcome = await recordResult(env, listed, result, now, observe, true);
+    return { id, kept: !!outcome.recorded, why: outcome.reason };
+  } catch (e) {
+    console.error('history keeper failed', { id, message: e.message });
+    return { id, kept: false, why: e.message };
+  }
+}
+
+/** One run of the keeper: the next few mapped mountains, each fetched and recorded by the keeper's Durable Object. */
+export async function keepHistory(env, ids, now = Date.now()) {
+  const keeper = store(env, KEEPER_STORE);
+  const out = await Promise.all(keepSlice(ids, now).map((id) => keeper.keep(id, now).catch((e) => ({ id, kept: false, why: e.message }))));
+  const missed = out.filter((o) => !o.kept);
+  if (missed.length) console.log('history keeper', JSON.stringify(missed));
+  return out;
 }
 
 async function lastGood(env, id, now) {

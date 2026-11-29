@@ -98,3 +98,26 @@ describe('search inside a mountain', () => {
     expect(orderItems(I.filter((i) => i.name.toLowerCase().includes('tre')), 'tre', { x: 100, y: 0 }).map((r) => r.it.name)).toEqual(['Tree House', 'Tres Amigos Glades', 'Easy Street']);
   });
 });
+
+describe('ski pass filter', () => {
+  it('keeps only the mountains on the chosen pass', () => {
+    const P = [{ id: 'a', name: 'A' }, { id: 'b', name: 'B' }];
+    const ctx = { favs: new Set(), downloaded: new Set(), passes: { epic: new Set(['b']) } };
+    expect(P.filter((r) => placeMatches(r, { pass: 'epic' }, ctx)).map((r) => r.id)).toEqual(['b']);
+    expect(P.filter((r) => placeMatches(r, { pass: 'ikon' }, ctx))).toEqual([]);
+    expect(P.filter((r) => placeMatches(r, {}, ctx))).toHaveLength(2);
+    expect(panelCount({ pass: 'epic' })).toBe(1);
+  });
+  it('the pass lists name only mountains the app has, each pass once per mountain', async () => {
+    const { readFileSync } = await import('node:fs');
+    const PASSES = JSON.parse(readFileSync(new URL('../src/passes.json', import.meta.url)));
+    const index = JSON.parse(readFileSync(new URL('../public/data/index.json', import.meta.url)));
+    const known = new Set((index.resorts || index).map((r) => r.id));
+    for (const p of PASSES.passes) {
+      const ids = PASSES.on[p.key];
+      expect(Array.isArray(ids), p.key).toBe(true);
+      expect(new Set(ids).size, p.key + ' has a mountain twice').toBe(ids.length);
+      for (const id of ids) expect(known.has(id), `${p.key}: ${id} is not a mountain in the app`).toBe(true);
+    }
+  });
+});

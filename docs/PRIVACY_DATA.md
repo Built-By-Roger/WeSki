@@ -14,7 +14,8 @@ Written 2026-11-20. The public version is `public/legal/privacy.html`; keep both
 ## Map help (opt-in, "Help improve the maps")
 
 On the phone (`flushContrib` in `src/main.js`, `daySummary` and `contribBody` in `src/contrib.js`):
-- Asked once, the first time location is turned on (`askMapHelp`): two buttons, "Yes, help improve the maps" (the
+- Asked once, the first time location is turned on (`askMapHelp`; since 2026-11-29 the text also names lift waits, see
+  "Lift waits" below): two buttons, "Yes, help improve the maps" (the
   main button) and "No thanks". Not pre-ticked: a pre-ticked box is not valid consent in the EU and UK, and several US
   state laws (Colorado, Connecticut and others) require an active opt-in for precise location. Also in More.
 - Switching on stores the time (`prefs contrib`); only days started after it are ever sent.
@@ -44,6 +45,52 @@ On the server (`ResortLog` Durable Object, one per resort, `worker/stores.js`; r
 
 Size: a busy day is a few hundred squares, about 5 kB. 10,000 ski days at one mountain fit in well under a megabyte of
 counts, since repeat visits add to the same squares.
+
+## Lift waits (opt-in inside map help, "Include lift waits", 2026-11-29)
+
+- **Consent.** The first-time question (`askMapHelp`) now names lift waits and the hour of day, so a Yes covers both
+  (`prefs contribW` holds the switch-on time; only days started after it send waits). People who had map help on before
+  were promised "never times", so they are asked once, separately (`askLiftWaits`: "Yes, include lift waits" / "No,
+  keep it as it is") and nothing is assumed. More → Privacy & map help has an "Include lift waits" switch under the
+  map-help switch; switching map help on there leaves lift waits off until that second switch is used.
+- **On the phone** (`src/waits.js` `liftWaits`): for each lift ride the tracker found, the wait is the time spent within
+  80 m of the lift's loading end before boarding. It counts only when the whole wait was seen: the skier skied up to the
+  line (so the first ride from the car park or lodge is left out), no GPS gap, and no more than 30 minutes (longer is a
+  break). The saved-day screen shows "Lift lines" from this; that part never leaves the phone.
+- **Quality rules (2026-11-29, owner's request), all on the phone before anything is sent** (`looksLikeLine`,
+  `offLimits`): a wait is dropped when the skier stayed on one spot (within 6 m) for 3 minutes while still more than
+  20 m from the loading point (waiting for a friend; standing at the front of a stopped lift still counts), or spent a
+  minute or more inside a mapped building. A lift's own station is never such a building: any building holding an end
+  of the lift line or within 35 m of it is exempt (Stowe's gondola barn; checked on all 3,354 lifts: none has its
+  loading point inside an excluded building). Not caught: singles or ski-school lanes, and someone who drifts forward
+  with the line while not really queueing.
+- **Sent** with the day-after summary as `waits`: rows of `[lift, whole minutes, hour of day 0-23]`, at most 80. The
+  lift is its OpenStreetMap id (or its name where it has none). No clock time finer than the hour, no order, no place.
+- **On the server** (`cleanSummary`, `addSummary` in `worker/evidence.js`; `addWaits`, `publicWaits` in `src/waits.js`;
+  the `waits` bucket of `ResortLog`): a ski day counts once per lift and once per lift-and-hour (weekday and weekend
+  apart), with its middle wait there, into seven bands of minutes. The rows as sent are not kept after the totals are
+  updated (they sit in `pending` for up to five minutes, like the rest of the summary).
+- **Published** at `GET /api/waits/<id>`: per lift the usual wait (the middle band) over all hours and per hour, each
+  only where at least `K_ANON` (5) different ski days reached it. The app loads it when a mountain opens and directions
+  use it in place of the general 2.5-minute allowance (`opts.waits` in `src/routing.js`).
+- **Live waits (same switch, same day).** When `LiftSense` says the skier is on a lift and a ski day is being tracked,
+  `sendLiveWait` (`src/main.js`) measures the line just finished (`waitJustNow`) and posts
+  `{resort, lift, min, key}` to `POST /api/waits/now`. `key` is 128 random bits made on the phone, new every day, so
+  one phone counts once; it is not tied to an account, the install id or the day-after summary's key. Not sent in
+  simulated-location mode. The server (`ResortLog.addLive`, table `live`) keeps a report one hour, drops a phone's
+  repeat for the same lift within 4 minutes, allows 120 a day per network, and answers `now` in `GET /api/waits/<id>`:
+  per lift the middle wait, only when at least 2 different keys reported it in the last 30 minutes (`liveNow`,
+  `LIVE_MIN`, `LIVE_WINDOW_S`). Every phone in the window counts once, with its newest report; with 3 or more phones in
+  the last 15 minutes only those are used, and with 3 or more reports one above three times the middle (and more than
+  5 minutes above it) is left out. With exactly two, the lower is shown. The owner chose live data with the usual wait as fallback (2026-11-29); the bar of two
+  phones was Claude's recommendation, not yet confirmed by the owner. What a live figure reveals: that two or more
+  unnamed opted-in skiers boarded that lift in the last half hour. The request's IP address is used only for the daily
+  rate limit, as a salted hash that changes daily, like the other map-help uploads.
+- **Why the hour is acceptable:** it is one of 24 values attached to a lift, never to a person, key or position, and it
+  is only ever published as part of a count of five or more ski days. It is still more than the old promise ("no
+  times"), which is why the wording changed to "no exact times" and existing users are asked again.
+- The terms and safety agreement (`TERMS_V`) was not bumped: the change is to an opt-in with its own question, and the
+  privacy policy's date and table were updated (2026-11-29). A lawyer's read of the policy is still recommended.
 
 ## How the counts improve the maps
 

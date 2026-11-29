@@ -9,7 +9,7 @@ app = Path("ios/App/App")
 plist = app / "Info.plist"
 info = plistlib.loads(plist.read_bytes())
 info.update({
-    "NSLocationWhenInUseUsageDescription": "Show your position on the ski map and record runs when you start tracking.",
+    "NSLocationWhenInUseUsageDescription": "Show your position on the ski map, and record your runs and lift lines when you start tracking.",
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Keep recording runs and updating your group during an active ski session while your screen is locked.",
     "UIBackgroundModes": ["location"],
     "ITSAppUsesNonExemptEncryption": False,
