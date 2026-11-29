@@ -57,6 +57,13 @@ counts, since repeat visits add to the same squares.
   80 m of the lift's loading end before boarding. It counts only when the whole wait was seen: the skier skied up to the
   line (so the first ride from the car park or lodge is left out), no GPS gap, and no more than 30 minutes (longer is a
   break). The saved-day screen shows "Lift lines" from this; that part never leaves the phone.
+- **Quality rules (2026-11-29, owner's request), all on the phone before anything is sent** (`looksLikeLine`,
+  `offLimits`): a wait is dropped when the skier stayed on one spot (within 6 m) for 3 minutes while still more than
+  20 m from the loading point (waiting for a friend; standing at the front of a stopped lift still counts), or spent a
+  minute or more inside a mapped building. A lift's own station is never such a building: any building holding an end
+  of the lift line or within 35 m of it is exempt (Stowe's gondola barn; checked on all 3,354 lifts: none has its
+  loading point inside an excluded building). Not caught: singles or ski-school lanes, and someone who drifts forward
+  with the line while not really queueing.
 - **Sent** with the day-after summary as `waits`: rows of `[lift, whole minutes, hour of day 0-23]`, at most 80. The
   lift is its OpenStreetMap id (or its name where it has none). No clock time finer than the hour, no order, no place.
 - **On the server** (`cleanSummary`, `addSummary` in `worker/evidence.js`; `addWaits`, `publicWaits` in `src/waits.js`;
@@ -73,7 +80,9 @@ counts, since repeat visits add to the same squares.
   simulated-location mode. The server (`ResortLog.addLive`, table `live`) keeps a report one hour, drops a phone's
   repeat for the same lift within 4 minutes, allows 120 a day per network, and answers `now` in `GET /api/waits/<id>`:
   per lift the middle wait, only when at least 2 different keys reported it in the last 30 minutes (`liveNow`,
-  `LIVE_MIN`, `LIVE_WINDOW_S`). The owner chose live data with the usual wait as fallback (2026-11-29); the bar of two
+  `LIVE_MIN`, `LIVE_WINDOW_S`). Every phone in the window counts once, with its newest report; with 3 or more phones in
+  the last 15 minutes only those are used, and with 3 or more reports one above three times the middle (and more than
+  5 minutes above it) is left out. With exactly two, the lower is shown. The owner chose live data with the usual wait as fallback (2026-11-29); the bar of two
   phones was Claude's recommendation, not yet confirmed by the owner. What a live figure reveals: that two or more
   unnamed opted-in skiers boarded that lift in the last half hour. The request's IP address is used only for the daily
   rate limit, as a salted hash that changes daily, like the other map-help uploads.

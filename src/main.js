@@ -1518,7 +1518,7 @@ const routeOpts = () => {
  *  the lift, whole minutes, and a random key that changes every day so one phone counts once. */
 function sendLiveWait(lift) {
   if (!prefs.get('contribW', null) || !S.tracker || S.testMode || !navigator.onLine) return;
-  const L = S.resort.lifts[lift.id], sec = waitJustNow(S.tracker.points, L, lift.down);
+  const L = S.resort.lifts[lift.id], sec = waitJustNow(S.tracker.points, L, lift.down, S.resort.buildings);
   if (sec == null) return;
   const day = new Date().toLocaleDateString('en-CA');
   let k = prefs.get('liveKey', null);
@@ -2130,7 +2130,7 @@ async function loadHistory() {
 /** Time spent in lift lines on a saved day, worked out on the phone from its own track (nothing is sent for this). */
 function liftLines(s) {
   if (!S.resort || resortOf(s) !== S.place.id || !s.points?.length) return '';
-  const w = liftWaits(s.points, S.resort.lifts);
+  const w = liftWaits(s.points, S.resort.lifts, S.resort.buildings);
   if (!w.length) return '';
   const total = w.reduce((n, x) => n + x.wait, 0), by = new Map();
   for (const x of w) { const e = by.get(x.lift) || by.set(x.lift, [0, 0]).get(x.lift); e[0] += x.wait; e[1] += 1; }
@@ -2531,7 +2531,7 @@ async function flushContrib() {
     for (const s of list) daySummary(s.points, deps, runs, cells, onCells);
     // lift waits: only with "Include lift waits" on, and only from days skied after it was switched on
     const wsince = prefs.get('contribW', null);
-    const waits = wsince ? waitRows(list.filter((s) => s.start >= wsince).flatMap((s) => liftWaits(s.points, S.resort.lifts))) : [];
+    const waits = wsince ? waitRows(list.filter((s) => s.start >= wsince).flatMap((s) => liftWaits(s.points, S.resort.lifts, S.resort.buildings))) : [];
     const key = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
     // on: how many 20 m squares on the shown runs were skied (a count only, never which squares), so the server can
     // tell what share of the skiing was on the drawn runs (#112)

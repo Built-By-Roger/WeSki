@@ -19,6 +19,13 @@ export const LIVE_WINDOW_S = 30 * 60; // a live wait is built from reports this 
 export const LIVE_MIN = 2;            // and shown only when this many different phones reported the lift
 export const LIVE_KEEP_S = 60 * 60;   // the server deletes a live report after this long
 export const LIFT_KEY_RE = /^(\d{1,15}|n:[^\u0000-\u001f<>]{1,50})$/;
+const STALL_S = 180;                  // on one spot for this long, while still
+const STALL_NEAR_M = 20;              //   further than this from the loading point, is standing about, not queueing
+const STALL_GAIN_M = 6;               // "one spot" means within this distance (GPS wobbles a few metres)
+const INDOOR_S = 60;                  // this long inside a building that is not the lift's station: not a line
+const STATION_M = 35;                 // a building this close to an end of the lift line is its station
+export const LIVE_FRESH_S = 15 * 60;  // with LIVE_FRESH_N phones this recent, older reports are left out
+export const LIVE_FRESH_N = 3;
 const LEAVE_S = 25;                   // riding out of the loading area, taken off a live wait
 const MATCH_M = 60;                   // a ride's middle must be this close to a lift line to be that lift
 const ARRIVE_S = 90;                  // the skier must have been skiing this shortly before reaching the line
@@ -32,7 +39,7 @@ export const liftKey = (l) => (l.osm ? String(l.osm) : 'n:' + String(l.name || '
  * the skier skied up to the loading end, stayed within WAIT_BASE_M of it with no GPS gap, and boarded within
  * WAIT_MAX_S. The first ride of the day from the car park or lodge is therefore left out (nobody skied up to it).
  */
-export function liftWaits(P, lifts) {
+export function liftWaits(P, lifts, buildings = []) {
   const out = [];
   if (!P || P.length < 3 || !lifts?.length) return out;
   for (const ride of computeStats(P).lifts) {
@@ -47,7 +54,7 @@ export function liftWaits(P, lifts) {
       const tx = q[q.length - 2], ty = q[q.length - 1];
       if (Math.hypot(a[1] - tx, a[2] - ty) < Math.hypot(a[1] - bx, a[2] - by)) { bx = tx; by = ty; }
     }
-    const wait = waitBefore(P, ride.i0, bx, by);
+    const wait = waitBefore(P, ride.i0, bx, by, offLimits(buildings, L));
     if (wait == null) continue;
     out.push({ lift: best, key: liftKey(L), wait: Math.round(wait), t: a[0] });
   }
@@ -55,7 +62,7 @@ export function liftWaits(P, lifts) {
 }
 
 /** Seconds spent within WAIT_BASE_M of the loading end (bx, by) up to point i, or null when the whole wait was not seen. */
-function waitBefore(P, i, bx, by) {
+function waitBefore(P, i, bx, by, indoors = []) {
   const near = (p) => Math.hypot(p[1] - bx, p[2] - by) <= WAIT_BASE_M;
   if (!near(P[i])) return null;                             // the ride was picked up part-way: its start was not seen
   let k = i;
@@ -71,7 +78,54 @@ function waitBefore(P, i, bx, by) {
   }
   if (!skied) return null;
   const wait = (P[i][0] - P[k][0]) / 1000;
-  return wait < 0 || wait > WAIT_MAX_S ? null : wait;
+  if (wait < 0 || wait > WAIT_MAX_S) return null;
+  if (!looksLikeLine(P, k, i, bx, by, indoors)) return null;
+  return wait;
+}
+
+/**
+ * Was the time between points k and i spent in a lift line, not standing about? Two checks:
+ * - a line shuffles forward: someone more than STALL_NEAR_M from the loading point who stays on one spot (within
+ *   STALL_GAIN_M) for STALL_S was waiting for a friend or adjusting boots, not queueing. Standing at the front is fine
+ *   (a stopped lift);
+ * - nobody queues indoors: INDOOR_S or more inside a building that is not this lift's own station means a lodge stop.
+ */
+function looksLikeLine(P, k, i, bx, by, indoors) {
+  let inT = 0, a = k;
+  for (let j = k; j <= i; j++) {
+    const p = P[j];
+    if (j > k && indoors.some((b) => inPoly(b, p[1], p[2]))) { inT += p[0] - P[j - 1][0]; if (inT >= INDOOR_S * 1000) return false; }
+    // the newest point at least STALL_S before this one; has the skier stayed on one spot ever since?
+    while (a + 1 <= j && p[0] - P[a + 1][0] >= STALL_S * 1000) a++;
+    if (p[0] - P[a][0] < STALL_S * 1000 || Math.hypot(p[1] - bx, p[2] - by) <= STALL_NEAR_M) continue;
+    let moved = false;
+    for (let m = a + 1; m <= j && !moved; m++) moved = Math.hypot(P[m][1] - P[a][1], P[m][2] - P[a][2]) > STALL_GAIN_M;
+    if (!moved) return false;
+  }
+  return true;
+}
+
+function inPoly(q, x, y) {
+  let inside = false;
+  for (let a = 0, b = q.length - 2; a < q.length; b = a, a += 2) {
+    if ((q[a + 1] > y) !== (q[b + 1] > y) && x < ((q[b] - q[a]) * (y - q[a + 1])) / (q[b + 1] - q[a + 1]) + q[a]) inside = !inside;
+  }
+  return inside;
+}
+
+/**
+ * The buildings a wait at lift L may not pass through: every mapped building except the lift's own stations. A station
+ * is a building the lift line runs into or out of (Stowe's gondola leaves from a barn; many gondolas and trams load
+ * indoors): one that holds either end of the line, or stands within STATION_M of it. Returns their outlines.
+ */
+export function offLimits(buildings, L) {
+  const q = L.pts, ends = [[q[0], q[1]], [q[q.length - 2], q[q.length - 1]]];
+  const station = (b) => ends.some(([ex, ey]) => {
+    if (inPoly(b, ex, ey)) return true;
+    for (let a = 0; a < b.length; a += 2) if (Math.hypot(b[a] - ex, b[a + 1] - ey) <= STATION_M) return true;
+    return false;
+  });
+  return (buildings || []).map((b) => b.pts).filter((b) => b?.length >= 6 && !station(b));
 }
 
 /**
@@ -79,7 +133,7 @@ function waitBefore(P, i, bx, by) {
  * track so far. Looks back up to five minutes for the last point still at the loading end and measures the line before
  * it, less the few seconds it takes to ride out of the loading area. Returns seconds, or null when it was not seen whole.
  */
-export function waitJustNow(P, L, down = false) {
+export function waitJustNow(P, L, down = false, buildings = []) {
   if (!P || P.length < 3 || !L?.pts) return null;
   const q = L.pts, top = down && L.both;
   const bx = top ? q[q.length - 2] : q[0], by = top ? q[q.length - 1] : q[1];
@@ -88,7 +142,7 @@ export function waitJustNow(P, L, down = false) {
     if (P[i][5]) return null;
     // the last point at the loading end that is not already marked as riding
     if (P[i][4] === ST.LIFT || Math.hypot(P[i][1] - bx, P[i][2] - by) > WAIT_BASE_M) continue;
-    const w = waitBefore(P, i, bx, by);
+    const w = waitBefore(P, i, bx, by, offLimits(buildings, L));
     return w == null ? null : Math.max(0, Math.round(w - LEAVE_S));
   }
   return null;
@@ -97,7 +151,7 @@ export function waitJustNow(P, L, down = false) {
 /**
  * Live waits from the reports of the last LIVE_WINDOW_S seconds. rows: [{at ms, k lift key, min, key phone's day key}].
  * A lift is given only when at least LIVE_MIN different phones reported it; each phone counts once, with its newest
- * report. Returns {lift key: {wait seconds (middle report), n phones, age seconds since the newest}}.
+ * report. All of them are used: the answer is the middle wait. Returns {lift key: {wait seconds (middle report), n phones, age seconds since the newest}}.
  */
 export function liveNow(rows, now = Date.now()) {
   const by = new Map();
@@ -109,7 +163,12 @@ export function liveNow(rows, now = Date.now()) {
   const out = {};
   for (const [k, m] of by) {
     if (m.size < LIVE_MIN) continue;
-    const list = [...m.values()];
+    let list = [...m.values()];
+    // a busy lift: the last quarter of an hour alone says more than the last half hour
+    const fresh = list.filter((r) => now - r.at <= LIVE_FRESH_S * 1000);
+    if (fresh.length >= LIVE_FRESH_N) list = fresh;
+    // one report far from the rest (someone who stood about in a way the phone could not tell) is left out
+    if (list.length >= 3) { const mid = median(list.map((r) => r.min)); list = list.filter((r) => r.min <= Math.max(3 * mid, mid + 5)); }
     out[k] = { wait: median(list.map((r) => r.min)) * 60, n: list.length, age: Math.max(0, Math.round((now - Math.max(...list.map((r) => r.at))) / 1000)) };
   }
   return out;

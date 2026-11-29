@@ -654,6 +654,10 @@ Calling has not been tried on a real phone or in the TestFlight app.
   a lift's live wait shows from 2 phones in the last 30 minutes (`now` in the same answer; the app refetches every 3
   minutes). The preview passes only GET calls to the live server, so live reports cannot be tried there before release.
   Until skiers have sent reports, every mountain is empty and directions behave as before.
+  Quality rules (owner, 2026-11-29): a wait is dropped when the skier stood on one spot 3 minutes away from the
+  loading point, or spent a minute inside a mapped building; a lift's own station buildings are exempt (`offLimits`:
+  Stowe's gondola barn). Live: every phone counts once; 3+ phones in 15 minutes win over older reports; a report over
+  three times the middle is left out. Details in `docs/PRIVACY_DATA.md`.
 - **Group tab "Prefer lifts that fit the whole group"** (`prefs fitGroup`, on by default): `opts.group` = member count;
   a lift with fewer seats costs the search 5 extra minutes (`SPLIT_COST`) and its step says the group would split.
   About a third of lifts have no seat count in OpenStreetMap (`seats: 0`) and are treated as fitting.
