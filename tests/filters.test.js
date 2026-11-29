@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { regionParts, regionChoices, inRegion, sizeOf, vertOf, placeMatches, panelCount, sortPlaces, liftGroup, isGroomed, itemMatches, orderItems } from '../src/filters.js';
+import { regionParts, regionChoices, inRegion, dropOf, placeMatches, panelCount, sortPlaces, liftGroup, isGroomed, itemMatches, orderItems } from '../src/filters.js';
 
 const P = [
   { id: 'stowe', name: 'Stowe', region: 'Vermont, USA', trails: 116, top: 1339, base: 390, available: true, checked: true },
@@ -31,12 +31,9 @@ describe('regions', () => {
 describe('mountain filters', () => {
   const ctx = { favs: new Set(['cat']), downloaded: new Set(['stowe']), imperial: true };
   const ids = (f) => P.filter((r) => placeMatches(r, f, ctx)).map((r) => r.id);
-  it('size and vertical bands', () => {
-    expect(P.map(sizeOf)).toEqual(['l', 's', 'l', 'm', null]);
-    expect(vertOf(P[0], true)).toBe('hi');       // 949 m = 3,114 ft
-    expect(vertOf(P[1], true)).toBe('mid');      // 305 m = 1,001 ft
-    expect(vertOf(P[1], false)).toBe('mid');
-    expect(vertOf(P[4], true)).toBe(null);
+  it('vertical drop', () => {
+    expect(dropOf(P[0])).toBe(P[0].top - P[0].base);
+    expect(dropOf(P[4])).toBe(null);
   });
   it('each filter narrows the list, and they combine', () => {
     expect(ids({})).toEqual(['stowe', 'cat', 'zer', 'auto', 'soon']);
@@ -44,13 +41,13 @@ describe('mountain filters', () => {
     expect(ids({ fav: true })).toEqual(['cat']);
     expect(ids({ downloaded: true })).toEqual(['stowe']);
     expect(ids({ checked: true })).toEqual(['stowe', 'cat', 'zer']);
-    expect(ids({ size: 'l' })).toEqual(['stowe', 'zer']);
-    expect(ids({ size: 'l', region: 'c:USA' })).toEqual(['stowe']);
-    expect(ids({ vert: 'hi' })).toEqual(['stowe', 'zer']);
+    expect(ids({ vmin: 900 })).toEqual(['stowe', 'zer']);
+    expect(ids({ vmin: 900, region: 'c:USA' })).toEqual(['stowe']);
+    expect(ids({ vmin: 0 })).toEqual(ids({}));
+    expect(ids({ vmin: P[1].top - P[1].base })).toContain('cat');      // "at least": its own drop passes
   });
-  it('a mountain with no map yet never passes a size, vertical or checked filter', () => {
-    expect(ids({ size: 's' })).not.toContain('soon');
-    expect(ids({ vert: 'lo' })).not.toContain('soon');
+  it('a mountain with no map yet never passes a vertical or checked filter', () => {
+    expect(ids({ vmin: 50 })).not.toContain('soon');
     expect(ids({ checked: true })).not.toContain('soon');
   });
   it('counts the choices set in the panel', () => {

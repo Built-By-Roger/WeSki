@@ -41,20 +41,11 @@ export function inRegion(r, choice) {
   return parts.some((p) => p.state === state && p.country === country);
 }
 
-export const SIZES = ['s', 'm', 'l'];
-/** Size by the number of named runs: small under 40, medium 40 to 99, big 100 or more. */
-export const sizeOf = (r) => (Number.isFinite(r.trails) ? (r.trails < 40 ? 's' : r.trails < 100 ? 'm' : 'l') : null);
-
-export const VERTS = ['lo', 'mid', 'hi'];
-/** Vertical drop band. The edges are round numbers in the reader's own units: 1,000 and 2,500 ft, or 300 and 750 m. */
-export function vertOf(r, imperial) {
-  if (!Number.isFinite(r.top) || !Number.isFinite(r.base)) return null;
-  const v = r.top - r.base, [a, b] = imperial ? [304.8, 762] : [300, 750];
-  return v < a ? 'lo' : v < b ? 'mid' : 'hi';
-}
+/** Vertical drop in metres (top minus base), or null where the index has no heights (a map still to come). */
+export const dropOf = (r) => (Number.isFinite(r.top) && Number.isFinite(r.base) ? r.top - r.base : null);
 
 /** Does a mountain pass the start screen's search text and filters?
- *  f: { q, fav, downloaded, checked, region, size, vert }; ctx: { favs: Set, downloaded: Set, imperial }. */
+ *  f: { q, fav, downloaded, checked, region, vmin (least vertical drop, metres) }; ctx: { favs: Set, downloaded: Set }. */
 export function placeMatches(r, f, ctx = {}) {
   const q = (f.q || '').trim().toLowerCase();
   if (q && !r.name.toLowerCase().includes(q) && !String(r.region || '').toLowerCase().includes(q)) return false;
@@ -62,13 +53,12 @@ export function placeMatches(r, f, ctx = {}) {
   if (f.downloaded && !ctx.downloaded?.has(r.id)) return false;
   if (f.checked && !(r.available && r.checked)) return false;
   if (!inRegion(r, f.region)) return false;
-  if (f.size && sizeOf(r) !== f.size) return false;
-  if (f.vert && vertOf(r, ctx.imperial) !== f.vert) return false;
+  if (f.vmin > 0 && !(dropOf(r) >= f.vmin)) return false;
   return true;
 }
 
 /** How many of the Filters panel's choices are set (the number on the Filters button). */
-export const panelCount = (f) => (f.region ? 1 : 0) + (f.size ? 1 : 0) + (f.vert ? 1 : 0) + (f.sort ? 1 : 0);
+export const panelCount = (f) => (f.region ? 1 : 0) + (f.vmin > 0 ? 1 : 0) + (f.sort ? 1 : 0);
 
 /** Order for the mountain list. rows: [{ r, i, d }] (i: usual position, d: km away or 0).
  *  sort: '' (last visited, favourites, ready maps, usual order), 'near', 'name', 'runs', 'vert'. */

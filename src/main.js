@@ -99,7 +99,7 @@ const S = {
   pin: null,
   tab: 'map', sheet: null,
   favs: new Set(prefs.get('favorites', [])), favOnly: false, nearMe: null,
-  mf: { downloaded: false, checked: false, region: '', size: '', vert: '', sort: '' }, mfOpen: false,   // start-screen filters
+  mf: { downloaded: false, checked: false, region: '', vmin: 0, sort: '' }, mfOpen: false,   // start-screen filters
   sf: { kind: 'all', cls: [], glade: false, groom: false, lit: false, lg: '' }, sfOpen: false,                      // filters of a mountain's own search
   player: null,
 };
@@ -600,7 +600,7 @@ function renderResortList(q) {
   $('#hist-btn').classList.toggle('on', !!S.histOnly);
   if (S.histOnly) { renderDayList(q); return; }
   const f = { q, fav: S.favOnly, ...S.mf };
-  const ctx = { favs: S.favs, downloaded: new Set(Object.keys(offlineMaps())), imperial: imp() };
+  const ctx = { favs: S.favs, downloaded: new Set(Object.keys(offlineMaps())) };
   let list = PLACES.filter((r) => placeMatches(r, f, ctx));
   const near = S.nearMe;
   const dist = (r) => (near ? kmBetween(near.lat, near.lon, r.lat, r.lon) : 0);
@@ -609,7 +609,7 @@ function renderResortList(q) {
   // keeps its tag but takes its place by distance), and without either the last mountain visited comes first, then
   // favourites, then ready maps, in the usual order.
   list = sortPlaces(list.map((r, i) => ({ r, i, d: dist(r) })), S.mf.sort || (near ? 'near' : ''), { last, favs: S.favs });
-  const filtered = S.favOnly || S.mf.downloaded || S.mf.checked || S.mf.region || S.mf.size || S.mf.vert;
+  const filtered = S.favOnly || S.mf.downloaded || S.mf.checked || S.mf.region || S.mf.vmin > 0;
   renderStartFilters(filtered ? list.length : null);
   const away = (km) => (imp() ? `${Math.round(km / 1.609).toLocaleString()} mi` : `${Math.round(km).toLocaleString()} km`);
   $('#near-btn').classList.toggle('on', !!near);
@@ -633,19 +633,26 @@ function renderStartFilters(count) {
   more.classList.toggle('hidden', hist || !S.mfOpen);
   if (!hist && S.mfOpen) {
     const chip = (k, v, label, on = S.mf[k] === v) => `<button class="fchip${on ? ' on' : ''}" data-act="mf-set" data-k="${k}" data-v="${v}">${label}</button>`;
-    const ft = (m) => `${Math.round(m * 3.28084).toLocaleString()} ft`, [lo, hi] = imp() ? [ft(304.8), ft(762)] : ['300 m', '750 m'];
+    const vs = vertSlider();
     const regions = regionChoices(PLACES).map((c) => `<optgroup label="${esc(c.country)}"><option value="c:${esc(c.country)}"${S.mf.region === 'c:' + c.country ? ' selected' : ''}>${t('All of {0}', esc(c.country))} (${c.n})</option>${c.states.map((st) => { const v = `s:${st.name}|${c.country}`; return `<option value="${esc(v)}"${S.mf.region === v ? ' selected' : ''}>${esc(st.name)} (${st.n})</option>`; }).join('')}</optgroup>`).join('');
     // not redrawn while the region list is open under the finger
     const html = `<div class="frow"><span class="flab">${t('Region')}</span><select id="f-region" class="fsel${S.mf.region ? ' on' : ''}" translate="no"><option value="">${t('Anywhere')}</option>${regions}</select></div>
-      <div class="frow"><span class="flab">${t('Size')}</span><div class="fchips">${chip('size', 's', t('Under 40 runs'))}${chip('size', 'm', t('40 to 99 runs'))}${chip('size', 'l', t('100+ runs'))}</div></div>
-      <div class="frow"><span class="flab">${t('Vertical drop')}</span><div class="fchips">${chip('vert', 'lo', t('Under {0}', lo))}${chip('vert', 'mid', `${lo.replace(/ (ft|m)$/, '')}–${hi}`)}${chip('vert', 'hi', t('Over {0}', hi))}</div></div>
+      <div class="frow"><span class="flab">${t('Minimum vertical drop')} <b id="f-vmin-v"></b></span><input id="f-vmin" class="fslide" type="range" min="0" max="${vs.max}" step="${vs.step}" aria-label="${t('Minimum vertical drop')}"></div>
       <div class="frow"><span class="flab">${t('Sort by')}</span><div class="fchips">${chip('sort', '', t('Suggested'), !S.mf.sort && !S.nearMe)}${chip('sort', 'near', t('Nearest'), !S.mf.sort && !!S.nearMe)}${chip('sort', 'name', t('Name'))}${chip('sort', 'runs', t('Most runs'))}${chip('sort', 'vert', t('Biggest vertical'))}</div></div>`;
     if (more.dataset.h !== html) { more.dataset.h = html; more.innerHTML = html; }
+    // the slider's place and its reading are set apart from the drawing, so the panel is not redrawn under the finger
+    const sl = $('#f-vmin'), val = String(Math.min(vs.max, Math.round(S.mf.vmin / vs.unit / vs.step) * vs.step));
+    if (sl.value !== val) sl.value = val;
+    sl.style.setProperty('--f', `${(+val / vs.max) * 100}%`);
+    $('#f-vmin-v').textContent = +val ? `${(+val).toLocaleString()} ${vs.label}` : t('Any');
   }
   const c = $('#start-count');
   c.classList.toggle('hidden', hist || (count == null && !n));
   c.innerHTML = `<span>${count == null ? '' : count === 1 ? t('1 mountain') : t('{0} mountains', count.toLocaleString())}</span><button data-act="mf-clear">${t('Clear filters')}</button>`;
 }
+
+/** The minimum-vertical slider in the reader's units: 0 to 4,000 ft in steps of 250, or 0 to 1,200 m in steps of 50. */
+const vertSlider = () => (imp() ? { max: 4000, step: 250, unit: 0.3048, label: 'ft' } : { max: 1200, step: 50, unit: 1, label: 'm' });
 
 /** Home screen "History": every saved ski day on this phone, newest first, any mountain. */
 async function renderDayList(q) {
@@ -2914,6 +2921,7 @@ function onInput(e) {
   const t = e.target;
   if (t.id?.startsWith('fc-')) { fcUi.onInput(t, e.type); return; }
   if (t.id === 'f-search') { if (e.type === 'input') { S.searchQ = t.value; $('#search-list').innerHTML = searchResults(); } return; } // not on blur: that would redraw under the tap
+  if (t.id === 'f-vmin') { S.mf.vmin = +t.value * vertSlider().unit; renderResortList(); return; }
   if (t.id === 'f-region') { if (e.type === 'change') { S.mf.region = t.value; renderResortList(); } return; }
   if (t.id === 'f-resort') { if (e.type === 'input') renderResortList(t.value); return; } // not on blur: that would redraw under the tap
   if (t.id === 'f-lang') { if (e.type === 'change') setLang(t.value); return; }
@@ -3011,10 +3019,10 @@ async function onClick(e) {
       renderResortList(); break;
     case 'mf-set':
       if (d.k === 'sort' && d.v === 'near') { S.mf.sort = ''; if (!S.nearMe) nearMe(); else renderResortList(); break; }
-      if (d.k === 'sort' && d.v === '') { S.mf.sort = ''; S.nearMe = null; renderResortList(); break; }
-      S.mf[d.k] = S.mf[d.k] === d.v ? '' : d.v; renderResortList(); break;
-    case 'mf-clear': S.favOnly = false; Object.assign(S.mf, { downloaded: false, checked: false, region: '', size: '', vert: '', sort: '' }); renderResortList(); break;
-    case 'near-me': S.histOnly = false; nearMe(); break;
+      // any other order switches "Near me" off: the two would disagree about what the list shows
+      S.mf.sort = d.k === 'sort' && S.mf.sort !== d.v ? d.v : ''; S.nearMe = null; renderResortList(); break;
+    case 'mf-clear': S.favOnly = false; Object.assign(S.mf, { downloaded: false, checked: false, region: '', vmin: 0, sort: '' }); renderResortList(); break;
+    case 'near-me': S.histOnly = false; S.mf.sort = ''; nearMe(); break;
     case 'start-hist': S.histOnly = !S.histOnly; if (S.histOnly) { S.favOnly = false; S.nearMe = null; S.allDays = null; S.mfOpen = false; } renderResortList(); break;
     case 'start-day': openDay(d.r, d.id); break;
     case 'start-join': startJoinAsk(); break;

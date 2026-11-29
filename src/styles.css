@@ -1005,3 +1005,12 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
 .fpanel { margin-top: 8px; padding: 10px 12px 12px; border-radius: 16px; border: 1px solid var(--edge2); background: var(--card); }
 .fpanel .fchip { padding: 6px 11px; font-size: 14px; }
 .fpanel .fdone { display: block; margin: 12px 0 0 auto; }
+
+/* minimum vertical drop: a slider, its reading beside the label */
+.flab b { margin-left: 6px; color: var(--teal); letter-spacing: 0; text-transform: none; font-size: 13px; }
+.fslide { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 34px; margin: 0; padding: 0; background: transparent; touch-action: pan-y; }
+.fslide::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--teal) var(--f, 0%), var(--edge2) var(--f, 0%)); }
+.fslide::-moz-range-track { height: 6px; border-radius: 3px; background: var(--edge2); }
+.fslide::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--teal); }
+.fslide::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; border: 2px solid #fff; background: var(--teal); box-shadow: 0 1px 5px rgba(0, 0, 0, .45); }
+.fslide::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; background: var(--teal); box-shadow: 0 1px 5px rgba(0, 0, 0, .45); }
