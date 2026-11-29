@@ -6,6 +6,7 @@ import {
 import { addSummary, publicTotals, CELL_M } from './evidence.js';
 import { HistoryStore } from './history.js';
 import { ensembleStep, ensembleRecord } from './meteoswiss.js';
+import { keepResort } from './capture.js';
 import { addFeedbackCounts, FEEDBACK_PER_NETWORK_PER_DAY } from './calibration.js';
 import { CONFIDENCE, scoreProblems } from './confidence.js';
 
@@ -25,6 +26,9 @@ export class ForecastHistory extends DurableObject {
   // can start with an underscore). The scheduled job runs its steps here, so the file reading is done by the object.
   ensembleStep(now) { return ensembleStep(this.ctx.storage, (url, init) => fetch(url, init), now); }
   ensembleFor(id, now) { return ensembleRecord(this.ctx.storage, id, now); }
+  // The history keeper (issue #186) does its fetching in one more instance, '_keeper': a Durable Object call has its own
+  // allowance of CPU time and outside requests, which the scheduled job itself does not have room for.
+  keep(id, now) { return keepResort(this.env, id, now); }
 }
 
 export class Accounts extends DurableObject {
