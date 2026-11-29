@@ -5,18 +5,18 @@
 //                                                     run the checks, upload it to the preview, commit the config
 //                                                     changes on the branch studio/<id> and open or update its pull request
 //   node tools/studio_run.mjs <id> check               only run the checks on the live map
+//   node tools/studio_run.mjs <id> fail <why>          mark the run failed (the workflow, when a step before this fails)
 //
 // It reports every step to R2 studio/status/<id>.json, which the Studio page reads. It never uploads to the live map:
 // that is the owner's Publish button (worker/studio.js). Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (R2), and
 // for the pull request GH_TOKEN and GITHUB_REPOSITORY. Outside requests use the User-Agent weski-build.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { gzipSync, gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { applyEdits, describeEdit } from '../src/studio/apply.js';
 
 const [id, mode = 'build', editsKey = ''] = process.argv.slice(2);
-if (!/^[a-z0-9-]{2,60}$/.test(id || '') || !['build', 'check'].includes(mode)) throw new Error('usage: node tools/studio_run.mjs <id> build <edits key> | check');
+if (!/^[a-z0-9-]{2,60}$/.test(id || '') || !['build', 'check', 'fail'].includes(mode)) throw new Error('usage: node tools/studio_run.mjs <id> build <edits key> | check | fail <why>');
 const WORK = process.env.PIPE_WORK || '/tmp/weski-pipe';
 const RUN_URL = process.env.GITHUB_RUN_ID ? `https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : null;
 const TOKEN = process.env.CLOUDFLARE_API_TOKEN || 'proxy-injected';
@@ -41,7 +41,8 @@ function r2put(key, buf, type = 'application/octet-stream') {
 }
 
 // ---------------------------------------------------------------- status the page shows
-const status = { ...(JSON.parse(r2get(`studio/status/${id}.json`) || '{}')), mode, edits: editsKey, run: RUN_URL, steps: [] };
+const prior = JSON.parse(r2get(`studio/status/${id}.json`) || '{}');
+const status = mode === 'fail' ? { ...prior, run: RUN_URL } : { ...prior, mode, edits: editsKey, run: RUN_URL, steps: [] };
 const say = (state, extra = {}) => {
   Object.assign(status, extra, { state, updated: Date.now() });
   try { r2put(`studio/status/${id}.json`, JSON.stringify(status), 'application/json'); } catch (e) { console.error('status not written:', e.message); }
@@ -80,6 +81,7 @@ function checks() {
 }
 
 async function main() {
+  if (mode === 'fail') { say('failed', { why: editsKey || 'the rebuild could not start', edits: status.edits }); return; }
   const inR2 = JSON.parse(readFileSync('public/data/r2.json', 'utf8')).ids.includes(id);
   if (inR2 && !existsSync(`public/data/${id}/resort.json`)) { step('Downloading the live map'); sh('node', ['tools/maps_r2.mjs', 'pull', id]); }
 
@@ -101,17 +103,10 @@ async function main() {
   status.applied = applied.map((e) => describeEdit(e));
   status.skipped = skipped.map((s) => `${describeEdit(s.edit)}: ${s.why}`);
 
-  // the OpenStreetMap extract of the last Studio rebuild, so a rebuild changes only what the owner edited (a fresh
-  // download would also bring in everything OpenStreetMap changed since); the first Studio rebuild downloads it
-  step('Getting the OpenStreetMap extract');
-  const osm = join(WORK, `${id}.osm`), box = `${osm}.box`;
-  const cached = r2get(`studio/osm/${id}.osm.gz`), cachedBox = r2get(`studio/osm/${id}.osm.box`);
-  if (cached && cachedBox) { writeFileSync(osm, gunzipSync(cached)); writeFileSync(box, cachedBox); status.osm = 'the same extract as the last Studio rebuild'; }
-  else status.osm = 'downloaded fresh from OpenStreetMap (first Studio rebuild of this mountain)';
-
-  step('Rebuilding the mountain (a few minutes)');
-  sh('python3', ['tools/pipeline.py', id, '--work', WORK, '--no-cards'], { env: { ...process.env, PIPE_WORK: WORK } });
-  if (!cached && existsSync(osm)) { r2put(`studio/osm/${id}.osm.gz`, gzipSync(readFileSync(osm))); if (existsSync(box)) r2put(`studio/osm/${id}.osm.box`, readFileSync(box)); }
+  // always the newest OpenStreetMap data, as any rebuild of the mountain gets (an older saved extract would undo map
+  // fixes made since, in OpenStreetMap or by another rebuild)
+  step('Rebuilding the mountain from the newest app and map data (a few minutes)');
+  sh('python3', ['tools/pipeline.py', id, '--work', WORK, '--no-cards', '--fresh-osm'], { env: { ...process.env, PIPE_WORK: WORK } });
   const card = existsSync(`tools/cards/${id}.md`) ? readFileSync(`tools/cards/${id}.md`, 'utf8') : '';
 
   step('Running the checks');

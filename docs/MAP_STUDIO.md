@@ -40,8 +40,8 @@ pressing Publish is the approval. Everything else still follows `docs/DEVELOPMEN
    draft as you go, so closing the tab loses nothing and the other owner sees them.
 3. **Save and rebuild.** Starts the "Map Studio" GitHub workflow (`.github/workflows/studio.yml`,
    `tools/studio_run.mjs`): it applies the edits to `tools/resorts/<id>.json` (`src/studio/apply.js`), rebuilds the
-   mountain with `tools/pipeline.py` on the same OpenStreetMap extract as the last Studio rebuild (kept in R2
-   `studio/osm/`, so nothing else on the map changes), runs the checks, puts the result on the **preview** (R2
+   mountain with `tools/pipeline.py` from the newest app code (`main`) and the newest OpenStreetMap data, exactly as any
+   other rebuild would, runs the checks, puts the result on the **preview** (R2
    `preview/data/<id>/`) and records the config change on the branch `studio/<id>` with a pull request. It takes about 5
    to 15 minutes; the status line follows each step. Edits that could not be applied are listed. If the rebuild fails,
    the page offers to load the edits back.
@@ -56,6 +56,12 @@ pressing Publish is the approval. Everything else still follows `docs/DEVELOPMEN
    config on GitHub still holds the later edits: redo or reverse them in the Studio, or ask Claude.
 6. **Trail maps.** Upload the resort's own trail map (jpg, png, webp or pdf, up to 15 MB) to keep it next to the map
    while tracing. It is stored in R2 `studio/trailmaps/<id>/` and served only to owners (it is the resort's copyright).
+
+**Always the newest app.** The workflow and every tool it runs come from `main`; earlier unpublished Studio edits of a
+mountain are carried over by merging `main` into their `studio/<id>` branch (if they no longer fit, the run stops and
+says so). The page itself never uses the app's offline copies of map files (`public/sw.js` leaves the Studio alone), so
+"Live map" is always what is live now. A rebuild downloads OpenStreetMap afresh, so other recent OpenStreetMap changes
+to that mountain come in with your edits: look over the preview before publishing.
 
 ## Owner setup (once)
 

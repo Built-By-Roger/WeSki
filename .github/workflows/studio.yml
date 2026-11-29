@@ -61,7 +61,9 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.STUDIO_GITHUB_TOKEN || github.token }}
 
-      - name: Continue from earlier unpublished Studio edits of this mountain
+      # The rebuild always uses the newest app: the workflow file and tools come from main (the Worker starts it on main),
+      # and earlier unpublished Studio edits of this mountain are carried over by merging main into their branch.
+      - name: Continue from earlier unpublished Studio edits of this mountain, on the newest main
         if: inputs.mode == 'build'
         env:
           ID: ${{ inputs.id }}
@@ -72,7 +74,7 @@ jobs:
             git checkout -B "studio/$ID" FETCH_HEAD
             git config user.name "SkiWithMe Map Studio"
             git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-            git merge --no-edit origin/main
+            git merge --no-edit origin/main || { git merge --abort; echo "::error::The earlier unpublished Studio edits of $ID no longer fit the newest app (merge conflict). Publish or close the pull request for studio/$ID, then save again."; exit 1; }
           fi
 
       - uses: actions/setup-node@v4
@@ -91,3 +93,10 @@ jobs:
           MODE: ${{ inputs.mode }}
           EDITS: ${{ inputs.edits }}
         run: node tools/studio_run.mjs "$ID" "$MODE" "$EDITS"
+
+      # anything above that failed before the rebuild could report: tell the Studio page, so it does not wait
+      - name: Tell the Studio the run failed
+        if: failure()
+        env:
+          ID: ${{ inputs.id }}
+        run: node tools/studio_run.mjs "$ID" fail "The rebuild stopped before it started (see the run's details). Press Save again, or ask Claude."
