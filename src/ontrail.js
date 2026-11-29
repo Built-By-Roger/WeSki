@@ -52,3 +52,18 @@ export function trailAt(resort, x, y, { acc = 10, prev = null } = {}) {
   if (kept && (!best || best.t.id === kept.t.id || kept.edge <= best.edge + 8)) return kept;
   return best;
 }
+
+/**
+ * What the bottom bar names for someone standing at `me` ({x, y, acc}): {lift} while riding one
+ * (`riding` is LiftSense's {id}), {run} on a shown run, null anywhere else. `prev` is the run
+ * returned last time, kept while they stay near it so the name does not flicker between neighbours.
+ */
+export function hereNow(resort, me, riding, prev = null) {
+  if (riding) {
+    const lift = resort.lifts.find((l) => l.id === riding.id);
+    if (lift && !lift.hide && lift.name) return { lift };
+    return null;
+  }
+  const on = trailAt(resort, me.x, me.y, { acc: me.acc, prev });
+  return on ? { run: on.t } : null;
+}

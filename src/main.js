@@ -4,7 +4,7 @@ import { Geo, nearestOnLine } from './geo.js';
 import { fetchHeights, fetchCanopy, fetchLandcover } from './heights.js';
 import { repairEdges } from './seam.js';
 const noZ16 = new Set();
-import { trailAt } from './ontrail.js';
+import { trailAt, hereNow } from './ontrail.js';
 import { matchProblem, problemsAt, sentByMe } from './reportmatch.js';
 import { daySummary, blockedPlaces, contribBody } from './contrib.js';
 import { Router, suggestMeetingPoint, DIFF_NAMES, TOLERANCE, GRADE_NAMES } from './routing.js';
@@ -246,7 +246,7 @@ function initMap(id) {
     S.map.setUnits(S.units);
     S.map.setClosures(S.closures);
     S.map.onTap(onMapTap);
-    S.sense = new LiftSense(resort.lifts, S.geo); S.lift = null;
+    S.sense = new LiftSense(resort.lifts, S.geo); S.lift = null; S.hereRun = null;
     S.loc = new Locator(S.geo, onFix, (m) => { S.gpsMsg = m; renderChrome(); if (m.startsWith('Location is blocked')) toast(m, 7000); });
     if (S.testMode) S.loc.setSim(true);
     prefs.set('lastResort', id);
@@ -1692,7 +1692,14 @@ function renderChrome() {
   const ev = !fresh ? (S.loc?.active ? 'Finding…' : 'GPS OFF') : S.me.inBounds ? fmtVert(S.geo.elev(S.me.x, S.me.y)) : Number.isFinite(S.me.alt) ? fmtVert(S.me.alt) : '—';
   $('#elev-val').textContent = ev;
   $('#elev').classList.toggle('off', !fresh);
-  $('#info-name').textContent = S.place?.name || '';
+  // bottom bar: the run or lift you are on while skiing, the mountain's name otherwise (owner, 2026-11-29)
+  const here = fresh && S.me.inBounds && S.resort ? hereNow(S.resort, S.me, S.lift, S.hereRun) : null;
+  S.hereRun = here?.run || null;
+  const nm = $('#info-name');
+  const hereHtml = !here ? esc(S.place?.name || '')
+    : here.lift ? t('On {0}', `<span translate="no">${esc(here.lift.name)}</span>`)
+    : `<span class="here-sym ${runCss(S.resort, here.run)}">${runSym(S.resort, here.run)}</span><span translate="no">${esc(runName(here.run) || t('a connecting run'))}</span>`;
+  if (nm.dataset.h !== hereHtml) { nm.dataset.h = hereHtml; nm.innerHTML = hereHtml; }
   const cur = S.wx?.data?.summit?.current;
   $('#info-wx').textContent = cur ? `${emo(describeCode(cur.weather_code)[1])} ${fmtTemp(cur.temperature_2m)}${tUnit()}` : '';
   document.body.classList.toggle('navigating', !!S.nav && !S.player);
