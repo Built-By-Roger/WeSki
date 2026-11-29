@@ -7,6 +7,7 @@ const noZ16 = new Set();
 import { trailAt, hereNow } from './ontrail.js';
 import { matchProblem, problemsAt, sentByMe } from './reportmatch.js';
 import { daySummary, blockedPlaces, contribBody } from './contrib.js';
+import { liftWaits, waitRows, usualWaits } from './waits.js';
 import { Router, suggestMeetingPoint, DIFF_NAMES, TOLERANCE, GRADE_NAMES } from './routing.js';
 import { Guide, Speaker } from './voice.js';
 import { Tracker, LiftSense, computeStats, smoothSpeed, ST } from './tracker.js';
@@ -263,6 +264,8 @@ function initMap(id) {
     if (!ticking) { ticking = true; setInterval(tick, 1000); }
     window.skiwithme = S; // handy for debugging from the Safari console
     flushContrib().catch(() => {});
+    S.waitsPub = null; loadWaits(id).catch(() => {});
+    askLiftWaits();
     flushFeedback(prefs).catch(() => {});
   })().catch((e) => { if (mapId === id) { mapP = null; mapId = null; } throw e; }));
 }
@@ -1228,13 +1231,26 @@ function ensureLocation() {
   S.loc.start();
 }
 
+/** People who switched map help on before lift waits existed agreed to "never times": ask them once, never assume. */
+function askLiftWaits() {
+  if (!prefs.get('contrib', null) || prefs.get('contribW', null) != null || !$('#modal').classList.contains('hidden')) return;
+  $('#modal').innerHTML = `<div class="modal-box maphelp">
+    <h2>Map help can now include lift waits</h2>
+    <p>You are helping improve the maps. May the app also send how long you waited at each lift, with the hour of day? It is used to show the usual wait at each lift and to pick quicker lifts in directions.</p>
+    <p class="sub">Never your track, exact times, speed or who you are. A lift’s usual wait is shown only once at least 5 different ski days reported it. Change it any time in More → Privacy &amp; map help.</p>
+    <button class="btn" data-act="liftwaits" data-v="1">Yes, include lift waits</button>
+    <button class="btn alt" data-act="liftwaits" data-v="0">No, keep it as it is</button>
+    <p class="note" style="text-align:center"><a href="/legal/privacy" target="_blank">Privacy policy</a></p></div>`;
+  $('#modal').classList.remove('hidden');
+}
+
 function askMapHelp() {
   if ($('#modal .maphelp')) return;
   $('#modal').innerHTML = `<div class="modal-box maphelp">
     <h2>Turning on your location</h2>
     <p>SkiWithMe uses your location on this phone to show where you are, which run you are on, directions and your stats. It stays on your phone.</p>
     <h3 style="margin:14px 0 4px">Help improve the maps?</h3>
-    <p class="sub">After each ski day, send which runs you skied and the spots you skied off the mapped runs. Never your track, times, speed or who you are, and nothing from lodges, car parks or lifts. Change it any time in More → Privacy &amp; map help.</p>
+    <p class="sub">After each ski day, send which runs you skied, the spots you skied off the mapped runs, and how long you waited at each lift with the hour of day. Never your track, exact times, speed or who you are, and nothing from lodges or car parks. Change it any time in More → Privacy &amp; map help.</p>
     <button class="btn" data-act="maphelp" data-v="1">Yes, help improve the maps</button>
     <button class="btn alt" data-act="maphelp" data-v="0">No thanks</button>
     <p class="note" style="text-align:center"><a href="/legal/privacy" target="_blank">Privacy policy</a></p></div>`;
@@ -1487,7 +1503,28 @@ function setClosures(set, share = true) {
 }
 
 // ---------- navigation
-const routeOpts = () => ({ maxDiff: S.maxDiff, closed: S.closures, tol: S.uphill, unofficial: S.unofficial });
+/** How many people directions should seat together on a lift: the group's size, when the Group tab's switch is on. */
+const fitGroupOn = () => prefs.get('fitGroup', true);
+const groupSize = () => (S.group && fitGroupOn() ? S.group.state?.members.length || 1 : 1);
+const routeOpts = () => ({ maxDiff: S.maxDiff, closed: S.closures, tol: S.uphill, unofficial: S.unofficial, waits: S.resort && S.waitsPub ? usualWaits(S.waitsPub, S.resort.lifts) : undefined, group: groupSize() });
+
+/** Usual lift waits for this mountain (built from opted-in skiers' days; empty until enough days exist). */
+async function loadWaits(id) {
+  if (!navigator.onLine) return;
+  const r = await fetch(`/api/waits/${id}`).catch(() => null);
+  if (!r?.ok) return;
+  const pub = await r.json().catch(() => null);
+  if (pub && S.place?.id === id) S.waitsPub = pub;
+}
+
+/** The extra line under a lift step: the usual wait there at this hour, and whether the group fits on one chair or cabin. */
+function liftNote(s) {
+  if (s.kind !== 'lift') return '';
+  let x = '';
+  if (s.wait != null) x += ` · ${esc(t('usual wait {0}', s.wait < 60 ? t('under 1 min') : fmtDur(s.wait)))}`;
+  if (s.seats) x += ` · ${s.split ? `<b class="danger-ink">${esc(t('seats {0}: your group of {1} would split up', s.seats, groupSize()))}</b>` : esc(t('seats {0}: fits your group', s.seats))}`;
+  return x;
+}
 
 async function startNav(target) {
   if (!(await needRouter(target.type === 'meet' || target.type === 'friend' ? 'group' : undefined))) return;
@@ -1963,6 +2000,8 @@ function sheetGroup() {
     <div class="card"><div class="rowf"><div class="grow"><b>Share my GPS location</b><div class="sub">${S.sharing ? 'On — your group sees you live. Turn off to pause.' : 'Off — your group cannot see you.'}</div></div><label class="switch"><input type="checkbox" id="f-share" ${S.sharing ? 'checked' : ''} /><i></i></label></div>
       <p class="note">Keep SkiWithMe open with the screen on while sharing: iPhone pauses web-app GPS when the screen locks. Your last location then shows as stale with its time.</p></div>
     <div class="card"><h3>Members</h3>${rows || '<p class="sub">Connecting…</p>'}</div>
+    <div class="card"><h3>Riding lifts together</h3><div class="rowf"><div class="grow"><b>Prefer lifts that fit the whole group</b><div class="sub">${esc(t('Directions favour chairs and gondolas with a seat for all {0} of you, and say when a lift would split you up. A smaller lift is still used when it is much quicker.', st?.members.length || 1))}</div></div><label class="switch"><input type="checkbox" id="f-fitgroup" ${fitGroupOn() ? 'checked' : ''} /><i></i></label></div>
+      <p class="note">Seat counts come from the map and are missing for some lifts; those are treated as fitting.</p></div>
     ${meet ? `<div class="card"><h3>Meeting point</h3><div class="rowf"><div class="grow"><b>${esc(meet.name)}</b><div class="sub">Set by ${esc(meet.by)} at ${fmtClock(meet.at + (g.skew || 0))}</div></div><button class="btn sm go" data-act="nav-meet">Directions</button></div><button class="btn alt" data-act="clear-meet">Clear meeting point</button></div>` : ''}
     ${S.editProfile ? profileForm() : '<button class="btn alt" data-act="edit-profile">Edit my name, avatar and color</button>'}
     <button class="btn danger" data-act="leave-group">Leave group &amp; save my runs</button>
@@ -1986,7 +2025,7 @@ function memberStatus(m) {
 /** Everything about the group sheet except the ticking "updated Xs ago" texts. */
 function groupSig() {
   const g = S.group, st = g?.state;
-  return JSON.stringify([g?.code, g?.status, S.sharing, S.editProfile, st?.owner, st?.meet, st?.members.map((m) => [m.id, m.name, m.avatar, m.color])]);
+  return JSON.stringify([g?.code, g?.status, S.sharing, S.editProfile, fitGroupOn(), st?.owner, st?.meet, st?.members.map((m) => [m.id, m.name, m.avatar, m.color])]);
 }
 
 /** Update the group sheet without replacing buttons under the user's finger. */
@@ -2070,6 +2109,17 @@ async function loadHistory() {
   if (S.sheet === 'history' || S.sheet === 'session') renderSheet();
 }
 
+/** Time spent in lift lines on a saved day, worked out on the phone from its own track (nothing is sent for this). */
+function liftLines(s) {
+  if (!S.resort || resortOf(s) !== S.place.id || !s.points?.length) return '';
+  const w = liftWaits(s.points, S.resort.lifts);
+  if (!w.length) return '';
+  const total = w.reduce((n, x) => n + x.wait, 0), by = new Map();
+  for (const x of w) { const e = by.get(x.lift) || by.set(x.lift, [0, 0]).get(x.lift); e[0] += x.wait; e[1] += 1; }
+  const rows = [...by].sort((a, b) => b[1][0] - a[1][0]).slice(0, 6).map(([i, [sec, n]]) => `<div class="rowf"><div class="grow" translate="no">${esc(S.resort.lifts[i].name)}</div><div class="sub">${esc(t('{0} in line over {1} rides', fmtDur(sec), n))}</div></div>`).join('');
+  return `<div class="card"><h3>Lift lines</h3><p class="sub" style="margin-top:0">${esc(t('About {0} in lift lines, measured for {1} of {2} rides.', fmtDur(total), w.length, s.stats.liftCount))}</p>${rows}</div>`;
+}
+
 function sheetSession(id) {
   const s = (S.history || []).find((x) => x.id === id);
   if (!s) return ['Session', '<p class="sub">Not found.</p>'];
@@ -2080,6 +2130,7 @@ function sheetSession(id) {
     ${feedbackCard(s)}
     <button class="btn" data-act="replay" data-id="${s.id}" ${s.points.length < 2 ? 'disabled' : ''}>▶ Replay on map</button>
     ${statGrid(s.stats, false)}
+    ${liftLines(s)}
     <div class="card"><h3>Runs</h3>${runs || '<p class="sub">No complete runs in this session.</p>'}</div>
     ${routes ? `<div class="card"><h3>Routes</h3>${routes}</div>` : ''}
     <button class="btn alt" data-act="tab" data-tab="history">Back to history</button>
@@ -2280,9 +2331,10 @@ function sheetPass(why) {
 // ---------- help improve the maps (opt-in) and reports
 function sheetPrivacy() {
   return ['Privacy & map help', `
-    <div class="card"><div class="rowf"><div class="grow"><h4 style="margin:0">Help improve the maps</h4><div class="sub">After each ski day, send which runs you skied and which spots off the mapped runs you crossed. Never your track, times or speed, and never who you are.</div></div><label class="switch"><input type="checkbox" id="f-contrib" ${prefs.get('contrib', null) ? 'checked' : ''} /><i></i></label></div>
+    <div class="card"><div class="rowf"><div class="grow"><h4 style="margin:0">Help improve the maps</h4><div class="sub">After each ski day, send which runs you skied and which spots off the mapped runs you crossed. Never your track, exact times or speed, and never who you are.</div></div><label class="switch"><input type="checkbox" id="f-contrib" ${prefs.get('contrib', null) ? 'checked' : ''} /><i></i></label></div>
+      ${prefs.get('contrib', null) ? `<div class="rowf" style="margin-top:10px"><div class="grow"><b>Include lift waits</b><div class="sub">Also send how long you waited at each lift, with the hour of day (for example “6 minutes, 10 o’clock”). Used for the usual wait shown in directions.</div></div><label class="switch"><input type="checkbox" id="f-contribw" ${prefs.get('contribW', null) ? 'checked' : ''} /><i></i></label></div>` : ''}
       ${S.learn?.contrib ? '' : '<button class="learn" data-act="learn" data-k="contrib">How it works<i>›</i></button>'}
-      ${S.learn?.contrib ? '<p class="learn-text">Off unless you switch it on. The day after a ski day, the phone sends a summary of the parts that look like skiing: moving at ski speed on the mountain, not on a lift, not standing still, and not in or near lodges, other buildings or car parks. It lists the run numbers you skied and the 20 m squares off the mapped runs you skied through. There is no account, device number or time on it. Our server only adds up counts, and a square or run is used only once at least 5 different ski days reached it, so one person’s day cannot be picked out. We use the counts to find runs missing from the map and lines drawn in the wrong place. Switching it off stops it at once.</p>' : ''}</div>
+      ${S.learn?.contrib ? '<p class="learn-text">Off unless you switch it on. The day after a ski day, the phone sends a summary of the parts that look like skiing: moving at ski speed on the mountain, not on a lift, not standing still, and not in or near lodges, other buildings or car parks. It lists the run numbers you skied and the 20 m squares off the mapped runs you skied through. There is no account, device number or time on it. Our server only adds up counts, and a square or run is used only once at least 5 different ski days reached it, so one person’s day cannot be picked out. We use the counts to find runs missing from the map and lines drawn in the wrong place. Switching it off stops it at once.</p><p class="learn-text">With “Include lift waits” on, it also lists how long you waited before each lift ride and the hour of day. A lift’s usual wait is shown only once at least 5 different ski days reported it.</p>' : ''}</div>
     <div class="card"><h4>Ski-day feedback</h4><p class="sub">After a saved ski day you can rate it from 1 to 5 and tag what it was like. It is optional and asked once per day. Only the mountain, the date, your rating and tags are sent. No name, account, location or time of day.</p></div>
     <div class="card"><h4>Report a map mistake</h4><p class="sub">A run missing or in the wrong place, a wrong rating, a run that does not exist. Drop a pin on the spot first (tap the map), then report it from the pin.</p><button class="btn alt" data-act="report-open">Report a mistake</button></div>
     <div class="card"><h4>Your data</h4><p class="sub">Your ski days, settings and favorites stay on this phone. Group locations pass through our server only while you share them and are not stored after the group ends. Read the full privacy policy for what is kept and for how long.</p>
@@ -2459,10 +2511,14 @@ async function flushContrib() {
     const runs = new Set(), cells = new Set(), onCells = new Set();
     const deps = { trailOf: (x, y, prev) => trailAt(S.resort, x, y, { prev }), inBounds: (x, y) => S.geo.inBounds(x, y), near: blockedPlaces(S.resort) };
     for (const s of list) daySummary(s.points, deps, runs, cells, onCells);
+    // lift waits: only with "Include lift waits" on, and only from days skied after it was switched on
+    const wsince = prefs.get('contribW', null);
+    const waits = wsince ? waitRows(list.filter((s) => s.start >= wsince).flatMap((s) => liftWaits(s.points, S.resort.lifts))) : [];
     const key = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
     // on: how many 20 m squares on the shown runs were skied (a count only, never which squares), so the server can
     // tell what share of the skiing was on the drawn runs (#112)
     const body = contribBody(S.place.id, key, day, runs, cells, onCells);
+    if (waits.length) body.waits = waits;
     const r = await fetch('/api/contrib', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
     if (!r || (!r.ok && r.status !== 400)) return;            // offline or busy: try again next time
     done.add(`${S.place.id}:${day}`);
@@ -2679,7 +2735,7 @@ function sheetPlace(ev) {
 function sheetSteps() {
   const r = S.nav?.route;
   if (!r) return ['Directions', '<p class="sub">No route.</p>', true];
-  return [`To ${S.nav.name}`, `<p class="sub">${fmtDur(r.time)} · ${fmtDist(r.dist)} · your limit: ${levelName(S.resort, S.maxDiff)}</p>${S.nav.over ? `<div class="card bad"><b>⚠ ${esc(S.nav.over.title)}</b><br>${esc(S.nav.over.text)}</div>` : ''}<div class="card">${r.steps.map((s) => `<div class="step">${stepIcon(s)}<div><b>${stepText(s)}</b><div class="sub">${fmtDist(s.dist)} · ${fmtDur(s.time)}${s.kind === 'ski' ? ` · ${DIFF_NAMES[s.d]}` : ''}${s.climb >= 1 ? ` · ${fmtVert(s.climb)} climb` : ''}${s.grade >= 0 ? ` · ${GRADE_NAMES[s.grade]}` : s.kind === 'cross' ? ' · level or downhill' : s.kind === 'offwalk' ? ' · on foot, off the trails' : ''}${s.over ? ' · <b class="danger-ink">⚠ above your limit</b>' : ''}</div></div></div>`).join('')}</div><p class="note">Routes use mapped trails, lifts and walking links, plus short climbs and cut-acrosses allowed by your uphill tolerance (${TOLERANCE[S.uphill].label}, set in More). A cut-across is judged from the terrain only: the app cannot see trees, ropes or signs, so look before you go. Times are estimates.</p>`];
+  return [`To ${S.nav.name}`, `<p class="sub">${fmtDur(r.time)} · ${fmtDist(r.dist)} · your limit: ${levelName(S.resort, S.maxDiff)}</p>${S.nav.over ? `<div class="card bad"><b>⚠ ${esc(S.nav.over.title)}</b><br>${esc(S.nav.over.text)}</div>` : ''}<div class="card">${r.steps.map((s) => `<div class="step">${stepIcon(s)}<div><b>${stepText(s)}</b><div class="sub">${fmtDist(s.dist)} · ${fmtDur(s.time)}${s.kind === 'ski' ? ` · ${DIFF_NAMES[s.d]}` : ''}${s.climb >= 1 ? ` · ${fmtVert(s.climb)} climb` : ''}${s.grade >= 0 ? ` · ${GRADE_NAMES[s.grade]}` : s.kind === 'cross' ? ' · level or downhill' : s.kind === 'offwalk' ? ' · on foot, off the trails' : ''}${s.over ? ' · <b class="danger-ink">⚠ above your limit</b>' : ''}${liftNote(s)}</div></div></div>`).join('')}</div><p class="note">Routes use mapped trails, lifts and walking links, plus short climbs and cut-acrosses allowed by your uphill tolerance (${TOLERANCE[S.uphill].label}, set in More). A cut-across is judged from the terrain only: the app cannot see trees, ropes or signs, so look before you go. Times are estimates.</p>`];
 }
 
 // ---------- weather
@@ -2941,9 +2997,16 @@ function onInput(e) {
   else if (t.dataset.look && e.type === 'change') setLook(t.dataset.look, t.checked ? 1 : 0);
   else if (t.id === 'f-tracknote' && e.type === 'change') prefs.set('trackNoteOff', t.checked);
   else if (t.id === 'f-voice' && e.type === 'change') { setVoice(t.checked); renderSheet(); }
+  else if (t.id === 'f-contribw' && e.type === 'change') {
+    prefs.set('contribW', t.checked ? Date.now() : false);
+    toast(t.checked ? 'Thank you. Your lift waits will help everyone pick the quicker lift.' : 'Lift waits are off. None will be sent.');
+  }
+  else if (t.id === 'f-fitgroup' && e.type === 'change') { prefs.set('fitGroup', t.checked); if (S.nav) recalcNav(true); renderSheet(); }
   else if (t.id === 'f-contrib' && e.type === 'change') {
     // the switch-on time is kept so only days skied after it are ever sent
     prefs.set('contrib', t.checked ? Date.now() : null); prefs.set('contribAsked', Date.now());
+    // lift waits start off here: they have their own switch, shown once map help is on
+    prefs.set('contribW', false);
     toast(t.checked ? 'Thank you. Your next ski days will help improve the maps.' : 'Map help is off. Nothing more will be sent.');
     renderSheet();
   }
@@ -3052,11 +3115,18 @@ async function onClick(e) {
     case 'maphelp': {
       const yes = d.v === '1';
       prefs.set('contribAsked', Date.now());
-      prefs.set('contrib', yes ? Date.now() : null);
+      prefs.set('contrib', yes ? Date.now() : null); prefs.set('contribW', yes ? Date.now() : false);
       $('#modal').classList.add('hidden');
       if (yes) toast('Thank you. Your next ski days will help improve the maps.');
       S.loc.start();
       if (S.noteAfterAsk) { S.noteAfterAsk = false; trackNotice(); }
+      if (S.sheet === 'privacy') renderSheet();
+      break;
+    }
+    case 'liftwaits': {
+      prefs.set('contribW', d.v === '1' ? Date.now() : false);
+      $('#modal').classList.add('hidden');
+      if (d.v === '1') toast('Thank you. Your lift waits will help everyone pick the quicker lift.');
       if (S.sheet === 'privacy') renderSheet();
       break;
     }

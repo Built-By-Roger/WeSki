@@ -239,6 +239,11 @@ async function api(request, env, url, ctx) {
   }
   const heat = path.match(/^\/api\/heat\/([a-z0-9-]{2,40})$/);
   if (heat && method === 'GET') return json(await resortLog(env, heat[1]).heat());
+  const waits = path.match(/^\/api\/waits\/([a-z0-9-]{2,40})$/);
+  if (waits && method === 'GET') {
+    if (!isKnownResort(waits[1])) return json({ error: 'unknown mountain' }, 404);
+    return json(await resortLog(env, waits[1]).liftWaits());
+  }
   if (path === '/api/reports' && method === 'POST') {
     const r = cleanReport(await readJson(request, 4000));
     if (r.error) return json({ error: r.error }, 400);

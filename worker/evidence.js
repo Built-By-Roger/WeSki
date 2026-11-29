@@ -9,6 +9,11 @@
 //   three days and cannot be linked to the next day's key.
 // - The server only adds counts. A square or run is published (and used) only once at least K different ski days
 //   reached it, so no single person's day can be read back.
+// - Lift waits (opt-in inside map help, "Include lift waits"): rows of [lift, minutes waited, hour of day]. No clock
+//   time finer than the hour, no order, no place. Kept as counts per lift and hour; a lift's usual wait is published
+//   only once at least K different ski days reached it (src/waits.js).
+import { addWaits, publicWaits, MAX_WAIT_ROWS, WAIT_MAX_S } from '../src/waits.js';
+
 export const K_ANON = 5;
 export const CELL_M = 20;
 export const MAX_CELLS = 6000;
@@ -60,9 +65,18 @@ export function cleanSummary(b, now = Date.now()) {
     // a day with a date that cannot be right (far past, future) still adds its squares, but not to the per-day share
     if (plausibleDay(b.day, now)) on = b.on;
   }
+  // lift waits (newer phones, only with "Include lift waits" on): [lift key, minutes, hour]; bad rows are dropped
+  const waits = [];
+  if (b.waits != null) {
+    if (!Array.isArray(b.waits) || b.waits.length > MAX_WAIT_ROWS) return { error: 'bad waits' };
+    for (const w of b.waits) {
+      if (!Array.isArray(w) || typeof w[0] !== 'string' || !/^(\d{1,15}|n:[^\u0000-\u001f<>]{1,50})$/.test(w[0])) continue;
+      if (isInt(w[1], 0, WAIT_MAX_S / 60) && isInt(w[2], 0, 23)) waits.push([w[0], w[1], w[2]]);
+    }
+  }
   // resort and key are returned too: the Worker routes the summary by `resort` and the store drops a repeat by `key`
   // (before #112 they were left out, so every summary went to one store named "undefined" and repeats were not caught)
-  return { ok: true, resort: b.resort, key: b.key, runs, cells, day: b.day, on };
+  return { ok: true, resort: b.resort, key: b.key, runs, cells, day: b.day, on, waits: plausibleDay(b.day, now) ? waits : [] };
 }
 
 /**
@@ -74,6 +88,7 @@ export function addSummary(totals, s) {
   for (const r of s.runs) totals.runs[r] = (totals.runs[r] || 0) + 1;
   for (const c of s.cells) totals.cells[c] = (totals.cells[c] || 0) + 1;
   totals.days = (totals.days || 0) + 1;
+  if (s.waits?.length && s.day) addWaits((totals.waits ||= {}), s.waits, s.day);
   if (Number.isInteger(s.on) && s.day) {
     const daily = (totals.daily ||= {});
     const d = (daily[s.day] ||= { n: 0, on: 0, off: 0 });
@@ -100,6 +115,9 @@ export function publicTotals(totals, k = K_ANON) {
     onMap: onMapShare(totals.daily, k),
   };
 }
+
+/** Usual lift waits that may be shown (see src/waits.js publicWaits). */
+export const publicLiftWaits = (totals, k = K_ANON) => publicWaits(totals.waits || {}, k);
 
 const clean = (s, n) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 

@@ -7,7 +7,9 @@ export const DIFF_NAMES = ['Green', 'Blue', 'Black', 'Double black'];
 const SKI_SPEED = [6, 8, 7, 5];     // m/s by difficulty (harder terrain is skied slower)
 const WALK_SPEED = 1.2;
 const LINK_SPEED = 2.5;             // short skate/slide between adjacent trails or off a lift
-const LIFT_WAIT = 150;              // seconds of queueing + loading
+export const LIFT_WAIT = 150;       // seconds of queueing + loading, where no usual wait is known for the lift
+export const LIFT_LOAD = 30;        // loading, added to a known usual wait (which is the queue alone)
+const SPLIT_COST = 300;             // search cost of a lift whose chair or cabin is too small for the group (opts.group)
 const OVER_PENALTY = 30;            // trails above the skier's limit cost 30x: used only to get off them, or when nothing else works
 export const SNAP_MAX = 250;        // further than this from every trail/lift/walkway = off the network
 export const WALK_MAX = 1000;       // directions walk off the trails this far, to a building, a pin or a friend
@@ -213,6 +215,19 @@ export class Router {
     return t.u ? Math.min(3, t.d + 1) : t.d;
   }
 
+  /** Seconds of queueing and loading at lift r: the usual wait for this hour where known (opts.waits: {lift id: seconds
+   *  in the queue}), the general allowance otherwise. */
+  waitOf(r, opts) {
+    const w = opts.waits?.[r];
+    return Number.isFinite(w) ? w + LIFT_LOAD : LIFT_WAIT;
+  }
+
+  /** Would a group of opts.group have to split up on lift r? Only when the map knows the seats per chair or cabin. */
+  splits(r, opts) {
+    const seats = this.resort.lifts[r].seats;
+    return opts.group > 1 && seats > 0 && seats < opts.group;
+  }
+
   /** Is this edge a trail harder than the skier's chosen maximum? */
   over(e, opts) {
     return e.k === 'p' && this.level(e.r) > (opts.maxDiff ?? 3);
@@ -228,8 +243,9 @@ export class Router {
     const T = TOLERANCE[opts.tol] || TOLERANCE.normal;
     if (e.k === 'l') {
       if (rev && !e.bi) return null;
-      const t = LIFT_WAIT + this.resort.lifts[e.r].dur * (len / e.len);
-      return { t, c: t, up: 0, band: -1 };
+      const L = this.resort.lifts[e.r], t = this.waitOf(e.r, opts) + L.dur * (len / e.len);
+      // a group asked to ride together: a lift that cannot seat everyone is still allowed, but one that can is preferred
+      return { t, c: t + (this.splits(e.r, opts) ? SPLIT_COST : 0), up: 0, band: -1 };
     }
     if (e.k === 'w') { const t = len / WALK_SPEED; return { t, c: t, up: 0, band: -1 }; }
     if (e.k === 'v') {
@@ -448,7 +464,7 @@ export class Router {
       add(seg);
       dist += len;
       let m = this.leg(e, rev, len, opts) || { t: len / LINK_SPEED, up: 0, band: -1 };
-      if (riding) m = { ...m, t: m.t - LIFT_WAIT };   // already on it: no queue
+      if (riding) m = { ...m, t: m.t - this.waitOf(e.r, opts) };   // already on it: no queue
       time += m.t; climb += m.up;
       const last = steps[steps.length - 1];
       if (e.k === 'v') push('cross', null, -1, -1, len, m, seg);
@@ -457,7 +473,13 @@ export class Router {
       else if (e.k === 'x' && last) { last.dist += len; last.time += m.t; last.end = [seg[seg.length - 2], seg[seg.length - 1]]; }
       else if (e.k === 'x') push('link', null, -1, -1, len, m, seg);
       else if (e.k === 'p') push('ski', this.resort.trails[e.r].name || 'Connector trail', e.r, this.resort.trails[e.r].d, len, m, seg);
-      else if (e.k === 'l') push('lift', this.resort.lifts[e.r].name, e.r, -1, len, m, seg);
+      else if (e.k === 'l') {
+        push('lift', this.resort.lifts[e.r].name, e.r, -1, len, m, seg);
+        const st = steps[steps.length - 1], w = opts.waits?.[e.r];
+        // the usual queue here at this hour (seconds), when known and not already riding; and whether the group must split
+        if (Number.isFinite(w) && !riding) st.wait = w;
+        if (opts.group > 1 && this.resort.lifts[e.r].seats > 0) { st.seats = this.resort.lifts[e.r].seats; st.split = this.splits(e.r, opts); }
+      }
       else { walk.push(seg.slice()); push('walk', null, -1, -1, len, m, seg); }
     }
     // Fold tiny leftover fragments into their neighbours so the list reads cleanly.

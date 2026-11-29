@@ -3,7 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 import {
   sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
 } from './accounts.js';
-import { addSummary, publicTotals, CELL_M } from './evidence.js';
+import { addSummary, publicTotals, publicLiftWaits, CELL_M } from './evidence.js';
 import { HistoryStore } from './history.js';
 import { ensembleStep, ensembleRecord } from './meteoswiss.js';
 import { keepResort } from './capture.js';
@@ -402,10 +402,10 @@ export class ResortLog extends DurableObject {
   // Each upload is stored as one row in "pending"; every few minutes they are added into the totals, which are
   // kept in 1 km bands. Few storage writes, and nothing is lost if the object is unloaded in between.
   load() {
-    const t = { runs: {}, cells: {}, days: 0, daily: {} };
+    const t = { runs: {}, cells: {}, days: 0, daily: {}, waits: {} };
     for (const r of this.sql.exec('SELECT k, v FROM buckets')) {
       const v = JSON.parse(r.v);
-      if (r.k === 'meta') { t.runs = v.runs; t.days = v.days; } else if (r.k === 'daily') t.daily = v; else Object.assign(t.cells, v);
+      if (r.k === 'meta') { t.runs = v.runs; t.days = v.days; } else if (r.k === 'daily') t.daily = v; else if (r.k === 'waits') t.waits = v; else Object.assign(t.cells, v);
     }
     return t;
   }
@@ -413,7 +413,7 @@ export class ResortLog extends DurableObject {
   pendingRows() {
     return [...this.sql.exec('SELECT id, v FROM pending ORDER BY id')].map((r) => {
       const v = JSON.parse(r.v);
-      return { id: r.id, s: { runs: new Set(v.runs), cells: new Set(v.cells), day: v.day, on: v.on ?? null } };
+      return { id: r.id, s: { runs: new Set(v.runs), cells: new Set(v.cells), day: v.day, on: v.on ?? null, waits: v.waits || [] } };
     });
   }
 
@@ -422,7 +422,7 @@ export class ResortLog extends DurableObject {
     this.sql.exec('DELETE FROM seen WHERE at < ?', Date.now() - 3 * 86400e3);
     if ([...this.sql.exec('SELECT key FROM seen WHERE key = ?', s.key)].length) return { ok: true, duplicate: true };
     this.sql.exec('INSERT INTO seen VALUES (?, ?)', s.key, Date.now());
-    this.sql.exec('INSERT INTO pending (v) VALUES (?)', JSON.stringify({ runs: [...s.runs], cells: [...s.cells], day: s.day, on: s.on ?? null }));
+    this.sql.exec('INSERT INTO pending (v) VALUES (?)', JSON.stringify({ runs: [...s.runs], cells: [...s.cells], day: s.day, on: s.on ?? null, waits: s.waits?.length ? s.waits : undefined }));
     if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 5 * 60e3);
     return { ok: true };
   }
@@ -434,6 +434,8 @@ export class ResortLog extends DurableObject {
     this.sql.exec('INSERT OR REPLACE INTO buckets VALUES (?, ?)', 'meta', JSON.stringify({ runs: t.runs, days: t.days }));
     // per-day totals for the on-map share (#112): small (one row of three numbers per day), rewritten whole
     this.sql.exec('INSERT OR REPLACE INTO buckets VALUES (?, ?)', 'daily', JSON.stringify(t.daily));
+    // usual lift waits: counts per lift and hour (src/waits.js), small, rewritten whole
+    if (rows.some(({ s }) => s.waits.length)) this.sql.exec('INSERT OR REPLACE INTO buckets VALUES (?, ?)', 'waits', JSON.stringify(t.waits));
     for (const b of bands) {
       const part = {};
       for (const [c, n] of Object.entries(t.cells)) if (band(c) === b) part[c] = n;
@@ -446,6 +448,13 @@ export class ResortLog extends DurableObject {
     const t = this.load();
     for (const { s } of this.pendingRows()) addSummary(t, s);
     return publicTotals(t);
+  }
+
+  /** Usual lift waits, only for lifts and hours at least K_ANON ski days reached. */
+  liftWaits() {
+    const t = this.load();
+    for (const { s } of this.pendingRows()) addSummary(t, s);
+    return publicLiftWaits(t);
   }
 
   /** `r.dev` must already be the per-mountain hash of the phone's install id (see worker/index.js), or ''. */
