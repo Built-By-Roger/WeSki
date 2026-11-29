@@ -1,0 +1,93 @@
+# Map Studio (docs/MAP_STUDIO.md, issue #179): rebuild one mountain with the edits an owner saved on /studio.
+#
+# Started by the Worker (worker/studio.js) through GitHub's API when an owner presses Save ("build") or "Run the
+# checks" ("check"). tools/studio_run.mjs does the work and reports each step to R2 studio/status/<id>.json, which the
+# Studio page shows. It applies the edits to the configs, rebuilds the mountain, runs the checks, uploads the rebuilt map
+# to the PREVIEW only, and records the config changes on the branch studio/<id> with a pull request. The live map only
+# changes when an owner presses Publish (the Worker copies the preview map into place and merges the pull request).
+#
+# Secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (R2, as the deploy uses), STUDIO_GITHUB_TOKEN (the owners'
+# fine-grained token: pushing the branch with it starts the "Checks" workflow on the pull request, which the run's own
+# token cannot do).
+name: Map Studio
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Mountain id (public/data/<id>)"
+        required: true
+      mode:
+        description: "build (apply saved edits, rebuild, preview) or check (checks only)"
+        required: true
+        default: check
+      edits:
+        description: "R2 key of the saved edits (build only)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  # one run per mountain at a time; different mountains run side by side
+  group: studio-${{ inputs.id }}
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GH_TOKEN: ${{ secrets.STUDIO_GITHUB_TOKEN || github.token }}
+      PIPE_WORK: ${{ runner.temp }}/pipe
+      GLOBE_NPM_DIR: ${{ github.workspace }}/node_modules
+    steps:
+      - name: Check the input
+        env:
+          ID: ${{ inputs.id }}
+          MODE: ${{ inputs.mode }}
+          EDITS: ${{ inputs.edits }}
+        run: |
+          [[ "$ID" =~ ^[a-z0-9-]{2,60}$ ]] || { echo "bad id"; exit 1; }
+          [[ "$MODE" == build || "$MODE" == check ]] || { echo "bad mode"; exit 1; }
+          [[ -z "$EDITS" || "$EDITS" =~ ^studio/edits/[a-z0-9-]+/[0-9TZ]+\.json$ ]] || { echo "bad edits key"; exit 1; }
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.STUDIO_GITHUB_TOKEN || github.token }}
+
+      - name: Continue from earlier unpublished Studio edits of this mountain
+        if: inputs.mode == 'build'
+        env:
+          ID: ${{ inputs.id }}
+        run: |
+          test -f "tools/resorts/$ID.json" || { echo "no config tools/resorts/$ID.json"; exit 1; }
+          if git ls-remote --exit-code --heads origin "studio/$ID" >/dev/null; then
+            git fetch origin "studio/$ID"
+            git checkout -B "studio/$ID" FETCH_HEAD
+            git config user.name "SkiWithMe Map Studio"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git merge --no-edit origin/main
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: pip install numpy pillow rasterio pyproj shapely
+
+      - name: Rebuild and report
+        env:
+          ID: ${{ inputs.id }}
+          MODE: ${{ inputs.mode }}
+          EDITS: ${{ inputs.edits }}
+        run: node tools/studio_run.mjs "$ID" "$MODE" "$EDITS"

@@ -249,6 +249,27 @@ for T in R["trails"]:
         T["lit"] = True
         count["lit"] = count.get("lit", 0) + 1
 
+# Ratings an owner set in the Map Studio (docs/MAP_STUDIO.md), config "studio_ratings": {run name: {"d": 0-3,
+# "bb": true for blue-black} or {"c": colour class 0-4} on European and Japanese maps}. Applied last, so they win over
+# OpenStreetMap, the steepness check and the resort's list: the owner looked at the run and decided.
+for T in R["trails"]:
+    T.pop("own", None)
+    v = cfg.get("studio_ratings", {}).get(T["name"]) if T["name"] else None
+    if not v:
+        continue
+    if "c" in v:
+        T["c"], T["d"] = int(v["c"]), official_ratings.COLOUR_LEVEL[int(v["c"])]
+    else:
+        T["d"] = int(v["d"])
+        if SCHEME != "us":
+            T["c"] = [1, 2, 3, 4][T["d"]]
+    for k in ("u", "raised", "bb"):
+        T.pop(k, None)
+    if v.get("bb"):
+        T["bb"] = True
+    T["own"] = True
+    count["rated in the Map Studio"] = count.get("rated in the Map Studio", 0) + 1
+
 # everything the resort already draws, to keep a neighbouring ski area's zones out
 net = np.array([(T["pts"][i], T["pts"][i + 1]) for T in R["trails"] for i in range(0, len(T["pts"]), 6)]
                + [(L["pts"][i], L["pts"][i + 1]) for L in R["lifts"] for i in range(0, len(L["pts"]), 2)])

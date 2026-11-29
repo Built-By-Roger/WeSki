@@ -621,6 +621,17 @@ valley green below treeline-820 m (`cValley`), so low hills no longer show a dar
 `landcover.z8` (404 = none). The 210 land-cover files were uploaded to R2 `preview/data/<id>/` only; once the owner
 approves, push them live (`maps_r2.mjs` already carries `landcover.z8`) and merge the branch.
 
+## Map Studio (2026-11-29, issue #179)
+
+The owners' own editor at `/studio/` (owner accounts only; everyone else gets 404). **Read `docs/MAP_STUDIO.md`.** They
+look at a mountain over aerial photos, 1 m terrain shading and the map's own terrain and tree cover, rate, rename, hide,
+redraw and join runs and lifts, draw new ones, and Save: the "Map Studio" workflow (`tools/studio_run.mjs`) applies the
+edits to the config (`src/studio/apply.js`), rebuilds on the cached OSM extract, runs the checks, uploads to the
+preview and opens a `studio/<id>` pull request. Publish (`worker/studio.js`) backs up the live map, copies the preview
+into place and merges that pull request; History puts a backup back. Both owners agreed that Studio edits skip the
+second review. Needs the `STUDIO_GITHUB_TOKEN` secret in Cloudflare and GitHub. Merge any open `studio/<id>` pull
+request before rebuilding that mountain another way, and treat Studio edits as the owner's decisions.
+
 ## Emergency button (2026-11-23, issue #92)
 
 A red SOS button at the top of the map's right-hand column (and "Emergency" at the top of More) opens a sheet with the

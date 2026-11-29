@@ -33,6 +33,12 @@ R = json.load(open(f"{out}/resort.json"))
 offp = os.path.join(HERE, "official", f"{rid}.json")
 O = json.load(open(offp)) if os.path.exists(offp) else {}
 CONFIRM, CONFIRM_LIFTS, HIDE = O.get("confirm", {}), O.get("confirm_lifts", {}), O.get("hide", {})
+# Map Studio (docs/MAP_STUDIO.md): an owner hides or shows one OpenStreetMap line by its way id, run or lift.
+# Applied last, so they win over every rule below.
+_cfgp = os.path.join(HERE, "resorts", f"{rid}.json")
+_cfg = json.load(open(_cfgp)) if os.path.exists(_cfgp) else {}
+STUDIO_HIDE = {str(k): v for k, v in _cfg.get("studio_hide_ways", {}).items()}
+STUDIO_SHOW = {str(k): v for k, v in _cfg.get("studio_show_ways", {}).items()}
 
 tags = {}
 for ev, el in ET.iterparse(osm_path):
@@ -171,6 +177,15 @@ for g in groups.values():
         else:
             t["hide"] = "unnamed piece, not on the resort's list, leads nowhere on it" if places else "unnamed piece, not on the resort's list, not joined to it"
             nhid += 1
+
+# 4. the owners' own choices in the Map Studio win over the rules above
+for f in T + L:
+    w = str(f.get("osm"))
+    if w in STUDIO_HIDE:
+        f.pop("unl", None); f.pop("unof", None); f.pop("review", None)
+        f["hide"] = f"hidden in the Map Studio: {STUDIO_HIDE[w]}"
+    elif w in STUDIO_SHOW:
+        f.pop("hide", None); f.pop("unof", None); f.pop("review", None)
 
 hid_t = [t for t in T if t.get("hide")]
 hid_l = [l for l in L if l.get("hide")]

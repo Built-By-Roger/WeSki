@@ -276,6 +276,14 @@ line: reports arrive at `/api/reports/<id>`. Fix reported runs first in the next
   the ski counts without downloading GPS traces again. With nothing published yet (or the server unreachable) it
   carries on with zero counts.
 
+## Owners' edits in the Map Studio (2026-11-29)
+
+The owners can fix a mountain themselves at `/studio/` (`docs/MAP_STUDIO.md`): ratings, names, hiding, redrawing,
+joins, new runs and lifts, then rebuild, preview and publish. Their edits land in the config as `studio_ratings`,
+`studio_hide_ways`, `studio_show_ways` and the usual `extra_trails`, `extra_lifts`, `drop_ways`, `way_names` and
+`links`. **Before rebuilding a mountain any other way, merge or close its open `studio/<id>` pull request**
+(`git ls-remote origin 'refs/heads/studio/*'`), and never undo a Studio edit without asking: the owner looked at it.
+
 ## Map storage (Cloudflare R2)
 
 Since 2026-11-21 every mountain's map files live in Cloudflare R2 (bucket `skiwithme-maps`), except Jay Peak, which

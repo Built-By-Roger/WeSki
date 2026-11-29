@@ -28,7 +28,9 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
   // The website and legal pages are pages of their own, straight from the server (answering them from here broke
   // when the server redirects /legal/terms.html to /legal/terms).
-  if (req.mode === 'navigate' && /^\/(legal\/|about)/.test(url.pathname)) return;
+  if (req.mode === 'navigate' && /^\/(legal\/|about|studio)/.test(url.pathname)) return;
+  // the owners' Map Studio never goes through the app's cache
+  if (url.pathname.startsWith('/studio/')) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     if (/\/graph\.json$/.test(url.pathname)) {
