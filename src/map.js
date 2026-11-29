@@ -729,6 +729,8 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
       const mesh = new THREE.InstancedMesh(geo, treeMat, list.length);
       list.forEach(([x, y, r, tall], i) => {
         const p = this.world(x, y, -0.5);
+        // past the map's edge the tree stands on the land drawn there, not at the height of the map's edge
+        if (x < 0 || y < 0 || x > W || y > H) { const g = this.drawnGroundY(p.x, p.z); if (g == null) { mesh.setMatrixAt(i, m.makeScale(0, 0, 0)); return; } p.y = g - 0.5; }
         // real height where known (the cone is 4.2 units tall), a little narrower than before; else as before
         if (tall) { const s = (tall * (0.85 + r * 0.3)) / 4.2; m.compose(p, qn, sc.set(s * 0.95, s, s * 0.95)); }
         else { const s = 2.6 + r * 1.5; m.compose(p, qn, sc.set(s * 1.3, s, s * 1.3)); }
@@ -743,6 +745,20 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     }
     this.treeTotal = spots.length;
     this.scene.add(this.trees);
+  }
+
+  /**
+   * Height (world y) of the land drawn round the map at world (wx, wz): the coarse surrounding mesh and the strip that
+   * joins it to the map's edge, exactly as drawn (a ray straight down onto them). null where no land is drawn.
+   */
+  drawnGroundY(wx, wz) {
+    const meshes = (this._outer ||= [...(this.surroundGroup?.children || []), ...(this.seam ? [this.seam] : [])]);
+    const rc = (this._downRay ||= new THREE.Raycaster()), hits = [];
+    rc.set(new THREE.Vector3(wx, 1e5, wz), new THREE.Vector3(0, -1, 0));
+    for (const m of meshes) m.raycast(rc, hits);
+    let best = null;
+    for (const h of hits) if (best == null || h.point.y > best) best = h.point.y;
+    return best;
   }
 
   /** Trees drawn per block: the quality step's share, thinned further with distance beyond TREES_FULL_M. */
