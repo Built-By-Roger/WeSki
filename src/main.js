@@ -1707,7 +1707,7 @@ function renderChrome() {
   if (nm.dataset.fit !== fitKey && nm.clientWidth) {
     nm.dataset.fit = fitKey; nm.style.fontSize = '';
     const base = parseFloat(getComputedStyle(nm).fontSize) || 18;
-    if (nm.scrollWidth > nm.clientWidth) nm.style.fontSize = `${Math.max(13, Math.floor(base * nm.clientWidth / nm.scrollWidth * 10) / 10)}px`;
+    if (nm.scrollWidth > nm.clientWidth) nm.style.fontSize = `${Math.max(13, Math.floor(base * (nm.clientWidth - 3) / nm.scrollWidth * 10) / 10)}px`;
   }
   document.body.classList.toggle('navigating', !!S.nav && !S.player);
   $('#mode-btn').textContent = S.map?.mode === '3d' ? '2D' : '3D';
