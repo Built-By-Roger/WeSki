@@ -1702,6 +1702,13 @@ function renderChrome() {
   if (nm.dataset.h !== hereHtml) { nm.dataset.h = hereHtml; nm.innerHTML = hereHtml; }
   const cur = S.wx?.data?.summit?.current;
   $('#info-wx').textContent = cur ? `${emo(describeCode(cur.weather_code)[1])} ${fmtTemp(cur.temperature_2m)}${tUnit()}` : '';
+  // a long run name shrinks to fit beside the weather (down to 13 px), and only then is cut with "…"
+  const fitKey = `${hereHtml}|${$('#info-wx').textContent}|${innerWidth}`;
+  if (nm.dataset.fit !== fitKey && nm.clientWidth) {
+    nm.dataset.fit = fitKey; nm.style.fontSize = '';
+    const base = parseFloat(getComputedStyle(nm).fontSize) || 18;
+    if (nm.scrollWidth > nm.clientWidth) nm.style.fontSize = `${Math.max(13, Math.floor(base * nm.clientWidth / nm.scrollWidth * 10) / 10)}px`;
+  }
   document.body.classList.toggle('navigating', !!S.nav && !S.player);
   $('#mode-btn').textContent = S.map?.mode === '3d' ? '2D' : '3D';
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === S.tab));
