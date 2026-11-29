@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SkiWithMe Map Studio</title>
+  <link rel="icon" href="/icons/icon-192.png">
+</head>
+<body>
+  <header id="bar">
+    <strong class="brand">Map Studio</strong>
+    <select id="resort" aria-label="Mountain"><option value="">Choose a mountain…</option></select>
+    <div class="seg" id="src" role="group" aria-label="Which map">
+      <button data-src="live" class="on">Live map</button>
+      <button data-src="preview">Preview</button>
+    </div>
+    <span id="status" class="status">Choose a mountain to start.</span>
+    <span class="grow"></span>
+    <button id="btn-save" disabled>Save and rebuild</button>
+    <button id="btn-check" disabled>Run the checks</button>
+    <button id="btn-publish" class="go" disabled>Publish</button>
+  </header>
+  <main>
+    <div id="map"></div>
+    <div id="tools" class="tools hidden">
+      <button id="t-run" title="Click points from the top of the run to the bottom, then Finish">Draw a run</button>
+      <button id="t-lift" title="Click the bottom station, then the top station">Draw a lift</button>
+      <label><input type="checkbox" id="t-hidden" checked> Show hidden</label>
+      <label><input type="checkbox" id="t-labels"> Names</label>
+      <span id="t-hint" class="hint"></span>
+      <button id="t-finish" class="hidden">Finish</button>
+      <button id="t-cancel" class="hidden">Cancel</button>
+    </div>
+    <aside id="side">
+      <nav class="tabs" role="tablist">
+        <button data-tab="sel" class="on">Selected</button>
+        <button data-tab="edits">Edits <span id="n-edits"></span></button>
+        <button data-tab="probs">Problems <span id="n-probs"></span></button>
+        <button data-tab="hist">History</button>
+        <button data-tab="maps">Trail maps</button>
+        <button data-tab="help">Help</button>
+      </nav>
+      <section id="tab-sel" class="tab on"><p class="muted">Click a run or a lift on the map.</p></section>
+      <section id="tab-edits" class="tab"></section>
+      <section id="tab-probs" class="tab"></section>
+      <section id="tab-hist" class="tab"></section>
+      <section id="tab-maps" class="tab"></section>
+      <section id="tab-help" class="tab">
+        <h3>How it works</h3>
+        <ol>
+          <li>Pick a mountain. Switch the background photos and terrain with the layer button at the top right of the map.</li>
+          <li>Click a run or lift to rate, rename, hide, redraw or join it. Draw missing runs and lifts with the buttons
+            on the map. Every change goes in the Edits list and is kept as a draft while you work.</li>
+          <li><b>Save and rebuild</b> rebuilds the mountain with your edits (about 5 to 15 minutes) and puts it on the
+            <b>Preview</b>. The live app does not change yet.</li>
+          <li>Look at the preview here and in the app's preview. Then press <b>Publish</b>: the live map is replaced and
+            phones get it the next time they open the mountain. <b>History</b> can put back any earlier live map.</li>
+        </ol>
+        <h3>Colours on the map</h3>
+        <p><span class="sw" style="background:#22a447"></span>green <span class="sw" style="background:#1f6fd1"></span>blue
+          <span class="sw" style="background:#d33"></span>red <span class="sw" style="background:#111"></span>black
+          <span class="sw" style="background:#e8a400"></span>ski route / lift. Dashed: glade. Dotted: no rating anywhere (a guess).
+          Grey: hidden from the app. Orange halo: drawn by hand. Purple halo: rated in the Studio.</p>
+        <p class="muted">Full guide: docs/MAP_STUDIO.md in the repository.</p>
+      </section>
+    </aside>
+  </main>
+  <div id="gate" class="gate hidden">
+    <div class="card">
+      <h2>Map Studio</h2>
+      <p id="gate-msg">This page is for the SkiWithMe owners. Sign in with your owner account in the app first, on this
+        same address, then come back.</p>
+      <p><a href="/">Open the app to sign in</a></p>
+    </div>
+  </div>
+  <script type="module" src="/src/studio/main.js"></script>
+</body>
+</html>

@@ -45,6 +45,12 @@ reaches the live site, and anyone can see where the work stands.
 - The iPhone build edits a copy of the app with exact text replacements in `ios-beta/prepare.mjs`. If the check
   `ios-prepare` fails on a pull request, update the matching line in `ios-beta/prepare.mjs` to the new code.
 
+## Map Studio edits (owners' agreement, 2026-11-29)
+
+Edits an owner makes in the Map Studio (`/studio/`, `docs/MAP_STUDIO.md`) skip the usual second review: the owner
+pressing Publish is the approval. The Studio's workflow records each change on a `studio/<id>` branch and pull request,
+and Publish merges it. Changes to the Studio's own code still go through the normal process.
+
 ## Urgent fixes
 
 When the live site is broken: open an issue anyway (one line is fine), branch, fix, open a pull request, and merge once

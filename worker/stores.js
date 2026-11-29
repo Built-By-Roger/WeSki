@@ -190,6 +190,14 @@ export class Accounts extends DurableObject {
     return !!email && list.includes(normEmail(email));
   }
 
+  /** The email of the signed-in account when it is an owner account (COMP_EMAILS), else null: the Map Studio's door. */
+  async ownerEmail(session) {
+    const id = await this.accountFor(session);
+    if (!id) return null;
+    const acc = this.one('SELECT email FROM accounts WHERE id = ?', id);
+    return acc && this.isComp(acc.email) ? acc.email : null;
+  }
+
   /** {email, pass: entitlement, crew members, purchases} for the signed-in account, or null. */
   async me(session) {
     const id = await this.accountFor(session);

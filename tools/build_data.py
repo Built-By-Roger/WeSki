@@ -223,6 +223,8 @@ def main():
         pistes = [w for w in pistes if str(w[0]) not in dw]
     # trains and funiculars only come from the resort config (extra_lifts), which gives them their track
     lifts = [w for w in ways if w[2].get("aerialway") in LIFT_KINDS and (w[2]["aerialway"] not in ("train", "funicular") or str(w[0]).startswith("x"))]
+    if cfg.get("drop_ways"):   # a lift redrawn by hand (Map Studio, docs/MAP_STUDIO.md) leaves OpenStreetMap's line out too
+        lifts = [w for w in lifts if str(w[0]) not in dw]
     # Leave out what is not there to ski or ride this winter: abandoned, removed or unbuilt lifts and
     # runs, runs closed to the public, and lifts that only run in summer.
     def gone(t):
