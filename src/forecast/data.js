@@ -97,7 +97,7 @@ export async function loadForecast(resort, force = false, loader = loadWeather, 
   const serverStale = !!w.stale && !w.error;
   const weather = { summit: w.summit, base: w.base, ageHours: w.ageHours ?? null, stale: serverStale, resolutionKm: w.resolutionKm ?? null, gridElevation: w.gridElevation, alerts: w.alerts ?? [], ...(w.ensemble ? { ensemble: w.ensemble } : {}) };
   const history = peekHistory(place, now)?.data ?? undefined;
-  return { resort: place, at: w.at, source: w.source, stale: !!w.stale, serverStale, weather, status, history, scored: scoreResort(place, weather, { now, at: w.at, status, history }) };
+  return { resort: place, at: w.at, source: w.source, fillSource: w.fillSource ?? null, stale: !!w.stale, serverStale, weather, status, history, scored: scoreResort(place, weather, { now, at: w.at, status, history }) };
 }
 
 /** The calendar's dates: seven days, or nine when a mountain has ensemble days 7 and 8 (Swiss resorts, issue #57). */

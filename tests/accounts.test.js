@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { verifyPaddle, hmacHex, purchaseFromEvent, trialEmail, entitlement, sessionFromCookie, PLANS, GRACE_MS } from '../worker/accounts.js';
+import { verifyPaddle, hmacHex, purchaseFromEvent, trialEmail, entitlement, sessionFromCookie, PLANS, GRACE_MS, refundFromEvent } from '../worker/accounts.js';
 import { cleanSummary, addSummary, publicTotals, cleanReport, K_ANON } from '../worker/evidence.js';
 
 const prices = { pri_day: 'day', pri_week: 'week', pri_season: 'season', pri_crew: 'crew' };
@@ -26,6 +26,26 @@ describe('payments', () => {
     // unknown price, or no account: no pass
     expect(purchaseFromEvent({ event_type: 'transaction.completed', data: { id: 't', custom_data: { account: 'a' }, items: [{ price: { id: 'pri_other' } }] } }, prices)).toBe(null);
     expect(purchaseFromEvent({ event_type: 'transaction.completed', data: { id: 't', items: [{ price: { id: 'pri_day' } }] } }, prices)).toBe(null);
+  });
+
+  it("keeps the time of Paddle's event, so out-of-order messages can be told apart (#208)", () => {
+    const ev = { event_type: 'subscription.updated', occurred_at: '2027-01-05T00:00:00Z', data: { id: 'sub_1', status: 'active', started_at: '2026-12-01T00:00:00Z', current_billing_period: { ends_at: '2027-12-01T00:00:00Z' }, custom_data: { account: 'a1' }, items: [{ price: { id: 'pri_season' } }] } };
+    expect(purchaseFromEvent(ev, prices).at).toBe(Date.parse('2027-01-05T00:00:00Z'));
+    expect(purchaseFromEvent({ ...ev, occurred_at: undefined }, prices).at).toBe(null);
+  });
+
+  it('takes back a Day or Week Pass only for an approved full refund or a chargeback (#208)', () => {
+    const adj = (data, type = 'adjustment.updated') => refundFromEvent({ event_type: type, occurred_at: '2026-12-01T12:00:00Z', data: { transaction_id: 'txn_1', ...data } });
+    expect(adj({ action: 'refund', type: 'full', status: 'approved' })).toEqual({ transaction: 'txn_1', at: Date.parse('2026-12-01T12:00:00Z') });
+    expect(adj({ action: 'refund', type: 'full', status: 'approved' }, 'adjustment.created')).not.toBe(null);
+    expect(adj({ action: 'chargeback', status: 'approved' })).not.toBe(null);
+    expect(adj({ action: 'refund', type: 'full', status: 'pending_approval' })).toBe(null); // not yet approved
+    expect(adj({ action: 'refund', type: 'full', status: 'rejected' })).toBe(null);
+    expect(adj({ action: 'refund', type: 'partial', status: 'approved' })).toBe(null);      // goodwill part refund
+    expect(adj({ action: 'credit', status: 'approved' })).toBe(null);
+    expect(adj({ action: 'chargeback_warning', status: 'approved' })).toBe(null);
+    expect(refundFromEvent({ event_type: 'transaction.completed', data: { action: 'refund', status: 'approved', transaction_id: 'x' } })).toBe(null);
+    expect(refundFromEvent(null)).toBe(null);
   });
 
   it('decides the pass from purchases, crews and the free day only', () => {

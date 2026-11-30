@@ -193,6 +193,18 @@ Since 2026-11-25 (owner's request) sharing switches on when a skier creates or j
 so right under the Create and Join buttons, so pressing them is the informed choice. The switch on the group screen
 pauses it, and leaving the group stops it. A group restored after a restart keeps the skier's last choice.
 
+The group code is the only key to a group (#223, 2026-11-30):
+- Looking a code up (`GET /api/groups/<code>`) tells only the group's mountain and how many are in it. It no longer
+  gives out the newest shared position for older groups with no mountain recorded; those now say "has not picked a
+  mountain yet" until a member opens the group on a mountain.
+- Lookups and connections that find no group are counted per network (the daily-changing network key, never the
+  address): after 30 in an hour, that network gets "too many group codes tried" for the rest of the hour, for every
+  code. Members of a real group reconnecting are never counted. A network shared by many phones (a resort's wifi, a
+  mobile carrier) shares the count.
+- One connection can be only one member, and one connection may send at most 20 messages in 10 seconds (the app sends
+  a position at most every 4 seconds); more are dropped.
+- Not done: codes are still 6 characters, and there is no per-member join secret (a bigger change to how joining works).
+
 ## Legal points to keep true
 
 - EU/UK: consent for map help (opt-in switch) and sharing (creating or joining a group, with the notice beside the buttons), withdrawal at any time, access/delete requests

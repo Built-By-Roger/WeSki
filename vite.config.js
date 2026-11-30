@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 import { packResort } from './tools/heights_pack.mjs';
+import { splitGraph } from './tools/graph_split.mjs';
 
 // After the build, stamp the service worker with the list of files to precache
 // so the whole app (code + resort map data) works offline.
@@ -21,9 +22,10 @@ function swManifest() {
         // compact copies of the height grids, which the app downloads instead of the .bin (src/heights.js)
         for (const [name, buf] of Object.entries(packResort(join(dist, 'data', id), R))) writeFileSync(join(dist, 'data', id, name), buf);
         if (!R.graph) continue;
-        writeFileSync(join(dist, 'data', id, 'graph.json'), JSON.stringify(R.graph));
-        delete R.graph;
-        writeFileSync(f, JSON.stringify(R));
+        // both files carry the same build stamp, so the app never pairs a map with another build's directions (#204)
+        const { resort, graph } = splitGraph(R);
+        writeFileSync(join(dist, 'data', id, 'graph.json'), JSON.stringify(graph));
+        writeFileSync(f, JSON.stringify(resort));
       }
       const files = [];
       const walk = (d) => {
