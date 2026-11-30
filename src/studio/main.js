@@ -8,6 +8,7 @@ import { Geo } from '../geo.js';
 import { fetchHeights, fetchCanopy } from '../heights.js';
 import { publicLayers, ownLayers } from './layers.js';
 import { describeEdit, US_LEVELS, COLOUR_CLASSES, LIFT_KINDS } from './apply.js';
+import { createDraftSaver } from './draft.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,7 +21,7 @@ const LIFT_NAMES = { chair_lift: 'chair', gondola: 'gondola', cable_car: 'cable 
 
 const S = {
   id: '', src: 'live', R: null, geo: null, canopy: null, edits: [], over: null, sel: null, tool: null,
-  index: [], probs: [], draftTimer: 0, pollTimer: 0, scheme: 'us',
+  index: [], probs: [], pollTimer: 0, scheme: 'us', load: 0, saving: null,
 };
 
 async function api(path, opts = {}) {
@@ -165,26 +166,49 @@ async function loadIndex() {
 
 function fileBase(name) { return S.src === 'preview' ? `/api/studio/${S.id}/file/${name}` : `/data/${S.id}/${name}`; }
 
+/** Before leaving a mountain: its draft goes to the server now. False when it could not be kept and the owner chose to
+ *  stay (the edits are then still in this tab). */
+async function leaveMountain() {
+  if (await drafts.flush()) return true;
+  if (!confirm('The edits of this mountain could not be kept on the server, so they are only in this tab. Switch anyway and lose them?')) return false;
+  drafts.forget(S.id);
+  return true;
+}
+
 async function openResort(id, keepView = false) {
+  const token = ++S.load;
+  await drafts.flush();                 // the server's draft must be up to date before it is read back
+  if (token !== S.load) return;
+  const fresh = S.id !== id;
+  if (fresh) S.edits = [];
   S.id = id; S.sel = null; S.tool = null;
   try { localStorage.setItem('studio:last', id); } catch { /* private mode */ }
   history.replaceState(null, '', `?m=${id}`);
   setStatus('Loading…');
   const view = keepView ? { c: map.getCenter(), z: map.getZoom() } : null;
-  try { S.over = await api(`/api/studio/${id}/state`); } catch (e) { S.over = null; setStatus(`Could not read the Studio state: ${e.message}`); }
+  let over = null;
+  try { over = await api(`/api/studio/${id}/state`); } catch (e) { setStatus(`Could not read the Studio state: ${e.message}`); }
+  if (token !== S.load) return;
+  S.over = over;
   if (S.src === 'preview' && !S.over?.preview) S.src = 'live';
   markSrc();
   const R = await (await fetch(fileBase('resort.json'), { cache: 'no-store' })).json();
+  if (token !== S.load) return;
   S.R = R;
   S.scheme = R.trails.some((t) => t.c != null) && !/usa|canada/i.test(R.region || '') ? 'colour' : 'us';
   const [heights, canopy] = await Promise.all([
     fetchHeights(fileBase('terrain'), R.grid).then((b) => new Uint16Array(b)).catch(() => null),
     fetchCanopy(fileBase('canopy')),
   ]);
+  if (token !== S.load) return;
   S.canopy = canopy; S.heights = heights;
   S.geo = new Geo(R, heights || new Uint16Array(R.grid.nx * R.grid.ny));
   setLayers(R.region || '');
-  S.edits = S.over?.draft?.edits ? [...S.over.draft.edits] : [];
+  // Same mountain: the edits in this tab win while the server's copy may be older (a send waiting, under way or failed).
+  // Another mountain: its server draft, plus anything clicked while it loaded.
+  const server = S.over?.draft?.edits || [];
+  if (fresh) S.edits = [...server, ...S.edits];
+  else if (!drafts.unsaved(id)) S.edits = [...server];
   const ll = R.trails.flatMap((t) => [toLL(t.pts[0], t.pts[1]), toLL(t.pts[t.pts.length - 2], t.pts[t.pts.length - 1])]);
   if (view) map.setView(view.c, view.z); else if (ll.length) map.fitBounds(ll, { padding: [20, 20] });
   $('#tools').classList.remove('hidden');
@@ -418,10 +442,13 @@ function addEdit(e) {
   S.edits.push(e);
   saveDraftSoon(); draw(); renderSel(); renderEdits();
 }
+const drafts = createDraftSaver({
+  put: (id, edits) => api(`/api/studio/${id}/draft`, { method: 'PUT', body: JSON.stringify({ edits }) }),
+  onError: () => setStatus('The draft could not be kept on the server: your edits are only in this tab.'),
+});
+/** The draft is the edits not yet sent with a Save (those being saved right now are left out of it). */
 function saveDraftSoon() {
-  clearTimeout(S.draftTimer);
-  const id = S.id;
-  S.draftTimer = setTimeout(() => { S.draftTimer = 0; return api(`/api/studio/${id}/draft`, { method: 'PUT', body: JSON.stringify({ edits: S.edits }) }).catch(() => setStatus('The draft could not be kept on the server: your edits are only in this tab.')); }, 1200);
+  drafts.soon(S.id, S.saving ? S.edits.filter((e) => !S.saving.includes(e)) : S.edits);
 }
 function renderEdits() {
   $('#n-edits').textContent = S.edits.length ? `(${S.edits.length})` : '';
@@ -486,11 +513,26 @@ async function poll() {
 $('#btn-save').onclick = async () => {
   const note = prompt(`Save ${S.edits.length} edit${S.edits.length > 1 ? 's' : ''} and rebuild the mountain? It takes about 5 to 15 minutes and goes on the preview only.\n\nA short note for the record (optional):`, '');
   if (note === null) return;
+  const id = S.id, sent = S.edits.slice();
+  // the save deletes the server's draft: no draft send may land in between, and edits made meanwhile are kept
+  drafts.cancel();
+  await drafts.idle();
+  S.saving = sent;
+  const req = api(`/api/studio/${id}/save`, { method: 'POST', body: JSON.stringify({ edits: sent, note }) });
+  drafts.waitFor(req);
   try {
-    const r = await api(`/api/studio/${S.id}/save`, { method: 'POST', body: JSON.stringify({ edits: S.edits, note }) });
-    S.edits = []; S.over.status = r.status; S.over.draft = null;
+    const r = await req;
+    S.saving = null;
+    if (id !== S.id) return;
+    S.edits = S.edits.filter((e) => !sent.includes(e));
+    S.over.status = r.status; S.over.draft = null;
+    if (S.edits.length) saveDraftSoon();
     renderEdits(); draw(); renderStatus();
-  } catch (e) { alert(`Not saved: ${e.message}`); }
+  } catch (e) {
+    S.saving = null;
+    if (id === S.id) saveDraftSoon();
+    alert(`Not saved: ${e.message}`);
+  }
 };
 $('#btn-check').onclick = async () => {
   try { const r = await api(`/api/studio/${S.id}/check`, { method: 'POST' }); S.over.status = r.status; renderStatus(); } catch (e) { alert(e.message); }
@@ -595,7 +637,12 @@ function tab(name) {
 }
 document.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => tab(b.dataset.tab)));
 document.querySelectorAll('#src button').forEach((b) => (b.onclick = () => { if (S.id && S.src !== b.dataset.src) { S.src = b.dataset.src; openResort(S.id, true); } }));
-$('#resort').onchange = (ev) => { if (!ev.target.value) return; if (S.edits.length) saveDraftSoon(); openResort(ev.target.value); };
+$('#resort').onchange = async (ev) => {
+  const to = ev.target.value;
+  if (!to || to === S.id) return;
+  if (S.id && !(await leaveMountain())) { ev.target.value = S.id; return; }
+  openResort(to);
+};
 $('#t-run').onclick = () => startDraw('run');
 $('#t-lift').onclick = () => startDraw('lift');
 $('#t-finish').onclick = finishTool;
@@ -605,9 +652,11 @@ $('#t-labels').onchange = draw;
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && S.tool) endTool(); if (ev.key === 'Enter' && S.tool && !/INPUT|SELECT/.test(document.activeElement?.tagName)) finishTool(); });
 // a draft not yet sent goes now (keepalive outlives the page)
 window.addEventListener('pagehide', () => {
-  if (!S.draftTimer) return;
-  clearTimeout(S.draftTimer); S.draftTimer = 0;
-  fetch(`/api/studio/${S.id}/draft`, { method: 'PUT', keepalive: true, credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ edits: S.edits }) });
+  // what is waiting to go, or the tab's edits when their last send failed
+  const p = drafts.pending() || (S.id && drafts.unsaved(S.id) && !S.saving ? { id: S.id, edits: S.edits } : null);
+  if (!p) return;
+  drafts.cancel();
+  fetch(`/api/studio/${p.id}/draft`, { method: 'PUT', keepalive: true, credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ edits: p.edits }) });
 });
 
 (async function start() {
