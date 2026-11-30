@@ -3,7 +3,7 @@
 // "Sign out of all devices", and one purchase belonging to one account.
 import { describe, it, expect, vi } from 'vitest';
 import { createRequire } from 'node:module';
-import { deviceName, newSignInEmail, MAX_SESSIONS, REVOKE_TTL_MS } from '../worker/accounts.js';
+import { deviceName, newSignInEmail, MAX_SESSIONS, REVOKE_TTL_MS, TRIAL_NETWORK_DAYS } from '../worker/accounts.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 const { Accounts } = await import('../worker/stores.js');
@@ -389,5 +389,47 @@ describe('deleting an account (#209)', () => {
     const again = await a.openSession('ski@example.com', UA.iphone);
     expect(again.account).not.toBe(s.account);
     expect((await a.me(again.session)).pass.active).toBe(false);
+  });
+});
+
+describe('the free day (#227)', () => {
+  it('is once per account', async () => {
+    const a = store();
+    const s = await a.openSession('ski@example.com', UA.iphone);
+    expect(await a.startTrial(s.session, 'net1')).toEqual({ ok: true });
+    expect((await a.me(s.session)).pass).toMatchObject({ active: true, trial: true });
+    expect(await a.startTrial(s.session, 'net2')).toEqual({ error: 'used' });
+    expect(await a.startTrial('0'.repeat(64), 'net3')).toEqual({ error: 'signed_out' });
+  });
+
+  it('plus-addresses and Gmail dot variants share one free day, whatever the network', async () => {
+    const a = store();
+    const one = await a.openSession('joe@gmail.com', UA.iphone);
+    expect(await a.startTrial(one.session, 'net1')).toEqual({ ok: true });
+    for (const [i, e] of ['joe+2@gmail.com', 'j.o.e@gmail.com', 'Joe@googlemail.com'].entries()) {
+      const s = await a.openSession(e, UA.iphone);
+      expect(await a.startTrial(s.session, 'other' + i)).toEqual({ error: 'used' });
+    }
+    // a different person on another network still gets theirs
+    const other = await a.openSession('ann@gmail.com', UA.iphone);
+    expect(await a.startTrial(other.session, 'net9')).toEqual({ ok: true });
+  });
+
+  it('is once per network for 30 days, and a refused try does not use up the account\'s free day', async () => {
+    const a = store();
+    const one = await a.openSession('one@example.com', UA.iphone);
+    const two = await a.openSession('two@example.org', UA.iphone);
+    expect(await a.startTrial(one.session, 'netA')).toEqual({ ok: true });
+    expect(await a.startTrial(two.session, 'netA')).toEqual({ error: 'network' });
+    expect((await a.me(two.session)).trialUsed).toBe(false);
+    expect(await a.startTrial(two.session, 'netB')).toEqual({ ok: true });  // from another network it works
+    // the network may start another after 30 days
+    expect(TRIAL_NETWORK_DAYS).toBe(30);
+    const three = await a.openSession('three@example.net', UA.iphone);
+    const real = Date.now;
+    try {
+      Date.now = () => real() + 31 * 864e5;
+      expect(await a.startTrial(three.session, 'netA')).toEqual({ ok: true });
+    } finally { Date.now = real; }
   });
 });

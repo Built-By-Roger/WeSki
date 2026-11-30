@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { verifyPaddle, hmacHex, purchaseFromEvent, refundFromEvent, entitlement, sessionFromCookie, PLANS, GRACE_MS } from '../worker/accounts.js';
+import { verifyPaddle, hmacHex, purchaseFromEvent, trialEmail, entitlement, sessionFromCookie, PLANS, GRACE_MS, refundFromEvent } from '../worker/accounts.js';
 import { cleanSummary, addSummary, publicTotals, cleanReport, K_ANON } from '../worker/evidence.js';
 
 const prices = { pri_day: 'day', pri_week: 'week', pri_season: 'season', pri_crew: 'crew' };
@@ -88,5 +88,17 @@ describe('map evidence from skiers', () => {
     const r = cleanReport({ resort: 'stowe', kind: 'not_real', x: 10, y: 20, text: 'No such run. Email me at a@b.com or +1 802 555 1234' });
     expect(r.report.text).not.toMatch(/a@b\.com|555/);
     expect(cleanReport({ resort: 'stowe', kind: 'spam', x: 1, y: 1 }).error).toBeTruthy();
+  });
+});
+
+describe('free day address (#227)', () => {
+  it('counts plus and Gmail dot variants as one address, and leaves other addresses alone', () => {
+    expect(trialEmail('Joe+ski1@Example.com')).toBe('joe@example.com');
+    expect(trialEmail('joe@example.com')).toBe('joe@example.com');
+    expect(trialEmail('j.o.e+x@gmail.com')).toBe('joe@gmail.com');
+    expect(trialEmail('J.Oe@googlemail.com')).toBe('joe@gmail.com');
+    expect(trialEmail('j.oe@example.com')).toBe('j.oe@example.com'); // dots matter outside Gmail
+    expect(trialEmail('+x@example.com')).toBe('+x@example.com');     // nothing left before the plus: kept as typed
+    expect(trialEmail('not-an-email')).toBe('not-an-email');
   });
 });

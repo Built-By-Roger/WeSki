@@ -45,6 +45,8 @@ const resortLog = (env, id) => env.RESORTLOG.get(env.RESORTLOG.idFromName(id));
 const session = (request) => sessionFromCookie(request.headers.get('cookie'));
 // a rough, daily-changing key for rate limits: the address itself is never stored
 const ipKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + (env.IP_SALT || '') + new Date().toISOString().slice(0, 10))).slice(0, 16);
+// the same network's key for the free day (#227), kept 30 days, so it does not change with the date
+const trialNetKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + (env.IP_SALT || '') + ':free-day')).slice(0, 16);
 const readJson = async (request, max = 200000) => {
   const raw = await request.text();
   if (raw.length > max) return null;
@@ -193,7 +195,7 @@ async function api(request, env, url, ctx) {
     return json({ ok }, ok ? 200 : 401);
   }
   if (path === '/api/trial' && method === 'POST') {
-    const r = await accounts(env).startTrial(session(request));
+    const r = await accounts(env).startTrial(session(request), await trialNetKey(request, env));
     return json(r, r.ok ? 200 : r.error === 'signed_out' ? 401 : 409);
   }
   if (path === '/api/crew' && method === 'POST') {
