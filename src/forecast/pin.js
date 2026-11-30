@@ -7,8 +7,6 @@ const ELEVATION_TIMEOUT_MS = 8000;
 const MAX_HEIGHT_M = 9000;
 const MIN_HEIGHT_M = -500;
 
-export const isPin = (resort) => resort?.pin === true;
-
 export function newPinId(taken = [], bytes = () => crypto.getRandomValues(new Uint8Array(6))) {
   for (let attempt = 0; attempt < 20; attempt++) {
     const id = PIN_PREFIX + [...bytes()].map((b) => (b % 36).toString(36)).join('');
