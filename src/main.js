@@ -980,6 +980,9 @@ async function leaveResort(save) {
       toast('Left without saving this session.');
     }
   }
+  // Saving the day restarts the "where I've skied" recorder on this mountain's coordinates: drop it, so the next
+  // mountain starts its own (it would otherwise draw this one's trail far off the map and save it there).
+  S.crumbRec = null;
   S.historyLoaded = false;
   S.loc.stop();
   S.me = null; S.map.setMe(null);
@@ -1719,12 +1722,21 @@ function setPocket(on) {
 /** Warning text when a route has to use trails above the skier's chosen maximum. */
 function overWarning(r) {
   if (!r.over.length) return null;
-  const names = [...new Set(r.over.map((s) => `${s.name} (${levelName(S.resort, s.d)})`))];
+  const names = [...new Set(r.over.map((s) => `${s.name} (${stepLevel(s)})`))];
   const dist = fmtDist(r.over.reduce((n, s) => n + s.dist, 0)), lim = levelName(S.resort, S.maxDiff);
   const later = r.over.filter((s, i) => !(r.overNow && s === r.steps[0]));
   if (r.overNow && !later.length) return { title: `You're on a trail above your ${lim} limit`, text: `This route gets you off ${names.join(', ')} the quickest way (${dist}), then stays within your limit.` };
   if (r.overNow) return { title: `Above your ${lim} limit`, text: `You're on a harder trail now, and there is no other way from here: ${dist} on ${names.join(', ')}. Take it slow or ask patrol for help.` };
   return { title: `No ${lim}-only way there`, text: `The only route includes ${dist} above your limit: ${names.join(', ')}. Everything else stays within it.` };
+}
+
+/** The level a ski step counts as against the limit, in words: a blue-black run says so (it counts above a blue
+ *  limit), and a run whose rating is a guess says the rating is unconfirmed (it counts one level harder). */
+function stepLevel(s) {
+  const tr = S.resort.trails[s.ref], sc = scheme(S.resort), name = tr ? sc.names[cls(S.resort, tr)] : levelName(S.resort, s.d);
+  if (tr?.bb && sc.id === 'us' && s.d < 3) return `${name} / ${sc.names[s.d + 1]}`;
+  if (tr?.u) return t('{0}, rating unconfirmed', name);
+  return name;
 }
 
 function recordRoute(name, r) {
@@ -1748,9 +1760,7 @@ async function proposeMeet() {
   if (S.group) S.group.client.setMeet({ lat, lon, name });
   S.map.setMeet({ x: p.x, y: p.y, name });
   toast(`Meeting point: ${name}${S.group ? ' — shared with your group' : ''}`, 4500);
-  S.nav = { target: { type: 'meet', name }, route: null, problem: null, lastCalc: 0 };
-  recalcNav(true);
-  if (S.nav.route) S.map.fit(S.nav.route.pts);
+  await startNav({ type: 'meet', name });   // clears the old directions pin, starts location and keeps the screen on
 }
 
 // ---------- map taps
@@ -2055,7 +2065,7 @@ function sheetGroup() {
   }).join('');
   const meet = st?.meet;
   return [`Group ${g.code}`, `
-    <div class="card"><div class="bigcode">${g.code}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p><button class="btn alt" data-act="share-code">Share invite</button></div>
+    <div class="card"><div class="bigcode">${esc(g.code)}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p><button class="btn alt" data-act="share-code">Share invite</button></div>
     <div class="card"><div class="rowf"><div class="grow"><b>Share my GPS location</b><div class="sub">${S.sharing ? 'On — your group sees you live. Turn off to pause.' : 'Off — your group cannot see you.'}</div></div><label class="switch"><input type="checkbox" id="f-share" ${S.sharing ? 'checked' : ''} /><i></i></label></div>
       <p class="note">Keep SkiWithMe open with the screen on while sharing: iPhone pauses web-app GPS when the screen locks. Your last location then shows as stale with its time.</p></div>
     <div class="card"><h3>Members</h3>${rows || '<p class="sub">Connecting…</p>'}</div>
@@ -2794,7 +2804,7 @@ function sheetPlace(ev) {
 function sheetSteps() {
   const r = S.nav?.route;
   if (!r) return ['Directions', '<p class="sub">No route.</p>', true];
-  return [`To ${S.nav.name}`, `<p class="sub">${fmtDur(r.time)} · ${fmtDist(r.dist)} · your limit: ${levelName(S.resort, S.maxDiff)}</p>${S.nav.over ? `<div class="card bad"><b>⚠ ${esc(S.nav.over.title)}</b><br>${esc(S.nav.over.text)}</div>` : ''}<div class="card">${r.steps.map((s) => `<div class="step">${stepIcon(s)}<div><b>${stepText(s)}</b><div class="sub">${fmtDist(s.dist)} · ${fmtDur(s.time)}${s.kind === 'ski' ? ` · ${DIFF_NAMES[s.d]}` : ''}${s.climb >= 1 ? ` · ${fmtVert(s.climb)} climb` : ''}${s.grade >= 0 ? ` · ${GRADE_NAMES[s.grade]}` : s.kind === 'cross' ? ' · level or downhill' : s.kind === 'offwalk' ? ' · on foot, off the trails' : ''}${s.over ? ' · <b class="danger-ink">⚠ above your limit</b>' : ''}${liftNote(s)}</div></div></div>`).join('')}</div><p class="note">Routes use mapped trails, lifts and walking links, plus short climbs and cut-acrosses allowed by your uphill tolerance (${TOLERANCE[S.uphill].label}, set in More). A cut-across is judged from the terrain only: the app cannot see trees, ropes or signs, so look before you go. Times are estimates.</p>`];
+  return [`To ${S.nav.name}`, `<p class="sub">${fmtDur(r.time)} · ${fmtDist(r.dist)} · your limit: ${levelName(S.resort, S.maxDiff)}</p>${S.nav.over ? `<div class="card bad"><b>⚠ ${esc(S.nav.over.title)}</b><br>${esc(S.nav.over.text)}</div>` : ''}<div class="card">${r.steps.map((s) => `<div class="step">${stepIcon(s)}<div><b>${stepText(s)}</b><div class="sub">${fmtDist(s.dist)} · ${fmtDur(s.time)}${s.kind === 'ski' ? ` · ${esc(stepLevel(s))}` : ''}${s.climb >= 1 ? ` · ${fmtVert(s.climb)} climb` : ''}${s.grade >= 0 ? ` · ${GRADE_NAMES[s.grade]}` : s.kind === 'cross' ? ' · level or downhill' : s.kind === 'offwalk' ? ' · on foot, off the trails' : ''}${s.over ? ' · <b class="danger-ink">⚠ above your limit</b>' : ''}${liftNote(s)}</div></div></div>`).join('')}</div><p class="note">Routes use mapped trails, lifts and walking links, plus short climbs and cut-acrosses allowed by your uphill tolerance (${TOLERANCE[S.uphill].label}, set in More). A cut-across is judged from the terrain only: the app cannot see trees, ropes or signs, so look before you go. Times are estimates.</p>`];
 }
 
 // ---------- weather

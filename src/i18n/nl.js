@@ -740,5 +740,6 @@ export default {
   1745: 'Passen kunnen nog niet in de Android-app worden gekocht. Een pas die al op je account staat, werkt hier nadat je bent ingelogd.',
   1746: 'Passen kunnen nog niet in de Android-app worden gekocht.',
   1747: 'De kaart van deze berg is net bijgewerkt. Verlaat de berg en open hem opnieuw om de routebeschrijving te gebruiken.',
-  1748: 'Er zijn te veel groepscodes geprobeerd vanaf dit netwerk. Probeer het over een uur opnieuw.',
+  1748: '{0}, moeilijkheid onbevestigd',
+  1749: 'Er zijn te veel groepscodes geprobeerd vanaf dit netwerk. Probeer het over een uur opnieuw.',
 };

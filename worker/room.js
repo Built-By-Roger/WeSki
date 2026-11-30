@@ -9,6 +9,11 @@ export const MSG_WINDOW_MS = 10000;
 // once this many misses in an hour, that network gets 429 until the hour is up. Typing a code wrong a few times is
 // fine; guessing codes is slowed to a crawl (#223).
 export const GROUP_MISSES_PER_HOUR = 30;
+// Messages that change nothing (pings, positions while sharing is paused) still count as activity: the time of the last
+// one is written to storage at most this often, so a group that is only pinging is not wiped after the room sleeps.
+export const TOUCH_SAVE_MS = 60 * 60 * 1000;
+/** Should the room be written to storage only to keep its activity time? savedTouched: `touched` as last stored. */
+export const touchDue = (room, savedTouched) => !!room && room.touched - (savedTouched ?? 0) >= TOUCH_SAVE_MS;
 
 const AVATAR_RE = /^(boy|girl)-(ski|board)(~[a-z0-9]{0,40})?$/;
 const clean = (s, n) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
