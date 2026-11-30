@@ -1030,6 +1030,10 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
 
 .fnote { margin: 7px 2px 0; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
 
+/* Accessibility (#217): the panel title takes the focus when a panel opens, without a ring (it is not a control);
+   the pocket-mode screen can be focused by keyboard. */
+#sheet-title:focus { outline: none; }
+#pocket:focus-visible { outline: 3px solid var(--focus, #6fd3ff); outline-offset: -6px; }
 /* Accessibility (#218). Touch targets of at least 44 px without changing the drawn sizes: an invisible area around
    the panel's close button, the colour swatches and the top-bar pills takes the tap. */
 .x::after, .swatches button::after, #topbar .pills .pill::after { content: ''; position: absolute; }
