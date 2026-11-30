@@ -23,7 +23,7 @@ const KB = { height: 450, offsetTop: 0 };    // the part of an 844 px screen lef
 const problems = [];
 const fail = (m) => problems.push(m);
 
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { stdio: 'ignore', detached: true });
+const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: 'ignore', detached: true });
 const stop = () => { try { process.kill(-server.pid); } catch { server.kill(); } };
 process.on('exit', stop);
 

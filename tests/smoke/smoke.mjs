@@ -7,8 +7,11 @@ const ORIGIN = `http://127.0.0.1:${PORT}`;
 const SHOT_DIR = 'smoke-output';
 const problems = [];
 
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { stdio: 'ignore' });
-const stop = () => server.kill();
+// its own process group, so stopping it also stops the vite process npx starts: a vite left running would keep the
+// port. --bypass-lock: Vite 8 refuses to start a second preview of the same project while one is running, and the
+// previous smoke script's server can still be shutting down when the next script starts (each uses its own port)
+const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: 'ignore', detached: true });
+const stop = () => { try { process.kill(-server.pid); } catch { server.kill(); } };
 process.on('exit', stop);
 
 async function waitForServer() {
