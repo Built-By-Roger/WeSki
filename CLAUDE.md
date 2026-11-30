@@ -632,7 +632,7 @@ into place and merges that pull request; History puts a backup back. Both owners
 second review. Needs the `STUDIO_GITHUB_TOKEN` secret in Cloudflare and GitHub. Merge any open `studio/<id>` pull
 request before rebuilding that mountain another way, and treat Studio edits as the owner's decisions.
 
-## Android app (started 2026-11-30, issue #196)
+## Android app (started 2026-11-30, issue #229)
 
 Built from the iPhone app's folder: `node ios-beta/prepare.mjs --android`, `npx cap add android`,
 `ios-beta/configure_android.py`; workflow "Android beta" (`.github/workflows/android-beta.yml`) builds a test APK, starts
