@@ -721,4 +721,5 @@ export default {
   1726: 'espera actual {0}',
   1727: 'según {0} esquiadores',
   1728: 'Cada espera se envía también al subir al remonte, para que otros vean la cola en este momento; se borran al cabo de una hora.',
+  1729: 'Mostrar solo',
 };

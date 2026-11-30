@@ -721,4 +721,5 @@ export default {
   1726: 'espera atual {0}',
   1727: 'segundo {0} esquiadores',
   1728: 'Cada espera é também enviada quando embarcas, para que outros vejam a fila neste momento; são apagadas ao fim de uma hora.',
+  1729: 'Mostrar apenas',
 };
