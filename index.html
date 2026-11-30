@@ -46,7 +46,9 @@
       <button class="pill hidden" id="gps-pill" data-act="locate">GPS off</button><button class="pill hidden" id="free-pill" data-act="simfree-off" aria-label="Free tier simulation: tap to turn off"></button><button class="pill hidden" id="group-pill" data-act="tab" data-tab="group"></button></div>
   </header>
 
-  <section id="navbar" class="hidden"></section>
+  <section id="navbar" class="hidden" aria-label="Directions"></section>
+  <div id="sr-status" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="sr-alert" class="sr" role="alert" aria-atomic="true"></div>
 
   <div id="fabs">
     <button id="sos-btn" class="sos" data-act="sos" aria-label="Emergency: ski patrol and emergency numbers"><b translate="no">SOS</b></button>
@@ -60,13 +62,12 @@
   <button id="searchbtn" class="hidden" data-act="search" aria-label="Search this mountain"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg></button>
   <button id="infobar" class="hidden" data-act="weather" aria-label="Mountain weather"><span class="nm" id="info-name"></span><span class="wx" id="info-wx"></span></button>
   <section id="player" class="hidden"></section>
-  <section id="sheet" class="hidden" aria-live="polite"><div class="sheet-head"><div class="grab"></div><svg class="peaks" viewBox="0 0 260 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 79 60 70 92 58 118 64 150 40 172 50 196 22 224 46 260 60V80H0z" fill="#3c5a78" opacity=".55"/><path d="M92 58 118 64 150 40z" fill="#7d9bb8" opacity=".6"/><path d="M150 40 172 50 196 22z" fill="#a9c2da" opacity=".75"/><path d="M196 22 224 46 260 60 214 52z" fill="#5f7f9f" opacity=".7"/><path d="M196 22 205 34 196 31 188 37z" fill="#f2f7fc"/><path d="M150 40 157 47 149 45 144 49z" fill="#e3edf6" opacity=".9"/><path d="M118 64 150 40 160 60z" fill="#2c4865" opacity=".7"/><path d="M172 50 196 22 190 60z" fill="#47678a" opacity=".6"/></svg><h2 id="sheet-title"></h2><button class="x" data-act="close-sheet" aria-label="Close">✕</button></div><div id="sheet-body"></div></section>
-  <div id="toast" class="hidden"></div>
+  <section id="sheet" class="hidden" role="dialog" aria-labelledby="sheet-title"><div class="sheet-head"><div class="grab"></div><svg class="peaks" viewBox="0 0 260 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 79 60 70 92 58 118 64 150 40 172 50 196 22 224 46 260 60V80H0z" fill="#3c5a78" opacity=".55"/><path d="M92 58 118 64 150 40z" fill="#7d9bb8" opacity=".6"/><path d="M150 40 172 50 196 22z" fill="#a9c2da" opacity=".75"/><path d="M196 22 224 46 260 60 214 52z" fill="#5f7f9f" opacity=".7"/><path d="M196 22 205 34 196 31 188 37z" fill="#f2f7fc"/><path d="M150 40 157 47 149 45 144 49z" fill="#e3edf6" opacity=".9"/><path d="M118 64 150 40 160 60z" fill="#2c4865" opacity=".7"/><path d="M172 50 196 22 190 60z" fill="#47678a" opacity=".6"/></svg><h2 id="sheet-title" tabindex="-1"></h2><button class="x" data-act="close-sheet" aria-label="Close">✕</button></div><div id="sheet-body"></div><div id="fc-status" class="sr" role="status" aria-live="polite" aria-atomic="true"></div><div id="fc-alert" class="sr" role="alert" aria-atomic="true"></div></section>
+  <div id="toast" class="hidden" role="status" aria-live="polite"></div>
   <div id="modal" class="hidden"></div>
   <canvas id="clouds" class="hidden"></canvas>
-  <div id="pocket" class="hidden" role="button" aria-label="Pocket mode. Press and hold to unlock"><div><b>Pocket mode</b><span>Voice directions and GPS stay on.<br>Press and hold to unlock.</span><i></i></div></div>
+  <div id="pocket" class="hidden" role="button" tabindex="0" aria-label="Pocket mode. Press and hold to unlock"><div><b>Pocket mode</b><span>Voice directions and GPS stay on.<br>Press and hold to unlock.</span><i></i></div></div>
 
-  <div id="fc-live" class="sr" role="status" aria-live="polite"></div>
   <nav id="tabs">
     <button data-act="tab" data-tab="map" class="on"><svg viewBox="0 0 24 24"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="currentColor"/></svg>Map</button>
     <button data-act="tab" data-tab="group"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5" fill="currentColor"/><circle cx="17" cy="9" r="2.8" fill="currentColor"/><path d="M1.5 20c0-4 3-6.5 6.500-6.500s6.500 2.500 6.500 6.500zM15 20c0-2.500-.8-4.300-2-5.600 4.500-1.400 9 .6 9 5.600z" fill="currentColor"/></svg>Group</button>
