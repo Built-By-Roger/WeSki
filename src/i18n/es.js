@@ -741,4 +741,5 @@ export default {
   1746: 'Todavía no se pueden comprar pases en la app de Android.',
   1747: 'El mapa de esta montaña se acaba de actualizar. Sal y vuelve a abrir la montaña para usar las indicaciones.',
   1748: '{0}, dificultad sin confirmar',
+  1749: 'Se han probado demasiados códigos de grupo desde esta red. Inténtalo de nuevo dentro de una hora.',
 };

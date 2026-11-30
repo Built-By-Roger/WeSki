@@ -741,4 +741,5 @@ export default {
   1746: 'I pass non si possono ancora acquistare nell\'app Android.',
   1747: 'La mappa di questa montagna è appena stata aggiornata. Esci e riapri la montagna per usare le indicazioni.',
   1748: '{0}, difficoltà non confermata',
+  1749: 'Sono stati provati troppi codici di gruppo da questa rete. Riprova tra un\'ora.',
 };

@@ -872,11 +872,11 @@ async function startJoinGo(btn) {
   try {
     const res = await fetch(`/api/groups/${code}`, { cache: 'no-store' });
     if (res.status === 404) return err('No group with that code. Check it with your friend.');
+    if (res.status === 429) return err(t('Too many group codes were tried from this network. Try again in an hour.'));
     if (!res.ok) throw new Error();
     info = await res.json();
   } catch { return err(navigator.onLine === false ? 'You are offline. Joining a group needs a connection.' : 'Could not reach the group. Try again in a moment.'); }
-  let r = info.resort ? placeById(info.resort) : null;
-  if (!r && info.near) r = PLACES.filter((p) => p.available).map((p) => ({ p, d: kmBetween(info.near.lat, info.near.lon, p.lat, p.lon) })).sort((a, b) => a.d - b.d).find((x) => x.d < 60)?.p;
+  const r = info.resort ? placeById(info.resort) : null;
   if (!r) return err('This group has not picked a mountain yet. Ask your friend to open the group on their mountain.');
   if (!r.available) return err(`This group is at ${r.name}, whose map is not ready yet.`);
   $('#modal').classList.add('hidden');
