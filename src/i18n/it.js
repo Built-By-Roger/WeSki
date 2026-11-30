@@ -737,4 +737,6 @@ export default {
   1742: 'Pirenei',
   1743: 'Dolomiti',
   1744: 'Alpi occidentali',
+  1745: 'I pass non si possono ancora acquistare nell\'app Android. Un pass già presente sul tuo account funziona qui dopo l\'accesso.',
+  1746: 'I pass non si possono ancora acquistare nell\'app Android.',
 };

@@ -7,5 +7,8 @@
   },
   "server": {
     "iosScheme": "capacitor"
+  },
+  "android": {
+    "useLegacyBridge": true
   }
 }

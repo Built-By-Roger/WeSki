@@ -632,6 +632,15 @@ into place and merges that pull request; History puts a backup back. Both owners
 second review. Needs the `STUDIO_GITHUB_TOKEN` secret in Cloudflare and GitHub. Merge any open `studio/<id>` pull
 request before rebuilding that mountain another way, and treat Studio edits as the owner's decisions.
 
+## Android app (started 2026-11-30, issue #196)
+
+Built from the iPhone app's folder: `node ios-beta/prepare.mjs --android`, `npx cap add android`,
+`ios-beta/configure_android.py`; workflow "Android beta" (`.github/workflows/android-beta.yml`) builds a test APK, starts
+it on an emulator and keeps a screenshot (artifact "SkiWithMe-android"). The Android SDK cannot be downloaded in the
+cloud container (dl.google.com is not reachable), so the build only runs on GitHub. Not built yet: upload to Google Play
+(needs the owner's Play account and an upload key), Google Play billing (the Android pass screen has no Buy buttons).
+See "Android app" in `docs/DEVELOPMENT_PROCESS.md`. Never tried on a real Android phone.
+
 ## Emergency button (2026-11-23, issue #92)
 
 A red SOS button at the top of the map's right-hand column (and "Emergency" at the top of More) opens a sheet with the

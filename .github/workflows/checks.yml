@@ -53,6 +53,21 @@ jobs:
       - run: node ios-beta/prepare.mjs
       - run: npm run build:assets
 
+  # The same check for the Android app, which adds a few edits of its own (prepare.mjs --android).
+  android-prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm ci --prefix ios-beta --no-audit --no-fund
+      - run: node ios-beta/prepare.mjs --android
+      - run: npm run build:assets
+
   # Looks through the code for likely bugs (a name that does not exist, a typo in a variable). No style rules (about 1 minute).
   lint:
     runs-on: ubuntu-latest

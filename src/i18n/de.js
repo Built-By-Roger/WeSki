@@ -737,4 +737,6 @@ export default {
   1742: 'Pyrenäen',
   1743: 'Dolomiten',
   1744: 'Westalpen',
+  1745: 'Pässe können in der Android-App noch nicht gekauft werden. Ein Pass, der schon auf deinem Konto ist, gilt hier nach der Anmeldung.',
+  1746: 'Pässe können in der Android-App noch nicht gekauft werden.',
 };

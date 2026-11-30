@@ -1,8 +1,10 @@
-import { CapacitorHttp, registerPlugin } from '@capacitor/core';
+import { Capacitor, CapacitorHttp, registerPlugin } from '@capacitor/core';
 import { NativePurchases } from '@capgo/native-purchases';
 import { Locator } from '../src/location.js';
 
 const background = registerPlugin('BackgroundGeolocation');
+/** The same file runs in the iPhone app and the Android app (ios-beta/prepare.mjs --android). */
+const ANDROID = Capacitor.getPlatform() === 'android';
 export const server = 'https://skiwithme.builtbyroger.app';
 const bundledFetch = window.fetch.bind(window);
 const remoteMaps = bundledFetch('/data/r2.json').then(r => r.json()).then(data => new Set(data.ids));
@@ -99,7 +101,7 @@ export class PhoneLocator extends Locator {
     this.watch = token;
     const fail = error => {
       if (this.watch !== token) return;
-      this.onError(error.code === 'NOT_AUTHORIZED' ? 'Location is blocked. Open iPhone Settings → SkiWithMe → Location to enable tracking.' : error.message);
+      this.onError(error.code === 'NOT_AUTHORIZED' ? (ANDROID ? 'Location is blocked. Open Settings → Apps → SkiWithMe → Permissions → Location to enable tracking.' : 'Location is blocked. Open iPhone Settings → SkiWithMe → Location to enable tracking.') : error.message);
       if (error.code === 'NOT_AUTHORIZED') this.stop();
     };
     token.promise = background.addWatcher({
@@ -129,7 +131,8 @@ const PRODUCT = { day: 'app.builtbyroger.skiwithme.day', week: 'app.builtbyroger
 const planOf = id => Object.keys(PRODUCT).find(k => PRODUCT[k] === id);
 const claim = jws => fetch('/api/apple/transaction', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({jws})});
 
-window.SkiWithMeStore = {
+// The Android app has no store yet (Google Play billing is still to come): no buying there, see prepare.mjs.
+if (!ANDROID) window.SkiWithMeStore = {
   /** Apple's own price for each plan, in the buyer's currency: {day: '$2.99', ...}. */
   async prices() {
     const {products} = await NativePurchases.getProducts({productIdentifiers: Object.values(PRODUCT)});
@@ -162,6 +165,6 @@ window.SkiWithMeStore = {
 // A purchase that finishes later (Ask to Buy approved, a payment confirmed, a renewal seen on the phone) arrives here;
 // send it to our server too. Signed out, it is picked up by Restore purchases instead. Apple's server messages
 // (/api/apple/notifications) cover the same events, so a miss here is not a loss.
-NativePurchases.addListener('transactionUpdated', tx => {
+if (!ANDROID) NativePurchases.addListener('transactionUpdated', tx => {
   if (tx?.jwsRepresentation && planOf(tx.productIdentifier)) claim(tx.jwsRepresentation).catch(console.warn);
 }).catch(console.warn);

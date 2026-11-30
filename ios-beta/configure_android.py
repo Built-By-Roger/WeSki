@@ -1,0 +1,81 @@
+"""Settings for the Android app, run inside ios-beta/ after `npx cap add android` (the Android twin of configure.py):
+version numbers, portrait only, the tracking notification's name, launcher icons and the opening screen from our logo,
+and release signing when a keystore is given (ANDROID_KEYSTORE and friends)."""
+import os
+import re
+from pathlib import Path
+from PIL import Image
+
+app = Path("android/app")
+res = app / "src/main/res"
+NAVY = "#010c1b"
+
+# Version: the name people see, and a number that rises with every build (Google Play refuses a repeat).
+code = int(os.environ.get("GITHUB_RUN_NUMBER", "1")) * 10 + int(os.environ.get("GITHUB_RUN_ATTEMPT", "1"))
+gradle = app / "build.gradle"
+text = gradle.read_text()
+text, n = re.subn(r"versionCode \d+", f"versionCode {code}", text)
+assert n == 1, "versionCode not found in app/build.gradle"
+text += """
+// Release builds are signed only when a keystore is supplied (the Play Store upload key).
+if (System.getenv("ANDROID_KEYSTORE")) {
+    android {
+        signingConfigs {
+            release {
+                storeFile file(System.getenv("ANDROID_KEYSTORE"))
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+        buildTypes { release { signingConfig signingConfigs.release } }
+    }
+}
+"""
+gradle.write_text(text)
+
+manifest = app / "src/main/AndroidManifest.xml"
+text = manifest.read_text()
+assert text.count('android:name=".MainActivity"') == 1
+manifest.write_text(text.replace('android:name=".MainActivity"', 'android:name=".MainActivity"\n            android:screenOrientation="portrait"'))
+
+strings = res / "values/strings.xml"
+text = strings.read_text()
+assert "</resources>" in text
+strings.write_text(text.replace("</resources>", '    <string name="capacitor_background_geolocation_notification_channel_name">Ski session tracking</string>\n</resources>'))
+
+background = res / "values/ic_launcher_background.xml"
+text, n = re.subn(r"#[0-9A-Fa-f]{6,8}", NAVY, background.read_text())
+assert n == 1, "launcher background colour not found"
+background.write_text(text)
+
+logo = Image.open("../public/icons/icon-512.png").convert("RGBA")
+flat = Image.new("RGB", logo.size, NAVY)
+flat.paste(logo, mask=logo.getchannel("A"))
+
+
+def on_canvas(width, height, share, mode="RGB"):
+    """The logo in the middle of a canvas, taking `share` of its shorter side."""
+    canvas = Image.new(mode, (width, height), NAVY if mode == "RGB" else (0, 0, 0, 0))
+    side = round(min(width, height) * share)
+    small = logo.resize((side, side), Image.Resampling.LANCZOS)
+    canvas.paste(small, ((width - side) // 2, (height - side) // 2), small)
+    return canvas
+
+
+# Launcher icons: the plain square for old phones, and a foreground that fits inside the shape newer phones cut out.
+for density, px in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
+    folder = res / f"mipmap-{density}"
+    icon = flat.resize((px, px), Image.Resampling.LANCZOS)
+    icon.save(folder / "ic_launcher.png")
+    icon.save(folder / "ic_launcher_round.png")
+    fore = round(px * 108 / 48)
+    on_canvas(fore, fore, 0.58, "RGBA").save(folder / "ic_launcher_foreground.png")
+
+# The opening screen: our logo on navy in place of the template's picture.
+splashes = list(res.glob("drawable*/splash.png"))
+assert splashes, "no splash pictures found"
+for path in splashes:
+    width, height = Image.open(path).size
+    on_canvas(width, height, 0.3).save(path)
+print("Android configured: version code", code, "-", len(splashes), "splash pictures")

@@ -1243,4 +1243,6 @@ export default {
   1742: 'Pyrenees',
   1743: 'Dolomites',
   1744: 'Western Alps',
+  1745: 'Passes cannot be bought in the Android app yet. A pass already on your account works here after you sign in.',
+  1746: 'Passes cannot be bought in the Android app yet.',
 };

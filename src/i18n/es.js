@@ -737,4 +737,6 @@ export default {
   1742: 'Pirineos',
   1743: 'Dolomitas',
   1744: 'Alpes occidentales',
+  1745: 'Todavía no se pueden comprar pases en la app de Android. Un pase que ya esté en tu cuenta funciona aquí al iniciar sesión.',
+  1746: 'Todavía no se pueden comprar pases en la app de Android.',
 };
