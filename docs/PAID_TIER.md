@@ -53,7 +53,18 @@ How each gate behaves without a pass (rules in `src/passrules.js`, tested in `te
 | Week Pass | $5.99 | 7 days from purchase* | one-time, the ski-trip pass |
 | Season Pass | $24.99 / year | one year, renews | the main plan |
 | Crew Season Pass | $44.99 / year | one year, renews | buyer plus 3 friends' emails |
-| Free day | $0 | 24 hours | once per account |
+| Free day | $0 | 24 hours | once per account, per address and per network (below) |
+
+Free day limits (#227, `startTrial` in `worker/stores.js`): one per account; one per email address however it is
+written (`trialEmail` in `worker/accounts.js`: `name+anything@x` counts as `name@x`, and Gmail addresses ignore dots,
+`googlemail.com` = `gmail.com`); and at most `TRIAL_PER_NETWORK` (1) started from one network (IPv4 address, or the
+first half of an IPv6 address) in `TRIAL_NETWORK_DAYS` (30). The network is kept only as a 16-character hash (with
+`IP_SALT` when set) in the `limits` table for those 30 days. A refused try answers 409 `network` and does not use up
+the account's free day; the phone shows "The free day could not start." Known costs: people who share one address
+(a lodge's Wi-Fi, some mobile carriers that put many phones behind one address) share one free day a month; the first
+one there gets it. Raising `TRIAL_PER_NETWORK` is a one-line change if that proves too strict. Throwaway email domains
+are not blocked (an owner decision, not made). Deleting the account forgets its address, so the network limit is
+what stops delete-and-sign-up-again within 30 days.
 
 \* Passes add up (owner, 2026-11-24): a Day or Week Pass bought while one of the account's Day or Week Passes runs starts
 when that one ends (`applyPurchase` in `worker/stores.js`), and the pass sheet says when. While a yearly pass is on (own
@@ -114,6 +125,15 @@ when the terms change), after 365 days, or when the record is missing. Signed-in
     to places and pins with that copy are a phone-only gate, and leaving the group drops the copy.
   - The pass itself: only Paddle's signed webhook (`/api/paddle/webhook`, HMAC-SHA256 over `ts:body`, 5-minute replay
     window, each event applied once) creates purchases. The phone never tells the server it has paid.
+  - Paddle's messages can arrive out of order and are sent again after a failure (#208). Each purchase row keeps the
+    time of the Paddle event behind it (`at`); a subscription message older than the one recorded is ignored, so a late
+    "active" cannot bring back a cancelled pass. A Day or Week Pass is recorded once and never moved by a repeat.
+  - Refunds and chargebacks (#208): `adjustment.created` / `adjustment.updated` that Paddle has approved, for a full
+    refund or a chargeback, end that Day or Week Pass at the time of the refund (`refundFromEvent`, `applyRefund`);
+    passes queued behind it move up by the time taken away. A partial refund leaves the pass. A refund that arrives
+    before its purchase is remembered, so the purchase is recorded as refunded. Subscriptions are not ended by an
+    adjustment; cancelling one in Paddle sends `subscription.canceled`, which ends it. A reversed chargeback does not give the pass back
+    by itself; an owner can grant it again (for example through `COMP_EMAILS` or a new purchase).
 - **Phone-only (soft):** locking earlier saved days, the full Forecast (weather and scores come from free
   sources through our server, and the weather sheet stays free anyway), and the "Download for offline" button. The
   data is already on the phone or public; a determined person could edit the app to get round them. That is acceptable:
@@ -144,6 +164,16 @@ passed on once and works for ever, while every new sign-in with a code needs the
 - The pass pop-up points groups at the Crew Season Pass (4 people).
 - Not done on purpose: blocking by location or device fingerprint, which locks out paying customers by mistake. All POSTs except the webhook must come from the app's own origin.
 
+Deleting an account (More → SkiWithMe Pass → Delete my account, `POST /api/account/delete`, #209):
+- A website (Paddle) Season or Crew subscription that could still charge (status active, trialing, past_due or paused)
+  is cancelled first through Paddle's API, at once (`cancelPaddleSub` in `worker/paddleapi.js`, needs
+  `PADDLE_API_KEY`). One Paddle already cancelled counts as done. If Paddle cannot be reached, or the key is missing,
+  the account is not deleted and stays signed in; the phone says it could not delete, and the person can try again.
+- Then the account, its sessions, "sign out everywhere" links, purchases, crew, consents and pending sign-in codes are
+  deleted. A Paddle message that arrives later for the deleted account (for example the cancellation itself) is ignored.
+- An App Store subscription cannot be cancelled by our server: only the person can, in the iPhone's settings
+  (Settings → Apple Account → Subscriptions).
+
 Server pieces: `worker/accounts.js` (pure logic, tested in `tests/accounts.test.js`), `worker/stores.js` (`Accounts`
 Durable Object, SQLite), `worker/index.js` (routes). Phone: `src/account.js`, the `pass` sheet in `src/main.js`.
 
@@ -163,6 +193,11 @@ Durable Object, SQLite), `worker/index.js` (routes). Phone: `src/account.js`, th
   signed by the next, Apple's marker extensions on the intermediate and leaf, dates valid at signing, ES256 signature, bundle
   id and (in production) the app's Apple ID 6837861984. Sandbox transactions are accepted too: App Review and TestFlight
   buy in Apple's sandbox, against this same server. No Apple key or secret is needed.
+- Test purchases are not real passes (#225). Anything not from Apple's Production environment (TestFlight, Xcode, App
+  Review, all free) lasts one hour from its purchase (`SANDBOX_PASS_MS` in `worker/apple.js`): enough to check that
+  buying works, too short to use as a free pass. The Worker setting `APPLE_ALLOW_SANDBOX` (in both wrangler configs,
+  normally `"off"`) set to `"on"` gives test purchases their full length, for an App Review round that needs it; switch
+  it back after approval (`docs/PAYMENTS_SETUP.md` D8). Passes already recorded are not changed by flipping it.
 - Records (`applyApple` in `worker/stores.js`): `apple:<transactionId>` for a Day or Week Pass (adds up like the web);
   `apple:<originalTransactionId>` for a subscription's whole life (its end only moves forward, so late messages cannot
   shorten it; an upgrade turns it into Crew); a refund or revocation ends it. A purchase made for another account's token
@@ -191,7 +226,7 @@ app launch together).
 4. Paddle: create the account (it reviews the business and site). Create four products/prices matching the table
    (Season and Crew as yearly subscriptions). Create a notification destination for
    `https://<domain>/api/paddle/webhook` with the events `transaction.completed`, `subscription.created`,
-   `subscription.updated`, `subscription.canceled`. Put its secret in Cloudflare as `PADDLE_WEBHOOK_SECRET`. Send
+   `subscription.updated`, `subscription.canceled`, `adjustment.created`, `adjustment.updated`. Put its secret in Cloudflare as `PADDLE_WEBHOOK_SECRET`. Send
    Claude the client-side token and the four price ids (these are not secret). Test in Paddle's sandbox first.
 5. Have a lawyer read the terms and privacy policy once (optional but recommended; Claude drafted them; they are
    not legal advice). Decide the governing-law state.

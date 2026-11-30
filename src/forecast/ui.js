@@ -205,7 +205,7 @@ const confWord = (level, short) => t(short && level === 'Medium' ? 'Med' : level
 const tag = (text) => `<span class="tag">${t(text)}</span>`;
 
 function credits(forecasts) {
-  const sources = new Set(forecasts.map((f) => f?.source).filter(Boolean));
+  const sources = new Set(forecasts.flatMap((f) => [f?.source, f?.fillSource]).filter(Boolean)); // fillSource: MET Norway past the US horizon (#205)
   const out = [];
   if (sources.has('nws')) out.push(`<a href="https://www.weather.gov/" target="_blank" rel="noopener">${t('Weather: US National Weather Service')}</a>`);
   if (sources.has('met')) out.push(`<a href="https://api.met.no/" target="_blank" rel="noopener">${t('Weather data from MET Norway')}</a> · ${t('gusts estimated')}`);

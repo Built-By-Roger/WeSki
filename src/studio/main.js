@@ -6,8 +6,10 @@ import 'leaflet/dist/leaflet.css';
 import './studio.css';
 import { Geo } from '../geo.js';
 import { fetchHeights, fetchCanopy } from '../heights.js';
+import { nameClash } from './apply.js';
 import { publicLayers, ownLayers } from './layers.js';
 import { describeEdit, US_LEVELS, COLOUR_CLASSES, LIFT_KINDS } from './apply.js';
+import { createDraftSaver } from './draft.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,7 +22,7 @@ const LIFT_NAMES = { chair_lift: 'chair', gondola: 'gondola', cable_car: 'cable 
 
 const S = {
   id: '', src: 'live', R: null, geo: null, canopy: null, edits: [], over: null, sel: null, tool: null,
-  index: [], probs: [], draftTimer: 0, pollTimer: 0, scheme: 'us',
+  index: [], probs: [], pollTimer: 0, scheme: 'us', load: 0, saving: null,
 };
 
 async function api(path, opts = {}) {
@@ -57,13 +59,21 @@ const elevAt = (ll) => { if (!S.heights) return 0; const [x, y] = S.geo.toLocal(
 // ---------------------------------------------------------------- what the map shows, with the edits not yet saved
 function isTraced(t) { return t.traced || t.osm >= TRACED_BASE; }
 function liftHandDrawn(l) { return !l.osm; }
+/** Does this rename edit rename the item (whose name is `n` at that point)? */
+function renameHits(e, item, n, lift) {
+  if (e.op !== 'rename') return false;
+  if (e.osm != null) return !!item.osm && String(e.osm) === String(item.osm);
+  return e.traced != null && e.traced === n && !!e.lift === !!lift && (lift ? liftHandDrawn(item) : isTraced(item));
+}
 function ratingOf(t) {
-  // the newest rating edit for the run's name wins
-  for (let i = S.edits.length - 1; i >= 0; i--) {
-    const e = S.edits[i];
-    if (e.op === 'rating' && e.name === t.name) return e.clear ? null : e;
+  // ratings are kept by name and follow a rename, as src/studio/apply.js does; the newest one wins
+  const rated = new Map();
+  let n = t.name;
+  for (const e of S.edits) {
+    if (e.op === 'rating') rated.set(e.name, e.clear ? null : e);
+    else if (renameHits(e, t, n, false)) { if (rated.get(n) && !rated.get(e.name)) rated.set(e.name, rated.get(n)); n = e.name; }
   }
-  return null;
+  return rated.get(n) || null;
 }
 function hiddenOf(item) {
   for (let i = S.edits.length - 1; i >= 0; i--) {
@@ -77,11 +87,7 @@ function hiddenOf(item) {
 }
 function nameOf(item, lift) {
   let n = item.name;
-  for (const e of S.edits) {
-    if (e.op !== 'rename') continue;
-    if (e.osm != null && String(e.osm) === String(item.osm) && item.osm) n = e.name;
-    if (e.traced != null && e.traced === n && !!e.lift === !!lift && (lift ? liftHandDrawn(item) : isTraced(item))) n = e.name;
-  }
+  for (const e of S.edits) if (renameHits(e, item, n, lift)) n = e.name;
   return n;
 }
 function movedPts(item, lift) {
@@ -89,7 +95,7 @@ function movedPts(item, lift) {
   for (const e of S.edits) {
     if (e.op !== 'move' || !!e.lift !== !!lift) continue;
     if (e.osm != null && String(e.osm) === String(item.osm) && item.osm) pts = e.pts;
-    if (e.traced != null && e.traced === nameOf(item, lift)) pts = e.pts;
+    if (e.traced != null && e.traced === nameOf(item, lift) && (lift ? liftHandDrawn(item) : isTraced(item))) pts = e.pts;
   }
   return pts;
 }
@@ -99,6 +105,7 @@ function deleted(item, lift) {
 function colourOf(t) {
   const r = ratingOf(t);
   if (r) return r.c != null ? CLASS_COLOURS[r.c] : RUN_COLOURS[r.d];
+  if (t.isNew) return '#666';
   if (t.c != null && S.scheme === 'colour') return CLASS_COLOURS[Math.min(4, t.c)];
   return RUN_COLOURS[t.d ?? 1];
 }
@@ -108,11 +115,36 @@ function levelText(t) {
   return r.bb ? 'blue-black' : US_LEVELS[r.d ?? 1];
 }
 
+/** Runs and lifts drawn in this session, as map items, so they can be picked, renamed, redrawn and deleted before
+ *  Save like any hand-drawn line (the edits name them by name, as for every hand-drawn line). */
+const newCache = new WeakMap();
+function newItems(lift) {
+  const out = [];
+  for (const e of S.edits) {
+    if (e.op !== (lift ? 'add_lift' : 'add_run')) continue;
+    let it = newCache.get(e);
+    if (!it) {
+      it = { name: e.name, isNew: true, pts: e.pts.flatMap(([lon, lat]) => S.geo.toLocal(lat, lon)) };
+      if (lift) it.kind = LIFT_NAMES[e.kind] || e.kind; else { it.traced = true; if (e.glade) it.glade = true; }
+      newCache.set(e, it);
+    }
+    out.push(it);
+  }
+  return out;
+}
+// Everything is drawn on one canvas: a second one (Leaflet's default, made by the first drawing tool) lay on top and
+// caught every click, so no run could be picked after drawing one. While drawing a new run or lift, a click on a
+// line goes on to the map, so a point can be put on top of an existing run.
+const drawingNew = () => S.tool?.type === 'run' || S.tool?.type === 'lift';
+const allTrails = () => [...S.R.trails, ...newItems(false)];
+const allLifts = () => [...S.R.lifts, ...newItems(true)];
+
 function draw() {
   runsLayer.clearLayers(); liftsLayer.clearLayers();
   if (!S.R) return;
   const showHidden = $('#t-hidden').checked, labels = $('#t-labels').checked;
-  for (const t of S.R.trails) {
+  const fresh = (x) => (x.isNew ? ' (new, not saved yet)' : '');
+  for (const t of allTrails()) {
     if (deleted(t, false)) continue;
     const hidden = hiddenOf(t);
     if (hidden && !showHidden) continue;
@@ -125,11 +157,11 @@ function draw() {
       renderer: canvas, color: hidden ? '#8a8a8a' : colourOf(t), weight: 4, opacity: hidden ? 0.6 : 0.95,
       dashArray: t.glade ? '10 7' : t.u && !ratingOf(t) ? '2 6' : hidden ? '4 6' : null,
     }).addTo(runsLayer);
-    line.on('click', (ev) => { L.DomEvent.stop(ev); onPick('trail', t); });
+    line.on('click', (ev) => { if (drawingNew()) return; L.DomEvent.stop(ev); onPick('trail', t); });
     if (labels && nameOf(t)) line.bindTooltip(esc(nameOf(t)), { permanent: true, direction: 'center', className: 'lbl' });
-    else line.bindTooltip(`${esc(nameOf(t) || 'unnamed run')} · ${levelText(t)}`, { sticky: true });
+    else line.bindTooltip(`${esc(nameOf(t) || 'unnamed run')} · ${levelText(t)}${fresh(t)}`, { sticky: true });
   }
-  for (const l of S.R.lifts) {
+  for (const l of allLifts()) {
     if (deleted(l, true)) continue;
     const hidden = hiddenOf(l);
     if (hidden && !showHidden) continue;
@@ -139,19 +171,22 @@ function draw() {
     if (sel || liftHandDrawn(l) || mp) L.polyline(ll, { renderer: canvas, color: sel ? '#00e5ff' : '#ff7a00', weight: sel ? 10 : 8, opacity: 0.7, interactive: false }).addTo(liftsLayer);
     const line = L.polyline(ll, { renderer: canvas, color: hidden ? '#8a8a8a' : LIFT_COLOUR, weight: 3, dashArray: '1 0' }).addTo(liftsLayer);
     for (const p of [ll[0], ll[ll.length - 1]]) L.circleMarker(p, { renderer: canvas, radius: 4, color: '#222', weight: 1, fillColor: LIFT_COLOUR, fillOpacity: 1, interactive: false }).addTo(liftsLayer);
-    line.on('click', (ev) => { L.DomEvent.stop(ev); onPick('lift', l); });
-    line.bindTooltip(`${esc(nameOf(l, true) || 'unnamed lift')} · ${esc(l.kind)}`, { sticky: true });
+    line.on('click', (ev) => { if (drawingNew()) return; L.DomEvent.stop(ev); onPick('lift', l); });
+    line.bindTooltip(`${esc(nameOf(l, true) || 'unnamed lift')} · ${esc(l.kind)}${fresh(l)}`, { sticky: true });
   }
-  // runs and lifts added in this session
-  for (const e of S.edits) {
-    if (e.op !== 'add_run' && e.op !== 'add_lift') continue;
-    const ll = e.pts.map(([lon, lat]) => [lat, lon]);
-    const lift = e.op === 'add_lift';
-    L.polyline(ll, { renderer: canvas, color: '#ff7a00', weight: 8, opacity: 0.7, interactive: false }).addTo(lift ? liftsLayer : runsLayer);
-    const r = !lift && ratingOf({ name: e.name });
-    L.polyline(ll, { renderer: canvas, color: lift ? LIFT_COLOUR : r ? (r.c != null ? CLASS_COLOURS[r.c] : RUN_COLOURS[r.d]) : '#666', weight: 4, dashArray: e.glade ? '10 7' : null })
-      .bindTooltip(`${esc(e.name)} (new, not saved yet)`, { sticky: true }).addTo(lift ? liftsLayer : runsLayer);
-  }
+}
+
+/** The names in use as the map shows them now (with the edits), for the same check src/studio/apply.js makes. */
+function viewNames() {
+  const n = { runs: new Set(), lifts: new Set(), tracedRuns: new Set(), tracedLifts: new Set() };
+  for (const t of allTrails()) { const nm = nameOf(t); if (nm && !deleted(t, false)) { n.runs.add(nm); if (isTraced(t)) n.tracedRuns.add(nm); } }
+  for (const l of allLifts()) { const nm = nameOf(l, true); if (nm && !deleted(l, true)) { n.lifts.add(nm); if (liftHandDrawn(l)) n.tracedLifts.add(nm); } }
+  return n;
+}
+function refuseName(name, kind) {
+  const why = nameClash(viewNames(), name, kind);
+  if (why) alert(`Not done: ${why}. Each run and lift needs its own name, because ratings and joins are kept by name.`);
+  return !!why;
 }
 
 // ---------------------------------------------------------------- loading a mountain
@@ -165,26 +200,49 @@ async function loadIndex() {
 
 function fileBase(name) { return S.src === 'preview' ? `/api/studio/${S.id}/file/${name}` : `/data/${S.id}/${name}`; }
 
+/** Before leaving a mountain: its draft goes to the server now. False when it could not be kept and the owner chose to
+ *  stay (the edits are then still in this tab). */
+async function leaveMountain() {
+  if (await drafts.flush()) return true;
+  if (!confirm('The edits of this mountain could not be kept on the server, so they are only in this tab. Switch anyway and lose them?')) return false;
+  drafts.forget(S.id);
+  return true;
+}
+
 async function openResort(id, keepView = false) {
+  const token = ++S.load;
+  await drafts.flush();                 // the server's draft must be up to date before it is read back
+  if (token !== S.load) return;
+  const fresh = S.id !== id;
+  if (fresh) S.edits = [];
   S.id = id; S.sel = null; S.tool = null;
   try { localStorage.setItem('studio:last', id); } catch { /* private mode */ }
   history.replaceState(null, '', `?m=${id}`);
   setStatus('Loading…');
   const view = keepView ? { c: map.getCenter(), z: map.getZoom() } : null;
-  try { S.over = await api(`/api/studio/${id}/state`); } catch (e) { S.over = null; setStatus(`Could not read the Studio state: ${e.message}`); }
+  let over = null;
+  try { over = await api(`/api/studio/${id}/state`); } catch (e) { setStatus(`Could not read the Studio state: ${e.message}`); }
+  if (token !== S.load) return;
+  S.over = over;
   if (S.src === 'preview' && !S.over?.preview) S.src = 'live';
   markSrc();
   const R = await (await fetch(fileBase('resort.json'), { cache: 'no-store' })).json();
+  if (token !== S.load) return;
   S.R = R;
   S.scheme = R.trails.some((t) => t.c != null) && !/usa|canada/i.test(R.region || '') ? 'colour' : 'us';
   const [heights, canopy] = await Promise.all([
     fetchHeights(fileBase('terrain'), R.grid).then((b) => new Uint16Array(b)).catch(() => null),
     fetchCanopy(fileBase('canopy')),
   ]);
+  if (token !== S.load) return;
   S.canopy = canopy; S.heights = heights;
   S.geo = new Geo(R, heights || new Uint16Array(R.grid.nx * R.grid.ny));
   setLayers(R.region || '');
-  S.edits = S.over?.draft?.edits ? [...S.over.draft.edits] : [];
+  // Same mountain: the edits in this tab win while the server's copy may be older (a send waiting, under way or failed).
+  // Another mountain: its server draft, plus anything clicked while it loaded.
+  const server = S.over?.draft?.edits || [];
+  if (fresh) S.edits = [...server, ...S.edits];
+  else if (!drafts.unsaved(id)) S.edits = [...server];
   const ll = R.trails.flatMap((t) => [toLL(t.pts[0], t.pts[1]), toLL(t.pts[t.pts.length - 2], t.pts[t.pts.length - 1])]);
   if (view) map.setView(view.c, view.z); else if (ll.length) map.fitBounds(ll, { padding: [20, 20] });
   $('#tools').classList.remove('hidden');
@@ -216,7 +274,8 @@ function renderSel() {
   const name = nameOf(item, lift), hidden = hiddenOf(item), traced = lift ? liftHandDrawn(item) : isTraced(item);
   const osm = !traced && item.osm ? item.osm : null;
   const facts = [];
-  if (lift) facts.push(`${esc(item.kind)}`, `${item.len} m long`, `${item.bot} → ${item.top} m`);
+  if (item.isNew) facts.push(lift ? esc(item.kind) : levelText(item), 'new, not saved yet');
+  else if (lift) facts.push(`${esc(item.kind)}`, `${item.len} m long`, `${item.bot} → ${item.top} m`);
   else facts.push(levelText(item), `${item.len} m long`, `${item.top} → ${item.bot} m`);
   if (osm) facts.push(`<a href="https://www.openstreetmap.org/way/${osm}" target="_blank" rel="noopener">OpenStreetMap way ${osm}</a>`);
   if (traced) facts.push('drawn by hand');
@@ -234,6 +293,8 @@ function renderSel() {
       : ['<option value="d0">green</option>', '<option value="d1">blue</option>', '<option value="bb">blue-black</option>', '<option value="d2">black</option>', '<option value="d3">double black</option>'];
     html += `<div class="row"><label>Rating <select id="s-rate"><option value="">choose…</option>${opts.join('')}<option value="clear">back to the map's own</option></select></label></div>`;
     if (!name) html += '<p class="muted small">Give the run a name first: ratings are kept by name.</p>';
+    const same = name ? allTrails().filter((t) => !deleted(t, false) && nameOf(t) === name).length : 0;
+    if (same > 1) html += `<p class="muted small">Ratings are kept by name: a rating here applies to all ${same} runs called ${esc(name)}.</p>`;
   }
   html += `<div class="row"><label>Name <input id="s-name" value="${esc(name)}" maxlength="80"></label><button id="s-rename">Rename</button></div>`;
   html += '<div class="row wrap">';
@@ -255,8 +316,13 @@ function renderSel() {
   $('#s-rename').onclick = () => {
     const n = $('#s-name').value.replace(/\s+/g, ' ').trim();
     if (!n || n === name) return;
+    if (refuseName(n, traced ? (lift ? 'lift' : 'run') : lift ? 'osm-lift' : 'osm-run')) return;
     if (traced) addEdit({ op: 'rename', traced: name, name: n, ...(lift ? { lift: true } : {}) });
-    else if (osm) addEdit({ op: 'rename', osm, name: n });
+    else if (osm) {
+      // the last line of that name: its joins and rating follow it (src/studio/apply.js)
+      const others = name && (lift ? allLifts() : allTrails()).some((x) => x !== item && !deleted(x, lift) && nameOf(x, lift) === name);
+      addEdit({ op: 'rename', osm, name: n, ...(name ? { from: name, last: !others } : {}), ...(lift ? { lift: true } : {}) });
+    }
   };
   $('#s-zoom').onclick = () => map.fitBounds(L.polyline(currentLL(item, lift)).getBounds(), { padding: [60, 60], maxZoom: 17 });
   $('#s-redraw').onclick = () => startRedraw(item, lift, name, osm, traced);
@@ -328,7 +394,7 @@ function startRedraw(item, lift, name, osm, traced) {
   if (lift) ll = [ll[0], ll[ll.length - 1]];
   S.tool = { type: 'redraw', item, lift, name, osm, traced, ll };
   drawLayer.clearLayers();
-  const line = L.polyline(ll, { color: '#00e5ff', weight: 4 }).addTo(drawLayer);
+  const line = L.polyline(ll, { renderer: canvas, color: '#00e5ff', weight: 4 }).addTo(drawLayer);
   const handles = [];
   const rebuild = () => { line.setLatLngs(S.tool.ll); };
   const addHandle = (p, i) => {
@@ -357,7 +423,7 @@ function startDraw(type) {
   if (!S.R) return;
   S.tool = { type, ll: [] };
   drawLayer.clearLayers();
-  S.tool.line = L.polyline([], { color: '#00e5ff', weight: 4, dashArray: '6 6' }).addTo(drawLayer);
+  S.tool.line = L.polyline([], { renderer: canvas, color: '#00e5ff', weight: 4, dashArray: '6 6', interactive: false }).addTo(drawLayer);
   hint(type === 'run' ? 'Click points from the top of the run to the bottom, then Finish.' : 'Click the bottom station, then the top station.', type === 'run');
 }
 map.on('click', (ev) => {
@@ -365,7 +431,7 @@ map.on('click', (ev) => {
   if (!t || (t.type !== 'run' && t.type !== 'lift')) return;
   t.ll.push(ev.latlng);
   t.line.setLatLngs(t.ll);
-  L.circleMarker(ev.latlng, { radius: 4, color: '#00e5ff' }).addTo(drawLayer);
+  L.circleMarker(ev.latlng, { renderer: canvas, radius: 4, color: '#00e5ff', interactive: false }).addTo(drawLayer);
   if (t.type === 'lift' && t.ll.length === 2) finishTool();
 });
 
@@ -383,8 +449,8 @@ function finishTool() {
   }
   if (t.type === 'run') {
     if (t.ll.length < 2) { alert('Click at least two points.'); return; }
-    const name = prompt('Name of the new run (as the resort writes it)');
-    if (!name) return;
+    const name = prompt('Name of the new run (as the resort writes it)')?.replace(/\s+/g, ' ').trim();
+    if (!name || refuseName(name, 'run')) return;
     const glade = confirm('Is it a glade or tree run? (OK = glade, Cancel = normal run)');
     let pts = t.ll.map(lonlat);
     if (elevAt(t.ll[0]) < elevAt(t.ll[t.ll.length - 1]) - 3) pts = pts.reverse();
@@ -393,8 +459,8 @@ function finishTool() {
     return;
   }
   if (t.type === 'lift') {
-    const name = prompt('Name of the new lift');
-    if (!name) { endTool(); return; }
+    const name = prompt('Name of the new lift')?.replace(/\s+/g, ' ').trim();
+    if (!name || refuseName(name, 'lift')) { endTool(); return; }
     const kinds = LIFT_KINDS.map((k, i) => `${i + 1} ${LIFT_NAMES[k]}`).join(', ');
     const k = LIFT_KINDS[(+prompt(`What kind? Type the number: ${kinds}`, '1') || 1) - 1] || 'chair_lift';
     let pts = t.ll.map(lonlat);
@@ -418,10 +484,13 @@ function addEdit(e) {
   S.edits.push(e);
   saveDraftSoon(); draw(); renderSel(); renderEdits();
 }
+const drafts = createDraftSaver({
+  put: (id, edits) => api(`/api/studio/${id}/draft`, { method: 'PUT', body: JSON.stringify({ edits }) }),
+  onError: () => setStatus('The draft could not be kept on the server: your edits are only in this tab.'),
+});
+/** The draft is the edits not yet sent with a Save (those being saved right now are left out of it). */
 function saveDraftSoon() {
-  clearTimeout(S.draftTimer);
-  const id = S.id;
-  S.draftTimer = setTimeout(() => { S.draftTimer = 0; return api(`/api/studio/${id}/draft`, { method: 'PUT', body: JSON.stringify({ edits: S.edits }) }).catch(() => setStatus('The draft could not be kept on the server: your edits are only in this tab.')); }, 1200);
+  drafts.soon(S.id, S.saving ? S.edits.filter((e) => !S.saving.includes(e)) : S.edits);
 }
 function renderEdits() {
   $('#n-edits').textContent = S.edits.length ? `(${S.edits.length})` : '';
@@ -446,6 +515,7 @@ function refreshButtons() {
 }
 function ago(ms) { const m = Math.round((Date.now() - ms) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; }
 
+const declinedLoadBack = new Set();
 function renderStatus() {
   const st = S.over?.status || {};
   const run = st.run ? ` <a href="${esc(st.run)}" target="_blank" rel="noopener">details</a>` : '';
@@ -453,17 +523,21 @@ function renderStatus() {
     queued: 'Waiting for the rebuild to start…',
     running: `Rebuilding: ${esc(st.steps?.[st.steps.length - 1] || 'starting')}…`,
     ready: `Rebuilt ${st.built ? ago(st.built) : ''}: the preview is ready. Look at it, then Publish.`,
-    published: `Published ${st.published ? ago(st.published) : ''}.`,
+    published: st.undoneTo
+      ? `Put back the live map from ${esc(stampText(st.undoneTo))}. The configs still hold the edits saved after it: a Save now would rebuild with them, so reverse those edits here first (or ask Claude).`
+      : `Published ${st.publishedAt ? ago(st.publishedAt) : ''}.`,
     checked: `Checks finished ${st.updated ? ago(st.updated) : ''}: see Problems.`,
     failed: `The rebuild failed: ${esc(st.why || 'unknown reason')}.`,
     undone: `Put back an earlier map ${st.updated ? ago(st.updated) : ''}.`,
   };
   $('#status').innerHTML = (msgs[st.state] || (S.over ? 'No Studio changes yet for this mountain.' : '')) + run +
     (st.pr?.url ? ` · <a href="${esc(st.pr.url)}" target="_blank" rel="noopener">pull request</a>` : '');
-  if (st.state === 'failed' && S.over.failedEdits?.length && !S.edits.length) {
+  // asked once per failed rebuild: Cancel sticks until another rebuild fails
+  const failKey = `${S.id}|${st.edits || st.updated}`;
+  if (st.state === 'failed' && S.over.failedEdits?.length && !S.edits.length && !declinedLoadBack.has(failKey)) {
     if (confirm(`The last rebuild failed (${st.why}). Load its ${S.over.failedEdits.length} edits back so you can fix them and save again?`)) {
       S.edits = [...S.over.failedEdits]; saveDraftSoon(); draw(); renderEdits();
-    }
+    } else declinedLoadBack.add(failKey);
   }
   refreshButtons();
   clearTimeout(S.pollTimer);
@@ -484,19 +558,47 @@ async function poll() {
 }
 
 $('#btn-save').onclick = async () => {
+  if (S.over?.status?.undoneTo && !confirm('An earlier map was put back, but the configs on GitHub still hold the edits saved after it. Saving now rebuilds with those edits as well as yours, bringing back what was put back. Reverse them here first (or ask Claude). Save anyway?')) return;
   const note = prompt(`Save ${S.edits.length} edit${S.edits.length > 1 ? 's' : ''} and rebuild the mountain? It takes about 5 to 15 minutes and goes on the preview only.\n\nA short note for the record (optional):`, '');
   if (note === null) return;
+  const id = S.id, sent = S.edits.slice();
+  // the save deletes the server's draft: no draft send may land in between, and edits made meanwhile are kept
+  drafts.cancel();
+  await drafts.idle();
+  S.saving = sent;
+  const req = api(`/api/studio/${id}/save`, { method: 'POST', body: JSON.stringify({ edits: sent, note }) });
+  drafts.waitFor(req);
   try {
-    const r = await api(`/api/studio/${S.id}/save`, { method: 'POST', body: JSON.stringify({ edits: S.edits, note }) });
-    S.edits = []; S.over.status = r.status; S.over.draft = null;
+    const r = await req;
+    S.saving = null;
+    if (id !== S.id) return;
+    S.edits = S.edits.filter((e) => !sent.includes(e));
+    S.over.status = r.status; S.over.draft = null;
+    if (S.edits.length) saveDraftSoon();
     renderEdits(); draw(); renderStatus();
-  } catch (e) { alert(`Not saved: ${e.message}`); }
+  } catch (e) {
+    S.saving = null;
+    if (id === S.id) saveDraftSoon();
+    alert(`Not saved: ${e.message}`);
+  }
 };
 $('#btn-check').onclick = async () => {
   try { const r = await api(`/api/studio/${S.id}/check`, { method: 'POST' }); S.over.status = r.status; renderStatus(); } catch (e) { alert(e.message); }
 };
+/** What Publish puts live: the mountain, who saved which edits, and what in this tab is not part of it. */
+function publishQuestion() {
+  const st = S.over?.status || {};
+  const mountain = S.index.find((r) => r.id === S.id)?.name || S.id;
+  const lines = [`Publish the preview of ${mountain}? It replaces the live map for everyone. Phones get it the next time they open the mountain. The live map now is backed up first (History can put it back).`];
+  const who = st.by ? ` by ${st.by}` : '', when = st.at ? ` ${ago(st.at)}` : '';
+  lines.push(`This preview was saved${who}${when}: ${st.count || 'unknown number of'} edit${st.count === 1 ? '' : 's'}${st.note ? `, note: "${st.note}"` : ''}.`);
+  if (st.applied?.length) lines.push(st.applied.slice(0, 8).map((x) => `- ${x}`).join('\n') + (st.applied.length > 8 ? `\n… and ${st.applied.length - 8} more` : ''));
+  if (st.skipped?.length) lines.push(`${st.skipped.length} edit${st.skipped.length > 1 ? 's' : ''} could not be applied and are not in it.`);
+  if (S.edits.length) lines.push(`${S.edits.length} edit${S.edits.length > 1 ? 's' : ''} in this tab are not saved: they are NOT in this preview.`);
+  return lines.join('\n\n');
+}
 $('#btn-publish').onclick = async () => {
-  if (!confirm('Publish the preview? It replaces the live map for everyone. Phones get it the next time they open the mountain. The live map now is backed up first (History can put it back).')) return;
+  if (!confirm(publishQuestion())) return;
   try {
     const r = await api(`/api/studio/${S.id}/publish`, { method: 'POST' });
     alert(`Published. Record pull request: ${r.status?.merge || 'none'}.`);
@@ -560,7 +662,7 @@ function renderHistory() {
   const box = $('#tab-hist'), b = S.over?.backups || [];
   if (!S.over?.inR2) { box.innerHTML = '<p class="muted">This mountain is kept in git, not in the map bucket, so the Studio cannot publish it: ask Claude.</p>'; return; }
   box.innerHTML = '<p class="small">Each Publish keeps a copy of the live map from just before. Put one back if a publish went wrong.</p>' +
-    (b.length ? `<ul class="hist">${b.map((s) => `<li>${stampText(s)} <button data-s="${s}">Put this back</button></li>`).join('')}</ul>` : '<p class="muted">No backups yet.</p>');
+    (b.length ? `<ul class="hist">${b.map((s) => `<li>${esc(stampText(s))} <button data-s="${esc(s)}">Put this back</button></li>`).join('')}</ul>` : '<p class="muted">No backups yet.</p>');
   box.querySelectorAll('button[data-s]').forEach((x) => (x.onclick = async () => {
     if (!confirm(`Put back the live map from ${stampText(x.dataset.s)}? The map live now is backed up first.`)) return;
     try { await api(`/api/studio/${S.id}/undo`, { method: 'POST', body: JSON.stringify({ backup: x.dataset.s }) }); alert('Put back. The configs on GitHub still hold the later edits: ask Claude to match them, or redo the edits here.'); openResort(S.id, true); } catch (e) { alert(e.message); }
@@ -570,7 +672,7 @@ function renderMaps() {
   const box = $('#tab-maps'), list = S.over?.trailmaps || [];
   box.innerHTML = `<p class="small">Keep the resort's own trail map here to trace from (jpg, png, webp or pdf, up to 15 MB).</p>
     <input type="file" id="m-file" accept=".jpg,.jpeg,.png,.webp,.pdf">
-    <ul class="hist">${list.map((m) => `<li><a href="/api/studio/${S.id}/trailmap/${esc(m.name)}" target="_blank" rel="noopener">${esc(m.name)}</a> <span class="muted small">${(m.size / 1e6).toFixed(1)} MB</span> <button data-show="${esc(m.name)}">Show</button> <button data-del="${esc(m.name)}" class="warn">×</button></li>`).join('')}</ul>
+    <ul class="hist">${list.map((m) => `<li><a href="/api/studio/${S.id}/trailmap/${esc(encodeURIComponent(m.name))}" target="_blank" rel="noopener">${esc(m.name)}</a> <span class="muted small">${(m.size / 1e6).toFixed(1)} MB</span> <button data-show="${esc(m.name)}">Show</button> <button data-del="${esc(m.name)}" class="warn">×</button></li>`).join('')}</ul>
     <div id="m-view"></div>`;
   $('#m-file').onchange = async (ev) => {
     const f = ev.target.files[0]; if (!f) return;
@@ -580,10 +682,10 @@ function renderMaps() {
   };
   box.querySelectorAll('[data-del]').forEach((b) => (b.onclick = async () => {
     if (!confirm(`Remove ${b.dataset.del}?`)) return;
-    await api(`/api/studio/${S.id}/trailmap/${b.dataset.del}`, { method: 'DELETE' }); S.over = await api(`/api/studio/${S.id}/state`); renderMaps();
+    await api(`/api/studio/${S.id}/trailmap/${encodeURIComponent(b.dataset.del)}`, { method: 'DELETE' }); S.over = await api(`/api/studio/${S.id}/state`); renderMaps();
   }));
   box.querySelectorAll('[data-show]').forEach((b) => (b.onclick = () => {
-    const url = `/api/studio/${S.id}/trailmap/${b.dataset.show}`;
+    const url = esc(`/api/studio/${S.id}/trailmap/${encodeURIComponent(b.dataset.show)}`);
     $('#m-view').innerHTML = b.dataset.show.endsWith('.pdf') ? `<iframe src="${url}" title="trail map"></iframe>` : `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="trail map"></a>`;
   }));
 }
@@ -595,7 +697,12 @@ function tab(name) {
 }
 document.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => tab(b.dataset.tab)));
 document.querySelectorAll('#src button').forEach((b) => (b.onclick = () => { if (S.id && S.src !== b.dataset.src) { S.src = b.dataset.src; openResort(S.id, true); } }));
-$('#resort').onchange = (ev) => { if (!ev.target.value) return; if (S.edits.length) saveDraftSoon(); openResort(ev.target.value); };
+$('#resort').onchange = async (ev) => {
+  const to = ev.target.value;
+  if (!to || to === S.id) return;
+  if (S.id && !(await leaveMountain())) { ev.target.value = S.id; return; }
+  openResort(to);
+};
 $('#t-run').onclick = () => startDraw('run');
 $('#t-lift').onclick = () => startDraw('lift');
 $('#t-finish').onclick = finishTool;
@@ -605,9 +712,11 @@ $('#t-labels').onchange = draw;
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && S.tool) endTool(); if (ev.key === 'Enter' && S.tool && !/INPUT|SELECT/.test(document.activeElement?.tagName)) finishTool(); });
 // a draft not yet sent goes now (keepalive outlives the page)
 window.addEventListener('pagehide', () => {
-  if (!S.draftTimer) return;
-  clearTimeout(S.draftTimer); S.draftTimer = 0;
-  fetch(`/api/studio/${S.id}/draft`, { method: 'PUT', keepalive: true, credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ edits: S.edits }) });
+  // what is waiting to go, or the tab's edits when their last send failed
+  const p = drafts.pending() || (S.id && drafts.unsaved(S.id) && !S.saving ? { id: S.id, edits: S.edits } : null);
+  if (!p) return;
+  drafts.cancel();
+  fetch(`/api/studio/${p.id}/draft`, { method: 'PUT', keepalive: true, credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ edits: p.edits }) });
 });
 
 (async function start() {

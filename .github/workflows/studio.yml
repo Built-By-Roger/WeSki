@@ -26,9 +26,9 @@ on:
         required: false
         default: ""
 
+# write access only on the job that needs it (#215)
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   # one run per mountain at a time; different mountains run side by side
@@ -38,6 +38,9 @@ concurrency:
 jobs:
   rebuild:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     timeout-minutes: 80
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
