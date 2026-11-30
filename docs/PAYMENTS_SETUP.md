@@ -107,7 +107,9 @@ Paying needs an account, and accounts need sign-in emails.
   permission to **read and write subscriptions** only (if Paddle asks for permissions).
 - Put it in Cloudflare, never in the chat: Workers & Pages → skiwithme → Settings → Variables and Secrets → Add →
   type **Secret**, name `PADDLE_API_KEY`, value the key.
-- Without it, everything else works; the Upgrade button then says to write to hello@builtbyroger.app.
+- Without it, everything else works except two things: the Upgrade button then says to write to
+  hello@builtbyroger.app, and someone with a website Season or Crew subscription cannot delete their account (the
+  server cancels the subscription first so they are not charged again, #209, and refuses the deletion when it cannot).
 
 **B6. Get the checkout token.**
 - Do: Paddle → Developer tools → Authentication → Client-side tokens → New token (name it "SkiWithMe app").
@@ -120,7 +122,9 @@ the go-live pull request, which is merged only after verification and website ap
 **B7. Tell Paddle where to send "someone paid" messages.**
 - Do: Paddle → Developer tools → Notifications → New destination.
   - URL: `https://skiwithme.builtbyroger.app/api/paddle/webhook`
-  - Events: `transaction.completed`, `subscription.created`, `subscription.updated`, `subscription.canceled`
+  - Events: `transaction.completed`, `subscription.created`, `subscription.updated`, `subscription.canceled`,
+    `adjustment.created`, `adjustment.updated` (the last two tell the server about refunds and chargebacks of Day
+    and Week Passes, #208; an existing destination needs them ticked too)
 - Then copy the destination's **secret key** and put it in Cloudflare (as in A2) as secret `PADDLE_WEBHOOK_SECRET`.
   Do not send it to Claude.
 - Send to Claude: "Paddle webhook secret saved".
@@ -262,10 +266,15 @@ Do these once Part C is done. Claude builds the app side at the same time.
 - Claude: builds the Apple purchase into the app, a TestFlight build arrives, and gives you review screenshots and
   notes for D2 and D3.
 - You: in the TestFlight app buy each pass (free in TestFlight), check the website shows the pass when signed in with the
-  same SkiWithMe account, try **Restore purchases** (asks Apple again for passes bought with this Apple account, e.g.
+  same SkiWithMe account (a test purchase lasts **one hour**, #225: see the note below), try **Restore purchases** (asks Apple again for passes bought with this Apple account, e.g.
   after a new phone) and **Manage subscription** (opens Apple's own screen to cancel or change Season or Crew).
 - Then: the passes are submitted together with the first App Store version of the app (the first in-app purchases
   must go to review with an app version).
+- **Test purchases last one hour (#225).** TestFlight, Xcode and App Review purchases are free (Apple's sandbox), so
+  the server gives them one hour, not a real Day, Week or yearly pass. One hour is normally enough for App Review to
+  see a purchase work. If Apple's reviewers ask for longer, set `APPLE_ALLOW_SANDBOX` to `"on"` in
+  `wrangler.assets.jsonc` (a small pull request, merged before the review), and back to `"off"` once the version is
+  approved. While it is on, every tester's free purchase is a full pass.
 
 ---
 

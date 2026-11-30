@@ -19,6 +19,7 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, extname } from 'node:path';
 import { packResort } from '../heights_pack.mjs';
+import { splitGraph } from '../graph_split.mjs';
 
 const MAIN = process.argv.includes('--main');
 const ids = process.argv.slice(2).filter((a) => a !== '--main');
@@ -76,9 +77,8 @@ for (const id of ids) {
   const dir = `public/data/${id}`, tmp = join(out, 'maps', id);
   if (!existsSync(`${dir}/resort.json`)) throw new Error(`${dir}/resort.json not found (node tools/maps_r2.mjs pull ${id})`);
   mkdirSync(tmp, { recursive: true });
-  const R = JSON.parse(readFileSync(`${dir}/resort.json`, 'utf8'));
-  writeFileSync(join(tmp, 'graph.json'), JSON.stringify(R.graph || {}));
-  delete R.graph;
+  const { resort: R, graph } = splitGraph(JSON.parse(readFileSync(`${dir}/resort.json`, 'utf8')));   // stamped (#204)
+  writeFileSync(join(tmp, 'graph.json'), JSON.stringify(graph || {}));
   writeFileSync(join(tmp, 'resort.json'), JSON.stringify(R));
   for (const [name, buf] of Object.entries(packResort(dir, R))) writeFileSync(join(tmp, name), buf);
   const send = ['resort.json', 'graph.json', 'terrain.z16', 'surround.z16'].map((f) => [f, join(tmp, f)])

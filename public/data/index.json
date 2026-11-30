@@ -14,7 +14,11 @@
   "lifts": 75,
   "zones": true,
   "bytes": 4085675,
-  "checked": true
+  "checked": true,
+  "ext": [
+   17457,
+   18117
+  ]
  },
  {
   "id": "49-north-mountain",
@@ -31,7 +35,11 @@
   "lifts": 7,
   "zones": false,
   "bytes": 855820,
-  "checked": true
+  "checked": true,
+  "ext": [
+   5712,
+   3136
+  ]
  },
  {
   "id": "afton-alps",
@@ -48,7 +56,11 @@
   "lifts": 20,
   "zones": false,
   "bytes": 319778,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1974,
+   1946
+  ]
  },
  {
   "id": "alpe-d-huez-grand-domaine",
@@ -65,7 +77,11 @@
   "lifts": 80,
   "zones": true,
   "bytes": 2998691,
-  "checked": true
+  "checked": true,
+  "ext": [
+   10051,
+   14513
+  ]
  },
  {
   "id": "alpental",
@@ -82,7 +98,11 @@
   "lifts": 6,
   "zones": false,
   "bytes": 523343,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3178,
+   4228
+  ]
  },
  {
   "id": "alta",
@@ -99,7 +119,11 @@
   "lifts": 11,
   "zones": false,
   "bytes": 1130981,
-  "checked": true
+  "checked": true,
+  "ext": [
+   5348,
+   4704
+  ]
  },
  {
   "id": "alta-badia",
@@ -117,7 +141,11 @@
   "zones": true,
   "bytes": 2433397,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   13464,
+   12000
+  ]
  },
  {
   "id": "alyeska",
@@ -134,7 +162,11 @@
   "lifts": 7,
   "zones": true,
   "bytes": 653587,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3682,
+   3612
+  ]
  },
  {
   "id": "angel-fire",
@@ -151,7 +183,11 @@
   "lifts": 9,
   "zones": false,
   "bytes": 943422,
-  "checked": true
+  "checked": true,
+  "ext": [
+   6020,
+   2786
+  ]
  },
  {
   "id": "apex-mountain",
@@ -169,7 +205,11 @@
   "zones": true,
   "bytes": 701503,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   4088,
+   3234
+  ]
  },
  {
   "id": "arapahoe-basin",
@@ -203,7 +243,11 @@
   "lifts": 8,
   "zones": true,
   "bytes": 389480,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3962,
+   2030
+  ]
  },
  {
   "id": "aspen-highlands",
@@ -220,7 +264,11 @@
   "lifts": 6,
   "zones": false,
   "bytes": 1266227,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3668,
+   7448
+  ]
  },
  {
   "id": "aspen-mountain",
@@ -237,7 +285,11 @@
   "lifts": 6,
   "zones": false,
   "bytes": 1115192,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2744,
+   5600
+  ]
  },
  {
   "id": "aspen-snowmass",
@@ -254,7 +306,11 @@
   "lifts": 18,
   "zones": true,
   "bytes": 2181819,
-  "checked": true
+  "checked": true,
+  "ext": [
+   6818,
+   6706
+  ]
  },
  {
   "id": "attitash-mountain",
@@ -271,7 +327,11 @@
   "lifts": 8,
   "zones": true,
   "bytes": 616561,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3808,
+   2842
+  ]
  },
  {
   "id": "balme-vallorcine",
@@ -288,7 +348,11 @@
   "lifts": 9,
   "zones": true,
   "bytes": 750356,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3892,
+   5390
+  ]
  },
  {
   "id": "banff-sunshine-village",
@@ -306,7 +370,11 @@
   "zones": true,
   "bytes": 1108228,
   "checked": false,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   4088,
+   6146
+  ]
  },
  {
   "id": "bear-mountain",
@@ -323,7 +391,11 @@
   "lifts": 11,
   "zones": false,
   "bytes": 380942,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2492,
+   2968
+  ]
  },
  {
   "id": "bear-valley",
@@ -340,7 +412,11 @@
   "lifts": 9,
   "zones": true,
   "bytes": 822391,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3542,
+   4802
+  ]
  },
  {
   "id": "beaver-creek-arrowhead-mountain",
@@ -357,7 +433,11 @@
   "lifts": 25,
   "zones": false,
   "bytes": 2953502,
-  "checked": false
+  "checked": false,
+  "ext": [
+   6944,
+   8484
+  ]
  },
  {
   "id": "beech-mountain",
@@ -374,7 +454,11 @@
   "lifts": 8,
   "zones": true,
   "bytes": 296655,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2002,
+   2156
+  ]
  },
  {
   "id": "belleayre-mountain-center",
@@ -391,7 +475,11 @@
   "lifts": 8,
   "zones": true,
   "bytes": 617297,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3164,
+   3710
+  ]
  },
  {
   "id": "berkshire-east",
@@ -408,7 +496,11 @@
   "lifts": 6,
   "zones": false,
   "bytes": 365995,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2254,
+   2394
+  ]
  },
  {
   "id": "big-boulder",
@@ -425,7 +517,11 @@
   "lifts": 7,
   "zones": false,
   "bytes": 172587,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1624,
+   1554
+  ]
  },
  {
   "id": "big-sky",
@@ -442,7 +538,11 @@
   "lifts": 43,
   "zones": false,
   "bytes": 3527698,
-  "checked": true
+  "checked": true,
+  "ext": [
+   8840,
+   9061
+  ]
  },
  {
   "id": "big-white",
@@ -460,7 +560,11 @@
   "zones": true,
   "bytes": 1523517,
   "checked": false,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   5656,
+   5628
+  ]
  },
  {
   "id": "blue-mountain-ontario",
@@ -477,7 +581,11 @@
   "lifts": 13,
   "zones": true,
   "bytes": 649246,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3416,
+   3430
+  ]
  },
  {
   "id": "blue-mountain-pennsylvania",
@@ -494,7 +602,11 @@
   "lifts": 15,
   "zones": true,
   "bytes": 365294,
-  "checked": false
+  "checked": false,
+  "ext": [
+   2268,
+   2366
+  ]
  },
  {
   "id": "bogus-basin-mountain-recreation",
@@ -511,7 +623,11 @@
   "lifts": 11,
   "zones": false,
   "bytes": 1094395,
-  "checked": true
+  "checked": true,
+  "ext": [
+   4928,
+   4102
+  ]
  },
  {
   "id": "bolton-valley",
@@ -528,7 +644,11 @@
   "lifts": 6,
   "zones": false,
   "bytes": 551285,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3598,
+   2926
+  ]
  },
  {
   "id": "boston-mills",
@@ -545,7 +665,11 @@
   "lifts": 7,
   "zones": true,
   "bytes": 154401,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1428,
+   1400
+  ]
  },
  {
   "id": "boyne-highlands",
@@ -562,7 +686,11 @@
   "lifts": 7,
   "zones": false,
   "bytes": 373998,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2268,
+   3094
+  ]
  },
  {
   "id": "boyne-mountain",
@@ -579,7 +707,11 @@
   "lifts": 10,
   "zones": false,
   "bytes": 486835,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3024,
+   2618
+  ]
  },
  {
   "id": "brandywine",
@@ -596,7 +728,11 @@
   "lifts": 9,
   "zones": true,
   "bytes": 138084,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1498,
+   1330
+  ]
  },
  {
   "id": "breckenridge",
@@ -613,7 +749,11 @@
   "lifts": 35,
   "zones": true,
   "bytes": 2219817,
-  "checked": true
+  "checked": true,
+  "ext": [
+   6594,
+   6384
+  ]
  },
  {
   "id": "bretton-woods",
@@ -630,7 +770,11 @@
   "lifts": 9,
   "zones": false,
   "bytes": 612183,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3178,
+   2898
+  ]
  },
  {
   "id": "brevent-flegere-chamonix",
@@ -647,7 +791,11 @@
   "lifts": 18,
   "zones": true,
   "bytes": 1351233,
-  "checked": true
+  "checked": true,
+  "ext": [
+   5222,
+   6888
+  ]
  },
  {
   "id": "brian-head",
@@ -664,7 +812,11 @@
   "lifts": 13,
   "zones": false,
   "bytes": 671977,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3780,
+   3416
+  ]
  },
  {
   "id": "bridger-bowl",
@@ -681,7 +833,11 @@
   "lifts": 12,
   "zones": false,
   "bytes": 822705,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3822,
+   4438
+  ]
  },
  {
   "id": "brighton",
@@ -698,7 +854,11 @@
   "lifts": 8,
   "zones": false,
   "bytes": 923805,
-  "checked": true
+  "checked": true,
+  "ext": [
+   4200,
+   4382
+  ]
  },
  {
   "id": "bristol-mountain",
@@ -715,7 +875,11 @@
   "lifts": 6,
   "zones": true,
   "bytes": 298122,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2380,
+   2534
+  ]
  },
  {
   "id": "bromley-mountain-bromley-mountain",
@@ -732,7 +896,11 @@
   "lifts": 8,
   "zones": false,
   "bytes": 355322,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1918,
+   2786
+  ]
  },
  {
   "id": "bromont-montagne-d-experience",
@@ -749,7 +917,11 @@
   "lifts": 11,
   "zones": false,
   "bytes": 756094,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3164,
+   3654
+  ]
  },
  {
   "id": "brundage",
@@ -766,7 +938,11 @@
   "lifts": 6,
   "zones": false,
   "bytes": 854131,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3500,
+   4774
+  ]
  },
  {
   "id": "burke",
@@ -783,7 +959,11 @@
   "lifts": 5,
   "zones": true,
   "bytes": 561704,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3388,
+   3164
+  ]
  },
  {
   "id": "camelback-mountain",
@@ -800,7 +980,11 @@
   "lifts": 15,
   "zones": true,
   "bytes": 389304,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2646,
+   1974
+  ]
  },
  {
   "id": "cannon-mountain",
@@ -817,7 +1001,11 @@
   "lifts": 9,
   "zones": false,
   "bytes": 598455,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3024,
+   3374
+  ]
  },
  {
   "id": "cascade-mountain",
@@ -834,7 +1022,11 @@
   "lifts": 11,
   "zones": false,
   "bytes": 339841,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2506,
+   2086
+  ]
  },
  {
   "id": "castle-mountain",
@@ -852,7 +1044,11 @@
   "zones": false,
   "bytes": 910380,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   3542,
+   4984
+  ]
  },
  {
   "id": "catamount",
@@ -869,7 +1065,11 @@
   "lifts": 7,
   "zones": false,
   "bytes": 339410,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2324,
+   1932
+  ]
  },
  {
   "id": "china-peak-mountain",
@@ -886,7 +1086,11 @@
   "lifts": 11,
   "zones": false,
   "bytes": 547394,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2660,
+   2968
+  ]
  },
  {
   "id": "copper-mountain",
@@ -903,7 +1107,11 @@
   "lifts": 23,
   "zones": false,
   "bytes": 1489134,
-  "checked": true
+  "checked": true,
+  "ext": [
+   5040,
+   5796
+  ]
  },
  {
   "id": "courchevel-meribel",
@@ -920,7 +1128,11 @@
   "lifts": 102,
   "zones": true,
   "bytes": 4213100,
-  "checked": true
+  "checked": true,
+  "ext": [
+   11675,
+   16025
+  ]
  },
  {
   "id": "cranmore-mountain",
@@ -937,7 +1149,11 @@
   "lifts": 8,
   "zones": false,
   "bytes": 404698,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2674,
+   2156
+  ]
  },
  {
   "id": "crested-butte-mountain",
@@ -954,7 +1170,11 @@
   "lifts": 15,
   "zones": true,
   "bytes": 1340764,
-  "checked": true
+  "checked": true,
+  "ext": [
+   4844,
+   4802
+  ]
  },
  {
   "id": "crotched-mountain-ride",
@@ -971,7 +1191,11 @@
   "lifts": 5,
   "zones": false,
   "bytes": 202791,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1834,
+   2058
+  ]
  },
  {
   "id": "crystal-mountain",
@@ -988,7 +1212,11 @@
   "lifts": 11,
   "zones": false,
   "bytes": 1273873,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3976,
+   6762
+  ]
  },
  {
   "id": "crystal-mountain-michigan",
@@ -1005,7 +1233,11 @@
   "lifts": 8,
   "zones": true,
   "bytes": 352784,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1960,
+   2240
+  ]
  },
  {
   "id": "cypress-mountain",
@@ -1023,7 +1255,11 @@
   "zones": true,
   "bytes": 1618352,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   10724,
+   4116
+  ]
  },
  {
   "id": "deer-valley",
@@ -1040,7 +1276,11 @@
   "lifts": 34,
   "zones": false,
   "bytes": 2853570,
-  "checked": true
+  "checked": true,
+  "ext": [
+   8988,
+   6804
+  ]
  },
  {
   "id": "dodge-ridge",
@@ -1057,7 +1297,11 @@
   "lifts": 11,
   "zones": false,
   "bytes": 760473,
-  "checked": true
+  "checked": true,
+  "ext": [
+   4158,
+   3598
+  ]
  },
  {
   "id": "eldora",
@@ -1074,7 +1318,11 @@
   "lifts": 10,
   "zones": false,
   "bytes": 576653,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3388,
+   2926
+  ]
  },
  {
   "id": "elk-mountain",
@@ -1091,7 +1339,11 @@
   "lifts": 7,
   "zones": true,
   "bytes": 290740,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2100,
+   2394
+  ]
  },
  {
   "id": "fernie-alpine",
@@ -1108,7 +1360,11 @@
   "lifts": 10,
   "zones": false,
   "bytes": 1155646,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3962,
+   5390
+  ]
  },
  {
   "id": "geto-kogen",
@@ -1125,7 +1381,11 @@
   "lifts": 5,
   "zones": false,
   "bytes": 315263,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2506,
+   2548
+  ]
  },
  {
   "id": "gore-mountain",
@@ -1142,7 +1402,11 @@
   "lifts": 14,
   "zones": false,
   "bytes": 1049172,
-  "checked": true
+  "checked": true,
+  "ext": [
+   5432,
+   4466
+  ]
  },
  {
   "id": "grand-targhee",
@@ -1159,7 +1423,11 @@
   "lifts": 6,
   "zones": false,
   "bytes": 897821,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3752,
+   5040
+  ]
  },
  {
   "id": "granite-peak",
@@ -1176,7 +1444,11 @@
   "lifts": 7,
   "zones": true,
   "bytes": 324860,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2506,
+   2072
+  ]
  },
  {
   "id": "great-divide",
@@ -1193,7 +1465,11 @@
   "lifts": 6,
   "zones": false,
   "bytes": 666947,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3220,
+   3766
+  ]
  },
  {
   "id": "grouse-mountain",
@@ -1211,7 +1487,11 @@
   "zones": true,
   "bytes": 490519,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   3150,
+   2730
+  ]
  },
  {
   "id": "gunstock-recreation",
@@ -1228,7 +1508,11 @@
   "lifts": 6,
   "zones": true,
   "bytes": 479358,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2492,
+   2898
+  ]
  },
  {
   "id": "heavenly",
@@ -1245,7 +1529,11 @@
   "lifts": 24,
   "zones": true,
   "bytes": 1949578,
-  "checked": true
+  "checked": true,
+  "ext": [
+   6314,
+   6636
+  ]
  },
  {
   "id": "hidden-valley-pennsylvania",
@@ -1262,7 +1550,11 @@
   "lifts": 7,
   "zones": true,
   "bytes": 269823,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2184,
+   2184
+  ]
  },
  {
   "id": "holiday-valley",
@@ -1279,7 +1571,11 @@
   "lifts": 13,
   "zones": true,
   "bytes": 536332,
-  "checked": true
+  "checked": true,
+  "ext": [
+   4158,
+   2030
+  ]
  },
  {
   "id": "homewood",
@@ -1296,7 +1592,11 @@
   "lifts": 7,
   "zones": false,
   "bytes": 665709,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3458,
+   3262
+  ]
  },
  {
   "id": "hunter-mountain",
@@ -1313,7 +1613,11 @@
   "lifts": 11,
   "zones": true,
   "bytes": 654553,
-  "checked": true
+  "checked": true,
+  "ext": [
+   4018,
+   2590
+  ]
  },
  {
   "id": "jack-frost-mountain",
@@ -1330,7 +1634,11 @@
   "lifts": 7,
   "zones": false,
   "bytes": 214946,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1834,
+   1792
+  ]
  },
  {
   "id": "jackson-hole",
@@ -1347,7 +1655,11 @@
   "lifts": 17,
   "zones": false,
   "bytes": 1956411,
-  "checked": true
+  "checked": true,
+  "ext": [
+   6972,
+   5138
+  ]
  },
  {
   "id": "jay-peak",
@@ -1364,7 +1676,11 @@
   "lifts": 9,
   "zones": true,
   "bytes": 569073,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3402,
+   3108
+  ]
  },
  {
   "id": "jiminy-peak",
@@ -1381,7 +1697,11 @@
   "lifts": 8,
   "zones": false,
   "bytes": 374672,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2814,
+   2576
+  ]
  },
  {
   "id": "june-mountain",
@@ -1398,7 +1718,11 @@
   "lifts": 7,
   "zones": true,
   "bytes": 663626,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3640,
+   4242
+  ]
  },
  {
   "id": "keystone",
@@ -1415,7 +1739,11 @@
   "lifts": 20,
   "zones": true,
   "bytes": 2080756,
-  "checked": true
+  "checked": true,
+  "ext": [
+   5810,
+   8484
+  ]
  },
  {
   "id": "kicking-horse",
@@ -1433,7 +1761,11 @@
   "zones": true,
   "bytes": 718774,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   4326,
+   4326
+  ]
  },
  {
   "id": "killington",
@@ -1450,7 +1782,11 @@
   "lifts": 22,
   "zones": false,
   "bytes": 1775243,
-  "checked": true
+  "checked": true,
+  "ext": [
+   6832,
+   5292
+  ]
  },
  {
   "id": "kimberley-alpine",
@@ -1468,7 +1804,11 @@
   "zones": false,
   "bytes": 727492,
   "checked": false,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   4354,
+   3514
+  ]
  },
  {
   "id": "kirkwood-mountain",
@@ -1485,7 +1825,11 @@
   "lifts": 13,
   "zones": false,
   "bytes": 921591,
-  "checked": false
+  "checked": false,
+  "ext": [
+   4732,
+   4382
+  ]
  },
  {
   "id": "kitzski",
@@ -1503,7 +1847,11 @@
   "zones": true,
   "bytes": 4213149,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   13431,
+   22935
+  ]
  },
  {
   "id": "la-plagne",
@@ -1520,7 +1868,11 @@
   "lifts": 87,
   "zones": true,
   "bytes": 3816260,
-  "checked": true
+  "checked": true,
+  "ext": [
+   12167,
+   12719
+  ]
  },
  {
   "id": "lake-louise",
@@ -1538,7 +1890,11 @@
   "zones": false,
   "bytes": 1264871,
   "checked": false,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   5390,
+   5628
+  ]
  },
  {
   "id": "le-massif",
@@ -1555,7 +1911,11 @@
   "lifts": 9,
   "zones": true,
   "bytes": 640028,
-  "checked": false
+  "checked": false,
+  "ext": [
+   4144,
+   2898
+  ]
  },
  {
   "id": "les-arcs",
@@ -1572,7 +1932,11 @@
   "lifts": 78,
   "zones": true,
   "bytes": 3719155,
-  "checked": true
+  "checked": true,
+  "ext": [
+   11229,
+   8778
+  ]
  },
  {
   "id": "les-contamines",
@@ -1589,7 +1953,11 @@
   "lifts": 27,
   "zones": true,
   "bytes": 1779672,
-  "checked": true
+  "checked": true,
+  "ext": [
+   7742,
+   6188
+  ]
  },
  {
   "id": "les-grands-montets",
@@ -1606,7 +1974,11 @@
   "lifts": 9,
   "zones": true,
   "bytes": 663446,
-  "checked": true
+  "checked": true,
+  "ext": [
+   4214,
+   4844
+  ]
  },
  {
   "id": "liberty-mountain",
@@ -1623,7 +1995,11 @@
   "lifts": 8,
   "zones": true,
   "bytes": 199377,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1960,
+   1932
+  ]
  },
  {
   "id": "loon",
@@ -1640,7 +2016,11 @@
   "lifts": 12,
   "zones": false,
   "bytes": 784219,
-  "checked": true
+  "checked": true,
+  "ext": [
+   4480,
+   3346
+  ]
  },
  {
   "id": "lost-trail",
@@ -1657,7 +2037,11 @@
   "lifts": 8,
   "zones": false,
   "bytes": 690954,
-  "checked": false
+  "checked": false,
+  "ext": [
+   3150,
+   4144
+  ]
  },
  {
   "id": "loveland-basin",
@@ -1674,7 +2058,11 @@
   "lifts": 7,
   "zones": false,
   "bytes": 639232,
-  "checked": false
+  "checked": false,
+  "ext": [
+   3668,
+   4200
+  ]
  },
  {
   "id": "lutsen-mountains",
@@ -1691,7 +2079,11 @@
   "lifts": 7,
   "zones": true,
   "bytes": 588200,
-  "checked": false
+  "checked": false,
+  "ext": [
+   3038,
+   3486
+  ]
  },
  {
   "id": "mad-river-glen",
@@ -1708,7 +2100,11 @@
   "lifts": 5,
   "zones": false,
   "bytes": 412200,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2576,
+   2856
+  ]
  },
  {
   "id": "mad-river-mountain",
@@ -1725,7 +2121,11 @@
   "lifts": 11,
   "zones": false,
   "bytes": 165609,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1652,
+   1568
+  ]
  },
  {
   "id": "magic-mountain",
@@ -1742,7 +2142,11 @@
   "lifts": 6,
   "zones": true,
   "bytes": 386419,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2254,
+   2450
+  ]
  },
  {
   "id": "mammoth",
@@ -1759,7 +2163,11 @@
   "lifts": 28,
   "zones": false,
   "bytes": 1646963,
-  "checked": true
+  "checked": true,
+  "ext": [
+   7168,
+   4046
+  ]
  },
  {
   "id": "marmot-basin",
@@ -1777,7 +2185,11 @@
   "zones": false,
   "bytes": 516163,
   "checked": false,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   3892,
+   3038
+  ]
  },
  {
   "id": "massanutten",
@@ -1794,7 +2206,11 @@
   "lifts": 9,
   "zones": true,
   "bytes": 328919,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2492,
+   2268
+  ]
  },
  {
   "id": "mission-ridge",
@@ -1811,7 +2227,11 @@
   "lifts": 7,
   "zones": true,
   "bytes": 539005,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3906,
+   3150
+  ]
  },
  {
   "id": "mohawk-mountain",
@@ -1828,7 +2248,11 @@
   "lifts": 7,
   "zones": false,
   "bytes": 233607,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1778,
+   1722
+  ]
  },
  {
   "id": "monarch-mountain",
@@ -1845,7 +2269,11 @@
   "lifts": 9,
   "zones": true,
   "bytes": 550317,
-  "checked": false
+  "checked": false,
+  "ext": [
+   3318,
+   3416
+  ]
  },
  {
   "id": "mont-orford",
@@ -1862,7 +2290,11 @@
   "lifts": 8,
   "zones": false,
   "bytes": 455483,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3570,
+   2646
+  ]
  },
  {
   "id": "mont-sainte-anne",
@@ -1879,7 +2311,11 @@
   "lifts": 9,
   "zones": false,
   "bytes": 818059,
-  "checked": false
+  "checked": false,
+  "ext": [
+   3976,
+   3892
+  ]
  },
  {
   "id": "mont-sutton",
@@ -1896,7 +2332,11 @@
   "lifts": 9,
   "zones": false,
   "bytes": 612119,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3052,
+   3108
+  ]
  },
  {
   "id": "mont-tremblant-mont-tremblant",
@@ -1913,7 +2353,11 @@
   "lifts": 16,
   "zones": true,
   "bytes": 1623212,
-  "checked": true
+  "checked": true,
+  "ext": [
+   6034,
+   4746
+  ]
  },
  {
   "id": "montana-snowbowl",
@@ -1930,7 +2374,11 @@
   "lifts": 6,
   "zones": false,
   "bytes": 892985,
-  "checked": false
+  "checked": false,
+  "ext": [
+   4410,
+   4368
+  ]
  },
  {
   "id": "mount-ashland",
@@ -1947,7 +2395,11 @@
   "lifts": 6,
   "zones": true,
   "bytes": 349950,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2716,
+   1890
+  ]
  },
  {
   "id": "mount-rose-tahoe",
@@ -1964,7 +2416,11 @@
   "lifts": 8,
   "zones": true,
   "bytes": 513594,
-  "checked": false
+  "checked": false,
+  "ext": [
+   3136,
+   2940
+  ]
  },
  {
   "id": "mount-snow",
@@ -1981,7 +2437,11 @@
   "lifts": 19,
   "zones": false,
   "bytes": 771176,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3766,
+   3388
+  ]
  },
  {
   "id": "mount-southington",
@@ -1998,7 +2458,11 @@
   "lifts": 7,
   "zones": true,
   "bytes": 211507,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1568,
+   1372
+  ]
  },
  {
   "id": "mount-st-louis-moonstone",
@@ -2015,7 +2479,11 @@
   "lifts": 10,
   "zones": false,
   "bytes": 257467,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1946,
+   2338
+  ]
  },
  {
   "id": "mount-sunapee",
@@ -2032,7 +2500,11 @@
   "lifts": 10,
   "zones": false,
   "bytes": 531588,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3136,
+   3122
+  ]
  },
  {
   "id": "mount-washington-alpine",
@@ -2050,7 +2522,11 @@
   "zones": true,
   "bytes": 809514,
   "checked": false,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   2870,
+   4256
+  ]
  },
  {
   "id": "mountain-creek",
@@ -2067,7 +2543,11 @@
   "lifts": 11,
   "zones": true,
   "bytes": 750490,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3822,
+   4088
+  ]
  },
  {
   "id": "mountain-high",
@@ -2084,7 +2564,11 @@
   "lifts": 12,
   "zones": false,
   "bytes": 587064,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3150,
+   4228
+  ]
  },
  {
   "id": "mt-bachelor",
@@ -2101,7 +2585,11 @@
   "lifts": 15,
   "zones": true,
   "bytes": 1553183,
-  "checked": false
+  "checked": false,
+  "ext": [
+   6398,
+   5082
+  ]
  },
  {
   "id": "mt-baker",
@@ -2118,7 +2606,11 @@
   "lifts": 10,
   "zones": false,
   "bytes": 434026,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3542,
+   2548
+  ]
  },
  {
   "id": "mt-brighton",
@@ -2135,7 +2627,11 @@
   "lifts": 12,
   "zones": true,
   "bytes": 190681,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1512,
+   1414
+  ]
  },
  {
   "id": "mt-hood-meadows",
@@ -2152,7 +2648,11 @@
   "lifts": 11,
   "zones": true,
   "bytes": 1046465,
-  "checked": false
+  "checked": false,
+  "ext": [
+   4760,
+   4536
+  ]
  },
  {
   "id": "mt-hood-skibowl",
@@ -2169,7 +2669,11 @@
   "lifts": 9,
   "zones": false,
   "bytes": 404760,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3808,
+   2618
+  ]
  },
  {
   "id": "mt-norquay",
@@ -2187,7 +2691,11 @@
   "zones": false,
   "bytes": 419020,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   2982,
+   3906
+  ]
  },
  {
   "id": "mt-seymour",
@@ -2205,7 +2713,11 @@
   "zones": true,
   "bytes": 331607,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   1764,
+   3178
+  ]
  },
  {
   "id": "mt-spokane",
@@ -2222,7 +2734,11 @@
   "lifts": 8,
   "zones": false,
   "bytes": 704362,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3640,
+   3962
+  ]
  },
  {
   "id": "nakiska",
@@ -2240,7 +2756,11 @@
   "zones": false,
   "bytes": 471018,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   4102,
+   2408
+  ]
  },
  {
   "id": "nashoba-valley",
@@ -2257,7 +2777,11 @@
   "lifts": 12,
   "zones": false,
   "bytes": 209193,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1862,
+   1442
+  ]
  },
  {
   "id": "niseko-united",
@@ -2274,7 +2798,11 @@
   "lifts": 29,
   "zones": true,
   "bytes": 1379763,
-  "checked": true
+  "checked": true,
+  "ext": [
+   5586,
+   6216
+  ]
  },
  {
   "id": "northstar-at-tahoe",
@@ -2291,7 +2819,11 @@
   "lifts": 20,
   "zones": false,
   "bytes": 944686,
-  "checked": true
+  "checked": true,
+  "ext": [
+   4256,
+   5670
+  ]
  },
  {
   "id": "okemo",
@@ -2308,7 +2840,11 @@
   "lifts": 21,
   "zones": true,
   "bytes": 1158172,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3892,
+   5208
+  ]
  },
  {
   "id": "pajarito-mountain",
@@ -2325,7 +2861,11 @@
   "lifts": 6,
   "zones": true,
   "bytes": 488857,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3654,
+   2618
+  ]
  },
  {
   "id": "palisades-tahoe",
@@ -2342,7 +2882,11 @@
   "lifts": 44,
   "zones": true,
   "bytes": 1898468,
-  "checked": true
+  "checked": true,
+  "ext": [
+   6594,
+   8610
+  ]
  },
  {
   "id": "panorama-mountain",
@@ -2360,7 +2904,11 @@
   "zones": false,
   "bytes": 1528741,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   5796,
+   4970
+  ]
  },
  {
   "id": "park-city",
@@ -2377,7 +2925,11 @@
   "lifts": 41,
   "zones": true,
   "bytes": 3444799,
-  "checked": true
+  "checked": true,
+  "ext": [
+   9386,
+   10868
+  ]
  },
  {
   "id": "pats-peak",
@@ -2394,7 +2946,11 @@
   "lifts": 11,
   "zones": false,
   "bytes": 288182,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2016,
+   2478
+  ]
  },
  {
   "id": "perfect-north-slopes",
@@ -2411,7 +2967,11 @@
   "lifts": 14,
   "zones": false,
   "bytes": 218740,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2016,
+   1652
+  ]
  },
  {
   "id": "pico-mountain",
@@ -2428,7 +2988,11 @@
   "lifts": 7,
   "zones": false,
   "bytes": 493590,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2268,
+   3472
+  ]
  },
  {
   "id": "pizol",
@@ -2445,7 +3009,11 @@
   "lifts": 14,
   "zones": true,
   "bytes": 1476008,
-  "checked": true
+  "checked": true,
+  "ext": [
+   5782,
+   6496
+  ]
  },
  {
   "id": "powder-mountain",
@@ -2462,7 +3030,11 @@
   "lifts": 14,
   "zones": false,
   "bytes": 2325344,
-  "checked": true
+  "checked": true,
+  "ext": [
+   8330,
+   7364
+  ]
  },
  {
   "id": "powder-ridge",
@@ -2479,7 +3051,11 @@
   "lifts": 8,
   "zones": true,
   "bytes": 192367,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1708,
+   1386
+  ]
  },
  {
   "id": "purgatory",
@@ -2496,7 +3072,11 @@
   "lifts": 12,
   "zones": false,
   "bytes": 948640,
-  "checked": true
+  "checked": true,
+  "ext": [
+   5348,
+   2982
+  ]
  },
  {
   "id": "ragged",
@@ -2513,7 +3093,11 @@
   "lifts": 5,
   "zones": false,
   "bytes": 396595,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2576,
+   2562
+  ]
  },
  {
   "id": "red-mountain",
@@ -2531,7 +3115,11 @@
   "zones": true,
   "bytes": 1314183,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   5054,
+   5558
+  ]
  },
  {
   "id": "red-river",
@@ -2548,7 +3136,11 @@
   "lifts": 7,
   "zones": false,
   "bytes": 527233,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1932,
+   3150
+  ]
  },
  {
   "id": "revelstoke-mountain",
@@ -2565,7 +3157,11 @@
   "lifts": 7,
   "zones": true,
   "bytes": 1176195,
-  "checked": true
+  "checked": true,
+  "ext": [
+   7420,
+   5502
+  ]
  },
  {
   "id": "roundtop-mountain",
@@ -2582,7 +3178,11 @@
   "lifts": 9,
   "zones": true,
   "bytes": 232856,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1806,
+   1638
+  ]
  },
  {
   "id": "saalbach",
@@ -2599,7 +3199,11 @@
   "lifts": 82,
   "zones": true,
   "bytes": 2910873,
-  "checked": true
+  "checked": true,
+  "ext": [
+   18270,
+   14430
+  ]
  },
  {
   "id": "saddleback",
@@ -2616,7 +3220,11 @@
   "lifts": 5,
   "zones": false,
   "bytes": 454328,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3724,
+   3164
+  ]
  },
  {
   "id": "sandia-peak",
@@ -2633,7 +3241,11 @@
   "lifts": 5,
   "zones": false,
   "bytes": 564975,
-  "checked": true
+  "checked": true,
+  "ext": [
+   7084,
+   2716
+  ]
  },
  {
   "id": "santa-fe-santa-fe-q38555",
@@ -2650,7 +3262,11 @@
   "lifts": 7,
   "zones": true,
   "bytes": 384972,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3164,
+   2198
+  ]
  },
  {
   "id": "schweitzer-mountain",
@@ -2667,7 +3283,11 @@
   "lifts": 10,
   "zones": true,
   "bytes": 754238,
-  "checked": true
+  "checked": true,
+  "ext": [
+   4480,
+   5292
+  ]
  },
  {
   "id": "seven-springs-mountain",
@@ -2684,7 +3304,11 @@
   "lifts": 16,
   "zones": true,
   "bytes": 592775,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3038,
+   3094
+  ]
  },
  {
   "id": "sierra-at-tahoe",
@@ -2701,7 +3325,11 @@
   "lifts": 13,
   "zones": false,
   "bytes": 482551,
-  "checked": true
+  "checked": true,
+  "ext": [
+   4690,
+   3080
+  ]
  },
  {
   "id": "silver-mountain",
@@ -2718,7 +3346,11 @@
   "lifts": 7,
   "zones": false,
   "bytes": 853714,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3542,
+   7070
+  ]
  },
  {
   "id": "silver-star-mountain",
@@ -2736,7 +3368,11 @@
   "zones": true,
   "bytes": 1914415,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   5572,
+   6972
+  ]
  },
  {
   "id": "silvretta-arena-ischgl-samnaun",
@@ -2754,7 +3390,11 @@
   "zones": true,
   "bytes": 2143855,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   13593,
+   11040
+  ]
  },
  {
   "id": "ski-sundown",
@@ -2771,7 +3411,11 @@
   "lifts": 5,
   "zones": false,
   "bytes": 202475,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1862,
+   1428
+  ]
  },
  {
   "id": "skiwelt",
@@ -2788,7 +3432,11 @@
   "lifts": 80,
   "zones": true,
   "bytes": 4384562,
-  "checked": true
+  "checked": true,
+  "ext": [
+   14168,
+   16464
+  ]
  },
  {
   "id": "smugglers-notch",
@@ -2805,7 +3453,11 @@
   "lifts": 9,
   "zones": false,
   "bytes": 750369,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3556,
+   4480
+  ]
  },
  {
   "id": "snow-summit",
@@ -2822,7 +3474,11 @@
   "lifts": 15,
   "zones": false,
   "bytes": 334103,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2408,
+   2702
+  ]
  },
  {
   "id": "snow-valley-mountain",
@@ -2839,7 +3495,11 @@
   "lifts": 13,
   "zones": true,
   "bytes": 334757,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1778,
+   3486
+  ]
  },
  {
   "id": "snowbasin",
@@ -2856,7 +3516,11 @@
   "lifts": 13,
   "zones": false,
   "bytes": 1115052,
-  "checked": false
+  "checked": false,
+  "ext": [
+   4564,
+   5250
+  ]
  },
  {
   "id": "snowbird",
@@ -2873,7 +3537,11 @@
   "lifts": 14,
   "zones": false,
   "bytes": 1123070,
-  "checked": true
+  "checked": true,
+  "ext": [
+   5138,
+   5082
+  ]
  },
  {
   "id": "snowshoe",
@@ -2890,7 +3558,11 @@
   "lifts": 13,
   "zones": true,
   "bytes": 715775,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3752,
+   6034
+  ]
  },
  {
   "id": "solden",
@@ -2908,7 +3580,11 @@
   "zones": true,
   "bytes": 1883361,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   7920,
+   8130
+  ]
  },
  {
   "id": "solitude",
@@ -2925,7 +3601,11 @@
   "lifts": 9,
   "zones": true,
   "bytes": 888280,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3318,
+   4396
+  ]
  },
  {
   "id": "sommet-saint-sauveur",
@@ -2942,7 +3622,11 @@
   "lifts": 17,
   "zones": true,
   "bytes": 506773,
-  "checked": false
+  "checked": false,
+  "ext": [
+   3696,
+   1960
+  ]
  },
  {
   "id": "st-anton-st-christoph-stuben",
@@ -2960,7 +3644,11 @@
   "zones": true,
   "bytes": 2284129,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   12254,
+   11374
+  ]
  },
  {
   "id": "steamboat",
@@ -2977,7 +3665,11 @@
   "lifts": 23,
   "zones": true,
   "bytes": 1331914,
-  "checked": true
+  "checked": true,
+  "ext": [
+   6524,
+   5726
+  ]
  },
  {
   "id": "stevens-pass",
@@ -2994,7 +3686,11 @@
   "lifts": 14,
   "zones": false,
   "bytes": 694385,
-  "checked": false
+  "checked": false,
+  "ext": [
+   3878,
+   2982
+  ]
  },
  {
   "id": "stowe",
@@ -3011,7 +3707,11 @@
   "lifts": 12,
   "zones": false,
   "bytes": 1233992,
-  "checked": true
+  "checked": true,
+  "ext": [
+   4844,
+   5726
+  ]
  },
  {
   "id": "stratton",
@@ -3028,7 +3728,11 @@
   "lifts": 17,
   "zones": false,
   "bytes": 1021778,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3808,
+   3612
+  ]
  },
  {
   "id": "sugar-bowl",
@@ -3045,7 +3749,11 @@
   "lifts": 13,
   "zones": true,
   "bytes": 990739,
-  "checked": true
+  "checked": true,
+  "ext": [
+   4256,
+   4662
+  ]
  },
  {
   "id": "sugar-mountain",
@@ -3062,7 +3770,11 @@
   "lifts": 8,
   "zones": true,
   "bytes": 279331,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2422,
+   1722
+  ]
  },
  {
   "id": "sugarbush",
@@ -3079,7 +3791,11 @@
   "lifts": 18,
   "zones": false,
   "bytes": 1150498,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3934,
+   6832
+  ]
  },
  {
   "id": "sugarloaf",
@@ -3096,7 +3812,11 @@
   "lifts": 15,
   "zones": false,
   "bytes": 1420110,
-  "checked": true
+  "checked": true,
+  "ext": [
+   5054,
+   5068
+  ]
  },
  {
   "id": "sun-peaks",
@@ -3114,7 +3834,11 @@
   "zones": false,
   "bytes": 2279500,
   "checked": false,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   6636,
+   7098
+  ]
  },
  {
   "id": "sun-valley-bald-mountain",
@@ -3131,7 +3855,11 @@
   "lifts": 12,
   "zones": false,
   "bytes": 1092602,
-  "checked": false
+  "checked": false,
+  "ext": [
+   4312,
+   5502
+  ]
  },
  {
   "id": "sundance",
@@ -3148,7 +3876,11 @@
   "lifts": 10,
   "zones": true,
   "bytes": 623858,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2632,
+   3528
+  ]
  },
  {
   "id": "sunday-river",
@@ -3165,7 +3897,11 @@
   "lifts": 20,
   "zones": false,
   "bytes": 1038696,
-  "checked": true
+  "checked": true,
+  "ext": [
+   6104,
+   4914
+  ]
  },
  {
   "id": "tamarack",
@@ -3182,7 +3918,11 @@
   "lifts": 7,
   "zones": false,
   "bytes": 1109573,
-  "checked": false
+  "checked": false,
+  "ext": [
+   4410,
+   5516
+  ]
  },
  {
   "id": "taos-valley",
@@ -3199,7 +3939,11 @@
   "lifts": 14,
   "zones": false,
   "bytes": 922242,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3178,
+   4704
+  ]
  },
  {
   "id": "telluride",
@@ -3216,7 +3960,11 @@
   "lifts": 19,
   "zones": false,
   "bytes": 1585400,
-  "checked": true
+  "checked": true,
+  "ext": [
+   5362,
+   6972
+  ]
  },
  {
   "id": "three-summits",
@@ -3233,7 +3981,11 @@
   "lifts": 20,
   "zones": true,
   "bytes": 730674,
-  "checked": false
+  "checked": false,
+  "ext": [
+   3332,
+   5838
+  ]
  },
  {
   "id": "tignes-val-disere",
@@ -3250,7 +4002,11 @@
   "lifts": 80,
   "zones": true,
   "bytes": 3237340,
-  "checked": true
+  "checked": true,
+  "ext": [
+   16978,
+   11752
+  ]
  },
  {
   "id": "timberline-lodge",
@@ -3267,7 +4023,11 @@
   "lifts": 12,
   "zones": true,
   "bytes": 1157032,
-  "checked": true
+  "checked": true,
+  "ext": [
+   5096,
+   8764
+  ]
  },
  {
   "id": "touristique-stoneham",
@@ -3284,7 +4044,11 @@
   "lifts": 6,
   "zones": false,
   "bytes": 409501,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2562,
+   3318
+  ]
  },
  {
   "id": "vail",
@@ -3301,7 +4065,11 @@
   "lifts": 32,
   "zones": false,
   "bytes": 3024662,
-  "checked": true
+  "checked": true,
+  "ext": [
+   9594,
+   9846
+  ]
  },
  {
   "id": "val-gardena-groden-gherdeina",
@@ -3319,7 +4087,11 @@
   "zones": true,
   "bytes": 3469242,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   19572,
+   11424
+  ]
  },
  {
   "id": "val-thorens",
@@ -3336,7 +4108,11 @@
   "lifts": 34,
   "zones": true,
   "bytes": 2413522,
-  "checked": true
+  "checked": true,
+  "ext": [
+   9522,
+   15847
+  ]
  },
  {
   "id": "wachusett",
@@ -3353,7 +4129,11 @@
   "lifts": 8,
   "zones": false,
   "bytes": 254133,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1974,
+   2506
+  ]
  },
  {
   "id": "waterville-valley",
@@ -3370,7 +4150,11 @@
   "lifts": 10,
   "zones": false,
   "bytes": 462584,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3346,
+   2338
+  ]
  },
  {
   "id": "welch-village",
@@ -3387,7 +4171,11 @@
   "lifts": 10,
   "zones": true,
   "bytes": 307155,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1946,
+   2436
+  ]
  },
  {
   "id": "whistler-blackcomb",
@@ -3405,7 +4193,11 @@
   "zones": false,
   "bytes": 3896061,
   "checked": false,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   10431,
+   9804
+  ]
  },
  {
   "id": "whiteface",
@@ -3422,7 +4214,11 @@
   "lifts": 11,
   "zones": false,
   "bytes": 781691,
-  "checked": true
+  "checked": true,
+  "ext": [
+   5278,
+   3206
+  ]
  },
  {
   "id": "whitefish-mountain",
@@ -3439,7 +4235,11 @@
   "lifts": 16,
   "zones": false,
   "bytes": 972000,
-  "checked": false
+  "checked": false,
+  "ext": [
+   4732,
+   5992
+  ]
  },
  {
   "id": "whitetail",
@@ -3456,7 +4256,11 @@
   "lifts": 8,
   "zones": true,
   "bytes": 281080,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2100,
+   2380
+  ]
  },
  {
   "id": "whitewater",
@@ -3474,7 +4278,11 @@
   "zones": true,
   "bytes": 570545,
   "checked": true,
-  "coarse": true
+  "coarse": true,
+  "ext": [
+   5068,
+   3248
+  ]
  },
  {
   "id": "wildcat-mountain",
@@ -3491,7 +4299,11 @@
   "lifts": 4,
   "zones": false,
   "bytes": 363363,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2912,
+   2786
+  ]
  },
  {
   "id": "wilmot-mountain",
@@ -3508,7 +4320,11 @@
   "lifts": 13,
   "zones": false,
   "bytes": 188526,
-  "checked": true
+  "checked": true,
+  "ext": [
+   1512,
+   1624
+  ]
  },
  {
   "id": "windham-mountain",
@@ -3525,7 +4341,11 @@
   "lifts": 10,
   "zones": true,
   "bytes": 533074,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3528,
+   2744
+  ]
  },
  {
   "id": "winter-park",
@@ -3542,7 +4362,11 @@
   "lifts": 25,
   "zones": true,
   "bytes": 1261404,
-  "checked": true
+  "checked": true,
+  "ext": [
+   5040,
+   6958
+  ]
  },
  {
   "id": "wintergreen",
@@ -3559,7 +4383,11 @@
   "lifts": 9,
   "zones": false,
   "bytes": 288640,
-  "checked": true
+  "checked": true,
+  "ext": [
+   2016,
+   2212
+  ]
  },
  {
   "id": "wisp",
@@ -3576,7 +4404,11 @@
   "lifts": 12,
   "zones": true,
   "bytes": 485932,
-  "checked": true
+  "checked": true,
+  "ext": [
+   3346,
+   2282
+  ]
  },
  {
   "id": "wolf-creek",
@@ -3593,7 +4425,11 @@
   "lifts": 11,
   "zones": false,
   "bytes": 1014144,
-  "checked": false
+  "checked": false,
+  "ext": [
+   4144,
+   4158
+  ]
  },
  {
   "id": "zermatt",
@@ -3610,6 +4446,10 @@
   "lifts": 66,
   "zones": true,
   "bytes": 3519139,
-  "checked": true
+  "checked": true,
+  "ext": [
+   15548,
+   18226
+  ]
  }
 ]

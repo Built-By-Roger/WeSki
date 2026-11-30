@@ -20,6 +20,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { promisify } from 'node:util';
 import { packResort } from './heights_pack.mjs';
+import { splitGraph, joinGraph } from './graph_split.mjs';
 
 const run = promisify(execFile);
 const DATA = 'public/data';
@@ -76,9 +77,9 @@ async function push(id) {
   if (!existsSync(join(dir, 'resort.json'))) throw new Error(`${dir}/resort.json not found`);
   const tmp = join(tmpdir(), `r2-${id}`);
   mkdirSync(tmp, { recursive: true });
-  const R = JSON.parse(readFileSync(join(dir, 'resort.json'), 'utf8'));
-  writeFileSync(join(tmp, 'graph.json'), JSON.stringify(R.graph || {}));
-  delete R.graph;
+  // stamped split (tools/graph_split.mjs): the app checks the two files come from the same build
+  const { resort: R, graph } = splitGraph(JSON.parse(readFileSync(join(dir, 'resort.json'), 'utf8')));
+  writeFileSync(join(tmp, 'graph.json'), JSON.stringify(graph || {}));
   writeFileSync(join(tmp, 'resort.json'), JSON.stringify(R));
   for (const [name, buf] of Object.entries(packResort(dir, R))) writeFileSync(join(tmp, name), buf);
   const have = await etags(id);
@@ -112,8 +113,7 @@ async function pull(id) {
   await pool(FILES.map((f) => () => curl(['-o', join(tmp, f), `${API()}/data/${id}/${f}`])), 4);
   for (const f of OPTIONAL) await curl(['-o', join(tmp, f), `${API()}/data/${id}/${f}`], 1).catch(() => rmSync(join(tmp, f), { force: true }));
   // put the graph back into resort.json, as the build tools write it
-  const R = JSON.parse(readFileSync(join(tmp, 'resort.json'), 'utf8'));
-  R.graph = JSON.parse(readFileSync(join(tmp, 'graph.json'), 'utf8'));
+  const R = joinGraph(JSON.parse(readFileSync(join(tmp, 'resort.json'), 'utf8')), JSON.parse(readFileSync(join(tmp, 'graph.json'), 'utf8')));
   writeFileSync(join(tmp, 'resort.json'), JSON.stringify(R));
   rmSync(join(tmp, 'graph.json'));
   mkdirSync(dir, { recursive: true });

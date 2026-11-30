@@ -23,8 +23,12 @@ async function fetchPoint(lat, lon, alt, tz, grid) {
     const mm = one ? (blk.details?.precipitation_amount ?? 0) : (blk.details?.precipitation_amount ?? 0) / 6;
     const t = d.air_temperature, wind = d.wind_speed ?? 0;
     const sym = blk.summary?.symbol_code || '';
-    const snow = /snow/.test(sym) || (mm > 0 && t <= 0) ? mm : /sleet/.test(sym) ? mm / 2 : 0;
-    const rain = snow > 0 ? (/sleet/.test(sym) ? mm / 2 : 0) : mm;
+    // all snow when the symbol says snow or it is freezing; sleet above freezing is half and half; else all rain
+    // (sleet below freezing used to count as snow and half again as rain, issue #221)
+    const allSnow = /snow/.test(sym) || (mm > 0 && t <= 0);
+    const half = !allSnow && /sleet/.test(sym);
+    const snow = allSnow ? mm : half ? mm / 2 : 0;
+    const rain = allSnow ? 0 : half ? mm / 2 : mm;
     const pop = one ? e.next_1_hours.details?.probability_of_precipitation : e.next_6_hours?.details?.probability_of_precipitation;
     const fog = d.fog_area_fraction;
     const c = MET_CODE(sym, t, snow);

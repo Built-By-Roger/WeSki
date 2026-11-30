@@ -6,7 +6,8 @@ usage: build_index.py <public/data dir> [--with-held]
 A resort whose config carries "hold" (the automatic builder's quality gate held it for a person's look,
 tools/bulk/gate.py) is left out, unless --with-held (used only for the preview site, never for the live index).
 Each entry says whether the ratings were checked against the resort's own list ("checked") and, for maps on 30 m
-terrain, "coarse": the app's resort card says both.
+terrain, "coarse": the app's resort card says both. "ext" is the map's size in metres, used by the server to drop
+map-help squares outside the map.
 """
 import json
 import os
@@ -31,7 +32,10 @@ for d in sorted(os.listdir(out)):
                   "top": s["top"], "base": s["base"], "trails": s["trails"], "lifts": s["lifts"],
                   "zones": bool(r["parks"] or any(t["slow"] for t in r["trails"])), "bytes": size,
                   "checked": bool(r["sources"].get("ratings")),
-                  **({"coarse": True} if r["sources"].get("terrainRes", 1) >= 30 else {})})
+                  **({"coarse": True} if r["sources"].get("terrainRes", 1) >= 30 else {}),
+                  # the map's size in metres (x, y from its south-west corner): the server drops map-help squares
+                  # outside it (worker/evidence.js, #224)
+                  "ext": [round((r["grid"]["nx"] - 1) * r["grid"]["cell"]), round((r["grid"]["ny"] - 1) * r["grid"]["cell"])]})
 # resorts kept in R2 (public/data/r2.json) and not downloaded here keep their existing entry
 r2 = json.load(open(f"{out}/r2.json"))["ids"] if os.path.exists(f"{out}/r2.json") else []
 have = {r["id"] for r in index}

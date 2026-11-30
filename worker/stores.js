@@ -1,13 +1,14 @@
 // Durable Objects for accounts (one instance, SQLite) and for each resort's map evidence (one per resort).
 import { DurableObject } from 'cloudflare:workers';
 import {
-  sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
+  sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, TRIAL_PER_NETWORK, TRIAL_NETWORK_DAYS, trialEmail, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
 } from './accounts.js';
-import { addSummary, publicTotals, publicLiftWaits, CELL_M } from './evidence.js';
+import { addSummary, publicTotals, publicLiftWaits, cellBand, MAX_NET_CELLS_PER_DAY, publicReport, publicProblem } from './evidence.js';
 import { liveNow, LIVE_WINDOW_S, LIVE_KEEP_S } from '../src/waits.js';
 import { HistoryStore } from './history.js';
 import { ensembleStep, ensembleRecord } from './meteoswiss.js';
 import { keepResort } from './capture.js';
+import { flush } from './usage.js';
 import { addFeedbackCounts, FEEDBACK_PER_NETWORK_PER_DAY } from './calibration.js';
 import { CONFIDENCE, scoreProblems } from './confidence.js';
 
@@ -25,11 +26,17 @@ export class ForecastHistory extends DurableObject {
   archive(sinceMs, limit) { return this.store.archive(sinceMs, limit); }
   // MeteoSwiss ensemble ranges (issue #57) live in one extra instance of this class, named '_meteoswiss' (no resort id
   // can start with an underscore). The scheduled job runs its steps here, so the file reading is done by the object.
-  ensembleStep(now) { return ensembleStep(this.ctx.storage, (url, init) => fetch(url, init), now); }
+  async ensembleStep(now) {
+    try { return await ensembleStep(this.ctx.storage, (url, init) => fetch(url, init), now); } finally { flush(this.env, this.ctx, { force: true }); }
+  }
   ensembleFor(id, now) { return ensembleRecord(this.ctx.storage, id, now); }
   // The history keeper (issue #186) does its fetching in one more instance, '_keeper': a Durable Object call has its own
   // allowance of CPU time and outside requests, which the scheduled job itself does not have room for.
-  keep(id, now) { return keepResort(this.env, id, now); }
+  // The outside fetches it counts are written to the usage counts here: the Worker's own flush never runs in this object
+  // (issue #221). Forced, since the keeper runs only every few minutes.
+  async keep(id, now) {
+    try { return await keepResort(this.env, id, now); } finally { flush(this.env, this.ctx, { force: true }); }
+  }
 }
 
 export class Accounts extends DurableObject {
@@ -52,6 +59,14 @@ export class Accounts extends DurableObject {
     if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === 'apple_token')) this.sql.exec('ALTER TABLE accounts ADD COLUMN apple_token TEXT');
     // the account's Paddle customer id (ctm_...), from its purchases: Paddle Retain needs it at checkout (pwCustomer)
     if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === 'paddle_customer')) this.sql.exec('ALTER TABLE accounts ADD COLUMN paddle_customer TEXT');
+    // the address a used free day counts against (trialEmail: plus and Gmail dot variants are one), #227
+    if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === 'trial_key')) {
+      this.sql.exec('ALTER TABLE accounts ADD COLUMN trial_key TEXT');
+      // free days used before this column existed count too
+      for (const r of this.rows('SELECT id, email FROM accounts WHERE trial_used = 1')) this.sql.exec('UPDATE accounts SET trial_key = ? WHERE id = ?', trialEmail(r.email), r.id);
+    }
+    // when Paddle says the event behind a purchase row happened (#208): an older event never overwrites a newer one
+    if (!this.rows('PRAGMA table_info(purchases)').some((c) => c.name === 'at')) this.sql.exec('ALTER TABLE purchases ADD COLUMN at INTEGER');
   }
 
   /** Record that the signed-in person agreed to terms version v (the phone sends it after sign-in and after agreeing). */
@@ -125,6 +140,12 @@ export class Accounts extends DurableObject {
   }
 
   /** Use a sign-in link (once). Returns {session, account} or null. */
+  /** The email a sign-in link is for, while it is still valid (the link's confirm page shows it), or null. */
+  async loginEmail(token) {
+    const row = this.one('SELECT email, expires FROM logins WHERE hash = ?', await sha256(token));
+    return row && row.expires >= Date.now() ? row.email : null;
+  }
+
   async finishLogin(token, device) {
     const h = await sha256(token), row = this.one('SELECT email, expires FROM logins WHERE hash = ?', h);
     this.sql.exec('DELETE FROM logins WHERE hash = ?', h);
@@ -236,32 +257,69 @@ export class Accounts extends DurableObject {
     return !!me?.pass.active;
   }
 
-  async startTrial(session) {
+  /** Start the free day: once per account, once per address however it is written (trialEmail), and at most
+   *  TRIAL_PER_NETWORK per network in TRIAL_NETWORK_DAYS (netKey: a hash of the network, never the address; #227). */
+  async startTrial(session, netKey = '') {
     const id = await this.accountFor(session);
     if (!id) return { error: 'signed_out' };
-    const acc = this.one('SELECT trial_used FROM accounts WHERE id = ?', id);
+    const acc = this.one('SELECT trial_used, email FROM accounts WHERE id = ?', id);
     if (acc.trial_used) return { error: 'used' };
-    this.sql.exec('UPDATE accounts SET trial_used = 1, trial_until = ? WHERE id = ?', Date.now() + TRIAL_HOURS * 3600e3, id);
+    const key = trialEmail(acc.email);
+    if (this.one('SELECT id FROM accounts WHERE trial_key = ? AND trial_used = 1', key)) return { error: 'used' };
+    if (!this.allow('trialnet:' + netKey, TRIAL_PER_NETWORK, TRIAL_NETWORK_DAYS * 864e5)) return { error: 'network' };
+    this.sql.exec('UPDATE accounts SET trial_used = 1, trial_until = ?, trial_key = ? WHERE id = ?', Date.now() + TRIAL_HOURS * 3600e3, key, id);
     return { ok: true };
   }
 
   /** A verified payment event (each applied once). A purchase belongs to the account it was first recorded for:
-   *  a later event naming another account for the same purchase is ignored, so one purchase never unlocks two. */
+   *  a later event naming another account for the same purchase is ignored, so one purchase never unlocks two.
+   *  Paddle's messages can arrive out of order (and are sent again after a failure): a subscription event older than
+   *  the one already recorded is ignored, so a late "active" never brings back a cancelled pass (#208). */
   applyPurchase(eventId, p) {
     if (this.one('SELECT id FROM events WHERE id = ?', eventId)) return false;
     this.sql.exec('INSERT INTO events VALUES (?, ?)', eventId, Date.now());
-    const before = p && this.one('SELECT account FROM purchases WHERE id = ?', p.id);
+    const before = p && this.one('SELECT account, at FROM purchases WHERE id = ?', p.id);
     const oneOff = p && ONE_OFF.includes(p.plan);
     if (oneOff && before) return true; // a Day or Week Pass is recorded once; a repeat message must not restart it
-    if (oneOff) {
+    if (!oneOff && before?.at && p.at && p.at < before.at) return true; // an older message than the one recorded
+    if (oneOff && this.one('SELECT id FROM events WHERE id = ?', 'refund:' + p.id)) {
+      // the refund arrived before the purchase itself: record it as refunded, so it never opens a pass
+      p = { ...p, status: 'refunded', ends: p.starts };
+    } else if (oneOff) {
       // a Day or Week Pass bought while another is running starts when that one ends (owner, 2026-11-24)
       const prev = this.one(`SELECT MAX(ends) AS e FROM purchases WHERE account = ? AND plan IN (${ONE_OFF.map(() => '?').join(', ')}) AND ends > ?`,
         p.account, ...ONE_OFF, p.starts);
       if (prev?.e) p = { ...p, starts: prev.e, ends: prev.e + (p.ends - p.starts) };
     }
+    // a message for an account that no longer exists (deleted, #209) is ignored: no purchase row without an account
+    if (p && !this.one('SELECT id FROM accounts WHERE id = ?', p.account)) return true;
     if (p && (!before || before.account === p.account)) {
-      this.sql.exec('INSERT OR REPLACE INTO purchases VALUES (?, ?, ?, ?, ?, ?, ?, ?)', p.id, p.account, p.plan, p.status, p.starts, p.ends, p.sub, Date.now());
+      this.sql.exec('INSERT OR REPLACE INTO purchases (id, account, plan, status, starts, ends, sub, updated, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        p.id, p.account, p.plan, p.status, p.starts, p.ends, p.sub, Date.now(), p.at || null);
       if (/^ctm_[a-z0-9]+$/i.test(p.customer || '')) this.sql.exec('UPDATE accounts SET paddle_customer = ? WHERE id = ?', p.customer, p.account);
+    }
+    return true;
+  }
+
+  /**
+   * A verified Paddle refund or chargeback of a Day or Week Pass (accounts.js refundFromEvent; each event applied
+   * once): the pass ends when the refund happened (or never starts, if it had not yet), and passes queued behind it
+   * move up by the time taken away, so a later Week Pass is not left waiting. A refund that arrives before its purchase
+   * is remembered, and the purchase is then recorded as refunded.
+   */
+  applyRefund(eventId, r) {
+    if (this.one('SELECT id FROM events WHERE id = ?', eventId)) return false;
+    this.sql.exec('INSERT INTO events VALUES (?, ?)', eventId, Date.now());
+    if (!r) return true;
+    this.sql.exec('INSERT OR IGNORE INTO events VALUES (?, ?)', 'refund:' + r.transaction, Date.now());
+    const marks = ONE_OFF.map(() => '?').join(', ');
+    const row = this.one(`SELECT * FROM purchases WHERE id = ? AND plan IN (${marks})`, r.transaction, ...ONE_OFF);
+    if (!row || row.status === 'refunded') return true;
+    const ends = Math.max(row.starts, Math.min(row.ends, r.at)), cut = row.ends - ends;
+    this.sql.exec(`UPDATE purchases SET status = 'refunded', ends = ?, updated = ? WHERE id = ?`, ends, Date.now(), row.id);
+    if (cut > 0) {
+      this.sql.exec(`UPDATE purchases SET starts = starts - ?, ends = ends - ?, updated = ? WHERE account = ? AND id != ? AND plan IN (${marks}) AND status = 'active' AND starts >= ?`,
+        cut, cut, Date.now(), row.account, row.id, ...ONE_OFF, row.ends);
     }
     return true;
   }
@@ -278,7 +336,8 @@ export class Accounts extends DurableObject {
     if (before && before.account !== account) return { error: 'other_account' };
     if (this.one('SELECT id FROM events WHERE id = ?', eventId)) return { ok: true };
     this.sql.exec('INSERT INTO events VALUES (?, ?)', eventId, Date.now());
-    const put = (r) => this.sql.exec('INSERT OR REPLACE INTO purchases VALUES (?, ?, ?, ?, ?, ?, ?, ?)', r.id, account, r.plan, r.status, r.starts, r.ends, r.sub, Date.now());
+    const put = (r) => this.sql.exec('INSERT OR REPLACE INTO purchases (id, account, plan, status, starts, ends, sub, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      r.id, account, r.plan, r.status, r.starts, r.ends, r.sub, Date.now());
     if (p.revoked) {
       put(before ? { ...before, status: 'revoked', ends: Math.min(before.ends, p.ends) } : p);
       return { ok: true };
@@ -340,13 +399,25 @@ export class Accounts extends DurableObject {
     if (session) this.sql.exec('DELETE FROM sessions WHERE hash = ?', await sha256(session));
   }
 
-  /** Delete the account and everything stored about it (purchase records are kept by Paddle, the seller). */
+  /** The website (Paddle) subscriptions of the signed-in account that may still charge: [sub_...], or null when signed
+   *  out. Deleting the account cancels these first (#209). App Store subscriptions are not listed: only the person can
+   *  cancel those, in the iPhone's settings. */
+  async paddleSubs(session) {
+    const id = await this.accountFor(session);
+    if (!id) return null;
+    return this.rows(`SELECT DISTINCT sub FROM purchases WHERE account = ? AND sub LIKE 'sub\\_%' ESCAPE '\\' AND status IN ('active', 'trialing', 'past_due', 'paused')`, id)
+      .map((r) => r.sub);
+  }
+
+  /** Delete the account and everything stored about it (purchase records are kept by Paddle, the seller). Its website
+   *  subscriptions are cancelled first (worker/index.js); later Paddle messages for it are ignored (applyPurchase). */
   async deleteAccount(session) {
     const id = await this.accountFor(session);
     if (!id) return false;
     const acc = this.one('SELECT email FROM accounts WHERE id = ?', id);
-    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
+    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
     this.sql.exec('DELETE FROM crew WHERE email = ?', acc.email);
+    this.sql.exec('DELETE FROM logins WHERE email = ?', acc.email);
     return true;
   }
 }
@@ -373,6 +444,16 @@ export class ResortLog extends DurableObject {
       if (!cols.has(c)) this.sql.exec(`ALTER TABLE reports ADD COLUMN ${c} ${type}`);
     }
   }
+
+  // ---- group-code guessing (#223), on the object named GROUP_GATE only: misses per network key and hour
+  /** May this network look up another group code? (Only lookups that found no group are counted.) */
+  groupTry(ipKey, max, now = Date.now()) {
+    const r = [...this.sql.exec('SELECT n, until FROM limits WHERE k = ?', 'gm:' + ipKey)][0];
+    return !r || r.until < now || r.n < max;
+  }
+
+  /** Count one lookup that found no group. */
+  groupMiss(ipKey) { this.allow('gm:' + ipKey, Number.MAX_SAFE_INTEGER, 3600e3); }
 
   kvGet(k) { return [...this.sql.exec('SELECT v FROM kv WHERE k = ?', k)][0]?.v ?? null; }
   kvSet(k, v) { this.sql.exec('INSERT OR REPLACE INTO kv VALUES (?, ?)', k, String(v)); }
@@ -421,6 +502,16 @@ export class ResortLog extends DurableObject {
 
   async addDay(s, ipKey) {
     if (!this.allow('ip:' + ipKey, 30, 86400e3)) return { error: 'too_many' };
+    // squares one network may add per day (#224): beyond the budget the upload keeps its runs and day, not its squares
+    if (s.cells.size) {
+      const used = Number([...this.sql.exec('SELECT n FROM limits WHERE k = ? AND until >= ?', 'cells:' + ipKey, Date.now())][0]?.n || 0);
+      const room = Math.max(0, MAX_NET_CELLS_PER_DAY - used);
+      if (s.cells.size > room) s = { ...s, cells: new Set([...s.cells].slice(0, room)) };
+      if (s.cells.size) {
+        if (used) this.sql.exec('UPDATE limits SET n = n + ? WHERE k = ?', s.cells.size, 'cells:' + ipKey);
+        else this.sql.exec('INSERT OR REPLACE INTO limits VALUES (?, ?, ?)', 'cells:' + ipKey, s.cells.size, Date.now() + 86400e3);
+      }
+    }
     this.sql.exec('DELETE FROM seen WHERE at < ?', Date.now() - 3 * 86400e3);
     if ([...this.sql.exec('SELECT key FROM seen WHERE key = ?', s.key)].length) return { ok: true, duplicate: true };
     this.sql.exec('INSERT INTO seen VALUES (?, ?)', s.key, Date.now());
@@ -431,7 +522,7 @@ export class ResortLog extends DurableObject {
 
   async alarm() {
     const t = this.load(), rows = this.pendingRows(), bands = new Set();
-    const band = (c) => Math.floor(Number(c.split(',')[0]) / (1000 / CELL_M));
+    const band = cellBand;
     for (const { s } of rows) { addSummary(t, s); for (const c of s.cells) bands.add(band(c)); }
     this.sql.exec('INSERT OR REPLACE INTO buckets VALUES (?, ?)', 'meta', JSON.stringify({ runs: t.runs, days: t.days }));
     // per-day totals for the on-map share (#112): small (one row of three numbers per day), rewritten whole
@@ -477,21 +568,25 @@ export class ResortLog extends DurableObject {
     return { ok: true };
   }
 
-  /** The public list: never the install-id hash or the reporter's distance from the spot. */
+  /** The public list: never the install-id hash or the reporter's distance from the spot; place to about 20 m and
+   *  time to the day (publicReport). */
   reports() {
-    return [...this.sql.exec('SELECT id, at, kind, x, y, ref, name, text, status, lat, lon, should, scale, about FROM reports ORDER BY id DESC LIMIT 500')];
+    return [...this.sql.exec('SELECT id, at, kind, x, y, ref, name, text, status, lat, lon, should, scale, about FROM reports ORDER BY id DESC LIMIT 500')].map(publicReport);
   }
 
-  /** Reports young enough to count towards a confidence score, with the fields scoring needs (kept inside the server). */
+  /** Reports young enough to count towards a confidence score, with the fields scoring needs (kept inside the server).
+   *  The newest 5,000 when there are more (scoring sorts them by time itself). */
   scoringReports(now) {
-    return [...this.sql.exec('SELECT id, at, kind, x, y, ref, name, text, status, dev, near, run, lat, lon, should, scale, about FROM reports WHERE at >= ? ORDER BY id LIMIT 5000',
+    return [...this.sql.exec('SELECT id, at, kind, x, y, ref, name, text, status, dev, near, run, lat, lon, should, scale, about FROM reports WHERE at >= ? ORDER BY id DESC LIMIT 5000',
       now - CONFIDENCE.fadeDays * 86400e3)];
   }
 
   /** The scored problem list (worker/confidence.js). Public: counts and reasons only, nothing that identifies a phone. */
-  problems(now = Date.now()) {
+  problems(now = Date.now(), exact = false) {
     const heat = this.heat();
-    return { days: heat.days, k: heat.k, confidence: CONFIDENCE, problems: scoreProblems(this.scoringReports(now), heat, now) };
+    const problems = scoreProblems(this.scoringReports(now), heat, now);
+    // public: place to about 20 m and the newest report's time to the day; the daily email asks for the exact values
+    return { days: heat.days, k: heat.k, confidence: CONFIDENCE, problems: exact ? problems : problems.map(publicProblem) };
   }
 
   // ---- daily digest (worker/digest.js). On a mountain's object: the reports not yet emailed.
@@ -501,7 +596,7 @@ export class ResortLog extends DurableObject {
     const since = this.kvGet('digestSent') == null ? now - 2 * 86400e3 : 0;
     const reports = [...this.sql.exec('SELECT id, at, kind, x, y, ref, name, text, near, run, lat, lon, should, scale, about FROM reports WHERE id > ? AND at >= ? ORDER BY id', sent, since)];
     const heat = this.heat();
-    const p = this.problems(now);
+    const p = this.problems(now, true);
     // heat: the public map-help counts (only what K_ANON or more ski days reached), for the email's map-help part
     return { reports, problems: p.problems, days: p.days, heat, maxId: reports.length ? reports[reports.length - 1].id : sent };
   }

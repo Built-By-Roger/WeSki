@@ -351,10 +351,15 @@ export async function ensembleStep(storage, fetchFn, now = Date.now(), { points 
   const old = !state || (state.complete ? now - state.run >= REFRESH_MS : now - state.startedAt >= ABANDON_MS);
   if (old) {
     const run = await latestRun(fetchFn, now);
-    if (run == null || (state && run <= state.run)) return { action: 'none', reason: run == null ? 'no run published' : 'no newer run' };
-    const ms0 = zurichMidnight(run, FIRST_DAY);
-    state = { run, ms0, n: MAX_HOURS, done: {}, startedAt: now, complete: false };
-    await storage.put('ms:state', state);
+    const newer = run != null && !(state && run <= state.run);
+    if (newer) {
+      const ms0 = zurichMidnight(run, FIRST_DAY);
+      state = { run, ms0, n: MAX_HOURS, done: {}, startedAt: now, complete: false };
+      await storage.put('ms:state', state);
+    } else if (!state || state.complete) {
+      return { action: 'none', reason: run == null ? 'no run published' : 'no newer run' };
+    }
+    // else: an unfinished run with no newer one to replace it is carried on, not left stalled (issue #221)
   }
   if (state.complete) return { action: 'none', reason: 'up to date' };
   const param = MS_PARAMS.find((p) => !state.done[p]);
