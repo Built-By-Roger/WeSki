@@ -739,4 +739,5 @@ export default {
   1744: 'Alpes Ocidentais',
   1745: 'Ainda não é possível comprar passes na app Android. Um passe que já esteja na sua conta funciona aqui depois de iniciar sessão.',
   1746: 'Ainda não é possível comprar passes na app Android.',
+  1747: 'Mostrar mais {0}',
 };

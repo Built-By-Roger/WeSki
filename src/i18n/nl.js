@@ -739,4 +739,5 @@ export default {
   1744: 'Westelijke Alpen',
   1745: 'Passen kunnen nog niet in de Android-app worden gekocht. Een pas die al op je account staat, werkt hier nadat je bent ingelogd.',
   1746: 'Passen kunnen nog niet in de Android-app worden gekocht.',
+  1747: 'Nog {0} tonen',
 };

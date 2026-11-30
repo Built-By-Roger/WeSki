@@ -1029,3 +1029,7 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
 .fslide::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; background: var(--teal); box-shadow: 0 1px 5px rgba(0, 0, 0, .45); }
 
 .fnote { margin: 7px 2px 0; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+
+/* "Show more" under a long mountain list (the first 50 are drawn, src/listpage.js) */
+#resort-list .list-more { display: block; width: 100%; margin: 6px 0 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--edge2);
+  background: transparent; color: var(--teal); font: inherit; font-weight: 700; cursor: pointer; }

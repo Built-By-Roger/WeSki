@@ -11,7 +11,10 @@ import { liftWaits, waitRows, currentWaits, waitJustNow, liftKey } from './waits
 import { Router, suggestMeetingPoint, DIFF_NAMES, TOLERANCE, GRADE_NAMES } from './routing.js';
 import { Guide, Speaker } from './voice.js';
 import { Tracker, LiftSense, computeStats, smoothSpeed, ST } from './tracker.js';
-import { SkiMap, COLORS, ZONES, fmtAge } from './map.js';
+import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
+// The 3D map (three.js) loads when the first mountain opens, not with the start screen.
+let mapCodeP = null;
+const mapCode = () => (mapCodeP ||= import('./map.js'));
 import { Locator } from './location.js';
 import { scheme, cls, runColor, runSym, runCss, runName, levelName, classesUsed } from './rating.js';
 import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMatches, panelCount, sortPlaces, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
@@ -23,14 +26,14 @@ import { COMING_SOON } from './resorts.js';
 import { Clouds } from './clouds.js';
 import { dragPanel, dragStops } from './drag.js';
 import { parseLook, lookString, CHARACTERS, SKIN, HAIR_COLORS, LENS, HAT_COLORS, PANTS, GEAR, HEADS, HAIRS } from './look.js';
-import { avatarThumb, mountPreview } from './avatarview.js';
 import { t, getLang, setLang, initialLang, watchPage, onLangChange, LANGS } from './i18n.js';
 import { watchUpdates } from './update.js';
 import { placeTr } from './placenames.js';
 import { watchClearButtons, syncClear, scan as addClearButtons } from './clearfield.js';
 import * as acct from './account.js';
 import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, staleMountains, localDay, planChoices } from './passrules.js';
-import * as fcUi from './forecast/ui.js';
+import { FC_SHEETS } from './forecast/sheets.js';
+import { debounce, pageRows, LIST_FIRST, LIST_STEP } from './listpage.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from './emergency.js';
 import { FEEDBACK_TAGS, FEEDBACK_LABELS, FEEDBACK_MAX_AGE_DAYS, feedbackAsked, answerFeedback, flushFeedback } from './feedback.js';
 
@@ -115,7 +118,7 @@ function randomId() {
 // ---------- formatting
 const imp = () => S.units === 'imperial';
 /** Smooth edges (antialiasing) on the 3D map: the user's choice, or automatic. */
-const smoothEdges = () => S.smooth ?? SkiMap.defaultAntialias();
+const smoothEdges = () => S.smooth ?? DEFAULT_ANTIALIAS;
 const fmtSpeed = (ms) => (imp() ? ms * 2.23694 : ms * 3.6).toFixed(ms * 2.2 >= 99.5 ? 0 : 1);
 const speedUnit = () => (imp() ? 'mph' : 'km/h');
 const fmtDist = (m) => (imp() ? (m < 300 ? `${Math.round(m * 3.28084)} ft` : `${(m / 1609.34).toFixed(m < 16093 ? 1 : 0)} mi`) : m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`);
@@ -213,7 +216,8 @@ function initMap(id) {
     const pl = placeById(id);
     if (!pl?.available) throw new Error('no map for ' + id);
     const resortP = fetchOk(`/data/${id}/resort.json`).then((r) => r.json());
-    const [resort, buf, sur, canopy, landcover] = await Promise.all([
+    const [{ SkiMap }, resort, buf, sur, canopy, landcover] = await Promise.all([
+      mapCode(),
       resortP,
       fetchHeights(`/data/${id}/terrain`, resortP.then((R) => R.grid), undefined, noZ16),
       fetchHeights(`/data/${id}/surround`, resortP.then((R) => R.surround), undefined, noZ16).catch(() => null),
@@ -618,8 +622,13 @@ function renderResortList(q) {
   const away = (km) => (imp() ? `${Math.round(km / 1.609).toLocaleString()} mi` : `${Math.round(km).toLocaleString()} km`);
   $('#near-btn').classList.toggle('on', !!near);
   $('#fav-btn').classList.toggle('on', !!S.favOnly);
+  // a new search or filter starts again from the first rows; "Show more" adds the next ones
+  const key = JSON.stringify([q, f, !!near]);
+  if (S.listKey !== key) { S.listKey = key; S.listMax = LIST_FIRST; }
+  const { rows, more } = pageRows(list, S.listMax);
   $('#resort-list').innerHTML = list.length
-    ? list.map(({ r, d }) => `<button class="mrow ${r.id === last ? 'sel' : ''}" data-act="pick-resort" data-id="${r.id}">${thumbPic(r)}<span class="grow"><span class="nm"><b>${esc(r.name)}</b>${S.favs.has(r.id) ? '<span class="star">★</span>' : ''}${r.id === last ? '<span class="lastv">Last visited</span>' : ''}</span><small>${esc(r.region)}${near ? ` · ${away(d)}` : ''}</small>${r.available ? '' : '<em class="soon-tag">Map coming soon</em>'}</span><i>›</i></button>`).join('')
+    ? rows.map(({ r, d }) => `<button class="mrow ${r.id === last ? 'sel' : ''}" data-act="pick-resort" data-id="${r.id}">${thumbPic(r)}<span class="grow"><span class="nm"><b>${esc(r.name)}</b>${S.favs.has(r.id) ? '<span class="star">★</span>' : ''}${r.id === last ? '<span class="lastv">Last visited</span>' : ''}</span><small>${esc(r.region)}${near ? ` · ${away(d)}` : ''}</small>${r.available ? '' : '<em class="soon-tag">Map coming soon</em>'}</span><i>›</i></button>`).join('')
+      + (more ? `<button class="list-more" data-act="list-more">${esc(t('Show {0} more', Math.min(more, LIST_STEP)))}</button>` : '')
     : `<p class="start-empty">${S.favOnly && !S.favs.size ? 'No favorites yet. Open a mountain and tap its star to add it here.' : S.mf.downloaded && !ctx.downloaded.size ? 'No mountains downloaded yet.' : filtered ? 'No mountain matches these filters.' : 'No mountain matches that search yet.'}</p>`;
   if (globe && !$('#start').classList.contains('focus') && !$('#start-panel').classList.contains('hidden')) requestAnimationFrame(() => layoutGlobe(true));
 }
@@ -729,13 +738,13 @@ function thumbSvg(r) {
  *  painted one (mountains coming soon, or before cards.json has loaded). */
 const hasPic = (id) => !!CARDS[id];
 function thumbPic(r) {
-  return hasPic(r.id) ? `<img class="thumb photo" src="/photos/${r.id}-s.jpg" alt="" loading="lazy" />` : thumbSvg(r);
+  return hasPic(r.id) ? `<img class="thumb photo" src="/photos/${r.id}-s.jpg" width="208" height="112" alt="" loading="lazy" />` : thumbSvg(r);
 }
 
 const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"><path d="M12 3.200l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 17l-5.400 2.900 1.100-6.100L3.200 9.600l6.100-.8z"/></svg>';
 function resortCard(r) {
   const fav = S.favs.has(r.id);
-  const photo = hasPic(r.id) ? `<div class="photo-big"><img src="/photos/${r.id}.jpg" alt="${esc(r.name)}" /><small>Made from our 3D map · © OpenStreetMap contributors</small></div>` : '';
+  const photo = hasPic(r.id) ? `<div class="photo-big"><img src="/photos/${r.id}.jpg" width="768" height="360" alt="${esc(r.name)}" /><small>Made from our 3D map · © OpenStreetMap contributors</small></div>` : '';
   return `<button class="back" data-act="resort-back">‹ All mountains</button>${photo}
     <div class="head">${photo ? '' : thumbSvg(r)}<div class="grow"><h2>${esc(r.name)}</h2><p class="region">${esc(r.region)}</p></div><button class="fav ${fav ? 'on' : ''}" data-act="fav" data-id="${r.id}">${STAR}${fav ? 'Favorite' : 'Favorite'}</button></div>
     ${r.available ? `<div class="facts"><div><b>${fmtVert(r.top)}</b><span>Summit</span></div><div><b>${fmtVert(r.top - r.base)}</b><span>Vertical</span></div><div><b>${r.trails}</b><span>Trails</span></div><div><b>${r.lifts}</b><span>Lifts</span></div></div>
@@ -1030,16 +1039,25 @@ onLangChange(() => {
   if (!$('#sheet').classList.contains('hidden')) renderSheet();
   if (S.map) { renderChrome(); S.map.overlayDirty = true; }
 });
-fcUi.init({
+// The Forecast screens load the first time one is opened (FC_SHEETS lists them).
+let fcUi = null, fcP = null, fcHereNext;
+const isForecastSheet = (name) => FC_SHEETS.includes(name);
+function loadForecastUi() {
+  return (fcP ||= import('./forecast/ui.js').then((m) => { m.init(fcHost); if (fcHereNext !== undefined) m.setHere(fcHereNext); fcUi = m; return m; })
+    .catch((e) => { fcP = null; throw e; }));
+}
+/** The mountain the Forecast opens on (set before the screens may have loaded). */
+function forecastHere(id) { if (fcUi) fcUi.setHere(id); else fcHereNext = id; }
+const fcHost = {
   sheet: () => S.sheet,
   open: (name, arg) => openSheet(name, arg),
-  render: () => { if (fcUi.isForecastSheet(S.sheet)) renderSheet(); },
+  render: () => { if (isForecastSheet(S.sheet)) renderSheet(); },
   toast: (msg, ms) => toast(msg, ms),
   announce: (msg) => { const el = $('#fc-live'); if (el) { el.textContent = ''; setTimeout(() => { el.textContent = msg; }, 50); } },
   units: () => S.units,
   pass: () => acct.hasPass(),
   upsell: (why) => upsell(why),
-});
+};
 document.addEventListener('click', onClick);
 // Legal pages and the About page open in a viewer over the app (an installed app has no browser Back button),
 // so Back returns to exactly where the person was: same map, same group, same panel.
@@ -1862,8 +1880,13 @@ function stepText(s, lower) {
 
 // ---------- sheets
 function openSheet(name, arg) {
+  if (isForecastSheet(name) && !fcUi) {
+    // first Forecast of this visit: load its screens, then open (a file that will not load means a newer version is out)
+    loadForecastUi().then(() => openSheet(name, arg), () => showUpdateBar());
+    return;
+  }
   const fresh = S.sheet !== name || $('#sheet').classList.contains('hidden');
-  if (fcUi.isForecastSheet(S.sheet) && !fcUi.isForecastSheet(name)) fcUi.onClose();
+  if (isForecastSheet(S.sheet) && !isForecastSheet(name)) fcUi?.onClose();
   S.sheet = name; S.sheetArg = arg;
   if (fresh) { S.sheetHtml = null; S.sheetTitle = null; $('#sheet-title').textContent = ''; $('#sheet-body').scrollTop = 0; }
   const tab = { group: 'group', customize: 'group', track: 'track', history: 'history', session: 'history', more: 'more', routeprefs: 'more', advanced: 'more', closures: 'more', pass: 'more', privacy: 'more', report: 'more', forecast: 'forecast', fcday: 'forecast', fcadd: 'forecast', fcedit: 'forecast', fcpin: 'forecast', fctrip: 'forecast' }[name];
@@ -1873,7 +1896,7 @@ function openSheet(name, arg) {
   renderChrome();
 }
 function closeSheet() {
-  if (fcUi.isForecastSheet(S.sheet)) fcUi.onClose();
+  if (isForecastSheet(S.sheet)) fcUi?.onClose();
   $('#sheet').classList.remove('over-start');
   S.buyAfter = null;
   S.sheet = null; S.tab = 'map';
@@ -1902,13 +1925,13 @@ function renderAcctChip() {
 function renderSheet() {
   renderAcctChip();
   if (!S.sheet) return;
-  const fn = { group: sheetGroup, track: sheetTrack, history: sheetHistory, session: sheetSession, more: sheetMore, legend: sheetLegend, place: sheetPlace, steps: sheetSteps, closures: sheetClosures, weather: sheetWeather, routeprefs: sheetRoutePrefs, advanced: sheetAdvanced, search: sheetSearch, customize: sheetCustomize, pass: sheetPass, privacy: sheetPrivacy, report: sheetReport, safety: sheetSafety, sos: sheetSos, ...fcUi.sheets }[S.sheet];
+  const fn = { group: sheetGroup, track: sheetTrack, history: sheetHistory, session: sheetSession, more: sheetMore, legend: sheetLegend, place: sheetPlace, steps: sheetSteps, closures: sheetClosures, weather: sheetWeather, routeprefs: sheetRoutePrefs, advanced: sheetAdvanced, search: sheetSearch, customize: sheetCustomize, pass: sheetPass, privacy: sheetPrivacy, report: sheetReport, safety: sheetSafety, sos: sheetSos, ...fcUi?.sheets }[S.sheet];
   const [title, html, small] = fn(S.sheetArg);
   const body = $('#sheet-body'), keep = body.scrollTop, same = S.sheetTitle === title && S.sheetLang === getLang();
   S.sheetTitle = title; S.sheetLang = getLang();
   // size first, before any early return, so a panel never keeps the short size of the one before it
   $('#sheet').classList.toggle('small', !!small);
-  $('#sheet').classList.toggle('tall', fcUi.isForecastSheet(S.sheet));
+  $('#sheet').classList.toggle('tall', isForecastSheet(S.sheet));
   $('#sheet').classList.toggle('fill', LIST_SHEETS.has(S.sheet));
   $('#sheet-title').setAttribute('translate', S.sheet === 'place' ? 'no' : 'yes');   // place names stay as they are
   $('#sheet-title').textContent = title;
@@ -1921,9 +1944,12 @@ function renderSheet() {
   body.innerHTML = html;
   addClearButtons(body);   // before anything focuses a field: wrapping a focused field would drop its focus
   if (same) body.scrollTop = keep;
-  if (fcUi.isForecastSheet(S.sheet)) fcUi.afterRender(S.sheet);
+  if (isForecastSheet(S.sheet)) fcUi?.afterRender(S.sheet);
   const pv = $('#av-preview');
-  if (pv) { try { mountPreview(pv, S.profile.avatar, S.profile.color); } catch { pv.innerHTML = avatarSvg(S.profile.avatar.split('~')[0], S.profile.color); } }
+  if (pv) {
+    const flat = () => { pv.innerHTML = avatarSvg(S.profile.avatar.split('~')[0], S.profile.color); };
+    if (!avatarView) { flat(); loadAvatarView(); } else { try { avatarView.mountPreview(pv, S.profile.avatar, S.profile.color); } catch { flat(); } }
+  }
 }
 
 // ---------- small line icons used in the panels
@@ -1949,7 +1975,15 @@ const FIRST_DAY = `<svg viewBox="0 0 210 120" aria-hidden="true"><path d="M18 10
 
 /** A rider picture for lists: 3D when the phone can draw it, the flat drawing otherwise. */
 function riderPic(avatar, color, size = 96) {
-  try { return `<img class="rider" src="${avatarThumb(avatar, color, size)}" alt="" />`; } catch { return avatarSvg(String(avatar).split('~')[0], color); }
+  if (!avatarView) loadAvatarView();
+  try { if (avatarView) return `<img class="rider" src="${avatarView.avatarThumb(avatar, color, size)}" alt="" />`; } catch { /* no 3D: flat drawing */ }
+  return avatarSvg(String(avatar).split('~')[0], color);
+}
+// The 3D riders (three.js) load the first time a panel shows one; until then the flat drawing stands in.
+let avatarView = null, avatarP = null;
+function loadAvatarView() {
+  avatarP ||= import('./avatarview.js').then((m) => { avatarView = m; if (S.sheet) { S.sheetHtml = null; renderSheet(); } }, () => { avatarP = null; });
+  return avatarP;
 }
 
 function profileFields() {
@@ -3003,12 +3037,15 @@ function offlineListCard() {
 }
 
 // ---------- events
+// Search lists redraw once typing pauses (src/listpage.js), not on every key.
+const redrawResortList = debounce(() => renderResortList());
+const redrawSearch = debounce(() => { const el = $('#search-list'); if (el && S.sheet === 'search') el.innerHTML = searchResults(); });
 function onInput(e) {
   const t = e.target;
-  if (t.id?.startsWith('fc-')) { fcUi.onInput(t, e.type); return; }
-  if (t.id === 'f-search') { if (e.type === 'input') { S.searchQ = t.value; $('#search-list').innerHTML = searchResults(); } return; } // not on blur: that would redraw under the tap
+  if (t.id?.startsWith('fc-')) { fcUi?.onInput(t, e.type); return; }
+  if (t.id === 'f-search') { if (e.type === 'input') { S.searchQ = t.value; redrawSearch(); } return; } // not on blur: that would redraw under the tap
   if (t.id === 'f-vmin') { S.mf.vmin = +t.value * vertSlider().unit; renderResortList(); return; }
-  if (t.id === 'f-resort') { if (e.type === 'input') renderResortList(t.value); return; } // not on blur: that would redraw under the tap
+  if (t.id === 'f-resort') { if (e.type === 'input') redrawResortList(); return; } // not on blur: that would redraw under the tap
   if (t.id === 'f-lang') { if (e.type === 'change') setLang(t.value); return; }
   if (t.id === 'f-name') { S.profile.name = t.value.trim().slice(0, 20); prefs.set('profile', S.profile); if (e.type === 'change' && S.group) S.group.client.updateProfile(S.profile); }
   else if (t.id === 'f-share' && e.type === 'change') setSharing(t.checked);
@@ -3067,11 +3104,11 @@ async function onClick(e) {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const act = b.dataset.act, d = b.dataset;
-  if (act.startsWith('fc-')) { fcUi.onClick(b); return; }
+  if (act.startsWith('fc-')) { fcUi?.onClick(b); return; }
   switch (act) {
     case 'tab':
       if (d.tab === 'track' && !S.historyLoaded) loadHistory();
-      if (d.tab === 'forecast') fcUi.setHere(S.place?.id);     // inside a mountain: its forecast first
+      if (d.tab === 'forecast') forecastHere(S.place?.id);     // inside a mountain: its forecast first
       if (d.tab === 'map') closeSheet();
       else if (S.sheet === d.tab) closeSheet();
       else openSheet(d.tab);
@@ -3118,11 +3155,12 @@ async function onClick(e) {
     case 'mf-reg': S.mfReg = !S.mfReg; renderResortList(); break;
     case 'mf-ctry': if (!S.mfCtry.delete(d.c)) S.mfCtry.add(d.c); renderResortList(); break;
     case 'mf-region': { const c = regionChoices(PLACES).find((x) => d.v.endsWith('|' + x.country) || d.v === 'c:' + x.country); if (c) S.mf.region = toggleRegion(S.mf.region, d.v, c); renderResortList(); break; }
+    case 'list-more': S.listMax += LIST_STEP; renderResortList(); break;
     case 'near-me': S.histOnly = false; S.mf.sort = ''; nearMe(); break;
     case 'start-hist': S.histOnly = !S.histOnly; if (S.histOnly) { S.favOnly = false; S.nearMe = null; S.allDays = null; S.mfOpen = false; } renderResortList(); break;
     case 'start-day': openDay(d.r, d.id); break;
     case 'start-join': startJoinAsk(); break;
-    case 'start-forecast': $('#sheet').classList.add('over-start'); fcUi.setHere(null); openSheet('forecast'); break;
+    case 'start-forecast': $('#sheet').classList.add('over-start'); forecastHere(null); openSheet('forecast'); break;
     case 'acct-chip': $('#sheet').classList.add('over-start'); openSheet('pass'); break;
     case 'start-join-go': startJoinGo(b); break;
     case 'go-group-mtn': goGroupMountain(d.code, d.id); break;
