@@ -149,6 +149,19 @@ describe('one purchase, one account', () => {
     expect((await a.me(owner.session)).pass.active).toBe(false);
   });
 
+  it('a late, older Paddle message never brings back a cancelled subscription (#208)', async () => {
+    const a = store();
+    const s = await a.openSession('ski@example.com', UA.iphone);
+    const now = Date.now(), year = now + 365 * 864e5;
+    a.applyPurchase('evt_1', { ...season(s.account, year), at: now - 3000 });                         // created
+    a.applyPurchase('evt_3', { ...season(s.account, now - 1), status: 'canceled', at: now - 1000 });  // canceled
+    a.applyPurchase('evt_2', { ...season(s.account, year), at: now - 2000 });                         // an older "active", delivered last
+    expect((await a.me(s.session)).pass.active).toBe(false);
+    // a genuinely newer message (a new subscription period after resuming) still applies
+    a.applyPurchase('evt_4', { ...season(s.account, year), at: now });
+    expect((await a.me(s.session)).pass.active).toBe(true);
+  });
+
   it('each payment event is applied once', () => {
     const a = store();
     expect(a.applyPurchase('evt_1', null)).toBe(true);
@@ -203,6 +216,46 @@ describe('Day and Week passes add up; Season upgrades to Crew (owner, 2026-11-24
     a.applyPurchase('evt_1', week('txn_1', one.account, t0));
     a.applyPurchase('evt_2', week('txn_2', two.account, t0 + H));
     expect((await a.me(two.session)).purchases[0].starts).toBe(t0 + H);
+  });
+
+  it('a refunded Day Pass ends, and a Week Pass queued behind it moves up (#208)', async () => {
+    const a = store();
+    const s = await a.openSession('ski@example.com', UA.iphone);
+    const t0 = Date.now() - 2 * H;
+    a.applyPurchase('evt_1', { ...week('txn_1', s.account, t0), plan: 'day', ends: t0 + D });
+    a.applyPurchase('evt_2', week('txn_2', s.account, t0 + H));     // queued: starts when the Day Pass ends
+    const at = Date.now() - 1000;
+    expect(a.applyRefund('evt_r', { transaction: 'txn_1', at })).toBe(true);
+    expect(a.applyRefund('evt_r', { transaction: 'txn_1', at })).toBe(false); // each event once
+    const me = await a.me(s.session);
+    const day = me.purchases.find((p) => p.plan === 'day'), wk = me.purchases.find((p) => p.plan === 'week');
+    expect(day.status).toBe('refunded');
+    expect(day.ends).toBe(at);
+    expect(wk.starts).toBe(at);
+    expect(wk.ends).toBe(at + 7 * D);
+    expect(me.pass).toMatchObject({ active: true, plan: 'week', until: at + 7 * D });
+    // refunding the Week Pass too leaves no pass
+    a.applyRefund('evt_r2', { transaction: 'txn_2', at: Date.now() });
+    expect((await a.me(s.session)).pass.active).toBe(false);
+  });
+
+  it('a refund that arrives before its purchase stops the purchase from opening a pass (#208)', async () => {
+    const a = store();
+    const s = await a.openSession('ski@example.com', UA.iphone);
+    a.applyRefund('evt_r', { transaction: 'txn_1', at: Date.now() });
+    a.applyPurchase('evt_1', week('txn_1', s.account, Date.now() - H));
+    const me = await a.me(s.session);
+    expect(me.pass.active).toBe(false);
+    expect(me.purchases[0].status).toBe('refunded');
+  });
+
+  it('a refund naming no known pass, or a subscription, changes nothing', async () => {
+    const a = store();
+    const s = await a.openSession('ski@example.com', UA.iphone);
+    a.applyPurchase('evt_1', { id: 'sub_1', account: s.account, plan: 'season', status: 'active', starts: Date.now() - D, ends: Date.now() + 300 * D, sub: 'sub_1' });
+    expect(a.applyRefund('evt_r', { transaction: 'sub_1', at: Date.now() })).toBe(true);
+    expect(a.applyRefund('evt_r2', null)).toBe(true);
+    expect((await a.me(s.session)).pass.active).toBe(true);
   });
 
   it('finds the website Season Pass to upgrade, and not when there is none or a Crew Pass already', async () => {
@@ -293,5 +346,48 @@ describe('Apple purchases from the iPhone app (issue #118)', () => {
     const a = store();
     expect(a.appleFromApple('apple-n:9', null, rec())).toEqual({ ok: true, unknown: true });
     expect(a.appleFromApple('apple-n:10', null, null)).toEqual({ ok: true });
+  });
+});
+
+describe('deleting an account (#209)', () => {
+  const D = 864e5;
+  const sub = (account, id, status = 'active') => ({ id, account, plan: 'season', status, starts: Date.now() - D, ends: Date.now() + 300 * D, sub: id });
+
+  it('lists the website subscriptions that could still charge, not cancelled or Apple ones', async () => {
+    const a = store();
+    const s = await a.openSession('ski@example.com', UA.iphone);
+    expect(await a.paddleSubs(s.session)).toEqual([]);
+    a.applyPurchase('evt_1', sub(s.account, 'sub_live'));
+    a.applyPurchase('evt_2', sub(s.account, 'sub_old', 'canceled'));
+    a.applyPurchase('evt_3', { ...sub(s.account, 'txn_1'), plan: 'day', sub: null });
+    await a.appleFromApp(s.session, 'apple-tx:1', null, { ...sub(s.account, 'apple:1'), sub: 'apple:1' });
+    expect(await a.paddleSubs(s.session)).toEqual(['sub_live']);
+    expect(await a.paddleSubs('0'.repeat(64))).toBeNull();
+  });
+
+  it('removes the sign-out links too, and later Paddle messages for the account are ignored', async () => {
+    const a = store();
+    await a.openSession('ski@example.com', UA.iphone);
+    const s = await a.openSession('ski@example.com', UA.mac); // a second sign-in makes a "sign out everywhere" link
+    expect(await a.revokeValid(s.notice.token)).toBe(true);
+    a.applyPurchase('evt_1', sub(s.account, 'sub_1'));
+    expect(await a.deleteAccount(s.session)).toBe(true);
+    expect(await a.revokeValid(s.notice.token)).toBe(false);
+    expect(a.rows('SELECT * FROM revokes')).toEqual([]);
+    // Paddle's "canceled" (or a late renewal) arrives after the account is gone: no row without an account
+    expect(a.applyPurchase('evt_2', { ...sub(s.account, 'sub_1', 'canceled'), ends: Date.now() })).toBe(true);
+    expect(a.applyPurchase('evt_3', sub(s.account, 'sub_2'))).toBe(true);
+    expect(a.rows('SELECT * FROM purchases')).toEqual([]);
+    expect(a.rows('SELECT * FROM accounts')).toEqual([]);
+  });
+
+  it('a new account with the same email starts clean', async () => {
+    const a = store();
+    const s = await a.openSession('ski@example.com', UA.iphone);
+    a.applyPurchase('evt_1', sub(s.account, 'sub_1'));
+    await a.deleteAccount(s.session);
+    const again = await a.openSession('ski@example.com', UA.iphone);
+    expect(again.account).not.toBe(s.account);
+    expect((await a.me(again.session)).pass.active).toBe(false);
   });
 });

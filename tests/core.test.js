@@ -3,7 +3,7 @@ import { loadResort } from './helpers.js';
 import { Router, suggestMeetingPoint } from '../src/routing.js';
 import { Tracker, ST } from '../src/tracker.js';
 import { pointAlong, lineLength } from '../src/geo.js';
-import { newRoom, applyMessage, publicState, roomInfo, MAX_MEMBERS } from '../worker/room.js';
+import { newRoom, applyMessage, publicState, roomInfo, spend, MAX_MEMBERS, MSG_PER_WINDOW, MSG_WINDOW_MS, IDLE_MS, TOUCH_SAVE_MS, touchDue } from '../worker/room.js';
 
 const { resort, geo } = loadResort();
 const router = new Router(resort, geo);
@@ -73,6 +73,34 @@ describe('routing', () => {
     if (r2.ok) expect(r2.steps.some((s) => s.kind === 'lift' && s.ref === usedLift.ref)).toBe(false);
     const allLifts = new Set(resort.lifts.map((l) => 'l' + l.id));
     expect(router.route(from, to, { maxDiff: 3, closed: allLifts })).toEqual({ ok: false, reason: 'no_route_closures' });
+  });
+  it('offers cut-acrosses beside blue-black runs (#222)', () => {
+    // Blue-black runs count as level 1.5, which once matched no cut-across rate. Jay Peak has none, so its blues
+    // are marked blue-black on a copy (the maps of resorts that have them live in R2, not in git).
+    const bb = structuredClone(resort);
+    for (const t of bb.trails) if (t.d === 1) t.bb = true;
+    const wr = new Router(bb, geo);
+    const half = wr.edges.filter((e) => e.k === 'v' && e.d % 1);
+    expect(half.length).toBeGreaterThan(0);
+    const usable = half.filter((e) => wr.leg(e, false, e.len, {}) || wr.leg(e, true, e.len, {}));
+    expect(usable.length).toBeGreaterThan(half.length / 2);
+  });
+  it('never starts on a closed run beside the one you stand on (#207)', () => {
+    // Near the bottom of Queen's Highway, Interstate is within reach and was offered as a start even when closed.
+    let a = null, ref;
+    for (const qh of resort.trails.filter((t) => t.name === "Queen's Highway")) {
+      for (const f of [0.9, 0.8, 0.7]) {
+        const p = pointAlong(qh.pts, qh.len * f);
+        const e = router._snaps(p[0], p[1], 45, 1000).slice(1).map((s) => router.edges[s.e])
+          .find((x) => x.k === 'p' && resort.trails[x.r].name === 'Interstate');
+        if (e && !a) { a = p; ref = e.r; }
+      }
+    }
+    expect(a).not.toBeNull();
+    const to = { node: poi('Tramside Base Lodge').n };
+    const r = router.route({ x: a[0], y: a[1] }, to, { maxDiff: 3, closed: new Set(['t' + ref]) });
+    expect(r.ok).toBe(true);
+    expect(r.steps.some((s) => s.kind === 'ski' && s.ref === ref)).toBe(false);
   });
   it('never skis uphill or rides a lift down', () => {
     const r = router.route({ node: poi('Stateside Hotel & Base Lodge').n }, { node: poi('Tramside Base Lodge').n }, all);
@@ -158,13 +186,26 @@ describe('group room', () => {
     const room = newRoom('ABCDEF', 0);
     applyMessage(room, null, { ...hello(1), resort: 'cannon-mountain' }, 1);
     applyMessage(room, null, { ...hello(2), resort: 'jay-peak' }, 2);            // a later member cannot move it
-    expect(roomInfo(room)).toMatchObject({ resort: 'cannon-mountain', members: 2, near: null });
+    expect(roomInfo(room)).toEqual({ code: 'ABCDEF', resort: 'cannon-mountain', members: 2 });
     expect(publicState(room, new Set(), 3).resort).toBe('cannon-mountain');
     const old = newRoom('GHJKLM', 0);                                            // a group from before this was recorded
     const id = applyMessage(old, null, { ...hello(3), resort: 'Bad Id!' }, 1).join;
     applyMessage(old, id, { t: 'share', on: true }, 2);
     applyMessage(old, id, { t: 'pos', lat: 44.16, lon: -71.7 }, 3);
-    expect(roomInfo(old)).toMatchObject({ resort: null, near: { lat: 44.16, lon: -71.7 } });
+    expect(roomInfo(old)).toEqual({ code: 'GHJKLM', resort: null, members: 1 });   // never a position (#223)
+  });
+  it('lets one connection be only one member (#223)', () => {
+    const room = newRoom('ABCDEF', 0);
+    const a = applyMessage(room, null, hello(1), 1).join;
+    expect(applyMessage(room, a, { ...hello(1), name: 'Sam' }, 2).changed).toBe(true);   // the app re-sends its own id
+    expect(applyMessage(room, a, hello(2), 3).error).toBe('one_id');
+    expect(Object.keys(room.members)).toEqual([a]);
+  });
+  it('caps the messages one connection may send (#223)', () => {
+    let b, ok = 0;
+    for (let i = 0; i < 50; i++) { const [yes, next] = spend(b, 1000 + i); b = next; if (yes) ok++; }
+    expect(ok).toBe(MSG_PER_WINDOW);
+    expect(spend(b, 1000 + MSG_WINDOW_MS)[0]).toBe(true);                         // a new window starts
   });
   it('caps at 20 members, lets existing members rejoin', () => {
     const room = newRoom('ABCDEF', 0);
@@ -185,6 +226,18 @@ describe('group room', () => {
     expect(st.members[0]).toMatchObject({ sharing: false, online: true, pos: { lat: 44.93, at: 1000 } });
     applyMessage(room, id, { t: 'share', on: false, clear: true }, 5000);
     expect(room.members[id].pos).toBe(null);
+  });
+  it('a group that only pings is saved as active about hourly, so it is not wiped while connected (#222)', () => {
+    const H = 60 * 60 * 1000, room = newRoom('ABCDEF', 0);
+    const id = applyMessage(room, null, hello(1), 1).join;
+    let saved = room.touched;                                   // the join changes the room, so it is stored
+    for (let t = 10 * 60 * 1000; t <= 13 * H; t += 10 * 60 * 1000) {
+      expect(applyMessage(room, id, { t: 'ping' }, t).changed).toBe(false);
+      if (touchDue(room, saved)) saved = room.touched;          // what GroupRoom.webSocketMessage writes
+    }
+    expect(room.touched - saved).toBeLessThan(TOUCH_SAVE_MS);
+    expect(13 * H - saved).toBeLessThan(IDLE_MS);               // the room's alarm, reading storage, keeps the group
+    expect(touchDue(room, room.touched)).toBe(false);
   });
   it('only the creator can close; leaving hands over ownership', () => {
     const room = newRoom('ABCDEF', 0);

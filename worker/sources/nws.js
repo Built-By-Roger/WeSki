@@ -18,8 +18,13 @@ function nwsSeries(prop, grid, spread = false, intervals = null, covered = null)
       }
     }
   }
+  // Gaps before and between the service's values are filled (amounts with 0, the rest with the value before); hours after
+  // its last value stay null (unknown). Amounts end after about 72 hours, so filling them with 0 made days 4 to 7 look dry
+  // and an outdated grid showed as a flat forecast (issue #205); forecast() takes those hours from MET Norway instead.
+  let end = -1;
+  for (let i = out.length - 1; i >= 0; i--) if (out[i] != null) { end = i; break; }
   const first = out.find((x) => x != null) ?? null;
-  for (let i = 0, last = first; i < out.length; i++) { if (out[i] == null) out[i] = spread ? 0 : last; else last = out[i]; }
+  for (let i = 0, last = first; i <= end; i++) { if (out[i] == null) out[i] = spread ? 0 : last; else last = out[i]; }
   return out;
 }
 function nwsWeatherFlags(prop, grid) {
@@ -43,23 +48,26 @@ async function fetchPoint(lat, lon, alt, tz, grid) {
   const tempCovered = new Array(grid.length).fill(false);
   const temp = nwsSeries(g.temperature, grid, false, null, tempCovered).map((x) => (x == null ? null : x + dT));
   const feels = nwsSeries(g.apparentTemperature, grid).map((x) => (x == null ? null : x + dT));
-  const wind = nwsSeries(g.windSpeed, grid).map((x) => (x ?? 0) / 3.6);
-  const gust = nwsSeries(g.windGust, grid).map((x, i) => Math.max((x ?? 0) / 3.6, wind[i]));
+  const wind = nwsSeries(g.windSpeed, grid).map((x) => (x == null ? null : x / 3.6));
+  const gust = nwsSeries(g.windGust, grid).map((x, i) => (wind[i] == null ? null : Math.max((x ?? 0) / 3.6, wind[i])));
   const dir = nwsSeries(g.windDirection, grid);
   const cloud = nwsSeries(g.skyCover, grid);
   const pop = nwsSeries(g.probabilityOfPrecipitation, grid);
   const qpf = nwsSeries(g.quantitativePrecipitation, grid, true);
   const snowIntervals = new Array(grid.length).fill(null);
-  const snow = nwsSeries(g.snowfallAmount, grid, true, snowIntervals).map((mm) => (mm || 0) / 10);
+  const snow = nwsSeries(g.snowfallAmount, grid, true, snowIntervals).map((mm) => (mm == null ? null : mm / 10));
   const vis = nwsSeries(g.visibility, grid);
   const snowLevel = nwsSeries(g.snowLevel, grid);
   const flags = nwsWeatherFlags(g.weather, grid);
+  // Past the service's horizon a field is null (unknown), never 0: `snow`, `rain` and `code` when the amounts have ended,
+  // `cloud` past the sky cover, `t`, `wind` and `gust` past the temperature and wind (issue #205).
   const hours = grid.map((_, i) => {
-    const rain = snow[i] > 0.05 ? 0 : (qpf[i] || 0);
+    const known = snow[i] != null; // the snowfall and precipitation amounts end together
+    const rain = !known ? null : snow[i] > 0.05 ? 0 : (qpf[i] ?? 0);
     return {
-      t: temp[i], feels: feels[i] ?? windChill(temp[i], wind[i]), wind: wind[i], gust: gust[i], dir: dir[i] ?? 0, cloud: cloud[i] ?? 0,
-      pop: pop[i], snow: snow[i], rain, vis: vis[i], frz: snowLevel[i], acc: snowIntervals[i] ?? 1, filled: !tempCovered[i] || snowIntervals[i] == null,
-      code: codeFrom({ snowCm: snow[i], rainMm: rain, cloud: cloud[i] ?? 0, ...flags[i] }),
+      t: temp[i], feels: feels[i] ?? (temp[i] == null || wind[i] == null ? null : windChill(temp[i], wind[i])), wind: wind[i], gust: gust[i], dir: dir[i] ?? 0, cloud: cloud[i],
+      pop: pop[i], snow: known ? snow[i] : null, rain, vis: vis[i], frz: snowLevel[i], acc: snowIntervals[i] ?? 1, filled: !tempCovered[i] || snowIntervals[i] == null,
+      code: known ? codeFrom({ snowCm: snow[i], rainMm: rain, cloud: cloud[i] ?? 0, ...flags[i] }) : null,
     };
   });
   const stamps = [g.updateTime, g.generatedAt].map((x) => Date.parse(x || '')).filter(Number.isFinite);

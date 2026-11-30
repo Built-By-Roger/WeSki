@@ -1,6 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "skiwithme",
+  // Local development only (`npm run worker:dev`). The live Worker is deployed from wrangler.assets.jsonc
+  // (`npm run deploy`, .github/workflows/deploy.yml). This file has its own Worker name so that a plain
+  // `wrangler deploy` can never replace the live app with these test-mode settings (#212).
+  "name": "skiwithme-local",
   "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
   "workers_dev": true,
@@ -22,9 +25,11 @@
   // Launch switches. PAYWALL "on" makes creating groups, directions, the full Forecast, saved days and offline downloads need a pass.
   // Secrets (set by the owner in the Cloudflare dashboard, never in this file): RESEND_API_KEY,
   // PADDLE_WEBHOOK_SECRET. See docs/PAID_TIER.md.
+  // APPLE_ALLOW_SANDBOX "on" gives App Store test purchases (TestFlight, App Review) their full length; "off" (normal)
+  // gives them one hour, so a free test purchase is never a real pass (#225, "Apple in-app purchases" in docs/PAID_TIER.md).
   "vars": {
+    "APPLE_ALLOW_SANDBOX": "off",
     "PAYWALL": "on",
-    "WEATHER": "open-meteo",
     "MAIL_FROM": "",
     "PADDLE_ENV": "sandbox",
     "PADDLE_CLIENT_TOKEN": "",
