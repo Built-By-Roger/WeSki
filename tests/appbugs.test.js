@@ -11,6 +11,8 @@ describe('service worker: group directions data (#222)', () => {
     const sw = loadSw({ net: () => res('{"group":1}') });
     await sw.get('/data/jay-peak/graph.json?g=ABCDEF&m=member-0001');
     expect(sw.store.has('/data/jay-peak/graph.json')).toBe(false);
+    await sw.get('/data/jay-peak/graph.json', { headers: { 'x-group': 'ABCDEF', 'x-member': 'member-0001' } });
+    expect(sw.store.has('/data/jay-peak/graph.json')).toBe(false);
     await sw.get('/data/jay-peak/graph.json');                 // the phone's own copy is still kept for offline use
     expect(sw.store.has('/data/jay-peak/graph.json')).toBe(true);
   });

@@ -3,7 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 import {
   sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, TRIAL_PER_NETWORK, TRIAL_NETWORK_DAYS, trialEmail, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
 } from './accounts.js';
-import { addSummary, publicTotals, publicLiftWaits, cellBand, MAX_NET_CELLS_PER_DAY } from './evidence.js';
+import { addSummary, publicTotals, publicLiftWaits, cellBand, MAX_NET_CELLS_PER_DAY, publicReport, publicProblem } from './evidence.js';
 import { liveNow, LIVE_WINDOW_S, LIVE_KEEP_S } from '../src/waits.js';
 import { HistoryStore } from './history.js';
 import { ensembleStep, ensembleRecord } from './meteoswiss.js';
@@ -140,6 +140,12 @@ export class Accounts extends DurableObject {
   }
 
   /** Use a sign-in link (once). Returns {session, account} or null. */
+  /** The email a sign-in link is for, while it is still valid (the link's confirm page shows it), or null. */
+  async loginEmail(token) {
+    const row = this.one('SELECT email, expires FROM logins WHERE hash = ?', await sha256(token));
+    return row && row.expires >= Date.now() ? row.email : null;
+  }
+
   async finishLogin(token, device) {
     const h = await sha256(token), row = this.one('SELECT email, expires FROM logins WHERE hash = ?', h);
     this.sql.exec('DELETE FROM logins WHERE hash = ?', h);
@@ -562,9 +568,10 @@ export class ResortLog extends DurableObject {
     return { ok: true };
   }
 
-  /** The public list: never the install-id hash or the reporter's distance from the spot. */
+  /** The public list: never the install-id hash or the reporter's distance from the spot; place to about 20 m and
+   *  time to the day (publicReport). */
   reports() {
-    return [...this.sql.exec('SELECT id, at, kind, x, y, ref, name, text, status, lat, lon, should, scale, about FROM reports ORDER BY id DESC LIMIT 500')];
+    return [...this.sql.exec('SELECT id, at, kind, x, y, ref, name, text, status, lat, lon, should, scale, about FROM reports ORDER BY id DESC LIMIT 500')].map(publicReport);
   }
 
   /** Reports young enough to count towards a confidence score, with the fields scoring needs (kept inside the server).
@@ -575,9 +582,11 @@ export class ResortLog extends DurableObject {
   }
 
   /** The scored problem list (worker/confidence.js). Public: counts and reasons only, nothing that identifies a phone. */
-  problems(now = Date.now()) {
+  problems(now = Date.now(), exact = false) {
     const heat = this.heat();
-    return { days: heat.days, k: heat.k, confidence: CONFIDENCE, problems: scoreProblems(this.scoringReports(now), heat, now) };
+    const problems = scoreProblems(this.scoringReports(now), heat, now);
+    // public: place to about 20 m and the newest report's time to the day; the daily email asks for the exact values
+    return { days: heat.days, k: heat.k, confidence: CONFIDENCE, problems: exact ? problems : problems.map(publicProblem) };
   }
 
   // ---- daily digest (worker/digest.js). On a mountain's object: the reports not yet emailed.
@@ -587,7 +596,7 @@ export class ResortLog extends DurableObject {
     const since = this.kvGet('digestSent') == null ? now - 2 * 86400e3 : 0;
     const reports = [...this.sql.exec('SELECT id, at, kind, x, y, ref, name, text, near, run, lat, lon, should, scale, about FROM reports WHERE id > ? AND at >= ? ORDER BY id', sent, since)];
     const heat = this.heat();
-    const p = this.problems(now);
+    const p = this.problems(now, true);
     // heat: the public map-help counts (only what K_ANON or more ski days reached), for the email's map-help part
     return { reports, problems: p.problems, days: p.days, heat, maxId: reports.length ? reports[reports.length - 1].id : sent };
   }

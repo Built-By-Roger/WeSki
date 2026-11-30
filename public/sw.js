@@ -79,8 +79,10 @@ self.addEventListener('fetch', (event) => {
       const cache = await caches.open(DATA);
       try {
         const res = await fetch(req);
-        // a group member's copy (?g=…&m=…) is not kept under the plain name, where it would answer later plain requests
-        if (res.ok && !url.searchParams.has('g')) cache.put(url.pathname, res.clone());
+        // a group member's copy (x-group header, or ?g=…&m=… from older app versions) is not kept under the plain
+        // name, where it would answer later plain requests
+        const group = url.searchParams.has('g') || req.headers?.has?.('x-group');
+        if (res.ok && !group) cache.put(url.pathname, res.clone());
         else if (res.status === 402) await cache.delete(url.pathname);
         return res;
       } catch (e) {

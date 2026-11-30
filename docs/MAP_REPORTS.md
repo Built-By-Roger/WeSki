@@ -37,6 +37,9 @@ Until then, a person reviews each weekly pull request.
   get a short map-help part of their own. Nothing is sent on days with nothing new.
 - **Confidence scores.** `GET /api/reports/<id>/problems` returns each mountain's problems with a score, a level
   (low, medium, high) and the reasons. The same list is in the email.
+- **Public lists are rounded (#228).** `GET /api/reports/<id>` and the problem list show places rounded to about 20 m
+  and times to the day (UTC). The email and the scores use the exact values; `tools/reports.py` reads the public list,
+  so its times show as midnight and its places can be up to about 14 m off.
 
 ## Map help in the email (GPS evidence)
 

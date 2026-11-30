@@ -17,9 +17,9 @@ export function loadSw({ files = [], net } = {}) {
   const code = readFileSync('public/sw.js', 'utf8').replace("'__VERSION__'", "'test'").replace('"__FILES__"', JSON.stringify(files));
   new Function('self', 'caches', 'fetch', 'location', code)(self, caches, fetch, { origin: 'https://app.test' });
   /** Ask the service worker for a path; resolves to its answer (or undefined when it lets the browser handle it). */
-  const get = async (path, { cache: mode = 'default' } = {}) => {
+  const get = async (path, { cache: mode = 'default', headers = {} } = {}) => {
     let answer;
-    const request = { method: 'GET', url: 'https://app.test' + path, mode: 'cors', cache: mode, referrer: '' };
+    const request = { method: 'GET', url: 'https://app.test' + path, mode: 'cors', cache: mode, referrer: '', headers: new Headers(headers) };
     handlers.fetch({ request, respondWith: (p) => { answer = p; } });
     return answer ? await answer : undefined;
   };
