@@ -98,6 +98,17 @@ try {
   await page.locator('.fc-back').first().waitFor({ state: 'visible', timeout: 15000 });
   await page.locator('.fc-back').first().click();
   await page.locator('.fc-rowhead', { hasText: 'Jay Peak' }).waitFor({ state: 'visible', timeout: 15000 });
+  // the calendar grid is one Tab stop and the arrow keys move inside it (#218)
+  const stops = page.locator('.fc-grid [tabindex="0"]');
+  if ((await stops.count()) !== 1) throw new Error(`Forecast grid has ${await stops.count()} Tab stops, not 1`);
+  await stops.first().focus();
+  const at = () => page.evaluate(() => { const a = globalThis.document.activeElement; return a.dataset.act ? `${a.dataset.act} ${a.dataset.d || ''}` : a.dataset.row; });
+  const before = await at();
+  // the first day's cell holds the Tab stop; without weather data (no server here) there is no date row above it,
+  // so move left, towards the row header
+  await page.keyboard.press('ArrowLeft');
+  if ((await at()) === before) throw new Error('ArrowLeft did not move inside the Forecast grid');
+  if ((await stops.count()) !== 1) throw new Error('after an arrow key the Forecast grid no longer has exactly one Tab stop');
   await page.locator('.fc-actions [data-act="fc-add"]').click();
   await page.locator('#fc-q').waitFor({ state: 'visible', timeout: 15000 });
   for (const [query, name] of [['Zermatt', 'Zermatt'], ['Mt Buller', 'Mount Buller']]) {

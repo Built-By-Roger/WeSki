@@ -1034,6 +1034,21 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
    the pocket-mode screen can be focused by keyboard. */
 #sheet-title:focus { outline: none; }
 #pocket:focus-visible { outline: 3px solid var(--focus, #6fd3ff); outline-offset: -6px; }
+/* Accessibility (#218). Touch targets of at least 44 px without changing the drawn sizes: an invisible area around
+   the panel's close button, the colour swatches and the top-bar pills takes the tap. */
+.x::after, .swatches button::after, #topbar .pills .pill::after { content: ''; position: absolute; }
+.x::after { inset: -4px; }
+.swatches button { position: relative; }
+.swatches button::after { inset: -4px; }
+#topbar .pills .pill { position: relative; }
+#topbar .pills .pill::after { inset: -8px -6px; }
+/* Less motion when the phone asks for it: no pop-in, slide-in or endless hints, and near-instant transitions.
+   The pocket-mode unlock bar keeps its fill: it shows how long to keep holding. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  #rotate svg { animation: none !important; }
+  #pocket.holding i { transition-duration: 1.5s !important; }
+}
 /* "Show more" under a long mountain list (the first 50 are drawn, src/listpage.js) */
 #resort-list .list-more { display: block; width: 100%; margin: 6px 0 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--edge2);
   background: transparent; color: var(--teal); font: inherit; font-weight: 700; cursor: pointer; }
