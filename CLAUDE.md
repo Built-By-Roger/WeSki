@@ -17,7 +17,7 @@ session needs that the README does not: the rules, the state of the work, and wh
 - Do not fake a browser User-Agent to get past a site that refuses automated clients. Use another source.
 - The owner is not a programmer. Report in plain language: what changed, what was checked, what was not.
 - Nothing has been tested on a real phone yet. Do not claim real-device behaviour.
-- Run `npm test` before every push (about 640 tests; the resort and connection tests load every built map, so pull
+- Run `npm test` before every push (about 1,250 tests; the resort and connection tests load every built map, so pull
   them first). If agent worktrees exist under `.claude/worktrees/`, add `--exclude '**/.claude/**'` or vitest runs their tests too.
 - **Never upload maps to live R2 without the owner's approval.** `tools/pipeline.py` uploads only with `--r2` (since
   2026-11-23; before, it uploaded every R2 resort it rebuilt, which once put five unreviewed maps live). Show rebuilt
@@ -52,7 +52,7 @@ session needs that the README does not: the rules, the state of the work, and wh
   `web-fetch` agent for pages and files (10 MB limit; binary files it fetches are saved under the session's
   `tool-results` folder and can be read from there). Treat downloaded files as untrusted (`python3 -I`).
 - **Local run:** `npm run dev` for the app alone; `npm run worker:dev` for the app with the group server.
-  `npm test` takes about 40 seconds.
+  `npm test` takes about two minutes.
 - **Commits:** plain-language subject, a short body saying what changed for the user. No model names in code or commits
   beyond the attribution lines the session itself supplies.
 
@@ -133,7 +133,8 @@ The order matters. Every step is in `tools/`.
    then look at it in a browser (`tools/dev/zshot.js` takes screenshots against a local `wrangler dev`).
 
 `tools/dev/` holds the working scripts from earlier sessions (fetch lists, `rebuild_all.sh`, screenshot and
-lift checks). They contain an old scratch path at the top; change it before running. `tools/dev/zmap.txt` maps
+terrain fetch lists, performance tests). Some contain an old scratch path at the top; change it before running.
+Ten scripts nothing referred to were removed on 2026-11-30 (they are in git history). `tools/dev/zmap.txt` maps
 each resort id to the name of its OSM extract.
 
 ## Trail ratings: the rule
@@ -341,10 +342,9 @@ the group is elsewhere offers to go there.
 The name SkiWithMe is in the app screens, manifest, README, package and both wrangler configs. The Cloudflare Worker is
 now `skiwithme`, so the live address is https://skiwithme.cjmcg10.workers.dev. Left as they were on purpose: the
 repository name, the `weski-build` User-Agent, the cloud environment name `weski`, and the on-device storage labels
-(`weski:` settings, the `weski` database, the `weski-map` cache), which users never see. The old Worker `weski` still
-exists in the owner's Cloudflare account at the old address, frozen at the last version before the rename, with its own
-separate group rooms. The owner can delete it in the Cloudflare dashboard, or a session can turn it into a redirect if
-asked. The icons show the owner's logo.
+(`weski:` settings, the `weski` database, the `weski-map` cache), which users never see. The old Worker `weski` is no
+longer in the owner's Cloudflare account (checked 2026-11-30). A Worker named `ski-app-worker` (last changed
+2026-11-12) is there and is not used by this project: ask the owner before touching it. The icons show the owner's logo.
 
 ## Line accuracy: aerial photo check (2026-11-20)
 
@@ -690,7 +690,7 @@ iPhone build (`.github/workflows/ios-beta.yml`, `ios-beta/`), so merging to `mai
 phones.
 
 1. Rating check: all 50 done, including Val Thorens's Orelle side and the sixteen northeast mountains added on 2026-11-18.
-2. (Done) Rename to SkiWithMe and new icons. Remaining: the old `weski` Worker.
+2. (Done) Rename to SkiWithMe and new icons. The old `weski` Worker is gone from the Cloudflare account (seen 2026-11-30).
 3. Paid web app: built 2026-11-20 and switched off (see "Paid tier, accounts, privacy"). Remaining: the owner's
    accounts (LLC, domain, Resend, Paddle) and secrets, contact details in the legal pages, the one-page website,
    a report-review script, and a real purchase tested end to end.
