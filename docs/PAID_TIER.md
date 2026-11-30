@@ -144,6 +144,16 @@ passed on once and works for ever, while every new sign-in with a code needs the
 - The pass pop-up points groups at the Crew Season Pass (4 people).
 - Not done on purpose: blocking by location or device fingerprint, which locks out paying customers by mistake. All POSTs except the webhook must come from the app's own origin.
 
+Deleting an account (More → SkiWithMe Pass → Delete my account, `POST /api/account/delete`, #209):
+- A website (Paddle) Season or Crew subscription that could still charge (status active, trialing, past_due or paused)
+  is cancelled first through Paddle's API, at once (`cancelPaddleSub` in `worker/paddleapi.js`, needs
+  `PADDLE_API_KEY`). One Paddle already cancelled counts as done. If Paddle cannot be reached, or the key is missing,
+  the account is not deleted and stays signed in; the phone says it could not delete, and the person can try again.
+- Then the account, its sessions, "sign out everywhere" links, purchases, crew, consents and pending sign-in codes are
+  deleted. A Paddle message that arrives later for the deleted account (for example the cancellation itself) is ignored.
+- An App Store subscription cannot be cancelled by our server: only the person can, in the iPhone's settings
+  (Settings → Apple Account → Subscriptions).
+
 Server pieces: `worker/accounts.js` (pure logic, tested in `tests/accounts.test.js`), `worker/stores.js` (`Accounts`
 Durable Object, SQLite), `worker/index.js` (routes). Phone: `src/account.js`, the `pass` sheet in `src/main.js`.
 

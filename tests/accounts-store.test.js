@@ -295,3 +295,46 @@ describe('Apple purchases from the iPhone app (issue #118)', () => {
     expect(a.appleFromApple('apple-n:10', null, null)).toEqual({ ok: true });
   });
 });
+
+describe('deleting an account (#209)', () => {
+  const D = 864e5;
+  const sub = (account, id, status = 'active') => ({ id, account, plan: 'season', status, starts: Date.now() - D, ends: Date.now() + 300 * D, sub: id });
+
+  it('lists the website subscriptions that could still charge, not cancelled or Apple ones', async () => {
+    const a = store();
+    const s = await a.openSession('ski@example.com', UA.iphone);
+    expect(await a.paddleSubs(s.session)).toEqual([]);
+    a.applyPurchase('evt_1', sub(s.account, 'sub_live'));
+    a.applyPurchase('evt_2', sub(s.account, 'sub_old', 'canceled'));
+    a.applyPurchase('evt_3', { ...sub(s.account, 'txn_1'), plan: 'day', sub: null });
+    await a.appleFromApp(s.session, 'apple-tx:1', null, { ...sub(s.account, 'apple:1'), sub: 'apple:1' });
+    expect(await a.paddleSubs(s.session)).toEqual(['sub_live']);
+    expect(await a.paddleSubs('0'.repeat(64))).toBeNull();
+  });
+
+  it('removes the sign-out links too, and later Paddle messages for the account are ignored', async () => {
+    const a = store();
+    await a.openSession('ski@example.com', UA.iphone);
+    const s = await a.openSession('ski@example.com', UA.mac); // a second sign-in makes a "sign out everywhere" link
+    expect(await a.revokeValid(s.notice.token)).toBe(true);
+    a.applyPurchase('evt_1', sub(s.account, 'sub_1'));
+    expect(await a.deleteAccount(s.session)).toBe(true);
+    expect(await a.revokeValid(s.notice.token)).toBe(false);
+    expect(a.rows('SELECT * FROM revokes')).toEqual([]);
+    // Paddle's "canceled" (or a late renewal) arrives after the account is gone: no row without an account
+    expect(a.applyPurchase('evt_2', { ...sub(s.account, 'sub_1', 'canceled'), ends: Date.now() })).toBe(true);
+    expect(a.applyPurchase('evt_3', sub(s.account, 'sub_2'))).toBe(true);
+    expect(a.rows('SELECT * FROM purchases')).toEqual([]);
+    expect(a.rows('SELECT * FROM accounts')).toEqual([]);
+  });
+
+  it('a new account with the same email starts clean', async () => {
+    const a = store();
+    const s = await a.openSession('ski@example.com', UA.iphone);
+    a.applyPurchase('evt_1', sub(s.account, 'sub_1'));
+    await a.deleteAccount(s.session);
+    const again = await a.openSession('ski@example.com', UA.iphone);
+    expect(again.account).not.toBe(s.account);
+    expect((await a.me(again.session)).pass.active).toBe(false);
+  });
+});

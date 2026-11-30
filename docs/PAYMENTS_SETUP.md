@@ -107,7 +107,9 @@ Paying needs an account, and accounts need sign-in emails.
   permission to **read and write subscriptions** only (if Paddle asks for permissions).
 - Put it in Cloudflare, never in the chat: Workers & Pages → skiwithme → Settings → Variables and Secrets → Add →
   type **Secret**, name `PADDLE_API_KEY`, value the key.
-- Without it, everything else works; the Upgrade button then says to write to hello@builtbyroger.app.
+- Without it, everything else works except two things: the Upgrade button then says to write to
+  hello@builtbyroger.app, and someone with a website Season or Crew subscription cannot delete their account (the
+  server cancels the subscription first so they are not charged again, #209, and refuses the deletion when it cannot).
 
 **B6. Get the checkout token.**
 - Do: Paddle → Developer tools → Authentication → Client-side tokens → New token (name it "SkiWithMe app").

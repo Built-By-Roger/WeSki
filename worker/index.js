@@ -5,6 +5,7 @@ import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
 import { applyMessage, publicState, newRoom, roomInfo, IDLE_MS } from './room.js';
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sha256, SESSION_TTL_MS } from './accounts.js';
+import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
 import { cleanSummary, cleanReport } from './evidence.js';
 import { cleanLive } from '../src/waits.js';
@@ -167,8 +168,16 @@ async function api(request, env, url, ctx) {
     return revokePage(/^[0-9a-f]{64}$/.test(t) && await accounts(env).revokeAll(t) ? 'done' : 'gone');
   }
   if (path === '/api/account/delete' && method === 'POST') {
+    // a website subscription would keep charging after the account is gone, so it is cancelled first (#209); if Paddle
+    // cannot be reached the account is kept (and stays signed in) and the person can try again
+    const subs = await accounts(env).paddleSubs(session(request));
+    for (const sub of subs || []) {
+      if (!(await cancelPaddleSub(env, sub))) return json({ ok: false, error: 'paddle' }, 502);
+    }
     const ok = await accounts(env).deleteAccount(session(request));
-    return new Response(JSON.stringify({ ok }), { status: ok ? 200 : 401, headers: { 'content-type': 'application/json', 'set-cookie': sessionCookie('', 0) } });
+    const headers = { 'content-type': 'application/json', 'cache-control': 'no-store' };
+    if (ok) headers['set-cookie'] = sessionCookie('', 0);
+    return new Response(JSON.stringify({ ok }), { status: ok ? 200 : 401, headers });
   }
   if (path === '/api/consent' && method === 'POST') {
     const b = await readJson(request, 500);
@@ -191,12 +200,8 @@ async function api(request, env, url, ctx) {
     if (r.error) return json(r, r.error === 'signed_out' ? 401 : 409);
     const crewPrice = Object.entries(priceMap(env)).find(([, plan]) => plan === 'crew')?.[0];
     if (!env.PADDLE_API_KEY || !crewPrice) return json({ error: 'not_open' }, 503);
-    const base = env.PADDLE_ENV === 'production' ? 'https://api.paddle.com' : 'https://sandbox-api.paddle.com';
-    const res = await fetch(`${base}/subscriptions/${encodeURIComponent(r.sub)}`, {
-      method: 'PATCH',
-      headers: { authorization: `Bearer ${env.PADDLE_API_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ items: [{ price_id: crewPrice, quantity: 1 }], proration_billing_mode: 'prorated_immediately', on_payment_failure: 'prevent_change' }),
-    }).catch(() => null);
+    const res = await paddleApi(env, `/subscriptions/${encodeURIComponent(r.sub)}`, 'PATCH',
+      { items: [{ price_id: crewPrice, quantity: 1 }], proration_billing_mode: 'prorated_immediately', on_payment_failure: 'prevent_change' });
     if (!res?.ok) return json({ error: 'paddle', status: res?.status || 0 }, 502);
     return json({ ok: true });
   }
