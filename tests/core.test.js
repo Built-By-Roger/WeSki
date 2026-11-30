@@ -74,6 +74,23 @@ describe('routing', () => {
     const allLifts = new Set(resort.lifts.map((l) => 'l' + l.id));
     expect(router.route(from, to, { maxDiff: 3, closed: allLifts })).toEqual({ ok: false, reason: 'no_route_closures' });
   });
+  it('never starts on a closed run beside the one you stand on (#207)', () => {
+    // Near the bottom of Queen's Highway, Interstate is within reach and was offered as a start even when closed.
+    let a = null, ref;
+    for (const qh of resort.trails.filter((t) => t.name === "Queen's Highway")) {
+      for (const f of [0.9, 0.8, 0.7]) {
+        const p = pointAlong(qh.pts, qh.len * f);
+        const e = router._snaps(p[0], p[1], 45, 1000).slice(1).map((s) => router.edges[s.e])
+          .find((x) => x.k === 'p' && resort.trails[x.r].name === 'Interstate');
+        if (e && !a) { a = p; ref = e.r; }
+      }
+    }
+    expect(a).not.toBeNull();
+    const to = { node: poi('Tramside Base Lodge').n };
+    const r = router.route({ x: a[0], y: a[1] }, to, { maxDiff: 3, closed: new Set(['t' + ref]) });
+    expect(r.ok).toBe(true);
+    expect(r.steps.some((s) => s.kind === 'ski' && s.ref === ref)).toBe(false);
+  });
   it('never skis uphill or rides a lift down', () => {
     const r = router.route({ node: poi('Stateside Hotel & Base Lodge').n }, { node: poi('Tramside Base Lodge').n }, all);
     expect(r.ok).toBe(true);
