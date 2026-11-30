@@ -20,10 +20,11 @@ export async function cachedJson(url, ttl, headers = {}, { timeoutMs = FETCH_TIM
   const res = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/geo+json, application/json', ...headers }, signal: AbortSignal.timeout(timeoutMs) });
   if (!res.ok) throw new Error(`weather source ${res.status}`);
   const body = await res.text();
+  const data = JSON.parse(body); // a malformed answer throws here, before it is cached (issue #221)
   const exp = Date.parse(res.headers.get('expires') || '') || 0;
   const age = exactTtl ? ttl : Math.max(ttl, Math.round((exp - Date.now()) / 1000));
   if (cache) await cache.put(key, new Response(body, { headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${age}` } }));
-  return JSON.parse(body);
+  return data;
 }
 
 // ---------- local time helpers
@@ -32,10 +33,14 @@ export function localParts(ms, tz) {
   const p = Object.fromEntries(f.formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
   return { date: `${p.year}-${p.month}-${p.day}`, hour: +p.hour, min: p.minute };
 }
-/** UTC start times (ms) of each hour from local midnight today, for 7 days. */
+/**
+ * UTC start times (ms) of each hour from the start of today (local), for 7 days. The start is the first hour of the local
+ * date, not hour 0: on the day clocks go forward at midnight (America/Santiago) there is no 00:00 (issue #221).
+ */
 export function hourGrid(tz, now = Date.now()) {
   let t = Math.floor(now / 3600e3) * 3600e3;
-  for (let i = 0; i < 30 && localParts(t, tz).hour !== 0; i++) t -= 3600e3;
+  const today = localParts(t, tz).date;
+  for (let i = 0; i < 30 && localParts(t - 3600e3, tz).date === today; i++) t -= 3600e3;
   return Array.from({ length: HOURS }, (_, i) => t + i * 3600e3);
 }
 export const hourLabel = (ms, tz) => { const p = localParts(ms, tz); return `${p.date}T${String(p.hour).padStart(2, '0')}:00`; };
