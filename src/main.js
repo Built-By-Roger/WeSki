@@ -999,7 +999,7 @@ async function reloadKeepingPlace() {
     await autosave();
     if (S.crumbRec) await saveTracks(true);
   }
-  updates?.reloadNow();
+  if (updates) updates.reloadNow(); else location.reload();   // the bar also shows when a language file is missing
 }
 /** What to reopen after a Reload tapped inside a mountain (read once; ignored if old). */
 function takeReopen() {
@@ -1023,7 +1023,8 @@ persist();
 // Language: translate the page as it changes, starting with the saved choice or the phone's language.
 watchPage();
 watchClearButtons();
-setLang(initialLang(), false).catch(() => {});
+// A language file that will not load means the app on screen is older than the one on the server: offer the reload.
+setLang(initialLang(), false).catch(() => showUpdateBar());
 onLangChange(() => {
   if (!$('#sheet').classList.contains('hidden')) renderSheet();
   if (S.map) { renderChrome(); S.map.overlayDirty = true; }
@@ -3007,7 +3008,7 @@ function onInput(e) {
   if (t.id === 'f-search') { if (e.type === 'input') { S.searchQ = t.value; $('#search-list').innerHTML = searchResults(); } return; } // not on blur: that would redraw under the tap
   if (t.id === 'f-vmin') { S.mf.vmin = +t.value * vertSlider().unit; renderResortList(); return; }
   if (t.id === 'f-resort') { if (e.type === 'input') renderResortList(t.value); return; } // not on blur: that would redraw under the tap
-  if (t.id === 'f-lang') { if (e.type === 'change') setLang(t.value); return; }
+  if (t.id === 'f-lang') { if (e.type === 'change') setLang(t.value).catch(() => showUpdateBar()); return; }
   if (t.id === 'f-name') { S.profile.name = t.value.trim().slice(0, 20); prefs.set('profile', S.profile); if (e.type === 'change' && S.group) S.group.client.updateProfile(S.profile); }
   else if (t.id === 'f-share' && e.type === 'change') setSharing(t.checked);
   else if (t.id === 'f-crumbs' && e.type === 'change') {
