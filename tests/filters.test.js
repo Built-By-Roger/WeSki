@@ -53,6 +53,8 @@ describe('mountain filters', () => {
   it('counts the choices set in the panel', () => {
     expect(panelCount({})).toBe(0);
     expect(panelCount({ region: 'c:USA', sort: 'runs', fav: true })).toBe(2);
+    // Downloaded and Checked ratings sit inside the Filters panel, so they count on its badge
+    expect(panelCount({ downloaded: true, checked: true })).toBe(2);
   });
   it('sorts', () => {
     const rows = P.map((r, i) => ({ r, i, d: [50, 10, 900, 30, 60][i] }));

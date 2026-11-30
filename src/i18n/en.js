@@ -1227,4 +1227,5 @@ export default {
   1726: '{0} wait now',
   1727: '{0} skiers reported',
   1728: 'Each wait is also sent as you board, so others see the line right now; those are deleted after one hour.',
+  1729: 'Show only',
 };

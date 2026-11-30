@@ -721,4 +721,5 @@ export default {
   1726: 'attente actuelle {0}',
   1727: 'signalé par {0} skieurs',
   1728: 'Chaque attente est aussi envoyée à l’embarquement, pour que les autres voient la file en temps réel ; elles sont supprimées au bout d’une heure.',
+  1729: 'Afficher seulement',
 };

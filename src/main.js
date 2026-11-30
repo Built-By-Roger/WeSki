@@ -631,8 +631,6 @@ function renderStartFilters(count) {
   $('#filt-btn').classList.toggle('on', !hist && (S.mfOpen || n > 0));
   $('#filt-btn').setAttribute('aria-expanded', String(!hist && S.mfOpen));
   $('#filt-n').textContent = n || ''; $('#filt-n').classList.toggle('hidden', !n || hist);
-  $('#dl-btn').classList.toggle('on', !hist && S.mf.downloaded);
-  $('#chk-btn').classList.toggle('on', !hist && S.mf.checked);
   const more = $('#start-more');
   more.classList.toggle('hidden', hist || !S.mfOpen);
   if (!hist && S.mfOpen) {
@@ -640,7 +638,9 @@ function renderStartFilters(count) {
     const vs = vertSlider();
     const regions = regionChoices(PLACES).map((c) => `<optgroup label="${esc(c.country)}"><option value="c:${esc(c.country)}"${S.mf.region === 'c:' + c.country ? ' selected' : ''}>${t('All of {0}', esc(c.country))} (${c.n})</option>${c.states.map((st) => { const v = `s:${st.name}|${c.country}`; return `<option value="${esc(v)}"${S.mf.region === v ? ' selected' : ''}>${esc(st.name)} (${st.n})</option>`; }).join('')}</optgroup>`).join('');
     // not redrawn while the region list is open under the finger
-    const html = `<div class="frow"><span class="flab">${t('Region')}</span><select id="f-region" class="fsel${S.mf.region ? ' on' : ''}" translate="no"><option value="">${t('Anywhere')}</option>${regions}</select></div>
+    const only = (act, label, on) => `<button class="fchip${on ? ' on' : ''}" data-act="${act}">${label}</button>`;
+    const html = `<div class="frow"><span class="flab">${t('Show only')}</span><div class="fchips">${only('start-dl', t('Downloaded'), S.mf.downloaded)}${only('start-chk', t('Checked ratings'), S.mf.checked)}</div></div>
+      <div class="frow"><span class="flab">${t('Region')}</span><select id="f-region" class="fsel${S.mf.region ? ' on' : ''}" translate="no"><option value="">${t('Anywhere')}</option>${regions}</select></div>
       <div class="frow"><span class="flab">${t('Ski pass')}</span><div class="fchips">${PASSES.passes.map((p) => `<button class="fchip${S.mf.pass === p.key ? ' on' : ''}" data-act="mf-set" data-k="pass" data-v="${p.key}" translate="no">${esc(p.name)}</button>`).join('')}</div>${S.mf.pass ? `<p class="fnote">${t('Mountains with days on the pass for the {0} season. Check with the pass before you go.', PASSES.season)}</p>` : ''}</div>
       <div class="frow"><span class="flab">${t('Minimum vertical drop')} <b id="f-vmin-v"></b></span><input id="f-vmin" class="fslide" type="range" min="0" max="${vs.max}" step="${vs.step}" aria-label="${t('Minimum vertical drop')}"></div>
       <div class="frow"><span class="flab">${t('Sort by')}</span><div class="fchips">${chip('sort', '', t('Suggested'), !S.mf.sort && !S.nearMe)}${chip('sort', 'near', t('Nearest'), !S.mf.sort && !!S.nearMe)}${chip('sort', 'name', t('Name'))}${chip('sort', 'runs', t('Most runs'))}${chip('sort', 'vert', t('Biggest vertical'))}</div></div>`;

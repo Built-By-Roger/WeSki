@@ -721,4 +721,5 @@ export default {
   1726: 'nu {0} wachttijd',
   1727: 'gemeld door {0} skiërs',
   1728: 'Elke wachttijd wordt ook bij het instappen verstuurd, zodat anderen de rij van nu zien; ze worden na een uur verwijderd.',
+  1729: 'Alleen tonen',
 };

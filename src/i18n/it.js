@@ -721,4 +721,5 @@ export default {
   1726: 'attesa attuale {0}',
   1727: 'segnalato da {0} sciatori',
   1728: 'Ogni attesa viene inviata anche quando sali sull’impianto, così gli altri vedono la coda in tempo reale; vengono eliminate dopo un’ora.',
+  1729: 'Mostra solo',
 };

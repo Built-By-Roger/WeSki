@@ -721,4 +721,5 @@ export default {
   1726: 'aktuell {0} Wartezeit',
   1727: 'von {0} Skifahrern gemeldet',
   1728: 'Jede Wartezeit wird auch beim Einsteigen gesendet, damit andere die Schlange in Echtzeit sehen; sie wird nach einer Stunde gelöscht.',
+  1729: 'Nur anzeigen',
 };

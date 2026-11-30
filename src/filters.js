@@ -60,7 +60,7 @@ export function placeMatches(r, f, ctx = {}) {
 }
 
 /** How many of the Filters panel's choices are set (the number on the Filters button). */
-export const panelCount = (f) => (f.region ? 1 : 0) + (f.pass ? 1 : 0) + (f.vmin > 0 ? 1 : 0) + (f.sort ? 1 : 0);
+export const panelCount = (f) => (f.downloaded ? 1 : 0) + (f.checked ? 1 : 0) + (f.region ? 1 : 0) + (f.pass ? 1 : 0) + (f.vmin > 0 ? 1 : 0) + (f.sort ? 1 : 0);
 
 /** Order for the mountain list. rows: [{ r, i, d }] (i: usual position, d: km away or 0).
  *  sort: '' (last visited, favourites, ready maps, usual order), 'near', 'name', 'runs', 'vert'. */
