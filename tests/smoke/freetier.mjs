@@ -87,7 +87,7 @@ try {
 
   // the mountain's card: just the Download for offline button (the explanations are in More), and it needs the pass
   // the list draws its first 50 mountains (src/listpage.js): search to bring Jay Peak into it
-  await page.evaluate(() => { const f = document.querySelector('#f-resort'); f.value = 'Jay Peak'; f.dispatchEvent(new Event('input', { bubbles: true })); });
+  await page.locator('#f-resort').fill('Jay Peak');
   const jay = page.locator('[data-act="pick-resort"][data-id="jay-peak"]');
   await jay.waitFor({ state: 'visible', timeout: 15000 });
   await jay.click();

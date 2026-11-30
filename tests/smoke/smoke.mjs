@@ -62,7 +62,7 @@ try {
   await page.locator('#start-panel').waitFor({ state: 'visible', timeout: 30000 });
   await page.locator('#resort-list .mrow').first().waitFor({ state: 'visible', timeout: 15000 });
   // the list draws its first 50 mountains (src/listpage.js): search to bring Jay Peak into it
-  await page.evaluate(() => { const f = document.querySelector('#f-resort'); f.value = 'Jay Peak'; f.dispatchEvent(new Event('input', { bubbles: true })); });
+  await page.locator('#f-resort').fill('Jay Peak');
   const jay = page.locator('[data-act="pick-resort"][data-id="jay-peak"]');
   await jay.waitFor({ state: 'visible', timeout: 15000 });
 
