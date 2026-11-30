@@ -1,8 +1,11 @@
 // Map-mistake reports: confidence scores and the daily email (issue #112, steps 1 and 2). No real email is sent here.
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { CONFIDENCE, scoreProblems, groupReports, ageWeight, offRunNear, thingKeys, ratingVotes, votesText } from '../worker/confidence.js';
 import { isKnownResort, buildDigest, sendMail, runDigest, digestConfig, DIGEST_INDEX, DIGEST_CRON, appLink, RESEND_URL } from '../worker/digest.js';
 import { cleanReport, publicTotals } from '../worker/evidence.js';
+import { createRequire } from 'node:module';
+
+vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 
 const DAY = 86400e3;
 const NOW = Date.UTC(2026, 10, 24, 11, 23);
@@ -66,6 +69,15 @@ describe('confidence: grouping and fading', () => {
     expect(ageWeight(NOW - 61 * DAY, NOW)).toBe(0);
     expect(scoreProblems([rep({ at: NOW - 70 * DAY })], null, NOW)).toEqual([]);
     expect(scoreProblems([rep({ status: 'done' })], null, NOW)).toEqual([]);
+  });
+});
+
+describe('confidence: a run with hundreds of reports (#211)', () => {
+  it('scores 600 reports about one run without throwing', () => {
+    const many = Array.from({ length: 600 }, (_, i) => rep({ ref: '123', name: 'Big Run', kind: 'wrong_place', x: 1000 + i, y: 2000, dev: (i % 16).toString(16).repeat(32) }));
+    const out = scoreProblems(many, null, NOW);
+    expect(out).toHaveLength(1);
+    expect(out[0].why.join(' ')).toContain('599 m apart');
   });
 });
 
@@ -265,6 +277,7 @@ describe('daily digest job', () => {
     };
     const mountain = (id) => ({
       digestPart: async (now) => {
+        if (state.broken?.has(id)) throw new Error(`store for ${id} failed`);
         const reports = state.reports[id].filter((r) => r.id > state.sent[id]);
         return { reports, problems: scoreProblems(state.reports[id], null, now), days: 0, maxId: reports.at(-1)?.id ?? state.sent[id] };
       },
@@ -343,6 +356,41 @@ describe('daily digest job', () => {
     release();
     expect((await first).sent).toBe(true);
     expect(sent).toHaveLength(1);
+  });
+
+  it('one mountain that throws is skipped: the others are still emailed and marked, it stays due (#211)', async () => {
+    const { env, state, log } = fakeEnv();
+    state.due = new Map([['killington', NOW - DAY], ['stowe', NOW - DAY]]);   // the broken one first in line
+    state.reports.killington = [rep({ id: 50, dev: 'k' })];
+    state.sent.killington = 0;
+    state.broken = new Set(['killington']);
+    const sent = [];
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      expect(await runDigest(env, log, NOW, async (_e, _c, mail) => sent.push(mail))).toMatchObject({ sent: true, mountains: 1, reports: 2, failed: ['killington'] });
+    } finally { errors.mockRestore(); }
+    expect(sent).toHaveLength(1);
+    expect(sent[0].text).toContain('Stowe');
+    expect(sent[0].text).toMatch(/Could not be read today.*\(killington\)/);
+    expect(state.sent.stowe).toBe(2);
+    expect(state.sent.killington).toBe(0);
+    expect([...state.due.keys()]).toEqual(['killington']);   // tried again tomorrow
+    expect(state.lastDay).not.toBeNull();                     // the day counts as sent
+    // the next day it works again and its report goes out
+    state.broken.clear();
+    expect(await runDigest(env, log, NOW + DAY, async (_e, _c, mail) => sent.push(mail))).toMatchObject({ sent: true, reports: 1, failed: [] });
+    expect(state.due.size).toBe(0);
+  });
+
+  it('when every mountain throws, nothing is sent and the run is released', async () => {
+    const { env, state, log } = fakeEnv();
+    state.broken = new Set(['stowe']);
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      expect(await runDigest(env, log, NOW, async () => { throw new Error('must not send'); })).toMatchObject({ sent: false, failed: ['stowe'] });
+    } finally { errors.mockRestore(); }
+    expect(state.due.size).toBe(1);
+    expect(state.claim).toBe(0);
   });
 
   it('ignores mountains that are not in the app', async () => {
@@ -492,5 +540,25 @@ describe('the phone: "N other skiers reported this" and quick replies (src/repor
     const replyCase = src.slice(src.indexOf("case 'report-reply'"), src.indexOf("case 'safety-ok'"));
     expect(replyCase).toContain('reportExtras(p, tg.on)');
     expect(replyCase).not.toMatch(/near:/);
+  });
+});
+
+describe('scoring reads the newest reports (#211)', () => {
+  it('keeps the newest 5,000 when there are more, not the oldest', async () => {
+    // node:sqlite through require: Vite would strip the node: prefix of an import
+    const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite');
+    const { ResortLog } = await import('../worker/stores.js');
+    const db = new DatabaseSync(':memory:');
+    const sql = { exec: (q, ...a) => (a.length || !q.includes(';') ? db.prepare(q).all(...a) : (db.exec(q), [])) };
+    const log = new ResortLog({ storage: { sql, getAlarm: async () => null, setAlarm: async () => {} } }, {});
+    const now = Date.now();
+    db.exec('BEGIN');
+    const ins = db.prepare('INSERT INTO reports (at, kind, x, y, ref, name, text) VALUES (?, ?, ?, ?, ?, ?, ?)');
+    for (let i = 0; i < 5100; i++) ins.run(now - 1000 + i * 0.1, 'not_real', 1, 2, '', '', '');
+    db.exec('COMMIT');
+    const got = log.scoringReports(now + 1000);
+    expect(got).toHaveLength(5000);
+    expect(Math.max(...got.map((r) => r.id))).toBe(5100);
+    expect(Math.min(...got.map((r) => r.id))).toBe(101);
   });
 });
