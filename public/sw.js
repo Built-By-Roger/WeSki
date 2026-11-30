@@ -88,6 +88,20 @@ self.addEventListener('fetch', (event) => {
         throw e;
       }
     }
+    if (RESORT_DATA.test(url.pathname) && req.cache === 'reload') {
+      // Asked for the newest copy ("Download again", or a map found older than its directions data): the server
+      // first, and keep what it sends; the saved copy only with no signal.
+      const cache = await caches.open(DATA);
+      try {
+        const res = await fetch(req);
+        if (res.ok) await cache.put(url.pathname, res.clone());
+        return res;
+      } catch (e) {
+        const hit = await cache.match(url.pathname);
+        if (hit) return hit;
+        throw e;
+      }
+    }
     if (RESORT_DATA.test(url.pathname)) {
       // Resort maps: answer from the phone straight away if we have it, and refresh the copy
       // in the background when online, so the map opens offline and still picks up updates.
