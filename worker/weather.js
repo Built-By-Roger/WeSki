@@ -4,7 +4,7 @@
 // MET Norway Locationforecast (CC BY 4.0) everywhere else. Alert services (NWS, Environment Canada, MET Norway) add warnings.
 // One copy per mountain is shared by everyone through Cloudflare's cache, as the services ask.
 
-import { HOURS, LAPSE, hourGrid, hourLabel, sunTimes } from './weather-util.js';
+import { HOURS, LAPSE, hourGrid, hourLabel, sunTimes, windChill } from './weather-util.js';
 import { adapterById, routeForecast } from './sources/index.js';
 import { alertsFor } from './sources/alerts.js';
 
@@ -25,12 +25,17 @@ export function shape(hours, grid, tz, lat, lon, now = Date.now()) {
     const hs = idx.map((i) => hours[i]), skiHours = idx.filter((i) => { const h = +time[i].slice(11, 13); return h >= 8 && h <= 16; }).map((i) => hours[i]);
     const num = (a) => a.filter((x) => x != null && !Number.isNaN(x));
     const pops = num(hs.map((h) => h.pop));
-    daily.weather_code.push((skiHours.length ? skiHours : hs).reduce((b, h) => (SEVERITY(h.code) > SEVERITY(b) ? h.code : b), 0));
-    daily.temperature_2m_max.push(Math.max(...num(hs.map((h) => h.t))));
-    daily.temperature_2m_min.push(Math.min(...num(hs.map((h) => h.t))));
-    daily.apparent_temperature_min.push(Math.min(...num(hs.map((h) => h.feels))));
-    daily.snowfall_sum.push(hs.reduce((n, h) => n + (h.snow || 0), 0));
-    daily.rain_sum.push(hs.reduce((n, h) => n + (h.rain || 0), 0));
+    // unknown (null) hours are never counted as dry or clear (issue #205): a day with any unknown amount has no total, and
+    // a day with no known weather code has none
+    const codes = (skiHours.length ? skiHours : hs).filter((h) => h.code != null);
+    daily.weather_code.push(codes.length ? codes.reduce((b, h) => (SEVERITY(h.code) > SEVERITY(b) ? h.code : b), 0) : null);
+    const max = (a) => (a.length ? Math.max(...a) : null), min = (a) => (a.length ? Math.min(...a) : null);
+    const sum = (k) => (hs.some((h) => h[k] == null) ? null : hs.reduce((n, h) => n + h[k], 0));
+    daily.temperature_2m_max.push(max(num(hs.map((h) => h.t))));
+    daily.temperature_2m_min.push(min(num(hs.map((h) => h.t))));
+    daily.apparent_temperature_min.push(min(num(hs.map((h) => h.feels))));
+    daily.snowfall_sum.push(sum('snow'));
+    daily.rain_sum.push(sum('rain'));
     daily.precipitation_probability_max.push(pops.length ? Math.max(...pops) : null);
     daily.wind_speed_10m_max.push(Math.max(...hs.map((h) => h.wind || 0)));
     daily.wind_gusts_10m_max.push(Math.max(...hs.map((h) => h.gust || 0)));
@@ -39,7 +44,7 @@ export function shape(hours, grid, tz, lat, lon, now = Date.now()) {
   }
   const c = hours[ci];
   return {
-    current: { time: time[ci], temperature_2m: c.t, apparent_temperature: c.feels, weather_code: c.code, wind_speed_10m: c.wind, wind_gusts_10m: c.gust, wind_direction_10m: c.dir, cloud_cover: Math.round(c.cloud), snow_depth: null, snowfall: c.snow },
+    current: { time: time[ci], temperature_2m: c.t, apparent_temperature: c.feels, weather_code: c.code, wind_speed_10m: c.wind, wind_gusts_10m: c.gust, wind_direction_10m: c.dir, cloud_cover: c.cloud == null ? null : Math.round(c.cloud), snow_depth: null, snowfall: c.snow },
     hourly: { time, temperature_2m: H('t'), apparent_temperature: H('feels'), snowfall: H('snow'), precipitation_probability: H('pop'), wind_speed_10m: H('wind'), wind_gusts_10m: H('gust'), weather_code: H('code'), visibility: H('vis'), freezing_level_height: H('frz') },
     daily,
   };
@@ -56,6 +61,44 @@ export function fillFreezing(sum, bas, top, base) {
       f = Math.max(0, Math.round(base + tb / rate));
     }
     sum[i].frz = sum[i].frz ?? f; bas[i].frz = bas[i].frz ?? f;
+  }
+}
+
+/**
+ * Fill the hours a source leaves unknown (null) from a second source's hours on the same grid, in place (issue #205): the
+ * US service's amounts end after about 72 hours and its temperature, wind and sky cover can end early too. An hour with
+ * no temperature takes the other hour whole; otherwise only the missing parts are taken. Hours whose amounts come from
+ * the other source are marked `filled`, so the history never records them. Returns how many hours took anything.
+ */
+export function fillUnknown(hours, other) {
+  let n = 0;
+  hours.forEach((h, i) => {
+    const o = other?.[i];
+    if (!o || (h.t != null && h.wind != null && h.snow != null && h.cloud != null)) return;
+    n++;
+    if (h.t == null) { hours[i] = { ...o, pop: h.pop ?? o.pop, frz: h.frz ?? o.frz, filled: true }; return; }
+    if (h.wind == null) { h.wind = o.wind; h.gust = o.gust; h.feels = h.feels ?? windChill(h.t, o.wind); }
+    if (h.cloud == null) {
+      h.cloud = o.cloud;
+      if (h.snow != null && h.code != null && h.code <= 3 && o.code != null && o.code <= 3) h.code = o.code; // sky from the other source
+    }
+    if (h.snow == null) { h.snow = o.snow; h.rain = o.rain; h.code = o.code; h.filled = true; }
+  });
+  return n;
+}
+
+const hasUnknown = (hours) => hours.some((h) => h.t == null || h.wind == null || h.snow == null || h.cloud == null);
+
+/** Fill a source's unknown hours from MET Norway (both sites); returns 'met' when it filled any, else null. A failure leaves them unknown. */
+async function fillFromMet(adapter, { lat, lon, top, base, blat, blon, tz }, grid, sum, bas) {
+  if (adapter.id === 'met' || !(hasUnknown(sum.hours) || hasUnknown(bas.hours))) return null;
+  try {
+    const met = adapterById('met');
+    const [ms, mb] = await Promise.all([met.fetchPoint(lat, lon, top, tz, grid), met.fetchPoint(blat, blon, base, tz, grid)]);
+    return fillUnknown(sum.hours, ms.hours) + fillUnknown(bas.hours, mb.hours) > 0 ? 'met' : null;
+  } catch (e) {
+    console.error('MET Norway fill failed', { message: e.message });
+    return null;
   }
 }
 
@@ -99,12 +142,14 @@ export async function forecast(url, now = Date.now()) {
     fetchHours(routeForecast({ lat, lon, alt: top, leadHours: HOURS }), place, grid),
     alertsFor(lat, lon),
   ]);
+  const fillSource = await fillFromMet(adapter, place, grid, sum, bas);
   fillFreezing(sum.hours, bas.hours, top, base);
   const issued = Math.min(...[sum.issued, bas.issued].filter(Number.isFinite), now);
   return {
     source: adapter.id,
     model: adapter.model,
     family: adapter.family(lat, lon),
+    fillSource, // 'met' when MET Norway filled hours past the main source's horizon (credit it), else null
     issuedAt: toIso(issued),
     fetchedAt: toIso(now),
     ageHours: Math.round(Math.max(0, now - issued) / 360e3) / 10,
