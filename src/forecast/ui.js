@@ -11,9 +11,10 @@ import { createTripScreen } from './tripscreen.js';
 import { MATCH_KM } from './pin.js';
 import { loadForecast, withHistory, sourceAgeHours, columnDates, bandOf, timeBlocks, windowSummary, blockOfHour, ageHoursOf, isStale, rescored, localToday, statusAgeHours } from './data.js';
 import { forecastActionPaid, tasteResort, tasteDates, forecastDayOpen } from '../passrules.js';
+import { FC_SHEETS } from './sheets.js';
 import { esc, codeText, CODE_TEXT, ageText, fmtHour, fmtHourRange, fmtWeekday, fmtDayNumber, fmtLongDate, fmtShortDate, locale } from './text.js';
 
-const SHEETS = ['forecast', 'fcday', 'fcadd', 'fcedit', 'fcpin', 'fctrip'];
+const SHEETS = FC_SHEETS;
 const FLASH_MS = 4000;
 const CONF_LEVEL = { High: 3, Medium: 2, Low: 1 };
 

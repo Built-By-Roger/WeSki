@@ -742,4 +742,5 @@ export default {
   1747: 'Die Karte dieses Skigebiets wurde gerade aktualisiert. Verlasse es und öffne es erneut, um die Wegbeschreibung zu nutzen.',
   1748: '{0}, Bewertung unbestätigt',
   1749: 'Von diesem Netzwerk wurden zu viele Gruppencodes ausprobiert. Versuche es in einer Stunde erneut.',
+  1750: '{0} weitere anzeigen',
 };
