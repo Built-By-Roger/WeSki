@@ -3,8 +3,9 @@
 import { DurableObject } from 'cloudflare:workers';
 import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
-import { applyMessage, publicState, newRoom, roomInfo, IDLE_MS } from './room.js';
-import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sha256, SESSION_TTL_MS } from './accounts.js';
+import { applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue } from './room.js';
+import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sha256, SESSION_TTL_MS, refundFromEvent } from './accounts.js';
+import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
 import { cleanSummary, cleanReport } from './evidence.js';
 import { cleanLive } from '../src/waits.js';
@@ -30,12 +31,18 @@ const CODE_RE = /^[A-Z2-9]{6}$/;
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
+// the ResortLog object that counts group-code lookups finding no group, per network (not a valid resort id)
+const GROUP_GATE = '_groups';
+const tooManyGuesses = () => json({ error: 'too_many', message: 'Too many group codes tried from this network. Try again in an hour.' }, 429);
+
 const paywallOn = (env) => env.PAYWALL === 'on';
 const accounts = (env) => env.ACCOUNTS.get(env.ACCOUNTS.idFromName('main'));
 const resortLog = (env, id) => env.RESORTLOG.get(env.RESORTLOG.idFromName(id));
 const session = (request) => sessionFromCookie(request.headers.get('cookie'));
 // a rough, daily-changing key for rate limits: the address itself is never stored
 const ipKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + (env.IP_SALT || '') + new Date().toISOString().slice(0, 10))).slice(0, 16);
+// the same network's key for the free day (#227), kept 30 days, so it does not change with the date
+const trialNetKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + (env.IP_SALT || '') + ':free-day')).slice(0, 16);
 const readJson = async (request, max = 200000) => {
   const raw = await request.text();
   if (raw.length > max) return null;
@@ -192,8 +199,16 @@ async function api(request, env, url, ctx) {
     return revokePage(/^[0-9a-f]{64}$/.test(t) && await accounts(env).revokeAll(t) ? 'done' : 'gone');
   }
   if (path === '/api/account/delete' && method === 'POST') {
+    // a website subscription would keep charging after the account is gone, so it is cancelled first (#209); if Paddle
+    // cannot be reached the account is kept (and stays signed in) and the person can try again
+    const subs = await accounts(env).paddleSubs(session(request));
+    for (const sub of subs || []) {
+      if (!(await cancelPaddleSub(env, sub))) return json({ ok: false, error: 'paddle' }, 502);
+    }
     const ok = await accounts(env).deleteAccount(session(request));
-    return new Response(JSON.stringify({ ok }), { status: ok ? 200 : 401, headers: { 'content-type': 'application/json', 'set-cookie': sessionCookie('', 0) } });
+    const headers = { 'content-type': 'application/json', 'cache-control': 'no-store' };
+    if (ok) headers['set-cookie'] = sessionCookie('', 0);
+    return new Response(JSON.stringify({ ok }), { status: ok ? 200 : 401, headers });
   }
   if (path === '/api/consent' && method === 'POST') {
     const b = await readJson(request, 500);
@@ -201,7 +216,7 @@ async function api(request, env, url, ctx) {
     return json({ ok }, ok ? 200 : 401);
   }
   if (path === '/api/trial' && method === 'POST') {
-    const r = await accounts(env).startTrial(session(request));
+    const r = await accounts(env).startTrial(session(request), await trialNetKey(request, env));
     return json(r, r.ok ? 200 : r.error === 'signed_out' ? 401 : 409);
   }
   if (path === '/api/crew' && method === 'POST') {
@@ -216,12 +231,8 @@ async function api(request, env, url, ctx) {
     if (r.error) return json(r, r.error === 'signed_out' ? 401 : 409);
     const crewPrice = Object.entries(priceMap(env)).find(([, plan]) => plan === 'crew')?.[0];
     if (!env.PADDLE_API_KEY || !crewPrice) return json({ error: 'not_open' }, 503);
-    const base = env.PADDLE_ENV === 'production' ? 'https://api.paddle.com' : 'https://sandbox-api.paddle.com';
-    const res = await fetch(`${base}/subscriptions/${encodeURIComponent(r.sub)}`, {
-      method: 'PATCH',
-      headers: { authorization: `Bearer ${env.PADDLE_API_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ items: [{ price_id: crewPrice, quantity: 1 }], proration_billing_mode: 'prorated_immediately', on_payment_failure: 'prevent_change' }),
-    }).catch(() => null);
+    const res = await paddleApi(env, `/subscriptions/${encodeURIComponent(r.sub)}`, 'PATCH',
+      { items: [{ price_id: crewPrice, quantity: 1 }], proration_billing_mode: 'prorated_immediately', on_payment_failure: 'prevent_change' });
     if (!res?.ok) return json({ error: 'paddle', status: res?.status || 0 }, 502);
     return json({ ok: true });
   }
@@ -234,21 +245,23 @@ async function api(request, env, url, ctx) {
     if (!(await verifyPaddle(request.headers.get('paddle-signature'), raw, env.PADDLE_WEBHOOK_SECRET))) return json({ error: 'Bad signature' }, 401);
     let ev;
     try { ev = JSON.parse(raw); } catch { return json({ error: 'Bad body' }, 400); }
-    await accounts(env).applyPurchase(ev.event_id || ev.notification_id, purchaseFromEvent(ev, priceMap(env)));
+    const eventId = ev.event_id || ev.notification_id;
+    if (/^adjustment\./.test(ev.event_type || '')) await accounts(env).applyRefund(eventId, refundFromEvent(ev));
+    else await accounts(env).applyPurchase(eventId, purchaseFromEvent(ev, priceMap(env)));
     return json({ ok: true });
   }
   if (path === '/api/apple/transaction' && method === 'POST') {
     // the iPhone app sends each purchase it makes or restores: Apple's signed transaction, checked here
     const b = await readJson(request, 20000);
     const tx = await verifyAppleJws(b?.jws);
-    const rec = tx && appleRecord(tx);
+    const rec = tx && appleRecord(tx, null, { allowSandbox: env.APPLE_ALLOW_SANDBOX === 'on' });
     if (!rec) return json({ error: 'not_apple' }, 400);
     const r = await accounts(env).appleFromApp(session(request), `apple-tx:${tx.transactionId}${tx.revocationDate ? ':r' : ''}`, tx.appAccountToken || null, rec);
     return json(r, r.ok ? 200 : r.error === 'signed_out' ? 401 : 409);
   }
   if (path === '/api/apple/notifications' && method === 'POST') {
     // App Store Server Notifications v2: renewals, upgrades, cancellations ending, refunds. Signed by Apple.
-    const n = await readNotification(await readJson(request, 100000));
+    const n = await readNotification(await readJson(request, 100000), { allowSandbox: env.APPLE_ALLOW_SANDBOX === 'on' });
     if (!n) return json({ error: 'Bad signature' }, 401);
     await accounts(env).appleFromApple(n.id, n.token, n.record);
     return json({ ok: true });
@@ -264,7 +277,10 @@ async function api(request, env, url, ctx) {
     return json(out);
   }
   const heat = path.match(/^\/api\/heat\/([a-z0-9-]{2,40})$/);
-  if (heat && method === 'GET') return json(await resortLog(env, heat[1]).heat());
+  if (heat && method === 'GET') {
+    if (!isKnownResort(heat[1])) return json({ error: 'unknown mountain' }, 404);
+    return json(await resortLog(env, heat[1]).heat());
+  }
   if (path === '/api/waits/now' && method === 'POST') {
     const w = cleanLive(await readJson(request, 2000));
     if (w.error) return json({ error: w.error }, 400);
@@ -287,9 +303,15 @@ async function api(request, env, url, ctx) {
     return json(out, out.ok ? 200 : 429);
   }
   const reps = path.match(/^\/api\/reports\/([a-z0-9-]{2,40})$/);
-  if (reps && method === 'GET') return json(await resortLog(env, reps[1]).reports());
+  if (reps && method === 'GET') {
+    if (!isKnownResort(reps[1])) return json({ error: 'unknown mountain' }, 404);
+    return json(await resortLog(env, reps[1]).reports());
+  }
   const probs = path.match(/^\/api\/reports\/([a-z0-9-]{2,40})\/problems$/);
-  if (probs && method === 'GET') return json(await resortLog(env, probs[1]).problems());
+  if (probs && method === 'GET') {
+    if (!isKnownResort(probs[1])) return json({ error: 'unknown mountain' }, 404);
+    return json(await resortLog(env, probs[1]).problems());
+  }
   return null;
 }
 
@@ -347,11 +369,16 @@ export default {
       }
       return json({ error: 'Could not create a group, try again' }, 503);
     }
+    // Looking up a code and connecting to it are limited per network: only tries that find no group count, so a
+    // group's own members reconnecting are never slowed, while guessing codes is (#223).
     const info = url.pathname.match(/^\/api\/groups\/([A-Za-z0-9]{6})$/);
     if (info && request.method === 'GET') {
       const code = info[1].toUpperCase();
       if (!CODE_RE.test(code)) return json({ error: 'No group with that code' }, 404);
+      const gate = resortLog(env, GROUP_GATE), key = await ipKey(request, env);
+      if (!(await gate.groupTry(key, GROUP_MISSES_PER_HOUR))) return tooManyGuesses();
       const out = await env.GROUPS.get(env.GROUPS.idFromName(code)).info();
+      if (!out) await gate.groupMiss(key);
       return out ? json(out) : json({ error: 'No group with that code' }, 404);
     }
     const m = url.pathname.match(/^\/api\/groups\/([A-Za-z0-9]{6})\/ws$/);
@@ -359,7 +386,11 @@ export default {
       const code = m[1].toUpperCase();
       if (!CODE_RE.test(code)) return json({ error: 'Invalid code' }, 400);
       if (request.headers.get('Upgrade') !== 'websocket') return json({ error: 'Expected WebSocket' }, 426);
-      return env.GROUPS.get(env.GROUPS.idFromName(code)).fetch(request);
+      const gate = resortLog(env, GROUP_GATE), key = await ipKey(request, env);
+      if (!(await gate.groupTry(key, GROUP_MISSES_PER_HOUR))) return tooManyGuesses();
+      const room = env.GROUPS.get(env.GROUPS.idFromName(code));
+      if (!(await room.info())) await gate.groupMiss(key);   // the room still answers "not_found" on the socket
+      return room.fetch(request);
     }
     if (url.pathname.startsWith('/api/')) return json({ error: 'Not found' }, 404);
     if (env.ASSETS) return env.ASSETS.fetch(request); // GitHub deploy: static assets
@@ -392,12 +423,13 @@ function serveStatic(request, url) {
 
 export class GroupRoom extends DurableObject {
   async load() {
-    if (this.room === undefined) this.room = (await this.ctx.storage.get('room')) || null;
+    if (this.room === undefined) { this.room = (await this.ctx.storage.get('room')) || null; this.savedTouched = this.room?.touched; }
     return this.room;
   }
 
   async save() {
     await this.ctx.storage.put('room', this.room);
+    this.savedTouched = this.room?.touched;
     await this.ctx.storage.setAlarm(Date.now() + IDLE_MS);
   }
 
@@ -443,6 +475,11 @@ export class GroupRoom extends DurableObject {
   }
 
   async webSocketMessage(ws, raw) {
+    // a per-socket message budget (kept in memory: it starts again if the object sleeps, which is fine for a cap)
+    this.budget ||= new WeakMap();
+    const [ok, next] = spend(this.budget.get(ws), Date.now());
+    this.budget.set(ws, next);
+    if (!ok) return;                                  // over the budget: dropped, nothing stored or broadcast
     const room = await this.load();
     if (!room || typeof raw !== 'string' || raw.length > 4096) return;
     let msg;
@@ -469,7 +506,7 @@ export class GroupRoom extends DurableObject {
     if (res.changed) {
       await this.save();
       this.broadcast();
-    }
+    } else if (touchDue(room, this.savedTouched)) await this.save();   // keep the activity time
   }
 
   async webSocketClose(ws) {

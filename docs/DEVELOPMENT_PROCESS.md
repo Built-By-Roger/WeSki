@@ -74,7 +74,8 @@ the checks pass. Review can happen right after the merge in that case. Say so in
 In GitHub, Settings → Branches → add a branch protection rule (or ruleset) for `main`:
 
 - Require a pull request before merging, with 1 approval.
-- Require these status checks to pass: "Checks / test-and-build", "Checks / lint", "Checks / python-syntax",
+- Require these status checks to pass (all seven jobs in `.github/workflows/checks.yml`): "Checks / test-and-build",
+  "Checks / ios-prepare", "Checks / android-prepare", "Checks / lint", "Checks / python-syntax",
   "Checks / worker-dry-run" and "Checks / smoke-test".
 - Do not allow direct pushes (owners can still override in an emergency).
 

@@ -100,9 +100,9 @@ function mapHelpLines(p, L) {
 /**
  * The email for one day. `parts`: [{resort, reports: [new reports, oldest first], problems: [scored, see confidence.js],
  * days (map-help ski days at the mountain), mapHelp (mapHelpPart, optional)}]. Returns {subject, text}, or null when
- * there is nothing new.
+ * there is nothing new. `failed`: mountains that could not be read today (named at the end; they are tried again tomorrow).
  */
-export function buildDigest(parts, now = Date.now()) {
+export function buildDigest(parts, now = Date.now(), failed = []) {
   const withNew = parts.filter((p) => p.reports?.length);
   const helpOnly = parts.filter((p) => !p.reports?.length && (p.mapHelp?.share?.yesterday || p.mapHelp?.places.length || p.mapHelp?.fixes.length));
   if (!withNew.length && !helpOnly.length) return null;
@@ -172,6 +172,10 @@ export function buildDigest(parts, now = Date.now()) {
     L.push(`Open the mountain in the app: ${appLink(p.resort)}`);
     mapHelpLines(p, L);
   }
+  if (failed.length) {
+    L.push('');
+    L.push(`Could not be read today (tried again tomorrow; see the Worker's logs): ${failed.map((id) => `${resortName(id)} (${id})`).join(', ')}`);
+  }
   L.push('');
   L.push('--');
   L.push('Sent once a day by the SkiWithMe Worker, only on days with new reports or map help. Reports are anonymous public');
@@ -232,20 +236,28 @@ export async function runDigest(env, log, now = Date.now(), send = sendMail, get
   const known = state.resorts.filter(isKnownResort).slice(0, DIGEST_MAX_MOUNTAINS);
   if (unknown.length) await index.digestDone(unknown, null, now);
   if (!known.length) { await index.digestRelease(); return { sent: false, why: 'nothing new' }; }
-  const parts = [];
+  const parts = [], failed = [];
   for (const id of known) {
-    const part = { resort: id, ...(await log(env, id).digestPart(now)) };
-    const h = part.heat;
-    // the map is needed only when map help has published something there
-    const map = h && (Object.keys(h.cells || {}).length || Object.keys(h.runs || {}).length) ? await getMap(env, id) : null;
-    part.mapHelp = mapHelpPart(id, h, map, part.problems, now);
-    delete part.heat;
-    parts.push(part);
+    // one mountain that cannot be read (a store error, a bug in scoring) is skipped and stays due for tomorrow;
+    // it must never stop the email for every other mountain (#211)
+    try {
+      const part = { resort: id, ...(await log(env, id).digestPart(now)) };
+      const h = part.heat;
+      // the map is needed only when map help has published something there
+      const map = h && (Object.keys(h.cells || {}).length || Object.keys(h.runs || {}).length) ? await getMap(env, id) : null;
+      part.mapHelp = mapHelpPart(id, h, map, part.problems, now);
+      delete part.heat;
+      parts.push(part);
+    } catch (e) {
+      console.error('report digest: mountain skipped', id, e?.message || e);
+      failed.push(id);
+    }
   }
-  const mail = buildDigest(parts, now);
-  if (!mail) { await index.digestDone(known, null, now); await index.digestRelease(); return { sent: false, why: 'nothing new' }; }
+  const done = known.filter((id) => !failed.includes(id));
+  const mail = buildDigest(parts, now, failed);
+  if (!mail) { if (done.length) await index.digestDone(done, null, now); await index.digestRelease(); return { sent: false, why: 'nothing new', failed }; }
   try { await send(env, cfg, mail, now); } catch (e) { await index.digestRelease(); throw e; }
   for (const p of parts) if (p.reports.length) await log(env, p.resort).digestSent(p.maxId);
-  await index.digestDone(known, day(now), now);
-  return { sent: true, mountains: parts.filter((p) => p.reports.length).length, reports: parts.reduce((s, p) => s + p.reports.length, 0), mapHelp: parts.filter((p) => p.mapHelp).length };
+  await index.digestDone(done, day(now), now);
+  return { sent: true, mountains: parts.filter((p) => p.reports.length).length, reports: parts.reduce((s, p) => s + p.reports.length, 0), mapHelp: parts.filter((p) => p.mapHelp).length, failed };
 }

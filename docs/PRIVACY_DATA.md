@@ -181,6 +181,11 @@ deleted for lack of a pass: earlier days are only shown locked (`historyView` in
 
 See `docs/PAID_TIER.md`. Email, hashed session keys, first 80 characters of the browser name per signed-in phone,
 purchases (plan, dates, Paddle ids), crew emails. Deleted with the account. Paddle holds card data, not us.
+Free day (#227): when someone starts their free day, a 16-character hash of their network (IPv4 address, or the first
+64 bits of an IPv6 address, plus `IP_SALT` when set; no date in it) is kept for 30 days in the `limits` table of
+`Accounts`, so one network starts at most one free day in 30 days. It is not linked to the account and is deleted when
+its time has passed. The account also stores the normalised address its free day counted against (`trial_key`);
+deleted with the account.
 
 ## Groups
 
@@ -190,6 +195,18 @@ ends or 12 hours after its last activity.
 Since 2026-11-25 (owner's request) sharing switches on when a skier creates or joins a group: the Group screen says
 so right under the Create and Join buttons, so pressing them is the informed choice. The switch on the group screen
 pauses it, and leaving the group stops it. A group restored after a restart keeps the skier's last choice.
+
+The group code is the only key to a group (#223, 2026-11-30):
+- Looking a code up (`GET /api/groups/<code>`) tells only the group's mountain and how many are in it. It no longer
+  gives out the newest shared position for older groups with no mountain recorded; those now say "has not picked a
+  mountain yet" until a member opens the group on a mountain.
+- Lookups and connections that find no group are counted per network (the daily-changing network key, never the
+  address): after 30 in an hour, that network gets "too many group codes tried" for the rest of the hour, for every
+  code. Members of a real group reconnecting are never counted. A network shared by many phones (a resort's wifi, a
+  mobile carrier) shares the count.
+- One connection can be only one member, and one connection may send at most 20 messages in 10 seconds (the app sends
+  a position at most every 4 seconds); more are dropped.
+- Not done: codes are still 6 characters, and there is no per-member join secret (a bigger change to how joining works).
 
 ## Legal points to keep true
 

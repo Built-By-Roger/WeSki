@@ -232,6 +232,10 @@ Map help does not record tracks, so "tracks crossing a gap" can only show as off
   something, to name the nearest run. It never writes it.
 - Weekly reports: `tools/fixes/<id>.md`; fixes written by the weekly tool, with their evidence: `tools/fixes/<id>.json`.
 - When sending fails nothing is marked as sent, so the reports come again the next day.
+- A mountain that cannot be read (a store error, a scoring bug) is skipped and logged as `report digest: mountain
+  skipped`; the email names it at the end ("Could not be read today") and goes out for every other mountain. The skipped
+  mountain stays in `digest_due` and is tried again the next day (#211; before, one failing mountain stopped every email).
+- Scores use at most the newest 5,000 reports of the last 60 days at a mountain.
 - Reports from before this change are not in `digest_due`; a mountain's old reports appear in the first email after
   its next new report.
 
@@ -257,7 +261,8 @@ the error and marks nothing as sent.
 ## Checking it
 
 - `npx vitest run tests/map-reports.test.js`: grouping, scores, rating votes, the email text from fixtures, the Resend
-  request, and the job (nothing without the key or sender, one email per day, nothing marked when Resend refuses).
+  request, and the job (nothing without the key or sender, one email per day, nothing marked when Resend refuses, one failing
+  mountain skipped while the others are sent).
   `fetch` is replaced in the tests: Resend is never called.
 - `npx vitest run tests/map-evidence.test.js`: the on-run count (phone and server), per-day totals in the store (real
   SQLite), places, suggested fixes and their safety class, the weekly tool's report and hide writer, and the email's
