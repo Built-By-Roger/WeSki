@@ -739,4 +739,6 @@ export default {
   1744: 'Westalpen',
   1745: 'Pässe können in der Android-App noch nicht gekauft werden. Ein Pass, der schon auf deinem Konto ist, gilt hier nach der Anmeldung.',
   1746: 'Pässe können in der Android-App noch nicht gekauft werden.',
+  1747: 'Die Karte dieses Skigebiets wurde gerade aktualisiert. Verlasse es und öffne es erneut, um die Wegbeschreibung zu nutzen.',
+  1748: '{0}, Bewertung unbestätigt',
 };

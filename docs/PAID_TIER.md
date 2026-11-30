@@ -172,6 +172,11 @@ Durable Object, SQLite), `worker/index.js` (routes). Phone: `src/account.js`, th
   signed by the next, Apple's marker extensions on the intermediate and leaf, dates valid at signing, ES256 signature, bundle
   id and (in production) the app's Apple ID 6837861984. Sandbox transactions are accepted too: App Review and TestFlight
   buy in Apple's sandbox, against this same server. No Apple key or secret is needed.
+- Test purchases are not real passes (#225). Anything not from Apple's Production environment (TestFlight, Xcode, App
+  Review, all free) lasts one hour from its purchase (`SANDBOX_PASS_MS` in `worker/apple.js`): enough to check that
+  buying works, too short to use as a free pass. The Worker setting `APPLE_ALLOW_SANDBOX` (in both wrangler configs,
+  normally `"off"`) set to `"on"` gives test purchases their full length, for an App Review round that needs it; switch
+  it back after approval (`docs/PAYMENTS_SETUP.md` D8). Passes already recorded are not changed by flipping it.
 - Records (`applyApple` in `worker/stores.js`): `apple:<transactionId>` for a Day or Week Pass (adds up like the web);
   `apple:<originalTransactionId>` for a subscription's whole life (its end only moves forward, so late messages cannot
   shorten it; an upgrade turns it into Crew); a refund or revocation ends it. A purchase made for another account's token

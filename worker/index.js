@@ -3,7 +3,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
-import { applyMessage, publicState, newRoom, roomInfo, IDLE_MS } from './room.js';
+import { applyMessage, publicState, newRoom, roomInfo, IDLE_MS, touchDue } from './room.js';
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, refundFromEvent, sha256, SESSION_TTL_MS } from './accounts.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
 import { cleanSummary, cleanReport } from './evidence.js';
@@ -218,14 +218,14 @@ async function api(request, env, url, ctx) {
     // the iPhone app sends each purchase it makes or restores: Apple's signed transaction, checked here
     const b = await readJson(request, 20000);
     const tx = await verifyAppleJws(b?.jws);
-    const rec = tx && appleRecord(tx);
+    const rec = tx && appleRecord(tx, null, { allowSandbox: env.APPLE_ALLOW_SANDBOX === 'on' });
     if (!rec) return json({ error: 'not_apple' }, 400);
     const r = await accounts(env).appleFromApp(session(request), `apple-tx:${tx.transactionId}${tx.revocationDate ? ':r' : ''}`, tx.appAccountToken || null, rec);
     return json(r, r.ok ? 200 : r.error === 'signed_out' ? 401 : 409);
   }
   if (path === '/api/apple/notifications' && method === 'POST') {
     // App Store Server Notifications v2: renewals, upgrades, cancellations ending, refunds. Signed by Apple.
-    const n = await readNotification(await readJson(request, 100000));
+    const n = await readNotification(await readJson(request, 100000), { allowSandbox: env.APPLE_ALLOW_SANDBOX === 'on' });
     if (!n) return json({ error: 'Bad signature' }, 401);
     await accounts(env).appleFromApple(n.id, n.token, n.record);
     return json({ ok: true });
@@ -241,7 +241,10 @@ async function api(request, env, url, ctx) {
     return json(out);
   }
   const heat = path.match(/^\/api\/heat\/([a-z0-9-]{2,40})$/);
-  if (heat && method === 'GET') return json(await resortLog(env, heat[1]).heat());
+  if (heat && method === 'GET') {
+    if (!isKnownResort(heat[1])) return json({ error: 'unknown mountain' }, 404);
+    return json(await resortLog(env, heat[1]).heat());
+  }
   if (path === '/api/waits/now' && method === 'POST') {
     const w = cleanLive(await readJson(request, 2000));
     if (w.error) return json({ error: w.error }, 400);
@@ -264,9 +267,15 @@ async function api(request, env, url, ctx) {
     return json(out, out.ok ? 200 : 429);
   }
   const reps = path.match(/^\/api\/reports\/([a-z0-9-]{2,40})$/);
-  if (reps && method === 'GET') return json(await resortLog(env, reps[1]).reports());
+  if (reps && method === 'GET') {
+    if (!isKnownResort(reps[1])) return json({ error: 'unknown mountain' }, 404);
+    return json(await resortLog(env, reps[1]).reports());
+  }
   const probs = path.match(/^\/api\/reports\/([a-z0-9-]{2,40})\/problems$/);
-  if (probs && method === 'GET') return json(await resortLog(env, probs[1]).problems());
+  if (probs && method === 'GET') {
+    if (!isKnownResort(probs[1])) return json({ error: 'unknown mountain' }, 404);
+    return json(await resortLog(env, probs[1]).problems());
+  }
   return null;
 }
 
@@ -369,12 +378,13 @@ function serveStatic(request, url) {
 
 export class GroupRoom extends DurableObject {
   async load() {
-    if (this.room === undefined) this.room = (await this.ctx.storage.get('room')) || null;
+    if (this.room === undefined) { this.room = (await this.ctx.storage.get('room')) || null; this.savedTouched = this.room?.touched; }
     return this.room;
   }
 
   async save() {
     await this.ctx.storage.put('room', this.room);
+    this.savedTouched = this.room?.touched;
     await this.ctx.storage.setAlarm(Date.now() + IDLE_MS);
   }
 
@@ -446,7 +456,7 @@ export class GroupRoom extends DurableObject {
     if (res.changed) {
       await this.save();
       this.broadcast();
-    }
+    } else if (touchDue(room, this.savedTouched)) await this.save();   // keep the activity time
   }
 
   async webSocketClose(ws) {

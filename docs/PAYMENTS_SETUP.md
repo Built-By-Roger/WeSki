@@ -264,10 +264,15 @@ Do these once Part C is done. Claude builds the app side at the same time.
 - Claude: builds the Apple purchase into the app, a TestFlight build arrives, and gives you review screenshots and
   notes for D2 and D3.
 - You: in the TestFlight app buy each pass (free in TestFlight), check the website shows the pass when signed in with the
-  same SkiWithMe account, try **Restore purchases** (asks Apple again for passes bought with this Apple account, e.g.
+  same SkiWithMe account (a test purchase lasts **one hour**, #225: see the note below), try **Restore purchases** (asks Apple again for passes bought with this Apple account, e.g.
   after a new phone) and **Manage subscription** (opens Apple's own screen to cancel or change Season or Crew).
 - Then: the passes are submitted together with the first App Store version of the app (the first in-app purchases
   must go to review with an app version).
+- **Test purchases last one hour (#225).** TestFlight, Xcode and App Review purchases are free (Apple's sandbox), so
+  the server gives them one hour, not a real Day, Week or yearly pass. One hour is normally enough for App Review to
+  see a purchase work. If Apple's reviewers ask for longer, set `APPLE_ALLOW_SANDBOX` to `"on"` in
+  `wrangler.assets.jsonc` (a small pull request, merged before the review), and back to `"off"` once the version is
+  approved. While it is on, every tester's free purchase is a full pass.
 
 ---
 
