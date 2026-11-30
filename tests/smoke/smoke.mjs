@@ -98,8 +98,10 @@ try {
   await stops.first().focus();
   const at = () => page.evaluate(() => { const a = globalThis.document.activeElement; return a.dataset.act ? `${a.dataset.act} ${a.dataset.d || ''}` : a.dataset.row; });
   const before = await at();
-  await page.keyboard.press('ArrowUp');
-  if ((await at()) === before) throw new Error('ArrowUp did not move inside the Forecast grid');
+  // the first day's cell holds the Tab stop; without weather data (no server here) there is no date row above it,
+  // so move left, towards the row header
+  await page.keyboard.press('ArrowLeft');
+  if ((await at()) === before) throw new Error('ArrowLeft did not move inside the Forecast grid');
   if ((await stops.count()) !== 1) throw new Error('after an arrow key the Forecast grid no longer has exactly one Tab stop');
   await page.locator('.fc-actions [data-act="fc-add"]').click();
   await page.locator('#fc-q').waitFor({ state: 'visible', timeout: 15000 });
