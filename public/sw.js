@@ -91,6 +91,7 @@ self.addEventListener('fetch', (event) => {
     if (RESORT_DATA.test(url.pathname) && req.cache === 'reload') {
       // Asked for the newest copy ("Download again", or a map found older than its directions data): the server
       // first, and keep what it sends; the saved copy only with no signal.
+      const cache = await caches.open(DATA);
       try {
         const res = await fetch(req);
         if (res.ok) await cache.put(url.pathname, res.clone());
