@@ -742,4 +742,5 @@ export default {
   1747: 'La carte de cette montagne vient d’être mise à jour. Quittez-la puis rouvrez la montagne pour utiliser l’itinéraire.',
   1748: '{0}, niveau non confirmé',
   1749: 'Trop de codes de groupe ont été essayés depuis ce réseau. Réessayez dans une heure.',
+  1750: 'Afficher {0} de plus',
 };

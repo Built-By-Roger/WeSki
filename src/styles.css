@@ -1049,3 +1049,6 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
   #rotate svg { animation: none !important; }
   #pocket.holding i { transition-duration: 1.5s !important; }
 }
+/* "Show more" under a long mountain list (the first 50 are drawn, src/listpage.js) */
+#resort-list .list-more { display: block; width: 100%; margin: 6px 0 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--edge2);
+  background: transparent; color: var(--teal); font: inherit; font-weight: 700; cursor: pointer; }

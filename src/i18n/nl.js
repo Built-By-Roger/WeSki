@@ -742,4 +742,5 @@ export default {
   1747: 'De kaart van deze berg is net bijgewerkt. Verlaat de berg en open hem opnieuw om de routebeschrijving te gebruiken.',
   1748: '{0}, moeilijkheid onbevestigd',
   1749: 'Er zijn te veel groepscodes geprobeerd vanaf dit netwerk. Probeer het over een uur opnieuw.',
+  1750: 'Nog {0} tonen',
 };
