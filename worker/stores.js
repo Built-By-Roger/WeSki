@@ -482,9 +482,10 @@ export class ResortLog extends DurableObject {
     return [...this.sql.exec('SELECT id, at, kind, x, y, ref, name, text, status, lat, lon, should, scale, about FROM reports ORDER BY id DESC LIMIT 500')];
   }
 
-  /** Reports young enough to count towards a confidence score, with the fields scoring needs (kept inside the server). */
+  /** Reports young enough to count towards a confidence score, with the fields scoring needs (kept inside the server).
+   *  The newest 5,000 when there are more (scoring sorts them by time itself). */
   scoringReports(now) {
-    return [...this.sql.exec('SELECT id, at, kind, x, y, ref, name, text, status, dev, near, run, lat, lon, should, scale, about FROM reports WHERE at >= ? ORDER BY id LIMIT 5000',
+    return [...this.sql.exec('SELECT id, at, kind, x, y, ref, name, text, status, dev, near, run, lat, lon, should, scale, about FROM reports WHERE at >= ? ORDER BY id DESC LIMIT 5000',
       now - CONFIDENCE.fadeDays * 86400e3)];
   }
 
