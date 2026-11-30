@@ -239,7 +239,10 @@ async function api(request, env, url, ctx) {
     return json(out);
   }
   const heat = path.match(/^\/api\/heat\/([a-z0-9-]{2,40})$/);
-  if (heat && method === 'GET') return json(await resortLog(env, heat[1]).heat());
+  if (heat && method === 'GET') {
+    if (!isKnownResort(heat[1])) return json({ error: 'unknown mountain' }, 404);
+    return json(await resortLog(env, heat[1]).heat());
+  }
   if (path === '/api/waits/now' && method === 'POST') {
     const w = cleanLive(await readJson(request, 2000));
     if (w.error) return json({ error: w.error }, 400);
@@ -262,9 +265,15 @@ async function api(request, env, url, ctx) {
     return json(out, out.ok ? 200 : 429);
   }
   const reps = path.match(/^\/api\/reports\/([a-z0-9-]{2,40})$/);
-  if (reps && method === 'GET') return json(await resortLog(env, reps[1]).reports());
+  if (reps && method === 'GET') {
+    if (!isKnownResort(reps[1])) return json({ error: 'unknown mountain' }, 404);
+    return json(await resortLog(env, reps[1]).reports());
+  }
   const probs = path.match(/^\/api\/reports\/([a-z0-9-]{2,40})\/problems$/);
-  if (probs && method === 'GET') return json(await resortLog(env, probs[1]).problems());
+  if (probs && method === 'GET') {
+    if (!isKnownResort(probs[1])) return json({ error: 'unknown mountain' }, 404);
+    return json(await resortLog(env, probs[1]).problems());
+  }
   return null;
 }
 
