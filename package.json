@@ -10,7 +10,7 @@
     "test": "vitest run",
     "lint": "eslint .",
     "smoke": "node tests/smoke/smoke.mjs && node tests/smoke/start.mjs && node tests/smoke/sheet.mjs && node tests/smoke/freetier.mjs",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "npm run build && wrangler deploy -c wrangler.assets.jsonc",
     "worker:dev": "npm run build && wrangler dev"
   },
   "dependencies": {
