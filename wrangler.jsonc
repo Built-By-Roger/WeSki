@@ -25,7 +25,10 @@
   // Launch switches. PAYWALL "on" makes creating groups, directions, the full Forecast, saved days and offline downloads need a pass.
   // Secrets (set by the owner in the Cloudflare dashboard, never in this file): RESEND_API_KEY,
   // PADDLE_WEBHOOK_SECRET. See docs/PAID_TIER.md.
+  // APPLE_ALLOW_SANDBOX "on" gives App Store test purchases (TestFlight, App Review) their full length; "off" (normal)
+  // gives them one hour, so a free test purchase is never a real pass (#225, "Apple in-app purchases" in docs/PAID_TIER.md).
   "vars": {
+    "APPLE_ALLOW_SANDBOX": "off",
     "PAYWALL": "on",
     "MAIL_FROM": "",
     "PADDLE_ENV": "sandbox",

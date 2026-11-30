@@ -216,14 +216,14 @@ async function api(request, env, url, ctx) {
     // the iPhone app sends each purchase it makes or restores: Apple's signed transaction, checked here
     const b = await readJson(request, 20000);
     const tx = await verifyAppleJws(b?.jws);
-    const rec = tx && appleRecord(tx);
+    const rec = tx && appleRecord(tx, null, { allowSandbox: env.APPLE_ALLOW_SANDBOX === 'on' });
     if (!rec) return json({ error: 'not_apple' }, 400);
     const r = await accounts(env).appleFromApp(session(request), `apple-tx:${tx.transactionId}${tx.revocationDate ? ':r' : ''}`, tx.appAccountToken || null, rec);
     return json(r, r.ok ? 200 : r.error === 'signed_out' ? 401 : 409);
   }
   if (path === '/api/apple/notifications' && method === 'POST') {
     // App Store Server Notifications v2: renewals, upgrades, cancellations ending, refunds. Signed by Apple.
-    const n = await readNotification(await readJson(request, 100000));
+    const n = await readNotification(await readJson(request, 100000), { allowSandbox: env.APPLE_ALLOW_SANDBOX === 'on' });
     if (!n) return json({ error: 'Bad signature' }, 401);
     await accounts(env).appleFromApple(n.id, n.token, n.record);
     return json({ ok: true });
