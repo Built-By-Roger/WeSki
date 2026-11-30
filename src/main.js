@@ -276,8 +276,9 @@ async function loadGraph(id) {
   if (R.graph) { S.router = new Router(R, S.geo); return; }        // local preview: the map file still holds it
   try {
     // a group member without a pass gets it through the group, for meeting points
-    const g = S.group?.code && !acct.hasPass() ? `?g=${encodeURIComponent(S.group.code)}&m=${encodeURIComponent(S.profile.id)}` : '';
-    const r = await fetch(`/data/${id}/graph.json${g}`, { credentials: 'same-origin' });
+    // (in headers, not the address, so server logs never hold the group code and member id)
+    const headers = S.group?.code && !acct.hasPass() ? { 'x-group': S.group.code, 'x-member': S.profile.id } : {};
+    const r = await fetch(`/data/${id}/graph.json`, { credentials: 'same-origin', headers });
     if (r.status === 402) { S.router = null; S.graphLocked = true; return; }
     if (!r.ok) throw new Error(String(r.status));
     const graph = await r.json();

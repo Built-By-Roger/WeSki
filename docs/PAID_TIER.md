@@ -108,7 +108,8 @@ when the terms change), after 365 days, or when the record is missing. Signed-in
     (`vite.config.js`). The Worker returns 402 for `/data/<id>/graph.json` unless the request carries a session cookie
     of an account with an active pass. Without the graph the phone cannot compute routes.
   - Creating groups (`POST /api/groups` returns 402).
-  - Exception: `graph.json?g=<group code>&m=<member id>` is served when that member id is in that group and the group
+  - Exception: `graph.json` with the headers `x-group: <group code>` and `x-member: <member id>` (since #228; before,
+    `?g=<code>&m=<id>` in the address, which logs can record and which is still read for phones not yet updated) is served when that member id is in that group and the group
     is on that mountain (`GroupRoom.isMember`), so free members get meeting points and directions to friends. Every
     group was created by someone with a pass. The phone allows only those routes (`needRouter('group')`); directions
     to places and pins with that copy are a phone-only gate, and leaving the group drops the copy.
@@ -129,6 +130,10 @@ email opens Safari, which does not share sign-ins with the app added to the home
 per hour, 20 per network per hour, 5 wrong codes end a code, 10 wrong codes per address per day. Sessions are a random
 256-bit cookie (`sw_session`, HttpOnly, Secure, SameSite=Lax); only its SHA-256 is stored; 180
 days unused signs out.
+The emailed link (`/api/auth/finish?t=`) opens a page naming the account ("You will be signed in as ...") with a
+Sign in button; only the button's POST uses up the link and signs in (#228, 2026-11-30). So an email scanner opening
+the link no longer burns it, and nobody is signed in to another person's account by a link they were sent without
+seeing whose account it is.
 
 Account sharing (owner, 2026-11-24, issue #134). Sign-in stays an emailed code, not a password: a password can be
 passed on once and works for ever, while every new sign-in with a code needs the owner to forward a fresh code.

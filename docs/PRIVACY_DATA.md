@@ -132,7 +132,10 @@ sets the secret with `npx wrangler secret put ARCHIVE_ADMIN_SECRET -c wrangler.a
 Public notes: mountain, place (map grid metres, and its lat/lon since 2026-11-24), run or lift at that place (its
 OpenStreetMap id or `lift:<id or name>`, and its name), kind, for a wrong rating the rating it should be (`should`,
 `scale`, since 2026-11-24), text (contact details stripped), time. No account or address is stored with them. 10 a day per network. Listed at
-`GET /api/reports/<id>`. To review: the daily email and `tools/reports.py` (see `docs/MAP_REPORTS.md`), check each
+`GET /api/reports/<id>`, with the place rounded to about 20 m (map metres to 20 m, lat/lon to 0.0002 degrees) and the time
+to the day (UTC), since 2026-11-30 (#228): with no pin dropped the place is the reporter's own position, so the exact
+place and second are no longer public. The problem list (`/problems`) is rounded the same way (its place and `latest`).
+The owner's daily email keeps the exact values. To review: the daily email and `tools/reports.py` (see `docs/MAP_REPORTS.md`), check each
 against the trail map and photos, fix, then mark it done (status column).
 
 Added 2026-11-24 for the confidence scores (#112), kept on the server and never in the public list:
