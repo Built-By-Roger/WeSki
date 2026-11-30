@@ -285,6 +285,8 @@ export class Accounts extends DurableObject {
         p.account, ...ONE_OFF, p.starts);
       if (prev?.e) p = { ...p, starts: prev.e, ends: prev.e + (p.ends - p.starts) };
     }
+    // a message for an account that no longer exists (deleted, #209) is ignored: no purchase row without an account
+    if (p && !this.one('SELECT id FROM accounts WHERE id = ?', p.account)) return true;
     if (p && (!before || before.account === p.account)) {
       this.sql.exec('INSERT OR REPLACE INTO purchases (id, account, plan, status, starts, ends, sub, updated, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
         p.id, p.account, p.plan, p.status, p.starts, p.ends, p.sub, Date.now(), p.at || null);
@@ -391,13 +393,25 @@ export class Accounts extends DurableObject {
     if (session) this.sql.exec('DELETE FROM sessions WHERE hash = ?', await sha256(session));
   }
 
-  /** Delete the account and everything stored about it (purchase records are kept by Paddle, the seller). */
+  /** The website (Paddle) subscriptions of the signed-in account that may still charge: [sub_...], or null when signed
+   *  out. Deleting the account cancels these first (#209). App Store subscriptions are not listed: only the person can
+   *  cancel those, in the iPhone's settings. */
+  async paddleSubs(session) {
+    const id = await this.accountFor(session);
+    if (!id) return null;
+    return this.rows(`SELECT DISTINCT sub FROM purchases WHERE account = ? AND sub LIKE 'sub\\_%' ESCAPE '\\' AND status IN ('active', 'trialing', 'past_due', 'paused')`, id)
+      .map((r) => r.sub);
+  }
+
+  /** Delete the account and everything stored about it (purchase records are kept by Paddle, the seller). Its website
+   *  subscriptions are cancelled first (worker/index.js); later Paddle messages for it are ignored (applyPurchase). */
   async deleteAccount(session) {
     const id = await this.accountFor(session);
     if (!id) return false;
     const acc = this.one('SELECT email FROM accounts WHERE id = ?', id);
-    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
+    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
     this.sql.exec('DELETE FROM crew WHERE email = ?', acc.email);
+    this.sql.exec('DELETE FROM logins WHERE email = ?', acc.email);
     return true;
   }
 }
