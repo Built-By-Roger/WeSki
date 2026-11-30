@@ -1,7 +1,8 @@
 // Map Studio (docs/MAP_STUDIO.md): the edit rules, and the server side with a pretend map bucket and GitHub.
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { createHash } from 'node:crypto';
 import { applyEdits, describeEdit } from '../src/studio/apply.js';
+import { createDraftSaver } from '../src/studio/draft.js';
 import { studioResponse, publish, undo, getStatus } from '../worker/studio.js';
 import r2 from '../public/data/r2.json';
 
@@ -196,5 +197,88 @@ describe('Map Studio server', () => {
     expect((await call(env, `/api/studio/${ID}/trailmap/map.png`)).headers.get('content-type')).toBe('image/png');
     expect((await call(env, `/api/studio/${ID}/trailmap/map.png`, { owner: null })).status).toBe(404);
     expect((await call(env, `/api/studio/${ID}/trailmap/..%2Fx.exe`, { method: 'PUT', body: 'x' })).status).toBe(400);
+  });
+});
+
+describe('Map Studio draft (#210)', () => {
+  afterEach(() => vi.useRealTimers());
+  /** A pretend server: each PUT waits until the test lets it answer. */
+  function server() {
+    const sent = [], open = [];
+    const put = (id, edits) => new Promise((ok, no) => { sent.push({ id, edits }); open.push({ ok, no }); });
+    return { sent, open, put };
+  }
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+
+  it('keeps the mountain and edits from when the change was made, even if the page moves on', async () => {
+    vi.useFakeTimers();
+    const srv = server();
+    const d = createDraftSaver({ put: srv.put });
+    const edits = [{ op: 'rating', name: 'A', d: 2 }];
+    d.soon('stowe', edits);
+    edits.length = 0;                                   // the page replaces its list with the next mountain's
+    await vi.advanceTimersByTimeAsync(1300);
+    expect(srv.sent).toEqual([{ id: 'stowe', edits: [{ op: 'rating', name: 'A', d: 2 }] }]);
+  });
+
+  it('flush sends at once and waits; a failed send keeps the mountain unsaved until a later one works', async () => {
+    const srv = server();
+    const errors = [];
+    const d = createDraftSaver({ put: srv.put, onError: (e) => errors.push(e) });
+    d.soon('stowe', [{ op: 'x' }]);
+    expect(d.unsaved('stowe')).toBe(true);
+    expect(d.pending()).toEqual({ id: 'stowe', edits: [{ op: 'x' }] });
+    const f = d.flush();
+    await tick();
+    expect(srv.sent.length).toBe(1);                    // sent without waiting for the timer
+    expect(d.unsaved('stowe')).toBe(true);              // still under way
+    srv.open[0].no(new Error('offline'));
+    expect(await f).toBe(false);
+    expect(errors.length).toBe(1);
+    expect(d.unsaved('stowe')).toBe(true);
+    expect(d.unsaved('vail')).toBe(false);
+    d.soon('stowe', [{ op: 'x' }, { op: 'y' }]);
+    const g = d.flush();
+    await tick();
+    srv.open[1].ok();
+    expect(await g).toBe(true);
+    expect(d.unsaved('stowe')).toBe(false);
+  });
+
+  it('forget drops a failed mountain the owner chose to leave', async () => {
+    const d = createDraftSaver({ put: async () => { throw new Error('no'); } });
+    d.soon('stowe', [{ op: 'x' }]);
+    expect(await d.flush()).toBe(false);
+    d.forget('stowe');
+    expect(d.unsaved('stowe')).toBe(false);
+    expect(await d.flush()).toBe(true);
+  });
+
+  it('sends go in order, and waitFor holds later sends until a Save has answered', async () => {
+    const srv = server();
+    const d = createDraftSaver({ put: srv.put });
+    let answer;
+    const save = new Promise((r) => { answer = r; });
+    d.waitFor(save);
+    d.soon('stowe', [{ op: 'late' }]);
+    const f = d.flush();
+    await tick();
+    expect(srv.sent).toEqual([]);                       // not before the save
+    answer();
+    await tick(); await tick();
+    expect(srv.sent).toEqual([{ id: 'stowe', edits: [{ op: 'late' }] }]);
+    srv.open[0].ok();
+    expect(await f).toBe(true);
+  });
+
+  it('cancel forgets a send that has not started', async () => {
+    vi.useFakeTimers();
+    const srv = server();
+    const d = createDraftSaver({ put: srv.put });
+    d.soon('stowe', [{ op: 'x' }]);
+    d.cancel();
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(srv.sent).toEqual([]);
+    expect(d.pending()).toBeNull();
   });
 });
