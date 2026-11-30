@@ -43,7 +43,59 @@ describe('NWS adapter on a recorded Stowe response', () => {
     expect(res.hours.summit[i].filled).toBe(false);
     expect(res.summit.hourly.time).toHaveLength(168);
     expect(res.summit.daily.time).toHaveLength(7);
-    expect(Object.keys(res).sort()).toEqual(['alerts', 'ageHours', 'base', 'family', 'fetchedAt', 'gridElevation', 'hours', 'issuedAt', 'model', 'resolutionKm', 'source', 'stale', 'summit'].sort());
+    expect(Object.keys(res).sort()).toEqual(['alerts', 'ageHours', 'base', 'family', 'fetchedAt', 'fillSource', 'gridElevation', 'hours', 'issuedAt', 'model', 'resolutionKm', 'source', 'stale', 'summit'].sort());
+  });
+
+  // Issue #205: the service's amounts end after about 72 hours (14 six-hour values in this capture); days 4 to 7 must
+  // not read as dry. The capture's temperature, wind and sky cover end early too.
+  const RESORT = { id: 'stowe', top: 1116, base: 399 };
+  const scored = (res) => scoreForecast(RESORT, { summit: res.summit, base: res.base, alerts: res.alerts }, { today: res.summit.daily.time[0] });
+
+  it('leaves days 4 to 7 unknown, not dry, past the precipitation horizon when MET Norway is not there', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    answer([...nwsRoutes, ['locationforecast', new Response('down', { status: 503 })]]);
+    const res = await forecast(new URL(STOWE), NOW);
+    expect(res.fillSource).toBe(null);
+    const end = Date.parse('2026-11-25T12:00:00Z'); // end of the last six-hour amount
+    const last = (end - res.hours.grid[0]) / HOUR;
+    expect(res.hours.summit[last - 1].snow).not.toBe(null);
+    expect(res.hours.summit.slice(last).every((h) => h.snow === null && h.rain === null && h.code === null)).toBe(true);
+    for (const site of [res.summit, res.base]) {
+      expect(site.daily.time.slice(3)).toEqual(['2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28']);
+      expect(site.daily.snowfall_sum.slice(0, 3).every(Number.isFinite)).toBe(true);
+      expect(site.daily.snowfall_sum.slice(3)).toEqual([null, null, null, null]);
+      expect(site.daily.rain_sum.slice(3)).toEqual([null, null, null, null]);
+      expect(site.daily.weather_code.slice(4)).toEqual([null, null, null]);
+      expect(site.hourly.snowfall.slice(last).every((x) => x === null)).toBe(true);
+    }
+    // the scores never treat those days as dry ski days: they have no score
+    const days = scored(res).days;
+    expect(days.slice(4).map((d) => d.status)).toEqual(['insufficient', 'insufficient', 'insufficient']);
+    expect(days.slice(4).every((d) => d.score === null)).toBe(true);
+    expect(days[0].status === 'ok' || days[1].status === 'ok').toBe(true);
+  });
+
+  it('takes days 4 to 7 from MET Norway past the US service\'s horizon, and says so', async () => {
+    answer([...nwsRoutes, ['locationforecast', zermatt]]);
+    const res = await forecast(new URL(STOWE), NOW);
+    expect(res).toMatchObject({ source: 'nws', fillSource: 'met' });
+    const end = Date.parse('2026-11-25T12:00:00Z');
+    const last = (end - res.hours.grid[0]) / HOUR;
+    const h = res.hours.summit;
+    expect(h.every((x) => x.snow != null && x.rain != null && x.code != null && x.t != null && x.wind != null)).toBe(true);
+    expect(h.slice(last).every((x) => x.filled)).toBe(true); // never recorded in the history
+    // the US service's own hours are untouched
+    const p = nwsGrid.grid.properties;
+    const firstSnow = p.snowfallAmount.values.find((v) => Date.parse(v.validTime.split('/')[0]) >= res.hours.grid[0]);
+    const i = (Date.parse(firstSnow.validTime.split('/')[0]) - res.hours.grid[0]) / HOUR;
+    expect(h[i].snow).toBeCloseTo(firstSnow.value / 10 / 6, 6);
+    // days 4 to 7: totals are the MET Norway hours, and days 5 to 7 are scored
+    for (const site of [res.summit, res.base]) expect(site.daily.snowfall_sum.slice(3).every(Number.isFinite)).toBe(true);
+    const day = (k) => res.hours.grid.map((ms, j) => [res.summit.hourly.time[j].slice(0, 10), h[j]]).filter(([d]) => d === res.summit.daily.time[k]);
+    expect(res.summit.daily.snowfall_sum[5]).toBeCloseTo(day(5).reduce((n, [, x]) => n + x.snow, 0), 6);
+    expect(res.summit.daily.snowfall_sum.slice(3).some((x) => x > 0)).toBe(true); // the MET capture has snow those days
+    const days = scored(res).days;
+    expect(days.slice(4).every((d) => d.status === 'ok')).toBe(true);
   });
 
   it('falls back to MET Norway when the US service fails, and says which model answered', async () => {
