@@ -1,6 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "skiwithme",
+  // Local development only (`npm run worker:dev`). The live Worker is deployed from wrangler.assets.jsonc
+  // (`npm run deploy`, .github/workflows/deploy.yml). This file has its own Worker name so that a plain
+  // `wrangler deploy` can never replace the live app with these test-mode settings (#212).
+  "name": "skiwithme-local",
   "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
   "workers_dev": true,
