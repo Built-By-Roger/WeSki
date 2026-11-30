@@ -1,0 +1,106 @@
+name: Android beta
+# Builds the Android app from the same code as the iPhone app (ios-beta/, prepared with --android), starts it on an
+# emulated phone and keeps the app file and a screenshot. Nothing is uploaded to Google Play yet: that needs the
+# Play developer account and an upload key (secrets ANDROID_KEYSTORE_BASE64 and friends).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'ios-beta/**'
+      - 'package*.json'
+      - 'vite.config.js'
+      - 'tools/heights_pack.mjs'
+      - '.github/workflows/android-beta.yml'
+  pull_request:
+    paths:
+      - 'ios-beta/**'
+      - '.github/workflows/android-beta.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: skiwithme-android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - name: Package the app and configure the Android project
+        run: |
+          npm ci --prefix ios-beta --no-audit --no-fund
+          node ios-beta/prepare.mjs --android
+          npm run build:assets
+          mv dist ios-beta/www
+          cd ios-beta
+          npx --no-install cap add android
+          python3 -m venv "$RUNNER_TEMP/icon-tools"
+          "$RUNNER_TEMP/icon-tools/bin/pip" install Pillow
+          "$RUNNER_TEMP/icon-tools/bin/python" configure_android.py
+      - name: Build for Android (test version anyone can install)
+        working-directory: ios-beta/android
+        run: |
+          ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/SkiWithMe-test.apk"
+      - name: Build the Play Store file (only once the upload key exists)
+        working-directory: ios-beta/android
+        shell: bash
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE:-}" ]; then echo 'No upload key yet: skipping the Play Store file.'; exit 0; fi
+          umask 077
+          key=$(mktemp "$RUNNER_TEMP/upload-key.XXXXXX")
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$KEYSTORE" | base64 -d > "$key"
+          unset KEYSTORE
+          ANDROID_KEYSTORE="$key" ./gradlew --no-daemon bundleRelease
+          cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/SkiWithMe-play.aab"
+      - name: Allow the emulator to use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Launch on an emulated Android phone
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            adb install "$RUNNER_TEMP/SkiWithMe-test.apk"
+            adb shell am start -W -n app.builtbyroger.skiwithme/.MainActivity
+            sleep 30
+            adb exec-out screencap -p > "$RUNNER_TEMP/SkiWithMe-android-launch.png"
+            adb shell pidof app.builtbyroger.skiwithme
+            adb logcat -d -s Capacitor:* Capacitor/Console:* chromium:* AndroidRuntime:E | tail -n 120 > "$RUNNER_TEMP/SkiWithMe-android-log.txt" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SkiWithMe-android
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/SkiWithMe-test.apk
+            ${{ runner.temp }}/SkiWithMe-play.aab
+            ${{ runner.temp }}/SkiWithMe-android-launch.png
+            ${{ runner.temp }}/SkiWithMe-android-log.txt

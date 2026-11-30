@@ -47,18 +47,18 @@ The full rules are in issue #1 and the spec.
 
 | # | Item | Depends on | Suggested owner |
 | --- | --- | --- | --- |
-| [#1](https://github.com/cjmcg10-lab/WeSki/issues/1) | Tracking issue: scoring model, rules, acceptance test | | both |
-| [#2](https://github.com/cjmcg10-lab/WeSki/issues/2) | Phase 1: scoring engine and tests | | scoring and data |
-| [#3](https://github.com/cjmcg10-lab/WeSki/issues/3) | Phase 2: calendar and day view on the 60 resorts (first usable version) | #2 | screens |
-| [#4](https://github.com/cjmcg10-lab/WeSki/issues/4) | Phase 3: worldwide catalog and search | #3 | screens |
-| [#5](https://github.com/cjmcg10-lab/WeSki/issues/5) | Phase 4: snow history, confidence and forecast archive | #2, #3 | scoring and data |
-| [#6](https://github.com/cjmcg10-lab/WeSki/issues/6) | Phase 5: provisional mountains by map pin | #4 | screens |
-| [#7](https://github.com/cjmcg10-lab/WeSki/issues/7) | Phase 6: trip planner | #4, #5 | screens |
-| [#8](https://github.com/cjmcg10-lab/WeSki/issues/8) | Phase 7: more weather sources and ensemble ranges | #5 | scoring and data |
-| [#9](https://github.com/cjmcg10-lab/WeSki/issues/9) | Phase 8: calibrate the scores | #5 | scoring and data |
-| [#10](https://github.com/cjmcg10-lab/WeSki/issues/10) | Operating hours, closures, lift holds and grooming reports | #2 | scoring and data |
-| [#11](https://github.com/cjmcg10-lab/WeSki/issues/11) | Offline use and caching | #3 | screens |
-| [#12](https://github.com/cjmcg10-lab/WeSki/issues/12) | Final acceptance test and handover write-up | all above | both |
+| [#1](https://github.com/Built-By-Roger/WeSki/issues/1) | Tracking issue: scoring model, rules, acceptance test | | both |
+| [#2](https://github.com/Built-By-Roger/WeSki/issues/2) | Phase 1: scoring engine and tests | | scoring and data |
+| [#3](https://github.com/Built-By-Roger/WeSki/issues/3) | Phase 2: calendar and day view on the 60 resorts (first usable version) | #2 | screens |
+| [#4](https://github.com/Built-By-Roger/WeSki/issues/4) | Phase 3: worldwide catalog and search | #3 | screens |
+| [#5](https://github.com/Built-By-Roger/WeSki/issues/5) | Phase 4: snow history, confidence and forecast archive | #2, #3 | scoring and data |
+| [#6](https://github.com/Built-By-Roger/WeSki/issues/6) | Phase 5: provisional mountains by map pin | #4 | screens |
+| [#7](https://github.com/Built-By-Roger/WeSki/issues/7) | Phase 6: trip planner | #4, #5 | screens |
+| [#8](https://github.com/Built-By-Roger/WeSki/issues/8) | Phase 7: more weather sources and ensemble ranges | #5 | scoring and data |
+| [#9](https://github.com/Built-By-Roger/WeSki/issues/9) | Phase 8: calibrate the scores | #5 | scoring and data |
+| [#10](https://github.com/Built-By-Roger/WeSki/issues/10) | Operating hours, closures, lift holds and grooming reports | #2 | scoring and data |
+| [#11](https://github.com/Built-By-Roger/WeSki/issues/11) | Offline use and caching | #3 | screens |
+| [#12](https://github.com/Built-By-Roger/WeSki/issues/12) | Final acceptance test and handover write-up | all above | both |
 
 Suggested split: one person owns scoring and data, the other owns the screens. They meet at the scoring engine's
 output shape, which #2 writes down first in `docs/FORECAST_SCORING.md`.

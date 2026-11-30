@@ -737,4 +737,6 @@ export default {
   1742: 'Pyrénées',
   1743: 'Dolomites',
   1744: 'Alpes occidentales',
+  1745: 'Les forfaits ne peuvent pas encore être achetés dans l\'application Android. Un forfait déjà sur votre compte fonctionne ici une fois connecté.',
+  1746: 'Les forfaits ne peuvent pas encore être achetés dans l\'application Android.',
 };

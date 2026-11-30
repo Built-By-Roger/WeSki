@@ -1,10 +1,13 @@
 // Adapt a clean checkout for a bundled beta. Only the temporary CI checkout is edited.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import process from 'node:process';
 function replace(path, before, after) {
   const text = readFileSync(path, 'utf8');
   if (text.split(before).length !== 2) throw Error('Review iOS integration at ' + path + ': ' + before);
   writeFileSync(path, text.replace(before, () => after));
 }
+// `node ios-beta/prepare.mjs --android` prepares the Android app: the same edits, plus the few below marked android.
+const android = process.argv.includes('--android');
 const main = 'src/main.js';
 replace(main,"import { Locator } from './location.js';","import { PhoneLocator as Locator } from '../ios-beta/native.js';");
 replace(main,'function renderChrome() {','function renderChrome() {\n  S.loc?.setBackground(Boolean(S.session || S.sharing || S.nav));');
@@ -15,7 +18,15 @@ replace(main,"location.origin, S.group.code","'https://skiwithme.builtbyroger.ap
 replace('src/group.js','new WebSocket(`${proto}://${location.host}/api/groups/${this.code}/ws`)','new WebSocket(`wss://skiwithme.builtbyroger.app/api/groups/${this.code}/ws`)');
 replace('src/account.js','export const setSimFree = (on) => { simFree = !!on; };','export const setSimFree = () => { simFree = false; };');
 // Inside the iPhone app passes are bought through Apple only (ios-beta/native.js): Paddle's checkout must never open.
-replace('src/account.js','const c = config();',"throw new Error('Passes are bought through the App Store in the iPhone app.');");
+replace('src/account.js','const c = config();',android ? "throw new Error('Passes cannot be bought in the Android app yet.');" : "throw new Error('Passes are bought through the App Store in the iPhone app.');");
+if (android) {
+  // No Google Play billing yet, and Paddle must never open inside the app: the pass screen shows the plans without Buy
+  // buttons. A pass already on the account works after signing in.
+  replace(main, 'const canBuy = store ? true : !!c.paddle;', 'const canBuy = false;');
+  replace(main, "'Payments open with the paid launch.'", "'Passes cannot be bought in the Android app yet. A pass already on your account works here after you sign in.'");
+  // The app's files are inside the app, so the website's service worker (updates, offline copies) must not run.
+  replace(main, "'serviceWorker' in navigator && location.protocol === 'https:'", 'false');
+}
 // The testing switches (simulated location, simulate free tier) are left out by src/main.js itself outside the preview.
 replace(main, "v.querySelector('iframe').src = href;", "v.querySelector('iframe').src = href.replace(/^(\\/(?:legal\\/[a-z]+|about))(?=$|#)/, '$1.html');");
 const withHtml = text => text.replace(/href="(\/legal\/[a-z]+|\/about)(#[^"]*)?"/g, 'href="$1.html$2"');
