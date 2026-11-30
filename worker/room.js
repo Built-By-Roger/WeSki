@@ -1,6 +1,14 @@
 // Pure group-room logic (no Cloudflare APIs) so it can be unit tested.
 export const MAX_MEMBERS = 20;
 export const IDLE_MS = 12 * 60 * 60 * 1000; // rooms are wiped after 12 h without activity
+// Messages one socket may send in MSG_WINDOW_MS; more are dropped unanswered. The app sends a position at most every
+// 4 s, a ping every 25 s and a few messages on connecting, so 20 in 10 s is far above any real phone.
+export const MSG_PER_WINDOW = 20;
+export const MSG_WINDOW_MS = 10000;
+// Group-code lookups and connections that find no group, per network (worker/index.js, a daily-changing network key):
+// once this many misses in an hour, that network gets 429 until the hour is up. Typing a code wrong a few times is
+// fine; guessing codes is slowed to a crawl (#223).
+export const GROUP_MISSES_PER_HOUR = 30;
 // Messages that change nothing (pings, positions while sharing is paused) still count as activity: the time of the last
 // one is written to storage at most this often, so a group that is only pinging is not wiped after the room sleeps.
 export const TOUCH_SAVE_MS = 60 * 60 * 1000;
@@ -24,6 +32,8 @@ export function applyMessage(room, memberId, msg, now) {
   if (msg.t === 'hello') {
     const id = clean(msg.id, 40);
     if (!/^[A-Za-z0-9_-]{8,40}$/.test(id)) return { error: 'bad_id', message: 'Bad member id', close: true };
+    // one socket is one member: a second id on the same connection could fill the group with made-up members
+    if (memberId && id !== memberId) return { error: 'one_id', message: 'One member per connection' };
     const existing = room.members[id];
     // A display name is optional: without one you are "Skier 1", "Skier 2"…
     let name = clean(msg.name, 20) || (existing && /^Skier \d+$/.test(existing.name) ? existing.name : '');
@@ -122,10 +132,18 @@ export function publicState(room, onlineIds, now) {
 }
 
 /**
- * What a phone may learn before joining, from the code alone: the group's mountain, and for
- * older groups with no mountain recorded, the newest shared position so the phone can find it.
+ * What a phone may learn before joining, from the code alone: the group's mountain and how many are in it. Never a
+ * position (until #223, older groups with no mountain recorded gave out the newest shared position here).
  */
 export function roomInfo(room) {
-  const last = Object.values(room.members).map((m) => m.pos).filter(Boolean).sort((a, b) => b.at - a.at)[0];
-  return { code: room.code, resort: room.resort || null, members: Object.keys(room.members).length, near: room.resort || !last ? null : { lat: last.lat, lon: last.lon } };
+  return { code: room.code, resort: room.resort || null, members: Object.keys(room.members).length };
+}
+
+/**
+ * Per-socket message budget: `b` is {start, n} for the current window (or undefined). Returns [allowed, next b].
+ */
+export function spend(b, now, max = MSG_PER_WINDOW, windowMs = MSG_WINDOW_MS) {
+  if (!b || now - b.start >= windowMs) return [true, { start: now, n: 1 }];
+  if (b.n >= max) return [false, b];
+  return [true, { start: b.start, n: b.n + 1 }];
 }

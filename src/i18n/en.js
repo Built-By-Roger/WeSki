@@ -1247,4 +1247,5 @@ export default {
   1746: 'Passes cannot be bought in the Android app yet.',
   1747: 'This mountain’s map was just updated. Leave and open the mountain again to use directions.',
   1748: '{0}, rating unconfirmed',
+  1749: 'Too many group codes were tried from this network. Try again in an hour.',
 };

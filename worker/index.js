@@ -3,7 +3,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
-import { applyMessage, publicState, newRoom, roomInfo, IDLE_MS, touchDue } from './room.js';
+import { applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue } from './room.js';
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sha256, SESSION_TTL_MS } from './accounts.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
 import { cleanSummary, cleanReport } from './evidence.js';
@@ -29,6 +29,10 @@ const CODE_RE = /^[A-Z2-9]{6}$/;
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+
+// the ResortLog object that counts group-code lookups finding no group, per network (not a valid resort id)
+const GROUP_GATE = '_groups';
+const tooManyGuesses = () => json({ error: 'too_many', message: 'Too many group codes tried from this network. Try again in an hour.' }, 429);
 
 const paywallOn = (env) => env.PAYWALL === 'on';
 const accounts = (env) => env.ACCOUNTS.get(env.ACCOUNTS.idFromName('main'));
@@ -331,11 +335,16 @@ export default {
       }
       return json({ error: 'Could not create a group, try again' }, 503);
     }
+    // Looking up a code and connecting to it are limited per network: only tries that find no group count, so a
+    // group's own members reconnecting are never slowed, while guessing codes is (#223).
     const info = url.pathname.match(/^\/api\/groups\/([A-Za-z0-9]{6})$/);
     if (info && request.method === 'GET') {
       const code = info[1].toUpperCase();
       if (!CODE_RE.test(code)) return json({ error: 'No group with that code' }, 404);
+      const gate = resortLog(env, GROUP_GATE), key = await ipKey(request, env);
+      if (!(await gate.groupTry(key, GROUP_MISSES_PER_HOUR))) return tooManyGuesses();
       const out = await env.GROUPS.get(env.GROUPS.idFromName(code)).info();
+      if (!out) await gate.groupMiss(key);
       return out ? json(out) : json({ error: 'No group with that code' }, 404);
     }
     const m = url.pathname.match(/^\/api\/groups\/([A-Za-z0-9]{6})\/ws$/);
@@ -343,7 +352,11 @@ export default {
       const code = m[1].toUpperCase();
       if (!CODE_RE.test(code)) return json({ error: 'Invalid code' }, 400);
       if (request.headers.get('Upgrade') !== 'websocket') return json({ error: 'Expected WebSocket' }, 426);
-      return env.GROUPS.get(env.GROUPS.idFromName(code)).fetch(request);
+      const gate = resortLog(env, GROUP_GATE), key = await ipKey(request, env);
+      if (!(await gate.groupTry(key, GROUP_MISSES_PER_HOUR))) return tooManyGuesses();
+      const room = env.GROUPS.get(env.GROUPS.idFromName(code));
+      if (!(await room.info())) await gate.groupMiss(key);   // the room still answers "not_found" on the socket
+      return room.fetch(request);
     }
     if (url.pathname.startsWith('/api/')) return json({ error: 'Not found' }, 404);
     if (env.ASSETS) return env.ASSETS.fetch(request); // GitHub deploy: static assets
@@ -428,6 +441,11 @@ export class GroupRoom extends DurableObject {
   }
 
   async webSocketMessage(ws, raw) {
+    // a per-socket message budget (kept in memory: it starts again if the object sleeps, which is fine for a cap)
+    this.budget ||= new WeakMap();
+    const [ok, next] = spend(this.budget.get(ws), Date.now());
+    this.budget.set(ws, next);
+    if (!ok) return;                                  // over the budget: dropped, nothing stored or broadcast
     const room = await this.load();
     if (!room || typeof raw !== 'string' || raw.length > 4096) return;
     let msg;

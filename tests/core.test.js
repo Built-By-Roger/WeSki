@@ -3,7 +3,7 @@ import { loadResort } from './helpers.js';
 import { Router, suggestMeetingPoint } from '../src/routing.js';
 import { Tracker, ST } from '../src/tracker.js';
 import { pointAlong, lineLength } from '../src/geo.js';
-import { newRoom, applyMessage, publicState, roomInfo, MAX_MEMBERS, IDLE_MS, TOUCH_SAVE_MS, touchDue } from '../worker/room.js';
+import { newRoom, applyMessage, publicState, roomInfo, spend, MAX_MEMBERS, MSG_PER_WINDOW, MSG_WINDOW_MS, IDLE_MS, TOUCH_SAVE_MS, touchDue } from '../worker/room.js';
 
 const { resort, geo } = loadResort();
 const router = new Router(resort, geo);
@@ -186,13 +186,26 @@ describe('group room', () => {
     const room = newRoom('ABCDEF', 0);
     applyMessage(room, null, { ...hello(1), resort: 'cannon-mountain' }, 1);
     applyMessage(room, null, { ...hello(2), resort: 'jay-peak' }, 2);            // a later member cannot move it
-    expect(roomInfo(room)).toMatchObject({ resort: 'cannon-mountain', members: 2, near: null });
+    expect(roomInfo(room)).toEqual({ code: 'ABCDEF', resort: 'cannon-mountain', members: 2 });
     expect(publicState(room, new Set(), 3).resort).toBe('cannon-mountain');
     const old = newRoom('GHJKLM', 0);                                            // a group from before this was recorded
     const id = applyMessage(old, null, { ...hello(3), resort: 'Bad Id!' }, 1).join;
     applyMessage(old, id, { t: 'share', on: true }, 2);
     applyMessage(old, id, { t: 'pos', lat: 44.16, lon: -71.7 }, 3);
-    expect(roomInfo(old)).toMatchObject({ resort: null, near: { lat: 44.16, lon: -71.7 } });
+    expect(roomInfo(old)).toEqual({ code: 'GHJKLM', resort: null, members: 1 });   // never a position (#223)
+  });
+  it('lets one connection be only one member (#223)', () => {
+    const room = newRoom('ABCDEF', 0);
+    const a = applyMessage(room, null, hello(1), 1).join;
+    expect(applyMessage(room, a, { ...hello(1), name: 'Sam' }, 2).changed).toBe(true);   // the app re-sends its own id
+    expect(applyMessage(room, a, hello(2), 3).error).toBe('one_id');
+    expect(Object.keys(room.members)).toEqual([a]);
+  });
+  it('caps the messages one connection may send (#223)', () => {
+    let b, ok = 0;
+    for (let i = 0; i < 50; i++) { const [yes, next] = spend(b, 1000 + i); b = next; if (yes) ok++; }
+    expect(ok).toBe(MSG_PER_WINDOW);
+    expect(spend(b, 1000 + MSG_WINDOW_MS)[0]).toBe(true);                         // a new window starts
   });
   it('caps at 20 members, lets existing members rejoin', () => {
     const room = newRoom('ABCDEF', 0);
