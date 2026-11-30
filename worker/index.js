@@ -3,7 +3,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
-import { applyMessage, publicState, newRoom, roomInfo, IDLE_MS } from './room.js';
+import { applyMessage, publicState, newRoom, roomInfo, IDLE_MS, touchDue } from './room.js';
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sha256, SESSION_TTL_MS } from './accounts.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
 import { cleanSummary, cleanReport } from './evidence.js';
@@ -376,12 +376,13 @@ function serveStatic(request, url) {
 
 export class GroupRoom extends DurableObject {
   async load() {
-    if (this.room === undefined) this.room = (await this.ctx.storage.get('room')) || null;
+    if (this.room === undefined) { this.room = (await this.ctx.storage.get('room')) || null; this.savedTouched = this.room?.touched; }
     return this.room;
   }
 
   async save() {
     await this.ctx.storage.put('room', this.room);
+    this.savedTouched = this.room?.touched;
     await this.ctx.storage.setAlarm(Date.now() + IDLE_MS);
   }
 
@@ -453,7 +454,7 @@ export class GroupRoom extends DurableObject {
     if (res.changed) {
       await this.save();
       this.broadcast();
-    }
+    } else if (touchDue(room, this.savedTouched)) await this.save();   // keep the activity time
   }
 
   async webSocketClose(ws) {

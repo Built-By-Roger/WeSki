@@ -252,7 +252,7 @@ export class Router {
       const key = (opts.tol || 'normal') + (rev ? 'r' : 'f');
       e.memo ??= {};
       if (!(key in e.memo)) {
-        const m = this._crossEffort(e.prof, rev, T), rate = T.rate[e.d];
+        const m = this._crossEffort(e.prof, rev, T), rate = T.rate[Math.ceil(e.d)];   // blue-black counts as 1.5 or 2.5
         e.memo[key] = m && isFinite(rate) ? { ...m, c: m.c * rate } : null;
       }
       return e.memo[key];

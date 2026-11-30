@@ -740,4 +740,5 @@ export default {
   1745: 'Ainda não é possível comprar passes na app Android. Um passe que já esteja na sua conta funciona aqui depois de iniciar sessão.',
   1746: 'Ainda não é possível comprar passes na app Android.',
   1747: 'O mapa desta montanha acabou de ser atualizado. Saia e abra a montanha novamente para usar as direções.',
+  1748: '{0}, classificação não confirmada',
 };
