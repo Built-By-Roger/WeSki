@@ -25,6 +25,8 @@ const fc = {
   pick: null,   // without a pass: the mountain chosen with "Change mountain" (shown before the one you are at)
 };
 
+/** Errors are spoken at once (the assertive region inside the panel); everything else politely. */
+const alertMsg = (msg) => (host.alert ?? host.announce)(msg);
 export const isForecastSheet = (name) => SHEETS.includes(name);
 
 export function init(h) {
@@ -145,6 +147,8 @@ export async function loadAll(force = false) {
     else host.toast(t('Forecasts updated'), 6000);
     if (fc.footer) host.announce(fc.footer);
   }
+  // every mountain failed while online: the error card shows, and is spoken at once (N-S1-04)
+  if (watched.length && online() && watched.every((r) => entry(r.id).state === 'error')) alertMsg(t('Couldn’t load any forecasts. Your mountains are saved. Check your connection and try again.'));
   redraw();
 }
 
@@ -550,7 +554,7 @@ function addResort(id) {
   const next = add(fc.list, resort);
   const before = fc.list;
   fc.list = next;
-  if (!persist()) { fc.list = before; fc.saveFailed = id; host.announce(t('Couldn’t save {0}. This device may be in private browsing or out of space.', resort.name)); host.render(); return; }
+  if (!persist()) { fc.list = before; fc.saveFailed = id; alertMsg(t('Couldn’t save {0}. This device may be in private browsing or out of space.', resort.name)); host.render(); return; }
   fc.saveFailed = null;
   if (!fc.added.includes(id)) fc.added.push(id);
   setEntry(resort, { state: 'loading' });
@@ -628,7 +632,7 @@ function removeRow(id) {
   if (!persist()) {
     fc.editRows = before.rows;
     fc.list = before.list;
-    host.announce(t('Couldn’t save {0}. This device may be in private browsing or out of space.', name));
+    alertMsg(t('Couldn’t save {0}. This device may be in private browsing or out of space.', name));
     return false;
   }
   focusSel(`[data-act="fc-undo"][data-r="${id}"]`);
@@ -688,7 +692,7 @@ function useCatalog(catalogId, pinId, fromPinScreen) {
   const rest = fc.list.filter((r) => r.id !== pinId);
   const before = fc.list;
   fc.list = already ? rest : insertAt(rest, resort, at < 0 ? rest.length : at);
-  if (!persist()) { fc.list = before; host.announce(t('Couldn’t save {0}. This device may be in private browsing or out of space.', resort.name)); return; }
+  if (!persist()) { fc.list = before; alertMsg(t('Couldn’t save {0}. This device may be in private browsing or out of space.', resort.name)); return; }
   fc.editRows = [];
   if (pinId) fc.data.delete(pinId);
   if (!already) { setEntry(resort, { state: 'loading' }); loadOne(resort, false); }
@@ -764,7 +768,7 @@ export function onClick(b) {
       if (!fc.here || fc.list.some((r) => r.id === fc.here.id)) break;
       const before = fc.list;
       fc.list = insertAt(fc.list, fc.here, 0);
-      if (!persist()) { fc.list = before; host.announce(t('Couldn’t save {0}. This device may be in private browsing or out of space.', fc.here.name)); break; }
+      if (!persist()) { fc.list = before; alertMsg(t('Couldn’t save {0}. This device may be in private browsing or out of space.', fc.here.name)); break; }
       host.announce(t('{0} added to your list.', fc.here.name));
       host.render();
       break;

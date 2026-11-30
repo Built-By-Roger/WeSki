@@ -1029,3 +1029,8 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
 .fslide::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; background: var(--teal); box-shadow: 0 1px 5px rgba(0, 0, 0, .45); }
 
 .fnote { margin: 7px 2px 0; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+
+/* Accessibility (#217): the panel title takes the focus when a panel opens, without a ring (it is not a control);
+   the pocket-mode screen can be focused by keyboard. */
+#sheet-title:focus { outline: none; }
+#pocket:focus-visible { outline: 3px solid var(--focus, #6fd3ff); outline-offset: -6px; }

@@ -31,6 +31,7 @@ import { watchClearButtons, syncClear, scan as addClearButtons } from './clearfi
 import * as acct from './account.js';
 import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, staleMountains, localDay, planChoices } from './passrules.js';
 import * as fcUi from './forecast/ui.js';
+import { say, setBehindInert, escapeAction, pillState } from './a11y.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from './emergency.js';
 import { FEEDBACK_TAGS, FEEDBACK_LABELS, FEEDBACK_MAX_AGE_DAYS, feedbackAsked, answerFeedback, flushFeedback } from './feedback.js';
 
@@ -1034,13 +1035,31 @@ fcUi.init({
   sheet: () => S.sheet,
   open: (name, arg) => openSheet(name, arg),
   render: () => { if (fcUi.isForecastSheet(S.sheet)) renderSheet(); },
-  toast: (msg, ms) => toast(msg, ms),
-  announce: (msg) => { const el = $('#fc-live'); if (el) { el.textContent = ''; setTimeout(() => { el.textContent = msg; }, 50); } },
+  toast: (msg, ms) => { toast(msg, ms); say($('#fc-status'), msg); },   // the toast sits behind the panel, so it is spoken from inside it
+  announce: (msg) => say($('#fc-status'), msg),
+  alert: (msg) => say($('#fc-alert'), msg),
   units: () => S.units,
   pass: () => acct.hasPass(),
   upsell: (why) => upsell(why),
 });
 document.addEventListener('click', onClick);
+// Escape closes the panel, or goes back one screen inside the Forecast (its "‹" control); in the Forecast search
+// it first empties the field. Pop-ups, the legal page viewer and the terms screen handle their own keys.
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || e.defaultPrevented) return;
+  const f = document.activeElement;
+  const act = escapeAction({
+    sheetOpen: !isHidden('#sheet'),
+    overlay: !isHidden('#modal') || !!$('#consent') || !!$('#docview:not(.hidden)') || !isHidden('#pocket'),
+    backControl: fcUi.isForecastSheet(S.sheet) ? $('#sheet-body .fc-back') : null,
+    searchHasText: f?.id === 'fc-q' && !!f.value,
+  });
+  if (act === 'none') return;
+  e.preventDefault();
+  if (act === 'clear') { f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); }
+  else if (act === 'back') $('#sheet-body .fc-back').click();
+  else closeSheet();
+});
 // Legal pages and the About page open in a viewer over the app (an installed app has no browser Back button),
 // so Back returns to exactly where the person was: same map, same group, same panel.
 document.addEventListener('click', (e) => {
@@ -1669,7 +1688,7 @@ function setPocket(on) {
   const el = $('#pocket');
   if (!el) return;
   el.classList.toggle('hidden', !on);
-  if (on) wakeLock();
+  if (on) { wakeLock(); el.focus({ preventScroll: true }); }
 }
 {
   const el = document.getElementById('pocket');
@@ -1679,6 +1698,14 @@ function setPocket(on) {
     const end = () => { clearTimeout(hold); el.classList.remove('holding'); };
     el.addEventListener('pointerdown', (e) => { e.preventDefault(); el.classList.add('holding'); hold = setTimeout(() => { end(); setPocket(false); }, 1500); });
     for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(ev, end);
+    // keyboard: hold Enter or Space for the same 1.5 s
+    el.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      if (e.repeat || el.classList.contains('holding')) return;
+      el.classList.add('holding'); hold = setTimeout(() => { end(); setPocket(false); }, 1500);
+    });
+    el.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') end(); });
   }
 }
 
@@ -1778,6 +1805,16 @@ function describeSpot(x, y, acc) {
 }
 
 // ---------- chrome (pills, nav banner, tabs)
+/** Speak a top-bar pill when its state changes (GPS found or lost, group offline, simulation on), never on every
+ *  GPS fix: the accuracy figure is left out of the comparison. Silent the first time, when nothing has changed yet. */
+function announcePills(pills) {
+  const now = pills.map((el) => (el && !el.classList.contains('hidden') ? pillState(el.textContent) : ''));
+  const was = S.pillsSaid;
+  S.pillsSaid = now;
+  if (!was) return;
+  const said = now.filter((v, i) => v && v !== was[i]);
+  if (said.length) say($('#sr-status'), said.join('. '));
+}
 function renderChrome() {
   const gp = $('#gps-pill');
   if (S.testMode) { gp.innerHTML = ICON.sim + (S.me ? (S.lift ? 'On lift' : 'Simulation') : 'Simulation: tap map'); gp.className = 'pill sim'; }
@@ -1792,6 +1829,7 @@ function renderChrome() {
     g.textContent = `${S.group.code} · ${n}${S.group.status === 'online' ? '' : ' · offline'}${S.sharing ? ' · sharing' : ''}`;
     g.className = 'pill' + (S.sharing && S.group.status === 'online' ? ' live' : '');
   } else g.className = 'pill hidden';
+  announcePills([gp, fp, g]);
   $('#resort-btn-name').textContent = S.place?.name || '';
   $('#infobar').classList.toggle('hidden', !S.place);
   $('#searchbtn').classList.toggle('hidden', !S.place);
@@ -1822,7 +1860,7 @@ function renderChrome() {
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === S.tab));
 
   const nb = $('#navbar'), nav = S.nav;
-  if (!nav || S.player) { nb.classList.add('hidden'); S.navHtml = ''; return; }
+  if (!nav || S.player) { nb.classList.add('hidden'); S.navHtml = ''; S.navSaid = ''; S.navAlarm = ''; return; }
   nb.classList.remove('hidden');
   const r = nav.route, p = nav.problem, w = nav.warn;
   const box = (b) => `<div class="warnbox"><b>${esc(b.title)}</b>${esc(b.text)}</div>`;
@@ -1842,6 +1880,13 @@ function renderChrome() {
   if (S.testMode && r && !nav.arrived) html += `<button data-act="sim-go">▶ Simulate skiing it</button>`;
   html += '</div>';
   if (html !== S.navHtml) { S.navHtml = html; nb.innerHTML = html; } // don't replace buttons mid-tap
+  // spoken: the next step when it changes (not the time and distance, which change all the time), and problems loudly
+  const next = nav.arrived ? t("You've arrived") : (nb.querySelector('.next span')?.textContent || '');
+  if (next && next !== S.navSaid) say($('#sr-status'), next);
+  S.navSaid = next;
+  const alarm = [...nb.querySelectorAll('.warnbox')].map((x) => x.textContent).join('. ');
+  if (alarm && alarm !== S.navAlarm) say($('#sr-alert'), alarm);
+  S.navAlarm = alarm;
 }
 
 function stepIcon(s) {
@@ -1862,7 +1907,10 @@ function stepText(s, lower) {
 
 // ---------- sheets
 function openSheet(name, arg) {
-  const fresh = S.sheet !== name || $('#sheet').classList.contains('hidden');
+  const wasHidden = $('#sheet').classList.contains('hidden');
+  const fresh = S.sheet !== name || wasHidden;
+  // remember the button that opened the panel, to put the focus back there when it closes
+  if (wasHidden) { const a = document.activeElement; S.sheetOpener = a && a !== document.body && !$('#sheet').contains(a) ? a : null; }
   if (fcUi.isForecastSheet(S.sheet) && !fcUi.isForecastSheet(name)) fcUi.onClose();
   S.sheet = name; S.sheetArg = arg;
   if (fresh) { S.sheetHtml = null; S.sheetTitle = null; $('#sheet-title').textContent = ''; $('#sheet-body').scrollTop = 0; }
@@ -1871,15 +1919,25 @@ function openSheet(name, arg) {
   $('#sheet').classList.remove('hidden');
   renderSheet();
   renderChrome();
+  setBehindInert($('#app'), fcUi.isForecastSheet(name));
+  // focus the panel's title on opening, or when the panel changed and the focus was lost with the old content;
+  // a field the panel focuses itself (search, Forecast's own focus rules) keeps it
+  const a = document.activeElement, lost = !a || a === document.body || !a.isConnected;
+  if ((wasHidden && !$('#sheet').contains(a)) || (fresh && lost)) $('#sheet-title').focus({ preventScroll: true });
 }
 function closeSheet() {
   if (fcUi.isForecastSheet(S.sheet)) fcUi.onClose();
   $('#sheet').classList.remove('over-start');
   S.buyAfter = null;
   S.sheet = null; S.tab = 'map';
+  const a = document.activeElement, inside = !a || a === document.body || !a.isConnected || $('#sheet').contains(a);
   $('#sheet').classList.add('hidden');
+  setBehindInert($('#app'), false);
   fitSheetToKeyboard();
   renderChrome();
+  // back to the button that opened it, unless the person moved on (a tab button keeps the focus)
+  const o = S.sheetOpener; S.sheetOpener = null;
+  if (inside && o?.isConnected && o.getClientRects().length) o.focus({ preventScroll: true });
 }
 
 /** Sign-in button at the top right of the start panel: "Sign in", or the account's initial (teal ring with a pass). */
