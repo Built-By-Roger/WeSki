@@ -64,7 +64,8 @@ export const normEmail = (e) => String(e || '').trim().toLowerCase();
 
 /**
  * Turn one verified Paddle event into a purchase record (or null if it does not change any pass).
- * prices: {paddle price id: plan id}. Returns {id, account, plan, status, starts, ends, sub, customer}.
+ * prices: {paddle price id: plan id}. Returns {id, account, plan, status, starts, ends, sub, customer, at}, where `at` is
+ * when Paddle says the event happened (its messages can arrive out of order, and failed ones are sent again later).
  */
 export function purchaseFromEvent(ev, prices) {
   const d = ev?.data;
@@ -73,9 +74,10 @@ export function purchaseFromEvent(ev, prices) {
   const item = (d.items || []).map((i) => prices[i.price?.id || i.price_id]).find(Boolean);
   if (!account || !item) return null;
   const plan = PLANS[item];
+  const at = Date.parse(ev.occurred_at || '') || null;
   if (ev.event_type === 'transaction.completed' && !plan.renews) {
     const starts = Date.parse(d.billed_at || d.created_at || ev.occurred_at);
-    return { id: d.id, account, plan: item, status: 'active', starts, ends: starts + plan.days * 86400000, sub: null, customer: d.customer_id || null };
+    return { id: d.id, account, plan: item, status: 'active', starts, ends: starts + plan.days * 86400000, sub: null, customer: d.customer_id || null, at };
   }
   if (ev.event_type?.startsWith('subscription.') && plan.renews) {
     const period = d.current_billing_period;
@@ -83,9 +85,25 @@ export function purchaseFromEvent(ev, prices) {
     const status = d.status; // active, trialing, past_due, paused, canceled
     const on = status === 'active' || status === 'trialing' || status === 'past_due';
     return { id: d.id, account, plan: item, status, starts: Date.parse(d.started_at || d.created_at || ev.occurred_at),
-      ends: on && ends ? ends + GRACE_MS : Date.parse(d.canceled_at || ev.occurred_at), sub: d.id, customer: d.customer_id || null };
+      ends: on && ends ? ends + GRACE_MS : Date.parse(d.canceled_at || ev.occurred_at), sub: d.id, customer: d.customer_id || null, at };
   }
   return null;
+}
+
+/**
+ * A Paddle refund or chargeback (adjustment.created / adjustment.updated) that ends a Day or Week Pass: returns
+ * {transaction, at}, or null when the event does not take a pass away. Only a full refund or a chargeback that Paddle
+ * has approved counts; a partial refund (a goodwill credit) leaves the pass, and one still waiting for approval, or
+ * rejected, changes nothing yet. Subscriptions are not ended here: cancelling one in Paddle sends subscription.canceled,
+ * which ends it.
+ */
+export function refundFromEvent(ev) {
+  const d = ev?.data;
+  if (!d || !/^adjustment\.(created|updated)$/.test(ev.event_type || '')) return null;
+  if (d.status !== 'approved' || !d.transaction_id) return null;
+  const takesBack = (d.action === 'refund' && d.type !== 'partial') || d.action === 'chargeback';
+  if (!takesBack) return null;
+  return { transaction: d.transaction_id, at: Date.parse(ev.occurred_at || d.updated_at || d.created_at || '') || Date.now() };
 }
 
 /**
