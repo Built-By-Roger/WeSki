@@ -53,7 +53,18 @@ How each gate behaves without a pass (rules in `src/passrules.js`, tested in `te
 | Week Pass | $5.99 | 7 days from purchase* | one-time, the ski-trip pass |
 | Season Pass | $24.99 / year | one year, renews | the main plan |
 | Crew Season Pass | $44.99 / year | one year, renews | buyer plus 3 friends' emails |
-| Free day | $0 | 24 hours | once per account |
+| Free day | $0 | 24 hours | once per account, per address and per network (below) |
+
+Free day limits (#227, `startTrial` in `worker/stores.js`): one per account; one per email address however it is
+written (`trialEmail` in `worker/accounts.js`: `name+anything@x` counts as `name@x`, and Gmail addresses ignore dots,
+`googlemail.com` = `gmail.com`); and at most `TRIAL_PER_NETWORK` (1) started from one network (IPv4 address, or the
+first half of an IPv6 address) in `TRIAL_NETWORK_DAYS` (30). The network is kept only as a 16-character hash (with
+`IP_SALT` when set) in the `limits` table for those 30 days. A refused try answers 409 `network` and does not use up
+the account's free day; the phone shows "The free day could not start." Known costs: people who share one address
+(a lodge's Wi-Fi, some mobile carriers that put many phones behind one address) share one free day a month; the first
+one there gets it. Raising `TRIAL_PER_NETWORK` is a one-line change if that proves too strict. Throwaway email domains
+are not blocked (an owner decision, not made). Deleting the account forgets its address, so the network limit is
+what stops delete-and-sign-up-again within 30 days.
 
 \* Passes add up (owner, 2026-11-24): a Day or Week Pass bought while one of the account's Day or Week Passes runs starts
 when that one ends (`applyPurchase` in `worker/stores.js`), and the pass sheet says when. While a yearly pass is on (own

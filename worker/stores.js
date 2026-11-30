@@ -1,7 +1,7 @@
 // Durable Objects for accounts (one instance, SQLite) and for each resort's map evidence (one per resort).
 import { DurableObject } from 'cloudflare:workers';
 import {
-  sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
+  sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, TRIAL_PER_NETWORK, TRIAL_NETWORK_DAYS, trialEmail, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
 } from './accounts.js';
 import { addSummary, publicTotals, publicLiftWaits, CELL_M } from './evidence.js';
 import { liveNow, LIVE_WINDOW_S, LIVE_KEEP_S } from '../src/waits.js';
@@ -52,6 +52,12 @@ export class Accounts extends DurableObject {
     if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === 'apple_token')) this.sql.exec('ALTER TABLE accounts ADD COLUMN apple_token TEXT');
     // the account's Paddle customer id (ctm_...), from its purchases: Paddle Retain needs it at checkout (pwCustomer)
     if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === 'paddle_customer')) this.sql.exec('ALTER TABLE accounts ADD COLUMN paddle_customer TEXT');
+    // the address a used free day counts against (trialEmail: plus and Gmail dot variants are one), #227
+    if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === 'trial_key')) {
+      this.sql.exec('ALTER TABLE accounts ADD COLUMN trial_key TEXT');
+      // free days used before this column existed count too
+      for (const r of this.rows('SELECT id, email FROM accounts WHERE trial_used = 1')) this.sql.exec('UPDATE accounts SET trial_key = ? WHERE id = ?', trialEmail(r.email), r.id);
+    }
   }
 
   /** Record that the signed-in person agreed to terms version v (the phone sends it after sign-in and after agreeing). */
@@ -236,12 +242,17 @@ export class Accounts extends DurableObject {
     return !!me?.pass.active;
   }
 
-  async startTrial(session) {
+  /** Start the free day: once per account, once per address however it is written (trialEmail), and at most
+   *  TRIAL_PER_NETWORK per network in TRIAL_NETWORK_DAYS (netKey: a hash of the network, never the address; #227). */
+  async startTrial(session, netKey = '') {
     const id = await this.accountFor(session);
     if (!id) return { error: 'signed_out' };
-    const acc = this.one('SELECT trial_used FROM accounts WHERE id = ?', id);
+    const acc = this.one('SELECT trial_used, email FROM accounts WHERE id = ?', id);
     if (acc.trial_used) return { error: 'used' };
-    this.sql.exec('UPDATE accounts SET trial_used = 1, trial_until = ? WHERE id = ?', Date.now() + TRIAL_HOURS * 3600e3, id);
+    const key = trialEmail(acc.email);
+    if (this.one('SELECT id FROM accounts WHERE trial_key = ? AND trial_used = 1', key)) return { error: 'used' };
+    if (!this.allow('trialnet:' + netKey, TRIAL_PER_NETWORK, TRIAL_NETWORK_DAYS * 864e5)) return { error: 'network' };
+    this.sql.exec('UPDATE accounts SET trial_used = 1, trial_until = ?, trial_key = ? WHERE id = ?', Date.now() + TRIAL_HOURS * 3600e3, key, id);
     return { ok: true };
   }
 

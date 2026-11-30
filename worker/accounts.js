@@ -23,6 +23,10 @@ export const PLANS = {
 /** Plans bought once (Day, Week): a new one starts when the account's current one ends, so passes add up. */
 export const ONE_OFF = Object.keys(PLANS).filter((k) => !PLANS[k].renews);
 export const TRIAL_HOURS = 24;               // one free day per account
+// ...and per network (#227): at most TRIAL_PER_NETWORK free days started from one network (IPv4 address, or the first
+// half of an IPv6 address) in TRIAL_NETWORK_DAYS, so new email addresses do not give endless free days.
+export const TRIAL_PER_NETWORK = 1;
+export const TRIAL_NETWORK_DAYS = 30;
 export const MAX_SESSIONS = 2;               // signed-in devices per account; signing in on another signs out the one used longest ago
 export const REVOKE_TTL_MS = 7 * 24 * 3600 * 1000; // the "sign out everywhere" link in a new-sign-in email works for 7 days, once
 export const LOGIN_TTL_MS = 15 * 60 * 1000;  // a sign-in link works for 15 minutes, once
@@ -61,6 +65,19 @@ export async function verifyPaddle(header, rawBody, secret, nowMs = Date.now()) 
 
 export const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}\.[a-z]{2,24}$/i;
 export const normEmail = (e) => String(e || '').trim().toLowerCase();
+
+/**
+ * The address a free day is counted against (#227): name+anything@x and name@x are one person, and Gmail ignores dots
+ * (j.o.e@gmail.com is joe@gmail.com; googlemail.com is gmail.com). Sign-in still uses the address as typed.
+ */
+export function trialEmail(e) {
+  const email = normEmail(e), at = email.lastIndexOf('@');
+  if (at < 1) return email;
+  let local = email.slice(0, at).split('+')[0], domain = email.slice(at + 1);
+  if (domain === 'googlemail.com') domain = 'gmail.com';
+  if (domain === 'gmail.com') local = local.replace(/\./g, '');
+  return `${local || email.slice(0, at)}@${domain}`;
+}
 
 /**
  * Turn one verified Paddle event into a purchase record (or null if it does not change any pass).
