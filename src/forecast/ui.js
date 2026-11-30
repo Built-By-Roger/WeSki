@@ -6,6 +6,7 @@ import { loadCatalog, searchResorts, sameName, resortFor, canForecast, hasHeight
 import { VIEW_KEY, loadList, saveList, syncList, add, insertAt, sortRows, topPickId, closeCallIds } from './watchlist.js';
 import { loadHistory } from '../weather.js';
 import { createPinScreen } from './pinscreen.js';
+import { setupGrid } from './gridkeys.js';
 import { createTripScreen } from './tripscreen.js';
 import { MATCH_KM } from './pin.js';
 import { loadForecast, withHistory, sourceAgeHours, columnDates, bandOf, timeBlocks, windowSummary, blockOfHour, ageHoursOf, isStale, rescored, localToday, statusAgeHours } from './data.js';
@@ -812,6 +813,14 @@ export function onInput(el, type = 'input') {
   onInput.timer = setTimeout(() => host.announce(fc.catalog ? t('{0} mountains found.', searchResorts(fc.catalog, fc.q).length) : ''), 500);
 }
 
+/** A selector that finds the same grid stop after a redraw. */
+function gridSelOf(el) {
+  const d = el.dataset ?? {};
+  if (d.row) return `[data-row="${d.row}"]`;
+  if (!d.act) return null;
+  return `[data-act="${d.act}"]${d.r ? `[data-r="${d.r}"]` : ''}${d.d ? `[data-d="${d.d}"]` : ''}`;
+}
+
 export function afterRender(name) {
   if (name === 'fcpin') pin.startMap(); else pin.leave();
   const body = document.querySelector('#sheet-body');
@@ -823,6 +832,8 @@ export function afterRender(name) {
     }
     if (fc.returnSel && !fc.focusSel) { fc.focusSel = fc.returnSel; if (body) body.scrollTop = fc.bodyScroll; }
     fc.returnSel = null;
+    // the grid is one Tab stop; arrow keys move inside it, and it remembers the last cell across redraws
+    setupGrid(document.querySelector('.fc-grid'), { current: fc.focusSel || fc.gridSel, onMove: (el) => { fc.gridSel = gridSelOf(el); } });
   }
   if (fc.focusSel) {
     const el = document.querySelector(fc.focusSel);
