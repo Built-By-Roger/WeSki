@@ -37,7 +37,6 @@
   // PADDLE_WEBHOOK_SECRET. See docs/PAID_TIER.md.
   "vars": {
     "PAYWALL": "on",
-    "WEATHER": "open-meteo",
     "MAIL_FROM": "SkiWithMe <signin@builtbyroger.app>",
     "PADDLE_ENV": "production",
     "PADDLE_CLIENT_TOKEN": "live_de7b25c9af4415729c20436185d",
