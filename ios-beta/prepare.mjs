@@ -1,5 +1,6 @@
 // Adapt a clean checkout for a bundled beta. Only the temporary CI checkout is edited.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import process from 'node:process';
 function replace(path, before, after) {
   const text = readFileSync(path, 'utf8');
   if (text.split(before).length !== 2) throw Error('Review iOS integration at ' + path + ': ' + before);
