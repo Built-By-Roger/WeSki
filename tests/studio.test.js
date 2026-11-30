@@ -5,6 +5,7 @@ import { applyEdits, describeEdit } from '../src/studio/apply.js';
 import { createDraftSaver } from '../src/studio/draft.js';
 import { studioResponse, publish, undo, getStatus } from '../worker/studio.js';
 import r2 from '../public/data/r2.json';
+import { namesFromResort, nameClash, isFrom, isTo } from '../src/studio/apply.js';
 
 const ID = r2.ids.find((x) => x !== 'jay-peak');
 const md5 = (b) => createHash('md5').update(Buffer.from(b)).digest('hex');
@@ -92,7 +93,7 @@ describe('Map Studio edits become config keys', () => {
     expect(cfg.extra_lifts[0].pts).toEqual([[0, 0], [1, 1]]);       // a lift is its two stations
     expect(cfg.links).toEqual([['trail:Glade X (bottom)', 'Quad (base)'], ['Quad (top)', 'trail:New Trace', 'hike']]);
     const gone = applyEdits(cfg, [{ op: 'unlink', from: 'Quad (top)', to: 'trail:New Trace' }, { op: 'delete', traced: 'Quad', lift: true }]).cfg;
-    expect(gone.links).toEqual([['trail:Glade X (bottom)', 'Quad (base)']]);
+    expect(gone.links).toBeUndefined();                              // the join to the deleted lift went with it (#219)
     expect(gone.extra_lifts).toBeUndefined();
   });
 
@@ -106,6 +107,74 @@ describe('Map Studio edits become config keys', () => {
     expect(applied).toEqual([]);
     expect(skipped.length).toBe(9);
     for (const s of skipped) expect(s.why).toBeTruthy();
+  });
+
+  it('a rename carries the rating and the joins over; a delete drops the joins that name it (#219)', () => {
+    const cfg0 = { id: 'x', extra_trails: [{ name: 'Old Trace', pts: [[1, 2], [1, 1]] }], extra_lifts: [{ name: 'Tow', kind: 'rope_tow', pts: [[0, 0], [0, 1]] }] };
+    const { cfg, skipped } = applyEdits(cfg0, [
+      { op: 'rating', name: 'Old Trace', d: 2 },
+      { op: 'rating', name: 'Upper Ridge', d: 3 },
+      { op: 'link', from: 'Tow (top)', to: 'trail:Old Trace' },
+      { op: 'link', from: 'trail:Old Trace (bottom)', to: 'Tow (base)' },
+      { op: 'link', from: 'trail:Upper Ridge (bottom)', to: 'trail:Old Trace' },
+      { op: 'rename', traced: 'Old Trace', name: 'New Trace' },
+      { op: 'rename', osm: 55, from: 'Upper Ridge', last: true, name: 'Ridge' },
+      { op: 'rename', traced: 'Tow', lift: true, name: 'Kids Tow' },
+    ]);
+    expect(skipped).toEqual([]);
+    expect(cfg.studio_ratings).toEqual({ 'New Trace': { d: 2 }, Ridge: { d: 3 } });
+    expect(cfg.links).toEqual([['Kids Tow (top)', 'trail:New Trace'], ['trail:New Trace (bottom)', 'Kids Tow (base)'], ['trail:Ridge (bottom)', 'trail:New Trace']]);
+    // one piece of a run renamed while other pieces keep the old name: the rating is copied, the joins stay
+    const piece = applyEdits(cfg, [{ op: 'rename', osm: 56, from: 'Ridge', last: false, name: 'Ridge Spur' }]).cfg;
+    expect(piece.studio_ratings).toMatchObject({ Ridge: { d: 3 }, 'Ridge Spur': { d: 3 } });
+    expect(piece.links).toEqual(cfg.links);
+    const gone = applyEdits(cfg, [{ op: 'delete', traced: 'New Trace' }]).cfg;
+    expect(gone.links).toBeUndefined();
+  });
+
+  it('a run drawn in this session can be rated and renamed before Save (#219)', () => {
+    const { cfg, skipped } = applyEdits({ id: 'x' }, [
+      { op: 'add_run', name: 'Brand New', pts: [[0, 1], [0, 0]] },
+      { op: 'rating', name: 'Brand New', d: 1 },
+      { op: 'rename', traced: 'Brand New', name: 'Brand Newer' },
+      { op: 'move', traced: 'Brand Newer', pts: [[0, 2], [0, 1], [0, 0]] },
+    ]);
+    expect(skipped).toEqual([]);
+    expect(cfg.extra_trails).toMatchObject([{ name: 'Brand Newer', pts: [[0, 2], [0, 1], [0, 0]] }]);
+    expect(cfg.studio_ratings).toEqual({ 'Brand Newer': { d: 1 } });
+  });
+
+  it('refuses a name another run or lift already has, and two hand-drawn lines with one name (#219)', () => {
+    const R = { trails: [{ name: 'Nosedive', osm: 1 }, { name: 'Drawn', osm: 9e9 + 1, traced: true }], lifts: [{ name: 'Quad', osm: 3 }] };
+    const names = namesFromResort(R);
+    expect(nameClash(names, 'Nosedive', 'run')).toMatch(/already a run/);
+    expect(nameClash(names, 'Nosedive', 'osm-run')).toBeNull();                 // pieces of one run share its name
+    expect(nameClash(names, 'Drawn', 'osm-run')).toMatch(/hand-drawn/);
+    expect(nameClash(names, 'Quad', 'osm-run')).toMatch(/already a lift/);
+    expect(nameClash(names, 'Nosedive', 'lift')).toMatch(/already a run/);
+    const cfg0 = { id: 'x', extra_trails: [{ name: 'Drawn', pts: [[1, 2], [1, 1]] }] };
+    const { applied, skipped } = applyEdits(cfg0, [
+      { op: 'add_run', name: 'Nosedive', pts: [[0, 1], [0, 0]] },
+      { op: 'add_lift', name: 'Nosedive', kind: 'chair_lift', pts: [[0, 0], [1, 1]] },
+      { op: 'rename', traced: 'Drawn', name: 'Quad' },
+      { op: 'rename', osm: 7, name: 'Drawn' },
+      { op: 'link', from: 'Gone Lift (top)', to: 'trail:Nosedive' },
+      { op: 'rename', osm: 8, from: 'Upper Nosedive', name: 'Nosedive' },     // allowed
+      { op: 'add_run', name: 'Fresh', pts: [[0, 1], [0, 0]] },
+      { op: 'add_run', name: 'Fresh', pts: [[0, 1], [0, 0]] },                // the second one is refused
+    ], { names });
+    expect(applied.map((e) => e.name || e.from)).toEqual(['Nosedive', 'Fresh']);
+    expect(skipped.length).toBe(6);
+    const twice = { id: 'x', extra_trails: [{ name: 'Twin', pts: [[1, 2], [1, 1]] }, { name: 'Twin', pts: [[2, 2], [2, 1]] }] };
+    expect(applyEdits(twice, [{ op: 'delete', traced: 'Twin' }]).skipped[0].why).toMatch(/two hand-drawn runs/);
+  });
+
+  it('a join end must be a run, a run bottom or a lift station (#219)', () => {
+    expect(isFrom('trail:A (bottom)') && isFrom('trail:A') && isFrom('Quad (top)')).toBe(true);
+    expect(isTo('trail:B') && isTo('Quad (base)')).toBe(true);
+    for (const bad of ['trail:', 'trail: A', 'trail:A (top)', 'Quad(top)', ' (top)', 'somewhere']) expect(isFrom(bad) || isTo(bad)).toBe(false);
+    expect(isTo('trail:A (bottom)')).toBe(false);
+    expect(applyEdits({}, [{ op: 'link', from: 'Quad (top)', to: 'Quad (base)', hike: true }]).skipped.length).toBe(1);   // a walk goes to a run
   });
 
   it('describes every edit in plain words', () => {
@@ -137,7 +206,7 @@ describe('Map Studio server', () => {
     expect(JSON.parse(env.MAPS.text(key))).toMatchObject({ edits, note: 'hi', by: 'owner@example.com' });
     expect(gh.calls[0].url).toMatch(/actions\/workflows\/studio\.yml\/dispatches$/);
     expect(gh.calls[0].body).toEqual({ ref: 'main', inputs: { id: ID, mode: 'build', edits: key } });
-    expect((await getStatus(env, ID, Date.UTC(2026, 10, 29, 12))).state).toBe('queued');
+    expect(await getStatus(env, ID, Date.UTC(2026, 10, 29, 12))).toMatchObject({ state: 'queued', count: 1, note: 'hi', by: 'owner@example.com' });   // shown in the Publish question
     expect(env.MAPS.text(`studio/drafts/${ID}.json`)).toBeNull();
     // one rebuild at a time per mountain
     expect((await call(env, `/api/studio/${ID}/save`, { method: 'POST', body: JSON.stringify({ edits }), fetchImpl: gh.fetchImpl })).status).toBe(409);
