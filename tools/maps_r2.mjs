@@ -52,7 +52,7 @@ async function curl(args, tries = 4) {
       return (await run('curl', ['-s', '--fail-with-body', ...AUTH, ...args], { maxBuffer: 1 << 26 })).stdout;
     } catch (e) {
       const limited = RATE_LIMITED.test(`${e.stdout || ''} ${e.message || ''}`);
-      if (k >= (limited ? Math.max(tries, 8) : tries)) throw new Error(`curl ${args.at(-1)}: ${e.stdout || e.message}`.slice(0, 400));
+      if (k >= (limited ? Math.max(tries, 8) : tries)) throw new Error(`curl ${args.at(-1)}: ${e.stdout || e.message}`.slice(0, 400), { cause: e });
       // rate limit: 15 s, 30 s, 45 s ... (with a little jitter, so parallel downloads do not all retry together)
       await new Promise((r) => setTimeout(r, limited ? 15000 * k + Math.random() * 5000 : 1000 * k));
     }

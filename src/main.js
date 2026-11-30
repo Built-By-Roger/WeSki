@@ -1374,7 +1374,7 @@ function stripStats(st) {
 
 /** After the app was closed mid-session: resume if it was moments ago, otherwise file it in History. */
 async function recoverSession() {
-  let list = [];
+  let list;
   try { list = await sessions.list(); } catch { return; }
   for (const s of list.filter((x) => x.active)) {
     const lastT = s.points.length ? s.points[s.points.length - 1][0] : s.start;
@@ -2626,7 +2626,7 @@ async function flushContrib() {
   if (!since || !S.resort || !navigator.onLine) return;
   const today = new Date().toLocaleDateString('en-CA');
   const done = new Set(prefs.get('contribDone', []));
-  let all = [];
+  let all;
   try { all = await sessions.list(); } catch { return; }
   const byDay = new Map();
   for (const s of all) {

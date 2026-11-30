@@ -46,7 +46,7 @@ export function assess(limit, points, today) {
   const last7 = done.slice(-7);
   const line = trend(last7.map((p) => p.value));
   const slope = line.slope; // change per day
-  let current, pct, days = {}, monthEnd = null, projectedPct = null;
+  let current, pct, days, monthEnd = null, projectedPct = null;
   if (limit.period === 'month') {
     const month = pts.filter((p) => monthOf(p.date) === monthOf(today));
     const recorded = month.reduce((a, p) => a + p.value, 0);

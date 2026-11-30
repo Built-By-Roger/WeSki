@@ -71,7 +71,7 @@ function checks() {
     const known = allow[kind] && typeof allow[kind] === 'object' ? allow[kind] : {};   // {problem: reason it is known and left}
     out[kind] = list.map((x) => ({ what: String(x), known: known[x] || null }));
   }
-  let climbing = [];
+  let climbing;
   try {
     sh('node', ['tools/check_downhill.mjs', id, '--json', dh]);
     climbing = JSON.parse(readFileSync(dh, 'utf8')).filter((r) => r.id === id).slice(0, 50)

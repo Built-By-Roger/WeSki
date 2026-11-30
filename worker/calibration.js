@@ -46,7 +46,7 @@ export function addFeedbackCounts(row, { rating, tags }) {
 
 /** POST /api/feedback. The mountain must be on the server-side resort list. */
 export async function feedbackResponse(raw, env, networkKey, { resolve = resortPlace, now = Date.now() } = {}) {
-  let body = null;
+  let body;
   try { body = raw.length <= 600 ? JSON.parse(raw) : null; } catch { body = null; }
   const cleaned = cleanFeedback(body, now);
   if (cleaned.error) return respond({ error: cleaned.error }, 400);

@@ -118,7 +118,7 @@ try {
       const shown = await page.locator('#fc-results').innerText().catch(() => '(no results panel)');
       mkdirSync(SHOT_DIR, { recursive: true });
       await page.screenshot({ path: `${SHOT_DIR}/search-failure.png` }).catch(() => {});
-      throw new Error(`search for "${query}" never showed ${name}; results panel says: ${shown.slice(0, 300)}`);
+      throw new Error(`search for "${query}" never showed ${name}; results panel says: ${shown.slice(0, 300)}`, { cause: e });
     }
   }
   await page.locator('[data-act="fc-pin-new"]').click();
