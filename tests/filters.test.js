@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { regionParts, regionChoices, inRegion, dropOf, placeMatches, panelCount, sortPlaces, liftGroup, isGroomed, itemMatches, orderItems } from '../src/filters.js';
+import { regionParts, regionChoices, inRegion, groupsOf, toggleRegion, regionSummary, stateOn, dropOf, placeMatches, panelCount, sortPlaces, liftGroup, isGroomed, itemMatches, orderItems } from '../src/filters.js';
 
 const P = [
   { id: 'stowe', name: 'Stowe', region: 'Vermont, USA', trails: 116, top: 1339, base: 390, available: true, checked: true },
@@ -121,5 +121,43 @@ describe('ski pass filter', () => {
       expect(new Set(ids).size, p.key + ' has a mountain twice').toBe(ids.length);
       for (const id of ids) expect(known.has(id), `${p.key}: ${id} is not a mountain in the app`).toBe(true);
     }
+  });
+});
+
+describe('region tick boxes', () => {
+  const places = ['Vermont', 'Maine', 'New York', 'Colorado', 'Utah'].map((st, i) => ({ id: 'm' + i, name: st, region: st + ', USA' }))
+    .concat([{ id: 'q', name: 'Q', region: 'Quebec, Canada' }, { id: 'cat', name: 'Catamount', region: 'Massachusetts / New York, USA' }]);
+  const RC = regionChoices(places), usa = RC.find((c) => c.country === 'USA'), ca = RC.find((c) => c.country === 'Canada');
+  const ids = (region) => places.filter((r) => inRegion(r, region)).map((r) => r.id);
+  it('shows only groups with two or more of the listed states, and never the whole country', () => {
+    expect(groupsOf(usa).map((g) => g.name)).toEqual(['New England', 'Rockies']);
+    expect(groupsOf(ca)).toEqual([]);
+  });
+  it('several choices add up', () => {
+    expect(ids([])).toHaveLength(7);
+    expect(ids(['s:Vermont|USA', 'c:Canada'])).toEqual(['m0', 'q']);
+    expect(ids(['s:New York|USA'])).toEqual(['m2', 'cat']);
+  });
+  it('a group ticks its states, and unticks them when all are on', () => {
+    let l = toggleRegion([], 'g:New England|USA', usa);
+    expect(l).toEqual(['s:Maine|USA', 's:Massachusetts|USA', 's:Vermont|USA']);
+    l = toggleRegion(l, 's:Utah|USA', usa);
+    expect(regionSummary(l, RC)).toEqual([{ kind: 'group', name: 'New England' }, { kind: 'state', name: 'Utah' }]);
+    l = toggleRegion(l, 's:Maine|USA', usa);
+    expect(regionSummary(l, RC).map((x) => x.name)).toEqual(['Massachusetts', 'Utah', 'Vermont']);
+    l = toggleRegion(l, 'g:New England|USA', usa);
+    expect(toggleRegion(l, 'g:New England|USA', usa)).toEqual(['s:Utah|USA']);
+  });
+  it('a whole country ticks every state; unticking one state keeps the rest', () => {
+    let l = toggleRegion(['s:Utah|USA', 'c:Canada'], 'c:USA', usa);
+    expect(l).toEqual(['c:Canada', 'c:USA']);
+    expect(stateOn(l, 'Vermont', 'USA')).toBe(true);
+    l = toggleRegion(l, 's:Utah|USA', usa);
+    expect(l).toContain('c:Canada'); expect(l).not.toContain('c:USA'); expect(l).not.toContain('s:Utah|USA'); expect(l).toHaveLength(6);
+    expect(toggleRegion(['c:USA'], 'c:USA', usa)).toEqual([]);
+  });
+  it('counts as one filter on the button', () => {
+    expect(panelCount({ region: [] })).toBe(0);
+    expect(panelCount({ region: ['c:USA', 'c:Canada'] })).toBe(1);
   });
 });

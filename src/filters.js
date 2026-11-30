@@ -32,20 +32,89 @@ export function regionChoices(places) {
     .map((c) => ({ country: c.country, n: c.n, states: [...c.states].map(([name, n]) => ({ name, n })).sort((a, b) => a.name.localeCompare(b.name)) }));
 }
 
-/** A region choice is 'c:<country>' or 's:<state>|<country>'. */
-export function inRegion(r, choice) {
-  if (!choice) return true;
+/** Groups of states the way skiers name them, per country. A group is a shortcut: ticking it ticks its states. */
+export const REGION_GROUPS = {
+  USA: [
+    ['New England', ['Connecticut', 'Maine', 'Massachusetts', 'New Hampshire', 'Rhode Island', 'Vermont']],
+    ['Mid-Atlantic', ['Delaware', 'Maryland', 'New Jersey', 'New York', 'Pennsylvania']],
+    ['Southeast', ['Alabama', 'Georgia', 'Kentucky', 'North Carolina', 'Tennessee', 'Virginia', 'West Virginia']],
+    ['Midwest', ['Illinois', 'Indiana', 'Iowa', 'Michigan', 'Minnesota', 'Missouri', 'North Dakota', 'Ohio', 'South Dakota', 'Wisconsin']],
+    ['Rockies', ['Colorado', 'Idaho', 'Montana', 'New Mexico', 'Utah', 'Wyoming']],
+    ['Northwest & Alaska', ['Alaska', 'Oregon', 'Washington']],
+    ['California & Southwest', ['Arizona', 'California', 'Nevada']],
+  ],
+  Canada: [
+    ['Western Canada', ['Alberta', 'British Columbia', 'Yukon']],
+    ['Eastern Canada', ['New Brunswick', 'Newfoundland and Labrador', 'Nova Scotia', 'Ontario', 'Quebec']],
+  ],
+  France: [
+    ['Northern Alps', ['Haute-Savoie', 'Isère', 'Savoie']],
+    ['Southern Alps', ['Alpes-de-Haute-Provence', 'Alpes-Maritimes', 'Hautes-Alpes']],
+    ['Pyrenees', ['Ariège', 'Haute-Garonne', 'Hautes-Pyrénées', 'Pyrénées-Atlantiques', 'Pyrénées-Orientales']],
+  ],
+  Italy: [
+    ['Dolomites', ['Belluno', 'Bolzano/Bozen', 'Trento']],
+    ['Western Alps', ['Aosta Valley', 'Piedmont']],
+  ],
+};
+
+/** Region choices are a list of 'c:<country>' and 's:<state>|<country>'; a mountain passes when it is in any of them.
+ *  (One choice as plain text still works.) */
+export function inRegion(r, choices) {
+  const list = Array.isArray(choices) ? choices : choices ? [choices] : [];
+  if (!list.length) return true;
   const parts = regionParts(r.region);
-  if (choice.startsWith('c:')) return parts.some((p) => p.country === choice.slice(2));
-  const [state, country] = choice.slice(2).split('|');
-  return parts.some((p) => p.state === state && p.country === country);
+  return list.some((choice) => {
+    if (choice.startsWith('c:')) return parts.some((p) => p.country === choice.slice(2));
+    const [state, country] = choice.slice(2).split('|');
+    return parts.some((p) => p.state === state && p.country === country);
+  });
+}
+
+/** A country's groups that are worth showing: only states that have mountains, two states or more, and not simply the
+ *  whole country. c: one entry of regionChoices. */
+export function groupsOf(c) {
+  const have = new Set(c.states.map((s) => s.name));
+  return (REGION_GROUPS[c.country] || []).map(([name, states]) => ({ name, states: states.filter((s) => have.has(s)) }))
+    .filter((g) => g.states.length > 1 && g.states.length < have.size);
+}
+
+const sKey = (state, country) => `s:${state}|${country}`;
+/** Is a state ticked (by itself or through its whole country)? */
+export const stateOn = (list, state, country) => list.includes('c:' + country) || list.includes(sKey(state, country));
+
+/** Tick or untick one box. what: 'c:<country>', 's:<state>|<country>' or 'g:<group>|<country>'; c: that country's entry
+ *  of regionChoices. Unticking a state while its whole country is ticked leaves the country's other states ticked. */
+export function toggleRegion(list, what, c) {
+  const country = c.country, all = c.states.map((s) => s.name), whole = list.includes('c:' + country);
+  const others = list.filter((v) => v !== 'c:' + country && !(v.startsWith('s:') && v.endsWith('|' + country)));
+  if (what.startsWith('c:')) return whole ? others : [...others, 'c:' + country];
+  const on = new Set(whole ? all : all.filter((s) => list.includes(sKey(s, country))));
+  const name = what.slice(2).split('|')[0];
+  const states = what.startsWith('g:') ? (groupsOf(c).find((g) => g.name === name)?.states || []) : [name];
+  const every = states.every((s) => on.has(s));
+  for (const s of states) { if (every) on.delete(s); else on.add(s); }
+  return [...others, ...all.filter((s) => on.has(s)).map((s) => sKey(s, country))];
+}
+
+/** What is ticked, in few words: whole countries, whole groups, then the states left over.
+ *  -> [{ kind: 'country'|'group'|'state', name }] */
+export function regionSummary(list, choices) {
+  const out = [];
+  for (const c of choices) {
+    if (list.includes('c:' + c.country)) { out.push({ kind: 'country', name: c.country }); continue; }
+    const on = new Set(c.states.map((s) => s.name).filter((s) => list.includes(sKey(s, c.country))));
+    for (const g of groupsOf(c)) if (g.states.every((s) => on.has(s))) { out.push({ kind: 'group', name: g.name }); g.states.forEach((s) => on.delete(s)); }
+    for (const s of c.states) if (on.has(s.name)) out.push({ kind: 'state', name: s.name });
+  }
+  return out;
 }
 
 /** Vertical drop in metres (top minus base), or null where the index has no heights (a map still to come). */
 export const dropOf = (r) => (Number.isFinite(r.top) && Number.isFinite(r.base) ? r.top - r.base : null);
 
 /** Does a mountain pass the start screen's search text and filters?
- *  f: { q, fav, downloaded, checked, region, pass, vmin (least vertical drop, metres) }; ctx: { favs: Set, downloaded: Set,
+ *  f: { q, fav, downloaded, checked, region (list of choices), pass, vmin (least vertical drop, metres) }; ctx: { favs: Set, downloaded: Set,
  *  passes: { <pass key>: Set of mountain ids } (src/passes.json) }. */
 export function placeMatches(r, f, ctx = {}) {
   const q = (f.q || '').trim().toLowerCase();
@@ -60,7 +129,7 @@ export function placeMatches(r, f, ctx = {}) {
 }
 
 /** How many of the Filters panel's choices are set (the number on the Filters button). */
-export const panelCount = (f) => (f.downloaded ? 1 : 0) + (f.checked ? 1 : 0) + (f.region ? 1 : 0) + (f.pass ? 1 : 0) + (f.vmin > 0 ? 1 : 0) + (f.sort ? 1 : 0);
+export const panelCount = (f) => (f.downloaded ? 1 : 0) + (f.checked ? 1 : 0) + (f.region?.length ? 1 : 0) + (f.pass ? 1 : 0) + (f.vmin > 0 ? 1 : 0) + (f.sort ? 1 : 0);
 
 /** Order for the mountain list. rows: [{ r, i, d }] (i: usual position, d: km away or 0).
  *  sort: '' (last visited, favourites, ready maps, usual order), 'near', 'name', 'runs', 'vert'. */
