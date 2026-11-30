@@ -7,7 +7,7 @@ import { applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MIS
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sha256, SESSION_TTL_MS, refundFromEvent } from './accounts.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
-import { cleanSummary, cleanReport } from './evidence.js';
+import { cleanSummary, cleanReport, cellsInside } from './evidence.js';
 import { cleanLive } from '../src/waits.js';
 import { fromR2 } from './maps.js';
 import { studioResponse } from './studio.js';
@@ -24,6 +24,10 @@ export { Accounts, ResortLog, ForecastHistory } from './stores.js';
 
 // every mountain with a map: the snow-history keeper records these on a schedule
 const MAPPED_IDS = mappedPlaces.map((p) => p.id);
+// each map's size in metres (index.json "ext"): map-help squares outside it are dropped (#224)
+const EXTENTS = new Map(mappedPlaces.map((p) => [p.id, p.ext]));
+// how long a mountain's public map-help counts are reused before the store is asked again
+const HEAT_CACHE_S = 300;
 
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O/1/I/L
 const CODE_RE = /^[A-Z2-9]{6}$/;
@@ -246,6 +250,7 @@ async function api(request, env, url, ctx) {
     if (s.error) return json({ error: s.error }, 400);
     // only mountains in the app: made-up ids would each get a store of their own
     if (!isKnownResort(s.resort)) return json({ error: 'unknown mountain' }, 400);
+    s.cells = cellsInside(s.cells, EXTENTS.get(s.resort));
     const out = await resortLog(env, s.resort).addDay(s, await ipKey(request, env));
     // the daily email also covers mountains with new map-help days (on-map share, places people leave the map)
     if (out.ok && !out.duplicate) ctx.waitUntil(resortLog(env, DIGEST_INDEX).digestNote(s.resort, Date.now()).catch(() => {}));
@@ -254,7 +259,16 @@ async function api(request, env, url, ctx) {
   const heat = path.match(/^\/api\/heat\/([a-z0-9-]{2,40})$/);
   if (heat && method === 'GET') {
     if (!isKnownResort(heat[1])) return json({ error: 'unknown mountain' }, 404);
-    return json(await resortLog(env, heat[1]).heat());
+    // shared through Cloudflare's cache for a few minutes: reading the counts loads the mountain's whole store (#224)
+    const cache = typeof caches !== 'undefined' ? caches.default : null;
+    const key = new Request(`${url.origin}${path}`);
+    const hit = cache && await cache.match(key).catch(() => null);
+    if (hit) return hit;
+    const res = new Response(JSON.stringify(await resortLog(env, heat[1]).heat()), {
+      headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${HEAT_CACHE_S}` },
+    });
+    if (cache) ctx.waitUntil(cache.put(key, res.clone()).catch(() => {}));
+    return res;
   }
   if (path === '/api/waits/now' && method === 'POST') {
     const w = cleanLive(await readJson(request, 2000));
