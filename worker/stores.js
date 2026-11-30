@@ -374,6 +374,16 @@ export class ResortLog extends DurableObject {
     }
   }
 
+  // ---- group-code guessing (#223), on the object named GROUP_GATE only: misses per network key and hour
+  /** May this network look up another group code? (Only lookups that found no group are counted.) */
+  groupTry(ipKey, max, now = Date.now()) {
+    const r = [...this.sql.exec('SELECT n, until FROM limits WHERE k = ?', 'gm:' + ipKey)][0];
+    return !r || r.until < now || r.n < max;
+  }
+
+  /** Count one lookup that found no group. */
+  groupMiss(ipKey) { this.allow('gm:' + ipKey, Number.MAX_SAFE_INTEGER, 3600e3); }
+
   kvGet(k) { return [...this.sql.exec('SELECT v FROM kv WHERE k = ?', k)][0]?.v ?? null; }
   kvSet(k, v) { this.sql.exec('INSERT OR REPLACE INTO kv VALUES (?, ?)', k, String(v)); }
 

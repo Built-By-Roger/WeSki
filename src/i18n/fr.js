@@ -739,4 +739,5 @@ export default {
   1744: 'Alpes occidentales',
   1745: 'Les forfaits ne peuvent pas encore être achetés dans l\'application Android. Un forfait déjà sur votre compte fonctionne ici une fois connecté.',
   1746: 'Les forfaits ne peuvent pas encore être achetés dans l\'application Android.',
+  1747: 'Trop de codes de groupe ont été essayés depuis ce réseau. Réessayez dans une heure.',
 };
