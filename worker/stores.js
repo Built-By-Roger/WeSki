@@ -59,6 +59,8 @@ export class Accounts extends DurableObject {
     if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === 'apple_token')) this.sql.exec('ALTER TABLE accounts ADD COLUMN apple_token TEXT');
     // the account's Paddle customer id (ctm_...), from its purchases: Paddle Retain needs it at checkout (pwCustomer)
     if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === 'paddle_customer')) this.sql.exec('ALTER TABLE accounts ADD COLUMN paddle_customer TEXT');
+    // when Paddle says the event behind a purchase row happened (#208): an older event never overwrites a newer one
+    if (!this.rows('PRAGMA table_info(purchases)').some((c) => c.name === 'at')) this.sql.exec('ALTER TABLE purchases ADD COLUMN at INTEGER');
   }
 
   /** Record that the signed-in person agreed to terms version v (the phone sends it after sign-in and after agreeing). */
@@ -253,14 +255,20 @@ export class Accounts extends DurableObject {
   }
 
   /** A verified payment event (each applied once). A purchase belongs to the account it was first recorded for:
-   *  a later event naming another account for the same purchase is ignored, so one purchase never unlocks two. */
+   *  a later event naming another account for the same purchase is ignored, so one purchase never unlocks two.
+   *  Paddle's messages can arrive out of order (and are sent again after a failure): a subscription event older than
+   *  the one already recorded is ignored, so a late "active" never brings back a cancelled pass (#208). */
   applyPurchase(eventId, p) {
     if (this.one('SELECT id FROM events WHERE id = ?', eventId)) return false;
     this.sql.exec('INSERT INTO events VALUES (?, ?)', eventId, Date.now());
-    const before = p && this.one('SELECT account FROM purchases WHERE id = ?', p.id);
+    const before = p && this.one('SELECT account, at FROM purchases WHERE id = ?', p.id);
     const oneOff = p && ONE_OFF.includes(p.plan);
     if (oneOff && before) return true; // a Day or Week Pass is recorded once; a repeat message must not restart it
-    if (oneOff) {
+    if (!oneOff && before?.at && p.at && p.at < before.at) return true; // an older message than the one recorded
+    if (oneOff && this.one('SELECT id FROM events WHERE id = ?', 'refund:' + p.id)) {
+      // the refund arrived before the purchase itself: record it as refunded, so it never opens a pass
+      p = { ...p, status: 'refunded', ends: p.starts };
+    } else if (oneOff) {
       // a Day or Week Pass bought while another is running starts when that one ends (owner, 2026-11-24)
       const prev = this.one(`SELECT MAX(ends) AS e FROM purchases WHERE account = ? AND plan IN (${ONE_OFF.map(() => '?').join(', ')}) AND ends > ?`,
         p.account, ...ONE_OFF, p.starts);
@@ -269,8 +277,32 @@ export class Accounts extends DurableObject {
     // a message for an account that no longer exists (deleted, #209) is ignored: no purchase row without an account
     if (p && !this.one('SELECT id FROM accounts WHERE id = ?', p.account)) return true;
     if (p && (!before || before.account === p.account)) {
-      this.sql.exec('INSERT OR REPLACE INTO purchases VALUES (?, ?, ?, ?, ?, ?, ?, ?)', p.id, p.account, p.plan, p.status, p.starts, p.ends, p.sub, Date.now());
+      this.sql.exec('INSERT OR REPLACE INTO purchases (id, account, plan, status, starts, ends, sub, updated, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        p.id, p.account, p.plan, p.status, p.starts, p.ends, p.sub, Date.now(), p.at || null);
       if (/^ctm_[a-z0-9]+$/i.test(p.customer || '')) this.sql.exec('UPDATE accounts SET paddle_customer = ? WHERE id = ?', p.customer, p.account);
+    }
+    return true;
+  }
+
+  /**
+   * A verified Paddle refund or chargeback of a Day or Week Pass (accounts.js refundFromEvent; each event applied
+   * once): the pass ends when the refund happened (or never starts, if it had not yet), and passes queued behind it
+   * move up by the time taken away, so a later Week Pass is not left waiting. A refund that arrives before its purchase
+   * is remembered, and the purchase is then recorded as refunded.
+   */
+  applyRefund(eventId, r) {
+    if (this.one('SELECT id FROM events WHERE id = ?', eventId)) return false;
+    this.sql.exec('INSERT INTO events VALUES (?, ?)', eventId, Date.now());
+    if (!r) return true;
+    this.sql.exec('INSERT OR IGNORE INTO events VALUES (?, ?)', 'refund:' + r.transaction, Date.now());
+    const marks = ONE_OFF.map(() => '?').join(', ');
+    const row = this.one(`SELECT * FROM purchases WHERE id = ? AND plan IN (${marks})`, r.transaction, ...ONE_OFF);
+    if (!row || row.status === 'refunded') return true;
+    const ends = Math.max(row.starts, Math.min(row.ends, r.at)), cut = row.ends - ends;
+    this.sql.exec(`UPDATE purchases SET status = 'refunded', ends = ?, updated = ? WHERE id = ?`, ends, Date.now(), row.id);
+    if (cut > 0) {
+      this.sql.exec(`UPDATE purchases SET starts = starts - ?, ends = ends - ?, updated = ? WHERE account = ? AND id != ? AND plan IN (${marks}) AND status = 'active' AND starts >= ?`,
+        cut, cut, Date.now(), row.account, row.id, ...ONE_OFF, row.ends);
     }
     return true;
   }
@@ -287,7 +319,8 @@ export class Accounts extends DurableObject {
     if (before && before.account !== account) return { error: 'other_account' };
     if (this.one('SELECT id FROM events WHERE id = ?', eventId)) return { ok: true };
     this.sql.exec('INSERT INTO events VALUES (?, ?)', eventId, Date.now());
-    const put = (r) => this.sql.exec('INSERT OR REPLACE INTO purchases VALUES (?, ?, ?, ?, ?, ?, ?, ?)', r.id, account, r.plan, r.status, r.starts, r.ends, r.sub, Date.now());
+    const put = (r) => this.sql.exec('INSERT OR REPLACE INTO purchases (id, account, plan, status, starts, ends, sub, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      r.id, account, r.plan, r.status, r.starts, r.ends, r.sub, Date.now());
     if (p.revoked) {
       put(before ? { ...before, status: 'revoked', ends: Math.min(before.ends, p.ends) } : p);
       return { ok: true };

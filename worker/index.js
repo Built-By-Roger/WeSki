@@ -4,7 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
 import { applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue } from './room.js';
-import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sha256, SESSION_TTL_MS } from './accounts.js';
+import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sha256, SESSION_TTL_MS, refundFromEvent } from './accounts.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
 import { cleanSummary, cleanReport } from './evidence.js';
@@ -218,7 +218,9 @@ async function api(request, env, url, ctx) {
     if (!(await verifyPaddle(request.headers.get('paddle-signature'), raw, env.PADDLE_WEBHOOK_SECRET))) return json({ error: 'Bad signature' }, 401);
     let ev;
     try { ev = JSON.parse(raw); } catch { return json({ error: 'Bad body' }, 400); }
-    await accounts(env).applyPurchase(ev.event_id || ev.notification_id, purchaseFromEvent(ev, priceMap(env)));
+    const eventId = ev.event_id || ev.notification_id;
+    if (/^adjustment\./.test(ev.event_type || '')) await accounts(env).applyRefund(eventId, refundFromEvent(ev));
+    else await accounts(env).applyPurchase(eventId, purchaseFromEvent(ev, priceMap(env)));
     return json({ ok: true });
   }
   if (path === '/api/apple/transaction' && method === 'POST') {

@@ -122,7 +122,9 @@ the go-live pull request, which is merged only after verification and website ap
 **B7. Tell Paddle where to send "someone paid" messages.**
 - Do: Paddle → Developer tools → Notifications → New destination.
   - URL: `https://skiwithme.builtbyroger.app/api/paddle/webhook`
-  - Events: `transaction.completed`, `subscription.created`, `subscription.updated`, `subscription.canceled`
+  - Events: `transaction.completed`, `subscription.created`, `subscription.updated`, `subscription.canceled`,
+    `adjustment.created`, `adjustment.updated` (the last two tell the server about refunds and chargebacks of Day
+    and Week Passes, #208; an existing destination needs them ticked too)
 - Then copy the destination's **secret key** and put it in Cloudflare (as in A2) as secret `PADDLE_WEBHOOK_SECRET`.
   Do not send it to Claude.
 - Send to Claude: "Paddle webhook secret saved".

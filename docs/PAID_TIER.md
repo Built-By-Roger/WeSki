@@ -114,6 +114,15 @@ when the terms change), after 365 days, or when the record is missing. Signed-in
     to places and pins with that copy are a phone-only gate, and leaving the group drops the copy.
   - The pass itself: only Paddle's signed webhook (`/api/paddle/webhook`, HMAC-SHA256 over `ts:body`, 5-minute replay
     window, each event applied once) creates purchases. The phone never tells the server it has paid.
+  - Paddle's messages can arrive out of order and are sent again after a failure (#208). Each purchase row keeps the
+    time of the Paddle event behind it (`at`); a subscription message older than the one recorded is ignored, so a late
+    "active" cannot bring back a cancelled pass. A Day or Week Pass is recorded once and never moved by a repeat.
+  - Refunds and chargebacks (#208): `adjustment.created` / `adjustment.updated` that Paddle has approved, for a full
+    refund or a chargeback, end that Day or Week Pass at the time of the refund (`refundFromEvent`, `applyRefund`);
+    passes queued behind it move up by the time taken away. A partial refund leaves the pass. A refund that arrives
+    before its purchase is remembered, so the purchase is recorded as refunded. Subscriptions are not ended by an
+    adjustment; cancelling one in Paddle sends `subscription.canceled`, which ends it. A reversed chargeback does not give the pass back
+    by itself; an owner can grant it again (for example through `COMP_EMAILS` or a new purchase).
 - **Phone-only (soft):** locking earlier saved days, the full Forecast (weather and scores come from free
   sources through our server, and the weather sheet stays free anyway), and the "Download for offline" button. The
   data is already on the phone or public; a determined person could edit the app to get round them. That is acceptable:
@@ -206,7 +215,7 @@ app launch together).
 4. Paddle: create the account (it reviews the business and site). Create four products/prices matching the table
    (Season and Crew as yearly subscriptions). Create a notification destination for
    `https://<domain>/api/paddle/webhook` with the events `transaction.completed`, `subscription.created`,
-   `subscription.updated`, `subscription.canceled`. Put its secret in Cloudflare as `PADDLE_WEBHOOK_SECRET`. Send
+   `subscription.updated`, `subscription.canceled`, `adjustment.created`, `adjustment.updated`. Put its secret in Cloudflare as `PADDLE_WEBHOOK_SECRET`. Send
    Claude the client-side token and the four price ids (these are not secret). Test in Paddle's sandbox first.
 5. Have a lawyer read the terms and privacy policy once (optional but recommended; Claude drafted them; they are
    not legal advice). Decide the governing-law state.
