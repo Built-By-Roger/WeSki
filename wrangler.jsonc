@@ -24,7 +24,6 @@
   // PADDLE_WEBHOOK_SECRET. See docs/PAID_TIER.md.
   "vars": {
     "PAYWALL": "on",
-    "WEATHER": "open-meteo",
     "MAIL_FROM": "",
     "PADDLE_ENV": "sandbox",
     "PADDLE_CLIENT_TOKEN": "",
