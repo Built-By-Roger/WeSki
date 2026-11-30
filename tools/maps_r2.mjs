@@ -51,10 +51,14 @@ async function curl(args, tries = 4) {
     try {
       return (await run('curl', ['-s', '--fail-with-body', ...AUTH, ...args], { maxBuffer: 1 << 26 })).stdout;
     } catch (e) {
-      const limited = RATE_LIMITED.test(`${e.stdout || ''} ${e.message || ''}`);
-      if (k >= (limited ? Math.max(tries, 8) : tries)) throw new Error(`curl ${args.at(-1)}: ${e.stdout || e.message}`.slice(0, 400));
+      // a download (-o file) writes Cloudflare's error answer into that file, not to stdout: read it from there too
+      const out = args.indexOf('-o');
+      let saved = '';
+      if (out >= 0) try { saved = readFileSync(args[out + 1], 'utf8').slice(0, 2000); } catch { /* no file */ }
+      const limited = RATE_LIMITED.test(`${e.stdout || ''} ${e.message || ''} ${saved}`);
+      if (k >= (limited ? Math.max(tries, 8) : tries)) throw new Error(`curl ${args.at(-1)}: ${e.stdout || saved || e.message}`.slice(0, 400));
       // rate limit: 15 s, 30 s, 45 s ... (with a little jitter, so parallel downloads do not all retry together)
-      await new Promise((r) => setTimeout(r, limited ? 15000 * k + Math.random() * 5000 : 1000 * k));
+      await new Promise((r) => setTimeout(r, limited ? 15000 * k + Math.random() * 5000 : 3000 * k));
     }
   }
 }
@@ -162,6 +166,13 @@ if (cmd === 'status') {
     console.log(`${again.length} resorts failed; trying them again in a minute`);
     await new Promise((r) => setTimeout(r, 60000));
     await pool(again.map((id) => () => pull(id).catch((e) => { failed.push(id); console.error(`${id}: not downloaded on the second try (${e.message.slice(0, 200)})`); })), 2);
+  }
+  // and a last pass, one at a time, for a mountain that hit a passing error twice
+  if (failed.length && ids[0] === '--all') {
+    const again = failed;
+    failed = [];
+    await new Promise((r) => setTimeout(r, 30000));
+    await pool(again.map((id) => () => pull(id).catch((e) => { failed.push(id); console.error(`${id}: not downloaded on the last try (${e.message.slice(0, 200)})`); })), 1);
   }
   console.log(`${all.length - failed.length} resorts downloaded${failed.length ? `, ${failed.length} failed: ${failed.join(', ')}` : ''}`);
   if (failed.length) process.exitCode = 1;
