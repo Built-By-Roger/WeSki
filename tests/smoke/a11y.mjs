@@ -71,7 +71,9 @@ try {
   if (await focusId() !== 'start-forecast') fail(`after Escape the focus is on ${await focusId()}, not the Forecast button`);
   if (await inert('#start')) fail('start screen still inert after the Forecast closed');
 
-  // into Jay Peak
+  // into Jay Peak (the list draws its first 50 mountains, src/listpage.js: search to bring Jay Peak into it)
+  await page.locator('#f-resort').fill('Jay Peak');
+  await page.locator('[data-act="pick-resort"][data-id="jay-peak"]').waitFor({ state: 'attached', timeout: 15000 });
   await page.evaluate(() => document.querySelector('[data-act="pick-resort"][data-id="jay-peak"]').click());
   await page.locator('[data-act="ski-here"][data-id="jay-peak"]').click({ timeout: 15000 });
   await page.locator('#start').waitFor({ state: 'hidden', timeout: 60000 });
