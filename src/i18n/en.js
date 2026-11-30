@@ -1245,5 +1245,6 @@ export default {
   1744: 'Western Alps',
   1745: 'Passes cannot be bought in the Android app yet. A pass already on your account works here after you sign in.',
   1746: 'Passes cannot be bought in the Android app yet.',
-  1747: 'Too many group codes were tried from this network. Try again in an hour.',
+  1747: 'This mountain’s map was just updated. Leave and open the mountain again to use directions.',
+  1748: 'Too many group codes were tried from this network. Try again in an hour.',
 };

@@ -2,6 +2,7 @@ import '@fontsource-variable/montserrat';
 import '@fontsource-variable/nunito-sans';
 import { Geo, nearestOnLine } from './geo.js';
 import { fetchHeights, fetchCanopy, fetchLandcover } from './heights.js';
+import { sameBuild, gridChanged } from './mapstamp.js';
 import { repairEdges } from './seam.js';
 const noZ16 = new Set();
 import { trailAt, hereNow } from './ontrail.js';
@@ -73,8 +74,6 @@ function simFreeSaved() { if (!TEST_TOOLS) return false; try { return sessionSto
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const STALE_S = 120;          // a friend's location older than this is "stale"
 const PALETTE = ['#ff3b30', '#ff9f0a', '#ffd60a', '#34c759', '#00c7be', '#0a84ff', '#5e5ce6', '#bf5af2', '#ff2d92', '#8e6e53'];
-const AVATARS = [['boy-ski', 'Boy skier'], ['girl-ski', 'Girl skier'], ['boy-board', 'Boy boarder'], ['girl-board', 'Girl boarder']];
-const DIFF_SYM = ['●', '■', '◆', '◆◆'];
 
 const S = {
   resort: null, geo: null, router: null, map: null, loc: null,
@@ -203,7 +202,8 @@ function keepMapGate() { if (mapGate) { clearTimeout(mapGate.timer); mapGate.tim
 
 /** Open a resort: load its data and build its 3D map (replacing any other mountain that was open). */
 function initMap(id) {
-  if (mapP && mapId === id) return mapP;
+  // the same mountain again keeps its map, unless the map turned out older than its directions data (see loadGraph)
+  if (mapP && mapId === id && !(S.mapOutdated && !S.session)) return mapP;
   const prev = mapP;
   openMapGate();                                // a build of another mountain waiting for the globe gives up now
   mapId = id;
@@ -213,7 +213,8 @@ function initMap(id) {
     const pl = placeById(id);
     if (!pl?.available) throw new Error('no map for ' + id);
     const resortP = fetchOk(`/data/${id}/resort.json`).then((r) => r.json());
-    const [resort, buf, sur, canopy, landcover] = await Promise.all([
+    const graphP = fetchGraph(id).catch(() => null);   // directions data, asked for with the map files and compared below
+    let [resort, buf, sur, canopy, landcover] = await Promise.all([
       resortP,
       fetchHeights(`/data/${id}/terrain`, resortP.then((R) => R.grid), undefined, noZ16),
       fetchHeights(`/data/${id}/surround`, resortP.then((R) => R.surround), undefined, noZ16).catch(() => null),
@@ -223,6 +224,21 @@ function initMap(id) {
       fetchLandcover(`/data/${id}/landcover`),
     ]);
     if (mapId !== id) return;                 // another resort was picked while this one was loading
+    // The map saved on the phone can be older than the directions data from the server (the mountain was rebuilt):
+    // take the newer map from the server, so the two never mix (#204).
+    const pre = await graphP;
+    if (pre?.graph && !sameBuild(resort, pre.graph)) {
+      const fresh = await fetch(`/data/${id}/resort.json`, { cache: 'reload' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      if (fresh && sameBuild(fresh, pre.graph)) {
+        if (gridChanged(fresh, resort)) {
+          const reload = (u) => fetch(u, { cache: 'reload' });
+          buf = await fetchHeights(`/data/${id}/terrain`, fresh.grid, reload, noZ16);
+          sur = await fetchHeights(`/data/${id}/surround`, fresh.surround, reload, noZ16).catch(() => null);
+        }
+        resort = fresh;
+      }
+      if (mapId !== id) return;
+    }
     const heights = new Uint16Array(buf);
     repairEdges(heights, resort.grid.nx, resort.grid.ny);   // a few maps have a broken outermost row (src/seam.js)
     // the ground's heavy set-up runs in a background worker, so the screen does not freeze while it is worked out
@@ -238,7 +254,7 @@ function initMap(id) {
     S.resort = resort;
     S.geo = new Geo(resort, heights);
     S.router = null; S.graphLocked = false;
-    S.graphP = loadGraph(id);
+    S.graphP = loadGraph(id, pre || undefined);
     S.closures = new Set(prefs.get(pkey('closures'), id === 'jay-peak' ? prefs.get('closures', []) : []));
     S.me = null; S.pin = null; S.nav = null; S.wx = null; S.history = null; S.historyLoaded = false; S.crumbRec = null;
     const q0 = S.map?.q || 0;   // keep the quality step the phone settled on at the last resort
@@ -270,19 +286,35 @@ function initMap(id) {
   })().catch((e) => { if (mapId === id) { mapP = null; mapId = null; } throw e; }));
 }
 
-/** Directions data. Part of the pass: the server sends it only to a phone signed in with a pass. */
-async function loadGraph(id) {
+/** Ask the server for a mountain's directions data: {graph}, or {locked: true} without a pass. Throws when it fails. */
+async function fetchGraph(id) {
+  // a group member without a pass gets it through the group, for meeting points
+  const g = S.group?.code && !acct.hasPass() ? `?g=${encodeURIComponent(S.group.code)}&m=${encodeURIComponent(S.profile.id)}` : '';
+  const r = await fetch(`/data/${id}/graph.json${g}`, { credentials: 'same-origin' });
+  if (r.status === 402) return { locked: true };
+  if (!r.ok) throw new Error(String(r.status));
+  return { graph: await r.json() };
+}
+
+/** Directions data. Part of the pass: the server sends it only to a phone signed in with a pass.
+ *  pre: an answer from fetchGraph already in hand (opening a mountain asks for it with the map files). */
+async function loadGraph(id, pre) {
   const R = S.resort;
   if (R.graph) { S.router = new Router(R, S.geo); return; }        // local preview: the map file still holds it
   try {
-    // a group member without a pass gets it through the group, for meeting points
-    const g = S.group?.code && !acct.hasPass() ? `?g=${encodeURIComponent(S.group.code)}&m=${encodeURIComponent(S.profile.id)}` : '';
-    const r = await fetch(`/data/${id}/graph.json${g}`, { credentials: 'same-origin' });
-    if (r.status === 402) { S.router = null; S.graphLocked = true; return; }
-    if (!r.ok) throw new Error(String(r.status));
-    const graph = await r.json();
+    const got = pre || await fetchGraph(id);
+    if (got.locked) { S.router = null; S.graphLocked = true; return; }
     if (S.resort !== R) return;                                       // another mountain was opened meanwhile
-    S.router = new Router({ ...R, graph }, S.geo); S.graphLocked = false;
+    S.graphLocked = false;
+    if (!sameBuild(R, got.graph)) {
+      // The map on screen and the directions data are from different builds (the mountain was rebuilt while it was
+      // open): never combine them. Refresh the saved map, so the mountain opens with the new one next time.
+      S.router = null; S.mapOutdated = true;
+      fetch(`/data/${id}/resort.json`, { cache: 'reload' }).catch(() => {});
+      return;
+    }
+    S.mapOutdated = false;
+    S.router = new Router({ ...R, graph: got.graph }, S.geo);
   } catch { S.router = null; }
 }
 
@@ -294,6 +326,7 @@ async function needRouter(kind) {
   if (!S.router && (!S.graphLocked || S.group)) { S.graphP = loadGraph(S.place.id); await S.graphP; }
   if (S.router) return true;
   if (S.graphLocked) upsell('directions');
+  else if (S.mapOutdated) toast(t('This mountain’s map was just updated. Leave and open the mountain again to use directions.'), 6000);
   else toast('Directions could not load. Check your connection and try again.');
   return false;
 }
@@ -1001,7 +1034,7 @@ async function reloadKeepingPlace() {
     await autosave();
     if (S.crumbRec) await saveTracks(true);
   }
-  updates?.reloadNow();
+  if (updates) updates.reloadNow(); else location.reload();   // the bar also shows when a language file is missing
 }
 /** What to reopen after a Reload tapped inside a mountain (read once; ignored if old). */
 function takeReopen() {
@@ -1025,7 +1058,8 @@ persist();
 // Language: translate the page as it changes, starting with the saved choice or the phone's language.
 watchPage();
 watchClearButtons();
-setLang(initialLang(), false).catch(() => {});
+// A language file that will not load means the app on screen is older than the one on the server: offer the reload.
+setLang(initialLang(), false).catch(() => showUpdateBar());
 onLangChange(() => {
   if (!$('#sheet').classList.contains('hidden')) renderSheet();
   if (S.map) { renderChrome(); S.map.overlayDirty = true; }
@@ -2802,7 +2836,7 @@ function sheetWeather() {
   const cbox = (v, l) => `<div class="box cap"><b>${v}</b><span>${l}</span></div>`;
   const segs = `<div class="seg solid"><button data-act="wx-site" data-v="summit" class="${atBase ? '' : 'on'}">Summit</button><button data-act="wx-site" data-v="base" class="${atBase ? 'on' : ''}">Base</button></div>
     <div class="seg solid" style="margin-top:8px"><button data-act="wx-view" data-v="today" class="${week ? '' : 'on'}">Today</button><button data-act="wx-view" data-v="week" class="${week ? 'on' : ''}">7 days</button></div>`;
-  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}<br>${wx.data.source === 'met' ? `<a href="https://api.met.no/" target="_blank" rel="noopener">${t('Weather data from MET Norway')}</a> · ${t('gusts estimated')}` : `<a href="https://www.weather.gov/" target="_blank" rel="noopener">${t('Weather: US National Weather Service')}</a>`}</div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div>`;
+  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}<br>${wx.data.source === 'met' ? '' : `<a href="https://www.weather.gov/" target="_blank" rel="noopener">${t('Weather: US National Weather Service')}</a>`}${wx.data.source === 'met' || wx.data.fillSource === 'met' ? `${wx.data.source === 'met' ? '' : '<br>'}<a href="https://api.met.no/" target="_blank" rel="noopener">${t('Weather data from MET Norway')}</a> · ${t('gusts estimated')}` : ''}</div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div>`;
   if (week) {
     const rows = d.time.map((t, i) => {
       const n = skiNotes(day(i), null, fmtSnow)[0];
@@ -3009,7 +3043,7 @@ function onInput(e) {
   if (t.id === 'f-search') { if (e.type === 'input') { S.searchQ = t.value; $('#search-list').innerHTML = searchResults(); } return; } // not on blur: that would redraw under the tap
   if (t.id === 'f-vmin') { S.mf.vmin = +t.value * vertSlider().unit; renderResortList(); return; }
   if (t.id === 'f-resort') { if (e.type === 'input') renderResortList(t.value); return; } // not on blur: that would redraw under the tap
-  if (t.id === 'f-lang') { if (e.type === 'change') setLang(t.value); return; }
+  if (t.id === 'f-lang') { if (e.type === 'change') setLang(t.value).catch(() => showUpdateBar()); return; }
   if (t.id === 'f-name') { S.profile.name = t.value.trim().slice(0, 20); prefs.set('profile', S.profile); if (e.type === 'change' && S.group) S.group.client.updateProfile(S.profile); }
   else if (t.id === 'f-share' && e.type === 'change') setSharing(t.checked);
   else if (t.id === 'f-crumbs' && e.type === 'change') {

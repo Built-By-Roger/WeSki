@@ -739,5 +739,6 @@ export default {
   1744: 'Alpes Ocidentais',
   1745: 'Ainda não é possível comprar passes na app Android. Um passe que já esteja na sua conta funciona aqui depois de iniciar sessão.',
   1746: 'Ainda não é possível comprar passes na app Android.',
-  1747: 'Foram testados demasiados códigos de grupo a partir desta rede. Tente novamente dentro de uma hora.',
+  1747: 'O mapa desta montanha acabou de ser atualizado. Saia e abra a montanha novamente para usar as direções.',
+  1748: 'Foram testados demasiados códigos de grupo a partir desta rede. Tente novamente dentro de uma hora.',
 };
