@@ -2,6 +2,7 @@ import '@fontsource-variable/montserrat';
 import '@fontsource-variable/nunito-sans';
 import { Geo, nearestOnLine } from './geo.js';
 import { fetchHeights, fetchCanopy, fetchLandcover } from './heights.js';
+import { sameBuild, gridChanged } from './mapstamp.js';
 import { repairEdges } from './seam.js';
 const noZ16 = new Set();
 import { trailAt, hereNow } from './ontrail.js';
@@ -203,7 +204,8 @@ function keepMapGate() { if (mapGate) { clearTimeout(mapGate.timer); mapGate.tim
 
 /** Open a resort: load its data and build its 3D map (replacing any other mountain that was open). */
 function initMap(id) {
-  if (mapP && mapId === id) return mapP;
+  // the same mountain again keeps its map, unless the map turned out older than its directions data (see loadGraph)
+  if (mapP && mapId === id && !(S.mapOutdated && !S.session)) return mapP;
   const prev = mapP;
   openMapGate();                                // a build of another mountain waiting for the globe gives up now
   mapId = id;
@@ -213,7 +215,8 @@ function initMap(id) {
     const pl = placeById(id);
     if (!pl?.available) throw new Error('no map for ' + id);
     const resortP = fetchOk(`/data/${id}/resort.json`).then((r) => r.json());
-    const [resort, buf, sur, canopy, landcover] = await Promise.all([
+    const graphP = fetchGraph(id).catch(() => null);   // directions data, asked for with the map files and compared below
+    let [resort, buf, sur, canopy, landcover] = await Promise.all([
       resortP,
       fetchHeights(`/data/${id}/terrain`, resortP.then((R) => R.grid), undefined, noZ16),
       fetchHeights(`/data/${id}/surround`, resortP.then((R) => R.surround), undefined, noZ16).catch(() => null),
@@ -223,6 +226,21 @@ function initMap(id) {
       fetchLandcover(`/data/${id}/landcover`),
     ]);
     if (mapId !== id) return;                 // another resort was picked while this one was loading
+    // The map saved on the phone can be older than the directions data from the server (the mountain was rebuilt):
+    // take the newer map from the server, so the two never mix (#204).
+    const pre = await graphP;
+    if (pre?.graph && !sameBuild(resort, pre.graph)) {
+      const fresh = await fetch(`/data/${id}/resort.json`, { cache: 'reload' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      if (fresh && sameBuild(fresh, pre.graph)) {
+        if (gridChanged(fresh, resort)) {
+          const reload = (u) => fetch(u, { cache: 'reload' });
+          buf = await fetchHeights(`/data/${id}/terrain`, fresh.grid, reload, noZ16);
+          sur = await fetchHeights(`/data/${id}/surround`, fresh.surround, reload, noZ16).catch(() => null);
+        }
+        resort = fresh;
+      }
+      if (mapId !== id) return;
+    }
     const heights = new Uint16Array(buf);
     repairEdges(heights, resort.grid.nx, resort.grid.ny);   // a few maps have a broken outermost row (src/seam.js)
     // the ground's heavy set-up runs in a background worker, so the screen does not freeze while it is worked out
@@ -238,7 +256,7 @@ function initMap(id) {
     S.resort = resort;
     S.geo = new Geo(resort, heights);
     S.router = null; S.graphLocked = false;
-    S.graphP = loadGraph(id);
+    S.graphP = loadGraph(id, pre || undefined);
     S.closures = new Set(prefs.get(pkey('closures'), id === 'jay-peak' ? prefs.get('closures', []) : []));
     S.me = null; S.pin = null; S.nav = null; S.wx = null; S.history = null; S.historyLoaded = false; S.crumbRec = null;
     const q0 = S.map?.q || 0;   // keep the quality step the phone settled on at the last resort
@@ -270,19 +288,35 @@ function initMap(id) {
   })().catch((e) => { if (mapId === id) { mapP = null; mapId = null; } throw e; }));
 }
 
-/** Directions data. Part of the pass: the server sends it only to a phone signed in with a pass. */
-async function loadGraph(id) {
+/** Ask the server for a mountain's directions data: {graph}, or {locked: true} without a pass. Throws when it fails. */
+async function fetchGraph(id) {
+  // a group member without a pass gets it through the group, for meeting points
+  const g = S.group?.code && !acct.hasPass() ? `?g=${encodeURIComponent(S.group.code)}&m=${encodeURIComponent(S.profile.id)}` : '';
+  const r = await fetch(`/data/${id}/graph.json${g}`, { credentials: 'same-origin' });
+  if (r.status === 402) return { locked: true };
+  if (!r.ok) throw new Error(String(r.status));
+  return { graph: await r.json() };
+}
+
+/** Directions data. Part of the pass: the server sends it only to a phone signed in with a pass.
+ *  pre: an answer from fetchGraph already in hand (opening a mountain asks for it with the map files). */
+async function loadGraph(id, pre) {
   const R = S.resort;
   if (R.graph) { S.router = new Router(R, S.geo); return; }        // local preview: the map file still holds it
   try {
-    // a group member without a pass gets it through the group, for meeting points
-    const g = S.group?.code && !acct.hasPass() ? `?g=${encodeURIComponent(S.group.code)}&m=${encodeURIComponent(S.profile.id)}` : '';
-    const r = await fetch(`/data/${id}/graph.json${g}`, { credentials: 'same-origin' });
-    if (r.status === 402) { S.router = null; S.graphLocked = true; return; }
-    if (!r.ok) throw new Error(String(r.status));
-    const graph = await r.json();
+    const got = pre || await fetchGraph(id);
+    if (got.locked) { S.router = null; S.graphLocked = true; return; }
     if (S.resort !== R) return;                                       // another mountain was opened meanwhile
-    S.router = new Router({ ...R, graph }, S.geo); S.graphLocked = false;
+    S.graphLocked = false;
+    if (!sameBuild(R, got.graph)) {
+      // The map on screen and the directions data are from different builds (the mountain was rebuilt while it was
+      // open): never combine them. Refresh the saved map, so the mountain opens with the new one next time.
+      S.router = null; S.mapOutdated = true;
+      fetch(`/data/${id}/resort.json`, { cache: 'reload' }).catch(() => {});
+      return;
+    }
+    S.mapOutdated = false;
+    S.router = new Router({ ...R, graph: got.graph }, S.geo);
   } catch { S.router = null; }
 }
 
@@ -294,6 +328,7 @@ async function needRouter(kind) {
   if (!S.router && (!S.graphLocked || S.group)) { S.graphP = loadGraph(S.place.id); await S.graphP; }
   if (S.router) return true;
   if (S.graphLocked) upsell('directions');
+  else if (S.mapOutdated) toast(t('This mountain’s map was just updated. Leave and open the mountain again to use directions.'), 6000);
   else toast('Directions could not load. Check your connection and try again.');
   return false;
 }
