@@ -6,8 +6,9 @@ import 'leaflet/dist/leaflet.css';
 import './studio.css';
 import { Geo } from '../geo.js';
 import { fetchHeights, fetchCanopy } from '../heights.js';
+import { nameClash } from './apply.js';
 import { publicLayers, ownLayers } from './layers.js';
-import { describeEdit, nameClash, US_LEVELS, COLOUR_CLASSES, LIFT_KINDS } from './apply.js';
+import { describeEdit, US_LEVELS, COLOUR_CLASSES, LIFT_KINDS } from './apply.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

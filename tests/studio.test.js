@@ -1,9 +1,10 @@
 // Map Studio (docs/MAP_STUDIO.md): the edit rules, and the server side with a pretend map bucket and GitHub.
 import { describe, it, expect } from 'vitest';
 import { createHash } from 'node:crypto';
-import { applyEdits, describeEdit, namesFromResort, nameClash, isFrom, isTo } from '../src/studio/apply.js';
+import { applyEdits, describeEdit } from '../src/studio/apply.js';
 import { studioResponse, publish, undo, getStatus } from '../worker/studio.js';
 import r2 from '../public/data/r2.json';
+import { namesFromResort, nameClash, isFrom, isTo } from '../src/studio/apply.js';
 
 const ID = r2.ids.find((x) => x !== 'jay-peak');
 const md5 = (b) => createHash('md5').update(Buffer.from(b)).digest('hex');
