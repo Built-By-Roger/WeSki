@@ -24,7 +24,10 @@ pressing Publish is the approval. Everything else still follows `docs/DEVELOPMEN
    - **Rating**: green / blue / blue-black / black / double black (US and Canada), or the colour classes elsewhere.
      Kept by run name in the config (`studio_ratings`) and applied last by `tools/build_zones.py`, so it wins over
      OpenStreetMap and the resort's list.
-   - **Rename**: an OpenStreetMap line by its way id (`way_names`), a hand-drawn one directly.
+   - **Rename**: an OpenStreetMap line by its way id (`way_names`), a hand-drawn one directly. The run's Studio rating
+     and its joins follow the new name (for an OpenStreetMap piece only when no other piece keeps the old name; the
+     rating is then copied). A name another run or lift already has is refused, except that pieces of one
+     OpenStreetMap run may share its name; deleting a hand-drawn line also removes the joins that name it.
    - **Hide / Show** an OpenStreetMap line (`studio_hide_ways` / `studio_show_ways`, applied last by
      `tools/verify_exists.py`). A hand-drawn line is deleted instead.
    - **Redraw the line**: drag the points, click the line to add one, right-click a point to remove it. A redrawn
@@ -36,6 +39,7 @@ pressing Publish is the approval. Everything else still follows `docs/DEVELOPMEN
    - **Draw a run** (click from top to bottom, Finish, name, glade or not, rating) and **Draw a lift** (bottom, then top,
      name, kind) with the buttons on the map. Lines are turned top-to-bottom (runs) or bottom-to-top (lifts) by the
      terrain if drawn the other way.
+   Runs and lifts drawn in this session can be picked, rated, renamed, redrawn and deleted before Save.
    Every change goes in the **Edits** tab (remove any one, or undo the last). Unsaved edits are kept on the server as a
    draft as you go, so closing the tab loses nothing and the other owner sees them.
 3. **Save and rebuild.** Starts the "Map Studio" GitHub workflow (`.github/workflows/studio.yml`,
@@ -49,7 +53,8 @@ pressing Publish is the approval. Everything else still follows `docs/DEVELOPMEN
    the checks of the last rebuild: runs no lift reaches, dead ends, loose ends, overshoots (`check_connections.py`,
    with the mountain's known and accepted ones left out) and runs that climb (`check_downhill.mjs`). Click one to go
    there. "Run the checks" checks the live map without rebuilding.
-5. **Publish.** Copies the preview map over the live one in R2 (the live map is backed up first to
+5. **Publish.** The question names the mountain, who saved the rebuild, its edits and note, and any edits in the
+   tab that are not part of it. Copies the preview map over the live one in R2 (the live map is backed up first to
    `studio/backup/<id>/<time>/`), names the compact height grids after the new `.bin` as the app expects, and merges the
    pull request. Phones get the new map the next time they open the mountain (the service worker re-checks map files).
    **History** lists the backups; "Put this back" restores one (and backs up what it replaces). After a put-back the

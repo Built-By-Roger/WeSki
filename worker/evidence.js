@@ -22,6 +22,14 @@ export const MAX_CELLS = 6000;
 export const MAX_RUNS = 400;
 // The most on-run squares one ski day can have (20 m squares: 20,000 is 400 km of skiing, far beyond any real day).
 export const MAX_ON_CELLS = 20000;
+// Caps on one mountain's store (#224): at most this many different squares in all, and in one 1 km band (one stored
+// row). Once full, new squares are no longer added; squares already there keep counting. A real mountain's off-run
+// skiing is far below both (Stowe's whole map is about 70,000 squares).
+export const MAX_MOUNTAIN_CELLS = 250000;
+export const MAX_BAND_CELLS = 40000;
+// The most squares one network (the daily-changing network key) may add to one mountain per day: about three full
+// ski days of off-run squares. Beyond it the upload still counts its runs and day, without squares.
+export const MAX_NET_CELLS_PER_DAY = 15000;
 // Per-day totals ("how much of the skiing was on the drawn runs") are kept for this many days.
 export const DAILY_KEEP = 400;
 export const REPORT_KINDS = ['missing', 'not_real', 'wrong_rating', 'wrong_place', 'closed_for_good', 'wrong_name', 'no_connection', 'other'];
@@ -81,6 +89,20 @@ export function cleanSummary(b, now = Date.now()) {
   return { ok: true, resort: b.resort, key: b.key, runs, cells, day: b.day, on, waits: plausibleDay(b.day, now) ? waits : [] };
 }
 
+/** A square's 1 km band (the stored row it lives in, worker/stores.js). */
+export const cellBand = (c) => Math.floor(Number(c.split(',')[0]) / (1000 / CELL_M));
+
+/**
+ * Keep only squares inside the map: `ext` is [width, height] in metres from the map's south-west corner (index.json,
+ * written by tools/build_index.py). The phone only sends squares on the map, so anything outside is made up. A map
+ * with no `ext` keeps all squares.
+ */
+export function cellsInside(cells, ext) {
+  if (!Array.isArray(ext)) return cells;
+  const nx = Math.ceil(ext[0] / CELL_M), ny = Math.ceil(ext[1] / CELL_M);
+  return new Set([...cells].filter((c) => { const [x, y] = c.split(',').map(Number); return x >= 0 && y >= 0 && x <= nx && y <= ny; }));
+}
+
 /**
  * Add one summary to the running totals (plain objects: key -> count). A summary with an on-run count also adds to
  * `daily[day]` = {n: ski days with a count, on: on-run squares, off: off-run squares}, from which the share of skied
@@ -88,7 +110,22 @@ export function cleanSummary(b, now = Date.now()) {
  */
 export function addSummary(totals, s) {
   for (const r of s.runs) totals.runs[r] = (totals.runs[r] || 0) + 1;
-  for (const c of s.cells) totals.cells[c] = (totals.cells[c] || 0) + 1;
+  // the caps (MAX_MOUNTAIN_CELLS, MAX_BAND_CELLS) only stop new squares; the counters are worked out once and kept
+  // on the totals object, which is never stored whole
+  if (!totals.cellCount) {
+    const bands = new Map();
+    for (const c of Object.keys(totals.cells)) bands.set(cellBand(c), (bands.get(cellBand(c)) || 0) + 1);
+    Object.defineProperty(totals, 'cellCount', { value: { all: Object.keys(totals.cells).length, bands }, enumerable: false, writable: true });
+  }
+  const count = totals.cellCount;
+  for (const c of s.cells) {
+    if (totals.cells[c]) { totals.cells[c] += 1; continue; }
+    const b = cellBand(c);
+    if (count.all >= MAX_MOUNTAIN_CELLS || (count.bands.get(b) || 0) >= MAX_BAND_CELLS) continue;
+    totals.cells[c] = 1;
+    count.all += 1;
+    count.bands.set(b, (count.bands.get(b) || 0) + 1);
+  }
   totals.days = (totals.days || 0) + 1;
   if (s.waits?.length && s.day) addWaits((totals.waits ||= {}), s.waits, s.day);
   if (Number.isInteger(s.on) && s.day) {
@@ -168,3 +205,13 @@ export function cleanReport(b, now = Date.now()) {
     },
   };
 }
+
+// What the public lists show of a report's place and time (#228): the place rounded to about 20 m and the time to the
+// day (UTC), so a report sent from the reporter's own GPS does not publish where they stood to the metre and second.
+// The owners' daily email reads the exact values from the store (ResortLog.digestPart).
+export const PUBLIC_PLACE_M = 20;
+const roundM = (v) => (Number.isFinite(v) ? Math.round(v / PUBLIC_PLACE_M) * PUBLIC_PLACE_M : v);
+const roundDeg = (v) => (Number.isFinite(v) ? Math.round(v * 5000) / 5000 : v);   // 0.0002 degrees: about 22 m north-south
+const toDay = (ms) => (Number.isFinite(ms) ? Math.floor(ms / 86400e3) * 86400e3 : ms);
+export const publicReport = (r) => ({ ...r, x: roundM(r.x), y: roundM(r.y), lat: roundDeg(r.lat), lon: roundDeg(r.lon), at: toDay(r.at) });
+export const publicProblem = (p) => ({ ...p, x: roundM(p.x), y: roundM(p.y), lat: roundDeg(p.lat), lon: roundDeg(p.lon), latest: toDay(p.latest) });

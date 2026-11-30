@@ -2,6 +2,7 @@ import '@fontsource-variable/montserrat';
 import '@fontsource-variable/nunito-sans';
 import { Geo, nearestOnLine } from './geo.js';
 import { fetchHeights, fetchCanopy, fetchLandcover } from './heights.js';
+import { sameBuild, gridChanged } from './mapstamp.js';
 import { repairEdges } from './seam.js';
 const noZ16 = new Set();
 import { trailAt, hereNow } from './ontrail.js';
@@ -32,6 +33,7 @@ import { placeTr } from './placenames.js';
 import { watchClearButtons, syncClear, scan as addClearButtons } from './clearfield.js';
 import * as acct from './account.js';
 import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, staleMountains, localDay, planChoices } from './passrules.js';
+import { say, setBehindInert, escapeAction, pillState } from './a11y.js';
 import { FC_SHEETS } from './forecast/sheets.js';
 import { debounce, pageRows, LIST_FIRST, LIST_STEP } from './listpage.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from './emergency.js';
@@ -76,8 +78,6 @@ function simFreeSaved() { if (!TEST_TOOLS) return false; try { return sessionSto
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const STALE_S = 120;          // a friend's location older than this is "stale"
 const PALETTE = ['#ff3b30', '#ff9f0a', '#ffd60a', '#34c759', '#00c7be', '#0a84ff', '#5e5ce6', '#bf5af2', '#ff2d92', '#8e6e53'];
-const AVATARS = [['boy-ski', 'Boy skier'], ['girl-ski', 'Girl skier'], ['boy-board', 'Boy boarder'], ['girl-board', 'Girl boarder']];
-const DIFF_SYM = ['●', '■', '◆', '◆◆'];
 
 const S = {
   resort: null, geo: null, router: null, map: null, loc: null,
@@ -206,7 +206,8 @@ function keepMapGate() { if (mapGate) { clearTimeout(mapGate.timer); mapGate.tim
 
 /** Open a resort: load its data and build its 3D map (replacing any other mountain that was open). */
 function initMap(id) {
-  if (mapP && mapId === id) return mapP;
+  // the same mountain again keeps its map, unless the map turned out older than its directions data (see loadGraph)
+  if (mapP && mapId === id && !(S.mapOutdated && !S.session)) return mapP;
   const prev = mapP;
   openMapGate();                                // a build of another mountain waiting for the globe gives up now
   mapId = id;
@@ -216,7 +217,8 @@ function initMap(id) {
     const pl = placeById(id);
     if (!pl?.available) throw new Error('no map for ' + id);
     const resortP = fetchOk(`/data/${id}/resort.json`).then((r) => r.json());
-    const [{ SkiMap }, resort, buf, sur, canopy, landcover] = await Promise.all([
+    const graphP = fetchGraph(id).catch(() => null);   // directions data, asked for with the map files and compared below
+    let [{ SkiMap }, resort, buf, sur, canopy, landcover] = await Promise.all([
       mapCode(),
       resortP,
       fetchHeights(`/data/${id}/terrain`, resortP.then((R) => R.grid), undefined, noZ16),
@@ -227,6 +229,21 @@ function initMap(id) {
       fetchLandcover(`/data/${id}/landcover`),
     ]);
     if (mapId !== id) return;                 // another resort was picked while this one was loading
+    // The map saved on the phone can be older than the directions data from the server (the mountain was rebuilt):
+    // take the newer map from the server, so the two never mix (#204).
+    const pre = await graphP;
+    if (pre?.graph && !sameBuild(resort, pre.graph)) {
+      const fresh = await fetch(`/data/${id}/resort.json`, { cache: 'reload' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      if (fresh && sameBuild(fresh, pre.graph)) {
+        if (gridChanged(fresh, resort)) {
+          const reload = (u) => fetch(u, { cache: 'reload' });
+          buf = await fetchHeights(`/data/${id}/terrain`, fresh.grid, reload, noZ16);
+          sur = await fetchHeights(`/data/${id}/surround`, fresh.surround, reload, noZ16).catch(() => null);
+        }
+        resort = fresh;
+      }
+      if (mapId !== id) return;
+    }
     const heights = new Uint16Array(buf);
     repairEdges(heights, resort.grid.nx, resort.grid.ny);   // a few maps have a broken outermost row (src/seam.js)
     // the ground's heavy set-up runs in a background worker, so the screen does not freeze while it is worked out
@@ -242,7 +259,7 @@ function initMap(id) {
     S.resort = resort;
     S.geo = new Geo(resort, heights);
     S.router = null; S.graphLocked = false;
-    S.graphP = loadGraph(id);
+    S.graphP = loadGraph(id, pre || undefined);
     S.closures = new Set(prefs.get(pkey('closures'), id === 'jay-peak' ? prefs.get('closures', []) : []));
     S.me = null; S.pin = null; S.nav = null; S.wx = null; S.history = null; S.historyLoaded = false; S.crumbRec = null;
     const q0 = S.map?.q || 0;   // keep the quality step the phone settled on at the last resort
@@ -274,19 +291,36 @@ function initMap(id) {
   })().catch((e) => { if (mapId === id) { mapP = null; mapId = null; } throw e; }));
 }
 
-/** Directions data. Part of the pass: the server sends it only to a phone signed in with a pass. */
-async function loadGraph(id) {
+/** Ask the server for a mountain's directions data: {graph}, or {locked: true} without a pass. Throws when it fails. */
+async function fetchGraph(id) {
+  // a group member without a pass gets it through the group, for meeting points
+  // (in headers, not the address, so server logs never hold the group code and member id)
+  const headers = S.group?.code && !acct.hasPass() ? { 'x-group': S.group.code, 'x-member': S.profile.id } : {};
+  const r = await fetch(`/data/${id}/graph.json`, { credentials: 'same-origin', headers });
+  if (r.status === 402) return { locked: true };
+  if (!r.ok) throw new Error(String(r.status));
+  return { graph: await r.json() };
+}
+
+/** Directions data. Part of the pass: the server sends it only to a phone signed in with a pass.
+ *  pre: an answer from fetchGraph already in hand (opening a mountain asks for it with the map files). */
+async function loadGraph(id, pre) {
   const R = S.resort;
   if (R.graph) { S.router = new Router(R, S.geo); return; }        // local preview: the map file still holds it
   try {
-    // a group member without a pass gets it through the group, for meeting points
-    const g = S.group?.code && !acct.hasPass() ? `?g=${encodeURIComponent(S.group.code)}&m=${encodeURIComponent(S.profile.id)}` : '';
-    const r = await fetch(`/data/${id}/graph.json${g}`, { credentials: 'same-origin' });
-    if (r.status === 402) { S.router = null; S.graphLocked = true; return; }
-    if (!r.ok) throw new Error(String(r.status));
-    const graph = await r.json();
+    const got = pre || await fetchGraph(id);
+    if (got.locked) { S.router = null; S.graphLocked = true; return; }
     if (S.resort !== R) return;                                       // another mountain was opened meanwhile
-    S.router = new Router({ ...R, graph }, S.geo); S.graphLocked = false;
+    S.graphLocked = false;
+    if (!sameBuild(R, got.graph)) {
+      // The map on screen and the directions data are from different builds (the mountain was rebuilt while it was
+      // open): never combine them. Refresh the saved map, so the mountain opens with the new one next time.
+      S.router = null; S.mapOutdated = true;
+      fetch(`/data/${id}/resort.json`, { cache: 'reload' }).catch(() => {});
+      return;
+    }
+    S.mapOutdated = false;
+    S.router = new Router({ ...R, graph: got.graph }, S.geo);
   } catch { S.router = null; }
 }
 
@@ -298,6 +332,7 @@ async function needRouter(kind) {
   if (!S.router && (!S.graphLocked || S.group)) { S.graphP = loadGraph(S.place.id); await S.graphP; }
   if (S.router) return true;
   if (S.graphLocked) upsell('directions');
+  else if (S.mapOutdated) toast(t('This mountain’s map was just updated. Leave and open the mountain again to use directions.'), 6000);
   else toast('Directions could not load. Check your connection and try again.');
   return false;
 }
@@ -848,11 +883,11 @@ async function startJoinGo(btn) {
   try {
     const res = await fetch(`/api/groups/${code}`, { cache: 'no-store' });
     if (res.status === 404) return err('No group with that code. Check it with your friend.');
+    if (res.status === 429) return err(t('Too many group codes were tried from this network. Try again in an hour.'));
     if (!res.ok) throw new Error();
     info = await res.json();
   } catch { return err(navigator.onLine === false ? 'You are offline. Joining a group needs a connection.' : 'Could not reach the group. Try again in a moment.'); }
-  let r = info.resort ? placeById(info.resort) : null;
-  if (!r && info.near) r = PLACES.filter((p) => p.available).map((p) => ({ p, d: kmBetween(info.near.lat, info.near.lon, p.lat, p.lon) })).sort((a, b) => a.d - b.d).find((x) => x.d < 60)?.p;
+  const r = info.resort ? placeById(info.resort) : null;
   if (!r) return err('This group has not picked a mountain yet. Ask your friend to open the group on their mountain.');
   if (!r.available) return err(`This group is at ${r.name}, whose map is not ready yet.`);
   $('#modal').classList.add('hidden');
@@ -956,6 +991,9 @@ async function leaveResort(save) {
       toast('Left without saving this session.');
     }
   }
+  // Saving the day restarts the "where I've skied" recorder on this mountain's coordinates: drop it, so the next
+  // mountain starts its own (it would otherwise draw this one's trail far off the map and save it there).
+  S.crumbRec = null;
   S.historyLoaded = false;
   S.loc.stop();
   S.me = null; S.map.setMe(null);
@@ -1010,7 +1048,7 @@ async function reloadKeepingPlace() {
     await autosave();
     if (S.crumbRec) await saveTracks(true);
   }
-  updates?.reloadNow();
+  if (updates) updates.reloadNow(); else location.reload();   // the bar also shows when a language file is missing
 }
 /** What to reopen after a Reload tapped inside a mountain (read once; ignored if old). */
 function takeReopen() {
@@ -1034,7 +1072,8 @@ persist();
 // Language: translate the page as it changes, starting with the saved choice or the phone's language.
 watchPage();
 watchClearButtons();
-setLang(initialLang(), false).catch(() => {});
+// A language file that will not load means the app on screen is older than the one on the server: offer the reload.
+setLang(initialLang(), false).catch(() => showUpdateBar());
 onLangChange(() => {
   if (!$('#sheet').classList.contains('hidden')) renderSheet();
   if (S.map) { renderChrome(); S.map.overlayDirty = true; }
@@ -1052,13 +1091,31 @@ const fcHost = {
   sheet: () => S.sheet,
   open: (name, arg) => openSheet(name, arg),
   render: () => { if (isForecastSheet(S.sheet)) renderSheet(); },
-  toast: (msg, ms) => toast(msg, ms),
-  announce: (msg) => { const el = $('#fc-live'); if (el) { el.textContent = ''; setTimeout(() => { el.textContent = msg; }, 50); } },
+  toast: (msg, ms) => { toast(msg, ms); say($('#fc-status'), msg); },   // the toast sits behind the panel, so it is spoken from inside it
+  announce: (msg) => say($('#fc-status'), msg),
+  alert: (msg) => say($('#fc-alert'), msg),
   units: () => S.units,
   pass: () => acct.hasPass(),
   upsell: (why) => upsell(why),
 };
 document.addEventListener('click', onClick);
+// Escape closes the panel, or goes back one screen inside the Forecast (its "‹" control); in the Forecast search
+// it first empties the field. Pop-ups, the legal page viewer and the terms screen handle their own keys.
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || e.defaultPrevented) return;
+  const f = document.activeElement;
+  const act = escapeAction({
+    sheetOpen: !isHidden('#sheet'),
+    overlay: !isHidden('#modal') || !!$('#consent') || !!$('#docview:not(.hidden)') || !isHidden('#pocket'),
+    backControl: isForecastSheet(S.sheet) ? $('#sheet-body .fc-back') : null,
+    searchHasText: f?.id === 'fc-q' && !!f.value,
+  });
+  if (act === 'none') return;
+  e.preventDefault();
+  if (act === 'clear') { f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); }
+  else if (act === 'back') $('#sheet-body .fc-back').click();
+  else closeSheet();
+});
 // Legal pages and the About page open in a viewer over the app (an installed app has no browser Back button),
 // so Back returns to exactly where the person was: same map, same group, same panel.
 document.addEventListener('click', (e) => {
@@ -1687,7 +1744,7 @@ function setPocket(on) {
   const el = $('#pocket');
   if (!el) return;
   el.classList.toggle('hidden', !on);
-  if (on) wakeLock();
+  if (on) { wakeLock(); el.focus({ preventScroll: true }); }
 }
 {
   const el = document.getElementById('pocket');
@@ -1697,18 +1754,35 @@ function setPocket(on) {
     const end = () => { clearTimeout(hold); el.classList.remove('holding'); };
     el.addEventListener('pointerdown', (e) => { e.preventDefault(); el.classList.add('holding'); hold = setTimeout(() => { end(); setPocket(false); }, 1500); });
     for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(ev, end);
+    // keyboard: hold Enter or Space for the same 1.5 s
+    el.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      if (e.repeat || el.classList.contains('holding')) return;
+      el.classList.add('holding'); hold = setTimeout(() => { end(); setPocket(false); }, 1500);
+    });
+    el.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') end(); });
   }
 }
 
 /** Warning text when a route has to use trails above the skier's chosen maximum. */
 function overWarning(r) {
   if (!r.over.length) return null;
-  const names = [...new Set(r.over.map((s) => `${s.name} (${levelName(S.resort, s.d)})`))];
+  const names = [...new Set(r.over.map((s) => `${s.name} (${stepLevel(s)})`))];
   const dist = fmtDist(r.over.reduce((n, s) => n + s.dist, 0)), lim = levelName(S.resort, S.maxDiff);
   const later = r.over.filter((s, i) => !(r.overNow && s === r.steps[0]));
   if (r.overNow && !later.length) return { title: `You're on a trail above your ${lim} limit`, text: `This route gets you off ${names.join(', ')} the quickest way (${dist}), then stays within your limit.` };
   if (r.overNow) return { title: `Above your ${lim} limit`, text: `You're on a harder trail now, and there is no other way from here: ${dist} on ${names.join(', ')}. Take it slow or ask patrol for help.` };
   return { title: `No ${lim}-only way there`, text: `The only route includes ${dist} above your limit: ${names.join(', ')}. Everything else stays within it.` };
+}
+
+/** The level a ski step counts as against the limit, in words: a blue-black run says so (it counts above a blue
+ *  limit), and a run whose rating is a guess says the rating is unconfirmed (it counts one level harder). */
+function stepLevel(s) {
+  const tr = S.resort.trails[s.ref], sc = scheme(S.resort), name = tr ? sc.names[cls(S.resort, tr)] : levelName(S.resort, s.d);
+  if (tr?.bb && sc.id === 'us' && s.d < 3) return `${name} / ${sc.names[s.d + 1]}`;
+  if (tr?.u) return t('{0}, rating unconfirmed', name);
+  return name;
 }
 
 function recordRoute(name, r) {
@@ -1732,9 +1806,7 @@ async function proposeMeet() {
   if (S.group) S.group.client.setMeet({ lat, lon, name });
   S.map.setMeet({ x: p.x, y: p.y, name });
   toast(`Meeting point: ${name}${S.group ? ' — shared with your group' : ''}`, 4500);
-  S.nav = { target: { type: 'meet', name }, route: null, problem: null, lastCalc: 0 };
-  recalcNav(true);
-  if (S.nav.route) S.map.fit(S.nav.route.pts);
+  await startNav({ type: 'meet', name });   // clears the old directions pin, starts location and keeps the screen on
 }
 
 // ---------- map taps
@@ -1796,6 +1868,16 @@ function describeSpot(x, y, acc) {
 }
 
 // ---------- chrome (pills, nav banner, tabs)
+/** Speak a top-bar pill when its state changes (GPS found or lost, group offline, simulation on), never on every
+ *  GPS fix: the accuracy figure is left out of the comparison. Silent the first time, when nothing has changed yet. */
+function announcePills(pills) {
+  const now = pills.map((el) => (el && !el.classList.contains('hidden') ? pillState(el.textContent) : ''));
+  const was = S.pillsSaid;
+  S.pillsSaid = now;
+  if (!was) return;
+  const said = now.filter((v, i) => v && v !== was[i]);
+  if (said.length) say($('#sr-status'), said.join('. '));
+}
 function renderChrome() {
   const gp = $('#gps-pill');
   if (S.testMode) { gp.innerHTML = ICON.sim + (S.me ? (S.lift ? 'On lift' : 'Simulation') : 'Simulation: tap map'); gp.className = 'pill sim'; }
@@ -1810,6 +1892,7 @@ function renderChrome() {
     g.textContent = `${S.group.code} · ${n}${S.group.status === 'online' ? '' : ' · offline'}${S.sharing ? ' · sharing' : ''}`;
     g.className = 'pill' + (S.sharing && S.group.status === 'online' ? ' live' : '');
   } else g.className = 'pill hidden';
+  announcePills([gp, fp, g]);
   $('#resort-btn-name').textContent = S.place?.name || '';
   $('#infobar').classList.toggle('hidden', !S.place);
   $('#searchbtn').classList.toggle('hidden', !S.place);
@@ -1840,7 +1923,7 @@ function renderChrome() {
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === S.tab));
 
   const nb = $('#navbar'), nav = S.nav;
-  if (!nav || S.player) { nb.classList.add('hidden'); S.navHtml = ''; return; }
+  if (!nav || S.player) { nb.classList.add('hidden'); S.navHtml = ''; S.navSaid = ''; S.navAlarm = ''; return; }
   nb.classList.remove('hidden');
   const r = nav.route, p = nav.problem, w = nav.warn;
   const box = (b) => `<div class="warnbox"><b>${esc(b.title)}</b>${esc(b.text)}</div>`;
@@ -1860,6 +1943,13 @@ function renderChrome() {
   if (S.testMode && r && !nav.arrived) html += `<button data-act="sim-go">▶ Simulate skiing it</button>`;
   html += '</div>';
   if (html !== S.navHtml) { S.navHtml = html; nb.innerHTML = html; } // don't replace buttons mid-tap
+  // spoken: the next step when it changes (not the time and distance, which change all the time), and problems loudly
+  const next = nav.arrived ? t("You've arrived") : (nb.querySelector('.next span')?.textContent || '');
+  if (next && next !== S.navSaid) say($('#sr-status'), next);
+  S.navSaid = next;
+  const alarm = [...nb.querySelectorAll('.warnbox')].map((x) => x.textContent).join('. ');
+  if (alarm && alarm !== S.navAlarm) say($('#sr-alert'), alarm);
+  S.navAlarm = alarm;
 }
 
 function stepIcon(s) {
@@ -1885,7 +1975,10 @@ function openSheet(name, arg) {
     loadForecastUi().then(() => openSheet(name, arg), () => showUpdateBar());
     return;
   }
-  const fresh = S.sheet !== name || $('#sheet').classList.contains('hidden');
+  const wasHidden = $('#sheet').classList.contains('hidden');
+  const fresh = S.sheet !== name || wasHidden;
+  // remember the button that opened the panel, to put the focus back there when it closes
+  if (wasHidden) { const a = document.activeElement; S.sheetOpener = a && a !== document.body && !$('#sheet').contains(a) ? a : null; }
   if (isForecastSheet(S.sheet) && !isForecastSheet(name)) fcUi?.onClose();
   S.sheet = name; S.sheetArg = arg;
   if (fresh) { S.sheetHtml = null; S.sheetTitle = null; $('#sheet-title').textContent = ''; $('#sheet-body').scrollTop = 0; }
@@ -1894,15 +1987,25 @@ function openSheet(name, arg) {
   $('#sheet').classList.remove('hidden');
   renderSheet();
   renderChrome();
+  setBehindInert($('#app'), isForecastSheet(name));
+  // focus the panel's title on opening, or when the panel changed and the focus was lost with the old content;
+  // a field the panel focuses itself (search, Forecast's own focus rules) keeps it
+  const a = document.activeElement, lost = !a || a === document.body || !a.isConnected;
+  if ((wasHidden && !$('#sheet').contains(a)) || (fresh && lost)) $('#sheet-title').focus({ preventScroll: true });
 }
 function closeSheet() {
   if (isForecastSheet(S.sheet)) fcUi?.onClose();
   $('#sheet').classList.remove('over-start');
   S.buyAfter = null;
   S.sheet = null; S.tab = 'map';
+  const a = document.activeElement, inside = !a || a === document.body || !a.isConnected || $('#sheet').contains(a);
   $('#sheet').classList.add('hidden');
+  setBehindInert($('#app'), false);
   fitSheetToKeyboard();
   renderChrome();
+  // back to the button that opened it, unless the person moved on (a tab button keeps the focus)
+  const o = S.sheetOpener; S.sheetOpener = null;
+  if (inside && o?.isConnected && o.getClientRects().length) o.focus({ preventScroll: true });
 }
 
 /** Sign-in button at the top right of the start panel: "Sign in", or the account's initial (teal ring with a pass). */
@@ -2055,7 +2158,7 @@ function sheetGroup() {
   }).join('');
   const meet = st?.meet;
   return [`Group ${g.code}`, `
-    <div class="card"><div class="bigcode">${g.code}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p><button class="btn alt" data-act="share-code">Share invite</button></div>
+    <div class="card"><div class="bigcode">${esc(g.code)}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p><button class="btn alt" data-act="share-code">Share invite</button></div>
     <div class="card"><div class="rowf"><div class="grow"><b>Share my GPS location</b><div class="sub">${S.sharing ? 'On — your group sees you live. Turn off to pause.' : 'Off — your group cannot see you.'}</div></div><label class="switch"><input type="checkbox" id="f-share" ${S.sharing ? 'checked' : ''} /><i></i></label></div>
       <p class="note">Keep SkiWithMe open with the screen on while sharing: iPhone pauses web-app GPS when the screen locks. Your last location then shows as stale with its time.</p></div>
     <div class="card"><h3>Members</h3>${rows || '<p class="sub">Connecting…</p>'}</div>
@@ -2794,7 +2897,7 @@ function sheetPlace(ev) {
 function sheetSteps() {
   const r = S.nav?.route;
   if (!r) return ['Directions', '<p class="sub">No route.</p>', true];
-  return [`To ${S.nav.name}`, `<p class="sub">${fmtDur(r.time)} · ${fmtDist(r.dist)} · your limit: ${levelName(S.resort, S.maxDiff)}</p>${S.nav.over ? `<div class="card bad"><b>⚠ ${esc(S.nav.over.title)}</b><br>${esc(S.nav.over.text)}</div>` : ''}<div class="card">${r.steps.map((s) => `<div class="step">${stepIcon(s)}<div><b>${stepText(s)}</b><div class="sub">${fmtDist(s.dist)} · ${fmtDur(s.time)}${s.kind === 'ski' ? ` · ${DIFF_NAMES[s.d]}` : ''}${s.climb >= 1 ? ` · ${fmtVert(s.climb)} climb` : ''}${s.grade >= 0 ? ` · ${GRADE_NAMES[s.grade]}` : s.kind === 'cross' ? ' · level or downhill' : s.kind === 'offwalk' ? ' · on foot, off the trails' : ''}${s.over ? ' · <b class="danger-ink">⚠ above your limit</b>' : ''}${liftNote(s)}</div></div></div>`).join('')}</div><p class="note">Routes use mapped trails, lifts and walking links, plus short climbs and cut-acrosses allowed by your uphill tolerance (${TOLERANCE[S.uphill].label}, set in More). A cut-across is judged from the terrain only: the app cannot see trees, ropes or signs, so look before you go. Times are estimates.</p>`];
+  return [`To ${S.nav.name}`, `<p class="sub">${fmtDur(r.time)} · ${fmtDist(r.dist)} · your limit: ${levelName(S.resort, S.maxDiff)}</p>${S.nav.over ? `<div class="card bad"><b>⚠ ${esc(S.nav.over.title)}</b><br>${esc(S.nav.over.text)}</div>` : ''}<div class="card">${r.steps.map((s) => `<div class="step">${stepIcon(s)}<div><b>${stepText(s)}</b><div class="sub">${fmtDist(s.dist)} · ${fmtDur(s.time)}${s.kind === 'ski' ? ` · ${esc(stepLevel(s))}` : ''}${s.climb >= 1 ? ` · ${fmtVert(s.climb)} climb` : ''}${s.grade >= 0 ? ` · ${GRADE_NAMES[s.grade]}` : s.kind === 'cross' ? ' · level or downhill' : s.kind === 'offwalk' ? ' · on foot, off the trails' : ''}${s.over ? ' · <b class="danger-ink">⚠ above your limit</b>' : ''}${liftNote(s)}</div></div></div>`).join('')}</div><p class="note">Routes use mapped trails, lifts and walking links, plus short climbs and cut-acrosses allowed by your uphill tolerance (${TOLERANCE[S.uphill].label}, set in More). A cut-across is judged from the terrain only: the app cannot see trees, ropes or signs, so look before you go. Times are estimates.</p>`];
 }
 
 // ---------- weather
@@ -2836,7 +2939,7 @@ function sheetWeather() {
   const cbox = (v, l) => `<div class="box cap"><b>${v}</b><span>${l}</span></div>`;
   const segs = `<div class="seg solid"><button data-act="wx-site" data-v="summit" class="${atBase ? '' : 'on'}">Summit</button><button data-act="wx-site" data-v="base" class="${atBase ? 'on' : ''}">Base</button></div>
     <div class="seg solid" style="margin-top:8px"><button data-act="wx-view" data-v="today" class="${week ? '' : 'on'}">Today</button><button data-act="wx-view" data-v="week" class="${week ? 'on' : ''}">7 days</button></div>`;
-  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}<br>${wx.data.source === 'met' ? `<a href="https://api.met.no/" target="_blank" rel="noopener">${t('Weather data from MET Norway')}</a> · ${t('gusts estimated')}` : `<a href="https://www.weather.gov/" target="_blank" rel="noopener">${t('Weather: US National Weather Service')}</a>`}</div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div>`;
+  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}<br>${wx.data.source === 'met' ? '' : `<a href="https://www.weather.gov/" target="_blank" rel="noopener">${t('Weather: US National Weather Service')}</a>`}${wx.data.source === 'met' || wx.data.fillSource === 'met' ? `${wx.data.source === 'met' ? '' : '<br>'}<a href="https://api.met.no/" target="_blank" rel="noopener">${t('Weather data from MET Norway')}</a> · ${t('gusts estimated')}` : ''}</div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div>`;
   if (week) {
     const rows = d.time.map((t, i) => {
       const n = skiNotes(day(i), null, fmtSnow)[0];
@@ -3046,7 +3149,7 @@ function onInput(e) {
   if (t.id === 'f-search') { if (e.type === 'input') { S.searchQ = t.value; redrawSearch(); } return; } // not on blur: that would redraw under the tap
   if (t.id === 'f-vmin') { S.mf.vmin = +t.value * vertSlider().unit; renderResortList(); return; }
   if (t.id === 'f-resort') { if (e.type === 'input') redrawResortList(); return; } // not on blur: that would redraw under the tap
-  if (t.id === 'f-lang') { if (e.type === 'change') setLang(t.value); return; }
+  if (t.id === 'f-lang') { if (e.type === 'change') setLang(t.value).catch(() => showUpdateBar()); return; }
   if (t.id === 'f-name') { S.profile.name = t.value.trim().slice(0, 20); prefs.set('profile', S.profile); if (e.type === 'change' && S.group) S.group.client.updateProfile(S.profile); }
   else if (t.id === 'f-share' && e.type === 'change') setSharing(t.checked);
   else if (t.id === 'f-crumbs' && e.type === 'change') {

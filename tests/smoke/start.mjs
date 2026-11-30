@@ -18,7 +18,7 @@ const problems = [];
 const fail = (m) => problems.push(m);
 
 // its own process group, so stopping it also stops the vite process npx starts (or it keeps the port)
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { stdio: 'ignore', detached: true });
+const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: 'ignore', detached: true });
 const stop = () => { try { process.kill(-server.pid); } catch { server.kill(); } };
 process.on('exit', stop);
 

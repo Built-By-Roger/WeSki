@@ -1030,6 +1030,10 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
 
 .fnote { margin: 7px 2px 0; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
 
+/* Accessibility (#217): the panel title takes the focus when a panel opens, without a ring (it is not a control);
+   the pocket-mode screen can be focused by keyboard. */
+#sheet-title:focus { outline: none; }
+#pocket:focus-visible { outline: 3px solid var(--focus, #6fd3ff); outline-offset: -6px; }
 /* "Show more" under a long mountain list (the first 50 are drawn, src/listpage.js) */
 #resort-list .list-more { display: block; width: 100%; margin: 6px 0 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--edge2);
   background: transparent; color: var(--teal); font: inherit; font-weight: 700; cursor: pointer; }

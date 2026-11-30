@@ -4,7 +4,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { verifyAppleJws, appleRecord, readNotification, planOf, BUNDLE_ID } from '../worker/apple.js';
+import { verifyAppleJws, appleRecord, readNotification, planOf, BUNDLE_ID, SANDBOX_PASS_MS } from '../worker/apple.js';
 
 const dir = new URL('./fixtures/apple/', import.meta.url);
 const pemDer = (name) => Buffer.from(readFileSync(new URL(name, dir), 'utf8').replace(/-----[^-]+-----|\s/g, ''), 'base64');
@@ -59,17 +59,30 @@ describe('appleRecord', () => {
     expect(planOf(`${BUNDLE_ID}.lifetime`)).toBeNull();
   });
   it('makes a Day or Week Pass one record per purchase, lasting its length', () => {
-    const r = appleRecord(tx());
+    const r = appleRecord(tx({ environment: 'Production' }));
     expect(r).toMatchObject({ id: 'apple:2000000001', plan: 'week', status: 'active', starts: now, ends: now + 7 * 86400000, sub: null });
-    expect(appleRecord(tx({ productId: `${BUNDLE_ID}.day`, transactionId: '9' })).ends).toBe(now + 86400000);
+    expect(appleRecord(tx({ environment: 'Production', productId: `${BUNDLE_ID}.day`, transactionId: '9' })).ends).toBe(now + 86400000);
   });
   it('keeps one record for a whole subscription, ending at its expiry (or grace period)', () => {
     const exp = now + 365 * 86400000;
-    const r = appleRecord(tx({ productId: `${BUNDLE_ID}.season`, transactionId: '2000000005', expiresDate: exp }));
+    const r = appleRecord(tx({ environment: 'Production', productId: `${BUNDLE_ID}.season`, transactionId: '2000000005', expiresDate: exp }));
     expect(r.id).toBe('apple:2000000001');
     expect(r.ends).toBeGreaterThan(exp);
-    const g = appleRecord(tx({ productId: `${BUNDLE_ID}.season`, expiresDate: now - 1000 }), { gracePeriodExpiresDate: now + 86400000 });
+    const g = appleRecord(tx({ environment: 'Production', productId: `${BUNDLE_ID}.season`, expiresDate: now - 1000 }), { gracePeriodExpiresDate: now + 86400000 });
     expect(g.ends).toBeGreaterThan(now + 86400000);
+  });
+  it('gives a sandbox (TestFlight, App Review) purchase one hour unless APPLE_ALLOW_SANDBOX is on (#225)', () => {
+    expect(SANDBOX_PASS_MS).toBe(3600e3);
+    const week = appleRecord(tx());                                   // environment: Sandbox, switch off
+    expect(week).toMatchObject({ plan: 'week', starts: now, ends: now + 3600e3, sandbox: true });
+    const season = appleRecord(tx({ productId: `${BUNDLE_ID}.season`, expiresDate: now + 365 * 86400000 }));
+    expect(season.ends).toBe(now + 3600e3);
+    expect(appleRecord(tx({ environment: 'Xcode' })).ends).toBe(now + 3600e3);
+    // with the switch on (an App Review round), the full length
+    expect(appleRecord(tx(), null, { allowSandbox: true }).ends).toBe(now + 7 * 86400000);
+    expect(appleRecord(tx(), null, { allowSandbox: true }).sandbox).toBeUndefined();
+    // a refund is never lengthened or shortened by the rule
+    expect(appleRecord(tx({ revocationDate: now + 1000 })).ends).toBe(now + 1000);
   });
   it('ends a refunded pass when Apple revoked it', () => {
     const r = appleRecord(tx({ revocationDate: now + 1000 }));
@@ -90,6 +103,8 @@ describe('readNotification', () => {
     const n = await readNotification(body, { root: ROOT });
     expect(n).toMatchObject({ id: 'apple-n:n-1', type: 'DID_RENEW', token: tx().appAccountToken });
     expect(n.record.plan).toBe('crew');
+    expect(n.record.ends).toBe(now + 3600e3);                       // a sandbox renewal: one hour
+    expect((await readNotification(body, { root: ROOT, allowSandbox: true })).record.ends).toBeGreaterThan(now + 3600e3);
   });
   it("refuses a notification whose transaction is not Apple's", async () => {
     const body = { signedPayload: await sign({ notificationType: 'DID_RENEW', notificationUUID: 'n-2', signedDate: now,
