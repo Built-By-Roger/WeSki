@@ -17,7 +17,7 @@
 // GitHub to merge the workflow's record pull request (Contents and Pull requests read and write).
 import r2 from '../public/data/r2.json';
 
-export const STUDIO_REPO = 'cjmcg10-lab/WeSki';
+export const STUDIO_REPO = 'Built-By-Roger/WeSki';
 export const WORKFLOW = 'studio.yml';
 const ID_RE = /^[a-z0-9-]{2,60}$/;
 const FILE_RE = /^[a-z0-9]+(\.[a-f0-9]{12})?\.(json|bin|z16|z8)$/;

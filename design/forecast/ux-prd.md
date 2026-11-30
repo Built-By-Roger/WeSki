@@ -827,7 +827,7 @@ Conflicts between the host look and AA, and how each is settled (full table: Par
 
 **Prototype target: `static-html`.** Chosen because the host is plain JavaScript with Vite and no component framework, so static HTML ports most directly. The prototype is a design artifact with fixture data; it is not production code and must not be copied into `src/`.
 
-**Production target: the existing SkiWithMe app** (`cjmcg10-lab/WeSki`): vanilla JS ES modules, Vite 5, vitest, Cloudflare Workers, PWA. UI is HTML template strings in `src/main.js` rendered with `innerHTML` and one delegated click handler on `data-act`.
+**Production target: the existing SkiWithMe app** (`Built-By-Roger/WeSki`): vanilla JS ES modules, Vite 5, vitest, Cloudflare Workers, PWA. UI is HTML template strings in `src/main.js` rendered with `innerHTML` and one delegated click handler on `data-act`.
 
 - **Screens are sheet values, not routes.** `S.sheet` = `forecast`, `fc-day`, `fc-add`, `fc-pin`, `fc-edit`, `fc-trip`, `fc-how`, with arguments in `S.sheetArg` (S3 and S2 carry their origin; S4 carries `mode: new | edit`). No URL routes in v1.
 - **History (D19).** Every one of the seven screens pushes one `history.pushState` entry when it opens. `popstate` runs the same function as the top-left back control, so the phone's Back gesture has the same destination and the same focus target. A day step in S2 pushes nothing. Closing Forecast removes its entries.

@@ -65,9 +65,12 @@ to that mountain come in with your edits: look over the preview before publishin
 
 ## Owner setup (once)
 
-1. Make a fine-grained GitHub token: GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Repository
-   access: only `cjmcg10-lab/WeSki`. Permissions: **Actions**, **Contents** and **Pull requests**: read and write. Pick
-   the longest expiry you are comfortable with and note the date.
+1. Make a fine-grained GitHub token: GitHub → Settings → Developer settings → Fine-grained tokens → Generate.
+   **Resource owner: the Built-By-Roger organization** (not your personal account; the organization may ask an owner to
+   approve the token). The repository moved there from `cjmcg10-lab` on 2026-11-30: a token made before the move no
+   longer reaches the repository, so make a new one. Repository access: only `Built-By-Roger/WeSki`. Permissions:
+   **Actions**, **Contents** and **Pull requests**: read and write. Pick the longest expiry you are comfortable with
+   and note the date.
 2. Save it twice, never in a chat:
    - Cloudflare: Workers & Pages → `skiwithme` → Settings → Variables and secrets → add a **secret** named
      `STUDIO_GITHUB_TOKEN`.
