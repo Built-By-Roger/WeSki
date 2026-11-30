@@ -6,13 +6,15 @@ import { loadCatalog, searchResorts, sameName, resortFor, canForecast, hasHeight
 import { VIEW_KEY, loadList, saveList, syncList, add, insertAt, sortRows, topPickId, closeCallIds } from './watchlist.js';
 import { loadHistory } from '../weather.js';
 import { createPinScreen } from './pinscreen.js';
+import { setupGrid } from './gridkeys.js';
 import { createTripScreen } from './tripscreen.js';
 import { MATCH_KM } from './pin.js';
 import { loadForecast, withHistory, sourceAgeHours, columnDates, bandOf, timeBlocks, windowSummary, blockOfHour, ageHoursOf, isStale, rescored, localToday, statusAgeHours } from './data.js';
 import { forecastActionPaid, tasteResort, tasteDates, forecastDayOpen } from '../passrules.js';
+import { FC_SHEETS } from './sheets.js';
 import { esc, codeText, CODE_TEXT, ageText, fmtHour, fmtHourRange, fmtWeekday, fmtDayNumber, fmtLongDate, fmtShortDate, locale } from './text.js';
 
-const SHEETS = ['forecast', 'fcday', 'fcadd', 'fcedit', 'fcpin', 'fctrip'];
+const SHEETS = FC_SHEETS;
 const FLASH_MS = 4000;
 const CONF_LEVEL = { High: 3, Medium: 2, Low: 1 };
 
@@ -25,6 +27,8 @@ const fc = {
   pick: null,   // without a pass: the mountain chosen with "Change mountain" (shown before the one you are at)
 };
 
+/** Errors are spoken at once (the assertive region inside the panel); everything else politely. */
+const alertMsg = (msg) => (host.alert ?? host.announce)(msg);
 export const isForecastSheet = (name) => SHEETS.includes(name);
 
 export function init(h) {
@@ -145,6 +149,8 @@ export async function loadAll(force = false) {
     else host.toast(t('Forecasts updated'), 6000);
     if (fc.footer) host.announce(fc.footer);
   }
+  // every mountain failed while online: the error card shows, and is spoken at once (N-S1-04)
+  if (watched.length && online() && watched.every((r) => entry(r.id).state === 'error')) alertMsg(t('Couldn’t load any forecasts. Your mountains are saved. Check your connection and try again.'));
   redraw();
 }
 
@@ -201,7 +207,7 @@ const confWord = (level, short) => t(short && level === 'Medium' ? 'Med' : level
 const tag = (text) => `<span class="tag">${t(text)}</span>`;
 
 function credits(forecasts) {
-  const sources = new Set(forecasts.map((f) => f?.source).filter(Boolean));
+  const sources = new Set(forecasts.flatMap((f) => [f?.source, f?.fillSource]).filter(Boolean)); // fillSource: MET Norway past the US horizon (#205)
   const out = [];
   if (sources.has('nws')) out.push(`<a href="https://www.weather.gov/" target="_blank" rel="noopener">${t('Weather: US National Weather Service')}</a>`);
   if (sources.has('met')) out.push(`<a href="https://api.met.no/" target="_blank" rel="noopener">${t('Weather data from MET Norway')}</a> · ${t('gusts estimated')}`);
@@ -550,7 +556,7 @@ function addResort(id) {
   const next = add(fc.list, resort);
   const before = fc.list;
   fc.list = next;
-  if (!persist()) { fc.list = before; fc.saveFailed = id; host.announce(t('Couldn’t save {0}. This device may be in private browsing or out of space.', resort.name)); host.render(); return; }
+  if (!persist()) { fc.list = before; fc.saveFailed = id; alertMsg(t('Couldn’t save {0}. This device may be in private browsing or out of space.', resort.name)); host.render(); return; }
   fc.saveFailed = null;
   if (!fc.added.includes(id)) fc.added.push(id);
   setEntry(resort, { state: 'loading' });
@@ -628,7 +634,7 @@ function removeRow(id) {
   if (!persist()) {
     fc.editRows = before.rows;
     fc.list = before.list;
-    host.announce(t('Couldn’t save {0}. This device may be in private browsing or out of space.', name));
+    alertMsg(t('Couldn’t save {0}. This device may be in private browsing or out of space.', name));
     return false;
   }
   focusSel(`[data-act="fc-undo"][data-r="${id}"]`);
@@ -688,7 +694,7 @@ function useCatalog(catalogId, pinId, fromPinScreen) {
   const rest = fc.list.filter((r) => r.id !== pinId);
   const before = fc.list;
   fc.list = already ? rest : insertAt(rest, resort, at < 0 ? rest.length : at);
-  if (!persist()) { fc.list = before; host.announce(t('Couldn’t save {0}. This device may be in private browsing or out of space.', resort.name)); return; }
+  if (!persist()) { fc.list = before; alertMsg(t('Couldn’t save {0}. This device may be in private browsing or out of space.', resort.name)); return; }
   fc.editRows = [];
   if (pinId) fc.data.delete(pinId);
   if (!already) { setEntry(resort, { state: 'loading' }); loadOne(resort, false); }
@@ -764,7 +770,7 @@ export function onClick(b) {
       if (!fc.here || fc.list.some((r) => r.id === fc.here.id)) break;
       const before = fc.list;
       fc.list = insertAt(fc.list, fc.here, 0);
-      if (!persist()) { fc.list = before; host.announce(t('Couldn’t save {0}. This device may be in private browsing or out of space.', fc.here.name)); break; }
+      if (!persist()) { fc.list = before; alertMsg(t('Couldn’t save {0}. This device may be in private browsing or out of space.', fc.here.name)); break; }
       host.announce(t('{0} added to your list.', fc.here.name));
       host.render();
       break;
@@ -812,6 +818,14 @@ export function onInput(el, type = 'input') {
   onInput.timer = setTimeout(() => host.announce(fc.catalog ? t('{0} mountains found.', searchResorts(fc.catalog, fc.q).length) : ''), 500);
 }
 
+/** A selector that finds the same grid stop after a redraw. */
+function gridSelOf(el) {
+  const d = el.dataset ?? {};
+  if (d.row) return `[data-row="${d.row}"]`;
+  if (!d.act) return null;
+  return `[data-act="${d.act}"]${d.r ? `[data-r="${d.r}"]` : ''}${d.d ? `[data-d="${d.d}"]` : ''}`;
+}
+
 export function afterRender(name) {
   if (name === 'fcpin') pin.startMap(); else pin.leave();
   const body = document.querySelector('#sheet-body');
@@ -823,6 +837,8 @@ export function afterRender(name) {
     }
     if (fc.returnSel && !fc.focusSel) { fc.focusSel = fc.returnSel; if (body) body.scrollTop = fc.bodyScroll; }
     fc.returnSel = null;
+    // the grid is one Tab stop; arrow keys move inside it, and it remembers the last cell across redraws
+    setupGrid(document.querySelector('.fc-grid'), { current: fc.focusSel || fc.gridSel, onMove: (el) => { fc.gridSel = gridSelOf(el); } });
   }
   if (fc.focusSel) {
     const el = document.querySelector(fc.focusSel);

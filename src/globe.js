@@ -3,6 +3,9 @@
 import * as THREE from 'three';
 import { peakHeight, dropOf } from './globemarks.js';
 
+const motionQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+const reduceMotion = () => !!motionQuery?.matches;
+
 const LAYERS = ['land', 'coast', 'borders', 'states', 'hiCoast', 'hiBorders', 'water'];
 /** The point lists of one layer of globe.bin, as [lon, lat, lon, lat, ...] arrays in degrees. */
 function layer(meta, bin, name) {
@@ -531,7 +534,8 @@ export class Globe {
     this.last = now; this.t += dt;
     const g = this.globe;
     // never spins while zoomed in or showing a resort, whatever asked it to
-    if (this.spin && !this.zoomed && !this.focused) { g.rotation.y += dt * 0.085; g.rotation.x += (0.42 - g.rotation.x) * Math.min(1, dt * 0.6); } // drifts back to its resting tilt
+    // and not at all for people who ask their phone for less motion (#218)
+    if (this.spin && !this.zoomed && !this.focused && !reduceMotion()) { g.rotation.y += dt * 0.085; g.rotation.x += (0.42 - g.rotation.x) * Math.min(1, dt * 0.6); } // drifts back to its resting tilt
     const tw = this.tween;
     if (tw) {
       tw.t = Math.min(1, tw.t + dt / tw.dur);

@@ -11,8 +11,10 @@ const SHOT_DIR = 'smoke-output/freetier';
 const problems = [];
 mkdirSync(SHOT_DIR, { recursive: true });
 
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { stdio: 'ignore' });
-const stop = () => server.kill();
+// its own process group, so stopping it also stops the vite process npx starts: a vite left running would keep the
+// port, and Vite 8 refuses to start another preview of the same project while one is running
+const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: 'ignore', detached: true });
+const stop = () => { try { process.kill(-server.pid); } catch { server.kill(); } };
 process.on('exit', stop);
 
 async function waitForServer() {
@@ -86,6 +88,8 @@ try {
   await page.locator('#hist-btn').click();
 
   // the mountain's card: just the Download for offline button (the explanations are in More), and it needs the pass
+  // the list draws its first 50 mountains (src/listpage.js): search to bring Jay Peak into it
+  await page.locator('#f-resort').fill('Jay Peak');
   const jay = page.locator('[data-act="pick-resort"][data-id="jay-peak"]');
   await jay.waitFor({ state: 'visible', timeout: 15000 });
   await jay.click();

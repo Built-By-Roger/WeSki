@@ -13,7 +13,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { applyEdits, describeEdit } from '../src/studio/apply.js';
+import { applyEdits, describeEdit, namesFromResort } from '../src/studio/apply.js';
 
 const [id, mode = 'build', editsKey = ''] = process.argv.slice(2);
 if (!/^[a-z0-9-]{2,60}$/.test(id || '') || !['build', 'check', 'fail'].includes(mode)) throw new Error('usage: node tools/studio_run.mjs <id> build <edits key> | check | fail <why>');
@@ -71,7 +71,7 @@ function checks() {
     const known = allow[kind] && typeof allow[kind] === 'object' ? allow[kind] : {};   // {problem: reason it is known and left}
     out[kind] = list.map((x) => ({ what: String(x), known: known[x] || null }));
   }
-  let climbing = [];
+  let climbing;
   try {
     sh('node', ['tools/check_downhill.mjs', id, '--json', dh]);
     climbing = JSON.parse(readFileSync(dh, 'utf8')).filter((r) => r.id === id).slice(0, 50)
@@ -96,7 +96,10 @@ async function main() {
   const saved = JSON.parse(r2get(editsKey) || 'null');
   if (!saved?.edits?.length) throw new Error(`no edits found at ${editsKey}`);
   const before = JSON.parse(readFileSync(cfgPath, 'utf8'));
-  const { cfg, applied, skipped } = applyEdits(before, saved.edits, { by: saved.by ? saved.by.split('@')[0] : 'owner' });
+  // the names on the live map, so a new name that another run or lift already has is refused (src/studio/apply.js)
+  const builtPath = `public/data/${id}/resort.json`;
+  const names = existsSync(builtPath) ? namesFromResort(JSON.parse(readFileSync(builtPath, 'utf8'))) : null;
+  const { cfg, applied, skipped } = applyEdits(before, saved.edits, { by: saved.by ? saved.by.split('@')[0] : 'owner', names });
   if (!applied.length) throw Object.assign(new Error('none of the edits could be applied'), { tail: skipped.map((s) => `${describeEdit(s.edit)}: ${s.why}`).join('\n') });
   writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + '\n');
   spawnSync('python3', ['tools/dev/fmt_config.py', cfgPath]);

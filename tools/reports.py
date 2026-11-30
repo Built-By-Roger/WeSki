@@ -11,7 +11,8 @@
     --server URL                    another server (default https://skiwithme.builtbyroger.app)
 
 The app sends a report to POST /api/reports; anyone can read a resort's list at GET /api/reports/<id> (newest first,
-at most 500). Each report is {id, at (ms since 1970), kind, x, y (metres on that resort's map), ref (the run's OSM way
+at most 500). Each report is {id, at (ms since 1970, rounded to the day since #228), kind, x, y (metres on that resort's map,
+rounded to 20 m since #228), ref (the run's OSM way
 id or run number, when the spot was on a run), name, text, status}. This script turns the map position into a point
 on OpenStreetMap, looks the run up in public/data/<id>/resort.json, and remembers per resort the highest report id
 already listed in tools/.reports_seen.json (kept out of git), so the next run shows only new reports.

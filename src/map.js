@@ -19,31 +19,12 @@ import { prepInput, prepTerrain, runRadius, shownAreas, chunkSurface, skirtLayou
 import { simplifyRun, simplifyPath3 } from './simplify.js';
 import { borderLoop, borderOffsets, borderPlace, coarseAt, holeBox, surroundZ, seamStrip, smoothstep, FEATHER } from './seam.js';
 import { clearance, nextSeen, fade, stale, HIDE_DEPTH } from './sightline.js';
+import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
+// the app's other screens take these from ./mapstyle.js, so they need not load this file (and three.js) to start
+export { COLORS, ZONES, fmtAge };
 
 const RED_UP = 5;   // metres the red lift line sits above its cables
 
-export const COLORS = {
-  diff: ['#1fa750', '#2b7de9', '#16181d', '#a3122f'],
-  slow: '#4fe08a',
-  park: '#ff8a00',
-  track: '#ff2d92',
-  lift: '#e03131',
-  route: '#00d5ff',
-  walk: '#ffb52e',      // the parts of a route done on foot
-  closed: '#8d949e',
-  me: '#0a84ff',
-};
-// Zones painted on the snow: tint, symbol, label colour, and what the zone means.
-export const ZONES = {
-  slow: { rgb: [255, 232, 120], sym: '▽', ink: '#8a6a00', name: 'Slow zone', text: 'Designated slow skiing and riding area.' },
-  family: { rgb: [120, 190, 255], sym: '☺', ink: '#1d5fa8', name: 'Family zone', text: 'Family skiing area: gentle terrain, keep speeds down.' },
-  learn: { rgb: [150, 232, 178], sym: '◍', ink: '#0b6c34', name: 'Beginner / kids’ area', text: 'Learning area or children’s snow garden.' },
-  park: { rgb: [255, 168, 70], sym: '⬣', ink: '#b85a00', name: 'Terrain park', text: 'Jumps, rails, pipes, boardercross and fun slopes.' },
-  race: { rgb: [205, 170, 245], sym: '⚑', ink: '#6a2fb5', name: 'Race course', text: 'Race or timed training course; may be closed to the public.' },
-  sled: { rgb: [140, 215, 228], sym: '≋', ink: '#0d6c80', name: 'Sledding run', text: 'Toboggan or sledding run. Not a ski run.' },
-  extreme: { rgb: [250, 150, 150], sym: '✕', ink: '#a3122f', name: 'Extreme terrain', text: 'Extreme or hike-to terrain, red check pattern. Experts only.' },
-  free: { rgb: [168, 178, 190], sym: '≈', ink: '#4a5563', name: 'Freeride / ungroomed', text: 'Ungroomed freeride route or backcountry-style terrain, grey check pattern.' },
-};
 const POI_STYLE = {
   lodge: ['#14365f', 'L', 0], lift: ['#e03131', '↑', 1], food: ['#c7641a', 'F', 3], peak: ['#5d6875', '▲', 2],
   service: ['#59636e', '•', 4], parking: ['#3b6ea8', 'P', 4], shelter: ['#59636e', '•', 4], lifttop: ['#e03131', '', 9],
@@ -233,7 +214,7 @@ export class SkiMap {
   /** Smooth edges (antialiasing) are on by default on every screen (owner, 2026-11-23: jagged edges looked
    *  unprofessional on the iPhone). They can still be switched off under Appearance & advanced. */
   static defaultAntialias() {
-    return true;
+    return DEFAULT_ANTIALIAS;
   }
 
   /** Tear the map down (when switching to another resort) and give its graphics memory back. */
@@ -2186,7 +2167,6 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
       if (label(z.l.name + (shut ? ` (${t('closed')})` : ''), s, shut ? '#6b7280' : COLORS.liftInk, 11, 700, a) && sub) label(`(${sub})`, { x: s.x, y: s.y + 13 }, shut ? '#6b7280' : COLORS.liftInk, 9.5, 600, a);
     }
     if (near > 1.7) {
-      const sym = ['●', '■', '◆', '◆◆'];
       for (const z of this.trailLabels) {
         if (z.t.len < 2600 / near && near < 5) continue;
         const s = this.project(z.p);
@@ -2252,13 +2232,6 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
 
-export function fmtAge(s) {
-  if (s == null) return t('no location');
-  if (s < 10) return t('just now');
-  if (s < 90) return t('{0}s ago', Math.round(s / 10) * 10);
-  if (s < 5400) return t('{0}m ago', Math.round(s / 60));
-  return t('{0}h ago', Math.round(s / 3600));
-}
 
 function densify(pts, step) {
   const out = [pts[0], pts[1]];

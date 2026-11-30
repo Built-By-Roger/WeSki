@@ -24,6 +24,9 @@ const OID_P384 = hex('2b81040022');
 const OID_SHA256 = hex('2a8648ce3d040302');
 const OID_SHA384 = hex('2a8648ce3d040303');
 const GRACE_MS = 6 * 3600e3;   // as for Paddle: a renewal message can arrive a little after the period ends
+/** How long a pass bought in Apple's sandbox (TestFlight, Xcode, App Review) lasts unless APPLE_ALLOW_SANDBOX is "on"
+ *  (#225): long enough to try a purchase, too short to be a free real pass. */
+export const SANDBOX_PASS_MS = 3600e3;
 
 function hex(s) { return Uint8Array.from(s.match(/../g), (b) => parseInt(b, 16)); }
 const toHex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -161,8 +164,18 @@ export function planOf(productId) {
  * Day and Week passes are one record per transaction; a Season or Crew subscription is one record for its whole
  * life (Apple's originalTransactionId), so renewals and an upgrade to Crew update it. renewal: the verified
  * renewal info, if any (its grace period keeps a pass on while Apple retries a failed payment).
+ * Test purchases (any environment but Production: TestFlight, Xcode and App Review buy in Apple's sandbox for free)
+ * last SANDBOX_PASS_MS from their purchase, unless opts.allowSandbox (the Worker setting APPLE_ALLOW_SANDBOX "on",
+ * for an App Review round that needs longer) gives them their full length (#225).
  */
-export function appleRecord(tx, renewal = null) {
+export function appleRecord(tx, renewal = null, opts = {}) {
+  const r = fullRecord(tx, renewal);
+  if (!r || r.revoked || tx.environment === 'Production' || opts.allowSandbox) return r;
+  const cap = (Number(tx.purchaseDate) || Date.now()) + SANDBOX_PASS_MS;
+  return { ...r, ends: Math.min(r.ends, cap), sandbox: true };
+}
+
+function fullRecord(tx, renewal) {
   const plan = planOf(tx?.productId);
   if (!plan || !forThisApp(tx)) return null;
   const purchase = Number(tx.purchaseDate) || Date.now();
@@ -182,7 +195,7 @@ export function appleRecord(tx, renewal = null) {
 
 /**
  * A verified App Store Server Notification (v2) body: {id, type, token, record} or null.
- * The transaction and renewal info inside are signed again and checked the same way.
+ * The transaction and renewal info inside are signed again and checked the same way. opts.allowSandbox: as appleRecord.
  */
 export async function readNotification(body, opts = {}) {
   const n = await verifyAppleJws(body?.signedPayload, opts);
@@ -193,5 +206,5 @@ export async function readNotification(body, opts = {}) {
   const renewal = d.signedRenewalInfo ? await verifyAppleJws(d.signedRenewalInfo, opts) : null;
   if (d.signedTransactionInfo && !tx) return null;
   return { id: `apple-n:${n.notificationUUID}`, type: n.notificationType, token: tx?.appAccountToken || null,
-    record: tx ? appleRecord(tx, renewal) : null };
+    record: tx ? appleRecord(tx, renewal, opts) : null };
 }

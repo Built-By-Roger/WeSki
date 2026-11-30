@@ -7,8 +7,11 @@ const ORIGIN = `http://127.0.0.1:${PORT}`;
 const SHOT_DIR = 'smoke-output';
 const problems = [];
 
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { stdio: 'ignore' });
-const stop = () => server.kill();
+// its own process group, so stopping it also stops the vite process npx starts: a vite left running would keep the
+// port. --bypass-lock: Vite 8 refuses to start a second preview of the same project while one is running, and the
+// previous smoke script's server can still be shutting down when the next script starts (each uses its own port)
+const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: 'ignore', detached: true });
+const stop = () => { try { process.kill(-server.pid); } catch { server.kill(); } };
 process.on('exit', stop);
 
 async function waitForServer() {
@@ -33,7 +36,7 @@ let browser;
 let page;
 try {
   await waitForServer();
-  browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   page = await context.newPage();
 
@@ -60,6 +63,9 @@ try {
   await page.locator('#consent-ok').click();
 
   await page.locator('#start-panel').waitFor({ state: 'visible', timeout: 30000 });
+  await page.locator('#resort-list .mrow').first().waitFor({ state: 'visible', timeout: 15000 });
+  // the list draws its first 50 mountains (src/listpage.js): search to bring Jay Peak into it
+  await page.locator('#f-resort').fill('Jay Peak');
   const jay = page.locator('[data-act="pick-resort"][data-id="jay-peak"]');
   await jay.waitFor({ state: 'visible', timeout: 15000 });
 
@@ -92,6 +98,17 @@ try {
   await page.locator('.fc-back').first().waitFor({ state: 'visible', timeout: 15000 });
   await page.locator('.fc-back').first().click();
   await page.locator('.fc-rowhead', { hasText: 'Jay Peak' }).waitFor({ state: 'visible', timeout: 15000 });
+  // the calendar grid is one Tab stop and the arrow keys move inside it (#218)
+  const stops = page.locator('.fc-grid [tabindex="0"]');
+  if ((await stops.count()) !== 1) throw new Error(`Forecast grid has ${await stops.count()} Tab stops, not 1`);
+  await stops.first().focus();
+  const at = () => page.evaluate(() => { const a = globalThis.document.activeElement; return a.dataset.act ? `${a.dataset.act} ${a.dataset.d || ''}` : a.dataset.row; });
+  const before = await at();
+  // the first day's cell holds the Tab stop; without weather data (no server here) there is no date row above it,
+  // so move left, towards the row header
+  await page.keyboard.press('ArrowLeft');
+  if ((await at()) === before) throw new Error('ArrowLeft did not move inside the Forecast grid');
+  if ((await stops.count()) !== 1) throw new Error('after an arrow key the Forecast grid no longer has exactly one Tab stop');
   await page.locator('.fc-actions [data-act="fc-add"]').click();
   await page.locator('#fc-q').waitFor({ state: 'visible', timeout: 15000 });
   for (const [query, name] of [['Zermatt', 'Zermatt'], ['Mt Buller', 'Mount Buller']]) {
@@ -104,7 +121,7 @@ try {
       const shown = await page.locator('#fc-results').innerText().catch(() => '(no results panel)');
       mkdirSync(SHOT_DIR, { recursive: true });
       await page.screenshot({ path: `${SHOT_DIR}/search-failure.png` }).catch(() => {});
-      throw new Error(`search for "${query}" never showed ${name}; results panel says: ${shown.slice(0, 300)}`);
+      throw new Error(`search for "${query}" never showed ${name}; results panel says: ${shown.slice(0, 300)}`, { cause: e });
     }
   }
   await page.locator('[data-act="fc-pin-new"]').click();

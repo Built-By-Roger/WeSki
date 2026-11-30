@@ -23,7 +23,7 @@ const KB = { height: 450, offsetTop: 0 };    // the part of an 844 px screen lef
 const problems = [];
 const fail = (m) => problems.push(m);
 
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { stdio: 'ignore', detached: true });
+const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: 'ignore', detached: true });
 const stop = () => { try { process.kill(-server.pid); } catch { server.kill(); } };
 process.on('exit', stop);
 
@@ -78,7 +78,7 @@ try {
     await page.locator('#modal:not(.hidden) [data-act="modal-cancel"]').first().click();
   });
   await page.goto(ORIGIN);
-  await page.locator('[data-act="pick-resort"][data-id="jay-peak"]').waitFor({ state: 'visible', timeout: 30000 });
+  await page.locator('#resort-list .mrow').first().waitFor({ state: 'visible', timeout: 30000 });
 
   // the start screen's search has its X too, and no second one from the browser
   await page.locator('#f-resort').fill('jay');
@@ -90,6 +90,9 @@ try {
   if (await page.inputValue('#f-resort') !== '') fail('X did not empty the start screen search');
   await page.evaluate(() => document.activeElement?.blur());
 
+  // the list draws its first 50 mountains (src/listpage.js): search to bring Jay Peak into it
+  await page.evaluate(() => { const f = document.querySelector('#f-resort'); f.value = 'Jay Peak'; f.dispatchEvent(new Event('input', { bubbles: true })); });
+  await page.locator('[data-act="pick-resort"][data-id="jay-peak"]').waitFor({ state: 'attached', timeout: 15000 });
   await page.evaluate(() => document.querySelector('[data-act="pick-resort"][data-id="jay-peak"]').click());
   await page.locator('[data-act="ski-here"][data-id="jay-peak"]').click({ timeout: 15000 });
   await page.locator('#start').waitFor({ state: 'hidden', timeout: 60000 });
@@ -107,7 +110,7 @@ try {
   const open = await rect('#sheet');
   // without the keyboard: as tall as a panel can be, and the same height with one result
   await page.locator('#f-search').fill('zzzz-nothing');
-  await page.waitForTimeout(100);
+  await page.waitForTimeout(300);   // the list redraws once typing pauses (120 ms)
   const empty = await rect('#sheet');
   if (Math.abs(empty.height - open.height) > 1) fail(`search panel changed height with no results (${open.height} -> ${empty.height})`);
   await page.locator('#f-search').fill('');
@@ -119,7 +122,7 @@ try {
   const f = await rect('#f-search');
   if (f.top < 0 || f.bottom > KB.height) fail(`with the keyboard up the search field is not visible (top ${f.top}, bottom ${f.bottom})`);
   await page.locator('#f-search').pressSequentially('a', { delay: 20 });
-  await page.waitForTimeout(150);
+  await page.waitForTimeout(300);   // the list redraws once typing pauses (120 ms)
   const many = await rows();
   const withMany = await rect('#sheet');
   await shot('search-many');
@@ -129,7 +132,7 @@ try {
     return names.find((n) => names.filter((m) => m.includes(n)).length === 1);
   });
   await page.locator('#f-search').fill(one || 'jay');
-  await page.waitForTimeout(150);
+  await page.waitForTimeout(300);   // the list redraws once typing pauses (120 ms)
   const few = await rows();
   const withOne = await rect('#sheet');
   if (few >= many || few < 1) fail(`could not narrow the search to a few results (${many} -> ${few})`);
@@ -149,7 +152,7 @@ try {
   const ir = await page.evaluate(() => { const i = document.querySelector('#f-search'); return { pr: parseFloat(getComputedStyle(i).paddingRight), right: i.getBoundingClientRect().right }; });
   await shot('field-x-search');
   await x.tap();
-  await page.waitForTimeout(100);
+  await page.waitForTimeout(300);   // the list redraws once typing pauses (120 ms)
   if (await page.inputValue('#f-search') !== '') fail('X did not empty the in-map search');
   if (await page.evaluate(() => document.activeElement?.id) !== 'f-search') fail('X took the focus away from the search (the keyboard would close)');
   if ((await rows()) < many) fail(`results did not reset after X (${await rows()}, before ${many})`);

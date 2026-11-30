@@ -26,8 +26,8 @@ jobs:
     outputs:
       build_number: ${{ steps.number.outputs.number }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -67,7 +67,7 @@ jobs:
           xcrun simctl launch "$device" app.builtbyroger.skiwithme
           sleep 10
           xcrun simctl io "$device" screenshot "$RUNNER_TEMP/SkiWithMe-launch.png"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: SkiWithMe-beta
           path: |
@@ -152,8 +152,8 @@ jobs:
       group: skiwithme-ios-distribute
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install 'PyJWT[crypto]==2.15.1' 'cryptography==50.0.2'

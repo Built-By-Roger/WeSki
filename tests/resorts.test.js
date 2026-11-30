@@ -16,7 +16,9 @@ describe('every built resort', () => {
   });
   // resorts kept in R2 are only checked where they have been downloaded (node tools/maps_r2.mjs pull --all)
   for (const entry of index.filter((e) => existsSync(`public/data/${e.id}/resort.json`))) {
-    it(`${entry.name}: data is sane and every lift end can be reached from every other`, () => {
+    // big areas (Courchevel – Méribel, Tignes) take several seconds on a busy machine. Vitest 2 never stopped a
+    // test that runs without pausing; newer Vitest does at 5 s, so these get 60 s.
+    it(`${entry.name}: data is sane and every lift end can be reached from every other`, { timeout: 60000 }, () => {
       const { resort, geo } = loadResort(entry.id);
       expect(resort.id).toBe(entry.id);
       // a small hill whose own complete list has 7 runs or fewer shows them all (tools/bulk/gate.py small_hill_runs)

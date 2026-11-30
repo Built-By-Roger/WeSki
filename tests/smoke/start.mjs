@@ -18,7 +18,7 @@ const problems = [];
 const fail = (m) => problems.push(m);
 
 // its own process group, so stopping it also stops the vite process npx starts (or it keeps the port)
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { stdio: 'ignore', detached: true });
+const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: 'ignore', detached: true });
 const stop = () => { try { process.kill(-server.pid); } catch { server.kill(); } };
 process.on('exit', stop);
 
@@ -56,7 +56,7 @@ try {
   page.on('pageerror', (e) => fail(`page error: ${e.message}`));
   await page.goto(ORIGIN);
   await page.locator('#start-panel').waitFor({ state: 'visible', timeout: 30000 });
-  await page.locator('[data-act="pick-resort"][data-id="jay-peak"]').waitFor({ state: 'visible', timeout: 15000 });
+  await page.locator('#resort-list .mrow').first().waitFor({ state: 'visible', timeout: 15000 });
   await page.waitForTimeout(800);
 
   // ---- 1. search field
@@ -179,7 +179,10 @@ try {
     new MutationObserver(() => { if (!window.__mapAt && m.querySelector('canvas')) window.__mapAt = performance.now(); }).observe(m, { childList: true, subtree: true });
     window.__pickAt = performance.now();
   });
-  await page.evaluate(() => document.querySelector('[data-act="pick-resort"][data-id="jay-peak"]').click());
+  // the list draws its first 50 mountains (src/listpage.js): search to bring Jay Peak into it
+  await page.evaluate(() => { const f = document.querySelector('#f-resort'); f.value = 'Jay Peak'; f.dispatchEvent(new Event('input', { bubbles: true })); });
+  await page.locator('[data-act="pick-resort"][data-id="jay-peak"]').waitFor({ state: 'attached', timeout: 15000 });
+  await page.evaluate(() => { window.__pickAt = performance.now(); document.querySelector('[data-act="pick-resort"][data-id="jay-peak"]').click(); });
   await page.locator('[data-act="ski-here"][data-id="jay-peak"]').waitFor({ state: 'visible', timeout: 15000 });
   await page.waitForFunction(() => window.__mapAt, null, { timeout: 30000 });
   const builtAfter = await page.evaluate(() => Math.round(window.__mapAt - window.__pickAt));

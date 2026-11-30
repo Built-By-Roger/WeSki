@@ -20,6 +20,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { promisify } from 'node:util';
 import { packResort } from './heights_pack.mjs';
+import { splitGraph, joinGraph } from './graph_split.mjs';
 
 const run = promisify(execFile);
 const DATA = 'public/data';
@@ -41,13 +42,23 @@ const API = () => (api ||= `https://api.cloudflare.com/client/v4/accounts/${proc
   JSON.parse(execFileSync('curl', ['-s', ...AUTH, 'https://api.cloudflare.com/client/v4/accounts']).toString()).result[0].id
 }/r2/buckets/${cfg.bucket}/objects`);
 
+// Cloudflare's API limits how many requests one token may make in five minutes (shared by every CI run using it):
+// over it, it answers 429 or error code 971 ("please wait"). Those are retried with much longer waits.
+const RATE_LIMITED = /"code":\s*971|\b429\b|rate.?limit/i;
+
 async function curl(args, tries = 4) {
   for (let k = 1; ; k++) {
     try {
       return (await run('curl', ['-s', '--fail-with-body', ...AUTH, ...args], { maxBuffer: 1 << 26 })).stdout;
     } catch (e) {
-      if (k >= tries) throw new Error(`curl ${args.at(-1)}: ${e.stdout || e.message}`.slice(0, 400));
-      await new Promise((r) => setTimeout(r, 1000 * k));
+      // a download (-o file) writes Cloudflare's error answer into that file, not to stdout: read it from there too
+      const out = args.indexOf('-o');
+      let saved = '';
+      if (out >= 0) try { saved = readFileSync(args[out + 1], 'utf8').slice(0, 2000); } catch { /* no file */ }
+      const limited = RATE_LIMITED.test(`${e.stdout || ''} ${e.message || ''} ${saved}`);
+      if (k >= (limited ? Math.max(tries, 8) : tries)) throw new Error(`curl ${args.at(-1)}: ${e.stdout || saved || e.message}`.slice(0, 400), { cause: e });
+      // rate limit: 15 s, 30 s, 45 s ... (with a little jitter, so parallel downloads do not all retry together)
+      await new Promise((r) => setTimeout(r, limited ? 15000 * k + Math.random() * 5000 : 3000 * k));
     }
   }
 }
@@ -76,9 +87,9 @@ async function push(id) {
   if (!existsSync(join(dir, 'resort.json'))) throw new Error(`${dir}/resort.json not found`);
   const tmp = join(tmpdir(), `r2-${id}`);
   mkdirSync(tmp, { recursive: true });
-  const R = JSON.parse(readFileSync(join(dir, 'resort.json'), 'utf8'));
-  writeFileSync(join(tmp, 'graph.json'), JSON.stringify(R.graph || {}));
-  delete R.graph;
+  // stamped split (tools/graph_split.mjs): the app checks the two files come from the same build
+  const { resort: R, graph } = splitGraph(JSON.parse(readFileSync(join(dir, 'resort.json'), 'utf8')));
+  writeFileSync(join(tmp, 'graph.json'), JSON.stringify(graph || {}));
   writeFileSync(join(tmp, 'resort.json'), JSON.stringify(R));
   for (const [name, buf] of Object.entries(packResort(dir, R))) writeFileSync(join(tmp, name), buf);
   const have = await etags(id);
@@ -112,8 +123,7 @@ async function pull(id) {
   await pool(FILES.map((f) => () => curl(['-o', join(tmp, f), `${API()}/data/${id}/${f}`])), 4);
   for (const f of OPTIONAL) await curl(['-o', join(tmp, f), `${API()}/data/${id}/${f}`], 1).catch(() => rmSync(join(tmp, f), { force: true }));
   // put the graph back into resort.json, as the build tools write it
-  const R = JSON.parse(readFileSync(join(tmp, 'resort.json'), 'utf8'));
-  R.graph = JSON.parse(readFileSync(join(tmp, 'graph.json'), 'utf8'));
+  const R = joinGraph(JSON.parse(readFileSync(join(tmp, 'resort.json'), 'utf8')), JSON.parse(readFileSync(join(tmp, 'graph.json'), 'utf8')));
   writeFileSync(join(tmp, 'resort.json'), JSON.stringify(R));
   rmSync(join(tmp, 'graph.json'));
   mkdirSync(dir, { recursive: true });
@@ -147,8 +157,23 @@ if (cmd === 'status') {
 } else if (cmd === 'pull' && ids.length) {
   const all = ids[0] === '--all' ? cfg.ids.filter((id) => !onDisk(id)) : ids;
   // one resort that fails (an API hiccup, a rate limit while several CI runs pull at once) no longer stops the others
-  const failed = [];
+  let failed = [];
   await pool(all.map((id) => () => pull(id).catch((e) => { failed.push(id); console.error(`${id}: not downloaded (${e.message.slice(0, 200)})`); })), 4);
+  // a second, slower pass for the ones that failed (usually the rate limit): wait a minute, then two at a time
+  if (failed.length && ids[0] === '--all') {
+    const again = failed;
+    failed = [];
+    console.log(`${again.length} resorts failed; trying them again in a minute`);
+    await new Promise((r) => setTimeout(r, 60000));
+    await pool(again.map((id) => () => pull(id).catch((e) => { failed.push(id); console.error(`${id}: not downloaded on the second try (${e.message.slice(0, 200)})`); })), 2);
+  }
+  // and a last pass, one at a time, for a mountain that hit a passing error twice
+  if (failed.length && ids[0] === '--all') {
+    const again = failed;
+    failed = [];
+    await new Promise((r) => setTimeout(r, 30000));
+    await pool(again.map((id) => () => pull(id).catch((e) => { failed.push(id); console.error(`${id}: not downloaded on the last try (${e.message.slice(0, 200)})`); })), 1);
+  }
   console.log(`${all.length - failed.length} resorts downloaded${failed.length ? `, ${failed.length} failed: ${failed.join(', ')}` : ''}`);
   if (failed.length) process.exitCode = 1;
 } else {

@@ -42,6 +42,14 @@ On the server (`ResortLog` Durable Object, one per resort, `worker/stores.js`; r
 - `GET /api/heat/<id>` publishes only counts of at least 5. The on-map share (`onMap`: date, ski days, percent) is
   published only for dates with at least 5 ski days; other dates are left out entirely ("not enough ski days yet").
 - Rate limit: 30 summaries a day per network, keyed by a daily-salted hash of the IP that is never stored as an address.
+- Limits against made-up uploads (#224, 2026-11-30): squares outside the map (its size in metres is `ext` in
+  `public/data/index.json`) are dropped before storing; one network adds at most 15,000 squares a day to a mountain
+  (beyond that its uploads still count runs and the day, not squares); a mountain keeps at most 250,000 different
+  squares and 40,000 in one 1 km band (one stored row), after which new squares are no longer added while existing
+  ones keep counting. `GET /api/heat/<id>` is shared through Cloudflare's cache for 5 minutes.
+- Known gap: the "5 ski days" rule counts uploads, not people. Someone sending several made-up days from different
+  networks could still push a square over 5 and learn whether a real skier reached it. A human check on uploads (such
+  as Turnstile, which needs an account) and holding counts back before publishing are not built.
 
 Size: a busy day is a few hundred squares, about 5 kB. 10,000 ski days at one mountain fit in well under a megabyte of
 counts, since repeat visits add to the same squares.
@@ -132,7 +140,10 @@ sets the secret with `npx wrangler secret put ARCHIVE_ADMIN_SECRET -c wrangler.a
 Public notes: mountain, place (map grid metres, and its lat/lon since 2026-11-24), run or lift at that place (its
 OpenStreetMap id or `lift:<id or name>`, and its name), kind, for a wrong rating the rating it should be (`should`,
 `scale`, since 2026-11-24), text (contact details stripped), time. No account or address is stored with them. 10 a day per network. Listed at
-`GET /api/reports/<id>`. To review: the daily email and `tools/reports.py` (see `docs/MAP_REPORTS.md`), check each
+`GET /api/reports/<id>`, with the place rounded to about 20 m (map metres to 20 m, lat/lon to 0.0002 degrees) and the time
+to the day (UTC), since 2026-11-30 (#228): with no pin dropped the place is the reporter's own position, so the exact
+place and second are no longer public. The problem list (`/problems`) is rounded the same way (its place and `latest`).
+The owner's daily email keeps the exact values. To review: the daily email and `tools/reports.py` (see `docs/MAP_REPORTS.md`), check each
 against the trail map and photos, fix, then mark it done (status column).
 
 Added 2026-11-24 for the confidence scores (#112), kept on the server and never in the public list:
@@ -178,6 +189,11 @@ deleted for lack of a pass: earlier days are only shown locked (`historyView` in
 
 See `docs/PAID_TIER.md`. Email, hashed session keys, first 80 characters of the browser name per signed-in phone,
 purchases (plan, dates, Paddle ids), crew emails. Deleted with the account. Paddle holds card data, not us.
+Free day (#227): when someone starts their free day, a 16-character hash of their network (IPv4 address, or the first
+64 bits of an IPv6 address, plus `IP_SALT` when set; no date in it) is kept for 30 days in the `limits` table of
+`Accounts`, so one network starts at most one free day in 30 days. It is not linked to the account and is deleted when
+its time has passed. The account also stores the normalised address its free day counted against (`trial_key`);
+deleted with the account.
 
 ## Groups
 
@@ -187,6 +203,18 @@ ends or 12 hours after its last activity.
 Since 2026-11-25 (owner's request) sharing switches on when a skier creates or joins a group: the Group screen says
 so right under the Create and Join buttons, so pressing them is the informed choice. The switch on the group screen
 pauses it, and leaving the group stops it. A group restored after a restart keeps the skier's last choice.
+
+The group code is the only key to a group (#223, 2026-11-30):
+- Looking a code up (`GET /api/groups/<code>`) tells only the group's mountain and how many are in it. It no longer
+  gives out the newest shared position for older groups with no mountain recorded; those now say "has not picked a
+  mountain yet" until a member opens the group on a mountain.
+- Lookups and connections that find no group are counted per network (the daily-changing network key, never the
+  address): after 30 in an hour, that network gets "too many group codes tried" for the rest of the hour, for every
+  code. Members of a real group reconnecting are never counted. A network shared by many phones (a resort's wifi, a
+  mobile carrier) shares the count.
+- One connection can be only one member, and one connection may send at most 20 messages in 10 seconds (the app sends
+  a position at most every 4 seconds); more are dropped.
+- Not done: codes are still 6 characters, and there is no per-member join secret (a bigger change to how joining works).
 
 ## Legal points to keep true
 

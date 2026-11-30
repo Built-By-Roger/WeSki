@@ -24,9 +24,9 @@ on:
     - cron: "17 8 * * 1"
   workflow_dispatch:
 
+# write access only on the job that needs it (#215)
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: map-fixes
@@ -35,16 +35,19 @@ concurrency:
 jobs:
   suggest:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # the whole history: the tool dates the live map from the last commit touching each mountain's configs
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       # the aerial-photo check (tools/align_trails.py) reads photos with Pillow and numpy
@@ -55,7 +58,7 @@ jobs:
 
       - name: Keep every report as a download
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: map-fix-reports
           path: tools/fixes/*.md

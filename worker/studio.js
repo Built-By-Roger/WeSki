@@ -226,7 +226,7 @@ export async function studioResponse(request, env, url, { ownerEmail, now = Date
     const r = await dispatch(env, id, what === 'save' ? 'build' : 'check', key, fetchImpl);
     if (!r.ok) return json({ error: `GitHub did not start the rebuild: ${r.data?.message || r.status}` }, 502);
     const next = what === 'save'
-      ? { state: 'queued', mode: 'build', edits: key, count: body.edits.length, by: email, at: now, updated: now, pr: st.pr }
+      ? { state: 'queued', mode: 'build', edits: key, count: body.edits.length, note: String(body.note || '').slice(0, 500), by: email, at: now, updated: now, pr: st.pr }
       : { ...st, state: 'queued', mode: 'check', prior: st.state, by: email, at: now, updated: now };
     await writeObj(env, `studio/status/${id}.json`, next);
     if (what === 'save') await env.MAPS.delete(`studio/drafts/${id}.json`);
