@@ -1,4 +1,5 @@
-# Once a week, looks for known security problems in the libraries the live app uses (not the developer tools).
+# Once a week, looks for known security problems in the libraries the live app and the phone apps use. The developer
+# tools (build, tests) are checked too, but only as a warning in the log (#213).
 # This is a warning light, not a gate: it never blocks a pull request. If it turns red, someone should look at the
 # list it prints and update the library it names.
 name: Security audit
@@ -22,3 +23,7 @@ jobs:
         with:
           node-version: 22
       - run: npm audit --audit-level=high --omit=dev
+      # the iPhone and Android app's own libraries (ios-beta/)
+      - run: npm audit --audit-level=high --omit=dev --prefix ios-beta
+      # developer tools: printed for information, never fails the run
+      - run: npm audit || echo "::warning::npm audit found problems in the developer tools; see the log above"

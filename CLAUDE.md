@@ -521,8 +521,9 @@ were written by Claude, not checked by native speakers.
 
 Read `docs/PAID_TIER.md` (free/paid split, plans, enforcement, the owner's to-do list) and `docs/PRIVACY_DATA.md`
 (what skier data is collected and how it is stored). In short:
-- Switch `PAYWALL` in both wrangler configs; `"off"` until the owner's Resend and Paddle accounts exist. With it off,
-  everything is free and the pass screen says "free during the preview".
+- Switch `PAYWALL` in both wrangler configs: `"on"` in both (with `PADDLE_ENV` "production" in
+  `wrangler.assets.jsonc`) since the Paddle go-live switch (#165). With it `"off"`, everything is free and the pass
+  screen says "free during the preview".
 - Plans (`PLANS` in `worker/accounts.js`): Day $2.99, Week $5.99, Season $24.99/yr, Crew Season $44.99/yr (4 seats),
   one free day per account. Paid (since 2026-11-23, #115; rules in `src/passrules.js`): directions, creating groups,
   saved days before today (listed locked, never deleted, all open with a pass incl. days recorded before buying), the
@@ -549,7 +550,7 @@ Read `docs/PAID_TIER.md` (free/paid split, plans, enforcement, the owner's to-do
   not in git); `tools/evidence.py <id>` also shows the `/api/heat` ski days per run and squares skied off the runs
   (`--heat-only` skips the GPS download). See "The final check" in `docs/ADDING_MOUNTAINS.md`.
 - Paid buttons stay visible to free users with a small "Pass" badge (`passBadge`); tapping one opens a short pop-up
-  (`upsell(why)` in `src/main.js`: free day, See plans, Not now). Nothing shows while `PAYWALL` is off.
+  (`upsell(why)` in `src/main.js`: free day, See plans, Not now). Nothing would show if `PAYWALL` were switched off.
 - Start screen: a "Sign in" button (account initial once signed in, teal ring with a pass) at the top right of the
   "Find your mountain" panel opens the pass sheet above the start screen (`renderAcctChip`, `#sheet.over-start`).
   Appearance & advanced has "Simulate free tier" (`acct.setSimFree`): the phone acts as if it had no pass, to try the

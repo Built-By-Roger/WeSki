@@ -1,0 +1,29 @@
+# Library updates (#213). Dependabot opens at most one grouped pull request per folder each week, instead of one per
+# library. Every pull request it opens still has to pass the Checks workflow and a person's review.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    groups:
+      app:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /ios-beta
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    groups:
+      phone-apps:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

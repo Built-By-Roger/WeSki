@@ -24,9 +24,9 @@ on:
     - cron: "17 8 * * 1"
   workflow_dispatch:
 
+# write access only on the job that needs it (#215)
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: map-fixes
@@ -35,6 +35,9 @@ concurrency:
 jobs:
   suggest:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
