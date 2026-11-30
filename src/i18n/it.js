@@ -739,4 +739,5 @@ export default {
   1744: 'Alpi occidentali',
   1745: 'I pass non si possono ancora acquistare nell\'app Android. Un pass già presente sul tuo account funziona qui dopo l\'accesso.',
   1746: 'I pass non si possono ancora acquistare nell\'app Android.',
+  1747: '{0}, difficoltà non confermata',
 };

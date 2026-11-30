@@ -3,7 +3,7 @@ import { loadResort } from './helpers.js';
 import { Router, suggestMeetingPoint } from '../src/routing.js';
 import { Tracker, ST } from '../src/tracker.js';
 import { pointAlong, lineLength } from '../src/geo.js';
-import { newRoom, applyMessage, publicState, roomInfo, MAX_MEMBERS } from '../worker/room.js';
+import { newRoom, applyMessage, publicState, roomInfo, MAX_MEMBERS, IDLE_MS, TOUCH_SAVE_MS, touchDue } from '../worker/room.js';
 
 const { resort, geo } = loadResort();
 const router = new Router(resort, geo);
@@ -73,6 +73,14 @@ describe('routing', () => {
     if (r2.ok) expect(r2.steps.some((s) => s.kind === 'lift' && s.ref === usedLift.ref)).toBe(false);
     const allLifts = new Set(resort.lifts.map((l) => 'l' + l.id));
     expect(router.route(from, to, { maxDiff: 3, closed: allLifts })).toEqual({ ok: false, reason: 'no_route_closures' });
+  });
+  it('offers cut-acrosses beside blue-black runs (#222)', () => {
+    // Windham rates some runs blue-black; they count as level 1.5, which once matched no cut-across rate.
+    const w = loadResort('windham-mountain'), wr = new Router(w.resort, w.geo);
+    const half = wr.edges.filter((e) => e.k === 'v' && e.d % 1);
+    expect(half.length).toBeGreaterThan(0);
+    const usable = half.filter((e) => wr.leg(e, false, e.len, {}) || wr.leg(e, true, e.len, {}));
+    expect(usable.length).toBeGreaterThan(half.length / 2);
   });
   it('never skis uphill or rides a lift down', () => {
     const r = router.route({ node: poi('Stateside Hotel & Base Lodge').n }, { node: poi('Tramside Base Lodge').n }, all);
@@ -185,6 +193,18 @@ describe('group room', () => {
     expect(st.members[0]).toMatchObject({ sharing: false, online: true, pos: { lat: 44.93, at: 1000 } });
     applyMessage(room, id, { t: 'share', on: false, clear: true }, 5000);
     expect(room.members[id].pos).toBe(null);
+  });
+  it('a group that only pings is saved as active about hourly, so it is not wiped while connected (#222)', () => {
+    const H = 60 * 60 * 1000, room = newRoom('ABCDEF', 0);
+    const id = applyMessage(room, null, hello(1), 1).join;
+    let saved = room.touched;                                   // the join changes the room, so it is stored
+    for (let t = 10 * 60 * 1000; t <= 13 * H; t += 10 * 60 * 1000) {
+      expect(applyMessage(room, id, { t: 'ping' }, t).changed).toBe(false);
+      if (touchDue(room, saved)) saved = room.touched;          // what GroupRoom.webSocketMessage writes
+    }
+    expect(room.touched - saved).toBeLessThan(TOUCH_SAVE_MS);
+    expect(13 * H - saved).toBeLessThan(IDLE_MS);               // the room's alarm, reading storage, keeps the group
+    expect(touchDue(room, room.touched)).toBe(false);
   });
   it('only the creator can close; leaving hands over ownership', () => {
     const room = newRoom('ABCDEF', 0);

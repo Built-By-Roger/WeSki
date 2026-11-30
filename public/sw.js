@@ -39,7 +39,8 @@ self.addEventListener('fetch', (event) => {
       // use the saved copy only with no signal.
       try {
         const res = await fetch(req);
-        if (res.ok) cache.put(url.pathname, res.clone());
+        // a group member's copy (?g=…&m=…) is not kept under the plain name, where it would answer later plain requests
+        if (res.ok && !url.searchParams.has('g')) cache.put(url.pathname, res.clone());
         else if (res.status === 402) await cache.delete(url.pathname);
         return res;
       } catch (e) {

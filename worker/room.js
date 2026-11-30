@@ -1,6 +1,11 @@
 // Pure group-room logic (no Cloudflare APIs) so it can be unit tested.
 export const MAX_MEMBERS = 20;
 export const IDLE_MS = 12 * 60 * 60 * 1000; // rooms are wiped after 12 h without activity
+// Messages that change nothing (pings, positions while sharing is paused) still count as activity: the time of the last
+// one is written to storage at most this often, so a group that is only pinging is not wiped after the room sleeps.
+export const TOUCH_SAVE_MS = 60 * 60 * 1000;
+/** Should the room be written to storage only to keep its activity time? savedTouched: `touched` as last stored. */
+export const touchDue = (room, savedTouched) => !!room && room.touched - (savedTouched ?? 0) >= TOUCH_SAVE_MS;
 
 const AVATAR_RE = /^(boy|girl)-(ski|board)(~[a-z0-9]{0,40})?$/;
 const clean = (s, n) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
