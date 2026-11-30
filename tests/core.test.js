@@ -75,8 +75,11 @@ describe('routing', () => {
     expect(router.route(from, to, { maxDiff: 3, closed: allLifts })).toEqual({ ok: false, reason: 'no_route_closures' });
   });
   it('offers cut-acrosses beside blue-black runs (#222)', () => {
-    // Windham rates some runs blue-black; they count as level 1.5, which once matched no cut-across rate.
-    const w = loadResort('windham-mountain'), wr = new Router(w.resort, w.geo);
+    // Blue-black runs count as level 1.5, which once matched no cut-across rate. Jay Peak has none, so its blues
+    // are marked blue-black on a copy (the maps of resorts that have them live in R2, not in git).
+    const bb = structuredClone(resort);
+    for (const t of bb.trails) if (t.d === 1) t.bb = true;
+    const wr = new Router(bb, geo);
     const half = wr.edges.filter((e) => e.k === 'v' && e.d % 1);
     expect(half.length).toBeGreaterThan(0);
     const usable = half.filter((e) => wr.leg(e, false, e.len, {}) || wr.leg(e, true, e.len, {}));
