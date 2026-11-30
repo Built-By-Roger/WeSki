@@ -42,13 +42,19 @@ const API = () => (api ||= `https://api.cloudflare.com/client/v4/accounts/${proc
   JSON.parse(execFileSync('curl', ['-s', ...AUTH, 'https://api.cloudflare.com/client/v4/accounts']).toString()).result[0].id
 }/r2/buckets/${cfg.bucket}/objects`);
 
+// Cloudflare's API limits how many requests one token may make in five minutes (shared by every CI run using it):
+// over it, it answers 429 or error code 971 ("please wait"). Those are retried with much longer waits.
+const RATE_LIMITED = /"code":\s*971|\b429\b|rate.?limit/i;
+
 async function curl(args, tries = 4) {
   for (let k = 1; ; k++) {
     try {
       return (await run('curl', ['-s', '--fail-with-body', ...AUTH, ...args], { maxBuffer: 1 << 26 })).stdout;
     } catch (e) {
-      if (k >= tries) throw new Error(`curl ${args.at(-1)}: ${e.stdout || e.message}`.slice(0, 400));
-      await new Promise((r) => setTimeout(r, 1000 * k));
+      const limited = RATE_LIMITED.test(`${e.stdout || ''} ${e.message || ''}`);
+      if (k >= (limited ? Math.max(tries, 8) : tries)) throw new Error(`curl ${args.at(-1)}: ${e.stdout || e.message}`.slice(0, 400));
+      // rate limit: 15 s, 30 s, 45 s ... (with a little jitter, so parallel downloads do not all retry together)
+      await new Promise((r) => setTimeout(r, limited ? 15000 * k + Math.random() * 5000 : 1000 * k));
     }
   }
 }
@@ -147,8 +153,16 @@ if (cmd === 'status') {
 } else if (cmd === 'pull' && ids.length) {
   const all = ids[0] === '--all' ? cfg.ids.filter((id) => !onDisk(id)) : ids;
   // one resort that fails (an API hiccup, a rate limit while several CI runs pull at once) no longer stops the others
-  const failed = [];
+  let failed = [];
   await pool(all.map((id) => () => pull(id).catch((e) => { failed.push(id); console.error(`${id}: not downloaded (${e.message.slice(0, 200)})`); })), 4);
+  // a second, slower pass for the ones that failed (usually the rate limit): wait a minute, then two at a time
+  if (failed.length && ids[0] === '--all') {
+    const again = failed;
+    failed = [];
+    console.log(`${again.length} resorts failed; trying them again in a minute`);
+    await new Promise((r) => setTimeout(r, 60000));
+    await pool(again.map((id) => () => pull(id).catch((e) => { failed.push(id); console.error(`${id}: not downloaded on the second try (${e.message.slice(0, 200)})`); })), 2);
+  }
   console.log(`${all.length - failed.length} resorts downloaded${failed.length ? `, ${failed.length} failed: ${failed.join(', ')}` : ''}`);
   if (failed.length) process.exitCode = 1;
 } else {
