@@ -2,7 +2,8 @@
 // suggested fixes with a safety class, the weekly tool's helpers, and the daily email. Fixture data only: no network,
 // and Resend is never called (fetch is replaced).
 import { describe, it, expect, vi } from 'vitest';
-import { cleanSummary, addSummary, publicTotals, onMapShare, plausibleDay, K_ANON, MAX_ON_CELLS } from '../worker/evidence.js';
+import { cleanSummary, addSummary, publicTotals, onMapShare, plausibleDay, cellsInside, cellBand, K_ANON, MAX_ON_CELLS, MAX_BAND_CELLS, MAX_MOUNTAIN_CELLS, MAX_NET_CELLS_PER_DAY } from '../worker/evidence.js';
+import { readFileSync } from 'node:fs';
 import { groupCells, shapeOf, findGaps, toLatLon, GAPS, placeText } from '../worker/mapgaps.js';
 import { suggestFixes, photoAgrees, photoSource, seasonSince, FIXES } from '../worker/mapfixes.js';
 import { buildDigest, mapHelpPart, runDigest, DIGEST_INDEX, RESEND_URL } from '../worker/digest.js';
@@ -293,5 +294,81 @@ describe('the ResortLog store keeps per-day totals (real SQLite, as in the Durab
     expect(log.load().daily[today]).toEqual({ n: K_ANON, on: 18 * K_ANON, off: 2 * K_ANON });
     expect(log.heat()).toMatchObject({ days: K_ANON, runs: { 3: K_ANON }, onMap: [{ day: today, days: K_ANON, pct: 90 }] });
     expect(Object.keys(log.heat().cells)).toEqual(['1,1', '1,2']);
+  });
+});
+
+describe('limits on one mountain\'s map-help store (#224)', () => {
+  const store = async () => {
+    // node:sqlite through require: Vite would strip the node: prefix of an import
+    const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite');
+    const { ResortLog } = await import('../worker/stores.js');
+    const db = new DatabaseSync(':memory:');
+    const sql = { exec: (q, ...a) => (a.length || !q.includes(';') ? db.prepare(q).all(...a) : (db.exec(q), [])) };
+    let alarm = null;
+    return new ResortLog({ storage: { sql, getAlarm: async () => alarm, setAlarm: async (t) => { alarm = t; } } }, {});
+  };
+  const day = new Date().toISOString().slice(0, 10);
+  const summary = (k, cells) => cleanSummary({ resort: 'stowe', key: String(k).padStart(32, '0'), day, runs: [3], cells, on: 1 });
+
+  it('every map in the index carries its size, and squares outside it are dropped', () => {
+    const index = JSON.parse(readFileSync(new URL('../public/data/index.json', import.meta.url), 'utf8'));
+    const stowe = index.find((p) => p.id === 'stowe');
+    expect(stowe.ext).toHaveLength(2);
+    const [w, h] = stowe.ext;
+    const kept = cellsInside(new Set(['0,0', '10,20', `${Math.floor(w / 20)},${Math.floor(h / 20)}`, '-1,5', '5,-1', `${Math.ceil(w / 20) + 1},0`, `0,${Math.ceil(h / 20) + 1}`, '4999,4999']), stowe.ext);
+    expect([...kept]).toEqual(['0,0', '10,20', `${Math.floor(w / 20)},${Math.floor(h / 20)}`]);
+    expect(cellsInside(new Set(['-1,-1']), undefined).size).toBe(1);        // a map without a size keeps everything
+    expect(index.filter((p) => p.ext).length).toBeGreaterThan(index.length - 3);
+  });
+
+  it('a full band or a full mountain takes no new squares, but squares already there keep counting', () => {
+    const t = { runs: {}, cells: {}, days: 0 };
+    for (let i = 0; i < MAX_BAND_CELLS; i++) t.cells[`${i % 50},${Math.floor(i / 50)}`] = 1;   // band 0 is full
+    expect(cellBand('49,0')).toBe(0);
+    expect(cellBand('50,0')).toBe(1);
+    addSummary(t, { runs: new Set(), cells: new Set(['1,0', '0,99999', '50,0']) });
+    expect(t.cells['1,0']).toBe(2);
+    expect(t.cells['0,99999']).toBeUndefined();
+    expect(t.cells['50,0']).toBe(1);
+    expect(Object.keys(t).sort()).toEqual(['cells', 'days', 'runs']);       // the counter is never stored
+    const big = { runs: {}, cells: {}, days: 0 };
+    for (let i = 0; i < MAX_MOUNTAIN_CELLS; i++) big.cells[`${i % 500},${Math.floor(i / 500)}`] = 1;   // 10 bands of 25,000
+    expect(Object.keys(big.cells).length).toBe(MAX_MOUNTAIN_CELLS);
+    addSummary(big, { runs: new Set(), cells: new Set(['99999,0']) });
+    expect(big.cells['99999,0']).toBeUndefined();
+  });
+
+  it('one network adds at most MAX_NET_CELLS_PER_DAY squares a day to a mountain; its runs still count', async () => {
+    const log = await store();
+    const cells = (from) => Array.from({ length: 6000 }, (_, i) => [from + (i % 100), Math.floor(i / 100)]);
+    for (let k = 0; k < 4; k++) expect(await log.addDay(summary(k, cells(k * 100)), 'net-a')).toEqual({ ok: true });
+    expect(await log.addDay(summary(9, cells(900)), 'net-b')).toEqual({ ok: true });
+    await log.alarm();
+    const t = log.load();
+    expect(t.days).toBe(5);
+    expect(t.runs[3]).toBe(5);
+    expect(Object.keys(t.cells).length).toBe(MAX_NET_CELLS_PER_DAY + 6000);   // net-a: 6000 + 6000 + 3000 + 0
+  });
+});
+
+describe('GET /api/heat/<id> is shared through the cache (#224)', () => {
+  it('asks the store once, then answers from the cache', async () => {
+    vi.doMock('./static/manifest.js', () => ({ FILES: {} }));
+    const worker = (await import('../worker/index.js')).default;
+    const saved = new Map(), real = globalThis.caches;
+    globalThis.caches = { default: { match: async (r) => saved.get(r.url)?.clone(), put: async (r, res) => { saved.set(r.url, res); } } };
+    let asked = 0;
+    const env = { RESORTLOG: { idFromName: (id) => id, get: () => ({ heat: async () => { asked++; return { days: 7 }; } }) } };
+    const jobs = [];
+    const ctx = { waitUntil: (p) => jobs.push(p) };
+    try {
+      const a = await worker.fetch(new Request('https://app.test/api/heat/stowe'), env, ctx);
+      await Promise.all(jobs);
+      const b = await worker.fetch(new Request('https://app.test/api/heat/stowe'), env, ctx);
+      expect(await a.json()).toEqual({ days: 7 });
+      expect(await b.json()).toEqual({ days: 7 });
+      expect(a.headers.get('cache-control')).toBe('public, max-age=300');
+      expect(asked).toBe(1);
+    } finally { globalThis.caches = real; }
   });
 });

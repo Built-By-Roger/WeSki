@@ -3,7 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 import {
   sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
 } from './accounts.js';
-import { addSummary, publicTotals, publicLiftWaits, CELL_M } from './evidence.js';
+import { addSummary, publicTotals, publicLiftWaits, cellBand, MAX_NET_CELLS_PER_DAY } from './evidence.js';
 import { liveNow, LIVE_WINDOW_S, LIVE_KEEP_S } from '../src/waits.js';
 import { HistoryStore } from './history.js';
 import { ensembleStep, ensembleRecord } from './meteoswiss.js';
@@ -421,6 +421,16 @@ export class ResortLog extends DurableObject {
 
   async addDay(s, ipKey) {
     if (!this.allow('ip:' + ipKey, 30, 86400e3)) return { error: 'too_many' };
+    // squares one network may add per day (#224): beyond the budget the upload keeps its runs and day, not its squares
+    if (s.cells.size) {
+      const used = Number([...this.sql.exec('SELECT n FROM limits WHERE k = ? AND until >= ?', 'cells:' + ipKey, Date.now())][0]?.n || 0);
+      const room = Math.max(0, MAX_NET_CELLS_PER_DAY - used);
+      if (s.cells.size > room) s = { ...s, cells: new Set([...s.cells].slice(0, room)) };
+      if (s.cells.size) {
+        if (used) this.sql.exec('UPDATE limits SET n = n + ? WHERE k = ?', s.cells.size, 'cells:' + ipKey);
+        else this.sql.exec('INSERT OR REPLACE INTO limits VALUES (?, ?, ?)', 'cells:' + ipKey, s.cells.size, Date.now() + 86400e3);
+      }
+    }
     this.sql.exec('DELETE FROM seen WHERE at < ?', Date.now() - 3 * 86400e3);
     if ([...this.sql.exec('SELECT key FROM seen WHERE key = ?', s.key)].length) return { ok: true, duplicate: true };
     this.sql.exec('INSERT INTO seen VALUES (?, ?)', s.key, Date.now());
@@ -431,7 +441,7 @@ export class ResortLog extends DurableObject {
 
   async alarm() {
     const t = this.load(), rows = this.pendingRows(), bands = new Set();
-    const band = (c) => Math.floor(Number(c.split(',')[0]) / (1000 / CELL_M));
+    const band = cellBand;
     for (const { s } of rows) { addSummary(t, s); for (const c of s.cells) bands.add(band(c)); }
     this.sql.exec('INSERT OR REPLACE INTO buckets VALUES (?, ?)', 'meta', JSON.stringify({ runs: t.runs, days: t.days }));
     // per-day totals for the on-map share (#112): small (one row of three numbers per day), rewritten whole
