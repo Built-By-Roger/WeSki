@@ -73,8 +73,6 @@ function simFreeSaved() { if (!TEST_TOOLS) return false; try { return sessionSto
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const STALE_S = 120;          // a friend's location older than this is "stale"
 const PALETTE = ['#ff3b30', '#ff9f0a', '#ffd60a', '#34c759', '#00c7be', '#0a84ff', '#5e5ce6', '#bf5af2', '#ff2d92', '#8e6e53'];
-const AVATARS = [['boy-ski', 'Boy skier'], ['girl-ski', 'Girl skier'], ['boy-board', 'Boy boarder'], ['girl-board', 'Girl boarder']];
-const DIFF_SYM = ['●', '■', '◆', '◆◆'];
 
 const S = {
   resort: null, geo: null, router: null, map: null, loc: null,
@@ -1004,7 +1002,7 @@ async function reloadKeepingPlace() {
     await autosave();
     if (S.crumbRec) await saveTracks(true);
   }
-  updates?.reloadNow();
+  if (updates) updates.reloadNow(); else location.reload();   // the bar also shows when a language file is missing
 }
 /** What to reopen after a Reload tapped inside a mountain (read once; ignored if old). */
 function takeReopen() {
@@ -1028,7 +1026,8 @@ persist();
 // Language: translate the page as it changes, starting with the saved choice or the phone's language.
 watchPage();
 watchClearButtons();
-setLang(initialLang(), false).catch(() => {});
+// A language file that will not load means the app on screen is older than the one on the server: offer the reload.
+setLang(initialLang(), false).catch(() => showUpdateBar());
 onLangChange(() => {
   if (!$('#sheet').classList.contains('hidden')) renderSheet();
   if (S.map) { renderChrome(); S.map.overlayDirty = true; }
@@ -2812,7 +2811,7 @@ function sheetWeather() {
   const cbox = (v, l) => `<div class="box cap"><b>${v}</b><span>${l}</span></div>`;
   const segs = `<div class="seg solid"><button data-act="wx-site" data-v="summit" class="${atBase ? '' : 'on'}">Summit</button><button data-act="wx-site" data-v="base" class="${atBase ? 'on' : ''}">Base</button></div>
     <div class="seg solid" style="margin-top:8px"><button data-act="wx-view" data-v="today" class="${week ? '' : 'on'}">Today</button><button data-act="wx-view" data-v="week" class="${week ? 'on' : ''}">7 days</button></div>`;
-  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}<br>${wx.data.source === 'met' ? `<a href="https://api.met.no/" target="_blank" rel="noopener">${t('Weather data from MET Norway')}</a> · ${t('gusts estimated')}` : `<a href="https://www.weather.gov/" target="_blank" rel="noopener">${t('Weather: US National Weather Service')}</a>`}</div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div>`;
+  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}<br>${wx.data.source === 'met' ? '' : `<a href="https://www.weather.gov/" target="_blank" rel="noopener">${t('Weather: US National Weather Service')}</a>`}${wx.data.source === 'met' || wx.data.fillSource === 'met' ? `${wx.data.source === 'met' ? '' : '<br>'}<a href="https://api.met.no/" target="_blank" rel="noopener">${t('Weather data from MET Norway')}</a> · ${t('gusts estimated')}` : ''}</div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div>`;
   if (week) {
     const rows = d.time.map((t, i) => {
       const n = skiNotes(day(i), null, fmtSnow)[0];
@@ -3019,7 +3018,7 @@ function onInput(e) {
   if (t.id === 'f-search') { if (e.type === 'input') { S.searchQ = t.value; $('#search-list').innerHTML = searchResults(); } return; } // not on blur: that would redraw under the tap
   if (t.id === 'f-vmin') { S.mf.vmin = +t.value * vertSlider().unit; renderResortList(); return; }
   if (t.id === 'f-resort') { if (e.type === 'input') renderResortList(t.value); return; } // not on blur: that would redraw under the tap
-  if (t.id === 'f-lang') { if (e.type === 'change') setLang(t.value); return; }
+  if (t.id === 'f-lang') { if (e.type === 'change') setLang(t.value).catch(() => showUpdateBar()); return; }
   if (t.id === 'f-name') { S.profile.name = t.value.trim().slice(0, 20); prefs.set('profile', S.profile); if (e.type === 'change' && S.group) S.group.client.updateProfile(S.profile); }
   else if (t.id === 'f-share' && e.type === 'change') setSharing(t.checked);
   else if (t.id === 'f-crumbs' && e.type === 'change') {

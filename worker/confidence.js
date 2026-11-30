@@ -244,7 +244,9 @@ export function scoreGroup(g, heat, now, c = CONFIDENCE, replies = []) {
     (noId ? `${devices ? ', plus ' : ', '}${plural(noId, 'report')} sent before phones had an install id` : ''));
   if (live < g.reports.length) why.push(`${plural(g.reports.length - live, 'older report')} no longer counted`);
   if (g.by === 'thing' && g.reports.length > 1) {
-    const far = Math.max(...g.reports.flatMap((a) => g.reports.map((b) => Math.hypot(a.x - b.x, a.y - b.y))));
+    // a plain loop: spreading every pair into Math.max(...) throws a RangeError once a group holds a few hundred reports
+    let far = 0;
+    for (const a of g.reports) for (const b of g.reports) far = Math.max(far, Math.hypot(a.x - b.x, a.y - b.y));
     if (far > c.spotM) why.push(`Grouped by the ${[...g.keys].some((k) => k.startsWith('lift')) ? 'lift' : 'run'}: reports sent up to ${Math.round(far)} m apart along it`);
   }
   if (near) why.push(`${plural(near, 'report')} sent from within ${c.nearM} m of the spot`);

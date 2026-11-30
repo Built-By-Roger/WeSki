@@ -5,6 +5,8 @@ dist
 *.tif
 worker/static
 __pycache__/
+.DS_Store
+.claude/
 public/data/powder-ridge/
 public/data/berkshire-east/
 public/data/breckenridge/

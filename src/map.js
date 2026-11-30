@@ -2186,7 +2186,6 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
       if (label(z.l.name + (shut ? ` (${t('closed')})` : ''), s, shut ? '#6b7280' : COLORS.liftInk, 11, 700, a) && sub) label(`(${sub})`, { x: s.x, y: s.y + 13 }, shut ? '#6b7280' : COLORS.liftInk, 9.5, 600, a);
     }
     if (near > 1.7) {
-      const sym = ['●', '■', '◆', '◆◆'];
       for (const z of this.trailLabels) {
         if (z.t.len < 2600 / near && near < 5) continue;
         const s = this.project(z.p);

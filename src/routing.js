@@ -361,11 +361,13 @@ export class Router {
     const starts = [];   // {s, hop} usable start points, kept for the same-edge shortcut below
     if (sFrom) {
       sFrom.forEach((s, i) => {
+        const e = this.edges[s.e];
+        // You may always leave the edge you are standing on (the nearest), even if it is above your limit or closed;
+        // the other runs close by are only extra ways to start, so a closed or unofficial one is not offered.
+        if (i > 0 && this.blocked(e, opts)) return;
         const hop = this._hop(from, s, i === 0, true, T);
         if (!hop) return;
         starts.push({ s, hop });
-        // You may always leave the edge you are standing on, even if it is above your limit or closed.
-        const e = this.edges[s.e];
         const f = this.leg(e, false, e.len - s.along, opts), b = this.leg(e, true, s.along, opts);
         if (f) seed(e.b, hop.c + f.c, hop.up + f.up, { start: [s.e, s.along, e.len], hop });
         if (b) seed(e.a, hop.c + b.c, hop.up + b.up, { start: [s.e, s.along, 0], hop });
