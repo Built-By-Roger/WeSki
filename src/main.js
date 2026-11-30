@@ -290,8 +290,9 @@ function initMap(id) {
 /** Ask the server for a mountain's directions data: {graph}, or {locked: true} without a pass. Throws when it fails. */
 async function fetchGraph(id) {
   // a group member without a pass gets it through the group, for meeting points
-  const g = S.group?.code && !acct.hasPass() ? `?g=${encodeURIComponent(S.group.code)}&m=${encodeURIComponent(S.profile.id)}` : '';
-  const r = await fetch(`/data/${id}/graph.json${g}`, { credentials: 'same-origin' });
+  // (in headers, not the address, so server logs never hold the group code and member id)
+  const headers = S.group?.code && !acct.hasPass() ? { 'x-group': S.group.code, 'x-member': S.profile.id } : {};
+  const r = await fetch(`/data/${id}/graph.json`, { credentials: 'same-origin', headers });
   if (r.status === 402) return { locked: true };
   if (!r.ok) throw new Error(String(r.status));
   return { graph: await r.json() };

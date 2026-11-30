@@ -81,8 +81,24 @@ function revokePage(state, token = '') {
     done: '<h1>Signed out everywhere</h1><p>Every device was signed out of your SkiWithMe account. Sign in again with your email on your own devices.</p><p><a href="/">Open SkiWithMe</a></p>',
     gone: '<h1>This link has expired</h1><p>It works once, for 7 days. To sign out every device now, sign in to SkiWithMe and open SkiWithMe Pass → Sign out of all devices.</p><p><a href="/">Open SkiWithMe</a></p>',
   }[state];
+  return smallPage(body, state === 'gone' ? 410 : 200);
+}
+
+/** A small page of the Worker's own (sign-out-everywhere link, sign-in link). The referrer policy stays same-origin:
+ *  with no-referrer, browsers send `Origin: null` with the page's form, which the origin check refuses. */
+function smallPage(body, status = 200) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>SkiWithMe</title><style>body{font:16px/1.5 system-ui,sans-serif;background:#010c1b;color:#e8eef5;margin:0;padding:40px 20px}main{max-width:480px;margin:auto}h1{font-size:22px}button{font:600 16px system-ui;background:#16a3a3;color:#fff;border:0;border-radius:10px;padding:12px 20px}a{color:#5fd3d3}</style></head><body><main>${body}</main></body></html>`;
-  return new Response(html, { status: state === 'gone' ? 410 : 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'same-origin', 'x-robots-tag': 'noindex' } });
+  return new Response(html, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'same-origin', 'x-robots-tag': 'noindex' } });
+}
+
+const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** The page behind the emailed sign-in link (#228). Opening the link only shows this page; signing in takes one tap,
+ *  so an email scanner opening the link cannot use it up, and nobody is signed in to someone else's account by a link
+ *  they were sent without seeing whose account it is. */
+function signInPage(email, token) {
+  if (!email) return smallPage('<h1>This sign-in link has expired</h1><p>A link works once, for 15 minutes. Open SkiWithMe and ask for a new email, or type the 6-digit code from the newest email.</p><p><a href="/">Open SkiWithMe</a></p>', 410);
+  return smallPage(`<h1>Sign in to SkiWithMe?</h1><p>You will be signed in as <b>${escHtml(email)}</b>. Only continue if you asked for this email just now.</p><form method="post" action="/api/auth/finish"><input type="hidden" name="t" value="${escHtml(token)}"><button>Sign in</button></form><p><a href="/">Not now</a></p>`);
 }
 
 /** Paid features that live on the server check the pass here, on every request. */
@@ -91,9 +107,12 @@ async function passOk(request, env) {
   return accounts(env).hasPass(session(request));
 }
 
-/** A request for a mountain's directions data from a member of a group on that mountain (`?g=CODE&m=MEMBER`). */
-async function groupOk(url, env, resort) {
-  const code = (url.searchParams.get('g') || '').toUpperCase(), member = url.searchParams.get('m') || '';
+/** A request for a mountain's directions data from a member of a group on that mountain: the headers
+ *  `x-group: CODE` and `x-member: MEMBER` (#228: kept out of the address, which logs can record). The older
+ *  `?g=CODE&m=MEMBER` is still read for phones that have not updated the app yet. */
+async function groupOk(request, url, env, resort) {
+  const h = request.headers;
+  const code = (h.get('x-group') || url.searchParams.get('g') || '').toUpperCase(), member = h.get('x-member') || url.searchParams.get('m') || '';
   if (!CODE_RE.test(code) || !/^[A-Za-z0-9_-]{8,40}$/.test(member)) return false;
   return env.GROUPS.get(env.GROUPS.idFromName(code)).isMember(member, resort);
 }
@@ -141,12 +160,18 @@ async function api(request, env, url, ctx) {
     return json({ ok: true });
   }
   if (path === '/api/auth/finish' && method === 'GET') {
+    // the emailed link: a page that asks for one tap (signInPage); nothing is used up here
     const t = url.searchParams.get('t') || '';
+    return signInPage(/^[0-9a-f]{64}$/.test(t) ? await accounts(env).loginEmail(t) : null, t);
+  }
+  if (path === '/api/auth/finish' && method === 'POST') {
+    let t = '';
+    try { t = String((await request.formData()).get('t') || ''); } catch { /* not a form */ }
     const out = /^[0-9a-f]{64}$/.test(t) ? await accounts(env).finishLogin(t, request.headers.get('user-agent')) : null;
     noticeSignIn(out, env, url, ctx);
     const headers = { location: out ? '/?signedin=1' : '/?signin=expired', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' };
     if (out) headers['set-cookie'] = sessionCookie(out.session, Math.floor(SESSION_TTL_MS / 1000));
-    return new Response(null, { status: 302, headers });
+    return new Response(null, { status: 303, headers });
   }
   if (path === '/api/auth/code' && method === 'POST') {
     const b = await readJson(request, 2000), email = normEmail(b?.email), code = String(b?.code || '').replace(/\D/g, '');
@@ -341,7 +366,7 @@ export default {
     // directions data is part of the paid tier: served only with a pass when the paywall is on
     const graph = url.pathname.match(/^\/data\/([a-z0-9-]{2,40})\/graph\.json$/);
     // Members of a group get it too, for meeting points (a group is only created with a pass, so someone paid).
-    if (graph && !(await passOk(request, env)) && !(await groupOk(url, env, graph[1]))) return json({ error: 'pass_required' }, 402);
+    if (graph && !(await passOk(request, env)) && !(await groupOk(request, url, env, graph[1]))) return json({ error: 'pass_required' }, 402);
     const map = await fromR2(request, env, url);
     if (map) return map;
     if (url.pathname.startsWith('/api/') && !url.pathname.startsWith('/api/groups')) {

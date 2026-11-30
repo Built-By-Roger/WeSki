@@ -205,3 +205,13 @@ export function cleanReport(b, now = Date.now()) {
     },
   };
 }
+
+// What the public lists show of a report's place and time (#228): the place rounded to about 20 m and the time to the
+// day (UTC), so a report sent from the reporter's own GPS does not publish where they stood to the metre and second.
+// The owners' daily email reads the exact values from the store (ResortLog.digestPart).
+export const PUBLIC_PLACE_M = 20;
+const roundM = (v) => (Number.isFinite(v) ? Math.round(v / PUBLIC_PLACE_M) * PUBLIC_PLACE_M : v);
+const roundDeg = (v) => (Number.isFinite(v) ? Math.round(v * 5000) / 5000 : v);   // 0.0002 degrees: about 22 m north-south
+const toDay = (ms) => (Number.isFinite(ms) ? Math.floor(ms / 86400e3) * 86400e3 : ms);
+export const publicReport = (r) => ({ ...r, x: roundM(r.x), y: roundM(r.y), lat: roundDeg(r.lat), lon: roundDeg(r.lon), at: toDay(r.at) });
+export const publicProblem = (p) => ({ ...p, x: roundM(p.x), y: roundM(p.y), lat: roundDeg(p.lat), lon: roundDeg(p.lon), latest: toDay(p.latest) });
