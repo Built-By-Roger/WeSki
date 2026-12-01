@@ -127,8 +127,13 @@ export class Accounts extends DurableObject {
 
   /** The store reviewers' fixed sign-in code when `email` is their account (REVIEW_EMAIL + a 6-digit REVIEW_CODE), else null. */
   reviewCode(email) {
+    return this.isReview(email) ? String(this.env.REVIEW_CODE) : null;
+  }
+
+  /** Whether `email` is the store reviewers' account: both review secrets set (a 6-digit code), never an owner account. */
+  isReview(email) {
     const who = normEmail(this.env?.REVIEW_EMAIL || ''), code = String(this.env?.REVIEW_CODE || '');
-    return who && email === who && /^\d{6}$/.test(code) && !this.isComp(email) ? code : null;
+    return !!who && normEmail(email || '') === who && /^\d{6}$/.test(code) && !this.isComp(email);
   }
 
   /** Sign in with the code from the email: five wrong tries end that email's code. */
@@ -252,6 +257,9 @@ export class Accounts extends DurableObject {
       pass: this.isComp(acc.email) ? { active: true, plan: 'comp', until: 4102444800000, comp: true, trial: false }
         : this.rows('SELECT a.email FROM crew c JOIN accounts a ON a.id = c.owner WHERE c.email = ?', acc.email).some((r) => this.isComp(r.email))
           ? { active: true, plan: 'crew', until: 4102444800000, member: true, trial: false }
+          // the store reviewers must reach every paid feature (Google's App access, Apple's review), while the plans
+          // stay on sale so they can still try buying; ends when the owner deletes the review secrets
+          : this.isReview(acc.email) ? { active: true, plan: 'review', until: 4102444800000, review: true, trial: false }
           : entitlement(own, crewOf, acc.trial_until),
       purchases: own.map((p) => ({ plan: p.plan, status: p.status, starts: p.starts, ends: p.ends, renews: PLANS[p.plan]?.renews,
         store: /^apple:/.test(p.id) ? 'apple' : /^google:/.test(p.id) ? 'google' : 'paddle' })),

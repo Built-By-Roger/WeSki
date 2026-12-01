@@ -794,4 +794,5 @@ export default {
   1799: 'Il pagamento viene addebitato sul tuo account Google Play. I pass Season e Crew Season si rinnovano ogni anno al prezzo indicato finché non annulli. Annulla quando vuoi in Gestisci abbonamento (o Google Play → Pagamenti e abbonamenti → Abbonamenti); il pass resta valido fino alla fine dell’anno pagato. I pass Day e Week non si rinnovano.',
   1800: 'Nessun acquisto da ripristinare per questo account Google.',
   1801: 'Un Season Pass acquistato nell’app Android si annulla in Google Play → Pagamenti e abbonamenti → Abbonamenti. Google conserva i propri dati di pagamento come richiesto dalla legge.',
+  1802: 'Accesso per la revisione dell’app',
 };

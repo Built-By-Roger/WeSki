@@ -794,4 +794,5 @@ export default {
   1799: '费用将从你的 Google Play 账号扣除。Season 和 Crew Season 通行证每年按所示价格自动续订，直到你取消。可随时在“管理订阅”（或 Google Play → 付款和订阅 → 订阅）中取消；通行证在已付费的年度结束前仍然有效。Day 和 Week 通行证不会续订。',
   1800: '此 Google 账号没有可恢复的购买。',
   1801: '在 Android 应用中购买的 Season 通行证需在 Google Play → 付款和订阅 → 订阅 中取消。Google 会按法律要求保留其付款记录。',
+  1802: '应用审核访问权限',
 };

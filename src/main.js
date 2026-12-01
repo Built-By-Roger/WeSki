@@ -2367,6 +2367,7 @@ function passStatus(me) {
   const p = me?.pass;
   if (!p?.active) return me?.trialUsed ? 'No pass. Your free day has been used.' : 'No pass yet.';
   if (p.comp) return t('Owner pass');
+  if (p.review) return t('App review access');
   const name = p.trial ? 'Free day' : (acct.config().plans?.[p.plan]?.name || 'Pass');
   const end = p.until || p.ends;
   if (p.member && end > Date.now() + 3650 * 864e5) return `${t('Crew member')} · ${t(name)}`;

@@ -794,4 +794,5 @@ export default {
   1799: 'Die Zahlung wird deinem Google Play-Konto belastet. Season- und Crew-Season-Pässe verlängern sich jedes Jahr zum angezeigten Preis, bis du kündigst. Kündige jederzeit unter Abo verwalten (oder Google Play → Zahlungen & Abos → Abos); der Pass läuft bis zum Ende des bezahlten Jahres. Day- und Week-Pässe verlängern sich nicht.',
   1800: 'Für dieses Google-Konto gibt es keine Käufe zum Wiederherstellen.',
   1801: 'Ein in der Android-App gekaufter Season Pass wird in Google Play → Zahlungen & Abos → Abos gekündigt. Google bewahrt seine Zahlungsunterlagen wie gesetzlich vorgeschrieben auf.',
+  1802: 'Zugang für die App-Prüfung',
 };
