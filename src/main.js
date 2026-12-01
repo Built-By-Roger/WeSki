@@ -2930,9 +2930,10 @@ const emo = (g) => EMO[g] || g;
 const tUnit = () => (imp() ? 'F' : 'C');
 const unitSplit = (txt) => { const [a, u] = txt.split(' '); return `${a}${u ? `<small>${u}</small>` : ''}`; };
 
-// Is it freezing at the mountain's base `hours` from now? Decides snow or rain where the radar pictures do not say.
+// Is it freezing `hours` from now at the summit or the base, whichever the weather screen is showing? Decides snow or
+// rain where the radar pictures do not say (owner, 2026-12-01: a storm can be rain at the base and snow at the top).
 function radarCold(hours) {
-  const b = S.wx?.data?.base;
+  const b = S.wx?.data?.[S.wxSite === 'base' ? 'base' : 'summit'] || S.wx?.data?.base;
   if (!b) return true;
   const temp = hours < 0.5 ? b.current?.temperature_2m : b.hourly?.temperature_2m?.[hourIndex(b) + Math.round(hours)];
   return (temp ?? b.current?.temperature_2m ?? 0) <= 1;

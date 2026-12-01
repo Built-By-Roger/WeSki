@@ -125,11 +125,12 @@ async function load(place) {
       Promise.all(next.map((f) => bitmap(`/api/radar/img?l=f&${at}&m=${f.m}&init=${future.init}`).catch(() => null))),
     ]);
     if (st !== mine) return;
-    const frame = (time, grid, extra) => ({ time, layer: layerOf(grid, extra.future), say: describe(grid), ...extra });
+    // a forecast frame keeps its grid and what it was coloured as, so Summit / Base can recolour it (recolour())
+    const frame = (time, grid, extra) => ({ time, layer: layerOf(grid, extra.future), say: describe(grid), ...extra, ...(extra.future ? { grid, cold: !!grid.cold } : {}) });
     const frames = [
       ...past.map((time, k) => refs[k] && frame(time, toGrid(refs[k], type, SIZE, ctx.coldIn(0)), { now: k === past.length - 1 })),
       // a forecast picture has no snow-or-rain of its own: the hour's forecast temperature at the mountain decides
-      ...next.map((f, k) => fut[k] && frame(f.time, toGrid(fut[k], null, SIZE, ctx.coldIn((Date.parse(f.time) - Date.now()) / 3600e3), dbzOfForecast), { future: true })),
+      ...next.map((f, k) => { if (!fut[k]) return null; const cold = !!ctx.coldIn((Date.parse(f.time) - Date.now()) / 3600e3), grid = toGrid(fut[k], null, SIZE, cold, dbzOfForecast); grid.cold = cold; return frame(f.time, grid, { future: true }); }),
     ].filter(Boolean);
     if (!frames.length) throw new Error('no pictures');
     // stay at the time the skier chose (or the nearest picture after it); otherwise show now
@@ -149,7 +150,8 @@ const DIR_TEXT = { N: 'north', NE: 'northeast', E: 'east', SE: 'southeast', S: '
 function nowSentence() {
   const live = st.frames.filter((f) => !f.future), now = live[live.length - 1]?.say, far = (km) => (ctx.imperial ? `${Math.round(km / 1.609)} mi` : `${km} km`);
   if (!now) return '';
-  if (now.over) return t(now.over === 'snow' ? 'Snow is falling over the mountain now.' : 'Rain is falling over the mountain now.');
+  // over the mountain itself, the temperature at the level the screen shows (summit or base) says snow or rain
+  if (now.over) return t(ctx.coldIn(0) ? 'Snow is falling over the mountain now.' : 'Rain is falling over the mountain now.');
   if (now.nearKm == null) return t('Nothing on the radar within {0} of the mountain.', far(100));
   const tr = trend(now, live[0].say);
   return `${t(now.kind === 'snow' ? 'Nearest snow: {0} to the {1}.' : 'Nearest rain: {0} to the {1}.', far(now.nearKm), t(DIR_TEXT[now.dir]))}${tr ? ' ' + t(tr === 'closer' ? 'It moved closer in the last hour.' : 'It moved away in the last hour.') : ''}`;
@@ -159,7 +161,8 @@ function nextSentence() {
   const fut = st.frames.filter((f) => f.future), live = st.frames.filter((f) => !f.future);
   const o = outlook(fut, live.length ? live[live.length - 1].say.over : null);
   if (!o) return '';
-  const snow = o.what === 'snow';
+  // falling now: snow or rain by the temperature at the level the screen shows; starting later: as its picture is coloured
+  const snow = o.kind === 'starts' ? o.what === 'snow' : !!ctx.coldIn(0);
   const hrs = Math.max(1, Math.round((Date.parse(fut[fut.length - 1].time) - Date.now()) / 3600e3));
   if (o.kind === 'none') return t('No snow or rain is expected over the mountain in the next {0} hours.', hrs);
   if (o.kind === 'stays') return t(snow ? 'Snow is expected to keep falling over the mountain for the next {0} hours.' : 'Rain is expected to keep falling over the mountain for the next {0} hours.', hrs);
@@ -277,6 +280,19 @@ export function toggleRadar() {
   draw();
 }
 
+/** Snow or rain in the forecast pictures follows the temperature at the level the weather screen shows: redo those that changed. */
+function recolour() {
+  for (const f of st?.frames || []) {
+    if (!f.future || !f.grid) continue;
+    const cold = !!ctx.coldIn((Date.parse(f.time) - Date.now()) / 3600e3);
+    if (cold === f.cold) continue;
+    f.cold = f.grid.cold = cold;
+    for (let i = 0; i < f.grid.dbz.length; i++) if (f.grid.dbz[i]) f.grid.snow[i] = +cold;
+    f.layer = layerOf(f.grid, true);
+    f.say = describe(f.grid);
+  }
+}
+
 /**
  * Draw the card that is on the page (call after every render of the weather screen). Fetches the pictures the first
  * time, and again when they are over two minutes old or `force` is set.
@@ -290,5 +306,6 @@ export function paintRadar(opts) {
   if (other && st) { cancelAnimationFrame(st.raf); st.playing = false; }
   const stale = other || (!st.loading && (opts.force || Date.now() - st.at > FRESH_MS));
   if (stale && !st?.playing) load(opts.place);
+  if (!other) recolour();
   draw();
 }

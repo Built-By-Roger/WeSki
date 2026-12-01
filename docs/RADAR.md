@@ -32,7 +32,9 @@ high over the ground and misses shallow winter snow clouds, which is common in t
 
 The estimate does not know about ridges that block a beam, so it errs towards "sees well". The snow-or-rain colour is
 the weather service's estimate at ground level: in the mountains it can call rain in the valley what is snow up high.
-Where it gives no type, the app uses the temperature at the mountain's base (snow at 1 °C or below).
+Where it gives no type, the app uses the temperature at the mountain's summit or base, whichever the weather screen
+is showing (snow at 1 °C or below). The sentence about the mountain itself ("Snow is falling over the mountain now")
+also follows that level, so it can say snow for the summit and rain for the base in the same storm.
 Radar shows what is falling now. It is not a forecast.
 
 ## Future radar (the card's main job since 2026-12-01)
@@ -59,7 +61,8 @@ of the pictures keeps the chosen time.
 - **Accuracy, honestly:** it is a model forecast. It is good at saying whether a band of snow is coming and roughly
   when; the exact hour and the exact valley can be off, more so beyond about 6 hours and for small mountain showers.
   The card says so. Snow or rain in a forecast picture is decided for the whole picture by the hour's forecast
-  temperature at the mountain's base (1 °C or colder = snow), so far-away rain can be drawn as snow and the other way
+  temperature at the mountain's summit or base, whichever of Summit and Base is selected (1 °C or colder = snow;
+  switching recolours the pictures at once, `recolour()` in `src/radarview.js`), so far-away rain can be drawn as snow and the other way
   round. The sentence under the picture ("Snow is expected over the mountain from about ...") reads the squares over
   the mountain itself.
 - **Ground picture:** the US Geological Survey's shaded relief (`basemap.nationalmap.gov`, USGSShadedReliefOnly,
