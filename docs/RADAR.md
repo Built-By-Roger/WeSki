@@ -35,6 +35,38 @@ the weather service's estimate at ground level: in the mountains it can call rai
 Where it gives no type, the app uses the temperature at the mountain's base (snow at 1 °C or below).
 Radar shows what is falling now. It is not a forecast.
 
+## Future radar (the card's main job since 2026-12-01)
+
+The owner asked for the card to focus on what is coming. It now shows the next 12 hours, one picture an hour, after
+the last 40 minutes of live radar (three pictures), with a time slider and a play button.
+
+- **Source:** NOAA's HRRR weather model (3 km squares, a new run every hour), its "simulated radar" drawn by the Iowa
+  Environmental Mesonet at Iowa State University: `mesonet.agron.iastate.edu/cgi-bin/wms/hrrr/refd.cgi`, layers
+  `refd_MMMM` (minutes into the run). Which run the pictures belong to comes from
+  `/data/gis/images/4326/hrrr/refd_1080.json`: the 18-hour picture is the last of a run to arrive, and pictures
+  beyond 18 hours belong to an older run, so the app never asks past 1080 minutes.
+- **Licence:** NOAA model data is public domain. The Mesonet's disclaimer says its materials "are in the public
+  domain and may be used freely by anyone for any lawful purpose" and that credit "would be appreciated": the card
+  credits both. It is a university service with no uptime promise; when it does not answer, the card shows the live
+  radar alone, or says the picture is not available.
+- **Where it applies:** every mountain in the lower 48 states, including the ten whose live radar is too far away
+  (they get forecast pictures only, with a note). Nowhere else: no equally good free source was found for Canada,
+  Europe or Japan, so those mountains have no card.
+- **Accuracy, honestly:** it is a model forecast. It is good at saying whether a band of snow is coming and roughly
+  when; the exact hour and the exact valley can be off, more so beyond about 6 hours and for small mountain showers.
+  The card says so. Snow or rain in a forecast picture is decided for the whole picture by the hour's forecast
+  temperature at the mountain's base (1 °C or colder = snow), so far-away rain can be drawn as snow and the other way
+  round. The sentence under the picture ("Snow is expected over the mountain from about ...") reads the squares over
+  the mountain itself.
+- **Ground picture:** the US Geological Survey's shaded relief (`basemap.nationalmap.gov`, USGSShadedReliefOnly,
+  public domain), recoloured dark blue on the phone. The survey's satellite photos were tried and not used: they stop
+  at the Canadian border and show stripes between flight dates. This mountain is a dotted ring (the ski area's size,
+  never smaller than 11 px), other mountains are dots.
+- **Key:** snow and rain each have a colour bar marked light, moderate, heavy.
+- `/api/radar` answers `{ latest, times, future: { init, frames: [{ m, time }] } }`; pictures are
+  `/api/radar/img?l=b|t` (live), `l=f&m=&init=` (forecast), `l=g` (ground, kept a month). The server refuses anything
+  but a full hour of a model run under 12 hours old.
+
 ## Files
 
 - `src/radar.js`: the picture's box, colours to strength, the coverage estimate, the sentence's facts. Pure, tested in `tests/radar.test.js`.

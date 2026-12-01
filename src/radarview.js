@@ -1,26 +1,33 @@
-// The radar card on the Mountain weather screen: where snow and rain are falling around the mountain now, and how it
-// moved over the last hour. Pictures come from /api/radar (worker/radar.js); the maths is in src/radar.js.
+// The radar card on the Mountain weather screen: where snow and rain are expected around the mountain over the next
+// 12 hours (the weather model's "future radar"), led in by the last 40 minutes of live radar where a radar sees the
+// mountain well enough. Pictures come from /api/radar (worker/radar.js); the maths is in src/radar.js.
 // sheetWeather() puts radarCard()'s HTML on the page; paintRadar() then draws into it and keeps it up to date.
 import { t } from './i18n.js';
-import { box, project, coverage, toGrid, cellColour, describe, trend, SIZE, HALF_KM, MIN_DBZ } from './radar.js';
+import { box, project, coverage, toGrid, cellColour, describe, trend, outlook, dbzOfForecast, SIZE, HALF_KM, MIN_DBZ, FUTURE_HOURS } from './radar.js';
 
-const FRESH_MS = 2 * 60e3, FRAME_MS = 550, HOLD_MS = 1600;
-let st = null;      // { id, cov, bx, frames: [{ time, layer (canvas), say }], i, playing, timer, at, error, loading }
+const FRESH_MS = 2 * 60e3, FRAME_MS = 650, HOLD_MS = 1600;
+let st = null;      // { id, cov, bx, frames: [{ time, layer (canvas), say, now | future }], i, playing, timer, at, error, loading }
 let lines = null;   // state and country borders and coasts as [lon, lat, ...] lists (from the globe's data), or false
 let ctx = null;     // the newest options from paintRadar
 
-/** The card's HTML for a mountain, or '' where there is no radar worth showing (outside the lower 48 states). */
+/** The card's HTML for a mountain, or '' where there are no pictures worth showing (outside the lower 48 states). */
 export function radarCard(place) {
   const cov = coverage(place);
   if (cov.tier === 'none') return '';
-  if (cov.tier === 'poor') return `<div class="card radar-none"><h3>${t('Radar')}</h3><p class="sub">${t('No radar picture here: the nearest weather radar is too far away to see low snow clouds over this mountain, so a picture would mislead.')}</p></div>`;
-  const key = (snow) => `<i class="rk" style="background:linear-gradient(90deg,${[0, 0.34, 0.67, 1].map((k) => { const c = cellColour(MIN_DBZ + k * (snow ? 28 : 45), snow); return `rgb(${c[0]},${c[1]},${c[2]})`; }).join(',')})"></i>`;
-  return `<div class="card radar" id="radar-card"><h3>${t('Radar · last hour')}</h3>
-    <div class="radar-map"><canvas id="radar-cv" role="img" aria-label="${t('Radar')}"></canvas><button class="radar-play" data-act="radar-play" aria-label="${t('Play the last hour')}">▶</button><span class="radar-time" id="radar-time"></span><div class="radar-dots" id="radar-dots"></div></div>
+  const bar = (snow) => `<i class="rk" style="background:linear-gradient(90deg,${[0, 0.34, 0.67, 1].map((k) => { const c = cellColour(MIN_DBZ + k * (snow ? 28 : 45), snow); return `rgb(${c[0]},${c[1]},${c[2]})`; }).join(',')})"></i>`;
+  const key = (snow) => `<div class="rk-col"><b>${t(snow ? 'Snow' : 'Rain')}</b>${bar(snow)}<div class="rk-steps"><span>${t('Light')}</span><span>${t('Moderate')}</span><span>${t('Heavy')}</span></div></div>`;
+  const note = cov.tier === 'poor' ? t('Live radar is not shown here: the nearest weather radar is too far away to see low snow clouds over this mountain. The forecast pictures do not depend on it.')
+    : cov.tier === 'limited' ? t('The nearest weather radar is far from this mountain, so light snow from low clouds may not show on the live radar. The forecast pictures do not depend on it.') : '';
+  return `<div class="card radar" id="radar-card"><h3>${t('Radar · next {0} hours', FUTURE_HOURS)}</h3>
+    <div class="radar-map"><canvas id="radar-cv" role="img" aria-label="${t('Radar')}"></canvas><span class="radar-time" id="radar-time"></span></div>
+    <div class="radar-bar"><button class="radar-play" data-act="radar-play" aria-label="${t('Play the radar')}">▶</button>
+      <div class="radar-track"><input type="range" id="radar-slide" min="0" max="0" step="1" value="0" aria-label="${t('Time')}"><div class="radar-ticks" id="radar-ticks"></div></div></div>
     <p class="radar-say" id="radar-say">${t('Loading the radar…')}</p>
-    <div class="radar-key"><span>${t('Snow')}</span>${key(1)}<span>${t('Rain')}</span>${key(0)}<small>${t('light to heavy')}</small></div>
-    <p class="radar-src"><a href="https://www.weather.gov/" target="_blank" rel="noopener">${t('Radar: US National Weather Service')}</a></p>
-    ${cov.tier === 'limited' ? `<p class="sub radar-note">${t('The nearest weather radar is far from this mountain, so light snow from low clouds may not show. Heavier snow and rain do.')}</p>` : ''}
+    <p class="radar-now sub" id="radar-now"></p>
+    <div class="radar-key">${key(1)}${key(0)}</div>
+    <div class="radar-marks"><span><i class="rm-me"></i>${t('This mountain')}</span><span><i class="rm-dot"></i>${t('Other mountains')}</span></div>
+    <p class="sub radar-note">${t('Forecast pictures come from a weather model: timing and places are approximate.')}${note ? ' ' + note : ''}</p>
+    <p class="radar-src"><a href="https://www.weather.gov/" target="_blank" rel="noopener">${t('Radar: US National Weather Service')}</a> · <a href="https://mesonet.agron.iastate.edu/" target="_blank" rel="noopener">${t('Forecast: NOAA HRRR model, pictures by Iowa Environmental Mesonet')}</a> · <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map" target="_blank" rel="noopener">${t('Terrain: US Geological Survey')}</a></p>
   </div>`;
 }
 
@@ -35,14 +42,44 @@ const bitmap = async (url) => {
   return g.getImageData(0, 0, SIZE, SIZE).data;
 };
 
+/**
+ * The ground picture for a mountain: the survey's grey shaded relief turned into the card's dark blue, hills lit
+ * from the north-west. Null when it cannot be had (the weather is then drawn on plain blue, as before).
+ */
+async function loadGround(mine, at) {
+  try {
+    const r = await fetch(`/api/radar/img?l=g&${at}`);
+    if (!r.ok) return;
+    const bmp = await createImageBitmap(await r.blob()), c = document.createElement('canvas');
+    c.width = bmp.width; c.height = bmp.height;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(bmp, 0, 0);
+    const img = g.getImageData(0, 0, c.width, c.height), d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      // the relief is nearly white on flat ground (about 235) and darker on shaded slopes, with a few lit ones brighter
+      const v = (d[i] + d[i + 1] + d[i + 2]) / 3, s = Math.max(-1, Math.min(1, (v - 236) / 60)), k = s < 0 ? 1 + s * 1.25 : 1 + s * 2.2;
+      d[i] = Math.max(0, Math.min(255, 26 * k)); d[i + 1] = Math.max(0, Math.min(255, 46 * k)); d[i + 2] = Math.max(0, Math.min(255, 72 * k));
+    }
+    g.putImageData(img, 0, 0);
+    if (st === mine) { mine.ground = c; draw(); }
+  } catch { /* plain background */ }
+}
+
 /** One frame's own canvas: every cell in its snow or rain colour. */
-function layerOf(grid) {
+function layerOf(grid, soft) {
   const c = document.createElement('canvas');
   c.width = c.height = grid.n;
   const g = c.getContext('2d'), img = g.createImageData(grid.n, grid.n);
   for (let i = 0; i < grid.dbz.length; i++) if (grid.dbz[i]) img.data.set(cellColour(grid.dbz[i], grid.snow[i]), i * 4);
   g.putImageData(img, 0, 0);
-  return c;
+  if (!soft) return c;
+  // the weather model works in 3 km squares: shrink and let the drawing stretch it back, so they blend instead of showing as blocks
+  const small = document.createElement('canvas');
+  small.width = small.height = Math.round(grid.n / 3);
+  const sg = small.getContext('2d');
+  sg.imageSmoothingEnabled = true; sg.imageSmoothingQuality = 'high';
+  sg.drawImage(c, 0, 0, small.width, small.height);
+  return small;
 }
 
 async function loadLines(bx) {
@@ -70,20 +107,34 @@ async function loadLines(bx) {
   } catch { /* the picture works without border lines */ }
 }
 
-async function load(place, cold) {
+async function load(place) {
   const cov = coverage(place), bx = box(place.lat, place.lon);
-  const mine = (st = { id: place.id, cov, bx, frames: st?.id === place.id ? st.frames : [], i: 0, playing: false, loading: true, at: Date.now() });
+  const mine = (st = { id: place.id, cov, bx, frames: st?.id === place.id ? st.frames : [], ground: st?.id === place.id ? st.ground : null, ext: place.ext, i: 0, playing: false, loading: true, at: Date.now() });
   if (!mine.frames.length) lines = null;
-  mine.i = Math.max(0, mine.frames.length - 1);
+  mine.i = Math.max(0, mine.frames.findIndex((f) => f.now));
   try {
-    const { times } = await fetch('/api/radar').then((r) => (r.ok ? r.json() : Promise.reject(new Error('radar'))));
-    const q = (l, time) => `/api/radar/img?l=${l}&lat=${place.lat.toFixed(2)}&lon=${place.lon.toFixed(2)}&t=${time}`;
-    // snow or rain changes little in an hour: the newest type picture serves every frame
-    const [type, ...refs] = await Promise.all([bitmap(q('t', times[times.length - 1])).catch(() => null), ...times.map((time) => bitmap(q('b', time)).catch(() => null))]);
+    const { times = [], future } = await fetch('/api/radar').then((r) => (r.ok ? r.json() : Promise.reject(new Error('radar'))));
+    const at = `lat=${place.lat.toFixed(2)}&lon=${place.lon.toFixed(2)}`;
+    if (!mine.ground) loadGround(mine, at);
+    // live radar only where a radar sees the mountain: the newest picture and those 20 and 40 minutes before it
+    const past = cov.tier === 'poor' ? [] : times.filter((_, k) => (times.length - 1 - k) % 2 === 0).slice(-3);
+    const next = future?.frames || [];
+    // snow or rain changes little in 40 minutes: the newest type picture serves every live frame
+    const [type, refs, fut] = await Promise.all([
+      past.length ? bitmap(`/api/radar/img?l=t&${at}&t=${past[past.length - 1]}`).catch(() => null) : null,
+      Promise.all(past.map((time) => bitmap(`/api/radar/img?l=b&${at}&t=${time}`).catch(() => null))),
+      Promise.all(next.map((f) => bitmap(`/api/radar/img?l=f&${at}&m=${f.m}&init=${future.init}`).catch(() => null))),
+    ]);
     if (st !== mine) return;
-    const frames = times.map((time, k) => { if (!refs[k]) return null; const grid = toGrid(refs[k], type, SIZE, cold); return { time, layer: layerOf(grid), say: describe(grid) }; }).filter(Boolean);
-    if (!frames.length || frames[frames.length - 1].time !== times[times.length - 1]) throw new Error('no newest picture');
-    Object.assign(mine, { frames, i: frames.length - 1, loading: false, error: false });
+    const frame = (time, grid, extra) => ({ time, layer: layerOf(grid, extra.future), say: describe(grid), ...extra });
+    const frames = [
+      ...past.map((time, k) => refs[k] && frame(time, toGrid(refs[k], type, SIZE, ctx.coldIn(0)), { now: k === past.length - 1 })),
+      // a forecast picture has no snow-or-rain of its own: the hour's forecast temperature at the mountain decides
+      ...next.map((f, k) => fut[k] && frame(f.time, toGrid(fut[k], null, SIZE, ctx.coldIn((Date.parse(f.time) - Date.now()) / 3600e3), dbzOfForecast), { future: true })),
+    ].filter(Boolean);
+    if (!frames.length) throw new Error('no pictures');
+    const i = frames.findIndex((f) => f.now);
+    Object.assign(mine, { frames, i: i < 0 ? 0 : i, loading: false, error: false });
   } catch {
     if (st !== mine) return;
     Object.assign(mine, { loading: false, error: true });
@@ -93,51 +144,92 @@ async function load(place, cold) {
 }
 
 const DIR_TEXT = { N: 'north', NE: 'northeast', E: 'east', SE: 'southeast', S: 'south', SW: 'southwest', W: 'west', NW: 'northwest' };
-function sentence() {
-  const now = st.frames[st.frames.length - 1].say, far = (km) => (ctx.imperial ? `${Math.round(km / 1.609)} mi` : `${km} km`);
+/** What the live radar shows now ('' where there is none). */
+function nowSentence() {
+  const live = st.frames.filter((f) => !f.future), now = live[live.length - 1]?.say, far = (km) => (ctx.imperial ? `${Math.round(km / 1.609)} mi` : `${km} km`);
+  if (!now) return '';
   if (now.over) return t(now.over === 'snow' ? 'Snow is falling over the mountain now.' : 'Rain is falling over the mountain now.');
   if (now.nearKm == null) return t('Nothing on the radar within {0} of the mountain.', far(100));
-  const tr = trend(now, st.frames[0].say);
+  const tr = trend(now, live[0].say);
   return `${t(now.kind === 'snow' ? 'Nearest snow: {0} to the {1}.' : 'Nearest rain: {0} to the {1}.', far(now.nearKm), t(DIR_TEXT[now.dir]))}${tr ? ' ' + t(tr === 'closer' ? 'It moved closer in the last hour.' : 'It moved away in the last hour.') : ''}`;
+}
+/** What the forecast pictures say about the mountain ('' where there are none). */
+function nextSentence() {
+  const fut = st.frames.filter((f) => f.future), live = st.frames.filter((f) => !f.future);
+  const o = outlook(fut, live.length ? live[live.length - 1].say.over : null);
+  if (!o) return '';
+  const snow = o.what === 'snow';
+  if (o.kind === 'none') return t('No snow or rain is expected over the mountain in the next {0} hours.', fut.length);
+  if (o.kind === 'stays') return t(snow ? 'Snow is expected to keep falling over the mountain for the next {0} hours.' : 'Rain is expected to keep falling over the mountain for the next {0} hours.', fut.length);
+  if (o.kind === 'stops') return t(snow ? 'Snow over the mountain is expected to stop around {0}.' : 'Rain over the mountain is expected to stop around {0}.', ctx.clock(o.time));
+  return t(snow ? 'Snow is expected over the mountain from about {0}.' : 'Rain is expected over the mountain from about {0}.', ctx.clock(o.time));
 }
 
 function draw() {
   const cv = document.getElementById('radar-cv');
   if (!cv || !st || !ctx) return;
-  const say = document.getElementById('radar-say'), time = document.getElementById('radar-time'), dots = document.getElementById('radar-dots'), btn = document.querySelector('.radar-play');
-  const css = Math.round(cv.clientWidth) || 320, px = Math.round(css * Math.min(2, window.devicePixelRatio || 1));
+  const say = document.getElementById('radar-say'), nowEl = document.getElementById('radar-now'), time = document.getElementById('radar-time'), btn = document.querySelector('.radar-play');
+  const css = Math.round(cv.clientWidth) || 320, px = Math.round(css * Math.min(3, window.devicePixelRatio || 1));
   if (cv.width !== px) cv.width = cv.height = px;
   const g = cv.getContext('2d'), k = px / css, P = (lat, lon) => project(lat, lon, st.bx).map((v) => v * px);
-  g.fillStyle = '#0b1b33'; g.fillRect(0, 0, px, px);
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  g.fillStyle = '#12233d'; g.fillRect(0, 0, px, px);
+  if (st.ground) g.drawImage(st.ground, 0, 0, px, px);
   const f = st.frames[st.i];
-  if (f) { g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(f.layer, 0, 0, px, px); }
+  if (f) { g.globalAlpha = 0.88; g.drawImage(f.layer, 0, 0, px, px); g.globalAlpha = 1; }
   // borders over the weather, so a state line stays readable under heavy snow
-  g.lineWidth = 1 * k; g.strokeStyle = 'rgba(255,255,255,.34)'; g.beginPath();
+  g.lineWidth = 1 * k; g.strokeStyle = 'rgba(255,255,255,.4)'; g.beginPath();
   for (const a of lines || []) for (let i = 0; i < a.length; i += 2) { const [x, y] = P(a[i + 1], a[i]); if (i) g.lineTo(x, y); else g.moveTo(x, y); }
   g.stroke();
   // distance rings
   const c = px / 2, perKm = px / (2 * HALF_KM), rings = ctx.imperial ? [[25, 40.2], [50, 80.5]] : [[50, 50], [100, 100]];
-  g.font = `${11 * k}px system-ui, sans-serif`; g.textAlign = 'center';
+  g.font = `600 ${11 * k}px system-ui, sans-serif`; g.textAlign = 'center';
   for (const [label, km] of rings) {
-    g.strokeStyle = 'rgba(255,255,255,.22)'; g.setLineDash([3 * k, 4 * k]); g.beginPath(); g.arc(c, c, km * perKm, 0, 7); g.stroke(); g.setLineDash([]);
-    g.fillStyle = 'rgba(255,255,255,.6)'; g.fillText(`${label} ${ctx.imperial ? 'mi' : 'km'}`, c, c - km * perKm - 3 * k);
+    g.strokeStyle = 'rgba(255,255,255,.2)'; g.beginPath(); g.arc(c, c, km * perKm, 0, 7); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.62)'; g.fillText(`${label} ${ctx.imperial ? 'mi' : 'km'}`, c, c - km * perKm - 3 * k);
   }
-  // other mountains nearby as small dots, this one as the marker
-  g.fillStyle = 'rgba(255,255,255,.55)';
+  // other mountains nearby as small dots
+  g.fillStyle = 'rgba(255,255,255,.5)';
   for (const p of ctx.places || []) {
     if (p.id === st.id || !p.available) continue;
     const [x, y] = P(p.lat, p.lon);
-    if (x > 4 && x < px - 4 && y > 4 && y < px - 4) { g.beginPath(); g.arc(x, y, 1.6 * k, 0, 7); g.fill(); }
+    if (x > 4 && x < px - 4 && y > 4 && y < px - 4) { g.beginPath(); g.arc(x, y, 1.5 * k, 0, 7); g.fill(); }
   }
-  g.fillStyle = '#fff'; g.strokeStyle = '#0b1b33'; g.lineWidth = 2 * k;
-  g.beginPath(); g.moveTo(c, c - 8 * k); g.lineTo(c + 7 * k, c + 5 * k); g.lineTo(c - 7 * k, c + 5 * k); g.closePath(); g.stroke(); g.fill();
+  // this mountain: a dotted line around the ski area (never drawn smaller than a fingertip can find), a peak inside
+  const [ew = 4000, ns = 4000] = st.ext || [], rx = Math.max(11 * k, (ew / 2000) * perKm + 4 * k), ry = Math.max(11 * k, (ns / 2000) * perKm + 4 * k);
+  g.lineCap = 'round'; g.setLineDash([0.1 * k, 4.2 * k]);
+  g.lineWidth = 4.4 * k; g.strokeStyle = 'rgba(8,18,34,.85)'; g.beginPath(); g.ellipse(c, c, rx, ry, 0, 0, 7); g.stroke();
+  g.lineWidth = 2.4 * k; g.strokeStyle = '#fff'; g.beginPath(); g.ellipse(c, c, rx, ry, 0, 0, 7); g.stroke();
+  g.setLineDash([]); g.lineCap = 'butt';
+  g.fillStyle = '#fff'; g.strokeStyle = 'rgba(8,18,34,.85)'; g.lineWidth = 1.5 * k;
+  g.beginPath(); g.moveTo(c, c - 5 * k); g.lineTo(c + 4.6 * k, c + 3.4 * k); g.lineTo(c - 4.6 * k, c + 3.4 * k); g.closePath(); g.stroke(); g.fill();
 
-  if (btn) { btn.textContent = st.playing ? '❚❚' : '▶'; btn.classList.toggle('hidden', st.frames.length < 2); }
-  if (time) time.textContent = f ? ctx.clock(f.time) : '';
-  if (dots) dots.innerHTML = st.frames.length > 1 ? st.frames.map((_, i) => `<i class="${i === st.i ? 'on' : ''}"></i>`).join('') : '';
-  if (say) {
-    const text = st.frames.length ? sentence() : st.loading ? t('Loading the radar…') : t('The radar picture is not available right now.');
-    if (say.textContent !== text) say.textContent = text;
+  if (btn) { btn.textContent = st.playing ? '❚❚' : '▶'; btn.disabled = st.frames.length < 2; }
+  if (time) { time.textContent = f ? `${f.future ? t('Forecast') : f.now ? t('Now') : t('Radar')} · ${ctx.clock(f.time)}` : ''; time.classList.toggle('future', !!f?.future); }
+  slider();
+  const put = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
+  const next = st.frames.length ? nextSentence() : '', live = st.frames.length ? nowSentence() : '';
+  put(say, st.frames.length ? next || live : st.loading ? t('Loading the radar…') : t('The radar picture is not available right now.'));
+  put(nowEl, next ? live : '');
+}
+
+/** The time slider under the picture: one stop per picture, labels under "Now" and every third forecast hour. */
+function slider() {
+  const el = document.getElementById('radar-slide'), ticks = document.getElementById('radar-ticks'), n = st.frames.length;
+  if (!el) return;
+  el.disabled = n < 2;
+  if (+el.max !== Math.max(0, n - 1)) el.max = Math.max(0, n - 1);
+  if (+el.value !== st.i) el.value = st.i;
+  el.style.setProperty('--at', n > 1 ? `${(st.i / (n - 1)) * 100}%` : '0%');
+  if (!el.oninput) el.oninput = () => { clearTimeout(st.timer); st.playing = false; st.i = Math.min(st.frames.length - 1, +el.value); draw(); };
+  const key = `${st.id}:${n}:${st.frames[0]?.time}`;
+  if (ticks && ticks.dataset.key !== key) {
+    ticks.dataset.key = key;
+    const firstFut = st.frames.findIndex((x) => x.future), last = n - 1;
+    ticks.innerHTML = n < 2 ? '' : st.frames.map((x, i) => {
+      const label = x.now ? t('Now') : x.future && (i - firstFut) % 3 === (firstFut > 0 ? 2 : 0) && i <= last ? ctx.clock(x.time).replace(':00', '') : '';
+      return label ? `<span style="left:${(i / last) * 100}%"${x.now ? ' class="now"' : ''}>${label}</span>` : '';
+    }).join('');
   }
 }
 
@@ -148,23 +240,24 @@ function tick() {
   st.timer = setTimeout(tick, st.i === st.frames.length - 1 ? HOLD_MS : FRAME_MS);
 }
 
-/** Play or pause the loop of the last hour. */
+/** Play or pause the loop: the live radar, then hour by hour through the forecast. */
 export function toggleRadar() {
   if (!st || st.frames.length < 2) return;
   clearTimeout(st.timer);
   st.playing = !st.playing;
-  if (st.playing) { st.i = st.frames.length - 1; tick(); } else { st.i = st.frames.length - 1; draw(); }
+  const home = Math.max(0, st.frames.findIndex((f) => f.now));
+  if (st.playing) { st.i = (home + st.frames.length - 1) % st.frames.length; tick(); } else { st.i = home; draw(); }
 }
 
 /**
  * Draw the card that is on the page (call after every render of the weather screen). Fetches the pictures the first
  * time, and again when they are over two minutes old or `force` is set.
- * opts: { place, places, imperial, cold (freezing at the mountain), clock(iso) -> text, force }
+ * opts: { place, places, imperial, coldIn(hours from now) -> is it freezing at the mountain then, clock(iso) -> text, force }
  */
 export function paintRadar(opts) {
   ctx = opts;
   if (!document.getElementById('radar-cv')) return;
   const stale = !st || st.id !== opts.place.id || (!st.loading && (opts.force || Date.now() - st.at > FRESH_MS));
-  if (stale && !st?.playing) load(opts.place, opts.cold);
+  if (stale && !st?.playing) load(opts.place);
   draw();
 }

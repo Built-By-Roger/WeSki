@@ -2052,7 +2052,7 @@ function renderSheet() {
   if (same) body.scrollTop = keep;
   if (isForecastSheet(S.sheet)) fcUi?.afterRender(S.sheet);
   if (S.sheet === 'weather') {
-    paintRadar({ place: S.place, places: PLACES, imperial: imp(), cold: (S.wx?.data?.base?.current?.temperature_2m ?? 0) <= 1, clock: fmtClock, force: S.radarForce });
+    paintRadar({ place: S.place, places: PLACES, imperial: imp(), coldIn: radarCold, clock: fmtClock, force: S.radarForce });
     S.radarForce = false;
   }
   const pv = $('#av-preview');
@@ -2929,6 +2929,14 @@ const EMO = { '☀': '☀️', '⛅': '⛅', '☁': '☁️', '☂': '☔', '❄
 const emo = (g) => EMO[g] || g;
 const tUnit = () => (imp() ? 'F' : 'C');
 const unitSplit = (txt) => { const [a, u] = txt.split(' '); return `${a}${u ? `<small>${u}</small>` : ''}`; };
+
+// Is it freezing at the mountain's base `hours` from now? Decides snow or rain where the radar pictures do not say.
+function radarCold(hours) {
+  const b = S.wx?.data?.base;
+  if (!b) return true;
+  const temp = hours < 0.5 ? b.current?.temperature_2m : b.hourly?.temperature_2m?.[hourIndex(b) + Math.round(hours)];
+  return (temp ?? b.current?.temperature_2m ?? 0) <= 1;
+}
 
 function sheetWeather() {
   const T = 'Mountain weather';

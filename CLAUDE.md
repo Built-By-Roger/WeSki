@@ -680,7 +680,9 @@ Calling has not been tried on a real phone or in the TestFlight app.
 
 The Mountain weather screen's Today view has a radar card for mountains in the lower 48 states: US National Weather
 Service MRMS pictures through `/api/radar` (`worker/radar.js`), drawn by `src/radarview.js`, maths in `src/radar.js`.
-Mountains too far from a radar get a note instead of a picture. Read `docs/RADAR.md` (source, licence, accuracy tiers).
+Since the same day it leads with "future radar": 12 hourly forecast pictures (NOAA HRRR model, drawn by the Iowa
+Environmental Mesonet) after 40 minutes of live radar, a time slider, shaded-relief ground from the USGS and a snow and
+rain key. Mountains too far from a radar get forecast pictures only. Read `docs/RADAR.md` (sources, licences, accuracy).
 
 ## Forecast (built 2026-11-22)
 
