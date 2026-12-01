@@ -5,6 +5,7 @@
 // - GET /api/* (weather, forecast, resort status) is passed to the live site; groups, sign-in and purchases are not
 //   available in the preview and answer with an empty reply.
 import { FILES } from './.build/manifest.js';
+import { radarResponse } from '../../worker/radar.js';
 
 const LIVE = 'https://skiwithme.builtbyroger.app';
 const TYPES = { json: 'application/json', bin: 'application/octet-stream', z16: 'application/octet-stream', z8: 'application/octet-stream' };
@@ -12,6 +13,8 @@ const TYPES = { json: 'application/json', bin: 'application/octet-stream', z16: 
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    // the radar is served here, so a branch that changes it can be tried before the live site has it
+    if (req.method === 'GET' && /^\/api\/radar(\/img)?$/.test(url.pathname)) return radarResponse(url);
     if (url.pathname.startsWith('/api/')) {
       if (req.method === 'GET' && !url.pathname.startsWith('/api/groups')) {
         const r = await fetch(LIVE + url.pathname + url.search, { headers: { 'user-agent': 'skiwithme-preview' } });

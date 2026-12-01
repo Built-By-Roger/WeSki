@@ -676,6 +676,12 @@ Calling has not been tried on a real phone or in the TestFlight app.
   autumn (passes change partners): Indy and Mountain Collective from their own sites, Ikon from its site map, Epic from
   Wikipedia plus news (epicpass.com refuses automated clients). Add new mountains' ids when a batch is built.
 
+## Radar (2026-12-01, issue #262)
+
+The Mountain weather screen's Today view has a radar card for mountains in the lower 48 states: US National Weather
+Service MRMS pictures through `/api/radar` (`worker/radar.js`), drawn by `src/radarview.js`, maths in `src/radar.js`.
+Mountains too far from a radar get a note instead of a picture. Read `docs/RADAR.md` (source, licence, accuracy tiers).
+
 ## Forecast (built 2026-11-22)
 
 A Forecast tab (also a button on the start screen; behind the pass since 2026-11-23 apart from today and tomorrow at one mountain): a watchlist of any of 4,792 catalog resorts or map pins, a
