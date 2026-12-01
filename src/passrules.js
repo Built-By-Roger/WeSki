@@ -107,7 +107,8 @@ export function staleMountains({ cached, opened = {}, today, pass, keep = [], kn
  * - while a yearly pass is on (own Season or Crew, a crew seat, the owner pass) Day and Week are not sold;
  * - the Season Pass you have shows as yours; with a website Season Pass the Crew Pass is an upgrade
  *   (Paddle charges only the difference); one bought in the iPhone app is upgraded through Apple, so inside the
- *   app (inApp) it is the Apple Season Pass that shows Upgrade and a website one shows none;
+ *   app (inApp) it is the Apple Season Pass that shows Upgrade and a website one shows none; in the Android app
+ *   (inApp 'google') no Season Pass shows Upgrade yet;
  * - while a Day or Week Pass runs, shortUntil is when the last one bought ends: a new one starts then.
  */
 export function planChoices(me, now = Date.now(), inApp = false) {
@@ -123,7 +124,7 @@ export function planChoices(me, now = Date.now(), inApp = false) {
     Object.assign(action, { day: 'none', week: 'none', season: 'none', crew: 'have' });
     yearly = { plan: 'crew', until: ownCrew.ends };
   } else if (ownSeason) {
-    Object.assign(action, { day: 'none', week: 'none', season: 'have', crew: ownSeason.store === (inApp ? 'apple' : 'paddle') ? 'upgrade' : 'none' });
+    Object.assign(action, { day: 'none', week: 'none', season: 'have', crew: ownSeason.store === (inApp === 'google' ? 'none' : inApp ? 'apple' : 'paddle') ? 'upgrade' : 'none' });
     yearly = { plan: 'season', until: ownSeason.ends };
   } else if (pass.active && pass.member) {
     Object.assign(action, { day: 'none', week: 'none' });

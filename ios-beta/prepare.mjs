@@ -20,10 +20,8 @@ replace('src/account.js','export const setSimFree = (on) => { simFree = !!on; };
 // Inside the iPhone app passes are bought through Apple only (ios-beta/native.js): Paddle's checkout must never open.
 replace('src/account.js','const c = config();',android ? "throw new Error('Passes cannot be bought in the Android app yet.');" : "throw new Error('Passes are bought through the App Store in the iPhone app.');");
 if (android) {
-  // No Google Play billing yet, and Paddle must never open inside the app: the pass screen shows the plans without Buy
-  // buttons. A pass already on the account works after signing in.
-  replace(main, 'const canBuy = store ? true : !!c.paddle;', 'const canBuy = false;');
-  replace(main, "'Payments open with the paid launch.'", "'Passes cannot be bought in the Android app yet. A pass already on your account works here after you sign in.'");
+  // Passes are bought through Google Play (ios-beta/native.js, worker/google.js); src/main.js shows Buy only once the
+  // server has its Google key. Paddle must never open inside the app (the line above).
   // The app's files are inside the app, so the website's service worker (updates, offline copies) must not run.
   replace(main, "'serviceWorker' in navigator && location.protocol === 'https:'", 'false');
 }

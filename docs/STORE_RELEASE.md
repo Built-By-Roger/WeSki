@@ -14,8 +14,8 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 | | iPhone | Android |
 | --- | --- | --- |
 | App builds on every merge | yes, to TestFlight | yes, a test file; the Play Store file once the upload key exists |
-| Buying passes | Apple in-app purchases (not yet tried on a real iPhone) | **not built** (Google Play billing) |
-| Restore purchases, manage subscription | yes | not built |
+| Buying passes | Apple in-app purchases (not yet tried on a real iPhone) | Google Play billing, built 2026-12-01 (not yet tried on a real phone; needs step 7 below) |
+| Restore purchases, manage subscription | yes | yes |
 | Delete my account in the app | yes | yes (same screen) |
 | Sign-in for store reviewers | yes (below) | yes (same server) |
 | Tried on a real phone | no | no |
@@ -160,14 +160,33 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
    content rating, target audience 16 and over (not children), Data safety (the table above), and the location declaration:
    the app uses location in a foreground service during a ski session; Google asks for a short video showing it.
 6. **Store listing:** the text and pictures above.
-7. **Passes (not built yet):** Google Play billing has to be built and the four products created (Day and Week as
-   one-time products, Season and Crew as yearly subscriptions) before the public release.
+7. **Passes.** Google only lets products be created after a file with billing in it has been uploaded (step 4), and
+   after a payments profile exists (Play Console → Setup → Payments profile).
+   1. **Two one-time products** (Monetize → Products → One-time products). Product ids exactly `day_pass` and
+      `week_pass`; names "Day Pass" and "Week Pass"; prices $2.99 and $5.99; activate each.
+   2. **Two subscriptions** (Monetize → Products → Subscriptions). Product ids exactly `season_pass` and
+      `crew_season_pass`; names "Season Pass" and "Crew Season Pass". In each, add one base plan with the id exactly
+      `yearly`: auto-renewing, billing period 1 year, price $24.99 and $44.99; activate it.
+   3. **Let the server ask Google about purchases.** In Google Cloud (console.cloud.google.com): create a project,
+      enable the "Google Play Android Developer API", create a service account (IAM & Admin → Service accounts), and
+      under its Keys tab add a JSON key: a file downloads. In the Play Console → Users and permissions → Invite new
+      users: paste the service account's email address, and give it "View financial data" and "Manage orders and
+      subscriptions" for SkiWithMe.
+   4. **Give the key to the server.** Cloudflare dashboard → Workers & Pages → `skiwithme` → Settings → Variables and
+      secrets → add a **secret** named `GOOGLE_PLAY_KEY` and paste the whole contents of the JSON file. Then delete the
+      file. Never paste it in a chat. Buy buttons appear in the Android app once this secret exists.
+   5. **Testers who pay nothing:** Play Console → Setup → Licence testing → add the testers' Google emails. Their
+      purchases are free and the pass lasts one hour (a test, not a real pass).
+   6. Try it from the internal-testing install: buy a Day Pass, check the pass shows, Restore purchases, buy a Season
+      Pass, Manage subscription, cancel it. Google can take a few hours before a new service account is accepted; a
+      purchase that our server could not check is refunded by Google by itself.
 8. **Production:** create the release from the tested file and send it for review. A new account's first review usually
    takes several days.
 
 ## Not done yet (2026-12-01)
 
-- Google Play billing in the Android app and on the server.
+- Google Play purchases are built but have never run against the real Google Play or on a phone. Not built: Season to
+  Crew upgrade inside the Android app.
 - Automatic upload to Google Play from the workflow (the first file must be uploaded by hand anyway).
 - Screenshots and the feature graphic.
 - A way for reviewers to see their position and tracking away from a ski resort: the simulated-location switch exists

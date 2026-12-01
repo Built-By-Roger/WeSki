@@ -7,6 +7,7 @@ import { applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MIS
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sha256, SESSION_TTL_MS, refundFromEvent } from './accounts.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
+import { lookUp, confirm as confirmGoogle, eventId as googleEventId } from './google.js';
 import { cleanSummary, cleanReport, cellsInside } from './evidence.js';
 import { cleanLive } from '../src/waits.js';
 import { fromR2 } from './maps.js';
@@ -149,6 +150,8 @@ async function api(request, env, url, ctx) {
       paywall: paywallOn(env), signIn: !!(env.RESEND_API_KEY && env.MAIL_FROM),
       paddle: env.PADDLE_CLIENT_TOKEN ? { token: env.PADDLE_CLIENT_TOKEN, env: env.PADDLE_ENV || 'sandbox', prices } : null,
       plans: PLANS,
+      // Google Play billing is ready on the server (the Android app shows Buy only then; worker/google.js)
+      googlePlay: !!env.GOOGLE_PLAY_KEY,
     });
   }
   if (path === '/api/auth/start' && method === 'POST') {
@@ -273,6 +276,20 @@ async function api(request, env, url, ctx) {
     await accounts(env).appleFromApple(n.id, n.token, n.record);
     return json({ ok: true });
   }
+  if (path === '/api/google/purchase' && method === 'POST') {
+    // the Android app sends each purchase it makes or restores: {plan, token}. Google is asked what the token is
+    // worth (worker/google.js); only its answer counts.
+    const b = await readJson(request, 4000);
+    const found = await lookUp(env, String(b?.plan || ''), b?.token);
+    if (found.error) return json({ error: found.error }, found.error === 'not_google' ? 400 : 503);
+    const r = await accounts(env).googleFromApp(session(request), googleEventId(found.record), found.record);
+    // delivered: tell Google, or it refunds the purchase after three days
+    if (r.ok) {
+      const job = confirmGoogle(env, found.record, b.token).catch(() => false);
+      if (ctx?.waitUntil) ctx.waitUntil(job); else await job;
+    }
+    return json(r, r.ok ? 200 : r.error === 'signed_out' ? 401 : 409);
+  }
   if (path === '/api/contrib' && method === 'POST') {
     const s = cleanSummary(await readJson(request));
     if (s.error) return json({ error: s.error }, 400);
@@ -332,6 +349,18 @@ async function api(request, env, url, ctx) {
   return null;
 }
 
+/** Once a day: ask Google again about every Play subscription near its end, so renewals, cancellations and refunds
+ *  reach the account (worker/google.js explains why Google's push messages are not used). Returns how many were asked. */
+export async function refreshGoogle(env, now = Date.now(), fetcher = fetch) {
+  if (!env.GOOGLE_PLAY_KEY) return 0;
+  const due = await accounts(env).googleDue(now);
+  for (const d of due.slice(0, 200)) {
+    const found = await lookUp(env, d.plan, d.token, fetcher);
+    if (found.record) await accounts(env).googleFromCheck(googleEventId(found.record), found.record);
+  }
+  return due.length;
+}
+
 /** The scheduled job (cron in wrangler.assets.jsonc): one step of reading MeteoSwiss ensemble files (worker/meteoswiss.js). */
 export async function runEnsemble(env, now = Date.now()) {
   try {
@@ -354,6 +383,8 @@ export default {
       ctx.waitUntil(runDigest(env, resortLog, now)
         .then((r) => console.log('report digest', JSON.stringify(r)))
         .catch((e) => console.error('report digest failed', e?.message || e)));
+      ctx.waitUntil(refreshGoogle(env, now).then((n) => n && console.log('play subscriptions checked', n))
+        .catch((e) => console.error('play subscription check failed', e?.message || e)));
       return;
     }
     ctx.waitUntil(runEnsemble(env, now));

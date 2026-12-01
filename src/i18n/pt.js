@@ -790,4 +790,8 @@ export default {
   1795: 'Só previsão: nenhum radar meteorológico vê bem esta montanha.',
   1796: 'A neve fraca de nuvens baixas pode não aparecer aqui no radar em direto.',
   1797: 'Créditos',
+  1798: 'O pagamento está pendente. O seu passe aparece assim que a Google o confirmar.',
+  1799: 'O pagamento é cobrado na sua conta Google Play. Os passes Season e Crew Season renovam-se todos os anos ao preço indicado até cancelar. Cancele quando quiser em Gerir subscrição (ou Google Play → Pagamentos e subscrições → Subscrições); o passe continua até ao fim do ano que pagou. Os passes Day e Week não se renovam.',
+  1800: 'Não há compras para restaurar nesta conta Google.',
+  1801: 'Um Season Pass comprado na app Android cancela-se em Google Play → Pagamentos e subscrições → Subscrições. A Google guarda os seus registos de pagamento como a lei exige.',
 };

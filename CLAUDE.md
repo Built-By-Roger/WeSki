@@ -639,7 +639,9 @@ Built from the iPhone app's folder: `node ios-beta/prepare.mjs --android`, `npx 
 `ios-beta/configure_android.py`; workflow "Android beta" (`.github/workflows/android-beta.yml`) builds a test APK, starts
 it on an emulator and keeps a screenshot (artifact "SkiWithMe-android"). The Android SDK cannot be downloaded in the
 cloud container (dl.google.com is not reachable), so the build only runs on GitHub. Not built yet: upload to Google Play
-(needs the owner's Play account and an upload key), Google Play billing (the Android pass screen has no Buy buttons).
+(the owner uploads the `.aab` by hand; steps in `docs/STORE_RELEASE.md`). Google Play billing was built on 2026-12-01
+(`worker/google.js`, "Google Play purchases" in `docs/PAID_TIER.md`; needs the `GOOGLE_PLAY_KEY` secret, never run against
+the real Google Play).
 See "Android app" in `docs/DEVELOPMENT_PROCESS.md`. Never tried on a real Android phone.
 
 ## Emergency button (2026-11-23, issue #92)
