@@ -88,7 +88,8 @@ async function loadLines(bx) {
     const bin = new Int16Array(buf), names = ['land', 'coast', 'borders', 'states', 'hiCoast', 'hiBorders', 'water'], out = [];
     let o = 0;
     for (const name of names) for (const count of meta[name] || []) {
-      if (name === 'states' || name === 'borders' || name === 'coast') {
+      // near the mountains with maps the country borders and coasts are in the detailed lists (hiBorders, hiCoast)
+      if (name === 'states' || name === 'borders' || name === 'coast' || name === 'hiBorders' || name === 'hiCoast') {
         const a = new Float32Array(count * 2);
         let near = false;
         for (let i = 0; i < count * 2; i += 2) {
