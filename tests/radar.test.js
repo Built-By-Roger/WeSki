@@ -89,17 +89,18 @@ group('radar coverage', () => {
 
 group('forecast pictures', () => {
   const init = '2026-11-30T23:00:00Z', now = Date.parse('2026-12-01T00:59:00Z');
-  it('asks for the next full hours of the newest model run', () => {
+  it('asks for every quarter of an hour of the newest model run', () => {
     const f = futureFrames(init, now);
-    expect(f.length).toBe(FUTURE_HOURS);
-    expect(f[0]).toEqual({ m: '0180', time: '2026-12-01T02:00:00Z' });   // 00:59 is too close to 01:00 to call it "next"
+    expect(f.length).toBe(FUTURE_HOURS * 4);
+    expect(f[0]).toEqual({ m: '0135', time: '2026-12-01T01:15:00Z' });   // 00:59 is too close to 01:00 to call it "next"
+    expect(f[1].m).toBe('0150');
     expect(f.at(-1)).toEqual({ m: '0840', time: '2026-12-01T13:00:00Z' });
-    expect(futureFrames(init, Date.parse('2026-12-01T00:20:00Z'))[0].time).toBe('2026-12-01T01:00:00Z');
+    expect(futureFrames(init, Date.parse('2026-12-01T00:20:00Z'))[0].time).toBe('2026-12-01T00:30:00Z');
   });
   it('stops where the model run ends, and gives nothing for a bad run time', () => {
     const f = futureFrames(init, Date.parse('2026-12-01T10:10:00Z'));
     expect(f.at(-1).m).toBe('1080');
-    expect(f.length).toBe(7);
+    expect(f.length).toBe(28);
     expect(futureFrames('nonsense', now)).toEqual([]);
   });
   it('reads strength from the forecast colours', () => {
@@ -113,7 +114,8 @@ group('forecast pictures', () => {
     expect(outlook(fr(null, null, null))).toEqual({ kind: 'none' });
     expect(outlook(fr(null, 'snow', 'snow'))).toEqual({ kind: 'starts', what: 'snow', time: 'T1' });
     expect(outlook(fr('snow', 'snow', 'snow'), 'snow')).toEqual({ kind: 'stays', what: 'snow' });
-    expect(outlook(fr('snow', null, 'snow', null, null), 'snow')).toEqual({ kind: 'stops', what: 'snow', time: 'T3' });   // a one-hour gap is not the end
+    expect(outlook(fr('snow', null, 'snow', null, null), 'snow', 2)).toEqual({ kind: 'stops', what: 'snow', time: 'T3' });   // a short gap is not the end
+    expect(outlook(fr('snow', null, null, null, 'snow', null, null, null, null), 'snow')).toEqual({ kind: 'stops', what: 'snow', time: 'T5' });
     expect(outlook(fr('rain', 'rain', null), 'rain')).toEqual({ kind: 'stops', what: 'rain', time: 'T2' });
   });
 });
@@ -144,7 +146,8 @@ group('radar server', () => {
     expect(u).toContain('mesonet.agron.iastate.edu');
     expect(u).toContain('layers=refd_0180&');
     expect(u).toContain('run=2026-11-30T22:00:00Z');
-    expect(imageUrl({ ...f, m: '0195' }, now)).toBe(null);                          // not a full hour
+    expect(imageUrl({ ...f, m: '0195' }, now)).toContain('refd_0195');
+    expect(imageUrl({ ...f, m: '0190' }, now)).toBe(null);                          // not a quarter hour
     expect(imageUrl({ ...f, m: '1140' }, now)).toBe(null);                          // past the end of the run
     expect(imageUrl({ ...f, m: '180' }, now)).toBe(null);
     expect(imageUrl({ ...f, m: '0180&layers=x' }, now)).toBe(null);

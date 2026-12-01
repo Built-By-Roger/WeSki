@@ -1083,5 +1083,4 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
 .radar-marks span { display: inline-flex; align-items: center; gap: 7px; }
 .rm-me { width: 13px; height: 13px; border-radius: 50%; border: 2px dotted var(--ink); box-sizing: border-box; }
 .rm-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
-.radar-note { margin: 8px 0 0; }
-.radar-src { margin: 8px 0 0; font-size: 12.5px; } #sheet-body .radar-src a { color: var(--muted); text-decoration: none; }
+.radar-note { margin: 10px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); opacity: .85; } #sheet-body .radar-note a { color: inherit; }

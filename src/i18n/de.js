@@ -786,4 +786,8 @@ export default {
   1791: 'Stark',
   1792: 'Dieser Berg',
   1793: 'Andere Berge',
+  1794: 'Modellvorhersage: Zeiten und Orte sind ungefähr.',
+  1795: 'Nur Vorhersage: Kein Wetterradar erfasst diesen Berg gut.',
+  1796: 'Leichter Schnee aus tiefen Wolken ist hier im Live-Radar womöglich nicht zu sehen.',
+  1797: 'Quellen',
 };

@@ -786,4 +786,8 @@ export default {
   1791: 'Forte',
   1792: 'Questa montagna',
   1793: 'Altre montagne',
+  1794: 'Previsione da modello: orari e luoghi approssimativi.',
+  1795: 'Solo previsione: nessun radar meteo vede bene questa montagna.',
+  1796: 'La neve debole da nubi basse potrebbe non vedersi qui sul radar in diretta.',
+  1797: 'Crediti',
 };

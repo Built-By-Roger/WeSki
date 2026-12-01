@@ -5,7 +5,7 @@
 import { t } from './i18n.js';
 import { box, project, coverage, toGrid, cellColour, describe, trend, outlook, dbzOfForecast, SIZE, HALF_KM, MIN_DBZ, FUTURE_HOURS } from './radar.js';
 
-const FRESH_MS = 2 * 60e3, FRAME_MS = 650, HOLD_MS = 1600;
+const FRESH_MS = 2 * 60e3, FRAME_MS = 650, FAST_MS = 230, HOLD_MS = 1600;   // time per picture while playing: live radar, forecast, and the wait at the end
 let st = null;      // { id, cov, bx, frames: [{ time, layer (canvas), say, now | future }], i, playing, timer, at, error, loading }
 let lines = null;   // state and country borders and coasts as [lon, lat, ...] lists (from the globe's data), or false
 let ctx = null;     // the newest options from paintRadar
@@ -16,18 +16,16 @@ export function radarCard(place) {
   if (cov.tier === 'none') return '';
   const bar = (snow) => `<i class="rk" style="background:linear-gradient(90deg,${[0, 0.34, 0.67, 1].map((k) => { const c = cellColour(MIN_DBZ + k * (snow ? 28 : 45), snow); return `rgb(${c[0]},${c[1]},${c[2]})`; }).join(',')})"></i>`;
   const key = (snow) => `<div class="rk-col"><b>${t(snow ? 'Snow' : 'Rain')}</b>${bar(snow)}<div class="rk-steps"><span>${t('Light')}</span><span>${t('Moderate')}</span><span>${t('Heavy')}</span></div></div>`;
-  const note = cov.tier === 'poor' ? t('Live radar is not shown here: the nearest weather radar is too far away to see low snow clouds over this mountain. The forecast pictures do not depend on it.')
-    : cov.tier === 'limited' ? t('The nearest weather radar is far from this mountain, so light snow from low clouds may not show on the live radar. The forecast pictures do not depend on it.') : '';
+  const note = cov.tier === 'poor' ? t('Forecast only: no weather radar sees this mountain well.') : cov.tier === 'limited' ? t('Light snow from low clouds may not show on the live radar here.') : '';
   return `<div class="card radar" id="radar-card"><h3>${t('Radar · next {0} hours', FUTURE_HOURS)}</h3>
     <div class="radar-map"><canvas id="radar-cv" role="img" aria-label="${t('Radar')}"></canvas><span class="radar-time" id="radar-time"></span></div>
     <div class="radar-bar"><button class="radar-play" data-act="radar-play" aria-label="${t('Play the radar')}">▶</button>
-      <div class="radar-track"><input type="range" id="radar-slide" min="0" max="0" step="1" value="0" aria-label="${t('Time')}"><div class="radar-ticks" id="radar-ticks"></div></div></div>
+      <div class="radar-track"><input type="range" id="radar-slide" min="0" max="0" step="0.01" value="0" aria-label="${t('Time')}"><div class="radar-ticks" id="radar-ticks"></div></div></div>
     <p class="radar-say" id="radar-say">${t('Loading the radar…')}</p>
     <p class="radar-now sub" id="radar-now"></p>
     <div class="radar-key">${key(1)}${key(0)}</div>
     <div class="radar-marks"><span><i class="rm-me"></i>${t('This mountain')}</span><span><i class="rm-dot"></i>${t('Other mountains')}</span></div>
-    <p class="sub radar-note">${t('Forecast pictures come from a weather model: timing and places are approximate.')}${note ? ' ' + note : ''}</p>
-    <p class="radar-src"><a href="https://www.weather.gov/" target="_blank" rel="noopener">${t('Radar: US National Weather Service')}</a> · <a href="https://mesonet.agron.iastate.edu/" target="_blank" rel="noopener">${t('Forecast: NOAA HRRR model, pictures by Iowa Environmental Mesonet')}</a> · <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map" target="_blank" rel="noopener">${t('Terrain: US Geological Survey')}</a></p>
+    <p class="radar-note">${t('Model forecast: timing and places are approximate.')}${note ? ' ' + note : ''} <a href="/legal/credits#wx-radar" target="_blank">${t('Credits')}</a></p>
   </div>`;
 }
 
@@ -108,10 +106,11 @@ async function loadLines(bx) {
 }
 
 async function load(place) {
-  const cov = coverage(place), bx = box(place.lat, place.lon);
+  const cov = coverage(place), bx = box(place.lat, place.lon), st0 = st;
   const mine = (st = { id: place.id, cov, bx, frames: st?.id === place.id ? st.frames : [], ground: st?.id === place.id ? st.ground : null, ext: place.ext, i: 0, playing: false, loading: true, at: Date.now() });
   if (!mine.frames.length) lines = null;
-  mine.i = Math.max(0, mine.frames.findIndex((f) => f.now));
+  const keep = st0?.id === place.id && st0.picked ? timeAt(st0) : null;   // the time the skier stopped the slider at
+  mine.picked = !!keep; mine.i = st0?.id === place.id ? st0.i : 0;
   try {
     const { times = [], future } = await fetch('/api/radar').then((r) => (r.ok ? r.json() : Promise.reject(new Error('radar'))));
     const at = `lat=${place.lat.toFixed(2)}&lon=${place.lon.toFixed(2)}`;
@@ -133,8 +132,10 @@ async function load(place) {
       ...next.map((f, k) => fut[k] && frame(f.time, toGrid(fut[k], null, SIZE, ctx.coldIn((Date.parse(f.time) - Date.now()) / 3600e3), dbzOfForecast), { future: true })),
     ].filter(Boolean);
     if (!frames.length) throw new Error('no pictures');
-    const i = frames.findIndex((f) => f.now);
-    Object.assign(mine, { frames, i: i < 0 ? 0 : i, loading: false, error: false });
+    // stay at the time the skier chose (or the nearest picture after it); otherwise show now
+    let i = keep ? frames.findIndex((f) => Date.parse(f.time) >= keep) : -1;
+    if (i < 0) i = Math.max(0, frames.findIndex((f) => f.now));
+    Object.assign(mine, { frames, i, loading: false, error: false });
   } catch {
     if (st !== mine) return;
     Object.assign(mine, { loading: false, error: true });
@@ -159,8 +160,9 @@ function nextSentence() {
   const o = outlook(fut, live.length ? live[live.length - 1].say.over : null);
   if (!o) return '';
   const snow = o.what === 'snow';
-  if (o.kind === 'none') return t('No snow or rain is expected over the mountain in the next {0} hours.', fut.length);
-  if (o.kind === 'stays') return t(snow ? 'Snow is expected to keep falling over the mountain for the next {0} hours.' : 'Rain is expected to keep falling over the mountain for the next {0} hours.', fut.length);
+  const hrs = Math.max(1, Math.round((Date.parse(fut[fut.length - 1].time) - Date.now()) / 3600e3));
+  if (o.kind === 'none') return t('No snow or rain is expected over the mountain in the next {0} hours.', hrs);
+  if (o.kind === 'stays') return t(snow ? 'Snow is expected to keep falling over the mountain for the next {0} hours.' : 'Rain is expected to keep falling over the mountain for the next {0} hours.', hrs);
   if (o.kind === 'stops') return t(snow ? 'Snow over the mountain is expected to stop around {0}.' : 'Rain over the mountain is expected to stop around {0}.', ctx.clock(o.time));
   return t(snow ? 'Snow is expected over the mountain from about {0}.' : 'Rain is expected over the mountain from about {0}.', ctx.clock(o.time));
 }
@@ -175,8 +177,14 @@ function draw() {
   g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
   g.fillStyle = '#12233d'; g.fillRect(0, 0, px, px);
   if (st.ground) g.drawImage(st.ground, 0, 0, px, px);
-  const f = st.frames[st.i];
-  if (f) { g.globalAlpha = 0.88; g.drawImage(f.layer, 0, 0, px, px); g.globalAlpha = 1; }
+  // the slider can rest between two pictures: they are blended there (a picture every 15 minutes is all the model gives)
+  const n = st.frames.length, ia = Math.min(Math.max(0, n - 1), Math.floor(st.i)), ib = Math.min(n - 1, ia + 1), mix = n ? st.i - ia : 0;
+  const f = st.frames[Math.round(st.i)];
+  if (n) {
+    g.globalAlpha = 0.88 * (ib === ia ? 1 : 1 - mix); g.drawImage(st.frames[ia].layer, 0, 0, px, px);
+    if (ib !== ia && mix > 0) { g.globalAlpha = 0.88 * mix; g.drawImage(st.frames[ib].layer, 0, 0, px, px); }
+    g.globalAlpha = 1;
+  }
   // borders over the weather, so a state line stays readable under heavy snow
   g.lineWidth = 1 * k; g.strokeStyle = 'rgba(255,255,255,.4)'; g.beginPath();
   for (const a of lines || []) for (let i = 0; i < a.length; i += 2) { const [x, y] = P(a[i + 1], a[i]); if (i) g.lineTo(x, y); else g.moveTo(x, y); }
@@ -205,7 +213,7 @@ function draw() {
   g.beginPath(); g.moveTo(c, c - 5 * k); g.lineTo(c + 4.6 * k, c + 3.4 * k); g.lineTo(c - 4.6 * k, c + 3.4 * k); g.closePath(); g.stroke(); g.fill();
 
   if (btn) { btn.textContent = st.playing ? '❚❚' : '▶'; btn.disabled = st.frames.length < 2; }
-  if (time) { time.textContent = f ? `${f.future ? t('Forecast') : f.now ? t('Now') : t('Radar')} · ${ctx.clock(f.time)}` : ''; time.classList.toggle('future', !!f?.future); }
+  if (time) { time.textContent = f ? `${f.future ? t('Forecast') : f.now ? t('Now') : t('Radar')} · ${ctx.clock(new Date(Math.round(timeAt(st) / 300e3) * 300e3).toISOString())}` : ''; time.classList.toggle('future', !!f?.future); }
   slider();
   const put = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
   const next = st.frames.length ? nextSentence() : '', live = st.frames.length ? nowSentence() : '';
@@ -219,34 +227,53 @@ function slider() {
   if (!el) return;
   el.disabled = n < 2;
   if (+el.max !== Math.max(0, n - 1)) el.max = Math.max(0, n - 1);
-  if (+el.value !== st.i) el.value = st.i;
+  if (Math.abs(+el.value - st.i) > 0.004) el.value = st.i;
   el.style.setProperty('--at', n > 1 ? `${(st.i / (n - 1)) * 100}%` : '0%');
-  if (!el.oninput) el.oninput = () => { clearTimeout(st.timer); st.playing = false; st.i = Math.min(st.frames.length - 1, +el.value); draw(); };
+  if (!el.oninput) el.oninput = () => { st.playing = false; st.picked = true; cancelAnimationFrame(st.raf); st.i = Math.max(0, Math.min(st.frames.length - 1, +el.value)); draw(); };
   const key = `${st.id}:${n}:${st.frames[0]?.time}`;
   if (ticks && ticks.dataset.key !== key) {
     ticks.dataset.key = key;
     const firstFut = st.frames.findIndex((x) => x.future), last = n - 1;
     ticks.innerHTML = n < 2 ? '' : st.frames.map((x, i) => {
-      const label = x.now ? t('Now') : x.future && (i - firstFut) % 3 === (firstFut > 0 ? 2 : 0) && i <= last ? ctx.clock(x.time).replace(':00', '') : '';
+      const d = new Date(x.time), label = x.now ? t('Now') : x.future && !d.getUTCMinutes() && d.getUTCHours() % 3 === 0 && i - Math.max(0, firstFut - 1) > 5 && i < last - 2 ? ctx.clock(x.time).replace(':00', '') : '';
       return label ? `<span style="left:${(i / last) * 100}%"${x.now ? ' class="now"' : ''}>${label}</span>` : '';
     }).join('');
   }
 }
 
-function tick() {
-  if (!st?.playing || !document.getElementById('radar-cv')) { if (st) st.playing = false; return; }
-  st.i = (st.i + 1) % st.frames.length;
-  draw();
-  st.timer = setTimeout(tick, st.i === st.frames.length - 1 ? HOLD_MS : FRAME_MS);
+/** The time the slider is at (ms), between two pictures when it rests between them. */
+function timeAt(s) {
+  const n = s.frames.length;
+  if (!n) return 0;
+  const a = Math.min(n - 1, Math.floor(s.i)), b = Math.min(n - 1, a + 1), ta = Date.parse(s.frames[a].time);
+  return ta + (Date.parse(s.frames[b].time) - ta) * (s.i - a);
 }
 
-/** Play or pause the loop: the live radar, then hour by hour through the forecast. */
+function tick(at) {
+  const mine = st;
+  if (!mine?.playing || !document.getElementById('radar-cv')) { if (mine) mine.playing = false; return; }
+  const last = mine.frames.length - 1, dt = Math.min(100, at - (mine.last ?? at));
+  mine.last = at;
+  if (mine.i >= last) {
+    // rest on the last picture, then start again from the first
+    mine.held = (mine.held || 0) + dt;
+    if (mine.held >= HOLD_MS) { mine.held = 0; mine.i = 0; }
+  } else {
+    const a = Math.floor(mine.i), fast = mine.frames[a].future && mine.frames[a + 1].future;
+    mine.i = Math.min(last, mine.i + dt / (fast ? FAST_MS : FRAME_MS));
+  }
+  draw();
+  mine.raf = requestAnimationFrame(tick);
+}
+
+/** Play or pause. Play carries on from the time the slider is at (from the start when it is at the end); pause stays there. */
 export function toggleRadar() {
   if (!st || st.frames.length < 2) return;
-  clearTimeout(st.timer);
+  cancelAnimationFrame(st.raf);
   st.playing = !st.playing;
-  const home = Math.max(0, st.frames.findIndex((f) => f.now));
-  if (st.playing) { st.i = (home + st.frames.length - 1) % st.frames.length; tick(); } else { st.i = home; draw(); }
+  st.picked = true;
+  if (st.playing) { st.last = null; st.held = st.i >= st.frames.length - 1 ? HOLD_MS : 0; st.raf = requestAnimationFrame(tick); }
+  draw();
 }
 
 /**

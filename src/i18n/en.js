@@ -1293,4 +1293,8 @@ export default {
   1791: 'Heavy',
   1792: 'This mountain',
   1793: 'Other mountains',
+  1794: 'Model forecast: timing and places are approximate.',
+  1795: 'Forecast only: no weather radar sees this mountain well.',
+  1796: 'Light snow from low clouds may not show on the live radar here.',
+  1797: 'Credits',
 };

@@ -957,10 +957,10 @@ async function exitToGlobe() {
     await globe.rise(1.8);
     $('.start-top').classList.remove('hidden');
     $('#start').classList.remove('fade');
-    showStartPanel();
+    // back from a mountain, the list always opens in its normal half-way place with the globe in view (owner,
+    // 2026-12-01), wherever it was pulled to before; only "All mountains" on a mountain's card puts it back there
+    showStartPanel();                           // (it resets the list to that place)
     layoutGlobe(true);                          // the list may have changed height while hidden (saved days load late)
-    // the list goes back to where it was when the mountain was picked (pulled up or pulled down), as "All mountains" does
-    if (S.listWas === 'mini' || S.listWas === 'full') goStart(S.listWas);
   } catch (e) {
     // no globe available (e.g. first run offline): stay on the mountain
     console.warn(e);

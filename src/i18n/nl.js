@@ -786,4 +786,8 @@ export default {
   1791: 'Zwaar',
   1792: 'Deze berg',
   1793: 'Andere bergen',
+  1794: 'Modelverwachting: tijden en plaatsen zijn bij benadering.',
+  1795: 'Alleen verwachting: geen weerradar ziet deze berg goed.',
+  1796: 'Lichte sneeuw uit lage wolken is hier op de live radar mogelijk niet te zien.',
+  1797: 'Bronnen',
 };

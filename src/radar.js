@@ -161,17 +161,19 @@ export function trend(now, before) {
 export const FUTURE_HOURS = 12;
 export const FUTURE_MAX_MIN = 1080;   // every hourly model run reaches 18 hours; pictures beyond are an older run's
 
+export const FUTURE_STEP_MIN = 15;     // the model's pictures come every quarter of an hour
+
 /**
- * The forecast pictures to show: one for each of the next full hours, as minutes into the model run that started at
- * `initIso`. [{ m: '0120', time: ISO }], fewer when the run is too old to reach that far.
+ * The forecast pictures to show: one for every quarter of an hour of the next `hours`, as minutes into the model run
+ * that started at `initIso`. [{ m: '0195', time: ISO }], fewer when the run is too old to reach that far.
  */
 export function futureFrames(initIso, now = Date.now(), hours = FUTURE_HOURS) {
-  const init = Date.parse(initIso), out = [];
+  const init = Date.parse(initIso), out = [], step = FUTURE_STEP_MIN * 60e3;
   if (!Number.isFinite(init)) return out;
-  const first = Math.ceil((now + 5 * 60e3) / 3600e3) * 3600e3;
-  for (let h = 0; h < hours; h++) {
-    const t = first + h * 3600e3, m = Math.round((t - init) / 60e3);
-    if (m < 0 || m > FUTURE_MAX_MIN || m % 60) continue;
+  const first = Math.ceil((now + 5 * 60e3) / step) * step;
+  for (let k = 0; k < (hours * 60) / FUTURE_STEP_MIN; k++) {
+    const t = first + k * step, m = Math.round((t - init) / 60e3);
+    if (m < 0 || m > FUTURE_MAX_MIN || m % FUTURE_STEP_MIN) continue;
     out.push({ m: String(m).padStart(4, '0'), time: new Date(t).toISOString().replace(/\.\d+Z$/, 'Z') });
   }
   return out;
@@ -182,12 +184,12 @@ export function futureFrames(initIso, now = Date.now(), hours = FUTURE_HOURS) {
  * `overNow`: 'snow' | 'rain' | null from the live radar (or null where there is none).
  * { kind: 'starts' | 'stops' | 'stays' | 'none', what: 'snow' | 'rain', time }
  */
-export function outlook(frames, overNow = null) {
+export function outlook(frames, overNow = null, dry = 60 / FUTURE_STEP_MIN) {
   if (!frames.length) return null;
   const over = frames.map((f) => f.say.over);
   if (overNow) {
-    // falling now: it stops at the first hour from which two pictures in a row are dry
-    for (let i = 0; i < over.length; i++) if (!over[i] && (i === over.length - 1 || !over[i + 1])) return { kind: 'stops', what: overNow, time: frames[i].time };
+    // falling now: it stops at the first picture from which a full hour (or all that is left) is dry
+    for (let i = 0; i < over.length; i++) if (over.slice(i, i + dry).every((o) => !o)) return { kind: 'stops', what: overNow, time: frames[i].time };
     return { kind: 'stays', what: overNow };
   }
   const first = over.findIndex(Boolean);

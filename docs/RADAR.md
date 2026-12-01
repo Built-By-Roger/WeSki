@@ -37,8 +37,11 @@ Radar shows what is falling now. It is not a forecast.
 
 ## Future radar (the card's main job since 2026-12-01)
 
-The owner asked for the card to focus on what is coming. It now shows the next 12 hours, one picture an hour, after
-the last 40 minutes of live radar (three pictures), with a time slider and a play button.
+The owner asked for the card to focus on what is coming. It now shows the next 12 hours, one picture every 15
+minutes (48 pictures: the finest step the model publishes), after the last 40 minutes of live radar (three pictures),
+with a time slider and a play button. The slider is continuous: between two pictures the app blends them, which makes
+the motion smooth but adds no information. Play carries on from wherever the slider is; pause stays there; a refresh
+of the pictures keeps the chosen time.
 
 - **Source:** NOAA's HRRR weather model (3 km squares, a new run every hour), its "simulated radar" drawn by the Iowa
   Environmental Mesonet at Iowa State University: `mesonet.agron.iastate.edu/cgi-bin/wms/hrrr/refd.cgi`, layers
@@ -46,8 +49,9 @@ the last 40 minutes of live radar (three pictures), with a time slider and a pla
   `/data/gis/images/4326/hrrr/refd_1080.json`: the 18-hour picture is the last of a run to arrive, and pictures
   beyond 18 hours belong to an older run, so the app never asks past 1080 minutes.
 - **Licence:** NOAA model data is public domain. The Mesonet's disclaimer says its materials "are in the public
-  domain and may be used freely by anyone for any lawful purpose" and that credit "would be appreciated": the card
-  credits both. It is a university service with no uptime promise; when it does not answer, the card shows the live
+  domain and may be used freely by anyone for any lawful purpose" and that credit "would be appreciated": both are
+  credited on the credits page (`/legal/credits#wx-radar`, linked from the card as "Credits"; owner, 2026-12-01: sources
+  off the card to keep it clean, which public-domain sources allow). It is a university service with no uptime promise; when it does not answer, the card shows the live
   radar alone, or says the picture is not available.
 - **Where it applies:** every mountain in the lower 48 states, including the ten whose live radar is too far away
   (they get forecast pictures only, with a note). Nowhere else: no equally good free source was found for Canada,
@@ -65,7 +69,8 @@ the last 40 minutes of live radar (three pictures), with a time slider and a pla
 - **Key:** snow and rain each have a colour bar marked light, moderate, heavy.
 - `/api/radar` answers `{ latest, times, future: { init, frames: [{ m, time }] } }`; pictures are
   `/api/radar/img?l=b|t` (live), `l=f&m=&init=` (forecast), `l=g` (ground, kept a month). The server refuses anything
-  but a full hour of a model run under 12 hours old.
+  but a quarter hour of a model run under 12 hours old. Opening the card asks the server for about 53 small pictures
+  (each cached for everyone for an hour): watch the request count in the usage report if the radar gets popular.
 
 ## Files
 

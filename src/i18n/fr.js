@@ -786,4 +786,8 @@ export default {
   1791: 'Forte',
   1792: 'Cette montagne',
   1793: 'Autres montagnes',
+  1794: 'Prévision d’un modèle : horaires et lieux approximatifs.',
+  1795: 'Prévision seule : aucun radar météo ne voit bien cette montagne.',
+  1796: 'La neige faible des nuages bas peut ne pas apparaître ici sur le radar en direct.',
+  1797: 'Crédits',
 };

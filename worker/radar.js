@@ -8,7 +8,7 @@
 //   GET /api/radar/img?l=b|t&lat=&lon=&t=<time> -> a 260 px PNG: reflectivity (b) or precipitation type (t)
 //   GET /api/radar/img?l=f&lat=&lon=&m=<minutes into the run, 4 digits>&init=<run time> -> a forecast picture
 // Kept free of the other server files so the preview site (tools/preview/worker.js) can serve it too.
-import { box, inMosaic, frameTimes, futureFrames, SIZE, FUTURE_MAX_MIN } from '../src/radar.js';
+import { box, inMosaic, frameTimes, futureFrames, SIZE, FUTURE_MAX_MIN, FUTURE_STEP_MIN } from '../src/radar.js';
 
 const WMS = 'https://opengeo.ncep.noaa.gov/geoserver/conus';
 const LAYERS = { b: 'conus_bref_qcd', t: 'conus_pcpn_typ' };
@@ -51,7 +51,7 @@ function groundUrl(q) {
 function forecastUrl(q, now) {
   const lat = Math.round(+q.lat * 100) / 100, lon = Math.round(+q.lon * 100) / 100, m = +q.m, init = Date.parse(q.init);
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || !inMosaic(lat, lon)) return null;
-  if (!/^\d{4}$/.test(q.m || '') || m % 60 || m > FUTURE_MAX_MIN) return null;
+  if (!/^\d{4}$/.test(q.m || '') || m % FUTURE_STEP_MIN || m > FUTURE_MAX_MIN) return null;
   if (!INIT_RE.test(q.init || '') || init > now || init < now - RUN_MAX_AGE_MS) return null;
   // `run` is not read by the service: it keeps one model run's pictures apart from the next in our cache
   return `${IEM}/cgi-bin/wms/hrrr/refd.cgi?service=WMS&version=1.1.1&request=GetMap&srs=EPSG:3857&format=image/png&transparent=true&styles=&layers=refd_${q.m}&bbox=${box(lat, lon).join(',')}&width=${SIZE}&height=${SIZE}&run=${q.init}`;
