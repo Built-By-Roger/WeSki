@@ -63,17 +63,14 @@ def on_canvas(width, height, share, mode="RGB"):
     return canvas
 
 
-# Launcher icons: the plain square for old phones, and a foreground for the shape newer phones cut out. A phone shows
-# the middle 72 of the foreground's 108 units. The logo is drawn a little larger than that (80%), so its thin bright
-# rim, its dark corners and the dark strip under the slopes fall outside every shape and the picture fills the icon,
-# as on the iPhone (#271).
+# Launcher icons: the plain square for old phones, and a foreground that fits inside the shape newer phones cut out.
 for density, px in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
     folder = res / f"mipmap-{density}"
     icon = flat.resize((px, px), Image.Resampling.LANCZOS)
     icon.save(folder / "ic_launcher.png")
     icon.save(folder / "ic_launcher_round.png")
     fore = round(px * 108 / 48)
-    on_canvas(fore, fore, 0.80, "RGBA").save(folder / "ic_launcher_foreground.png")
+    on_canvas(fore, fore, 0.58, "RGBA").save(folder / "ic_launcher_foreground.png")
 
 # The opening screen: our logo on navy in place of the template's picture.
 splashes = list(res.glob("drawable*/splash.png"))
