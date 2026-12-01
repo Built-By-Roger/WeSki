@@ -1,0 +1,55 @@
+name: Android upload key (one time)
+
+# Makes the key that signs the Android app for Google Play and stores it straight into this repository's secrets
+# (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD), where the "Android
+# beta" workflow reads it. Nobody sees the key: it is never printed and never kept as a file on the run's page (the
+# repository is public, so a file there could be downloaded by anyone).
+#
+# Run it once, by hand (Actions → this workflow → Run workflow). It refuses when a key is already stored, because a
+# second key would not match the one Google Play knows. If the key is ever lost, Google can reset the upload key from
+# the Play Console (App integrity → App signing → Request upload key reset), since Google holds the real signing key.
+#
+# Needs a token allowed to write this repository's secrets: SECRETS_ADMIN_TOKEN (a fine-grained token with
+# "Secrets: Read and write"), or STUDIO_GITHUB_TOKEN if that one has the permission.
+
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: android-upload-key
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Make the key and store it in the repository's secrets
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_ADMIN_TOKEN || secrets.STUDIO_GITHUB_TOKEN }}
+          HAVE_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ "$HAVE_KEY" = "true" ]; then echo '::error::An upload key is already stored. Nothing was changed.'; exit 1; fi
+          if [ -z "${GH_TOKEN:-}" ]; then echo '::error::No token that may write secrets: add SECRETS_ADMIN_TOKEN first.'; exit 1; fi
+          # check the token before making anything, so a failure cannot leave half the secrets set
+          if ! gh api "repos/$REPO/actions/secrets/public-key" --silent; then
+            echo '::error::The token may not write this repository'"'"'s secrets (it needs "Secrets: Read and write").'; exit 1
+          fi
+          pass="$(openssl rand -hex 24)"
+          echo "::add-mask::$pass"
+          key="$RUNNER_TEMP/upload.keystore"
+          keytool -genkeypair -keystore "$key" -storetype PKCS12 -alias upload -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$pass" -keypass "$pass" -dname 'CN=Built By Roger LLC, O=Built By Roger LLC, L=Southington, ST=Connecticut, C=US' 2>/dev/null
+          base64 -w0 "$key" | gh secret set ANDROID_KEYSTORE_BASE64 --repo "$REPO"
+          printf '%s' "$pass" | gh secret set ANDROID_KEYSTORE_PASSWORD --repo "$REPO"
+          printf '%s' "$pass" | gh secret set ANDROID_KEY_PASSWORD --repo "$REPO"
+          printf '%s' upload | gh secret set ANDROID_KEY_ALIAS --repo "$REPO"
+          # the public half only: Google shows the same fingerprint under App integrity once the first file is uploaded
+          echo 'Stored. Public fingerprint of the upload key (not secret):'
+          keytool -list -keystore "$key" -storepass "$pass" -alias upload 2>/dev/null | grep -i fingerprint
+          rm -f "$key"
