@@ -452,6 +452,20 @@ describe("store reviewers' sign-in (#265)", () => {
     expect((await withEnv({ REVIEW_EMAIL: 'review@example.com', REVIEW_CODE: '12ab' }).startLogin('review@example.com', 'ip')).review).toBe(false);
     expect((await withEnv({ REVIEW_EMAIL: 'boss@example.com', REVIEW_CODE: '482913', COMP_EMAILS: 'boss@example.com' }).startLogin('boss@example.com', 'ip')).review).toBe(false);
   });
+  it('the review account has every paid feature while the review secrets exist, and nothing once they are gone', async () => {
+    const sql = fakeSql();
+    const env = { REVIEW_EMAIL: 'review@example.com', REVIEW_CODE: '482913' };
+    const a = new Accounts({ storage: { sql } }, env);
+    const { session } = await a.openSession('review@example.com', UA.iphone);
+    const me = await a.me(session);
+    expect(me.pass).toMatchObject({ active: true, review: true });
+    expect(me.pass.comp).toBeUndefined();
+    expect(await a.hasPass(session)).toBe(true);
+    const other = await a.openSession('someone@example.com', UA.iphone);
+    expect(await a.hasPass(other.session)).toBe(false);
+    delete env.REVIEW_CODE;
+    expect(await a.hasPass(session)).toBe(false);
+  });
 });
 
 describe('Google Play purchases from the Android app (issue #265)', () => {

@@ -23,14 +23,16 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 ## The reviewers' sign-in (both stores)
 
 Sign-in is by a code sent by email, which a store reviewer cannot receive. One account, named in two Cloudflare secrets,
-signs in with a fixed code instead. It is an ordinary free account with no pass.
+signs in with a fixed code instead. It has every paid feature (its pass screen says "App review access") while the
+plans stay on sale, so reviewers can
+both use everything and try buying; Google's App access box "full access ... including premium or paid content" can be ticked.
 
 1. Pick an address that is not used for anything else, for example `review@builtbyroger.app` (it does not need a
    mailbox: no email is sent to it).
 2. Pick six digits. Not 123456, and not a code used anywhere else.
 3. Cloudflare dashboard → Workers & Pages → `skiwithme` → Settings → Variables and secrets → add two **secrets**:
    `REVIEW_EMAIL` (the address) and `REVIEW_CODE` (the six digits).
-4. Try it on the website: Sign in → type the address → Send code → type the six digits.
+4. Try it on the website: Sign in → type the address → Email me a code → type the six digits.
 5. Give the address and the code to Apple and Google only in their review-notes boxes (below).
 
 To close the door after a review, delete the two secrets. It never works for an owner account.
@@ -142,7 +144,7 @@ others). Not directed at children; under 16 only with a parent (privacy policy).
    digits. Notes to paste:
 
 ```
-Sign in: tap Sign in, enter the email above, tap "Send code", then type the 6-digit password above as the code. No email is needed.
+Sign in: tap Sign in, enter the email above, tap "Email me a code", then type the 6-digit password above as the code. No email is needed.
 
 SkiWithMe shows a 3D map of a ski resort, the skier's position, friends in a group, and directions on the mountain. Away from a resort the map, search, weather, forecast and directions between two places on the map all work: open any mountain from the list, tap a run or lift, then Directions.
 
