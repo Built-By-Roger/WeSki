@@ -115,10 +115,20 @@ export class Accounts extends DurableObject {
   async startLogin(email, ipKey) {
     email = normEmail(email);
     if (!this.allow('mail:' + email, 5, 3600e3) || !this.allow('ip:' + ipKey, 20, 3600e3)) return null;
-    const token = randomToken(), code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0');
+    // App Store and Google Play reviewers cannot read our emails: the one account named in the secret REVIEW_EMAIL
+    // signs in with the fixed 6-digit code in the secret REVIEW_CODE (both set by the owner in Cloudflare, given to the
+    // stores in the review notes). It is an ordinary free account; wrong tries are capped like any other (#265).
+    const review = this.reviewCode(email);
+    const token = randomToken(), code = review || String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0');
     this.sql.exec('DELETE FROM logins WHERE expires < ?', Date.now());
     this.sql.exec('INSERT INTO logins VALUES (?, ?, ?, ?, 0)', await sha256(token), email, Date.now() + LOGIN_TTL_MS, await sha256(email + ':' + code));
-    return { token, code };
+    return { token, code, review: !!review };
+  }
+
+  /** The store reviewers' fixed sign-in code when `email` is their account (REVIEW_EMAIL + a 6-digit REVIEW_CODE), else null. */
+  reviewCode(email) {
+    const who = normEmail(this.env?.REVIEW_EMAIL || ''), code = String(this.env?.REVIEW_CODE || '');
+    return who && email === who && /^\d{6}$/.test(code) && !this.isComp(email) ? code : null;
   }
 
   /** Sign in with the code from the email: five wrong tries end that email's code. */

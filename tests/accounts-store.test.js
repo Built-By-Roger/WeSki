@@ -433,3 +433,23 @@ describe('the free day (#227)', () => {
     } finally { Date.now = real; }
   });
 });
+
+describe("store reviewers' sign-in (#265)", () => {
+  const withEnv = (env) => new Accounts({ storage: { sql: fakeSql() } }, env);
+  it('the review account signs in with the fixed code; nobody else does', async () => {
+    const a = withEnv({ REVIEW_EMAIL: 'Review@Example.com', REVIEW_CODE: '482913' });
+    const start = await a.startLogin('review@example.com', 'ip');
+    expect(start.review).toBe(true);
+    expect(start.code).toBe('482913');
+    expect(await a.finishCode('review@example.com', '000000', UA.iphone)).toBeNull();
+    expect((await a.finishCode('review@example.com', '482913', UA.iphone))?.session).toBeTruthy();
+    const other = await a.startLogin('someone@example.com', 'ip');
+    expect(other.review).toBe(false);
+    expect(await a.finishCode('someone@example.com', '482913', UA.iphone)).toBeNull();
+  });
+  it('is off without both secrets, with a code that is not 6 digits, and never for an owner account', async () => {
+    expect((await store().startLogin('review@example.com', 'ip')).review).toBe(false);
+    expect((await withEnv({ REVIEW_EMAIL: 'review@example.com', REVIEW_CODE: '12ab' }).startLogin('review@example.com', 'ip')).review).toBe(false);
+    expect((await withEnv({ REVIEW_EMAIL: 'boss@example.com', REVIEW_CODE: '482913', COMP_EMAILS: 'boss@example.com' }).startLogin('boss@example.com', 'ip')).review).toBe(false);
+  });
+});

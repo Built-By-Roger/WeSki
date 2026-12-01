@@ -157,6 +157,7 @@ async function api(request, env, url, ctx) {
     if (!env.RESEND_API_KEY || !env.MAIL_FROM) return json({ error: 'Sign-in is not open yet' }, 503);
     const login = await accounts(env).startLogin(email, await ipKey(request, env));
     if (!login) return json({ error: 'Too many sign-in emails. Try again in an hour.' }, 429);
+    if (login.review) return json({ ok: true }); // the store reviewers' account: its code is fixed, no email goes out
     const mail = signInEmail(`${url.origin}/api/auth/finish?t=${login.token}`, login.code);
     if (!(await sendMail(env, email, mail))) return json({ error: 'The email could not be sent. Try again in a moment.' }, 502);
     return json({ ok: true });

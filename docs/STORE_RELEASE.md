@@ -1,0 +1,175 @@
+# Getting SkiWithMe into the App Store and Google Play
+
+Started 2026-12-01 (issue #265). This is the owner's step-by-step list for both stores, with the text and answers to
+paste. Payments set-up is in `docs/PAYMENTS_SETUP.md`; how the apps are built is in `docs/DEVELOPMENT_PROCESS.md`.
+
+The answers for the privacy forms are Claude's reading of `docs/PRIVACY_DATA.md` and `public/legal/privacy.html`, not
+legal advice. If the app starts collecting something new, both forms must be updated.
+
+**Golden rule:** never paste a key, password, token or sign-in code into a chat or an issue. They go into GitHub or
+Cloudflare secrets, and into the stores' own review-notes boxes.
+
+## What is built, and what is not
+
+| | iPhone | Android |
+| --- | --- | --- |
+| App builds on every merge | yes, to TestFlight | yes, a test file; the Play Store file once the upload key exists |
+| Buying passes | Apple in-app purchases (not yet tried on a real iPhone) | **not built** (Google Play billing) |
+| Restore purchases, manage subscription | yes | not built |
+| Delete my account in the app | yes | yes (same screen) |
+| Sign-in for store reviewers | yes (below) | yes (same server) |
+| Tried on a real phone | no | no |
+
+## The reviewers' sign-in (both stores)
+
+Sign-in is by a code sent by email, which a store reviewer cannot receive. One account, named in two Cloudflare secrets,
+signs in with a fixed code instead. It is an ordinary free account with no pass.
+
+1. Pick an address that is not used for anything else, for example `review@builtbyroger.app` (it does not need a
+   mailbox: no email is sent to it).
+2. Pick six digits. Not 123456, and not a code used anywhere else.
+3. Cloudflare dashboard → Workers & Pages → `skiwithme` → Settings → Variables and secrets → add two **secrets**:
+   `REVIEW_EMAIL` (the address) and `REVIEW_CODE` (the six digits).
+4. Try it on the website: Sign in → type the address → Send code → type the six digits.
+5. Give the address and the code to Apple and Google only in their review-notes boxes (below).
+
+To close the door after a review, delete the two secrets. It never works for an owner account.
+
+## Listing text (both stores)
+
+- **Name:** SkiWithMe
+- **Apple subtitle (30 characters at most):** `3D ski maps, friends, routes`
+- **Google short description (80 at most):** `3D ski resort maps, live friend locations and run-by-run directions.`
+- **Apple keywords (100 at most):** `ski,snowboard,trail map,resort,piste,lift,gps,tracker,friends,group,snow,forecast,radar,directions`
+- **Apple promotional text (170 at most):** `Find your friends on the mountain, get directions that match your level, and see the snow coming on the radar. More than 200 resorts in 3D.`
+- **Category:** Apple: Sports, second category Navigation. Google: Sports.
+- **Support address:** `https://skiwithme.builtbyroger.app/about` · **Privacy policy:** `https://skiwithme.builtbyroger.app/legal/privacy`
+- **Contact email:** hello@builtbyroger.app · **Copyright (Apple):** `2026 Built By Roger LLC`
+
+**Description (both stores):**
+
+```
+SkiWithMe puts the whole mountain in your pocket: a 3D map of the resort built from real terrain, your friends live on the map, and directions that know which runs you want to ski.
+
+THE MOUNTAIN IN 3D
+• More than 200 ski resorts in North America, the Alps and Japan
+• Every run and lift, with the resort's ratings
+• See where you are, which run you are on, and what is around you
+• Works on the mountain: download a resort for use without signal
+
+SKI WITH YOUR CREW
+• Create a group and share a short code
+• See everyone live on the map
+• Set a meeting point and get directions to it, or to a friend
+
+DIRECTIONS THAT FIT YOU
+• Run-by-run and lift-by-lift routes to any run, lift, lodge or friend
+• Choose the hardest rating you want to ski
+• Lift waits from other skiers, where enough have reported them
+
+YOUR SKI DAY
+• Runs, vertical, top speed and time on snow
+• Your days saved on your phone
+
+WEATHER AND SNOW
+• Summit and base forecast for every resort
+• Radar with a 12-hour outlook at US resorts
+• Ski-day scores to pick the best day and the best mountain
+
+SAFETY
+• Emergency button with the resort's ski patrol number and your position
+• SkiWithMe is a guide. Always follow the resort's signs, closures and ski patrol.
+
+FREE AND PASS
+The map, your position, groups you join, the weather and the emergency button are free. A SkiWithMe Pass adds directions, creating groups, the full forecast, offline downloads and your earlier ski days: Day, Week, Season or Crew Season (four people). Season and Crew Season renew every year until cancelled.
+
+Terms: https://skiwithme.builtbyroger.app/legal/terms
+Privacy: https://skiwithme.builtbyroger.app/legal/privacy
+```
+
+Check the feature list against the app before pasting; change the mountain count when it changes.
+
+**Pictures still to make** (Claude makes these from the app; issue #265): iPhone screenshots 1320 × 2868 (at least 3),
+Google phone screenshots (at least 2, 1080 × 1920 or larger), Google feature graphic 1024 × 500, Google icon 512 × 512.
+
+## What both stores ask about data
+
+The same facts, in each store's words. "Linked" means tied to the person's account or identity.
+
+| Data | Collected? | Linked to the person | Why | Notes |
+| --- | --- | --- | --- | --- |
+| Email address | yes | yes | App functionality (the account) | optional: only when signing in |
+| Purchase history | yes | yes | App functionality | which pass, dates |
+| Precise location | yes | yes | App functionality | only while sharing with a group; passed to the group, deleted when the group ends or after 12 hours |
+| Precise location | yes | no | Analytics / product improvement | only with "Help improve the maps" on: 20 m squares, no account, no time |
+| Other user content | yes | no | App functionality | map-mistake reports, "How was it?" answers |
+| User ID | yes | yes | App functionality | the account |
+| Names, phone, contacts, photos, health, browsing, search, advertising data | no | | | |
+
+- **Tracking (Apple) / data shared with third parties for advertising (Google):** No. No ads, nothing sold.
+- **Encrypted in transit:** Yes. **Can people ask for deletion:** Yes: in the app (More → account → Delete my account)
+  and by email to hello@builtbyroger.app.
+- Google also asks for a **web address where people can ask for their account to be deleted**: give the privacy policy
+  address until a dedicated page exists.
+- Location is used in the background only during a ski session the skier started (recording runs, updating the group
+  with the screen locked).
+
+## Age rating and content
+
+Both stores' questionnaires: no violence, sexual content, profanity, drugs, gambling or user-to-user chat. People in a
+group see each other's chosen name and position (answer "yes" where asked whether users can share their location with
+others). Not directed at children; under 16 only with a parent (privacy policy).
+
+## Apple: steps
+
+1. Finish `docs/PAYMENTS_SETUP.md` Part C (company account, Paid Apps Agreement active, Small Business Program) and
+   Part D (the four products, the notifications address, a sandbox tester).
+2. Try the newest TestFlight build on a real iPhone: open a mountain, start tracking, lock the screen, join a group from
+   a second phone, buy a Day Pass with the sandbox tester, Restore purchases, delete the test account.
+3. App Store Connect → the app → fill in the listing text and pictures above, App Privacy (the table above), age rating.
+4. Version page → pick the build → attach the four in-app purchases to the version (the first time they must be sent
+   with a version).
+5. **App Review Information:** sign-in required: yes; user name = the `REVIEW_EMAIL` address; password = the six
+   digits. Notes to paste:
+
+```
+Sign in: tap Sign in, enter the email above, tap "Send code", then type the 6-digit password above as the code. No email is needed.
+
+SkiWithMe shows a 3D map of a ski resort, the skier's position, friends in a group, and directions on the mountain. Away from a resort the map, search, weather, forecast and directions between two places on the map all work: open any mountain from the list, tap a run or lift, then Directions.
+
+Location in the background: when the skier taps Start tracking, the app keeps recording runs and updating their group while the phone is locked in a pocket. It stops when they stop tracking.
+
+Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-App Purchase. Tap a button marked "Pass" to see the plans. Restore purchases and Manage subscription are on the same screen. Accounts can be deleted in the app: account screen → Delete my account.
+```
+
+6. Submit for Review. Release: choose "Manually release" for the first version so the day is yours to pick.
+
+## Google: steps
+
+1. **Create app:** name SkiWithMe; English (United States); App; Free (passes are in-app purchases; a free app cannot be
+   made paid later, which is fine); tick both declarations.
+2. **Upload key (once):** add a GitHub token that may write secrets as the secret `SECRETS_ADMIN_TOKEN` (GitHub →
+   Settings → Developer settings → Fine-grained tokens: this repository only, "Secrets: Read and write"), then Actions →
+   "Android upload key (one time)" → Run workflow. Afterwards the token can be deleted.
+3. **Get the Play Store file:** Actions → "Android beta" → Run workflow → when it finishes, download "SkiWithMe-android"
+   and unzip it: `SkiWithMe-play.aab` is the file for Google.
+4. **Internal testing:** Play Console → Testing → Internal testing → Create new release → let Google manage the app
+   signing key (the default) → upload the `.aab` → add testers' Google emails → share the opt-in link and install from
+   the Play Store on an Android phone. Internal testing needs no review.
+5. **App content** (Policy → App content): privacy policy address, App access (the reviewers' sign-in above), Ads: no,
+   content rating, target audience 16 and over (not children), Data safety (the table above), and the location declaration:
+   the app uses location in a foreground service during a ski session; Google asks for a short video showing it.
+6. **Store listing:** the text and pictures above.
+7. **Passes (not built yet):** Google Play billing has to be built and the four products created (Day and Week as
+   one-time products, Season and Crew as yearly subscriptions) before the public release.
+8. **Production:** create the release from the tested file and send it for review. A new account's first review usually
+   takes several days.
+
+## Not done yet (2026-12-01)
+
+- Google Play billing in the Android app and on the server.
+- Automatic upload to Google Play from the workflow (the first file must be uploaded by hand anyway).
+- Screenshots and the feature graphic.
+- A way for reviewers to see their position and tracking away from a ski resort: the simulated-location switch exists
+  only on the preview, never in the store apps. To decide: switch it on for the reviewers' account only.
+- Any check on a real iPhone or Android phone.
