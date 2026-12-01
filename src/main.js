@@ -959,6 +959,8 @@ async function exitToGlobe() {
     $('#start').classList.remove('fade');
     showStartPanel();
     layoutGlobe(true);                          // the list may have changed height while hidden (saved days load late)
+    // the list goes back to where it was when the mountain was picked (pulled up or pulled down), as "All mountains" does
+    if (S.listWas === 'mini' || S.listWas === 'full') goStart(S.listWas);
   } catch (e) {
     // no globe available (e.g. first run offline): stay on the mountain
     console.warn(e);
@@ -3247,7 +3249,7 @@ async function onClick(e) {
     case 'pick-resort': pickResort(d.id); break;
     case 'globe-out': globe?.zoomOut(); break;
     case 'ski-here': skiHere(b); break;
-    case 'resort-back': keepMapGate(); $('#resort-card').classList.add('hidden'); $('#start-panel').classList.remove('hidden'); $('#start').classList.remove('focus'); if (S.listWas === 'mini') goStart('mini', null, startGeom(), true); globe?.release(); requestAnimationFrame(() => layoutGlobe(true)); break;
+    case 'resort-back': keepMapGate(); $('#resort-card').classList.add('hidden'); $('#start-panel').classList.remove('hidden'); $('#start').classList.remove('focus'); if (S.listWas === 'mini' || S.listWas === 'full') goStart(S.listWas, null, startGeom(), true); globe?.release(); requestAnimationFrame(() => layoutGlobe(true)); break;
     case 'fav': toggleFav(d.id); break;
     case 'favs': S.favOnly = !S.favOnly; if (S.favOnly) S.histOnly = false; renderResortList(); break;
     case 'start-dl': S.mf.downloaded = !S.mf.downloaded; S.histOnly = false; renderResortList(); break;

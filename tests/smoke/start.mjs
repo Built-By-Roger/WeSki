@@ -170,6 +170,23 @@ try {
     await page.waitForTimeout(600);
   }
 
+  // ---- 1b. "All mountains" on a mountain's card puts the list back where it was when the mountain was picked
+  for (const want of ['normal', 'full']) {
+    if (want === 'full') { await page.locator('#start-panel .grab').tap(); await page.waitForTimeout(700); }
+    const was = await page.evaluate(() => { const c = document.querySelector('#start-panel').classList; return c.contains('full') ? 'full' : c.contains('mini') ? 'mini' : 'normal'; });
+    if (was !== want) fail(`could not put the list in its ${want} place before picking a mountain (it is ${was})`);
+    await page.evaluate(() => document.querySelector('[data-act="pick-resort"]').click());
+    await page.locator('[data-act="resort-back"]').waitFor({ state: 'visible', timeout: 15000 });
+    await page.locator('[data-act="resort-back"]').click();
+    await page.waitForTimeout(700);
+    const now = await page.evaluate(() => { const p = document.querySelector('#start-panel'), c = p.classList; return [c.contains('hidden') ? 'hidden' : c.contains('full') ? 'full' : c.contains('mini') ? 'mini' : 'normal', Math.round(p.getBoundingClientRect().top)]; });
+    if (now[0] !== want) fail(`after "All mountains" the list is ${now[0]}, it was ${want} when the mountain was picked`);
+    if (want === 'full' && now[1] !== 0) fail(`after "All mountains" the whole-screen list is not at the top (top ${now[1]})`);
+  }
+  await page.locator('#start-panel .grab').tap();
+  await page.waitForTimeout(600);
+  if (await page.locator('#start-panel.full').count()) fail('tapping the grab bar did not bring the list back down after "All mountains"');
+
   // ---- 2. picking a mountain: no map building during the globe's turn (1.8 s)
   // its files fetched once first, so they come from the cache and the map could otherwise be built straight away
   await page.evaluate(() => Promise.all(['resort.json', 'terrain.z16', 'terrain.bin', 'surround.z16', 'surround.bin', 'canopy.z8'].map((f) => fetch('/data/jay-peak/' + f).then((r) => r.arrayBuffer()).catch(() => null))));
