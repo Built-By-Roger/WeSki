@@ -36,7 +36,12 @@ if (!MAIN) {
 }
 const TOKEN = process.env.CLOUDFLARE_API_TOKEN || 'proxy-injected';
 const AUTH = ['-H', `Authorization: Bearer ${TOKEN}`, '-A', 'weski-build'];
-const curl = (args) => execFileSync('curl', ['-s', '--fail-with-body', '--retry', '3', '--retry-all-errors', ...AUTH, ...args], { maxBuffer: 1 << 26 }).toString();
+// a retried request prints every attempt's answer: keep the last one
+const curl = (args) => {
+  const out = execFileSync('curl', ['-s', '--fail-with-body', '--retry', '3', '--retry-all-errors', ...AUTH, ...args], { maxBuffer: 1 << 26 }).toString();
+  const last = out.lastIndexOf('}{"success"');
+  return last < 0 ? out : out.slice(last + 1);
+};
 const ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID || JSON.parse(curl(['https://api.cloudflare.com/client/v4/accounts'])).result[0].id;
 const BUCKET = JSON.parse(readFileSync('public/data/r2.json', 'utf8')).bucket;
 
