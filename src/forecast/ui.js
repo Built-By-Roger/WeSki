@@ -208,11 +208,10 @@ const tag = (text) => `<span class="tag">${t(text)}</span>`;
 
 function credits(forecasts) {
   const sources = new Set(forecasts.flatMap((f) => [f?.source, f?.fillSource]).filter(Boolean)); // fillSource: MET Norway past the US horizon (#205)
-  const out = [];
-  if (sources.has('nws')) out.push(`<a href="https://www.weather.gov/" target="_blank" rel="noopener">${t('Weather: US National Weather Service')}</a>`);
-  if (sources.has('met')) out.push(`<a href="https://api.met.no/" target="_blank" rel="noopener">${t('Weather data from MET Norway')}</a> · ${t('gusts estimated')}`);
-  if (forecasts.some((f) => f?.scored?.ensemble)) out.push(`<a href="https://www.meteoswiss.admin.ch/services-and-publications/service/open-data.html" target="_blank" rel="noopener">${t('Ranges for days 6 to 8. Source: MeteoSwiss')}</a>`);
-  return out.length ? `<p class="fc-credit">${out.join('<br>')}</p>` : '';
+  // the sources themselves are on the credits page (owner, 2026-12-01): one link here keeps the screen clean, and the
+  // CC BY sources (MET Norway, MeteoSwiss) allow credit by a link
+  if (!sources.size) return '';
+  return `<p class="fc-credit"><a href="/legal/credits#wx" target="_blank">${t('Credits')}</a>${sources.has('met') ? ` · ${t('gusts estimated')}` : ''}</p>`;
 }
 
 const back = (act, label) => `<button class="fc-back" data-act="${act}">‹ ${t(label)}</button>`;
