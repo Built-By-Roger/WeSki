@@ -3,6 +3,7 @@
 // (how hard it is falling) and precipitation type (snow or rain), 1 km cells, a new picture about every 2 minutes.
 // Only the lower 48 states are covered. See docs/RADAR.md.
 import NEXRAD from './nexrad.json';
+import VIEW from './radar_coverage.json';
 
 export const HALF_KM = 130;      // the picture reaches this far from the mountain in every direction
 export const SIZE = 260;         // pixels across: one per kilometre, the radar's own detail
@@ -36,14 +37,19 @@ const km = (aLat, aLon, bLat, bLon) => {
 
 /**
  * How well radar sees a mountain. A radar beam leaves at half a degree above level and the earth curves away under it,
- * so far from a radar the beam passes high over the ground and misses shallow winter snow clouds. This works out the
- * height of the lowest beam from each radar above the mountain's base and takes the best one. It does not know about
- * ridges that block a beam, so it is an estimate that errs towards "sees well".
- * Returns {tier: 'good' | 'limited' | 'poor' | 'none', site, km, above (m, beam over the base)}.
+ * so far from a radar the beam passes high over the ground and misses shallow winter snow clouds; ridges on the way can
+ * block the lowest beams, so the radar sees the mountain only with a higher one. tools/radar_coverage.py works that out
+ * from the ground along every path (src/radar_coverage.json: [radar, km, beam above the base, lowest clear tilt,
+ * partly blocked]); a mountain not in that file falls back to distance and the earth's curve alone, which errs towards
+ * "sees well".
+ * Returns {tier: 'good' | 'limited' | 'poor' | 'none', site, km, above (m, beam over the base), tilt, ridges (bool)}.
  */
 export const GOOD_M = 1500, LIMITED_M = 3000;
-export function coverage(place) {
+const tierOf = (above) => (above < GOOD_M ? 'good' : above < LIMITED_M ? 'limited' : 'poor');
+export function coverage(place, view = VIEW) {
   if (!place || !isUS(place) || !inMosaic(place.lat, place.lon)) return { tier: 'none' };
+  const v = place.id && view[place.id];
+  if (v) return { tier: tierOf(v[2]), site: v[0], km: v[1], above: v[2], tilt: v[3], ridges: v[3] > 0.5 || !!v[4] };
   let best = null;
   for (const [site, lat, lon, elev] of NEXRAD) {
     const d = km(place.lat, place.lon, lat, lon) * 1000;
@@ -51,7 +57,7 @@ export function coverage(place) {
     if (!best || beam < best.beam) best = { site, km: Math.round(d / 1000), beam };
   }
   const above = Math.round(best.beam - (place.base ?? 0));
-  return { tier: above < GOOD_M ? 'good' : above < LIMITED_M ? 'limited' : 'poor', site: best.site, km: best.km, above };
+  return { tier: tierOf(above), site: best.site, km: best.km, above, tilt: 0.5, ridges: false };
 }
 
 /**

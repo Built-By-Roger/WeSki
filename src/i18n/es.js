@@ -794,4 +794,6 @@ export default {
   1799: 'El pago se carga en tu cuenta de Google Play. Los pases Season y Crew Season se renuevan cada año al precio indicado hasta que canceles. Cancela cuando quieras en Gestionar suscripción (o en Google Play → Pagos y suscripciones → Suscripciones); el pase sigue hasta el final del año que pagaste. Los pases Day y Week no se renuevan.',
   1800: 'No hay compras que restaurar para esta cuenta de Google.',
   1801: 'Un Season Pass comprado en la app de Android se cancela en Google Play → Pagos y suscripciones → Suscripciones. Google conserva sus registros de pago como exige la ley.',
+  1802: 'Pronóstico de las {0} · se actualiza cada hora',
+  1803: 'Las crestas bloquean los haces de radar más bajos aquí: puede que la nieve ligera de nubes bajas no aparezca en el radar en directo.',
 };

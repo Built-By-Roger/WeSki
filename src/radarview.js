@@ -5,8 +5,8 @@
 import { t } from './i18n.js';
 import { box, project, coverage, toGrid, cellColour, describe, trend, outlook, dbzOfForecast, SIZE, HALF_KM, MIN_DBZ, FUTURE_HOURS } from './radar.js';
 
-const FRESH_MS = 2 * 60e3, FRAME_MS = 650, FAST_MS = 230, HOLD_MS = 1600;   // time per picture while playing: live radar, forecast, and the wait at the end
-let st = null;      // { id, cov, bx, frames: [{ time, layer (canvas), say, now | future }], i, playing, timer, at, error, loading }
+const FRESH_MS = 2 * 60e3, REFRESH_MS = 10 * 60e3, FRAME_MS = 650, FAST_MS = 230, HOLD_MS = 1600;   // time per picture while playing: live radar, forecast, and the wait at the end
+let st = null;      // { id, cov, bx, frames: [{ time, layer (canvas), say, now | future }], i, playing, picked, init, sig, at, error, loading }
 let lines = null;   // state and country borders and coasts as [lon, lat, ...] lists (from the globe's data), or false
 let ctx = null;     // the newest options from paintRadar
 
@@ -16,11 +16,12 @@ export function radarCard(place) {
   if (cov.tier === 'none') return '';
   const bar = (snow) => `<i class="rk" style="background:linear-gradient(90deg,${[0, 0.34, 0.67, 1].map((k) => { const c = cellColour(MIN_DBZ + k * (snow ? 28 : 45), snow); return `rgb(${c[0]},${c[1]},${c[2]})`; }).join(',')})"></i>`;
   const key = (snow) => `<div class="rk-col"><b>${t(snow ? 'Snow' : 'Rain')}</b>${bar(snow)}<div class="rk-steps"><span>${t('Light')}</span><span>${t('Moderate')}</span><span>${t('Heavy')}</span></div></div>`;
-  const note = cov.tier === 'poor' ? t('Forecast only: no weather radar sees this mountain well.') : cov.tier === 'limited' ? t('Light snow from low clouds may not show on the live radar here.') : '';
+  const note = cov.tier === 'poor' ? t('Forecast only: no weather radar sees this mountain well.') : cov.tier === 'limited' ? t(cov.ridges ? 'Ridges block the lowest radar beams here: light snow from low clouds may not show on the live radar.' : 'Light snow from low clouds may not show on the live radar here.') : '';
   return `<div class="card radar" id="radar-card"><h3>${t('Radar · next {0} hours', FUTURE_HOURS)}</h3>
     <div class="radar-map"><canvas id="radar-cv" role="img" aria-label="${t('Radar')}"></canvas><span class="radar-time" id="radar-time"></span></div>
     <div class="radar-bar"><button class="radar-play" data-act="radar-play" aria-label="${t('Play the radar')}">▶</button>
-      <div class="radar-track"><input type="range" id="radar-slide" min="0" max="0" step="0.01" value="0" aria-label="${t('Time')}"><div class="radar-ticks" id="radar-ticks"></div></div></div>
+      <div class="radar-track"><div class="radar-parts" id="radar-parts"></div><input type="range" id="radar-slide" min="0" max="0" step="0.01" value="0" aria-label="${t('Time')}"><div class="radar-ticks" id="radar-ticks"></div></div></div>
+    <p class="radar-made" id="radar-made"></p>
     <p class="radar-say" id="radar-say">${t('Loading the radar…')}</p>
     <p class="radar-now sub" id="radar-now"></p>
     <div class="radar-key">${key(1)}${key(0)}</div>
@@ -105,14 +106,16 @@ async function loadLines(bx) {
   } catch { /* the picture works without border lines */ }
 }
 
-async function load(place) {
-  const cov = coverage(place), bx = box(place.lat, place.lon), st0 = st;
-  const mine = (st = { id: place.id, cov, bx, frames: st?.id === place.id ? st.frames : [], ground: st?.id === place.id ? st.ground : null, ext: place.ext, i: 0, playing: false, loading: true, at: Date.now() });
+async function load(place, data) {
+  const cov = coverage(place), bx = box(place.lat, place.lon), st0 = st, same = st0?.id === place.id;
+  // a refresh of the same mountain keeps what is on screen, the slider and a playing loop until the new pictures are in
+  const mine = (st = { id: place.id, cov, bx, frames: same ? st0.frames : [], ground: same ? st0.ground : null, ext: place.ext, i: same ? st0.i : 0,
+    playing: same && !!st0.playing, picked: same && !!st0.picked, last: same ? st0.last : null, held: same ? st0.held : 0,
+    init: same ? st0.init : null, sig: same ? st0.sig : null, loading: true, at: Date.now() });
   if (!mine.frames.length) lines = null;
-  const keep = st0?.id === place.id && st0.picked ? timeAt(st0) : null;   // the time the skier stopped the slider at
-  mine.picked = !!keep; mine.i = st0?.id === place.id ? st0.i : 0;
   try {
-    const { times = [], future } = await fetch('/api/radar').then((r) => (r.ok ? r.json() : Promise.reject(new Error('radar'))));
+    const answer = data || (await fetch('/api/radar').then((r) => (r.ok ? r.json() : Promise.reject(new Error('radar')))));
+    const { times = [], future } = answer;
     const at = `lat=${place.lat.toFixed(2)}&lon=${place.lon.toFixed(2)}`;
     if (!mine.ground) loadGround(mine, at);
     // live radar only where a radar sees the mountain: the newest picture and those 20 and 40 minutes before it
@@ -125,6 +128,7 @@ async function load(place) {
       Promise.all(next.map((f) => bitmap(`/api/radar/img?l=f&${at}&m=${f.m}&init=${future.init}`).catch(() => null))),
     ]);
     if (st !== mine) return;
+    const keep = mine.picked ? timeAt(mine) : null;   // the time the slider is at now (it may have played on meanwhile)
     // a forecast frame keeps its grid and what it was coloured as, so Summit / Base can recolour it (recolour())
     const frame = (time, grid, extra) => ({ time, layer: layerOf(grid, extra.future), say: describe(grid), ...extra, ...(extra.future ? { grid, cold: !!grid.cold } : {}) });
     const frames = [
@@ -136,7 +140,7 @@ async function load(place) {
     // stay at the time the skier chose (or the nearest picture after it); otherwise show now
     let i = keep ? frames.findIndex((f) => Date.parse(f.time) >= keep) : -1;
     if (i < 0) i = Math.max(0, frames.findIndex((f) => f.now));
-    Object.assign(mine, { frames, i, loading: false, error: false });
+    Object.assign(mine, { frames, i, loading: false, error: false, init: future?.frames?.length ? future.init : null, sig: sigOf(answer) });
   } catch {
     if (st !== mine) return;
     Object.assign(mine, { loading: false, error: true });
@@ -144,6 +148,34 @@ async function load(place) {
   draw();
   loadLines(bx);
 }
+
+/** What a /api/radar answer is made of: a refresh redraws only when the live pictures or the model run changed. */
+const sigOf = (a) => `${(a?.times || []).at(-1) || ''}|${a?.future?.init || ''}`;
+
+/**
+ * Keep an open card up to date: every 10 minutes, and on coming back to the page, ask which pictures there are and
+ * reload them when the live radar or the model run has moved on. Never while the page or the card is out of sight.
+ */
+let refreshTimer = null, checking = false;
+function cardShown() { return !document.hidden && !!document.getElementById('radar-cv')?.offsetParent && st && ctx && st.id === ctx.place?.id; }
+async function refresh(minAge) {
+  if (checking || !cardShown() || st.loading || Date.now() - (st.checked || st.at) < minAge) return;
+  checking = true;
+  const mine = st;
+  try {
+    mine.checked = Date.now();
+    const answer = await fetch('/api/radar').then((r) => (r.ok ? r.json() : null));
+    if (answer && st === mine && cardShown() && sigOf(answer) !== mine.sig) await load(ctx.place, answer);
+  } catch { /* try again next time */ } finally { checking = false; }
+}
+function keepFresh() {
+  if (refreshTimer) return;
+  refreshTimer = setInterval(() => {
+    if (!document.getElementById('radar-cv')) { clearInterval(refreshTimer); refreshTimer = null; return; }
+    refresh(REFRESH_MS);
+  }, 60e3);
+}
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(FRESH_MS); });
 
 const DIR_TEXT = { N: 'north', NE: 'northeast', E: 'east', SE: 'southeast', S: 'south', SW: 'southwest', W: 'west', NW: 'northwest' };
 /** What the live radar shows now ('' where there is none). */
@@ -219,6 +251,7 @@ function draw() {
   if (time) { time.textContent = f ? `${f.future ? t('Forecast') : f.now ? t('Now') : t('Radar')} · ${ctx.clock(new Date(Math.round(timeAt(st) / 300e3) * 300e3).toISOString())}` : ''; time.classList.toggle('future', !!f?.future); }
   slider();
   const put = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
+  put(document.getElementById('radar-made'), st.init && st.frames.some((x) => x.future) ? t('Forecast made {0} · updated hourly', ctx.clock(st.init)) : '');
   const next = st.frames.length ? nextSentence() : '', live = st.frames.length ? nowSentence() : '';
   put(say, st.frames.length ? next || live : st.loading ? t('Loading the radar…') : t('The radar picture is not available right now.'));
   put(nowEl, next ? live : '');
@@ -237,6 +270,12 @@ function slider() {
   if (ticks && ticks.dataset.key !== key) {
     ticks.dataset.key = key;
     const firstFut = st.frames.findIndex((x) => x.future), last = n - 1;
+    // where live radar ends and the forecast begins: the "Now" picture, or the start when there is no live radar
+    const join = n < 2 || firstFut < 0 ? -1 : (Math.max(0, firstFut - 1) / last) * 100, parts = document.getElementById('radar-parts');
+    el.style.setProperty('--now', `${Math.max(0, join)}%`);
+    el.classList.toggle('has-live', join > 0);
+    // labels above: Radar from the start, Forecast from the join (or just after the word Radar: the live part is short)
+    if (parts) parts.innerHTML = join < 0 ? '' : `${join > 0 ? `<span class="rp-live" style="min-width:${join}%">${t('Radar')}</span><i class="rp-join" style="left:${join}%"></i>` : ''}<span class="rp-fut">${t('Forecast')}</span>`;
     ticks.innerHTML = n < 2 ? '' : st.frames.map((x, i) => {
       const d = new Date(x.time), label = x.now ? t('Now') : x.future && !d.getUTCMinutes() && d.getUTCHours() % 3 === 0 && i - Math.max(0, firstFut - 1) > 5 && i < last - 2 ? ctx.clock(x.time).replace(':00', '') : '';
       return label ? `<span style="left:${(i / last) * 100}%"${x.now ? ' class="now"' : ''}>${label}</span>` : '';
@@ -295,7 +334,8 @@ function recolour() {
 
 /**
  * Draw the card that is on the page (call after every render of the weather screen). Fetches the pictures the first
- * time, and again when they are over two minutes old or `force` is set.
+ * time, and again when they are over two minutes old or `force` is set; while the card stays open it checks every
+ * 10 minutes for newer pictures (keepFresh).
  * opts: { place, places, imperial, coldIn(hours from now) -> is it freezing at the mountain then, clock(iso) -> text, force }
  */
 export function paintRadar(opts) {
@@ -308,4 +348,5 @@ export function paintRadar(opts) {
   if (stale && !st?.playing) load(opts.place);
   if (!other) recolour();
   draw();
+  keepFresh();
 }
