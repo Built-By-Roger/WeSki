@@ -9,6 +9,8 @@
                 states  US state borders
                 hi      1:10m coastlines + borders inside boxes around the resorts that have maps
                 water   inland seas (holes in the land outlines), painted as water
+                shores  US state edges that are neither a coast nor a country border (the Great Lakes shores);
+                        the radar picture draws them so every state has its whole outline
 
 usage: build_globe.py <public/data dir>
 """
@@ -135,7 +137,32 @@ for k, n in usage(w10, "countries").items():
     for run in clip(a10[k], BOX, True):
         (hi_coast if n == 1 else hi_border).append(thin(run, 0.004))
 
-layers = {"land": land, "coast": coast, "borders": borders, "states": states, "hiCoast": hi_coast, "hiBorders": hi_border, "water": water}
+# State edges with no neighbouring state that Natural Earth draws neither as coast nor as border: lake shores.
+near = set()
+CELL = 0.05
+for k in usage(w10, "countries"):
+    a = a10[k]
+    for (x0, y0), (x1, y1) in zip(a, a[1:]):
+        n = max(1, int(max(abs(x1 - x0), abs(y1 - y0)) / 0.02))
+        for i in range(n + 1):
+            near.add((round((x0 + (x1 - x0) * i / n) / CELL), round((y0 + (y1 - y0) * i / n) / CELL)))
+shores = []
+for k, n in usage(us, "states").items():
+    if n != 1:
+        continue
+    cur = []
+    for pt in aus[k] + [None]:
+        x, y = pt if pt else (None, None)
+        cx, cy = (round(x / CELL), round(y / CELL)) if x is not None else (0, 0)
+        if x is not None and not any((cx + i, cy + j) in near for i in (-1, 0, 1) for j in (-1, 0, 1)):
+            cur.append((x, y))
+            continue
+        if len(cur) > 1 and sum(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in zip(cur, cur[1:])) > 0.15:
+            shores.append(thin(cur, 0.012))
+        cur = []
+
+layers = {"land": land, "coast": coast, "borders": borders, "states": states, "hiCoast": hi_coast, "hiBorders": hi_border, "water": water,
+          "shores": shores}
 blob = bytearray()
 meta = {"scale": SCALE, "box": BOX, "source": "Natural Earth 1:50m and 1:10m, US Census state lines (public domain) via world-atlas / us-atlas"}
 for name, lists in layers.items():

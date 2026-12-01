@@ -86,10 +86,12 @@ async function loadLines(bx) {
   lines = false;
   try {
     const [meta, buf] = await Promise.all([fetch('/data/globe.json').then((r) => r.json()), fetch('/data/globe.bin').then((r) => r.arrayBuffer())]);
-    const bin = new Int16Array(buf), names = ['land', 'coast', 'borders', 'states', 'hiCoast', 'hiBorders', 'water'], out = [];
+    const bin = new Int16Array(buf), names = ['land', 'coast', 'borders', 'states', 'hiCoast', 'hiBorders', 'water', 'shores'], out = [];
     let o = 0;
     for (const name of names) for (const count of meta[name] || []) {
-      if (name === 'states' || name === 'borders' || name === 'coast') {
+      // near the mountains with maps the country borders and coasts are in the detailed lists (hiBorders, hiCoast);
+      // shores are the state edges along the Great Lakes
+      if (name === 'states' || name === 'borders' || name === 'coast' || name === 'hiBorders' || name === 'hiCoast' || name === 'shores') {
         const a = new Float32Array(count * 2);
         let near = false;
         for (let i = 0; i < count * 2; i += 2) {
