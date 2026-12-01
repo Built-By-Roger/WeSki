@@ -171,11 +171,15 @@ try {
   }
 
   // ---- 1b. "All mountains" on a mountain's card puts the list back where it was when the mountain was picked
+  // Jay Peak is the one mountain whose map is in git (the others are in R2, which the checks do not have)
+  const searchFor = (v) => page.evaluate((v) => { const f = document.querySelector('#f-resort'); f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+  await searchFor('Jay Peak');
+  await page.locator('[data-act="pick-resort"][data-id="jay-peak"]').waitFor({ state: 'attached', timeout: 15000 });
   for (const want of ['normal', 'full']) {
     if (want === 'full') { await page.locator('#start-panel .grab').tap(); await page.waitForTimeout(700); }
     const was = await page.evaluate(() => { const c = document.querySelector('#start-panel').classList; return c.contains('full') ? 'full' : c.contains('mini') ? 'mini' : 'normal'; });
     if (was !== want) fail(`could not put the list in its ${want} place before picking a mountain (it is ${was})`);
-    await page.evaluate(() => document.querySelector('[data-act="pick-resort"]').click());
+    await page.evaluate(() => document.querySelector('[data-act="pick-resort"][data-id="jay-peak"]').click());
     await page.locator('[data-act="resort-back"]').waitFor({ state: 'visible', timeout: 15000 });
     await page.locator('[data-act="resort-back"]').click();
     await page.waitForTimeout(700);
@@ -186,6 +190,7 @@ try {
   await page.locator('#start-panel .grab').tap();
   await page.waitForTimeout(600);
   if (await page.locator('#start-panel.full').count()) fail('tapping the grab bar did not bring the list back down after "All mountains"');
+  await searchFor('');
 
   // ---- 2. picking a mountain: no map building during the globe's turn (1.8 s)
   // its files fetched once first, so they come from the cache and the map could otherwise be built straight away
