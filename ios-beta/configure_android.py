@@ -4,7 +4,7 @@ and release signing when a keystore is given (ANDROID_KEYSTORE and friends)."""
 import os
 import re
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageDraw
 
 app = Path("android/app")
 res = app / "src/main/res"
@@ -63,14 +63,22 @@ def on_canvas(width, height, share, mode="RGB"):
     return canvas
 
 
-# Launcher icons: the plain square for old phones, and a foreground that fits inside the shape newer phones cut out.
+# Launcher icons. A phone cuts the icon to its own shape (circle, squircle, rounded square) and shows the middle 72 of
+# the foreground's 108 units. android-icon.png is that whole foreground: the logo without its rim, with the background
+# carried on outward, so every shape is filled and framed like the iPhone icon (tools/store/android_icon.py, #271).
+full = Image.open("android-icon.png").convert("RGB")
+edge = round(full.size[0] * 18 / 108)
+shown = full.crop((edge, edge, full.size[0] - edge, full.size[0] - edge))
 for density, px in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
     folder = res / f"mipmap-{density}"
-    icon = flat.resize((px, px), Image.Resampling.LANCZOS)
+    icon = shown.resize((px, px), Image.Resampling.LANCZOS)
     icon.save(folder / "ic_launcher.png")
+    circle = Image.new("L", (px * 4, px * 4), 0)
+    ImageDraw.Draw(circle).ellipse((0, 0, px * 4 - 1, px * 4 - 1), fill=255)
+    icon.putalpha(circle.resize((px, px), Image.Resampling.LANCZOS))
     icon.save(folder / "ic_launcher_round.png")
     fore = round(px * 108 / 48)
-    on_canvas(fore, fore, 0.58, "RGBA").save(folder / "ic_launcher_foreground.png")
+    full.resize((fore, fore), Image.Resampling.LANCZOS).save(folder / "ic_launcher_foreground.png")
 
 # The opening screen: our logo on navy in place of the template's picture.
 splashes = list(res.glob("drawable*/splash.png"))
