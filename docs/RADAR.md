@@ -78,6 +78,6 @@ of the pictures keeps the chosen time.
 ## Files
 
 - `src/radar.js`: the picture's box, colours to strength, the coverage estimate, the sentence's facts. Pure, tested in `tests/radar.test.js`.
-- `src/radarview.js`: the card (`radarCard`), drawing and the loop (`paintRadar`, `toggleRadar`). Border lines come from the globe's data.
+- `src/radarview.js`: the card (`radarCard`), drawing and the loop (`paintRadar`, `toggleRadar`). Border lines come from the globe's data: country borders, coasts, state lines and the Great Lakes shores (`shores` in `globe.json`, made by `tools/build_globe.py`), so every state has its whole outline.
 - `worker/radar.js`: the two server routes. The preview site serves them itself (`tools/preview/worker.js`).
 - Wording: numbers 1751 to 1774 in the language files.
