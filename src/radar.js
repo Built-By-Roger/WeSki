@@ -1,0 +1,197 @@
+// Weather radar for the mountain weather screen: the pure parts, shared by the app and the server (worker/radar.js).
+// Source: the US National Weather Service's MRMS radar mosaic (opengeo.ncep.noaa.gov, public domain): base reflectivity
+// (how hard it is falling) and precipitation type (snow or rain), 1 km cells, a new picture about every 2 minutes.
+// Only the lower 48 states are covered. See docs/RADAR.md.
+import NEXRAD from './nexrad.json';
+
+export const HALF_KM = 130;      // the picture reaches this far from the mountain in every direction
+export const SIZE = 260;         // pixels across: one per kilometre, the radar's own detail
+export const FRAMES = 7;         // now and every 10 minutes back to an hour ago
+export const STEP_MIN = 10;
+export const MIN_DBZ = 5;        // weaker echoes are mostly noise
+const R_EARTH = 6378137, D2R = Math.PI / 180;
+
+/** Is the place inside the area the radar mosaic covers (the lower 48 states)? */
+export const inMosaic = (lat, lon) => lat > 24.5 && lat < 49.5 && lon > -125 && lon < -66.5;
+const isUS = (place) => !place.region || /USA$/.test(place.region);
+
+const mercX = (lon) => R_EARTH * lon * D2R;
+const mercY = (lat) => R_EARTH * Math.log(Math.tan(Math.PI / 4 + (lat * D2R) / 2));
+
+/** The square picture's corners in Web Mercator metres: [west, south, east, north]. */
+export function box(lat, lon) {
+  const half = (HALF_KM * 1000) / Math.cos(lat * D2R), x = mercX(lon), y = mercY(lat);
+  return [x - half, y - half, x + half, y + half].map(Math.round);
+}
+
+/** Where a point falls in the picture: [0..1 from the west edge, 0..1 from the north edge]. */
+export function project(lat, lon, bx) {
+  return [(mercX(lon) - bx[0]) / (bx[2] - bx[0]), (bx[3] - mercY(lat)) / (bx[3] - bx[1])];
+}
+
+const km = (aLat, aLon, bLat, bLon) => {
+  const x = Math.sin(((bLat - aLat) * D2R) / 2) ** 2 + Math.cos(aLat * D2R) * Math.cos(bLat * D2R) * Math.sin(((bLon - aLon) * D2R) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(x));
+};
+
+/**
+ * How well radar sees a mountain. A radar beam leaves at half a degree above level and the earth curves away under it,
+ * so far from a radar the beam passes high over the ground and misses shallow winter snow clouds. This works out the
+ * height of the lowest beam from each radar above the mountain's base and takes the best one. It does not know about
+ * ridges that block a beam, so it is an estimate that errs towards "sees well".
+ * Returns {tier: 'good' | 'limited' | 'poor' | 'none', site, km, above (m, beam over the base)}.
+ */
+export const GOOD_M = 1500, LIMITED_M = 3000;
+export function coverage(place) {
+  if (!place || !isUS(place) || !inMosaic(place.lat, place.lon)) return { tier: 'none' };
+  let best = null;
+  for (const [site, lat, lon, elev] of NEXRAD) {
+    const d = km(place.lat, place.lon, lat, lon) * 1000;
+    const beam = elev + 30 + d * Math.sin(0.5 * D2R) + (d * d) / (2 * (4 / 3) * 6371000);
+    if (!best || beam < best.beam) best = { site, km: Math.round(d / 1000), beam };
+  }
+  const above = Math.round(best.beam - (place.base ?? 0));
+  return { tier: above < GOOD_M ? 'good' : above < LIMITED_M ? 'limited' : 'poor', site: best.site, km: best.km, above };
+}
+
+/**
+ * The times of the pictures to show, newest last: the last full 10-minute marks up to the newest picture the service
+ * has (it answers a time with its nearest picture). Marks, not "newest minus 10, 20...", so everyone looking at a
+ * mountain asks for the same pictures and they are fetched from the weather service once.
+ */
+export function frameTimes(latestIso, n = FRAMES, stepMin = STEP_MIN) {
+  const t = Date.parse(latestIso), step = stepMin * 60e3;
+  if (!Number.isFinite(t)) return [];
+  const last = Math.floor(t / step) * step;
+  return Array.from({ length: n }, (_, k) => new Date(last - (n - 1 - k) * step).toISOString().replace(/\.\d+Z$/, 'Z'));
+}
+
+// The service's reflectivity colours, one per dBZ from -27 to 72 (read off its own colour key).
+const PAL_HEX = '8e837c90867392896a948c619590589995589e9b61a4a26baaa875b0af7fb5b588bcbc92c2c39cc9caa6cfd1afcfd1b4c8cbb4c1c5b4babfb4b4b9b4adb3b4a8aeb5a2a9b59da3b5979eb58f98b48590b17c89af7281ac687aaa6074a75a6fa6536aa44d66a24660a04666a44b76ae5186b75695c15ca5cb5db1cb5bbac258c2b956cab053d2a74cd6943ed67730d65b22d63f15d6230ece140dbf130daf120ca0110b90100b840f0a7b0d0a730c0a6b0b09620a226b0853860784a005b5bb03e7d501fdde05f9d40ef5cb17f0c120ecb82aecb329f1b321f5b217f9b20efdb105f60202e30505d10809be0b0cac0f10a40e0fa70c0caa0809ad0505b00202fdf1fff7d5fef1bafeeb9efde682fde674fcec75fdf175fef775fefc75ffa400f89300ef8300e77200df6200d6';
+const PAL = Array.from({ length: PAL_HEX.length / 6 }, (_, i) => [0, 2, 4].map((o) => parseInt(PAL_HEX.slice(i * 6 + o, i * 6 + o + 2), 16)));
+const dbzMemo = new Map();
+/** Radar strength (dBZ) of one pixel of the reflectivity picture, from its colour. */
+export function dbzOf(r, g, b) {
+  const key = (r << 16) | (g << 8) | b;
+  let v = dbzMemo.get(key);
+  if (v === undefined) {
+    let bd = Infinity;
+    for (let i = 0; i < PAL.length; i++) { const p = PAL[i], d = (p[0] - r) ** 2 + (p[1] - g) ** 2 + (p[2] - b) ** 2; if (d < bd) { bd = d; v = i - 27; } }
+    dbzMemo.set(key, v);
+  }
+  return v;
+}
+// The forecast pictures' colours (Iowa Environmental Mesonet's N0Q table): entry i is -32 + (i - 1) / 2 dBZ, 0 is "nothing".
+const PAL_F = new Map();
+{
+  const hex = '00000085718f85728f86738d87758b87768b887789897987897a878a7b858b7d848b7e848c7f828d81808d82808e837e8f847c8f857c90877b918879918979928b77938d759691539894579b975b9d9a60a09d64a3a068a5a36da8a671aaa976adac7ab0af7eb2b283b7b88cbabb90bdbe94bfc199c2c49dc4c7a2c7caa6cacdaaccd0afd2d4b4cfd2b4c9ccb4c6c9b4c3c7b4c0c4b4bdc1b4b9beb4b6bbb4b3b9b4b0b6b4adb3b4aab0b4a4abb4a0a8b49da5b49aa2b497a0b4949db4919ab4949bb59098b48c95b38892b2808cb07c89af7886ae7483ac7080ab6c7daa6779a96376a85f73a75b70a6576da44f67a24b64a14761a0435e9f415b9e4361a24568a6486faa4a76ae4d7db24f84b6518bbb5699c3599fc75ba6cb5eadcf60b4d462bbd865c2dc67c9e06ad0e46fd6e868d6d759d6b352d6a24bd69043d67e3cd66d35d65b11d51811d11710cd1710c81610c4160fbc150fb7140eb3140eaf130eab130da6120da2120d9e110c99110c95100c91100b880f0b840e0a800e0a7c0d0a770d09730c096f0c096b0b08660b08620a095e09327308467d085b88076f9207849d0698a806adb205c1bd05d6c704ead204ffe200ffd800ffd300ffce00ffc900ffc400ffc000ffbb00ffb600ffb100ffac00ffa700ffa200ff9900ff9400ff8f00ff8a00ff8500ff8000ff0000f80000f10000ea0000e30000d50000cd0000c60000bf0000b80000b10000aa0000a300009b00009400008d00007f0000780000710000fffffffff5ffffeaffffdfffffd4ffffc9ffffbeffffb3ffff9dffff92ffff75fffc6bfdf960faf656f7f34bf4f040f1ed36efea2bece720e9e10be3b200ffac00fca400f79b00f49300ef8800ea8300e87900e27200dd6900db05ecf005ebf005eaf005dde005dce005dbe005cdd005ccd004bdc004bcc004bbc004aeb004adb0049ea0049da0049ca0038e90038d90038c90037e80037d80036f70036e70036d70025f60025e60024f50024e50024d50023f40023e40023d40013030012f30012020011f20011e203a67b53a66b53a65b53a64b53a63b53a62b5';
+  for (let i = 1; i < hex.length / 6; i++) { const k = parseInt(hex.slice(i * 6, i * 6 + 6), 16); if (!PAL_F.has(k)) PAL_F.set(k, -32 + (i - 1) / 2); }
+}
+/** Radar strength (dBZ) of one pixel of a forecast picture; nothing (-99) for a colour that is not in its table. */
+export const dbzOfForecast = (r, g, b) => PAL_F.get((r << 16) | (g << 8) | b) ?? -99;
+
+/** Snow or rain, from one pixel of the precipitation-type picture: the service draws snow light grey. */
+export const isSnowColour = (r, g, b) => Math.abs(r - 200) < 24 && Math.abs(g - 200) < 24 && Math.abs(b - 200) < 24;
+
+/**
+ * Two pictures (RGBA bytes, n x n) into one grid: strength per cell (0 = nothing) and whether it is snow.
+ * Where the type picture is empty the cell is snow when it is freezing at the mountain (`cold`).
+ * `strength` reads a pixel's colour: dbzOf for the live radar, dbzOfForecast for forecast pictures.
+ */
+export function toGrid(ref, type, n, cold, strength = dbzOf) {
+  const dbz = new Int8Array(n * n), snow = new Uint8Array(n * n);
+  for (let i = 0; i < n * n; i++) {
+    const o = i * 4;
+    if (ref[o + 3] < 128) continue;
+    const v = Math.round(strength(ref[o], ref[o + 1], ref[o + 2]));
+    if (v < MIN_DBZ) continue;
+    dbz[i] = v;
+    snow[i] = type && type[o + 3] >= 128 ? +isSnowColour(type[o], type[o + 1], type[o + 2]) : +!!cold;
+  }
+  return { dbz, snow, n };
+}
+
+/** The colour a cell is drawn in: snow in blues to white, rain in green through yellow to red. [r, g, b, alpha 0-255] */
+export function cellColour(dbz, snow) {
+  const k = Math.max(0, Math.min(1, (dbz - MIN_DBZ) / (snow ? 28 : 45)));
+  const mix = (a, b, f) => a.map((x, i) => Math.round(x + (b[i] - x) * f));
+  const ramp = snow ? [[96, 150, 255], [70, 200, 255], [190, 235, 255], [255, 255, 255]] : [[40, 190, 120], [70, 220, 70], [245, 215, 60], [240, 80, 50]];
+  const f = k * (ramp.length - 1), i = Math.min(ramp.length - 2, Math.floor(f));
+  return [...mix(ramp[i], ramp[i + 1], f - i), Math.round(150 + 90 * k)];
+}
+
+const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+/**
+ * What the picture says in words. {over: 'snow' | 'rain' | null (within 4 km of the mountain),
+ * nearKm, dir, kind: the nearest precipitation outside that, within `reach` km}.
+ */
+export function describe(grid, reach = 100) {
+  const { dbz, snow, n } = grid, c = (n - 1) / 2, perPx = (2 * HALF_KM) / n;
+  // a lone speck is not weather: a cell counts only with a few more around it
+  const solid = (x0, y0) => {
+    let mass = 0;
+    for (let y = Math.max(0, y0 - 3); y <= Math.min(n - 1, y0 + 3); y++) for (let x = Math.max(0, x0 - 3); x <= Math.min(n - 1, x0 + 3); x++) if (dbz[y * n + x]) mass++;
+    return mass >= 8;
+  };
+  let overSnow = 0, overRain = 0, near = null;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const i = y * n + x;
+    if (!dbz[i]) continue;
+    const dx = (x - c) * perPx, dy = (c - y) * perPx, d = Math.hypot(dx, dy);
+    if (d <= 4) { if (snow[i]) overSnow++; else overRain++; continue; }
+    if (d <= reach && (!near || d < near.d) && solid(x, y)) near = { d, dx, dy, snow: snow[i] };
+  }
+  const out = { over: overSnow + overRain >= 3 ? (overSnow >= overRain ? 'snow' : 'rain') : null, nearKm: null, dir: null, kind: null };
+  if (near) {
+    out.nearKm = Math.round(near.d);
+    out.dir = DIRS[Math.round(((Math.atan2(near.dx, near.dy) / D2R + 360) % 360) / 45) % 8];
+    out.kind = near.snow ? 'snow' : 'rain';
+  }
+  return out;
+}
+
+/** Is it coming or going? Compares the nearest precipitation now with the oldest picture. */
+export function trend(now, before) {
+  if (!now || !before || now.over || now.nearKm == null || before.nearKm == null) return null;
+  const d = now.nearKm - before.nearKm;
+  return d <= -10 ? 'closer' : d >= 10 ? 'away' : null;
+}
+
+// ---------- forecast pictures ("future radar"): the HRRR weather model's simulated radar, one picture an hour
+export const FUTURE_HOURS = 12;
+export const FUTURE_MAX_MIN = 1080;   // every hourly model run reaches 18 hours; pictures beyond are an older run's
+
+export const FUTURE_STEP_MIN = 15;     // the model's pictures come every quarter of an hour
+
+/**
+ * The forecast pictures to show: one for every quarter of an hour of the next `hours`, as minutes into the model run
+ * that started at `initIso`. [{ m: '0195', time: ISO }], fewer when the run is too old to reach that far.
+ */
+export function futureFrames(initIso, now = Date.now(), hours = FUTURE_HOURS) {
+  const init = Date.parse(initIso), out = [], step = FUTURE_STEP_MIN * 60e3;
+  if (!Number.isFinite(init)) return out;
+  const first = Math.ceil((now + 5 * 60e3) / step) * step;
+  for (let k = 0; k < (hours * 60) / FUTURE_STEP_MIN; k++) {
+    const t = first + k * step, m = Math.round((t - init) / 60e3);
+    if (m < 0 || m > FUTURE_MAX_MIN || m % FUTURE_STEP_MIN) continue;
+    out.push({ m: String(m).padStart(4, '0'), time: new Date(t).toISOString().replace(/\.\d+Z$/, 'Z') });
+  }
+  return out;
+}
+
+/**
+ * What the forecast pictures say about the mountain itself. `frames`: [{ time, say (describe()) }] in time order;
+ * `overNow`: 'snow' | 'rain' | null from the live radar (or null where there is none).
+ * { kind: 'starts' | 'stops' | 'stays' | 'none', what: 'snow' | 'rain', time }
+ */
+export function outlook(frames, overNow = null, dry = 60 / FUTURE_STEP_MIN) {
+  if (!frames.length) return null;
+  const over = frames.map((f) => f.say.over);
+  if (overNow) {
+    // falling now: it stops at the first picture from which a full hour (or all that is left) is dry
+    for (let i = 0; i < over.length; i++) if (over.slice(i, i + dry).every((o) => !o)) return { kind: 'stops', what: overNow, time: frames[i].time };
+    return { kind: 'stays', what: overNow };
+  }
+  const first = over.findIndex(Boolean);
+  return first < 0 ? { kind: 'none' } : { kind: 'starts', what: over[first], time: frames[first].time };
+}

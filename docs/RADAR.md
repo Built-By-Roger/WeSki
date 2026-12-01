@@ -1,0 +1,83 @@
+# Radar on the Mountain weather screen
+
+Added 2026-12-01 (issue #262). The Today view of Mountain weather shows a radar card: where snow and rain are falling
+within 130 km (80 miles) of the mountain, the last hour as a loop, and one sentence saying what the picture shows.
+
+## Source, licence, limits
+
+- **US National Weather Service, MRMS radar mosaic** (`opengeo.ncep.noaa.gov/geoserver/conus`, a WMS service). Two
+  layers: `conus_bref_qcd` (quality-controlled base reflectivity: how hard it is falling) and `conus_pcpn_typ` (the
+  service's estimate of snow or rain at the ground). 1 km cells, a new picture about every 2 minutes, the last two hours kept.
+- US government work: public domain. The service's own description says fees "none", access constraints "none".
+  No key. Credit shown in the card: "Radar: US National Weather Service".
+- Covers the lower 48 states only. No card is shown for mountains in Canada, Alaska, Europe or Japan. RainViewer was
+  looked at for the rest of the world and rejected: its free use is for personal and small community projects only.
+- The phone never asks the weather service itself. `worker/radar.js` serves `/api/radar` (the picture times) and
+  `/api/radar/img` (one 260 px picture) and keeps them in Cloudflare's cache: pictures are asked for at fixed
+  10-minute marks, so everyone looking at one mountain shares the same eight pictures (seven strength pictures and one
+  snow-or-rain picture). Requests to the weather service are counted as `out:radar` in the usage alerts.
+
+## Where it is accurate, and where it is not
+
+A radar beam leaves at half a degree above level, and the earth curves away under it. Far from a radar the beam passes
+high over the ground and misses shallow winter snow clouds, which is common in the western mountains. `coverage()` in
+`src/radar.js` works out the height of the lowest beam above each mountain's base from the 143 radar sites in
+`src/nexrad.json` (from `api.weather.gov/radar/stations`):
+
+| Beam above the base | Tier | What the app does |
+| --- | --- | --- |
+| under 1,500 m | good | shows the card |
+| 1,500 to 3,000 m | limited | shows the card with a note that light snow from low clouds may not show |
+| over 3,000 m | poor | no picture, one line saying why |
+
+The estimate does not know about ridges that block a beam, so it errs towards "sees well". The snow-or-rain colour is
+the weather service's estimate at ground level: in the mountains it can call rain in the valley what is snow up high.
+Where it gives no type, the app uses the temperature at the mountain's summit or base, whichever the weather screen
+is showing (snow at 1 °C or below). The sentence about the mountain itself ("Snow is falling over the mountain now")
+also follows that level, so it can say snow for the summit and rain for the base in the same storm.
+Radar shows what is falling now. It is not a forecast.
+
+## Future radar (the card's main job since 2026-12-01)
+
+The owner asked for the card to focus on what is coming. It now shows the next 12 hours, one picture every 15
+minutes (48 pictures: the finest step the model publishes), after the last 40 minutes of live radar (three pictures),
+with a time slider and a play button. The slider is continuous: between two pictures the app blends them, which makes
+the motion smooth but adds no information. Play carries on from wherever the slider is; pause stays there; a refresh
+of the pictures keeps the chosen time.
+
+- **Source:** NOAA's HRRR weather model (3 km squares, a new run every hour), its "simulated radar" drawn by the Iowa
+  Environmental Mesonet at Iowa State University: `mesonet.agron.iastate.edu/cgi-bin/wms/hrrr/refd.cgi`, layers
+  `refd_MMMM` (minutes into the run). Which run the pictures belong to comes from
+  `/data/gis/images/4326/hrrr/refd_1080.json`: the 18-hour picture is the last of a run to arrive, and pictures
+  beyond 18 hours belong to an older run, so the app never asks past 1080 minutes.
+- **Licence:** NOAA model data is public domain. The Mesonet's disclaimer says its materials "are in the public
+  domain and may be used freely by anyone for any lawful purpose" and that credit "would be appreciated": both are
+  credited on the credits page (`/legal/credits#wx-radar`, linked from the card as "Credits"; owner, 2026-12-01: sources
+  off the card to keep it clean, which public-domain sources allow). It is a university service with no uptime promise; when it does not answer, the card shows the live
+  radar alone, or says the picture is not available.
+- **Where it applies:** every mountain in the lower 48 states, including the ten whose live radar is too far away
+  (they get forecast pictures only, with a note). Nowhere else: no equally good free source was found for Canada,
+  Europe or Japan, so those mountains have no card.
+- **Accuracy, honestly:** it is a model forecast. It is good at saying whether a band of snow is coming and roughly
+  when; the exact hour and the exact valley can be off, more so beyond about 6 hours and for small mountain showers.
+  The card says so. Snow or rain in a forecast picture is decided for the whole picture by the hour's forecast
+  temperature at the mountain's summit or base, whichever of Summit and Base is selected (1 °C or colder = snow;
+  switching recolours the pictures at once, `recolour()` in `src/radarview.js`), so far-away rain can be drawn as snow and the other way
+  round. The sentence under the picture ("Snow is expected over the mountain from about ...") reads the squares over
+  the mountain itself.
+- **Ground picture:** the US Geological Survey's shaded relief (`basemap.nationalmap.gov`, USGSShadedReliefOnly,
+  public domain), recoloured dark blue on the phone. The survey's satellite photos were tried and not used: they stop
+  at the Canadian border and show stripes between flight dates. This mountain is a dotted ring (the ski area's size,
+  never smaller than 11 px), other mountains are dots.
+- **Key:** snow and rain each have a colour bar marked light, moderate, heavy.
+- `/api/radar` answers `{ latest, times, future: { init, frames: [{ m, time }] } }`; pictures are
+  `/api/radar/img?l=b|t` (live), `l=f&m=&init=` (forecast), `l=g` (ground, kept a month). The server refuses anything
+  but a quarter hour of a model run under 12 hours old. Opening the card asks the server for about 53 small pictures
+  (each cached for everyone for an hour): watch the request count in the usage report if the radar gets popular.
+
+## Files
+
+- `src/radar.js`: the picture's box, colours to strength, the coverage estimate, the sentence's facts. Pure, tested in `tests/radar.test.js`.
+- `src/radarview.js`: the card (`radarCard`), drawing and the loop (`paintRadar`, `toggleRadar`). Border lines come from the globe's data.
+- `worker/radar.js`: the two server routes. The preview site serves them itself (`tools/preview/worker.js`).
+- Wording: numbers 1751 to 1774 in the language files.

@@ -11,6 +11,7 @@ import { cleanSummary, cleanReport, cellsInside } from './evidence.js';
 import { cleanLive } from '../src/waits.js';
 import { fromR2 } from './maps.js';
 import { studioResponse } from './studio.js';
+import { radarResponse } from './radar.js';
 import { weatherResponse, historyResponse, ENSEMBLE_STORE, keepHistory } from './capture.js';
 import { statusResponse } from './resort-status.js';
 import { feedbackResponse, archiveExportResponse, networkOf } from './calibration.js';
@@ -133,6 +134,7 @@ async function api(request, env, url, ctx) {
   if (path === '/api/admin/usage' && method === 'GET') return usageResponse(request, url, env);
   if (path === '/api/admin/usage/mail' && method === 'POST') return mailResponse(request, env);
   if (path === '/api/weather' && method === 'GET') return weatherResponse(url, env, ctx);
+  if ((path === '/api/radar' || path === '/api/radar/img') && method === 'GET') return radarResponse(url, { count });
   if (path === '/api/elevation' && method === 'GET') return elevationResponse(url);
   const historyId = method === 'GET' && /^\/api\/history\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (historyId) return historyResponse(historyId, env);

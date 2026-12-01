@@ -20,6 +20,7 @@ import { Locator } from './location.js';
 import { scheme, cls, runColor, runSym, runCss, runName, levelName, classesUsed } from './rating.js';
 import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMatches, panelCount, sortPlaces, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
 import PASSES from './passes.json';
+import { radarCard, paintRadar, toggleRadar } from './radarview.js';
 import { GroupClient, createGroup } from './group.js';
 import { sessions, kv, prefs, persist } from './store.js';
 import { loadWeather, describeCode, hourIndex, skiNotes } from './weather.js';
@@ -956,7 +957,9 @@ async function exitToGlobe() {
     await globe.rise(1.8);
     $('.start-top').classList.remove('hidden');
     $('#start').classList.remove('fade');
-    showStartPanel();
+    // back from a mountain, the list always opens in its normal half-way place with the globe in view (owner,
+    // 2026-12-01), wherever it was pulled to before; only "All mountains" on a mountain's card puts it back there
+    showStartPanel();                           // (it resets the list to that place)
     layoutGlobe(true);                          // the list may have changed height while hidden (saved days load late)
   } catch (e) {
     // no globe available (e.g. first run offline): stay on the mountain
@@ -2048,6 +2051,10 @@ function renderSheet() {
   addClearButtons(body);   // before anything focuses a field: wrapping a focused field would drop its focus
   if (same) body.scrollTop = keep;
   if (isForecastSheet(S.sheet)) fcUi?.afterRender(S.sheet);
+  if (S.sheet === 'weather') {
+    paintRadar({ place: S.place, places: PLACES, imperial: imp(), coldIn: radarCold, clock: fmtClock, force: S.radarForce });
+    S.radarForce = false;
+  }
   const pv = $('#av-preview');
   if (pv) {
     const flat = () => { pv.innerHTML = avatarSvg(S.profile.avatar.split('~')[0], S.profile.color); };
@@ -2923,6 +2930,15 @@ const emo = (g) => EMO[g] || g;
 const tUnit = () => (imp() ? 'F' : 'C');
 const unitSplit = (txt) => { const [a, u] = txt.split(' '); return `${a}${u ? `<small>${u}</small>` : ''}`; };
 
+// Is it freezing `hours` from now at the summit or the base, whichever the weather screen is showing? Decides snow or
+// rain where the radar pictures do not say (owner, 2026-12-01: a storm can be rain at the base and snow at the top).
+function radarCold(hours) {
+  const b = S.wx?.data?.[S.wxSite === 'base' ? 'base' : 'summit'] || S.wx?.data?.base;
+  if (!b) return true;
+  const temp = hours < 0.5 ? b.current?.temperature_2m : b.hourly?.temperature_2m?.[hourIndex(b) + Math.round(hours)];
+  return (temp ?? b.current?.temperature_2m ?? 0) <= 1;
+}
+
 function sheetWeather() {
   const T = 'Mountain weather';
   const wx = S.wx || {};
@@ -2939,7 +2955,7 @@ function sheetWeather() {
   const cbox = (v, l) => `<div class="box cap"><b>${v}</b><span>${l}</span></div>`;
   const segs = `<div class="seg solid"><button data-act="wx-site" data-v="summit" class="${atBase ? '' : 'on'}">Summit</button><button data-act="wx-site" data-v="base" class="${atBase ? 'on' : ''}">Base</button></div>
     <div class="seg solid" style="margin-top:8px"><button data-act="wx-view" data-v="today" class="${week ? '' : 'on'}">Today</button><button data-act="wx-view" data-v="week" class="${week ? 'on' : ''}">7 days</button></div>`;
-  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}<br>${wx.data.source === 'met' ? '' : `<a href="https://www.weather.gov/" target="_blank" rel="noopener">${t('Weather: US National Weather Service')}</a>`}${wx.data.source === 'met' || wx.data.fillSource === 'met' ? `${wx.data.source === 'met' ? '' : '<br>'}<a href="https://api.met.no/" target="_blank" rel="noopener">${t('Weather data from MET Norway')}</a> · ${t('gusts estimated')}` : ''}</div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div>`;
+  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}<br>${wx.data.source === 'met' || wx.data.fillSource === 'met' ? `${t('gusts estimated')} · ` : ''}<a href="/legal/credits#wx" target="_blank">${t('Credits')}</a></div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div>`;
   if (week) {
     const rows = d.time.map((t, i) => {
       const n = skiNotes(day(i), null, fmtSnow)[0];
@@ -2960,11 +2976,12 @@ function sheetWeather() {
       ${cbox(unitSplit(fmtSnow(d.snowfall_sum[0] || 0)), 'New snow')}${cbox(unitSplit(fmtSnow(next24)), 'Next 24 h')}${cbox(d.precipitation_probability_max[0] != null ? `${d.precipitation_probability_max[0]}<small>%</small>` : '–', 'Precip chance')}
       ${cbox(`${fmtWind(c.wind_speed_10m)}<small>${speedUnit()}</small>`, `Wind ${compass(c.wind_direction_10m)}`)}${cbox(`${fmtWind(c.wind_gusts_10m)}<small>${speedUnit()}</small>`, 'Gusts')}${cbox(`${fmtWind(d.wind_gusts_10m_max[0])}<small>${speedUnit()}</small>`, 'Peak gust today')}
     </div>
+    ${radarCard(S.place)}
+    <div class="card"><h3>Next 12 hours at the ${where} · temp, snow or precip chance, gusts</h3><div class="wx-hours">${hours}</div></div>
     <div class="wx-more ${open ? 'open' : ''}"><button data-act="wx-more">More conditions<i>⌄</i></button>${open ? `<div class="cols">
       <div><b>${vis != null ? (imp() ? `${(vis / 1609.34).toFixed(vis < 1609 ? 1 : 0)}<small>mi</small>` : `${(vis / 1000).toFixed(vis < 1000 ? 1 : 0)}<small>km</small>`) : '–'}</b><span>Visibility</span></div>
       <div><b>${frz != null ? unitSplit(fmtVert(frz)) : '–'}</b><span>Freezing level</span></div>
       <div><b>${c.cloud_cover}<small>%</small></b><span>Cloud cover</span></div></div>` : ''}</div>
-    <div class="card"><h3>Next 12 hours at the ${where} · temp, snow or precip chance, gusts</h3><div class="wx-hours">${hours}</div></div>
     <p class="wx-sun">Sunrise ${hourLabelFull(d.sunrise[0])} · Sunset ${hourLabelFull(d.sunset[0])}</p>
     ${foot}`];
 }
@@ -3236,11 +3253,12 @@ async function onClick(e) {
     case 'open-sheet': openSheet(d.s); $('#sheet-body').scrollTop = 0; break;
     case 'learn': S.learn = { ...S.learn, [d.k]: !S.learn?.[d.k] }; renderSheet(); break;
     case 'hist-start': startSession('solo'); if (!S.me) toast(S.testMode ? 'Tracking started (simulated location).' : 'Tracking started: finding GPS…'); openSheet('track'); trackNotice(); break;
-    case 'wx-refresh': refreshWeather(true); break;
+    case 'wx-refresh': S.radarForce = true; refreshWeather(true); break;
+    case 'radar-play': toggleRadar(); break;
     case 'pick-resort': pickResort(d.id); break;
     case 'globe-out': globe?.zoomOut(); break;
     case 'ski-here': skiHere(b); break;
-    case 'resort-back': keepMapGate(); $('#resort-card').classList.add('hidden'); $('#start-panel').classList.remove('hidden'); $('#start').classList.remove('focus'); if (S.listWas === 'mini') goStart('mini', null, startGeom(), true); globe?.release(); requestAnimationFrame(() => layoutGlobe(true)); break;
+    case 'resort-back': keepMapGate(); $('#resort-card').classList.add('hidden'); $('#start-panel').classList.remove('hidden'); $('#start').classList.remove('focus'); if (S.listWas === 'mini' || S.listWas === 'full') goStart(S.listWas, null, startGeom(), true); globe?.release(); requestAnimationFrame(() => layoutGlobe(true)); break;
     case 'fav': toggleFav(d.id); break;
     case 'favs': S.favOnly = !S.favOnly; if (S.favOnly) S.histOnly = false; renderResortList(); break;
     case 'start-dl': S.mf.downloaded = !S.mf.downloaded; S.histOnly = false; renderResortList(); break;

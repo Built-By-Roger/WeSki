@@ -1,0 +1,175 @@
+import { describe as group, it, expect } from 'vitest';
+import { box, project, coverage, frameTimes, dbzOf, isSnowColour, toGrid, cellColour, describe, trend, inMosaic, SIZE, HALF_KM, MIN_DBZ, dbzOfForecast, futureFrames, outlook, FUTURE_HOURS } from '../src/radar.js';
+import { imageUrl, latestTime, radarResponse } from '../worker/radar.js';
+import INDEX from '../public/data/index.json';
+
+const blank = (n) => new Uint8ClampedArray(n * n * 4);
+const paint = (img, n, x, y, [r, g, b]) => { const o = (y * n + x) * 4; img[o] = r; img[o + 1] = g; img[o + 2] = b; img[o + 3] = 255; };
+// colours the service uses: about 30 dBZ (green) and its snow grey
+const GREEN = [0, 200, 0], SNOW = [200, 200, 200], RAIN = [4, 80, 164];
+
+group('radar picture maths', () => {
+  it('frames the mountain in the middle of a square 260 km across', () => {
+    const bx = box(44.53, -72.78);
+    expect(project(44.53, -72.78, bx).map((v) => +v.toFixed(3))).toEqual([0.5, 0.5]);
+    const [x] = project(44.53, -72.78 + 100 / (111.32 * Math.cos(44.53 * Math.PI / 180)), bx);   // 100 km east
+    expect((x - 0.5) * 2 * HALF_KM).toBeCloseTo(100, 0);
+    const [, y] = project(44.53 + 100 / 111.2, -72.78, bx);                                     // 100 km north
+    expect((0.5 - y) * 2 * HALF_KM).toBeGreaterThan(97);
+    expect((0.5 - y) * 2 * HALF_KM).toBeLessThan(103);
+  });
+  it('asks for the same 10-minute marks whoever is looking', () => {
+    const a = frameTimes('2026-11-30T23:55:56.000Z'), b = frameTimes('2026-11-30T23:51:02.000Z');
+    expect(a).toEqual(b);
+    expect(a).toHaveLength(7);
+    expect(a[6]).toBe('2026-11-30T23:50:00Z');
+    expect(a[0]).toBe('2026-11-30T22:50:00Z');
+    expect(frameTimes('nonsense')).toEqual([]);
+  });
+  it('reads strength from the service colours, weak to strong', () => {
+    expect(dbzOf(...GREEN)).toBeGreaterThan(MIN_DBZ);
+    expect(isSnowColour(...SNOW)).toBe(true);
+    expect(isSnowColour(...RAIN)).toBe(false);
+    expect(cellColour(10, 1)[2]).toBe(255);                    // snow is blue to white
+    expect(cellColour(50, 0)[0]).toBeGreaterThan(cellColour(10, 0)[0]);   // heavy rain is red, light is green
+  });
+  it('turns two pictures into snow and rain cells', () => {
+    const n = 20, ref = blank(n), type = blank(n);
+    paint(ref, n, 3, 3, GREEN); paint(type, n, 3, 3, SNOW);
+    paint(ref, n, 5, 5, GREEN); paint(type, n, 5, 5, RAIN);
+    paint(ref, n, 7, 7, GREEN);                                // no type given here
+    const cold = toGrid(ref, type, n, true), warm = toGrid(ref, type, n, false);
+    expect([cold.snow[3 * n + 3], cold.snow[5 * n + 5], cold.snow[7 * n + 7]]).toEqual([1, 0, 1]);
+    expect(warm.snow[7 * n + 7]).toBe(0);
+    expect(cold.dbz[0]).toBe(0);
+  });
+  it('says what is over the mountain and where the nearest weather is', () => {
+    const n = SIZE, ref = blank(n), type = blank(n), c = n / 2;
+    for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) { paint(ref, n, c + x, c + y, GREEN); paint(type, n, c + x, c + y, SNOW); }
+    expect(describe(toGrid(ref, type, n, true)).over).toBe('snow');
+    const ref2 = blank(n);
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) paint(ref2, n, c - 50 + x, c + 50 + y, GREEN);   // 50+ km south-west
+    const far = describe(toGrid(ref2, null, n, false));
+    expect(far.over).toBe(null);
+    expect(far.kind).toBe('rain');
+    expect(far.dir).toBe('SW');
+    expect(far.nearKm).toBeGreaterThan(55);
+    expect(far.nearKm).toBeLessThan(70);
+    const speck = blank(n); paint(speck, n, c + 30, c, GREEN);
+    expect(describe(toGrid(speck, null, n, false)).nearKm).toBe(null);          // one cell is not weather
+    expect(describe(toGrid(blank(n), null, n, false))).toEqual({ over: null, nearKm: null, dir: null, kind: null });
+    expect(trend({ over: null, nearKm: 30 }, { over: null, nearKm: 60 })).toBe('closer');
+    expect(trend({ over: null, nearKm: 60 }, { over: null, nearKm: 30 })).toBe('away');
+    expect(trend({ over: null, nearKm: 32 }, { over: null, nearKm: 30 })).toBe(null);
+  });
+});
+
+group('radar coverage', () => {
+  const at = (id) => coverage(INDEX.find((r) => r.id === id));
+  it('shows the picture only where a radar sees the mountain', () => {
+    expect(at('stowe').tier).toBe('good');
+    expect(at('alta').tier).toBe('good');
+    expect(at('steamboat').tier).toBe('poor');
+    expect(at('zermatt').tier).toBe('none');          // outside the United States
+    expect(coverage({ lat: 50.1, lon: -122.9, base: 650, region: 'British Columbia, Canada' }).tier).toBe('none');
+    expect(coverage(null).tier).toBe('none');
+  });
+  it('gives every built mountain a tier', () => {
+    const tiers = { good: 0, limited: 0, poor: 0, none: 0 };
+    for (const r of INDEX) tiers[coverage(r).tier]++;
+    expect(tiers.good).toBeGreaterThan(40);
+    expect(tiers.good + tiers.limited + tiers.poor + tiers.none).toBe(INDEX.length);
+  });
+  it('knows the lower 48 states', () => {
+    expect(inMosaic(44.5, -72.8)).toBe(true);
+    expect(inMosaic(61.2, -149.9)).toBe(false);       // Alaska
+    expect(inMosaic(46, 7.7)).toBe(false);
+  });
+});
+
+group('forecast pictures', () => {
+  const init = '2026-11-30T23:00:00Z', now = Date.parse('2026-12-01T00:59:00Z');
+  it('asks for every quarter of an hour of the newest model run', () => {
+    const f = futureFrames(init, now);
+    expect(f.length).toBe(FUTURE_HOURS * 4);
+    expect(f[0]).toEqual({ m: '0135', time: '2026-12-01T01:15:00Z' });   // 00:59 is too close to 01:00 to call it "next"
+    expect(f[1].m).toBe('0150');
+    expect(f.at(-1)).toEqual({ m: '0840', time: '2026-12-01T13:00:00Z' });
+    expect(futureFrames(init, Date.parse('2026-12-01T00:20:00Z'))[0].time).toBe('2026-12-01T00:30:00Z');
+  });
+  it('stops where the model run ends, and gives nothing for a bad run time', () => {
+    const f = futureFrames(init, Date.parse('2026-12-01T10:10:00Z'));
+    expect(f.at(-1).m).toBe('1080');
+    expect(f.length).toBe(28);
+    expect(futureFrames('nonsense', now)).toEqual([]);
+  });
+  it('reads strength from the forecast colours', () => {
+    expect(dbzOfForecast(0, 0, 0)).toBe(-99);
+    expect(dbzOfForecast(1, 2, 3)).toBe(-99);          // not a colour of the table
+    expect(dbzOfForecast(255, 0, 0)).toBeGreaterThan(40);
+  });
+  it('says when snow starts, stops or stays', () => {
+    const fr = (...o) => o.map((over, i) => ({ time: `T${i}`, say: { over } }));
+    expect(outlook([], null)).toBe(null);
+    expect(outlook(fr(null, null, null))).toEqual({ kind: 'none' });
+    expect(outlook(fr(null, 'snow', 'snow'))).toEqual({ kind: 'starts', what: 'snow', time: 'T1' });
+    expect(outlook(fr('snow', 'snow', 'snow'), 'snow')).toEqual({ kind: 'stays', what: 'snow' });
+    expect(outlook(fr('snow', null, 'snow', null, null), 'snow', 2)).toEqual({ kind: 'stops', what: 'snow', time: 'T3' });   // a short gap is not the end
+    expect(outlook(fr('snow', null, null, null, 'snow', null, null, null, null), 'snow')).toEqual({ kind: 'stops', what: 'snow', time: 'T5' });
+    expect(outlook(fr('rain', 'rain', null), 'rain')).toEqual({ kind: 'stops', what: 'rain', time: 'T2' });
+  });
+});
+
+group('radar server', () => {
+  const now = Date.parse('2026-11-30T23:56:00Z'), ok = { l: 'b', lat: '44.53', lon: '-72.78', t: '2026-11-30T23:50:00Z' };
+  it('builds the picture request for a mountain', () => {
+    const u = imageUrl(ok, now);
+    expect(u).toContain('layers=conus_bref_qcd');
+    expect(u).toContain('styles=&');
+    expect(u).toContain(`width=${SIZE}&height=${SIZE}`);
+    expect(u).toContain('time=2026-11-30T23:50:00Z');
+    expect(imageUrl({ ...ok, l: 't' }, now)).toContain('layers=conus_pcpn_typ');
+    expect(imageUrl({ ...ok, lat: '44.5312345' }, now)).toBe(u);   // rounded: one cache entry per mountain
+  });
+  it('refuses anything else', () => {
+    expect(imageUrl({ ...ok, l: 'x' }, now)).toBe(null);
+    expect(imageUrl({ ...ok, lat: '46.0', lon: '7.7' }, now)).toBe(null);            // Zermatt
+    expect(imageUrl({ ...ok, t: '2026-11-30T23:51:00Z' }, now)).toBe(null);          // not a 10-minute mark
+    expect(imageUrl({ ...ok, t: '2026-11-30T12:00:00Z' }, now)).toBe(null);          // too old
+    expect(imageUrl({ ...ok, t: '2026-12-01T12:00:00Z' }, now)).toBe(null);          // in the future
+    expect(imageUrl({ ...ok, t: '2026-11-30T23:50:00Z&layers=other' }, now)).toBe(null);
+    expect(imageUrl({ ...ok, lat: 'abc' }, now)).toBe(null);
+  });
+  it('builds a forecast picture request only for a real hour of a recent model run', () => {
+    const f = { l: 'f', lat: '44.53', lon: '-72.78', m: '0180', init: '2026-11-30T22:00:00Z' };
+    const u = imageUrl(f, now);
+    expect(u).toContain('mesonet.agron.iastate.edu');
+    expect(u).toContain('layers=refd_0180&');
+    expect(u).toContain('run=2026-11-30T22:00:00Z');
+    expect(imageUrl({ ...f, m: '0195' }, now)).toContain('refd_0195');
+    expect(imageUrl({ ...f, m: '0190' }, now)).toBe(null);                          // not a quarter hour
+    expect(imageUrl({ ...f, m: '1140' }, now)).toBe(null);                          // past the end of the run
+    expect(imageUrl({ ...f, m: '180' }, now)).toBe(null);
+    expect(imageUrl({ ...f, m: '0180&layers=x' }, now)).toBe(null);
+    expect(imageUrl({ ...f, init: '2026-11-30T22:30:00Z' }, now)).toBe(null);       // runs start on the hour
+    expect(imageUrl({ ...f, init: '2026-11-30T02:00:00Z' }, now)).toBe(null);       // too old
+    expect(imageUrl({ ...f, init: '2026-12-01T02:00:00Z' }, now)).toBe(null);       // not run yet
+    expect(imageUrl({ ...f, lat: '46.0', lon: '7.7' }, now)).toBe(null);            // Zermatt
+  });
+  it('builds the terrain picture request for the same square', () => {
+    const u = imageUrl({ l: 'g', lat: '44.53', lon: '-72.78' }, now);
+    expect(u).toContain('basemap.nationalmap.gov');
+    expect(u).toContain('USGSShadedReliefOnly');
+    expect(imageUrl({ l: 'g', lat: '46.0', lon: '7.7' }, now)).toBe(null);
+    expect(imageUrl({ l: 'g', lat: 'x', lon: '7.7' }, now)).toBe(null);
+  });
+  it('finds the newest time in the service list', () => {
+    expect(latestTime('<Dimension name="time" units="ISO8601"/>\n  <Extent name="time" default="x" nearestValue="1">2026-11-30T21:58:05.000Z,2026-11-30T23:55:56.000Z</Extent>')).toBe('2026-11-30T23:55:56.000Z');
+    expect(latestTime('<Dimension name="time" units="ISO8601">2026-11-30T21:58:05.000Z</Dimension>')).toBe('2026-11-30T21:58:05.000Z');
+    expect(latestTime('<html>error</html>')).toBe(null);
+  });
+  it('answers 400 to a bad picture request without calling the service', async () => {
+    const res = await radarResponse(new URL('https://x/api/radar/img?l=b&lat=1&lon=2&t=now'));
+    expect(res.status).toBe(400);
+  });
+});

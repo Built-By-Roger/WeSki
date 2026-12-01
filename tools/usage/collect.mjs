@@ -129,7 +129,7 @@ export async function fromCloudflare({ today, worker = 'skiwithme', fetchFn = fe
 export const SELF_NAMES = {
   'req:map': 'Map files served (/data)', 'req:graph': 'Directions data served (graph.json)', 'req:weather': 'Weather requests',
   'req:status': 'Resort status requests', 'req:group-create': 'Groups created', 'req:group-ws': 'Group connections opened',
-  'req:api': 'Other /api requests', 'out:weather': 'Outside requests: weather sources', 'out:status': 'Outside requests: resort status',
+  'req:api': 'Other /api requests', 'out:weather': 'Outside requests: weather sources', 'out:radar': 'Outside requests: radar pictures', 'out:status': 'Outside requests: resort status',
   'out:resend': 'Sign-in emails sent (Resend)',
 };
 
