@@ -52,6 +52,9 @@ reaches the live site, and anyone can see where the work stands.
   on every merge to `main` that changes the app (and on pull requests that touch `ios-beta/`), starts it on an emulated
   phone, and keeps three files on the run's page under "SkiWithMe-android": `SkiWithMe-test.apk` (a test version that
   installs on any Android phone), a screenshot of the first screen, and the app's log.
+- The upload key is made once by the workflow "Android upload key (one time)" (Actions → Run workflow): it creates
+  the key and stores it straight into the four secrets below, never showing it (the repository is public). It needs a
+  token that may write secrets (`SECRETS_ADMIN_TOKEN`). A lost key is reset by Google from the Play Console.
 - Not there yet: nothing is sent to Google Play (needs the Play developer account and an upload key in the secrets
   `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`; with them the
   workflow also makes the Play Store file `SkiWithMe-play.aab`), and passes cannot be bought inside the Android app

@@ -46,6 +46,15 @@ window.fetch = async function(input, options = {}) {
   const url = new URL(input instanceof Request ? input.url : input, location.href);
   if (url.protocol !== location.protocol || url.host !== location.host) return bundledFetch(input, options);
   if (url.pathname.startsWith('/api/')) {
+    // Pictures (the weather radar) are not JSON: fetch the bytes, as the map files below are (#262)
+    if (url.pathname === '/api/radar/img') {
+      const result = await CapacitorHttp.get({url: server + url.pathname + url.search, responseType: 'arraybuffer',
+        connectTimeout: requestTimeout, readTimeout: requestTimeout});
+      const ok = result.status === 200 && typeof result.data === 'string';
+      const type = Object.entries(result.headers || {}).find(([name]) => name.toLowerCase() === 'content-type')?.[1] || 'image/png';
+      return new Response(ok ? Uint8Array.from(atob(result.data), c => c.charCodeAt(0)) : null,
+        {status: ok ? 200 : (result.status === 200 ? 502 : result.status), headers: {'content-type': type}});
+    }
     const method = options.method || 'GET';
     const result = await CapacitorHttp.request({url: server + url.pathname + url.search, method,
       headers: options.headers || {}, data: requestBody(options.body), responseType: 'json',
