@@ -27,8 +27,8 @@ high over the ground and misses shallow winter snow clouds, which is common in t
 | Beam above the base | Tier | What the app does |
 | --- | --- | --- |
 | under 1,500 m | good | shows the card |
-| 1,500 to 2,600 m | limited | shows the card with a note that light snow from low clouds may not show |
-| over 2,600 m | poor | no picture, one line saying why |
+| 1,500 to 3,000 m | limited | shows the card with a note that light snow from low clouds may not show |
+| over 3,000 m | poor | no picture, one line saying why |
 
 The estimate does not know about ridges that block a beam, so it errs towards "sees well". The snow-or-rain colour is
 the weather service's estimate at ground level: in the mountains it can call rain in the valley what is snow up high.

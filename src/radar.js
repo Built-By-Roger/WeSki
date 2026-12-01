@@ -41,7 +41,7 @@ const km = (aLat, aLon, bLat, bLon) => {
  * ridges that block a beam, so it is an estimate that errs towards "sees well".
  * Returns {tier: 'good' | 'limited' | 'poor' | 'none', site, km, above (m, beam over the base)}.
  */
-export const GOOD_M = 1500, LIMITED_M = 2600;
+export const GOOD_M = 1500, LIMITED_M = 3000;
 export function coverage(place) {
   if (!place || !isUS(place) || !inMosaic(place.lat, place.lon)) return { tier: 'none' };
   let best = null;
