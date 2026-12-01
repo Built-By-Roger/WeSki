@@ -433,3 +433,75 @@ describe('the free day (#227)', () => {
     } finally { Date.now = real; }
   });
 });
+
+describe("store reviewers' sign-in (#265)", () => {
+  const withEnv = (env) => new Accounts({ storage: { sql: fakeSql() } }, env);
+  it('the review account signs in with the fixed code; nobody else does', async () => {
+    const a = withEnv({ REVIEW_EMAIL: 'Review@Example.com', REVIEW_CODE: '482913' });
+    const start = await a.startLogin('review@example.com', 'ip');
+    expect(start.review).toBe(true);
+    expect(start.code).toBe('482913');
+    expect(await a.finishCode('review@example.com', '000000', UA.iphone)).toBeNull();
+    expect((await a.finishCode('review@example.com', '482913', UA.iphone))?.session).toBeTruthy();
+    const other = await a.startLogin('someone@example.com', 'ip');
+    expect(other.review).toBe(false);
+    expect(await a.finishCode('someone@example.com', '482913', UA.iphone)).toBeNull();
+  });
+  it('is off without both secrets, with a code that is not 6 digits, and never for an owner account', async () => {
+    expect((await store().startLogin('review@example.com', 'ip')).review).toBe(false);
+    expect((await withEnv({ REVIEW_EMAIL: 'review@example.com', REVIEW_CODE: '12ab' }).startLogin('review@example.com', 'ip')).review).toBe(false);
+    expect((await withEnv({ REVIEW_EMAIL: 'boss@example.com', REVIEW_CODE: '482913', COMP_EMAILS: 'boss@example.com' }).startLogin('boss@example.com', 'ip')).review).toBe(false);
+  });
+});
+
+describe('Google Play purchases from the Android app (issue #265)', () => {
+  const D = 86400000;
+  const sub = (over = {}) => ({ id: 'google:aaa', plan: 'season', status: 'active', starts: Date.now() - D, ends: Date.now() + 365 * D, sub: 'gplay:token-aaa-0123456789', account: null, replaces: null, ...over });
+
+  it('records a purchase once, as a Google purchase, and never shows the purchase token', async () => {
+    const a = store();
+    const s = await a.openSession('ski@example.com', UA.android);
+    const t = (await a.me(s.session)).appleToken;
+    expect(await a.googleFromApp(s.session, 'google-ev:1', sub({ account: t }))).toEqual({ ok: true });
+    expect(await a.googleFromApp(s.session, 'google-ev:1', sub({ account: t }))).toEqual({ ok: true });
+    const me = await a.me(s.session);
+    expect(me.purchases).toHaveLength(1);
+    expect(me.purchases[0].store).toBe('google');
+    expect(me.pass).toMatchObject({ active: true, plan: 'season' });
+    expect(JSON.stringify(me)).not.toContain('token-aaa');
+  });
+
+  it('a purchase made for one account is not given to another, and needs a sign-in', async () => {
+    const a = store();
+    const one = await a.openSession('one@example.com', UA.android);
+    const two = await a.openSession('two@example.com', UA.android);
+    const t1 = (await a.me(one.session)).appleToken;
+    expect(await a.googleFromApp(two.session, 'google-ev:1', sub({ account: t1 }))).toEqual({ error: 'other_account' });
+    expect(await a.googleFromApp('0'.repeat(64), 'google-ev:1', sub())).toEqual({ error: 'signed_out' });
+  });
+
+  it('the daily check lists subscriptions near their end, moves a renewed one on and ends a lapsed one', async () => {
+    const a = store();
+    const s = await a.openSession('ski@example.com', UA.android);
+    const now = Date.now();
+    await a.googleFromApp(s.session, 'google-ev:1', sub({ ends: now + D }));
+    expect(a.googleDue(now)).toEqual([{ plan: 'season', token: 'token-aaa-0123456789' }]);
+    a.googleFromCheck('google-ev:2', sub({ ends: now + 366 * D }));
+    expect(a.googleDue(now)).toEqual([]);
+    expect((await a.me(s.session)).pass.until).toBe(now + 366 * D);
+    a.googleFromCheck('google-ev:3', sub({ status: 'expired', revoked: true, ends: now - 1000 }));
+    expect((await a.me(s.session)).pass.active).toBe(false);
+    // a subscription nobody recorded is left alone
+    expect(a.googleFromCheck('google-ev:4', sub({ id: 'google:zzz' }))).toMatchObject({ unknown: true });
+  });
+
+  it('a Crew subscription that took over a Season one ends the Season one', async () => {
+    const a = store();
+    const s = await a.openSession('ski@example.com', UA.android);
+    await a.googleFromApp(s.session, 'google-ev:1', sub());
+    await a.googleFromApp(s.session, 'google-ev:2', sub({ id: 'google:bbb', plan: 'crew', sub: 'gplay:token-bbb-0123456789', replaces: 'google:aaa' }));
+    const me = await a.me(s.session);
+    expect(me.pass).toMatchObject({ active: true, plan: 'crew' });
+    expect(me.purchases.filter((p) => p.ends > Date.now()).map((p) => p.plan)).toEqual(['crew']);
+  });
+});

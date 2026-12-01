@@ -140,8 +140,57 @@ const PRODUCT = { day: 'app.builtbyroger.skiwithme.day', week: 'app.builtbyroger
 const planOf = id => Object.keys(PRODUCT).find(k => PRODUCT[k] === id);
 const claim = jws => fetch('/api/apple/transaction', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({jws})});
 
-// The Android app has no store yet (Google Play billing is still to come): no buying there, see prepare.mjs.
+// ---- Google Play billing (the Android app), through the same plugin. Google signs nothing the phone can pass on as
+// proof, so the app sends the purchase token and our server asks Google what it is worth (worker/google.js). The
+// server, not the phone, then tells Google the pass was delivered (a Day or Week Pass is consumed so another can be
+// bought; a Season or Crew Pass is acknowledged): a purchase our server never recorded is refunded by Google.
+const PLAY = { day: 'day_pass', week: 'week_pass', season: 'season_pass', crew: 'crew_season_pass' };
+const PLAY_BASE_PLAN = 'yearly'; // the base plan id of both subscriptions in the Play Console
+const PLAY_SUB = { season: true, crew: true };
+const playPlan = id => Object.keys(PLAY).find(k => PLAY[k] === id);
+const playType = plan => (PLAY_SUB[plan] ? 'subs' : 'inapp');
+const playItems = list => (list || []).filter(p => playPlan(p.productIdentifier) && p.purchaseToken && String(p.purchaseState ?? '1') === '1')
+  .map(p => ({google: {plan: playPlan(p.productIdentifier), token: p.purchaseToken}}));
+if (ANDROID) window.SkiWithMeStore = {
+  name: 'google',
+  /** Google's own price for each plan, in the buyer's currency. */
+  async prices() {
+    const ask = type => NativePurchases.getProducts({productIdentifiers: Object.keys(PLAY).filter(k => playType(k) === type).map(k => PLAY[k]), productType: type})
+      .then(r => r.products || []).catch(() => []);
+    const all = [...await ask('inapp'), ...await ask('subs')];
+    // a subscription comes back named by its base plan, with the product id in planIdentifier
+    return Object.fromEntries(all.map(p => [playPlan(p.planIdentifier) || playPlan(p.identifier), p.priceString]).filter(([k, v]) => k && v));
+  },
+  /** Google's purchase sheet for one plan, tied to the account. Returns {google: {plan, token}} | {cancelled} | {pending}. */
+  async buy(plan, accountToken) {
+    try {
+      const tx = await NativePurchases.purchaseProduct({productIdentifier: PLAY[plan], productType: playType(plan),
+        ...(PLAY_SUB[plan] ? {planIdentifier: PLAY_BASE_PLAN} : {}), autoAcknowledgePurchases: false, isConsumable: false,
+        ...(accountToken ? {appAccountToken: accountToken} : {})});
+      if (tx?.purchaseToken && String(tx.purchaseState ?? '1') !== '1') return {pending: true};
+      return tx?.purchaseToken ? {google: {plan, token: tx.purchaseToken}} : {};
+    } catch (error) {
+      if (error?.code === 'USER_CANCELED' || /cancel/i.test(String(error?.message || error))) return {cancelled: true};
+      if (/pending/i.test(String(error?.message || error))) return {pending: true};
+      throw error;
+    }
+  },
+  /** Every pass Google Play still holds for this Google account: subscriptions, and one-time passes not yet delivered. */
+  async restore() {
+    const ask = type => NativePurchases.getPurchases({productType: type}).then(r => r.purchases || []).catch(() => []);
+    return playItems([...await ask('inapp'), ...await ask('subs')]);
+  },
+  /** Google Play's own screen to cancel or change a Season or Crew Pass. */
+  manage: () => NativePurchases.manageSubscriptions(),
+};
+if (ANDROID) NativePurchases.addListener('transactionUpdated', tx => {
+  // a payment that was pending (cash, a slow card) and has now gone through
+  const [item] = playItems([tx]);
+  if (item) fetch('/api/google/purchase', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(item.google)}).catch(console.warn);
+}).catch(console.warn);
+
 if (!ANDROID) window.SkiWithMeStore = {
+  name: 'apple',
   /** Apple's own price for each plan, in the buyer's currency: {day: '$2.99', ...}. */
   async prices() {
     const {products} = await NativePurchases.getProducts({productIdentifiers: Object.values(PRODUCT)});

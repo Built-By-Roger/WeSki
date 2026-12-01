@@ -790,4 +790,8 @@ export default {
   1795: 'Alleen verwachting: geen weerradar ziet deze berg goed.',
   1796: 'Lichte sneeuw uit lage wolken is hier op de live radar mogelijk niet te zien.',
   1797: 'Bronnen',
+  1798: 'De betaling is in behandeling. Je pas verschijnt zodra Google die bevestigt.',
+  1799: 'De betaling wordt afgeschreven van je Google Play-account. Season- en Crew Season-passen worden elk jaar verlengd tegen de getoonde prijs tot je opzegt. Zeg op elk moment op via Abonnement beheren (of Google Play → Betalingen en abonnementen → Abonnementen); de pas loopt door tot het einde van het betaalde jaar. Day- en Week-passen worden niet verlengd.',
+  1800: 'Geen aankopen om te herstellen voor dit Google-account.',
+  1801: 'Een Season Pass die in de Android-app is gekocht, zeg je op in Google Play → Betalingen en abonnementen → Abonnementen. Google bewaart zijn betalingsgegevens zoals de wet vereist.',
 };

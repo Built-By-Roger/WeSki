@@ -286,6 +286,7 @@ Do these once Part C is done. Claude builds the app side at the same time.
 | `RESEND_API_KEY` | Cloudflare secret | yes |
 | `PADDLE_WEBHOOK_SECRET` | Cloudflare secret | yes |
 | Paddle `live_` token, four `pri_` price ids | send to Claude | no |
+| `GOOGLE_PLAY_KEY` (Android purchases; steps in `docs/STORE_RELEASE.md`) | Cloudflare secret | yes |
 | App's Apple ID number | send to Claude | no |
 
 ## What Claude builds (for reference)

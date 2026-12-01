@@ -1297,4 +1297,8 @@ export default {
   1795: 'Forecast only: no weather radar sees this mountain well.',
   1796: 'Light snow from low clouds may not show on the live radar here.',
   1797: 'Credits',
+  1798: 'Payment is pending. Your pass appears once Google confirms it.',
+  1799: 'Payment is charged to your Google Play account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time in Manage subscription (or Google Play → Payments & subscriptions → Subscriptions); the pass runs to the end of the year you paid for. Day and Week passes do not renew.',
+  1800: 'No purchases to restore for this Google account.',
+  1801: 'A Season Pass bought in the Android app is cancelled in Google Play → Payments & subscriptions → Subscriptions. Google keeps its payment records as the law requires.',
 };

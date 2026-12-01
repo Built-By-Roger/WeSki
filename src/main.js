@@ -384,7 +384,7 @@ function hideSplash() {
 // ---------- terms and safety agreement
 // Shown before anything else until agreed. Asked again when the terms change (TERMS_V, the date on the legal pages),
 // after a year, or whenever this phone has no record of it (cleared data, new phone, a browser that dropped it).
-const TERMS_V = '2026-11-25', CONSENT_MAX_MS = 365 * 864e5;
+const TERMS_V = '2026-12-01', CONSENT_MAX_MS = 365 * 864e5;
 function consentOk() {
   const c = prefs.get('consent', null);
   return !!c && c.v === TERMS_V && Date.now() - c.at < CONSENT_MAX_MS;
@@ -2420,7 +2420,7 @@ async function buyPlan(plan) {
 async function buyInApp(plan) {
   const r = await acct.buyApple(plan).catch(() => ({ error: 'store' }));
   if (r.cancelled) toast('Purchase cancelled.');
-  else if (r.pending) toast('Payment is pending. Your pass appears once Apple confirms it.', 5000);
+  else if (r.pending) toast(acct.nativeStore()?.name === 'google' ? 'Payment is pending. Your pass appears once Google confirms it.' : 'Payment is pending. Your pass appears once Apple confirms it.', 5000);
   else if (r.ok) toast('Purchase complete. Your pass is on your account.');
   else if (r.error === 'other_account') toast('This purchase belongs to another SkiWithMe account. Sign in with that account to use it.', 6000);
   else toast('Could not complete the purchase. You were not charged. Try again later.', 5000);
@@ -2449,7 +2449,7 @@ function sheetPass(why) {
       <button class="btn alt" data-act="signout">Sign out</button>
       <button class="btn alt" data-act="signout-all">Sign out of all devices</button>
       <button class="learn" data-act="acct-delete-ask">Delete my account</button>
-      ${S.askDelete ? '<p class="note">This deletes your account, sign-ins, crew list and pass on our server, and any pass ends. Cancel a renewing Season Pass first: from the link in your Paddle receipt, or for one bought in the iPhone app, in iPhone Settings → your name → Subscriptions. Paddle and Apple keep their payment records as the law requires. Ski days saved on this phone stay on this phone.</p><button class="btn danger" data-act="acct-delete">Delete my account</button>' : ''}</div>`;
+      ${S.askDelete ? '<p class="note">This deletes your account, sign-ins, crew list and pass on our server, and any pass ends. Cancel a renewing Season Pass first: from the link in your Paddle receipt, or for one bought in the iPhone app, in iPhone Settings → your name → Subscriptions. Paddle and Apple keep their payment records as the law requires. Ski days saved on this phone stay on this phone.</p>' + (acct.nativeStore()?.name === 'google' ? `<p class="note">${t('A Season Pass bought in the Android app is cancelled in Google Play → Payments & subscriptions → Subscriptions. Google keeps its payment records as the law requires.')}</p>` : '') + '<button class="btn danger" data-act="acct-delete">Delete my account</button>' : ''}</div>`;
   } else if (!c.signIn) {
     who = '<div class="card"><h4>Sign in</h4><p class="sub">Accounts open with the paid launch. Until then everything is free.</p></div>';
   } else if (S.signin?.sent) {
@@ -2466,9 +2466,11 @@ function sheetPass(why) {
   // inside the iPhone app: Apple only, with Apple's own prices (in the buyer's currency) once the App Store answers
   const store = acct.nativeStore();
   if (store && !S.storePrices) { S.storePrices = {}; store.prices().then((p) => { S.storePrices = p || {}; if (S.sheet === 'pass') renderSheet(); }).catch(() => {}); }
-  const canBuy = store ? true : !!c.paddle;
+  const google = store?.name === 'google';
+  // Google Play: Buy shows once our server can check purchases with Google (its key is set)
+  const canBuy = google ? !!c.googlePlay : store ? true : !!c.paddle;
   // what each plan offers this account: no Day or Week while a yearly pass is on, Season to Crew as an upgrade
-  const pick = planChoices(me?.signedIn ? me : null, Date.now(), !!store);
+  const pick = planChoices(me?.signedIn ? me : null, Date.now(), store ? (store.name || 'apple') : false);
   const button = (k) => {
     const a = pick.action[k] || 'buy';
     if (a === 'have') return `<div class="per ok-text">${t('Your pass')}</div>`;
@@ -2491,8 +2493,8 @@ function sheetPass(why) {
     ${open ? '<div class="card"><p class="ok-text" style="margin:0">Everything is free while SkiWithMe is in preview.</p></div>' : ''}
     <div class="card"><div class="cols2"><div><h4>Free</h4><ul class="ticks">${FREE_LIST.map((x) => `<li>${x}</li>`).join('')}</ul></div><div><h4>With a pass</h4><ul class="ticks plus">${PASS_LIST.map((x) => `<li>${x}</li>`).join('')}</ul></div></div></div>
     ${who}
-    <div class="card"><h4>Plans</h4>${plans}${planNote}${trial}${store ? `<p class="note">${t('Payment is charged to your Apple Account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel at least 24 hours before the renewal date in Manage subscription (or iPhone Settings → your name → Subscriptions). Day and Week passes do not renew.')}</p>
-      <button class="btn alt" data-act="store-restore">${t('Restore purchases')}</button><button class="btn alt" data-act="store-manage">${t('Manage subscription')}</button>`
+    <div class="card"><h4>Plans</h4>${plans}${planNote}${trial}${store ? `<p class="note">${google ? t('Payment is charged to your Google Play account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time in Manage subscription (or Google Play → Payments & subscriptions → Subscriptions); the pass runs to the end of the year you paid for. Day and Week passes do not renew.') : t('Payment is charged to your Apple Account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel at least 24 hours before the renewal date in Manage subscription (or iPhone Settings → your name → Subscriptions). Day and Week passes do not renew.')}</p>
+      ${google && !canBuy ? `<p class="note">${t('Passes cannot be bought in the Android app yet. A pass already on your account works here after you sign in.')}</p>` : ''}<button class="btn alt" data-act="store-restore">${t('Restore purchases')}</button><button class="btn alt" data-act="store-manage">${t('Manage subscription')}</button>`
     : `<p class="note">${canBuy ? 'Payments are handled by Paddle, our reseller. Prices in US dollars; tax is added where it applies.' : 'Payments open with the paid launch.'}</p>${canBuy ? `<p class="note">${t('Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time from the link in your Paddle receipt; the pass runs to the end of the year you paid for. Day and Week passes do not renew.')}</p>` : ''}`}</div>
     <p class="foot"><a href="/about" target="_blank">About</a> · <a href="/legal/terms" target="_blank">Terms</a> · <a href="/legal/privacy" target="_blank">Privacy</a> · <a href="/legal/refunds" target="_blank">Refunds</a></p>`];
 }
@@ -3358,7 +3360,7 @@ async function onClick(e) {
     case 'store-restore': {
       if (!acct.signedIn()) { buyPlan(null); break; }
       const r = await acct.restoreApple().catch(() => ({ error: 'store' }));
-      toast(r.none ? 'No purchases to restore for this Apple Account.' : r.ok ? 'Purchases restored.'
+      toast(r.none ? (acct.nativeStore()?.name === 'google' ? 'No purchases to restore for this Google account.' : 'No purchases to restore for this Apple Account.') : r.ok ? 'Purchases restored.'
         : r.error === 'other_account' ? 'This purchase belongs to another SkiWithMe account. Sign in with that account to use it.'
           : 'Could not complete the purchase. You were not charged. Try again later.', 5000);
       await afterPassChange(); renderSheet(); break;

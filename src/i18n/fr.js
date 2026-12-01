@@ -790,4 +790,8 @@ export default {
   1795: 'Prévision seule : aucun radar météo ne voit bien cette montagne.',
   1796: 'La neige faible des nuages bas peut ne pas apparaître ici sur le radar en direct.',
   1797: 'Crédits',
+  1798: 'Le paiement est en attente. Votre forfait apparaîtra dès que Google l’aura confirmé.',
+  1799: 'Le paiement est débité de votre compte Google Play. Les forfaits Season et Crew Season se renouvellent chaque année au prix indiqué jusqu’à ce que vous annuliez. Annulez à tout moment dans Gérer l’abonnement (ou Google Play → Paiements et abonnements → Abonnements) ; le forfait reste valable jusqu’à la fin de l’année payée. Les forfaits Day et Week ne se renouvellent pas.',
+  1800: 'Aucun achat à restaurer pour ce compte Google.',
+  1801: 'Un Season Pass acheté dans l’application Android s’annule dans Google Play → Paiements et abonnements → Abonnements. Google conserve ses justificatifs de paiement comme la loi l’exige.',
 };

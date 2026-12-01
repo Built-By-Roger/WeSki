@@ -115,10 +115,20 @@ export class Accounts extends DurableObject {
   async startLogin(email, ipKey) {
     email = normEmail(email);
     if (!this.allow('mail:' + email, 5, 3600e3) || !this.allow('ip:' + ipKey, 20, 3600e3)) return null;
-    const token = randomToken(), code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0');
+    // App Store and Google Play reviewers cannot read our emails: the one account named in the secret REVIEW_EMAIL
+    // signs in with the fixed 6-digit code in the secret REVIEW_CODE (both set by the owner in Cloudflare, given to the
+    // stores in the review notes). It is an ordinary free account; wrong tries are capped like any other (#265).
+    const review = this.reviewCode(email);
+    const token = randomToken(), code = review || String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0');
     this.sql.exec('DELETE FROM logins WHERE expires < ?', Date.now());
     this.sql.exec('INSERT INTO logins VALUES (?, ?, ?, ?, 0)', await sha256(token), email, Date.now() + LOGIN_TTL_MS, await sha256(email + ':' + code));
-    return { token, code };
+    return { token, code, review: !!review };
+  }
+
+  /** The store reviewers' fixed sign-in code when `email` is their account (REVIEW_EMAIL + a 6-digit REVIEW_CODE), else null. */
+  reviewCode(email) {
+    const who = normEmail(this.env?.REVIEW_EMAIL || ''), code = String(this.env?.REVIEW_CODE || '');
+    return who && email === who && /^\d{6}$/.test(code) && !this.isComp(email) ? code : null;
   }
 
   /** Sign in with the code from the email: five wrong tries end that email's code. */
@@ -244,7 +254,7 @@ export class Accounts extends DurableObject {
           ? { active: true, plan: 'crew', until: 4102444800000, member: true, trial: false }
           : entitlement(own, crewOf, acc.trial_until),
       purchases: own.map((p) => ({ plan: p.plan, status: p.status, starts: p.starts, ends: p.ends, renews: PLANS[p.plan]?.renews,
-        store: /^apple:/.test(p.id) ? 'apple' : 'paddle' })),
+        store: /^apple:/.test(p.id) ? 'apple' : /^google:/.test(p.id) ? 'google' : 'paddle' })),
       crew: this.rows('SELECT email FROM crew WHERE owner = ?', id).map((r) => r.email),
       devices: this.rows('SELECT hash, created, seen, device FROM sessions WHERE account = ? ORDER BY seen DESC', id)
         .map((d) => ({ created: d.created, seen: d.seen, name: deviceName(d.device), current: d.hash === mine })),
@@ -371,6 +381,37 @@ export class Accounts extends DurableObject {
     const account = (token && this.one('SELECT id FROM accounts WHERE apple_token = ?', token)?.id)
       || this.one('SELECT account FROM purchases WHERE id = ?', p.id)?.account;
     return account ? this.applyApple(eventId, account, p) : { ok: true, unknown: true };
+  }
+
+  /** Google Play (the Android app) uses the same records and rules as Apple: worker/google.js makes the record from
+   *  Google's own answer. `replaces`: the subscription this one took over (an upgrade to Crew) ends now. */
+  async googleFromApp(session, eventId, p) {
+    const r = await this.appleFromApp(session, eventId, p?.account || null, p);
+    if (r.ok) this.googleReplaced(p);
+    return r;
+  }
+
+  /** The daily check of a Play subscription: the account is the one that already holds it. */
+  googleFromCheck(eventId, p) {
+    const account = p && this.one('SELECT account FROM purchases WHERE id = ?', p.id)?.account;
+    if (!account) return { ok: true, unknown: true };
+    const r = this.applyApple(eventId, account, p);
+    if (r.ok) this.googleReplaced(p);
+    return r;
+  }
+
+  googleReplaced(p) {
+    if (!p?.replaces || p.revoked) return;
+    const mine = this.one('SELECT account FROM purchases WHERE id = ?', p.id)?.account;
+    const old = this.one('SELECT account, ends FROM purchases WHERE id = ?', p.replaces);
+    if (old && old.account === mine && old.ends > Date.now()) this.sql.exec(`UPDATE purchases SET status = 'expired', ends = ?, updated = ? WHERE id = ?`, Date.now(), Date.now(), p.replaces);
+  }
+
+  /** Play subscriptions to ask Google about again: still on (or ended in the last 30 days, for a late renewal) and
+   *  ending within two days. Returns [{plan, token}]. */
+  googleDue(now = Date.now()) {
+    return this.rows(`SELECT plan, sub FROM purchases WHERE sub LIKE 'gplay:%' AND status != 'revoked' AND ends < ? AND ends > ?`, now + 2 * 864e5, now - 30 * 864e5)
+      .map((r) => ({ plan: r.plan, token: r.sub.slice(6) }));
   }
 
   /** The website Season Pass subscription this account can upgrade to Crew: {sub} or {error}. */

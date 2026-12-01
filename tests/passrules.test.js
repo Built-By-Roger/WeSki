@@ -147,6 +147,12 @@ describe('what the Plans list offers (owner, 2026-11-24)', () => {
     expect(inApp(buy('season', now - D, now + 200 * D, 'paddle'))).toBe('none');
   });
 
+  it('inside the Android app there is no upgrade yet, whichever store sold the Season Pass', () => {
+    const inApp = (p) => planChoices({ signedIn: true, pass: { active: true }, purchases: [p] }, now, 'google').action;
+    for (const st of ['google', 'apple', 'paddle']) expect(inApp(buy('season', now - D, now + 200 * D, st)).crew).toBe('none');
+    expect(planChoices(null, now, 'google').action.season).toBe('buy');
+  });
+
   it('a Crew Pass, a crew seat or the owner pass hide Day and Week', () => {
     expect(choices([buy('crew', now - D, now + 9 * D)]).action).toEqual({ day: 'none', week: 'none', season: 'none', crew: 'have' });
     expect(choices([], { active: true, member: true, plan: 'crew', until: now + D }).action).toMatchObject({ day: 'none', week: 'none', season: 'buy' });

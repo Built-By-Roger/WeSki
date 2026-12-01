@@ -143,16 +143,18 @@ export function payBar(on) {
 }
 let barKeeper = null;
 
-/** The App Store inside the iPhone app (ios-beta/native.js sets window.SkiWithMeStore), or null on the web.
- *  The app never shows Paddle: inside it every pass is bought through Apple. */
+/** The App Store inside the iPhone app, or Google Play inside the Android app (ios-beta/native.js sets
+ *  window.SkiWithMeStore; its `name` is 'apple' or 'google'), or null on the web. The apps never show Paddle: inside
+ *  them every pass is bought through the phone's own store. */
 export const nativeStore = () => (typeof window !== 'undefined' && window.SkiWithMeStore) || null;
 
 /** Send Apple's signed transaction(s) to our server, which checks them with Apple's certificates and puts the pass on
  *  this account. Returns the worst answer: {ok} or {error}. */
 async function claimApple(list) {
   let out = { ok: true };
-  for (const jws of list) {
-    const r = await post('/api/apple/transaction', { jws });
+  for (const item of list) {
+    // the iPhone app hands over Apple's signed transaction; the Android app a Google Play purchase to look up
+    const r = item?.google ? await post('/api/google/purchase', item.google) : await post('/api/apple/transaction', { jws: item });
     if (!r.ok) out = r;
   }
   await refreshMe();
@@ -166,6 +168,7 @@ export async function buyApple(plan) {
   if (!me?.signedIn) return { error: 'signed_out' };
   const r = await store.buy(plan, me.appleToken);
   if (r?.cancelled || r?.pending) return r;
+  if (r?.google) return claimApple([r]);
   if (!r?.jws) return { error: 'store' };
   return claimApple([r.jws]);
 }

@@ -215,6 +215,33 @@ Durable Object, SQLite), `worker/index.js` (routes). Phone: `src/account.js`, th
 - Not checked yet: anything on a real iPhone (needs a TestFlight build and the Paid Apps Agreement active); signing in
   inside the app (the session cookie goes through Capacitor's native requests).
 
+### Google Play purchases (Android app, #265, built 2026-12-01)
+
+- Inside the Android app every pass is bought through Google Play; Paddle's checkout cannot open there. Buy buttons
+  show only once the server has its Google key (`googlePlay` in `/api/config`); until then the pass screen says passes
+  cannot be bought in the Android app yet.
+- Play Console products: `day_pass`, `week_pass` (one-time products), `season_pass`, `crew_season_pass`
+  (subscriptions, each with one base plan called `yearly`). The ids are in `worker/google.js` (`GOOGLE_PRODUCT`) and
+  `ios-beta/native.js` (`PLAY`, `PLAY_BASE_PLAN`); change both together.
+- Google signs nothing the phone can pass on as proof. The app sends `{plan, token}` to `POST /api/google/purchase`;
+  the server asks the Google Play Developer API what the token is worth (`worker/google.js`, `lookUp`) and only that
+  answer counts. It needs the Cloudflare secret `GOOGLE_PLAY_KEY`: the JSON key of a Google service account that the
+  owner invited in the Play Console with "View financial data" and "Manage orders and subscriptions".
+- The server, not the phone, then tells Google the pass was delivered: Day and Week are consumed (so another can be
+  bought), Season and Crew acknowledged. Google refunds by itself a purchase nobody confirmed within three days.
+- The account: the app passes the account's `apple_token` to Google as the obfuscated account id, so a purchase made
+  for one account is refused for another (same rule as Apple). Records: `google:<order id>` for Day and Week,
+  `google:<hash of the purchase token>` for a subscription (one record for its whole life; the `sub` column holds
+  `gplay:<token>` for the daily check and is never sent to the phone).
+- Renewals and endings: no push messages from Google (they need a Google Cloud Pub/Sub topic). Instead the daily timer
+  (`refreshGoogle` in `worker/index.js`, with the daily email) asks Google again about every Play subscription ending
+  within two days or ended in the last 30, and Restore purchases in the app does the same at once.
+- Test purchases (a licence tester's, or Google's reviewers') last one hour, like Apple's, unless `APPLE_ALLOW_SANDBOX`
+  is "on" (the one switch covers both stores).
+- Known gaps: no Season to Crew upgrade button in the Android app (cancel Season in Google Play, then buy Crew); a
+  refund of a yearly pass is noticed only at the next check near its end date, not at once (Google's "voided
+  purchases" list is not read yet); nothing has run on a real Android phone or against the real Google Play.
+
 ## What the owner must do before turning the paywall on
 
 Step-by-step setup for Paddle (website) and Apple (iPhone app), with what to have ready: `docs/PAYMENTS_SETUP.md`

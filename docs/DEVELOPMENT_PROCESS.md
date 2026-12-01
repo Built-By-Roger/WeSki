@@ -57,8 +57,9 @@ reaches the live site, and anyone can see where the work stands.
   token that may write secrets (`SECRETS_ADMIN_TOKEN`). A lost key is reset by Google from the Play Console.
 - Not there yet: nothing is sent to Google Play (needs the Play developer account and an upload key in the secrets
   `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`; with them the
-  workflow also makes the Play Store file `SkiWithMe-play.aab`), and passes cannot be bought inside the Android app
-  (Google Play billing is not built; the pass screen shows the plans without Buy buttons).
+  workflow also makes the Play Store file `SkiWithMe-play.aab`).
+- Passes in the Android app are bought through Google Play (built 2026-12-01, never tried on a phone): see "Google Play
+  purchases" in `docs/PAID_TIER.md` and the owner's steps in `docs/STORE_RELEASE.md`.
 - The check `android-prepare` fails when `ios-beta/prepare.mjs --android` no longer matches `src/`, as `ios-prepare` does.
 
 ## Map Studio edits (owners' agreement, 2026-11-29)
