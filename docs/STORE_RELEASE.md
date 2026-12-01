@@ -89,8 +89,17 @@ Privacy: https://skiwithme.builtbyroger.app/legal/privacy
 
 Check the feature list against the app before pasting; change the mountain count when it changes.
 
-**Pictures still to make** (Claude makes these from the app; issue #265): iPhone screenshots 1320 × 2868 (at least 3),
-Google phone screenshots (at least 2, 1080 × 1920 or larger), Google feature graphic 1024 × 500, Google icon 512 × 512.
+**Pictures** (made 2026-12-01 by `tools/store/shots.mjs` and `tools/store/feature.mjs`, in `design/store/`):
+
+- `design/store/iphone/`: six iPhone screenshots, 1320 × 2868 (App Store Connect → the 6.9" iPhone slot; Apple scales
+  them for the other sizes). Upload in the numbered order.
+- `design/store/google/`: the same six at 1242 × 2208 for Play's phone screenshots, `feature-graphic.png` (1024 × 500)
+  and `icon-512.png`.
+
+They are the app's own screens at Stowe with a caption above each. The skiers in the group picture (Alex, Maya, Sam,
+Jo) are made up; the weather and forecast are the real ones from the day the pictures were taken. They were taken from
+the app running in a desktop browser at phone size, not on a phone. Retake them when the look of the app changes (the
+commands are at the top of `tools/store/shots.mjs`).
 
 ## What both stores ask about data
 
@@ -188,7 +197,7 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
 - Google Play purchases are built but have never run against the real Google Play or on a phone. Not built: Season to
   Crew upgrade inside the Android app.
 - Automatic upload to Google Play from the workflow (the first file must be uploaded by hand anyway).
-- Screenshots and the feature graphic.
+- iPad screenshots (only needed if the iPhone app is also offered for iPad) and Google tablet screenshots (optional).
 - A way for reviewers to see their position and tracking away from a ski resort: the simulated-location switch exists
   only on the preview, never in the store apps. To decide: switch it on for the reviewers' account only.
 - Any check on a real iPhone or Android phone.
