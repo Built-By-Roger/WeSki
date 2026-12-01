@@ -251,7 +251,8 @@ function timeAt(s) {
 
 function tick(at) {
   const mine = st;
-  if (!mine?.playing || !document.getElementById('radar-cv')) { if (mine) mine.playing = false; return; }
+  // stop when the card is gone or out of sight (a closed weather screen stays in the page) or shows another mountain
+  if (!mine?.playing || !document.getElementById('radar-cv')?.offsetParent || mine.id !== ctx?.place?.id) { if (mine) mine.playing = false; return; }
   const last = mine.frames.length - 1, dt = Math.min(100, at - (mine.last ?? at));
   mine.last = at;
   if (mine.i >= last) {
@@ -284,7 +285,10 @@ export function toggleRadar() {
 export function paintRadar(opts) {
   ctx = opts;
   if (!document.getElementById('radar-cv')) return;
-  const stale = !st || st.id !== opts.place.id || (!st.loading && (opts.force || Date.now() - st.at > FRESH_MS));
+  // another mountain: its own pictures, always (a loop left playing on the last mountain used to keep its pictures here)
+  const other = !st || st.id !== opts.place.id;
+  if (other && st) { cancelAnimationFrame(st.raf); st.playing = false; }
+  const stale = other || (!st.loading && (opts.force || Date.now() - st.at > FRESH_MS));
   if (stale && !st?.playing) load(opts.place);
   draw();
 }
