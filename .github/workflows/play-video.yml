@@ -1,0 +1,84 @@
+name: Play location video
+# Records the screen video Google Play asks for with the FOREGROUND_SERVICE_LOCATION declaration (#275): builds the
+# Android test app, starts it on an emulated phone and runs tools/android/record_location_video.mjs. The video is kept
+# as the artifact "SkiWithMe-location-video". Optional repository variable PLAY_VIDEO_GROUP: a live group code to join.
+on:
+  push:
+    branches: ['claude/play-location-video']
+    paths:
+      - 'tools/android/record_location_video.mjs'
+      - '.github/workflows/play-video.yml'
+  workflow_dispatch:
+    inputs:
+      group:
+        description: 'Group code to join (leave empty to track alone)'
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: skiwithme-play-video-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - name: Package the app and configure the Android project
+        run: |
+          npm ci --prefix ios-beta --no-audit --no-fund
+          node ios-beta/prepare.mjs --android
+          npm run build:assets
+          mv dist ios-beta/www
+          cd ios-beta
+          npx --no-install cap add android
+          python3 -m venv "$RUNNER_TEMP/icon-tools"
+          "$RUNNER_TEMP/icon-tools/bin/pip" install Pillow
+          "$RUNNER_TEMP/icon-tools/bin/python" configure_android.py
+      - name: Build the test app
+        working-directory: ios-beta/android
+        run: |
+          ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/SkiWithMe-test.apk"
+      - name: Fonts and video tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+      - name: Allow the emulator to use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Record on an emulated Android phone
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          GROUP_CODE: ${{ github.event.inputs.group || vars.PLAY_VIDEO_GROUP }}
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            adb install "$RUNNER_TEMP/SkiWithMe-test.apk"
+            node tools/android/record_location_video.mjs "$RUNNER_TEMP/video" || echo "RECORDER FAILED"
+            adb logcat -d -s Capacitor:* Capacitor/Console:* chromium:* AndroidRuntime:E | tail -n 200 > "$RUNNER_TEMP/video/log.txt" || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: SkiWithMe-location-video
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/video/SkiWithMe-location-video.mp4
+            ${{ runner.temp }}/video/shot-*.png
+            ${{ runner.temp }}/video/log.txt
