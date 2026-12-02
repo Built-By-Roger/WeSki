@@ -16,6 +16,10 @@ info.update({
     "CFBundleShortVersionString": "1.0",
     "CFBundleVersion": str(int(os.environ.get("GITHUB_RUN_NUMBER", "1")) * 10 + int(os.environ.get("GITHUB_RUN_ATTEMPT", "1"))),
     "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
+    # iPads also stay upright (the template allows all four ways); full screen, as iPads only allow a fixed
+    # orientation for apps that do not share the screen with another app
+    "UISupportedInterfaceOrientations~ipad": ["UIInterfaceOrientationPortrait", "UIInterfaceOrientationPortraitUpsideDown"],
+    "UIRequiresFullScreen": True,
 })
 plist.write_bytes(plistlib.dumps(info))
 iconset = app / "Assets.xcassets/AppIcon.appiconset"

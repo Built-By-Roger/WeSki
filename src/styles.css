@@ -616,12 +616,29 @@ img.thumb.photo { object-fit: cover; background: #23415f; }
 }
 @keyframes rot-hint { 0%, 30% { transform: rotate(-90deg); } 60%, 100% { transform: rotate(0deg); } }
 @media (min-width: 600px) and (min-height: 541px), (min-width: 600px) and (hover: hover) and (pointer: fine) {
-  html, body { background: radial-gradient(ellipse at 50% 30%, #163a5c 0%, #071a2e 55%, #010c1b 100%); }
-  #app { top: 50%; left: 50%; right: auto; width: min(430px, calc(var(--app-h) * .5)); transform: translate(-50%, -50%);
+  html:not(.tablet), html:not(.tablet) body { background: radial-gradient(ellipse at 50% 30%, #163a5c 0%, #071a2e 55%, #010c1b 100%); }
+  html:not(.tablet) #app { top: 50%; left: 50%; right: auto; width: min(430px, calc(var(--app-h) * .5)); transform: translate(-50%, -50%);
     border-radius: 34px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 24px 70px rgba(0,0,0,.55); }
-  #toast { max-width: 88%; }
-  .resort-btn { max-width: calc(min(430px, var(--app-h) * .5) * .46); }
+  html:not(.tablet) #toast { max-width: 88%; }
+  html:not(.tablet) .resort-btn { max-width: calc(min(430px, var(--app-h) * .5) * .46); }
 }
+
+/* ---- Tablets (2026-12-02, #285) ----
+   A tablet held upright fills its screen: the map, globe and header use the whole width; panels, the start screen's
+   "Find your mountain" panel and the tab bar's buttons keep a readable width in the middle, so the map stays in view
+   on both sides of a panel. main.js sets html.tablet. */
+html.tablet { --panel-w: min(100%, 600px); --side: max(0px, calc((100% - var(--panel-w)) / 2)); }
+html.tablet #sheet, html.tablet #start-panel { left: var(--side); right: var(--side); border-radius: 22px 22px 0 0; }
+html.tablet #sheet.tall { left: max(0px, calc((100% - 780px) / 2)); right: max(0px, calc((100% - 780px) / 2)); }   /* forecast and other wide panels */
+html.tablet #sheet { box-shadow: 0 -6px 30px rgba(0, 0, 0, .35); }
+html.tablet #tabs { padding-left: var(--side); padding-right: var(--side); }
+html.tablet #tabs button { font-size: 12px; }
+html.tablet #tabs svg { width: 26px; height: 26px; }
+html.tablet #start > .start-actions { left: var(--side); right: var(--side); }
+html.tablet #searchbtn { left: calc(var(--side) + 12px); }
+html.tablet #infobar { left: calc(var(--side) + 82px); right: calc(var(--side) + 12px); }
+html.tablet .modal-box { max-width: 440px; }
+html.tablet #toast { max-width: 520px; }
 
 
 /* SkiWithMe Pass, map help, reports (2026-11-20) */

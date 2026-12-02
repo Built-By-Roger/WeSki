@@ -54,18 +54,26 @@ applyTheme((() => { try { return JSON.parse(localStorage.getItem('weski:theme'))
  * viewport that is one status bar shorter than the screen, which left an unused strip at
  * the bottom; in that mode the real height is the screen's.
  */
-// On a computer or a tablet the app is shown as a phone-sized column (see "Phone shape" in styles.css).
+// On a computer the app is shown as a phone-sized column (see "Phone shape" in styles.css). A tablet held upright
+// (a touch screen 600 px or more across, no mouse) fills its screen instead, with panels kept to a readable width
+// (html.tablet, "Tablets" in styles.css). A tablet turned sideways in the browser keeps the column; the store apps
+// stay upright.
+const TABLET = window.matchMedia('(pointer: coarse) and (hover: none) and (orientation: portrait) and (min-width: 600px)');
 const COLUMN = window.matchMedia('(min-width: 600px) and (min-height: 541px), (min-width: 600px) and (hover: hover) and (pointer: fine)');
+/** Whether the app is drawn as the phone-sized column (computers, tablets turned sideways). */
+const column = () => COLUMN.matches && !TABLET.matches;
 /** Panels that list results as you type: they keep one height while typing (see fitSheetToKeyboard). */
 const LIST_SHEETS = new Set(['search', 'fcadd', 'closures']);
 function fitScreen() {
   if (window.visualViewport && window.visualViewport.scale > 1.01) return;
   const portrait = window.innerHeight >= window.innerWidth;
-  const h = COLUMN.matches ? Math.min(window.innerHeight - 32, 932)
+  document.documentElement.classList.toggle('tablet', TABLET.matches);
+  const h = column() ? Math.min(window.innerHeight - 32, 932)
     : navigator.standalone === true && portrait ? Math.max(window.innerHeight, screen.height) : window.innerHeight;
   document.documentElement.style.setProperty('--app-h', h + 'px');
 }
 COLUMN.addEventListener?.('change', fitScreen);
+TABLET.addEventListener?.('change', fitScreen);
 // Turned sideways, a phone shows "turn your phone upright" (iPhones cannot lock the page upright).
 screen.orientation?.lock?.('portrait').catch(() => {});
 fitScreen();
@@ -1179,7 +1187,7 @@ function unscrollPage() {
  *  (It used to shrink to the part above the keyboard and grow back when the keyboard closed: a jolt, owner 2026-11-24.) */
 function fitStartToKeyboard() {
   const p = $('#start-panel'), vv = window.visualViewport;
-  const typing = !!vv && document.activeElement === $('#f-resort') && !COLUMN.matches;
+  const typing = !!vv && document.activeElement === $('#f-resort') && !column();
   const kb = typing && window.innerHeight - vv.height > 120;   // a keyboard, not just the browser's bars moving
   p.classList.toggle('kb', kb);
   if (kb) p.style.setProperty('--kb-cover', Math.max(0, Math.round(p.getBoundingClientRect().bottom - (vv.offsetTop + vv.height))) + 'px');
@@ -1199,7 +1207,7 @@ function sheetField() {
 /** While the on-screen keyboard is up and a panel field has focus, keep that field and the content above the keyboard. */
 function fitSheetToKeyboard() {
   const sh = $('#sheet'), vv = window.visualViewport, f = sheetField();
-  const kb = !!vv && !!f && !COLUMN.matches && !sh.classList.contains('hidden') && window.innerHeight - vv.height > 120;
+  const kb = !!vv && !!f && !column() && !sh.classList.contains('hidden') && window.innerHeight - vv.height > 120;
   sh.classList.toggle('kb', kb);
   if (!kb) { sh.style.removeProperty('--kb-cover'); return; }
   const seen = vv.offsetTop + vv.height;                         // bottom of the part of the screen the keyboard leaves
