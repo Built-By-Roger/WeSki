@@ -8,7 +8,7 @@
 //   node tools/store/video_compose.mjs design/store/.video/music.wav     (captions, joins, end card, sound: design/store/video/)
 //
 // Script (owner, 2026-12-02): the app's own start screen dives into Stowe; a group is created and the crew joins; the
-// crew live on the map (on the music's drop); finding Maya and skiing the route to her; the meeting point; the logo.
+// crew live on the map (on the music's drop); finding Maya and skiing the route to her; your ski day tracked live; the logo.
 // Scene lengths are whole bars of the music (a bar is 1.924 s, BAR), so every cut lands on a bar line: the cut to the
 // live map is the drop. Each scene keeps EXTRA frames past its end, for the cross-fade into the next one. Taps are
 // recorded (frame and place) so the finished video can show a touch where the "finger" went down.
@@ -18,7 +18,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { CREW, Friend, path as route, latLon, resort } from './crew.mjs';
+import { CREW, Friend, path as route, latLon, resort, skiDay } from './crew.mjs';
 import { INSETS } from './frame.mjs';
 import { Router } from '../../src/routing.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -35,13 +35,14 @@ const bars = (n) => Math.round(n * BAR * FPS);
  * captions (*teal*): pos top or bottom, from/to in the scene's own frames.
  */
 export const SCENES = {
-  open: { frames: Math.round((DROP - 3 * BAR) * FPS), at: '08:58', caps: [] },
-  group: { frames: bars(3), at: '09:02', caps: [{ caption: 'Start a group *in seconds*', sub: 'Share the code, your crew joins', pos: 'top', shade: 520 }] },
-  crew: { frames: bars(3), at: '10:24', cut: true, caps: [{ caption: 'See your whole crew, *live*', sub: 'Everyone on one 3D map', pos: 'bottom' }] },
+  open: { frames: Math.round((DROP - 2 * BAR) * FPS), at: '08:58', caps: [] },
+  group: { frames: bars(2), at: '09:02', caps: [{ caption: 'Start a group *in seconds*', sub: 'Share the code, your crew joins', pos: 'top', shade: 520 }] },
+  crew: { frames: bars(2), at: '10:24', cut: true, caps: [{ caption: 'See your whole crew, *live*', sub: 'Everyone on one 3D map', pos: 'bottom' }] },
   friend: { frames: bars(4), at: '11:41', caps: [
     { caption: 'Find them *in seconds*', sub: 'Tap a friend to see where they are', pos: 'top', to: bars(2) - 6 },
     { caption: 'Directions at *your level*', sub: 'Blue runs only? It keeps you on them', pos: 'bottom', from: bars(2) + 2 }] },
-  meet: { frames: bars(2), at: '12:06', caps: [{ caption: 'Meet up, *no texts*', sub: 'One meeting point for the whole group', pos: 'top' }] },
+  // pace: the app's clock runs this many times faster than the video, so a run's numbers visibly count up
+  stats: { frames: bars(3), at: '12:20', pace: 3, caps: [{ caption: 'Your ski day, *tracked*', sub: 'Speed, vertical and every run as you ski', pos: 'top', shade: 560 }] },
 };
 /** The end card (drawn by video_compose.mjs): the last bar of the music and its ring-out. */
 export const END_FRAMES = Math.round(29.8 * FPS) - Object.values(SCENES).reduce((n, s) => n + s.frames, 0);
@@ -162,7 +163,7 @@ async function record(c, fr, plan, step = async () => {}) {
     if (plan.you && f % 3 === 0) await where(c, plan.you.pos(t));
     if (f % 2 === 0) for (const k of Object.keys(fr)) if (plan[k]) fr[k].at(plan[k].pos(t), { speed: plan[k].speed, lift: plan[k].kind === 'lift' });
     await step(f, t);
-    await c.page.clock.runFor(1000 / FPS);
+    await c.page.clock.runFor((1000 / FPS) * (SCENES[c.scene].pace || 1));
     await c.page.screenshot({ path: path.join(dir, `${String(f).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 94 });
   }
   const time = await c.page.evaluate(() => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/ ?[AP]M$/, ''));
@@ -176,12 +177,18 @@ const SCENE_RUN = {
   // The app's start screen: SkiWithMe over the globe; Stowe (last visited, first in the list) is picked, Ski Here, and
   // the globe flies in and dives onto the mountain.
   async open() {
-    const c = await phone('open', '/', { store: { lastResort: 'stowe' } });
+    // contribAsked: the map-help question was answered on an earlier day (it would cover the map otherwise)
+    const c = await phone('open', '/', { store: { lastResort: 'stowe', contribAsked: false } });
+    await where(c, route('trail', 'Lower West Run', { from: 150, speed: 0 }).pos(0));
     await c.page.waitForSelector('[data-act="pick-resort"][data-id="stowe"]', { timeout: 60000 });
     await c.page.waitForTimeout(12000);
     await record(c, {}, {}, async (f) => {
-      if (f === 14) await tapEl(c, f, '[data-act="pick-resort"][data-id="stowe"]');
-      if (f === 36) await tapEl(c, f, '[data-act="ski-here"][data-id="stowe"]');
+      if (f === 8) await tapEl(c, f, '[data-act="pick-resort"][data-id="stowe"]');
+      if (f === 24) await tapEl(c, f, '[data-act="ski-here"][data-id="stowe"]');
+      // as the map's buttons come in, the location button turns GPS on (the pill shows the elevation instead of
+      // "GPS off"); the scene stays on the whole mountain rather than gliding in to you
+      if (f === 139) await tapEl(c, f, '#elev');
+      if (f >= 139) await c.page.evaluate(() => { window.__map.camGo = null; });
     });
     await done(c);
   },
@@ -192,10 +199,10 @@ const SCENE_RUN = {
     await gpsOn(c, plan.you.pos(0));
     const fr = {}; let code = null;
     await record(c, fr, plan, async (f) => {
-      if (f === 8) await tapEl(c, f, '#tabs [data-tab="group"]');
-      if (f === 30) await tapEl(c, f, '[data-act="create-group"]');
-      if (!code && f > 30) code = (await c.page.textContent('.bigcode').catch(() => null))?.trim() || null;
-      for (const [n, at] of [['maya', 62], ['sam', 84], ['jo', 106]]) {
+      if (f === 6) await tapEl(c, f, '#tabs [data-tab="group"]');
+      if (f === 20) await tapEl(c, f, '[data-act="create-group"]');
+      if (!code && f > 20) code = (await c.page.textContent('.bigcode').catch(() => null))?.trim() || null;
+      for (const [n, at] of [['maya', 42], ['sam', 58], ['jo', 74]]) {
         if (f === at && code) { fr[n] = new Friend(CREW[n], GROUPS); await fr[n].join(code); fr[n].at(route('trail', 'Lower Smugglers', { from: 200, speed: 0 }).pos(0)); }
       }
     });
@@ -248,32 +255,45 @@ const SCENE_RUN = {
     await record(c, fr, plan, async (f) => {
       await view(c.page, camAt(camOf(f)));
       if (f === 16) { const [sx, sy] = await screenOf(c.page, mayaAt.x, mayaAt.y, 4); await tap(c, f, sx, sy); }
-      if (f === 58) await tapEl(c, f, `[data-act="nav-friend"][data-id="${CREW.maya.id}"]`);
+      // the app glides the camera to the route; here the scene's own camera carries on instead
+      if (f === 58) { await tapEl(c, f, `[data-act="nav-friend"][data-id="${CREW.maya.id}"]`); await c.page.evaluate(() => { window.__map.camGo = null; }); await view(c.page, camAt(camOf(f))); }
     });
     await done(c, fr);
   },
   // Maya sets the lodge as the meeting point; everyone skis in; its card opens.
-  async meet() {
-    const c = await phone('meet', '/?skip=stowe'); await mapReady(c.page);
-    const lodge = resort.pois.find((p) => p.name === 'The Lodge at Spruce Peak');
-    const plan = {
-      you: route('trail', 'Slalom Hill', { from: 120, speed: 6 }),
-      maya: { kind: 'trail', speed: 0, pos: () => ({ x: lodge.x + 18, y: lodge.y + 40, heading: Math.PI }) },
-      sam: route('trail', 'West Slope', { from: 150, speed: 7 }),
-      jo: route('trail', 'West Slope', { from: 128, speed: 7, offset: [12, 4] }),
-    };
-    await gpsOn(c, plan.you.pos(-WARM));
-    const fr = await crew(c, ['maya', 'sam', 'jo']);
-    fr.maya.meet(lodge.x, lodge.y, lodge.name);
-    await play(c, fr, plan, WARM);
-    const ang = (Math.atan2(-120, 600) * 180) / Math.PI;
-    const a = [lodge.x - 40, lodge.y + 230, 900, ang - 8, 28], b = [lodge.x - 40, lodge.y + 190, 720, ang, 25];
-    await view(c.page, camAt(a));
-    await record(c, fr, plan, async (f) => {
-      await view(c.page, camAt(mix(a, b, ease(f / (SCENES.meet.frames + EXTRA)))));
-      if (f === 26) { const [sx, sy] = await screenOf(c.page, lodge.x, lodge.y, 6); await tap(c, f, sx, sy); }
-    });
-    await done(c, fr);
+  // Your ski day: a morning of laps already tracked; you ski the next run while the Stats screen counts it live
+  // (the app's clock runs at SCENES.stats.pace times the video's, so speed and vertical visibly climb).
+  async stats() {
+    const morning = skiDay(10), t0 = at(SCENES.stats.at).getTime() - morning.length * 4000 - 30000;
+    const c = await phone('stats', '/?skip=stowe', { time: new Date(t0) }); await mapReady(c.page);
+    // the morning ends at the top of the gondola; the run filmed is the blue way back down from there
+    const top = resort.pois.find((p) => p.name === 'Gondola Skyride (top)'), base = resort.pois.find((p) => p.name === 'Gondola Skyride (base)');
+    const res = new Router(resort).route({ x: top.x, y: top.y }, { x: base.x, y: base.y }, { maxDiff: 1 });
+    const way = []; for (let k = 0; k < res.pts.length; k += 2) way.push([res.pts[k], res.pts[k + 1]]);
+    const pace = SCENES.stats.pace, v = 11;
+    const youAt = (t) => { const T = Math.max(0, t) * pace; return alongLine(way, 60 + v * T + 9 * Math.sin(T * 0.35)); };
+    await gpsOn(c, morning[0]);
+    await c.page.click('#tabs [data-tab="track"]'); await c.page.waitForTimeout(800);
+    await c.page.click('[data-act="start-track"]'); await c.page.waitForTimeout(800);
+    let tt = await c.page.evaluate(() => Date.now());
+    for (const p of morning) { tt += 4000; await c.page.clock.setSystemTime(tt); await where(c, p); await c.page.waitForTimeout(20); }
+    // the walk over to the top of the run, then a few seconds standing there
+    for (let i = 0; i < 6; i++) { tt += 4000; await c.page.clock.setSystemTime(tt); await where(c, youAt(-1)); await c.page.waitForTimeout(40); }
+    await c.page.waitForTimeout(1500);
+    const plan = { you: { kind: 'trail', speed: v, pos: youAt } };
+    const camOf = (f) => { const p = youAt(f / FPS), b = youAt(f / FPS - 0.6); const h = (Math.atan2(p.x - b.x, p.y - b.y) * 180) / Math.PI;
+      return [p.x, p.y, 520, h + 180 + 12, 30]; };
+    const cams = []; for (let f = 0; f < SCENES.stats.frames + EXTRA; f++) cams.push(camOf(f));
+    for (let i = 1; i < cams.length; i++) cams[i][3] = cams[i - 1][3] + ((((cams[i][3] - cams[i - 1][3]) % 360) + 540) % 360) - 180;   // no jumps at ±180°
+    // smooth the camera's direction over a second so it never swings with the run's bends
+    const smooth = cams.map((_, i) => { const w = cams.slice(Math.max(0, i - 30), i + 30); return cams[i].map((x, j) => (j === 3 ? w.reduce((n, q) => n + q[3], 0) / w.length : x)); });
+    // the Stats panel at the app's shorter panel height, so the run shows above it
+    await c.page.addStyleTag({ content: '#sheet { max-height: calc(var(--app-h) * .46) !important; }' });
+    // and the camera's picture moved up to match: you sit in the middle of the map left above the panel
+    await c.page.evaluate(() => { const m = window.__map, w = window.innerWidth, h = window.innerHeight; m.cam3.setViewOffset(w, h, 0, h * 0.15, w, h); m.cam3.updateProjectionMatrix(); });
+    await view(c.page, camAt(smooth[0]));
+    await record(c, {}, plan, async (f) => view(c.page, camAt(smooth[f])));
+    await done(c);
   },
 };
 

@@ -16,9 +16,8 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { CREW, Friend, path as route, latLon, resort } from './crew.mjs';
+import { CREW, Friend, path as route, latLon, resort, skiDay } from './crew.mjs';
 import { pictureHtml, LAYOUTS, INSETS } from './frame.mjs';
-import { Router } from '../../src/routing.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const ORIGIN = process.env.SHOTS_ORIGIN || 'http://localhost:5311', GROUPS = process.env.SHOTS_GROUPS || 'http://127.0.0.1:8787';
@@ -286,43 +285,6 @@ const SCENE_RUN = {
   },
 };
 
-/** A ski day of blue laps from the Spruce Peak base: every 4 s of the day, where the skier is. */
-function skiDay() {
-  const r = new Router(resort), out = [];
-  const spot = (name) => resort.pois.find((p) => p.name === name);
-  const stops = ['Sunny Spruce Quad (base)', 'FourRunner Quad (top)', 'FourRunner Quad (base)', 'FourRunner Quad (top)', 'FourRunner Quad (base)',
-    'FourRunner Quad (top)', 'FourRunner Quad (base)', 'Gondola Skyride (base)', 'Gondola Skyride (top)', 'Gondola Skyride (base)', 'Gondola Skyride (top)', 'Gondola Skyride (base)', 'Sunny Spruce Quad (top)', 'Sunny Spruce Quad (base)', 'Sunny Spruce Quad (top)', 'Sunny Spruce Quad (base)', 'Sunny Spruce Quad (top)', 'The Lodge at Spruce Peak']
-    .map((n) => n.endsWith('(top)') && !spot(n) ? spot(n.replace('(top)', '(base)')) : spot(n)).filter(Boolean);
-  let fast = 0;
-  for (let i = 1; i < stops.length; i++) {
-    const res = r.route({ x: stops[i - 1].x, y: stops[i - 1].y }, { x: stops[i].x, y: stops[i].y }, { maxDiff: 1 });
-    if (!res?.ok) continue;
-    for (const s of res.steps) {
-      const pts = []; for (let k = 0; k < res.pts.length; k += 2) pts.push([res.pts[k], res.pts[k + 1]]);
-      const leg = pts.slice(s.i0 / 2);
-      let len = s.dist, d = 0;
-      if (s.kind === 'lift') {
-        const lift = resort.lifts[s.ref], v = lift.len / (lift.dur || lift.len / 4);
-        for (let w = 0; w < 120; w += 4) out.push(along(leg, 0, 1.5));      // the line at the bottom
-        while (d < len) { out.push(along(leg, d)); d += v * 4; }
-      } else {
-        fast++;
-        const top = s.kind === 'walk' ? 1.1 : 8 + (fast % 3) * 2.2;
-        while (d < len) { const v = s.kind === 'walk' ? top : top * (0.75 + 0.35 * Math.sin(d / 90)); out.push(along(leg, d)); d += v * 4; }
-      }
-    }
-  }
-  return out;
-}
-function along(pts, d, jitter = 0) {
-  let left = d;
-  for (let i = 1; i < pts.length; i++) {
-    const L = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-    if (left <= L) { const f = L ? left / L : 0; return { x: pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f + (Math.random() - 0.5) * jitter, y: pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f + (Math.random() - 0.5) * jitter }; }
-    left -= L;
-  }
-  const p = pts[pts.length - 1]; return { x: p[0], y: p[1] };
-}
 
 if (!flags.includes('--compose')) for (const dev of sets) for (const name of ORDER.filter(want)) await SCENE_RUN[name](dev);   // --compose: frame the screens already taken
 
