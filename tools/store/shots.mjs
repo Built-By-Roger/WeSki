@@ -28,7 +28,7 @@ const DEVICES = {
   iphone: { w: 440, h: 956, scale: 3, phone: 'iphone' },       // iPhone 6.9"
   google: { w: 412, h: 915, scale: 2.625, phone: 'android' },  // a Pixel-sized Android phone
   tablet7: { w: 600, h: 960, scale: 2, phone: 'tablet' },
-  tablet10: { w: 800, h: 1280, scale: 2, phone: 'tablet' },
+  tablet10: { w: 600, h: 960, scale: 8 / 3, phone: 'tablet' },   // at 800 px wide the app keeps a phone-width column; a denser screen shows the tablet layout
 };
 /** Caption (*teal*), the small line under it, and the time of day the scene happens. */
 const SCENES = {
@@ -39,7 +39,7 @@ const SCENES = {
   stats: { caption: 'Every run, every foot of *vertical*', sub: 'Your ski day, tracked', at: '15:52' },
   map: { caption: 'Know every run *before* you drop in', sub: 'Real terrain and every run’s rating', at: '11:08' },
   weather: { caption: 'Fresh snow overnight? *You’ll know first*', sub: 'Summit and base weather, radar in the US', at: null },   // the live radar is stamped with the real time
-  forecast: { caption: 'Pick the *best day* for your trip', sub: 'Ski-day scores for every mountain', at: '19:45' },
+  forecast: { caption: 'Pick the *best day* for your trip', sub: 'Ski-day scores for every mountain', at: null },   // live scores: a made-up time could fall on another day
 };
 const ORDER = Object.keys(SCENES);
 const WATCH = [
@@ -99,6 +99,15 @@ const mapReady = async (page) => {
   await page.waitForTimeout(3000);
 };
 const where = async (c, p) => { const [latitude, longitude] = latLon(p.x, p.y); await c.context.setGeolocation({ latitude, longitude, accuracy: 5 }); };
+/** Until the header shows a GPS fix (the first fix sometimes comes late): set the position again and wait. */
+async function fixed(c, p) {
+  // the app shows "Finding GPS" again when fixes stop coming, and a standing phone sends none: keep them coming
+  for (let i = 0; i < 8; i++) {
+    await where(c, { ...p, x: p.x + (i % 2) * 0.6 }); await c.page.waitForTimeout(1000);
+    if (i >= 3 && !/Finding/.test(await c.page.textContent('#elev'))) return;
+  }
+  console.log('  no GPS fix shown');
+}
 /** Turn on location at a point (the elevation chip asks for it) and say no to map help, as a first-time skier would. */
 async function gpsOn(c, p) {
   await where(c, p);
@@ -257,21 +266,22 @@ const SCENE_RUN = {
     const [mx, my, md, max, may, mp] = (process.env.MAPVIEW || '1500,2750,3300,1000,-350,32').split(',').map(Number);
     await view(c.page, [mx, my], dev.startsWith('tablet') ? md * 1.15 : md, [max, may], mp);
     await c.page.waitForTimeout(8000);
+    await fixed(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
     await take(c, 'map'); await done(c);
   },
   async weather(dev) {
     const c = await phone(dev, 'weather', '/?skip=stowe'); await mapReady(c.page);
     await gpsOn(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
-    if (process.env.DBG) console.log('elev after gps:', await c.page.textContent('#elev'));
     await c.page.click('[data-act="weather"]'); await c.page.waitForSelector('.wx-hero', { timeout: 30000 });
     await c.page.waitForTimeout(9000);
-    if (process.env.DBG) console.log('elev at shot:', await c.page.textContent('#elev'));
+    await fixed(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
     await take(c, 'weather'); await done(c);
   },
   async forecast(dev) {
     const c = await phone(dev, 'forecast', '/?skip=stowe', { store: { fcList: WATCH } }); await mapReady(c.page);
     await gpsOn(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
     await c.page.click('#tabs [data-tab="forecast"]'); await c.page.waitForTimeout(15000);
+    await fixed(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
     await take(c, 'forecast'); await done(c);
   },
 };
@@ -314,7 +324,7 @@ function along(pts, d, jitter = 0) {
   const p = pts[pts.length - 1]; return { x: p[0], y: p[1] };
 }
 
-for (const dev of sets) for (const name of ORDER.filter(want)) await SCENE_RUN[name](dev);
+if (!flags.includes('--compose')) for (const dev of sets) for (const name of ORDER.filter(want)) await SCENE_RUN[name](dev);   // --compose: frame the screens already taken
 
 // ---- the finished pictures
 if (!flags.includes('--raw')) {
@@ -328,7 +338,7 @@ if (!flags.includes('--raw')) {
       const { time } = JSON.parse(readFileSync(path.join(dir, name + '.json'), 'utf8'));
       const shot = 'data:image/png;base64,' + readFileSync(file).toString('base64');
       const { html, W, H } = pictureHtml({ layout, shot, cw: D.w, ch: D.h, caption: SCENES[name].caption, sub: SCENES[name].sub, time });
-      const page = await font.newPage({ viewport: { width: W, height: H } });
+      const page = await font.newPage(); await page.setViewportSize({ width: W, height: H });
       await page.setContent(html); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(300);
       const pre = dev.startsWith('tablet') ? dev + '-' : '';
       const dest = path.join(out, `${pre}${ORDER.indexOf(name) + 1}-${name}.jpg`);
