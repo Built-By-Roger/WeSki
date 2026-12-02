@@ -795,4 +795,5 @@ export default {
   1800: '此 Google 账号没有可恢复的购买。',
   1801: '在 Android 应用中购买的 Season 通行证需在 Google Play → 付款和订阅 → 订阅 中取消。Google 会按法律要求保留其付款记录。',
   1802: '应用审核访问权限',
+  1803: 'SkiWithMe 的通知已关闭，因此在后台记录时 Android 不会显示任何内容。记录仍会继续。如需显示，请打开 设置 → 应用 → SkiWithMe → 通知。',
 };

@@ -1302,4 +1302,5 @@ export default {
   1800: 'No purchases to restore for this Google account.',
   1801: 'A Season Pass bought in the Android app is cancelled in Google Play → Payments & subscriptions → Subscriptions. Google keeps its payment records as the law requires.',
   1802: 'App review access',
+  1803: 'Notifications are off for SkiWithMe, so Android shows nothing while it records in the background. Tracking still works. To see it, open Settings → Apps → SkiWithMe → Notifications.',
 };

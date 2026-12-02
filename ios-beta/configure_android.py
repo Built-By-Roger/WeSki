@@ -44,6 +44,62 @@ text = strings.read_text()
 assert "</resources>" in text
 strings.write_text(text.replace("</resources>", '    <string name="capacitor_background_geolocation_notification_channel_name">Ski session tracking</string>\n</resources>'))
 
+# Notification permission (#278). The tracking plugin shows "Recording your ski session" while it records in the
+# background, but from Android 13 an app's notifications are off until it asks, and the plugin never asks. A tiny
+# plugin of our own asks (ios-beta/native.js calls it when background tracking starts) and says whether they are on.
+java = app / "src/main/java/app/builtbyroger/skiwithme"
+activity = java / "MainActivity.java"
+text = activity.read_text()
+assert text.count("public class MainActivity extends BridgeActivity {}") == 1, "MainActivity has changed shape"
+activity.write_text(text.replace("import com.getcapacitor.BridgeActivity;", "import android.os.Bundle;\nimport com.getcapacitor.BridgeActivity;").replace(
+    "public class MainActivity extends BridgeActivity {}", """public class MainActivity extends BridgeActivity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(TrackingNoticePlugin.class);
+        super.onCreate(savedInstanceState);
+    }
+}"""))
+(java / "TrackingNoticePlugin.java").write_text("""package app.builtbyroger.skiwithme;
+
+import android.Manifest;
+import android.os.Build;
+import androidx.core.app.NotificationManagerCompat;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.PermissionState;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
+
+/** Asks for permission to show notifications (Android 13+), so the background tracking notification is seen. */
+@CapacitorPlugin(name = "TrackingNotice", permissions = {
+    @Permission(alias = "notifications", strings = { Manifest.permission.POST_NOTIFICATIONS })
+})
+public class TrackingNoticePlugin extends Plugin {
+    @PluginMethod
+    public void ask(PluginCall call) {
+        if (Build.VERSION.SDK_INT < 33 || getPermissionState("notifications") == PermissionState.GRANTED) {
+            answer(call);
+        } else {
+            requestPermissionForAlias("notifications", call, "answered");
+        }
+    }
+
+    @PermissionCallback
+    private void answered(PluginCall call) {
+        answer(call);
+    }
+
+    private void answer(PluginCall call) {
+        JSObject result = new JSObject();
+        result.put("enabled", NotificationManagerCompat.from(getContext()).areNotificationsEnabled());
+        call.resolve(result);
+    }
+}
+""")
+
 background = res / "values/ic_launcher_background.xml"
 text, n = re.subn(r"#[0-9A-Fa-f]{6,8}", NAVY, background.read_text())
 assert n == 1, "launcher background colour not found"

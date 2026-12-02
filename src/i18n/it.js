@@ -795,4 +795,5 @@ export default {
   1800: 'Nessun acquisto da ripristinare per questo account Google.',
   1801: 'Un Season Pass acquistato nell’app Android si annulla in Google Play → Pagamenti e abbonamenti → Abbonamenti. Google conserva i propri dati di pagamento come richiesto dalla legge.',
   1802: 'Accesso per la revisione dell’app',
+  1803: 'Le notifiche di SkiWithMe sono disattivate, quindi Android non mostra nulla mentre registra in background. Il tracciamento funziona comunque. Per vederla, apri Impostazioni → App → SkiWithMe → Notifiche.',
 };
