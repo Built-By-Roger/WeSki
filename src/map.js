@@ -197,9 +197,10 @@ export class SkiMap {
     this.cam3.position.set(mid.x - this.up2.x * back * 0.8, c.target.y + back * 0.6, mid.z - this.up2.z * back * 0.8);
     c.update();
 
-    r.domElement.addEventListener('pointerdown', () => { this.lastInput = performance.now(); });
+    // a finger on the map takes over from a camera glide (see glideTo)
+    r.domElement.addEventListener('pointerdown', () => { this.lastInput = performance.now(); this.camGo = null; });
     r.domElement.addEventListener('pointermove', () => { this.lastInput = performance.now(); });
-    r.domElement.addEventListener('wheel', () => { this.lastInput = performance.now(); }, { passive: true });
+    r.domElement.addEventListener('wheel', () => { this.lastInput = performance.now(); this.camGo = null; }, { passive: true });
     this.bind2D();
     this.bindTap();
     this.resize();
@@ -1685,8 +1686,18 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     if (this.mode === '2d') { this.center2.copy(p); this.zoom2 = Math.max(this.zoom2, 0.35); this.clamp2(); return; }
     const c = this.controls, off = this.cam3.position.clone().sub(c.target);
     if (off.length() > dist * 2.5 || off.length() < dist * 0.3) off.setLength(dist);
-    c.target.copy(p);
-    this.cam3.position.copy(p).add(off);
+    this.glideTo(p, p.clone().add(off));
+  }
+
+  /** Move the 3D camera to look at `target` from `pos` in a short smooth glide (a jump for people who ask their phone
+   *  for less motion). Touching the map stops it where it is. */
+  glideTo(target, pos, seconds = 0.8) {
+    const c = this.controls;
+    if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches || this.mode !== '3d') {
+      this.camGo = null; c.target.copy(target); this.cam3.position.copy(pos); return;
+    }
+    this.camGo = { t: 0, dur: seconds, t0: c.target.clone(), p0: this.cam3.position.clone(), t1: target.clone(), p1: pos.clone() };
+    this.needsRender = true;
   }
 
   /** Fit a flat polyline (e.g. a route or a track) in view. */
@@ -1698,7 +1709,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     else {
       const p = this.world((x0 + x1) / 2, (y0 + y1) / 2, 0), c = this.controls;
       const off = this.cam3.position.clone().sub(c.target).setLength(Math.min(9000, span * 1.9 + 300));
-      c.target.copy(p); this.cam3.position.copy(p).add(off);
+      this.glideTo(p, p.clone().add(off));
     }
   }
 
@@ -1938,6 +1949,14 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
         f.resolve();
       }
     } else if (this.mode === '3d') {
+      const g = this.camGo;
+      if (g) {
+        g.t = Math.min(1, g.t + (this.dt || 0.016) / g.dur);
+        const k = g.t < 0.5 ? 4 * g.t ** 3 : 1 - Math.pow(-2 * g.t + 2, 3) / 2;
+        c.target.lerpVectors(g.t0, g.t1, k); this.cam3.position.lerpVectors(g.p0, g.p1, k);
+        this.lastCameraMove = performance.now(); this.needsRender = true;
+        if (g.t >= 1) this.camGo = null;
+      }
       c.update();
       // keep the orbit target on the snow and the camera above the terrain
       const tx = Math.min(this.geo.W / 2, Math.max(-this.geo.W / 2, c.target.x)), tz = Math.min(this.geo.H / 2, Math.max(-this.geo.H / 2, c.target.z));
