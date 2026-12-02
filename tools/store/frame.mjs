@@ -17,15 +17,15 @@ export const LAYOUTS = {
 
 const peaks = (W, H) => {
   // two rows of low-poly ridges, the far one lighter, with snow on the tips (as in the feature graphic)
-  const far = `M0 ${H * 0.80} L${W * 0.12} ${H * 0.73} L${W * 0.22} ${H * 0.77} L${W * 0.36} ${H * 0.69} L${W * 0.5} ${H * 0.76} L${W * 0.63} ${H * 0.70} L${W * 0.78} ${H * 0.765} L${W * 0.9} ${H * 0.72} L${W} ${H * 0.76} L${W} ${H} L0 ${H} Z`;
-  const near = `M0 ${H * 0.86} L${W * 0.18} ${H * 0.81} L${W * 0.3} ${H * 0.85} L${W * 0.46} ${H * 0.79} L${W * 0.6} ${H * 0.845} L${W * 0.76} ${H * 0.80} L${W * 0.88} ${H * 0.84} L${W} ${H * 0.815} L${W} ${H} L0 ${H} Z`;
+  const far = `M0 ${H * 0.68} L${W * 0.12} ${H * 0.61} L${W * 0.22} ${H * 0.65} L${W * 0.36} ${H * 0.57} L${W * 0.5} ${H * 0.64} L${W * 0.63} ${H * 0.58} L${W * 0.78} ${H * 0.645} L${W * 0.9} ${H * 0.6} L${W} ${H * 0.64} L${W} ${H} L0 ${H} Z`;
+  const near = `M0 ${H * 0.74} L${W * 0.18} ${H * 0.69} L${W * 0.3} ${H * 0.73} L${W * 0.46} ${H * 0.67} L${W * 0.6} ${H * 0.725} L${W * 0.76} ${H * 0.68} L${W * 0.88} ${H * 0.72} L${W} ${H * 0.695} L${W} ${H} L0 ${H} Z`;
   const cap = (x, y, s) => `M${x - s} ${y + s * 0.8} L${x} ${y} L${x + s} ${y + s * 0.8} L${x + s * 0.4} ${y + s * 0.6} L${x} ${y + s * 0.9} L${x - s * 0.4} ${y + s * 0.6} Z`;
   const s = W * 0.035;
   return `<svg class="peaks" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
     <path d="${far}" fill="#0b2a4a"/>
-    <path d="${cap(W * 0.36, H * 0.69, s)} ${cap(W * 0.63, H * 0.70, s * 0.85)} ${cap(W * 0.12, H * 0.73, s * 0.7)} ${cap(W * 0.9, H * 0.72, s * 0.75)}" fill="#c9dcef" opacity=".55"/>
+    <path d="${cap(W * 0.36, H * 0.57, s)} ${cap(W * 0.63, H * 0.58, s * 0.85)} ${cap(W * 0.12, H * 0.61, s * 0.7)} ${cap(W * 0.9, H * 0.6, s * 0.75)}" fill="#c9dcef" opacity=".55"/>
     <path d="${near}" fill="#081d36"/>
-    <path d="${cap(W * 0.46, H * 0.79, s * 0.8)} ${cap(W * 0.76, H * 0.80, s * 0.7)} ${cap(W * 0.18, H * 0.81, s * 0.6)}" fill="#c9dcef" opacity=".35"/>
+    <path d="${cap(W * 0.46, H * 0.67, s * 0.8)} ${cap(W * 0.76, H * 0.68, s * 0.7)} ${cap(W * 0.18, H * 0.69, s * 0.6)}" fill="#c9dcef" opacity=".35"/>
   </svg>`;
 };
 
