@@ -73,6 +73,15 @@ jobs:
             adb install "$RUNNER_TEMP/SkiWithMe-test.apk"
             node tools/android/record_location_video.mjs "$RUNNER_TEMP/video" || echo "RECORDER FAILED"
             adb logcat -d -s Capacitor:* Capacitor/Console:* chromium:* AndroidRuntime:E | tail -n 200 > "$RUNNER_TEMP/video/log.txt" || true
+      - name: Keep the video in R2 for the session to collect (tmp/play-video/, not served by the app)
+        if: always()
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          KIND: ${{ (github.event.inputs.group || vars.PLAY_VIDEO_GROUP) && 'group' || 'solo' }}
+        run: |
+          f="$RUNNER_TEMP/video/SkiWithMe-location-video.mp4"
+          if [ -f "$f" ]; then npx --no-install wrangler r2 object put "skiwithme-maps/tmp/play-video/$KIND-${{ github.run_id }}.mp4" --file "$f" --content-type video/mp4 --remote; fi
       - uses: actions/upload-artifact@v7
         if: always()
         with:
