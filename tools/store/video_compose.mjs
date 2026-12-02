@@ -5,7 +5,7 @@
 //   design/store/video/youtube.mp4        1920 x 1080, for the YouTube link on Google Play: the same screen beside the caption
 //
 //   node tools/store/video_compose.mjs <music.wav> [portrait|landscape]
-/* global document */
+/* global window, document */
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
@@ -30,12 +30,11 @@ function captionsOf(k) {
   const s = SCENES[k], n = s.frames, list = [];
   if (!s.caption) return list;
   const two = s.caption2;
-  list.push({ from: 4, to: two ? two.from - 8 : n + XF - 2, caption: s.caption, sub: s.sub, pos: 'top' });
+  list.push({ from: 4, to: two ? two.from - 8 : n + XF - 2, caption: s.caption, sub: s.sub, pos: s.pos || 'top' });
   if (two) list.push({ from: two.from, to: n + XF - 2, caption: two.caption, sub: two.sub, pos: 'bottom' });
   return list;
 }
 const ease = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));
-const rich = (s) => s.replace(/\*([^*]+)\*/g, '<b>$1</b>');
 
 const statusBar = (time) => `<div class="sb"><span>${time}</span><svg viewBox="0 0 96 22"><g fill="#fff">
   <rect x="0" y="14" width="4" height="7" rx="1"/><rect x="6" y="10" width="4" height="11" rx="1"/><rect x="12" y="6" width="4" height="15" rx="1"/><rect x="18" y="2" width="4" height="19" rx="1"/>
@@ -67,13 +66,13 @@ function pageHtml(land) {
     .sb svg { height: ${16 * SCALE * k}px; }
     .shade { position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none; }
     .shade.top { top: 0; height: 760px; background: linear-gradient(#010c1bf2 0%, #010c1be0 38%, #010c1b99 62%, #010c1b00 100%); }
-    .shade.bottom { bottom: 0; height: 900px; background: linear-gradient(#010c1b00 0%, #010c1bcc 40%, #010c1bf0 70%, #010c1bf5 100%); }
+    .shade.bottom { bottom: 0; height: 700px; background: linear-gradient(#010c1b00 0%, #010c1bcc 40%, #010c1bf0 70%, #010c1bf5 100%); }
     .cap { position: absolute; left: 56px; right: 56px; text-align: center; z-index: 4; }
-    .cap h1 { margin: 0; font: 74px/1.08 Bowlby, sans-serif; color: #fff; text-shadow: 0 4px 0 #0b3c5d, 0 6px 30px #000a; }
+    .cap h1 { margin: 0; text-wrap: balance; font: 64px/1.1 Bowlby, sans-serif; color: #fff; text-shadow: 0 4px 0 #0b3c5d, 0 6px 30px #000a; }
     .cap h1 b, .lcap h1 b { color: #2ee6c5; font-weight: 400; }
     .cap p { margin: 14px 0 0; font: 500 34px/1.3 Inter, system-ui, sans-serif; color: #d3e2f1; text-shadow: 0 2px 12px #000c; }
     .lcap { position: absolute; left: 150px; width: ${1920 - sw - 190 - 150 - 90}px; top: 50%; z-index: 4; }
-    .lcap h1 { margin: 0; font: 96px/1.06 Bowlby, sans-serif; color: #fff; text-shadow: 0 5px 0 #0b3c5d; }
+    .lcap h1 { margin: 0; text-wrap: balance; font: 96px/1.06 Bowlby, sans-serif; color: #fff; text-shadow: 0 5px 0 #0b3c5d; }
     .lcap p { margin: 26px 0 0; font: 500 40px/1.3 Inter, system-ui, sans-serif; color: #b9cde3; }
     .brand { position: absolute; left: 150px; bottom: 70px; font: 34px Bowlby, sans-serif; color: #ffffffd0; letter-spacing: .01em; z-index: 4; }
     .ring { position: absolute; border-radius: 50%; z-index: 5; transform: translate(-50%, -50%); box-sizing: border-box; }

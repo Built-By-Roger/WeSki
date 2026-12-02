@@ -103,6 +103,23 @@ Jo) are made up; the weather and forecast are the real ones from the day the pic
 the app running in a desktop browser at phone size, not on a phone. Retake them when the look of the app changes (the
 commands are at the top of `tools/store/shots.mjs`).
 
+**Video** (made 2026-12-02 by `tools/store/video.mjs` and `tools/store/video_compose.mjs`; the files are not in git,
+make them again with the commands at the top of `video.mjs`):
+
+- `design/store/video/app-preview.mp4`: 886 × 1920, 25.7 s, 30 fps, H.264 with AAC 256 kb/s stereo. App Store Connect →
+  the 6.9" iPhone slot → App Previews. Apple's rules: 15 to 30 s, only the app's own screens (captions laid over them
+  are allowed, no device frames, no hands). The app fills the screen; the captions sit over it.
+- `design/store/video/youtube.mp4`: 1920 × 1080, the same scenes beside the caption. Upload it to YouTube (public or
+  unlisted, not age-restricted, ads off) and paste the link in Play Console → Store listing → Video. Google's rules: no
+  prices, "free", "best" or "download now" in the video; it has none.
+
+Scenes, in order: the crew live on the map at Stowe; the meeting point at the lodge; tapping Maya and getting
+directions to her on blue runs; the ski day's stats; the radar at Niseko (snow on the day it was taken); the start
+screen with the globe. Every frame is the real app, taken one frame at a time on a fake clock so movement is smooth;
+the skiers are the made-up crew. The music is the owner's own track (cleared for use), lengthened to 25.7 s by
+repeating part of its louder section: `design/store/music.m4a`. It was made in a desktop browser at phone size, not on
+a phone.
+
 ## What both stores ask about data
 
 The same facts, in each store's words. "Linked" means tied to the person's account or identity.

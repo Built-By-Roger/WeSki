@@ -4,9 +4,11 @@
 //   npx vite --port 5311 --strictPort            (the app; needs the map: node tools/maps_r2.mjs pull stowe)
 //   node tools/embed.mjs --none && npx wrangler dev --port 8787 --var PAYWALL:off     (a local group server)
 //   PW_CHROMIUM=/opt/pw-browsers/chromium node tools/store/video.mjs [scene,scene]     (raw frames: design/store/.video/)
-//   node tools/store/video_compose.mjs music.wav                                     (captions, joins, sound: design/store/video/)
+//   the radar scene runs at Niseko (node tools/maps_r2.mjs pull niseko-united); when the app's radar is newer than the
+//   live server's, answer it from the code: VIDEO_RUN=radar RADAR_MODULE=$PWD/worker/radar.js npx vite-node tools/store/video.mjs
+//   node tools/store/video_compose.mjs design/store/music.m4a                                    (captions, joins, sound: design/store/video/)
 //
-// Scenes run one after another in the order of SCENES, each for its number of frames at 30 a second (25.6 s in all,
+// Scenes run one after another in the order of SCENES, each for its number of frames at 30 a second (25.7 s in all,
 // the length of the music). Each scene also keeps EXTRA frames past its end, for the cross-fade into the next one.
 // Taps are recorded (frame and place) so the finished video can show a touch where the "finger" went down.
 /* global window, document */
@@ -18,6 +20,7 @@ import process from 'node:process';
 import { CREW, Friend, path as route, latLon, resort } from './crew.mjs';
 import { INSETS } from './frame.mjs';
 import { Router } from '../../src/routing.js';
+import { Geo } from '../../src/geo.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const ORIGIN = process.env.SHOTS_ORIGIN || 'http://localhost:5311', GROUPS = process.env.SHOTS_GROUPS || 'http://127.0.0.1:8787';
@@ -26,11 +29,11 @@ export const FPS = 30, EXTRA = 10;
 export const W = 443, H = 960, SCALE = 2;          // 886 x 1920: Apple's app preview size for 6.9" and 6.5" iPhones
 /** Frames each scene fills, the time on its clock, and its caption (*teal*). */
 export const SCENES = {
-  crew: { frames: 120, at: '10:24', caption: 'Ski *together*', sub: 'Your whole crew, live on a 3D map' },
+  crew: { frames: 120, at: '10:24', caption: 'Ski *together*', sub: 'Your whole crew, live on a 3D map', pos: 'bottom' },
   meet: { frames: 90, at: '12:06', caption: 'Meet up, *no texts*', sub: 'One meeting point for the group' },
   friend: { frames: 225, at: '13:41', caption: 'Find your *friends*', sub: 'Tap anyone to see where they are', caption2: { from: 92, caption: 'Directions at *your level*', sub: 'Blue runs only? It keeps you on them' } },
-  stats: { frames: 99, at: '15:52', caption: 'Every run, *tracked*', sub: 'Vertical, speed and laps' },
-  radar: { frames: 111, at: null, caption: 'Know when it *snows*', sub: 'Live radar and the next hours' },
+  stats: { frames: 99, at: '15:52', caption: 'Every run, *tracked*', sub: 'Vertical, speed and laps', pos: 'bottom' },
+  radar: { frames: 111, at: null, caption: 'Know when it *snows*', sub: 'Live radar and the next hours', pos: 'bottom' },
   globe: { frames: 127, at: '08:12', caption: null, sub: null },
 };
 const OUT = 'design/store/.video';
@@ -73,7 +76,12 @@ async function phone(scene, url, { store = {}, time = null } = {}) {
   page.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
   await page.clock.install({ time: time || (SCENES[scene].at ? at(SCENES[scene].at) : new Date()) });
   await page.route('**/api/weather**', live);
-  await page.route('**/api/radar**', live);
+  // RADAR_MODULE: a worker/radar.js to answer radar requests here (when the app is newer than the live server's radar)
+  await page.route('**/api/radar**', process.env.RADAR_MODULE ? async (r) => {
+    const { radarResponse } = await import(process.env.RADAR_MODULE);
+    const res = await radarResponse(new URL(r.request().url()));
+    r.fulfill({ status: res.status, contentType: res.headers.get('content-type') || 'application/json', body: Buffer.from(await res.arrayBuffer()) });
+  } : live);
   await page.goto(ORIGIN + url);
   return { context, page, scene, taps: [] };
 }
@@ -168,7 +176,7 @@ const SCENE_RUN = {
     await gpsOn(c, plan.you.pos(-WARM));
     const fr = await crew(c, ['maya', 'sam', 'jo']);
     await play(c, fr, plan, WARM);
-    const a = [2990, 3600, 820, 150, 19], b = [3000, 3640, 640, 136, 13];
+    const a = [2990, 3590, 860, 152, 19], b = [2995, 3610, 740, 140, 16];
     await view(c.page, camAt(a));
     await record(c, fr, plan, async (f) => view(c.page, camAt(mix(a, b, ease(f / (SCENES.crew.frames + EXTRA))))));
     await done(c, fr);
@@ -238,7 +246,7 @@ const SCENE_RUN = {
     await c.page.click('button:has-text("Skip")').catch(() => {});
     await c.page.waitForTimeout(2500);
     const room = await c.page.evaluate(() => { const b = document.querySelector('#sheet-body'); return b ? b.scrollHeight - b.clientHeight : 0; });
-    const to = Math.min(room, 420);
+    const to = Math.min(room, 150);
     await record(c, {}, {}, async (f) => {
       const k = ease((f - 30) / 70);
       await c.page.evaluate((y) => { const b = document.querySelector('#sheet-body'); if (b) b.scrollTop = y; }, Math.round(to * k));
@@ -247,8 +255,15 @@ const SCENE_RUN = {
   },
   // Mountain weather: the radar card plays the last 40 minutes and the forecast hours.
   async radar() {
-    const c = await phone('radar', '/?skip=stowe'); await mapReady(c.page);
-    await gpsOn(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
+    // at Niseko, where the radar shows snow more often than not in winter (Stowe's may be empty on the day)
+    const id = process.env.RADAR_AT || 'niseko-united';
+    const c = await phone('radar', `/?skip=${id}`); await mapReady(c.page);
+    const r = JSON.parse(readFileSync(`public/data/${id}/resort.json`, 'utf8')), g = new Geo(r, null), t = r.trails.filter((x) => !x.hide).sort((a, b) => b.len - a.len)[0];
+    const [latitude, longitude] = g.toLatLon(t.pts[0], t.pts[1]);
+    await c.context.setGeolocation({ latitude, longitude, accuracy: 5 });
+    await c.page.click('#elev'); await c.page.waitForTimeout(2500);
+    await c.page.click('[data-act="maphelp"]:has-text("No thanks")').catch(() => {});
+    await c.page.waitForTimeout(1500);
     await c.page.click('[data-act="weather"]'); await c.page.waitForSelector('.wx-hero', { timeout: 30000 });
     await c.page.waitForSelector('#radar-card', { timeout: 30000 });
     await c.page.waitForFunction(() => !/Loading/.test(document.getElementById('radar-say')?.textContent || ''), null, { timeout: 60000 });
@@ -260,7 +275,7 @@ const SCENE_RUN = {
     });
     await record(c, {}, {}, async (f) => {
       if (f <= 26) await c.page.evaluate((y) => { document.querySelector('#sheet-body').scrollTop = y; }, Math.round(target * ease(f / 26)));
-      if (f === 30) await tapEl(c, f, '.radar-play');
+      if (f === 24) await tapEl(c, f, '.radar-play');
     });
     await done(c);
   },
@@ -311,8 +326,8 @@ function along(pts, d, jitter = 0) {
   const p = pts[pts.length - 1]; return { x: p[0], y: p[1] };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const only = (process.argv[2] || '').split(',').filter(Boolean);
+if (import.meta.url === `file://${process.argv[1]}` || process.env.VIDEO_RUN) {
+  const only = (process.env.VIDEO_RUN && process.env.VIDEO_RUN !== "1" ? process.env.VIDEO_RUN : process.argv[2] || '').split(',').filter(Boolean);
   browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   for (const name of Object.keys(SCENES)) if (!only.length || only.includes(name)) await SCENE_RUN[name]();
   await browser.close();
