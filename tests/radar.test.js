@@ -1,6 +1,7 @@
-import { describe as group, it, expect } from 'vitest';
+import { describe as group, it, expect, vi, afterEach } from 'vitest';
 import { box, project, coverage, frameTimes, dbzOf, isSnowColour, toGrid, cellColour, describe, trend, inMosaic, SIZE, HALF_KM, MIN_DBZ, dbzOfForecast, futureFrames, outlook, FUTURE_HOURS, sourceOf, dbzOfRain, dbzOfCaRain, dbzOfCaSnow, dbzOfCaModel, dbzOfJp, rainSnowGrid, tilesFor, liveTimes } from '../src/radar.js';
-import { imageUrl, latestTime, allTimes, tileUrl, canadaPlan, japanPlan, radarResponse } from '../worker/radar.js';
+import { imageUrl, latestTime, allTimes, tileUrl, canadaPlan, japanPlan, radarResponse, pickRun } from '../worker/radar.js';
+import VIEW from '../src/radar_coverage.json';
 import INDEX from '../public/data/index.json';
 
 const blank = (n) => new Uint8ClampedArray(n * n * 4);
@@ -82,6 +83,23 @@ group('radar coverage', () => {
     for (const r of INDEX) tiers[coverage(r).tier]++;
     expect(tiers.good).toBeGreaterThan(40);
     expect(tiers.good + tiers.limited + tiers.poor + tiers.none).toBe(INDEX.length);
+  });
+  it('allows for ridges between the radar and the mountain (#268)', () => {
+    // Mammoth sits behind the Sierra crest from its nearest radar (Hanford): only a higher beam clears it
+    const m = at('mammoth');
+    expect(['limited', 'poor']).toContain(m.tier);
+    expect(m.ridges).toBe(true);
+    expect(m.tilt).toBeGreaterThan(0.5);
+    for (const id of ['stowe', 'jay-peak', 'sugarbush', 'hunter-mountain', 'sunday-river', 'wachusett']) expect(at(id).tier).toBe('good');
+    // a mountain not in the table: distance and the earth's curve alone, as before
+    const plain = coverage({ id: 'nowhere', lat: 44.53, lon: -72.78, base: 400, region: 'Vermont, USA' });
+    expect(plain.tier).toBe('good');
+    expect(plain.ridges).toBe(false);
+    expect(coverage({ id: 'x', lat: 44.53, lon: -72.78, base: 400 }, { x: ['KCXX', 30, 3200, 2.4, 1] })).toEqual({ tier: 'poor', site: 'KCXX', km: 30, above: 3200, tilt: 2.4, ridges: true, src: 'us' });
+  });
+  it('has the ridge check for every US mountain in the index (rerun tools/radar_coverage.py after adding some)', () => {
+    const missing = INDEX.filter((r) => /USA$/.test(r.region || '') && inMosaic(r.lat, r.lon) && !VIEW[r.id]).map((r) => r.id);
+    expect(missing).toEqual([]);
   });
   it('knows the lower 48 states', () => {
     expect(inMosaic(44.5, -72.8)).toBe(true);
@@ -186,6 +204,7 @@ group('radar outside the lower 48 states', () => {
     expect(plan.live[0].qs).toBe('l=s&t=2026-12-02T17:12:00Z');
     expect(plan.future).toHaveLength(12);
     expect(plan.future[0]).toEqual({ time: '2026-12-02T19:00:00Z', q: 'l=f&t=2026-12-02T19:00:00Z&init=2026-12-02T12:00:00Z', soft: true });
+    expect(plan.made).toBe('2026-12-02T12:00:00Z');
   });
   it('builds Canada\'s picture requests and refuses others', () => {
     const q = { src: 'ca', l: 'b', lat: '50.08', lon: '-122.87', t: '2026-12-02T17:48:00Z' };
@@ -213,7 +232,8 @@ group('radar outside the lower 48 states', () => {
     expect(p.future[0].q).toBe('k=n&b=20261202175000&v=20261202181500');
     expect(p.future.some((f) => f.q.startsWith('k=i'))).toBe(true);
     expect(p.future.at(-1)).toMatchObject({ time: '2026-12-03T08:00:00Z', soft: 5 });
-    expect(japanPlan(null, null, null, now)).toEqual({ live: [], future: [] });
+    expect(japanPlan(null, null, null, now)).toEqual({ live: [], future: [], made: null });
+    expect(p.made).toMatch(/^2026-12-0\dT\d\d:\d\d:00Z$/);
   });
   it('builds tile requests only for Japan\'s radar and the terrain', () => {
     const q = { src: 'jp', k: 'n', b: '20261202175000', v: '20261202181500', z: '8', x: '227', y: '94' };
@@ -286,5 +306,49 @@ group('radar server', () => {
   it('answers 400 to a bad picture request without calling the service', async () => {
     const res = await radarResponse(new URL('https://x/api/radar/img?l=b&lat=1&lon=2&t=now'));
     expect(res.status).toBe(400);
+  });
+});
+
+group('which model run the server shows (#268)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const now = Date.parse('2026-12-01T20:22:00Z');
+  const service = (held) => async (m) => held(+m);   // the run the picture service holds for each minute
+  it('takes the newest run once its pictures reach the end of the 12 hours', async () => {
+    const r = await pickRun(service(() => '2026-12-01T19:00:00Z'), now);
+    expect(r.init).toBe('2026-12-01T19:00:00Z');
+    expect(r.frames).toHaveLength(48);
+    expect(r.frames[0].m).toBe('0090');
+    expect(r.frames.at(-1).m).toBe('0795');
+  });
+  it('keeps the older run while the newest is still arriving, never a mix', async () => {
+    const r = await pickRun(service((m) => (m <= 300 ? '2026-12-01T19:00:00Z' : '2026-12-01T18:00:00Z')), now);
+    expect(r.init).toBe('2026-12-01T18:00:00Z');
+    expect(r.frames[0].m).toBe('0150');
+    expect(r.frames.at(-1).m).toBe('0855');
+  });
+  it('falls back to the run of the 18-hour picture, and to nothing for a run too old', async () => {
+    const seen = [];
+    const r = await pickRun(async (m) => { seen.push(m); if (m === '0000') throw new Error('down'); return '2026-12-01T17:00:00Z'; }, now);
+    expect(seen.at(-1)).toBe('1080');
+    expect(r.init).toBe('2026-12-01T17:00:00Z');
+    expect(await pickRun(service(() => '2026-11-30T20:00:00Z'), now)).toBe(null);
+    expect(await pickRun(service(() => 'nonsense'), now)).toBe(null);
+  });
+  it('refuses a forecast picture once the service holds another run for that minute', async () => {
+    const asked = [], hour = (k) => new Date(Math.floor(Date.now() / 3600e3) * 3600e3 - k * 3600e3).toISOString().replace(/\.\d+Z$/, 'Z');
+    const init = hour(2), newer = hour(1);
+    vi.stubGlobal('fetch', async (url) => {
+      asked.push(String(url));
+      if (String(url).endsWith('.json')) return new Response(JSON.stringify({ model_init_utc: newer }), { headers: { 'content-type': 'application/json' } });
+      return new Response(new Uint8Array([137, 80]), { headers: { 'content-type': 'image/png' } });
+    });
+    const q = (run) => new URL(`https://x/api/radar/img?l=f&lat=44.53&lon=-72.78&m=0180&init=${run}`);
+    const other = await radarResponse(q(init));
+    expect(other.status).toBe(502);
+    expect(asked.some((u) => u.includes('refd.cgi'))).toBe(false);          // the picture itself was never asked for
+    vi.stubGlobal('fetch', async (url) => String(url).endsWith('.json')
+      ? new Response(JSON.stringify({ model_init_utc: init }), { headers: { 'content-type': 'application/json' } })
+      : new Response(new Uint8Array([137, 80]), { headers: { 'content-type': 'image/png' } }));
+    expect((await radarResponse(q(init))).status).toBe(200);
   });
 });

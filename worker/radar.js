@@ -9,7 +9,7 @@
 //       its HRDPS model's precipitation rate (2.5 km, hourly), both from MSC GeoMet (Open Government Licence - Canada)
 //   jp  the Japan Meteorological Agency's radar nowcast and rain forecast map tiles (credit the JMA)
 //   GET /api/radar                -> the US, as before: { times: [7 picture times, newest last], future: { init, frames: [{ m, time }] } | null }
-//   GET /api/radar?src=us|ak|ca|jp -> { src, live: [{ time, q, qt?, qs? }], future: [{ time, q, soft? }], tiles: bool }
+//   GET /api/radar?src=us|ak|ca|jp -> { src, live: [{ time, q, qt?, qs? }], future: [{ time, q, soft? }], tiles: bool, made: forecast run (ISO) | null }
 //        q (and qt, the snow-or-rain picture; qs, Canada's snow picture) go after /api/radar/img?src=..&lat=&lon=& (or,
 //        with tiles, after /api/radar/tile?src=..&z=&x=&y=&)
 //   GET /api/radar/img?l=b|t&lat=&lon=&t=<time>   (src=us or none) -> a 260 px PNG: reflectivity (b) or precipitation type (t)
@@ -19,7 +19,7 @@
 //   GET /api/radar/img?src=ca&l=b|s&t=<time>      -> Canada's rain (b) or snow (s) picture; l=f&t=&init= its forecast
 //   GET /api/radar/tile?src=jp&k=n|i|x&b=&v=&z=&x=&y= -> one JMA tile; src=dem&z=&x=&y= -> one terrain tile
 // Kept free of the other server files so the preview site (tools/preview/worker.js) can serve it too.
-import { box, inMosaic, inAlaska, inCanada, inJapan, frameTimes, futureFrames, liveTimes, SIZE, SOURCES, FUTURE_MAX_MIN, FUTURE_STEP_MIN } from '../src/radar.js';
+import { box, inMosaic, inAlaska, inCanada, inJapan, frameTimes, futureFrames, liveTimes, SIZE, SOURCES, FUTURE_MAX_MIN, FUTURE_STEP_MIN, FUTURE_HOURS } from '../src/radar.js';
 
 const NOAA = 'https://opengeo.ncep.noaa.gov/geoserver';
 const MRMS = {
@@ -133,16 +133,36 @@ function forecastUrl(q, now) {
   return `${IEM}/cgi-bin/wms/hrrr/refd.cgi?service=WMS&version=1.1.1&request=GetMap&srs=EPSG:3857&format=image/png&transparent=true&styles=&layers=refd_${q.m}&bbox=${box(p.lat, p.lon).join(',')}&width=${SIZE}&height=${SIZE}&run=${q.init}`;
 }
 
-/** The US forecast pictures on offer now, or null when the service does not say which model run it holds. */
-async function future(count, now = Date.now()) {
-  try {
-    // the 18-hour picture is the last one of a run to arrive: once it names a run, every earlier picture is that run's
-    const meta = await (await cached(`${IEM}/data/gis/images/4326/hrrr/refd_${FUTURE_MAX_MIN}.json`, 120, 'json', count)).json();
-    const init = iso(Date.parse(meta.model_init_utc));
+const isoHour = (v) => { const t = Date.parse(v); return Number.isFinite(t) ? new Date(t).toISOString().replace(/\.\d+Z$/, 'Z') : null; };
+/** Which model run the service holds for one picture minute ('0195'), from its small description file. */
+const runOf = (count) => async (m) => isoHour((await (await cached(`${IEM}/data/gis/images/4326/hrrr/refd_${m}.json`, 60, 'json', count)).json()).model_init_utc);
+
+/**
+ * The model run to show and its pictures, or null. `runOf(minute)` -> the run the service holds for that picture.
+ * The newest run whose pictures already reach the end of the 12 hours the card shows wins: the service fills a run's
+ * pictures in order, so when the last one needed names the run, every earlier one does too (each picture is checked
+ * again when it is fetched, see guard). One run per answer, never a mix. Falls back to the run of the 18-hour picture,
+ * the last of a run to arrive (the rule before #268).
+ */
+export async function pickRun(runOf, now = Date.now()) {
+  const full = (FUTURE_HOURS * 60) / FUTURE_STEP_MIN, fresh = (init) => INIT_RE.test(init || '') && Date.parse(init) <= now && Date.parse(init) > now - RUN_MAX_AGE_MS;
+  let init = await runOf('0000').catch(() => null);
+  for (let k = 0; k < 3 && fresh(init); k++) {
     const frames = futureFrames(init, now);
-    return frames.length && INIT_RE.test(init) ? { init, frames } : null;
-  } catch { return null; }
+    if (frames.length === full && (await runOf(frames.at(-1).m).catch(() => null)) === init) return { init, frames };
+    init = isoHour(Date.parse(init) - 3600e3);
+  }
+  init = await runOf(String(FUTURE_MAX_MIN).padStart(4, '0')).catch(() => null);
+  const frames = fresh(init) ? futureFrames(init, now) : [];
+  return frames.length ? { init, frames } : null;
 }
+
+/** The forecast pictures on offer now, or null when the service does not say which model run it holds. */
+/** The US forecast pictures on offer now, or null. */
+async function future(count, now = Date.now()) {
+  try { return await pickRun(runOf(count), now); } catch { return null; }
+}
+
 
 const caps = (url, count) => cached(url, 90, 'xml', count).then((r) => r.text());
 
@@ -151,14 +171,16 @@ export function canadaPlan(radarCaps, modelCaps, now = Date.now()) {
   const live = liveTimes(allTimes(radarCaps), 18).map((time) => ({ time, q: `l=b&t=${time}`, qs: `l=s&t=${time}` }));
   const init = allTimes(modelCaps, 'reference_time', true)[0], valid = new Set(allTimes(modelCaps));
   const future = [];
+  let made = null;
   if (init && INIT_RE.test(iso(Date.parse(init)))) {
     const run = iso(Date.parse(init)), first = Math.ceil((now + 5 * 60e3) / 3600e3) * 3600e3;
     for (let k = 0; k < SOURCES.ca.hours; k++) {
       const time = iso(first + k * 3600e3);
       if (valid.has(time)) future.push({ time, q: `l=f&t=${time}&init=${run}`, soft: true });
     }
+    if (future.length) made = run;
   }
-  return { live, future };
+  return { live, future, made };
 }
 
 /**
@@ -171,11 +193,13 @@ export function japanPlan(n1, n2, rasrf, now = Date.now()) {
   const byTime = new Map((n1 || []).filter(ok).map((r) => [iso(ms(r.validtime)), r]));
   const live = liveTimes([...byTime.keys()], 20).map((time) => { const r = byTime.get(time); return { time, q: `k=n&b=${r.basetime}&v=${r.validtime}` }; });
   const future = [];
+  let made = '';   // the newest forecast run the pictures come from (the nowcast counts too)
   let last = live.length ? Date.parse(live[live.length - 1].time) : now;
   const add = (r, k, soft) => {   // soft: the size of the forecast's squares in km, to blend them
     const t = ms(r.validtime);
     if (t <= last + 10 * 60e3 || t < now || t > now + SOURCES.jp.hours * 3600e3 + 10 * 60e3) return;
     future.push({ time: iso(t), q: `k=${k}&b=${r.basetime}&v=${r.validtime}`, ...(soft ? { soft } : {}) });
+    if (r.basetime > made) made = r.basetime;
     last = t;
   };
   const sorted = (list) => list.filter(ok).sort((a, b) => ms(a.validtime) - ms(b.validtime));
@@ -187,7 +211,7 @@ export function japanPlan(n1, n2, rasrf, now = Date.now()) {
   };
   for (const r of runs('immed')) add(r, 'i');
   for (const r of runs('none')) add(r, 'x', 5);   // hours 7 to 15 come in 5 km squares
-  return { live, future };
+  return { live, future, made: made ? iso(ms(made)) : null };
 }
 
 async function plan(src, count, now = Date.now()) {
@@ -201,6 +225,7 @@ async function plan(src, count, now = Date.now()) {
     return {
       live: times.map((time) => ({ time, q: `l=b&t=${time}`, qt: `l=t&t=${times[times.length - 1]}` })),
       future: (fut?.frames || []).map((f) => ({ time: f.time, q: `l=f&m=${f.m}&init=${fut.init}`, soft: true })),
+      made: fut?.frames?.length ? fut.init : null,
     };
   }
   if (src === 'ca') {
@@ -215,11 +240,12 @@ async function plan(src, count, now = Date.now()) {
   return { ...japanPlan(n1, n2, rasrf, now), tiles: true };
 }
 
-async function cached(url, ttl, type, count) {
+async function cached(url, ttl, type, count, guard) {
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   const key = new Request(url);
   const hit = cache && (await cache.match(key));
   if (hit) return hit;
+  if (guard && !(await guard())) throw new Error('radar picture belongs to another model run');
   count?.('out:radar');
   const res = await fetch(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(10000) });
   // the services report a mistake as an XML page with status 200: only keep what they were asked for
@@ -237,7 +263,7 @@ export async function radarResponse(url, { count } = {}) {
         if (!Object.hasOwn(SOURCES, q.src)) return json({ error: 'No radar for that place' }, 400);
         const out = await plan(q.src, count);
         if (!out.live.length && !out.future.length) return json({ error: 'The radar services gave no picture times' }, 502);
-        return json({ src: q.src, tiles: !!out.tiles, live: out.live, future: out.future }, 200, 60);
+        return json({ src: q.src, tiles: !!out.tiles, live: out.live, future: out.future, made: out.made || null }, 200, 60);
       }
       const [latest, fut] = await Promise.all([
         caps(`${WMS}/${LAYERS.b}/ows?service=WMS&version=1.1.1&request=GetCapabilities`, count).then(latestTime).catch(() => null),
@@ -251,7 +277,10 @@ export async function radarResponse(url, { count } = {}) {
     if (!target) return json({ error: 'Not a radar picture this app shows' }, 400);
     // the ground does not change: a month; a weather picture for one time never changes either, but is soon unused
     const ground = q.l === 'g' || q.src === 'dem', ttl = ground ? 30 * 86400 : 3600, type = q.l === 'g' ? 'image/jpeg' : 'image/png';
-    const img = await cached(target, ttl, type, count);
+    // the US picture service is not asked for a run: it serves whichever it holds for that minute, so a forecast picture
+    // is only fetched while that minute still belongs to the run the phone asked for (one run per card, never a mix)
+    const guard = q.l === 'f' && (!q.src || q.src === 'us') ? async () => (await runOf(count)(q.m).catch(() => null)) === q.init : null;
+    const img = await cached(target, ttl, type, count, guard);
     return new Response(img.body, { headers: { 'content-type': type, 'cache-control': `public, max-age=${ttl}` } });
   } catch (e) {
     // the JMA has no tile where its forecast does not reach (open sea): the phone draws that square empty

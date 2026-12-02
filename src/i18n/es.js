@@ -795,4 +795,7 @@ export default {
   1800: 'No hay compras que restaurar para esta cuenta de Google.',
   1801: 'Un Season Pass comprado en la app de Android se cancela en Google Play → Pagos y suscripciones → Suscripciones. Google conserva sus registros de pago como exige la ley.',
   1802: 'Acceso para la revisión de la app',
+  1803: 'Pronóstico de las {0} · se actualiza cada hora',
+  1804: 'Las crestas bloquean los haces de radar más bajos aquí: puede que la nieve ligera de nubes bajas no aparezca en el radar en directo.',
+  1805: 'Pronóstico de las {0}',
 };

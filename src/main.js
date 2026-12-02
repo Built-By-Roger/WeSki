@@ -2052,7 +2052,7 @@ function renderSheet() {
   if (same) body.scrollTop = keep;
   if (isForecastSheet(S.sheet)) fcUi?.afterRender(S.sheet);
   if (S.sheet === 'weather') {
-    paintRadar({ place: S.place, places: PLACES, imperial: imp(), coldIn: radarCold, clock: fmtClock, force: S.radarForce });
+    paintRadar({ place: S.place, places: PLACES, imperial: imp(), coldIn: radarCold, clock: radarClock, force: S.radarForce });
     S.radarForce = false;
   }
   const pv = $('#av-preview');
@@ -2935,6 +2935,10 @@ const unitSplit = (txt) => { const [a, u] = txt.split(' '); return `${a}${u ? `<
 
 // Is it freezing `hours` from now at the summit or the base, whichever the weather screen is showing? Decides snow or
 // rain where the radar pictures do not say (owner, 2026-12-01: a storm can be rain at the base and snow at the top).
+// The radar card's times are the mountain's own clock (owner, 2026-12-01, #268), like the hourly forecast beside it.
+function radarClock(x) {
+  try { return new Date(x).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit', timeZone: S.place?.tz || undefined }); } catch { return fmtClock(x); }
+}
 function radarCold(hours) {
   const b = S.wx?.data?.[S.wxSite === 'base' ? 'base' : 'summit'] || S.wx?.data?.base;
   if (!b) return true;
