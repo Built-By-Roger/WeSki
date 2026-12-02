@@ -1,8 +1,11 @@
 // Weather radar for the mountain weather screen: the pure parts, shared by the app and the server (worker/radar.js).
 // Source: the US National Weather Service's MRMS radar mosaic (opengeo.ncep.noaa.gov, public domain): base reflectivity
 // (how hard it is falling) and precipitation type (snow or rain), 1 km cells, a new picture about every 2 minutes.
-// Only the lower 48 states are covered. See docs/RADAR.md.
+// Since 2026-12-02 (#286) also Alaska (MRMS's Alaska mosaic), Canada (Environment and Climate Change Canada's radar
+// mosaic and its HRDPS model) and Japan (the Japan Meteorological Agency's radar nowcast and rain forecast): sourceOf()
+// says which serves a mountain. See docs/RADAR.md.
 import NEXRAD from './nexrad.json';
+import SITES from './radarsites.json';
 
 export const HALF_KM = 130;      // the picture reaches this far from the mountain in every direction
 export const SIZE = 260;         // pixels across: one per kilometre, the radar's own detail
@@ -13,7 +16,33 @@ const R_EARTH = 6378137, D2R = Math.PI / 180;
 
 /** Is the place inside the area the radar mosaic covers (the lower 48 states)? */
 export const inMosaic = (lat, lon) => lat > 24.5 && lat < 49.5 && lon > -125 && lon < -66.5;
-const isUS = (place) => !place.region || /USA$/.test(place.region);
+export const inAlaska = (lat, lon) => lat > 54 && lat < 72 && lon > -170 && lon < -129;
+export const inCanada = (lat, lon) => lat > 41.6 && lat < 70 && lon > -141 && lon < -52;
+export const inJapan = (lat, lon) => lat > 24 && lat < 46 && lon > 122 && lon < 146.5;
+
+/**
+ * Which radar serves a mountain: 'us' (lower 48), 'ak' (Alaska: live radar only), 'ca' (Canada), 'jp' (Japan), or
+ * null (none yet: Europe). By its region where the index gives one (a Canadian mountain near the border is Canada's).
+ */
+export function sourceOf(place) {
+  if (!place || !Number.isFinite(place.lat) || !Number.isFinite(place.lon)) return null;
+  const { lat, lon } = place, reg = place.region || '';
+  if (/Canada$/.test(reg)) return inCanada(lat, lon) ? 'ca' : null;
+  if (/Japan$/.test(reg)) return inJapan(lat, lon) ? 'jp' : null;
+  if (reg && !/USA$/.test(reg)) return null;
+  return inMosaic(lat, lon) ? 'us' : inAlaska(lat, lon) ? 'ak' : !reg && inCanada(lat, lon) ? 'ca' : !reg && inJapan(lat, lon) ? 'jp' : null;
+}
+
+/**
+ * What each source offers: hours of forecast pictures (0: live radar only), minutes between live pictures, and the
+ * radar sites that decide coverage. Canada's mosaic also takes in the US radars near the border.
+ */
+export const SOURCES = {
+  us: { hours: 12, sites: NEXRAD },
+  ak: { hours: 0, sites: SITES.ak },
+  ca: { hours: 12, sites: [...SITES.ca, ...NEXRAD] },
+  jp: { hours: 15, sites: SITES.jp },
+};
 
 const mercX = (lon) => R_EARTH * lon * D2R;
 const mercY = (lat) => R_EARTH * Math.log(Math.tan(Math.PI / 4 + (lat * D2R) / 2));
@@ -43,15 +72,16 @@ const km = (aLat, aLon, bLat, bLon) => {
  */
 export const GOOD_M = 1500, LIMITED_M = 3000;
 export function coverage(place) {
-  if (!place || !isUS(place) || !inMosaic(place.lat, place.lon)) return { tier: 'none' };
+  const src = sourceOf(place);
+  if (!src) return { tier: 'none' };
   let best = null;
-  for (const [site, lat, lon, elev] of NEXRAD) {
+  for (const [site, lat, lon, elev] of SOURCES[src].sites) {
     const d = km(place.lat, place.lon, lat, lon) * 1000;
     const beam = elev + 30 + d * Math.sin(0.5 * D2R) + (d * d) / (2 * (4 / 3) * 6371000);
     if (!best || beam < best.beam) best = { site, km: Math.round(d / 1000), beam };
   }
   const above = Math.round(best.beam - (place.base ?? 0));
-  return { tier: above < GOOD_M ? 'good' : above < LIMITED_M ? 'limited' : 'poor', site: best.site, km: best.km, above };
+  return { tier: above < GOOD_M ? 'good' : above < LIMITED_M ? 'limited' : 'poor', site: best.site, km: best.km, above, src };
 }
 
 /**
@@ -180,7 +210,7 @@ export function futureFrames(initIso, now = Date.now(), hours = FUTURE_HOURS) {
 }
 
 /**
- * What the forecast pictures say about the mountain itself. `frames`: [{ time, say (describe()) }] in time order;
+ * What the forecast pictures say about the mountain itself (`dry`: pictures in an hour, or 'hour' to go by their times). `frames`: [{ time, say (describe()) }] in time order;
  * `overNow`: 'snow' | 'rain' | null from the live radar (or null where there is none).
  * { kind: 'starts' | 'stops' | 'stays' | 'none', what: 'snow' | 'rain', time }
  */
@@ -189,9 +219,85 @@ export function outlook(frames, overNow = null, dry = 60 / FUTURE_STEP_MIN) {
   const over = frames.map((f) => f.say.over);
   if (overNow) {
     // falling now: it stops at the first picture from which a full hour (or all that is left) is dry
-    for (let i = 0; i < over.length; i++) if (over.slice(i, i + dry).every((o) => !o)) return { kind: 'stops', what: overNow, time: frames[i].time };
+    // dry 'hour': by the pictures' own times (they need not be evenly spaced: Japan's go from 15 minutes to an hour)
+    const span = (i) => (dry === 'hour' ? over.slice(i).filter((_, j) => Date.parse(frames[i + j].time) < Date.parse(frames[i].time) + 3600e3) : over.slice(i, i + dry));
+    for (let i = 0; i < over.length; i++) if (span(i).every((o) => !o)) return { kind: 'stops', what: overNow, time: frames[i].time };
     return { kind: 'stays', what: overNow };
   }
   const first = over.findIndex(Boolean);
   return first < 0 ? { kind: 'none' } : { kind: 'starts', what: over[first], time: frames[first].time };
+}
+
+// ---------- Canada and Japan: their pictures are drawn in steps of rain (or snow) per hour, not radar strength.
+// A rate becomes radar strength by the usual rules (rain Z = 200 R^1.6, snow Z = 2000 S^2 with S in mm of water an
+// hour, about a centimetre of snow), so one colour scale and one "solid weather" test serve every source.
+export const dbzOfRain = (mmh) => (mmh > 0 ? 10 * Math.log10(200 * mmh ** 1.6) : -99);
+export const dbzOfSnow = (cmh) => (cmh > 0 ? 10 * Math.log10(2000 * cmh ** 2) : -99);
+
+/** A reader for a picture drawn in steps: colours (hex) with the lower edge of each step; a pixel reads as the middle of its step. */
+function steps(hex, lows, toDbz, near = 12) {
+  const cols = hex.map((h) => [0, 2, 4].map((o) => parseInt(h.slice(o, o + 2), 16)));
+  const val = lows.map((lo, i) => toDbz(i + 1 < lows.length ? Math.sqrt(lo * lows[i + 1]) : lo * 1.25));
+  const memo = new Map();
+  return (r, g, b) => {
+    const key = (r << 16) | (g << 8) | b;
+    let v = memo.get(key);
+    if (v === undefined) {
+      let bd = Infinity;
+      v = -99;
+      cols.forEach((c, i) => { const d = Math.abs(c[0] - r) + Math.abs(c[1] - g) + Math.abs(c[2] - b); if (d < bd) { bd = d; if (d <= near) v = val[i]; } });
+      memo.set(key, v);
+    }
+    return v;
+  };
+}
+// Environment and Climate Change Canada's radar mosaic, styles RADARURPPRECIPR14 (rain, mm/h) and ...S14 (snow, cm/h)
+const CA_COLOURS = ['99ccff', '0099ff', '00ff66', '00cc00', '009900', '006600', 'ffff00', 'ffcc00', 'ff9900', 'ff6600', 'ff0000', 'ff0099', '9933cc', '660099'];
+export const dbzOfCaRain = steps(CA_COLOURS, [0.1, 1, 2, 4, 8, 12, 16, 24, 32, 50, 64, 100, 125, 200], dbzOfRain);
+export const dbzOfCaSnow = steps(CA_COLOURS, [0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 7.5, 10, 20], dbzOfSnow);
+// its HRDPS weather model's precipitation rate, style PRECIPPRTMMH (mm of water an hour)
+export const dbzOfCaModel = steps(['00007f', '0000e8', '007efe', '19fde5', '99fe65', 'fee500', 'fe6500', 'e70000', '7f0000'], [0.01, 0.05, 0.1, 0.5, 1, 5, 10, 20, 50], dbzOfRain, 30);
+// the Japan Meteorological Agency's radar and rain forecast tiles (mm/h)
+export const dbzOfJp = steps(['f2f2ff', 'a0d2ff', '218cff', '0041ff', 'faf500', 'ff9900', 'ff2800', 'b40068'], [0.3, 1, 5, 10, 20, 30, 50, 80], dbzOfRain);
+
+/**
+ * Canada's live radar as one grid: its snow picture and its rain picture (RGBA bytes, n x n). A cell drawn in the snow
+ * picture is snow, otherwise rain where the rain picture has it.
+ */
+export function rainSnowGrid(rain, snowPic, n) {
+  const dbz = new Int8Array(n * n), snow = new Uint8Array(n * n);
+  for (let i = 0; i < n * n; i++) {
+    const o = i * 4;
+    const s = snowPic && snowPic[o + 3] >= 128 ? dbzOfCaSnow(snowPic[o], snowPic[o + 1], snowPic[o + 2]) : -99;
+    const r = s < MIN_DBZ && rain && rain[o + 3] >= 128 ? dbzOfCaRain(rain[o], rain[o + 1], rain[o + 2]) : -99;
+    const v = Math.round(Math.max(s, r));
+    if (v < MIN_DBZ) continue;
+    dbz[i] = Math.min(127, v);
+    snow[i] = +(s >= MIN_DBZ);
+  }
+  return { dbz, snow, n };
+}
+
+// ---------- map tiles (Japan's radar, the terrain under the weather outside the USA): Web Mercator squares
+const HALF_WORLD = Math.PI * R_EARTH;
+/** The tiles at zoom z that cover a picture box, each with where it lands in the picture (0..1 from the west and north edges, and its width). */
+export function tilesFor(bx, z) {
+  const T = (2 * HALF_WORLD) / 2 ** z, W = bx[2] - bx[0], H = bx[3] - bx[1], out = [];
+  for (let y = Math.floor((HALF_WORLD - bx[3]) / T); y <= Math.floor((HALF_WORLD - bx[1]) / T); y++) {
+    for (let x = Math.floor((bx[0] + HALF_WORLD) / T); x <= Math.floor((bx[2] + HALF_WORLD) / T); x++) {
+      out.push({ z, x, y, left: (x * T - HALF_WORLD - bx[0]) / W, top: (bx[3] - (HALF_WORLD - y * T)) / H, w: T / W, h: T / H });
+    }
+  }
+  return out;
+}
+
+/**
+ * Picture times for live radar: the newest and those `gapMin` and 2 x `gapMin` minutes before, from a list of times
+ * (ISO, any order) that come every few minutes. Missing ones are skipped.
+ */
+export function liveTimes(all, gapMin = 20) {
+  const ms = [...new Set(all.map((t) => Date.parse(t)).filter(Number.isFinite))].sort((a, b) => a - b);
+  if (!ms.length) return [];
+  const last = ms[ms.length - 1], iso = (t) => new Date(t).toISOString().replace(/\.\d+Z$/, 'Z');
+  return [2, 1, 0].map((k) => last - k * gapMin * 60e3).filter((t) => ms.includes(t)).map(iso);
 }

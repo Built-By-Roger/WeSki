@@ -10,8 +10,9 @@ within 130 km (80 miles) of the mountain, the last hour as a loop, and one sente
   service's estimate of snow or rain at the ground). 1 km cells, a new picture about every 2 minutes, the last two hours kept.
 - US government work: public domain. The service's own description says fees "none", access constraints "none".
   No key. Credit shown in the card: "Radar: US National Weather Service".
-- Covers the lower 48 states only. No card is shown for mountains in Canada, Alaska, Europe or Japan. RainViewer was
-  looked at for the rest of the world and rejected: its free use is for personal and small community projects only.
+- Covered the lower 48 states only until 2026-12-02; see "Outside the lower 48 states" for Alaska, Canada and Japan.
+  RainViewer was looked at for the rest of the world and rejected: its free use is for personal and small community
+  projects only.
 - The phone never asks the weather service itself. `worker/radar.js` serves `/api/radar` (the picture times) and
   `/api/radar/img` (one 260 px picture) and keeps them in Cloudflare's cache: pictures are asked for at fixed
   10-minute marks, so everyone looking at one mountain shares the same eight pictures (seven strength pictures and one
@@ -75,9 +76,42 @@ of the pictures keeps the chosen time.
   but a quarter hour of a model run under 12 hours old. Opening the card asks the server for about 53 small pictures
   (each cached for everyone for an hour): watch the request count in the usage report if the radar gets popular.
 
+## Outside the lower 48 states (2026-12-02, issue #286)
+
+`sourceOf()` in `src/radar.js` picks the source by the mountain's region (a Canadian mountain near the border is
+Canada's). The phone asks `/api/radar?src=us|ak|ca|jp` and gets a list of live and forecast pictures, each with the
+query that fetches it; the old `/api/radar` without `src` still answers as before for older app builds.
+
+| Where | Live radar | Forecast pictures | Snow or rain |
+| --- | --- | --- | --- |
+| Alaska (`ak`) | MRMS Alaska mosaic (`geoserver/alaska`, same layers and colours as the lower 48), every 2 minutes | none (the card is titled "Radar") | the mosaic's own type picture |
+| Canada (`ca`) | ECCC's North American mosaic (Canadian and US radars), `RADAR_1KM_RRAI` (rain, mm/h) and `RADAR_1KM_RSNO` (snow, cm/h), every 6 minutes, last 3 hours kept | the HRDPS model (2.5 km), `HRDPS.CONTINENTAL_RT` (precipitation rate), hourly, 12 hours of the newest run (runs every 6 hours, 48 hours long) | live: which of the two pictures has it; forecast: the temperature at the mountain |
+| Japan (`jp`) | JMA radar nowcast tiles (`jmatile/data/nowc`, `hrpns`), every 5 minutes, last 3 hours kept | JMA nowcast for the next hour (every 15 minutes shown), then the rain forecast (`rasrf`) hourly: the newest quick run (`immed`, hours 1-6, 1 km) and the newest full run (`none`, hours 7-15, 5 km): **15 hours**, the most the JMA publishes | the temperature at the mountain (the JMA's pictures have no snow-or-rain) |
+| Europe | **none yet** (no card): see below | | |
+
+- Canada and Japan draw rain per hour in steps, not radar strength. Each step's middle is turned into strength by the
+  usual rules (rain Z = 200 R^1.6; snow Z = 2000 S^2 with S in mm of water an hour, about a cm of snow), so the
+  colours, the "solid weather" test and the sentences are the same as in the US. A trace under about 0.1 mm/h is not shown.
+- Licences: MSC GeoMet (`geo.weather.gc.ca`): Open Government Licence - Canada / ECCC Data Servers End-use Licence,
+  no fee, no key; credit "Environment and Climate Change Canada". JMA (`www.jma.go.jp/bosai`): the Government of
+  Japan Standard Terms of Use 2.0 (compatible with CC BY 4.0), credit "Japan Meteorological Agency". The JMA's tiles
+  come through `/api/radar/tile` (cached an hour); the JMA has no tile over open sea where its forecast does not reach
+  (404), and the phone draws that square empty.
+- Coverage (`src/radarsites.json`): Canada's 30 radars (Wikipedia list; heights from the terrain tiles) plus the US
+  NEXRAD list; Alaska's NEXRAD; Japan's four radars nearest the app's two mountains, positions approximate. Same tiers
+  as in the US: Lake Louise, Fernie, Kicking Horse, Panorama, Marmot, Castle, Kimberley and Whitewater are "poor"
+  (forecast only), as Steamboat is. Alaska, with no forecast, shows its live radar even when poor, with the warning.
+- Ground outside the lower 48 (the USGS relief stops at the border): the Terrarium terrain tiles (zoom 8, about 400 m)
+  through `/api/radar/tile?src=dem`, shaded on the phone, light from the north-west.
+- Europe, still to do: OPERA (EUMETNET's composite) is CC BY 4.0 by the Open Radar Data documents, but EUMETNET's own
+  page asks commercial third parties for a separate licence: to be confirmed before use. Its files are whole-Europe HDF5
+  or GeoTIFF, which need a scheduled job to cut per-mountain pictures. The forecast would be DWD's ICON-D2 (2.2 km,
+  covers the Alps, no fee, credit DWD), also through a scheduled job.
+
 ## Files
 
 - `src/radar.js`: the picture's box, colours to strength, the coverage estimate, the sentence's facts. Pure, tested in `tests/radar.test.js`.
 - `src/radarview.js`: the card (`radarCard`), drawing and the loop (`paintRadar`, `toggleRadar`). Border lines come from the globe's data: country borders, coasts, state lines and the Great Lakes shores (`shores` in `globe.json`, made by `tools/build_globe.py`), so every state has its whole outline.
-- `worker/radar.js`: the two server routes. The preview site serves them itself (`tools/preview/worker.js`).
+- `src/radarsites.json`: radar sites outside the lower 48, for coverage.
+- `worker/radar.js`: the server routes (`/api/radar`, `/api/radar/img`, `/api/radar/tile`). The preview site serves them itself (`tools/preview/worker.js`).
 - Wording: numbers 1751 to 1774 in the language files.

@@ -1,23 +1,26 @@
 // The radar card on the Mountain weather screen: where snow and rain are expected around the mountain over the next
-// 12 hours (the weather model's "future radar"), led in by the last 40 minutes of live radar where a radar sees the
-// mountain well enough. Pictures come from /api/radar (worker/radar.js); the maths is in src/radar.js.
+// 12 hours (15 in Japan; the weather model's "future radar"), led in by the last 40 minutes of live radar where a radar
+// sees the mountain well enough (Alaska: live radar only). Pictures come from /api/radar (worker/radar.js); the maths
+// is in src/radar.js, which also says which source serves a mountain (USA, Alaska, Canada, Japan).
 // sheetWeather() puts radarCard()'s HTML on the page; paintRadar() then draws into it and keeps it up to date.
 import { t } from './i18n.js';
-import { box, project, coverage, toGrid, cellColour, describe, trend, outlook, dbzOfForecast, SIZE, HALF_KM, MIN_DBZ, FUTURE_HOURS } from './radar.js';
+import { box, project, coverage, toGrid, rainSnowGrid, tilesFor, cellColour, describe, trend, outlook, dbzOf, dbzOfForecast, dbzOfCaModel, dbzOfJp, SIZE, HALF_KM, MIN_DBZ, SOURCES } from './radar.js';
 
 const FRESH_MS = 2 * 60e3, FRAME_MS = 650, FAST_MS = 230, HOLD_MS = 1600;   // time per picture while playing: live radar, forecast, and the wait at the end
 let st = null;      // { id, cov, bx, frames: [{ time, layer (canvas), say, now | future }], i, playing, timer, at, error, loading }
 let lines = null;   // state and country borders and coasts as [lon, lat, ...] lists (from the globe's data), or false
 let ctx = null;     // the newest options from paintRadar
 
-/** The card's HTML for a mountain, or '' where there are no pictures worth showing (outside the lower 48 states). */
+/** The card's HTML for a mountain, or '' where there are no pictures to show (no source yet: Europe). */
 export function radarCard(place) {
   const cov = coverage(place);
   if (cov.tier === 'none') return '';
   const bar = (snow) => `<i class="rk" style="background:linear-gradient(90deg,${[0, 0.34, 0.67, 1].map((k) => { const c = cellColour(MIN_DBZ + k * (snow ? 28 : 45), snow); return `rgb(${c[0]},${c[1]},${c[2]})`; }).join(',')})"></i>`;
   const key = (snow) => `<div class="rk-col"><b>${t(snow ? 'Snow' : 'Rain')}</b>${bar(snow)}<div class="rk-steps"><span>${t('Light')}</span><span>${t('Moderate')}</span><span>${t('Heavy')}</span></div></div>`;
-  const note = cov.tier === 'poor' ? t('Forecast only: no weather radar sees this mountain well.') : cov.tier === 'limited' ? t('Light snow from low clouds may not show on the live radar here.') : '';
-  return `<div class="card radar" id="radar-card"><h3>${t('Radar · next {0} hours', FUTURE_HOURS)}</h3>
+  const hours = SOURCES[cov.src].hours;
+  // Alaska has live radar only: there a poor view is still shown, with its warning
+  const note = cov.tier === 'poor' ? t(hours ? 'Forecast only: no weather radar sees this mountain well.' : 'Light snow from low clouds may not show on the live radar here.') : cov.tier === 'limited' ? t('Light snow from low clouds may not show on the live radar here.') : '';
+  return `<div class="card radar" id="radar-card"><h3>${hours ? t('Radar · next {0} hours', hours) : t('Radar')}</h3>
     <div class="radar-map"><canvas id="radar-cv" role="img" aria-label="${t('Radar')}"></canvas><span class="radar-time" id="radar-time"></span></div>
     <div class="radar-bar"><button class="radar-play" data-act="radar-play" aria-label="${t('Play the radar')}">▶</button>
       <div class="radar-track"><input type="range" id="radar-slide" min="0" max="0" step="0.01" value="0" aria-label="${t('Time')}"><div class="radar-ticks" id="radar-ticks"></div></div></div>
@@ -25,7 +28,7 @@ export function radarCard(place) {
     <p class="radar-now sub" id="radar-now"></p>
     <div class="radar-key">${key(1)}${key(0)}</div>
     <div class="radar-marks"><span><i class="rm-me"></i>${t('This mountain')}</span><span><i class="rm-dot"></i>${t('Other mountains')}</span></div>
-    <p class="radar-note">${t('Model forecast: timing and places are approximate.')}${note ? ' ' + note : ''} <a href="/legal/credits#wx-radar" target="_blank">${t('Credits')}</a></p>
+    <p class="radar-note">${hours ? t('Model forecast: timing and places are approximate.') : ''}${note ? ' ' + note : ''} <a href="/legal/credits#wx-radar" target="_blank">${t('Credits')}</a></p>
   </div>`;
 }
 
@@ -40,12 +43,60 @@ const bitmap = async (url) => {
   return g.getImageData(0, 0, SIZE, SIZE).data;
 };
 
+/** A picture stitched from map tiles (Japan's radar), the same square and size as the others; a missing tile is empty. */
+async function tiled(base, bx) {
+  const c = document.createElement('canvas');
+  c.width = c.height = SIZE;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.imageSmoothingEnabled = false;   // the colours are values: never blend them
+  await Promise.all(tilesFor(bx, 8).map(async (tl) => {
+    const r = await fetch(`${base}&z=${tl.z}&x=${tl.x}&y=${tl.y}`);
+    if (r.status === 404) return;
+    if (!r.ok) throw new Error(`radar ${r.status}`);
+    g.drawImage(await createImageBitmap(await r.blob()), tl.left * SIZE, tl.top * SIZE, tl.w * SIZE, tl.h * SIZE);
+  }));
+  return g.getImageData(0, 0, SIZE, SIZE).data;
+}
+
+// the ground's colours: the card's dark blue, darker on slopes facing away from a north-west light, brighter facing it
+const groundTone = (d, i, s) => {
+  const k = s < 0 ? 1 + s * 1.25 : 1 + s * 2.2;
+  d[i] = Math.max(0, Math.min(255, 26 * k)); d[i + 1] = Math.max(0, Math.min(255, 46 * k)); d[i + 2] = Math.max(0, Math.min(255, 72 * k)); d[i + 3] = 255;
+};
+
+/** Outside the lower 48 states: the ground shaded here from the Terrarium terrain tiles (about 400 m a pixel). */
+async function demGround(bx) {
+  const N = 640, c = document.createElement('canvas');
+  c.width = c.height = N;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.imageSmoothingEnabled = false;   // heights are coded in the colours: blending would make up heights
+  await Promise.all(tilesFor(bx, 8).map(async (tl) => {
+    const r = await fetch(`/api/radar/tile?src=dem&z=${tl.z}&x=${tl.x}&y=${tl.y}`);
+    if (!r.ok) throw new Error(`terrain ${r.status}`);
+    g.drawImage(await createImageBitmap(await r.blob(), { colorSpaceConversion: 'none' }), tl.left * N, tl.top * N, tl.w * N, tl.h * N);
+  }));
+  const img = g.getImageData(0, 0, N, N), d = img.data, h = new Float32Array(N * N), cell = ((2 * HALF_KM) / N) * 1000;
+  for (let i = 0; i < N * N; i++) h[i] = Math.max(0, d[i * 4] * 256 + d[i * 4 + 1] + d[i * 4 + 2] / 256 - 32768);
+  // hillshade, light from the north-west 45 degrees up, toned to match the US survey's softer relief
+  const zen = Math.PI / 4, az = (315 * Math.PI) / 180, flat = Math.cos(zen);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const at = (xx, yy) => h[Math.min(N - 1, Math.max(0, yy)) * N + Math.min(N - 1, Math.max(0, xx))];
+    const dx = (at(x + 1, y) - at(x - 1, y)) / (2 * cell), dy = (at(x, y - 1) - at(x, y + 1)) / (2 * cell);
+    const slope = Math.atan(Math.hypot(dx, dy)), aspect = Math.atan2(dy, -dx);
+    const hs = Math.cos(zen) * Math.cos(slope) + Math.sin(zen) * Math.sin(slope) * Math.cos(az - Math.PI / 2 + aspect);
+    groundTone(d, (y * N + x) * 4, Math.max(-1, Math.min(1, (hs - flat) / 0.5)));
+  }
+  g.putImageData(img, 0, 0);
+  return c;
+}
+
 /**
  * The ground picture for a mountain: the survey's grey shaded relief turned into the card's dark blue, hills lit
  * from the north-west. Null when it cannot be had (the weather is then drawn on plain blue, as before).
  */
 async function loadGround(mine, at) {
   try {
+    if (mine.cov.src !== 'us') { const c = await demGround(mine.bx); if (st === mine) { mine.ground = c; draw(); } return; }
     const r = await fetch(`/api/radar/img?l=g&${at}`);
     if (!r.ok) return;
     const bmp = await createImageBitmap(await r.blob()), c = document.createElement('canvas');
@@ -55,8 +106,8 @@ async function loadGround(mine, at) {
     const img = g.getImageData(0, 0, c.width, c.height), d = img.data;
     for (let i = 0; i < d.length; i += 4) {
       // the relief is nearly white on flat ground (about 235) and darker on shaded slopes, with a few lit ones brighter
-      const v = (d[i] + d[i + 1] + d[i + 2]) / 3, s = Math.max(-1, Math.min(1, (v - 236) / 60)), k = s < 0 ? 1 + s * 1.25 : 1 + s * 2.2;
-      d[i] = Math.max(0, Math.min(255, 26 * k)); d[i + 1] = Math.max(0, Math.min(255, 46 * k)); d[i + 2] = Math.max(0, Math.min(255, 72 * k));
+      const v = (d[i] + d[i + 1] + d[i + 2]) / 3;
+      groundTone(d, i, Math.max(-1, Math.min(1, (v - 236) / 60)));
     }
     g.putImageData(img, 0, 0);
     if (st === mine) { mine.ground = c; draw(); }
@@ -71,9 +122,10 @@ function layerOf(grid, soft) {
   for (let i = 0; i < grid.dbz.length; i++) if (grid.dbz[i]) img.data.set(cellColour(grid.dbz[i], grid.snow[i]), i * 4);
   g.putImageData(img, 0, 0);
   if (!soft) return c;
-  // the weather model works in 3 km squares: shrink and let the drawing stretch it back, so they blend instead of showing as blocks
+  // weather models work in squares of a few km (`soft`: their size, 3 by default): shrink and let the drawing stretch
+  // it back, so they blend instead of showing as blocks
   const small = document.createElement('canvas');
-  small.width = small.height = Math.round(grid.n / 3);
+  small.width = small.height = Math.round(grid.n / (soft === true ? 3 : soft));
   const sg = small.getContext('2d');
   sg.imageSmoothingEnabled = true; sg.imageSmoothingQuality = 'high';
   sg.drawImage(c, 0, 0, small.width, small.height);
@@ -114,25 +166,45 @@ async function load(place) {
   const keep = st0?.id === place.id && st0.picked ? timeAt(st0) : null;   // the time the skier stopped the slider at
   mine.picked = !!keep; mine.i = st0?.id === place.id ? st0.i : 0;
   try {
-    const { times = [], future } = await fetch('/api/radar').then((r) => (r.ok ? r.json() : Promise.reject(new Error('radar'))));
+    const src = cov.src, plan = await fetch(`/api/radar?src=${src}`).then((r) => (r.ok ? r.json() : Promise.reject(new Error('radar'))));
     const at = `lat=${place.lat.toFixed(2)}&lon=${place.lon.toFixed(2)}`;
     if (!mine.ground) loadGround(mine, at);
-    // live radar only where a radar sees the mountain: the newest picture and those 20 and 40 minutes before it
-    const past = cov.tier === 'poor' ? [] : times.filter((_, k) => (times.length - 1 - k) % 2 === 0).slice(-3);
-    const next = future?.frames || [];
-    // snow or rain changes little in 40 minutes: the newest type picture serves every live frame
-    const [type, refs, fut] = await Promise.all([
-      past.length ? bitmap(`/api/radar/img?l=t&${at}&t=${past[past.length - 1]}`).catch(() => null) : null,
-      Promise.all(past.map((time) => bitmap(`/api/radar/img?l=b&${at}&t=${time}`).catch(() => null))),
-      Promise.all(next.map((f) => bitmap(`/api/radar/img?l=f&${at}&m=${f.m}&init=${future.init}`).catch(() => null))),
+    // live radar only where a radar sees the mountain (Alaska, with no forecast, always shows it): the newest picture
+    // and those about 20 and 40 minutes before it
+    const past = cov.tier === 'poor' && SOURCES[src].hours ? [] : plan.live || [];
+    const next = plan.future || [];
+    // one fetch per picture, however many frames share it (snow or rain changes little in 40 minutes: the newest type
+    // picture serves every live frame)
+    const got = new Map(), pic = (q) => {
+      if (!q) return null;
+      if (!got.has(q)) got.set(q, (plan.tiles ? tiled(`/api/radar/tile?src=${src}&${q}`, bx) : bitmap(`/api/radar/img?src=${src}&${at}&${q}`)).catch(() => null));
+      return got.get(q);
+    };
+    const [live, fut] = await Promise.all([
+      Promise.all(past.map(async (f) => [await pic(f.q), await pic(f.qt), await pic(f.qs)])),
+      Promise.all(next.map((f) => pic(f.q))),
     ]);
     if (st !== mine) return;
-    // a forecast frame keeps its grid and what it was coloured as, so Summit / Base can recolour it (recolour())
-    const frame = (time, grid, extra) => ({ time, layer: layerOf(grid, extra.future), say: describe(grid), ...extra, ...(extra.future ? { grid, cold: !!grid.cold } : {}) });
+    // a frame coloured snow or rain by the temperature keeps its grid, so Summit / Base can recolour it (recolour());
+    // forecast pictures have no snow-or-rain of their own, nor have Japan's live pictures
+    const coldAt = (time) => !!ctx.coldIn(Math.max(0, (Date.parse(time) - Date.now()) / 3600e3));
+    const frame = (time, grid, extra) => ({ time, layer: layerOf(grid, extra.soft), say: describe(grid), ...extra, ...(extra.bytemp ? { grid, cold: !!grid.cold } : {}) });
+    const LIVE = { us: dbzOf, ak: dbzOf, jp: dbzOfJp }, FUT = { us: dbzOfForecast, ca: dbzOfCaModel, jp: dbzOfJp };
     const frames = [
-      ...past.map((time, k) => refs[k] && frame(time, toGrid(refs[k], type, SIZE, ctx.coldIn(0)), { now: k === past.length - 1 })),
-      // a forecast picture has no snow-or-rain of its own: the hour's forecast temperature at the mountain decides
-      ...next.map((f, k) => { if (!fut[k]) return null; const cold = !!ctx.coldIn((Date.parse(f.time) - Date.now()) / 3600e3), grid = toGrid(fut[k], null, SIZE, cold, dbzOfForecast); grid.cold = cold; return frame(f.time, grid, { future: true }); }),
+      ...past.map((f, k) => {
+        const [ref, type, snow] = live[k], now = k === past.length - 1;
+        if (!ref && !snow) return null;
+        if (src === 'ca') return frame(f.time, rainSnowGrid(ref, snow, SIZE), { now });
+        const cold = coldAt(f.time), grid = toGrid(ref, type, SIZE, cold, LIVE[src]);
+        grid.cold = cold;
+        return frame(f.time, grid, { now, bytemp: !f.qt });
+      }),
+      ...next.map((f, k) => {
+        if (!fut[k]) return null;
+        const cold = coldAt(f.time), grid = toGrid(fut[k], null, SIZE, cold, FUT[src]);
+        grid.cold = cold;
+        return frame(f.time, grid, { future: true, soft: f.soft || false, bytemp: true });
+      }),
     ].filter(Boolean);
     if (!frames.length) throw new Error('no pictures');
     // stay at the time the skier chose (or the nearest picture after it); otherwise show now
@@ -161,7 +233,7 @@ function nowSentence() {
 /** What the forecast pictures say about the mountain ('' where there are none). */
 function nextSentence() {
   const fut = st.frames.filter((f) => f.future), live = st.frames.filter((f) => !f.future);
-  const o = outlook(fut, live.length ? live[live.length - 1].say.over : null);
+  const o = outlook(fut, live.length ? live[live.length - 1].say.over : null, 'hour');
   if (!o) return '';
   // falling now: snow or rain by the temperature at the level the screen shows; starting later: as its picture is coloured
   const snow = o.kind === 'starts' ? o.what === 'snow' : !!ctx.coldIn(0);
@@ -238,9 +310,10 @@ function slider() {
   const key = `${st.id}:${n}:${st.frames[0]?.time}`;
   if (ticks && ticks.dataset.key !== key) {
     ticks.dataset.key = key;
-    const firstFut = st.frames.findIndex((x) => x.future), last = n - 1;
+    const last = n - 1, nowAt = n ? Date.parse((st.frames.find((x) => x.now) || st.frames[0]).time) : 0, end = n ? Date.parse(st.frames[last].time) : 0;
+    // labels every third hour, not crowding "Now" or the end (pictures come every 15 minutes or every hour)
     ticks.innerHTML = n < 2 ? '' : st.frames.map((x, i) => {
-      const d = new Date(x.time), label = x.now ? t('Now') : x.future && !d.getUTCMinutes() && d.getUTCHours() % 3 === 0 && i - Math.max(0, firstFut - 1) > 5 && i < last - 2 ? ctx.clock(x.time).replace(':00', '') : '';
+      const d = new Date(x.time), ms = d.getTime(), label = x.now ? t('Now') : x.future && !d.getUTCMinutes() && d.getUTCHours() % 3 === 0 && ms - nowAt > 75 * 60e3 && end - ms > 40 * 60e3 ? ctx.clock(x.time).replace(':00', '') : '';
       return label ? `<span style="left:${(i / last) * 100}%"${x.now ? ' class="now"' : ''}>${label}</span>` : '';
     }).join('');
   }
@@ -282,15 +355,15 @@ export function toggleRadar() {
   draw();
 }
 
-/** Snow or rain in the forecast pictures follows the temperature at the level the weather screen shows: redo those that changed. */
+/** Snow or rain in the forecast pictures (and Japan's live ones) follows the temperature at the level the weather screen shows: redo those that changed. */
 function recolour() {
   for (const f of st?.frames || []) {
-    if (!f.future || !f.grid) continue;
-    const cold = !!ctx.coldIn((Date.parse(f.time) - Date.now()) / 3600e3);
+    if (!f.bytemp || !f.grid) continue;
+    const cold = !!ctx.coldIn(Math.max(0, (Date.parse(f.time) - Date.now()) / 3600e3));
     if (cold === f.cold) continue;
     f.cold = f.grid.cold = cold;
     for (let i = 0; i < f.grid.dbz.length; i++) if (f.grid.dbz[i]) f.grid.snow[i] = +cold;
-    f.layer = layerOf(f.grid, true);
+    f.layer = layerOf(f.grid, f.soft);
     f.say = describe(f.grid);
   }
 }

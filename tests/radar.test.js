@@ -1,6 +1,6 @@
 import { describe as group, it, expect } from 'vitest';
-import { box, project, coverage, frameTimes, dbzOf, isSnowColour, toGrid, cellColour, describe, trend, inMosaic, SIZE, HALF_KM, MIN_DBZ, dbzOfForecast, futureFrames, outlook, FUTURE_HOURS } from '../src/radar.js';
-import { imageUrl, latestTime, radarResponse } from '../worker/radar.js';
+import { box, project, coverage, frameTimes, dbzOf, isSnowColour, toGrid, cellColour, describe, trend, inMosaic, SIZE, HALF_KM, MIN_DBZ, dbzOfForecast, futureFrames, outlook, FUTURE_HOURS, sourceOf, dbzOfRain, dbzOfCaRain, dbzOfCaSnow, dbzOfCaModel, dbzOfJp, rainSnowGrid, tilesFor, liveTimes } from '../src/radar.js';
+import { imageUrl, latestTime, allTimes, tileUrl, canadaPlan, japanPlan, radarResponse } from '../worker/radar.js';
 import INDEX from '../public/data/index.json';
 
 const blank = (n) => new Uint8ClampedArray(n * n * 4);
@@ -71,7 +71,10 @@ group('radar coverage', () => {
     expect(at('alta').tier).toBe('good');
     expect(at('steamboat').tier).toBe('poor');
     expect(at('zermatt').tier).toBe('none');          // outside the United States
-    expect(coverage({ lat: 50.1, lon: -122.9, base: 650, region: 'British Columbia, Canada' }).tier).toBe('none');
+    expect(coverage({ lat: 50.1, lon: -122.9, base: 650, region: 'British Columbia, Canada' }).tier).toBe('good');   // Whistler
+    expect(at('whistler-blackcomb')).toMatchObject({ tier: 'good', src: 'ca' });
+    expect(at('alyeska').src).toBe('ak');
+    expect(at('niseko-united')).toMatchObject({ tier: 'good', src: 'jp' });
     expect(coverage(null).tier).toBe('none');
   });
   it('gives every built mountain a tier', () => {
@@ -117,6 +120,118 @@ group('forecast pictures', () => {
     expect(outlook(fr('snow', null, 'snow', null, null), 'snow', 2)).toEqual({ kind: 'stops', what: 'snow', time: 'T3' });   // a short gap is not the end
     expect(outlook(fr('snow', null, null, null, 'snow', null, null, null, null), 'snow')).toEqual({ kind: 'stops', what: 'snow', time: 'T5' });
     expect(outlook(fr('rain', 'rain', null), 'rain')).toEqual({ kind: 'stops', what: 'rain', time: 'T2' });
+  });
+  it('goes by the pictures\' own times when they are not evenly spaced', () => {
+    const at = (min, over) => ({ time: new Date(Date.UTC(2026, 11, 2, 12, min)).toISOString(), say: { over } });
+    // every 15 minutes for an hour, then hourly: one dry hour from 13:00 is one picture
+    const fr = [at(15, 'snow'), at(30, null), at(45, 'snow'), at(60, 'snow'), at(120, null), at(180, null)];
+    expect(outlook(fr, 'snow', 'hour').time).toBe(at(120).time);
+  });
+});
+
+group('radar outside the lower 48 states', () => {
+  const now = Date.parse('2026-12-02T17:56:00Z');
+  it('picks the source by region, then by place', () => {
+    expect(sourceOf({ lat: 44.53, lon: -72.78, region: 'Vermont, USA' })).toBe('us');
+    expect(sourceOf({ lat: 46.21, lon: -74.58, region: 'Quebec, Canada' })).toBe('ca');      // inside the US mosaic's box, but Canada's
+    expect(sourceOf({ lat: 60.96, lon: -149.06, region: 'Alaska, USA' })).toBe('ak');
+    expect(sourceOf({ lat: 42.87, lon: 140.66, region: 'Hokkaido Prefecture, Japan' })).toBe('jp');
+    expect(sourceOf({ lat: 45.92, lon: 7.73, region: 'Valais, Switzerland' })).toBe(null);
+    expect(sourceOf({ lat: 50.1, lon: -122.9 })).toBe('ca');
+    expect(sourceOf(null)).toBe(null);
+  });
+  it('turns rain and snow rates into radar strength', () => {
+    expect(dbzOfRain(1)).toBeCloseTo(23, 0);
+    expect(dbzOfRain(0)).toBe(-99);
+    expect(dbzOfCaRain(0x99, 0xcc, 0xff)).toBeCloseTo(dbzOfRain(Math.sqrt(0.1)), 5);   // the lightest step, 0.1 to 1 mm/h
+    expect(dbzOfCaRain(0xff, 0, 0)).toBeGreaterThan(45);
+    expect(dbzOfCaSnow(0x99, 0xcc, 0xff)).toBeLessThan(dbzOfCaSnow(0x00, 0xcc, 0x00));
+    expect(dbzOfCaRain(1, 2, 3)).toBe(-99);                                            // not a colour of the scale
+    expect(dbzOfCaModel(0, 0, 0x7f)).toBeLessThan(MIN_DBZ);                             // a trace: not shown
+    expect(dbzOfCaModel(0x99, 0xfe, 0x65)).toBeGreaterThan(20);
+    expect(dbzOfJp(0xf2, 0xf2, 0xff)).toBeGreaterThan(MIN_DBZ);
+    expect(dbzOfJp(0xfa, 0xf5, 0)).toBeGreaterThan(dbzOfJp(0x21, 0x8c, 0xff));
+  });
+  it('reads Canada\'s rain and snow pictures into one grid', () => {
+    const n = 10, rain = blank(n), snow = blank(n);
+    paint(rain, n, 1, 1, [0x00, 0xff, 0x66]);
+    paint(snow, n, 2, 2, [0x00, 0x99, 0xff]);
+    paint(rain, n, 2, 2, [0x99, 0xcc, 0xff]);
+    const g = rainSnowGrid(rain, snow, n);
+    expect([g.snow[11], g.snow[22]]).toEqual([0, 1]);
+    expect(g.dbz[11]).toBeGreaterThan(MIN_DBZ);
+    expect(g.dbz[0]).toBe(0);
+    expect(rainSnowGrid(null, snow, n).dbz[22]).toBeGreaterThan(0);
+  });
+  it('finds the map tiles under the picture', () => {
+    const bx = box(42.87, 140.66), tl = tilesFor(bx, 8);
+    expect(tl.length).toBeGreaterThanOrEqual(9);
+    for (const t of tl) { expect(t.left).toBeLessThan(1); expect(t.left + t.w).toBeGreaterThan(0); expect(t.top).toBeLessThan(1); expect(t.top + t.h).toBeGreaterThan(0); }
+    expect(Math.min(...tl.map((t) => t.left))).toBeLessThanOrEqual(0);
+    expect(Math.max(...tl.map((t) => t.left + t.w))).toBeGreaterThanOrEqual(1);
+  });
+  it('picks the live pictures about 20 and 40 minutes apart', () => {
+    const every6 = Array.from({ length: 30 }, (_, k) => new Date(Date.parse('2026-12-02T15:00:00Z') + k * 6 * 60e3).toISOString());
+    expect(liveTimes(every6, 18)).toEqual(['2026-12-02T17:18:00Z', '2026-12-02T17:36:00Z', '2026-12-02T17:54:00Z']);
+    expect(liveTimes([])).toEqual([]);
+  });
+  it('reads GeoMet\'s periods of time', () => {
+    const caps = '<Dimension name="time" units="ISO8601" default="2026-12-02T17:48:00Z">2026-12-02T14:48:00Z/2026-12-02T17:48:00Z/PT6M</Dimension><Dimension name="reference_time" default="2026-12-02T12:00:00Z">2026-12-01T06:00:00Z/2026-12-02T12:00:00Z/PT6H</Dimension>';
+    expect(allTimes(caps)).toHaveLength(31);
+    expect(latestTime(caps)).toBe('2026-12-02T17:48:00Z');
+    expect(allTimes(caps, 'reference_time', true)).toEqual(['2026-12-02T12:00:00Z']);
+    const model = '<Dimension name="time">2026-12-02T13:00:00Z/2026-12-04T12:00:00Z/PT1H</Dimension><Dimension name="reference_time" default="2026-12-02T12:00:00Z">x</Dimension>';
+    const plan = canadaPlan(caps, model, now);
+    expect(plan.live.map((f) => f.time)).toEqual(['2026-12-02T17:12:00Z', '2026-12-02T17:30:00Z', '2026-12-02T17:48:00Z']);
+    expect(plan.live[0].qs).toBe('l=s&t=2026-12-02T17:12:00Z');
+    expect(plan.future).toHaveLength(12);
+    expect(plan.future[0]).toEqual({ time: '2026-12-02T19:00:00Z', q: 'l=f&t=2026-12-02T19:00:00Z&init=2026-12-02T12:00:00Z', soft: true });
+  });
+  it('builds Canada\'s picture requests and refuses others', () => {
+    const q = { src: 'ca', l: 'b', lat: '50.08', lon: '-122.87', t: '2026-12-02T17:48:00Z' };
+    expect(imageUrl(q, now)).toContain('layers=RADAR_1KM_RRAI&');
+    expect(imageUrl({ ...q, l: 's' }, now)).toContain('styles=RADARURPPRECIPS14&');
+    expect(imageUrl({ ...q, l: 'f', t: '2026-12-02T20:00:00Z', init: '2026-12-02T12:00:00Z' }, now)).toContain('dim_reference_time=2026-12-02T12:00:00Z');
+    expect(imageUrl({ ...q, l: 'f', t: '2026-12-02T20:00:00Z', init: '2026-12-02T12:30:00Z' }, now)).toBe(null);
+    expect(imageUrl({ ...q, l: 'constructor' }, now)).toBe(null);
+    expect(imageUrl({ ...q, lat: '46.0', lon: '7.7' }, now)).toBe(null);
+    expect(imageUrl({ ...q, t: '2026-12-01T17:48:00Z' }, now)).toBe(null);
+    expect(imageUrl({ src: 'ak', l: 'b', lat: '60.96', lon: '-149.06', t: '2026-12-02T17:50:00Z' }, now)).toContain('/alaska/ows?');
+    expect(imageUrl({ src: 'ak', l: 'ws', lat: '60.96', lon: '-149.06', t: '2026-12-02T17:50:00Z' }, now)).toBe(null);
+    expect(imageUrl({ src: 'eu', l: 'b', lat: '46', lon: '7.7', t: '2026-12-02T17:50:00Z' }, now)).toBe(null);
+  });
+  it('plans Japan\'s pictures out to 15 hours', () => {
+    const tag = (t) => new Date(t).toISOString().replace(/[-:TZ]|\.\d+/g, '');
+    const n1 = Array.from({ length: 37 }, (_, k) => { const v = tag(Date.parse('2026-12-02T17:50:00Z') - k * 5 * 60e3); return { basetime: v, validtime: v }; });
+    const n2 = Array.from({ length: 12 }, (_, k) => ({ basetime: '20261202175000', validtime: tag(Date.parse('2026-12-02T17:55:00Z') + k * 5 * 60e3) }));
+    const imm = Array.from({ length: 6 }, (_, k) => ({ basetime: '20261202174000', member: 'immed', elements: ['rasrf'], validtime: tag(Date.parse('2026-12-02T18:40:00Z') + k * 3600e3) }));
+    const full = Array.from({ length: 15 }, (_, k) => ({ basetime: '20261202170000', member: 'none', elements: ['rasrf'], validtime: tag(Date.parse('2026-12-02T18:00:00Z') + k * 3600e3) }));
+    const p = japanPlan(n1, n2, [...imm, ...full], now);
+    expect(p.live.map((f) => f.time)).toEqual(['2026-12-02T17:10:00Z', '2026-12-02T17:30:00Z', '2026-12-02T17:50:00Z']);
+    const times = p.future.map((f) => Date.parse(f.time));
+    expect(times.every((t, i) => !i || t > times[i - 1])).toBe(true);
+    expect(p.future[0].q).toBe('k=n&b=20261202175000&v=20261202181500');
+    expect(p.future.some((f) => f.q.startsWith('k=i'))).toBe(true);
+    expect(p.future.at(-1)).toMatchObject({ time: '2026-12-03T08:00:00Z', soft: 5 });
+    expect(japanPlan(null, null, null, now)).toEqual({ live: [], future: [] });
+  });
+  it('builds tile requests only for Japan\'s radar and the terrain', () => {
+    const q = { src: 'jp', k: 'n', b: '20261202175000', v: '20261202181500', z: '8', x: '227', y: '94' };
+    expect(tileUrl(q, now)).toBe('https://www.jma.go.jp/bosai/jmatile/data/nowc/20261202175000/none/20261202181500/surf/hrpns/8/227/94.png');
+    expect(tileUrl({ ...q, k: 'x' }, now)).toContain('/rasrf/20261202175000/none/');
+    expect(tileUrl({ ...q, k: 'i' }, now)).toContain('/rasrf/20261202175000/immed/');
+    expect(tileUrl({ ...q, k: 'toString' }, now)).toBe(null);
+    expect(tileUrl({ ...q, x: '75' }, now)).toBe(null);                        // the Atlantic
+    expect(tileUrl({ ...q, z: '7' }, now)).toBe(null);
+    expect(tileUrl({ ...q, b: '20261201175000' }, now)).toBe(null);            // too old
+    expect(tileUrl({ ...q, b: '2026120217500/' }, now)).toBe(null);
+    expect(tileUrl({ src: 'dem', z: '8', x: '1', y: '2' }, now)).toBe('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/1/2.png');
+    expect(tileUrl({ src: 'dem', z: '12', x: '1', y: '2' }, now)).toBe(null);
+    expect(tileUrl({ src: 'dem', z: '8', x: '256', y: '2' }, now)).toBe(null);
+  });
+  it('answers 400 to a place with no radar', async () => {
+    expect((await radarResponse(new URL('https://x/api/radar?src=eu'))).status).toBe(400);
+    expect((await radarResponse(new URL('https://x/api/radar/tile?src=jp&z=8&x=1&y=1'))).status).toBe(400);
   });
 });
 
