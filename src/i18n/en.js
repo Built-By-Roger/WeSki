@@ -1302,4 +1302,5 @@ export default {
   1800: 'No purchases to restore for this Google account.',
   1801: 'A Season Pass bought in the Android app is cancelled in Google Play → Payments & subscriptions → Subscriptions. Google keeps its payment records as the law requires.',
   1802: 'App review access',
+  1805: 'Sharing keeps going with the screen locked or while you use another app. Turn the switch off to pause it.',
 };

@@ -795,4 +795,5 @@ export default {
   1800: 'No hay compras que restaurar para esta cuenta de Google.',
   1801: 'Un Season Pass comprado en la app de Android se cancela en Google Play → Pagos y suscripciones → Suscripciones. Google conserva sus registros de pago como exige la ley.',
   1802: 'Acceso para la revisión de la app',
+  1805: 'Se sigue compartiendo con la pantalla bloqueada o mientras usas otra app. Desactiva el interruptor para pausarlo.',
 };

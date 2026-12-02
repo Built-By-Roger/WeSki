@@ -795,4 +795,5 @@ export default {
   1800: 'Aucun achat à restaurer pour ce compte Google.',
   1801: 'Un Season Pass acheté dans l’application Android s’annule dans Google Play → Paiements et abonnements → Abonnements. Google conserve ses justificatifs de paiement comme la loi l’exige.',
   1802: 'Accès pour l’examen de l’application',
+  1805: 'Le partage continue écran verrouillé ou pendant que tu utilises une autre app. Désactive l’interrupteur pour le mettre en pause.',
 };
