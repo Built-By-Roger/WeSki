@@ -42,6 +42,10 @@ async function findText(re, ms) {
   const until = Date.now() + ms;
   while (Date.now() < until) {
     const { stdout } = await run('adb', ['exec-out', 'uiautomator', 'dump', '/dev/tty'], { maxBuffer: 1 << 24 }).catch(() => ({ stdout: '' }));
+    if (/isn.t responding/.test(stdout)) {          // a slow emulator's "… isn't responding" box: press Wait
+      const w = stdout.match(/<node [^>]*?text="Wait"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+      if (w) { await tapAt([(+w[1] + +w[3]) >> 1, (+w[2] + +w[4]) >> 1]); log('dismissed a not-responding box'); await sleep(1000); continue; }
+    }
     for (const m of stdout.matchAll(/<node [^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g)) {
       if (re.test(m[1])) return [(+m[2] + +m[4]) >> 1, (+m[3] + +m[5]) >> 1];
     }
@@ -93,6 +97,8 @@ async function main() {
   await device.shell(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS`).catch((e) => log('grant failed ' + e.message));
   await geo([-72.7826, 44.5296]);                     // the gondola's top station area, before the app starts
   await device.shell('input keyevent KEYCODE_HOME');
+  await sleep(20000);                                 // let the launcher settle on a freshly booted emulator
+  await findText(/^$a/, 1500);                        // and press Wait on any "isn't responding" box already up
   recording = true; startSegment(); await sleep(1500);
 
   caption('SkiWithMe: location in the foreground service');
@@ -161,6 +167,7 @@ async function main() {
   await ski(6, 900);
   await shot(device, 'tracking');
 
+  await findText(/^$a/, 1500);
   caption('The notification shows location is in use');
   await device.shell('cmd statusbar expand-notifications'); await sleep(4000);
   await shot(device, 'notification');
