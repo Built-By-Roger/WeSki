@@ -270,6 +270,7 @@ const SCENE_RUN = {
   },
   async forecast(dev) {
     const c = await phone(dev, 'forecast', '/?skip=stowe', { store: { fcList: WATCH } }); await mapReady(c.page);
+    await gpsOn(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
     await c.page.click('#tabs [data-tab="forecast"]'); await c.page.waitForTimeout(15000);
     await take(c, 'forecast'); await done(c);
   },
