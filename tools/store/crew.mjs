@@ -1,0 +1,87 @@
+// The made-up crew in the store pictures and video (docs/STORE_RELEASE.md): four friends at Stowe whose "phones" are
+// small programs that join the group on the local group server and send their positions the way the app does
+// (src/group.js: hello, share, pos every few seconds with speed, heading and whether they ride a lift). The phone being
+// photographed is the real app; it shows them exactly as it would show a real group.
+import { readFileSync } from 'node:fs';
+import { Geo } from '../../src/geo.js';
+
+export const resort = JSON.parse(readFileSync('public/data/stowe/resort.json', 'utf8'));
+export const geo = new Geo(resort, null);
+const pairs = (a) => { const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; };
+
+/** A run (top to bottom) or a lift (bottom to top) as a list of [x, y] map metres. */
+export function line(kind, name) {
+  const list = kind === 'lift' ? resort.lifts : resort.trails.filter((t) => !t.hide);
+  const hit = list.filter((t) => t.name === name).sort((a, b) => b.len - a.len)[0];
+  if (!hit) throw new Error(`no ${kind} called ${name}`);
+  return pairs(hit.pts);
+}
+
+/** The point d metres along a line, with the heading of travel there (radians, as the app's onFix works it out). */
+export function along(pts, d) {
+  let left = Math.max(0, d);
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], L = Math.hypot(x1 - x0, y1 - y0);
+    if (left <= L || i === pts.length - 1) {
+      const f = L ? Math.min(1, left / L) : 0;
+      return { x: x0 + (x1 - x0) * f, y: y0 + (y1 - y0) * f, heading: Math.atan2(x1 - x0, y1 - y0) };
+    }
+    left -= L;
+  }
+  return { x: pts[0][0], y: pts[0][1], heading: 0 };
+}
+export const length = (pts) => pts.slice(1).reduce((n, p, i) => n + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
+/** Metres along a line to the point of it nearest [x, y]. */
+export function nearestAlong(pts, [x, y]) {
+  let best = Infinity, at = 0, run = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], dx = x1 - x0, dy = y1 - y0, L2 = dx * dx + dy * dy || 1;
+    const f = Math.max(0, Math.min(1, ((x - x0) * dx + (y - y0) * dy) / L2)), d = Math.hypot(x0 + dx * f - x, y0 + dy * f - y);
+    if (d < best) { best = d; at = run + f * Math.sqrt(L2); }
+    run += Math.sqrt(L2);
+  }
+  return at;
+}
+
+/**
+ * A path someone follows: on a run or lift, from `from` metres along it, at `speed` m/s (0 = standing).
+ * pos(t) gives where they are t seconds after the scene starts.
+ */
+export function path(kind, name, { from = 0, at = null, speed, offset = [0, 0], lead = 0 }) {
+  const pts = line(kind, name);
+  const start = at ? nearestAlong(pts, at) - speed * lead : from;
+  return {
+    kind, speed,
+    pos(t) { const p = along(pts, start + speed * t); return { ...p, x: p.x + offset[0], y: p.y + offset[1] }; },
+  };
+}
+
+export const latLon = (x, y) => geo.toLatLon(x, y);
+
+/** One friend's "phone": joins the group by code and sends positions. */
+export class Friend {
+  constructor(profile, server) { this.p = profile; this.server = server; this.ws = null; }
+  async join(code) {
+    const ws = new WebSocket(`${this.server.replace(/^http/, 'ws')}/api/groups/${code}/ws`);
+    this.ws = ws;
+    await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = () => no(new Error('group server refused ' + this.p.name)); });
+    ws.onmessage = () => {};
+    this.send({ t: 'hello', id: this.p.id, name: this.p.name, avatar: this.p.avatar, color: this.p.color, resort: 'stowe' });
+    this.send({ t: 'share', on: true });
+  }
+  send(m) { if (this.ws?.readyState === 1) this.ws.send(JSON.stringify(m)); }
+  /** What the app sends from onFix: position, speed (m/s), heading (degrees) and ski/lift/idle. */
+  at({ x, y, heading }, { speed = 0, lift = false } = {}) {
+    const [lat, lon] = latLon(x, y);
+    this.send({ t: 'pos', lat, lon, acc: 5, spd: speed, hdg: (heading * 180) / Math.PI, st: lift ? 'lift' : speed > 2.5 ? 'ski' : 'idle' });
+  }
+  meet(x, y, name) { const [lat, lon] = latLon(x, y); this.send({ t: 'meet', point: { lat, lon, name } }); }
+  close() { try { this.ws?.close(); } catch { /* gone */ } }
+}
+
+export const CREW = {
+  you: { id: 'p1aaaaaaaa', name: 'Alex', avatar: 'boy-ski', color: '#0a84ff' },
+  maya: { id: 'p2bbbbbbbb', name: 'Maya', avatar: 'girl-ski', color: '#ff2d92' },
+  sam: { id: 'p3cccccccc', name: 'Sam', avatar: 'boy-board', color: '#ff9f0a' },
+  jo: { id: 'p4dddddddd', name: 'Jo', avatar: 'girl-board', color: '#34c759' },
+};
