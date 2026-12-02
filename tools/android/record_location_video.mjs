@@ -36,6 +36,21 @@ let step = 0;
 const geo = async ([lon, lat]) => { await run('adb', ['emu', 'geo', 'fix', String(lon), String(lat), '900']).catch((e) => log('geo fix failed ' + e.message)); };
 async function ski(n, ms = 700) { for (let i = 0; i < n && step < PATH.length; i++) { await geo(PATH[step++]); await sleep(ms); } }
 
+
+// Tap a button of Android itself (permission dialogs) by its text, read from a uiautomator dump of the screen.
+async function findText(re, ms) {
+  const until = Date.now() + ms;
+  while (Date.now() < until) {
+    const { stdout } = await run('adb', ['exec-out', 'uiautomator', 'dump', '/dev/tty'], { maxBuffer: 1 << 24 }).catch(() => ({ stdout: '' }));
+    for (const m of stdout.matchAll(/<node [^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g)) {
+      if (re.test(m[1])) return [(+m[2] + +m[4]) >> 1, (+m[3] + +m[5]) >> 1];
+    }
+    await sleep(700);
+  }
+  return null;
+}
+const tapAt = ([x, y]) => run('adb', ['shell', 'input', 'tap', String(x), String(y)]);
+
 // ---- screen recording in segments (screenrecord stops at 3 minutes)
 const segs = [];
 let recording = false, current = null;
@@ -121,11 +136,21 @@ async function main() {
   } else log('no map-help notice (already answered?)');
 
   caption('Android asks for location: the skier allows it while using the app');
-  const allow = await device.wait({ text: /While using the app/i }, { timeout: 30000 }).then(() => true).catch(() => false);
-  if (allow) { await sleep(2500); await shot(device, 'permission'); await device.tap({ text: /While using the app/i }); }
-  else log('no location prompt seen');
-  const notif = await device.wait({ text: /^Allow$/ }, { timeout: 8000 }).then(() => true).catch(() => false);
-  if (notif) { caption('Android asks to show notifications: allowed'); await sleep(2000); await device.tap({ text: /^Allow$/ }); }
+  // Playwright's own Android selector first; reading the screen with uiautomator if that fails.
+  async function dialogTap(label, re, ms, name) {
+    try {
+      await device.wait({ text: label }, { timeout: ms });
+      await sleep(2500); if (name) await shot(device, name);
+      await device.tap({ text: label }, { timeout: 5000 });
+      log(`tapped "${label}"`); return true;
+    } catch (e) { log(`playwright could not tap "${label}": ${String(e.message).split('\n')[0]}`); }
+    const at = await findText(re, 4000);
+    if (!at) { log(`no "${label}" on screen`); return false; }
+    await tapAt(at); log(`tapped "${label}" by uiautomator`); return true;
+  }
+  if (!(await dialogTap('While using the app', /^While using the app$/i, 30000, 'permission'))) log('no location prompt seen');
+  if (await dialogTap('Allow', /^Allow$/, 8000, '')) caption('Android asks to show notifications: allowed');
+  await sleep(1500);
 
   await ski(6, 900);
   if (CODE) {
