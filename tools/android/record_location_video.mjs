@@ -152,6 +152,8 @@ async function main() {
     if (name) { await sleep(2500); await shot(device, name); }
     await tapAt(at); log(`tapped "${label}" by uiautomator`); return true;
   }
+  const precise = await findText(/^Precise$/, 30000);
+  if (precise) { await sleep(1500); await tapAt(precise); log('picked Precise'); await sleep(1200); }
   if (!(await dialogTap('While using the app', /^While using the app$/i, 30000, 'permission'))) log('no location prompt seen');
   await sleep(1500);
 
@@ -225,15 +227,20 @@ async function finish() {
   const font = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
   const filters = captions.map((c, i) => {
     const file = `${OUT}/cap${i}.txt`;
-    writeFileSync(file, c.text);
+    const words = c.text.split(' '), lines = [''];
+    for (const w of words) { if ((lines.at(-1) + ' ' + w).trim().length > 30) lines.push(w); else lines[lines.length - 1] = (lines.at(-1) + ' ' + w).trim(); }
+    writeFileSync(file, lines.join('\n'));
     const a = at(c.at).toFixed(2), b = (i + 1 < captions.length ? at(captions[i + 1].at) : off).toFixed(2);
-    return `drawtext=fontfile=${font}:textfile=${file}:fontsize=40:fontcolor=white:box=1:boxcolor=0x0b2a4acc:boxborderw=22:x=(w-text_w)/2:y=h-text_h-260:enable='between(t,${a},${b})'`;
+    return `drawtext=fontfile=${font}:textfile=${file}:fontsize=40:fontcolor=white:box=1:boxcolor=0x0b2a4acc:boxborderw=22:line_spacing=8:x=(w-text_w)/2:y=h-text_h-260:enable='between(t,${a},${b})'`;
   });
   const list = `${OUT}/parts.txt`;
   writeFileSync(list, parts.map((p) => `file '${p.local.split('/').pop()}'`).join('\n') + '\n');
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list,
-    '-vf', ['scale=720:-2', ...filters.map((f) => f.replace('fontsize=40', 'fontsize=27').replace('boxborderw=22', 'boxborderw=14').replace('h-text_h-260', 'h-text_h-170'))].join(','),
+    '-vf', ['scale=720:-2', ...filters.map((f) => f.replace('fontsize=40', 'fontsize=30').replace('boxborderw=22', 'boxborderw=12').replace('h-text_h-260', 'h-text_h-170'))].join(','),
     '-r', '30', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '23', '-movflags', '+faststart', `${OUT}/SkiWithMe-location-video.mp4`], { maxBuffer: 1 << 26 });
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-vf', 'scale=720:-2', '-r', '30',
+    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '23', `${OUT}/raw.mp4`]);
+  writeFileSync(`${OUT}/captions.json`, JSON.stringify(captions.map((c) => ({ t: at(c.at), text: c.text }))));
   log(`video ${off.toFixed(1)} s from ${parts.length} part(s)`);
 }
 
