@@ -88,6 +88,9 @@ async function main() {
   log(`device ${device.model()}`);
   await device.shell('settings put system screen_off_timeout 1800000');
   await device.shell(`pm clear ${PKG}`).catch(() => {});
+  // The app does not ask for notification permission yet (Android 13+ hides the foreground-service notification
+  // without it): grant it as a user would in Settings, so the "Recording your ski session" notification shows.
+  await device.shell(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS`).catch((e) => log('grant failed ' + e.message));
   await geo([-72.7826, 44.5296]);                     // the gondola's top station area, before the app starts
   await device.shell('input keyevent KEYCODE_HOME');
   recording = true; startSegment(); await sleep(1500);
@@ -136,20 +139,14 @@ async function main() {
   } else log('no map-help notice (already answered?)');
 
   caption('Android asks for location: the skier allows it while using the app');
-  // Playwright's own Android selector first; reading the screen with uiautomator if that fails.
+  // Android's own buttons are found by reading the screen with uiautomator (Playwright's Android driver is not installed).
   async function dialogTap(label, re, ms, name) {
-    try {
-      await device.wait({ text: label }, { timeout: ms });
-      await sleep(2500); if (name) await shot(device, name);
-      await device.tap({ text: label }, { timeout: 5000 });
-      log(`tapped "${label}"`); return true;
-    } catch (e) { log(`playwright could not tap "${label}": ${String(e.message).split('\n')[0]}`); }
-    const at = await findText(re, 4000);
+    const at = await findText(re, ms);
     if (!at) { log(`no "${label}" on screen`); return false; }
+    if (name) { await sleep(2500); await shot(device, name); }
     await tapAt(at); log(`tapped "${label}" by uiautomator`); return true;
   }
   if (!(await dialogTap('While using the app', /^While using the app$/i, 30000, 'permission'))) log('no location prompt seen');
-  if (await dialogTap('Allow', /^Allow$/, 8000, '')) caption('Android asks to show notifications: allowed');
   await sleep(1500);
 
   await ski(6, 900);
