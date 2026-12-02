@@ -1,5 +1,6 @@
-// The finished store video from the frames tools/store/video.mjs took: scenes joined with short cross-fades, a caption
-// over each, a status bar, a ring where a finger taps, and the music. Two versions:
+// The finished store video from the frames tools/store/video.mjs took: scenes joined with short cross-fades (a hard
+// cut on the music's drop), captions held long enough to read, a status bar, a ring where a finger taps, a logo end card
+// on the music's last bar, and the music (tools/store/video_music.py). Two versions:
 //   design/store/video/app-preview.mp4   886 x 1920, the App Store's app preview (the app fills the screen; captions
 //                                         are overlays, as Apple's rule 2.3.4 allows)
 //   design/store/video/youtube.mp4        1920 x 1080, for the YouTube link on Google Play: the same screen beside the caption
@@ -11,28 +12,29 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { SCENES, FPS, W, H, SCALE } from './video.mjs';
+import { SCENES, FPS, W, H, SCALE, END_FRAMES } from './video.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const RAW = path.resolve('design/store/.video'), OUT = path.resolve('design/store/video');
 const music = process.argv[2], only = process.argv[3];
 const XF = 9;           // frames of cross-fade between scenes
+const icon = 'data:image/png;base64,' + readFileSync('public/icons/icon-512.png').toString('base64');
 const font = 'data:font/woff2;base64,' + readFileSync('public/fonts/bowlby-one.woff2').toString('base64');
 
 // the timeline: which scene and frame each output frame shows
 const order = Object.keys(SCENES), starts = {};
 let total = 0;
 for (const k of order) { starts[k] = total; total += SCENES[k].frames; }
+const endAt = total; total += END_FRAMES;     // the logo card after the last scene
+const last = order.at(-1);
 const meta = Object.fromEntries(order.map((k) => [k, JSON.parse(readFileSync(path.join(RAW, k, 'scene.json'), 'utf8'))]));
 const frameFile = (k, f) => 'file://' + path.join(RAW, k, `${String(Math.min(f, meta[k].frames - 1)).padStart(4, '0')}.jpg`);
-/** The captions of a scene: [{from, to, caption, sub, pos}] in its own frames. */
+/** The captions of a scene: [{from, to, caption, sub, pos, shade}] in its own frames. A caption stays until the next
+ *  scene has faded in (or, before a hard cut, until the cut). */
 function captionsOf(k) {
-  const s = SCENES[k], n = s.frames, list = [];
-  if (!s.caption) return list;
-  const two = s.caption2;
-  list.push({ from: 4, to: two ? two.from - 8 : n + XF - 2, caption: s.caption, sub: s.sub, pos: s.pos || 'top' });
-  if (two) list.push({ from: two.from, to: n + XF - 2, caption: two.caption, sub: two.sub, pos: 'bottom' });
-  return list;
+  const s = SCENES[k], n = s.frames, next = SCENES[order[order.indexOf(k) + 1]];
+  const end = next?.cut ? n - 1 : n + XF - 2;
+  return (s.caps || []).map((c) => ({ pos: 'top', from: 4, to: end, ...c }));
 }
 const ease = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));
 
@@ -65,7 +67,7 @@ function pageHtml(land) {
       padding: 0 ${sw * 0.085}px 0 ${sw * 0.1}px; box-sizing: border-box; color: #fff; font: 600 ${Math.round(20 * SCALE * k)}px Inter, system-ui, sans-serif; z-index: 3; }
     .sb svg { height: ${16 * SCALE * k}px; }
     .shade { position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none; }
-    .shade.top { top: 0; height: 760px; background: linear-gradient(#010c1bf2 0%, #010c1be0 38%, #010c1b99 62%, #010c1b00 100%); }
+    .shade.top { top: 0; height: 760px; transition: none; background: linear-gradient(#010c1bf2 0%, #010c1be0 38%, #010c1b99 62%, #010c1b00 100%); }
     .shade.bottom { bottom: 0; height: 700px; background: linear-gradient(#010c1b00 0%, #010c1bcc 40%, #010c1bf0 70%, #010c1bf5 100%); }
     .cap { position: absolute; left: 56px; right: 56px; text-align: center; z-index: 4; }
     .cap h1 { margin: 0; text-wrap: balance; font: 64px/1.1 Bowlby, sans-serif; color: #fff; text-shadow: 0 4px 0 #0b3c5d, 0 6px 30px #000a; }
@@ -76,11 +78,21 @@ function pageHtml(land) {
     .lcap p { margin: 26px 0 0; font: 500 40px/1.3 Inter, system-ui, sans-serif; color: #b9cde3; }
     .brand { position: absolute; left: 150px; bottom: 70px; font: 34px Bowlby, sans-serif; color: #ffffffd0; letter-spacing: .01em; z-index: 4; }
     .ring { position: absolute; border-radius: 50%; z-index: 5; transform: translate(-50%, -50%); box-sizing: border-box; }
+    .endc { position: absolute; inset: 0; z-index: 8; opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse at 50% 38%, #0e3a66 0%, #06223f 42%, #010c1b 82%); overflow: hidden; }
+    .endc .in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; margin-top: ${land ? -60 : -260}px; }
+    .endc img { width: ${land ? 300 : 420}px; height: ${land ? 300 : 420}px; border-radius: 22%; box-shadow: 0 0 0 3px #ffffff1c, 0 30px 80px #000b, 0 0 160px #2ee6c533; }
+    .endc h1 { margin: ${land ? 40 : 60}px 0 0; font: ${land ? 120 : 108}px/1 Bowlby, sans-serif; color: #f6fbff; text-shadow: 0 6px 0 #0b3c5d, 0 10px 40px #000a; }
+    .endc p { display: flex; align-items: center; gap: 26px; margin: ${land ? 26 : 34}px 0 0; white-space: nowrap; font: 800 ${land ? 38 : 30}px Inter, system-ui, sans-serif;
+      letter-spacing: ${land ? 9 : 5}px; text-transform: uppercase; color: #c8f6ee; }
+    .endc p::before, .endc p::after { content: ''; width: ${land ? 70 : 44}px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, transparent, #3ee6c4); }
+    .endc p::after { transform: scaleX(-1); }
   </style>
   ${land ? `<div class="bg"></div>${peaks(VW, VH)}` : ''}
   <div class="screen"><img id="a"><img id="b"><div id="sb"></div>${land ? '' : '<div class="shade top" id="st"></div><div class="shade bottom" id="sbm"></div>'}<div id="rings"></div></div>
   <div id="caps"></div>
   ${land ? '<div class="brand" id="brand">SkiWithMe</div>' : ''}
+  <div class="endc" id="endc">${peaks(VW, VH)}<div class="in" id="endin"><img src="${icon}"><h1>SkiWithMe</h1><p>Your mountain. Your crew.</p></div></div>
   <script>window.CAPT = ${JSON.stringify({ land, top: capT('top'), bottom: capT('bottom'), k, sx, sy })};</script>`;
 }
 
@@ -93,8 +105,12 @@ async function render(land) {
   await page.goto('file://' + path.join(RAW, 'compose.html'));
   await page.evaluate(() => document.fonts.ready);
   for (let g = 0; g < total; g++) {
-    const k = order.findLast((s) => starts[s] <= g), f = g - starts[k], ki = order.indexOf(k), prev = ki > 0 ? order[ki - 1] : null;
-    const fade = prev && f < XF ? 1 - ease((f + 1) / (XF + 1)) : 0;      // how much of the previous scene still shows
+    const ending = g >= endAt;     // the end card fades in over the last scene's last picture
+    const k = ending ? last : order.findLast((s) => starts[s] <= g), f = g - starts[k], ki = order.indexOf(k), prev = ki > 0 ? order[ki - 1] : null;
+    const fade = prev && !SCENES[k].cut && f < XF ? 1 - ease((f + 1) / (XF + 1)) : 0;      // how much of the previous scene still shows
+    const punch = SCENES[k].cut && f < 10 ? 1 + 0.045 * (1 - ease(f / 10)) : 1;          // a small push-in on the hard cut
+    const ef = g - endAt, endV = ending ? ease((ef + 1) / 14) : 0, endS = ending ? 0.9 + 0.1 * ease(ef / 26) : 0.9;
+    const endT = ending ? (1 - ease((ef - 6) / 20)) * 40 : 40;
     const caps = [];
     const add = (scene, lf, o) => {
       for (const c of captionsOf(scene)) {
@@ -110,11 +126,16 @@ async function render(land) {
       for (const t of meta[s].taps) { const d = lf - t.f; if (d >= -3 && d < 16) taps.push({ x: t.x * SCALE, y: t.y * SCALE, d }); }
     }
     const time = (fade > 0.5 ? meta[prev] : meta[k]).time;
-    await page.evaluate(async ({ a, b, fade, caps, taps, time, sb, brand }) => {
+    const shade = caps.find((c) => c.pos === 'top' && c.shade)?.shade || 760;
+    await page.evaluate(async ({ a, b, fade, caps, taps, time, sb, brand, punch, shade, endV, endS, endT }) => {
       const C = window.CAPT, A = document.getElementById('a'), B = document.getElementById('b');
       const load = (img, src) => (img.getAttribute('src') === src ? null : (img.src = src, img.decode()));
       await Promise.all([load(A, a), b ? load(B, b) : null].filter(Boolean));
       B.style.opacity = b ? fade : 0;
+      A.style.transform = punch === 1 ? '' : `scale(${punch})`;
+      const E = document.getElementById('endc'); E.style.opacity = endV;
+      document.getElementById('endin').style.transform = `translateY(${endT}px) scale(${endS})`;
+      if (!C.land) document.getElementById('st').style.height = shade + 'px';
       document.getElementById('sb').innerHTML = sb.replace('TIME', time);
       const top = caps.filter((c) => c.pos === 'top').reduce((m, c) => Math.max(m, c.v), 0), bot = caps.filter((c) => c.pos === 'bottom').reduce((m, c) => Math.max(m, c.v), 0);
       if (!C.land) { document.getElementById('st').style.opacity = top; document.getElementById('sbm').style.opacity = bot; }
@@ -122,7 +143,7 @@ async function render(land) {
       document.getElementById('caps').innerHTML = caps.map((c) => C.land
         ? `<div class="lcap" style="opacity:${c.v};transform:translateY(calc(-50% + ${c.y}px))"><h1>${h(c.caption)}</h1><p>${c.sub}</p></div>`
         : `<div class="cap" style="${c.pos === 'top' ? C.top : C.bottom};opacity:${c.v};transform:translateY(${c.y}px)"><h1>${h(c.caption)}</h1><p>${c.sub}</p></div>`).join('');
-      if (C.land) document.getElementById('brand').style.opacity = brand;
+      if (C.land) document.getElementById('brand').style.opacity = brand * (1 - endV);
       document.getElementById('rings').innerHTML = taps.map((t) => {
         const x = t.x * C.k, y = t.y * C.k, s = C.k;
         if (t.d < 0) { const r = 70 * s; return `<i class="ring" style="left:${x}px;top:${y}px;width:${r}px;height:${r}px;background:#ffffff55;border:${3 * s}px solid #fffc;opacity:${(t.d + 4) / 4}"></i>`; }
@@ -130,14 +151,7 @@ async function render(land) {
         return `<i class="ring" style="left:${x}px;top:${y}px;width:${r}px;height:${r}px;border:${5 * s}px solid #fff;opacity:${0.85 * (1 - k)}"></i>`
           + (t.d < 6 ? `<i class="ring" style="left:${x}px;top:${y}px;width:${62 * s}px;height:${62 * s}px;background:#ffffff66;opacity:${1 - t.d / 6}"></i>` : '');
       }).join('');
-    }, { a: frameFile(k, f), b: fade ? frameFile(prev, SCENES[prev].frames + f) : null, fade, caps, taps, time, sb: statusBar('TIME'), brand: k === 'globe' ? 0 : 1 });
-    // the end: the start screen's own title says the name; in the wide version its caption says it beside the phone
-    if (land && k === 'globe') {
-      const v = ease((f - 4) / 14);
-      await page.evaluate((v) => {
-        document.getElementById('caps').insertAdjacentHTML('beforeend', `<div class="lcap" style="opacity:${v};transform:translateY(calc(-50% + ${(1 - v) * 26}px))"><h1>Ski<b>With</b>Me</h1><p>Your mountain. Your crew.</p></div>`);
-      }, v);
-    }
+    }, { a: frameFile(k, f), b: fade ? frameFile(prev, SCENES[prev].frames + f) : null, fade, caps, taps, time, sb: statusBar('TIME'), brand: 1, punch, shade, endV, endS, endT });
     await page.screenshot({ path: path.join(dir, `${String(g).padStart(4, '0')}.png`) });
     if (g % 100 === 0) console.log(name, g, '/', total);
   }
@@ -146,7 +160,7 @@ async function render(land) {
   const out = path.join(OUT, name + '.mp4'), len = (total / FPS).toFixed(3);
   // H.264 high profile, 30 fps, AAC 256 kb/s stereo 48 kHz: within both stores' limits; the sound fades in its last 0.3 s
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(dir, '%04d.png'), '-i', music,
-    '-filter_complex', `[1:a]atrim=0:${len},afade=t=out:st=${(total / FPS - 0.3).toFixed(3)}:d=0.3,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]`,
+    '-filter_complex', `[1:a]apad,atrim=0:${len},afade=t=out:st=${(total / FPS - 0.3).toFixed(3)}:d=0.3,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]`,
     '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.2', '-pix_fmt', 'yuv420p', '-preset', 'slow', '-crf', '16',
     '-r', String(FPS), '-c:a', 'aac', '-b:a', '256k', '-ac', '2', '-movflags', '+faststart', '-t', len, out], { stdio: 'inherit' });
   console.log('saved', path.relative('.', out), len, 's');
