@@ -794,6 +794,7 @@ export default {
   1799: 'De betaling wordt afgeschreven van je Google Play-account. Season- en Crew Season-passen worden elk jaar verlengd tegen de getoonde prijs tot je opzegt. Zeg op elk moment op via Abonnement beheren (of Google Play → Betalingen en abonnementen → Abonnementen); de pas loopt door tot het einde van het betaalde jaar. Day- en Week-passen worden niet verlengd.',
   1800: 'Geen aankopen om te herstellen voor dit Google-account.',
   1801: 'Een Season Pass die in de Android-app is gekocht, zeg je op in Google Play → Betalingen en abonnementen → Abonnementen. Google bewaart zijn betalingsgegevens zoals de wet vereist.',
-  1802: 'Verwachting van {0} · elk uur bijgewerkt',
-  1803: 'Bergkammen blokkeren hier de laagste radarbundels: lichte sneeuw uit lage wolken is mogelijk niet te zien op de live radar.',
+  1802: 'Toegang voor de app-beoordeling',
+  1803: 'Verwachting van {0} · elk uur bijgewerkt',
+  1804: 'Bergkammen blokkeren hier de laagste radarbundels: lichte sneeuw uit lage wolken is mogelijk niet te zien op de live radar.',
 };

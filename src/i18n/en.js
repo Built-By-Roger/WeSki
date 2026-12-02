@@ -1301,6 +1301,7 @@ export default {
   1799: 'Payment is charged to your Google Play account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time in Manage subscription (or Google Play → Payments & subscriptions → Subscriptions); the pass runs to the end of the year you paid for. Day and Week passes do not renew.',
   1800: 'No purchases to restore for this Google account.',
   1801: 'A Season Pass bought in the Android app is cancelled in Google Play → Payments & subscriptions → Subscriptions. Google keeps its payment records as the law requires.',
-  1802: 'Forecast made {0} · updated hourly',
-  1803: 'Ridges block the lowest radar beams here: light snow from low clouds may not show on the live radar.',
+  1802: 'App review access',
+  1803: 'Forecast made {0} · updated hourly',
+  1804: 'Ridges block the lowest radar beams here: light snow from low clouds may not show on the live radar.',
 };
