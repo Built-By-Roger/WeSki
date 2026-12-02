@@ -795,4 +795,6 @@ export default {
   1800: 'Für dieses Google-Konto gibt es keine Käufe zum Wiederherstellen.',
   1801: 'Ein in der Android-App gekaufter Season Pass wird in Google Play → Zahlungen & Abos → Abos gekündigt. Google bewahrt seine Zahlungsunterlagen wie gesetzlich vorgeschrieben auf.',
   1802: 'Zugang für die App-Prüfung',
+  1803: 'Die Aufzeichnung läuft weiter',
+  1804: 'Die Aufzeichnung läuft auch bei gesperrtem Bildschirm weiter. Solange sie läuft, wird eine Mitteilung angezeigt; tippe auf Beenden & speichern, um sie zu stoppen.',
 };

@@ -1249,13 +1249,14 @@ document.addEventListener('visibilitychange', () => { if (!S.map) return; if (do
 window.addEventListener('pagehide', () => { autosave(); if (S.crumbRec) saveTracks(true); });
 boot();
 
-/** Shown when tracking starts (unless switched off): the screen has to stay on, pocket mode helps (website only). */
+/** Shown when tracking starts (unless switched off). Website: the screen has to stay on, pocket mode helps. The phone
+ *  apps record in the background (ios-beta/native.js), so they say that instead. */
 function trackNotice() {
   if (prefs.get('trackNoteOff', false)) return;
   if ($('#modal .maphelp') && !$('#modal').classList.contains('hidden')) { S.noteAfterAsk = true; return; }
   $('#modal').innerHTML = `<div class="modal-box"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
-    <h2>Keep SkiWithMe open</h2>
-    <p>Tracking only runs while the app is open on screen. If the phone locks or you switch apps, tracking pauses until you come back.</p>
+    ${POCKET ? '<h2>Keep SkiWithMe open</h2>' : '<h2>Tracking keeps going</h2>'}
+    ${POCKET ? '<p>Tracking only runs while the app is open on screen. If the phone locks or you switch apps, tracking pauses until you come back.</p>' : '<p>Tracking keeps going with the screen locked. A notification shows while it runs; tap End &amp; save to stop.</p>'}
     ${POCKET ? '<p>To save battery, turn on <b>Pocket mode</b>: the screen goes dark and ignores touches in your pocket, while tracking, GPS and spoken directions keep going. Press and hold to unlock.</p>' : ''}
     <label class="check"><input type="checkbox" id="f-tracknote" /> Don't show this again</label>
     ${POCKET ? '<button class="btn" data-act="track-pocket">Turn on pocket mode</button>' : ''}

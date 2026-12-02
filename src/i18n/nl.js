@@ -795,4 +795,6 @@ export default {
   1800: 'Geen aankopen om te herstellen voor dit Google-account.',
   1801: 'Een Season Pass die in de Android-app is gekocht, zeg je op in Google Play → Betalingen en abonnementen → Abonnementen. Google bewaart zijn betalingsgegevens zoals de wet vereist.',
   1802: 'Toegang voor de app-beoordeling',
+  1803: 'Opnemen gaat door',
+  1804: 'Opnemen gaat door als het scherm vergrendeld is. Zolang het loopt, staat er een melding; tik op Stoppen en opslaan om te stoppen.',
 };
