@@ -294,7 +294,9 @@ Do these once Part C is done. Claude builds the app side at the same time.
 1. One price list for both (`PLANS` in `worker/accounts.js`); the Apple products are set to the same amounts.
 2. Website: Paddle switched to live once Part B is done.
 3. Server: receives and checks Apple's signed messages (`/api/apple/notifications`) and records the pass on the
-   account, as it does for Paddle; a reminder email before a yearly renewal.
+   account, as it does for Paddle. Built: a reminder email about 7 days before a website (Paddle) yearly renewal,
+   sent once per renewal through Resend (`docs/PAID_TIER.md`, "Renewal reminder email"); store passes are left to Apple
+   and Google, who send their own notices.
 4. iPhone app: buys through Apple (a StoreKit plugin in the Capacitor wrapper in `ios-beta/`), "Restore purchases",
    and the wording Apple requires next to yearly plans (price, length, renews until cancelled, how to cancel).
 5. If Apple objects to needing an account before buying, the app lets people buy first and adds the pass to their

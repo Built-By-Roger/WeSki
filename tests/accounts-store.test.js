@@ -3,7 +3,7 @@
 // "Sign out of all devices", and one purchase belonging to one account.
 import { describe, it, expect, vi } from 'vitest';
 import { createRequire } from 'node:module';
-import { deviceName, newSignInEmail, MAX_SESSIONS, REVOKE_TTL_MS, TRIAL_NETWORK_DAYS } from '../worker/accounts.js';
+import { deviceName, newSignInEmail, sendRenewalReminders, renewalEmail, purchaseFromEvent, PLANS, GRACE_MS, MAX_SESSIONS, REVOKE_TTL_MS, TRIAL_NETWORK_DAYS } from '../worker/accounts.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 const { Accounts } = await import('../worker/stores.js');
@@ -18,7 +18,7 @@ function fakeSql() {
     exec(q, ...args) {
       if (!args.length && (q.match(/;/g) || []).length > 1) { db.exec(q); return []; }
       const st = db.prepare(q);
-      return /^\s*SELECT/i.test(q) ? st.all(...args) : (st.run(...args), []);
+      return /^\s*(SELECT|PRAGMA)/i.test(q) ? st.all(...args) : (st.run(...args), []);
     },
   };
 }
@@ -517,5 +517,162 @@ describe('Google Play purchases from the Android app (issue #265)', () => {
     const me = await a.me(s.session);
     expect(me.pass).toMatchObject({ active: true, plan: 'crew' });
     expect(me.purchases.filter((p) => p.ends > Date.now()).map((p) => p.plan)).toEqual(['crew']);
+  });
+});
+
+describe('renewal reminders (#118)', () => {
+  const D = 86400000;
+  const renewIn = (days) => Date.now() + days * D + GRACE_MS;
+  const paddle = (account, over = {}) => ({ id: 'sub_1', account, plan: 'season', status: 'active', starts: Date.now() - 358 * D, ends: renewIn(7) - 1000, sub: 'sub_1', ...over });
+  async function setup(email = 'ski@example.com', env = {}) {
+    const a = new Accounts({ storage: { sql: fakeSql() } }, env);
+    const s = await a.openSession(email, UA.mac);
+    return { a, id: s.account };
+  }
+  const env = { RESEND_API_KEY: 'k', MAIL_FROM: 'SkiWithMe <hi@example.com>' };
+
+  it('sends one reminder at 7 days naming the plan, date and price from PLANS, and never a second', async () => {
+    const { a, id } = await setup();
+    a.applyPurchase('ev1', paddle(id));
+    const sent = [];
+    const send = async (to, mail) => { sent.push({ to, mail }); return true; };
+    expect(await sendRenewalReminders(a, env, send, 'https://x.test', Date.now(), 0)).toBe(1);
+    expect(sent[0].to).toBe('ski@example.com');
+    expect(sent[0].mail.text).toContain(PLANS.season.name);
+    expect(sent[0].mail.text).toContain('$24.99 plus any applicable tax');
+    expect(sent[0].mail.text).toContain(new Date(Date.now() + 7 * D).toISOString().slice(0, 10));
+    expect(sent[0].mail.text).toContain(`cancel by ${new Date(Date.now() + 6 * D).toISOString().slice(0, 10)}`);
+    expect(sent[0].mail.text).toContain('If you do nothing, the pass simply carries on.');
+    expect(await sendRenewalReminders(a, env, send, 'https://x.test', Date.now(), 0)).toBe(0);
+    expect(sent).toHaveLength(1);
+  });
+  it('waits until the renewal is within 7 days', async () => {
+    const { a, id } = await setup();
+    a.applyPurchase('ev1', paddle(id, { ends: renewIn(30) }));
+    expect(a.claimReminders()).toEqual([]);
+    expect(a.claimReminders(Date.now() + 24 * D)).toHaveLength(1);
+  });
+  it('tries again the next day when the email failed to send, and does not double up after it did', async () => {
+    const { a, id } = await setup();
+    a.applyPurchase('ev1', paddle(id));
+    expect(await sendRenewalReminders(a, env, async () => false, 'https://x.test', Date.now(), 0)).toBe(0);
+    expect(await sendRenewalReminders(a, env, async () => { throw new Error('down'); }, 'https://x.test', Date.now(), 0)).toBe(0);
+    expect(await sendRenewalReminders(a, env, async () => true, 'https://x.test', Date.now(), 0)).toBe(1);
+    expect(a.claimReminders()).toEqual([]);
+  });
+  it('sends nothing without the Resend key', async () => {
+    const { a, id } = await setup();
+    a.applyPurchase('ev1', paddle(id));
+    const send = vi.fn(async () => true);
+    expect(await sendRenewalReminders(a, { MAIL_FROM: 'x' }, send, 'https://x.test', Date.now(), 0)).toBe(0);
+    expect(send).not.toHaveBeenCalled();
+    expect(a.claimReminders()).toHaveLength(1);
+  });
+  it('skips cancelled passes, passes set not to renew, and one-off passes', async () => {
+    const { a, id } = await setup();
+    a.applyPurchase('ev1', paddle(id, { status: 'canceled' }));
+    a.applyPurchase('ev2', paddle(id, { id: 'sub_2', sub: 'sub_2', cancelling: 1 }));
+    a.applyPurchase('ev3', paddle(id, { id: 'txn_3', sub: null, plan: 'week' }));
+    expect(a.claimReminders()).toEqual([]);
+  });
+  it('skips store passes (Apple and Google send their own notices)', async () => {
+    const { a, id } = await setup();
+    a.applyApple('ev1', id, { id: 'apple:1', plan: 'season', status: 'active', starts: Date.now() - 358 * D, ends: renewIn(7), sub: 'apple:1' });
+    a.applyApple('ev2', id, { id: 'google:1', plan: 'season', status: 'active', starts: Date.now() - 358 * D, ends: renewIn(7), sub: 'gplay:token-0123456789' });
+    expect(a.claimReminders()).toEqual([]);
+  });
+  it('skips owner accounts and the store reviewers account', async () => {
+    const owner = await setup('boss@example.com', { COMP_EMAILS: 'boss@example.com' });
+    owner.a.applyPurchase('ev1', paddle(owner.id));
+    expect(owner.a.claimReminders()).toEqual([]);
+    const rev = await setup('review@example.com', { REVIEW_EMAIL: 'review@example.com', REVIEW_CODE: '482913' });
+    rev.a.applyPurchase('ev1', paddle(rev.id));
+    expect(rev.a.claimReminders()).toEqual([]);
+  });
+  const event = (scheduled, extra = {}) => ({ event_type: 'subscription.updated', data: { id: 'sub_1', status: 'active', currency_code: 'EUR', scheduled_change: scheduled, current_billing_period: { ends_at: '2027-12-01T00:00:00Z' }, custom_data: { account: 'a1' }, items: [{ quantity: 1, price: { id: 'pri_s', unit_price: { amount: '1999', currency_code: 'EUR' } } }], ...extra } });
+  it('cancel then resume: no reminder while the cancel is scheduled, one once it is lifted', async () => {
+    const { a, id } = await setup();
+    const row = (ev) => ({ ...purchaseFromEvent(ev, { pri_s: 'season' }), account: id, ends: renewIn(7) - 1000 });
+    a.applyPurchase('ev1', row(event({ action: 'cancel' })));
+    expect(a.claimReminders()).toEqual([]);
+    a.applyPurchase('ev2', row(event(null)));
+    expect(a.claimReminders()).toHaveLength(1);
+  });
+  it('a scheduled pause stops the reminder like a cancel', () => {
+    expect(purchaseFromEvent(event({ action: 'pause' }), { pri_s: 'season' }).cancelling).toBe(1);
+  });
+  it('quotes the price Paddle will charge, in its currency, and falls back to the list price', async () => {
+    const { a, id } = await setup();
+    a.applyPurchase('ev1', { ...paddle(id), ...(({ amount, currency }) => ({ amount, currency }))(purchaseFromEvent(event(null), { pri_s: 'season' })) });
+    const [r] = a.claimReminders();
+    expect(r).toMatchObject({ amount: 1999, currency: 'EUR' });
+    const mail = renewalEmail('season', Date.now() + 7 * D, 'https://x.test', r);
+    expect(mail.text).toContain('€19.99 plus any applicable tax will be charged');
+    expect(renewalEmail('season', Date.now() + 7 * D, 'https://x.test').text).toContain('$24.99 plus any applicable tax will be charged');
+  });
+  const charge = (extra, unit) => purchaseFromEvent(event(null, { ...extra, items: [{ quantity: extra.quantity ?? 1, price: { id: 'pri_s', unit_price: { amount: '1999', currency_code: 'EUR', ...unit }, ...extra.price } }] }), { pri_s: 'season' });
+  it('multiplies by quantity, and counts decimals per currency (JPY has none, KWD has three)', () => {
+    expect(charge({ quantity: 2 })).toMatchObject({ amount: 3998, currency: 'EUR' });
+    const yen = charge({ currency_code: 'JPY' }, { amount: '3500', currency_code: 'JPY' });
+    expect(renewalEmail('season', Date.now() + 7 * D, 'x', yen).text).toMatch(/¥3,500 plus any applicable tax/);
+    const dinar = charge({ currency_code: 'KWD' }, { amount: '7500', currency_code: 'KWD' });
+    expect(renewalEmail('season', Date.now() + 7 * D, 'x', dinar).text).toContain('7.500');
+  });
+  it('stores no amount for a bad amount, a currency mismatch, a discount or a country override', () => {
+    const none = { amount: null, currency: null };
+    expect(charge({}, { amount: 'abc' })).toMatchObject(none);
+    expect(charge({ currency_code: 'USD' })).toMatchObject(none);
+    expect(charge({ discount: { id: 'dsc_1' } })).toMatchObject(none);
+    expect(charge({ price: { unit_price_overrides: [{ country_codes: ['DE'], unit_price: { amount: '1', currency_code: 'EUR' } }] } })).toMatchObject(none);
+    expect(renewalEmail('season', Date.now() + 7 * D, 'x', none).text).toContain('$24.99 plus any applicable tax');
+  });
+  it('prefers the recurring totals when Paddle sends them, less any discount', () => {
+    const ev = event(null, { recurring_transaction_details: { totals: { subtotal: '2000', discount: '500', currency_code: 'EUR' } } });
+    expect(purchaseFromEvent(ev, { pri_s: 'season' })).toMatchObject({ amount: 1500, currency: 'EUR' });
+  });
+  it('a reminders table from before plans were added is rebuilt', () => {
+    const sql = fakeSql();
+    sql.exec('CREATE TABLE reminders (account TEXT, renews INTEGER, at INTEGER, PRIMARY KEY (account, renews))');
+    expect(new Accounts({ storage: { sql } }, {}).rows('PRAGMA table_info(reminders)').map((c) => c.name)).toContain('plan');
+  });
+  it('a Season to Crew upgrade in the window gets its own reminder', async () => {
+    const { a, id } = await setup();
+    a.applyPurchase('ev1', paddle(id));
+    expect(a.claimReminders()).toHaveLength(1);
+    a.applyPurchase('ev2', paddle(id, { plan: 'crew', at: 2 }));
+    expect(a.claimReminders().map((r) => r.plan)).toEqual(['crew']);
+  });
+  it('drops reminder marks for renewals long past, and sends at most the cap per run', async () => {
+    const { a, id } = await setup();
+    a.sql.exec('INSERT INTO reminders VALUES (?, ?, ?, ?)', id, Date.now() - 40 * D, 'season', 0);
+    a.claimReminders();
+    expect(a.rows('SELECT * FROM reminders')).toEqual([]);
+    for (let i = 0; i < 3; i++) a.applyPurchase(`ev${i}`, paddle(id, { id: `sub_${i}`, sub: `sub_${i}`, ends: renewIn(6) + i * 1000 }));
+    expect(a.claimReminders(Date.now(), 2)).toHaveLength(2);
+    expect(a.claimReminders(Date.now(), 2)).toHaveLength(1);
+  });
+  it('a database made before the cancelling column existed migrates and keeps its rows', () => {
+    const sql = fakeSql();
+    sql.exec('CREATE TABLE purchases (id TEXT PRIMARY KEY, account TEXT, plan TEXT, status TEXT, starts INTEGER, ends INTEGER, sub TEXT, updated INTEGER)');
+    sql.exec(`INSERT INTO purchases VALUES ('sub_1', 'a1', 'season', 'active', 1, 2, 'sub_1', 3)`);
+    const a = new Accounts({ storage: { sql } }, {});
+    expect(a.rows('SELECT cancelling, renew_amount FROM purchases')).toEqual([{ cancelling: 0, renew_amount: null }]);
+  });
+  it('deleting the account removes its reminder rows', async () => {
+    const { a, id } = await setup();
+    a.applyPurchase('ev1', paddle(id));
+    a.claimReminders();
+    expect(a.rows('SELECT * FROM reminders')).toHaveLength(1);
+    const s = await a.openSession('ski@example.com', UA.iphone);
+    await a.deleteAccount(s.session);
+    expect(a.rows('SELECT * FROM reminders')).toEqual([]);
+  });
+  it('reminds again for the next year, and Paddle scheduling a cancel stops it', async () => {
+    const { a, id } = await setup();
+    a.applyPurchase('ev1', paddle(id));
+    expect(a.claimReminders()).toHaveLength(1);
+    a.applyPurchase('ev2', paddle(id, { ends: renewIn(7) + 365 * D, at: 1 }));
+    expect(a.claimReminders(Date.now() + 365 * D)).toHaveLength(1);
+    expect(purchaseFromEvent({ event_type: 'subscription.updated', data: { id: 'sub_1', status: 'active', scheduled_change: { action: 'cancel' }, current_billing_period: { ends_at: '2027-12-01T00:00:00Z' }, custom_data: { account: 'a1' }, items: [{ price: { id: 'pri_s' } }] } }, { pri_s: 'season' }).cancelling).toBe(1);
   });
 });
