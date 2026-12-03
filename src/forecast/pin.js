@@ -1,15 +1,18 @@
+import { randomChars } from '../random.js';
+
 export const PIN_PREFIX = 'pin-';
 export const MATCH_KM = 3;
 export const TZ_MAX_KM = 300;
 export const TZ_SURE_KM = 50;
 const ID_RE = /^[a-z0-9-]{1,40}$/;
+const ID_ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyz';
 const ELEVATION_TIMEOUT_MS = 8000;
 const MAX_HEIGHT_M = 9000;
 const MIN_HEIGHT_M = -500;
 
-export function newPinId(taken = [], bytes = () => crypto.getRandomValues(new Uint8Array(6))) {
+export function newPinId(taken = [], fill) {
   for (let attempt = 0; attempt < 20; attempt++) {
-    const id = PIN_PREFIX + [...bytes()].map((b) => (b % 36).toString(36)).join('');
+    const id = PIN_PREFIX + randomChars(ID_ALPHABET, 6, fill);
     if (!taken.includes(id)) return id;
   }
   throw new Error('could not make a pin id');

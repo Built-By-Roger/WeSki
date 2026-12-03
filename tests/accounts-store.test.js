@@ -445,6 +445,7 @@ describe("store reviewers' sign-in (#265)", () => {
     expect((await a.finishCode('review@example.com', '482913', UA.iphone))?.session).toBeTruthy();
     const other = await a.startLogin('someone@example.com', 'ip');
     expect(other.review).toBe(false);
+    expect(other.code).toMatch(/^\d{6}$/);
     expect(await a.finishCode('someone@example.com', '482913', UA.iphone)).toBeNull();
   });
   it('is off without both secrets, with a code that is not 6 digits, and never for an owner account', async () => {

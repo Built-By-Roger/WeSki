@@ -20,7 +20,7 @@ function google(answers = {}) {
   const calls = [];
   const fetcher = async (url, init = {}) => {
     calls.push({ url: String(url), method: init.method || 'GET', auth: init.headers?.authorization });
-    if (String(url).includes('oauth2.googleapis.com')) return new Response(JSON.stringify({ access_token: 'tok-1', expires_in: 3600 }));
+    if (new URL(url).hostname === 'oauth2.googleapis.com') return new Response(JSON.stringify({ access_token: 'tok-1', expires_in: 3600 }));
     const hit = Object.keys(answers).find((k) => String(url).includes(k));
     if (!hit) return new Response('{}', { status: 404 });
     const a = answers[hit];

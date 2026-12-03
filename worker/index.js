@@ -10,6 +10,7 @@ import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
 import { lookUp, confirm as confirmGoogle, eventId as googleEventId } from './google.js';
 import { cleanSummary, cleanReport, cellsInside } from './evidence.js';
 import { cleanLive } from '../src/waits.js';
+import { randomChars } from '../src/random.js';
 import { fromR2 } from './maps.js';
 import { studioResponse } from './studio.js';
 import { radarResponse } from './radar.js';
@@ -413,8 +414,7 @@ export default {
     if (url.pathname === '/api/groups' && request.method === 'POST') {
       if (!(await passOk(request, env))) return json({ error: 'pass_required', message: 'Creating a group needs a pass. Joining a friend\'s group is free.' }, 402);
       for (let attempt = 0; attempt < 5; attempt++) {
-        const bytes = crypto.getRandomValues(new Uint8Array(6));
-        const code = [...bytes].map((b) => ALPHABET[b % ALPHABET.length]).join('');
+        const code = randomChars(ALPHABET, 6);
         const stub = env.GROUPS.get(env.GROUPS.idFromName(code));
         if (await stub.create(code)) return json({ code });
       }
