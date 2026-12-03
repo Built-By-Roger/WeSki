@@ -798,4 +798,5 @@ export default {
   1803: 'Vorhersage von {0} · stündlich aktualisiert',
   1804: 'Bergkämme verdecken hier die untersten Radarstrahlen: Leichter Schnee aus tiefen Wolken ist im Live-Radar eventuell nicht zu sehen.',
   1805: 'Vorhersage von {0}',
+  1806: 'Mitteilungen sind für SkiWithMe ausgeschaltet, daher zeigt Android nichts an, während im Hintergrund aufgezeichnet wird. Die Aufzeichnung funktioniert trotzdem. Zum Einschalten: Einstellungen → Apps → SkiWithMe → Benachrichtigungen.',
 };

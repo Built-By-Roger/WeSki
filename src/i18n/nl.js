@@ -798,4 +798,5 @@ export default {
   1803: 'Verwachting van {0} · elk uur bijgewerkt',
   1804: 'Bergkammen blokkeren hier de laagste radarbundels: lichte sneeuw uit lage wolken is mogelijk niet te zien op de live radar.',
   1805: 'Verwachting van {0}',
+  1806: 'Meldingen staan uit voor SkiWithMe, dus Android toont niets terwijl de app op de achtergrond opneemt. Het volgen werkt wel. Zet ze aan via Instellingen → Apps → SkiWithMe → Meldingen.',
 };

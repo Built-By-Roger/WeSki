@@ -798,4 +798,5 @@ export default {
   1803: 'Pronóstico de las {0} · se actualiza cada hora',
   1804: 'Las crestas bloquean los haces de radar más bajos aquí: puede que la nieve ligera de nubes bajas no aparezca en el radar en directo.',
   1805: 'Pronóstico de las {0}',
+  1806: 'Las notificaciones de SkiWithMe están desactivadas, así que Android no muestra nada mientras graba en segundo plano. El seguimiento sigue funcionando. Para verla, abre Ajustes → Aplicaciones → SkiWithMe → Notificaciones.',
 };

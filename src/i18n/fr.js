@@ -798,4 +798,5 @@ export default {
   1803: 'Prévision faite à {0} · mise à jour toutes les heures',
   1804: 'Des crêtes bloquent ici les faisceaux radar les plus bas : la neige légère des nuages bas peut ne pas apparaître sur le radar en direct.',
   1805: 'Prévision faite à {0}',
+  1806: 'Les notifications de SkiWithMe sont désactivées : Android n’affiche donc rien pendant l’enregistrement en arrière-plan. Le suivi fonctionne quand même. Pour la voir, ouvrez Paramètres → Applications → SkiWithMe → Notifications.',
 };
