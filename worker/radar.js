@@ -8,6 +8,8 @@
 //   ca  live: Environment and Climate Change Canada's radar mosaic (rain and snow pictures, every 6 minutes); forecast:
 //       its HRDPS model's precipitation rate (2.5 km, hourly), both from MSC GeoMet (Data Services End-use Licence)
 //   jp  the Japan Meteorological Agency's radar nowcast and rain forecast map tiles (credit the JMA)
+//   eu  the German weather service's (DWD) WMS, CC BY 4.0: its radar composite (Germany, Austria and the eastern Swiss
+//       Alps, every 5 minutes) and its ICON-EU model's hourly precipitation (the whole Alps, 78 hours of the newest run)
 //   GET /api/radar                -> the US, as before: { times: [7 picture times, newest last], future: { init, frames: [{ m, time }] } | null }
 //   GET /api/radar?src=us|ak|ca|jp -> { src, live: [{ time, q, qt?, qs? }], future: [{ time, q, soft? }], tiles: bool, made: forecast run (ISO) | null }
 //        q (and qt, the snow-or-rain picture; qs, Canada's snow picture) go after /api/radar/img?src=..&lat=&lon=& (or,
@@ -17,9 +19,10 @@
 //   GET /api/radar/img?l=g&lat=&lon=              -> the US ground (shaded relief)
 //   GET /api/radar/img?src=ak&l=b|t&...           -> Alaska, as the US
 //   GET /api/radar/img?src=ca&l=b|s&t=<time>      -> Canada's rain (b) or snow (s) picture; l=f&t=&init= its forecast
+//   GET /api/radar/img?src=eu&l=b|f&t=<time>      -> the German radar composite (b) or ICON-EU's hour of rain (f, with &init=<run>)
 //   GET /api/radar/tile?src=jp&k=n|i|x&b=&v=&z=&x=&y= -> one JMA tile; src=dem&z=&x=&y= -> one terrain tile
 // Kept free of the other server files so the preview site (tools/preview/worker.js) can serve it too.
-import { box, inMosaic, inAlaska, inCanada, inJapan, frameTimes, futureFrames, liveTimes, SIZE, SOURCES, FUTURE_MAX_MIN, FUTURE_STEP_MIN, FUTURE_HOURS } from '../src/radar.js';
+import { box, inMosaic, inAlaska, inCanada, inJapan, inEurope, frameTimes, futureFrames, liveTimes, SIZE, SOURCES, FUTURE_MAX_MIN, FUTURE_STEP_MIN, FUTURE_HOURS } from '../src/radar.js';
 
 const NOAA = 'https://opengeo.ncep.noaa.gov/geoserver';
 const MRMS = {
@@ -30,6 +33,11 @@ const WMS = `${NOAA}/conus`;
 const LAYERS = { b: 'conus_bref_qcd', t: 'conus_pcpn_typ' };
 const GEOMET = 'https://geo.weather.gc.ca/geomet';
 const CA = { b: ['RADAR_1KM_RRAI', 'RADARURPPRECIPR14'], s: ['RADAR_1KM_RSNO', 'RADARURPPRECIPS14'], f: ['HRDPS.CONTINENTAL_RT', 'PRECIPPRTMMH'] };
+const DWD = 'https://maps.dwd.de/geoserver/dwd';
+const EU = { b: 'Radar_rv_product_1x1km_ger', f: 'Icon-eu_reg00625_fd_sl_TOTPREC01H' };
+const EU_RUN_RE = /^\d{4}-\d\d-\d\dT(00|06|12|18):00:00Z$/;
+const EU_LIVE_RE = /^\d{4}-\d\d-\d\dT\d\d:\d[05]:00Z$/;
+const EU_MODEL_HOURS = 78;
 const JMA = 'https://www.jma.go.jp/bosai/jmatile/data';
 const DEM = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium';
 const IEM = 'https://mesonet.agron.iastate.edu';
@@ -80,6 +88,7 @@ const wms = (base, layer, style, bx, extra) => `${base}?service=WMS&version=1.1.
 export function imageUrl(q, now = Date.now()) {
   const src = q.src || 'us';
   if (src === 'ca') return canadaUrl(q, now);
+  if (src === 'eu') return europeUrl(q, now);
   if (!MRMS[src]) return null;
   if (src === 'us' && q.l === 'f') return forecastUrl(q, now);
   if (src === 'us' && q.l === 'g') return groundUrl(q);
@@ -102,13 +111,24 @@ function canadaUrl(q, now) {
   return wms(GEOMET, layer[0], layer[1], box(p.lat, p.lon), `&time=${q.t}&dim_reference_time=${q.init}`);
 }
 
+function europeUrl(q, now) {
+  const p = place(q, inEurope), layer = Object.hasOwn(EU, q.l) ? EU[q.l] : null, t = Date.parse(q.t);
+  if (!p || !layer || !Number.isFinite(t)) return null;
+  const at = box(p.lat, p.lon), url = (extra) => wms(`${DWD}/wms`, `dwd:${layer}`, '', at, `&time=${q.t}${extra}`);
+  if (q.l === 'b') return EU_LIVE_RE.test(q.t || '') && t <= now + 5 * 60e3 && t >= now - MAX_AGE_MS ? url('') : null;
+  const init = Date.parse(q.init);
+  if (!/^\d{4}-\d\d-\d\dT\d\d:00:00Z$/.test(q.t || '') || !EU_RUN_RE.test(q.init || '') || init > now || init < now - 36 * 3600e3) return null;
+  if (t <= init || t > init + EU_MODEL_HOURS * 3600e3 || t < now - 2 * 3600e3) return null;
+  return url(`&dim_reference_time=${q.init}`);
+}
+
 /** One map tile: the JMA's radar and rain forecast, or the terrain under the weather outside the USA. */
 export function tileUrl(q, now = Date.now()) {
   const z = +q.z, x = +q.x, y = +q.y, n = 2 ** z;
   if (!Number.isInteger(z) || !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= n || y >= n) return null;
   // the middle of the tile, to keep each source to its own part of the world
   const lon = ((x + 0.5) / n) * 360 - 180, lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 0.5)) / n))) * 180) / Math.PI;
-  if (q.src === 'dem') return z >= 7 && z <= 9 && (inCanada(lat, lon) || inAlaska(lat, lon) || inJapan(lat, lon)) ? `${DEM}/${z}/${x}/${y}.png` : null;
+  if (q.src === 'dem') return z >= 7 && z <= 9 && (inCanada(lat, lon) || inAlaska(lat, lon) || inJapan(lat, lon) || inEurope(lat, lon)) ? `${DEM}/${z}/${x}/${y}.png` : null;
   if (q.src !== 'jp' || z !== 8 || !inJapan(lat, lon) || !JP_TIME_RE.test(q.b || '') || !JP_TIME_RE.test(q.v || '')) return null;
   const ms = (s) => Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(8, 10), +s.slice(10, 12), +s.slice(12, 14));
   const b = ms(q.b), v = ms(q.v);
@@ -216,6 +236,25 @@ export function japanPlan(n1, n2, rasrf, now = Date.now()) {
   return { live, future, made: made ? iso(ms(made)) : null };
 }
 
+/**
+ * The Alps: the last 40 minutes of the German radar composite (its default reference time is the newest analysis; later
+ * times are its own 2-hour forecast, which is not used) and the newest ICON-EU run's hourly pictures from now on.
+ */
+export function europePlan(radarCaps, modelCaps, now = Date.now()) {
+  const newestMs = Date.parse(allTimes(radarCaps, 'REFERENCE_TIME', true)[0]);
+  const live = Number.isFinite(newestMs) ? [2, 1, 0].map((k) => iso(newestMs - k * 20 * 60e3)).map((time) => ({ time, q: `l=b&t=${time}` })) : [];
+  const initMs = Date.parse(allTimes(modelCaps, 'REFERENCE_TIME', true)[0]), valid = new Set(allTimes(modelCaps));
+  const init = Number.isFinite(initMs) ? iso(initMs) : '', future = [];
+  if (EU_RUN_RE.test(init)) {
+    const first = Math.ceil((now + 5 * 60e3) / 3600e3) * 3600e3;
+    for (let k = 0; k < SOURCES.eu.hours; k++) {
+      const time = iso(first + k * 3600e3);
+      if (valid.has(time) && Date.parse(time) > initMs && Date.parse(time) <= initMs + EU_MODEL_HOURS * 3600e3) future.push({ time, q: `l=f&t=${time}&init=${init}`, soft: 6 });
+    }
+  }
+  return { live, future, made: future.length ? init : null };
+}
+
 async function plan(src, count, now = Date.now()) {
   if (src === 'us' || src === 'ak') {
     const { ws, b, t } = MRMS[src];
@@ -236,6 +275,11 @@ async function plan(src, count, now = Date.now()) {
       caps(`${GEOMET}?service=WMS&version=1.3.0&request=GetCapabilities&layer=${CA.f[0]}`, count).catch(() => ''),
     ]);
     return canadaPlan(radar, model, now);
+  }
+  if (src === 'eu') {
+    const dwd = (layer) => caps(`${DWD}/${layer}/ows?service=WMS&version=1.3.0&request=GetCapabilities`, count).catch(() => '');
+    const [radar, model] = await Promise.all([dwd(EU.b), dwd(EU.f)]);
+    return europePlan(radar, model, now);
   }
   const list = (name) => cached(`${JMA}/${name}`, 60, 'json', count).then((r) => r.json()).catch(() => null);
   const [n1, n2, rasrf] = await Promise.all([list('nowc/targetTimes_N1.json'), list('nowc/targetTimes_N2.json'), list('rasrf/targetTimes.json')]);

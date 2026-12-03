@@ -1,4 +1,4 @@
-{"_": "Radar sites outside the lower 48 states for coverage() in src/radar.js: [site, lat, lon, ground height m]. Canada: ECCC's network (Wikipedia list, heights from the Terrarium terrain tiles); Alaska: NEXRAD; Japan: the JMA radars near the app's mountains (approximate positions).", 
+{"_": "Radar sites outside the lower 48 states for coverage() in src/radar.js: [site, lat, lon, ground height m]. Canada: ECCC's network (Wikipedia list, heights from the Terrarium terrain tiles); Alaska: NEXRAD; Japan: the JMA radars near the app's mountains (approximate positions); eu: the German weather service's five radars nearest the Alps (approximate positions; only these are counted for coverage).", 
  "ca": [
   ["CASAG", 49.017, -122.487, 96],
   ["CASBE", 50.571, -105.183, 580],
@@ -42,4 +42,10 @@
   ["Sapporo", 43.13, 141.01, 740],
   ["Hakodate", 41.76, 140.73, 40],
   ["Akita", 39.72, 140.1, 60],
-  ["Sendai", 38.26, 140.9, 90]]}
+  ["Sendai", 38.26, 140.9, 90]],
+ "eu": [
+  ["Feldberg", 47.874, 8.004, 1517],
+  ["Memmingen", 48.042, 10.219, 724],
+  ["Tuerkheim", 48.585, 9.783, 767],
+  ["Hohenpeissenberg", 47.801, 11.01, 1006],
+  ["Isen", 48.175, 12.102, 678]]}

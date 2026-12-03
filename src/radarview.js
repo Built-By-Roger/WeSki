@@ -1,17 +1,17 @@
 // The radar card on the Mountain weather screen: where snow and rain are expected around the mountain over the next
-// 12 hours (15 in Japan; the weather model's "future radar"), led in by the last 40 minutes of live radar where a radar
+// 12 hours (15 in Japan, 60 in the Alps; the weather model's "future radar"), led in by the last 40 minutes of live radar where a radar
 // sees the mountain well enough (Alaska: live radar only). Pictures come from /api/radar (worker/radar.js); the maths
-// is in src/radar.js, which also says which source serves a mountain (USA, Alaska, Canada, Japan).
+// is in src/radar.js, which also says which source serves a mountain (USA, Alaska, Canada, Japan, the Alps).
 // sheetWeather() puts radarCard()'s HTML on the page; paintRadar() then draws into it and keeps it up to date.
 import { t } from './i18n.js';
-import { box, project, coverage, toGrid, rainSnowGrid, tilesFor, cellColour, describe, trend, outlook, dbzOf, dbzOfForecast, dbzOfCaModel, dbzOfJp, SIZE, HALF_KM, MIN_DBZ, SOURCES, onThirdHour } from './radar.js';
+import { box, project, coverage, toGrid, rainSnowGrid, tilesFor, cellColour, describe, trend, outlook, dbzOf, dbzOfForecast, dbzOfCaModel, dbzOfJp, dbzOfDe, dbzOfEuModel, SIZE, HALF_KM, MIN_DBZ, SOURCES, onThirdHour } from './radar.js';
 
 const FRESH_MS = 2 * 60e3, REFRESH_MS = 10 * 60e3, FRAME_MS = 650, FAST_MS = 230, HOLD_MS = 1600;   // time per picture while playing: live radar, forecast, and the wait at the end
 let st = null;      // { id, cov, bx, frames: [{ time, layer (canvas), say, now | future }], i, playing, picked, init, sig, at, error, loading }
 let lines = null;   // state and country borders and coasts as [lon, lat, ...] lists (from the globe's data), or false
 let ctx = null;     // the newest options from paintRadar
 
-/** The card's HTML for a mountain, or '' where there are no pictures to show (no source yet: Europe). */
+/** The card's HTML for a mountain, or '' where there are no pictures to show (no source for it). */
 export function radarCard(place) {
   const cov = coverage(place);
   if (cov.tier === 'none') return '';
@@ -192,7 +192,7 @@ async function load(place, data) {
     // forecast pictures have no snow-or-rain of their own, nor have Japan's live pictures
     const coldAt = (time) => !!ctx.coldIn(Math.max(0, (Date.parse(time) - Date.now()) / 3600e3));
     const frame = (time, grid, extra) => ({ time, layer: layerOf(grid, extra.soft), say: describe(grid), ...extra, ...(extra.bytemp ? { grid, cold: !!grid.cold } : {}) });
-    const LIVE = { us: dbzOf, ak: dbzOf, jp: dbzOfJp }, FUT = { us: dbzOfForecast, ca: dbzOfCaModel, jp: dbzOfJp };
+    const LIVE = { us: dbzOf, ak: dbzOf, jp: dbzOfJp, eu: dbzOfDe }, FUT = { us: dbzOfForecast, ca: dbzOfCaModel, jp: dbzOfJp, eu: dbzOfEuModel };
     const frames = [
       ...past.map((f, k) => {
         const [ref, type, snow] = live[k], now = k === past.length - 1;
@@ -324,7 +324,7 @@ function draw() {
   if (time) { time.textContent = f ? `${f.future ? t('Forecast') : f.now ? t('Now') : t('Radar')} · ${ctx.clock(new Date(Math.round(timeAt(st) / 300e3) * 300e3).toISOString())}` : ''; time.classList.toggle('future', !!f?.future); }
   slider();
   const put = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
-  put(document.getElementById('radar-made'), st.init && st.frames.some((x) => x.future) ? t(st.cov?.src === 'ca' ? 'Forecast made {0}' : 'Forecast made {0} · updated hourly', ctx.clock(st.init)) : '');
+  put(document.getElementById('radar-made'), st.init && st.frames.some((x) => x.future) ? t(['ca', 'eu'].includes(st.cov?.src) ? 'Forecast made {0}' : 'Forecast made {0} · updated hourly', ctx.clock(st.init)) : '');
   const next = st.frames.length ? nextSentence() : '', live = st.frames.length ? nowSentence() : '';
   put(say, st.frames.length ? next || live : st.loading ? t('Loading the radar…') : t('The radar picture is not available right now.'));
   put(nowEl, next ? live : '');
@@ -343,8 +343,8 @@ function slider() {
   if (ticks && ticks.dataset.key !== key) {
     ticks.dataset.key = key;
     const last = n - 1, nowAt = n ? Date.parse((st.frames.find((x) => x.now) || st.frames[0]).time) : 0, end = n ? Date.parse(st.frames[last].time) : 0;
-    // labels every third hour, not crowding "Now" or the end (pictures come every 15 minutes or every hour)
-    const firstFut = st.frames.findIndex((x) => x.future);
+    // labels every third hour (every twelfth over a day and a half), not crowding "Now" or the end (pictures come every 15 minutes or every hour)
+    const firstFut = st.frames.findIndex((x) => x.future), every = end - nowAt > 30 * 3600e3 ? 12 : 3;
     // where live radar ends and the forecast begins: the "Now" picture, or the start when there is no live radar
     const liveOnly = firstFut < 0, join = n < 2 ? -1 : liveOnly ? 100 : (Math.max(0, firstFut - 1) / last) * 100, parts = document.getElementById('radar-parts');
     el.style.setProperty('--now', `${Math.max(0, join)}%`);
@@ -352,7 +352,7 @@ function slider() {
     // labels above: Radar from the start, Forecast from the join (or just after the word Radar: the live part is short)
     if (parts) parts.innerHTML = join < 0 ? '' : `${join > 0 ? `<span class="rp-live" style="min-width:${join}%">${t('Radar')}</span>${liveOnly ? '' : `<i class="rp-join" style="left:${join}%"></i>`}` : ''}${liveOnly ? '' : `<span class="rp-fut">${t('Forecast')}</span>`}`;
     ticks.innerHTML = n < 2 ? '' : st.frames.map((x, i) => {
-      const ms = Date.parse(x.time), label = x.now ? t('Now') : x.future && onThirdHour(x.time, ctx.place.tz) && ms - nowAt > 75 * 60e3 && end - ms > 40 * 60e3 ? ctx.clock(x.time).replace(':00', '') : '';
+      const ms = Date.parse(x.time), label = x.now ? t('Now') : x.future && onThirdHour(x.time, ctx.place.tz, every) && ms - nowAt > 75 * 60e3 && end - ms > 40 * 60e3 ? ctx.clock(x.time).replace(':00', '') : '';
       return label ? `<span style="left:${(i / last) * 100}%"${x.now ? ' class="now"' : ''}>${label}</span>` : '';
     }).join('');
   }
