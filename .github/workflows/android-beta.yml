@@ -1,7 +1,9 @@
 name: Android beta
 # Builds the Android app from the same code as the iPhone app (ios-beta/, prepared with --android), starts it on an
-# emulated phone and keeps the app file and a screenshot. Nothing is uploaded to Google Play yet: that needs the
-# Play developer account and an upload key (secrets ANDROID_KEYSTORE_BASE64 and friends).
+# emulated phone and keeps the app file and a screenshot. Once the upload key exists (ANDROID_KEYSTORE_BASE64 and
+# friends) it also makes the Play Store file, and once the secret PLAY_SERVICE_ACCOUNT_JSON exists it sends every merge
+# to main (never a pull request or a hand run) to Google Play's Internal testing track, after the app has started on the
+# emulated phone (the first file must still be uploaded by hand).
 on:
   push:
     branches: [main]
@@ -28,6 +30,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      HAVE_PLAY_KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -56,6 +60,7 @@ jobs:
           ./gradlew --no-daemon assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/SkiWithMe-test.apk"
       - name: Build the Play Store file (only once the upload key exists)
+        id: play-file
         working-directory: ios-beta/android
         shell: bash
         env:
@@ -73,6 +78,7 @@ jobs:
           unset KEYSTORE
           ANDROID_KEYSTORE="$key" ./gradlew --no-daemon bundleRelease
           cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/SkiWithMe-play.aab"
+          echo 'built=true' >> "$GITHUB_OUTPUT"
       - name: Allow the emulator to use hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -94,6 +100,16 @@ jobs:
             adb exec-out screencap -p > "$RUNNER_TEMP/SkiWithMe-android-launch.png"
             adb shell pidof app.builtbyroger.skiwithme
             adb logcat -d -s Capacitor:* Capacitor/Console:* chromium:* AndroidRuntime:E | tail -n 120 > "$RUNNER_TEMP/SkiWithMe-android-log.txt" || true
+      - name: Send the Play Store file to Google Play's Internal testing (only once the Play key exists)
+        if: steps.play-file.outputs.built == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' && env.HAVE_PLAY_KEY == 'true'
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
+        # Release minification is off in Capacitor's Android template, so there is no mapping.txt to send.
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: app.builtbyroger.skiwithme
+          releaseFiles: ${{ runner.temp }}/SkiWithMe-play.aab
+          track: internal
+          status: ${{ vars.PLAY_RELEASE_STATUS || 'draft' }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
