@@ -38,6 +38,7 @@ const EU = { b: 'Radar_rv_product_1x1km_ger', f: 'Icon-eu_reg00625_fd_sl_TOTPREC
 const EU_RUN_RE = /^\d{4}-\d\d-\d\dT(00|06|12|18):00:00Z$/;
 const EU_LIVE_RE = /^\d{4}-\d\d-\d\dT\d\d:\d[05]:00Z$/;
 const EU_MODEL_HOURS = 78;
+const EU_RUN_MAX_AGE_MS = 36 * 3600e3;
 const JMA = 'https://www.jma.go.jp/bosai/jmatile/data';
 const DEM = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium';
 const IEM = 'https://mesonet.agron.iastate.edu';
@@ -117,7 +118,7 @@ function europeUrl(q, now) {
   const at = box(p.lat, p.lon), url = (extra) => wms(`${DWD}/wms`, `dwd:${layer}`, '', at, `&time=${q.t}${extra}`);
   if (q.l === 'b') return EU_LIVE_RE.test(q.t || '') && t <= now + 5 * 60e3 && t >= now - MAX_AGE_MS ? url('') : null;
   const init = Date.parse(q.init);
-  if (!/^\d{4}-\d\d-\d\dT\d\d:00:00Z$/.test(q.t || '') || !EU_RUN_RE.test(q.init || '') || init > now || init < now - 36 * 3600e3) return null;
+  if (!/^\d{4}-\d\d-\d\dT\d\d:00:00Z$/.test(q.t || '') || !EU_RUN_RE.test(q.init || '') || init > now || init < now - EU_RUN_MAX_AGE_MS) return null;
   if (t <= init || t > init + EU_MODEL_HOURS * 3600e3 || t < now - 2 * 3600e3) return null;
   return url(`&dim_reference_time=${q.init}`);
 }
@@ -238,21 +239,26 @@ export function japanPlan(n1, n2, rasrf, now = Date.now()) {
 
 /**
  * The Alps: the last 40 minutes of the German radar composite (its default reference time is the newest analysis; later
- * times are its own 2-hour forecast, which is not used) and the newest ICON-EU run's hourly pictures from now on.
+ * times are its own 2-hour forecast, which is not used) and one ICON-EU run's hourly pictures from now on. The newest run
+ * the service lists may still be filling in, so it is used only when `hasPicture(run, time)` finds the last hour the card
+ * needs; otherwise the run before it. Every picture offered is one the picture route accepts at the same `now`.
  */
-export function europePlan(radarCaps, modelCaps, now = Date.now()) {
+export async function europePlan(radarCaps, modelCaps, now = Date.now(), hasPicture = async () => true) {
   const newestMs = Date.parse(allTimes(radarCaps, 'REFERENCE_TIME', true)[0]);
-  const live = Number.isFinite(newestMs) ? [2, 1, 0].map((k) => iso(newestMs - k * 20 * 60e3)).map((time) => ({ time, q: `l=b&t=${time}` })) : [];
-  const initMs = Date.parse(allTimes(modelCaps, 'REFERENCE_TIME', true)[0]), valid = new Set(allTimes(modelCaps));
-  const init = Number.isFinite(initMs) ? iso(initMs) : '', future = [];
-  if (EU_RUN_RE.test(init)) {
-    const first = Math.ceil((now + 5 * 60e3) / 3600e3) * 3600e3;
+  const liveOk = (t) => t <= now + 5 * 60e3 && t >= now - MAX_AGE_MS;
+  const live = Number.isFinite(newestMs) ? [2, 1, 0].map((k) => newestMs - k * 20 * 60e3).filter(liveOk).map((t) => iso(t)).map((time) => ({ time, q: `l=b&t=${time}` })) : [];
+  const valid = new Set(allTimes(modelCaps));
+  const first = Math.ceil((now + 5 * 60e3) / 3600e3) * 3600e3;
+  const runs = allTimes(modelCaps, 'REFERENCE_TIME').filter((r) => EU_RUN_RE.test(iso(Date.parse(r))) && Date.parse(r) <= now && Date.parse(r) >= now - EU_RUN_MAX_AGE_MS).map(iso).slice(-2).reverse();
+  for (const init of runs) {
+    const initMs = Date.parse(init), future = [];
     for (let k = 0; k < SOURCES.eu.hours; k++) {
       const time = iso(first + k * 3600e3);
       if (valid.has(time) && Date.parse(time) > initMs && Date.parse(time) <= initMs + EU_MODEL_HOURS * 3600e3) future.push({ time, q: `l=f&t=${time}&init=${init}`, soft: 6 });
     }
+    if (future.length && (await hasPicture(init, future.at(-1).time).catch(() => false))) return { live, future, made: init };
   }
-  return { live, future, made: future.length ? init : null };
+  return { live, future: [], made: null };
 }
 
 async function plan(src, count, now = Date.now()) {
@@ -279,7 +285,11 @@ async function plan(src, count, now = Date.now()) {
   if (src === 'eu') {
     const dwd = (layer) => caps(`${DWD}/${layer}/ows?service=WMS&version=1.3.0&request=GetCapabilities`, count).catch(() => '');
     const [radar, model] = await Promise.all([dwd(EU.b), dwd(EU.f)]);
-    return europePlan(radar, model, now);
+    const probe = (init, time) => {
+      const target = imageUrl({ src: 'eu', l: 'f', lat: 47.15, lon: 10.21, t: time, init }, now);
+      return target ? cached(target, 3600, 'image/png', count).then(() => true) : Promise.resolve(false);
+    };
+    return europePlan(radar, model, now, probe);
   }
   const list = (name) => cached(`${JMA}/${name}`, 60, 'json', count).then((r) => r.json()).catch(() => null);
   const [n1, n2, rasrf] = await Promise.all([list('nowc/targetTimes_N1.json'), list('nowc/targetTimes_N2.json'), list('rasrf/targetTimes.json')]);

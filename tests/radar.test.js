@@ -78,8 +78,8 @@ group('radar coverage', () => {
     expect(at('niseko-united')).toMatchObject({ tier: 'good', src: 'jp' });
     expect(coverage(null).tier).toBe('none');
   });
-  it('sees the Alps by the German radars only as far as their composite reaches', () => {
-    for (const id of ['kitzski', 'saalbach', 'solden', 'st-anton-st-christoph-stuben', 'silvretta-arena-ischgl-samnaun']) expect(at(id)).toMatchObject({ tier: 'good', src: 'eu' });
+  it('sees the Alps by the German radars only as far as their composite reaches, never above limited', () => {
+    for (const id of ['kitzski', 'saalbach', 'solden', 'st-anton-st-christoph-stuben', 'silvretta-arena-ischgl-samnaun']) expect(at(id)).toMatchObject({ tier: 'limited', src: 'eu' });
     expect(at('pizol')).toMatchObject({ tier: 'limited', site: 'Memmingen' });
     for (const id of ['alta-badia', 'val-gardena-groden-gherdeina', 'val-thorens', 'les-contamines', 'brevent-flegere-chamonix']) expect(at(id)).toMatchObject({ tier: 'poor', src: 'eu', site: null });
     expect(INDEX.filter((r) => coverage(r).src === 'eu')).toHaveLength(21);
@@ -259,23 +259,50 @@ group('radar outside the lower 48 states', () => {
     expect(imageUrl({ ...q, lat: '51.5', lon: '7.7' }, now)).toBe(null);                      // outside the Alps' box
     expect(imageUrl({ ...q, lat: 'x' }, now)).toBe(null);
   });
-  it('plans the Alps: 40 minutes of German radar, then ICON-EU hour by hour from the newest run', () => {
+  describe('europePlan', () => {
     const rv = '<Dimension name="time" default="current" units="ISO8601">2026-11-29T00:00:00.000Z/2026-12-02T19:55:00.000Z/PT5M</Dimension><Dimension name="REFERENCE_TIME" default="2026-12-02T17:50:00.000Z" units="ISO8601">2026-12-02T17:45:00.000Z,2026-12-02T17:50:00.000Z</Dimension>';
-    const icon = '<Dimension name="time" default="current">2026-12-01T13:00:00.000Z/2026-12-05T06:00:00.000Z/PT1H</Dimension><Dimension name="REFERENCE_TIME" default="2026-12-02T00:00:00.000Z">2026-12-01T18:00:00.000Z,2026-12-02T00:00:00.000Z</Dimension>';
-    const p = europePlan(rv, icon, now);
-    expect(p.live.map((x) => x.time)).toEqual(['2026-12-02T17:10:00Z', '2026-12-02T17:30:00Z', '2026-12-02T17:50:00Z']);
-    expect(p.live[2].q).toBe('l=b&t=2026-12-02T17:50:00Z');
-    expect(p.made).toBe('2026-12-02T00:00:00Z');
-    expect(p.future[0]).toEqual({ time: '2026-12-02T19:00:00Z', q: 'l=f&t=2026-12-02T19:00:00Z&init=2026-12-02T00:00:00Z', soft: 6 });
-    expect(p.future).toHaveLength(60);
-    expect(p.future.at(-1).time).toBe('2026-12-05T06:00:00Z');                      // run + 78 hours, where the service's list ends
-    const stale = europePlan(rv, icon, Date.parse('2026-12-05T07:00:00Z'));
-    expect(stale.future).toEqual([]);
-    expect(stale.made).toBe(null);
-    expect(europePlan(rv, icon.replace('2026-12-02T00:00:00.000Z">', 'soon">'), now)).toMatchObject({ future: [], made: null });
-    expect(europePlan(rv, icon.replace('default="2026-12-02T00:00:00.000Z"', 'default="2026-12-02T01:00:00.000Z"'), now).future).toEqual([]);   // runs start at 00, 06, 12, 18
-    expect(europePlan('<html>error</html>', icon, now).live).toEqual([]);
-    expect(europePlan('', '', now)).toEqual({ live: [], future: [], made: null });
+    const icon = (runs) => `<Dimension name="time" default="current">2026-12-01T13:00:00.000Z/2026-12-05T06:00:00.000Z/PT1H</Dimension><Dimension name="REFERENCE_TIME" default="${runs.at(-1)}">${runs.join(',')}</Dimension>`;
+    const runs = ['2026-12-01T18:00:00.000Z', '2026-12-02T00:00:00.000Z'];
+    it('plans 40 minutes of German radar, then ICON-EU hour by hour from the newest run', async () => {
+      const p = await europePlan(rv, icon(runs), now);
+      expect(p.live.map((x) => x.time)).toEqual(['2026-12-02T17:10:00Z', '2026-12-02T17:30:00Z', '2026-12-02T17:50:00Z']);
+      expect(p.live[2].q).toBe('l=b&t=2026-12-02T17:50:00Z');
+      expect(p.made).toBe('2026-12-02T00:00:00Z');
+      expect(p.future[0]).toEqual({ time: '2026-12-02T19:00:00Z', q: 'l=f&t=2026-12-02T19:00:00Z&init=2026-12-02T00:00:00Z', soft: 6 });
+      expect(p.future).toHaveLength(60);
+      expect(p.future.at(-1).time).toBe('2026-12-05T06:00:00Z');
+      expect((await europePlan(rv, icon(runs), Date.parse('2026-12-05T07:00:00Z'))).future).toEqual([]);
+      expect(await europePlan(rv, icon(['soon']), now)).toMatchObject({ future: [], made: null });
+      expect((await europePlan(rv, icon(['2026-12-02T01:00:00.000Z']), now)).future).toEqual([]);
+      expect((await europePlan('<html>error</html>', icon(runs), now)).live).toEqual([]);
+      expect(await europePlan('', '', now)).toEqual({ live: [], future: [], made: null });
+    });
+    it('falls back to the previous run while the newest is only half published', async () => {
+      const probed = [];
+      const half = async (init, time) => { probed.push([init, time]); return init !== '2026-12-02T00:00:00Z'; };
+      const p = await europePlan(rv, icon(runs), now, half);
+      expect(probed).toEqual([['2026-12-02T00:00:00Z', '2026-12-05T06:00:00Z'], ['2026-12-01T18:00:00Z', '2026-12-04T12:00:00Z']]);
+      expect(p.made).toBe('2026-12-01T18:00:00Z');
+      expect(p.future.every((f) => f.q.endsWith('init=2026-12-01T18:00:00Z') && Date.parse(f.time) <= Date.parse('2026-12-04T12:00:00Z'))).toBe(true);
+      const none = await europePlan(rv, icon(runs), now, async () => false);
+      expect(none).toMatchObject({ future: [], made: null });
+      expect((await europePlan(rv, icon(runs), now, async () => { throw new Error('502'); })).future).toEqual([]);
+    });
+    it('never offers a run older than the picture route accepts', async () => {
+      const old = ['2026-11-30T12:00:00.000Z', '2026-12-01T00:00:00.000Z'];
+      expect(await europePlan(rv, icon(old), now)).toMatchObject({ future: [], made: null });
+    });
+    it('drops live pictures older than the picture route accepts', async () => {
+      const p = await europePlan(rv, icon(runs), Date.parse('2026-12-02T21:00:00Z'));
+      expect(p.live.map((x) => x.time)).toEqual(['2026-12-02T17:50:00Z']);
+      expect((await europePlan(rv, icon(runs), Date.parse('2026-12-02T23:00:00Z'))).live).toEqual([]);
+    });
+    it('plans only frames the picture route accepts at the same time', async () => {
+      for (const at of [now, Date.parse('2026-12-02T21:00:00Z'), Date.parse('2026-12-03T11:59:00Z')]) {
+        const p = await europePlan(rv, icon(runs), at);
+        for (const f of [...p.live, ...p.future]) expect(imageUrl({ src: 'eu', lat: '47.15', lon: '10.21', ...Object.fromEntries(new URLSearchParams(f.q)) }, at)).not.toBe(null);
+      }
+    });
   });
   it('reads the German radar and ICON-EU colours as strength', () => {
     expect(dbzOfDe(0x33, 0xff, 0xff)).toBeGreaterThan(MIN_DBZ);

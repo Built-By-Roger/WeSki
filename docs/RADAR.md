@@ -165,16 +165,19 @@ so the pictures use DWD's own colour scales).
   radars in `src/radarsites.json`): those mountains get **forecast pictures only**, with the note "Forecast only: no
   weather radar sees this mountain well." (poor tier, as Steamboat). The tier is the smooth-earth estimate, as for
   Canada and Japan: the ridge check (`tools/radar_coverage.py`) is for the US only and needs numpy and PIL; the Alps'
-  ridges are not modelled, so "good" there means "inside the composite and a low beam", not "ridge-checked".
+  ridges are not modelled and the radar positions are approximate, so `coverage()` caps `eu` at `limited` (never
+  `good`) until the ridge check has been run for the Alps.
 - **Forecast pictures:** ICON-EU's 1-hour precipitation, drawn in DWD's LAWA scale: 0.1 to 2 mm is one step, so light
   and moderate snow look alike (a coarser scale than the US and Canada). The run is fixed per answer
   (`dim_reference_time=<run>`; the plain `REFERENCE_TIME` parameter is ignored by the service and would mix runs); the
   server refuses a run that is not at 00, 06, 12 or 18 UTC, is in the future or over 36 hours old, and a time outside
-  the run's 78 hours. The run is 4 to 10 hours old when shown; the card says "Forecast made ..." without "updated hourly", because it updates every 6 hours.
+  the run's 78 hours. The plan uses the newest listed run only when a probe picture for the card's last hour already
+  exists (DWD lists a run before it has finished publishing it); otherwise it uses the run before, and never offers a
+  picture the picture route would refuse (36 hour run age, 3 hour live age). The run is 4 to 10 hours old when shown; the card says "Forecast made ..." without "updated hourly", because it updates every 6 hours.
   The card says 60 hours so it is always whole; DWD's ICON-D2 (2.2 km) would be sharper but is published only as
   compressed GRIB files, which need a scheduled job and a decoder: not done.
-- **Requests per card:** about 63 pictures (3 live, 60 forecast) plus 2 small caps lists, each cached for everyone for
-  an hour (a mountain's pictures are shared); plus about 16 terrain tiles, kept a month. Counted as `out:radar`.
+- **Requests per card:** about 63 picture requests on first load (3 live, 60 forecast) plus 2 small caps lists and one
+  probe picture for the run's last hour, each cached for everyone for an hour (a mountain's pictures are shared); plus about 16 terrain tiles, kept a month. Counted as `out:radar`.
 - **Ground:** the Terrarium terrain tiles through `/api/radar/tile?src=dem`, now also for the Europe box
   (42 to 50 N, 4 to 17.5 E: `inEurope`).
 - **Not used, and why:** MeteoSwiss open data (CC BY 4.0, radar and ICON-CH) and GeoSphere Austria (CC BY 4.0, INCA

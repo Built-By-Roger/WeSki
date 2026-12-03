@@ -21,6 +21,7 @@ export const inMosaic = (lat, lon) => lat > 24.5 && lat < 49.5 && lon > -125 && 
 export const inAlaska = (lat, lon) => lat > 54 && lat < 72 && lon > -170 && lon < -129;
 export const inCanada = (lat, lon) => lat > 41.6 && lat < 70 && lon > -141 && lon < -52;
 export const inJapan = (lat, lon) => lat > 24 && lat < 46 && lon > 122 && lon < 146.5;
+// This box also takes in Corsica, Slovenia, Croatia and Czechia; sourceOf's region test limits it to FR, CH, AT, IT and DE.
 export const inEurope = (lat, lon) => lat > 42 && lat < 50 && lon > 4 && lon < 17.5;
 
 /**
@@ -78,6 +79,7 @@ const km = (aLat, aLon, bLat, bLon) => {
  * from the ground along every path (src/radar_coverage.json: [radar, km, beam above the base, lowest clear tilt,
  * partly blocked]); a mountain not in that file falls back to distance and the earth's curve alone, which errs towards
  * "sees well".
+ * The Alps' radar positions are approximate and no ridge check has been run there, so 'eu' never gets 'good'.
  * Returns {tier: 'good' | 'limited' | 'poor' | 'none', site, km, above (m, beam over the base), tilt, ridges (bool)}.
  */
 export const GOOD_M = 1500, LIMITED_M = 3000;
@@ -97,7 +99,8 @@ export function coverage(place, view = VIEW) {
   }
   if (!best) return { tier: 'poor', site: null, km: null, above: null, tilt: 0.5, ridges: false, src };
   const above = Math.round(best.beam - (place.base ?? 0));
-  return { tier: tierOf(above), site: best.site, km: best.km, above, tilt: 0.5, ridges: false, src };
+  const tier = tierOf(above);
+  return { tier: src === 'eu' && tier === 'good' ? 'limited' : tier, site: best.site, km: best.km, above, tilt: 0.5, ridges: false, src };
 }
 
 /**
