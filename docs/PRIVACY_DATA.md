@@ -189,7 +189,7 @@ deleted for lack of a pass: earlier days are only shown locked (`historyView` in
 
 See `docs/PAID_TIER.md`. Email, hashed session keys, first 80 characters of the browser name per signed-in phone,
 purchases (plan, dates, Paddle, Apple or Google ids; for a Google Play subscription also its purchase token, needed to
-ask Google about renewals), crew emails. Deleted with the account. Paddle, Apple and Google hold card data, not us.
+ask Google about renewals), which renewal date got a reminder email, crew emails. Deleted with the account. Paddle, Apple and Google hold card data, not us.
 Free day (#227): when someone starts their free day, a 16-character hash of their network (IPv4 address, or the first
 64 bits of an IPv6 address, plus `IP_SALT` when set; no date in it) is kept for 30 days in the `limits` table of
 `Accounts`, so one network starts at most one free day in 30 days. It is not linked to the account and is deleted when

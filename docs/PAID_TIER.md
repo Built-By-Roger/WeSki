@@ -242,6 +242,22 @@ Durable Object, SQLite), `worker/index.js` (routes). Phone: `src/account.js`, th
   refund of a yearly pass is noticed only at the next check near its end date, not at once (Google's "voided
   purchases" list is not read yet); nothing has run on a real Android phone or against the real Google Play.
 
+### Renewal reminder email (#118)
+
+About 7 days before a yearly Season or Crew Season Pass bought on the website (Paddle) renews, the person gets one
+email through the same Resend sender as the sign-in emails (English only): what renews, the date, the price (from
+`PLANS`, no second copy) and how to cancel (the "Manage subscription" link in Paddle's receipt email; the app has no
+Paddle customer-portal screen). It runs in the daily timer (`sendRenewalReminders` in `worker/accounts.js`, called from
+`scheduled` in `worker/index.js`; `claimReminders` in `worker/stores.js` picks the passes).
+- Sent once per account and renewal date: the `reminders` table is written before sending, so a second run (or a
+  retry) never sends it again; if Resend refuses, the mark is removed and the next day's run tries again.
+- Skipped: passes bought in the App Store or Google Play (Apple and Google send their own renewal notices and the pass
+  is managed in the store), passes that will not renew (Paddle "cancel at period end", recorded as `cancelling`, or
+  already cancelled), Day and Week Passes, owner accounts (`COMP_EMAILS`) and the store reviewers' account.
+- Nothing is sent when `RESEND_API_KEY` or `MAIL_FROM` is missing. The reminder row is deleted with the account.
+- Not checked against real Paddle yet: `cancelling` is read from `scheduled_change.action` in Paddle's
+  `subscription.updated` message; confirm with a sandbox cancellation before launch.
+
 ## What the owner must do before turning the paywall on
 
 Step-by-step setup for Paddle (website) and Apple (iPhone app), with what to have ready: `docs/PAYMENTS_SETUP.md`

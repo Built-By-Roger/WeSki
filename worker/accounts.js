@@ -102,7 +102,7 @@ export function purchaseFromEvent(ev, prices) {
     const status = d.status; // active, trialing, past_due, paused, canceled
     const on = status === 'active' || status === 'trialing' || status === 'past_due';
     return { id: d.id, account, plan: item, status, starts: Date.parse(d.started_at || d.created_at || ev.occurred_at),
-      ends: on && ends ? ends + GRACE_MS : Date.parse(d.canceled_at || ev.occurred_at), sub: d.id, customer: d.customer_id || null, at };
+      ends: on && ends ? ends + GRACE_MS : Date.parse(d.canceled_at || ev.occurred_at), sub: d.id, customer: d.customer_id || null, at, cancelling: d.scheduled_change?.action === 'cancel' ? 1 : 0 };
   }
   return null;
 }
@@ -174,6 +174,29 @@ export function newSignInEmail(device, at, link) {
   const text = `Your SkiWithMe account was just signed in on ${what}, on ${when}.\n\nIf that was you, there is nothing to do.\n\nIf it was not you, or you shared your sign-in code, sign out every device here (the link works for 7 days):\n${link}\n\nAn account can be signed in on 2 devices at once. To ski with friends on one pass, the Crew Season Pass covers 4 people.`;
   const html = `<p>Your SkiWithMe account was just signed in on <b>${what}</b>, on ${when}.</p><p>If that was you, there is nothing to do.</p><p>If it was not you, or you shared your sign-in code, sign out every device:</p><p><a href="${link}" style="display:inline-block;padding:12px 20px;background:#16a3a3;color:#fff;border-radius:10px;text-decoration:none;font-weight:600">Sign out everywhere</a></p><p style="color:#667">The link works for 7 days. An account can be signed in on 2 devices at once. To ski with friends on one pass, the Crew Season Pass covers 4 people.</p>`;
   return { subject: 'New sign-in to your SkiWithMe account', text, html };
+}
+
+/** The reminder emailed about 7 days before a website yearly pass renews. `renews`: when the next payment is taken. */
+export function renewalEmail(plan, renews, site) {
+  const { name, price } = PLANS[plan];
+  const when = new Date(renews).toISOString().slice(0, 10);
+  const cost = `$${price.toFixed(2)}`;
+  const text = `Your SkiWithMe ${name} renews on ${when}, and ${cost} will be charged to the card you paid with. It then runs for another year.\n\nTo stop it renewing, cancel before ${when}: open the receipt email Paddle sent when you bought the pass and tap "Manage subscription". A cancelled pass keeps working until the year you paid for ends.\n\nIf you do nothing, there is nothing to do: the pass simply carries on.\n\n${site}`;
+  const html = `<p>Your SkiWithMe <b>${name}</b> renews on <b>${when}</b>, and <b>${cost}</b> will be charged to the card you paid with. It then runs for another year.</p><p>To stop it renewing, cancel before ${when}: open the receipt email Paddle sent when you bought the pass and tap <b>Manage subscription</b>. A cancelled pass keeps working until the year you paid for ends.</p><p>If you do nothing, the pass simply carries on.</p><p><a href="${site}">Open SkiWithMe</a></p>`;
+  return { subject: `Your SkiWithMe ${name} renews on ${when}`, text, html };
+}
+
+/** Once a day: email each website yearly pass that renews within 7 days, once per renewal. Store passes (Apple, Google)
+ *  are skipped: those stores send their own notices. A reminder that fails to send is released to try again tomorrow.
+ *  `send(to, mail)` returns true when the mail went out. Returns how many were sent. */
+export async function sendRenewalReminders(stub, env, send, site, now = Date.now()) {
+  if (!env.RESEND_API_KEY || !env.MAIL_FROM) return 0;
+  let sent = 0;
+  for (const r of await stub.claimReminders(now)) {
+    if (await send(r.email, renewalEmail(r.plan, r.renews, site)).catch(() => false)) sent++;
+    else await stub.releaseReminder(r.account, r.renews);
+  }
+  return sent;
 }
 
 export function signInEmail(link, code) {
