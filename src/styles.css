@@ -629,7 +629,8 @@ img.thumb.photo { object-fit: cover; background: #23415f; }
    on both sides of a panel. main.js sets html.tablet. */
 html.tablet { --panel-w: min(100%, 600px); --side: max(0px, calc((100% - var(--panel-w)) / 2)); }
 html.tablet #sheet, html.tablet #start-panel { left: var(--side); right: var(--side); border-radius: 22px 22px 0 0; }
-html.tablet #sheet.tall { left: max(0px, calc((100% - 780px) / 2)); right: max(0px, calc((100% - 780px) / 2)); }   /* forecast and other wide panels */
+html.tablet #resort-card { left: var(--side); right: var(--side); }
+html.tablet #sheet.tall { max-width: none; margin: 0; }
 html.tablet #sheet { box-shadow: 0 -6px 30px rgba(0, 0, 0, .35); }
 html.tablet #tabs { padding-left: var(--side); padding-right: var(--side); }
 html.tablet #tabs button { font-size: 12px; }
