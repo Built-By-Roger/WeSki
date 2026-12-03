@@ -130,9 +130,9 @@ at real speed (pushing off to about 27 mph) while the Stats panel counts speed, 
 smoothed follow camera (the panel is shown at the app's shorter panel height so the run shows above it); the end card on the
 music's last bar: the logo, SkiWithMe and "Your mountain. Your crew." (no store names, prices or "download now", as both
 stores ask). Every frame is the real app, taken one frame at a time on a fake clock so movement is smooth; the skiers are
-made up. The music is the owner's own track (cleared for use), lengthened by `tools/store/video_music.py` to fit: its
-bars are repeated (one bar of the build, so the drop moves to 11.6 s, and loud bars), each join matched on the
-waveform, so the drop lands on the cut to the live map and the final bar on the end card. Scene lengths are whole bars of the music.
+made up. The music is made from scratch by `tools/store/video_music.py` (synthesised, no recording or sample, so nothing to
+clear), written to the video's timeline: soft chords on the globe, a whoosh into the clouds, the beat building through
+the group screen, the drop on the cut to the live map at 11.6 s, and one last chord ringing out on the end card. Scene lengths are whole bars of the music.
 It was made in a desktop browser at phone size, not on a phone.
 
 To record here: who made the track, with what tool or service, and the licence that allows use in the App Store preview and on YouTube.

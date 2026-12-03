@@ -4,7 +4,7 @@
 //   npx vite --port 5311 --strictPort            (the app; needs the map: node tools/maps_r2.mjs pull stowe)
 //   node tools/embed.mjs --none && npx wrangler dev --port 8787 --var PAYWALL:off     (a local group server)
 //   PW_CHROMIUM=/opt/pw-browsers/chromium node tools/store/video.mjs [scene,scene]     (raw frames: design/store/.video/)
-//   python3 tools/store/video_music.py design/store/music.m4a design/store/.video/music.wav   (the music, cut to the scenes)
+//   python3 tools/store/video_music.py design/store/.video/music.wav   (the music, written to the scenes)
 //   node tools/store/video_compose.mjs design/store/.video/music.wav     (captions, joins, end card, sound: design/store/video/)
 //
 // Script (owner, 2026-12-02): the app's own start screen dives into Stowe; a group is created and the crew joins; the
@@ -27,8 +27,8 @@ const ORIGIN = process.env.SHOTS_ORIGIN || 'http://localhost:5311', GROUPS = pro
 const LIVE = process.env.SHOTS_LIVE || 'https://skiwithme.cjmcg10.workers.dev';
 export const FPS = 30, EXTRA = 10, BAR = 1.924;
 export const W = 443, H = 960, SCALE = 2;          // 886 x 1920: Apple's app preview size for 6.9" and 6.5" iPhones
-/** Where the music's drop falls in the video (seconds; tools/store/video_music.py plays one bar of the build twice, so
- *  it is a bar later than in the track); the scene that starts there cuts in hard, on the beat. */
+/** Where the music's drop falls in the video (seconds; tools/store/video_music.py writes the music to this grid); the
+ *  scene that starts there cuts in hard, on the beat. */
 export const DROP = 6 * BAR + 0.073;
 const bars = (n) => Math.round(n * BAR * FPS);
 /**
@@ -101,6 +101,18 @@ const mapReady = async (page) => {
   await page.waitForTimeout(3000);
 };
 const where = async (c, p) => { const [latitude, longitude] = latLon(p.x, p.y); await c.context.setGeolocation({ latitude, longitude, accuracy: 5 }); };
+/**
+ * A GPS fix handed straight to the app (needs tapFixes before GPS is turned on) with the direction of travel and the
+ * speed, as a phone gives them while skiing: the skier then faces down the run instead of keeping an old heading
+ * (setGeolocation has no heading, and the app only works one out from moves of more than 3 m).
+ */
+async function fixAt(c, pos, t) {
+  const p = pos(t), q = pos(t + 0.25), dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy);
+  const ahead = d > 0.05 ? [dx, dy] : (() => { const r = pos(t + 6); return [r.x - p.x, r.y - p.y]; })();
+  const heading = ((Math.atan2(ahead[0], ahead[1]) * 180) / Math.PI + 360) % 360, speed = d > 0.05 ? d / 0.25 : 1.2;
+  const [latitude, longitude] = latLon(p.x, p.y);
+  await c.page.evaluate(([latitude, longitude, heading, speed]) => window.__onFix?.({ coords: { latitude, longitude, accuracy: 5, altitude: null, heading, speed }, timestamp: Date.now() }), [latitude, longitude, heading, speed]);
+}
 async function gpsOn(c, p) {
   await where(c, p);
   await c.page.click('#elev'); await c.page.waitForTimeout(2500);
@@ -161,7 +173,7 @@ async function record(c, fr, plan, step = async () => {}) {
   const started = Date.now();
   for (let f = 0; f < n; f++) {
     const t = f / FPS;
-    if (plan.you && f % (SCENES[c.scene].gps || 3) === 0) await where(c, plan.you.pos(t));
+    if (plan.you && f % (SCENES[c.scene].gps || 3) === 0) await (plan.you.facing ? fixAt(c, plan.you.pos, t) : where(c, plan.you.pos(t)));
     if (f % 2 === 0) for (const k of Object.keys(fr)) if (plan[k]) fr[k].at(plan[k].pos(t), { speed: plan[k].speed, lift: plan[k].kind === 'lift' });
     await step(f, t);
     await c.page.clock.runFor(1000 / FPS);
@@ -189,9 +201,10 @@ const SCENE_RUN = {
       if (f === 38) await tapEl(c, f, '[data-act="pick-resort"][data-id="stowe"]');
       if (f === 88) await tapEl(c, f, '[data-act="ski-here"][data-id="stowe"]');
       // as the map's buttons come in, the location button turns GPS on (the pill shows the elevation instead of
-      // "GPS off"); the scene stays on the whole mountain rather than gliding in to you
+      // "GPS off"); the scene stays on the whole mountain rather than gliding in to you. No tap mark is drawn for it:
+      // the viewer should not see the elevation pill being pressed
       if (!gps && f > 100 && await c.page.evaluate(() => !document.body.classList.contains('flying') && !!document.querySelector('#elev')?.offsetParent)) {
-        gps = true; await tapEl(c, f, '#elev');
+        gps = true; await c.page.evaluate(() => document.querySelector('#elev').click());
       }
       if (gps) await c.page.evaluate(() => { window.__map.camGo = null; });
     });
@@ -242,34 +255,23 @@ const SCENE_RUN = {
     const go = 76, dist = (t) => { const T = Math.max(0, t - go / FPS); return T < 2 ? 3 * T * T : 12 + 12 * (T - 2); };
     const youAt = (t) => alongLine(way, dist(t));
     const plan = {
-      you: { kind: 'trail', speed: 0, pos: youAt },
+      you: { kind: 'trail', speed: 0, pos: youAt, facing: true },
       maya: { kind: 'trail', speed: 0, pos: () => mayaAt },
       sam: route('trail', 'Lower Switchback', { from: 110, speed: 3.5 }),
       jo: route('trail', 'Lower Switchback', { from: 95, speed: 3.5, offset: [8, 0] }),
     };
+    await tapFixes(c.page);
     await gpsOn(c, youAt(0));
     const fr = await crew(c, ['maya', 'sam', 'jo']);
     await play(c, fr, { ...plan, you: null }, 8, 0);
-    // first the whole way from you to Maya, then the camera glides down behind you as you ski (as in the stats scene)
-    // (the wide view looks from behind you toward Maya, so you are near the bottom of the screen and Maya near the top)
+    // the whole way from you to Maya, held while you ski off (a steady view, no follow camera)
     const N = SCENES.friend.frames + EXTRA, ang = (Math.atan2(mayaAt.x - start.x, mayaAt.y - start.y) * 180) / Math.PI + 180 + 12;
     const sep = Math.hypot(start.x - mayaAt.x, start.y - mayaAt.y);
-    const wide = (f) => [(start.x + mayaAt.x) / 2, (start.y + mayaAt.y) / 2, 300 + sep * 1.5, ang - 4 * ease(f / N), 36];
-    const follow = (f) => { const p = youAt(f / FPS), d = alongLine(way, dist(f / FPS) + 40), h = (Math.atan2(d.x - p.x, d.y - p.y) * 180) / Math.PI;
-      return [p.x, p.y, 430, h + 180 + 12, 30]; };
-    const fol = []; for (let f = 0; f < N; f++) fol.push(follow(f));
-    for (let i = 1; i < N; i++) fol[i][3] = fol[i - 1][3] + ((((fol[i][3] - fol[i - 1][3]) % 360) + 540) % 360) - 180;
-    const avg = (arr, i, r) => { const w = arr.slice(Math.max(0, i - r), i + r + 1); return w.reduce((n, q) => n + q, 0) / w.length; };
-    const fh = fol.map((q) => q[3]); fol.forEach((q, i) => { q[3] = avg(fh, i, 45); });
-    const camOf = (f) => {
-      const w = wide(f), v = fol[Math.min(f, N - 1)], k = ease((f - 82) / 46);
-      const dh = (((v[3] - w[3]) % 360) + 540) % 360 - 180;
-      return [w[0] + (v[0] - w[0]) * k, w[1] + (v[1] - w[1]) * k, Math.exp(Math.log(w[2]) + (Math.log(v[2]) - Math.log(w[2])) * k), w[3] + dh * k, w[4] + (v[4] - w[4]) * k];
-    };
+    const camOf = (f) => [(start.x + mayaAt.x) / 2, (start.y + mayaAt.y) / 2, 300 + sep * 1.5, ang - 4 * ease(f / N), 36];
     const cams = []; for (let f = 0; f < N; f++) cams.push(camOf(f));
     // the camera's height smoothed over a second, so it glides over the bumpy ground under you
     const ground = await c.page.evaluate((pts) => pts.map(([x, y]) => { const m = window.__map, t = m.world(x, y, 0); return m.groundY(t.x, t.z); }), cams.map((q) => [q[0], q[1]]));
-    const heights = ground.map((_, i) => avg(ground, i, 30));
+    const heights = ground.map(() => ground[0]);   // one height: the view only turns slowly about its middle
     await view(c.page, camAt(cams[0]), heights[0]);
     await record(c, fr, plan, async (f) => {
       await view(c.page, camAt(cams[f]), heights[f]);
@@ -298,7 +300,7 @@ const SCENE_RUN = {
     // the walk over to the top of the run, then a few seconds standing there
     for (let i = 0; i < 6; i++) { tt += 4000; await c.page.clock.setSystemTime(tt); await where(c, youAt(-1)); await c.page.waitForTimeout(40); }
     await c.page.waitForTimeout(1500);
-    const plan = { you: { kind: 'trail', speed: 12, pos: youAt } };
+    const plan = { you: { kind: 'trail', speed: 12, pos: youAt, facing: true } };
     // the camera follows from behind: its direction looks along the next 40 m of the run (not the skier's every turn)
     const camOf = (f) => { const p = youAt(f / FPS), d = alongLine(way, 60 + 12 * Math.max(0, f / FPS - 0.4) + 40), h = (Math.atan2(d.x - p.x, d.y - p.y) * 180) / Math.PI;
       return [p.x, p.y, 430, h + 180 + 12, 30]; };

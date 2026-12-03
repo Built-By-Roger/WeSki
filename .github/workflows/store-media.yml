@@ -8,7 +8,6 @@ on:
     branches: ['claude/store-video']
     paths:
       - 'tools/store/**'
-      - 'design/store/music.m4a'
       - '.github/workflows/store-media.yml'
   workflow_dispatch:
 permissions:
@@ -75,7 +74,7 @@ jobs:
       - name: Music and the finished video
         if: matrix.part == 'video'
         run: |
-          "$RUNNER_TEMP/music-tools/bin/python" tools/store/video_music.py design/store/music.m4a design/store/.video/music.wav
+          "$RUNNER_TEMP/music-tools/bin/python" tools/store/video_music.py design/store/.video/music.wav
           node tools/store/video_compose.mjs design/store/.video/music.wav
           for f in design/store/video/*.mp4; do ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact "$f"; done
       - uses: actions/upload-artifact@v7
