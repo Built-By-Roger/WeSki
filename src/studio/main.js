@@ -672,7 +672,7 @@ function renderMaps() {
   const box = $('#tab-maps'), list = S.over?.trailmaps || [];
   box.innerHTML = `<p class="small">Keep the resort's own trail map here to trace from (jpg, png, webp or pdf, up to 15 MB).</p>
     <input type="file" id="m-file" accept=".jpg,.jpeg,.png,.webp,.pdf">
-    <ul class="hist">${list.map((m) => `<li><a href="/api/studio/${S.id}/trailmap/${esc(encodeURIComponent(m.name))}" target="_blank" rel="noopener">${esc(m.name)}</a> <span class="muted small">${(m.size / 1e6).toFixed(1)} MB</span> <button data-show="${esc(m.name)}">Show</button> <button data-del="${esc(m.name)}" class="warn">×</button></li>`).join('')}</ul>
+    <ul class="hist">${list.map((m) => `<li><a href="/api/studio/${esc(encodeURIComponent(S.id))}/trailmap/${esc(encodeURIComponent(m.name))}" target="_blank" rel="noopener">${esc(m.name)}</a> <span class="muted small">${(m.size / 1e6).toFixed(1)} MB</span> <button data-show="${esc(m.name)}">Show</button> <button data-del="${esc(m.name)}" class="warn">×</button></li>`).join('')}</ul>
     <div id="m-view"></div>`;
   $('#m-file').onchange = async (ev) => {
     const f = ev.target.files[0]; if (!f) return;

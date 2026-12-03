@@ -10,7 +10,7 @@
 // APP_URL and USAGE_SECRET (the Worker's own count), GITHUB_TOKEN and GITHUB_REPOSITORY (--github), USAGE_EMAIL=on
 // (also email through the Worker when the alert opens or gets worse).
 import { readFileSync, writeFileSync } from 'node:fs';
-import { assessAll, report } from './assess.mjs';
+import { assessAll, report, withoutState } from './assess.mjs';
 import { fromCloudflare, fromWorker } from './collect.mjs';
 import { client, publishAlert, publishWeekly } from './github.mjs';
 
@@ -47,7 +47,7 @@ if (flag('--github')) {
   if (out.worse && process.env.USAGE_EMAIL === 'on' && secret) {
     const res = await fetch(`${app}/api/admin/usage/mail`, {
       method: 'POST', headers: { 'x-admin-key': secret, 'content-type': 'application/json', 'user-agent': 'weski-build' },
-      body: JSON.stringify({ subject: `SkiWithMe usage: ${r.level}`, text: `${md.replace(/<!--.*?-->/gs, '')}\n\n${out.url || ''}` }),
+      body: JSON.stringify({ subject: `SkiWithMe usage: ${r.level}`, text: `${withoutState(md)}\n\n${out.url || ''}` }),
     }).catch((e) => ({ ok: false, status: e.message }));
     console.log(res.ok ? 'Email sent' : `::warning::The alert email was not sent (${res.status})`);
   }
