@@ -1,10 +1,10 @@
 // Start-screen globe: a single low-poly sphere with a canvas-drawn texture (Natural Earth
 // land outlines), slowly spinning. Picking a resort turns the globe to it and zooms in.
 import * as THREE from 'three';
-import { peakHeight, dropOf } from './globemarks.js';
+import { peakHeight, dropOf, shortestTurn } from './globemarks.js';
 
 const motionQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
-const reduceMotion = () => !!motionQuery?.matches;
+export const reduceMotion = () => !!motionQuery?.matches;
 
 const LAYERS = ['land', 'coast', 'borders', 'states', 'hiCoast', 'hiBorders', 'water'];
 /** The point lists of one layer of globe.bin, as [lon, lat, lon, lat, ...] arrays in degrees. */
@@ -491,7 +491,18 @@ export class Globe {
    */
   dive(seconds = 2.2) {
     this.ring.visible = false; this.diving = true;
-    return this.go({ d: SURFACE_DIST, l: 0, u: 1 }, seconds, { zoom: true, ease: 'in' });
+    // Ski Here tapped before the turn toward the mountain had finished: keep turning to it on the way down, so the dive
+    // ends on the mountain rather than wherever the turn had got to. The turn is done in the first part of the dive,
+    // while the globe is still far away, so the ground never sweeps past fast close up.
+    const to = { d: SURFACE_DIST, l: 0, u: 1 };
+    if (this.focused) { const a = this.aim(this.focused); to.y = this.globe.rotation.y + this.turnLeft(); to.x = a.x; }
+    return this.go(to, seconds, { zoom: true, ease: 'in', turn: 0.35 });
+  }
+
+  /** How far (radians, round the pole) the globe still has to turn to face the mountain it is flying to. */
+  turnLeft() {
+    if (!this.focused) return 0;
+    return shortestTurn(this.aim(this.focused).y - this.globe.rotation.y);
   }
 
   /** Start on the ground at a resort (used when leaving the mountain), then pull back to the spinning globe. */
@@ -541,8 +552,10 @@ export class Globe {
       tw.t = Math.min(1, tw.t + dt / tw.dur);
       const x = tw.t;
       const k = tw.ease === 'in' ? x * x * (3 - 2 * x) : tw.ease === 'out' ? x * x * (3 - 2 * x) : x < 0.5 ? 4 * x ** 3 : 1 - Math.pow(-2 * x + 2, 3) / 2;
-      g.rotation.y = tw.y0 + (tw.y1 - tw.y0) * k;
-      g.rotation.x = tw.x0 + (tw.x1 - tw.x0) * k;
+      // a dive that still has turning to do finishes the turn in its first part (tw.turn of its time)
+      const kt = tw.turn ? ((q) => 1 - (1 - q) ** 2)(Math.min(1, x / tw.turn)) : k;
+      g.rotation.y = tw.y0 + (tw.y1 - tw.y0) * kt;
+      g.rotation.x = tw.x0 + (tw.x1 - tw.x0) * kt;
       // "zoom" tweens move at a constant zoom rate (equal steps in log altitude), like a camera zoom
       this.dist = tw.zoom ? 1 + Math.exp(Math.log(tw.d0 - 1) + (Math.log(tw.d1 - 1) - Math.log(tw.d0 - 1)) * k) : tw.d0 + (tw.d1 - tw.d0) * k;
       this.lift = tw.l0 + (tw.l1 - tw.l0) * k;

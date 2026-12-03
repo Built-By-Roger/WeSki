@@ -616,12 +616,30 @@ img.thumb.photo { object-fit: cover; background: #23415f; }
 }
 @keyframes rot-hint { 0%, 30% { transform: rotate(-90deg); } 60%, 100% { transform: rotate(0deg); } }
 @media (min-width: 600px) and (min-height: 541px), (min-width: 600px) and (hover: hover) and (pointer: fine) {
-  html, body { background: radial-gradient(ellipse at 50% 30%, #163a5c 0%, #071a2e 55%, #010c1b 100%); }
-  #app { top: 50%; left: 50%; right: auto; width: min(430px, calc(var(--app-h) * .5)); transform: translate(-50%, -50%);
+  html:not(.tablet), html:not(.tablet) body { background: radial-gradient(ellipse at 50% 30%, #163a5c 0%, #071a2e 55%, #010c1b 100%); }
+  html:not(.tablet) #app { top: 50%; left: 50%; right: auto; width: min(430px, calc(var(--app-h) * .5)); transform: translate(-50%, -50%);
     border-radius: 34px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 24px 70px rgba(0,0,0,.55); }
-  #toast { max-width: 88%; }
-  .resort-btn { max-width: calc(min(430px, var(--app-h) * .5) * .46); }
+  html:not(.tablet) #toast { max-width: 88%; }
+  html:not(.tablet) .resort-btn { max-width: calc(min(430px, var(--app-h) * .5) * .46); }
 }
+
+/* ---- Tablets (2026-12-02, #285) ----
+   A tablet held upright fills its screen: the map, globe and header use the whole width; panels, the start screen's
+   "Find your mountain" panel and the tab bar's buttons keep a readable width in the middle, so the map stays in view
+   on both sides of a panel. main.js sets html.tablet. */
+html.tablet { --panel-w: min(100%, 600px); --side: max(0px, calc((100% - var(--panel-w)) / 2)); }
+html.tablet #sheet, html.tablet #start-panel { left: var(--side); right: var(--side); border-radius: 22px 22px 0 0; }
+html.tablet #resort-card { left: var(--side); right: var(--side); }
+html.tablet #sheet.tall { max-width: none; margin: 0; }
+html.tablet #sheet { box-shadow: 0 -6px 30px rgba(0, 0, 0, .35); }
+html.tablet #tabs { padding-left: var(--side); padding-right: var(--side); }
+html.tablet #tabs button { font-size: 12px; }
+html.tablet #tabs svg { width: 26px; height: 26px; }
+html.tablet #start > .start-actions { left: var(--side); right: var(--side); }
+html.tablet #searchbtn { left: calc(var(--side) + 12px); }
+html.tablet #infobar { left: calc(var(--side) + 82px); right: calc(var(--side) + 12px); }
+html.tablet .modal-box { max-width: 440px; }
+html.tablet #toast { max-width: 520px; }
 
 
 /* SkiWithMe Pass, map help, reports (2026-11-20) */
@@ -1065,10 +1083,19 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
 .radar-play:disabled { opacity: .4; }
 .radar-track { flex: 1; min-width: 0; padding: 0 11px; }
 #radar-slide { -webkit-appearance: none; appearance: none; display: block; width: calc(100% + 22px); margin: 0 -11px; height: 44px; background: transparent; touch-action: pan-y; }
-#radar-slide::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--teal) var(--at, 0%), rgba(128, 144, 168, .38) var(--at, 0%)); }
-#radar-slide::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--teal) var(--at, 0%), rgba(128, 144, 168, .38) var(--at, 0%)); }
+/* live radar solid and light up to Now, the forecast after it dashed (#268) */
+#radar-slide { position: relative; z-index: 1; }
+#radar-slide::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--teal) var(--at, 0%), transparent var(--at, 0%)), linear-gradient(90deg, rgba(196, 208, 226, .8) var(--now, 0%), transparent var(--now, 0%)), repeating-linear-gradient(90deg, rgba(128, 144, 168, .55) 0 6px, rgba(128, 144, 168, .2) 6px 9px); }
+#radar-slide::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--teal) var(--at, 0%), transparent var(--at, 0%)), linear-gradient(90deg, rgba(196, 208, 226, .8) var(--now, 0%), transparent var(--now, 0%)), repeating-linear-gradient(90deg, rgba(128, 144, 168, .55) 0 6px, rgba(128, 144, 168, .2) 6px 9px); }
 #radar-slide::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 1px 5px rgba(0, 0, 0, .5); }
 #radar-slide::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 1px 5px rgba(0, 0, 0, .5); }
+.radar-parts { position: relative; z-index: 0; display: flex; height: 12px; margin-bottom: -12px; font-size: 10.5px; line-height: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
+.radar-parts span { position: relative; top: -2px; white-space: nowrap; }
+.radar-parts .rp-live { padding-right: 8px; }
+.radar-parts .rp-fut { color: var(--teal); }
+.radar-parts .rp-join { position: absolute; top: 12px; width: 2px; height: 20px; margin-left: -1px; border-radius: 1px; background: var(--ink); }
+.radar-made { margin: 2px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+.radar-made:empty { display: none; }
 .radar-ticks { position: relative; height: 16px; margin-top: -8px; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .radar-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .radar-ticks span.now { color: var(--ink); font-weight: 700; }

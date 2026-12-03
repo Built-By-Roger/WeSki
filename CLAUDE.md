@@ -685,6 +685,11 @@ Service MRMS pictures through `/api/radar` (`worker/radar.js`), drawn by `src/ra
 Since the same day it leads with "future radar": 12 hourly forecast pictures (NOAA HRRR model, drawn by the Iowa
 Environmental Mesonet) after 40 minutes of live radar, a time slider, shaded-relief ground from the USGS and a snow and
 rain key. Mountains too far from a radar get forecast pictures only. Read `docs/RADAR.md` (sources, licences, accuracy).
+Since #268 (2026-12-01): the slider marks where live radar ends and the forecast begins, the card says when the forecast
+was made (all its times in the mountain's own clock), an open card checks for new pictures every 10 minutes, the server
+never mixes two model runs, and which radar sees a mountain allows for ridges: **rerun `python3 tools/radar_coverage.py`
+after adding US mountains** (writes `src/radar_coverage.json`; `tests/radar.test.js` fails for a US mountain missing
+from it). The forecast is 2 to 3 hours old when shown: the Mesonet publishes each run about two hours after it starts.
 
 ## Forecast (built 2026-11-22)
 

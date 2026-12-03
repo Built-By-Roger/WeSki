@@ -47,6 +47,8 @@ reaches the live site, and anyone can see where the work stands.
 
 ## Android app (started 2026-11-30)
 
+- `ios-beta/package.json` forces `tar` ^8.0.2 (an `overrides` entry) for security alerts #32-#50; remove the override once
+  `@capacitor/cli` itself asks for tar 8.
 - The Android app is built from the same folder as the iPhone app (`ios-beta/`): `prepare.mjs --android` makes the edits,
   `configure_android.py` sets the version, icon, opening screen and portrait mode. The "Android beta" workflow builds it
   on every merge to `main` that changes the app (and on pull requests that touch `ios-beta/`), starts it on an emulated

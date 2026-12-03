@@ -36,6 +36,7 @@ import * as acct from './account.js';
 import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, staleMountains, localDay, planChoices } from './passrules.js';
 import { say, setBehindInert, escapeAction, pillState } from './a11y.js';
 import { FC_SHEETS } from './forecast/sheets.js';
+import { isUprightTablet } from './tablet.js';
 import { debounce, pageRows, LIST_FIRST, LIST_STEP } from './listpage.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from './emergency.js';
 import { FEEDBACK_TAGS, FEEDBACK_LABELS, FEEDBACK_MAX_AGE_DAYS, feedbackAsked, answerFeedback, flushFeedback } from './feedback.js';
@@ -54,23 +55,33 @@ applyTheme((() => { try { return JSON.parse(localStorage.getItem('weski:theme'))
  * viewport that is one status bar shorter than the screen, which left an unused strip at
  * the bottom; in that mode the real height is the screen's.
  */
-// On a computer or a tablet the app is shown as a phone-sized column (see "Phone shape" in styles.css).
+// On a computer the app is shown as a phone-sized column (see "Phone shape" in styles.css). A tablet held upright
+// (a touch screen 600 px or more across, no mouse) fills its screen instead, with panels kept to a readable width
+// (html.tablet, "Tablets" in styles.css). A tablet turned sideways keeps the column; the iPad app stays upright, and
+// Android tablets on Android 16 may rotate. The decision uses the device's screen, not the page size, so an
+// on-screen keyboard shrinking the page cannot flip it; it is re-read only when the screen turns.
+let tablet = isUprightTablet(window);
 const COLUMN = window.matchMedia('(min-width: 600px) and (min-height: 541px), (min-width: 600px) and (hover: hover) and (pointer: fine)');
+/** Whether the app is drawn as the phone-sized column (computers, tablets turned sideways). */
+const column = () => COLUMN.matches && !tablet;
 /** Panels that list results as you type: they keep one height while typing (see fitSheetToKeyboard). */
 const LIST_SHEETS = new Set(['search', 'fcadd', 'closures']);
 function fitScreen() {
   if (window.visualViewport && window.visualViewport.scale > 1.01) return;
   const portrait = window.innerHeight >= window.innerWidth;
-  const h = COLUMN.matches ? Math.min(window.innerHeight - 32, 932)
+  document.documentElement.classList.toggle('tablet', tablet);
+  const h = column() ? Math.min(window.innerHeight - 32, 932)
     : navigator.standalone === true && portrait ? Math.max(window.innerHeight, screen.height) : window.innerHeight;
   document.documentElement.style.setProperty('--app-h', h + 'px');
 }
 COLUMN.addEventListener?.('change', fitScreen);
+function screenTurned() { tablet = isUprightTablet(window); fitScreen(); }
+screen.orientation?.addEventListener?.('change', screenTurned);
 // Turned sideways, a phone shows "turn your phone upright" (iPhones cannot lock the page upright).
 screen.orientation?.lock?.('portrait').catch(() => {});
 fitScreen();
 window.addEventListener('resize', fitScreen);
-window.addEventListener('orientationchange', () => setTimeout(fitScreen, 250));
+window.addEventListener('orientationchange', () => setTimeout(screenTurned, 250));
 // kept for this visit only (a reload keeps it, closing the app ends it)
 // The two testing switches (simulated location, simulate free tier) exist only on the preview and in local
 // development, never on the live site or in the iPhone app (owner, 2026-11-26). The preview build sets VITE_TEST_TOOLS.
@@ -929,8 +940,10 @@ async function goSki(id, btn, joinCode = null) {
   // mountain inside it, and you come out of the bottom of the clouds above the resort.
   const sky = (clouds ||= new Clouds($('#clouds')));
   sky.start(1);
-  const into = new Promise((res) => setTimeout(() => sky.to(1, 0.75).then(res), 700));
-  await Promise.all([g.dive(1.45), into]);
+  // tapped before the globe had turned to the mountain: a slightly longer dive finishes the turn on the way down
+  const more = Math.min(1, Math.abs(g.turnLeft()) * 0.5);
+  const into = new Promise((res) => setTimeout(() => sky.to(1, 0.75).then(res), 700 + more * 1000));
+  await Promise.all([g.dive(1.45 + more), into]);
   S.map.setPaused(false);
   $('#start').classList.add('hidden');
   g.dispose();
@@ -1179,7 +1192,7 @@ function unscrollPage() {
  *  (It used to shrink to the part above the keyboard and grow back when the keyboard closed: a jolt, owner 2026-11-24.) */
 function fitStartToKeyboard() {
   const p = $('#start-panel'), vv = window.visualViewport;
-  const typing = !!vv && document.activeElement === $('#f-resort') && !COLUMN.matches;
+  const typing = !!vv && document.activeElement === $('#f-resort') && !column();
   const kb = typing && window.innerHeight - vv.height > 120;   // a keyboard, not just the browser's bars moving
   p.classList.toggle('kb', kb);
   if (kb) p.style.setProperty('--kb-cover', Math.max(0, Math.round(p.getBoundingClientRect().bottom - (vv.offsetTop + vv.height))) + 'px');
@@ -1199,7 +1212,7 @@ function sheetField() {
 /** While the on-screen keyboard is up and a panel field has focus, keep that field and the content above the keyboard. */
 function fitSheetToKeyboard() {
   const sh = $('#sheet'), vv = window.visualViewport, f = sheetField();
-  const kb = !!vv && !!f && !COLUMN.matches && !sh.classList.contains('hidden') && window.innerHeight - vv.height > 120;
+  const kb = !!vv && !!f && !column() && !sh.classList.contains('hidden') && window.innerHeight - vv.height > 120;
   sh.classList.toggle('kb', kb);
   if (!kb) { sh.style.removeProperty('--kb-cover'); return; }
   const seen = vv.offsetTop + vv.height;                         // bottom of the part of the screen the keyboard leaves
@@ -1249,9 +1262,10 @@ document.addEventListener('visibilitychange', () => { if (!S.map) return; if (do
 window.addEventListener('pagehide', () => { autosave(); if (S.crumbRec) saveTracks(true); });
 boot();
 
-/** Shown when tracking starts (unless switched off): the screen has to stay on, pocket mode helps (website only). */
+/** Shown when tracking starts on the website (unless switched off): the screen has to stay on, pocket mode helps. */
 function trackNotice() {
-  if (prefs.get('trackNoteOff', false)) return;
+  // the iPhone and Android apps keep tracking with the phone locked, so the notice is for the website only
+  if (prefs.get('trackNoteOff', false) || !POCKET) return;
   if ($('#modal .maphelp') && !$('#modal').classList.contains('hidden')) { S.noteAfterAsk = true; return; }
   $('#modal').innerHTML = `<div class="modal-box"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <h2>Keep SkiWithMe open</h2>
@@ -1478,7 +1492,7 @@ function tracksCard() {
     <div class="rowf"><div class="grow"><h4 style="margin:0 0 3px">Show where I've skied</h4><div class="sub">A dotted pink trail on the map along the runs you come down.</div></div><label class="switch"><input type="checkbox" id="f-crumbs" ${S.crumbsOn ? 'checked' : ''} /><i></i></label></div>
     <div class="seg" style="margin-top:12px"><button data-act="crumb-scope" data-v="session" class="${all ? '' : 'on'}">Today</button><button data-act="crumb-scope" data-v="all" class="${all ? 'on' : ''}">All saved${saved ? ` (${saved})` : ''}</button></div>
     <p class="note" style="font-size:14px">Tracks show downhill runs, excluding lifts.${S.crumbsOn ? (S.tracker ? ' Recording along with your stats.' : ` Recording your location only: no stats, and nothing is added to History.${S.me ? '' : ' Waiting for GPS.'}`) : ''}</p>
-    <div class="rowf" style="gap:10px;font-weight:600;font-size:14.5px">${ICON.info}<span>Keep the app open and screen on while tracking.</span></div>
+    ${POCKET ? `<div class="rowf" style="gap:10px;font-weight:600;font-size:14.5px">${ICON.info}<span>Keep the app open and screen on while tracking.</span></div>` : ''}
     ${(S.tracksSaved || []).length ? '<button class="btn alt" data-act="clear-tracks" style="margin:12px 0 0">Clear saved location-only tracks</button>' : ''}</div>`;
 }
 
@@ -1741,7 +1755,8 @@ function setVoice(on) {
 document.addEventListener('pointerdown', () => { if (S.voice) speaker.unlock(); }, { once: true });
 
 /** Pocket mode (website only; the iPhone app leaves it out, owner 2026-11-26): a black, touch-proof screen that keeps
- *  the phone awake so tracking, GPS and voice keep going in a pocket. Press and hold for 1.5 s to unlock. */
+ *  the phone awake so tracking, GPS and voice keep going in a pocket. Press and hold for 1.5 s to unlock. True on the
+ *  website, false in the store apps, which keep tracking with the phone locked (so their screen-on notes are left out). */
 const POCKET = !globalThis.Capacitor?.isNativePlatform?.();
 function setPocket(on) {
   const el = $('#pocket');
@@ -2052,7 +2067,7 @@ function renderSheet() {
   if (same) body.scrollTop = keep;
   if (isForecastSheet(S.sheet)) fcUi?.afterRender(S.sheet);
   if (S.sheet === 'weather') {
-    paintRadar({ place: S.place, places: PLACES, imperial: imp(), coldIn: radarCold, clock: fmtClock, force: S.radarForce });
+    paintRadar({ place: S.place, places: PLACES, imperial: imp(), coldIn: radarCold, clock: radarClock, force: S.radarForce });
     S.radarForce = false;
   }
   const pv = $('#av-preview');
@@ -2167,7 +2182,7 @@ function sheetGroup() {
   return [`Group ${g.code}`, `
     <div class="card"><div class="bigcode">${esc(g.code)}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p><button class="btn alt" data-act="share-code">Share invite</button></div>
     <div class="card"><div class="rowf"><div class="grow"><b>Share my GPS location</b><div class="sub">${S.sharing ? 'On — your group sees you live. Turn off to pause.' : 'Off — your group cannot see you.'}</div></div><label class="switch"><input type="checkbox" id="f-share" ${S.sharing ? 'checked' : ''} /><i></i></label></div>
-      <p class="note">Keep SkiWithMe open with the screen on while sharing: iPhone pauses web-app GPS when the screen locks. Your last location then shows as stale with its time.</p></div>
+      ${POCKET ? '<p class="note">Keep SkiWithMe open with the screen on while sharing: iPhone pauses web-app GPS when the screen locks. Your last location then shows as stale with its time.</p>' : ''}</div>
     <div class="card"><h3>Members</h3>${rows || '<p class="sub">Connecting…</p>'}</div>
     <div class="card"><h3>Riding lifts together</h3><div class="rowf"><div class="grow"><b>Prefer lifts that fit the whole group</b><div class="sub">${esc(t('Directions favour chairs and gondolas with a seat for all {0} of you, and say when a lift would split you up. A smaller lift is still used when it is much quicker.', st?.members.length || 1))}</div></div><label class="switch"><input type="checkbox" id="f-fitgroup" ${fitGroupOn() ? 'checked' : ''} /><i></i></label></div>
       <p class="note">Seat counts come from the map and are missing for some lifts; those are treated as fitting.</p></div>
@@ -2935,6 +2950,10 @@ const unitSplit = (txt) => { const [a, u] = txt.split(' '); return `${a}${u ? `<
 
 // Is it freezing `hours` from now at the summit or the base, whichever the weather screen is showing? Decides snow or
 // rain where the radar pictures do not say (owner, 2026-12-01: a storm can be rain at the base and snow at the top).
+// The radar card's times are the mountain's own clock (owner, 2026-12-01, #268), like the hourly forecast beside it.
+function radarClock(x) {
+  try { return new Date(x).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit', timeZone: S.place?.tz || undefined }); } catch { return fmtClock(x); }
+}
 function radarCold(hours) {
   const b = S.wx?.data?.[S.wxSite === 'base' ? 'base' : 'summit'] || S.wx?.data?.base;
   if (!b) return true;

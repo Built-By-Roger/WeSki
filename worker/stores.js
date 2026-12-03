@@ -1,7 +1,7 @@
 // Durable Objects for accounts (one instance, SQLite) and for each resort's map evidence (one per resort).
 import { DurableObject } from 'cloudflare:workers';
 import {
-  sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, TRIAL_PER_NETWORK, TRIAL_NETWORK_DAYS, trialEmail, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
+  sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, TRIAL_PER_NETWORK, TRIAL_NETWORK_DAYS, GRACE_MS, REMINDER_DAYS, trialEmail, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
 } from './accounts.js';
 import { addSummary, publicTotals, publicLiftWaits, cellBand, MAX_NET_CELLS_PER_DAY, publicReport, publicProblem } from './evidence.js';
 import { liveNow, LIVE_WINDOW_S, LIVE_KEEP_S } from '../src/waits.js';
@@ -67,6 +67,13 @@ export class Accounts extends DurableObject {
     }
     // when Paddle says the event behind a purchase row happened (#208): an older event never overwrites a newer one
     if (!this.rows('PRAGMA table_info(purchases)').some((c) => c.name === 'at')) this.sql.exec('ALTER TABLE purchases ADD COLUMN at INTEGER');
+    // 1 when the person has switched off renewing (Paddle: cancel at the end of the period), so no renewal reminder
+    if (!this.rows('PRAGMA table_info(purchases)').some((c) => c.name === 'cancelling')) this.sql.exec('ALTER TABLE purchases ADD COLUMN cancelling INTEGER DEFAULT 0');
+    for (const col of ['renew_amount INTEGER', 'renew_currency TEXT']) {
+      if (!this.rows('PRAGMA table_info(purchases)').some((c) => c.name === col.split(' ')[0])) this.sql.exec(`ALTER TABLE purchases ADD COLUMN ${col}`);
+    }
+    if (this.rows('PRAGMA table_info(reminders)').length && !this.rows('PRAGMA table_info(reminders)').some((c) => c.name === 'plan')) this.sql.exec('DROP TABLE reminders');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS reminders (account TEXT, renews INTEGER, plan TEXT, at INTEGER, PRIMARY KEY (account, renews, plan))');
   }
 
   /** Record that the signed-in person agreed to terms version v (the phone sends it after sign-in and after agreeing). */
@@ -312,8 +319,8 @@ export class Accounts extends DurableObject {
     // a message for an account that no longer exists (deleted, #209) is ignored: no purchase row without an account
     if (p && !this.one('SELECT id FROM accounts WHERE id = ?', p.account)) return true;
     if (p && (!before || before.account === p.account)) {
-      this.sql.exec('INSERT OR REPLACE INTO purchases (id, account, plan, status, starts, ends, sub, updated, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-        p.id, p.account, p.plan, p.status, p.starts, p.ends, p.sub, Date.now(), p.at || null);
+      this.sql.exec('INSERT OR REPLACE INTO purchases (id, account, plan, status, starts, ends, sub, updated, at, cancelling, renew_amount, renew_currency) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        p.id, p.account, p.plan, p.status, p.starts, p.ends, p.sub, Date.now(), p.at || null, p.cancelling || 0, p.amount || null, p.currency || null);
       if (/^ctm_[a-z0-9]+$/i.test(p.customer || '')) this.sql.exec('UPDATE accounts SET paddle_customer = ? WHERE id = ?', p.customer, p.account);
     }
     return true;
@@ -422,6 +429,31 @@ export class Accounts extends DurableObject {
       .map((r) => ({ plan: r.plan, token: r.sub.slice(6) }));
   }
 
+  /** Website (Paddle) yearly passes that renew within REMINDER_DAYS and have no reminder yet (at most `limit`, soonest first):
+   *  marks each as reminded and returns [{account, email, plan, renews, amount, currency}]. Apple and Google passes are not
+   *  Paddle subscriptions ('sub_...'), so the stores' own notices cover them; passes set not to renew, owner accounts
+   *  (COMP_EMAILS) and the reviewers' account are skipped. Marking first means two runs never send the same reminder;
+   *  releaseReminder undoes it when sending failed. Marks for renewals more than 30 days ago are dropped. */
+  claimReminders(now = Date.now(), limit = Infinity) {
+    this.sql.exec('DELETE FROM reminders WHERE renews < ?', now - 30 * 864e5);
+    const due = this.rows(`SELECT p.account, p.plan, p.ends - ? AS renews, p.renew_amount AS amount, p.renew_currency AS currency, a.email
+      FROM purchases p JOIN accounts a ON a.id = p.account
+      WHERE p.sub LIKE 'sub\\_%' ESCAPE '\\' AND p.status IN ('active', 'trialing') AND p.cancelling = 0
+        AND p.ends - ? > ? AND p.ends - ? <= ?
+        AND NOT EXISTS (SELECT 1 FROM reminders r WHERE r.account = p.account AND r.renews = p.ends - ? AND r.plan = p.plan)
+      ORDER BY p.ends`,
+    GRACE_MS, GRACE_MS, now, GRACE_MS, now + REMINDER_DAYS * 864e5, GRACE_MS)
+      .filter((r) => PLANS[r.plan]?.renews && !this.isComp(r.email) && !this.isReview(r.email));
+    if (due.length > limit) console.warn('renewal reminders over the cap', { due: due.length, limit });
+    due.length = Math.min(due.length, limit);
+    for (const r of due) this.sql.exec('INSERT OR IGNORE INTO reminders VALUES (?, ?, ?, ?)', r.account, r.renews, r.plan, now);
+    return due;
+  }
+
+  releaseReminder(account, renews, plan) {
+    this.sql.exec('DELETE FROM reminders WHERE account = ? AND renews = ? AND plan = ?', account, renews, plan);
+  }
+
   /** The website Season Pass subscription this account can upgrade to Crew: {sub} or {error}. */
   async seasonToUpgrade(session) {
     const id = await this.accountFor(session);
@@ -464,7 +496,7 @@ export class Accounts extends DurableObject {
     const id = await this.accountFor(session);
     if (!id) return false;
     const acc = this.one('SELECT email FROM accounts WHERE id = ?', id);
-    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
+    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
     this.sql.exec('DELETE FROM crew WHERE email = ?', acc.email);
     this.sql.exec('DELETE FROM logins WHERE email = ?', acc.email);
     return true;
