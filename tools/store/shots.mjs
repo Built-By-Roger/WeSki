@@ -49,7 +49,9 @@ const WATCH = [
 ];
 
 const args = process.argv.slice(2), flags = args.filter((a) => a.startsWith('--')), rest = args.filter((a) => !a.startsWith('--'));
-const sets = (rest[0] || 'iphone').split(',').filter((s) => DEVICES[s]);
+const sets = (rest[0] || 'iphone').split(',');
+const unknown = sets.filter((s) => !DEVICES[s]);
+if (unknown.length) { console.error(`Unknown picture set: ${unknown.join(', ')}. The sets are ${Object.keys(DEVICES).join(', ')}.`); process.exit(1); }
 const only = (rest[1] || '').split(',').filter(Boolean);
 const want = (n) => !only.length || only.includes(n);
 const termsV = readFileSync('src/main.js', 'utf8').match(/TERMS_V = '([^']+)'/)[1];
@@ -173,8 +175,8 @@ async function take(c, name) {
   console.log('taken', c.dev, name, time);
 }
 const done = async (c, fr = {}) => { for (const f of Object.values(fr)) f.close(); await c.context.close(); };
-const T = 24;
-const [VX, VY, VD, VAX, VAY, VP] = (process.env.MEETVIEW || '-40,190,720,-120,600,25').split(',').map(Number);   // seconds a scene plays before the picture, so everyone is moving, facing their way, and seated on lifts
+const T = 24;   // seconds a scene plays before the picture, so everyone is moving, facing their way, and seated on lifts
+const [VX, VY, VD, VAX, VAY, VP] = (process.env.MEETVIEW || '-40,190,720,-120,600,25').split(',').map(Number);
 
 const SCENE_RUN = {
   // 1. The crew mid-morning on Spruce Peak: Sam and Jo share a chair, Maya skis beside the lift, you above her.

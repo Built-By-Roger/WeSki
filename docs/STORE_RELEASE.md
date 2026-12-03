@@ -75,7 +75,7 @@ YOUR SKI DAY
 
 WEATHER AND SNOW
 • Summit and base forecast for every resort
-• Live radar with a 12-hour outlook where radar covers the resort (US, Canada, Alaska, Japan and Europe: the Alps)
+• Radar where a radar sees the resort: live with a 12-hour outlook in the US and Canada (15 hours in Japan), live only in Alaska. In the Alps, a 60-hour outlook everywhere and live radar in Austria and eastern Switzerland
 • Ski-day scores to pick the best day and the best mountain
 
 SAFETY
@@ -91,12 +91,19 @@ Privacy: https://skiwithme.builtbyroger.app/legal/privacy
 
 Check the feature list against the app before pasting; change the mountain count when it changes.
 
-**Pictures** (made 2026-12-01 by `tools/store/shots.mjs` and `tools/store/feature.mjs`, in `design/store/`):
+**Pictures** (last rendered 2026-12-02 by the "Store pictures and video" GitHub workflow, which runs
+`tools/store/shots.mjs` and `tools/store/feature.mjs`; in `design/store/`). Every set has the same eight scenes, numbered
+in the order to upload them: `1-crew`, `2-meet`, `3-friend`, `4-mountains`, `5-stats`, `6-map`, `7-weather`,
+`8-forecast`.
 
-- `design/store/iphone/`: six iPhone screenshots, 1320 × 2868 (App Store Connect → the 6.9" iPhone slot; Apple scales
-  them for the other sizes). Upload in the numbered order.
-- `design/store/google/`: the same six at 1242 × 2208 for Play's phone screenshots, `feature-graphic.png` (1024 × 500)
-  and `icon-512.png`.
+- `design/store/iphone/`: the eight iPhone screenshots, 1320 × 2868 (App Store Connect → the 6.9" iPhone slot; Apple
+  scales them for the other sizes).
+- `design/store/google/`: the same eight at 1242 × 2208 for Play's phone screenshots (`1-crew.jpg` to `8-forecast.jpg`),
+  the 7-inch tablet set at 1200 × 1920 (`tablet7-1-crew.jpg` to `tablet7-8-forecast.jpg`), the 10-inch tablet set at
+  1600 × 2560 (`tablet10-1-crew.jpg` to `tablet10-8-forecast.jpg`), `feature-graphic.png` (1024 × 500) and
+  `icon-512.png`. Play Console → Store listing has one slot for each: phone, 7-inch tablet, 10-inch tablet.
+- `design/store/overview-iphone.jpg`, `overview-google-phone.jpg` and `overview-google-tablet.jpg`: one sheet per set
+  showing all eight side by side, for looking them over. They are not uploaded.
 
 They are the app's own screens at Stowe with a caption above each. The skiers in the group picture (Alex, Maya, Sam,
 Jo) are made up; the weather and forecast are the real ones from the day the pictures were taken. They were taken from
@@ -127,6 +134,8 @@ made up. The music is the owner's own track (cleared for use), lengthened by `to
 bars are repeated (one bar of the build, so the drop moves to 11.6 s, and loud bars), each join matched on the
 waveform, so the drop lands on the cut to the live map and the final bar on the end card. Scene lengths are whole bars of the music.
 It was made in a desktop browser at phone size, not on a phone.
+
+To record here: who made the track, with what tool or service, and the licence that allows use in the App Store preview and on YouTube.
 
 ## What both stores ask about data
 
@@ -232,7 +241,7 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
 - Google Play purchases are built but have never run against the real Google Play or on a phone. Not built: Season to
   Crew upgrade inside the Android app.
 - Automatic upload to Google Play is built (step 8) but has never run against the real Google Play; the first file must be uploaded by hand anyway.
-- iPad screenshots (only needed if the iPhone app is also offered for iPad) and Google tablet screenshots (optional).
+- iPad screenshots (only needed if the iPhone app is also offered for iPad).
 - A way for reviewers to see their position and tracking away from a ski resort: the simulated-location switch exists
   only on the preview, never in the store apps. To decide: switch it on for the reviewers' account only.
 - Any check on a real iPhone or Android phone.

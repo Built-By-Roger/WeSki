@@ -61,11 +61,14 @@ export function path(kind, name, { from = 0, at = null, speed, offset = [0, 0], 
 export const latLon = (x, y) => geo.toLatLon(x, y);
 
 export const tapFixes = (page) => page.evaluate(() => {
-  const g = navigator.geolocation, watch = g.watchPosition.bind(g);
+  const g = navigator.geolocation;
+  if (typeof g?.watchPosition !== 'function') throw new Error('tapFixes: this page has no navigator.geolocation.watchPosition to listen in on');
+  const watch = g.watchPosition.bind(g);
   g.watchPosition = (onFix, ...rest) => { window.__onFix = onFix; return watch(onFix, ...rest); };
 });
 export async function replayFixes(page, pts, stepMs = 4000) {
   const end = await page.evaluate(([fixes, stepMs]) => {
+    if (typeof window.__onFix !== 'function') throw new Error('replayFixes: the app has not started watching positions (call tapFixes before location is turned on)');
     const now = Date.now;
     let t = now();
     Date.now = () => t;

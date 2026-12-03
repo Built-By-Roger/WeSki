@@ -3,6 +3,7 @@ name: Store pictures and video
 # machines they are made on have no ffmpeg or map. The commands are the ones at the top of tools/store/*.mjs.
 # Artifacts: "SkiWithMe-store-pictures" and "SkiWithMe-store-video", each made by its own job, side by side.
 on:
+  # The push trigger only fires on this branch. After the merge the owners re-render with "Run workflow" on main.
   push:
     branches: ['claude/store-video']
     paths:
@@ -48,7 +49,7 @@ jobs:
         run: |
           for try in 1 2 3 4 5; do
             node tools/maps_r2.mjs pull stowe && exit 0
-            echo "Cloudflare refused (rate limit), waiting before try $((try + 1))"
+            echo "pull failed, retrying (try $((try + 1)) after a wait)"
             sleep 90
           done
           exit 1
@@ -78,7 +79,7 @@ jobs:
           node tools/store/video_compose.mjs design/store/.video/music.wav
           for f in design/store/video/*.mp4; do ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact "$f"; done
       - uses: actions/upload-artifact@v7
-        if: always() && matrix.part == 'pictures'
+        if: success() && matrix.part == 'pictures'
         with:
           name: SkiWithMe-store-pictures
           if-no-files-found: warn
