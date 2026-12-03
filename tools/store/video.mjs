@@ -39,7 +39,7 @@ export const SCENES = {
   open: { frames: Math.round((DROP - 2 * BAR) * FPS), at: '08:58', caps: [] },
   group: { frames: bars(2), at: '09:02', caps: [{ caption: 'Start a group *in seconds*', sub: 'Share the code, your crew joins', pos: 'top', shade: 520 }] },
   crew: { frames: bars(2), at: '10:24', cut: true, caps: [{ caption: 'See your whole crew, *live*', sub: 'Everyone on one 3D map', pos: 'bottom' }] },
-  friend: { frames: bars(3.5), at: '11:41', caps: [
+  friend: { frames: bars(3.5), at: '11:41', gps: 1, caps: [
     { caption: 'Find them *in seconds*', sub: 'Tap a friend to see where they are', pos: 'top', to: 92 },
     { caption: 'Directions at *your level*', sub: 'Blue runs only? It keeps you on them', pos: 'bottom', from: 98 }] },
   // gps: you move every frame (not every third), so the follow camera stays smooth
@@ -233,35 +233,49 @@ const SCENE_RUN = {
   // Tap Maya to see where she is, Directions to her (blue runs only), then ski the route until you reach her.
   async friend() {
     const c = await phone('friend', '/?skip=stowe'); await mapReady(c.page);
-    const mayaAt = route('trail', 'East Run', { from: 40, speed: 0 }).pos(0);
-    const start = route('trail', 'West Run', { from: 15, speed: 0 }).pos(0);
+    const mayaAt = route('trail', 'Lower Switchback', { from: 40, speed: 0 }).pos(0);
+    // you start far up the mountain (1.3 km of blue runs away, three of them), so the directions have real work to do
+    const start = route('trail', 'Perry Merrill', { from: 15, speed: 0 }).pos(0);
     const res = new Router(resort).route({ x: start.x, y: start.y }, { x: mayaAt.x, y: mayaAt.y }, { maxDiff: 1 });
     const way = []; for (let k = 0; k < res.pts.length; k += 2) way.push([res.pts[k], res.pts[k + 1]]);
-    const L = way.slice(1).reduce((n, p, i) => n + Math.hypot(p[0] - way[i][0], p[1] - way[i][1]), 0);
-    // you stand at the top while asking, then ski the route: the last stretch stops a few metres short of Maya
-    const d0 = Math.max(0, L - 70), go = 76, land = SCENES.friend.frames - 16;
-    const youAt = (t) => { const f = t * FPS, k = f <= go ? 0 : f >= land ? 1 : (f - go) / (land - go); return alongLine(way, d0 + (L - 6 - d0) * (k * k * (3 - 2 * k))); };
+    // you stand at the top while asking, then ski off at real speed (building to about 12 m/s); the scene ends on the way
+    const go = 76, dist = (t) => { const T = Math.max(0, t - go / FPS); return T < 2 ? 3 * T * T : 12 + 12 * (T - 2); };
+    const youAt = (t) => alongLine(way, dist(t));
     const plan = {
       you: { kind: 'trail', speed: 0, pos: youAt },
       maya: { kind: 'trail', speed: 0, pos: () => mayaAt },
-      sam: route('trail', 'Lower Smugglers', { from: 110, speed: 3.5 }),
-      jo: route('trail', 'Lower Smugglers', { from: 95, speed: 3.5, offset: [8, 0] }),
+      sam: route('trail', 'Lower Switchback', { from: 110, speed: 3.5 }),
+      jo: route('trail', 'Lower Switchback', { from: 95, speed: 3.5, offset: [8, 0] }),
     };
     await gpsOn(c, youAt(0));
     const fr = await crew(c, ['maya', 'sam', 'jo']);
     await play(c, fr, { ...plan, you: null }, 8, 0);
-    const mid = (p) => [(p.x + mayaAt.x) / 2, (p.y + mayaAt.y) / 2];
-    const ang = (Math.atan2(-300, 600) * 180) / Math.PI;
+    // first the whole way from you to Maya, then the camera glides down behind you as you ski (as in the stats scene)
+    // (the wide view looks from behind you toward Maya, so you are near the bottom of the screen and Maya near the top)
+    const N = SCENES.friend.frames + EXTRA, ang = (Math.atan2(mayaAt.x - start.x, mayaAt.y - start.y) * 180) / Math.PI + 180 + 12;
+    const sep = Math.hypot(start.x - mayaAt.x, start.y - mayaAt.y);
+    const wide = (f) => [(start.x + mayaAt.x) / 2, (start.y + mayaAt.y) / 2, 300 + sep * 1.5, ang - 4 * ease(f / N), 36];
+    const follow = (f) => { const p = youAt(f / FPS), d = alongLine(way, dist(f / FPS) + 40), h = (Math.atan2(d.x - p.x, d.y - p.y) * 180) / Math.PI;
+      return [p.x, p.y, 430, h + 180 + 12, 30]; };
+    const fol = []; for (let f = 0; f < N; f++) fol.push(follow(f));
+    for (let i = 1; i < N; i++) fol[i][3] = fol[i - 1][3] + ((((fol[i][3] - fol[i - 1][3]) % 360) + 540) % 360) - 180;
+    const avg = (arr, i, r) => { const w = arr.slice(Math.max(0, i - r), i + r + 1); return w.reduce((n, q) => n + q, 0) / w.length; };
+    const fh = fol.map((q) => q[3]); fol.forEach((q, i) => { q[3] = avg(fh, i, 45); });
     const camOf = (f) => {
-      const p = youAt(f / FPS), [mx, my] = mid(p), sep = Math.hypot(p.x - mayaAt.x, p.y - mayaAt.y);
-      return [mx, my, Math.max(330, 260 + sep * 2.2), ang - 6 * ease(f / SCENES.friend.frames), 34 - 6 * ease(f / SCENES.friend.frames)];
+      const w = wide(f), v = fol[Math.min(f, N - 1)], k = ease((f - 82) / 46);
+      const dh = (((v[3] - w[3]) % 360) + 540) % 360 - 180;
+      return [w[0] + (v[0] - w[0]) * k, w[1] + (v[1] - w[1]) * k, Math.exp(Math.log(w[2]) + (Math.log(v[2]) - Math.log(w[2])) * k), w[3] + dh * k, w[4] + (v[4] - w[4]) * k];
     };
-    await view(c.page, camAt(camOf(0)));
+    const cams = []; for (let f = 0; f < N; f++) cams.push(camOf(f));
+    // the camera's height smoothed over a second, so it glides over the bumpy ground under you
+    const ground = await c.page.evaluate((pts) => pts.map(([x, y]) => { const m = window.__map, t = m.world(x, y, 0); return m.groundY(t.x, t.z); }), cams.map((q) => [q[0], q[1]]));
+    const heights = ground.map((_, i) => avg(ground, i, 30));
+    await view(c.page, camAt(cams[0]), heights[0]);
     await record(c, fr, plan, async (f) => {
-      await view(c.page, camAt(camOf(f)));
+      await view(c.page, camAt(cams[f]), heights[f]);
       if (f === 16) { const [sx, sy] = await screenOf(c.page, mayaAt.x, mayaAt.y, 4); await tap(c, f, sx, sy); }
       // the app glides the camera to the route; here the scene's own camera carries on instead
-      if (f === 58) { await tapEl(c, f, `[data-act="nav-friend"][data-id="${CREW.maya.id}"]`); await c.page.evaluate(() => { window.__map.camGo = null; }); await view(c.page, camAt(camOf(f))); }
+      if (f === 58) { await tapEl(c, f, `[data-act="nav-friend"][data-id="${CREW.maya.id}"]`); await c.page.evaluate(() => { window.__map.camGo = null; }); await view(c.page, camAt(cams[f]), heights[f]); }
     });
     await done(c, fr);
   },

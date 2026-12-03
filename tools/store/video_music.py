@@ -4,8 +4,8 @@ by repeating bars, so it still ends on its own last bar.
     python3 tools/store/video_music.py design/store/music.m4a design/store/.video/music.wav
 
 The track: a quiet build, the drop at 9.693 s, a loud part whose bars are 1.924 s long (measured: the loudness repeats
-best every 3.848 s, two bars), and a last bar from 15.465 s that rings out. The result (PARTS) plays one quiet bar twice,
-so the intro is a bar longer and the drop falls at 11.617 s, on the cut to the crew; then the loud part is played with
+best every 3.848 s, two bars), and a last bar from 15.465 s that rings out. The result (PARTS) plays one bar's length
+of the quiet build twice, so the intro is a bar longer and the drop falls at 11.617 s, on the cut to the crew; then the loud part is played with
 bars repeated to 8 loud bars, so the last bar starts at 27.01 s, where the video's end card comes in
 (tools/store/video.mjs). Each join is lined up to the sample by matching the waveform, with a 30 ms cross-fade.
 """
@@ -17,9 +17,12 @@ import wave
 import numpy as np
 
 DROP, BAR = 9.693, 1.924
-# (from, to) in the track, played one after another: bar 3 of the build twice; the loud part's bars 1-3, 3, 2-3, 2-3
-# and the last bar to the end
-PARTS = [(0, DROP - 2 * BAR), (DROP - 3 * BAR, DROP + 3 * BAR), (DROP + 2 * BAR, DROP + 3 * BAR),
+# (from, to) in the track, played one after another: one bar's length of the build twice, jumping back from 4.85 s, a
+# quiet stretch between the build's two hits where the sound one bar earlier matches best (jumping back at a bar line
+# cut the 5.4 s hit's ring short and played it again, which sounded like a stumble as the video enters the app); then
+# the loud part's bars 1-3, 3, 2-3, 2-3 and the last bar to the end
+JUMP = 4.85
+PARTS = [(0, JUMP), (JUMP - BAR, DROP + 3 * BAR), (DROP + 2 * BAR, DROP + 3 * BAR),
          (DROP + BAR, DROP + 3 * BAR), (DROP + BAR, None)]
 
 
