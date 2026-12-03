@@ -1065,10 +1065,19 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
 .radar-play:disabled { opacity: .4; }
 .radar-track { flex: 1; min-width: 0; padding: 0 11px; }
 #radar-slide { -webkit-appearance: none; appearance: none; display: block; width: calc(100% + 22px); margin: 0 -11px; height: 44px; background: transparent; touch-action: pan-y; }
-#radar-slide::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--teal) var(--at, 0%), rgba(128, 144, 168, .38) var(--at, 0%)); }
-#radar-slide::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--teal) var(--at, 0%), rgba(128, 144, 168, .38) var(--at, 0%)); }
+/* live radar solid and light up to Now, the forecast after it dashed (#268) */
+#radar-slide { position: relative; z-index: 1; }
+#radar-slide::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--teal) var(--at, 0%), transparent var(--at, 0%)), linear-gradient(90deg, rgba(196, 208, 226, .8) var(--now, 0%), transparent var(--now, 0%)), repeating-linear-gradient(90deg, rgba(128, 144, 168, .55) 0 6px, rgba(128, 144, 168, .2) 6px 9px); }
+#radar-slide::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--teal) var(--at, 0%), transparent var(--at, 0%)), linear-gradient(90deg, rgba(196, 208, 226, .8) var(--now, 0%), transparent var(--now, 0%)), repeating-linear-gradient(90deg, rgba(128, 144, 168, .55) 0 6px, rgba(128, 144, 168, .2) 6px 9px); }
 #radar-slide::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 1px 5px rgba(0, 0, 0, .5); }
 #radar-slide::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 1px 5px rgba(0, 0, 0, .5); }
+.radar-parts { position: relative; z-index: 0; display: flex; height: 12px; margin-bottom: -12px; font-size: 10.5px; line-height: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
+.radar-parts span { position: relative; top: -2px; white-space: nowrap; }
+.radar-parts .rp-live { padding-right: 8px; }
+.radar-parts .rp-fut { color: var(--teal); }
+.radar-parts .rp-join { position: absolute; top: 12px; width: 2px; height: 20px; margin-left: -1px; border-radius: 1px; background: var(--ink); }
+.radar-made { margin: 2px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+.radar-made:empty { display: none; }
 .radar-ticks { position: relative; height: 16px; margin-top: -8px; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .radar-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .radar-ticks span.now { color: var(--ink); font-weight: 700; }

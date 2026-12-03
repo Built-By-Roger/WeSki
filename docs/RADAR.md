@@ -10,8 +10,9 @@ within 130 km (80 miles) of the mountain, the last hour as a loop, and one sente
   service's estimate of snow or rain at the ground). 1 km cells, a new picture about every 2 minutes, the last two hours kept.
 - US government work: public domain. The service's own description says fees "none", access constraints "none".
   No key. Credit shown in the card: "Radar: US National Weather Service".
-- Covers the lower 48 states only. No card is shown for mountains in Canada, Alaska, Europe or Japan. RainViewer was
-  looked at for the rest of the world and rejected: its free use is for personal and small community projects only.
+- Covered the lower 48 states only until 2026-12-02; see "Outside the lower 48 states" for Alaska, Canada and Japan.
+  RainViewer was looked at for the rest of the world and rejected: its free use is for personal and small community
+  projects only.
 - The phone never asks the weather service itself. `worker/radar.js` serves `/api/radar` (the picture times) and
   `/api/radar/img` (one 260 px picture) and keeps them in Cloudflare's cache: pictures are asked for at fixed
   10-minute marks, so everyone looking at one mountain shares the same eight pictures (seven strength pictures and one
@@ -20,8 +21,9 @@ within 130 km (80 miles) of the mountain, the last hour as a loop, and one sente
 ## Where it is accurate, and where it is not
 
 A radar beam leaves at half a degree above level, and the earth curves away under it. Far from a radar the beam passes
-high over the ground and misses shallow winter snow clouds, which is common in the western mountains. `coverage()` in
-`src/radar.js` works out the height of the lowest beam above each mountain's base from the 143 radar sites in
+high over the ground and misses shallow winter snow clouds, which is common in the western mountains. Ridges on the way
+can also block the lowest beams, so the radar sees the mountain only with a higher one. `coverage()` in `src/radar.js`
+takes the height of the lowest beam that reaches the air above each mountain's base, from the 143 radar sites in
 `src/nexrad.json` (from `api.weather.gov/radar/stations`):
 
 | Beam above the base | Tier | What the app does |
@@ -30,7 +32,28 @@ high over the ground and misses shallow winter snow clouds, which is common in t
 | 1,500 to 3,000 m | limited | shows the card with a note that light snow from low clouds may not show |
 | over 3,000 m | poor | no picture, one line saying why |
 
-The estimate does not know about ridges that block a beam, so it errs towards "sees well". The snow-or-rain colour is
+**Ridges (since 2026-12-01, #268).** `tools/radar_coverage.py` samples the ground every 250 m along the path from every
+radar within 300 km to every US mountain in the index (Terrain Tiles on AWS, `elevation-tiles-prod`, zoom 9: about
+230 m squares, the highest of the four around each point so a thin ridge is not missed). The radars scan at 0.5°, 0.9°,
+1.3°, 1.8°, 2.4°, 3.1° and 4°, each beam 1° wide; the beam's centre height uses the usual 4/3 earth radius. A beam is
+usable while the ground stays below its centre (the radar mosaic uses beams up to half blocked); it is "partly
+blocked" when the ground comes within a quarter beam of the centre. The ground within 4 km of the radar and the
+mountain's own slopes (at least 4 km around it) are not counted. The radar with the lowest usable beam over the
+mountain wins, and its height above the base sets the tier as in the table. Results go to `src/radar_coverage.json`
+(`[radar, km, beam above base, lowest clear tilt, partly 0/1]`). A mountain missing from it falls back to distance and
+the earth's curve alone, and `tests/radar.test.js` fails until the tool is run again: **rerun
+`python3 tools/radar_coverage.py` after adding US mountains** (a few minutes the first time, tiles kept in
+`$RADAR_TILES`). Where ridges block the lowest beams and the tier is limited, the card says so.
+
+What changed on 2026-12-01 (155 mountains): 76 good, 61 limited, 18 poor, against 95, 50 and 10 before. Mammoth went
+from good to limited (Hanford's 0.5° and 0.9° beams hit the Sierra; 1.3° passes 2,600 m over the base), June Mountain
+to poor, Vail to poor and Keystone and Winter Park to limited (the Front Range blocks Denver's radar), the Tahoe resorts
+from good to limited (Sacramento's beam crosses the crest). Stowe, Jay Peak, Sugarbush, Hunter, Sunday River and the
+other eastern mountains stay good; Killington and Pico become limited (the Green Mountains block Burlington's lowest
+beam). It is still an estimate: real radars also lose beams to trees and buildings, and the mosaic fills gaps from
+neighbouring radars.
+
+The snow-or-rain colour is
 the weather service's estimate at ground level: in the mountains it can call rain in the valley what is snow up high.
 Where it gives no type, the app uses the temperature at the mountain's summit or base, whichever the weather screen
 is showing (snow at 1 °C or below). The sentence about the mountain itself ("Snow is falling over the mountain now")
@@ -47,9 +70,17 @@ of the pictures keeps the chosen time.
 
 - **Source:** NOAA's HRRR weather model (3 km squares, a new run every hour), its "simulated radar" drawn by the Iowa
   Environmental Mesonet at Iowa State University: `mesonet.agron.iastate.edu/cgi-bin/wms/hrrr/refd.cgi`, layers
-  `refd_MMMM` (minutes into the run). Which run the pictures belong to comes from
-  `/data/gis/images/4326/hrrr/refd_1080.json`: the 18-hour picture is the last of a run to arrive, and pictures
-  beyond 18 hours belong to an older run, so the app never asks past 1080 minutes.
+  `refd_MMMM` (minutes into the run). Which run each picture belongs to comes from
+  `/data/gis/images/4326/hrrr/refd_MMMM.json`. The picture service is not asked for a run: it serves whichever it
+  holds for that minute. The app never asks past 1080 minutes (pictures beyond 18 hours belong to an older run).
+- **Which run (since #268):** `pickRun()` in `worker/radar.js` takes the newest run (`refd_0000.json`) whose picture
+  for the end of the card's 12 hours already names that run, else the run an hour older, else the run of the 18-hour
+  picture (the rule before). One run per answer, never a mix, and every forecast picture is checked against its
+  minute's json before it is fetched (cached for a minute), so the cache never stores another run's picture under this
+  run's name. **How old the forecast is:** the Mesonet writes a whole run in about a minute, about two hours after the
+  run starts (checked 2026-12-01: the 18Z run's files were all written 20:01 to 20:03 UTC), so a run is 2 to 3 hours
+  old when shown and the newest-run rule gains little; the delay is the source's. The card says when the forecast was
+  made ("Forecast made 1:00 PM · updated hourly", in the mountain's own clock, as are all the card's times).
 - **Licence:** NOAA model data is public domain. The Mesonet's disclaimer says its materials "are in the public
   domain and may be used freely by anyone for any lawful purpose" and that credit "would be appreciated": both are
   credited on the credits page (`/legal/credits#wx-radar`, linked from the card as "Credits"; owner, 2026-12-01: sources
@@ -70,14 +101,61 @@ of the pictures keeps the chosen time.
   at the Canadian border and show stripes between flight dates. This mountain is a dotted ring (the ski area's size,
   never smaller than 11 px), other mountains are dots.
 - **Key:** snow and rain each have a colour bar marked light, moderate, heavy.
+- **The join at "now" (#268):** live radar and forecast are different sources (real radar, then a model's simulated
+  radar), so the picture can jump at the join. The slider shows it: the live part is solid and light up to a "Now"
+  mark, labelled Radar; the forecast part is dashed, labelled Forecast in teal (the time label on the picture has a teal
+  ring for forecast pictures).
+- **Refresh while open (#268):** every 10 minutes while the card is on screen, and on coming back to the page after 2
+  minutes or more, the phone asks `/api/radar` again and reloads the pictures only when the newest live radar time or
+  the model run changed. The slider position and play state are kept. Nothing happens while the page or the card is
+  hidden. Most forecast pictures are then already in the phone's and Cloudflare's caches; the three live ones are new.
 - `/api/radar` answers `{ latest, times, future: { init, frames: [{ m, time }] } }`; pictures are
   `/api/radar/img?l=b|t` (live), `l=f&m=&init=` (forecast), `l=g` (ground, kept a month). The server refuses anything
   but a quarter hour of a model run under 12 hours old. Opening the card asks the server for about 53 small pictures
   (each cached for everyone for an hour): watch the request count in the usage report if the radar gets popular.
+  One Japan card opens about 200 to 350 tile requests (each picture is stitched from several map tiles), so Japan
+  weighs far more on the count than a US card.
+
+## Outside the lower 48 states (2026-12-02, issue #286)
+
+`sourceOf()` in `src/radar.js` picks the source by the mountain's region (a Canadian mountain near the border is
+Canada's). The phone asks `/api/radar?src=us|ak|ca|jp` and gets a list of live and forecast pictures, each with the
+query that fetches it; the old `/api/radar` without `src` still answers as before for older app builds.
+
+| Where | Live radar | Forecast pictures | Snow or rain |
+| --- | --- | --- | --- |
+| Alaska (`ak`) | MRMS Alaska mosaic (`geoserver/alaska`, same layers and colours as the lower 48), every 2 minutes | none (the card is titled "Radar") | the mosaic's own type picture |
+| Canada (`ca`) | ECCC's North American mosaic (Canadian and US radars), `RADAR_1KM_RRAI` (rain, mm/h) and `RADAR_1KM_RSNO` (snow, cm/h), every 6 minutes, last 3 hours kept | the HRDPS model (2.5 km), `HRDPS.CONTINENTAL_RT` (precipitation rate), hourly, 12 hours of the newest run (runs every 6 hours, 48 hours long) | live: which of the two pictures has it; forecast: the temperature at the mountain |
+| Japan (`jp`) | JMA radar nowcast tiles (`jmatile/data/nowc`, `hrpns`), every 5 minutes, last 3 hours kept | JMA nowcast for the next hour (every 15 minutes shown), then the rain forecast (`rasrf`) hourly: the newest quick run (`immed`, hours 1-6, 1 km) and the newest full run (`none`, hours 7-15, 5 km): **15 hours**, the most the JMA publishes | the temperature at the mountain (the JMA's pictures have no snow-or-rain) |
+| Europe | **none yet** (no card): see below | | |
+
+- Canada and Japan draw rain per hour in steps, not radar strength. Each step's middle is turned into strength by the
+  usual rules (rain Z = 200 R^1.6; snow Z = 2000 S^2 with S in mm of water an hour, about a cm of snow), so the
+  colours, the "solid weather" test and the sentences are the same as in the US. A trace under about 0.1 mm/h is not shown.
+- Licences: MSC GeoMet (`geo.weather.gc.ca`): the ECCC Data Services End-use Licence (the name the credits page uses),
+  no fee, no key; credit "Environment and Climate Change Canada". JMA (`www.jma.go.jp/bosai`): the Government of
+  Japan Standard Terms of Use 2.0 (compatible with CC BY 4.0), credit "Japan Meteorological Agency". The JMA's tiles
+  come through `/api/radar/tile` (cached an hour); the JMA has no tile over open sea where its forecast does not reach
+  (404), and the phone draws that square empty.
+- **Still needs a person to confirm:** the ECCC licence terms as read here, and the JMA's `bosai/jmatile` address, which
+  is an unofficial endpoint (not a documented API) and may change or disappear without notice.
+- Coverage (`src/radarsites.json`): Canada's 30 radars (Wikipedia list; heights from the terrain tiles) plus the US
+  NEXRAD list; Alaska's NEXRAD; Japan's four radars nearest the app's two mountains, positions approximate. Same tiers
+  as in the US: Lake Louise, Fernie, Kicking Horse, Panorama, Marmot, Castle, Kimberley and Whitewater are "poor"
+  (forecast only), as Steamboat is. Alaska, with no forecast, shows its live radar even when poor, with the warning.
+- Ground outside the lower 48 (the USGS relief stops at the border): the Terrarium terrain tiles (zoom 8, about 400 m)
+  through `/api/radar/tile?src=dem`, shaded on the phone, light from the north-west. The server only
+  relays tiles whose middle lies in the Canada, Alaska or Japan areas; a tile it refuses or cannot get is drawn empty.
+- Europe, still to do: OPERA (EUMETNET's composite) is CC BY 4.0 by the Open Radar Data documents, but EUMETNET's own
+  page asks commercial third parties for a separate licence: to be confirmed before use. Its files are whole-Europe HDF5
+  or GeoTIFF, which need a scheduled job to cut per-mountain pictures. The forecast would be DWD's ICON-D2 (2.2 km,
+  covers the Alps, no fee, credit DWD), also through a scheduled job.
 
 ## Files
 
 - `src/radar.js`: the picture's box, colours to strength, the coverage estimate, the sentence's facts. Pure, tested in `tests/radar.test.js`.
 - `src/radarview.js`: the card (`radarCard`), drawing and the loop (`paintRadar`, `toggleRadar`). Border lines come from the globe's data: country borders, coasts, state lines and the Great Lakes shores (`shores` in `globe.json`, made by `tools/build_globe.py`), so every state has its whole outline.
-- `worker/radar.js`: the two server routes. The preview site serves them itself (`tools/preview/worker.js`).
-- Wording: numbers 1751 to 1774 in the language files.
+- `src/radarsites.json`: radar sites outside the lower 48, for coverage.
+- `worker/radar.js`: the server routes (`/api/radar`, `/api/radar/img`, `/api/radar/tile`). The preview site serves them itself (`tools/preview/worker.js`).
+- `tools/radar_coverage.py` → `src/radar_coverage.json`: which radar sees each US mountain, allowing for ridges.
+- Wording: numbers 1751 to 1774 and 1803 to 1805 in the language files.
