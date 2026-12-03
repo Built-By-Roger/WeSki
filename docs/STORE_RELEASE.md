@@ -192,10 +192,13 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
       Pass, Manage subscription, cancel it. Google can take a few hours before a new service account is accepted; a
       purchase that our server could not check is refunded by Google by itself.
 8. **Automatic uploads (optional, after the first file is in Internal testing by hand).** Reuse the service account from
-   step 7.3 and also give it "Release to testing tracks" for SkiWithMe in the Play Console. In the same Google Cloud
+   step 7.3 and also give it "Release apps to testing tracks" for SkiWithMe in the Play Console. In the same Google Cloud
    page add a second JSON key; in GitHub → Settings → Secrets and variables → Actions add a **secret** named
    `PLAY_SERVICE_ACCOUNT_JSON` with the whole contents of that file, then delete the file. From then on every merge to
-   main that builds the Play Store file sends it to Internal testing by itself. Remove the secret to stop.
+   main (not pull requests, not hand runs) whose build also starts on the emulated phone sends the file to Internal
+   testing by itself, as a draft release you press Roll out on. While the app is still a draft on Play, Google only
+   accepts drafts. After Google's first review, add a repository variable (Settings → Secrets and variables → Actions →
+   Variables) `PLAY_RELEASE_STATUS` = `completed` so releases go out without the extra tap. Remove the secret to stop.
 9. **Production:** create the release from the tested file and send it for review. A new account's first review usually
    takes several days.
 
