@@ -61,10 +61,17 @@ const off = (() => {
 const at = (hm) => new Date(`${today}T${hm}:00${off}`);
 
 const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
-const live = (r) => {
+const onFakeClock = (plan, ahead) => {
+  const move = (t) => new Date(Date.parse(t) + ahead).toISOString();
+  for (const f of [...(plan.live || []), ...(plan.future || [])]) f.time = move(f.time);
+  if (plan.made) plan.made = move(plan.made);
+  return Buffer.from(JSON.stringify(plan));
+};
+const live = (ahead = 0) => (r) => {
   const u = new URL(r.request().url());
   try {
-    const body = execFileSync('curl', ['-s', '-A', 'weski-build', LIVE + u.pathname + u.search], { maxBuffer: 1 << 26 });
+    let body = execFileSync('curl', ['-s', '-A', 'weski-build', LIVE + u.pathname + u.search], { maxBuffer: 1 << 26 });
+    if (u.pathname === '/api/radar') body = onFakeClock(JSON.parse(body), ahead);
     r.fulfill({ status: 200, contentType: body[0] === 0x7b || body[0] === 0x5b ? 'application/json' : body[0] === 0xff ? 'image/jpeg' : 'image/png', body });
   } catch { r.abort(); }
 };
@@ -87,9 +94,10 @@ async function phone(dev, scene, url, { store = {}, time = null } = {}) {
   }, [termsV, CREW.you, store, inset]);
   const page = await context.newPage();
   page.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
-  await page.clock.install({ time: time || (SCENES[scene].at ? at(SCENES[scene].at) : new Date()) });
-  await page.route('**/api/weather**', live);
-  await page.route('**/api/radar**', live);
+  const start = time || (SCENES[scene].at ? at(SCENES[scene].at) : new Date());
+  await page.clock.install({ time: start });
+  await page.route('**/api/weather**', live());
+  await page.route('**/api/radar**', live(start - Date.now()));
   await page.goto(ORIGIN + url);
   return { context, page, dev, scene };
 }
@@ -122,7 +130,7 @@ async function view(page, [tx, ty], dist, [ax, ay], pitch) {
     t.y = m.groundY(t.x, t.z);
     const a = m.world(tx + ax, ty + ay, 0), dx = a.x - t.x, dz = a.z - t.z, L = Math.hypot(dx, dz);
     const r = Math.cos((pitch * Math.PI) / 180) * dist, h = Math.sin((pitch * Math.PI) / 180) * dist;
-    c.target.copy(t); m.cam3.position.set(t.x + (dx / L) * r, t.y + h, t.z + (dz / L) * r); c.update(); m.needsRender = true;
+    m.camGo = null; c.target.copy(t); m.cam3.position.set(t.x + (dx / L) * r, t.y + h, t.z + (dz / L) * r); c.update(); m.needsRender = true;
   }, [tx, ty, dist, ax, ay, pitch]);
 }
 /** Tap the map where a map point shows on screen. */
@@ -258,9 +266,11 @@ const SCENE_RUN = {
     const c = await phone(dev, 'map', '/?skip=stowe'); await mapReady(c.page);
     await gpsOn(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
     const [mx, my, md, max, may, mp] = (process.env.MAPVIEW || '1500,2750,3300,1000,-350,32').split(',').map(Number);
-    await view(c.page, [mx, my], dev.startsWith('tablet') ? md * 1.15 : md, [max, may], mp);
+    const whole = () => view(c.page, [mx, my], dev.startsWith('tablet') ? md * 1.15 : md, [max, may], mp);
+    await whole();
     await c.page.waitForTimeout(8000);
     await fixed(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
+    await whole(); await c.page.waitForTimeout(2000);
     await take(c, 'map'); await done(c);
   },
   async weather(dev) {

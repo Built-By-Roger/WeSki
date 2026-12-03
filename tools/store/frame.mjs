@@ -51,9 +51,8 @@ export function pictureHtml({ layout, shot, cw, ch, caption, sub, time = '10:24'
   const statusCss = INSETS[phone].top;                                 // status bar height in the screen's own CSS pixels
   const screenAspect = cw / ch;
   const bezel = W * (tablet ? 0.018 : 0.022);
-  let ph = H - capH - H * 0.035, pw = ph * screenAspect + bezel * 2;
-  if (pw > W * (tablet ? 0.84 : 0.8)) { pw = W * (tablet ? 0.84 : 0.8); ph = (pw - bezel * 2) / screenAspect; }
-  const sw = pw - bezel * 2, k = sw / cw;                              // screen width in picture pixels, and its scale
+  const sw = Math.min(W * (tablet ? 0.84 : 0.8) - bezel * 2, (H - capH - H * 0.035 - bezel * 2) * screenAspect), k = sw / cw;   // screen width in picture pixels, and its scale
+  const pw = sw + bezel * 2, ph = ch * k + bezel * 2;                  // the whole screen shows, down to the home bar's room
   const radius = tablet ? sw * 0.035 : phone === 'android' ? sw * 0.09 : sw * 0.13;
   const cap = caption.replace(/\*([^*]+)\*/g, '<b>$1</b>');
   const html = `<!doctype html><meta charset="utf-8"><style>
