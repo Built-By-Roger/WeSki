@@ -6,7 +6,7 @@
 //       drawn by the Iowa Environmental Mesonet of Iowa State University (public domain, credit appreciated)
 //   ak  live: MRMS's Alaska mosaic; no forecast pictures
 //   ca  live: Environment and Climate Change Canada's radar mosaic (rain and snow pictures, every 6 minutes); forecast:
-//       its HRDPS model's precipitation rate (2.5 km, hourly), both from MSC GeoMet (Open Government Licence - Canada)
+//       its HRDPS model's precipitation rate (2.5 km, hourly), both from MSC GeoMet (Data Services End-use Licence)
 //   jp  the Japan Meteorological Agency's radar nowcast and rain forecast map tiles (credit the JMA)
 //   GET /api/radar                -> the US, as before: { times: [7 picture times, newest last], future: { init, frames: [{ m, time }] } | null }
 //   GET /api/radar?src=us|ak|ca|jp -> { src, live: [{ time, q, qt?, qs? }], future: [{ time, q, soft? }], tiles: bool, made: forecast run (ISO) | null }
@@ -108,7 +108,7 @@ export function tileUrl(q, now = Date.now()) {
   if (!Number.isInteger(z) || !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= n || y >= n) return null;
   // the middle of the tile, to keep each source to its own part of the world
   const lon = ((x + 0.5) / n) * 360 - 180, lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 0.5)) / n))) * 180) / Math.PI;
-  if (q.src === 'dem') return z >= 7 && z <= 9 ? `${DEM}/${z}/${x}/${y}.png` : null;
+  if (q.src === 'dem') return z >= 7 && z <= 9 && (inCanada(lat, lon) || inAlaska(lat, lon) || inJapan(lat, lon)) ? `${DEM}/${z}/${x}/${y}.png` : null;
   if (q.src !== 'jp' || z !== 8 || !inJapan(lat, lon) || !JP_TIME_RE.test(q.b || '') || !JP_TIME_RE.test(q.v || '')) return null;
   const ms = (s) => Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(8, 10), +s.slice(10, 12), +s.slice(12, 14));
   const b = ms(q.b), v = ms(q.v);
@@ -172,8 +172,9 @@ export function canadaPlan(radarCaps, modelCaps, now = Date.now()) {
   const init = allTimes(modelCaps, 'reference_time', true)[0], valid = new Set(allTimes(modelCaps));
   const future = [];
   let made = null;
-  if (init && INIT_RE.test(iso(Date.parse(init)))) {
-    const run = iso(Date.parse(init)), first = Math.ceil((now + 5 * 60e3) / 3600e3) * 3600e3;
+  const initMs = Date.parse(init);
+  if (Number.isFinite(initMs) && INIT_RE.test(iso(initMs))) {
+    const run = iso(initMs), first = Math.ceil((now + 5 * 60e3) / 3600e3) * 3600e3;
     for (let k = 0; k < SOURCES.ca.hours; k++) {
       const time = iso(first + k * 3600e3);
       if (valid.has(time)) future.push({ time, q: `l=f&t=${time}&init=${run}`, soft: true });
@@ -190,7 +191,8 @@ export function canadaPlan(radarCaps, modelCaps, now = Date.now()) {
 export function japanPlan(n1, n2, rasrf, now = Date.now()) {
   const ms = (s) => Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(8, 10), +s.slice(10, 12), +s.slice(12, 14));
   const ok = (r) => r && JP_TIME_RE.test(r.basetime || '') && JP_TIME_RE.test(r.validtime || '');
-  const byTime = new Map((n1 || []).filter(ok).map((r) => [iso(ms(r.validtime)), r]));
+  const rows = (x) => (Array.isArray(x) ? x : []);
+  const byTime = new Map(rows(n1).filter(ok).map((r) => [iso(ms(r.validtime)), r]));
   const live = liveTimes([...byTime.keys()], 20).map((time) => { const r = byTime.get(time); return { time, q: `k=n&b=${r.basetime}&v=${r.validtime}` }; });
   const future = [];
   let made = '';   // the newest forecast run the pictures come from (the nowcast counts too)
@@ -203,11 +205,11 @@ export function japanPlan(n1, n2, rasrf, now = Date.now()) {
     last = t;
   };
   const sorted = (list) => list.filter(ok).sort((a, b) => ms(a.validtime) - ms(b.validtime));
-  for (const r of sorted(n2 || [])) if (ms(r.validtime) % (15 * 60e3) === 0) add(r, 'n');
+  for (const r of sorted(rows(n2))) if (ms(r.validtime) % (15 * 60e3) === 0) add(r, 'n');
   const runs = (member) => {
-    const rows = (rasrf || []).filter((r) => ok(r) && r.member === member && (r.elements || []).includes('rasrf') && r.validtime !== r.basetime);
-    const newest = rows.reduce((a, r) => (r.basetime > a ? r.basetime : a), '');
-    return sorted(rows.filter((r) => r.basetime === newest));
+    const found = rows(rasrf).filter((r) => ok(r) && r.member === member && (r.elements || []).includes('rasrf') && r.validtime !== r.basetime);
+    const newest = found.reduce((a, r) => (r.basetime > a ? r.basetime : a), '');
+    return sorted(found.filter((r) => r.basetime === newest));
   };
   for (const r of runs('immed')) add(r, 'i');
   for (const r of runs('none')) add(r, 'x', 5);   // hours 7 to 15 come in 5 km squares

@@ -4,7 +4,7 @@
 // is in src/radar.js, which also says which source serves a mountain (USA, Alaska, Canada, Japan).
 // sheetWeather() puts radarCard()'s HTML on the page; paintRadar() then draws into it and keeps it up to date.
 import { t } from './i18n.js';
-import { box, project, coverage, toGrid, rainSnowGrid, tilesFor, cellColour, describe, trend, outlook, dbzOf, dbzOfForecast, dbzOfCaModel, dbzOfJp, SIZE, HALF_KM, MIN_DBZ, SOURCES } from './radar.js';
+import { box, project, coverage, toGrid, rainSnowGrid, tilesFor, cellColour, describe, trend, outlook, dbzOf, dbzOfForecast, dbzOfCaModel, dbzOfJp, SIZE, HALF_KM, MIN_DBZ, SOURCES, onThirdHour } from './radar.js';
 
 const FRESH_MS = 2 * 60e3, REFRESH_MS = 10 * 60e3, FRAME_MS = 650, FAST_MS = 230, HOLD_MS = 1600;   // time per picture while playing: live radar, forecast, and the wait at the end
 let st = null;      // { id, cov, bx, frames: [{ time, layer (canvas), say, now | future }], i, playing, picked, init, sig, at, error, loading }
@@ -53,8 +53,7 @@ async function tiled(base, bx) {
   g.imageSmoothingEnabled = false;   // the colours are values: never blend them
   await Promise.all(tilesFor(bx, 8).map(async (tl) => {
     const r = await fetch(`${base}&z=${tl.z}&x=${tl.x}&y=${tl.y}`);
-    if (r.status === 404) return;
-    if (!r.ok) throw new Error(`radar ${r.status}`);
+    if (!r.ok) return;
     g.drawImage(await createImageBitmap(await r.blob()), tl.left * SIZE, tl.top * SIZE, tl.w * SIZE, tl.h * SIZE);
   }));
   return g.getImageData(0, 0, SIZE, SIZE).data;
@@ -74,7 +73,7 @@ async function demGround(bx) {
   g.imageSmoothingEnabled = false;   // heights are coded in the colours: blending would make up heights
   await Promise.all(tilesFor(bx, 8).map(async (tl) => {
     const r = await fetch(`/api/radar/tile?src=dem&z=${tl.z}&x=${tl.x}&y=${tl.y}`);
-    if (!r.ok) throw new Error(`terrain ${r.status}`);
+    if (!r.ok) return;
     g.drawImage(await createImageBitmap(await r.blob(), { colorSpaceConversion: 'none' }), tl.left * N, tl.top * N, tl.w * N, tl.h * N);
   }));
   const img = g.getImageData(0, 0, N, N), d = img.data, h = new Float32Array(N * N), cell = ((2 * HALF_KM) / N) * 1000;
@@ -347,13 +346,13 @@ function slider() {
     // labels every third hour, not crowding "Now" or the end (pictures come every 15 minutes or every hour)
     const firstFut = st.frames.findIndex((x) => x.future);
     // where live radar ends and the forecast begins: the "Now" picture, or the start when there is no live radar
-    const join = n < 2 || firstFut < 0 ? -1 : (Math.max(0, firstFut - 1) / last) * 100, parts = document.getElementById('radar-parts');
+    const liveOnly = firstFut < 0, join = n < 2 ? -1 : liveOnly ? 100 : (Math.max(0, firstFut - 1) / last) * 100, parts = document.getElementById('radar-parts');
     el.style.setProperty('--now', `${Math.max(0, join)}%`);
     el.classList.toggle('has-live', join > 0);
     // labels above: Radar from the start, Forecast from the join (or just after the word Radar: the live part is short)
-    if (parts) parts.innerHTML = join < 0 ? '' : `${join > 0 ? `<span class="rp-live" style="min-width:${join}%">${t('Radar')}</span><i class="rp-join" style="left:${join}%"></i>` : ''}<span class="rp-fut">${t('Forecast')}</span>`;
+    if (parts) parts.innerHTML = join < 0 ? '' : `${join > 0 ? `<span class="rp-live" style="min-width:${join}%">${t('Radar')}</span>${liveOnly ? '' : `<i class="rp-join" style="left:${join}%"></i>`}` : ''}${liveOnly ? '' : `<span class="rp-fut">${t('Forecast')}</span>`}`;
     ticks.innerHTML = n < 2 ? '' : st.frames.map((x, i) => {
-      const d = new Date(x.time), ms = d.getTime(), label = x.now ? t('Now') : x.future && !d.getUTCMinutes() && d.getUTCHours() % 3 === 0 && ms - nowAt > 75 * 60e3 && end - ms > 40 * 60e3 ? ctx.clock(x.time).replace(':00', '') : '';
+      const ms = Date.parse(x.time), label = x.now ? t('Now') : x.future && onThirdHour(x.time, ctx.place.tz) && ms - nowAt > 75 * 60e3 && end - ms > 40 * 60e3 ? ctx.clock(x.time).replace(':00', '') : '';
       return label ? `<span style="left:${(i / last) * 100}%"${x.now ? ' class="now"' : ''}>${label}</span>` : '';
     }).join('');
   }

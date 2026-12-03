@@ -113,6 +113,8 @@ of the pictures keeps the chosen time.
   `/api/radar/img?l=b|t` (live), `l=f&m=&init=` (forecast), `l=g` (ground, kept a month). The server refuses anything
   but a quarter hour of a model run under 12 hours old. Opening the card asks the server for about 53 small pictures
   (each cached for everyone for an hour): watch the request count in the usage report if the radar gets popular.
+  One Japan card opens about 200 to 350 tile requests (each picture is stitched from several map tiles), so Japan
+  weighs far more on the count than a US card.
 
 ## Outside the lower 48 states (2026-12-02, issue #286)
 
@@ -130,17 +132,20 @@ query that fetches it; the old `/api/radar` without `src` still answers as befor
 - Canada and Japan draw rain per hour in steps, not radar strength. Each step's middle is turned into strength by the
   usual rules (rain Z = 200 R^1.6; snow Z = 2000 S^2 with S in mm of water an hour, about a cm of snow), so the
   colours, the "solid weather" test and the sentences are the same as in the US. A trace under about 0.1 mm/h is not shown.
-- Licences: MSC GeoMet (`geo.weather.gc.ca`): Open Government Licence - Canada / ECCC Data Servers End-use Licence,
+- Licences: MSC GeoMet (`geo.weather.gc.ca`): the ECCC Data Services End-use Licence (the name the credits page uses),
   no fee, no key; credit "Environment and Climate Change Canada". JMA (`www.jma.go.jp/bosai`): the Government of
   Japan Standard Terms of Use 2.0 (compatible with CC BY 4.0), credit "Japan Meteorological Agency". The JMA's tiles
   come through `/api/radar/tile` (cached an hour); the JMA has no tile over open sea where its forecast does not reach
   (404), and the phone draws that square empty.
+- **Still needs a person to confirm:** the ECCC licence terms as read here, and the JMA's `bosai/jmatile` address, which
+  is an unofficial endpoint (not a documented API) and may change or disappear without notice.
 - Coverage (`src/radarsites.json`): Canada's 30 radars (Wikipedia list; heights from the terrain tiles) plus the US
   NEXRAD list; Alaska's NEXRAD; Japan's four radars nearest the app's two mountains, positions approximate. Same tiers
   as in the US: Lake Louise, Fernie, Kicking Horse, Panorama, Marmot, Castle, Kimberley and Whitewater are "poor"
   (forecast only), as Steamboat is. Alaska, with no forecast, shows its live radar even when poor, with the warning.
 - Ground outside the lower 48 (the USGS relief stops at the border): the Terrarium terrain tiles (zoom 8, about 400 m)
-  through `/api/radar/tile?src=dem`, shaded on the phone, light from the north-west.
+  through `/api/radar/tile?src=dem`, shaded on the phone, light from the north-west. The server only
+  relays tiles whose middle lies in the Canada, Alaska or Japan areas; a tile it refuses or cannot get is drawn empty.
 - Europe, still to do: OPERA (EUMETNET's composite) is CC BY 4.0 by the Open Radar Data documents, but EUMETNET's own
   page asks commercial third parties for a separate licence: to be confirmed before use. Its files are whole-Europe HDF5
   or GeoTIFF, which need a scheduled job to cut per-mountain pictures. The forecast would be DWD's ICON-D2 (2.2 km,

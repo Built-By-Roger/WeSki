@@ -308,3 +308,9 @@ export function liveTimes(all, gapMin = 20) {
   const last = ms[ms.length - 1], iso = (t) => new Date(t).toISOString().replace(/\.\d+Z$/, 'Z');
   return [2, 1, 0].map((k) => last - k * gapMin * 60e3).filter((t) => ms.includes(t)).map(iso);
 }
+
+/** Is this picture time on a whole hour that is a multiple of three on the mountain's own clock? */
+export function onThirdHour(time, tz) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(time)).map((p) => [p.type, +p.value]));
+  return parts.minute === 0 && parts.hour % 3 === 0;
+}

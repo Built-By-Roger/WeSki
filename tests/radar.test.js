@@ -1,5 +1,5 @@
 import { describe as group, it, expect, vi, afterEach } from 'vitest';
-import { box, project, coverage, frameTimes, dbzOf, isSnowColour, toGrid, cellColour, describe, trend, inMosaic, SIZE, HALF_KM, MIN_DBZ, dbzOfForecast, futureFrames, outlook, FUTURE_HOURS, sourceOf, dbzOfRain, dbzOfCaRain, dbzOfCaSnow, dbzOfCaModel, dbzOfJp, rainSnowGrid, tilesFor, liveTimes } from '../src/radar.js';
+import { box, project, coverage, frameTimes, dbzOf, isSnowColour, toGrid, cellColour, describe, trend, inMosaic, SIZE, HALF_KM, MIN_DBZ, dbzOfForecast, futureFrames, outlook, FUTURE_HOURS, sourceOf, onThirdHour, dbzOfRain, dbzOfCaRain, dbzOfCaSnow, dbzOfCaModel, dbzOfJp, rainSnowGrid, tilesFor, liveTimes } from '../src/radar.js';
 import { imageUrl, latestTime, allTimes, tileUrl, canadaPlan, japanPlan, radarResponse, pickRun } from '../worker/radar.js';
 import VIEW from '../src/radar_coverage.json';
 import INDEX from '../public/data/index.json';
@@ -205,6 +205,9 @@ group('radar outside the lower 48 states', () => {
     expect(plan.future).toHaveLength(12);
     expect(plan.future[0]).toEqual({ time: '2026-12-02T19:00:00Z', q: 'l=f&t=2026-12-02T19:00:00Z&init=2026-12-02T12:00:00Z', soft: true });
     expect(plan.made).toBe('2026-12-02T12:00:00Z');
+    const odd = canadaPlan(caps, '<Dimension name="time">2026-12-02T13:00:00Z/2026-12-04T12:00:00Z/PT1H</Dimension><Dimension name="reference_time" default="not a time">x</Dimension>', now);
+    expect(odd.live).toHaveLength(3);
+    expect(odd).toMatchObject({ future: [], made: null });
   });
   it('builds Canada\'s picture requests and refuses others', () => {
     const q = { src: 'ca', l: 'b', lat: '50.08', lon: '-122.87', t: '2026-12-02T17:48:00Z' };
@@ -233,6 +236,7 @@ group('radar outside the lower 48 states', () => {
     expect(p.future.some((f) => f.q.startsWith('k=i'))).toBe(true);
     expect(p.future.at(-1)).toMatchObject({ time: '2026-12-03T08:00:00Z', soft: 5 });
     expect(japanPlan(null, null, null, now)).toEqual({ live: [], future: [], made: null });
+    expect(japanPlan({ error: 1 }, 'x', { rows: [] }, now)).toEqual({ live: [], future: [], made: null });
     expect(p.made).toMatch(/^2026-12-0\dT\d\d:\d\d:00Z$/);
   });
   it('builds tile requests only for Japan\'s radar and the terrain', () => {
@@ -245,9 +249,20 @@ group('radar outside the lower 48 states', () => {
     expect(tileUrl({ ...q, z: '7' }, now)).toBe(null);
     expect(tileUrl({ ...q, b: '20261201175000' }, now)).toBe(null);            // too old
     expect(tileUrl({ ...q, b: '2026120217500/' }, now)).toBe(null);
-    expect(tileUrl({ src: 'dem', z: '8', x: '1', y: '2' }, now)).toBe('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/1/2.png');
-    expect(tileUrl({ src: 'dem', z: '12', x: '1', y: '2' }, now)).toBe(null);
+    expect(tileUrl({ src: 'dem', z: '8', x: '40', y: '86' }, now)).toBe('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/40/86.png');
+    expect(tileUrl({ src: 'dem', z: '8', x: '22', y: '72' }, now)).toContain('/8/22/72.png');
+    expect(tileUrl({ src: 'dem', z: '8', x: '227', y: '94' }, now)).toContain('/8/227/94.png');
+    expect(tileUrl({ src: 'dem', z: '8', x: '133', y: '91' }, now)).toBe(null);   // the Alps: no terrain relay outside the three regions
+    expect(tileUrl({ src: 'dem', z: '12', x: '40', y: '86' }, now)).toBe(null);
     expect(tileUrl({ src: 'dem', z: '8', x: '256', y: '2' }, now)).toBe(null);
+  });
+  it('finds the mountain\'s own third hours for the slider labels', () => {
+    expect(onThirdHour('2026-12-02T18:00:00Z', 'America/Denver')).toBe(false);   // 11:00 there
+    expect(onThirdHour('2026-12-02T19:00:00Z', 'America/Denver')).toBe(true);    // noon in Denver
+    expect(onThirdHour('2026-12-02T18:00:00Z', 'UTC')).toBe(true);
+    expect(onThirdHour('2026-12-02T19:00:00Z', 'UTC')).toBe(false);
+    expect(onThirdHour('2026-12-02T15:00:00Z', 'Asia/Tokyo')).toBe(true);        // midnight in Tokyo
+    expect(onThirdHour('2026-12-02T19:30:00Z', 'America/Denver')).toBe(false);
   });
   it('answers 400 to a place with no radar', async () => {
     expect((await radarResponse(new URL('https://x/api/radar?src=eu'))).status).toBe(400);
