@@ -38,7 +38,7 @@ jobs:
           "$RUNNER_TEMP/music-tools/bin/pip" install --quiet numpy
       - name: Download the Stowe map from R2
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_R2_READ_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: node tools/maps_r2.mjs pull stowe
       - name: Start the app and a local group server
