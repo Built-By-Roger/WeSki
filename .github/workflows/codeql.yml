@@ -1,0 +1,53 @@
+# Code scanning. GitHub's CodeQL reads our JavaScript, Python and workflow files looking for likely security mistakes
+# (for example, text from a visitor ending up somewhere unsafe). It runs on every pull request to main, on every push
+# to main, and once a week. The results appear under Security > Code scanning on GitHub. It only reports; it never
+# changes the code or the live site.
+name: Code scanning
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # every Tuesday at 06:00 UTC
+    - cron: "0 6 * * 2"
+
+permissions:
+  contents: read
+
+jobs:
+  codeql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, actions, python]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          config: |
+            paths-ignore:
+              - node_modules
+              - "**/node_modules"
+              - dist
+              - public/data
+              - public/forecast
+              - public/photos
+              - design
+              - tools/cards
+              - tools/evidence
+              - tools/bulk
+              - tools/official
+              - tools/resorts
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:${{ matrix.language }}"
