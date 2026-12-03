@@ -940,8 +940,10 @@ async function goSki(id, btn, joinCode = null) {
   // mountain inside it, and you come out of the bottom of the clouds above the resort.
   const sky = (clouds ||= new Clouds($('#clouds')));
   sky.start(1);
-  const into = new Promise((res) => setTimeout(() => sky.to(1, 0.75).then(res), 700));
-  await Promise.all([g.dive(1.45), into]);
+  // tapped before the globe had turned to the mountain: a slightly longer dive finishes the turn on the way down
+  const more = Math.min(1, Math.abs(g.turnLeft()) * 0.5);
+  const into = new Promise((res) => setTimeout(() => sky.to(1, 0.75).then(res), 700 + more * 1000));
+  await Promise.all([g.dive(1.45 + more), into]);
   S.map.setPaused(false);
   $('#start').classList.add('hidden');
   g.dispose();
@@ -1260,9 +1262,10 @@ document.addEventListener('visibilitychange', () => { if (!S.map) return; if (do
 window.addEventListener('pagehide', () => { autosave(); if (S.crumbRec) saveTracks(true); });
 boot();
 
-/** Shown when tracking starts (unless switched off): the screen has to stay on, pocket mode helps (website only). */
+/** Shown when tracking starts on the website (unless switched off): the screen has to stay on, pocket mode helps. */
 function trackNotice() {
-  if (prefs.get('trackNoteOff', false)) return;
+  // the iPhone and Android apps keep tracking with the phone locked, so the notice is for the website only
+  if (prefs.get('trackNoteOff', false) || !POCKET) return;
   if ($('#modal .maphelp') && !$('#modal').classList.contains('hidden')) { S.noteAfterAsk = true; return; }
   $('#modal').innerHTML = `<div class="modal-box"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <h2>Keep SkiWithMe open</h2>
@@ -1489,7 +1492,7 @@ function tracksCard() {
     <div class="rowf"><div class="grow"><h4 style="margin:0 0 3px">Show where I've skied</h4><div class="sub">A dotted pink trail on the map along the runs you come down.</div></div><label class="switch"><input type="checkbox" id="f-crumbs" ${S.crumbsOn ? 'checked' : ''} /><i></i></label></div>
     <div class="seg" style="margin-top:12px"><button data-act="crumb-scope" data-v="session" class="${all ? '' : 'on'}">Today</button><button data-act="crumb-scope" data-v="all" class="${all ? 'on' : ''}">All saved${saved ? ` (${saved})` : ''}</button></div>
     <p class="note" style="font-size:14px">Tracks show downhill runs, excluding lifts.${S.crumbsOn ? (S.tracker ? ' Recording along with your stats.' : ` Recording your location only: no stats, and nothing is added to History.${S.me ? '' : ' Waiting for GPS.'}`) : ''}</p>
-    <div class="rowf" style="gap:10px;font-weight:600;font-size:14.5px">${ICON.info}<span>Keep the app open and screen on while tracking.</span></div>
+    ${POCKET ? `<div class="rowf" style="gap:10px;font-weight:600;font-size:14.5px">${ICON.info}<span>Keep the app open and screen on while tracking.</span></div>` : ''}
     ${(S.tracksSaved || []).length ? '<button class="btn alt" data-act="clear-tracks" style="margin:12px 0 0">Clear saved location-only tracks</button>' : ''}</div>`;
 }
 
@@ -1752,7 +1755,8 @@ function setVoice(on) {
 document.addEventListener('pointerdown', () => { if (S.voice) speaker.unlock(); }, { once: true });
 
 /** Pocket mode (website only; the iPhone app leaves it out, owner 2026-11-26): a black, touch-proof screen that keeps
- *  the phone awake so tracking, GPS and voice keep going in a pocket. Press and hold for 1.5 s to unlock. */
+ *  the phone awake so tracking, GPS and voice keep going in a pocket. Press and hold for 1.5 s to unlock. True on the
+ *  website, false in the store apps, which keep tracking with the phone locked (so their screen-on notes are left out). */
 const POCKET = !globalThis.Capacitor?.isNativePlatform?.();
 function setPocket(on) {
   const el = $('#pocket');
@@ -2178,7 +2182,7 @@ function sheetGroup() {
   return [`Group ${g.code}`, `
     <div class="card"><div class="bigcode">${esc(g.code)}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p><button class="btn alt" data-act="share-code">Share invite</button></div>
     <div class="card"><div class="rowf"><div class="grow"><b>Share my GPS location</b><div class="sub">${S.sharing ? 'On — your group sees you live. Turn off to pause.' : 'Off — your group cannot see you.'}</div></div><label class="switch"><input type="checkbox" id="f-share" ${S.sharing ? 'checked' : ''} /><i></i></label></div>
-      <p class="note">Keep SkiWithMe open with the screen on while sharing: iPhone pauses web-app GPS when the screen locks. Your last location then shows as stale with its time.</p></div>
+      ${POCKET ? '<p class="note">Keep SkiWithMe open with the screen on while sharing: iPhone pauses web-app GPS when the screen locks. Your last location then shows as stale with its time.</p>' : ''}</div>
     <div class="card"><h3>Members</h3>${rows || '<p class="sub">Connecting…</p>'}</div>
     <div class="card"><h3>Riding lifts together</h3><div class="rowf"><div class="grow"><b>Prefer lifts that fit the whole group</b><div class="sub">${esc(t('Directions favour chairs and gondolas with a seat for all {0} of you, and say when a lift would split you up. A smaller lift is still used when it is much quicker.', st?.members.length || 1))}</div></div><label class="switch"><input type="checkbox" id="f-fitgroup" ${fitGroupOn() ? 'checked' : ''} /><i></i></label></div>
       <p class="note">Seat counts come from the map and are missing for some lifts; those are treated as fitting.</p></div>
