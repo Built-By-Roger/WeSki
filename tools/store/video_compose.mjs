@@ -8,7 +8,7 @@
 //   node tools/store/video_compose.mjs <music.wav> [portrait|landscape]
 /* global window, document */
 import { createRequire } from 'node:module';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
@@ -98,69 +98,78 @@ function pageHtml(land) {
 
 async function render(land) {
   const name = land ? 'youtube' : 'app-preview', dir = path.join(RAW, '_' + name);
-  rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
-  const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
-  const page = await browser.newPage({ viewport: land ? { width: 1920, height: 1080 } : { width: W * SCALE, height: H * SCALE }, deviceScaleFactor: 1 });
-  writeFileSync(path.join(RAW, 'compose.html'), pageHtml(land));
-  await page.goto('file://' + path.join(RAW, 'compose.html'));
-  await page.evaluate(() => document.fonts.ready);
-  for (let g = 0; g < total; g++) {
-    const ending = g >= endAt;     // the end card fades in over the last scene's last picture
-    const k = ending ? last : order.findLast((s) => starts[s] <= g), f = g - starts[k], ki = order.indexOf(k), prev = ki > 0 ? order[ki - 1] : null;
-    const fade = prev && !SCENES[k].cut && f < XF ? 1 - ease((f + 1) / (XF + 1)) : 0;      // how much of the previous scene still shows
-    const punch = SCENES[k].cut && f < 10 ? 1 + 0.045 * (1 - ease(f / 10)) : 1;          // a small push-in on the hard cut
-    const ef = g - endAt, endV = ending ? ease((ef + 1) / 14) : 0, endS = ending ? 0.9 + 0.1 * ease(ef / 26) : 0.9;
-    const endT = ending ? (1 - ease((ef - 6) / 20)) * 40 : 40;
-    const caps = [];
-    const add = (scene, lf, o) => {
-      for (const c of captionsOf(scene)) {
-        if (lf < c.from || lf > c.to) continue;
-        const a = ease((lf - c.from) / 12), b = ease((c.to - lf) / 8), v = Math.min(a, b) * o;
-        if (v > 0.001) caps.push({ ...c, v, y: (1 - a) * 26 });
+  // MUSIC_ONLY=1: keep the pictures already made for this version and only put the (new) music on them
+  const reuse = process.env.MUSIC_ONLY && existsSync(path.join(dir, `${String(total - 1).padStart(4, '0')}.png`));
+  if (!reuse) {
+    rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
+    const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
+    const page = await browser.newPage({ viewport: land ? { width: 1920, height: 1080 } : { width: W * SCALE, height: H * SCALE }, deviceScaleFactor: 1 });
+    writeFileSync(path.join(RAW, 'compose.html'), pageHtml(land));
+    await page.goto('file://' + path.join(RAW, 'compose.html'));
+    await page.evaluate(() => document.fonts.ready);
+    for (let g = 0; g < total; g++) {
+      const ending = g >= endAt;     // the end card fades in over the last scene's last picture
+      const k = ending ? last : order.findLast((s) => starts[s] <= g), f = g - starts[k], ki = order.indexOf(k), prev = ki > 0 ? order[ki - 1] : null;
+      const fade = prev && !SCENES[k].cut && f < XF ? 1 - ease((f + 1) / (XF + 1)) : 0;      // how much of the previous scene still shows
+      const punch = SCENES[k].cut && f < 10 ? 1 + 0.045 * (1 - ease(f / 10)) : 1;          // a small push-in on the hard cut
+      const ef = g - endAt, endV = ending ? ease((ef + 1) / 14) : 0, endS = ending ? 0.9 + 0.1 * ease(ef / 26) : 0.9;
+      const endT = ending ? (1 - ease((ef - 6) / 20)) * 40 : 40;
+      const caps = [];
+      const add = (scene, lf, o) => {
+        for (const c of captionsOf(scene)) {
+          if (lf < c.from || lf > c.to) continue;
+          const a = ease((lf - c.from) / 12), b = ease((c.to - lf) / 8), v = Math.min(a, b) * o;
+          if (v > 0.001) caps.push({ ...c, v, y: (1 - a) * 26 });
+        }
+      };
+      add(k, f, 1);
+      if (fade) add(prev, SCENES[prev].frames + f, 1);
+      const taps = [];
+      for (const [s, lf] of [[k, f], ...(fade ? [[prev, SCENES[prev].frames + f]] : [])]) {
+        for (const t of meta[s].taps) { const d = lf - t.f; if (d >= -3 && d < 16) taps.push({ x: t.x * SCALE, y: t.y * SCALE, d }); }
       }
-    };
-    add(k, f, 1);
-    if (fade) add(prev, SCENES[prev].frames + f, 1);
-    const taps = [];
-    for (const [s, lf] of [[k, f], ...(fade ? [[prev, SCENES[prev].frames + f]] : [])]) {
-      for (const t of meta[s].taps) { const d = lf - t.f; if (d >= -3 && d < 16) taps.push({ x: t.x * SCALE, y: t.y * SCALE, d }); }
+      const time = (fade > 0.5 ? meta[prev] : meta[k]).time;
+      const shade = caps.find((c) => c.pos === 'top' && c.shade)?.shade || 760;
+      await page.evaluate(async ({ a, b, fade, caps, taps, time, sb, brand, punch, shade, endV, endS, endT }) => {
+        const C = window.CAPT, A = document.getElementById('a'), B = document.getElementById('b');
+        const load = (img, src) => (img.getAttribute('src') === src ? null : (img.src = src, img.decode()));
+        await Promise.all([load(A, a), b ? load(B, b) : null].filter(Boolean));
+        B.style.opacity = b ? fade : 0;
+        A.style.transform = punch === 1 ? '' : `scale(${punch})`;
+        const E = document.getElementById('endc'); E.style.opacity = endV;
+        document.getElementById('endin').style.transform = `translateY(${endT}px) scale(${endS})`;
+        if (!C.land) document.getElementById('st').style.height = shade + 'px';
+        document.getElementById('sb').innerHTML = sb.replace('TIME', time);
+        const top = caps.filter((c) => c.pos === 'top').reduce((m, c) => Math.max(m, c.v), 0), bot = caps.filter((c) => c.pos === 'bottom').reduce((m, c) => Math.max(m, c.v), 0);
+        if (!C.land) { document.getElementById('st').style.opacity = top; document.getElementById('sbm').style.opacity = bot; }
+        const h = (s) => s.replace(/\*([^*]+)\*/g, '<b>$1</b>');
+        document.getElementById('caps').innerHTML = caps.map((c) => C.land
+          ? `<div class="lcap" style="opacity:${c.v};transform:translateY(calc(-50% + ${c.y}px))"><h1>${h(c.caption)}</h1><p>${c.sub}</p></div>`
+          : `<div class="cap" style="${c.pos === 'top' ? C.top : C.bottom};opacity:${c.v};transform:translateY(${c.y}px)"><h1>${h(c.caption)}</h1><p>${c.sub}</p></div>`).join('');
+        if (C.land) document.getElementById('brand').style.opacity = brand * (1 - endV);
+        document.getElementById('rings').innerHTML = taps.map((t) => {
+          const x = t.x * C.k, y = t.y * C.k, s = C.k;
+          if (t.d < 0) { const r = 70 * s; return `<i class="ring" style="left:${x}px;top:${y}px;width:${r}px;height:${r}px;background:#ffffff55;border:${3 * s}px solid #fffc;opacity:${(t.d + 4) / 4}"></i>`; }
+          const k = t.d / 16, r = (70 + 90 * k) * s;
+          return `<i class="ring" style="left:${x}px;top:${y}px;width:${r}px;height:${r}px;border:${5 * s}px solid #fff;opacity:${0.85 * (1 - k)}"></i>`
+            + (t.d < 6 ? `<i class="ring" style="left:${x}px;top:${y}px;width:${62 * s}px;height:${62 * s}px;background:#ffffff66;opacity:${1 - t.d / 6}"></i>` : '');
+        }).join('');
+      }, { a: frameFile(k, f), b: fade ? frameFile(prev, SCENES[prev].frames + f) : null, fade, caps, taps, time, sb: statusBar('TIME'), brand: 1, punch, shade, endV, endS, endT });
+      await page.screenshot({ path: path.join(dir, `${String(g).padStart(4, '0')}.png`) });
+      if (g % 100 === 0) console.log(name, g, '/', total);
     }
-    const time = (fade > 0.5 ? meta[prev] : meta[k]).time;
-    const shade = caps.find((c) => c.pos === 'top' && c.shade)?.shade || 760;
-    await page.evaluate(async ({ a, b, fade, caps, taps, time, sb, brand, punch, shade, endV, endS, endT }) => {
-      const C = window.CAPT, A = document.getElementById('a'), B = document.getElementById('b');
-      const load = (img, src) => (img.getAttribute('src') === src ? null : (img.src = src, img.decode()));
-      await Promise.all([load(A, a), b ? load(B, b) : null].filter(Boolean));
-      B.style.opacity = b ? fade : 0;
-      A.style.transform = punch === 1 ? '' : `scale(${punch})`;
-      const E = document.getElementById('endc'); E.style.opacity = endV;
-      document.getElementById('endin').style.transform = `translateY(${endT}px) scale(${endS})`;
-      if (!C.land) document.getElementById('st').style.height = shade + 'px';
-      document.getElementById('sb').innerHTML = sb.replace('TIME', time);
-      const top = caps.filter((c) => c.pos === 'top').reduce((m, c) => Math.max(m, c.v), 0), bot = caps.filter((c) => c.pos === 'bottom').reduce((m, c) => Math.max(m, c.v), 0);
-      if (!C.land) { document.getElementById('st').style.opacity = top; document.getElementById('sbm').style.opacity = bot; }
-      const h = (s) => s.replace(/\*([^*]+)\*/g, '<b>$1</b>');
-      document.getElementById('caps').innerHTML = caps.map((c) => C.land
-        ? `<div class="lcap" style="opacity:${c.v};transform:translateY(calc(-50% + ${c.y}px))"><h1>${h(c.caption)}</h1><p>${c.sub}</p></div>`
-        : `<div class="cap" style="${c.pos === 'top' ? C.top : C.bottom};opacity:${c.v};transform:translateY(${c.y}px)"><h1>${h(c.caption)}</h1><p>${c.sub}</p></div>`).join('');
-      if (C.land) document.getElementById('brand').style.opacity = brand * (1 - endV);
-      document.getElementById('rings').innerHTML = taps.map((t) => {
-        const x = t.x * C.k, y = t.y * C.k, s = C.k;
-        if (t.d < 0) { const r = 70 * s; return `<i class="ring" style="left:${x}px;top:${y}px;width:${r}px;height:${r}px;background:#ffffff55;border:${3 * s}px solid #fffc;opacity:${(t.d + 4) / 4}"></i>`; }
-        const k = t.d / 16, r = (70 + 90 * k) * s;
-        return `<i class="ring" style="left:${x}px;top:${y}px;width:${r}px;height:${r}px;border:${5 * s}px solid #fff;opacity:${0.85 * (1 - k)}"></i>`
-          + (t.d < 6 ? `<i class="ring" style="left:${x}px;top:${y}px;width:${62 * s}px;height:${62 * s}px;background:#ffffff66;opacity:${1 - t.d / 6}"></i>` : '');
-      }).join('');
-    }, { a: frameFile(k, f), b: fade ? frameFile(prev, SCENES[prev].frames + f) : null, fade, caps, taps, time, sb: statusBar('TIME'), brand: 1, punch, shade, endV, endS, endT });
-    await page.screenshot({ path: path.join(dir, `${String(g).padStart(4, '0')}.png`) });
-    if (g % 100 === 0) console.log(name, g, '/', total);
+    await browser.close();
   }
-  await browser.close();
   mkdirSync(OUT, { recursive: true });
   const out = path.join(OUT, name + '.mp4'), len = (total / FPS).toFixed(3);
+  // one fixed volume for the whole track (to -16 LUFS, peaks under -1.5 dB): ffmpeg's loudnorm in its one-pass mode
+  // turns the volume up and down as the music plays, which is heard as the music swelling and dipping
+  const meas = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', music, '-af', 'loudnorm=I=-16:TP=-1.5:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
+  const m = JSON.parse(/\{[^{}]*"input_i"[^{}]*\}/.exec(meas.stderr)[0]);
+  const gain = Math.min(-16 - Number(m.input_i), -1.5 - Number(m.input_tp)).toFixed(2);
   // H.264 high profile, 30 fps, AAC 256 kb/s stereo 48 kHz: within both stores' limits; the sound fades in its last 0.3 s
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(dir, '%04d.png'), '-i', music,
-    '-filter_complex', `[1:a]apad,atrim=0:${len},afade=t=out:st=${(total / FPS - 0.3).toFixed(3)}:d=0.3,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]`,
+    '-filter_complex', `[1:a]apad,atrim=0:${len},afade=t=out:st=${(total / FPS - 0.3).toFixed(3)}:d=0.3,volume=${gain}dB,aresample=48000[a]`,
     '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.2', '-pix_fmt', 'yuv420p', '-preset', 'slow', '-crf', '16',
     '-r', String(FPS), '-c:a', 'aac', '-b:a', '256k', '-ac', '2', '-movflags', '+faststart', '-t', len, out], { stdio: 'inherit' });
   console.log('saved', path.relative('.', out), len, 's');

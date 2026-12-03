@@ -1,20 +1,21 @@
 """The store video's music, made from scratch by this script (no recording or sample is used, so nothing needs
-clearing), written to the video's own timeline:
+clearing), in the style of the owner's first track (warm and cinematic, in D major: soft wide chords, a deep bass that
+swells, a gentle pulse, no bright drums), written to the video's own timeline:
 
     python3 tools/store/video_music.py design/store/.video/music.wav
 
 Tempo 124.75 beats a minute, so a bar is BAR = 1.924 s and bar lines fall at 0.073 + k * BAR, the same grid the video's
 scenes are cut to (tools/store/video.mjs): the group screen at bar 4 (7.77 s), the hard cut to the crew at bar 6
-(11.617 s, the drop), directions at bar 8, the ski day half way through bar 11, the logo card at bar 14 (27.01 s).
+(11.617 s, the lift), directions at bar 8, the ski day half way through bar 11, the logo card at bar 14 (27.01 s).
 
-    bars 0-1   the globe: soft chords and a gentle pluck
-    bars 2-3   the dive: a whoosh into the clouds, the beat comes in softly as the map appears
-    bars 4-5   the group: the beat, filtered, rising; a riser and a snare roll into the drop
-    bars 6-13  the drop on the cut to the crew: kick, clap, bass, wide chords that pump with the kick, a lead hook
-    bar 14-    the logo: one last chord rings out and fades by the end (29.8 s)
+    bars 0-5   the globe, the dive and the group: chords and a soft pulse, a swell through the clouds, a rising swell
+               into the cut
+    bars 6-13  from the cut to the crew: the full sound, a lower octave and a deep bass that swells every two bars
+    bar 14-    the logo: the home chord rings out
 
-Chords: A minor, F, C, G, one a bar. Everything is synthesised here with numpy: band-limited saws, noise, sine kicks,
-filters and reverb by FFT. The output is 48 kHz stereo; the video's compose step evens out the loudness.
+The level stays even from start to end (no quiet stretch before the lift, no dips): each part's loudness is measured
+and evened out bar by bar, and the chords overlap from bar to bar so the sound never stops. Chords: D, D/F#, G, A (one a
+bar). Everything is synthesised with numpy: band-limited saws, sines, noise, filters and reverb by FFT.
 """
 import sys
 import wave
@@ -27,11 +28,12 @@ BEAT = BAR / 4
 T0 = 0.073                 # the first bar line
 LENGTH = 29.8
 N = int(LENGTH * SR)
-rng = np.random.default_rng(7)
+LIFT, END = 6, 14          # bar of the cut to the crew; bar of the logo
+rng = np.random.default_rng(11)
 
-CHORDS = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]   # Am, F, C, G (MIDI notes, around middle C)
-ROOTS = [33, 29, 36, 31]
-DROP_BAR, END_BAR = 6, 14
+# D add9, D/F# (add9), G maj7 (add9), A sus4 (MIDI): the old track's notes were D, A, F# and E
+CHORDS = [[50, 57, 62, 64, 66], [54, 57, 62, 64, 69], [55, 59, 62, 66, 69], [57, 62, 64, 69, 71]]
+ROOTS = [38, 42, 43, 45]   # D2, F#2, G2, A2
 
 
 def bar_t(k, beat=0.0):
@@ -43,7 +45,7 @@ def hz(m):
 
 
 def saw(f, n, phase=0.0):
-    """Band-limited saw (PolyBLEP), so high notes do not alias."""
+    """Band-limited saw (PolyBLEP)."""
     dt = f / SR
     p = (phase + dt * np.arange(n)) % 1.0
     y = 2 * p - 1
@@ -71,13 +73,12 @@ def highpass(x, fc, order=2):
     return _shape(x, 1 / np.sqrt(1 + (fc / np.maximum(f, 1e-3)) ** (2 * order)))
 
 
-def env(n, a=0.005, d=0.1, s=0.0, r=0.05, hold=None):
-    """Attack, decay to sustain s, held for `hold` seconds (default: all of n), then a release."""
+def env(n, a, r, hold):
+    """Rise over a seconds, hold until `hold` seconds, then a release of r seconds (smooth at both ends)."""
     t = np.arange(n) / SR
-    hold = n / SR if hold is None else hold
-    e = np.where(t < a, t / a, s + (1 - s) * np.exp(-(t - a) / max(d, 1e-4)))
+    e = np.clip(t / a, 0, 1) ** 2 * (3 - 2 * np.clip(t / a, 0, 1))
     rel = t > hold
-    e[rel] *= np.exp(-(t[rel] - hold) / max(r, 1e-4))
+    e[rel] *= np.exp(-(t[rel] - hold) / r)
     return e
 
 
@@ -95,107 +96,67 @@ class Bus:
         self.x[max(i, 0):j] += sig[max(0, -i):j - i] * gain
 
 
-def reverb(x, seconds=2.2, wet=0.25, tone=5000):
+def reverb(x, seconds=3.0, wet=0.35, tone=4000):
     n = int(seconds * SR)
     t = np.arange(n) / SR
-    ir = rng.standard_normal((n, 2)) * np.exp(-t / (seconds / 6.9))[:, None]
+    # left and right share most of their reverb: fully separate ones cancel some held notes when a phone plays the
+    # two channels as one (heard as the music dipping)
+    a, b = rng.standard_normal(n), rng.standard_normal(n)
+    ir = np.stack([a, 0.75 * a + 0.66 * b], 1) * np.exp(-t / (seconds / 6.9))[:, None]
     ir = lowpass(ir, tone)
-    ir[: int(0.012 * SR)] = 0          # a little pre-delay
+    ir[: int(0.015 * SR)] = 0
     ir /= np.sqrt((ir ** 2).sum(0))
     size = 1 << (len(x) + n - 1).bit_length()
     out = np.fft.irfft(np.fft.rfft(x, size, axis=0) * np.fft.rfft(ir, size, axis=0), size, axis=0)[: len(x)]
     return x * (1 - wet) + out * wet
 
 
-def delay(x, seconds, feedback=0.35, mix=0.3):
-    """Echoes that bounce left and right."""
-    d = int(seconds * SR)
-    out = x.copy()
-    tap = x
-    for k in range(5):
-        tap = np.roll(tap, d, axis=0)
-        tap[:d] = 0
-        tap = tap[:, ::-1]
-        out = out + tap * mix * feedback ** k
-    return out
-
-
-# ---------- instruments
-
-def kick(level=1.0):
-    n = int(0.45 * SR)
-    t = np.arange(n) / SR
-    f = 45 + 95 * np.exp(-t / 0.035)
-    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.16)
-    y += 0.25 * lowpass(rng.standard_normal(n), 4000) * np.exp(-t / 0.004)
-    return np.tanh(1.6 * y) * level
-
-
-def clap():
-    n = int(0.35 * SR)
-    t = np.arange(n) / SR
-    burst = sum(np.exp(-np.maximum(t - o, 0) / 0.008) * (t >= o) for o in (0, 0.009, 0.018))
-    body = np.exp(-np.maximum(t - 0.027, 0) / 0.11) * (t >= 0.027)
-    noise = highpass(lowpass(rng.standard_normal(n), 6000), 900)
-    tone = np.sin(2 * np.pi * 190 * t) * np.exp(-t / 0.05) * 0.4
-    return (noise * (burst + body) + tone) * 0.55
-
-
-def hat(open_=False):
-    n = int((0.32 if open_ else 0.06) * SR)
-    t = np.arange(n) / SR
-    y = highpass(rng.standard_normal(n), 7500, 3) * np.exp(-t / (0.09 if open_ else 0.014))
-    return y * (0.16 if open_ else 0.13)
-
-
-def crash(length=2.6):
-    n = int(length * SR)
-    t = np.arange(n) / SR
-    y = highpass(rng.standard_normal((n, 2)), 4500, 2) * np.exp(-t / (length / 4.5))[:, None]
-    return y * 0.22
-
-
-def supersaw(notes, seconds, voices=7, spread=0.16):
+def pad(notes, seconds, cutoff, voices=5, spread=0.1):
+    """Warm, wide chord: detuned saws, filtered soft."""
     n = int(seconds * SR)
     out = np.zeros((n, 2))
     for m in notes:
         for v in range(voices):
-            det = (v - (voices - 1) / 2) / ((voices - 1) / 2) * spread   # semitones
+            det = (v - (voices - 1) / 2) / ((voices - 1) / 2) * spread
             pan = (v / (voices - 1)) * 2 - 1
-            s = saw(hz(m + det), n, rng.random())
-            out[:, 0] += s * np.sqrt((1 - pan * 0.8) / 2)
-            out[:, 1] += s * np.sqrt((1 + pan * 0.8) / 2)
-    return out / (voices * len(notes)) * 2
+            s = 0.7 * saw(hz(m + det), n, rng.random()) + 0.5 * np.sin(2 * np.pi * hz(m + det) * np.arange(n) / SR + rng.random() * 6)
+            out[:, 0] += s * np.sqrt((1 - pan * 0.7) / 2)
+            out[:, 1] += s * np.sqrt((1 + pan * 0.7) / 2)
+    return lowpass(out / (voices * len(notes)), cutoff, 2)
 
 
-def pluck(m, cutoff=3200):
-    n = int(0.42 * SR)
+def pulse_note(m, cutoff):
+    """A soft, muted keys note for the eighth-note pulse."""
+    n = int(0.5 * SR)
     t = np.arange(n) / SR
-    y = 0.6 * saw(hz(m), n) + 0.4 * np.sin(2 * np.pi * hz(m) * t) + 0.2 * np.sin(4 * np.pi * hz(m) * t)
-    y = lowpass(y, cutoff, 2) * env(n, 0.002, 0.12)
-    return y * 0.5
+    f = hz(m)
+    y = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(4 * np.pi * f * t) + 0.12 * saw(f, n)
+    y = lowpass(y, cutoff, 2) * (1 - np.exp(-t / 0.004)) * np.exp(-t / 0.16)
+    return y
 
 
-def lead(m, seconds):
-    n = int((seconds + 0.4) * SR)
+def sub(m, seconds, swell=False):
+    """Deep bass note; with swell it grows over the note (the old track's two-bar swells)."""
+    n = int((seconds + 0.6) * SR)
     t = np.arange(n) / SR
-    f = hz(m) * (1 + 0.004 * np.sin(2 * np.pi * 5.5 * t) * np.clip((t - 0.15) / 0.2, 0, 1))
-    ph = np.cumsum(f) / SR
-    y = 0.5 * (2 * (ph % 1) - 1) + 0.6 * np.sin(2 * np.pi * ph) + 0.15 * np.sin(4 * np.pi * ph)
-    y = lowpass(y, 3800, 2) * env(n, 0.012, 0.25, 0.6, 0.12, hold=seconds)
-    return y * 0.32
+    f = hz(m)
+    y = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(4 * np.pi * f * t) + 0.08 * lowpass(saw(f * 2, n), 600)
+    shape = (0.55 + 0.45 * np.clip(t / seconds, 0, 1) ** 1.5) if swell else 1.0
+    return y * shape * env(n, 0.08, 0.25, seconds)
 
 
-def bass_note(m, seconds, cutoff=520):
-    n = int((seconds + 0.05) * SR)
+def low_drum():
+    """A soft, deep drum (felt rather than heard): no click, no cymbal."""
+    n = int(0.9 * SR)
     t = np.arange(n) / SR
-    y = 0.6 * saw(hz(m), n) + 0.8 * np.sin(2 * np.pi * hz(m) * t)
-    y = lowpass(y, cutoff, 3) * env(n, 0.004, 0.18, 0.55, 0.03, hold=seconds)
-    return y * 0.55
+    f = 52 + 40 * np.exp(-t / 0.05)
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.28) * (1 - np.exp(-t / 0.006))
+    y += 0.1 * lowpass(rng.standard_normal(n), 900) * np.exp(-t / 0.05)
+    return y
 
 
-def noise_sweep(seconds, f0, f1, shape=lambda k: k, level=0.3):
-    """Noise through a band that slides from f0 to f1 (overlapping FFT blocks)."""
+def swell(seconds, f0, f1, curve=1.6):
+    """Air that rises over `seconds` and stops at its loudest (a soft riser, lowpassed noise opening up)."""
     n = int(seconds * SR)
     out = np.zeros((n + 4096, 2))
     B, H = 4096, 1024
@@ -203,145 +164,91 @@ def noise_sweep(seconds, f0, f1, shape=lambda k: k, level=0.3):
     src = rng.standard_normal((n + B, 2))
     f = np.fft.rfftfreq(B, 1 / SR)
     for i in range(0, n, H):
-        k = shape(min(1.0, i / max(1, n - 1)))
+        k = (i / n) ** curve
         fc = f0 * (f1 / f0) ** k
-        g = np.exp(-0.5 * (np.log(np.maximum(f, 1) / fc) / 0.55) ** 2)
+        g = 1 / np.sqrt(1 + (f / fc) ** 4)
         out[i:i + B] += np.fft.irfft(np.fft.rfft(src[i:i + B] * win[:, None], axis=0) * g[:, None], B, axis=0)
-    out = out[:n]
-    out /= np.max(np.abs(out)) + 1e-9
-    return out * level
+    out = out[:n] / (np.max(np.abs(out)) + 1e-9)
+    t = np.linspace(0, 1, n)
+    return out * (t ** 2)[:, None]
 
-
-# ---------- the arrangement
 
 def main(out_path):
-    drums, low, fx = Bus(), Bus(), Bus()
-    pad_bus, lead_bus, pl_bus = Bus(), Bus(), Bus()
+    chords, keys, low, air, drums = Bus(), Bus(), Bus(), Bus(), Bus()
 
-    for k in range(END_BAR):
+    for k in range(END):
         ch = CHORDS[k % 4]
-        dropping = k >= DROP_BAR
-        # chords: soft and dark on the globe, opening up through the build, wide and bright after the drop
-        cutoff = [800, 950, 1150, 1450, 1900, 2600][k] if k < DROP_BAR else 5000
-        level = [0.5, 0.56, 0.6, 0.64, 0.7, 0.76][k] if k < DROP_BAR else 0.62
-        notes = ch + [ch[0] + 12] + ([ch[1] + 12] if dropping else [])
-        p = lowpass(supersaw(notes, BAR + 0.6), cutoff, 2)
-        p *= env(len(p), 0.9 if k == 0 else 0.03, 0.4, 0.8, 0.18, hold=BAR - 0.02)[:, None]
-        pad_bus.add(bar_t(k), p, level)
-        # pluck arpeggio in eighths (sixteenths from bar 4)
-        step = 0.5 if k < 4 else 0.25
-        arp = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[1] + 12, ch[0] + 24, ch[2] + 12, ch[1] + 12, ch[2] + 12]
-        for i in range(int(4 / step)):
-            pl_bus.add(bar_t(k, i * step), pluck(arp[i % len(arp)], 2200 if k < DROP_BAR else 3600),
-                       (0.45 + 0.05 * min(k, 3)) * (0.7 if dropping else 1), pan=0.35 * (-1) ** i)
-        # bass: from bar 4 a soft root on the beat; after the drop on the off-beats, pumping
-        root = ROOTS[k % 4]
-        if 4 <= k < DROP_BAR:
-            for b in range(4):
-                low.add(bar_t(k, b), bass_note(root + 12, BEAT * 0.9, 380 + 120 * (k - 4)), 0.5)
-        elif dropping:
-            for b in range(4):
-                low.add(bar_t(k, b + 0.5), bass_note(root + 12, BEAT * 0.45, 700), 0.8)
-                low.add(bar_t(k, b + 0.75), bass_note(root + (24 if b % 2 else 12), BEAT * 0.22, 700), 0.4)
-
-        # drums
-        if k == 3:                          # the map appears: a soft heartbeat kick on beats 1 and 3
+        full = k >= LIFT
+        # chords overlap the next bar by 0.9 s, so there is never a gap; brighter from the lift
+        cut = 1500 + 120 * min(k, LIFT) if not full else 2600
+        chords.add(bar_t(k), pad(ch, BAR + 1.6, cut) * env(int((BAR + 1.6) * SR), 0.35, 0.45, BAR + 0.15)[:, None], 1.0)
+        if full:      # the lower octave fills out the sound from the lift
+            chords.add(bar_t(k), pad([m - 12 for m in ch[:3]], BAR + 1.6, 1200) * env(int((BAR + 1.6) * SR), 0.3, 0.45, BAR + 0.15)[:, None], 0.8)
+        # the pulse: eighths on the chord's notes, the whole way through
+        pat = [ch[0] + 12, ch[2] + 12, ch[1] + 12, ch[3] + 12, ch[0] + 12, ch[2] + 12, ch[4] + 12, ch[3] + 12]
+        for i in range(8):
+            keys.add(bar_t(k, i * 0.5), pulse_note(pat[i], 1800 if not full else 2400), 0.9 if i % 2 == 0 else 0.6,
+                     pan=0.3 * (-1) ** i)
+        # bass: a held root, swelling over each two bars from the lift
+        if k < LIFT:
+            low.add(bar_t(k), sub(ROOTS[k % 4], BAR), 0.5 + 0.06 * k)
+        elif (k - LIFT) % 2 == 0:
+            low.add(bar_t(k), sub(ROOTS[k % 4], BAR), 1.0)
+            low.add(bar_t(k + 1), sub(ROOTS[(k + 1) % 4], BAR, swell=True), 1.0)
+        # a deep drum on beats 1 and 3 from the group screen, on every beat from the lift
+        if 4 <= k < LIFT:
             for b in (0, 2):
-                drums.add(bar_t(k, b), lowpass(kick(0.5), 1400), 1.0)
-        if k in (4, 5):                     # the build: four on the floor, filtered, claps on 2 and 4
+                drums.add(bar_t(k, b), low_drum(), 0.6)
+        elif full:
             for b in range(4):
-                drums.add(bar_t(k, b), lowpass(kick(0.75 + 0.1 * (k - 4)), 2500 + 1500 * (k - 4)), 1.0)
-                drums.add(bar_t(k, b + 0.5), hat(), 0.7 + 0.2 * (k - 4))
-            if k == 4:
-                for b in (1, 3):
-                    drums.add(bar_t(k, b), clap(), 0.55)
-        if dropping:
-            for b in range(4):
-                drums.add(bar_t(k, b), kick(1.0), 1.0)
-                drums.add(bar_t(k, b + 0.5), hat(True), 1.0, pan=0.2)
-                for s in (0.25, 0.75):
-                    drums.add(bar_t(k, b + s), hat(), 0.9, pan=-0.25)
-            for b in (1, 3):
-                drums.add(bar_t(k, b), clap(), 1.0)
-            if k % 4 == 1 and k != END_BAR - 1:   # a small clap fill into the next phrase
-                drums.add(bar_t(k, 3.5), clap(), 0.45)
-                drums.add(bar_t(k, 3.75), clap(), 0.6)
+                drums.add(bar_t(k, b), low_drum(), 0.75 if b % 2 == 0 else 0.5)
 
-    # the snare roll into the drop (bar 5): eighths, then sixteenths, then thirty-seconds, rising
-    hits = [i * 0.5 for i in range(4)] + [2 + i * 0.25 for i in range(4)] + [3 + i * 0.125 for i in range(8)]
-    for i, b in enumerate(hits):
-        drums.add(bar_t(5, b), highpass(clap(), 400 + 60 * i), 0.22 + 0.028 * i)
+    # the logo: the home chord (D) with its low octave rings out to the end
+    tail = LENGTH - bar_t(END) + 0.5
+    ring = env(int(tail * SR), 0.06, 1.1, tail - 1.6)[:, None]
+    chords.add(bar_t(END), pad(CHORDS[0], tail, 2400) * ring, 1.05)
+    chords.add(bar_t(END), pad([38, 45, 50], tail, 1100) * ring, 0.8)
+    low.add(bar_t(END), sub(38, tail - 1.6), 1.0)
+    for i, m in enumerate([74, 78, 81, 86]):
+        keys.add(bar_t(END, i * 0.5), pulse_note(m, 2600), 0.7, pan=0.3 * (-1) ** i)
+    drums.add(bar_t(END), low_drum(), 0.9)
 
-    # lead hook after the drop: four bars, played twice (the second time its last half an octave up)
-    hook = [  # (beat in the 4-bar phrase, midi, length in beats)
-        (0, 76, 1), (1, 72, 0.5), (1.5, 76, 0.5), (2, 81, 1.5), (3.5, 79, 0.5),
-        (4, 77, 1), (5, 72, 0.5), (5.5, 77, 0.5), (6, 81, 1), (7, 79, 1),
-        (8, 76, 1), (9, 72, 0.5), (9.5, 76, 0.5), (10, 79, 1.5), (11.5, 76, 0.5),
-        (12, 74, 1), (13, 71, 0.5), (13.5, 74, 0.5), (14, 79, 1), (15, 74, 1),
-    ]
-    for rep in range(2):
-        for b, m, length in hook:
-            up = 12 if rep == 1 and b >= 8 else 0
-            lead_bus.add(bar_t(DROP_BAR + rep * 4) + b * BEAT, lead(m + up, length * BEAT * 0.92), 0.8)
-
-    # effects: a whoosh down into the clouds (loudest as the map appears, about 5.5 s)
-    w = noise_sweep(3.4, 250, 4500, shape=lambda k: np.sin(np.pi * k * 0.85), level=0.3)
-    w *= (np.sin(np.pi * np.linspace(0, 1, len(w))) ** 1.5)[:, None]
-    fx.add(3.0, w)
-    # the riser over the last bar before the drop, and a sweep down after it
-    r = noise_sweep(BAR, 300, 9000, shape=lambda k: k ** 1.6, level=0.28)
-    r *= (np.linspace(0.15, 1, len(r)) ** 1.5)[:, None]
-    fx.add(bar_t(5), r)
-    down = noise_sweep(1.6, 6000, 200, shape=lambda k: k ** 0.6, level=0.2) * np.exp(-np.linspace(0, 4, int(1.6 * SR)))[:, None]
-    fx.add(bar_t(DROP_BAR), down)
-    # cymbals: on the drop, on directions (bar 8), on the ski day's phrase (bar 10, 12) and on the logo (bar 14)
-    for k, lvl in ((DROP_BAR, 1.0), (8, 0.6), (10, 0.45), (12, 0.5), (END_BAR, 1.0)):
-        fx.add(bar_t(k), crash(3.2 if k == END_BAR else 2.4), lvl)
-    for k in (DROP_BAR, END_BAR):
+    # transitions: a soft whoosh through the clouds (rising into the map, about 5.5 s), a rising swell into the cut to
+    # the crew, gentler ones into directions and the ski day, and one into the logo; each stops on its bar line
+    for start, stop, lvl in ((3.6, 5.6, 0.10), (bar_t(LIFT) - BAR, bar_t(LIFT), 0.16), (bar_t(8) - BAR / 2, bar_t(8), 0.08),
+                             (bar_t(11.5) - BAR / 2, bar_t(11.5), 0.08), (bar_t(END) - BAR, bar_t(END), 0.14)):
+        s = swell(stop - start, 300, 5000)
+        air.add(start, s * lvl)
+        # and the air settles after it rather than stopping dead
         n = int(1.2 * SR)
-        t = np.arange(n) / SR
-        boom = np.sin(2 * np.pi * np.cumsum(38 + 60 * np.exp(-t / 0.06)) / SR) * np.exp(-t / 0.45)
-        fx.add(bar_t(k), boom, 0.6)
+        after = lowpass(rng.standard_normal((n, 2)), 2500) * np.exp(-np.linspace(0, 5, n))[:, None]
+        air.add(stop, after / np.max(np.abs(after)) * lvl * 0.6)
 
-    # the logo: the last chord (C major) rings out, no beat
-    end_notes = [48, 55, 60, 64, 67, 72]
-    tail = LENGTH - bar_t(END_BAR) + 0.4
-    p = lowpass(supersaw(end_notes, tail), 4000, 2) * env(int(tail * SR), 0.01, 1.2, 0.5, 0.6, hold=tail - 1.3)[:, None]
-    pad_bus.add(bar_t(END_BAR), p, 0.75)
-    low.add(bar_t(END_BAR), bass_note(36, 1.6, 300), 0.6)
-    for i, m in enumerate([72, 76, 79, 84]):
-        pl_bus.add(bar_t(END_BAR, i * 0.5), pluck(m, 4000), 0.45, pan=0.3 * (-1) ** i)
-
-    # sidechain: chords, bass, plucks and lead dip with every kick after the drop (the "pumping")
-    t = np.arange(len(pad_bus.x)) / SR
-    duck = np.ones_like(t)
-    for k in range(DROP_BAR, END_BAR):
-        for b in range(4):
-            s = bar_t(k, b)
-            m = (t >= s) & (t < s + BEAT)
-            duck[m] *= 1 - 0.55 * np.exp(-(t[m] - s) / 0.1)
-    duck = np.convolve(duck, np.ones(96) / 96, mode='same')[:, None]   # no clicks at the dip
-
-    tonal = (reverb(pad_bus.x, 2.6, 0.35) * 0.55 + delay(pl_bus.x, BEAT * 0.75, 0.4, 0.25) * 0.5
-             + reverb(delay(lead_bus.x, BEAT * 0.75, 0.3, 0.2), 1.8, 0.25) * 0.5 + low.x * 0.8)
-    # the quiet opening is lifted so the music grows steadily into the drop rather than jumping up at it
-    tg = np.arange(len(tonal)) / SR
-    lift = np.interp(tg, [0, bar_t(4), bar_t(DROP_BAR) - 0.05, bar_t(DROP_BAR)], [2.6, 2.2, 1.5, 1.0])[:, None]
-    mix = tonal * duck * lift + reverb(drums.x, 1.0, 0.08, 7000) * 0.8 + reverb(fx.x, 2.4, 0.3) * 0.8
+    tonal = chords.x * 0.5 + keys.x * 0.16 + low.x * 0.22
+    mix = reverb(tonal, 3.2, 0.4) + reverb(air.x, 2.5, 0.4) + reverb(drums.x, 1.6, 0.15) * 0.3
     mix = mix[:N]
-    # the end fades to nothing by the last frame, and the start fades in over the first 50 ms
+    # even out the level: measure it over half a second at a time and bring every moment to the same loudness
+    # (smoothly, so it is never heard moving), except the logo's ring-out, which fades naturally at the end
+    win = int(0.5 * SR)
+    pw = np.convolve((mix ** 2).mean(1), np.ones(win) / win, mode='same')
+    level = np.sqrt(np.maximum(pw, 1e-10))
+    target = np.median(level[int(bar_t(LIFT) * SR):int(bar_t(END) * SR)])
+    gain = np.clip(target / level, 0.5, 2.5)
     tt = np.arange(N) / SR
-    fade_from = bar_t(END_BAR) + 0.8
-    mix *= np.where(tt > fade_from, np.cos(np.clip((tt - fade_from) / (LENGTH - fade_from), 0, 1) * np.pi / 2) ** 1.5, 1)[:, None]
-    mix[: int(0.05 * SR)] *= np.linspace(0, 1, int(0.05 * SR))[:, None]
-    mix = highpass(mix, 28, 2)
-    mix = np.tanh(mix / (np.max(np.abs(mix)) * 0.6)) * 0.89     # soft limiting, peaks just under full scale
+    gain = np.where(tt < bar_t(END), gain, np.interp(bar_t(END), tt, gain))
+    gain = np.convolve(gain, np.ones(SR) / SR, mode='same')          # smooth over a second
+    mix *= gain[:, None]
+    # the very end: a gentle fade over the last 1.5 s, so the last frame is silent
+    mix *= np.clip((LENGTH - tt) / 1.5, 0, 1)[:, None] ** 1.2
+    mix[: int(0.04 * SR)] *= np.linspace(0, 1, int(0.04 * SR))[:, None]
+    mix = highpass(mix, 30, 2)
+    mix = np.tanh(mix / (np.max(np.abs(mix)) * 0.85)) * 0.89
     with wave.open(out_path, 'wb') as f:
         f.setnchannels(2)
         f.setsampwidth(2)
         f.setframerate(SR)
         f.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
-    print(f'{out_path}: {N / SR:.2f} s, drop at {bar_t(DROP_BAR):.3f} s, logo chord at {bar_t(END_BAR):.2f} s')
+    print(f'{out_path}: {N / SR:.2f} s, cut to the crew at {bar_t(LIFT):.3f} s, logo at {bar_t(END):.2f} s')
 
 
 if __name__ == '__main__':
