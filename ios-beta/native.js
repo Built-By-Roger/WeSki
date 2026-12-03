@@ -5,6 +5,26 @@ import { Locator } from '../src/location.js';
 const background = registerPlugin('BackgroundGeolocation');
 /** The same file runs in the iPhone app and the Android app (ios-beta/prepare.mjs --android). */
 const ANDROID = Capacitor.getPlatform() === 'android';
+// Android 13+ keeps an app's notifications off until it asks, and the tracking plugin never asks, so the "Recording your
+// ski session" notification would not show (#278). TrackingNotice is our own small plugin (configure_android.py).
+const trackingNotice = registerPlugin('TrackingNotice');
+export const NOTIFICATIONS_OFF = 'Notifications are off for SkiWithMe, so Android shows nothing while it records in the background. Tracking still works. To see it, open Settings → Apps → SkiWithMe → Notifications.';
+let notificationsAsked;
+const notificationsOffShown = 'weski:notifOffShown';
+const notificationsAskTimeout = 30000;
+function tellNotificationsOff(notice) {
+  try {
+    if (localStorage.getItem(notificationsOffShown)) return;
+    localStorage.setItem(notificationsOffShown, '1');
+  } catch { /* storage blocked: show it */ }
+  notice(NOTIFICATIONS_OFF);
+}
+/** Asks once per app start; resolves when answered (never rejects), telling `notice` once ever if notifications stay off. */
+function askNotifications(notice) {
+  notificationsAsked ??= trackingNotice.ask().then(r => { if (r && r.enabled === false) tellNotificationsOff(notice); })
+    .catch(console.warn);
+  return notificationsAsked;
+}
 export const server = 'https://skiwithme.builtbyroger.app';
 const bundledFetch = window.fetch.bind(window);
 const remoteMaps = bundledFetch('/data/r2.json').then(r => r.json()).then(data => new Set(data.ids));
@@ -99,6 +119,8 @@ window.fetch = async function(input, options = {}) {
 
 export class PhoneLocator extends Locator {
   backgroundEnabled = false;
+  /** A one-off message for the skier (src/main.js shows it as a toast; set in ios-beta/prepare.mjs). */
+  onNotice = () => {};
   setBackground(enabled) {
     if (this.backgroundEnabled === enabled) return;
     this.backgroundEnabled = enabled;
@@ -113,7 +135,10 @@ export class PhoneLocator extends Locator {
       this.onError(error.code === 'NOT_AUTHORIZED' ? (ANDROID ? 'Location is blocked. Open Settings → Apps → SkiWithMe → Permissions → Location to enable tracking.' : 'Location is blocked. Open iPhone Settings → SkiWithMe → Location to enable tracking.') : error.message);
       if (error.code === 'NOT_AUTHORIZED') this.stop();
     };
-    token.promise = background.addWatcher({
+    // In the background on Android, ask for notifications first, so the tracking notification can show.
+    const ready = ANDROID && this.backgroundEnabled ?
+      Promise.race([askNotifications(m => this.onNotice(m)), new Promise(resolve => setTimeout(resolve, notificationsAskTimeout))]) : Promise.resolve();
+    token.promise = ready.then(() => this.watch !== token ? null : background.addWatcher({
       requestPermissions:true, stale:false, distanceFilter:2,
       ...(this.backgroundEnabled ? {backgroundMessage:'Recording your ski session'} : {})
     }, (fix, error) => {
@@ -122,7 +147,7 @@ export class PhoneLocator extends Locator {
       this.onFix({lat:fix.latitude, lon:fix.longitude, acc:fix.accuracy, alt:fix.altitude ?? NaN,
         heading:fix.bearing != null && fix.speed > 1 ? fix.bearing * Math.PI / 180 : null,
         speed:fix.speed, t:fix.time ?? Date.now()});
-    }).catch(error => { fail(error); if (this.watch === token) this.watch = null; });
+    })).catch(error => { fail(error); if (this.watch === token) this.watch = null; });
   }
   stop() {
     const token = this.watch;

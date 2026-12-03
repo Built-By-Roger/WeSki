@@ -4,7 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
 import { applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue } from './room.js';
-import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sha256, SESSION_TTL_MS, refundFromEvent } from './accounts.js';
+import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent } from './accounts.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
 import { lookUp, confirm as confirmGoogle, eventId as googleEventId } from './google.js';
@@ -20,7 +20,7 @@ import { elevationResponse } from './elevation.js';
 import { count, flush, routeKey, usageResponse, mailResponse } from './usage.js';
 // DIGEST_CRON lives in digest.js: a Worker module's named exports must be functions, classes or handlers, and
 // local workerd (wrangler dev) refuses to start on an exported string.
-import { runDigest, DIGEST_INDEX, DIGEST_CRON, isKnownResort } from './digest.js';
+import { runDigest, DIGEST_INDEX, DIGEST_CRON, SITE, isKnownResort } from './digest.js';
 import mappedPlaces from '../public/data/index.json';
 export { Accounts, ResortLog, ForecastHistory } from './stores.js';
 
@@ -135,7 +135,7 @@ async function api(request, env, url, ctx) {
   if (path === '/api/admin/usage' && method === 'GET') return usageResponse(request, url, env);
   if (path === '/api/admin/usage/mail' && method === 'POST') return mailResponse(request, env);
   if (path === '/api/weather' && method === 'GET') return weatherResponse(url, env, ctx);
-  if ((path === '/api/radar' || path === '/api/radar/img') && method === 'GET') return radarResponse(url, { count });
+  if ((path === '/api/radar' || path === '/api/radar/img' || path === '/api/radar/tile') && method === 'GET') return radarResponse(url, { count });
   if (path === '/api/elevation' && method === 'GET') return elevationResponse(url);
   const historyId = method === 'GET' && /^\/api\/history\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (historyId) return historyResponse(historyId, env);
@@ -385,6 +385,9 @@ export default {
         .catch((e) => console.error('report digest failed', e?.message || e)));
       ctx.waitUntil(refreshGoogle(env, now).then((n) => n && console.log('play subscriptions checked', n))
         .catch((e) => console.error('play subscription check failed', e?.message || e)));
+      ctx.waitUntil(sendRenewalReminders(accounts(env), env, (to, mail) => sendMail(env, to, mail), SITE, now)
+        .then((n) => n && console.log('renewal reminders sent', n))
+        .catch((e) => console.error('renewal reminders failed', e?.message || e)));
       return;
     }
     ctx.waitUntil(runEnsemble(env, now));

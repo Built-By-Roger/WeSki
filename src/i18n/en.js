@@ -1302,4 +1302,8 @@ export default {
   1800: 'No purchases to restore for this Google account.',
   1801: 'A Season Pass bought in the Android app is cancelled in Google Play → Payments & subscriptions → Subscriptions. Google keeps its payment records as the law requires.',
   1802: 'App review access',
+  1803: 'Forecast made {0} · updated hourly',
+  1804: 'Ridges block the lowest radar beams here: light snow from low clouds may not show on the live radar.',
+  1805: 'Forecast made {0}',
+  1806: 'Notifications are off for SkiWithMe, so Android shows nothing while it records in the background. Tracking still works. To see it, open Settings → Apps → SkiWithMe → Notifications.',
 };

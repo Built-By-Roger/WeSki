@@ -79,6 +79,30 @@ export function trialEmail(e) {
   return `${local || email.slice(0, at)}@${domain}`;
 }
 
+const NOT_RENEWING = new Set(['cancel', 'pause']);
+export const REMINDER_DAYS = 7;
+export const REMINDER_CAP = 50;
+export const REMINDER_PAUSE_MS = 600;
+
+const NO_CHARGE = { amount: null, currency: null };
+
+/** What Paddle will charge each renewal, before tax, in the smallest currency unit: from the subscription's
+ *  recurring_transaction_details totals when present, else its item's list price; nothing when a discount, a country
+ *  price override or a currency mismatch could make that price wrong. */
+function renewalCharge(d, prices) {
+  const totals = d.recurring_transaction_details?.totals;
+  if (totals) {
+    const amount = Number(totals.subtotal) - Number(totals.discount || 0);
+    return Number.isInteger(amount) && amount > 0 && /^[A-Z]{3}$/.test(totals.currency_code || '') ? { amount, currency: totals.currency_code } : NO_CHARGE;
+  }
+  const item = (d.items || []).find((i) => prices[i.price?.id || i.price_id]);
+  const unit = item?.price?.unit_price;
+  const amount = Number(unit?.amount) * (Number(item?.quantity) || 1);
+  if (d.discount || item?.price?.unit_price_overrides?.length || !Number.isInteger(amount) || amount <= 0) return NO_CHARGE;
+  if (!/^[A-Z]{3}$/.test(unit.currency_code || '') || unit.currency_code !== d.currency_code) return NO_CHARGE;
+  return { amount, currency: unit.currency_code };
+}
+
 /**
  * Turn one verified Paddle event into a purchase record (or null if it does not change any pass).
  * prices: {paddle price id: plan id}. Returns {id, account, plan, status, starts, ends, sub, customer, at}, where `at` is
@@ -102,7 +126,7 @@ export function purchaseFromEvent(ev, prices) {
     const status = d.status; // active, trialing, past_due, paused, canceled
     const on = status === 'active' || status === 'trialing' || status === 'past_due';
     return { id: d.id, account, plan: item, status, starts: Date.parse(d.started_at || d.created_at || ev.occurred_at),
-      ends: on && ends ? ends + GRACE_MS : Date.parse(d.canceled_at || ev.occurred_at), sub: d.id, customer: d.customer_id || null, at };
+      ends: on && ends ? ends + GRACE_MS : Date.parse(d.canceled_at || ev.occurred_at), sub: d.id, customer: d.customer_id || null, at, cancelling: NOT_RENEWING.has(d.scheduled_change?.action) ? 1 : 0, ...renewalCharge(d, prices) };
   }
   return null;
 }
@@ -174,6 +198,37 @@ export function newSignInEmail(device, at, link) {
   const text = `Your SkiWithMe account was just signed in on ${what}, on ${when}.\n\nIf that was you, there is nothing to do.\n\nIf it was not you, or you shared your sign-in code, sign out every device here (the link works for 7 days):\n${link}\n\nAn account can be signed in on 2 devices at once. To ski with friends on one pass, the Crew Season Pass covers 4 people.`;
   const html = `<p>Your SkiWithMe account was just signed in on <b>${what}</b>, on ${when}.</p><p>If that was you, there is nothing to do.</p><p>If it was not you, or you shared your sign-in code, sign out every device:</p><p><a href="${link}" style="display:inline-block;padding:12px 20px;background:#16a3a3;color:#fff;border-radius:10px;text-decoration:none;font-weight:600">Sign out everywhere</a></p><p style="color:#667">The link works for 7 days. An account can be signed in on 2 devices at once. To ski with friends on one pass, the Crew Season Pass covers 4 people.</p>`;
   return { subject: 'New sign-in to your SkiWithMe account', text, html };
+}
+
+/** The reminder emailed about REMINDER_DAYS before a website yearly pass renews. `renews`: when the next payment is taken
+ *  (a UTC date). `charge`: Paddle's recurring price {amount in the smallest unit, currency} when known, else the list price.
+ *  Paddle prices exclude tax, so the amount is always worded "plus any applicable tax". */
+export function renewalEmail(plan, renews, site, charge = null) {
+  const { name, price } = PLANS[plan];
+  const day = (t) => new Date(t).toISOString().slice(0, 10);
+  const when = day(renews), cancelBy = day(renews - 86400000);
+  const money = charge?.amount && charge?.currency && new Intl.NumberFormat('en-US', { style: 'currency', currency: charge.currency });
+  const cost = money ? money.format(charge.amount / 10 ** money.resolvedOptions().maximumFractionDigits) : `$${price.toFixed(2)}`;
+  const text = `Your SkiWithMe ${name} renews on ${when} (UTC), and ${cost} plus any applicable tax will be charged to the card you paid with. It then runs for another year.\n\nTo stop it renewing, cancel by ${cancelBy}, the day before: open the receipt email Paddle sent when you bought the pass and tap "Manage subscription". A cancelled pass keeps working until the year you paid for ends.\n\nIf you do nothing, the pass simply carries on.\n\n${site}`;
+  const html = `<p>Your SkiWithMe <b>${name}</b> renews on <b>${when}</b> (UTC), and <b>${cost}</b> plus any applicable tax will be charged to the card you paid with. It then runs for another year.</p><p>To stop it renewing, cancel by <b>${cancelBy}</b>, the day before: open the receipt email Paddle sent when you bought the pass and tap <b>Manage subscription</b>. A cancelled pass keeps working until the year you paid for ends.</p><p>If you do nothing, the pass simply carries on.</p><p><a href="${site}">Open SkiWithMe</a></p>`;
+  return { subject: `Your SkiWithMe ${name} renews on ${when}`, text, html };
+}
+
+/** Once a day: email each website yearly pass that renews within REMINDER_DAYS, once per renewal, at most REMINDER_CAP a
+ *  run, pausing between sends. Store passes (Apple, Google) are skipped: those stores send their own notices. A reminder
+ *  that fails to send is released to try again tomorrow. `send(to, mail)` returns true when the mail went out.
+ *  Returns how many were sent. */
+export async function sendRenewalReminders(stub, env, send, site, now = Date.now(), pauseMs = REMINDER_PAUSE_MS) {
+  if (!env.RESEND_API_KEY || !env.MAIL_FROM) return 0;
+  let sent = 0, released = 0;
+  for (const r of await stub.claimReminders(now, REMINDER_CAP)) {
+    if (sent + released) await new Promise((done) => setTimeout(done, pauseMs));
+    const charge = { amount: r.amount, currency: r.currency };
+    if (await send(r.email, renewalEmail(r.plan, r.renews, site, charge)).catch(() => false)) sent++;
+    else { released++; await stub.releaseReminder(r.account, r.renews, r.plan); }
+  }
+  if (sent || released) console.log('renewal reminders', { sent, released });
+  return sent;
 }
 
 export function signInEmail(link, code) {
