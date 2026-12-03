@@ -436,6 +436,13 @@ describe('the free day (#227)', () => {
 
 describe("store reviewers' sign-in (#265)", () => {
   const withEnv = (env) => new Accounts({ storage: { sql: fakeSql() } }, env);
+  it('a low draw still makes a 6-digit code, with its leading zeros, and that code signs in', async () => {
+    const a = store();
+    const start = await a.startLogin('low@example.com', 'ip', (words) => { words[0] = 42; });
+    expect(start.code).toBe('000042');
+    expect(await a.finishCode('low@example.com', '42', UA.iphone)).toBeNull();
+    expect((await a.finishCode('low@example.com', '000042', UA.iphone))?.session).toBeTruthy();
+  });
   it('the review account signs in with the fixed code; nobody else does', async () => {
     const a = withEnv({ REVIEW_EMAIL: 'Review@Example.com', REVIEW_CODE: '482913' });
     const start = await a.startLogin('review@example.com', 'ip');

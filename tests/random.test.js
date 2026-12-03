@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { randomBelow, randomChars } from '../src/random.js';
 import { isPackedCopy } from '../tools/heights_pack.mjs';
 
-const GROUP_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const SAMPLE_ALPHABET = 'abcdefg';
 const feed = (values) => { let i = 0; return (words) => { words[0] = values[i++ % values.length]; }; };
 const everyWord = (bits) => feed(Array.from({ length: 2 ** bits }, (_, i) => i));
 
@@ -37,11 +37,11 @@ describe('fair random picks', () => {
   });
 
   it('make codes of the asked length from the alphabet only', () => {
-    for (let i = 0; i < 300; i++) expect(randomChars(GROUP_ALPHABET, 6)).toMatch(/^[A-HJKMNP-Z2-9]{6}$/);
-    expect(randomChars(GROUP_ALPHABET, 6, feed([0, 31, 30, 1, 2, 3, 4]))).toBe('A9BCDE');
+    for (let i = 0; i < 300; i++) expect(randomChars(SAMPLE_ALPHABET, 6)).toMatch(/^[a-g]{6}$/);
+    expect(randomChars(SAMPLE_ALPHABET, 6, feed([0, 7, 6, 1, 2, 3, 4]))).toBe('agbcde');
     const used = new Set();
-    for (let i = 0; i < 400; i++) for (const c of randomChars(GROUP_ALPHABET, 6)) used.add(c);
-    expect([...used].sort().join('')).toBe([...GROUP_ALPHABET].sort().join(''));
+    for (let i = 0; i < 200; i++) for (const c of randomChars(SAMPLE_ALPHABET, 6)) used.add(c);
+    expect([...used].sort().join('')).toBe(SAMPLE_ALPHABET);
   });
 });
 

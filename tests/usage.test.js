@@ -119,8 +119,9 @@ describe('the whole report', () => {
     const text = withoutState(md);
     expect(text).not.toContain('<!--');
     expect(text).toContain('**Warning**: Worker requests');
-    expect(text).toContain('Limits from');
-    expect(withoutState('kept\n<!-- usage-state {"a":"<!-- usage-state -->"} -->\nalso kept')).toBe('kept\nalso kept');
+    expect(text).toBe(md.slice(0, md.lastIndexOf('<!--')));
+    expect(text.endsWith('.\n\n')).toBe(true);
+    expect(withoutState('kept\n<!-- usage-state {"a":"<!-- usage-state -->"} -->\nalso kept')).toBe('kept\n\nalso kept');
   });
 });
 

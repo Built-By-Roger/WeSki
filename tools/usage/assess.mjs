@@ -179,7 +179,8 @@ export function report(r, { title = 'Usage against plan limits' } = {}) {
 /** What the next run compares with: the level of each limit. */
 export const stateOf = (r) => ({ level: r.level, rows: Object.fromEntries(r.rows.map((x) => [x.id, x.level])) });
 export const readState = (body) => { try { return JSON.parse(/<!-- usage-state (.*?) -->/.exec(body || '')?.[1]); } catch { return null; } };
-export const withoutState = (body) => body.split('\n').filter((line) => !line.startsWith('<!-- usage-state ')).join('\n');
+// Blanks only the `<!-- usage-state` line: any other HTML comment added to the report later would reach the email.
+export const withoutState = (body) => body.split('\n').map((line) => (line.startsWith('<!-- usage-state ') ? '' : line)).join('\n');
 
 /** True when this run is worse than the stored one: the overall level rose, or any one limit rose. */
 export function gotWorse(prev, r) {

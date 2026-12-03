@@ -9,7 +9,7 @@ vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, e
 // for static files, which these tests do not ask for. The raw id is what the import resolves to when the file is missing.
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
 
-const worker = (await import('../worker/index.js')).default;
+const { default: worker, ALPHABET } = await import('../worker/index.js');
 const { ResortLog } = await import('../worker/stores.js');
 
 function fakeEnv(groups = { ABCDEF: { code: 'ABCDEF', resort: 'stowe', members: 2 } }) {
@@ -59,5 +59,22 @@ describe('guessing group codes (#223)', () => {
   it('6-character codes keep working, in either case', async () => {
     const env = fakeEnv();
     expect((await call(env, '/api/groups/AbCdEf', '1.2.3.4')).status).toBe(200);
+  });
+
+  it('a new group gets a 6-character code from the Worker\'s own alphabet, one the lookup accepts', async () => {
+    const env = fakeEnv();
+    const made = [];
+    env.GROUPS.get = (code) => ({ create: async () => made.push(code) > 0, info: async () => ({ code, resort: 'stowe', members: 1 }) });
+    expect(ALPHABET).toHaveLength(31);
+    expect(ALPHABET).not.toMatch(/[01OIL]/);
+    for (let i = 0; i < 60; i++) {
+      const res = await worker.fetch(new Request('https://app.test/api/groups', { method: 'POST', headers: { 'cf-connecting-ip': '1.2.3.4' } }), env, { waitUntil() {} });
+      expect(res.status).toBe(200);
+      const { code } = await res.json();
+      expect(code).toHaveLength(6);
+      expect([...code].every((c) => ALPHABET.includes(c))).toBe(true);
+      expect(made.at(-1)).toBe(code);
+    }
+    expect((await call(env, `/api/groups/${made[0]}`, '1.2.3.4')).status).toBe(200);
   });
 });

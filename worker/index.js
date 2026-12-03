@@ -32,7 +32,7 @@ const EXTENTS = new Map(mappedPlaces.map((p) => [p.id, p.ext]));
 // how long a mountain's public map-help counts are reused before the store is asked again
 const HEAT_CACHE_S = 300;
 
-const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O/1/I/L
+export const ALPHABET ='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O/1/I/L
 const CODE_RE = /^[A-Z2-9]{6}$/;
 
 const json = (data, status = 200) =>
