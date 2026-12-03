@@ -36,6 +36,7 @@ import * as acct from './account.js';
 import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, staleMountains, localDay, planChoices } from './passrules.js';
 import { say, setBehindInert, escapeAction, pillState } from './a11y.js';
 import { FC_SHEETS } from './forecast/sheets.js';
+import { isUprightTablet } from './tablet.js';
 import { debounce, pageRows, LIST_FIRST, LIST_STEP } from './listpage.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from './emergency.js';
 import { FEEDBACK_TAGS, FEEDBACK_LABELS, FEEDBACK_MAX_AGE_DAYS, feedbackAsked, answerFeedback, flushFeedback } from './feedback.js';
@@ -54,23 +55,33 @@ applyTheme((() => { try { return JSON.parse(localStorage.getItem('weski:theme'))
  * viewport that is one status bar shorter than the screen, which left an unused strip at
  * the bottom; in that mode the real height is the screen's.
  */
-// On a computer or a tablet the app is shown as a phone-sized column (see "Phone shape" in styles.css).
+// On a computer the app is shown as a phone-sized column (see "Phone shape" in styles.css). A tablet held upright
+// (a touch screen 600 px or more across, no mouse) fills its screen instead, with panels kept to a readable width
+// (html.tablet, "Tablets" in styles.css). A tablet turned sideways keeps the column; the iPad app stays upright, and
+// Android tablets on Android 16 may rotate. The decision uses the device's screen, not the page size, so an
+// on-screen keyboard shrinking the page cannot flip it; it is re-read only when the screen turns.
+let tablet = isUprightTablet(window);
 const COLUMN = window.matchMedia('(min-width: 600px) and (min-height: 541px), (min-width: 600px) and (hover: hover) and (pointer: fine)');
+/** Whether the app is drawn as the phone-sized column (computers, tablets turned sideways). */
+const column = () => COLUMN.matches && !tablet;
 /** Panels that list results as you type: they keep one height while typing (see fitSheetToKeyboard). */
 const LIST_SHEETS = new Set(['search', 'fcadd', 'closures']);
 function fitScreen() {
   if (window.visualViewport && window.visualViewport.scale > 1.01) return;
   const portrait = window.innerHeight >= window.innerWidth;
-  const h = COLUMN.matches ? Math.min(window.innerHeight - 32, 932)
+  document.documentElement.classList.toggle('tablet', tablet);
+  const h = column() ? Math.min(window.innerHeight - 32, 932)
     : navigator.standalone === true && portrait ? Math.max(window.innerHeight, screen.height) : window.innerHeight;
   document.documentElement.style.setProperty('--app-h', h + 'px');
 }
 COLUMN.addEventListener?.('change', fitScreen);
+function screenTurned() { tablet = isUprightTablet(window); fitScreen(); }
+screen.orientation?.addEventListener?.('change', screenTurned);
 // Turned sideways, a phone shows "turn your phone upright" (iPhones cannot lock the page upright).
 screen.orientation?.lock?.('portrait').catch(() => {});
 fitScreen();
 window.addEventListener('resize', fitScreen);
-window.addEventListener('orientationchange', () => setTimeout(fitScreen, 250));
+window.addEventListener('orientationchange', () => setTimeout(screenTurned, 250));
 // kept for this visit only (a reload keeps it, closing the app ends it)
 // The two testing switches (simulated location, simulate free tier) exist only on the preview and in local
 // development, never on the live site or in the iPhone app (owner, 2026-11-26). The preview build sets VITE_TEST_TOOLS.
@@ -1179,7 +1190,7 @@ function unscrollPage() {
  *  (It used to shrink to the part above the keyboard and grow back when the keyboard closed: a jolt, owner 2026-11-24.) */
 function fitStartToKeyboard() {
   const p = $('#start-panel'), vv = window.visualViewport;
-  const typing = !!vv && document.activeElement === $('#f-resort') && !COLUMN.matches;
+  const typing = !!vv && document.activeElement === $('#f-resort') && !column();
   const kb = typing && window.innerHeight - vv.height > 120;   // a keyboard, not just the browser's bars moving
   p.classList.toggle('kb', kb);
   if (kb) p.style.setProperty('--kb-cover', Math.max(0, Math.round(p.getBoundingClientRect().bottom - (vv.offsetTop + vv.height))) + 'px');
@@ -1199,7 +1210,7 @@ function sheetField() {
 /** While the on-screen keyboard is up and a panel field has focus, keep that field and the content above the keyboard. */
 function fitSheetToKeyboard() {
   const sh = $('#sheet'), vv = window.visualViewport, f = sheetField();
-  const kb = !!vv && !!f && !COLUMN.matches && !sh.classList.contains('hidden') && window.innerHeight - vv.height > 120;
+  const kb = !!vv && !!f && !column() && !sh.classList.contains('hidden') && window.innerHeight - vv.height > 120;
   sh.classList.toggle('kb', kb);
   if (!kb) { sh.style.removeProperty('--kb-cover'); return; }
   const seen = vv.offsetTop + vv.height;                         // bottom of the part of the screen the keyboard leaves
