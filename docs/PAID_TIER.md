@@ -260,7 +260,9 @@ Paddle customer-portal screen). It runs in the daily timer (`sendRenewalReminder
   `cancelling = 0` and would still get a reminder (a pause or cancel is recorded only from the next `subscription.*` message).
 - The 7-day notice is the constant `REMINDER_DAYS` in `worker/accounts.js`. The owner should confirm it against US state
   auto-renewal rules and Paddle's own renewal notices before launch. Each run sends at most `REMINDER_CAP` (50), 600 ms apart.
-- Not checked against real Paddle yet: `cancelling` is read from `scheduled_change.action` in Paddle's
+- Not checked against real Paddle yet: the renewal price (`recurring_transaction_details.totals`, else the item's
+  `unit_price`, stored only when there is no discount, no country override and the currencies match; otherwise the email
+  uses the `PLANS` price) must be confirmed in the sandbox, as must `cancelling` is read from `scheduled_change.action` in Paddle's
   `subscription.updated` message; confirm with a sandbox cancellation before launch.
 
 ## What the owner must do before turning the paywall on

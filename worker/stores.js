@@ -72,6 +72,7 @@ export class Accounts extends DurableObject {
     for (const col of ['renew_amount INTEGER', 'renew_currency TEXT']) {
       if (!this.rows('PRAGMA table_info(purchases)').some((c) => c.name === col.split(' ')[0])) this.sql.exec(`ALTER TABLE purchases ADD COLUMN ${col}`);
     }
+    if (this.rows('PRAGMA table_info(reminders)').length && !this.rows('PRAGMA table_info(reminders)').some((c) => c.name === 'plan')) this.sql.exec('DROP TABLE reminders');
     this.sql.exec('CREATE TABLE IF NOT EXISTS reminders (account TEXT, renews INTEGER, plan TEXT, at INTEGER, PRIMARY KEY (account, renews, plan))');
   }
 
@@ -442,8 +443,9 @@ export class Accounts extends DurableObject {
         AND NOT EXISTS (SELECT 1 FROM reminders r WHERE r.account = p.account AND r.renews = p.ends - ? AND r.plan = p.plan)
       ORDER BY p.ends`,
     GRACE_MS, GRACE_MS, now, GRACE_MS, now + REMINDER_DAYS * 864e5, GRACE_MS)
-      .filter((r) => PLANS[r.plan]?.renews && !this.isComp(r.email) && !this.isReview(r.email))
-      .slice(0, limit);
+      .filter((r) => PLANS[r.plan]?.renews && !this.isComp(r.email) && !this.isReview(r.email));
+    if (due.length > limit) console.warn('renewal reminders over the cap', { due: due.length, limit });
+    due.length = Math.min(due.length, limit);
     for (const r of due) this.sql.exec('INSERT OR IGNORE INTO reminders VALUES (?, ?, ?, ?)', r.account, r.renews, r.plan, now);
     return due;
   }

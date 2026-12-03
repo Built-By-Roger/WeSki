@@ -79,24 +79,35 @@ export function trialEmail(e) {
   return `${local || email.slice(0, at)}@${domain}`;
 }
 
-/**
- * Turn one verified Paddle event into a purchase record (or null if it does not change any pass).
- * prices: {paddle price id: plan id}. Returns {id, account, plan, status, starts, ends, sub, customer, at}, where `at` is
- * when Paddle says the event happened (its messages can arrive out of order, and failed ones are sent again later).
- */
 const NOT_RENEWING = new Set(['cancel', 'pause']);
 export const REMINDER_DAYS = 7;
 export const REMINDER_CAP = 50;
 export const REMINDER_PAUSE_MS = 600;
 
+const NO_CHARGE = { amount: null, currency: null };
+
+/** What Paddle will charge each renewal, before tax, in the smallest currency unit: from the subscription's
+ *  recurring_transaction_details totals when present, else its item's list price; nothing when a discount, a country
+ *  price override or a currency mismatch could make that price wrong. */
 function renewalCharge(d, prices) {
+  const totals = d.recurring_transaction_details?.totals;
+  if (totals) {
+    const amount = Number(totals.subtotal) - Number(totals.discount || 0);
+    return Number.isInteger(amount) && amount > 0 && /^[A-Z]{3}$/.test(totals.currency_code || '') ? { amount, currency: totals.currency_code } : NO_CHARGE;
+  }
   const item = (d.items || []).find((i) => prices[i.price?.id || i.price_id]);
   const unit = item?.price?.unit_price;
-  const amount = Number(unit?.amount);
-  if (!Number.isInteger(amount) || amount <= 0 || !/^[A-Z]{3}$/.test(unit?.currency_code || '')) return { amount: null, currency: null };
-  return { amount: amount * (Number(item.quantity) || 1), currency: unit.currency_code };
+  const amount = Number(unit?.amount) * (Number(item?.quantity) || 1);
+  if (d.discount || item?.price?.unit_price_overrides?.length || !Number.isInteger(amount) || amount <= 0) return NO_CHARGE;
+  if (!/^[A-Z]{3}$/.test(unit.currency_code || '') || unit.currency_code !== d.currency_code) return NO_CHARGE;
+  return { amount, currency: unit.currency_code };
 }
 
+/**
+ * Turn one verified Paddle event into a purchase record (or null if it does not change any pass).
+ * prices: {paddle price id: plan id}. Returns {id, account, plan, status, starts, ends, sub, customer, at}, where `at` is
+ * when Paddle says the event happened (its messages can arrive out of order, and failed ones are sent again later).
+ */
 export function purchaseFromEvent(ev, prices) {
   const d = ev?.data;
   if (!d) return null;
@@ -196,9 +207,8 @@ export function renewalEmail(plan, renews, site, charge = null) {
   const { name, price } = PLANS[plan];
   const day = (t) => new Date(t).toISOString().slice(0, 10);
   const when = day(renews), cancelBy = day(renews - 86400000);
-  const cost = charge?.amount && charge?.currency
-    ? new Intl.NumberFormat('en-US', { style: 'currency', currency: charge.currency }).format(charge.amount / 100)
-    : `$${price.toFixed(2)}`;
+  const money = charge?.amount && charge?.currency && new Intl.NumberFormat('en-US', { style: 'currency', currency: charge.currency });
+  const cost = money ? money.format(charge.amount / 10 ** money.resolvedOptions().maximumFractionDigits) : `$${price.toFixed(2)}`;
   const text = `Your SkiWithMe ${name} renews on ${when} (UTC), and ${cost} plus any applicable tax will be charged to the card you paid with. It then runs for another year.\n\nTo stop it renewing, cancel by ${cancelBy}, the day before: open the receipt email Paddle sent when you bought the pass and tap "Manage subscription". A cancelled pass keeps working until the year you paid for ends.\n\nIf you do nothing, the pass simply carries on.\n\n${site}`;
   const html = `<p>Your SkiWithMe <b>${name}</b> renews on <b>${when}</b> (UTC), and <b>${cost}</b> plus any applicable tax will be charged to the card you paid with. It then runs for another year.</p><p>To stop it renewing, cancel by <b>${cancelBy}</b>, the day before: open the receipt email Paddle sent when you bought the pass and tap <b>Manage subscription</b>. A cancelled pass keeps working until the year you paid for ends.</p><p>If you do nothing, the pass simply carries on.</p><p><a href="${site}">Open SkiWithMe</a></p>`;
   return { subject: `Your SkiWithMe ${name} renews on ${when}`, text, html };

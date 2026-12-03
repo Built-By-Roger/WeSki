@@ -18,7 +18,7 @@ function fakeSql() {
     exec(q, ...args) {
       if (!args.length && (q.match(/;/g) || []).length > 1) { db.exec(q); return []; }
       const st = db.prepare(q);
-      return /^\s*SELECT/i.test(q) ? st.all(...args) : (st.run(...args), []);
+      return /^\s*(SELECT|PRAGMA)/i.test(q) ? st.all(...args) : (st.run(...args), []);
     },
   };
 }
@@ -589,7 +589,7 @@ describe('renewal reminders (#118)', () => {
     rev.a.applyPurchase('ev1', paddle(rev.id));
     expect(rev.a.claimReminders()).toEqual([]);
   });
-  const event = (scheduled, extra = {}) => ({ event_type: 'subscription.updated', data: { id: 'sub_1', status: 'active', scheduled_change: scheduled, current_billing_period: { ends_at: '2027-12-01T00:00:00Z' }, custom_data: { account: 'a1' }, items: [{ quantity: 1, price: { id: 'pri_s', unit_price: { amount: '1999', currency_code: 'EUR' } } }], ...extra } });
+  const event = (scheduled, extra = {}) => ({ event_type: 'subscription.updated', data: { id: 'sub_1', status: 'active', currency_code: 'EUR', scheduled_change: scheduled, current_billing_period: { ends_at: '2027-12-01T00:00:00Z' }, custom_data: { account: 'a1' }, items: [{ quantity: 1, price: { id: 'pri_s', unit_price: { amount: '1999', currency_code: 'EUR' } } }], ...extra } });
   it('cancel then resume: no reminder while the cancel is scheduled, one once it is lifted', async () => {
     const { a, id } = await setup();
     const row = (ev) => ({ ...purchaseFromEvent(ev, { pri_s: 'season' }), account: id, ends: renewIn(7) - 1000 });
@@ -609,6 +609,31 @@ describe('renewal reminders (#118)', () => {
     const mail = renewalEmail('season', Date.now() + 7 * D, 'https://x.test', r);
     expect(mail.text).toContain('€19.99 plus any applicable tax will be charged');
     expect(renewalEmail('season', Date.now() + 7 * D, 'https://x.test').text).toContain('$24.99 plus any applicable tax will be charged');
+  });
+  const charge = (extra, unit) => purchaseFromEvent(event(null, { ...extra, items: [{ quantity: extra.quantity ?? 1, price: { id: 'pri_s', unit_price: { amount: '1999', currency_code: 'EUR', ...unit }, ...extra.price } }] }), { pri_s: 'season' });
+  it('multiplies by quantity, and counts decimals per currency (JPY has none, KWD has three)', () => {
+    expect(charge({ quantity: 2 })).toMatchObject({ amount: 3998, currency: 'EUR' });
+    const yen = charge({ currency_code: 'JPY' }, { amount: '3500', currency_code: 'JPY' });
+    expect(renewalEmail('season', Date.now() + 7 * D, 'x', yen).text).toMatch(/¥3,500 plus any applicable tax/);
+    const dinar = charge({ currency_code: 'KWD' }, { amount: '7500', currency_code: 'KWD' });
+    expect(renewalEmail('season', Date.now() + 7 * D, 'x', dinar).text).toContain('7.500');
+  });
+  it('stores no amount for a bad amount, a currency mismatch, a discount or a country override', () => {
+    const none = { amount: null, currency: null };
+    expect(charge({}, { amount: 'abc' })).toMatchObject(none);
+    expect(charge({ currency_code: 'USD' })).toMatchObject(none);
+    expect(charge({ discount: { id: 'dsc_1' } })).toMatchObject(none);
+    expect(charge({ price: { unit_price_overrides: [{ country_codes: ['DE'], unit_price: { amount: '1', currency_code: 'EUR' } }] } })).toMatchObject(none);
+    expect(renewalEmail('season', Date.now() + 7 * D, 'x', none).text).toContain('$24.99 plus any applicable tax');
+  });
+  it('prefers the recurring totals when Paddle sends them, less any discount', () => {
+    const ev = event(null, { recurring_transaction_details: { totals: { subtotal: '2000', discount: '500', currency_code: 'EUR' } } });
+    expect(purchaseFromEvent(ev, { pri_s: 'season' })).toMatchObject({ amount: 1500, currency: 'EUR' });
+  });
+  it('a reminders table from before plans were added is rebuilt', () => {
+    const sql = fakeSql();
+    sql.exec('CREATE TABLE reminders (account TEXT, renews INTEGER, at INTEGER, PRIMARY KEY (account, renews))');
+    expect(new Accounts({ storage: { sql } }, {}).rows('PRAGMA table_info(reminders)').map((c) => c.name)).toContain('plan');
   });
   it('a Season to Crew upgrade in the window gets its own reminder', async () => {
     const { a, id } = await setup();
