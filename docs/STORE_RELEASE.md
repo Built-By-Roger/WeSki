@@ -113,18 +113,19 @@ make them again with the commands at the top of `video.mjs`):
   unlisted, not age-restricted, ads off) and paste the link in Play Console → Store listing → Video. Google's rules: no
   prices, "free", "best" or "download now" in the video; it has none.
 
-Script (owner approved 2026-12-02, revised the same day after their review), about 30 s with each caption held long
-enough to read: the app's start screen dives into Stowe and rests on the whole mountain for a moment (no caption);
+Script (owner approved 2026-12-02, revised after their reviews on 2026-12-02 and 12-03), about 30 s with each caption
+held long enough to read: the app's start screen; Stowe is picked, the globe turns to it, Ski Here, and the dive rests on
+the whole mountain for a moment (no caption, about 7.8 s);
 "Start a group in seconds": a group is created, its code appears and Maya, Sam and Jo join; a hard cut on the music's
 drop to "See your whole crew, live", the crew on the 3D map (4 s); "Find them in seconds": tapping Maya, then
 "Directions at your level" while skiing the blue route to her; "Your ski day, tracked": skiing down from the gondola
-while the Stats panel counts speed, vertical and runs live (the app's clock runs three times faster there so the numbers
-visibly move, and the panel is shown at the app's shorter panel height so the run shows above it); the end card on the
+at real speed (pushing off to about 27 mph) while the Stats panel counts speed, vertical and distance live, with a
+smoothed follow camera (the panel is shown at the app's shorter panel height so the run shows above it); the end card on the
 music's last bar: the logo, SkiWithMe and "Your mountain. Your crew." (no store names, prices or "download now", as both
 stores ask). Every frame is the real app, taken one frame at a time on a fake clock so movement is smooth; the skiers are
 made up. The music is the owner's own track (cleared for use), lengthened by `tools/store/video_music.py` to fit: its
-louder section is repeated in whole bars, each join matched on the waveform, so the drop lands on the cut to the live
-map and the final bar on the end card. Scene lengths are whole bars of the music.
+bars are repeated (one bar of the build, so the drop moves to 11.6 s, and loud bars), each join matched on the
+waveform, so the drop lands on the cut to the live map and the final bar on the end card. Scene lengths are whole bars of the music.
 It was made in a desktop browser at phone size, not on a phone.
 
 ## What both stores ask about data

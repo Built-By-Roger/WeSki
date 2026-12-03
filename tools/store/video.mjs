@@ -27,8 +27,9 @@ const ORIGIN = process.env.SHOTS_ORIGIN || 'http://localhost:5311', GROUPS = pro
 const LIVE = process.env.SHOTS_LIVE || 'https://skiwithme.cjmcg10.workers.dev';
 export const FPS = 30, EXTRA = 10, BAR = 1.924;
 export const W = 443, H = 960, SCALE = 2;          // 886 x 1920: Apple's app preview size for 6.9" and 6.5" iPhones
-/** Where the music's drop falls (seconds); the scene that starts there cuts in hard, on the beat. */
-export const DROP = 5 * BAR + 0.073;
+/** Where the music's drop falls in the video (seconds; tools/store/video_music.py plays one bar of the build twice, so
+ *  it is a bar later than in the track); the scene that starts there cuts in hard, on the beat. */
+export const DROP = 6 * BAR + 0.073;
 const bars = (n) => Math.round(n * BAR * FPS);
 /**
  * Frames each scene fills (whole bars, so the cuts land on the music's bar lines), the time on its clock, and its
@@ -38,11 +39,11 @@ export const SCENES = {
   open: { frames: Math.round((DROP - 2 * BAR) * FPS), at: '08:58', caps: [] },
   group: { frames: bars(2), at: '09:02', caps: [{ caption: 'Start a group *in seconds*', sub: 'Share the code, your crew joins', pos: 'top', shade: 520 }] },
   crew: { frames: bars(2), at: '10:24', cut: true, caps: [{ caption: 'See your whole crew, *live*', sub: 'Everyone on one 3D map', pos: 'bottom' }] },
-  friend: { frames: bars(4), at: '11:41', caps: [
-    { caption: 'Find them *in seconds*', sub: 'Tap a friend to see where they are', pos: 'top', to: bars(2) - 6 },
-    { caption: 'Directions at *your level*', sub: 'Blue runs only? It keeps you on them', pos: 'bottom', from: bars(2) + 2 }] },
-  // pace: the app's clock runs this many times faster than the video, so a run's numbers visibly count up
-  stats: { frames: bars(3), at: '12:20', pace: 3, caps: [{ caption: 'Your ski day, *tracked*', sub: 'Speed, vertical and every run as you ski', pos: 'top', shade: 560 }] },
+  friend: { frames: bars(3.5), at: '11:41', caps: [
+    { caption: 'Find them *in seconds*', sub: 'Tap a friend to see where they are', pos: 'top', to: 92 },
+    { caption: 'Directions at *your level*', sub: 'Blue runs only? It keeps you on them', pos: 'bottom', from: 98 }] },
+  // gps: you move every frame (not every third), so the follow camera stays smooth
+  stats: { frames: bars(2.5), at: '12:20', gps: 1, caps: [{ caption: 'Your ski day, *tracked*', sub: 'Speed, vertical and every run as you ski', pos: 'top', shade: 560 }] },
 };
 /** The end card (drawn by video_compose.mjs): the last bar of the music and its ring-out. */
 export const END_FRAMES = Math.round(29.8 * FPS) - Object.values(SCENES).reduce((n, s) => n + s.frames, 0);
@@ -108,14 +109,14 @@ async function gpsOn(c, p) {
   await c.page.waitForTimeout(800);
 }
 /** Look at a map point from a direction (map metres), dist metres away, pitch degrees above the horizon. */
-async function view(page, [tx, ty, dist, ax, ay, pitch]) {
-  await page.evaluate(([tx, ty, dist, ax, ay, pitch]) => {
+async function view(page, [tx, ty, dist, ax, ay, pitch], height = null) {
+  await page.evaluate(([tx, ty, dist, ax, ay, pitch, height]) => {
     const m = window.__map, c = m.controls, t = m.world(tx, ty, 0);
-    t.y = m.groundY(t.x, t.z);
+    t.y = height ?? m.groundY(t.x, t.z);
     const a = m.world(tx + ax, ty + ay, 0), dx = a.x - t.x, dz = a.z - t.z, L = Math.hypot(dx, dz);
     const r = Math.cos((pitch * Math.PI) / 180) * dist, h = Math.sin((pitch * Math.PI) / 180) * dist;
     c.target.copy(t); m.cam3.position.set(t.x + (dx / L) * r, t.y + h, t.z + (dz / L) * r); c.update(); m.needsRender = true;
-  }, [tx, ty, dist, ax, ay, pitch]);
+  }, [tx, ty, dist, ax, ay, pitch, height]);
 }
 /** A camera move: [target x, y, distance, compass angle of the camera from the target (degrees), pitch]. */
 const camAt = ([x, y, d, ang, pitch]) => [x, y, d, Math.sin((ang * Math.PI) / 180) * 500, Math.cos((ang * Math.PI) / 180) * 500, pitch];
@@ -160,10 +161,10 @@ async function record(c, fr, plan, step = async () => {}) {
   const started = Date.now();
   for (let f = 0; f < n; f++) {
     const t = f / FPS;
-    if (plan.you && f % 3 === 0) await where(c, plan.you.pos(t));
+    if (plan.you && f % (SCENES[c.scene].gps || 3) === 0) await where(c, plan.you.pos(t));
     if (f % 2 === 0) for (const k of Object.keys(fr)) if (plan[k]) fr[k].at(plan[k].pos(t), { speed: plan[k].speed, lift: plan[k].kind === 'lift' });
     await step(f, t);
-    await c.page.clock.runFor((1000 / FPS) * (SCENES[c.scene].pace || 1));
+    await c.page.clock.runFor(1000 / FPS);
     await c.page.screenshot({ path: path.join(dir, `${String(f).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 94 });
   }
   const time = await c.page.evaluate(() => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/ ?[AP]M$/, ''));
@@ -182,13 +183,17 @@ const SCENE_RUN = {
     await where(c, route('trail', 'Lower West Run', { from: 150, speed: 0 }).pos(0));
     await c.page.waitForSelector('[data-act="pick-resort"][data-id="stowe"]', { timeout: 60000 });
     await c.page.waitForTimeout(12000);
+    let gps = false;
     await record(c, {}, {}, async (f) => {
-      if (f === 8) await tapEl(c, f, '[data-act="pick-resort"][data-id="stowe"]');
-      if (f === 24) await tapEl(c, f, '[data-act="ski-here"][data-id="stowe"]');
+      // a moment on the start screen, Stowe; the globe turns to it, then Ski Here
+      if (f === 38) await tapEl(c, f, '[data-act="pick-resort"][data-id="stowe"]');
+      if (f === 88) await tapEl(c, f, '[data-act="ski-here"][data-id="stowe"]');
       // as the map's buttons come in, the location button turns GPS on (the pill shows the elevation instead of
       // "GPS off"); the scene stays on the whole mountain rather than gliding in to you
-      if (f === 139) await tapEl(c, f, '#elev');
-      if (f >= 139) await c.page.evaluate(() => { window.__map.camGo = null; });
+      if (!gps && f > 100 && await c.page.evaluate(() => !document.body.classList.contains('flying') && !!document.querySelector('#elev')?.offsetParent)) {
+        gps = true; await tapEl(c, f, '#elev');
+      }
+      if (gps) await c.page.evaluate(() => { window.__map.camGo = null; });
     });
     await done(c);
   },
@@ -234,7 +239,7 @@ const SCENE_RUN = {
     const way = []; for (let k = 0; k < res.pts.length; k += 2) way.push([res.pts[k], res.pts[k + 1]]);
     const L = way.slice(1).reduce((n, p, i) => n + Math.hypot(p[0] - way[i][0], p[1] - way[i][1]), 0);
     // you stand at the top while asking, then ski the route: the last stretch stops a few metres short of Maya
-    const d0 = Math.max(0, L - 150), go = Math.round(SCENES.friend.frames * 0.5), land = SCENES.friend.frames - 18;
+    const d0 = Math.max(0, L - 70), go = 76, land = SCENES.friend.frames - 16;
     const youAt = (t) => { const f = t * FPS, k = f <= go ? 0 : f >= land ? 1 : (f - go) / (land - go); return alongLine(way, d0 + (L - 6 - d0) * (k * k * (3 - 2 * k))); };
     const plan = {
       you: { kind: 'trail', speed: 0, pos: youAt },
@@ -270,8 +275,8 @@ const SCENE_RUN = {
     const top = resort.pois.find((p) => p.name === 'Gondola Skyride (top)'), base = resort.pois.find((p) => p.name === 'Gondola Skyride (base)');
     const res = new Router(resort).route({ x: top.x, y: top.y }, { x: base.x, y: base.y }, { maxDiff: 1 });
     const way = []; for (let k = 0; k < res.pts.length; k += 2) way.push([res.pts[k], res.pts[k + 1]]);
-    const pace = SCENES.stats.pace, v = 11;
-    const youAt = (t) => { const T = Math.max(0, t) * pace; return alongLine(way, 60 + v * T + 9 * Math.sin(T * 0.35)); };
+    // real speed: standing for a moment, pushing off and building to about 27 mph (12 m/s) over two seconds
+    const youAt = (t) => { const T = Math.max(0, t - 0.4); return alongLine(way, 60 + (T < 2 ? 3 * T * T : 12 + 12 * (T - 2))); };
     await tapFixes(c.page);
     await gpsOn(c, morning[0]);
     await c.page.click('#tabs [data-tab="track"]'); await c.page.waitForTimeout(800);
@@ -280,19 +285,24 @@ const SCENE_RUN = {
     // the walk over to the top of the run, then a few seconds standing there
     for (let i = 0; i < 6; i++) { tt += 4000; await c.page.clock.setSystemTime(tt); await where(c, youAt(-1)); await c.page.waitForTimeout(40); }
     await c.page.waitForTimeout(1500);
-    const plan = { you: { kind: 'trail', speed: v, pos: youAt } };
-    const camOf = (f) => { const p = youAt(f / FPS), b = youAt(f / FPS - 0.6); const h = (Math.atan2(p.x - b.x, p.y - b.y) * 180) / Math.PI;
-      return [p.x, p.y, 520, h + 180 + 12, 30]; };
+    const plan = { you: { kind: 'trail', speed: 12, pos: youAt } };
+    // the camera follows from behind: its direction looks along the next 40 m of the run (not the skier's every turn)
+    const camOf = (f) => { const p = youAt(f / FPS), d = alongLine(way, 60 + 12 * Math.max(0, f / FPS - 0.4) + 40), h = (Math.atan2(d.x - p.x, d.y - p.y) * 180) / Math.PI;
+      return [p.x, p.y, 430, h + 180 + 12, 30]; };
     const cams = []; for (let f = 0; f < SCENES.stats.frames + EXTRA; f++) cams.push(camOf(f));
     for (let i = 1; i < cams.length; i++) cams[i][3] = cams[i - 1][3] + ((((cams[i][3] - cams[i - 1][3]) % 360) + 540) % 360) - 180;   // no jumps at ±180°
-    // smooth the camera's direction over a second so it never swings with the run's bends
-    const smooth = cams.map((_, i) => { const w = cams.slice(Math.max(0, i - 30), i + 30); return cams[i].map((x, j) => (j === 3 ? w.reduce((n, q) => n + q[3], 0) / w.length : x)); });
+    // smooth the camera's direction over three seconds so it never swings with the run's bends
+    const avg = (arr, i, r) => { const w = arr.slice(Math.max(0, i - r), i + r + 1); return w.reduce((n, q) => n + q, 0) / w.length; };
+    const heads = cams.map((q) => q[3]), smooth = cams.map((q, i) => [q[0], q[1], q[2], avg(heads, i, 45), q[4]]);
+    // and its height over a second: the ground under the skier is bumpy, the camera should not be
+    const ground = await c.page.evaluate((pts) => pts.map(([x, y]) => { const m = window.__map, t = m.world(x, y, 0); return m.groundY(t.x, t.z); }), smooth.map((q) => [q[0], q[1]]));
+    const heights = ground.map((_, i) => avg(ground, i, 30));
     // the Stats panel at the app's shorter panel height, so the run shows above it
     await c.page.addStyleTag({ content: '#sheet { max-height: calc(var(--app-h) * .46) !important; }' });
     // and the camera's picture moved up to match: you sit in the middle of the map left above the panel
     await c.page.evaluate(() => { const m = window.__map, w = window.innerWidth, h = window.innerHeight; m.cam3.setViewOffset(w, h, 0, h * 0.15, w, h); m.cam3.updateProjectionMatrix(); });
-    await view(c.page, camAt(smooth[0]));
-    await record(c, {}, plan, async (f) => view(c.page, camAt(smooth[f])));
+    await view(c.page, camAt(smooth[0]), heights[0]);
+    await record(c, {}, plan, async (f) => view(c.page, camAt(smooth[f]), heights[f]));
     await done(c);
   },
 };

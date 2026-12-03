@@ -1,13 +1,13 @@
-"""The store video's music: the owner's track (design/store/music.m4a, 17.6 s, cleared for use) lengthened to the
-video by repeating its loud part, two bars at a time, so it still ends on its own last bar.
+"""The store video's music: the owner's track (design/store/music.m4a, 17.6 s, cleared for use) fitted to the video
+by repeating bars, so it still ends on its own last bar.
 
     python3 tools/store/video_music.py design/store/music.m4a design/store/.video/music.wav
 
 The track: a quiet build, the drop at 9.693 s, a loud part whose bars are 1.924 s long (measured: the loudness repeats
-best every 3.848 s, two bars), and a last bar from 15.465 s that rings out. The result plays the track to the end of
-its third loud bar, goes back two bars twice, then plays on to the end: 28.85 s, with the drop where it was and the
-last bar at 27.01 s, where the video's end card comes in (tools/store/video.mjs). Each join is lined up to the sample
-by matching the waveform, with a 30 ms cross-fade.
+best every 3.848 s, two bars), and a last bar from 15.465 s that rings out. The result (PARTS) plays one quiet bar twice,
+so the intro is a bar longer and the drop falls at 11.617 s, on the cut to the crew; then the loud part is played with
+bars repeated to 8 loud bars, so the last bar starts at 27.01 s, where the video's end card comes in
+(tools/store/video.mjs). Each join is lined up to the sample by matching the waveform, with a 30 ms cross-fade.
 """
 import subprocess
 import sys
@@ -17,6 +17,10 @@ import wave
 import numpy as np
 
 DROP, BAR = 9.693, 1.924
+# (from, to) in the track, played one after another: bar 3 of the build twice; the loud part's bars 1-3, 3, 2-3, 2-3
+# and the last bar to the end
+PARTS = [(0, DROP - 2 * BAR), (DROP - 3 * BAR, DROP + 3 * BAR), (DROP + 2 * BAR, DROP + 3 * BAR),
+         (DROP + BAR, DROP + 3 * BAR), (DROP + BAR, None)]
 
 
 def load(path):
@@ -42,21 +46,23 @@ def main(src, out):
                 best, off = v, o
         return int(back * sr) + off
 
-    cut, back = DROP + 3 * BAR, DROP + BAR
-    j = lined_up(cut, back)
-    head, loop, tail = a[:int(cut * sr) + x], a[j:int(cut * sr) + x], a[j:]
     ramp = np.linspace(0, 1, x)[:, None]
 
     def join(p, q):
         return np.concatenate([p[:-x], p[-x:] * (1 - ramp) + q[:x] * ramp, q[x:]])
 
-    music = join(join(join(head, loop), loop), tail)
+    music, end = None, None
+    for start, stop in PARTS:
+        s0 = 0 if music is None else lined_up(end, start)
+        piece = a[s0:int(stop * sr) + x] if stop is not None else a[s0:]
+        music = piece if music is None else join(music, piece)
+        end = stop
     with wave.open(out, 'wb') as w:
         w.setnchannels(2)
         w.setsampwidth(2)
         w.setframerate(sr)
         w.writeframes(np.clip(music, -32768, 32767).astype(np.int16).tobytes())
-    print(f'{out}: {len(music) / sr:.2f} s, drop at {DROP} s, last bar at {cut + 3 * (cut - back):.2f} s')
+    print(f'{out}: {len(music) / sr:.2f} s, drop at {DROP + BAR:.3f} s, last bar at {DROP + BAR + 8 * BAR:.2f} s')
 
 
 if __name__ == '__main__':
