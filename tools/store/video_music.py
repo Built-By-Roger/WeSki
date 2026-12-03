@@ -1,25 +1,25 @@
 """The store video's music, made from scratch by this script (no recording or sample is used, so nothing needs
-clearing), in the style of the owner's first track: calm and spacious, one held D chord of soft, slightly detuned
-tones, a deep bass note that swells in every two bars and dies away, bell-like chimes, airy whooshes on the bar lines,
-and a high shimmering chord that comes in at the climax and holds to the end. No drums. Written to the video's own
-timeline:
+clearing), modelled closely on the owner's reference track (design/store/music.m4a): a quiet, airy D chord of pure
+tones, each note a pair a few cents apart so it breathes slowly in time with the bars, a strong low D underneath, and
+only a few sharp accents standing out of it: a bright swish, a short bell, and at the climax the whole chord swelling up
+over about a second while quick rising pings lead into a high chord that holds to the end. No drums. Written to the
+video's own timeline:
 
     python3 tools/store/video_music.py design/store/.video/music.wav
 
 A bar is BAR = 1.924 s (124.75 beats a minute) and bar lines fall at 0.073 + k * BAR, the grid the video's scenes are
-cut to (tools/store/video.mjs). The bass swells on the even bars, which are the video's changes: bar 2 (the dive),
-bar 4 (the group, 7.77 s), bar 6 (the cut to the crew, 11.617 s), bar 8 (directions), bar 14 (the logo, 27.01 s).
+cut to (tools/store/video.mjs) and the reference track's own grid.
 
-    0 s        the chord fades in; a whoosh as the globe turns (bar 1)
-    ~5 s       a whoosh through the clouds; a chime as the map appears (bar 3)
-    7.77 s     a soft chime on the group screen
-    11.617 s   the climax on the cut to the crew: a whoosh lands on it, quick high chimes lead into the high chord
-    15.47 s    a chime on directions; 22.2 s a whoosh into the ski day
-    27.01 s    the logo: a last bass swell and a chime chord ring out; the last 1.5 s fade to silence
+    0 s        the chord fades in; a swish on bar 1 (2.0 s) as the globe turns
+    5.8 s      a bell as the map appears (bar 3)
+    11.617 s   the cut to the crew (bar 6): the chord swells up through it with the high chord, then rising pings
+    15.47 s    a swish on directions (bar 8)
+    22.2 s     rising pings into the ski day
+    27.01 s    a bell on the logo (bar 14); the last 1.2 s fade to silence
 
-The level is evened out over the whole piece (smoothly, never heard moving); it rises by about 4 dB into the climax,
-as the first track does, over the bar before the cut rather than in a step. The reverb's two channels share most of
-their sound, so nothing cancels when a phone plays the music in mono. Everything is synthesised with numpy.
+The levels are set by the design, as in the reference (quiet before the climax, about 13 dB fuller after it), and the
+swell into the climax is one smooth rise, never a step. The two tones of each pair sit mostly left and mostly right, so
+the chord is wide but nothing cancels when a phone plays it in mono. Everything is synthesised with numpy.
 """
 import sys
 import wave
@@ -33,14 +33,17 @@ T0 = 0.073
 LENGTH = 29.8
 N = int(LENGTH * SR)
 CUT, END = 6, 14           # bars of the cut to the crew and of the logo
-rng = np.random.default_rng(5)
+rng = np.random.default_rng(7)
+TT = np.arange(N) / SR
+SWISH, BELL, AIR = 0.7, 0.75, 0.09     # levels of the accents and the air against the drone (matched to the reference)
 
-PAD = [50, 57, 64, 66, 69]          # D3 A3 E4 F#4 A4: D with an added ninth, as in the first track
-HIGH = [74, 78, 81]                 # D5 F#5 A5: the climax chord
+# D2 D3 A3 E4 F#4 A4 with their levels (the reference's D with an added ninth, the low D loudest)
+DRONE = [(38, 1.0), (50, 0.5), (57, 0.45), (64, 0.3), (66, 0.35), (69, 0.22)]
+HIGH = [(74, 0.4), (78, 0.33), (81, 0.3)]    # D5 F#5 A5: the climax chord
 
 
-def bar_t(k, beat=0.0):
-    return T0 + k * BAR + beat * BEAT
+def bar_t(k):
+    return T0 + k * BAR
 
 
 def hz(m):
@@ -67,137 +70,131 @@ def smooth_step(x):
     return x * x * (3 - 2 * x)
 
 
-class Bus:
-    def __init__(self):
-        self.x = np.zeros((N + SR * 6, 2))
+def pair(m, period=None, dip=0.0, cents=3.0):
+    """One note as two pure tones slightly apart, one mostly left and one mostly right. Their sum rises and falls
+    slowly (the reference's breathing): with `period` it dips once every `period` seconds, at `dip` and every period
+    after; without, the tones are `cents` apart and dip where they happen to."""
+    f = hz(m)
+    if period:
+        d = 1 / (2 * period)
+        phi = np.pi / 2 - 2 * np.pi * d * dip       # a + b = 2 sin(2 pi f t) cos(2 pi d t + phi): zero at t = dip
+    else:
+        d = f * (2 ** (cents / 1200) - 1) / 2
+        phi = rng.random() * 6.28
+    base = rng.random() * 6.28
+    a = np.sin(2 * np.pi * (f - d) * TT + base - phi)
+    b = np.sin(2 * np.pi * (f + d) * TT + base + phi)
+    return np.stack([a + 0.45 * b, b + 0.45 * a], 1) / 2.9
 
-    def add(self, t, sig, gain=1.0, pan=0.0):
-        i = int(round(t * SR))
-        if i >= N:
-            return
-        if sig.ndim == 1:
-            sig = np.stack([sig * np.sqrt((1 - pan) / 2), sig * np.sqrt((1 + pan) / 2)], 1) * np.sqrt(2)
-        j = min(i + len(sig), len(self.x))
-        self.x[max(i, 0):j] += sig[max(0, -i):j - i] * gain
 
-
-def reverb(x, seconds, wet, tone=5000):
+def reverb(x, seconds, wet, tone=6000):
     n = int(seconds * SR)
     t = np.arange(n) / SR
     a, b = rng.standard_normal(n), rng.standard_normal(n)
     ir = np.stack([a, 0.75 * a + 0.66 * b], 1) * np.exp(-t / (seconds / 6.9))[:, None]
     ir = lowpass(ir, tone)
-    ir[: int(0.02 * SR)] = 0
+    ir[: int(0.015 * SR)] = 0
     ir /= np.sqrt((ir ** 2).sum(0))
     size = 1 << (len(x) + n - 1).bit_length()
     out = np.fft.irfft(np.fft.rfft(x, size, axis=0) * np.fft.rfft(ir, size, axis=0), size, axis=0)[: len(x)]
     return x * (1 - wet) + out * wet
 
 
-def tone(m, n, cents=3.0, warmth=0.12):
-    """A soft held note: two sines a few cents apart (a slow shimmer) and a touch of the octave, wide in stereo."""
-    t = np.arange(n) / SR
-    out = np.zeros((n, 2))
-    for side, c in ((0, -cents), (1, cents)):
-        f = hz(m + c / 100)
-        ph = rng.random() * 6.28
-        out[:, side] += np.sin(2 * np.pi * f * t + ph) + warmth * np.sin(4 * np.pi * f * t + ph)
-        out[:, 1 - side] += 0.45 * (np.sin(2 * np.pi * f * t + ph) + warmth * np.sin(4 * np.pi * f * t + ph))
-    return out / 1.45
-
-
-def bass_swell(seconds):
-    """D2 with its octave: swells in over half a second, then dies away slowly (re-struck every two bars)."""
-    n = int(seconds * SR)
-    t = np.arange(n) / SR
-    y = np.sin(2 * np.pi * hz(38) * t) + 0.45 * np.sin(2 * np.pi * hz(50) * t + 1.0) + 0.08 * np.sin(2 * np.pi * hz(57) * t)
-    e = smooth_step(t / 0.5) * np.exp(-np.maximum(t - 0.5, 0) / (seconds * 0.55))
-    e *= smooth_step((seconds - t) / 0.35)          # gone just before the next one
-    return y * e
-
-
-def chime(m, seconds=2.5):
-    """A bell: a sine with a few inharmonic partials that die away faster than it does."""
+def bell(m, seconds=2.0, decay=0.45):
+    """A short bell: the note, its octave and a faint high partial, struck and dying away in about a second."""
     n = int(seconds * SR)
     t = np.arange(n) / SR
     f = hz(m)
-    y = (np.sin(2 * np.pi * f * t) * np.exp(-t / 0.9)
-         + 0.35 * np.sin(2 * np.pi * f * 2.0 * t) * np.exp(-t / 0.5)
-         + 0.12 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t / 0.25)
-         + 0.05 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t / 0.1))
-    return y * smooth_step(t / 0.004)
+    y = (np.sin(2 * np.pi * f * t) * np.exp(-t / decay)
+         + 0.25 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t / (decay * 0.6))
+         + 0.06 * np.sin(2 * np.pi * 2.76 * f * t) * np.exp(-t / (decay * 0.3)))
+    return y * smooth_step(t / 0.003)
 
 
-def whoosh(seconds):
-    """Air rising and falling, loudest in the middle (the first track's bright swells on the bar lines)."""
-    n = int(seconds * SR)
-    t = np.linspace(0, 1, n)
-    x = highpass(lowpass(rng.standard_normal((n, 2)), 9000), 450)
-    x[:, 1] = 0.7 * x[:, 0] + 0.7 * x[:, 1]
-    # the band opens on the way up and closes on the way down
-    lo = lowpass(x, 1500)
-    k = np.sin(np.pi * t) ** 2
-    y = lo * (1 - k)[:, None] + x * k[:, None]
-    return y * (np.sin(np.pi * t) ** 2.2)[:, None] / (np.max(np.abs(y)) + 1e-9)
+def swish(peak_at):
+    """A bright, centred swish of air: up in a quarter second, a short hold, down in under half a second, brighter at
+    its peak than at its edges. Returns (start time, signal)."""
+    up, hold, down = 0.27, 0.12, 0.45
+    n = int((up + hold + down) * SR)
+    t = np.arange(n) / SR
+    env = np.where(t < up, smooth_step(t / up) ** 1.5,
+                   np.where(t < up + hold, 1.0, smooth_step(1 - (t - up - hold) / down) ** 1.3))
+    noise = rng.standard_normal(n)
+    bright = highpass(lowpass(noise, 9000), 2500)
+    dark = highpass(lowpass(noise, 3500), 900)
+    y = (dark / np.std(dark) * (1 - env) + bright / np.std(bright) * env) * env
+    side = highpass(lowpass(rng.standard_normal(n), 8000), 2500)
+    side = side / np.std(side) * env * 0.15
+    return peak_at - up - hold / 2, np.stack([y + side, y - side], 1)
 
 
 def main(out_path):
-    pad, low, bells, air, high = Bus(), Bus(), Bus(), Bus(), Bus()
+    mix = np.zeros((N + 6 * SR, 2))
 
-    # the held chord, the whole way through (fades in over the first 1.5 s)
-    n = N + SR
-    chord = sum(tone(m, n) * g for m, g in zip(PAD, (1.0, 0.8, 0.6, 0.65, 0.5)))
-    chord = lowpass(chord, 2400)
-    chord *= smooth_step(np.arange(n) / SR / 1.5)[:, None]
-    pad.add(0, chord)
+    def add(t, sig, g=1.0):
+        if sig.ndim == 1:
+            sig = np.stack([sig, sig], 1)
+        i = int(round(t * SR))
+        j = min(i + len(sig), len(mix))
+        mix[i:j] += sig[: j - i] * g
 
-    # the bass swells on the even bars (the video's changes); the last one on the logo rings longer
-    for k in range(0, END, 2):
-        low.add(bar_t(k), bass_swell(2 * BAR), 0.8 if k else 0.5)
-    low.add(bar_t(END), bass_swell(LENGTH - bar_t(END) + 0.5), 0.9)
+    # the drone. As in the reference, D2 breathes over two bars with its dip just before the climax (bars 2, 4, 6 ...),
+    # D3 over one bar (dips half a bar off), the rest at their own pace, 3 cents apart.
+    drone = np.zeros((N, 2))
+    for m, g in DRONE:
+        if m == 38:
+            p = pair(m, 2 * BAR, bar_t(2) - 0.1)
+        elif m == 50:
+            p = pair(m, BAR, bar_t(0.5) - 0.15)
+        else:
+            p = pair(m)
+        drone += p * g
+    # its shape: in over half a second, fuller for the first bar, then quiet until the second before the cut, where it
+    # swells up about 13 dB in one smooth rise and stays there
+    db = np.interp(TT, [0, 0.6, 1.6, 3.2, bar_t(CUT) - 0.5, bar_t(CUT) + 0.4, LENGTH], [-40, 0, -2, -7, -7, 6, 6])
+    drone *= (10 ** (db / 20) * smooth_step(TT / 0.6))[:, None]
+    add(0, reverb(drone, 2.5, 0.2))
 
-    # chimes on the changes (D and A, as the first track's)
-    for t, notes, g in ((bar_t(3), (74, 81), 0.55), (bar_t(4), (81,), 0.3), (bar_t(8), (74, 81), 0.45),
-                        (bar_t(11.5), (81, 86), 0.35), (bar_t(END), (74, 78, 81, 86), 0.5)):
+    # the high chord: swells in through the second before the cut, holds to the end
+    hc = sum(pair(m) * g for m, g in HIGH)
+    hc *= (smooth_step((TT - (bar_t(CUT) - 0.4)) / 1.0) * 10 ** (6 / 20))[:, None]
+    add(0, reverb(hc, 3.0, 0.3))
+
+    # accents, with a little room of their own
+    acc = np.zeros_like(mix)
+
+    def accent(t, sig, g):
+        if sig.ndim == 1:
+            sig = np.stack([sig, sig], 1)
+        i = int(round(t * SR))
+        j = min(i + len(sig), len(acc))
+        acc[i:j] += sig[: j - i] * g
+
+    for peak, g in ((bar_t(1) + 0.15, SWISH), (bar_t(8) + 0.15, SWISH * 0.7)):
+        start, sig = swish(peak)
+        accent(start, sig, g)
+    for t, g in ((bar_t(3) - 0.05, BELL), (bar_t(END), BELL * 0.9)):
+        for m in (74, 81):                          # D5 and A5 struck together
+            accent(t, bell(m), g)
+    # rising pings: A4 D5 F#5 just after the cut (as the reference's just after its climax), D5 F#5 A5 into the ski day
+    for t0, notes, g in ((bar_t(CUT) + 0.4, (69, 74, 78), BELL * 0.9), (bar_t(11.5) - 0.25, (74, 78, 81), BELL * 0.5)):
         for i, m in enumerate(notes):
-            bells.add(t + 0.06 * i, chime(m, 3.0), g, pan=0.4 * (-1) ** i)
-    # quick high chimes leading into the climax (the last half beat before the cut)
-    for i, m in enumerate((86, 90, 93)):
-        bells.add(bar_t(CUT) - 0.36 + 0.12 * i, chime(m, 1.2), 0.18, pan=-0.3 + 0.3 * i)
+            accent(t0 + i * 0.14, bell(m, 1.5, 0.35), g)
+    mix += reverb(acc, 2.0, 0.25)
 
-    # whooshes, each loudest on its moment: the globe turning, the clouds, the cut, the ski day, the logo
-    for peak, length, g in ((bar_t(1), 1.4, 0.10), (5.0, 2.2, 0.11), (bar_t(CUT), 1.6, 0.16), (bar_t(11.5), 1.3, 0.09),
-                            (bar_t(END), 1.6, 0.12)):
-        air.add(peak - length / 2, whoosh(length), g)
-    # and a faint constant air underneath, as in the first track
-    hiss = highpass(lowpass(rng.standard_normal((N, 2)), 7000), 1500)
-    air.add(0, hiss / np.std(hiss) * 0.0035)
+    # soft wind underneath the whole way, wide, at one level (the reference's air: about a third of the sound in the
+    # quiet part, much less once the chord swells)
+    air = rng.standard_normal((N, 2))
+    f = np.fft.rfftfreq(N, 1 / SR)
+    air = _shape(air, 1 / np.sqrt(np.maximum(f, 20) / 250))           # pink: equal power in every octave
+    air = lowpass(highpass(air, 250, 2), 1500, 1)
+    air = lowpass(air, 7000, 2)
+    add(0, air / np.std(air) * AIR)
 
-    # the climax: the high chord comes in on the cut and holds to the end
-    n = int((LENGTH - bar_t(CUT) + 1) * SR)
-    hc = sum(tone(m, n, cents=4, warmth=0.05) * g for m, g in zip(HIGH, (0.7, 0.6, 0.55)))
-    hc *= smooth_step(np.arange(n) / SR / 0.45)[:, None]
-    high.add(bar_t(CUT), hc)
-
-    mix = (reverb(pad.x * 0.30, 3.0, 0.3) + reverb(low.x * 0.42, 2.0, 0.15) + reverb(bells.x * 0.20, 3.5, 0.45)
-           + reverb(air.x, 2.5, 0.3) + reverb(high.x * 0.13, 3.0, 0.35))[:N]
-
-    # even level: measure it over a second at a time and bring it to the target, which is 4 dB lower before the
-    # climax and rises over the bar before the cut (never a step), then hold the gain through the logo's ring-out
-    tt = np.arange(N) / SR
-    win = SR
-    level = np.sqrt(np.maximum(np.convolve((mix ** 2).mean(1), np.ones(win) / win, mode='same'), 1e-12))
-    target_db = np.interp(tt, [0, bar_t(CUT - 1), bar_t(CUT), LENGTH], [-4, -4, 0, 0])
-    ref = np.median(level[int(bar_t(CUT) * SR):int(bar_t(END) * SR)])
-    gain = np.clip(ref * 10 ** (target_db / 20) / level, 0.4, 3.0)
-    hold = int(bar_t(END) * SR)
-    gain[hold:] = gain[hold]
-    gain[: int(1.2 * SR)] = gain[int(1.2 * SR)]                    # the fade-in stays a fade-in
-    gain = np.convolve(np.pad(gain, SR, mode='edge'), np.ones(2 * SR) / (2 * SR), mode='same')[SR:-SR]
-    mix *= gain[:, None]
-    mix *= (np.clip((LENGTH - tt) / 1.5, 0, 1) ** 1.2)[:, None]    # silent on the last frame
-    mix = highpass(mix, 30, 2)
-    mix = np.tanh(mix / (np.max(np.abs(mix)) * 0.9)) * 0.89
+    mix = mix[:N]
+    mix *= (np.clip((LENGTH - TT) / 1.2, 0, 1) ** 1.5)[:, None]     # silent on the last frame
+    mix = highpass(mix, 28, 2)
+    mix = mix / np.max(np.abs(mix)) * 0.89
     with wave.open(out_path, 'wb') as f:
         f.setnchannels(2)
         f.setsampwidth(2)
