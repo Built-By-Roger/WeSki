@@ -16,7 +16,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { CREW, Friend, path as route, latLon, resort, skiDay } from './crew.mjs';
+import { CREW, Friend, path as route, latLon, resort, skiDay, tapFixes, replayFixes } from './crew.mjs';
 import { pictureHtml, LAYOUTS, INSETS } from './frame.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
@@ -237,19 +237,14 @@ const SCENE_RUN = {
     const day = skiDay();
     const c = await phone(dev, 'stats', '/?skip=stowe', { time: new Date(at(SCENES.stats.at).getTime() - day.length * 4000 - 60000) });
     await mapReady(c.page);
+    await tapFixes(c.page);
     await gpsOn(c, day[0]);
     await c.page.click('#tabs [data-tab="track"]'); await c.page.waitForTimeout(800);
     await c.page.click('[data-act="start-track"]'); await c.page.waitForTimeout(800);
     await c.page.click('[data-act="modal-cancel"]').catch(() => {});
     console.log('ski day fixes:', day.length);
-    let t0 = await c.page.evaluate(() => Date.now());
-    for (const [i, p] of day.entries()) {
-      if (i % 200 === 0) console.log('  fix', i);
-      // move the clock without running every frame in between (fastForward drew ~240 frames per fix: 2,000 fixes took an hour)
-      t0 += 4000; await c.page.clock.setSystemTime(t0);
-      await where(c, p);
-      await c.page.waitForTimeout(25);
-    }
+    await replayFixes(c.page, day);
+    await where(c, day.at(-1));
     await c.page.waitForTimeout(2000);
     c.page.once('dialog', (d) => d.accept());
     await c.page.click('[data-act="end-track"]');

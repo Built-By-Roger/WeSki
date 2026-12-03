@@ -2,6 +2,7 @@
 // small programs that join the group on the local group server and send their positions the way the app does
 // (src/group.js: hello, share, pos every few seconds with speed, heading and whether they ride a lift). The phone being
 // photographed is the real app; it shows them exactly as it would show a real group.
+/* global window */
 import { readFileSync } from 'node:fs';
 import { Geo } from '../../src/geo.js';
 import { Router } from '../../src/routing.js';
@@ -58,6 +59,24 @@ export function path(kind, name, { from = 0, at = null, speed, offset = [0, 0], 
 }
 
 export const latLon = (x, y) => geo.toLatLon(x, y);
+
+export const tapFixes = (page) => page.evaluate(() => {
+  const g = navigator.geolocation, watch = g.watchPosition.bind(g);
+  g.watchPosition = (onFix, ...rest) => { window.__onFix = onFix; return watch(onFix, ...rest); };
+});
+export async function replayFixes(page, pts, stepMs = 4000) {
+  const end = await page.evaluate(([fixes, stepMs]) => {
+    const now = Date.now;
+    let t = now();
+    Date.now = () => t;
+    try {
+      for (const [latitude, longitude] of fixes) { t += stepMs; window.__onFix({ coords: { latitude, longitude, accuracy: 5, altitude: null, heading: null, speed: null }, timestamp: t }); }
+    } finally { Date.now = now; }
+    return t;
+  }, [pts.map((p) => latLon(p.x, p.y)), stepMs]);
+  await page.clock.setSystemTime(end);
+  return end;
+}
 
 /** One friend's "phone": joins the group by code and sends positions. */
 export class Friend {

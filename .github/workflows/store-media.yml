@@ -1,7 +1,7 @@
 name: Store pictures and video
 # Makes the App Store / Google Play pictures (#282) and the store video (#287) from the app itself, because the
 # machines they are made on have no ffmpeg or map. The commands are the ones at the top of tools/store/*.mjs.
-# Artifacts: "SkiWithMe-store-pictures" and "SkiWithMe-store-video".
+# Artifacts: "SkiWithMe-store-pictures" and "SkiWithMe-store-video", each made by its own job, side by side.
 on:
   push:
     branches: ['claude/store-video']
@@ -17,8 +17,13 @@ concurrency:
   cancel-in-progress: true
 jobs:
   render:
+    name: ${{ matrix.part }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [pictures, video]
     env:
       SHOTS_ORIGIN: http://localhost:5311
       SHOTS_GROUPS: http://127.0.0.1:8787
@@ -59,18 +64,21 @@ jobs:
           tail -n 40 "$RUNNER_TEMP/vite.log" "$RUNNER_TEMP/wrangler.log"
           exit 1
       - name: Pictures, every set
+        if: matrix.part == 'pictures'
         run: |
           node tools/store/shots.mjs iphone,google,tablet7,tablet10
           node tools/store/feature.mjs
       - name: Video frames
+        if: matrix.part == 'video'
         run: node tools/store/video.mjs
       - name: Music and the finished video
+        if: matrix.part == 'video'
         run: |
           "$RUNNER_TEMP/music-tools/bin/python" tools/store/video_music.py design/store/music.m4a design/store/.video/music.wav
           node tools/store/video_compose.mjs design/store/.video/music.wav
           ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact design/store/video/*.mp4
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && matrix.part == 'pictures'
         with:
           name: SkiWithMe-store-pictures
           if-no-files-found: warn
@@ -78,7 +86,7 @@ jobs:
             design/store/**/*.jpg
             design/store/**/*.png
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && matrix.part == 'video'
         with:
           name: SkiWithMe-store-video
           if-no-files-found: warn

@@ -18,7 +18,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { CREW, Friend, path as route, latLon, resort, skiDay } from './crew.mjs';
+import { CREW, Friend, path as route, latLon, resort, skiDay, tapFixes, replayFixes } from './crew.mjs';
 import { INSETS } from './frame.mjs';
 import { Router } from '../../src/routing.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -272,11 +272,11 @@ const SCENE_RUN = {
     const way = []; for (let k = 0; k < res.pts.length; k += 2) way.push([res.pts[k], res.pts[k + 1]]);
     const pace = SCENES.stats.pace, v = 11;
     const youAt = (t) => { const T = Math.max(0, t) * pace; return alongLine(way, 60 + v * T + 9 * Math.sin(T * 0.35)); };
+    await tapFixes(c.page);
     await gpsOn(c, morning[0]);
     await c.page.click('#tabs [data-tab="track"]'); await c.page.waitForTimeout(800);
     await c.page.click('[data-act="start-track"]'); await c.page.waitForTimeout(800);
-    let tt = await c.page.evaluate(() => Date.now());
-    for (const p of morning) { tt += 4000; await c.page.clock.setSystemTime(tt); await where(c, p); await c.page.waitForTimeout(20); }
+    let tt = await replayFixes(c.page, morning);
     // the walk over to the top of the run, then a few seconds standing there
     for (let i = 0; i < 6; i++) { tt += 4000; await c.page.clock.setSystemTime(tt); await where(c, youAt(-1)); await c.page.waitForTimeout(40); }
     await c.page.waitForTimeout(1500);
