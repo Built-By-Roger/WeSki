@@ -265,9 +265,8 @@ const SCENE_RUN = {
     });
     await done(c, fr);
   },
-  // Maya sets the lodge as the meeting point; everyone skis in; its card opens.
   // Your ski day: a morning of laps already tracked; you ski the next run while the Stats screen counts it live
-  // (the app's clock runs at SCENES.stats.pace times the video's, so speed and vertical visibly climb).
+  // (at real speed, as the skier would see it).
   async stats() {
     const morning = skiDay(10), t0 = at(SCENES.stats.at).getTime() - morning.length * 4000 - 30000;
     const c = await phone('stats', '/?skip=stowe', { time: new Date(t0) }); await mapReady(c.page);
