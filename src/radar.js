@@ -2,8 +2,9 @@
 // Source: the US National Weather Service's MRMS radar mosaic (opengeo.ncep.noaa.gov, public domain): base reflectivity
 // (how hard it is falling) and precipitation type (snow or rain), 1 km cells, a new picture about every 2 minutes.
 // Since 2026-12-02 (#286) also Alaska (MRMS's Alaska mosaic), Canada (Environment and Climate Change Canada's radar
-// mosaic and its HRDPS model) and Japan (the Japan Meteorological Agency's radar nowcast and rain forecast): sourceOf()
-// says which serves a mountain. See docs/RADAR.md.
+// mosaic and its HRDPS model), Japan (the Japan Meteorological Agency's radar nowcast and rain forecast) and the Alps
+// (the German weather service's radar composite and its ICON-EU model): sourceOf() says which serves a mountain.
+// See docs/RADAR.md.
 import NEXRAD from './nexrad.json';
 import SITES from './radarsites.json';
 import VIEW from './radar_coverage.json';
@@ -20,29 +21,36 @@ export const inMosaic = (lat, lon) => lat > 24.5 && lat < 49.5 && lon > -125 && 
 export const inAlaska = (lat, lon) => lat > 54 && lat < 72 && lon > -170 && lon < -129;
 export const inCanada = (lat, lon) => lat > 41.6 && lat < 70 && lon > -141 && lon < -52;
 export const inJapan = (lat, lon) => lat > 24 && lat < 46 && lon > 122 && lon < 146.5;
+// This box also takes in Corsica, Slovenia, Croatia and Czechia; sourceOf's region test limits it to FR, CH, AT, IT and DE.
+export const inEurope = (lat, lon) => lat > 42 && lat < 50 && lon > 4 && lon < 17.5;
 
 /**
- * Which radar serves a mountain: 'us' (lower 48), 'ak' (Alaska: live radar only), 'ca' (Canada), 'jp' (Japan), or
- * null (none yet: Europe). By its region where the index gives one (a Canadian mountain near the border is Canada's).
+ * Which radar serves a mountain: 'us' (lower 48), 'ak' (Alaska: live radar only), 'ca' (Canada), 'jp' (Japan), 'eu' (the
+ * Alps and their neighbours), or null (none). By its region where the index gives one (a Canadian mountain near the
+ * border is Canada's).
  */
 export function sourceOf(place) {
   if (!place || !Number.isFinite(place.lat) || !Number.isFinite(place.lon)) return null;
   const { lat, lon } = place, reg = place.region || '';
   if (/Canada$/.test(reg)) return inCanada(lat, lon) ? 'ca' : null;
   if (/Japan$/.test(reg)) return inJapan(lat, lon) ? 'jp' : null;
+  if (/(France|Switzerland|Austria|Italy|Germany)$/.test(reg)) return inEurope(lat, lon) ? 'eu' : null;
   if (reg && !/USA$/.test(reg)) return null;
-  return inMosaic(lat, lon) ? 'us' : inAlaska(lat, lon) ? 'ak' : !reg && inCanada(lat, lon) ? 'ca' : !reg && inJapan(lat, lon) ? 'jp' : null;
+  return inMosaic(lat, lon) ? 'us' : inAlaska(lat, lon) ? 'ak' : !reg && inCanada(lat, lon) ? 'ca' : !reg && inJapan(lat, lon) ? 'jp' : !reg && inEurope(lat, lon) ? 'eu' : null;
 }
 
 /**
  * What each source offers: hours of forecast pictures (0: live radar only), minutes between live pictures, and the
- * radar sites that decide coverage. Canada's mosaic also takes in the US radars near the border.
+ * radar sites that decide coverage. Canada's mosaic also takes in the US radars near the border. The Alps' live radar is
+ * the German composite: only its radars count, and the composite stops about 150 km from each (`reach`, in km), so
+ * mountains beyond get forecast pictures only.
  */
 export const SOURCES = {
   us: { hours: 12, sites: NEXRAD },
   ak: { hours: 0, sites: SITES.ak },
   ca: { hours: 12, sites: [...SITES.ca, ...NEXRAD] },
   jp: { hours: 15, sites: SITES.jp },
+  eu: { hours: 60, sites: SITES.eu, reach: 140 },
 };
 
 const mercX = (lon) => R_EARTH * lon * D2R;
@@ -71,6 +79,7 @@ const km = (aLat, aLon, bLat, bLon) => {
  * from the ground along every path (src/radar_coverage.json: [radar, km, beam above the base, lowest clear tilt,
  * partly blocked]); a mountain not in that file falls back to distance and the earth's curve alone, which errs towards
  * "sees well".
+ * The Alps' radar positions are approximate and no ridge check has been run there, so 'eu' never gets 'good'.
  * Returns {tier: 'good' | 'limited' | 'poor' | 'none', site, km, above (m, beam over the base), tilt, ridges (bool)}.
  */
 export const GOOD_M = 1500, LIMITED_M = 3000;
@@ -84,11 +93,14 @@ export function coverage(place, view = VIEW) {
   let best = null;
   for (const [site, lat, lon, elev] of SOURCES[src].sites) {
     const d = km(place.lat, place.lon, lat, lon) * 1000;
+    if (d > (SOURCES[src].reach ?? Infinity) * 1000) continue;
     const beam = elev + 30 + d * Math.sin(0.5 * D2R) + (d * d) / (2 * (4 / 3) * 6371000);
     if (!best || beam < best.beam) best = { site, km: Math.round(d / 1000), beam };
   }
+  if (!best) return { tier: 'poor', site: null, km: null, above: null, tilt: 0.5, ridges: false, src };
   const above = Math.round(best.beam - (place.base ?? 0));
-  return { tier: tierOf(above), site: best.site, km: best.km, above, tilt: 0.5, ridges: false, src };
+  const tier = tierOf(above);
+  return { tier: src === 'eu' && tier === 'good' ? 'limited' : tier, site: best.site, km: best.km, above, tilt: 0.5, ridges: false, src };
 }
 
 /**
@@ -264,6 +276,9 @@ export const dbzOfCaRain = steps(CA_COLOURS, [0.1, 1, 2, 4, 8, 12, 16, 24, 32, 5
 export const dbzOfCaSnow = steps(CA_COLOURS, [0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 7.5, 10, 20], dbzOfSnow);
 // its HRDPS weather model's precipitation rate, style PRECIPPRTMMH (mm of water an hour)
 export const dbzOfCaModel = steps(['00007f', '0000e8', '007efe', '19fde5', '99fe65', 'fee500', 'fe6500', 'e70000', '7f0000'], [0.01, 0.05, 0.1, 0.5, 1, 5, 10, 20, 50], dbzOfRain, 30);
+// the German weather service's radar composite (RV: mm/h, its default style) and its ICON-EU model's hourly precipitation (LAWA scale, mm in the hour)
+export const dbzOfDe = steps(['33ffff', '1acc9a', '019934', '4db31b', '99cc01', 'cce601', 'ffff01', 'ffc401', 'ff8901', 'ff4501', 'fe0000', 'e5004c', 'cc0098', '6600cb', '0000fe'], [0.1, 0.2, 0.4, 1, 2, 3, 5, 7.5, 10, 15, 30, 45, 75, 100, 150], dbzOfRain);
+export const dbzOfEuModel = steps(['c0c0c0', 'fefec0', 'fefe5b', 'cff200', 'a0d625', '36c969', '00d7d7', '00a6dd', '0000fe', '9730c2', 'd926c7', 'fe0000', 'a00000', '606060'], [0.1, 2, 5, 10, 15, 20, 25, 30, 40, 60, 80, 100, 130, 160], dbzOfRain);
 // the Japan Meteorological Agency's radar and rain forecast tiles (mm/h)
 export const dbzOfJp = steps(['f2f2ff', 'a0d2ff', '218cff', '0041ff', 'faf500', 'ff9900', 'ff2800', 'b40068'], [0.3, 1, 5, 10, 20, 30, 50, 80], dbzOfRain);
 
@@ -309,8 +324,8 @@ export function liveTimes(all, gapMin = 20) {
   return [2, 1, 0].map((k) => last - k * gapMin * 60e3).filter((t) => ms.includes(t)).map(iso);
 }
 
-/** Is this picture time on a whole hour that is a multiple of three on the mountain's own clock? */
-export function onThirdHour(time, tz) {
+/** Is this picture time on a whole hour that is a multiple of `every` (three by default) on the mountain's own clock? */
+export function onThirdHour(time, tz, every = 3) {
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(time)).map((p) => [p.type, +p.value]));
-  return parts.minute === 0 && parts.hour % 3 === 0;
+  return parts.minute === 0 && parts.hour % every === 0;
 }

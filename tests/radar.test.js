@@ -1,6 +1,6 @@
 import { describe as group, it, expect, vi, afterEach } from 'vitest';
-import { box, project, coverage, frameTimes, dbzOf, isSnowColour, toGrid, cellColour, describe, trend, inMosaic, SIZE, HALF_KM, MIN_DBZ, dbzOfForecast, futureFrames, outlook, FUTURE_HOURS, sourceOf, onThirdHour, dbzOfRain, dbzOfCaRain, dbzOfCaSnow, dbzOfCaModel, dbzOfJp, rainSnowGrid, tilesFor, liveTimes } from '../src/radar.js';
-import { imageUrl, latestTime, allTimes, tileUrl, canadaPlan, japanPlan, radarResponse, pickRun } from '../worker/radar.js';
+import { box, project, coverage, frameTimes, dbzOf, isSnowColour, toGrid, cellColour, describe, trend, inMosaic, SIZE, HALF_KM, MIN_DBZ, dbzOfForecast, futureFrames, outlook, FUTURE_HOURS, sourceOf, onThirdHour, dbzOfRain, dbzOfCaRain, dbzOfCaSnow, dbzOfCaModel, dbzOfJp, dbzOfDe, dbzOfEuModel, inEurope, rainSnowGrid, tilesFor, liveTimes } from '../src/radar.js';
+import { imageUrl, latestTime, allTimes, tileUrl, canadaPlan, japanPlan, europePlan, radarResponse, pickRun } from '../worker/radar.js';
 import VIEW from '../src/radar_coverage.json';
 import INDEX from '../public/data/index.json';
 
@@ -71,12 +71,18 @@ group('radar coverage', () => {
     expect(at('stowe').tier).toBe('good');
     expect(at('alta').tier).toBe('good');
     expect(at('steamboat').tier).toBe('poor');
-    expect(at('zermatt').tier).toBe('none');          // outside the United States
+    expect(at('zermatt')).toMatchObject({ tier: 'poor', src: 'eu' });          // the German radars are far away: forecast pictures only
     expect(coverage({ lat: 50.1, lon: -122.9, base: 650, region: 'British Columbia, Canada' }).tier).toBe('good');   // Whistler
     expect(at('whistler-blackcomb')).toMatchObject({ tier: 'good', src: 'ca' });
     expect(at('alyeska').src).toBe('ak');
     expect(at('niseko-united')).toMatchObject({ tier: 'good', src: 'jp' });
     expect(coverage(null).tier).toBe('none');
+  });
+  it('sees the Alps by the German radars only as far as their composite reaches, never above limited', () => {
+    for (const id of ['kitzski', 'saalbach', 'solden', 'st-anton-st-christoph-stuben', 'silvretta-arena-ischgl-samnaun']) expect(at(id)).toMatchObject({ tier: 'limited', src: 'eu' });
+    expect(at('pizol')).toMatchObject({ tier: 'limited', site: 'Memmingen' });
+    for (const id of ['alta-badia', 'val-gardena-groden-gherdeina', 'val-thorens', 'les-contamines', 'brevent-flegere-chamonix']) expect(at(id)).toMatchObject({ tier: 'poor', src: 'eu', site: null });
+    expect(INDEX.filter((r) => coverage(r).src === 'eu')).toHaveLength(21);
   });
   it('gives every built mountain a tier', () => {
     const tiers = { good: 0, limited: 0, poor: 0, none: 0 };
@@ -154,7 +160,15 @@ group('radar outside the lower 48 states', () => {
     expect(sourceOf({ lat: 46.21, lon: -74.58, region: 'Quebec, Canada' })).toBe('ca');      // inside the US mosaic's box, but Canada's
     expect(sourceOf({ lat: 60.96, lon: -149.06, region: 'Alaska, USA' })).toBe('ak');
     expect(sourceOf({ lat: 42.87, lon: 140.66, region: 'Hokkaido Prefecture, Japan' })).toBe('jp');
-    expect(sourceOf({ lat: 45.92, lon: 7.73, region: 'Valais, Switzerland' })).toBe(null);
+    expect(sourceOf({ lat: 45.92, lon: 7.73, region: 'Valais, Switzerland' })).toBe('eu');
+    expect(sourceOf({ lat: 45.92, lon: 7.73, region: 'Valais, Switzerland / Aosta Valley, Italy' })).toBe('eu');
+    expect(sourceOf({ lat: 47.3, lon: 12.3, region: 'Tyrol, Austria' })).toBe('eu');
+    expect(sourceOf({ lat: 47.6, lon: 11.2, region: 'Bavaria, Germany' })).toBe('eu');
+    expect(sourceOf({ lat: 45.9, lon: 6.9 })).toBe('eu');
+    expect(sourceOf({ lat: 60.4, lon: 8.5, region: 'Norway' })).toBe(null);
+    expect(sourceOf({ lat: 16.2, lon: -61.5, region: 'Guadeloupe, France' })).toBe(null);
+    expect(inEurope(46, 7.7)).toBe(true);
+    expect(inEurope(51.5, 7.7)).toBe(false);
     expect(sourceOf({ lat: 50.1, lon: -122.9 })).toBe('ca');
     expect(sourceOf(null)).toBe(null);
   });
@@ -220,7 +234,84 @@ group('radar outside the lower 48 states', () => {
     expect(imageUrl({ ...q, t: '2026-12-01T17:48:00Z' }, now)).toBe(null);
     expect(imageUrl({ src: 'ak', l: 'b', lat: '60.96', lon: '-149.06', t: '2026-12-02T17:50:00Z' }, now)).toContain('/alaska/ows?');
     expect(imageUrl({ src: 'ak', l: 'ws', lat: '60.96', lon: '-149.06', t: '2026-12-02T17:50:00Z' }, now)).toBe(null);
-    expect(imageUrl({ src: 'eu', l: 'b', lat: '46', lon: '7.7', t: '2026-12-02T17:50:00Z' }, now)).toBe(null);
+  });
+  it('builds the German radar and ICON-EU picture requests and refuses others', () => {
+    const q = { src: 'eu', l: 'b', lat: '47.15', lon: '10.21', t: '2026-12-02T17:50:00Z' };
+    const live = imageUrl(q, now);
+    expect(live).toContain('https://maps.dwd.de/geoserver/dwd/wms?');
+    expect(live).toContain('layers=dwd:Radar_rv_product_1x1km_ger&');
+    expect(live).toContain('styles=&');
+    expect(live).toContain('time=2026-12-02T17:50:00Z');
+    expect(imageUrl({ ...q, lat: '47.1512', lon: '10.2134' }, now)).toBe(live);
+    const f = { ...q, l: 'f', t: '2026-12-02T20:00:00Z', init: '2026-12-02T12:00:00Z' };
+    expect(imageUrl(f, now)).toContain('layers=dwd:Icon-eu_reg00625_fd_sl_TOTPREC01H&');
+    expect(imageUrl(f, now)).toContain('dim_reference_time=2026-12-02T12:00:00Z');
+    expect(imageUrl({ ...f, t: '2026-12-05T19:00:00Z' }, now)).toBe(null);                    // past the end of the run
+    expect(imageUrl({ ...f, t: '2026-12-02T12:00:00Z' }, now)).toBe(null);                    // the run's own start is not a forecast
+    expect(imageUrl({ ...f, init: '2026-12-02T13:00:00Z' }, now)).toBe(null);                 // runs start at 00, 06, 12 and 18
+    expect(imageUrl({ ...f, init: '2026-12-02T18:00:00Z' }, now)).toBe(null);                 // not run yet
+    expect(imageUrl({ ...f, init: '2026-11-30T12:00:00Z' }, now)).toBe(null);                 // too old
+    expect(imageUrl({ ...f, t: '2026-12-02T20:30:00Z' }, now)).toBe(null);                    // not a whole hour
+    expect(imageUrl({ ...q, t: '2026-12-02T17:51:00Z' }, now)).toBe(null);                    // not a 5-minute mark
+    expect(imageUrl({ ...q, t: '2026-12-02T10:50:00Z' }, now)).toBe(null);                    // too old
+    expect(imageUrl({ ...q, t: '2026-12-02T17:50:00Z&layers=x' }, now)).toBe(null);
+    expect(imageUrl({ ...q, l: 'constructor' }, now)).toBe(null);
+    expect(imageUrl({ ...q, lat: '51.5', lon: '7.7' }, now)).toBe(null);                      // outside the Alps' box
+    expect(imageUrl({ ...q, lat: 'x' }, now)).toBe(null);
+  });
+  describe('europePlan', () => {
+    const rv = '<Dimension name="time" default="current" units="ISO8601">2026-11-29T00:00:00.000Z/2026-12-02T19:55:00.000Z/PT5M</Dimension><Dimension name="REFERENCE_TIME" default="2026-12-02T17:50:00.000Z" units="ISO8601">2026-12-02T17:45:00.000Z,2026-12-02T17:50:00.000Z</Dimension>';
+    const icon = (runs) => `<Dimension name="time" default="current">2026-12-01T13:00:00.000Z/2026-12-05T06:00:00.000Z/PT1H</Dimension><Dimension name="REFERENCE_TIME" default="${runs.at(-1)}">${runs.join(',')}</Dimension>`;
+    const runs = ['2026-12-01T18:00:00.000Z', '2026-12-02T00:00:00.000Z'];
+    it('plans 40 minutes of German radar, then ICON-EU hour by hour from the newest run', async () => {
+      const p = await europePlan(rv, icon(runs), now);
+      expect(p.live.map((x) => x.time)).toEqual(['2026-12-02T17:10:00Z', '2026-12-02T17:30:00Z', '2026-12-02T17:50:00Z']);
+      expect(p.live[2].q).toBe('l=b&t=2026-12-02T17:50:00Z');
+      expect(p.made).toBe('2026-12-02T00:00:00Z');
+      expect(p.future[0]).toEqual({ time: '2026-12-02T19:00:00Z', q: 'l=f&t=2026-12-02T19:00:00Z&init=2026-12-02T00:00:00Z', soft: 6 });
+      expect(p.future).toHaveLength(60);
+      expect(p.future.at(-1).time).toBe('2026-12-05T06:00:00Z');
+      expect((await europePlan(rv, icon(runs), Date.parse('2026-12-05T07:00:00Z'))).future).toEqual([]);
+      expect(await europePlan(rv, icon(['soon']), now)).toMatchObject({ future: [], made: null });
+      expect((await europePlan(rv, icon(['2026-12-02T01:00:00.000Z']), now)).future).toEqual([]);
+      expect((await europePlan('<html>error</html>', icon(runs), now)).live).toEqual([]);
+      expect(await europePlan('', '', now)).toEqual({ live: [], future: [], made: null });
+    });
+    it('falls back to the previous run while the newest is only half published', async () => {
+      const probed = [];
+      const half = async (init, time) => { probed.push([init, time]); return init !== '2026-12-02T00:00:00Z'; };
+      const p = await europePlan(rv, icon(runs), now, half);
+      expect(probed).toEqual([['2026-12-02T00:00:00Z', '2026-12-05T06:00:00Z'], ['2026-12-01T18:00:00Z', '2026-12-04T12:00:00Z']]);
+      expect(p.made).toBe('2026-12-01T18:00:00Z');
+      expect(p.future.every((f) => f.q.endsWith('init=2026-12-01T18:00:00Z') && Date.parse(f.time) <= Date.parse('2026-12-04T12:00:00Z'))).toBe(true);
+      const none = await europePlan(rv, icon(runs), now, async () => false);
+      expect(none).toMatchObject({ future: [], made: null });
+      expect((await europePlan(rv, icon(runs), now, async () => { throw new Error('502'); })).future).toEqual([]);
+    });
+    it('never offers a run older than the picture route accepts', async () => {
+      const old = ['2026-11-30T12:00:00.000Z', '2026-12-01T00:00:00.000Z'];
+      expect(await europePlan(rv, icon(old), now)).toMatchObject({ future: [], made: null });
+    });
+    it('drops live pictures older than the picture route accepts', async () => {
+      const p = await europePlan(rv, icon(runs), Date.parse('2026-12-02T21:00:00Z'));
+      expect(p.live.map((x) => x.time)).toEqual(['2026-12-02T17:50:00Z']);
+      expect((await europePlan(rv, icon(runs), Date.parse('2026-12-02T23:00:00Z'))).live).toEqual([]);
+    });
+    it('plans only frames the picture route accepts at the same time', async () => {
+      for (const at of [now, Date.parse('2026-12-02T21:00:00Z'), Date.parse('2026-12-03T11:59:00Z')]) {
+        const p = await europePlan(rv, icon(runs), at);
+        for (const f of [...p.live, ...p.future]) expect(imageUrl({ src: 'eu', lat: '47.15', lon: '10.21', ...Object.fromEntries(new URLSearchParams(f.q)) }, at)).not.toBe(null);
+      }
+    });
+  });
+  it('reads the German radar and ICON-EU colours as strength', () => {
+    expect(dbzOfDe(0x33, 0xff, 0xff)).toBeGreaterThan(MIN_DBZ);
+    expect(dbzOfDe(0xfe, 0, 0)).toBeGreaterThan(dbzOfDe(0x4d, 0xb3, 0x1b));
+    expect(dbzOfDe(0xfb, 0x00, 0xff)).toBe(-99);                                   // the composite's outline
+    expect(dbzOfDe(0x7e, 0x7e, 0x7e)).toBe(-99);                                   // "no data" grey
+    expect(dbzOfEuModel(0xc0, 0xc0, 0xc0)).toBeGreaterThan(MIN_DBZ);               // 0.1 to 2 mm in the hour
+    expect(dbzOfEuModel(0xfe, 0, 0)).toBeGreaterThan(dbzOfEuModel(0xfe, 0xfe, 0x5b));
+    expect(dbzOfEuModel(1, 2, 3)).toBe(-99);
   });
   it('plans Japan\'s pictures out to 15 hours', () => {
     const tag = (t) => new Date(t).toISOString().replace(/[-:TZ]|\.\d+/g, '');
@@ -252,7 +343,9 @@ group('radar outside the lower 48 states', () => {
     expect(tileUrl({ src: 'dem', z: '8', x: '40', y: '86' }, now)).toBe('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/40/86.png');
     expect(tileUrl({ src: 'dem', z: '8', x: '22', y: '72' }, now)).toContain('/8/22/72.png');
     expect(tileUrl({ src: 'dem', z: '8', x: '227', y: '94' }, now)).toContain('/8/227/94.png');
-    expect(tileUrl({ src: 'dem', z: '8', x: '133', y: '91' }, now)).toBe(null);   // the Alps: no terrain relay outside the three regions
+    expect(tileUrl({ src: 'dem', z: '8', x: '133', y: '91' }, now)).toContain('/8/133/91.png');   // the Alps
+    expect(tileUrl({ src: 'dem', z: '8', x: '120', y: '91' }, now)).toBe(null);   // the Atlantic west of France
+    expect(tileUrl({ src: 'dem', z: '8', x: '133', y: '70' }, now)).toBe(null);   // Scandinavia: no terrain relay outside the four regions
     expect(tileUrl({ src: 'dem', z: '12', x: '40', y: '86' }, now)).toBe(null);
     expect(tileUrl({ src: 'dem', z: '8', x: '256', y: '2' }, now)).toBe(null);
   });
@@ -263,9 +356,12 @@ group('radar outside the lower 48 states', () => {
     expect(onThirdHour('2026-12-02T19:00:00Z', 'UTC')).toBe(false);
     expect(onThirdHour('2026-12-02T15:00:00Z', 'Asia/Tokyo')).toBe(true);        // midnight in Tokyo
     expect(onThirdHour('2026-12-02T19:30:00Z', 'America/Denver')).toBe(false);
+    expect(onThirdHour('2026-12-02T15:00:00Z', 'UTC', 12)).toBe(false);
+    expect(onThirdHour('2026-12-02T12:00:00Z', 'UTC', 12)).toBe(true);
+    expect(onThirdHour('2026-12-02T11:00:00Z', 'Europe/Zurich', 12)).toBe(true);   // noon in Zurich
   });
   it('answers 400 to a place with no radar', async () => {
-    expect((await radarResponse(new URL('https://x/api/radar?src=eu'))).status).toBe(400);
+    expect((await radarResponse(new URL('https://x/api/radar?src=zz'))).status).toBe(400);
     expect((await radarResponse(new URL('https://x/api/radar/tile?src=jp&z=8&x=1&y=1'))).status).toBe(400);
   });
 });
