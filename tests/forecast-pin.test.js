@@ -35,12 +35,13 @@ describe('pin entries', () => {
   });
 
   it('make ids the server accepts, never twice', () => {
-    const id = newPinId([], () => [0, 35, 10, 255, 36, 71]);
+    const feed = (values) => { let i = 0; return (words) => { words[0] = values[i++ % values.length]; }; };
+    const id = newPinId([], feed([0, 35, 10, 63, 36, 3, 0, 35]));
     expect(id).toBe('pin-0za30z');
     expect(validId(id)).toBe(true);
-    let n = 0;
-    const second = newPinId([id], () => (n++ === 0 ? [0, 35, 10, 255, 36, 71] : [1, 2, 3, 4, 5, 6]));
-    expect(second).not.toBe(id);
+    const second = newPinId([id], feed([0, 35, 10, 3, 0, 35, 1, 2, 3, 4, 5, 6]));
+    expect(second).toBe('pin-123456');
+    expect(newPinId()).toMatch(/^pin-[0-9a-z]{6}$/);
     expect(validId('Pin-ABC')).toBe(false);
     expect(validId('pin-' + 'a'.repeat(40))).toBe(false);
   });
