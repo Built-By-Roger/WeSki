@@ -41,11 +41,12 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_R2_READ_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          node tools/maps_r2.mjs pull stowe || {
-            curl -s -w '\nHTTP %{http_code}\n' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/r2/buckets/skiwithme-maps/objects/data/stowe/surround.bin" | head -c 600
-            exit 1
-          }
+          for try in 1 2 3 4 5; do
+            node tools/maps_r2.mjs pull stowe && exit 0
+            echo "Cloudflare refused (rate limit), waiting before try $((try + 1))"
+            sleep 90
+          done
+          exit 1
       - name: Start the app and a local group server
         run: |
           nohup npx vite --port 5311 --strictPort > "$RUNNER_TEMP/vite.log" 2>&1 &
