@@ -131,9 +131,10 @@ smoothed follow camera (the panel is shown at the app's shorter panel height so 
 music's last bar: the logo, SkiWithMe and "Your mountain. Your crew." (no store names, prices or "download now", as both
 stores ask). Every frame is the real app, taken one frame at a time on a fake clock so movement is smooth; the skiers are
 made up. The music is made from scratch by `tools/store/video_music.py` (synthesised, no recording or sample, so nothing to
-clear), in the style of the owner's first track (warm and cinematic, in D major), written to the video's timeline: soft
-swells mark the cuts, the sound fills out on the cut to the live map at 11.6 s, and the home chord rings out on the end
-card. Its level is held even from start to end (also when a phone plays it in mono), and the compose step sets one
+clear), in the style of the owner's reference track (calm and airy, no drums), written to the video's timeline: one
+held D chord of soft, slightly detuned tones, a deep bass swell every two bars on the scene changes, chimes as the map
+appears and on group and directions, whooshes through the clouds and on the cut, and a high chord that comes in on the
+cut to the crew at 11.6 s and rings out on the end card. Its level is held even from start to end (also when a phone plays it in mono), and the compose step sets one
 fixed volume for it rather than ffmpeg's moving loudness correction. `MUSIC_ONLY=1` puts new music on the pictures
 already made, without making them again. Scene lengths are whole bars of the music.
 It was made in a desktop browser at phone size, not on a phone.
