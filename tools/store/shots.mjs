@@ -37,8 +37,8 @@ const SCENES = {
   mountains: { caption: 'More than *200* mountains', sub: 'USA, Canada, the Alps and Japan', at: '08:12' },
   stats: { caption: 'Every run, every foot of *vertical*', sub: 'Your ski day, tracked', at: '15:52' },
   map: { caption: 'Know every run *before* you drop in', sub: 'Real terrain and every run’s rating', at: '11:08' },
-  weather: { caption: 'Fresh snow overnight? *You’ll know first*', sub: 'Summit and base weather, radar in the US', at: null },   // the live radar is stamped with the real time
-  forecast: { caption: 'Pick the *best day* for your trip', sub: 'Ski-day scores for every mountain', at: null },   // live scores: a made-up time could fall on another day
+  weather: { caption: 'Fresh snow overnight? *You’ll know first*', sub: 'Summit and base weather, live radar', at: '10:30' },   // daytime at Stowe on the day of the run; the weather stays live
+  forecast: { caption: 'Pick the *best day* for your trip', sub: 'Ski-day scores for every mountain', at: '10:30' },   // today's date at Stowe, so the live scores still fit the day
 };
 const ORDER = Object.keys(SCENES);
 const WATCH = [

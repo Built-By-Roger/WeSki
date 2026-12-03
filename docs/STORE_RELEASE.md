@@ -75,7 +75,7 @@ YOUR SKI DAY
 
 WEATHER AND SNOW
 • Summit and base forecast for every resort
-• Radar with a 12-hour outlook at US resorts
+• Live radar with a 12-hour outlook where radar covers the resort (US, Canada, Alaska, Japan)
 • Ski-day scores to pick the best day and the best mountain
 
 SAFETY
