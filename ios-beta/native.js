@@ -10,9 +10,18 @@ const ANDROID = Capacitor.getPlatform() === 'android';
 const trackingNotice = registerPlugin('TrackingNotice');
 export const NOTIFICATIONS_OFF = 'Notifications are off for SkiWithMe, so Android shows nothing while it records in the background. Tracking still works. To see it, open Settings → Apps → SkiWithMe → Notifications.';
 let notificationsAsked;
-/** Asks once per app start; resolves when answered (never rejects), telling `notice` if notifications stay off. */
+const notificationsOffShown = 'weski:notifOffShown';
+const notificationsAskTimeout = 30000;
+function tellNotificationsOff(notice) {
+  try {
+    if (localStorage.getItem(notificationsOffShown)) return;
+    localStorage.setItem(notificationsOffShown, '1');
+  } catch { /* storage blocked: show it */ }
+  notice(NOTIFICATIONS_OFF);
+}
+/** Asks once per app start; resolves when answered (never rejects), telling `notice` once ever if notifications stay off. */
 function askNotifications(notice) {
-  notificationsAsked ??= trackingNotice.ask().then(r => { if (r && r.enabled === false) notice(NOTIFICATIONS_OFF); })
+  notificationsAsked ??= trackingNotice.ask().then(r => { if (r && r.enabled === false) tellNotificationsOff(notice); })
     .catch(console.warn);
   return notificationsAsked;
 }
@@ -127,7 +136,8 @@ export class PhoneLocator extends Locator {
       if (error.code === 'NOT_AUTHORIZED') this.stop();
     };
     // In the background on Android, ask for notifications first, so the tracking notification can show.
-    const ready = ANDROID && this.backgroundEnabled ? askNotifications(m => this.onNotice(m)) : Promise.resolve();
+    const ready = ANDROID && this.backgroundEnabled ?
+      Promise.race([askNotifications(m => this.onNotice(m)), new Promise(resolve => setTimeout(resolve, notificationsAskTimeout))]) : Promise.resolve();
     token.promise = ready.then(() => this.watch !== token ? null : background.addWatcher({
       requestPermissions:true, stale:false, distanceFilter:2,
       ...(this.backgroundEnabled ? {backgroundMessage:'Recording your ski session'} : {})

@@ -14,7 +14,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     // the radar is served here, so a branch that changes it can be tried before the live site has it
-    if (req.method === 'GET' && /^\/api\/radar(\/img)?$/.test(url.pathname)) return radarResponse(url);
+    if (req.method === 'GET' && /^\/api\/radar(\/img|\/tile)?$/.test(url.pathname)) return radarResponse(url);
     if (url.pathname.startsWith('/api/')) {
       if (req.method === 'GET' && !url.pathname.startsWith('/api/groups')) {
         const r = await fetch(LIVE + url.pathname + url.search, { headers: { 'user-agent': 'skiwithme-preview' } });

@@ -795,5 +795,8 @@ export default {
   1800: 'Geen aankopen om te herstellen voor dit Google-account.',
   1801: 'Een Season Pass die in de Android-app is gekocht, zeg je op in Google Play → Betalingen en abonnementen → Abonnementen. Google bewaart zijn betalingsgegevens zoals de wet vereist.',
   1802: 'Toegang voor de app-beoordeling',
-  1803: 'Meldingen staan uit voor SkiWithMe, dus Android toont niets terwijl de app op de achtergrond opneemt. Het volgen werkt wel. Zet ze aan via Instellingen → Apps → SkiWithMe → Meldingen.',
+  1803: 'Verwachting van {0} · elk uur bijgewerkt',
+  1804: 'Bergkammen blokkeren hier de laagste radarbundels: lichte sneeuw uit lage wolken is mogelijk niet te zien op de live radar.',
+  1805: 'Verwachting van {0}',
+  1806: 'Meldingen staan uit voor SkiWithMe, dus Android toont niets terwijl de app op de achtergrond opneemt. Het volgen werkt wel. Zet ze aan via Instellingen → Apps → SkiWithMe → Meldingen.',
 };

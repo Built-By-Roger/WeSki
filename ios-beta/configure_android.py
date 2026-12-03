@@ -37,7 +37,12 @@ gradle.write_text(text)
 manifest = app / "src/main/AndroidManifest.xml"
 text = manifest.read_text()
 assert text.count('android:name=".MainActivity"') == 1
-manifest.write_text(text.replace('android:name=".MainActivity"', 'android:name=".MainActivity"\n            android:screenOrientation="portrait"'))
+text = text.replace('android:name=".MainActivity"', 'android:name=".MainActivity"\n            android:screenOrientation="portrait"')
+NOTIFICATIONS = '<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>'
+if "android.permission.POST_NOTIFICATIONS" not in text:
+    assert text.count("</manifest>") == 1
+    text = text.replace("</manifest>", "    " + NOTIFICATIONS + "\n</manifest>")
+manifest.write_text(text)
 
 strings = res / "values/strings.xml"
 text = strings.read_text()
