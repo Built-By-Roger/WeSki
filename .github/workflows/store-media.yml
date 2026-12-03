@@ -76,7 +76,7 @@ jobs:
         run: |
           "$RUNNER_TEMP/music-tools/bin/python" tools/store/video_music.py design/store/music.m4a design/store/.video/music.wav
           node tools/store/video_compose.mjs design/store/.video/music.wav
-          ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact design/store/video/*.mp4
+          for f in design/store/video/*.mp4; do ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact "$f"; done
       - uses: actions/upload-artifact@v7
         if: always() && matrix.part == 'pictures'
         with:
