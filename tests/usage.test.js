@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { assess, assessAll, report, readState, gotWorse, trend, fmt, addDays } from '../tools/usage/assess.mjs';
+import { assess, assessAll, report, readState, withoutState, gotWorse, trend, fmt, addDays } from '../tools/usage/assess.mjs';
 import { limitsFor, PLANS } from '../tools/usage/limits.mjs';
 import { fromCloudflare, fromWorker, r2Class } from '../tools/usage/collect.mjs';
 import { publishAlert, publishWeekly } from '../tools/usage/github.mjs';
@@ -113,6 +113,15 @@ describe('the whole report', () => {
     expect(gotWorse(readState(report(after)), after)).toBe(false);
     expect(gotWorse(readState(report(after)), before)).toBe(false);
     expect(report(after)).toContain('**Warning**: Worker requests');
+  });
+  it('leaves the hidden state line out of the email text, however it is nested', () => {
+    const md = report(assessAll(fake(85000), { today: TODAY }));
+    const text = withoutState(md);
+    expect(text).not.toContain('<!--');
+    expect(text).toContain('**Warning**: Worker requests');
+    expect(text).toBe(md.slice(0, md.lastIndexOf('<!--')));
+    expect(text.endsWith('.\n\n')).toBe(true);
+    expect(withoutState('kept\n<!-- usage-state {"a":"<!-- usage-state -->"} -->\nalso kept')).toBe('kept\n\nalso kept');
   });
 });
 

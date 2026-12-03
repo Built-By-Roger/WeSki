@@ -19,7 +19,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync,
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { promisify } from 'node:util';
-import { packResort } from './heights_pack.mjs';
+import { packResort, isPackedCopy } from './heights_pack.mjs';
 import { splitGraph, joinGraph } from './graph_split.mjs';
 
 const run = promisify(execFile);
@@ -104,8 +104,7 @@ async function push(id) {
       sent++;
     }
     if (!PACKED.includes(f)) return;
-    const older = new RegExp(`^data/${id}/${f.replace('.z16', '')}\\.([0-9a-f]{12}\\.)?z16$`);
-    for (const k of Object.keys(have).filter((k) => k !== key && older.test(k))) await curl(['-X', 'DELETE', `${API()}/${k}`]);
+    for (const k of Object.keys(have).filter((k) => k !== key && isPackedCopy(k, id, f))) await curl(['-X', 'DELETE', `${API()}/${k}`]);
   }), 4);
   rmSync(tmp, { recursive: true, force: true });
   if (!cfg.ids.includes(id)) cfg.ids.push(id), cfg.ids.sort();

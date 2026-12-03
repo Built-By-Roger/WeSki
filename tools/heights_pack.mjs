@@ -18,3 +18,8 @@ export function packResort(dir, R) {
   }
   return out;
 }
+
+export function isPackedCopy(key, id, file) {
+  const stem = `data/${id}/${file.replace('.z16', '')}.`;
+  return key.startsWith(stem) && /^([0-9a-f]{12}\.)?z16$/.test(key.slice(stem.length));
+}

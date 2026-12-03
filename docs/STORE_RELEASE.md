@@ -216,14 +216,22 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
    6. Try it from the internal-testing install: buy a Day Pass, check the pass shows, Restore purchases, buy a Season
       Pass, Manage subscription, cancel it. Google can take a few hours before a new service account is accepted; a
       purchase that our server could not check is refunded by Google by itself.
-8. **Production:** create the release from the tested file and send it for review. A new account's first review usually
+8. **Automatic uploads (optional, after the first file is in Internal testing by hand).** Reuse the service account from
+   step 7.3 and also give it "Release apps to testing tracks" for SkiWithMe in the Play Console. In the same Google Cloud
+   page add a second JSON key; in GitHub → Settings → Secrets and variables → Actions add a **secret** named
+   `PLAY_SERVICE_ACCOUNT_JSON` with the whole contents of that file, then delete the file. From then on every merge to
+   main (not pull requests, not hand runs) whose build also starts on the emulated phone sends the file to Internal
+   testing by itself, as a draft release you press Roll out on. While the app is still a draft on Play, Google only
+   accepts drafts. After Google's first review, add a repository variable (Settings → Secrets and variables → Actions →
+   Variables) `PLAY_RELEASE_STATUS` = `completed` so releases go out without the extra tap. Remove the secret to stop.
+9. **Production:** create the release from the tested file and send it for review. A new account's first review usually
    takes several days.
 
 ## Not done yet (2026-12-01)
 
 - Google Play purchases are built but have never run against the real Google Play or on a phone. Not built: Season to
   Crew upgrade inside the Android app.
-- Automatic upload to Google Play from the workflow (the first file must be uploaded by hand anyway).
+- Automatic upload to Google Play is built (step 8) but has never run against the real Google Play; the first file must be uploaded by hand anyway.
 - iPad screenshots (only needed if the iPhone app is also offered for iPad) and Google tablet screenshots (optional).
 - A way for reviewers to see their position and tracking away from a ski resort: the simulated-location switch exists
   only on the preview, never in the store apps. To decide: switch it on for the reviewers' account only.

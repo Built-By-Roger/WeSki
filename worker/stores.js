@@ -5,6 +5,7 @@ import {
 } from './accounts.js';
 import { addSummary, publicTotals, publicLiftWaits, cellBand, MAX_NET_CELLS_PER_DAY, publicReport, publicProblem } from './evidence.js';
 import { liveNow, LIVE_WINDOW_S, LIVE_KEEP_S } from '../src/waits.js';
+import { randomBelow } from '../src/random.js';
 import { HistoryStore } from './history.js';
 import { ensembleStep, ensembleRecord } from './meteoswiss.js';
 import { keepResort } from './capture.js';
@@ -119,14 +120,14 @@ export class Accounts extends DurableObject {
   /** Make a one-time sign-in link token and a 6-digit code for this email. Returns {token, code}, or null when asked
    *  too often. The code is for the installed app: on iPhone a link in an email opens Safari, which does not share
    *  sign-ins with an app added to the home screen. */
-  async startLogin(email, ipKey) {
+  async startLogin(email, ipKey, fill) {
     email = normEmail(email);
     if (!this.allow('mail:' + email, 5, 3600e3) || !this.allow('ip:' + ipKey, 20, 3600e3)) return null;
     // App Store and Google Play reviewers cannot read our emails: the one account named in the secret REVIEW_EMAIL
     // signs in with the fixed 6-digit code in the secret REVIEW_CODE (both set by the owner in Cloudflare, given to the
     // stores in the review notes). It is an ordinary free account; wrong tries are capped like any other (#265).
     const review = this.reviewCode(email);
-    const token = randomToken(), code = review || String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0');
+    const token = randomToken(), code = review || String(randomBelow(1e6, fill)).padStart(6, '0');
     this.sql.exec('DELETE FROM logins WHERE expires < ?', Date.now());
     this.sql.exec('INSERT INTO logins VALUES (?, ?, ?, ?, 0)', await sha256(token), email, Date.now() + LOGIN_TTL_MS, await sha256(email + ':' + code));
     return { token, code, review: !!review };
