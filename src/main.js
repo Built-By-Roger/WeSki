@@ -262,6 +262,12 @@ function initMap(id) {
     const prep = await SkiMap.prepare(resort, { h: heights });
     if (mapId !== id) return;
     while (mapGate) { await mapGate.p; if (mapId !== id) return; }   // see holdMapBuild
+    // built a step at a time, a frame drawn between steps, so the globe and clouds never freeze (SkiMap.create)
+    const geo = new Geo(resort, heights);
+    const map = await SkiMap.create($('#map'), resort, geo, sur ? new Uint16Array(sur) : null, canopy,
+      { prep, antialias: smoothEdges(), landcover, cancelled: () => mapId !== id, paused: !!globe });
+    if (!map) return;
+    const q0 = S.map?.q || 0;   // keep the quality step the phone settled on at the last resort
     if (S.map) {                              // leaving the previous mountain
       S.loc?.setSim(false); S.loc?.stop();
       S.map.dispose();
@@ -269,14 +275,13 @@ function initMap(id) {
     }
     S.place = pl;
     S.resort = resort;
-    S.geo = new Geo(resort, heights);
+    S.geo = geo;
     S.router = null; S.graphLocked = false;
     S.graphP = loadGraph(id, pre || undefined);
     S.closures = new Set(prefs.get(pkey('closures'), id === 'jay-peak' ? prefs.get('closures', []) : []));
     S.me = null; S.pin = null; S.nav = null; S.wx = null; S.history = null; S.historyLoaded = false; S.crumbRec = null;
-    const q0 = S.map?.q || 0;   // keep the quality step the phone settled on at the last resort
     S.hasCanopy = !!canopy; S.hasLandcover = !!landcover;
-    S.map = new SkiMap($('#map'), resort, S.geo, sur ? new Uint16Array(sur) : null, canopy, { prep, antialias: smoothEdges(), landcover });
+    S.map = map;
     if (import.meta.env.DEV) window.__map = S.map;   // for local browser checks only
     S.map.maxFps = S.fps120 ? 120 : 60;
     if (q0) S.map.setQuality(q0);
