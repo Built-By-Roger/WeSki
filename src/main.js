@@ -930,7 +930,7 @@ async function goSki(id, btn, joinCode = null) {
   const sky = (clouds ||= new Clouds($('#clouds')));
   sky.start(1);
   // tapped before the globe had turned to the mountain: a slightly longer dive finishes the turn on the way down
-  const more = Math.min(0.6, Math.abs(g.turnLeft()) * 0.5);
+  const more = Math.min(1, Math.abs(g.turnLeft()) * 0.5);
   const into = new Promise((res) => setTimeout(() => sky.to(1, 0.75).then(res), 700 + more * 1000));
   await Promise.all([g.dive(1.45 + more), into]);
   S.map.setPaused(false);

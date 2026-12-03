@@ -21,3 +21,8 @@ export function peakHeight(drop) {
 export function dropOf(p) {
   return Number.isFinite(p?.top) && Number.isFinite(p?.base) && p.top > p.base ? p.top - p.base : null;
 }
+
+/** The shortest signed turn (radians, -pi to pi) that makes a difference of angles `dy` zero. */
+export function shortestTurn(dy) {
+  return Math.atan2(Math.sin(dy), Math.cos(dy));
+}

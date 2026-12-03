@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { pickHit } from './taphit.js';
 import { t } from './i18n.js';
+import { reduceMotion } from './globe.js';
 import { placeTr } from './placenames.js';
 import { MapControls } from 'three/examples/jsm/controls/MapControls.js';
 import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
@@ -1489,6 +1490,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
   // ---------- public state setters
   setMode(mode) {
     this.needsRender = true;
+    this.camGo = null;
     if (mode === this.mode) return;
     const c = this.controls;
     if (mode === '2d') {
@@ -1693,7 +1695,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
    *  for less motion). Touching the map stops it where it is. */
   glideTo(target, pos, seconds = 0.8) {
     const c = this.controls;
-    if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches || this.mode !== '3d') {
+    if (reduceMotion() || this.mode !== '3d') {
       this.camGo = null; c.target.copy(target); this.cam3.position.copy(pos); return;
     }
     this.camGo = { t: 0, dur: seconds, t0: c.target.clone(), p0: this.cam3.position.clone(), t1: target.clone(), p1: pos.clone() };
