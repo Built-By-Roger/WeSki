@@ -4,8 +4,7 @@
 //   npx vite --port 5311 --strictPort            (the app; needs the map: node tools/maps_r2.mjs pull stowe)
 //   node tools/embed.mjs --none && npx wrangler dev --port 8787 --var PAYWALL:off     (a local group server)
 //   PW_CHROMIUM=/opt/pw-browsers/chromium node tools/store/video.mjs [scene,scene]     (raw frames: design/store/.video/)
-//   python3 tools/store/video_music.py design/store/.video/music.wav   (the music, written to the scenes)
-//   node tools/store/video_compose.mjs design/store/.video/music.wav     (captions, joins, end card, sound: design/store/video/)
+//   node tools/store/video_compose.mjs design/store/music.m4a     (captions, joins, end card, the owner's music: design/store/video/)
 //
 // Script (owner, 2026-12-02): the app's own start screen dives into Stowe; a group is created and the crew joins; the
 // crew live on the map (on the music's drop); finding Maya and skiing the route to her; your ski day tracked live; the logo.
@@ -27,7 +26,7 @@ const ORIGIN = process.env.SHOTS_ORIGIN || 'http://localhost:5311', GROUPS = pro
 const LIVE = process.env.SHOTS_LIVE || 'https://skiwithme.cjmcg10.workers.dev';
 export const FPS = 30, EXTRA = 10, BAR = 1.924;
 export const W = 443, H = 960, SCALE = 2;          // 886 x 1920: Apple's app preview size for 6.9" and 6.5" iPhones
-/** Where the music's drop falls in the video (seconds; tools/store/video_music.py writes the music to this grid); the
+/** Where the music's drop falls in the video (seconds; the scenes are cut to a 124.75 beats-a-minute grid); the
  *  scene that starts there cuts in hard, on the beat. */
 export const DROP = 6 * BAR + 0.073;
 const bars = (n) => Math.round(n * BAR * FPS);

@@ -1,11 +1,11 @@
 // The finished store video from the frames tools/store/video.mjs took: scenes joined with short cross-fades (a hard
 // cut on the music's drop), captions held long enough to read, a status bar, a ring where a finger taps, a logo end card
-// on the music's last bar, and the music (tools/store/video_music.py). Two versions:
+// on the music's last bar, and the owner's music (design/store/music.m4a, made for this 29.8 s cut). Two versions:
 //   design/store/video/app-preview.mp4   886 x 1920, the App Store's app preview (the app fills the screen; captions
 //                                         are overlays, as Apple's rule 2.3.4 allows)
 //   design/store/video/youtube.mp4        1920 x 1080, for the YouTube link on Google Play: the same screen beside the caption
 //
-//   node tools/store/video_compose.mjs <music.wav> [portrait|landscape]
+//   node tools/store/video_compose.mjs design/store/music.m4a [portrait|landscape]
 /* global window, document */
 import { createRequire } from 'node:module';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -175,6 +175,6 @@ async function render(land) {
   console.log('saved', path.relative('.', out), len, 's');
 }
 
-if (!existsSync(music || '')) { console.log('usage: node tools/store/video_compose.mjs <music.wav> [portrait|landscape]'); process.exit(1); }
+if (!existsSync(music || '')) { console.log('usage: node tools/store/video_compose.mjs design/store/music.m4a [portrait|landscape]'); process.exit(1); }
 if (only !== 'landscape') await render(false);
 if (only !== 'portrait') await render(true);
