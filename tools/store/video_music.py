@@ -1,25 +1,25 @@
-"""The store video's music, made from scratch by this script (no recording or sample is used, so nothing needs
-clearing), modelled closely on the owner's reference track (design/store/music.m4a): a quiet, airy D chord of pure
-tones, each note a pair a few cents apart so it breathes slowly in time with the bars, a strong low D underneath, and
-only a few sharp accents standing out of it: a bright swish, a short bell, and at the climax the whole chord swelling up
-over about a second while quick rising pings lead into a high chord that holds to the end. No drums. Written to the
-video's own timeline:
+"""The store video's music, written and synthesised from scratch by this script (no recording or sample is used, so
+nothing needs clearing). It keeps the simple, airy feel of the owner's first track (soft pure tones, no drums) but is its
+own piece: in A major, with a short tune of its own (a rising call and a falling answer, like calling a friend across the
+slope), plucked notes that sparkle like snow, and four chords that turn once a bar (A, F#m7, Dmaj9, Esus4 to E). It is
+written to the video's own timeline:
 
     python3 tools/store/video_music.py design/store/.video/music.wav
 
 A bar is BAR = 1.924 s (124.75 beats a minute) and bar lines fall at 0.073 + k * BAR, the grid the video's scenes are
-cut to (tools/store/video.mjs) and the reference track's own grid.
+cut to (tools/store/video.mjs).
 
-    0 s        the chord fades in; a swish on bar 1 (2.0 s) as the globe turns
-    5.8 s      a bell as the map appears (bar 3)
-    11.617 s   the cut to the crew (bar 6): the chord swells up through it with the high chord, then rising pings
-    15.47 s    a swish on directions (bar 8)
-    22.2 s     rising pings into the ski day
-    27.01 s    a bell on the logo (bar 14); the last 1.2 s fade to silence
+    bars 0-3    globe and the pick: the chords fade in, the tune is heard once on a soft bell, high sparkles;
+                air rises through the dive and clouds into bar 3
+    bar 3       the map appears (5.85 s): a bell chord, the low notes come in, plucked notes start in eighths
+    bars 4-6    the group: plucks and chords; a short rise of air into the cut
+    bar 6       the cut to the crew (11.617 s): everything opens up, the tune comes in on a soft whistle
+    bar 8       directions (15.47 s): a soft swish; the tune again, answered an octave up
+    bar 11.5    the ski day (22.2 s): a run of rising plucks
+    bar 14      the logo (27.01 s): the tune ends on A, one bell chord rings out; the last 1.5 s fade to silence
 
-The levels are set by the design, as in the reference (quiet before the climax, about 13 dB fuller after it), and the
-swell into the climax is one smooth rise, never a step. The two tones of each pair sit mostly left and mostly right, so
-the chord is wide but nothing cancels when a phone plays it in mono. Everything is synthesised with numpy.
+No volume step anywhere: chords overlap as they change, each part fades in over at least a beat, and the reverb's two
+channels share most of their sound, so nothing cancels when a phone plays the music in mono. Uses numpy only.
 """
 import sys
 import wave
@@ -32,22 +32,39 @@ BEAT = BAR / 4
 T0 = 0.073
 LENGTH = 29.8
 N = int(LENGTH * SR)
-CUT, END = 6, 14           # bars of the cut to the crew and of the logo
-rng = np.random.default_rng(7)
+MAP, CUT, DIRS, DAY, END = 3, 6, 8, 11.5, 14      # bars of the video's changes
+rng = np.random.default_rng(11)
 TT = np.arange(N) / SR
-SWISH, BELL, AIR = 0.7, 0.75, 0.09     # levels of the accents and the air against the drone (matched to the reference)
 
-# D2 D3 A3 E4 F#4 A4 with their levels (the reference's D with an added ninth, the low D loudest)
-DRONE = [(38, 1.0), (50, 0.5), (57, 0.45), (64, 0.3), (66, 0.35), (69, 0.22)]
-HIGH = [(74, 0.4), (78, 0.33), (81, 0.3)]    # D5 F#5 A5: the climax chord
+NOTE = {n: i for i, n in enumerate(['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'])}
 
 
-def bar_t(k):
-    return T0 + k * BAR
+def m(name):
+    """'C#5' -> midi number."""
+    return NOTE[name[:-1]] + 12 * (int(name[-1]) + 1)
 
 
-def hz(m):
-    return 440.0 * 2 ** ((m - 69) / 12)
+def hz(n):
+    return 440.0 * 2 ** ((n - 69) / 12)
+
+
+def bar_t(k, beat=0.0):
+    return T0 + k * BAR + beat * BEAT
+
+
+# one chord a bar: (low note, chord notes for the pad, notes the plucks run over)
+CHORDS = [
+    ('A1', ['A3', 'C#4', 'E4', 'B4'], ['A4', 'C#5', 'E5', 'B5']),          # A add9
+    ('F#1', ['F#3', 'A3', 'C#4', 'E4'], ['F#4', 'A4', 'C#5', 'E5']),       # F#m7
+    ('D2', ['D3', 'F#3', 'A3', 'C#4', 'E4'], ['D5', 'F#5', 'A4', 'E5']),   # Dmaj9
+    ('E2', ['E3', 'A3', 'B3', 'E4'], ['E4', 'A4', 'B4', 'E5']),            # Esus4 (to E on beat 3)
+]
+E_MAJ = ['E3', 'G#3', 'B3', 'E4']
+
+# the tune over two bars: (beat, note, length in beats). The call rises, the answer comes home.
+TUNE = [(0, 'C#5', 1), (1, 'E5', 0.5), (1.5, 'F#5', 0.5), (2, 'E5', 1.5), (3.5, 'C#5', 0.5),
+        (4, 'B4', 1), (5, 'C#5', 0.5), (5.5, 'A4', 0.5), (6, 'B4', 2)]
+TUNE_END = [(0, 'C#5', 1), (1, 'E5', 0.5), (1.5, 'F#5', 0.5), (2, 'E5', 1), (3, 'B4', 1), (4, 'A4', 4)]
 
 
 def _shape(x, g):
@@ -70,23 +87,6 @@ def smooth_step(x):
     return x * x * (3 - 2 * x)
 
 
-def pair(m, period=None, dip=0.0, cents=3.0):
-    """One note as two pure tones slightly apart, one mostly left and one mostly right. Their sum rises and falls
-    slowly (the reference's breathing): with `period` it dips once every `period` seconds, at `dip` and every period
-    after; without, the tones are `cents` apart and dip where they happen to."""
-    f = hz(m)
-    if period:
-        d = 1 / (2 * period)
-        phi = np.pi / 2 - 2 * np.pi * d * dip       # a + b = 2 sin(2 pi f t) cos(2 pi d t + phi): zero at t = dip
-    else:
-        d = f * (2 ** (cents / 1200) - 1) / 2
-        phi = rng.random() * 6.28
-    base = rng.random() * 6.28
-    a = np.sin(2 * np.pi * (f - d) * TT + base - phi)
-    b = np.sin(2 * np.pi * (f + d) * TT + base + phi)
-    return np.stack([a + 0.45 * b, b + 0.45 * a], 1) / 2.9
-
-
 def reverb(x, seconds, wet, tone=6000):
     n = int(seconds * SR)
     t = np.arange(n) / SR
@@ -100,107 +100,203 @@ def reverb(x, seconds, wet, tone=6000):
     return x * (1 - wet) + out * wet
 
 
-def bell(m, seconds=2.0, decay=0.45):
-    """A short bell: the note, its octave and a faint high partial, struck and dying away in about a second."""
-    n = int(seconds * SR)
-    t = np.arange(n) / SR
-    f = hz(m)
+class Track:
+    def __init__(self):
+        self.x = np.zeros((N + 4 * SR, 2))
+
+    def add(self, t, sig, gain=1.0, pan=0.0):
+        if sig.ndim == 1:
+            sig = np.stack([sig * np.sqrt(1 - pan), sig * np.sqrt(1 + pan)], 1)
+        i = int(round(t * SR))
+        if i >= N:
+            return
+        j = min(i + len(sig), len(self.x))
+        self.x[max(i, 0):j] += sig[max(0, -i):j - i] * gain
+
+
+# --- the sounds -------------------------------------------------------------------------------------------------------
+
+def pad_note(n, seconds, attack=0.35, release=0.5):
+    """A soft pad note: two pure tones a few cents apart (one mostly left, one mostly right) and a quiet octave."""
+    k = int((seconds + release) * SR)
+    t = np.arange(k) / SR
+    f = hz(n)
+    ph = rng.random(2) * 6.28
+    a = np.sin(2 * np.pi * f * 2 ** (-4 / 1200) * t + ph[0]) + 0.12 * np.sin(4 * np.pi * f * t + ph[0])
+    b = np.sin(2 * np.pi * f * 2 ** (4 / 1200) * t + ph[1]) + 0.12 * np.sin(4 * np.pi * f * t + ph[1])
+    env = smooth_step(t / attack) * smooth_step((seconds + release - t) / release)
+    return np.stack([a + 0.5 * b, b + 0.5 * a], 1) / 3 * env[:, None]
+
+
+def pluck(n, seconds=1.2):
+    """A soft plucked note, like a kalimba: a quick bright edge that settles into a pure tone."""
+    k = int(seconds * SR)
+    t = np.arange(k) / SR
+    f = hz(n)
+    y = (np.sin(2 * np.pi * f * t) * np.exp(-t / 0.35)
+         + 0.3 * np.sin(2 * np.pi * 3.01 * f * t) * np.exp(-t / 0.06)
+         + 0.12 * np.sin(2 * np.pi * 5.4 * f * t) * np.exp(-t / 0.02))
+    return y * smooth_step(t / 0.002)
+
+
+def bell(n, seconds=3.0, decay=0.9):
+    """A clear bell: the note, an octave and a few bell partials that die away first."""
+    k = int(seconds * SR)
+    t = np.arange(k) / SR
+    f = hz(n)
     y = (np.sin(2 * np.pi * f * t) * np.exp(-t / decay)
-         + 0.25 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t / (decay * 0.6))
-         + 0.06 * np.sin(2 * np.pi * 2.76 * f * t) * np.exp(-t / (decay * 0.3)))
+         + 0.4 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t / (decay * 0.5))
+         + 0.15 * np.sin(2 * np.pi * 2.76 * f * t) * np.exp(-t / (decay * 0.25))
+         + 0.06 * np.sin(2 * np.pi * 5.4 * f * t) * np.exp(-t / (decay * 0.1)))
     return y * smooth_step(t / 0.003)
 
 
-def swish(peak_at):
-    """A bright, centred swish of air: up in a quarter second, a short hold, down in under half a second, brighter at
-    its peak than at its edges. Returns (start time, signal)."""
-    up, hold, down = 0.27, 0.12, 0.45
-    n = int((up + hold + down) * SR)
-    t = np.arange(n) / SR
-    env = np.where(t < up, smooth_step(t / up) ** 1.5,
-                   np.where(t < up + hold, 1.0, smooth_step(1 - (t - up - hold) / down) ** 1.3))
-    noise = rng.standard_normal(n)
-    bright = highpass(lowpass(noise, 9000), 2500)
-    dark = highpass(lowpass(noise, 3500), 900)
-    y = (dark / np.std(dark) * (1 - env) + bright / np.std(bright) * env) * env
-    side = highpass(lowpass(rng.standard_normal(n), 8000), 2500)
-    side = side / np.std(side) * env * 0.15
-    return peak_at - up - hold / 2, np.stack([y + side, y - side], 1)
+def whistle(n, seconds):
+    """A soft whistle-like lead: a pure tone with a gentle vibrato that grows as the note is held, and a touch of
+    breath."""
+    k = int((seconds + 0.25) * SR)
+    t = np.arange(k) / SR
+    f = hz(n)
+    vib = 1 + 0.004 * smooth_step((t - 0.25) / 0.4) * np.sin(2 * np.pi * 5.2 * t)
+    ph = 2 * np.pi * np.cumsum(f * vib) / SR
+    y = np.sin(ph) + 0.08 * np.sin(2 * ph)
+    breath = highpass(lowpass(rng.standard_normal(k), 4000), 1200) * 0.025
+    env = smooth_step(t / 0.06) * smooth_step((seconds + 0.25 - t) / 0.25)
+    return (y + breath) * env
 
+
+def sub(n, seconds):
+    k = int((seconds + 0.3) * SR)
+    t = np.arange(k) / SR
+    f = hz(n)
+    y = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(4 * np.pi * f * t)
+    return y * smooth_step(t / 0.25) * smooth_step((seconds + 0.3 - t) / 0.3)
+
+
+def air_rise(seconds, fall=0.6):
+    """Air that rises in brightness and level over `seconds`, then falls away over `fall`. Returns the signal; its
+    loudest point is at `seconds`."""
+    k = int((seconds + fall) * SR)
+    t = np.arange(k) / SR
+    up = np.clip(t / seconds, 0, 1)
+    env = np.where(t < seconds, up ** 2.2, smooth_step(1 - (t - seconds) / fall))
+    noise = rng.standard_normal((k, 2))
+    noise[:, 1] = 0.7 * noise[:, 0] + 0.7 * noise[:, 1]
+    dark, bright = lowpass(noise, 1200), highpass(lowpass(noise, 9000), 1500)
+    dark, bright = dark / np.std(dark), bright / np.std(bright)
+    y = dark * (1 - up)[:, None] + bright * up[:, None]
+    return y * env[:, None]
+
+
+# --- the piece --------------------------------------------------------------------------------------------------------
 
 def main(out_path):
-    mix = np.zeros((N + 6 * SR, 2))
+    pads, low, plk, bells, lead, air = Track(), Track(), Track(), Track(), Track(), Track()
+    bars = int(np.ceil(END)) + 2
 
-    def add(t, sig, g=1.0):
-        if sig.ndim == 1:
-            sig = np.stack([sig, sig], 1)
-        i = int(round(t * SR))
-        j = min(i + len(sig), len(mix))
-        mix[i:j] += sig[: j - i] * g
-
-    # the drone. As in the reference, D2 breathes over two bars with its dip just before the climax (bars 2, 4, 6 ...),
-    # D3 over one bar (dips half a bar off), the rest at their own pace, 3 cents apart.
-    drone = np.zeros((N, 2))
-    for m, g in DRONE:
-        if m == 38:
-            p = pair(m, 2 * BAR, bar_t(2) - 0.1)
-        elif m == 50:
-            p = pair(m, BAR, bar_t(0.5) - 0.15)
+    # chords, once a bar, overlapping as they change; the last (A) rings through the logo
+    for k in range(bars):
+        t = bar_t(k)
+        if t >= LENGTH:
+            break
+        if k >= END:
+            for n in CHORDS[0][1] + ['E5']:
+                pads.add(t, pad_note(m(n), LENGTH - t + 0.5), 1.0)
+            continue
+        bass, notes, _ = CHORDS[k % 4]
+        if k % 4 == 3:                            # Esus4 for two beats, then E
+            for n in notes:
+                pads.add(t, pad_note(m(n), BAR / 2 + 0.1), 1.0)
+            for n in E_MAJ:
+                pads.add(t + BAR / 2, pad_note(m(n), BAR / 2 + 0.1, attack=0.2), 1.0)
         else:
-            p = pair(m)
-        drone += p * g
-    # its shape: in over half a second, fuller for the first bar, then quiet until the second before the cut, where it
-    # swells up about 13 dB in one smooth rise and stays there
-    db = np.interp(TT, [0, 0.6, 1.6, 3.2, bar_t(CUT) - 0.5, bar_t(CUT) + 0.4, LENGTH], [-40, 0, -2, -7, -7, 6, 6])
-    drone *= (10 ** (db / 20) * smooth_step(TT / 0.6))[:, None]
-    add(0, reverb(drone, 2.5, 0.2))
+            for n in notes:
+                pads.add(t, pad_note(m(n), BAR + 0.1), 1.0)
+        if k >= MAP:                              # the low notes, from the map onwards, all between D2 and A2
+            n = m(bass)
+            low.add(t, sub(n + 12 if n < m('D2') else n, BAR), 1.0)
+    low.add(bar_t(END), sub(m('A1') + 12, LENGTH - bar_t(END)), 1.0)
 
-    # the high chord: swells in through the second before the cut, holds to the end
-    hc = sum(pair(m) * g for m, g in HIGH)
-    hc *= (smooth_step((TT - (bar_t(CUT) - 0.4)) / 1.0) * 10 ** (6 / 20))[:, None]
-    add(0, reverb(hc, 3.0, 0.3))
+    # plucked eighths over the chord, from the map until the logo; up an octave from the cut, a quick rising run into
+    # the ski day
+    for k in range(MAP, END):
+        arp = CHORDS[k % 4][2]
+        order = [0, 1, 2, 3, 2, 1, 3, 1]
+        for i in range(8):
+            if k == 5 and i >= 6:                 # make room for the rise into the cut
+                continue
+            n = m(arp[order[i]])
+            g = 0.55 if i % 2 == 0 else 0.4
+            plk.add(bar_t(k, i / 2), pluck(n), g, pan=0.35 * np.sin(i * 1.3 + k))
+            if k >= CUT:
+                plk.add(bar_t(k, i / 2), pluck(n + 12, 0.8), g * 0.28, pan=-0.35 * np.sin(i * 1.3 + k))
+    for i, n in enumerate(['A4', 'C#5', 'E5', 'A5', 'C#6', 'E6']):
+        plk.add(bar_t(DAY - 0.25) + i * BEAT / 4, pluck(m(n), 1.0), 0.09, pan=-0.5 + 0.2 * i)
 
-    # accents, with a little room of their own
-    acc = np.zeros_like(mix)
+    # sparkles before the map: a few high, quiet plucks from the A major pentatonic
+    for t, n in ((0.9, 'E6'), (1.6, 'B5'), (2.6, 'C#6'), (3.3, 'F#6'), (4.0, 'E6'), (4.6, 'A6')):
+        plk.add(t, pluck(m(n), 1.2), 0.16, pan=rng.uniform(-0.6, 0.6))
 
-    def accent(t, sig, g):
-        if sig.ndim == 1:
-            sig = np.stack([sig, sig], 1)
-        i = int(round(t * SR))
-        j = min(i + len(sig), len(acc))
-        acc[i:j] += sig[: j - i] * g
+    # the tune: once on a soft bell over the globe (bar 1), on the whistle from the cut, again with an octave answer
+    # from directions, ending on A at the logo
+    def play(at_bar, tune, voice, gain, shift=0):
+        for beat, n, length in tune:
+            t = bar_t(at_bar, beat)
+            if voice == 'bell':
+                bells.add(t, bell(m(n) + shift, 2.0, 0.7), gain)
+            else:
+                lead.add(t, whistle(m(n) + shift, length * BEAT * 0.95), gain)
 
-    for peak, g in ((bar_t(1) + 0.15, SWISH), (bar_t(8) + 0.15, SWISH * 0.7)):
-        start, sig = swish(peak)
-        accent(start, sig, g)
-    for t, g in ((bar_t(3) - 0.05, BELL), (bar_t(END), BELL * 0.9)):
-        for m in (74, 81):                          # D5 and A5 struck together
-            accent(t, bell(m), g)
-    # rising pings: A4 D5 F#5 just after the cut (as the reference's just after its climax), D5 F#5 A5 into the ski day
-    for t0, notes, g in ((bar_t(CUT) + 0.4, (69, 74, 78), BELL * 0.9), (bar_t(11.5) - 0.25, (74, 78, 81), BELL * 0.5)):
-        for i, m in enumerate(notes):
-            accent(t0 + i * 0.14, bell(m, 1.5, 0.35), g)
-    mix += reverb(acc, 2.0, 0.25)
+    play(1, TUNE, 'bell', 0.22)
+    play(CUT, TUNE, 'whistle', 0.32)
+    play(DIRS, TUNE, 'whistle', 0.32)
+    play(DIRS + 2, TUNE, 'bell', 0.09, 12)
+    play(DIRS + 4, TUNE, 'whistle', 0.30)
+    play(END - 2, TUNE_END, 'whistle', 0.32)
 
-    # soft wind underneath the whole way, wide, at one level (the reference's air: about a third of the sound in the
-    # quiet part, much less once the chord swells)
-    air = rng.standard_normal((N, 2))
-    f = np.fft.rfftfreq(N, 1 / SR)
-    air = _shape(air, 1 / np.sqrt(np.maximum(f, 20) / 250))           # pink: equal power in every octave
-    air = lowpass(highpass(air, 250, 2), 1500, 1)
-    air = lowpass(air, 7000, 2)
-    add(0, air / np.std(air) * AIR)
+    # bell chords on the map and on the logo
+    for t, g in ((bar_t(MAP), 0.3), (bar_t(END), 0.34)):
+        for i, n in enumerate(['A4', 'E5', 'A5', 'C#6']):
+            bells.add(t + 0.03 * i, bell(m(n), 3.5, 1.1), g * (1 - 0.15 * i), pan=0.3 * (-1) ** i)
 
-    mix = mix[:N]
-    mix *= (np.clip((LENGTH - TT) / 1.2, 0, 1) ** 1.5)[:, None]     # silent on the last frame
-    mix = highpass(mix, 28, 2)
-    mix = mix / np.max(np.abs(mix)) * 0.89
+    # air: rising through the dive and clouds into the map, a short rise into the cut, soft swishes on directions and
+    # the ski day
+    for peak, rise, g in ((bar_t(MAP) - 0.05, 2.6, 0.05), (bar_t(CUT) - 0.02, 0.9, 0.045),
+                          (bar_t(DIRS), 0.45, 0.03), (bar_t(DAY), 0.45, 0.012)):
+        air.add(peak - rise, air_rise(rise), g)
+
+    # the mix: the pads come up gently over the first bar and open (brighter, about 3 dB fuller) through the cut
+    tt = TT
+    open_up = smooth_step((tt - (bar_t(CUT) - 0.6)) / 1.0)
+    pad_mix = pads.x[:N]
+    pad_mix = lowpass(pad_mix, 1600) * (1 - open_up)[:, None] + lowpass(pad_mix, 3500) * open_up[:, None]
+    pad_mix *= (smooth_step(tt / 1.6) * (0.75 + 0.25 * open_up))[:, None]
+
+    def full(tr):
+        return tr.x[:N]
+
+    # the low notes ease in over the bar after the map, and the low notes and plucks sit a little lower until the cut,
+    # so the music grows gently in two steps rather than jumping when the map appears
+    before = 0.62 + 0.38 * smooth_step((tt - (bar_t(CUT) - 0.6)) / 1.0)
+    low.x[:N] *= (smooth_step((tt - bar_t(MAP)) / BAR) * before)[:, None]
+    plk.x[:N] *= (0.4 + 0.6 * smooth_step((tt - bar_t(MAP) + 0.1) / (2 * BAR)))[:, None] * before[:, None]
+
+    mix = (reverb(pad_mix * 0.30, 3.0, 0.35)
+           + reverb(full(low) * 0.18, 1.5, 0.1)
+           + reverb(full(plk) * 0.10, 2.2, 0.35)
+           + reverb(full(bells) * 0.16, 3.5, 0.4)
+           + reverb(full(lead) * 0.10, 2.8, 0.35)
+           + reverb(full(air), 2.0, 0.3))
+
+    mix *= (np.clip((LENGTH - tt) / 1.5, 0, 1) ** 1.3)[:, None]      # silent on the last frame
+    mix = highpass(mix, 30, 2)
+    mix = np.tanh(mix / (np.max(np.abs(mix)) * 0.95)) * 0.89 / np.tanh(1 / 0.95)
     with wave.open(out_path, 'wb') as f:
         f.setnchannels(2)
         f.setsampwidth(2)
         f.setframerate(SR)
         f.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
-    print(f'{out_path}: {N / SR:.2f} s, climax at {bar_t(CUT):.3f} s, logo at {bar_t(END):.2f} s')
+    print(f'{out_path}: {N / SR:.2f} s, map at {bar_t(MAP):.2f} s, cut at {bar_t(CUT):.3f} s, logo at {bar_t(END):.2f} s')
 
 
 if __name__ == '__main__':

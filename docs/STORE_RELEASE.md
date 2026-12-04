@@ -131,12 +131,12 @@ smoothed follow camera (the panel is shown at the app's shorter panel height so 
 music's last bar: the logo, SkiWithMe and "Your mountain. Your crew." (no store names, prices or "download now", as both
 stores ask). Every frame is the real app, taken one frame at a time on a fake clock so movement is smooth; the skiers are
 made up. The music is made from scratch by `tools/store/video_music.py` (synthesised, no recording or sample, so nothing to
-clear), modelled closely on the owner's reference track (`design/store/music.m4a`) and measured against it band by
-band: a quiet D chord of pure tones that breathe in time with the bars, a strong low D, soft wide air underneath, a
-bright swish on bar 1 and on directions, a short bell as the map appears and on the logo, and at the cut to the crew
-(11.6 s) the chord swells up about 13 dB in one smooth rise while a high chord comes in and rising pings follow. The
-levels follow the reference (quiet, then fuller from the climax) rather than being evened out, and the compose step sets
-one fixed volume for it rather than ffmpeg's moving loudness correction. `MUSIC_ONLY=1` puts new music on the pictures
+clear), its own piece in the simple, airy style of the owner's first track (soft pure tones, no drums): A major,
+four chords turning once a bar (A, F#m7, Dmaj9, Esus4 to E), a short tune of its own (a rising call and a falling
+answer), plucked notes like snow sparkles. Written to the video's timeline: the tune on a bell over the globe, air rising
+through the dive, a bell chord and plucks as the map appears, the tune on a soft whistle from the cut to the crew at
+11.6 s, and the tune ending on A with a bell chord on the logo. It grows gently from scene to scene with no step in
+volume (also in mono), and the compose step sets one fixed volume for it rather than ffmpeg's moving loudness correction. `MUSIC_ONLY=1` puts new music on the pictures
 already made, without making them again. Scene lengths are whole bars of the music.
 It was made in a desktop browser at phone size, not on a phone.
 
