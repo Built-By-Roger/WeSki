@@ -137,6 +137,7 @@ export function skiDay(upTo = Infinity) {
   }
   return out;
 }
+// Deterministic fixed-seed jitter for reproducible renders; do not swap back to Math.random() (CodeQL js/insecure-randomness).
 const jitterRandom = (() => { let a = 0x9e3779b9; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
 function alongJ(pts, d, jitter = 0) {
   let left = d;

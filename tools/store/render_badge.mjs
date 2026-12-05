@@ -2,14 +2,12 @@
 //   node tools/store/render_badge.mjs <badge.svg> <out.png> <height px>
 import { chromium } from 'playwright';
 import fs from 'node:fs';
-{
-  const [svgPath, out, h] = process.argv.slice(2);
-  let svg = fs.readFileSync(svgPath, 'utf8');
-  const H = Number(h), W = H * 119.66407 / 40;
-  svg = svg.replace(/width="119.66407" height="40"/, `width="${W}" height="${H}"`);
-  const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: Math.ceil(W), height: H }, deviceScaleFactor: 1 });
-  await p.setContent(`<html><body style="margin:0;background:transparent">${svg}</body></html>`);
-  await p.locator('svg').screenshot({ path: out, omitBackground: true });
-  await b.close();
-}
+const [svgPath, out, h] = process.argv.slice(2);
+let svg = fs.readFileSync(svgPath, 'utf8');
+const H = Number(h), W = H * 119.66407 / 40;
+svg = svg.replace(/width="119.66407" height="40"/, `width="${W}" height="${H}"`);
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: Math.ceil(W), height: H }, deviceScaleFactor: 1 });
+await p.setContent(`<html><body style="margin:0;background:transparent">${svg}</body></html>`);
+await p.locator('svg').screenshot({ path: out, omitBackground: true });
+await b.close();
