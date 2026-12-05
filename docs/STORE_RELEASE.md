@@ -75,7 +75,7 @@ YOUR SKI DAY
 
 WEATHER AND SNOW
 • Summit and base forecast for every resort
-• Radar with a 12-hour outlook at US resorts
+• Radar where a radar sees the resort: live with a 12-hour outlook in the US and Canada (15 hours in Japan), live only in Alaska. In the Alps, a 60-hour outlook everywhere and live radar in Austria and eastern Switzerland
 • Ski-day scores to pick the best day and the best mountain
 
 SAFETY
@@ -91,17 +91,51 @@ Privacy: https://skiwithme.builtbyroger.app/legal/privacy
 
 Check the feature list against the app before pasting; change the mountain count when it changes.
 
-**Pictures** (made 2026-12-01 by `tools/store/shots.mjs` and `tools/store/feature.mjs`, in `design/store/`):
+**Pictures** (last rendered 2026-12-02 by the "Store pictures and video" GitHub workflow, which runs
+`tools/store/shots.mjs` and `tools/store/feature.mjs`; in `design/store/`). Every set has the same eight scenes, numbered
+in the order to upload them: `1-crew`, `2-meet`, `3-friend`, `4-mountains`, `5-stats`, `6-map`, `7-weather`,
+`8-forecast`.
 
-- `design/store/iphone/`: six iPhone screenshots, 1320 × 2868 (App Store Connect → the 6.9" iPhone slot; Apple scales
-  them for the other sizes). Upload in the numbered order.
-- `design/store/google/`: the same six at 1242 × 2208 for Play's phone screenshots, `feature-graphic.png` (1024 × 500)
-  and `icon-512.png`.
+- `design/store/iphone/`: the eight iPhone screenshots, 1320 × 2868 (App Store Connect → the 6.9" iPhone slot; Apple
+  scales them for the other sizes).
+- `design/store/google/`: the same eight at 1242 × 2208 for Play's phone screenshots (`1-crew.jpg` to `8-forecast.jpg`),
+  the 7-inch tablet set at 1200 × 1920 (`tablet7-1-crew.jpg` to `tablet7-8-forecast.jpg`), the 10-inch tablet set at
+  1600 × 2560 (`tablet10-1-crew.jpg` to `tablet10-8-forecast.jpg`), `feature-graphic.png` (1024 × 500) and
+  `icon-512.png`. Play Console → Store listing has one slot for each: phone, 7-inch tablet, 10-inch tablet.
+- `design/store/overview-iphone.jpg`, `overview-google-phone.jpg` and `overview-google-tablet.jpg`: one sheet per set
+  showing all eight side by side, for looking them over. They are not uploaded.
 
 They are the app's own screens at Stowe with a caption above each. The skiers in the group picture (Alex, Maya, Sam,
 Jo) are made up; the weather and forecast are the real ones from the day the pictures were taken. They were taken from
 the app running in a desktop browser at phone size, not on a phone. Retake them when the look of the app changes (the
 commands are at the top of `tools/store/shots.mjs`).
+
+**Video** (made 2026-12-02 by `tools/store/video.mjs` and `tools/store/video_compose.mjs`; the files are not in git,
+make them again with the commands at the top of `video.mjs`):
+
+- `design/store/video/app-preview.mp4`: 886 × 1920, 29.8 s, 30 fps, H.264 with AAC 256 kb/s stereo. App Store Connect →
+  the 6.9" iPhone slot → App Previews. Apple's rules: 15 to 30 s, only the app's own screens (captions laid over them
+  are allowed, no device frames, no hands). The app fills the screen; the captions sit over it.
+- `design/store/video/youtube.mp4`: 1920 × 1080, the same scenes beside the caption. Upload it to YouTube (public or
+  unlisted, not age-restricted, ads off) and paste the link in Play Console → Store listing → Video. Google's rules: no
+  prices, "free", "best" or "download now" in the video; it has none.
+
+Script (owner approved 2026-12-02, revised after their reviews on 2026-12-02 and 12-03), about 30 s with each caption
+held long enough to read: the app's start screen; Stowe is picked, the globe turns to it, Ski Here, and the dive rests on
+the whole mountain for a moment (no caption, about 7.8 s);
+"Start a group in seconds": a group is created, its code appears and Maya, Sam and Jo join; a hard cut on the music's
+drop to "See your whole crew, live", the crew on the 3D map (4 s); "Find them in seconds": tapping Maya, then
+"Directions at your level" while skiing the blue route to her; "Your ski day, tracked": skiing down from the gondola
+at real speed (pushing off to about 27 mph) while the Stats panel counts speed, vertical and distance live, with a
+smoothed follow camera (the panel is shown at the app's shorter panel height so the run shows above it); the end card on the
+music's last bar: the logo, SkiWithMe and "Your mountain. Your crew." (no store names, prices or "download now", as both
+stores ask). Every frame is the real app, taken one frame at a time on a fake clock so movement is smooth; the skiers are
+made up. The music is the owner's own track, `design/store/music.m4a` (supplied 2026-12-04, exactly 29.8 s, made for this cut);
+earlier generated tracks are in git history (`tools/store/video_music.py`). The compose step sets one fixed volume for it rather than ffmpeg's moving loudness correction. `MUSIC_ONLY=1` puts new music on the pictures
+already made, without making them again. Scene lengths are whole bars of the music.
+It was made in a desktop browser at phone size, not on a phone.
+
+To record here: who made the track, with what tool or service, and the licence that allows use in the App Store preview and on YouTube.
 
 ## What both stores ask about data
 
@@ -207,7 +241,7 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
 - Google Play purchases are built but have never run against the real Google Play or on a phone. Not built: Season to
   Crew upgrade inside the Android app.
 - Automatic upload to Google Play is built (step 8) but has never run against the real Google Play; the first file must be uploaded by hand anyway.
-- iPad screenshots (only needed if the iPhone app is also offered for iPad) and Google tablet screenshots (optional).
+- iPad screenshots (only needed if the iPhone app is also offered for iPad).
 - A way for reviewers to see their position and tracking away from a ski resort: the simulated-location switch exists
   only on the preview, never in the store apps. To decide: switch it on for the reviewers' account only.
 - Any check on a real iPhone or Android phone.

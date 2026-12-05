@@ -1,5 +1,6 @@
 // Pure group-room logic (no Cloudflare APIs) so it can be unit tested.
 export const MAX_MEMBERS = 20;
+export const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O/1/I/L
 export const IDLE_MS = 12 * 60 * 60 * 1000; // rooms are wiped after 12 h without activity
 // Messages one socket may send in MSG_WINDOW_MS; more are dropped unanswered. The app sends a position at most every
 // 4 s, a ping every 25 s and a few messages on connecting, so 20 in 10 s is far above any real phone.

@@ -1,0 +1,95 @@
+name: Store pictures and video
+# Makes the App Store / Google Play pictures (#282) and the store video (#287) from the app itself, because the
+# machines they are made on have no ffmpeg or map. The commands are the ones at the top of tools/store/*.mjs.
+# Artifacts: "SkiWithMe-store-pictures" and "SkiWithMe-store-video", each made by its own job, side by side.
+on:
+  # The push trigger only fires on this branch. After the merge the owners re-render with "Run workflow" on main.
+  push:
+    branches: ['claude/store-video']
+    paths:
+      - 'tools/store/**'
+      - '.github/workflows/store-media.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: skiwithme-store-media-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  render:
+    name: ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [pictures, video]
+    env:
+      SHOTS_ORIGIN: http://localhost:5311
+      SHOTS_GROUPS: http://127.0.0.1:8787
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Browser and video tools
+        run: |
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+      - name: Download the Stowe map from R2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_R2_READ_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          for try in 1 2 3 4 5; do
+            node tools/maps_r2.mjs pull stowe && exit 0
+            echo "pull failed, retrying (try $((try + 1)) after a wait)"
+            sleep 90
+          done
+          exit 1
+      - name: Start the app and a local group server
+        run: |
+          nohup npx vite --port 5311 --strictPort > "$RUNNER_TEMP/vite.log" 2>&1 &
+          node tools/embed.mjs --none
+          nohup npx wrangler dev --port 8787 --var PAYWALL:off > "$RUNNER_TEMP/wrangler.log" 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sf -o /dev/null http://localhost:5311/ && curl -s -o /dev/null http://127.0.0.1:8787/; then echo "both up"; exit 0; fi
+            sleep 2
+          done
+          tail -n 40 "$RUNNER_TEMP/vite.log" "$RUNNER_TEMP/wrangler.log"
+          exit 1
+      - name: Pictures, every set
+        if: matrix.part == 'pictures'
+        run: |
+          node tools/store/shots.mjs iphone,google,tablet7,tablet10
+          node tools/store/feature.mjs
+      - name: Video frames
+        if: matrix.part == 'video'
+        run: node tools/store/video.mjs
+      - name: Music and the finished video
+        if: matrix.part == 'video'
+        run: |
+          node tools/store/video_compose.mjs design/store/music.m4a
+          for f in design/store/video/*.mp4; do ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact "$f"; done
+      - uses: actions/upload-artifact@v7
+        if: success() && matrix.part == 'pictures'
+        with:
+          name: SkiWithMe-store-pictures
+          if-no-files-found: warn
+          path: |
+            design/store/**/*.jpg
+            design/store/**/*.png
+      - uses: actions/upload-artifact@v7
+        if: always() && matrix.part == 'video'
+        with:
+          name: SkiWithMe-store-video
+          if-no-files-found: warn
+          path: |
+            design/store/video/app-preview.mp4
+            design/store/video/youtube.mp4
+      - name: Server logs
+        if: failure()
+        run: tail -n 60 "$RUNNER_TEMP/vite.log" "$RUNNER_TEMP/wrangler.log" || true

@@ -9,7 +9,8 @@ vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, e
 // for static files, which these tests do not ask for. The raw id is what the import resolves to when the file is missing.
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
 
-const { default: worker, ALPHABET } = await import('../worker/index.js');
+const { default: worker } = await import('../worker/index.js');
+const { ALPHABET } = await import('../worker/room.js');
 const { ResortLog } = await import('../worker/stores.js');
 
 function fakeEnv(groups = { ABCDEF: { code: 'ABCDEF', resort: 'stowe', members: 2 } }) {
