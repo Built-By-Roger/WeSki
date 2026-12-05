@@ -35,6 +35,24 @@ describe('building the 3D map', () => {
     await expect(buildMap(m, {}, now)).rejects.toThrow('finish');
     expect(m.dispose).toHaveBeenCalledTimes(1);
   });
+  it('a failing warm-up disposes and rethrows', async () => {
+    const m = fakeMap({ warmUp: vi.fn(() => { throw new Error('warm'); }) });
+    await expect(buildMap(m, {}, now)).rejects.toThrow('warm');
+    expect(m.dispose).toHaveBeenCalledTimes(1);
+  });
+  it('a cancel after one step has run disposes the half-built map', async () => {
+    const first = vi.fn();
+    const m = fakeMap({ steps: () => [first, vi.fn()] });
+    let calls = 0;
+    expect(await buildMap(m, { cancelled: () => ++calls > 1 }, now)).toBeNull();
+    expect(first).toHaveBeenCalledTimes(1);
+    expect(m.dispose).toHaveBeenCalledTimes(1);
+  });
+  it('keeps the build error when dispose also throws', async () => {
+    const boom = new Error('bad resort data');
+    const m = fakeMap({ steps: () => [() => { throw boom; }], dispose: vi.fn(() => { throw new Error('dispose'); }) });
+    await expect(buildMap(m, {}, now)).rejects.toBe(boom);
+  });
   it('a finished build is kept and started', async () => {
     const m = fakeMap();
     expect(await buildMap(m, { paused: true }, now)).toBe(m);
