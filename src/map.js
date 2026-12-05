@@ -170,8 +170,10 @@ export class SkiMap {
     this.center2 = new THREE.Vector3();
 
     if (opts.defer) return;      // SkiMap.create builds the rest a step at a time
-    for (const step of this.steps()) step();
-    this.finish();
+    try {
+      for (const step of this.steps()) step();
+      this.finish();
+    } catch (e) { this.dispose(); throw e; }
     this.start();
   }
 
@@ -183,23 +185,7 @@ export class SkiMap {
    */
   static async create(container, resort, geo, surroundH = null, canopy = null, opts = {}) {
     const m = new SkiMap(container, resort, geo, surroundH, canopy, { ...opts, defer: true });
-    const stop = () => { if (!opts.cancelled?.()) return false; m.dispose(); return true; };
-    for (const step of [...m.steps(), () => m.finish(), () => m.warmUp()]) {
-      await nextFrame();
-      if (stop()) return null;
-      step();
-    }
-    try { await m.renderer.compileAsync(m.scene, m.cam3); } catch { /* the first frame compiles them instead */ }
-    if (stop()) return null;
-    // each part's shapes go to the graphics card in its own frame (else the map's first frame sends them all)
-    for (const part of m.scene.children.filter((o) => o.visible && !o.isLight)) {
-      await nextFrame();
-      if (stop()) return null;
-      m.upload(part);
-    }
-    m.paused = !!opts.paused;   // held (no frame drawn) until shown, e.g. while the globe is on top
-    m.start();
-    return m;
+    return buildMap(m, opts);
   }
 
   /** The heavy building work, one function per step. */
@@ -2341,6 +2327,28 @@ const SEEN_BIT = 2;
 const GROUND_ORDER = -2, RUN_ORDER = -1;
 
 /** Wait until the browser has drawn a frame (so other animations move on), or 100 ms when it draws none (a hidden tab). */
+export async function buildMap(m, opts, wait = nextFrame) {
+  const stop = () => { if (!opts.cancelled?.()) return false; m.dispose(); return true; };
+  try {
+    for (const step of [...m.steps(), () => m.finish(), () => m.warmUp()]) {
+      await wait();
+      if (stop()) return null;
+      step();
+    }
+    try { await m.renderer.compileAsync(m.scene, m.cam3); } catch { /* the first frame compiles them instead */ }
+    if (stop()) return null;
+    // each part's shapes go to the graphics card in its own frame (else the map's first frame sends them all)
+    for (const part of m.scene.children.filter((o) => o.visible && !o.isLight)) {
+      await wait();
+      if (stop()) return null;
+      m.upload(part);
+    }
+    m.paused = !!opts.paused;   // held (no frame drawn) until shown, e.g. while the globe is on top
+    m.start();
+    return m;
+  } catch (e) { m.dispose(); throw e; }
+}
+
 function nextFrame() {
   return new Promise((resolve) => {
     let done = false;
