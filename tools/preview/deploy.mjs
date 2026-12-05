@@ -109,19 +109,29 @@ if (MAIN) {
     } while (cursor);
     return all;
   };
-  const del = (k) => curl(['-X', 'DELETE', `${API}/${k.split('/').map(encodeURIComponent).join('/')}`]);
+  const failed = [];
+  const del = (k) => {
+    let status;
+    try {
+      status = execFileSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', '-X', 'DELETE', ...AUTH, `${API}/${k.split('/').map(encodeURIComponent).join('/')}`]).toString().trim();
+    } catch (e) { status = `curl exit ${e.status}`; }
+    if (/^2/.test(status) || status === '404') return true;
+    failed.push(`${k} (HTTP ${status})`);
+    return false;
+  };
   const prev = list('preview/');
   let gone = 0, kept = 0;
-  for (const o of prev) if (o.key.startsWith('preview/photos/')) { del(o.key); gone++; }
+  for (const o of prev) if (o.key.startsWith('preview/photos/')) { if (del(o.key)) gone++; }
   const ids = new Set(prev.map((o) => o.key.match(/^preview\/data\/([^/]+)\//)?.[1]).filter(Boolean));
   for (const id of ids) {
     const mine = prev.find((o) => o.key === `preview/data/${id}/resort.json`);
     const live = list(`data/${id}/resort.json`).find((o) => o.key === `data/${id}/resort.json`);
     if (live && (!mine || Date.parse(live.last_modified) > Date.parse(mine.last_modified))) {
-      for (const o of prev) if (o.key.startsWith(`preview/data/${id}/`)) { del(o.key); gone++; }
+      for (const o of prev) if (o.key.startsWith(`preview/data/${id}/`)) { if (del(o.key)) gone++; }
     } else kept++;
   }
   console.log(`preview: ${gone} copies removed that are live now or kept in git; ${kept} map(s) newer than live kept (awaiting approval)`);
+  if (failed.length) console.warn(`preview: ${failed.length} cleanup delete(s) failed and were skipped, e.g. ${failed.slice(0, 5).join(', ')}`);
 }
 
 // 2b. pictures made from our own maps (public/photos/cards.json and its images), which the live site may not have yet
