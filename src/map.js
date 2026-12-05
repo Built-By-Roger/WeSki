@@ -137,12 +137,9 @@ export class SkiMap {
     this.t = 0;
 
     this.antialias = opts.antialias ?? SkiMap.defaultAntialias();
-    const r = (this.renderer = new THREE.WebGLRenderer({ antialias: this.antialias, powerPreference: 'high-performance', stencil: true }));
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    container.appendChild(r.domElement);
+    this.renderer = new THREE.WebGLRenderer({ antialias: this.antialias, powerPreference: 'high-performance', stencil: true });
     this.overlay = document.createElement('canvas');
     this.overlay.className = 'map-overlay';
-    container.appendChild(this.overlay);
     this.ctx = this.overlay.getContext('2d');
 
     const s = (this.scene = new THREE.Scene());
@@ -172,14 +169,76 @@ export class SkiMap {
     this.zoom2 = 0.09; // px per metre in 2D
     this.center2 = new THREE.Vector3();
 
-    this.buildTerrain();
-    this.buildTrees();
-    this.buildTrails();
-    this.buildLifts();
-    this.buildBuildings();
-    this.buildMarkers();
-    this.prep = null;      // its arrays now live in the scene's buffers and textures
+    if (opts.defer) return;      // SkiMap.create builds the rest a step at a time
+    for (const step of this.steps()) step();
+    this.finish();
+    this.start();
+  }
 
+  /**
+   * Build a map without freezing the screen: the same work as the constructor, cut into steps with a frame drawn
+   * between them (so the globe keeps turning), and the graphics card's programs and pictures prepared before the
+   * map is first shown (they otherwise stall its first frame). cancelled() is asked between steps: when it says
+   * yes, the half-built map is thrown away and null returned. opts.paused: start held. The map's canvas joins the page only at the end.
+   */
+  static async create(container, resort, geo, surroundH = null, canopy = null, opts = {}) {
+    const m = new SkiMap(container, resort, geo, surroundH, canopy, { ...opts, defer: true });
+    const stop = () => { if (!opts.cancelled?.()) return false; m.dispose(); return true; };
+    for (const step of [...m.steps(), () => m.finish(), () => m.warmUp()]) {
+      await nextFrame();
+      if (stop()) return null;
+      step();
+    }
+    try { await m.renderer.compileAsync(m.scene, m.cam3); } catch { /* the first frame compiles them instead */ }
+    if (stop()) return null;
+    // each part's shapes go to the graphics card in its own frame (else the map's first frame sends them all)
+    for (const part of m.scene.children.filter((o) => o.visible && !o.isLight)) {
+      await nextFrame();
+      if (stop()) return null;
+      m.upload(part);
+    }
+    m.paused = !!opts.paused;   // held (no frame drawn) until shown, e.g. while the globe is on top
+    m.start();
+    return m;
+  }
+
+  /** The heavy building work, one function per step. */
+  steps() {
+    return [
+      () => this.buildTerrain(),
+      () => this.buildTrees(),
+      () => this.buildTrails(),
+      () => this.buildLifts(),
+      () => { this.buildBuildings(); this.buildMarkers(); this.prep = null; },  // prep's arrays now live in the scene
+    ];
+  }
+
+  /** Send every picture the map uses to the graphics card now, rather than in its first frame. */
+  warmUp() {
+    const seen = new Set();
+    this.scene.traverse((o) => {
+      for (const mat of o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []) {
+        for (const v of Object.values(mat)) if (v?.isTexture && !seen.has(v)) { seen.add(v); try { this.renderer.initTexture(v); } catch { /* drawn later */ } }
+        for (const u of Object.values(mat.uniforms || {})) if (u?.value?.isTexture && !seen.has(u.value)) { seen.add(u.value); try { this.renderer.initTexture(u.value); } catch { /* drawn later */ } }
+      }
+    });
+  }
+
+  /** Draw one part of the scene into a single pixel of the (not yet shown) canvas: its shapes go to the graphics card. */
+  upload(part) {
+    const r = this.renderer, hidden = [], culled = [];
+    for (const o of this.scene.children) if (o !== part && o.visible && !o.isLight) { o.visible = false; hidden.push(o); }
+    part.traverse((o) => { if (o.frustumCulled) { o.frustumCulled = false; culled.push(o); } });
+    r.setScissorTest(true); r.setScissor(0, 0, 1, 1);
+    try { r.render(this.scene, this.cam3); } catch { /* the first real frame sends it instead */ }
+    r.setScissorTest(false);
+    for (const o of hidden) o.visible = true;
+    for (const o of culled) o.frustumCulled = true;
+  }
+
+  /** Camera, controls and screen size (after the building steps). */
+  finish() {
+    const r = this.renderer, geo = this.geo, container = this.el;
     const c = (this.controls = new MapControls(this.cam3, r.domElement));
     c.enableDamping = true;
     c.dampingFactor = 0.12;
@@ -205,6 +264,13 @@ export class SkiMap {
     this.bind2D();
     this.bindTap();
     this.resize();
+  }
+
+  /** Put the map on the page and start drawing. */
+  start() {
+    const container = this.el;
+    container.appendChild(this.renderer.domElement);
+    container.appendChild(this.overlay);
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(container);
     this.running = true;
@@ -222,9 +288,9 @@ export class SkiMap {
   /** Tear the map down (when switching to another resort) and give its graphics memory back. */
   dispose() {
     this.dead = true; this.running = false;
-    this.ro.disconnect();
-    document.removeEventListener('visibilitychange', this.onVis);
-    this.controls.dispose();
+    this.ro?.disconnect();
+    if (this.onVis) document.removeEventListener('visibilitychange', this.onVis);
+    this.controls?.dispose();
     this.scene.traverse((o) => {
       o.geometry?.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((x) => x.dispose());
       for (const g of o.userData?.geos || []) g?.dispose();      // coarser ground pieces not drawn right now
@@ -1804,8 +1870,13 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     const w = (this.w = this.el.clientWidth || 1), h = (this.h = this.el.clientHeight || 1);
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     // the 3D picture may be drawn a little less sharp when the phone is struggling; text stays crisp
-    this.renderer.setPixelRatio(this.sharpPr = Math.min(dpr, QUALITY[this.q || 0].pr));
-    this.renderer.setSize(w, h);
+    this.sharpPr = Math.min(dpr, QUALITY[this.q || 0].pr);
+    // remaking the canvas is slow (a freeze when a map opens), so only when its size or sharpness really changed
+    const sz = this.renderer.getSize(new THREE.Vector2());
+    if (sz.x !== w || sz.y !== h || this.renderer.getPixelRatio() !== this.sharpPr) {
+      this.renderer.setPixelRatio(this.sharpPr);
+      this.renderer.setSize(w, h);
+    }
     this.needsRender = true;
     this.overlayKey = '';
     this.overlay.width = w * dpr; this.overlay.height = h * dpr;
@@ -2028,7 +2099,8 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     const justSettled = this.peopleMoving && !people;
     this.peopleMoving = people;
     if (justSettled) this.overlayDirty = true;
-    if (key !== this.overlayKey) this.lastCameraMove = now;
+    // (the first view after opening or a resize is not a move: softening it would remake the canvas twice for nothing)
+    if (key !== this.overlayKey && this.overlayKey) this.lastCameraMove = now;
     const resharp = this.movingSharpness(now);
     // Nothing is moving when the view is still, no lift is being animated and nobody on the map is moving: the
     // picture is then only refreshed every few seconds (saves battery and heat). Changes made from outside (a new
@@ -2267,3 +2339,13 @@ function densify(pts, step) {
 // where they are seen, then everything else (trees, lifts, buildings) at the default order 0.
 const SEEN_BIT = 2;
 const GROUND_ORDER = -2, RUN_ORDER = -1;
+
+/** Wait until the browser has drawn a frame (so other animations move on), or 100 ms when it draws none (a hidden tab). */
+function nextFrame() {
+  return new Promise((resolve) => {
+    let done = false;
+    const go = () => { if (!done) { done = true; resolve(); } };
+    requestAnimationFrame(() => setTimeout(go, 0));
+    setTimeout(go, 100);
+  });
+}
