@@ -131,7 +131,11 @@ if (MAIN) {
       // resort.json goes last: if a delete fails midway, the leftover set still looks older than live and the next run retries it
       const keys = prev.map((o) => o.key).filter((k) => k.startsWith(`preview/data/${id}/`) && k !== marker);
       if (mine) keys.push(marker);
-      for (const k of keys) if (del(k)) gone++;
+      const before = failed.length;
+      for (const k of keys) {
+        if (k === marker && failed.length > before) failed.push({ k, status: 'skipped: earlier delete failed' });
+        else if (del(k)) gone++;
+      }
     } else kept++;
   }
   console.log(`preview: ${gone} copies removed that are live now or kept in git; ${kept} map(s) newer than live kept (awaiting approval)`);
