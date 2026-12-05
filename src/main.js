@@ -194,7 +194,7 @@ const pkey = (k) => `${k}:${S.place.id}`;
 const resortOf = (session) => session.resort || 'jay-peak'; // sessions saved before multi-resort were all Jay Peak
 
 // ---------- boot
-let mapP = null, mapId = null, ticking = false;
+let mapP = null, mapId = null, mapBuild = 0, ticking = false;
 
 // While the globe turns toward a mountain picked on the start screen, building that mountain's 3D map (seconds of
 // main-thread work on a big resort: meshes, lifts, buildings, shaders) waits, or the turn freezes partway. The files
@@ -223,6 +223,7 @@ function initMap(id) {
   const prev = mapP;
   openMapGate();                                // a build of another mountain waiting for the globe gives up now
   mapId = id;
+  const build = ++mapBuild;
   return (mapP = (async () => {
     if (prev) await prev.catch(() => {});
     await loadPlaces();
@@ -240,7 +241,7 @@ function initMap(id) {
       // (tried for every map: a map without one answers "not found" and keeps its plain surroundings)
       fetchLandcover(`/data/${id}/landcover`),
     ]);
-    if (mapId !== id) return;                 // another resort was picked while this one was loading
+    if (mapBuild !== build) return;                 // another resort was picked while this one was loading
     // The map saved on the phone can be older than the directions data from the server (the mountain was rebuilt):
     // take the newer map from the server, so the two never mix (#204).
     const pre = await graphP;
@@ -254,18 +255,18 @@ function initMap(id) {
         }
         resort = fresh;
       }
-      if (mapId !== id) return;
+      if (mapBuild !== build) return;
     }
     const heights = new Uint16Array(buf);
     repairEdges(heights, resort.grid.nx, resort.grid.ny);   // a few maps have a broken outermost row (src/seam.js)
     // the ground's heavy set-up runs in a background worker, so the screen does not freeze while it is worked out
     const prep = await SkiMap.prepare(resort, { h: heights });
-    if (mapId !== id) return;
-    while (mapGate) { await mapGate.p; if (mapId !== id) return; }   // see holdMapBuild
+    if (mapBuild !== build) return;
+    while (mapGate) { await mapGate.p; if (mapBuild !== build) return; }   // see holdMapBuild
     // built a step at a time, a frame drawn between steps, so the globe and clouds never freeze (SkiMap.create)
     const geo = new Geo(resort, heights);
     const map = await SkiMap.create($('#map'), resort, geo, sur ? new Uint16Array(sur) : null, canopy,
-      { prep, antialias: smoothEdges(), landcover, cancelled: () => mapId !== id, paused: !!globe });
+      { prep, antialias: smoothEdges(), landcover, cancelled: () => mapBuild !== build, paused: !!globe });
     if (!map) return;
     const q0 = S.map?.q || 0;   // keep the quality step the phone settled on at the last resort
     if (S.map) {                              // leaving the previous mountain
@@ -305,7 +306,7 @@ function initMap(id) {
     S.waitsPub = null; loadWaits(id).catch(() => {});
     askLiftWaits();
     flushFeedback(prefs).catch(() => {});
-  })().catch((e) => { if (mapId === id) { mapP = null; mapId = null; } throw e; }));
+  })().catch((e) => { if (mapBuild === build) { mapP = null; mapId = null; } throw e; }));
 }
 
 /** Ask the server for a mountain's directions data: {graph}, or {locked: true} without a pass. Throws when it fails. */

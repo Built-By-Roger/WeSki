@@ -138,40 +138,47 @@ export class SkiMap {
 
     this.antialias = opts.antialias ?? SkiMap.defaultAntialias();
     this.renderer = new THREE.WebGLRenderer({ antialias: this.antialias, powerPreference: 'high-performance', stencil: true });
-    this.overlay = document.createElement('canvas');
-    this.overlay.className = 'map-overlay';
-    this.ctx = this.overlay.getContext('2d');
+    try {
+      this.overlay = document.createElement('canvas');
+      this.overlay.className = 'map-overlay';
+      this.ctx = this.overlay.getContext('2d');
 
-    const s = (this.scene = new THREE.Scene());
-    this.sky = new THREE.Color('#b9d7f0');
-    s.background = this.sky.clone();
-    s.fog = new THREE.Fog('#b9d7f0', 7000, 21000);
-    s.add(new THREE.HemisphereLight('#ffffff', '#8fa3b8', 0.95));
-    const sun = new THREE.DirectionalLight('#fff3df', 2.3);
-    sun.position.set(-0.6, 0.8, 0.45);
-    s.add(sun);
+      const s = (this.scene = new THREE.Scene());
+      this.sky = new THREE.Color('#b9d7f0');
+      s.background = this.sky.clone();
+      s.fog = new THREE.Fog('#b9d7f0', 7000, 21000);
+      s.add(new THREE.HemisphereLight('#ffffff', '#8fa3b8', 0.95));
+      const sun = new THREE.DirectionalLight('#fff3df', 2.3);
+      sun.position.set(-0.6, 0.8, 0.45);
+      s.add(sun);
 
-    this.cam3 = new THREE.PerspectiveCamera(42, 1, 8, 40000);
-    this.cam2 = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 20000);
-    // 2D map is turned so the base areas sit at the bottom of the screen and the summit at the top.
-    {
-      let bx = 0, by = 0, top = null;
-      for (const l of resort.lifts) {
-        bx += l.pts[0] / resort.lifts.length; by += l.pts[1] / resort.lifts.length;
-        if (!top || l.top > top.top) top = l;
+      this.cam3 = new THREE.PerspectiveCamera(42, 1, 8, 40000);
+      this.cam2 = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 20000);
+      // 2D map is turned so the base areas sit at the bottom of the screen and the summit at the top.
+      {
+        let bx = 0, by = 0, top = null;
+        for (const l of resort.lifts) {
+          bx += l.pts[0] / resort.lifts.length; by += l.pts[1] / resort.lifts.length;
+          if (!top || l.top > top.top) top = l;
+        }
+        const ux = top.pts[top.pts.length - 2] - bx, uy = top.pts[top.pts.length - 1] - by, len = Math.hypot(ux, uy) || 1;
+        this.up2 = new THREE.Vector3(ux / len, 0, -uy / len);            // local +y (north) is world -z
+        this.right2 = new THREE.Vector3(-this.up2.z, 0, this.up2.x);
       }
-      const ux = top.pts[top.pts.length - 2] - bx, uy = top.pts[top.pts.length - 1] - by, len = Math.hypot(ux, uy) || 1;
-      this.up2 = new THREE.Vector3(ux / len, 0, -uy / len);            // local +y (north) is world -z
-      this.right2 = new THREE.Vector3(-this.up2.z, 0, this.up2.x);
+      this.cam2.up.copy(this.up2);
+      this.camera = this.cam3;
+      this.zoom2 = 0.09; // px per metre in 2D
+      this.center2 = new THREE.Vector3();
+    } catch (e) {
+      this.renderer.dispose(); this.renderer.forceContextLoss?.();
+      throw e;
     }
-    this.cam2.up.copy(this.up2);
-    this.camera = this.cam3;
-    this.zoom2 = 0.09; // px per metre in 2D
-    this.center2 = new THREE.Vector3();
 
     if (opts.defer) return;      // SkiMap.create builds the rest a step at a time
-    for (const step of this.steps()) step();
-    this.finish();
+    try {
+      for (const step of this.steps()) step();
+      this.finish();
+    } catch (e) { this.dispose(); throw e; }
     this.start();
   }
 
@@ -183,23 +190,7 @@ export class SkiMap {
    */
   static async create(container, resort, geo, surroundH = null, canopy = null, opts = {}) {
     const m = new SkiMap(container, resort, geo, surroundH, canopy, { ...opts, defer: true });
-    const stop = () => { if (!opts.cancelled?.()) return false; m.dispose(); return true; };
-    for (const step of [...m.steps(), () => m.finish(), () => m.warmUp()]) {
-      await nextFrame();
-      if (stop()) return null;
-      step();
-    }
-    try { await m.renderer.compileAsync(m.scene, m.cam3); } catch { /* the first frame compiles them instead */ }
-    if (stop()) return null;
-    // each part's shapes go to the graphics card in its own frame (else the map's first frame sends them all)
-    for (const part of m.scene.children.filter((o) => o.visible && !o.isLight)) {
-      await nextFrame();
-      if (stop()) return null;
-      m.upload(part);
-    }
-    m.paused = !!opts.paused;   // held (no frame drawn) until shown, e.g. while the globe is on top
-    m.start();
-    return m;
+    return buildMap(m, opts);
   }
 
   /** The heavy building work, one function per step. */
@@ -2339,6 +2330,31 @@ function densify(pts, step) {
 // where they are seen, then everything else (trees, lifts, buildings) at the default order 0.
 const SEEN_BIT = 2;
 const GROUND_ORDER = -2, RUN_ORDER = -1;
+
+export async function buildMap(m, opts, wait = nextFrame) {
+  const stop = () => { if (!opts.cancelled?.()) return false; m.dispose(); return true; };
+  try {
+    for (const step of [...m.steps(), () => m.finish(), () => m.warmUp()]) {
+      await wait();
+      if (stop()) return null;
+      step();
+    }
+    try { await m.renderer.compileAsync(m.scene, m.cam3); } catch { /* the first frame compiles them instead */ }
+    if (stop()) return null;
+    // each part's shapes go to the graphics card in its own frame (else the map's first frame sends them all)
+    for (const part of m.scene.children.filter((o) => o.visible && !o.isLight)) {
+      await wait();
+      if (stop()) return null;
+      m.upload(part);
+    }
+    m.paused = !!opts.paused;   // held (no frame drawn) until shown, e.g. while the globe is on top
+    m.start();
+    return m;
+  } catch (e) {
+    try { m.dispose(); } catch { /* keep the build's own error */ }
+    throw e;
+  }
+}
 
 /** Wait until the browser has drawn a frame (so other animations move on), or 100 ms when it draws none (a hidden tab). */
 function nextFrame() {
