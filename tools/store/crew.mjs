@@ -137,11 +137,12 @@ export function skiDay(upTo = Infinity) {
   }
   return out;
 }
+const jitterRandom = (() => { let a = 0x9e3779b9; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
 function alongJ(pts, d, jitter = 0) {
   let left = d;
   for (let i = 1; i < pts.length; i++) {
     const L = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-    if (left <= L) { const f = L ? left / L : 0; return { x: pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f + (Math.random() - 0.5) * jitter, y: pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f + (Math.random() - 0.5) * jitter }; }
+    if (left <= L) { const f = L ? left / L : 0; return { x: pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f + (jitterRandom() - 0.5) * jitter, y: pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f + (jitterRandom() - 0.5) * jitter }; }
     left -= L;
   }
   const p = pts[pts.length - 1]; return { x: p[0], y: p[1] };

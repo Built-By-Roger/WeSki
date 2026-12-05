@@ -2,7 +2,7 @@
 30 fps, the card with the logo, "Try it free" and the web address) with the official App Store and Google Play badges,
 arriving with the same fade and slide-up the line had. Everything else in the video, and the sound, is kept.
 
-    node tools/store/render_badge.js design/store/badges/app-store-black.svg <scratch>/apple.png 110
+    node tools/store/render_badge.mjs design/store/badges/app-store-black.svg <scratch>/apple.png 110
     python3 tools/store/add_store_badges.py <scratch>/apple.png design/store/badges/google-play.png <out dir> <video.mp4> [...]
 
 The badges are the stores' own files, unaltered: Apple's from toolbox.marketingtools.apple.com (black, en-us), Google's
