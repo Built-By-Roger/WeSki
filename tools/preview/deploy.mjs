@@ -113,10 +113,10 @@ if (MAIN) {
   const del = (k) => {
     let status;
     try {
-      status = execFileSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', '-X', 'DELETE', ...AUTH, `${API}/${k.split('/').map(encodeURIComponent).join('/')}`]).toString().trim();
-    } catch (e) { status = `curl exit ${e.status}`; }
+      status = execFileSync('curl', ['-sS', '--max-time', '60', '-o', '/dev/null', '-w', '%{http_code}', '-X', 'DELETE', ...AUTH, `${API}/${k.split('/').map(encodeURIComponent).join('/')}`]).toString().trim();
+    } catch (e) { status = e.status === null ? `curl killed (${e.signal})` : `curl exit ${e.status}`; }
     if (/^2/.test(status) || status === '404') return true;
-    failed.push(`${k} (HTTP ${status})`);
+    failed.push({ k, status: /^\d+$/.test(status) ? `HTTP ${status}` : status });
     return false;
   };
   const prev = list('preview/');
@@ -127,11 +127,19 @@ if (MAIN) {
     const mine = prev.find((o) => o.key === `preview/data/${id}/resort.json`);
     const live = list(`data/${id}/resort.json`).find((o) => o.key === `data/${id}/resort.json`);
     if (live && (!mine || Date.parse(live.last_modified) > Date.parse(mine.last_modified))) {
-      for (const o of prev) if (o.key.startsWith(`preview/data/${id}/`)) { if (del(o.key)) gone++; }
+      const marker = `preview/data/${id}/resort.json`;
+      // resort.json goes last: if a delete fails midway, the leftover set still looks older than live and the next run retries it
+      const keys = prev.map((o) => o.key).filter((k) => k.startsWith(`preview/data/${id}/`) && k !== marker);
+      if (mine) keys.push(marker);
+      for (const k of keys) if (del(k)) gone++;
     } else kept++;
   }
   console.log(`preview: ${gone} copies removed that are live now or kept in git; ${kept} map(s) newer than live kept (awaiting approval)`);
-  if (failed.length) console.warn(`preview: ${failed.length} cleanup delete(s) failed and were skipped, e.g. ${failed.slice(0, 5).join(', ')}`);
+  if (failed.length) {
+    const statuses = [...new Set(failed.map((f) => f.status))].join(', ');
+    console.log(`::warning::preview: ${failed.length} cleanup delete(s) failed (${statuses}), e.g. ${failed.slice(0, 5).map((f) => `${f.k} (${f.status})`).join(', ')}`);
+    if (failed.some((f) => /HTTP 40[13]/.test(f.status))) console.log('::warning::preview: the Cloudflare token may lack R2 delete permission; old preview pictures will keep showing on the preview');
+  }
 }
 
 // 2b. pictures made from our own maps (public/photos/cards.json and its images), which the live site may not have yet
