@@ -1866,33 +1866,6 @@ function mlockSpeed() {
   knob.addEventListener('blur', () => { if (!drag) place(0, true); });
 }
 
-/** Preview-only motion lock test (TEST_TOOLS; removed before release): a simulated skier skis the longest run near the
- *  simulated position (or on the mountain) at 10 m/s, or rides the nearest chairlift up at 5 m/s. */
-function mlockTest(kind) {
-  if (!TEST_TOOLS || !S.resort) return;
-  if (!S.testMode) { S.testMode = true; prefs.set('testMode', true); S.loc.setSim(true); }
-  const near = S.me ? (o) => nearestOnLine(o.pts, S.me.x, S.me.y).d : () => 0;
-  const pick = (list) => list.sort((a, b) => near(a) - near(b) || b.len - a.len)[0];
-  let pts, speed;
-  if (kind === 'lift') {
-    const l = pick(S.resort.lifts.filter((x) => !x.hide && x.len > 300 && x.kind === 'chair'));
-    if (!l) { toast('No chairlift found.'); return; }
-    pts = l.pts.slice(); speed = 5;
-    if (S.geo.elev(pts[0], pts[1]) > S.geo.elev(pts.at(-2), pts.at(-1))) pts = flipPts(pts);
-  } else {
-    const r = pick(S.resort.trails.filter((x) => !x.hide && x.len > 500 && !x.glade));
-    if (!r) { toast('No run found.'); return; }
-    pts = r.pts.slice(); speed = 10;
-    if (S.geo.elev(pts[0], pts[1]) < S.geo.elev(pts.at(-2), pts.at(-1))) pts = flipPts(pts);
-  }
-  closeSheet();
-  S.loc.simTeleport(pts[0], pts[1]);
-  S.loc.simFollow(pts, speed);
-  S.map.focus(pts[0], pts[1], 900);
-  toast(kind === 'lift' ? 'Riding a chairlift up (test)…' : 'Skiing a run (test)…');
-}
-const flipPts = (p) => { const o = []; for (let i = p.length - 2; i >= 0; i -= 2) o.push(p[i], p[i + 1]); return o; };
-
 /** Warning text when a route has to use trails above the skier's chosen maximum. */
 function overWarning(r) {
   if (!r.over.length) return null;
@@ -2856,10 +2829,7 @@ function sheetAdvanced() {
       ${L('sim', 'Tap the map, then “Put me here”. Sharing, directions and tracking then use that spot instead of GPS. Turn this off to go back to real GPS.')}
       <div class="divide"></div>
       <div class="rowf"><div class="grow"><h4>Simulate free tier</h4><div class="sub">See the app as someone without a pass.</div></div><label class="switch"><input type="checkbox" id="f-simfree" ${S.simFree ? 'checked' : ''} /><i></i></label></div>
-      ${L('simfree', 'This phone acts as if it had no pass: paid buttons show the Pass badge and open the pass pop-up. Nothing is bought or changed on your account. Turn it off to go back.')}
-      <div class="divide"></div>
-      <h4>Motion lock test (preview only)</h4><div class="sub">Moves a simulated skier so the lock screen can be tried away from the mountain. Skiing locks the screen after 3 seconds and unlocks 3 seconds after the bottom; the chairlift never locks.</div>
-      <div class="rowf" style="gap:8px;margin-top:10px"><button class="btn" data-act="mlock-test" data-kind="run">Ski a run</button><button class="btn alt" data-act="mlock-test" data-kind="lift">Ride a chairlift</button></div></div>` : ''}
+      ${L('simfree', 'This phone acts as if it had no pass: paid buttons show the Pass badge and open the pass pop-up. Nothing is bought or changed on your account. Turn it off to go back.')}</div>` : ''}
     <button class="btn alt" data-act="tab" data-tab="more">Back to More</button>`];
 }
 
@@ -3615,7 +3585,6 @@ async function onClick(e) {
       S.pin = null; S.map.setPin(null); if (routed) endNav(); closeSheet(); break;
     }
     case 'sim-here': S.loc.simTeleport(S.pin.x, S.pin.y); S.pin = null; S.map.setPin(null); closeSheet(); toast('Test location set.'); break;
-    case 'mlock-test': mlockTest(d.kind); break;
     case 'sim-go': if (S.nav?.route) { S.loc.simFollow(S.nav.route.pts, 9); toast('Simulating movement along the route…'); } break;
     case 'start-track': startSession('solo'); if (!S.me) toast(S.testMode ? 'Tracking started (test mode).' : 'Tracking started — finding GPS…'); renderSheet(); renderChrome(); trackNotice(); break;
     case 'end-track': if (confirm(t('End tracking and save this session?'))) { const s = await endSession('Tracking ended.'); S.historyLoaded = false; if (s) { await loadHistory(); openSheet('session', s.id); } else { toast('Nothing recorded yet, so nothing was saved.'); renderSheet(); } } break;
