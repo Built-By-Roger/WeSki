@@ -30,12 +30,12 @@ async function waitForServer() {
 
 let browser, page, context;
 const shot = async (name) => { mkdirSync(SHOT_DIR, { recursive: true }); await page.screenshot({ path: `${SHOT_DIR}/motionlock-${name}.png` }); };
-const locked = () => page.evaluate(() => !document.querySelector('#mlock').classList.contains('hidden'));
+const locked = () => page.evaluate(() => !globalThis.document.querySelector('#mlock').classList.contains('hidden'));
 
 /** Move the browser's location along a flat local line, `speed` m/s, one fix a second; returns lock states. */
 async function travel(pts, speed, { secs = Infinity, from = 0 } = {}) {
   const ll = await page.evaluate(({ pts, speed, secs, from }) => {
-    const S = window.skiwithme, out = [];
+    const S = globalThis.window.skiwithme, out = [];
     let acc = 0, d = from;
     const seg = [];
     for (let i = 0; i + 3 < pts.length; i += 2) { const l = Math.hypot(pts[i + 2] - pts[i], pts[i + 3] - pts[i + 1]); seg.push([pts[i], pts[i + 1], pts[i + 2], pts[i + 3], acc, l]); acc += l; }
@@ -74,16 +74,16 @@ try {
   });
   await page.goto(ORIGIN);
   await page.locator('#resort-list .mrow').first().waitFor({ state: 'visible', timeout: 30000 });
-  await page.evaluate(() => { const f = document.querySelector('#f-resort'); f.value = 'Jay Peak'; f.dispatchEvent(new Event('input', { bubbles: true })); });
+  await page.evaluate(() => { const f = globalThis.document.querySelector('#f-resort'); f.value = 'Jay Peak'; f.dispatchEvent(new Event('input', { bubbles: true })); });
   await page.locator('[data-act="pick-resort"][data-id="jay-peak"]').waitFor({ state: 'attached', timeout: 15000 });
-  await page.evaluate(() => document.querySelector('[data-act="pick-resort"][data-id="jay-peak"]').click());
+  await page.evaluate(() => globalThis.document.querySelector('[data-act="pick-resort"][data-id="jay-peak"]').click());
   await page.locator('[data-act="ski-here"][data-id="jay-peak"]').click({ timeout: 15000 });
   await page.locator('#start').waitFor({ state: 'hidden', timeout: 60000 });
   await page.locator('#searchbtn').waitFor({ state: 'visible', timeout: 30000 });
 
   // a long run, top to bottom, and a chairlift, bottom to top
   const { run, lift } = await page.evaluate(() => {
-    const S = window.skiwithme, R = S.resort, z = (p, i) => S.geo.elev(p[i], p[i + 1]);
+    const S = globalThis.window.skiwithme, R = S.resort, z = (p, i) => S.geo.elev(p[i], p[i + 1]);
     const flip = (p) => { const o = []; for (let i = p.length - 2; i >= 0; i -= 2) o.push(p[i], p[i + 1]); return o; };
     const r = R.trails.filter((t) => !t.hide && !t.glade && t.len > 900).sort((a, b) => b.len - a.len)[0];
     const l = R.lifts.filter((x) => !x.hide && x.kind === 'chair' && x.len > 600).sort((a, b) => b.len - a.len)[0];
@@ -92,7 +92,7 @@ try {
     if (z(lift, 0) > z(lift, lift.length - 2)) lift = flip(lift);
     return { run, lift };
   });
-  const [lat0, lon0] = await page.evaluate((p) => window.skiwithme.geo.toLatLon(p[0], p[1]), run);
+  const [lat0, lon0] = await page.evaluate((p) => globalThis.window.skiwithme.geo.toLatLon(p[0], p[1]), run);
   await context.setGeolocation({ latitude: lat0, longitude: lon0, accuracy: 5 });
   await page.locator('#fabs [data-act="locate"]').click();
   await page.waitForTimeout(1500);
@@ -109,7 +109,7 @@ try {
   // ---- 2. SOS opens above the lock
   await page.locator('#mlock [data-act="sos"]').click();
   await page.waitForTimeout(400);
-  const sosTop = await page.evaluate(() => { const r = document.querySelector('#sheet').getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + 40); return !!e && !!e.closest('#sheet'); });
+  const sosTop = await page.evaluate(() => { const r = globalThis.document.querySelector('#sheet').getBoundingClientRect(); const e = globalThis.document.elementFromPoint(r.left + r.width / 2, r.top + 40); return !!e && !!e.closest('#sheet'); });
   if (!sosTop) fail('the emergency panel opened from the lock is not on top of it');
   await shot('sos');
   await page.locator('#sheet [data-act="close-sheet"]').click();
@@ -129,7 +129,7 @@ try {
   await page.locator('#f-mlock-pass').check();
   await drag(track.x + track.width / 2);
   if (!(await locked())) fail('a half drag unlocked');
-  const back = await page.evaluate(() => document.querySelector('#mlock-knob').getAttribute('aria-valuenow'));
+  const back = await page.evaluate(() => globalThis.document.querySelector('#mlock-knob').getAttribute('aria-valuenow'));
   if (back !== '0') fail(`the slider did not go back after a half drag (${back})`);
   await shot('passenger-ticked');
   await drag(track.x + track.width - 10);
@@ -138,10 +138,10 @@ try {
   if (st.some(Boolean)) fail('locked again during the 10 passenger minutes');
 
   // ---- 4. after the passenger time it locks again, and stopping unlocks
-  await page.evaluate(() => { window.skiwithme.mlock.passengerUntil = 0; });
+  await page.evaluate(() => { globalThis.window.skiwithme.mlock.passengerUntil = 0; });
   st = await travel(run, 9, { secs: 8, from: 140 });
   if (!st.some(Boolean)) fail('did not lock again after the passenger time');
-  const [la, lo] = await page.evaluate(() => [window.skiwithme.me.lat, window.skiwithme.me.lon]);
+  const [la, lo] = await page.evaluate(() => [globalThis.window.skiwithme.me.lat, globalThis.window.skiwithme.me.lon]);
   const stopped = [];
   for (let i = 0; i < 7; i++) { await context.setGeolocation({ latitude: la, longitude: lo, accuracy: 5 }); await page.waitForTimeout(1000); stopped.push(await locked()); }
   if (stopped.at(-1)) fail(`stopping did not unlock (${stopped.join(',')})`);
