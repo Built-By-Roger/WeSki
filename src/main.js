@@ -12,6 +12,7 @@ import { liftWaits, waitRows, currentWaits, waitJustNow, liftKey } from './waits
 import { Router, suggestMeetingPoint, DIFF_NAMES, TOLERANCE, GRADE_NAMES } from './routing.js';
 import { Guide, Speaker } from './voice.js';
 import { Tracker, LiftSense, computeStats, smoothSpeed, ST } from './tracker.js';
+import { MotionLock } from './motionlock.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 // The 3D map (three.js) loads when the first mountain opens, not with the start screen.
 let mapCodeP = null;
@@ -291,6 +292,7 @@ function initMap(id) {
     S.map.setClosures(S.closures);
     S.map.onTap(onMapTap);
     S.sense = new LiftSense(resort.lifts, S.geo); S.lift = null; S.hereRun = null;
+    S.mlock = new MotionLock(resort.lifts); setMotionLock(false);
     S.loc = new Locator(S.geo, onFix, (m) => { S.gpsMsg = m; renderChrome(); if (m.startsWith('Location is blocked')) toast(m, 7000); });
     if (S.testMode) S.loc.setSim(true);
     prefs.set('lastResort', id);
@@ -401,7 +403,7 @@ function hideSplash() {
 // ---------- terms and safety agreement
 // Shown before anything else until agreed. Asked again when the terms change (TERMS_V, the date on the legal pages),
 // after a year, or whenever this phone has no record of it (cleared data, new phone, a browser that dropped it).
-const TERMS_V = '2026-12-01', CONSENT_MAX_MS = 365 * 864e5;
+const TERMS_V = '2026-12-07', CONSENT_MAX_MS = 365 * 864e5;
 function consentOk() {
   const c = prefs.get('consent', null);
   return !!c && c.v === TERMS_V && Date.now() - c.at < CONSENT_MAX_MS;
@@ -1128,7 +1130,7 @@ document.addEventListener('keydown', (e) => {
   const f = document.activeElement;
   const act = escapeAction({
     sheetOpen: !isHidden('#sheet'),
-    overlay: !isHidden('#modal') || !!$('#consent') || !!$('#docview:not(.hidden)') || !isHidden('#pocket'),
+    overlay: !isHidden('#modal') || !!$('#consent') || !!$('#docview:not(.hidden)') || !isHidden('#pocket') || (!isHidden('#mlock') && S.sheet !== 'sos'),
     backControl: isForecastSheet(S.sheet) ? $('#sheet-body .fc-back') : null,
     searchHasText: f?.id === 'fc-q' && !!f.value,
   });
@@ -1264,7 +1266,7 @@ new ResizeObserver(() => requestAnimationFrame(() => layoutGlobe(false))).observ
 document.fonts?.ready.then(() => requestAnimationFrame(() => layoutGlobe(false)));
 document.addEventListener('input', onInput);
 document.addEventListener('change', onInput);
-document.addEventListener('visibilitychange', () => { if (!S.map) return; if (document.visibilityState === 'visible') wakeLock(); else autosave(); });
+document.addEventListener('visibilitychange', () => { if (!S.map) return; if (document.visibilityState === 'visible') { wakeLock(); S.mlock?.resume(); } else autosave(); });
 window.addEventListener('pagehide', () => { autosave(); if (S.crumbRec) saveTracks(true); });
 boot();
 
@@ -1303,6 +1305,9 @@ function onFix(fix) {
   S.lift = S.me.inBounds && !(fix.acc > 60) ? S.sense.update(x, y, fix.t) : null;
   if (S.lift?.id !== was && S.nav) S.nav.lastCalc = 0;   // getting on or off a lift changes the route at once
   if (S.lift && S.lift.id !== was) sendLiveWait(S.lift);
+  // motion lock (#307): pause the screen while skiing or riding fast, never on a lift
+  if (S.mlock.update({ t: fix.t, x, y, z: S.geo.elev(x, y), speed: fix.speed, acc: fix.acc, inBounds: S.me.inBounds, onLift: !!S.lift })) setMotionLock(S.mlock.locked);
+  else if (S.mlock.locked) mlockSpeed();
   const riding = speed > 1.2 && !S.lift;
   S.map.setMe(S.me.inBounds ? { x, y, heading, avatar: S.profile.avatar, color: S.profile.color, moving: riding, lift: S.lift } : null);
   if (S.group && S.sharing) {
@@ -1789,6 +1794,105 @@ function setPocket(on) {
   }
 }
 
+/** Motion lock (#307, rules in src/motionlock.js): a screen over the whole app while skiing or riding fast. It goes
+ *  away by itself on stopping; a passenger ticks the box and slides the slider all the way across (10 minutes off).
+ *  The SOS button on it opens the emergency panel above it. Pocket mode, where there is one, stays on top. */
+let mlockReset = () => {};
+function setMotionLock(on) {
+  const el = $('#mlock');
+  if (!el || on === !el.classList.contains('hidden')) return;
+  el.classList.toggle('hidden', !on);
+  mlockReset();
+  if (on) {
+    mlockSpeed();
+    const a = document.activeElement;
+    S.mlockFocus = a && a !== document.body && !el.contains(a) ? a : null;
+    $('#mlock-h').focus({ preventScroll: true });
+  } else {
+    const o = S.mlockFocus; S.mlockFocus = null;
+    if (el.contains(document.activeElement) || document.activeElement === document.body) o?.isConnected && o.focus({ preventScroll: true });
+  }
+  renderChrome();
+}
+function mlockSpeed() {
+  const v = S.mlock?.speed || 0;
+  $('#mlock-v').textContent = String(Math.round(imp() ? v * 2.23694 : v * 3.6));
+  $('#mlock-u').textContent = speedUnit();
+}
+{
+  const tick = $('#f-mlock-pass'), slide = $('#mlock-slide'), knob = $('#mlock-knob');
+  let drag = null, pos = 0;
+  const max = () => Math.max(1, slide.clientWidth - knob.offsetWidth - 8);
+  const place = (px, ease) => {
+    pos = px;
+    knob.classList.toggle('back', !!ease);
+    knob.style.transform = `translateX(${px}px)`;
+    knob.setAttribute('aria-valuenow', String(Math.round((100 * px) / max())));
+  };
+  const enable = (on) => {
+    slide.classList.toggle('off', !on);
+    knob.tabIndex = on ? 0 : -1;
+    knob.setAttribute('aria-disabled', String(!on));
+    if (!on) place(0, true);
+  };
+  const unlock = () => { drag = null; S.mlock?.passenger(Date.now()); setMotionLock(false); toast(t('Unlocked for 10 minutes.')); };
+  mlockReset = () => { drag = null; tick.checked = false; enable(false); };
+  tick.addEventListener('change', () => enable(tick.checked));
+  // one continuous drag from the knob all the way across; letting go early sends it back, taps do nothing
+  knob.addEventListener('pointerdown', (e) => {
+    if (!tick.checked) return;
+    e.preventDefault();
+    knob.setPointerCapture?.(e.pointerId);
+    drag = { x0: e.clientX - pos, id: e.pointerId };
+    knob.classList.remove('back');
+  });
+  knob.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const p = Math.min(max(), Math.max(0, e.clientX - drag.x0));
+    place(p);
+    if (p >= max() - 2) unlock();
+  });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) knob.addEventListener(ev, () => { if (drag) { drag = null; place(0, true); } });
+  // keyboard: four presses of the right arrow, after ticking the box
+  knob.addEventListener('keydown', (e) => {
+    if (!tick.checked) return;
+    if (e.key === 'ArrowRight' || e.key === 'End') {
+      e.preventDefault();
+      const p = Math.min(max(), pos + max() / 4 + 1);
+      place(p, true);
+      if (p >= max() - 2) unlock();
+    } else if (e.key === 'ArrowLeft' || e.key === 'Home') { e.preventDefault(); place(0, true); }
+  });
+  knob.addEventListener('blur', () => { if (!drag) place(0, true); });
+}
+
+/** Preview-only motion lock test (TEST_TOOLS; removed before release): a simulated skier skis the longest run near the
+ *  simulated position (or on the mountain) at 10 m/s, or rides the nearest chairlift up at 5 m/s. */
+function mlockTest(kind) {
+  if (!TEST_TOOLS || !S.resort) return;
+  if (!S.testMode) { S.testMode = true; prefs.set('testMode', true); S.loc.setSim(true); }
+  const near = S.me ? (o) => nearestOnLine(o.pts, S.me.x, S.me.y).d : () => 0;
+  const pick = (list) => list.sort((a, b) => near(a) - near(b) || b.len - a.len)[0];
+  let pts, speed;
+  if (kind === 'lift') {
+    const l = pick(S.resort.lifts.filter((x) => !x.hide && x.len > 300 && x.kind === 'chair'));
+    if (!l) { toast('No chairlift found.'); return; }
+    pts = l.pts.slice(); speed = 5;
+    if (S.geo.elev(pts[0], pts[1]) > S.geo.elev(pts.at(-2), pts.at(-1))) pts = flipPts(pts);
+  } else {
+    const r = pick(S.resort.trails.filter((x) => !x.hide && x.len > 500 && !x.glade));
+    if (!r) { toast('No run found.'); return; }
+    pts = r.pts.slice(); speed = 10;
+    if (S.geo.elev(pts[0], pts[1]) < S.geo.elev(pts.at(-2), pts.at(-1))) pts = flipPts(pts);
+  }
+  closeSheet();
+  S.loc.simTeleport(pts[0], pts[1]);
+  S.loc.simFollow(pts, speed);
+  S.map.focus(pts[0], pts[1], 900);
+  toast(kind === 'lift' ? 'Riding a chairlift up (test)…' : 'Skiing a run (test)…');
+}
+const flipPts = (p) => { const o = []; for (let i = p.length - 2; i >= 0; i -= 2) o.push(p[i], p[i + 1]); return o; };
+
 /** Warning text when a route has to use trails above the skier's chosen maximum. */
 function overWarning(r) {
   if (!r.over.length) return null;
@@ -1903,6 +2007,7 @@ function announcePills(pills) {
   if (said.length) say($('#sr-status'), said.join('. '));
 }
 function renderChrome() {
+  $('#sheet').classList.toggle('over-lock', S.sheet === 'sos' && !isHidden('#mlock'));
   const gp = $('#gps-pill');
   if (S.testMode) { gp.innerHTML = ICON.sim + (S.me ? (S.lift ? 'On lift' : 'Simulation') : 'Simulation: tap map'); gp.className = 'pill sim'; }
   else if (S.me && Date.now() - S.me.t < 20000) { gp.textContent = S.lift ? '● On lift' : S.tracker ? ['● Tracking', '● Skiing', '● On lift'][S.tracker.state] : `GPS ±${Math.round(S.me.acc)} m`; gp.className = 'pill ok'; }
@@ -2751,7 +2856,10 @@ function sheetAdvanced() {
       ${L('sim', 'Tap the map, then “Put me here”. Sharing, directions and tracking then use that spot instead of GPS. Turn this off to go back to real GPS.')}
       <div class="divide"></div>
       <div class="rowf"><div class="grow"><h4>Simulate free tier</h4><div class="sub">See the app as someone without a pass.</div></div><label class="switch"><input type="checkbox" id="f-simfree" ${S.simFree ? 'checked' : ''} /><i></i></label></div>
-      ${L('simfree', 'This phone acts as if it had no pass: paid buttons show the Pass badge and open the pass pop-up. Nothing is bought or changed on your account. Turn it off to go back.')}</div>` : ''}
+      ${L('simfree', 'This phone acts as if it had no pass: paid buttons show the Pass badge and open the pass pop-up. Nothing is bought or changed on your account. Turn it off to go back.')}
+      <div class="divide"></div>
+      <h4>Motion lock test (preview only)</h4><div class="sub">Moves a simulated skier so the lock screen can be tried away from the mountain. Skiing locks the screen after 3 seconds and unlocks 3 seconds after the bottom; the chairlift never locks.</div>
+      <div class="rowf" style="gap:8px;margin-top:10px"><button class="btn" data-act="mlock-test" data-kind="run">Ski a run</button><button class="btn alt" data-act="mlock-test" data-kind="lift">Ride a chairlift</button></div></div>` : ''}
     <button class="btn alt" data-act="tab" data-tab="more">Back to More</button>`];
 }
 
@@ -3507,6 +3615,7 @@ async function onClick(e) {
       S.pin = null; S.map.setPin(null); if (routed) endNav(); closeSheet(); break;
     }
     case 'sim-here': S.loc.simTeleport(S.pin.x, S.pin.y); S.pin = null; S.map.setPin(null); closeSheet(); toast('Test location set.'); break;
+    case 'mlock-test': mlockTest(d.kind); break;
     case 'sim-go': if (S.nav?.route) { S.loc.simFollow(S.nav.route.pts, 9); toast('Simulating movement along the route…'); } break;
     case 'start-track': startSession('solo'); if (!S.me) toast(S.testMode ? 'Tracking started (test mode).' : 'Tracking started — finding GPS…'); renderSheet(); renderChrome(); trackNotice(); break;
     case 'end-track': if (confirm(t('End tracking and save this session?'))) { const s = await endSession('Tracking ended.'); S.historyLoaded = false; if (s) { await loadHistory(); openSheet('session', s.id); } else { toast('Nothing recorded yet, so nothing was saved.'); renderSheet(); } } break;
@@ -3565,6 +3674,7 @@ function tick() {
   if (S.crumbsOn && (S.tracker || S.crumbRec) && ticks % 4 === 0) showTracks();
   if (S.crumbRec && ticks % 30 === 0) saveTracks(true);
   if (ticks % 5 === 0) renderChrome();
+  if (S.mlock?.stale(Date.now())) setMotionLock(false);
   // live lift waits: fresh every 3 minutes while the app is in front (sooner while following directions)
   if (S.place && S.resort && ticks % (S.nav ? 90 : 180) === 0 && document.visibilityState === 'visible') loadWaits(S.place.id).catch(() => {});
   if (S.sheet === 'track' && S.tracker) renderTrackLive();

@@ -799,4 +799,10 @@ export default {
   1804: 'Bergkammen blokkeren hier de laagste radarbundels: lichte sneeuw uit lage wolken is mogelijk niet te zien op de live radar.',
   1805: 'Verwachting van {0}',
   1806: 'Meldingen staan uit voor SkiWithMe, dus Android toont niets terwijl de app op de achtergrond opneemt. Het volgen werkt wel. Zet ze aan via Instellingen → Apps → SkiWithMe → Meldingen.',
+  1807: "Ogen op de sneeuw",
+  1808: "SkiWithMe is gepauzeerd terwijl je beweegt. Het ontgrendelt vanzelf zodra je stilstaat.",
+  1809: "Gesproken routebeschrijving, het bijhouden en het delen met de groep gaan gewoon door.",
+  1810: "Ik ben passagier, ik ski of snowboard niet",
+  1811: "Schuif om te ontgrendelen",
+  1812: "10 minuten ontgrendeld.",
 };

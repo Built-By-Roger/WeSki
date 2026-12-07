@@ -799,4 +799,10 @@ export default {
   1804: 'Qui le creste bloccano i fasci radar più bassi: la neve leggera da nubi basse potrebbe non comparire sul radar in diretta.',
   1805: 'Previsione delle {0}',
   1806: 'Le notifiche di SkiWithMe sono disattivate, quindi Android non mostra nulla mentre registra in background. Il tracciamento funziona comunque. Per vederla, apri Impostazioni → App → SkiWithMe → Notifiche.',
+  1807: "Occhi sulla neve",
+  1808: "SkiWithMe è in pausa mentre ti muovi. Si sblocca da solo quando ti fermi.",
+  1809: "Le indicazioni vocali, il tracciamento e la condivisione con il gruppo continuano.",
+  1810: "Sono un passeggero, non sto sciando né facendo snowboard",
+  1811: "Scorri per sbloccare",
+  1812: "Sbloccato per 10 minuti.",
 };

@@ -799,4 +799,10 @@ export default {
   1804: 'Bergkämme verdecken hier die untersten Radarstrahlen: Leichter Schnee aus tiefen Wolken ist im Live-Radar eventuell nicht zu sehen.',
   1805: 'Vorhersage von {0}',
   1806: 'Mitteilungen sind für SkiWithMe ausgeschaltet, daher zeigt Android nichts an, während im Hintergrund aufgezeichnet wird. Die Aufzeichnung funktioniert trotzdem. Zum Einschalten: Einstellungen → Apps → SkiWithMe → Benachrichtigungen.',
+  1807: "Augen auf die Piste",
+  1808: "SkiWithMe ist pausiert, solange du dich bewegst. Es entsperrt sich von selbst, sobald du anhältst.",
+  1809: "Sprachansagen, Aufzeichnung und Standortfreigabe in der Gruppe laufen weiter.",
+  1810: "Ich bin Mitfahrer und fahre nicht Ski oder Snowboard",
+  1811: "Zum Entsperren schieben",
+  1812: "Für 10 Minuten entsperrt.",
 };
