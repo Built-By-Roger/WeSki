@@ -9,7 +9,7 @@
     "build:assets": "vite build && node tools/embed.mjs --none",
     "test": "vitest run",
     "lint": "eslint .",
-    "smoke": "node tests/smoke/smoke.mjs && node tests/smoke/start.mjs && node tests/smoke/sheet.mjs && node tests/smoke/freetier.mjs && node tests/smoke/a11y.mjs",
+    "smoke": "node tests/smoke/smoke.mjs && node tests/smoke/start.mjs && node tests/smoke/sheet.mjs && node tests/smoke/freetier.mjs && node tests/smoke/a11y.mjs && node tests/smoke/motionlock.mjs",
     "deploy": "npm run build && wrangler deploy -c wrangler.assets.jsonc",
     "worker:dev": "npm run build && wrangler dev"
   },
@@ -22,10 +22,10 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "eslint": "10.16.0",
-    "globals": "17.14.0",
-    "playwright": "1.65.1",
-    "vite": "^8.4.0",
+    "globals": "17.15.0",
+    "playwright": "1.65.2",
+    "vite": "^8.4.1",
     "vitest": "^5.1.2",
-    "wrangler": "^4.169.0"
+    "wrangler": "^4.171.0"
   }
 }

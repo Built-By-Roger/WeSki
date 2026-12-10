@@ -678,6 +678,17 @@ Calling has not been tried on a real phone or in the TestFlight app.
   autumn (passes change partners): Indy and Mountain Collective from their own sites, Ikon from its site map, Epic from
   Wikipedia plus news (epicpass.com refuses automated clients). Add new mountains' ids when a batch is built.
 
+## Motion lock (2026-12-07, issue #307)
+
+While someone skis or rides fast, a screen covers the app ("Eyes on the snow", live speed), like a car pausing its
+screen while driving. Rules in `src/motionlock.js` (tested in `tests/motionlock.test.js`, `tests/smoke/motionlock.mjs`):
+locks after 3 s at 3 m/s (about 7 mph) or more inside the map with GPS good to 30 m (6 s near a lift line, so a two-way
+gondola ride down is recognised first); never on a lift (lift detector, or 20 s of steady climbing, or a rise of 3 m+
+in the last 5 s); short rises during a run keep it locked; unlocks by itself after 3 s below 1 m/s, on leaving the map,
+or 20 s without a position. The SOS button on it opens the emergency panel above it. A passenger ticks "I'm a
+passenger" and drags the slider all the way across: off for 10 minutes. Always on, no setting (owner, 2026-12-07);
+the terms say so (TERMS_V 2026-12-07). Pocket mode (website only) stays on top of it. Not tried on a real phone.
+
 ## Radar (2026-12-01, issue #262)
 
 The Mountain weather screen's Today view has a radar card for mountains in the lower 48 states: US National Weather

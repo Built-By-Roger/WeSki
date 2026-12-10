@@ -1306,4 +1306,10 @@ export default {
   1804: 'Ridges block the lowest radar beams here: light snow from low clouds may not show on the live radar.',
   1805: 'Forecast made {0}',
   1806: 'Notifications are off for SkiWithMe, so Android shows nothing while it records in the background. Tracking still works. To see it, open Settings → Apps → SkiWithMe → Notifications.',
+  1807: "Eyes on the snow",
+  1808: "SkiWithMe is paused while you're moving. It unlocks by itself when you stop.",
+  1809: "Spoken directions, tracking and group sharing keep going.",
+  1810: "I'm a passenger, not skiing or riding",
+  1811: "Slide to unlock",
+  1812: "Unlocked for 10 minutes.",
 };

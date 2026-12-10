@@ -1111,3 +1111,34 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
 .rm-me { width: 13px; height: 13px; border-radius: 50%; border: 2px dotted var(--ink); box-sizing: border-box; }
 .rm-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
 .radar-note { margin: 10px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); opacity: .85; } #sheet-body .radar-note a { color: inherit; }
+
+/* motion lock (#307): the screen pauses while skiing or riding; always dark, over everything but pocket mode and the
+   SOS sheet opened from it */
+#mlock { position: fixed; inset: 0; z-index: 85; display: flex; align-items: center; justify-content: center; overflow-y: auto;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)); background: rgba(1, 12, 27, .86);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #eef4fa; text-align: center; touch-action: none;
+  user-select: none; -webkit-user-select: none; --teal: #3ee6c4; --teal-ink: #04261f; }
+#mlock.hidden { display: none; }
+.mlock-box { width: 100%; max-width: 380px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.mlock-speed { display: flex; align-items: baseline; gap: 6px; font-family: var(--font-head); }
+.mlock-speed b { font-size: 64px; line-height: 1; font-variant-numeric: tabular-nums; }
+.mlock-speed span { font-size: 18px; color: #9fb3c8; }
+#mlock h2 { margin: 4px 0 0; font-family: var(--font-head); font-size: 26px; outline: none; }
+#mlock p { margin: 0; font-size: 16px; line-height: 1.45; }
+#mlock .mlock-sub { color: #9fb3c8; font-size: 14.5px; }
+#mlock .mlock-sos { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 6px;
+  background: linear-gradient(180deg, #e5383b, #b3171c); color: #fff; border: 1px solid rgba(255, 255, 255, .35); }
+#mlock .mlock-sos b { font-family: var(--font-head); letter-spacing: .5px; }
+.mlock-pass { width: 100%; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .14); display: flex; flex-direction: column; gap: 12px; }
+.mlock-pass .check { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; color: #dbe6f1; text-align: left; }
+.mlock-pass .check input { width: 22px; height: 22px; flex: none; accent-color: var(--teal); }
+.mlock-slide { position: relative; height: 58px; border-radius: 29px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18);
+  display: flex; align-items: center; justify-content: center; touch-action: none; }
+.mlock-slide .mlock-hint { font-weight: 700; font-size: 15px; color: #dbe6f1; padding-left: 40px; }
+.mlock-slide i { position: absolute; left: 4px; top: 4px; width: 50px; height: 50px; border-radius: 25px; background: var(--teal); color: var(--teal-ink);
+  display: grid; place-items: center; touch-action: none; cursor: grab; }
+.mlock-slide i.back { transition: transform .25s ease-out; }
+.mlock-slide i:focus-visible { outline: 3px solid #6fd3ff; outline-offset: 2px; }
+.mlock-slide.off { opacity: .38; }
+.mlock-slide.off i { cursor: default; }
+#sheet.over-lock { z-index: 86; }

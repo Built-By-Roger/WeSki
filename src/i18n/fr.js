@@ -799,4 +799,10 @@ export default {
   1804: 'Des crêtes bloquent ici les faisceaux radar les plus bas : la neige légère des nuages bas peut ne pas apparaître sur le radar en direct.',
   1805: 'Prévision faite à {0}',
   1806: 'Les notifications de SkiWithMe sont désactivées : Android n’affiche donc rien pendant l’enregistrement en arrière-plan. Le suivi fonctionne quand même. Pour la voir, ouvrez Paramètres → Applications → SkiWithMe → Notifications.',
+  1807: "Les yeux sur la neige",
+  1808: "SkiWithMe est en pause pendant que tu bouges. Il se déverrouille tout seul quand tu t’arrêtes.",
+  1809: "Le guidage vocal, le suivi et le partage avec le groupe continuent.",
+  1810: "Je suis passager, je ne skie pas et je ne fais pas de snowboard",
+  1811: "Glisse pour déverrouiller",
+  1812: "Déverrouillé pour 10 minutes.",
 };
