@@ -55,9 +55,14 @@ strings.write_text(text.replace("</resources>", '    <string name="capacitor_bac
 java = app / "src/main/java/app/builtbyroger/skiwithme"
 activity = java / "MainActivity.java"
 text = activity.read_text()
-assert text.count("public class MainActivity extends BridgeActivity {}") == 1, "MainActivity has changed shape"
-activity.write_text(text.replace("import com.getcapacitor.BridgeActivity;", "import android.os.Bundle;\nimport com.getcapacitor.BridgeActivity;").replace(
-    "public class MainActivity extends BridgeActivity {}", """public class MainActivity extends BridgeActivity {
+if text.count("super.onCreate(savedInstanceState);") == 1:
+    # Capacitor 9's template already has onCreate (it turns on edge-to-edge): register our plugin before it runs.
+    activity.write_text(text.replace("super.onCreate(savedInstanceState);",
+                                     "registerPlugin(TrackingNoticePlugin.class);\n        super.onCreate(savedInstanceState);"))
+else:
+    assert text.count("public class MainActivity extends BridgeActivity {}") == 1, "MainActivity has changed shape"
+    activity.write_text(text.replace("import com.getcapacitor.BridgeActivity;", "import android.os.Bundle;\nimport com.getcapacitor.BridgeActivity;").replace(
+        "public class MainActivity extends BridgeActivity {}", """public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(TrackingNoticePlugin.class);
