@@ -20,7 +20,7 @@ export const LIVE_BUILD_TTL_MS = 3600e3;
 export const LIVE_BUILD_RETRY_MS = 300e3;
 export const NET_PER_HOUR = { weather: 300, elevation: 120, radar: 600 };
 export const GROUP_MISSES_ALL_PER_HOUR = 500;
-export const GROUP_MISSES_BEFORE_ALL = 3;
+export const GROUP_MISSES_BEFORE_ALL = 2;
 export const MAP_HELP_PER_NETWORK_PER_DAY = K_ANON - 1;
 export const SIGN_IN_MAILS = { hour: 3, day: 6, dayAll: 30 };
 
@@ -135,7 +135,7 @@ export class Accounts extends DurableObject {
   async startLogin(email, ipKey, fill) {
     email = normEmail(email);
     if (!this.allow('mail:' + email, SIGN_IN_MAILS.hour, 3600e3) || !this.allow(`mailday:${email}:${ipKey}`, SIGN_IN_MAILS.day, 864e5)
-      || (!this.isComp(email) && !this.allow('mailday:' + email, SIGN_IN_MAILS.dayAll, 864e5)) || !this.allow('ip:' + ipKey, 20, 3600e3)) return null;
+      || !this.allow('mailday:' + email, SIGN_IN_MAILS.dayAll * (this.isComp(email) ? 3 : 1), 864e5) ||!this.allow('ip:' + ipKey, 20, 3600e3)) return null;
     // App Store and Google Play reviewers cannot read our emails: the one account named in the secret REVIEW_EMAIL
     // signs in with the fixed 6-digit code in the secret REVIEW_CODE (both set by the owner in Cloudflare, given to the
     // stores in the review notes). It is an ordinary free account; wrong tries are capped like any other (#265).

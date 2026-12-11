@@ -500,20 +500,16 @@ describe("store reviewers' sign-in (#265)", () => {
       expect(await a.startLogin('who@example.com', 'netB')).toBeTruthy();
     } finally { Date.now = real; }
   });
-  it('sign-in emails: an address has a higher overall daily cap across networks; owner addresses have none', async () => {
+  it('sign-in emails: an address has a higher overall daily cap across networks, three times higher for owner addresses', async () => {
     const a = new Accounts({ storage: { sql: fakeSql() } }, { COMP_EMAILS: 'boss@example.com' });
-    const real = Date.now;
-    let at = real();
-    Date.now = () => at;
-    const sendMany = async (email) => {
-      let sent = 0;
-      for (let n = 0; n < SIGN_IN_MAILS.dayAll + 5; n++, at += 3600e3 / SIGN_IN_MAILS.hour + 1000) if (await a.startLogin(email, 'net' + n)) sent++;
-      return sent;
-    };
-    try {
-      expect(await sendMany('who@example.com')).toBe(SIGN_IN_MAILS.dayAll);
-      expect(await sendMany('boss@example.com')).toBe(SIGN_IN_MAILS.dayAll + 5);
-    } finally { Date.now = real; }
+    const usedToday = (email, n) => a.sql.exec('INSERT OR REPLACE INTO limits VALUES (?, ?, ?)', 'mailday:' + email, n, Date.now() + 864e5);
+    usedToday('who@example.com', SIGN_IN_MAILS.dayAll - 1);
+    expect(await a.startLogin('who@example.com', 'netA')).toBeTruthy();
+    expect(await a.startLogin('who@example.com', 'netB')).toBeNull();
+    usedToday('boss@example.com', SIGN_IN_MAILS.dayAll);
+    expect(await a.startLogin('boss@example.com', 'netA')).toBeTruthy();
+    usedToday('boss@example.com', 3 * SIGN_IN_MAILS.dayAll);
+    expect(await a.startLogin('boss@example.com', 'netB')).toBeNull();
   });
   it('is off without both secrets, with a code that is not 6 digits, and never for an owner account', async () => {
     expect((await store().startLogin('review@example.com', 'ip')).review).toBe(false);
