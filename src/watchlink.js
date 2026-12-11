@@ -157,6 +157,7 @@ export function watchSnapshot(p) {
   const snap = {
     v: WATCH_V, at: p.at ?? Date.now(),
     units: p.units === 'metric' ? 'metric' : 'imperial',
+    lang: typeof p.lang === 'string' && /^[a-z]{2}$/.test(p.lang) ? p.lang : 'en',
     resort: p.resort ? clip(p.resort, 40) : null,
     track: p.track || { on: false },
     here: p.here ? { kind: p.here.kind === 'lift' ? 'lift' : 'run', name: clip(p.here.name, 50), color: p.here.color || null, sym: p.here.sym || null } : null,

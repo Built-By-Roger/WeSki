@@ -9,6 +9,8 @@ struct Snapshot: Codable, Equatable {
     var v: Int
     var at: Double
     var units: String?
+    /// The phone app's language (en, es, fr, de, it, pt, nl, ja, ko, zh).
+    var lang: String?
     var resort: String?
     var track: Track?
     var here: Here?

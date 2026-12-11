@@ -90,6 +90,17 @@ jobs:
             xcrun simctl io "$watch" screenshot "$RUNNER_TEMP/watch-shots/demo-page-$page.png"
             xcrun simctl terminate "$watch" app.builtbyroger.skiwithme.watchkitapp
           done
+          # following directions, in English, then in German (the longest words) and Japanese
+          for lang in en de ja; do
+            xcrun simctl launch "$watch" app.builtbyroger.skiwithme.watchkitapp -demo 1 -nav 1 -lang "$lang"
+            sleep 6
+            xcrun simctl io "$watch" screenshot "$RUNNER_TEMP/watch-shots/directions-$lang.png"
+            xcrun simctl terminate "$watch" app.builtbyroger.skiwithme.watchkitapp
+          done
+          xcrun simctl launch "$watch" app.builtbyroger.skiwithme.watchkitapp -demo 1 -page 3 -lang de
+          sleep 6
+          xcrun simctl io "$watch" screenshot "$RUNNER_TEMP/watch-shots/emergency-de.png"
+          xcrun simctl terminate "$watch" app.builtbyroger.skiwithme.watchkitapp
       - name: The iPhone app still starts
         run: |
           set -euo pipefail

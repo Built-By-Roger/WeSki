@@ -3721,7 +3721,7 @@ function pushWatch(force = false) {
     group = { code: S.group.code, online: S.group.status === 'online', sharing: S.sharing, friends: watchFriends(list, me, fmt, t), meet };
   }
   bridge.push(watchSnapshot({
-    units: S.units, resort: S.place?.name || null,
+    units: S.units, lang: getLang(), resort: S.place?.name || null,
     track: { on: !!S.tracker, kind: S.session?.kind || null, state: S.tracker ? ['idle', 'ski', 'lift'][S.tracker.state] : null, gps: !!fresh },
     here, speed: fresh ? fmtSpeed(S.me.speed || 0) : null, speedUnit: speedUnit(),
     moving: !!S.mlock?.locked, stats: watchStats(), group, nav: watchNavNow(),

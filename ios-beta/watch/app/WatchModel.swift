@@ -25,11 +25,13 @@ final class WatchModel: NSObject, ObservableObject {
     init(demo: Snapshot? = nil) {
         super.init()
         if let demo {
+            L10n.use(demo.lang)
             snap = demo
             reachable = true
             return
         }
         snap = SnapshotStore.load()
+        L10n.use(snap?.lang)
         lastCue = snap?.nav?.cue?.id ?? ""   // never tap again for a cue already felt before the app restarted
         if WCSession.isSupported() {
             WCSession.default.delegate = self
@@ -39,21 +41,21 @@ final class WatchModel: NSObject, ObservableObject {
 
     // MARK: buttons
 
-    func start() { send(["cmd": "start"], done: "Starting on your iPhone…") }
-    func stop() { send(["cmd": "stop"], done: "Saving your ski day on your iPhone…") }
-    func goTo(_ friend: Friend) { send(["cmd": "friend", "id": friend.id], done: "Directions to \(friend.name) on your iPhone") }
-    func goToMeetingPoint() { send(["cmd": "meet"], done: "Directions to the meeting point on your iPhone") }
-    func endDirections() { send(["cmd": "endnav"], done: "Directions ended") }
+    func start() { send(["cmd": "start"], done: tr("Starting on your iPhone…")) }
+    func stop() { send(["cmd": "stop"], done: tr("Saving your ski day on your iPhone…")) }
+    func goTo(_ friend: Friend) { send(["cmd": "friend", "id": friend.id], done: tr("Directions to {0} on your iPhone", friend.name)) }
+    func goToMeetingPoint() { send(["cmd": "meet"], done: tr("Directions to the meeting point on your iPhone")) }
+    func endDirections() { send(["cmd": "endnav"], done: tr("Directions ended")) }
     func refresh() { if activated && reachable { send(["cmd": "refresh"], done: nil) } }
 
     private func send(_ message: [String: Any], done: String?) {
         guard activated else {
             queued.append(message)
-            notice = "Connecting to your iPhone…"
+            notice = tr("Connecting to your iPhone…")
             return
         }
         guard WCSession.default.isReachable else {
-            notice = "Open SkiWithMe on your iPhone, then try again."
+            notice = tr("Open SkiWithMe on your iPhone, then try again.")
             WKInterfaceDevice.current().play(.failure)
             return
         }
@@ -61,7 +63,7 @@ final class WatchModel: NSObject, ObservableObject {
         WCSession.default.sendMessage(message, replyHandler: { _ in }, errorHandler: { error in
             let text = error.localizedDescription
             Task { @MainActor in
-                self.notice = "Your iPhone did not answer. \(text)"
+                self.notice = tr("Your iPhone did not answer. {0}", text)
                 WKInterfaceDevice.current().play(.failure)
             }
         })
@@ -75,6 +77,7 @@ final class WatchModel: NSObject, ObservableObject {
         phoneIsNewer = new.v > watchSnapshotVersion
         if let old = snap, old.at > new.at { return } // an older one arriving late
         SnapshotStore.save(json)
+        L10n.use(new.lang)
         snap = new
         tapForDirections(new.nav?.cue)
         reloadWidgetIfNeeded(new)

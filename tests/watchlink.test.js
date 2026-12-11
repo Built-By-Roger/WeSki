@@ -100,6 +100,11 @@ describe('watch link: snapshot', () => {
     expect(byteSize(snap)).toBeLessThanOrEqual(WATCH_MAX_BYTES);
     expect(snap.group.friends.length).toBeLessThan(400);
   });
+  it("carries the phone's language, and English for anything odd", () => {
+    expect(watchSnapshot({ lang: 'de' }).lang).toBe('de');
+    expect(watchSnapshot({ lang: '<b>' }).lang).toBe('en');
+    expect(watchSnapshot({}).lang).toBe('en');
+  });
 });
 
 describe('watch link: buttons on the watch', () => {

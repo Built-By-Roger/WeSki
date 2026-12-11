@@ -5,8 +5,17 @@ import Foundation
 enum DemoData {
     static func fromLaunchArguments(_ args: [String] = ProcessInfo.processInfo.arguments) -> Snapshot? {
         guard args.contains("-demo") else { return nil }
-        return snapshot
+        var s = snapshot
+        // -lang de: the screens in another language (the phone normally sends its own)
+        if let i = args.firstIndex(of: "-lang"), i + 1 < args.count { s.lang = args[i + 1] }
+        // -nav 1: following directions to a friend
+        if args.contains("-nav") { s.nav = directions }
+        return s
     }
+
+    static let directions = Directions(
+        to: "Anna", next: "Turn left onto Lower Ridge", meta: "Blue · 0.4 mi", arrived: false, problem: nil,
+        step: "ski:Lower Ridge", left: "300 ft", cue: nil, lift: LiftWait(name: "Summit Quad", wait: "6 min wait now"))
 
     static func startPage(_ args: [String] = ProcessInfo.processInfo.arguments) -> Int {
         guard let i = args.firstIndex(of: "-page"), i + 1 < args.count, let n = Int(args[i + 1]) else { return 0 }

@@ -96,8 +96,9 @@ class AddWatchTest(unittest.TestCase):
         self.assertIn("SkiWithMeWatchPlugin.swift", sources("App"))
         self.assertIn("AppDelegate.swift", sources("App"))
         self.assertNotIn("Views.swift", sources("App"))
-        self.assertEqual(sources("SkiWithMeWidget"), ["SkiWithMeWidget.swift", "Snapshot.swift", "WidgetText.swift"])
+        self.assertEqual(sources("SkiWithMeWidget"), ["L10n.swift", "SkiWithMeWidget.swift", "Snapshot.swift", "WidgetText.swift"])
         self.assertIn("Views.swift", sources("SkiWithMeWatch"))
+        self.assertIn("L10n.swift", sources("SkiWithMeWatch"))
         self.assertIn("Snapshot.swift", sources("SkiWithMeWatch"))
         self.assertNotIn("SkiWithMeWidget.swift", sources("SkiWithMeWatch"))
         for name in ("SkiWithMeWatch", "SkiWithMeWidget"):

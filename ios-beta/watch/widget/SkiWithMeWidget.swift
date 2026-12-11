@@ -11,7 +11,7 @@ struct SkiEntry: TimelineEntry {
 }
 
 struct SkiProvider: TimelineProvider {
-    func placeholder(in context: Context) -> SkiEntry { SkiEntry(date: Date(), big: "8,420 ft", small: "7 runs") }
+    func placeholder(in context: Context) -> SkiEntry { SkiEntry(date: Date(), big: "8,420 ft", small: runsText(7)) }
 
     func getSnapshot(in context: Context, completion: @escaping (SkiEntry) -> Void) {
         completion(context.isPreview ? placeholder(in: context) : entry(Date()))
@@ -24,7 +24,9 @@ struct SkiProvider: TimelineProvider {
     }
 
     private func entry(_ now: Date) -> SkiEntry {
-        let text = WidgetText.make(SnapshotStore.load(), now: now)
+        let snap = SnapshotStore.load()
+        L10n.use(snap?.lang)
+        let text = WidgetText.make(snap, now: now)
         return SkiEntry(date: now, big: text[0], small: text[1])
     }
 }
@@ -64,7 +66,7 @@ struct SkiWithMeWidget: Widget {
                 .containerBackground(for: .widget) { Color.clear }
         }
         .configurationDisplayName("SkiWithMe")
-        .description("Today's vertical, or friends on the mountain.")
+        .description(tr("Today's vertical, or friends on the mountain."))
         .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryInline, .accessoryCorner])
     }
 }
