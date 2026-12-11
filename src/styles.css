@@ -864,7 +864,7 @@ textarea.field { resize: vertical; font: inherit; }
 #start-panel.full { --padt: calc(var(--sat) + 22px); height: 100%; max-height: none; border-radius: 0; }
 #start-panel .grab { top: calc(var(--padt) - 13px); transition: top .34s cubic-bezier(.2, .8, .2, 1); }
 #start-panel.dragging .grab { transition: none; }
-#start-panel .grab::before { content: ''; position: absolute; inset: -14px -30px; }   /* a bigger target for the finger */
+#start-panel .grab::before { content: ''; position: absolute; inset: -20px -30px; }   /* a bigger target for the finger */
 #start #globe { transition: opacity .4s ease, transform .5s cubic-bezier(.2, .8, .2, 1); }
 .start-top { transition: opacity .9s, transform .5s cubic-bezier(.2, .8, .2, 1); }
 #start.full #globe { opacity: 0; transform: scale(.9); pointer-events: none; }
@@ -1054,10 +1054,15 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
 #pocket:focus-visible { outline: 3px solid var(--focus, #6fd3ff); outline-offset: -6px; }
 /* Accessibility (#218). Touch targets of at least 44 px without changing the drawn sizes: an invisible area around
    the panel's close button, the colour swatches and the top-bar pills takes the tap. */
-.x::after, .swatches button::after, #topbar .pills .pill::after { content: ''; position: absolute; }
-.x::after { inset: -4px; }
+.x::after, .swatches button::after, #topbar .pills .pill::after, #update-bar .up-x::after, #player button::after { content: ''; position: absolute; }
+.x::after { inset: -6px; }
 .swatches button { position: relative; }
-.swatches button::after { inset: -4px; }
+.swatches button::after { inset: -5px; }
+#update-bar .up-x, #player button { position: relative; }
+#update-bar .up-x::after { inset: -7px; }
+#player button::after { inset: -3px; }
+#modal h2:focus, #consent h2:focus, #mlock-h:focus { outline: none; }
+#start-panel .grab:focus-visible { outline: 3px solid var(--focus, #6fd3ff); outline-offset: 4px; }
 #topbar .pills .pill { position: relative; }
 #topbar .pills .pill::after { inset: -8px -6px; }
 /* Less motion when the phone asks for it: no pop-in, slide-in or endless hints, and near-instant transitions.

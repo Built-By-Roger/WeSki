@@ -17,14 +17,22 @@ describe('reduced motion', () => {
     expect(globe).toMatch(/prefers-reduced-motion: reduce/);
     expect(globe).toMatch(/this\.spin && [^\n]*!reduceMotion\(\)/);
   });
+  it('the flight into a mountain is shortened and the clouds stand still', () => {
+    const map = readFileSync(new URL('../src/map.js', import.meta.url), 'utf8');
+    const clouds = readFileSync(new URL('../src/clouds.js', import.meta.url), 'utf8');
+    expect(map).toMatch(/dur: reduceMotion\(\) \? Math\.min\(seconds, 0\.4\) : seconds/);
+    expect(clouds).toMatch(/if \(!reduceMotion\(\)\) p\.z \+=/);
+  });
 });
 
 describe('touch targets', () => {
-  it('close buttons, swatches and top-bar pills get a tap area of at least 44 px', () => {
-    // drawn sizes: close 38 px, swatches 38 px, pills about 28 px tall
-    expect(css).toMatch(/\.x::after \{ inset: -4px; \}/);            // 38 + 8 = 46
-    expect(css).toMatch(/\.swatches button::after \{ inset: -4px; \}/); // 38 + 8 = 46
+  it('close buttons, swatches, top-bar pills, the update bar close, player buttons and the list bar reach 44 px', () => {
+    expect(css).toMatch(/\.x::after \{ inset: -6px; \}/);            // 32 + 12 = 44
+    expect(css).toMatch(/\.swatches button::after \{ inset: -5px; \}/); // 34 + 10 = 44
     expect(css).toMatch(/#topbar \.pills \.pill::after \{ inset: -8px -6px; \}/); // 28 + 16 = 44
+    expect(css).toMatch(/#update-bar \.up-x::after \{ inset: -7px; \}/); // 30 + 14 = 44
+    expect(css).toMatch(/#player button::after \{ inset: -3px; \}/);     // 38 + 6 = 44
+    expect(css).toMatch(/#start-panel \.grab::before \{[^}]*inset: -20px -30px/); // 6 + 40 = 46
   });
 });
 

@@ -818,4 +818,7 @@ export default {
   1823: "OK",
   1824: "Frag einen Elternteil oder Erziehungsberechtigten",
   1825: "Konten, Gruppen und das Senden an SkiWithMe sind ab 13 Jahren. Die Karte kannst du mit einem Elternteil oder Erziehungsberechtigten weiter ansehen.",
+  1826: "Nutzungsbedingungen, Datenschutz und Über uns",
+  1827: "Bergliste vergrößern",
+  1828: "Bergliste verkleinern",
 };

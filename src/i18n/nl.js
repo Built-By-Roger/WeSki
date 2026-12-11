@@ -818,4 +818,7 @@ export default {
   1823: "OK",
   1824: "Vraag het een ouder of voogd",
   1825: "Accounts, groepen en dingen naar SkiWithMe sturen zijn voor mensen van 13 jaar en ouder. Je kunt de kaart nog steeds bekijken met een ouder of voogd.",
+  1826: "Voorwaarden, privacy en Over",
+  1827: "Berglijst groter maken",
+  1828: "Berglijst kleiner maken",
 };

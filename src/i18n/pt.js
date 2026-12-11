@@ -818,4 +818,7 @@ export default {
   1823: "OK",
   1824: "Peça a um responsável",
   1825: "Contas, grupos e envio de dados ao SkiWithMe são para maiores de 13 anos. Você ainda pode ver o mapa com um responsável.",
+  1826: "Termos, privacidade e Sobre",
+  1827: "Aumentar a lista de montanhas",
+  1828: "Diminuir a lista de montanhas",
 };

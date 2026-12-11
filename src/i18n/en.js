@@ -1325,4 +1325,7 @@ export default {
   1823: "OK",
   1824: "Ask a parent or guardian",
   1825: "Accounts, groups and sending things to SkiWithMe are for people 13 and over. You can still look at the map with a parent or guardian.",
+  1826: "Terms, privacy and About pages",
+  1827: "Make the mountain list bigger",
+  1828: "Make the mountain list smaller",
 };
