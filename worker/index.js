@@ -24,6 +24,7 @@ import { count, flush, routeKey, usageResponse, mailResponse } from './usage.js'
 // DIGEST_CRON lives in digest.js: a Worker module's named exports must be functions, classes or handlers, and
 // local workerd (wrangler dev) refuses to start on an exported string.
 import { runDigest, DIGEST_INDEX, DIGEST_CRON, SITE, isKnownResort } from './digest.js';
+import { clientErrorResponse, CLIENT_ERRORS } from './clienterrors.js';
 import mappedPlaces from '../public/data/index.json';
 export { Accounts, ResortLog, ForecastHistory } from './stores.js';
 
@@ -146,6 +147,8 @@ async function api(request, env, url, ctx) {
   if (historyId) return historyResponse(historyId, env);
   const statusId = method === 'GET' && /^\/api\/resort-status\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (statusId) return statusResponse(statusId);
+  // app error notes (#317, worker/clienterrors.js)
+  if (path === '/api/client-error' && method === 'POST') return clientErrorResponse(request, resortLog(env, CLIENT_ERRORS), await ipKey(request, env), isKnownResort);
   if (path === '/api/feedback' && method === 'POST') return feedbackResponse(await request.text(), env, await ipKey(request, env));
   const archiveId = method === 'GET' && /^\/api\/forecast-archive\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (archiveId) return archiveExportResponse(request, url, archiveId, env);
