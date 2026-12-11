@@ -217,6 +217,35 @@ What it does not do, and why that is acceptable for now:
 (regenerate) → Download; base64 it and replace the GitHub secret `IOS_PROFILE_BASE64`. Until then the iPhone build signs
 without the entitlement (the workflow prints a warning) and only the year-of-birth question works. Android needs nothing.
 
+## Fifth pass (2026-12-11, closing the open questions without a lawyer)
+
+- **Texas SB 2420, developer duties.** Read from summaries of the enrolled text (the statute site cannot be opened from the
+  build environment):
+  - use the store's age category and consent to verify age, and use that data only for age limits, legal compliance and
+    safety: done;
+  - delete what the store provides once verification is done: only "ok" or "under" is kept;
+  - a developer that relied on the store's data in good faith is protected from liability;
+  - **a developer violates the act if it enforces its terms against a minor who agreed to them without the parental consent
+    the act requires.**
+  Added to terms section 1: where such a law applies, we do not enforce the terms against a minor without the parent's
+  consent given through the store; the app's safety limits still apply. Remaining uncertainty: the Fifth Circuit appeal,
+  and exactly what counts as "enforcing".
+- **Connecticut.** `docs/DATA_PROTECTION_ASSESSMENT.md` is the written data protection assessment for location data
+  (Conn. Gen. Stat. 42-522 and the minors' sections). Kept in the repository, not published; Connor signs and dates it;
+  review yearly.
+- **Warranty disclaimer (terms 13)** is now in capitals and names merchantability. Under UCC 2-316, a disclaimer of
+  merchantability must name it and be conspicuous, if the UCC applies to an app at all; it costs nothing to meet.
+- **Liability, release and indemnity (14, 17)** re-read against Connecticut law: no change.
+  - The release covers only the inherent risks of skiing and states that it does not cover our negligence. Hanks v. Powder
+    Ridge refused a release of the business's own negligence; ours does not ask for one.
+  - The cap does not apply to death or injury caused by our negligence, fraud, gross negligence or wilful misconduct.
+  - The indemnity covers only deliberate misuse or breaking the law.
+  - No arbitration clause and no shortened claim period.
+  - Residual risk: a court can still read any clause narrowly. The safety notices (section 3) are the main protection.
+- **About page inside the store apps** (`ios-beta/prepare.mjs`): website prices, Paddle and "add this site to your phone"
+  are left out, so nothing in the apps points to buying outside the App Store or Google Play (App Review 3.1.1 and 3.1.3).
+  The terms and refund policy still describe website purchases. They are legal text with no buy link, which is common.
+
 ## What leaving countries out does, and does not do
 
 - Store availability follows the country of the person's Apple Account or Google Play account, not where they are standing. A
