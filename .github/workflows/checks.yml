@@ -62,7 +62,7 @@ jobs:
           node tools/maps_r2.mjs pull --all
           du -sh public/data
       - name: Keep the maps for the next run (only when R2 changed)
-        if: env.NO_SECRETS != 'true' && steps.maps-cache.outputs.cache-matched-key != format('r2-maps-v1-{0}', hashFiles('public/data/*/r2.etags.json'))
+        if: ${{ !cancelled() && env.NO_SECRETS != 'true' && steps.maps-cache.outputs.cache-matched-key != format('r2-maps-v1-{0}', hashFiles('public/data/*/r2.etags.json')) }}
         uses: actions/cache/save@v6
         with:
           path: |
