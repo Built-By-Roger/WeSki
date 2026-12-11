@@ -94,6 +94,17 @@ penalty. A cut-across is at most 70 m, is scaled by the side slope, and is dropp
 5 m from an even grade or falls away steeper than 25%. A step or two (2 m of climb) steeper than the cut-off is always
 allowed to reach a junction. The app knows terrain only, not trees, ropes or signs.
 
+Walking links and hikes count too: a walk uphill takes 6 seconds more per metre climbed, its climb is part of the
+route's total, and it counts toward the "Total climb per route" limit. The search takes the quickest route when that is
+within the limit, and otherwise looks for the quickest one that is, even where a quicker way to a junction along it
+climbs more. When no route keeps within the limit (hike-to terrain, a lodge up a footpath), it takes the quickest of
+the routes that climb least, so one unavoidable walk never opens the way to more climbing elsewhere; the steps show
+the climb.
+
+In the steps list, pieces in a row with the same name are one step only while they have the same colour and count as
+the same level; a harder piece is its own step, so its "above your limit" warning and colour are never folded into an
+easier one, and a step above the limit is never dropped as too short.
+
 ## Building a resort by hand
 
 `tools/pipeline.py <id>` runs all of this (see [`ADDING_MOUNTAINS.md`](ADDING_MOUNTAINS.md)). The steps underneath:
