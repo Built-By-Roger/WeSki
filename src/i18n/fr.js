@@ -832,4 +832,5 @@ export default {
   1837: "Agrandir la liste des montagnes",
   1838: "Réduire la liste des montagnes",
   1839: "Une partie des prévisions de ce jour est manquante.",
+  1840: "Tu ne peux plus envoyer de signalements dans ce groupe. Écris à hello@builtbyroger.app.",
 };

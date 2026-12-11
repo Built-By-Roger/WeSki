@@ -2,7 +2,7 @@
 // store on SQLite for the counts, and a stand-in group room.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { createRequire } from 'node:module';
-import { GROUP_MISSES_PER_HOUR, SAVE_MS, SEND_MS, IDLE_MS } from '../worker/room.js';
+import { GROUP_MISSES_PER_HOUR, SAVE_MS, SEND_MS, IDLE_MS, HELLO_MS, MAX_SOCKETS, REPORTS_PER_DAY, HELD_MAX, HELD_LISTED } from '../worker/room.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 // worker/static/manifest.js is written by the build (tools/embed.mjs) and is not in git; the Worker only needs it
@@ -90,19 +90,27 @@ function fakeRoom() {
       put: async (k, v) => { log.puts++; stored.set(k, structuredClone(v)); },
       setAlarm: async (t) => { log.alarm = t; },
       deleteAll: async () => stored.clear(),
+      list: async ({ prefix, limit = Infinity }) => new Map([...stored].filter(([k]) => k.startsWith(prefix)).slice(0, limit).map(([k, v]) => [k, structuredClone(v)])),
+      delete: async (keys) => { for (const k of [].concat(keys)) stored.delete(k); },
     },
     getWebSockets: () => sockets.filter((s) => !s.closed),
   };
-  const join = async (room, n) => {
+  const connect = (room) => {
     let att = null;
-    const ws = { got: [], closed: false, send(m) { this.got.push(JSON.parse(m)); }, close() { this.closed = true; }, serializeAttachment: (a) => { att = a; }, deserializeAttachment: () => att };
+    const ws = { got: [], closed: false, send(m) { this.got.push(JSON.parse(m)); }, close(code) { this.closed = true; this.code = code; }, serializeAttachment: (a) => { att = a; }, deserializeAttachment: () => att };
     sockets.push(ws);
     ws.say = (msg) => room.webSocketMessage(ws, JSON.stringify(msg));
+    return ws;
+  };
+  const join = async (room, n) => {
+    const ws = connect(room);
     await ws.say({ t: 'hello', id: `member-000${n}`, name: `P${n}` });
     await ws.say({ t: 'share', on: true });
     return ws;
   };
-  return { ctx, stored, log, join, wake: () => new GroupRoom(ctx, {}) };
+  ctx.waitUntil = () => {};
+  const env = { RESEND_API_KEY: 'test', MAIL_FROM: 'test@app.test' };
+  return { ctx, stored, log, join, connect, wake: (withMail) => new GroupRoom(ctx, withMail ? env : {}) };
 }
 const states = (ws) => ws.got.filter((m) => m.t === 'state');
 
@@ -187,5 +195,147 @@ describe('group room: saving and sending positions (#318)', () => {
     await room.alarm();
     expect(f.stored.size).toBe(0);
     expect(a.closed).toBe(true);
+  });
+});
+
+describe('group room: connections and member keys', () => {
+  beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(1_000_000); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('a connection that has not joined is sent nothing and is closed after HELLO_MS', async () => {
+    const f = fakeRoom(), room = f.wake();
+    await room.create('ABCDEF');
+    const quiet = f.connect(room);
+    room.admit(quiet);
+    const a = await f.join(room, 1);
+    await a.say({ t: 'pos', lat: 44, lon: -72 });
+    await vi.advanceTimersByTimeAsync(2 * SEND_MS);
+    expect(states(a).length).toBeGreaterThan(0);
+    expect(quiet.got).toEqual([]);
+    expect(quiet.closed).toBe(false);
+    await vi.advanceTimersByTimeAsync(HELLO_MS);
+    expect(quiet.code).toBe(4008);
+    expect(a.closed).toBe(false);
+  });
+
+  it('a full room closes the oldest connection that has not joined, never a member', async () => {
+    const f = fakeRoom(), room = f.wake();
+    await room.create('ABCDEF');
+    const a = f.connect(room);
+    room.admit(a);
+    await a.say({ t: 'hello', id: 'member-0001', name: 'Ann' });
+    const quiet = [];
+    for (let i = 0; i < MAX_SOCKETS - 1; i++) { await vi.advanceTimersByTimeAsync(10); const ws = f.connect(room); room.admit(ws); quiet.push(ws); }
+    expect(quiet.every((ws) => !ws.closed)).toBe(true);
+    const late = f.connect(room);
+    room.admit(late);
+    expect(quiet[0].code).toBe(4009);
+    expect(late.closed).toBe(false);
+    expect(a.closed).toBe(false);
+  });
+
+  it('the joining phone alone is sent its member key, and a wrong key joins as someone else', async () => {
+    const f = fakeRoom(), room = f.wake();
+    await room.create('ABCDEF');
+    const a = f.connect(room), b = f.connect(room);
+    await a.say({ t: 'hello', id: 'member-0001', name: 'Ann', key: '' });
+    const joined = a.got.find((m) => m.t === 'joined');
+    expect(joined).toMatchObject({ id: 'member-0001', key: expect.stringMatching(/^[0-9a-f]{32}$/) });
+    await b.say({ t: 'hello', id: 'member-0001', name: 'Eve', key: 'guess' });
+    const other = b.got.find((m) => m.t === 'joined');
+    expect(other.id).not.toBe('member-0001');
+    await vi.advanceTimersByTimeAsync(2 * SEND_MS);
+    expect(JSON.stringify(b.got)).not.toContain(joined.key);
+    expect(room.room.members['member-0001'].name).toBe('Ann');
+    await b.say({ t: 'close' });
+    expect(f.stored.has('room')).toBe(true);
+  });
+});
+
+describe('group room: member reports past the daily email limit', () => {
+  const DAY = 86400000;
+  let sent, fail;
+  beforeEach(() => {
+    vi.useFakeTimers(); vi.setSystemTime(DAY - 60 * 60 * 1000);
+    sent = []; fail = false;
+    vi.stubGlobal('fetch', async (url, init) => { if (fail) return new Response('{}', { status: 500 }); sent.push(JSON.parse(init.body)); return new Response('{}', { status: 200 }); });
+  });
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+  const fill = async (f, room, n) => {
+    const owner = await f.join(room, 0);
+    for (let i = 1; i <= n; i++) {
+      const ws = f.connect(room);
+      await ws.say({ t: 'hello', id: `reporter-${String(i).padStart(3, '0')}`, name: `R${i}` });
+      await ws.say({ t: 'report', id: 'member-0000', why: 'other', note: `note ${i}` });
+      await ws.say({ t: 'leave' });
+    }
+    return owner;
+  };
+  const held = (f) => [...f.stored.keys()].filter((k) => k.startsWith('held:'));
+
+  it('every report is kept, one notice goes out at the limit, and the rest go in one email the next day', async () => {
+    const f = fakeRoom(), room = f.wake(true);
+    await room.create('ABCDEF');
+    const owner = await fill(f, room, REPORTS_PER_DAY + 2);
+    expect(owner.got.length).toBeGreaterThan(0);
+    expect(held(f)).toHaveLength(2);
+    expect(sent.filter((m) => /daily limit reached/.test(m.subject))).toHaveLength(1);
+    expect(sent.filter((m) => /^Group member report: /.test(m.subject))).toHaveLength(REPORTS_PER_DAY);
+    expect(f.log.alarm).toBe(DAY);
+    vi.setSystemTime(DAY);
+    await room.alarm();
+    expect(sent.at(-1).subject).toContain('2 kept');
+    expect(sent.at(-1).text).toContain(`note ${REPORTS_PER_DAY + 2}`);
+    expect(held(f)).toHaveLength(0);
+    expect(room.room.heldDue).toBe(null);
+    expect(f.log.alarm).toBe(room.room.touched + IDLE_MS);
+  });
+
+  it('kept reports stay until an email about them has been sent', async () => {
+    const f = fakeRoom(), room = f.wake(true);
+    await room.create('ABCDEF');
+    await fill(f, room, REPORTS_PER_DAY + 1);
+    fail = true;
+    vi.setSystemTime(DAY);
+    await room.alarm();
+    expect(held(f)).toHaveLength(1);
+    expect(f.log.alarm).toBe(DAY + 60 * 60 * 1000);
+    fail = false;
+    vi.setSystemTime(DAY + 60 * 60 * 1000);
+    await room.alarm();
+    expect(held(f)).toHaveLength(0);
+    expect(sent.at(-1).subject).toContain('1 kept');
+  });
+
+  it('a group that ends sends its kept reports first; beyond the cap only a count is kept, and the email lists a set number', async () => {
+    const f = fakeRoom(), room = f.wake(true);
+    await room.create('ABCDEF');
+    for (let i = 0; i < HELD_MAX; i++) f.stored.set(`held:${i}`, { code: 'ABCDEF', at: 1, why: 'other', note: '', target: { id: 't', name: 'T' }, by: { id: `b${i}`, name: 'B' } });
+    const owner = await fill(f, room, REPORTS_PER_DAY + 1);
+    expect(held(f)).toHaveLength(HELD_MAX);
+    expect(room.room.heldExtra).toBe(1);
+    await owner.say({ t: 'close' });
+    const last = sent.at(-1);
+    expect(last.subject).toContain(`${HELD_MAX + 1} kept`);
+    expect(last.text).toContain(`And ${HELD_MAX + 1 - HELD_LISTED} more.`);
+    expect(last.text.split('----')).toHaveLength(HELD_LISTED + 2);
+    expect(f.stored.size).toBe(0);
+  });
+
+  it('a group that ends while the email of its kept reports fails keeps them and tries again', async () => {
+    const f = fakeRoom(), room = f.wake(true);
+    await room.create('ABCDEF');
+    const owner = await fill(f, room, REPORTS_PER_DAY + 1);
+    fail = true;
+    await owner.say({ t: 'close' });
+    expect(f.stored.has('room')).toBe(false);
+    expect(held(f)).toHaveLength(1);
+    expect(f.log.alarm).toBe(Date.now() + 60 * 60 * 1000);
+    fail = false;
+    vi.setSystemTime(f.log.alarm);
+    await f.wake(true).alarm();
+    expect(sent.at(-1).subject).toContain('1 kept');
+    expect(f.stored.size).toBe(0);
   });
 });

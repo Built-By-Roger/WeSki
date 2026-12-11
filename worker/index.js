@@ -4,7 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
 // The Worker entry module must export only handlers (functions or classes): wrangler dev / workerd rejects other named exports; constants belong in room.js.
-import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, SAVE_MS, SEND_MS, reportEmail } from './room.js';
+import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, SAVE_MS, SEND_MS, reportEmail, reportNoticeEmail, heldReportsEmail, HELLO_MS, MAX_SOCKETS, HELD_MAX } from './room.js';
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent, unknownPrices } from './accounts.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
@@ -519,6 +519,8 @@ function serveStatic(request, url) {
   return new Response(request.method === 'HEAD' ? null : file.body, { headers });
 }
 
+const RETRY_MS = 60 * 60 * 1000;
+
 export class GroupRoom extends DurableObject {
   async load() {
     if (this.room === undefined) { this.room = (await this.ctx.storage.get('room')) || null; this.savedTouched = this.room?.touched; }
@@ -530,7 +532,7 @@ export class GroupRoom extends DurableObject {
     this.savedAt = Date.now();
     await this.ctx.storage.put('room', this.room);
     this.savedTouched = this.room.touched;
-    await this.ctx.storage.setAlarm(this.room.touched + IDLE_MS);
+    await this.ctx.storage.setAlarm(Math.min(this.room.touched + IDLE_MS, this.room.heldDue ?? Infinity));
   }
 
   /** A position arrived: stored now if nothing was stored in the last SAVE_MS, otherwise once that time is up.
@@ -546,6 +548,7 @@ export class GroupRoom extends DurableObject {
 
   /** The group is over (closed by its creator, or idle for IDLE_MS): tell everyone, wipe all stored locations. */
   async wipe(reason) {
+    const sent = await this.flush(), extra = this.room?.heldExtra || 0;
     const bye = JSON.stringify({ t: 'closed' });
     for (const s of this.ctx.getWebSockets()) {
       try { s.send(bye); s.close(4001, reason); } catch { /* ignore */ }
@@ -553,7 +556,27 @@ export class GroupRoom extends DurableObject {
     clearTimeout(this.saveTimer); clearTimeout(this.sendTimer);
     this.saveTimer = this.sendTimer = null;
     this.room = null;
-    await this.ctx.storage.deleteAll();
+    if (sent) return this.ctx.storage.deleteAll();
+    await this.ctx.storage.delete('room');
+    if (extra) await this.ctx.storage.put('heldExtra', extra);
+    await this.ctx.storage.setAlarm(Date.now() + RETRY_MS);
+  }
+
+  async flush() {
+    const held = await this.ctx.storage.list({ prefix: 'held:' });
+    const extra = this.room ? this.room.heldExtra || 0 : (await this.ctx.storage.get('heldExtra')) || 0;
+    if (!held.size && !extra) return true;
+    const env = this.env, list = [...held.values()];
+    if (env?.RESEND_API_KEY && env?.MAIL_FROM
+      && !(await sendMail(env, REPORTS_TO, heldReportsEmail(this.room?.code || list[0]?.code, list, extra), this.ctx))) return false;
+    await this.ctx.storage.delete([...held.keys(), 'heldExtra']);
+    if (this.room) this.room.heldExtra = 0;
+    return true;
+  }
+
+  mail(msg) {
+    const env = this.env;
+    if (env?.RESEND_API_KEY && env?.MAIL_FROM) this.ctx.waitUntil(sendMail(env, REPORTS_TO, msg, this.ctx).catch(() => false));
   }
 
   /** Create the room; false if the code is already in use. */
@@ -584,8 +607,28 @@ export class GroupRoom extends DurableObject {
     if (!room) {
       server.send(JSON.stringify({ t: 'error', code: 'not_found', message: 'No group with that code' }));
       server.close(4004, 'not_found');
-    }
+    } else this.admit(server);
     return new Response(null, { status: 101, webSocket: client });
+  }
+
+  admit(ws) {
+    ws.serializeAttachment({ at: Date.now() });
+    if (this.sweep() > MAX_SOCKETS) {
+      const at = (s) => s.deserializeAttachment()?.at ?? 0;
+      const quiet = this.ctx.getWebSockets().filter((s) => s !== ws && !s.deserializeAttachment()?.id).sort((a, b) => at(a) - at(b))[0];
+      (quiet || ws).close(4009, 'busy');
+    }
+    setTimeout(() => this.sweep(), HELLO_MS);
+  }
+
+  sweep(now = Date.now()) {
+    let open = 0;
+    for (const ws of this.ctx.getWebSockets()) {
+      const a = ws.deserializeAttachment();
+      if (a?.id || now - (a?.at ?? 0) < HELLO_MS) open++;
+      else try { ws.close(4008, 'no_hello'); } catch { /* closing */ }
+    }
+    return open;
   }
 
   /** Send everyone the group, at most once every SEND_MS: changes in between go out together when that time is up. */
@@ -600,7 +643,8 @@ export class GroupRoom extends DurableObject {
     const online = new Set(this.ctx.getWebSockets().map((ws) => ws.deserializeAttachment()?.id).filter(Boolean));
     // each member gets their own view: people they blocked, or who blocked them, are left out
     for (const ws of this.ctx.getWebSockets()) {
-      const viewer = ws.deserializeAttachment()?.id || null;
+      const viewer = ws.deserializeAttachment()?.id;
+      if (!viewer) continue;
       try { ws.send(JSON.stringify({ t: 'state', ...publicState(this.room, online, now, viewer) })); } catch { /* socket closing */ }
     }
   }
@@ -623,14 +667,19 @@ export class GroupRoom extends DurableObject {
       return;
     }
     if (res.join) ws.serializeAttachment({ id: res.join });
+    if (res.key) ws.send(JSON.stringify({ t: 'joined', id: res.join, key: res.key }));
     if (res.closed) {
       await this.wipe('closed');
       return;
     }
     if (res.report) {
       // a member's report reaches us by email at once (terms section 8); without the mail settings it is dropped
-      const env = this.env;
-      if (env?.RESEND_API_KEY && env?.MAIL_FROM) this.ctx.waitUntil(sendMail(env, REPORTS_TO, reportEmail(res.report), this.ctx).catch(() => false));
+      if (res.mail === 'each') this.mail(reportEmail(res.report));
+      else {
+        if (res.mail === 'notice') this.mail(reportNoticeEmail(res.report.code));
+        if ((await this.ctx.storage.list({ prefix: 'held:', limit: HELD_MAX })).size >= HELD_MAX) room.heldExtra = (room.heldExtra || 0) + 1;
+        else await this.ctx.storage.put(`held:${res.report.at}:${res.report.by.id}:${res.report.target.id}`, res.report);
+      }
       ws.send(JSON.stringify({ t: 'reported', id: res.report.target.id }));
     }
     if (res.left) ws.close(1000, 'left');
@@ -662,9 +711,16 @@ export class GroupRoom extends DurableObject {
    *  TOUCH_SAVE_MS), so a room still in memory is checked against its real activity time and waits out the rest. */
   async alarm() {
     const room = await this.load();
-    if (!room) return;
-    const due = room.touched + IDLE_MS;
-    if (Date.now() >= due) await this.wipe('expired');
-    else await this.ctx.storage.setAlarm(due);
+    if (!room) {
+      if (!(await this.flush())) await this.ctx.storage.setAlarm(Date.now() + RETRY_MS);
+      return;
+    }
+    const now = Date.now(), due = room.touched + IDLE_MS;
+    if (now >= due) return this.wipe('expired');
+    if (room.heldDue && now >= room.heldDue) {
+      room.heldDue = (await this.flush()) ? null : now + RETRY_MS;
+      return this.save();
+    }
+    await this.ctx.storage.setAlarm(Math.min(due, room.heldDue ?? Infinity));
   }
 }

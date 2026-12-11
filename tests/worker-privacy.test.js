@@ -116,7 +116,7 @@ describe('group directions data: code and member id in headers', () => {
   it('the app sends headers, not the address', async () => {
     const { readFileSync } = await import('node:fs');
     const src = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
-    expect(src).toContain("'x-group': S.group.code, 'x-member': S.profile.id");
+    expect(src).toContain("'x-group': S.group.code, 'x-member': myId()");
     expect(src).not.toMatch(/graph\.json\$\{g\}|\?g=\$\{/);
   });
 });
