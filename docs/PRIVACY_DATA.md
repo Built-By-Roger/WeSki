@@ -177,6 +177,36 @@ Added 2026-11-24 for the phone side of #112 (step 5); nothing new about the pers
 - Map help is unchanged. Issue #112 also proposed sending short simplified lines of the off-run squares; that was
   **not** built: the off-run squares already sent are enough.
 
+## App error notes (#317, 2026-12-10)
+
+When something breaks on a phone, the app sends the owners a short note (`src/errornotes.js`, wired in `src/main.js`):
+uncaught errors (`window` `error`), unhandled promise rejections, the map failing to load or build (`bootFailed`, not
+when the phone is offline) and lost WebGL drawing on the map or globe (`webglcontextlost`).
+- **Sent:** `{kind, msg, stack, screen, v, resort, app}`: the kind (error, rejection, map, webgl), the error text (300
+  characters at most), the top 5 stack lines (160 characters each) with every web address cut down to its file name
+  (no host, path, query or hash), the screen (`start`, `tab:map`, `sheet:more`...), the app version (the commit the
+  build was made from, `VITE_APP_BUILD` in `vite.config.js`), the mountain open at the time, and `web`, `ios` or
+  `android`.
+- **Never sent:** position, email, account, sign-in, group code, member id, install id or any device identifier.
+  `scrub()` removes from the text and stack anything that looks like an email, a pair of coordinates or a number with 3
+  or more decimals (degrees, map metres), a phone number, a group code (6 capitals and digits) or a long random id;
+  the server runs the same `scrub()` again (`worker/clienterrors.js`).
+- **How many:** at most 5 notes per app session, each message once. Nothing is sent from `npm run dev` unless local
+  storage `weski:errorNotes` is `1`, and nothing from builds with the test tools (`VITE_TEST_TOOLS`, the preview).
+  Error notes are not part of map help: they are about the app, not the skier, and carry nothing about the person.
+- **Server:** `POST /api/client-error` (4,000 bytes at most) checks every field, keeps only mountains in the app's
+  index, and adds the note to a count in the `ResortLog` object named `_errors`, table `client_errors`: one row per
+  (UTC day, error hash, version, app) with the count, the scrubbed text and stack, and the latest screen and mountain.
+  The error hash is the first 16 characters of SHA-256(kind | text | first stack line). At most 500 different errors a
+  day (more are dropped; known ones still count). Rows older than 30 days are deleted with the next note. Rate limit:
+  30 notes a day per network, with the same daily-changing network key as the other limits, kept in the `limits`
+  table only (never with the notes) and deleted within a day.
+- **Daily email:** `worker/digest.js` adds "App errors yesterday": the 10 most frequent errors of the previous UTC
+  day with counts, versions and apps, where each was last seen, and the first stack lines. The email now also goes
+  out on a day that has only app errors.
+- `public/legal/privacy.html` ("App error notes" row, and "Abuse protection") says the same. `TERMS_V` was not
+  bumped: the terms did not change.
+
 ## Offline maps and locked days (on the phone only, 2026-11-23)
 
 Two small lists in the phone's settings, never sent: `openedMaps` {mountain id: local date it was opened today} and

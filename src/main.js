@@ -41,6 +41,7 @@ import { isUprightTablet } from './tablet.js';
 import { debounce, pageRows, LIST_FIRST, LIST_STEP } from './listpage.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from './emergency.js';
 import { FEEDBACK_TAGS, FEEDBACK_LABELS, FEEDBACK_MAX_AGE_DAYS, feedbackAsked, answerFeedback, flushFeedback } from './feedback.js';
+import { createErrorNotes, appKind } from './errornotes.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -122,6 +123,22 @@ const S = {
   player: null,
 };
 prefs.set('profile', S.profile);
+
+// ---------- app error notes (#317, src/errornotes.js): a short private note to the owners when something breaks on a
+// phone. Never a position, email, account or group. Off in local development unless local storage "weski:errorNotes"
+// is "1", and off in preview builds with the test tools.
+const errorNotes = createErrorNotes({
+  enabled: import.meta.env.DEV ? (() => { try { return localStorage.getItem('weski:errorNotes') === '1'; } catch { return false; } })() : !TEST_TOOLS,
+  context: () => ({ screen: currentScreen(), v: import.meta.env.VITE_APP_BUILD || 'unknown', resort: S.place?.id || '', app: appKind() }),
+  send: (note) => fetch('/api/client-error', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(note) }),
+});
+errorNotes.listen(window);
+/** The screen an error happened on, for its note: "start", "tab:map", "sheet:more"... */
+function currentScreen() {
+  const start = $('#start');
+  const where = start && !start.classList.contains('hidden') ? (S.sheet ? 'start:' + S.sheet : 'start') : S.sheet ? 'sheet:' + S.sheet : 'tab:' + S.tab;
+  return String(where).toLowerCase().replace(/[^a-z0-9:_-]/g, '').slice(0, 32);
+}
 
 function randomId() {
   const a = crypto.getRandomValues(new Uint8Array(12));
@@ -387,6 +404,8 @@ function watchPassEnd() {
 
 function bootFailed(e) {
   console.error(e);
+  // a phone that is simply offline is not a fault worth a note
+  if (navigator.onLine !== false) errorNotes.report('map', e);
   const msg = navigator.onLine === false
     ? 'You are offline and the map has not been downloaded on this phone yet. Connect once to load it.'
     : 'Could not load the map. Check your connection and reopen.';
