@@ -104,7 +104,7 @@ jobs:
       - name: Send the Play Store file to Google Play's Internal testing (only once the Play key exists)
         if: steps.play-file.outputs.built == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' && env.HAVE_PLAY_KEY == 'true'
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
-        # Release minification is off in Capacitor's Android template, so there is no mapping.txt to send.
+        # Release minification is turned off by ios-beta/configure_android.py, so there is no mapping.txt to send.
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: app.builtbyroger.skiwithme

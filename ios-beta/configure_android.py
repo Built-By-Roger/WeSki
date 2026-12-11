@@ -16,6 +16,8 @@ gradle = app / "build.gradle"
 text = gradle.read_text()
 text, n = re.subn(r"versionCode \d+", f"versionCode {code}", text)
 assert n == 1, "versionCode not found in app/build.gradle"
+assert text.count("minifyEnabled true") == 1, "release minifyEnabled not found in app/build.gradle"
+text = text.replace("minifyEnabled true", "minifyEnabled false")
 text += """
 // Release builds are signed only when a keystore is supplied (the Play Store upload key).
 if (System.getenv("ANDROID_KEYSTORE")) {
