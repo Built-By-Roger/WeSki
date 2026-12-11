@@ -522,9 +522,10 @@ export class GroupRoom extends DurableObject {
   broadcast() {
     const now = Date.now();
     const online = new Set(this.ctx.getWebSockets().map((ws) => ws.deserializeAttachment()?.id).filter(Boolean));
-    const msg = JSON.stringify({ t: 'state', ...publicState(this.room, online, now) });
+    // each member gets their own view: people they blocked, or who blocked them, are left out
     for (const ws of this.ctx.getWebSockets()) {
-      try { ws.send(msg); } catch { /* socket closing */ }
+      const viewer = ws.deserializeAttachment()?.id || null;
+      try { ws.send(JSON.stringify({ t: 'state', ...publicState(this.room, online, now, viewer) })); } catch { /* socket closing */ }
     }
   }
 
@@ -557,6 +558,14 @@ export class GroupRoom extends DurableObject {
       return;
     }
     if (res.left) ws.close(1000, 'left');
+    if (res.kick) {
+      // the removed member's phone is told and disconnected
+      const out = JSON.stringify({ t: 'error', code: 'removed', message: 'The group creator removed you from this group.' });
+      for (const s of this.ctx.getWebSockets()) {
+        if (s.deserializeAttachment()?.id !== res.kick) continue;
+        try { s.send(out); s.close(4005, 'removed'); } catch { /* closing */ }
+      }
+    }
     if (res.changed) {
       await this.save();
       this.broadcast();

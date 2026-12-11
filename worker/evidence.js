@@ -14,6 +14,7 @@
 //   only once at least K different ski days reached it (src/waits.js). With the same switch on, each wait is also sent
 //   as the skier boards (lift, minutes, a random key that changes daily): kept one hour, shown as the live wait only
 //   when two or more phones reported that lift in the last half hour.
+import { unrude } from './room.js';
 import { addWaits, publicWaits, MAX_WAIT_ROWS, WAIT_MAX_S, LIFT_KEY_RE } from '../src/waits.js';
 
 export const K_ANON = 5;
@@ -173,7 +174,7 @@ export function cleanReport(b, now = Date.now()) {
   // a reply has no note (it is one tap) and no run number (it is matched to its problem by the OSM id, name or spot)
   const text = counter ? '' : clean(b.text, 500);
   // leave out anything that looks like an email address or phone number: reports are public
-  const safe = text.replace(/[^\s@]+@[^\s@]+/g, '[removed]').replace(/\+?\d[\d\s().-]{7,}\d/g, '[removed]');
+  const safe = unrude(text).replace(/[^\s@]+@[^\s@]+/g, '[removed]').replace(/\+?\d[\d\s().-]{7,}\d/g, '[removed]');
   // Optional, sent by newer phones (#112). None of these is published in the report list:
   // dev: a random id made once per app install (never tied to an account); the server keeps only a per-mountain hash.
   // near: how far, in metres, the phone's own GPS was from the reported spot when the report was sent (not the position).

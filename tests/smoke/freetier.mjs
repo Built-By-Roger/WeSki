@@ -51,7 +51,7 @@ try {
   await page.route('**/api/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
   page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error' && !(m.location().url && isIgnorable(m.location().url))) problems.push(`console.error: ${m.text()}`); });
-  await context.addInitScript(() => { localStorage.setItem('weski:installSeen', 'true'); sessionStorage.setItem('weski:simFree', '1'); });
+  await context.addInitScript(() => { localStorage.setItem('weski:installSeen', 'true'); localStorage.setItem('weski:ageGate', '"ok"'); sessionStorage.setItem('weski:simFree', '1'); });
 
   await page.goto(ORIGIN);
   // three saved days at Jay Peak: today, three days ago, last month

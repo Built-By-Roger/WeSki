@@ -204,8 +204,11 @@ when the phone is offline) and lost WebGL drawing on the map or globe (`webglcon
 - **Daily email:** `worker/digest.js` adds "App errors yesterday": the 10 most frequent errors of the previous UTC
   day with counts, versions and apps, where each was last seen, and the first stack lines. The email now also goes
   out on a day that has only app errors.
-- `public/legal/privacy.html` ("App error notes" row, and "Abuse protection") says the same. `TERMS_V` was not
-  bumped: the terms did not change.
+- `public/legal/privacy.html` ("App error notes" row, "Abuse protection", and the exception under "Children") says
+  the same. `TERMS_V` was not bumped: the terms did not change.
+- Store answers: Apple "Crash Data" (not linked, App Functionality, no tracking) and Google Play "Crash logs", in
+  `docs/STORE_RELEASE.md` and `ios-beta/PrivacyInfo.xcprivacy`. There is no switch and no age question for error
+  notes: they are sent from every phone, including one that never signed in or joined a group.
 
 ## Offline maps and locked days (on the phone only, 2026-11-23)
 
@@ -232,8 +235,15 @@ Unchanged: positions relay through the group's Durable Object while sharing is o
 ends or 12 hours after its last activity.
 
 Since 2026-11-25 (owner's request) sharing switches on when a skier creates or joins a group: the Group screen says
-so right under the Create and Join buttons, so pressing them is the informed choice. The switch on the group screen
+so above the Create and Join cards (moved there on 2026-12-11), and the start screen's Join a group box says it too, so
+pressing them is the informed choice. The location explanation shown before iOS asks names group sharing as well. The switch on the group screen
 pauses it, and leaving the group stops it. A group restored after a restart keeps the skier's last choice.
+
+Group safety (2026-12-11, App Review 1.2): display names and meeting-point names with an offensive word (`rude` in
+`worker/room.js`) are replaced by "Skier N" / "Meeting point"; map-report notes have such words replaced by
+"[removed]". The creator can remove a member (`remove`): their entry and position are deleted at once and their member
+number goes on the room's `removed` list (at most 50, wiped with the room) so that phone cannot rejoin. "Report this
+person" on a member's card opens an email to hello@ with the group code and the name shown; nothing else is sent.
 
 The group code is the only key to a group (#223, 2026-11-30):
 - Looking a code up (`GET /api/groups/<code>`) tells only the group's mountain and how many are in it. It no longer
@@ -246,6 +256,25 @@ The group code is the only key to a group (#223, 2026-11-30):
 - One connection can be only one member, and one connection may send at most 20 messages in 10 seconds (the app sends
   a position at most every 4 seconds); more are dropped.
 - Not done: codes are still 6 characters, and there is no per-member join secret (a bigger change to how joining works).
+
+## App Store labels, privacy manifest and licence text (2026-12-11, #329)
+
+An audit of iPhone build 721 checked every data flow against Apple's definitions. The answers are in
+`docs/STORE_RELEASE.md` ("What both stores ask about data") and in the app's privacy manifest
+`ios-beta/PrivacyInfo.xcprivacy` (added to the Xcode project by `ios-beta/configure.py`). What decided them:
+- **Linked:** Name, Precise Location and Other User Content count as linked, because a group's room keeps positions and
+  meeting points with the display name and the member number (`S.profile.id`, made once on the phone and reused in every
+  group). Map help, lift waits, feedback and reports stay anonymous, but Apple takes one answer per data type.
+- **Not collected:** ski stats and tracks, searches, favourites and the forecast watchlist stay on the phone. No push,
+  crash, analytics or advertising SDK; no IDFA or IDFV.
+- **Crash Data, not linked:** the app error notes (#317, above) are sent by the app's own code and carry no identifier.
+- **Third parties seen by the phone directly:** the Forecast pin map loads MapLibre from cdnjs.cloudflare.com and map data
+  from tiles.openfreemap.org (they see the phone's IP address). Workers Logs (`observability` in the wrangler configs) keep
+  request URLs, including a forecast pin's position, for a few days.
+- Any new data the app sends must update the privacy policy, this file, the store answers and the manifest together.
+- The terms carry Apple's required route-guidance notice (Developer Program License Agreement 3.3.3) and Apple's minimum
+  licence terms (section 4a). `docs/APP_STORE_EULA.txt` is the same text for App Store Connect's custom licence box;
+  `python3 tools/eula_text.py` rewrites it and `tests/legal.test.js` fails when it falls behind the terms.
 
 ## Legal points to keep true
 

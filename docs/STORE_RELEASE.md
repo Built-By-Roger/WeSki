@@ -139,17 +139,36 @@ To record here: who made the track, with what tool or service, and the licence t
 
 ## What both stores ask about data
 
-The same facts, in each store's words. "Linked" means tied to the person's account or identity.
+The same facts, in each store's words. Checked against the code of iPhone build 721 on 2026-12-11 (issue #329). Apple
+counts data as "linked" unless identifiers are stripped before it is collected, and treats anything that is personal data
+under privacy laws as linked. Apple asks one answer per data type, so a type is "linked" when any part of it is.
 
-| Data | Collected? | Linked to the person | Why | Notes |
+**Apple App Store Connect → App Privacy** ("Do you or your third-party partners collect data from this app?" Yes):
+
+| Data type | Linked | Purposes | Tracking | What it is |
 | --- | --- | --- | --- | --- |
-| Email address | yes | yes | App functionality (the account) | optional: only when signing in |
-| Purchase history | yes | yes | App functionality | which pass, dates |
-| Precise location | yes | yes | App functionality | only while sharing with a group; passed to the group, deleted when the group ends or after 12 hours |
-| Precise location | yes | no | Analytics / product improvement | only with "Help improve the maps" on: 20 m squares, no account, no time |
-| Other user content | yes | no | App functionality | map-mistake reports, "How was it?" answers |
-| User ID | yes | yes | App functionality | the account |
-| Names, phone, contacts, photos, health, browsing, search, advertising data | no | | | |
+| Name | Yes | App Functionality | No | the optional group display name, held in the group's room with the member number |
+| Email Address | Yes | App Functionality | No | the account; crew members' emails |
+| Precise Location | Yes | App Functionality, Analytics | No | group positions and meeting points (linked: held with the display name); map-mistake report spots; map help and lift waits (anonymous counts) |
+| Other User Content | Yes | App Functionality, Analytics | No | meeting-point names (held with the setter's display name), map-mistake notes, "How was it?" answers |
+| User ID | Yes | App Functionality | No | account id, App Store account token, the group member number |
+| Device ID | No | App Functionality | No | the random install id sent with map-mistake reports, hashed per mountain |
+| Purchase History | Yes | App Functionality | No | passes, dates, Apple and Google ids |
+| Crash Data | No | App Functionality | No | app error notes (#317): the error text and top stack lines, screen, app version and mountain, scrubbed, kept as counts for 30 days |
+
+Not collected (leave unticked): everything else, including Fitness (ski stats stay on the phone), Search History (search
+stays on the phone), Coarse Location, Contacts, Product Interaction, Performance Data, Other Diagnostic Data
+and Advertising Data. The app has no analytics, crash, advertising or push SDK: the error notes are sent by the app's
+own code to our own server. `ios-beta/PrivacyInfo.xcprivacy` (the
+app's privacy manifest) says the same: change both together.
+
+**Google Play Data safety** uses the same facts: collected are Location → Precise location (App functionality, Analytics),
+Personal info → Name, Email address and User IDs, Financial info → Purchase history, App activity → Other user-generated
+content, Device or other IDs, and App info and performance → Crash logs (App functionality; the app error notes).
+Shared with third parties: none (a position shown to the group the skier chose to join
+is a transfer the user starts and expects, which Google does not count as sharing). Optional for the user: Name, Location
+(only with a group, a report or map help) and Other user-generated content. Crash logs are not optional (there is no
+switch for the error notes).
 
 - **Tracking (Apple) / data shared with third parties for advertising (Google):** No. No ads, nothing sold.
 - **Encrypted in transit:** Yes. **Can people ask for deletion:** Yes: in the app (More → account → Delete my account)
@@ -161,9 +180,13 @@ The same facts, in each store's words. "Linked" means tied to the person's accou
 
 ## Age rating and content
 
-Both stores' questionnaires: no violence, sexual content, profanity, drugs, gambling or user-to-user chat. People in a
-group see each other's chosen name and position (answer "yes" where asked whether users can share their location with
-others). Not directed at children; under 16 only with a parent (privacy policy).
+Apple (App Information → Age Rating): Age Assurance **Yes** and Shared Location **Yes**; Parental Controls,
+User-Generated Content, Messaging and Chat, Social Media, Unrestricted Web Access, Advertising **No**; every content
+question **None**; no override. Result 4+ (A16 in Brazil, set by Apple). Google Play: target audience 13-15, 16-17 and
+18+; IARC: users interact and share location, digital purchases, no chat. Not directed at children: accounts, groups and
+anything sent to us need 13+, checked by a year-of-birth question (terms section 1, privacy policy "Children").
+Not offered in the EU, EEA, UK, Switzerland, China mainland, South Korea or Russia (owner, 2026-12-11).
+Full reasoning and the exact steps: `docs/APP_STORE_COMPLIANCE.md`.
 
 ## Apple: steps
 
@@ -172,6 +195,9 @@ others). Not directed at children; under 16 only with a parent (privacy policy).
 2. Try the newest TestFlight build on a real iPhone: open a mountain, start tracking, lock the screen, join a group from
    a second phone, buy a Day Pass with the sandbox tester, Restore purchases, delete the test account.
 3. App Store Connect → the app → fill in the listing text and pictures above, App Privacy (the table above), age rating.
+   App Information → License Agreement → Edit → apply a custom licence agreement and paste `docs/APP_STORE_EULA.txt` (made
+   from the terms by `python3 tools/eula_text.py`; it carries Apple's required route-guidance notice). Paste it again after
+   every change to the terms.
 4. Version page → pick the build → attach the four in-app purchases to the version (the first time they must be sent
    with a version).
 5. **App Review Information:** sign-in required: yes; user name = the `REVIEW_EMAIL` address; password = the six

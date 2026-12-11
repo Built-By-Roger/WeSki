@@ -51,7 +51,7 @@ export class GroupClient {
         this.h.state?.(m);
       } else if (m.t === 'closed') this.end('closed');
       else if (m.t === 'error') {
-        if (['not_found', 'full', 'bad_name', 'bad_id'].includes(m.code)) this.end(m.code, m.message);
+        if (['not_found', 'full', 'bad_name', 'bad_id', 'removed'].includes(m.code)) this.end(m.code, m.message);
         else this.h.error?.(m.message, m.code);
       }
     };
@@ -89,6 +89,10 @@ export class GroupClient {
 
   leave() { this.send({ t: 'leave' }); this.stop(); }
   close() { this.send({ t: 'close' }); }
+  /** Creator only: take a member out of the group; they cannot rejoin it. */
+  remove(id) { this.send({ t: 'remove', id }); }
+  /** Any member: from now on neither of the two sees the other in this group. */
+  block(id) { this.send({ t: 'block', id }); }
 
   end(reason, message) {
     this.stop();
