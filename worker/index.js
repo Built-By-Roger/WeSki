@@ -14,6 +14,7 @@ import { cleanLive } from '../src/waits.js';
 import { randomChars } from '../src/random.js';
 import { fromR2 } from './maps.js';
 import { studioResponse } from './studio.js';
+import { SECURITY_HEADERS } from './headers.js';
 import { radarResponse } from './radar.js';
 import { weatherResponse, historyResponse, ENSEMBLE_STORE, keepHistory } from './capture.js';
 import { statusResponse } from './resort-status.js';
@@ -94,7 +95,7 @@ function revokePage(state, token = '') {
  *  with no-referrer, browsers send `Origin: null` with the page's form, which the origin check refuses. */
 function smallPage(body, status = 200) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>SkiWithMe</title><style>body{font:16px/1.5 system-ui,sans-serif;background:#010c1b;color:#e8eef5;margin:0;padding:40px 20px}main{max-width:480px;margin:auto}h1{font-size:22px}button{font:600 16px system-ui;background:#16a3a3;color:#fff;border:0;border-radius:10px;padding:12px 20px}a{color:#5fd3d3}</style></head><body><main>${body}</main></body></html>`;
-  return new Response(html, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'same-origin', 'x-robots-tag': 'noindex' } });
+  return new Response(html, { status, headers: { ...SECURITY_HEADERS, 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'same-origin', 'x-robots-tag': 'noindex' } });
 }
 
 const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -464,12 +465,11 @@ function serveStatic(request, url) {
     file = FILES[path];
   }
   const headers = {
+    ...SECURITY_HEADERS,
     'content-type': file.type,
     etag: file.etag,
     'cache-control': path.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache',
-    'x-content-type-options': 'nosniff',
     'referrer-policy': 'no-referrer',
-    'permissions-policy': 'geolocation=(self)',
   };
   if (request.headers.get('if-none-match') === file.etag) return new Response(null, { status: 304, headers });
   return new Response(request.method === 'HEAD' ? null : file.body, { headers });
