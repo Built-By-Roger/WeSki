@@ -40,7 +40,7 @@ import { FC_SHEETS } from './forecast/sheets.js';
 import { isUprightTablet } from './tablet.js';
 import { debounce, pageRows, LIST_FIRST, LIST_STEP } from './listpage.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from './emergency.js';
-import { watchFriends, watchMeet, watchSos, watchNav, watchSnapshot, unescapeHtml } from './watchlink.js';
+import { watchFriends, watchMeet, watchSos, watchNav, watchSnapshot, unescapeHtml, TurnCues, watchLift } from './watchlink.js';
 import { FEEDBACK_TAGS, FEEDBACK_LABELS, FEEDBACK_MAX_AGE_DAYS, feedbackAsked, answerFeedback, flushFeedback } from './feedback.js';
 
 const $ = (s) => document.querySelector(s);
@@ -1744,12 +1744,17 @@ const spokenDist = (m) => {
   return ft < 1000 ? t('{0} feet', Math.max(50, Math.round(ft / 50) * 50)) : t('{0} miles', (m / 1609.34).toFixed(1));
 };
 const guide = new Guide(spokenDist);
+const turnCues = new TurnCues();   // wrist taps on the Apple Watch, on the same timing as the spoken directions
 
 /** Say whatever is due for the current position (called after every route update). */
 function speakNav() {
   const nav = S.nav;
   if (!nav || !nav.route) return;
   if (S.voice) for (const line of guide.update(nav, S.me?.speed || 0)) speaker.say(line, nav.fresh);
+  if (window.SkiWithMeWatch?.active) {
+    const cue = turnCues.update(nav, S.me?.speed || 0);
+    if (cue && cue.id !== S.lastCue) { S.lastCue = cue.id; setTimeout(() => pushWatch(true), 0); }   // a tap is due: send at once
+  }
   nav.fresh = false; nav.rerouted = false;
 }
 
@@ -3681,9 +3686,12 @@ function watchSosNow() {
   return watchCache.sos;
 }
 
+/** "6 min wait now" (reported by skiers in the last half hour) or "usual wait 6 min". */
+const waitText = (sec, live) => { const d = sec < 60 ? t('under 1 min') : fmtDur(sec); return live ? t('{0} wait now', d) : t('usual wait {0}', d); };
+
 function watchNavNow() {
   const nav = S.nav;
-  if (!nav) return null;
+  if (!nav) { turnCues.update(null); return null; }
   const r = nav.route, s = r?.steps[0];
   return watchNav({
     to: nav.name || nav.target.name || t('Meeting point'),
@@ -3691,6 +3699,9 @@ function watchNavNow() {
     meta: r && !nav.arrived ? `${fmtDur(r.time)} · ${fmtDist(r.dist)}` : '',
     arrived: nav.arrived, problem: nav.problem?.title || null,
     step: r ? r.steps.slice(0, 2).map((x) => `${x.kind}:${x.name || ''}`).join('|') + (nav.arrived ? '|arrived' : '') : '',
+    left: r && s && !nav.arrived ? fmtDist(s.dist) : null,
+    cue: turnCues.last,
+    lift: r && !nav.arrived ? watchLift({ steps: r.steps, text: waitText }) : null,
   });
 }
 
@@ -3714,6 +3725,8 @@ function pushWatch(force = false) {
     track: { on: !!S.tracker, kind: S.session?.kind || null, state: S.tracker ? ['idle', 'ski', 'lift'][S.tracker.state] : null, gps: !!fresh },
     here, speed: fresh ? fmtSpeed(S.me.speed || 0) : null, speedUnit: speedUnit(),
     moving: !!S.mlock?.locked, stats: watchStats(), group, nav: watchNavNow(),
+    // not following directions: the wait at the lift just ahead, when skiers have reported one
+    lift: !S.nav && S.resort && S.waitsPub ? watchLift({ lifts: S.resort.lifts, me: me && S.me.inBounds ? me : null, riding: !!S.lift, ...currentWaits(S.waitsPub, S.resort.lifts), text: waitText }) : null,
     sos: S.place ? watchSosNow() : null,
   }), force);
 }

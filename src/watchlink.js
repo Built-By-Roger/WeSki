@@ -2,6 +2,7 @@
 // iPhone app works everything out here and sends one small snapshot of plain text, so the watch never needs the map.
 // Pure functions (tested in tests/watchlink.test.js) plus WatchBridge, which talks to the native plugin
 // (ios-beta/native.js on the iPhone app; nothing on the website or Android, where window.SkiWithMeWatch is undefined).
+import { LEAD_S, GPS_SLACK, PREP_S } from './voice.js';
 
 /** Version of the snapshot's shape. The watch shows "Update SkiWithMe on your iPhone" for a newer major version. */
 export const WATCH_V = 1;
@@ -91,9 +92,64 @@ export function watchNav(nav) {
   return {
     to: clip(nav.to, 40), next: clip(nav.next || '', 90), meta: clip(nav.meta || '', 60),
     arrived: !!nav.arrived, problem: nav.problem ? clip(nav.problem, 90) : null,
-    // the watch taps the wrist when this changes (a new step, or a reroute)
     step: clip(nav.step || '', 120),
+    // how far to the next turn ("300 ft"), shown big while skiing
+    left: nav.left ? clip(nav.left, 20) : null,
+    // the wrist tap due now: the watch taps once each time `cue.id` changes
+    cue: nav.cue ? { id: String(nav.cue.id), kind: nav.cue.kind } : null,
+    // the next lift on the route and its wait ("6 min wait now"), when known
+    lift: nav.lift ? { name: clip(nav.lift.name, 40), wait: clip(nav.lift.wait, 40) } : null,
   };
+}
+
+/**
+ * When the wrist should be tapped during directions: "start" (a new route or a reroute), "prep" (a turn is coming,
+ * like the spoken "In 300 feet…"), "turn" (turn now; on a lift: get off at the top for the next step) and "arrive".
+ * Uses the same timing as the spoken directions (src/voice.js Guide), so the tap comes before the turn, not after it,
+ * and works with voice off. update() returns the latest cue {id, kind}; a new id means "tap now".
+ */
+export class TurnCues {
+  // ids: the app's start time and a count that never goes back, so a new route never repeats an id the watch has seen
+  constructor(now = () => Date.now()) { this.base = now().toString(36); this.n = 0; this.reset(); }
+  reset() { this.said = new Set(); this.last = null; }
+  update(nav, speed) {
+    if (!nav) { if (this.last) this.reset(); return null; }
+    const emit = (kind, key) => {
+      if (this.said.has(key)) return;
+      this.said.add(key);
+      this.last = { id: `${this.base}-${++this.n}`, kind };
+    };
+    if (nav.arrived) { emit('arrive', 'arrived'); return this.last; }
+    const r = nav.route;
+    if (!r?.steps?.length) return this.last;
+    const steps = r.steps, id = (i) => `${steps.length - i}:${steps[i].kind}:${steps[i].name}`;
+    const cur = steps[0], next = steps[1], left = cur.dist, v = Math.max(speed || 0, 1);
+    if (nav.fresh) { this.said.add('now:' + id(0)); emit('start', 'start:' + this.n); return this.last; }   // n moves on with every cue
+    const lead = Math.min(160, Math.max(35, v * LEAD_S + GPS_SLACK));
+    if (!next) { if (left <= lead) emit('turn', 'final'); return this.last; }
+    if (cur.kind === 'lift') { if (left <= 150) emit('turn', 'now:' + id(1)); return this.last; }
+    if (left <= lead) emit('turn', 'now:' + id(1));
+    else if (left <= Math.min(450, Math.max(150, v * PREP_S)) && left > lead * 1.6) emit('prep', 'prep:' + id(1));
+    return this.last;
+  }
+}
+
+/**
+ * The lift wait worth showing on the watch: the first lift on the route, else the lift whose bottom station is within
+ * `near` metres of me (when not riding one). `waits` = {lift index: seconds}, `live` = {lift index: reports} from
+ * currentWaits() (src/waits.js); `text(seconds, live)` words it. Returns {name, wait} or null when no wait is known.
+ */
+export function watchLift({ steps, lifts, me, riding, waits, live, text, near = 150 }) {
+  const step = (steps || []).find((s) => s.kind === 'lift');
+  if (step) return step.wait != null ? { name: step.name, wait: text(step.wait, step.live) } : null;
+  if (!me || riding || !lifts || !waits) return null;
+  let best = null;
+  lifts.forEach((l, i) => {
+    if (l.hide || !l.name || waits[i] == null || !l.pts || l.pts.length < 2) return;
+    const d = Math.hypot(l.pts[0] - me.x, l.pts[1] - me.y);
+    if (d <= near && (!best || d < best.d)) best = { d, name: l.name, wait: text(waits[i], live?.[i]) };
+  });
+  return best && { name: best.name, wait: best.wait };
 }
 
 /** The whole snapshot. Every part is optional; sizes are capped so it always fits. */
@@ -109,6 +165,7 @@ export function watchSnapshot(p) {
     stats: p.stats || null,
     group: p.group || null,
     nav: p.nav || null,
+    lift: p.lift ? { name: clip(p.lift.name, 40), wait: clip(p.lift.wait, 40) } : null,
     sos: p.sos || null,
   };
   // too big (very long names): drop friends from the end until it fits; the screens degrade, never the link

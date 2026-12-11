@@ -1,5 +1,5 @@
 // The watch's link to the iPhone app (WatchConnectivity). It keeps the newest snapshot, sends button presses, and
-// taps the wrist when directions move on to a new step.
+// taps the wrist ahead of each turn during directions.
 import Foundation
 import SwiftUI
 import WatchConnectivity
@@ -18,7 +18,7 @@ final class WatchModel: NSObject, ObservableObject {
     /// Presses made before the link was ready, sent once it is (never dropped).
     private var queued: [[String: Any]] = []
     private var activated = false
-    private var lastStep = ""
+    private var lastCue = ""
     private var lastWidgetKey = ""
     private var lastWidgetReload = Date.distantPast
 
@@ -30,7 +30,7 @@ final class WatchModel: NSObject, ObservableObject {
             return
         }
         snap = SnapshotStore.load()
-        lastStep = snap?.nav?.step ?? ""
+        lastCue = snap?.nav?.cue?.id ?? ""   // never tap again for a cue already felt before the app restarted
         if WCSession.isSupported() {
             WCSession.default.delegate = self
             WCSession.default.activate()
@@ -76,16 +76,22 @@ final class WatchModel: NSObject, ObservableObject {
         if let old = snap, old.at > new.at { return } // an older one arriving late
         SnapshotStore.save(json)
         snap = new
-        tapForDirections(new.nav)
+        tapForDirections(new.nav?.cue)
         reloadWidgetIfNeeded(new)
     }
 
-    /// A tap when directions start or move to a new step, a different one on arrival; nothing when they end.
-    private func tapForDirections(_ nav: Directions?) {
-        let step = nav?.step ?? ""
-        defer { lastStep = step }
-        guard let nav, !step.isEmpty, step != lastStep else { return }
-        WKInterfaceDevice.current().play(nav.arrived ? .success : .directionUp)
+    /// One tap per cue from the phone (src/watchlink.js TurnCues, the spoken directions' timing): a light one when a turn
+    /// is coming, a strong one at the turn, and distinct ones for a new route and for arriving.
+    private func tapForDirections(_ cue: TurnCue?) {
+        guard let cue, cue.id != lastCue else { return }
+        lastCue = cue.id
+        let device = WKInterfaceDevice.current()
+        switch cue.kind {
+        case "prep": device.play(.click)
+        case "turn": device.play(.directionUp)
+        case "arrive": device.play(.success)
+        default: device.play(.start)
+        }
     }
 
     /// The watch face only needs a fresh picture when what it shows changes, and the system limits reloads.

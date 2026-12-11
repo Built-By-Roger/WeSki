@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { bearing, compass, watchFriends, watchMeet, watchSos, watchNav, watchSnapshot, parseCommand, unescapeHtml, byteSize, WatchBridge, WATCH_MAX_BYTES, WATCH_V } from '../src/watchlink.js';
+import { TurnCues, watchLift, bearing, compass, watchFriends, watchMeet, watchSos, watchNav, watchSnapshot, parseCommand, unescapeHtml, byteSize, WatchBridge, WATCH_MAX_BYTES, WATCH_V } from '../src/watchlink.js';
 import { emergencyFor, mainNumber } from '../src/emergency.js';
 
 const fmt = { dist: (m) => `${Math.round(m)} m`, age: (s) => `${Math.round(s)}s` };
@@ -180,5 +180,58 @@ describe('watch link: bridge', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     expect(await b.start()).toBe(false);
     warn.mockRestore();
+  });
+});
+
+describe('watch link: wrist taps during directions', () => {
+  const route = (dist, next = true, kind = 'ski') => ({ steps: [{ kind, name: 'Upper Lord', dist }, ...(next ? [{ kind: 'lift', name: 'Gondola', dist: 1200 }] : [])] });
+  it('taps at the start, before a turn and at the turn, once each', () => {
+    const c = new TurnCues(() => 1000);
+    const ids = [];
+    const step = (nav, v = 8) => { const cue = c.update(nav, v); if (cue && cue.id !== ids.at(-1)?.id) ids.push(cue); };
+    step({ route: route(900), fresh: true });
+    step({ route: route(800) });             // far from the turn: nothing new
+    step({ route: route(190) });             // 8 m/s: heads-up from 200 m (25 s), turn from 87 m
+    step({ route: route(180) });             // same heads-up, no second tap
+    step({ route: route(80) });
+    step({ route: route(60) });
+    step({ route: route(0), arrived: true });
+    expect(ids.map((x) => x.kind)).toEqual(['start', 'prep', 'turn', 'arrive']);
+    expect(new Set(ids.map((x) => x.id)).size).toBe(4);
+  });
+  it('on a lift, taps once shortly before the top', () => {
+    const c = new TurnCues();
+    c.update({ route: route(600, true, 'lift'), fresh: true }, 4);
+    expect(c.update({ route: route(400, true, 'lift') }, 4).kind).toBe('start');
+    expect(c.update({ route: route(140, true, 'lift') }, 4).kind).toBe('turn');
+  });
+  it('starts again with new ids after directions end', () => {
+    const c = new TurnCues(() => 1);
+    const a = c.update({ route: route(900), fresh: true }, 5);
+    expect(c.update(null, 0)).toBe(null);
+    const b = c.update({ route: route(900), fresh: true }, 5);
+    expect(b.id).not.toBe(a.id);
+  });
+});
+
+describe('watch link: lift waits', () => {
+  const text = (sec, live) => `${Math.round(sec / 60)} min${live ? ' now' : ''}`;
+  const lifts = [{ name: 'Gondola', pts: [0, 0, 0, 500, 500, 900] }, { name: 'Quad', pts: [100, 0, 100, 400] }, { name: 'Hidden', hide: true, pts: [5, 5, 9, 9] }];
+  it('shows the first lift on the route', () => {
+    expect(watchLift({ steps: [{ kind: 'ski' }, { kind: 'lift', name: 'Quad', wait: 360, live: 3 }], text })).toEqual({ name: 'Quad', wait: '6 min now' });
+    expect(watchLift({ steps: [{ kind: 'lift', name: 'Quad' }], text })).toBe(null);
+  });
+  it('otherwise the lift whose bottom is nearest, within 150 m, when not riding', () => {
+    const waits = { 0: 300, 1: 120, 2: 60 };
+    expect(watchLift({ lifts, me: { x: 90, y: 10 }, waits, live: {}, text })).toEqual({ name: 'Quad', wait: '2 min' });
+    expect(watchLift({ lifts, me: { x: 6, y: 6 }, waits, live: { 0: 2 }, text })).toEqual({ name: 'Gondola', wait: '5 min now' });
+    expect(watchLift({ lifts, me: { x: 1000, y: 1000 }, waits, text })).toBe(null);
+    expect(watchLift({ lifts, me: { x: 90, y: 10 }, riding: true, waits, text })).toBe(null);
+    expect(watchLift({ lifts, me: { x: 90, y: 10 }, waits: {}, text })).toBe(null);
+  });
+  it('carries cue and lift through the snapshot', () => {
+    const n = watchNav({ to: 'Anna', next: 'x', cue: { id: 'a-1', kind: 'turn' }, left: '300 ft', lift: { name: 'Quad', wait: '6 min' } });
+    expect(n).toMatchObject({ cue: { id: 'a-1', kind: 'turn' }, left: '300 ft', lift: { name: 'Quad', wait: '6 min' } });
+    expect(watchSnapshot({ lift: { name: 'Quad', wait: '2 min' } }).lift).toEqual({ name: 'Quad', wait: '2 min' });
   });
 });

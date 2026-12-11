@@ -95,6 +95,7 @@ struct NowView: View {
                     header(s)
                     if let nav = s.nav { DirectionsCard(nav: nav) }
                     hereLine(s)
+                    if s.nav == nil, let lift = s.lift { LiftWaitLine(lift: lift) }
                     speedBlock(s)
                     trackButton(s)
                 } else {
@@ -177,13 +178,26 @@ struct DirectionsCard: View {
             if let problem = nav.problem {
                 Text(problem).font(.footnote.weight(.semibold)).foregroundStyle(.orange)
             } else {
+                if let left = nav.left { Text("In \(left)").font(.caption.weight(.bold)).foregroundStyle(Color.ski) }
                 Text(nav.next).font(.body.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
                 if !nav.meta.isEmpty { Text(nav.meta).font(.caption2).foregroundStyle(.secondary) }
+                if let lift = nav.lift { LiftWaitLine(lift: lift) }
             }
             Button("End directions") { model.endDirections() }.font(.footnote)
         }
         .padding(8)
         .background(RoundedRectangle(cornerRadius: 10).fill(Color.ski.opacity(0.22)))
+    }
+}
+
+/// A lift and its wait: "Gondola · 6 min wait now".
+struct LiftWaitLine: View {
+    let lift: LiftWait
+    var body: some View {
+        Label { Text("\(lift.name) · \(lift.wait)").lineLimit(2) } icon: { Image(systemName: "clock") }
+            .font(.caption2)
+            .foregroundStyle(.secondary)
+            .accessibilityElement(children: .combine)
     }
 }
 
@@ -196,6 +210,7 @@ struct MovingView: View {
                 .minimumScaleFactor(0.6)
             Text(snap.speedUnit ?? "").font(.footnote).foregroundStyle(.secondary)
             if let nav = snap.nav, nav.problem == nil {
+                if let left = nav.left { Text("In \(left)").font(.title3.bold()).foregroundStyle(Color.ski) }
                 Text(nav.next).font(.headline).multilineTextAlignment(.center).lineLimit(3).minimumScaleFactor(0.7)
             } else if let here = snap.here {
                 Text(here.name).font(.headline).lineLimit(2).multilineTextAlignment(.center)

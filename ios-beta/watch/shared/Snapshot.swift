@@ -18,6 +18,7 @@ struct Snapshot: Codable, Equatable {
     var stats: DayStats?
     var group: SkiGroup?
     var nav: Directions?
+    var lift: LiftWait?
     var sos: Emergency?
 
     /// When the phone made it.
@@ -88,6 +89,23 @@ struct Directions: Codable, Equatable {
     var arrived: Bool
     var problem: String?
     var step: String
+    /// Distance to the next turn ("300 ft").
+    var left: String?
+    /// The wrist tap due now; a new id means tap once.
+    var cue: TurnCue?
+    /// The next lift on the route and its wait.
+    var lift: LiftWait?
+}
+
+struct TurnCue: Codable, Equatable {
+    var id: String
+    /// start, prep (a turn is coming), turn (turn now), arrive
+    var kind: String
+}
+
+struct LiftWait: Codable, Equatable {
+    var name: String
+    var wait: String
 }
 
 struct PhoneNumber: Codable, Equatable, Hashable {
