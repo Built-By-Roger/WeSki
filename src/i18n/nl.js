@@ -828,5 +828,8 @@ export default {
   1833: "Bedankt. We bekijken je melding.",
   1834: "De melding kon niet worden verstuurd. Controleer je verbinding en probeer het opnieuw, of mail naar hello@builtbyroger.app.",
   1835: "Je hebt deze persoon al gemeld",
+  1836: "Voorwaarden, privacy en Over",
+  1837: "Berglijst groter maken",
+  1838: "Berglijst kleiner maken",
   1839: "Een deel van de verwachting voor deze dag ontbreekt.",
 };

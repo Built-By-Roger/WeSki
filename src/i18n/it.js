@@ -828,5 +828,8 @@ export default {
   1833: "Grazie. Esamineremo la tua segnalazione.",
   1834: "Impossibile inviare la segnalazione. Controlla la connessione e riprova, oppure scrivi a hello@builtbyroger.app.",
   1835: "Hai già segnalato questa persona",
+  1836: "Termini, privacy e Informazioni",
+  1837: "Ingrandisci l’elenco delle montagne",
+  1838: "Riduci l’elenco delle montagne",
   1839: "Manca una parte delle previsioni di questo giorno.",
 };

@@ -828,5 +828,8 @@ export default {
   1833: "Merci. Nous allons examiner ton signalement.",
   1834: "Impossible d’envoyer le signalement. Vérifie ta connexion et réessaie, ou écris à hello@builtbyroger.app.",
   1835: "Tu as déjà signalé cette personne",
+  1836: "Conditions, confidentialité et À propos",
+  1837: "Agrandir la liste des montagnes",
+  1838: "Réduire la liste des montagnes",
   1839: "Une partie des prévisions de ce jour est manquante.",
 };

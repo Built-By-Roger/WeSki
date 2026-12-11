@@ -3,6 +3,8 @@
 //  2. While the Forecast shows, everything behind it is inert except the tab bar; other panels leave the map usable.
 //  3. Escape on a Forecast screen behind the calendar goes back to the calendar.
 //  4. Pocket mode can be unlocked by holding Enter.
+//  5. "Before you ski" and the legal viewer over it are named, hold the focus and make everything behind them inert.
+//  6. A pop-up is a named dialog that holds the focus; Escape closes it and puts the focus back.
 // SHOT_DIR=<folder> keeps screenshots at 360 px and desktop width.
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
@@ -34,16 +36,29 @@ const shot = async (name) => { if (KEEP_SHOTS) { mkdirSync(SHOT_DIR, { recursive
 const focusId = () => page.evaluate(() => { const a = document.activeElement; return a?.id || a?.dataset?.act || a?.tagName; });
 const inert = (sel) => page.evaluate((s) => !!document.querySelector(s)?.inert, sel);
 
-async function newPage(width, height, mobile) {
+const focusInside = (sel) => page.evaluate((s) => !!document.querySelector(s)?.contains(document.activeElement), sel);
+const dialogName = (sel) => page.evaluate((s) => {
+  const d = document.querySelector(s);
+  const by = d?.getAttribute('aria-labelledby');
+  return by ? document.getElementById(by)?.textContent.trim() : d?.getAttribute('aria-label');
+}, sel);
+async function tabStaysInside(sel, what) {
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press(i % 3 === 2 ? 'Shift+Tab' : 'Tab');
+    if (!(await focusInside(sel))) { fail(`${what}: Tab moved the focus out to ${await focusId()}`); return; }
+  }
+}
+
+async function newPage(width, height, mobile, agreed = true) {
   const context = await browser.newContext({ viewport: { width, height }, hasTouch: mobile, isMobile: mobile, deviceScaleFactor: 1 });
   await context.route('**/api/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
   const termsV = readFileSync('src/main.js', 'utf8').match(/TERMS_V = '([^']+)'/)[1];
-  await context.addInitScript((termsV) => {
+  await context.addInitScript(([termsV, agreed]) => {
     localStorage.setItem('weski:installSeen', 'true');
     localStorage.setItem('weski:ageGate', '"ok"'); // the year-of-birth question (13+) already answered
-    localStorage.setItem('weski:consent', JSON.stringify({ v: termsV, at: Date.now() }));
+    if (agreed) localStorage.setItem('weski:consent', JSON.stringify({ v: termsV, at: Date.now() }));
     localStorage.setItem('weski:trackNoteOff', 'true');
-  }, termsV);
+  }, [termsV, agreed]);
   const p = await context.newPage();
   p.on('pageerror', (e) => fail(`page error (${width} px): ${e.message}`));
   await p.addLocatorHandler(p.locator('#modal:not(.hidden) .modal-box [data-act="modal-cancel"]').first(), async () => {
@@ -55,6 +70,36 @@ async function newPage(width, height, mobile) {
 try {
   await waitForServer();
   browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+
+  // 5. "Before you ski": named, holds the focus, cannot be closed with Escape; the legal viewer over it does the same
+  page = await newPage(360, 780, true, false);
+  await page.goto(ORIGIN);
+  await page.locator('#consent .consent-box').waitFor({ timeout: 30000 });
+  await page.waitForFunction(() => document.activeElement?.id === 'consent-h', null, { timeout: 5000 }).catch(async () => fail(`agreement screen: focus on ${await focusId()}, not its title`));
+  if (await dialogName('#consent .consent-box') !== 'Before you ski') fail(`agreement screen is named "${await dialogName('#consent .consent-box')}"`);
+  if (!(await inert('#app'))) fail('the app behind the agreement screen is not inert');
+  await tabStaysInside('#consent', 'agreement screen');
+  await page.keyboard.press('Escape');
+  if (!(await page.locator('#consent').count())) fail('Escape closed the agreement screen');
+  await page.locator('#consent a[href="/legal/terms"]').focus();
+  await page.keyboard.press('Enter');
+  await page.locator('#docview:not(.hidden)').waitFor({ timeout: 10000 });
+  if (!(await page.evaluate(() => document.activeElement?.classList.contains('doc-back')))) fail(`legal viewer opened: focus on ${await focusId()}, not its Back button`);
+  if (!(await page.evaluate(() => document.querySelector('#docview').getAttribute('aria-modal') === 'true'))) fail('the legal viewer is not a modal dialog');
+  if (!(await page.evaluate(() => !!document.querySelector('#docview iframe').title))) fail('the legal viewer frame has no title');
+  if (!(await dialogName('#docview'))) fail('the legal viewer has no name');
+  if (!(await inert('#consent'))) fail('the agreement screen behind the legal viewer is not inert');
+  await page.keyboard.press('Escape');
+  await page.locator('#docview').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('Escape did not close the legal viewer'));
+  if (!(await page.evaluate(() => document.activeElement?.getAttribute('href') === '/legal/terms'))) fail(`after the legal viewer the focus is on ${await focusId()}, not the Terms link`);
+  if (await inert('#consent')) fail('the agreement screen is still inert after the legal viewer closed');
+  if (!(await inert('#app'))) fail('the app came back to life behind the agreement screen after the legal viewer closed');
+  await page.locator('#f-consent').check();
+  await page.locator('#consent-ok').click();
+  await page.locator('#consent').waitFor({ state: 'detached', timeout: 5000 });
+  if (await inert('#app')) fail('the app is still inert after agreeing');
+  await page.context().close();
+
   page = await newPage(360, 780, true);
   await page.goto(ORIGIN);
   await page.locator('[data-act="start-forecast"]').waitFor({ state: 'visible', timeout: 30000 });
@@ -91,6 +136,20 @@ try {
   await page.keyboard.press('Escape');
   await page.locator('#sheet').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('Escape did not close More'));
   if (!(await page.evaluate(() => document.activeElement?.dataset?.tab === 'more'))) fail(`after closing More the focus is on ${await focusId()}`);
+
+  // 6. a pop-up (the exit choice): named dialog, focus moved in and held, map inert, Escape = "Stay", focus back
+  await page.locator('#resort-btn').focus();
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => !document.querySelector('#modal').classList.contains('hidden'), null, { timeout: 5000 }); // not locator.waitFor: the pop-up handler would close it
+  if (await page.getAttribute('#modal', 'role') !== 'dialog' || await page.getAttribute('#modal', 'aria-modal') !== 'true') fail('the pop-up is not a modal dialog');
+  if (await dialogName('#modal') !== 'Choose a different resort?') fail(`the pop-up is named "${await dialogName('#modal')}"`);
+  if (!(await focusInside('#modal'))) fail(`pop-up opened: focus on ${await focusId()}, not inside it`);
+  if (!(await inert('#map'))) fail('the map behind the pop-up is not inert');
+  await tabStaysInside('#modal', 'pop-up');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => document.querySelector('#modal').classList.contains('hidden'), null, { timeout: 5000 }).catch(() => fail('Escape did not close the pop-up'));
+  if (await focusId() !== 'resort-btn') fail(`after the pop-up the focus is on ${await focusId()}, not the mountain button`);
+  if (await inert('#map')) fail('the map is still inert after the pop-up closed');
 
   // the Forecast inside a mountain: everything but the tab bar inert
   await tab('forecast').focus();
@@ -149,5 +208,5 @@ if (problems.length) {
   console.error('Accessibility test FAILED:\n' + problems.map((p) => ' - ' + p).join('\n'));
   process.exit(1);
 }
-console.log('Accessibility test passed: panel focus, Escape, inert background, pocket mode by keyboard.');
+console.log('Accessibility test passed: panel focus, Escape, inert background, pocket mode by keyboard, agreement screen, legal viewer and pop-ups.');
 process.exit(0);

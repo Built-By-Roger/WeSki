@@ -36,7 +36,7 @@ import { placeTr } from './placenames.js';
 import { watchClearButtons, syncClear, scan as addClearButtons } from './clearfield.js';
 import * as acct from './account.js';
 import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, staleMountains, localDay, planChoices } from './passrules.js';
-import { say, setBehindInert, escapeAction, pillState } from './a11y.js';
+import { say, setBehindInert, escapeAction, pillState, openDialog } from './a11y.js';
 import { FC_SHEETS } from './forecast/sheets.js';
 import { isUprightTablet } from './tablet.js';
 import { debounce, pageRows, LIST_FIRST, LIST_STEP } from './listpage.js';
@@ -422,11 +422,13 @@ function showConsent() {
       <label class="consent-tick"><input type="checkbox" id="f-consent" /><span>I have read and agree to the Terms of Use and the Privacy Policy, including the assumption of risk.</span></label>
       <button class="btn" id="consent-ok" disabled>I understand and agree</button></div>`;
     document.body.appendChild(el);
+    const dlg = openDialog(el.querySelector('.consent-box'));
     const tick = el.querySelector('#f-consent'), ok = el.querySelector('#consent-ok');
     tick.addEventListener('change', () => { ok.disabled = !tick.checked; });
     ok.addEventListener('click', () => {
       if (!tick.checked) return;
       prefs.set('consent', { v: TERMS_V, at: Date.now() });
+      dlg.close();
       el.remove();
       acct.syncConsent(TERMS_V).catch(() => {});
       resolve();
@@ -613,6 +615,7 @@ function clearStartPlace() {
  *  `snap`: go there at once, with no glide (used when the search is tapped, see the focus handler below). */
 function goStart(state, from = null, g = startGeom(), snap = false) {
   const el = $('#start-panel'), start = $('#start'), prev = startState(), tok = ++startTok;
+  markGrab(state);
   if (snap) {
     if (prev === state) return;
     el.classList.add('dragging');
@@ -655,7 +658,18 @@ function resetStartPanel() {
   clearStartPlace();
   $('#start-panel').classList.remove('mini', 'full', 'dragging');
   $('#start').classList.remove('full');
+  markGrab('normal');
   globe?.setPaused(false);
+}
+function markGrab(state) {
+  const b = $('#start-grab');
+  b.setAttribute('aria-expanded', String(state === 'full'));
+  b.setAttribute('aria-label', state === 'full' ? 'Make the mountain list smaller' : 'Make the mountain list bigger');
+}
+function cycleStart() {
+  const now = startState();
+  goStart(now === 'mini' ? 'normal' : now === 'normal' ? 'full' : 'normal');
+  return true;
 }
 function hideStartPanel() { resetStartPanel(); $('#start-panel').classList.add('hidden'); }
 function showStartPanel() { resetStartPanel(); $('#start-panel').classList.remove('hidden'); }
@@ -874,26 +888,22 @@ function nearMe() {
 
 /** Joined from inside a mountain, but the group is on another one: offer to go there. */
 function offerGroupMountain(code, r) {
-  const m = $('#modal');
-  m.innerHTML = `<div class="modal-box"><h2>Your group is at ${esc(r.name)}</h2><p>Group ${esc(code)} is skiing at ${esc(r.name)}, not ${esc(S.place.name)}. Go there to see everyone on the right map?</p>
-    <button class="btn" data-act="go-group-mtn" data-code="${esc(code)}" data-id="${r.id}">Go to ${esc(r.name)}</button><button class="btn alt" data-act="modal-cancel">Stay here</button></div>`;
-  m.classList.remove('hidden');
+  showModal(`<div class="modal-box"><h2>Your group is at ${esc(r.name)}</h2><p>Group ${esc(code)} is skiing at ${esc(r.name)}, not ${esc(S.place.name)}. Go there to see everyone on the right map?</p>
+    <button class="btn" data-act="go-group-mtn" data-code="${esc(code)}" data-id="${r.id}">Go to ${esc(r.name)}</button><button class="btn alt" data-act="modal-cancel">Stay here</button></div>`);
 }
 async function goGroupMountain(code, id) {
-  $('#modal').classList.add('hidden');
+  hideModal();
   await leaveResort(true);                       // saves the day so far, leaves the group here, back to the globe
   if (globe) await travelToGroup(code, placeById(id));
 }
 
 // ---------- join a group from the start screen: the code says which mountain, so go straight there
 function startJoinAsk() {
-  const m = $('#modal');
-  m.innerHTML = `<div class="modal-box"><h2>Join a group</h2><p>Enter the code your friend shared. You'll go straight to the mountain the group is on.</p>
+  showModal(`<div class="modal-box"><h2>Join a group</h2><p>Enter the code your friend shared. You'll go straight to the mountain the group is on.</p>
     <input class="field code" id="f-join" maxlength="6" placeholder="CODE" autocapitalize="characters" autocomplete="off" />
     <p class="err" id="join-err"></p>
     <p class="note">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
-    <button class="btn" data-act="start-join-go">Join Group</button><button class="btn alt" data-act="modal-cancel">Cancel</button></div>`;
-  m.classList.remove('hidden');
+    <button class="btn" data-act="start-join-go">Join Group</button><button class="btn alt" data-act="modal-cancel">Cancel</button></div>`);
   setTimeout(() => $('#f-join')?.focus(), 50);
 }
 
@@ -913,7 +923,7 @@ async function startJoinGo(btn) {
   const r = info.resort ? placeById(info.resort) : null;
   if (!r) return err('This group has not picked a mountain yet. Ask your friend to open the group on their mountain.');
   if (!r.available) return err(`This group is at ${r.name}, whose map is not ready yet.`);
-  $('#modal').classList.add('hidden');
+  hideModal();
   await travelToGroup(code, r);
 }
 
@@ -999,7 +1009,7 @@ async function exitToGlobe() {
 
 /** "Choose a different resort": wrap up the ski day (saving it or not), then go back to the globe. */
 async function leaveResort(save) {
-  $('#modal').classList.add('hidden');
+  hideModal();
   if (S.player) stopReplay();
   if (S.nav) endNav();
   await stopCrumbs();
@@ -1032,18 +1042,34 @@ async function leaveResort(save) {
   await exitToGlobe();
 }
 
+let modalDlg = null, modalLater = null;
+function showModal(html) {
+  if (!isHidden('#mlock')) { modalLater = html; return; }
+  const m = $('#modal'), prev = modalDlg;
+  modalDlg = null; modalLater = null;
+  prev?.close(false);
+  m.innerHTML = html;
+  m.classList.remove('hidden');
+  modalDlg = openDialog(m, { opener: prev?.opener, escape: () => m.querySelector('[data-act="modal-cancel"]')?.click() });
+}
+function hideModal() {
+  modalLater = null;
+  $('#modal').classList.add('hidden');
+  modalDlg?.close();
+  modalDlg = null;
+}
+
 function askLeaveResort() {
   const st = S.tracker ? S.tracker.stats : null;
   const what = S.session
     ? (S.session.kind === 'group' ? t('This group session has {0} runs and {1} GPS points.', st.runCount, S.tracker.points.length) : t('This tracking session has {0} runs and {1} GPS points.', st.runCount, S.tracker.points.length))
       + (S.session.routes.length ? ' ' + t('It also has {0} saved routes.', S.session.routes.length) : '')
     : t('Nothing is being tracked right now, so there is no new ski data to save.');
-  $('#modal').innerHTML = `<div class="modal-box"><h2>Choose a different resort?</h2>
+  showModal(`<div class="modal-box"><h2>Choose a different resort?</h2>
     <p>${what}${S.group ? ' You will also leave your group.' : ''}</p>
     <button class="btn go" data-act="exit-save">Save ski data and exit</button>
     <button class="btn danger" data-act="exit-nosave">Exit without saving</button>
-    <button class="btn alt" data-act="modal-cancel">Stay at ${esc(S.place.name)}</button></div>`;
-  $('#modal').classList.remove('hidden');
+    <button class="btn alt" data-act="modal-cancel">Stay at ${esc(S.place.name)}</button></div>`);
 }
 
 // New versions: reload by itself only while the start screen shows and nothing is under way (no directions, group,
@@ -1153,20 +1179,34 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   openDoc(u.pathname + u.hash);
 }, true);
+let docDlg = null;
 function openDoc(href) {
   let v = $('#docview');
   if (!v) {
     v = document.createElement('div'); v.id = 'docview';
-    v.innerHTML = `<div class="doc-bar"><button class="doc-back" data-doc="close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>${t('Back')}</button><span class="doc-title"></span></div><iframe title=""></iframe>`;
+    v.innerHTML = `<div class="doc-bar"><button class="doc-back" data-doc="close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>${t('Back')}</button><span class="doc-title"></span></div><iframe></iframe>`;
     document.body.appendChild(v);
     v.querySelector('[data-doc="close"]').addEventListener('click', closeDoc);
-    v.querySelector('iframe').addEventListener('load', () => { try { v.querySelector('.doc-title').textContent = v.querySelector('iframe').contentDocument.title.replace(/^SkiWithMe:?\s*/, ''); } catch { /* ignore */ } });
+    v.querySelector('iframe').addEventListener('load', () => {
+      try {
+        const title = v.querySelector('iframe').contentDocument.title.replace(/^SkiWithMe:?\s*/, '');
+        v.querySelector('.doc-title').textContent = title;
+        if (title) { v.setAttribute('aria-label', title); v.querySelector('iframe').title = title; }
+      } catch { /* ignore */ }
+    });
   }
   v.querySelector('.doc-title').textContent = '';
+  v.setAttribute('aria-label', t('Terms, privacy and About pages'));
+  v.querySelector('iframe').title = t('Terms, privacy and About pages');
   v.querySelector('iframe').src = href;
   v.classList.remove('hidden');
+  docDlg ||= openDialog(v, { focus: v.querySelector('.doc-back'), escape: closeDoc });
 }
-function closeDoc() { $('#docview')?.classList.add('hidden'); }
+function closeDoc() {
+  $('#docview')?.classList.add('hidden');
+  docDlg?.close();
+  docDlg = null;
+}
 // the pages ask to close the viewer (their own "Back to the app" link, or a link to the app itself)
 window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'skiwithme:close-doc') closeDoc(); });
 // Pull panels down by their grab bar: the mountain list shrinks (the globe grows into the space),
@@ -1179,8 +1219,9 @@ dragStops($('#start-panel'), {
   current: startState,
   move: (p, stops) => placeStart({ ...startGeom(), pos: stops }, p),
   settle: (state, p) => goStart(state, p),
-  onTap: () => { const now = startState(); goStart(now === 'mini' ? 'normal' : now === 'normal' ? 'full' : 'normal'); return true; },
+  onTap: cycleStart,
 });
+$('#start-grab').addEventListener('click', cycleStart);
 // Starting a search: give the list the whole screen, so more results show above the keyboard.
 // On an iPhone the first tap used to push the search bar off the top of the screen: the phone scrolls the page to keep
 // the field above the keyboard, measuring it where it sat before the list had glided up. So the list now jumps to the
@@ -1278,14 +1319,13 @@ function trackNotice() {
   // the iPhone and Android apps keep tracking with the phone locked, so the notice is for the website only
   if (prefs.get('trackNoteOff', false) || !POCKET) return;
   if ($('#modal .maphelp') && !$('#modal').classList.contains('hidden')) { S.noteAfterAsk = true; return; }
-  $('#modal').innerHTML = `<div class="modal-box"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
+  showModal(`<div class="modal-box"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <h2>Keep SkiWithMe open</h2>
     <p>Tracking only runs while the app is open on screen. If the phone locks or you switch apps, tracking pauses until you come back.</p>
     ${POCKET ? '<p>To save battery, turn on <b>Pocket mode</b>: the screen goes dark and ignores touches in your pocket, while tracking, GPS and spoken directions keep going. Press and hold to unlock.</p>' : ''}
     <label class="check"><input type="checkbox" id="f-tracknote" /> Don't show this again</label>
     ${POCKET ? '<button class="btn" data-act="track-pocket">Turn on pocket mode</button>' : ''}
-    <button class="btn alt" data-act="modal-cancel">Got it</button></div>`;
-  $('#modal').classList.remove('hidden');
+    <button class="btn alt" data-act="modal-cancel">Got it</button></div>`);
 }
 
 // ---------- location
@@ -1348,15 +1388,14 @@ function ensureLocation() {
 /** People who switched map help on before lift waits existed agreed to "never times": ask them once, never assume. */
 function askLiftWaits() {
   if (!prefs.get('contrib', null) || prefs.get('contribW', null) != null || !$('#modal').classList.contains('hidden')) return;
-  $('#modal').innerHTML = `<div class="modal-box maphelp">
+  showModal(`<div class="modal-box maphelp">
     <h2>Map help can now include lift waits</h2>
     <p>You are helping improve the maps. May the app also send how long you waited at each lift, with the hour of day? It is used to show the usual wait at each lift and to pick quicker lifts in directions.</p>
     <p class="sub">Each wait is also sent as you board, so others see the line right now; those are deleted after one hour.</p>
     <p class="sub">Never your track, exact times, speed or who you are. A lift’s usual wait is shown only once at least 5 different ski days reported it. Change it any time in More → Privacy &amp; map help.</p>
     <button class="btn" data-act="liftwaits" data-v="1">Yes, include lift waits</button>
     <button class="btn alt" data-act="liftwaits" data-v="0">No, keep it as it is</button>
-    <p class="note" style="text-align:center"><a href="/legal/privacy" target="_blank">Privacy policy</a></p></div>`;
-  $('#modal').classList.remove('hidden');
+    <p class="note" style="text-align:center"><a href="/legal/privacy" target="_blank">Privacy policy</a></p></div>`);
 }
 
 // ---------- age (terms section 1, privacy policy "Children"): accounts, groups and anything sent to us need 13 or over.
@@ -1385,23 +1424,21 @@ function ageOk(then) {
   S.ageThen = then;
   const now = new Date().getFullYear();
   const years = Array.from({ length: 100 }, (_, i) => now - i);
-  $('#modal').innerHTML = `<div class="modal-box agegate"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
+  showModal(`<div class="modal-box agegate"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <h2>${t('What year were you born?')}</h2>
     <select class="field" id="f-birthyear"><option value="">${t('Year')}</option>${years.map((y) => `<option value="${y}">${y}</option>`).join('')}</select>
-    <button class="btn" data-act="age-go">${t('Continue')}</button></div>`;
-  $('#modal').classList.remove('hidden');
+    <button class="btn" data-act="age-go">${t('Continue')}</button></div>`);
   return false;
 }
 function ageRefused() {
-  $('#modal').innerHTML = `<div class="modal-box agegate"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
+  showModal(`<div class="modal-box agegate"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <h2>${t('Ask a parent or guardian')}</h2><p>${t('Accounts, groups and sending things to SkiWithMe are for people 13 and over. You can still look at the map with a parent or guardian.')}</p>
-    <button class="btn" data-act="modal-cancel">OK</button></div>`;
-  $('#modal').classList.remove('hidden');
+    <button class="btn" data-act="modal-cancel">OK</button></div>`);
 }
 
 function askMapHelp() {
   if ($('#modal .maphelp')) return;
-  $('#modal').innerHTML = `<div class="modal-box maphelp">
+  showModal(`<div class="modal-box maphelp">
     <h2>Turning on your location</h2>
     <p>SkiWithMe uses your location on this phone to show where you are, which run you are on, directions and your stats. It stays on your phone, unless you create or join a group: then the group’s members see your position.</p>
     <h3 style="margin:14px 0 4px">Help improve the maps?</h3>
@@ -1409,8 +1446,7 @@ function askMapHelp() {
     <p class="sub">Each wait is also sent as you board, so others see the line right now; those are deleted after one hour.</p>
     <button class="btn" data-act="maphelp" data-v="1">Yes, help improve the maps</button>
     <button class="btn alt" data-act="maphelp" data-v="0">No thanks</button>
-    <p class="note" style="text-align:center"><a href="/legal/privacy" target="_blank">Privacy policy</a></p></div>`;
-  $('#modal').classList.remove('hidden');
+    <p class="note" style="text-align:center"><a href="/legal/privacy" target="_blank">Privacy policy</a></p></div>`);
 }
 
 let lock = null;
@@ -1849,14 +1885,13 @@ function setMotionLock(on) {
   mlockReset();
   if (on) {
     mlockSpeed();
-    const a = document.activeElement;
-    S.mlockFocus = a && a !== document.body && !el.contains(a) ? a : null;
-    $('#mlock-h').focus({ preventScroll: true });
+    S.mlockDlg = openDialog(el, { focus: $('#mlock-h'), keep: ['pocket'] });
   } else {
-    const o = S.mlockFocus; S.mlockFocus = null;
-    if (el.contains(document.activeElement) || document.activeElement === document.body) o?.isConnected && o.focus({ preventScroll: true });
+    S.mlockDlg?.close();
+    S.mlockDlg = null;
   }
   renderChrome();
+  if (!on && modalLater) showModal(modalLater);
 }
 function mlockSpeed() {
   const v = S.mlock?.speed || 0;
@@ -2024,7 +2059,10 @@ function announcePills(pills) {
   if (said.length) say($('#sr-status'), said.join('. '));
 }
 function renderChrome() {
-  $('#sheet').classList.toggle('over-lock', S.sheet === 'sos' && !isHidden('#mlock'));
+  const sosOverLock = S.sheet === 'sos' && !isHidden('#mlock') && !isHidden('#sheet');
+  $('#sheet').classList.toggle('over-lock', sosOverLock);
+  if (sosOverLock && !S.sosDlg) S.sosDlg = openDialog($('#sheet'), { keep: ['mlock', 'pocket'], opener: null });
+  else if (!sosOverLock && S.sosDlg) { S.sosDlg.close(false); S.sosDlg = null; }
   const gp = $('#gps-pill');
   if (S.testMode) { gp.innerHTML = ICON.sim + (S.me ? (S.lift ? 'On lift' : 'Simulation') : 'Simulation: tap map'); gp.className = 'pill sim'; }
   else if (S.me && Date.now() - S.me.t < 20000) { gp.textContent = S.lift ? '● On lift' : S.tracker ? ['● Tracking', '● Skiing', '● On lift'][S.tracker.state] : `GPS ±${Math.round(S.me.acc)} m`; gp.className = 'pill ok'; }
@@ -2534,15 +2572,14 @@ function upsell(why) {
   const trialBtn = !trialLeft ? '' : me?.signedIn
     ? '<button class="btn" data-act="up-trial">Try a free day</button>'
     : `<button class="btn" data-act="up-plans" data-why="${why}">Sign in and try a free day</button>`;
-  $('#modal').innerHTML = `<div class="modal-box upsell"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
+  showModal(`<div class="modal-box upsell"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <p class="kicker">${ICON.ticket} ${t('Part of the SkiWithMe Pass')}</p>
     <h2>${title}</h2><p>${text}</p>
     ${P.day && P.season ? `<p class="sub">${t('Day Pass {0} · Season Pass {1} a year', price('day'), price('season'))}</p>` : ''}
     ${P.crew ? `<p class="sub">${t('Skiing with friends? The Crew Season Pass covers 4 people for {0} a year.', price('crew'))}</p>` : ''}
     ${trialBtn}
     <button class="btn ${trialBtn ? 'alt' : ''}" data-act="up-plans" data-why="${why}">See plans</button>
-    <button class="learn" data-act="modal-cancel">Not now</button></div>`;
-  $('#modal').classList.remove('hidden');
+    <button class="learn" data-act="modal-cancel">Not now</button></div>`);
 }
 
 /** Buy a plan. Without an account, first ask for the email (sign-in makes the account), then open checkout. */
@@ -3450,23 +3487,23 @@ async function onClick(e) {
     case 'change-resort': askLeaveResort(); break;
     case 'exit-save': leaveResort(true); break;
     case 'exit-nosave': leaveResort(false); break;
-    case 'modal-cancel': $('#modal').classList.add('hidden'); break;
+    case 'modal-cancel': hideModal(); break;
     case 'age-go': {
       const y = +$('#f-birthyear')?.value;
       if (!y) break;
       // born in the year that makes 13 this year counts as 13: a year alone cannot tell, and asking the day is more than needed
       const ok = new Date().getFullYear() - y >= AGE_MIN;
       prefs.set('ageGate', ok ? 'ok' : 'under');
-      $('#modal').classList.add('hidden');
+      hideModal();
       const then = S.ageThen; S.ageThen = null;
       if (ok) then?.(); else ageRefused();
       break;
     }
     case 'update-reload': b.disabled = true; await reloadKeepingPlace(); break;
     case 'update-later': $('#update-bar')?.remove(); break;
-    case 'up-plans': $('#modal').classList.add('hidden'); if (!$('#start').classList.contains('hidden')) $('#sheet').classList.add('over-start'); openSheet('pass', d.why); break;
+    case 'up-plans': hideModal(); if (!$('#start').classList.contains('hidden')) $('#sheet').classList.add('over-start'); openSheet('pass', d.why); break;
     case 'up-trial': {
-      $('#modal').classList.add('hidden');
+      hideModal();
       const r = await acct.startTrial().catch(() => ({}));
       toast(r.ok ? 'Your free day has started: 24 hours of everything.' : 'The free day could not start.');
       await afterPassChange(); break;
@@ -3475,7 +3512,7 @@ async function onClick(e) {
       const yes = d.v === '1';
       prefs.set('contribAsked', Date.now());
       prefs.set('contrib', yes ? Date.now() : null); prefs.set('contribW', yes ? Date.now() : false);
-      $('#modal').classList.add('hidden');
+      hideModal();
       if (yes) toast('Thank you. Your next ski days will help improve the maps.');
       S.loc.start();
       if (S.noteAfterAsk) { S.noteAfterAsk = false; trackNotice(); }
@@ -3484,7 +3521,7 @@ async function onClick(e) {
     }
     case 'liftwaits': {
       prefs.set('contribW', d.v === '1' ? Date.now() : false);
-      $('#modal').classList.add('hidden');
+      hideModal();
       if (d.v === '1') toast('Thank you. Your lift waits will help everyone pick the quicker lift.');
       if (S.sheet === 'privacy') renderSheet();
       break;
@@ -3492,7 +3529,7 @@ async function onClick(e) {
     case 'simfree-off':
       setSimFree(false); toast('Free tier simulation off.');
       break;
-    case 'track-pocket': $('#modal').classList.add('hidden'); closeSheet(); setPocket(true); break;
+    case 'track-pocket': hideModal(); closeSheet(); setPocket(true); break;
     case 'locate':
       if (S.testMode) { if (S.me) S.map.focus(S.me.x, S.me.y, 700); else toast('Test mode: tap the map, then “Put me here”.'); break; }
       ensureLocation();

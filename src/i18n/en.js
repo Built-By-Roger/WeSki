@@ -1335,5 +1335,8 @@ export default {
   1833: "Thank you. We will look at your report.",
   1834: "Could not send the report. Check your connection and try again, or email hello@builtbyroger.app.",
   1835: "You already reported this person",
+  1836: "Terms, privacy and About pages",
+  1837: "Make the mountain list bigger",
+  1838: "Make the mountain list smaller",
   1839: "Part of this day's forecast is missing.",
 };
