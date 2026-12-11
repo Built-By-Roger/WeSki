@@ -149,7 +149,7 @@ export function waitJustNow(P, L, down = false, buildings = []) {
 }
 
 /**
- * Live waits from the reports of the last LIVE_WINDOW_S seconds. rows: [{at ms, k lift key, min, key phone's day key}].
+ * Live waits from the reports of the last LIVE_WINDOW_S seconds. rows: [{at ms, k lift key, min, key phone's day key, net optional network key}]; the reports used must also come from LIVE_MIN networks.
  * A lift is given only when at least LIVE_MIN different phones reported it; each phone counts once, with its newest
  * report. All of them are used: the answer is the middle wait. Returns {lift key: {wait seconds (middle report), n phones, age seconds since the newest}}.
  */
@@ -169,6 +169,7 @@ export function liveNow(rows, now = Date.now()) {
     if (fresh.length >= LIVE_FRESH_N) list = fresh;
     // one report far from the rest (someone who stood about in a way the phone could not tell) is left out
     if (list.length >= 3) { const mid = median(list.map((r) => r.min)); list = list.filter((r) => r.min <= Math.max(3 * mid, mid + 5)); }
+    if (new Set(list.map((r) => r.net ?? r.key)).size < LIVE_MIN) continue;
     out[k] = { wait: median(list.map((r) => r.min)) * 60, n: list.length, age: Math.max(0, Math.round((now - Math.max(...list.map((r) => r.at))) / 1000)) };
   }
   return out;

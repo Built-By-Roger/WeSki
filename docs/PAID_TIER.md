@@ -63,7 +63,7 @@ Free day limits (#227, `startTrial` in `worker/stores.js`): one per account; one
 written (`trialEmail` in `worker/accounts.js`: `name+anything@x` counts as `name@x`, and Gmail addresses ignore dots,
 `googlemail.com` = `gmail.com`); and at most `TRIAL_PER_NETWORK` (1) started from one network (IPv4 address, or the
 first half of an IPv6 address) in `TRIAL_NETWORK_DAYS` (30). The network is kept only as a 16-character hash (with
-`IP_SALT` when set) in the `limits` table for those 30 days. A refused try answers 409 `network` and does not use up
+`IP_SALT`; when it is missing, the server instance's own random value, which makes the network rule weaker, and an error is logged) in the `limits` table for those 30 days. A refused try answers 409 `network` and does not use up
 the account's free day; the phone shows "The free day could not start." Known costs: people who share one address
 (a lodge's Wi-Fi, some mobile carriers that put many phones behind one address) share one free day a month; the first
 one there gets it. Raising `TRIAL_PER_NETWORK` is a one-line change if that proves too strict. Throwaway email domains
@@ -151,8 +151,8 @@ when the terms change), after 365 days, or when the record is missing. Signed-in
   (`/legal/credits.html` says so). The paid value is the working, checked, up-to-date service, not secret data.
 
 Sign-in: email with a 6-digit code (also a link, for browsers). The code is needed because on iPhone a link in an
-email opens Safari, which does not share sign-ins with the app added to the home screen. Limits: 5 emails per address
-per hour, 20 per network per hour, 5 wrong codes end a code, 10 wrong codes per address per day, 30 code
+email opens Safari, which does not share sign-ins with the app added to the home screen. Limits: 3 emails per address
+per hour, 6 per address and network per day and 30 per address per day, 90 for owner addresses (`SIGN_IN_MAILS`), 20 per network per hour, 5 wrong codes end a code, 10 wrong codes per address per day, 30 code
 tries per network per hour. Sessions are a random
 256-bit cookie (`sw_session`, HttpOnly, Secure, SameSite=Lax); only its SHA-256 is stored; 180
 days unused signs out.

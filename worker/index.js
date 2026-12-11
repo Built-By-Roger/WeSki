@@ -49,9 +49,26 @@ const accounts = (env) => env.ACCOUNTS.get(env.ACCOUNTS.idFromName('main'));
 const resortLog = (env, id) => env.RESORTLOG.get(env.RESORTLOG.idFromName(id));
 const session = (request) => sessionFromCookie(request.headers.get('cookie'));
 // a rough, daily-changing key for rate limits: the address itself is never stored
-const ipKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + (env.IP_SALT || '') + new Date().toISOString().slice(0, 10))).slice(0, 16);
+let localSalt = '';
+const ipSalt = (env) => env.IP_SALT || (localSalt ||= randomChars(ALPHABET, 32));
+const ipKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + ipSalt(env) + new Date().toISOString().slice(0, 10))).slice(0, 16);
 // the same network's key for the free day (#227), kept 30 days, so it does not change with the date
-const trialNetKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + (env.IP_SALT || '') + ':free-day')).slice(0, 16);
+const trialNetKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + ipSalt(env) + ':free-day')).slice(0, 16);
+const PUBLIC_GATE = '_public';
+const warned = new Set();
+const warnOnce = (key, message, detail) => {
+  if (warned.has(key)) return;
+  warned.add(key);
+  console.error(message, JSON.stringify(detail));
+};
+const netAllow = async (request, env, what) => {
+  try {
+    return await resortLog(env, PUBLIC_GATE).netAllow(what, await ipKey(request, env));
+  } catch (e) {
+    warnOnce('net-limit', 'network limit unavailable', { what, message: e?.message || String(e) });
+    return true;
+  }
+};
 const readJson = async (request, max = 200000) => {
   const raw = await request.text();
   if (raw.length > max) return null;
@@ -148,9 +165,9 @@ async function api(request, env, url, ctx) {
   }
   if (path === '/api/admin/usage' && method === 'GET') return usageResponse(request, url, env);
   if (path === '/api/admin/usage/mail' && method === 'POST') return mailResponse(request, env);
-  if (path === '/api/weather' && method === 'GET') return weatherResponse(url, env, ctx);
-  if ((path === '/api/radar' || path === '/api/radar/img' || path === '/api/radar/tile') && method === 'GET') return radarResponse(url, { count });
-  if (path === '/api/elevation' && method === 'GET') return elevationResponse(url);
+  if (path === '/api/weather' && method === 'GET') return weatherResponse(url, env, ctx, { allow: () => netAllow(request, env, 'weather') });
+  if ((path === '/api/radar' || path === '/api/radar/img' || path === '/api/radar/tile') && method === 'GET') return radarResponse(url, { count, allow: () => netAllow(request, env, 'radar') });
+  if (path === '/api/elevation' && method === 'GET') return elevationResponse(url, { allow: () => netAllow(request, env, 'elevation') });
   const historyId = method === 'GET' && /^\/api\/history\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (historyId) return historyResponse(historyId, env);
   const statusId = method === 'GET' && /^\/api\/resort-status\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
@@ -175,7 +192,7 @@ async function api(request, env, url, ctx) {
     if (!EMAIL_RE.test(email)) return json({ error: 'Enter a valid email address' }, 400);
     if (!env.RESEND_API_KEY || !env.MAIL_FROM) return json({ error: 'Sign-in is not open yet' }, 503);
     const login = await accounts(env).startLogin(email, await ipKey(request, env));
-    if (!login) return json({ error: 'Too many sign-in emails. Try again in an hour.' }, 429);
+    if (!login) return json({ error: 'Too many sign-in emails. Try again later.' }, 429);
     if (login.review) return json({ ok: true }); // the store reviewers' account: its code is fixed, no email goes out
     const mail = signInEmail(`${url.origin}/api/auth/finish?t=${login.token}`, login.code);
     if (!(await sendMail(env, email, mail, ctx))) return json({ error: 'The email could not be sent. Try again in a moment.' }, 502);
@@ -243,6 +260,7 @@ async function api(request, env, url, ctx) {
     return json({ ok }, ok ? 200 : 401);
   }
   if (path === '/api/trial' && method === 'POST') {
+    if (!env.IP_SALT) warnOnce('ip-salt', 'config failed', { reason: 'IP_SALT missing' });
     const r = await accounts(env).startTrial(session(request), await trialNetKey(request, env));
     return json(r, r.ok ? 200 : r.error === 'signed_out' ? 401 : 409);
   }
