@@ -60,10 +60,10 @@ describe('App Store licence text', () => {
 
 describe('iPhone privacy manifest', () => {
   const manifest = read('ios-beta/PrivacyInfo.xcprivacy');
-  it('says the app does not track and lists the seven App Store data types', () => {
+  it('says the app does not track and lists the eight App Store data types', () => {
     expect(manifest).toMatch(/<key>NSPrivacyTracking<\/key>\s*<false\/>/);
     const types = [...manifest.matchAll(/<string>NSPrivacyCollectedDataType(\w+)<\/string>/g)].map((m) => m[1]).filter((n) => !n.startsWith('Purpose'));
-    expect(types.sort()).toEqual(['DeviceID', 'EmailAddress', 'Name', 'OtherUserContent', 'PreciseLocation', 'PurchaseHistory', 'UserID']);
+    expect(types.sort()).toEqual(['CrashData', 'DeviceID', 'EmailAddress', 'Name', 'OtherUserContent', 'PreciseLocation', 'PurchaseHistory', 'UserID']);
     expect(manifest).not.toMatch(/<key>NSPrivacyCollectedDataTypeTracking<\/key>\s*<true\/>/);
   });
   it('is added to the Xcode project by configure.py', () => {

@@ -154,17 +154,21 @@ under privacy laws as linked. Apple asks one answer per data type, so a type is 
 | User ID | Yes | App Functionality | No | account id, App Store account token, the group member number |
 | Device ID | No | App Functionality | No | the random install id sent with map-mistake reports, hashed per mountain |
 | Purchase History | Yes | App Functionality | No | passes, dates, Apple and Google ids |
+| Crash Data | No | App Functionality | No | app error notes (#317): the error text and top stack lines, screen, app version and mountain, scrubbed, kept as counts for 30 days |
 
 Not collected (leave unticked): everything else, including Fitness (ski stats stay on the phone), Search History (search
-stays on the phone), Coarse Location, Contacts, Product Interaction, Crash Data, Performance Data, Other Diagnostic Data
-and Advertising Data. The app has no analytics, crash, advertising or push SDK. `ios-beta/PrivacyInfo.xcprivacy` (the
+stays on the phone), Coarse Location, Contacts, Product Interaction, Performance Data, Other Diagnostic Data
+and Advertising Data. The app has no analytics, crash, advertising or push SDK: the error notes are sent by the app's
+own code to our own server. `ios-beta/PrivacyInfo.xcprivacy` (the
 app's privacy manifest) says the same: change both together.
 
 **Google Play Data safety** uses the same facts: collected are Location → Precise location (App functionality, Analytics),
 Personal info → Name, Email address and User IDs, Financial info → Purchase history, App activity → Other user-generated
-content, and Device or other IDs. Shared with third parties: none (a position shown to the group the skier chose to join
+content, Device or other IDs, and App info and performance → Crash logs (App functionality; the app error notes).
+Shared with third parties: none (a position shown to the group the skier chose to join
 is a transfer the user starts and expects, which Google does not count as sharing). Optional for the user: Name, Location
-(only with a group, a report or map help) and Other user-generated content.
+(only with a group, a report or map help) and Other user-generated content. Crash logs are not optional (there is no
+switch for the error notes).
 
 - **Tracking (Apple) / data shared with third parties for advertising (Google):** No. No ads, nothing sold.
 - **Encrypted in transit:** Yes. **Can people ask for deletion:** Yes: in the app (More → account → Delete my account)

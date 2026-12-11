@@ -35,13 +35,14 @@ import { watchUpdates } from './update.js';
 import { placeTr } from './placenames.js';
 import { watchClearButtons, syncClear, scan as addClearButtons } from './clearfield.js';
 import * as acct from './account.js';
-import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, staleMountains, localDay, planChoices } from './passrules.js';
+import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, tidyCache, localDay, planChoices } from './passrules.js';
 import { say, setBehindInert, escapeAction, pillState, openDialog } from './a11y.js';
 import { FC_SHEETS } from './forecast/sheets.js';
 import { isUprightTablet } from './tablet.js';
 import { debounce, pageRows, LIST_FIRST, LIST_STEP } from './listpage.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from './emergency.js';
 import { FEEDBACK_TAGS, FEEDBACK_LABELS, FEEDBACK_MAX_AGE_DAYS, feedbackAsked, answerFeedback, flushFeedback } from './feedback.js';
+import { createErrorNotes, appKind } from './errornotes.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -123,6 +124,22 @@ const S = {
   player: null,
 };
 prefs.set('profile', S.profile);
+
+// ---------- app error notes (#317, src/errornotes.js): a short private note to the owners when something breaks on a
+// phone. Never a position, email, account or group. Off in local development unless local storage "weski:errorNotes"
+// is "1", and off in preview builds with the test tools.
+const errorNotes = createErrorNotes({
+  enabled: import.meta.env.DEV ? (() => { try { return localStorage.getItem('weski:errorNotes') === '1'; } catch { return false; } })() : !TEST_TOOLS,
+  context: () => ({ screen: currentScreen(), v: import.meta.env.VITE_APP_BUILD || 'unknown', resort: S.place?.id || '', app: appKind() }),
+  send: (note) => fetch('/api/client-error', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(note) }),
+});
+errorNotes.listen(window);
+/** The screen an error happened on, for its note: "start", "tab:map", "sheet:more"... */
+function currentScreen() {
+  const start = $('#start');
+  const where = start && !start.classList.contains('hidden') ? (S.sheet ? 'start:' + S.sheet : 'start') : S.sheet ? 'sheet:' + S.sheet : 'tab:' + S.tab;
+  return String(where).toLowerCase().replace(/[^a-z0-9:_-]/g, '').slice(0, 32);
+}
 
 function randomId() {
   const a = crypto.getRandomValues(new Uint8Array(12));
@@ -388,6 +405,8 @@ function watchPassEnd() {
 
 function bootFailed(e) {
   console.error(e);
+  // a phone that is simply offline is not a fault worth a note
+  if (navigator.onLine !== false) errorNotes.report('map', e);
   const msg = navigator.onLine === false
     ? 'You are offline and the map has not been downloaded on this phone yet. Connect once to load it.'
     : 'Could not load the map. Check your connection and reopen.';
@@ -1600,10 +1619,11 @@ async function joinGroup(code, sharing = false, silent = false) {
       if (first && st.resort && st.resort !== S.place.id && placeById(st.resort)?.available) offerGroupMountain(g.code, placeById(st.resort));
       if (first) {
         startSession('group');
-        if (S.closures.size && !st.closures.length) g.client.setClosures([...S.closures]);
+        if (S.closures.size && !st.closures.length) g.client.setClosures([...S.closures], S.resort.build);
         if (!silent) toast(`Joined group ${code}`);
       }
-      if (st.closures.join() !== [...S.closures].sort().join() && !(first && S.closures.size && !st.closures.length)) setClosures(new Set(st.closures), false);
+      // shared closures are run numbers: taken only when they were marked on this phone's build of the map
+      if (sameBuild(S.resort, { build: st.closuresBuild }) && st.closures.join() !== [...S.closures].sort().join() && !(first && S.closures.size && !st.closures.length)) setClosures(new Set(st.closures), false);
       syncFriends();
       if (S.nav) recalcNav();
       renderChrome();
@@ -1691,7 +1711,7 @@ function setClosures(set, share = true) {
   S.closures = set;
   prefs.set(pkey('closures'), [...set]);
   S.map.setClosures(set);
-  if (share && S.group) S.group.client.setClosures([...set]);
+  if (share && S.group) S.group.client.setClosures([...set], S.resort.build);
   if (S.nav) recalcNav(true);
 }
 
@@ -1700,7 +1720,7 @@ function setClosures(set, share = true) {
 const fitGroupOn = () => prefs.get('fitGroup', true);
 const groupSize = () => (S.group && fitGroupOn() ? S.group.state?.members.length || 1 : 1);
 const routeOpts = () => {
-  const w = S.resort && S.waitsPub ? currentWaits(S.waitsPub, S.resort.lifts) : {};
+  const w = S.resort && S.waitsPub ? currentWaits(S.waitsPub, S.resort.lifts, new Date(), S.place?.tz) : {};
   return { maxDiff: S.maxDiff, closed: S.closures, tol: S.uphill, unofficial: S.unofficial, waits: w.waits, live: w.live, group: groupSize() };
 };
 
@@ -2707,7 +2727,7 @@ function reportExtras(p, on) {
   const me = S.me;
   // a simulated position (Appearance & advanced) says nothing about where the reporter is
   if (me && !S.testMode && me.inBounds && Number.isFinite(me.x) && Date.now() - (me.t || 0) < 600000) out.near = Math.round(Math.hypot(me.x - p.x, me.y - p.y) / 10) * 10;
-  if (on && Number.isInteger(on.t.id)) out.run = on.t.id;
+  if (on && Number.isInteger(on.t.id)) Object.assign(out, { run: on.t.id, build: S.resort.build });
   try { const [lat, lon] = S.geo.toLatLon(p.x, p.y); if (Number.isFinite(lat) && Number.isFinite(lon)) Object.assign(out, { lat, lon }); } catch { /* no projection */ }
   return out;
 }
@@ -2865,11 +2885,11 @@ async function flushContrib() {
     for (const s of list) daySummary(s.points, deps, runs, cells, onCells);
     // lift waits: only with "Include lift waits" on, and only from days skied after it was switched on
     const wsince = prefs.get('contribW', null);
-    const waits = wsince ? waitRows(list.filter((s) => s.start >= wsince).flatMap((s) => liftWaits(s.points, S.resort.lifts, S.resort.buildings))) : [];
+    const waits = wsince ? waitRows(list.filter((s) => s.start >= wsince).flatMap((s) => liftWaits(s.points, S.resort.lifts, S.resort.buildings)), S.place.tz) : [];
     const key = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
     // on: how many 20 m squares on the shown runs were skied (a count only, never which squares), so the server can
     // tell what share of the skiing was on the drawn runs (#112)
-    const body = contribBody(S.place.id, key, day, runs, cells, onCells);
+    const body = contribBody(S.place.id, key, day, runs, cells, onCells, S.resort.build);
     if (waits.length) body.waits = waits;
     const r = await fetch('/api/contrib', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
     if (!r || (!r.ok && r.status !== 400)) return;            // offline or busy: try again next time
@@ -3103,7 +3123,7 @@ function sheetSteps() {
 // ---------- weather
 const tempU = (c) => (imp() ? Math.round(c * 1.8 + 32) : Math.round(c));
 const fmtTemp = (c) => `${tempU(c)}°`;
-const fmtWind = (ms) => `${Math.round(imp() ? ms * 2.23694 : ms * 3.6)}`;
+const fmtWind = (ms) => (ms == null ? '–' : `${Math.round(imp() ? ms * 2.23694 : ms * 3.6)}`);
 const fmtSnow = (cm) => (imp() ? `${cm / 2.54 < 0.95 && cm > 0.2 ? '<1' : Math.round(cm / 2.54)} in` : `${cm < 0.95 && cm > 0.2 ? '<1' : Math.round(cm)} cm`);
 const compass = (deg) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(deg / 45) % 8];
 const hourLabel = (iso) => { const h = +iso.slice(11, 13); return `${h % 12 || 12}${h < 12 ? 'a' : 'p'}`; };
@@ -3146,7 +3166,7 @@ function sheetWeather() {
   const s = atBase ? base : summit, other = atBase ? summit : base, where = atBase ? 'base' : 'summit';
   const c = s.current, d = s.daily, h = s.hourly, hi = hourIndex(s);
   const [label, glyph] = describeCode(c.weather_code);
-  const day = (i) => ({ snow: d.snowfall_sum[i] || 0, rain: d.rain_sum[i] || 0, gust: d.wind_gusts_10m_max[i] || 0, feelsMin: d.apparent_temperature_min[i], tMax: d.temperature_2m_max[i], tMin: d.temperature_2m_min[i] });
+  const day = (i) => ({ snow: d.snowfall_sum[i], rain: d.rain_sum[i], gust: d.wind_gusts_10m_max[i], feelsMin: d.apparent_temperature_min[i], tMax: d.temperature_2m_max[i], tMin: d.temperature_2m_min[i] });
   const vis = h.visibility?.[hi], frz = h.freezing_level_height?.[hi];
   const next24 = h.snowfall.slice(hi, hi + 24).reduce((n, v) => n + (v || 0), 0);
   const cbox = (v, l) => `<div class="box cap"><b>${v}</b><span>${l}</span></div>`;
@@ -3259,20 +3279,20 @@ function setOfflineMap(id, v) {
   prefs.set('offlineMaps', all);
   try { localStorage.removeItem(`weski:offline:${id}`); } catch { /* storage blocked */ }
 }
-/** Remember that this mountain was opened today, so its saved map is kept until the day ends. */
+/** Remember that this mountain was opened today, so its saved map is kept until the day ends, and when, so a pass
+ *  holder's phone keeps the mountains opened last. */
 function markOpened(id) {
   const today = localDay(Date.now()), was = prefs.get('openedMaps', {});
   prefs.set('openedMaps', { ...Object.fromEntries(Object.entries(was).filter(([, d]) => d === today)), [id]: today });
+  prefs.set('recentMaps', { ...prefs.get('recentMaps', {}), [id]: Date.now() });
 }
-/** Without a pass, remove maps opened on earlier days. Only on a sure answer from the server (acct.passKnown). */
+/** Remove saved maps the rules no longer keep (staleMountains): without a pass those opened on earlier days, with one
+ *  all but the downloads and the few opened last. Only on a sure answer from the server (acct.passKnown). */
 async function tidyMaps() {
   if (typeof caches === 'undefined') return;
   try {
-    const cache = await caches.open(MAP_CACHE), keys = await cache.keys();
-    const byId = new Map();
-    for (const req of keys) { const id = mountainOfPath(new URL(req.url).pathname); if (id) (byId.get(id) || byId.set(id, []).get(id)).push(req); }
-    const stale = staleMountains({ cached: [...byId.keys()], opened: prefs.get('openedMaps', {}), today: localDay(Date.now()), pass: acct.hasPass(), keep: S.place ? [S.place.id] : [], known: acct.passKnown() });
-    for (const id of stale) { for (const req of byId.get(id)) await cache.delete(req); if (offlineMaps()[id]) setOfflineMap(id, null); }
+    const stale = await tidyCache(await caches.open(MAP_CACHE), prefs, { today: localDay(Date.now()), pass: acct.hasPass(), known: acct.passKnown(), keep: [S.place?.id, mapId].filter(Boolean), offline: Object.keys(offlineMaps()) });
+    for (const id of stale) if (offlineMaps()[id]) setOfflineMap(id, null);
   } catch { /* storage unavailable */ }
 }
 /** Delete one downloaded mountain from the phone. */

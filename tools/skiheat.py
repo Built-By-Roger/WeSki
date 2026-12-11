@@ -12,10 +12,14 @@ def empty_heat():
     return {"days": 0, "k": 5, "cell": 20, "runs": {}, "cells": {}}
 
 
-def clean_heat(h):
-    """Whatever the server sent -> a heat dict with the expected keys (empty when missing or malformed)."""
+def clean_heat(h, build=None):
+    """Whatever the server sent -> a heat dict with the expected keys (empty when missing or malformed). Run numbers
+    change when a map is rebuilt, so with the live map's `build` stamp only that build's run counts are taken."""
     if not isinstance(h, dict):
         return empty_heat()
+    if build and isinstance(h.get("builds"), dict):
+        part = h["builds"].get(build) or {}
+        h = dict(h, runs=part.get("runs"), days=part.get("days"))
     out = empty_heat()
     out["days"] = int(h.get("days") or 0)
     out["k"] = int(h.get("k") or 5)

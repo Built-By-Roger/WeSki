@@ -15,7 +15,7 @@
 //   ski days; see worker/evidence.js). Fewer than K_ANON days reads as "no published ski days", never as a number.
 // - Wrong ratings: phones that agree on what the rating should be add up in full; a phone that names a different
 //   rating counts for less (it agrees the rating is wrong, not on the fix). A rating is never judged from GPS.
-import { CELL_M, K_ANON, RATING_SCALES } from './evidence.js';
+import { CELL_M, K_ANON, RATING_SCALES, runCounts } from './evidence.js';
 
 export const CONFIDENCE = {
   // Grouping. Reports about a run or lift (they carry its OSM id or name) are one problem per kind and run or lift,
@@ -199,8 +199,9 @@ export function repliesFor(g, replies) {
 }
 
 /** Score one group of reports. `heat` is the public map-help totals ({days, runs, cells}) or null. `replies`: the
- *  "fine"/"fixed" replies that answer it (repliesFor). */
-export function scoreGroup(g, heat, now, c = CONFIDENCE, replies = []) {
+ *  "fine"/"fixed" replies that answer it (repliesFor). `liveBuild`: the live map's build stamp; only reports made on
+ *  that build are compared with its run counts. */
+export function scoreGroup(g, heat, now, c = CONFIDENCE, replies = [], liveBuild = '') {
   const why = [];
   const votes = g.kind === 'wrong_rating' ? ratingVotes(g.reports.filter((r) => ageWeight(r.at, now, c) > 0)) : null;
   // one weight per phone: its strongest report (newest, and near the spot if any was)
@@ -260,7 +261,9 @@ export function scoreGroup(g, heat, now, c = CONFIDENCE, replies = []) {
   // map-help evidence
   let gpsPts = 0;
   const days = heat?.days || 0;
-  const runIds = [...new Set(g.reports.map((r) => r.run).filter((v) => Number.isInteger(v)))];
+  const onRun = g.reports.filter((r) => Number.isInteger(r.run));
+  const runIds = [...new Set(onRun.filter((r) => (r.build || '') === liveBuild).map((r) => r.run))];
+  const counted = runCounts(heat, liveBuild);
   if (!heat) why.push('No map-help counts available');
   else if (OFF_RUN_KINDS.has(g.kind)) {
     const sq = offRunNearAny(heat.cells || {}, g.reports, c.offRunRadiusM);
@@ -268,13 +271,14 @@ export function scoreGroup(g, heat, now, c = CONFIDENCE, replies = []) {
     else if (sq.length) { gpsPts = c.offRunPoints / 2; why.push(`Map help: ${plural(sq.length, 'square')} off the mapped runs within ${c.offRunRadiusM} m skied on ${K_ANON}+ days`); }
     else why.push(`Map help: no squares off the runs near the spot reached ${K_ANON} ski days (${plural(days, 'ski day')} at this mountain in all)`);
   } else if (RUN_ABSENCE_KINDS.has(g.kind)) {
-    if (!runIds.length) why.push('Map help: the report was not on a known run, so its ski days cannot be checked');
+    if (!onRun.length) why.push('Map help: the report was not on a known run, so its ski days cannot be checked');
+    else if (!runIds.length) why.push('Map help: the reports were made on another build of the map: too few ski days on this build to tell');
     else {
-      const skied = runIds.map((id) => heat.runs?.[id] || 0);
+      const skied = runIds.map((id) => counted.runs[id] || 0);
       const top = Math.max(...skied);
       if (top >= K_ANON) { gpsPts = c.skiedPoints; why.push(`Map help: the run was skied on ${top} days, so it looks real`); }
-      else if (days >= c.absenceMinDays) { gpsPts = c.absencePoints; why.push(`Map help: no published ski days on the run (fewer than ${K_ANON}) out of ${days} map-help ski days at this mountain`); }
-      else why.push(`Map help: too few ski days at this mountain to tell (${days} of the ${c.absenceMinDays} needed)`);
+      else if (counted.days >= c.absenceMinDays) { gpsPts = c.absencePoints; why.push(`Map help: no published ski days on the run (fewer than ${K_ANON}) out of ${counted.days} map-help ski days on this build of the map`); }
+      else why.push(`Map help: too few ski days on this build of the map to tell (${counted.days} of the ${c.absenceMinDays} needed)`);
     }
   } else if (g.kind === 'wrong_rating') why.push('Ratings are never judged from GPS: check against the resort\'s own trail list');
 
@@ -288,7 +292,7 @@ export function scoreGroup(g, heat, now, c = CONFIDENCE, replies = []) {
     kind: g.kind, by: g.by, x: Math.round(g.x), y: Math.round(g.y),
     lat: placed?.lat ?? null, lon: placed?.lon ?? null,
     name: named?.name || '', ref: g.by === 'thing' ? refd?.ref || '' : '', lift: g.by === 'thing' && [...g.keys].some((k) => k.startsWith('lift')),
-    runs: runIds,
+    runs: runIds, build: liveBuild,
     should: votes ? { scale: votes.scale, top: votes.top, name: ratingName(votes.scale, votes.top), agree: votes.agree, votes: votes.votes } : null,
     score, level,
     parts: { reports: Math.round(reportPts * 100) / 100, gps: gpsPts, replies: replyPts ? -replyPts : 0 },
@@ -302,9 +306,9 @@ export function scoreGroup(g, heat, now, c = CONFIDENCE, replies = []) {
 }
 
 /** Every open problem at one mountain, highest score first. Reports past fadeDays are left out entirely. */
-export function scoreProblems(reports, heat, now = Date.now(), c = CONFIDENCE) {
+export function scoreProblems(reports, heat, now = Date.now(), liveBuild = '', c = CONFIDENCE) {
   const live = reports.filter((r) => (r.status || 'open') === 'open' && ageWeight(r.at, now, c) > 0);
   const replies = live.filter((r) => COUNTER_KINDS.has(r.kind));
   const problems = live.filter((r) => !COUNTER_KINDS.has(r.kind));
-  return groupReports(problems, c).map((g) => scoreGroup(g, heat, now, c, repliesFor(g, replies))).sort((a, b) => b.score - a.score || b.latest - a.latest);
+  return groupReports(problems, c).map((g) => scoreGroup(g, heat, now, c, repliesFor(g, replies), liveBuild)).sort((a, b) => b.score - a.score || b.latest - a.latest);
 }

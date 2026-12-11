@@ -831,4 +831,5 @@ export default {
   1836: "Términos, privacidad y Acerca de",
   1837: "Ampliar la lista de montañas",
   1838: "Reducir la lista de montañas",
+  1839: "Falta parte del pronóstico de este día.",
 };

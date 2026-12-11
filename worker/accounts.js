@@ -131,6 +131,13 @@ export function purchaseFromEvent(ev, prices) {
   return null;
 }
 
+export function unknownPrices(ev, prices) {
+  const d = ev?.data;
+  if (!d || !/^(transaction\.completed$|subscription\.)/.test(ev.event_type || '')) return null;
+  const ids = (d.items || []).map((i) => i.price?.id || i.price_id).filter(Boolean);
+  return ids.length && !ids.some((id) => PLANS[prices[id]]) ? ids.slice(0, 5).join(',') : null;
+}
+
 /**
  * A Paddle refund or chargeback (adjustment.created / adjustment.updated) that ends a Day or Week Pass: returns
  * {transaction, at}, or null when the event does not take a pass away. Only a full refund or a chargeback that Paddle

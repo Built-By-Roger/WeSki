@@ -29,8 +29,11 @@ On the phone (`flushContrib` in `src/main.js`, `daySummary` and `contribBody` in
 - Squares skied on the shown runs (going downhill, same rules) are counted too, and only the count is sent (`on`, added
   2026-11-24 for #112): which squares they were never leaves the phone. It lets the server say what share of the skiing
   was on the drawn runs.
-- Body: `{resort, key (random 128 bits, new each upload), day, runs: [ids], cells: [[i, j]], on: number}`. No times or
-  order.
+- Body: `{resort, key (random 128 bits, new each upload), day, build, runs: [ids], cells: [[i, j]], on: number}`. No
+  times or order. `build` is the stamp of the map the phone holds (the same for everyone with that map; it says nothing
+  about the skier): run ids change when a mountain is rebuilt, so the server adds run counts only when the stamp is
+  the live map's (it keeps the live build's counts and the previous build's) and never reads one build's count for
+  another build's run (#326). A map-mistake report about a run carries the same stamp.
 
 On the server (`ResortLog` Durable Object, one per resort, `worker/stores.js`; rules in `worker/evidence.js`):
 - `seen`: upload keys, deleted after 3 days (drops a retried duplicate).
@@ -72,7 +75,7 @@ counts, since repeat visits add to the same squares.
   of the lift line or within 35 m of it is exempt (Stowe's gondola barn; checked on all 3,354 lifts: none has its
   loading point inside an excluded building). Not caught: singles or ski-school lanes, and someone who drifts forward
   with the line while not really queueing.
-- **Sent** with the day-after summary as `waits`: rows of `[lift, whole minutes, hour of day 0-23]`, at most 80. The
+- **Sent** with the day-after summary as `waits`: rows of `[lift, whole minutes, hour of day 0-23 on the mountain's clock]`, at most 80. The
   lift is its OpenStreetMap id (or its name where it has none). No clock time finer than the hour, no order, no place.
 - **On the server** (`cleanSummary`, `addSummary` in `worker/evidence.js`; `addWaits`, `publicWaits` in `src/waits.js`;
   the `waits` bucket of `ResortLog`): a ski day counts once per lift and once per lift-and-hour (weekday and weekend
@@ -177,10 +180,50 @@ Added 2026-11-24 for the phone side of #112 (step 5); nothing new about the pers
 - Map help is unchanged. Issue #112 also proposed sending short simplified lines of the off-run squares; that was
   **not** built: the off-run squares already sent are enough.
 
+## App error notes (#317, 2026-12-10)
+
+When something breaks on a phone, the app sends the owners a short note (`src/errornotes.js`, wired in `src/main.js`):
+uncaught errors (`window` `error`), unhandled promise rejections, the map failing to load or build (`bootFailed`, not
+when the phone is offline) and lost WebGL drawing on the map or globe (`webglcontextlost`).
+- **Sent:** `{kind, msg, stack, screen, v, resort, app}`: the kind (error, rejection, map, webgl), the error text (300
+  characters at most), the top 5 stack lines (160 characters each) with every web address cut down to its file name
+  (no host, path, query or hash), the screen (`start`, `tab:map`, `sheet:more`...), the app version (the commit the
+  build was made from, `VITE_APP_BUILD` in `vite.config.js`), the mountain open at the time, and `web`, `ios` or
+  `android`.
+- **Never sent:** position, email, account, sign-in, group code, member id, install id or any device identifier.
+  `scrub()` removes from the text and stack anything that looks like an email (but not a Safari stack line such as
+  `draw@index-Ab12.js:3:4`), a pair of coordinates or a number with 3 or more decimals (degrees, map metres), a phone
+  number, a group code (any 6 characters of the code alphabet in `worker/room.js`), a sign-in token (JWT, long base64)
+  or a long random id; web addresses (`http`, `ws` and app-local ones) are cut to the file name and relative addresses
+  lose their query and hash. The server runs the same `scrub()` again (`worker/clienterrors.js`). A rejection with a
+  value that is not an error or text sends only its type (`Object`), never its contents. Lost WebGL drawing is not
+  sent while the page is hidden (iOS drops it in the background) or within 30 seconds of a map build failure.
+- **How many:** at most 5 notes per app session, each message once. Nothing is sent from `npm run dev` unless local
+  storage `weski:errorNotes` is `1`, and nothing from builds with the test tools (`VITE_TEST_TOOLS`, the preview).
+  Error notes are not part of map help: they are about the app, not the skier, and carry nothing about the person.
+- **Server:** `POST /api/client-error` (4,000 bytes at most, refused by its declared length before it is read) checks every field, keeps only mountains in the app's
+  index, and adds the note to a count in the `ResortLog` object named `_errors`, table `client_errors`: one row per
+  (UTC day, error hash, version, app) with the count, the scrubbed text and stack, and the latest screen and mountain.
+  The error hash is the first 16 characters of SHA-256(kind | text | first stack line). At most 500 different errors a
+  day, and at most 20 new ones a day from one network (more are dropped; known ones still count). Rows older than 30
+  days are deleted with the next note and by the daily email's read, so they go within a day. Rate limit: 30 notes a
+  day per network, with the same daily-changing network key as the other limits, kept in the `limits`
+  table only (never with the notes) and deleted within a day.
+- **Daily email:** `worker/digest.js` adds "App errors yesterday": the 10 most frequent errors of the previous UTC
+  day with counts, versions and apps, where each was last seen, and the first stack lines. The email now also goes
+  out on a day that has only app errors.
+- `public/legal/privacy.html` ("App error notes" row, "Abuse protection", and the exception under "Children") says
+  the same. `TERMS_V` was not bumped: the terms did not change.
+- Store answers: Apple "Crash Data" (not linked, App Functionality, no tracking) and Google Play "Crash logs", in
+  `docs/STORE_RELEASE.md` and `ios-beta/PrivacyInfo.xcprivacy`. There is no switch and no age question for error
+  notes: they are sent from every phone, including one that never signed in or joined a group.
+
 ## Offline maps and locked days (on the phone only, 2026-11-23)
 
-Two small lists in the phone's settings, never sent: `openedMaps` {mountain id: local date it was opened today} and
-`offlineMaps` {mountain id: {at, bytes}} for downloads. Without a pass, map files of mountains opened on an earlier day
+Three small lists in the phone's settings, never sent: `openedMaps` {mountain id: local date it was opened today},
+`recentMaps` {mountain id: time it was last opened} and `offlineMaps` {mountain id: {at, bytes}} for downloads. With a
+pass, the downloads and the five mountains opened last stay on the phone and other saved maps are deleted at start-up
+(#319). Without a pass, map files of mountains opened on an earlier day
 are deleted from the phone's `weski-map` cache at the next start-up with a server answer. Saved ski days are never
 deleted for lack of a pass: earlier days are only shown locked (`historyView` in `src/passrules.js`).
 `public/legal/privacy.html` ("What stays only on your phone") says the same.
@@ -189,7 +232,8 @@ deleted for lack of a pass: earlier days are only shown locked (`historyView` in
 
 See `docs/PAID_TIER.md`. Email, hashed session keys, first 80 characters of the browser name per signed-in phone,
 purchases (plan, dates, Paddle, Apple or Google ids; for a Google Play subscription also its purchase token, needed to
-ask Google about renewals), which renewal date got a reminder email, crew emails. Deleted with the account. Paddle, Apple and Google hold card data, not us.
+ask Google about renewals; a Google Play purchase Google has not yet accepted as delivered keeps its token, plan and
+deadline, with no account, until confirmed or for at most three days, #316), which renewal date got a reminder email, crew emails. Deleted with the account. Paddle, Apple and Google hold card data, not us.
 Free day (#227): when someone starts their free day, a 16-character hash of their network (IPv4 address, or the first
 64 bits of an IPv6 address, plus `IP_SALT` when set; no date in it) is kept for 30 days in the `limits` table of
 `Accounts`, so one network starts at most one free day in 30 days. It is not linked to the account and is deleted when
@@ -200,6 +244,15 @@ deleted with the account.
 
 Unchanged: positions relay through the group's Durable Object while sharing is on; the room is wiped when the group
 ends or 12 hours after its last activity.
+
+Since 2026-12-11 (#318) the room keeps positions in memory and writes them to storage at most once a minute (joining,
+leaving, the meeting point, closures and every other change are still written at once), and sends phones the group at
+most once a second. If Cloudflare restarts the room, the newest positions (under a minute) are lost until the phones
+send again. The 12 hours are still counted from the last real activity: the room's alarm checks the time of the last
+message, stored or not. A member whose phone has sent nothing for 3 hours (`AWAY_MS` in `worker/room.js`) is no longer
+shown or counted (group size, the 20-person limit) until their phone reconnects; their last position stays in the room
+until the room is wiped, as before. Shared closures carry the stamp of the map build they were marked on, and a phone
+holding another build of the map ignores them (run numbers differ between builds).
 
 Since 2026-11-25 (owner's request) sharing switches on when a skier creates or joins a group: the Group screen says
 so above the Create and Join cards (moved there on 2026-12-11), and the start screen's Join a group box says it too, so
@@ -234,6 +287,7 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
   group). Map help, lift waits, feedback and reports stay anonymous, but Apple takes one answer per data type.
 - **Not collected:** ski stats and tracks, searches, favourites and the forecast watchlist stay on the phone. No push,
   crash, analytics or advertising SDK; no IDFA or IDFV.
+- **Crash Data, not linked:** the app error notes (#317, above) are sent by the app's own code and carry no identifier.
 - **Third parties seen by the phone directly:** the Forecast pin map loads MapLibre from cdnjs.cloudflare.com and map data
   from tiles.openfreemap.org (they see the phone's IP address). Workers Logs (`observability` in the wrangler configs) keep
   request URLs, including a forecast pin's position, for a few days.

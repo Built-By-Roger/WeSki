@@ -184,9 +184,20 @@ export function cleanLive(b) {
   return { ok: true, resort: b.resort, row: { k: b.lift, min: b.min, key: b.key } };
 }
 
-/** Rows for the day-after summary: [lift key, whole minutes waited, hour of day 0-23 on the phone's clock]. */
-export function waitRows(waits) {
-  return waits.slice(0, MAX_WAIT_ROWS).map((w) => [w.key, Math.round(w.wait / 60), new Date(w.t).getHours()]);
+/** The hour (0-23) and weekday (0 Sunday) on the mountain's clock (`tz` from the resort index); the phone's own clock without one. */
+export function mountainClock(ms, tz) {
+  const d = new Date(ms);
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz || undefined, hour: 'numeric', hourCycle: 'h23', weekday: 'short' }).formatToParts(d).map((x) => [x.type, x.value]));
+    return { hour: +p.hour, day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday) };
+  } catch {
+    return { hour: d.getHours(), day: d.getDay() };
+  }
+}
+
+/** Rows for the day-after summary: [lift key, whole minutes waited, hour of day 0-23 on the mountain's clock]. */
+export function waitRows(waits, tz) {
+  return waits.slice(0, MAX_WAIT_ROWS).map((w) => [w.key, Math.round(w.wait / 60), mountainClock(w.t, tz).hour]);
 }
 
 /** Is this YYYY-MM-DD a Saturday or Sunday? */
@@ -245,8 +256,8 @@ export function publicWaits(totals = {}, k = 5) {
  * The wait to plan with at each lift: the live one where skiers reported it in the last half hour (pub.now), else the
  * usual one for this hour. Returns {waits: {lift index: seconds}, live: {lift index: number of reports}}.
  */
-export function currentWaits(pub, lifts, when = new Date()) {
-  const waits = usualWaits(pub, lifts, when), live = {};
+export function currentWaits(pub, lifts, when = new Date(), tz) {
+  const waits = usualWaits(pub, lifts, when, tz), live = {};
   if (pub?.now) lifts.forEach((l, i) => {
     const e = pub.now[liftKey(l)];
     if (e && Number.isFinite(e.wait)) { waits[i] = e.wait; live[i] = e.n; }
@@ -255,14 +266,14 @@ export function currentWaits(pub, lifts, when = new Date()) {
 }
 
 /**
- * The usual wait (seconds) at each lift around `when`: that hour's own figure for a weekday or weekend, else the
+ * The usual wait (seconds) at each lift around `when` on the mountain's clock (`tz`): that hour's own figure for a weekday or weekend, else the
  * neighbouring hour's, else the lift's figure over all hours. pub: the answer of /api/waits/<id>; lifts: resort.lifts.
  * Returns {lift index: seconds}, ready for the router (opts.waits). Lifts nobody has reported are left out.
  */
-export function usualWaits(pub, lifts, when = new Date()) {
+export function usualWaits(pub, lifts, when = new Date(), tz) {
   const out = {};
   if (!pub?.lifts) return out;
-  const day = when.getDay(), we = day === 0 || day === 6 ? 'w' : 'd', h = when.getHours();
+  const { day, hour: h } = mountainClock(when.getTime(), tz), we = day === 0 || day === 6 ? 'w' : 'd';
   lifts.forEach((l, i) => {
     const e = pub.lifts[liftKey(l)];
     if (!e) return;

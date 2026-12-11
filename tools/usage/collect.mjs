@@ -130,12 +130,16 @@ export const SELF_NAMES = {
   'req:map': 'Map files served (/data)', 'req:graph': 'Directions data served (graph.json)', 'req:weather': 'Weather requests',
   'req:status': 'Resort status requests', 'req:group-create': 'Groups created', 'req:group-ws': 'Group connections opened',
   'req:api': 'Other /api requests', 'out:weather': 'Outside requests: weather sources', 'out:radar': 'Outside requests: radar pictures', 'out:status': 'Outside requests: resort status',
-  'out:resend': 'Sign-in emails sent (Resend)',
+  'out:resend': 'Sign-in emails sent (Resend)', 'ok:digest': 'Daily map-report job finished',
+  'err:paddle': 'Failed: Paddle purchase messages', 'err:resend': 'Failed: emails (Resend)', 'err:google': 'Failed: Google Play confirmations',
+  'err:digest': 'Failed: daily map-report job', 'paddle:refused-ip': 'Refused: purchase messages from non-Paddle addresses',
 };
 
 /**
  * The Worker's own daily counts from GET <app>/api/admin/usage (needs the USAGE_SECRET the owner set). Returns
- * {series: {resend_day, resend_month}, selfCount: [[name, n]] for yesterday} or {error}.
+ * {series: {resend_day, resend_month}, selfCount: [[name, n]] for yesterday, failures: [[counter, n]]} or {error}.
+ * failures: yesterday's `err:*` counts, and `no:digest` when the daily map-report job finished on an earlier day but
+ * not yesterday (its last run is then over 36 hours before the 07:17 check).
  */
 export async function fromWorker({ today, app, secret, fetchFn = fetch }) {
   if (!secret) return { error: 'USAGE_SECRET is not set, so the Worker\'s own count was not read' };
@@ -146,7 +150,9 @@ export async function fromWorker({ today, app, secret, fetchFn = fetch }) {
     const resend = Object.entries(days).map(([date, c]) => ({ date, value: c['out:resend'] || 0 }));
     const y = days[addDays(today, -1)] || {};
     const selfCount = Object.entries(SELF_NAMES).filter(([k]) => y[k]).map(([k, name]) => [name, y[k]]);
-    return { series: { resend_day: resend, resend_month: resend }, selfCount };
+    const failures = Object.entries(y).filter(([k, n]) => k.startsWith('err:') && n > 0);
+    if (!y['ok:digest'] && !y['err:digest'] && Object.values(days).some((c) => c['ok:digest'])) failures.push(['no:digest', 1]);
+    return { series: { resend_day: resend, resend_month: resend }, selfCount, failures };
   } catch (e) {
     return { error: `the Worker's count could not be read: ${e.message}` };
   }

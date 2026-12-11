@@ -477,7 +477,7 @@ describe("store reviewers' sign-in (#265)", () => {
     }), env, { waitUntil() {} });
     const { code } = await a.startLogin('net@example.com', 'ip');
     const tries = await Promise.all(Array.from({ length: 31 }, (_, i) => tryCode('203.0.113.7', `n${i}@example.com`, '123456')));
-    expect(tries.map((r) => r.status)).toEqual([...Array(30).fill(401), 429]);
+    expect(tries.map((r) => r.status).sort((x, y) => x - y)).toEqual([...Array(30).fill(401), 429]);
     expect((await tryCode('203.0.113.7', 'net@example.com', code)).status).toBe(429);
     const ok = await tryCode('198.51.100.9', 'net@example.com', code);
     expect(ok.status).toBe(200);
@@ -553,6 +553,26 @@ describe('Google Play purchases from the Android app (issue #265)', () => {
     const me = await a.me(s.session);
     expect(me.pass).toMatchObject({ active: true, plan: 'crew' });
     expect(me.purchases.filter((p) => p.ends > Date.now()).map((p) => p.plan)).toEqual(['crew']);
+  });
+
+  it('keeps an unconfirmed purchase for the daily retry until Google\'s window ends (#316)', () => {
+    const a = store();
+    const now = Date.now();
+    a.googleUnconfirmed('token-old-0123456789', 'day', now - 1);
+    a.googleUnconfirmed('token-new-0123456789', 'week', now + D);
+    expect(a.googleConfirmDue(now)).toEqual({ due: [{ token: 'token-new-0123456789', plan: 'week' }], expired: 1 });
+    expect(a.googleConfirmDue(now)).toEqual({ due: [{ token: 'token-new-0123456789', plan: 'week' }], expired: 0 });
+    a.googleConfirmed('token-new-0123456789');
+    expect(a.googleConfirmDue(now)).toEqual({ due: [], expired: 0 });
+  });
+
+  it('the daily retry asks about at most 20 purchases a run, soonest deadline first (#316)', () => {
+    const a = store();
+    const now = Date.now();
+    for (let i = 0; i < 25; i++) a.googleUnconfirmed(`token-${i}`, 'day', now + D - i);
+    const { due } = a.googleConfirmDue(now);
+    expect(due).toHaveLength(20);
+    expect(due[0].token).toBe('token-24');
   });
 });
 

@@ -36,3 +36,14 @@ describe('app screen fixes (#222)', () => {
     expect(main).toMatch(/class="bigcode">\$\{esc\(g\.code\)\}/);
   });
 });
+
+describe('group closures from another build of the map (#326)', () => {
+  it('are sent with this phone\'s map stamp and taken only when the stamps match', async () => {
+    const { sameBuild } = await import('../src/mapstamp.js');
+    expect(fnBody('joinGroup')).toContain('if (sameBuild(S.resort, { build: st.closuresBuild }) && st.closures.join() !==');
+    expect(main.match(/client\.setClosures\(\[\.\.\.[\w.]+\], S\.resort\.build\)/g)).toHaveLength(2);
+    expect(main).not.toMatch(/client\.setClosures\(\[[^\]]*\]\)/);
+    expect(sameBuild({ build: 'new' }, { build: 'old' })).toBe(false);       // a friend's list from an older map
+    expect(sameBuild({ build: 'new' }, { build: null })).toBe(true);         // an app from before the stamp: as before
+  });
+});

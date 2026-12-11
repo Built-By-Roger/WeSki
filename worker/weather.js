@@ -37,8 +37,8 @@ export function shape(hours, grid, tz, lat, lon, now = Date.now()) {
     daily.snowfall_sum.push(sum('snow'));
     daily.rain_sum.push(sum('rain'));
     daily.precipitation_probability_max.push(pops.length ? Math.max(...pops) : null);
-    daily.wind_speed_10m_max.push(Math.max(...hs.map((h) => h.wind || 0)));
-    daily.wind_gusts_10m_max.push(Math.max(...hs.map((h) => h.gust || 0)));
+    daily.wind_speed_10m_max.push(max(num(hs.map((h) => h.wind))));
+    daily.wind_gusts_10m_max.push(max(num(hs.map((h) => h.gust))));
     const [rise, set] = sunTimes(day, lat, lon, tz);
     daily.sunrise.push(rise); daily.sunset.push(set);
   }

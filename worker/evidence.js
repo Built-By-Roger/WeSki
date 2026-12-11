@@ -2,7 +2,8 @@
 //
 // Privacy (see docs/PRIVACY_DATA.md and the privacy policy):
 // - Only people who switch on "Help improve the maps" send anything, once per ski day, after the day ends.
-// - The phone sends a summary, never a track: which runs were skied (run numbers on that map) and which 20 m squares
+// - The phone sends a summary, never a track: which runs were skied (run numbers on that map, with the map's build
+//   stamp, because a rebuild renumbers the runs: counts are kept apart per build and never mixed) and which 20 m squares
 //   off the known runs were skied through, plus one number: how many 20 m squares on the shown runs were skied (a count,
 //   no places). No times, no order, no speed, no account, no device id. Only stretches
 //   that look like skiing are used (ski speed, on the map, not on a lift, away from lodges, buildings and car parks). A one-day random key lets the server drop a duplicate upload; it is kept
@@ -33,6 +34,8 @@ export const MAX_BAND_CELLS = 40000;
 export const MAX_NET_CELLS_PER_DAY = 15000;
 // Per-day totals ("how much of the skiing was on the drawn runs") are kept for this many days.
 export const DAILY_KEEP = 400;
+export const BUILD_RE = /^[0-9a-f]{12}$/;
+export const buildOf = (b) => (typeof b?.build === 'string' && BUILD_RE.test(b.build) ? b.build : '');
 export const REPORT_KINDS = ['missing', 'not_real', 'wrong_rating', 'wrong_place', 'closed_for_good', 'wrong_name', 'no_connection', 'other'];
 // Replies to a known problem (#112, step 5): "This spot is fine" and "It's been fixed, thanks". Each carries `about`,
 // the kind of problem it answers, and lowers that problem's confidence (worker/confidence.js). A reply is never a
@@ -87,7 +90,7 @@ export function cleanSummary(b, now = Date.now()) {
   }
   // resort and key are returned too: the Worker routes the summary by `resort` and the store drops a repeat by `key`
   // (before #112 they were left out, so every summary went to one store named "undefined" and repeats were not caught)
-  return { ok: true, resort: b.resort, key: b.key, runs, cells, day: b.day, on, waits: plausibleDay(b.day, now) ? waits : [] };
+  return { ok: true, resort: b.resort, key: b.key, build: buildOf(b), runs, cells, day: b.day, on, waits: plausibleDay(b.day, now) ? waits : [] };
 }
 
 /** A square's 1 km band (the stored row it lives in, worker/stores.js). */
@@ -108,9 +111,16 @@ export function cellsInside(cells, ext) {
  * Add one summary to the running totals (plain objects: key -> count). A summary with an on-run count also adds to
  * `daily[day]` = {n: ski days with a count, on: on-run squares, off: off-run squares}, from which the share of skied
  * squares on the drawn runs is worked out per day (onMapShare). Only the newest DAILY_KEEP days are kept.
+ * Run numbers belong to one map build: they are counted only when the summary's stamp is the live map's (`live`, ''
+ * for a live map without one); any other stamp still adds its squares and its day, never run counts.
  */
-export function addSummary(totals, s) {
-  for (const r of s.runs) totals.runs[r] = (totals.runs[r] || 0) + 1;
+export function addSummary(totals, s, live = '') {
+  if ((s.build || '') === live) {
+    const part = runPart(totals, live);
+    for (const r of s.runs) part.runs[r] = (part.runs[r] || 0) + 1;
+    if (live) part.days += 1;
+  }
+  if (!s.build && totals.old != null) totals.old += 1;
   // the caps (MAX_MOUNTAIN_CELLS, MAX_BAND_CELLS) only stop new squares; the counters are worked out once and kept
   // on the totals object, which is never stored whole
   if (!totals.cellCount) {
@@ -147,13 +157,35 @@ export function onMapShare(daily = {}, k = K_ANON) {
     .map(([day, d]) => ({ day, days: d.n, pct: Math.round((1000 * d.on) / (d.on + d.off)) / 10 }));
 }
 
-/** What may be shown: only counts reached by at least K_ANON ski days. */
+/** The live build's run counts; a new live build keeps only the build before it. */
+function runPart(totals, live) {
+  if (!live) return totals;
+  const builds = (totals.builds ||= {});
+  if (!builds[live]) {
+    const prev = Object.keys(builds).at(-1);
+    totals.builds = prev ? { [prev]: builds[prev] } : {};
+  }
+  return (totals.builds[live] ||= { days: 0, runs: {} });
+}
+
+/**
+ * What may be shown: only counts reached by at least K_ANON ski days. Run numbers belong to one map build, so `builds`
+ * holds the run counts per build stamp ('' for summaries sent without one); `runs` repeats the unstamped ones.
+ */
 export function publicTotals(totals, k = K_ANON) {
   const pick = (o) => Object.fromEntries(Object.entries(o).filter(([, n]) => n >= k));
-  return {
-    days: totals.days || 0, k, cell: CELL_M, runs: pick(totals.runs || {}), cells: pick(totals.cells || {}),
-    onMap: onMapShare(totals.daily, k),
-  };
+  const days = totals.days || 0, runs = pick(totals.runs || {});
+  const builds = { '': { days: totals.old ?? days, runs } };
+  for (const [b, p] of Object.entries(totals.builds || {})) builds[b] = { days: p.days, runs: pick(p.runs) };
+  return { days, k, cell: CELL_M, runs, builds, cells: pick(totals.cells || {}), onMap: onMapShare(totals.daily, k) };
+}
+
+/** Do the public totals hold a run count for any map build? */
+export const hasRunCounts = (heat) => Object.values(heat?.builds || { '': heat || {} }).some((p) => Object.keys(p.runs || {}).length > 0);
+
+/** The run counts and ski days of one map build in the public totals: {days, runs}. Nothing known for a build is empty, never another build's. */
+export function runCounts(heat, build) {
+  return heat?.builds?.[build || ''] || (build ? { days: 0, runs: {} } : { days: heat?.days || 0, runs: heat?.runs || {} });
 }
 
 /** Usual lift waits that may be shown (see src/waits.js publicWaits). */
@@ -178,7 +210,8 @@ export function cleanReport(b, now = Date.now()) {
   // Optional, sent by newer phones (#112). None of these is published in the report list:
   // dev: a random id made once per app install (never tied to an account); the server keeps only a per-mountain hash.
   // near: how far, in metres, the phone's own GPS was from the reported spot when the report was sent (not the position).
-  // run: the run's number on that map build, to compare with map-help counts. lat/lon: the reported spot itself.
+  // run: the run's number on that map build, and build: that build's stamp, to compare with map-help counts of the
+  // same build only. lat/lon: the reported spot itself.
   // ref: the run's OpenStreetMap way id, or "lift:<OSM id or name>" for a lift (not the run number, which changes
   // between map builds); worker/confidence.js groups reports about one run or lift by it.
   const dev = /^[0-9a-f]{32}$/.test(b.dev || '') ? b.dev : '';
@@ -202,7 +235,7 @@ export function cleanReport(b, now = Date.now()) {
       resort: b.resort, kind: b.kind, x, y, ref: clean(b.ref, 60), name: clean(b.name, 80), text: safe, at: now,
       dev, near: b.near != null && isInt(near, 0, 100000) ? near : null, run: b.run != null && isInt(run, 0, 100000) ? run : null,
       lat: placed ? Math.round(lat * 1e5) / 1e5 : null, lon: placed ? Math.round(lon * 1e5) / 1e5 : null,
-      should, scale, about: counter ? b.about : null,
+      should, scale, about: counter ? b.about : null, build: counter ? '' : buildOf(b),
     },
   };
 }
