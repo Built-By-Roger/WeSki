@@ -146,8 +146,16 @@ describe('service worker: a saved mountain is checked, not downloaded again (#31
     clock.t += 7 * HOUR;
     expect(await body(await sw.get(FILE))).toBe('terrain a');
     expect(sw.calls[1]).toEqual({ path: FILE, headers: { 'if-none-match': '"a"' } });
-    await sw.get(FILE);                                   // that answer counts for the next few hours
-    expect(sw.calls.length).toBe(2);
+    expect(await body(await sw.get(FILE))).toBe('terrain a');   // the empty "not modified" answer never replaces the map
+    expect(sw.calls.length).toBe(2);                      // that answer counts for the next few hours
+  });
+
+  it('a phone clock moved back counts the check as due', async () => {
+    const { sw, clock } = opened();
+    await sw.get(FILE);
+    clock.t -= HOUR;
+    expect(await body(await sw.get(FILE))).toBe('terrain a');
+    expect(sw.calls[1]).toEqual({ path: FILE, headers: { 'if-none-match': '"a"' } });
   });
 
   it('a file the server changed is downloaded and opens next time', async () => {

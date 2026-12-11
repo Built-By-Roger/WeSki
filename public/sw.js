@@ -25,7 +25,8 @@ const stamp = (cache, path) => save(cache, path + CHECKED, new Response('', { he
 async function due(cache, path) {
   if (self.navigator?.connection?.saveData) return false;
   const at = Number((await cache.match(path + CHECKED))?.headers.get('x-checked'));
-  return !(Date.now() - at < REVALIDATE_MS);
+  const age = Date.now() - at;
+  return !(age >= 0 && age < REVALIDATE_MS);
 }
 
 /** Ask the server whether a saved file changed ("not modified" costs a few hundred bytes); download it only if so. */
@@ -105,7 +106,7 @@ self.addEventListener('fetch', (event) => {
         // a group member's copy (x-group header, or ?g=…&m=… from older app versions) is not kept under the plain
         // name, where it would answer later plain requests
         const group = url.searchParams.has('g') || req.headers?.has?.('x-group');
-        if (res.ok && !group) save(cache, url.pathname, res.clone());
+        if (res.ok && !group) event.waitUntil(save(cache, url.pathname, res.clone()));
         else if (res.status === 402) await cache.delete(url.pathname);
         return res;
       } catch (e) {

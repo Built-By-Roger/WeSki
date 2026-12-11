@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
   FREE_FORECAST_DAYS, localDay, forecastAccess, forecastActionPaid, tasteResort, tasteDates, forecastDayOpen,
-  historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, staleMountains, planChoices,
+  historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, staleMountains, tidyCache, planChoices,
 } from '../src/passrules.js';
 import * as acct from '../src/account.js';
 
@@ -128,6 +128,21 @@ describe('offline maps', () => {
     expect(staleMountains({ ...base, cached: ['a', 'b', 'old', 'saved'] })).toEqual([]);
     // without a pass the rule is as before: downloads go too
     expect(staleMountains({ ...base, pass: false, opened: { a: '2027-02-14' } })).toEqual(cached.slice(1));
+  });
+
+  it('tidying the phone uses the downloads and the opened-last times, keeps the mountain still loading, and forgets removed ones', async () => {
+    const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'saved'].flatMap((id) => [`/data/${id}/resort.json`, `/data/${id}/terrain.z16`]);
+    const store = new Set([...files, '/data/index.json']);
+    const cache = { keys: async () => [...store].map((p) => ({ url: 'https://app.test' + p })), delete: async (r) => store.delete(new URL(r.url).pathname) };
+    const saved = { recentMaps: { a: 7, b: 6, c: 5, d: 4, e: 3, f: 2, g: 1, gone: 9 }, openedMaps: {} };
+    const prefs = { get: (k, d) => saved[k] ?? d, set: (k, v) => { saved[k] = v; } };
+    const stale = await tidyCache(cache, prefs, { today: '2027-02-14', pass: true, known: true, keep: ['g'], offline: ['saved'] });
+    expect(stale.sort()).toEqual(['e', 'f']);
+    expect([...store].filter((p) => /\/(e|f)\//.test(p))).toEqual([]);
+    expect(store.has('/data/saved/terrain.z16') && store.has('/data/g/resort.json') && store.has('/data/index.json')).toBe(true);
+    expect(saved.recentMaps).toEqual({ a: 7, b: 6, c: 5, d: 4, g: 1 });
+    expect(await tidyCache(cache, prefs, { today: '2027-02-14', pass: false, known: false })).toEqual([]);
+    expect(saved.recentMaps).toEqual({ a: 7, b: 6, c: 5, d: 4, g: 1 });
   });
 });
 

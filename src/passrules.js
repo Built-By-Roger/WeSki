@@ -109,6 +109,19 @@ export function staleMountains({ cached, opened = {}, today, pass, keep = [], kn
   return ids.filter((id) => !offline.includes(id)).sort((a, b) => when(b) - when(a)).slice(KEEP_RECENT);
 }
 
+export async function tidyCache(cache, prefs, { today, pass, known, keep = [], offline = [] }) {
+  const byId = new Map();
+  for (const req of await cache.keys()) {
+    const id = mountainOfPath(new URL(req.url).pathname);
+    if (id) (byId.get(id) || byId.set(id, []).get(id)).push(req);
+  }
+  const recent = prefs.get('recentMaps', {});
+  const stale = staleMountains({ cached: [...byId.keys()], opened: prefs.get('openedMaps', {}), today, pass, keep, known, offline, recent });
+  for (const id of stale) for (const req of byId.get(id)) await cache.delete(req);
+  if (known) prefs.set('recentMaps', Object.fromEntries(Object.entries(recent).filter(([id]) => (byId.has(id) || keep.includes(id)) && !stale.includes(id))));
+  return stale;
+}
+
 /**
  * What the Plans list offers to this account (owner, 2026-11-24). me: /api/me's answer. Returns
  * {action: {plan: 'buy' | 'have' | 'upgrade' | 'none'}, yearly: {plan, until} | null, shortUntil}:

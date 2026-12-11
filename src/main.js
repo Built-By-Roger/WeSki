@@ -34,7 +34,7 @@ import { watchUpdates } from './update.js';
 import { placeTr } from './placenames.js';
 import { watchClearButtons, syncClear, scan as addClearButtons } from './clearfield.js';
 import * as acct from './account.js';
-import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, staleMountains, localDay, planChoices } from './passrules.js';
+import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, tidyCache, localDay, planChoices } from './passrules.js';
 import { say, setBehindInert, escapeAction, pillState } from './a11y.js';
 import { FC_SHEETS } from './forecast/sheets.js';
 import { isUprightTablet } from './tablet.js';
@@ -3220,11 +3220,8 @@ function markOpened(id) {
 async function tidyMaps() {
   if (typeof caches === 'undefined') return;
   try {
-    const cache = await caches.open(MAP_CACHE), keys = await cache.keys();
-    const byId = new Map();
-    for (const req of keys) { const id = mountainOfPath(new URL(req.url).pathname); if (id) (byId.get(id) || byId.set(id, []).get(id)).push(req); }
-    const stale = staleMountains({ cached: [...byId.keys()], opened: prefs.get('openedMaps', {}), today: localDay(Date.now()), pass: acct.hasPass(), keep: S.place ? [S.place.id] : [], known: acct.passKnown(), offline: Object.keys(offlineMaps()), recent: prefs.get('recentMaps', {}) });
-    for (const id of stale) { for (const req of byId.get(id)) await cache.delete(req); if (offlineMaps()[id]) setOfflineMap(id, null); }
+    const stale = await tidyCache(await caches.open(MAP_CACHE), prefs, { today: localDay(Date.now()), pass: acct.hasPass(), known: acct.passKnown(), keep: [S.place?.id, mapId].filter(Boolean), offline: Object.keys(offlineMaps()) });
+    for (const id of stale) if (offlineMaps()[id]) setOfflineMap(id, null);
   } catch { /* storage unavailable */ }
 }
 /** Delete one downloaded mountain from the phone. */
