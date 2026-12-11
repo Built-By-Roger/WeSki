@@ -1573,7 +1573,8 @@ async function joinGroup(code, sharing = false, silent = false) {
       renderChrome();
       refreshGroupSheet();
     },
-    error: (m) => toast(m),
+    error: (m) => toast(t(m)),
+    reported: () => toast(t('Thank you. We will look at your report.')),
     ended: (reason, message) => {
       const was = S.group === g;
       if (was) { S.group = null; S.sharing = false; prefs.set('group', null); S.map.setFriends([]); S.map.setMeet(null); }
@@ -3050,11 +3051,9 @@ function sheetPlace(ev) {
 function memberSafety(f) {
   const st = S.group?.state;
   if (!st) return '';
-  const subject = encodeURIComponent(`Report a group member: ${S.group.code}`);
-  const body = encodeURIComponent(`Group code: ${S.group.code}\nName shown: ${f.name}\nWhat happened:\n`);
   return `<button class="btn alt" data-act="block-member" data-id="${esc(f.id)}">${t('Block this person')}</button>
     ${st.owner === S.profile.id ? `<button class="btn alt" data-act="remove-member" data-id="${esc(f.id)}">${t('Remove from the group')}</button>` : ''}
-    <a class="learn" href="mailto:hello@builtbyroger.app?subject=${subject}&amp;body=${body}">${t('Report this person')}</a>
+    <button class="learn" data-act="report-member" data-id="${esc(f.id)}">${t('Report this person')}</button>
     <p class="note">${t('Blocking hides you from each other in this group. Only the group creator can remove someone. Anyone can leave a group at any time. Reports go to hello@builtbyroger.app.')}</p>`;
 }
 
@@ -3625,6 +3624,28 @@ async function onClick(e) {
     }
     case 'leave-group': if (confirm(t('Leave this group? Your runs, routes and stats will be saved on this phone.'))) leaveGroup(false); break;
     case 'close-group': if (confirm(t('Close the group for everyone? All shared locations are deleted and each person keeps their own runs.'))) leaveGroup(true); break;
+    case 'report-member': {
+      // in-app report (App Store 1.2, Google Play user-content rules): the server emails it to us (worker/room.js)
+      const f = friends().find((m) => m.id === d.id);
+      if (!S.group || !f) break;
+      $('#modal').innerHTML = `<div class="modal-box report-member"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
+        <h2>${t('Report this person')}</h2><p class="sub"><span translate="no">${esc(f.name)}</span></p>
+        <p>${t('Why are you reporting this person?')}</p>
+        ${[['name', 'Offensive name or meeting point'], ['tracking', 'Unwanted tracking or following'], ['harassment', 'Harassment or bullying'], ['other', 'Something else']]
+          .map(([v, l], i) => `<label class="radio"><input type="radio" name="f-why" value="${v}"${i ? '' : ' checked'}> ${t(l)}</label>`).join('')}
+        <textarea class="field" id="f-repnote" maxlength="500" rows="3" placeholder="${t('Anything else we should know? (optional)')}"></textarea>
+        <button class="btn" data-act="report-member-go" data-id="${esc(f.id)}">${t('Send report')}</button>
+        <p class="note">${t('Your report goes to SkiWithMe, not to this person. You can also block them.')}</p></div>`;
+      $('#modal').classList.remove('hidden');
+      break;
+    }
+    case 'report-member-go': {
+      const why = document.querySelector('input[name="f-why"]:checked')?.value || 'other';
+      const sent = S.group?.client.report(d.id, why, $('#f-repnote')?.value || '');
+      $('#modal').classList.add('hidden');
+      if (!sent) toast(t('Could not send the report. Check your connection and try again, or email hello@builtbyroger.app.'), 6000);
+      break;
+    }
     case 'block-member': if (S.group && confirm(t('Block this person? From now on neither of you sees the other’s location, name or meeting points in this group.'))) { S.group.client.block(d.id); closeSheet(); } break;
     case 'remove-member': if (S.group && confirm(t('Remove this person from the group? Their location is deleted and they cannot rejoin this group.'))) { S.group.client.remove(d.id); closeSheet(); } break;
     case 'nav-friend': { const f = friends().find((m) => m.id === d.id); if (f) startNav({ type: 'friend', id: f.id, name: f.name }); break; }

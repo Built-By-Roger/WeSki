@@ -4,7 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
 // The Worker entry module must export only handlers (functions or classes): wrangler dev / workerd rejects other named exports; constants belong in room.js.
-import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue } from './room.js';
+import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, reportEmail } from './room.js';
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent } from './accounts.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
@@ -56,6 +56,9 @@ const readJson = async (request, max = 200000) => {
   try { return JSON.parse(raw); } catch { return null; }
 };
 const priceMap = (env) => { try { return JSON.parse(env.PADDLE_PRICES || '{}'); } catch { return {}; } }; // {price id: plan}
+
+/** Where members' reports about each other are emailed (the address the terms and privacy policy give). */
+const REPORTS_TO = 'hello@builtbyroger.app';
 
 /** Send one email through Resend (the sign-in mail account). Returns true when Resend accepted it. */
 async function sendMail(env, to, mail) {
@@ -553,6 +556,12 @@ export class GroupRoom extends DurableObject {
       this.room = null;
       await this.ctx.storage.deleteAll();
       return;
+    }
+    if (res.report) {
+      // a member's report reaches us by email at once (terms section 8); without the mail settings it is dropped
+      const env = this.env;
+      if (env?.RESEND_API_KEY && env?.MAIL_FROM) this.ctx.waitUntil(sendMail(env, REPORTS_TO, reportEmail(res.report)).catch(() => false));
+      ws.send(JSON.stringify({ t: 'reported', id: res.report.target.id }));
     }
     if (res.left) ws.close(1000, 'left');
     if (res.kick) {

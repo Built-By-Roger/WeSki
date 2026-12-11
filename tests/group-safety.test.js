@@ -59,3 +59,21 @@ describe('blocking a member', () => {
     expect(applyMessage(room, 'member001', { t: 'block', id: 'member001' }, 5).error).toBe('bad_member');
   });
 });
+
+describe('reporting a member in the app', () => {
+  it('any member can report another once; the report carries what we need to act on it', async () => {
+    const { reportEmail } = await import('../worker/room.js');
+    const room = newRoom('ABCDEF', 0);
+    hello(room, 'owner0001', 'Ann');
+    hello(room, 'member001', 'Bob');
+    const res = applyMessage(room, 'member001', { t: 'report', id: 'owner0001', why: 'tracking', note: 'kept following me' }, 5);
+    expect(res.report).toMatchObject({ code: 'ABCDEF', why: 'tracking', note: 'kept following me', target: { id: 'owner0001', name: 'Ann' }, by: { id: 'member001', name: 'Bob' } });
+    expect(applyMessage(room, 'member001', { t: 'report', id: 'owner0001' }, 6).error).toBe('already_reported');
+    expect(applyMessage(room, 'member001', { t: 'report', id: 'member001' }, 6).error).toBe('bad_member');
+    expect(applyMessage(room, 'owner0001', { t: 'report', id: 'member001', why: 'bogus' }, 7).report.why).toBe('other');
+    const mail = reportEmail(res.report);
+    expect(mail.subject).toContain('ABCDEF');
+    expect(mail.text).toContain('Unwanted tracking or following');
+    expect(mail.text).toContain('kept following me');
+  });
+});

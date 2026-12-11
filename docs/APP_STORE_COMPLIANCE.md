@@ -170,9 +170,14 @@ policy ("Children") say plainly that under-13 sharing is not offered yet and why
 - Terms 1: the old text said you must be 13 "to accept these terms", which contradicted letting a child use the map with a
   parent. Now: 13 for accounts, groups and sending; under 18 a parent "must" (was "should") agree for them; a child under 13
   uses the map only if a parent agrees and supervises; new paragraph on family sharing as above.
-- Terms 8: "Report this person" is described as what it is (it opens an email with the group code and name); "can suspend
-  the account" became "may suspend or close the account" because no suspension tool exists yet: it is a right under
-  section 12, done by hand.
+- Terms 8: "can suspend the account" became "may suspend or close the account" because no suspension tool exists yet: it
+  is a right under section 12, done by hand.
+- **In-app reporting (self-review, same day).** "Report this person" used to open the phone's email app, which leaves the
+  app; Google Play's user-content policy asks for an in-app system for reporting users. It is now a sheet in the app
+  (reason: offensive name or meeting point, unwanted tracking, harassment, something else; optional note) sent over the
+  group's connection; the group's room emails it to hello@ through Resend (`report` in `worker/room.js`, `reportEmail`).
+  One report per member about the same person; the list is kept with the room and wiped with it. Needs the server deploy
+  and new app builds. Privacy policy row rewritten to match.
 - Privacy policy: a row for "Reports about a group member" (the email, kept up to 12 months), "offensive words are replaced"
   in public map reports (`unrude` in `worker/evidence.js`), and the family-sharing paragraph under "Children".
 - Apple age rating: Messaging and Chat stays **No**. The app has no chat or messages; the only text one member types
@@ -298,7 +303,8 @@ unlock it for 10 minutes. The SOS button stays available on it.
 
 Groups: private, joined only with a code from a friend. Display names and meeting-point names are filtered for offensive
 words; any member can block another (neither then sees the other); the creator can remove a member, who cannot rejoin;
-anyone can leave; every member's card has "Report this person", which emails us, and we review reports promptly. Group
+anyone can leave; every member's card has "Report this person", an in-app form (reason and note) that our server
+emails to us at once, and we review reports promptly. Group
 data is deleted 12 hours after last activity.
 
 Age: the first time someone creates or joins a group, signs in or sends anything, the app asks the year of birth;
