@@ -83,9 +83,9 @@ outages (3). No feature is described as making skiing safe.
 What changed, and the source each change rests on:
 
 - **Telephone number** (Apple minimum term 8 asks for the developer's address, telephone number and email): added to terms
-  section 1, 15a "Questions and complaints", the Contact section and the privacy policy's contact. The pages hold
-  `PHONE_PENDING` until the owner gives the business number; `tests/legal.test.js` fails until then, so the pull request
-  cannot pass by accident without it. The same number goes into App Store Connect's EU trader details.
+  section 1, 15a "Questions and complaints", the Contact section and the privacy policy's contact. The number is
+  +1 (959) 800-6492 (the owner's Google Voice business number); `tests/legal.test.js` checks a number is present. The same
+  number goes into App Store Connect's EU trader details and the App Review contact.
 - **Age.** The app is for a general audience and not directed at children. Under COPPA (16 CFR 312) collecting a child's precise
   location needs verifiable parental consent, which the app has no way to get, and Google Play bars apps that target only children
   from precise location. So: 13 or older (or the higher age a country sets for agreeing to online services alone, up to 16 under
@@ -127,7 +127,7 @@ What changed, and the source each change rests on:
 
 Mandatory before submitting:
 
-1. **Business telephone number** in the terms, privacy policy, EULA paste and App Store Connect trader details.
+1. **Business telephone number**: done in the pages and EULA (+1 (959) 800-6492); still to enter in App Store Connect's trader details.
 2. **Shared Location declaration** in the App Store age-rating questionnaire (required for any submission since 16 November 2026).
 3. **Seller name.** The terms name Built By Roger LLC as licensor. Submit with this EULA once the Apple account shows the LLC
    as seller (organization conversion done, D-U-N-S verified, Paid Apps Agreement in the LLC's name). If the app must go out under
