@@ -242,6 +242,15 @@ deleted with the account.
 Unchanged: positions relay through the group's Durable Object while sharing is on; the room is wiped when the group
 ends or 12 hours after its last activity.
 
+Since 2026-12-11 (#318) the room keeps positions in memory and writes them to storage at most once a minute (joining,
+leaving, the meeting point, closures and every other change are still written at once), and sends phones the group at
+most once a second. If Cloudflare restarts the room, the newest positions (under a minute) are lost until the phones
+send again. The 12 hours are still counted from the last real activity: the room's alarm checks the time of the last
+message, stored or not. A member whose phone has sent nothing for 3 hours (`AWAY_MS` in `worker/room.js`) is no longer
+shown or counted (group size, the 20-person limit) until their phone reconnects; their last position stays in the room
+until the room is wiped, as before. Shared closures carry the stamp of the map build they were marked on, and a phone
+holding another build of the map ignores them (run numbers differ between builds).
+
 Since 2026-11-25 (owner's request) sharing switches on when a skier creates or joins a group: the Group screen says
 so above the Create and Join cards (moved there on 2026-12-11), and the start screen's Join a group box says it too, so
 pressing them is the informed choice. The location explanation shown before iOS asks names group sharing as well. The switch on the group screen

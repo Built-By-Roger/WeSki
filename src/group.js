@@ -86,7 +86,8 @@ export class GroupClient {
   }
 
   setMeet(point) { this.send({ t: 'meet', point }); }
-  setClosures(list) { this.send({ t: 'closures', list }); }
+  /** build: the stamp of the map the numbers in the list belong to (resort.json `build`). */
+  setClosures(list, build) { this.send({ t: 'closures', list, build }); }
 
   leave() { this.send({ t: 'leave' }); this.stop(); }
   close() { this.send({ t: 'close' }); }

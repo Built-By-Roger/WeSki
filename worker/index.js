@@ -4,7 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
 // The Worker entry module must export only handlers (functions or classes): wrangler dev / workerd rejects other named exports; constants belong in room.js.
-import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, reportEmail } from './room.js';
+import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, SAVE_MS, SEND_MS, reportEmail } from './room.js';
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent, unknownPrices } from './accounts.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
@@ -526,9 +526,34 @@ export class GroupRoom extends DurableObject {
   }
 
   async save() {
+    clearTimeout(this.saveTimer); this.saveTimer = null;
+    this.savedAt = Date.now();
     await this.ctx.storage.put('room', this.room);
-    this.savedTouched = this.room?.touched;
-    await this.ctx.storage.setAlarm(Date.now() + IDLE_MS);
+    this.savedTouched = this.room.touched;
+    await this.ctx.storage.setAlarm(this.room.touched + IDLE_MS);
+  }
+
+  /** A position arrived: stored now if nothing was stored in the last SAVE_MS, otherwise once that time is up.
+   *  (A pending timer also keeps the room in memory, so the positions waiting to be stored are not dropped by sleep.) */
+  saveSoon() {
+    const wait = (this.savedAt ?? -SAVE_MS) + SAVE_MS - Date.now();
+    if (wait <= 0) return this.save();
+    this.saveTimer ||= setTimeout(() => {
+      this.saveTimer = null;
+      if (this.room) this.save().catch((e) => console.error('group save failed', { message: e.message }));
+    }, wait);
+  }
+
+  /** The group is over (closed by its creator, or idle for IDLE_MS): tell everyone, wipe all stored locations. */
+  async wipe(reason) {
+    const bye = JSON.stringify({ t: 'closed' });
+    for (const s of this.ctx.getWebSockets()) {
+      try { s.send(bye); s.close(4001, reason); } catch { /* ignore */ }
+    }
+    clearTimeout(this.saveTimer); clearTimeout(this.sendTimer);
+    this.saveTimer = this.sendTimer = null;
+    this.room = null;
+    await this.ctx.storage.deleteAll();
   }
 
   /** Create the room; false if the code is already in use. */
@@ -548,7 +573,7 @@ export class GroupRoom extends DurableObject {
   /** The mountain this group is on (see roomInfo), or null when there is no such group. */
   async info() {
     const room = await this.load();
-    return room ? roomInfo(room) : null;
+    return room ? roomInfo(room, Date.now()) : null;
   }
 
   async fetch(request) {
@@ -563,8 +588,15 @@ export class GroupRoom extends DurableObject {
     return new Response(null, { status: 101, webSocket: client });
   }
 
+  /** Send everyone the group, at most once every SEND_MS: changes in between go out together when that time is up. */
   broadcast() {
-    const now = Date.now();
+    const wait = (this.sentAt ?? -SEND_MS) + SEND_MS - Date.now();
+    if (wait <= 0) return this.sendState();
+    this.sendTimer ||= setTimeout(() => { this.sendTimer = null; if (this.room) this.sendState(); }, wait);
+  }
+
+  sendState() {
+    const now = (this.sentAt = Date.now());
     const online = new Set(this.ctx.getWebSockets().map((ws) => ws.deserializeAttachment()?.id).filter(Boolean));
     // each member gets their own view: people they blocked, or who blocked them, are left out
     for (const ws of this.ctx.getWebSockets()) {
@@ -592,13 +624,7 @@ export class GroupRoom extends DurableObject {
     }
     if (res.join) ws.serializeAttachment({ id: res.join });
     if (res.closed) {
-      // Owner closed the group: tell everyone, wipe all stored locations.
-      const bye = JSON.stringify({ t: 'closed' });
-      for (const s of this.ctx.getWebSockets()) {
-        try { s.send(bye); s.close(4001, 'closed'); } catch { /* ignore */ }
-      }
-      this.room = null;
-      await this.ctx.storage.deleteAll();
+      await this.wipe('closed');
       return;
     }
     if (res.report) {
@@ -617,7 +643,7 @@ export class GroupRoom extends DurableObject {
       }
     }
     if (res.changed) {
-      await this.save();
+      await (res.pos ? this.saveSoon() : this.save());
       this.broadcast();
     } else if (touchDue(room, this.savedTouched)) await this.save();   // keep the activity time
   }
@@ -631,18 +657,14 @@ export class GroupRoom extends DurableObject {
     if (await this.load()) this.broadcast();
   }
 
-  /** Rooms with no activity for IDLE_MS are deleted along with every stored location. */
+  /** Rooms with no activity for IDLE_MS are deleted along with every stored location. The alarm is set from the
+   *  activity time as last stored, which can be older than the real one (positions up to SAVE_MS, pings up to
+   *  TOUCH_SAVE_MS), so a room still in memory is checked against its real activity time and waits out the rest. */
   async alarm() {
     const room = await this.load();
     if (!room) return;
-    if (this.ctx.getWebSockets().length === 0 || Date.now() - room.touched >= IDLE_MS) {
-      for (const s of this.ctx.getWebSockets()) {
-        try { s.send(JSON.stringify({ t: 'closed' })); s.close(4001, 'expired'); } catch { /* ignore */ }
-      }
-      this.room = null;
-      await this.ctx.storage.deleteAll();
-    } else {
-      await this.ctx.storage.setAlarm(Date.now() + IDLE_MS);
-    }
+    const due = room.touched + IDLE_MS;
+    if (Date.now() >= due) await this.wipe('expired');
+    else await this.ctx.storage.setAlarm(due);
   }
 }
