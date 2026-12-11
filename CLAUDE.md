@@ -577,6 +577,9 @@ Read `docs/PAID_TIER.md` (free/paid split, plans, enforcement, the owner's to-do
   `src/main.js`; see `docs/PAID_TIER.md`). Bump `TERMS_V` whenever the terms change. Legal pages in `public/legal/` (terms, privacy,
   refunds, credits incl. the ODbL offer of the derived database). They are drafts by Claude: the company's name, postal address
   (78 Laning St, Apt 2-1A, Southington, CT 06489) and email are filled in (2026-11-25), and a lawyer's read is recommended.
+- App Store privacy (2026-12-11, #329): the store answers, the iPhone privacy manifest (`ios-beta/PrivacyInfo.xcprivacy`)
+  and the custom licence text (`docs/APP_STORE_EULA.txt`, from `tools/eula_text.py`) are described in "App Store labels"
+  in `docs/PRIVACY_DATA.md`. The terms must keep Apple's route-guidance notice; `tests/legal.test.js` checks it.
 - `tools/evidence.py <id>` counts public OpenStreetMap GPS traces along each run (results in `tools/evidence/`).
   Public traces are sparse (tens per resort); the app's own map-help counts are meant to become the main source.
 

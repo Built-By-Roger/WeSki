@@ -52,7 +52,7 @@ try {
   page.on('requestfailed', (r) => { if (!isIgnorable(r.url())) problems.push(`request failed: ${r.url()} ${r.failure()?.errorText}`); });
   page.on('response', (r) => { if (r.status() >= 400 && !isIgnorable(r.url())) problems.push(`HTTP ${r.status()}: ${r.url()}`); });
 
-  await context.addInitScript(() => localStorage.setItem('weski:installSeen', 'true'));
+  await context.addInitScript(() => { localStorage.setItem('weski:installSeen', 'true'); localStorage.setItem('weski:ageGate', '"ok"'); });
   await page.addLocatorHandler(page.locator('#modal:not(.hidden) .modal-box'), async () => {
     await page.locator('#modal:not(.hidden) [data-act="modal-cancel"]').first().click();
   });
