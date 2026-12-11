@@ -35,7 +35,7 @@ import { watchUpdates } from './update.js';
 import { placeTr } from './placenames.js';
 import { watchClearButtons, syncClear, scan as addClearButtons } from './clearfield.js';
 import * as acct from './account.js';
-import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, staleMountains, localDay, planChoices } from './passrules.js';
+import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, tidyCache, localDay, planChoices } from './passrules.js';
 import { say, setBehindInert, escapeAction, pillState, openDialog } from './a11y.js';
 import { FC_SHEETS } from './forecast/sheets.js';
 import { isUprightTablet } from './tablet.js';
@@ -3278,20 +3278,20 @@ function setOfflineMap(id, v) {
   prefs.set('offlineMaps', all);
   try { localStorage.removeItem(`weski:offline:${id}`); } catch { /* storage blocked */ }
 }
-/** Remember that this mountain was opened today, so its saved map is kept until the day ends. */
+/** Remember that this mountain was opened today, so its saved map is kept until the day ends, and when, so a pass
+ *  holder's phone keeps the mountains opened last. */
 function markOpened(id) {
   const today = localDay(Date.now()), was = prefs.get('openedMaps', {});
   prefs.set('openedMaps', { ...Object.fromEntries(Object.entries(was).filter(([, d]) => d === today)), [id]: today });
+  prefs.set('recentMaps', { ...prefs.get('recentMaps', {}), [id]: Date.now() });
 }
-/** Without a pass, remove maps opened on earlier days. Only on a sure answer from the server (acct.passKnown). */
+/** Remove saved maps the rules no longer keep (staleMountains): without a pass those opened on earlier days, with one
+ *  all but the downloads and the few opened last. Only on a sure answer from the server (acct.passKnown). */
 async function tidyMaps() {
   if (typeof caches === 'undefined') return;
   try {
-    const cache = await caches.open(MAP_CACHE), keys = await cache.keys();
-    const byId = new Map();
-    for (const req of keys) { const id = mountainOfPath(new URL(req.url).pathname); if (id) (byId.get(id) || byId.set(id, []).get(id)).push(req); }
-    const stale = staleMountains({ cached: [...byId.keys()], opened: prefs.get('openedMaps', {}), today: localDay(Date.now()), pass: acct.hasPass(), keep: S.place ? [S.place.id] : [], known: acct.passKnown() });
-    for (const id of stale) { for (const req of byId.get(id)) await cache.delete(req); if (offlineMaps()[id]) setOfflineMap(id, null); }
+    const stale = await tidyCache(await caches.open(MAP_CACHE), prefs, { today: localDay(Date.now()), pass: acct.hasPass(), known: acct.passKnown(), keep: [S.place?.id, mapId].filter(Boolean), offline: Object.keys(offlineMaps()) });
+    for (const id of stale) if (offlineMaps()[id]) setOfflineMap(id, null);
   } catch { /* storage unavailable */ }
 }
 /** Delete one downloaded mountain from the phone. */
