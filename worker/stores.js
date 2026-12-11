@@ -438,7 +438,9 @@ export class Accounts extends DurableObject {
   googleConfirmDue(now = Date.now()) {
     const expired = this.one('SELECT COUNT(*) AS n FROM google_unconfirmed WHERE until <= ?', now).n;
     this.sql.exec('DELETE FROM google_unconfirmed WHERE until <= ?', now);
-    return { due: this.rows('SELECT token, plan FROM google_unconfirmed ORDER BY until LIMIT 100'), expired };
+    // 20 a day: each costs two outside requests (look-up, confirm), and the Workers Free plan allows about 50 per
+    // scheduled run, shared with the map-report digest and the other daily jobs
+    return { due: this.rows('SELECT token, plan FROM google_unconfirmed ORDER BY until LIMIT 20'), expired };
   }
 
   googleConfirmed(token) {

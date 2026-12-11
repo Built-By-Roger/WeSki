@@ -71,7 +71,7 @@ async function sendMail(env, to, mail, ctx, force = false) {
   }
   if (res.ok) { count('out:resend'); return true; }
   const why = await res.json().catch(() => null);
-  reportError(env, ctx, 'resend', 'refused', { status: res.status, code: why?.name || null, message: why?.message || null }, { force });
+  reportError(env, ctx, 'resend', 'refused', { status: res.status, code: why?.name || null, message: why?.message || null }, { force: force || res.status !== 429 });
   return false;
 }
 
@@ -296,9 +296,11 @@ async function api(request, env, url, ctx) {
     if (found.error) return json({ error: found.error }, found.error === 'not_google' ? 400 : 503);
     const r = await accounts(env).googleFromApp(session(request), googleEventId(found.record), found.record);
     // delivered: tell Google, or it refunds the purchase after three days
-    if (r.ok && !found.record.done && !found.record.revoked) {
-      const job = confirmPlay(env, ctx, found.record, b.token)
-        .then((ok) => ok || accounts(env).googleUnconfirmed(b.token, found.record.plan, found.record.starts + CONFIRM_WINDOW_MS));
+    if (r.ok) {
+      const settled = found.record.done || found.record.revoked;
+      const job = (settled ? Promise.resolve(true) : confirmPlay(env, ctx, found.record, b.token))
+        .then((ok) => (ok ? accounts(env).googleConfirmed(b.token)
+          : accounts(env).googleUnconfirmed(b.token, found.record.plan, found.record.starts + CONFIRM_WINDOW_MS)));
       if (ctx?.waitUntil) ctx.waitUntil(job); else await job;
     }
     return json(r, r.ok ? 200 : r.error === 'signed_out' ? 401 : 409);

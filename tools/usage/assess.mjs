@@ -114,13 +114,13 @@ export function advice(a, today) {
 
 const LOGS = 'Cloudflare dashboard > Workers & Pages > skiwithme > Logs';
 export const FAILURES = {
-  'err:paddle': { name: 'Paddle purchase messages refused or not applied', next: `Search the Worker's logs (${LOGS}) for "paddle failed". "bad signature": PADDLE_WEBHOOK_SECRET no longer matches the notification destination in Paddle. "unknown price": add the price to PADDLE_PRICES. "address not allowed" now and then is someone probing the address; many a day, or "address list unavailable", means Paddle changed its addresses. Paddle sends refused messages again; once fixed, check Paddle > Developer tools > Notifications and replay any that still failed.` },
-  'err:resend': { name: 'Emails refused by Resend (sign-in codes, renewal reminders, new-device notices)', next: `Search the Worker's logs (${LOGS}) for "resend failed": the HTTP status and Resend's error name say why (an expired API key, the sending domain no longer verified, the monthly or daily allowance used up). While this lasts nobody can sign in or buy.` },
-  'err:google': { name: 'Google Play purchase confirmations failed', next: `Search the Worker's logs (${LOGS}) for "google failed". Google refunds a purchase nobody confirmed within three days; the daily job tries again until then. A 401 or 403 means the GOOGLE_PLAY_KEY service account lost its Play Console permissions. "confirmation window passed" means a customer was refunded by Google.` },
-  'err:digest': { name: 'The daily map-report email job failed', next: `Search the Worker's logs (${LOGS}) for "digest failed".` },
-  'no:digest': { name: 'The daily map-report email job has not finished for over 36 hours', next: `Check the Worker's Cron Triggers and logs (${LOGS}) around 11:23 UTC.` },
+  'err:paddle': { short: 'Paddle', name: 'Paddle purchase messages refused or not applied', next: `Search the Worker's logs (${LOGS}) for "paddle failed". "bad signature": PADDLE_WEBHOOK_SECRET no longer matches the notification destination in Paddle. "unknown price": add the price to PADDLE_PRICES. "address not allowed" now and then is someone probing the address; many a day, or "address list unavailable", means Paddle changed its addresses. Paddle sends refused messages again; once fixed, check Paddle > Developer tools > Notifications and replay any that still failed.` },
+  'err:resend': { short: 'Resend emails', name: 'Emails refused by Resend (sign-in codes, renewal reminders, new-device notices)', next: `Search the Worker's logs (${LOGS}) for "resend failed": the HTTP status and Resend's error name say why (an expired API key, the sending domain no longer verified, the monthly or daily allowance used up). While this lasts nobody can sign in or buy.` },
+  'err:google': { short: 'Google Play', name: 'Google Play purchase confirmations failed', next: `Search the Worker's logs (${LOGS}) for "google failed". Google refunds a purchase nobody confirmed within three days; the daily job tries again until then. A 401 or 403 means the GOOGLE_PLAY_KEY service account lost its Play Console permissions. "confirmation window passed" means a customer was refunded by Google.` },
+  'err:digest': { short: 'map-report email', name: 'The daily map-report email job failed', next: `Search the Worker's logs (${LOGS}) for "digest failed".` },
+  'no:digest': { short: 'map-report email stalled', name: 'The daily map-report email job has not finished for over 36 hours', next: `Check the Worker's Cron Triggers and logs (${LOGS}) around 11:23 UTC.` },
 };
-const failureOf = ([k, n]) => ({ k, n, ...(FAILURES[k] || { name: k, next: `Search the Worker's logs (${LOGS}).` }) });
+const failureOf = ([k, n]) => ({ k, n, ...(FAILURES[k] || { short: k, name: k, next: `Search the Worker's logs (${LOGS}).` }) });
 
 /**
  * Assess every limit of a plan. `data` = {series: {limitId: points}, missing: {limitId: why}, selfCount, notes,

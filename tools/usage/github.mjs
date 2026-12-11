@@ -23,10 +23,11 @@ async function openIssue(gh, label) {
   return (list || []).find((i) => !i.pull_request) || null;
 }
 
+export const TITLE_MAX = 250;
 const titleOf = (r) => {
   const top = r.rows.filter((x) => x.level === r.level)[0];
-  const failed = r.failures?.length ? ` (failed: ${r.failures.map((f) => f.name).join('; ')})` : '';
-  return `Usage alert: ${LEVELS_TEXT[r.level]}${failed || (top ? ` (${top.name}: ${Math.round(top.pct)}%)` : r.blind ? ' (some figures cannot be read)' : '')}`;
+  const failed = r.failures?.length ? ` (failed: ${r.failures.map((f) => f.short || f.name).join(', ')})` : '';
+  return `Usage alert: ${LEVELS_TEXT[r.level]}${failed || (top ? ` (${top.name}: ${Math.round(top.pct)}%)` : r.blind ? ' (some figures cannot be read)' : '')}`.slice(0, TITLE_MAX);
 };
 
 /**

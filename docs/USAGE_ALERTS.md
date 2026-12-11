@@ -149,10 +149,13 @@ the first day with no failure. This needs step 3 above (`USAGE_SECRET`): without
 - A purchase with an unknown price is answered 500 and **not recorded**, so Paddle sends it again (Paddle retries
   failed deliveries for a while) and it is applied once the price is added to `PADDLE_PRICES`. Paddle also shows it as
   failing under Developer tools → Notifications, where it can be replayed.
+- Keep retired Paddle price ids in `PADDLE_PRICES`: a renewal or cancellation for a subscriber still on an old price
+  would otherwise be answered 500 and raise this alert every day.
 - A Google Play purchase whose confirmation fails is kept in the Accounts store (`google_unconfirmed`: purchase
   token, plan, Google's deadline) and the daily job (11:23 UTC) asks Google again until it is confirmed, Google no
-  longer lists it, or three days from the purchase pass (Google then refunds it, and `err:google` says so).
-- Failures that only a real Paddle message, Google or the daily job can cause (an unknown price or unreadable body after a good signature, a Google confirmation, the daily jobs) are written to the store at once, so a Worker copy that shuts down does not lose them. Failures anyone could set off with a request (refusals before the signature check, a sign-in email Resend refuses) go with the ordinary count, written at most once a minute, so junk requests cannot cause one storage write each.
+  longer lists it, or three days from the purchase pass (Google then refunds it, and `err:google` says so). The app sending the purchase again also confirms it. The daily job asks about at most 20 a day (two
+  outside requests each; the Workers Free plan allows about 50 per scheduled run).
+- Failures that only a real Paddle message, Google or the daily job can cause (an unknown price or unreadable body after a good signature, a Google confirmation, the daily jobs, a Resend refusal other than "too many requests") are written to the store at once, so a Worker copy that shuts down does not lose them. Failures anyone could set off with a request (refusals before the signature check, Resend's "too many requests" or no answer for a sign-in email) go with the ordinary count, written at most once a minute, so junk requests cannot cause one storage write each.
 - Not added: the failure counts in the daily map-report email (the usage-alert issue already emails the owners).
 
 ## Files

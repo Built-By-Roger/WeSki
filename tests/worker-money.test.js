@@ -7,12 +7,14 @@ vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, e
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
 vi.mock('../worker/paddleips.js', () => ({ paddleIps: vi.fn(async () => ['paddle']), ipAllowed: (ip) => ip === '1.2.3.4' }));
 vi.mock('../worker/google.js', async (orig) => ({ ...(await orig()), lookUp: vi.fn(), confirm: vi.fn() }));
+vi.mock('../worker/digest.js', async (orig) => ({ ...(await orig()), runDigest: vi.fn(async () => ({ sent: 0 })) }));
 
 const mod = await import('../worker/index.js');
 const worker = mod.default;
 const { paddleIps } = await import('../worker/paddleips.js');
 const google = await import('../worker/google.js');
 const { flush } = await import('../worker/usage.js');
+const digest = await import('../worker/digest.js');
 
 const SECRET = 'whsec_test';
 const PRICES = JSON.stringify({ pri_day: 'day' });
@@ -102,6 +104,13 @@ describe('sign-in emails (#316)', () => {
     expect(text).toContain('validation_error');
     expect(text).not.toContain('ski@example.com');
     expect(text).not.toContain('123456');
+    expect(f.counted('err:resend')).toBe(1);
+  });
+
+  it('Resend\'s "too many requests" goes with the batched count, written at the next flush', async () => {
+    const f = fakeEnv({ env: mail, answers: { startLogin: { token: 'a'.repeat(64), code: '123456' } } });
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ name: 'rate_limit_exceeded' }), { status: 429 }));
+    expect((await start(f)).status).toBe(502);
     expect(f.usage).toEqual([]);
     flush(f.env, null, { force: true });
     expect(f.counted('err:resend')).toBe(1);
@@ -135,6 +144,33 @@ describe('Google Play confirmations (#316)', () => {
     expect(f.calls.find((c) => c[0] === 'googleUnconfirmed')).toEqual(['googleUnconfirmed', TOKEN, 'day', record.starts + google.CONFIRM_WINDOW_MS]);
   });
 
+  const sendPurchase = (f) => call(f.env, '/api/google/purchase', { method: 'POST', body: JSON.stringify({ plan: 'day', token: TOKEN }) });
+
+  it('a purchase the app confirms later, or one already confirmed, is taken off the retry list', async () => {
+    const f = fakeEnv({ env: { GOOGLE_PLAY_KEY: '{}' } });
+    google.confirm.mockClear();
+    google.lookUp.mockResolvedValueOnce({ record });
+    google.confirm.mockResolvedValueOnce(true);
+    expect((await sendPurchase(f)).status).toBe(200);
+    google.lookUp.mockResolvedValueOnce({ record: { ...record, done: true } });
+    expect((await sendPurchase(f)).status).toBe(200);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(google.confirm).toHaveBeenCalledTimes(1);
+    expect(f.calls.filter((c) => c[0] === 'googleConfirmed')).toEqual([['googleConfirmed', TOKEN], ['googleConfirmed', TOKEN]]);
+    expect(f.calls.map((c) => c[0])).not.toContain('googleUnconfirmed');
+    expect(f.counted('err:google')).toBe(0);
+    google.confirm.mockReset();
+  });
+
+  it('the daily job keeps a purchase it could not look up for the next day', async () => {
+    const f = fakeEnv({ answers: { googleConfirmDue: { due: [{ token: 'tok-d', plan: 'day' }], expired: 0 } } });
+    google.lookUp.mockResolvedValueOnce({ error: 'google' });
+    expect(await mod.retryGoogleConfirm({ ...f.env, GOOGLE_PLAY_KEY: '{}' }, ctx, Date.now())).toBe(0);
+    expect(logged()).toContain('look-up failed');
+    expect(f.calls.map((c) => c[0])).not.toContain('googleConfirmed');
+    expect(f.counted('err:google')).toBe(1);
+  });
+
   it('the daily job confirms again, forgets what worked or Google no longer sells, and reports a passed window', async () => {
     const f = fakeEnv({ answers: { googleConfirmDue: { due: [{ token: 'tok-a', plan: 'day' }, { token: 'tok-b', plan: 'day' }, { token: 'tok-c', plan: 'week' }], expired: 1 } } });
     google.lookUp.mockImplementation(async (env, plan, token) => (token === 'tok-c' ? { error: 'not_google' } : { record }));
@@ -145,5 +181,48 @@ describe('Google Play confirmations (#316)', () => {
     expect(f.counted('err:google')).toBe(2);
     google.lookUp.mockReset();
     google.confirm.mockReset();
+  });
+});
+
+describe('the daily job (#316)', () => {
+  const run = async (f) => {
+    const jobs = [];
+    const jobCtx = { waitUntil: (p) => jobs.push(p) };
+    await worker.scheduled({ cron: digest.DIGEST_CRON, scheduledTime: Date.now() }, f.env, jobCtx);
+    while (jobs.length) await jobs.shift();
+  };
+  const daily = (answers = {}, env = {}) => fakeEnv({
+    env: { GOOGLE_PLAY_KEY: '{}', ...env },
+    answers: { googleDue: [], googleConfirmDue: { due: [{ token: 'tok-x', plan: 'day' }], expired: 0 }, claimReminders: [], ...answers },
+  });
+  beforeEach(() => flush(fakeEnv().env, null, { force: true }));
+  afterEach(() => { google.lookUp.mockReset(); google.confirm.mockReset(); });
+
+  it('retries Google confirmations, counts the finished digest and writes the counts once every job has ended', async () => {
+    const f = daily();
+    google.lookUp.mockResolvedValue({ record: { id: 'google:GPA.2', plan: 'day', starts: 1, ends: 2, done: false } });
+    google.confirm.mockResolvedValue(true);
+    await run(f);
+    expect(digest.runDigest).toHaveBeenCalled();
+    expect(f.calls.filter((c) => c[0] === 'googleConfirmed').map((c) => c[1])).toEqual(['tok-x']);
+    expect(f.usage).toEqual([{ 'ok:digest': 1 }]);
+  });
+
+  it('a failed digest counts err:digest and no finished run', async () => {
+    const f = daily({ googleConfirmDue: { due: [], expired: 0 } });
+    digest.runDigest.mockRejectedValueOnce(new Error('resorts unreadable'));
+    await run(f);
+    expect(logged()).toContain('digest failed');
+    expect(f.counted('err:digest')).toBe(1);
+    expect(f.counted('ok:digest')).toBe(0);
+  });
+
+  it('a renewal reminder Resend refuses is released for tomorrow, not marked as sent', async () => {
+    const reminder = { account: 'acc1', email: 'ski@example.com', plan: 'season', renews: Date.now() + 5 * 864e5, amount: 2499, currency: 'USD' };
+    const f = daily({ googleConfirmDue: { due: [], expired: 0 }, claimReminders: [reminder] }, { RESEND_API_KEY: 're_test', MAIL_FROM: 'x@y.z' });
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ name: 'validation_error' }), { status: 422 }));
+    await run(f);
+    expect(f.calls.find((c) => c[0] === 'releaseReminder')).toEqual(['releaseReminder', 'acc1', reminder.renews, 'season']);
+    expect(f.counted('err:resend')).toBe(1);
   });
 });

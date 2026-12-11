@@ -102,7 +102,8 @@ The prices live in one place: `PLANS` in `worker/accounts.js`. The pass sheet an
    price keeps its price id, so nothing else changes. If Paddle does not allow editing it, add a new price on the same
    product instead, archive the old one, and send the new price id (it is not secret): it goes into `PADDLE_PRICES`
    in `wrangler.assets.jsonc`. Existing yearly subscribers keep the price they signed up at unless Paddle is told
-   otherwise.
+   otherwise. Keep the old price id in `PADDLE_PRICES` too: a renewal or cancellation for a subscriber still on
+   it would otherwise be answered 500 and raise the usage alert every day (`docs/USAGE_ALERTS.md`).
 3. Check with a sandbox purchase that the checkout shows the new amount.
 
 ## Terms agreement

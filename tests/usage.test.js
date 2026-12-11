@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { assess, assessAll, report, readState, withoutState, gotWorse, trend, fmt, addDays } from '../tools/usage/assess.mjs';
 import { limitsFor, PLANS } from '../tools/usage/limits.mjs';
 import { fromCloudflare, fromWorker, r2Class } from '../tools/usage/collect.mjs';
-import { publishAlert, publishWeekly } from '../tools/usage/github.mjs';
+import { publishAlert, publishWeekly, TITLE_MAX } from '../tools/usage/github.mjs';
 import { routeKey, count, flush, usageResponse, mailResponse } from '../worker/usage.js';
 
 const lim = (plan, id) => limitsFor(plan).find((l) => l.id === id);
@@ -233,6 +233,8 @@ describe('reading Cloudflare', () => {
     expect(quiet.failures).toEqual([]);
     const neverRan = await fromWorker({ today: TODAY, app: 'https://x', secret: 'k', fetchFn: answer({ [y]: { 'req:api': 1 } }) });
     expect(neverRan.failures).toEqual([]);
+    const crashed = await fromWorker({ today: TODAY, app: 'https://x', secret: 'k', fetchFn: answer({ [before]: { 'ok:digest': 1 }, [y]: { 'err:digest': 1 } }) });
+    expect(crashed.failures).toEqual([['err:digest', 1]]);
   });
 });
 
@@ -258,9 +260,23 @@ describe('failures in the usage alert (#316)', () => {
     const { gh, issues } = fakeGitHub();
     const failed = assessAll({ ...quiet, failures: [['err:resend', 5]] }, { today: TODAY });
     expect((await publishAlert(gh, failed, report(failed))).action).toBe('opened');
-    expect(issues[0].title).toContain('failed: Emails refused by Resend');
+    expect(issues[0].title).toContain('failed: Resend emails');
     const fine = assessAll(quiet, { today: TODAY });
     expect((await publishAlert(gh, fine, report(fine))).action).toBe('closed');
+  });
+});
+
+describe('the usage-alert title (#316)', () => {
+  it('names every failure briefly and stays within GitHub\'s title limit, the detail going in the body', async () => {
+    const { gh, issues } = fakeGitHub();
+    const all = [['err:paddle', 1], ['err:resend', 1], ['err:google', 1], ['err:digest', 1], ['no:digest', 1]];
+    const r = assessAll({ series: { workers_requests: days(TODAY, 7, 1000, 0) }, failures: all }, { today: TODAY });
+    await publishAlert(gh, r, report(r));
+    expect(issues[0].title).toBe('Usage alert: Warning (failed: Paddle, Resend emails, Google Play, map-report email, map-report email stalled)');
+    expect(issues[0].body).toContain('Paddle purchase messages refused or not applied');
+    const many = assessAll({ series: { workers_requests: days(TODAY, 7, 1000, 0) }, failures: Array.from({ length: 40 }, (_, i) => [`err:new-kind-${i}`, 1]) }, { today: TODAY });
+    await publishAlert(gh, many, report(many));
+    expect(issues[0].title.length).toBeLessThanOrEqual(TITLE_MAX);
   });
 });
 

@@ -537,6 +537,15 @@ describe('Google Play purchases from the Android app (issue #265)', () => {
     a.googleConfirmed('token-new-0123456789');
     expect(a.googleConfirmDue(now)).toEqual({ due: [], expired: 0 });
   });
+
+  it('the daily retry asks about at most 20 purchases a run, soonest deadline first (#316)', () => {
+    const a = store();
+    const now = Date.now();
+    for (let i = 0; i < 25; i++) a.googleUnconfirmed(`token-${i}`, 'day', now + D - i);
+    const { due } = a.googleConfirmDue(now);
+    expect(due).toHaveLength(20);
+    expect(due[0].token).toBe('token-24');
+  });
 });
 
 describe('renewal reminders (#118)', () => {
