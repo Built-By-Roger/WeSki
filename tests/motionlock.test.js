@@ -110,6 +110,37 @@ describe('motion lock', () => {
     expect(out[9]).toBe(true);
   });
 
+  it.each([5, 2])('standing still with no phone speed and 3-4 m of GPS wobble unlocks (accuracy %i m)', (acc) => {
+    const lock = new MotionLock([lift]);
+    const a = run([[10, 0, 8]], { lock, gpsSpeed: false, acc });
+    expect(lock.locked).toBe(true);
+    const out = [];
+    for (let i = 1; i <= 60; i++) {
+      const x = a.x + 2 * Math.cos(2 * i), y = a.y + 2 * Math.sin(2 * i);
+      lock.update({ t: a.t + i * 1000, x, y, z: slope(x, y), speed: null, acc, inBounds: true, onLift: false });
+      out.push(lock.locked);
+    }
+    expect(out[7]).toBe(false);
+    expect(out.slice(7).some(Boolean)).toBe(false);
+  });
+
+  it('slowing to 2 m/s with no phone speed stays locked', () => {
+    const { out } = run([[6, 0, 8], [20, 0, 2]], { gpsSpeed: false });
+    expect(out.at(-1)).toBe(true);
+  });
+
+  it('a fast fix, a 20 s gap, then a fast fix waits the 3 s again', () => {
+    const lock = new MotionLock([lift]);
+    const fix = (t, y) => lock.update({ t, x: 0, y, z: slope(0, y), speed: 8, acc: 5, inBounds: true, onLift: false });
+    fix(1e6, 0);
+    fix(1e6 + 20000, 160);
+    expect(lock.locked).toBe(false);
+    fix(1e6 + 22000, 176);
+    expect(lock.locked).toBe(false);
+    fix(1e6 + 23000, 184);
+    expect(lock.locked).toBe(true);
+  });
+
   it('the passenger slider keeps it unlocked for 10 minutes, then the rule applies again', () => {
     const lock = new MotionLock([lift]);
     const a = run([[10, 0, 8]], { lock, y: 0 });
