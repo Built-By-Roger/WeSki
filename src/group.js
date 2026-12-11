@@ -8,12 +8,19 @@ export async function createGroup() {
 
 const KEYS = 'weski:groupkeys';
 const KEEP_MS = 2 * 24 * 60 * 60 * 1000;
-function keys() { try { return JSON.parse(localStorage.getItem(KEYS)) || {}; } catch { return {}; } }
+function saveKeys(all) { try { localStorage.setItem(KEYS, JSON.stringify(all)); } catch { /* private mode */ } }
+function keys() {
+  let all;
+  try { all = JSON.parse(localStorage.getItem(KEYS)) || {}; } catch { return {}; }
+  const now = Date.now(), old = Object.keys(all).filter((c) => !(now - all[c]?.at < KEEP_MS));
+  for (const c of old) delete all[c];
+  if (old.length) saveKeys(all);
+  return all;
+}
 function keepKey(code, me) {
-  const all = keys(), now = Date.now();
-  for (const c of Object.keys(all)) if (!(now - all[c].at < KEEP_MS)) delete all[c];
-  if (me) all[code] = { ...me, at: now }; else delete all[code];
-  try { localStorage.setItem(KEYS, JSON.stringify(all)); } catch { /* private mode */ }
+  const all = keys();
+  if (me) all[code] = { ...me, at: Date.now() }; else delete all[code];
+  saveKeys(all);
 }
 
 export class GroupClient {
@@ -48,6 +55,7 @@ export class GroupClient {
     this.ws = ws;
     ws.onopen = () => {
       this.retry = 0;
+      this.kept = false;
       this.send({ ...this.hello(), resort: this.resort });
       // Restore our sharing choice after a reconnect, and re-send the latest fix.
       if (this.sharing) {
@@ -62,6 +70,7 @@ export class GroupClient {
       let m;
       try { m = JSON.parse(ev.data); } catch { return; }
       if (m.t === 'state') {
+        if (this.me && !this.kept) { this.kept = true; keepKey(this.code, this.me); }
         this.skew = Date.now() - m.now; // compare server timestamps against this phone's clock
         this.h.state?.(m);
       } else if (m.t === 'closed') this.end('closed');

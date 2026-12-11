@@ -276,14 +276,17 @@ The group code is the only key to a group (#223, 2026-11-30):
 - One connection can be only one member, and one connection may send at most 20 messages in 10 seconds (the app sends
   a position at most every 4 seconds); more are dropped.
 - Member keys (2026-12-11): on joining, the server gives each member a random key, kept in the group's room (wiped with
-  it) and on the phone (`weski:groupkeys` in the browser's storage, dropped when the group ends or after two days). The
-  phone sends it back when it reconnects; a phone without the right key joins as a new member. A connection sees the
-  group only after joining, and one that does not join within 10 seconds is closed. Phones on an app from before this
-  have no key and join as before.
+  it) and on the phone (`weski:groupkeys` in the browser's storage). The phone drops it when it leaves or the group
+  ends, and two days after it last joined that group with it. The phone sends it back when it reconnects; a phone
+  without the right key joins as a new member. A connection sees the group only after joining, one that does not join
+  within 10 seconds is closed, and a group holds at most 40 connections (when full, the oldest connection that has not
+  joined is closed). Phones on older app versions have no key and keep today's way of joining until they update; after
+  updating, a phone already in a group comes back into it as a new member, with a key.
 - Member reports: each member can report up to 20 people in a group. A group emails at most 20 reports a day one by
   one; later reports that day are kept in the group's room (the same content as the email, at most 200, then only a
-  count) and emailed together the next day (UTC) or when the group ends, whichever is first; they are deleted once
-  that email has gone. The room also keeps a count of today's reports, and who reported whom for at most 40 people.
+  count) and emailed together at the next midnight UTC or when the group ends, whichever is first. They are deleted
+  once that email has gone; if it fails, they are kept (also after the group ends) and the email is tried again every
+  hour. The room also keeps a count of today's reports, and who reported whom for at most 40 people.
 - Not done: codes are still 6 characters.
 
 ## App Store labels, privacy manifest and licence text (2026-12-11, #329)

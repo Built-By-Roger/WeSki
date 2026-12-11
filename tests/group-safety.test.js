@@ -96,16 +96,29 @@ describe('member keys', () => {
     expect(applyMessage(room, other.join, { t: 'remove', id: 'owner0001' }, 2).error).toBe('not_owner');
   });
 
-  it('a phone on an older app, with no key, joins and rejoins as before, and as a new member once the id has a key', () => {
+  it('a phone on an older app, with no key, joins and rejoins as before', () => {
     const room = newRoom('ABCDEF', 0);
     expect(join(room, 'member001')).toEqual({ changed: true, join: 'member001' });
     expect(join(room, 'member001')).toEqual({ changed: true, join: 'member001' });
-    const upgraded = join(room, 'member001', '');
-    expect(upgraded).toMatchObject({ join: 'member001', key: expect.any(String) });
-    const old = join(room, 'member001');
-    expect(old.join).not.toBe('member001');
-    expect(old.key).toBeUndefined();
-    expect(room.members.member001.key).toBe(upgraded.key);
+    expect(room.members.member001.key).toBeUndefined();
+  });
+
+  it('a phone with keys cannot take over the id of a member who has no key, the creator included', () => {
+    const room = newRoom('ABCDEF', 0);
+    join(room, 'owner0001');
+    join(room, 'member001');
+    const before = structuredClone(room.members);
+    for (const id of ['owner0001', 'member001']) {
+      const res = join(room, id, '');
+      expect(res.join).not.toBe(id);
+      expect(res.key).toMatch(/^[0-9a-f]{32}$/);
+      expect(applyMessage(room, res.join, { t: 'close' }, 2).error).toBe('not_owner');
+      expect(applyMessage(room, res.join, { t: 'remove', id: 'member001' }, 2).error).toBe('not_owner');
+    }
+    expect(room.owner).toBe('owner0001');
+    expect(room.members.owner0001).toEqual(before.owner0001);
+    expect(room.members.member001).toEqual(before.member001);
+    expect(join(room, 'owner0001')).toEqual({ changed: true, join: 'owner0001' });
   });
 
   it('a profile change on the joined connection needs no key, and keys never reach other phones', () => {

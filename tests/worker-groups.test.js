@@ -218,12 +218,20 @@ describe('group room: connections and member keys', () => {
     expect(a.closed).toBe(false);
   });
 
-  it('a room refuses connections beyond MAX_SOCKETS', async () => {
+  it('a full room closes the oldest connection that has not joined, never a member', async () => {
     const f = fakeRoom(), room = f.wake();
     await room.create('ABCDEF');
-    const all = Array.from({ length: MAX_SOCKETS + 1 }, () => { const ws = f.connect(room); room.admit(ws); return ws; });
-    expect(all.slice(0, MAX_SOCKETS).every((ws) => ws.closed === false)).toBe(true);
-    expect(all.at(-1).code).toBe(4009);
+    const a = f.connect(room);
+    room.admit(a);
+    await a.say({ t: 'hello', id: 'member-0001', name: 'Ann' });
+    const quiet = [];
+    for (let i = 0; i < MAX_SOCKETS - 1; i++) { await vi.advanceTimersByTimeAsync(10); const ws = f.connect(room); room.admit(ws); quiet.push(ws); }
+    expect(quiet.every((ws) => !ws.closed)).toBe(true);
+    const late = f.connect(room);
+    room.admit(late);
+    expect(quiet[0].code).toBe(4009);
+    expect(late.closed).toBe(false);
+    expect(a.closed).toBe(false);
   });
 
   it('the joining phone alone is sent its member key, and a wrong key joins as someone else', async () => {
@@ -312,6 +320,22 @@ describe('group room: member reports past the daily email limit', () => {
     expect(last.subject).toContain(`${HELD_MAX + 1} kept`);
     expect(last.text).toContain(`And ${HELD_MAX + 1 - HELD_LISTED} more.`);
     expect(last.text.split('----')).toHaveLength(HELD_LISTED + 2);
+    expect(f.stored.size).toBe(0);
+  });
+
+  it('a group that ends while the email of its kept reports fails keeps them and tries again', async () => {
+    const f = fakeRoom(), room = f.wake(true);
+    await room.create('ABCDEF');
+    const owner = await fill(f, room, REPORTS_PER_DAY + 1);
+    fail = true;
+    await owner.say({ t: 'close' });
+    expect(f.stored.has('room')).toBe(false);
+    expect(held(f)).toHaveLength(1);
+    expect(f.log.alarm).toBe(Date.now() + 60 * 60 * 1000);
+    fail = false;
+    vi.setSystemTime(f.log.alarm);
+    await f.wake(true).alarm();
+    expect(sent.at(-1).subject).toContain('1 kept');
     expect(f.stored.size).toBe(0);
   });
 });

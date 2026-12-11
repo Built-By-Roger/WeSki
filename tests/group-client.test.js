@@ -47,4 +47,20 @@ describe('group client member key', () => {
     expect(b.me).toBe(null);
     expect(b.id).toBe('phone-0001');
   });
+
+  it('refreshes the key each time the group answers, and drops keys not used for two days', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(1_000_000);
+    store.set('weski:groupkeys', JSON.stringify({ ABCDEF: { id: 'phone-0001', key: 'k1', at: 1_000_000 }, OLDONE: { id: 'x', key: 'k0', at: 1_000_000 - 2 * 3600 * 1000 } }));
+    vi.setSystemTime(1_000_000 + 47 * 3600 * 1000);
+    const a = new GroupClient('ABCDEF', profile, {});
+    expect(Object.keys(JSON.parse(store.get('weski:groupkeys')))).toEqual(['ABCDEF']);
+    FakeSocket.all[0].onopen();
+    FakeSocket.all[0].hear({ t: 'state', now: Date.now(), members: [] });
+    expect(JSON.parse(store.get('weski:groupkeys')).ABCDEF.at).toBe(Date.now());
+    a.stop();
+    vi.setSystemTime(Date.now() + 47 * 3600 * 1000);
+    expect(new GroupClient('ABCDEF', profile, {}).me).toMatchObject({ key: 'k1' });
+    vi.useRealTimers();
+  });
 });

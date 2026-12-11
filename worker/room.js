@@ -76,7 +76,7 @@ export function reportNoticeEmail(code) {
   return {
     subject: `Group member reports: ${code} (daily limit reached)`,
     text: [`Group ${code} has sent ${REPORTS_PER_DAY} member reports today.`, '',
-      'Further reports from this group are kept with the group and emailed together when the group ends.'].join('\n'),
+      'Further reports from this group today are kept and emailed together at the next midnight UTC, or when the group ends if that comes first.'].join('\n'),
   };
 }
 
@@ -107,7 +107,7 @@ export function applyMessage(room, memberId, msg, now) {
     // removed by the group's creator: the same phone may not come back into this group
     if ((room.removed || []).includes(id)) return { error: 'removed', message: 'The group creator removed you from this group.', close: true, closeCode: 5 };
     let existing = room.members[id];
-    if (!memberId && existing?.key && msg.key !== existing.key) { id = token(); existing = undefined; }
+    if (!memberId && existing && (existing.key ? msg.key !== existing.key : typeof msg.key === 'string')) { id = token(); existing = undefined; }
     const key = existing?.key || (!memberId && typeof msg.key === 'string' ? token() : null);
     // A display name is optional: without one you are "Skier 1", "Skier 2"…
     let name = (rude(msg.name) ? '' : clean(msg.name, 20)) || (existing && /^Skier \d+$/.test(existing.name) ? existing.name : '');

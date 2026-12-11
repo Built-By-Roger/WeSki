@@ -519,6 +519,8 @@ function serveStatic(request, url) {
   return new Response(request.method === 'HEAD' ? null : file.body, { headers });
 }
 
+const RETRY_MS = 60 * 60 * 1000;
+
 export class GroupRoom extends DurableObject {
   async load() {
     if (this.room === undefined) { this.room = (await this.ctx.storage.get('room')) || null; this.savedTouched = this.room?.touched; }
@@ -546,7 +548,7 @@ export class GroupRoom extends DurableObject {
 
   /** The group is over (closed by its creator, or idle for IDLE_MS): tell everyone, wipe all stored locations. */
   async wipe(reason) {
-    await this.flush();
+    const sent = await this.flush(), extra = this.room?.heldExtra || 0;
     const bye = JSON.stringify({ t: 'closed' });
     for (const s of this.ctx.getWebSockets()) {
       try { s.send(bye); s.close(4001, reason); } catch { /* ignore */ }
@@ -554,17 +556,21 @@ export class GroupRoom extends DurableObject {
     clearTimeout(this.saveTimer); clearTimeout(this.sendTimer);
     this.saveTimer = this.sendTimer = null;
     this.room = null;
-    await this.ctx.storage.deleteAll();
+    if (sent) return this.ctx.storage.deleteAll();
+    await this.ctx.storage.delete('room');
+    if (extra) await this.ctx.storage.put('heldExtra', extra);
+    await this.ctx.storage.setAlarm(Date.now() + RETRY_MS);
   }
 
   async flush() {
     const held = await this.ctx.storage.list({ prefix: 'held:' });
-    if (!held.size && !this.room.heldExtra) return true;
-    const env = this.env;
-    if (!env?.RESEND_API_KEY || !env?.MAIL_FROM) return false;
-    if (!(await sendMail(env, REPORTS_TO, heldReportsEmail(this.room.code, [...held.values()], this.room.heldExtra), this.ctx))) return false;
-    await this.ctx.storage.delete([...held.keys()]);
-    this.room.heldExtra = 0;
+    const extra = this.room ? this.room.heldExtra || 0 : (await this.ctx.storage.get('heldExtra')) || 0;
+    if (!held.size && !extra) return true;
+    const env = this.env, list = [...held.values()];
+    if (env?.RESEND_API_KEY && env?.MAIL_FROM
+      && !(await sendMail(env, REPORTS_TO, heldReportsEmail(this.room?.code || list[0]?.code, list, extra), this.ctx))) return false;
+    await this.ctx.storage.delete([...held.keys(), 'heldExtra']);
+    if (this.room) this.room.heldExtra = 0;
     return true;
   }
 
@@ -607,8 +613,12 @@ export class GroupRoom extends DurableObject {
 
   admit(ws) {
     ws.serializeAttachment({ at: Date.now() });
-    if (this.sweep() > MAX_SOCKETS) ws.close(4009, 'busy');
-    else setTimeout(() => this.sweep(), HELLO_MS);
+    if (this.sweep() > MAX_SOCKETS) {
+      const at = (s) => s.deserializeAttachment()?.at ?? 0;
+      const quiet = this.ctx.getWebSockets().filter((s) => s !== ws && !s.deserializeAttachment()?.id).sort((a, b) => at(a) - at(b))[0];
+      (quiet || ws).close(4009, 'busy');
+    }
+    setTimeout(() => this.sweep(), HELLO_MS);
   }
 
   sweep(now = Date.now()) {
@@ -701,11 +711,14 @@ export class GroupRoom extends DurableObject {
    *  TOUCH_SAVE_MS), so a room still in memory is checked against its real activity time and waits out the rest. */
   async alarm() {
     const room = await this.load();
-    if (!room) return;
+    if (!room) {
+      if (!(await this.flush())) await this.ctx.storage.setAlarm(Date.now() + RETRY_MS);
+      return;
+    }
     const now = Date.now(), due = room.touched + IDLE_MS;
     if (now >= due) return this.wipe('expired');
     if (room.heldDue && now >= room.heldDue) {
-      room.heldDue = (await this.flush()) ? null : now + 60 * 60 * 1000;
+      room.heldDue = (await this.flush()) ? null : now + RETRY_MS;
       return this.save();
     }
     await this.ctx.storage.setAlarm(Math.min(due, room.heldDue ?? Infinity));
