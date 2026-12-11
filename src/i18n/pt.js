@@ -805,4 +805,8 @@ export default {
   1810: "Sou passageiro, não estou esquiando nem praticando snowboard",
   1811: "Deslize para desbloquear",
   1812: "Desbloqueado por 10 minutos.",
+  1813: "Ainda sem localização",
+  1814: "Longe da montanha",
+  1815: "Registo iniciado no relógio.",
+  1816: "Registo terminado no relógio.",
 };

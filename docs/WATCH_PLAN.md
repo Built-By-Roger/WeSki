@@ -1,8 +1,37 @@
 # Apple Watch edition: the plan
 
-Started 2026-12-11 (issue #312, Connor). Status: **plan only, nothing built yet.** This page says what the watch app
-does, how it works, how it talks to the iPhone app, and how each step is tested. It is meant to change as we learn:
-edit it in the same pull request as the work it describes.
+Started 2026-12-11 (issue #312, Connor). Status: **first cut built on 2026-12-10 (Zach's session, on this branch),
+never tried on a real iPhone or Apple Watch.** It covers phase 0, phase 1, and Friends and Meet up from phase 2 (the
+smaller first release Zach suggested on #312). See "What is built" below. This page says what the watch app does, how
+it works, how it talks to the iPhone app, and how each step is tested. It is meant to change as we learn: edit it in the
+same pull request as the work it describes.
+
+## What is built (2026-12-10)
+
+| Part | Where | Checked how |
+| --- | --- | --- |
+| Message shapes: snapshot (resort, run or lift with its rating colour, speed, today's stats, friends with distance, compass bearing and what they are doing, meeting point, directions' next step, emergency numbers and position), size cap, checked watch commands, `WatchBridge` (sends only to a paired watch with the app, at most every 2 s, skips repeats, heartbeat every 30 s) | `src/watchlink.js` | `tests/watchlink.test.js` (18 tests, incl. real emergency numbers for Stowe and Zermatt) |
+| The app builds the snapshot and obeys watch buttons (start, end and save, go to a friend, go to the meeting point, end directions) | `src/main.js`, "Apple Watch" block before `tick()`; `ios-beta/native.js` sets `window.SkiWithMeWatch` (iPhone app only) | `npm test`, lint, ios-prepare simulated; the website and Android never set `window.SkiWithMeWatch`, so nothing runs there |
+| iPhone plugin: WatchConnectivity, application context plus an instant message when the watch screen is open, presses kept until JavaScript listens, the newest snapshot kept until the session is ready | `ios-beta/watch/phone/SkiWithMeWatchPlugin.swift` (also `MainViewController`, which registers it) | builds only on the Mac runner (workflow below) |
+| Watch app: Now (resort, run with rating chip, speed, vertical, Start tracking or End & save with a confirmation, SOS button, directions card with End), Today, Friends (meeting point first, then friends nearest first, arrow north-up, tap for "Go to …"), Emergency (patrol and general numbers that dial from the watch, position, a fallback 911/112 screen before any snapshot); one big screen only while the phone's motion lock is on; wrist taps when directions start, change step and arrive | `ios-beta/watch/app/` | type-checked against the Mac SDK with stand-ins; built and screenshotted in CI |
+| Watch-face widget (circular, rectangular, inline, corner): today's vertical while tracking, live friends in a group, else the app's name | `ios-beta/watch/widget/`, `ios-beta/watch/shared/WidgetText.swift` | built in CI |
+| Adding both targets to the generated Xcode project (embed steps, same version and build number as the iPhone app, icon from the logo) | `ios-beta/watch/add_watch.py`, called by `configure.py` when `SKIWITHME_WATCH=1` | `ios-beta/test_add_watch.py` against a saved copy of Capacitor 8's project (`watch/testdata/`): every reference resolves, files go to the right targets |
+| CI | `.github/workflows/watch-build.yml` (pull requests touching `ios-beta/` or `src/watchlink.js`): device and simulator builds, checks the watch app and widget are embedded, screenshots of each watch screen with made-up data (`-demo 1 -page N`) and of the iPhone app starting; `ios-beta.yml` adds the watch only when `vars.WATCH_IN_TESTFLIGHT == 'true'` | artifact "SkiWithMe-watch" on the run |
+
+Not built yet: wrist taps *before* a turn (needs the distance to the next turn from the phone), lift waits on the watch,
+phase 3, Live Activity, watch-screen translations (the watch's own labels are English; text the phone sends is
+translated), and a watch-side unit test target.
+
+### Before the watch can go to TestFlight (Connor, in the Apple developer website)
+
+1. Register two App IDs: `app.builtbyroger.skiwithme.watchkitapp` and `app.builtbyroger.skiwithme.watchkitapp.widget`
+   (automatic signing did not register them on Zach's earlier watch project).
+2. Create the app group `group.app.builtbyroger.skiwithme` and turn on App Groups with it for both new App IDs (the
+   widget reads the watch app's last snapshot through it). The iPhone app's own App ID does not need it.
+3. Make an App Store distribution profile for each of the two, and add them as repository secrets
+   `IOS_WATCH_PROFILE_BASE64` and `IOS_WATCH_WIDGET_PROFILE_BASE64` (base64, like `IOS_PROFILE_BASE64`).
+4. Set the repository variable `WATCH_IN_TESTFLIGHT` to `true`. The next merge to `main` then signs all three targets
+   and uploads them in one build. To take the watch out again, set it to anything else.
 
 ## The idea in one paragraph
 
@@ -51,8 +80,10 @@ tested once.
 
 ### How the watch talks to the iPhone
 
-Apple's WatchConnectivity framework, reached from our JavaScript through a Capacitor plugin. The candidate is
-`@capgo/capacitor-watch` (two-way messages, "application context" that always holds the latest state, queued
+**Built (2026-12-10): our own small plugin instead** (`ios-beta/watch/phone/SkiWithMeWatchPlugin.swift`, about 120
+lines, with both sides of the link written by us and no new dependency or Swift package in the watch target). The text
+below was the plan before that. Apple's WatchConnectivity framework, reached from our JavaScript through a Capacitor
+plugin. The candidate was `@capgo/capacitor-watch` (two-way messages, "application context" that always holds the latest state, queued
 transfers, request and reply). Its major version follows Capacitor's, the same vendor as our purchases plugin
 (`@capgo/native-purchases`), and its watch side is a small Swift library. Capacitor's own `@capacitor/watch` is marked
 experimental and unsupported, so it is the fallback, not the plan. **To check in phase 0:** that the plugin works with
@@ -152,6 +183,16 @@ Each phase is its own pull request into `main`, with its own TestFlight build tr
   Apple Watch. Nothing in this project has been tried on a real phone yet, so phase 0 is also the first real-device
   test of the iPhone app. A short tester checklist per phase goes in the pull request.
 - **Battery:** measure the iPhone's battery over a tracked day with and without the watch, and in phase 3 the watch's.
+
+## Lessons from Zach's earlier watch app (from #312), and where they stand
+
+Applied: a companion app that may also run alone (`WKRunsIndependentlyOfCompanionApp`), never watch-only; bundle ids
+registered by hand (step 1 above); nothing secret in application context (only the snapshot's plain text); no usage
+strings needed yet (the watch asks for no location or health data in this cut; when phase 3 does, they go in the
+watch's own Info.plist); presses queued until the link is ready; the widget reads the watch's own shared store;
+simulators picked by id in CI; one big number per screen, two taps at most, no paging while moving. Still to watch for:
+WebSockets on a real watch (TN3135) and `MAX_SESSIONS = 2` if the watch ever talks to the server itself (phase 3), and
+exactly one workout session (phase 3).
 
 ## Open questions for Connor and Zach
 

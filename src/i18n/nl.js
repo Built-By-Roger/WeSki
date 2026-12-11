@@ -805,4 +805,8 @@ export default {
   1810: "Ik ben passagier, ik ski of snowboard niet",
   1811: "Schuif om te ontgrendelen",
   1812: "10 minuten ontgrendeld.",
+  1813: "Nog geen locatie",
+  1814: "Niet op de berg",
+  1815: "Bijhouden gestart vanaf je horloge.",
+  1816: "Bijhouden gestopt vanaf je horloge.",
 };

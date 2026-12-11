@@ -1,0 +1,108 @@
+name: Apple Watch build
+# Builds the iPhone app with the Apple Watch app and its watch-face widget inside (#312, docs/WATCH_PLAN.md), for the
+# simulators and for real devices (unsigned), and keeps screenshots of the watch screens filled with made-up data
+# (WatchConnectivity does not work between simulators). Runs on pull requests that touch the watch or the phone side of
+# the link, so a broken watch app is caught here and never stops the iPhone beta (which leaves the watch out until
+# the repository variable WATCH_IN_TESTFLIGHT is "true"). Nothing is signed or uploaded.
+on:
+  pull_request:
+    paths:
+      - 'ios-beta/**'
+      - 'src/watchlink.js'
+      - '.github/workflows/watch-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: skiwithme-watch-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      SKIWITHME_WATCH: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Package the app and add the watch targets
+        run: |
+          npm ci --prefix ios-beta --no-audit --no-fund
+          node ios-beta/prepare.mjs
+          npm run build:assets
+          mv dist ios-beta/www
+          cd ios-beta
+          npx --no-install cap add ios
+          python3 -m venv "$RUNNER_TEMP/icon-tools"
+          "$RUNNER_TEMP/icon-tools/bin/pip" install Pillow
+          "$RUNNER_TEMP/icon-tools/bin/python" configure.py
+      - name: Build for iPhone and Apple Watch (devices, unsigned)
+        working-directory: ios-beta
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/device" CODE_SIGNING_ALLOWED=NO build
+          app="$RUNNER_TEMP/device/Build/Products/Release-iphoneos/App.app"
+          test -d "$app/Watch/SkiWithMeWatch.app" || { echo 'The watch app is not inside the iPhone app'; exit 1; }
+          test -d "$app/Watch/SkiWithMeWatch.app/PlugIns/SkiWithMeWidget.appex" || { echo 'The widget is not inside the watch app'; exit 1; }
+          for plist in "$app/Info.plist" "$app/Watch/SkiWithMeWatch.app/Info.plist" "$app/Watch/SkiWithMeWatch.app/PlugIns/SkiWithMeWidget.appex/Info.plist"; do
+            echo "$plist: $(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$plist") ($(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$plist"))"
+          done
+      - name: Build for the simulators
+        working-directory: ios-beta
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/sim" CODE_SIGNING_ALLOWED=NO build
+          test -d "$RUNNER_TEMP/sim/Build/Products/Debug-watchsimulator/SkiWithMeWatch.app"
+      - name: Watch screens on the watch simulator
+        run: |
+          set -euo pipefail
+          # simulators are picked by id, never by name (names repeat across runtimes on the runner)
+          watch=$(xcrun simctl list -j | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)
+          runtimes = [r for r in data["runtimes"] if r.get("platform") == "watchOS" and r.get("isAvailable")]
+          if not runtimes: sys.exit("No watchOS simulator runtime on this runner")
+          rt = sorted(runtimes, key=lambda r: [int(x) for x in r["version"].split(".")])[-1]
+          devices = [d for d in data["devices"].get(rt["identifier"], []) if d.get("isAvailable")]
+          if devices: print(devices[-1]["udid"])
+          else:
+              kinds = [t for t in rt.get("supportedDeviceTypes", []) if "Watch" in t["name"]]
+              print("create", kinds[-1]["identifier"], rt["identifier"])
+          ')
+          if [ "${watch%% *}" = create ]; then set -- $watch; watch=$(xcrun simctl create "CI Watch" "$2" "$3"); fi
+          echo "Watch simulator: $watch"
+          xcrun simctl boot "$watch"
+          xcrun simctl bootstatus "$watch" -b
+          xcrun simctl install "$watch" "$RUNNER_TEMP/sim/Build/Products/Debug-watchsimulator/SkiWithMeWatch.app"
+          mkdir -p "$RUNNER_TEMP/watch-shots"
+          # the empty start (no phone), then each screen with made-up data
+          xcrun simctl launch "$watch" app.builtbyroger.skiwithme.watchkitapp
+          sleep 8
+          xcrun simctl io "$watch" screenshot "$RUNNER_TEMP/watch-shots/0-no-phone.png"
+          xcrun simctl terminate "$watch" app.builtbyroger.skiwithme.watchkitapp
+          for page in 0 1 2 3; do
+            xcrun simctl launch "$watch" app.builtbyroger.skiwithme.watchkitapp -demo 1 -page "$page"
+            sleep 6
+            xcrun simctl io "$watch" screenshot "$RUNNER_TEMP/watch-shots/demo-page-$page.png"
+            xcrun simctl terminate "$watch" app.builtbyroger.skiwithme.watchkitapp
+          done
+      - name: The iPhone app still starts
+        run: |
+          set -euo pipefail
+          phone=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for ds in json.load(sys.stdin)["devices"].values() for d in ds if "iPhone" in d["name"]))')
+          xcrun simctl boot "$phone"
+          xcrun simctl bootstatus "$phone" -b
+          xcrun simctl install "$phone" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app"
+          xcrun simctl launch "$phone" app.builtbyroger.skiwithme
+          sleep 10
+          xcrun simctl io "$phone" screenshot "$RUNNER_TEMP/watch-shots/iphone-launch.png"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: SkiWithMe-watch
+          path: ${{ runner.temp }}/watch-shots/
+          if-no-files-found: ignore

@@ -805,4 +805,8 @@ export default {
   1810: "Ich bin Mitfahrer und fahre nicht Ski oder Snowboard",
   1811: "Zum Entsperren schieben",
   1812: "Für 10 Minuten entsperrt.",
+  1813: "Noch kein Standort",
+  1814: "Nicht am Berg",
+  1815: "Aufzeichnung über deine Uhr gestartet.",
+  1816: "Aufzeichnung über deine Uhr beendet.",
 };
