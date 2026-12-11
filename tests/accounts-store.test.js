@@ -526,6 +526,17 @@ describe('Google Play purchases from the Android app (issue #265)', () => {
     expect(me.pass).toMatchObject({ active: true, plan: 'crew' });
     expect(me.purchases.filter((p) => p.ends > Date.now()).map((p) => p.plan)).toEqual(['crew']);
   });
+
+  it('keeps an unconfirmed purchase for the daily retry until Google\'s window ends (#316)', () => {
+    const a = store();
+    const now = Date.now();
+    a.googleUnconfirmed('token-old-0123456789', 'day', now - 1);
+    a.googleUnconfirmed('token-new-0123456789', 'week', now + D);
+    expect(a.googleConfirmDue(now)).toEqual({ due: [{ token: 'token-new-0123456789', plan: 'week' }], expired: 1 });
+    expect(a.googleConfirmDue(now)).toEqual({ due: [{ token: 'token-new-0123456789', plan: 'week' }], expired: 0 });
+    a.googleConfirmed('token-new-0123456789');
+    expect(a.googleConfirmDue(now)).toEqual({ due: [], expired: 0 });
+  });
 });
 
 describe('renewal reminders (#118)', () => {

@@ -128,6 +128,32 @@ shut down loses up to a minute of counts; it is a guide next to Cloudflare's fig
 - `POST /api/admin/usage/mail` with the same header and `{subject, text}`: sends the email (step 4).
 - Both answer 404 while `USAGE_SECRET` is not set, and 401 for a wrong key.
 
+## Failures: purchases, emails, Google Play (#316)
+
+Paths where money or sign-in is at stake count their failures too, and the daily check turns any failure into a
+**Warning** on the `usage-alert` issue (with a "Failures yesterday" section saying where to look). The issue closes on
+the first day with no failure. This needs step 3 above (`USAGE_SECRET`): without it the check cannot see the counts.
+
+| Counter | Counted when | Log line to search for |
+| --- | --- | --- |
+| `err:paddle` | a Paddle purchase message is refused (Paddle's address list unavailable, a sender address not on it, a bad signature, an unreadable body) or names a price missing from `PADDLE_PRICES` | `paddle failed` |
+| `err:resend` | Resend refuses or cannot be reached for a sign-in email, a new-device notice or a renewal reminder | `resend failed` (HTTP status, Resend's error name and message) |
+| `err:google` | Google refuses to confirm a Play purchase, the daily retry cannot ask Google, or a purchase's three days pass unconfirmed | `google failed` |
+| `err:digest` | the daily map-report email job fails | `digest failed` |
+| `no:digest` | the daily map-report job finished on an earlier day but not yesterday, so its last run was over 36 hours before the check (`ok:digest` counts each finished run, sent or not) | Cron Triggers around 11:23 UTC |
+
+- Log lines carry the reason, an HTTP status, a provider's error name, price ids or a plan, never an email address,
+  sign-in code, purchase token, position or network address (an address inside a provider's message is replaced by
+  `[address]`). Logs: Cloudflare dashboard → Workers & Pages → skiwithme → Logs.
+- A purchase with an unknown price is answered 500 and **not recorded**, so Paddle sends it again (Paddle retries
+  failed deliveries for a while) and it is applied once the price is added to `PADDLE_PRICES`. Paddle also shows it as
+  failing under Developer tools → Notifications, where it can be replayed.
+- A Google Play purchase whose confirmation fails is kept in the Accounts store (`google_unconfirmed`: purchase
+  token, plan, Google's deadline) and the daily job (11:23 UTC) asks Google again until it is confirmed, Google no
+  longer lists it, or three days from the purchase pass (Google then refunds it, and `err:google` says so).
+- Failure counts are written to the store at once, not after a minute, so a Worker copy that shuts down does not lose them.
+- Not added: the failure counts in the daily map-report email (the usage-alert issue already emails the owners).
+
 ## Files
 
 | File | What |
@@ -157,4 +183,5 @@ Cloudflare datasets used: `workersInvocationsAdaptive` (requests, CPU, status), 
 - Whether the GitHub secret token has Account Analytics: Read (the environment's token does).
 - The GitHub issue steps ran only against a stand-in for GitHub in the tests, not the real repository.
 - The email path ran only in tests with a stand-in for Resend.
+- The failure counts (#316) ran only in tests with stand-ins for Paddle, Resend and Google, not against the real services.
 - The account's actual Workers plan (the token cannot read billing).

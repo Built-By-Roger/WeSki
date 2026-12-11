@@ -112,9 +112,20 @@ export function advice(a, today) {
   return `${s} Next step: ${a.next}`;
 }
 
+const LOGS = 'Cloudflare dashboard > Workers & Pages > skiwithme > Logs';
+export const FAILURES = {
+  'err:paddle': { name: 'Paddle purchase messages refused or not applied', next: `Search the Worker's logs (${LOGS}) for "paddle failed". "bad signature": PADDLE_WEBHOOK_SECRET no longer matches the notification destination in Paddle. "unknown price": add the price to PADDLE_PRICES. "address not allowed" now and then is someone probing the address; many a day, or "address list unavailable", means Paddle changed its addresses. Paddle sends refused messages again; once fixed, check Paddle > Developer tools > Notifications and replay any that still failed.` },
+  'err:resend': { name: 'Emails refused by Resend (sign-in codes, renewal reminders, new-device notices)', next: `Search the Worker's logs (${LOGS}) for "resend failed": the HTTP status and Resend's error name say why (an expired API key, the sending domain no longer verified, the monthly or daily allowance used up). While this lasts nobody can sign in or buy.` },
+  'err:google': { name: 'Google Play purchase confirmations failed', next: `Search the Worker's logs (${LOGS}) for "google failed". Google refunds a purchase nobody confirmed within three days; the daily job tries again until then. A 401 or 403 means the GOOGLE_PLAY_KEY service account lost its Play Console permissions. "confirmation window passed" means a customer was refunded by Google.` },
+  'err:digest': { name: 'The daily map-report email job failed', next: `Search the Worker's logs (${LOGS}) for "digest failed".` },
+  'no:digest': { name: 'The daily map-report email job has not finished for over 36 hours', next: `Check the Worker's Cron Triggers and logs (${LOGS}) around 11:23 UTC.` },
+};
+const failureOf = ([k, n]) => ({ k, n, ...(FAILURES[k] || { name: k, next: `Search the Worker's logs (${LOGS}).` }) });
+
 /**
- * Assess every limit of a plan. `data` = {series: {limitId: points}, missing: {limitId: why}, selfCount, notes}.
- * Returns {plan, today, level, rows, unmeasured, notes}.
+ * Assess every limit of a plan. `data` = {series: {limitId: points}, missing: {limitId: why}, selfCount, notes,
+ * failures: [[counter, n]] from yesterday}. Any failure makes the level at least a warning.
+ * Returns {plan, today, level, rows, unmeasured, notes, failures}.
  */
 export function assessAll(data, { plan = 'free', today }) {
   const rows = [], unmeasured = [];
@@ -130,7 +141,9 @@ export function assessAll(data, { plan = 'free', today }) {
   // a Cloudflare figure that cannot be read at all is itself worth a notice: the alerts are blind there
   const blind = unmeasured.filter((u) => !u.selfCount);
   if (blind.length) level = worse(level, 'notice');
-  return { plan, today, level, rows, unmeasured, blind: blind.length, notes: data.notes || [], selfCount: data.selfCount || null };
+  const failures = (data.failures || []).map(failureOf);
+  if (failures.length) level = worse(level, 'warning');
+  return { plan, today, level, rows, unmeasured, blind: blind.length, notes: data.notes || [], selfCount: data.selfCount || null, failures };
 }
 
 export const LEVELS_TEXT = { ok: 'OK', notice: 'Notice', warning: 'Warning', urgent: 'URGENT' };
@@ -142,12 +155,17 @@ export function report(r, { title = 'Usage against plan limits' } = {}) {
   L.push(`Checked ${r.today} (UTC). Cloudflare plan assumed: **Workers ${r.plan === 'paid' ? 'Paid' : 'Free'}** `
     + `(repository variable CF_WORKERS_PLAN). Levels: notice at 60%, warning at 80%, urgent at 90% or when the limit is `
     + `reached within ${URGENT_DAYS} days at the current growth.`, '');
+  if (r.failures?.length) {
+    L.push('### Failures yesterday (UTC)', '');
+    for (const f of r.failures) L.push(`- **${f.name}**${f.k.startsWith('err:') ? ` (${f.n.toLocaleString('en-US')})` : ''}. ${f.next}`);
+    L.push('');
+  }
   const act = r.rows.filter((x) => x.level !== 'ok').sort((a, b) => LEVELS.indexOf(b.level) - LEVELS.indexOf(a.level));
   if (act.length) {
     L.push('### What to do', '');
     for (const x of act) L.push(`- **${LEVELS_TEXT[x.level]}**: ${x.advice}`);
     L.push('');
-  } else L.push('Everything is under 60% of its limit and not on course to reach it within two weeks. Nothing to do.', '');
+  } else if (!r.failures?.length) L.push('Everything is under 60% of its limit and not on course to reach it within two weeks. Nothing to do.', '');
   if (r.unmeasured.length) {
     L.push('### Not measured', '');
     for (const u of r.unmeasured) L.push(`- ${u.name}: ${u.why}`);
@@ -177,14 +195,15 @@ export function report(r, { title = 'Usage against plan limits' } = {}) {
 }
 
 /** What the next run compares with: the level of each limit. */
-export const stateOf = (r) => ({ level: r.level, rows: Object.fromEntries(r.rows.map((x) => [x.id, x.level])) });
+export const stateOf = (r) => ({ level: r.level, rows: Object.fromEntries(r.rows.map((x) => [x.id, x.level])), failures: (r.failures || []).map((f) => f.k) });
 export const readState = (body) => { try { return JSON.parse(/<!-- usage-state (.*?) -->/.exec(body || '')?.[1]); } catch { return null; } };
 // Blanks only the `<!-- usage-state` line: any other HTML comment added to the report later would reach the email.
 export const withoutState = (body) => body.split('\n').map((line) => (line.startsWith('<!-- usage-state ') ? '' : line)).join('\n');
 
-/** True when this run is worse than the stored one: the overall level rose, or any one limit rose. */
+/** True when this run is worse than the stored one: the overall level rose, any one limit rose, or a new kind of failure. */
 export function gotWorse(prev, r) {
   if (!prev) return r.level !== 'ok';
   if (LEVELS.indexOf(r.level) > LEVELS.indexOf(prev.level)) return true;
+  if ((r.failures || []).some((f) => !(prev.failures || []).includes(f.k))) return true;
   return r.rows.some((x) => LEVELS.indexOf(x.level) > LEVELS.indexOf(prev.rows?.[x.id] || 'ok'));
 }

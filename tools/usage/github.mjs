@@ -25,7 +25,8 @@ async function openIssue(gh, label) {
 
 const titleOf = (r) => {
   const top = r.rows.filter((x) => x.level === r.level)[0];
-  return `Usage alert: ${LEVELS_TEXT[r.level]}${top ? ` (${top.name}: ${Math.round(top.pct)}%)` : r.blind ? ' (some figures cannot be read)' : ''}`;
+  const failed = r.failures?.length ? ` (failed: ${r.failures.map((f) => f.name).join('; ')})` : '';
+  return `Usage alert: ${LEVELS_TEXT[r.level]}${failed || (top ? ` (${top.name}: ${Math.round(top.pct)}%)` : r.blind ? ' (some figures cannot be read)' : '')}`;
 };
 
 /**
@@ -48,7 +49,7 @@ export async function publishAlert(gh, r, body) {
   const worse = gotWorse(readState(open.body), r);
   await gh('PATCH', `/issues/${open.number}`, { title: titleOf(r), body });
   if (worse) {
-    const lines = r.rows.filter((x) => x.level !== 'ok').map((x) => `- ${LEVELS_TEXT[x.level]}: ${x.advice}`);
+    const lines = [...(r.failures || []).map((f) => `- Failed: ${f.name}. ${f.next}`), ...r.rows.filter((x) => x.level !== 'ok').map((x) => `- ${LEVELS_TEXT[x.level]}: ${x.advice}`)];
     await gh('POST', `/issues/${open.number}/comments`, { body: `Got worse on ${r.today}:\n\n${lines.join('\n') || '- Some figures cannot be read.'}` });
   }
   return { action: 'updated', worse, url: open.html_url };

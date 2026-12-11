@@ -223,6 +223,45 @@ describe('reading Cloudflare', () => {
     expect(out.selfCount).toContainEqual(['Map files served (/data)', 300]);
     expect((await fromWorker({ today: TODAY, app: 'https://x', secret: '' })).error).toContain('USAGE_SECRET');
   });
+  it('lists yesterday\'s failures, and a daily map-report job that stopped finishing (#316)', async () => {
+    const answer = (days) => async () => new Response(JSON.stringify({ days }));
+    const y = addDays(TODAY, -1), before = addDays(TODAY, -2);
+    const out = await fromWorker({ today: TODAY, app: 'https://x', secret: 'k', fetchFn: answer({ [before]: { 'ok:digest': 1 }, [y]: { 'err:paddle': 3, 'err:resend': 0, 'req:api': 9 } }) });
+    expect(out.failures).toEqual([['err:paddle', 3], ['no:digest', 1]]);
+    expect(out.selfCount).toContainEqual(['Failed: Paddle purchase messages', 3]);
+    const quiet = await fromWorker({ today: TODAY, app: 'https://x', secret: 'k', fetchFn: answer({ [y]: { 'ok:digest': 1 } }) });
+    expect(quiet.failures).toEqual([]);
+    const neverRan = await fromWorker({ today: TODAY, app: 'https://x', secret: 'k', fetchFn: answer({ [y]: { 'req:api': 1 } }) });
+    expect(neverRan.failures).toEqual([]);
+  });
+});
+
+describe('failures in the usage alert (#316)', () => {
+  const quiet = { series: { workers_requests: days(TODAY, 7, 1000, 0) } };
+  it('any failure makes a warning that names it and says where to look', () => {
+    const r = assessAll({ ...quiet, failures: [['err:google', 2]] }, { today: TODAY });
+    expect(r.level).toBe('warning');
+    const md = report(r);
+    expect(md).toContain('Failures yesterday');
+    expect(md).toContain('Google Play purchase confirmations failed** (2)');
+    expect(md).not.toContain('Nothing to do');
+    expect(readState(md).failures).toEqual(['err:google']);
+    expect(assessAll(quiet, { today: TODAY }).level).toBe('ok');
+  });
+  it('a new kind of failure counts as worse; the same one again does not', () => {
+    const one = assessAll({ ...quiet, failures: [['err:paddle', 1]] }, { today: TODAY });
+    const two = assessAll({ ...quiet, failures: [['err:paddle', 4], ['err:resend', 1]] }, { today: TODAY });
+    expect(gotWorse(readState(report(one)), two)).toBe(true);
+    expect(gotWorse(readState(report(two)), one)).toBe(false);
+  });
+  it('the alert issue opens with the failure in its title and closes the day after the failures stop', async () => {
+    const { gh, issues } = fakeGitHub();
+    const failed = assessAll({ ...quiet, failures: [['err:resend', 5]] }, { today: TODAY });
+    expect((await publishAlert(gh, failed, report(failed))).action).toBe('opened');
+    expect(issues[0].title).toContain('failed: Emails refused by Resend');
+    const fine = assessAll(quiet, { today: TODAY });
+    expect((await publishAlert(gh, fine, report(fine))).action).toBe('closed');
+  });
 });
 
 describe('the Worker\'s own count', () => {
