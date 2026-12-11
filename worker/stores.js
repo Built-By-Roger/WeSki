@@ -144,15 +144,18 @@ export class Accounts extends DurableObject {
     return !!who && normEmail(email || '') === who && /^\d{6}$/.test(code) && !this.isComp(email);
   }
 
-  /** Sign in with the code from the email: five wrong tries end that email's code. */
-  async finishCode(email, code, device) {
+  /** Sign in with the code from the email: five wrong tries end that email's code. Returns {limited: true} once the
+   *  network (netKey: a hash of it, never the address) has tried 30 codes in an hour. */
+  async finishCode(email, code, device, netKey) {
     email = normEmail(email);
+    const given = await sha256(email + ':' + String(code));
+    if (netKey && !this.allow('codenet:' + netKey, 30, 3600e3)) return { limited: true };
     const row = this.one('SELECT hash, code, tries, expires FROM logins WHERE email = ? ORDER BY expires DESC LIMIT 1', email);
     if (!row || row.expires < Date.now()) return null;
     // wrong codes are also capped per email per day (10), so guessing never pays
     const fails = this.one('SELECT n, until FROM limits WHERE k = ?', 'codefail:' + email);
     if (fails && fails.until > Date.now() && fails.n >= 10) return null;
-    if (row.code !== await sha256(email + ':' + String(code))) {
+    if (row.code !== given) {
       this.allow('codefail:' + email, 10, 864e5);
       if (row.tries + 1 >= 5) this.sql.exec('DELETE FROM logins WHERE email = ?', email);
       else this.sql.exec('UPDATE logins SET tries = tries + 1 WHERE hash = ?', row.hash);
