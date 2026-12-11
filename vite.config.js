@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { configDefaults } from 'vitest/config';
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -78,5 +79,6 @@ export default defineConfig({
   },
   plugins: [swManifest()],
   server: { proxy: { '/api': { target: 'http://127.0.0.1:8787', ws: true } } },
-  test: { environment: 'node' },
+  // agent worktrees under .claude/ hold whole copies of the repository, tests included
+  test: { environment: 'node', exclude: [...configDefaults.exclude, '**/.claude/**'] },
 });

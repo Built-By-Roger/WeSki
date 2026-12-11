@@ -40,6 +40,19 @@ manifest = app / "src/main/AndroidManifest.xml"
 text = manifest.read_text()
 assert text.count('android:name=".MainActivity"') == 1
 text = text.replace('android:name=".MainActivity"', 'android:name=".MainActivity"\n            android:screenOrientation="portrait"')
+assert text.count('android:allowBackup="true"') == 1, "allowBackup not found in AndroidManifest.xml"
+text = text.replace('android:allowBackup="true"',
+                    'android:allowBackup="false"\n        android:dataExtractionRules="@xml/data_extraction_rules"')
+rules = "".join(f'        <exclude domain="{d}" path="."/>\n' for d in ("root", "file", "database", "sharedpref", "external"))
+(res / "xml").mkdir(exist_ok=True)
+(res / "xml/data_extraction_rules.xml").write_text(f"""<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+{rules}    </cloud-backup>
+    <device-transfer>
+{rules}    </device-transfer>
+</data-extraction-rules>
+""")
 NOTIFICATIONS = '<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>'
 if "android.permission.POST_NOTIFICATIONS" not in text:
     assert text.count("</manifest>") == 1

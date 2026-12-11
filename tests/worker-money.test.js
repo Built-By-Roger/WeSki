@@ -87,6 +87,27 @@ describe('Paddle purchase messages (#316)', () => {
     expect(f.calls.find((c) => c[0] === 'applyPurchase')).toMatchObject(['applyPurchase', 'evt_1', { plan: 'day', account: 'acc1' }]);
     expect(f.counted('err:paddle')).toBe(0);
   });
+
+  it('an approved full refund is recorded as a refund of that transaction, never as a purchase (#322)', async () => {
+    const f = fakeEnv();
+    const at = '2026-12-01T10:00:00Z';
+    const refund = JSON.stringify({
+      event_id: 'evt_2', event_type: 'adjustment.created', occurred_at: at,
+      data: { id: 'adj_1', action: 'refund', type: 'full', status: 'approved', transaction_id: 'txn_1' },
+    });
+    const res = await call(f.env, '/api/paddle/webhook', signed(refund));
+    expect(res.status).toBe(200);
+    expect(f.calls.find((c) => c[0] === 'applyRefund')).toEqual(['applyRefund', 'evt_2', { transaction: 'txn_1', at: Date.parse(at) }]);
+    expect(f.calls.map((c) => c[0])).not.toContain('applyPurchase');
+  });
+
+  it('a purchase message with an Origin header from elsewhere is still accepted: Paddle is not a browser page (#322)', async () => {
+    const f = fakeEnv();
+    const init = signed(purchase('pri_day'));
+    init.headers.origin = 'https://paddle.example';
+    expect((await call(f.env, '/api/paddle/webhook', init)).status).toBe(200);
+    expect(f.calls.map((c) => c[0])).toContain('applyPurchase');
+  });
 });
 
 describe('sign-in emails (#316)', () => {
@@ -224,5 +245,45 @@ describe('the daily job (#316)', () => {
     await run(f);
     expect(f.calls.find((c) => c[0] === 'releaseReminder')).toEqual(['releaseReminder', 'acc1', reminder.renews, 'season']);
     expect(f.counted('err:resend')).toBe(1);
+  });
+
+  it('asks Google again about subscriptions near their end and records what it says (#322)', async () => {
+    const f = daily({ googleDue: [{ token: 'tok-s', plan: 'season' }], googleConfirmDue: { due: [], expired: 0 } });
+    const renewed = { id: 'google:GPA.3', plan: 'season', status: 'active', starts: 1, ends: 3, done: true };
+    google.lookUp.mockResolvedValue({ record: renewed });
+    await run(f);
+    expect(google.lookUp).toHaveBeenCalledWith(expect.anything(), 'season', 'tok-s', expect.any(Function));
+    expect(f.calls.find((c) => c[0] === 'googleFromCheck')).toEqual(['googleFromCheck', google.eventId(renewed), renewed]);
+  });
+
+  it('a renewal reminder Resend accepts is sent to the account\'s address and not released (#322)', async () => {
+    const reminder = { account: 'acc1', email: 'ski@example.com', plan: 'season', renews: Date.now() + 5 * 864e5, amount: 2499, currency: 'USD' };
+    const f = daily({ googleConfirmDue: { due: [], expired: 0 }, claimReminders: [reminder] }, { RESEND_API_KEY: 're_test', MAIL_FROM: 'x@y.z' });
+    const sent = [];
+    vi.stubGlobal('fetch', async (u, init) => { sent.push(JSON.parse(init.body)); return new Response('{}', { status: 200 }); });
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    await run(f);
+    expect(sent.map((m) => m.to)).toEqual([['ski@example.com']]);
+    expect(f.calls.map((c) => c[0])).not.toContain('releaseReminder');
+    expect(f.counted('err:resend')).toBe(0);
+  });
+
+  it('the five-minute job runs the forecast steps and none of the daily ones (#322)', async () => {
+    const f = daily();
+    digest.runDigest.mockClear();
+    const steps = [];
+    const keeper = {
+      ensembleStep: async () => { steps.push('ensemble'); return { action: 'none' }; },
+      keep: async (id) => { steps.push('history'); return { id, kept: true }; },
+    };
+    const env = { ...f.env, FORECASTHIST: { idFromName: (n) => n, get: () => keeper } };
+    const jobs = [];
+    await worker.scheduled({ cron: '*/5 * * * *', scheduledTime: Date.now() }, env, { waitUntil: (p) => jobs.push(p) });
+    await Promise.all(jobs);
+    expect(steps.filter((s) => s === 'ensemble')).toHaveLength(1);
+    expect(steps).toContain('history');
+    expect(digest.runDigest).not.toHaveBeenCalled();
+    expect(google.lookUp).not.toHaveBeenCalled();
+    expect(f.calls.map((c) => c[0])).not.toContain('claimReminders');
   });
 });

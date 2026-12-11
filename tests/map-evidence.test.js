@@ -390,6 +390,37 @@ describe('limits on one mountain\'s map-help store (#224)', () => {
     expect(t.runs[3]).toBe(5);
     expect(Object.keys(t.cells).length).toBe(MAX_NET_CELLS_PER_DAY + 6000);   // net-a: 6000 + 6000 + 3000 + 0
   });
+
+  it('one network alone never brings a square to the publishing minimum in a day', async () => {
+    const { MAP_HELP_PER_NETWORK_PER_DAY } = await import('../worker/stores.js');
+    expect(MAP_HELP_PER_NETWORK_PER_DAY).toBeLessThan(K_ANON);
+    const log = await store();
+    for (let k = 0; k < MAP_HELP_PER_NETWORK_PER_DAY; k++) expect(await log.addDay(summary(k, [[7, 7]]), 'net-a')).toEqual({ ok: true });
+    expect(await log.addDay(summary(50, [[7, 7]]), 'net-a')).toEqual({ error: 'too_many' });
+    expect(log.heat().cells).toEqual({});
+    expect(await log.addDay(summary(51, [[7, 7]]), 'net-b')).toEqual({ ok: true });
+    expect(log.heat().cells).toEqual({ '7,7': K_ANON });
+  });
+
+  it('a live lift wait shows only once phones on two different networks reported it', async () => {
+    const log = await store();
+    const now = Date.now();
+    const row = (key) => ({ k: 'chair-1', min: 6, key });
+    log.addLive(row('a'.repeat(32)), 'net-a', now);
+    log.addLive(row('b'.repeat(32)), 'net-a', now);
+    expect(log.liftWaits(now).now).toEqual({});
+    log.addLive(row('c'.repeat(32)), 'net-b', now);
+    expect(log.liftWaits(now).now['chair-1']).toMatchObject({ n: 3, wait: 360 });
+  });
+
+  it('the two networks must be among the reports the live wait is built from', async () => {
+    const log = await store();
+    const now = Date.now();
+    const row = (key) => ({ k: 'chair-1', min: 6, key });
+    log.addLive(row('d'.repeat(32)), 'net-b', now - 20 * 60e3);
+    for (const key of ['a', 'b', 'c']) log.addLive(row(key.repeat(32)), 'net-a', now);
+    expect(log.liftWaits(now).now).toEqual({});
+  });
 });
 
 describe('GET /api/heat/<id> is shared through the cache (#224)', () => {

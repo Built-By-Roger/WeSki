@@ -3,7 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 import {
   sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, TRIAL_PER_NETWORK, TRIAL_NETWORK_DAYS, GRACE_MS, REMINDER_DAYS, trialEmail, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
 } from './accounts.js';
-import { addSummary, publicTotals, publicLiftWaits, cellBand, MAX_NET_CELLS_PER_DAY, publicReport, publicProblem, buildOf } from './evidence.js';
+import { addSummary, publicTotals, publicLiftWaits, cellBand, MAX_NET_CELLS_PER_DAY, publicReport, publicProblem, buildOf, K_ANON } from './evidence.js';
 import { liveNow, LIVE_WINDOW_S, LIVE_KEEP_S } from '../src/waits.js';
 import { randomBelow } from '../src/random.js';
 import { HistoryStore } from './history.js';
@@ -18,6 +18,11 @@ import { inR2 } from './maps.js';
 
 export const LIVE_BUILD_TTL_MS = 3600e3;
 export const LIVE_BUILD_RETRY_MS = 300e3;
+export const NET_PER_HOUR = { weather: 600, elevation: 120, radar: 600 };
+export const GROUP_MISSES_ALL_PER_HOUR = 500;
+export const GROUP_MISSES_BEFORE_ALL = 2;
+export const MAP_HELP_PER_NETWORK_PER_DAY = K_ANON - 1;
+export const SIGN_IN_MAILS = { hour: 3, day: 6, dayAll: 30 };
 
 /** One per watched resort: 72 hours of weather history, the last good forecast and the forecast archive (see docs/FORECAST_HISTORY.md). */
 export class ForecastHistory extends DurableObject {
@@ -129,7 +134,8 @@ export class Accounts extends DurableObject {
    *  sign-ins with an app added to the home screen. */
   async startLogin(email, ipKey, fill) {
     email = normEmail(email);
-    if (!this.allow('mail:' + email, 5, 3600e3) || !this.allow('ip:' + ipKey, 20, 3600e3)) return null;
+    if (!this.allow('mail:' + email, SIGN_IN_MAILS.hour, 3600e3) || !this.allow(`mailday:${email}:${ipKey}`, SIGN_IN_MAILS.day, 864e5)
+      || !this.allow('mailday:' + email, SIGN_IN_MAILS.dayAll * (this.isComp(email) ? 3 : 1), 864e5) ||!this.allow('ip:' + ipKey, 20, 3600e3)) return null;
     // App Store and Google Play reviewers cannot read our emails: the one account named in the secret REVIEW_EMAIL
     // signs in with the fixed 6-digit code in the secret REVIEW_CODE (both set by the owner in Cloudflare, given to the
     // stores in the review notes). It is an ordinary free account; wrong tries are capped like any other (#265).
@@ -551,17 +557,24 @@ export class ResortLog extends DurableObject {
     for (const [c, type] of [['dev', 'TEXT'], ['near', 'INTEGER'], ['run', 'INTEGER'], ['lat', 'REAL'], ['lon', 'REAL'], ['should', 'INTEGER'], ['scale', 'TEXT'], ['about', 'TEXT'], ['build', 'TEXT']]) {
       if (!cols.has(c)) this.sql.exec(`ALTER TABLE reports ADD COLUMN ${c} ${type}`);
     }
+    if (![...this.sql.exec('PRAGMA table_info(live)')].some((r) => r.name === 'net')) this.sql.exec('ALTER TABLE live ADD COLUMN net TEXT');
   }
 
   // ---- group-code guessing (#223), on the object named GROUP_GATE only: misses per network key and hour
   /** May this network look up another group code? (Only lookups that found no group are counted.) */
   groupTry(ipKey, max, now = Date.now()) {
-    const r = [...this.sql.exec('SELECT n, until FROM limits WHERE k = ?', 'gm:' + ipKey)][0];
-    return !r || r.until < now || r.n < max;
+    const used = (k) => { const r = [...this.sql.exec('SELECT n, until FROM limits WHERE k = ?', k)][0]; return r && r.until >= now ? r.n : 0; };
+    const mine = used('gm:' + ipKey);
+    return mine < max && !(mine >= GROUP_MISSES_BEFORE_ALL && used('gm:all') >= GROUP_MISSES_ALL_PER_HOUR);
   }
 
   /** Count one lookup that found no group. */
-  groupMiss(ipKey) { this.allow('gm:' + ipKey, Number.MAX_SAFE_INTEGER, 3600e3); }
+  groupMiss(ipKey) {
+    this.allow('gm:' + ipKey, Number.MAX_SAFE_INTEGER, 3600e3);
+    this.allow('gm:all', Number.MAX_SAFE_INTEGER, 3600e3);
+  }
+
+  netAllow(what, ipKey) { return this.allow(`${what}:${ipKey}`, NET_PER_HOUR[what], 3600e3); }
 
   kvGet(k) { return [...this.sql.exec('SELECT v FROM kv WHERE k = ?', k)][0]?.v ?? null; }
   kvSet(k, v) { this.sql.exec('INSERT OR REPLACE INTO kv VALUES (?, ?)', k, String(v)); }
@@ -617,7 +630,7 @@ export class ResortLog extends DurableObject {
   }
 
   async addDay(s, ipKey) {
-    if (!this.allow('ip:' + ipKey, 30, 86400e3)) return { error: 'too_many' };
+    if (!this.allow('ip:' + ipKey, MAP_HELP_PER_NETWORK_PER_DAY, 86400e3)) return { error: 'too_many' };
     // squares one network may add per day (#224): beyond the budget the upload keeps its runs and day, not its squares
     if (s.cells.size) {
       const used = Number([...this.sql.exec('SELECT n FROM limits WHERE k = ? AND until >= ?', 'cells:' + ipKey, Date.now())][0]?.n || 0);
@@ -695,7 +708,7 @@ export class ResortLog extends DurableObject {
   liftWaits(now = Date.now()) {
     const t = this.load();
     for (const { s } of this.pendingRows()) addSummary(t, s);
-    const rows = [...this.sql.exec('SELECT at, k, min, key FROM live WHERE at >= ?', now - LIVE_WINDOW_S * 1000)];
+    const rows = [...this.sql.exec('SELECT at, k, min, key, net FROM live WHERE at >= ?', now - LIVE_WINDOW_S * 1000)];
     return { ...publicLiftWaits(t), now: liveNow(rows, now) };
   }
 
@@ -704,7 +717,7 @@ export class ResortLog extends DurableObject {
     if (!this.allow('live:' + ipKey, 120, 86400e3)) return { error: 'too_many' };
     this.sql.exec('DELETE FROM live WHERE at < ?', now - LIVE_KEEP_S * 1000);
     if ([...this.sql.exec('SELECT at FROM live WHERE key = ? AND k = ? AND at >= ?', row.key, row.k, now - 240e3)].length) return { ok: true, duplicate: true };
-    this.sql.exec('INSERT INTO live VALUES (?, ?, ?, ?)', now, row.k, row.min, row.key);
+    this.sql.exec('INSERT INTO live (at, k, min, key, net) VALUES (?, ?, ?, ?, ?)', now, row.k, row.min, row.key, ipKey);
     return { ok: true };
   }
 

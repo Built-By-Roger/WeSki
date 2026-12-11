@@ -832,4 +832,5 @@ export default {
   1837: "Berglijst groter maken",
   1838: "Berglijst kleiner maken",
   1839: "Een deel van de verwachting voor deze dag ontbreekt.",
+  1840: "Je kunt in deze groep geen meldingen meer versturen. Schrijf naar hello@builtbyroger.app.",
 };

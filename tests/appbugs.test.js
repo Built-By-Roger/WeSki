@@ -47,3 +47,13 @@ describe('group closures from another build of the map (#326)', () => {
     expect(sameBuild({ build: 'new' }, { build: null })).toBe(true);         // an app from before the stamp: as before
   });
 });
+
+describe('timer while the app is hidden (#327)', () => {
+  it('still runs renderChrome, where the phone build switches background GPS', () => {
+    const tick = fnBody('tick');
+    const chrome = tick.indexOf('renderChrome()'), hidden = tick.indexOf('if (!shown) return');
+    expect(hidden).toBeGreaterThan(0);
+    expect(chrome).toBeGreaterThan(0);
+    expect(chrome).toBeLessThan(hidden);
+  });
+});

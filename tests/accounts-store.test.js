@@ -7,7 +7,7 @@ import { deviceName, newSignInEmail, sendRenewalReminders, renewalEmail, purchas
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
-const { Accounts } = await import('../worker/stores.js');
+const { Accounts, SIGN_IN_MAILS } = await import('../worker/stores.js');
 const worker = (await import('../worker/index.js')).default;
 
 // node:sqlite is loaded at run time so the bundler does not try to resolve it
@@ -462,7 +462,7 @@ describe("store reviewers' sign-in (#265)", () => {
       const a = withEnv(env);
       const { code } = await a.startLogin('many@example.com', 'ip');
       const wrong = code === '000000' ? '000001' : '000000';
-      const out = await Promise.all([...Array(49).fill(wrong), code].map((c) => a.finishCode('many@example.com', c, UA.iphone)));
+      const out = await Promise.all(Array.from({ length: 49 }, () => a.finishCode('many@example.com', wrong, UA.iphone)));
       expect(out.every((r) => r === null)).toBe(true);
       expect(a.one('SELECT n FROM limits WHERE k = ?', 'codefail:many@example.com').n).toBe(5);
       expect(a.rows('SELECT 1 FROM logins WHERE email = ?', 'many@example.com')).toEqual([]);
@@ -482,6 +482,34 @@ describe("store reviewers' sign-in (#265)", () => {
     const ok = await tryCode('198.51.100.9', 'net@example.com', code);
     expect(ok.status).toBe(200);
     expect(ok.headers.get('set-cookie')).toContain('sw_session=');
+  });
+  it('sign-in emails: one network\'s daily share for an address does not stop another network', async () => {
+    const a = store();
+    const real = Date.now;
+    let at = real();
+    Date.now = () => at;
+    const sendAll = async (email, net, hours) => {
+      let sent = 0;
+      for (let h = 0; h < hours; h++, at += 3600e3 + 1000) {
+        for (let i = 0; i < SIGN_IN_MAILS.hour + 1; i++) if (await a.startLogin(email, net)) sent++;
+      }
+      return sent;
+    };
+    try {
+      expect(await sendAll('who@example.com', 'netA', 4)).toBe(SIGN_IN_MAILS.day);
+      expect(await a.startLogin('who@example.com', 'netB')).toBeTruthy();
+    } finally { Date.now = real; }
+  });
+  it('sign-in emails: an address has a higher overall daily cap across networks, three times higher for owner addresses', async () => {
+    const a = new Accounts({ storage: { sql: fakeSql() } }, { COMP_EMAILS: 'boss@example.com' });
+    const usedToday = (email, n) => a.sql.exec('INSERT OR REPLACE INTO limits VALUES (?, ?, ?)', 'mailday:' + email, n, Date.now() + 864e5);
+    usedToday('who@example.com', SIGN_IN_MAILS.dayAll - 1);
+    expect(await a.startLogin('who@example.com', 'netA')).toBeTruthy();
+    expect(await a.startLogin('who@example.com', 'netB')).toBeNull();
+    usedToday('boss@example.com', SIGN_IN_MAILS.dayAll);
+    expect(await a.startLogin('boss@example.com', 'netA')).toBeTruthy();
+    usedToday('boss@example.com', 3 * SIGN_IN_MAILS.dayAll);
+    expect(await a.startLogin('boss@example.com', 'netB')).toBeNull();
   });
   it('is off without both secrets, with a code that is not 6 digits, and never for an owner account', async () => {
     expect((await store().startLogin('review@example.com', 'ip')).review).toBe(false);
