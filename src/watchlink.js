@@ -129,9 +129,10 @@ export function parseCommand(raw) {
 }
 function safeJson(s) { try { return JSON.parse(s); } catch { return null; } }
 
-/** HTML-escaped text (the app's step lines) back to plain text for the watch. */
+/** Escaped text (the app's step lines, made with esc(): never tags) back to plain text for the watch, which shows it
+ *  as text only. One pass, so "&amp;lt;" becomes "&lt;", never "<". */
 export function unescapeHtml(s) {
-  return String(s ?? '').replace(/<[^>]*>/g, '').replace(/&(amp|lt|gt|quot|#39);/g, (m, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[k]);
+  return String(s ?? '').replace(/&(amp|lt|gt|quot|#39);/g, (m, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[k]);
 }
 
 /**

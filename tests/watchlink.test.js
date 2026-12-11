@@ -78,7 +78,8 @@ describe('watch link: emergency screen', () => {
 
 describe('watch link: snapshot', () => {
   it('turns the app\'s step lines back into plain text', () => {
-    expect(unescapeHtml('Ski Lord&#39;s &amp; Lady&#39;s, then ride <b>Gondola</b>')).toBe("Ski Lord's & Lady's, then ride Gondola");
+    expect(unescapeHtml('Ski Lord&#39;s &amp; Lady&#39;s, then ride Gondola')).toBe("Ski Lord's & Lady's, then ride Gondola");
+    expect(unescapeHtml('&amp;lt;b&amp;gt;')).toBe('&lt;b&gt;'); // decoded once only
   });
   it('keeps directions short and marks the step for the wrist tap', () => {
     const n = watchNav({ to: 'Anna', next: 'Ride Gondola, then ski Upper Lord', meta: '12 min · 2.1 mi', step: 'lift:Gondola|ski:Upper Lord' });
