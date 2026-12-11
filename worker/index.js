@@ -5,10 +5,10 @@ import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
 // The Worker entry module must export only handlers (functions or classes): wrangler dev / workerd rejects other named exports; constants belong in room.js.
 import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, reportEmail } from './room.js';
-import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent } from './accounts.js';
+import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent, unknownPrices } from './accounts.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
-import { lookUp, confirm as confirmGoogle, eventId as googleEventId } from './google.js';
+import { lookUp, confirm as confirmGoogle, eventId as googleEventId, CONFIRM_WINDOW_MS } from './google.js';
 import { cleanSummary, cleanReport, cellsInside } from './evidence.js';
 import { cleanLive } from '../src/waits.js';
 import { randomChars } from '../src/random.js';
@@ -20,7 +20,7 @@ import { weatherResponse, historyResponse, ENSEMBLE_STORE, keepHistory } from '.
 import { statusResponse } from './resort-status.js';
 import { feedbackResponse, archiveExportResponse, networkOf } from './calibration.js';
 import { elevationResponse } from './elevation.js';
-import { count, flush, routeKey, usageResponse, mailResponse } from './usage.js';
+import { count, flush, routeKey, usageResponse, mailResponse, reportError } from './usage.js';
 // DIGEST_CRON lives in digest.js: a Worker module's named exports must be functions, classes or handlers, and
 // local workerd (wrangler dev) refuses to start on an exported string.
 import { runDigest, DIGEST_INDEX, DIGEST_CRON, SITE, isKnownResort } from './digest.js';
@@ -63,13 +63,21 @@ const priceMap = (env) => { try { return JSON.parse(env.PADDLE_PRICES || '{}'); 
 const REPORTS_TO = 'hello@builtbyroger.app';
 
 /** Send one email through Resend (the sign-in mail account). Returns true when Resend accepted it. */
-async function sendMail(env, to, mail) {
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST', headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject: mail.subject, text: mail.text, html: mail.html }),
-  });
-  if (res.ok) count('out:resend');
-  return res.ok;
+async function sendMail(env, to, mail, ctx, force = false) {
+  let res;
+  try {
+    res = await fetch('https://api.resend.com/emails', {
+      method: 'POST', headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject: mail.subject, text: mail.text, html: mail.html }),
+    });
+  } catch (e) {
+    reportError(env, ctx, 'resend', 'unreachable', { message: e?.message }, { force });
+    return false;
+  }
+  if (res.ok) { count('out:resend'); return true; }
+  const why = await res.json().catch(() => null);
+  reportError(env, ctx, 'resend', 'refused', { status: res.status, code: why?.name || null, message: why?.message || null }, { force: force || res.status !== 429 });
+  return false;
 }
 
 /** After a sign-in to an account that already existed: email its owner which device signed in, with a link that signs
@@ -77,7 +85,7 @@ async function sendMail(env, to, mail) {
 function noticeSignIn(out, env, url, ctx) {
   if (!out?.notice || !env.RESEND_API_KEY || !env.MAIL_FROM) return;
   const mail = newSignInEmail(out.notice.device, Date.now(), `${url.origin}/api/auth/revoke?t=${out.notice.token}`);
-  const job = sendMail(env, out.notice.email, mail).catch(() => false);
+  const job = sendMail(env, out.notice.email, mail, ctx);
   if (ctx?.waitUntil) ctx.waitUntil(job);
 }
 
@@ -170,7 +178,7 @@ async function api(request, env, url, ctx) {
     if (!login) return json({ error: 'Too many sign-in emails. Try again in an hour.' }, 429);
     if (login.review) return json({ ok: true }); // the store reviewers' account: its code is fixed, no email goes out
     const mail = signInEmail(`${url.origin}/api/auth/finish?t=${login.token}`, login.code);
-    if (!(await sendMail(env, email, mail))) return json({ error: 'The email could not be sent. Try again in a moment.' }, 502);
+    if (!(await sendMail(env, email, mail, ctx))) return json({ error: 'The email could not be sent. Try again in a moment.' }, 502);
     return json({ ok: true });
   }
   if (path === '/api/auth/finish' && method === 'GET') {
@@ -257,14 +265,17 @@ async function api(request, env, url, ctx) {
   }
   if (path === '/api/paddle/webhook' && method === 'POST') {
     // only Paddle's published addresses may deliver; the list comes from Paddle (worker/paddleips.js)
+    const refuse = (reason, error, status, detail, opts) => { reportError(env, ctx, 'paddle', reason, detail, opts); return json({ error }, status); };
     const ips = await paddleIps(env.PADDLE_ENV === 'production');
-    if (!ips) return json({ error: 'Address list unavailable' }, 503); // Paddle retries later
-    if (!ipAllowed(request.headers.get('cf-connecting-ip'), ips)) return json({ error: 'Forbidden' }, 403);
+    if (!ips) return refuse('address list unavailable', 'Address list unavailable', 503, null, { force: false }); // Paddle retries later
+    if (!ipAllowed(request.headers.get('cf-connecting-ip'), ips)) return refuse('address not allowed', 'Forbidden', 403, null, { key: 'paddle:refused-ip', force: false });
     const raw = await request.text();
-    if (!(await verifyPaddle(request.headers.get('paddle-signature'), raw, env.PADDLE_WEBHOOK_SECRET))) return json({ error: 'Bad signature' }, 401);
+    if (!(await verifyPaddle(request.headers.get('paddle-signature'), raw, env.PADDLE_WEBHOOK_SECRET))) return refuse('bad signature', 'Bad signature', 401, null, { force: false });
     let ev;
-    try { ev = JSON.parse(raw); } catch { return json({ error: 'Bad body' }, 400); }
+    try { ev = JSON.parse(raw); } catch { return refuse('unreadable body', 'Bad body', 400); }
     const eventId = ev.event_id || ev.notification_id;
+    const unknown = unknownPrices(ev, priceMap(env));
+    if (unknown) return refuse('unknown price', 'Unknown price', 500, { event: ev.event_type, prices: unknown });
     if (/^adjustment\./.test(ev.event_type || '')) await accounts(env).applyRefund(eventId, refundFromEvent(ev));
     else await accounts(env).applyPurchase(eventId, purchaseFromEvent(ev, priceMap(env)));
     return json({ ok: true });
@@ -294,7 +305,10 @@ async function api(request, env, url, ctx) {
     const r = await accounts(env).googleFromApp(session(request), googleEventId(found.record), found.record);
     // delivered: tell Google, or it refunds the purchase after three days
     if (r.ok) {
-      const job = confirmGoogle(env, found.record, b.token).catch(() => false);
+      const settled = found.record.done || found.record.revoked;
+      const job = (settled ? Promise.resolve(true) : confirmPlay(env, ctx, found.record, b.token))
+        .then((ok) => (ok ? accounts(env).googleConfirmed(b.token)
+          : accounts(env).googleUnconfirmed(b.token, found.record.plan, found.record.starts + CONFIRM_WINDOW_MS)));
       if (ctx?.waitUntil) ctx.waitUntil(job); else await job;
     }
     return json(r, r.ok ? 200 : r.error === 'signed_out' ? 401 : 409);
@@ -370,6 +384,28 @@ export async function refreshGoogle(env, now = Date.now(), fetcher = fetch) {
   return due.length;
 }
 
+async function confirmPlay(env, ctx, record, token, fetcher = fetch) {
+  const ok = await confirmGoogle(env, record, token, fetcher).catch((e) => e?.message || 'unreachable');
+  if (ok === true) return true;
+  reportError(env, ctx, 'google', 'confirmation refused', { plan: record.plan, why: ok });
+  return false;
+}
+
+export async function retryGoogleConfirm(env, ctx, now = Date.now(), fetcher = fetch) {
+  if (!env.GOOGLE_PLAY_KEY) return 0;
+  const { due, expired } = await accounts(env).googleConfirmDue(now);
+  if (expired) reportError(env, ctx, 'google', 'confirmation window passed', { purchases: expired });
+  let done = 0;
+  for (const d of due) {
+    const found = await lookUp(env, d.plan, d.token, fetcher);
+    if (found.error === 'google' || found.error === 'not_configured') { reportError(env, ctx, 'google', 'look-up failed', { why: found.error }); continue; }
+    if (found.record && !found.record.done && !found.record.revoked && !(await confirmPlay(env, ctx, found.record, d.token, fetcher))) continue;
+    await accounts(env).googleConfirmed(d.token);
+    done++;
+  }
+  return done;
+}
+
 /** The scheduled job (cron in wrangler.assets.jsonc): one step of reading MeteoSwiss ensemble files (worker/meteoswiss.js). */
 export async function runEnsemble(env, now = Date.now()) {
   try {
@@ -389,14 +425,18 @@ export default {
   async scheduled(controller, env, ctx) {
     const now = controller.scheduledTime || Date.now();
     if (controller.cron === DIGEST_CRON) {
-      ctx.waitUntil(runDigest(env, resortLog, now)
-        .then((r) => console.log('report digest', JSON.stringify(r)))
-        .catch((e) => console.error('report digest failed', e?.message || e)));
-      ctx.waitUntil(refreshGoogle(env, now).then((n) => n && console.log('play subscriptions checked', n))
-        .catch((e) => console.error('play subscription check failed', e?.message || e)));
-      ctx.waitUntil(sendRenewalReminders(accounts(env), env, (to, mail) => sendMail(env, to, mail), SITE, now)
-        .then((n) => n && console.log('renewal reminders sent', n))
-        .catch((e) => console.error('renewal reminders failed', e?.message || e)));
+      ctx.waitUntil(Promise.allSettled([
+        runDigest(env, resortLog, now)
+          .then((r) => { console.log('report digest', JSON.stringify(r)); count('ok:digest'); })
+          .catch((e) => reportError(env, ctx, 'digest', 'job failed', { message: e?.message || String(e) })),
+        refreshGoogle(env, now).then((n) => n && console.log('play subscriptions checked', n))
+          .catch((e) => console.error('play subscription check failed', e?.message || e)),
+        retryGoogleConfirm(env, ctx, now).then((n) => n && console.log('play purchases confirmed on retry', n))
+          .catch((e) => reportError(env, ctx, 'google', 'retry job failed', { message: e?.message || String(e) })),
+        sendRenewalReminders(accounts(env), env, (to, mail) => sendMail(env, to, mail, ctx, true), SITE, now)
+          .then((n) => n && console.log('renewal reminders sent', n))
+          .catch((e) => console.error('renewal reminders failed', e?.message || e)),
+      ]).then(() => flush(env, ctx, { force: true })));
       return;
     }
     ctx.waitUntil(runEnsemble(env, now));
@@ -564,7 +604,7 @@ export class GroupRoom extends DurableObject {
     if (res.report) {
       // a member's report reaches us by email at once (terms section 8); without the mail settings it is dropped
       const env = this.env;
-      if (env?.RESEND_API_KEY && env?.MAIL_FROM) this.ctx.waitUntil(sendMail(env, REPORTS_TO, reportEmail(res.report)).catch(() => false));
+      if (env?.RESEND_API_KEY && env?.MAIL_FROM) this.ctx.waitUntil(sendMail(env, REPORTS_TO, reportEmail(res.report), this.ctx).catch(() => false));
       ws.send(JSON.stringify({ t: 'reported', id: res.report.target.id }));
     }
     if (res.left) ws.close(1000, 'left');

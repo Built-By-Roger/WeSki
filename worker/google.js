@@ -21,6 +21,7 @@ export const PACKAGE = 'app.builtbyroger.skiwithme';
 export const GOOGLE_PRODUCT = { day: 'day_pass', week: 'week_pass', season: 'season_pass', crew: 'crew_season_pass' };
 const API = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}`;
 const SCOPE = 'https://www.googleapis.com/auth/androidpublisher';
+export const CONFIRM_WINDOW_MS = 3 * 864e5;
 const GRACE_MS = 6 * 3600e3; // as for Apple: the daily check can come a little after the period ends
 
 export const planOfGoogle = (productId) => Object.keys(GOOGLE_PRODUCT).find((k) => GOOGLE_PRODUCT[k] === productId) || null;
@@ -130,13 +131,15 @@ export async function lookUp(env, plan, token, fetcher = fetch) {
   return record ? { record } : { error: 'not_google' };
 }
 
-/** Tell Google the purchase was delivered (see the top of this file). Failures are left for the next time it is seen. */
+/** Tell Google the purchase was delivered (see the top of this file). A failure is retried by the daily job
+ *  (retryGoogleConfirm in worker/index.js) until Google's three days are over. Returns true when Google accepted it,
+ *  false when there was nothing to confirm, else Google's HTTP status (503: no access token). */
 export async function confirm(env, record, token, fetcher = fetch) {
   if (!record || record.done || record.revoked) return false;
   const path = record.sub ? `purchases/subscriptions/${GOOGLE_PRODUCT[record.plan]}/tokens/${token}:acknowledge`
     : `purchases/products/${GOOGLE_PRODUCT[record.plan]}/tokens/${token}:consume`;
   const r = await call(env, fetcher, path, 'POST');
-  return r.status === 200 || r.status === 204;
+  return r.status === 200 || r.status === 204 || r.status;
 }
 
 /** A name for this state of a purchase, so the same answer from Google is applied once and a changed one again. */

@@ -3,7 +3,7 @@
 // usage-alert issue and post the weekly summary. Run daily by .github/workflows/usage.yml. See docs/USAGE_ALERTS.md.
 //
 //   node tools/usage/run.mjs                      read Cloudflare (read-only) and print the report
-//   node tools/usage/run.mjs --fake data.json     use made-up numbers instead ({series, missing, notes, selfCount})
+//   node tools/usage/run.mjs --fake data.json     use made-up numbers instead ({series, missing, notes, selfCount, failures})
 //   options: --today YYYY-MM-DD  --plan free|paid  --md out.md  --json out.json  --github  --weekly
 //
 // Environment: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (Cloudflare), CF_WORKERS_PLAN (free|paid), WORKER_NAME,
@@ -29,7 +29,7 @@ else {
   data = await fromCloudflare({ today, worker: process.env.WORKER_NAME || 'skiwithme' });
   const self = await fromWorker({ today, app, secret });
   if (self.error) data.notes.push(self.error + '.');
-  else { Object.assign(data.series, self.series); data.selfCount = self.selfCount; }
+  else { Object.assign(data.series, self.series); data.selfCount = self.selfCount; data.failures = self.failures; }
 }
 
 const r = assessAll(data, { plan, today });

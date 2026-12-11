@@ -44,6 +44,15 @@ export function flush(env, ctx, { now = Date.now(), force = false } = {}) {
   return batch;
 }
 
+const scrub = (v) => (typeof v === 'string' ? v.replace(/\S+@\S+/g, '[address]').slice(0, 200) : v);
+
+export function reportError(env, ctx, kind, reason, detail = {}, { key = `err:${kind}`, force = true } = {}) {
+  const safe = Object.fromEntries(Object.entries(detail || {}).map(([k, v]) => [k, scrub(v)]));
+  console.error(`${kind} failed`, JSON.stringify({ reason, ...safe }));
+  count(key);
+  if (force) flush(env, ctx, { force: true });
+}
+
 const respond = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 /** 404 while the owner has not set USAGE_SECRET (so the endpoints look absent), 401 for a wrong key, else null. */

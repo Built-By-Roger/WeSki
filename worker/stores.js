@@ -56,6 +56,7 @@ export class Accounts extends DurableObject {
       CREATE TABLE IF NOT EXISTS consents (account TEXT, v TEXT, at INTEGER, PRIMARY KEY (account, v));
       CREATE TABLE IF NOT EXISTS usage (day TEXT, k TEXT, n INTEGER, PRIMARY KEY (day, k));
       CREATE TABLE IF NOT EXISTS revokes (hash TEXT PRIMARY KEY, account TEXT, expires INTEGER);
+      CREATE TABLE IF NOT EXISTS google_unconfirmed (token TEXT PRIMARY KEY, plan TEXT, until INTEGER);
     `);
     // each account's App Store token (a UUID the iPhone app attaches to purchases, so Apple's messages name the account)
     if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === 'apple_token')) this.sql.exec('ALTER TABLE accounts ADD COLUMN apple_token TEXT');
@@ -432,6 +433,22 @@ export class Accounts extends DurableObject {
   googleDue(now = Date.now()) {
     return this.rows(`SELECT plan, sub FROM purchases WHERE sub LIKE 'gplay:%' AND status != 'revoked' AND ends < ? AND ends > ?`, now + 2 * 864e5, now - 30 * 864e5)
       .map((r) => ({ plan: r.plan, token: r.sub.slice(6) }));
+  }
+
+  googleUnconfirmed(token, plan, until) {
+    this.sql.exec('INSERT OR REPLACE INTO google_unconfirmed VALUES (?, ?, ?)', token, plan, until);
+  }
+
+  googleConfirmDue(now = Date.now()) {
+    const expired = this.one('SELECT COUNT(*) AS n FROM google_unconfirmed WHERE until <= ?', now).n;
+    this.sql.exec('DELETE FROM google_unconfirmed WHERE until <= ?', now);
+    // 20 a day: each costs two outside requests (look-up, confirm), and the Workers Free plan allows about 50 per
+    // scheduled run, shared with the map-report digest and the other daily jobs
+    return { due: this.rows('SELECT token, plan FROM google_unconfirmed ORDER BY until LIMIT 20'), expired };
+  }
+
+  googleConfirmed(token) {
+    this.sql.exec('DELETE FROM google_unconfirmed WHERE token = ?', token);
   }
 
   /** Website (Paddle) yearly passes that renew within REMINDER_DAYS and have no reminder yet (at most `limit`, soonest first):
