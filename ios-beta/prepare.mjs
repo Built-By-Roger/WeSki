@@ -32,3 +32,14 @@ const withHtml = text => text.replace(/href="(\/legal\/[a-z]+|\/about)(#[^"]*)?"
 for (const file of [...readdirSync('public/legal').filter(name => name.endsWith('.html')).map(name => 'public/legal/' + name), 'public/about.html']) {
   writeFileSync(file, withHtml(readFileSync(file, 'utf8')));
 }
+// Inside the store apps the About page shows no website prices, Paddle or "add this site to your phone" steps: the stores
+// sell the passes there (App Review 3.1.1, 3.1.3; Google Play payments policy), so nothing points to buying elsewhere.
+{
+  const about = readFileSync('public/about.html', 'utf8');
+  const start = about.indexOf('<h3>Plans</h3>'), end = about.indexOf('<h2>Safety</h2>');
+  if (start < 0 || end < start) throw Error('Review the About page step in ios-beta/prepare.mjs');
+  writeFileSync('public/about.html', about.slice(0, start) + `<h3>Plans</h3>
+<p class="note">Day, Week, Season and Crew Season passes are bought in the app (More → SkiWithMe Pass) through ${android ? 'Google Play' : 'the App Store'}, which shows each price before you pay. Every account can try the pass free for one day. See the <a href="/legal/refunds.html">refund policy</a>.</p>
+
+` + about.slice(end));
+}
