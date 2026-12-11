@@ -176,12 +176,13 @@ is a transfer the user starts and expects, which Google does not count as sharin
 
 ## Age rating and content
 
-Apple (App Information → Age Rating): Shared Location **Yes** (group members see each other's live position);
-User-Generated Content, Messaging and Chat, Social Media, Unrestricted Web Access, Advertising, Parental Controls, Age
-Assurance **No**; every content question **None**. Result 4+ (A16 in Brazil, set by Apple). Google Play: target audience
-13 and over; IARC questionnaire: users interact and share location, no chat. Not directed at children: accounts, groups
-and anything sent to us need 13+ (terms section 1, privacy policy "Children"). Full reasoning:
-`docs/APP_STORE_COMPLIANCE.md`.
+Apple (App Information → Age Rating): Age Assurance **Yes** and Shared Location **Yes**; Parental Controls,
+User-Generated Content, Messaging and Chat, Social Media, Unrestricted Web Access, Advertising **No**; every content
+question **None**; no override. Result 4+ (A16 in Brazil, set by Apple). Google Play: target audience 13-15, 16-17 and
+18+; IARC: users interact and share location, digital purchases, no chat. Not directed at children: accounts, groups and
+anything sent to us need 13+, checked by a year-of-birth question (terms section 1, privacy policy "Children").
+Not offered in the EU, EEA, UK, Switzerland, China mainland, South Korea or Russia (owner, 2026-12-11).
+Full reasoning and the exact steps: `docs/APP_STORE_COMPLIANCE.md`.
 
 ## Apple: steps
 

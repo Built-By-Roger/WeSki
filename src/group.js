@@ -91,6 +91,8 @@ export class GroupClient {
   close() { this.send({ t: 'close' }); }
   /** Creator only: take a member out of the group; they cannot rejoin it. */
   remove(id) { this.send({ t: 'remove', id }); }
+  /** Any member: from now on neither of the two sees the other in this group. */
+  block(id) { this.send({ t: 'block', id }); }
 
   end(reason, message) {
     this.stop();

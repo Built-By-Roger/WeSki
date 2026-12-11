@@ -80,6 +80,8 @@ outages (3). No feature is described as making skiing safe.
 
 ## Second pass (2026-12-11, after the owner's review request)
 
+Where this section and the third pass below differ (24-hour promise, age questions, countries), the third pass applies.
+
 What changed, and the source each change rests on:
 
 - **Telephone number** (Apple minimum term 8 asks for the developer's address, telephone number and email): added to terms
@@ -123,71 +125,84 @@ What changed, and the source each change rests on:
   website upgrade through Paddle, reminder emails only for website passes. One gap fixed: the terms now say the Android app has
   no Season to Crew upgrade (cancel in Google Play, then buy Crew), matching `docs/PAID_TIER.md`.
 
-## Remaining blockers and open points
+## Final corrections (2026-12-11, third pass)
 
-Mandatory before submitting:
+- **Blocking by anyone (App Review 1.2, Google Play UGC policy):** every member's card has "Block this person": from then on
+  neither member sees the other's position, name or meeting point in that group (`block` message, `room.blocks`, per-member
+  `publicState`). With the word filter, "Report this person" (email with the group code and name), the creator's "Remove from the
+  group" and leaving, groups have filtering, reporting, blocking and published contact details. The app shows no other content
+  from other people: map-report notes are not shown in the app (only counts and kinds of problems).
+- **Age check in the app:** the first time someone creates or joins a group (also from an invite link), signs in, turns on map
+  help, sends a map report or reply, or sends ski-day feedback, the app asks the year of birth, neutrally (`ageOk` in
+  `src/main.js`). Under 13: those features stay closed with "Ask a parent or guardian"; the answer is remembered so it cannot be
+  re-tried at once. Only "ok" or "under" is kept on the phone; the year is never stored or sent. Tried in a browser (born 2000:
+  goes on; born 2018: refused, remembered). The map itself stays open. This follows the FTC's COPPA guidance for general-audience
+  services (ask age neutrally, do not invite a false answer, act on what you learn).
+- **Moderation promise:** "within 24 hours" replaced by "We review reports promptly" (terms section 8). Apple 1.2 asks for timely
+  action; a one-person company cannot guarantee a 24-hour response.
+- **Android upgrades:** the terms say that cancelling a Season Pass in Google Play only stops the next renewal, the pass runs to the
+  end of its paid year, and buying Crew while it runs means paying for both for the overlap (Google does not refund it by itself).
+- **Countries (owner's decision, 2026-12-11):** the app is not offered in the EU, the EEA (Iceland, Liechtenstein, Norway), the
+  UK, Switzerland, China mainland, South Korea or Russia. No GDPR, UK or Swiss representative is appointed.
 
-1. **Business telephone number**: done in the pages and EULA (+1 (959) 800-6492); still to enter in App Store Connect's trader details.
-2. **Shared Location declaration** in the App Store age-rating questionnaire (required for any submission since 16 November 2026).
-3. **Seller name.** The terms name Built By Roger LLC as licensor. Submit with this EULA once the Apple account shows the LLC
-   as seller (organization conversion done, D-U-N-S verified, Paid Apps Agreement in the LLC's name). If the app must go out under
-   the individual account first, the licensor should be the individual until conversion finishes; tell Claude and the terms
-   can name both for that period.
-4. **EU trader status** (Digital Services Act articles 30-31): selling passes makes the LLC a trader; Apple removes apps from EU
-   storefronts without verified trader details (address, phone, email, shown publicly on the EU App Store page). Or leave the EU
-   out of availability for now.
+## What leaving countries out does, and does not do
 
-Not blocking submission, but known:
+- Store availability follows the country of the person's Apple Account or Google Play account, not where they are standing. A
+  skier with a US account who travels to Zermatt or Val Thorens keeps the app and their pass, and every feature works there (the
+  maps of European resorts stay in the app). No extra permission is needed from them or from you.
+- People with a European account cannot download the app from the stores. The website (skiwithme.builtbyroger.app) is still
+  reachable from Europe and Paddle can still sell passes there; only the store apps are restricted.
+- Uncertainty: GDPR article 3(2)(b) also covers "monitoring the behaviour" of people while they are in the EU, which live location
+  of a visiting skier could be argued to be. Leaving the storefronts out removes the clear case (offering the app to people in
+  Europe) but cannot remove this one entirely. The practical risk for occasional travellers is low; it is not zero.
 
-5. **GDPR article 27 / UK GDPR article 27 representative** for the EU and UK (ongoing location processing is not "occasional").
-   No-cost choice: leave the EU, EEA, UK and Switzerland out of availability until one is appointed. Otherwise, a representative
-   service (a yearly fee).
-6. **China mainland: exclude** (ICP filing required for App Store China; maps need approval under China's surveying rules).
-7. **South Korea: exclude until filed** (Location Information Act: operators, foreign ones included, must report a location-based
-   service to the regulator; the KCC has referred unreported apps to police).
-8. **Russia: exclude** (personal-data localisation law 242-FZ requires Russian citizens' data on servers in Russia).
-9. **Quebec:** the Charter of the French language (as amended by Bill 96, in force since June 2023) requires standard-form
-   contracts to be given in French first. Canada can't be partly excluded on the App Store; the risk is a complaint, not removal.
-   A French version of the terms is the fix when wanted.
-10. **New Jersey:** the Truth-in-Consumer Contract, Warranty and Notice Act penalises "where the law allows" wording that does
-    not say which parts apply in New Jersey. Low risk at this size; noted, not changed.
-11. **Google Play:** target audience 13+ (Families policy then does not apply); data deletion URL; location and foreground-service
-    declarations (possibly a video).
-12. Nothing here guarantees that a term will be enforced in a given court; the changes make the terms more conservative, not certain.
+## Remaining blockers
+
+1. **Seller is the LLC.** Paste this licence only once App Store Connect shows Built By Roger LLC as the seller (organization
+   conversion finished). The licence and terms name the LLC; under the individual account the seller would not match.
+2. **Shared Location: Yes** in the age-rating questionnaire (required for every submission since 16 November 2026).
+3. **The merged build.** The block, remove, report, word filter and age check exist only in this pull request. Build 721 and the
+   live server do not have them. Merge, let the deploy and the new TestFlight build finish, try them on a real phone, then submit.
+4. Call +1 (959) 800-6492 once to check it rings through to you: it is published in the licence and Apple's contact details.
 
 ## Store set-up
 
-**App Store Connect**
-1. App Information → License Agreement → Edit → custom licence agreement: paste the whole of `docs/APP_STORE_EULA.txt` (after the
-   phone number is in), for every country or region.
-2. App Information → Age Rating → Edit: Shared Location **Yes**; User-Generated Content, Messaging and Chat, Social Media,
-   Unrestricted Web Access, Advertising **No**; Parental Controls and Age Assurance **No**; every content question **None**.
-   Result: 4+ (A16 in Brazil).
-3. Business → EU Digital Services Act: trader, with the LLC's address, the business phone number and hello@builtbyroger.app (or
-   remove the EU from availability).
-4. Pricing and Availability: remove China mainland, South Korea and Russia (and the EU, EEA, UK and Switzerland if no
-   representative yet).
-5. App Privacy: the table in `docs/STORE_RELEASE.md` (Name, Precise Location and Other User Content linked).
-6. Subscriptions → SkiWithMe Pass group: Crew Season Pass at a higher level than Season Pass.
-7. Privacy Policy URL `https://skiwithme.builtbyroger.app/legal/privacy`; in the description add
+**App Store Connect** (in this order)
+1. Membership: confirm the account shows Built By Roger LLC (organization). Until then, stop here.
+2. Pricing and Availability → Countries or Regions: deselect all 27 EU countries, Iceland, Liechtenstein, Norway, the United
+   Kingdom, Switzerland, China mainland, South Korea and Russia. Keep the same list for the in-app purchases (they follow the app).
+3. Business (or the app's App Information) → EU Digital Services Act: declare trader, with Built By Roger LLC, the address,
+   +1 (959) 800-6492 and hello@builtbyroger.app. Apple asks every developer to declare a status even without EU distribution;
+   with the EU deselected it is not shown anywhere.
+4. App Information → License Agreement → Edit → custom licence agreement → paste all of `docs/APP_STORE_EULA.txt` → apply to all
+   countries or regions.
+5. App Information → Age Rating → Edit: Parental Controls No; Age Assurance **Yes** (the app asks the year of birth before groups
+   and accounts); Unrestricted Web Access No; User-Generated Content No; Social Media No; Messaging and Chat No; Shared Location
+   **Yes**; Advertising No; every Mature Themes, Medical, Sexuality, Violence and Chance question **None**; Age Rating Override:
+   **None**. Result 4+. Do not pick 13+: a parent can still let a child use the map, and the features that need 13 are age-checked.
+6. App Privacy: the table in `docs/STORE_RELEASE.md` (seven types; Name, Precise Location and Other User Content linked; no
+   tracking).
+7. Subscriptions → SkiWithMe Pass group: drag Crew Season Pass to **level 1** and Season Pass to **level 2** (level 1 is the
+   highest). This is what makes Season to Crew an immediate upgrade with Apple's prorated refund, as the terms say.
+8. App Information: Privacy Policy URL `https://skiwithme.builtbyroger.app/legal/privacy`; description ends with
    "Terms of Use (EULA): https://skiwithme.builtbyroger.app/legal/terms".
-8. Pick the new build made after this pull request is merged (not 721), and paste the review notes below.
+9. The version: choose the new build made after this pull request is merged; App Review Information: the review account, contact
+   phone +1 (959) 800-6492, and the notes below.
 
 **Google Play Console**
-1. App content → Target audience and content: **13-15, 16-17 and 18 and over** only (no age group under 13). Answer that the app
-   does not appeal to children.
-2. App content → Privacy policy URL; Data safety per `docs/STORE_RELEASE.md`; Data deletion: the privacy policy URL.
-3. Content rating (IARC questionnaire): users interact (group members see names and positions): Yes; shares user location with
-   other users: Yes; no chat, no unrestricted user content. Expect "Users Interact, Shares Location" notices.
-4. Store listing: add the Terms link to the full description (Play has no EULA field; terms section 15b applies).
-5. Countries: the same exclusions as Apple.
+1. Production → Countries/regions: remove the same countries.
+2. App content → Target audience and content: tick only **13-15, 16-17 and 18 and over**; "Could your app unintentionally appeal to
+   children?" **No**.
+3. App content → Content rating (IARC): users can interact or exchange content **Yes** (group names and positions); shares the
+   user's current location with other users **Yes**; purchase of digital goods **Yes** (passes); chat and unrestricted internet
+   **No**. Data safety per `docs/STORE_RELEASE.md`; data deletion URL: the privacy policy.
+4. Store listing: add the Terms link to the full description.
 
 ## Builds and deployment
 
-- **iPhone and Android: new builds needed.** The bundled terms and privacy pages, the group screens (remove, report) and ten
-  language files changed. Build 721 has the old versions.
-- **Website and server: a deploy is needed**, which merging does: the server now filters names and handles "remove" in groups.
-  Phones with build 721 keep working against the new server (they never send "remove").
+- **iPhone and Android: new builds needed** (bundled pages, group and age screens, ten language files).
+- **Website and server: a deploy is needed**, which merging does (block, remove and the word filter run on the server). Phones
+  with build 721 keep working against the new server.
 - Nothing is merged, deployed or submitted by this pull request.
 
 ## Consistency check (done 2026-12-11)
@@ -213,8 +228,12 @@ Motion lock: while the skier moves fast on the mountain the screen is covered ("
 unlock it for 10 minutes. The SOS button stays available on it.
 
 Groups: private, joined only with a code from a friend. Display names and meeting-point names are filtered for offensive
-words; the creator can remove a member, who cannot rejoin; anyone can leave; every member's card has "Report this
-person", which emails us, and we review reports within 24 hours. Group data is deleted 12 hours after last activity.
+words; any member can block another (neither then sees the other); the creator can remove a member, who cannot rejoin;
+anyone can leave; every member's card has "Report this person", which emails us, and we review reports promptly. Group
+data is deleted 12 hours after last activity.
+
+Age: the first time someone creates or joins a group, signs in or sends anything, the app asks the year of birth;
+under 13, those features stay closed and only the map can be used. To review groups, use a birth year of 2000.
 
 Account deletion: More → SkiWithMe Pass → Delete my account.
 ```

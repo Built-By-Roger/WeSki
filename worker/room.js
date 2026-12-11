@@ -110,7 +110,7 @@ export function applyMessage(room, memberId, msg, now) {
       const p = msg.point || {};
       const lat = num(p.lat, -90, 90), lon = num(p.lon, -180, 180);
       if (lat === null || lon === null) return { error: 'bad_meet', message: 'Bad meeting point' };
-      room.meet = { lat, lon, name: (rude(p.name) ? '' : clean(p.name, 60)) || 'Meeting point', by: me.name, at: now };
+      room.meet = { lat, lon, name: (rude(p.name) ? '' : clean(p.name, 60)) || 'Meeting point', by: me.name, byId: memberId, at: now };
       return { changed: true };
     }
     case 'closures': {
@@ -133,6 +133,14 @@ export function applyMessage(room, memberId, msg, now) {
       room.removed = [...(room.removed || []), who].slice(-50);
       return { changed: true, kick: who };
     }
+    case 'block': {
+      // any member blocks another (App Store guideline 1.2): from then on neither sees the other's position, name or
+      // meeting point in this group (publicState). Kept with the room, so it is wiped with it.
+      const who = clean(msg.id, 40);
+      if (!room.members[who] || who === memberId) return { error: 'bad_member', message: 'No such member' };
+      room.blocks = { ...(room.blocks || {}), [memberId]: [...new Set([...(room.blocks?.[memberId] || []), who])].slice(-50) };
+      return { changed: true };
+    }
     case 'close': {
       if (room.owner !== memberId) return { error: 'not_owner', message: 'Only the group creator can close the group' };
       return { closed: true };
@@ -144,17 +152,23 @@ export function applyMessage(room, memberId, msg, now) {
   }
 }
 
-/** What every member sees. Positions of members who paused are kept but flagged. */
-export function publicState(room, onlineIds, now) {
+/** Have a and b blocked each other, either way round? */
+export const blocked = (room, a, b) => !!(a && b && (room.blocks?.[a]?.includes(b) || room.blocks?.[b]?.includes(a)));
+
+/** What a member (viewer) sees. Positions of members who paused are kept but flagged. Members blocked either way
+ *  round are left out, and so is a meeting point one of them set. */
+export function publicState(room, onlineIds, now, viewer = null) {
+  const hidden = (id) => viewer && blocked(room, viewer, id);
   return {
     code: room.code,
     owner: room.owner,
     resort: room.resort || null,
     now,
     max: MAX_MEMBERS,
-    meet: room.meet,
+    meet: room.meet && hidden(room.meet.byId) ? null : room.meet,
+    blocked: viewer ? room.blocks?.[viewer] || [] : [],
     closures: room.closures,
-    members: Object.values(room.members).map((m) => ({
+    members: Object.values(room.members).filter((m) => !hidden(m.id)).map((m) => ({
       id: m.id, name: m.name, avatar: m.avatar, color: m.color,
       sharing: m.sharing, online: onlineIds.has(m.id), pos: m.pos,
     })),

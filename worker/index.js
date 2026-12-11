@@ -519,9 +519,10 @@ export class GroupRoom extends DurableObject {
   broadcast() {
     const now = Date.now();
     const online = new Set(this.ctx.getWebSockets().map((ws) => ws.deserializeAttachment()?.id).filter(Boolean));
-    const msg = JSON.stringify({ t: 'state', ...publicState(this.room, online, now) });
+    // each member gets their own view: people they blocked, or who blocked them, are left out
     for (const ws of this.ctx.getWebSockets()) {
-      try { ws.send(msg); } catch { /* socket closing */ }
+      const viewer = ws.deserializeAttachment()?.id || null;
+      try { ws.send(JSON.stringify({ t: 'state', ...publicState(this.room, online, now, viewer) })); } catch { /* socket closing */ }
     }
   }
 

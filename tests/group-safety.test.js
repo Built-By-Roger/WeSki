@@ -40,3 +40,22 @@ describe('removing a member', () => {
     expect(applyMessage(room, 'owner0001', { t: 'remove', id: 'owner0001' }, 4).error).toBe('bad_member');
   });
 });
+
+describe('blocking a member', () => {
+  it('any member can block another; neither then sees the other, or a meeting point the other set', async () => {
+    const { publicState } = await import('../worker/room.js');
+    const room = newRoom('ABCDEF', 0);
+    hello(room, 'owner0001', 'Ann');
+    hello(room, 'member001', 'Bob');
+    hello(room, 'member002', 'Cat');
+    applyMessage(room, 'member002', { t: 'meet', point: { lat: 1, lon: 2, name: 'Lodge' } }, 2);
+    expect(applyMessage(room, 'member001', { t: 'block', id: 'member002' }, 3).changed).toBe(true);
+    const ids = (v) => publicState(room, new Set(), 4, v).members.map((m) => m.id).sort();
+    expect(ids('member001')).toEqual(['member001', 'owner0001']);
+    expect(ids('member002')).toEqual(['member002', 'owner0001']);
+    expect(ids('owner0001')).toEqual(['member001', 'member002', 'owner0001']);
+    expect(publicState(room, new Set(), 4, 'member001').meet).toBeNull();
+    expect(publicState(room, new Set(), 4, 'owner0001').meet.name).toBe('Lodge');
+    expect(applyMessage(room, 'member001', { t: 'block', id: 'member001' }, 5).error).toBe('bad_member');
+  });
+});
