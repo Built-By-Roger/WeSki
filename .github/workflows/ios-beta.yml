@@ -117,7 +117,7 @@ jobs:
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keypass" "$keychain" >/dev/null
           security list-keychains -d user -s "$keychain" "$HOME/Library/Keychains/login.keychain-db"
           # Scope signing to the application target so Swift package resources use their own settings.
-          export TEAM_ID="$team" PROFILE_UUID="$uuid"
+          export TEAM_ID="$team" PROFILE_UUID="$uuid" PROFILE_PLIST="$signing/profile.plist"
           python3 - <<'PY'
           from pathlib import Path
           import os, plistlib, subprocess
@@ -130,6 +130,11 @@ jobs:
               if config['name'] == 'Release':
                   config['buildSettings'].update(CODE_SIGN_STYLE='Manual', DEVELOPMENT_TEAM=os.environ['TEAM_ID'],
                       CODE_SIGN_IDENTITY='Apple Distribution', PROVISIONING_PROFILE_SPECIFIER=os.environ['PROFILE_UUID'])
+                  # Declared Age Range (Texas SB 2420) only once the profile carries it; see ios-beta/configure.py
+                  if plistlib.loads(Path(os.environ['PROFILE_PLIST']).read_bytes()).get('Entitlements', {}).get('com.apple.developer.declared-age-range'):
+                      config['buildSettings']['CODE_SIGN_ENTITLEMENTS'] = 'App/App.entitlements'
+                  else:
+                      print('::warning::The provisioning profile has no Declared Age Range capability: store age signals are off in this build')
           path.write_bytes(plistlib.dumps(project))
           options = dict(method='app-store-connect', destination='upload', signingStyle='manual',
               teamID=os.environ['TEAM_ID'], signingCertificate='Apple Distribution', manageAppVersionAndBuildNumber=False,

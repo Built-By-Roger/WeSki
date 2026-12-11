@@ -60,8 +60,10 @@ jobs:
         run: |
           ./gradlew --no-daemon assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/SkiWithMe-test.apk"
-      - name: Build the Play Store file (only once the upload key exists)
+      # Only main sees the upload key: a pull request builds and starts the unsigned test version above (#324).
+      - name: Build the Play Store file (only on main, once the upload key exists)
         id: play-file
+        if: github.ref == 'refs/heads/main'
         working-directory: ios-beta/android
         shell: bash
         env:
