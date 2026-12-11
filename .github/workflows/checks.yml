@@ -22,17 +22,17 @@ jobs:
     # a run with no kept maps downloads all of them (about 4 minutes alone, much longer while Cloudflare asks busy runs to wait)
     timeout-minutes: 60
     env:
-      NO_SECRETS: ${{ github.event.pull_request.head.repo.fork == true || github.actor == 'dependabot[bot]' }}
+      NO_SECRETS: ${{ github.event.pull_request.head.repo.fork == true || github.event.pull_request.user.login == 'dependabot[bot]' || github.actor == 'dependabot[bot]' || startsWith(github.head_ref, 'dependabot/') }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
       # same as the deploy: R2 maps are downloaded so every mountain is tested, and a failed download fails the check
       # (#321). Pull-request code runs here, so it only ever gets the token that can read R2, never the deploy token
-      # (#324). Pull requests from forks and from Dependabot get no secrets at all: for those the maps are skipped on
+      # (#324), and only in the download step's own env. npm ci runs after it: maps_r2.mjs needs only Node itself, so no
+      # package or install script has run before the token is used. Pull requests from forks and from Dependabot get no secrets at all: for those the maps are skipped on
       # purpose, with a notice, and only Jay Peak (kept in git) is tested.
       - name: Skip the maps on purpose (this pull request gets no secrets)
         if: env.NO_SECRETS == 'true'
@@ -69,6 +69,7 @@ jobs:
             public/data/*/*
             !public/data/jay-peak/*
           key: r2-maps-v1-${{ hashFiles('public/data/*/r2.etags.json') }}
+      - run: npm ci
       - run: npm test
       - run: node tools/maps_r2.mjs drop
       - run: npm run build:assets
