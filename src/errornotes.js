@@ -10,30 +10,38 @@ export const MAX_MESSAGE = 300;       // characters of the error text
 export const MAX_STACK_LINES = 5;     // lines of the stack
 export const MAX_LINE = 160;          // characters per stack line
 export const KINDS = ['error', 'rejection', 'map', 'webgl'];
+export const MAP_WEBGL_QUIET_MS = 30e3;
 
 // errors that say nothing useful (another site's script, a browser's own resize warning)
 const NOISE = /^(Script error\.?|ResizeObserver loop (limit exceeded|completed with undelivered notifications)\.?)$/i;
+const FILE_EXT = '(?:m?js|css|json|html?|map|wasm)';
+const EMAIL_FILE = new RegExp(`\\.${FILE_EXT}$`, 'i');
+const linePos = (s) => s.match(/(?::\d+){1,2}$/)?.[0] || '';
 
 /** Remove from a piece of error text anything that could say who or where someone is. */
 export function scrub(text) {
   return String(text ?? '')
-    // emails first: once addresses are cut short, a Safari stack line ("draw@index-Ab12.js:3:4") would look like one
-    .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, '[email]')
+    // emails first; a Safari stack line ("draw@index-Ab12.js:3:4") is a function and a file, not an address
+    .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, (m, at, s) =>
+      (EMAIL_FILE.test(m) || /^:\d/.test(s.slice(at + m.length)) ? m : '[email]'))
     // web addresses (and app-local ones) become the file name only, without query or hash
-    .replace(/\b(?:https?|capacitor|file|blob|webkit-masked-url|chrome-extension|moz-extension|safari-web-extension):\/\/[^\s()<>"'`]*/gi, (u) => {
+    .replace(/\b(?:https?|wss?|capacitor|file|blob|webkit-masked-url|chrome-extension|moz-extension|safari-web-extension):\/\/[^\s()<>"'`]*/gi, (u) => {
       // keep the ":line:col" a stack line puts after the file, even after a query
-      const pos = u.match(/(?::\d+){1,2}$/)?.[0] || '';
+      const pos = linePos(u);
       const path = u.slice(0, u.length - pos.length).replace(/^[a-z-]+:\/\/[^/]*/i, '').replace(/[?#].*$/, '');
       const name = path.split('/').filter(Boolean).pop() || '';
       return (name.replace(/[^\w.-]/g, '').slice(0, 60) || '[url]') + pos;
     })
+    .replace(/(\/[^\s?#()<>"'`]*)[?#][^\s()<>"'`]*/g, (m, path) => path + linePos(m))
     // a pair of coordinates ("44.53, -72.78") or any number with three or more decimals (degrees, map metres)
     .replace(/-?\d{1,3}\.\d+\s*[,;/ ]\s*-?\d{1,3}\.\d+/g, '[pos]')
     .replace(/-?\d+\.\d{3,}/g, '[num]')
-    // group codes (6 capitals and digits with at least one digit), long random ids and long digit runs (phone numbers)
-    .replace(/\b(?=[A-Z2-9]*\d)(?=[A-Z2-9]*[A-Z])[A-Z2-9]{6}\b/g, '[code]')
+    .replace(/\beyJ[\w-]*(?:\.[\w-]*){1,2}/g, '[id]')
+    .replace(/(?<![\w+/])(?=[A-Za-z0-9+/]*[+/])(?=[A-Za-z0-9+/]*\d)(?=[A-Za-z0-9+/]*[a-z])(?=[A-Za-z0-9+/]*[A-Z])[A-Za-z0-9+/]{20,}={0,2}/g, '[id]')
+    // group codes (6 characters of the code alphabet, worker/room.js), long random ids and long digit runs (phone numbers)
+    .replace(/\b[A-HJKMNP-Z2-9]{6}\b/g, '[code]')
     // (a whole token only, and never a file name such as "forecastview-Ab12Cd34.js")
-    .replace(/(?<![\w-])(?=[\w-]*\d)(?=[\w-]*[A-Za-z])[\w-]{16,}(?![\w-])(?!\.[A-Za-z]{2,4}\b)/g, '[id]')
+    .replace(new RegExp(`(?<![\\w-])(?=[\\w-]*\\d)(?=[\\w-]*[A-Za-z])[\\w-]{16,}(?![\\w-])(?!\\.${FILE_EXT}\\b)`, 'g'), '[id]')
     .replace(/\+?\d[\d ()-]{7,}\d/g, '[num]')
     .replace(/\s+/g, ' ')
     .trim();
@@ -56,7 +64,7 @@ export function describe(value) {
     const name = value.name && value.name !== 'Error' ? `${value.name}: ` : '';
     return { message: name + String(value.message ?? ''), stack: String(value.stack ?? '') };
   }
-  return { message: typeof value === 'string' ? value : (() => { try { return JSON.stringify(value) ?? String(value); } catch { return String(value); } })(), stack: '' };
+  return { message: typeof value === 'string' ? value : Object.prototype.toString.call(value).slice(8, -1), stack: '' };
 }
 
 /**
@@ -91,10 +99,11 @@ export function appKind(g = globalThis) {
  * version, mountain and app at the moment of the error; `enabled` false sends nothing at all (local development
  * without the flag, preview builds with the test tools). At most `max` notes, and each message once.
  */
-export function createErrorNotes({ send, context = () => ({}), enabled = true, max = MAX_NOTES }) {
+export function createErrorNotes({ send, context = () => ({}), enabled = true, max = MAX_NOTES, now = Date.now }) {
   const seen = new Set();
-  let sent = 0, busy = false;
+  let sent = 0, busy = false, mapFailedAt = -Infinity;
   const report = (kind, value) => {
+    if (kind === 'map') mapFailedAt = now();
     if (!enabled || sent >= max || busy) return false;
     busy = true;   // an error thrown while building or sending a note must not report itself
     try {
@@ -121,8 +130,9 @@ export function createErrorNotes({ send, context = () => ({}), enabled = true, m
       win.addEventListener('unhandledrejection', (e) => report('rejection', e?.reason));
       // "webglcontextlost" does not bubble, so it is caught on its way down to the canvas
       win.addEventListener('webglcontextlost', (e) => {
+        if (win.document?.hidden || now() - mapFailedAt < MAP_WEBGL_QUIET_MS) return;
         const where = e?.target?.closest?.('[id]')?.id || e?.target?.id || 'canvas';
-        report('webgl', `WebGL context lost (${scrub(where).slice(0, 24)}, page ${win.document?.visibilityState || 'unknown'})`);
+        report('webgl', `WebGL context lost (${scrub(where).slice(0, 24)})`);
       }, true);
     },
   };

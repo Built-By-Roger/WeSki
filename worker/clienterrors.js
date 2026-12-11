@@ -11,6 +11,7 @@ export const CLIENT_ERRORS = '_errors';
 export const MAX_BODY = 4000;                 // bytes of one note as sent
 export const NOTES_PER_NETWORK_PER_DAY = 30;  // a network shared by many phones (a resort's wifi) shares this
 export const MAX_ROWS_PER_DAY = 500;          // new kinds of error beyond this in one day are dropped; counts still grow
+export const NEW_KINDS_PER_NETWORK_PER_DAY = 20;
 export const KEEP_DAYS = 30;
 
 const APPS = ['web', 'ios', 'android'];
@@ -45,11 +46,16 @@ export async function errorHash(note) {
 const ensure = (sql) => sql.exec(`CREATE TABLE IF NOT EXISTS client_errors (day TEXT, hash TEXT, v TEXT, app TEXT, n INTEGER,
   kind TEXT, msg TEXT, stack TEXT, screen TEXT, resort TEXT, PRIMARY KEY (day, hash, v, app))`);
 
-/** Add one note to today's counts (on the CLIENT_ERRORS store). Deletes days older than KEEP_DAYS. */
-export function addClientError(sql, note, hash, now = Date.now()) {
+const prune = (sql, now) => sql.exec('DELETE FROM client_errors WHERE day < ?', day(now - KEEP_DAYS * 86400e3));
+
+/**
+ * Add one note to today's counts (on the CLIENT_ERRORS store). Deletes days older than KEEP_DAYS. `allowNew()` is
+ * asked only before a new kind of error is added (the sending network's own daily share).
+ */
+export function addClientError(sql, note, hash, now = Date.now(), allowNew = () => true) {
   ensure(sql);
   const today = day(now);
-  sql.exec('DELETE FROM client_errors WHERE day < ?', day(now - KEEP_DAYS * 86400e3));
+  prune(sql, now);
   const row = [...sql.exec('SELECT n FROM client_errors WHERE day = ? AND hash = ? AND v = ? AND app = ?', today, hash, note.v, note.app)][0];
   if (row) {
     // the latest screen and mountain it happened on, to help find it
@@ -57,14 +63,15 @@ export function addClientError(sql, note, hash, now = Date.now()) {
     return { ok: true };
   }
   const rows = Number([...sql.exec('SELECT COUNT(*) AS c FROM client_errors WHERE day = ?', today)][0]?.c || 0);
-  if (rows >= MAX_ROWS_PER_DAY) return { ok: true, dropped: true };
+  if (rows >= MAX_ROWS_PER_DAY || !allowNew()) return { ok: true, dropped: true };
   sql.exec('INSERT INTO client_errors VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?, ?)', today, hash, note.v, note.app, note.kind, note.msg, JSON.stringify(note.stack), note.screen, note.resort);
   return { ok: true };
 }
 
 /** One day's notes grouped by error, most first: [{hash, n, kind, msg, stack, screen, resort, versions: {v: n}, apps: {app: n}}]. */
-export function clientErrorsOn(sql, dayText) {
+export function clientErrorsOn(sql, dayText, now = Date.now()) {
   ensure(sql);
+  prune(sql, now);
   const by = new Map();
   for (const r of sql.exec('SELECT hash, v, app, n, kind, msg, stack, screen, resort FROM client_errors WHERE day = ?', dayText)) {
     let e = by.get(r.hash);
@@ -86,8 +93,10 @@ export function clientErrorsOn(sql, dayText) {
  */
 export async function clientErrorResponse(request, store, ipKey, known) {
   const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-  const raw = await request.text();
-  if (raw.length > MAX_BODY) return json({ error: 'too big' }, 413);
+  if (Number(request.headers.get('content-length')) > MAX_BODY) return json({ error: 'too big' }, 413);
+  const bytes = await request.arrayBuffer();
+  if (bytes.byteLength > MAX_BODY) return json({ error: 'too big' }, 413);
+  const raw = new TextDecoder().decode(bytes);
   let body;
   try { body = JSON.parse(raw); } catch { return json({ error: 'bad note' }, 400); }
   const c = cleanClientError(body, known);

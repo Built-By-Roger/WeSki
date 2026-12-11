@@ -12,7 +12,7 @@ import { keepResort } from './capture.js';
 import { flush } from './usage.js';
 import { addFeedbackCounts, FEEDBACK_PER_NETWORK_PER_DAY } from './calibration.js';
 import { CONFIDENCE, scoreProblems } from './confidence.js';
-import { addClientError, clientErrorsOn, NOTES_PER_NETWORK_PER_DAY } from './clienterrors.js';
+import { addClientError, clientErrorsOn, NOTES_PER_NETWORK_PER_DAY, NEW_KINDS_PER_NETWORK_PER_DAY } from './clienterrors.js';
 
 /** One per watched resort: 72 hours of weather history, the last good forecast and the forecast archive (see docs/FORECAST_HISTORY.md). */
 export class ForecastHistory extends DurableObject {
@@ -544,7 +544,7 @@ export class ResortLog extends DurableObject {
   // ---- app error notes (#317), on the object named CLIENT_ERRORS only (worker/clienterrors.js)
   clientError(note, hash, ipKey, now = Date.now()) {
     if (!this.allow('ce:' + ipKey, NOTES_PER_NETWORK_PER_DAY, 86400e3)) return { error: 'too_many' };
-    return addClientError(this.sql, note, hash, now);
+    return addClientError(this.sql, note, hash, now, () => this.allow('cen:' + ipKey, NEW_KINDS_PER_NETWORK_PER_DAY, 86400e3));
   }
 
   clientErrors(dayText) { return clientErrorsOn(this.sql, dayText); }

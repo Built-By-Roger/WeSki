@@ -2,8 +2,8 @@
 // ResortLog on a real SQLite database) and the daily email's "App errors yesterday" part (worker/digest.js).
 import { describe, it, expect, vi } from 'vitest';
 import { createRequire } from 'node:module';
-import { scrub, stackLines, buildNote, createErrorNotes, appKind, MAX_NOTES, MAX_MESSAGE, MAX_STACK_LINES } from '../src/errornotes.js';
-import { cleanClientError, clientErrorResponse, addClientError, clientErrorsOn, errorHash, CLIENT_ERRORS, MAX_BODY, NOTES_PER_NETWORK_PER_DAY, MAX_ROWS_PER_DAY, KEEP_DAYS } from '../worker/clienterrors.js';
+import { scrub, stackLines, buildNote, describe as describeError, createErrorNotes, appKind, MAX_NOTES, MAX_MESSAGE, MAX_STACK_LINES, MAP_WEBGL_QUIET_MS } from '../src/errornotes.js';
+import { cleanClientError, clientErrorResponse, addClientError, clientErrorsOn, errorHash, CLIENT_ERRORS, MAX_BODY, NOTES_PER_NETWORK_PER_DAY, MAX_ROWS_PER_DAY, NEW_KINDS_PER_NETWORK_PER_DAY, KEEP_DAYS } from '../worker/clienterrors.js';
 import { buildDigest, runDigest, appErrorLines, DIGEST_INDEX, MAX_APP_ERRORS } from '../worker/digest.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
@@ -58,6 +58,40 @@ describe('scrub: nothing that says who or where', () => {
     expect(scrub('WEBGL context: TypeError')).toBe('WEBGL context: TypeError');
   });
 
+  it('removes group codes made only of letters, but not words with letters codes never use', () => {
+    expect(scrub('No group ABCDEF')).toBe('No group [code]');
+    expect(scrub('NETWORK ERROR in SCRIPT')).toBe('NETWORK ERROR in SCRIPT');
+    expect(scrub('Abcdef abcdef')).toBe('Abcdef abcdef');
+  });
+
+  it('cuts ws:// and wss:// addresses to the file name', () => {
+    expect(scrub('WebSocket wss://skiwithme.builtbyroger.app/api/groups/AB3CDE/ws?name=Zach failed')).toBe('WebSocket ws failed');
+    expect(scrub('closed ws://localhost:8787/room/sock?m=x')).toBe('closed sock');
+  });
+
+  it('cuts the query from relative addresses', () => {
+    expect(scrub('GET /api/groups/ABCDEF?m=member12 404')).toBe('GET /api/groups/[code] 404');
+    expect(scrub('at /assets/x.js?v=1:3:4')).toBe('at /assets/x.js:3:4');
+  });
+
+  it('removes tokens: JWTs and long base64 runs', () => {
+    const jwt = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U';
+    expect(scrub(`Bearer ${jwt} rejected`)).toBe('Bearer [id] rejected');
+    expect(scrub('key ab.cd eyJab.eyJcd.abc end')).toBe('key ab.cd [id] end');
+    expect(scrub('token q1W2e3R4t5Y6+u7I8o9P0/aSdFgH== bad')).toBe('token [id] bad');
+    expect(scrub('at forecastview-Ab12Cd34Ef56Gh.js:1:2')).toBe('at forecastview-Ab12Cd34Ef56Gh.js:1:2');
+    expect(scrub('id 5f3a9c0d1e2b4a6c8d0e1f2a.abc')).toBe('id [id].abc');
+  });
+
+  it('keeps Safari stack lines (function@file:line:col) through the phone and the server', () => {
+    const e = new Error('boom');
+    e.stack = 'draw@https://skiwithme.builtbyroger.app/assets/index-BXk3aQ9z.js:12:345\nglobal code@capacitor://localhost/assets/map-Zz9Yy8Xx.js:1:2';
+    const n = buildNote('error', e, CTX);
+    expect(n.stack).toEqual(['draw@index-BXk3aQ9z.js:12:345', 'global code@map-Zz9Yy8Xx.js:1:2']);
+    expect(cleanClientError(n).note.stack).toEqual(['draw@index-BXk3aQ9z.js:12:345', 'global code@map-Zz9Yy8Xx.js:1:2']);
+    expect(cleanClientError({ ...n, msg: 'mail zach@example.com or a@b.co' }).note.msg).toBe('mail [email] or [email]');
+  });
+
   it('keeps a few short stack lines and drops the line that repeats the message', () => {
     const stack = 'TypeError: x is undefined\n' + Array.from({ length: 9 }, (_, i) => `    at f${i} (https://a.test/assets/main-Q1w2E3r4.js:${i + 1}:2)`).join('\n');
     const lines = stackLines(stack, 'TypeError: x is undefined');
@@ -67,6 +101,13 @@ describe('scrub: nothing that says who or where', () => {
 });
 
 describe('buildNote', () => {
+  it('sends only the type of a rejection value that is not an Error or text', () => {
+    expect(describeError({ email: 'a@b.co', lat: 44.5 }).message).toBe('Object');
+    expect(describeError([1, 2]).message).toBe('Array');
+    expect(describeError(undefined).message).toBe('Undefined');
+    expect(buildNote('rejection', { token: 'secret' }, CTX).msg).toBe('Object');
+  });
+
   it('carries the error, the stack, the screen, version, mountain and app only', () => {
     const e = new TypeError('Cannot read properties of undefined (reading "x") near 44.5301, -72.7812');
     e.stack = 'TypeError: boom\n    at a (https://a.test/assets/map-Zz9Yy8Xx.js:1:2)';
@@ -136,9 +177,41 @@ describe('createErrorNotes: a few notes per session, each message once', () => {
     expect(sent.map((n) => [n.kind, n.msg])).toEqual([
       ['error', 'Uncaught ReferenceError: foo is not defined'],
       ['rejection', 'Load failed'],
-      ['webgl', 'WebGL context lost (map, page visible)'],
+      ['webgl', 'WebGL context lost (map)'],
     ]);
     expect(sent[0].stack).toEqual(['at index-AAAA1111.js:10:4']);
+  });
+});
+
+describe('createErrorNotes: lost WebGL drawing that is not a fault', () => {
+  const flush = () => new Promise((r) => setTimeout(r, 0));
+  const setup = () => {
+    const handlers = {};
+    const win = { document: { hidden: false }, addEventListener: (t, f) => { handlers[t] = f; } };
+    const sent = [];
+    let t = 1000;
+    const notes = createErrorNotes({ send: (n) => sent.push(n), context: () => CTX, now: () => t });
+    notes.listen(win);
+    return { handlers, win, sent, notes, tick: (ms) => { t += ms; } };
+  };
+  const lost = { target: { id: 'map' } };
+
+  it('skips WebGL lost while the page is hidden (iOS drops it in the background)', async () => {
+    const { handlers, win, sent } = setup();
+    win.document.hidden = true;
+    handlers.webglcontextlost(lost);
+    await flush();
+    expect(sent).toEqual([]);
+  });
+
+  it('skips WebGL lost right after a map build failure, and reports it later', async () => {
+    const { handlers, sent, notes, tick } = setup();
+    notes.report('map', new Error('Could not build the map'));
+    handlers.webglcontextlost(lost);
+    tick(MAP_WEBGL_QUIET_MS);
+    handlers.webglcontextlost(lost);
+    await flush();
+    expect(sent.map((n) => n.kind)).toEqual(['map', 'webgl']);
   });
 });
 
@@ -199,6 +272,23 @@ describe('server: storing counts', () => {
       .toEqual([new Date(NOW - (KEEP_DAYS - 1) * DAY).toISOString().slice(0, 10), new Date(NOW).toISOString().slice(0, 10)]);
   });
 
+  it('deletes days older than KEEP_DAYS when the daily email reads the counts too', async () => {
+    const sql = fakeSql();
+    const h = await errorHash(note());
+    addClientError(sql, note(), h, NOW - (KEEP_DAYS + 1) * DAY);
+    clientErrorsOn(sql, new Date(NOW - DAY).toISOString().slice(0, 10), NOW);
+    expect(sql.exec('SELECT COUNT(*) AS c FROM client_errors')[0].c).toBe(0);
+  });
+
+  it(`limits each network to ${NEW_KINDS_PER_NETWORK_PER_DAY} new kinds of error a day, still counting known ones`, async () => {
+    const store = newStore();
+    for (let i = 0; i < NEW_KINDS_PER_NETWORK_PER_DAY; i++) expect(store.clientError(note(), 'k' + i, 'net-a', NOW)).toEqual({ ok: true });
+    expect(store.clientError(note(), 'new', 'net-a', NOW)).toEqual({ ok: true, dropped: true });
+    expect(store.clientError(note(), 'k0', 'net-a', NOW)).toEqual({ ok: true });
+    expect(store.clientError(note(), 'new', 'net-b', NOW)).toEqual({ ok: true });
+    expect(store.clientErrors(new Date(NOW).toISOString().slice(0, 10))).toHaveLength(NEW_KINDS_PER_NETWORK_PER_DAY + 1);
+  });
+
   it('stops adding new kinds of error after MAX_ROWS_PER_DAY in one day, still counting known ones', async () => {
     const sql = fakeSql();
     for (let i = 0; i < MAX_ROWS_PER_DAY; i++) addClientError(sql, note(), 'h' + i, NOW);
@@ -226,6 +316,10 @@ describe('server: the route', () => {
     expect((await clientErrorResponse(req('not json'), store, 'k')).status).toBe(400);
     expect((await clientErrorResponse(req({ ...body, msg: 5 }), store, 'k')).status).toBe(400);
     expect((await clientErrorResponse(req({ ...body, msg: 'x'.repeat(MAX_BODY) }), store, 'k')).status).toBe(413);
+    expect((await clientErrorResponse(req({ ...body, msg: 'é'.repeat(MAX_BODY / 2) }), store, 'k')).status).toBe(413);
+    const declared = req(body, { headers: { 'content-length': String(MAX_BODY + 1) } });
+    expect((await clientErrorResponse(declared, store, 'k')).status).toBe(413);
+    expect(declared.bodyUsed).toBe(false);
     expect(store.clientError).not.toHaveBeenCalled();
   });
 

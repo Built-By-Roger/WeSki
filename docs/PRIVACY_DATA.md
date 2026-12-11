@@ -188,18 +188,23 @@ when the phone is offline) and lost WebGL drawing on the map or globe (`webglcon
   build was made from, `VITE_APP_BUILD` in `vite.config.js`), the mountain open at the time, and `web`, `ios` or
   `android`.
 - **Never sent:** position, email, account, sign-in, group code, member id, install id or any device identifier.
-  `scrub()` removes from the text and stack anything that looks like an email, a pair of coordinates or a number with 3
-  or more decimals (degrees, map metres), a phone number, a group code (6 capitals and digits) or a long random id;
-  the server runs the same `scrub()` again (`worker/clienterrors.js`).
+  `scrub()` removes from the text and stack anything that looks like an email (but not a Safari stack line such as
+  `draw@index-Ab12.js:3:4`), a pair of coordinates or a number with 3 or more decimals (degrees, map metres), a phone
+  number, a group code (any 6 characters of the code alphabet in `worker/room.js`), a sign-in token (JWT, long base64)
+  or a long random id; web addresses (`http`, `ws` and app-local ones) are cut to the file name and relative addresses
+  lose their query and hash. The server runs the same `scrub()` again (`worker/clienterrors.js`). A rejection with a
+  value that is not an error or text sends only its type (`Object`), never its contents. Lost WebGL drawing is not
+  sent while the page is hidden (iOS drops it in the background) or within 30 seconds of a map build failure.
 - **How many:** at most 5 notes per app session, each message once. Nothing is sent from `npm run dev` unless local
   storage `weski:errorNotes` is `1`, and nothing from builds with the test tools (`VITE_TEST_TOOLS`, the preview).
   Error notes are not part of map help: they are about the app, not the skier, and carry nothing about the person.
-- **Server:** `POST /api/client-error` (4,000 bytes at most) checks every field, keeps only mountains in the app's
+- **Server:** `POST /api/client-error` (4,000 bytes at most, refused by its declared length before it is read) checks every field, keeps only mountains in the app's
   index, and adds the note to a count in the `ResortLog` object named `_errors`, table `client_errors`: one row per
   (UTC day, error hash, version, app) with the count, the scrubbed text and stack, and the latest screen and mountain.
   The error hash is the first 16 characters of SHA-256(kind | text | first stack line). At most 500 different errors a
-  day (more are dropped; known ones still count). Rows older than 30 days are deleted with the next note. Rate limit:
-  30 notes a day per network, with the same daily-changing network key as the other limits, kept in the `limits`
+  day, and at most 20 new ones a day from one network (more are dropped; known ones still count). Rows older than 30
+  days are deleted with the next note and by the daily email's read, so they go within a day. Rate limit: 30 notes a
+  day per network, with the same daily-changing network key as the other limits, kept in the `limits`
   table only (never with the notes) and deleted within a day.
 - **Daily email:** `worker/digest.js` adds "App errors yesterday": the 10 most frequent errors of the previous UTC
   day with counts, versions and apps, where each was last seen, and the first stack lines. The email now also goes
