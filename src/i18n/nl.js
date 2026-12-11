@@ -805,4 +805,9 @@ export default {
   1810: "Ik ben passagier, ik ski of snowboard niet",
   1811: "Schuif om te ontgrendelen",
   1812: "10 minuten ontgrendeld.",
+  1813: "Uit de groep verwijderen",
+  1814: "Deze persoon melden",
+  1815: "Alleen wie de groep heeft gemaakt kan iemand verwijderen. Iedereen kan een groep op elk moment verlaten.",
+  1816: "Deze persoon uit de groep verwijderen? Hun locatie wordt gewist en ze kunnen niet opnieuw lid worden van deze groep.",
+  1817: "De maker van de groep heeft je uit de groep verwijderd.",
 };

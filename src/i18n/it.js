@@ -805,4 +805,9 @@ export default {
   1810: "Sono un passeggero, non sto sciando né facendo snowboard",
   1811: "Scorri per sbloccare",
   1812: "Sbloccato per 10 minuti.",
+  1813: "Rimuovi dal gruppo",
+  1814: "Segnala questa persona",
+  1815: "Solo chi ha creato il gruppo può rimuovere qualcuno. Chiunque può lasciare un gruppo in qualsiasi momento.",
+  1816: "Rimuovere questa persona dal gruppo? La sua posizione viene cancellata e non potrà rientrare in questo gruppo.",
+  1817: "Chi ha creato il gruppo ti ha rimosso dal gruppo.",
 };

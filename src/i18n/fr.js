@@ -805,4 +805,9 @@ export default {
   1810: "Je suis passager, je ne skie pas et je ne fais pas de snowboard",
   1811: "Glisse pour déverrouiller",
   1812: "Déverrouillé pour 10 minutes.",
+  1813: "Retirer du groupe",
+  1814: "Signaler cette personne",
+  1815: "Seul le créateur du groupe peut retirer quelqu’un. Chacun peut quitter un groupe à tout moment.",
+  1816: "Retirer cette personne du groupe ? Sa position est supprimée et elle ne pourra plus rejoindre ce groupe.",
+  1817: "Le créateur du groupe vous a retiré du groupe.",
 };

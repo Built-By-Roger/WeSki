@@ -78,65 +78,116 @@ outages (3). No feature is described as making skiing safe.
 | `docs/STORE_RELEASE.md` | Store privacy answers per the audit; EULA step | Correct App Store Connect and Play answers |
 | `docs/PRIVACY_DATA.md`, `CLAUDE.md` | Notes for future work | Keep the next change consistent |
 
-## Needs your confirmation or a lawyer
+## Second pass (2026-12-11, after the owner's review request)
 
-1. **Apple account in conversion.** The terms name Built By Roger LLC as the licensor. Publish only once the App Store seller is
-   Built By Roger LLC (organization membership, Paid Apps Agreement in the LLC's name). If the app went out under the individual
-   account, the seller name on the App Store would not match the licensor; the terms do not mention the membership at all.
-2. **New positions in the terms to approve:** liability cap now the greater of 12 months' payments and US$50 (was payments only);
-   explicit carve-outs for gross negligence and wilful misconduct; arbitration limited to people in the United States; indemnity
-   limited where consumer law forbids it; English prevails over translations unless local law says otherwise. These make the
-   terms more likely to be enforced; a lawyer should confirm them, especially the release (Connecticut does not enforce releases
-   of negligence in recreational activities, which the terms already say).
-3. **EU, UK and Swiss representative.** A company outside the EU offering an app to people there generally needs an EU
-   representative under GDPR article 27 (and a UK representative; Switzerland's FADP has a similar rule for some processing).
-   Not set up. Ask a lawyer or use a representative service before selling in those markets.
-4. **EU trader status (Digital Services Act).** App Store Connect asks whether you are a trader for EU distribution; as a
-   business you are, and Apple then shows the address, phone number and email on the EU App Store. The only address on file is
-   an apartment; you need a phone number. Decide what to publish.
-5. **Mainland China: exclude for now.** Apps in China's App Store need an ICP filing number, and apps that show maps need maps
-   approved under China's surveying and mapping rules; location data has export limits. Recommend removing China mainland from
-   availability.
-6. **South Korea: review before including.** Korea's Location Information Act expects location-based services to be reported to
-   the regulator, and group location sharing may count. Recommend excluding it until checked.
-7. **Quebec (Canada):** Quebec's Charter of the French language requires standard-form consumer contracts to be offered in French.
-   The terms are English only. Recommend a French version or legal advice before the Canadian launch; the app UI is already in
-   French.
-8. **Translations.** The terms and privacy policy are English only; the app is in ten languages. Japan, Germany, France and others
-   expect consumer terms that people can read. The terms are not claimed to satisfy every country's law.
-9. **Age.** The terms keep the current rule: 13 on your own (16 in the EU and UK), younger with a parent. Answer Apple's age-rating
-   questions truthfully (location sharing with other users, public reports); Apple may give 13+. In Google Play, set the target
-   audience to 13 and over, so the Families policy does not apply. No change to the app.
-10. **Google Play account deletion link.** Google asks for a web address where people can ask for deletion without the app. The
-    privacy policy's "Your choices and rights" (email request) can serve; a dedicated page is better.
-11. **Google Play background location.** The Android app records with a foreground service; Play Console's location and
-    foreground-service declarations (and possibly a video) must be filled in.
-12. **Lift-waits threshold, privacy wording and the policy as a whole** have had no lawyer's read (this was already noted).
+What changed, and the source each change rests on:
+
+- **Telephone number** (Apple minimum term 8 asks for the developer's address, telephone number and email): added to terms
+  section 1, 15a "Questions and complaints", the Contact section and the privacy policy's contact. The pages hold
+  `PHONE_PENDING` until the owner gives the business number; `tests/legal.test.js` fails until then, so the pull request
+  cannot pass by accident without it. The same number goes into App Store Connect's EU trader details.
+- **Age.** The app is for a general audience and not directed at children. Under COPPA (16 CFR 312) collecting a child's precise
+  location needs verifiable parental consent, which the app has no way to get, and Google Play bars apps that target only children
+  from precise location. So: 13 or older (or the higher age a country sets for agreeing to online services alone, up to 16 under
+  GDPR article 8) to create an account, buy, create or join a group, or send anything; under 18 with a parent's agreement; under
+  13 only the map, with a parent, nothing sent. The old wording ("younger with a parent, who decides whether they share their
+  location with a group") implied children could share their location, and was removed. No age gate was added: COPPA's
+  "actual knowledge" standard applies to general-audience apps, and the terms and policy say we delete a child's data if we learn of it.
+- **Age rating stays 4+.** Apple's current values (App Store Connect Help, "Age ratings values and definitions") put user-generated
+  content, messaging and chat, and Shared Location at 4+ in the general table. Answer **Shared Location: Yes** (a required
+  declaration since 16 November 2026, due for every app by 12 January 2027); Apple then shows A16 in Brazil and keeps 4+ elsewhere.
+  Answer **User-Generated Content: No** (nothing is broadly distributed in the app: names and meeting points reach only the
+  members of a private group, and report notes are not shown to other users in the app), **Messaging and Chat: No** (no messages
+  between people), **Social media: No**, **Unrestricted web access: No**.
+- **Group safety (App Review 1.2), built in this pass.** A word filter on display names and meeting-point names (replaced by
+  "Skier N" / "Meeting point") and on map-report notes (`rude` and `unrude` in `worker/room.js`); the group's creator can remove a
+  member, whose position is deleted and who cannot rejoin that group (`remove` message, `room.removed`); every member's card has
+  "Report this person" (an email to hello@ with the group code and name); leaving was already possible. The terms (section 8) say
+  reports are reviewed within 24 hours. This is a promise the owner must keep: read hello@ daily during the season.
+- **Liability (section 14)** now excludes only loss we did not cause through breach or negligence (third-party data, inherent
+  risks, outages outside our control) and unforeseeable indirect loss; the cap (greater of 12 months' payments and US$50) does not
+  apply to death or injury caused by our negligence where the law forbids it, naming Connecticut (Hanks v. Powder Ridge,
+  276 Conn. 314 (2005); Reardon v. Windswept Farm, 280 Conn. 153 (2006)), nor to fraud, gross negligence or wilful misconduct.
+  EU and UK consumer law (Unfair Terms Directive 93/13 annex 1(a); UK Consumer Rights Act 2015 s.65) forbid excluding this anyway.
+- **Indemnity** narrowed to deliberate misuse or breaking the law, never for what we caused, and not where consumer law forbids it.
+- **Arbitration and class waiver removed; one-year claim limit removed.** AAA consumer arbitration needs the clause registered
+  with AAA (a yearly fee, reported as $600 by the National Consumer Law Center), the business pays most fees of every case, and
+  mass filings make that costly; several states limit contractual shortening of limitation periods for consumers (for example
+  Texas Civ. Prac. & Rem. Code 16.070 requires at least two years). Disputes now go to small-claims court or the Connecticut
+  courts, and consumers keep the right to sue at home where their law gives it.
+- **Release (section 17)** now covers only the inherent risks of skiing and says it does not cover our negligence; the earlier
+  release of claims "from your use of information in the app" could reach our own negligence, which Connecticut will not enforce.
+- **Subscriptions** checked against the code: plans and lengths (`PLANS`), Day and Week queued behind a running one
+  (`applyPurchase`), free day per account and per network every 30 days, Apple upgrade Season to Crew (immediate, prorated refund
+  by Apple, as long as Crew is the higher level in the "SkiWithMe Pass" subscription group: `docs/PAYMENTS_SETUP.md` step D),
+  website upgrade through Paddle, reminder emails only for website passes. One gap fixed: the terms now say the Android app has
+  no Season to Crew upgrade (cancel in Google Play, then buy Crew), matching `docs/PAID_TIER.md`.
+
+## Remaining blockers and open points
+
+Mandatory before submitting:
+
+1. **Business telephone number** in the terms, privacy policy, EULA paste and App Store Connect trader details.
+2. **Shared Location declaration** in the App Store age-rating questionnaire (required for any submission since 16 November 2026).
+3. **Seller name.** The terms name Built By Roger LLC as licensor. Submit with this EULA once the Apple account shows the LLC
+   as seller (organization conversion done, D-U-N-S verified, Paid Apps Agreement in the LLC's name). If the app must go out under
+   the individual account first, the licensor should be the individual until conversion finishes; tell Claude and the terms
+   can name both for that period.
+4. **EU trader status** (Digital Services Act articles 30-31): selling passes makes the LLC a trader; Apple removes apps from EU
+   storefronts without verified trader details (address, phone, email, shown publicly on the EU App Store page). Or leave the EU
+   out of availability for now.
+
+Not blocking submission, but known:
+
+5. **GDPR article 27 / UK GDPR article 27 representative** for the EU and UK (ongoing location processing is not "occasional").
+   No-cost choice: leave the EU, EEA, UK and Switzerland out of availability until one is appointed. Otherwise, a representative
+   service (a yearly fee).
+6. **China mainland: exclude** (ICP filing required for App Store China; maps need approval under China's surveying rules).
+7. **South Korea: exclude until filed** (Location Information Act: operators, foreign ones included, must report a location-based
+   service to the regulator; the KCC has referred unreported apps to police).
+8. **Russia: exclude** (personal-data localisation law 242-FZ requires Russian citizens' data on servers in Russia).
+9. **Quebec:** the Charter of the French language (as amended by Bill 96, in force since June 2023) requires standard-form
+   contracts to be given in French first. Canada can't be partly excluded on the App Store; the risk is a complaint, not removal.
+   A French version of the terms is the fix when wanted.
+10. **New Jersey:** the Truth-in-Consumer Contract, Warranty and Notice Act penalises "where the law allows" wording that does
+    not say which parts apply in New Jersey. Low risk at this size; noted, not changed.
+11. **Google Play:** target audience 13+ (Families policy then does not apply); data deletion URL; location and foreground-service
+    declarations (possibly a video).
+12. Nothing here guarantees that a term will be enforced in a given court; the changes make the terms more conservative, not certain.
 
 ## Store set-up
 
 **App Store Connect**
-1. App Information → License Agreement → Edit → choose a custom licence agreement, paste the whole of `docs/APP_STORE_EULA.txt`,
-   and apply it to every country or region where the app is offered. In territories without it, Apple's standard EULA would apply,
-   which lacks the route-guidance notice.
-2. Pricing and Availability: remove China mainland (and South Korea until reviewed).
-3. App Privacy: the table in `docs/STORE_RELEASE.md` (Name, Precise Location and Other User Content now linked).
-4. App Information: Privacy Policy URL `https://skiwithme.builtbyroger.app/legal/privacy`; in the description add
+1. App Information → License Agreement → Edit → custom licence agreement: paste the whole of `docs/APP_STORE_EULA.txt` (after the
+   phone number is in), for every country or region.
+2. App Information → Age Rating → Edit: Shared Location **Yes**; User-Generated Content, Messaging and Chat, Social Media,
+   Unrestricted Web Access, Advertising **No**; Parental Controls and Age Assurance **No**; every content question **None**.
+   Result: 4+ (A16 in Brazil).
+3. Business → EU Digital Services Act: trader, with the LLC's address, the business phone number and hello@builtbyroger.app (or
+   remove the EU from availability).
+4. Pricing and Availability: remove China mainland, South Korea and Russia (and the EU, EEA, UK and Switzerland if no
+   representative yet).
+5. App Privacy: the table in `docs/STORE_RELEASE.md` (Name, Precise Location and Other User Content linked).
+6. Subscriptions → SkiWithMe Pass group: Crew Season Pass at a higher level than Season Pass.
+7. Privacy Policy URL `https://skiwithme.builtbyroger.app/legal/privacy`; in the description add
    "Terms of Use (EULA): https://skiwithme.builtbyroger.app/legal/terms".
-5. Pick the new build made from this pull request after it is merged (not 721), and paste the review notes below.
+8. Pick the new build made after this pull request is merged (not 721), and paste the review notes below.
 
 **Google Play Console**
-1. App content → Privacy policy: the URL above. Data safety: the answers in `docs/STORE_RELEASE.md`. Target audience: 13 and over.
-2. Store listing: add the Terms link to the full description. Google has no EULA upload; the terms apply through section 15b.
-3. Data deletion: the privacy policy URL (or a dedicated page).
-4. Countries: the same exclusions as Apple.
+1. App content → Target audience and content: **13-15, 16-17 and 18 and over** only (no age group under 13). Answer that the app
+   does not appeal to children.
+2. App content → Privacy policy URL; Data safety per `docs/STORE_RELEASE.md`; Data deletion: the privacy policy URL.
+3. Content rating (IARC questionnaire): users interact (group members see names and positions): Yes; shares user location with
+   other users: Yes; no chat, no unrestricted user content. Expect "Users Interact, Shares Location" notices.
+4. Store listing: add the Terms link to the full description (Play has no EULA field; terms section 15b applies).
+5. Countries: the same exclusions as Apple.
 
 ## Builds and deployment
 
-- **iPhone: a new build is needed.** The terms, privacy policy, terms version, location and group text and the privacy manifest
-  are all inside the app. Build 721 has the old versions. Merging to `main` makes the new TestFlight build automatically.
-- **Android: a new build is needed** for the same bundled pages and text (no manifest on Android).
-- **Website and server:** merging deploys the website with the new pages. No server code changed, so no backend change.
+- **iPhone and Android: new builds needed.** The bundled terms and privacy pages, the group screens (remove, report) and ten
+  language files changed. Build 721 has the old versions.
+- **Website and server: a deploy is needed**, which merging does: the server now filters names and handles "remove" in groups.
+  Phones with build 721 keep working against the new server (they never send "remove").
 - Nothing is merged, deployed or submitted by this pull request.
 
 ## Consistency check (done 2026-12-11)
@@ -161,6 +212,10 @@ the group; the Group screen says so before the buttons, and sharing can be pause
 Motion lock: while the skier moves fast on the mountain the screen is covered ("Eyes on the snow"). A passenger can
 unlock it for 10 minutes. The SOS button stays available on it.
 
+Groups: private, joined only with a code from a friend. Display names and meeting-point names are filtered for offensive
+words; the creator can remove a member, who cannot rejoin; anyone can leave; every member's card has "Report this
+person", which emails us, and we review reports within 24 hours. Group data is deleted 12 hours after last activity.
+
 Account deletion: More → SkiWithMe Pass → Delete my account.
 ```
 
@@ -171,3 +226,9 @@ Account deletion: More → SkiWithMe Pass → Delete my account.
 - [Apple: Minimum Terms of Developer's EULA](https://www.apple.com/legal/internet-services/itunes/dev/minterms/) (not reachable from the build environment)
 - [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
 - [Google Play Developer Program Policies](https://play.google.com/about/developer-content-policy/)
+- [Apple: Age ratings values and definitions](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions)
+- [Apple: New age rating content descriptors (Shared Location)](https://developer.apple.com/news/?id=yxkh08us)
+- [Apple: EU Digital Services Act trader requirements](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements)
+- [Google Play: Families policy and target audience](https://support.google.com/googleplay/android-developer/answer/9893335)
+- [Hanks v. Powder Ridge, 276 Conn. 314 (2005)](https://law.justia.com/cases/connecticut/supreme-court/2005/276cr147.html)
+- [NCLC on AAA consumer clause registry fees](https://library.nclc.org/article/using-aaas-rules-defeat-arbitration-requirements)

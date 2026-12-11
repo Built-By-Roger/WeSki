@@ -554,6 +554,14 @@ export class GroupRoom extends DurableObject {
       return;
     }
     if (res.left) ws.close(1000, 'left');
+    if (res.kick) {
+      // the removed member's phone is told and disconnected
+      const out = JSON.stringify({ t: 'error', code: 'removed', message: 'The group creator removed you from this group.' });
+      for (const s of this.ctx.getWebSockets()) {
+        if (s.deserializeAttachment()?.id !== res.kick) continue;
+        try { s.send(out); s.close(4005, 'removed'); } catch { /* closing */ }
+      }
+    }
     if (res.changed) {
       await this.save();
       this.broadcast();

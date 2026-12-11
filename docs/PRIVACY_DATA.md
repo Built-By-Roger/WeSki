@@ -206,6 +206,12 @@ so above the Create and Join cards (moved there on 2026-12-11), and the start sc
 pressing them is the informed choice. The location explanation shown before iOS asks names group sharing as well. The switch on the group screen
 pauses it, and leaving the group stops it. A group restored after a restart keeps the skier's last choice.
 
+Group safety (2026-12-11, App Review 1.2): display names and meeting-point names with an offensive word (`rude` in
+`worker/room.js`) are replaced by "Skier N" / "Meeting point"; map-report notes have such words replaced by
+"[removed]". The creator can remove a member (`remove`): their entry and position are deleted at once and their member
+number goes on the room's `removed` list (at most 50, wiped with the room) so that phone cannot rejoin. "Report this
+person" on a member's card opens an email to hello@ with the group code and the name shown; nothing else is sent.
+
 The group code is the only key to a group (#223, 2026-11-30):
 - Looking a code up (`GET /api/groups/<code>`) tells only the group's mountain and how many are in it. It no longer
   gives out the newest shared position for older groups with no mountain recorded; those now say "has not picked a

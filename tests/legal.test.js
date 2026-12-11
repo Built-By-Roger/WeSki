@@ -34,6 +34,19 @@ describe('terms of use', () => {
       'product liability', 'intellectual property', 'terrorist supporting', 'hello@builtbyroger.app', 'Third-party terms',
       'third-party beneficiaries']) expect(apple).toContain(part);
   });
+
+  // Apple's minimum terms ask for the developer's telephone number as well as address and email. This fails until the
+  // owner's business number replaces PHONE_PENDING in the terms and privacy pages (then rerun tools/eula_text.py).
+  it('give the business telephone number (Apple minimum terms)', () => {
+    for (const page of [terms, privacy]) {
+      expect(page, 'replace PHONE_PENDING with the business number').not.toContain('PHONE_PENDING');
+      expect(page).toMatch(/<span class="phone">\+?[\d ().-]{10,}<\/span>/);
+    }
+  });
+
+  it('keep no arbitration clause or shortened claim period (removed 2026-12-11)', () => {
+    expect(terms).not.toMatch(/arbitration|within one year after it arises/i);
+  });
 });
 
 describe('App Store licence text', () => {

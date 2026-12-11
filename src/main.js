@@ -1536,7 +1536,7 @@ async function joinGroup(code, sharing = false, silent = false) {
       const was = S.group === g;
       if (was) { S.group = null; S.sharing = false; prefs.set('group', null); S.map.setFriends([]); S.map.setMeet(null); }
       if (was && S.nav && ['friend', 'meet'].includes(S.nav.target.type)) endNav();
-      if (reason === 'closed') endSession('The group was closed.'); else if (reason !== 'left') toast(message || 'Could not join that group.');
+      if (reason === 'closed') endSession('The group was closed.'); else if (reason === 'removed') endSession(t('The group creator removed you from this group.')); else if (reason !== 'left') toast(message || 'Could not join that group.');
       renderChrome();
       if (S.sheet === 'group') renderSheet();
     },
@@ -2987,7 +2987,7 @@ function sheetPlace(ev) {
   if (ev.type === 'friend') {
     const f = friends().find((m) => m.id === ev.id);
     if (!f) return [t('Friend'), '<p class="sub">No longer in the group.</p>', true];
-    return [f.name, `<div class="rowf"><div class="dot" style="width:48px;height:48px;border-radius:50%;background:${f.color}22;display:grid;place-items:center">${riderPic(f.avatar, f.color)}</div><div class="grow"><div class="sub ${f.stale ? 'warn-ink' : ''}">${!f.sharing ? 'Sharing paused' : f.stale ? 'Location is stale' : 'Live'} · last updated ${fmtAge(f.age)}</div><div class="sub">${describeSpot(f.x, f.y, f.acc)}</div></div></div><button class="btn go" data-act="nav-friend" data-id="${f.id}">Directions to ${esc(f.name)}</button>`, true];
+    return [f.name, `<div class="rowf"><div class="dot" style="width:48px;height:48px;border-radius:50%;background:${f.color}22;display:grid;place-items:center">${riderPic(f.avatar, f.color)}</div><div class="grow"><div class="sub ${f.stale ? 'warn-ink' : ''}">${!f.sharing ? 'Sharing paused' : f.stale ? 'Location is stale' : 'Live'} · last updated ${fmtAge(f.age)}</div><div class="sub">${describeSpot(f.x, f.y, f.acc)}</div></div></div><button class="btn go" data-act="nav-friend" data-id="${f.id}">Directions to ${esc(f.name)}</button>${memberSafety(f)}`, true];
   }
   if (ev.type === 'meet') {
     const m = S.map.meet;
@@ -3002,6 +3002,17 @@ function sheetPlace(ev) {
     <button class="btn alt" data-act="remove-pin">Remove pin</button>
     ${knownProblemCard(p)}
     <button class="learn" data-act="report-open">Report a map mistake here</button>`, true];
+}
+
+/** Report and, for the group's creator, remove (App Store guideline 1.2): under a group member's card. */
+function memberSafety(f) {
+  const st = S.group?.state;
+  if (!st) return '';
+  const subject = encodeURIComponent(`Report a group member: ${S.group.code}`);
+  const body = encodeURIComponent(`Group code: ${S.group.code}\nName shown: ${f.name}\nWhat happened:\n`);
+  return `${st.owner === S.profile.id ? `<button class="btn alt" data-act="remove-member" data-id="${esc(f.id)}">${t('Remove from the group')}</button>` : ''}
+    <a class="learn" href="mailto:hello@builtbyroger.app?subject=${subject}&amp;body=${body}">${t('Report this person')}</a>
+    <p class="note">${t('Only the group creator can remove someone. Anyone can leave a group at any time.')}</p>`;
 }
 
 function sheetSteps() {
@@ -3558,6 +3569,7 @@ async function onClick(e) {
     }
     case 'leave-group': if (confirm(t('Leave this group? Your runs, routes and stats will be saved on this phone.'))) leaveGroup(false); break;
     case 'close-group': if (confirm(t('Close the group for everyone? All shared locations are deleted and each person keeps their own runs.'))) leaveGroup(true); break;
+    case 'remove-member': if (S.group && confirm(t('Remove this person from the group? Their location is deleted and they cannot rejoin this group.'))) { S.group.client.remove(d.id); closeSheet(); } break;
     case 'nav-friend': { const f = friends().find((m) => m.id === d.id); if (f) startNav({ type: 'friend', id: f.id, name: f.name }); break; }
     case 'nav-poi': startNav({ type: 'poi', id: +d.id, name: S.resort.pois[+d.id].name }); break;
     case 'nav-pin': if (S.pin) startNav({ type: 'pin', name: S.pin.name || 'Dropped pin', x: S.pin.x, y: S.pin.y }); break;

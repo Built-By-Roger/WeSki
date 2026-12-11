@@ -805,4 +805,9 @@ export default {
   1810: "Soy pasajero, no estoy esquiando ni haciendo snowboard",
   1811: "Desliza para desbloquear",
   1812: "Desbloqueado durante 10 minutos.",
+  1813: "Quitar del grupo",
+  1814: "Denunciar a esta persona",
+  1815: "Solo quien creó el grupo puede quitar a alguien. Cualquiera puede salir de un grupo en cualquier momento.",
+  1816: "¿Quitar a esta persona del grupo? Su ubicación se borra y no podrá volver a unirse a este grupo.",
+  1817: "Quien creó el grupo te ha quitado del grupo.",
 };

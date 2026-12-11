@@ -1312,4 +1312,9 @@ export default {
   1810: "I'm a passenger, not skiing or riding",
   1811: "Slide to unlock",
   1812: "Unlocked for 10 minutes.",
+  1813: "Remove from the group",
+  1814: "Report this person",
+  1815: "Only the group creator can remove someone. Anyone can leave a group at any time.",
+  1816: "Remove this person from the group? Their location is deleted and they cannot rejoin this group.",
+  1817: "The group creator removed you from this group.",
 };

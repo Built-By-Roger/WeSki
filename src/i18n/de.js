@@ -805,4 +805,9 @@ export default {
   1810: "Ich bin Mitfahrer und fahre nicht Ski oder Snowboard",
   1811: "Zum Entsperren schieben",
   1812: "Für 10 Minuten entsperrt.",
+  1813: "Aus der Gruppe entfernen",
+  1814: "Diese Person melden",
+  1815: "Nur wer die Gruppe erstellt hat, kann jemanden entfernen. Jeder kann eine Gruppe jederzeit verlassen.",
+  1816: "Diese Person aus der Gruppe entfernen? Ihr Standort wird gelöscht und sie kann dieser Gruppe nicht wieder beitreten.",
+  1817: "Die Person, die die Gruppe erstellt hat, hat dich aus der Gruppe entfernt.",
 };
