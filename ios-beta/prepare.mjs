@@ -11,7 +11,7 @@ const android = process.argv.includes('--android');
 const main = 'src/main.js';
 // the live address, from the deploy settings (one place to change it)
 const host = readFileSync('wrangler.assets.jsonc', 'utf8').match(/"routes":\s*\[\{\s*"pattern":\s*"([^"]+)"/)?.[1];
-if (!host) throw Error('Review the live address in wrangler.assets.jsonc "routes"');
+if (!host || !/^[a-z0-9.-]+$/i.test(host)) throw Error('Review the live address in wrangler.assets.jsonc "routes": a bare host name is needed');
 replace(main,"import { Locator } from './location.js';","import { PhoneLocator as Locator } from '../ios-beta/native.js';");
 replace(main,'function renderChrome() {','function renderChrome() {\n  S.loc?.setBackground(Boolean(S.session || S.sharing || S.nav));');
 replace(main,'if (S.testMode) S.loc.setSim(true);','S.loc.onNotice = (m) => toast(m, 9000);\n    if (S.testMode) S.loc.setSim(true);');

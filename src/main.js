@@ -3792,6 +3792,7 @@ function tick() {
   if (S.session && ticks % 20 === 0) autosave();
   if (S.crumbRec && ticks % 30 === 0) saveTracks(true);
   if (S.mlock?.stale(Date.now())) setMotionLock(false);
+  // keep above the return: the phone build adds the background-GPS switch to renderChrome (ios-beta/prepare.mjs)
   if (ticks % 5 === 0) renderChrome();
   if (!shown) return;
   if (S.crumbsOn && (S.tracker || S.crumbRec) && ticks % 4 === 0) showTracks();
