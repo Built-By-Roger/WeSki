@@ -19,23 +19,57 @@ jobs:
   # Runs the automatic tests and builds the app (about 2 minutes).
   test-and-build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    # a run with no kept maps downloads all of them (about 4 minutes alone, much longer while Cloudflare asks busy runs to wait)
+    timeout-minutes: 60
+    env:
+      NO_SECRETS: ${{ github.event.pull_request.head.repo.fork == true || github.event.pull_request.user.login == 'dependabot[bot]' || github.actor == 'dependabot[bot]' || startsWith(github.head_ref, 'dependabot/') }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      # same as the deploy: R2 maps are downloaded so every mountain is tested (secrets are only available to
-      # pull requests from branches in this repository, not from forks). Pull-request code runs here, so it should
-      # get a token that can only read R2: once the secret CLOUDFLARE_R2_READ_TOKEN exists it is used instead of the
-      # deploy token (#215).
+      # same as the deploy: R2 maps are downloaded so every mountain is tested, and a failed download fails the check
+      # (#321). Pull-request code runs here, so it only ever gets the token that can read R2, never the deploy token
+      # (#324), and only in the download step's own env. npm ci runs after it: maps_r2.mjs needs only Node itself, so no
+      # package or install script has run before the token is used. Pull requests from forks and from Dependabot get no secrets at all: for those the maps are skipped on
+      # purpose, with a notice, and only Jay Peak (kept in git) is tested.
+      - name: Skip the maps on purpose (this pull request gets no secrets)
+        if: env.NO_SECRETS == 'true'
+        run: |
+          echo "::notice::Pull requests from forks and Dependabot cannot download the R2 maps: only Jay Peak was tested"
+          echo "WESKI_NO_MAPS=1" >> "$GITHUB_ENV"
+      # the maps of the newest earlier run (the deploy's on main, or this pull request's own) are put back first, so only
+      # the mountains changed in R2 since are downloaded again: pull --all compares one bucket listing with what each
+      # folder recorded when it was downloaded. The same steps are in deploy.yml; keep them identical.
+      - name: Put back the maps kept from an earlier run
+        id: maps-cache
+        if: env.NO_SECRETS != 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            public/data/*/*
+            !public/data/jay-peak/*
+          key: r2-maps-v1-${{ github.run_id }}
+          restore-keys: r2-maps-v1-
       - name: Download maps from R2
+        if: env.NO_SECRETS != 'true'
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_R2_READ_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_R2_READ_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: node tools/maps_r2.mjs pull --all || echo "::warning::Could not download the R2 maps; their tests were skipped"
+        run: |
+          git checkout -- public/data
+          node tools/maps_r2.mjs pull --all
+          du -sh public/data
+      - name: Keep the maps for the next run (only when R2 changed)
+        if: ${{ !cancelled() && env.NO_SECRETS != 'true' && steps.maps-cache.outputs.cache-matched-key != format('r2-maps-v1-{0}', hashFiles('public/data/*/r2.etags.json')) }}
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            public/data/*/*
+            !public/data/jay-peak/*
+          key: r2-maps-v1-${{ hashFiles('public/data/*/r2.etags.json') }}
+      - run: npm ci
       - run: npm test
       - run: node tools/maps_r2.mjs drop
       - run: npm run build:assets
