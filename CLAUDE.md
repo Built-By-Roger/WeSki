@@ -644,6 +644,12 @@ cloud container (dl.google.com is not reachable), so the build only runs on GitH
 the real Google Play).
 See "Android app" in `docs/DEVELOPMENT_PROCESS.md`. Never tried on a real Android phone.
 
+## Apple Watch edition (planned 2026-12-11, issue #312)
+
+Plan only so far: **read `docs/WATCH_PLAN.md`.** A native SwiftUI watch app shipped inside the iPhone app (watchOS has no
+web view); the iPhone stays the brain and sends small state messages over WatchConnectivity (planned plugin
+`@capgo/capacitor-watch`). Phases 0-3 each need a real iPhone and Apple Watch to test.
+
 ## Emergency button (2026-11-23, issue #92)
 
 A red SOS button at the top of the map's right-hand column (and "Emergency" at the top of More) opens a sheet with the
