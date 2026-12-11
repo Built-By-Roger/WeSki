@@ -53,7 +53,7 @@ let localSalt = '';
 const ipSalt = (env) => env.IP_SALT || (localSalt ||= randomChars(ALPHABET, 32));
 const ipKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + ipSalt(env) + new Date().toISOString().slice(0, 10))).slice(0, 16);
 // the same network's key for the free day (#227), kept 30 days, so it does not change with the date
-const trialNetKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + (env.IP_SALT || '') + ':free-day')).slice(0, 16);
+const trialNetKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + ipSalt(env) + ':free-day')).slice(0, 16);
 const PUBLIC_GATE = '_public';
 const warned = new Set();
 const warnOnce = (key, message, detail) => {

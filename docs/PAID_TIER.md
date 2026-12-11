@@ -63,7 +63,7 @@ Free day limits (#227, `startTrial` in `worker/stores.js`): one per account; one
 written (`trialEmail` in `worker/accounts.js`: `name+anything@x` counts as `name@x`, and Gmail addresses ignore dots,
 `googlemail.com` = `gmail.com`); and at most `TRIAL_PER_NETWORK` (1) started from one network (IPv4 address, or the
 first half of an IPv6 address) in `TRIAL_NETWORK_DAYS` (30). The network is kept only as a 16-character hash (with
-`IP_SALT` when set; the server logs an error when it is missing) in the `limits` table for those 30 days. A refused try answers 409 `network` and does not use up
+`IP_SALT`; when it is missing, the server instance's own random value, which makes the network rule weaker, and an error is logged) in the `limits` table for those 30 days. A refused try answers 409 `network` and does not use up
 the account's free day; the phone shows "The free day could not start." Known costs: people who share one address
 (a lodge's Wi-Fi, some mobile carriers that put many phones behind one address) share one free day a month; the first
 one there gets it. Raising `TRIAL_PER_NETWORK` is a one-line change if that proves too strict. Throwaway email domains

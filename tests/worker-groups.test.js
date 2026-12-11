@@ -13,6 +13,7 @@ const { default: worker, GroupRoom } = await import('../worker/index.js');
 const { ALPHABET } = await import('../worker/room.js');
 const { weatherResponse } = await import('../worker/capture.js');
 const { elevationResponse } = await import('../worker/elevation.js');
+const { sha256 } = await import('../worker/accounts.js');
 const { ResortLog, GROUP_MISSES_ALL_PER_HOUR, GROUP_MISSES_BEFORE_ALL, NET_PER_HOUR } =await import('../worker/stores.js');
 
 function fakeEnv(groups = { ABCDEF: { code: 'ABCDEF', resort: 'stowe', members: 2 } }) {
@@ -159,7 +160,7 @@ describe('weather and elevation requests per network', () => {
 });
 
 describe('the free day without the network secret', () => {
-  it('still starts, as before', async () => {
+  it('still starts, and the network key it keeps is not the plain hash of the address', async () => {
     const started = [];
     const env = { ...fakeEnv(), IP_SALT: undefined, ACCOUNTS: { idFromName: () => 'main', get: () => ({ addUsage: async () => {}, startTrial: async (s, key) => { started.push(key); return { ok: true }; } }) } };
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -167,6 +168,8 @@ describe('the free day without the network secret', () => {
       const res = await worker.fetch(new Request('https://app.test/api/trial', { method: 'POST', headers: { 'cf-connecting-ip': '1.2.3.4' } }), env, { waitUntil() {} });
       expect(res.status).toBe(200);
       expect(started).toHaveLength(1);
+      expect(started[0]).toMatch(/^[0-9a-f]{16}$/);
+      expect(started[0]).not.toBe((await sha256('1.2.3.4:free-day')).slice(0, 16));
     } finally { log.mockRestore(); }
   });
 });
