@@ -1040,16 +1040,18 @@ async function leaveResort(save) {
   await exitToGlobe();
 }
 
-let modalDlg = null;
+let modalDlg = null, modalLater = null;
 function showModal(html) {
+  if (!isHidden('#mlock')) { modalLater = html; return; }
   const m = $('#modal'), prev = modalDlg;
-  modalDlg = null;
+  modalDlg = null; modalLater = null;
   prev?.close(false);
   m.innerHTML = html;
   m.classList.remove('hidden');
   modalDlg = openDialog(m, { opener: prev?.opener, escape: () => m.querySelector('[data-act="modal-cancel"]')?.click() });
 }
 function hideModal() {
+  modalLater = null;
   $('#modal').classList.add('hidden');
   modalDlg?.close();
   modalDlg = null;
@@ -1867,12 +1869,13 @@ function setMotionLock(on) {
   mlockReset();
   if (on) {
     mlockSpeed();
-    S.mlockDlg = openDialog(el, { focus: $('#mlock-h'), keep: ['sheet', 'pocket'] });
+    S.mlockDlg = openDialog(el, { focus: $('#mlock-h'), keep: ['pocket'] });
   } else {
     S.mlockDlg?.close();
     S.mlockDlg = null;
   }
   renderChrome();
+  if (!on && modalLater) showModal(modalLater);
 }
 function mlockSpeed() {
   const v = S.mlock?.speed || 0;
@@ -2040,7 +2043,10 @@ function announcePills(pills) {
   if (said.length) say($('#sr-status'), said.join('. '));
 }
 function renderChrome() {
-  $('#sheet').classList.toggle('over-lock', S.sheet === 'sos' && !isHidden('#mlock'));
+  const sosOverLock = S.sheet === 'sos' && !isHidden('#mlock') && !isHidden('#sheet');
+  $('#sheet').classList.toggle('over-lock', sosOverLock);
+  if (sosOverLock && !S.sosDlg) S.sosDlg = openDialog($('#sheet'), { keep: ['mlock', 'pocket'], opener: null });
+  else if (!sosOverLock && S.sosDlg) { S.sosDlg.close(false); S.sosDlg = null; }
   const gp = $('#gps-pill');
   if (S.testMode) { gp.innerHTML = ICON.sim + (S.me ? (S.lift ? 'On lift' : 'Simulation') : 'Simulation: tap map'); gp.className = 'pill sim'; }
   else if (S.me && Date.now() - S.me.t < 20000) { gp.textContent = S.lift ? '● On lift' : S.tracker ? ['● Tracking', '● Skiing', '● On lift'][S.tracker.state] : `GPS ±${Math.round(S.me.acc)} m`; gp.className = 'pill ok'; }
