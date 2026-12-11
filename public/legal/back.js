@@ -12,4 +12,7 @@
     e.preventDefault();
     window.parent.postMessage('skiwithme:close-doc', location.origin);
   });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') window.parent.postMessage('skiwithme:close-doc', location.origin);
+  });
 })();

@@ -828,4 +828,7 @@ export default {
   1833: "Gracias. Revisaremos tu denuncia.",
   1834: "No se pudo enviar la denuncia. Comprueba tu conexión e inténtalo de nuevo, o escribe a hello@builtbyroger.app.",
   1835: "Ya denunciaste a esta persona",
+  1836: "Términos, privacidad y Acerca de",
+  1837: "Ampliar la lista de montañas",
+  1838: "Reducir la lista de montañas",
 };

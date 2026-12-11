@@ -828,4 +828,7 @@ export default {
   1833: "Danke. Wir sehen uns deine Meldung an.",
   1834: "Die Meldung konnte nicht gesendet werden. Prüfe deine Verbindung und versuche es erneut, oder schreib an hello@builtbyroger.app.",
   1835: "Du hast diese Person bereits gemeldet",
+  1836: "Nutzungsbedingungen, Datenschutz und Über uns",
+  1837: "Bergliste vergrößern",
+  1838: "Bergliste verkleinern",
 };
