@@ -16,6 +16,7 @@ import { loadMap } from './digest.js';
 import { inR2 } from './maps.js';
 
 export const LIVE_BUILD_TTL_MS = 3600e3;
+export const LIVE_BUILD_RETRY_MS = 300e3;
 
 /** One per watched resort: 72 hours of weather history, the last good forecast and the forecast archive (see docs/FORECAST_HISTORY.md). */
 export class ForecastHistory extends DurableObject {
@@ -607,25 +608,29 @@ export class ResortLog extends DurableObject {
     return { ok: true };
   }
 
-  /** The live map's build stamp ('' for a map not in R2 or without one). R2 is asked at most once an hour; the file
-   *  itself is read again only when its etag has changed. */
+  /** The live map's build stamp ('' for a map without one), from R2 or, for a map not in R2, the served file. Asked at
+   *  most once an hour (every LIVE_BUILD_RETRY_MS after a failed read, keeping the last stamp); an R2 file is read again
+   *  only when its etag has changed. */
   async liveBuild(id, now = Date.now()) {
     const c = JSON.parse(this.kvGet('liveBuild') || '{}');
-    if (now - (c.at || 0) < LIVE_BUILD_TTL_MS) return c.build || '';
-    let etag = '', build = '';
+    if (now - (c.at || 0) < (c.failed ? LIVE_BUILD_RETRY_MS : LIVE_BUILD_TTL_MS)) return c.build || '';
+    const r2 = inR2(id) && this.env?.MAPS;
+    let etag = '', build = null, why = 'map not read';
     try {
-      const head = inR2(id) && this.env?.MAPS ? await this.env.MAPS.head(`data/${id}/resort.json`) : null;
-      if (head) {
-        etag = head.etag;
-        if (etag === c.etag) build = c.build || '';
-        else {
-          const map = await loadMap(this.env, id);
-          if (!map) return c.build || '';
-          build = buildOf(map);
-        }
+      const head = r2 ? await this.env.MAPS.head(`data/${id}/resort.json`) : null;
+      etag = head?.etag || '';
+      if (r2 && !head) build = '';
+      else if (etag && etag === c.etag) build = c.build || '';
+      else {
+        const map = await loadMap(this.env, id);
+        if (map) build = buildOf(map);
       }
     } catch (e) {
-      console.error('live map build not read', id, e?.message || e);
+      why = e?.message || e;
+    }
+    if (build == null) {
+      console.error('live map build not read', id, why);
+      this.kvSet('liveBuild', JSON.stringify({ ...c, at: now, failed: true }));
       return c.build || '';
     }
     this.kvSet('liveBuild', JSON.stringify({ at: now, etag, build }));

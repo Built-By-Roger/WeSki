@@ -6,7 +6,7 @@ import { cleanReport, cleanSummary, addSummary, publicTotals, runCounts, hasRunC
 import { createRequire } from 'node:module';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
-const { ResortLog, LIVE_BUILD_TTL_MS } = await import('../worker/stores.js');
+const { ResortLog, LIVE_BUILD_TTL_MS, LIVE_BUILD_RETRY_MS } = await import('../worker/stores.js');
 
 const DAY = 86400e3;
 const NOW = Date.UTC(2026, 10, 24, 11, 23);
@@ -623,8 +623,12 @@ describe('run counts are kept for the live map build only: a rebuild renumbers t
     const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite');
     const db = new DatabaseSync(':memory:');
     const sql = { exec: (q, ...a) => (a.length || !q.includes(';') ? db.prepare(q).all(...a) : (db.exec(q), [])) };
-    const MAPS = { head: vi.fn(async () => (live.etag ? { etag: live.etag } : null)), get: vi.fn(async () => ({ json: async () => ({ build: live.build }) })) };
-    return { MAPS, log: new ResortLog({ storage: { sql, getAlarm: async () => 1, setAlarm: async () => {} } }, { MAPS }) };
+    const MAPS = {
+      head: vi.fn(async () => { if (live.down) throw new Error('R2 down'); return live.etag ? { etag: live.etag } : null; }),
+      get: vi.fn(async () => (live.gone ? null : { json: async () => ({ build: live.build }) })),
+    };
+    const ASSETS = { fetch: vi.fn(async () => ({ ok: !!live.served, json: async () => ({ build: live.served }) })) };
+    return { MAPS, ASSETS, log: new ResortLog({ storage: { sql, getAlarm: async () => 1, setAlarm: async () => {} } }, { MAPS, ASSETS }) };
   };
 
   it('made-up stamps sent through the real store never push out the live build\'s counts', async () => {
@@ -659,7 +663,47 @@ describe('run counts are kept for the live map build only: a rebuild renumbers t
     live.build = 'not a stamp';
     live.etag = 'e3';
     expect(await log.liveBuild('stowe', t0 + 3 * LIVE_BUILD_TTL_MS)).toBe('');
-    expect(await log.liveBuild('jay-peak', t0 + 4 * LIVE_BUILD_TTL_MS)).toBe('');
     expect(MAPS.head).toHaveBeenCalledTimes(4);
+  });
+
+  it('reads the stamp of a mountain not in R2 from the served resort.json, at most once an hour', async () => {
+    const live = { served: OLD };
+    const { MAPS, ASSETS, log } = store(live);
+    const t0 = Date.UTC(2026, 11, 1, 12);
+    expect(await log.liveBuild('jay-peak', t0)).toBe(OLD);
+    expect(await log.liveBuild('jay-peak', t0 + LIVE_BUILD_TTL_MS - 1)).toBe(OLD);
+    expect(ASSETS.fetch).toHaveBeenCalledTimes(1);
+    expect(ASSETS.fetch.mock.calls[0][0].url).toMatch(/\/data\/jay-peak\/resort\.json$/);
+    expect(MAPS.head).not.toHaveBeenCalled();
+    live.served = NEW;
+    expect(await log.liveBuild('jay-peak', t0 + LIVE_BUILD_TTL_MS)).toBe(NEW);
+  });
+
+  it('after a failed read keeps the last stamp and asks again only after LIVE_BUILD_RETRY_MS', async () => {
+    const live = { etag: 'e1', build: OLD };
+    const { MAPS, log } = store(live);
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const t0 = Date.UTC(2026, 11, 1, 12);
+    expect(await log.liveBuild('stowe', t0)).toBe(OLD);
+    live.down = true;
+    let t = t0 + LIVE_BUILD_TTL_MS;
+    expect(await log.liveBuild('stowe', t)).toBe(OLD);
+    expect(await log.liveBuild('stowe', t + LIVE_BUILD_RETRY_MS - 1)).toBe(OLD);
+    expect(MAPS.head).toHaveBeenCalledTimes(2);
+    live.down = false;
+    live.etag = 'e2';
+    live.gone = true;
+    t += LIVE_BUILD_RETRY_MS;
+    expect(await log.liveBuild('stowe', t)).toBe(OLD);
+    expect(await log.liveBuild('stowe', t + LIVE_BUILD_RETRY_MS - 1)).toBe(OLD);
+    expect([MAPS.head.mock.calls.length, MAPS.get.mock.calls.length]).toEqual([3, 2]);
+    live.gone = false;
+    live.build = NEW;
+    t += LIVE_BUILD_RETRY_MS;
+    expect(await log.liveBuild('stowe', t)).toBe(NEW);
+    expect(await log.liveBuild('stowe', t + LIVE_BUILD_TTL_MS - 1)).toBe(NEW);
+    expect(MAPS.head).toHaveBeenCalledTimes(4);
+    expect(err).toHaveBeenCalledWith('live map build not read', 'stowe', 'R2 down');
+    err.mockRestore();
   });
 });
