@@ -2,7 +2,7 @@
 // store on SQLite for the counts, and a stand-in group room.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { createRequire } from 'node:module';
-import { GROUP_MISSES_PER_HOUR, SAVE_MS, SEND_MS, IDLE_MS, HELLO_MS, MAX_SOCKETS, REPORTS_PER_DAY } from '../worker/room.js';
+import { GROUP_MISSES_PER_HOUR, SAVE_MS, SEND_MS, IDLE_MS, HELLO_MS, MAX_SOCKETS, REPORTS_PER_DAY, HELD_MAX, HELD_LISTED } from '../worker/room.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 // worker/static/manifest.js is written by the build (tools/embed.mjs) and is not in git; the Worker only needs it
@@ -90,7 +90,8 @@ function fakeRoom() {
       put: async (k, v) => { log.puts++; stored.set(k, structuredClone(v)); },
       setAlarm: async (t) => { log.alarm = t; },
       deleteAll: async () => stored.clear(),
-      list: async ({ prefix }) => new Map([...stored].filter(([k]) => k.startsWith(prefix)).map(([k, v]) => [k, structuredClone(v)])),
+      list: async ({ prefix, limit = Infinity }) => new Map([...stored].filter(([k]) => k.startsWith(prefix)).slice(0, limit).map(([k, v]) => [k, structuredClone(v)])),
+      delete: async (keys) => { for (const k of [].concat(keys)) stored.delete(k); },
     },
     getWebSockets: () => sockets.filter((s) => !s.closed),
   };
@@ -244,34 +245,73 @@ describe('group room: connections and member keys', () => {
 });
 
 describe('group room: member reports past the daily email limit', () => {
-  beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(1_000_000); });
+  const DAY = 86400000;
+  let sent, fail;
+  beforeEach(() => {
+    vi.useFakeTimers(); vi.setSystemTime(DAY - 60 * 60 * 1000);
+    sent = []; fail = false;
+    vi.stubGlobal('fetch', async (url, init) => { if (fail) return new Response('{}', { status: 500 }); sent.push(JSON.parse(init.body)); return new Response('{}', { status: 200 }); });
+  });
   afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
-  it('every report is kept, one notice is emailed at the limit, and the rest are emailed together when the group ends', async () => {
-    const sent = [];
-    vi.stubGlobal('fetch', async (url, init) => { sent.push(JSON.parse(init.body)); return new Response('{}', { status: 200 }); });
-    const f = fakeRoom(), room = f.wake(true);
-    await room.create('ABCDEF');
+  const fill = async (f, room, n) => {
     const owner = await f.join(room, 0);
-    const reporters = [];
-    for (let i = 1; i <= REPORTS_PER_DAY + 1; i++) {
+    for (let i = 1; i <= n; i++) {
       const ws = f.connect(room);
       await ws.say({ t: 'hello', id: `reporter-${String(i).padStart(3, '0')}`, name: `R${i}` });
-      await ws.say({ t: 'report', id: 'member-0000', why: 'other' });
+      await ws.say({ t: 'report', id: 'member-0000', why: 'other', note: `note ${i}` });
       await ws.say({ t: 'leave' });
-      reporters.push(ws);
     }
-    const target = f.connect(room);
-    await target.say({ t: 'hello', id: 'member-0099', name: 'Late' });
-    await owner.say({ t: 'report', id: 'member-0099', why: 'harassment', note: 'after the limit' });
-    expect(owner.got.some((m) => m.t === 'reported' && m.id === 'member-0099')).toBe(true);
-    const held = [...f.stored.keys()].filter((k) => k.startsWith('held:'));
-    expect(held).toHaveLength(2);
+    return owner;
+  };
+  const held = (f) => [...f.stored.keys()].filter((k) => k.startsWith('held:'));
+
+  it('every report is kept, one notice goes out at the limit, and the rest go in one email the next day', async () => {
+    const f = fakeRoom(), room = f.wake(true);
+    await room.create('ABCDEF');
+    const owner = await fill(f, room, REPORTS_PER_DAY + 2);
+    expect(owner.got.length).toBeGreaterThan(0);
+    expect(held(f)).toHaveLength(2);
     expect(sent.filter((m) => /daily limit reached/.test(m.subject))).toHaveLength(1);
     expect(sent.filter((m) => /^Group member report: /.test(m.subject))).toHaveLength(REPORTS_PER_DAY);
+    expect(f.log.alarm).toBe(DAY);
+    vi.setSystemTime(DAY);
+    await room.alarm();
+    expect(sent.at(-1).subject).toContain('2 kept');
+    expect(sent.at(-1).text).toContain(`note ${REPORTS_PER_DAY + 2}`);
+    expect(held(f)).toHaveLength(0);
+    expect(room.room.heldDue).toBe(null);
+    expect(f.log.alarm).toBe(room.room.touched + IDLE_MS);
+  });
+
+  it('kept reports stay until an email about them has been sent', async () => {
+    const f = fakeRoom(), room = f.wake(true);
+    await room.create('ABCDEF');
+    await fill(f, room, REPORTS_PER_DAY + 1);
+    fail = true;
+    vi.setSystemTime(DAY);
+    await room.alarm();
+    expect(held(f)).toHaveLength(1);
+    expect(f.log.alarm).toBe(DAY + 60 * 60 * 1000);
+    fail = false;
+    vi.setSystemTime(DAY + 60 * 60 * 1000);
+    await room.alarm();
+    expect(held(f)).toHaveLength(0);
+    expect(sent.at(-1).subject).toContain('1 kept');
+  });
+
+  it('a group that ends sends its kept reports first; beyond the cap only a count is kept, and the email lists a set number', async () => {
+    const f = fakeRoom(), room = f.wake(true);
+    await room.create('ABCDEF');
+    for (let i = 0; i < HELD_MAX; i++) f.stored.set(`held:${i}`, { code: 'ABCDEF', at: 1, why: 'other', note: '', target: { id: 't', name: 'T' }, by: { id: `b${i}`, name: 'B' } });
+    const owner = await fill(f, room, REPORTS_PER_DAY + 1);
+    expect(held(f)).toHaveLength(HELD_MAX);
+    expect(room.room.heldExtra).toBe(1);
     await owner.say({ t: 'close' });
     const last = sent.at(-1);
-    expect(last.subject).toContain('2 kept');
-    expect(last.text).toContain('after the limit');
+    expect(last.subject).toContain(`${HELD_MAX + 1} kept`);
+    expect(last.text).toContain(`And ${HELD_MAX + 1 - HELD_LISTED} more.`);
+    expect(last.text.split('----')).toHaveLength(HELD_LISTED + 2);
+    expect(f.stored.size).toBe(0);
   });
 });

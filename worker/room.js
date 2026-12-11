@@ -25,6 +25,9 @@ export const HELLO_MS = 10000;
 export const MAX_SOCKETS = 2 * MAX_MEMBERS;
 export const REPORTS_PER_MEMBER = 20;
 export const REPORTS_PER_DAY = 20;
+export const HELD_MAX = 200;
+export const HELD_LISTED = 50;
+export const REPORTERS_MAX = 2 * MAX_MEMBERS;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const token = () => crypto.randomUUID().replace(/-/g, '');
 const away = (m, now) => now - (m.seen ?? m.pos?.at ?? m.joined) >= AWAY_MS;
@@ -77,11 +80,12 @@ export function reportNoticeEmail(code) {
   };
 }
 
-export function heldReportsEmail(code, list) {
+export function heldReportsEmail(code, list, extra = 0) {
+  const total = list.length + extra, more = total - Math.min(list.length, HELD_LISTED);
   return {
-    subject: `Group member reports: ${code} (${list.length} kept)`,
-    text: [`These ${list.length} reports from group ${code} arrived after its daily email limit.`,
-      ...list.map((r) => reportEmail(r).text)].join('\n\n----\n\n'),
+    subject: `Group member reports: ${code} (${total} kept)`,
+    text: [`These ${total} reports from group ${code} arrived after its daily email limit.`,
+      ...list.slice(0, HELD_LISTED).map((r) => reportEmail(r).text), ...(more ? [`And ${more} more.`] : [])].join('\n\n----\n\n'),
   };
 }
 
@@ -210,8 +214,13 @@ export function applyMessage(room, memberId, msg, now) {
       const day = Math.floor(now / DAY_MS), today = room.reportDay?.day === day ? room.reportDay.n : 0;
       if (mine.length >= REPORTS_PER_MEMBER) return { error: 'report_limit', message: 'You cannot send more reports in this group. Write to hello@builtbyroger.app instead.' };
       room.reported = { ...(room.reported || {}), [memberId]: [...mine, who] };
+      for (const k of Object.keys(room.reported)) {
+        if (Object.keys(room.reported).length <= REPORTERS_MAX) break;
+        if (!room.members[k]) delete room.reported[k];
+      }
       room.reportDay = { day, n: today + 1 };
       const why = REPORT_REASONS.includes(msg.why) ? msg.why : 'other';
+      if (today >= REPORTS_PER_DAY) room.heldDue ||= (day + 1) * DAY_MS;
       return { changed: true, mail: today < REPORTS_PER_DAY ? 'each' : today === REPORTS_PER_DAY ? 'notice' : 'held',
         report: { code: room.code, resort: room.resort, at: now, why, note: clean(msg.note, 500),
           target: { id: who, name: target.name }, by: { id: memberId, name: me.name } } };

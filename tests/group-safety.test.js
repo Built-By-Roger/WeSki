@@ -1,6 +1,6 @@
 // Group safety (App Store guideline 1.2): a name filter, and the creator can remove someone who then cannot rejoin.
 import { describe, it, expect } from 'vitest';
-import { applyMessage, newRoom, publicState, rude, unrude, REPORTS_PER_MEMBER, REPORTS_PER_DAY } from '../worker/room.js';
+import { applyMessage, newRoom, publicState, rude, unrude, REPORTS_PER_MEMBER, REPORTS_PER_DAY, REPORTERS_MAX } from '../worker/room.js';
 import { cleanReport } from '../worker/evidence.js';
 
 const hello = (room, id, name) => applyMessage(room, null, { t: 'hello', id, name }, 1);
@@ -148,5 +148,20 @@ describe('member report limits', () => {
     expect(report(REPORTS_PER_DAY, 2000)).toMatchObject({ mail: 'notice', report: { target: { id: 'target001' } } });
     expect(report(REPORTS_PER_DAY + 1, 3000)).toMatchObject({ mail: 'held', report: { by: { id: `member${pad(REPORTS_PER_DAY + 1)}` } } });
     expect(report(REPORTS_PER_DAY + 2, DAY + 1000).mail).toBe('each');
+  });
+
+  it('the room remembers who reported whom for a bounded number of reporters, keeping those still in the group', () => {
+    const room = newRoom('ABCDEF', 0);
+    hello(room, 'target001', 'Bob');
+    hello(room, 'stayer001', 'Sue');
+    applyMessage(room, 'stayer001', { t: 'report', id: 'target001' }, 2);
+    for (let i = 0; i < REPORTERS_MAX + 5; i++) {
+      const id = `member${pad(i)}`, now = 3 + i * DAY;
+      at(room, id, now);
+      applyMessage(room, id, { t: 'report', id: 'target001' }, now);
+      applyMessage(room, id, { t: 'leave' }, now);
+    }
+    expect(Object.keys(room.reported).length).toBeLessThanOrEqual(REPORTERS_MAX);
+    expect(room.reported.stayer001).toEqual(['target001']);
   });
 });
