@@ -176,8 +176,9 @@ is a transfer the user starts and expects, which Google does not count as sharin
 
 ## Age rating and content
 
-Apple (App Information → Age Rating): Age Assurance **Yes** and Shared Location **Yes**; Parental Controls,
-User-Generated Content, Messaging and Chat, Social Media, Unrestricted Web Access, Advertising **No**; every content
+Apple (App Information → Age Rating): Age Assurance **Yes**, Messaging and Chat **Yes** (meeting-point names are free
+text that other group members read) and Shared Location **Yes**; Parental Controls, User-Generated Content, Social Media,
+Unrestricted Web Access, Advertising **No**; every content
 question **None**; no override. Result 4+ (A16 in Brazil, set by Apple). Google Play: target audience 13-15, 16-17 and
 18+; IARC: users interact and share location, digital purchases, no chat. Not directed at children: accounts, groups and
 anything sent to us need 13+, checked by a year-of-birth question (terms section 1, privacy policy "Children").
@@ -224,7 +225,7 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
    signing key (the default) → upload the `.aab` → add testers' Google emails → share the opt-in link and install from
    the Play Store on an Android phone. Internal testing needs no review.
 5. **App content** (Policy → App content): privacy policy address, App access (the reviewers' sign-in above), Ads: no,
-   content rating, target audience 16 and over (not children), Data safety (the table above), and the location declaration:
+   content rating, target audience 13-15, 16-17 and 18 and over (not children; see "Age rating and content"), Data safety (the table above), and the location declaration:
    the app uses location in a foreground service during a ski session; Google asks for a short video showing it.
 6. **Store listing:** the text and pictures above.
 7. **Passes.** Google only lets products be created after a file with billing in it has been uploaded (step 4), and

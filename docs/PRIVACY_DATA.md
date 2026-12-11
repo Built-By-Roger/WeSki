@@ -249,4 +249,6 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
 - US states that treat precise geolocation as sensitive (for example California, Colorado, Connecticut, Virginia,
   Oregon, Texas): we collect it only with the user's choice, for the stated purpose, never sell or share it for
   advertising. Revisit if any feature ever sends raw tracks to the server.
-- Under 13: not for unsupervised use (COPPA).
+- Under 13: the map only, with a parent; the year-of-birth check (`ageOk` in `src/main.js`) keeps accounts, groups and
+  anything sent to us closed (COPPA). Location sharing for under-13s needs verified parental consent first: plan in
+  issue #331 / draft PR #332. Terms section 1 and the privacy policy's "Children" say so; change them with the feature.

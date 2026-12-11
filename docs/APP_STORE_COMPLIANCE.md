@@ -145,6 +145,53 @@ What changed, and the source each change rests on:
 - **Countries (owner's decision, 2026-12-11):** the app is not offered in the EU, the EEA (Iceland, Liechtenstein, Norway), the
   UK, Switzerland, China mainland, South Korea or Russia. No GDPR, UK or Swiss representative is appointed.
 
+## Fourth pass (2026-12-11, family sharing review)
+
+Where this section and the passes above differ, this one applies.
+
+**Family location sharing: what is built and what is not.**
+
+| Who | Built today | Legal basis |
+| --- | --- | --- |
+| Adults | Create or join private groups, share live location, pause, leave, block, report | Opt-in when creating or joining |
+| Teenagers 13 to 17 | Same as adults, so a teenager can share with their parents | COPPA does not cover 13+; a parent agrees to the terms for them (terms 1) |
+| Children under 13 | Map only. The year-of-birth check closes groups, sign-in and everything sent to us | COPPA needs verified parental consent before collecting a child's location; the app has no way to get it |
+
+Not built (proposed only, issue #331, draft PR #332): a parent-verified family mode for under-13s. Simplest compliant
+route: the parent consents in the website checkout while paying for a pass (a card payment in a real transaction is a
+method the COPPA rule lists), a signed form as the free fallback, the child linked to the parent's groups only. No new
+paid service; Paddle's usual fee on the pass. Several days of work across server, website, app and legal pages, plus the
+COPPA rule's written security programme and retention policy. Not practical for the first release (Connor decided on
+2026-12-11 to hold it for a later update). Until then the terms (section 1, "Family location sharing") and the privacy
+policy ("Children") say plainly that under-13 sharing is not offered yet and why, instead of leaving it unsaid.
+
+**Corrections in this pass**
+
+- Terms 1: the old text said you must be 13 "to accept these terms", which contradicted letting a child use the map with a
+  parent. Now: 13 for accounts, groups and sending; under 18 a parent "must" (was "should") agree for them; a child under 13
+  uses the map only if a parent agrees and supervises; new paragraph on family sharing as above.
+- Terms 8: "Report this person" is described as what it is (it opens an email with the group code and name); "can suspend
+  the account" became "may suspend or close the account" because no suspension tool exists yet: it is a right under
+  section 12, done by hand.
+- Privacy policy: a row for "Reports about a group member" (the email, kept up to 12 months), "offensive words are replaced"
+  in public map reports (`unrude` in `worker/evidence.js`), and the family-sharing paragraph under "Children".
+- Apple age rating: **Messaging and Chat Yes**. Meeting-point names are free text that other members read; Apple's
+  definition ("users can directly communicate with one another") fits. The rating stays 4+.
+- `docs/STORE_RELEASE.md` said Play target audience "16 and over" in one place; corrected to 13+.
+
+**Texas SB 2420 (found in this pass).** In force since about 4 June 2026, after the Fifth Circuit stayed the December 2025
+injunction; the appeal is still undecided. Apple now gives Texas accounts made since then an age category and parent
+consent, and says that where the law requires it developers "need to check the age of the people using your app with the
+Declared Age Range API", handle significant-change consent (PermissionKit) and the consent-revoked server notification.
+Google's Play Age Signals API returns signals for Texas accounts created after 28 May 2026. **The app uses neither.** It
+is not an App Review requirement (Apple: "no changes to the App Review process") but it is a legal duty for apps offered
+in Texas, enforced by the Texas Attorney General as a deceptive trade practice. California's Digital Age Assurance Act
+(1 January 2027) asks apps to request the operating system's age signal too; Utah and Louisiana moved to 2027. Simplest
+fix: a Capacitor age-signal plugin (`@capawesome/capacitor-age-signals` or `@capgo/capacitor-age-range`, both wrap
+both stores; free), asked once at launch on iPhone and Android; under 13 sets the same "under" answer as the year-of-
+birth check, other answers skip the question; the year-of-birth check stays for the website and older phones. Needs the
+Declared Age Range capability in Xcode (iOS 26.2 SDK), new iPhone and Android builds, and a line in the privacy policy.
+
 ## What leaving countries out does, and does not do
 
 - Store availability follows the country of the person's Apple Account or Google Play account, not where they are standing. A
@@ -164,6 +211,9 @@ What changed, and the source each change rests on:
 3. **The merged build.** The block, remove, report, word filter and age check exist only in this pull request. Build 721 and the
    live server do not have them. Merge, let the deploy and the new TestFlight build finish, try them on a real phone, then submit.
 4. Call +1 (959) 800-6492 once to check it rings through to you: it is published in the licence and Apple's contact details.
+5. **Texas age signals** (fourth pass): the app does not yet read the App Store's or Google Play's age category. Required
+   by Texas law for apps offered there, not by App Review. Build it before release, or release and add it in the first
+   update knowing the gap.
 
 ## Store set-up
 
@@ -177,7 +227,7 @@ What changed, and the source each change rests on:
 4. App Information → License Agreement → Edit → custom licence agreement → paste all of `docs/APP_STORE_EULA.txt` → apply to all
    countries or regions.
 5. App Information → Age Rating → Edit: Parental Controls No; Age Assurance **Yes** (the app asks the year of birth before groups
-   and accounts); Unrestricted Web Access No; User-Generated Content No; Social Media No; Messaging and Chat No; Shared Location
+   and accounts); Unrestricted Web Access No; User-Generated Content No; Social Media No; Messaging and Chat **Yes** (fourth pass); Shared Location
    **Yes**; Advertising No; every Mature Themes, Medical, Sexuality, Violence and Chance question **None**; Age Rating Override:
    **None**. Result 4+. Do not pick 13+: a parent can still let a child use the map, and the features that need 13 are age-checked.
 6. App Privacy: the table in `docs/STORE_RELEASE.md` (seven types; Name, Precise Location and Other User Content linked; no
