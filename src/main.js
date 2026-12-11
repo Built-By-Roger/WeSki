@@ -403,7 +403,7 @@ function hideSplash() {
 // ---------- terms and safety agreement
 // Shown before anything else until agreed. Asked again when the terms change (TERMS_V, the date on the legal pages),
 // after a year, or whenever this phone has no record of it (cleared data, new phone, a browser that dropped it).
-const TERMS_V = '2026-12-07', CONSENT_MAX_MS = 365 * 864e5;
+const TERMS_V = '2026-12-11', CONSENT_MAX_MS = 365 * 864e5;
 function consentOk() {
   const c = prefs.get('consent', null);
   return !!c && c.v === TERMS_V && Date.now() - c.at < CONSENT_MAX_MS;
@@ -889,6 +889,7 @@ function startJoinAsk() {
   m.innerHTML = `<div class="modal-box"><h2>Join a group</h2><p>Enter the code your friend shared. You'll go straight to the mountain the group is on.</p>
     <input class="field code" id="f-join" maxlength="6" placeholder="CODE" autocapitalize="characters" autocomplete="off" />
     <p class="err" id="join-err"></p>
+    <p class="note">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
     <button class="btn" data-act="start-join-go">Join Group</button><button class="btn alt" data-act="modal-cancel">Cancel</button></div>`;
   m.classList.remove('hidden');
   setTimeout(() => $('#f-join')?.focus(), 50);
@@ -1360,7 +1361,7 @@ function askMapHelp() {
   if ($('#modal .maphelp')) return;
   $('#modal').innerHTML = `<div class="modal-box maphelp">
     <h2>Turning on your location</h2>
-    <p>SkiWithMe uses your location on this phone to show where you are, which run you are on, directions and your stats. It stays on your phone.</p>
+    <p>SkiWithMe uses your location on this phone to show where you are, which run you are on, directions and your stats. It stays on your phone, unless you create or join a group: then the group’s members see your position.</p>
     <h3 style="margin:14px 0 4px">Help improve the maps?</h3>
     <p class="sub">After each ski day, send which runs you skied, the spots you skied off the mapped runs, and how long you waited at each lift with the hour of day. Never your track, exact times, speed or who you are, and nothing from lodges or car parks. Change it any time in More → Privacy &amp; map help.</p>
     <p class="sub">Each wait is also sent as you board, so others see the line right now; those are deleted after one hour.</p>
@@ -2247,9 +2248,9 @@ function profileForm() {
 function sheetGroup() {
   const g = S.group;
   if (!g) {
-    return ['Group', `<div class="card"><h4>Create a private group</h4><p class="sub">Up to 20 people. Share the code with friends; everyone in the group sees where the others are.</p><button class="btn" data-act="create-group">Create Group${passBadge()}</button></div>
+    return ['Group', `<p class="note" style="text-align:center">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
+      <div class="card"><h4>Create a private group</h4><p class="sub">Up to 20 people. Share the code with friends; everyone in the group sees where the others are.</p><button class="btn" data-act="create-group">Create Group${passBadge()}</button></div>
       <div class="card"><h4>Join with a code</h4><input class="field code" id="f-code" maxlength="6" placeholder="CODE" autocapitalize="characters" autocomplete="off" /><button class="btn outline" data-act="join-group" style="margin-bottom:2px">Join Group</button></div>
-      <p class="note" style="text-align:center">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
       <div class="plain"><div class="sec-title">Profile <small>(optional)</small></div>${profileFields()}</div>`];
   }
   const st = g.state, mine = st?.members.find((m) => m.id === S.profile.id);
