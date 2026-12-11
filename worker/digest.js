@@ -241,7 +241,7 @@ export async function runDigest(env, log, now = Date.now(), send = sendMail, get
     // one mountain that cannot be read (a store error, a bug in scoring) is skipped and stays due for tomorrow;
     // it must never stop the email for every other mountain (#211)
     try {
-      const part = { resort: id, ...(await log(env, id).digestPart(now)) };
+      const part = { resort: id, ...(await log(env, id).digestPart(now, id)) };
       const h = part.heat;
       // the map is needed only when map help has published something there
       const map = h && (Object.keys(h.cells || {}).length || hasRunCounts(h)) ? await getMap(env, id) : null;

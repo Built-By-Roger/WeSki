@@ -3,7 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 import {
   sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, TRIAL_PER_NETWORK, TRIAL_NETWORK_DAYS, GRACE_MS, REMINDER_DAYS, trialEmail, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
 } from './accounts.js';
-import { addSummary, publicTotals, publicLiftWaits, cellBand, MAX_NET_CELLS_PER_DAY, publicReport, publicProblem } from './evidence.js';
+import { addSummary, publicTotals, publicLiftWaits, cellBand, MAX_NET_CELLS_PER_DAY, publicReport, publicProblem, buildOf } from './evidence.js';
 import { liveNow, LIVE_WINDOW_S, LIVE_KEEP_S } from '../src/waits.js';
 import { randomBelow } from '../src/random.js';
 import { HistoryStore } from './history.js';
@@ -12,6 +12,10 @@ import { keepResort } from './capture.js';
 import { flush } from './usage.js';
 import { addFeedbackCounts, FEEDBACK_PER_NETWORK_PER_DAY } from './calibration.js';
 import { CONFIDENCE, scoreProblems } from './confidence.js';
+import { loadMap } from './digest.js';
+import { inR2 } from './maps.js';
+
+export const LIVE_BUILD_TTL_MS = 3600e3;
 
 /** One per watched resort: 72 hours of weather history, the last good forecast and the forecast archive (see docs/FORECAST_HISTORY.md). */
 export class ForecastHistory extends DurableObject {
@@ -597,15 +601,43 @@ export class ResortLog extends DurableObject {
     this.sql.exec('DELETE FROM seen WHERE at < ?', Date.now() - 3 * 86400e3);
     if ([...this.sql.exec('SELECT key FROM seen WHERE key = ?', s.key)].length) return { ok: true, duplicate: true };
     this.sql.exec('INSERT INTO seen VALUES (?, ?)', s.key, Date.now());
+    await this.liveBuild(s.resort);
     this.sql.exec('INSERT INTO pending (v) VALUES (?)', JSON.stringify({ build: s.build || undefined, runs: [...s.runs], cells: [...s.cells], day: s.day, on: s.on ?? null, waits: s.waits?.length ? s.waits : undefined }));
     if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 5 * 60e3);
     return { ok: true };
   }
 
+  /** The live map's build stamp ('' for a map not in R2 or without one). R2 is asked at most once an hour; the file
+   *  itself is read again only when its etag has changed. */
+  async liveBuild(id, now = Date.now()) {
+    const c = JSON.parse(this.kvGet('liveBuild') || '{}');
+    if (now - (c.at || 0) < LIVE_BUILD_TTL_MS) return c.build || '';
+    let etag = '', build = '';
+    try {
+      const head = inR2(id) && this.env?.MAPS ? await this.env.MAPS.head(`data/${id}/resort.json`) : null;
+      if (head) {
+        etag = head.etag;
+        if (etag === c.etag) build = c.build || '';
+        else {
+          const map = await loadMap(this.env, id);
+          if (!map) return c.build || '';
+          build = buildOf(map);
+        }
+      }
+    } catch (e) {
+      console.error('live map build not read', id, e?.message || e);
+      return c.build || '';
+    }
+    this.kvSet('liveBuild', JSON.stringify({ at: now, etag, build }));
+    return build;
+  }
+
+  cachedBuild() { return JSON.parse(this.kvGet('liveBuild') || '{}').build || ''; }
+
   async alarm() {
-    const t = this.load(), rows = this.pendingRows(), bands = new Set();
+    const t = this.load(), rows = this.pendingRows(), bands = new Set(), live = this.cachedBuild();
     const band = cellBand;
-    for (const { s } of rows) { addSummary(t, s); for (const c of s.cells) bands.add(band(c)); }
+    for (const { s } of rows) { addSummary(t, s, live); for (const c of s.cells) bands.add(band(c)); }
     this.sql.exec('INSERT OR REPLACE INTO buckets VALUES (?, ?)', 'meta', JSON.stringify({ runs: t.runs, days: t.days, old: t.old, builds: t.builds }));
     // per-day totals for the on-map share (#112): small (one row of three numbers per day), rewritten whole
     this.sql.exec('INSERT OR REPLACE INTO buckets VALUES (?, ?)', 'daily', JSON.stringify(t.daily));
@@ -619,9 +651,9 @@ export class ResortLog extends DurableObject {
     if (rows.length) this.sql.exec('DELETE FROM pending WHERE id <= ?', rows[rows.length - 1].id);
   }
 
-  heat() {
+  heat(live = this.cachedBuild()) {
     const t = this.load();
-    for (const { s } of this.pendingRows()) addSummary(t, s);
+    for (const { s } of this.pendingRows()) addSummary(t, s, live);
     return publicTotals(t);
   }
 
@@ -664,21 +696,22 @@ export class ResortLog extends DurableObject {
   }
 
   /** The scored problem list (worker/confidence.js). Public: counts and reasons only, nothing that identifies a phone. */
-  problems(now = Date.now(), exact = false) {
-    const heat = this.heat();
-    const problems = scoreProblems(this.scoringReports(now), heat, now);
+  async problems(id, now = Date.now(), exact = false) {
+    const live = await this.liveBuild(id, now);
+    const heat = this.heat(live);
+    const problems = scoreProblems(this.scoringReports(now), heat, now, live);
     // public: place to about 20 m and the newest report's time to the day; the daily email asks for the exact values
     return { days: heat.days, k: heat.k, confidence: CONFIDENCE, problems: exact ? problems : problems.map(publicProblem) };
   }
 
   // ---- daily digest (worker/digest.js). On a mountain's object: the reports not yet emailed.
-  digestPart(now = Date.now()) {
+  async digestPart(now = Date.now(), id = '') {
     const sent = Number(this.kvGet('digestSent') || 0);
     // the first digest for a mountain sends only the last two days, not every report made before the email existed
     const since = this.kvGet('digestSent') == null ? now - 2 * 86400e3 : 0;
     const reports = [...this.sql.exec('SELECT id, at, kind, x, y, ref, name, text, near, run, lat, lon, should, scale, about FROM reports WHERE id > ? AND at >= ? ORDER BY id', sent, since)];
+    const p = await this.problems(id, now, true);
     const heat = this.heat();
-    const p = this.problems(now, true);
     // heat: the public map-help counts (only what K_ANON or more ski days reached), for the email's map-help part
     return { reports, problems: p.problems, days: p.days, heat, maxId: reports.length ? reports[reports.length - 1].id : sent };
   }

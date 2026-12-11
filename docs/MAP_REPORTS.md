@@ -77,8 +77,10 @@ Every number is in the one constant `FIXES` (and `GAPS` in `worker/mapgaps.js`),
 - **Hide a connecting piece nobody skis**: a piece that is not on the resort's trail list (shown only as a link), 40 m
   or longer, skied on fewer than 5 days, next to a run skied on 20+ days, over a whole season on the current map: 300+
   map-help ski days with counts, spanning 90+ days, all after the live map was last rebuilt. Run numbers change at
-  a rebuild, so the server keeps run counts apart per map build (the phone sends the map's build stamp, #326) and only
-  the live build's counts are read. The change is `"hide": {"way <OSM id>": reason}` in `tools/official/<id>.json`, which
+  a rebuild, so the phone sends the map's build stamp (#326) and the server adds run counts only from summaries
+  stamped with the live map's build (read from R2 at most hourly, `ResortLog.liveBuild`); it keeps the live build and
+  the one before it. A summary with any other stamp adds its squares and its day, no run counts, and a report made on
+  another build counts as a report but adds no GPS evidence. The change is `"hide": {"way <OSM id>": reason}` in `tools/official/<id>.json`, which
   `tools/verify_exists.py` applies at the next rebuild. The rebuild's connection checks must still pass.
 
 **NEEDS REVIEW** (listed for a person, never written):

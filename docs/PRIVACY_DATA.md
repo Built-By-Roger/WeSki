@@ -31,8 +31,9 @@ On the phone (`flushContrib` in `src/main.js`, `daySummary` and `contribBody` in
   was on the drawn runs.
 - Body: `{resort, key (random 128 bits, new each upload), day, build, runs: [ids], cells: [[i, j]], on: number}`. No
   times or order. `build` is the stamp of the map the phone holds (the same for everyone with that map; it says nothing
-  about the skier): run ids change when a mountain is rebuilt, so the server keeps run counts apart per build and never
-  reads one build's count for another build's run (#326). A map-mistake report about a run carries the same stamp.
+  about the skier): run ids change when a mountain is rebuilt, so the server adds run counts only when the stamp is
+  the live map's (it keeps the live build's counts and the previous build's) and never reads one build's count for
+  another build's run (#326). A map-mistake report about a run carries the same stamp.
 
 On the server (`ResortLog` Durable Object, one per resort, `worker/stores.js`; rules in `worker/evidence.js`):
 - `seen`: upload keys, deleted after 3 days (drops a retried duplicate).

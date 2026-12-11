@@ -304,28 +304,37 @@ describe('the ResortLog store keeps per-day totals (real SQLite, as in the Durab
     expect(Object.keys(log.heat().cells)).toEqual(['1,1', '1,2']);
   });
 
-  it('keeps run counts apart per map build through the store, and a report keeps its build (#326)', async () => {
+  it('counts runs for the live map build only, keeps the build before it, and a report keeps its build (#326)', async () => {
     const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite');
-    const { ResortLog } = await import('../worker/stores.js');
+    const { ResortLog, LIVE_BUILD_TTL_MS } = await import('../worker/stores.js');
     const db = new DatabaseSync(':memory:');
     const sql = { exec: (q, ...a) => (a.length || !q.includes(';') ? db.prepare(q).all(...a) : (db.exec(q), [])) };
     let alarm = null;
-    const log = new ResortLog({ storage: { sql, getAlarm: async () => alarm, setAlarm: async (t) => { alarm = t; } } }, {});
-    const today = new Date().toISOString().slice(0, 10), OLD = 'a'.repeat(12), NEW = 'b'.repeat(12);
+    const OLD = 'a'.repeat(12), NEW = 'b'.repeat(12), live = { etag: 'e1', build: OLD };
+    const MAPS = { head: async () => ({ etag: live.etag }), get: async () => ({ json: async () => ({ build: live.build }) }) };
+    const log = new ResortLog({ storage: { sql, getAlarm: async () => alarm, setAlarm: async (t) => { alarm = t; } } }, { MAPS });
+    const today = new Date().toISOString().slice(0, 10);
     const send = async (build, n, from) => {
       for (let k = from; k < from + n; k++) await log.addDay(cleanSummary({ resort: 'stowe', key: String(k).padStart(32, '0'), day: today, build, runs: [3], cells: [] }), 'net' + k);
     };
-    await send(OLD, K_ANON, 0);
-    await log.alarm();
-    await send(NEW, K_ANON + 1, 100);
-    await send(undefined, K_ANON, 200);
-    expect(log.heat().builds).toEqual({ '': { days: K_ANON, runs: { 3: K_ANON } }, [OLD]: { days: K_ANON, runs: { 3: K_ANON } }, [NEW]: { days: K_ANON + 1, runs: { 3: K_ANON + 1 } } });
-    await log.alarm();
-    expect(log.heat()).toMatchObject({ days: 3 * K_ANON + 1, runs: { 3: K_ANON }, builds: { [NEW]: { days: K_ANON + 1, runs: { 3: K_ANON + 1 } } } });
-    log.addReport({ at: Date.now(), kind: 'not_real', x: 1, y: 2, ref: '', name: '', text: '', run: 3, build: NEW }, 'net');
-    expect(log.scoringReports(Date.now())[0]).toMatchObject({ run: 3, build: NEW });
-    expect(log.problems().problems[0]).toMatchObject({ build: NEW, runs: [3] });
-    expect(log.reports()[0].build).toBeUndefined();
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      await send(OLD, K_ANON, 0);
+      await log.alarm();
+      Object.assign(live, { etag: 'e2', build: NEW });
+      vi.setSystemTime(Date.now() + LIVE_BUILD_TTL_MS);
+      await send(NEW, K_ANON + 1, 100);
+      await send(undefined, K_ANON, 200);
+      await send(OLD, K_ANON, 300);
+      await log.alarm();
+      expect(log.heat()).toMatchObject({ days: 4 * K_ANON + 1, builds: { '': { days: K_ANON, runs: {} }, [OLD]: { days: K_ANON, runs: { 3: K_ANON } }, [NEW]: { days: K_ANON + 1, runs: { 3: K_ANON + 1 } } } });
+      log.addReport({ at: Date.now(), kind: 'not_real', x: 1, y: 2, ref: '', name: '', text: '', run: 3, build: NEW }, 'net');
+      expect(log.scoringReports(Date.now())[0]).toMatchObject({ run: 3, build: NEW });
+      expect((await log.problems('stowe')).problems[0]).toMatchObject({ build: NEW, runs: [3] });
+      expect(log.reports()[0].build).toBeUndefined();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

@@ -2,10 +2,11 @@
 import { describe, it, expect, vi } from 'vitest';
 import { CONFIDENCE, scoreProblems, groupReports, ageWeight, offRunNear, thingKeys, ratingVotes, votesText } from '../worker/confidence.js';
 import { isKnownResort, buildDigest, sendMail, runDigest, digestConfig, DIGEST_INDEX, DIGEST_CRON, appLink, RESEND_URL } from '../worker/digest.js';
-import { cleanReport, cleanSummary, addSummary, publicTotals, runCounts, hasRunCounts, MAX_BUILDS } from '../worker/evidence.js';
+import { cleanReport, cleanSummary, addSummary, publicTotals, runCounts, hasRunCounts, K_ANON } from '../worker/evidence.js';
 import { createRequire } from 'node:module';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
+const { ResortLog, LIVE_BUILD_TTL_MS } = await import('../worker/stores.js');
 
 const DAY = 86400e3;
 const NOW = Date.UTC(2026, 10, 24, 11, 23);
@@ -563,9 +564,9 @@ describe('scoring reads the newest reports (#211)', () => {
   });
 });
 
-describe('run counts are kept per map build: a rebuild renumbers the runs (#326)', () => {
-  const OLD = 'a'.repeat(12), NEW = 'b'.repeat(12);
-  const skied = (t, build, run, n) => { for (let i = 0; i < n; i++) addSummary(t, { build, runs: new Set([run]), cells: new Set() }); return t; };
+describe('run counts are kept for the live map build only: a rebuild renumbers the runs (#326)', () => {
+  const OLD = 'a'.repeat(12), NEW = 'b'.repeat(12), MADE_UP = 'f'.repeat(12);
+  const skied = (t, build, run, n, live = build) => { for (let i = 0; i < n; i++) addSummary(t, { build, runs: new Set([run]), cells: new Set() }, live); return t; };
   const heat = publicTotals(skied({ days: 0, old: 0, runs: {}, cells: {} }, OLD, 7, 80));
 
   it('the phone\'s stamp is kept on a summary and a report, and anything else is dropped', () => {
@@ -583,29 +584,82 @@ describe('run counts are kept per map build: a rebuild renumbers the runs (#326)
     expect(runCounts(heat)).toEqual({ days: 0, runs: {} });
     expect(heat.days).toBe(80);
     expect([hasRunCounts(heat), hasRunCounts({ runs: { 1: 5 } }), hasRunCounts(publicTotals({ days: 3, runs: {}, cells: {} })), hasRunCounts(null)]).toEqual([true, true, false, false]);
-    const before = scoreProblems([rep({ dev: 'a', run: 7, build: OLD })], heat, NOW)[0];
-    expect(before.parts.gps).toBe(CONFIDENCE.skiedPoints);
-    const after = scoreProblems([rep({ dev: 'a', run: 7, build: NEW })], heat, NOW)[0];
-    expect(after).toMatchObject({ build: NEW, runs: [7], parts: { gps: 0 } });
-    expect(after.why.join(' ')).toMatch(/too few ski days/);
+    expect(scoreProblems([rep({ dev: 'a', run: 7, build: OLD })], heat, NOW, OLD)[0].parts.gps).toBe(CONFIDENCE.skiedPoints);
+    const rebuilt = scoreProblems([rep({ dev: 'a', run: 7, build: NEW })], heat, NOW, NEW)[0];
+    expect(rebuilt).toMatchObject({ build: NEW, runs: [7], parts: { gps: 0 } });
+    expect(rebuilt.why.join(' ')).toMatch(/too few ski days/);
   });
 
-  it('"nobody skis it" needs enough ski days on the same build, not at the mountain in all', () => {
+  it('only summaries stamped with the live build add run counts; other stamps add their day only', () => {
+    const t = skied(skied(skied({ days: 0, old: 0, runs: {}, cells: {} }, OLD, 7, 9), MADE_UP, 7, 50, OLD), '', 7, 4, OLD);
+    expect(publicTotals(t, 1)).toMatchObject({ days: 63, builds: { '': { days: 4, runs: {} }, [OLD]: { days: 9, runs: { 7: 9 } } } });
+    expect(Object.keys(t.builds)).toEqual([OLD]);
+  });
+
+  it('"nobody skis it" needs enough ski days on the live build, not at the mountain in all', () => {
     const both = publicTotals(skied(skied({ days: 0, old: 0, runs: {}, cells: {} }, OLD, 8, 80), NEW, 8, CONFIDENCE.absenceMinDays));
-    expect(scoreProblems([rep({ dev: 'a', run: 7, build: NEW })], both, NOW)[0].parts.gps).toBe(CONFIDENCE.absencePoints);
-    expect(scoreProblems([rep({ dev: 'a', run: 7, build: 'c'.repeat(12) })], both, NOW)[0].parts.gps).toBe(0);
+    expect(scoreProblems([rep({ dev: 'a', run: 7, build: NEW })], both, NOW, NEW)[0].parts.gps).toBe(CONFIDENCE.absencePoints);
+    expect(scoreProblems([rep({ dev: 'a', run: 7, build: OLD })], both, NOW, NEW)[0].parts.gps).toBe(0);
   });
 
-  it('reports from two builds use the newest report\'s run number only', () => {
-    const p = scoreProblems([rep({ dev: 'a', ref: '500', run: 7, build: OLD, at: NOW - 3 * DAY }), rep({ dev: 'b', ref: '500', run: 9, build: NEW })], heat, NOW)[0];
-    expect(p).toMatchObject({ build: NEW, runs: [9] });
+  it('a newer report carrying a made-up stamp leaves the live build\'s evidence unchanged', () => {
+    const alone = scoreProblems([rep({ dev: 'a', ref: '500', run: 7, build: OLD, at: NOW - 3 * DAY })], heat, NOW, OLD)[0];
+    const p = scoreProblems([rep({ dev: 'a', ref: '500', run: 7, build: OLD, at: NOW - 3 * DAY }), rep({ dev: 'b', ref: '500', run: 9, build: MADE_UP })], heat, NOW, OLD)[0];
+    expect(p).toMatchObject({ build: OLD, runs: [7], parts: { gps: alone.parts.gps } });
+    expect(p.parts.gps).toBe(CONFIDENCE.skiedPoints);
+    expect(p.parts.reports).toBeGreaterThan(alone.parts.reports);
   });
 
-  it('counts sent without a stamp stay apart, and made-up stamps cannot grow the store without end', () => {
-    const t = skied(skied({ days: 0, old: 0, runs: {}, cells: {} }, '', 3, 6), OLD, 3, 9);
-    expect(publicTotals(t)).toMatchObject({ days: 15, runs: { 3: 6 }, builds: { '': { days: 6, runs: { 3: 6 } }, [OLD]: { days: 9, runs: { 3: 9 } } } });
-    for (let i = 0; i < 3 * MAX_BUILDS; i++) skied(t, String(i).padStart(12, '0'), 3, 1);
-    expect(Object.keys(t.builds)).toHaveLength(MAX_BUILDS);
-    expect(t.builds[OLD].days).toBe(9);
+  it('a report sent without a stamp counts as a report but adds no GPS evidence when the live map has a stamp', () => {
+    const legacy = publicTotals(skied({ days: 0, old: 0, runs: {}, cells: {} }, '', 7, 80));
+    const p = scoreProblems([rep({ dev: 'a', run: 7 })], legacy, NOW, OLD)[0];
+    expect(p).toMatchObject({ runs: [], parts: { gps: 0 } });
+    expect(p.parts.reports).toBeGreaterThan(0);
+    expect(p.why.join(' ')).toMatch(/too few ski days on this build/);
+    expect(scoreProblems([rep({ dev: 'a', run: 7 })], legacy, NOW, '')[0].parts.gps).toBe(CONFIDENCE.skiedPoints);
+  });
+
+  const store = (live) => {
+    const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite');
+    const db = new DatabaseSync(':memory:');
+    const sql = { exec: (q, ...a) => (a.length || !q.includes(';') ? db.prepare(q).all(...a) : (db.exec(q), [])) };
+    const MAPS = { head: vi.fn(async () => (live.etag ? { etag: live.etag } : null)), get: vi.fn(async () => ({ json: async () => ({ build: live.build }) })) };
+    return { MAPS, log: new ResortLog({ storage: { sql, getAlarm: async () => 1, setAlarm: async () => {} } }, { MAPS }) };
+  };
+
+  it('made-up stamps sent through the real store never push out the live build\'s counts', async () => {
+    const { log } = store({ etag: 'e1', build: OLD });
+    const today = new Date().toISOString().slice(0, 10);
+    let k = 0;
+    const send = async (build, n) => { for (let i = 0; i < n; i++, k++) await log.addDay(cleanSummary({ resort: 'stowe', key: String(k).padStart(32, '0'), day: today, build, runs: [3], cells: [] }), 'net' + k); };
+    await send(OLD, K_ANON);
+    for (let i = 0; i < 20; i++) await send(String(i).padStart(12, '0'), 1);
+    await send(undefined, 2);
+    await log.alarm();
+    expect(log.heat()).toMatchObject({ days: K_ANON + 22, builds: { '': { days: 2, runs: {} }, [OLD]: { days: K_ANON, runs: { 3: K_ANON } } } });
+    expect(Object.keys(log.load().builds)).toEqual([OLD]);
+    log.addReport({ at: Date.now(), kind: 'not_real', x: 1, y: 2, ref: '', name: '', text: '', run: 3, build: OLD }, 'net');
+    expect((await log.problems('stowe')).problems[0]).toMatchObject({ build: OLD, runs: [3], parts: { gps: CONFIDENCE.skiedPoints } });
+  });
+
+  it('asks R2 for the live build at most once an hour and reads the file only when its etag changes', async () => {
+    const live = { etag: 'e1', build: OLD };
+    const { MAPS, log } = store(live);
+    const t0 = Date.UTC(2026, 11, 1, 12);
+    expect(await log.liveBuild('stowe', t0)).toBe(OLD);
+    live.build = NEW;
+    expect(await log.liveBuild('stowe', t0 + LIVE_BUILD_TTL_MS - 1)).toBe(OLD);
+    expect([MAPS.head.mock.calls.length, MAPS.get.mock.calls.length]).toEqual([1, 1]);
+    expect(await log.liveBuild('stowe', t0 + LIVE_BUILD_TTL_MS)).toBe(OLD);
+    expect([MAPS.head.mock.calls.length, MAPS.get.mock.calls.length]).toEqual([2, 1]);
+    live.etag = 'e2';
+    expect(await log.liveBuild('stowe', t0 + 2 * LIVE_BUILD_TTL_MS)).toBe(NEW);
+    expect([MAPS.head.mock.calls.length, MAPS.get.mock.calls.length]).toEqual([3, 2]);
+    expect(MAPS.head).toHaveBeenCalledWith('data/stowe/resort.json');
+    live.build = 'not a stamp';
+    live.etag = 'e3';
+    expect(await log.liveBuild('stowe', t0 + 3 * LIVE_BUILD_TTL_MS)).toBe('');
+    expect(await log.liveBuild('jay-peak', t0 + 4 * LIVE_BUILD_TTL_MS)).toBe('');
+    expect(MAPS.head).toHaveBeenCalledTimes(4);
   });
 });

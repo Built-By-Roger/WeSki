@@ -35,9 +35,7 @@ export const MAX_NET_CELLS_PER_DAY = 15000;
 // Per-day totals ("how much of the skiing was on the drawn runs") are kept for this many days.
 export const DAILY_KEEP = 400;
 export const BUILD_RE = /^[0-9a-f]{12}$/;
-// ponytail: a flood of made-up stamps can push out a real build's run counts (they then read as unknown, never as another run's); ask R2 for the live stamp if that ever happens
-export const MAX_BUILDS = 8;
-const buildOf = (b) => (typeof b.build === 'string' && BUILD_RE.test(b.build) ? b.build : '');
+export const buildOf = (b) => (typeof b?.build === 'string' && BUILD_RE.test(b.build) ? b.build : '');
 export const REPORT_KINDS = ['missing', 'not_real', 'wrong_rating', 'wrong_place', 'closed_for_good', 'wrong_name', 'no_connection', 'other'];
 // Replies to a known problem (#112, step 5): "This spot is fine" and "It's been fixed, thanks". Each carries `about`,
 // the kind of problem it answers, and lowers that problem's confidence (worker/confidence.js). A reply is never a
@@ -113,11 +111,16 @@ export function cellsInside(cells, ext) {
  * Add one summary to the running totals (plain objects: key -> count). A summary with an on-run count also adds to
  * `daily[day]` = {n: ski days with a count, on: on-run squares, off: off-run squares}, from which the share of skied
  * squares on the drawn runs is worked out per day (onMapShare). Only the newest DAILY_KEEP days are kept.
+ * Run numbers belong to one map build: they are counted only when the summary's stamp is the live map's (`live`, ''
+ * for a live map without one); any other stamp still adds its squares and its day, never run counts.
  */
-export function addSummary(totals, s) {
-  const part = runPart(totals, s.build);
-  for (const r of s.runs) part.runs[r] = (part.runs[r] || 0) + 1;
-  if (s.build) part.days += 1; else if (totals.old != null) totals.old += 1;
+export function addSummary(totals, s, live = '') {
+  if ((s.build || '') === live) {
+    const part = runPart(totals, live);
+    for (const r of s.runs) part.runs[r] = (part.runs[r] || 0) + 1;
+    if (live) part.days += 1;
+  }
+  if (!s.build && totals.old != null) totals.old += 1;
   // the caps (MAX_MOUNTAIN_CELLS, MAX_BAND_CELLS) only stop new squares; the counters are worked out once and kept
   // on the totals object, which is never stored whole
   if (!totals.cellCount) {
@@ -154,13 +157,15 @@ export function onMapShare(daily = {}, k = K_ANON) {
     .map(([day, d]) => ({ day, days: d.n, pct: Math.round((1000 * d.on) / (d.on + d.off)) / 10 }));
 }
 
-function runPart(totals, build) {
-  if (!build) return totals;
+/** The live build's run counts; a new live build keeps only the build before it. */
+function runPart(totals, live) {
+  if (!live) return totals;
   const builds = (totals.builds ||= {});
-  if (!builds[build] && Object.keys(builds).length >= MAX_BUILDS) {
-    delete builds[Object.keys(builds).reduce((a, b) => (builds[b].days < builds[a].days ? b : a))];
+  if (!builds[live]) {
+    const prev = Object.keys(builds).at(-1);
+    totals.builds = prev ? { [prev]: builds[prev] } : {};
   }
-  return (builds[build] ||= { days: 0, runs: {} });
+  return (totals.builds[live] ||= { days: 0, runs: {} });
 }
 
 /**

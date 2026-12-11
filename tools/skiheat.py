@@ -18,7 +18,8 @@ def clean_heat(h, build=None):
     if not isinstance(h, dict):
         return empty_heat()
     if build and isinstance(h.get("builds"), dict):
-        h = dict(h, runs=(h["builds"].get(build) or {}).get("runs"))
+        part = h["builds"].get(build) or {}
+        h = dict(h, runs=part.get("runs"), days=part.get("days"))
     out = empty_heat()
     out["days"] = int(h.get("days") or 0)
     out["k"] = int(h.get("k") or 5)

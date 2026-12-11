@@ -40,6 +40,7 @@ export function flush(env, ctx, { now = Date.now(), force = false } = {}) {
   pending = 0;
   last = now;
   const day = new Date(now).toISOString().slice(0, 10);
+  // a save that worked but whose reply was lost is put back and counted twice: an over-count beats a lost count
   const p = env.ACCOUNTS.get(env.ACCOUNTS.idFromName('main')).addUsage(day, batch).catch(() => { for (const [key, n] of Object.entries(batch)) count(key, n); });
   ctx?.waitUntil?.(p);
   return batch;

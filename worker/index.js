@@ -345,7 +345,7 @@ async function api(request, env, url, ctx) {
   const probs = path.match(/^\/api\/reports\/([a-z0-9-]{2,40})\/problems$/);
   if (probs && method === 'GET') {
     if (!isKnownResort(probs[1])) return json({ error: 'unknown mountain' }, 404);
-    return json(await resortLog(env, probs[1]).problems());
+    return json(await resortLog(env, probs[1]).problems(probs[1]));
   }
   return null;
 }

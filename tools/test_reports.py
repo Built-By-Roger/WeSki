@@ -73,8 +73,11 @@ class Heat(unittest.TestCase):
     def test_run_counts_come_from_the_live_map_build_only(self):
         raw = {"days": 9, "runs": {"0": 6}, "builds": {"": {"runs": {"0": 6}}, "aaaaaaaaaaaa": {"days": 7, "runs": {"1": 7}}}}
         self.assertEqual(clean_heat(raw, "aaaaaaaaaaaa")["runs"], {"1": 7})
+        self.assertEqual(clean_heat(raw, "aaaaaaaaaaaa")["days"], 7)
         self.assertEqual(clean_heat(raw, "bbbbbbbbbbbb")["runs"], {})
+        self.assertEqual(clean_heat(raw, "bbbbbbbbbbbb")["days"], 0)
         self.assertEqual(clean_heat(raw)["runs"], {"0": 6})
+        self.assertEqual(clean_heat(raw)["days"], 9)
 
     def test_clusters_join_touching_squares_only(self):
         cells = {"10,10": 5, "11,11": 7, "12,11": 6, "40,40": 9, "41,40": 5}
