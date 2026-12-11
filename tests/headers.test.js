@@ -1,0 +1,84 @@
+// Security headers (#323): the Worker's own pages and the static files' _headers carry the same policy, and other
+// sites cannot show the app in a frame.
+import { describe, it, expect, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { CSP, CSP_ENFORCED, SECURITY_HEADERS } from '../worker/headers.js';
+
+vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
+// the built app is not needed: one stand-in page. Both ids: the raw one when the build's manifest is missing, the path when it exists.
+const SHELL = vi.hoisted(() => () => ({ FILES: { '/index.html': { type: 'text/html; charset=utf-8', etag: '"x"', body: '<!doctype html>' } } }));
+vi.mock('./static/manifest.js', SHELL);
+vi.mock('../worker/static/manifest.js', SHELL);
+
+const worker = (await import('../worker/index.js')).default;
+const call = (env, path) => worker.fetch(new Request(`https://app.test${path}`), env, { waitUntil() {} });
+
+/** public/_headers as { path: { lower-case name: value } }. */
+function staticHeaders() {
+  const out = {};
+  let at = null;
+  for (const line of readFileSync('public/_headers', 'utf8').split('\n')) {
+    if (!line.trim() || line.startsWith('#')) continue;
+    if (!/^\s/.test(line)) { at = line.trim(); out[at] = {}; continue; }
+    const i = line.indexOf(':');
+    out[at][line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim();
+  }
+  return out;
+}
+
+describe('the policy', () => {
+  it('forbids framing by other sites but lets the app frame its own pages (the legal viewer)', () => {
+    expect(CSP_ENFORCED).toContain("frame-ancestors 'self'");
+    expect(CSP).toContain("frame-ancestors 'self'");
+    expect(CSP).toMatch(/frame-src 'self'/);
+    expect(SECURITY_HEADERS['x-frame-options']).toBe('SAMEORIGIN');
+  });
+
+  it('allows no inline or evaluated script', () => {
+    const script = CSP.split('; ').find((d) => d.startsWith('script-src '));
+    expect(script).not.toMatch(/unsafe-inline|unsafe-eval|\bdata:|\bblob:|\*(?!\.)/);
+  });
+
+  it('lets the 3D map and the pin map start their workers, and Paddle open its checkout', () => {
+    expect(CSP).toContain("worker-src 'self' blob:");
+    expect(CSP).toMatch(/script-src[^;]*https:\/\/\*\.paddle\.com/);
+    expect(CSP).toMatch(/frame-src[^;]*https:\/\/\*\.paddle\.com/);
+    expect(CSP).toMatch(/script-src[^;]*https:\/\/cdnjs\.cloudflare\.com/);
+  });
+
+  it('every outside host the app loads from is in the policy', () => {
+    const files = ['src/account.js', 'src/forecast/pinmap.js', 'src/studio/layers.js'];
+    const hosts = new Set(files.flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/['`]https:\/\/([a-z0-9.-]+)\//g)].map((m) => m[1])));
+    expect(hosts.size).toBeGreaterThan(8);
+    for (const h of hosts) expect(CSP.includes(`https://${h}`) || (h.endsWith('.paddle.com') && CSP.includes('https://*.paddle.com')), h).toBe(true);
+  });
+
+  it('strict HTTPS for a year', () => {
+    expect(SECURITY_HEADERS['strict-transport-security']).toMatch(/max-age=31536000/);
+  });
+});
+
+describe('where the headers are sent', () => {
+  it('public/_headers (the live static files) has exactly the same values', () => {
+    const all = staticHeaders()['/*'];
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) expect(all[name], name).toBe(value);
+    expect(all['content-security-policy']).toContain('frame-ancestors');
+  });
+
+  it('the app shell served by the Worker carries them', async () => {
+    const res = await call({}, '/');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-security-policy')).toContain("frame-ancestors 'self'");
+    expect(res.headers.get('content-security-policy-report-only')).toBe(CSP);
+    expect(res.headers.get('strict-transport-security')).toBeTruthy();
+  });
+
+  it("the Worker's own small pages carry them", async () => {
+    const env = { ACCOUNTS: { idFromName: () => 'main', get: () => ({ loginEmail: async () => null }) } };
+    const res = await call(env, `/api/auth/finish?t=${'ab'.repeat(32)}`);
+    expect(res.status).toBe(410);
+    expect(res.headers.get('content-type')).toContain('text/html');
+    expect(res.headers.get('content-security-policy')).toContain("frame-ancestors 'self'");
+    expect(res.headers.get('x-frame-options')).toBe('SAMEORIGIN');
+  });
+});

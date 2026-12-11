@@ -9,7 +9,7 @@
     "build:assets": "vite build && node tools/embed.mjs --none",
     "test": "vitest run",
     "lint": "eslint .",
-    "smoke": "node tests/smoke/smoke.mjs && node tests/smoke/start.mjs && node tests/smoke/sheet.mjs && node tests/smoke/freetier.mjs && node tests/smoke/a11y.mjs && node tests/smoke/motionlock.mjs",
+    "smoke": "node tests/smoke/smoke.mjs && node tests/smoke/start.mjs && node tests/smoke/sheet.mjs && node tests/smoke/freetier.mjs && node tests/smoke/a11y.mjs && node tests/smoke/motionlock.mjs && node tests/smoke/csp.mjs",
     "deploy": "npm run build && wrangler deploy -c wrangler.assets.jsonc",
     "worker:dev": "npm run build && wrangler dev"
   },

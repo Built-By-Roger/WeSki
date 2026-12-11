@@ -4,7 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
 // The Worker entry module must export only handlers (functions or classes): wrangler dev / workerd rejects other named exports; constants belong in room.js.
-import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, SAVE_MS, SEND_MS } from './room.js';
+import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, SAVE_MS, SEND_MS, reportEmail } from './room.js';
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent } from './accounts.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
@@ -14,6 +14,7 @@ import { cleanLive } from '../src/waits.js';
 import { randomChars } from '../src/random.js';
 import { fromR2 } from './maps.js';
 import { studioResponse } from './studio.js';
+import { SECURITY_HEADERS } from './headers.js';
 import { radarResponse } from './radar.js';
 import { weatherResponse, historyResponse, ENSEMBLE_STORE, keepHistory } from './capture.js';
 import { statusResponse } from './resort-status.js';
@@ -57,6 +58,9 @@ const readJson = async (request, max = 200000) => {
 };
 const priceMap = (env) => { try { return JSON.parse(env.PADDLE_PRICES || '{}'); } catch { return {}; } }; // {price id: plan}
 
+/** Where members' reports about each other are emailed (the address the terms and privacy policy give). */
+const REPORTS_TO = 'hello@builtbyroger.app';
+
 /** Send one email through Resend (the sign-in mail account). Returns true when Resend accepted it. */
 async function sendMail(env, to, mail) {
   const res = await fetch('https://api.resend.com/emails', {
@@ -91,7 +95,7 @@ function revokePage(state, token = '') {
  *  with no-referrer, browsers send `Origin: null` with the page's form, which the origin check refuses. */
 function smallPage(body, status = 200) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>SkiWithMe</title><style>body{font:16px/1.5 system-ui,sans-serif;background:#010c1b;color:#e8eef5;margin:0;padding:40px 20px}main{max-width:480px;margin:auto}h1{font-size:22px}button{font:600 16px system-ui;background:#16a3a3;color:#fff;border:0;border-radius:10px;padding:12px 20px}a{color:#5fd3d3}</style></head><body><main>${body}</main></body></html>`;
-  return new Response(html, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'same-origin', 'x-robots-tag': 'noindex' } });
+  return new Response(html, { status, headers: { ...SECURITY_HEADERS, 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'same-origin', 'x-robots-tag': 'noindex' } });
 }
 
 const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -183,7 +187,8 @@ async function api(request, env, url, ctx) {
   if (path === '/api/auth/code' && method === 'POST') {
     const b = await readJson(request, 2000), email = normEmail(b?.email), code = String(b?.code || '').replace(/\D/g, '');
     if (!EMAIL_RE.test(email) || code.length !== 6) return json({ error: 'Enter the 6-digit code from the email' }, 400);
-    const out = await accounts(env).finishCode(email, code, request.headers.get('user-agent'));
+    const out = await accounts(env).finishCode(email, code, request.headers.get('user-agent'), await ipKey(request, env));
+    if (out?.limited) return json({ error: 'Too many codes tried from this network. Try again in an hour.' }, 429);
     if (!out) return json({ error: 'That code is wrong or has expired. After five wrong tries, ask for a new email.' }, 401);
     noticeSignIn(out, env, url, ctx);
     return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'set-cookie': sessionCookie(out.session, Math.floor(SESSION_TTL_MS / 1000)) } });
@@ -461,12 +466,11 @@ function serveStatic(request, url) {
     file = FILES[path];
   }
   const headers = {
+    ...SECURITY_HEADERS,
     'content-type': file.type,
     etag: file.etag,
     'cache-control': path.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache',
-    'x-content-type-options': 'nosniff',
     'referrer-policy': 'no-referrer',
-    'permissions-policy': 'geolocation=(self)',
   };
   if (request.headers.get('if-none-match') === file.etag) return new Response(null, { status: 304, headers });
   return new Response(request.method === 'HEAD' ? null : file.body, { headers });
@@ -579,6 +583,12 @@ export class GroupRoom extends DurableObject {
     if (res.closed) {
       await this.wipe('closed');
       return;
+    }
+    if (res.report) {
+      // a member's report reaches us by email at once (terms section 8); without the mail settings it is dropped
+      const env = this.env;
+      if (env?.RESEND_API_KEY && env?.MAIL_FROM) this.ctx.waitUntil(sendMail(env, REPORTS_TO, reportEmail(res.report)).catch(() => false));
+      ws.send(JSON.stringify({ t: 'reported', id: res.report.target.id }));
     }
     if (res.left) ws.close(1000, 'left');
     if (res.kick) {

@@ -48,6 +48,21 @@ export const unrude = (s) => String(s ?? '').replace(/[^\s]+/g, (w) => (rude(w) 
 
 const num = (v, lo, hi) => (typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi ? v : null);
 
+/** Why a member can report another member (the app's report sheet). */
+export const REPORT_REASONS = ['name', 'tracking', 'harassment', 'other'];
+
+/** The email a member's report becomes, to hello@ (plain text; names and the note are as the members typed them). */
+export function reportEmail(r) {
+  const label = { name: 'Offensive name or meeting point', tracking: 'Unwanted tracking or following', harassment: 'Harassment or bullying', other: 'Something else' }[r.why] || r.why;
+  return {
+    subject: `Group member report: ${r.code}`,
+    text: [`A member of group ${r.code}${r.resort ? ` (at ${r.resort})` : ''} reported another member.`, '',
+      `Reason: ${label}`, `Reported: "${r.target.name}" (member ${r.target.id})`, `Reported by: "${r.by.name}" (member ${r.by.id})`,
+      `Time: ${new Date(r.at).toISOString()}`, '', `Note: ${r.note || '(none)'}`, '',
+      'The group and everything it holds is deleted 12 hours after its last activity. Member numbers are not tied to accounts.'].join('\n'),
+  };
+}
+
 export function newRoom(code, now) {
   return { code, created: now, touched: now, owner: null, resort: null, members: {}, meet: null, closures: [] };
 }
@@ -158,6 +173,19 @@ export function applyMessage(room, memberId, msg, now) {
       if (!room.members[who] || who === memberId) return { error: 'bad_member', message: 'No such member' };
       room.blocks = { ...(room.blocks || {}), [memberId]: [...new Set([...(room.blocks?.[memberId] || []), who])].slice(-50) };
       return { changed: true };
+    }
+    case 'report': {
+      // a member reports another (App Store 1.2, Google Play's user-content rules): emailed to us by the room
+      // (worker/index.js); one report per member about the same person, kept with the room and wiped with it
+      const who = clean(msg.id, 40);
+      const target = room.members[who];
+      if (!target || who === memberId) return { error: 'bad_member', message: 'No such member' };
+      const mine = room.reported?.[memberId] || [];
+      if (mine.includes(who)) return { error: 'already_reported', message: 'You already reported this person' };
+      room.reported = { ...(room.reported || {}), [memberId]: [...mine, who].slice(-20) };
+      const why = REPORT_REASONS.includes(msg.why) ? msg.why : 'other';
+      return { changed: true, report: { code: room.code, resort: room.resort, at: now, why, note: clean(msg.note, 500),
+        target: { id: who, name: target.name }, by: { id: memberId, name: me.name } } };
     }
     case 'close': {
       if (room.owner !== memberId) return { error: 'not_owner', message: 'Only the group creator can close the group' };

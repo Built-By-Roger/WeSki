@@ -50,6 +50,7 @@ export class GroupClient {
         this.skew = Date.now() - m.now; // compare server timestamps against this phone's clock
         this.h.state?.(m);
       } else if (m.t === 'closed') this.end('closed');
+      else if (m.t === 'reported') this.h.reported?.(m.id);
       else if (m.t === 'error') {
         if (['not_found', 'full', 'bad_name', 'bad_id', 'removed'].includes(m.code)) this.end(m.code, m.message);
         else this.h.error?.(m.message, m.code);
@@ -94,6 +95,8 @@ export class GroupClient {
   remove(id) { this.send({ t: 'remove', id }); }
   /** Any member: from now on neither of the two sees the other in this group. */
   block(id) { this.send({ t: 'block', id }); }
+  /** Any member: report another to us (emailed by the server). why: name | tracking | harassment | other. */
+  report(id, why, note) { return this.send({ t: 'report', id, why, note }); }
 
   end(reason, message) {
     this.stop();

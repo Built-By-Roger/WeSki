@@ -18,6 +18,7 @@ import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 let mapCodeP = null;
 const mapCode = () => (mapCodeP ||= import('./map.js'));
 import { Locator } from './location.js';
+import { mergeAge } from './agesignal.js';
 import { scheme, cls, runColor, runSym, runCss, runName, levelName, classesUsed } from './rating.js';
 import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMatches, panelCount, sortPlaces, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
 import PASSES from './passes.json';
@@ -447,6 +448,7 @@ async function boot() {
       history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
     }
   }
+  const ageChecked = storeAgeCheck().catch(() => {});
   // Straight to the map when rejoining a group (you're mid-ski-day) or when asked to skip.
   const saved = prefs.get('group', null), q = new URLSearchParams(location.search), back = takeReopen();
   if (saved || back || q.has('skip')) {
@@ -454,7 +456,7 @@ async function boot() {
     try {
       await initMap(placeById(want)?.available ? want : 'jay-peak');
       hideSplash();
-      if (saved) joinGroup(saved.code, saved.sharing, true);
+      if (saved) ageChecked.then(() => { if (prefs.get('group', null)) joinGroup(saved.code, saved.sharing, true); });
       if (back?.resort === want) restoreAfterReload(back, acctReady);
     } catch (e) { bootFailed(e); }
     return;
@@ -1362,6 +1364,19 @@ function askLiftWaits() {
 // kept on the phone, never the year; an answer under 13 is remembered so the question cannot simply be answered again.
 const AGE_GATED = new Set(['create-group', 'join-group', 'start-join-go', 'signin-start', 'report-send', 'report-reply', 'fb-send']);
 const AGE_MIN = 13;
+/** Where the law makes the App Store or Google Play share the person's age range (Texas SB 2420; ios-beta/native.js
+ *  sets window.SkiWithMeAge), the store's answer decides ahead of the year-of-birth question. A store's "under 13"
+ *  closes the same features, and stops what this phone was still sending: the group is left, map help switched off and
+ *  the account signed out on this phone. The website has no store signal and keeps the question alone. */
+async function storeAgeCheck() {
+  const store = await window.SkiWithMeAge?.check().catch(() => null);
+  if (!store) return;
+  prefs.set('ageGate', mergeAge(prefs.get('ageGate', null), store));
+  if (store !== 'under') return;
+  prefs.set('contrib', null); prefs.set('contribW', false); prefs.set('group', null);
+  if (S.group) await leaveGroup(false).catch(() => {});
+  if (acct.signedIn()) { await acct.signOut().catch(() => {}); await afterPassChange().catch(() => {}); }
+}
 /** True when the person may go on; otherwise asks (then calls `then` if 13 or over) or explains, and returns false. */
 function ageOk(then) {
   const a = prefs.get('ageGate', null);
@@ -1559,7 +1574,8 @@ async function joinGroup(code, sharing = false, silent = false) {
       renderChrome();
       refreshGroupSheet();
     },
-    error: (m) => toast(m),
+    error: (m) => toast(t(m)),
+    reported: () => toast(t('Thank you. We will look at your report.')),
     ended: (reason, message) => {
       const was = S.group === g;
       if (was) { S.group = null; S.sharing = false; prefs.set('group', null); S.map.setFriends([]); S.map.setMeet(null); }
@@ -3036,11 +3052,9 @@ function sheetPlace(ev) {
 function memberSafety(f) {
   const st = S.group?.state;
   if (!st) return '';
-  const subject = encodeURIComponent(`Report a group member: ${S.group.code}`);
-  const body = encodeURIComponent(`Group code: ${S.group.code}\nName shown: ${f.name}\nWhat happened:\n`);
   return `<button class="btn alt" data-act="block-member" data-id="${esc(f.id)}">${t('Block this person')}</button>
     ${st.owner === S.profile.id ? `<button class="btn alt" data-act="remove-member" data-id="${esc(f.id)}">${t('Remove from the group')}</button>` : ''}
-    <a class="learn" href="mailto:hello@builtbyroger.app?subject=${subject}&amp;body=${body}">${t('Report this person')}</a>
+    <button class="learn" data-act="report-member" data-id="${esc(f.id)}">${t('Report this person')}</button>
     <p class="note">${t('Blocking hides you from each other in this group. Only the group creator can remove someone. Anyone can leave a group at any time. Reports go to hello@builtbyroger.app.')}</p>`;
 }
 
@@ -3611,6 +3625,28 @@ async function onClick(e) {
     }
     case 'leave-group': if (confirm(t('Leave this group? Your runs, routes and stats will be saved on this phone.'))) leaveGroup(false); break;
     case 'close-group': if (confirm(t('Close the group for everyone? All shared locations are deleted and each person keeps their own runs.'))) leaveGroup(true); break;
+    case 'report-member': {
+      // in-app report (App Store 1.2, Google Play user-content rules): the server emails it to us (worker/room.js)
+      const f = friends().find((m) => m.id === d.id);
+      if (!S.group || !f) break;
+      $('#modal').innerHTML = `<div class="modal-box report-member"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
+        <h2>${t('Report this person')}</h2><p class="sub"><span translate="no">${esc(f.name)}</span></p>
+        <p>${t('Why are you reporting this person?')}</p>
+        ${[['name', 'Offensive name or meeting point'], ['tracking', 'Unwanted tracking or following'], ['harassment', 'Harassment or bullying'], ['other', 'Something else']]
+          .map(([v, l], i) => `<label class="radio"><input type="radio" name="f-why" value="${v}"${i ? '' : ' checked'}> ${t(l)}</label>`).join('')}
+        <textarea class="field" id="f-repnote" maxlength="500" rows="3" placeholder="${t('Anything else we should know? (optional)')}"></textarea>
+        <button class="btn" data-act="report-member-go" data-id="${esc(f.id)}">${t('Send report')}</button>
+        <p class="note">${t('Your report goes to SkiWithMe, not to this person. You can also block them.')}</p></div>`;
+      $('#modal').classList.remove('hidden');
+      break;
+    }
+    case 'report-member-go': {
+      const why = document.querySelector('input[name="f-why"]:checked')?.value || 'other';
+      const sent = S.group?.client.report(d.id, why, $('#f-repnote')?.value || '');
+      $('#modal').classList.add('hidden');
+      if (!sent) toast(t('Could not send the report. Check your connection and try again, or email hello@builtbyroger.app.'), 6000);
+      break;
+    }
     case 'block-member': if (S.group && confirm(t('Block this person? From now on neither of you sees the other’s location, name or meeting points in this group.'))) { S.group.client.block(d.id); closeSheet(); } break;
     case 'remove-member': if (S.group && confirm(t('Remove this person from the group? Their location is deleted and they cannot rejoin this group.'))) { S.group.client.remove(d.id); closeSheet(); } break;
     case 'nav-friend': { const f = friends().find((m) => m.id === d.id); if (f) startNav({ type: 'friend', id: f.id, name: f.name }); break; }
