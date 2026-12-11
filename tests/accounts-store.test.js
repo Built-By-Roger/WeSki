@@ -477,7 +477,7 @@ describe("store reviewers' sign-in (#265)", () => {
     }), env, { waitUntil() {} });
     const { code } = await a.startLogin('net@example.com', 'ip');
     const tries = await Promise.all(Array.from({ length: 31 }, (_, i) => tryCode('203.0.113.7', `n${i}@example.com`, '123456')));
-    expect(tries.map((r) => r.status)).toEqual([...Array(30).fill(401), 429]);
+    expect(tries.map((r) => r.status).sort((x, y) => x - y)).toEqual([...Array(30).fill(401), 429]);
     expect((await tryCode('203.0.113.7', 'net@example.com', code)).status).toBe(429);
     const ok = await tryCode('198.51.100.9', 'net@example.com', code);
     expect(ok.status).toBe(200);
