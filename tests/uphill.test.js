@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { readdirSync, existsSync, statSync } from 'node:fs';
 import { loadResort } from './helpers.js';
 import { Router, TOLERANCE } from '../src/routing.js';
 import { Guide, phrase } from '../src/voice.js';
@@ -120,6 +121,39 @@ describe('climbing on walks and hikes (#325)', () => {
     const r = go(router, 3, 'normal');
     expect(kinds(r)).toEqual(['lift', 'ski', 'walk']);
     expect(r.climb).toBeCloseTo(10);
+  });
+  it('a lodge only a walk uphill reaches does not open the way to a longer boot-pack elsewhere', () => {
+    const router = build([...hill, [300, 560, 45]], [walk(0, 2, 100), lift, run, walk(2, 3, 60)]);
+    const quick = go(router, 3, 'high');
+    expect(kinds(quick)).toEqual(['walk']);
+    expect(quick.climb).toBeCloseTo(45);
+    const r = go(router, 3, 'low');
+    expect(kinds(r)).toEqual(['lift', 'ski', 'walk']);
+    expect(r.climb).toBeCloseTo(15);
+    expect(r.time).toBeGreaterThan(quick.time);
+  });
+});
+
+describe('route speed on the largest map on disk', () => {
+  const big = readdirSync('public/data').filter((id) => existsSync(`public/data/${id}/resort.json`) && existsSync(`public/data/${id}/terrain.bin`))
+    .map((id) => ({ id, size: statSync(`public/data/${id}/resort.json`).size })).sort((a, b) => b.size - a.size)[0];
+  const large = big && big.size > 2e6;
+  it.skipIf(!large)('keeps the median route at the low climb setting under 50 ms', () => {
+    const { resort: R, geo: G } = loadResort(big.id), r = new Router(R, G);
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const named = R.trails.filter((t) => t.name && !t.hide && !t.unof && t.len > 250);
+    const pick = () => { const t = named[Math.floor(rnd() * named.length)]; const p = pointAlong(t.pts, rnd() * lineLength(t.pts)); return { x: p[0], y: p[1] }; };
+    const ms = [];
+    for (let i = 0; i < 30; i++) {
+      const a = pick(), b = pick(), t0 = performance.now();
+      r.route(a, b, { ...all, tol: 'low' });
+      ms.push(performance.now() - t0);
+    }
+    ms.sort((x, y) => x - y);
+    const median = ms[15];
+    console.log(`route timing ${big.id} (${R.graph.nodes.length} nodes): median ${median.toFixed(1)} ms, max ${ms[29].toFixed(1)} ms`);
+    expect(median).toBeLessThan(50);
   });
 });
 

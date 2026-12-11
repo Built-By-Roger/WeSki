@@ -330,10 +330,12 @@ export class Router {
   }
 
   _withinClimb(from, to, opts) {
-    const quickest = this._route(from, to, opts, 'nothing');
-    if (!quickest.ok || quickest.climb <= (TOLERANCE[opts.tol] || TOLERANCE.normal).cap) return quickest;
-    const capped = this._route(from, to, opts, 'everything');
-    return capped.ok ? capped : this._route(from, to, opts, 'skis');
+    const cap = (TOLERANCE[opts.tol] || TOLERANCE.normal).cap, quickest = this._route(from, to, opts, 'quick');
+    if (!quickest.ok || quickest.climb <= cap) return quickest;
+    const capped = this._route(from, to, opts, 'capped', cap);
+    if (capped.ok) return capped;
+    const least = this._route(from, to, opts, 'least');
+    return least.ok ? this._route(from, to, opts, 'capped', least.climb + 1e-6) : quickest;
   }
 
   /** The straight hop between where someone actually stands and a nearby trail (free for the nearest one: that is GPS error). */
@@ -355,11 +357,11 @@ export class Router {
       pts: toTrail ? [place.x, place.y, s.x, s.y] : [s.x, s.y, place.x, place.y] };
   }
 
-  _route(from, to, opts, capped) {
-    const N = this.nodes.length, T = TOLERANCE[opts.tol] || TOLERANCE.normal, cap = capped === 'nothing' ? Infinity : T.cap;
-    const cheapest = new Float64Array(N).fill(Infinity), cheapestUp = new Float64Array(N);
+  _route(from, to, opts, mode, cap = Infinity) {
+    const N = this.nodes.length, T = TOLERANCE[opts.tol] || TOLERANCE.normal, least = mode === 'least';
+    const best = new Float64Array(N).fill(Infinity), bestOther = new Float64Array(N);
     const leastUp = new Float64Array(N).fill(Infinity), settled = new Array(N).fill(null);
-    const upOf = (e, m) => (capped === 'nothing' || (capped === 'skis' && e.k === 'w') ? 0 : m.up);
+    const upOf = (m) => (mode === 'quick' ? 0 : m.up);
     // Riding a lift: the route starts where it lets you off (falls back to your position if the lift is unknown).
     const ride = from.lift != null ? this.edges.findIndex((e) => e.k === 'l' && e.r === from.lift) : -1;
     const sFrom = ride >= 0 || from.node != null ? null : this._snaps(from.x, from.y, NEAR_START, WALK_MAX);
@@ -368,9 +370,10 @@ export class Router {
     if (sTo && !sTo.length) return { ok: false, reason: 'to_off_network' };
     const heap = new Heap();
     const seed = (n, c, up, prev) => {
-      if (up > cap || up >= leastUp[n] || (c >= cheapest[n] && up >= cheapestUp[n])) return;
-      if (c < cheapest[n]) { cheapest[n] = c; cheapestUp[n] = up; }
-      heap.push(c, { n, c, up, prev });
+      const key = least ? up : c, other = least ? c : up;
+      if (up > cap || up >= leastUp[n] || (key >= best[n] && (least || other >= bestOther[n]))) return;
+      if (key < best[n]) { best[n] = key; bestOther[n] = other; }
+      heap.push(key, { n, c, up, prev });
     };
 
     const starts = [];   // {s, hop} usable start points, kept for the same-edge shortcut below
@@ -384,8 +387,8 @@ export class Router {
         if (!hop) return;
         starts.push({ s, hop });
         const f = this.leg(e, false, e.len - s.along, opts), b = this.leg(e, true, s.along, opts);
-        if (f) seed(e.b, hop.c + f.c, hop.up + upOf(e, f), { start: [s.e, s.along, e.len], hop });
-        if (b) seed(e.a, hop.c + b.c, hop.up + upOf(e, b), { start: [s.e, s.along, 0], hop });
+        if (f) seed(e.b, hop.c + f.c, hop.up + upOf(f), { start: [s.e, s.along, e.len], hop });
+        if (b) seed(e.a, hop.c + b.c, hop.up + upOf(b), { start: [s.e, s.along, 0], hop });
       });
     } else if (ride >= 0) {
       const e = this.edges[ride], at = e.len * Math.min(1, Math.max(0, from.frac ?? 0)), down = !!from.down && e.bi;
@@ -403,13 +406,14 @@ export class Router {
         const e = this.edges[o.e];
         if (this.blocked(e, opts)) continue;
         const m = this.leg(e, o.rev, e.len, opts);
-        if (m) seed(o.to, at.c + m.c, at.up + upOf(e, m), { from: at, e: o.e, rev: o.rev });
+        if (m) seed(o.to, at.c + m.c, at.up + upOf(m), { from: at, e: o.e, rev: o.rev });
       }
     }
 
     // Finish: either at a node, or part-way along a trail beside the destination.
     let end = null; // {at, cost, tail:[edgeIdx, a0, a1], hop, start}
-    const offer = (c) => { if (c.cost < (end?.cost ?? Infinity) && c.up <= cap) end = c; };
+    const rank = (c) => (least ? c.up : c.cost);
+    const offer = (c) => { if (c.up <= cap && (!end || rank(c) < rank(end))) end = c; };
     if (sTo) {
       sTo.forEach((s, i) => {
         const hop = this._hop(to, s, i === 0, false, T);
@@ -418,17 +422,18 @@ export class Router {
         for (const st of starts) {   // start and finish on the same piece of trail
           if (st.s.e !== s.e) continue;
           const m = this.leg(e, s.along < st.s.along, Math.abs(s.along - st.s.along), opts);
-          if (m) offer({ cost: st.hop.c + m.c + hop.c, up: st.hop.up + upOf(e, m) + hop.up, tail: [s.e, st.s.along, s.along], hop, start: st.hop });
+          if (m) offer({ cost: st.hop.c + m.c + hop.c, up: st.hop.up + upOf(m) + hop.up, tail: [s.e, st.s.along, s.along], hop, start: st.hop });
         }
         if (this.blocked(e, opts)) return;
         const via = (n, m, a0) => {
-          if (m) for (const at of settled[n] || []) offer({ at, cost: at.c + m.c + hop.c, up: at.up + upOf(e, m) + hop.up, tail: [s.e, a0, s.along], hop });
+          if (m) for (const at of settled[n] || []) offer({ at, cost: at.c + m.c + hop.c, up: at.up + upOf(m) + hop.up, tail: [s.e, a0, s.along], hop });
         };
         via(e.a, this.leg(e, false, s.along, opts), 0);
         via(e.b, this.leg(e, true, e.len - s.along, opts), e.len);
       });
-    } else if (settled[to.node]) end = { at: settled[to.node][0], tail: null };
+    } else if (settled[to.node]) end = { at: settled[to.node][0], up: settled[to.node][0].up, tail: null };
     if (!end) return { ok: false, reason: 'no_route' };
+    if (least) return { ok: true, climb: end.up };
 
     // Walk back through prev to build the list of parts: [edgeIdx, fromAlong, toAlong] or {hop}.
     const parts = [];
@@ -456,7 +461,7 @@ export class Router {
     let at = 0;   // index in pts where the piece being added starts
     const push = (kind, name, ref, d, len, m, seg) => {
       const last = steps[steps.length - 1], end = [seg[seg.length - 2], seg[seg.length - 1]], lvl = d < 0 ? -1 : this.level(ref);
-      if (last && last.kind === kind && last.name === name && last.lvl === lvl) { last.dist += len; last.time += m.t; last.climb += m.up; last.grade = Math.max(last.grade, m.band); last.end = end; }
+      if (last && last.kind === kind && last.name === name && last.d === d && last.lvl === lvl) { last.dist += len; last.time += m.t; last.climb += m.up; last.grade = Math.max(last.grade, m.band); last.end = end; }
       else steps.push({ kind, ref, name, d, lvl, dist: len, time: m.t, climb: m.up, grade: m.band, start: [seg[0], seg[1]], end, i0: at });
     };
     for (const part of parts) {
@@ -501,8 +506,9 @@ export class Router {
       else { walk.push(seg.slice()); push('walk', null, -1, -1, len, m, seg); }
     }
     // Fold tiny leftover fragments into their neighbours so the list reads cleanly.
-    const tidy = steps.filter((s) => ((s.kind === 'ski' || s.kind === 'lift' || s.kind === 'offwalk') && s.dist >= 3) || s.dist >= 15 || s.climb >= 2 || steps.length === 1);
-    const list = tidy.length ? tidy : steps, max = opts.maxDiff ?? 3;
+    const max = opts.maxDiff ?? 3;
+    const tidy = steps.filter((s) => ((s.kind === 'ski' || s.kind === 'lift' || s.kind === 'offwalk') && s.dist >= 3) || s.dist >= 15 || s.climb >= 2 || s.lvl > max || steps.length === 1);
+    const list = tidy.length ? tidy : steps;
     list.forEach((s, i) => {
       s.over = s.lvl > max;
       // a cut-across is described by the trail (or lift) it brings you to

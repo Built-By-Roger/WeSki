@@ -66,13 +66,13 @@ describe('routing', () => {
     expect(r.overNow).toBe(false);
   });
   describe('a run whose pieces are rated differently (#314)', () => {
-    const down = (upper, lower) => {
-      const run = (id, t, y) => ({ id, d: 1, pts: [0, y, 0, y - 200], ...t });
+    const down = (upper, lower, short = 200) => {
+      const ys = [400, 200, 200 - short], run = (id, t) => ({ id, d: 1, pts: [0, ys[id], 0, ys[id + 1]], ...t });
       const R = {
-        trails: [run(0, upper, 400), run(1, lower, 200)], lifts: [],
+        trails: [run(0, upper), run(1, lower)], lifts: [],
         graph: {
-          nodes: [[0, 400, 400], [0, 200, 300], [0, 0, 200]],
-          edges: [0, 1].map((r) => ({ a: r, b: r + 1, k: 'p', r, len: 200, pts: [0, 400 - r * 200, 0, 200 - r * 200] })),
+          nodes: ys.map((y) => [0, y, y / 2 + 200]),
+          edges: [0, 1].map((r) => ({ a: r, b: r + 1, k: 'p', r, len: ys[r] - ys[r + 1], pts: [0, ys[r], 0, ys[r + 1]] })),
         },
       };
       return new Router(R).route({ node: 0 }, { node: 2 }, { maxDiff: 1, closed: new Set() });
@@ -96,6 +96,14 @@ describe('routing', () => {
     });
     it('counts an unrated guess one level harder than the piece before it', () => {
       expect(levels(down({ name: 'Split' }, { name: 'Split', u: 1 }))).toEqual([['Split', 1, false], ['Split', 1, true]]);
+    });
+    it('never shows a black piece in the colour of a blue guess it follows', () => {
+      expect(levels(down({ name: 'Split', u: 1 }, { name: 'Split', d: 2 }))).toEqual([['Split', 1, true], ['Split', 2, true]]);
+    });
+    it('keeps a step above the limit even when it is too short to list otherwise', () => {
+      const r = down({ name: 'Split' }, { name: 'Split', d: 2 }, 2);
+      expect(levels(r)).toEqual([['Split', 1, false], ['Split', 2, true]]);
+      expect(r.over).toEqual([r.steps[1]]);
     });
     it('still joins pieces of the same level into one step', () => {
       const r = down({ name: 'Split' }, { name: 'Split' });
