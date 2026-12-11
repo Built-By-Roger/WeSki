@@ -40,9 +40,15 @@ describe('maps kept between CI runs are downloaded again when R2 changed (#321)'
   it('removes folders of resorts no longer in r2.json, never a map built on a laptop', () => {
     const folders = ['a', 'gone', 'jay-peak', 'mine'];
     const fromR2 = (id) => id === 'gone';
-    expect(staleFolders(folders, ['a'], ['jay-peak'], true, fromR2)).toEqual(['gone', 'mine']);
-    expect(staleFolders(folders, ['a'], ['jay-peak'], false, fromR2)).toEqual(['gone']);
-    expect(staleFolders(folders, ['a', 'gone'], ['jay-peak'], false, fromR2)).toEqual([]);
+    const none = () => [];
+    expect(staleFolders(folders, ['a'], ['jay-peak'], true, fromR2, none)).toEqual(['gone', 'mine']);
+    expect(staleFolders(folders, ['a'], ['jay-peak'], false, fromR2, none)).toEqual(['gone']);
+    expect(staleFolders(folders, ['a', 'gone'], ['jay-peak'], false, fromR2, none)).toEqual([]);
+    expect(staleFolders(folders, ['a'], ['jay-peak'], true, fromR2, () => ['mine'])).toEqual(['gone']);
+  });
+  it('removes nothing when git cannot list the folders it keeps', () => {
+    const broken = () => { throw new Error('not a git checkout'); };
+    expect(staleFolders(['a', 'gone'], ['a'], [], true, () => true, broken)).toEqual([]);
   });
   it('groups one bucket listing by resort', () => {
     expect(groupById({ ...r2, 'data/b/resort.json': 'e4' })).toEqual({ a: r2, b: { 'data/b/resort.json': 'e4' } });

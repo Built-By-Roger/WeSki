@@ -12,8 +12,11 @@ export function savedState(r2, leftOut, local) {
   return { r2: Object.fromEntries(Object.entries(r2).filter(([key]) => !leftOut.includes(key))), local };
 }
 
-export const staleFolders = (folders, ids, keep, ci, fromR2) =>
-  folders.filter((id) => !ids.includes(id) && !keep.includes(id) && (ci || fromR2(id)));
+export function staleFolders(folders, ids, keep, ci, untouchedFromR2, listTracked) {
+  let tracked;
+  try { tracked = listTracked(); } catch { return []; }
+  return folders.filter((id) => !ids.includes(id) && !keep.includes(id) && !tracked.includes(id) && (ci || untouchedFromR2(id)));
+}
 
 export function groupById(etags) {
   const out = {};

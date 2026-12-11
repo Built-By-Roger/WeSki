@@ -153,12 +153,13 @@ async function pull(id, known) {
 const save = () => writeFileSync(LIST, JSON.stringify(cfg, null, 1) + '\n');
 const [cmd, ...ids] = process.argv.slice(2);
 const onDisk = (id) => existsSync(join(DATA, id, 'resort.json'));
-// a folder of a resort no longer in r2.json would otherwise ship in the build; on a laptop only folders that came from R2 go
+// a folder of a resort no longer in r2.json would otherwise ship in the build; on a laptop only folders downloaded from R2
+// and unchanged since go, and nothing goes when git cannot say which folders it keeps
 const prune = () => {
   const folders = readdirSync(DATA, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
-  let tracked = [];
-  try { tracked = execFileSync('git', ['ls-files', DATA]).toString().split('\n').map((f) => f.split('/')[2]).filter(Boolean); } catch { /* not a git checkout */ }
-  const stale = staleFolders(folders, cfg.ids, [...KEEP, ...tracked],!!process.env.CI, (id) => existsSync(join(DATA, id, STATE)));
+  const tracked = () => execFileSync('git', ['ls-files', DATA], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().split('\n').map((f) => f.split('/')[2]).filter(Boolean);
+  const untouched = (id) => { const s = readState(id); return !!s && pullReason(s, s.r2, localSums(join(DATA, id))) !== 'kept'; };
+  const stale = staleFolders(folders, cfg.ids, KEEP, !!process.env.CI, untouched, tracked);
   for (const id of stale) rmSync(join(DATA, id), { recursive: true, force: true });
   if (stale.length) console.log(`${stale.length} folders of resorts no longer in r2.json removed: ${stale.join(', ')}`);
 };
