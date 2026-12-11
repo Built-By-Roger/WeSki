@@ -297,16 +297,17 @@ struct FriendRow: View {
             Circle().fill(Color(hex: friend.color) ?? .ski).frame(width: 10, height: 10)
             VStack(alignment: .leading, spacing: 0) {
                 Text(friend.name).lineLimit(1)
-                Text(line).font(.caption2).foregroundStyle(friend.stale == true ? .orange : .secondary).lineLimit(1)
+                if let d = friend.dist {
+                    Text("\(d) \(friend.dir ?? "")").font(.caption2).foregroundStyle(friend.stale == true ? .orange : .secondary)
+                }
+                if let w = friend.what, !w.isEmpty {
+                    Text(w).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+                }
             }
             Spacer(minLength: 2)
             BearingArrow(deg: friend.deg, size: 14).opacity(friend.stale == true ? 0.5 : 1)
         }
         .accessibilityElement(children: .combine)
-    }
-    private var line: String {
-        [friend.dist.map { "\($0) \(friend.dir ?? "")" }, friend.what?.isEmpty == false ? friend.what : nil]
-            .compactMap { $0 }.joined(separator: " · ")
     }
 }
 
@@ -403,8 +404,11 @@ struct CallButton: View {
                 Text("Call \(number.phone)").font(.body.bold())
                 Text(number.label).font(.caption2).lineLimit(2)
             }
+            .multilineTextAlignment(.leading)
+            .foregroundStyle(.white)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .buttonStyle(.borderedProminent)
         .tint(primary ? .sos : .gray)
         .accessibilityLabel("Call \(number.label), \(number.phone)")
     }
