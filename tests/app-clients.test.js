@@ -1,6 +1,6 @@
 // The phone-side helpers that had no tests (#322): the group connection (src/group.js), the location source
 // (src/location.js), on-device storage (src/store.js) and panel dragging (src/drag.js). Browser objects are stand-ins.
-import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { createGroup, GroupClient } from '../src/group.js';
 import { Locator } from '../src/location.js';
 import { sessions, kv, prefs, persist } from '../src/store.js';
@@ -271,7 +271,8 @@ describe('on-device storage (src/store.js)', () => {
     const m = new Map();
     return { m, getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) };
   }
-  beforeAll(() => vi.stubGlobal('indexedDB', fakeIndexedDB()));
+  const idb = fakeIndexedDB();
+  beforeEach(() => vi.stubGlobal('indexedDB', idb));
   afterEach(() => vi.unstubAllGlobals());
 
   it('saved ski days are kept, listed newest first, and deleted', async () => {
