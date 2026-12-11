@@ -59,7 +59,7 @@ describe('group connection (src/group.js)', () => {
     expect(last().url).toBe('wss://app.test/api/groups/ABC234/ws');
     expect(h.seen.status).toEqual(['connecting']);
     last().open();
-    expect(last().sent).toEqual([{ t: 'hello', id: 'member-0001', name: 'Ann', resort: 'stowe' }]);
+    expect(last().sent).toEqual([{ t: 'hello', id: 'member-0001', name: 'Ann', resort: 'stowe', key: '' }]);
     expect(h.seen.status).toEqual(['connecting', 'online']);
     vi.advanceTimersByTime(25000);
     expect(last().sent.at(-1)).toEqual({ t: 'ping' });
@@ -77,7 +77,7 @@ describe('group connection (src/group.js)', () => {
     last().close();
     vi.advanceTimersByTime(1000);
     last().open();
-    expect(last().sent).toEqual([{ t: 'hello', id: 'member-0001', resort: null }, { t: 'share', on: true }, { t: 'pos', x: 3, y: 4 }]);
+    expect(last().sent).toEqual([{ t: 'hello', id: 'member-0001', resort: null, key: '' }, { t: 'share', on: true }, { t: 'pos', x: 3, y: 4 }]);
     g.stop();
   });
 
