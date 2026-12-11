@@ -1,5 +1,7 @@
 import { Capacitor, CapacitorHttp, registerPlugin } from '@capacitor/core';
 import { NativePurchases } from '@capgo/native-purchases';
+import { AgeSignals } from '@capawesome/capacitor-age-signals';
+import { AGE_GATES, ageFromRange } from '../src/agesignal.js';
 import { Locator } from '../src/location.js';
 
 const background = registerPlugin('BackgroundGeolocation');
@@ -251,3 +253,17 @@ if (!ANDROID) window.SkiWithMeStore = {
 if (!ANDROID) NativePurchases.addListener('transactionUpdated', tx => {
   if (tx?.jwsRepresentation && planOf(tx.productIdentifier)) claim(tx.jwsRepresentation).catch(console.warn);
 }).catch(console.warn);
+
+// Age signals (Texas SB 2420 and laws like it; src/agesignal.js). Asked only where the store says the law requires it, so
+// nobody else sees a prompt: there Apple and Google share the age range without asking. Any failure (older iOS, an old
+// Play Store, the entitlement missing from the signing profile) answers null and the year-of-birth question decides.
+window.SkiWithMeAge = {
+  async check() {
+    let required;
+    try { required = (await AgeSignals.getRegulatoryRequirements()).ageAssuranceRequired; }
+    catch { return null; }
+    if (!required) return null;
+    const result = await AgeSignals.requestAgeRange(ANDROID ? undefined : {ageGates: AGE_GATES}).catch(() => null);
+    return ageFromRange(result);
+  },
+};

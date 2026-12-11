@@ -57,3 +57,9 @@ def add_privacy_manifest(project, app_dir, manifest="PrivacyInfo.xcprivacy"):
 
 
 add_privacy_manifest("ios/App/App.xcodeproj/project.pbxproj", app)
+
+# Age signals (Texas SB 2420; src/agesignal.js): Apple's Declared Age Range needs this entitlement. The signing step in
+# .github/workflows/ios-beta.yml uses the file only when the provisioning profile carries the capability (Apple
+# Developer -> Identifiers -> app.builtbyroger.skiwithme -> Declared Age Range, then a new profile); without it the app
+# still builds and the year-of-birth question decides alone.
+(app / "App.entitlements").write_bytes(plistlib.dumps({"com.apple.developer.declared-age-range": True}))
