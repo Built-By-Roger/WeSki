@@ -805,4 +805,8 @@ export default {
   1810: "Je suis passager, je ne skie pas et je ne fais pas de snowboard",
   1811: "Glisse pour déverrouiller",
   1812: "Déverrouillé pour 10 minutes.",
+  1813: "Pas encore de position",
+  1814: "Loin de la montagne",
+  1815: "Suivi démarré depuis ta montre.",
+  1816: "Suivi arrêté depuis ta montre.",
 };

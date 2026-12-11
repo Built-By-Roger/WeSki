@@ -1,0 +1,141 @@
+// The snapshot the iPhone app sends (src/watchlink.js, watchSnapshot). Shared by the watch app and its widget.
+// Every field the phone may leave out is optional, so an older or newer phone never stops the watch from decoding.
+import Foundation
+
+/// The snapshot shape this watch understands (src/watchlink.js WATCH_V).
+let watchSnapshotVersion = 1
+
+struct Snapshot: Codable, Equatable {
+    var v: Int
+    var at: Double
+    var units: String?
+    var resort: String?
+    var track: Track?
+    var here: Here?
+    var speed: String?
+    var speedUnit: String?
+    var moving: Bool?
+    var stats: DayStats?
+    var group: SkiGroup?
+    var nav: Directions?
+    var lift: LiftWait?
+    var sos: Emergency?
+
+    /// When the phone made it.
+    var date: Date { Date(timeIntervalSince1970: at / 1000) }
+    /// Seconds since the phone made it.
+    func age(_ now: Date = Date()) -> TimeInterval { max(0, now.timeIntervalSince(date)) }
+    var tracking: Bool { track?.on == true }
+    var groupDay: Bool { track?.kind == "group" }
+}
+
+struct Track: Codable, Equatable {
+    var on: Bool
+    var kind: String?
+    var state: String?
+    var gps: Bool?
+}
+
+/// The run or lift the skier is on.
+struct Here: Codable, Equatable {
+    var kind: String
+    var name: String
+    var color: String?
+    var sym: String?
+}
+
+struct DayStats: Codable, Equatable {
+    var runs: Int
+    var vert: String
+    var dist: String
+    var top: String
+    var lifts: Int
+    var time: String
+}
+
+struct Friend: Codable, Equatable, Identifiable {
+    var id: String
+    var name: String
+    var color: String?
+    var m: Int?
+    var dist: String?
+    var deg: Int?
+    var dir: String?
+    var stale: Bool?
+    var age: String?
+    var what: String?
+}
+
+struct MeetingPoint: Codable, Equatable {
+    var name: String
+    var m: Int?
+    var dist: String?
+    var deg: Int?
+    var dir: String?
+}
+
+struct SkiGroup: Codable, Equatable {
+    var code: String
+    var online: Bool?
+    var sharing: Bool?
+    var friends: [Friend]
+    var meet: MeetingPoint?
+}
+
+struct Directions: Codable, Equatable {
+    var to: String
+    var next: String
+    var meta: String
+    var arrived: Bool
+    var problem: String?
+    var step: String
+    /// Distance to the next turn ("300 ft").
+    var left: String?
+    /// The wrist tap due now; a new id means tap once.
+    var cue: TurnCue?
+    /// The next lift on the route and its wait.
+    var lift: LiftWait?
+}
+
+struct TurnCue: Codable, Equatable {
+    var id: String
+    /// start, prep (a turn is coming), turn (turn now), arrive
+    var kind: String
+}
+
+struct LiftWait: Codable, Equatable {
+    var name: String
+    var wait: String
+}
+
+struct PhoneNumber: Codable, Equatable, Hashable {
+    var label: String
+    var phone: String
+    var tel: String
+    var hours: String?
+}
+
+struct Emergency: Codable, Equatable {
+    var patrol: PhoneNumber?
+    var general: [PhoneNumber]
+    var main: String
+    var coords: String?
+    var near: String?
+    var old: String?
+}
+
+/// The newest snapshot, kept where the widget can read it too (the app group both are signed with).
+enum SnapshotStore {
+    static let appGroup = "group.app.builtbyroger.skiwithme"
+    private static let key = "snapshot"
+    private static var defaults: UserDefaults { UserDefaults(suiteName: appGroup) ?? .standard }
+
+    static func decode(_ json: String?) -> Snapshot? {
+        guard let data = json?.data(using: .utf8) else { return nil }
+        return try? JSONDecoder().decode(Snapshot.self, from: data)
+    }
+
+    static func save(_ json: String) { defaults.set(json, forKey: key) }
+
+    static func load() -> Snapshot? { decode(defaults.string(forKey: key)) }
+}

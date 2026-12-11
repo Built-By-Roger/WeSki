@@ -644,6 +644,16 @@ cloud container (dl.google.com is not reachable), so the build only runs on GitH
 the real Google Play).
 See "Android app" in `docs/DEVELOPMENT_PROCESS.md`. Never tried on a real Android phone.
 
+## Apple Watch edition (planned 2026-12-11, issue #312)
+
+**Read `docs/WATCH_PLAN.md`** ("What is built" lists the files). A native SwiftUI watch app shipped inside the iPhone app
+(watchOS has no web view); the iPhone stays the brain and sends one small JSON snapshot over WatchConnectivity through our
+own small plugin (`ios-beta/watch/phone/`, not `@capgo/capacitor-watch`). Built on 2026-12-10 (Zach's smaller first cut):
+phase 0 and phase 1 plus Friends and Meet up; message shapes in `src/watchlink.js` (tested), screens in
+`ios-beta/watch/app/`, targets added by `ios-beta/watch/add_watch.py` when `SKIWITHME_WATCH=1`. The "Apple Watch build"
+workflow builds it on pull requests; TestFlight leaves it out until the repository variable `WATCH_IN_TESTFLIGHT` is
+`true` (needs the bundle ids, app group and two more profile secrets first). Never tried on a real iPhone or Apple Watch.
+
 ## Emergency button (2026-11-23, issue #92)
 
 A red SOS button at the top of the map's right-hand column (and "Emergency" at the top of More) opens a sheet with the

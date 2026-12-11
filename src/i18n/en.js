@@ -1312,4 +1312,8 @@ export default {
   1810: "I'm a passenger, not skiing or riding",
   1811: "Slide to unlock",
   1812: "Unlocked for 10 minutes.",
+  1813: "No location yet",
+  1814: "Away from the mountain",
+  1815: "Tracking started from your watch.",
+  1816: "Tracking ended from your watch.",
 };

@@ -805,4 +805,8 @@ export default {
   1810: "Sono un passeggero, non sto sciando né facendo snowboard",
   1811: "Scorri per sbloccare",
   1812: "Sbloccato per 10 minuti.",
+  1813: "Ancora nessuna posizione",
+  1814: "Lontano dalla montagna",
+  1815: "Tracciamento avviato dall'orologio.",
+  1816: "Tracciamento terminato dall'orologio.",
 };

@@ -1,0 +1,122 @@
+// The iPhone side of the Apple Watch link (#312, docs/WATCH_PLAN.md). Added to the iPhone app's target by
+// ios-beta/watch/add_watch.py. JavaScript (src/watchlink.js, WatchBridge) calls `status` and `update`, and hears
+// "watch" (paired, installed, reachable) and "command" (a button pressed on the watch).
+//
+// What is sent: one small JSON snapshot of plain text (resort, run, stats, friends' distances, emergency numbers).
+// Never a sign-in token or anything secret: application context is stored on disk on both devices.
+import Foundation
+import Capacitor
+import WatchConnectivity
+
+@objc(SkiWithMeWatchPlugin)
+public class SkiWithMeWatchPlugin: CAPPlugin, CAPBridgedPlugin, WCSessionDelegate {
+    public let identifier = "SkiWithMeWatchPlugin"
+    public let jsName = "SkiWithMeWatch"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "status", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "update", returnType: CAPPluginReturnPromise),
+    ]
+
+    /// The newest snapshot that arrived before the session was ready (main queue only). Sent once it is.
+    private var pending: String?
+
+    override public func load() {
+        guard WCSession.isSupported() else { return }
+        WCSession.default.delegate = self
+        WCSession.default.activate()
+    }
+
+    private func statusDict() -> [String: Any] {
+        guard WCSession.isSupported() else {
+            return ["supported": false, "paired": false, "installed": false, "reachable": false]
+        }
+        let session = WCSession.default
+        let on = session.activationState == .activated
+        return ["supported": true, "paired": on && session.isPaired, "installed": on && session.isWatchAppInstalled,
+                "reachable": on && session.isReachable]
+    }
+
+    @objc func status(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { call.resolve(self.statusDict()) }
+    }
+
+    @objc func update(_ call: CAPPluginCall) {
+        guard let json = call.getString("json"), json.utf8.count < 60_000 else {
+            call.reject("A snapshot (json, under 60 KB) is needed")
+            return
+        }
+        DispatchQueue.main.async {
+            self.send(json)
+            call.resolve()
+        }
+    }
+
+    /// Main queue only.
+    private func send(_ json: String) {
+        guard WCSession.isSupported() else { return }
+        let session = WCSession.default
+        guard session.activationState == .activated else { pending = json; return }
+        guard session.isPaired, session.isWatchAppInstalled else { return }
+        do {
+            // kept by the system and handed to the watch app when it next runs: only the newest one matters
+            try session.updateApplicationContext(["s": json])
+        } catch {
+            CAPLog.print("SkiWithMe watch: could not update the watch: \(error.localizedDescription)")
+        }
+        // the watch screen is open: show it at once rather than when the system gets round to it
+        if session.isReachable {
+            session.sendMessage(["s": json], replyHandler: nil, errorHandler: nil)
+        }
+    }
+
+    private func announce() {
+        DispatchQueue.main.async { self.notifyListeners("watch", data: self.statusDict()) }
+    }
+
+    // MARK: WCSessionDelegate (called on a background queue)
+
+    public func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
+        DispatchQueue.main.async {
+            self.notifyListeners("watch", data: self.statusDict())
+            if let json = self.pending {
+                self.pending = nil
+                self.send(json)
+            }
+        }
+    }
+
+    public func sessionDidBecomeInactive(_ session: WCSession) {}
+
+    /// The skier switched to another watch: start again with the new one.
+    public func sessionDidDeactivate(_ session: WCSession) {
+        session.activate()
+    }
+
+    public func sessionWatchStateDidChange(_ session: WCSession) { announce() }
+
+    public func sessionReachabilityDidChange(_ session: WCSession) { announce() }
+
+    public func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        handle(message)
+    }
+
+    public func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
+        handle(message)
+        replyHandler(["ok": true])
+    }
+
+    private func handle(_ message: [String: Any]) {
+        guard let cmd = message["cmd"] as? String, cmd.count <= 16 else { return }
+        var data: [String: Any] = ["cmd": cmd]
+        if let id = message["id"] as? String, id.count <= 64 { data["id"] = id }
+        // kept until JavaScript is listening, so a press made while the app was starting is not lost
+        DispatchQueue.main.async { self.notifyListeners("command", data: data, retainUntilConsumed: true) }
+    }
+}
+
+/// The app's screen, with the watch plugin registered (Capacitor finds npm plugins by itself, not this one).
+class MainViewController: CAPBridgeViewController {
+    override open func capacitorDidLoad() {
+        bridge?.registerPluginInstance(SkiWithMeWatchPlugin())
+    }
+}

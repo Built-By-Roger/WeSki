@@ -28,3 +28,10 @@ base = Image.new("RGB", image.size, "#0b2239")
 base.paste(image, mask=image.getchannel("A"))
 base.resize((1024, 1024), Image.Resampling.LANCZOS).save(iconset / "SkiWithMe.png")
 (iconset / "Contents.json").write_text(json.dumps({"images":[{"filename":"SkiWithMe.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}))
+
+# The Apple Watch app (#312, docs/WATCH_PLAN.md) is added only when asked (SKIWITHME_WATCH=1): the "Apple Watch build"
+# check on pull requests, and the TestFlight build once the repository variable WATCH_IN_TESTFLIGHT is "true"
+# (it needs the watch's bundle ids, app group and provisioning profiles first). Left out, the iPhone app is unchanged.
+if os.environ.get("SKIWITHME_WATCH") == "1":
+    from watch.add_watch import add_watch
+    add_watch()
