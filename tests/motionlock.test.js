@@ -21,6 +21,7 @@ function run(steps, { lock = new MotionLock([lift]), x = 0, y = 0, z = slope, t0
   return { out, lock, t, x, y };
 }
 const firstLock = (out) => out.indexOf(true);
+const seeded = (s) => () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 2 ** 32);
 
 describe('motion lock', () => {
   it('locks after 3 s skiing down a run, and unlocks 3 s after stopping', () => {
@@ -110,18 +111,36 @@ describe('motion lock', () => {
     expect(out[9]).toBe(true);
   });
 
-  it.each([5, 2])('standing still with no phone speed and 3-4 m of GPS wobble unlocks (accuracy %i m)', (acc) => {
+  it.each([10, 15, 25])('standing still with no phone speed and up to 9 m of random GPS wobble unlocks (accuracy %i m)', (acc) => {
     const lock = new MotionLock([lift]);
-    const a = run([[10, 0, 8]], { lock, gpsSpeed: false, acc });
+    const a = run([[10, 0, 8]], { lock, gpsSpeed: false });
     expect(lock.locked).toBe(true);
+    const rand = seeded(acc);
     const out = [];
+    let wide = 0;
     for (let i = 1; i <= 60; i++) {
-      const x = a.x + 2 * Math.cos(2 * i), y = a.y + 2 * Math.sin(2 * i);
+      const r = 4.5 * Math.sqrt(rand()), th = 2 * Math.PI * rand();
+      const x = a.x + r * Math.cos(th), y = a.y + r * Math.sin(th);
+      if (i > 4 && Math.hypot(x - out[i - 5]?.x, y - out[i - 5]?.y) > LOCK.NET_MS / 1000 * LOCK.SLOW) wide++;
       lock.update({ t: a.t + i * 1000, x, y, z: slope(x, y), speed: null, acc, inBounds: true, onLift: false });
-      out.push(lock.locked);
+      out.push({ x, y, locked: lock.locked });
     }
-    expect(out[7]).toBe(false);
-    expect(out.slice(7).some(Boolean)).toBe(false);
+    expect(wide).toBeGreaterThan(10);
+    expect(out.findIndex((o) => !o.locked)).toBeLessThanOrEqual(7);
+    expect(out.slice(7).some((o) => o.locked)).toBe(false);
+  });
+
+  it.each([5, 15, 25])('standing still with no phone speed, one 20 m GPS jump then still never locks (accuracy %i m)', (acc) => {
+    const lock = new MotionLock([lift]);
+    const a = run([[10, 0, 0]], { lock, gpsSpeed: false, acc, y: 500 });
+    const b = run([[1, 0, 20], [20, 0, 0]], { lock, t0: a.t, y: a.y, gpsSpeed: false, acc });
+    expect(b.out.some(Boolean)).toBe(false);
+  });
+
+  it('slow skiing (2.75 m/s) with no phone speed and poor accuracy is not read as standing still', () => {
+    const { out } = run([[6, 0, 8], [20, 0, 2.75, { acc: 25 }]], { gpsSpeed: false });
+    expect(out[5]).toBe(true);
+    expect(out.at(-1)).toBe(true);
   });
 
   it('slowing to 2 m/s with no phone speed stays locked', () => {
@@ -139,6 +158,33 @@ describe('motion lock', () => {
     expect(lock.locked).toBe(false);
     fix(1e6 + 23000, 184);
     expect(lock.locked).toBe(true);
+  });
+
+  it('with no phone speed, the first fix after a 20 s gap gives no speed and the 3 s wait starts again', () => {
+    const lock = new MotionLock([lift]);
+    const fix = (t, y) => lock.update({ t, x: 0, y, z: slope(0, y), speed: null, acc: 5, inBounds: true, onLift: false });
+    fix(1e6, 0);
+    fix(1e6 + 1000, 8);
+    fix(1e6 + 21000, 168);
+    expect(lock.speed).toBe(0);
+    fix(1e6 + 22000, 176);
+    fix(1e6 + 24000, 192);
+    expect(lock.locked).toBe(false);
+    fix(1e6 + 25000, 200);
+    expect(lock.locked).toBe(true);
+  });
+
+  it('stopping before a 16 s gap does not count towards the 3 s needed to unlock after it', () => {
+    const lock = new MotionLock([lift]);
+    const a = run([[6, 0, 8], [2, 0, 0]], { lock });
+    expect(lock.locked).toBe(true);
+    const still = (t) => lock.update({ t, x: a.x, y: a.y, z: slope(a.x, a.y), speed: 0, acc: 5, inBounds: true, onLift: false });
+    still(a.t + 16000);
+    expect(lock.locked).toBe(true);
+    still(a.t + 18000);
+    expect(lock.locked).toBe(true);
+    still(a.t + 19000);
+    expect(lock.locked).toBe(false);
   });
 
   it('the passenger slider keeps it unlocked for 10 minutes, then the rule applies again', () => {
