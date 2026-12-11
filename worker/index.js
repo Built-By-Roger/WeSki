@@ -183,7 +183,8 @@ async function api(request, env, url, ctx) {
   if (path === '/api/auth/code' && method === 'POST') {
     const b = await readJson(request, 2000), email = normEmail(b?.email), code = String(b?.code || '').replace(/\D/g, '');
     if (!EMAIL_RE.test(email) || code.length !== 6) return json({ error: 'Enter the 6-digit code from the email' }, 400);
-    const out = await accounts(env).finishCode(email, code, request.headers.get('user-agent'));
+    const out = await accounts(env).finishCode(email, code, request.headers.get('user-agent'), await ipKey(request, env));
+    if (out?.limited) return json({ error: 'Too many codes tried from this network. Try again in an hour.' }, 429);
     if (!out) return json({ error: 'That code is wrong or has expired. After five wrong tries, ask for a new email.' }, 401);
     noticeSignIn(out, env, url, ctx);
     return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'set-cookie': sessionCookie(out.session, Math.floor(SESSION_TTL_MS / 1000)) } });
