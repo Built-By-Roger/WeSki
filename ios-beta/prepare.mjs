@@ -9,14 +9,17 @@ function replace(path, before, after) {
 // `node ios-beta/prepare.mjs --android` prepares the Android app: the same edits, plus the few below marked android.
 const android = process.argv.includes('--android');
 const main = 'src/main.js';
+// the live address, from the deploy settings (one place to change it)
+const host = readFileSync('wrangler.assets.jsonc', 'utf8').match(/"routes":\s*\[\{\s*"pattern":\s*"([^"]+)"/)?.[1];
+if (!host) throw Error('Review the live address in wrangler.assets.jsonc "routes"');
 replace(main,"import { Locator } from './location.js';","import { PhoneLocator as Locator } from '../ios-beta/native.js';");
 replace(main,'function renderChrome() {','function renderChrome() {\n  S.loc?.setBackground(Boolean(S.session || S.sharing || S.nav));');
 replace(main,'if (S.testMode) S.loc.setSim(true);','S.loc.onNotice = (m) => toast(m, 9000);\n    if (S.testMode) S.loc.setSim(true);');
 replace(main,"const store = await caches.open(MAP_CACHE);","// Native map requests are saved to IndexedDB as each file arrives.");
 replace(main,'await store.put(at, res);','// The bundled shell and local maps are already available offline.');
 replace(main,"const app = await (await fetch('/offline.json', { cache: 'no-store' })).json();","const app = [];");
-replace(main,"location.origin, S.group.code","'https://skiwithme.builtbyroger.app', S.group.code");
-replace('src/group.js','new WebSocket(`${proto}://${location.host}/api/groups/${this.code}/ws`)','new WebSocket(`wss://skiwithme.builtbyroger.app/api/groups/${this.code}/ws`)');
+replace(main,"location.origin, S.group.code",`'https://${host}', S.group.code`);
+replace('src/group.js','new WebSocket(`${proto}://${location.host}/api/groups/${this.code}/ws`)','new WebSocket(`wss://' + host + '/api/groups/${this.code}/ws`)');
 replace('src/account.js','export const setSimFree = (on) => { simFree = !!on; };','export const setSimFree = () => { simFree = false; };');
 // Inside the iPhone app passes are bought through Apple only (ios-beta/native.js): Paddle's checkout must never open.
 replace('src/account.js','const c = config();',android ? "throw new Error('Passes cannot be bought in the Android app yet.');" : "throw new Error('Passes are bought through the App Store in the iPhone app.');");

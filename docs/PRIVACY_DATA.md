@@ -251,7 +251,8 @@ most once a second. If Cloudflare restarts the room, the newest positions (under
 send again. The 12 hours are still counted from the last real activity: the room's alarm checks the time of the last
 message, stored or not. A member whose phone has sent nothing for 3 hours (`AWAY_MS` in `worker/room.js`) is no longer
 shown or counted (group size, the 20-person limit) until their phone reconnects; their last position stays in the room
-until the room is wiped, as before. Shared closures carry the stamp of the map build they were marked on, and a phone
+until the room is wiped, as before, or a newcomer takes their place: when the room already holds 20 members, a new
+member joining deletes one away member (never the group's creator) with their position and details. Shared closures carry the stamp of the map build they were marked on, and a phone
 holding another build of the map ignores them (run numbers differ between builds).
 
 Since 2026-11-25 (owner's request) sharing switches on when a skier creates or joins a group: the Group screen says

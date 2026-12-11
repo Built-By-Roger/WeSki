@@ -263,7 +263,7 @@ export async function europePlan(radarCaps, modelCaps, now = Date.now(), hasPict
 
 async function plan(src, count, now = Date.now()) {
   if (src === 'us' || src === 'ak') {
-    const { ws, b, t } = MRMS[src];
+    const { ws, b } = MRMS[src];
     const [latest, fut] = await Promise.all([
       caps(`${NOAA}/${ws}/${b}/ows?service=WMS&version=1.1.1&request=GetCapabilities`, count).then(latestTime).catch(() => null),
       src === 'us' ? future(count, now) : null,
