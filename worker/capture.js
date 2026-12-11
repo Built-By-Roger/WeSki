@@ -19,6 +19,25 @@ const watchedId = (url) => (RESORT_RE.test(url.searchParams.get('id') || '') ? u
 const gateKey = (id, now) => new Request(`https://history.invalid/gate/${id}/${Math.floor(now / (RECORD_GATE_S * 1000))}`);
 const edgeCache = () => (typeof caches !== 'undefined' ? caches.default : null);
 
+const WARM_S = 300;
+const warmKey = (url) => {
+  const p = placeFrom(url);
+  return p.error ? null : new Request(`https://weather.invalid/warm/${[p.lat, p.lon, p.blat, p.blon].map((v) => v.toFixed(4)).join('/')}/${Math.round(p.top)}/${Math.round(p.base)}`);
+};
+
+async function coldAndRefused(url, allow) {
+  const key = allow && warmKey(url);
+  if (!key) return false;
+  const cache = edgeCache();
+  if (cache && (await cache.match(key))) return false;
+  return !(await allow());
+}
+
+async function markWarm(url) {
+  const key = warmKey(url);
+  if (key) await edgeCache()?.put(key, new Response('1', { headers: { 'cache-control': `max-age=${WARM_S}` } }));
+}
+
 async function gateClosed(id, now) {
   const cache = edgeCache();
   return Boolean(cache && (await cache.match(gateKey(id, now))));
@@ -137,8 +156,9 @@ async function lastGood(env, id, now) {
  * the forecast also feeds that resort's 72 hour history and archive. With `&stale=1` as well, when no source answers the
  * last good forecast is served, labelled stale with its age; without it the answer is a 502 as before.
  */
-export async function weatherResponse(url, env, ctx, { forecastFn = forecast, observe = siteObservations, now = Date.now(), resolve = resortPlace } = {}) {
+export async function weatherResponse(url, env, ctx, { forecastFn = forecast, observe = siteObservations, now = Date.now(), resolve = resortPlace, allow = null } = {}) {
   const id = watchedId(url);
+  if (await coldAndRefused(url, allow)) return respond({ error: 'too_many' }, 429);
   let result;
   try {
     result = await forecastFn(url, now);
@@ -148,6 +168,7 @@ export async function weatherResponse(url, env, ctx, { forecastFn = forecast, ob
     return stale ? respond(stale, 200, STALE_CACHE) : respond({ error: 'The weather service did not answer.' }, 502);
   }
   if (result.error) return respond({ error: result.error }, result.status);
+  if (allow) ctx.waitUntil(markWarm(url).catch(() => {}));
   if (id) ctx.waitUntil(capture(env, id, url, result, now, observe, resolve));
   const out = { ...result };
   delete out.hours;

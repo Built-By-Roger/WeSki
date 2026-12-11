@@ -44,7 +44,7 @@ On the server (`ResortLog` Durable Object, one per resort, `worker/stores.js`; r
   This is all that is kept.
 - `GET /api/heat/<id>` publishes only counts of at least 5. The on-map share (`onMap`: date, ski days, percent) is
   published only for dates with at least 5 ski days; other dates are left out entirely ("not enough ski days yet").
-- Rate limit: 30 summaries a day per network, keyed by a daily-salted hash of the IP that is never stored as an address.
+- Rate limit: 4 summaries a day per network and mountain (`MAP_HELP_PER_NETWORK_PER_DAY`), keyed by a daily-salted hash of the IP that is never stored as an address.
 - Limits against made-up uploads (#224, 2026-11-30): squares outside the map (its size in metres is `ext` in
   `public/data/index.json`) are dropped before storing; one network adds at most 15,000 squares a day to a mountain
   (beyond that its uploads still count runs and the day, not squares); a mountain keeps at most 250,000 different
@@ -88,9 +88,10 @@ counts, since repeat visits add to the same squares.
   `sendLiveWait` (`src/main.js`) measures the line just finished (`waitJustNow`) and posts
   `{resort, lift, min, key}` to `POST /api/waits/now`. `key` is 128 random bits made on the phone, new every day, so
   one phone counts once; it is not tied to an account, the install id or the day-after summary's key. Not sent in
-  simulated-location mode. The server (`ResortLog.addLive`, table `live`) keeps a report one hour, drops a phone's
+  simulated-location mode. The server (`ResortLog.addLive`, table `live`) keeps a report one hour with the day's network
+  key (the same hash as the rate limits), drops a phone's
   repeat for the same lift within 4 minutes, allows 120 a day per network, and answers `now` in `GET /api/waits/<id>`:
-  per lift the middle wait, only when at least 2 different keys reported it in the last 30 minutes (`liveNow`,
+  per lift the middle wait, only when at least 2 different keys from 2 different networks reported it in the last 30 minutes (`liveNow`,
   `LIVE_MIN`, `LIVE_WINDOW_S`). Every phone in the window counts once, with its newest report; with 3 or more phones in
   the last 15 minutes only those are used, and with 3 or more reports one above three times the middle (and more than
   5 minutes above it) is left out. With exactly two, the lower is shown. The owner chose live data with the usual wait as fallback (2026-11-29); the bar of two
@@ -125,7 +126,7 @@ Optional, never pre-filled, and not tied to the map-help switch: each answer is 
 - Server (`worker/calibration.js`, table `feedback` in the `ResortLog` Durable Object): `POST /api/feedback` checks the
   mountain is on the server-side resort list (`worker/catalog.js`), the date is a real date within 120 days, the rating is
   1 to 5 and every tag is on the list. It adds to one row per date: five rating counts and a count per tag. Nothing from the
-  request is kept. Rate limit: 20 answers a day per network. The key is a 16-character hash of the network (IPv4 address, or the first 64 bits of an IPv6 address) plus the date plus the optional Worker secret `IP_SALT` (the date alone when unset; set it with `npx wrangler secret put IP_SALT -c wrangler.assets.jsonc` so the hashes cannot be guessed from the public date). Limiter rows (`limits` table, `ResortLog` and `Accounts`) are deleted whenever `allow()` runs after their time has passed, so the keys do not pile up; an unused resort keeps its few rows until its next request.
+  request is kept. Rate limit: 20 answers a day per network. The key is a 16-character hash of the network (IPv4 address, or the first 64 bits of an IPv6 address) plus the date plus the Worker secret `IP_SALT` (when unset, a random value each server instance makes for itself and never stores; set it with `npx wrangler secret put IP_SALT -c wrangler.assets.jsonc` so the hashes cannot be guessed from the public date). Limiter rows (`limits` table, `ResortLog` and `Accounts`) are deleted whenever `allow()` runs after their time has passed, so the keys do not pile up; an unused resort keeps its few rows until its next request. The same daily network key is kept for up to an hour (`limits` table of the `_public` `ResortLog`) when a weather, radar or elevation request needs a fresh answer from the outside source, for the hourly limits in `NET_PER_HOUR`.
 - Counts are not public. They are read only through the admin export below, to compare scores with how days skied.
 - Because an answer has no identity it cannot be found or deleted later; the privacy policy says so.
 - Because no key is kept, a person can send twice for one day by reinstalling or clearing data. The rate limit bounds it and
@@ -235,7 +236,7 @@ purchases (plan, dates, Paddle, Apple or Google ids; for a Google Play subscript
 ask Google about renewals; a Google Play purchase Google has not yet accepted as delivered keeps its token, plan and
 deadline, with no account, until confirmed or for at most three days, #316), which renewal date got a reminder email, crew emails. Deleted with the account. Paddle, Apple and Google hold card data, not us.
 Free day (#227): when someone starts their free day, a 16-character hash of their network (IPv4 address, or the first
-64 bits of an IPv6 address, plus `IP_SALT` when set; no date in it) is kept for 30 days in the `limits` table of
+64 bits of an IPv6 address, plus `IP_SALT`, or the server instance's own random value when it is unset; no date in it) is kept for 30 days in the `limits` table of
 `Accounts`, so one network starts at most one free day in 30 days. It is not linked to the account and is deleted when
 its time has passed. The account also stores the normalised address its free day counted against (`trial_key`);
 deleted with the account.
@@ -251,7 +252,8 @@ most once a second. If Cloudflare restarts the room, the newest positions (under
 send again. The 12 hours are still counted from the last real activity: the room's alarm checks the time of the last
 message, stored or not. A member whose phone has sent nothing for 3 hours (`AWAY_MS` in `worker/room.js`) is no longer
 shown or counted (group size, the 20-person limit) until their phone reconnects; their last position stays in the room
-until the room is wiped, as before. Shared closures carry the stamp of the map build they were marked on, and a phone
+until the room is wiped, as before, or a newcomer takes their place: when the room already holds 20 members, a new
+member joining deletes one away member (never the group's creator) with their position and details. Shared closures carry the stamp of the map build they were marked on, and a phone
 holding another build of the map ignores them (run numbers differ between builds).
 
 Since 2026-11-25 (owner's request) sharing switches on when a skier creates or joins a group: the Group screen says
@@ -275,7 +277,19 @@ The group code is the only key to a group (#223, 2026-11-30):
   mobile carrier) shares the count.
 - One connection can be only one member, and one connection may send at most 20 messages in 10 seconds (the app sends
   a position at most every 4 seconds); more are dropped.
-- Not done: codes are still 6 characters, and there is no per-member join secret (a bigger change to how joining works).
+- Member keys (2026-12-11): on joining, the server gives each member a random key, kept in the group's room (wiped with
+  it) and on the phone (`weski:groupkeys` in the browser's storage). The phone drops it when it leaves or the group
+  ends, and two days after it last joined that group with it. The phone sends it back when it reconnects; a phone
+  without the right key joins as a new member. A connection sees the group only after joining, one that does not join
+  within 10 seconds is closed, and a group holds at most 40 connections (when full, the oldest connection that has not
+  joined is closed). Phones on older app versions have no key and keep today's way of joining until they update; after
+  updating, a phone already in a group comes back into it as a new member, with a key.
+- Member reports: each member can report up to 20 people in a group. A group emails at most 20 reports a day one by
+  one; later reports that day are kept in the group's room (the same content as the email, at most 200, then only a
+  count) and emailed together at the next midnight UTC or when the group ends, whichever is first. They are deleted
+  once that email has gone; if it fails, they are kept (also after the group ends) and the email is tried again every
+  hour. The room also keeps a count of today's reports, and who reported whom for at most 40 people.
+- Not done: codes are still 6 characters.
 
 ## App Store labels, privacy manifest and licence text (2026-12-11, #329)
 

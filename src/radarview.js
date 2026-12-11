@@ -30,7 +30,7 @@ export function radarCard(place) {
     <p class="radar-now sub" id="radar-now"></p>
     <div class="radar-key">${key(1)}${key(0)}</div>
     <div class="radar-marks"><span><i class="rm-me"></i>${t('This mountain')}</span><span><i class="rm-dot"></i>${t('Other mountains')}</span></div>
-    <p class="radar-note">${hours ? t('Model forecast: timing and places are approximate.') : ''}${note ? ' ' + note : ''} <a href="/legal/credits#wx-radar" target="_blank">${t('Credits')}</a></p>
+    <p class="radar-note">${hours ? t('Model forecast: timing and places are approximate.') : ''}${note ? ' ' + note : ''} <a href="/legal/credits#wx-radar" target="_blank" rel="noopener noreferrer">${t('Credits')}</a></p>
   </div>`;
 }
 
