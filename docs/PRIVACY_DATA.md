@@ -275,7 +275,14 @@ The group code is the only key to a group (#223, 2026-11-30):
   mobile carrier) shares the count.
 - One connection can be only one member, and one connection may send at most 20 messages in 10 seconds (the app sends
   a position at most every 4 seconds); more are dropped.
-- Not done: codes are still 6 characters, and there is no per-member join secret (a bigger change to how joining works).
+- Member keys (2026-12-11): on joining, the server gives each member a random key, kept in the group's room (wiped with
+  it) and on the phone (`weski:groupkeys` in the browser's storage, dropped when the group ends or after two days). The
+  phone sends it back when it reconnects; a phone without the right key joins as a new member. A connection sees the
+  group only after joining, and one that does not join within 10 seconds is closed. Phones on an app from before this
+  have no key and join as before.
+- Member reports are capped: 20 people per member and 20 reports a day per group. The room keeps a count of today's
+  reports (wiped with the room).
+- Not done: codes are still 6 characters.
 
 ## App Store labels, privacy manifest and licence text (2026-12-11, #329)
 

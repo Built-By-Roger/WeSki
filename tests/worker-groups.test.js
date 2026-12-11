@@ -2,7 +2,7 @@
 // store on SQLite for the counts, and a stand-in group room.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { createRequire } from 'node:module';
-import { GROUP_MISSES_PER_HOUR, SAVE_MS, SEND_MS, IDLE_MS } from '../worker/room.js';
+import { GROUP_MISSES_PER_HOUR, SAVE_MS, SEND_MS, IDLE_MS, HELLO_MS, MAX_SOCKETS } from '../worker/room.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 // worker/static/manifest.js is written by the build (tools/embed.mjs) and is not in git; the Worker only needs it
@@ -93,16 +93,20 @@ function fakeRoom() {
     },
     getWebSockets: () => sockets.filter((s) => !s.closed),
   };
-  const join = async (room, n) => {
+  const connect = (room) => {
     let att = null;
-    const ws = { got: [], closed: false, send(m) { this.got.push(JSON.parse(m)); }, close() { this.closed = true; }, serializeAttachment: (a) => { att = a; }, deserializeAttachment: () => att };
+    const ws = { got: [], closed: false, send(m) { this.got.push(JSON.parse(m)); }, close(code) { this.closed = true; this.code = code; }, serializeAttachment: (a) => { att = a; }, deserializeAttachment: () => att };
     sockets.push(ws);
     ws.say = (msg) => room.webSocketMessage(ws, JSON.stringify(msg));
+    return ws;
+  };
+  const join = async (room, n) => {
+    const ws = connect(room);
     await ws.say({ t: 'hello', id: `member-000${n}`, name: `P${n}` });
     await ws.say({ t: 'share', on: true });
     return ws;
   };
-  return { ctx, stored, log, join, wake: () => new GroupRoom(ctx, {}) };
+  return { ctx, stored, log, join, connect, wake: () => new GroupRoom(ctx, {}) };
 }
 const states = (ws) => ws.got.filter((m) => m.t === 'state');
 
@@ -187,5 +191,51 @@ describe('group room: saving and sending positions (#318)', () => {
     await room.alarm();
     expect(f.stored.size).toBe(0);
     expect(a.closed).toBe(true);
+  });
+});
+
+describe('group room: connections and member keys', () => {
+  beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(1_000_000); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('a connection that has not joined is sent nothing and is closed after HELLO_MS', async () => {
+    const f = fakeRoom(), room = f.wake();
+    await room.create('ABCDEF');
+    const quiet = f.connect(room);
+    room.admit(quiet);
+    const a = await f.join(room, 1);
+    await a.say({ t: 'pos', lat: 44, lon: -72 });
+    await vi.advanceTimersByTimeAsync(2 * SEND_MS);
+    expect(states(a).length).toBeGreaterThan(0);
+    expect(quiet.got).toEqual([]);
+    expect(quiet.closed).toBe(false);
+    await vi.advanceTimersByTimeAsync(HELLO_MS);
+    expect(quiet.code).toBe(4008);
+    expect(a.closed).toBe(false);
+  });
+
+  it('a room refuses connections beyond MAX_SOCKETS', async () => {
+    const f = fakeRoom(), room = f.wake();
+    await room.create('ABCDEF');
+    const all = Array.from({ length: MAX_SOCKETS + 1 }, () => { const ws = f.connect(room); room.admit(ws); return ws; });
+    expect(all.slice(0, MAX_SOCKETS).every((ws) => ws.closed === false)).toBe(true);
+    expect(all.at(-1).code).toBe(4009);
+  });
+
+  it('the joining phone alone is sent its member key, and a wrong key joins as someone else', async () => {
+    const f = fakeRoom(), room = f.wake();
+    await room.create('ABCDEF');
+    const a = f.connect(room), b = f.connect(room);
+    await a.say({ t: 'hello', id: 'member-0001', name: 'Ann', key: '' });
+    const joined = a.got.find((m) => m.t === 'joined');
+    expect(joined).toMatchObject({ id: 'member-0001', key: expect.stringMatching(/^[0-9a-f]{32}$/) });
+    await b.say({ t: 'hello', id: 'member-0001', name: 'Eve', key: 'guess' });
+    const other = b.got.find((m) => m.t === 'joined');
+    expect(other.id).not.toBe('member-0001');
+    await vi.advanceTimersByTimeAsync(2 * SEND_MS);
+    expect(JSON.stringify(b.got)).not.toContain(joined.key);
+    expect(room.room.members['member-0001'].name).toBe('Ann');
+    await b.say({ t: 'close' });
+    expect(f.stored.has('room')).toBe(true);
   });
 });

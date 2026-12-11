@@ -1,6 +1,6 @@
 // Group safety (App Store guideline 1.2): a name filter, and the creator can remove someone who then cannot rejoin.
 import { describe, it, expect } from 'vitest';
-import { applyMessage, newRoom, rude, unrude } from '../worker/room.js';
+import { applyMessage, newRoom, publicState, rude, unrude, REPORTS_PER_MEMBER, REPORTS_PER_DAY } from '../worker/room.js';
 import { cleanReport } from '../worker/evidence.js';
 
 const hello = (room, id, name) => applyMessage(room, null, { t: 'hello', id, name }, 1);
@@ -75,5 +75,77 @@ describe('reporting a member in the app', () => {
     expect(mail.subject).toContain('ABCDEF');
     expect(mail.text).toContain('Unwanted tracking or following');
     expect(mail.text).toContain('kept following me');
+  });
+});
+
+describe('member keys', () => {
+  const join = (room, id, key, socketId = null) => applyMessage(room, socketId, { t: 'hello', id, name: id.slice(0, 4), key }, 1);
+
+  it('a new member gets a key only the right phone can use to come back as that member', () => {
+    const room = newRoom('ABCDEF', 0);
+    const first = join(room, 'owner0001', '');
+    expect(first.join).toBe('owner0001');
+    expect(first.key).toMatch(/^[0-9a-f]{32}$/);
+    expect(join(room, 'owner0001', first.key)).toMatchObject({ join: 'owner0001' });
+    expect(join(room, 'owner0001', first.key).key).toBeUndefined();
+    const other = join(room, 'owner0001', 'wrong');
+    expect(other.join).not.toBe('owner0001');
+    expect(other.key).toMatch(/^[0-9a-f]{32}$/);
+    expect(room.owner).toBe('owner0001');
+    expect(applyMessage(room, other.join, { t: 'close' }, 2).error).toBe('not_owner');
+    expect(applyMessage(room, other.join, { t: 'remove', id: 'owner0001' }, 2).error).toBe('not_owner');
+  });
+
+  it('a phone on an older app, with no key, joins and rejoins as before, and as a new member once the id has a key', () => {
+    const room = newRoom('ABCDEF', 0);
+    expect(join(room, 'member001')).toEqual({ changed: true, join: 'member001' });
+    expect(join(room, 'member001')).toEqual({ changed: true, join: 'member001' });
+    const upgraded = join(room, 'member001', '');
+    expect(upgraded).toMatchObject({ join: 'member001', key: expect.any(String) });
+    const old = join(room, 'member001');
+    expect(old.join).not.toBe('member001');
+    expect(old.key).toBeUndefined();
+    expect(room.members.member001.key).toBe(upgraded.key);
+  });
+
+  it('a profile change on the joined connection needs no key, and keys never reach other phones', () => {
+    const room = newRoom('ABCDEF', 0);
+    const { key } = join(room, 'member001', '');
+    expect(applyMessage(room, 'member001', { t: 'hello', id: 'member001', name: 'Sam' }, 2).join).toBe('member001');
+    expect(room.members.member001).toMatchObject({ name: 'Sam', key });
+    expect(JSON.stringify(publicState(room, new Set(), 3))).not.toContain(key);
+  });
+});
+
+describe('member report limits', () => {
+  const DAY = 86400000;
+  const at = (room, id, now) => applyMessage(room, null, { t: 'hello', id, name: id }, now);
+  const pad = (i) => String(i).padStart(3, '0');
+
+  it('a member who reached the limit cannot report again, and earlier reports are not forgotten', () => {
+    const room = newRoom('ABCDEF', 0);
+    hello(room, 'reporter1', 'Ann');
+    for (let i = 0; i <= REPORTS_PER_MEMBER; i++) {
+      const now = 2 + i * DAY;
+      at(room, `target${pad(i)}`, now);
+      const res = applyMessage(room, 'reporter1', { t: 'report', id: `target${pad(i)}` }, now);
+      if (i < REPORTS_PER_MEMBER) expect(res.report).toBeTruthy(); else expect(res.error).toBe('report_limit');
+    }
+    at(room, 'target000', 3 + REPORTS_PER_MEMBER * DAY);
+    expect(applyMessage(room, 'reporter1', { t: 'report', id: 'target000' }, 3 + REPORTS_PER_MEMBER * DAY).error).toBe('already_reported');
+  });
+
+  it('a group sends at most a set number of report emails a day, whoever joins to send them', () => {
+    const room = newRoom('ABCDEF', 0);
+    hello(room, 'target001', 'Bob');
+    const report = (i, now) => {
+      at(room, `member${pad(i)}`, now);
+      const res = applyMessage(room, `member${pad(i)}`, { t: 'report', id: 'target001' }, now);
+      applyMessage(room, `member${pad(i)}`, { t: 'leave' }, now);
+      return res;
+    };
+    for (let i = 0; i < REPORTS_PER_DAY; i++) expect(report(i, 1000).report).toBeTruthy();
+    expect(report(REPORTS_PER_DAY, 2000).error).toBe('report_limit');
+    expect(report(REPORTS_PER_DAY + 1, DAY + 1000).report).toBeTruthy();
   });
 });

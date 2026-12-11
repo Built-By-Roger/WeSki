@@ -6,6 +6,16 @@ export async function createGroup() {
   return (await res.json()).code;
 }
 
+const KEYS = 'weski:groupkeys';
+const KEEP_MS = 2 * 24 * 60 * 60 * 1000;
+function keys() { try { return JSON.parse(localStorage.getItem(KEYS)) || {}; } catch { return {}; } }
+function keepKey(code, me) {
+  const all = keys(), now = Date.now();
+  for (const c of Object.keys(all)) if (!(now - all[c].at < KEEP_MS)) delete all[c];
+  if (me) all[code] = { ...me, at: now }; else delete all[code];
+  try { localStorage.setItem(KEYS, JSON.stringify(all)); } catch { /* private mode */ }
+}
+
 export class GroupClient {
   /** handlers: {state(s), status('connecting'|'online'|'offline'), error(msg, code), ended(reason)} */
   constructor(code, profile, handlers, resort = null) {
@@ -18,11 +28,16 @@ export class GroupClient {
     this.retry = 0;
     this.sharing = false;
     this.lastPos = null;
+    this.me = keys()[this.code] || null;
     this.connect();
     this._vis = () => { if (document.visibilityState === 'visible' && !this.stopped && (!this.ws || this.ws.readyState > 1)) this.connect(); };
     document.addEventListener('visibilitychange', this._vis);
     window.addEventListener('online', this._vis);
   }
+
+  get id() { return this.me?.id || this.profile.id; }
+
+  hello() { return { t: 'hello', ...this.profile, id: this.id, key: this.me?.key || '' }; }
 
   connect() {
     clearTimeout(this.timer);
@@ -33,7 +48,7 @@ export class GroupClient {
     this.ws = ws;
     ws.onopen = () => {
       this.retry = 0;
-      this.send({ t: 'hello', ...this.profile, resort: this.resort });
+      this.send({ ...this.hello(), resort: this.resort });
       // Restore our sharing choice after a reconnect, and re-send the latest fix.
       if (this.sharing) {
         this.send({ t: 'share', on: true });
@@ -51,6 +66,7 @@ export class GroupClient {
         this.h.state?.(m);
       } else if (m.t === 'closed') this.end('closed');
       else if (m.t === 'reported') this.h.reported?.(m.id);
+      else if (m.t === 'joined') { this.me = { id: m.id, key: m.key }; keepKey(this.code, this.me); }
       else if (m.t === 'error') {
         if (['not_found', 'full', 'bad_name', 'bad_id', 'removed'].includes(m.code)) this.end(m.code, m.message);
         else this.h.error?.(m.message, m.code);
@@ -82,14 +98,14 @@ export class GroupClient {
 
   updateProfile(profile) {
     this.profile = profile;
-    this.send({ t: 'hello', ...profile });
+    this.send(this.hello());
   }
 
   setMeet(point) { this.send({ t: 'meet', point }); }
   /** build: the stamp of the map the numbers in the list belong to (resort.json `build`). */
   setClosures(list, build) { this.send({ t: 'closures', list, build }); }
 
-  leave() { this.send({ t: 'leave' }); this.stop(); }
+  leave() { this.send({ t: 'leave' }); keepKey(this.code, null); this.stop(); }
   close() { this.send({ t: 'close' }); }
   /** Creator only: take a member out of the group; they cannot rejoin it. */
   remove(id) { this.send({ t: 'remove', id }); }
@@ -99,6 +115,7 @@ export class GroupClient {
   report(id, why, note) { return this.send({ t: 'report', id, why, note }); }
 
   end(reason, message) {
+    keepKey(this.code, null);
     this.stop();
     this.h.ended?.(reason, message);
   }

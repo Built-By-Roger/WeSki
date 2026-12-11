@@ -4,7 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
 // The Worker entry module must export only handlers (functions or classes): wrangler dev / workerd rejects other named exports; constants belong in room.js.
-import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, SAVE_MS, SEND_MS, reportEmail } from './room.js';
+import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, SAVE_MS, SEND_MS, reportEmail, HELLO_MS, MAX_SOCKETS } from './room.js';
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent, unknownPrices } from './accounts.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
@@ -584,8 +584,24 @@ export class GroupRoom extends DurableObject {
     if (!room) {
       server.send(JSON.stringify({ t: 'error', code: 'not_found', message: 'No group with that code' }));
       server.close(4004, 'not_found');
-    }
+    } else this.admit(server);
     return new Response(null, { status: 101, webSocket: client });
+  }
+
+  admit(ws) {
+    ws.serializeAttachment({ at: Date.now() });
+    if (this.sweep() > MAX_SOCKETS) ws.close(4009, 'busy');
+    else setTimeout(() => this.sweep(), HELLO_MS);
+  }
+
+  sweep(now = Date.now()) {
+    let open = 0;
+    for (const ws of this.ctx.getWebSockets()) {
+      const a = ws.deserializeAttachment();
+      if (a?.id || now - (a?.at ?? 0) < HELLO_MS) open++;
+      else try { ws.close(4008, 'no_hello'); } catch { /* closing */ }
+    }
+    return open;
   }
 
   /** Send everyone the group, at most once every SEND_MS: changes in between go out together when that time is up. */
@@ -600,7 +616,8 @@ export class GroupRoom extends DurableObject {
     const online = new Set(this.ctx.getWebSockets().map((ws) => ws.deserializeAttachment()?.id).filter(Boolean));
     // each member gets their own view: people they blocked, or who blocked them, are left out
     for (const ws of this.ctx.getWebSockets()) {
-      const viewer = ws.deserializeAttachment()?.id || null;
+      const viewer = ws.deserializeAttachment()?.id;
+      if (!viewer) continue;
       try { ws.send(JSON.stringify({ t: 'state', ...publicState(this.room, online, now, viewer) })); } catch { /* socket closing */ }
     }
   }
@@ -623,6 +640,7 @@ export class GroupRoom extends DurableObject {
       return;
     }
     if (res.join) ws.serializeAttachment({ id: res.join });
+    if (res.key) ws.send(JSON.stringify({ t: 'joined', id: res.join, key: res.key }));
     if (res.closed) {
       await this.wipe('closed');
       return;

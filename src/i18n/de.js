@@ -832,4 +832,5 @@ export default {
   1837: "Bergliste vergrößern",
   1838: "Bergliste verkleinern",
   1839: "Ein Teil der Vorhersage für diesen Tag fehlt.",
+  1840: "Aus dieser Gruppe können keine weiteren Meldungen gesendet werden. Schreib an hello@builtbyroger.app.",
 };

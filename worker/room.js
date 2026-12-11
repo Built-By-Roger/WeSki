@@ -21,6 +21,12 @@ export const SEND_MS = 1000;
 // A member whose phone has sent nothing for this long (no position, no ping: the app pings every 25 s while connected)
 // no longer counts toward the group's size or its limit, and is not shown, until their phone comes back.
 export const AWAY_MS = 3 * 60 * 60 * 1000;
+export const HELLO_MS = 10000;
+export const MAX_SOCKETS = 2 * MAX_MEMBERS;
+export const REPORTS_PER_MEMBER = 20;
+export const REPORTS_PER_DAY = 20;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const token = () => crypto.randomUUID().replace(/-/g, '');
 const away = (m, now) => now - (m.seen ?? m.pos?.at ?? m.joined) >= AWAY_MS;
 /** The members who count: everyone heard from in the last AWAY_MS. */
 export const present = (room, now) => Object.values(room.members).filter((m) => !away(m, now));
@@ -69,18 +75,20 @@ export function newRoom(code, now) {
 
 /**
  * Apply one client message. `memberId` is the id this socket already joined as (or null).
- * Returns { changed, pos (only a position changed), join, left, closed } or { error, message, close }.
+ * Returns { changed, pos (only a position changed), join, key, left, closed } or { error, message, close }.
  */
 export function applyMessage(room, memberId, msg, now) {
   if (!msg || typeof msg !== 'object') return { error: 'bad_message', message: 'Bad message' };
   if (msg.t === 'hello') {
-    const id = clean(msg.id, 40);
+    let id = clean(msg.id, 40);
     if (!/^[A-Za-z0-9_-]{8,40}$/.test(id)) return { error: 'bad_id', message: 'Bad member id', close: true };
     // one socket is one member: a second id on the same connection could fill the group with made-up members
     if (memberId && id !== memberId) return { error: 'one_id', message: 'One member per connection' };
     // removed by the group's creator: the same phone may not come back into this group
     if ((room.removed || []).includes(id)) return { error: 'removed', message: 'The group creator removed you from this group.', close: true, closeCode: 5 };
-    const existing = room.members[id];
+    let existing = room.members[id];
+    if (!memberId && existing?.key && msg.key !== existing.key) { id = token(); existing = undefined; }
+    const key = existing?.key || (!memberId && typeof msg.key === 'string' ? token() : null);
     // A display name is optional: without one you are "Skier 1", "Skier 2"…
     let name = (rude(msg.name) ? '' : clean(msg.name, 20)) || (existing && /^Skier \d+$/.test(existing.name) ? existing.name : '');
     if (!name) {
@@ -103,13 +111,14 @@ export function applyMessage(room, memberId, msg, now) {
       pos: existing ? existing.pos : null,
       joined: existing ? existing.joined : now,
       seen: now,
+      ...(key && { key }),
     };
     if (!room.owner) room.owner = id;
     // The group's mountain: set by the first member to arrive (the creator), so a code alone tells a
     // new member's phone which map to open.
     if (!room.resort && typeof msg.resort === 'string' && /^[a-z0-9-]{2,40}$/.test(msg.resort)) room.resort = msg.resort;
     room.touched = now;
-    return { changed: true, join: id };
+    return { changed: true, join: id, ...(key && key !== existing?.key && { key }) };
   }
   const me = memberId && room.members[memberId];
   if (!me) return { error: 'not_joined', message: 'Join the group first' };
@@ -182,7 +191,10 @@ export function applyMessage(room, memberId, msg, now) {
       if (!target || who === memberId) return { error: 'bad_member', message: 'No such member' };
       const mine = room.reported?.[memberId] || [];
       if (mine.includes(who)) return { error: 'already_reported', message: 'You already reported this person' };
-      room.reported = { ...(room.reported || {}), [memberId]: [...mine, who].slice(-20) };
+      const day = Math.floor(now / DAY_MS), today = room.reportDay?.day === day ? room.reportDay.n : 0;
+      if (mine.length >= REPORTS_PER_MEMBER || today >= REPORTS_PER_DAY) return { error: 'report_limit', message: 'No more reports can be sent from this group. Write to hello@builtbyroger.app instead.' };
+      room.reported = { ...(room.reported || {}), [memberId]: [...mine, who] };
+      room.reportDay = { day, n: today + 1 };
       const why = REPORT_REASONS.includes(msg.why) ? msg.why : 'other';
       return { changed: true, report: { code: room.code, resort: room.resort, at: now, why, note: clean(msg.note, 500),
         target: { id: who, name: target.name }, by: { id: memberId, name: me.name } } };

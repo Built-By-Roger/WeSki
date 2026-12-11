@@ -333,7 +333,7 @@ function initMap(id) {
 async function fetchGraph(id) {
   // a group member without a pass gets it through the group, for meeting points
   // (in headers, not the address, so server logs never hold the group code and member id)
-  const headers = S.group?.code && !acct.hasPass() ? { 'x-group': S.group.code, 'x-member': S.profile.id } : {};
+  const headers = S.group?.code && !acct.hasPass() ? { 'x-group': S.group.code, 'x-member': myId() } : {};
   const r = await fetch(`/data/${id}/graph.json`, { credentials: 'same-origin', headers });
   if (r.status === 402) return { locked: true };
   if (!r.ok) throw new Error(String(r.status));
@@ -1606,6 +1606,8 @@ function tracksCard() {
 }
 
 // ---------- group
+function myId() { return S.group?.client?.id || S.profile.id; }
+
 async function joinGroup(code, sharing = false, silent = false) {
   code = code.toUpperCase().trim();
   if (S.group) S.group.client.stop();
@@ -1683,7 +1685,7 @@ function friends() {
   const g = S.group;
   if (!g?.state) return [];
   const now = Date.now() - (g.skew || 0);
-  return g.state.members.filter((m) => m.id !== S.profile.id).map((m) => {
+  return g.state.members.filter((m) => m.id !== myId()).map((m) => {
     const f = { ...m, age: null, stale: true, has: false, paused: !m.sharing && !!m.pos };
     if (m.pos) {
       [f.x, f.y] = S.geo.toLocal(m.pos.lat, m.pos.lon);
@@ -2354,12 +2356,12 @@ function sheetGroup() {
       <div class="card"><h4>Join with a code</h4><input class="field code" id="f-code" maxlength="6" placeholder="CODE" autocapitalize="characters" autocomplete="off" /><button class="btn outline" data-act="join-group" style="margin-bottom:2px">Join Group</button></div>
       <div class="plain"><div class="sec-title">Profile <small>(optional)</small></div>${profileFields()}</div>`];
   }
-  const st = g.state, mine = st?.members.find((m) => m.id === S.profile.id);
-  const owner = st?.owner === S.profile.id;
+  const st = g.state, mine = st?.members.find((m) => m.id === myId());
+  const owner = st?.owner === myId();
   const people = st ? [mine, ...friends()].filter(Boolean) : [];
   S.groupSig = groupSig();
   const rows = people.map((m) => {
-    const me = m.id === S.profile.id, [status, cls] = memberStatus(m);
+    const me = m.id === myId(), [status, cls] = memberStatus(m);
     return `<div class="member"><div class="dot" style="background:${m.color}22">${riderPic(m.avatar, m.color)}</div>
       <div class="grow" style="flex:1;min-width:0"><div class="nm">${esc(m.name)}${me ? ' <span class="tag">you</span>' : ''}${st.owner === m.id ? ' <span class="tag">creator</span>' : ''}</div><div class="st ${cls}" data-st="${m.id}">${status}</div></div>
       ${me ? '' : `<button class="btn sm go" data-act="nav-friend" data-id="${m.id}">Directions</button>`}</div>`;
@@ -2380,7 +2382,7 @@ function sheetGroup() {
 }
 
 function memberStatus(m) {
-  const me = m.id === S.profile.id;
+  const me = m.id === myId();
   let status, cls = '';
   if (me) return [S.sharing ? (S.me ? 'Sharing your location' : 'Sharing on — waiting for GPS') : 'Not sharing', ''];
   if (!m.has) status = m.sharing ? 'Sharing on — no location yet' : 'Not sharing';
@@ -2402,7 +2404,7 @@ function groupSig() {
 function refreshGroupSheet() {
   if (S.sheet !== 'group') return;
   if (groupSig() !== S.groupSig) { renderSheet(); return; }
-  const mine = S.group?.state?.members.find((m) => m.id === S.profile.id);
+  const mine = S.group?.state?.members.find((m) => m.id === myId());
   for (const m of [mine, ...friends()].filter(Boolean)) {
     const el = document.querySelector(`[data-st="${m.id}"]`);
     if (!el) continue;
@@ -3109,7 +3111,7 @@ function memberSafety(f) {
   const st = S.group?.state;
   if (!st) return '';
   return `<button class="btn alt" data-act="block-member" data-id="${esc(f.id)}">${t('Block this person')}</button>
-    ${st.owner === S.profile.id ? `<button class="btn alt" data-act="remove-member" data-id="${esc(f.id)}">${t('Remove from the group')}</button>` : ''}
+    ${st.owner === myId() ? `<button class="btn alt" data-act="remove-member" data-id="${esc(f.id)}">${t('Remove from the group')}</button>` : ''}
     <button class="learn" data-act="report-member" data-id="${esc(f.id)}">${t('Report this person')}</button>
     <p class="note">${t('Blocking hides you from each other in this group. Only the group creator can remove someone. Anyone can leave a group at any time. Reports go to hello@builtbyroger.app.')}</p>`;
 }
