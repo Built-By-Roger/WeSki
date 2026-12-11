@@ -58,7 +58,7 @@ const readJson = async (request, max = 200000) => {
 const priceMap = (env) => { try { return JSON.parse(env.PADDLE_PRICES || '{}'); } catch { return {}; } }; // {price id: plan}
 
 /** Send one email through Resend (the sign-in mail account). Returns true when Resend accepted it. */
-async function sendMail(env, to, mail, ctx) {
+async function sendMail(env, to, mail, ctx, force = false) {
   let res;
   try {
     res = await fetch('https://api.resend.com/emails', {
@@ -66,12 +66,12 @@ async function sendMail(env, to, mail, ctx) {
       body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject: mail.subject, text: mail.text, html: mail.html }),
     });
   } catch (e) {
-    reportError(env, ctx, 'resend', 'unreachable', { message: e?.message });
+    reportError(env, ctx, 'resend', 'unreachable', { message: e?.message }, { force });
     return false;
   }
   if (res.ok) { count('out:resend'); return true; }
   const why = await res.json().catch(() => null);
-  reportError(env, ctx, 'resend', 'refused', { status: res.status, code: why?.name || null, message: why?.message || null });
+  reportError(env, ctx, 'resend', 'refused', { status: res.status, code: why?.name || null, message: why?.message || null }, { force });
   return false;
 }
 
@@ -257,12 +257,12 @@ async function api(request, env, url, ctx) {
   }
   if (path === '/api/paddle/webhook' && method === 'POST') {
     // only Paddle's published addresses may deliver; the list comes from Paddle (worker/paddleips.js)
-    const refuse = (reason, error, status, detail) => { reportError(env, ctx, 'paddle', reason, detail); return json({ error }, status); };
+    const refuse = (reason, error, status, detail, opts) => { reportError(env, ctx, 'paddle', reason, detail, opts); return json({ error }, status); };
     const ips = await paddleIps(env.PADDLE_ENV === 'production');
-    if (!ips) return refuse('address list unavailable', 'Address list unavailable', 503); // Paddle retries later
-    if (!ipAllowed(request.headers.get('cf-connecting-ip'), ips)) return refuse('address not allowed', 'Forbidden', 403);
+    if (!ips) return refuse('address list unavailable', 'Address list unavailable', 503, null, { force: false }); // Paddle retries later
+    if (!ipAllowed(request.headers.get('cf-connecting-ip'), ips)) return refuse('address not allowed', 'Forbidden', 403, null, { key: 'paddle:refused-ip', force: false });
     const raw = await request.text();
-    if (!(await verifyPaddle(request.headers.get('paddle-signature'), raw, env.PADDLE_WEBHOOK_SECRET))) return refuse('bad signature', 'Bad signature', 401);
+    if (!(await verifyPaddle(request.headers.get('paddle-signature'), raw, env.PADDLE_WEBHOOK_SECRET))) return refuse('bad signature', 'Bad signature', 401, null, { force: false });
     let ev;
     try { ev = JSON.parse(raw); } catch { return refuse('unreadable body', 'Bad body', 400); }
     const eventId = ev.event_id || ev.notification_id;
@@ -423,7 +423,7 @@ export default {
           .catch((e) => console.error('play subscription check failed', e?.message || e)),
         retryGoogleConfirm(env, ctx, now).then((n) => n && console.log('play purchases confirmed on retry', n))
           .catch((e) => reportError(env, ctx, 'google', 'retry job failed', { message: e?.message || String(e) })),
-        sendRenewalReminders(accounts(env), env, (to, mail) => sendMail(env, to, mail, ctx), SITE, now)
+        sendRenewalReminders(accounts(env), env, (to, mail) => sendMail(env, to, mail, ctx, true), SITE, now)
           .then((n) => n && console.log('renewal reminders sent', n))
           .catch((e) => console.error('renewal reminders failed', e?.message || e)),
       ]).then(() => flush(env, ctx, { force: true })));

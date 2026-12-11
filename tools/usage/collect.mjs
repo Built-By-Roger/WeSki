@@ -132,7 +132,7 @@ export const SELF_NAMES = {
   'req:api': 'Other /api requests', 'out:weather': 'Outside requests: weather sources', 'out:radar': 'Outside requests: radar pictures', 'out:status': 'Outside requests: resort status',
   'out:resend': 'Sign-in emails sent (Resend)', 'ok:digest': 'Daily map-report job finished',
   'err:paddle': 'Failed: Paddle purchase messages', 'err:resend': 'Failed: emails (Resend)', 'err:google': 'Failed: Google Play confirmations',
-  'err:digest': 'Failed: daily map-report job',
+  'err:digest': 'Failed: daily map-report job', 'paddle:refused-ip': 'Refused: purchase messages from non-Paddle addresses',
 };
 
 /**

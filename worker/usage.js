@@ -46,11 +46,11 @@ export function flush(env, ctx, { now = Date.now(), force = false } = {}) {
 
 const scrub = (v) => (typeof v === 'string' ? v.replace(/\S+@\S+/g, '[address]').slice(0, 200) : v);
 
-export function reportError(env, ctx, kind, reason, detail = {}) {
-  const safe = Object.fromEntries(Object.entries(detail).map(([k, v]) => [k, scrub(v)]));
+export function reportError(env, ctx, kind, reason, detail = {}, { key = `err:${kind}`, force = true } = {}) {
+  const safe = Object.fromEntries(Object.entries(detail || {}).map(([k, v]) => [k, scrub(v)]));
   console.error(`${kind} failed`, JSON.stringify({ reason, ...safe }));
-  count(`err:${kind}`);
-  flush(env, ctx, { force: true });
+  count(key);
+  if (force) flush(env, ctx, { force: true });
 }
 
 const respond = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });

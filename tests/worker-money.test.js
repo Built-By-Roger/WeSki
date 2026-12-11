@@ -12,6 +12,7 @@ const mod = await import('../worker/index.js');
 const worker = mod.default;
 const { paddleIps } = await import('../worker/paddleips.js');
 const google = await import('../worker/google.js');
+const { flush } = await import('../worker/usage.js');
 
 const SECRET = 'whsec_test';
 const PRICES = JSON.stringify({ pri_day: 'day' });
@@ -47,19 +48,22 @@ const logged = () => logs.mock.calls.map((a) => a.join(' ')).join('\n');
 
 describe('Paddle purchase messages (#316)', () => {
   const cases = [
-    ['address list unavailable', 503, () => { paddleIps.mockResolvedValueOnce(null); return signed(purchase('pri_day')); }],
-    ['address not allowed', 403, () => signed(purchase('pri_day'), { ip: '9.9.9.9' })],
-    ['bad signature', 401, () => signed(purchase('pri_day'), { secret: 'other' })],
-    ['unreadable body', 400, () => signed('{not json')],
+    ['address list unavailable', 503, 'err:paddle', false, () => { paddleIps.mockResolvedValueOnce(null); return signed(purchase('pri_day')); }],
+    ['address not allowed', 403, 'paddle:refused-ip', false, () => signed(purchase('pri_day'), { ip: '9.9.9.9' })],
+    ['bad signature', 401, 'err:paddle', false, () => signed(purchase('pri_day'), { secret: 'other' })],
+    ['unreadable body', 400, 'err:paddle', true, () => signed('{not json')],
   ];
-  for (const [reason, status, init] of cases) {
-    it(`"${reason}" is answered ${status}, logged and counted`, async () => {
+  for (const [reason, status, key, writesAtOnce, init] of cases) {
+    it(`"${reason}" is answered ${status}, logged and counted as ${key}${writesAtOnce ? ' at once' : ' with the batched count'}`, async () => {
       const f = fakeEnv();
       const res = await call(f.env, '/api/paddle/webhook', init());
       expect(res.status).toBe(status);
       expect(logged()).toContain('paddle failed');
       expect(logged()).toContain(reason);
-      expect(f.counted('err:paddle')).toBe(1);
+      expect(f.usage.length > 0).toBe(writesAtOnce);
+      flush(f.env, null, { force: true });
+      expect(f.counted(key)).toBe(1);
+      if (key !== 'err:paddle') expect(f.counted('err:paddle')).toBe(0);
       expect(f.calls.map((c) => c[0])).not.toContain('applyPurchase');
     });
   }
@@ -98,6 +102,8 @@ describe('sign-in emails (#316)', () => {
     expect(text).toContain('validation_error');
     expect(text).not.toContain('ski@example.com');
     expect(text).not.toContain('123456');
+    expect(f.usage).toEqual([]);
+    flush(f.env, null, { force: true });
     expect(f.counted('err:resend')).toBe(1);
   });
 
@@ -106,6 +112,7 @@ describe('sign-in emails (#316)', () => {
     vi.stubGlobal('fetch', async () => { throw new Error('connection reset'); });
     expect((await start(f)).status).toBe(502);
     expect(logged()).toContain('unreachable');
+    flush(f.env, null, { force: true });
     expect(f.counted('err:resend')).toBe(1);
   });
 });

@@ -136,7 +136,8 @@ the first day with no failure. This needs step 3 above (`USAGE_SECRET`): without
 
 | Counter | Counted when | Log line to search for |
 | --- | --- | --- |
-| `err:paddle` | a Paddle purchase message is refused (Paddle's address list unavailable, a sender address not on it, a bad signature, an unreadable body) or names a price missing from `PADDLE_PRICES` | `paddle failed` |
+| `err:paddle` | a Paddle purchase message is refused (Paddle's address list unavailable, a bad signature, an unreadable body) or names a price missing from `PADDLE_PRICES` | `paddle failed` |
+| `paddle:refused-ip` (no alert) | a message from an address that is not Paddle's: anyone on the internet can send these, so they are only counted, shown in the daily table | `paddle failed` with `address not allowed` |
 | `err:resend` | Resend refuses or cannot be reached for a sign-in email, a new-device notice or a renewal reminder | `resend failed` (HTTP status, Resend's error name and message) |
 | `err:google` | Google refuses to confirm a Play purchase, the daily retry cannot ask Google, or a purchase's three days pass unconfirmed | `google failed` |
 | `err:digest` | the daily map-report email job fails | `digest failed` |
@@ -151,7 +152,7 @@ the first day with no failure. This needs step 3 above (`USAGE_SECRET`): without
 - A Google Play purchase whose confirmation fails is kept in the Accounts store (`google_unconfirmed`: purchase
   token, plan, Google's deadline) and the daily job (11:23 UTC) asks Google again until it is confirmed, Google no
   longer lists it, or three days from the purchase pass (Google then refunds it, and `err:google` says so).
-- Failure counts are written to the store at once, not after a minute, so a Worker copy that shuts down does not lose them.
+- Failures that only a real Paddle message, Google or the daily job can cause (an unknown price or unreadable body after a good signature, a Google confirmation, the daily jobs) are written to the store at once, so a Worker copy that shuts down does not lose them. Failures anyone could set off with a request (refusals before the signature check, a sign-in email Resend refuses) go with the ordinary count, written at most once a minute, so junk requests cannot cause one storage write each.
 - Not added: the failure counts in the daily map-report email (the usage-alert issue already emails the owners).
 
 ## Files
