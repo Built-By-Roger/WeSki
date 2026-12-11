@@ -18,7 +18,8 @@ session needs that the README does not: the rules, the state of the work, and wh
 - The owner is not a programmer. Report in plain language: what changed, what was checked, what was not.
 - Nothing has been tested on a real phone yet. Do not claim real-device behaviour.
 - Run `npm test` before every push (about 1,250 tests; the resort and connection tests load every built map, so pull
-  them first). If agent worktrees exist under `.claude/worktrees/`, add `--exclude '**/.claude/**'` or vitest runs their tests too.
+  them first; without them only Jay Peak is tested and the run prints "maps not downloaded", which fails in CI unless
+  `WESKI_NO_MAPS=1` is set on purpose, #321). If agent worktrees exist under `.claude/worktrees/`, add `--exclude '**/.claude/**'` or vitest runs their tests too.
 - **Never upload maps to live R2 without the owner's approval.** `tools/pipeline.py` uploads only with `--r2` (since
   2026-11-23; before, it uploaded every R2 resort it rebuilt, which once put five unreviewed maps live). Show rebuilt
   maps on the preview (`tools/preview/deploy.mjs`, R2 `preview/data/<id>/`) and push them with `tools/maps_r2.mjs push` once approved.

@@ -1,6 +1,8 @@
 // A light cloud layer for flying between the globe and the mountain. Soft puffs stream past
 // the camera on a 2D canvas; at full cover the screen is solid cloud, which is where the
 // globe and the 3D map swap. Runs only during a transition.
+import { reduceMotion } from './globe.js';
+
 export class Clouds {
   constructor(canvas) {
     this.c = canvas;
@@ -48,7 +50,7 @@ export class Clouds {
     if (solid > 0) { x.globalAlpha = solid * solid * (3 - 2 * solid); x.fillStyle = '#f6f9fd'; x.fillRect(0, 0, W, H); }
     for (const p of this.puffs) {
       // z runs 0 (far, small, centre) -> 1 (passing the camera, huge, off the edge)
-      p.z += this.dir * dt * 0.55 * p.w;
+      if (!reduceMotion()) p.z += this.dir * dt * 0.55 * p.w;
       if (p.z > 1) { p.z -= 1; p.a = this.rnd() * 6.283; } else if (p.z < 0) { p.z += 1; p.a = this.rnd() * 6.283; }
       const k = p.z * p.z, d = R * (0.08 + 1.25 * k) * p.r, size = R * (0.5 + 2.6 * k);
       x.globalAlpha = Math.min(1, cv * 1.5) * Math.min(1, p.z * 4) * (1 - Math.max(0, (p.z - 0.8) / 0.2));
