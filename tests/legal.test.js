@@ -49,6 +49,18 @@ describe('terms of use', () => {
   });
 });
 
+describe('group retention (#327)', () => {
+  it('gives the same hours as the server in the privacy page and the data notes', async () => {
+    const { IDLE_MS, AWAY_MS } = await import('../worker/room.js');
+    const idle = IDLE_MS / 3600e3;
+    const notes = flat(read('docs/PRIVACY_DATA.md'));
+    expect(privacy).toContain(`${idle} hours after the group’s last activity`);
+    expect(notes).toContain(`${idle} hours after its last activity`);
+    expect(notes).toContain(`sent nothing for ${AWAY_MS / 3600e3} hours`);
+    expect(read('worker/room.js')).toContain(`deleted ${idle} hours after its last activity`);
+  });
+});
+
 describe('App Store licence text', () => {
   it('is the current terms page (rerun tools/eula_text.py after changing the terms)', () => {
     const fresh = execFileSync('python3', ['-c', 'import sys; sys.path.insert(0, "tools"); import eula_text, pathlib; sys.stdout.write(eula_text.eula(pathlib.Path("public/legal/terms.html").read_text()))'],

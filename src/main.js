@@ -3783,18 +3783,22 @@ $('#map').addEventListener('pointerdown', () => { if (S.savedRouteShown && !S.na
 let ticks = 0;
 function tick() {
   ticks++;
+  // hidden (another app in front, screen off): only what tracking, directions and saving need keeps running (#327)
+  const shown = document.visibilityState === 'visible';
   if (S.group?.state) {
     syncFriends();
-    refreshGroupSheet();
-    if (S.sheet === 'place' && S.sheetArg?.type === 'friend') renderSheet();
+    if (shown) refreshGroupSheet();
+    if (shown && S.sheet === 'place' && S.sheetArg?.type === 'friend') renderSheet();
     if (S.nav?.target.type === 'friend' && ticks % 5 === 0) recalcNav(true);
   }
   if (S.session && ticks % 20 === 0) autosave();
-  if (S.crumbsOn && (S.tracker || S.crumbRec) && ticks % 4 === 0) showTracks();
   if (S.crumbRec && ticks % 30 === 0) saveTracks(true);
-  if (ticks % 5 === 0) renderChrome();
   if (S.mlock?.stale(Date.now())) setMotionLock(false);
+  // keep above the return: the phone build adds the background-GPS switch to renderChrome (ios-beta/prepare.mjs)
+  if (ticks % 5 === 0) renderChrome();
+  if (!shown) return;
+  if (S.crumbsOn && (S.tracker || S.crumbRec) && ticks % 4 === 0) showTracks();
   // live lift waits: fresh every 3 minutes while the app is in front (sooner while following directions)
-  if (S.place && S.resort && ticks % (S.nav ? 90 : 180) === 0 && document.visibilityState === 'visible') loadWaits(S.place.id).catch(() => {});
+  if (S.place && S.resort && ticks % (S.nav ? 90 : 180) === 0) loadWaits(S.place.id).catch(() => {});
   if (S.sheet === 'track' && S.tracker) renderTrackLive();
 }

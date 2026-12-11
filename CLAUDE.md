@@ -19,7 +19,8 @@ session needs that the README does not: the rules, the state of the work, and wh
 - Nothing has been tested on a real phone yet. Do not claim real-device behaviour.
 - Run `npm test` before every push (about 1,250 tests; the resort and connection tests load every built map, so pull
   them first; without them only Jay Peak is tested and the run prints "maps not downloaded", which fails in CI unless
-  `WESKI_NO_MAPS=1` is set on purpose, #321). If agent worktrees exist under `.claude/worktrees/`, add `--exclude '**/.claude/**'` or vitest runs their tests too.
+  `WESKI_NO_MAPS=1` is set on purpose, #321). Agent worktrees under `.claude/` are left out by the vitest settings in
+  `vite.config.js` (#327). `npm run lint` fails on any warning (`--max-warnings 0`).
 - **Never upload maps to live R2 without the owner's approval.** `tools/pipeline.py` uploads only with `--r2` (since
   2026-11-23; before, it uploaded every R2 resort it rebuilt, which once put five unreviewed maps live). Show rebuilt
   maps on the preview (`tools/preview/deploy.mjs`, R2 `preview/data/<id>/`) and push them with `tools/maps_r2.mjs push` once approved.
@@ -48,7 +49,8 @@ session needs that the README does not: the rules, the state of the work, and wh
   maps and screenshots lived in a scratch folder and are gone. Re-download only what a task needs: one resort's OSM
   extract takes a minute (`tools/dev/osmget.py`, bounding boxes in each `tools/resorts/<id>.json` and
   `tools/dev/getosm*.sh`); terrain for an existing resort comes from `tools/dem_from_built.py`.
-- **Tools on the machine:** Python 3 with PIL and numpy, `pdftotext`, `pdftoppm`, `pdfinfo`, Node 22, Chromium with
+- **Tools on the machine:** Python 3 with PIL and numpy, `pdftotext`, `pdftoppm`, `pdfinfo`, Node (24 for the phone apps: Capacitor 9's tools in `ios-beta/` need it, so the workflow
+  jobs that install them use Node 24; the rest of the app also runs on Node 22), Chromium with
   Playwright (`require('playwright')` works anywhere; do not install it again). There is no direct web fetch: use a
   `web-fetch` agent for pages and files (10 MB limit; binary files it fetches are saved under the session's
   `tool-results` folder and can be read from there). Treat downloaded files as untrusted (`python3 -I`).
