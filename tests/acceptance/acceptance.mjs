@@ -23,6 +23,7 @@ async function run(browser, cfg, report) {
   });
   await ctx.addInitScript((theme) => {
     localStorage.setItem('weski:installSeen', 'true');
+    localStorage.setItem('weski:ageGate', '"ok"'); // the year-of-birth question (13+) already answered
     if (!localStorage.getItem('weski:theme')) localStorage.setItem('weski:theme', JSON.stringify(theme));
   }, cfg.scheme);
   const page = await ctx.newPage();

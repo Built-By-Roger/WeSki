@@ -403,7 +403,7 @@ function hideSplash() {
 // ---------- terms and safety agreement
 // Shown before anything else until agreed. Asked again when the terms change (TERMS_V, the date on the legal pages),
 // after a year, or whenever this phone has no record of it (cleared data, new phone, a browser that dropped it).
-const TERMS_V = '2026-12-07', CONSENT_MAX_MS = 365 * 864e5;
+const TERMS_V = '2026-12-11', CONSENT_MAX_MS = 365 * 864e5;
 function consentOk() {
   const c = prefs.get('consent', null);
   return !!c && c.v === TERMS_V && Date.now() - c.at < CONSENT_MAX_MS;
@@ -889,6 +889,7 @@ function startJoinAsk() {
   m.innerHTML = `<div class="modal-box"><h2>Join a group</h2><p>Enter the code your friend shared. You'll go straight to the mountain the group is on.</p>
     <input class="field code" id="f-join" maxlength="6" placeholder="CODE" autocapitalize="characters" autocomplete="off" />
     <p class="err" id="join-err"></p>
+    <p class="note">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
     <button class="btn" data-act="start-join-go">Join Group</button><button class="btn alt" data-act="modal-cancel">Cancel</button></div>`;
   m.classList.remove('hidden');
   setTimeout(() => $('#f-join')?.focus(), 50);
@@ -959,7 +960,7 @@ async function goSki(id, btn, joinCode = null) {
   await landing;
   document.body.classList.remove('flying');
   renderChrome();
-  if (joinCode) { await joinGroup(joinCode, true); openSheet('group'); }
+  if (joinCode && ageOk(async () => { await joinGroup(joinCode, true); openSheet('group'); })) { await joinGroup(joinCode, true); openSheet('group'); }
 }
 
 /** Leave the mountain: climb away into the haze, then pull back from the ground to the spinning globe. */
@@ -1356,11 +1357,38 @@ function askLiftWaits() {
   $('#modal').classList.remove('hidden');
 }
 
+// ---------- age (terms section 1, privacy policy "Children"): accounts, groups and anything sent to us need 13 or over.
+// Asked once, neutrally (a year of birth, not "are you over 13?"), the first time one of them is used. Only the outcome is
+// kept on the phone, never the year; an answer under 13 is remembered so the question cannot simply be answered again.
+const AGE_GATED = new Set(['create-group', 'join-group', 'start-join-go', 'signin-start', 'report-send', 'report-reply', 'fb-send']);
+const AGE_MIN = 13;
+/** True when the person may go on; otherwise asks (then calls `then` if 13 or over) or explains, and returns false. */
+function ageOk(then) {
+  const a = prefs.get('ageGate', null);
+  if (a === 'ok') return true;
+  if (a === 'under') { ageRefused(); return false; }
+  S.ageThen = then;
+  const now = new Date().getFullYear();
+  const years = Array.from({ length: 100 }, (_, i) => now - i);
+  $('#modal').innerHTML = `<div class="modal-box agegate"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
+    <h2>${t('What year were you born?')}</h2>
+    <select class="field" id="f-birthyear"><option value="">${t('Year')}</option>${years.map((y) => `<option value="${y}">${y}</option>`).join('')}</select>
+    <button class="btn" data-act="age-go">${t('Continue')}</button></div>`;
+  $('#modal').classList.remove('hidden');
+  return false;
+}
+function ageRefused() {
+  $('#modal').innerHTML = `<div class="modal-box agegate"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
+    <h2>${t('Ask a parent or guardian')}</h2><p>${t('Accounts, groups and sending things to SkiWithMe are for people 13 and over. You can still look at the map with a parent or guardian.')}</p>
+    <button class="btn" data-act="modal-cancel">OK</button></div>`;
+  $('#modal').classList.remove('hidden');
+}
+
 function askMapHelp() {
   if ($('#modal .maphelp')) return;
   $('#modal').innerHTML = `<div class="modal-box maphelp">
     <h2>Turning on your location</h2>
-    <p>SkiWithMe uses your location on this phone to show where you are, which run you are on, directions and your stats. It stays on your phone.</p>
+    <p>SkiWithMe uses your location on this phone to show where you are, which run you are on, directions and your stats. It stays on your phone, unless you create or join a group: then the group’s members see your position.</p>
     <h3 style="margin:14px 0 4px">Help improve the maps?</h3>
     <p class="sub">After each ski day, send which runs you skied, the spots you skied off the mapped runs, and how long you waited at each lift with the hour of day. Never your track, exact times, speed or who you are, and nothing from lodges or car parks. Change it any time in More → Privacy &amp; map help.</p>
     <p class="sub">Each wait is also sent as you board, so others see the line right now; those are deleted after one hour.</p>
@@ -1535,7 +1563,7 @@ async function joinGroup(code, sharing = false, silent = false) {
       const was = S.group === g;
       if (was) { S.group = null; S.sharing = false; prefs.set('group', null); S.map.setFriends([]); S.map.setMeet(null); }
       if (was && S.nav && ['friend', 'meet'].includes(S.nav.target.type)) endNav();
-      if (reason === 'closed') endSession('The group was closed.'); else if (reason !== 'left') toast(message || 'Could not join that group.');
+      if (reason === 'closed') endSession('The group was closed.'); else if (reason === 'removed') endSession(t('The group creator removed you from this group.')); else if (reason !== 'left') toast(message || 'Could not join that group.');
       renderChrome();
       if (S.sheet === 'group') renderSheet();
     },
@@ -2247,9 +2275,9 @@ function profileForm() {
 function sheetGroup() {
   const g = S.group;
   if (!g) {
-    return ['Group', `<div class="card"><h4>Create a private group</h4><p class="sub">Up to 20 people. Share the code with friends; everyone in the group sees where the others are.</p><button class="btn" data-act="create-group">Create Group${passBadge()}</button></div>
+    return ['Group', `<p class="note" style="text-align:center">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
+      <div class="card"><h4>Create a private group</h4><p class="sub">Up to 20 people. Share the code with friends; everyone in the group sees where the others are.</p><button class="btn" data-act="create-group">Create Group${passBadge()}</button></div>
       <div class="card"><h4>Join with a code</h4><input class="field code" id="f-code" maxlength="6" placeholder="CODE" autocapitalize="characters" autocomplete="off" /><button class="btn outline" data-act="join-group" style="margin-bottom:2px">Join Group</button></div>
-      <p class="note" style="text-align:center">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
       <div class="plain"><div class="sec-title">Profile <small>(optional)</small></div>${profileFields()}</div>`];
   }
   const st = g.state, mine = st?.members.find((m) => m.id === S.profile.id);
@@ -2986,7 +3014,7 @@ function sheetPlace(ev) {
   if (ev.type === 'friend') {
     const f = friends().find((m) => m.id === ev.id);
     if (!f) return [t('Friend'), '<p class="sub">No longer in the group.</p>', true];
-    return [f.name, `<div class="rowf"><div class="dot" style="width:48px;height:48px;border-radius:50%;background:${f.color}22;display:grid;place-items:center">${riderPic(f.avatar, f.color)}</div><div class="grow"><div class="sub ${f.stale ? 'warn-ink' : ''}">${!f.sharing ? 'Sharing paused' : f.stale ? 'Location is stale' : 'Live'} · last updated ${fmtAge(f.age)}</div><div class="sub">${describeSpot(f.x, f.y, f.acc)}</div></div></div><button class="btn go" data-act="nav-friend" data-id="${f.id}">Directions to ${esc(f.name)}</button>`, true];
+    return [f.name, `<div class="rowf"><div class="dot" style="width:48px;height:48px;border-radius:50%;background:${f.color}22;display:grid;place-items:center">${riderPic(f.avatar, f.color)}</div><div class="grow"><div class="sub ${f.stale ? 'warn-ink' : ''}">${!f.sharing ? 'Sharing paused' : f.stale ? 'Location is stale' : 'Live'} · last updated ${fmtAge(f.age)}</div><div class="sub">${describeSpot(f.x, f.y, f.acc)}</div></div></div><button class="btn go" data-act="nav-friend" data-id="${f.id}">Directions to ${esc(f.name)}</button>${memberSafety(f)}`, true];
   }
   if (ev.type === 'meet') {
     const m = S.map.meet;
@@ -3001,6 +3029,18 @@ function sheetPlace(ev) {
     <button class="btn alt" data-act="remove-pin">Remove pin</button>
     ${knownProblemCard(p)}
     <button class="learn" data-act="report-open">Report a map mistake here</button>`, true];
+}
+
+/** Report and, for the group's creator, remove (App Store guideline 1.2): under a group member's card. */
+function memberSafety(f) {
+  const st = S.group?.state;
+  if (!st) return '';
+  const subject = encodeURIComponent(`Report a group member: ${S.group.code}`);
+  const body = encodeURIComponent(`Group code: ${S.group.code}\nName shown: ${f.name}\nWhat happened:\n`);
+  return `<button class="btn alt" data-act="block-member" data-id="${esc(f.id)}">${t('Block this person')}</button>
+    ${st.owner === S.profile.id ? `<button class="btn alt" data-act="remove-member" data-id="${esc(f.id)}">${t('Remove from the group')}</button>` : ''}
+    <a class="learn" href="mailto:hello@builtbyroger.app?subject=${subject}&amp;body=${body}">${t('Report this person')}</a>
+    <p class="note">${t('Blocking hides you from each other in this group. Only the group creator can remove someone. Anyone can leave a group at any time. Reports go to hello@builtbyroger.app.')}</p>`;
 }
 
 function sheetSteps() {
@@ -3290,6 +3330,7 @@ function onInput(e) {
   }
   else if (t.id === 'f-fitgroup' && e.type === 'change') { prefs.set('fitGroup', t.checked); if (S.nav) recalcNav(true); renderSheet(); }
   else if (t.id === 'f-contrib' && e.type === 'change') {
+    if (t.checked && !ageOk(() => { t.checked = true; t.dispatchEvent(new Event('change', { bubbles: true })); })) { t.checked = false; return; }
     // the switch-on time is kept so only days skied after it are ever sent
     prefs.set('contrib', t.checked ? Date.now() : null); prefs.set('contribAsked', Date.now());
     // lift waits start off here: they have their own switch, shown once map help is on
@@ -3331,6 +3372,7 @@ async function onClick(e) {
   if (!b) return;
   const act = b.dataset.act, d = b.dataset;
   if (act.startsWith('fc-')) { fcUi?.onClick(b); return; }
+  if ((AGE_GATED.has(act) || (act === 'maphelp' && d.v === '1')) && !ageOk(() => onClick({ target: b }))) return;
   switch (act) {
     case 'tab':
       if (d.tab === 'track' && !S.historyLoaded) loadHistory();
@@ -3395,6 +3437,17 @@ async function onClick(e) {
     case 'exit-save': leaveResort(true); break;
     case 'exit-nosave': leaveResort(false); break;
     case 'modal-cancel': $('#modal').classList.add('hidden'); break;
+    case 'age-go': {
+      const y = +$('#f-birthyear')?.value;
+      if (!y) break;
+      // born in the year that makes 13 this year counts as 13: a year alone cannot tell, and asking the day is more than needed
+      const ok = new Date().getFullYear() - y >= AGE_MIN;
+      prefs.set('ageGate', ok ? 'ok' : 'under');
+      $('#modal').classList.add('hidden');
+      const then = S.ageThen; S.ageThen = null;
+      if (ok) then?.(); else ageRefused();
+      break;
+    }
     case 'update-reload': b.disabled = true; await reloadKeepingPlace(); break;
     case 'update-later': $('#update-bar')?.remove(); break;
     case 'up-plans': $('#modal').classList.add('hidden'); if (!$('#start').classList.contains('hidden')) $('#sheet').classList.add('over-start'); openSheet('pass', d.why); break;
@@ -3557,6 +3610,8 @@ async function onClick(e) {
     }
     case 'leave-group': if (confirm(t('Leave this group? Your runs, routes and stats will be saved on this phone.'))) leaveGroup(false); break;
     case 'close-group': if (confirm(t('Close the group for everyone? All shared locations are deleted and each person keeps their own runs.'))) leaveGroup(true); break;
+    case 'block-member': if (S.group && confirm(t('Block this person? From now on neither of you sees the other’s location, name or meeting points in this group.'))) { S.group.client.block(d.id); closeSheet(); } break;
+    case 'remove-member': if (S.group && confirm(t('Remove this person from the group? Their location is deleted and they cannot rejoin this group.'))) { S.group.client.remove(d.id); closeSheet(); } break;
     case 'nav-friend': { const f = friends().find((m) => m.id === d.id); if (f) startNav({ type: 'friend', id: f.id, name: f.name }); break; }
     case 'nav-poi': startNav({ type: 'poi', id: +d.id, name: S.resort.pois[+d.id].name }); break;
     case 'nav-pin': if (S.pin) startNav({ type: 'pin', name: S.pin.name || 'Dropped pin', x: S.pin.x, y: S.pin.y }); break;
