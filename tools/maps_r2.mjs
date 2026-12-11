@@ -7,7 +7,7 @@
 //                                                 with its compact .z16 grids when R2 has ones made from the same .bin
 //   node tools/maps_r2.mjs pull --all             every resort listed in r2.json that is not on disk, or whose files in R2
 //                                                 changed since it was downloaded (one bucket listing finds those)
-//   node tools/maps_r2.mjs drop                   delete the local copies of R2 resorts (before the app build in CI)
+//   node tools/maps_r2.mjs drop                   delete the local copies of R2 resorts, and of resorts no longer in r2.json (before the app build in CI)
 //   node tools/maps_r2.mjs status                 which resorts are in R2 and which are on disk
 //
 // The upload is the same split the app build makes: the routing graph goes into graph.json (served only with a
@@ -16,13 +16,13 @@
 // the proxy adds; in GitHub Actions it comes from CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID.
 import { execFile, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync, appendFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { promisify } from 'node:util';
 import { packResort, isPackedCopy } from './heights_pack.mjs';
 import { splitGraph, joinGraph } from './graph_split.mjs';
-import { pullReason, groupById } from './r2_fresh.mjs';
+import { pullReason, shouldPull, savedState, staleFolders, groupById } from './r2_fresh.mjs';
 
 const run = promisify(execFile);
 const DATA = 'public/data';
@@ -135,22 +135,33 @@ async function pull(id, known) {
   for (const f of [...OPTIONAL, ...PACKED]) rmSync(join(dir, f), { force: true });
   mkdirSync(dir, { recursive: true });
   for (const f of [...FILES, ...OPTIONAL]) if (f !== 'graph.json' && existsSync(join(tmp, f))) renameSync(join(tmp, f), join(dir, f));
+  const leftOut = [];
   for (const f of PACKED) {
     const bin = join(dir, f.replace('.z16', '.bin'));
     if (!existsSync(bin)) continue;
     const key = packedKey(id, f, bin);
     // the compact copy is optional (the app falls back to the .bin): a failed download only leaves it out
-    if (key in have) await curl(['-o', join(dir, f), `${API()}/${key}`]).catch((e) => { rmSync(join(dir, f), { force: true }); console.warn(`${id}: ${f} left out (${e.message.slice(0, 120)})`); });
+    if (key in have) await curl(['-o', join(dir, f), `${API()}/${key}`]).catch((e) => { rmSync(join(dir, f), { force: true }); leftOut.push(key); console.warn(`${id}: ${f} left out (${e.message.slice(0, 120)})`); });
   }
   rmSync(tmp, { recursive: true, force: true });
   // what R2 held and what landed on disk: pull --all downloads the resort again only when R2 has changed since
-  writeFileSync(join(dir, STATE), JSON.stringify({ r2: have, local: localSums(dir) }));
+  // (a compact copy left out is not recorded, so the next pull --all tries it again)
+  writeFileSync(join(dir, STATE), JSON.stringify(savedState(have, leftOut, localSums(dir))));
   console.log(`${id}: downloaded into ${dir}`);
 }
 
 const save = () => writeFileSync(LIST, JSON.stringify(cfg, null, 1) + '\n');
 const [cmd, ...ids] = process.argv.slice(2);
 const onDisk = (id) => existsSync(join(DATA, id, 'resort.json'));
+// a folder of a resort no longer in r2.json would otherwise ship in the build; on a laptop only folders that came from R2 go
+const prune = () => {
+  const folders = readdirSync(DATA, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+  let tracked = [];
+  try { tracked = execFileSync('git', ['ls-files', DATA]).toString().split('\n').map((f) => f.split('/')[2]).filter(Boolean); } catch { /* not a git checkout */ }
+  const stale = staleFolders(folders, cfg.ids, [...KEEP, ...tracked],!!process.env.CI, (id) => existsSync(join(DATA, id, STATE)));
+  for (const id of stale) rmSync(join(DATA, id), { recursive: true, force: true });
+  if (stale.length) console.log(`${stale.length} folders of resorts no longer in r2.json removed: ${stale.join(', ')}`);
+};
 if (cmd === 'status') {
   for (const id of cfg.ids) console.log(`${id.padEnd(22)} R2${onDisk(id) ? ', also on disk' : ''}`);
   console.log(`${cfg.ids.length} resorts in R2 (bucket ${cfg.bucket})`);
@@ -160,17 +171,19 @@ if (cmd === 'status') {
     : ids;
   try { await pool(all.map((id) => () => push(id)), 3); } finally { save(); }
 } else if (cmd === 'drop') {
+  prune();
   for (const id of cfg.ids) rmSync(join(DATA, id), { recursive: true, force: true });
   console.log(`${cfg.ids.length} R2 resorts removed from ${DATA} (the app serves them from R2)`);
 } else if (cmd === 'pull' && ids.length) {
+  if (ids[0] === '--all') prune();
   const remote = ids[0] === '--all' ? groupById(await list('data/')) : {};
   const kept = [];
   const all = ids[0] !== '--all' ? ids : cfg.ids.filter((id) => {
     const why = pullReason(readState(id), remote[id] || {}, onDisk(id) ? localSums(join(DATA, id)) : null);
     if (why === 'kept' && !process.env.CI) kept.push(id);
-    return why === 'missing' || why === 'changed' || (why === 'kept' && !!process.env.CI);
+    return shouldPull(why, process.env.CI);
   });
-  if (kept.length) console.log(`${kept.length} kept as they are (built or changed on this machine; pull <id> replaces one): ${kept.join(', ')}`);
+  if (kept.length) console.log(`${kept.length} kept as they are (built or changed on this machine, or downloaded before r2.etags.json existed; pull <id> replaces one): ${kept.join(', ')}`);
   if (ids[0] === '--all') console.log(`${cfg.ids.length - all.length - kept.length} already up to date, ${all.length} to download`);
   // one resort that fails (an API hiccup, a rate limit while several CI runs pull at once) no longer stops the others
   let failed = [];

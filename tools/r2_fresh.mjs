@@ -6,6 +6,15 @@ export function pullReason(saved, remote, local) {
   return same(saved.r2, remote) ? null : 'changed';
 }
 
+export const shouldPull = (why, ci) => why === 'missing' || why === 'changed' || (why === 'kept' && !!ci);
+
+export function savedState(r2, leftOut, local) {
+  return { r2: Object.fromEntries(Object.entries(r2).filter(([key]) => !leftOut.includes(key))), local };
+}
+
+export const staleFolders = (folders, ids, keep, ci, fromR2) =>
+  folders.filter((id) => !ids.includes(id) && !keep.includes(id) && (ci || fromR2(id)));
+
 export function groupById(etags) {
   const out = {};
   for (const [key, etag] of Object.entries(etags)) (out[key.split('/')[1]] ||= {})[key] = etag;
