@@ -4,7 +4,7 @@ import {
   sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, TRIAL_PER_NETWORK, TRIAL_NETWORK_DAYS, GRACE_MS, REMINDER_DAYS, trialEmail, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
 } from './accounts.js';
 import { addSummary, publicTotals, publicLiftWaits, cellBand, MAX_NET_CELLS_PER_DAY, publicReport, publicProblem, buildOf, K_ANON } from './evidence.js';
-import { liveNow, LIVE_WINDOW_S, LIVE_KEEP_S, LIVE_MIN } from '../src/waits.js';
+import { liveNow, LIVE_WINDOW_S, LIVE_KEEP_S } from '../src/waits.js';
 import { randomBelow } from '../src/random.js';
 import { HistoryStore } from './history.js';
 import { ensembleStep, ensembleRecord } from './meteoswiss.js';
@@ -18,7 +18,7 @@ import { inR2 } from './maps.js';
 
 export const LIVE_BUILD_TTL_MS = 3600e3;
 export const LIVE_BUILD_RETRY_MS = 300e3;
-export const NET_PER_HOUR = { weather: 300, elevation: 120, radar: 600 };
+export const NET_PER_HOUR = { weather: 600, elevation: 120, radar: 600 };
 export const GROUP_MISSES_ALL_PER_HOUR = 500;
 export const GROUP_MISSES_BEFORE_ALL = 2;
 export const MAP_HELP_PER_NETWORK_PER_DAY = K_ANON - 1;
@@ -709,10 +709,7 @@ export class ResortLog extends DurableObject {
     const t = this.load();
     for (const { s } of this.pendingRows()) addSummary(t, s);
     const rows = [...this.sql.exec('SELECT at, k, min, key, net FROM live WHERE at >= ?', now - LIVE_WINDOW_S * 1000)];
-    const nets = new Map();
-    for (const r of rows) (nets.get(r.k) || nets.set(r.k, new Set()).get(r.k)).add(r.net ?? r.key);
-    const live = Object.entries(liveNow(rows, now)).filter(([k]) => nets.get(k).size >= LIVE_MIN);
-    return { ...publicLiftWaits(t), now: Object.fromEntries(live) };
+    return { ...publicLiftWaits(t), now: liveNow(rows, now) };
   }
 
   /** One live wait, sent as a skier boards. Kept LIVE_KEEP_S; a phone's repeat for the same lift within 4 minutes is dropped. */

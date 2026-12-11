@@ -412,6 +412,15 @@ describe('limits on one mountain\'s map-help store (#224)', () => {
     log.addLive(row('c'.repeat(32)), 'net-b', now);
     expect(log.liftWaits(now).now['chair-1']).toMatchObject({ n: 3, wait: 360 });
   });
+
+  it('the two networks must be among the reports the live wait is built from', async () => {
+    const log = await store();
+    const now = Date.now();
+    const row = (key) => ({ k: 'chair-1', min: 6, key });
+    log.addLive(row('d'.repeat(32)), 'net-b', now - 20 * 60e3);
+    for (const key of ['a', 'b', 'c']) log.addLive(row(key.repeat(32)), 'net-a', now);
+    expect(log.liftWaits(now).now).toEqual({});
+  });
 });
 
 describe('GET /api/heat/<id> is shared through the cache (#224)', () => {

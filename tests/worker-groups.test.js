@@ -11,6 +11,8 @@ vi.mock('./static/manifest.js', () => ({ FILES: {} }));
 
 const { default: worker, GroupRoom } = await import('../worker/index.js');
 const { ALPHABET } = await import('../worker/room.js');
+const { weatherResponse } = await import('../worker/capture.js');
+const { elevationResponse } = await import('../worker/elevation.js');
 const { ResortLog, GROUP_MISSES_ALL_PER_HOUR, GROUP_MISSES_BEFORE_ALL, NET_PER_HOUR } =await import('../worker/stores.js');
 
 function fakeEnv(groups = { ABCDEF: { code: 'ABCDEF', resort: 'stowe', members: 2 } }) {
@@ -97,25 +99,75 @@ describe('guessing group codes (#223)', () => {
 });
 
 describe('weather and elevation requests per network', () => {
-  for (const [what, path] of [['weather', '/api/weather?lat=x'], ['elevation', '/api/elevation?lat=x']]) {
-    it(`${what}: a network gets 429 after its hourly share; another network is still answered`, async () => {
-      const env = fakeEnv();
-      for (let i = 0; i < NET_PER_HOUR[what]; i++) expect((await call(env, path, '1.2.3.4')).status).toBe(400);
-      const refused = await call(env, path, '1.2.3.4');
-      expect(refused.status).toBe(429);
-      expect(await refused.json()).toMatchObject({ error: 'too_many' });
-      expect((await call(env, path, '5.6.7.8')).status).toBe(400);
-      expect(env.logs).toContain('_public');
-    });
-  }
+  const WEATHER = '/api/weather?lat=44.53&lon=-72.78&top=1100&base=400&tz=America/New_York';
+  const ELEVATION = '/api/elevation?lat=44.53&lon=-72.78';
+  const fakeCaches = () => {
+    const saved = new Map();
+    return { saved, default: { match: async (r) => saved.get(r.url)?.clone(), put: async (r, res) => { saved.set(r.url, res); } } };
+  };
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('elevation: a network gets 429 after its hourly share of uncached answers; another network is still answered', async () => {
+    vi.stubGlobal('fetch', async () => new Response('down', { status: 500 }));
+    const env = fakeEnv();
+    for (let i = 0; i < NET_PER_HOUR.elevation; i++) expect((await call(env, ELEVATION, '1.2.3.4')).status).toBe(502);
+    const refused = await call(env, ELEVATION, '1.2.3.4');
+    expect(refused.status).toBe(429);
+    expect(await refused.json()).toEqual({ error: 'too_many' });
+    expect((await call(env, ELEVATION, '5.6.7.8')).status).toBe(502);
+    expect(env.logs).toContain('_public');
+  });
+
+  it('weather: refused once the share is used, and a place answered in the last minutes is never counted', async () => {
+    vi.stubGlobal('caches', fakeCaches());
+    const jobs = [], ctx = { waitUntil: (p) => jobs.push(p) };
+    const forecastFn = async () => ({ source: 'test' });
+    let asked = 0;
+    const allow = async () => ++asked <= 1;
+    const url = (lat) => new URL(`https://app.test/api/weather?lat=${lat}&lon=-72.78&top=1100&base=400&tz=UTC`);
+    expect((await weatherResponse(url(44.53), {}, ctx, { forecastFn, allow })).status).toBe(200);
+    await Promise.all(jobs);
+    for (let i = 0; i < 5; i++) expect((await weatherResponse(url(44.53), {}, ctx, { forecastFn, allow })).status).toBe(200);
+    expect(asked).toBe(1);
+    const refused = await weatherResponse(url(45.1), {}, ctx, { forecastFn, allow });
+    expect(refused.status).toBe(429);
+    expect(asked).toBe(2);
+    await weatherResponse(new URL('https://app.test/api/weather?lat=x'), {}, ctx, { forecastFn, allow });
+    expect(asked).toBe(2);
+  });
+
+  it('elevation: a cached answer is never counted', async () => {
+    const c = fakeCaches();
+    vi.stubGlobal('caches', c);
+    c.saved.set('https://elevation.invalid/v1/44.5300/-72.7800', new Response(JSON.stringify({ elevation: 900 })));
+    let asked = 0;
+    const res = await elevationResponse(new URL(`https://app.test${ELEVATION}`), { allow: async () => { asked++; return false; } });
+    expect(res.status).toBe(200);
+    expect(asked).toBe(0);
+  });
+
+  it('a limit store that fails lets weather and elevation through', async () => {
+    vi.stubGlobal('fetch', async () => new Response('down', { status: 500 }));
+    const env = fakeEnv();
+    env.RESORTLOG.get = () => ({ netAllow: async () => { throw new Error('object restarting'); } });
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      expect((await call(env, ELEVATION, '1.2.3.4')).status).toBe(502);
+      expect((await call(env, WEATHER, '1.2.3.4')).status).toBe(502);
+    } finally { log.mockRestore(); }
+  });
 });
 
 describe('the free day without the network secret', () => {
-  it('answers 503 and stores nothing', async () => {
-    const env = { ...fakeEnv(), IP_SALT: undefined, ACCOUNTS: { idFromName: () => 'main', get: () => ({ addUsage: async () => {}, startTrial: () => { throw new Error('store opened'); } }) } };
-    const res = await worker.fetch(new Request('https://app.test/api/trial', { method: 'POST', headers: { 'cf-connecting-ip': '1.2.3.4' } }), env, { waitUntil() {} });
-    expect(res.status).toBe(503);
-    expect(await res.json()).toEqual({ error: 'not_open' });
+  it('still starts, as before', async () => {
+    const started = [];
+    const env = { ...fakeEnv(), IP_SALT: undefined, ACCOUNTS: { idFromName: () => 'main', get: () => ({ addUsage: async () => {}, startTrial: async (s, key) => { started.push(key); return { ok: true }; } }) } };
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const res = await worker.fetch(new Request('https://app.test/api/trial', { method: 'POST', headers: { 'cf-connecting-ip': '1.2.3.4' } }), env, { waitUntil() {} });
+      expect(res.status).toBe(200);
+      expect(started).toHaveLength(1);
+    } finally { log.mockRestore(); }
   });
 });
 

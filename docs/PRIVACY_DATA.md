@@ -126,7 +126,7 @@ Optional, never pre-filled, and not tied to the map-help switch: each answer is 
 - Server (`worker/calibration.js`, table `feedback` in the `ResortLog` Durable Object): `POST /api/feedback` checks the
   mountain is on the server-side resort list (`worker/catalog.js`), the date is a real date within 120 days, the rating is
   1 to 5 and every tag is on the list. It adds to one row per date: five rating counts and a count per tag. Nothing from the
-  request is kept. Rate limit: 20 answers a day per network. The key is a 16-character hash of the network (IPv4 address, or the first 64 bits of an IPv6 address) plus the date plus the Worker secret `IP_SALT` (when unset, a random value each server instance makes for itself and never stores; set it with `npx wrangler secret put IP_SALT -c wrangler.assets.jsonc` so the hashes cannot be guessed from the public date). Limiter rows (`limits` table, `ResortLog` and `Accounts`) are deleted whenever `allow()` runs after their time has passed, so the keys do not pile up; an unused resort keeps its few rows until its next request.
+  request is kept. Rate limit: 20 answers a day per network. The key is a 16-character hash of the network (IPv4 address, or the first 64 bits of an IPv6 address) plus the date plus the Worker secret `IP_SALT` (when unset, a random value each server instance makes for itself and never stores; set it with `npx wrangler secret put IP_SALT -c wrangler.assets.jsonc` so the hashes cannot be guessed from the public date). Limiter rows (`limits` table, `ResortLog` and `Accounts`) are deleted whenever `allow()` runs after their time has passed, so the keys do not pile up; an unused resort keeps its few rows until its next request. The same daily network key is kept for up to an hour (`limits` table of the `_public` `ResortLog`) when a weather, radar or elevation request needs a fresh answer from the outside source, for the hourly limits in `NET_PER_HOUR`.
 - Counts are not public. They are read only through the admin export below, to compare scores with how days skied.
 - Because an answer has no identity it cannot be found or deleted later; the privacy policy says so.
 - Because no key is kept, a person can send twice for one day by reinstalling or clearing data. The rate limit bounds it and
@@ -236,7 +236,7 @@ purchases (plan, dates, Paddle, Apple or Google ids; for a Google Play subscript
 ask Google about renewals; a Google Play purchase Google has not yet accepted as delivered keeps its token, plan and
 deadline, with no account, until confirmed or for at most three days, #316), which renewal date got a reminder email, crew emails. Deleted with the account. Paddle, Apple and Google hold card data, not us.
 Free day (#227): when someone starts their free day, a 16-character hash of their network (IPv4 address, or the first
-64 bits of an IPv6 address, plus `IP_SALT`; no date in it; without `IP_SALT` no free day starts) is kept for 30 days in the `limits` table of
+64 bits of an IPv6 address, plus `IP_SALT` when set; no date in it) is kept for 30 days in the `limits` table of
 `Accounts`, so one network starts at most one free day in 30 days. It is not linked to the account and is deleted when
 its time has passed. The account also stores the normalised address its free day counted against (`trial_key`);
 deleted with the account.
