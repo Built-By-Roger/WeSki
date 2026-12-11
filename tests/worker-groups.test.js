@@ -11,7 +11,7 @@ vi.mock('./static/manifest.js', () => ({ FILES: {} }));
 
 const { default: worker, GroupRoom } = await import('../worker/index.js');
 const { ALPHABET } = await import('../worker/room.js');
-const { ResortLog } = await import('../worker/stores.js');
+const { ResortLog, GROUP_MISSES_ALL_PER_HOUR, NET_PER_HOUR } = await import('../worker/stores.js');
 
 function fakeEnv(groups = { ABCDEF: { code: 'ABCDEF', resort: 'stowe', members: 2 } }) {
   // node:sqlite through require: Vite would strip the node: prefix of an import
@@ -57,6 +57,19 @@ describe('guessing group codes (#223)', () => {
     expect((await call(env, '/api/groups/ABCDEF/ws', '9.9.9.9', { upgrade: 'websocket' })).status).toBe(429);
   });
 
+  it('once codes that find no group pile up across all networks, networks that missed wait; members and new networks do not', async () => {
+    const env = fakeEnv();
+    const per = GROUP_MISSES_PER_HOUR - 1;
+    for (let n = 0; n * per < GROUP_MISSES_ALL_PER_HOUR; n++) {
+      for (let i = 0; i < per; i++) await call(env, '/api/groups/ZZZZZZ', `10.0.${n}.1`);
+    }
+    expect((await call(env, '/api/groups/ABCDEF', '10.0.0.1')).status).toBe(429);
+    expect((await call(env, '/api/groups/ABCDEF/ws', '10.0.0.1', { upgrade: 'websocket' })).status).toBe(429);
+    expect((await call(env, '/api/groups/ABCDEF', '5.6.7.8')).status).toBe(200);
+    expect((await call(env, '/api/groups/ZZZZZZ', '5.6.7.8')).status).toBe(404);
+    expect((await call(env, '/api/groups/ZZZZZZ', '5.6.7.8')).status).toBe(429);
+  });
+
   it('6-character codes keep working, in either case', async () => {
     const env = fakeEnv();
     expect((await call(env, '/api/groups/AbCdEf', '1.2.3.4')).status).toBe(200);
@@ -77,6 +90,29 @@ describe('guessing group codes (#223)', () => {
       expect(made.at(-1)).toBe(code);
     }
     expect((await call(env, `/api/groups/${made[0]}`, '1.2.3.4')).status).toBe(200);
+  });
+});
+
+describe('weather and elevation requests per network', () => {
+  for (const [what, path] of [['weather', '/api/weather?lat=x'], ['elevation', '/api/elevation?lat=x']]) {
+    it(`${what}: a network gets 429 after its hourly share; another network is still answered`, async () => {
+      const env = fakeEnv();
+      for (let i = 0; i < NET_PER_HOUR[what]; i++) expect((await call(env, path, '1.2.3.4')).status).toBe(400);
+      const refused = await call(env, path, '1.2.3.4');
+      expect(refused.status).toBe(429);
+      expect(await refused.json()).toMatchObject({ error: 'too_many' });
+      expect((await call(env, path, '5.6.7.8')).status).toBe(400);
+      expect(env.logs).toContain('_public');
+    });
+  }
+});
+
+describe('the free day without the network secret', () => {
+  it('answers 503 and stores nothing', async () => {
+    const env = { ...fakeEnv(), IP_SALT: undefined, ACCOUNTS: { idFromName: () => 'main', get: () => ({ addUsage: async () => {}, startTrial: () => { throw new Error('store opened'); } }) } };
+    const res = await worker.fetch(new Request('https://app.test/api/trial', { method: 'POST', headers: { 'cf-connecting-ip': '1.2.3.4' } }), env, { waitUntil() {} });
+    expect(res.status).toBe(503);
+    expect(await res.json()).toEqual({ error: 'not_open' });
   });
 });
 

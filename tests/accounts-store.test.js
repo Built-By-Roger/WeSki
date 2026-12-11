@@ -7,7 +7,7 @@ import { deviceName, newSignInEmail, sendRenewalReminders, renewalEmail, purchas
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
-const { Accounts } = await import('../worker/stores.js');
+const { Accounts, SIGN_IN_MAILS } = await import('../worker/stores.js');
 const worker = (await import('../worker/index.js')).default;
 
 // node:sqlite is loaded at run time so the bundler does not try to resolve it
@@ -482,6 +482,20 @@ describe("store reviewers' sign-in (#265)", () => {
     const ok = await tryCode('198.51.100.9', 'net@example.com', code);
     expect(ok.status).toBe(200);
     expect(ok.headers.get('set-cookie')).toContain('sw_session=');
+  });
+  it('sign-in emails to one address are capped per hour and per day, whatever the network', async () => {
+    const a = store();
+    const real = Date.now;
+    let at = real();
+    Date.now = () => at;
+    try {
+      let sent = 0;
+      for (let hour = 0; hour < 4; hour++, at += 3600e3 + 1000) {
+        for (let i = 0; i < SIGN_IN_MAILS.hour + 1; i++) if (await a.startLogin('who@example.com', `net${hour}-${i}`)) sent++;
+      }
+      expect(sent).toBe(SIGN_IN_MAILS.day);
+      expect(await a.startLogin('other@example.com', 'net0-0')).toBeTruthy();
+    } finally { Date.now = real; }
   });
   it('is off without both secrets, with a code that is not 6 digits, and never for an owner account', async () => {
     expect((await store().startLogin('review@example.com', 'ip')).review).toBe(false);
