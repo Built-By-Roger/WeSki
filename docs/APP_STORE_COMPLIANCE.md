@@ -175,8 +175,8 @@ policy ("Children") say plainly that under-13 sharing is not offered yet and why
   section 12, done by hand.
 - Privacy policy: a row for "Reports about a group member" (the email, kept up to 12 months), "offensive words are replaced"
   in public map reports (`unrude` in `worker/evidence.js`), and the family-sharing paragraph under "Children".
-- Apple age rating: **Messaging and Chat Yes**. Meeting-point names are free text that other members read; Apple's
-  definition ("users can directly communicate with one another") fits. The rating stays 4+.
+- Apple age rating: Messaging and Chat stays **No**. The app has no chat or messages; the only text one member types
+  that others see is a display name and a meeting point's name (a label on a pinned place, 60 characters, word-filtered).
 - `docs/STORE_RELEASE.md` said Play target audience "16 and over" in one place; corrected to 13+.
 
 **Texas SB 2420 (found in this pass).** In force since about 4 June 2026, after the Fifth Circuit stayed the December 2025
@@ -186,11 +186,31 @@ Declared Age Range API", handle significant-change consent (PermissionKit) and t
 Google's Play Age Signals API returns signals for Texas accounts created after 28 May 2026. **The app uses neither.** It
 is not an App Review requirement (Apple: "no changes to the App Review process") but it is a legal duty for apps offered
 in Texas, enforced by the Texas Attorney General as a deceptive trade practice. California's Digital Age Assurance Act
-(1 January 2027) asks apps to request the operating system's age signal too; Utah and Louisiana moved to 2027. Simplest
-fix: a Capacitor age-signal plugin (`@capawesome/capacitor-age-signals` or `@capgo/capacitor-age-range`, both wrap
-both stores; free), asked once at launch on iPhone and Android; under 13 sets the same "under" answer as the year-of-
-birth check, other answers skip the question; the year-of-birth check stays for the website and older phones. Needs the
-Declared Age Range capability in Xcode (iOS 26.2 SDK), new iPhone and Android builds, and a line in the privacy policy.
+(1 January 2027) asks apps to request the operating system's age signal too; Utah and Louisiana moved to 2027. 
+
+**Built (Connor chose it on 2026-12-11; same PR, not merged):** `@capawesome/capacitor-age-signals` 0.5.2 (free, MIT,
+wraps Declared Age Range and Play Age Signals; fits Capacitor 8). `window.SkiWithMeAge.check()` in `ios-beta/native.js`
+asks the store at every app start, but only where the store says age assurance is required (so nobody else sees a
+prompt). `src/agesignal.js` reads the range; `storeAgeCheck` in `src/main.js` stores it in the same `ageGate` answer as
+the year-of-birth question (a store's "under 13" always wins; its "13 or over" never reopens an "under"). On "under 13"
+the phone also leaves its group, switches map help off and signs out. Any failure (iOS before 26.2, an old Play Store,
+no entitlement) falls back to the question. Terms 1 and the privacy policy ("Children") say so.
+
+What it does not do, and why that is acceptable for now:
+- **Significant changes.** Texas lets the developer decide what a significant change is; Apple and Google then ask a
+  minor's parent again. Our rule: an update is significant only if it changes the age rating or adds a way for users to
+  reach each other or share more data (for example under-13 family sharing or chat). None is planned before launch, so
+  PermissionKit's significant-change flow is not built yet; build it with the first such change.
+- **Consent revoked by a parent (Apple `RESCIND_CONSENT`).** Apple itself stops the app from opening. Our server accepts
+  the notification (`/api/apple/notifications`) and has nothing tied to the device to delete; the account, if any, stays
+  until deleted.
+- **Age rating of in-app purchases (Texas).** The passes carry the app's 4+ rating; Apple's StoreKit age-rating property is
+  read from App Store Connect, nothing to code.
+
+**Connor's steps (iPhone):** Apple Developer → Certificates, Identifiers & Profiles → Identifiers →
+`app.builtbyroger.skiwithme` → tick **Declared Age Range** → Save; then Profiles → the App Store profile → Edit → Save
+(regenerate) → Download; base64 it and replace the GitHub secret `IOS_PROFILE_BASE64`. Until then the iPhone build signs
+without the entitlement (the workflow prints a warning) and only the year-of-birth question works. Android needs nothing.
 
 ## What leaving countries out does, and does not do
 
@@ -211,9 +231,8 @@ Declared Age Range capability in Xcode (iOS 26.2 SDK), new iPhone and Android bu
 3. **The merged build.** The block, remove, report, word filter and age check exist only in this pull request. Build 721 and the
    live server do not have them. Merge, let the deploy and the new TestFlight build finish, try them on a real phone, then submit.
 4. Call +1 (959) 800-6492 once to check it rings through to you: it is published in the licence and Apple's contact details.
-5. **Texas age signals** (fourth pass): the app does not yet read the App Store's or Google Play's age category. Required
-   by Texas law for apps offered there, not by App Review. Build it before release, or release and add it in the first
-   update knowing the gap.
+5. **Texas age signals** (fourth pass): built in the same PR. Before the iPhone build that is submitted, add the
+   Declared Age Range capability and a new signing profile (steps above), or the iPhone app ships without it.
 
 ## Store set-up
 
@@ -227,7 +246,7 @@ Declared Age Range capability in Xcode (iOS 26.2 SDK), new iPhone and Android bu
 4. App Information → License Agreement → Edit → custom licence agreement → paste all of `docs/APP_STORE_EULA.txt` → apply to all
    countries or regions.
 5. App Information → Age Rating → Edit: Parental Controls No; Age Assurance **Yes** (the app asks the year of birth before groups
-   and accounts); Unrestricted Web Access No; User-Generated Content No; Social Media No; Messaging and Chat **Yes** (fourth pass); Shared Location
+   and accounts); Unrestricted Web Access No; User-Generated Content No; Social Media No; Messaging and Chat No; Shared Location
    **Yes**; Advertising No; every Mature Themes, Medical, Sexuality, Violence and Chance question **None**; Age Rating Override:
    **None**. Result 4+. Do not pick 13+: a parent can still let a child use the map, and the features that need 13 are age-checked.
 6. App Privacy: the table in `docs/STORE_RELEASE.md` (seven types; Name, Precise Location and Other User Content linked; no

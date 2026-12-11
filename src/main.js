@@ -18,6 +18,7 @@ import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 let mapCodeP = null;
 const mapCode = () => (mapCodeP ||= import('./map.js'));
 import { Locator } from './location.js';
+import { mergeAge } from './agesignal.js';
 import { scheme, cls, runColor, runSym, runCss, runName, levelName, classesUsed } from './rating.js';
 import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMatches, panelCount, sortPlaces, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
 import PASSES from './passes.json';
@@ -447,6 +448,7 @@ async function boot() {
       history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
     }
   }
+  const ageChecked = storeAgeCheck().catch(() => {});
   // Straight to the map when rejoining a group (you're mid-ski-day) or when asked to skip.
   const saved = prefs.get('group', null), q = new URLSearchParams(location.search), back = takeReopen();
   if (saved || back || q.has('skip')) {
@@ -454,7 +456,7 @@ async function boot() {
     try {
       await initMap(placeById(want)?.available ? want : 'jay-peak');
       hideSplash();
-      if (saved) joinGroup(saved.code, saved.sharing, true);
+      if (saved) ageChecked.then(() => { if (prefs.get('group', null)) joinGroup(saved.code, saved.sharing, true); });
       if (back?.resort === want) restoreAfterReload(back, acctReady);
     } catch (e) { bootFailed(e); }
     return;
@@ -1362,6 +1364,19 @@ function askLiftWaits() {
 // kept on the phone, never the year; an answer under 13 is remembered so the question cannot simply be answered again.
 const AGE_GATED = new Set(['create-group', 'join-group', 'start-join-go', 'signin-start', 'report-send', 'report-reply', 'fb-send']);
 const AGE_MIN = 13;
+/** Where the law makes the App Store or Google Play share the person's age range (Texas SB 2420; ios-beta/native.js
+ *  sets window.SkiWithMeAge), the store's answer decides ahead of the year-of-birth question. A store's "under 13"
+ *  closes the same features, and stops what this phone was still sending: the group is left, map help switched off and
+ *  the account signed out on this phone. The website has no store signal and keeps the question alone. */
+async function storeAgeCheck() {
+  const store = await window.SkiWithMeAge?.check().catch(() => null);
+  if (!store) return;
+  prefs.set('ageGate', mergeAge(prefs.get('ageGate', null), store));
+  if (store !== 'under') return;
+  prefs.set('contrib', null); prefs.set('contribW', false); prefs.set('group', null);
+  if (S.group) await leaveGroup(false).catch(() => {});
+  if (acct.signedIn()) { await acct.signOut().catch(() => {}); await afterPassChange().catch(() => {}); }
+}
 /** True when the person may go on; otherwise asks (then calls `then` if 13 or over) or explains, and returns false. */
 function ageOk(then) {
   const a = prefs.get('ageGate', null);

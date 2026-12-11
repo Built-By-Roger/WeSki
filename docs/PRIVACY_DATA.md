@@ -252,3 +252,5 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
 - Under 13: the map only, with a parent; the year-of-birth check (`ageOk` in `src/main.js`) keeps accounts, groups and
   anything sent to us closed (COPPA). Location sharing for under-13s needs verified parental consent first: plan in
   issue #331 / draft PR #332. Terms section 1 and the privacy policy's "Children" say so; change them with the feature.
+- Store age signals (Texas SB 2420, `src/agesignal.js`, `ios-beta/native.js`): read only where the store says the law
+  requires it; only "ok" or "under" is kept on the phone, nothing is sent to the server.
