@@ -3,6 +3,7 @@ import { loadResort } from './helpers.js';
 import { Router, suggestMeetingPoint } from '../src/routing.js';
 import { Tracker, ST } from '../src/tracker.js';
 import { pointAlong, lineLength } from '../src/geo.js';
+import { Guide } from '../src/voice.js';
 import { newRoom, applyMessage, publicState, roomInfo, spend, MAX_MEMBERS, MSG_PER_WINDOW, MSG_WINDOW_MS, IDLE_MS, TOUCH_SAVE_MS, touchDue } from '../worker/room.js';
 
 const { resort, geo } = loadResort();
@@ -63,6 +64,52 @@ describe('routing', () => {
     expect(r.ok).toBe(true);
     expect(r.over.length).toBeGreaterThan(0);
     expect(r.overNow).toBe(false);
+  });
+  describe('a run whose pieces are rated differently (#314)', () => {
+    const down = (upper, lower, short = 200) => {
+      const ys = [400, 200, 200 - short], run = (id, t) => ({ id, d: 1, pts: [0, ys[id], 0, ys[id + 1]], ...t });
+      const R = {
+        trails: [run(0, upper), run(1, lower)], lifts: [],
+        graph: {
+          nodes: ys.map((y) => [0, y, y / 2 + 200]),
+          edges: [0, 1].map((r) => ({ a: r, b: r + 1, k: 'p', r, len: ys[r] - ys[r + 1], pts: [0, ys[r], 0, ys[r + 1]] })),
+        },
+      };
+      return new Router(R).route({ node: 0 }, { node: 2 }, { maxDiff: 1, closed: new Set() });
+    };
+    const levels = (r) => r.steps.map((s) => [s.name, s.d, s.over]);
+    it('keeps the warning on an unnamed black piece that follows an unnamed blue one', () => {
+      const r = down({}, { d: 2 });
+      expect(levels(r)).toEqual([['Connector trail', 1, false], ['Connector trail', 2, true]]);
+      expect(r.over).toEqual([r.steps[1]]);
+      expect(r.overNow).toBe(false);
+      const g = new Guide((m) => `${Math.round(m)} metres`), nav = { name: 'Base', route: r };
+      expect(g.update({ ...nav, fresh: true }, 5).join()).not.toContain('Caution');
+      r.steps[0].dist = 20;
+      expect(g.update(nav, 5)).toEqual(['Continue onto Connector trail. Caution: that is above your limit.']);
+    });
+    it('keeps the warning on the harder lower part of a named run, in either order', () => {
+      expect(levels(down({ name: 'Split' }, { name: 'Split', d: 2 }))).toEqual([['Split', 1, false], ['Split', 2, true]]);
+      const hardFirst = down({ name: 'Split', d: 2 }, { name: 'Split' });
+      expect(levels(hardFirst)).toEqual([['Split', 2, true], ['Split', 1, false]]);
+      expect(hardFirst.overNow).toBe(true);
+    });
+    it('counts an unrated guess one level harder than the piece before it', () => {
+      expect(levels(down({ name: 'Split' }, { name: 'Split', u: 1 }))).toEqual([['Split', 1, false], ['Split', 1, true]]);
+    });
+    it('never shows a black piece in the colour of a blue guess it follows', () => {
+      expect(levels(down({ name: 'Split', u: 1 }, { name: 'Split', d: 2 }))).toEqual([['Split', 1, true], ['Split', 2, true]]);
+    });
+    it('keeps a step above the limit even when it is too short to list otherwise', () => {
+      const r = down({ name: 'Split' }, { name: 'Split', d: 2 }, 2);
+      expect(levels(r)).toEqual([['Split', 1, false], ['Split', 2, true]]);
+      expect(r.over).toEqual([r.steps[1]]);
+    });
+    it('still joins pieces of the same level into one step', () => {
+      const r = down({ name: 'Split' }, { name: 'Split' });
+      expect(levels(r)).toEqual([['Split', 1, false]]);
+      expect(r.steps[0].dist).toBeCloseTo(400);
+    });
   });
   it('avoids confirmed closures and reports when limits block the way', () => {
     const from = { node: poi('Tramside Base Lodge').n }, to = { node: poi('Sky Haus Deli').n };
