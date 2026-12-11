@@ -15,7 +15,6 @@ export const MAP_WEBGL_QUIET_MS = 30e3;
 // errors that say nothing useful (another site's script, a browser's own resize warning)
 const NOISE = /^(Script error\.?|ResizeObserver loop (limit exceeded|completed with undelivered notifications)\.?)$/i;
 const FILE_EXT = '(?:m?js|css|json|html?|map|wasm)';
-const EMAIL_FILE = new RegExp(`\\.${FILE_EXT}$`, 'i');
 const linePos = (s) => s.match(/(?::\d+){1,2}$/)?.[0] || '';
 
 /** Remove from a piece of error text anything that could say who or where someone is. */
@@ -23,7 +22,7 @@ export function scrub(text) {
   return String(text ?? '')
     // emails first; a Safari stack line ("draw@index-Ab12.js:3:4") is a function and a file, not an address
     .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, (m, at, s) =>
-      (EMAIL_FILE.test(m) || /^:\d/.test(s.slice(at + m.length)) ? m : '[email]'))
+      (/\.(?:[mc]?js|wasm)$/i.test(m) && /^:\d+(?::\d+)?(?!\d)/.test(s.slice(at + m.length)) ? m : '[email]'))
     // web addresses (and app-local ones) become the file name only, without query or hash
     .replace(/\b(?:https?|wss?|capacitor|file|blob|webkit-masked-url|chrome-extension|moz-extension|safari-web-extension):\/\/[^\s()<>"'`]*/gi, (u) => {
       // keep the ":line:col" a stack line puts after the file, even after a query

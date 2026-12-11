@@ -90,6 +90,10 @@ describe('scrub: nothing that says who or where', () => {
     expect(n.stack).toEqual(['draw@index-BXk3aQ9z.js:12:345', 'global code@map-Zz9Yy8Xx.js:1:2']);
     expect(cleanClientError(n).note.stack).toEqual(['draw@index-BXk3aQ9z.js:12:345', 'global code@map-Zz9Yy8Xx.js:1:2']);
     expect(cleanClientError({ ...n, msg: 'mail zach@example.com or a@b.co' }).note.msg).toBe('mail [email] or [email]');
+    expect(scrub('user@mail.com:5')).toBe('[email]:5');
+    expect(scrub('bob@corp.io:8080')).toBe('[email]:8080');
+    expect(scrub('draw@index-BXk3aQ9z.js:12:345')).toBe('draw@index-BXk3aQ9z.js:12:345');
+    expect(scrub('x@file.js')).toBe('[email]');
   });
 
   it('keeps a few short stack lines and drops the line that repeats the message', () => {
