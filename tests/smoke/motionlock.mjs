@@ -1,7 +1,8 @@
 // Motion lock checks in headless Chrome at iPhone size (run by `npm run smoke`), with the browser's own location
 // moved along Jay Peak the way a phone's GPS would report a skier (positions only, no speed, one a second):
 //  1. Skiing down a run locks the screen within a few seconds, and the lock shows the speed.
-//  2. The SOS button on the lock opens the emergency panel above it.
+//  2. The SOS button on the lock opens the emergency panel above it. Other panels stay behind the lock, and a pop-up
+//     asked for during the lock waits until it unlocks, so the lock's SOS button and slider always work.
 //  3. The slider does nothing until "I'm a passenger" is ticked; then dragging it all the way across unlocks.
 //  4. Skiing again later (after the passenger time) locks again; stopping unlocks it by itself.
 //  5. Riding a chairlift up never locks.
@@ -112,9 +113,35 @@ try {
   await page.waitForTimeout(400);
   const sosTop = await page.evaluate(() => { const r = globalThis.document.querySelector('#sheet').getBoundingClientRect(); const e = globalThis.document.elementFromPoint(r.left + r.width / 2, r.top + 40); return !!e && !!e.closest('#sheet'); });
   if (!sosTop) fail('the emergency panel opened from the lock is not on top of it');
+  if (await page.evaluate(() => !!globalThis.document.querySelector('#sheet').closest('[inert]'))) fail('the emergency panel opened from the lock is inert');
   await shot('sos');
   await page.locator('#sheet [data-act="close-sheet"]').click();
   if (!(await locked())) fail('closing the emergency panel ended the lock');
+
+  // ---- 2b. other panels and pop-ups never cover the lock's own controls
+  const act = (a, extra = {}) => page.evaluate(({ a, extra }) => {
+    const b = globalThis.document.createElement('button');
+    Object.assign(b.dataset, { act: a, ...extra });
+    globalThis.document.body.append(b); b.click(); b.remove();
+  }, { a, extra });
+  await act('tab', { tab: 'more' });
+  await page.waitForTimeout(300);
+  if (!(await page.evaluate(() => !!globalThis.document.querySelector('#sheet').closest('[inert]')))) fail('a panel other than the emergency one is reachable behind the lock');
+  await act('close-sheet');
+  await act('change-resort');
+  await page.waitForTimeout(300);
+  const lockLive = await page.evaluate(() => {
+    const d = globalThis.document, sos = d.querySelector('#mlock [data-act="sos"]');
+    sos.focus();
+    return {
+      modal: !d.querySelector('#modal').classList.contains('hidden'),
+      inert: ['#mlock [data-act="sos"]', '#f-mlock-pass', '#mlock-knob'].filter((s) => d.querySelector(s).closest('[inert]')),
+      focused: d.activeElement === sos,
+    };
+  });
+  if (lockLive.modal) fail('a pop-up opened over the lock');
+  if (lockLive.inert.length) fail(`a pop-up made the lock's controls inert: ${lockLive.inert.join(', ')}`);
+  if (!lockLive.focused) fail('the lock\'s SOS button cannot take the focus while a pop-up waits');
 
   // ---- 3. slider: nothing before the tick, unlock after a full drag
   const box = await page.locator('#mlock-knob').boundingBox(), track = await page.locator('#mlock-slide').boundingBox();
@@ -135,6 +162,12 @@ try {
   await shot('passenger-ticked');
   await drag(track.x + track.width - 10);
   if (await locked()) fail('a full drag after ticking did not unlock');
+  const waited = await page.evaluate(() => {
+    const m = globalThis.document.querySelector('#modal'), shown = !m.classList.contains('hidden');
+    m.querySelector('[data-act="modal-cancel"]')?.click();
+    return shown;
+  });
+  if (!waited) fail('the pop-up asked for during the lock did not show once it unlocked');
   st = await travel(run, 9, { secs: 6, from: 80 });
   if (st.some(Boolean)) fail('locked again during the 10 passenger minutes');
 

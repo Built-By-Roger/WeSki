@@ -6,7 +6,9 @@ import { createRequire } from 'node:module';
 import { deviceName, newSignInEmail, sendRenewalReminders, renewalEmail, purchaseFromEvent, PLANS, GRACE_MS, MAX_SESSIONS, REVOKE_TTL_MS, TRIAL_NETWORK_DAYS } from '../worker/accounts.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
+vi.mock('./static/manifest.js', () => ({ FILES: {} }));
 const { Accounts } = await import('../worker/stores.js');
+const worker = (await import('../worker/index.js')).default;
 
 // node:sqlite is loaded at run time so the bundler does not try to resolve it
 const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite');
@@ -454,6 +456,32 @@ describe("store reviewers' sign-in (#265)", () => {
     expect(other.review).toBe(false);
     expect(other.code).toMatch(/^\d{6}$/);
     expect(await a.finishCode('someone@example.com', '482913', UA.iphone)).toBeNull();
+  });
+  for (const [who, env] of [['an ordinary account', {}], ['the review account', { REVIEW_EMAIL: 'many@example.com', REVIEW_CODE: '482913' }]]) {
+    it(`${who}: codes sent all at once are counted one by one, and the fifth wrong one ends the code`, async () => {
+      const a = withEnv(env);
+      const { code } = await a.startLogin('many@example.com', 'ip');
+      const wrong = code === '000000' ? '000001' : '000000';
+      const out = await Promise.all([...Array(49).fill(wrong), code].map((c) => a.finishCode('many@example.com', c, UA.iphone)));
+      expect(out.every((r) => r === null)).toBe(true);
+      expect(a.one('SELECT n FROM limits WHERE k = ?', 'codefail:many@example.com').n).toBe(5);
+      expect(a.rows('SELECT 1 FROM logins WHERE email = ?', 'many@example.com')).toEqual([]);
+      expect(await a.finishCode('many@example.com', code, UA.iphone)).toBeNull();
+    });
+  }
+  it('a network may try 30 codes an hour: the next is answered 429, another network is not held up', async () => {
+    const a = store();
+    const env = { ACCOUNTS: { idFromName: () => 'main', get: () => a } };
+    const tryCode = (ip, email, code) => worker.fetch(new Request('https://app.test/api/auth/code', {
+      method: 'POST', headers: { 'cf-connecting-ip': ip }, body: JSON.stringify({ email, code }),
+    }), env, { waitUntil() {} });
+    const { code } = await a.startLogin('net@example.com', 'ip');
+    const tries = await Promise.all(Array.from({ length: 31 }, (_, i) => tryCode('203.0.113.7', `n${i}@example.com`, '123456')));
+    expect(tries.map((r) => r.status)).toEqual([...Array(30).fill(401), 429]);
+    expect((await tryCode('203.0.113.7', 'net@example.com', code)).status).toBe(429);
+    const ok = await tryCode('198.51.100.9', 'net@example.com', code);
+    expect(ok.status).toBe(200);
+    expect(ok.headers.get('set-cookie')).toContain('sw_session=');
   });
   it('is off without both secrets, with a code that is not 6 digits, and never for an owner account', async () => {
     expect((await store().startLogin('review@example.com', 'ip')).review).toBe(false);

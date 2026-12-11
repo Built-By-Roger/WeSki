@@ -224,7 +224,7 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
    signing key (the default) → upload the `.aab` → add testers' Google emails → share the opt-in link and install from
    the Play Store on an Android phone. Internal testing needs no review.
 5. **App content** (Policy → App content): privacy policy address, App access (the reviewers' sign-in above), Ads: no,
-   content rating, target audience 16 and over (not children), Data safety (the table above), and the location declaration:
+   content rating, target audience 13-15, 16-17 and 18 and over (not children; see "Age rating and content"), Data safety (the table above), and the location declaration:
    the app uses location in a foreground service during a ski session; Google asks for a short video showing it.
 6. **Store listing:** the text and pictures above.
 7. **Passes.** Google only lets products be created after a file with billing in it has been uploaded (step 4), and
