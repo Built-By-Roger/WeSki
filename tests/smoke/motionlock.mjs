@@ -62,6 +62,7 @@ try {
   const termsV = readFileSync('src/main.js', 'utf8').match(/TERMS_V = '([^']+)'/)[1];
   await context.addInitScript((termsV) => {
     localStorage.setItem('weski:installSeen', 'true');
+    localStorage.setItem('weski:ageGate', '"ok"'); // the year-of-birth question (13+) already answered
     localStorage.setItem('weski:consent', JSON.stringify({ v: termsV, at: Date.now() }));
     localStorage.setItem('weski:trackNoteOff', 'true');
     localStorage.setItem('weski:contribAsked', 'true');
