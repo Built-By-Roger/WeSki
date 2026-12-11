@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { loadResort } from './helpers.js';
+import { loadResort, mapsMissing } from './helpers.js';
 import { Router } from '../src/routing.js';
 
 const index = JSON.parse(readFileSync('public/data/index.json', 'utf8'));
@@ -15,7 +15,18 @@ describe('every built resort', () => {
     expect([...ids].sort()).toEqual(configs.filter((c) => !c.hold).map((c) => c.id).sort());
   });
   // resorts kept in R2 are only checked where they have been downloaded (node tools/maps_r2.mjs pull --all)
-  for (const entry of index.filter((e) => existsSync(`public/data/${e.id}/resort.json`))) {
+  const onDisk = index.filter((e) => existsSync(`public/data/${e.id}/resort.json`));
+  it('the maps are downloaded, so every mountain is tested (#321)', () => {
+    const notice = mapsMissing(onDisk.length, index.length);
+    if (notice) console.warn(`\n*** ${notice} ***\n`);
+  });
+  it('missing maps fail in CI and only warn on a laptop or with WESKI_NO_MAPS=1', () => {
+    expect(() => mapsMissing(1, 211, { CI: 'true' })).toThrow('maps not downloaded: run node tools/maps_r2.mjs pull --all');
+    expect(mapsMissing(1, 211, { CI: 'true', WESKI_NO_MAPS: '1' })).toMatch(/NOT tested/);
+    expect(mapsMissing(1, 211, {})).toMatch(/NOT tested/);
+    expect(mapsMissing(200, 211, { CI: 'true' })).toBe(null);
+  });
+  for (const entry of onDisk) {
     // big areas (Courchevel – Méribel, Tignes) take several seconds on a busy machine. Vitest 2 never stopped a
     // test that runs without pausing; newer Vitest does at 5 s, so these get 60 s.
     it(`${entry.name}: data is sane and every lift end can be reached from every other`, { timeout: 60000 }, () => {
