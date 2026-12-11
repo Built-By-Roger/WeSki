@@ -2,7 +2,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { CONFIDENCE, scoreProblems, groupReports, ageWeight, offRunNear, thingKeys, ratingVotes, votesText } from '../worker/confidence.js';
 import { isKnownResort, buildDigest, sendMail, runDigest, digestConfig, DIGEST_INDEX, DIGEST_CRON, appLink, RESEND_URL } from '../worker/digest.js';
-import { cleanReport, publicTotals } from '../worker/evidence.js';
+import { cleanReport, cleanSummary, addSummary, publicTotals, runCounts, hasRunCounts, MAX_BUILDS } from '../worker/evidence.js';
 import { createRequire } from 'node:module';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
@@ -560,5 +560,52 @@ describe('scoring reads the newest reports (#211)', () => {
     expect(got).toHaveLength(5000);
     expect(Math.max(...got.map((r) => r.id))).toBe(5100);
     expect(Math.min(...got.map((r) => r.id))).toBe(101);
+  });
+});
+
+describe('run counts are kept per map build: a rebuild renumbers the runs (#326)', () => {
+  const OLD = 'a'.repeat(12), NEW = 'b'.repeat(12);
+  const skied = (t, build, run, n) => { for (let i = 0; i < n; i++) addSummary(t, { build, runs: new Set([run]), cells: new Set() }); return t; };
+  const heat = publicTotals(skied({ days: 0, old: 0, runs: {}, cells: {} }, OLD, 7, 80));
+
+  it('the phone\'s stamp is kept on a summary and a report, and anything else is dropped', () => {
+    const body = { resort: 'stowe', key: '0'.repeat(32), day: '2026-11-20', runs: [7], cells: [] };
+    expect(cleanSummary({ ...body, build: NEW }).build).toBe(NEW);
+    expect(cleanSummary({ ...body, build: '<script>' }).build).toBe('');
+    expect(cleanSummary(body).build).toBe('');
+    expect(cleanReport({ resort: 'stowe', kind: 'not_real', x: 1, y: 2, run: 7, build: NEW }).report.build).toBe(NEW);
+    expect(cleanReport({ resort: 'stowe', kind: 'not_real', x: 1, y: 2, run: 7 }).report.build).toBe('');
+  });
+
+  it('a run number on the new map never reads the old map\'s count', () => {
+    expect(runCounts(heat, OLD)).toEqual({ days: 80, runs: { 7: 80 } });
+    expect(runCounts(heat, NEW)).toEqual({ days: 0, runs: {} });
+    expect(runCounts(heat)).toEqual({ days: 0, runs: {} });
+    expect(heat.days).toBe(80);
+    expect([hasRunCounts(heat), hasRunCounts({ runs: { 1: 5 } }), hasRunCounts(publicTotals({ days: 3, runs: {}, cells: {} })), hasRunCounts(null)]).toEqual([true, true, false, false]);
+    const before = scoreProblems([rep({ dev: 'a', run: 7, build: OLD })], heat, NOW)[0];
+    expect(before.parts.gps).toBe(CONFIDENCE.skiedPoints);
+    const after = scoreProblems([rep({ dev: 'a', run: 7, build: NEW })], heat, NOW)[0];
+    expect(after).toMatchObject({ build: NEW, runs: [7], parts: { gps: 0 } });
+    expect(after.why.join(' ')).toMatch(/too few ski days/);
+  });
+
+  it('"nobody skis it" needs enough ski days on the same build, not at the mountain in all', () => {
+    const both = publicTotals(skied(skied({ days: 0, old: 0, runs: {}, cells: {} }, OLD, 8, 80), NEW, 8, CONFIDENCE.absenceMinDays));
+    expect(scoreProblems([rep({ dev: 'a', run: 7, build: NEW })], both, NOW)[0].parts.gps).toBe(CONFIDENCE.absencePoints);
+    expect(scoreProblems([rep({ dev: 'a', run: 7, build: 'c'.repeat(12) })], both, NOW)[0].parts.gps).toBe(0);
+  });
+
+  it('reports from two builds use the newest report\'s run number only', () => {
+    const p = scoreProblems([rep({ dev: 'a', ref: '500', run: 7, build: OLD, at: NOW - 3 * DAY }), rep({ dev: 'b', ref: '500', run: 9, build: NEW })], heat, NOW)[0];
+    expect(p).toMatchObject({ build: NEW, runs: [9] });
+  });
+
+  it('counts sent without a stamp stay apart, and made-up stamps cannot grow the store without end', () => {
+    const t = skied(skied({ days: 0, old: 0, runs: {}, cells: {} }, '', 3, 6), OLD, 3, 9);
+    expect(publicTotals(t)).toMatchObject({ days: 15, runs: { 3: 6 }, builds: { '': { days: 6, runs: { 3: 6 } }, [OLD]: { days: 9, runs: { 3: 9 } } } });
+    for (let i = 0; i < 3 * MAX_BUILDS; i++) skied(t, String(i).padStart(12, '0'), 3, 1);
+    expect(Object.keys(t.builds)).toHaveLength(MAX_BUILDS);
+    expect(t.builds[OLD].days).toBe(9);
   });
 });

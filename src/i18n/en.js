@@ -1325,4 +1325,5 @@ export default {
   1823: "OK",
   1824: "Ask a parent or guardian",
   1825: "Accounts, groups and sending things to SkiWithMe are for people 13 and over. You can still look at the map with a parent or guardian.",
+  1826: "Part of this day's forecast is missing.",
 };

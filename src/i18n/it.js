@@ -818,4 +818,5 @@ export default {
   1823: "OK",
   1824: "Chiedi a un genitore o tutore",
   1825: "Account, gruppi e invio di dati a SkiWithMe sono per chi ha almeno 13 anni. Puoi comunque guardare la mappa con un genitore o tutore.",
+  1826: "Manca una parte delle previsioni di questo giorno.",
 };

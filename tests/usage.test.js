@@ -245,6 +245,22 @@ describe('the Worker\'s own count', () => {
     expect(flush(env, null, { now: t0 + 61e3 })).toEqual({ 'req:map': 2 });
     expect(sent).toHaveLength(2);
   });
+  it('keeps the counts when the write fails and sends them with the next one (#326)', async () => {
+    const sent = [], jobs = [];
+    let fail = true;
+    const env = { ACCOUNTS: { idFromName: (n) => n, get: () => ({ addUsage: async (day, b) => { if (fail) throw new Error('busy'); sent.push(b); } }) } };
+    const ctx = { waitUntil: (p) => jobs.push(p) };
+    count('req:status', 3);
+    expect(flush(env, ctx, { force: true })).toMatchObject({ 'req:status': 3 });
+    await Promise.all(jobs);
+    expect(sent).toEqual([]);
+    fail = false;
+    count('req:status');
+    expect(flush(env, ctx, { force: true })).toMatchObject({ 'req:status': 4 });
+    await Promise.all(jobs);
+    expect(sent).toHaveLength(1);
+    expect(flush(env, ctx, { force: true })).toBe(null);
+  });
   const store = { usage: async (since) => ({ '2026-11-22': { 'req:map': 3 } }) };
   const env = (more) => ({ ACCOUNTS: { idFromName: (n) => n, get: () => store }, ...more });
   const req = (key, init = {}) => new Request('https://x/api/admin/usage', { ...init, headers: key ? { 'x-admin-key': key } : {} });

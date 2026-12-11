@@ -818,4 +818,5 @@ export default {
   1823: "OK",
   1824: "Demande à un parent ou tuteur",
   1825: "Les comptes, les groupes et l’envoi d’informations à SkiWithMe sont réservés aux 13 ans et plus. Tu peux toujours regarder la carte avec un parent ou tuteur.",
+  1826: "Une partie des prévisions de ce jour est manquante.",
 };

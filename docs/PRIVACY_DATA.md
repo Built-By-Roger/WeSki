@@ -29,8 +29,10 @@ On the phone (`flushContrib` in `src/main.js`, `daySummary` and `contribBody` in
 - Squares skied on the shown runs (going downhill, same rules) are counted too, and only the count is sent (`on`, added
   2026-11-24 for #112): which squares they were never leaves the phone. It lets the server say what share of the skiing
   was on the drawn runs.
-- Body: `{resort, key (random 128 bits, new each upload), day, runs: [ids], cells: [[i, j]], on: number}`. No times or
-  order.
+- Body: `{resort, key (random 128 bits, new each upload), day, build, runs: [ids], cells: [[i, j]], on: number}`. No
+  times or order. `build` is the stamp of the map the phone holds (the same for everyone with that map; it says nothing
+  about the skier): run ids change when a mountain is rebuilt, so the server keeps run counts apart per build and never
+  reads one build's count for another build's run (#326). A map-mistake report about a run carries the same stamp.
 
 On the server (`ResortLog` Durable Object, one per resort, `worker/stores.js`; rules in `worker/evidence.js`):
 - `seen`: upload keys, deleted after 3 days (drops a retried duplicate).
@@ -72,7 +74,7 @@ counts, since repeat visits add to the same squares.
   of the lift line or within 35 m of it is exempt (Stowe's gondola barn; checked on all 3,354 lifts: none has its
   loading point inside an excluded building). Not caught: singles or ski-school lanes, and someone who drifts forward
   with the line while not really queueing.
-- **Sent** with the day-after summary as `waits`: rows of `[lift, whole minutes, hour of day 0-23]`, at most 80. The
+- **Sent** with the day-after summary as `waits`: rows of `[lift, whole minutes, hour of day 0-23 on the mountain's clock]`, at most 80. The
   lift is its OpenStreetMap id (or its name where it has none). No clock time finer than the hour, no order, no place.
 - **On the server** (`cleanSummary`, `addSummary` in `worker/evidence.js`; `addWaits`, `publicWaits` in `src/waits.js`;
   the `waits` bucket of `ResortLog`): a ski day counts once per lift and once per lift-and-hour (weekday and weekend

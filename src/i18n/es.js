@@ -818,4 +818,5 @@ export default {
   1823: "OK",
   1824: "Pregunta a tu madre, padre o tutor",
   1825: "Las cuentas, los grupos y el envío de datos a SkiWithMe son para mayores de 13 años. Puedes seguir viendo el mapa con tu madre, padre o tutor.",
+  1826: "Falta parte del pronóstico de este día.",
 };
