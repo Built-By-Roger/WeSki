@@ -15,9 +15,63 @@ permissions:
   contents: read
 
 jobs:
-  deploy:
+  # The code check and the browser smoke tests, run as the "Checks" workflow runs them on pull requests, so a change
+  # that reaches main another way (a Map Studio publish, an admin merge) is not deployed on the unit tests alone (#321).
+  lint-and-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 45   # room for slower map downloads when the API asks us to wait
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build:assets
+        env:
+          VITE_TEST_TOOLS: '1'
+      - name: Remember the downloaded browser
+        id: browser-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Download Chrome and the system pieces it needs
+        if: steps.browser-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Install only the system pieces (Chrome itself came from the cache)
+        if: steps.browser-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      - run: npm run smoke
+      - name: Keep a screenshot of the failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-test-screenshot
+          path: smoke-output/
+          if-no-files-found: ignore
+
+  # The iPhone build's text replacements still match the app, as the "ios-prepare" check does. A job of its own:
+  # prepare.mjs rewrites src/ in place, so it cannot share the smoke test's checkout.
+  ios-prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm ci --prefix ios-beta --no-audit --no-fund
+      - run: node ios-beta/prepare.mjs
+      - run: npm run build:assets
+
+  deploy:
+    needs: [lint-and-smoke, ios-prepare]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60   # room for a full map download when nothing was kept and the API asks us to wait
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -27,11 +81,33 @@ jobs:
       - run: npm ci
       # maps kept in Cloudflare R2 are downloaded so the tests check every mountain. A failed download stops the
       # deploy: without the maps their tests would be skipped quietly and an untested release could go live (#215).
+      # The maps are kept between runs; a cache saved here, on main, is the one every pull request's "Checks" starts from.
+      # The same steps are in checks.yml; keep them identical.
+      - name: Put back the maps kept from an earlier run
+        id: maps-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            public/data/*/*
+            !public/data/jay-peak/*
+          key: r2-maps-v1-${{ github.run_id }}
+          restore-keys: r2-maps-v1-
       - name: Download maps from R2
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: node tools/maps_r2.mjs pull --all
+        run: |
+          git checkout -- public/data
+          node tools/maps_r2.mjs pull --all
+          du -sh public/data
+      - name: Keep the maps for the next run (only when R2 changed)
+        if: steps.maps-cache.outputs.cache-matched-key != format('r2-maps-v1-{0}', hashFiles('public/data/*/r2.etags.json'))
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            public/data/*/*
+            !public/data/jay-peak/*
+          key: r2-maps-v1-${{ hashFiles('public/data/*/r2.etags.json') }}
       - run: npm test
       # the app build leaves R2 maps out: the Worker serves them from the bucket
       - run: node tools/maps_r2.mjs drop
