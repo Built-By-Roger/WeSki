@@ -15,7 +15,7 @@ import { KIND_NAMES, ratingName } from './confidence.js';
 import { findGaps, placeText } from './mapgaps.js';
 import { suggestFixes, photoSource } from './mapfixes.js';
 import { inR2 } from './maps.js';
-import { K_ANON } from './evidence.js';
+import { K_ANON, hasRunCounts } from './evidence.js';
 import { CLIENT_ERRORS, KEEP_DAYS as ERROR_KEEP_DAYS } from './clienterrors.js';
 import places from '../public/data/index.json';
 
@@ -287,10 +287,10 @@ export async function runDigest(env, log, now = Date.now(), send = sendMail, get
     // one mountain that cannot be read (a store error, a bug in scoring) is skipped and stays due for tomorrow;
     // it must never stop the email for every other mountain (#211)
     try {
-      const part = { resort: id, ...(await log(env, id).digestPart(now)) };
+      const part = { resort: id, ...(await log(env, id).digestPart(now, id)) };
       const h = part.heat;
       // the map is needed only when map help has published something there
-      const map = h && (Object.keys(h.cells || {}).length || Object.keys(h.runs || {}).length) ? await getMap(env, id) : null;
+      const map = h && (Object.keys(h.cells || {}).length || hasRunCounts(h)) ? await getMap(env, id) : null;
       part.mapHelp = mapHelpPart(id, h, map, part.problems, now);
       delete part.heat;
       parts.push(part);

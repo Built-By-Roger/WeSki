@@ -1,6 +1,7 @@
 // The Worker's own rough daily count of what it serves and fetches, for the usage alerts (docs/USAGE_ALERTS.md).
 // Counts are kept in memory and written to the Accounts Durable Object at most once a minute per Worker copy, so the
-// count itself adds very few Durable Object requests. A copy that is shut down loses its last minute: the count is a
+// count itself adds very few Durable Object requests. A write that fails is put back and sent with the next one. A copy
+// that is shut down loses its last minute: the count is a
 // guide next to Cloudflare's own analytics, not a bill.
 import { sendMail } from './digest.js';
 import { sameSecret } from './calibration.js';
@@ -39,7 +40,8 @@ export function flush(env, ctx, { now = Date.now(), force = false } = {}) {
   pending = 0;
   last = now;
   const day = new Date(now).toISOString().slice(0, 10);
-  const p = env.ACCOUNTS.get(env.ACCOUNTS.idFromName('main')).addUsage(day, batch).catch(() => {});
+  // a save that worked but whose reply was lost is put back and counted twice: an over-count beats a lost count
+  const p = env.ACCOUNTS.get(env.ACCOUNTS.idFromName('main')).addUsage(day, batch).catch(() => { for (const [key, n] of Object.entries(batch)) count(key, n); });
   ctx?.waitUntil?.(p);
   return batch;
 }

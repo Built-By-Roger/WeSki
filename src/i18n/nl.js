@@ -831,4 +831,5 @@ export default {
   1836: "Voorwaarden, privacy en Over",
   1837: "Berglijst groter maken",
   1838: "Berglijst kleiner maken",
+  1839: "Een deel van de verwachting voor deze dag ontbreekt.",
 };

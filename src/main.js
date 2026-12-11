@@ -1720,7 +1720,7 @@ function setClosures(set, share = true) {
 const fitGroupOn = () => prefs.get('fitGroup', true);
 const groupSize = () => (S.group && fitGroupOn() ? S.group.state?.members.length || 1 : 1);
 const routeOpts = () => {
-  const w = S.resort && S.waitsPub ? currentWaits(S.waitsPub, S.resort.lifts) : {};
+  const w = S.resort && S.waitsPub ? currentWaits(S.waitsPub, S.resort.lifts, new Date(), S.place?.tz) : {};
   return { maxDiff: S.maxDiff, closed: S.closures, tol: S.uphill, unofficial: S.unofficial, waits: w.waits, live: w.live, group: groupSize() };
 };
 
@@ -2727,7 +2727,7 @@ function reportExtras(p, on) {
   const me = S.me;
   // a simulated position (Appearance & advanced) says nothing about where the reporter is
   if (me && !S.testMode && me.inBounds && Number.isFinite(me.x) && Date.now() - (me.t || 0) < 600000) out.near = Math.round(Math.hypot(me.x - p.x, me.y - p.y) / 10) * 10;
-  if (on && Number.isInteger(on.t.id)) out.run = on.t.id;
+  if (on && Number.isInteger(on.t.id)) Object.assign(out, { run: on.t.id, build: S.resort.build });
   try { const [lat, lon] = S.geo.toLatLon(p.x, p.y); if (Number.isFinite(lat) && Number.isFinite(lon)) Object.assign(out, { lat, lon }); } catch { /* no projection */ }
   return out;
 }
@@ -2885,11 +2885,11 @@ async function flushContrib() {
     for (const s of list) daySummary(s.points, deps, runs, cells, onCells);
     // lift waits: only with "Include lift waits" on, and only from days skied after it was switched on
     const wsince = prefs.get('contribW', null);
-    const waits = wsince ? waitRows(list.filter((s) => s.start >= wsince).flatMap((s) => liftWaits(s.points, S.resort.lifts, S.resort.buildings))) : [];
+    const waits = wsince ? waitRows(list.filter((s) => s.start >= wsince).flatMap((s) => liftWaits(s.points, S.resort.lifts, S.resort.buildings)), S.place.tz) : [];
     const key = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
     // on: how many 20 m squares on the shown runs were skied (a count only, never which squares), so the server can
     // tell what share of the skiing was on the drawn runs (#112)
-    const body = contribBody(S.place.id, key, day, runs, cells, onCells);
+    const body = contribBody(S.place.id, key, day, runs, cells, onCells, S.resort.build);
     if (waits.length) body.waits = waits;
     const r = await fetch('/api/contrib', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
     if (!r || (!r.ok && r.status !== 400)) return;            // offline or busy: try again next time
@@ -3123,7 +3123,7 @@ function sheetSteps() {
 // ---------- weather
 const tempU = (c) => (imp() ? Math.round(c * 1.8 + 32) : Math.round(c));
 const fmtTemp = (c) => `${tempU(c)}°`;
-const fmtWind = (ms) => `${Math.round(imp() ? ms * 2.23694 : ms * 3.6)}`;
+const fmtWind = (ms) => (ms == null ? '–' : `${Math.round(imp() ? ms * 2.23694 : ms * 3.6)}`);
 const fmtSnow = (cm) => (imp() ? `${cm / 2.54 < 0.95 && cm > 0.2 ? '<1' : Math.round(cm / 2.54)} in` : `${cm < 0.95 && cm > 0.2 ? '<1' : Math.round(cm)} cm`);
 const compass = (deg) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(deg / 45) % 8];
 const hourLabel = (iso) => { const h = +iso.slice(11, 13); return `${h % 12 || 12}${h < 12 ? 'a' : 'p'}`; };
@@ -3166,7 +3166,7 @@ function sheetWeather() {
   const s = atBase ? base : summit, other = atBase ? summit : base, where = atBase ? 'base' : 'summit';
   const c = s.current, d = s.daily, h = s.hourly, hi = hourIndex(s);
   const [label, glyph] = describeCode(c.weather_code);
-  const day = (i) => ({ snow: d.snowfall_sum[i] || 0, rain: d.rain_sum[i] || 0, gust: d.wind_gusts_10m_max[i] || 0, feelsMin: d.apparent_temperature_min[i], tMax: d.temperature_2m_max[i], tMin: d.temperature_2m_min[i] });
+  const day = (i) => ({ snow: d.snowfall_sum[i], rain: d.rain_sum[i], gust: d.wind_gusts_10m_max[i], feelsMin: d.apparent_temperature_min[i], tMax: d.temperature_2m_max[i], tMin: d.temperature_2m_min[i] });
   const vis = h.visibility?.[hi], frz = h.freezing_level_height?.[hi];
   const next24 = h.snowfall.slice(hi, hi + 24).reduce((n, v) => n + (v || 0), 0);
   const cbox = (v, l) => `<div class="box cap"><b>${v}</b><span>${l}</span></div>`;

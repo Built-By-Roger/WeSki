@@ -831,4 +831,5 @@ export default {
   1836: "Nutzungsbedingungen, Datenschutz und Über uns",
   1837: "Bergliste vergrößern",
   1838: "Bergliste verkleinern",
+  1839: "Ein Teil der Vorhersage für diesen Tag fehlt.",
 };

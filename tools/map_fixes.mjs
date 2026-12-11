@@ -27,6 +27,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { findGaps, GAPS } from '../worker/mapgaps.js';
 import { suggestFixes, photoAgrees, photoSource, seasonSince, FIXES } from '../worker/mapfixes.js';
 import { KIND_NAMES } from '../worker/confidence.js';
+import { hasRunCounts } from '../worker/evidence.js';
 
 const run = promisify(execFile);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -169,7 +170,7 @@ async function one(id, opt, index) {
   const probs = await getJson(`${opt.server}/api/reports/${id}/problems`).catch(() => null);
   const problems = probs?.problems || [];
   if (!heat) { console.log(`${id}: no answer from ${opt.server}`); return null; }
-  const hasCells = Object.keys(heat.cells || {}).length || Object.keys(heat.runs || {}).length;
+  const hasCells = Object.keys(heat.cells || {}).length || hasRunCounts(heat);
   if (!heat.days && !problems.length) { if (!opt.quiet) console.log(`${id}: no map help and no problems yet`); return null; }
   // the live map: its run numbers are the ones the phones used
   let map = null;

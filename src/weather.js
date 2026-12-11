@@ -103,6 +103,8 @@ export function skiNotes(day, cur, fmtSnow = (cm) => `${Math.round(cm)} cm`) {
   if (day.tMax >= 3 && day.tMin <= -2) notes.push(['warn', 'Freeze–thaw: firm early, softening later.']);
   else if (day.tMin >= 2) notes.push(['warn', 'Above freezing all day: soft, spring-like snow.']);
   if (cur && cur.vis != null && cur.vis < 1000) notes.push(['warn', 'Low visibility: stick to tree-lined trails.']);
+  const unknown = [day.snow, day.rain, day.gust, day.feelsMin, day.tMax, day.tMin].some((v) => v == null);
+  if (unknown) notes.push(['warn', 'Part of this day\'s forecast is missing.']);
   if (!notes.length) notes.push(['good', 'No weather concerns for skiing.']);
   return notes;
 }

@@ -1338,4 +1338,5 @@ export default {
   1836: "Terms, privacy and About pages",
   1837: "Make the mountain list bigger",
   1838: "Make the mountain list smaller",
+  1839: "Part of this day's forecast is missing.",
 };

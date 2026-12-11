@@ -26,15 +26,15 @@ describe('public report lists: place to about 20 m, time to the day', () => {
   const at = Date.UTC(2026, 11, 3, 14, 37, 12, 345);
   const report = { resort: 'stowe', kind: 'missing', x: 1234, y: 5678, ref: '', name: 'Hidden Glade', text: '', at, dev: 'aa', near: 12, run: null, lat: 44.531234, lon: -72.781299, should: null, scale: null, about: null };
 
-  it('the store publishes rounded values and the daily email still gets the exact ones', () => {
+  it('the store publishes rounded values and the daily email still gets the exact ones', async () => {
     const log = realLog();
     log.addReport(report, 'net');
     const [pub] = log.reports();
     expect(pub).toMatchObject({ x: 1240, y: 5680, lat: 44.5312, lon: -72.7812, at: Date.UTC(2026, 11, 3) });
     expect(pub.dev).toBeUndefined();
-    const [prob] = log.problems(at + 1000).problems;
+    const [prob] = (await log.problems('stowe', at + 1000)).problems;
     expect(prob).toMatchObject({ x: 1240, y: 5680, lat: 44.5312, lon: -72.7812, latest: Date.UTC(2026, 11, 3) });
-    const part = log.digestPart(at + 1000);
+    const part = await log.digestPart(at + 1000, 'stowe');
     expect(part.reports[0]).toMatchObject({ x: 1234, y: 5678, lat: 44.531234, lon: -72.781299, at });
     expect(part.problems[0]).toMatchObject({ lat: 44.531234, latest: at });
   });
