@@ -1,15 +1,15 @@
 // Group-code lookups and connections are limited per network (#223). The Worker's real fetch handler, a real ResortLog
 // store on SQLite for the counts, and a stand-in group room.
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { createRequire } from 'node:module';
-import { GROUP_MISSES_PER_HOUR } from '../worker/room.js';
+import { GROUP_MISSES_PER_HOUR, SAVE_MS, SEND_MS, IDLE_MS } from '../worker/room.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 // worker/static/manifest.js is written by the build (tools/embed.mjs) and is not in git; the Worker only needs it
 // for static files, which these tests do not ask for. The raw id is what the import resolves to when the file is missing.
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
 
-const { default: worker } = await import('../worker/index.js');
+const { default: worker, GroupRoom } = await import('../worker/index.js');
 const { ALPHABET } = await import('../worker/room.js');
 const { ResortLog } = await import('../worker/stores.js');
 
@@ -77,5 +77,115 @@ describe('guessing group codes (#223)', () => {
       expect(made.at(-1)).toBe(code);
     }
     expect((await call(env, `/api/groups/${made[0]}`, '1.2.3.4')).status).toBe(200);
+  });
+});
+
+// The group's own room (#318): a stand-in for Cloudflare's storage, alarm and sockets, with vitest's clock driving
+// Date.now and the room's timers.
+function fakeRoom() {
+  const stored = new Map(), sockets = [], log = { puts: 0, alarm: null };
+  const ctx = {
+    storage: {
+      get: async (k) => structuredClone(stored.get(k)),
+      put: async (k, v) => { log.puts++; stored.set(k, structuredClone(v)); },
+      setAlarm: async (t) => { log.alarm = t; },
+      deleteAll: async () => stored.clear(),
+    },
+    getWebSockets: () => sockets.filter((s) => !s.closed),
+  };
+  const join = async (room, n) => {
+    let att = null;
+    const ws = { got: [], closed: false, send(m) { this.got.push(JSON.parse(m)); }, close() { this.closed = true; }, serializeAttachment: (a) => { att = a; }, deserializeAttachment: () => att };
+    sockets.push(ws);
+    ws.say = (msg) => room.webSocketMessage(ws, JSON.stringify(msg));
+    await ws.say({ t: 'hello', id: `member-000${n}`, name: `P${n}` });
+    await ws.say({ t: 'share', on: true });
+    return ws;
+  };
+  return { ctx, stored, log, join, wake: () => new GroupRoom(ctx, {}) };
+}
+const states = (ws) => ws.got.filter((m) => m.t === 'state');
+
+describe('group room: saving and sending positions (#318)', () => {
+  beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(1_000_000); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('positions are stored at most once a minute; everything else at once', async () => {
+    const f = fakeRoom(), room = f.wake();
+    await room.create('ABCDEF');
+    const a = await f.join(room, 1);
+    const before = f.log.puts;
+    for (let i = 0; i < 30; i++) { await vi.advanceTimersByTimeAsync(4000); await a.say({ t: 'pos', lat: 44 + i / 1000, lon: -72 }); }
+    expect(f.log.puts - before).toBeLessThanOrEqual(3);                            // two minutes of positions
+    expect(room.room.members['member-0001'].pos.lat).toBeCloseTo(44.029);          // memory has the newest
+    await vi.advanceTimersByTimeAsync(SAVE_MS);                                    // no more messages: the timer stores it
+    expect(f.stored.get('room').members['member-0001'].pos.lat).toBeCloseTo(44.029);
+    const n = f.log.puts;
+    await a.say({ t: 'meet', point: { lat: 44, lon: -72, name: 'Lodge' } });
+    expect(f.log.puts).toBe(n + 1);
+    expect(f.stored.get('room').meet.name).toBe('Lodge');
+  });
+
+  it('a restarted room has lost at most a minute of positions', async () => {
+    const f = fakeRoom(), room = f.wake();
+    await room.create('ABCDEF');
+    const a = await f.join(room, 1);
+    await a.say({ t: 'pos', lat: 44, lon: -72 });
+    await vi.advanceTimersByTimeAsync(SAVE_MS);                                    // stored by now
+    const stored = Date.now();
+    await vi.advanceTimersByTimeAsync(SAVE_MS - 1000);
+    await a.say({ t: 'pos', lat: 45, lon: -72 });                                  // waiting to be stored when the room restarts
+    const pos = (await f.wake().load()).members['member-0001'].pos;
+    expect(pos.lat).toBe(44);
+    expect(Date.now() - stored).toBeLessThan(SAVE_MS);                             // what was lost is under a minute old
+  });
+
+  it('phones are sent the group at most once a second, with the newest of everything', async () => {
+    const f = fakeRoom(), room = f.wake();
+    await room.create('ABCDEF');
+    const a = await f.join(room, 1), b = await f.join(room, 2);
+    await vi.advanceTimersByTimeAsync(2 * SEND_MS);
+    const before = states(b).length;
+    for (let i = 0; i < 10; i++) { await vi.advanceTimersByTimeAsync(50); await a.say({ t: 'pos', lat: 44 + i, lon: -72 }); }
+    expect(states(b).length - before).toBe(1);
+    await vi.advanceTimersByTimeAsync(SEND_MS);
+    expect(states(b).length - before).toBe(2);
+    expect(states(b).at(-1).members.find((m) => m.id === 'member-0001').pos.lat).toBe(53);
+    await vi.advanceTimersByTimeAsync(10 * SEND_MS);
+    expect(states(b).length - before).toBe(2);                                     // nothing new, nothing sent
+  });
+
+  it('a closed group is not stored again by a save that was waiting', async () => {
+    const f = fakeRoom(), room = f.wake();
+    await room.create('ABCDEF');
+    const a = await f.join(room, 1);
+    await a.say({ t: 'pos', lat: 44, lon: -72 });
+    await vi.advanceTimersByTimeAsync(1000);
+    await a.say({ t: 'pos', lat: 45, lon: -72 });
+    await a.say({ t: 'close' });
+    await vi.advanceTimersByTimeAsync(2 * SAVE_MS);
+    expect(f.stored.size).toBe(0);
+    expect(a.got.at(-1)).toEqual({ t: 'closed' });
+  });
+
+  it('the group is wiped 12 hours after its last real activity, counted from positions not yet stored too', async () => {
+    const f = fakeRoom(), room = f.wake();
+    await room.create('ABCDEF');
+    const a = await f.join(room, 1);
+    await a.say({ t: 'pos', lat: 44, lon: -72 });
+    const firstAlarm = f.log.alarm;
+    await vi.advanceTimersByTimeAsync(30_000);
+    await a.say({ t: 'pos', lat: 45, lon: -72 });                                  // in memory only for now
+    const last = Date.now();
+    await vi.advanceTimersByTimeAsync(SAVE_MS);
+    expect(f.log.alarm).toBe(last + IDLE_MS);
+    vi.setSystemTime(firstAlarm);                                                  // an alarm from the earlier save fires early
+    await room.alarm();
+    expect(f.stored.has('room')).toBe(true);
+    expect(f.log.alarm).toBe(last + IDLE_MS);
+    vi.setSystemTime(last + IDLE_MS);
+    await room.alarm();
+    expect(f.stored.size).toBe(0);
+    expect(a.closed).toBe(true);
   });
 });

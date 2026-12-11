@@ -1549,10 +1549,11 @@ async function joinGroup(code, sharing = false, silent = false) {
       if (first && st.resort && st.resort !== S.place.id && placeById(st.resort)?.available) offerGroupMountain(g.code, placeById(st.resort));
       if (first) {
         startSession('group');
-        if (S.closures.size && !st.closures.length) g.client.setClosures([...S.closures]);
+        if (S.closures.size && !st.closures.length) g.client.setClosures([...S.closures], S.resort.build);
         if (!silent) toast(`Joined group ${code}`);
       }
-      if (st.closures.join() !== [...S.closures].sort().join() && !(first && S.closures.size && !st.closures.length)) setClosures(new Set(st.closures), false);
+      // shared closures are run numbers: taken only when they were marked on this phone's build of the map
+      if (sameBuild(S.resort, { build: st.closuresBuild }) && st.closures.join() !== [...S.closures].sort().join() && !(first && S.closures.size && !st.closures.length)) setClosures(new Set(st.closures), false);
       syncFriends();
       if (S.nav) recalcNav();
       renderChrome();
@@ -1639,7 +1640,7 @@ function setClosures(set, share = true) {
   S.closures = set;
   prefs.set(pkey('closures'), [...set]);
   S.map.setClosures(set);
-  if (share && S.group) S.group.client.setClosures([...set]);
+  if (share && S.group) S.group.client.setClosures([...set], S.resort.build);
   if (S.nav) recalcNav(true);
 }
 
