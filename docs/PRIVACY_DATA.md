@@ -280,8 +280,9 @@ The group code is the only key to a group (#223, 2026-11-30):
   phone sends it back when it reconnects; a phone without the right key joins as a new member. A connection sees the
   group only after joining, and one that does not join within 10 seconds is closed. Phones on an app from before this
   have no key and join as before.
-- Member reports are capped: 20 people per member and 20 reports a day per group. The room keeps a count of today's
-  reports (wiped with the room).
+- Member reports: each member can report up to 20 people in a group. A group emails at most 20 reports a day one by
+  one; later reports that day are kept in the group's room (the same content as the email) and emailed together when
+  the group ends, after which they are deleted with the room. The room also keeps a count of today's reports.
 - Not done: codes are still 6 characters.
 
 ## App Store labels, privacy manifest and licence text (2026-12-11, #329)

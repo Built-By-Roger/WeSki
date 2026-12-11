@@ -69,6 +69,22 @@ export function reportEmail(r) {
   };
 }
 
+export function reportNoticeEmail(code) {
+  return {
+    subject: `Group member reports: ${code} (daily limit reached)`,
+    text: [`Group ${code} has sent ${REPORTS_PER_DAY} member reports today.`, '',
+      'Further reports from this group are kept with the group and emailed together when the group ends.'].join('\n'),
+  };
+}
+
+export function heldReportsEmail(code, list) {
+  return {
+    subject: `Group member reports: ${code} (${list.length} kept)`,
+    text: [`These ${list.length} reports from group ${code} arrived after its daily email limit.`,
+      ...list.map((r) => reportEmail(r).text)].join('\n\n----\n\n'),
+  };
+}
+
 export function newRoom(code, now) {
   return { code, created: now, touched: now, owner: null, resort: null, members: {}, meet: null, closures: [] };
 }
@@ -192,12 +208,13 @@ export function applyMessage(room, memberId, msg, now) {
       const mine = room.reported?.[memberId] || [];
       if (mine.includes(who)) return { error: 'already_reported', message: 'You already reported this person' };
       const day = Math.floor(now / DAY_MS), today = room.reportDay?.day === day ? room.reportDay.n : 0;
-      if (mine.length >= REPORTS_PER_MEMBER || today >= REPORTS_PER_DAY) return { error: 'report_limit', message: 'No more reports can be sent from this group. Write to hello@builtbyroger.app instead.' };
+      if (mine.length >= REPORTS_PER_MEMBER) return { error: 'report_limit', message: 'You cannot send more reports in this group. Write to hello@builtbyroger.app instead.' };
       room.reported = { ...(room.reported || {}), [memberId]: [...mine, who] };
       room.reportDay = { day, n: today + 1 };
       const why = REPORT_REASONS.includes(msg.why) ? msg.why : 'other';
-      return { changed: true, report: { code: room.code, resort: room.resort, at: now, why, note: clean(msg.note, 500),
-        target: { id: who, name: target.name }, by: { id: memberId, name: me.name } } };
+      return { changed: true, mail: today < REPORTS_PER_DAY ? 'each' : today === REPORTS_PER_DAY ? 'notice' : 'held',
+        report: { code: room.code, resort: room.resort, at: now, why, note: clean(msg.note, 500),
+          target: { id: who, name: target.name }, by: { id: memberId, name: me.name } } };
     }
     case 'close': {
       if (room.owner !== memberId) return { error: 'not_owner', message: 'Only the group creator can close the group' };

@@ -135,7 +135,7 @@ describe('member report limits', () => {
     expect(applyMessage(room, 'reporter1', { t: 'report', id: 'target000' }, 3 + REPORTS_PER_MEMBER * DAY).error).toBe('already_reported');
   });
 
-  it('a group sends at most a set number of report emails a day, whoever joins to send them', () => {
+  it('reports past the group\'s daily email limit are still accepted; only how they are emailed changes', () => {
     const room = newRoom('ABCDEF', 0);
     hello(room, 'target001', 'Bob');
     const report = (i, now) => {
@@ -144,8 +144,9 @@ describe('member report limits', () => {
       applyMessage(room, `member${pad(i)}`, { t: 'leave' }, now);
       return res;
     };
-    for (let i = 0; i < REPORTS_PER_DAY; i++) expect(report(i, 1000).report).toBeTruthy();
-    expect(report(REPORTS_PER_DAY, 2000).error).toBe('report_limit');
-    expect(report(REPORTS_PER_DAY + 1, DAY + 1000).report).toBeTruthy();
+    for (let i = 0; i < REPORTS_PER_DAY; i++) expect(report(i, 1000).mail).toBe('each');
+    expect(report(REPORTS_PER_DAY, 2000)).toMatchObject({ mail: 'notice', report: { target: { id: 'target001' } } });
+    expect(report(REPORTS_PER_DAY + 1, 3000)).toMatchObject({ mail: 'held', report: { by: { id: `member${pad(REPORTS_PER_DAY + 1)}` } } });
+    expect(report(REPORTS_PER_DAY + 2, DAY + 1000).mail).toBe('each');
   });
 });

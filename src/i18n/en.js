@@ -1339,5 +1339,5 @@ export default {
   1837: "Make the mountain list bigger",
   1838: "Make the mountain list smaller",
   1839: "Part of this day's forecast is missing.",
-  1840: "No more reports can be sent from this group. Write to hello@builtbyroger.app instead.",
+  1840: "You cannot send more reports in this group. Write to hello@builtbyroger.app instead.",
 };

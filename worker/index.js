@@ -4,7 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
 // The Worker entry module must export only handlers (functions or classes): wrangler dev / workerd rejects other named exports; constants belong in room.js.
-import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, SAVE_MS, SEND_MS, reportEmail, HELLO_MS, MAX_SOCKETS } from './room.js';
+import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, SAVE_MS, SEND_MS, reportEmail, reportNoticeEmail, heldReportsEmail, HELLO_MS, MAX_SOCKETS } from './room.js';
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent, unknownPrices } from './accounts.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
@@ -546,6 +546,8 @@ export class GroupRoom extends DurableObject {
 
   /** The group is over (closed by its creator, or idle for IDLE_MS): tell everyone, wipe all stored locations. */
   async wipe(reason) {
+    const held = [...(await this.ctx.storage.list({ prefix: 'held:' })).values()];
+    if (held.length) this.mail(heldReportsEmail(held[0].code, held));
     const bye = JSON.stringify({ t: 'closed' });
     for (const s of this.ctx.getWebSockets()) {
       try { s.send(bye); s.close(4001, reason); } catch { /* ignore */ }
@@ -554,6 +556,11 @@ export class GroupRoom extends DurableObject {
     this.saveTimer = this.sendTimer = null;
     this.room = null;
     await this.ctx.storage.deleteAll();
+  }
+
+  mail(msg) {
+    const env = this.env;
+    if (env?.RESEND_API_KEY && env?.MAIL_FROM) this.ctx.waitUntil(sendMail(env, REPORTS_TO, msg, this.ctx).catch(() => false));
   }
 
   /** Create the room; false if the code is already in use. */
@@ -647,8 +654,11 @@ export class GroupRoom extends DurableObject {
     }
     if (res.report) {
       // a member's report reaches us by email at once (terms section 8); without the mail settings it is dropped
-      const env = this.env;
-      if (env?.RESEND_API_KEY && env?.MAIL_FROM) this.ctx.waitUntil(sendMail(env, REPORTS_TO, reportEmail(res.report), this.ctx).catch(() => false));
+      if (res.mail === 'each') this.mail(reportEmail(res.report));
+      else {
+        if (res.mail === 'notice') this.mail(reportNoticeEmail(res.report.code));
+        await this.ctx.storage.put(`held:${res.report.at}:${res.report.by.id}:${res.report.target.id}`, res.report);
+      }
       ws.send(JSON.stringify({ t: 'reported', id: res.report.target.id }));
     }
     if (res.left) ws.close(1000, 'left');
