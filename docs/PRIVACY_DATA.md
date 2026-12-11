@@ -249,4 +249,10 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
 - US states that treat precise geolocation as sensitive (for example California, Colorado, Connecticut, Virginia,
   Oregon, Texas): we collect it only with the user's choice, for the stated purpose, never sell or share it for
   advertising. Revisit if any feature ever sends raw tracks to the server.
-- Under 13: not for unsupervised use (COPPA).
+- Under 13: the map only, with a parent; the year-of-birth check (`ageOk` in `src/main.js`) keeps accounts, groups and
+  anything sent to us closed (COPPA). Location sharing for under-13s needs verified parental consent first: plan in
+  issue #331 / draft PR #332. Terms section 1 and the privacy policy's "Children" say so; change them with the feature.
+- Group member reports (`report` in `worker/room.js`): emailed to hello@ at once with both members' display names and
+  member numbers, reason, note and group code; the room keeps only who reported whom (wiped with the room).
+- Store age signals (Texas SB 2420, `src/agesignal.js`, `ios-beta/native.js`): read only where the store says the law
+  requires it; only "ok" or "under" is kept on the phone, nothing is sent to the server.
