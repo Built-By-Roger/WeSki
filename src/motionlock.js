@@ -22,6 +22,9 @@ export const LOCK = {
   SLOW_MS: 3000,      // ... for this long before unlocking
   MAX_ACC: 30,        // m: worse GPS never starts a lock
   SPIKE: 45,          // m/s: faster than this is a GPS jump, not movement
+  NET_MS: 4000,       // no speed from the phone: distance covered over this long, so GPS wobble is not movement
+  STILL_ACC: 10,      // m: moving less than the GPS accuracy, up to this much, over NET_MS counts as standing still
+  GAP_MS: 15000,     // no position for this long: the waits start again
   RISE_WIN_MS: 5000,  // never lock while the last 5 s climbed more than RISE_M
   RISE_M: 3,
   CLIMB_MS: 20000,    // a 20 s climb, rising all the way, counts as a lift ride
@@ -61,14 +64,15 @@ export class MotionLock {
    * acc (m), inBounds, onLift}. Returns true when the lock changed.
    */
   update(f) {
-    const was = this.locked, buf = this.buf, prev = buf[buf.length - 1];
-    if (prev && f.t - prev[0] > 15000) buf.length = 0;   // a gap: start afresh
+    const was = this.locked, buf = this.buf;
+    let prev = buf[buf.length - 1];
     if (prev && f.t <= prev[0]) return false;
+    if (prev && f.t - prev[0] > LOCK.GAP_MS) { buf.length = 0; prev = undefined; this.fastSince = null; this.slowSince = null; }
     const z = Number.isFinite(f.z) ? f.z : NaN;
-    // speed: the phone's own (Doppler) speed when it gives one, else distance over time
-    let v = Number.isFinite(f.speed) && f.speed >= 0 ? f.speed : null;
-    if (v == null && prev) v = Math.hypot(f.x - prev[1], f.y - prev[2]) / ((f.t - prev[0]) / 1000);
+    const gps = Number.isFinite(f.speed) && f.speed >= 0;
+    let v = gps ? f.speed : prev ? Math.hypot(f.x - prev[1], f.y - prev[2]) / ((f.t - prev[0]) / 1000) : null;
     if (v != null && v > LOCK.SPIKE) return false;      // a jump: ignore this fix entirely
+    if (!gps && prev) v = Math.min(v, this._netSpeed(f));
     buf.push([f.t, f.x, f.y, z]);
     while (buf.length > 2 && f.t - buf[0][0] > LOCK.CLIMB_MS + 2000) buf.shift();
     this.lastT = f.t;
@@ -90,6 +94,12 @@ export class MotionLock {
   }
 
   _set(on) { this.locked = on; if (!on) this.slowSince = null; }
+
+  _netSpeed(f) {
+    const a = this.buf.find((p) => f.t - p[0] <= LOCK.NET_MS) ?? this.buf[this.buf.length - 1];
+    const d = Math.hypot(f.x - a[1], f.y - a[2]), v = d / ((f.t - a[0]) / 1000);
+    return v < LOCK.FAST && d <= Math.min(f.acc, LOCK.STILL_ACC) ? 0 : v;
+  }
 
   /** Height `ms` ago (the oldest point at least that old), or null. */
   _zAt(t, ms) {

@@ -151,7 +151,8 @@ when the terms change), after 365 days, or when the record is missing. Signed-in
 
 Sign-in: email with a 6-digit code (also a link, for browsers). The code is needed because on iPhone a link in an
 email opens Safari, which does not share sign-ins with the app added to the home screen. Limits: 5 emails per address
-per hour, 20 per network per hour, 5 wrong codes end a code, 10 wrong codes per address per day. Sessions are a random
+per hour, 20 per network per hour, 5 wrong codes end a code, 10 wrong codes per address per day, 30 code
+tries per network per hour. Sessions are a random
 256-bit cookie (`sw_session`, HttpOnly, Secure, SameSite=Lax); only its SHA-256 is stored; 180
 days unused signs out.
 The emailed link (`/api/auth/finish?t=`) opens a page naming the account ("You will be signed in as ...") with a
