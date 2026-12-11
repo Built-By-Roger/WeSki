@@ -179,8 +179,10 @@ Added 2026-11-24 for the phone side of #112 (step 5); nothing new about the pers
 
 ## Offline maps and locked days (on the phone only, 2026-11-23)
 
-Two small lists in the phone's settings, never sent: `openedMaps` {mountain id: local date it was opened today} and
-`offlineMaps` {mountain id: {at, bytes}} for downloads. Without a pass, map files of mountains opened on an earlier day
+Three small lists in the phone's settings, never sent: `openedMaps` {mountain id: local date it was opened today},
+`recentMaps` {mountain id: time it was last opened} and `offlineMaps` {mountain id: {at, bytes}} for downloads. With a
+pass, the downloads and the five mountains opened last stay on the phone and other saved maps are deleted at start-up
+(#319). Without a pass, map files of mountains opened on an earlier day
 are deleted from the phone's `weski-map` cache at the next start-up with a server answer. Saved ski days are never
 deleted for lack of a pass: earlier days are only shown locked (`historyView` in `src/passrules.js`).
 `public/legal/privacy.html` ("What stays only on your phone") says the same.

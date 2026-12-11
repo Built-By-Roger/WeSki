@@ -90,15 +90,23 @@ export function mountainFiles(id, { z16 = true, pass = false, graphInline = fals
 /** The mountain a cached map file belongs to (or null for app files and the Forecast catalog). */
 export const mountainOfPath = (path) => /^\/data\/([^/]+)\/[^/]+$/.exec(path)?.[1] ?? null;
 
+/** With a pass, this many of the mountains opened last stay on the phone (besides those downloaded for offline). */
+export const KEEP_RECENT = 5;
+
 /**
  * Which mountains' saved map files to remove from the phone. The map you open stays on the phone for that day,
  * free. Without a pass, a map opened on an earlier day is removed (it downloads again next time it is opened online).
- * With a pass nothing is removed: downloads and opened maps stay. `keep` (the mountain open now) always stays.
+ * With a pass, mountains saved with "Download for offline" (`offline`) stay, and so do the KEEP_RECENT opened last
+ * (`recent`: {id: time opened}; one with no time counts as oldest); the rest are removed, so the phone never has to
+ * clear space by itself. `keep` (the mountain open now) always stays.
  * Never decided on a guess: the caller passes `known: false` when the server's answer about the pass is not in.
  */
-export function staleMountains({ cached, opened = {}, today, pass, keep = [], known = true }) {
-  if (pass || !known) return [];
-  return [...new Set(cached)].filter((id) => !keep.includes(id) && opened[id] !== today);
+export function staleMountains({ cached, opened = {}, today, pass, keep = [], known = true, offline = [], recent = {} }) {
+  if (!known) return [];
+  const ids = [...new Set(cached)];
+  if (!pass) return ids.filter((id) => !keep.includes(id) && opened[id] !== today);
+  const when = (id) => (keep.includes(id) ? Infinity : recent[id] || 0);
+  return ids.filter((id) => !offline.includes(id)).sort((a, b) => when(b) - when(a)).slice(KEEP_RECENT);
 }
 
 /**

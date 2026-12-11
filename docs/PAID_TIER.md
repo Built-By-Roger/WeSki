@@ -34,8 +34,12 @@ How each gate behaves without a pass (rules in `src/passrules.js`, tested in `te
   Tapping one opens the pop-up (`upsell('history')`). A pass opens all of them (nothing depends on the purchase date).
   This replaced "the latest day stays free".
 - **Offline maps** (`downloadMountain`, `tidyMaps`, `offlineBlock`, `offlineListCard` in `src/main.js`): the service
-  worker keeps every map file it loads, as before. The phone notes the day each mountain was opened
-  (`prefs openedMaps`). With no pass, at start-up and only once the server has answered (`acct.passKnown()`: never
+  worker keeps every map file it loads, as before. A saved file opens from the phone; at most every six hours
+  (`REVALIDATE_MS` in `public/sw.js`) the worker asks the server whether it changed (a "not modified" answer, by the
+  file's ETag) and downloads it only if it did; never in the phone's data-saver mode; a file the phone has no room
+  for is simply not saved (#319). The phone notes the day each mountain was opened
+  (`prefs openedMaps`) and when (`prefs recentMaps`). With a pass, at start-up, the downloads and the five mountains
+  opened last (`KEEP_RECENT` in `src/passrules.js`) stay and other saved maps are deleted. With no pass, at start-up and only once the server has answered (`acct.passKnown()`: never
   while offline, on a failed request, or while "Simulate free tier" is on), map files of mountains opened on an
   earlier day are deleted from the `weski-map` cache; the map opened today is never touched. "Download for offline"
   (in the start screen's mountain card and in More) needs a pass and stores the app, `resort.json`, both terrain

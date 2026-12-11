@@ -14,6 +14,29 @@ const DATA = 'weski-map';                     // same name as before, so maps al
 const META = '/__sw/old-windows';            // ids of windows still running an older version, kept in the app cache
 
 const RESORT_DATA = /^\/(data\/[^/]+|forecast)\//;   // one folder of map data per resort, and the Forecast resort catalog, cached when first opened
+const REVALIDATE_MS = 6 * 3600 * 1000;       // a saved map file is checked against the server at most this often
+const CHECKED = '?checked';                   // beside each saved file: when the server last confirmed it (removed with its mountain)
+
+/** Save a file on the phone. A full phone refuses: the page still gets its answer, and false comes back. */
+const save = (cache, path, res) => cache.put(path, res).then(() => true, () => false);
+const stamp = (cache, path) => save(cache, path + CHECKED, new Response('', { headers: { 'x-checked': String(Date.now()) } }));
+
+/** Is it time to ask the server whether this saved file changed? Never in the phone's data-saver mode. */
+async function due(cache, path) {
+  if (self.navigator?.connection?.saveData) return false;
+  const at = Number((await cache.match(path + CHECKED))?.headers.get('x-checked'));
+  return !(Date.now() - at < REVALIDATE_MS);
+}
+
+/** Ask the server whether a saved file changed ("not modified" costs a few hundred bytes); download it only if so. */
+async function revalidate(cache, path, hit) {
+  const tag = hit.headers.get('etag'), since = hit.headers.get('last-modified');
+  const headers = tag ? { 'if-none-match': tag } : since ? { 'if-modified-since': since } : {};
+  const res = await fetch(path, { headers }).catch(() => null);
+  if (!res || !(res.ok || res.status === 304)) return;
+  if (res.ok && !(await save(cache, path, res))) return;
+  await stamp(cache, path);
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -82,7 +105,7 @@ self.addEventListener('fetch', (event) => {
         // a group member's copy (x-group header, or ?g=…&m=… from older app versions) is not kept under the plain
         // name, where it would answer later plain requests
         const group = url.searchParams.has('g') || req.headers?.has?.('x-group');
-        if (res.ok && !group) cache.put(url.pathname, res.clone());
+        if (res.ok && !group) save(cache, url.pathname, res.clone());
         else if (res.status === 402) await cache.delete(url.pathname);
         return res;
       } catch (e) {
@@ -97,7 +120,7 @@ self.addEventListener('fetch', (event) => {
       const cache = await caches.open(DATA);
       try {
         const res = await fetch(req);
-        if (res.ok) await cache.put(url.pathname, res.clone());
+        if (res.ok && await save(cache, url.pathname, res.clone())) await stamp(cache, url.pathname);
         return res;
       } catch (e) {
         const hit = await cache.match(url.pathname);
@@ -106,13 +129,17 @@ self.addEventListener('fetch', (event) => {
       }
     }
     if (RESORT_DATA.test(url.pathname)) {
-      // Resort maps: answer from the phone straight away if we have it, and refresh the copy
-      // in the background when online, so the map opens offline and still picks up updates.
+      // Resort maps: answer from the phone straight away if we have it, so the map opens offline. Every few hours
+      // the server is asked in the background whether the file changed, and only a changed file is downloaded.
       const cache = await caches.open(DATA);
       const hit = await cache.match(url.pathname);
-      const fresh = fetch(req).then((res) => { if (res.ok) cache.put(url.pathname, res.clone()); return res; });
-      if (hit) { fresh.catch(() => {}); return hit; }
-      return fresh;
+      if (hit) {
+        if (await due(cache, url.pathname)) event.waitUntil(revalidate(cache, url.pathname, hit));
+        return hit;
+      }
+      const res = await fetch(req);
+      if (res.ok) event.waitUntil(save(cache, url.pathname, res.clone()).then((kept) => kept && stamp(cache, url.pathname)));
+      return res;
     }
     const app = await caches.open(APP);
     let hit = await app.match(page ? '/' : req, { ignoreSearch: true });

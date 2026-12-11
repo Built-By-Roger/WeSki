@@ -3208,19 +3208,22 @@ function setOfflineMap(id, v) {
   prefs.set('offlineMaps', all);
   try { localStorage.removeItem(`weski:offline:${id}`); } catch { /* storage blocked */ }
 }
-/** Remember that this mountain was opened today, so its saved map is kept until the day ends. */
+/** Remember that this mountain was opened today, so its saved map is kept until the day ends, and when, so a pass
+ *  holder's phone keeps the mountains opened last. */
 function markOpened(id) {
   const today = localDay(Date.now()), was = prefs.get('openedMaps', {});
   prefs.set('openedMaps', { ...Object.fromEntries(Object.entries(was).filter(([, d]) => d === today)), [id]: today });
+  prefs.set('recentMaps', { ...prefs.get('recentMaps', {}), [id]: Date.now() });
 }
-/** Without a pass, remove maps opened on earlier days. Only on a sure answer from the server (acct.passKnown). */
+/** Remove saved maps the rules no longer keep (staleMountains): without a pass those opened on earlier days, with one
+ *  all but the downloads and the few opened last. Only on a sure answer from the server (acct.passKnown). */
 async function tidyMaps() {
   if (typeof caches === 'undefined') return;
   try {
     const cache = await caches.open(MAP_CACHE), keys = await cache.keys();
     const byId = new Map();
     for (const req of keys) { const id = mountainOfPath(new URL(req.url).pathname); if (id) (byId.get(id) || byId.set(id, []).get(id)).push(req); }
-    const stale = staleMountains({ cached: [...byId.keys()], opened: prefs.get('openedMaps', {}), today: localDay(Date.now()), pass: acct.hasPass(), keep: S.place ? [S.place.id] : [], known: acct.passKnown() });
+    const stale = staleMountains({ cached: [...byId.keys()], opened: prefs.get('openedMaps', {}), today: localDay(Date.now()), pass: acct.hasPass(), keep: S.place ? [S.place.id] : [], known: acct.passKnown(), offline: Object.keys(offlineMaps()), recent: prefs.get('recentMaps', {}) });
     for (const id of stale) { for (const req of byId.get(id)) await cache.delete(req); if (offlineMaps()[id]) setOfflineMap(id, null); }
   } catch { /* storage unavailable */ }
 }

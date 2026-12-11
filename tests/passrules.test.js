@@ -118,6 +118,17 @@ describe('offline maps', () => {
     expect(staleMountains({ ...base, pass: true })).toEqual([]);
     expect(staleMountains({ ...base, pass: false, known: false })).toEqual([]);
   });
+  it('with a pass keeps the downloads and the five mountains opened last, and removes the rest (#319)', () => {
+    const cached = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'old', 'saved'];
+    const recent = { a: 7, b: 6, c: 5, d: 4, e: 3, f: 2, g: 1 };
+    const base = { cached, recent, offline: ['saved'], today: '2027-02-14', pass: true };
+    expect(staleMountains(base).sort()).toEqual(['f', 'g', 'old']);
+    expect(staleMountains({ ...base, keep: ['g'] }).sort()).toEqual(['e', 'f', 'old']);   // the one open now is one of the five
+    expect(staleMountains({ ...base, known: false })).toEqual([]);
+    expect(staleMountains({ ...base, cached: ['a', 'b', 'old', 'saved'] })).toEqual([]);
+    // without a pass the rule is as before: downloads go too
+    expect(staleMountains({ ...base, pass: false, opened: { a: '2027-02-14' } })).toEqual(cached.slice(1));
+  });
 });
 
 describe('what the Plans list offers (owner, 2026-11-24)', () => {
