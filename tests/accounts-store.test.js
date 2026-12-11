@@ -483,18 +483,36 @@ describe("store reviewers' sign-in (#265)", () => {
     expect(ok.status).toBe(200);
     expect(ok.headers.get('set-cookie')).toContain('sw_session=');
   });
-  it('sign-in emails to one address are capped per hour and per day, whatever the network', async () => {
+  it('sign-in emails: one network\'s daily share for an address does not stop another network', async () => {
     const a = store();
     const real = Date.now;
     let at = real();
     Date.now = () => at;
-    try {
+    const sendAll = async (email, net, hours) => {
       let sent = 0;
-      for (let hour = 0; hour < 4; hour++, at += 3600e3 + 1000) {
-        for (let i = 0; i < SIGN_IN_MAILS.hour + 1; i++) if (await a.startLogin('who@example.com', `net${hour}-${i}`)) sent++;
+      for (let h = 0; h < hours; h++, at += 3600e3 + 1000) {
+        for (let i = 0; i < SIGN_IN_MAILS.hour + 1; i++) if (await a.startLogin(email, net)) sent++;
       }
-      expect(sent).toBe(SIGN_IN_MAILS.day);
-      expect(await a.startLogin('other@example.com', 'net0-0')).toBeTruthy();
+      return sent;
+    };
+    try {
+      expect(await sendAll('who@example.com', 'netA', 4)).toBe(SIGN_IN_MAILS.day);
+      expect(await a.startLogin('who@example.com', 'netB')).toBeTruthy();
+    } finally { Date.now = real; }
+  });
+  it('sign-in emails: an address has a higher overall daily cap across networks; owner addresses have none', async () => {
+    const a = new Accounts({ storage: { sql: fakeSql() } }, { COMP_EMAILS: 'boss@example.com' });
+    const real = Date.now;
+    let at = real();
+    Date.now = () => at;
+    const sendMany = async (email) => {
+      let sent = 0;
+      for (let n = 0; n < SIGN_IN_MAILS.dayAll + 5; n++, at += 3600e3 / SIGN_IN_MAILS.hour + 1000) if (await a.startLogin(email, 'net' + n)) sent++;
+      return sent;
+    };
+    try {
+      expect(await sendMany('who@example.com')).toBe(SIGN_IN_MAILS.dayAll);
+      expect(await sendMany('boss@example.com')).toBe(SIGN_IN_MAILS.dayAll + 5);
     } finally { Date.now = real; }
   });
   it('is off without both secrets, with a code that is not 6 digits, and never for an owner account', async () => {

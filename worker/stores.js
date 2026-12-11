@@ -20,8 +20,9 @@ export const LIVE_BUILD_TTL_MS = 3600e3;
 export const LIVE_BUILD_RETRY_MS = 300e3;
 export const NET_PER_HOUR = { weather: 300, elevation: 120, radar: 600 };
 export const GROUP_MISSES_ALL_PER_HOUR = 500;
+export const GROUP_MISSES_BEFORE_ALL = 3;
 export const MAP_HELP_PER_NETWORK_PER_DAY = K_ANON - 1;
-export const SIGN_IN_MAILS = { hour: 3, day: 6 };
+export const SIGN_IN_MAILS = { hour: 3, day: 6, dayAll: 30 };
 
 /** One per watched resort: 72 hours of weather history, the last good forecast and the forecast archive (see docs/FORECAST_HISTORY.md). */
 export class ForecastHistory extends DurableObject {
@@ -133,7 +134,8 @@ export class Accounts extends DurableObject {
    *  sign-ins with an app added to the home screen. */
   async startLogin(email, ipKey, fill) {
     email = normEmail(email);
-    if (!this.allow('mail:' + email, SIGN_IN_MAILS.hour, 3600e3) || !this.allow('mailday:' + email, SIGN_IN_MAILS.day, 864e5) || !this.allow('ip:' + ipKey, 20, 3600e3)) return null;
+    if (!this.allow('mail:' + email, SIGN_IN_MAILS.hour, 3600e3) || !this.allow(`mailday:${email}:${ipKey}`, SIGN_IN_MAILS.day, 864e5)
+      || (!this.isComp(email) && !this.allow('mailday:' + email, SIGN_IN_MAILS.dayAll, 864e5)) || !this.allow('ip:' + ipKey, 20, 3600e3)) return null;
     // App Store and Google Play reviewers cannot read our emails: the one account named in the secret REVIEW_EMAIL
     // signs in with the fixed 6-digit code in the secret REVIEW_CODE (both set by the owner in Cloudflare, given to the
     // stores in the review notes). It is an ordinary free account; wrong tries are capped like any other (#265).
@@ -563,7 +565,7 @@ export class ResortLog extends DurableObject {
   groupTry(ipKey, max, now = Date.now()) {
     const used = (k) => { const r = [...this.sql.exec('SELECT n, until FROM limits WHERE k = ?', k)][0]; return r && r.until >= now ? r.n : 0; };
     const mine = used('gm:' + ipKey);
-    return mine < max && !(mine && used('gm:all') >= GROUP_MISSES_ALL_PER_HOUR);
+    return mine < max && !(mine >= GROUP_MISSES_BEFORE_ALL && used('gm:all') >= GROUP_MISSES_ALL_PER_HOUR);
   }
 
   /** Count one lookup that found no group. */

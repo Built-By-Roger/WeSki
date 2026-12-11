@@ -11,7 +11,7 @@ vi.mock('./static/manifest.js', () => ({ FILES: {} }));
 
 const { default: worker, GroupRoom } = await import('../worker/index.js');
 const { ALPHABET } = await import('../worker/room.js');
-const { ResortLog, GROUP_MISSES_ALL_PER_HOUR, NET_PER_HOUR } = await import('../worker/stores.js');
+const { ResortLog, GROUP_MISSES_ALL_PER_HOUR, GROUP_MISSES_BEFORE_ALL, NET_PER_HOUR } =await import('../worker/stores.js');
 
 function fakeEnv(groups = { ABCDEF: { code: 'ABCDEF', resort: 'stowe', members: 2 } }) {
   // node:sqlite through require: Vite would strip the node: prefix of an import
@@ -57,7 +57,7 @@ describe('guessing group codes (#223)', () => {
     expect((await call(env, '/api/groups/ABCDEF/ws', '9.9.9.9', { upgrade: 'websocket' })).status).toBe(429);
   });
 
-  it('once codes that find no group pile up across all networks, networks that missed wait; members and new networks do not', async () => {
+  it('once codes that find no group pile up across all networks, networks with several misses wait; a typo or two never does', async () => {
     const env = fakeEnv();
     const per = GROUP_MISSES_PER_HOUR - 1;
     for (let n = 0; n * per < GROUP_MISSES_ALL_PER_HOUR; n++) {
@@ -66,8 +66,11 @@ describe('guessing group codes (#223)', () => {
     expect((await call(env, '/api/groups/ABCDEF', '10.0.0.1')).status).toBe(429);
     expect((await call(env, '/api/groups/ABCDEF/ws', '10.0.0.1', { upgrade: 'websocket' })).status).toBe(429);
     expect((await call(env, '/api/groups/ABCDEF', '5.6.7.8')).status).toBe(200);
-    expect((await call(env, '/api/groups/ZZZZZZ', '5.6.7.8')).status).toBe(404);
+    for (let i = 0; i < GROUP_MISSES_BEFORE_ALL; i++) expect((await call(env, '/api/groups/ZZZZZZ', '5.6.7.8')).status).toBe(404);
     expect((await call(env, '/api/groups/ZZZZZZ', '5.6.7.8')).status).toBe(429);
+    expect((await call(env, '/api/groups/ZZZZZZ', '9.8.7.6')).status).toBe(404);
+    expect((await call(env, '/api/groups/ABCDEF', '9.8.7.6')).status).toBe(200);
+    expect((await call(env, '/api/groups/ABCDEF/ws', '9.8.7.6', { upgrade: 'websocket' })).status).toBe(200);
   });
 
   it('6-character codes keep working, in either case', async () => {
