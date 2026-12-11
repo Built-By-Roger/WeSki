@@ -5,7 +5,8 @@
 //   node tools/maps_r2.mjs push --all             every resort folder on disk except the ones kept in git (KEEP)
 //   node tools/maps_r2.mjs pull <id> [<id> ...]   download an R2 resort into public/data/<id> (to rebuild or test it),
 //                                                 with its compact .z16 grids when R2 has ones made from the same .bin
-//   node tools/maps_r2.mjs pull --all             every resort listed in r2.json that is not on disk
+//   node tools/maps_r2.mjs pull --all             every resort listed in r2.json that is not on disk, or whose files in R2
+//                                                 changed since it was downloaded (one bucket listing finds those)
 //   node tools/maps_r2.mjs drop                   delete the local copies of R2 resorts (before the app build in CI)
 //   node tools/maps_r2.mjs status                 which resorts are in R2 and which are on disk
 //
@@ -21,6 +22,7 @@ import { tmpdir } from 'node:os';
 import { promisify } from 'node:util';
 import { packResort, isPackedCopy } from './heights_pack.mjs';
 import { splitGraph, joinGraph } from './graph_split.mjs';
+import { pullReason, groupById } from './r2_fresh.mjs';
 
 const run = promisify(execFile);
 const DATA = 'public/data';
@@ -29,6 +31,7 @@ const KEEP = ['jay-peak']; // the unit tests load it: stays in git
 const FILES = ['resort.json', 'graph.json', 'terrain.bin', 'surround.bin'];
 const OPTIONAL = ['canopy.z8', 'landcover.z8']; // real tree cover (tools/build_canopy.py): uploaded when the folder has one, fetched when R2 has one
 const PACKED = ['terrain.z16', 'surround.z16']; // made from the .bin files on push (src/heights.js)
+const STATE = 'r2.etags.json';
 const md5 = (buf) => createHash('md5').update(buf).digest('hex');
 // stored as terrain.<first 12 of the .bin's md5>.z16, so the Worker serves one only for the .bin it was made from
 const packedKey = (id, f, bin) => `data/${id}/${f.replace(/\.z16$/, `.${md5(readFileSync(bin)).slice(0, 12)}.z16`)}`;
@@ -56,9 +59,9 @@ async function curl(args, tries = 4) {
       let saved = '';
       if (out >= 0) try { saved = readFileSync(args[out + 1], 'utf8').slice(0, 2000); } catch { /* no file */ }
       const limited = RATE_LIMITED.test(`${e.stdout || ''} ${e.message || ''} ${saved}`);
-      if (k >= (limited ? Math.max(tries, 8) : tries)) throw new Error(`curl ${args.at(-1)}: ${e.stdout || saved || e.message}`.slice(0, 400), { cause: e });
-      // rate limit: 15 s, 30 s, 45 s ... (with a little jitter, so parallel downloads do not all retry together)
-      await new Promise((r) => setTimeout(r, limited ? 15000 * k + Math.random() * 5000 : 3000 * k));
+      if (k >= (limited ? Math.max(tries, 10) : tries)) throw new Error(`curl ${args.at(-1)}: ${e.stdout || saved || e.message}`.slice(0, 400), { cause: e });
+      // rate limit: 20 s, 40 s, 60 s ... about 15 minutes in all (with jitter, so parallel downloads do not all retry together)
+      await new Promise((r) => setTimeout(r, limited ? 20000 * k + Math.random() * 10000 : 3000 * k));
     }
   }
 }
@@ -71,16 +74,19 @@ async function pool(jobs, n = 6) {
   return out;
 }
 
-async function etags(id) {
+async function list(prefix) {
   const out = {};
   let cursor = '';
   do {
-    const j = JSON.parse(await curl([`${API()}?prefix=${encodeURIComponent(`data/${id}/`)}&per_page=100${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`]));
+    const j = JSON.parse(await curl([`${API()}?prefix=${encodeURIComponent(prefix)}&per_page=1000${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`]));
     for (const o of j.result || []) out[o.key] = o.etag;
     cursor = j.result_info?.is_truncated ? j.result_info.cursor : '';
   } while (cursor);
   return out;
 }
+const etags = (id) => list(`data/${id}/`);
+const localSums = (dir) => Object.fromEntries([...FILES, ...OPTIONAL, ...PACKED].filter((f) => existsSync(join(dir, f))).map((f) => [f, md5(readFileSync(join(dir, f)))]));
+const readState = (id) => { try { return JSON.parse(readFileSync(join(DATA, id, STATE), 'utf8')); } catch { return null; } };
 
 async function push(id) {
   const dir = join(DATA, id);
@@ -115,18 +121,19 @@ async function push(id) {
   console.log(`${id}: ${sent ? `${sent} files uploaded` : 'already up to date'} in ${cfg.bucket}`);
 }
 
-async function pull(id) {
+async function pull(id, known) {
   const dir = join(DATA, id);
   const tmp = join(tmpdir(), `r2-pull-${id}`);
   mkdirSync(tmp, { recursive: true });
+  const have = known || await etags(id);
   await pool(FILES.map((f) => () => curl(['-o', join(tmp, f), `${API()}/data/${id}/${f}`])), 4);
-  for (const f of OPTIONAL) await curl(['-o', join(tmp, f), `${API()}/data/${id}/${f}`], 1).catch(() => rmSync(join(tmp, f), { force: true }));
+  for (const f of OPTIONAL) if (`data/${id}/${f}` in have) await curl(['-o', join(tmp, f), `${API()}/data/${id}/${f}`]);
   // put the graph back into resort.json, as the build tools write it
   const R = joinGraph(JSON.parse(readFileSync(join(tmp, 'resort.json'), 'utf8')), JSON.parse(readFileSync(join(tmp, 'graph.json'), 'utf8')));
   writeFileSync(join(tmp, 'resort.json'), JSON.stringify(R));
   rmSync(join(tmp, 'graph.json'));
+  for (const f of [...OPTIONAL, ...PACKED]) rmSync(join(dir, f), { force: true });
   mkdirSync(dir, { recursive: true });
-  const have = await etags(id);
   for (const f of [...FILES, ...OPTIONAL]) if (f !== 'graph.json' && existsSync(join(tmp, f))) renameSync(join(tmp, f), join(dir, f));
   for (const f of PACKED) {
     const bin = join(dir, f.replace('.z16', '.bin'));
@@ -136,6 +143,8 @@ async function pull(id) {
     if (key in have) await curl(['-o', join(dir, f), `${API()}/${key}`]).catch((e) => { rmSync(join(dir, f), { force: true }); console.warn(`${id}: ${f} left out (${e.message.slice(0, 120)})`); });
   }
   rmSync(tmp, { recursive: true, force: true });
+  // what R2 held and what landed on disk: pull --all downloads the resort again only when R2 has changed since
+  writeFileSync(join(dir, STATE), JSON.stringify({ r2: have, local: localSums(dir) }));
   console.log(`${id}: downloaded into ${dir}`);
 }
 
@@ -154,24 +163,32 @@ if (cmd === 'status') {
   for (const id of cfg.ids) rmSync(join(DATA, id), { recursive: true, force: true });
   console.log(`${cfg.ids.length} R2 resorts removed from ${DATA} (the app serves them from R2)`);
 } else if (cmd === 'pull' && ids.length) {
-  const all = ids[0] === '--all' ? cfg.ids.filter((id) => !onDisk(id)) : ids;
+  const remote = ids[0] === '--all' ? groupById(await list('data/')) : {};
+  const kept = [];
+  const all = ids[0] !== '--all' ? ids : cfg.ids.filter((id) => {
+    const why = pullReason(readState(id), remote[id] || {}, onDisk(id) ? localSums(join(DATA, id)) : null);
+    if (why === 'kept' && !process.env.CI) kept.push(id);
+    return why === 'missing' || why === 'changed' || (why === 'kept' && !!process.env.CI);
+  });
+  if (kept.length) console.log(`${kept.length} kept as they are (built or changed on this machine; pull <id> replaces one): ${kept.join(', ')}`);
+  if (ids[0] === '--all') console.log(`${cfg.ids.length - all.length - kept.length} already up to date, ${all.length} to download`);
   // one resort that fails (an API hiccup, a rate limit while several CI runs pull at once) no longer stops the others
   let failed = [];
-  await pool(all.map((id) => () => pull(id).catch((e) => { failed.push(id); console.error(`${id}: not downloaded (${e.message.slice(0, 200)})`); })), 4);
+  await pool(all.map((id) => () => pull(id, remote[id]).catch((e) => { failed.push(id); console.error(`${id}: not downloaded (${e.message.slice(0, 200)})`); })), 4);
   // a second, slower pass for the ones that failed (usually the rate limit): wait a minute, then two at a time
   if (failed.length && ids[0] === '--all') {
     const again = failed;
     failed = [];
     console.log(`${again.length} resorts failed; trying them again in a minute`);
     await new Promise((r) => setTimeout(r, 60000));
-    await pool(again.map((id) => () => pull(id).catch((e) => { failed.push(id); console.error(`${id}: not downloaded on the second try (${e.message.slice(0, 200)})`); })), 2);
+    await pool(again.map((id) => () => pull(id, remote[id]).catch((e) => { failed.push(id); console.error(`${id}: not downloaded on the second try (${e.message.slice(0, 200)})`); })), 2);
   }
   // and a last pass, one at a time, for a mountain that hit a passing error twice
   if (failed.length && ids[0] === '--all') {
     const again = failed;
     failed = [];
     await new Promise((r) => setTimeout(r, 30000));
-    await pool(again.map((id) => () => pull(id).catch((e) => { failed.push(id); console.error(`${id}: not downloaded on the last try (${e.message.slice(0, 200)})`); })), 1);
+    await pool(again.map((id) => () => pull(id, remote[id]).catch((e) => { failed.push(id); console.error(`${id}: not downloaded on the last try (${e.message.slice(0, 200)})`); })), 1);
   }
   console.log(`${all.length - failed.length} resorts downloaded${failed.length ? `, ${failed.length} failed: ${failed.join(', ')}` : ''}`);
   if (failed.length) process.exitCode = 1;

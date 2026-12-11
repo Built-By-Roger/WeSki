@@ -26,7 +26,9 @@ reaches the live site, and anyone can see where the work stands.
    Worker deploy, and a browser smoke test (`npm run smoke`: opens Jay Peak in headless Chrome). Run `npm run lint` and
    `npm run smoke` yourself before pushing. The check fails when the maps cannot be downloaded, so green always means
    every mountain was tested (pull requests from forks and from Dependabot get no secrets: there the maps are skipped
-   with a notice). Pull-request jobs only see the read-only map token `CLOUDFLARE_R2_READ_TOKEN`, never the deploy
+   with a notice). The downloaded maps are kept between runs (GitHub's cache, saved by the deploy on `main`), and
+   `pull --all` downloads again only the mountains whose files in R2 changed since (each folder's `r2.etags.json`
+   records what was downloaded; on your own machine a map you built or changed is never overwritten). Pull-request jobs only see the read-only map token `CLOUDFLARE_R2_READ_TOKEN`, never the deploy
    token or the Android upload key. The "Deploy" workflow repeats the code check and the smoke test before it deploys. A separate weekly "Security audit" workflow warns about known problems in
    the app's libraries; it does not block pull requests.
 7. **Review.** The other person reviews: Zach reviews Connor's pull requests and Connor reviews Zach's. A Claude review

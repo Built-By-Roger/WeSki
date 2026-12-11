@@ -4,6 +4,7 @@ import { loadResort, mapsMissing } from './helpers.js';
 import { Router } from '../src/routing.js';
 
 const index = JSON.parse(readFileSync('public/data/index.json', 'utf8'));
+const r2 = JSON.parse(readFileSync('public/data/r2.json', 'utf8'));
 
 describe('every built resort', () => {
   it('lists the expected mountains', () => {
@@ -16,15 +17,31 @@ describe('every built resort', () => {
   });
   // resorts kept in R2 are only checked where they have been downloaded (node tools/maps_r2.mjs pull --all)
   const onDisk = index.filter((e) => existsSync(`public/data/${e.id}/resort.json`));
+  // listed, but its map is only on the preview: the owners approve it, push it (tools/maps_r2.mjs push), then remove it here
+  const NOT_UPLOADED = { 'arapahoe-basin': 'on the preview only, not in live R2 or public/data/r2.json (#321)' };
   it('the maps are downloaded, so every mountain is tested (#321)', () => {
-    const notice = mapsMissing(onDisk.length, index.length);
+    const listed = index.map((e) => e.id).filter((id) => !(id in NOT_UPLOADED));
+    const notice = mapsMissing(listed, new Set(onDisk.map((e) => e.id)), new Set(r2.ids));
     if (notice) console.warn(`\n*** ${notice} ***\n`);
   });
   it('missing maps fail in CI and only warn on a laptop or with WESKI_NO_MAPS=1', () => {
-    expect(() => mapsMissing(1, 211, { CI: 'true' })).toThrow('maps not downloaded: run node tools/maps_r2.mjs pull --all');
-    expect(mapsMissing(1, 211, { CI: 'true', WESKI_NO_MAPS: '1' })).toMatch(/NOT tested/);
-    expect(mapsMissing(1, 211, {})).toMatch(/NOT tested/);
-    expect(mapsMissing(200, 211, { CI: 'true' })).toBe(null);
+    const inR2 = new Set(['a', 'b']);
+    expect(() => mapsMissing(['a', 'b', 'git'], new Set(['git']), inR2, { CI: 'true' })).toThrow('maps not downloaded: run node tools/maps_r2.mjs pull --all. 2 of 3 mountains are not on disk (a, b). Set WESKI_NO_MAPS=1');
+    expect(mapsMissing(['a', 'git'], new Set(['git']), inR2, { CI: 'true', WESKI_NO_MAPS: '1' })).toMatch(/NOT tested/);
+    expect(mapsMissing(['a', 'git'], new Set(['git']), inR2, {})).toMatch(/NOT tested/);
+    expect(mapsMissing(['a', 'b', 'git'], new Set(['a', 'b', 'git']), inR2, { CI: 'true' })).toBe(null);
+  });
+  it('a listed mountain neither in git nor in r2.json fails in CI, even with WESKI_NO_MAPS=1', () => {
+    const inR2 = new Set(['a']);
+    expect(() => mapsMissing(['a', 'lost'], new Set(['a']), inR2, { CI: 'true' })).toThrow('so never tested: lost');
+    expect(() => mapsMissing(['a', 'lost'], new Set(), inR2, { CI: 'true', WESKI_NO_MAPS: '1' })).toThrow('so never tested: lost');
+    expect(mapsMissing(['a', 'lost'], new Set(['a']), inR2, {})).toMatch(/NOT tested/);
+  });
+  it('NOT_UPLOADED only names listed mountains still missing from r2.json', () => {
+    for (const id of Object.keys(NOT_UPLOADED)) {
+      expect(index.some((e) => e.id === id)).toBe(true);
+      expect(r2.ids).not.toContain(id);
+    }
   });
   for (const entry of onDisk) {
     // big areas (Courchevel – Méribel, Tignes) take several seconds on a busy machine. Vitest 2 never stopped a
