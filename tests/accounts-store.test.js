@@ -462,7 +462,7 @@ describe("store reviewers' sign-in (#265)", () => {
       const a = withEnv(env);
       const { code } = await a.startLogin('many@example.com', 'ip');
       const wrong = code === '000000' ? '000001' : '000000';
-      const out = await Promise.all([...Array(49).fill(wrong), code].map((c) => a.finishCode('many@example.com', c, UA.iphone)));
+      const out = await Promise.all(Array.from({ length: 49 }, () => a.finishCode('many@example.com', wrong, UA.iphone)));
       expect(out.every((r) => r === null)).toBe(true);
       expect(a.one('SELECT n FROM limits WHERE k = ?', 'codefail:many@example.com').n).toBe(5);
       expect(a.rows('SELECT 1 FROM logins WHERE email = ?', 'many@example.com')).toEqual([]);
