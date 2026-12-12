@@ -152,3 +152,5 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   (day light; golden light shows Alpine ground tan). Next: Story teasers per feature (15 s).
 - 2026-12-12 (afternoon, 4): six 15 s feature Stories (`feat15.py`: a hook line over a flyover, the screen on the drop,
   the store card): 3D map, friends, meeting point, forecast, radar, day stats. Next: a refreshed long whole-app video.
+- 2026-12-12 (evening): "Everything SkiWithMe does" (63 s, `everything.py`): eleven numbered features over a blurred
+  flyover on four of the owner's tracks, then the store drop and card. Next: more regional tours, more Guess episodes.
