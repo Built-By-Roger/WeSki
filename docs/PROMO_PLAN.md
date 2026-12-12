@@ -114,3 +114,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   (needs a Group-tab screen with a group). Round 2 ideas: more Guess the mountain and Head to head episodes, an Alps
   tour and a New England tour (A7 style), "POV: you lost your crew" skit-style text video, a before/after (paper trail
   map vs 3D), weekly "mountain of the week" posters.
+- 2026-12-12 (later): `tour.py` makes any 12-stop tour from a small recipe (stops, names, kicker, finale): Alps tour
+  (Zermatt to Alta Badia) and Northeast tour (Stowe to Whiteface), 74 s each; "POV: you stopped to fix your boot" skit
+  (20 s). Next: more Guess the mountain and Head to head episodes, a West Coast / Tahoe tour, a Canada tour, mountain of
+  the week posters.
