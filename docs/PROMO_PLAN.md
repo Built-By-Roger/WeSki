@@ -122,4 +122,6 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   (`vs.py --short <id> <name>` keeps a long name on one line); carousel "Lost your crew? Here's the fix." (6 slides).
   Then POV "meet you at the lodge" (Stowe has three) and four "Mountain of the week" posts (Jackson Hole, Zermatt,
   Whistler, Stowe; run counts only where checked). Next: Japan and Europe-wide flyover reels, a weekly "conditions
-  Friday" forecast post, more POV skits ("which run is this?", "the group chat at 3:59 pm").
+  Friday" forecast post, more POV skits.
+- 2026-12-12 (later): `pov.py` makes a POV skit from two lines, three clips and two screens: "halfway down, totally
+  lost" (Stowe, which run) and "the group chat at 3:59 pm" (crew map, meeting point).
