@@ -126,3 +126,5 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 - 2026-12-12 (later): `pov.py` makes a POV skit from two lines, three clips and two screens: "halfway down, totally
   lost" (Stowe, which run) and "the group chat at 3:59 pm" (crew map, meeting point).
 - 2026-12-12 (later): "Around the world in 3D" (74 s, Japan, North America, the Alps; `tour.py` takes a `punch` line).
+- 2026-12-12 (later): 30 s regional reels "Lake Tahoe in 3D" and "The French Alps in 3D" (`reel.py --names` for short
+  names; give `--clips` a folder of exact links, since an id such as `alta` also matches `alta-badia`).

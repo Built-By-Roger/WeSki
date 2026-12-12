@@ -13,7 +13,7 @@ BAR, DROP = 1.924, 11.617
 ap = argparse.ArgumentParser()
 ap.add_argument('--out', required=True); ap.add_argument('--title', required=True); ap.add_argument('--kick', default='EVERY RUN. EVERY LIFT.')
 ap.add_argument('--pre', required=True); ap.add_argument('--post', required=True); ap.add_argument('--drop-text', default='')
-ap.add_argument('--card'); ap.add_argument('--clips'); ap.add_argument('--lay')
+ap.add_argument('--names', default='', help='id=Short name;id=Short name'); ap.add_argument('--card'); ap.add_argument('--clips'); ap.add_argument('--lay')
 a = ap.parse_args()
 S = os.environ.get('PROMO', '/tmp/promo')
 clips_dir, lay = a.clips or f'{S}/clip', a.lay or f'{S}/lay'
@@ -39,12 +39,15 @@ def lower(i):
     R = json.load(open(f'public/data/{i}/resort.json'))
     n = re.sub(r' \([^)]*\)| Mountain Resort$| Resort$| Ski Area$', '', R['name']).strip()
     out = f'{lay}/low-{i}'
+    if i in names:
+        n = names[i]; out += '-' + re.sub(r'[^a-z0-9]+', '-', n.lower())
     if not os.path.exists(out + '/0057.png'):
-        text(f'low-{i}', '--secs', '1.95', '--style', 'lower', '--text', n, '--sub', (R.get('region') or '').split(',')[0].strip(), '--hold')
+        text(os.path.basename(out), '--secs', '1.95', '--style', 'lower', '--text', n, '--sub', (R.get('region') or '').split(',')[0].strip(), '--hold')
     return out
 
 
 pre, post = a.pre.split(','), a.post.split(',')
+names = dict(x.split('=', 1) for x in a.names.split(';') if x)
 slug = re.sub(r'[^a-z0-9]+', '-', a.title.lower()).strip('-')
 clips, layers = [], []
 t = 0.0
