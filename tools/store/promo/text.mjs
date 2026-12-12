@@ -55,6 +55,9 @@ em { font-style: normal; color: #3ee6c4; }
 .blk { position: absolute; left: 22px; right: 22px; text-align: center; }
 h2 { margin: 0; font: 400 52px/1.08 'Bowlby One', sans-serif; text-shadow: 0 4px 22px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.6); }
 .w { display: inline-block; animation: pop .5s cubic-bezier(.2,.9,.25,1.3) both; }
+.kick + h2 { font-size: 42px; }
+.blk::before { content: ''; position: absolute; left: -60px; right: -60px; top: -70px; bottom: -70px; z-index: -1;
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(2,10,20,.62), rgba(2,10,20,0) 72%); animation: up .4s ease both; }
 .slide { animation: up .6s cubic-bezier(.2,.7,.2,1) .18s both; }
 .kick { margin: 0 0 12px; font-size: 16px; font-weight: 900; letter-spacing: 4px; color: #3ee6c4; text-shadow: 0 2px 10px rgba(0,0,0,.7); animation: up .5s ease both; }
 .sub { margin: 16px 0 0; font-size: 21px; font-weight: 800; line-height: 1.3; color: #eef5fb; text-shadow: 0 2px 12px rgba(0,0,0,.8); animation: up .6s ease .45s both; }

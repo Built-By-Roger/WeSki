@@ -189,7 +189,7 @@ html.promo-shot #map::after { content: ''; position: absolute; inset: auto 0 0 0
 const up = (p) => fetch(`http://127.0.0.1:${p}`).then(() => true, () => false);
 while (await up(PORT)) PORT++;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
-const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { stdio: ['ignore', 'ignore', 'inherit'] });
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: ['ignore', 'ignore', 'inherit'] });
 process.on('exit', () => server.kill());
 for (let i = 0; ; i++) {
   try { if ((await fetch(ORIGIN)).ok) break; } catch { /* not up yet */ }

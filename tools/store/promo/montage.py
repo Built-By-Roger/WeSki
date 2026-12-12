@@ -15,6 +15,7 @@ import json, os, subprocess, sys
 
 R = json.load(open(sys.argv[1]))
 FPS = 30
+BLUR = ',gblur=sigma=14,eq=brightness=-0.10:saturation=1.1'   # a soft, darker backdrop behind a phone
 inputs, chains = [], []
 
 
@@ -35,7 +36,7 @@ for i, c in enumerate(R['clips']):
         start = max(0, len(fs) - need)
     inputs += ['-framerate', str(FPS * speed), '-start_number', str(start), '-i', os.path.join(c['src'], '%04d' + ext)]
     n = i
-    chains.append(f"[{n}:v]trim=end_frame={need},setpts=PTS-STARTPTS,fps={FPS},scale=1080:1920,setsar=1,format=yuv420p[c{i}]")
+    chains.append(f"[{n}:v]trim=end_frame={need},setpts=PTS-STARTPTS,fps={FPS},scale=1080:1920,setsar=1{BLUR if c.get('blur') else ''},format=yuv420p[c{i}]")
     if cur is None:
         cur, total = f"c{i}", secs
         continue
@@ -52,7 +53,7 @@ if R.get('grade', True):
     chains.append(f"[{cur}]eq=contrast=1.05:saturation=1.08,vignette=angle=0.35[g]")
     cur = 'g'
 nclips = len(R['clips'])
-for k, t in enumerate(R.get('texts', [])):
+for k, t in enumerate((R.get('texts', []) + R.get('layers', []))):
     inputs += ['-framerate', str(FPS), '-i', os.path.join(t['src'], '%04d.png')]
     n = nclips + k
     chains.append(f"[{n}:v]format=rgba,setpts=PTS-STARTPTS+{float(t['at']):.3f}/TB[t{k}]")
@@ -63,7 +64,7 @@ chains.append(f"[{cur}]format=yuv420p[v]")
 music = R['music']
 ms, fade = float(R.get('music_start', 0)), float(R.get('fade', 1.2))
 inputs += ['-ss', str(ms), '-i', music]
-an = len(R['clips']) + len(R.get('texts', []))
+an = len(R['clips']) + len((R.get('texts', []) + R.get('layers', [])))
 chains.append(f"[{an}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.04,afade=t=out:st={max(0, total - fade):.3f}:d={fade},"
               f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
 out = R['out']
