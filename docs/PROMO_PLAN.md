@@ -42,7 +42,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 - [x] A3 Regional reels, 30-45 s: New England, Colorado, Utah, Tahoe and California, the Alps, Japan
 - [ ] A4 "Golden hour" calm reel: three mountains at dusk, slow moves, no text until the end
 - [ ] A5 Head to head: two mountains, their numbers side by side ("Which one are you skiing?")
-- [ ] A6 Records from our data: most runs, most vertical, most lifts among the 211 mountains
+- [x] A6 Records from our data: most runs, most vertical, most lifts among the 211 mountains
 - [ ] A7 Long tour 60-90 s: "A tour of the Rockies in 3D"
 
 ### B. Feature spotlights (phone screens over flyovers, short hooks)
@@ -66,7 +66,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 ### D. Launch
 - [x] D1 "We're live": fast cut of mountains, "Now on the App Store and Google Play"
 - [x] D2 "211 mountains on day one" counter
-- [ ] D3 "3, 2, 1": countdown to the badges
+- [x] D3 "3, 2, 1": countdown to the badges
 - [ ] D4 Owner-voice text story: "We built the app we wanted on the mountain" (no claims we cannot back)
 - [x] D5 Re-cuts of the owner's 16 earlier videos with the store ending (done 2026-12-12)
 
@@ -80,7 +80,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 - [x] F1 Launch post and story (1080 x 1350, 1080 x 1920)
 - [x] F2 Offer post and story
 - [x] F3 Carousel "5 things SkiWithMe does" (1080 x 1350, 6 slides)
-- [ ] F4 Mountain posters: a 3D still of each mountain with its numbers (a series)
+- [x] F4 Mountain posters: a 3D still of each mountain with its numbers (a series)
 - [ ] F5 Highlight covers for Instagram
 
 ## Log
@@ -95,3 +95,5 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   checked against the resort's list, otherwise summit height). `montage.py` now rounds each clip to whole frames before
   cross-fading (a cut once ended the video early). Note for the owner: Whistler's map (from OpenStreetMap, not yet
   checked) carries an offensive run name; never show its run names in promos.
+- 2026-12-12 (later): D3 "3, 2, 1" (12 s); F4 ten mountain posters; A6 "Records from 211 mountains" (25 s, figures from
+  resort.json, run counts only for checked mountains, every record labelled "on our maps").
