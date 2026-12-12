@@ -148,3 +148,5 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   `car4.sh` in the scratch folder). Next: more Story teasers per feature, a whole-app long video refresh.
 - 2026-12-12 (afternoon, 2): eight still Stories, one per feature, with both badges (`story.sh` in the scratch folder).
   Next: European Head to head pairs (Tignes vs Les Arcs, Saalbach vs SkiWelt), Story teasers per feature.
+- 2026-12-12 (afternoon, 3): European Head to head: Tignes vs La Plagne, Les Arcs vs Alpe d'Huez, Kitzbühel vs SkiWelt
+  (day light; golden light shows Alpine ground tan). Next: Story teasers per feature (15 s).
