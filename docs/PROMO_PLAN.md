@@ -150,3 +150,5 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   Next: European Head to head pairs (Tignes vs Les Arcs, Saalbach vs SkiWelt), Story teasers per feature.
 - 2026-12-12 (afternoon, 3): European Head to head: Tignes vs La Plagne, Les Arcs vs Alpe d'Huez, Kitzbühel vs SkiWelt
   (day light; golden light shows Alpine ground tan). Next: Story teasers per feature (15 s).
+- 2026-12-12 (afternoon, 4): six 15 s feature Stories (`feat15.py`: a hook line over a flyover, the screen on the drop,
+  the store card): 3D map, friends, meeting point, forecast, radar, day stats. Next: a refreshed long whole-app video.
