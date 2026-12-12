@@ -144,3 +144,5 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   short. Next: carousels (stats, safety), more Guess episodes.
 - 2026-12-12 (late, 2): Guess the mountain: Breckenridge, Sugarloaf, Stowe, Park City. Val Thorens (drift shows mostly
   empty slope) and Palisades Tahoe (golden light, tan ground) were left out. Next: carousels (stats, safety).
+- 2026-12-12 (afternoon): carousels "Ski safer this season" and "One app instead of five" (7 slides each; script
+  `car4.sh` in the scratch folder). Next: more Story teasers per feature, a whole-app long video refresh.
