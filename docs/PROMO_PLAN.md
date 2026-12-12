@@ -48,12 +48,12 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 ### B. Feature spotlights (phone screens over flyovers, short hooks)
 - [x] B1 "Stop texting 'where are you?'": friends live on the map
 - [x] B2 "Meet here": drop a pin, everyone gets directions
-- [ ] B3 "Never end up on a black by accident": directions at your level
-- [ ] B4 "Which run am I on?"
+- [x] B3 "Never end up on a black by accident": directions at your level
+- [x] B4 "Which run am I on?"
 - [ ] B5 "No signal at the top? Still works": offline maps
-- [ ] B6 SOS: patrol number and your exact spot, free for everyone
+- [x] B6 SOS: patrol number and your exact spot, free for everyone
 - [x] B7 Ski score forecast: "Know the best day before you go"
-- [ ] B8 Future radar
+- [x] B8 Future radar
 - [x] B9 Your ski day: speed, vertical, runs
 - [ ] B10 Live lift waits
 - [ ] B11 "Lifts that fit the whole crew"
@@ -104,3 +104,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 - 2026-12-12 (later): D4 owner-voice story (42 s, new `line` title style, `dim` clip option); A7 "A tour of the Rockies in
   3D" (74 s, 12 mountains, four of the owner's tracks joined). Next: A4 golden-hour reel, C2 day story, B3-B6, B8, B10,
   B11 (need new screen captures with `tools/store/shots.mjs`), more Guess and Head to head episodes, an Alps tour.
+- 2026-12-12 (later): new promo screens from the real app (`shots.mjs iphone sos,run,radar,prefs --raw`: promo-only
+  scenes, never in the store sets), saved to `design/promo/screens/`; `feature.py` makes a feature video from a track,
+  a hook and screens: B6 SOS, B4 which run, B8 radar, B3 "Only want blues?" (the hook avoids "never ends up on a black":
+  the app warns when harder terrain cannot be avoided).

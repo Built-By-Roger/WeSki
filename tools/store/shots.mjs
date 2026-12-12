@@ -39,8 +39,10 @@ const SCENES = {
   map: { caption: 'Know every run *before* you drop in', sub: 'Real terrain and every run’s rating', at: '11:08' },
   weather: { caption: 'Fresh snow overnight? *You’ll know first*', sub: 'Summit and base weather, live radar', at: '10:30' },   // daytime at Stowe on the day of the run; the weather stays live
   forecast: { caption: 'Pick the *best day* for your trip', sub: 'Ski-day scores for every mountain', at: '10:30' },   // today's date at Stowe, so the live scores still fit the day
+  // promo-only screens (tools/store/promo): taken only when named, never in the store sets
+  sos: { promo: true, at: '11:20' }, run: { promo: true, at: '11:08' }, radar: { promo: true, at: '10:30' }, prefs: { promo: true, at: '09:40' },
 };
-const ORDER = Object.keys(SCENES);
+const ORDER = Object.keys(SCENES).filter((n) => !SCENES[n].promo);
 const WATCH = [
   { id: 'stowe', name: 'Stowe', region: 'Vermont', country: 'United States', tz: 'America/New_York', lat: 44.5376, lon: -72.8142, baseLat: 44.5107, baseLon: -72.7674, top: 1116, base: 399, missing: [] },
   { id: 'jay-peak', name: 'Jay Peak', region: 'Vermont', country: 'United States', tz: 'America/New_York', lat: 44.9241, lon: -72.5262, baseLat: 44.9359, baseLon: -72.5008, top: 1166, base: 560, missing: [] },
@@ -290,10 +292,42 @@ const SCENE_RUN = {
     await fixed(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
     await take(c, 'forecast'); await done(c);
   },
+  // promo screens: the SOS sheet, a run's card, the radar, route preferences
+  async sos(dev) {
+    const c = await phone(dev, 'sos', '/?skip=stowe'); await mapReady(c.page);
+    await gpsOn(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
+    await fixed(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
+    await c.page.click('#sos-btn'); await c.page.waitForTimeout(3000);
+    await take(c, 'sos'); await done(c);
+  },
+  async run(dev) {
+    const c = await phone(dev, 'run', '/?skip=stowe'); await mapReady(c.page);
+    const p = route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0);
+    await gpsOn(c, p); await fixed(c, p);
+    await view(c.page, [p.x, p.y + 80], 700, [-200, 600], 30); await c.page.waitForTimeout(2500);
+    await tapMap(c.page, p.x, p.y, 2); await c.page.waitForTimeout(3000);
+    await take(c, 'run'); await done(c);
+  },
+  async radar(dev) {
+    const c = await phone(dev, 'radar', '/?skip=stowe'); await mapReady(c.page);
+    await gpsOn(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
+    await c.page.click('[data-act="weather"]'); await c.page.waitForSelector('#radar-card', { timeout: 60000 });
+    await c.page.waitForTimeout(9000);
+    await c.page.evaluate(() => document.querySelector('#radar-card').scrollIntoView({ block: 'center' }));
+    await c.page.waitForTimeout(2500);
+    await take(c, 'radar'); await done(c);
+  },
+  async prefs(dev) {
+    const c = await phone(dev, 'prefs', '/?skip=stowe'); await mapReady(c.page);
+    await gpsOn(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
+    await c.page.click('#tabs [data-tab="more"]').catch(() => {}); await c.page.waitForTimeout(1200);
+    await c.page.click('[data-act="open-sheet"][data-s="routeprefs"]'); await c.page.waitForTimeout(2000);
+    await take(c, 'prefs'); await done(c);
+  },
 };
 
-
-if (!flags.includes('--compose')) for (const dev of sets) for (const name of ORDER.filter(want)) await SCENE_RUN[name](dev);   // --compose: frame the screens already taken
+const runs = [...ORDER.filter(want), ...only.filter((n) => SCENES[n]?.promo)];
+if (!flags.includes('--compose')) for (const dev of sets) for (const name of runs) await SCENE_RUN[name](dev);   // --compose: frame the screens already taken
 
 // ---- the finished pictures
 if (!flags.includes('--raw')) {
