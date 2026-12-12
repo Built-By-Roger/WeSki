@@ -30,8 +30,8 @@ for i, c in enumerate(R['clips']):
     ext = os.path.splitext(fs[0])[1]
     start = int(c.get('from', 0))
     speed = float(c.get('speed', 1))
-    secs = float(c['secs'])
-    need = int(round(secs * FPS * speed))
+    need = int(round(float(c['secs']) * FPS * speed))
+    secs = need / (FPS * speed)  # real length after rounding to frames
     if start + need > len(fs):
         start = max(0, len(fs) - need)
     inputs += ['-framerate', str(FPS * speed), '-start_number', str(start), '-i', os.path.join(c['src'], '%04d' + ext)]
@@ -42,7 +42,7 @@ for i, c in enumerate(R['clips']):
         continue
     xf = float(c.get('xf', 0))
     if xf > 0:
-        chains.append(f"[{cur}][c{i}]xfade=transition={c.get('t', 'fade')}:duration={xf}:offset={total - xf:.3f}[j{i}]")
+        chains.append(f"[{cur}]settb=AVTB[p{i}];[c{i}]settb=AVTB[q{i}];[p{i}][q{i}]xfade=transition={c.get('t', 'fade')}:duration={xf}:offset={total - xf:.3f}[j{i}]")
         total += secs - xf
     else:
         chains.append(f"[{cur}][c{i}]concat=n=2:v=1:a=0[j{i}]")

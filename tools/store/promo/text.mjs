@@ -18,7 +18,7 @@ const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1]; };
 const flag = (k) => args.includes(k);
 const OUT = opt('--out'), SECS = +opt('--secs', '1.9'), STYLE = opt('--style', 'punch'), POS = opt('--pos', 'mid');
-const TEXT = opt('--text', ''), SUB = opt('--sub', ''), KICK = opt('--kick', ''), TO = +opt('--to', '0'), HOLD = flag('--hold');
+const CHIPS = opt('--chips', ''), TEXT = opt('--text', ''), SUB = opt('--sub', ''), KICK = opt('--kick', ''), TO = +opt('--to', '0'), HOLD = flag('--hold');
 if (!OUT) { console.error('usage: text.mjs --out <dir> --style punch|kicker|lower|count|stamp|badges --text "..."'); process.exit(1); }
 const FPS = 30, FRAMES = Math.round(SECS * FPS);
 const here = dirname(new URL(import.meta.url).pathname);
@@ -44,6 +44,9 @@ else if (STYLE === 'kicker') body = `<div class="blk" style="top:${top}"><p clas
 else if (STYLE === 'lower') body = `<div class="lower"><i></i><div><b>${em(TEXT)}</b><span>${SUB}</span></div></div>`;
 else if (STYLE === 'count') body = `<div class="blk" style="top:${top}"><p class="kick">${KICK}</p><h2 class="num" id="n">0</h2><p class="sub big">${em(TEXT)}</p></div>`;
 else if (STYLE === 'stamp') body = `<div class="blk" style="top:${top}"><div class="stamp"><p>${KICK || 'LIMITED OFFER'}</p><h2>${em(TEXT)}</h2>${SUB ? `<span>${em(SUB)}</span>` : ''}</div></div>`;
+else if (STYLE === 'big') body = `<div class="blk" style="top:${top}"><h2 class="huge">${em(TEXT)}</h2></div>`;
+else if (STYLE === 'reveal') body = `<div class="blk" style="top:${top}"><p class="kick">${KICK}</p><h2 class="rv">${em(TEXT)}</h2>${SUB ? `<p class="reg">${SUB}</p>` : ''}
+  <div class="chips">${CHIPS.split(';').filter(Boolean).map((c, i) => { const [v, l] = c.split(':'); return `<div class="chip" style="animation-delay:${0.45 + i * 0.12}s"><b>${v}</b><span>${l}</span></div>`; }).join('')}</div></div>`;
 else if (STYLE === 'badges') body = `<div class="blk" style="top:${top}">${TEXT ? `<p class="sub big">${em(TEXT)}</p>` : ''}<div class="badges"><img src="${appleB}"><img src="${googleB}"></div></div>`;
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -74,6 +77,14 @@ h2 { margin: 0; font: 400 52px/1.08 'Bowlby One', sans-serif; text-shadow: 0 4px
 .stamp span { display: block; margin-top: 10px; font-size: 18px; font-weight: 800; color: #cfe0ee; }
 .badges { display: flex; justify-content: center; gap: 16px; margin-top: 20px; animation: up .6s ease .3s both; }
 .badges img { height: 54px; filter: drop-shadow(0 6px 16px rgba(0,0,0,.5)); }
+.huge { font-size: 170px; line-height: 1; animation: stamp2 .5s cubic-bezier(.2,.9,.3,1.3) both; }
+@keyframes stamp2 { from { opacity: 0; transform: scale(1.8); } to { opacity: 1; transform: none; } }
+.rv { font-size: 62px; animation: pop .55s cubic-bezier(.2,.9,.25,1.3) .1s both; }
+.reg { margin: 8px 0 0; font-size: 17px; font-weight: 900; letter-spacing: 4px; text-transform: uppercase; color: #dfe9f3; text-shadow: 0 2px 8px rgba(0,0,0,.7); animation: up .5s ease .3s both; }
+.chips { display: flex; justify-content: center; gap: 12px; margin-top: 26px; }
+.chip { min-width: 108px; padding: 10px 12px 9px; border-radius: 16px; background: rgba(4,20,36,.8); border: 2px solid rgba(62,230,196,.75); box-shadow: 0 6px 20px rgba(0,0,0,.35); animation: pop .6s cubic-bezier(.2,.8,.25,1.2) both; }
+.chip b { display: block; font-size: 30px; font-weight: 900; line-height: 1; }
+.chip span { display: block; margin-top: 5px; font-size: 11px; font-weight: 800; letter-spacing: 1.6px; color: #3ee6c4; }
 @keyframes pop { from { opacity: 0; transform: translateY(18px) scale(.7); } to { opacity: 1; transform: none; } }
 @keyframes up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @keyframes slide { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
@@ -92,7 +103,7 @@ try {
       for (const a of document.getAnimations()) { a.pause(); a.currentTime = ms; }
       const n = document.getElementById('n');
       if (n) { const k = Math.min(1, ms / (dur * 1000)); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString('en-US'); }
-    }, [(f / FPS) * 1000, TO, Math.min(1.2, SECS * 0.6)]);
+    }, [(f / FPS) * 1000, TO, +opt('--count-secs', Math.min(1.2, SECS * 0.6))]);
     writeFileSync(join(OUT, `${String(f).padStart(4, '0')}.png`), await page.screenshot({ type: 'png', omitBackground: true }));
   }
   console.log(`text: ${FRAMES} frames in ${OUT}`);

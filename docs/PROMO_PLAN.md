@@ -38,7 +38,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 ### A. Mountain flyovers
 - [x] A1 "X in 3D" singles, every shot and light in turn (Jackson Hole, Zermatt, Whistler, Vail, Telluride, Big Sky,
   Palisades, Mammoth, Stowe, Killington, Jay Peak; then more mountains each round)
-- [ ] A2 "Guess the mountain": 5 s flyover with no name, "Comment your guess", then the name lands (engagement)
+- [x] A2 "Guess the mountain": 5 s flyover with no name, "Comment your guess", then the name lands (engagement)
 - [x] A3 Regional reels, 30-45 s: New England, Colorado, Utah, Tahoe and California, the Alps, Japan
 - [ ] A4 "Golden hour" calm reel: three mountains at dusk, slow moves, no text until the end
 - [ ] A5 Head to head: two mountains, their numbers side by side ("Which one are you skiing?")
@@ -59,13 +59,13 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 - [ ] B11 "Lifts that fit the whole crew"
 
 ### C. The whole app
-- [ ] C1 "Everything SkiWithMe does in 30 seconds"
+- [x] C1 "Everything SkiWithMe does in 30 seconds"
 - [ ] C2 "A day on the mountain" story, 60 s: morning forecast, meet the crew, ski, find a friend, après stats
 - [ ] C3 Long walkthrough 75-90 s for YouTube Shorts and Reels
 
 ### D. Launch
 - [x] D1 "We're live": fast cut of mountains, "Now on the App Store and Google Play"
-- [ ] D2 "211 mountains on day one" counter
+- [x] D2 "211 mountains on day one" counter
 - [ ] D3 "3, 2, 1": countdown to the badges
 - [ ] D4 Owner-voice text story: "We built the app we wanted on the mountain" (no claims we cannot back)
 - [x] D5 Re-cuts of the owner's 16 earlier videos with the store ending (done 2026-12-12)
@@ -90,3 +90,8 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   offer E1 and offer post/story; launch post/story; 7-slide carousel; reels New England, the Alps, Colorado (A3 still
   needs Utah, Tahoe and California, Canada: clips queued in clipsF/clipsG). Raw clips: scratchpad promo/clip (lost
   with the container; fly.mjs remakes them). `reel.py` builds a regional reel from a list of ids.
+- 2026-12-12 (later): reels Utah, Tahoe & Mammoth, Canada (A3 done); C1 whole-app video; D2 "211 mountains in 3D" (15 s);
+  A2 "Guess the mountain" for Jackson Hole, Whistler, Zermatt, Telluride (`guess.py`; run counts only for mountains
+  checked against the resort's list, otherwise summit height). `montage.py` now rounds each clip to whole frames before
+  cross-fading (a cut once ended the video early). Note for the owner: Whistler's map (from OpenStreetMap, not yet
+  checked) carries an offensive run name; never show its run names in promos.
