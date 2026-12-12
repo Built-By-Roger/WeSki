@@ -8,14 +8,18 @@ Run counts show only for mountains checked against the resort's own list; otherw
 import json, os, re, subprocess, sys
 
 BAR, DROP = 1.924, 11.617
-ia, ca, ib, cb = sys.argv[1:5]
+args = sys.argv[1:]
+short = {}
+while '--short' in args:  # --short <id> <name>: a shorter name that fits on one line
+    i = args.index('--short'); short[args[i + 1]] = args[i + 2]; del args[i:i + 3]
+ia, ca, ib, cb = args[:4]
 S = os.environ['PROMO']
 here = os.path.dirname(os.path.abspath(__file__))
 
 
 def load(rid):
     R = json.load(open(f'public/data/{rid}/resort.json'))
-    R['_name'] = re.sub(r' \([^)]*\)| Mountain Resort$| Resort$| Ski Area$', '', R['name']).strip()
+    R['_name'] = short.get(rid) or re.sub(r' \([^)]*\)| Mountain Resort$| Resort$| Ski Area$', '', R['name']).strip()
     R['_runs'] = len({t['name'] for t in R['trails'] if not t.get('hide') and t.get('name') and not t.get('unl')})
     R['_ok'] = any(t.get('ok') for t in R['trails'])
     return R

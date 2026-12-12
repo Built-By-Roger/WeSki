@@ -117,5 +117,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 - 2026-12-12 (later): `tour.py` makes any 12-stop tour from a small recipe (stops, names, kicker, finale): Alps tour
   (Zermatt to Alta Badia) and Northeast tour (Stowe to Whiteface), 74 s each; "POV: you stopped to fix your boot" skit
   (20 s). Then the West Coast tour (Mt. Baker to June) and Canada tour (Whistler to Le Massif), and four more Guess the mountain
-  episodes (Big Sky, Mammoth, Killington, Vail). Next: Head to head episodes, a Japan / Utah tour, mountain of the week
-  posters.
+  episodes (Big Sky, Mammoth, Killington, Vail). Then "A tour of powder country" (Utah and Idaho, 74 s);
+  Head to head Snowbird vs Alta, Breckenridge vs Keystone, Courchevel–Méribel vs Val Thorens, Mammoth vs Palisades
+  (`vs.py --short <id> <name>` keeps a long name on one line); carousel "Lost your crew? Here's the fix." (6 slides).
+  Next: mountain of the week posters, a Colorado tour, a "how to install" story, more POV skits.
