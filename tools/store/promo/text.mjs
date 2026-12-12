@@ -47,6 +47,13 @@ else if (STYLE === 'stamp') body = `<div class="blk" style="top:${top}"><div cla
 else if (STYLE === 'big') body = `<div class="blk" style="top:${top}"><h2 class="huge">${em(TEXT)}</h2></div>`;
 else if (STYLE === 'reveal') body = `<div class="blk" style="top:${top}"><p class="kick">${KICK}</p><h2 class="rv">${em(TEXT)}</h2>${SUB ? `<p class="reg">${SUB}</p>` : ''}
   <div class="chips">${CHIPS.split(';').filter(Boolean).map((c, i) => { const [v, l] = c.split(':'); return `<div class="chip" style="animation-delay:${0.45 + i * 0.12}s"><b>${v}</b><span>${l}</span></div>`; }).join('')}</div></div>`;
+else if (STYLE === 'vs') {
+  // two mountains stacked: --text "A|B" --sub "region A|region B" --chips "v:L;v:L|v:L;v:L"
+  const [na, nb] = TEXT.split('|'), [ra, rb] = SUB.split('|'), [ca, cb] = CHIPS.split('|');
+  const half = (n, r, c, y, d) => `<div class="blk vsb" style="top:${y}"><h2 class="rv" style="animation-delay:${d}s">${em(n)}</h2><p class="reg" style="animation-delay:${d + 0.2}s">${r || ''}</p>
+    <div class="chips">${(c || '').split(';').filter(Boolean).map((x, i) => { const [v, l] = x.split(':'); return `<div class="chip" style="animation-delay:${d + 0.4 + i * 0.12}s"><b>${v}</b><span>${l}</span></div>`; }).join('')}</div></div>`;
+  body = half(na, ra, ca, '9%', 0) + half(nb, rb, cb, '59%', 0.35) + `<div class="vs"><span>VS</span></div>`;
+}
 else if (STYLE === 'badges') body = `<div class="blk" style="top:${top}">${TEXT ? `<p class="sub big">${em(TEXT)}</p>` : ''}<div class="badges"><img src="${appleB}"><img src="${googleB}"></div></div>`;
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -77,6 +84,10 @@ h2 { margin: 0; font: 400 52px/1.08 'Bowlby One', sans-serif; text-shadow: 0 4px
 .stamp span { display: block; margin-top: 10px; font-size: 18px; font-weight: 800; color: #cfe0ee; }
 .badges { display: flex; justify-content: center; gap: 16px; margin-top: 20px; animation: up .6s ease .3s both; }
 .badges img { height: 54px; filter: drop-shadow(0 6px 16px rgba(0,0,0,.5)); }
+.vsb .rv { font-size: 50px; }
+.vs { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: #3ee6c4; color: #04223a;
+  display: flex; align-items: center; justify-content: center; font: 400 34px 'Bowlby One', sans-serif; box-shadow: 0 0 0 6px rgba(4,20,36,.85), 0 10px 30px rgba(0,0,0,.5);
+  animation: stamp2 .5s cubic-bezier(.2,.9,.3,1.3) .2s both; }
 .huge { font-size: 170px; line-height: 1; animation: stamp2 .5s cubic-bezier(.2,.9,.3,1.3) both; }
 @keyframes stamp2 { from { opacity: 0; transform: scale(1.8); } to { opacity: 1; transform: none; } }
 .rv { font-size: 62px; animation: pop .55s cubic-bezier(.2,.9,.25,1.3) .1s both; }

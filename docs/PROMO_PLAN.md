@@ -41,7 +41,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 - [x] A2 "Guess the mountain": 5 s flyover with no name, "Comment your guess", then the name lands (engagement)
 - [x] A3 Regional reels, 30-45 s: New England, Colorado, Utah, Tahoe and California, the Alps, Japan
 - [ ] A4 "Golden hour" calm reel: three mountains at dusk, slow moves, no text until the end
-- [ ] A5 Head to head: two mountains, their numbers side by side ("Which one are you skiing?")
+- [x] A5 Head to head: two mountains, their numbers side by side ("Which one are you skiing?")
 - [x] A6 Records from our data: most runs, most vertical, most lifts among the 211 mountains
 - [ ] A7 Long tour 60-90 s: "A tour of the Rockies in 3D"
 
@@ -61,7 +61,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 ### C. The whole app
 - [x] C1 "Everything SkiWithMe does in 30 seconds"
 - [ ] C2 "A day on the mountain" story, 60 s: morning forecast, meet the crew, ski, find a friend, après stats
-- [ ] C3 Long walkthrough 75-90 s for YouTube Shorts and Reels
+- [x] C3 Long walkthrough 75-90 s for YouTube Shorts and Reels
 
 ### D. Launch
 - [x] D1 "We're live": fast cut of mountains, "Now on the App Store and Google Play"
@@ -72,7 +72,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 
 ### E. Offer (only once it is live in the app)
 - [x] E1 "First 100 sign-ups get a free week pass" stamp over flyovers, 10-15 s
-- [ ] E2 "100 spots" counter version
+- [x] E2 "100 spots" counter version
 - [ ] E3 "Tag who you're taking": crew angle
 - [x] E4 Story frame (static) and feed post
 
@@ -81,7 +81,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 - [x] F2 Offer post and story
 - [x] F3 Carousel "5 things SkiWithMe does" (1080 x 1350, 6 slides)
 - [x] F4 Mountain posters: a 3D still of each mountain with its numbers (a series)
-- [ ] F5 Highlight covers for Instagram
+- [x] F5 Highlight covers for Instagram
 
 ## Log
 
@@ -97,3 +97,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   checked) carries an offensive run name; never show its run names in promos.
 - 2026-12-12 (later): D3 "3, 2, 1" (12 s); F4 ten mountain posters; A6 "Records from 211 mountains" (25 s, figures from
   resort.json, run counts only for checked mountains, every record labelled "on our maps").
+- 2026-12-12 (later): E2 "only 100 free week passes" (16 s); F5 eight highlight covers (`covers.mjs`); C3 "the full tour"
+  (80 s, the owner's tracks joined: `montage.py` now takes a list of music pieces); A5 head to head (`vs.py`): Stowe vs
+  Killington, Park City vs Deer Valley, Vail vs Whistler, Zermatt vs St. Anton (same units for both halves; runs only when
+  both are checked).

@@ -63,9 +63,23 @@ chains.append(f"[{cur}]format=yuv420p[v]")
 
 music = R['music']
 ms, fade = float(R.get('music_start', 0)), float(R.get('fade', 1.2))
-inputs += ['-ss', str(ms), '-i', music]
 an = len(R['clips']) + len((R.get('texts', []) + R.get('layers', [])))
-chains.append(f"[{an}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.04,afade=t=out:st={max(0, total - fade):.3f}:d={fade},"
+if isinstance(music, list):
+    # several of the owner's tracks in a row: [{"src", "from", "secs"}], each joined to the next by an equal-power
+    # cross-fade of "music_xf" seconds (so piece k starts at the sum of the earlier pieces' secs minus k cross-fades)
+    mxf = float(R.get('music_xf', 0.6))
+    for k, m in enumerate(music):
+        inputs += ['-ss', str(m.get('from', 0)), '-t', f"{float(m['secs']):.3f}", '-i', m['src']]
+        chains.append(f"[{an + k}:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-2:LRA=11[m{k}]")
+    acur = 'm0'
+    for k in range(1, len(music)):
+        chains.append(f"[{acur}][m{k}]acrossfade=d={mxf}:c1=qsin:c2=qsin[mx{k}]")
+        acur = f'mx{k}'
+    src = f'[{acur}]'
+else:
+    inputs += ['-ss', str(ms), '-i', music]
+    src = f'[{an}:a]'
+chains.append(f"{src}atrim=0:{total:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.04,afade=t=out:st={max(0, total - fade):.3f}:d={fade},"
               f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
 out = R['out']
 os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
