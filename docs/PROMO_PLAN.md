@@ -129,5 +129,6 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 - 2026-12-12 (later): 30 s regional reels "Lake Tahoe in 3D" and "The French Alps in 3D" (`reel.py --names` for short
   names; give `--clips` a folder of exact links, since an id such as `alta` also matches `alta-badia`).
 - 2026-12-12 (later): 30 s regional reels Colorado, Pacific Northwest, Austria, Quebec, the Midwest, Pennsylvania to the
-  Carolinas (`reel.py` now skips clips too short for their slot: one had shifted every cut by 1.4 s). Next: a 15 s
-  teaser per region for Stories, Utah and Vermont reels, more carousels.
+  Carolinas (`reel.py` now skips clips too short for their slot: one had shifted every cut by 1.4 s). Then Utah and
+  Vermont reels and the carousel "Plan the perfect ski day" (forecast, weather, radar, stats). Next: a 15 s teaser per
+  region for Stories, more Guess and Head to head episodes.
