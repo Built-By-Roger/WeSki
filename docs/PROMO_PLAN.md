@@ -120,4 +120,6 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   episodes (Big Sky, Mammoth, Killington, Vail). Then "A tour of powder country" (Utah and Idaho, 74 s);
   Head to head Snowbird vs Alta, Breckenridge vs Keystone, Courchevel–Méribel vs Val Thorens, Mammoth vs Palisades
   (`vs.py --short <id> <name>` keeps a long name on one line); carousel "Lost your crew? Here's the fix." (6 slides).
-  Next: mountain of the week posters, a Colorado tour, a "how to install" story, more POV skits.
+  Then POV "meet you at the lodge" (Stowe has three) and four "Mountain of the week" posts (Jackson Hole, Zermatt,
+  Whistler, Stowe; run counts only where checked). Next: Japan and Europe-wide flyover reels, a weekly "conditions
+  Friday" forecast post, more POV skits ("which run is this?", "the group chat at 3:59 pm").
