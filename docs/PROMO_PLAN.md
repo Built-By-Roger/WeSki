@@ -1,0 +1,86 @@
+# Promo videos and pictures: the plan
+
+The owner asked (2026-12-12) for a steady stream of social-media promotion: TikTok, Instagram Reels and Stories, posts,
+and store use. Original ideas, made to look professionally produced (not AI-made), in five areas: mountain flyovers,
+feature spotlights, the whole app, the launch ("now on the App Store and Google Play") and the offer ("first 100
+sign-ups get a free week pass"). Every video ends on the SkiWithMe card with the App Store and Google Play badges. No
+website address any more. Work goes on until the owner says stop: an hourly scheduled check-in in the owner's session
+picks the work up again after a usage limit. Work happens on branch `claude/promo-videos` (no pull request, nothing
+here deploys) in the worktree `/home/user/wt-promo`.
+
+**Before posting the offer videos:** the app has no "first 100 sign-ups get a week pass" offer yet (today: one free
+day per account, `PLANS` in `worker/accounts.js`). It has to be live before those videos go out.
+
+## House style (what keeps it looking made by a studio)
+
+- 1080 x 1920, 30 fps, H.264, AAC 48 kHz, loudness -14 LUFS (what TikTok and Instagram expect). Feed posts 1080 x 1350.
+- Only the owner's own music (`design/promo/music/`: `store-30s.m4a`, 124.75 beats a minute, a bar is 1.924 s, the drop
+  at 11.62 s; `flyover-9s.m4a`; six feature tracks of 12 to 20 s). Cut on bar lines. Longer videos join tracks with
+  equal-power cross-fades on a bar (see `sound/stitch.py` in the earlier work) or loop the store track's body.
+- Real footage from the app's own 3D map, never stock or generated pictures. Smooth eased camera moves, no shake.
+- One font family: Bowlby One for headlines, Montserrat for small lines; teal #3ee6c4 for the words that matter.
+  Titles enter fast and leave clean; nothing stays on screen shorter than it takes to read twice.
+- The first second must hook (motion and a short line); the badges end every video.
+
+## Tools (`tools/store/promo/`)
+
+- `fly.mjs <id> --shot orbit|push|reveal|arc|rise|drift --light day|golden|dusk [--no-text]` renders a flyover from the
+  app (frames). Picks a view direction that fills the tall frame.
+- `card.mjs` the end card (badges) and title cards. `text.mjs` moving titles on a see-through layer.
+- `compose.py` joins a flyover and the end card with music. `montage.py recipe.json` builds longer edits: clips, titles,
+  music. `recut.py` swaps the old "coming soon / website" ending of the owner's earlier videos for the store card.
+- Maps for the flyovers: `node tools/maps_r2.mjs pull <ids>` (read only; never push).
+
+## Concepts (tick when sent to the owner)
+
+### A. Mountain flyovers
+- [ ] A1 "X in 3D" singles, every shot and light in turn (Jackson Hole, Zermatt, Whistler, Vail, Telluride, Big Sky,
+  Palisades, Mammoth, Stowe, Killington, Jay Peak; then more mountains each round)
+- [ ] A2 "Guess the mountain": 5 s flyover with no name, "Comment your guess", then the name lands (engagement)
+- [ ] A3 Regional reels, 30-45 s: New England, Colorado, Utah, Tahoe and California, the Alps, Japan
+- [ ] A4 "Golden hour" calm reel: three mountains at dusk, slow moves, no text until the end
+- [ ] A5 Head to head: two mountains, their numbers side by side ("Which one are you skiing?")
+- [ ] A6 Records from our data: most runs, most vertical, most lifts among the 211 mountains
+- [ ] A7 Long tour 60-90 s: "A tour of the Rockies in 3D"
+
+### B. Feature spotlights (phone screens over flyovers, short hooks)
+- [ ] B1 "Stop texting 'where are you?'": friends live on the map
+- [ ] B2 "Meet here": drop a pin, everyone gets directions
+- [ ] B3 "Never end up on a black by accident": directions at your level
+- [ ] B4 "Which run am I on?"
+- [ ] B5 "No signal at the top? Still works": offline maps
+- [ ] B6 SOS: patrol number and your exact spot, free for everyone
+- [ ] B7 Ski score forecast: "Know the best day before you go"
+- [ ] B8 Future radar
+- [ ] B9 Your ski day: speed, vertical, runs
+- [ ] B10 Live lift waits
+- [ ] B11 "Lifts that fit the whole crew"
+
+### C. The whole app
+- [ ] C1 "Everything SkiWithMe does in 30 seconds"
+- [ ] C2 "A day on the mountain" story, 60 s: morning forecast, meet the crew, ski, find a friend, après stats
+- [ ] C3 Long walkthrough 75-90 s for YouTube Shorts and Reels
+
+### D. Launch
+- [ ] D1 "We're live": fast cut of mountains, "Now on the App Store and Google Play"
+- [ ] D2 "211 mountains on day one" counter
+- [ ] D3 "3, 2, 1": countdown to the badges
+- [ ] D4 Owner-voice text story: "We built the app we wanted on the mountain" (no claims we cannot back)
+- [ ] D5 Re-cuts of the owner's 16 earlier videos with the store ending (done 2026-12-12)
+
+### E. Offer (only once it is live in the app)
+- [ ] E1 "First 100 sign-ups get a free week pass" stamp over flyovers, 10-15 s
+- [ ] E2 "100 spots" counter version
+- [ ] E3 "Tag who you're taking": crew angle
+- [ ] E4 Story frame (static) and feed post
+
+### F. Pictures
+- [ ] F1 Launch post and story (1080 x 1350, 1080 x 1920)
+- [ ] F2 Offer post and story
+- [ ] F3 Carousel "5 things SkiWithMe does" (1080 x 1350, 6 slides)
+- [ ] F4 Mountain posters: a 3D still of each mountain with its numbers (a series)
+- [ ] F5 Highlight covers for Instagram
+
+## Log
+
+- 2026-12-12: tools built; 16 re-cuts of the owner's videos with the store ending; first flyover batch rendering.
