@@ -21,9 +21,9 @@ card = a.card or f'{S}/seg/card-launch-6'
 here = os.path.dirname(os.path.abspath(__file__))
 
 
-def clip(i, long=False):
+def clip(i, long=False, need=0.0):
     c = sorted(glob.glob(f'{clips_dir}/{i}-*'), key=lambda p: (not p.endswith('3.9'), p) if long else (p.endswith('3.9'), p))
-    c = [p for p in c if os.path.exists(p + '/shot.json')]
+    c = [p for p in c if os.path.exists(p + '/shot.json') and len(glob.glob(p + '/*.jpg')) >= need * 30 - 2]  # long enough for its slot
     if not c:
         sys.exit(f'no clip for {i} in {clips_dir}')
     return c[0]
@@ -53,12 +53,12 @@ clips, layers = [], []
 t = 0.0
 for k, i in enumerate(pre):
     secs = (DROP - (len(pre) - 1) * 2 * BAR) if k == len(pre) - 1 else 2 * BAR
-    clips.append({'src': clip(i, True), 'secs': secs}); t += secs
+    clips.append({'src': clip(i, True, secs), 'secs': secs}); t += secs
 layers.append({'src': text(f'reel-{slug}-t', '--secs', f'{2 * BAR * 1.6:.2f}', '--style', 'kicker', '--pos', '36%', '--kick', a.kick, '--text', a.title), 'at': 0.2})
 for k, i in enumerate(pre[1:], 1):
     layers.append({'src': lower(i), 'at': k * 2 * BAR})
 for k, i in enumerate(post):
-    clips.append({'src': clip(i), 'secs': BAR, 'from': 6}); t += BAR
+    clips.append({'src': clip(i, need=BAR + 0.2), 'secs': BAR, 'from': 6}); t += BAR
     layers.append({'src': lower(i), 'at': DROP + k * BAR})
 if a.drop_text:
     layers.append({'src': text(f'reel-{slug}-d', '--secs', f'{2 * BAR:.2f}', '--style', 'punch', '--pos', '20%', '--text', a.drop_text), 'at': DROP - 0.3})
