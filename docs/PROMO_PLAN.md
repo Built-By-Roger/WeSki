@@ -43,7 +43,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 - [ ] A4 "Golden hour" calm reel: three mountains at dusk, slow moves, no text until the end
 - [x] A5 Head to head: two mountains, their numbers side by side ("Which one are you skiing?")
 - [x] A6 Records from our data: most runs, most vertical, most lifts among the 211 mountains
-- [ ] A7 Long tour 60-90 s: "A tour of the Rockies in 3D"
+- [x] A7 Long tour 60-90 s: "A tour of the Rockies in 3D"
 
 ### B. Feature spotlights (phone screens over flyovers, short hooks)
 - [x] B1 "Stop texting 'where are you?'": friends live on the map
@@ -67,7 +67,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 - [x] D1 "We're live": fast cut of mountains, "Now on the App Store and Google Play"
 - [x] D2 "211 mountains on day one" counter
 - [x] D3 "3, 2, 1": countdown to the badges
-- [ ] D4 Owner-voice text story: "We built the app we wanted on the mountain" (no claims we cannot back)
+- [x] D4 Owner-voice text story: "We built the app we wanted on the mountain" (no claims we cannot back)
 - [x] D5 Re-cuts of the owner's 16 earlier videos with the store ending (done 2026-12-12)
 
 ### E. Offer (only once it is live in the app)
@@ -101,3 +101,6 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   (80 s, the owner's tracks joined: `montage.py` now takes a list of music pieces); A5 head to head (`vs.py`): Stowe vs
   Killington, Park City vs Deer Valley, Vail vs Whistler, Zermatt vs St. Anton (same units for both halves; runs only when
   both are checked).
+- 2026-12-12 (later): D4 owner-voice story (42 s, new `line` title style, `dim` clip option); A7 "A tour of the Rockies in
+  3D" (74 s, 12 mountains, four of the owner's tracks joined). Next: A4 golden-hour reel, C2 day story, B3-B6, B8, B10,
+  B11 (need new screen captures with `tools/store/shots.mjs`), more Guess and Head to head episodes, an Alps tour.

@@ -16,6 +16,7 @@ import json, os, subprocess, sys
 R = json.load(open(sys.argv[1]))
 FPS = 30
 BLUR = ',gblur=sigma=14,eq=brightness=-0.10:saturation=1.1'   # a soft, darker backdrop behind a phone
+DIM = ',eq=brightness=-0.09:saturation=0.92'   # a calmer, darker picture under longer text
 inputs, chains = [], []
 
 
@@ -36,7 +37,7 @@ for i, c in enumerate(R['clips']):
         start = max(0, len(fs) - need)
     inputs += ['-framerate', str(FPS * speed), '-start_number', str(start), '-i', os.path.join(c['src'], '%04d' + ext)]
     n = i
-    chains.append(f"[{n}:v]trim=end_frame={need},setpts=PTS-STARTPTS,fps={FPS},scale=1080:1920,setsar=1{BLUR if c.get('blur') else ''},format=yuv420p[c{i}]")
+    chains.append(f"[{n}:v]trim=end_frame={need},setpts=PTS-STARTPTS,fps={FPS},scale=1080:1920,setsar=1{BLUR if c.get('blur') else ''}{DIM if c.get('dim') else ''},format=yuv420p[c{i}]")
     if cur is None:
         cur, total = f"c{i}", secs
         continue
