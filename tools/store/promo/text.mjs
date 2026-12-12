@@ -57,8 +57,9 @@ else if (STYLE === 'vs') {
 else if (STYLE === 'line') {
   // words fade in one by one; *teal* may span several words
   let on = false;
-  const ws = TEXT.split(' ').map((w, i) => {
-    const start = w.startsWith('*'), end = w.endsWith('*') || /\*[.,!?…]$/.test(w);
+  const ws = TEXT.replace(/<br>/g, ' <br> ').split(/ +/).map((w, i) => {
+    if (w === '<br>') return w;
+    const start = /^[“"]?\*/.test(w), end = w.endsWith('*') || /\*[.,!?…”"]+$/.test(w);
     if (start) on = true;
     const html = `<span class="lw" style="animation-delay:${(0.1 + i * 0.07).toFixed(2)}s">${on ? `<em>${w.replace(/\*/g, '')}</em>` : w.replace(/\*/g, '')}</span>`;
     if (end) on = false;
