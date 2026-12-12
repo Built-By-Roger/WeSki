@@ -139,3 +139,6 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 - 2026-12-12 (night, later): six more Head to head episodes (Jackson Hole vs Big Sky, Sugarloaf vs Sunday River, Aspen vs
   Telluride, Steamboat vs Winter Park, Okemo vs Mount Snow, Loon vs Cannon; 12 s drifts). Use `--short` for names over
   about 13 letters. Next: POV skits and carousels.
+- 2026-12-12 (late): four POV skits (the only beginner, 6 am and no mountain picked, "just one more run", the ski patrol
+  number), all over Stowe flyovers since every app screen is Stowe. Kicker titles over about 20 letters wrap: keep them
+  short. Next: carousels (stats, safety), more Guess episodes.
