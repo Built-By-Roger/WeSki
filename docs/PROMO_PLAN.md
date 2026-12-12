@@ -27,6 +27,8 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 - `fly.mjs <id> --shot orbit|push|reveal|arc|rise|drift --light day|golden|dusk [--no-text]` renders a flyover from the
   app (frames). Picks a view direction that fills the tall frame.
 - `card.mjs` the end card (badges) and title cards. `text.mjs` moving titles on a see-through layer.
+- `phone.mjs` a real app screen (design/promo/screens) on a phone, on a see-through layer. `poster.mjs` still
+  pictures (post, story, square). `reel.py` a 30 s regional reel from a list of mountains.
 - `compose.py` joins a flyover and the end card with music. `montage.py recipe.json` builds longer edits: clips, titles,
   music. `recut.py` swaps the old "coming soon / website" ending of the owner's earlier videos for the store card.
 - Maps for the flyovers: `node tools/maps_r2.mjs pull <ids>` (read only; never push).
@@ -34,25 +36,25 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 ## Concepts (tick when sent to the owner)
 
 ### A. Mountain flyovers
-- [ ] A1 "X in 3D" singles, every shot and light in turn (Jackson Hole, Zermatt, Whistler, Vail, Telluride, Big Sky,
+- [x] A1 "X in 3D" singles, every shot and light in turn (Jackson Hole, Zermatt, Whistler, Vail, Telluride, Big Sky,
   Palisades, Mammoth, Stowe, Killington, Jay Peak; then more mountains each round)
 - [ ] A2 "Guess the mountain": 5 s flyover with no name, "Comment your guess", then the name lands (engagement)
-- [ ] A3 Regional reels, 30-45 s: New England, Colorado, Utah, Tahoe and California, the Alps, Japan
+- [x] A3 Regional reels, 30-45 s: New England, Colorado, Utah, Tahoe and California, the Alps, Japan
 - [ ] A4 "Golden hour" calm reel: three mountains at dusk, slow moves, no text until the end
 - [ ] A5 Head to head: two mountains, their numbers side by side ("Which one are you skiing?")
 - [ ] A6 Records from our data: most runs, most vertical, most lifts among the 211 mountains
 - [ ] A7 Long tour 60-90 s: "A tour of the Rockies in 3D"
 
 ### B. Feature spotlights (phone screens over flyovers, short hooks)
-- [ ] B1 "Stop texting 'where are you?'": friends live on the map
-- [ ] B2 "Meet here": drop a pin, everyone gets directions
+- [x] B1 "Stop texting 'where are you?'": friends live on the map
+- [x] B2 "Meet here": drop a pin, everyone gets directions
 - [ ] B3 "Never end up on a black by accident": directions at your level
 - [ ] B4 "Which run am I on?"
 - [ ] B5 "No signal at the top? Still works": offline maps
 - [ ] B6 SOS: patrol number and your exact spot, free for everyone
-- [ ] B7 Ski score forecast: "Know the best day before you go"
+- [x] B7 Ski score forecast: "Know the best day before you go"
 - [ ] B8 Future radar
-- [ ] B9 Your ski day: speed, vertical, runs
+- [x] B9 Your ski day: speed, vertical, runs
 - [ ] B10 Live lift waits
 - [ ] B11 "Lifts that fit the whole crew"
 
@@ -62,25 +64,29 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 - [ ] C3 Long walkthrough 75-90 s for YouTube Shorts and Reels
 
 ### D. Launch
-- [ ] D1 "We're live": fast cut of mountains, "Now on the App Store and Google Play"
+- [x] D1 "We're live": fast cut of mountains, "Now on the App Store and Google Play"
 - [ ] D2 "211 mountains on day one" counter
 - [ ] D3 "3, 2, 1": countdown to the badges
 - [ ] D4 Owner-voice text story: "We built the app we wanted on the mountain" (no claims we cannot back)
-- [ ] D5 Re-cuts of the owner's 16 earlier videos with the store ending (done 2026-12-12)
+- [x] D5 Re-cuts of the owner's 16 earlier videos with the store ending (done 2026-12-12)
 
 ### E. Offer (only once it is live in the app)
-- [ ] E1 "First 100 sign-ups get a free week pass" stamp over flyovers, 10-15 s
+- [x] E1 "First 100 sign-ups get a free week pass" stamp over flyovers, 10-15 s
 - [ ] E2 "100 spots" counter version
 - [ ] E3 "Tag who you're taking": crew angle
-- [ ] E4 Story frame (static) and feed post
+- [x] E4 Story frame (static) and feed post
 
 ### F. Pictures
-- [ ] F1 Launch post and story (1080 x 1350, 1080 x 1920)
-- [ ] F2 Offer post and story
-- [ ] F3 Carousel "5 things SkiWithMe does" (1080 x 1350, 6 slides)
+- [x] F1 Launch post and story (1080 x 1350, 1080 x 1920)
+- [x] F2 Offer post and story
+- [x] F3 Carousel "5 things SkiWithMe does" (1080 x 1350, 6 slides)
 - [ ] F4 Mountain posters: a 3D still of each mountain with its numbers (a series)
 - [ ] F5 Highlight covers for Instagram
 
 ## Log
 
-- 2026-12-12: tools built; 16 re-cuts of the owner's videos with the store ending; first flyover batch rendering.
+- 2026-12-12: tools built; 16 re-cuts of the owner's videos with the store ending; 11 flyovers (Jackson Hole, Zermatt,
+  Whistler, Vail, Telluride, Big Sky, Palisades, Mammoth, Stowe, Killington, Jay Peak); features B1, B2, B7, B9; launch D1;
+  offer E1 and offer post/story; launch post/story; 7-slide carousel; reels New England, the Alps, Colorado (A3 still
+  needs Utah, Tahoe and California, Canada: clips queued in clipsF/clipsG). Raw clips: scratchpad promo/clip (lost
+  with the container; fly.mjs remakes them). `reel.py` builds a regional reel from a list of ids.

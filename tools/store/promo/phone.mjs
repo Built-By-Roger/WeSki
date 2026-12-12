@@ -21,7 +21,7 @@ const SIZE = +opt('--size', '0.74'), Y = +opt('--y', '0.56'), TILT = +opt('--til
 const ZOOM = opt('--zoom', ''), ZAT = +opt('--zoom-at', '1.2');
 if (!SCREEN || !OUT) { console.error('usage: phone.mjs --screen <png> --out <dir> [...]'); process.exit(1); }
 const FPS = 30, FRAMES = Math.round(SECS * FPS);
-const img = `data:image/png;base64,${readFileSync(SCREEN).toString('base64')}`;
+const img = `data:image/${SCREEN.endsWith('.png') ? 'png' : 'jpeg'};base64,${readFileSync(SCREEN).toString('base64')}`;
 const H = 960 * SIZE, W = H * (1320 / 2868) + 18;          // the screen's own shape plus the bezel
 const [fx, fy, zs] = ZOOM ? ZOOM.split(',').map(Number) : [0.5, 0.5, 1];
 const enter = { up: 'translate3d(0, 420px, 0)', left: 'translate3d(-520px, 0, 0)', right: 'translate3d(520px, 0, 0)', fade: 'scale(.94)', none: 'none' }[ENTER];

@@ -70,7 +70,7 @@ h2 { margin: 0; font: 400 52px/1.08 'Bowlby One', sans-serif; text-shadow: 0 4px
 .stamp { display: inline-block; padding: 22px 30px 24px; border-radius: 26px; background: linear-gradient(160deg, #0f3a5c, #05182c); border: 3px solid #3ee6c4;
   box-shadow: 0 0 40px rgba(62,230,196,.45), 0 14px 40px rgba(0,0,0,.5); transform: rotate(-4deg); animation: stamp .55s cubic-bezier(.2,.9,.3,1.35) both; }
 .stamp p { margin: 0 0 8px; font-size: 15px; font-weight: 900; letter-spacing: 4px; color: #3ee6c4; }
-.stamp h2 { font-size: 46px; }
+.stamp h2 { font-size: 40px; }
 .stamp span { display: block; margin-top: 10px; font-size: 18px; font-weight: 800; color: #cfe0ee; }
 .badges { display: flex; justify-content: center; gap: 16px; margin-top: 20px; animation: up .6s ease .3s both; }
 .badges img { height: 54px; filter: drop-shadow(0 6px 16px rgba(0,0,0,.5)); }

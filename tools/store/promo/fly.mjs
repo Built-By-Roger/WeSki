@@ -36,7 +36,7 @@ const lifts = R.lifts.filter((l) => !l.hide).length;
 const vert = R.summary.top - R.summary.base;
 const region = (R.region || '').split(',')[0].trim();
 const nums = {
-  name: R.name.replace(/ Mountain Resort$| Resort$| Ski Area$/, ''), region,
+  name: R.name.replace(/ \([^)]*\)| Mountain Resort$| Resort$| Ski Area$/g, '').trim(), region,
   chips: [[fmt(runs), 'RUNS'], [fmt(lifts), 'LIFTS'], usa ? [fmt(vert * 3.28084), 'VERTICAL FT'] : [fmt(vert), 'VERTICAL M']],
 };
 
