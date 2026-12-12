@@ -116,5 +116,6 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   map vs 3D), weekly "mountain of the week" posters.
 - 2026-12-12 (later): `tour.py` makes any 12-stop tour from a small recipe (stops, names, kicker, finale): Alps tour
   (Zermatt to Alta Badia) and Northeast tour (Stowe to Whiteface), 74 s each; "POV: you stopped to fix your boot" skit
-  (20 s). Next: more Guess the mountain and Head to head episodes, a West Coast / Tahoe tour, a Canada tour, mountain of
-  the week posters.
+  (20 s). Then the West Coast tour (Mt. Baker to June) and Canada tour (Whistler to Le Massif), and four more Guess the mountain
+  episodes (Big Sky, Mammoth, Killington, Vail). Next: Head to head episodes, a Japan / Utah tour, mountain of the week
+  posters.
