@@ -142,3 +142,5 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 - 2026-12-12 (late): four POV skits (the only beginner, 6 am and no mountain picked, "just one more run", the ski patrol
   number), all over Stowe flyovers since every app screen is Stowe. Kicker titles over about 20 letters wrap: keep them
   short. Next: carousels (stats, safety), more Guess episodes.
+- 2026-12-12 (late, 2): Guess the mountain: Breckenridge, Sugarloaf, Stowe, Park City. Val Thorens (drift shows mostly
+  empty slope) and Palisades Tahoe (golden light, tan ground) were left out. Next: carousels (stats, safety).
