@@ -13,6 +13,7 @@ BAR, DROP = 1.924, 11.617
 ap = argparse.ArgumentParser()
 ap.add_argument('--out', required=True); ap.add_argument('--title', required=True); ap.add_argument('--kick', default='EVERY RUN. EVERY LIFT.')
 ap.add_argument('--pre', required=True); ap.add_argument('--post', required=True); ap.add_argument('--drop-text', default='')
+ap.add_argument('--teaser', action='store_true', help='15 s Story cut: one title shot of 2 bars, then the drop (--pre takes one id)')
 ap.add_argument('--names', default='', help='id=Short name;id=Short name'); ap.add_argument('--card'); ap.add_argument('--clips'); ap.add_argument('--lay')
 a = ap.parse_args()
 S = os.environ.get('PROMO', '/tmp/promo')
@@ -48,13 +49,16 @@ def lower(i):
 
 pre, post = a.pre.split(','), a.post.split(',')
 names = dict(x.split('=', 1) for x in a.names.split(';') if x)
-slug = re.sub(r'[^a-z0-9]+', '-', a.title.lower()).strip('-')
+slug = re.sub(r'[^a-z0-9]+', '-', a.title.lower()).strip('-') + ('-15' if a.teaser else '')
 clips, layers = [], []
 t = 0.0
+DROP0 = DROP                                   # where the drop is in the music
+if a.teaser:
+    pre, DROP = pre[:1], 2 * BAR               # the music starts two bars before its drop
 for k, i in enumerate(pre):
     secs = (DROP - (len(pre) - 1) * 2 * BAR) if k == len(pre) - 1 else 2 * BAR
     clips.append({'src': clip(i, True, secs), 'secs': secs}); t += secs
-layers.append({'src': text(f'reel-{slug}-t', '--secs', f'{2 * BAR * 1.6:.2f}', '--style', 'kicker', '--pos', '36%', '--kick', a.kick, '--text', a.title), 'at': 0.2})
+layers.append({'src': text(f'reel-{slug}-t', '--secs', f'{(2 * BAR - 0.35) if a.teaser else 2 * BAR * 1.6:.2f}', '--style', 'kicker', '--pos', '36%', '--kick', a.kick, '--text', a.title), 'at': 0.2})
 for k, i in enumerate(pre[1:], 1):
     layers.append({'src': lower(i), 'at': k * 2 * BAR})
 for k, i in enumerate(post):
@@ -62,8 +66,9 @@ for k, i in enumerate(post):
     layers.append({'src': lower(i), 'at': DROP + k * BAR})
 if a.drop_text:
     layers.append({'src': text(f'reel-{slug}-d', '--secs', f'{2 * BAR:.2f}', '--style', 'punch', '--pos', '20%', '--text', a.drop_text), 'at': DROP - 0.3})
-clips.append({'src': card, 'secs': 29.8 - t})
-recipe = {'out': a.out, 'music': 'design/promo/music/store-30s.m4a', 'fade': 0.8, 'clips': clips, 'layers': layers}
+LEN = 15.0 if a.teaser else 29.8
+clips.append({'src': card, 'secs': LEN - t})
+recipe = {'out': a.out, 'music': 'design/promo/music/store-30s.m4a', 'music_start': round(DROP0 - DROP, 3), 'fade': 0.8, 'clips': clips, 'layers': layers}
 rp = f'{S}/recipe-{slug}.json'
 json.dump(recipe, open(rp, 'w'), indent=1)
 subprocess.run([sys.executable, f'{here}/montage.py', rp], check=True)

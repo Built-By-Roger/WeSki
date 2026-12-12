@@ -134,3 +134,5 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   region for Stories, more Guess and Head to head episodes.
 - 2026-12-12 (evening): four more Guess the mountain episodes (Aspen Snowmass, Revelstoke, Niseko United, Jay Peak).
   Revelstoke's and Jay Peak's vertical from our map differ from the resorts' own figures: told the owner.
+- 2026-12-12 (night): 15 s Story teasers for the ten regions (`reel.py --teaser`: the title shot, then four mountains
+  on the drop, then the store card). Next: more Head to head episodes, POV skits and carousels.
