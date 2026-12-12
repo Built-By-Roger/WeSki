@@ -146,3 +146,5 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   empty slope) and Palisades Tahoe (golden light, tan ground) were left out. Next: carousels (stats, safety).
 - 2026-12-12 (afternoon): carousels "Ski safer this season" and "One app instead of five" (7 slides each; script
   `car4.sh` in the scratch folder). Next: more Story teasers per feature, a whole-app long video refresh.
+- 2026-12-12 (afternoon, 2): eight still Stories, one per feature, with both badges (`story.sh` in the scratch folder).
+  Next: European Head to head pairs (Tignes vs Les Arcs, Saalbach vs SkiWelt), Story teasers per feature.
