@@ -125,3 +125,4 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   Friday" forecast post, more POV skits.
 - 2026-12-12 (later): `pov.py` makes a POV skit from two lines, three clips and two screens: "halfway down, totally
   lost" (Stowe, which run) and "the group chat at 3:59 pm" (crew map, meeting point).
+- 2026-12-12 (later): "Around the world in 3D" (74 s, Japan, North America, the Alps; `tour.py` takes a `punch` line).
