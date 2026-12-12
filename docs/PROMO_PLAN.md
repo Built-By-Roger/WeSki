@@ -60,7 +60,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 
 ### C. The whole app
 - [x] C1 "Everything SkiWithMe does in 30 seconds"
-- [ ] C2 "A day on the mountain" story, 60 s: morning forecast, meet the crew, ski, find a friend, après stats
+- [x] C2 "A day on the mountain" story, 60 s: morning forecast, meet the crew, ski, find a friend, après stats
 - [x] C3 Long walkthrough 75-90 s for YouTube Shorts and Reels
 
 ### D. Launch
@@ -73,7 +73,7 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
 ### E. Offer (only once it is live in the app)
 - [x] E1 "First 100 sign-ups get a free week pass" stamp over flyovers, 10-15 s
 - [x] E2 "100 spots" counter version
-- [ ] E3 "Tag who you're taking": crew angle
+- [x] E3 "Tag who you're taking": crew angle
 - [x] E4 Story frame (static) and feed post
 
 ### F. Pictures
@@ -108,3 +108,9 @@ day per account, `PLANS` in `worker/accounts.js`). It has to be live before thos
   scenes, never in the store sets), saved to `design/promo/screens/`; `feature.py` makes a feature video from a track,
   a hook and screens: B6 SOS, B4 which run, B8 radar, B3 "Only want blues?" (the hook avoids "never ends up on a black":
   the app warns when harder terrain cannot be avoided).
+- 2026-12-12 (later): C2 "A day at Stowe" (66 s, every screen from the one simulated Stowe day, light from morning to
+  dusk); E3 "Tag the friend who always gets lost" (16 s, offer). Left: A4 (needs a calm track: the owner's are upbeat),
+  B5 offline, B10 lift waits (empty until skiers send reports: do not show made-up waits), B11 lifts that fit the crew
+  (needs a Group-tab screen with a group). Round 2 ideas: more Guess the mountain and Head to head episodes, an Alps
+  tour and a New England tour (A7 style), "POV: you lost your crew" skit-style text video, a before/after (paper trail
+  map vs 3D), weekly "mountain of the week" posters.
