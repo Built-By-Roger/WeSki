@@ -1,0 +1,46 @@
+{
+ "id": "biwako-valley",
+ "name": "びわ湖バレイ スキー場, Biwako Valley",
+ "region": "Shiga Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201636934",
+ "include_ways": [
+  452284898,
+  452284899,
+  452284900,
+  452284901,
+  452284902,
+  452284903,
+  452284904,
+  452284905
+ ],
+ "osm_bbox": [
+  135.8815,
+  35.2004,
+  135.9109,
+  35.2209
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "d893d55d8611017017f254a5a5af42f8879f38ec",
+  "cc": "JP",
+  "runs": 10,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "1722",
+  "web": "https://www.biwako-valley.com/"
+ },
+ "area_name": "びわ湖バレイ スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Lift"
+ ]
+}

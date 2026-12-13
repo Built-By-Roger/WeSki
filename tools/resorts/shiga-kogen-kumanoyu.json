@@ -1,0 +1,40 @@
+{
+ "id": "shiga-kogen-kumanoyu",
+ "name": "志賀高原 熊の湯スキー場, Shiga Kogen Kumanoyu",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937404334",
+ "include_ways": [
+  310082424,
+  310082425,
+  310082426,
+  310082427,
+  1235958738
+ ],
+ "osm_bbox": [
+  138.4873,
+  36.669,
+  138.5075,
+  36.6872
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "f7ad90ac41f7cdabfae6fb4bbd0653e4fb4390f3",
+  "cc": "JP",
+  "runs": 18,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1662",
+  "web": "https://www.kumanoyu.co.jp/"
+ },
+ "area_name": "志賀高原 熊の湯スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

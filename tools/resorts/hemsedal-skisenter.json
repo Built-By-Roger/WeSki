@@ -1,0 +1,58 @@
+{
+ "id": "hemsedal-skisenter",
+ "name": "Hemsedal skisenter",
+ "region": "Viken, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/2150871",
+ "include_ways": [
+  23556906,
+  23556907,
+  23556908,
+  23556909,
+  23556910,
+  23556911,
+  23567673,
+  23607106,
+  32663142,
+  32665093,
+  54135165,
+  160841889,
+  160841890,
+  160841896,
+  160841901,
+  262096349,
+  996067200,
+  1237258039,
+  1360116323,
+  1360116324,
+  1418376808,
+  1418376809,
+  1580068349
+ ],
+ "osm_bbox": [
+  8.4636,
+  60.8352,
+  8.5575,
+  60.8671
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ce759414455c9c8a4a8a42f2f8cf14fff4ef767e",
+  "cc": "NO",
+  "runs": 96,
+  "lifts": 23,
+  "rated": 1.0,
+  "skimap": "1845",
+  "web": "http://www.skistar.com/hemsedal"
+ },
+ "area_name": "Hemsedal skisenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

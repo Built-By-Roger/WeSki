@@ -1,0 +1,41 @@
+{
+ "id": "oguna-hotaka",
+ "name": "オグナほたかスキー場, Oguna Hotaka",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/908947831",
+ "include_ways": [
+  503122386,
+  503122387,
+  503122391,
+  503122392,
+  503122393,
+  503122394
+ ],
+ "osm_bbox": [
+  139.148,
+  36.7709,
+  139.1832,
+  36.7926
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "2afb8d7d7c4a94c47fd170534d61f84ddc4986f3",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1463",
+  "web": "http://ognahotaka.jp/"
+ },
+ "area_name": "オグナほたかスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
