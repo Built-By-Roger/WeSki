@@ -93,6 +93,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "aletsch-arena": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "alpe-d-huez-grand-domaine": {
    "country": "FR",
    "phone": "+33 4 76 80 37 38",
@@ -545,6 +549,10 @@
    "note": "Printed as 'Sécurité des pistes – Méribel' on a Méribel piste map (found by web search; the file itself could not be opened from the container). On the Courchevel side the first-aid posts (e.g. Chenus) answer on +33 4 79 08 99 00 (courchevel.com/en/a/poste-de-secours-chenus-courchevel-7563385).",
    "checked": "2026-11-24"
   },
+  "courmayeur": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "cranmore-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -885,6 +893,10 @@
   },
   "laurel-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "le-grand-bornand": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "le-grand-domaine": {
@@ -1447,6 +1459,10 @@
    "country": "AT",
    "note": "The resort says to report accidents at the nearest lift station; its lift companies’ numbers are printed on the piste map.",
    "checked": "2026-11-23"
+  },
+  "saas-fee": {
+   "country": "CH",
+   "checked": "2026-12-13"
   },
   "saddleback": {
    "country": "US",

@@ -1,0 +1,6 @@
+{
+ "id": "espace-liberte",
+ "seconds": 855,
+ "failed": "build_data.py failed:\nleft out 6 abandoned, closed or summer-only lifts and runs: 54, 56, way 1544692150, way 1544692151, way 1544692153, way 1544692152\nDEM has holes inside the resort bounds: 9363 cells (3.24%), E 995020..996980, N 6576020..6586500 (needed E 989190..998630, N 6574270..6586510)",
+ "built": "2026-12-13"
+}

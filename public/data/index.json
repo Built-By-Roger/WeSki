@@ -63,6 +63,27 @@
   ]
  },
  {
+  "id": "aletsch-arena",
+  "name": "Aletsch Arena",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.42718,
+  "lon": 8.09329,
+  "baseLat": 46.35658,
+  "baseLon": 8.04564,
+  "top": 2869,
+  "base": 765,
+  "trails": 74,
+  "lifts": 40,
+  "zones": true,
+  "bytes": 2645961,
+  "checked": false,
+  "ext": [
+   9990,
+   9072
+  ]
+ },
+ {
   "id": "alpe-d-huez-grand-domaine",
   "name": "Alpe d'Huez",
   "region": "Is\u00e8re, France",
@@ -1853,6 +1874,28 @@
   ]
  },
  {
+  "id": "courmayeur",
+  "name": "Courmayeur",
+  "region": "Valle D'Aosta, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.84702,
+  "lon": 6.93,
+  "baseLat": 45.78523,
+  "baseLon": 6.97061,
+  "top": 3410,
+  "base": 1207,
+  "trails": 33,
+  "lifts": 24,
+  "zones": true,
+  "bytes": 1480714,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7312,
+   9856
+  ]
+ },
+ {
   "id": "cranmore-mountain",
   "name": "Cranmore Mountain",
   "region": "New Hampshire, USA",
@@ -3223,6 +3266,27 @@
   "ext": [
    1932,
    1568
+  ]
+ },
+ {
+  "id": "le-grand-bornand",
+  "name": "Le Grand-Bornand",
+  "region": "Haute-Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.9597,
+  "lon": 6.47625,
+  "baseLat": 45.94474,
+  "baseLon": 6.43541,
+  "top": 2028,
+  "base": 932,
+  "trails": 50,
+  "lifts": 26,
+  "zones": true,
+  "bytes": 1334537,
+  "checked": false,
+  "ext": [
+   7952,
+   4410
   ]
  },
  {
@@ -5419,6 +5483,27 @@
   "ext": [
    18270,
    14430
+  ]
+ },
+ {
+  "id": "saas-fee",
+  "name": "Saas Fee",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.05191,
+  "lon": 7.8981,
+  "baseLat": 46.10606,
+  "baseLon": 7.92817,
+  "top": 3539,
+  "base": 1780,
+  "trails": 35,
+  "lifts": 26,
+  "zones": true,
+  "bytes": 1165934,
+  "checked": false,
+  "ext": [
+   5026,
+   8022
   ]
  },
  {

@@ -14,6 +14,11 @@
   "runs": 37,
   "lifts": 20
  },
+ "aletsch-arena": {
+  "made": "2026-12-13",
+  "runs": 74,
+  "lifts": 40
+ },
  "alpe-d-huez-grand-domaine": {
   "made": "2026-11-25",
   "runs": 135,
@@ -439,6 +444,11 @@
   "runs": 200,
   "lifts": 102
  },
+ "courmayeur": {
+  "made": "2026-12-13",
+  "runs": 33,
+  "lifts": 24
+ },
  "cranmore-mountain": {
   "made": "2026-11-25",
   "runs": 55,
@@ -763,6 +773,11 @@
   "made": "2026-12-13",
   "runs": 21,
   "lifts": 2
+ },
+ "le-grand-bornand": {
+  "made": "2026-12-13",
+  "runs": 49,
+  "lifts": 26
  },
  "le-grand-domaine": {
   "made": "2026-12-13",
@@ -1283,6 +1298,11 @@
   "made": "2026-11-25",
   "runs": 100,
   "lifts": 82
+ },
+ "saas-fee": {
+  "made": "2026-12-13",
+  "runs": 35,
+  "lifts": 26
  },
  "saddleback": {
   "made": "2026-11-25",

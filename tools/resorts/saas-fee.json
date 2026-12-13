@@ -1,0 +1,71 @@
+{
+ "id": "saas-fee",
+ "name": "Saas Fee",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/3609152",
+ "include_ways": [
+  26316092,
+  26316093,
+  26316094,
+  26316095,
+  26316097,
+  26316098,
+  26316100,
+  26316152,
+  26316153,
+  30724095,
+  30724097,
+  30724108,
+  31353261,
+  31667174,
+  50563219,
+  50855155,
+  50855158,
+  52154854,
+  155478239,
+  333727965,
+  333728692,
+  438186992,
+  480095481,
+  529712573,
+  529712575,
+  929717088,
+  1157121662,
+  1157121663,
+  1157121664,
+  1241739040
+ ],
+ "osm_bbox": [
+  7.8794,
+  46.044,
+  7.9534,
+  46.1222
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "fc37a3084eeca48d1ce164dc7a5862723aaf2013",
+  "cc": "CH",
+  "runs": 85,
+  "lifts": 30,
+  "rated": 0.965,
+  "skimap": "993",
+  "web": "https://www.saas-fee.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Hannig",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Hannig": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}
