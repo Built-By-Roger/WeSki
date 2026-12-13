@@ -531,7 +531,6 @@ function serveStatic(request, url) {
     'content-type': file.type,
     etag: file.etag,
     'cache-control': path.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache',
-    'referrer-policy': 'no-referrer',
   };
   if (request.headers.get('if-none-match') === file.etag) return new Response(null, { status: 304, headers });
   return new Response(request.method === 'HEAD' ? null : file.body, { headers });
