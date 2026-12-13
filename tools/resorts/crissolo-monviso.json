@@ -1,0 +1,46 @@
+{
+ "id": "crissolo-monviso",
+ "name": "Crissolo - Monviso Ski",
+ "region": "Cuneo, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/1465276872",
+ "include_ways": [
+  61672211,
+  62145524,
+  62145533,
+  1419444565
+ ],
+ "osm_bbox": [
+  7.1024,
+  44.6807,
+  7.1635,
+  44.7035
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fd392990396f862f977acc9760c2ebd4e6fcbc14",
+  "cc": "IT",
+  "runs": 12,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "4486",
+  "web": "https://www.comune.crissolo.cn.it/pagine/7/Sport-e-escursionismo"
+ },
+ "area_name": "Crissolo - Monviso Ski",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "6 runs drawn twice"
+}

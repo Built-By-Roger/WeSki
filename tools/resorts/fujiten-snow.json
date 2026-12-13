@@ -1,0 +1,40 @@
+{
+ "id": "fujiten-snow",
+ "name": "ふじてんスノーリゾート, Fujiten Snow",
+ "region": "Yamanashi Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1178492476",
+ "include_ways": [
+  454028510,
+  454028511,
+  454028512,
+  454028513
+ ],
+ "osm_bbox": [
+  138.6822,
+  35.4291,
+  138.695,
+  35.4449
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "11a0bad35a7cd3b88ec5ec604e8f4618a6e9304b",
+  "cc": "JP",
+  "runs": 8,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1585",
+  "web": "https://www.fujiten.net/"
+ },
+ "area_name": "ふじてんスノーリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}
