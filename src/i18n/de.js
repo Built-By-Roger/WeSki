@@ -833,4 +833,7 @@ export default {
   1838: "Bergliste verkleinern",
   1839: "Ein Teil der Vorhersage für diesen Tag fehlt.",
   1840: "Du kannst in dieser Gruppe keine weiteren Meldungen senden. Schreib an hello@builtbyroger.app.",
+  1841: "Rettungsdienst",
+  1842: "Polizei",
+  1843: "Feuerwehr",
 };
