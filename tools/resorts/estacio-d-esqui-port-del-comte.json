@@ -1,0 +1,48 @@
+{
+ "id": "estacio-d-esqui-port-del-comte",
+ "name": "Estació d'esquí Port del Comte",
+ "region": "Lleida, Spain",
+ "tz": "Europe/Madrid",
+ "auto": true,
+ "area_osm": "way/738136889",
+ "include_ways": [
+  153175068,
+  153175069,
+  153175070,
+  204854697,
+  204854698,
+  204854699,
+  204857421,
+  253034881,
+  253034884,
+  253034886,
+  259165886,
+  259165887,
+  1230154354
+ ],
+ "osm_bbox": [
+  1.5254,
+  42.1565,
+  1.5688,
+  42.2039
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "5de76e63f17d805e0408c795d97d0eb510223c49",
+  "cc": "ES",
+  "runs": 38,
+  "lifts": 13,
+  "rated": 0.974,
+  "skimap": "1982",
+  "web": "https://www.portdelcomte.net/"
+ },
+ "area_name": "Estació d'esquí Port del Comte",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

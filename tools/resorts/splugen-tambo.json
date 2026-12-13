@@ -1,0 +1,40 @@
+{
+ "id": "splugen-tambo",
+ "name": "Splügen-Tambo",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/8993452",
+ "include_ways": [
+  31745015,
+  31745016,
+  31745288,
+  71881063,
+  222978529,
+  334617057,
+  1235227706
+ ],
+ "osm_bbox": [
+  9.3024,
+  46.5171,
+  9.3336,
+  46.5515
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "a576a9778987780492fa148fd909b5c38caf0552",
+  "cc": "CH",
+  "runs": 49,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "3800",
+  "web": "https://www.spluegen.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
