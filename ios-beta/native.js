@@ -3,6 +3,7 @@ import { NativePurchases } from '@capgo/native-purchases';
 import { AgeSignals } from '@capawesome/capacitor-age-signals';
 import { AGE_GATES, ageFromRange } from '../src/agesignal.js';
 import { Locator } from '../src/location.js';
+import { WatchBridge } from '../src/watchlink.js';
 
 const background = registerPlugin('BackgroundGeolocation');
 /** The same file runs in the iPhone app and the Android app (ios-beta/prepare.mjs --android). */
@@ -267,3 +268,8 @@ window.SkiWithMeAge = {
     return ageFromRange(result);
   },
 };
+
+// ---- Apple Watch (#312, docs/WATCH_PLAN.md). The plugin is in the iPhone app only when it was built with the watch app
+// (ios-beta/watch/add_watch.py); without it every call fails quietly and nothing is ever sent. src/main.js finds this
+// as window.SkiWithMeWatch, sends the watch a small snapshot every few seconds and obeys its buttons.
+if (!ANDROID) window.SkiWithMeWatch = new WatchBridge(registerPlugin('SkiWithMeWatch'));

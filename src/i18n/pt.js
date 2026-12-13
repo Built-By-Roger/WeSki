@@ -833,4 +833,8 @@ export default {
   1838: "Diminuir a lista de montanhas",
   1839: "Falta parte da previsão deste dia.",
   1840: "Você não pode enviar mais denúncias neste grupo. Escreva para hello@builtbyroger.app.",
+  1841: "Ainda sem localização",
+  1842: "Longe da montanha",
+  1843: "Registo iniciado no relógio.",
+  1844: "Registo terminado no relógio.",
 };

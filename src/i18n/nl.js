@@ -833,4 +833,8 @@ export default {
   1838: "Berglijst kleiner maken",
   1839: "Een deel van de verwachting voor deze dag ontbreekt.",
   1840: "Je kunt in deze groep geen meldingen meer versturen. Schrijf naar hello@builtbyroger.app.",
+  1841: "Nog geen locatie",
+  1842: "Niet op de berg",
+  1843: "Bijhouden gestart vanaf je horloge.",
+  1844: "Bijhouden gestopt vanaf je horloge.",
 };

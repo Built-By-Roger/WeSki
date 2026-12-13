@@ -833,4 +833,8 @@ export default {
   1838: "Riduci l’elenco delle montagne",
   1839: "Manca una parte delle previsioni di questo giorno.",
   1840: "Non puoi inviare altre segnalazioni in questo gruppo. Scrivi a hello@builtbyroger.app.",
+  1841: "Ancora nessuna posizione",
+  1842: "Lontano dalla montagna",
+  1843: "Tracciamento avviato dall'orologio.",
+  1844: "Tracciamento terminato dall'orologio.",
 };

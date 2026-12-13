@@ -1340,4 +1340,8 @@ export default {
   1838: "Make the mountain list smaller",
   1839: "Part of this day's forecast is missing.",
   1840: "You cannot send more reports in this group. Write to hello@builtbyroger.app instead.",
+  1841: "No location yet",
+  1842: "Away from the mountain",
+  1843: "Tracking started from your watch.",
+  1844: "Tracking ended from your watch.",
 };

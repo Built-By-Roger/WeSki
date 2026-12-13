@@ -1,9 +1,9 @@
 // Spoken directions. Guide decides what to say and when (pure logic, unit-tested);
 // Speaker says it through the phone's built-in speech voice, which follows headphones.
 
-const LEAD_S = 9;        // say a turn about this many seconds before reaching it
-const GPS_SLACK = 15;    // metres: GPS fixes arrive about a second late and a few metres off
-const PREP_S = 25;       // early "in 300 feet…" heads-up
+export const LEAD_S = 9;        // say a turn about this many seconds before reaching it
+export const GPS_SLACK = 15;    // metres: GPS fixes arrive about a second late and a few metres off
+export const PREP_S = 25;       // early "in 300 feet…" heads-up
 
 import { t, speechLang, onLangChange } from './i18n.js';
 

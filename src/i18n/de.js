@@ -833,4 +833,8 @@ export default {
   1838: "Bergliste verkleinern",
   1839: "Ein Teil der Vorhersage für diesen Tag fehlt.",
   1840: "Du kannst in dieser Gruppe keine weiteren Meldungen senden. Schreib an hello@builtbyroger.app.",
+  1841: "Noch kein Standort",
+  1842: "Nicht am Berg",
+  1843: "Aufzeichnung über deine Uhr gestartet.",
+  1844: "Aufzeichnung über deine Uhr beendet.",
 };
