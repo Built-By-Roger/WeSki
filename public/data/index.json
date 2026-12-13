@@ -486,6 +486,27 @@
   ]
  },
  {
+  "id": "beaver-mountain",
+  "name": "Beaver Mountain",
+  "region": "Utah, USA",
+  "tz": "America/Denver",
+  "lat": 41.96453,
+  "lon": -111.55662,
+  "baseLat": 41.96793,
+  "baseLon": -111.53848,
+  "top": 2671,
+  "base": 2181,
+  "trails": 48,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 658394,
+  "checked": false,
+  "ext": [
+   3332,
+   5012
+  ]
+ },
+ {
   "id": "beaver-valley",
   "name": "Beaver Valley",
   "region": "Ontario, Canada",
@@ -609,6 +630,27 @@
   "ext": [
    1624,
    1554
+  ]
+ },
+ {
+  "id": "big-powderhorn-mountain",
+  "name": "Big Powderhorn Mountain",
+  "region": "Michigan, USA",
+  "tz": "America/Menominee",
+  "lat": 46.50318,
+  "lon": -90.09579,
+  "baseLat": 46.5096,
+  "baseLon": -90.09461,
+  "top": 498,
+  "base": 371,
+  "trails": 43,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 255691,
+  "checked": false,
+  "ext": [
+   2324,
+   1778
   ]
  },
  {
@@ -1286,6 +1328,27 @@
   ]
  },
  {
+  "id": "christie-mountain",
+  "name": "Christie Mountain",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 45.50478,
+  "lon": -91.38777,
+  "baseLat": 45.50867,
+  "baseLon": -91.38033,
+  "top": 501,
+  "base": 398,
+  "trails": 27,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 156722,
+  "checked": false,
+  "ext": [
+   1526,
+   1512
+  ]
+ },
+ {
   "id": "cooper",
   "name": "Ski Cooper",
   "region": "Colorado, USA",
@@ -1560,6 +1623,27 @@
   ]
  },
  {
+  "id": "echo-valley-washington",
+  "name": "Echo Valley",
+  "region": "Washington, USA",
+  "tz": "America/Los_Angeles",
+  "lat": 47.9382,
+  "lon": -120.06122,
+  "baseLat": 47.93502,
+  "baseLon": -120.05573,
+  "top": 944,
+  "base": 797,
+  "trails": 7,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 133525,
+  "checked": false,
+  "ext": [
+   1386,
+   1484
+  ]
+ },
+ {
   "id": "eldora",
   "name": "Eldora",
   "region": "Colorado, USA",
@@ -1599,6 +1683,28 @@
   "ext": [
    2100,
    2394
+  ]
+ },
+ {
+  "id": "fairmont-hot-springs",
+  "name": "Fairmont Hot Springs",
+  "region": "British Columbia, Canada",
+  "tz": "America/Edmonton",
+  "lat": 50.33564,
+  "lon": -115.81451,
+  "baseLat": 50.33777,
+  "baseLon": -115.82723,
+  "top": 1475,
+  "base": 1220,
+  "trails": 13,
+  "lifts": 3,
+  "zones": true,
+  "bytes": 287275,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2702,
+   2184
   ]
  },
  {
@@ -2426,6 +2532,27 @@
   ]
  },
  {
+  "id": "loup-loup-bowl",
+  "name": "Loup Loup Ski Bowl",
+  "region": "Washington, USA",
+  "tz": "America/Los_Angeles",
+  "lat": 48.38859,
+  "lon": -119.92472,
+  "baseLat": 48.39331,
+  "baseLon": -119.9111,
+  "top": 1611,
+  "base": 1238,
+  "trails": 14,
+  "lifts": 3,
+  "zones": true,
+  "bytes": 218756,
+  "checked": false,
+  "ext": [
+   2114,
+   1834
+  ]
+ },
+ {
   "id": "loveland-basin",
   "name": "Loveland Basin",
   "region": "Colorado, USA",
@@ -2865,6 +2992,27 @@
   "ext": [
    2716,
    1890
+  ]
+ },
+ {
+  "id": "mount-lemmon-valley",
+  "name": "Mount Lemmon Ski Valley",
+  "region": "Arizona, USA",
+  "tz": "America/Phoenix",
+  "lat": 32.44201,
+  "lon": -110.78089,
+  "baseLat": 32.44746,
+  "baseLon": -110.77887,
+  "top": 2754,
+  "base": 2519,
+  "trails": 21,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 190600,
+  "checked": false,
+  "ext": [
+   1820,
+   1554
   ]
  },
  {
@@ -3671,6 +3819,27 @@
   ]
  },
  {
+  "id": "powder-ridge-minnesota",
+  "name": "Powder Ridge",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 45.34428,
+  "lon": -94.31094,
+  "baseLat": 45.34455,
+  "baseLon": -94.30487,
+  "top": 432,
+  "base": 355,
+  "trails": 13,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 132166,
+  "checked": false,
+  "ext": [
+   1456,
+   1372
+  ]
+ },
+ {
   "id": "purgatory",
   "name": "Purgatory",
   "region": "Colorado, USA",
@@ -3900,6 +4069,27 @@
   "ext": [
    1792,
    1610
+  ]
+ },
+ {
+  "id": "sasquatch-mountain",
+  "name": "Sasquatch Mountain",
+  "region": "British Columbia, Canada",
+  "tz": "America/Vancouver",
+  "lat": 49.39114,
+  "lon": -121.93451,
+  "baseLat": 49.38063,
+  "baseLon": -121.935,
+  "top": 1315,
+  "base": 975,
+  "trails": 38,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 334568,
+  "checked": false,
+  "ext": [
+   2520,
+   2758
   ]
  },
  {
@@ -5147,6 +5337,27 @@
   "ext": [
    2912,
    2786
+  ]
+ },
+ {
+  "id": "willamette-pass",
+  "name": "Willamette Pass",
+  "region": "Oregon, USA",
+  "tz": "America/Los_Angeles",
+  "lat": 43.6098,
+  "lon": -122.0168,
+  "baseLat": 43.59892,
+  "baseLon": -122.03427,
+  "top": 2035,
+  "base": 1561,
+  "trails": 34,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 437684,
+  "checked": false,
+  "ext": [
+   3360,
+   2842
   ]
  },
  {

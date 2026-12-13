@@ -1,0 +1,33 @@
+{
+ "id": "mount-lemmon-valley",
+ "name": "Mount Lemmon Ski Valley",
+ "region": "Arizona, USA",
+ "tz": "America/Phoenix",
+ "auto": true,
+ "area_osm": "relation/3187217",
+ "include_ways": [
+  38407450,
+  236854563,
+  1213922263
+ ],
+ "osm_bbox": [
+  -110.7963,
+  32.4348,
+  -110.7697,
+  32.455
+ ],
+ "openskimap": {
+  "id": "c42b27b8728aaa69e62c939ac600f888db80bf13",
+  "cc": "US",
+  "runs": 21,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "550",
+  "web": "https://www.skithelemmon.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

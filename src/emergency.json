@@ -207,6 +207,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "beaver-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "beaver-valley": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -243,6 +247,10 @@
    "label": "Jack Frost Big Boulder Ski Patrol",
    "source": "https://www.jfbb.com/-/aemasset/sitecore/jack-frost-big-boulder/maps/20231103_JFBB_winter-trail_map_001.pdf",
    "checked": "2026-11-24"
+  },
+  "big-powderhorn-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "big-sky": {
    "country": "US",
@@ -428,6 +436,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "christie-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "cooper": {
    "country": "US",
    "checked": "2026-12-13"
@@ -505,6 +517,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "echo-valley-washington": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "eldora": {
    "country": "US",
    "phone": "303-258-8102",
@@ -516,6 +532,10 @@
   "elk-mountain": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "fairmont-hot-springs": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "fernie-alpine": {
    "country": "CA",
@@ -755,6 +775,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "loup-loup-bowl": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "loveland-basin": {
    "country": "US",
    "checked": "2026-11-23"
@@ -867,6 +891,10 @@
   "mount-ashland": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "mount-lemmon-valley": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "mount-peter": {
    "country": "US",
@@ -1099,6 +1127,10 @@
    "source": "https://powderridgepark.com/hours-directions/",
    "checked": "2026-11-23"
   },
+  "powder-ridge-minnesota": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "purgatory": {
    "country": "US",
    "phone": "(970) 385-2178",
@@ -1162,6 +1194,10 @@
   },
   "saskadena-six": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "sasquatch-mountain": {
+   "country": "CA",
    "checked": "2026-12-13"
   },
   "schweitzer-mountain": {
@@ -1527,6 +1563,10 @@
    "label": "Wildcat Ski Patrol",
    "source": "https://www.skiwildcat.com/-/aemasset/sitecore/wildcat/maps/20221122_WC_winter-trail_map_001.pdf",
    "checked": "2026-11-24"
+  },
+  "willamette-pass": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "wilmot-mountain": {
    "country": "US",

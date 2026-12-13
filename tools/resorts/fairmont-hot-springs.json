@@ -1,0 +1,37 @@
+{
+ "id": "fairmont-hot-springs",
+ "name": "Fairmont Hot Springs",
+ "region": "British Columbia, Canada",
+ "tz": "America/Edmonton",
+ "auto": true,
+ "area_osm": "relation/4080466",
+ "include_ways": [
+  258194983,
+  258194984,
+  258194985
+ ],
+ "osm_bbox": [
+  -115.8509,
+  50.3232,
+  -115.8032,
+  50.3489
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "2d18333956794a17b18acdc7c2bbafe63e79ab1b",
+  "cc": "CA",
+  "runs": 25,
+  "lifts": 3,
+  "rated": 0.88,
+  "skimap": "47",
+  "web": "https://www.fairmonthotsprings.com"
+ },
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 51%, 1 m lidar 49%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 49.4,
+  "30m": 50.6
+ }
+}

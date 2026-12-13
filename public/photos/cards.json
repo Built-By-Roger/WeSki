@@ -114,6 +114,11 @@
   "runs": 163,
   "lifts": 25
  },
+ "beaver-mountain": {
+  "made": "2026-12-13",
+  "runs": 48,
+  "lifts": 6
+ },
  "beaver-valley": {
   "made": "2026-12-13",
   "runs": 26,
@@ -143,6 +148,11 @@
   "made": "2026-11-25",
   "runs": 18,
   "lifts": 7
+ },
+ "big-powderhorn-mountain": {
+  "made": "2026-12-13",
+  "runs": 43,
+  "lifts": 10
  },
  "big-sky": {
   "made": "2026-11-25",
@@ -304,6 +314,11 @@
   "runs": 44,
   "lifts": 11
  },
+ "christie-mountain": {
+  "made": "2026-12-13",
+  "runs": 27,
+  "lifts": 5
+ },
  "cooper": {
   "made": "2026-12-13",
   "runs": 62,
@@ -369,6 +384,11 @@
   "runs": 67,
   "lifts": 11
  },
+ "echo-valley-washington": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
+ },
  "eldora": {
   "made": "2026-11-25",
   "runs": 61,
@@ -378,6 +398,11 @@
   "made": "2026-11-25",
   "runs": 30,
   "lifts": 7
+ },
+ "fairmont-hot-springs": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 3
  },
  "fernie-alpine": {
   "made": "2026-11-25",
@@ -574,6 +599,11 @@
   "runs": 69,
   "lifts": 8
  },
+ "loup-loup-bowl": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 3
+ },
  "loveland-basin": {
   "made": "2026-11-25",
   "runs": 86,
@@ -678,6 +708,11 @@
   "made": "2026-11-25",
   "runs": 52,
   "lifts": 6
+ },
+ "mount-lemmon-valley": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 3
  },
  "mount-peter": {
   "made": "2026-12-13",
@@ -869,6 +904,11 @@
   "runs": 12,
   "lifts": 8
  },
+ "powder-ridge-minnesota": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 6
+ },
  "purgatory": {
   "made": "2026-11-25",
   "runs": 103,
@@ -923,6 +963,11 @@
   "made": "2026-12-13",
   "runs": 25,
   "lifts": 3
+ },
+ "sasquatch-mountain": {
+  "made": "2026-12-13",
+  "runs": 38,
+  "lifts": 5
  },
  "schweitzer-mountain": {
   "made": "2026-11-25",
@@ -1218,6 +1263,11 @@
   "made": "2026-11-25",
   "runs": 47,
   "lifts": 4
+ },
+ "willamette-pass": {
+  "made": "2026-12-13",
+  "runs": 34,
+  "lifts": 6
  },
  "wilmot-mountain": {
   "made": "2026-11-25",

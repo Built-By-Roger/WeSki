@@ -1,130 +1,23 @@
 [
  {
-  "id": "mt-baldy",
-  "name": "Mt. Baldy",
-  "region": "California, USA",
-  "seconds": 82,
+  "id": "fairmont-hot-springs",
+  "name": "Fairmont Hot Springs",
+  "region": "British Columbia, Canada",
+  "seconds": 63,
   "hold": [],
   "soft": [
-   "ratings not checked against the resort"
+   "ratings not checked against the resort",
+   "30 m terrain"
   ],
-  "osk_lifts": 4,
-  "osk_runs": 29,
-  "lifts": 4,
-  "runs": 33,
-  "named": 27,
-  "km": 15.1,
+  "osk_lifts": 3,
+  "osk_runs": 25,
+  "lifts": 3,
+  "runs": 22,
+  "named": 13,
+  "km": 11.6,
   "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   33,
-   33
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "the-mountain-top-at-grand-geneva-spa",
-  "name": "The Mountain Top at Grand Geneva Resort & Spa",
-  "region": "Wisconsin, USA",
-  "seconds": 49,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 18,
-  "lifts": 6,
-  "runs": 19,
-  "named": 19,
-  "km": 3.3,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   19,
-   19
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "cooper",
-  "name": "Ski Cooper",
-  "region": "Colorado, USA",
-  "seconds": 55,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 5,
-  "osk_runs": 63,
-  "lifts": 5,
-  "runs": 63,
-  "named": 62,
-  "km": 37.2,
-  "osk_lift_ids_on_map": [
-   5,
-   5
-  ],
-  "reachable": [
-   63,
-   63
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "alpine-valley-wisconsin",
-  "name": "Alpine Valley",
-  "region": "Wisconsin, USA",
-  "seconds": 71,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 15,
-  "osk_runs": 23,
-  "lifts": 15,
-  "runs": 21,
-  "named": 21,
-  "km": 5.8,
-  "osk_lift_ids_on_map": [
-   15,
-   15
+   3,
+   3
   ],
   "reachable": [
    22,
@@ -132,7 +25,7 @@
   ],
   "conn": {
    "unreachable": 0,
-   "dead_end": 0,
+   "dead_end": 1,
    "outside_core": 0,
    "lift_end": 0,
    "uphill": 0,
@@ -140,141 +33,32 @@
   },
   "guess_pct": 0,
   "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
+  "terrain_res": 30,
   "gate": "publish"
  },
  {
-  "id": "white-pass",
-  "name": "White Pass",
-  "region": "Washington, USA",
-  "seconds": 57,
+  "id": "sasquatch-mountain",
+  "name": "Sasquatch Mountain",
+  "region": "British Columbia, Canada",
+  "seconds": 42,
   "hold": [],
   "soft": [
+   "isolated by rule: Littlefoot Carpet Lift",
    "ratings not checked against the resort"
   ],
-  "osk_lifts": 8,
-  "osk_runs": 64,
-  "lifts": 8,
-  "runs": 72,
-  "named": 68,
-  "km": 44.7,
+  "osk_lifts": 5,
+  "osk_runs": 39,
+  "lifts": 5,
+  "runs": 40,
+  "named": 38,
+  "km": 18.8,
   "osk_lift_ids_on_map": [
-   8,
-   8
+   5,
+   5
   ],
   "reachable": [
-   72,
-   72
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "diamond-peak",
-  "name": "Diamond Peak",
-  "region": "Nevada, USA",
-  "seconds": 68,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 31,
-  "lifts": 6,
-  "runs": 29,
-  "named": 29,
-  "km": 15.3,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   29,
-   29
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "nordic-valley-wolf-mountain",
-  "name": "Nordic Valley (Wolf Mountain)",
-  "region": "Utah, USA",
-  "seconds": 45,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "1 runs raised by the steepness check"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 41,
-  "lifts": 6,
-  "runs": 42,
-  "named": 39,
-  "km": 23.0,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   42,
-   42
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 2,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "soda-springs",
-  "name": "Soda Springs",
-  "region": "California, USA",
-  "seconds": 38,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Surface lift",
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 18,
-  "lifts": 6,
-  "runs": 18,
-  "named": 18,
-  "km": 6.9,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   18,
-   18
+   40,
+   40
   ],
   "conn": {
    "unreachable": 0,
@@ -290,27 +74,27 @@
   "gate": "publish"
  },
  {
-  "id": "devil-s-head",
-  "name": "Devil's Head",
+  "id": "christie-mountain",
+  "name": "Christie Mountain",
   "region": "Wisconsin, USA",
-  "seconds": 36,
+  "seconds": 33,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
   ],
-  "osk_lifts": 8,
-  "osk_runs": 28,
-  "lifts": 8,
-  "runs": 25,
-  "named": 19,
-  "km": 11.7,
+  "osk_lifts": 5,
+  "osk_runs": 22,
+  "lifts": 5,
+  "runs": 27,
+  "named": 27,
+  "km": 6.2,
   "osk_lift_ids_on_map": [
-   8,
-   8
+   5,
+   5
   ],
   "reachable": [
-   26,
-   28
+   27,
+   27
   ],
   "conn": {
    "unreachable": 0,
@@ -326,27 +110,63 @@
   "gate": "publish"
  },
  {
-  "id": "sky-tavern",
-  "name": "Sky Tavern",
-  "region": "Nevada, USA",
-  "seconds": 40,
+  "id": "beaver-mountain",
+  "name": "Beaver Mountain",
+  "region": "Utah, USA",
+  "seconds": 68,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
   ],
-  "osk_lifts": 4,
-  "osk_runs": 22,
-  "lifts": 4,
-  "runs": 22,
-  "named": 22,
-  "km": 6.6,
+  "osk_lifts": 6,
+  "osk_runs": 55,
+  "lifts": 6,
+  "runs": 57,
+  "named": 48,
+  "km": 33.6,
   "osk_lift_ids_on_map": [
-   4,
-   4
+   6,
+   6
   ],
   "reachable": [
-   22,
-   22
+   61,
+   61
+  ],
+  "conn": {
+   "unreachable": 1,
+   "dead_end": 1,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 1,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "mount-lemmon-valley",
+  "name": "Mount Lemmon Ski Valley",
+  "region": "Arizona, USA",
+  "seconds": 43,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 21,
+  "lifts": 3,
+  "runs": 21,
+  "named": 21,
+  "km": 6.6,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   21,
+   21
   ],
   "conn": {
    "unreachable": 0,
@@ -355,6 +175,186 @@
    "lift_end": 0,
    "uphill": 0,
    "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "powder-ridge-minnesota",
+  "name": "Powder Ridge",
+  "region": "Minnesota, USA",
+  "seconds": 29,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 13,
+  "lifts": 6,
+  "runs": 13,
+  "named": 13,
+  "km": 3.8,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   13,
+   13
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "willamette-pass",
+  "name": "Willamette Pass",
+  "region": "Oregon, USA",
+  "seconds": 47,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 32,
+  "lifts": 6,
+  "runs": 35,
+  "named": 34,
+  "km": 24.7,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   35,
+   35
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 10,
+  "gate": "publish"
+ },
+ {
+  "id": "echo-valley-washington",
+  "name": "Echo Valley",
+  "region": "Washington, USA",
+  "seconds": 32,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 4,
+  "osk_runs": 12,
+  "lifts": 4,
+  "runs": 12,
+  "named": 7,
+  "km": 3.0,
+  "osk_lift_ids_on_map": [
+   4,
+   4
+  ],
+  "reachable": [
+   12,
+   12
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "loup-loup-bowl",
+  "name": "Loup Loup Ski Bowl",
+  "region": "Washington, USA",
+  "seconds": 57,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 19,
+  "lifts": 3,
+  "runs": 18,
+  "named": 14,
+  "km": 10.1,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   18,
+   18
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "big-powderhorn-mountain",
+  "name": "Big Powderhorn Mountain",
+  "region": "Michigan, USA",
+  "seconds": 38,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 10,
+  "osk_runs": 48,
+  "lifts": 10,
+  "runs": 45,
+  "named": 43,
+  "km": 13.8,
+  "osk_lift_ids_on_map": [
+   10,
+   10
+  ],
+  "reachable": [
+   45,
+   45
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 1
   },
   "guess_pct": 0,
   "ratings": "OpenStreetMap, not checked",
