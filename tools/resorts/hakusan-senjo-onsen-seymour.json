@@ -1,0 +1,39 @@
+{
+ "id": "hakusan-senjo-onsen-seymour",
+ "name": "白山セイモアスキー場, Hakusan Senjo Onsen Seymour",
+ "region": "Ishikawa Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1220434615",
+ "include_ways": [
+  452859427,
+  452859428,
+  452859429,
+  452859430
+ ],
+ "osm_bbox": [
+  136.675,
+  36.3323,
+  136.6978,
+  36.3505
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "0aab3509cdc8a6783a7ea85db80b674d1c54d346",
+  "cc": "JP",
+  "runs": 11,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1567",
+  "web": "https://sam-hakusan.com/seymour/"
+ },
+ "area_name": "白山セイモアスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -649,7 +649,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -760,6 +760,27 @@
   "ext": [
    15072,
    10944
+  ]
+ },
+ {
+  "id": "asarigawa-onsen",
+  "name": "\u671d\u91cc\u5ddd\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Asarigawa Onsen",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.1312,
+  "lon": 141.01557,
+  "baseLat": 43.14419,
+  "baseLon": 141.0364,
+  "top": 626,
+  "base": 153,
+  "trails": 8,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 255057,
+  "checked": false,
+  "ext": [
+   2604,
+   2478
   ]
  },
  {
@@ -1032,7 +1053,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1795,7 +1816,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2409,7 +2430,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2430,7 +2451,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4314,6 +4335,28 @@
   ]
  },
  {
+  "id": "gausta-skisenter",
+  "name": "Gausta skisenter",
+  "region": "Vestfold og Telemark, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 59.85644,
+  "lon": 8.71769,
+  "baseLat": 59.88144,
+  "baseLon": 8.70166,
+  "top": 1249,
+  "base": 710,
+  "trails": 1,
+  "lifts": 12,
+  "zones": false,
+  "bytes": 921639,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4382,
+   4956
+  ]
+ },
+ {
   "id": "gautefall-skisenter",
   "name": "Gautefall skisenter",
   "region": "Vestfold og Telemark, Norway",
@@ -4604,7 +4647,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -4754,7 +4797,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -4801,6 +4844,27 @@
   "ext": [
    1946,
    2156
+  ]
+ },
+ {
+  "id": "hakusan-senjo-onsen-seymour",
+  "name": "\u767d\u5c71\u30bb\u30a4\u30e2\u30a2\u30b9\u30ad\u30fc\u5834, Hakusan Senjo Onsen Seymour",
+  "region": "Ishikawa Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.33534,
+  "lon": 136.69116,
+  "baseLat": 36.34722,
+  "baseLon": 136.67868,
+  "top": 1019,
+  "base": 297,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 233202,
+  "checked": false,
+  "ext": [
+   2310,
+   2282
   ]
  },
  {
@@ -4912,6 +4976,28 @@
   ]
  },
  {
+  "id": "herlikovice",
+  "name": "Herl\u00edkovice",
+  "region": "Hradec Kr\u00e1lov\u00e9, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.65807,
+  "lon": 15.57535,
+  "baseLat": 50.65387,
+  "baseLon": 15.60472,
+  "top": 1007,
+  "base": 534,
+  "trails": 8,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 346788,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2996,
+   2254
+  ]
+ },
+ {
   "id": "heuberg-arena-walmendingerhorn",
   "name": "Skigebiet Heuberg Arena/Walmendingerhorn",
   "region": "Vorarlberg, Austria",
@@ -4955,6 +5041,27 @@
   ]
  },
  {
+  "id": "hida-funayama-snow-arkopia",
+  "name": "\u3072\u3060\u821f\u5c71\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8\u30a2\u30eb\u30b3\u30d4\u30a2\u30b9\u30ad\u30fc\u5834\u304f\u308b\u307f, Hida Funayama Snow Resort Arkopia",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.02838,
+  "lon": 137.24685,
+  "baseLat": 36.0389,
+  "baseLon": 137.26099,
+  "top": 1261,
+  "base": 858,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 206573,
+  "checked": false,
+  "ext": [
+   2254,
+   2352
+  ]
+ },
+ {
   "id": "hidden-valley-highlands",
   "name": "Hidden Valley Highlands",
   "region": "Ontario, Canada",
@@ -4989,7 +5096,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -5376,6 +5483,28 @@
   "ext": [
    1204,
    1666
+  ]
+ },
+ {
+  "id": "idre-fjall",
+  "name": "Idre Fj\u00e4ll",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 61.88825,
+  "lon": 12.85843,
+  "baseLat": 61.88501,
+  "baseLon": 12.81955,
+  "top": 890,
+  "base": 584,
+  "trails": 38,
+  "lifts": 24,
+  "zones": true,
+  "bytes": 785472,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4074,
+   3416
   ]
  },
  {
@@ -8058,7 +8187,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -8998,6 +9127,28 @@
   "ext": [
    1582,
    1568
+  ]
+ },
+ {
+  "id": "nad-nadrazim-belveder",
+  "name": "Nad N\u00e1dra\u017e\u00edm - Belveder",
+  "region": "Plze\u0148, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 49.14593,
+  "lon": 13.23951,
+  "baseLat": 49.14209,
+  "baseLon": 13.23039,
+  "top": 908,
+  "base": 790,
+  "trails": 8,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 252613,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2002,
+   1414
   ]
  },
  {
@@ -10079,7 +10230,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -11340,7 +11491,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -13582,6 +13733,27 @@
   ]
  },
  {
+  "id": "tomamu",
+  "name": "\u30c8\u30de\u30e0 \u30b9\u30ad\u30fc\u5834, Tomamu",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.07822,
+  "lon": 142.59733,
+  "baseLat": 43.065,
+  "baseLon": 142.62326,
+  "top": 1172,
+  "base": 586,
+  "trails": 29,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 456142,
+  "checked": false,
+  "ext": [
+   4046,
+   2632
+  ]
+ },
+ {
   "id": "touristique-du-massif-du-sud",
   "name": "Station touristique du Massif du Sud",
   "region": "Quebec, Canada",
@@ -13855,6 +14027,28 @@
   "ext": [
    9522,
    15847
+  ]
+ },
+ {
+  "id": "valcianska-dolina",
+  "name": "Val\u010dianska dolina",
+  "region": "Zilina, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.01138,
+  "lon": 18.79032,
+  "baseLat": 49.01464,
+  "baseLon": 18.80721,
+  "top": 824,
+  "base": 508,
+  "trails": 6,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 196010,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2282,
+   1288
   ]
  },
  {
@@ -14150,7 +14344,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

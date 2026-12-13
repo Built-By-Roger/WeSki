@@ -179,6 +179,11 @@
   "runs": 146,
   "lifts": 48
  },
+ "asarigawa-onsen": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 4
+ },
  "aspen-highlands": {
   "made": "2026-11-25",
   "runs": 111,
@@ -1014,6 +1019,11 @@
   "runs": 29,
   "lifts": 3
  },
+ "gausta-skisenter": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 12
+ },
  "gautefall-skisenter": {
   "made": "2026-12-13",
   "runs": 0,
@@ -1129,6 +1139,11 @@
   "runs": 6,
   "lifts": 4
  },
+ "hakusan-senjo-onsen-seymour": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "harper-mountain": {
   "made": "2026-12-13",
   "runs": 15,
@@ -1154,6 +1169,11 @@
   "runs": 54,
   "lifts": 23
  },
+ "herlikovice": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 10
+ },
  "heuberg-arena-walmendingerhorn": {
   "made": "2026-12-13",
   "runs": 20,
@@ -1162,6 +1182,11 @@
  "hickory-center": {
   "made": "2026-12-13",
   "runs": 15,
+  "lifts": 4
+ },
+ "hida-funayama-snow-arkopia": {
+  "made": "2026-12-13",
+  "runs": 0,
   "lifts": 4
  },
  "hidden-valley-highlands": {
@@ -1263,6 +1288,11 @@
   "made": "2026-12-13",
   "runs": 11,
   "lifts": 8
+ },
+ "idre-fjall": {
+  "made": "2026-12-13",
+  "runs": 38,
+  "lifts": 24
  },
  "idre-himmelfjall": {
   "made": "2026-12-13",
@@ -2113,6 +2143,11 @@
   "made": "2026-12-13",
   "runs": 16,
   "lifts": 5
+ },
+ "nad-nadrazim-belveder": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 6
  },
  "nakiska": {
   "made": "2026-11-25",
@@ -3189,6 +3224,11 @@
   "runs": 0,
   "lifts": 7
  },
+ "tomamu": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 7
+ },
  "touristique-du-massif-du-sud": {
   "made": "2026-12-13",
   "runs": 27,
@@ -3253,6 +3293,11 @@
   "made": "2026-11-25",
   "runs": 103,
   "lifts": 33
+ },
+ "valcianska-dolina": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 7
  },
  "valfjallet-skicenter": {
   "made": "2026-12-13",

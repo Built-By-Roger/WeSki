@@ -1,0 +1,42 @@
+{
+ "id": "tomamu",
+ "name": "トマム スキー場, Tomamu",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/913328023",
+ "include_ways": [
+  303766870,
+  441157575,
+  441161650,
+  441161653,
+  441164003,
+  441164004,
+  912892854
+ ],
+ "osm_bbox": [
+  142.5926,
+  43.0579,
+  142.6439,
+  43.0824
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "081b92dc64135404311de29c6d9b87da23097e0e",
+  "cc": "JP",
+  "runs": 37,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "1233",
+  "web": "https://www.snowtomamu.jp/"
+ },
+ "area_name": "トマム スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

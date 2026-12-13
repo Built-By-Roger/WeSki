@@ -784,6 +784,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "asarigawa-onsen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "aspen-highlands": {
    "country": "US",
    "phone": "970-544-3052",
@@ -1574,6 +1578,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "gausta-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "gautefall-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -1679,6 +1687,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "hakusan-senjo-onsen-seymour": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "harper-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1703,12 +1715,20 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "herlikovice": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "heuberg-arena-walmendingerhorn": {
    "country": "AT",
    "checked": "2026-12-13"
   },
   "hickory-center": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "hida-funayama-snow-arkopia": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "hidden-valley-highlands": {
@@ -1797,6 +1817,10 @@
   },
   "hyland-hills": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "idre-fjall": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "idre-himmelfjall": {
@@ -2588,6 +2612,10 @@
   },
   "mystery-mountain-winter-park": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "nad-nadrazim-belveder": {
+   "country": "CZ",
    "checked": "2026-12-13"
   },
   "nakiska": {
@@ -3615,6 +3643,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "tomamu": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "touristique-du-massif-du-sud": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -3674,6 +3706,10 @@
    "label": "Val Thorens piste service",
    "source": "https://www.valthorens.com/en/ski/securite-secours/",
    "checked": "2026-11-23"
+  },
+  "valcianska-dolina": {
+   "country": "SK",
+   "checked": "2026-12-13"
   },
   "valfjallet-skicenter": {
    "country": "SE",
