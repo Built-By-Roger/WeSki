@@ -1,0 +1,39 @@
+{
+ "id": "fajtuv-kopec",
+ "name": "Fajtův kopec",
+ "region": "Vysocina, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "way/571190484",
+ "include_ways": [
+  48925831,
+  571182979,
+  1479305922,
+  1479305925
+ ],
+ "osm_bbox": [
+  16.0205,
+  49.3566,
+  16.0338,
+  49.3651
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "a18cde0473d515d35ed47aa3bdb9418e74c08c4d",
+  "cc": "CZ",
+  "runs": 10,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "16075",
+  "web": "https://www.skivm.cz/"
+ },
+ "area_name": "Fajtův kopec",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
