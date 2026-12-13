@@ -1,0 +1,57 @@
+{
+ "id": "devoluy",
+ "name": "Dévoluy",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/8012984",
+ "include_ways": [
+  30880662,
+  116644827,
+  116674925,
+  116674926,
+  116707140,
+  196555882,
+  201909002,
+  251536838,
+  251536839,
+  251536841,
+  251538298,
+  251538299,
+  251538858,
+  251538878,
+  251538958,
+  251539440,
+  253195717,
+  272290786,
+  567772245,
+  567890997,
+  733020272,
+  733020273,
+  1033647311
+ ],
+ "osm_bbox": [
+  5.84,
+  44.6279,
+  5.9402,
+  44.6959
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "8e5dbdde0808be45e5e47253e905635c9f867c3b",
+  "cc": "FR",
+  "runs": 107,
+  "lifts": 23,
+  "rated": 0.944,
+  "skimap": "678",
+  "web": "https://www.ledevoluy.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "4 runs climb more than 12 m"
+}

@@ -1,0 +1,53 @@
+{
+ "id": "akakura-kanko",
+ "name": "赤倉観光リゾートスキー場, Akakura Kanko",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937100226",
+ "include_ways": [
+  310222817,
+  394631709,
+  394632789,
+  394636687,
+  394636690,
+  394636694,
+  455394447
+ ],
+ "osm_bbox": [
+  138.1367,
+  36.8818,
+  138.1825,
+  36.8986
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "b52fb4c57b8bf60807a261fbf926d460f4244598",
+  "cc": "JP",
+  "runs": 11,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "1508",
+  "web": "https://www.akr-ski.com/"
+ },
+ "area_name": "赤倉観光リゾートスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift",
+  "チャンピオン第3クワッド",
+  "ホテル第5クワッド"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map",
+  "チャンピオン第3クワッド": "rule: not joined to the rest of the lifts on the map",
+  "ホテル第5クワッド": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): チャンピオン第3クワッド, ホテル第5クワッド, Lift"
+}

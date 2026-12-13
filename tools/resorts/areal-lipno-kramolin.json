@@ -1,0 +1,40 @@
+{
+ "id": "areal-lipno-kramolin",
+ "name": "Ski areál Lipno-Kramolín",
+ "region": "South Bohemian, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "way/1530693023",
+ "include_ways": [
+  123562556,
+  173133042,
+  173133048,
+  743445374
+ ],
+ "osm_bbox": [
+  14.2176,
+  48.6411,
+  14.2483,
+  48.6614
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8e2f1c2a1f8d15f2036b255a676b79a34954bef6",
+  "cc": "CZ",
+  "runs": 10,
+  "lifts": 4,
+  "rated": 0.8,
+  "skimap": "14172",
+  "web": "https://www.lipno.cz/volny-cas/lyzovani/skiareal-lipno"
+ },
+ "area_name": "Ski areál Lipno-Kramolín",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "17% of the run length has no rating in OpenStreetMap"
+}

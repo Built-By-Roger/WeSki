@@ -1,0 +1,40 @@
+{
+ "id": "zavazna-poruba-opalisko",
+ "name": "Závažná Poruba - Opalisko",
+ "region": "Zilina, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/211675617",
+ "include_ways": [
+  211675652,
+  211675654,
+  314196060,
+  314196061,
+  314196062
+ ],
+ "osm_bbox": [
+  19.6311,
+  49.0343,
+  19.6476,
+  49.0482
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c61af5ed69209665f07c685f806037a18d14c71e",
+  "cc": "SK",
+  "runs": 10,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "14253",
+  "web": "https://www.skiopalisko.sk"
+ },
+ "area_name": "Závažná Poruba - Opalisko",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

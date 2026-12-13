@@ -1,0 +1,48 @@
+{
+ "id": "cerro-bayo",
+ "name": "Cerro Bayo",
+ "region": "Neuquen, Argentina",
+ "tz": "America/Argentina/Salta",
+ "auto": true,
+ "area_osm": "way/934033486",
+ "include_ways": [
+  257328030,
+  259065909,
+  259065910,
+  259066528,
+  259066529,
+  259066530,
+  259067300,
+  259067301,
+  259067302,
+  259067303,
+  259067304,
+  259067305,
+  976096154
+ ],
+ "osm_bbox": [
+  -71.6162,
+  -40.7633,
+  -71.5879,
+  -40.7362
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "495cbf405f5d186aba449814abc7b3f4122efde4",
+  "cc": "AR",
+  "runs": 44,
+  "lifts": 13,
+  "rated": 0.977,
+  "skimap": "1123",
+  "web": "https://www.cerrobayo.com.ar/"
+ },
+ "area_name": "Cerro Bayo",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -763,6 +763,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "biwako-valley": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "bjornrike": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -1059,6 +1063,10 @@
    "country": "SK",
    "checked": "2026-12-13"
   },
+  "cerro-bayo": {
+   "country": "AR",
+   "checked": "2026-12-13"
+  },
   "chamrousse-isere-13e89a": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1296,6 +1304,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "galtur": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "garceau": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1393,6 +1405,10 @@
    "source": "https://skiheavenly.com/explore-the-resort/about-the-resort/guest-services",
    "checked": "2026-11-23"
   },
+  "hemsedal-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "hickory-center": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1419,6 +1435,10 @@
   },
   "hilltop": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "hintertuxer-gletscher": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "hochzillertal-hochfugen": {
@@ -1882,6 +1902,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "mlade-buky": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "mohawk-mountain": {
    "country": "US",
    "phone": "860-672-6100 ext. 134",
@@ -2140,6 +2164,10 @@
    "country": "KR",
    "checked": "2026-12-13"
   },
+  "myoko-suginohara": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "mystery-mountain-winter-park": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2209,6 +2237,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "oguna-hotaka": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "okemo": {
    "country": "US",
    "phone": "802-228-1498",
@@ -2237,6 +2269,10 @@
    "label": "Pajarito Ski Patrol",
    "source": "https://skimap.org/skimaps/view/45703",
    "checked": "2026-11-23"
+  },
+  "palcall-tsumagoi-hotel": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "palisades-tahoe": {
    "country": "US",
@@ -2388,6 +2424,14 @@
   },
   "powderhorn": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "pralognan-la-vanoise": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "praz-de-lys-sommand": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "prince-hotels-and-resorts-karuizawa": {
@@ -2555,6 +2599,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "shiga-kogen-kumanoyu": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "shiga-kogen-yokoteyama": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2583,6 +2631,10 @@
   "silvretta-arena-ischgl-samnaun": {
    "country": "AT",
    "checked": "2026-11-24"
+  },
+  "sinaia": {
+   "country": "RO",
+   "checked": "2026-12-13"
   },
   "sipapu-and-summer": {
    "country": "US",
@@ -2738,6 +2790,10 @@
   },
   "songhua-lake": {
    "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "sonnenkopf": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "spirit-mountain": {
@@ -3045,6 +3101,10 @@
    "source": "https://www.valthorens.com/en/ski/securite-secours/",
    "checked": "2026-11-23"
   },
+  "valfjallet-skicenter": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "vallee-bleue": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -3053,8 +3113,20 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "vercorin": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "veterans-memorial": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "vivaldi-park-skiworld": {
+   "country": "KR",
+   "checked": "2026-12-13"
+  },
+  "vradal-panorama": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "wachusett": {
@@ -3219,6 +3291,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "yabuhara-kogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "yawgoo-valley": {
    "country": "US",
    "checked": "2026-12-13"
@@ -3237,6 +3313,10 @@
   },
   "yuzawa-nakazato": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "zavazna-poruba-opalisko": {
+   "country": "SK",
    "checked": "2026-12-13"
   },
   "zermatt": {

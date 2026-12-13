@@ -1,0 +1,53 @@
+{
+ "id": "pralognan-la-vanoise",
+ "name": "Pralognan-la-Vanoise",
+ "region": "Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/45523958",
+ "include_ways": [
+  30743736,
+  30746162,
+  30746163,
+  30746164,
+  30746165,
+  30746171,
+  30746173,
+  30746174,
+  30746460,
+  30746790,
+  30763479,
+  1305793905
+ ],
+ "osm_bbox": [
+  6.7077,
+  45.3698,
+  6.7606,
+  45.3992
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "4bdf7ecb1d31b6554368ec7cf97e62a072fbf4bd",
+  "cc": "FR",
+  "runs": 41,
+  "lifts": 12,
+  "rated": 1.0,
+  "skimap": "777",
+  "web": "https://www.pralognan.com"
+ },
+ "area_name": "Pralognan-la-Vanoise",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Poucet"
+ ],
+ "isolated_notes": {
+  "Poucet": "rule: not joined to the rest of the lifts on the map"
+ }
+}

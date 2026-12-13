@@ -1,0 +1,44 @@
+{
+ "id": "vivaldi-park-skiworld",
+ "name": "비발디파크, Vivaldi Park Skiworld",
+ "region": "Kangwon-Do, South Korea",
+ "tz": "Asia/Seoul",
+ "auto": true,
+ "area_osm": "way/1266096853",
+ "include_ways": [
+  1427700383,
+  1427700386,
+  1427700387,
+  1427700388,
+  1427700389,
+  1427700390,
+  1427700391,
+  1427700392,
+  1427700393
+ ],
+ "osm_bbox": [
+  127.6749,
+  37.6342,
+  127.6997,
+  37.6496
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "06a4e2521eec272aea568a910200376c940f046b",
+  "cc": "KR",
+  "runs": 12,
+  "lifts": 9,
+  "rated": 0.917,
+  "skimap": "1209",
+  "web": "https://www.sonohotelsresorts.com/skiboard/aboutus"
+ },
+ "area_name": "비발디파크",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
