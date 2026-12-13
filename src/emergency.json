@@ -1272,6 +1272,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "galtur": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "garceau": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1391,6 +1395,10 @@
   },
   "hilltop": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "hintertuxer-gletscher": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "hochzillertal-hochfugen": {
@@ -2326,6 +2334,14 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "pralognan-la-vanoise": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "praz-de-lys-sommand": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "prince-hotels-and-resorts-karuizawa": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2660,6 +2676,10 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "sonnenkopf": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "spirit-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2963,6 +2983,10 @@
   },
   "vallee-bleue": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "vercorin": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "veterans-memorial": {

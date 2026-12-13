@@ -414,7 +414,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -754,7 +754,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1366,7 +1366,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1936,7 +1936,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1957,7 +1957,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3428,6 +3428,28 @@
   ]
  },
  {
+  "id": "galtur",
+  "name": "Galt\u00fcr",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.95608,
+  "lon": 10.12708,
+  "baseLat": 46.96463,
+  "baseLon": 10.16223,
+  "top": 2294,
+  "base": 1635,
+  "trails": 4,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 461900,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4788,
+   2730
+  ]
+ },
+ {
   "id": "garceau",
   "name": "Ski Garceau",
   "region": "Quebec, Canada",
@@ -3673,7 +3695,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3758,7 +3780,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -3885,7 +3907,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -3953,6 +3975,28 @@
   "ext": [
    1540,
    1232
+  ]
+ },
+ {
+  "id": "hintertuxer-gletscher",
+  "name": "Hintertuxer Gletscher",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.06364,
+  "lon": 11.67953,
+  "baseLat": 47.10683,
+  "baseLon": 11.67498,
+  "top": 3226,
+  "base": 1503,
+  "trails": 24,
+  "lifts": 23,
+  "zones": true,
+  "bytes": 806474,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3598,
+   8092
   ]
  },
  {
@@ -6244,7 +6288,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -7857,7 +7901,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -8031,6 +8075,48 @@
   "ext": [
    3668,
    2814
+  ]
+ },
+ {
+  "id": "pralognan-la-vanoise",
+  "name": "Pralognan-la-Vanoise",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.39526,
+  "lon": 6.74838,
+  "baseLat": 45.38076,
+  "baseLon": 6.72226,
+  "top": 2336,
+  "base": 1412,
+  "trails": 24,
+  "lifts": 12,
+  "zones": false,
+  "bytes": 679594,
+  "checked": false,
+  "ext": [
+   4046,
+   3346
+  ]
+ },
+ {
+  "id": "praz-de-lys-sommand",
+  "name": "Praz de Lys Sommand",
+  "region": "Haute-Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 46.14808,
+  "lon": 6.56348,
+  "baseLat": 46.15569,
+  "baseLon": 6.59139,
+  "top": 1959,
+  "base": 1246,
+  "trails": 54,
+  "lifts": 23,
+  "zones": false,
+  "bytes": 1065094,
+  "checked": false,
+  "ext": [
+   6006,
+   4956
   ]
  },
  {
@@ -8684,7 +8770,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -9496,6 +9582,28 @@
   "ext": [
    4200,
    3710
+  ]
+ },
+ {
+  "id": "sonnenkopf",
+  "name": "Sonnenkopf",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.10126,
+  "lon": 10.08073,
+  "baseLat": 47.12854,
+  "baseLon": 10.0562,
+  "top": 2289,
+  "base": 1002,
+  "trails": 23,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 1041637,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6580,
+   4452
   ]
  },
  {
@@ -10768,6 +10876,27 @@
   ]
  },
  {
+  "id": "vercorin",
+  "name": "Vercorin",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.22527,
+  "lon": 7.53177,
+  "baseLat": 46.26772,
+  "baseLon": 7.51185,
+  "top": 2367,
+  "base": 514,
+  "trails": 16,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 924170,
+  "checked": false,
+  "ext": [
+   3640,
+   5894
+  ]
+ },
+ {
   "id": "veterans-memorial",
   "name": "Veterans Memorial",
   "region": "New Hampshire, USA",
@@ -10865,7 +10994,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

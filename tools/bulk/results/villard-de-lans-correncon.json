@@ -1,0 +1,6 @@
+{
+ "id": "villard-de-lans-correncon",
+ "seconds": 6,
+ "failed": "build_data.py failed:\n  File \"/usr/local/lib/python3.13/site-packages/shapely/decorators.py\", line 184, in wrapper\n    result = func(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/site-packages/shapely/creation.py\", line 324, in linearrings\n    return lib.linearrings(coords, np.intc(handle_nan), out=out, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: A linearring requires at least 4 coordinates.",
+ "built": "2026-12-13"
+}

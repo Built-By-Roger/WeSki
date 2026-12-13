@@ -1,0 +1,62 @@
+{
+ "id": "praz-de-lys-sommand",
+ "name": "Praz de Lys Sommand",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/5757942",
+ "include_ways": [
+  107511280,
+  107511284,
+  107511939,
+  107512805,
+  111378822,
+  111378823,
+  257435096,
+  257435097,
+  258169034,
+  258351795,
+  258351796,
+  258351797,
+  258351798,
+  262653242,
+  262653243,
+  262653244,
+  262653245,
+  262662017,
+  267731854,
+  317021977,
+  317022046,
+  943581693,
+  1032742870
+ ],
+ "osm_bbox": [
+  6.5276,
+  46.122,
+  6.6142,
+  46.1731
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "17a2aed27cfa6b593c5df9770900555623db6adf",
+  "cc": "FR",
+  "runs": 95,
+  "lifts": 23,
+  "rated": 0.979,
+  "skimap": "829",
+  "web": "https://www.prazdelys-sommand.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Piou Piou"
+ ],
+ "isolated_notes": {
+  "Piou Piou": "rule: not joined to the rest of the lifts on the map"
+ }
+}

@@ -809,6 +809,11 @@
   "runs": 90,
   "lifts": 34
  },
+ "galtur": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 9
+ },
  "garceau": {
   "made": "2026-12-13",
   "runs": 29,
@@ -933,6 +938,11 @@
   "made": "2026-12-13",
   "runs": 12,
   "lifts": 2
+ },
+ "hintertuxer-gletscher": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 23
  },
  "hochzillertal-hochfugen": {
   "made": "2026-12-13",
@@ -1894,6 +1904,16 @@
   "runs": 48,
   "lifts": 5
  },
+ "pralognan-la-vanoise": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 12
+ },
+ "praz-de-lys-sommand": {
+  "made": "2026-12-13",
+  "runs": 54,
+  "lifts": 23
+ },
  "prince-hotels-and-resorts-karuizawa": {
   "made": "2026-12-13",
   "runs": 9,
@@ -2239,6 +2259,11 @@
   "runs": 49,
   "lifts": 15
  },
+ "sonnenkopf": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 12
+ },
  "spirit-mountain": {
   "made": "2026-12-13",
   "runs": 20,
@@ -2538,6 +2563,11 @@
   "made": "2026-12-13",
   "runs": 23,
   "lifts": 3
+ },
+ "vercorin": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 12
  },
  "veterans-memorial": {
   "made": "2026-12-13",
