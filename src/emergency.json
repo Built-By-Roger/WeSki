@@ -876,12 +876,20 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "auron": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "aussois": {
    "country": "FR",
    "checked": "2026-12-13"
   },
   "bachledova-dolina": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "bad-kleinkirchheim": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "badger-pass": {
@@ -1407,6 +1415,10 @@
   },
   "center-kopaonik": {
    "country": "RS",
+   "checked": "2026-12-13"
+  },
+  "center-lavarone": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "center-stara-planina": {
@@ -3920,6 +3932,10 @@
    "source": "https://skimap.org/skimaps/view/39313",
    "checked": "2026-11-23"
   },
+  "rifflsee": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "riihivuori": {
    "country": "FI",
    "checked": "2026-12-13"
@@ -5009,6 +5025,10 @@
   },
   "veterans-memorial": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "visperterminen": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "vivaldi-park-skiworld": {

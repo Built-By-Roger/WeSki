@@ -1,0 +1,37 @@
+{
+ "id": "visperterminen",
+ "name": "Visperterminen",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9142699",
+ "include_ways": [
+  20325039,
+  20325128,
+  262859416,
+  839601852
+ ],
+ "osm_bbox": [
+  7.9005,
+  46.2471,
+  7.9419,
+  46.261
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "0c827a420edfb4e2372113eea954115ebd9f0af4",
+  "cc": "CH",
+  "runs": 24,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "4046",
+  "web": "https://www.heidadorf.ch/freizeit/bergbahnen/bergbahnen"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

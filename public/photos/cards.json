@@ -279,6 +279,11 @@
   "runs": 72,
   "lifts": 8
  },
+ "auron": {
+  "made": "2026-12-13",
+  "runs": 41,
+  "lifts": 20
+ },
  "aussois": {
   "made": "2026-12-13",
   "runs": 25,
@@ -288,6 +293,11 @@
   "made": "2026-12-13",
   "runs": 8,
   "lifts": 11
+ },
+ "bad-kleinkirchheim": {
+  "made": "2026-12-13",
+  "runs": 48,
+  "lifts": 27
  },
  "badger-pass": {
   "made": "2026-12-13",
@@ -848,6 +858,11 @@
   "made": "2026-12-13",
   "runs": 45,
   "lifts": 27
+ },
+ "center-lavarone": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 16
  },
  "center-stara-planina": {
   "made": "2026-12-13",
@@ -3699,6 +3714,11 @@
   "runs": 71,
   "lifts": 7
  },
+ "rifflsee": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 6
+ },
  "riihivuori": {
   "made": "2026-12-13",
   "runs": 12,
@@ -4923,6 +4943,11 @@
   "made": "2026-12-13",
   "runs": 19,
   "lifts": 3
+ },
+ "visperterminen": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 4
  },
  "vivaldi-park-skiworld": {
   "made": "2026-12-13",
