@@ -972,6 +972,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "bergbahnen-werfenweng": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "berkshire-east": {
    "country": "US",
    "phone": "413-214-7167",
@@ -1250,6 +1254,10 @@
    "hours": "During operating hours",
    "source": "https://brundage.com/slope-safety/",
    "checked": "2026-11-23"
+  },
+  "brusson": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "bryce": {
    "country": "US",
@@ -2111,6 +2119,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "hornerbahn-bolsterlang": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "hornindal-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -2691,6 +2703,10 @@
   "lutsen-mountains": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "macugnaga-belvedere": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "mad-river-glen": {
    "country": "US",
@@ -4282,6 +4298,10 @@
    "country": "PL",
    "checked": "2026-12-13"
   },
+  "spieljoch-fugen": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "spirit-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -4329,6 +4349,10 @@
   },
   "steeplechase-snowboard": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "steinplatte-winklmoosalm": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "stevens-pass": {

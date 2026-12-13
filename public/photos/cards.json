@@ -384,6 +384,11 @@
   "runs": 30,
   "lifts": 12
  },
+ "bergbahnen-werfenweng": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 8
+ },
  "berkshire-east": {
   "made": "2026-11-25",
   "runs": 41,
@@ -668,6 +673,11 @@
   "made": "2026-11-25",
   "runs": 79,
   "lifts": 6
+ },
+ "brusson": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 4
  },
  "bryce": {
   "made": "2026-12-13",
@@ -1659,6 +1669,11 @@
   "runs": 40,
   "lifts": 6
  },
+ "hornerbahn-bolsterlang": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 6
+ },
  "hornindal-skisenter": {
   "made": "2026-12-13",
   "runs": 3,
@@ -2313,6 +2328,11 @@
   "made": "2026-11-25",
   "runs": 90,
   "lifts": 7
+ },
+ "macugnaga-belvedere": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 4
  },
  "mad-river-glen": {
   "made": "2026-11-25",
@@ -4094,6 +4114,11 @@
   "runs": 9,
   "lifts": 4
  },
+ "spieljoch-fugen": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 11
+ },
  "spirit-mountain": {
   "made": "2026-12-13",
   "runs": 20,
@@ -4143,6 +4168,11 @@
   "made": "2026-12-13",
   "runs": 22,
   "lifts": 4
+ },
+ "steinplatte-winklmoosalm": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 15
  },
  "stevens-pass": {
   "made": "2026-11-25",

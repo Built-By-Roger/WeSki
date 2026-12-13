@@ -1,0 +1,44 @@
+{
+ "id": "bielmonte",
+ "name": "Bielmonte",
+ "region": "Biella, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/1227290429",
+ "include_ways": [
+  49430894,
+  49431051,
+  49431107,
+  49431155,
+  49440958,
+  97678566,
+  219495152,
+  219495153
+ ],
+ "osm_bbox": [
+  8.0659,
+  45.659,
+  8.098,
+  45.6802
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c8547268e6587eee86cfcdba99a0265eb20118ba",
+  "cc": "IT",
+  "runs": 41,
+  "lifts": 8,
+  "rated": 0.976,
+  "skimap": "4491",
+  "web": "https://www.oasizegna.com/it/inverno/"
+ },
+ "area_name": "Bielmonte",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "3 runs drawn twice; 3 runs climb more than 12 m"
+}

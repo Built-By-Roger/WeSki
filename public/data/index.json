@@ -885,7 +885,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1333,7 +1333,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1637,6 +1637,28 @@
   "ext": [
    6594,
    5586
+  ]
+ },
+ {
+  "id": "bergbahnen-werfenweng",
+  "name": "Bergbahnen Werfenweng",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.46309,
+  "lon": 13.29839,
+  "baseLat": 47.46106,
+  "baseLon": 13.25606,
+  "top": 1826,
+  "base": 896,
+  "trails": 12,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 799243,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5096,
+   4172
   ]
  },
  {
@@ -2291,7 +2313,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2851,6 +2873,28 @@
   ]
  },
  {
+  "id": "brusson",
+  "name": "Brusson",
+  "region": "Valle D'Aosta, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.77207,
+  "lon": 7.76754,
+  "baseLat": 45.75955,
+  "baseLon": 7.75223,
+  "top": 2233,
+  "base": 1739,
+  "trails": 8,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 255560,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2226,
+   2408
+  ]
+ },
+ {
   "id": "bryce",
   "name": "Bryce",
   "region": "Virginia, USA",
@@ -3035,7 +3079,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3056,7 +3100,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -6030,7 +6074,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -6308,7 +6352,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -6716,7 +6760,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -7083,6 +7127,28 @@
   "ext": [
    2464,
    2702
+  ]
+ },
+ {
+  "id": "hornerbahn-bolsterlang",
+  "name": "H\u00f6rnerbahn Bolsterlang",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.46529,
+  "lon": 10.20112,
+  "baseLat": 47.4629,
+  "baseLon": 10.22752,
+  "top": 1662,
+  "base": 941,
+  "trails": 8,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 325655,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3192,
+   2198
   ]
  },
  {
@@ -9897,6 +9963,28 @@
   ]
  },
  {
+  "id": "macugnaga-belvedere",
+  "name": "Macugnaga - Belvedere",
+  "region": "Verbano-Cusio-Ossola, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.96586,
+  "lon": 7.92185,
+  "baseLat": 45.97076,
+  "baseLon": 7.9516,
+  "top": 1906,
+  "base": 1372,
+  "trails": 10,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 241109,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3276,
+   1582
+  ]
+ },
+ {
   "id": "mad-river-glen",
   "name": "Mad River Glen",
   "region": "Vermont, USA",
@@ -11102,7 +11190,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -13755,7 +13843,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -15909,7 +15997,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -17530,6 +17618,28 @@
   ]
  },
  {
+  "id": "spieljoch-fugen",
+  "name": "Spieljoch - F\u00fcgen",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.32435,
+  "lon": 11.79077,
+  "baseLat": 47.33894,
+  "baseLon": 11.84311,
+  "top": 2048,
+  "base": 638,
+  "trails": 10,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 790779,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5152,
+   4228
+  ]
+ },
+ {
   "id": "spirit-mountain",
   "name": "Spirit Mountain",
   "region": "Minnesota, USA",
@@ -17743,6 +17853,28 @@
   "ext": [
    1484,
    1386
+  ]
+ },
+ {
+  "id": "steinplatte-winklmoosalm",
+  "name": "Skigebiet Steinplatte Winklmoosalm",
+  "region": "Bavaria, Austria",
+  "tz": "Europe/Berlin",
+  "lat": 47.60659,
+  "lon": 12.58017,
+  "baseLat": 47.65745,
+  "baseLon": 12.54114,
+  "top": 1851,
+  "base": 770,
+  "trails": 8,
+  "lifts": 15,
+  "zones": true,
+  "bytes": 1317483,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4214,
+   8750
   ]
  },
  {
@@ -20007,7 +20139,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

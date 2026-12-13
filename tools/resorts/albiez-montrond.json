@@ -1,0 +1,47 @@
+{
+ "id": "albiez-montrond",
+ "name": "Albiez-Montrond",
+ "region": "Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/3923817",
+ "include_ways": [
+  165843355,
+  165843359,
+  165843365,
+  165843366,
+  165864057,
+  165864103,
+  295166012
+ ],
+ "osm_bbox": [
+  6.3297,
+  45.2004,
+  6.373,
+  45.2215
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "78779b860e6b70a1d8e64ddb7cb458cedd26d005",
+  "cc": "FR",
+  "runs": 27,
+  "lifts": 7,
+  "rated": 0.889,
+  "skimap": "743",
+  "web": "https://www.station-albiez.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Châtel"
+ ],
+ "isolated_notes": {
+  "Châtel": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 runs climb more than 12 m"
+}
