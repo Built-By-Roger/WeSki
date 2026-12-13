@@ -1,0 +1,25 @@
+{
+ "id": "fairmont-hot-springs",
+ "reachable": [
+  22,
+  22
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 49.4,
+  "30m": 50.6
+ },
+ "notes": [
+  "the resort's outline relation/4080466 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [-115.8315, 50.3329, -115.8103, 50.3439] to [-115.8509, 50.3232, -115.8032, 50.3489]"
+ ],
+ "seconds": 63,
+ "failed": null,
+ "built": "2026-12-13"
+}

@@ -1,0 +1,46 @@
+{
+ "id": "sasquatch-mountain",
+ "name": "Sasquatch Mountain",
+ "region": "British Columbia, Canada",
+ "tz": "America/Vancouver",
+ "auto": true,
+ "area_osm": "way/476842734",
+ "include_ways": [
+  55314594,
+  55314595,
+  55314596,
+  775141383,
+  1240954638
+ ],
+ "osm_bbox": [
+  -121.9564,
+  49.3739,
+  -121.9257,
+  49.3943
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "b38f30d1d386190b96087ad975d4ffc0e912d43b",
+  "cc": "CA",
+  "runs": 39,
+  "lifts": 5,
+  "rated": 0.974,
+  "skimap": "56",
+  "web": "https://sasquatchmountain.ca/"
+ },
+ "area_name": "Sasquatch Mountain Resort",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Littlefoot Carpet Lift"
+ ],
+ "isolated_notes": {
+  "Littlefoot Carpet Lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

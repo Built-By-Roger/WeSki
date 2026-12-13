@@ -183,6 +183,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "badger-pass": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "balme-vallorcine": {
    "country": "FR",
    "checked": "2026-11-24"
@@ -214,6 +218,10 @@
   "beaver-creek-arrowhead-mountain": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "beaver-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "beaver-valley": {
    "country": "CA",
@@ -256,6 +264,10 @@
    "source": "https://www.jfbb.com/-/aemasset/sitecore/jack-frost-big-boulder/maps/20231103_JFBB_winter-trail_map_001.pdf",
    "checked": "2026-11-24"
   },
+  "big-powderhorn-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "big-sky": {
    "country": "US",
    "phone": "406-995-5880",
@@ -268,7 +280,15 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
+  "bittersweet": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "black-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "blue-hills": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -435,6 +455,10 @@
    "source": "https://www.cannonmt.com/policies",
    "checked": "2026-11-23"
   },
+  "canyon-red-deer": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "cascade-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -467,6 +491,18 @@
   "china-peak-mountain": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "christie-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "cockaigne": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "coffee-mill": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "cooper": {
    "country": "US",
@@ -545,6 +581,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "echo-valley-washington": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "eldora": {
    "country": "US",
    "phone": "303-258-8102",
@@ -561,6 +601,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "fairmont-hot-springs": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "fernie-alpine": {
    "country": "CA",
    "phone": "250.423.2426",
@@ -571,6 +615,10 @@
   },
   "fox-hill": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "garceau": {
+   "country": "CA",
    "checked": "2026-12-13"
   },
   "geto-kogen": {
@@ -718,6 +766,10 @@
    "source": "https://www.junemountain.com/mountain-information/safety-and-conduct",
    "checked": "2026-11-24"
   },
+  "kelly-canyon": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "keystone": {
    "country": "US",
    "phone": "970-496-6911",
@@ -774,6 +826,10 @@
   "lake-louise": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "laurel-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "le-grand-domaine": {
    "country": "FR",
@@ -843,6 +899,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "loup-loup-bowl": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "loveland-basin": {
    "country": "US",
    "checked": "2026-11-23"
@@ -894,6 +954,10 @@
    "label": "Massanutten Ski & Bike Patrol",
    "source": "https://www.massresort.com/play/safety-message/ski-patrol/",
    "checked": "2026-11-24"
+  },
+  "mcintyre": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "mission-ridge": {
    "country": "US",
@@ -972,7 +1036,15 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "mount-bohemia": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "mount-kato": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "mount-lemmon-valley": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -1110,6 +1182,10 @@
    "source": "https://skimap.org/skimaps/view/43194",
    "checked": "2026-11-23"
   },
+  "nub-s-nob": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "okemo": {
    "country": "US",
    "phone": "802-228-1498",
@@ -1166,6 +1242,10 @@
    "source": "https://www.parkcitymountain.com/Footer/ContactUs",
    "checked": "2026-11-23"
   },
+  "pass-powderkeg": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "pats-peak": {
    "country": "US",
    "phone": "603-428-7911",
@@ -1219,6 +1299,10 @@
    "source": "https://powderridgepark.com/hours-directions/",
    "checked": "2026-11-23"
   },
+  "powder-ridge-minnesota": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "purgatory": {
    "country": "US",
    "phone": "(970) 385-2178",
@@ -1226,6 +1310,10 @@
    "label": "Purgatory Ski Patrol dispatch",
    "source": "https://skimap.org/skimaps/view/48835",
    "checked": "2026-11-23"
+  },
+  "quechee": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "ragged": {
    "country": "US",
@@ -1250,6 +1338,10 @@
    "label": "Revelstoke Ski Patrol",
    "source": "https://skimap.org/skimaps/view/39313",
    "checked": "2026-11-23"
+  },
+  "rotarun": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "roundtop-mountain": {
    "country": "US",
@@ -1282,6 +1374,10 @@
   },
   "saskadena-six": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "sasquatch-mountain": {
+   "country": "CA",
    "checked": "2026-12-13"
   },
   "schweitzer-mountain": {
@@ -1574,6 +1670,10 @@
    "source": "https://www.valdisere.ski/en/ski-safely",
    "checked": "2026-11-23"
   },
+  "timber-ridge": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "timberline-lodge": {
    "country": "US",
    "checked": "2026-11-23"
@@ -1587,6 +1687,10 @@
    "checked": "2026-11-24"
   },
   "trollhaugen": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "tyrol-basin-and-snowboard": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -1703,6 +1807,10 @@
    "label": "Wildcat Ski Patrol",
    "source": "https://www.skiwildcat.com/-/aemasset/sitecore/wildcat/maps/20221122_WC_winter-trail_map_001.pdf",
    "checked": "2026-11-24"
+  },
+  "willamette-pass": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "wilmot-mountain": {
    "country": "US",

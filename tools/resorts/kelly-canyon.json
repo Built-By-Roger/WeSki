@@ -1,0 +1,36 @@
+{
+ "id": "kelly-canyon",
+ "name": "Kelly Canyon",
+ "region": "Idaho, USA",
+ "tz": "America/Boise",
+ "auto": true,
+ "area_osm": "way/375130755",
+ "include_ways": [
+  203012594,
+  257184851,
+  257184852,
+  375130141
+ ],
+ "osm_bbox": [
+  -111.6372,
+  43.6292,
+  -111.608,
+  43.649
+ ],
+ "openskimap": {
+  "id": "404f9961432a5c4db64c85b97591e6bbe7c7f8fc",
+  "cc": "US",
+  "runs": 61,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "486",
+  "web": "https://skikelly.com/"
+ },
+ "area_name": "Kelly Canyon Ski Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

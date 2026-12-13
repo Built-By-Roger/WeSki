@@ -1,0 +1,34 @@
+{
+ "id": "rotarun",
+ "name": "Rotarun",
+ "region": "Idaho, USA",
+ "tz": "America/Boise",
+ "auto": true,
+ "area_osm": "way/1213963139",
+ "include_ways": [
+  860107039,
+  1213963127
+ ],
+ "osm_bbox": [
+  -114.371,
+  43.4898,
+  -114.3597,
+  43.5001
+ ],
+ "openskimap": {
+  "id": "2792a004ac45b56cbcf6a595681e8a08e5e9b511",
+  "cc": "US",
+  "runs": 11,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "3306",
+  "web": "https://rotarun.org/"
+ },
+ "area_name": "Rotarun Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

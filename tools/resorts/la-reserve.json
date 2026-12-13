@@ -1,0 +1,39 @@
+{
+ "id": "la-reserve",
+ "name": "Ski La Réserve",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "relation/7997903",
+ "include_ways": [
+  363229903,
+  363229905,
+  473086571
+ ],
+ "osm_bbox": [
+  -74.1989,
+  46.2754,
+  -74.177,
+  46.2899
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "7a7ac5152d0bb3575cbe2589326d3bfd577bca88",
+  "cc": "CA",
+  "runs": 31,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1068",
+  "web": "https://skilareserve.com/"
+ },
+ "area_name": "Ski La Réserve",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "hold": "3 dead-end runs"
+}
