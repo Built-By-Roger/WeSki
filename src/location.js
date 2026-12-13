@@ -34,9 +34,14 @@ export class Locator {
     );
   }
 
-  /** Start only if location is already allowed here: never brings up the question. */
-  async startIfAllowed() {
-    try { if ((await navigator.permissions.query({ name: 'geolocation' })).state === 'granted') this.start(); } catch { /* cannot tell: wait for a tap */ }
+  /** Start only if location is already allowed here, or once it is while still `wanted`: never brings up the question. */
+  async startIfAllowed(wanted = () => true) {
+    try {
+      const p = await navigator.permissions.query({ name: 'geolocation' });
+      const go = () => { if (p.state === 'granted' && wanted()) this.start(); };
+      p.onchange = go;
+      go();
+    } catch { /* cannot tell: wait for a tap */ }
   }
 
   stop() {

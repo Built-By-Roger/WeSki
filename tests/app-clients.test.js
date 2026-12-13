@@ -104,6 +104,63 @@ describe('group connection (src/group.js)', () => {
     g.stop();
   });
 
+  it('a pause in another window wins over our older "on", whenever it is saved', () => {
+    let saved = true;
+    const on = [], g = new GroupClient('ABC234', { id: 'member-0001' }, { ...handlers(), sharing: (x) => on.push(x), saved: () => saved });
+    const shares = () => last().sent.filter((m) => m.t === 'share').map((m) => m.on);
+    const told = (sharing) => last().receive({ t: 'state', now: 0, members: [{ id: 'member-0001', sharing }] });
+    g.setSharing(true);
+    saved = false;                                // while our connection opens
+    last().open();
+    expect([g.sharing, on, shares()]).toEqual([false, [false], [false]]);
+    told(true);                                   // an older "on" got there last
+    vi.advanceTimersByTime(1000);
+    expect([g.sharing, shares()]).toEqual([false, [false, false]]);
+    told(true);                                   // switched on in the other window, its choice saved a moment later
+    expect(shares()).toEqual([false, false]);
+
+    saved = true; win.fire('storage', { key: 'weski:group' });
+    vi.advanceTimersByTime(1000);
+    expect([g.sharing, shares().includes(true), shares().slice(2).includes(false)]).toEqual([true, true, false]);
+    saved = false; win.fire('storage', { key: 'weski:group' });      // while our "on" is on its way
+    expect([g.sharing, shares().at(-1)]).toEqual([false, false]);
+    g.stop();
+    win.fire('storage', { key: 'weski:group' });
+    expect(on).toEqual([false, true, false]);
+  });
+
+  it('a pause said twice does not stop us from hearing of a choice made in another window', () => {
+    const on = [], g = new GroupClient('ABC234', { id: 'member-0001' }, { ...handlers(), sharing: (x) => on.push(x) });
+    last().open();
+    last().receive({ t: 'state', now: 0, members: [{ id: 'member-0001', sharing: false }] });
+    g.setSharing(false);                          // the group already has this and stays silent
+    last().receive({ t: 'state', now: 0, members: [{ id: 'member-0001', sharing: true }] });
+    expect([g.sharing, on]).toEqual([true, [true]]);
+    g.stop();
+  });
+
+  it('left in another window: coming back it says nothing to the group and stops', () => {
+    const h = handlers(), g = new GroupClient('ABC234', { id: 'member-0001' }, { ...h, saved: () => 'left' });
+    last().open();
+    vi.advanceTimersByTime(60000);
+    expect([last().sent, h.seen.ended, g.stopped, FakeSocket.all.length]).toEqual([[], [['left', undefined]], true, 1]);
+  });
+
+  it('left in another window just after coming back, or while connected: it leaves too, unless the group says it was closed', () => {
+    for (const closed of [false, true]) {
+      let saved = true;
+      const h = handlers(), g = new GroupClient('ABC234', { id: 'member-0001' }, { ...h, saved: () => saved });
+      last().open();
+      saved = 'left'; win.fire('storage', { key: 'weski:group' });
+      if (closed) last().receive({ t: 'closed' });
+      vi.advanceTimersByTime(1000);
+      last().receive({ t: 'error', code: 'not_joined', message: 'Join the group first' });
+      expect(h.seen.errors).toEqual([]);
+      expect(h.seen.ended).toEqual([[closed ? 'closed' : 'left', undefined]]);
+      expect([last().sent.at(-1).t, g.stopped]).toEqual([closed ? 'share' : 'leave', true]);
+    }
+  });
+
   it('a dropped connection says offline and tries again after 1, 2, 4 ... seconds, never waiting more than 15', () => {
     const h = handlers();
     const g = new GroupClient('ABC234', {}, h);
@@ -244,6 +301,18 @@ describe('location source (src/location.js)', () => {
       await loc.startIfAllowed();
       expect(gps.watchPosition).toHaveBeenCalledTimes(calls);
       expect(errors).toEqual([]);
+    }
+  });
+
+  it('a quiet start waiting for permission begins once it is given, if location is still wanted', async () => {
+    for (const wanted of [true, false]) {
+      gps.watchPosition.mockClear();
+      const p = { state: 'prompt' };
+      vi.stubGlobal('navigator', { geolocation: gps, permissions: { query: async () => p } });
+      await make().loc.startIfAllowed(() => wanted);
+      expect(gps.watchPosition).not.toHaveBeenCalled();
+      p.state = 'granted'; p.onchange();
+      expect(gps.watchPosition).toHaveBeenCalledTimes(+wanted);
     }
   });
 

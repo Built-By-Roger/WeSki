@@ -61,7 +61,8 @@ describe('main.js is wired to the tested modules', () => {
     expect(part('function startSession(')).toContain("ensureLocation(kind==='group'&&resumeOffered())");
     expect(part('async function recoverSession(')).toContain('ensureLocation(resumeOffered())');
     expect(part('async function endSession(')).toContain('if(!leaving)startCrumbs(quiet);');
-    expect(part('function ensureLocation(')).toMatch(/if\(quiet\)\{S\.loc\.startIfAllowed\(\);return;\}/);
+    expect(part('function ensureLocation(')).toContain('if(quiet){const{loc}=S;loc.startIfAllowed(()=>S.loc===loc&&needsLocation());return;}');
+    expect(part('function renderChrome(')).toContain("gp.className=S.loc&&needsLocation()?'pillwarn':'pillhidden'");
   });
   it('free forecast: the chosen mountain is passed on (src/forecast/ui.js)', () => {
     expect(tight(code('src/forecast/ui.js'))).toContain('tasteResort(fc.here,fc.list,fc.pick)');

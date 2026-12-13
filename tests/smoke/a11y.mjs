@@ -251,17 +251,20 @@ try {
 
   // 8. a group whose server remembers the choice: the trip to its mountain, a group closed by its creator, two windows (#323)
   const groupPage = async (p, resort) => {
-    const g = { on: false, sent: [], sockets: new Set(), away: false };
+    const g = { on: false, sent: [], sockets: new Set(), opening: null, late: null };
     const say = () => { for (const ws of g.sockets) ws.send(JSON.stringify({ t: 'state', now: Date.now(), resort, members: [{ id: ws.member, name: 'Ann', sharing: g.on }], closures: [] })); };
-    g.serve = (pg, own = []) => pg.routeWebSocket(/\/api\/groups\/ABC234\/ws/, (ws) => {
-      if (g.away === pg) { ws.close(); return; }
+    g.serve = (pg, own = []) => pg.routeWebSocket(/\/api\/groups\/ABC234\/ws/, async (ws) => {
+      let turn = Promise.resolve();                 // one connection's messages keep their order, however late
       ws.onMessage((m) => {
-        const msg = JSON.parse(m);
+        const msg = JSON.parse(m), wait = pg === page && msg.t === 'share' && msg.on && g.late;
         g.sent.push(msg); own.push(msg);
-        if (msg.t === 'hello') { ws.member = msg.id; ws.of = pg; g.sockets.add(ws); }
-        if (msg.t === 'share') g.on = msg.on;
-        if (msg.t === 'leave') g.sockets.delete(ws); else if (msg.t === 'hello' || msg.t === 'share') say();
+        turn = turn.then(() => wait).then(() => {
+          if (msg.t === 'hello') { ws.member = msg.id; ws.of = pg; g.sockets.add(ws); say(); }
+          if (msg.t === 'leave') g.sockets.delete(ws);
+          if (msg.t === 'share' && g.on !== msg.on) { g.on = msg.on; say(); }   // as worker/room.js: only a change is sent around
+        });
       });
+      if (pg === page) await g.opening?.();          // the page sees the connection open only after this
     });
     await g.serve(p);
     await p.context().addInitScript(() => {
@@ -293,6 +296,8 @@ try {
   for (const ws of trip.sockets) ws.send(JSON.stringify({ t: 'closed' }));
   await until(page, 'the closed group to go', () => !window.skiwithme.group && !!window.skiwithme.crumbRec, null, 10000);
   if (await page.evaluate(() => window.gpsAsked)) fail('the creator closing the group made the app ask for location');
+  await page.locator('#gps-pill').click();         // recording goes on without a position: the pill says so and turns location on
+  if (!(await page.evaluate(() => window.gpsAsked))) fail('after the group closed, "GPS off" did not turn location on');
   await page.context().close();
 
   page = await newPage(390, 844, true);
@@ -308,16 +313,58 @@ try {
   await shown(other, 'the offer in the second window');
   await shown(page, 'the first window to notice that sharing is off', 10000);
   if ((await pill(page)).includes('sharing')) fail(`sharing went off in the second window, the first still says "${await pill(page)}"`);
-  // the first window loses its connection while the choice changes: coming back, it must not switch sharing on again
-  await page.evaluate(() => document.querySelector('[data-act="resume-sharing"]').click());
-  await until(other, 'the second window to notice that sharing is on', () => document.querySelector('#group-pill').textContent.includes('sharing'), null, 10000);
-  two.away = page;
+  // the first window loses its connection, and the second pauses at the worst moment of it coming back: the pause must win
+  const press = (p, act) => p.evaluate((a) => document.querySelector(`[data-act="${a}"]`).click(), act);
+  await press(page, 'resume-sharing');
+  const says = (p, what, on) => until(p, what, (on) => document.querySelector('#group-pill').textContent.includes('sharing') === on, on, 20000);
+  await says(other, 'the second window to notice that sharing is on', true);
+  await other.evaluate(() => document.querySelector('#group-pill').click());
+  // clicked in one go: the sheet is drawn again whenever the group answers
+  const tap = () => other.evaluate(() => document.querySelector('#f-share').click());
+  const gate = () => { let open; const p = new Promise((res) => { open = res; }); return [p, open]; };
+  for (const when of ['while the connection opens', 'before its older choice reaches the group']) {
+    if (!two.on) { await tap(); await says(page, 'the first window to notice that sharing is on again', true); }
+    const [paused, pause] = gate(), [reached, reach] = gate();
+    const early = when.startsWith('while');
+    two.opening = early ? async () => { reach(); await paused; } : null;
+    two.late = early ? null : paused;
+    first.length = 0;
+    for (const ws of two.sockets) if (ws.of === page) { two.sockets.delete(ws); await ws.close(); }
+    if (early) await reached;
+    else for (let i = 0; i < 600 && !first.some((m) => m.t === 'share'); i++) await page.waitForTimeout(50);
+    await tap();
+    if (early) await until(page, 'the first window\'s storage to know of the pause', () => JSON.parse(localStorage.getItem('weski:group')).sharing === false);
+    else await page.waitForTimeout(300);
+    pause();
+    for (let i = 0; i < 600 && !first.some((m) => m.t === 'share'); i++) await page.waitForTimeout(50);
+    await page.waitForTimeout(1000);                 // an older "on" arriving late would show by now
+    two.opening = two.late = null;
+    const sent = first.filter((m) => m.t === 'share').map((m) => m.on).join() || 'nothing';
+    if (sent === 'nothing') fail(`paused in the second window ${when}: the first window never came back to the group`);
+    if (early && sent.includes('true')) fail(`paused in the second window ${when}: the first window came back and told the group its older "on" (${sent})`);
+    if (two.on) fail(`paused in the second window ${when}: the group has sharing on again (the first window sent: ${sent})`);
+    for (const p of [page, other]) if ((await pill(p)).includes('sharing')) fail(`paused in the second window ${when}: ${p === page ? 'the first' : 'the second'} window says "${await pill(p)}"`);
+    if (two.on) break;
+  }
+  // "Not now" said twice gets no answer; sharing switched on in the second window must still show in the first
+  await press(page, 'resume-later');
+  await tap();
+  await says(page, 'the first window to say that sharing is on', true);
+  const sheetSays = () => page.evaluate(() => document.querySelector('#sheet').textContent);
+  await page.evaluate(() => document.querySelector('#group-pill').click());
+  if (!/Waiting for your location/.test(await sheetSays())) fail('the first window says the group sees it live before it has a position');
+  // left in the second window while the first is away: the first must not go back in
+  const [left, leave] = gate(), [held, hold] = gate();
+  two.opening = async () => { hold(); await left; };
+  first.length = 0;
   for (const ws of two.sockets) if (ws.of === page) { two.sockets.delete(ws); await ws.close(); }
-  await other.evaluate(() => { document.querySelector('[data-act="group"], #group-pill').click(); });
-  await other.locator('#f-share').evaluate((el) => el.click());
-  first.length = 0; two.away = false;
-  for (let i = 0; i < 200 && !first.some((m) => m.t === 'share'); i++) await page.waitForTimeout(100);
-  if (first.find((m) => m.t === 'share')?.on !== false) fail('a window that was offline switched sharing on again after it was paused in the other one');
+  await held;
+  other.on('dialog', (d) => d.accept());
+  await press(other, 'leave-group');
+  await until(page, 'the first window\'s storage to know', () => localStorage.getItem('weski:group') === 'null');
+  leave();
+  await until(page, 'the first window to leave the group too', () => !window.skiwithme.group, null, 20000);
+  if (first.length) fail(`left in the second window, the first told the group ${first.map((m) => m.t)}`);
   await page.context().close();
 
   // desktop width picture

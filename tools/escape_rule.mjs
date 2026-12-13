@@ -5,7 +5,7 @@
 //   `<b>${/* safe: whole HTML from sheetMap() */ html}</b>`
 // It cannot see into other files: what is imported is trusted only if eslint.config.js names it. It also misses:
 // - a list or object filled other than by push(), unshift() or =: with Object.assign(), under a second name for it, by a
-//   function it is handed to, or (a class's own fields) from outside the class
+//   function it is handed to, or (a class's own fields) from outside the class, by this[key] = or ({ name: this.n } = m)
 // - HTML written by other means: Object.assign(el, { innerHTML }), document.write(), or text without a tag handed to a
 //   function that writes it
 // - a "length" or "size" that is not a number

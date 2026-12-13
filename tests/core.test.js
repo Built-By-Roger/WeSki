@@ -314,7 +314,9 @@ describe('group room', () => {
     applyMessage(room, id, { t: 'pos', lat: 45, lon: -72 }, 3000);
     const st = publicState(room, new Set([id]), 4000);
     expect(st.members[0]).toMatchObject({ sharing: false, online: true, pos: { lat: 44.93, at: 1000 } });
-    applyMessage(room, id, { t: 'share', on: false, clear: true }, 5000);
+    // already paused: only a pause that also removes the last location changes anything
+    expect(applyMessage(room, id, { t: 'share', on: false }, 4500)).toEqual({ changed: false });
+    expect(applyMessage(room, id, { t: 'share', on: false, clear: true }, 5000)).toEqual({ changed: true });
     expect(room.members[id].pos).toBe(null);
   });
   it('a group that only pings is saved as active about hourly, so it is not wiped while connected (#222)', () => {

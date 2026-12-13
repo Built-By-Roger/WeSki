@@ -1304,7 +1304,7 @@ new ResizeObserver(() => requestAnimationFrame(() => layoutGlobe(false))).observ
 document.fonts?.ready.then(() => requestAnimationFrame(() => layoutGlobe(false)));
 document.addEventListener('input', onInput);
 document.addEventListener('change', onInput);
-document.addEventListener('visibilitychange', () => { if (!S.map) return; if (document.visibilityState === 'visible') { wakeLock(); S.mlock?.resume(); } else autosave(); });
+document.addEventListener('visibilitychange', () => { if (!S.map) return; if (document.visibilityState === 'visible') { wakeLock(); S.mlock?.resume(); if (needsLocation()) ensureLocation(true); } else autosave(); });
 window.addEventListener('pagehide', () => { autosave(); if (S.crumbRec) saveTracks(true); });
 boot();
 
@@ -1372,10 +1372,12 @@ function fpsReadout() {
   tick(); fpsReadout.timer = setInterval(tick, 500);
 }
 
+const needsLocation = () => !!(S.sharing || S.tracker || S.crumbRec);
+
 /** quiet: use location only if it is already allowed, and ask nothing (while "Resume sharing" is on offer). */
 function ensureLocation(quiet = false) {
   if (S.loc.active) return;
-  if (quiet) { S.loc.startIfAllowed(); return; }
+  if (quiet) { const { loc } = S; loc.startIfAllowed(() => S.loc === loc && needsLocation()); return; }
   // The first time location is turned on, ask once (an active choice, never pre-ticked) whether to help the maps.
   if (!S.testMode && prefs.get('contribAsked', null) == null) { askMapHelp(); return; }
   S.loc.start();
@@ -1597,18 +1599,15 @@ async function joinGroup(code, sharing = false, silent = false, resume = false) 
   S.sharing = sharing;
   // the app open twice is one member: the choice made in the other window counts here too, without asking or saving
   const follow = (on) => {
-    if (S.group !== g || on === S.sharing) return;
-    S.sharing = g.client.sharing = on;
+    if (S.group !== g) return;
+    S.sharing = on;
     if (on) { ensureLocation(true); wakeLock(); } else releaseWake();
     renderChrome(); refreshGroupSheet();
   };
   g.client = new GroupClient(code, S.profile, {
-    status: (st) => {
-      const saved = prefs.get('group', null);
-      if (st === 'connecting' && g.client && saved?.code === code) follow(!!saved.sharing);   // before this window tells the group its own
-      g.status = st; renderChrome(); refreshGroupSheet();
-    },
+    status: (st) => { g.status = st; renderChrome(); refreshGroupSheet(); },
     sharing: follow,
+    saved: () => { const s = prefs.get('group', null); return s?.code === code ? !!s.sharing : g.stored ? 'left' : null; },
     state: (st) => {
       const first = !g.state;
       g.state = st; g.skew = g.client.skew || 0;
@@ -1629,7 +1628,8 @@ async function joinGroup(code, sharing = false, silent = false, resume = false) 
     reported: () => toast(t('Thank you. We will look at your report.')),
     ended: (reason, message) => {
       const was = S.group === g, quiet = resumeOffered();
-      if (was) { S.group = null; S.sharing = false; prefs.set('group', null); S.map.setFriends([]); S.map.setMeet(null); }
+      if (was) { S.group = null; S.sharing = false; S.map.setFriends([]); S.map.setMeet(null); }
+      if (was && prefs.get('group', null)?.code === code) prefs.set('group', null);   // not a group joined since in another window
       if (was && S.nav && ['friend', 'meet'].includes(S.nav.target.type)) endNav();
       if (reason === 'closed') endSession('The group was closed.', { quiet }); else if (reason === 'removed') endSession(t('The group creator removed you from this group.'), { quiet }); else if (reason !== 'left') toast(message || 'Could not join that group.');
       renderChrome();
@@ -1638,6 +1638,7 @@ async function joinGroup(code, sharing = false, silent = false, resume = false) 
   }, S.place.id);
   g.client.sharing = sharing;
   prefs.set('group', { code, sharing, resort: S.place.id, resume });
+  g.stored = !!prefs.get('group', null);          // false in a private window that keeps nothing
   if (sharing) { ensureLocation(); wakeLock(); }
   renderChrome();
 }
@@ -2063,7 +2064,7 @@ function renderChrome() {
   if (S.testMode) { gp.innerHTML = ICON.sim + (S.me ? (S.lift ? 'On lift' : 'Simulation') : 'Simulation: tap map'); gp.className = 'pill sim'; }
   else if (S.me && Date.now() - S.me.t < 20000) { gp.textContent = S.lift ? '● On lift' : S.tracker ? ['● Tracking', '● Skiing', '● On lift'][S.tracker.state] : `GPS ±${Math.round(S.me.acc)} m`; gp.className = 'pill ok'; }
   else if (S.loc?.active) { gp.textContent = 'Finding GPS…'; gp.className = 'pill warn'; }
-  else { gp.textContent = 'GPS off'; gp.className = 'pill hidden'; }
+  else { gp.textContent = 'GPS off'; gp.className = S.loc && needsLocation() ? 'pill warn' : 'pill hidden'; }   // a tap turns it on
   const fp = $('#free-pill');
   if (fp) { fp.innerHTML = S.simFree ? ICON.ticket + esc(t('Free tier simulation')) : ''; fp.className = S.simFree ? 'pill sim' : 'pill hidden'; }
   const g = $('#group-pill');
@@ -2345,7 +2346,7 @@ function sheetGroup() {
   const meet = st?.meet;
   return [`Group ${g.code}`, `
     <div class="card"><div class="bigcode">${esc(g.code)}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${+st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p><button class="btn alt" data-act="share-code">Share invite</button></div>
-    <div class="card"><div class="rowf"><div class="grow"><b>Share my GPS location</b><div class="sub">${S.sharing ? 'On — your group sees you live. Turn off to pause.' : 'Off — your group cannot see you.'}</div></div><label class="switch"><input type="checkbox" id="f-share" ${S.sharing ? 'checked' : ''} /><i></i></label></div>
+    <div class="card"><div class="rowf"><div class="grow"><b>Share my GPS location</b><div class="sub">${S.sharing ? (S.me ? 'On — your group sees you live. Turn off to pause.' : 'Waiting for your location…') : 'Off — your group cannot see you.'}</div></div><label class="switch"><input type="checkbox" id="f-share" ${S.sharing ? 'checked' : ''} /><i></i></label></div>
       ${POCKET ? '<p class="note">Keep SkiWithMe open with the screen on while sharing: iPhone pauses web-app GPS when the screen locks. Your last location then shows as stale with its time.</p>' : ''}</div>
     <div class="card"><h3>Members</h3>${rows || '<p class="sub">Connecting…</p>'}</div>
     <div class="card"><h3>Riding lifts together</h3><div class="rowf"><div class="grow"><b>Prefer lifts that fit the whole group</b><div class="sub">${esc(t('Directions favour chairs and gondolas with a seat for all {0} of you, and say when a lift would split you up. A smaller lift is still used when it is much quicker.', st?.members.length || 1))}</div></div><label class="switch"><input type="checkbox" id="f-fitgroup" ${fitGroupOn() ? 'checked' : ''} /><i></i></label></div>
@@ -2373,7 +2374,7 @@ function memberStatus(m) {
 /** Everything about the group sheet except the ticking "updated Xs ago" texts. */
 function groupSig() {
   const g = S.group, st = g?.state;
-  return JSON.stringify([g?.code, g?.status, S.sharing, S.editProfile, fitGroupOn(), st?.owner, st?.meet, st?.members.map((m) => [m.id, m.name, m.avatar, m.color])]);
+  return JSON.stringify([g?.code, g?.status, S.sharing, !!S.me, S.editProfile, fitGroupOn(), st?.owner, st?.meet, st?.members.map((m) => [m.id, m.name, m.avatar, m.color])]);
 }
 
 /** Update the group sheet without replacing buttons under the user's finger. */
