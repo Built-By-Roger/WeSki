@@ -1,0 +1,73 @@
+{
+ "id": "orcieres-merlette",
+ "name": "Orcières Merlette",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/1137686002",
+ "include_ways": [
+  124070005,
+  124070006,
+  124070007,
+  124202002,
+  124202003,
+  124202004,
+  124202007,
+  124202015,
+  124202022,
+  129260671,
+  245422554,
+  245422564,
+  251501263,
+  251501535,
+  251501536,
+  251501705,
+  251501720,
+  251501847,
+  251649673,
+  1034006864,
+  1034006879,
+  1034006880,
+  1307265470,
+  1328457802,
+  1328459312,
+  1421316409
+ ],
+ "osm_bbox": [
+  6.2938,
+  44.6913,
+  6.3613,
+  44.7386
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "293ceddf2ced898a483558519740f4f0dee9225f",
+  "cc": "FR",
+  "runs": 67,
+  "lifts": 26,
+  "rated": 1.0,
+  "skimap": "685",
+  "web": "https://orcieres.com/"
+ },
+ "area_name": "Orcières Merlette",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Clot",
+  "ESF",
+  "Soleil",
+  "jardin des neiges"
+ ],
+ "isolated_notes": {
+  "Clot": "rule: not joined to the rest of the lifts on the map",
+  "ESF": "rule: not joined to the rest of the lifts on the map",
+  "Soleil": "rule: not joined to the rest of the lifts on the map",
+  "jardin des neiges": "rule: not joined to the rest of the lifts on the map"
+ }
+}

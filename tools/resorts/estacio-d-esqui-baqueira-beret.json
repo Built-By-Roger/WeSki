@@ -1,0 +1,75 @@
+{
+ "id": "estacio-d-esqui-baqueira-beret",
+ "name": "Estació d'Esquí Baqueira-Beret",
+ "region": "Lleida, Spain",
+ "tz": "Europe/Madrid",
+ "auto": true,
+ "area_osm": "relation/2924735",
+ "include_ways": [
+  149641811,
+  149641813,
+  149641814,
+  149658896,
+  149658899,
+  149658901,
+  149658905,
+  149658906,
+  149658908,
+  149658912,
+  149658913,
+  149658914,
+  149658918,
+  149658919,
+  157676929,
+  157676933,
+  157676936,
+  157676938,
+  157676940,
+  251198613,
+  259939620,
+  259939621,
+  259939622,
+  259939623,
+  259939624,
+  259942497,
+  259942652,
+  259942653,
+  259944111,
+  327783548,
+  333801517,
+  679528210,
+  995851439,
+  995851440,
+  1116340065,
+  1525857947
+ ],
+ "osm_bbox": [
+  0.9243,
+  42.6416,
+  1.0139,
+  42.7456
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "125d02338620dc079d5d635595a099370161bf83",
+  "cc": "ES",
+  "runs": 152,
+  "lifts": 36,
+  "rated": 1.0,
+  "skimap": "1976",
+  "web": "http://www.baqueira.cat"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "TS Esquirós"
+ ],
+ "isolated_notes": {
+  "TS Esquirós": "rule: not joined to the rest of the lifts on the map"
+ }
+}
