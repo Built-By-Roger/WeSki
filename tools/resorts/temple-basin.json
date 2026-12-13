@@ -1,0 +1,37 @@
+{
+ "id": "temple-basin",
+ "name": "Temple Basin",
+ "region": "Canterbury Region, New Zealand",
+ "tz": "Pacific/Auckland",
+ "auto": true,
+ "area_osm": "relation/11082907",
+ "include_ways": [
+  135819219,
+  135819221,
+  135819331
+ ],
+ "osm_bbox": [
+  171.5715,
+  -42.9148,
+  171.5932,
+  -42.9015
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "e37a87a75834841329fa9b00a736c4f2d029248d",
+  "cc": "NZ",
+  "runs": 11,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1101",
+  "web": "https://www.templebasin.co.nz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "2 runs no lift reaches"
+}

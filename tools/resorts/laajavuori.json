@@ -1,0 +1,38 @@
+{
+ "id": "laajavuori",
+ "name": "Laajavuori",
+ "region": "Central Finland, Finland",
+ "tz": "Europe/Helsinki",
+ "auto": true,
+ "include_ways": [
+  32348617,
+  32348618,
+  81688635,
+  93938184,
+  440196831,
+  1010769901
+ ],
+ "osm_bbox": [
+  25.6685,
+  62.253,
+  25.7011,
+  62.2624
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "21ab12d4af130bfe0b4259c0ca820f36b33eb2c1",
+  "cc": "FI",
+  "runs": 16,
+  "lifts": 6,
+  "rated": 0.75,
+  "skimap": "14299",
+  "web": "https://laajis.fi/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "anilio-metsovo",
+ "name": "Anilio-Metsovo",
+ "region": "Epirus, GR",
+ "tz": "Europe/Athens",
+ "auto": true,
+ "include_ways": [
+  343728027,
+  343728028,
+  343728029,
+  759315017
+ ],
+ "osm_bbox": [
+  21.224,
+  39.7394,
+  21.2368,
+  39.7525
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "587c3360ecdc21dc81aa0427b4f7e0d587492f5e",
+  "cc": "GR",
+  "runs": 15,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "2115",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
