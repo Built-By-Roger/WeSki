@@ -118,6 +118,17 @@ if k:
     print(f"detail vs coarse at shared points: median {np.median(d):+.2f} m, 95% within {np.percentile(np.abs(d), 95):.1f} m")
     if abs(np.median(d)) > 2:
         raise SystemExit("detail terrain does not line up with the map (median offset over 2 m)")
+else:
+    # the coarse spacing is not a whole number of detail cells: sample the detail grid between its nodes
+    jj, ii = np.mgrid[0:ny, 0:nx]
+    fy, fx = np.minimum(jj * cell / c, fny - 1.001), np.minimum(ii * cell / c, fnx - 1.001)
+    j0, i0 = fy.astype(int), fx.astype(int)
+    wy, wx = fy - j0, fx - i0
+    s = (h[j0, i0] * (1 - wy) * (1 - wx) + h[j0, i0 + 1] * (1 - wy) * wx + h[j0 + 1, i0] * wy * (1 - wx) + h[j0 + 1, i0 + 1] * wy * wx)
+    d = s - coarse
+    print(f"detail vs coarse at the map's nodes: median {np.median(d):+.2f} m, 95% within {np.percentile(np.abs(d), 95):.1f} m")
+    if abs(np.median(d)) > 2:
+        raise SystemExit("detail terrain does not line up with the map (median offset over 2 m)")
 q = np.clip(np.round((h - zmin) * 10), 0, 65535).astype("<u2")
 
 from_js = None
