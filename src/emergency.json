@@ -1770,6 +1770,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "du-col-de-rousset": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "du-mont-gleason": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2207,6 +2211,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "hauser-kaibling": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "heavenly": {
    "country": "US",
    "phone": "530-542-6944",
@@ -2301,6 +2309,10 @@
   },
   "hochoetz": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "hochwang": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "hochzeiger": {
@@ -4024,6 +4036,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "radstadt-altenmarkt": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "ragged": {
    "country": "US",
    "phone": "603-856-5117",
@@ -4179,6 +4195,10 @@
    "label": "Revelstoke Ski Patrol",
    "source": "https://skimap.org/skimaps/view/39313",
    "checked": "2026-11-23"
+  },
+  "rhemes-notre-dame": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "rifflsee": {
    "country": "AT",
@@ -4507,6 +4527,10 @@
   },
   "silichy": {
    "country": "BY",
+   "checked": "2026-12-13"
+  },
+  "sillian-hochpustertal": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "silver-mountain": {
@@ -5029,6 +5053,10 @@
   },
   "sveitsin-hiihtokeskus": {
    "country": "FI",
+   "checked": "2026-12-13"
+  },
+  "swain-snowboard": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "swiss-valley-lodge": {

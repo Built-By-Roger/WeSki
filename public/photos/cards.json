@@ -1269,6 +1269,11 @@
   "runs": 9,
   "lifts": 4
  },
+ "du-col-de-rousset": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 9
+ },
  "du-mont-gleason": {
   "made": "2026-12-13",
   "runs": 17,
@@ -1789,6 +1794,11 @@
   "runs": 20,
   "lifts": 4
  },
+ "hauser-kaibling": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 11
+ },
  "heavenly": {
   "made": "2026-11-25",
   "runs": 132,
@@ -1898,6 +1908,11 @@
   "made": "2026-12-13",
   "runs": 18,
   "lifts": 13
+ },
+ "hochwang": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 4
  },
  "hochzeiger": {
   "made": "2026-12-13",
@@ -3839,6 +3854,11 @@
   "runs": 30,
   "lifts": 13
  },
+ "radstadt-altenmarkt": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 8
+ },
  "ragged": {
   "made": "2026-11-25",
   "runs": 56,
@@ -4023,6 +4043,11 @@
   "made": "2026-11-25",
   "runs": 71,
   "lifts": 7
+ },
+ "rhemes-notre-dame": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "rifflsee": {
   "made": "2026-12-13",
@@ -4417,6 +4442,11 @@
  "silichy": {
   "made": "2026-12-13",
   "runs": 10,
+  "lifts": 7
+ },
+ "sillian-hochpustertal": {
+  "made": "2026-12-13",
+  "runs": 6,
   "lifts": 7
  },
  "silver-mountain": {
@@ -4987,6 +5017,11 @@
  "sveitsin-hiihtokeskus": {
   "made": "2026-12-13",
   "runs": 10,
+  "lifts": 5
+ },
+ "swain-snowboard": {
+  "made": "2026-12-13",
+  "runs": 35,
   "lifts": 5
  },
  "swiss-valley-lodge": {

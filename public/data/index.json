@@ -5423,6 +5423,27 @@
   ]
  },
  {
+  "id": "du-col-de-rousset",
+  "name": "Station du Col de Rousset",
+  "region": "Dr\u00f4me, France",
+  "tz": "Europe/Paris",
+  "lat": 44.82911,
+  "lon": 5.43716,
+  "baseLat": 44.83912,
+  "baseLon": 5.40621,
+  "top": 1692,
+  "base": 1256,
+  "trails": 20,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 350074,
+  "checked": false,
+  "ext": [
+   3752,
+   2352
+  ]
+ },
+ {
   "id": "du-mont-gleason",
   "name": "Station du Mont Gleason",
   "region": "Quebec, Canada",
@@ -7655,6 +7676,28 @@
   ]
  },
  {
+  "id": "hauser-kaibling",
+  "name": "Hauser Kaibling",
+  "region": "Styria, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.37382,
+  "lon": 13.77838,
+  "baseLat": 47.41152,
+  "baseLon": 13.77956,
+  "top": 2000,
+  "base": 725,
+  "trails": 21,
+  "lifts": 11,
+  "zones": true,
+  "bytes": 980629,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3556,
+   6748
+  ]
+ },
+ {
   "id": "heavenly",
   "name": "Heavenly",
   "region": "California / Nevada, USA",
@@ -8125,6 +8168,27 @@
   "ext": [
    4648,
    4172
+  ]
+ },
+ {
+  "id": "hochwang",
+  "name": "Hochwang",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.86294,
+  "lon": 9.64965,
+  "baseLat": 46.84035,
+  "baseLon": 9.6534,
+  "top": 2283,
+  "base": 1544,
+  "trails": 11,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 344627,
+  "checked": false,
+  "ext": [
+   2590,
+   3458
   ]
  },
  {
@@ -16429,6 +16493,28 @@
   ]
  },
  {
+  "id": "radstadt-altenmarkt",
+  "name": "Radstadt - Altenmarkt",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.35251,
+  "lon": 13.45442,
+  "baseLat": 47.37243,
+  "baseLon": 13.46674,
+  "top": 1564,
+  "base": 855,
+  "trails": 9,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 491109,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4018,
+   3164
+  ]
+ },
+ {
   "id": "ragged",
   "name": "Ragged Mountain",
   "region": "New Hampshire, USA",
@@ -16646,7 +16732,7 @@
  },
  {
   "id": "resort-beijing-050860",
-  "name": "\u519b\u90fd\u5c71\u6ed1\u96ea\u573a",
+  "name": "\u519b\u90fd\u5c71\u6ed1\u96ea\u573a, Jundushan Ski Resort",
   "region": "Beijing, China",
   "tz": "Asia/Shanghai",
   "lat": 40.24224,
@@ -16658,7 +16744,7 @@
   "trails": 8,
   "lifts": 11,
   "zones": false,
-  "bytes": 136311,
+  "bytes": 136257,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -16680,7 +16766,7 @@
   "trails": 8,
   "lifts": 7,
   "zones": false,
-  "bytes": 148014,
+  "bytes": 147969,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -16690,7 +16776,7 @@
  },
  {
   "id": "resort-bogovinje-municipality",
-  "name": "\u0421\u043a\u0438\u0458\u0430\u0447\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u041f\u043e\u043f\u043e\u0432\u0430 \u0448\u0430\u043f\u043a\u0430",
+  "name": "\u0421\u043a\u0438\u0458\u0430\u0447\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u041f\u043e\u043f\u043e\u0432\u0430 \u0448\u0430\u043f\u043a\u0430, Popova Shapka Ski Center",
   "region": "Bogovinje Municipality, MK",
   "tz": "Europe/Skopje",
   "lat": 42.01505,
@@ -16702,7 +16788,7 @@
   "trails": 16,
   "lifts": 8,
   "zones": false,
-  "bytes": 357273,
+  "bytes": 356623,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -16822,7 +16908,7 @@
  },
  {
   "id": "resort-hebei-d6b4a4",
-  "name": "\u591a\u4e50\u7f8e\u5730\u5ea6\u5047\u5c71\u5e84&\u6ed1\u96ea\u573a",
+  "name": "\u591a\u4e50\u7f8e\u5730\u5ea6\u5047\u5c71\u5e84&\u6ed1\u96ea\u573a, Duolemeidi Ski Resort",
   "region": "Hebei, China",
   "tz": "Asia/Shanghai",
   "lat": 40.82929,
@@ -16834,7 +16920,7 @@
   "trails": 9,
   "lifts": 4,
   "zones": false,
-  "bytes": 187294,
+  "bytes": 187100,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -16954,7 +17040,7 @@
  },
  {
   "id": "resort-leningrad",
-  "name": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430",
+  "name": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430, Zolotaya Dolina",
   "region": "Leningrad, RU",
   "tz": "Europe/Moscow",
   "lat": 60.52416,
@@ -16966,7 +17052,7 @@
   "trails": 7,
   "lifts": 13,
   "zones": true,
-  "bytes": 198634,
+  "bytes": 197423,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17020,7 +17106,7 @@
  },
  {
   "id": "resort-murmansk",
-  "name": "\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0412\u0443\u0434\u044a\u044f\u0432\u0440",
+  "name": "\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0412\u0443\u0434\u044a\u044f\u0432\u0440, Bolshoy Vudyavr",
   "region": "Murmansk, RU",
   "tz": "Europe/Moscow",
   "lat": 67.60822,
@@ -17032,7 +17118,7 @@
   "trails": 27,
   "lifts": 11,
   "zones": true,
-  "bytes": 457155,
+  "bytes": 455068,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17196,7 +17282,7 @@
  },
  {
   "id": "resort-xinjiang-uyghur-6230ab",
-  "name": "\u79be\u6728\uff08\u5409\u514b\u666e\u6797\uff09\u56fd\u9645\u6ed1\u96ea\u5ea6\u5047\u533a",
+  "name": "\u79be\u6728\uff08\u5409\u514b\u666e\u6797\uff09\u56fd\u9645\u6ed1\u96ea\u5ea6\u5047\u533a, Hemu Jikepulin Ski Resort",
   "region": "Xinjiang Uyghur, China",
   "tz": "Asia/Urumqi",
   "lat": 48.62961,
@@ -17208,7 +17294,7 @@
   "trails": 55,
   "lifts": 10,
   "zones": false,
-  "bytes": 760589,
+  "bytes": 759625,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17235,6 +17321,28 @@
   "ext": [
    7420,
    5502
+  ]
+ },
+ {
+  "id": "rhemes-notre-dame",
+  "name": "Rhemes - Notre Dame",
+  "region": "Valle D'Aosta, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.57613,
+  "lon": 7.13652,
+  "baseLat": 45.57865,
+  "baseLon": 7.12396,
+  "top": 2093,
+  "base": 1687,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 184730,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1918,
+   1540
   ]
  },
  {
@@ -18925,6 +19033,28 @@
   "ext": [
    1778,
    1932
+  ]
+ },
+ {
+  "id": "sillian-hochpustertal",
+  "name": "Sillian - Hochpustertal",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.77452,
+  "lon": 12.3831,
+  "baseLat": 46.75062,
+  "baseLon": 12.43322,
+  "top": 2400,
+  "base": 1083,
+  "trails": 6,
+  "lifts": 7,
+  "zones": true,
+  "bytes": 803916,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4746,
+   4760
   ]
  },
  {
@@ -21378,6 +21508,27 @@
   "ext": [
    1302,
    1274
+  ]
+ },
+ {
+  "id": "swain-snowboard",
+  "name": "Swain Ski & Snowboard",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 42.47008,
+  "lon": -77.85624,
+  "baseLat": 42.47657,
+  "baseLon": -77.85341,
+  "top": 568,
+  "base": 403,
+  "trails": 35,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 237062,
+  "checked": false,
+  "ext": [
+   2212,
+   1778
   ]
  },
  {
