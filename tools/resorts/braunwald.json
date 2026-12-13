@@ -48,5 +48,6 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "hold": "lifts 5 of OpenSkiMap's 19; only 5 of the 19 lifts OpenSkiMap assigns are on the map; only 39 of 46 run pieces reachable from a lift; 1 runs no lift reaches; 2 dead-end runs"
 }

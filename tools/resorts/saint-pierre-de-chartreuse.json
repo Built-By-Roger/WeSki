@@ -55,5 +55,6 @@
   "Scia": "rule: not joined to the rest of the lifts on the map",
   "Timelles": "rule: not joined to the rest of the lifts on the map",
   "Uzet": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "only 8 of 14 run pieces reachable from a lift; 1 runs no lift reaches"
 }

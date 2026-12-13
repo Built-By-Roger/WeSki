@@ -1414,6 +1414,11 @@
   "runs": 7,
   "lifts": 7
  },
+ "fukui-izumi": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
+ },
  "funasdalen": {
   "made": "2026-12-13",
   "runs": 14,
@@ -1578,6 +1583,11 @@
   "made": "2026-12-13",
   "runs": 39,
   "lifts": 20
+ },
+ "groer-arber-velky-javor": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 10
  },
  "grong-skisenter": {
   "made": "2026-12-13",
@@ -1944,6 +1954,11 @@
   "runs": 0,
   "lifts": 8
  },
+ "isola-2000": {
+  "made": "2026-12-13",
+  "runs": 47,
+  "lifts": 19
+ },
  "itoigawa-seaside-valley": {
   "made": "2026-12-13",
   "runs": 0,
@@ -1998,6 +2013,11 @@
   "made": "2026-12-13",
   "runs": 42,
   "lifts": 25
+ },
+ "jaun-gastlosen-bergbahnen": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 4
  },
  "javorinka": {
   "made": "2026-12-13",
@@ -3634,6 +3654,11 @@
   "runs": 11,
   "lifts": 6
  },
+ "queyras-ceillac": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 6
+ },
  "queyras-haut-guil-abries": {
   "made": "2026-12-13",
   "runs": 21,
@@ -4619,6 +4644,11 @@
   "runs": 0,
   "lifts": 3
  },
+ "sudelfeld-bayrischzell": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 13
+ },
  "sugadaira-kogen-davos-hill": {
   "made": "2026-12-13",
   "runs": 1,
@@ -5078,6 +5108,11 @@
   "made": "2026-12-13",
   "runs": 19,
   "lifts": 3
+ },
+ "vicheres-bavon": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 4
  },
  "visperterminen": {
   "made": "2026-12-13",
