@@ -1,0 +1,42 @@
+{
+ "id": "bousquet-mountain",
+ "name": "Bousquet Mountain",
+ "region": "Massachusetts, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1278125600",
+ "include_ways": [
+  143871152,
+  255826987,
+  255826989,
+  1237404073
+ ],
+ "osm_bbox": [
+  -73.2891,
+  42.4083,
+  -73.271,
+  42.4223
+ ],
+ "openskimap": {
+  "id": "031a23bc9ebb837beed75b7c4237a2d966bb1684",
+  "cc": "US",
+  "runs": 19,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "444",
+  "web": "https://bousquetmountain.com/"
+ },
+ "area_name": "Bousquet Mountain",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tube Town Carpet"
+ ],
+ "isolated_notes": {
+  "Tube Town Carpet": "rule: tubing or sledding lift"
+ }
+}
