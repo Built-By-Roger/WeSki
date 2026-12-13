@@ -269,6 +269,11 @@
   "runs": 16,
   "lifts": 10
  },
+ "bjornrike": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 15
+ },
  "black-mountain": {
   "made": "2026-12-13",
   "runs": 65,
@@ -333,6 +338,11 @@
   "made": "2026-11-25",
   "runs": 7,
   "lifts": 7
+ },
+ "bournak": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 5
  },
  "bousquet-mountain": {
   "made": "2026-12-13",
@@ -558,6 +568,11 @@
   "made": "2026-12-13",
   "runs": 4,
   "lifts": 3
+ },
+ "cerro-bayo": {
+  "made": "2026-12-13",
+  "runs": 31,
+  "lifts": 13
  },
  "chamrousse-isere-13e89a": {
   "made": "2026-12-13",
@@ -1119,6 +1134,16 @@
   "runs": 97,
   "lifts": 62
  },
+ "klovsjo-storhogna": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 17
+ },
+ "kongsberg": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 9
+ },
  "kralicak": {
   "made": "2026-12-13",
   "runs": 6,
@@ -1314,6 +1339,11 @@
   "runs": 52,
   "lifts": 6
  },
+ "makov-kasarne": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 6
+ },
  "malino-brdo": {
   "made": "2026-12-13",
   "runs": 7,
@@ -1388,6 +1418,11 @@
   "made": "2026-11-25",
   "runs": 59,
   "lifts": 7
+ },
+ "mlade-buky": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "mohawk-mountain": {
   "made": "2026-11-25",
@@ -1678,6 +1713,11 @@
   "made": "2026-11-25",
   "runs": 17,
   "lifts": 12
+ },
+ "nesfjellet-alpinsenter": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 8
  },
  "niseko-united": {
   "made": "2026-11-25",
@@ -2078,6 +2118,11 @@
   "made": "2026-11-25",
   "runs": 85,
   "lifts": 47
+ },
+ "sinaia": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 10
  },
  "sipapu-and-summer": {
   "made": "2026-12-13",
@@ -2534,15 +2579,30 @@
   "runs": 103,
   "lifts": 33
  },
+ "valfjallet-skicenter": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 4
+ },
  "vallee-bleue": {
   "made": "2026-12-13",
   "runs": 23,
   "lifts": 3
  },
+ "vemdalsskalet": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 13
+ },
  "veterans-memorial": {
   "made": "2026-12-13",
   "runs": 19,
   "lifts": 3
+ },
+ "vradal-panorama": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 8
  },
  "wachusett": {
   "made": "2026-11-25",
@@ -2718,6 +2778,11 @@
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 10
+ },
+ "zavazna-poruba-opalisko": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 5
  },
  "zermatt": {
   "made": "2026-11-25",

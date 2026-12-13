@@ -44,5 +44,6 @@
   "Hromovka": "rule: not joined to the rest of the lifts on the map",
   "Snowtubingová dráha": "rule: not joined to the rest of the lifts on the map",
   "Svatý Petr – černá": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "only 0 of 11 run pieces reachable from a lift; 1 runs no lift reaches; 1 dead-end runs; 44% of the run length has no rating in OpenStreetMap; lifts not joined to the rest of the map (isolated by rule): Hromovka, Svatý Petr – černá"
 }

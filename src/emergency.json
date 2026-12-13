@@ -755,6 +755,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "bjornrike": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "black-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -815,6 +819,10 @@
    "label": "Ski patrol",
    "source": "https://skimap.org/skimaps/view/38726",
    "checked": "2026-11-24"
+  },
+  "bournak": {
+   "country": "CZ",
+   "checked": "2026-12-13"
   },
   "bousquet-mountain": {
    "country": "US",
@@ -1037,6 +1045,10 @@
   },
   "centrum-drozdovo": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "cerro-bayo": {
+   "country": "AR",
    "checked": "2026-12-13"
   },
   "chamrousse-isere-13e89a": {
@@ -1574,6 +1586,14 @@
    "country": "AT",
    "checked": "2026-11-24"
   },
+  "klovsjo-storhogna": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "kongsberg": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "kralicak": {
    "country": "CZ",
    "checked": "2026-12-13"
@@ -1762,6 +1782,10 @@
    "source": "https://magicmtn.com/?p=204",
    "checked": "2026-11-23"
   },
+  "makov-kasarne": {
+   "country": "SK",
+   "checked": "2026-12-13"
+  },
   "malino-brdo": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -1829,6 +1853,10 @@
   "mission-ridge": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "mlade-buky": {
+   "country": "CZ",
+   "checked": "2026-12-13"
   },
   "mohawk-mountain": {
    "country": "US",
@@ -2108,6 +2136,10 @@
   "nashoba-valley": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "nesfjellet-alpinsenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
   },
   "niseko-united": {
    "country": "JP",
@@ -2503,6 +2535,10 @@
   "silvretta-arena-ischgl-samnaun": {
    "country": "AT",
    "checked": "2026-11-24"
+  },
+  "sinaia": {
+   "country": "RO",
+   "checked": "2026-12-13"
   },
   "sipapu-and-summer": {
    "country": "US",
@@ -2961,12 +2997,24 @@
    "source": "https://www.valthorens.com/en/ski/securite-secours/",
    "checked": "2026-11-23"
   },
+  "valfjallet-skicenter": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "vallee-bleue": {
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "vemdalsskalet": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "veterans-memorial": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "vradal-panorama": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "wachusett": {
@@ -3149,6 +3197,10 @@
   },
   "yuzawa-nakazato": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "zavazna-poruba-opalisko": {
+   "country": "SK",
    "checked": "2026-12-13"
   },
   "zermatt": {
