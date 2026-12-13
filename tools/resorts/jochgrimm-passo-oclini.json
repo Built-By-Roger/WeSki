@@ -1,0 +1,41 @@
+{
+ "id": "jochgrimm-passo-oclini",
+ "name": "Jochgrimm, Passo Oclini",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/1030872814",
+ "include_ways": [
+  31261320,
+  31261362,
+  31261407,
+  31261410,
+  318343406,
+  318343407
+ ],
+ "osm_bbox": [
+  11.4319,
+  46.335,
+  11.4613,
+  46.3554
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "1a0a7fbba1bd1e8feb502f809900b14a18d62704",
+  "cc": "IT",
+  "runs": 15,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "18423",
+  "web": "https://jochgrimm.com"
+ },
+ "area_name": "Jochgrimm",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

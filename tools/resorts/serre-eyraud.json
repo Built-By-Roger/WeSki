@@ -1,0 +1,38 @@
+{
+ "id": "serre-eyraud",
+ "name": "Serre Eyraud",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/1254213032",
+ "include_ways": [
+  319802978,
+  319803049,
+  319803050
+ ],
+ "osm_bbox": [
+  6.2718,
+  44.6627,
+  6.2933,
+  44.681
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "1dc437d1f6bfeafc3a8ef625bdd022111b3c5a19",
+  "cc": "FR",
+  "runs": 9,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "4830",
+  "web": "https://www.serre-eyraud.com/"
+ },
+ "area_name": "Serre Eyraud",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

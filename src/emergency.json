@@ -715,10 +715,6 @@
    "note": "Also printed as 'Numéro d'urgence domaine skiable' on the 2025-26 piste map (alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf).",
    "checked": "2026-11-24"
   },
-  "alpe-devero": {
-   "country": "IT",
-   "checked": "2026-12-13"
-  },
   "alpe-lusia": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -756,6 +752,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "amden-arvenbuel": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "amihari-onsen": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -784,10 +784,6 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
-  "antagnod": {
-   "country": "IT",
-   "checked": "2026-12-13"
-  },
   "antelope-butte": {
    "country": "US",
    "checked": "2026-12-13"
@@ -810,6 +806,10 @@
   },
   "appalachian-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "aprica": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "arabba": {
@@ -1014,6 +1014,10 @@
   },
   "bergbahnen-disentis": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "bergbahnen-werfenweng": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "bergeralm": {
@@ -1306,6 +1310,18 @@
    "hours": "During operating hours",
    "source": "https://brundage.com/slope-safety/",
    "checked": "2026-11-23"
+  },
+  "brunni-haggenegg": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "brunni-holzegg-rotenflue": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "brusson": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "bryce": {
    "country": "US",
@@ -1622,10 +1638,6 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
-  "crevoux": {
-   "country": "FR",
-   "checked": "2026-12-13"
-  },
   "crotched-mountain-ride": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1730,10 +1742,6 @@
    "country": "RU",
    "checked": "2026-12-13"
   },
-  "domobianca": {
-   "country": "IT",
-   "checked": "2026-12-13"
-  },
   "dry-hill": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1818,10 +1826,6 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
-  "espot": {
-   "country": "ES",
-   "checked": "2026-12-13"
-  },
   "estacio-d-esqui-baqueira-beret": {
    "country": "ES",
    "checked": "2026-12-13"
@@ -1872,6 +1876,10 @@
   },
   "fideriser-heuberge": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "filzmoos-neuberg": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "fjatervalen": {
@@ -1970,6 +1978,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "gerlosstein-hainzenberg": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "geto-kogen": {
    "country": "JP",
    "checked": "2026-11-23"
@@ -1984,6 +1996,10 @@
   },
   "glencoe-mountain": {
    "country": "GB",
+   "checked": "2026-12-13"
+  },
+  "glungezer": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "golm": {
@@ -2299,6 +2315,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "hornerbahn-bolsterlang": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "hornindal-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -2349,6 +2369,10 @@
   },
   "idre-himmelfjall": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "ifen": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "iizuna-higashi-kogen": {
@@ -2459,6 +2483,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "jochgrimm-passo-oclini": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "june-mountain": {
    "country": "US",
    "phone": "760-914-0612",
@@ -2560,6 +2588,10 @@
    "note": "printed on the resort 2025-26 trail map: ON-MOUNTAIN EMERGENCIES: Ski Patrol 250.439.5420",
    "checked": "2026-11-24"
   },
+  "kiental": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "killington": {
    "country": "US",
    "phone": "802-422-1243",
@@ -2650,6 +2682,10 @@
   },
   "krasnoye-ozero": {
    "country": "RU",
+   "checked": "2026-12-13"
+  },
+  "kristberg-silbertal": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "kronplatz-plan-de-corones-kronplatz-plan": {
@@ -2808,6 +2844,10 @@
    "country": "GB",
    "checked": "2026-12-13"
   },
+  "lemelette": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "lermoos-grubigstein": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -2854,6 +2894,14 @@
   },
   "les-orres": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "les-paccots": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "les-pleiades": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "les-sybelles": {
@@ -2940,7 +2988,7 @@
    "country": "US",
    "checked": "2026-11-23"
   },
-  "macugnaga-moro": {
+  "macugnaga-belvedere": {
    "country": "IT",
    "checked": "2026-12-13"
   },
@@ -3018,10 +3066,6 @@
   },
   "marble-mountain": {
    "country": "CA",
-   "checked": "2026-12-13"
-  },
-  "marmolada": {
-   "country": "IT",
    "checked": "2026-12-13"
   },
   "marmot-basin": {
@@ -3483,10 +3527,6 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
-  "nebelhorn": {
-   "country": "DE",
-   "checked": "2026-12-13"
-  },
   "nesfjellet-alpinsenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -3577,10 +3617,6 @@
   },
   "oc-bjelasnica-zoi-84": {
    "country": "BA",
-   "checked": "2026-12-13"
-  },
-  "ofterschwang-gunzesried": {
-   "country": "DE",
    "checked": "2026-12-13"
   },
   "oguna-hotaka": {
@@ -3731,10 +3767,6 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
-  "passo-stelvio-stilfserjoch": {
-   "country": "IT",
-   "checked": "2026-12-13"
-  },
   "pats-peak": {
    "country": "US",
    "phone": "603-428-7911",
@@ -3882,10 +3914,6 @@
   },
   "powderhorn": {
    "country": "US",
-   "checked": "2026-12-13"
-  },
-  "prali": {
-   "country": "IT",
    "checked": "2026-12-13"
   },
   "pralognan-la-vanoise": {
@@ -4096,10 +4124,6 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
-  "rittner-horn-corno-del-renon": {
-   "country": "IT",
-   "checked": "2026-12-13"
-  },
   "rldal-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -4189,6 +4213,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "saint-hilaire-du-touvet": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "saint-leger-les-melezes": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -4207,6 +4235,10 @@
   },
   "sam-hakusan-ichirino": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "san-vito-di-cadore": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "sandia-peak": {
@@ -4298,6 +4330,10 @@
    "checked": "2026-12-13"
   },
   "serre-chevalier": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "serre-eyraud": {
    "country": "FR",
    "checked": "2026-12-13"
   },
@@ -4498,6 +4534,10 @@
    "country": "DE",
    "checked": "2026-12-13"
   },
+  "skilift-oberiberg": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "skimore-oslo": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -4686,12 +4726,24 @@
    "country": "PL",
    "checked": "2026-12-13"
   },
+  "spieljoch-fugen": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "spirit-mountain": {
    "country": "US",
    "checked": "2026-12-13"
   },
+  "spitzingsee-tegernsee": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "splugen-tambo": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "spring-mountain": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "spruce-mountain-slope": {
@@ -4737,6 +4789,10 @@
   },
   "steeplechase-snowboard": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "steinplatte-winklmoosalm": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "stevens-pass": {
@@ -5155,10 +5211,6 @@
    "source": "https://www.valthorens.com/en/ski/securite-secours/",
    "checked": "2026-11-23"
   },
-  "valberg": {
-   "country": "FR",
-   "checked": "2026-12-13"
-  },
   "valcianska-dolina": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -5187,6 +5239,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "vals": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "varingskollen": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -5213,6 +5269,10 @@
   },
   "vicheres-bavon": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "vigo-di-fassa-ciampedie": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "visperterminen": {
@@ -5397,10 +5457,6 @@
    "country": "US",
    "checked": "2026-12-13"
   },
-  "wiriehorn": {
-   "country": "CH",
-   "checked": "2026-12-13"
-  },
   "wisp": {
    "country": "US",
    "phone": "240-488-4311",
@@ -5408,10 +5464,6 @@
    "label": "Wisp Ski Patrol",
    "source": "https://www.wispresort.com/safety_stats/",
    "checked": "2026-11-24"
-  },
-  "wispile-gstaad": {
-   "country": "CH",
-   "checked": "2026-12-13"
   },
   "wolf-creek": {
    "country": "US",
@@ -5463,6 +5515,10 @@
   },
   "yuzawa-park-yuzawa-paku-suki-ba": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "zadni-telnice": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "zao-onsen": {

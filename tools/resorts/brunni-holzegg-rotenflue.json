@@ -1,0 +1,50 @@
+{
+ "id": "brunni-holzegg-rotenflue",
+ "name": "Brunni-Holzegg-Rotenflue",
+ "region": "Schwyz, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/601236124",
+ "include_ways": [
+  26679287,
+  39434880,
+  42607036,
+  42607039,
+  286067653,
+  328471735,
+  329760643,
+  1037918687,
+  1583680393
+ ],
+ "osm_bbox": [
+  8.6644,
+  47.012,
+  8.7233,
+  47.0481
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "11d9e31d7b2cebb64af8cdf21aeee37122a49a31",
+  "cc": "CH",
+  "runs": 27,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "1004",
+  "web": "https://www.mythenregion.ch/"
+ },
+ "area_name": "Brunni-Holzegg-Rotenflue",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ }
+}

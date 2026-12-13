@@ -1,0 +1,41 @@
+{
+ "id": "hoch-ybrig",
+ "name": "Hoch-Ybrig",
+ "region": "Schwyz, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/8033576",
+ "include_ways": [
+  22995262,
+  22995264,
+  22995265,
+  22995266,
+  26800391,
+  308686014,
+  329766519
+ ],
+ "osm_bbox": [
+  8.719,
+  46.9835,
+  8.8193,
+  47.0412
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "96ddf9d61d1f1450728348b3c3c4db30e379e6e9",
+  "cc": "CH",
+  "runs": 42,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "1008",
+  "web": "https://www.hoch-ybrig.ch"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "3 dead-end runs"
+}
