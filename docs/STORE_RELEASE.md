@@ -41,9 +41,10 @@ To close the door after a review, delete the two secrets. It never works for an 
 
 - **Name:** SkiWithMe
 - **Apple subtitle (30 characters at most):** `3D ski maps, friends, routes`
-- **Google short description (80 at most):** `3D ski resort maps, live friend locations and run-by-run directions.`
-- **Apple keywords (100 at most):** `ski,snowboard,trail map,resort,piste,lift,gps,tracker,friends,group,snow,forecast,radar,directions`
-- **Apple promotional text (170 at most):** `Find your friends on the mountain, get directions that match your level, and see the snow coming on the radar. More than 200 resorts in 3D.`
+- **Google short description (80 at most):** `3D maps of 1,000+ ski resorts, live friend locations and run-by-run directions.`
+- **Apple keywords (100 at most):** `snowboard,trail map,resort,piste,lift,gps,tracker,group,snow,forecast,radar,directions,slope,skiing`
+  (Apple already searches the name and subtitle, so "ski" and "friends" are left out here to make room.)
+- **Apple promotional text (170 at most):** `Find your friends on the mountain, get directions that match your level, and see the snow coming on the radar. More than 1,000 ski resorts in 3D.`
 - **Category:** Apple: Sports, second category Navigation. Google: Sports.
 - **Support address:** `https://skiwithme.builtbyroger.app/about` · **Privacy policy:** `https://skiwithme.builtbyroger.app/legal/privacy`
 - **Contact email:** hello@builtbyroger.app · **Copyright (Apple):** `2026 Built By Roger LLC`
