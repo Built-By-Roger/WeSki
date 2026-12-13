@@ -932,6 +932,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "auronzo": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "ausblick-hill": {
    "country": "US",
    "checked": "2026-12-13"
@@ -975,6 +979,10 @@
   "banff-sunshine-village": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "bankut-siklub": {
+   "country": "HU",
+   "checked": "2026-12-13"
   },
   "bansko": {
    "country": "BG",
@@ -1409,6 +1417,10 @@
   },
   "buck-hill": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "budor-skitrekk": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "buena-vista": {
@@ -1958,6 +1970,10 @@
    "country": "DE",
    "checked": "2026-12-13"
   },
+  "eschenlohe-auf-der-rieder": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "espace-cambre-d-aze": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -2222,6 +2238,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "goldeck": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "golm": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -2383,6 +2403,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "hahnenkamm": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "hakodate-nanae-snowpark": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2405,6 +2429,10 @@
   },
   "hakusan-senjo-onsen-seymour": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "haldenkopfle": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "hallingskarvet-skisenter": {
@@ -2537,6 +2565,10 @@
   },
   "hochficht-bohmerwald": {
    "country": "CZ",
+   "checked": "2026-12-13"
+  },
+  "hochkar": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "hochkossen-unterberghorn": {
@@ -2757,6 +2789,10 @@
   },
   "javorinka": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "javorovy-vrch": {
+   "country": "CZ",
    "checked": "2026-12-13"
   },
   "jay-peak": {
@@ -3101,6 +3137,10 @@
    "checked": "2026-11-23"
   },
   "la-poya-chamonix": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "la-quillane": {
    "country": "FR",
    "checked": "2026-12-13"
   },
@@ -3536,6 +3576,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "megahiraonsen-megahira": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "meiho": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -3627,6 +3671,10 @@
   "monarch-mountain": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "monichkirchen-mariensee": {
+   "country": "AT",
+   "checked": "2026-12-13"
   },
   "mont-blanc": {
    "country": "CA",
@@ -3987,6 +4035,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "nasfjallet": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "nashoba-valley": {
    "country": "US",
    "checked": "2026-11-24"
@@ -4025,6 +4077,10 @@
   },
   "new-greenpia-tsunan": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "niederalpl": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "niederau-wildschonau": {
@@ -4400,11 +4456,19 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "polytech": {
+   "country": "KG",
+   "checked": "2026-12-13"
+  },
   "pomerelle-mountain": {
    "country": "US",
    "checked": "2026-12-13"
   },
   "ponte-di-legno-passo-tonale": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "pontechianale": {
    "country": "IT",
    "checked": "2026-12-13"
   },
@@ -4688,6 +4752,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "rieseralm": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "riesneralm-donnersbachwald": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -4825,6 +4893,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "saint-george": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "saint-gree-di-viola": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -4941,6 +5013,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "schuttannen": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "schwarzenlifte-eschach": {
    "country": "DE",
    "checked": "2026-12-13"
@@ -4954,6 +5030,10 @@
    "checked": "2026-11-24"
   },
   "schwemmalm": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "sciistica-ventasso-laghi": {
    "country": "IT",
    "checked": "2026-12-13"
   },
@@ -5763,6 +5843,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "thaler-hohe": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "the-homestead": {
    "country": "US",
    "checked": "2026-12-13"
@@ -5827,6 +5911,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "todtnauberg": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "togakushi": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -5887,6 +5975,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "turufjell-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "tussey-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -5909,6 +6001,10 @@
   },
   "ulricehamn-skicenter": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "unterberg": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "utah-olympic-park": {
@@ -6007,6 +6103,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "vernar-studnicky": {
+   "country": "SK",
+   "checked": "2026-12-13"
+  },
   "veterans-memorial": {
    "country": "US",
    "checked": "2026-12-13"
@@ -6029,6 +6129,10 @@
   },
   "vivaldi-park-skiworld": {
    "country": "KR",
+   "checked": "2026-12-13"
+  },
+  "volda-skisenter": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "voss-fjellheisar": {
@@ -6324,6 +6428,10 @@
   },
   "zillertal-arena": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "zinkenlifte-durrnberg-hallein": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "zoblen-schattwald": {

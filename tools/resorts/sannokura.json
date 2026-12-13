@@ -1,0 +1,38 @@
+{
+ "id": "sannokura",
+ "name": "喜多方市三ノ倉スキー場, Sannokura",
+ "region": "Fukushima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/319961204",
+ "include_ways": [
+  319961196,
+  319961199
+ ],
+ "osm_bbox": [
+  139.8583,
+  37.7438,
+  139.8748,
+  37.7561
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "3f40b7a06da711381641b2618a7e8a75222fb332",
+  "cc": "JP",
+  "runs": 6,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "1426",
+  "web": "https://www.furusatosinkou.co.jp/"
+ },
+ "area_name": "喜多方市三ノ倉スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

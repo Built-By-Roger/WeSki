@@ -1,0 +1,39 @@
+{
+ "id": "sn-oslo",
+ "name": "SNØ Oslo",
+ "region": "Viken, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "way/1375196127",
+ "include_ways": [
+  1375032338,
+  1375032341,
+  1375032345
+ ],
+ "osm_bbox": [
+  10.9464,
+  59.9448,
+  10.9643,
+  59.9533
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f68dcf6af6dfdbc8ba2f067c77bea21d645a1ded",
+  "cc": "NO",
+  "runs": 6,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "19475",
+  "web": "https://snooslo.no/en"
+ },
+ "area_name": "SNØ Oslo",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

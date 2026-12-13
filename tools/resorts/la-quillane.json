@@ -1,0 +1,36 @@
+{
+ "id": "la-quillane",
+ "name": "La Quillane",
+ "region": "Pyrénées-Orientales, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/4638713",
+ "include_ways": [
+  80404402,
+  455683991,
+  455683992
+ ],
+ "osm_bbox": [
+  2.1043,
+  42.5359,
+  2.1215,
+  42.5444
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "2ec3da6e0715f92259a01bd98b3035b421efe02a",
+  "cc": "FR",
+  "runs": 8,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "13629",
+  "web": "https://www.laquillane.fr/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

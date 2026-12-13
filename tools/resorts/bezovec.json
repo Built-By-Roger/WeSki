@@ -1,0 +1,40 @@
+{
+ "id": "bezovec",
+ "name": "Ski Bezovec",
+ "region": "Trenciansky kraj, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/1482820836",
+ "include_ways": [
+  202009123,
+  202009153,
+  422847111
+ ],
+ "osm_bbox": [
+  17.9585,
+  48.6623,
+  17.9778,
+  48.6746
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "68a93184a6a8a9e6a2d784261eb4142117e46c52",
+  "cc": "SK",
+  "runs": 5,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "14265",
+  "web": "https://www.skibezovec.sk/"
+ },
+ "area_name": "Ski Bezovec",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%, 90 m (Copernicus GLO-90, where GLO-30 is withheld) 0%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0,
+  "90m": 0.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}
