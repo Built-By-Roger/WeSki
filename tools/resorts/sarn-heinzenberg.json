@@ -1,0 +1,35 @@
+{
+ "id": "sarn-heinzenberg",
+ "name": "Sarn Heinzenberg",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9053170",
+ "include_ways": [
+  27178649,
+  27178650
+ ],
+ "osm_bbox": [
+  9.3561,
+  46.7099,
+  9.4149,
+  46.74
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "8bf7c9fc39c2503b3e50953816365eea13d71a05",
+  "cc": "CH",
+  "runs": 11,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "14678",
+  "web": "https://viamala.ch/de/informieren/destination/heinzenberg/sarn.html"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "id": "monte-valbella-asiago",
+ "name": "Monte Valbella (Asiago)",
+ "region": "Vicenza, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "include_ways": [
+  123320478,
+  325333092
+ ],
+ "osm_bbox": [
+  11.5542,
+  45.8602,
+  11.6105,
+  45.8811
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "1dc893c87dfc71f4d45685754b889421f18855f9",
+  "cc": "IT",
+  "runs": 13,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "13781",
+  "web": "https://www.valbella-sciovie.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 0 of 16 run pieces reachable from a lift; 16 runs no lift reaches; 11 dead-end runs"
+}

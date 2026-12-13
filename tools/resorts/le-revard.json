@@ -1,0 +1,46 @@
+{
+ "id": "le-revard",
+ "name": "Le Revard",
+ "region": "Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/1254296225",
+ "include_ways": [
+  139496812,
+  139496813,
+  139496816,
+  205419251,
+  759464827
+ ],
+ "osm_bbox": [
+  5.9711,
+  45.6437,
+  6.0519,
+  45.7027
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "e6ac8d5864a0c200e5cd378d76b66c6c50a65720",
+  "cc": "FR",
+  "runs": 17,
+  "lifts": 5,
+  "rated": 0.941,
+  "skimap": "754",
+  "web": "https://forfaits.savoiegrandrevard.com/"
+ },
+ "area_name": "Le Revard",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Observatoire"
+ ],
+ "isolated_notes": {
+  "Observatoire": "rule: not joined to the rest of the lifts on the map"
+ }
+}

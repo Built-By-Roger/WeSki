@@ -1,0 +1,50 @@
+{
+ "id": "le-semnoz",
+ "name": "Le Semnoz",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/601113698",
+ "include_ways": [
+  155816469,
+  197817144,
+  256872029,
+  256872031,
+  256872038,
+  256872040,
+  257006499,
+  257123697,
+  1032051494
+ ],
+ "osm_bbox": [
+  6.0888,
+  45.7737,
+  6.1149,
+  45.8182
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "d7a1340b104edf73827525c56925c83e4a7d0733",
+  "cc": "FR",
+  "runs": 28,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "812",
+  "web": "https://www.semnoz.fr/"
+ },
+ "area_name": "Le Semnoz",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Remonte Luge"
+ ],
+ "isolated_notes": {
+  "Remonte Luge": "rule: tubing or sledding lift"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "aeschiallmend",
+ "name": "Aeschiallmend",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1227109968",
+ "include_ways": [
+  254396135,
+  254396136,
+  1013515643,
+  1013515646
+ ],
+ "osm_bbox": [
+  7.7193,
+  46.6357,
+  7.7486,
+  46.6543
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "cdae8f15a1a4998399e9242698f79fa7feab135b",
+  "cc": "CH",
+  "runs": 13,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "12874",
+  "web": "https://www.skilift-aeschiried.ch/"
+ },
+ "area_name": "Aeschiallmend",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "sangiacomo-cardini",
+ "name": "Sangiacomo Cardini",
+ "region": "Cuneo, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/556105072",
+ "include_ways": [
+  144153155,
+  229047570,
+  298013907,
+  298013908,
+  669996936
+ ],
+ "osm_bbox": [
+  7.8665,
+  44.2578,
+  7.8976,
+  44.2883
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4250fab6a55153561363fedc81316c2c0b785642",
+  "cc": "IT",
+  "runs": 37,
+  "lifts": 5,
+  "rated": 0.973,
+  "skimap": "4429",
+  "web": "https://www.sangiacomocardiniski.com"
+ },
+ "area_name": "Sangiacomo Cardini",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "14 dead-end runs"
+}

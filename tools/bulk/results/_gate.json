@@ -1,39 +1,101 @@
 [
  {
-  "id": "abenaki",
-  "name": "Abenaki",
-  "region": "New Hampshire, USA",
+  "id": "11er-neustift-neder",
+  "name": "11er Neustift/Neder",
+  "region": "Tyrol, Austria",
   "seconds": 121,
   "hold": [
-   "build stopped: no map"
+   "1 dead-end runs"
   ],
-  "soft": [],
-  "osk_lifts": 2,
-  "osk_runs": 7,
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 5,
+  "osk_runs": 48,
+  "lifts": 5,
+  "runs": 17,
+  "named": 7,
+  "km": 11.6,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   17,
+   17
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 1,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 1
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
   "gate": "hold"
  },
  {
-  "id": "aillon-margeriaz",
-  "name": "Aillon-Margériaz",
-  "region": "Savoie, France",
-  "seconds": 41,
+  "id": "aeschiallmend",
+  "name": "Aeschiallmend",
+  "region": "Bern, Switzerland",
+  "seconds": 56,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
   ],
-  "osk_lifts": 10,
-  "osk_runs": 46,
-  "lifts": 10,
-  "runs": 43,
-  "named": 23,
-  "km": 21.6,
+  "osk_lifts": 4,
+  "osk_runs": 13,
+  "lifts": 4,
+  "runs": 14,
+  "named": 0,
+  "km": 6.8,
   "osk_lift_ids_on_map": [
-   10,
-   10
+   4,
+   4
   ],
   "reachable": [
-   43,
-   43
+   14,
+   14
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 1
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "airolo-pescium",
+  "name": "Airolo Pesciüm",
+  "region": "Ticino, Switzerland",
+  "seconds": 84,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 8,
+  "osk_runs": 31,
+  "lifts": 8,
+  "runs": 31,
+  "named": 20,
+  "km": 20.8,
+  "osk_lift_ids_on_map": [
+   8,
+   8
+  ],
+  "reachable": [
+   31,
+   31
   ],
   "conn": {
    "unreachable": 0,
@@ -49,41 +111,90 @@
   "gate": "publish"
  },
  {
-  "id": "almenwelt-lofer",
-  "name": "Skigebiet Almenwelt Lofer",
-  "region": "Salzburg, Austria",
-  "seconds": 53,
+  "id": "alpika",
+  "name": "Альпика-Сервис, Alpika",
+  "region": "Krasnodar, RU",
+  "seconds": 58,
   "hold": [
    "build stopped: no map"
   ],
   "soft": [],
-  "osk_lifts": 11,
-  "osk_runs": 34,
+  "osk_lifts": 12,
+  "osk_runs": 8,
   "gate": "hold"
  },
  {
-  "id": "alpe-devero",
-  "name": "Alpe Devero",
-  "region": "Verbano-Cusio-Ossola, Italy",
-  "seconds": 33,
+  "id": "alpine-valley-ohio",
+  "name": "Alpine Valley",
+  "region": "Ohio, USA",
+  "seconds": 56,
   "hold": [],
   "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
+   "ratings not checked against the resort"
   ],
   "osk_lifts": 5,
-  "osk_runs": 10,
+  "osk_runs": 9,
   "lifts": 5,
-  "runs": 11,
-  "named": 5,
-  "km": 7.9,
+  "runs": 9,
+  "named": 9,
+  "km": 2.6,
   "osk_lift_ids_on_map": [
    5,
    5
   ],
   "reachable": [
-   11,
-   11
+   9,
+   9
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 9,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "areal-dolni-dvur",
+  "name": "Ski areál Dolní Dvůr",
+  "region": "Hradec Králové, Czechia",
+  "seconds": 30,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 4,
+  "osk_runs": 5,
+  "gate": "hold"
+ },
+ {
+  "id": "areal-premyslov",
+  "name": "Ski areál Přemyslov",
+  "region": "Olomouc, Czechia",
+  "seconds": 30,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 8,
+  "lifts": 3,
+  "runs": 9,
+  "named": 0,
+  "km": 2.4,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   9,
+   9
   ],
   "conn": {
    "unreachable": 0,
@@ -99,24 +210,23 @@
   "gate": "publish"
  },
  {
-  "id": "ankogel-mallnitz",
-  "name": "Ankogel Mallnitz",
-  "region": "Carinthia, Austria",
-  "seconds": 43,
+  "id": "ascou",
+  "name": "Ascou",
+  "region": "Ariège, France",
+  "seconds": 296,
   "hold": [],
   "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
+   "ratings not checked against the resort"
   ],
-  "osk_lifts": 6,
-  "osk_runs": 21,
-  "lifts": 6,
+  "osk_lifts": 7,
+  "osk_runs": 19,
+  "lifts": 7,
   "runs": 22,
-  "named": 1,
-  "km": 11.8,
+  "named": 14,
+  "km": 12.1,
   "osk_lift_ids_on_map": [
-   6,
-   6
+   7,
+   7
   ],
   "reachable": [
    22,
@@ -132,32 +242,31 @@
   },
   "guess_pct": 0,
   "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
+  "terrain_res": 1,
   "gate": "publish"
  },
  {
-  "id": "antagnod",
-  "name": "Antagnod",
-  "region": "Valle D'Aosta, Italy",
-  "seconds": 37,
+  "id": "axalp",
+  "name": "Axalp",
+  "region": "Bern, Switzerland",
+  "seconds": 87,
   "hold": [],
   "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
+   "ratings not checked against the resort"
   ],
   "osk_lifts": 4,
   "osk_runs": 15,
   "lifts": 4,
-  "runs": 15,
-  "named": 6,
-  "km": 11.2,
+  "runs": 17,
+  "named": 9,
+  "km": 12.5,
   "osk_lift_ids_on_map": [
    4,
    4
   ],
   "reachable": [
-   15,
-   15
+   17,
+   17
   ],
   "conn": {
    "unreachable": 0,
@@ -169,313 +278,77 @@
   },
   "guess_pct": 0,
   "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
+  "terrain_res": 1,
   "gate": "publish"
  },
  {
-  "id": "autrans-grand-domaine-la-sure",
-  "name": "Autrans - Grand domaine la Sure",
-  "region": "Isère, France",
-  "seconds": 38,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 6,
-  "osk_runs": 28,
-  "gate": "hold"
- },
- {
-  "id": "biel-kinzig",
-  "name": "Biel - Kinzig",
-  "region": "Uri, Switzerland",
-  "seconds": 107,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 9,
-  "osk_runs": 15,
-  "gate": "hold"
- },
- {
-  "id": "boi-taull",
-  "name": "Boí Taüll",
-  "region": "Lleida, Spain",
-  "seconds": 56,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 9,
-  "osk_runs": 49,
-  "lifts": 9,
-  "runs": 53,
-  "named": 41,
-  "km": 35.9,
-  "osk_lift_ids_on_map": [
-   9,
-   9
-  ],
-  "reachable": [
-   53,
-   53
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "brunnalm-st-jakob",
-  "name": "Brunnalm / St. Jakob",
-  "region": "Tyrol, Austria",
-  "seconds": 36,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 7,
-  "osk_runs": 40,
-  "lifts": 7,
-  "runs": 43,
-  "named": 2,
-  "km": 22.2,
-  "osk_lift_ids_on_map": [
-   7,
-   7
-  ],
-  "reachable": [
-   44,
-   44
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 1
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "buchensteinwand-pillersee",
-  "name": "Buchensteinwand (Pillersee)",
-  "region": "Tyrol, Austria",
-  "seconds": 57,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 8,
-  "osk_runs": 25,
-  "lifts": 8,
-  "runs": 24,
-  "named": 18,
-  "km": 18.5,
-  "osk_lift_ids_on_map": [
-   8,
-   8
-  ],
-  "reachable": [
-   24,
-   24
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 2,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "cari",
-  "name": "Cari",
+  "id": "bosco-gurin-grossalp",
+  "name": "Bosco Gurin – Grossalp",
   "region": "Ticino, Switzerland",
-  "seconds": 61,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
+  "seconds": 62,
+  "hold": [
+   "build stopped: no map"
   ],
+  "soft": [],
   "osk_lifts": 4,
-  "osk_runs": 24,
-  "lifts": 4,
-  "runs": 26,
-  "named": 12,
-  "km": 11.2,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   26,
-   26
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "cimone-sciistica-monte-cimone",
-  "name": "Cimone, Area sciistica Monte Cimone",
-  "region": "Modena, Italy",
-  "seconds": 49,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 11,
-  "osk_runs": 49,
+  "osk_runs": 23,
   "gate": "hold"
  },
  {
-  "id": "crevoux",
-  "name": "Crévoux",
-  "region": "Hautes-Alpes, France",
-  "seconds": 44,
+  "id": "brantling-slopes",
+  "name": "Brantling Ski Slopes",
+  "region": "New York, USA",
+  "seconds": 104,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
-  ],
-  "osk_lifts": 5,
-  "osk_runs": 29,
-  "lifts": 5,
-  "runs": 22,
-  "named": 17,
-  "km": 18.6,
-  "osk_lift_ids_on_map": [
-   5,
-   5
-  ],
-  "reachable": [
-   23,
-   23
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 1,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "domaine-autrans-meaudre",
-  "name": "Domaine Autrans - Méaudre",
-  "region": "Isère, France",
-  "seconds": 349,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 14,
-  "osk_runs": 47,
-  "gate": "hold"
- },
- {
-  "id": "domobianca",
-  "name": "Domobianca",
-  "region": "Verbano-Cusio-Ossola, Italy",
-  "seconds": 34,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 10,
-  "osk_runs": 27,
-  "lifts": 10,
-  "runs": 28,
-  "named": 13,
-  "km": 11.5,
-  "osk_lift_ids_on_map": [
-   10,
-   10
-  ],
-  "reachable": [
-   28,
-   28
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "engelberg-ristis-brunni",
-  "name": "Engelberg - Ristis-Brunni",
-  "region": "Obwalden, Switzerland",
-  "seconds": 100,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 7,
-  "osk_runs": 13,
-  "gate": "hold"
- },
- {
-  "id": "espot",
-  "name": "Espot",
-  "region": "Lleida, Spain",
-  "seconds": 36,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
   ],
   "osk_lifts": 6,
-  "osk_runs": 24,
+  "osk_runs": 9,
   "lifts": 6,
-  "runs": 30,
-  "named": 22,
-  "km": 20.0,
+  "runs": 9,
+  "named": 9,
+  "km": 1.6,
   "osk_lift_ids_on_map": [
    6,
    6
+  ],
+  "reachable": [
+   9,
+   9
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "brentonico",
+  "name": "Brentonico",
+  "region": "Trento, Italy",
+  "seconds": 44,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 11,
+  "osk_runs": 27,
+  "lifts": 11,
+  "runs": 30,
+  "named": 23,
+  "km": 24.4,
+  "osk_lift_ids_on_map": [
+   11,
+   11
   ],
   "reachable": [
    30,
@@ -495,415 +368,40 @@
   "gate": "publish"
  },
  {
-  "id": "estacio-de-muntanya-vall-de-nuria",
-  "name": "Estació de muntanya Vall de Núria",
-  "region": "Girona, Spain",
-  "seconds": 29,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 7,
-  "osk_runs": 13,
-  "lifts": 7,
-  "runs": 20,
-  "named": 11,
-  "km": 6.4,
-  "osk_lift_ids_on_map": [
-   7,
-   7
-  ],
-  "reachable": [
-   20,
-   20
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "estacion-de-esqui-y-montana-de-sierra-ne",
-  "name": "Estación de Esquí y Montaña de Sierra Nevada",
-  "region": "Granada, Spain",
-  "seconds": 49,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain",
-   "1 lift ends joined by rule"
-  ],
-  "osk_lifts": 25,
-  "osk_runs": 147,
-  "lifts": 25,
-  "runs": 169,
-  "named": 130,
-  "km": 107.6,
-  "osk_lift_ids_on_map": [
-   25,
-   25
-  ],
-  "reachable": [
-   169,
-   169
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "fageralm",
-  "name": "Fageralm",
-  "region": "Salzburg, Austria",
-  "seconds": 36,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 28,
-  "lifts": 6,
-  "runs": 29,
-  "named": 17,
-  "km": 19.5,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   29,
-   29
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 5,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "figura-praded",
-  "name": "Figura Praděd",
-  "region": "Moravian-Silesian, Czechia",
+  "id": "cerny-dul",
+  "name": "Černý Důl",
+  "region": "Hradec Králové, Czechia",
   "seconds": 32,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Velký Václavák",
-   "ratings not checked against the resort",
-   "30 m terrain"
+  "hold": [
+   "build stopped: no map"
   ],
+  "soft": [],
   "osk_lifts": 5,
-  "osk_runs": 9,
-  "lifts": 5,
-  "runs": 9,
-  "named": 6,
-  "km": 4.1,
-  "osk_lift_ids_on_map": [
-   5,
-   5
-  ],
-  "reachable": [
-   8,
-   9
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "foppolo-carona",
-  "name": "Foppolo-Carona",
-  "region": "Bergamo, Italy",
-  "seconds": 53,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 12,
-  "osk_runs": 30,
+  "osk_runs": 5,
   "gate": "hold"
  },
  {
-  "id": "forni-di-sopra",
-  "name": "Forni di Sopra",
-  "region": "Udine, Italy",
-  "seconds": 39,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain",
-   "2 lift ends joined by rule"
-  ],
-  "osk_lifts": 9,
-  "osk_runs": 41,
-  "lifts": 10,
-  "runs": 60,
-  "named": 14,
-  "km": 13.2,
-  "osk_lift_ids_on_map": [
-   9,
-   9
-  ],
-  "reachable": [
-   60,
-   60
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 2,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "freesports-arena-dachstein-krippenstein",
-  "name": "Freesports Arena Dachstein Krippenstein",
-  "region": "Upper Austria, Austria",
-  "seconds": 119,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 9,
-  "osk_runs": 52,
-  "gate": "hold"
- },
- {
-  "id": "geikopf",
-  "name": "Skigebiet Geißkopf",
-  "region": "Bavaria, Germany",
-  "seconds": 32,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 8,
-  "osk_runs": 17,
-  "lifts": 8,
-  "runs": 18,
-  "named": 8,
-  "km": 8.2,
-  "osk_lift_ids_on_map": [
-   8,
-   8
-  ],
-  "reachable": [
-   18,
-   18
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 2,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "gerlitzen-alpe",
-  "name": "Gerlitzen Alpe",
-  "region": "Carinthia, Austria",
-  "seconds": 121,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 20,
-  "osk_runs": 89,
-  "lifts": 20,
-  "runs": 98,
-  "named": 46,
-  "km": 41.7,
-  "osk_lift_ids_on_map": [
-   20,
-   20
-  ],
-  "reachable": [
-   98,
-   98
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 1,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 1
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "gitschberg-jochtal-rio-pusteria",
-  "name": "Gitschberg Jochtal, Rio Pusteria",
-  "region": "Bolzano/Bozen, Italy",
-  "seconds": 103,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 14,
-  "osk_runs": 48,
-  "gate": "hold"
- },
- {
-  "id": "grasgehren",
-  "name": "Skigebiet Grasgehren",
-  "region": "Bavaria, Germany",
-  "seconds": 30,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 25,
-  "lifts": 4,
-  "runs": 25,
-  "named": 12,
-  "km": 9.2,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   25,
-   25
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 1,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "groeck-speiereck",
-  "name": "Großeck-Speiereck",
-  "region": "Salzburg, Austria",
-  "seconds": 55,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 11,
-  "osk_runs": 59,
-  "lifts": 11,
-  "runs": 70,
-  "named": 3,
-  "km": 27.9,
-  "osk_lift_ids_on_map": [
-   11,
-   11
-  ],
-  "reachable": [
-   72,
-   72
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "hochkeil",
-  "name": "Hochkeil",
-  "region": "Salzburg, Austria",
-  "seconds": 79,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 7,
-  "osk_runs": 20,
-  "gate": "hold"
- },
- {
-  "id": "jaunpass",
-  "name": "Jaunpass",
-  "region": "Bern, Switzerland",
-  "seconds": 41,
+  "id": "chabanon",
+  "name": "Chabanon",
+  "region": "Alpes-de-Haute-Provence, France",
+  "seconds": 48,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
   ],
-  "osk_lifts": 2,
-  "osk_runs": 9,
-  "lifts": 2,
-  "runs": 9,
-  "named": 0,
-  "km": 4.7,
+  "osk_lifts": 12,
+  "osk_runs": 43,
+  "lifts": 12,
+  "runs": 58,
+  "named": 24,
+  "km": 26.2,
   "osk_lift_ids_on_map": [
-   2,
-   2
+   12,
+   12
   ],
   "reachable": [
-   9,
-   9
+   58,
+   58
   ],
   "conn": {
    "unreachable": 0,
@@ -919,75 +417,565 @@
   "gate": "publish"
  },
  {
-  "id": "jizni-svahy",
-  "name": "Jižní svahy",
-  "region": "Olomouc, Czechia",
-  "seconds": 11,
-  "hold": [
-   "build stopped: build_data.py failed:"
-  ],
-  "soft": [],
-  "osk_lifts": 2,
-  "osk_runs": 5,
-  "gate": "hold"
- },
- {
-  "id": "kanazawa-municipal",
-  "name": "金沢市営医王山スキー場, Kanazawa Municipal",
-  "region": "Ishikawa Prefecture, Japan",
-  "seconds": 47,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 2,
-  "osk_runs": 6,
-  "gate": "hold"
- },
- {
-  "id": "karwendel-bergbahn",
-  "name": "Karwendel Bergbahn",
-  "region": "Tyrol, Austria",
-  "seconds": 36,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 5,
-  "osk_runs": 14,
-  "gate": "hold"
- },
- {
-  "id": "klepacov",
-  "name": "Klepáčov",
-  "region": "Olomouc, Czechia",
+  "id": "cierny-balog",
+  "name": "Ski Čierny Balog",
+  "region": "Banska Bystrica, Slovakia",
   "seconds": 30,
   "hold": [
    "build stopped: no map"
   ],
   "soft": [],
+  "osk_lifts": 3,
+  "osk_runs": 9,
+  "gate": "hold"
+ },
+ {
+  "id": "colere",
+  "name": "Colere",
+  "region": "Bergamo, Italy",
+  "seconds": 44,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
   "osk_lifts": 5,
+  "osk_runs": 18,
+  "lifts": 5,
+  "runs": 34,
+  "named": 13,
+  "km": 12.3,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   34,
+   34
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "degersheim",
+  "name": "Degersheim",
+  "region": "Appenzell Ausserrhoden, Switzerland",
+  "seconds": 55,
+  "hold": [],
+  "soft": [
+   "isolated by rule: Fuchsacker 2",
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 10,
+  "lifts": 3,
+  "runs": 10,
+  "named": 0,
+  "km": 5.3,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   4,
+   10
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "domaine-alpin-du-col-d-ornon",
+  "name": "Domaine Alpin du Col d'Ornon",
+  "region": "Isère, France",
+  "seconds": 41,
+  "hold": [
+   "lifts not joined to the rest of the map (isolated by rule): "
+  ],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 4,
+  "osk_runs": 21,
+  "lifts": 4,
+  "runs": 22,
+  "named": 2,
+  "km": 6.1,
+  "osk_lift_ids_on_map": [
+   4,
+   4
+  ],
+  "reachable": [
+   22,
+   22
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 9,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "hold"
+ },
+ {
+  "id": "du-col-de-rousset",
+  "name": "Station du Col de Rousset",
+  "region": "Drôme, France",
+  "seconds": 52,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 9,
+  "osk_runs": 35,
+  "lifts": 9,
+  "runs": 32,
+  "named": 20,
+  "km": 15.2,
+  "osk_lift_ids_on_map": [
+   9,
+   9
+  ],
+  "reachable": [
+   33,
+   33
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "ehrwalder-alm",
+  "name": "Ehrwalder Alm",
+  "region": "Tyrol, Austria",
+  "seconds": 49,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 26,
+  "lifts": 6,
+  "runs": 26,
+  "named": 24,
+  "km": 17.6,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   26,
+   26
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 6,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "embergeralm",
+  "name": "Embergeralm",
+  "region": "Carinthia, Austria",
+  "seconds": 28,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 5,
+  "osk_runs": 16,
+  "lifts": 5,
+  "runs": 18,
+  "named": 1,
+  "km": 4.8,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   18,
+   18
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "estacio-d-esqui-de-port-aine",
+  "name": "Estació d'esquí de Port-Ainé",
+  "region": "Lleida, Spain",
+  "seconds": 54,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 8,
+  "osk_runs": 39,
+  "lifts": 8,
+  "runs": 45,
+  "named": 23,
+  "km": 21.9,
+  "osk_lift_ids_on_map": [
+   8,
+   8
+  ],
+  "reachable": [
+   45,
+   45
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "estacio-d-esqui-i-muntanya-vallter-2000",
+  "name": "Estació d'esquí i muntanya Vallter 2000",
+  "region": "Girona, Spain",
+  "seconds": 37,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 9,
+  "osk_runs": 30,
+  "lifts": 9,
+  "runs": 37,
+  "named": 20,
+  "km": 14.2,
+  "osk_lift_ids_on_map": [
+   9,
+   9
+  ],
+  "reachable": [
+   37,
+   37
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 1,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "faltschen",
+  "name": "Faltschen",
+  "region": "Bern, Switzerland",
+  "seconds": 38,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 2,
   "osk_runs": 7,
   "gate": "hold"
  },
  {
-  "id": "la-berra",
-  "name": "La Berra",
-  "region": "Fribourg, Switzerland",
+  "id": "fanningberg",
+  "name": "Fanningberg",
+  "region": "Salzburg, Austria",
+  "seconds": 45,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 5,
+  "osk_runs": 36,
+  "lifts": 5,
+  "runs": 36,
+  "named": 14,
+  "km": 23.4,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   36,
+   36
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "feldberg",
+  "name": "Feldberg",
+  "region": "Baden-Württemberg, Germany",
+  "seconds": 87,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 20,
+  "osk_runs": 52,
+  "lifts": 20,
+  "runs": 64,
+  "named": 21,
+  "km": 22.9,
+  "osk_lift_ids_on_map": [
+   20,
+   20
+  ],
+  "reachable": [
+   72,
+   72
+  ],
+  "conn": {
+   "unreachable": 3,
+   "dead_end": 3,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 3,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "galsterberg",
+  "name": "Galsterberg",
+  "region": "Styria, Austria",
+  "seconds": 67,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 5,
+  "osk_runs": 25,
+  "lifts": 5,
+  "runs": 31,
+  "named": 11,
+  "km": 13.2,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   31,
+   31
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 1,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 3,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "gantrisch-gurnigel",
+  "name": "Gantrisch - Gurnigel",
+  "region": "Bern, Switzerland",
   "seconds": 48,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
   ],
+  "osk_lifts": 2,
+  "osk_runs": 8,
+  "lifts": 2,
+  "runs": 8,
+  "named": 6,
+  "km": 5.9,
+  "osk_lift_ids_on_map": [
+   2,
+   2
+  ],
+  "reachable": [
+   8,
+   8
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "gerardmer",
+  "name": "Gérardmer",
+  "region": "Vosges, France",
+  "seconds": 50,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 18,
+  "osk_runs": 64,
+  "lifts": 18,
+  "runs": 68,
+  "named": 21,
+  "km": 22.8,
+  "osk_lift_ids_on_map": [
+   18,
+   18
+  ],
+  "reachable": [
+   68,
+   68
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 3,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "goulier-neige",
+  "name": "Goulier-Neige",
+  "region": "Ariège, France",
+  "seconds": 31,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
   "osk_lifts": 5,
-  "osk_runs": 9,
+  "osk_runs": 15,
   "lifts": 5,
-  "runs": 10,
-  "named": 0,
-  "km": 9.4,
+  "runs": 14,
+  "named": 8,
+  "km": 4.8,
   "osk_lift_ids_on_map": [
    5,
    5
+  ],
+  "reachable": [
+   14,
+   14
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 1,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "greenpia-onuma",
+  "name": "グリーンピア大沼, Greenpia Onuma",
+  "region": "Hokkaido Prefecture, Japan",
+  "seconds": 45,
+  "hold": [],
+  "soft": [
+   "isolated by rule: 第2ペアリフト【オーロラ】",
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 2,
+  "osk_runs": 7,
+  "lifts": 2,
+  "runs": 10,
+  "named": 0,
+  "km": 4.1,
+  "osk_lift_ids_on_map": [
+   2,
+   2
   ],
   "reachable": [
    10,
@@ -1007,150 +995,24 @@
   "gate": "publish"
  },
  {
-  "id": "le-lioran",
-  "name": "Le Lioran",
-  "region": "Cantal, France",
-  "seconds": 86,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 19,
-  "osk_runs": 99,
-  "lifts": 19,
-  "runs": 125,
-  "named": 52,
-  "km": 46.5,
-  "osk_lift_ids_on_map": [
-   19,
-   19
-  ],
-  "reachable": [
-   125,
-   125
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "lechnerberglifte",
-  "name": "Lechnerberglifte",
-  "region": "Salzburg, Austria",
-  "seconds": 44,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 6,
-  "osk_runs": 10,
-  "gate": "hold"
- },
- {
-  "id": "les-coulmes",
-  "name": "Les Coulmes",
-  "region": "Isère, France",
+  "id": "grollerkopf-ubersaxen",
+  "name": "Gröllerkopf-Übersaxen",
+  "region": "Vorarlberg, Austria",
   "seconds": 33,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 3,
-  "osk_runs": 5,
-  "gate": "hold"
- },
- {
-  "id": "les-monts-d-olmes",
-  "name": "Les Monts d'Olmes",
-  "region": "Ariège, France",
-  "seconds": 86,
   "hold": [],
   "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 12,
-  "osk_runs": 29,
-  "lifts": 12,
-  "runs": 39,
-  "named": 13,
-  "km": 15.9,
-  "osk_lift_ids_on_map": [
-   12,
-   12
-  ],
-  "reachable": [
-   39,
-   39
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 2,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "lienz-zettersfeld",
-  "name": "Lienz - Zettersfeld",
-  "region": "Tyrol, Austria",
-  "seconds": 128,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 6,
-  "osk_runs": 38,
-  "gate": "hold"
- },
- {
-  "id": "lienzer-bergbahnen",
-  "name": "Lienzer Bergbahnen",
-  "region": "Tyrol, Austria",
-  "seconds": 107,
-  "hold": [
-   "overlaps lienz-zettersfeld (8 shared lifts): two maps of one place",
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 8,
-  "osk_runs": 46,
-  "gate": "hold"
- },
- {
-  "id": "macugnaga-moro",
-  "name": "Macugnaga - Moro",
-  "region": "Verbano-Cusio-Ossola, Italy",
-  "seconds": 37,
-  "hold": [],
-  "soft": [
-   "lift ends: 0 outside the network, 1 with no run",
    "ratings not checked against the resort",
    "30 m terrain"
   ],
-  "osk_lifts": 5,
-  "osk_runs": 13,
-  "lifts": 5,
+  "osk_lifts": 2,
+  "osk_runs": 12,
+  "lifts": 2,
   "runs": 13,
-  "named": 9,
-  "km": 9.9,
+  "named": 0,
+  "km": 3.3,
   "osk_lift_ids_on_map": [
-   5,
-   5
+   2,
+   2
   ],
   "reachable": [
    13,
@@ -1160,7 +1022,7 @@
    "unreachable": 0,
    "dead_end": 0,
    "outside_core": 0,
-   "lift_end": 1,
+   "lift_end": 0,
    "uphill": 0,
    "doubled": 0
   },
@@ -1170,80 +1032,28 @@
   "gate": "publish"
  },
  {
-  "id": "marmolada",
-  "name": "Marmolada",
-  "region": "Belluno, Italy",
-  "seconds": 99,
+  "id": "hagenberg",
+  "name": "Hagenberg",
+  "region": "Vorarlberg, Austria",
+  "seconds": 31,
   "hold": [],
   "soft": [
-   "lift ends: 0 outside the network, 2 with no run",
    "ratings not checked against the resort",
    "30 m terrain"
   ],
-  "osk_lifts": 5,
-  "osk_runs": 22,
-  "lifts": 5,
-  "runs": 37,
-  "named": 9,
-  "km": 15.7,
+  "osk_lifts": 2,
+  "osk_runs": 7,
+  "lifts": 2,
+  "runs": 9,
+  "named": 0,
+  "km": 4.0,
   "osk_lift_ids_on_map": [
-   5,
-   5
+   2,
+   2
   ],
   "reachable": [
-   37,
-   37
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 1,
-   "outside_core": 0,
-   "lift_end": 2,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "meaudre",
-  "name": "Méaudre",
-  "region": "Isère, France",
-  "seconds": 38,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 7,
-  "osk_runs": 15,
-  "gate": "hold"
- },
- {
-  "id": "mitterdorf",
-  "name": "Mitterdorf",
-  "region": "Bavaria, Germany",
-  "seconds": 46,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Kißlingerlift",
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 9,
-  "osk_runs": 12,
-  "lifts": 9,
-  "runs": 13,
-  "named": 4,
-  "km": 5.2,
-  "osk_lift_ids_on_map": [
    9,
    9
-  ],
-  "reachable": [
-   12,
-   13
   ],
   "conn": {
    "unreachable": 0,
@@ -1259,60 +1069,59 @@
   "gate": "publish"
  },
  {
-  "id": "moleson",
-  "name": "Moléson",
-  "region": "Fribourg, Switzerland",
-  "seconds": 69,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 10,
-  "osk_runs": 10,
-  "gate": "hold"
- },
- {
-  "id": "molltaler-gletscher",
-  "name": "Mölltaler Gletscher",
-  "region": "Carinthia, Austria",
-  "seconds": 43,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 9,
-  "osk_runs": 45,
-  "gate": "hold"
- },
- {
-  "id": "montclar",
-  "name": "Montclar",
-  "region": "Alpes-de-Haute-Provence, France",
-  "seconds": 68,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 8,
-  "osk_runs": 42,
-  "gate": "hold"
- },
- {
-  "id": "monte-bondone",
-  "name": "Monte Bondone",
-  "region": "Trento, Italy",
-  "seconds": 46,
+  "id": "hauser-kaibling",
+  "name": "Hauser Kaibling",
+  "region": "Styria, Austria",
+  "seconds": 118,
   "hold": [],
   "soft": [
    "ratings not checked against the resort",
    "30 m terrain"
   ],
+  "osk_lifts": 11,
+  "osk_runs": 51,
+  "lifts": 11,
+  "runs": 54,
+  "named": 21,
+  "km": 31.0,
+  "osk_lift_ids_on_map": [
+   11,
+   11
+  ],
+  "reachable": [
+   54,
+   54
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "heutal",
+  "name": "Heutal",
+  "region": "Salzburg, Austria",
+  "seconds": 44,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain",
+   "1 lift ends joined by rule"
+  ],
   "osk_lifts": 4,
-  "osk_runs": 18,
+  "osk_runs": 17,
   "lifts": 4,
   "runs": 19,
-  "named": 17,
-  "km": 12.9,
+  "named": 0,
+  "km": 9.5,
   "osk_lift_ids_on_map": [
    4,
    4
@@ -1335,36 +1144,583 @@
   "gate": "publish"
  },
  {
-  "id": "mount-pisgah-center",
-  "name": "Mount Pisgah Ski Center",
-  "region": "New York, USA",
-  "seconds": 69,
+  "id": "hgevarde",
+  "name": "Høgevarde",
+  "region": "Viken, Norway",
+  "seconds": 42,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 4,
+  "osk_runs": 8,
+  "gate": "hold"
+ },
+ {
+  "id": "hida-takayama-municipal",
+  "name": "高山市営飛騨高山スキー場, Hida Takayama Municipal",
+  "region": "Gifu Prefecture, Japan",
+  "seconds": 61,
+  "hold": [
+   "only 6 runs on the map (OpenStreetMap is missing most of them)"
+  ],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 6,
+  "lifts": 3,
+  "runs": 6,
+  "named": 0,
+  "km": 4.2,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   6,
+   6
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "hold"
+ },
+ {
+  "id": "hochkossen-unterberghorn",
+  "name": "Hochkössen - Unterberghorn",
+  "region": "Tyrol, Austria",
+  "seconds": 42,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 9,
+  "osk_runs": 26,
+  "lifts": 9,
+  "runs": 31,
+  "named": 1,
+  "km": 16.1,
+  "osk_lift_ids_on_map": [
+   9,
+   9
+  ],
+  "reachable": [
+   31,
+   31
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 1
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "hochwang",
+  "name": "Hochwang",
+  "region": "Graubunden, Switzerland",
+  "seconds": 106,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 4,
+  "osk_runs": 16,
+  "lifts": 4,
+  "runs": 30,
+  "named": 11,
+  "km": 17.5,
+  "osk_lift_ids_on_map": [
+   4,
+   4
+  ],
+  "reachable": [
+   30,
+   30
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "hohwald-beatenberg",
+  "name": "Hohwald Beatenberg",
+  "region": "Bern, Switzerland",
+  "seconds": 48,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 9,
+  "lifts": 3,
+  "runs": 9,
+  "named": 1,
+  "km": 6.6,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   9,
+   9
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "holzhau",
+  "name": "Holzhau",
+  "region": "Saxony, Germany",
+  "seconds": 32,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 4,
+  "osk_runs": 12,
+  "gate": "hold"
+ },
+ {
+  "id": "homolka",
+  "name": "Homôľka",
+  "region": "Trenciansky kraj, Slovakia",
+  "seconds": 28,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 3,
+  "osk_runs": 6,
+  "gate": "hold"
+ },
+ {
+  "id": "immenstadt",
+  "name": "Immenstadt",
+  "region": "Bavaria, Germany",
+  "seconds": 38,
+  "hold": [],
+  "soft": [
+   "lift ends: 0 outside the network, 4 with no run",
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 2,
+  "osk_runs": 12,
+  "lifts": 2,
+  "runs": 0,
+  "named": 0,
+  "km": 0.0,
+  "osk_lift_ids_on_map": [
+   2,
+   2
+  ],
+  "reachable": [
+   11,
+   11
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 4,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "josefuv-dul",
+  "name": "Josefův Důl",
+  "region": "Liberec, Czechia",
+  "seconds": 53,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 5,
+  "osk_runs": 6,
+  "gate": "hold"
+ },
+ {
+  "id": "juwel-reith-im-alpbachtal",
+  "name": "Ski Juwel - Reith im Alpbachtal",
+  "region": "Tyrol, Austria",
+  "seconds": 39,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 5,
+  "osk_runs": 10,
+  "lifts": 5,
+  "runs": 8,
+  "named": 4,
+  "km": 3.8,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   8,
+   8
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "kamui-misaka",
+  "name": "カムイみさかスキー場, Kamui Misaka Ski",
+  "region": "Yamanashi Prefecture, Japan",
+  "seconds": 36,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 4,
+  "osk_runs": 5,
+  "gate": "hold"
+ },
+ {
+  "id": "kliny",
+  "name": "Klíny",
+  "region": "Ústecký, Czechia",
+  "seconds": 30,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 7,
+  "lifts": 3,
+  "runs": 8,
+  "named": 0,
+  "km": 1.7,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   8,
+   8
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "kreischberg",
+  "name": "Kreischberg",
+  "region": "Styria, Austria",
+  "seconds": 60,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 11,
+  "osk_runs": 69,
+  "lifts": 11,
+  "runs": 66,
+  "named": 5,
+  "km": 38.9,
+  "osk_lift_ids_on_map": [
+   11,
+   11
+  ],
+  "reachable": [
+   66,
+   66
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 1
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "krpacovo",
+  "name": "Krpáčovo",
+  "region": "Banska Bystrica, Slovakia",
+  "seconds": 27,
   "hold": [
    "build stopped: no map"
   ],
   "soft": [],
   "osk_lifts": 2,
-  "osk_runs": 7,
+  "osk_runs": 6,
   "gate": "hold"
  },
  {
-  "id": "mulligan-s-hollow",
-  "name": "Mulligan's Hollow",
-  "region": "Michigan, USA",
-  "seconds": 67,
+  "id": "krvavec",
+  "name": "Krvavec",
+  "region": "Upper Carniola, Slovenia",
+  "seconds": 60,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 13,
+  "osk_runs": 44,
+  "lifts": 13,
+  "runs": 38,
+  "named": 21,
+  "km": 16.0,
+  "osk_lift_ids_on_map": [
+   13,
+   13
+  ],
+  "reachable": [
+   38,
+   38
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 7,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "la-bresse-lispach",
+  "name": "La Bresse - Lispach",
+  "region": "Vosges, France",
+  "seconds": 35,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
   ],
-  "osk_lifts": 6,
-  "osk_runs": 8,
-  "lifts": 6,
-  "runs": 8,
+  "osk_lifts": 5,
+  "osk_runs": 11,
+  "lifts": 5,
+  "runs": 9,
   "named": 8,
-  "km": 1.0,
+  "km": 3.3,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   9,
+   9
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "la-feclaz",
+  "name": "La Féclaz",
+  "region": "Savoie, France",
+  "seconds": 56,
+  "hold": [],
+  "soft": [
+   "isolated by rule: Téléski du Gust",
+   "ratings not checked against the resort",
+   "1 lift ends joined by rule"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 18,
+  "lifts": 6,
+  "runs": 22,
+  "named": 16,
+  "km": 12.1,
   "osk_lift_ids_on_map": [
    6,
    6
+  ],
+  "reachable": [
+   20,
+   22
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "la-forclaz-vd",
+  "name": "La Forclaz VD",
+  "region": "Vaud, Switzerland",
+  "seconds": 54,
+  "hold": [
+   "only 6 runs on the map (OpenStreetMap is missing most of them)"
+  ],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 2,
+  "osk_runs": 6,
+  "lifts": 2,
+  "runs": 6,
+  "named": 0,
+  "km": 1.9,
+  "osk_lift_ids_on_map": [
+   2,
+   2
+  ],
+  "reachable": [
+   6,
+   6
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "hold"
+ },
+ {
+  "id": "lachtal",
+  "name": "Lachtal",
+  "region": "Styria, Austria",
+  "seconds": 44,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 10,
+  "osk_runs": 52,
+  "lifts": 10,
+  "runs": 63,
+  "named": 23,
+  "km": 25.3,
+  "osk_lift_ids_on_map": [
+   10,
+   10
+  ],
+  "reachable": [
+   63,
+   63
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 2,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "le-granier",
+  "name": "Le Granier",
+  "region": "Savoie, France",
+  "seconds": 166,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 4,
+  "osk_runs": 8,
+  "lifts": 4,
+  "runs": 8,
+  "named": 4,
+  "km": 2.3,
+  "osk_lift_ids_on_map": [
+   4,
+   4
   ],
   "reachable": [
    8,
@@ -1384,21 +1740,707 @@
   "gate": "publish"
  },
  {
-  "id": "nebelhorn",
-  "name": "Skigebiet Nebelhorn",
+  "id": "le-revard",
+  "name": "Le Revard",
+  "region": "Savoie, France",
+  "seconds": 202,
+  "hold": [],
+  "soft": [
+   "isolated by rule: Observatoire",
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 5,
+  "osk_runs": 17,
+  "lifts": 5,
+  "runs": 17,
+  "named": 11,
+  "km": 8.9,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   17,
+   17
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 3,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "le-semnoz",
+  "name": "Le Semnoz",
+  "region": "Haute-Savoie, France",
+  "seconds": 178,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "1 lift ends joined by rule"
+  ],
+  "osk_lifts": 9,
+  "osk_runs": 28,
+  "lifts": 9,
+  "runs": 24,
+  "named": 21,
+  "km": 15.8,
+  "osk_lift_ids_on_map": [
+   9,
+   9
+  ],
+  "reachable": [
+   24,
+   24
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "lelex",
+  "name": "Lélex",
+  "region": "Ain, France",
+  "seconds": 78,
+  "hold": [],
+  "soft": [
+   "isolated by rule: Muiset",
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 10,
+  "osk_runs": 44,
+  "lifts": 10,
+  "runs": 38,
+  "named": 21,
+  "km": 22.5,
+  "osk_lift_ids_on_map": [
+   10,
+   10
+  ],
+  "reachable": [
+   37,
+   38
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 1
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "lopusna-dolina",
+  "name": "Lopušná Dolina",
+  "region": "Presov, Slovakia",
+  "seconds": 27,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 4,
+  "osk_runs": 5,
+  "gate": "hold"
+ },
+ {
+  "id": "los-penitentes",
+  "name": "Los Penitentes",
+  "region": "Mendoza, Argentina",
+  "seconds": 26,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 1,
+  "osk_runs": 12,
+  "gate": "hold"
+ },
+ {
+  "id": "loveland-valley",
+  "name": "Loveland Valley",
+  "region": "Colorado, USA",
+  "seconds": 70,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 4,
+  "osk_runs": 7,
+  "lifts": 4,
+  "runs": 8,
+  "named": 7,
+  "km": 5.1,
+  "osk_lift_ids_on_map": [
+   4,
+   4
+  ],
+  "reachable": [
+   8,
+   8
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "lucivna",
+  "name": "Lučivná",
+  "region": "Presov, Slovakia",
+  "seconds": 37,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 4,
+  "osk_runs": 6,
+  "gate": "hold"
+ },
+ {
+  "id": "lyzarsky-vlek-popelka",
+  "name": "Lyžařský vlek Popelka",
+  "region": "Hradec Králové, Czechia",
+  "seconds": 31,
+  "hold": [
+   "overlaps skiareal-strazne (4 shared lifts): two maps of one place",
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 4,
+  "osk_runs": 6,
+  "gate": "hold"
+ },
+ {
+  "id": "makov",
+  "name": "Ski Makov",
+  "region": "Zilina, Slovakia",
+  "seconds": 31,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 8,
+  "lifts": 3,
+  "runs": 8,
+  "named": 0,
+  "km": 4.6,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   8,
+   8
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "marbachegg",
+  "name": "Marbachegg",
+  "region": "Lucerne, Switzerland",
+  "seconds": 58,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 4,
+  "osk_runs": 12,
+  "lifts": 4,
+  "runs": 21,
+  "named": 0,
+  "km": 6.5,
+  "osk_lift_ids_on_map": [
+   4,
+   4
+  ],
+  "reachable": [
+   24,
+   24
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 1,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "meran-2000",
+  "name": "Meran 2000",
+  "region": "Bolzano/Bozen, Italy",
+  "seconds": 91,
+  "hold": [
+   "1 runs climb more than 12 m",
+   "lifts not joined to the rest of the map (isolated by rule): Bergbahn Meran 2000 - Funivia Merano 2000"
+  ],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 10,
+  "osk_runs": 19,
+  "lifts": 10,
+  "runs": 22,
+  "named": 10,
+  "km": 16.3,
+  "osk_lift_ids_on_map": [
+   10,
+   10
+  ],
+  "reachable": [
+   22,
+   22
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "hold"
+ },
+ {
+  "id": "metabief-mont-d-or",
+  "name": "Metabief - Mont d'or",
+  "region": "Doubs, France",
+  "seconds": 55,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 12,
+  "osk_runs": 51,
+  "lifts": 12,
+  "runs": 50,
+  "named": 32,
+  "km": 26.3,
+  "osk_lift_ids_on_map": [
+   12,
+   12
+  ],
+  "reachable": [
+   51,
+   51
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 1,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "mijanes-donezan",
+  "name": "Mijanès-Donezan",
+  "region": "Ariège, France",
+  "seconds": 36,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 5,
+  "osk_runs": 18,
+  "lifts": 5,
+  "runs": 18,
+  "named": 15,
+  "km": 10.0,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   18,
+   18
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "mijoux-la-faucille",
+  "name": "Mijoux - La Faucille",
+  "region": "Ain, France",
+  "seconds": 47,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 53,
+  "lifts": 6,
+  "runs": 29,
+  "named": 14,
+  "km": 13.6,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   29,
+   29
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 2,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "mont-sauvage",
+  "name": "Mont Sauvage",
+  "region": "Quebec, Canada",
+  "seconds": 36,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 1,
+  "osk_runs": 12,
+  "gate": "hold"
+ },
+ {
+  "id": "mont-saxonnex",
+  "name": "Mont Saxonnex",
+  "region": "Haute-Savoie, France",
+  "seconds": 181,
+  "hold": [],
+  "soft": [
+   "isolated by rule: Éterlou",
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 12,
+  "lifts": 6,
+  "runs": 19,
+  "named": 8,
+  "km": 6.7,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   19,
+   20
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "monte-pora",
+  "name": "Monte Pora",
+  "region": "Bergamo, Italy",
+  "seconds": 37,
+  "hold": [],
+  "soft": [
+   "isolated by rule: 1 Campo Scuola Vareno",
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 7,
+  "osk_runs": 37,
+  "lifts": 7,
+  "runs": 46,
+  "named": 21,
+  "km": 15.6,
+  "osk_lift_ids_on_map": [
+   7,
+   7
+  ],
+  "reachable": [
+   46,
+   46
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 1,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "monte-valbella-asiago",
+  "name": "Monte Valbella (Asiago)",
+  "region": "Vicenza, Italy",
+  "seconds": 58,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 2,
+  "osk_runs": 13,
+  "gate": "hold"
+ },
+ {
+  "id": "montmin-col-de-la-forclaz",
+  "name": "Montmin - Col de la Forclaz",
+  "region": "Haute-Savoie, France",
+  "seconds": 34,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 2,
+  "osk_runs": 6,
+  "gate": "hold"
+ },
+ {
+  "id": "mottarone",
+  "name": "Mottarone",
+  "region": "Verbano-Cusio-Ossola, Italy",
+  "seconds": 36,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 8,
+  "osk_runs": 30,
+  "gate": "hold"
+ },
+ {
+  "id": "myto-bike",
+  "name": "Mýto Ski & Bike",
+  "region": "Banska Bystrica, Slovakia",
+  "seconds": 32,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 4,
+  "osk_runs": 5,
+  "gate": "hold"
+ },
+ {
+  "id": "nesselwang-alpspitzbahnen",
+  "name": "Nesselwang - Alpspitzbahnen",
   "region": "Bavaria, Germany",
-  "seconds": 62,
+  "seconds": 38,
+  "hold": [],
+  "soft": [
+   "isolated by rule: Familienlift",
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 7,
+  "osk_runs": 15,
+  "lifts": 7,
+  "runs": 15,
+  "named": 1,
+  "km": 7.5,
+  "osk_lift_ids_on_map": [
+   7,
+   7
+  ],
+  "reachable": [
+   16,
+   16
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "novy-hrozenkov-vranca",
+  "name": "Nový Hrozenkov - Vranča",
+  "region": "Zlín, Czechia",
+  "seconds": 34,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 2,
+  "osk_runs": 7,
+  "lifts": 2,
+  "runs": 8,
+  "named": 6,
+  "km": 4.3,
+  "osk_lift_ids_on_map": [
+   2,
+   2
+  ],
+  "reachable": [
+   8,
+   8
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "nybroberget",
+  "name": "Nybroberget",
+  "region": "Dalarna, Sweden",
+  "seconds": 31,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 4,
+  "osk_runs": 9,
+  "lifts": 4,
+  "runs": 9,
+  "named": 6,
+  "km": 3.0,
+  "osk_lift_ids_on_map": [
+   4,
+   4
+  ],
+  "reachable": [
+   9,
+   9
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "pra-alpesina",
+  "name": "Prà Alpesina",
+  "region": "Trento, Italy",
+  "seconds": 52,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 9,
+  "osk_runs": 14,
+  "gate": "hold"
+ },
+ {
+  "id": "radstadt-altenmarkt",
+  "name": "Radstadt - Altenmarkt",
+  "region": "Salzburg, Austria",
+  "seconds": 54,
   "hold": [],
   "soft": [
    "ratings not checked against the resort",
    "30 m terrain"
   ],
   "osk_lifts": 7,
-  "osk_runs": 17,
-  "lifts": 7,
+  "osk_runs": 18,
+  "lifts": 8,
   "runs": 18,
   "named": 9,
-  "km": 11.6,
+  "km": 12.2,
   "osk_lift_ids_on_map": [
    7,
    7
@@ -1421,666 +2463,28 @@
   "gate": "publish"
  },
  {
-  "id": "niederhorn",
-  "name": "Niederhorn",
-  "region": "Bern, Switzerland",
-  "seconds": 102,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 8,
-  "osk_runs": 6,
-  "gate": "hold"
- },
- {
-  "id": "ofterschwang-gunzesried",
-  "name": "Ofterschwang/​Gunzesried",
-  "region": "Bavaria, Germany",
-  "seconds": 41,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 7,
-  "osk_runs": 24,
-  "lifts": 7,
-  "runs": 25,
-  "named": 15,
-  "km": 15.9,
-  "osk_lift_ids_on_map": [
-   7,
-   7
-  ],
-  "reachable": [
-   25,
-   25
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "passo-stelvio-stilfserjoch",
-  "name": "Passo Stelvio - Stilfserjoch",
-  "region": "Bolzano/Bozen, Italy",
-  "seconds": 36,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 8,
-  "osk_runs": 35,
-  "lifts": 8,
-  "runs": 40,
-  "named": 10,
-  "km": 17.6,
-  "osk_lift_ids_on_map": [
-   8,
-   8
-  ],
-  "reachable": [
-   40,
-   40
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 2,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 1
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "patscherkofel",
-  "name": "Patscherkofel Ski",
+  "id": "rangger-kopfl",
+  "name": "Rangger Köpfl",
   "region": "Tyrol, Austria",
-  "seconds": 61,
+  "seconds": 47,
   "hold": [],
   "soft": [
-   "isolated by rule: Kasererwiese",
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 29,
-  "lifts": 6,
-  "runs": 28,
-  "named": 10,
-  "km": 11.9,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   1,
-   28
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "pfelders",
-  "name": "Pfelders",
-  "region": "Bolzano/Bozen, Italy",
-  "seconds": 31,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 4,
-  "osk_runs": 15,
-  "gate": "hold"
- },
- {
-  "id": "piana-di-vigezzo",
-  "name": "Piana di Vigezzo",
-  "region": "Verbano-Cusio-Ossola, Italy",
-  "seconds": 74,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 4,
-  "osk_runs": 13,
-  "gate": "hold"
- },
- {
-  "id": "piancavallo",
-  "name": "Piancavallo",
-  "region": "Pordenone, Italy",
-  "seconds": 35,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 12,
-  "osk_runs": 60,
-  "lifts": 12,
-  "runs": 63,
-  "named": 22,
-  "km": 14.8,
-  "osk_lift_ids_on_map": [
-   12,
-   12
-  ],
-  "reachable": [
-   63,
-   63
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "piani-di-bobbio-valtorta-skiarea",
-  "name": "Piani di Bobbio - Valtorta Skiarea",
-  "region": "Bergamo, Italy",
-  "seconds": 60,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Valtorta",
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 13,
-  "osk_runs": 30,
-  "lifts": 13,
-  "runs": 55,
-  "named": 17,
-  "km": 18.0,
-  "osk_lift_ids_on_map": [
-   13,
-   13
-  ],
-  "reachable": [
-   55,
-   55
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "pinzolo",
-  "name": "Pinzolo",
-  "region": "Trento, Italy",
-  "seconds": 65,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 13,
-  "osk_runs": 35,
-  "gate": "hold"
- },
- {
-  "id": "pragelato",
-  "name": "Pragelato",
-  "region": "Turin, Italy",
-  "seconds": 51,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 2,
-  "osk_runs": 16,
-  "gate": "hold"
- },
- {
-  "id": "prali",
-  "name": "Prali",
-  "region": "Turin, Italy",
-  "seconds": 33,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Baby Ghigo",
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 12,
-  "lifts": 4,
-  "runs": 17,
-  "named": 7,
-  "km": 11.9,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   1,
-   17
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "queyras-aiguilles",
-  "name": "Queyras - Aiguilles",
-  "region": "Hautes-Alpes, France",
-  "seconds": 187,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 3,
-  "osk_runs": 7,
-  "gate": "hold"
- },
- {
-  "id": "raggal",
-  "name": "Raggal",
-  "region": "Vorarlberg, Austria",
-  "seconds": 33,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 3,
-  "osk_runs": 16,
-  "lifts": 3,
-  "runs": 22,
-  "named": 1,
-  "km": 6.7,
-  "osk_lift_ids_on_map": [
-   3,
-   3
-  ],
-  "reachable": [
-   22,
-   22
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "riesneralm-donnersbachwald",
-  "name": "Riesneralm - Donnersbachwald",
-  "region": "Styria, Austria",
-  "seconds": 44,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 8,
-  "osk_runs": 45,
-  "lifts": 8,
-  "runs": 47,
-  "named": 16,
-  "km": 25.8,
-  "osk_lift_ids_on_map": [
-   8,
-   8
-  ],
-  "reachable": [
-   48,
-   48
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "rittner-horn-corno-del-renon",
-  "name": "Rittner Horn - Corno del Renon",
-  "region": "Bolzano/Bozen, Italy",
-  "seconds": 40,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 24,
-  "lifts": 4,
-  "runs": 29,
-  "named": 10,
-  "km": 12.4,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   29,
-   29
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "rosskopf",
-  "name": "Rosskopf",
-  "region": "Bolzano/Bozen, Italy",
-  "seconds": 55,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 15,
-  "lifts": 4,
-  "runs": 16,
-  "named": 12,
-  "km": 14.6,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   16,
-   16
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "rothwald",
-  "name": "Rothwald",
-  "region": "Valais, Switzerland",
-  "seconds": 50,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 2,
-  "osk_runs": 13,
-  "lifts": 2,
-  "runs": 16,
-  "named": 1,
-  "km": 9.2,
-  "osk_lift_ids_on_map": [
-   2,
-   2
-  ],
-  "reachable": [
-   16,
-   16
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "santa-caterina",
-  "name": "Santa Caterina",
-  "region": "Sondrio, Italy",
-  "seconds": 48,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 8,
-  "osk_runs": 50,
-  "gate": "hold"
- },
- {
-  "id": "sappada",
-  "name": "Sappada",
-  "region": "Belluno, Italy",
-  "seconds": 51,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 9,
-  "osk_runs": 30,
-  "gate": "hold"
- },
- {
-  "id": "schwarzenlifte-eschach",
-  "name": "Schwärzenlifte Eschach",
-  "region": "Bavaria, Germany",
-  "seconds": 29,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 14,
-  "osk_runs": 15,
-  "lifts": 14,
-  "runs": 16,
-  "named": 11,
-  "km": 3.3,
-  "osk_lift_ids_on_map": [
-   14,
-   14
-  ],
-  "reachable": [
-   16,
-   16
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 2
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "schwemmalm",
-  "name": "Schwemmalm",
-  "region": "Bolzano/Bozen, Italy",
-  "seconds": 45,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 26,
-  "lifts": 6,
-  "runs": 32,
-  "named": 9,
-  "km": 19.0,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   32,
-   32
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "scopello-alpe-di-mera",
-  "name": "Scopello / Alpe di Mera",
-  "region": "Vercelli, Italy",
-  "seconds": 35,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 5,
-  "osk_runs": 28,
-  "lifts": 5,
-  "runs": 39,
-  "named": 14,
-  "km": 14.5,
-  "osk_lift_ids_on_map": [
-   5,
-   5
-  ],
-  "reachable": [
-   40,
-   40
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 1,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 1,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "selfranga",
-  "name": "Selfranga",
-  "region": "Graubunden, Switzerland",
-  "seconds": 52,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 3,
-  "osk_runs": 9,
-  "gate": "hold"
- },
- {
-  "id": "skiwelt-schoneck",
-  "name": "Skiwelt Schöneck",
-  "region": "Saxony, Germany",
-  "seconds": 33,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Schießberghaus, Magic carpet",
    "ratings not checked against the resort",
    "30 m terrain"
   ],
   "osk_lifts": 5,
   "osk_runs": 11,
   "lifts": 5,
-  "runs": 13,
-  "named": 0,
-  "km": 2.6,
+  "runs": 11,
+  "named": 8,
+  "km": 7.7,
   "osk_lift_ids_on_map": [
    5,
    5
   ],
   "reachable": [
-   2,
-   13
+   11,
+   11
   ],
   "conn": {
    "unreachable": 0,
@@ -2096,28 +2500,303 @@
   "gate": "publish"
  },
  {
-  "id": "sonntag-stein",
-  "name": "Sonntag Stein",
-  "region": "Vorarlberg, Austria",
-  "seconds": 44,
+  "id": "reallon",
+  "name": "Réallon",
+  "region": "Hautes-Alpes, France",
+  "seconds": 41,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 18,
+  "lifts": 6,
+  "runs": 30,
+  "named": 14,
+  "km": 12.3,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   30,
+   30
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "rein-in-taufers-riva-di-tures-rein-in-ta",
+  "name": "Rein in Taufers - Riva di Tures, Rein in Taufers, Riva di Tures",
+  "region": "Bolzano/Bozen, Italy",
+  "seconds": 29,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 2,
+  "osk_runs": 10,
+  "lifts": 2,
+  "runs": 11,
+  "named": 0,
+  "km": 4.0,
+  "osk_lift_ids_on_map": [
+   2,
+   2
+  ],
+  "reachable": [
+   11,
+   11
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "resort-beijing-2f90d3",
+  "name": "温泉冰雪体育公园",
+  "region": "Beijing, China",
+  "seconds": 31,
+  "hold": [
+   "overlaps resort-beijing-343375 (7 shared lifts): two maps of one place"
+  ],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 7,
+  "osk_runs": 9,
+  "lifts": 7,
+  "runs": 9,
+  "named": 8,
+  "km": 2.5,
+  "osk_lift_ids_on_map": [
+   7,
+   7
+  ],
+  "reachable": [
+   9,
+   9
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 10,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "hold"
+ },
+ {
+  "id": "resort-beijing-343375",
+  "name": "西山滑雪场, Beijing Xishan",
+  "region": "Beijing, China",
+  "seconds": 30,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 9,
+  "lifts": 7,
+  "runs": 9,
+  "named": 8,
+  "km": 2.5,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   9,
+   9
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 10,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "rhemes-notre-dame",
+  "name": "Rhemes - Notre Dame",
+  "region": "Valle D'Aosta, Italy",
+  "seconds": 31,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 2,
+  "osk_runs": 12,
+  "lifts": 2,
+  "runs": 12,
+  "named": 0,
+  "km": 6.2,
+  "osk_lift_ids_on_map": [
+   2,
+   2
+  ],
+  "reachable": [
+   12,
+   12
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "riserva-bianca",
+  "name": "Riserva Bianca",
+  "region": "Cuneo, Italy",
+  "seconds": 63,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 18,
+  "osk_runs": 63,
+  "lifts": 18,
+  "runs": 61,
+  "named": 33,
+  "km": 42.4,
+  "osk_lift_ids_on_map": [
+   18,
+   18
+  ],
+  "reachable": [
+   61,
+   61
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "rochers-de-naye",
+  "name": "Rochers-de-Naye",
+  "region": "Vaud, Switzerland",
+  "seconds": 53,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 5,
+  "osk_runs": 8,
+  "gate": "hold"
+ },
+ {
+  "id": "rofan-seilbahn",
+  "name": "Rofan Seilbahn",
+  "region": "Tyrol, Austria",
+  "seconds": 37,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 3,
+  "osk_runs": 6,
+  "gate": "hold"
+ },
+ {
+  "id": "rofanlifte-steinberg",
+  "name": "Rofanlifte Steinberg",
+  "region": "Tyrol, Austria",
+  "seconds": 31,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 3,
+  "osk_runs": 5,
+  "gate": "hold"
+ },
+ {
+  "id": "rohace-spalena",
+  "name": "Roháče - Spálená",
+  "region": "Zilina, Slovakia",
+  "seconds": 31,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 5,
+  "osk_runs": 6,
+  "gate": "hold"
+ },
+ {
+  "id": "rucaski",
+  "name": "Rucaski",
+  "region": "Cuneo, Italy",
+  "seconds": 29,
   "hold": [],
   "soft": [
    "ratings not checked against the resort",
    "30 m terrain"
   ],
   "osk_lifts": 3,
-  "osk_runs": 21,
+  "osk_runs": 11,
   "lifts": 3,
-  "runs": 17,
-  "named": 3,
-  "km": 7.4,
+  "runs": 14,
+  "named": 10,
+  "km": 4.6,
   "osk_lift_ids_on_map": [
    3,
    3
   ],
   "reachable": [
-   17,
-   17
+   14,
+   14
   ],
   "conn": {
    "unreachable": 0,
@@ -2133,209 +2812,36 @@
   "gate": "publish"
  },
  {
-  "id": "st-antonien",
-  "name": "St. Antönien",
-  "region": "Graubunden, Switzerland",
-  "seconds": 51,
+  "id": "saint-lary",
+  "name": "Saint-Lary",
+  "region": "Hautes-Pyrénées, France",
+  "seconds": 245,
   "hold": [
    "build stopped: no map"
   ],
   "soft": [],
-  "osk_lifts": 1,
-  "osk_runs": 6,
+  "osk_lifts": 27,
+  "osk_runs": 120,
   "gate": "hold"
  },
  {
-  "id": "tarvisio-tarvis",
-  "name": "Tarvisio, Tarvis",
-  "region": "Udine, Italy",
-  "seconds": 61,
+  "id": "sainte-anne-la-condamine",
+  "name": "Sainte-Anne la Condamine",
+  "region": "Alpes-de-Haute-Provence, France",
+  "seconds": 170,
   "hold": [],
   "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 15,
-  "osk_runs": 82,
-  "lifts": 17,
-  "runs": 125,
-  "named": 28,
-  "km": 26.4,
-  "osk_lift_ids_on_map": [
-   15,
-   15
-  ],
-  "reachable": [
-   126,
-   126
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "valberg",
-  "name": "Domaine skiable Valberg",
-  "region": "Alpes-Maritimes, France",
-  "seconds": 80,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "1 lift ends joined by rule"
-  ],
-  "osk_lifts": 25,
-  "osk_runs": 97,
-  "lifts": 25,
-  "runs": 94,
-  "named": 57,
-  "km": 54.2,
-  "osk_lift_ids_on_map": [
-   25,
-   25
-  ],
-  "reachable": [
-   94,
-   94
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "venet",
-  "name": "Venet",
-  "region": "Tyrol, Austria",
-  "seconds": 110,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 7,
-  "osk_runs": 20,
-  "gate": "hold"
- },
- {
-  "id": "verena-2000",
-  "name": "Verena 2000",
-  "region": "Vicenza, Italy",
-  "seconds": 30,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
+   "ratings not checked against the resort"
   ],
   "osk_lifts": 5,
-  "osk_runs": 17,
+  "osk_runs": 21,
   "lifts": 5,
-  "runs": 17,
-  "named": 11,
-  "km": 10.8,
+  "runs": 19,
+  "named": 14,
+  "km": 16.7,
   "osk_lift_ids_on_map": [
    5,
    5
-  ],
-  "reachable": [
-   17,
-   17
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "victor-constant",
-  "name": "Victor Constant",
-  "region": "New York, USA",
-  "seconds": 36,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 2,
-  "osk_runs": 8,
-  "lifts": 2,
-  "runs": 8,
-  "named": 7,
-  "km": 2.8,
-  "osk_lift_ids_on_map": [
-   2,
-   2
-  ],
-  "reachable": [
-   8,
-   8
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "villno",
-  "name": "Villnöß",
-  "region": "Bolzano/Bozen, Italy",
-  "seconds": 30,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 2,
-  "osk_runs": 5,
-  "gate": "hold"
- },
- {
-  "id": "wiriehorn",
-  "name": "Wiriehorn",
-  "region": "Bern, Switzerland",
-  "seconds": 60,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 19,
-  "lifts": 4,
-  "runs": 19,
-  "named": 8,
-  "km": 9.7,
-  "osk_lift_ids_on_map": [
-   4,
-   4
   ],
   "reachable": [
    19,
@@ -2355,27 +2861,90 @@
   "gate": "publish"
  },
  {
-  "id": "wispile-gstaad",
-  "name": "Wispile – Gstaad",
-  "region": "Bern, Switzerland",
-  "seconds": 80,
+  "id": "san-vigilio",
+  "name": "San Vigilio",
+  "region": "Bolzano/Bozen, Italy",
+  "seconds": 55,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 4,
+  "osk_runs": 8,
+  "lifts": 4,
+  "runs": 10,
+  "named": 2,
+  "km": 6.3,
+  "osk_lift_ids_on_map": [
+   4,
+   4
+  ],
+  "reachable": [
+   10,
+   10
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "sangiacomo-cardini",
+  "name": "Sangiacomo Cardini",
+  "region": "Cuneo, Italy",
+  "seconds": 40,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 5,
+  "osk_runs": 37,
+  "gate": "hold"
+ },
+ {
+  "id": "santa-present-park",
+  "name": "サンタプレゼントパーク, Santa present park",
+  "region": "Hokkaido Prefecture, Japan",
+  "seconds": 64,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 5,
+  "osk_runs": 9,
+  "gate": "hold"
+ },
+ {
+  "id": "sarn-heinzenberg",
+  "name": "Sarn Heinzenberg",
+  "region": "Graubunden, Switzerland",
+  "seconds": 73,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
   ],
-  "osk_lifts": 5,
-  "osk_runs": 14,
-  "lifts": 5,
-  "runs": 17,
-  "named": 1,
-  "km": 8.8,
+  "osk_lifts": 2,
+  "osk_runs": 11,
+  "lifts": 2,
+  "runs": 13,
+  "named": 0,
+  "km": 16.2,
   "osk_lift_ids_on_map": [
-   5,
-   5
+   2,
+   2
   ],
   "reachable": [
-   17,
-   17
+   13,
+   13
   ],
   "conn": {
    "unreachable": 0,
@@ -2391,40 +2960,230 @@
   "gate": "publish"
  },
  {
-  "id": "wurzeralm",
-  "name": "Wurzeralm",
-  "region": "Upper Austria, Austria",
-  "seconds": 50,
+  "id": "schilt",
+  "name": "Schilt",
+  "region": "Glarus, Switzerland",
+  "seconds": 56,
   "hold": [
    "build stopped: no map"
   ],
   "soft": [],
-  "osk_lifts": 19,
-  "osk_runs": 65,
+  "osk_lifts": 2,
+  "osk_runs": 10,
   "gate": "hold"
  },
  {
-  "id": "zuoz",
-  "name": "Zuoz",
-  "region": "Graubunden, Switzerland",
-  "seconds": 58,
+  "id": "sigriswill-schwanden",
+  "name": "Sigriswill-Schwanden",
+  "region": "Bern, Switzerland",
+  "seconds": 49,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 3,
+  "osk_runs": 12,
+  "gate": "hold"
+ },
+ {
+  "id": "sillian-hochpustertal",
+  "name": "Sillian - Hochpustertal",
+  "region": "Tyrol, Austria",
+  "seconds": 61,
   "hold": [],
   "soft": [
-   "ratings not checked against the resort"
+   "ratings not checked against the resort",
+   "30 m terrain"
   ],
   "osk_lifts": 7,
-  "osk_runs": 29,
+  "osk_runs": 41,
   "lifts": 7,
-  "runs": 33,
-  "named": 11,
-  "km": 13.9,
+  "runs": 44,
+  "named": 6,
+  "km": 25.1,
   "osk_lift_ids_on_map": [
    7,
    7
   ],
   "reachable": [
-   33,
-   33
+   44,
+   44
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "silverton-mountain",
+  "name": "Silverton Mountain",
+  "region": "Colorado, USA",
+  "seconds": 123,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 1,
+  "osk_runs": 54,
+  "gate": "hold"
+ },
+ {
+  "id": "skiareal-kuncice",
+  "name": "Skiareál Kunčice",
+  "region": "Olomouc, Czechia",
+  "seconds": 31,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 9,
+  "lifts": 3,
+  "runs": 9,
+  "named": 2,
+  "km": 3.8,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   9,
+   9
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "skiareal-strazne",
+  "name": "Skiareál Strážné",
+  "region": "Hradec Králové, Czechia",
+  "seconds": 38,
+  "hold": [],
+  "soft": [
+   "isolated by rule: Kotva, Pod Starou školou",
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 2,
+  "osk_runs": 6,
+  "lifts": 6,
+  "runs": 10,
+  "named": 2,
+  "km": 2.0,
+  "osk_lift_ids_on_map": [
+   2,
+   2
+  ],
+  "reachable": [
+   5,
+   10
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "skicentrum-petr-udatny",
+  "name": "Skicentrum Petr Udatný",
+  "region": "Liberec, Czechia",
+  "seconds": 52,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 7,
+  "osk_runs": 6,
+  "gate": "hold"
+ },
+ {
+  "id": "smucisca-mariborsko-pohorje",
+  "name": "Smučišča Mariborsko Pohorje",
+  "region": "Drava, Slovenia",
+  "seconds": 95,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 16,
+  "osk_runs": 52,
+  "gate": "hold"
+ },
+ {
+  "id": "snow-park-cachovo",
+  "name": "Snow park Čachovo",
+  "region": "Banska Bystrica, Slovakia",
+  "seconds": 28,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 3,
+  "osk_runs": 5,
+  "gate": "hold"
+ },
+ {
+  "id": "snow-park-yeti",
+  "name": "スノーパーク イエティ, Snow Park Yeti",
+  "region": "Shizuoka Prefecture, Japan",
+  "seconds": 36,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 6,
+  "osk_runs": 5,
+  "gate": "hold"
+ },
+ {
+  "id": "snowcruse-onze",
+  "name": "スノークルーズオーンズ, Snowcruse ONZE, すのーくるーずおーんず",
+  "region": "Hokkaido Prefecture, Japan",
+  "seconds": 55,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 2,
+  "osk_runs": 9,
+  "lifts": 2,
+  "runs": 9,
+  "named": 0,
+  "km": 2.6,
+  "osk_lift_ids_on_map": [
+   2,
+   2
+  ],
+  "reachable": [
+   9,
+   9
   ],
   "conn": {
    "unreachable": 0,
@@ -2437,6 +3196,519 @@
   "guess_pct": 0,
   "ratings": "OpenStreetMap, not checked",
   "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "spiazzi-di-gromo",
+  "name": "Spiazzi di Gromo",
+  "region": "Bergamo, Italy",
+  "seconds": 40,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 5,
+  "osk_runs": 16,
+  "lifts": 5,
+  "runs": 31,
+  "named": 8,
+  "km": 8.5,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   31,
+   31
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "st-margrethenberg",
+  "name": "St. Margrethenberg",
+  "region": "Saint Gallen, Switzerland",
+  "seconds": 46,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 1,
+  "osk_runs": 5,
+  "gate": "hold"
+ },
+ {
+  "id": "stinesser-lifte",
+  "name": "Stinesser Lifte",
+  "region": "Bavaria, Germany",
+  "seconds": 33,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 2,
+  "osk_runs": 6,
+  "gate": "hold"
+ },
+ {
+  "id": "svoboda-nad-upou",
+  "name": "Svoboda nad Úpou",
+  "region": "Hradec Králové, Czechia",
+  "seconds": 31,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 3,
+  "osk_runs": 6,
+  "gate": "hold"
+ },
+ {
+  "id": "swain-snowboard",
+  "name": "Swain Ski & Snowboard",
+  "region": "New York, USA",
+  "seconds": 75,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 5,
+  "osk_runs": 32,
+  "lifts": 5,
+  "runs": 35,
+  "named": 35,
+  "km": 12.3,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   35,
+   35
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "taira",
+  "name": "たいらスキー場, Taira",
+  "region": "Toyama Prefecture, Japan",
+  "seconds": 52,
+  "hold": [
+   "only 6 runs on the map (OpenStreetMap is missing most of them)"
+  ],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 5,
+  "lifts": 3,
+  "runs": 6,
+  "named": 5,
+  "km": 2.8,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   6,
+   6
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "hold"
+ },
+ {
+  "id": "tannheim-neunerkopfle",
+  "name": "Tannheim - Neunerköpfle",
+  "region": "Tyrol, Austria",
+  "seconds": 48,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 14,
+  "lifts": 6,
+  "runs": 17,
+  "named": 3,
+  "km": 7.8,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   17,
+   17
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "tegelbergbahn",
+  "name": "Tegelbergbahn",
+  "region": "Bavaria, Germany",
+  "seconds": 35,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 7,
+  "osk_runs": 8,
+  "lifts": 7,
+  "runs": 8,
+  "named": 4,
+  "km": 5.1,
+  "osk_lift_ids_on_map": [
+   7,
+   7
+  ],
+  "reachable": [
+   8,
+   8
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "tenei",
+  "name": "スキーリゾート天栄, Ski Resort Tenei",
+  "region": "Fukushima Prefecture, Japan",
+  "seconds": 55,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 1,
+  "osk_runs": 6,
+  "gate": "hold"
+ },
+ {
+  "id": "tirolina-haltjochlift",
+  "name": "Tirolina - Haltjochlift",
+  "region": "Tyrol, Austria",
+  "seconds": 31,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 2,
+  "osk_runs": 7,
+  "gate": "hold"
+ },
+ {
+  "id": "trafoi",
+  "name": "Trafoi",
+  "region": "Bolzano/Bozen, Italy",
+  "seconds": 30,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 5,
+  "lifts": 3,
+  "runs": 8,
+  "named": 6,
+  "km": 7.0,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   8,
+   8
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "tschappina-heinzenberg",
+  "name": "Tschappina Heinzenberg",
+  "region": "Graubunden, Switzerland",
+  "seconds": 126,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 4,
+  "osk_runs": 14,
+  "gate": "hold"
+ },
+ {
+  "id": "turracher-hohe",
+  "name": "Turracher Höhe",
+  "region": "Carinthia, Austria",
+  "seconds": 46,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 15,
+  "osk_runs": 67,
+  "lifts": 15,
+  "runs": 61,
+  "named": 38,
+  "km": 33.7,
+  "osk_lift_ids_on_map": [
+   15,
+   15
+  ],
+  "reachable": [
+   61,
+   61
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "val-comelico-padola",
+  "name": "Val Comelico - Padola",
+  "region": "Belluno, Italy",
+  "seconds": 134,
+  "hold": [
+   "overlaps 3-zinnen-dolomites-dobbiaco-san-candido (6 shared lifts): two maps of one place",
+   "1 runs climb more than 12 m",
+   "lifts not joined to the rest of the map (isolated by rule): Col d'la Tenda"
+  ],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 42,
+  "lifts": 6,
+  "runs": 33,
+  "named": 12,
+  "km": 24.7,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   33,
+   33
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 1,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "hold"
+ },
+ {
+  "id": "val-d-allos-le-seignus",
+  "name": "Val d'Allos - Le Seignus",
+  "region": "Alpes-de-Haute-Provence, France",
+  "seconds": 46,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 34,
+  "lifts": 6,
+  "runs": 39,
+  "named": 19,
+  "km": 26.0,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   39,
+   39
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "val-formica",
+  "name": "Val Formica",
+  "region": "Vicenza, Italy",
+  "seconds": 28,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 3,
+  "osk_runs": 6,
+  "gate": "hold"
+ },
+ {
+  "id": "valgrisenche",
+  "name": "Valgrisenche Ski",
+  "region": "Valle D'Aosta, Italy",
+  "seconds": 33,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 3,
+  "osk_runs": 6,
+  "gate": "hold"
+ },
+ {
+  "id": "ward",
+  "name": "Ski Ward",
+  "region": "Massachusetts, USA",
+  "seconds": 50,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 8,
+  "lifts": 6,
+  "runs": 8,
+  "named": 8,
+  "km": 1.7,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   8,
+   8
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "winterwelt-rehefeld",
+  "name": "Winterwelt Rehefeld",
+  "region": "Saxony, Germany",
+  "seconds": 32,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 2,
+  "osk_runs": 8,
+  "lifts": 2,
+  "runs": 8,
+  "named": 3,
+  "km": 2.4,
+  "osk_lift_ids_on_map": [
+   2,
+   2
+  ],
+  "reachable": [
+   8,
+   8
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
   "gate": "publish"
  }
 ]

@@ -1,0 +1,38 @@
+{
+ "id": "la-forclaz-vd",
+ "name": "La Forclaz VD",
+ "region": "Vaud, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1227162100",
+ "include_ways": [
+  95473984,
+  1156549575
+ ],
+ "osm_bbox": [
+  7.0599,
+  46.3426,
+  7.0766,
+  46.3536
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "212b921d0811f602868d0ebef8f3bc381ad022c2",
+  "cc": "CH",
+  "runs": 6,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "12872",
+  "web": "https://www.teleskislaforclaz.ch/"
+ },
+ "area_name": "La Forclaz VD",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

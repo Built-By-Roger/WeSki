@@ -1,0 +1,36 @@
+{
+ "id": "krpacovo",
+ "name": "Krpáčovo",
+ "region": "Banska Bystrica, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "relation/17374368",
+ "include_ways": [
+  283976821,
+  1265295246
+ ],
+ "osm_bbox": [
+  19.5424,
+  48.863,
+  19.5525,
+  48.8715
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0eb6a2e061553c5e5cf0a220278940c6cca505ec",
+  "cc": "SK",
+  "runs": 6,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

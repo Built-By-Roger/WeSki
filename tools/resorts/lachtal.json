@@ -1,0 +1,45 @@
+{
+ "id": "lachtal",
+ "name": "Lachtal",
+ "region": "Styria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/340487785",
+ "include_ways": [
+  28826250,
+  46891335,
+  46891340,
+  92727712,
+  92727730,
+  92727780,
+  265939890,
+  265997116,
+  266005803,
+  266006293
+ ],
+ "osm_bbox": [
+  14.338,
+  47.2477,
+  14.3844,
+  47.2803
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "23c1a9b146ff58421d4b6432b5378d29cbebc621",
+  "cc": "AT",
+  "runs": 52,
+  "lifts": 10,
+  "rated": 0.808,
+  "skimap": null,
+  "web": "https://www.lachtal.at/"
+ },
+ "area_name": "Lachtal",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
