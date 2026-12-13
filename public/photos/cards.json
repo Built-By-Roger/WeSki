@@ -199,6 +199,11 @@
   "runs": 13,
   "lifts": 4
  },
+ "blue-knob": {
+  "made": "2026-12-13",
+  "runs": 30,
+  "lifts": 5
+ },
  "blue-mountain-ontario": {
   "made": "2026-11-25",
   "runs": 50,
@@ -368,6 +373,11 @@
   "made": "2026-12-13",
   "runs": 31,
   "lifts": 7
+ },
+ "centre-vorlage": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 4
  },
  "chantecler": {
   "made": "2026-12-13",
@@ -559,6 +569,11 @@
   "runs": 132,
   "lifts": 24
  },
+ "hidden-valley-highlands": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 4
+ },
  "hidden-valley-missouri": {
   "made": "2026-12-13",
   "runs": 13,
@@ -684,6 +699,11 @@
   "runs": 158,
   "lifts": 87
  },
+ "labrador-mountain": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 5
+ },
  "lake-louise": {
   "made": "2026-11-25",
   "runs": 161,
@@ -793,6 +813,11 @@
   "made": "2026-12-13",
   "runs": 36,
   "lifts": 5
+ },
+ "maple-ridge": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 4
  },
  "marmot-basin": {
   "made": "2026-11-25",
@@ -908,6 +933,11 @@
   "made": "2026-12-13",
   "runs": 16,
   "lifts": 6
+ },
+ "mount-pleasant-of-edinboro": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 4
  },
  "mount-rose-tahoe": {
   "made": "2026-11-25",
@@ -1194,6 +1224,11 @@
   "runs": 38,
   "lifts": 5
  },
+ "sawmill-family": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 5
+ },
  "schweitzer-mountain": {
   "made": "2026-11-25",
   "runs": 92,
@@ -1313,6 +1348,11 @@
   "made": "2026-11-25",
   "runs": 39,
   "lifts": 17
+ },
+ "song-mountain": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 4
  },
  "st-anton-st-christoph-stuben": {
   "made": "2026-11-25",
@@ -1463,6 +1503,11 @@
   "made": "2026-12-13",
   "runs": 27,
   "lifts": 9
+ },
+ "tussey-mountain": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 4
  },
  "tyrol-basin-and-snowboard": {
   "made": "2026-12-13",

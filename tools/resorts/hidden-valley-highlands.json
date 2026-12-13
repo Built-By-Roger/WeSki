@@ -1,0 +1,39 @@
+{
+ "id": "hidden-valley-highlands",
+ "name": "Hidden Valley Highlands",
+ "region": "Ontario, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/361330435",
+ "include_ways": [
+  88981352,
+  88981354,
+  257957174,
+  257957175
+ ],
+ "osm_bbox": [
+  -79.1428,
+  45.3485,
+  -79.1238,
+  45.3611
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "4abc802b2fccec369d8ce60bf84a890ed92f2ac8",
+  "cc": "CA",
+  "runs": 13,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "136",
+  "web": "https://www.skihiddenvalley.on.ca/"
+ },
+ "area_name": "Hidden Valley Highlands Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

@@ -292,6 +292,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "blue-knob": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "blue-mountain-ontario": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -477,6 +481,10 @@
    "checked": "2026-11-23"
   },
   "centre-de-le-relais": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "centre-vorlage": {
    "country": "CA",
    "checked": "2026-12-13"
   },
@@ -682,6 +690,10 @@
    "source": "https://skiheavenly.com/explore-the-resort/about-the-resort/guest-services",
    "checked": "2026-11-23"
   },
+  "hidden-valley-highlands": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "hidden-valley-missouri": {
    "country": "US",
    "checked": "2026-12-13"
@@ -823,6 +835,10 @@
    "source": "https://www.skipass-laplagne.com/en/good-practice",
    "checked": "2026-11-23"
   },
+  "labrador-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "lake-louise": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -943,6 +959,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "maple-ridge": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "marmot-basin": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -1049,6 +1069,10 @@
    "checked": "2026-12-13"
   },
   "mount-peter": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "mount-pleasant-of-edinboro": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -1380,6 +1404,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "sawmill-family": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "schweitzer-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1512,6 +1540,10 @@
   "sommet-saint-sauveur": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "song-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "st-anton-st-christoph-stuben": {
    "country": "AT",
@@ -1687,6 +1719,10 @@
    "checked": "2026-11-24"
   },
   "trollhaugen": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "tussey-mountain": {
    "country": "US",
    "checked": "2026-12-13"
   },
