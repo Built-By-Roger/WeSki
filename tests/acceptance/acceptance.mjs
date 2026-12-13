@@ -1,3 +1,5 @@
+// Opens the Forecast on a running site (the live one unless an address is given) as a visitor would, at two screen sizes
+// in light and dark, and writes a report and screenshots to smoke-output/acceptance/. See docs/FORECAST.md.
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
@@ -64,12 +66,13 @@ async function run(browser, cfg, report) {
     await hit.locator('[data-act="fc-doadd"]').click();
     await hit.locator('[data-act="fc-unadd"]').waitFor({ timeout: 10000 });
   };
-  const openDay = async (index) => {
-    await page.locator('tbody .fc-cell').nth(index).click();
+  const openDay = async (index, cell = 'tbody .fc-cell') => {
+    await page.locator(cell).nth(index).click();
     await page.waitForSelector('.fc-dateline', { timeout: 30000 });
     return { title: flat(await page.textContent('#sheet-title')), text: flat(await page.textContent('#sheet-body')).slice(0, 900) };
   };
 
+  const config = page.waitForResponse((res) => new URL(res.url()).pathname === '/api/config', { timeout: 30000 }).then((res) => res.json()).catch(() => null);
   await page.goto(BASE);
   await page.locator('#f-consent').check({ timeout: 30000 });
   await page.locator('#consent-ok').click();
@@ -78,6 +81,13 @@ async function run(browser, cfg, report) {
   await page.waitForSelector('.fc-empty');
   r.steps.s1_empty = flat(await page.textContent('.fc-empty'));
   await shot('1-empty');
+  const finish = async () => {
+    r.errors = [...new Set(r.errors)];
+    r.noHistoryYet = [...noHistory];
+    await ctx.close();
+  };
+  // the site asks for a pass (since 2026-11-23): check what a visitor without one gets; the rest needs a site with PAYWALL off
+  if ((await config)?.paywall) { await freeSteps(page, r, { shot, layout, openDay: (i) => openDay(i, '.fc-taste-day') }); await finish(); return; }
 
   await page.click('.fc-empty [data-act="fc-add"]');
   await page.waitForSelector('#fc-q');
@@ -187,12 +197,45 @@ async function run(browser, cfg, report) {
   const pinIndex = (await rows()).indexOf('Acceptance Hill');
   r.steps.s3_pinDay = await openDay(pinIndex * (await page.locator('tbody tr:first-child .fc-cell').count()) + 1);
 
-  r.errors = [...new Set(r.errors)];
-  r.noHistoryYet = [...noHistory];
-  await ctx.close();
+  await finish();
 }
 
-const browser = await chromium.launch();
+/** Without a pass: today and tomorrow at one mountain, kept through a reload, and everything else behind the pass pop-up. */
+async function freeSteps(page, r, { shot, layout, openDay }) {
+  const taste = async (query, name) => {
+    await page.click('#sheet [data-act="fc-choose"]');
+    await page.fill('#fc-q', query);
+    await page.locator('#fc-results .fc-res', { hasText: name }).first().locator('[data-act="fc-pick"]').click({ timeout: 30000 });
+    return shown(name);
+  };
+  const shown = async (name) => {
+    await page.locator('.fc-taste-head', { hasText: name }).waitFor({ timeout: 30000 });
+    await page.locator('.fc-taste .fc-taste-day').first().waitFor({ timeout: 45000 });
+    return (await page.locator('.fc-taste .fc-taste-day').allInnerTexts()).map(flat);
+  };
+  const passPopup = async () => {
+    await page.locator('#modal .upsell', { hasText: 'The full ski forecast' }).waitFor({ timeout: 10000 });
+    await page.locator('#modal [data-act="modal-cancel"]').first().click();
+  };
+  r.steps.free_firstDays = await taste('jay', FIRST[0]);
+  await shot('2-free');
+  await layout('free');
+  r.steps.free_day = await openDay(0);
+  await shot('3-free-day');
+  await layout('free day');
+  await page.click('.fc-stepper [data-act="fc-step"][data-dir="next"]');
+  await page.click('.fc-stepper [data-act="fc-upsell"]');
+  await passPopup();
+  await page.click('.fc-back');
+  r.steps.free_secondDays = await taste('zermatt', 'Zermatt');
+  await page.reload();
+  await page.click('[data-act="start-forecast"]', { timeout: 30000 });
+  r.steps.free_daysAfterReload = await shown('Zermatt');
+  await page.click('.fc-lock [data-act="fc-upsell"]');
+  await passPopup();
+}
+
+const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
 const report = {};
 for (const cfg of CONFIGS) {
   if (process.env.ONLY && !cfg.name.startsWith(process.env.ONLY)) continue;
@@ -208,6 +251,7 @@ writeFileSync(`${OUT}/report.json`, JSON.stringify({ base: BASE, at: new Date().
 const checks = (v) => {
   const s = v.steps || {};
   return [
+    ...['free_firstDays', 'free_secondDays', 'free_daysAfterReload'].map((k) => s[k] && (s[k].length !== 2 || s[k].some((x) => /No forecast/.test(x))) && `${k}: expected a forecast for today and tomorrow, got ${JSON.stringify(s[k])}`),
     s.s2_emptyPromptAfterRemovingAll === false && 'no "Where should you ski?" prompt after removing every mountain',
     s.s1_backSamePlace && !Object.values(s.s1_backSamePlace).every(Boolean) && `Back did not return to the same place: ${JSON.stringify(s.s1_backSamePlace)}`,
     s.s2_rowsAfterReorder && s.s2_rowsAfterReload && s.s2_rowsAfterReorder.join() !== s.s2_rowsAfterReload.join() && 'row order changed through reload',
