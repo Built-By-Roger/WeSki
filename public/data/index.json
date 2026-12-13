@@ -991,6 +991,27 @@
   ]
  },
  {
+  "id": "buck-hill",
+  "name": "Buck Hill",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 44.72318,
+  "lon": -93.28743,
+  "baseLat": 44.72289,
+  "baseLon": -93.28297,
+  "top": 368,
+  "base": 290,
+  "trails": 15,
+  "lifts": 12,
+  "zones": false,
+  "bytes": 239213,
+  "checked": false,
+  "ext": [
+   1344,
+   1372
+  ]
+ },
+ {
   "id": "burke",
   "name": "Burke Mountain",
   "region": "Vermont, USA",
@@ -1687,6 +1708,27 @@
   ]
  },
  {
+  "id": "hoodoo",
+  "name": "Hoodoo",
+  "region": "Oregon, USA",
+  "tz": "America/Los_Angeles",
+  "lat": 44.40196,
+  "lon": -121.8826,
+  "baseLat": 44.4089,
+  "baseLon": -121.87258,
+  "top": 1732,
+  "base": 1427,
+  "trails": 40,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 311372,
+  "checked": false,
+  "ext": [
+   2464,
+   2702
+  ]
+ },
+ {
   "id": "horseshoe-valley",
   "name": "Horseshoe Valley",
   "region": "Ontario, Canada",
@@ -1708,6 +1750,27 @@
   ]
  },
  {
+  "id": "howelson-hill",
+  "name": "Howelson Hill",
+  "region": "Colorado, USA",
+  "tz": "America/Denver",
+  "lat": 40.48035,
+  "lon": -106.84056,
+  "baseLat": 40.48244,
+  "baseLon": -106.83693,
+  "top": 2185,
+  "base": 2047,
+  "trails": 14,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 225983,
+  "checked": false,
+  "ext": [
+   1582,
+   1764
+  ]
+ },
+ {
   "id": "hunter-mountain",
   "name": "Hunter Mountain",
   "region": "New York, USA",
@@ -1726,6 +1789,27 @@
   "ext": [
    4018,
    2590
+  ]
+ },
+ {
+  "id": "hyland-hills",
+  "name": "Hyland Hills",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 44.8404,
+  "lon": -93.3671,
+  "baseLat": 44.84535,
+  "baseLon": -93.36365,
+  "top": 309,
+  "base": 259,
+  "trails": 11,
+  "lifts": 8,
+  "zones": true,
+  "bytes": 169806,
+  "checked": false,
+  "ext": [
+   1204,
+   1666
   ]
  },
  {
@@ -2276,6 +2360,28 @@
   "ext": [
    7168,
    4046
+  ]
+ },
+ {
+  "id": "manning-park",
+  "name": "Manning Park",
+  "region": "British Columbia, Canada",
+  "tz": "America/Vancouver",
+  "lat": 49.07645,
+  "lon": -120.90569,
+  "baseLat": 49.0671,
+  "baseLon": -120.91871,
+  "top": 1788,
+  "base": 1443,
+  "trails": 36,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 333135,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2506,
+   2772
   ]
  },
  {
@@ -3653,6 +3759,27 @@
   ]
  },
  {
+  "id": "snow-king-mountain",
+  "name": "Snow King Mountain",
+  "region": "Wyoming, USA",
+  "tz": "America/Denver",
+  "lat": 43.46225,
+  "lon": -110.75448,
+  "baseLat": 43.47253,
+  "baseLon": -110.76074,
+  "top": 2417,
+  "base": 1903,
+  "trails": 34,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 545788,
+  "checked": false,
+  "ext": [
+   2870,
+   2604
+  ]
+ },
+ {
   "id": "snow-summit",
   "name": "Snow Summit",
   "region": "California, USA",
@@ -4076,6 +4203,27 @@
   ]
  },
  {
+  "id": "sun-valley-dollar-mountain",
+  "name": "Sun Valley - Dollar Mountain",
+  "region": "Idaho, USA",
+  "tz": "America/Boise",
+  "lat": 43.68273,
+  "lon": -114.34722,
+  "baseLat": 43.69033,
+  "baseLon": -114.34673,
+  "top": 2006,
+  "base": 1811,
+  "trails": 22,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 300834,
+  "checked": false,
+  "ext": [
+   2338,
+   2632
+  ]
+ },
+ {
   "id": "sundance",
   "name": "Sundance",
   "region": "Utah, USA",
@@ -4115,6 +4263,27 @@
   "ext": [
    6104,
    4914
+  ]
+ },
+ {
+  "id": "tahoe-donner-downhill",
+  "name": "Tahoe Donner Downhill",
+  "region": "California, USA",
+  "tz": "America/Los_Angeles",
+  "lat": 39.35028,
+  "lon": -120.26489,
+  "baseLat": 39.35379,
+  "baseLon": -120.25936,
+  "top": 2218,
+  "base": 2070,
+  "trails": 17,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 184393,
+  "checked": false,
+  "ext": [
+   1778,
+   1736
   ]
  },
  {
@@ -4194,7 +4363,7 @@
   "trails": 72,
   "lifts": 20,
   "zones": true,
-  "bytes": 970972,
+  "bytes": 1055079,
   "checked": false,
   "ext": [
    3332,
@@ -4262,6 +4431,27 @@
   "ext": [
    2562,
    3318
+  ]
+ },
+ {
+  "id": "trollhaugen",
+  "name": "Trollhaugen",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 45.34875,
+  "lon": -92.6241,
+  "baseLat": 45.35024,
+  "baseLon": -92.61741,
+  "top": 361,
+  "base": 290,
+  "trails": 27,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 203695,
+  "checked": false,
+  "ext": [
+   1736,
+   1694
   ]
  },
  {

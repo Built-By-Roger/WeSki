@@ -1,29 +1,281 @@
 [
  {
-  "id": "val-gardena-groden-gherdeina",
-  "name": "Val Gardena",
-  "region": "Bolzano/Bozen, Italy",
-  "seconds": 27,
-  "hold": [
-   "ratings not yet checked against the resort's own slope list (valgardena.it and dolomitisuperski.com were blocked by the network)"
+  "id": "howelson-hill",
+  "name": "Howelson Hill",
+  "region": "Colorado, USA",
+  "seconds": 40,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
   ],
+  "osk_lifts": 4,
+  "osk_runs": 20,
+  "lifts": 4,
+  "runs": 15,
+  "named": 14,
+  "km": 5.9,
+  "osk_lift_ids_on_map": [
+   4,
+   4
+  ],
+  "reachable": [
+   15,
+   15
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "tahoe-donner-downhill",
+  "name": "Tahoe Donner Downhill",
+  "region": "California, USA",
+  "seconds": 41,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 5,
+  "osk_runs": 18,
+  "lifts": 5,
+  "runs": 21,
+  "named": 17,
+  "km": 8.3,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   21,
+   21
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "trollhaugen",
+  "name": "Trollhaugen",
+  "region": "Wisconsin, USA",
+  "seconds": 54,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 9,
+  "osk_runs": 29,
+  "lifts": 9,
+  "runs": 27,
+  "named": 27,
+  "km": 7.1,
+  "osk_lift_ids_on_map": [
+   9,
+   9
+  ],
+  "reachable": [
+   27,
+   27
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "buck-hill",
+  "name": "Buck Hill",
+  "region": "Minnesota, USA",
+  "seconds": 44,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 12,
+  "osk_runs": 17,
+  "lifts": 12,
+  "runs": 17,
+  "named": 15,
+  "km": 3.3,
+  "osk_lift_ids_on_map": [
+   12,
+   12
+  ],
+  "reachable": [
+   17,
+   17
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 5,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "snow-king-mountain",
+  "name": "Snow King Mountain",
+  "region": "Wyoming, USA",
+  "seconds": 69,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 9,
+  "osk_runs": 47,
+  "lifts": 9,
+  "runs": 49,
+  "named": 34,
+  "km": 21.3,
+  "osk_lift_ids_on_map": [
+   9,
+   9
+  ],
+  "reachable": [
+   49,
+   49
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "hoodoo",
+  "name": "Hoodoo",
+  "region": "Oregon, USA",
+  "seconds": 40,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 48,
+  "lifts": 6,
+  "runs": 50,
+  "named": 40,
+  "km": 20.9,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   50,
+   50
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 10,
+  "gate": "publish"
+ },
+ {
+  "id": "little-switzerland",
+  "name": "Little Switzerland",
+  "region": "Wisconsin, USA",
+  "seconds": 38,
+  "hold": [
+   "17% of the run length has no rating in OpenStreetMap"
+  ],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 8,
+  "osk_runs": 30,
+  "lifts": 8,
+  "runs": 30,
+  "named": 20,
+  "km": 4.5,
+  "osk_lift_ids_on_map": [
+   8,
+   8
+  ],
+  "reachable": [
+   30,
+   30
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 17,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "hold"
+ },
+ {
+  "id": "manning-park",
+  "name": "Manning Park",
+  "region": "British Columbia, Canada",
+  "seconds": 125,
+  "hold": [],
   "soft": [
    "ratings not checked against the resort",
    "30 m terrain"
   ],
-  "osk_lifts": 79,
-  "osk_runs": 208,
-  "lifts": 84,
-  "runs": 282,
-  "named": 169,
-  "km": 167.2,
+  "osk_lifts": 5,
+  "osk_runs": 57,
+  "lifts": 5,
+  "runs": 63,
+  "named": 36,
+  "km": 20.4,
   "osk_lift_ids_on_map": [
-   74,
-   74
+   5,
+   5
   ],
   "reachable": [
-   0,
-   0
+   63,
+   63
   ],
   "conn": {
    "unreachable": 0,
@@ -36,65 +288,66 @@
   "guess_pct": 0,
   "ratings": "OpenStreetMap, not checked",
   "terrain_res": 30,
-  "gate": "hold"
+  "gate": "publish"
  },
  {
-  "id": "les-grands-montets",
-  "name": "Chamonix: Grands Montets",
-  "region": "Haute-Savoie, France",
-  "seconds": 73,
+  "id": "sun-valley-dollar-mountain",
+  "name": "Sun Valley - Dollar Mountain",
+  "region": "Idaho, USA",
+  "seconds": 45,
   "hold": [],
   "soft": [
-   "2 dead ends explained in the config (dead_end_notes)",
-   "1 lift ends joined by rule"
+   "ratings not checked against the resort"
   ],
-  "osk_lifts": 9,
-  "osk_runs": 40,
-  "lifts": 9,
-  "runs": 39,
-  "named": 21,
-  "km": 24.4,
+  "osk_lifts": 5,
+  "osk_runs": 28,
+  "lifts": 5,
+  "runs": 30,
+  "named": 22,
+  "km": 13.4,
   "osk_lift_ids_on_map": [
-   9,
-   9
+   5,
+   5
   ],
   "reachable": [
-   40,
-   48
+   30,
+   30
   ],
   "conn": {
    "unreachable": 0,
-   "dead_end": 2,
+   "dead_end": 0,
    "outside_core": 0,
    "lift_end": 0,
    "uphill": 0,
    "doubled": 0
   },
-  "guess_pct": 0,
-  "ratings": "resort feed (Chamonix Grands Montets piste map 2026-2)",
+  "guess_pct": 3,
+  "ratings": "OpenStreetMap, not checked",
   "terrain_res": 1,
   "gate": "publish"
  },
  {
-  "id": "mountain-high",
-  "name": "Mountain High",
-  "region": "California, USA",
-  "seconds": 86,
+  "id": "hyland-hills",
+  "name": "Hyland Hills",
+  "region": "Minnesota, USA",
+  "seconds": 36,
   "hold": [],
-  "soft": [],
-  "osk_lifts": 12,
-  "osk_runs": 43,
-  "lifts": 12,
-  "runs": 41,
-  "named": 35,
-  "km": 17.4,
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 8,
+  "osk_runs": 15,
+  "lifts": 8,
+  "runs": 14,
+  "named": 11,
+  "km": 2.4,
   "osk_lift_ids_on_map": [
-   12,
-   12
+   8,
+   8
   ],
   "reachable": [
-   27,
-   43
+   14,
+   14
   ],
   "conn": {
    "unreachable": 0,
@@ -105,41 +358,7 @@
    "doubled": 0
   },
   "guess_pct": 0,
-  "ratings": "resort feed (Mountain High trail map 2019 (skimap.org)",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "boston-mills",
-  "name": "Boston Mills",
-  "region": "Ohio, USA",
-  "seconds": 31,
-  "hold": [],
-  "soft": [],
-  "osk_lifts": 7,
-  "osk_runs": 7,
-  "lifts": 7,
-  "runs": 7,
-  "named": 7,
-  "km": 1.7,
-  "osk_lift_ids_on_map": [
-   7,
-   7
-  ],
-  "reachable": [
-   7,
-   7
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "resort feed (Boston Mills trail map 2025-26 (skimap.o)",
+  "ratings": "OpenStreetMap, not checked",
   "terrain_res": 1,
   "gate": "publish"
  }

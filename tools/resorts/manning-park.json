@@ -1,0 +1,41 @@
+{
+ "id": "manning-park",
+ "name": "Manning Park",
+ "region": "British Columbia, Canada",
+ "tz": "America/Vancouver",
+ "auto": true,
+ "area_osm": "way/1132263707",
+ "include_ways": [
+  66405316,
+  66405317,
+  66405321,
+  66405322,
+  440685949
+ ],
+ "osm_bbox": [
+  -120.9339,
+  49.0543,
+  -120.7535,
+  49.107
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "c9f7365319aa26d62a211024a89021514dd7f64f",
+  "cc": "CA",
+  "runs": 57,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "42",
+  "web": "https://www.manningpark.com/"
+ },
+ "area_name": "Manning Park Resort",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 0.0,
+  "30m": 100.0
+ }
+}

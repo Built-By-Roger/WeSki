@@ -1,0 +1,50 @@
+{
+ "id": "buck-hill",
+ "name": "Buck Hill",
+ "region": "Minnesota, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/1344641638",
+ "include_ways": [
+  246969628,
+  246969629,
+  246969630,
+  246969632,
+  246969633,
+  256868614,
+  256868615,
+  256868617,
+  659236996,
+  659236997,
+  749919242,
+  1030840330
+ ],
+ "osm_bbox": [
+  -93.2927,
+  44.7183,
+  -93.2785,
+  44.7291
+ ],
+ "openskimap": {
+  "id": "ae0e274a9fc96243d875dc6157c6608e5ed56a84",
+  "cc": "US",
+  "runs": 17,
+  "lifts": 12,
+  "rated": 0.882,
+  "skimap": "386",
+  "web": "https://buckhill.com/"
+ },
+ "area_name": "Buck Hill",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Snow Tubing Lift"
+ ],
+ "isolated_notes": {
+  "Snow Tubing Lift": "rule: tubing or sledding lift"
+ }
+}

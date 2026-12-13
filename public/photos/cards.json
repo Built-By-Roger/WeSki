@@ -234,6 +234,11 @@
   "runs": 79,
   "lifts": 6
  },
+ "buck-hill": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 12
+ },
  "burke": {
   "made": "2026-11-25",
   "runs": 56,
@@ -399,15 +404,30 @@
   "runs": 65,
   "lifts": 7
  },
+ "hoodoo": {
+  "made": "2026-12-13",
+  "runs": 40,
+  "lifts": 6
+ },
  "horseshoe-valley": {
   "made": "2026-12-13",
   "runs": 25,
   "lifts": 7
  },
+ "howelson-hill": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 4
+ },
  "hunter-mountain": {
   "made": "2026-11-25",
   "runs": 65,
   "lifts": 11
+ },
+ "hyland-hills": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 8
  },
  "jack-frost-mountain": {
   "made": "2026-11-25",
@@ -538,6 +558,11 @@
   "made": "2026-11-25",
   "runs": 170,
   "lifts": 28
+ },
+ "manning-park": {
+  "made": "2026-12-13",
+  "runs": 36,
+  "lifts": 5
  },
  "marmot-basin": {
   "made": "2026-11-25",
@@ -864,6 +889,11 @@
   "runs": 83,
   "lifts": 9
  },
+ "snow-king-mountain": {
+  "made": "2026-12-13",
+  "runs": 34,
+  "lifts": 9
+ },
  "snow-summit": {
   "made": "2026-11-25",
   "runs": 30,
@@ -964,6 +994,11 @@
   "runs": 101,
   "lifts": 12
  },
+ "sun-valley-dollar-mountain": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 5
+ },
  "sundance": {
   "made": "2026-11-25",
   "runs": 71,
@@ -973,6 +1008,11 @@
   "made": "2026-11-25",
   "runs": 136,
   "lifts": 19
+ },
+ "tahoe-donner-downhill": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 5
  },
  "tamarack": {
   "made": "2026-11-25",
@@ -1008,6 +1048,11 @@
   "made": "2026-11-25",
   "runs": 42,
   "lifts": 6
+ },
+ "trollhaugen": {
+  "made": "2026-12-13",
+  "runs": 27,
+  "lifts": 9
  },
  "vail": {
   "made": "2026-11-25",

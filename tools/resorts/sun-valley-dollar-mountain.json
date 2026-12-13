@@ -1,0 +1,37 @@
+{
+ "id": "sun-valley-dollar-mountain",
+ "name": "Sun Valley - Dollar Mountain",
+ "region": "Idaho, USA",
+ "tz": "America/Boise",
+ "auto": true,
+ "area_osm": "way/1244098768",
+ "include_ways": [
+  13728601,
+  13728602,
+  13729890,
+  234511260,
+  776090995
+ ],
+ "osm_bbox": [
+  -114.3546,
+  43.6711,
+  -114.3303,
+  43.6933
+ ],
+ "openskimap": {
+  "id": "1c76331ece5818c80d76890bc674c6687e89474d",
+  "cc": "US",
+  "runs": 28,
+  "lifts": 5,
+  "rated": 0.964,
+  "skimap": "2293",
+  "web": "https://www.sunvalley.com/"
+ },
+ "area_name": "Sun Valley - Dollar Mountain",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
