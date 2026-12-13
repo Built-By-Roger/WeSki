@@ -1,0 +1,46 @@
+{
+ "id": "resort-beijing-050860",
+ "name": "军都山滑雪场",
+ "region": "Beijing, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/549563446",
+ "include_ways": [
+  1054586532,
+  1353554239,
+  1353554240,
+  1353554241,
+  1353554242,
+  1353554243,
+  1353554245,
+  1353554246,
+  1353554247,
+  1353554248,
+  1353554249
+ ],
+ "osm_bbox": [
+  116.3166,
+  40.2302,
+  116.3345,
+  40.2459
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0508608e3ecf8358da6567f006e3e3e9d183a613",
+  "cc": "CN",
+  "runs": 8,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": "13879",
+  "web": "https://www.bjski.com.cn/"
+ },
+ "area_name": "军都山滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
