@@ -836,6 +836,7 @@ export default {
   1841: "Ambulance",
   1842: "Police",
   1843: "Pompiers",
+  1844: "Reprendre le partage",
   1845: "Tu as déjà créé plusieurs groupes. Ferme-en un ou réessaie plus tard.",
   1846: "L’itinéraire vers les amis et les points de rendez-vous fonctionne tant que le créateur du groupe a un pass.",
 };

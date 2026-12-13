@@ -28,7 +28,9 @@ keys();
 globalThis.document?.addEventListener('visibilitychange', keys);
 
 export class GroupClient {
-  /** handlers: {state(s), status('connecting'|'online'|'offline'), error(msg, code), ended(reason)} */
+  /** handlers: {state(s), sharing(on), saved(), status('connecting'|'online'|'offline'), error(msg, code), ended(reason)}
+   *  sharing(on): another window of the app changed it; saved(): the choice last saved on this device by any window,
+   *  'left' when the person left the group in another one, null when nothing can be saved here */
   constructor(code, profile, handlers, resort = null) {
     this.code = code.toUpperCase();
     this.resort = resort; // the mountain this phone is on, recorded by the server if the group has none yet
@@ -38,12 +40,19 @@ export class GroupClient {
     this.stopped = false;
     this.retry = 0;
     this.sharing = false;
+    this.agreed = false; // the group has shown our own choice back to us: a different one after that was made in another window
     this.lastPos = null;
     this.me = keys()[this.code] || null;
     this.connect();
     this._vis = () => { if (document.visibilityState === 'visible' && !this.stopped && (!this.ws || this.ws.readyState > 1)) this.connect(); };
     document.addEventListener('visibilitychange', this._vis);
     window.addEventListener('online', this._vis);
+    this._saved = (e) => {                        // only other windows' changes arrive here
+      if (e.key !== 'weski:group') return;
+      // left there, or closed by the creator: then the group says so itself in a moment
+      if (this.h.saved?.() === 'left') this.lookAgain(); else this.heed();
+    };
+    window.addEventListener('storage', this._saved);
   }
 
   get id() { return this.me?.id || this.profile.id; }
@@ -59,23 +68,32 @@ export class GroupClient {
     this.ws = ws;
     ws.onopen = () => {
       this.retry = 0;
-      this.kept = false;
+      this.kept = this.agreed = false;
+      const last = this.h.saved?.();
+      if (last === 'left') { this.end('left'); return; }
+      if (typeof last === 'boolean') this.follow(last);   // changed in another window while we were away
       this.send({ ...this.hello(), resort: this.resort });
-      // Restore our sharing choice after a reconnect, and re-send the latest fix.
-      if (this.sharing) {
-        this.send({ t: 'share', on: true });
-        if (this.lastPos) this.send({ t: 'pos', ...this.lastPos });
-      }
+      // The room keeps a member's last choice: say ours each time, then re-send the latest fix.
+      this.send({ t: 'share', on: this.sharing });
+      if (this.sharing && this.lastPos) this.send({ t: 'pos', ...this.lastPos });
       this.h.status?.('online');
       clearInterval(this.ping);
       this.ping = setInterval(() => this.send({ t: 'ping' }), 25000);
     };
     ws.onmessage = (ev) => {
+      if (this.ws !== ws) return;                  // stopped
       let m;
       try { m = JSON.parse(ev.data); } catch { return; }
       if (m.t === 'state') {
         if (this.me && !this.kept) { this.kept = true; keepKey(this.code, this.me); }
         this.skew = Date.now() - m.now; // compare server timestamps against this phone's clock
+        const mine = m.members?.find((x) => x.id === this.id);
+        if (mine?.sharing && this.h.saved?.() === false) {
+          // an older "on" that got there last, or another window's new one that is not saved yet: look again shortly
+          this.lookAgain();
+        }
+        else if (mine && !!mine.sharing === this.sharing) this.agreed = true;
+        else if (mine && this.agreed) this.follow(!!mine.sharing);
         this.h.state?.(m);
       } else if (m.t === 'closed') this.end('closed');
       else if (m.t === 'reported') this.h.reported?.(m.id);
@@ -99,7 +117,23 @@ export class GroupClient {
     return false;
   }
 
+  /** Take over a choice made in another window, saying nothing to the group. */
+  follow(on) { if (on !== this.sharing) { this.sharing = on; this.h.sharing?.(on); } }
+
+  /** The choice saved last on this device wins, and is said to the group again: an older one of ours may have reached it
+   *  after the other window's. */
+  heed() {
+    const last = this.h.saved?.();
+    if (last === 'left') { this.send({ t: 'leave' }); this.end('left'); }   // in case this window went back in before it knew
+    if (typeof last !== 'boolean') return;
+    this.follow(last);
+    this.setSharing(last);
+  }
+
+  lookAgain() { clearTimeout(this.again); this.again = setTimeout(() => this.heed(), 1000); }
+
   setSharing(on, clear = false) {
+    if (on !== this.sharing) this.agreed = false;   // the group does not answer a choice it already has
     this.sharing = on;
     this.send({ t: 'share', on, clear });
   }
@@ -129,7 +163,7 @@ export class GroupClient {
   report(id, why, note) { return this.send({ t: 'report', id, why, note }); }
 
   end(reason, message) {
-    if (!['full', 'bad_name'].includes(reason)) keepKey(this.code, null); // after those two the member can still come back
+    if (!['full', 'bad_name', 'left'].includes(reason)) keepKey(this.code, null); // after those the member can still come back
     this.stop();
     this.h.ended?.(reason, message);
   }
@@ -137,9 +171,11 @@ export class GroupClient {
   stop() {
     this.stopped = true;
     clearTimeout(this.timer);
+    clearTimeout(this.again);
     clearInterval(this.ping);
     document.removeEventListener('visibilitychange', this._vis);
     window.removeEventListener('online', this._vis);
+    window.removeEventListener('storage', this._saved);
     const ws = this.ws;
     this.ws = null;
     setTimeout(() => { try { ws?.close(); } catch { /* ignore */ } }, 150);

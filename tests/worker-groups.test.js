@@ -218,6 +218,20 @@ describe('group room: saving and sending positions (#318)', () => {
   beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(1_000_000); });
   afterEach(() => { vi.useRealTimers(); });
 
+  it('a sharing choice the group already has is neither stored nor sent around again', async () => {
+    const r = fakeRoom(), room = r.wake();
+    await room.create('ABCDEF');
+    const ws = await r.join(room, 1);
+    await vi.advanceTimersByTimeAsync(2000);
+    const puts = r.log.puts, got = states(ws).length;
+    await ws.say({ t: 'share', on: true });
+    await vi.advanceTimersByTimeAsync(2000);
+    expect([r.log.puts, states(ws).length]).toEqual([puts, got]);
+    await ws.say({ t: 'share', on: false });
+    await vi.advanceTimersByTimeAsync(2000);
+    expect([r.log.puts, states(ws).length]).toEqual([puts + 1, got + 1]);
+  });
+
   it('positions are stored at most once a minute; everything else at once', async () => {
     const f = fakeRoom(), room = f.wake();
     await room.create('ABCDEF');

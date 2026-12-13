@@ -1,8 +1,8 @@
 import { hexColor } from './safetext.js';
 
 /** Picture of a rider for the avatar picker and member lists (64x64). */
-export function avatarSvg(type, color) {
-  color = hexColor(color);
+export function avatarSvg(type, jacket) {
+  const color = hexColor(jacket);
   const [who, ride] = type.split('-');
   const girl = who === 'girl', board = ride === 'board';
   const dark = '#1b2430', skin = '#f2c49b', hair = '#8a4b22';

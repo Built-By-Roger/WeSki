@@ -1343,6 +1343,7 @@ export default {
   1841: "Ambulance",
   1842: "Police",
   1843: "Fire",
+  1844: "Resume sharing",
   1845: "You have made several groups already. Close one, or try again later.",
   1846: "Directions to friends and meeting points work while the group’s creator has a pass.",
 };

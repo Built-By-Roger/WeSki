@@ -836,6 +836,7 @@ export default {
   1841: "Ambulanza",
   1842: "Polizia",
   1843: "Vigili del fuoco",
+  1844: "Riprendi condivisione",
   1845: "Hai già creato diversi gruppi. Chiudine uno o riprova più tardi.",
   1846: "Le indicazioni verso gli amici e i punti d’incontro funzionano finché chi ha creato il gruppo ha un pass.",
 };

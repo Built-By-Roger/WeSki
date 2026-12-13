@@ -836,6 +836,7 @@ export default {
   1841: "Ambulance",
   1842: "Politie",
   1843: "Brandweer",
+  1844: "Delen hervatten",
   1845: "Je hebt al meerdere groepen gemaakt. Sluit er een of probeer het later opnieuw.",
   1846: "De route naar vrienden en ontmoetingspunten werkt zolang de maker van de groep een pass heeft.",
 };

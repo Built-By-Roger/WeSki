@@ -836,6 +836,7 @@ export default {
   1841: "Rettungsdienst",
   1842: "Polizei",
   1843: "Feuerwehr",
+  1844: "Teilen fortsetzen",
   1845: "Du hast schon mehrere Gruppen erstellt. Schließe eine oder versuche es später noch einmal.",
   1846: "Die Wegführung zu Freunden und Treffpunkten funktioniert, solange der Ersteller der Gruppe einen Pass hat.",
 };

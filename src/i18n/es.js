@@ -836,6 +836,7 @@ export default {
   1841: "Ambulancia",
   1842: "Policía",
   1843: "Bomberos",
+  1844: "Volver a compartir",
   1845: "Ya has creado varios grupos. Cierra uno o inténtalo más tarde.",
   1846: "Las indicaciones hasta tus amigos y los puntos de encuentro funcionan mientras quien creó el grupo tenga un pase.",
 };
