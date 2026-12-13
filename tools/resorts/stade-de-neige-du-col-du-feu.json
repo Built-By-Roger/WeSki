@@ -1,0 +1,35 @@
+{
+ "id": "stade-de-neige-du-col-du-feu",
+ "name": "Stade de neige du Col du Feu",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/12211261",
+ "include_ways": [
+  360044546
+ ],
+ "osm_bbox": [
+  6.5047,
+  46.2824,
+  6.5156,
+  46.3018
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "f990e97d00662ee7400316c6929dfee384d1c4c9",
+  "cc": "FR",
+  "runs": 5,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 3 runs on the map (OpenStreetMap is missing most of them)"
+}

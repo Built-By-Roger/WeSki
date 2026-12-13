@@ -1,0 +1,38 @@
+{
+ "id": "lanzo-d-intelvi",
+ "name": "Lanzo d'Intelvi",
+ "region": "Como, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/1227363603",
+ "include_ways": [
+  469680134,
+  1021527206
+ ],
+ "osm_bbox": [
+  8.9977,
+  45.9642,
+  9.0198,
+  45.9773
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "193d15cdfd4c0ee9a22ac90d93e51ca4b42c8558",
+  "cc": "IT",
+  "runs": 5,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Lanzo d'Intelvi",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them); 1 dead-end runs"
+}

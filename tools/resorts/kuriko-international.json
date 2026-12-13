@@ -1,0 +1,40 @@
+{
+ "id": "kuriko-international",
+ "name": "栗子国際スキー場, Kuriko International Ski &",
+ "region": "Fukushima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1221240468",
+ "include_ways": [
+  233459934,
+  320101675,
+  320101677,
+  320101680
+ ],
+ "osm_bbox": [
+  140.2471,
+  37.8202,
+  140.2696,
+  37.8331
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "b8707ce6012e2f74b0b83a08604fe24a17e6c842",
+  "cc": "JP",
+  "runs": 6,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "13417",
+  "web": null
+ },
+ "area_name": "栗子国際スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

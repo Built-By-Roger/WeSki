@@ -1,0 +1,35 @@
+{
+ "id": "audi-skizentrum-sonnenbichl",
+ "name": "Audi Skizentrum Sonnenbichl",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "include_ways": [
+  55847853,
+  55847857
+ ],
+ "osm_bbox": [
+  11.7059,
+  47.6969,
+  11.7183,
+  47.7061
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4ef88ccd8557cfac39364708b3de14308eea8678",
+  "cc": "DE",
+  "runs": 5,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "13655",
+  "web": "https://audi-skizentrum-sonnenbichl.de/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}
