@@ -1,0 +1,46 @@
+{
+ "id": "troodos",
+ "name": "Troodos",
+ "region": "Limassol, CY",
+ "tz": "Asia/Nicosia",
+ "auto": true,
+ "area_osm": "relation/3913834",
+ "include_ways": [
+  22900896,
+  293554662,
+  790766881,
+  1186546676
+ ],
+ "osm_bbox": [
+  32.8592,
+  34.9268,
+  32.8731,
+  34.9422
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "2745d15882a4bc79b50809eddc98056b4d1f0054",
+  "cc": "CY",
+  "runs": 21,
+  "lifts": 4,
+  "rated": 0.619,
+  "skimap": "1827",
+  "web": "https://www.cyprusski.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Hera Lift",
+  "Zeus Chairlift"
+ ],
+ "isolated_notes": {
+  "Hera Lift": "rule: not joined to the rest of the lifts on the map",
+  "Zeus Chairlift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "2 lift ends cut off: Hera Lift (North Face II) (base): not reachable: no way back; Hera Lift (North Face II) (top): not reachable: no way back; 26% of the run length has no rating in OpenStreetMap"
+}

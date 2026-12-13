@@ -1,0 +1,38 @@
+{
+ "id": "troms-alpinpark",
+ "name": "Tromsø Alpinpark",
+ "region": "Troms og Finnmark, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "way/1244163351",
+ "include_ways": [
+  53533129,
+  53533130,
+  1342532516
+ ],
+ "osm_bbox": [
+  19.056,
+  69.6598,
+  19.0951,
+  69.681
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "459ec64d09deb1cd27af67e8d998e8da200ca10a",
+  "cc": "NO",
+  "runs": 10,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1855",
+  "web": "https://tromsoalpinpark.no/en/"
+ },
+ "area_name": "Tromsø Alpinpark",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

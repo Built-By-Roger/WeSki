@@ -1,0 +1,43 @@
+{
+ "id": "schatzalp-strela",
+ "name": "Schatzalp/Strela",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9326270",
+ "include_ways": [
+  26179229,
+  37218540,
+  99952101,
+  99952128,
+  99952134,
+  117012135,
+  260996481,
+  260996482,
+  860309346,
+  1443365283
+ ],
+ "osm_bbox": [
+  9.7859,
+  46.7925,
+  9.841,
+  46.8202
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "c9dde3fc4c2fa0148ff3d5dd9f40d573f3329e9b",
+  "cc": "CH",
+  "runs": 10,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

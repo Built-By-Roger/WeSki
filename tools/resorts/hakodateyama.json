@@ -1,0 +1,47 @@
+{
+ "id": "hakodateyama",
+ "name": "箱館山スキー場, Hakodateyama",
+ "region": "Shiga Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201638581",
+ "include_ways": [
+  452317201,
+  452317203,
+  452317204,
+  452317205,
+  452317206
+ ],
+ "osm_bbox": [
+  135.9774,
+  35.4252,
+  135.9992,
+  35.4454
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "49d5c091d9541a046c1bb32fe57bd6ba02edd3e1",
+  "cc": "JP",
+  "runs": 9,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1723",
+  "web": "https://www.hakodateyama.com/"
+ },
+ "area_name": "箱館山スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "箱館山ゴンドラ"
+ ],
+ "isolated_notes": {
+  "箱館山ゴンドラ": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): 箱館山ゴンドラ"
+}

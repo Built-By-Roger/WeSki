@@ -1,0 +1,39 @@
+{
+ "id": "la-poya-chamonix",
+ "name": "La Poya (Chamonix)",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/294934330",
+ "include_ways": [
+  252864516,
+  252864517,
+  294934329,
+  516698137
+ ],
+ "osm_bbox": [
+  6.9094,
+  46.0118,
+  6.9225,
+  46.0221
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "15e2806f5f0f210d1ba7c60822a8133728aa7a88",
+  "cc": "FR",
+  "runs": 8,
+  "lifts": 4,
+  "rated": 0.875,
+  "skimap": null,
+  "web": "https://en.chamonix.com/activities/winter/skiing-in-chamonix-mont-blanc-valley/list-of-ski-areas/la-poya-ski-resort"
+ },
+ "area_name": "La Poya (Chamonix)",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

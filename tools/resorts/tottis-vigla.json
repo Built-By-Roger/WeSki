@@ -1,0 +1,36 @@
+{
+ "id": "tottis-vigla",
+ "name": "Tottis Vigla",
+ "region": "West Macedonia, GR",
+ "tz": "Europe/Athens",
+ "auto": true,
+ "area_osm": "relation/3919022",
+ "include_ways": [
+  294865752,
+  294865753,
+  294865754
+ ],
+ "osm_bbox": [
+  21.2484,
+  40.7648,
+  21.2705,
+  40.7859
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8098b20ebbe840f49a5cdefb58bf8405272da6a3",
+  "cc": "GR",
+  "runs": 10,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "2109",
+  "web": "https://vigla-ski.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

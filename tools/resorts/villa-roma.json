@@ -1,0 +1,30 @@
+{
+ "id": "villa-roma",
+ "name": "Villa Roma",
+ "region": "New York, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1222878706",
+ "include_ways": [
+  1222878705,
+  1254231347
+ ],
+ "osm_bbox": [
+  -74.9779,
+  41.7578,
+  -74.9642,
+  41.7689
+ ],
+ "openskimap": {
+  "id": "aa327edb54fb9f94c76350bd8c8ec9b9de7bc142",
+  "cc": "US",
+  "runs": 6,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "322",
+  "web": "https://www.villaroma.com/"
+ },
+ "area_name": "Villa Roma Ski Area",
+ "area_buffer": 300,
+ "hold": "build stopped: no map"
+}

@@ -1,0 +1,33 @@
+{
+ "id": "meany-lodge",
+ "name": "Meany Lodge",
+ "region": "Washington, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "include_ways": [
+  803796059,
+  1107193826,
+  1107193827
+ ],
+ "osm_bbox": [
+  -121.3258,
+  47.2739,
+  -121.3143,
+  47.2813
+ ],
+ "openskimap": {
+  "id": "d0299b945474ee14281920b43040ba08c0321b53",
+  "cc": "US",
+  "runs": 6,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "3324",
+  "web": "https://www.mountaineers.org/locations-lodges/meany-lodge"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}
