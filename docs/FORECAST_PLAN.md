@@ -75,8 +75,8 @@ Follow `docs/DEVELOPMENT_PROCESS.md`. In short:
    person reviews before it is merged.
 4. **Keep to the issue's files.** Shared files (`src/main.js`, `index.html`, `src/styles.css`, the language files)
    are where clashes happen: make small, focused changes there and merge `main` into yours often.
-5. **Going live:** merging into `main` deploys to the live site. Merge a phase
-   only when its "Releasable when" check passes.
+5. **Going live:** merging into `main` updates the test site; a published release goes live.
+   Release a phase only when its "Releasable when" check passes.
 6. **Starting a Claude Code session on an issue:** open the WeSki repository and say "Work on issue #N". The issue,
    this file, `docs/DEVELOPMENT_PROCESS.md` and `CLAUDE.md` contain everything the session needs.
 

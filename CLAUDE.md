@@ -10,8 +10,9 @@ session needs that the README does not: the rules, the state of the work, and wh
 
 - **Follow `docs/DEVELOPMENT_PROCESS.md` (agreed 2026-11-21):** every change starts from a GitHub issue, is claimed,
   built on its own `claude/...` branch, and reaches `main` only through a pull request that passes the
-  "Checks" workflow and is reviewed by the other person (Zach or Connor). Never push straight to `main`: merging there
-  deploys (GitHub Actions runs tests, builds, and deploys to https://skiwithme.builtbyroger.app).
+  "Checks" workflow and is reviewed by the other person (Zach or Connor). Never push straight to `main`. **Merging
+  updates the test site only; a published GitHub release (`v1.2.0`) goes live** at https://skiwithme.builtbyroger.app (#433).
+  Never publish a release or create a `v*` tag unless an owner asks for that release.
 - Never ask for secrets in chat. The Cloudflare token is a GitHub secret and an environment network secret.
 - Outside requests use the User-Agent `weski-build` and never carry the owner's name or email.
 - Do not fake a browser User-Agent to get past a site that refuses automated clients. Use another source.
@@ -24,22 +25,23 @@ session needs that the README does not: the rules, the state of the work, and wh
 - **Never upload maps to live R2 without the owner's approval.** `tools/pipeline.py` uploads only with `--r2` (since
   2026-11-23; before, it uploaded every R2 resort it rebuilt, which once put five unreviewed maps live). Show rebuilt
   maps on the preview (`tools/preview/deploy.mjs`, R2 `preview/data/<id>/`) and push them with `tools/maps_r2.mjs push` once approved.
-- **The preview follows the live app (#142):** every live deploy also puts main on the preview (`deploy.mjs --main`,
-  clearing preview map copies that have since gone live; maps newer than live stay). `deploy.mjs` refuses a branch that
+- **The preview follows `main` (#142, #433):** every merge puts main on the preview (`deploy.mjs --main`, clearing
+  preview map copies older than the live map; maps newer than live stay), so it is ahead of the live app until a release. `deploy.mjs` refuses a branch that
   lacks the latest main: `git fetch origin main && git merge origin/main` first. A branch on the preview is replaced by
-  the next release; put it back with `deploy.mjs` after merging main.
+  the next merge; put it back with `deploy.mjs` after merging main.
 - **The preview is also the test site (#426):** sign-in, groups and purchases run there with their own stores and Paddle's
   sandbox. Try changes to those there first ("Test site" in `docs/DEVELOPMENT_PROCESS.md`).
 
 ## Starting a new session (read this first)
 
-- **Deploys only happen from `main`.** `.github/workflows/deploy.yml` deploys on pushes to `main`, which holds all the
-  work. Start every branch from the tip of `main` and reach the live site by a reviewed pull request into it (see
-  `docs/DEVELOPMENT_PROCESS.md`). Pushes to a session's own `claude/...` branch never deploy. (The earlier working
-  branch `claude/ecstatic-hamilton-2gsp2q` was folded into `main` and deleted on 2026-11-22.) Every push to `main`
+- **Merged is not live.** `.github/workflows/deploy.yml` puts `main` on the test site at every merge, and the live site
+  changes only with a published release ("Publishing a release" in `docs/DEVELOPMENT_PROCESS.md`, which also has urgent
+  fixes and going back). Start every branch from the tip of `main`; it gets there by a reviewed pull request. Pushes to a session's own `claude/...` branch never deploy. (The earlier working
+  branch `claude/ecstatic-hamilton-2gsp2q` was folded into `main` and deleted on 2026-11-22.) Every release
   also builds the iPhone app and uploads it to TestFlight (`.github/workflows/ios-beta.yml`, about 11-15 minutes); the PR
   check `ios-prepare` fails when `ios-beta/prepare.mjs` no longer matches `src/` (see "iPhone app" in the process doc).
-- **Confirm a deploy** by checking the GitHub Actions "Deploy" run succeeded, then having a `web-fetch` agent read a
+- **Confirm a release** by checking the GitHub Actions "Deploy" run of its tag succeeded (after a merge: the run on `main`,
+  then look at the test site), then having a `web-fetch` agent read a
   changed file from the live site, for example `https://skiwithme.cjmcg10.workers.dev/data/<id>/resort.json`. The new
   address is on the environment's allowed hosts, so curl from the container works. A deploy takes one to four minutes.
 - **The cloud environment is called `weski`.** Its network only reaches listed hosts. Already allowed: the terrain and
@@ -729,9 +731,8 @@ native-checked. Mount Buller in November shows ordinary scores because no season
 **Forecast section: built (2026-11-22); full view behind the pass since 2026-11-23 (#115).** Issues #2 to #11, #15, #19 and #34 are merged; #12 is the acceptance test and `docs/FORECAST.md`.
 Left: #17 (allow pinch-zoom, needs a real iPhone and both owners), #42 (Connor: `IP_SALT` secret, R2 `push --all`, optional
 `ARCHIVE_ADMIN_SECRET`), follow-up issues #50 (resorts out of season) and #51 (very cold days), and a season of archived
-forecasts plus skier feedback before the scores can be calibrated for real. Every merge to `main` also uploads a TestFlight
-iPhone build (`.github/workflows/ios-beta.yml`, `ios-beta/`), so merging to `main` reaches both the live site and testers'
-phones.
+forecasts plus skier feedback before the scores can be calibrated for real. A published release reaches both the live site
+and, as a TestFlight build (`.github/workflows/ios-beta.yml`, `ios-beta/`), testers' phones; a merge reaches neither.
 
 1. Rating check: all 50 done, including Val Thorens's Orelle side and the sixteen northeast mountains added on 2026-11-18.
 2. (Done) Rename to SkiWithMe and new icons. The old `weski` Worker is gone from the Cloudflare account (seen 2026-11-30).
