@@ -225,7 +225,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 904511,
+  "bytes": 798935,
   "checked": true,
   "ext": [
    3738,
@@ -378,6 +378,27 @@
   "ext": [
    4088,
    6146
+  ]
+ },
+ {
+  "id": "bear-creek-mountain-slopes",
+  "name": "Bear Creek Mountain Resort Ski Slopes",
+  "region": "Pennsylvania, USA",
+  "tz": "America/New_York",
+  "lat": 40.4706,
+  "lon": -75.63318,
+  "baseLat": 40.47913,
+  "baseLon": -75.6277,
+  "top": 350,
+  "base": 205,
+  "trails": 20,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 207804,
+  "checked": false,
+  "ext": [
+   1540,
+   1904
   ]
  },
  {
@@ -673,6 +694,27 @@
   "ext": [
    3598,
    2926
+  ]
+ },
+ {
+  "id": "boreal-mountain",
+  "name": "Boreal Mountain",
+  "region": "California, USA",
+  "tz": "America/Los_Angeles",
+  "lat": 39.33038,
+  "lon": -120.34504,
+  "baseLat": 39.33582,
+  "baseLon": -120.3507,
+  "top": 2346,
+  "base": 2185,
+  "trails": 26,
+  "lifts": 7,
+  "zones": true,
+  "bytes": 273253,
+  "checked": false,
+  "ext": [
+   2478,
+   2058
   ]
  },
  {
@@ -1009,6 +1051,48 @@
   "ext": [
    3388,
    3164
+  ]
+ },
+ {
+  "id": "buttermilk",
+  "name": "Buttermilk",
+  "region": "Colorado, USA",
+  "tz": "America/Denver",
+  "lat": 39.17952,
+  "lon": -106.88044,
+  "baseLat": 39.2054,
+  "baseLon": -106.8602,
+  "top": 3008,
+  "base": 2401,
+  "trails": 42,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 650260,
+  "checked": false,
+  "ext": [
+   3598,
+   3836
+  ]
+ },
+ {
+  "id": "butternut",
+  "name": "Ski Butternut",
+  "region": "Massachusetts, USA",
+  "tz": "America/New_York",
+  "lat": 42.17265,
+  "lon": -73.31467,
+  "baseLat": 42.18336,
+  "baseLon": -73.32013,
+  "top": 537,
+  "base": 253,
+  "trails": 20,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 238634,
+  "checked": false,
+  "ext": [
+   1960,
+   2338
   ]
  },
  {
@@ -1539,6 +1623,27 @@
   ]
  },
  {
+  "id": "greek-peak-mountain",
+  "name": "Greek Peak Mountain",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 42.49657,
+  "lon": -76.14975,
+  "baseLat": 42.49852,
+  "baseLon": -76.12363,
+  "top": 636,
+  "base": 384,
+  "trails": 54,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 474764,
+  "checked": false,
+  "ext": [
+   3416,
+   2450
+  ]
+ },
+ {
   "id": "grouse-mountain",
   "name": "Grouse Mountain",
   "region": "British Columbia, Canada",
@@ -1582,6 +1687,27 @@
   ]
  },
  {
+  "id": "hakuba-happo-one",
+  "name": "\u767d\u99ac\u516b\u65b9\u5c3e\u6839, Hakuba Happo One",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.69704,
+  "lon": 137.7992,
+  "baseLat": 36.69824,
+  "baseLon": 137.83881,
+  "top": 1830,
+  "base": 749,
+  "trails": 28,
+  "lifts": 22,
+  "zones": true,
+  "bytes": 596825,
+  "checked": false,
+  "ext": [
+   4452,
+   2898
+  ]
+ },
+ {
   "id": "heavenly",
   "name": "Heavenly",
   "region": "California / Nevada, USA",
@@ -1600,6 +1726,27 @@
   "ext": [
    6314,
    6636
+  ]
+ },
+ {
+  "id": "hidden-valley-missouri",
+  "name": "Hidden Valley",
+  "region": "Missouri, USA",
+  "tz": "America/Chicago",
+  "lat": 38.53341,
+  "lon": -90.65458,
+  "baseLat": 38.53685,
+  "baseLon": -90.65621,
+  "top": 261,
+  "base": 171,
+  "trails": 13,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 160781,
+  "checked": false,
+  "ext": [
+   1750,
+   1358
   ]
  },
  {
@@ -2490,6 +2637,27 @@
   ]
  },
  {
+  "id": "montage-mountain",
+  "name": "Montage Mountain",
+  "region": "Pennsylvania, USA",
+  "tz": "America/New_York",
+  "lat": 41.34836,
+  "lon": -75.65291,
+  "baseLat": 41.35806,
+  "baseLon": -75.66577,
+  "top": 591,
+  "base": 287,
+  "trails": 22,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 276385,
+  "checked": false,
+  "ext": [
+   2268,
+   2086
+  ]
+ },
+ {
   "id": "montana-snowbowl",
   "name": "Montana Snowbowl",
   "region": "Montana, USA",
@@ -3209,6 +3377,27 @@
   ]
  },
  {
+  "id": "pleasant-mountain",
+  "name": "Pleasant Mountain",
+  "region": "Maine, USA",
+  "tz": "America/New_York",
+  "lat": 44.04719,
+  "lon": -70.82109,
+  "baseLat": 44.04902,
+  "baseLon": -70.80598,
+  "top": 538,
+  "base": 158,
+  "trails": 44,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 282876,
+  "checked": false,
+  "ext": [
+   2450,
+   2338
+  ]
+ },
+ {
   "id": "powder-mountain",
   "name": "Powder Mountain",
   "region": "Utah, USA",
@@ -3501,6 +3690,27 @@
   "ext": [
    3038,
    3094
+  ]
+ },
+ {
+  "id": "shawnee-mountain",
+  "name": "Shawnee Mountain",
+  "region": "Pennsylvania, USA",
+  "tz": "America/New_York",
+  "lat": 41.03412,
+  "lon": -75.07265,
+  "baseLat": 41.04024,
+  "baseLon": -75.0803,
+  "top": 350,
+  "base": 145,
+  "trails": 25,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 235370,
+  "checked": false,
+  "ext": [
+   2030,
+   2142
   ]
  },
  {
@@ -4194,7 +4404,7 @@
   "trails": 72,
   "lifts": 20,
   "zones": true,
-  "bytes": 970972,
+  "bytes": 1055079,
   "checked": false,
   "ext": [
    3332,
@@ -4389,6 +4599,27 @@
   "ext": [
    1946,
    2436
+  ]
+ },
+ {
+  "id": "west-mountain",
+  "name": "West Mountain",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 43.2847,
+  "lon": -73.73969,
+  "baseLat": 43.28598,
+  "baseLon": -73.72614,
+  "top": 438,
+  "base": 131,
+  "trails": 25,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 228881,
+  "checked": false,
+  "ext": [
+   2296,
+   1918
   ]
  },
  {

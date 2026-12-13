@@ -227,5 +227,6 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "hold": "build stopped: terrain has holes inside the resort (2,024 cells on the Swiss side); 196 lifts across France and Switzerland, may need splitting into its areas"
 }
