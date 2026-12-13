@@ -1,0 +1,40 @@
+{
+ "id": "sainte-anne-la-condamine",
+ "name": "Sainte-Anne la Condamine",
+ "region": "Alpes-de-Haute-Provence, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/547761780",
+ "include_ways": [
+  251703206,
+  251703393,
+  251703633,
+  261280716,
+  261280717
+ ],
+ "osm_bbox": [
+  6.6928,
+  44.4492,
+  6.7255,
+  44.471
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "eca9675beb234d219763dd324641fda72768f5db",
+  "cc": "FR",
+  "runs": 21,
+  "lifts": 5,
+  "rated": 0.952,
+  "skimap": "666",
+  "web": "https://www.sainte-anne.com"
+ },
+ "area_name": "Sainte-Anne la Condamine",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "id": "almenwelt-lofer",
+ "name": "Skigebiet Almenwelt Lofer",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/13758285",
+ "include_ways": [
+  29397240,
+  29397296,
+  204798902,
+  204798987,
+  204799184,
+  204799862,
+  236537108,
+  463553569,
+  463553570,
+  463554593,
+  463554594
+ ],
+ "osm_bbox": [
+  12.6339,
+  47.5846,
+  12.6954,
+  47.6163
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "2774ee9df926487819e252679b539a79fd2024a0",
+  "cc": "AT",
+  "runs": 34,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": "12363",
+  "web": "https://www.skialm-lofer.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "2 runs climb more than 12 m"
+}

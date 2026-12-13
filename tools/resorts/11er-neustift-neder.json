@@ -1,0 +1,38 @@
+{
+ "id": "11er-neustift-neder",
+ "name": "11er Neustift/Neder",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/4561701",
+ "include_ways": [
+  26778085,
+  29356639,
+  29356714,
+  408653333,
+  1348257368
+ ],
+ "osm_bbox": [
+  11.2954,
+  47.0865,
+  11.3478,
+  47.1262
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "14e44f003d9b6e9b2b4b0558cb95b247b4008b3c",
+  "cc": "AT",
+  "runs": 48,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "2543",
+  "web": "https://www.stubai.at/skigebiete/elferlifte/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

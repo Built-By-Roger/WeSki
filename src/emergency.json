@@ -682,8 +682,8 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
-  "airolo-pescium": {
-   "country": "CH",
+  "aillon-margeriaz": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "aizu-kogen-daikura": {
@@ -786,6 +786,10 @@
   },
   "anilio-metsovo": {
    "country": "GR",
+   "checked": "2026-12-13"
+  },
+  "ankogel-mallnitz": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "annaboda-storstenshojde": {
@@ -1161,6 +1165,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "boi-taull": {
+   "country": "ES",
+   "checked": "2026-12-13"
+  },
   "bolton-valley": {
    "country": "US",
    "phone": "802-434-6823",
@@ -1323,6 +1331,10 @@
    "source": "https://brundage.com/slope-safety/",
    "checked": "2026-11-23"
   },
+  "brunnalm-st-jakob": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "brunni-haggenegg": {
    "country": "CH",
    "checked": "2026-12-13"
@@ -1341,6 +1353,10 @@
   },
   "bublava": {
    "country": "CZ",
+   "checked": "2026-12-13"
+  },
+  "buchensteinwand-pillersee": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "buck-hill": {
@@ -1436,6 +1452,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "cari": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "cascade-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1499,10 +1519,6 @@
   },
   "cerro-catedral": {
    "country": "AR",
-   "checked": "2026-12-13"
-  },
-  "chabanon": {
-   "country": "FR",
    "checked": "2026-12-13"
   },
   "chaillol-chalhol": {
@@ -1770,10 +1786,6 @@
    "country": "US",
    "checked": "2026-12-13"
   },
-  "du-col-de-rousset": {
-   "country": "FR",
-   "checked": "2026-12-13"
-  },
   "du-mont-gleason": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1866,8 +1878,20 @@
    "country": "ES",
    "checked": "2026-12-13"
   },
+  "estacio-de-muntanya-vall-de-nuria": {
+   "country": "ES",
+   "checked": "2026-12-13"
+  },
+  "estacion-de-esqui-y-montana-de-sierra-ne": {
+   "country": "ES",
+   "checked": "2026-12-13"
+  },
   "estacion-esqui-antillanca": {
    "country": "CL",
+   "checked": "2026-12-13"
+  },
+  "fageralm": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "fairmont-hot-springs": {
@@ -1910,6 +1934,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "figura-praded": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "filzmoos-neuberg": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -1936,6 +1964,10 @@
   },
   "foret-blanche-vars-risoul": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "forni-di-sopra": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "fox-hill": {
@@ -2006,8 +2038,16 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "geikopf": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "geilo-viken-5acf20": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "gerlitzen-alpe": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "gerlosstein-hainzenberg": {
@@ -2082,6 +2122,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "grasgehren": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "great-divide": {
    "country": "US",
    "phone": "406-430-0100",
@@ -2103,6 +2147,10 @@
    "checked": "2026-12-13"
   },
   "groarltal-dorfgastein": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "groeck-speiereck": {
    "country": "AT",
    "checked": "2026-12-13"
   },
@@ -2211,10 +2259,6 @@
    "country": "US",
    "checked": "2026-12-13"
   },
-  "hauser-kaibling": {
-   "country": "AT",
-   "checked": "2026-12-13"
-  },
   "heavenly": {
    "country": "US",
    "phone": "530-542-6944",
@@ -2309,10 +2353,6 @@
   },
   "hochoetz": {
    "country": "AT",
-   "checked": "2026-12-13"
-  },
-  "hochwang": {
-   "country": "CH",
    "checked": "2026-12-13"
   },
   "hochzeiger": {
@@ -2492,6 +2532,10 @@
    "checked": "2026-12-13"
   },
   "jaun-gastlosen-bergbahnen": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "jaunpass": {
    "country": "CH",
    "checked": "2026-12-13"
   },
@@ -2760,6 +2804,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "la-berra": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "la-clusaz": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -2864,6 +2912,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "le-lioran": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "le-massif": {
    "country": "CA",
    "phone": "418-632-5876 ext. 911",
@@ -2882,10 +2934,6 @@
   },
   "lecht-2090": {
    "country": "GB",
-   "checked": "2026-12-13"
-  },
-  "lelex": {
-   "country": "FR",
    "checked": "2026-12-13"
   },
   "lemelette": {
@@ -2934,6 +2982,10 @@
   },
   "les-marecottes": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "les-monts-d-olmes": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "les-orres": {
@@ -3176,10 +3228,6 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
-  "mijoux-la-faucille": {
-   "country": "FR",
-   "checked": "2026-12-13"
-  },
   "milzkalns": {
    "country": "LV",
    "checked": "2026-12-13"
@@ -3207,6 +3255,10 @@
   "mission-ridge": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "mitterdorf": {
+   "country": "DE",
+   "checked": "2026-12-13"
   },
   "miyagi-zao-shichikashuku": {
    "country": "JP",
@@ -3289,10 +3341,6 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
-  "mont-saxonnex": {
-   "country": "FR",
-   "checked": "2026-12-13"
-  },
   "mont-ste-marie": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -3323,6 +3371,10 @@
   },
   "montcalm": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "monte-bondone": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "montgenevre": {
@@ -3528,6 +3580,10 @@
   },
   "muju-deogyusan-muju-deogyusan": {
    "country": "KR",
+   "checked": "2026-12-13"
+  },
+  "mulligan-s-hollow": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "muntele-mic": {
@@ -3847,6 +3903,10 @@
    "source": "https://patspeak.com/?p=3375",
    "checked": "2026-11-23"
   },
+  "patscherkofel": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "paul-bunyan": {
    "country": "US",
    "checked": "2026-12-13"
@@ -3885,6 +3945,14 @@
   },
   "phoenix-mountain": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "piancavallo": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "piani-di-bobbio-valtorta-skiarea": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "pico-mountain": {
@@ -4036,7 +4104,7 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
-  "radstadt-altenmarkt": {
+  "raggal": {
    "country": "AT",
    "checked": "2026-12-13"
   },
@@ -4064,10 +4132,6 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
-  "reallon": {
-   "country": "FR",
-   "checked": "2026-12-13"
-  },
   "red-lodge-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -4085,10 +4149,6 @@
    "checked": "2026-12-13"
   },
   "resort-beijing-050860": {
-   "country": "CN",
-   "checked": "2026-12-13"
-  },
-  "resort-beijing-343375": {
    "country": "CN",
    "checked": "2026-12-13"
   },
@@ -4196,8 +4256,8 @@
    "source": "https://skimap.org/skimaps/view/39313",
    "checked": "2026-11-23"
   },
-  "rhemes-notre-dame": {
-   "country": "IT",
+  "riesneralm-donnersbachwald": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "rifflsee": {
@@ -4214,10 +4274,6 @@
   },
   "rinerhorn": {
    "country": "CH",
-   "checked": "2026-12-13"
-  },
-  "riserva-bianca": {
-   "country": "IT",
    "checked": "2026-12-13"
   },
   "rittner-horn-corno-del-renon": {
@@ -4240,12 +4296,20 @@
    "country": "RU",
    "checked": "2026-12-13"
   },
+  "rosskopf": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "rosswald": {
    "country": "CH",
    "checked": "2026-12-13"
   },
   "rotarun": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "rothwald": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "roundhill-field": {
@@ -4405,6 +4469,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "schwarzenlifte-eschach": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "schwarzsee": {
    "country": "CH",
    "checked": "2026-12-13"
@@ -4412,6 +4480,14 @@
   "schweitzer-mountain": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "schwemmalm": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "scopello-alpe-di-mera": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "scuol-motta-naluns": {
    "country": "CH",
@@ -4527,10 +4603,6 @@
   },
   "silichy": {
    "country": "BY",
-   "checked": "2026-12-13"
-  },
-  "sillian-hochpustertal": {
-   "country": "AT",
    "checked": "2026-12-13"
   },
   "silver-mountain": {
@@ -4653,6 +4725,10 @@
   "skiwelt": {
    "country": "AT",
    "checked": "2026-11-23"
+  },
+  "skiwelt-schoneck": {
+   "country": "DE",
+   "checked": "2026-12-13"
   },
   "sky-tavern": {
    "country": "US",
@@ -4815,6 +4891,10 @@
    "checked": "2026-12-13"
   },
   "sonnenkopf": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "sonntag-stein": {
    "country": "AT",
    "checked": "2026-12-13"
   },
@@ -5055,10 +5135,6 @@
    "country": "FI",
    "checked": "2026-12-13"
   },
-  "swain-snowboard": {
-   "country": "US",
-   "checked": "2026-12-13"
-  },
   "swiss-valley-lodge": {
    "country": "US",
    "checked": "2026-12-13"
@@ -5121,6 +5197,10 @@
   },
   "tarmaby": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "tarvisio-tarvis": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "tateyama-sanroku": {
@@ -5375,12 +5455,20 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "verena-2000": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "veterans-memorial": {
    "country": "US",
    "checked": "2026-12-13"
   },
   "vicheres-bavon": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "victor-constant": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "vigo-di-fassa-ciampedie": {
@@ -5668,6 +5756,10 @@
   },
   "zillertal-arena": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "zuoz": {
+   "country": "CH",
    "checked": "2026-12-13"
   }
  }

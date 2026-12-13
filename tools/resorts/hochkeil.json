@@ -1,0 +1,41 @@
+{
+ "id": "hochkeil",
+ "name": "Hochkeil",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/16275501",
+ "include_ways": [
+  47896911,
+  47897409,
+  47898900,
+  77425022,
+  449366962,
+  1018922717,
+  1018922718
+ ],
+ "osm_bbox": [
+  13.1061,
+  47.389,
+  13.226,
+  47.4206
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f5d90b41611cc3be054334192fd94b69ae2cf280",
+  "cc": "AT",
+  "runs": 20,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "lifts 5 of OpenSkiMap's 7; only 5 of the 7 lifts OpenSkiMap assigns are on the map; 2 dead-end runs"
+}

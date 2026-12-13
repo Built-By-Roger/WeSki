@@ -1,0 +1,38 @@
+{
+ "id": "hida-takayama-municipal",
+ "name": "高山市営飛騨高山スキー場, Hida Takayama Municipal",
+ "region": "Gifu Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1220435020",
+ "include_ways": [
+  453393916,
+  453393917,
+  453393918
+ ],
+ "osm_bbox": [
+  137.4252,
+  36.1353,
+  137.4449,
+  36.148
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "656b983d8580c415de27c70715e1d33ec5d9e9e1",
+  "cc": "JP",
+  "runs": 6,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1694",
+  "web": "https://www.hida.jp/english/touristattractions/takayamacity/outdoor/4000132.html"
+ },
+ "area_name": "高山市営飛騨高山スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

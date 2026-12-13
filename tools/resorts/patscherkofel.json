@@ -1,0 +1,45 @@
+{
+ "id": "patscherkofel",
+ "name": "Patscherkofel Ski",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/6151431",
+ "include_ways": [
+  25492348,
+  145920932,
+  293962729,
+  348787642,
+  485884144,
+  561327475
+ ],
+ "osm_bbox": [
+  11.409,
+  47.2046,
+  11.4557,
+  47.2322
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "739e56f4ddfccf3bd929635d4e743ebc5e417b35",
+  "cc": "AT",
+  "runs": 29,
+  "lifts": 6,
+  "rated": 0.966,
+  "skimap": "2544",
+  "web": "https://www.patscherkofelbahn.at/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Kasererwiese"
+ ],
+ "isolated_notes": {
+  "Kasererwiese": "rule: not joined to the rest of the lifts on the map"
+ }
+}

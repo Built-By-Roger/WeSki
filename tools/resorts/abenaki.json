@@ -1,0 +1,35 @@
+{
+ "id": "abenaki",
+ "name": "Abenaki",
+ "region": "New Hampshire, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1038072653",
+ "include_ways": [
+  242286385,
+  1363902357
+ ],
+ "osm_bbox": [
+  -71.2447,
+  43.5908,
+  -71.2128,
+  43.6163
+ ],
+ "openskimap": {
+  "id": "65364ea6d1ee8b6e5e53104c3e25238491c45708",
+  "cc": "US",
+  "runs": 7,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "4091",
+  "web": "https://www.wolfeboronh.us/abenaki-ski-areapop-whalen-ice-arts-center/abenaki-ski-area"
+ },
+ "area_name": "Abenaki Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

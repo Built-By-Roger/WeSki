@@ -1,0 +1,41 @@
+{
+ "id": "ankogel-mallnitz",
+ "name": "Ankogel Mallnitz",
+ "region": "Carinthia, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/341987462",
+ "include_ways": [
+  33053104,
+  33053105,
+  33053106,
+  33053107,
+  101845716,
+  1216616341
+ ],
+ "osm_bbox": [
+  13.18,
+  47.0066,
+  13.2212,
+  47.0459
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "cdf9fe4555d883edac5cf2896c70ca34ab763f95",
+  "cc": "AT",
+  "runs": 21,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "2806",
+  "web": "https://www.ankogel-ski.at/"
+ },
+ "area_name": "Ankogel Mallnitz",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

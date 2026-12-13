@@ -1,0 +1,52 @@
+{
+ "id": "val-comelico-padola",
+ "name": "Val Comelico - Padola",
+ "region": "Belluno, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/15532831",
+ "include_ways": [
+  123087009,
+  229613603,
+  256502186,
+  513567291,
+  775818162,
+  775984718
+ ],
+ "osm_bbox": [
+  12.3716,
+  46.5948,
+  12.4891,
+  46.6875
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4230b270fcf77bb82c5a46b7324a55983d3d372f",
+  "cc": "IT",
+  "runs": 42,
+  "lifts": 6,
+  "rated": 0.929,
+  "skimap": "4405",
+  "web": "https://www.valcomelicodolomiti.it/"
+ },
+ "area_name": "Val Comelico - Padola",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Campo Scuola",
+  "Col d'la Tenda",
+  "Magic carpet"
+ ],
+ "isolated_notes": {
+  "Campo Scuola": "rule: not joined to the rest of the lifts on the map",
+  "Col d'la Tenda": "rule: not joined to the rest of the lifts on the map",
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "overlaps 3-zinnen-dolomites-dobbiaco-san-candido (6 shared lifts): two maps of one place"
+}

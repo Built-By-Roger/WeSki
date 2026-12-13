@@ -1,0 +1,45 @@
+{
+ "id": "les-coulmes",
+ "name": "Les Coulmes",
+ "region": "Isère, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/1254287014",
+ "include_ways": [
+  213127673,
+  213127674,
+  213127675
+ ],
+ "osm_bbox": [
+  5.4762,
+  45.1318,
+  5.4929,
+  45.1452
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "70b70c0b911476229ec0f48383724a0f7b24a246",
+  "cc": "FR",
+  "runs": 5,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "722",
+  "web": "https://www.coulmes-vercors.com/"
+ },
+ "area_name": "Les Coulmes",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Font"
+ ],
+ "isolated_notes": {
+  "Font": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

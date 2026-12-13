@@ -1,0 +1,38 @@
+{
+ "id": "taira",
+ "name": "たいらスキー場, Taira",
+ "region": "Toyama Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1568984420",
+ "include_ways": [
+  452861000,
+  452861001,
+  1486775265
+ ],
+ "osm_bbox": [
+  136.9185,
+  36.4324,
+  136.9306,
+  36.4448
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "a9431571f643e35a08d989eeff8bbef5f6322960",
+  "cc": "JP",
+  "runs": 5,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1555",
+  "web": "http://www1.tst.ne.jp/skitaira/"
+ },
+ "area_name": "たいらスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "estacio-de-muntanya-vall-de-nuria",
+ "name": "Estació de muntanya Vall de Núria",
+ "region": "Girona, Spain",
+ "tz": "Europe/Madrid",
+ "auto": true,
+ "area_osm": "relation/3949536",
+ "include_ways": [
+  33115434,
+  206017771,
+  206017772,
+  250938522,
+  259978422,
+  259979055,
+  259979656
+ ],
+ "osm_bbox": [
+  2.1444,
+  42.3895,
+  2.1668,
+  42.403
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "acec7f838b66cfa338b12c9583387745cca11d86",
+  "cc": "ES",
+  "runs": 13,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "1985",
+  "web": "http://www.valldenuria.com"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

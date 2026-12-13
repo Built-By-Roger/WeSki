@@ -1,0 +1,24 @@
+{
+ "id": "estacio-d-esqui-i-muntanya-vallter-2000",
+ "reachable": [
+  37,
+  37
+ ],
+ "auto_joins": 1,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/7811657 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [2.241, 42.4213, 2.269, 42.4358] to [2.2339, 42.4116, 2.2767, 42.4403]"
+ ],
+ "seconds": 37,
+ "failed": null,
+ "built": "2026-12-13"
+}

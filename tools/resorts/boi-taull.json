@@ -1,0 +1,42 @@
+{
+ "id": "boi-taull",
+ "name": "Boí Taüll",
+ "region": "Lleida, Spain",
+ "tz": "Europe/Madrid",
+ "auto": true,
+ "area_osm": "relation/2928027",
+ "include_ways": [
+  197863345,
+  197863347,
+  197863348,
+  197863349,
+  197863353,
+  197863355,
+  197863357,
+  259950465,
+  259954684
+ ],
+ "osm_bbox": [
+  0.8502,
+  42.4524,
+  0.9029,
+  42.4936
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "52c9c35a9f63939f43b957b39196aa77ec0013c7",
+  "cc": "ES",
+  "runs": 49,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "1977",
+  "web": "https://pirineu365.cat/boitaull/inici/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
