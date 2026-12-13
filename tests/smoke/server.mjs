@@ -1,0 +1,209 @@
+// Smoke test with the real server (#327): starts the Worker on this computer (`wrangler dev`, no Cloudflare account, a
+// fresh empty store) with the pass needed, and checks in a browser what the other smoke tests cannot, as they have no
+// server: the "pass needed" answers, signing in with a code, directions and a group with a pass, two people in one group
+// seeing each other, and the weather figures. Needs `npm run build:assets` first, like the others.
+// Outside addresses are never reached: tests/smoke/server-worker.js answers for them, and the browser cannot look them up.
+// Writes a screenshot of each person's screen to smoke-output/server/ if it fails.
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join as file, resolve } from 'node:path';
+import { landed, until } from './wait.mjs';
+
+const freePort = () => new Promise((res) => { const s = createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => res(port)); }); });
+const PORT = await freePort(), INSPECTOR = await freePort();
+const ORIGIN = `http://127.0.0.1:${PORT}`;
+const SHOT_DIR = 'smoke-output/server';
+const EMAIL = 'reviewer@example.com', CODE = '246810'; // made up: the store reviewers' account (worker/stores.js) of this run only
+// at the bottom of the Flyer chair, and on the snow above it
+const ANNA = { latitude: 44.93885, longitude: -72.50741 }, BEN = { latitude: 44.93848, longitude: -72.50772 }, BEN_LATER = { latitude: 44.93795, longitude: -72.50825 };
+const problems = [];
+mkdirSync(SHOT_DIR, { recursive: true });
+
+// the live Worker's own settings (which addresses the Worker answers, its stores), without its web address, map bucket
+// and payment account
+const dir = mkdtempSync(file(tmpdir(), 'skiwithme-server-'));
+const live = JSON.parse(readFileSync('wrangler.assets.jsonc', 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/,(\s*[}\]])/g, '$1'));
+const { compatibility_date, durable_objects, migrations, assets } = live;
+writeFileSync(file(dir, 'wrangler.json'), JSON.stringify({
+  name: 'skiwithme-smoke', main: resolve('tests/smoke/server-worker.js'), compatibility_date, durable_objects, migrations,
+  assets: { ...assets, directory: resolve('dist') },
+  vars: { PAYWALL: 'on', PADDLE_ENV: 'sandbox', PADDLE_CLIENT_TOKEN: '', PADDLE_PRICES: '{}', MAIL_FROM: 'Test <test@example.com>', RESEND_API_KEY: 'made-up', REVIEW_EMAIL: EMAIL, REVIEW_CODE: CODE },
+}));
+const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', CLOUDFLARE_CF_FETCH_ENABLED: 'false', WRANGLER_LOG_PATH: file(dir, 'logs'), CI: 'true' };
+for (const k of Object.keys(env)) if (/^(CLOUDFLARE_(API|ACCOUNT|EMAIL)|CF_)/.test(k)) delete env[k];
+const LOG = file(dir, 'server.log'), log = openSync(LOG, 'w');
+// its own process group, so stopping it also stops the processes wrangler starts
+const server = spawn('npx', ['wrangler', 'dev', '--config', file(dir, 'wrangler.json'), '--local', '--ip', '127.0.0.1', '--port', String(PORT), '--inspector-port', String(INSPECTOR), '--persist-to', file(dir, 'state')], { stdio: ['ignore', log, log], detached: true, env });
+closeSync(log);
+const serverLog = () => readFileSync(LOG, 'utf8');
+const stop = () => { try { process.kill(-server.pid); } catch { server.kill(); } };
+process.on('exit', () => { stop(); rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); });
+for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => process.exit(1));
+
+async function waitForServer() {
+  for (let i = 0; i < 120; i++) {
+    if (server.exitCode != null) break;
+    try { if ((await fetch(`${ORIGIN}/api/config`)).ok) return; } catch { /* not up yet */ }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  throw new Error('the server did not start');
+}
+
+let browser, step = 'starting the server';
+const people = {}, places = {};
+
+/** Someone with a phone of their own, standing at `at` in Jay Peak's map. */
+async function person(name, at) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1, locale: 'en-US', geolocation: { ...at, accuracy: 5 }, permissions: ['geolocation'] });
+  await context.addInitScript(() => {
+    const set = (k, v) => localStorage.setItem(`weski:${k}`, JSON.stringify(v));
+    set('installSeen', true); set('ageGate', 'ok'); set('contribAsked', true); set('trackNoteOff', true);
+  });
+  const page = people[name] = await context.newPage();
+  places[name] = at;
+  // a phone reports its place every second; the app takes one that stops for a lost signal
+  const gps = setInterval(() => context.setGeolocation({ ...places[name], accuracy: 5 }).catch(() => {}), 1000);
+  context.on('close', () => clearInterval(gps));
+  page.on('pageerror', (e) => problems.push(`${name}: page error: ${e.message}`));
+  // an answer of 402 and an outside address that cannot be reached are expected here
+  page.on('console', (m) => { if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) problems.push(`${name}: console.error: ${m.text()}`); });
+  page.on('dialog', (d) => d.accept());
+  await page.goto(`${ORIGIN}/?skip=jay-peak`); // straight into the mountain: the start screen has its own test (start.mjs)
+  await page.locator('#f-consent').check({ timeout: 30000 });
+  await page.locator('#consent-ok').click();
+  await page.locator('#map canvas').first().waitFor({ state: 'visible', timeout: 60000 });
+  await landed(page);
+  return page;
+}
+const tab = (page, name) => page.locator(`[data-act="tab"][data-tab="${name}"]:not(.pill)`).click();
+const inSheet = (page, text) => until(page, `the panel to show "${text}"`, (text) => globalThis.document.querySelector('#sheet:not(.hidden)')?.innerText.includes(text), text);
+const closeSheet = (page) => page.locator('#sheet [data-act="close-sheet"]').click();
+async function expectUpsell(page, title) {
+  const shown = (title) => !!globalThis.document.querySelector('#modal:not(.hidden) .modal-box.upsell')?.textContent.includes(title);
+  await until(page, `the pass pop-up "${title}"`, shown, title);
+  await page.locator('#modal [data-act="modal-cancel"]').first().click();
+  await page.locator('#modal').waitFor({ state: 'hidden', timeout: 5000 });
+}
+/** Ask for directions to the top of the tram through the search, as a skier would. */
+async function askDirections(page) {
+  await page.locator('#searchbtn').click();
+  await page.locator('#f-search').fill('Aerial Tram (top)');
+  await page.locator('#sheet [data-act="search-go"]', { hasText: 'Aerial Tram (top)' }).first().click();
+  await page.locator('#sheet [data-act="nav-poi"]').click({ timeout: 15000 });
+}
+/** The server's answer to a request the page itself makes, with the page's sign-in. */
+const ask = (page, path, method = 'GET') => page.evaluate(async ([p, m]) => {
+  const r = await fetch(p, { method: m });
+  return { status: r.status, text: (await r.text()).slice(0, 80) };
+}, [path, method]);
+async function expectStatus(page, what, status, path, method) {
+  const got = await ask(page, path, method);
+  if (got.status !== status) throw new Error(`${what}: the server answered ${got.status} (${got.text}), expected ${status}`);
+}
+/** `page` shows `other` in its group as live, at the place their phone reports. */
+async function sees(page, me, other, at) {
+  await until(page, `${me} to see ${other} live at ${other}'s place`, ({ other, at }) => {
+    const row = [...globalThis.document.querySelectorAll('#sheet .member')].find((e) => e.textContent.includes(other));
+    const pos = globalThis.window.skiwithme.group?.state?.members.find((m) => m.name === other)?.pos;
+    return !!row?.querySelector('[data-st]')?.textContent.startsWith('Live') && !!pos && Math.abs(pos.lat - at.latitude) < 1e-4 && Math.abs(pos.lon - at.longitude) < 1e-4;
+  }, { other, at });
+}
+async function join(page, code) {
+  await page.locator('#f-code').fill(code);
+  await page.locator('#sheet [data-act="join-group"]').click();
+}
+
+try {
+  await waitForServer();
+  step = 'opening Jay Peak';
+  browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] });
+  const anna = await person('Anna', ANNA);
+
+  step = 'without a pass';
+  await askDirections(anna);
+  await expectUpsell(anna, 'Directions anywhere on the mountain');
+  await expectStatus(anna, 'directions data without a pass', 402, '/data/jay-peak/graph.json');
+  await tab(anna, 'group');
+  await anna.locator('#f-name').fill('Anna');
+  await anna.locator('#sheet [data-act="create-group"]').click();
+  await expectUpsell(anna, 'Create your own group');
+  await expectStatus(anna, 'creating a group without a pass', 402, '/api/groups', 'POST');
+
+  step = 'the weather sheet';
+  // what server-worker.js answers (-10 C at 1000 m, 10 m/s of wind, 1 cm of snow an hour), in the units on screen
+  await closeSheet(anna);
+  await anna.locator('#infobar').click();
+  await until(anna, 'the weather sheet to show the weather', () => globalThis.document.querySelector('#sheet:not(.hidden) [data-act="wx-site"]'));
+  for (const [site, figures] of [['summit', ['12°F', 'Feels like 1°F', '9 in', '70%', '22 mph', '34 mph']], ['base', ['19°F', 'Feels like 8°F']]]) {
+    await anna.locator(`#sheet [data-act="wx-site"][data-v="${site}"]`).click({ timeout: 15000 });
+    await until(anna, `the ${site} weather to show ${figures.join(', ')}`, (want) => {
+      const text = globalThis.document.querySelector('#sheet').innerText.replace(/\s+/g, '');
+      return want.every((w) => text.includes(w.replace(/\s+/g, '')));
+    }, figures);
+  }
+
+  step = 'signing in';
+  await tab(anna, 'more');
+  await anna.locator('#sheet [data-act="open-sheet"][data-s="pass"]').click();
+  await anna.locator('#f-email').fill(EMAIL);
+  await anna.locator('#sheet [data-act="signin-start"]').click();
+  await anna.locator('#f-signcode').fill('111111', { timeout: 15000 });
+  await anna.locator('#sheet [data-act="signin-code"]').click();
+  await until(anna, 'a wrong code to be refused', () => /code is wrong/.test(globalThis.document.querySelector('#toast').textContent));
+  await anna.locator('#f-signcode').fill(CODE);
+  await anna.locator('#sheet [data-act="signin-code"]').click();
+  await inSheet(anna, EMAIL);
+  await inSheet(anna, 'App review access');
+
+  step = 'directions with a pass';
+  await expectStatus(anna, 'directions data with a pass', 200, '/data/jay-peak/graph.json');
+  await closeSheet(anna);
+  await askDirections(anna);
+  await until(anna, 'directions to the tram to show', () => /To Aerial Tram \(top\)/.test(globalThis.document.querySelector('#navbar:not(.hidden)')?.textContent) && globalThis.window.skiwithme.nav?.route?.pts.length > 1);
+  await anna.locator('#navbar [data-act="end-nav"]').click();
+
+  step = 'creating a group';
+  await tab(anna, 'group');
+  await anna.locator('#sheet [data-act="create-group"]').click();
+  const code = (await anna.locator('#sheet .bigcode').innerText({ timeout: 15000 })).trim();
+  if (!/^[A-Z0-9]{6}$/.test(code)) throw new Error(`the group code reads "${code}"`);
+
+  step = 'two people in one group';
+  const ben = await person('Ben', BEN); // never signs in: joining is free
+  await tab(ben, 'group');
+  await ben.locator('#f-name').fill('Ben');
+  await join(ben, code);
+  await sees(anna, 'Anna', 'Ben', BEN);
+  await sees(ben, 'Ben', 'Anna', ANNA);
+  places.Ben = BEN_LATER;
+  await sees(anna, 'Anna', 'Ben', BEN_LATER);
+
+  step = 'leaving and closing the group';
+  await ben.locator('#sheet [data-act="leave-group"]').click();
+  await until(anna, "Ben to go from Anna's group when he leaves", () => globalThis.document.querySelectorAll('#sheet .member').length === 1);
+  await join(ben, code);
+  await sees(anna, 'Anna', 'Ben', BEN_LATER);
+  // directions to a friend are free in a group; with them this counts as a ski day, so the app says why it ended
+  await ben.locator('#sheet [data-act="nav-friend"]').click();
+  await until(ben, 'directions to Anna to show without a pass', () => /To Anna/.test(globalThis.document.querySelector('#navbar:not(.hidden)')?.textContent) && !!globalThis.window.skiwithme.nav?.route);
+  await anna.locator('#sheet [data-act="close-group"]').click();
+  await until(ben, 'Ben to be told that the group was closed', () => /The group was closed/.test(globalThis.document.querySelector('#toast').textContent) && !globalThis.window.skiwithme.group);
+} catch (e) {
+  problems.push(`stopped at "${step}": ${e.message}`);
+  for (const [name, page] of Object.entries(people)) await page.screenshot({ path: `${SHOT_DIR}/failure-${name}.png` }).catch(() => {});
+}
+await browser?.close();
+stop();
+if (server.exitCode == null && server.signalCode == null) await once(server, 'exit');
+if (/outside request refused: https:\/\/api\.resend\.com/.test(serverLog())) problems.push('the server tried to send an email');
+if (problems.length) {
+  console.error('Server smoke test FAILED:\n' + problems.map((p) => ' - ' + p).join('\n'));
+  console.error(`\nThe server's last lines, without the plain successes:\n${serverLog().split('\n').filter((l) => !/ (200 OK|304 Not Modified) /.test(l)).slice(-25).join('\n')}`);
+  process.exit(1);
+}
+console.log('Server smoke test passed: pass needed (402), sign-in with a code, directions and a group with a pass, two people seeing each other, leaving and closing, weather figures.');
+process.exit(0);

@@ -23,15 +23,23 @@ reaches the live site, the live site changes only when an owner publishes a rele
    filled in, in plain language. Open it as a draft while work is still going; mark it ready when it is done. If it
    changes sign-in, groups or purchases, try it on the test site first (see "Test site" below).
 6. **Checks.** The "Checks" workflow runs on every pull request, whatever branch it targets, and must pass. It runs the
-   tests and the build, a bug-finding code check (`npm run lint`, which also fails on a value put into HTML without `esc()`, see `tools/escape_rule.mjs`), a syntax check of the Python tools, a dry run of the
-   Worker deploy, and a browser smoke test (`npm run smoke`: opens Jay Peak in headless Chrome). Run `npm run lint` and
+   tests and the build, a bug-finding code check (`npm run lint`, which also fails on a value put into HTML without
+   `esc()`, see `tools/escape_rule.mjs`), a syntax check of the Python tools, a dry run of the
+   Worker deploy, and a browser smoke test (`npm run smoke`: opens Jay Peak in headless Chrome). Its last part
+   (`tests/smoke/server.mjs`) starts the real server on the same machine with the pass needed, and tries in the browser
+   what needs a server: the "pass needed" answers, signing in with a code, directions and a group with a pass, two people
+   seeing each other in a group, and the weather figures. It uses a made-up account, weather answers of its own
+   (`tests/smoke/server-worker.js`) and an empty store, sends no email and needs no Cloudflare login. Build first
+   (`VITE_TEST_TOOLS=1 npm run build:assets`), then run it alone with `node tests/smoke/server.mjs`. Run `npm run lint` and
    `npm run smoke` yourself before pushing. The check fails when the maps cannot be downloaded, so green always means
    every mountain was tested (pull requests from forks and from Dependabot get no secrets: there the maps are skipped
    with a notice). The downloaded maps are kept between runs (GitHub's cache, saved by the "Deploy" runs on `main`), and
    `pull --all` downloads again only the mountains whose files in R2 changed since (each folder's `r2.etags.json`
    records what was downloaded; on your own machine a map you built or changed is never overwritten). Pull-request jobs only see the read-only map token `CLOUDFLARE_R2_READ_TOKEN`, never the deploy
    token or the Android upload key. The "Deploy" workflow repeats the tests, the code check and the smoke test before it updates the test site or the live site. A separate weekly "Security audit" workflow warns about known problems in
-   the app's libraries; it does not block pull requests.
+   the app's libraries, and a weekly "Forecast acceptance" workflow opens the Forecast on the live site with the real
+   weather services and keeps the pictures (its "Run workflow" button can open the test site instead); neither blocks
+   pull requests.
 7. **Review.** The other person reviews: Zach reviews Connor's pull requests and Connor reviews Zach's. A Claude review
    can help, but a person approves. Address comments by pushing more commits to the same branch.
 8. **Merge = test site.** Merging into `main` runs every test and then puts `main` on the test site ("Test site" below).
