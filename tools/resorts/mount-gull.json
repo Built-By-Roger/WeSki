@@ -1,0 +1,45 @@
+{
+ "id": "mount-gull",
+ "name": "Mount Ski Gull",
+ "region": "Minnesota, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/931477309",
+ "include_ways": [
+  256877705,
+  256877706,
+  1318140688,
+  1318140689,
+  1318140690
+ ],
+ "osm_bbox": [
+  -94.3871,
+  46.4398,
+  -94.3701,
+  46.4515
+ ],
+ "openskimap": {
+  "id": "e501394d05b3f5c6b790ce03ef64f0feacb0de36",
+  "cc": "US",
+  "runs": 12,
+  "lifts": 5,
+  "rated": 0.917,
+  "skimap": "3031",
+  "web": "https://www.mountskigull.com"
+ },
+ "area_name": "Mount Ski Gull",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}
