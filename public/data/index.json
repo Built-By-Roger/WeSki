@@ -885,7 +885,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1126,6 +1126,27 @@
   ]
  },
  {
+  "id": "auron",
+  "name": "Auron",
+  "region": "Alpes-Maritimes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.21263,
+  "lon": 6.89836,
+  "baseLat": 44.25648,
+  "baseLon": 6.92209,
+  "top": 2444,
+  "base": 1156,
+  "trails": 41,
+  "lifts": 20,
+  "zones": false,
+  "bytes": 1576939,
+  "checked": false,
+  "ext": [
+   6370,
+   6874
+  ]
+ },
+ {
   "id": "aussois",
   "name": "Aussois",
   "region": "Savoie, France",
@@ -1166,6 +1187,28 @@
   "ext": [
    2142,
    3528
+  ]
+ },
+ {
+  "id": "bad-kleinkirchheim",
+  "name": "Bad Kleinkirchheim",
+  "region": "Carinthia, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.77653,
+  "lon": 13.82833,
+  "baseLat": 46.81161,
+  "baseLon": 13.77273,
+  "top": 2141,
+  "base": 1014,
+  "trails": 48,
+  "lifts": 27,
+  "zones": true,
+  "bytes": 2162059,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   8381,
+   10013
   ]
  },
  {
@@ -1333,7 +1376,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2291,7 +2334,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -3035,7 +3078,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3056,7 +3099,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3467,6 +3510,28 @@
   "ext": [
    7392,
    6902
+  ]
+ },
+ {
+  "id": "center-lavarone",
+  "name": "Ski Center Lavarone",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.95484,
+  "lon": 11.31793,
+  "baseLat": 45.95357,
+  "baseLon": 11.30234,
+  "top": 1551,
+  "base": 1184,
+  "trails": 19,
+  "lifts": 16,
+  "zones": false,
+  "bytes": 560902,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6258,
+   2282
   ]
  },
  {
@@ -6030,7 +6095,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -6308,7 +6373,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -6716,7 +6781,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -11102,7 +11167,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -13755,7 +13820,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -14868,6 +14933,28 @@
   ]
  },
  {
+  "id": "rifflsee",
+  "name": "Rifflsee",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.95627,
+  "lon": 10.83635,
+  "baseLat": 46.96861,
+  "baseLon": 10.86985,
+  "top": 2800,
+  "base": 1678,
+  "trails": 16,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 372061,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3934,
+   2884
+  ]
+ },
+ {
   "id": "riihivuori",
   "name": "Riihivuori",
   "region": "Central Finland, Finland",
@@ -15909,7 +15996,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -19801,6 +19888,27 @@
   ]
  },
  {
+  "id": "visperterminen",
+  "name": "Visperterminen",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.25015,
+  "lon": 7.9375,
+  "baseLat": 46.25829,
+  "baseLon": 7.90441,
+  "top": 2301,
+  "base": 1379,
+  "trails": 2,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 415738,
+  "checked": false,
+  "ext": [
+   3654,
+   2030
+  ]
+ },
+ {
   "id": "vivaldi-park-skiworld",
   "name": "\ube44\ubc1c\ub514\ud30c\ud06c, Vivaldi Park Skiworld",
   "region": "Kangwon-Do, South Korea",
@@ -20007,7 +20115,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
