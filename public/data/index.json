@@ -288,7 +288,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -820,6 +820,27 @@
   "ext": [
    1652,
    2548
+  ]
+ },
+ {
+  "id": "black-river-basin",
+  "name": "Black River Basin",
+  "region": "Michigan, USA",
+  "tz": "America/Menominee",
+  "lat": 46.50063,
+  "lon": -90.00833,
+  "baseLat": 46.5043,
+  "baseLon": -90.00015,
+  "top": 494,
+  "base": 366,
+  "trails": 21,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 193624,
+  "checked": false,
+  "ext": [
+   2156,
+   1722
   ]
  },
  {
@@ -1601,6 +1622,27 @@
   ]
  },
  {
+  "id": "chestnut-mountain",
+  "name": "Chestnut Mountain",
+  "region": "Illinois, USA",
+  "tz": "America/Chicago",
+  "lat": 42.31663,
+  "lon": -90.39684,
+  "baseLat": 42.31857,
+  "baseLon": -90.40181,
+  "top": 310,
+  "base": 184,
+  "trails": 20,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 173490,
+  "checked": false,
+  "ext": [
+   1582,
+   1568
+  ]
+ },
+ {
   "id": "china-peak-mountain",
   "name": "China Peak Mountain",
   "region": "California, USA",
@@ -1956,6 +1998,27 @@
   "ext": [
    4158,
    3598
+  ]
+ },
+ {
+  "id": "eaglecrest",
+  "name": "Eaglecrest",
+  "region": "Alaska, USA",
+  "tz": "America/Juneau",
+  "lat": 58.2585,
+  "lon": -134.5067,
+  "baseLat": 58.27656,
+  "baseLon": -134.51639,
+  "top": 796,
+  "base": 351,
+  "trails": 39,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 277396,
+  "checked": false,
+  "ext": [
+   1974,
+   2968
   ]
  },
  {
@@ -3563,6 +3626,27 @@
   ]
  },
  {
+  "id": "mont-ripley",
+  "name": "Mont Ripley",
+  "region": "Michigan, USA",
+  "tz": "America/Detroit",
+  "lat": 47.13282,
+  "lon": -88.56229,
+  "baseLat": 47.12753,
+  "baseLon": -88.55882,
+  "top": 329,
+  "base": 198,
+  "trails": 30,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 206011,
+  "checked": false,
+  "ext": [
+   1610,
+   1554
+  ]
+ },
+ {
   "id": "mont-sainte-anne",
   "name": "Mont-Sainte-Anne",
   "region": "Quebec, Canada",
@@ -3941,6 +4025,28 @@
   ]
  },
  {
+  "id": "mount-timothy",
+  "name": "Mount Timothy",
+  "region": "British Columbia, Canada",
+  "tz": "America/Vancouver",
+  "lat": 51.90499,
+  "lon": -121.25221,
+  "baseLat": 51.91554,
+  "baseLon": -121.25163,
+  "top": 1645,
+  "base": 1375,
+  "trails": 32,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 316058,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3066,
+   2408
+  ]
+ },
+ {
   "id": "mount-washington-alpine",
   "name": "Mount Washington Alpine",
   "region": "British Columbia, Canada",
@@ -4214,6 +4320,28 @@
   "ext": [
    3640,
    3962
+  ]
+ },
+ {
+  "id": "mystery-mountain-winter-park",
+  "name": "Mystery Mountain Winter Park",
+  "region": "Manitoba, Canada",
+  "tz": "America/Winnipeg",
+  "lat": 55.87218,
+  "lon": -97.7788,
+  "baseLat": 55.86934,
+  "baseLon": -97.7754,
+  "top": 278,
+  "base": 215,
+  "trails": 16,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 178666,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1582,
+   1568
   ]
  },
  {
@@ -4679,6 +4807,28 @@
   "ext": [
    2450,
    2338
+  ]
+ },
+ {
+  "id": "powder-king-mountain",
+  "name": "Powder King Mountain",
+  "region": "British Columbia, Canada",
+  "tz": "America/Vancouver",
+  "lat": 55.36105,
+  "lon": -122.64182,
+  "baseLat": 55.36429,
+  "baseLon": -122.61269,
+  "top": 1522,
+  "base": 955,
+  "trails": 40,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 515197,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2954,
+   4060
   ]
  },
  {
@@ -5986,6 +6136,27 @@
   "checked": false,
   "ext": [
    2898,
+   2072
+  ]
+ },
+ {
+  "id": "teton-pass",
+  "name": "Teton Pass",
+  "region": "Montana, USA",
+  "tz": "America/Denver",
+  "lat": 47.92943,
+  "lon": -112.81828,
+  "baseLat": 47.92852,
+  "baseLon": -112.80585,
+  "top": 2164,
+  "base": 1887,
+  "trails": 38,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 223694,
+  "checked": false,
+  "ext": [
+   1876,
    2072
   ]
  },

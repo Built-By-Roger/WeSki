@@ -194,6 +194,11 @@
   "runs": 65,
   "lifts": 5
  },
+ "black-river-basin": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 5
+ },
  "blue-hills": {
   "made": "2026-12-13",
   "runs": 13,
@@ -379,6 +384,11 @@
   "runs": 41,
   "lifts": 4
  },
+ "chestnut-mountain": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 8
+ },
  "china-peak-mountain": {
   "made": "2026-11-25",
   "runs": 44,
@@ -463,6 +473,11 @@
   "made": "2026-11-25",
   "runs": 67,
   "lifts": 11
+ },
+ "eaglecrest": {
+  "made": "2026-12-13",
+  "runs": 39,
+  "lifts": 3
  },
  "echo-valley-washington": {
   "made": "2026-12-13",
@@ -844,6 +859,11 @@
   "runs": 59,
   "lifts": 8
  },
+ "mont-ripley": {
+  "made": "2026-12-13",
+  "runs": 30,
+  "lifts": 4
+ },
  "mont-sainte-anne": {
   "made": "2026-11-25",
   "runs": 70,
@@ -934,6 +954,11 @@
   "runs": 74,
   "lifts": 10
  },
+ "mount-timothy": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 4
+ },
  "mount-washington-alpine": {
   "made": "2026-11-25",
   "runs": 100,
@@ -998,6 +1023,11 @@
   "made": "2026-11-25",
   "runs": 65,
   "lifts": 8
+ },
+ "mystery-mountain-winter-park": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 5
  },
  "nakiska": {
   "made": "2026-11-25",
@@ -1108,6 +1138,11 @@
   "made": "2026-12-13",
   "runs": 44,
   "lifts": 5
+ },
+ "powder-king-mountain": {
+  "made": "2026-12-13",
+  "runs": 40,
+  "lifts": 3
  },
  "powder-mountain": {
   "made": "2026-11-25",
@@ -1418,6 +1453,11 @@
   "made": "2026-12-13",
   "runs": 52,
   "lifts": 4
+ },
+ "teton-pass": {
+  "made": "2026-12-13",
+  "runs": 38,
+  "lifts": 3
  },
  "the-mountain-top-at-grand-geneva-spa": {
   "made": "2026-12-13",
