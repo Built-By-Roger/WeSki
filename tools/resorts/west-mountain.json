@@ -1,0 +1,44 @@
+{
+ "id": "west-mountain",
+ "name": "West Mountain",
+ "region": "New York, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/256455529",
+ "include_ways": [
+  142847479,
+  142852174,
+  142852176,
+  142855036,
+  142855037,
+  256443056
+ ],
+ "osm_bbox": [
+  -73.7486,
+  43.2808,
+  -73.7195,
+  43.2979
+ ],
+ "openskimap": {
+  "id": "9aa9eb2e7e4946a91f4fef6e021de4cc353742df",
+  "cc": "US",
+  "runs": 25,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "317",
+  "web": "https://westmountain.com/"
+ },
+ "area_name": "West Mountain Ski Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tubing Carpet"
+ ],
+ "isolated_notes": {
+  "Tubing Carpet": "rule: tubing or sledding lift"
+ }
+}

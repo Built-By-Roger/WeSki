@@ -1,0 +1,45 @@
+{
+ "id": "lee-canyon",
+ "name": "Lee Canyon",
+ "region": "Nevada, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "area_osm": "way/1257430570",
+ "include_ways": [
+  1208543351,
+  1208543352,
+  1208543353,
+  1208543354,
+  1208543355,
+  1208543356
+ ],
+ "osm_bbox": [
+  -115.6895,
+  36.2925,
+  -115.6702,
+  36.3084
+ ],
+ "openskimap": {
+  "id": "96ac5982fa49d8689d466c77db58aeecf3ae3784",
+  "cc": "US",
+  "runs": 29,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "360",
+  "web": "https://www.leecanyonlv.com/"
+ },
+ "area_name": "Lee Canyon",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Snow Tubing"
+ ],
+ "isolated_notes": {
+  "Snow Tubing": "rule: tubing or sledding lift"
+ },
+ "hold": "1 runs climb more than 12 m"
+}

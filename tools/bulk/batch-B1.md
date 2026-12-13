@@ -10,15 +10,3 @@
 | Soda Springs (`soda-springs`) | California, USA | 38 | 6 / 6 | 18 / 18 (18) | 18 / 18 | OpenStreetMap, not checked | 1 m | publish | isolated by rule: Surface lift; ratings not checked against the resort |
 | Devil's Head (`devil-s-head`) | Wisconsin, USA | 36 | 8 / 8 | 25 / 19 (28) | 26 / 28 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
 | Sky Tavern (`sky-tavern`) | Nevada, USA | 40 | 4 / 4 | 22 / 22 (22) | 22 / 22 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
-
-## Notes (lane B, batch 1)
-
-- Built, gated and tested: 10 of 10 publish, none held. Ratings come from OpenStreetMap ("not yet checked").
-- `tools/build_forecast_catalog.py` was rerun (OpenSkiMap data of 2026-12-12, `--no-dem`) because
-  `tests/forecast-catalog.test.js` needs every built id in the catalog. 130 renumbered catalog ids got an
-  `id_aliases` entry (a new row within 3 km); 17 old ids with no match were dropped (`--allow-id-loss`).
-  Other lanes will touch the same files: take main's catalog, then rerun the builder.
-
-## Questions for the owner
-
-None.
