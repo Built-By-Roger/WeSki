@@ -28,6 +28,8 @@ session needs that the README does not: the rules, the state of the work, and wh
   clearing preview map copies that have since gone live; maps newer than live stay). `deploy.mjs` refuses a branch that
   lacks the latest main: `git fetch origin main && git merge origin/main` first. A branch on the preview is replaced by
   the next release; put it back with `deploy.mjs` after merging main.
+- **The preview is also the test site (#426):** sign-in, groups and purchases run there with their own stores and Paddle's
+  sandbox. Try changes to those there first ("Test site" in `docs/DEVELOPMENT_PROCESS.md`).
 
 ## Starting a new session (read this first)
 
@@ -557,7 +559,7 @@ Read `docs/PAID_TIER.md` (free/paid split, plans, enforcement, the owner's to-do
 - Start screen: a "Sign in" button (account initial once signed in, teal ring with a pass) at the top right of the
   "Find your mountain" panel opens the pass sheet above the start screen (`renderAcctChip`, `#sheet.over-start`).
   Appearance & advanced has "Simulate free tier" (`acct.setSimFree`): the phone acts as if it had no pass, to try the
-  badges and pop-up. Paddle sandbox is connected (prices and test token in `wrangler.assets.jsonc`).
+  badges and pop-up. The Paddle sandbox is used by the test site (prices and test token in `tools/preview/wrangler.jsonc`).
 - Buy buttons show to everyone once Paddle is connected; without an account, Buy highlights the sign-in card
   ("Create your account or sign in") and opens checkout for that plan right after the code (`buyPlan`, `S.buyAfter`).
 - Links to `/legal/*` and `/about` inside the app open in a viewer over the app (`openDoc`, `#docview`, big Back

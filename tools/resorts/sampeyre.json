@@ -1,0 +1,36 @@
+{
+ "id": "sampeyre",
+ "name": "Sampeyre",
+ "region": "Cuneo, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "include_ways": [
+  111528312,
+  111528314,
+  166266240
+ ],
+ "osm_bbox": [
+  7.151,
+  44.5515,
+  7.1925,
+  44.5796
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "cab8be88d54b200974646445805e304077028839",
+  "cc": "IT",
+  "runs": 7,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "4445",
+  "web": "https://www.comune.sampeyre.cn.it/Impianti.php"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

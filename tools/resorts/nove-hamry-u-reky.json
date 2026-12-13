@@ -1,0 +1,38 @@
+{
+ "id": "nove-hamry-u-reky",
+ "name": "Nové Hamry - U řeky",
+ "region": "Karlovy Vary, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "way/1280694284",
+ "include_ways": [
+  206520759,
+  206520763
+ ],
+ "osm_bbox": [
+  12.7063,
+  50.3555,
+  12.7215,
+  50.3642
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "e1a717ea83fe3f0805854654cfb6179cd88745c7",
+  "cc": "CZ",
+  "runs": 5,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "14192",
+  "web": "https://nove-hamry.cz/"
+ },
+ "area_name": "Nové Hamry - U řeky",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 4 runs on the map (OpenStreetMap is missing most of them)"
+}

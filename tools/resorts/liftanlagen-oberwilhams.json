@@ -1,0 +1,38 @@
+{
+ "id": "liftanlagen-oberwilhams",
+ "name": "Liftanlagen Oberwilhams",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "way/1578455653",
+ "include_ways": [
+  175898477,
+  899645115,
+  899645118
+ ],
+ "osm_bbox": [
+  10.1104,
+  47.6071,
+  10.1258,
+  47.6195
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "b2b666569f77a9228b839e9add3a234439e0e00c",
+  "cc": "DE",
+  "runs": 9,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "14473",
+  "web": "https://www.skilift-wilhams.de/"
+ },
+ "area_name": "Liftanlagen Oberwilhams",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

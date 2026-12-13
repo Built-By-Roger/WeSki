@@ -1,0 +1,43 @@
+{
+ "id": "weinebene",
+ "name": "Weinebene",
+ "region": "Carinthia, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/51382848",
+ "include_ways": [
+  51378826,
+  51378852,
+  51378862,
+  51378882,
+  51378934,
+  51378940,
+  51378957,
+  51378966
+ ],
+ "osm_bbox": [
+  14.9942,
+  46.8222,
+  15.0221,
+  46.8454
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f67fcfdc97b272689e469e104b225613395ef66a",
+  "cc": "AT",
+  "runs": 27,
+  "lifts": 8,
+  "rated": 0.963,
+  "skimap": "13499",
+  "web": "https://www.weinebene.at/"
+ },
+ "area_name": "Weinebene",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

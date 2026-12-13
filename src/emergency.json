@@ -888,6 +888,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "artesina": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "asarigawa-onsen": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -928,8 +932,16 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "ausblick-hill": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "aussois": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "avers": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "axalp": {
@@ -1079,6 +1091,10 @@
   },
   "betelberg": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "biberwier-marienberg": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "big-bear": {
@@ -1403,6 +1419,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "bugnenets-savagnieres": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "bukowina": {
    "country": "UA",
    "checked": "2026-12-13"
@@ -1419,6 +1439,10 @@
    "hours": "9 am to 4 pm",
    "source": "https://skiburke.com/plan-your-trip/contact-us",
    "checked": "2026-11-23"
+  },
+  "buron": {
+   "country": "DE",
+   "checked": "2026-12-13"
   },
   "buttermilk": {
    "country": "US",
@@ -1454,6 +1478,10 @@
   },
   "campgaw-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "camurac": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "canaan-valley-west-virginia-231b2f": {
@@ -1541,6 +1569,10 @@
    "country": "SK",
    "checked": "2026-12-13"
   },
+  "cerkno": {
+   "country": "SI",
+   "checked": "2026-12-13"
+  },
   "cerro-bayo": {
    "country": "AR",
    "checked": "2026-12-13"
@@ -1551,6 +1583,10 @@
   },
   "cerro-catedral": {
    "country": "AR",
+   "checked": "2026-12-13"
+  },
+  "certov-javorniky": {
+   "country": "SK",
    "checked": "2026-12-13"
   },
   "chabanon": {
@@ -1651,6 +1687,10 @@
   },
   "colere": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "confin-san-bernardino": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "cooper": {
@@ -1914,6 +1954,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "engstingen": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "espace-cambre-d-aze": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1974,6 +2018,10 @@
    "country": "AU",
    "checked": "2026-12-13"
   },
+  "familienparadies-kranzberg": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "fanningberg": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -2001,6 +2049,10 @@
    "label": "Fernie Patrol / Dispatch",
    "source": "https://skimap.org/skimaps/view/41906",
    "checked": "2026-11-24"
+  },
+  "feuerkogel": {
+   "country": "AT",
+   "checked": "2026-12-13"
   },
   "fideriser-heuberge": {
    "country": "CH",
@@ -2038,6 +2090,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "formigueres": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "forni-di-sopra": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -2062,12 +2118,20 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "fulufjellet-alpinsenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "funasdalen": {
    "country": "SE",
    "checked": "2026-12-13"
   },
   "furano": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "fussener-jochle-gran": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "gala-alpinsenter": {
@@ -2214,6 +2278,10 @@
    "country": "DE",
    "checked": "2026-12-13"
   },
+  "graukogel": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "great-divide": {
    "country": "US",
    "phone": "406-430-0100",
@@ -2228,6 +2296,10 @@
   },
   "greenpia-onuma": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "greolieres-les-neiges": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "gressoney-saint-jean": {
@@ -2451,6 +2523,18 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "hoch-imst": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "hocheck-erlebnisberg-oberaudorf": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
+  "hochfelln": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "hochficht-bohmerwald": {
    "country": "CZ",
    "checked": "2026-12-13"
@@ -2485,6 +2569,10 @@
   },
   "hodaigi": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "hohenbogen": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "hohwald-beatenberg": {
@@ -2719,6 +2807,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "kampenwand": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "kamui-links": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2745,6 +2837,10 @@
   },
   "kartepe": {
    "country": "TR",
+   "checked": "2026-12-13"
+  },
+  "kasberg-grunau-almtal": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "kashimayari-snow": {
@@ -2892,6 +2988,10 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "kranjska-gora": {
+   "country": "SI",
+   "checked": "2026-12-13"
+  },
   "krasnaya-glinka": {
    "country": "RU",
    "checked": "2026-12-13"
@@ -2944,8 +3044,16 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "l-audibergue": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "la-berra": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "la-bresse-hohneck": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "la-bresse-lispach": {
@@ -3016,7 +3124,15 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "lackenhof-otscher": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "lagazuoi-5-torri": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "lagorai": {
    "country": "IT",
    "checked": "2026-12-13"
   },
@@ -3042,6 +3158,10 @@
   },
   "laurel-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "laye": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "le-chazelet": {
@@ -3140,6 +3260,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "les-entremonts": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "les-grands-montets": {
    "country": "FR",
    "checked": "2026-11-24"
@@ -3196,6 +3320,10 @@
    "country": "LT",
    "checked": "2026-12-13"
   },
+  "liftanlagen-oberwilhams": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "lindvallen": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -3206,6 +3334,14 @@
   },
   "litmanova": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "little-hill": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "ljosland-skisenter": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "lofsdalen": {
@@ -3250,6 +3386,10 @@
   },
   "loveland-valley": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "lus-la-jarjatte": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "lutsen-mountains": {
@@ -3537,6 +3677,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "mont-serein": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "mont-ste-marie": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -3571,6 +3715,10 @@
   },
   "monte-bondone": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "monte-popolo-eben-im-pongau": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "monte-pora": {
@@ -3806,6 +3954,10 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "nagyvillam-sipalya-visegrad": {
+   "country": "HU",
+   "checked": "2026-12-13"
+  },
   "nakiska": {
    "country": "CA",
    "phone": "1 (403) 591-7777 ext. 7238",
@@ -3821,6 +3973,10 @@
   },
   "nanshan": {
    "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "nara": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "narvikfjellet": {
@@ -3841,6 +3997,10 @@
   },
   "nax-mont-noble": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "nayoro-piyashiri": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "nebelhorn": {
@@ -3933,6 +4093,10 @@
   },
   "obergurgl-hochgurgl": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "oberholz-farner": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "obersaxen": {
@@ -4063,6 +4227,10 @@
    "source": "https://www.palisadestahoe.com/footer/safety",
    "checked": "2026-11-23"
   },
+  "paljakan-matkailu-ja-hiihtokeskus": {
+   "country": "FI",
+   "checked": "2026-12-13"
+  },
   "pallas-hiihtokeskus-pallas": {
    "country": "FI",
    "checked": "2026-12-13"
@@ -4131,6 +4299,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "pejo-3000": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "pelion-agriolefkes-centre": {
    "country": "GR",
    "checked": "2026-12-13"
@@ -4149,6 +4321,10 @@
   },
   "peuramaa": {
    "country": "FI",
+   "checked": "2026-12-13"
+  },
+  "peyragudes": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "pheonix-park": {
@@ -4240,6 +4416,10 @@
    "country": "CL",
    "checked": "2026-12-13"
   },
+  "postalm": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "powder-king-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -4316,6 +4496,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "rabbit-hill-snow": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "radstadt-altenmarkt": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -4338,6 +4522,10 @@
   },
   "rangger-kopfl": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "rathvel": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "ratschings-jaufen": {
@@ -4401,6 +4589,10 @@
    "checked": "2026-12-13"
   },
   "resort-hebei-aad9d1": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "resort-hebei-b2201b": {
    "country": "CN",
    "checked": "2026-12-13"
   },
@@ -4601,6 +4793,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "sachty": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "saddleback": {
    "country": "US",
    "phone": "207-864-5671 ext. 214",
@@ -4619,6 +4815,14 @@
   },
   "saint-bruno": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "saint-cergue": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "saint-gree-di-viola": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "saint-hilaire-du-touvet": {
@@ -4647,6 +4851,10 @@
   },
   "sam-hakusan-ichirino": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "san-bernadino-pian-cales": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "san-vigilio": {
@@ -4713,6 +4921,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "schlick-2000": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "schnalstal": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -4741,6 +4953,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "scistica-zum-zeri": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "scopello-alpe-di-mera": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -4758,6 +4974,10 @@
    "checked": "2026-12-13"
   },
   "serfaus-fiss-ladis": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "serlesbahnen": {
    "country": "AT",
    "checked": "2026-12-13"
   },
@@ -4950,6 +5170,10 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "skiareal-olesnice-v-orlickych-horach": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "skiareal-plesivec": {
    "country": "CZ",
    "checked": "2026-12-13"
@@ -4995,6 +5219,10 @@
    "checked": "2026-11-23"
   },
   "skiwelt-schoneck": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
+  "skizentrum-pfronten": {
    "country": "DE",
    "checked": "2026-12-13"
   },
@@ -5160,6 +5388,10 @@
   },
   "songhua-lake": {
    "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "sonnenbuhl": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "sonnenkopf": {
@@ -5387,6 +5619,10 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "sunnmrsalpane-skiarena-fjellseter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "sunridge": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -5396,6 +5632,10 @@
    "checked": "2026-12-13"
   },
   "super-besse": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "superbagneres": {
    "country": "FR",
    "checked": "2026-12-13"
   },
@@ -5687,6 +5927,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "val-d-aveto": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "val-gardena-groden-gherdeina": {
    "country": "IT",
    "checked": "2026-11-24"
@@ -5822,6 +6066,10 @@
    "label": "Waterville Valley Ski Patrol",
    "source": "https://www.waterville.com/contact-ski-patrol",
    "checked": "2026-11-23"
+  },
+  "weinebene": {
+   "country": "AT",
+   "checked": "2026-12-13"
   },
   "weisee-gletscherwelt": {
    "country": "AT",
@@ -5961,6 +6209,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "wintersport-arena-holzelfingen": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "winterwelt-rehefeld": {
    "country": "DE",
    "checked": "2026-12-13"
@@ -6033,6 +6285,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "zacler-arrakis": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "zadni-telnice": {
    "country": "DE",
    "checked": "2026-12-13"
@@ -6064,6 +6320,14 @@
   },
   "zillertal-arena": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "zoblen-schattwald": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "zoncolan-concolan": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "zuoz": {

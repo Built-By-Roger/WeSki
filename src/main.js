@@ -2,17 +2,24 @@ import '@fontsource-variable/montserrat';
 import '@fontsource-variable/nunito-sans';
 import { Geo, nearestOnLine } from './geo.js';
 import { fetchHeights, fetchCanopy, fetchLandcover } from './heights.js';
-import { sameBuild, gridChanged } from './mapstamp.js';
+import { sameBuild, gridChanged, sharedClosures, takeClosures } from './mapstamp.js';
 import { repairEdges } from './seam.js';
 const noZ16 = new Set();
 import { trailAt, hereNow } from './ontrail.js';
-import { matchProblem, problemsAt, sentByMe } from './reportmatch.js';
+import { matchProblem, problemsAt, sentByMe, reportExtras, replyExtras } from './reportmatch.js';
 import { daySummary, blockedPlaces, contribBody } from './contrib.js';
 import { liftWaits, waitRows, currentWaits, waitJustNow, liftKey } from './waits.js';
 import { Router, suggestMeetingPoint, DIFF_NAMES, TOLERANCE, GRADE_NAMES } from './routing.js';
 import { Guide, Speaker } from './voice.js';
 import { Tracker, LiftSense, computeStats, smoothSpeed, ST } from './tracker.js';
 import { MotionLock } from './motionlock.js';
+import { TEST_TOOLS, savedTestMode, savedSimFree } from './testtools.js';
+import { esc, hexColor, groupCode } from './safetext.js';
+import { avatarSvg } from './riderpic.js';
+import { stepColor, stepLevel, overWarning } from './routesteps.js';
+import { pocketOffered, removePocket } from './pocket.js';
+import { ticksDue } from './ticks.js';
+import { closeDay } from './dayend.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 // The 3D map (three.js) loads when the first mountain opens, not with the start screen.
 let mapCodeP = null;
@@ -35,7 +42,7 @@ import { watchUpdates } from './update.js';
 import { placeTr } from './placenames.js';
 import { watchClearButtons, syncClear, scan as addClearButtons } from './clearfield.js';
 import * as acct from './account.js';
-import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, tidyCache, localDay, planChoices } from './passrules.js';
+import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, tidyCache, localDay, planChoices, graphRequest } from './passrules.js';
 import { say, setBehindInert, escapeAction, pillState, openDialog } from './a11y.js';
 import { FC_SHEETS } from './forecast/sheets.js';
 import { isUprightTablet } from './tablet.js';
@@ -113,15 +120,7 @@ screen.orientation?.lock?.('portrait').catch(() => {});
 fitScreen();
 window.addEventListener('resize', fitScreen);
 window.addEventListener('orientationchange', () => setTimeout(screenTurned, 250));
-// kept for this visit only (a reload keeps it, closing the app ends it)
-// The two testing switches (simulated location, simulate free tier) exist only on the preview and in local
-// development, never on the live site or in the iPhone app (owner, 2026-11-26). The preview build sets VITE_TEST_TOOLS.
-const TEST_TOOLS = import.meta.env.DEV || import.meta.env.VITE_TEST_TOOLS === '1';
-function simFreeSaved() { if (!TEST_TOOLS) return false; try { return sessionStorage.getItem('weski:simFree') === '1'; } catch { return false; } }
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const STALE_S = 120;          // a friend's location older than this is "stale"
-const GROUP_CODE = /^[A-Z2-9]{6}$/;
-const hexColor = (c) => (/^#[0-9a-f]{6}$/i.test(c) ? c : '#ff5a36');
 const PALETTE = ['#ff3b30', '#ff9f0a', '#ffd60a', '#34c759', '#00c7be', '#0a84ff', '#5e5ce6', '#bf5af2', '#ff2d92', '#8e6e53'];
 
 const S = {
@@ -135,8 +134,8 @@ const S = {
   voice: prefs.get('voice', false),        // spoken directions
   closures: new Set(),
   place: null,              // the resort currently open (an entry of PLACES)
-  testMode: TEST_TOOLS && prefs.get('testMode', false),
-  simFree: simFreeSaved(),   // "Simulate free tier": lasts until the app is closed, so a pass never stays hidden by mistake
+  testMode: savedTestMode(prefs),
+  simFree: savedSimFree(),   // "Simulate free tier": lasts until the app is closed, so a pass never stays hidden by mistake
   showFps: prefs.get('showFps', false),
   fps120: prefs.get('fps120', false),
   smooth: prefs.get('smoothEdges', null),   // antialiasing: null = the default (on)
@@ -196,32 +195,6 @@ function toast(msg, ms = 3200) {
   const t = $('#toast');
   t.textContent = msg; t.classList.remove('hidden');
   clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.add('hidden'), ms);
-}
-
-/** Picture of a rider for the avatar picker and member lists (64x64). */
-function avatarSvg(type, color) {
-  color = hexColor(color);
-  const [who, ride] = type.split('-');
-  const girl = who === 'girl', board = ride === 'board';
-  const dark = '#1b2430', skin = '#f2c49b', hair = '#8a4b22';
-  // pose: skier faces forward in a tuck with poles; boarder stands side-on, arms out for balance
-  const snow = `<ellipse cx="32" cy="${board ? 56 : 58}" rx="29" ry="5.500" fill="#eaf2f9"/><ellipse cx="32" cy="${board ? 57.500 : 59.500}" rx="20" ry="2.200" fill="#c9d8e6"/>`;
-  const gear = board
-    ? `<rect x="9" y="50" width="46" height="5.500" rx="2.750" fill="${dark}" transform="rotate(-7 32 53)"/><rect x="13" y="50.800" width="38" height="2.200" rx="1.100" fill="${color}" opacity=".85" transform="rotate(-7 32 53)"/><rect x="22" y="48.500" width="5" height="4" rx="1" fill="#59636e" transform="rotate(-7 32 53)"/><rect x="37" y="48.500" width="5" height="4" rx="1" fill="#59636e" transform="rotate(-7 32 53)"/>`
-    : `<rect x="18" y="52" width="5" height="10" rx="2.500" fill="${dark}" transform="rotate(8 20 57)"/><rect x="41" y="52" width="5" height="10" rx="2.500" fill="${dark}" transform="rotate(-8 44 57)"/><path d="M19 49l-3 9M45 49l3 9" stroke="${dark}" stroke-width="4.500" stroke-linecap="round"/>`;
-  const poles = board ? '' : `<path d="M13 27 9 55M51 27l4 28" stroke="#7a8794" stroke-width="1.600" stroke-linecap="round"/><circle cx="9" cy="54" r="2.300" fill="none" stroke="#7a8794" stroke-width="1.300"/><circle cx="55" cy="54" r="2.300" fill="none" stroke="#7a8794" stroke-width="1.300"/>`;
-  const legs = board
-    ? `<path d="M26 38l-3 11M38 38l3 10" stroke="${dark}" stroke-width="6.500" stroke-linecap="round"/><rect x="19" y="46" width="8" height="5" rx="2" fill="#39424e"/><rect x="38" y="45" width="8" height="5" rx="2" fill="#39424e"/>`
-    : `<path d="M27 38l-6 11M37 38l6 11" stroke="${dark}" stroke-width="6.500" stroke-linecap="round"/><rect x="16" y="46" width="8" height="5" rx="2" fill="#39424e"/><rect x="40" y="46" width="8" height="5" rx="2" fill="#39424e"/>`;
-  const torso = girl
-    ? `<path d="M24 22h16l4 18H20z" fill="${color}"/><path d="M22 34h20" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`
-    : `<rect x="22" y="21" width="20" height="19" rx="5" fill="${color}"/><path d="M32 22v17" stroke="#000" stroke-opacity=".22" stroke-width="1.500"/><rect x="24" y="31" width="6" height="5" rx="1.200" fill="#000" fill-opacity=".18"/>`;
-  const arms = board
-    ? `<path d="M23 25 11 31M41 25l12-3" stroke="${color}" stroke-width="5.500" stroke-linecap="round"/><circle cx="10" cy="31.500" r="3" fill="${dark}"/><circle cx="54" cy="21.500" r="3" fill="${dark}"/>`
-    : `<path d="M23 25l-9 5M41 25l9 5" stroke="${color}" stroke-width="5.500" stroke-linecap="round"/><circle cx="13.500" cy="29" r="3" fill="${dark}"/><circle cx="50.500" cy="29" r="3" fill="${dark}"/>`;
-  const braids = girl ? `<path d="M24.500 15c-4 3-4.500 9-3 14M39.500 15c4 3 4.500 9 3 14" stroke="${hair}" stroke-width="3.400" fill="none" stroke-linecap="round"/><circle cx="21.700" cy="29.500" r="2" fill="${color}"/><circle cx="42.300" cy="29.500" r="2" fill="${color}"/>` : '';
-  const head = `<circle cx="32" cy="13" r="7.500" fill="${skin}"/><path d="M23.800 12.500a8.200 8.200 0 0 1 16.400 0z" fill="${color}"/><path d="M23.800 12.500a8.200 8.200 0 0 1 16.400 0z" fill="#fff" fill-opacity=".35"/><rect x="24.500" y="10.800" width="15" height="5.200" rx="2.600" fill="${dark}"/><rect x="26" y="11.800" width="12" height="3.200" rx="1.600" fill="#6fd3ff"/><path d="M27.500 12.600h4" stroke="#fff" stroke-opacity=".8" stroke-width="1" stroke-linecap="round"/><path d="M29.500 18.300q2.500 1.600 5 0" stroke="#b9774f" stroke-width="1.100" fill="none" stroke-linecap="round"/>${girl ? '' : `<path d="M26 20.500h12" stroke="${dark}" stroke-width="2.200" stroke-linecap="round" opacity=".55"/>`}`;
-  return `<svg viewBox="0 0 64 64">${snow}${poles}${gear}${legs}${braids}${torso}${arms}${head}</svg>`;
 }
 
 // ---------- resorts
@@ -376,10 +349,8 @@ async function fetchSquares(id) {
   } catch { return null; }
 }
 async function fetchGraph(id) {
-  // a group member without a pass gets it through the group, for meeting points
-  // (in headers, not the address, so server logs never hold the group code and member id)
-  const headers = S.group?.code && !acct.hasPass() ? { 'x-group': S.group.code, 'x-member': myId() } : {};
-  const r = await fetch(`/data/${id}/graph.json`, { credentials: 'same-origin', headers });
+  const { url, headers } = graphRequest(id, { pass: acct.hasPass(), group: S.group?.code, member: myId() });
+  const r = await fetch(url, { credentials: 'same-origin', headers });
   if (r.status === 402) return { locked: true };
   if (!r.ok) throw new Error(String(r.status));
   return { graph: await r.json() };
@@ -974,7 +945,7 @@ function startJoinAsk() {
 async function startJoinGo(btn) {
   const code = ($('#f-join').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const err = (t) => { $('#join-err').textContent = t; btn.disabled = false; btn.textContent = 'Join Group'; };
-  if (!GROUP_CODE.test(code)) return err('A group code is 6 letters and numbers.');
+  if (!groupCode(code)) return err('A group code is 6 letters and numbers.');
   btn.disabled = true; btn.textContent = 'Finding the group…';
   let info;
   try {
@@ -1082,20 +1053,16 @@ async function leaveResort(save) {
     S.group = null; S.sharing = false; prefs.set('group', null);
     S.map.setFriends([]); S.map.setMeet(null);
   }
-  if (S.session) {
-    if (save) await endSession('Ski day saved.');
-    else {
+  await closeDay(S, save, {
+    end: () => endSession('Ski day saved.'),
+    discard: async () => {
       const id = S.session.id;
       S.session = null; S.tracker = null;
       releaseWake();
       try { await sessions.del(id); } catch { /* nothing stored yet */ }
       toast('Left without saving this session.');
-    }
-  }
-  // Saving the day restarts the "where I've skied" recorder on this mountain's coordinates: drop it, so the next
-  // mountain starts its own (it would otherwise draw this one's trail far off the map and save it there).
-  S.crumbRec = null;
-  S.historyLoaded = false;
+    },
+  });
   S.loc.stop();
   S.me = null; S.map.setMe(null);
   S.pin = null; S.map.setPin(null);
@@ -1654,8 +1621,8 @@ function tracksCard() {
 function myId() { return S.group?.client?.id || S.profile.id; }
 
 async function joinGroup(code, sharing = false, silent = false) {
-  code = String(code ?? '').toUpperCase().trim();
-  if (!GROUP_CODE.test(code)) { if (!silent) toast('A group code is 6 letters and numbers.'); return; }
+  code = groupCode(code);
+  if (!code) { if (!silent) toast('A group code is 6 letters and numbers.'); return; }
   if (S.group) S.group.client.stop();
   const g = (S.group = { code, state: null, status: 'connecting', client: null });
   S.sharing = sharing;
@@ -1667,11 +1634,11 @@ async function joinGroup(code, sharing = false, silent = false) {
       if (first && st.resort && st.resort !== S.place.id && placeById(st.resort)?.available) offerGroupMountain(g.code, placeById(st.resort));
       if (first) {
         startSession('group');
-        if (S.closures.size && !st.closures.length) g.client.setClosures([...S.closures], S.resort.build);
+        if (S.closures.size && !st.closures.length) g.client.setClosures(...sharedClosures(S.closures, S.resort));
         if (!silent) toast(`Joined group ${code}`);
       }
       // shared closures are run numbers: taken only when they were marked on this phone's build of the map
-      if (sameBuild(S.resort, { build: st.closuresBuild }) && st.closures.join() !== [...S.closures].sort().join() && !(first && S.closures.size && !st.closures.length)) setClosures(new Set(st.closures), false);
+      if (takeClosures(S.resort, st, S.closures, first)) setClosures(new Set(st.closures), false);
       syncFriends();
       if (S.nav) recalcNav();
       renderChrome();
@@ -1759,7 +1726,7 @@ function setClosures(set, share = true) {
   S.closures = set;
   prefs.set(pkey('closures'), [...set]);
   S.map.setClosures(set);
-  if (share && S.group) S.group.client.setClosures([...set], S.resort.build);
+  if (share && S.group) S.group.client.setClosures(...sharedClosures(set, S.resort));
   if (S.nav) recalcNav(true);
 }
 
@@ -1861,7 +1828,7 @@ function recalcNav(force = false) {
         const changed = !!nav.route && !(`|${sig(nav.route)}`).endsWith(`|${sig(r)}`);
         if (changed) { nav.fresh = true; nav.rerouted = true; if (!force) toast(f ? `Rerouted — ${f.name} or you moved` : 'Rerouted'); }
         nav.route = r;
-        nav.over = overWarning(r);
+        nav.over = overWarning(S.resort, r, S.maxDiff, fmtDist);
         recordRoute(dest.name, r);
         const left = Math.hypot(S.me.x - dest.x, S.me.y - dest.y);
         nav.arrived = left < 30;
@@ -1916,7 +1883,7 @@ document.addEventListener('pointerdown', () => { if (S.voice) speaker.unlock(); 
 /** Pocket mode (website only; the iPhone app leaves it out, owner 2026-11-26): a black, touch-proof screen that keeps
  *  the phone awake so tracking, GPS and voice keep going in a pocket. Press and hold for 1.5 s to unlock. True on the
  *  website, false in the store apps, which keep tracking with the phone locked (so their screen-on notes are left out). */
-const POCKET = !globalThis.Capacitor?.isNativePlatform?.();
+const POCKET = pocketOffered();
 function setPocket(on) {
   const el = $('#pocket');
   if (!el) return;
@@ -1925,7 +1892,7 @@ function setPocket(on) {
 }
 {
   const el = document.getElementById('pocket');
-  if (!POCKET) { el?.remove(); document.querySelector('#fabs [data-act="pocket"]')?.remove(); }
+  if (!POCKET) removePocket(document);
   else if (el) {
     let hold = null;
     const end = () => { clearTimeout(hold); el.classList.remove('holding'); };
@@ -2011,26 +1978,6 @@ function mlockSpeed() {
     } else if (e.key === 'ArrowLeft' || e.key === 'Home') { e.preventDefault(); place(0, true); }
   });
   knob.addEventListener('blur', () => { if (!drag) place(0, true); });
-}
-
-/** Warning text when a route has to use trails above the skier's chosen maximum. */
-function overWarning(r) {
-  if (!r.over.length) return null;
-  const names = [...new Set(r.over.map((s) => `${s.name} (${stepLevel(s)})`))];
-  const dist = fmtDist(r.over.reduce((n, s) => n + s.dist, 0)), lim = levelName(S.resort, S.maxDiff);
-  const later = r.over.filter((s, i) => !(r.overNow && s === r.steps[0]));
-  if (r.overNow && !later.length) return { title: `You're on a trail above your ${lim} limit`, text: `This route gets you off ${names.join(', ')} the quickest way (${dist}), then stays within your limit.` };
-  if (r.overNow) return { title: `Above your ${lim} limit`, text: `You're on a harder trail now, and there is no other way from here: ${dist} on ${names.join(', ')}. Take it slow or ask patrol for help.` };
-  return { title: `No ${lim}-only way there`, text: `The only route includes ${dist} above your limit: ${names.join(', ')}. Everything else stays within it.` };
-}
-
-/** The level a ski step counts as against the limit, in words: a blue-black run says so (it counts above a blue
- *  limit), and a run whose rating is a guess says the rating is unconfirmed (it counts one level harder). */
-function stepLevel(s) {
-  const tr = S.resort.trails[s.ref], sc = scheme(S.resort), name = tr ? sc.names[cls(S.resort, tr)] : levelName(S.resort, s.d);
-  if (tr?.bb && sc.id === 'us' && s.d < 3) return `${name} / ${sc.names[s.d + 1]}`;
-  if (tr?.u) return t('{0}, rating unconfirmed', name);
-  return name;
 }
 
 function recordRoute(name, r) {
@@ -2205,8 +2152,7 @@ function renderChrome() {
 }
 
 function stepIcon(s) {
-  const bg = s.kind === 'ski' ? runColor(S.resort, s) : s.kind === 'lift' ? COLORS.lift : s.kind === 'up' || s.kind === 'cross' ? '#b2610a' : s.kind === 'walk' || s.kind === 'offwalk' ? '#b2610a' : '#59636e';
-  return `<span class="ico step-ico" style="background:${bg};width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;color:#fff;font-weight:800;flex:none">${s.kind === 'ski' ? runSym(S.resort, s)[0] : s.kind === 'lift' ? '↑' : s.kind === 'up' ? '⇡' : s.kind === 'cross' ? '⇢' : 'W'}</span>`;
+  return `<span class="ico step-ico" style="background:${s.kind === 'ski' ? runColor(S.resort, s) : stepColor(s.kind)};width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;color:#fff;font-weight:800;flex:none">${s.kind === 'ski' ? runSym(S.resort, s)[0] : s.kind === 'lift' ? '↑' : s.kind === 'up' ? '⇡' : s.kind === 'cross' ? '⇢' : 'W'}</span>`;
 }
 function stepText(s, lower) {
   const d = fmtDist(s.dist);
@@ -2762,22 +2708,15 @@ function sheetPrivacy() {
     <button class="btn alt" data-act="tab" data-tab="more">Back to More</button>`];
 }
 
-/** What a report adds to help the server judge it (#112, docs/PRIVACY_DATA.md): a random id made once per install
- *  (never tied to an account, gone when the app is removed), how far this phone's own GPS fix was from the spot (a
- *  distance only, and only from a fix under 10 minutes old), the run's number on this map, and the spot's lat/lon. */
-function reportExtras(p, on) {
+/** What reportExtras (src/reportmatch.js) works from: a random id made once per install (never tied to an account, gone
+ *  when the app is removed), this phone's own position, and the map on screen. */
+function extrasContext() {
   let dev = prefs.get('installId', null);
   if (!/^[0-9a-f]{32}$/.test(dev || '')) {
     dev = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
     prefs.set('installId', dev);
   }
-  const out = { dev };
-  const me = S.me;
-  // a simulated position (Appearance & advanced) says nothing about where the reporter is
-  if (me && !S.testMode && me.inBounds && Number.isFinite(me.x) && Date.now() - (me.t || 0) < 600000) out.near = Math.round(Math.hypot(me.x - p.x, me.y - p.y) / 10) * 10;
-  if (on && Number.isInteger(on.t.id)) Object.assign(out, { run: on.t.id, build: S.resort.build });
-  try { const [lat, lon] = S.geo.toLatLon(p.x, p.y); if (Number.isFinite(lat) && Number.isFinite(lon)) Object.assign(out, { lat, lon }); } catch { /* no projection */ }
-  return out;
+  return { dev, me: S.me, simulated: S.testMode, build: S.resort.build, toLatLon: (x, y) => S.geo.toLatLon(x, y) };
 }
 
 const REPORT_KINDS = [['missing', 'A run or lift is missing'], ['not_real', 'This run does not exist'], ['wrong_rating', 'Wrong rating'], ['wrong_place', 'Drawn in the wrong place'], ['closed_for_good', 'Closed for good'], ['wrong_name', 'The name is wrong'], ['no_connection', 'Runs or lifts don’t connect here'], ['other', 'Something else']];
@@ -3165,7 +3104,7 @@ function memberSafety(f) {
 function sheetSteps() {
   const r = S.nav?.route;
   if (!r) return ['Directions', '<p class="sub">No route.</p>', true];
-  return [`To ${S.nav.name}`, `<p class="sub">${fmtDur(r.time)} · ${fmtDist(r.dist)} · your limit: ${levelName(S.resort, S.maxDiff)}</p>${S.nav.over ? `<div class="card bad"><b>⚠ ${esc(S.nav.over.title)}</b><br>${esc(S.nav.over.text)}</div>` : ''}<div class="card">${r.steps.map((s) => `<div class="step">${stepIcon(s)}<div><b>${stepText(s)}</b><div class="sub">${fmtDist(s.dist)} · ${fmtDur(s.time)}${s.kind === 'ski' ? ` · ${esc(stepLevel(s))}` : ''}${s.climb >= 1 ? ` · ${fmtVert(s.climb)} climb` : ''}${s.grade >= 0 ? ` · ${GRADE_NAMES[s.grade]}` : s.kind === 'cross' ? ' · level or downhill' : s.kind === 'offwalk' ? ' · on foot, off the trails' : ''}${s.over ? ' · <b class="danger-ink">⚠ above your limit</b>' : ''}${liftNote(s)}</div></div></div>`).join('')}</div><p class="note">Routes use mapped trails, lifts and walking links, plus short climbs and cut-acrosses allowed by your uphill tolerance (${TOLERANCE[S.uphill].label}, set in More). A cut-across is judged from the terrain only: the app cannot see trees, ropes or signs, so look before you go. Times are estimates.</p>`];
+  return [`To ${S.nav.name}`, `<p class="sub">${fmtDur(r.time)} · ${fmtDist(r.dist)} · your limit: ${levelName(S.resort, S.maxDiff)}</p>${S.nav.over ? `<div class="card bad"><b>⚠ ${esc(S.nav.over.title)}</b><br>${esc(S.nav.over.text)}</div>` : ''}<div class="card">${r.steps.map((s) => `<div class="step">${stepIcon(s)}<div><b>${stepText(s)}</b><div class="sub">${fmtDist(s.dist)} · ${fmtDur(s.time)}${s.kind === 'ski' ? ` · ${esc(stepLevel(S.resort, s))}` : ''}${s.climb >= 1 ? ` · ${fmtVert(s.climb)} climb` : ''}${s.grade >= 0 ? ` · ${GRADE_NAMES[s.grade]}` : s.kind === 'cross' ? ' · level or downhill' : s.kind === 'offwalk' ? ' · on foot, off the trails' : ''}${s.over ? ' · <b class="danger-ink">⚠ above your limit</b>' : ''}${liftNote(s)}</div></div></div>`).join('')}</div><p class="note">Routes use mapped trails, lifts and walking links, plus short climbs and cut-acrosses allowed by your uphill tolerance (${TOLERANCE[S.uphill].label}, set in More). A cut-across is judged from the terrain only: the app cannot see trees, ropes or signs, so look before you go. Times are estimates.</p>`];
 }
 
 // ---------- weather
@@ -3687,7 +3626,7 @@ async function onClick(e) {
       const tg = reportTarget(p), kind = S.reportKind || 'wrong_place';
       if (kind === 'wrong_rating' && !Number.isInteger(S.reportShould)) { toast(t('Choose what the rating should be.')); break; }
       b.disabled = true;
-      const body = { resort: S.place.id, kind, x: p.x, y: p.y, ref: tg.ref, name: tg.name, text: $('#f-report').value || '', ...reportExtras(p, tg.on) };
+      const body = { resort: S.place.id, kind, x: p.x, y: p.y, ref: tg.ref, name: tg.name, text: $('#f-report').value || '', ...reportExtras(p, tg.on, extrasContext()) };
       if (kind === 'wrong_rating') Object.assign(body, { should: S.reportShould, scale: ratingChoices().scale });
       const r = await fetch('/api/reports', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
       toast(r?.ok ? 'Thank you. The report was sent.' : r?.status === 429 ? 'Too many reports today. Try again tomorrow.' : 'Could not send. Check your connection.');
@@ -3702,8 +3641,7 @@ async function onClick(e) {
       const tg = reportTarget(p), known = problemsAt(knownProblems(), { ref: tg.ref, name: tg.name, x: p.x, y: p.y });
       if (!known.length) break;
       b.disabled = true;
-      const extras = reportExtras(p, tg.on);
-      delete extras.run;   // a reply carries no run number
+      const extras = replyExtras(p, tg.on, extrasContext());
       const sent = await Promise.all(known.map((k) => fetch('/api/reports', { method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ resort: S.place.id, kind: d.v, about: k.kind, x: p.x, y: p.y, ref: tg.ref, name: tg.name, ...extras }) }).catch(() => null)));
       const ok = sent.some((r) => r?.ok);
@@ -3833,21 +3771,19 @@ let ticks = 0;
 function tick() {
   ticks++;
   // hidden (another app in front, screen off): only what tracking, directions and saving need keeps running (#327)
-  const shown = document.visibilityState === 'visible';
+  const shown = document.visibilityState === 'visible', due = ticksDue(ticks, shown, !!S.nav);
   if (S.group?.state) {
     syncFriends();
     if (shown) refreshGroupSheet();
     if (shown && S.sheet === 'place' && S.sheetArg?.type === 'friend') renderSheet();
-    if (S.nav?.target.type === 'friend' && ticks % 5 === 0) recalcNav(true);
+    if (S.nav?.target.type === 'friend' && due.friendRoute) recalcNav(true);
   }
-  if (S.session && ticks % 20 === 0) autosave();
-  if (S.crumbRec && ticks % 30 === 0) saveTracks(true);
+  if (S.session && due.autosave) autosave();
+  if (S.crumbRec && due.saveTracks) saveTracks(true);
   if (S.mlock?.stale(Date.now())) setMotionLock(false);
-  // keep above the return: the phone build adds the background-GPS switch to renderChrome (ios-beta/prepare.mjs)
-  if (ticks % 5 === 0) renderChrome();
-  if (!shown) return;
-  if (S.crumbsOn && (S.tracker || S.crumbRec) && ticks % 4 === 0) showTracks();
+  if (due.chrome) renderChrome();
+  if (S.crumbsOn && (S.tracker || S.crumbRec) && due.drawTracks) showTracks();
   // live lift waits: fresh every 3 minutes while the app is in front (sooner while following directions)
-  if (S.place && S.resort && ticks % (S.nav ? 90 : 180) === 0) loadWaits(S.place.id).catch(() => {});
-  if (S.sheet === 'track' && S.tracker) renderTrackLive();
+  if (S.place && S.resort && due.waits) loadWaits(S.place.id).catch(() => {});
+  if (shown && S.sheet === 'track' && S.tracker) renderTrackLive();
 }

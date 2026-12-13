@@ -1,0 +1,36 @@
+{
+ "id": "skiareal-kamenec",
+ "name": "Skiareál Kamenec",
+ "region": "Liberec, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/4140202",
+ "include_ways": [
+  91154866,
+  91154871
+ ],
+ "osm_bbox": [
+  15.4129,
+  50.6909,
+  15.4273,
+  50.7039
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "69b1e3b095418695c76caa6b2d9c093b55fe969a",
+  "cc": "CZ",
+  "runs": 7,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "14164",
+  "web": "https://www.skikamenec.cz/uvod-kamenec/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

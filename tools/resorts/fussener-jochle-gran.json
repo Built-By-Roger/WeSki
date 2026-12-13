@@ -1,0 +1,40 @@
+{
+ "id": "fussener-jochle-gran",
+ "name": "Füssener Jöchle-Grän",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/539446463",
+ "include_ways": [
+  24740887,
+  47013590,
+  47013592,
+  47013597,
+  604630167
+ ],
+ "osm_bbox": [
+  10.5526,
+  47.4969,
+  10.6056,
+  47.5196
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fc58eb887a217a23762a87748b44f8fea3e6455d",
+  "cc": "AT",
+  "runs": 13,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "17145",
+  "web": "https://www.tannheimertal.com/"
+ },
+ "area_name": "Füssener Jöchle-Grän",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

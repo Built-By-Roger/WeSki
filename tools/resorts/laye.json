@@ -1,0 +1,42 @@
+{
+ "id": "laye",
+ "name": "Laye",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/1137687339",
+ "include_ways": [
+  50306476,
+  50306478,
+  50306481,
+  50306484,
+  277407132,
+  277407133,
+  1011244788
+ ],
+ "osm_bbox": [
+  6.0464,
+  44.6253,
+  6.0766,
+  44.6473
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "a9a0fbc41578496010d1edbdb75ec0170af202c8",
+  "cc": "FR",
+  "runs": 15,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "681",
+  "web": "https://www.champsaur-valgaudemar.com/hiver/ski-et-neige/les-stations/laye/"
+ },
+ "area_name": "Laye",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

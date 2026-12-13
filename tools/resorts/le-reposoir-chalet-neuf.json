@@ -1,0 +1,37 @@
+{
+ "id": "le-reposoir-chalet-neuf",
+ "name": "Le Reposoir Chalet Neuf",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/1485685609",
+ "include_ways": [
+  243287993
+ ],
+ "osm_bbox": [
+  6.495,
+  45.9994,
+  6.5128,
+  46.0134
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "7036b9fe238261d7e99de4b4c318a6221e80a537",
+  "cc": "FR",
+  "runs": 6,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Le Reposoir Chalet Neuf",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}
