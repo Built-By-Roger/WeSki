@@ -137,6 +137,7 @@
   "fairmont-hot-springs",
   "fernie-alpine",
   "fox-hill",
+  "gala-yuzawa-snow",
   "galibier-thabor",
   "garceau",
   "geto-kogen",
@@ -170,6 +171,7 @@
   "hudson-bay-mountain",
   "hunter-mountain",
   "hyland-hills",
+  "ishiuchi-maruyama",
   "jack-frost-mountain",
   "jackson-creek-summit",
   "jackson-hole",
@@ -185,6 +187,7 @@
   "kissing-bridge",
   "kitzski",
   "la-clusaz",
+  "la-parva",
   "la-plagne",
   "la-rosiere",
   "la-thuile",
@@ -250,6 +253,7 @@
   "mount-abram",
   "mount-ashland",
   "mount-bohemia",
+  "mount-buller",
   "mount-gull",
   "mount-kato",
   "mount-lemmon-valley",
@@ -452,7 +456,9 @@
   "woods-valley",
   "woodward",
   "yawgoo-valley",
+  "yongpyong",
   "zermatt",
+  "zieleniec",
   "zillertal-arena"
  ]
 }

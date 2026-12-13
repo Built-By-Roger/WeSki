@@ -73,6 +73,97 @@
     "label": "European emergency number (also mountain rescue)",
     "tel": "112"
    }
+  ],
+  "SK": [
+   {
+    "phone": "112",
+    "label": "European emergency number (also mountain rescue)",
+    "tel": "112"
+   }
+  ],
+  "CZ": [
+   {
+    "phone": "112",
+    "label": "European emergency number (also mountain rescue)",
+    "tel": "112"
+   }
+  ],
+  "PL": [
+   {
+    "phone": "112",
+    "label": "European emergency number (also mountain rescue)",
+    "tel": "112"
+   }
+  ],
+  "NO": [
+   {
+    "phone": "113",
+    "label": "Ambulance (medical emergency)",
+    "tel": "113"
+   },
+   {
+    "phone": "112",
+    "label": "Police",
+    "tel": "112"
+   },
+   {
+    "phone": "110",
+    "label": "Fire",
+    "tel": "110"
+   }
+  ],
+  "AU": [
+   {
+    "phone": "000",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "000"
+   }
+  ],
+  "CL": [
+   {
+    "phone": "131",
+    "label": "Ambulance",
+    "tel": "131"
+   },
+   {
+    "phone": "133",
+    "label": "Police (Carabineros)",
+    "tel": "133"
+   },
+   {
+    "phone": "132",
+    "label": "Fire",
+    "tel": "132"
+   }
+  ],
+  "KR": [
+   {
+    "phone": "119",
+    "label": "Fire and ambulance",
+    "tel": "119"
+   },
+   {
+    "phone": "112",
+    "label": "Police",
+    "tel": "112"
+   }
+  ],
+  "CN": [
+   {
+    "phone": "120",
+    "label": "Ambulance",
+    "tel": "120"
+   },
+   {
+    "phone": "110",
+    "label": "Police",
+    "tel": "110"
+   },
+   {
+    "phone": "119",
+    "label": "Fire",
+    "tel": "119"
+   }
   ]
  },
  "resorts": {
@@ -761,6 +852,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "gala-yuzawa-snow": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "galibier-thabor": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -918,6 +1013,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "ishiuchi-maruyama": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "jack-frost-mountain": {
    "country": "US",
    "phone": "570-443-4708",
@@ -1009,6 +1108,10 @@
   },
   "la-clusaz": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "la-parva": {
+   "country": "CL",
    "checked": "2026-12-13"
   },
   "la-plagne": {
@@ -1322,6 +1425,10 @@
   },
   "mount-bohemia": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "mount-buller": {
+   "country": "AU",
    "checked": "2026-12-13"
   },
   "mount-gull": {
@@ -2376,6 +2483,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "yongpyong": {
+   "country": "KR",
+   "checked": "2026-12-13"
+  },
   "zermatt": {
    "country": "CH",
    "phone": "144",
@@ -2384,6 +2495,10 @@
    "source": "https://www.zermatt.swiss/en/info/emergency-numbers",
    "note": "On the Italian side (Cervinia), 112 works too.",
    "checked": "2026-11-23"
+  },
+  "zieleniec": {
+   "country": "PL",
+   "checked": "2026-12-13"
   },
   "zillertal-arena": {
    "country": "AT",

@@ -351,7 +351,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -604,7 +604,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1172,7 +1172,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1655,7 +1655,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1676,7 +1676,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -2866,6 +2866,27 @@
   ]
  },
  {
+  "id": "gala-yuzawa-snow",
+  "name": "\u30ac\u30fc\u30e9\u6e6f\u6ca2\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8, Gala Yuzawa Snow",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.94394,
+  "lon": 138.76937,
+  "baseLat": 36.95112,
+  "baseLon": 138.79928,
+  "top": 1178,
+  "base": 350,
+  "trails": 19,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 494204,
+  "checked": false,
+  "ext": [
+   3612,
+   3402
+  ]
+ },
+ {
   "id": "galibier-thabor",
   "name": "Galibier-Thabor",
   "region": "Savoie, France",
@@ -3089,7 +3110,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3153,7 +3174,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -3280,7 +3301,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -3559,6 +3580,27 @@
   "ext": [
    1204,
    1666
+  ]
+ },
+ {
+  "id": "ishiuchi-maruyama",
+  "name": "\u77f3\u6253\u4e38\u5c71\u30b9\u30ad\u30fc\u5834, Ishiuchi Maruyama",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.96175,
+  "lon": 138.78276,
+  "baseLat": 36.97853,
+  "baseLon": 138.80259,
+  "top": 914,
+  "base": 258,
+  "trails": 18,
+  "lifts": 14,
+  "zones": false,
+  "bytes": 469543,
+  "checked": false,
+  "ext": [
+   2814,
+   3122
   ]
  },
  {
@@ -3898,6 +3940,28 @@
   "ext": [
    8778,
    6958
+  ]
+ },
+ {
+  "id": "la-parva",
+  "name": "La Parva",
+  "region": "Metropolitana, Chile",
+  "tz": "America/Santiago",
+  "lat": -33.31339,
+  "lon": -70.26433,
+  "baseLat": -33.33296,
+  "baseLon": -70.28894,
+  "top": 3759,
+  "base": 2761,
+  "trails": 55,
+  "lifts": 15,
+  "zones": false,
+  "bytes": 500494,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4340,
+   3864
   ]
  },
  {
@@ -5140,7 +5204,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -5271,6 +5335,28 @@
   "ext": [
    2786,
    2044
+  ]
+ },
+ {
+  "id": "mount-buller",
+  "name": "Mount Buller",
+  "region": "Victoria, Australia",
+  "tz": "Australia/Melbourne",
+  "lat": -37.14469,
+  "lon": 146.42493,
+  "baseLat": -37.15436,
+  "baseLon": 146.43792,
+  "top": 1785,
+  "base": 1399,
+  "trails": 89,
+  "lifts": 21,
+  "zones": true,
+  "bytes": 719650,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3682,
+   3402
   ]
  },
  {
@@ -6495,7 +6581,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -7213,7 +7299,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -9025,7 +9111,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -9539,6 +9625,28 @@
   ]
  },
  {
+  "id": "yongpyong",
+  "name": "\uc6a9\ud3c9\ub9ac\uc870\ud2b8, Yongpyong",
+  "region": "Kangwon-Do, South Korea",
+  "tz": "Asia/Seoul",
+  "lat": 37.61191,
+  "lon": 128.67188,
+  "baseLat": 37.64439,
+  "baseLon": 128.68063,
+  "top": 1438,
+  "base": 755,
+  "trails": 22,
+  "lifts": 12,
+  "zones": false,
+  "bytes": 561840,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3486,
+   4564
+  ]
+ },
+ {
   "id": "zermatt",
   "name": "Zermatt \u2013 Cervinia",
   "region": "Valais, Switzerland / Aosta Valley, Italy",
@@ -9557,6 +9665,28 @@
   "ext": [
    15548,
    18226
+  ]
+ },
+ {
+  "id": "zieleniec",
+  "name": "Zieleniec",
+  "region": "dolnoslaskie, Poland",
+  "tz": "Europe/Warsaw",
+  "lat": 50.33187,
+  "lon": 16.38156,
+  "baseLat": 50.34196,
+  "baseLon": 16.38968,
+  "top": 1018,
+  "base": 793,
+  "trails": 22,
+  "lifts": 33,
+  "zones": true,
+  "bytes": 554753,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2422,
+   3346
   ]
  },
  {
