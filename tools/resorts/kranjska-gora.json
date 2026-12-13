@@ -1,0 +1,58 @@
+{
+ "id": "kranjska-gora",
+ "name": "Kranjska Gora",
+ "region": "Upper Carniola, Slovenia",
+ "tz": "Europe/Ljubljana",
+ "auto": true,
+ "area_osm": "way/477747650",
+ "include_ways": [
+  36732459,
+  36732526,
+  49774004,
+  53570158,
+  53570159,
+  53570160,
+  53570161,
+  53570170,
+  148897529,
+  332883856,
+  332883859,
+  373928633,
+  373928777,
+  373928817,
+  373928824,
+  451561255,
+  554266611
+ ],
+ "osm_bbox": [
+  13.6825,
+  46.4424,
+  13.7927,
+  46.4996
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "66d7172b6f16d747817d3232b04205ea449b416a",
+  "cc": "SI",
+  "runs": 63,
+  "lifts": 17,
+  "rated": 1.0,
+  "skimap": "1968",
+  "web": "https://ski-kranjska-gora.com"
+ },
+ "area_name": "Kranjska Gora",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Slatna"
+ ],
+ "isolated_notes": {
+  "Slatna": "rule: not joined to the rest of the lifts on the map"
+ }
+}
