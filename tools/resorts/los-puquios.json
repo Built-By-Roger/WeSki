@@ -1,0 +1,41 @@
+{
+ "id": "los-puquios",
+ "name": "Los Puquios",
+ "region": "Mendoza, Argentina",
+ "tz": "America/Argentina/Mendoza",
+ "auto": true,
+ "area_osm": "way/934289257",
+ "include_ways": [
+  259083158,
+  259083159,
+  259083574,
+  688978004,
+  688978007,
+  688978008
+ ],
+ "osm_bbox": [
+  -69.8968,
+  -32.8298,
+  -69.8762,
+  -32.818
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "b191ad3b9503c22642fed6a2915318e32fd83f10",
+  "cc": "AR",
+  "runs": 14,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "2811",
+  "web": "https://puquios.com.ar/"
+ },
+ "area_name": "Los Puquios",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

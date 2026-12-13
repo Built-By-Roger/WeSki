@@ -1,0 +1,39 @@
+{
+ "id": "sapporo-kokusai-skiing",
+ "name": "札幌国際スキー場, Sapporo Kokusai Skiing",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/672881398",
+ "include_ways": [
+  279650750,
+  279650752,
+  279650753,
+  1084139721
+ ],
+ "osm_bbox": [
+  141.0533,
+  43.0645,
+  141.0874,
+  43.0815
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "66f718e6fcc754c77dd64cb9392123d73e9e8753",
+  "cc": "JP",
+  "runs": 20,
+  "lifts": 4,
+  "rated": 0.9,
+  "skimap": "1305",
+  "web": "https://www.sapporo-kokusai.jp/"
+ },
+ "area_name": "札幌国際スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -961,6 +961,10 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
+  "bike-spicak": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "bittersweet": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1433,6 +1437,10 @@
   "cypress-mountain": {
    "country": "CA",
    "checked": "2026-11-24"
+  },
+  "czarna-gora": {
+   "country": "PL",
+   "checked": "2026-12-13"
   },
   "dagmar": {
    "country": "CA",
@@ -1971,6 +1979,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "kamui-links": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "kandatsu-kogen-kandatsu-kogen-suki-ba": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2098,6 +2110,10 @@
   },
   "kronplatz-plan-de-corones-kronplatz-plan": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "kungsberget": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "kusatsu-onsen": {
@@ -2263,6 +2279,10 @@
    "label": "Loon Ski Patrol (winter)",
    "source": "https://help.loonmtn.com/s/article/How-to-contact-First-Aid",
    "checked": "2026-11-23"
+  },
+  "los-puquios": {
+   "country": "AR",
+   "checked": "2026-12-13"
   },
   "lost-trail": {
    "country": "US",
@@ -3193,6 +3213,10 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "sahoro": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "saint-bruno": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -3212,6 +3236,10 @@
   "santa-fe-santa-fe-q38555": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "sapporo-kokusai-skiing": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "sapporo-teine": {
    "country": "JP",
@@ -3323,6 +3351,10 @@
   },
   "shymbulak": {
    "country": "KZ",
+   "checked": "2026-12-13"
+  },
+  "siarena-vibe-park": {
+   "country": "HU",
    "checked": "2026-12-13"
   },
   "sierra-at-tahoe": {
@@ -3777,6 +3809,10 @@
   },
   "the-mountain-top-at-grand-geneva-spa": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "thredbo": {
+   "country": "AU",
    "checked": "2026-12-13"
   },
   "three-summits": {
