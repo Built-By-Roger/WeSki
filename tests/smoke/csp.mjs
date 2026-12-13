@@ -87,8 +87,9 @@ try {
     const url = r.url(), status = r.status();
     if (status < 400) return;
     if (isOutside(url)) {
-      // "not found" and the like for the library or the style: the address in src/forecast/pinmap.js is wrong, no outage
-      const wrongAddress = status < 500 && ![408, 429].includes(status) && (url.startsWith(new URL('.', STYLE_URL).href) || new URL(url).host === PIN_HOSTS[0]);
+      // "not found" or "gone" for the library or the style: the address in src/forecast/pinmap.js is wrong. Any other
+      // refusal (403, 429) can be the outside server turning this machine away
+      const wrongAddress = [404, 410].includes(status) && (url.startsWith(new URL('.', STYLE_URL).href) || new URL(url).host === PIN_HOSTS[0]);
       if (wrongAddress) problems.push(`HTTP ${status} for an address the pin map needs: ${url}`);
       else outsideFailed(url, `HTTP ${status}`);
     // only Jay Peak's map files are in git: the other mountains' are not in a plain build
