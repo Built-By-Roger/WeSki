@@ -1,0 +1,39 @@
+{
+ "id": "hachimantai-panorama-are",
+ "name": "八幡平リゾート パノラマスキー場, Hachimantai Resort Panorama Ski Are",
+ "region": "Iwate Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201572807",
+ "include_ways": [
+  613656069,
+  613656070,
+  613656071,
+  871518223
+ ],
+ "osm_bbox": [
+  140.9702,
+  39.871,
+  140.9853,
+  39.8968
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "db44144dfe03acab5b43db473ed2d16ac528cd69",
+  "cc": "JP",
+  "runs": 11,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "13390",
+  "web": "https://www.hachimantai.co.jp/"
+ },
+ "area_name": "八幡平リゾート パノラマスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
