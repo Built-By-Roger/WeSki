@@ -1,0 +1,41 @@
+{
+ "id": "nub-s-nob",
+ "name": "Nub's Nob",
+ "region": "Michigan, USA",
+ "tz": "America/Detroit",
+ "auto": true,
+ "area_osm": "way/997159129",
+ "include_ways": [
+  216972468,
+  216972472,
+  216972473,
+  216972474,
+  216972475,
+  216972477,
+  216972478,
+  216972479,
+  778607651
+ ],
+ "osm_bbox": [
+  -84.9183,
+  45.4542,
+  -84.8901,
+  45.4813
+ ],
+ "openskimap": {
+  "id": "f6ebfb21468c867abadc111c469ac78676f49933",
+  "cc": "US",
+  "runs": 45,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "406",
+  "web": "https://www.nubsnob.com/"
+ },
+ "area_name": "Nub's Nob",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

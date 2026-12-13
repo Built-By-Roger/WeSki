@@ -1,0 +1,38 @@
+{
+ "id": "timber-ridge",
+ "name": "Timber Ridge",
+ "region": "Michigan, USA",
+ "tz": "America/Detroit",
+ "auto": true,
+ "include_ways": [
+  256914238,
+  256914239,
+  256914240,
+  256914241,
+  256914242,
+  256914243,
+  256914244,
+  256914245,
+  256914246
+ ],
+ "osm_bbox": [
+  -85.7904,
+  42.3872,
+  -85.7772,
+  42.3978
+ ],
+ "openskimap": {
+  "id": "88aae46234778e3ef5271b533273626c80fb788e",
+  "cc": "US",
+  "runs": 22,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "417",
+  "web": "https://www.timberridgeski.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

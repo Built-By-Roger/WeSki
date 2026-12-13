@@ -1,0 +1,39 @@
+{
+ "id": "willamette-pass",
+ "name": "Willamette Pass",
+ "region": "Oregon, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "area_osm": "way/1278124828",
+ "include_ways": [
+  130939384,
+  130939385,
+  130941646,
+  257534255,
+  257534256,
+  257534257
+ ],
+ "osm_bbox": [
+  -122.0451,
+  43.5946,
+  -122.0018,
+  43.6201
+ ],
+ "openskimap": {
+  "id": "926bbb0835ac3d008a9b5a4c718c9dd6c7fcf3d3",
+  "cc": "US",
+  "runs": 32,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "267",
+  "web": "https://www.willamettepass.ski/"
+ },
+ "area_name": "Willamette Pass",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 55%, 10 m national model 45%)",
+ "terrain_res": 10,
+ "terrain_shares": {
+  "1m": 55.3,
+  "10m": 44.7
+ }
+}

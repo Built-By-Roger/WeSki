@@ -1,0 +1,33 @@
+{
+ "id": "cockaigne",
+ "name": "Cockaigne",
+ "region": "New York, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "include_ways": [
+  1334564598,
+  1334564599,
+  1334564600,
+  1334564601
+ ],
+ "osm_bbox": [
+  -79.1781,
+  42.2582,
+  -79.1585,
+  42.2725
+ ],
+ "openskimap": {
+  "id": "6d4898565c7a23de59d7f1cae3676a481d61b3bc",
+  "cc": "US",
+  "runs": 15,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "303",
+  "web": "http://www.cockaigne.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

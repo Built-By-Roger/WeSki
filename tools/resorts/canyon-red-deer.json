@@ -1,0 +1,47 @@
+{
+ "id": "canyon-red-deer",
+ "name": "Canyon (Ski Red Deer)",
+ "region": "Alberta, Canada",
+ "tz": "America/Edmonton",
+ "auto": true,
+ "include_ways": [
+  257975590,
+  257975591,
+  257975592,
+  257975594,
+  1547290956,
+  1547290957
+ ],
+ "osm_bbox": [
+  -113.6968,
+  52.2993,
+  -113.6777,
+  52.3118
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "325910c720614b83bb52a7c378f878a99e3a5292",
+  "cc": "CA",
+  "runs": 31,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "19",
+  "web": "https://canyonski.ca/"
+ },
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 92%, 30 m 8%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 91.6,
+  "30m": 8.4
+ },
+ "isolated_lifts": [
+  "Red T-Bar",
+  "Tubing Carpet"
+ ],
+ "isolated_notes": {
+  "Red T-Bar": "rule: not joined to the rest of the lifts on the map",
+  "Tubing Carpet": "rule: tubing or sledding lift"
+ }
+}

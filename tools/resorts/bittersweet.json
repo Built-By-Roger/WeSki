@@ -1,0 +1,42 @@
+{
+ "id": "bittersweet",
+ "name": "Bittersweet",
+ "region": "Michigan, USA",
+ "tz": "America/Detroit",
+ "auto": true,
+ "area_osm": "way/1249475098",
+ "include_ways": [
+  256914703,
+  256914704,
+  256914705,
+  256914706,
+  256914707,
+  256914708,
+  1252352820,
+  1252352821,
+  1252352822,
+  1252352823
+ ],
+ "osm_bbox": [
+  -85.7689,
+  42.4588,
+  -85.7531,
+  42.4711
+ ],
+ "openskimap": {
+  "id": "522b64094613499a21bfa89236899a408bc5402e",
+  "cc": "US",
+  "runs": 17,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "400",
+  "web": "https://skibittersweet.com/"
+ },
+ "area_name": "Bittersweet",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

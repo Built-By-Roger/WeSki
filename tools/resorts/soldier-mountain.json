@@ -1,0 +1,42 @@
+{
+ "id": "soldier-mountain",
+ "name": "Soldier Mountain",
+ "region": "Idaho, USA",
+ "tz": "America/Boise",
+ "auto": true,
+ "area_osm": "way/1470435942",
+ "include_ways": [
+  341688228,
+  341688229,
+  1213965722
+ ],
+ "osm_bbox": [
+  -114.8719,
+  43.4675,
+  -114.8161,
+  43.5034
+ ],
+ "openskimap": {
+  "id": "6b5d7d129610235541aade75781befaa8dd22622",
+  "cc": "US",
+  "runs": 44,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "485",
+  "web": "https://soldiermountain.com"
+ },
+ "area_name": "Soldier Mountain Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Bird's Eye"
+ ],
+ "isolated_notes": {
+  "Bird's Eye": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "4 runs no lift reaches"
+}

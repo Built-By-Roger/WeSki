@@ -1,0 +1,38 @@
+{
+ "id": "beaver-mountain",
+ "name": "Beaver Mountain",
+ "region": "Utah, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "way/1070694657",
+ "include_ways": [
+  10082611,
+  10082613,
+  10082615,
+  257798052,
+  257798053,
+  1149923677
+ ],
+ "osm_bbox": [
+  -111.5767,
+  41.9421,
+  -111.5281,
+  41.9933
+ ],
+ "openskimap": {
+  "id": "c3bb5fd130638c068edb6cd5198a50f113be4425",
+  "cc": "US",
+  "runs": 55,
+  "lifts": 6,
+  "rated": 0.945,
+  "skimap": "220",
+  "web": "https://www.skithebeav.com/"
+ },
+ "area_name": "Beaver Mountain",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
