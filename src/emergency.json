@@ -715,6 +715,10 @@
    "note": "Also printed as 'Numéro d'urgence domaine skiable' on the 2025-26 piste map (alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf).",
    "checked": "2026-11-24"
   },
+  "alpe-devero": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "alpe-lusia": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -1726,6 +1730,10 @@
    "country": "RU",
    "checked": "2026-12-13"
   },
+  "domobianca": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "dry-hill": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1808,6 +1816,10 @@
   },
   "espace-diamant": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "espot": {
+   "country": "ES",
    "checked": "2026-12-13"
   },
   "estacio-d-esqui-baqueira-beret": {
@@ -3008,6 +3020,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "marmolada": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "marmot-basin": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -3467,6 +3483,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "nebelhorn": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "nesfjellet-alpinsenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -3557,6 +3577,10 @@
   },
   "oc-bjelasnica-zoi-84": {
    "country": "BA",
+   "checked": "2026-12-13"
+  },
+  "ofterschwang-gunzesried": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "oguna-hotaka": {
@@ -3860,6 +3884,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "prali": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "pralognan-la-vanoise": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -4066,6 +4094,10 @@
   },
   "rinerhorn": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "rittner-horn-corno-del-renon": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "rldal-skisenter": {
@@ -5122,6 +5154,10 @@
    "label": "Val Thorens piste service",
    "source": "https://www.valthorens.com/en/ski/securite-secours/",
    "checked": "2026-11-23"
+  },
+  "valberg": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "valcianska-dolina": {
    "country": "SK",

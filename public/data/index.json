@@ -446,6 +446,28 @@
   ]
  },
  {
+  "id": "alpe-devero",
+  "name": "Alpe Devero",
+  "region": "Verbano-Cusio-Ossola, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.29939,
+  "lon": 8.24461,
+  "baseLat": 46.31477,
+  "baseLon": 8.25613,
+  "top": 2199,
+  "base": 1639,
+  "trails": 5,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 259474,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2114,
+   2772
+  ]
+ },
+ {
   "id": "alpe-lusia",
   "name": "Ski Area Alpe Lusia",
   "region": "Trento, Italy",
@@ -5187,6 +5209,28 @@
   ]
  },
  {
+  "id": "domobianca",
+  "name": "Domobianca",
+  "region": "Verbano-Cusio-Ossola, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.09139,
+  "lon": 8.2283,
+  "baseLat": 46.1026,
+  "baseLon": 8.25626,
+  "top": 1840,
+  "base": 1090,
+  "trails": 13,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 353674,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3360,
+   2436
+  ]
+ },
+ {
   "id": "dry-hill",
   "name": "Dry Hill",
   "region": "New York, USA",
@@ -5610,6 +5654,28 @@
   "ext": [
    10604,
    13068
+  ]
+ },
+ {
+  "id": "espot",
+  "name": "Espot",
+  "region": "Lleida, Spain",
+  "tz": "Europe/Madrid",
+  "lat": 42.54301,
+  "lon": 1.06972,
+  "baseLat": 42.56361,
+  "baseLon": 1.09381,
+  "top": 2291,
+  "base": 1511,
+  "trails": 22,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 425036,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3108,
+   3794
   ]
  },
  {
@@ -11533,6 +11599,28 @@
   ]
  },
  {
+  "id": "marmolada",
+  "name": "Marmolada",
+  "region": "Belluno, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.43365,
+  "lon": 11.86238,
+  "baseLat": 46.42767,
+  "baseLon": 11.91076,
+  "top": 3194,
+  "base": 1454,
+  "trails": 9,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 731930,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6258,
+   5236
+  ]
+ },
+ {
   "id": "marmot-basin",
   "name": "Marmot Basin",
   "region": "Alberta, Canada",
@@ -13706,6 +13794,28 @@
   ]
  },
  {
+  "id": "nebelhorn",
+  "name": "Skigebiet Nebelhorn",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.42179,
+  "lon": 10.3426,
+  "baseLat": 47.40479,
+  "baseLon": 10.28576,
+  "top": 2207,
+  "base": 825,
+  "trails": 9,
+  "lifts": 7,
+  "zones": true,
+  "bytes": 581447,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5810,
+   2884
+  ]
+ },
+ {
   "id": "nesfjellet-alpinsenter",
   "name": "Nesfjellet Alpinsenter",
   "region": "Viken, Norway",
@@ -14175,6 +14285,28 @@
   "ext": [
    3304,
    2226
+  ]
+ },
+ {
+  "id": "ofterschwang-gunzesried",
+  "name": "Ofterschwang/\u200bGunzesried",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.49374,
+  "lon": 10.21223,
+  "baseLat": 47.49749,
+  "baseLon": 10.23284,
+  "top": 1403,
+  "base": 883,
+  "trails": 15,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 444414,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2856,
+   3626
   ]
  },
  {
@@ -15570,6 +15702,28 @@
   ]
  },
  {
+  "id": "prali",
+  "name": "Prali",
+  "region": "Turin, Italy",
+  "tz": "Europe/Rome",
+  "lat": 44.8697,
+  "lon": 7.07047,
+  "baseLat": 44.883,
+  "baseLon": 7.04324,
+  "top": 2487,
+  "base": 1479,
+  "trails": 7,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 349791,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3038,
+   2954
+  ]
+ },
+ {
   "id": "pralognan-la-vanoise",
   "name": "Pralognan-la-Vanoise",
   "region": "Savoie, France",
@@ -16630,6 +16784,28 @@
   "ext": [
    3724,
    3808
+  ]
+ },
+ {
+  "id": "rittner-horn-corno-del-renon",
+  "name": "Rittner Horn - Corno del Renon",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.61451,
+  "lon": 11.4611,
+  "baseLat": 46.5766,
+  "baseLon": 11.44591,
+  "top": 2252,
+  "base": 1534,
+  "trails": 10,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 424490,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2436,
+   5292
   ]
  },
  {
@@ -21687,6 +21863,27 @@
   "ext": [
    9522,
    15847
+  ]
+ },
+ {
+  "id": "valberg",
+  "name": "Domaine skiable Valberg",
+  "region": "Alpes-Maritimes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.05824,
+  "lon": 6.93714,
+  "baseLat": 44.08065,
+  "baseLon": 6.95587,
+  "top": 2024,
+  "base": 1500,
+  "trails": 57,
+  "lifts": 25,
+  "zones": true,
+  "bytes": 1391242,
+  "checked": false,
+  "ext": [
+   5894,
+   5936
   ]
  },
  {
