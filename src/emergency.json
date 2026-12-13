@@ -268,6 +268,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "big-rock-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "big-sky": {
    "country": "US",
    "phone": "406-995-5880",
@@ -863,6 +867,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "la-tuque": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "lake-louise": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -886,6 +894,10 @@
    "label": "Le Massif emergency line",
    "source": "https://skimap.org/skimaps/view/45251",
    "checked": "2026-11-23"
+  },
+  "le-valinouet": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "les-arcs": {
    "country": "FR",
@@ -963,6 +975,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "madawaska-mountain": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "magic-mountain": {
    "country": "US",
    "phone": "802-428-3301",
@@ -980,6 +996,10 @@
    "checked": "2026-11-23"
   },
   "manning-park": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "marble-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
   },
@@ -1027,6 +1047,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "mont-grand-fonds-quebec-f5eaf0": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mont-habitant": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1039,6 +1063,10 @@
    "source": "https://skimap.org/skimaps/view/44295",
    "note": "printed beside Patrouille on the resort 2025-26 trail map",
    "checked": "2026-11-24"
+  },
+  "mont-orignal": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "mont-rigaud": {
    "country": "CA",

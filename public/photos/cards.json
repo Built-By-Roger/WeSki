@@ -174,6 +174,11 @@
   "runs": 43,
   "lifts": 10
  },
+ "big-rock-mountain": {
+  "made": "2026-12-13",
+  "runs": 33,
+  "lifts": 4
+ },
  "big-sky": {
   "made": "2026-11-25",
   "runs": 340,
@@ -734,6 +739,11 @@
   "runs": 55,
   "lifts": 19
  },
+ "la-tuque": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 3
+ },
  "lake-louise": {
   "made": "2026-11-25",
   "runs": 161,
@@ -758,6 +768,11 @@
   "made": "2026-11-25",
   "runs": 59,
   "lifts": 9
+ },
+ "le-valinouet": {
+  "made": "2026-12-13",
+  "runs": 34,
+  "lifts": 5
  },
  "les-arcs": {
   "made": "2026-11-25",
@@ -829,6 +844,11 @@
   "runs": 14,
   "lifts": 11
  },
+ "madawaska-mountain": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 2
+ },
  "magic-mountain": {
   "made": "2026-11-25",
   "runs": 52,
@@ -843,6 +863,11 @@
   "made": "2026-12-13",
   "runs": 36,
   "lifts": 5
+ },
+ "marble-mountain": {
+  "made": "2026-12-13",
+  "runs": 41,
+  "lifts": 3
  },
  "marmot-basin": {
   "made": "2026-11-25",
@@ -889,6 +914,11 @@
   "runs": 25,
   "lifts": 5
  },
+ "mont-grand-fonds-quebec-f5eaf0": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 3
+ },
  "mont-habitant": {
   "made": "2026-12-13",
   "runs": 12,
@@ -898,6 +928,11 @@
   "made": "2026-11-25",
   "runs": 59,
   "lifts": 8
+ },
+ "mont-orignal": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 3
  },
  "mont-rigaud": {
   "made": "2026-12-13",

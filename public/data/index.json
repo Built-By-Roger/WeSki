@@ -288,7 +288,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -478,7 +478,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -583,7 +583,7 @@
   "trails": 26,
   "lifts": 6,
   "zones": true,
-  "bytes": 257312,
+  "bytes": 222709,
   "checked": false,
   "ext": [
    1694,
@@ -688,7 +688,7 @@
   "trails": 15,
   "lifts": 6,
   "zones": true,
-  "bytes": 222356,
+  "bytes": 190169,
   "checked": false,
   "ext": [
    1932,
@@ -735,6 +735,27 @@
   "ext": [
    2324,
    1778
+  ]
+ },
+ {
+  "id": "big-rock-mountain",
+  "name": "Big Rock Mountain",
+  "region": "Maine, USA",
+  "tz": "America/New_York",
+  "lat": 46.5258,
+  "lon": -67.81548,
+  "baseLat": 46.52147,
+  "baseLon": -67.82808,
+  "top": 487,
+  "base": 201,
+  "trails": 33,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 201733,
+  "checked": false,
+  "ext": [
+   1988,
+   1694
   ]
  },
  {
@@ -941,7 +962,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -983,7 +1004,7 @@
   "trails": 19,
   "lifts": 4,
   "zones": false,
-  "bytes": 205813,
+  "bytes": 173446,
   "checked": false,
   "ext": [
    1638,
@@ -1382,7 +1403,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1403,7 +1424,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -1445,7 +1466,7 @@
   "trails": 11,
   "lifts": 7,
   "zones": false,
-  "bytes": 176414,
+  "bytes": 150314,
   "checked": false,
   "ext": [
    1372,
@@ -2414,7 +2435,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -2478,7 +2499,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -2520,7 +2541,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -2562,7 +2583,7 @@
   "trails": 21,
   "lifts": 5,
   "zones": false,
-  "bytes": 217527,
+  "bytes": 184044,
   "checked": false,
   "ext": [
    1820,
@@ -2646,7 +2667,7 @@
   "trails": 25,
   "lifts": 7,
   "zones": true,
-  "bytes": 233401,
+  "bytes": 204693,
   "checked": false,
   "ext": [
    1596,
@@ -2984,7 +3005,7 @@
   "trails": 35,
   "lifts": 8,
   "zones": false,
-  "bytes": 352722,
+  "bytes": 307168,
   "checked": false,
   "ext": [
    2184,
@@ -3099,6 +3120,27 @@
   ]
  },
  {
+  "id": "la-tuque",
+  "name": "Ski La Tuque",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 47.42975,
+  "lon": -72.76979,
+  "baseLat": 47.43511,
+  "baseLon": -72.77488,
+  "top": 311,
+  "base": 170,
+  "trails": 15,
+  "lifts": 3,
+  "zones": true,
+  "bytes": 157167,
+  "checked": false,
+  "ext": [
+   1596,
+   1610
+  ]
+ },
+ {
   "id": "lake-louise",
   "name": "Lake Louise",
   "region": "Alberta, Canada",
@@ -3202,6 +3244,27 @@
   "ext": [
    4144,
    2898
+  ]
+ },
+ {
+  "id": "le-valinouet",
+  "name": "Le Valinouet",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 48.64585,
+  "lon": -70.88506,
+  "baseLat": 48.64986,
+  "baseLon": -70.91072,
+  "top": 795,
+  "base": 441,
+  "trails": 34,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 333856,
+  "checked": false,
+  "ext": [
+   3136,
+   2450
   ]
  },
  {
@@ -3499,6 +3562,27 @@
   ]
  },
  {
+  "id": "madawaska-mountain",
+  "name": "Madawaska Mountain",
+  "region": "Ontario, Canada",
+  "tz": "America/Toronto",
+  "lat": 45.42992,
+  "lon": -77.6602,
+  "baseLat": 45.43532,
+  "baseLon": -77.66274,
+  "top": 409,
+  "base": 292,
+  "trails": 17,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 143061,
+  "checked": false,
+  "ext": [
+   1428,
+   1694
+  ]
+ },
+ {
   "id": "magic-mountain",
   "name": "Magic Mountain",
   "region": "Vermont, USA",
@@ -3560,6 +3644,28 @@
   "ext": [
    2506,
    2772
+  ]
+ },
+ {
+  "id": "marble-mountain",
+  "name": "Marble Mountain",
+  "region": "Newfoundland and Labrador, Canada",
+  "tz": "America/St_Johns",
+  "lat": 48.93357,
+  "lon": -57.83273,
+  "baseLat": 48.94748,
+  "baseLon": -57.83244,
+  "top": 471,
+  "base": 20,
+  "trails": 41,
+  "lifts": 3,
+  "zones": true,
+  "bytes": 367972,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3248,
+   2674
   ]
  },
  {
@@ -3725,7 +3831,7 @@
   "trails": 42,
   "lifts": 7,
   "zones": true,
-  "bytes": 400625,
+  "bytes": 356665,
   "checked": false,
   "ext": [
    2492,
@@ -3746,11 +3852,32 @@
   "trails": 25,
   "lifts": 5,
   "zones": true,
-  "bytes": 235022,
+  "bytes": 200553,
   "checked": false,
   "ext": [
    1498,
    1974
+  ]
+ },
+ {
+  "id": "mont-grand-fonds-quebec-f5eaf0",
+  "name": "Mont Grand-Fonds",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 47.77067,
+  "lon": -70.0853,
+  "baseLat": 47.77101,
+  "baseLon": -70.10216,
+  "top": 726,
+  "base": 396,
+  "trails": 14,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 235317,
+  "checked": false,
+  "ext": [
+   2254,
+   2002
   ]
  },
  {
@@ -3793,6 +3920,27 @@
   "ext": [
    3570,
    2646
+  ]
+ },
+ {
+  "id": "mont-orignal",
+  "name": "Mont Orignal",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 46.41134,
+  "lon": -70.59378,
+  "baseLat": 46.41092,
+  "baseLon": -70.58169,
+  "top": 604,
+  "base": 362,
+  "trails": 14,
+  "lifts": 3,
+  "zones": true,
+  "bytes": 182482,
+  "checked": false,
+  "ext": [
+   2072,
+   1484
   ]
  },
  {
@@ -3893,7 +4041,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -3956,7 +4104,7 @@
   "trails": 32,
   "lifts": 5,
   "zones": true,
-  "bytes": 327010,
+  "bytes": 289760,
   "checked": false,
   "ext": [
    1932,
@@ -4103,7 +4251,7 @@
   "trails": 16,
   "lifts": 6,
   "zones": false,
-  "bytes": 182566,
+  "bytes": 153528,
   "checked": false,
   "ext": [
    1274,
@@ -4739,7 +4887,7 @@
   "trails": 13,
   "lifts": 4,
   "zones": true,
-  "bytes": 178715,
+  "bytes": 150565,
   "checked": false,
   "ext": [
    1456,
@@ -4760,7 +4908,7 @@
   "trails": 35,
   "lifts": 6,
   "zones": false,
-  "bytes": 348929,
+  "bytes": 304303,
   "checked": false,
   "ext": [
    1918,
@@ -5014,7 +5162,7 @@
   "trails": 33,
   "lifts": 2,
   "zones": false,
-  "bytes": 295015,
+  "bytes": 253019,
   "checked": false,
   "ext": [
    1946,
@@ -5035,7 +5183,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -5393,7 +5541,7 @@
   "trails": 25,
   "lifts": 3,
   "zones": false,
-  "bytes": 249000,
+  "bytes": 214577,
   "checked": false,
   "ext": [
    1792,
@@ -5499,7 +5647,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -5964,7 +6112,7 @@
   "trails": 35,
   "lifts": 6,
   "zones": true,
-  "bytes": 280869,
+  "bytes": 243470,
   "checked": false,
   "ext": [
    2058,
@@ -6491,7 +6639,7 @@
   "trails": 16,
   "lifts": 6,
   "zones": true,
-  "bytes": 182827,
+  "bytes": 149960,
   "checked": false,
   "ext": [
    1694,
@@ -6786,7 +6934,7 @@
   "trails": 23,
   "lifts": 3,
   "zones": true,
-  "bytes": 283689,
+  "bytes": 254590,
   "checked": false,
   "ext": [
    1484,
@@ -6807,7 +6955,7 @@
   "trails": 19,
   "lifts": 3,
   "zones": false,
-  "bytes": 162380,
+  "bytes": 134622,
   "checked": false,
   "ext": [
    1246,
@@ -6891,7 +7039,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
