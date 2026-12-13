@@ -47,13 +47,15 @@
  "terrain_shares": {
   "other": 100.0
  },
- "isolated_lifts": [
-  "Eisee - Brienzer Rothorn",
-  "Luftseilbahn Sörenberg-Brienzer Rothorn"
+ "isolated_lifts": [],
+ "isolated_notes": {},
+ "links": [
+  [
+   "Luftseilbahn Sörenberg-Brienzer Rothorn (top)",
+   "Eisee - Brienzer Rothorn (top)"
+  ]
  ],
- "isolated_notes": {
-  "Eisee - Brienzer Rothorn": "rule: not joined to the rest of the lifts on the map",
-  "Luftseilbahn Sörenberg-Brienzer Rothorn": "rule: not joined to the rest of the lifts on the map"
- },
- "hold": "lifts not joined to the rest of the map (isolated by rule): Luftseilbahn Sörenberg-Brienzer Rothorn, Eisee - Brienzer Rothorn"
+ "links_notes": {
+  "Luftseilbahn Sörenberg-Brienzer Rothorn (top) -> Eisee - Brienzer Rothorn (top)": "the cable car's top station on the Brienzer Rothorn ridge is about 350 m along the ridge from the top of the Eisee chair; skiers walk between them (2284 m and 2258 m)"
+ }
 }
