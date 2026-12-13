@@ -1,0 +1,37 @@
+{
+ "id": "skagahgdi-skisenter",
+ "name": "Skagahøgdi skisenter",
+ "region": "Viken, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/10788784",
+ "include_ways": [
+  262133163,
+  1049563738
+ ],
+ "osm_bbox": [
+  8.8742,
+  60.7049,
+  8.9199,
+  60.7168
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "115153d665a84e72f87204612bed70c17c48c820",
+  "cc": "NO",
+  "runs": 21,
+  "lifts": 2,
+  "rated": 0.762,
+  "skimap": "14438",
+  "web": "https://skagahogdi.no/"
+ },
+ "area_name": "Skagahøgdi skisenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
