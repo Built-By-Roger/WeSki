@@ -104,6 +104,11 @@
   "runs": 163,
   "lifts": 25
  },
+ "beaver-valley": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 6
+ },
  "beech-mountain": {
   "made": "2026-11-25",
   "runs": 11,
@@ -459,6 +464,11 @@
   "runs": 74,
   "lifts": 13
  },
+ "kissing-bridge": {
+  "made": "2026-12-13",
+  "runs": 35,
+  "lifts": 8
+ },
  "kitzski": {
   "made": "2026-11-25",
   "runs": 97,
@@ -568,6 +578,11 @@
   "made": "2026-12-13",
   "runs": 42,
   "lifts": 7
+ },
+ "mont-gabriel": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 5
  },
  "mont-orford": {
   "made": "2026-11-25",
@@ -714,6 +729,16 @@
   "runs": 125,
   "lifts": 21
  },
+ "otis-ridge": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 4
+ },
+ "owl-s-head": {
+  "made": "2026-12-13",
+  "runs": 35,
+  "lifts": 6
+ },
  "pajarito-mountain": {
   "made": "2026-11-25",
   "runs": 42,
@@ -818,6 +843,11 @@
   "made": "2026-11-25",
   "runs": 79,
   "lifts": 7
+ },
+ "saskadena-six": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 3
  },
  "schweitzer-mountain": {
   "made": "2026-11-25",
@@ -994,6 +1024,11 @@
   "runs": 72,
   "lifts": 20
  },
+ "thunder-ridge": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 6
+ },
  "tignes-val-disere": {
   "made": "2026-11-25",
   "runs": 182,
@@ -1023,6 +1058,16 @@
   "made": "2026-11-25",
   "runs": 103,
   "lifts": 33
+ },
+ "vallee-bleue": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 3
+ },
+ "veterans-memorial": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 3
  },
  "wachusett": {
   "made": "2026-11-25",

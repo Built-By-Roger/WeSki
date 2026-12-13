@@ -1,0 +1,41 @@
+{
+ "id": "owl-s-head",
+ "name": "Owl's Head",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/1232163832",
+ "include_ways": [
+  258804438,
+  258804439,
+  258804440,
+  258804441,
+  258804443,
+  258804445
+ ],
+ "osm_bbox": [
+  -72.3071,
+  45.0582,
+  -72.2838,
+  45.0851
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "bf2acdeaa2a1f3d3bd04ac406819c73b6165a33c",
+  "cc": "CA",
+  "runs": 36,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "82",
+  "web": "https://www.owlshead.com"
+ },
+ "area_name": "Owl's Head",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
