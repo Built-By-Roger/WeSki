@@ -694,6 +694,11 @@
   "runs": 9,
   "lifts": 9
  },
+ "brantling-slopes": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 6
+ },
  "breckenridge": {
   "made": "2026-11-25",
   "runs": 213,
@@ -1228,6 +1233,11 @@
   "made": "2026-11-25",
   "runs": 235,
   "lifts": 34
+ },
+ "degersheim": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "destne-v-orlickych-horach": {
   "made": "2026-12-13",
@@ -2223,6 +2233,11 @@
   "made": "2026-12-13",
   "runs": 32,
   "lifts": 22
+ },
+ "juwel-reith-im-alpbachtal": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 5
  },
  "kaimaktsalan": {
   "made": "2026-12-13",
@@ -3984,6 +3999,11 @@
   "runs": 68,
   "lifts": 7
  },
+ "rein-in-taufers-riva-di-tures-rein-in-ta": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
+ },
  "reiteralm": {
   "made": "2026-12-13",
   "runs": 30,
@@ -4328,6 +4348,11 @@
   "made": "2026-12-13",
   "runs": 14,
   "lifts": 12
+ },
+ "sarn-heinzenberg": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "saskadena-six": {
   "made": "2026-12-13",
@@ -5538,6 +5563,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 5
+ },
+ "ward": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 6
  },
  "washigatake": {
   "made": "2026-12-13",

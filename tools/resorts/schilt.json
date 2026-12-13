@@ -1,0 +1,36 @@
+{
+ "id": "schilt",
+ "name": "Schilt",
+ "region": "Glarus, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9067972",
+ "include_ways": [
+  143019150,
+  143019151
+ ],
+ "osm_bbox": [
+  9.0893,
+  47.0626,
+  9.102,
+  47.0827
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "474d15f1961aea8938dc62bcd90ef80838189912",
+  "cc": "CH",
+  "runs": 10,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "4394",
+  "web": "https://www.skiliftschilt.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs no lift reaches"
+}
