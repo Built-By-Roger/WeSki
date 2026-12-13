@@ -46,36 +46,12 @@ import { createErrorNotes, appKind } from './errornotes.js';
 
 const $ = (s) => document.querySelector(s);
 
-let lastTop = ''; // the status-bar colour last set (matchTopColour)
 /** Dark by default; light can be chosen in More. */
 function applyTheme(t) {
   document.documentElement.dataset.theme = t;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'light' ? '#f5f7fa' : '#030b16');
-  lastTop = '';
 }
 applyTheme((() => { try { return JSON.parse(localStorage.getItem('weski:theme')) || 'dark'; } catch { return 'dark'; } })());
-/**
- * The colour iOS paints behind the clock and battery. Newer iOS versions can place a home-screen web app below the
- * status bar instead of under it, and then fill the strip with this colour: it showed as a black band above the start
- * screen (owner, 2026-12-13). Keep it matching the top of whatever is on screen: the start screen's sky, the map's
- * sky, a full-screen page's background. Where the app is drawn under the bar, the colour is hidden anyway.
- */
-function topColour() {
-  const dark = document.documentElement.dataset.theme !== 'light';
-  if ($('#consent') || $('#docview:not(.hidden)')) return dark ? '#010c1b' : '#f5f7fa';
-  const start = $('#start');
-  if (start && !start.classList.contains('hidden')) return '#001026';
-  const bg = S.map?.scene?.background;
-  if (bg?.getHexString) return '#' + bg.getHexString();
-  return dark ? '#030b16' : '#f5f7fa';
-}
-function matchTopColour() {
-  const c = topColour();
-  if (c === lastTop) return;
-  lastTop = c;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c);
-}
-setInterval(() => { if (!document.hidden) matchTopColour(); }, 1000);
 
 /**
  * Use the whole screen. An iPhone home-screen app with a see-through status bar reports a
