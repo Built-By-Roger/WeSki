@@ -1,0 +1,25 @@
+{
+ "id": "megeve",
+ "reachable": [
+  245,
+  245
+ ],
+ "auto_joins": 4,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/5993424 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [6.6046, 45.801, 6.7273, 45.9087] to [6.5813, 45.7955, 6.7337, 45.9132]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Alpette, Caboche, Cabochon, Chamois, Côte 2000, Grands Champs, Jardin, Lanchettes, Moutely, Petit Rochebrune, Petite Fontaine, Plaine Joux, Radaz, Rocharbois, Rochebrune, Rochefort, Schuss, Tour, Village"
+ ],
+ "seconds": 388,
+ "failed": null,
+ "built": "2026-12-13"
+}

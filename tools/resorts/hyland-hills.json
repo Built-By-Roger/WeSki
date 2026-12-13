@@ -1,0 +1,40 @@
+{
+ "id": "hyland-hills",
+ "name": "Hyland Hills",
+ "region": "Minnesota, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/956685533",
+ "include_ways": [
+  50612621,
+  50612622,
+  50612623,
+  195174157,
+  256873094,
+  874948711,
+  1587154683,
+  1587154684
+ ],
+ "osm_bbox": [
+  -93.371,
+  44.8373,
+  -93.3586,
+  44.8495
+ ],
+ "openskimap": {
+  "id": "9c3fbf5cc7b87d3126fc4a53ca1a60c04692f7f2",
+  "cc": "US",
+  "runs": 15,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "389",
+  "web": "https://www.threeriversparks.org/location/hyland-hills-ski-area"
+ },
+ "area_name": "Hyland Hills Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

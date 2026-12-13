@@ -1,0 +1,41 @@
+{
+ "id": "bradford",
+ "name": "Ski Bradford",
+ "region": "Massachusetts, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1080303154",
+ "include_ways": [
+  255803751,
+  255803752,
+  255804101,
+  255804102,
+  255804104,
+  255804718,
+  255804720,
+  255804722,
+  255804724
+ ],
+ "osm_bbox": [
+  -71.0658,
+  42.7373,
+  -71.0486,
+  42.7494
+ ],
+ "openskimap": {
+  "id": "b2986038f4e1e97971a2a06559e3b8d1da63fe52",
+  "cc": "US",
+  "runs": 14,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "439",
+  "web": "https://skibradford.com/"
+ },
+ "area_name": "Ski Bradford",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

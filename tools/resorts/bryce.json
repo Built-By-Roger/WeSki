@@ -1,0 +1,36 @@
+{
+ "id": "bryce",
+ "name": "Bryce",
+ "region": "Virginia, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "relation/5881007",
+ "include_ways": [
+  256731207,
+  256731208,
+  256731209,
+  256731210,
+  256731211,
+  1381818000
+ ],
+ "osm_bbox": [
+  -78.7716,
+  38.8077,
+  -78.7598,
+  38.82
+ ],
+ "openskimap": {
+  "id": "03e8538093aa18eebbfc0cc34aea9e72737a5567",
+  "cc": "US",
+  "runs": 12,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "196",
+  "web": "https://bryceresort.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

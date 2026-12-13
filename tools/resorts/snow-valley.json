@@ -1,0 +1,43 @@
+{
+ "id": "snow-valley",
+ "name": "Snow Valley",
+ "region": "Ontario, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/55866908",
+ "include_ways": [
+  196661976,
+  197746672,
+  197746675,
+  257963385,
+  257963387,
+  257963388,
+  257963389,
+  257963390
+ ],
+ "osm_bbox": [
+  -79.8022,
+  44.4037,
+  -79.7803,
+  44.4162
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "894b95d4687e417cfe7c0f2bb534237dd082eef5",
+  "cc": "CA",
+  "runs": 44,
+  "lifts": 8,
+  "rated": 0.795,
+  "skimap": "135",
+  "web": "https://www.skisnowvalley.com"
+ },
+ "area_name": "Snow Valley Ski Resort",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

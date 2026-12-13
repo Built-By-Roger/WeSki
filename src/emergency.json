@@ -106,6 +106,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "alpine-valley-michigan": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "alpine-valley-wisconsin": {
    "country": "US",
    "checked": "2026-12-13"
@@ -134,6 +138,10 @@
   "apex-mountain": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "appalachian-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "arapahoe-basin": {
    "country": "US",
@@ -215,6 +223,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "belle-neige": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "belleayre-mountain-center": {
    "country": "US",
    "checked": "2026-11-24",
@@ -255,6 +267,10 @@
   "big-white": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "black-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "blue-mountain-ontario": {
    "country": "CA",
@@ -304,6 +320,10 @@
   "boyne-mountain": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "bradford": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "brandywine": {
    "country": "US",
@@ -374,6 +394,14 @@
    "source": "https://brundage.com/slope-safety/",
    "checked": "2026-11-23"
   },
+  "bryce": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "buck-hill": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "burke": {
    "country": "US",
    "phone": "802-626-7377",
@@ -423,6 +451,18 @@
    "hours": "During lift operations",
    "source": "https://catamountski.com/winter/the-mountain/uphill",
    "checked": "2026-11-23"
+  },
+  "centre-de-le-relais": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "chantecler": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "cherry-peak": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "china-peak-mountain": {
    "country": "US",
@@ -517,6 +557,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "espace-diamant": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "fernie-alpine": {
    "country": "CA",
    "phone": "250.423.2426",
@@ -524,6 +568,10 @@
    "label": "Fernie Patrol / Dispatch",
    "source": "https://skimap.org/skimaps/view/41906",
    "checked": "2026-11-24"
+  },
+  "fox-hill": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "geto-kogen": {
    "country": "JP",
@@ -540,6 +588,10 @@
   "grand-targhee": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "granite-gorge": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "granite-peak": {
    "country": "US",
@@ -606,8 +658,16 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "hoodoo": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "horseshoe-valley": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "howelson-hill": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "hunter-mountain": {
@@ -617,6 +677,10 @@
    "label": "Hunter Ski Patrol",
    "source": "https://www.huntermtn.com/mountain-info/use-and-safety-policies",
    "checked": "2026-11-23"
+  },
+  "hyland-hills": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "jack-frost-mountain": {
    "country": "US",
@@ -683,6 +747,10 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
+  "king-pine": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "kirkwood-mountain": {
    "country": "US",
    "checked": "2026-11-23"
@@ -706,6 +774,14 @@
   "lake-louise": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "le-grand-domaine": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "le-grand-massif": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "le-massif": {
    "country": "CA",
@@ -731,9 +807,17 @@
    "source": "https://www.lescontamines.net/contact.html",
    "checked": "2026-11-23"
   },
+  "les-deux-alpes": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "les-grands-montets": {
    "country": "FR",
    "checked": "2026-11-24"
+  },
+  "les-sybelles": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "liberty-mountain": {
    "country": "US",
@@ -742,6 +826,10 @@
    "label": "Liberty Ski Patrol",
    "source": "https://lbinfo.zendesk.com/hc/en-us/articles/24308210404379-How-can-I-contact-safety-ski-patrol",
    "checked": "2026-11-24"
+  },
+  "lookout-pass": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "loon": {
    "country": "US",
@@ -791,6 +879,10 @@
    "source": "https://www.mammothmountain.com/on-the-mountain/safety",
    "checked": "2026-11-23"
   },
+  "manning-park": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "marmot-basin": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -827,6 +919,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "mont-habitant": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mont-orford": {
    "country": "CA",
    "phone": "819-843-6548 ext. 8448",
@@ -860,13 +956,25 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "montcalm": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "morin-heights": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "mount-abram": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "mount-ashland": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "mount-kato": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "mount-peter": {
    "country": "US",
@@ -940,6 +1048,10 @@
    "label": "Ski patrol",
    "source": "https://mtbrighton.zendesk.com/hc/en-us/articles/30163448578587-Are-there-any-medical-facilities-or-first-aid-stations-easily-accessible-on-the-mountain",
    "checked": "2026-11-24"
+  },
+  "mt-holly-snowboard": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "mt-hood-meadows": {
    "country": "US",
@@ -1062,6 +1174,10 @@
    "source": "https://patspeak.com/?p=3375",
    "checked": "2026-11-23"
   },
+  "peek-n-peak": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "perfect-north-slopes": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1069,6 +1185,10 @@
   "pico-mountain": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "pine-knob-snowboard": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "pizol": {
    "country": "CH",
@@ -1201,6 +1321,10 @@
    "country": "AT",
    "checked": "2026-11-24"
   },
+  "sipapu-and-summer": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "ski-sundown": {
    "country": "US",
    "checked": "2026-11-23"
@@ -1222,9 +1346,17 @@
    "source": "https://smuggs.com/wp-content/uploads/2024/11/trailmap_2425.pdf",
    "checked": "2026-11-23"
   },
+  "snow-king-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "snow-summit": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "snow-valley": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "snow-valley-mountain": {
    "country": "US",
@@ -1302,6 +1434,10 @@
    "source": "https://www.steamboat.com/the-mountain/safety-and-responsibility",
    "checked": "2026-11-23"
   },
+  "steeplechase-snowboard": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "stevens-pass": {
    "country": "US",
    "checked": "2026-11-23"
@@ -1358,6 +1494,14 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "sun-valley-dollar-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "sunburst": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "sundance": {
    "country": "US",
    "checked": "2026-11-23"
@@ -1369,6 +1513,10 @@
    "label": "Sunday River Ski Patrol",
    "source": "https://www.sundayriver.com/contact",
    "checked": "2026-11-23"
+  },
+  "tahoe-donner-downhill": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "tamarack": {
    "country": "US",
@@ -1393,6 +1541,10 @@
    "label": "Telluride Ski Patrol",
    "source": "https://tellurideskiresort.com/safety/",
    "checked": "2026-11-23"
+  },
+  "tenney-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "the-mountain-top-at-grand-geneva-spa": {
    "country": "US",
@@ -1426,9 +1578,21 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "titus-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "touristique-stoneham": {
    "country": "CA",
    "checked": "2026-11-24"
+  },
+  "trollhaugen": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "utah-olympic-park": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "vail": {
    "country": "US",
@@ -1437,6 +1601,10 @@
    "label": "Vail Ski Patrol (emergency)",
    "source": "https://www.vail.com/the-mountain/about-the-mountain/safety/safety-on-the-mountain.aspx",
    "checked": "2026-11-23"
+  },
+  "val-cenis": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "val-gardena-groden-gherdeina": {
    "country": "IT",
@@ -1482,6 +1650,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "whaleback-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "whistler-blackcomb": {
    "country": "CA",
    "phone": "604.935.5555",
@@ -1519,6 +1691,10 @@
   "whitewater": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "wild-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "wildcat-mountain": {
    "country": "US",
@@ -1567,6 +1743,10 @@
   "wolf-creek": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "woodward": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "zermatt": {
    "country": "CH",

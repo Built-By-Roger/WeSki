@@ -1,0 +1,43 @@
+{
+ "id": "king-pine",
+ "name": "King Pine",
+ "region": "New Hampshire, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1363577242",
+ "include_ways": [
+  242368166,
+  242368167,
+  242368169,
+  242368170,
+  242368171
+ ],
+ "osm_bbox": [
+  -71.0995,
+  43.8494,
+  -71.0741,
+  43.8822
+ ],
+ "openskimap": {
+  "id": "686d876607619cc6e0181728511173270b7429c8",
+  "cc": "US",
+  "runs": 17,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "354",
+  "web": "https://www.kingpine.com"
+ },
+ "area_name": "King Pine",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tubing Park Tow"
+ ],
+ "isolated_notes": {
+  "Tubing Park Tow": "rule: tubing or sledding lift"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "fox-hill",
+ "name": "Fox Hill",
+ "region": "Wisconsin, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/828173278",
+ "include_ways": [
+  1303384567,
+  1303384569,
+  1303384575,
+  1303384578
+ ],
+ "osm_bbox": [
+  -88.2571,
+  43.3702,
+  -88.2468,
+  43.3792
+ ],
+ "openskimap": {
+  "id": "a1073454f80fcf92bfba3f0f8309f89ad6863904",
+  "cc": "US",
+  "runs": 12,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "3281",
+  "web": "https://www.foxhill.org/"
+ },
+ "area_name": "Fox Hill Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
