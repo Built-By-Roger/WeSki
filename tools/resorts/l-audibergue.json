@@ -1,0 +1,42 @@
+{
+ "id": "l-audibergue",
+ "name": "L'Audibergue",
+ "region": "Alpes-Maritimes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/549563239",
+ "include_ways": [
+  61422661,
+  175558542,
+  247985189,
+  261580332,
+  261580360,
+  261580396,
+  1035869286
+ ],
+ "osm_bbox": [
+  6.7584,
+  43.7455,
+  6.7976,
+  43.7668
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "16e0d7a5d5ee1d5431ecb6604417fec0fd7affb6",
+  "cc": "FR",
+  "runs": 26,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "699",
+  "web": "https://www.stations-greolieres-audibergue.com"
+ },
+ "area_name": "L'Audibergue",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

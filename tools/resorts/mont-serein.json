@@ -1,0 +1,41 @@
+{
+ "id": "mont-serein",
+ "name": "Mont Serein",
+ "region": "Vaucluse, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/15099521",
+ "include_ways": [
+  196555423,
+  196555424,
+  196555425,
+  196555426,
+  196555427,
+  262391993,
+  320334096,
+  320334125
+ ],
+ "osm_bbox": [
+  5.2559,
+  44.1719,
+  5.2774,
+  44.1874
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "7c9b92923d15730930f62c097152088ae43aae3f",
+  "cc": "FR",
+  "runs": 31,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "842",
+  "web": "https://capventouxexperiences.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

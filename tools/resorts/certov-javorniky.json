@@ -1,0 +1,45 @@
+{
+ "id": "certov-javorniky",
+ "name": "Ski Čertov Javorníky",
+ "region": "Trenciansky kraj, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "relation/4814962",
+ "include_ways": [
+  255022250,
+  255022252,
+  255022274,
+  255022276,
+  255022279,
+  255022280
+ ],
+ "osm_bbox": [
+  18.211,
+  49.2698,
+  18.2431,
+  49.2859
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "af3c46bd7e68eee0683c7cd2c1131856f7580a93",
+  "cc": "SK",
+  "runs": 9,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "14266",
+  "web": "https://www.skicertov.sk/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

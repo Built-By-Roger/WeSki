@@ -1,0 +1,40 @@
+{
+ "id": "formigueres",
+ "name": "Formiguères",
+ "region": "Pyrénées-Orientales, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/4638698",
+ "include_ways": [
+  87938101,
+  87938102,
+  87938103,
+  87938107,
+  87938109,
+  448144876,
+  1361790195
+ ],
+ "osm_bbox": [
+  2.0285,
+  42.6146,
+  2.0736,
+  42.632
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "4d81480cbbccb41b552f19f6fd0156ba0985d7e8",
+  "cc": "FR",
+  "runs": 32,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "860",
+  "web": "https://www.formigueres.fr/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "zuberec-janovky",
+ "name": "Zuberec - Janovky",
+ "region": "Zilina, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/1037975670",
+ "include_ways": [
+  22789320,
+  22789321,
+  1231439014,
+  1244736674
+ ],
+ "osm_bbox": [
+  19.5849,
+  49.2556,
+  19.61,
+  49.2687
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "08b9735546914f36a3fa091c1a0f66c9aeea8d6c",
+  "cc": "SK",
+  "runs": 6,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "16154",
+  "web": "https://www.janovky.sk/"
+ },
+ "area_name": "Zuberec - Janovky",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

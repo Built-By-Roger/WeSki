@@ -1,0 +1,56 @@
+{
+ "id": "peyragudes",
+ "name": "Peyragudes",
+ "region": "Haute-Garonne, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/2881648",
+ "include_ways": [
+  49845520,
+  49845521,
+  95034208,
+  95034210,
+  95034214,
+  180360424,
+  180360425,
+  203579967,
+  203580017,
+  203580018,
+  203600172,
+  217589076,
+  217589077,
+  217589633,
+  217589634,
+  721753384,
+  1036887175,
+  1036887176,
+  1036887189,
+  1036887196,
+  1036887197,
+  1117093521,
+  1202420777
+ ],
+ "osm_bbox": [
+  0.4014,
+  42.7529,
+  0.4938,
+  42.8065
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "851128bb56a54648e73d41ecdaca409350648f33",
+  "cc": "FR",
+  "runs": 84,
+  "lifts": 23,
+  "rated": 0.976,
+  "skimap": "874",
+  "web": "https://www.n-py.com/fr/peyragudes"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

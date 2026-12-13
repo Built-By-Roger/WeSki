@@ -1,0 +1,50 @@
+{
+ "id": "ratzi",
+ "name": "Ratzi",
+ "region": "Uri, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9284207",
+ "include_ways": [
+  103893419,
+  244000977,
+  244000978,
+  244001147,
+  331321531,
+  1347188060
+ ],
+ "osm_bbox": [
+  8.722,
+  46.8603,
+  8.7513,
+  46.8969
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "277f8309fcbc331d79dfac98a6eba0587cc1bf36",
+  "cc": "CH",
+  "runs": 5,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "15115",
+  "web": "https://www.ratzi.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift",
+  "Luftseilbahn Chipfen-Tristel",
+  "Spiringen-Sulzbach"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map",
+  "Luftseilbahn Chipfen-Tristel": "rule: not joined to the rest of the lifts on the map",
+  "Spiringen-Sulzbach": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them); lifts not joined to the rest of the map (isolated by rule): Spiringen-Sulzbach, Lift, Luftseilbahn Chipfen-Tristel"
+}

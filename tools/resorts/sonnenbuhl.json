@@ -1,0 +1,52 @@
+{
+ "id": "sonnenbuhl",
+ "name": "Sonnenbühl",
+ "region": "Baden-Württemberg, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "relation/9308008",
+ "include_ways": [
+  282881309,
+  297137602,
+  327400058,
+  435652750,
+  669165841,
+  669165843,
+  887549272
+ ],
+ "osm_bbox": [
+  9.1479,
+  48.3505,
+  9.2012,
+  48.411
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "132f42bf032a065431f7c523384c73af826ec5cb",
+  "cc": "DE",
+  "runs": 8,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Skilift Genkingen",
+  "Skilift Undingen",
+  "Surface lift",
+  "Tellerlift Genkingen"
+ ],
+ "isolated_notes": {
+  "Skilift Genkingen": "rule: not joined to the rest of the lifts on the map",
+  "Skilift Undingen": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map",
+  "Tellerlift Genkingen": "rule: not joined to the rest of the lifts on the map"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "confin-san-bernardino",
+ "name": "Confin / San Bernardino",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1449249643",
+ "include_ways": [
+  31725184,
+  31725199,
+  31725205,
+  31725208,
+  31725269,
+  31725767
+ ],
+ "osm_bbox": [
+  9.137,
+  46.4461,
+  9.1893,
+  46.4661
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "86bcf2b373dc8f9f43326bebbcb4b5207eaaead4",
+  "cc": "CH",
+  "runs": 21,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "15606",
+  "web": "https://sanbernardino-swissalps.com/sportarena"
+ },
+ "area_name": "Confin / San Bernardino",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

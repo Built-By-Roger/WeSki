@@ -1,0 +1,39 @@
+{
+ "id": "sternsteinlifte",
+ "name": "Sternsteinlifte",
+ "region": "Upper Austria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/335615233",
+ "include_ways": [
+  30093024,
+  91226821,
+  211097050
+ ],
+ "osm_bbox": [
+  14.2642,
+  48.5499,
+  14.2916,
+  48.5629
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "2511accbf1fb9e9c658f2e7d45baf9894e97fa99",
+  "cc": "AT",
+  "runs": 5,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "18217",
+  "web": "https://www.sternstein.at/"
+ },
+ "area_name": "Sternsteinlifte",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

@@ -1,0 +1,16 @@
+# Val d'Aveto (val-d-aveto)
+
+Built 2026-12-13 by tools/pipeline.py. Terrain: copernicus.
+
+**27 runs (4 named, 5.2 km), 5 lifts. 1 things to look at.**
+
+- **LOOK**: ratings NOT checked: not ready to go live  
+  make tools/official/<id>.json (a feed if there is one, else the trail map: see docs/ADDING_MOUNTAINS.md)
+- info: the resort's outline relation/5326633 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)
+- info: FOUND MORE: the resort reaches beyond its download box; the box was widened from [9.4695, 44.549, 9.4967, 44.5609] to [9.4627, 44.5409, 9.5031, 44.5674]
+- pass: 0 shown runs rated by guess
+- pass: reachable from the base: 27 of 27 run pieces
+- pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
+- pass: 0 runs climb more than 12 m
+- pass: audit: nothing flagged
+- **LOOK**: no mountain card made (val-d-aveto: not made (page.waitForFunction: Timeout 120000ms exceeded.)): run node tools/mountain_cards.mjs val-d-aveto
