@@ -1,0 +1,41 @@
+{
+ "id": "meiho",
+ "name": "めいほうスキー場, Meiho",
+ "region": "Gifu Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1221234009",
+ "include_ways": [
+  452777062,
+  452777063,
+  452777065,
+  452777066,
+  452777067,
+  1562530309
+ ],
+ "osm_bbox": [
+  137.0133,
+  35.939,
+  137.0461,
+  35.9633
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "9bea5a39ae257c244d5a1fc721ad09f45bd13c3f",
+  "cc": "JP",
+  "runs": 18,
+  "lifts": 6,
+  "rated": 0.667,
+  "skimap": "1703",
+  "web": "https://www.meihoski.co.jp/"
+ },
+ "area_name": "めいほうスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

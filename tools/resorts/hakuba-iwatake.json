@@ -1,0 +1,44 @@
+{
+ "id": "hakuba-iwatake",
+ "name": "白馬白馬岩岳, Hakuba Iwatake, 白馬岩岳",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/773558921",
+ "include_ways": [
+  309728745,
+  309728746,
+  309728747,
+  309728748,
+  309728751,
+  309728752,
+  309728754,
+  309728756,
+  309728757
+ ],
+ "osm_bbox": [
+  137.8276,
+  36.7103,
+  137.8632,
+  36.7384
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "18cba9125586b2701f80908d351556655f8f6c80",
+  "cc": "JP",
+  "runs": 33,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "1603",
+  "web": "https://www.iwatake.jp/"
+ },
+ "area_name": "白馬白馬岩岳",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

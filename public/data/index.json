@@ -3434,6 +3434,28 @@
   ]
  },
  {
+  "id": "diedamskopf",
+  "name": "Skigebiet Diedamskopf",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.3468,
+  "lon": 10.0274,
+  "baseLat": 47.31733,
+  "baseLon": 10.0085,
+  "top": 2056,
+  "base": 843,
+  "trails": 30,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 783376,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3668,
+   4844
+  ]
+ },
+ {
   "id": "dodge-ridge",
   "name": "Dodge Ridge",
   "region": "California, USA",
@@ -3707,6 +3729,28 @@
   "ext": [
    10604,
    13068
+  ]
+ },
+ {
+  "id": "estacio-d-esqui-baqueira-beret",
+  "name": "Estaci\u00f3 d'Esqu\u00ed Baqueira-Beret",
+  "region": "Lleida, Spain",
+  "tz": "Europe/Madrid",
+  "lat": 42.70939,
+  "lon": 0.99597,
+  "baseLat": 42.69684,
+  "baseLon": 0.9341,
+  "top": 2597,
+  "base": 1479,
+  "trails": 130,
+  "lifts": 36,
+  "zones": true,
+  "bytes": 1979795,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6736,
+   10944
   ]
  },
  {
@@ -4368,6 +4412,27 @@
   "ext": [
    4452,
    2898
+  ]
+ },
+ {
+  "id": "hakuba-iwatake",
+  "name": "\u767d\u99ac\u767d\u99ac\u5ca9\u5cb3, Hakuba Iwatake, \u767d\u99ac\u5ca9\u5cb3",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.72902,
+  "lon": 137.84015,
+  "baseLat": 36.71705,
+  "baseLon": 137.85862,
+  "top": 1283,
+  "base": 746,
+  "trails": 7,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 493727,
+  "checked": false,
+  "ext": [
+   3444,
+   3150
   ]
  },
  {
@@ -5395,6 +5460,27 @@
   ]
  },
  {
+  "id": "katashina-ogna-hotaka-snow",
+  "name": "\u6b66\u5c0a\u30b9\u30ad\u30fc\u5834, Katashina Ogna Hotaka Snow",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.80952,
+  "lon": 139.18836,
+  "baseLat": 36.79596,
+  "baseLon": 139.19243,
+  "top": 1460,
+  "base": 1097,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 199431,
+  "checked": false,
+  "ext": [
+   1456,
+   2436
+  ]
+ },
+ {
   "id": "kaunertaler-gletscher",
   "name": "Kaunertaler Gletscher",
   "region": "Bolzano/Bozen, Italy",
@@ -5691,6 +5777,28 @@
   "ext": [
    13431,
    22935
+  ]
+ },
+ {
+  "id": "klappen",
+  "name": "Kl\u00e4ppen",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 61.02365,
+  "lon": 13.36371,
+  "baseLat": 61.03098,
+  "baseLon": 13.33996,
+  "top": 661,
+  "base": 356,
+  "trails": 39,
+  "lifts": 23,
+  "zones": true,
+  "bytes": 649947,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2730,
+   3206
   ]
  },
  {
@@ -6993,6 +7101,27 @@
   "ext": [
    1568,
    1456
+  ]
+ },
+ {
+  "id": "meiho",
+  "name": "\u3081\u3044\u307b\u3046\u30b9\u30ad\u30fc\u5834, Meiho",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.95289,
+  "lon": 137.01692,
+  "baseLat": 35.94193,
+  "baseLon": 137.04185,
+  "top": 1576,
+  "base": 898,
+  "trails": 12,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 406173,
+  "checked": false,
+  "ext": [
+   3234,
+   2926
   ]
  },
  {
@@ -8755,6 +8884,27 @@
   ]
  },
  {
+  "id": "orcieres-merlette",
+  "name": "Orci\u00e8res Merlette",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.73438,
+  "lon": 6.35187,
+  "baseLat": 44.69767,
+  "baseLon": 6.32259,
+  "top": 2730,
+  "base": 1827,
+  "trails": 41,
+  "lifts": 26,
+  "zones": false,
+  "bytes": 1045044,
+  "checked": false,
+  "ext": [
+   4774,
+   5670
+  ]
+ },
+ {
   "id": "otis-ridge",
   "name": "Otis Ridge",
   "region": "Massachusetts, USA",
@@ -8773,6 +8923,27 @@
   "ext": [
    1456,
    1288
+  ]
+ },
+ {
+  "id": "ovronnaz",
+  "name": "Ovronnaz",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.20514,
+  "lon": 7.11016,
+  "baseLat": 46.20464,
+  "baseLon": 7.16051,
+  "top": 2453,
+  "base": 1386,
+  "trails": 18,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 513863,
+  "checked": false,
+  "ext": [
+   5194,
+   2240
   ]
  },
  {
@@ -10246,6 +10417,27 @@
   ]
  },
  {
+  "id": "schonried-saanenmoser-zweisimmen-st-step",
+  "name": "Sch\u00f6nried - Saanenm\u00f6ser - Zweisimmen - St. Stephan",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.50826,
+  "lon": 7.35848,
+  "baseLat": 46.55103,
+  "baseLon": 7.37443,
+  "top": 2003,
+  "base": 945,
+  "trails": 20,
+  "lifts": 16,
+  "zones": true,
+  "bytes": 2024035,
+  "checked": false,
+  "ext": [
+   8280,
+   8085
+  ]
+ },
+ {
   "id": "schuss-mountain",
   "name": "Schuss Mountain",
   "region": "Michigan, USA",
@@ -10306,6 +10498,28 @@
   "ext": [
    8274,
    6426
+  ]
+ },
+ {
+  "id": "see",
+  "name": "See",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.05685,
+  "lon": 10.50447,
+  "baseLat": 47.0824,
+  "baseLon": 10.46383,
+  "top": 2569,
+  "base": 1039,
+  "trails": 34,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 955358,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6314,
+   3710
   ]
  },
  {
@@ -10542,6 +10756,27 @@
   "ext": [
    1456,
    1834
+  ]
+ },
+ {
+  "id": "shinshu-matsumoto-nomugitoge",
+  "name": "\u4fe1\u5dde\u677e\u672c \u91ce\u9ea6\u5ce0\u30b9\u30ad\u30fc\u5834, Shinshu-Matsumoto Nomugitoge",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.04707,
+  "lon": 137.73751,
+  "baseLat": 36.04904,
+  "baseLon": 137.70817,
+  "top": 2116,
+  "base": 1433,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 280657,
+  "checked": false,
+  "ext": [
+   3570,
+   1652
   ]
  },
  {
@@ -12053,6 +12288,27 @@
   ]
  },
  {
+  "id": "takasu-snow-park",
+  "name": "\u9ad8\u9df2\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, Takasu Snow Park",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.99756,
+  "lon": 136.84875,
+  "baseLat": 35.99705,
+  "baseLon": 136.87507,
+  "top": 1520,
+  "base": 965,
+  "trails": 13,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 332331,
+  "checked": false,
+  "ext": [
+   3472,
+   1974
+  ]
+ },
+ {
   "id": "tamarack",
   "name": "Tamarack",
   "region": "Idaho, USA",
@@ -13285,6 +13541,27 @@
   ]
  },
  {
+  "id": "wildhaus",
+  "name": "Wildhaus",
+  "region": "Saint Gallen, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 47.15951,
+  "lon": 9.33782,
+  "baseLat": 47.19894,
+  "baseLon": 9.34218,
+  "top": 2070,
+  "base": 1016,
+  "trails": 15,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 1755047,
+  "checked": false,
+  "ext": [
+   8988,
+   5530
+  ]
+ },
+ {
   "id": "wildkogel",
   "name": "Wildkogel",
   "region": "Salzburg, Austria",
@@ -13388,6 +13665,27 @@
   "ext": [
    3528,
    2744
+  ]
+ },
+ {
+  "id": "winghills-shiratori",
+  "name": "\u30a6\u30a3\u30f3\u30b0\u30d2\u30eb\u30ba\u767d\u9ce5\u30ea\u30be\u30fc\u30c8, WINGHILLS Shiratori",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.98094,
+  "lon": 136.81891,
+  "baseLat": 35.96568,
+  "baseLon": 136.80344,
+  "top": 1339,
+  "base": 874,
+  "trails": 0,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 305019,
+  "checked": false,
+  "ext": [
+   2352,
+   2632
   ]
  },
  {
@@ -13748,6 +14046,27 @@
   "ext": [
    1974,
    1498
+  ]
+ },
+ {
+  "id": "zao-onsen",
+  "name": "\u8535\u738b\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Zao Onsen",
+  "region": "Yamagata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 38.15496,
+  "lon": 140.43149,
+  "baseLat": 38.15758,
+  "baseLon": 140.38394,
+  "top": 1665,
+  "base": 792,
+  "trails": 15,
+  "lifts": 35,
+  "zones": false,
+  "bytes": 1221882,
+  "checked": false,
+  "ext": [
+   5348,
+   4606
   ]
  },
  {
