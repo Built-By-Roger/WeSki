@@ -692,7 +692,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1097,7 +1097,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1272,6 +1272,28 @@
   "ext": [
    1820,
    1512
+  ]
+ },
+ {
+  "id": "beijing-yuyang-international",
+  "name": "\u5317\u4eac\u6e14\u9633\u56fd\u9645\u6ed1\u96ea\u573a, Beijing Yuyang International",
+  "region": "Beijing, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.06637,
+  "lon": 117.14406,
+  "baseLat": 40.0774,
+  "baseLon": 117.14013,
+  "top": 323,
+  "base": 74,
+  "trails": 9,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 154262,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1386,
+   2142
   ]
  },
  {
@@ -1882,7 +1904,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2496,7 +2518,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2517,7 +2539,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4973,7 +4995,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -5123,7 +5145,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -5358,7 +5380,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -6970,6 +6992,27 @@
   "ext": [
    12167,
    12719
+  ]
+ },
+ {
+  "id": "la-poya-chamonix",
+  "name": "La Poya (Chamonix)",
+  "region": "Haute-Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 46.01473,
+  "lon": 6.91455,
+  "baseLat": 46.01863,
+  "baseLon": 6.91846,
+  "top": 1500,
+  "base": 1347,
+  "trails": 0,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 153607,
+  "checked": false,
+  "ext": [
+   1372,
+   1414
   ]
  },
  {
@@ -8667,7 +8710,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -10863,7 +10906,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -11669,6 +11712,27 @@
   ]
  },
  {
+  "id": "rosswald",
+  "name": "Rosswald",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.3179,
+  "lon": 8.0647,
+  "baseLat": 46.31396,
+  "baseLon": 8.02561,
+  "top": 2514,
+  "base": 1031,
+  "trails": 4,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 407026,
+  "checked": false,
+  "ext": [
+   4060,
+   2604
+  ]
+ },
+ {
   "id": "rotarun",
   "name": "Rotarun",
   "region": "Idaho, USA",
@@ -12322,7 +12386,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -12411,6 +12475,27 @@
   "ext": [
    3080,
    3010
+  ]
+ },
+ {
+  "id": "shiga-kogen-terakoya",
+  "name": "\u5fd7\u8cc0\u9ad8\u539f \u5bfa\u5c0f\u5c4b\u30b9\u30ad\u30fc\u5834, Shiga Kogen Terakoya",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.7259,
+  "lon": 138.53119,
+  "baseLat": 36.73105,
+  "baseLon": 138.5266,
+  "top": 2059,
+  "base": 1908,
+  "trails": 4,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 169516,
+  "checked": false,
+  "ext": [
+   1862,
+   1904
   ]
  },
  {
@@ -15436,7 +15521,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
