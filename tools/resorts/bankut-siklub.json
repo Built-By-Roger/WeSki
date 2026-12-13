@@ -1,0 +1,38 @@
+{
+ "id": "bankut-siklub",
+ "name": "Bánkút síklub",
+ "region": "Borsod-Abauj Zemplen, HU",
+ "tz": "Europe/Budapest",
+ "auto": true,
+ "include_ways": [
+  310286176,
+  310286177,
+  317075717,
+  317075718,
+  317075719,
+  1379793988
+ ],
+ "osm_bbox": [
+  20.4777,
+  48.0952,
+  20.4955,
+  48.107
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "73cd5f3d5a2978fd6c0faca8e05ed0b5af1b980d",
+  "cc": "HU",
+  "runs": 6,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "2609",
+  "web": "https://www.bankut.hu/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
