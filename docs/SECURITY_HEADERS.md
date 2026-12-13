@@ -41,16 +41,19 @@ only `cdn.paddle.com` is needed, narrow `script-src` to that host.
 The test site (https://skiwithme-preview.cjmcg10.workers.dev, "Test site" in `docs/DEVELOPMENT_PROCESS.md`) sends the same
 headers on its pages and files, made from `worker/headers.js` by `testHeaders` in `tools/preview/testsite.js`, with the
 full policy **enforced**. Every merge reaches it before a release does, so a script or picture the policy blocks is missing
-there first, with a "Content Security Policy" line in the browser's console. Two differences from the live site:
+there first, with a "Content Security Policy" line in the browser's console. Four differences from the live site:
 
 - There is no report-only header: the same policy twice would only write every warning twice.
 - Its own address is added to the connections with `wss://` (the policy itself names only the two live ones), so groups
   also connect in an older iPhone Safari. The live policy is not widened for it.
+- Map files from R2 carry the headers here; on the live site they do not.
+- Its `sw.js` is a stand-in that keeps nothing for offline use, so the app's real service worker runs under the enforced
+  policy only on the live site.
 
 `tests/testsite.test.js` fails when the test site drops a header, stops enforcing, or differs from the live policy in
 anything else. To try it on your own computer with no Cloudflare account: `node tools/preview/deploy.mjs --local`, then
 `npx wrangler dev -c tools/preview/wrangler.jsonc` (the map storage is empty there, so mountains open only after their files
-are put in it with `npx wrangler r2 object put ... --local`).
+are put in it with `npx wrangler r2 object put ... --local -c tools/preview/wrangler.jsonc`).
 
 ## Checking it
 
@@ -74,14 +77,15 @@ once testers can sign in there (the owner's one-time setup in `docs/DEVELOPMENT_
 | | Check | Where |
 | --- | --- | --- |
 | 1 | The start screen and a mountain's 3D map. | Test site, now |
-| 2 | Joining a group, with the other person showing up on the map. | Test site once testers can sign in (creating a group needs a pass); until then live |
-| 3 | Forecast, "Add by map pin": the map draws, also after zooming in. | The same (without a pass there is no pin button) |
+| 2 | Joining a group, with the other person showing up on the map. | Test site once testers can sign in (creating a group needs a pass); until then live, after the next release (it brings the group addresses into the live policy) |
+| 3 | Forecast, "Add by map pin": the map draws, also after zooming in. | Test site once testers can sign in (without a pass there is no pin button); until then live |
 | 4 | A legal page, inside the app and on its own. | Test site, now |
 | 5 | A real checkout, opened up to the payment form (this also settles the `cdn.paddle.com` question above). | Live. The test site's checkout uses Paddle's test account: a useful first try once testers can sign in, but the live account can load other things (Paddle Retain) |
 | 6 | The Map Studio's photo and shading layers, signed in as an owner, at a mountain in each of the USA, Switzerland, France, Austria and Japan. | Live only: the Studio is off on the test site |
-| 7 | Checks 1 to 5 again in Safari, and check 2 on the oldest iPhone at hand. | Each where it is done above; the oldest iPhone also on live, because the group addresses in the policy differ |
+| 7 | Checks 1 to 5 again in Safari, and check 2 on the oldest iPhone at hand. | Each where it is done above; the oldest iPhone also on live after the next release, because the group addresses in the policy differ |
 
-Finish with a quick look at check 1 on the live site: its files are sent by Cloudflare's asset store, not by the Worker.
+Finish with a quick look at check 1 on the live site, opened twice: its files are sent by Cloudflare's asset store, not by
+the Worker, and only there does the real service worker run (from the second opening it answers for the app's files).
 
 Then move the full policy from `content-security-policy-report-only` to `content-security-policy` in `worker/headers.js`
 and `public/_headers`, and update the test in `tests/headers.test.js` that expects the report-only header.

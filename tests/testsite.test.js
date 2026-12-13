@@ -54,6 +54,13 @@ describe('the test site\'s settings', () => {
     expect(pack).toMatch(/for \(const p of big\) \{\n {2}const to = join\(out, 'site', relative\('dist', p\)\);\n.*\n {2}copyFileSync\(p, to\);/);
   });
 
+  it('a build to try on your own computer (--local) stops before anything is uploaded, removed or deployed', () => {
+    const code = readFileSync('tools/preview/deploy.mjs', 'utf8').replace(/^\s*\/\/.*$/gm, '');
+    const stop = code.indexOf('\nif (LOCAL) process.exit(0);\n');
+    expect(stop).toBeGreaterThan(0);
+    for (const change of ["'PUT'", "'DELETE'", "'deploy'"]) expect(code.indexOf(change), change).toBeGreaterThan(stop);
+  });
+
   it('its stores are its own, not the live app\'s', () => {
     expect(site.name).not.toBe(live.name);
     for (const b of site.durable_objects.bindings) {
@@ -246,6 +253,15 @@ describe('security headers (#323): the live site\'s, with the full policy enforc
 
   it('on every page and file, also one that is not found', async () => {
     for (const path of ['/', '/stowe', '/photos/stowe.jpg', '/icons/icon-192.png', '/data/stowe/resort.json', '/missing.js']) expectHeaders(await setup().call(path), path);
+  });
+
+  it('on directions refused without a pass, and on a file the browser already has', async () => {
+    const refused = await setup({}, { hasPass: false }).call('/data/stowe/graph.json');
+    expect(refused.status).toBe(402);
+    expectHeaders(refused, '402');
+    const kept = await setup({ ASSETS: { fetch: async () => new Response(null, { status: 304 }) } }).call('/photos/stowe.jpg');
+    expect(kept.status).toBe(304);
+    expectHeaders(kept, '304');
   });
 
   it('on the server\'s own small pages, which keep their own referrer policy: their form needs it', async () => {
