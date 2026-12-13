@@ -1,0 +1,45 @@
+{
+ "id": "altay-alps",
+ "name": "Altay Alps",
+ "region": "Shyghys Qazaqstan, KZ",
+ "tz": "Asia/Almaty",
+ "auto": true,
+ "area_osm": "way/1587434877",
+ "include_ways": [
+  182211650,
+  182211651,
+  542759162,
+  542759163
+ ],
+ "osm_bbox": [
+  82.9947,
+  49.9313,
+  83.0382,
+  49.9574
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "9ae828850879b99fbf2c65e91073de3c037f51c7",
+  "cc": "KZ",
+  "runs": 11,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "14034",
+  "web": "https://alps.altay.kz/"
+ },
+ "area_name": "Altay Alps",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

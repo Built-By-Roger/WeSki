@@ -550,7 +550,7 @@ export default {
   1490: "Schwierigkeit erhöht: steiler als die Einstufung in OpenStreetMap",
   1491: "Schwierigkeit noch nicht mit der Liste des Skigebiets abgeglichen",
   1492: "Die Schwierigkeitsgrade der Pisten sind noch nicht mit der Liste des Skigebiets abgeglichen: Sie stammen aus OpenStreetMap. Die Beschilderung am Berg gilt immer.",
-  1493: "Weniger detailliertes Gelände für diesen Berg (30 m): Die Hänge wirken in 3D flacher, als sie sind.",
+  1493: "Weniger detailliertes Gelände für diesen Berg: Die Hänge wirken in 3D flacher, als sie sind.",
   1494: "Text löschen",
   1500: "1 Skitag gespeichert – mit einem Pass freischalten",
   1501: "{0} Skitage gespeichert – mit einem Pass freischalten",

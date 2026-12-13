@@ -1,0 +1,41 @@
+{
+ "id": "base-chunkurchak",
+ "name": "Горнолыжная база Чункурчак, Ski base Chunkurchak",
+ "region": "Chuy, KG",
+ "tz": "Asia/Bishkek",
+ "auto": true,
+ "area_osm": "way/320417628",
+ "include_ways": [
+  322495806,
+  386946199,
+  506674346,
+  1008834522,
+  1008834524,
+  1008834528
+ ],
+ "osm_bbox": [
+  74.6233,
+  42.6188,
+  74.6494,
+  42.6434
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f8b086b3724a88f650af1454ca596875f52fc90d",
+  "cc": "KG",
+  "runs": 12,
+  "lifts": 6,
+  "rated": 0.917,
+  "skimap": "4782",
+  "web": "https://www.chunkurchak.kg/"
+ },
+ "area_name": "Горнолыжная база Чункурчак",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

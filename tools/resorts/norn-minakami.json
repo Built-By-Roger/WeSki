@@ -1,0 +1,39 @@
+{
+ "id": "norn-minakami",
+ "name": "ノルン水上, Norn Minakami",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/389722521",
+ "include_ways": [
+  92537242,
+  92537244,
+  92537246,
+  92537248
+ ],
+ "osm_bbox": [
+  138.9222,
+  36.7351,
+  138.9461,
+  36.7468
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "ec6858fb3fefd0046214cc54e2e6fe1c26be6f64",
+  "cc": "JP",
+  "runs": 9,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1457",
+  "web": "http://www.norn.co.jp/"
+ },
+ "area_name": "ノルン水上",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

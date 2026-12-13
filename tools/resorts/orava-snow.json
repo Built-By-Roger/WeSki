@@ -1,0 +1,39 @@
+{
+ "id": "orava-snow",
+ "name": "Orava Snow",
+ "region": "Zilina, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/996259001",
+ "include_ways": [
+  95507778,
+  96794173,
+  827609131,
+  827609132
+ ],
+ "osm_bbox": [
+  19.1684,
+  49.3748,
+  19.1986,
+  49.3895
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "34ff2598311c36ca87ff4c084b23037276b3e936",
+  "cc": "SK",
+  "runs": 10,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "16148",
+  "web": "https://www.oravasnow.sk/"
+ },
+ "area_name": "Orava Snow",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

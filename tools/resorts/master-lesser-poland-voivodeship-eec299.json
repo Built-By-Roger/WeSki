@@ -36,5 +36,6 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "hold": "overlaps master-lesser-poland-voivodeship-fe870d (6 shared lifts): two maps of one place"
 }

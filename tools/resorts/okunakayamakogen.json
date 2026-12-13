@@ -1,0 +1,40 @@
+{
+ "id": "okunakayamakogen",
+ "name": "奥中山高原スキー場, Okunakayamakogen",
+ "region": "Iwate Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1221242138",
+ "include_ways": [
+  437240171,
+  437240172,
+  437240173,
+  437240174,
+  437240175
+ ],
+ "osm_bbox": [
+  141.1692,
+  40.0789,
+  141.1951,
+  40.0933
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "d7f20666449875a45dce67980f11db603ec062bc",
+  "cc": "JP",
+  "runs": 10,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1363",
+  "web": "https://www.okunakayamakogen.jp/"
+ },
+ "area_name": "奥中山高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

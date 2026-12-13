@@ -1,0 +1,40 @@
+{
+ "id": "chateraise-valley-koumi",
+ "name": "シャトレーゼスキーバレー小海, Chateraise Ski Valley Koumi",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1202440838",
+ "include_ways": [
+  454070893,
+  454070894,
+  454070895,
+  454070896,
+  454070897
+ ],
+ "osm_bbox": [
+  138.3915,
+  36.0468,
+  138.4172,
+  36.0611
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "88d2eeeb9c8c1a117fb464e9e3e8cc6300a1f610",
+  "cc": "JP",
+  "runs": 9,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1625",
+  "web": "https://koumi.chateraiseski.jp/"
+ },
+ "area_name": "シャトレーゼスキーバレー小海",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "stacja-narciarska-laskowa-kamionna",
+ "name": "Stacja Narciarska Laskowa-Kamionna",
+ "region": "Lesser Poland Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "way/967067522",
+ "include_ways": [
+  158025302,
+  158025303,
+  158025304,
+  158025305,
+  1022961218
+ ],
+ "osm_bbox": [
+  20.3941,
+  49.7725,
+  20.4245,
+  49.7828
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "e83a0c7c3b9e37523e83b71a8ba5c75eff063155",
+  "cc": "PL",
+  "runs": 12,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "12568",
+  "web": "https://www.www.laskowa-ski.pl/"
+ },
+ "area_name": "Stacja Narciarska Laskowa-Kamionna",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

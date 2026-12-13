@@ -1,0 +1,46 @@
+{
+ "id": "semenic",
+ "name": "Semenic",
+ "region": "Caras-Severin, RO",
+ "tz": "Europe/Bucharest",
+ "auto": true,
+ "area_osm": "way/300236978",
+ "include_ways": [
+  860829810,
+  1024610635,
+  1024610639,
+  1024610643
+ ],
+ "osm_bbox": [
+  22.0281,
+  45.1776,
+  22.0688,
+  45.2168
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "763f564071c847b24b7be54dd713dff54ed3d95a",
+  "cc": "RO",
+  "runs": 11,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1919",
+  "web": null
+ },
+ "area_name": "Semenic",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Idioților"
+ ],
+ "isolated_notes": {
+  "Idioților": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "2 dead-end runs; 1 runs climb more than 12 m"
+}

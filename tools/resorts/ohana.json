@@ -1,0 +1,45 @@
+{
+ "id": "ohana",
+ "name": "Ohana",
+ "region": "Fukui Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201639229",
+ "include_ways": [
+  452320332,
+  452320333,
+  452320334,
+  452320335
+ ],
+ "osm_bbox": [
+  136.079,
+  35.5284,
+  136.0998,
+  35.5416
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "d5ab56b94772f735862a6cf0812cdc6c272d4ec2",
+  "cc": "JP",
+  "runs": 6,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1725",
+  "web": "https://ohana-shiga.com/"
+ },
+ "area_name": "Ohana Resort",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

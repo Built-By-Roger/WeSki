@@ -1,0 +1,48 @@
+{
+ "id": "okutone",
+ "name": "奥利根スノーパーク, Okutone, おくとねすのーぱーく",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/569178790",
+ "include_ways": [
+  503097598,
+  503097600,
+  503097601,
+  503097602,
+  503097603,
+  1486184237
+ ],
+ "osm_bbox": [
+  139.0014,
+  36.7835,
+  139.0193,
+  36.8063
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "11a8ec4280ee0daafabeab3a7325f32cb8ac6fad",
+  "cc": "JP",
+  "runs": 9,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1458",
+  "web": "https://okutone.jp/"
+ },
+ "area_name": "奥利根スノーパーク",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift, Lift, Lift, Lift"
+}

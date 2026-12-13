@@ -1,0 +1,39 @@
+{
+ "id": "jeunesse-kurikoma",
+ "name": "ジュネス栗駒スキー場, Jeunesse Kurikoma",
+ "region": "Akita Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1466125233",
+ "include_ways": [
+  505797389,
+  505797390,
+  505797391,
+  505797394
+ ],
+ "osm_bbox": [
+  140.7179,
+  39.1502,
+  140.7467,
+  39.1663
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "9a0c57fc863bed8c93c71feeaae2089544f6576a",
+  "cc": "JP",
+  "runs": 13,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1382",
+  "web": "https://www.jeunesse-ski.com/"
+ },
+ "area_name": "ジュネス栗駒スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "sky-valley-sukai-barei-suki-ba",
+ "name": "スカイバレイスキー場, Sky Valley Ski Area, Sukai barei sukī-ba",
+ "region": "Hyogo Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/952183492",
+ "include_ways": [
+  449166508,
+  449166509,
+  449166511,
+  449166515,
+  952187040
+ ],
+ "osm_bbox": [
+  134.5508,
+  35.3893,
+  134.5786,
+  35.4012
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "6e603305e60b3be0b43a4ec59b3502e7c0dcac33",
+  "cc": "JP",
+  "runs": 7,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1746",
+  "web": "https://skyvalley.jp/"
+ },
+ "area_name": "スカイバレイスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

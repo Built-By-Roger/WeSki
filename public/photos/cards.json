@@ -99,10 +99,20 @@
   "runs": 92,
   "lifts": 58
  },
+ "altay-alps": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "alyeska": {
   "made": "2026-11-25",
   "runs": 92,
   "lifts": 7
+ },
+ "amihari-onsen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
  },
  "andes-tower-hills": {
   "made": "2026-12-13",
@@ -113,6 +123,16 @@
   "made": "2026-11-25",
   "runs": 89,
   "lifts": 9
+ },
+ "ani-mt-moriyoshi": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 4
+ },
+ "anilio-metsovo": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 4
  },
  "annaboda-storstenshojde": {
   "made": "2026-12-13",
@@ -258,6 +278,11 @@
   "made": "2026-12-13",
   "runs": 30,
   "lifts": 15
+ },
+ "base-chunkurchak": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "bear-creek-mountain-slopes": {
   "made": "2026-12-13",
@@ -464,10 +489,20 @@
   "runs": 26,
   "lifts": 7
  },
+ "borgafjallbackarna": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 3
+ },
  "borovets": {
   "made": "2026-12-13",
   "runs": 22,
   "lifts": 14
+ },
+ "bortelid-skisenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "boston-mills": {
   "made": "2026-11-25",
@@ -694,11 +729,6 @@
   "runs": 46,
   "lifts": 7
  },
- "center-brezovica": {
-  "made": "2026-12-13",
-  "runs": 0,
-  "lifts": 7
- },
  "center-kopaonik": {
   "made": "2026-12-13",
   "runs": 45,
@@ -773,6 +803,11 @@
   "made": "2026-12-13",
   "runs": 1,
   "lifts": 3
+ },
+ "chateraise-valley-koumi": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
  },
  "cherry-peak": {
   "made": "2026-12-13",
@@ -954,6 +989,11 @@
   "runs": 67,
   "lifts": 11
  },
+ "dolni-morava-sport-relax": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 10
+ },
  "dombay": {
   "made": "2026-12-13",
   "runs": 12,
@@ -1093,11 +1133,6 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 4
- },
- "fox-peak": {
-  "made": "2026-12-13",
-  "runs": 13,
-  "lifts": 5
  },
  "fu-s-snow": {
   "made": "2026-12-13",
@@ -1249,11 +1284,6 @@
   "runs": 10,
   "lifts": 6
  },
- "gubaha": {
-  "made": "2026-12-13",
-  "runs": 18,
-  "lifts": 9
- },
  "gunstock-recreation": {
   "made": "2026-11-25",
   "runs": 51,
@@ -1263,6 +1293,11 @@
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 11
+ },
+ "hachimantai-panorama-are": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
  },
  "hafjell": {
   "made": "2026-12-13",
@@ -1459,6 +1494,11 @@
   "runs": 25,
   "lifts": 7
  },
+ "hovden-alpinsenter": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 9
+ },
  "howelson-hill": {
   "made": "2026-12-13",
   "runs": 14,
@@ -1519,11 +1559,6 @@
   "runs": 0,
   "lifts": 8
  },
- "itoigawa-seaside-valley": {
-  "made": "2026-12-13",
-  "runs": 0,
-  "lifts": 5
- },
  "iwappara": {
   "made": "2026-12-13",
   "runs": 0,
@@ -1578,6 +1613,11 @@
   "made": "2026-11-25",
   "runs": 91,
   "lifts": 9
+ },
+ "jeunesse-kurikoma": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
  },
  "jiigatake-snow": {
   "made": "2026-12-13",
@@ -1734,10 +1774,20 @@
   "runs": 39,
   "lifts": 23
  },
+ "klimpfjallsbackarna": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "klovsjo-storhogna": {
   "made": "2026-12-13",
   "runs": 22,
   "lifts": 17
+ },
+ "koide": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "kompleks-pilsko-jontek": {
   "made": "2026-12-13",
@@ -1759,15 +1809,15 @@
   "runs": 10,
   "lifts": 8
  },
- "krasnoye-ozero": {
-  "made": "2026-12-13",
-  "runs": 3,
-  "lifts": 7
- },
  "kronplatz-plan-de-corones-kronplatz-plan": {
   "made": "2026-12-13",
   "runs": 50,
   "lifts": 27
+ },
+ "kubinska-hola": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 9
  },
  "kungsberget": {
   "made": "2026-12-13",
@@ -1819,6 +1869,11 @@
   "runs": 15,
   "lifts": 3
  },
+ "laajavuori": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 6
+ },
  "labrador-mountain": {
   "made": "2026-12-13",
   "runs": 23,
@@ -1833,6 +1888,11 @@
   "made": "2026-12-13",
   "runs": 17,
   "lifts": 6
+ },
+ "las-araucarias-formerly-llaima": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 4
  },
  "las-lenas": {
   "made": "2026-12-13",
@@ -1934,6 +1994,11 @@
   "runs": 45,
   "lifts": 54
  },
+ "litmanova": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "lofsdalen": {
   "made": "2026-12-13",
   "runs": 24,
@@ -2023,6 +2088,11 @@
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 7
+ },
+ "malyovitsa": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 5
  },
  "mammoth": {
   "made": "2026-11-25",
@@ -2119,6 +2189,11 @@
   "runs": 5,
   "lifts": 2
  },
+ "minenohara-kogen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "misery-mountain-hill": {
   "made": "2026-12-13",
   "runs": 30,
@@ -2128,6 +2203,16 @@
   "made": "2026-11-25",
   "runs": 59,
   "lifts": 7
+ },
+ "miyagi-zao-shichikashuku": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 4
+ },
+ "miyagi-zao-shiroishi": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 4
  },
  "mizuho-highland": {
   "made": "2026-12-13",
@@ -2549,6 +2634,11 @@
   "runs": 17,
   "lifts": 5
  },
+ "nowa-osada": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "nozawa-onsen": {
   "made": "2026-12-13",
   "runs": 39,
@@ -2594,6 +2684,11 @@
   "runs": 125,
   "lifts": 21
  },
+ "okunakayamakogen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "okutadami-maruyama": {
   "made": "2026-12-13",
   "runs": 3,
@@ -2609,10 +2704,20 @@
   "runs": 28,
   "lifts": 15
  },
+ "orava-snow": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 4
+ },
  "orcieres-merlette": {
   "made": "2026-12-13",
   "runs": 41,
   "lifts": 26
+ },
+ "osa": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
  },
  "oslo-skisenter": {
   "made": "2026-12-13",
@@ -2653,6 +2758,11 @@
   "made": "2026-11-25",
   "runs": 296,
   "lifts": 44
+ },
+ "pallas-hiihtokeskus-pallas": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "pamporovo": {
   "made": "2026-12-13",
@@ -2709,6 +2819,11 @@
   "runs": 25,
   "lifts": 10
  },
+ "pelion-agriolefkes-centre": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 5
+ },
  "perfect-north-slopes": {
   "made": "2026-11-25",
   "runs": 24,
@@ -2718,11 +2833,6 @@
   "made": "2026-12-13",
   "runs": 106,
   "lifts": 45
- },
- "peuramaa": {
-  "made": "2026-12-13",
-  "runs": 11,
-  "lifts": 8
  },
  "pheonix-park": {
   "made": "2026-12-13",
@@ -2929,6 +3039,11 @@
   "runs": 14,
   "lifts": 9
  },
+ "resort-henan": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "resort-inner-mongolia-07484f": {
   "made": "2026-12-13",
   "runs": 13,
@@ -2964,6 +3079,16 @@
   "runs": 12,
   "lifts": 7
  },
+ "resort-sichuan-75041c": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
+ },
+ "resort-xinjiang-uyghur-1d4e49": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 8
+ },
  "resort-xinjiang-uyghur-6230ab": {
   "made": "2026-12-13",
   "runs": 55,
@@ -2982,11 +3107,6 @@
  "riksgransen": {
   "made": "2026-12-13",
   "runs": 15,
-  "lifts": 6
- },
- "rldal-skisenter": {
-  "made": "2026-12-13",
-  "runs": 1,
   "lifts": 6
  },
  "romme-alpin": {
@@ -3073,6 +3193,11 @@
   "made": "2026-11-25",
   "runs": 62,
   "lifts": 5
+ },
+ "sanlaiva": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 3
  },
  "santa-fe-santa-fe-q38555": {
   "made": "2026-11-25",
@@ -3294,20 +3419,30 @@
   "runs": 4,
   "lifts": 4
  },
- "skagahgdi-skisenter": {
+ "skalafell": {
   "made": "2026-12-13",
   "runs": 0,
-  "lifts": 2
+  "lifts": 4
  },
  "skalanka": {
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 7
  },
+ "skeikampen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 11
+ },
  "ski-sundown": {
   "made": "2026-11-25",
   "runs": 17,
   "lifts": 5
+ },
+ "skiareal-benecko": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 13
  },
  "skiareal-horni-domky-lysa-hora": {
   "made": "2026-12-13",
@@ -3338,6 +3473,11 @@
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 7
+ },
+ "skimore-oslo": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 11
  },
  "skiwelt": {
   "made": "2026-11-25",
@@ -3444,6 +3584,11 @@
   "runs": 18,
   "lifts": 6
  },
+ "sogn-skisenter": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 4
+ },
  "sogndal-skisenter": {
   "made": "2026-12-13",
   "runs": 0,
@@ -3453,6 +3598,11 @@
   "made": "2026-11-25",
   "runs": 60,
   "lifts": 37
+ },
+ "solheisen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "solitude": {
   "made": "2026-11-25",
@@ -3504,6 +3654,11 @@
   "runs": 0,
   "lifts": 5
  },
+ "sotwiny-arena": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 4
+ },
  "spirit-mountain": {
   "made": "2026-12-13",
   "runs": 20,
@@ -3519,10 +3674,20 @@
   "runs": 83,
   "lifts": 40
  },
+ "stacja-narciarska-laskowa-kamionna": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "stacja-narciarska-mae-ciche": {
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 6
+ },
+ "stavtjorn-alpin-aksjeselskap": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
  },
  "steamboat": {
   "made": "2026-11-25",
@@ -3538,6 +3703,11 @@
   "made": "2026-11-25",
   "runs": 75,
   "lifts": 14
+ },
+ "storklinten": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 3
  },
  "storlien": {
   "made": "2026-12-13",
@@ -3669,6 +3839,11 @@
   "runs": 15,
   "lifts": 4
  },
+ "sveitsin-hiihtokeskus": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 5
+ },
  "swiss-valley-lodge": {
   "made": "2026-12-13",
   "runs": 13,
@@ -3689,6 +3864,11 @@
   "runs": 17,
   "lifts": 5
  },
+ "takamine-mountain-park": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "takasu-snow-park": {
   "made": "2026-12-13",
   "runs": 13,
@@ -3698,6 +3878,11 @@
   "made": "2026-11-25",
   "runs": 75,
   "lifts": 7
+ },
+ "tanay": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 3
  },
  "tandadalen": {
   "made": "2026-12-13",
@@ -3738,6 +3923,11 @@
   "made": "2026-11-25",
   "runs": 139,
   "lifts": 19
+ },
+ "tengendai-kogen": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 4
  },
  "tenney-mountain": {
   "made": "2026-12-13",
@@ -3873,11 +4063,6 @@
   "made": "2026-12-13",
   "runs": 18,
   "lifts": 5
- },
- "ulricehamn-skicenter": {
-  "made": "2026-12-13",
-  "runs": 7,
-  "lifts": 8
  },
  "utah-olympic-park": {
   "made": "2026-12-13",

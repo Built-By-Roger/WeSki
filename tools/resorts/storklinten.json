@@ -1,0 +1,38 @@
+{
+ "id": "storklinten",
+ "name": "Storklinten",
+ "region": "Norrbotten, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "relation/22788438",
+ "include_ways": [
+  261119467,
+  261119468,
+  261119910
+ ],
+ "osm_bbox": [
+  21.2392,
+  66.0159,
+  21.2756,
+  66.0298
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "890619d2275be0de8d56605262f3b2b3839300b3",
+  "cc": "SE",
+  "runs": 15,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.storklinten.se/"
+ },
+ "area_name": "Storklinten",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

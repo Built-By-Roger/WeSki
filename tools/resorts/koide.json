@@ -1,0 +1,38 @@
+{
+ "id": "koide",
+ "name": "小出スキー場, Koide",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201567796",
+ "include_ways": [
+  627198692,
+  627198693,
+  627198694
+ ],
+ "osm_bbox": [
+  138.9429,
+  37.222,
+  138.9583,
+  37.232
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "bd5deedc9582936e33361794c64170ab8e99a095",
+  "cc": "JP",
+  "runs": 7,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1497",
+  "web": "https://www.sp-koide.org/"
+ },
+ "area_name": "小出スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "hogfjallet",
+ "name": "Högfjället",
+ "region": "Dalarna, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "relation/17961541",
+ "include_ways": [
+  44525305,
+  151062369,
+  151062372,
+  151062377,
+  151066061,
+  151067497,
+  151067510,
+  154647839,
+  261297367,
+  261297368,
+  1498418346,
+  1498418349,
+  1498418351,
+  1498418353
+ ],
+ "osm_bbox": [
+  13.0939,
+  61.1429,
+  13.1806,
+  61.1669
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0074cb1c4f19403be0ee5f830da0015c522e7509",
+  "cc": "SE",
+  "runs": 16,
+  "lifts": 14,
+  "rated": 1.0,
+  "skimap": "2014",
+  "web": "https://www.skistar.com/en/ski-destinations/salen"
+ },
+ "area_name": "Högfjället",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "overlaps lindvallen (14 shared lifts): two maps of one place"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "yogo-kogen",
+ "name": "余呉高原スキー場, Yogo Kogen",
+ "region": "Fukui Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1169304510",
+ "include_ways": [
+  452639274,
+  452639275,
+  452639277,
+  1389289015
+ ],
+ "osm_bbox": [
+  136.1459,
+  35.6906,
+  136.1619,
+  35.7034
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "f802bc260a05b407ef30348f8bee5b562748d185",
+  "cc": "JP",
+  "runs": 7,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1728",
+  "web": "http://www.yogo45.co.jp/"
+ },
+ "area_name": "余呉高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}
