@@ -57,5 +57,6 @@
   "Luftseilbahn Spis-Sinsgäu": "rule: not joined to the rest of the lifts on the map",
   "Skilift Chrüzhütte-Nätschboden": "rule: not joined to the rest of the lifts on the map",
   "Skilift Urnerstafel-Nätschboden": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them); lifts not joined to the rest of the map (isolated by rule): Luftseilbahn Fell-Chrüzhütte, Luftseilbahn Post-Schmidsboden, Luftseilbahn Post-Haldiwald, Luftseilbahn Fell-Spis, Luftseilbahn Fellboden-Bannalpsee, Luftseilbahn Spis-Sinsgäu"
 }

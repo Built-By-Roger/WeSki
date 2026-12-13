@@ -309,6 +309,11 @@
   "runs": 146,
   "lifts": 48
  },
+ "artesina": {
+  "made": "2026-12-13",
+  "runs": 28,
+  "lifts": 13
+ },
  "asarigawa-onsen": {
   "made": "2026-12-13",
   "runs": 8,
@@ -1029,6 +1034,11 @@
   "runs": 53,
   "lifts": 33
  },
+ "certov-javorniky": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 6
+ },
  "chabanon": {
   "made": "2026-12-13",
   "runs": 24,
@@ -1153,6 +1163,11 @@
   "made": "2026-12-13",
   "runs": 13,
   "lifts": 5
+ },
+ "confin-san-bernardino": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 6
  },
  "cooper": {
   "made": "2026-12-13",
@@ -1593,6 +1608,11 @@
   "made": "2026-12-13",
   "runs": 102,
   "lifts": 38
+ },
+ "formigueres": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 7
  },
  "forni-di-sopra": {
   "made": "2026-12-13",
@@ -2129,6 +2149,11 @@
   "runs": 15,
   "lifts": 7
  },
+ "hohenbogen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
+ },
  "hohwald-beatenberg": {
   "made": "2026-12-13",
   "runs": 1,
@@ -2429,6 +2454,11 @@
   "runs": 0,
   "lifts": 5
  },
+ "kasberg-grunau-almtal": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 13
+ },
  "kashimayari-snow": {
   "made": "2026-12-13",
   "runs": 11,
@@ -2593,6 +2623,11 @@
   "made": "2026-12-13",
   "runs": 6,
   "lifts": 6
+ },
+ "kranjska-gora": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 15
  },
  "krasnaya-glinka": {
   "made": "2026-12-13",
@@ -2778,6 +2813,11 @@
   "made": "2026-12-13",
   "runs": 21,
   "lifts": 2
+ },
+ "laye": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 7
  },
  "le-chazelet": {
   "made": "2026-12-13",
@@ -3649,6 +3689,11 @@
   "runs": 24,
   "lifts": 23
  },
+ "nara": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 7
+ },
  "narvikfjellet": {
   "made": "2026-12-13",
   "runs": 4,
@@ -3989,6 +4034,11 @@
   "runs": 25,
   "lifts": 10
  },
+ "pejo-3000": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 6
+ },
  "pelion-agriolefkes-centre": {
   "made": "2026-12-13",
   "runs": 4,
@@ -4013,6 +4063,11 @@
   "made": "2026-12-13",
   "runs": 11,
   "lifts": 8
+ },
+ "peyragudes": {
+  "made": "2026-12-13",
+  "runs": 52,
+  "lifts": 23
  },
  "pheonix-park": {
   "made": "2026-12-13",
@@ -4599,6 +4654,11 @@
   "runs": 0,
   "lifts": 4
  },
+ "san-bernadino-pian-cales": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 4
+ },
  "san-vigilio": {
   "made": "2026-12-13",
   "runs": 2,
@@ -4679,6 +4739,11 @@
   "runs": 8,
   "lifts": 6
  },
+ "schlick-2000": {
+  "made": "2026-12-13",
+  "runs": 34,
+  "lifts": 14
+ },
  "schnalstal": {
   "made": "2026-12-13",
   "runs": 22,
@@ -4738,6 +4803,11 @@
   "made": "2026-12-13",
   "runs": 124,
   "lifts": 48
+ },
+ "serlesbahnen": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 4
  },
  "serre-chevalier": {
   "made": "2026-12-13",
@@ -6183,6 +6253,11 @@
   "made": "2026-12-13",
   "runs": 82,
   "lifts": 55
+ },
+ "zoncolan-concolan": {
+  "made": "2026-12-13",
+  "runs": 36,
+  "lifts": 16
  },
  "zuoz": {
   "made": "2026-12-13",

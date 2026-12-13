@@ -35,5 +35,6 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "hold": "only 15 of 21 run pieces reachable from a lift; 2 runs no lift reaches; 1 dead-end runs"
 }
