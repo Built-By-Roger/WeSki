@@ -1285,6 +1285,10 @@
    "source": "https://catamountski.com/winter/the-mountain/uphill",
    "checked": "2026-11-23"
   },
+  "center-brezovica": {
+   "country": "XK",
+   "checked": "2026-12-13"
+  },
   "center-kopaonik": {
    "country": "RS",
    "checked": "2026-12-13"
@@ -1502,6 +1506,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "didveli": {
+   "country": "GE",
+   "checked": "2026-12-13"
+  },
   "diedamskopf": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -1520,6 +1528,10 @@
   },
   "du-mont-gleason": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "dundret-gallivare": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "dynaland": {
@@ -1624,6 +1636,10 @@
   },
   "fox-hill": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "fox-peak": {
+   "country": "NZ",
    "checked": "2026-12-13"
   },
   "fu-s-snow": {
@@ -1757,6 +1773,10 @@
   },
   "grovelfjall": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "gubaha": {
+   "country": "RU",
    "checked": "2026-12-13"
   },
   "gunstock-recreation": {
@@ -1979,6 +1999,14 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "iso-syote": {
+   "country": "FI",
+   "checked": "2026-12-13"
+  },
+  "itoigawa-seaside-valley": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "iwappara": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2180,6 +2208,10 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "kompleks-pilsko-jontek": {
+   "country": "PL",
+   "checked": "2026-12-13"
+  },
   "kongsberg": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -2189,6 +2221,10 @@
    "checked": "2026-12-13"
   },
   "krasnaya-glinka": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
+  "krasnoye-ozero": {
    "country": "RU",
    "checked": "2026-12-13"
   },
@@ -2956,6 +2992,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "olos": {
+   "country": "FI",
+   "checked": "2026-12-13"
+  },
   "oppdal-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -3073,6 +3113,10 @@
   },
   "perisher": {
    "country": "AU",
+   "checked": "2026-12-13"
+  },
+  "peuramaa": {
+   "country": "FI",
    "checked": "2026-12-13"
   },
   "pheonix-park": {
@@ -3301,6 +3345,10 @@
    "checked": "2026-12-13"
   },
   "riksgransen": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "rldal-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
   },
@@ -3563,6 +3611,10 @@
    "checked": "2026-12-13"
   },
   "sjusjen-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "skagahgdi-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
   },
@@ -4109,6 +4161,10 @@
   },
   "tyrol-basin-and-snowboard": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "ulricehamn-skicenter": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "utah-olympic-park": {
