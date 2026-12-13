@@ -1,0 +1,57 @@
+{
+ "id": "piani-di-bobbio-valtorta-skiarea",
+ "name": "Piani di Bobbio - Valtorta Skiarea",
+ "region": "Bergamo, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/1121252796",
+ "include_ways": [
+  52474291,
+  52474292,
+  52474293,
+  52474294,
+  72237264,
+  85684395,
+  127008973,
+  277247834,
+  322894790,
+  1013448964,
+  1040520365,
+  1348526252,
+  1489081956
+ ],
+ "osm_bbox": [
+  9.4591,
+  45.9486,
+  9.516,
+  45.9824
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "72438266ce73580af0c90e93ee73d74e2f9363da",
+  "cc": "IT",
+  "runs": 30,
+  "lifts": 13,
+  "rated": 0.967,
+  "skimap": "4437",
+  "web": "https://www.pianidibobbio.com/"
+ },
+ "area_name": "Piani di Bobbio - Valtorta Skiarea",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Barzio - Piani di Bobbio"
+ ],
+ "isolated_lifts": [
+  "Valtorta"
+ ],
+ "isolated_notes": {
+  "Valtorta": "rule: not joined to the rest of the lifts on the map"
+ }
+}

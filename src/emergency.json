@@ -776,6 +776,10 @@
    "country": "GR",
    "checked": "2026-12-13"
   },
+  "ankogel-mallnitz": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "annaboda-storstenshojde": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -1396,6 +1400,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "cari": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "cascade-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1802,6 +1810,14 @@
    "country": "ES",
    "checked": "2026-12-13"
   },
+  "estacio-de-muntanya-vall-de-nuria": {
+   "country": "ES",
+   "checked": "2026-12-13"
+  },
+  "estacion-de-esqui-y-montana-de-sierra-ne": {
+   "country": "ES",
+   "checked": "2026-12-13"
+  },
   "estacion-esqui-antillanca": {
    "country": "CL",
    "checked": "2026-12-13"
@@ -1846,6 +1862,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "figura-praded": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "fjatervalen": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -1868,6 +1888,10 @@
   },
   "foret-blanche-vars-risoul": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "forni-di-sopra": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "fox-hill": {
@@ -1932,6 +1956,10 @@
   },
   "geihoku-kokusai": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "geikopf": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "geilo-viken-5acf20": {
@@ -3052,6 +3080,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "mitterdorf": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "miyagi-zao-shichikashuku": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -3163,6 +3195,10 @@
   },
   "montcalm": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "monte-bondone": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "montgenevre": {
@@ -3715,6 +3751,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "piani-di-bobbio-valtorta-skiarea": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "pico-mountain": {
    "country": "US",
    "checked": "2026-11-23"
@@ -4003,6 +4043,10 @@
    "label": "Revelstoke Ski Patrol",
    "source": "https://skimap.org/skimaps/view/39313",
    "checked": "2026-11-23"
+  },
+  "riesneralm-donnersbachwald": {
+   "country": "AT",
+   "checked": "2026-12-13"
   },
   "rifflsee": {
    "country": "AT",
@@ -4425,6 +4469,10 @@
   "skiwelt": {
    "country": "AT",
    "checked": "2026-11-23"
+  },
+  "skiwelt-schoneck": {
+   "country": "DE",
+   "checked": "2026-12-13"
   },
   "sky-tavern": {
    "country": "US",
@@ -5113,6 +5161,10 @@
   },
   "vercorin": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "verena-2000": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "veterans-memorial": {

@@ -174,6 +174,11 @@
   "runs": 8,
   "lifts": 4
  },
+ "ankogel-mallnitz": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 6
+ },
  "annaboda-storstenshojde": {
   "made": "2026-12-13",
   "runs": 9,
@@ -839,6 +844,11 @@
   "runs": 27,
   "lifts": 15
  },
+ "cari": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 4
+ },
  "cascade-mountain": {
   "made": "2026-11-25",
   "runs": 47,
@@ -1304,6 +1314,16 @@
   "runs": 26,
   "lifts": 13
  },
+ "estacio-de-muntanya-vall-de-nuria": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 7
+ },
+ "estacion-de-esqui-y-montana-de-sierra-ne": {
+  "made": "2026-12-13",
+  "runs": 130,
+  "lifts": 25
+ },
  "estacion-esqui-antillanca": {
   "made": "2026-12-13",
   "runs": 16,
@@ -1354,6 +1374,11 @@
   "runs": 0,
   "lifts": 3
  },
+ "figura-praded": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 5
+ },
  "fjatervalen": {
   "made": "2026-12-13",
   "runs": 10,
@@ -1383,6 +1408,11 @@
   "made": "2026-12-13",
   "runs": 102,
   "lifts": 38
+ },
+ "forni-di-sopra": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 10
  },
  "fox-hill": {
   "made": "2026-12-13",
@@ -1463,6 +1493,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 6
+ },
+ "geikopf": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 8
  },
  "geilo-viken-5acf20": {
   "made": "2026-12-13",
@@ -2744,6 +2779,11 @@
   "runs": 59,
   "lifts": 7
  },
+ "mitterdorf": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 9
+ },
  "miyagi-zao-shichikashuku": {
   "made": "2026-12-13",
   "runs": 6,
@@ -2868,6 +2908,11 @@
   "made": "2026-12-13",
   "runs": 22,
   "lifts": 9
+ },
+ "monte-bondone": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 4
  },
  "montgenevre": {
   "made": "2026-12-13",
@@ -3469,6 +3514,11 @@
   "runs": 16,
   "lifts": 2
  },
+ "piani-di-bobbio-valtorta-skiarea": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 13
+ },
  "pico-mountain": {
   "made": "2026-11-25",
   "runs": 57,
@@ -3803,6 +3853,11 @@
   "made": "2026-11-25",
   "runs": 71,
   "lifts": 7
+ },
+ "riesneralm-donnersbachwald": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 8
  },
  "rifflsee": {
   "made": "2026-12-13",
@@ -4308,6 +4363,11 @@
   "made": "2026-11-25",
   "runs": 169,
   "lifts": 80
+ },
+ "skiwelt-schoneck": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
  },
  "sky-tavern": {
   "made": "2026-12-13",
@@ -5053,6 +5113,11 @@
   "made": "2026-12-13",
   "runs": 16,
   "lifts": 12
+ },
+ "verena-2000": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 5
  },
  "veterans-memorial": {
   "made": "2026-12-13",

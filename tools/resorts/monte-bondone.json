@@ -1,0 +1,39 @@
+{
+ "id": "monte-bondone",
+ "name": "Monte Bondone",
+ "region": "Trento, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/336234488",
+ "include_ways": [
+  66087775,
+  93670002,
+  93670033,
+  184435033
+ ],
+ "osm_bbox": [
+  11.0311,
+  46.0229,
+  11.0766,
+  46.0552
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "aeb21ce1142007da7831ecfa92e398ced3f4db59",
+  "cc": "IT",
+  "runs": 18,
+  "lifts": 4,
+  "rated": 0.944,
+  "skimap": "2076",
+  "web": "https://www.skimontebondone.it/"
+ },
+ "area_name": "Monte Bondone",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
