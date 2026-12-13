@@ -1,0 +1,44 @@
+{
+ "id": "greolieres-les-neiges",
+ "name": "Gréolières-Les-Neiges",
+ "region": "Alpes-Maritimes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/549558968",
+ "include_ways": [
+  22754773,
+  22754774,
+  22754776,
+  22754777,
+  22754778,
+  22754779,
+  22764919,
+  23008598,
+  1207112115
+ ],
+ "osm_bbox": [
+  6.9271,
+  43.8117,
+  6.9891,
+  43.8342
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "2b9aee56a8afa944ff7f834ed515a1c2769ea733",
+  "cc": "FR",
+  "runs": 39,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "697",
+  "web": "https://www.stations-greolieres-audibergue.com"
+ },
+ "area_name": "Gréolières-Les-Neiges",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1079,7 +1079,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1635,7 +1635,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2680,7 +2680,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -3576,7 +3576,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3597,7 +3597,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4839,7 +4839,7 @@
   "trails": 202,
   "lifts": 102,
   "zones": true,
-  "bytes": 4519885,
+  "bytes": 4514158,
   "checked": true,
   "ext": [
    11675,
@@ -6244,6 +6244,28 @@
   ]
  },
  {
+  "id": "feuerkogel",
+  "name": "Feuerkogel",
+  "region": "Upper Austria, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.81507,
+  "lon": 13.71306,
+  "baseLat": 47.81297,
+  "baseLon": 13.75836,
+  "top": 1671,
+  "base": 468,
+  "trails": 11,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 448696,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4858,
+   2254
+  ]
+ },
+ {
   "id": "fideriser-heuberge",
   "name": "Fideriser Heuberge",
   "region": "Graubunden, Switzerland",
@@ -6563,6 +6585,28 @@
   "ext": [
    2240,
    1540
+  ]
+ },
+ {
+  "id": "fulufjellet-alpinsenter",
+  "name": "Fulufjellet alpinsenter",
+  "region": "Innlandet, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 61.38995,
+  "lon": 12.76553,
+  "baseLat": 61.39071,
+  "baseLon": 12.74544,
+  "top": 736,
+  "base": 515,
+  "trails": 8,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 188366,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2002,
+   1624
   ]
  },
  {
@@ -7310,11 +7354,32 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
    2450
+  ]
+ },
+ {
+  "id": "greolieres-les-neiges",
+  "name": "Gr\u00e9oli\u00e8res-Les-Neiges",
+  "region": "Alpes-Maritimes, France",
+  "tz": "Europe/Paris",
+  "lat": 43.81793,
+  "lon": 6.96597,
+  "baseLat": 43.82978,
+  "baseLon": 6.97029,
+  "top": 1765,
+  "base": 1399,
+  "trails": 27,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 355271,
+  "checked": false,
+  "ext": [
+   3528,
+   2618
   ]
  },
  {
@@ -7739,7 +7804,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -8147,7 +8212,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -8345,6 +8410,50 @@
   "ext": [
    1904,
    1386
+  ]
+ },
+ {
+  "id": "hocheck-erlebnisberg-oberaudorf",
+  "name": "Hocheck Erlebnisberg Oberaudorf",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.64531,
+  "lon": 12.14493,
+  "baseLat": 47.64708,
+  "baseLon": 12.16737,
+  "top": 848,
+  "base": 492,
+  "trails": 4,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 254826,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2632,
+   1414
+  ]
+ },
+ {
+  "id": "hochfelln",
+  "name": "Hochfelln",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.76264,
+  "lon": 12.5604,
+  "baseLat": 47.79764,
+  "baseLon": 12.59131,
+  "top": 1642,
+  "base": 586,
+  "trails": 0,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 526882,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3402,
+   4816
   ]
  },
  {
@@ -10670,6 +10779,27 @@
   ]
  },
  {
+  "id": "la-bresse-hohneck",
+  "name": "La Bresse - Hohneck",
+  "region": "Vosges, France",
+  "tz": "Europe/Paris",
+  "lat": 48.02156,
+  "lon": 6.99928,
+  "baseLat": 48.03512,
+  "baseLon": 6.96513,
+  "top": 1346,
+  "base": 876,
+  "trails": 34,
+  "lifts": 15,
+  "zones": false,
+  "bytes": 521016,
+  "checked": false,
+  "ext": [
+   3724,
+   2856
+  ]
+ },
+ {
   "id": "la-clusaz",
   "name": "La Clusaz",
   "region": "Haute-Savoie, France",
@@ -11731,6 +11861,28 @@
   "ext": [
    1330,
    1330
+  ]
+ },
+ {
+  "id": "liftanlagen-oberwilhams",
+  "name": "Liftanlagen Oberwilhams",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.60989,
+  "lon": 10.12019,
+  "baseLat": 47.61445,
+  "baseLon": 10.11495,
+  "top": 1043,
+  "base": 878,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 144059,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1428,
+   1652
   ]
  },
  {
@@ -13251,6 +13403,27 @@
   ]
  },
  {
+  "id": "mont-serein",
+  "name": "Mont Serein",
+  "region": "Vaucluse, France",
+  "tz": "Europe/Paris",
+  "lat": 44.17449,
+  "lon": 5.27061,
+  "baseLat": 44.18319,
+  "baseLon": 5.26277,
+  "top": 1812,
+  "base": 1388,
+  "trails": 9,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 277389,
+  "checked": false,
+  "ext": [
+   2212,
+   2058
+  ]
+ },
+ {
   "id": "mont-ste-marie",
   "name": "Mont Ste. Marie",
   "region": "Quebec, Canada",
@@ -13327,7 +13500,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -15646,6 +15819,28 @@
   ]
  },
  {
+  "id": "paljakan-matkailu-ja-hiihtokeskus",
+  "name": "Paljakan matkailu- ja hiihtokeskus",
+  "region": "Kainuu, Finland",
+  "tz": "Europe/Helsinki",
+  "lat": 64.67781,
+  "lon": 27.96627,
+  "baseLat": 64.67357,
+  "baseLon": 27.94972,
+  "top": 344,
+  "base": 165,
+  "trails": 1,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 209611,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1778,
+   2002
+  ]
+ },
+ {
   "id": "pallas-hiihtokeskus-pallas",
   "name": "Pallas Ski Resort, Hiihtokeskus Pallas",
   "region": "Lapland, Finland",
@@ -16370,7 +16565,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -16867,6 +17062,27 @@
   ]
  },
  {
+  "id": "rabbit-hill-snow",
+  "name": "Rabbit Hill Snow",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 53.37803,
+  "lon": -113.66884,
+  "baseLat": 53.38121,
+  "baseLon": -113.67248,
+  "top": 702,
+  "base": 633,
+  "trails": 10,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 124580,
+  "checked": false,
+  "ext": [
+   1428,
+   1344
+  ]
+ },
+ {
   "id": "raggal",
   "name": "Raggal",
   "region": "Vorarlberg, Austria",
@@ -17085,7 +17301,7 @@
  },
  {
   "id": "resort-beijing-050860",
-  "name": "\u519b\u90fd\u5c71\u6ed1\u96ea\u573a",
+  "name": "\u519b\u90fd\u5c71\u6ed1\u96ea\u573a, Jundushan Ski Resort",
   "region": "Beijing, China",
   "tz": "Asia/Shanghai",
   "lat": 40.24224,
@@ -17097,7 +17313,7 @@
   "trails": 8,
   "lifts": 11,
   "zones": false,
-  "bytes": 166412,
+  "bytes": 166434,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17107,7 +17323,7 @@
  },
  {
   "id": "resort-bogovinje-municipality",
-  "name": "\u0421\u043a\u0438\u0458\u0430\u0447\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u041f\u043e\u043f\u043e\u0432\u0430 \u0448\u0430\u043f\u043a\u0430",
+  "name": "\u0421\u043a\u0438\u0458\u0430\u0447\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u041f\u043e\u043f\u043e\u0432\u0430 \u0448\u0430\u043f\u043a\u0430, Popova Shapka Ski Center",
   "region": "Bogovinje Municipality, MK",
   "tz": "Europe/Skopje",
   "lat": 42.01505,
@@ -17119,7 +17335,7 @@
   "trails": 16,
   "lifts": 8,
   "zones": false,
-  "bytes": 418314,
+  "bytes": 418340,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17216,6 +17432,28 @@
   ]
  },
  {
+  "id": "resort-hebei-b2201b",
+  "name": "\u6d9e\u6e90\u4e03\u5c71\u6ed1\u96ea\u573a",
+  "region": "Hebei, China",
+  "tz": "Asia/Shanghai",
+  "lat": 39.32922,
+  "lon": 114.66638,
+  "baseLat": 39.3246,
+  "baseLon": 114.67945,
+  "top": 1126,
+  "base": 889,
+  "trails": 9,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 153059,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2086,
+   1834
+  ]
+ },
+ {
   "id": "resort-hebei-c5960e",
   "name": "\u91d1\u5c71\u5cad\u6ed1\u96ea\u573a",
   "region": "Hebei, China",
@@ -17239,7 +17477,7 @@
  },
  {
   "id": "resort-hebei-d6b4a4",
-  "name": "\u591a\u4e50\u7f8e\u5730\u5ea6\u5047\u5c71\u5e84&\u6ed1\u96ea\u573a",
+  "name": "\u591a\u4e50\u7f8e\u5730\u5ea6\u5047\u5c71\u5e84&\u6ed1\u96ea\u573a, Duolemeidi Ski Resort",
   "region": "Hebei, China",
   "tz": "Asia/Shanghai",
   "lat": 40.82929,
@@ -17251,7 +17489,7 @@
   "trails": 9,
   "lifts": 4,
   "zones": false,
-  "bytes": 231221,
+  "bytes": 231244,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17371,7 +17609,7 @@
  },
  {
   "id": "resort-leningrad",
-  "name": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430",
+  "name": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430, Zolotaya Dolina",
   "region": "Leningrad, RU",
   "tz": "Europe/Moscow",
   "lat": 60.52416,
@@ -17383,7 +17621,7 @@
   "trails": 7,
   "lifts": 13,
   "zones": true,
-  "bytes": 221957,
+  "bytes": 221974,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17437,7 +17675,7 @@
  },
  {
   "id": "resort-murmansk",
-  "name": "\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0412\u0443\u0434\u044a\u044f\u0432\u0440",
+  "name": "\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0412\u0443\u0434\u044a\u044f\u0432\u0440, Bolshoy Vudyavr",
   "region": "Murmansk, RU",
   "tz": "Europe/Moscow",
   "lat": 67.60822,
@@ -17449,7 +17687,7 @@
   "trails": 27,
   "lifts": 11,
   "zones": true,
-  "bytes": 536317,
+  "bytes": 536334,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17613,7 +17851,7 @@
  },
  {
   "id": "resort-xinjiang-uyghur-6230ab",
-  "name": "\u79be\u6728\uff08\u5409\u514b\u666e\u6797\uff09\u56fd\u9645\u6ed1\u96ea\u5ea6\u5047\u533a",
+  "name": "\u79be\u6728\uff08\u5409\u514b\u666e\u6797\uff09\u56fd\u9645\u6ed1\u96ea\u5ea6\u5047\u533a, Hemu Jikepulin Ski Resort",
   "region": "Xinjiang Uyghur, China",
   "tz": "Asia/Urumqi",
   "lat": 48.62961,
@@ -17625,7 +17863,7 @@
   "trails": 55,
   "lifts": 10,
   "zones": false,
-  "bytes": 881154,
+  "bytes": 881181,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -19083,7 +19321,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -23147,6 +23385,28 @@
   ]
  },
  {
+  "id": "val-d-aveto",
+  "name": "Val d'Aveto",
+  "region": "Genova, Italy",
+  "tz": "Europe/Rome",
+  "lat": 44.55561,
+  "lon": 9.49296,
+  "baseLat": 44.5517,
+  "baseLon": 9.47325,
+  "top": 1774,
+  "base": 1268,
+  "trails": 4,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 249935,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2520,
+   2254
+  ]
+ },
+ {
   "id": "val-gardena-groden-gherdeina",
   "name": "Val Gardena",
   "region": "Bolzano/Bozen, Italy",
@@ -23793,6 +24053,28 @@
   ]
  },
  {
+  "id": "weinebene",
+  "name": "Weinebene",
+  "region": "Carinthia, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.82939,
+  "lon": 14.99985,
+  "baseLat": 46.83842,
+  "baseLon": 15.00785,
+  "top": 1851,
+  "base": 1601,
+  "trails": 16,
+  "lifts": 8,
+  "zones": true,
+  "bytes": 273131,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2128,
+   2436
+  ]
+ },
+ {
   "id": "weisee-gletscherwelt",
   "name": "Wei\u00dfsee Gletscherwelt",
   "region": "Salzburg, Austria",
@@ -23849,7 +24131,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

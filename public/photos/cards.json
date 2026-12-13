@@ -1459,6 +1459,11 @@
   "runs": 133,
   "lifts": 10
  },
+ "feuerkogel": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 9
+ },
  "fideriser-heuberge": {
   "made": "2026-12-13",
   "runs": 0,
@@ -1532,6 +1537,11 @@
  "fukui-izumi": {
   "made": "2026-12-13",
   "runs": 0,
+  "lifts": 2
+ },
+ "fulufjellet-alpinsenter": {
+  "made": "2026-12-13",
+  "runs": 8,
   "lifts": 2
  },
  "funasdalen": {
@@ -1707,6 +1717,11 @@
  "greek-peak-mountain": {
   "made": "2026-12-13",
   "runs": 54,
+  "lifts": 9
+ },
+ "greolieres-les-neiges": {
+  "made": "2026-12-13",
+  "runs": 27,
   "lifts": 9
  },
  "gressoney-saint-jean": {
@@ -1948,6 +1963,16 @@
   "made": "2026-12-13",
   "runs": 8,
   "lifts": 3
+ },
+ "hocheck-erlebnisberg-oberaudorf": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 5
+ },
+ "hochfelln": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
  },
  "hochficht-bohmerwald": {
   "made": "2026-12-13",
@@ -2489,6 +2514,11 @@
   "runs": 0,
   "lifts": 5
  },
+ "la-bresse-hohneck": {
+  "made": "2026-12-13",
+  "runs": 34,
+  "lifts": 15
+ },
  "la-clusaz": {
   "made": "2026-12-13",
   "runs": 78,
@@ -2738,6 +2768,11 @@
   "made": "2026-12-13",
   "runs": 8,
   "lifts": 10
+ },
+ "liftanlagen-oberwilhams": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "lindvallen": {
   "made": "2026-12-13",
@@ -3093,6 +3128,11 @@
   "made": "2026-11-25",
   "runs": 70,
   "lifts": 9
+ },
+ "mont-serein": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 8
  },
  "mont-ste-marie": {
   "made": "2026-12-13",
@@ -3654,6 +3694,11 @@
   "runs": 296,
   "lifts": 44
  },
+ "paljakan-matkailu-ja-hiihtokeskus": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 7
+ },
  "pallas-hiihtokeskus-pallas": {
   "made": "2026-12-13",
   "runs": 0,
@@ -3939,6 +3984,11 @@
   "runs": 30,
   "lifts": 13
  },
+ "rabbit-hill-snow": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 8
+ },
  "raggal": {
   "made": "2026-12-13",
   "runs": 1,
@@ -4018,6 +4068,11 @@
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 5
+ },
+ "resort-hebei-b2201b": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 2
  },
  "resort-hebei-c5960e": {
   "made": "2026-12-13",
@@ -5399,6 +5454,11 @@
   "runs": 63,
   "lifts": 32
  },
+ "val-d-aveto": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 5
+ },
  "val-gardena-groden-gherdeina": {
   "made": "2026-11-25",
   "runs": 169,
@@ -5548,6 +5608,11 @@
   "made": "2026-11-25",
   "runs": 67,
   "lifts": 10
+ },
+ "weinebene": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 8
  },
  "weisee-gletscherwelt": {
   "made": "2026-12-13",

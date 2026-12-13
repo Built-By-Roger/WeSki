@@ -1,0 +1,53 @@
+{
+ "id": "cos-szczyrk",
+ "name": "COS Szczyrk",
+ "region": "Silesian Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "relation/20372636",
+ "include_ways": [
+  30912574,
+  85568348,
+  150199000,
+  150199001,
+  173949472,
+  327339444,
+  759909821,
+  1219484702,
+  1579128148
+ ],
+ "osm_bbox": [
+  19.0073,
+  49.6806,
+  19.0366,
+  49.71
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ddc84744a5056544e511606c3a03c2ff53efbb0f",
+  "cc": "PL",
+  "runs": 9,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "14622",
+  "web": "http://kaimowka.pl/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "C11",
+  "Kaimówka",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "C11": "rule: not joined to the rest of the lifts on the map",
+  "Kaimówka": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "Shares its summit with szczyrk-mountain (already on main, tests/resorts-list.test.js): one map per place."
+}

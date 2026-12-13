@@ -1930,6 +1930,10 @@
    "source": "https://skimap.org/skimaps/view/41906",
    "checked": "2026-11-24"
   },
+  "feuerkogel": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "fideriser-heuberge": {
    "country": "CH",
    "checked": "2026-12-13"
@@ -1988,6 +1992,10 @@
   },
   "fukui-izumi": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "fulufjellet-alpinsenter": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "funasdalen": {
@@ -2136,6 +2144,10 @@
   },
   "greek-peak-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "greolieres-les-neiges": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "gressoney-saint-jean": {
@@ -2341,6 +2353,14 @@
   },
   "hirugano-kogen": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "hocheck-erlebnisberg-oberaudorf": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
+  "hochfelln": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "hochficht-bohmerwald": {
@@ -2808,6 +2828,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "la-bresse-hohneck": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "la-clusaz": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -3026,6 +3050,10 @@
   },
   "liepkalnis-lipowka": {
    "country": "LT",
+   "checked": "2026-12-13"
+  },
+  "liftanlagen-oberwilhams": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "lindvallen": {
@@ -3340,6 +3368,10 @@
   "mont-sainte-anne": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "mont-serein": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "mont-ste-marie": {
    "country": "CA",
@@ -3851,6 +3883,10 @@
    "source": "https://www.palisadestahoe.com/footer/safety",
    "checked": "2026-11-23"
   },
+  "paljakan-matkailu-ja-hiihtokeskus": {
+   "country": "FI",
+   "checked": "2026-12-13"
+  },
   "pallas-hiihtokeskus-pallas": {
    "country": "FI",
    "checked": "2026-12-13"
@@ -4104,6 +4140,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "rabbit-hill-snow": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "raggal": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -4169,6 +4209,10 @@
    "checked": "2026-12-13"
   },
   "resort-hebei-aad9d1": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "resort-hebei-b2201b": {
    "country": "CN",
    "checked": "2026-12-13"
   },
@@ -5387,6 +5431,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "val-d-aveto": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "val-gardena-groden-gherdeina": {
    "country": "IT",
    "checked": "2026-11-24"
@@ -5518,6 +5566,10 @@
    "label": "Waterville Valley Ski Patrol",
    "source": "https://www.waterville.com/contact-ski-patrol",
    "checked": "2026-11-23"
+  },
+  "weinebene": {
+   "country": "AT",
+   "checked": "2026-12-13"
   },
   "weisee-gletscherwelt": {
    "country": "AT",
