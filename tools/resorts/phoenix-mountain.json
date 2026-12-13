@@ -1,0 +1,36 @@
+{
+ "id": "phoenix-mountain",
+ "name": "Phoenix Mountain",
+ "region": "British Columbia, Canada",
+ "tz": "America/Vancouver",
+ "auto": true,
+ "area_osm": "relation/5552850",
+ "include_ways": [
+  101303232,
+  101303233
+ ],
+ "osm_bbox": [
+  -118.6031,
+  49.0951,
+  -118.5704,
+  49.1162
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "206531d25c87671bf4c2705b9c8f968a4d35ed94",
+  "cc": "CA",
+  "runs": 18,
+  "lifts": 2,
+  "rated": 0.944,
+  "skimap": "51",
+  "web": "https://skiphoenix.ca/"
+ },
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 0.0,
+  "30m": 100.0
+ }
+}

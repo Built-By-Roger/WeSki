@@ -1,0 +1,88 @@
+{
+ "id": "aletsch-arena",
+ "name": "Aletsch Arena",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1226018440",
+ "include_ways": [
+  7847306,
+  8062182,
+  8112443,
+  23364268,
+  23384596,
+  23384613,
+  23384616,
+  23384624,
+  23384626,
+  23384640,
+  23384721,
+  23384907,
+  27470651,
+  27470653,
+  27470654,
+  27952796,
+  29330953,
+  29330954,
+  29330957,
+  29330959,
+  29346213,
+  29346214,
+  29346215,
+  29346359,
+  29346360,
+  53180706,
+  102454580,
+  272457444,
+  333508066,
+  333508067,
+  467634283,
+  467634284,
+  467634285,
+  561241525,
+  568530020,
+  711658290,
+  711658291,
+  784547520,
+  891983236,
+  891983237,
+  891983238,
+  1253731767,
+  1518765250
+ ],
+ "osm_bbox": [
+  8.0111,
+  46.3539,
+  8.1378,
+  46.4328
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "b2c9e0c9676494facd9255bdbf9ed4679bbff01e",
+  "cc": "CH",
+  "runs": 206,
+  "lifts": 43,
+  "rated": 0.976,
+  "skimap": "990",
+  "web": "https://www.aletscharena.ch/"
+ },
+ "area_name": "Aletsch Arena",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Betten - Bettmeralp",
+  "Betten Dorf - Bettmeralp"
+ ],
+ "isolated_lifts": [
+  "Mörel-Greich-Riederalp"
+ ],
+ "isolated_notes": {
+  "Mörel-Greich-Riederalp": "Valley gondola from the village of Mörel up to the resort; its bottom is in the valley with no run to it."
+ }
+}

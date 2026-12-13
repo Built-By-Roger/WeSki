@@ -1,0 +1,66 @@
+{
+ "id": "flumserberg",
+ "name": "Flumserberg",
+ "region": "Saint Gallen, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9053173",
+ "include_ways": [
+  22747699,
+  22747700,
+  22747701,
+  22747702,
+  22747703,
+  22747704,
+  22747707,
+  22747708,
+  22747710,
+  23517906,
+  23517922,
+  23521083,
+  30014456,
+  30014483,
+  50894903,
+  181307624,
+  269280099,
+  269280100,
+  292487586,
+  329603484,
+  383583082,
+  559244048,
+  964287126,
+  1037936392
+ ],
+ "osm_bbox": [
+  9.2176,
+  47.0516,
+  9.315,
+  47.1205
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "f9d49079770850663f3c200a1956a203489c57ac",
+  "cc": "CH",
+  "runs": 123,
+  "lifts": 24,
+  "rated": 0.976,
+  "skimap": "1020",
+  "web": "https://www.flumserberg.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "SeeJet Sektion 1",
+  "SeeJet Sektion 2"
+ ],
+ "isolated_notes": {
+  "SeeJet Sektion 1": "rule: not joined to the rest of the lifts on the map",
+  "SeeJet Sektion 2": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "4 lift ends cut off: SeeJet Sektion 2 (Oberterzen - Tannenboden) (base): no way back; SeeJet Sektion 2 (Oberterzen - Tannenboden) (top): no way back; SeeJet Sektion 1 (Unterterzen - Oberterzen) (base): no way back; SeeJet"
+}

@@ -1,0 +1,36 @@
+{
+ "id": "maple-ridge",
+ "name": "Maple Ski Ridge",
+ "region": "New York, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1367181096",
+ "include_ways": [
+  256597489,
+  256597491,
+  256597492,
+  256597493
+ ],
+ "osm_bbox": [
+  -74.0405,
+  42.8106,
+  -74.0255,
+  42.821
+ ],
+ "openskimap": {
+  "id": "d2a1487e12b6070aa90b7b76966675e9498fe0e3",
+  "cc": "US",
+  "runs": 12,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "3235",
+  "web": "https://www.mapleskiridge.com/"
+ },
+ "area_name": "Maple Ski Ridge",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

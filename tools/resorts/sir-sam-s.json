@@ -1,0 +1,38 @@
+{
+ "id": "sir-sam-s",
+ "name": "Sir Sam's",
+ "region": "Ontario, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "relation/5428929",
+ "include_ways": [
+  365128221,
+  365128233,
+  365128239,
+  365128243,
+  365128244
+ ],
+ "osm_bbox": [
+  -78.493,
+  45.1235,
+  -78.4781,
+  45.1326
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "cd69fd6a8474e538f8292dcbefb3338147ca5b28",
+  "cc": "CA",
+  "runs": 17,
+  "lifts": 5,
+  "rated": 0.941,
+  "skimap": "147",
+  "web": "https://www.sirsams.ca/"
+ },
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

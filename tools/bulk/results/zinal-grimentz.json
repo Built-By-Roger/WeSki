@@ -1,0 +1,24 @@
+{
+ "id": "zinal-grimentz",
+ "reachable": [
+  115,
+  115
+ ],
+ "auto_joins": 2,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [7.5166, 46.1233, 7.6322, 46.1977] to [7.512, 46.1198, 7.637, 46.2379]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Lift"
+ ],
+ "seconds": 308,
+ "failed": null,
+ "built": "2026-12-13"
+}

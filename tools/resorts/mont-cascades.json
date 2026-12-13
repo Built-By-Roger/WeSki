@@ -1,0 +1,41 @@
+{
+ "id": "mont-cascades",
+ "name": "Mont Cascades Ski",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/330118914",
+ "include_ways": [
+  258780893,
+  258780894,
+  258780895,
+  258780896,
+  330106281,
+  1131696347
+ ],
+ "osm_bbox": [
+  -75.8563,
+  45.5819,
+  -75.8336,
+  45.5959
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "63b75cce88cfc42d7c7c6f6e7244b89144a395a6",
+  "cc": "CA",
+  "runs": 27,
+  "lifts": 6,
+  "rated": 0.926,
+  "skimap": "88",
+  "web": "https://montcascades.ca/"
+ },
+ "area_name": "Mont Cascades Ski",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

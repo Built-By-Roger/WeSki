@@ -1,0 +1,39 @@
+{
+ "id": "jackson-creek-summit",
+ "name": "Jackson Creek Summit",
+ "region": "Michigan, USA",
+ "tz": "America/Menominee",
+ "auto": true,
+ "area_osm": "way/473859022",
+ "include_ways": [
+  256992633,
+  256993682,
+  256993683,
+  256993687,
+  256993689,
+  1191516980
+ ],
+ "osm_bbox": [
+  -89.988,
+  46.4943,
+  -89.9582,
+  46.5126
+ ],
+ "openskimap": {
+  "id": "f2b439be0d3871653a7185642c5b80ecede02cb1",
+  "cc": "US",
+  "runs": 34,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "422",
+  "web": "https://www.snowriver.com/"
+ },
+ "area_name": "Jackson Creek Summit",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 92%, 10 m national model 8%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 92.3,
+  "10m": 7.7
+ }
+}

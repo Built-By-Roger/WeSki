@@ -1,0 +1,41 @@
+{
+ "id": "lakeridge",
+ "name": "Ski Lakeridge",
+ "region": "Ontario, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/1266092792",
+ "include_ways": [
+  257946978,
+  257946979,
+  257946980,
+  257946981,
+  1220662923,
+  1460589846
+ ],
+ "osm_bbox": [
+  -79.0678,
+  44.0242,
+  -79.0522,
+  44.0357
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "83470f9c617bd61f67b64ae1b16ecc44d6c6c5b3",
+  "cc": "CA",
+  "runs": 21,
+  "lifts": 6,
+  "rated": 0.857,
+  "skimap": "117",
+  "web": "https://ski-lakeridge.com/"
+ },
+ "area_name": "Ski Lakeridge",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

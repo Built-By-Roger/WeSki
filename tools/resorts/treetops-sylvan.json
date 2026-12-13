@@ -1,0 +1,33 @@
+{
+ "id": "treetops-sylvan",
+ "name": "Treetops Sylvan",
+ "region": "Michigan, USA",
+ "tz": "America/Detroit",
+ "auto": true,
+ "include_ways": [
+  256985194,
+  256985195,
+  256985196,
+  256985197
+ ],
+ "osm_bbox": [
+  -84.5977,
+  45.0339,
+  -84.5815,
+  45.0425
+ ],
+ "openskimap": {
+  "id": "1cd85cf7418531a245f8e534a389c566f57a1126",
+  "cc": "US",
+  "runs": 20,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "423",
+  "web": "https://www.treetops.com/winter-getaway/skiing/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

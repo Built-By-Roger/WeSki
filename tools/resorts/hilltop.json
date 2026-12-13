@@ -1,0 +1,34 @@
+{
+ "id": "hilltop",
+ "name": "Hilltop",
+ "region": "Alaska, USA",
+ "tz": "America/Anchorage",
+ "auto": true,
+ "area_osm": "way/839939642",
+ "include_ways": [
+  64625741,
+  257385495
+ ],
+ "osm_bbox": [
+  -149.752,
+  61.1365,
+  -149.7261,
+  61.1456
+ ],
+ "openskimap": {
+  "id": "774b18efe7a402bcde03e8f5071d3bd0043d9e84",
+  "cc": "US",
+  "runs": 14,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "556",
+  "web": "https://www.hilltopskiarea.org/"
+ },
+ "area_name": "Hilltop Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (10 m national model 100%)",
+ "terrain_res": 10,
+ "terrain_shares": {
+  "10m": 100.0
+ }
+}

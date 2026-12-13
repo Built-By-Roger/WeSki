@@ -1,0 +1,22 @@
+{
+ "id": "hudson-bay-mountain",
+ "reachable": [
+  46,
+  46
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 60.6,
+  "30m": 39.4
+ },
+ "notes": [],
+ "seconds": 98,
+ "failed": null,
+ "built": "2026-12-13"
+}

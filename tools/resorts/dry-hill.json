@@ -1,0 +1,42 @@
+{
+ "id": "dry-hill",
+ "name": "Dry Hill",
+ "region": "New York, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/679909874",
+ "include_ways": [
+  256497226,
+  256497283,
+  1546782150,
+  1546783317
+ ],
+ "osm_bbox": [
+  -75.9088,
+  43.924,
+  -75.8958,
+  43.9356
+ ],
+ "openskimap": {
+  "id": "3fb23f87d6ef57e78baa11cce0d3bf8945e945d4",
+  "cc": "US",
+  "runs": 11,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "304",
+  "web": "https://skidryhill.com/"
+ },
+ "area_name": "Dry Hill Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Snowtube tow"
+ ],
+ "isolated_notes": {
+  "Snowtube tow": "rule: tubing or sledding lift"
+ }
+}
