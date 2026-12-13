@@ -1,0 +1,39 @@
+{
+ "id": "mia",
+ "name": "開田高原マイアスキー場, Mia",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/161410035",
+ "include_ways": [
+  161410041,
+  161410042,
+  453590179
+ ],
+ "osm_bbox": [
+  137.4959,
+  35.9214,
+  137.5341,
+  35.9347
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "8f987f4f7bd852dfd0307cab1ca515625f712b6b",
+  "cc": "JP",
+  "runs": 5,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1615",
+  "web": "https://miaski-resort.com/"
+ },
+ "area_name": "開田高原マイアスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

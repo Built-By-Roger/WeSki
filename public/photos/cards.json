@@ -329,6 +329,11 @@
   "runs": 12,
   "lifts": 8
  },
+ "beijing-yuyang-international": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 11
+ },
  "beitostlen-skisenter": {
   "made": "2026-12-13",
   "runs": 18,
@@ -1859,6 +1864,11 @@
   "runs": 158,
   "lifts": 87
  },
+ "la-poya-chamonix": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "la-rosiere": {
   "made": "2026-12-13",
   "runs": 48,
@@ -3129,6 +3139,11 @@
   "runs": 44,
   "lifts": 27
  },
+ "rosswald": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 5
+ },
  "rotarun": {
   "made": "2026-12-13",
   "runs": 7,
@@ -3338,6 +3353,11 @@
   "made": "2026-12-13",
   "runs": 13,
   "lifts": 6
+ },
+ "shiga-kogen-terakoya": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 2
  },
  "shiga-kogen-yokoteyama": {
   "made": "2026-12-13",

@@ -924,6 +924,10 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "beijing-yuyang-international": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
   "beitostlen-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -2308,6 +2312,10 @@
    "source": "https://www.skipass-laplagne.com/en/good-practice",
    "checked": "2026-11-23"
   },
+  "la-poya-chamonix": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "la-rosiere": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -3464,6 +3472,10 @@
    "country": "RU",
    "checked": "2026-12-13"
   },
+  "rosswald": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "rotarun": {
    "country": "US",
    "checked": "2026-12-13"
@@ -3642,6 +3654,10 @@
    "checked": "2026-12-13"
   },
   "shiga-kogen-okushiga-kogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "shiga-kogen-terakoya": {
    "country": "JP",
    "checked": "2026-12-13"
   },
