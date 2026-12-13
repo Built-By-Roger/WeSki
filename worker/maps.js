@@ -11,10 +11,11 @@ export const inR2 = (id) => IDS.has(id);
 
 /** The R2 copy of /data/<id>/<file> for a listed resort, or null to fall through to the static files. */
 export async function fromR2(request, env, url, ids = IDS) {
-  const m = url.pathname.match(/^\/data\/([a-z0-9-]{2,40})\/([a-z]+\.(json|bin|z16|z8))$/);
+  const m = url.pathname.match(/^\/data\/([a-z0-9-]{2,40})\/((?:sq\/\d{1,3}_\d{1,3}|[a-z]+)\.(json|bin|z16|z8))$/);
   if (!m || !ids.has(m[1]) || !env.MAPS || !['GET', 'HEAD'].includes(request.method)) return null;
   let key = `data/${m[1]}/${m[2]}`;
-  if (m[3] === 'z16') {
+  if (m[3] === 'z16' && !m[2].startsWith('sq/')) {
+    // (detail squares, sq/<i>_<j>.z16, are stored as they are: there is no .bin behind them)
     // a compact grid is stored under the md5 of the .bin it was made from: with a different .bin it is not served
     const bin = await env.MAPS.head(key.replace(/\.z16$/, '.bin'));
     if (!bin) return new Response('Not found', { status: 404 });

@@ -21,6 +21,7 @@ import { simplifyRun, simplifyPath3 } from './simplify.js';
 import { borderLoop, borderOffsets, borderPlace, coarseAt, holeBox, surroundZ, seamStrip, smoothstep, FEATHER } from './seam.js';
 import { clearance, nextSeen, fade, stale, HIDE_DEPTH } from './sightline.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
+import { MapSquares } from './squares.js';
 // the app's other screens take these from ./mapstyle.js, so they need not load this file (and three.js) to start
 export { COLORS, ZONES, fmtAge };
 
@@ -282,6 +283,7 @@ export class SkiMap {
     this.ro?.disconnect();
     if (this.onVis) document.removeEventListener('visibilitychange', this.onVis);
     this.controls?.dispose();
+    this.squares?.dispose();
     this.scene.traverse((o) => {
       o.geometry?.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((x) => x.dispose());
       for (const g of o.userData?.geos || []) g?.dispose();      // coarser ground pieces not drawn right now
@@ -306,6 +308,7 @@ export class SkiMap {
    */
   surfaceZ(x, y) {
     const { nx, ny, cell, zmin } = this.resort.grid, h = this.geo.h;
+    if (this.squares?.rect) { const z = this.squares.heightAt(x, y); if (z != null) return zmin + z; }
     const fx = Math.min(Math.max(x / cell, 0), nx - 1.001), fy = Math.min(Math.max(y / cell, 0), ny - 1.001);
     const i = fx | 0, j = fy | 0, u = fx - i, v = fy - j, o = j * nx + i;
     const za = h[o], zb = h[o + 1], zd = h[o + nx], ze = h[o + nx + 1];
@@ -359,7 +362,7 @@ export class SkiMap {
     const { zmin } = this.resort.grid, S = this.prep.surface;
     this.snowMask = this.prep.mask;
     const posA = new THREE.BufferAttribute(S.pos, 3), nrmA = new THREE.BufferAttribute(S.nrm, 3), idxA = new THREE.BufferAttribute(S.index, 1);
-    const gm = this.groundMaterial(zmin);
+    const gm = (this.groundMat = this.groundMaterial(zmin));
     // the whole ground as one mesh, not drawn (the pieces are): for tools that read the full surface
     const full = new THREE.BufferGeometry();
     full.setAttribute('position', posA); full.setAttribute('normal', nrmA); full.setIndex(idxA);
@@ -402,7 +405,7 @@ export class SkiMap {
     const mpp = is3 ? (2 * Math.tan(THREE.MathUtils.degToRad(this.cam3.fov / 2))) / (this.h || 1) : 1 / this.zoom2;
     const px = is3 ? Q.lod : Q.lod * 3;
     if (this.groundBias) this.groundBias.value.set(is3 ? px * mpp * 1.3 : 0, is3 ? 0 : px * mpp * 1.3 + 2);
-    for (const group of [this.terrainGroup, this.surroundGroup]) if (group) for (const m of group.children) {
+    for (const group of [this.terrainGroup, this.surroundGroup, ...(this.squares?.groups() || [])]) if (group) for (const m of group.children) {
       const u = m.userData, errs = u.ch.errs;
       if (errs.length < 2) continue;
       const bs = u.geos[0].boundingSphere, d = is3 ? Math.max(1, cam.distanceTo(bs.center) - bs.radius) : 1;
@@ -451,7 +454,8 @@ export class SkiMap {
    * cell a pixel). Forest bands, alpine snow and rock are worked out per pixel from the height and
    * steepness of the ground itself. Same palette as before.
    */
-  groundMaterial(zmin) {
+  groundMaterial(zmin, { cut = false } = {}) {
+    if (this._groundU) return this.groundShader(this._groundU, cut);
     const { nx, ny, cell } = this.resort.grid, geo = this.geo;
     const W = (nx - 1) * cell, H = (ny - 1) * cell;
     const { field, zc, tw, th } = this.prep.fields;      // worked out by src/terrainprep.js groundFields
@@ -482,8 +486,18 @@ export class SkiMap {
       uTl: { value: tl }, uCell: { value: cell },
       cSnow: { value: lin(246, 250, 253) }, cGlade: { value: lin(176, 205, 190) }, cRock: { value: lin(124, 132, 141) }, cAlpine: { value: lin(226, 234, 240) },
       cHigh: { value: lin(150, 182, 176) }, cMid: { value: lin(44, 104, 80) }, cLow: { value: lin(52, 122, 78) }, cValley: { value: lin(0x6a, 0x9a, 0x68) }, cZone: { value: Z },
+      // map in squares (src/squares.js): the rectangle of detailed squares drawn now, in local metres, cut out of the
+      // coarse ground pieces that only partly lie under it (those wholly under it are simply not drawn)
+      uCut: { value: new THREE.Vector4(0, 0, -1, -1) },
     };
+    this._groundU = U;
+    return this.groundShader(U, cut);
+  }
+
+  /** The ground's material from its shared uniforms (groundMaterial); with cut, it leaves out the squares' rectangle. */
+  groundShader(U, cut) {
     const mat = new THREE.MeshLambertMaterial();
+    mat.customProgramCacheKey = () => (cut ? 'ground-cut' : 'ground');
     mat.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, U);
       sh.vertexShader = sh.vertexShader
@@ -553,7 +567,11 @@ vec3 groundColour() {
   }
   return c;
 }`)
-        .replace('#include <map_fragment>', 'diffuseColor.rgb = groundColour();');
+        .replace('#include <map_fragment>', cut
+          ? `{ vec2 lp = vec2(vGPos.x + uOrigin.x, uOrigin.y - vGPos.z); if (lp.x > uCut.x && lp.y > uCut.y && lp.x < uCut.z && lp.y < uCut.w) discard; }
+diffuseColor.rgb = groundColour();`
+          : 'diffuseColor.rgb = groundColour();');
+      if (cut) sh.fragmentShader = sh.fragmentShader.replace('uniform vec2 uOrigin, uSize;', 'uniform vec2 uOrigin, uSize;\nuniform vec4 uCut;');
     };
     return mat;
   }
@@ -1577,6 +1595,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
    */
   setBreadcrumbs(lists) {
     this.needsRender = true;
+    this.crumbArgs = lists;
     const n = lists ? lists.reduce((k, l) => k + l.length, 0) : -1;
     if (n === this.crumbCount) return;            // nothing new since the last draw
     this.crumbCount = n;
@@ -1602,6 +1621,40 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     this.scene.add(this.crumbs);
   }
 
+  /**
+   * Map in squares (src/squares.js, docs/MAP_SQUARES.md): idx is the map's squares.json, base the folder of its
+   * squares. follow 'cam' moves the detailed part with the camera instead of the skier (for trying it out: ?squares=cam).
+   */
+  useSquares(idx, base, follow = 'me') {
+    this.squares?.dispose();
+    this.squares = new MapSquares(this, idx, base);
+    this.squaresFollow = follow;
+    if (this.me) this.squares.update(this.me.x, this.me.y);
+  }
+
+  /**
+   * The detailed squares moved (rect: the local rectangle they cover, or null): coarse ground pieces wholly under
+   * them are not drawn, those partly under them are cut along its edge, and everything laid on the ground (runs, the
+   * route, the replayed track, breadcrumbs) is laid again on the new ground.
+   */
+  squaresChanged(rect) {
+    const cell = this.resort.grid.cell, cut = this.groundCutMat ||= this.groundMaterial(this.resort.grid.zmin, { cut: true });
+    this._groundU.uCut.value.set(...(rect || [0, 0, -1, -1]));
+    for (const m of this.terrainPieces) {
+      const ch = m.userData.ch, x0 = ch.i0 * cell, y0 = ch.j0 * cell, x1 = ch.i1 * cell, y1 = ch.j1 * cell;
+      const under = rect && x0 >= rect[0] && y0 >= rect[1] && x1 <= rect[2] && y1 <= rect[3];
+      const part = rect && !under && x1 > rect[0] && y1 > rect[1] && x0 < rect[2] && y0 < rect[3];
+      m.visible = !under;
+      m.material = part ? cut : this.groundMat;
+    }
+    this._runPts = new WeakMap();
+    this.buildTrails();
+    if (this.routeArgs) this.setRoute(...this.routeArgs);
+    if (this.trackArgs) this.setTrack(this.trackArgs);
+    if (this.crumbArgs) { this.crumbCount = -2; this.setBreadcrumbs(this.crumbArgs); }
+    this.overlayDirty = true; this.needsRender = true;
+  }
+
   setUnits(u) { this.units = u; this.overlayDirty = true; }
 
   setMe(me) {
@@ -1609,6 +1662,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     // me: {x, y, heading, avatar, color, moving, lift: {id, frac, down} | null} | null
     this.me = me;
     if (!me) this.meObj.visible = false;
+    else if (this.squares && this.squaresFollow !== 'cam') this.squares.update(me.x, me.y);
     this.seatRiders();
   }
 
@@ -1697,6 +1751,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
   /** Draw directions. `walk` lists the stretches done on foot, drawn over the route in their own colour. */
   setRoute(pts, walk = null) {
     this.needsRender = true;
+    this.routeArgs = [pts, walk];
     if (this.routeLine) { for (const l of this.routeLine) { this.scene.remove(l); l.geometry.dispose(); l.material.dispose(); } this.routeLine = null; }
     if (!pts || pts.length < 4) return;
     const pos = this.segs(densify(pts, 12), 6);
@@ -1711,6 +1766,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
   /** Recorded track for playback: points [[t,x,y,z,state,gap],...] */
   setTrack(points) {
     this.needsRender = true;
+    this.trackArgs = points;
     if (this.trackLine) { this.scene.remove(this.trackLine); this.trackLine.geometry.dispose(); this.trackLine.material.dispose(); this.trackLine = null; }
     this.playObj.visible = false;
     if (!points || points.length < 2) return;
@@ -2030,6 +2086,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
       const [lx, ly] = this.local(this.cam3.position.x, this.cam3.position.z);
       if (this.geo.inBounds(lx, ly)) this.cam3.position.y = Math.max(this.cam3.position.y, this.groundY(this.cam3.position.x, this.cam3.position.z) + 25);
       this.cam3.lookAt(c.target);
+      if (this.squaresFollow === 'cam') this.squares?.update(...this.local(c.target.x, c.target.z));
     } else {
       const cam = this.cam2;
       cam.left = -this.w / 2; cam.right = this.w / 2; cam.top = this.h / 2; cam.bottom = -this.h / 2;

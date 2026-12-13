@@ -88,7 +88,7 @@ export function mountainFiles(id, { z16 = true, pass = false, graphInline = fals
 }
 
 /** The mountain a cached map file belongs to (or null for app files and the Forecast catalog). */
-export const mountainOfPath = (path) => /^\/data\/([^/]+)\/[^/]+$/.exec(path)?.[1] ?? null;
+export const mountainOfPath = (path) => /^\/data\/([^/]+)\/(?:sq\/)?[^/]+$/.exec(path)?.[1] ?? null;   // (sq/: a big map's detailed squares)
 
 /** With a pass, this many of the mountains opened last stay on the phone (besides those downloaded for offline). */
 export const KEEP_RECENT = 5;

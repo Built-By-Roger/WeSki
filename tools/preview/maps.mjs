@@ -64,6 +64,9 @@ for (const id of ids) {
   const send = ['resort.json', 'graph.json', 'terrain.z16', 'surround.z16'].map((f) => [f, join(tmp, f)])
     .concat(['terrain.bin', 'surround.bin', 'canopy.z8', 'landcover.z8'].map((f) => [f, join(dir, f)]));
   let n = 0;
+  // a very large map's detailed squares (tools/build_tiles.py, docs/MAP_SQUARES.md)
+  if (existsSync(`${dir}/squares.json`)) for (const k of Object.keys(JSON.parse(readFileSync(`${dir}/squares.json`, 'utf8')).tiles)) send.push([`sq/${k}.z16`, `${dir}/sq/${k}.z16`]);
+  send.push(['squares.json', `${dir}/squares.json`]);
   for (const [f, file] of send) if (existsSync(file)) { put(`preview/data/${id}/${f}`, file, f.endsWith('.json') ? 'application/json' : 'application/octet-stream'); n++; }
   console.log(`${id}: ${n} map files uploaded to preview/data/${id}/`);
 }
