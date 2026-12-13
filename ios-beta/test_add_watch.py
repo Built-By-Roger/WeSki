@@ -1,4 +1,4 @@
-"""Checks ios-beta/watch/add_watch.py against a copy of the Xcode project `npx cap add ios` makes (Capacitor 8).
+"""Checks ios-beta/watch/add_watch.py against a copy of the Xcode project `npx cap add ios` makes (Capacitor 9).
 
 The real build is only proven on GitHub's Mac runners (the "Apple Watch build" workflow); this catches a broken
 project file (a reference to nothing, a missing target or embed step) before that, in seconds, on any machine.
@@ -35,12 +35,11 @@ class AddWatchTest(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         app = self.tmp / "ios/App"
         (app / "App.xcodeproj").mkdir(parents=True)
-        (app / "App/Base.lproj").mkdir(parents=True)
+        (app / "App").mkdir(parents=True)
         shutil.copy(HERE / "watch/testdata/project.pbxproj", app / "App.xcodeproj/project.pbxproj")
         (app / "App/Info.plist").write_bytes(plistlib.dumps({"CFBundleShortVersionString": "1.0", "CFBundleVersion": "4321"}))
-        (app / "App/SceneDelegate.swift").write_text("window?.rootViewController = CAPBridgeViewController()\n")
-        (app / "App/Base.lproj/Main.storyboard").write_text(
-            '<viewController id="BYZ-38-t0r" customClass="CAPBridgeViewController" customModule="Capacitor"/>')
+        (app / "App/CapacitorView.swift").write_text(
+            "func makeUIViewController(context: Context) -> CAPBridgeViewController {\n    CAPBridgeViewController()\n}\n")
         self.app = app
         add_watch(app, HERE / "../public/icons/icon-512.png")
         self.data = plistlib.loads((app / "App.xcodeproj/project.pbxproj").read_bytes())
@@ -116,8 +115,8 @@ class AddWatchTest(unittest.TestCase):
         self.assertTrue(watch["WKApplication"])
 
     def test_the_phone_screen_registers_the_plugin(self):
-        self.assertIn("MainViewController()", (self.app / "App/SceneDelegate.swift").read_text())
-        self.assertIn('customClass="MainViewController"', (self.app / "App/Base.lproj/Main.storyboard").read_text())
+        self.assertEqual((self.app / "App/CapacitorView.swift").read_text(),
+                         "func makeUIViewController(context: Context) -> CAPBridgeViewController {\n    MainViewController()\n}\n")
 
     def test_refuses_to_add_it_twice(self):
         with self.assertRaises(SystemExit):

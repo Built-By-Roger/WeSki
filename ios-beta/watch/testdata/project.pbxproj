@@ -68,7 +68,6 @@
 		<dict>
 			<key>children</key>
 			<array>
-				<string>958DCC722DB07C7200EA8C5F</string>
 				<string>504EC3061FED79650016851F</string>
 				<string>504EC3051FED79650016851F</string>
 			</array>
@@ -150,8 +149,10 @@
 			<string>2147483647</string>
 			<key>files</key>
 			<array>
+				<string>9575E845302683A8004C1ED7</string>
 				<string>504EC3081FED79650016851F</string>
-				<string>9582B6832FE993A70072D4E8</string>
+				<string>9575E847302683C1004C1ED7</string>
+				<string>9575E849302683D7004C1ED7</string>
 			</array>
 			<key>isa</key>
 			<string>PBXSourcesBuildPhase</string>
@@ -181,7 +182,6 @@
 				<string>50B271D11FEDC1A000F3C39B</string>
 				<string>504EC30F1FED79650016851F</string>
 				<string>50379B232058CBB4000EE86E</string>
-				<string>504EC30D1FED79650016851F</string>
 				<string>2FAD9763203C412B000D30F8</string>
 			</array>
 			<key>isa</key>
@@ -248,10 +248,11 @@
 		<dict>
 			<key>children</key>
 			<array>
-				<string>9582B6822FE993A50072D4E8</string>
+				<string>9575E846302683BC004C1ED7</string>
+				<string>9575E844302683A6004C1ED7</string>
 				<string>50379B222058CBB4000EE86E</string>
 				<string>504EC3071FED79650016851F</string>
-				<string>504EC30B1FED79650016851F</string>
+				<string>9575E848302683D5004C1ED7</string>
 				<string>504EC30E1FED79650016851F</string>
 				<string>504EC3101FED79650016851F</string>
 				<string>504EC3131FED79650016851F</string>
@@ -280,39 +281,6 @@
 		<dict>
 			<key>fileRef</key>
 			<string>504EC3071FED79650016851F</string>
-			<key>isa</key>
-			<string>PBXBuildFile</string>
-		</dict>
-		<key>504EC30B1FED79650016851F</key>
-		<dict>
-			<key>children</key>
-			<array>
-				<string>504EC30C1FED79650016851F</string>
-			</array>
-			<key>isa</key>
-			<string>PBXVariantGroup</string>
-			<key>name</key>
-			<string>Main.storyboard</string>
-			<key>sourceTree</key>
-			<string>&lt;group&gt;</string>
-		</dict>
-		<key>504EC30C1FED79650016851F</key>
-		<dict>
-			<key>isa</key>
-			<string>PBXFileReference</string>
-			<key>lastKnownFileType</key>
-			<string>file.storyboard</string>
-			<key>name</key>
-			<string>Base</string>
-			<key>path</key>
-			<string>Base.lproj/Main.storyboard</string>
-			<key>sourceTree</key>
-			<string>&lt;group&gt;</string>
-		</dict>
-		<key>504EC30D1FED79650016851F</key>
-		<dict>
-			<key>fileRef</key>
-			<string>504EC30B1FED79650016851F</string>
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
@@ -380,8 +348,6 @@
 		</dict>
 		<key>504EC3141FED79650016851F</key>
 		<dict>
-			<key>baseConfigurationReference</key>
-			<string>958DCC722DB07C7200EA8C5F</string>
 			<key>buildSettings</key>
 			<dict>
 				<key>ALWAYS_SEARCH_USER_PATHS</key>
@@ -472,7 +438,7 @@
 				<key>GCC_WARN_UNUSED_VARIABLE</key>
 				<string>YES</string>
 				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
-				<string>15.0</string>
+				<string>16.0</string>
 				<key>MTL_ENABLE_DEBUG_INFO</key>
 				<string>YES</string>
 				<key>ONLY_ACTIVE_ARCH</key>
@@ -572,7 +538,7 @@
 				<key>GCC_WARN_UNUSED_VARIABLE</key>
 				<string>YES</string>
 				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
-				<string>15.0</string>
+				<string>16.0</string>
 				<key>MTL_ENABLE_DEBUG_INFO</key>
 				<string>NO</string>
 				<key>SDKROOT</key>
@@ -605,8 +571,6 @@
 		</dict>
 		<key>504EC3171FED79650016851F</key>
 		<dict>
-			<key>baseConfigurationReference</key>
-			<string>958DCC722DB07C7200EA8C5F</string>
 			<key>buildSettings</key>
 			<dict>
 				<key>ASSETCATALOG_COMPILER_APPICON_NAME</key>
@@ -618,7 +582,7 @@
 				<key>INFOPLIST_FILE</key>
 				<string>App/Info.plist</string>
 				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
-				<string>15.0</string>
+				<string>16.0</string>
 				<key>LD_RUNPATH_SEARCH_PATHS</key>
 				<array>
 					<string>$(inherited)</string>
@@ -657,7 +621,7 @@
 				<key>INFOPLIST_FILE</key>
 				<string>App/Info.plist</string>
 				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
-				<string>15.0</string>
+				<string>16.0</string>
 				<key>LD_RUNPATH_SEARCH_PATHS</key>
 				<array>
 					<string>$(inherited)</string>
@@ -699,7 +663,43 @@
 			<key>isa</key>
 			<string>PBXBuildFile</string>
 		</dict>
-		<key>9582B6822FE993A50072D4E8</key>
+		<key>9575E844302683A6004C1ED7</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>App.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>9575E845302683A8004C1ED7</key>
+		<dict>
+			<key>fileRef</key>
+			<string>9575E844302683A6004C1ED7</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>9575E846302683BC004C1ED7</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXFileReference</string>
+			<key>lastKnownFileType</key>
+			<string>sourcecode.swift</string>
+			<key>path</key>
+			<string>CapacitorView.swift</string>
+			<key>sourceTree</key>
+			<string>&lt;group&gt;</string>
+		</dict>
+		<key>9575E847302683C1004C1ED7</key>
+		<dict>
+			<key>fileRef</key>
+			<string>9575E846302683BC004C1ED7</string>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+		</dict>
+		<key>9575E848302683D5004C1ED7</key>
 		<dict>
 			<key>isa</key>
 			<string>PBXFileReference</string>
@@ -710,25 +710,12 @@
 			<key>sourceTree</key>
 			<string>&lt;group&gt;</string>
 		</dict>
-		<key>9582B6832FE993A70072D4E8</key>
+		<key>9575E849302683D7004C1ED7</key>
 		<dict>
 			<key>fileRef</key>
-			<string>9582B6822FE993A50072D4E8</string>
+			<string>9575E848302683D5004C1ED7</string>
 			<key>isa</key>
 			<string>PBXBuildFile</string>
-		</dict>
-		<key>958DCC722DB07C7200EA8C5F</key>
-		<dict>
-			<key>isa</key>
-			<string>PBXFileReference</string>
-			<key>lastKnownFileType</key>
-			<string>text.xcconfig</string>
-			<key>name</key>
-			<string>debug.xcconfig</string>
-			<key>path</key>
-			<string>../debug.xcconfig</string>
-			<key>sourceTree</key>
-			<string>SOURCE_ROOT</string>
 		</dict>
 		<key>D4C12C0A2AAA248700AAC8A2</key>
 		<dict>

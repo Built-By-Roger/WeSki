@@ -228,19 +228,13 @@ def add_targets(project: Project, dest: Path) -> None:
 
 
 def use_main_view_controller(app_dir: Path) -> None:
-    """The app's screen becomes MainViewController (in the plugin's file), which registers the watch plugin."""
-    scene = app_dir / "App/SceneDelegate.swift"
-    if scene.exists():
-        text = scene.read_text()
-        if "CAPBridgeViewController()" not in text:
-            raise SystemExit("Review the watch setup: SceneDelegate.swift no longer creates CAPBridgeViewController()")
-        scene.write_text(text.replace("CAPBridgeViewController()", "MainViewController()"))
-    board = app_dir / "App/Base.lproj/Main.storyboard"
-    if board.exists():
-        old = 'customClass="CAPBridgeViewController" customModule="Capacitor"'
-        text = board.read_text()
-        if old in text:
-            board.write_text(text.replace(old, 'customClass="MainViewController" customModule="App" customModuleProvider="target"'))
+    """The app's screen becomes MainViewController (in the plugin's file), which registers the watch plugin.
+    Capacitor 9's template makes the screen in CapacitorView.swift (SwiftUI)."""
+    view = app_dir / "App/CapacitorView.swift"
+    text = view.read_text() if view.exists() else ""
+    if text.count("CAPBridgeViewController()") != 1:
+        raise SystemExit("Review the watch setup: CapacitorView.swift no longer creates CAPBridgeViewController() once")
+    view.write_text(text.replace("CAPBridgeViewController()", "MainViewController()"))
 
 
 def add_watch(app_dir: Path = Path("ios/App"), icon_source: Path = HERE.parent.parent / "public/icons/icon-512.png") -> None:
