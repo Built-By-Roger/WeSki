@@ -804,6 +804,11 @@
   "runs": 156,
   "lifts": 85
  },
+ "estacio-d-esqui-baqueira-beret": {
+  "made": "2026-12-13",
+  "runs": 130,
+  "lifts": 36
+ },
  "fairmont-hot-springs": {
   "made": "2026-12-13",
   "runs": 13,
@@ -1849,10 +1854,20 @@
   "runs": 28,
   "lifts": 15
  },
+ "orcieres-merlette": {
+  "made": "2026-12-13",
+  "runs": 41,
+  "lifts": 26
+ },
  "otis-ridge": {
   "made": "2026-12-13",
   "runs": 13,
   "lifts": 4
+ },
+ "ovronnaz": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 7
  },
  "owl-s-head": {
   "made": "2026-12-13",
@@ -2159,6 +2174,11 @@
   "runs": 22,
   "lifts": 11
  },
+ "schonried-saanenmoser-zweisimmen-st-step": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 16
+ },
  "schuss-mountain": {
   "made": "2026-12-13",
   "runs": 36,
@@ -2173,6 +2193,11 @@
   "made": "2026-12-13",
   "runs": 29,
   "lifts": 13
+ },
+ "see": {
+  "made": "2026-12-13",
+  "runs": 34,
+  "lifts": 10
  },
  "serfaus-fiss-ladis": {
   "made": "2026-12-13",

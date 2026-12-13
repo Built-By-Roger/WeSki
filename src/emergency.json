@@ -1264,6 +1264,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "estacio-d-esqui-baqueira-beret": {
+   "country": "ES",
+   "checked": "2026-12-13"
+  },
   "fairmont-hot-springs": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2254,8 +2258,16 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "orcieres-merlette": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "otis-ridge": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "ovronnaz": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "owl-s-head": {
@@ -2559,6 +2571,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "schonried-saanenmoser-zweisimmen-st-step": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "schuss-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2569,6 +2585,10 @@
   },
   "scuol-motta-naluns": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "see": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "serfaus-fiss-ladis": {

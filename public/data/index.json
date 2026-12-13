@@ -436,7 +436,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -797,7 +797,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1452,7 +1452,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2044,7 +2044,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2065,7 +2065,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3409,6 +3409,28 @@
   ]
  },
  {
+  "id": "estacio-d-esqui-baqueira-beret",
+  "name": "Estaci\u00f3 d'Esqu\u00ed Baqueira-Beret",
+  "region": "Lleida, Spain",
+  "tz": "Europe/Madrid",
+  "lat": 42.70939,
+  "lon": 0.99597,
+  "baseLat": 42.69684,
+  "baseLon": 0.9341,
+  "top": 2597,
+  "base": 1479,
+  "trails": 130,
+  "lifts": 36,
+  "zones": true,
+  "bytes": 1744644,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6736,
+   10944
+  ]
+ },
+ {
   "id": "fairmont-hot-springs",
   "name": "Fairmont Hot Springs",
   "region": "British Columbia, Canada",
@@ -3868,7 +3890,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3975,7 +3997,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -4124,7 +4146,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -6656,7 +6678,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -7854,6 +7876,27 @@
   ]
  },
  {
+  "id": "orcieres-merlette",
+  "name": "Orci\u00e8res Merlette",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.73438,
+  "lon": 6.35187,
+  "baseLat": 44.69767,
+  "baseLon": 6.32259,
+  "top": 2730,
+  "base": 1827,
+  "trails": 41,
+  "lifts": 26,
+  "zones": false,
+  "bytes": 908956,
+  "checked": false,
+  "ext": [
+   4774,
+   5670
+  ]
+ },
+ {
   "id": "otis-ridge",
   "name": "Otis Ridge",
   "region": "Massachusetts, USA",
@@ -7872,6 +7915,27 @@
   "ext": [
    1456,
    1288
+  ]
+ },
+ {
+  "id": "ovronnaz",
+  "name": "Ovronnaz",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.20514,
+  "lon": 7.11016,
+  "baseLat": 46.20464,
+  "baseLon": 7.16051,
+  "top": 2453,
+  "base": 1386,
+  "trails": 18,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 429397,
+  "checked": false,
+  "ext": [
+   5194,
+   2240
   ]
  },
  {
@@ -8398,7 +8462,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -9169,6 +9233,27 @@
   ]
  },
  {
+  "id": "schonried-saanenmoser-zweisimmen-st-step",
+  "name": "Sch\u00f6nried - Saanenm\u00f6ser - Zweisimmen - St. Stephan",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.50826,
+  "lon": 7.35848,
+  "baseLat": 46.55103,
+  "baseLon": 7.37443,
+  "top": 2003,
+  "base": 945,
+  "trails": 20,
+  "lifts": 16,
+  "zones": true,
+  "bytes": 1733155,
+  "checked": false,
+  "ext": [
+   8280,
+   8085
+  ]
+ },
+ {
   "id": "schuss-mountain",
   "name": "Schuss Mountain",
   "region": "Michigan, USA",
@@ -9229,6 +9314,28 @@
   "ext": [
    8274,
    6426
+  ]
+ },
+ {
+  "id": "see",
+  "name": "See",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.05685,
+  "lon": 10.50447,
+  "baseLat": 47.0824,
+  "baseLon": 10.46383,
+  "top": 2569,
+  "base": 1039,
+  "trails": 34,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 839695,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6314,
+   3710
   ]
  },
  {
@@ -9353,7 +9460,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -11729,7 +11836,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
