@@ -361,6 +361,28 @@
   ]
  },
  {
+  "id": "alpe-cermis",
+  "name": "Alpe Cermis",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.23449,
+  "lon": 11.49981,
+  "baseLat": 46.28317,
+  "baseLon": 11.47158,
+  "top": 2250,
+  "base": 862,
+  "trails": 19,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 742218,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4144,
+   6454
+  ]
+ },
+ {
   "id": "alpe-d-huez-grand-domaine",
   "name": "Alpe d'Huez",
   "region": "Is\u00e8re, France",
@@ -842,7 +864,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1290,7 +1312,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2163,7 +2185,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2821,7 +2843,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2842,7 +2864,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -5710,7 +5732,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -5967,7 +5989,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -6375,7 +6397,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -6552,6 +6574,28 @@
   "ext": [
    5712,
    2968
+  ]
+ },
+ {
+  "id": "hochlitten-riefensberg",
+  "name": "Hochlitten-Riefensberg",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Vienna",
+  "lat": 47.50502,
+  "lon": 9.99009,
+  "baseLat": 47.51009,
+  "baseLon": 9.98483,
+  "top": 1157,
+  "base": 971,
+  "trails": 0,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 181731,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1736,
+   1484
   ]
  },
  {
@@ -8336,6 +8380,27 @@
   "ext": [
    8778,
    6958
+  ]
+ },
+ {
+  "id": "la-fouly",
+  "name": "La Fouly",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 45.92792,
+  "lon": 7.11192,
+  "baseLat": 45.93192,
+  "baseLon": 7.0994,
+  "top": 2158,
+  "base": 1606,
+  "trails": 13,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 245621,
+  "checked": false,
+  "ext": [
+   2044,
+   1918
   ]
  },
  {
@@ -10442,7 +10507,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -13030,7 +13095,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -14924,7 +14989,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -15688,6 +15753,28 @@
   ]
  },
  {
+  "id": "skiarena-steibis",
+  "name": "Skiarena Steibis",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.50728,
+  "lon": 10.00665,
+  "baseLat": 47.52093,
+  "baseLon": 10.02267,
+  "top": 1357,
+  "base": 915,
+  "trails": 6,
+  "lifts": 14,
+  "zones": false,
+  "bytes": 481904,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2772,
+   3584
+  ]
+ },
+ {
   "id": "skilift-altenberg",
   "name": "Skilift Altenberg",
   "region": "Saxony, Germany",
@@ -15729,6 +15816,28 @@
   "ext": [
    3080,
    2072
+  ]
+ },
+ {
+  "id": "skiregion-dachstein-west",
+  "name": "Skiregion Dachstein West",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.53219,
+  "lon": 13.47647,
+  "baseLat": 47.56687,
+  "baseLon": 13.51846,
+  "top": 1612,
+  "base": 745,
+  "trails": 40,
+  "lifts": 24,
+  "zones": true,
+  "bytes": 1782217,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7600,
+   9632
   ]
  },
  {
@@ -18892,7 +19001,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

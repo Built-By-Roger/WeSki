@@ -694,6 +694,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "alpe-cermis": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "alpe-d-huez-grand-domaine": {
    "country": "FR",
    "phone": "+33 4 76 80 37 38",
@@ -2011,6 +2015,10 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "hochlitten-riefensberg": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "hochzillertal-hochfugen": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -2374,6 +2382,10 @@
   },
   "la-clusaz": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "la-fouly": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "la-norma": {
@@ -3910,12 +3922,20 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "skiarena-steibis": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "skilift-altenberg": {
    "country": "DE",
    "checked": "2026-12-13"
   },
   "skimore-oslo": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "skiregion-dachstein-west": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "skiwelt": {

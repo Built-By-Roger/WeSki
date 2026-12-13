@@ -84,6 +84,11 @@
   "runs": 74,
   "lifts": 40
  },
+ "alpe-cermis": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 8
+ },
  "alpe-d-huez-grand-domaine": {
   "made": "2026-11-25",
   "runs": 135,
@@ -1534,6 +1539,11 @@
   "runs": 17,
   "lifts": 9
  },
+ "hochlitten-riefensberg": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "hochzillertal-hochfugen": {
   "made": "2026-12-13",
   "runs": 30,
@@ -1948,6 +1958,11 @@
   "made": "2026-12-13",
   "runs": 78,
   "lifts": 51
+ },
+ "la-fouly": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 4
  },
  "la-norma": {
   "made": "2026-12-13",
@@ -3664,6 +3679,11 @@
   "runs": 9,
   "lifts": 7
  },
+ "skiarena-steibis": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 14
+ },
  "skilift-altenberg": {
   "made": "2026-12-13",
   "runs": 0,
@@ -3673,6 +3693,11 @@
   "made": "2026-12-13",
   "runs": 16,
   "lifts": 11
+ },
+ "skiregion-dachstein-west": {
+  "made": "2026-12-13",
+  "runs": 40,
+  "lifts": 24
  },
  "skiwelt": {
   "made": "2026-11-25",

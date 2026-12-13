@@ -1,0 +1,60 @@
+{
+ "id": "skiregion-dachstein-west",
+ "name": "Skiregion Dachstein West",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/81685627",
+ "include_ways": [
+  5817585,
+  29210056,
+  29223512,
+  29223729,
+  29223743,
+  29223821,
+  29224389,
+  29225973,
+  29226490,
+  29226965,
+  29228556,
+  37050056,
+  47912527,
+  47915129,
+  81692578,
+  84129187,
+  310410207,
+  545441803,
+  545441804,
+  545441805,
+  635178913,
+  635178915,
+  635178917,
+  940668318,
+  1408218883
+ ],
+ "osm_bbox": [
+  13.4266,
+  47.5069,
+  13.5244,
+  47.5931
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "54b7a2ec9a61d19cd3a9431ddc23cc9ad5fc306e",
+  "cc": "AT",
+  "runs": 76,
+  "lifts": 25,
+  "rated": 0.961,
+  "skimap": "615",
+  "web": "https://www.dachstein.at/"
+ },
+ "area_name": "Skiregion Dachstein West",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
