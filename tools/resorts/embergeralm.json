@@ -1,0 +1,40 @@
+{
+ "id": "embergeralm",
+ "name": "Embergeralm",
+ "region": "Carinthia, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/1289108620",
+ "include_ways": [
+  373174017,
+  373174018,
+  373174019,
+  373174020,
+  373174021
+ ],
+ "osm_bbox": [
+  13.1418,
+  46.7674,
+  13.1623,
+  46.7849
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "aab0bf9d8745f94414d80c07bc4dae8fd829a039",
+  "cc": "AT",
+  "runs": 16,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "13530",
+  "web": "https://www.embergeralm.info/"
+ },
+ "area_name": "Embergeralm",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

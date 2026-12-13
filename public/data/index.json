@@ -254,6 +254,27 @@
   ]
  },
  {
+  "id": "aeschiallmend",
+  "name": "Aeschiallmend",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.63888,
+  "lon": 7.74386,
+  "baseLat": 46.65087,
+  "baseLon": 7.7298,
+  "top": 1384,
+  "base": 914,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 268541,
+  "checked": false,
+  "ext": [
+   2450,
+   2282
+  ]
+ },
+ {
   "id": "afton-alps",
   "name": "Afton Alps",
   "region": "Minnesota, USA",
@@ -3028,6 +3049,28 @@
   "ext": [
    6594,
    6384
+  ]
+ },
+ {
+  "id": "brentonico",
+  "name": "Brentonico",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.76704,
+  "lon": 10.95442,
+  "baseLat": 45.7858,
+  "baseLon": 10.91992,
+  "top": 1584,
+  "base": 1191,
+  "trails": 23,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 548278,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4298,
+   3416
   ]
  },
  {
@@ -5934,6 +5977,28 @@
   "ext": [
    1694,
    1680
+  ]
+ },
+ {
+  "id": "embergeralm",
+  "name": "Embergeralm",
+  "region": "Carinthia, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.78192,
+  "lon": 13.146,
+  "baseLat": 46.77042,
+  "baseLon": 13.15339,
+  "top": 2119,
+  "base": 1660,
+  "trails": 1,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 194117,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1778,
+   2198
   ]
  },
  {
@@ -12164,6 +12229,27 @@
   ]
  },
  {
+  "id": "loveland-valley",
+  "name": "Loveland Valley",
+  "region": "Colorado, USA",
+  "tz": "America/Denver",
+  "lat": 39.68059,
+  "lon": -105.87382,
+  "baseLat": 39.68543,
+  "baseLon": -105.88359,
+  "top": 3492,
+  "base": 3243,
+  "trails": 7,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 173988,
+  "checked": false,
+  "ext": [
+   1876,
+   1764
+  ]
+ },
+ {
   "id": "lutsen-mountains",
   "name": "Lutsen Mountains",
   "region": "Minnesota, USA",
@@ -14895,6 +14981,28 @@
   "ext": [
    2702,
    2884
+  ]
+ },
+ {
+  "id": "nesselwang-alpspitzbahnen",
+  "name": "Nesselwang - Alpspitzbahnen",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.59775,
+  "lon": 10.50014,
+  "baseLat": 47.61808,
+  "baseLon": 10.49719,
+  "top": 1469,
+  "base": 907,
+  "trails": 1,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 299357,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1638,
+   3178
   ]
  },
  {
@@ -18596,6 +18704,28 @@
   "ext": [
    1918,
    2226
+  ]
+ },
+ {
+  "id": "san-vigilio",
+  "name": "San Vigilio",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.63754,
+  "lon": 11.09775,
+  "baseLat": 46.6206,
+  "baseLon": 11.13983,
+  "top": 1840,
+  "base": 332,
+  "trails": 2,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 573606,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4620,
+   3318
   ]
  },
  {

@@ -59,6 +59,11 @@
   "runs": 1,
   "lifts": 4
  },
+ "aeschiallmend": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "afton-alps": {
   "made": "2026-11-25",
   "runs": 37,
@@ -708,6 +713,11 @@
   "made": "2026-11-25",
   "runs": 213,
   "lifts": 35
+ },
+ "brentonico": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 11
  },
  "bretton-woods": {
   "made": "2026-11-25",
@@ -1388,6 +1398,11 @@
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 6
+ },
+ "embergeralm": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 5
  },
  "espace-cambre-d-aze": {
   "made": "2026-12-13",
@@ -2839,6 +2854,11 @@
   "runs": 86,
   "lifts": 7
  },
+ "loveland-valley": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
+ },
  "lutsen-mountains": {
   "made": "2026-11-25",
   "runs": 90,
@@ -3478,6 +3498,11 @@
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 8
+ },
+ "nesselwang-alpspitzbahnen": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 7
  },
  "nevis-range": {
   "made": "2026-12-13",
@@ -4337,6 +4362,11 @@
  "sam-hakusan-ichirino": {
   "made": "2026-12-13",
   "runs": 0,
+  "lifts": 4
+ },
+ "san-vigilio": {
+  "made": "2026-12-13",
+  "runs": 2,
   "lifts": 4
  },
  "san-vito-di-cadore": {
