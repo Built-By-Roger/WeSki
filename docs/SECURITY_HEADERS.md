@@ -38,10 +38,12 @@ only `cdn.paddle.com` is needed, narrow `script-src` to that host.
 ## Checking it
 
 `node tests/smoke/csp.mjs` (part of `npm run smoke`) opens the app with the full policy **enforced** and fails on any
-violation, also one inside a background worker (the pin map fetches its tiles in one), and on any request that fails. It
+violation, also one inside a background worker (the pin map fetches its tiles in one), and when a file of the app itself
+does not load. It
 covers the start screen and globe, Jay Peak's 3D map, More and the legal viewer, the Forecast tab and its pin map, the
-legal pages on their own, the About page and the Map Studio page. It also checks that the pin map really drew, so it
-needs the internet: when the pin map's outside servers are down, it fails and says so. It does not open Paddle's
+legal pages on their own, the About page and the Map Studio page. It also fails when the pin map does not draw although
+its outside servers answer. When one of those servers is down, it only prints a warning and the last line says the pin
+map was not checked, so an outage elsewhere never holds up a merge or a deploy. It does not open Paddle's
 checkout (only the live Paddle account is set up, and opening its checkout would leave a draft sale there), join a group
 (there is no group server in this test) or show the Studio's photo layers (they need an owner sign-in).
 

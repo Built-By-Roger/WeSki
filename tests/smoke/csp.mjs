@@ -4,15 +4,22 @@
 // Forecast tab and its pin map (outside library, tiles and blob workers; the map must really draw), the legal pages on
 // their own and the Map Studio page. Not covered: Paddle's checkout (only the live account is set up; opening it would
 // leave a draft sale there).
+// The deploy runs this too, so an outside server being down only gives a warning: the run fails on what the policy blocks,
+// on the app's own files, and on a pin map that does not draw although its outside servers answer.
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { CSP } from '../../worker/headers.js';
+import { STYLE_URL } from '../../src/forecast/pinmap.js';
 
 const PORT = 4179;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 const SHOT_DIR = 'smoke-output';
+const PIN_HOSTS = ['cdnjs.cloudflare.com', new URL(STYLE_URL).host];   // the pin map's library; its style and tiles
 const problems = [];
+const warnings = [];
+const outside = [];            // failed requests to outside servers: { host, url, why }
+const unanswered = new Set();  // requests to outside servers with no answer yet (cancelled ones stay)
 
 const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: 'ignore', detached: true });
 const stop = () => { try { process.kill(-server.pid); } catch { server.kill(); } };
@@ -26,8 +33,25 @@ async function waitForServer() {
   throw new Error('vite preview did not start');
 }
 
+/** Proof that an outside server the pin map needs did not answer, or null. Counts this attempt's failed requests; with
+ *  none, the style and whatever the browser got no answer to are asked for from here. Slowness alone is no proof. */
+async function pinServerDown(since) {
+  const failed = outside.slice(since).find((f) => PIN_HOSTS.includes(f.host));
+  if (failed) return `${failed.url} ${failed.why}`;
+  const urls = new Set([STYLE_URL, ...[...unanswered].filter((u) => PIN_HOSTS.includes(new URL(u).host))]);
+  const answers = await Promise.all([...urls].map(async (url) => {
+    try {
+      const res = await fetch(url, { headers: { 'user-agent': 'weski-build' }, signal: AbortSignal.timeout(15000) });
+      await res.arrayBuffer();
+      return res.ok ? null : `${url} HTTP ${res.status}`;
+    } catch (e) { return `${url} ${e.cause?.code || e.message}`; }
+  }));
+  return answers.find(Boolean) ?? null;
+}
+
 let browser;
 let page;
+let pinMapDrawn = false;
 
 /** The share (0 to 1) of a picture that is its most common colour: close to 1 for a map that drew nothing. */
 const commonestColour = (png) => page.evaluate(async (src) => {
@@ -65,9 +89,21 @@ try {
     globalThis.addEventListener('securitypolicyviolation', (e) => console.error(`Content Security Policy blocked ${e.effectiveDirective} in a worker: ${e.blockedURI}`));
   }).catch(() => { /* the ground worker is done and closed within moments */ }));
   page.on('console', (m) => { if (m.type() === 'error' && /content security policy/i.test(m.text())) problems.push(`console: ${m.text()}`); });
+  const isOwn = (url) => new URL(url).origin === ORIGIN;
+  const isOutside = (url) => /^https?:/.test(url) && !isOwn(url);
+  const outsideFailed = (url, why) => { unanswered.delete(url); outside.push({ host: new URL(url).host, url, why }); };
+  page.on('request', (r) => { if (isOutside(r.url())) unanswered.add(r.url()); });
+  page.on('response', (r) => {
+    const url = r.url(), bad = r.status() >= 400;
+    if (isOutside(url)) { if (bad) outsideFailed(url, `HTTP ${r.status()}`); else unanswered.delete(url); return; }
+    // only Jay Peak's map files are in git: the other mountains' are not in a plain build
+    if (bad && !/^\/data\/(?!jay-peak\/)[^/]+\//.test(new URL(url).pathname)) problems.push(`HTTP ${r.status()}: ${url}`);
+  });
   page.on('requestfailed', (r) => {
-    const why = r.failure()?.errorText;
-    if (why !== 'net::ERR_ABORTED') problems.push(`request failed: ${r.url()} ${why}`);   // aborted: the app or a page change cancelled it
+    const url = r.url(), why = r.failure()?.errorText ?? 'failed';
+    if (why === 'net::ERR_ABORTED') return;   // the app or a page change cancelled it
+    if (isOutside(url) && !/csp|ERR_BLOCKED_BY/i.test(why)) outsideFailed(url, why);   // "csp": the policy blocked it
+    else problems.push(`request failed: ${url} ${why}`);
   });
   await page.addLocatorHandler(page.locator('#modal:not(.hidden) .modal-box'), async () => {
     await page.locator('#modal:not(.hidden) [data-act="modal-cancel"]').first().click();
@@ -99,15 +135,32 @@ try {
   await page.locator('[data-act="tab"][data-tab="forecast"]').click();
   await page.locator('.fc-actions [data-act="fc-add"]').click({ timeout: 30000 });
   await page.locator('[data-act="fc-pin-new"]').click({ timeout: 15000 });
-  // the app turns this button on once the map has loaded its tiles; it gives up after 20 s
-  const drew = await page.locator('[data-act="fc-pin-set"][data-v="base"]:not([disabled])').waitFor({ timeout: 30000 }).then(() => true, () => false);
+  // the app turns the first button on once the map has loaded its tiles, and shows the second when it gives up (20 s)
+  const ready = page.locator('[data-act="fc-pin-set"][data-v="base"]:not([disabled])'), again = page.locator('#fc-pin-retry:visible');
+  const loaded = async () => {
+    await ready.or(again).first().waitFor({ timeout: 30000 }).catch(() => {});
+    return ready.isVisible();
+  };
+  let since = outside.length, wrong = null;
+  if (!(await loaded()) && await again.isVisible()) {   // one lost tile is enough to stop the map: try once more
+    since = outside.length;
+    unanswered.clear();
+    await again.click();
+    await loaded();
+  }
   await page.waitForTimeout(1000);   // the tiles fade in
   mkdirSync(SHOT_DIR, { recursive: true });
   await page.screenshot({ path: `${SHOT_DIR}/csp-pinmap.png` });
-  if (!drew) problems.push('the Forecast pin map did not load (blocked by the policy, or its outside servers did not answer)');
+  if (!(await ready.isVisible())) wrong = 'did not load';
   else {
     const share = await commonestColour(await page.locator('#fc-map canvas').screenshot());
-    if (share > 0.9) problems.push(`the Forecast pin map is blank: ${Math.round(share * 100)}% of it is one colour`);
+    if (share > 0.8) wrong = `is blank (${Math.round(share * 100)}% of it is one colour)`;
+  }
+  pinMapDrawn = !wrong;
+  if (wrong) {
+    const down = await pinServerDown(since);
+    if (down) warnings.push(`the Forecast pin map ${wrong} and was not checked, because an outside server did not answer: ${down}`);
+    else problems.push(`the Forecast pin map ${wrong}, although its outside servers answer`);
   }
 
   // pages on their own
@@ -126,9 +179,15 @@ if (problems.length && page) {
 await browser?.close();
 stop();
 
+for (const host of new Set(outside.map((f) => f.host))) {
+  const of = outside.filter((f) => f.host === host);
+  warnings.push(`${of.length} failed request(s) to ${host}, not blocked by the policy; the first: ${of[0].url} ${of[0].why}`);
+}
+for (const w of warnings) console.log(`::warning::CSP smoke test: ${w.replace(/%/g, '%25').replace(/\r?\n/g, ' ')}`);
 if (problems.length) {
   console.error('CSP smoke test FAILED:\n' + [...new Set(problems)].map((p) => ' - ' + p).join('\n'));
   process.exit(1);
 }
-console.log('CSP smoke test passed: start screen, Jay Peak map, legal viewer, Forecast pin map (drawn), legal pages and Map Studio page load under the enforced policy with no violation.');
+console.log('CSP smoke test passed: start screen, Jay Peak map, legal viewer, legal pages and Map Studio page load under the enforced policy with no violation. '
+  + (pinMapDrawn ? 'The Forecast pin map was drawn.' : 'The Forecast pin map was NOT checked: see the warning above.'));
 process.exit(0);
