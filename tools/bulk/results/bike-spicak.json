@@ -1,0 +1,24 @@
+{
+ "id": "bike-spicak",
+ "reachable": [
+  12,
+  14
+ ],
+ "auto_joins": 3,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/13986976 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Sirotek I, Sirotek II, Tatrapoma, Weissova louka - dětský vlek"
+ ],
+ "seconds": 35,
+ "failed": null,
+ "built": "2026-12-13"
+}

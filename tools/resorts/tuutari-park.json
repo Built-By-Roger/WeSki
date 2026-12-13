@@ -1,0 +1,38 @@
+{
+ "id": "tuutari-park",
+ "name": "Туутари-Парк (Tuutari-park)",
+ "region": "Leningrad, RU",
+ "tz": "Europe/Moscow",
+ "auto": true,
+ "include_ways": [
+  96403806,
+  96403821,
+  270970042,
+  270970043,
+  270970044,
+  1286704268
+ ],
+ "osm_bbox": [
+  30.1661,
+  59.6888,
+  30.1839,
+  59.6987
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "3e7c34f9c14f518ca9236ff9c29ec31de792dee6",
+  "cc": "RU",
+  "runs": 11,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "5621",
+  "web": "https://www.tyytari.ru/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

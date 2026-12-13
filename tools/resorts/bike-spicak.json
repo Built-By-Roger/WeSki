@@ -1,0 +1,52 @@
+{
+ "id": "bike-spicak",
+ "name": "Ski&Bike Špičák",
+ "region": "Plzeň, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/13986976",
+ "include_ways": [
+  44364630,
+  44369626,
+  87365666,
+  261441451,
+  261441461,
+  746615851,
+  838338073
+ ],
+ "osm_bbox": [
+  13.2049,
+  49.1598,
+  13.2292,
+  49.1753
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8bb290b2b2e6a40a08840a6d10edd1843d8c78de",
+  "cc": "CZ",
+  "runs": 17,
+  "lifts": 7,
+  "rated": 0.941,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Sirotek I",
+  "Sirotek II",
+  "Tatrapoma",
+  "Weissova louka - dětský vlek"
+ ],
+ "isolated_notes": {
+  "Sirotek I": "rule: not joined to the rest of the lifts on the map",
+  "Sirotek II": "rule: not joined to the rest of the lifts on the map",
+  "Tatrapoma": "rule: not joined to the rest of the lifts on the map",
+  "Weissova louka - dětský vlek": "rule: not joined to the rest of the lifts on the map"
+ }
+}

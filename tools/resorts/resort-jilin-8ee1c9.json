@@ -1,0 +1,40 @@
+{
+ "id": "resort-jilin-8ee1c9",
+ "name": "天定山滑雪场",
+ "region": "Jilin, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/1355941502",
+ "include_ways": [
+  1245809515,
+  1245809516,
+  1245809518,
+  1245809519,
+  1355941508
+ ],
+ "osm_bbox": [
+  125.5875,
+  43.8728,
+  125.6066,
+  43.8868
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8ee1c9be4dba0536511e53132f442fd7ced6fc40",
+  "cc": "CN",
+  "runs": 13,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "天定山滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

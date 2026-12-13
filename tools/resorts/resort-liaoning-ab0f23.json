@@ -1,0 +1,42 @@
+{
+ "id": "resort-liaoning-ab0f23",
+ "name": "东北亚滑雪场",
+ "region": "Liaoning, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/1354183490",
+ "include_ways": [
+  141730462,
+  141730464,
+  141730465,
+  207174173,
+  1354183481,
+  1354183487,
+  1354183488
+ ],
+ "osm_bbox": [
+  123.714,
+  42.0302,
+  123.7276,
+  42.0472
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ab0f234c69fcdadbda2d190e54d2e3d2888aea04",
+  "cc": "CN",
+  "runs": 11,
+  "lifts": 7,
+  "rated": 0.909,
+  "skimap": "13873",
+  "web": "http://www.hunnan.gov.cn/ztzl/tpq/hnly/202208/t20220801_3774914.html"
+ },
+ "area_name": "东北亚滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

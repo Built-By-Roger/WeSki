@@ -1,0 +1,41 @@
+{
+ "id": "changbaishan-international",
+ "name": "ChangBaiShan International (长白山)",
+ "region": "Jilin, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "include_ways": [
+  669443672,
+  669443675,
+  669443676,
+  669443701,
+  669443738,
+  669453937,
+  1092500617,
+  1092500618,
+  1092500636
+ ],
+ "osm_bbox": [
+  127.4772,
+  42.0884,
+  127.5092,
+  42.1139
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ed6c2888bf1bbd67d81ddd20b65d4d3bf61b6e34",
+  "cc": "CN",
+  "runs": 23,
+  "lifts": 9,
+  "rated": 0.913,
+  "skimap": "12787",
+  "web": "http://www.china-cbs.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "hakuba-cortina",
+ "name": "白馬コルチナ, Hakuba Cortina, 白馬岩岳コルチナ",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/773558919",
+ "include_ways": [
+  331661403,
+  454962227,
+  454962228,
+  454962229,
+  454962230,
+  454962231
+ ],
+ "osm_bbox": [
+  137.8664,
+  36.767,
+  137.8973,
+  36.7904
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "b602362c1e045f1cdc1c5aa731c1ee2224205518",
+  "cc": "JP",
+  "runs": 22,
+  "lifts": 6,
+  "rated": 0.909,
+  "skimap": "1599",
+  "web": "http://hakubacortina.jp"
+ },
+ "area_name": "白馬コルチナ",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

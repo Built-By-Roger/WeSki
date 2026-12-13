@@ -1,0 +1,48 @@
+{
+ "id": "kungsberget",
+ "name": "Kungsberget",
+ "region": "Gavleborg, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "way/1303064789",
+ "include_ways": [
+  22939021,
+  260839021,
+  260839382,
+  260839784,
+  260839869,
+  260840027,
+  260840327,
+  1127525717,
+  1127606619,
+  1127606620,
+  1127606622,
+  1127900235,
+  1128080660
+ ],
+ "osm_bbox": [
+  16.4784,
+  60.7418,
+  16.516,
+  60.765
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ac690991dbcfa02d18fac8b991a6319f67db75bf",
+  "cc": "SE",
+  "runs": 33,
+  "lifts": 13,
+  "rated": 0.97,
+  "skimap": "14411",
+  "web": "https://www.kungsberget.se/en/?nr=1"
+ },
+ "area_name": "Kungsberget",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -94,7 +94,8 @@ try {
   // keyboard closed (Done): the list does not move at all, on any frame
   await page.evaluate(() => { window.__tops = []; const p = document.querySelector('#start-panel'), t0 = performance.now(), f = () => { const r = p.getBoundingClientRect(); window.__tops.push([r.top, r.height, document.querySelector('#f-resort').getBoundingClientRect().height]); if (performance.now() - t0 < 600) requestAnimationFrame(f); }; f(); document.querySelector('#f-resort').blur(); window.__kbSet(null); });
   await page.waitForTimeout(700);
-  const frames = await page.evaluate(() => window.__tops);
+  // keep only this step's entries: on a slow machine the step-1 recorder (plain numbers) can still be running
+  const frames = (await page.evaluate(() => window.__tops)).filter(Array.isArray);
   const moved = frames.find(([t, h]) => Math.abs(t) > 1 || Math.abs(h - 844) > 1);
   if (moved) fail(`the list jolted when the keyboard closed (top ${moved[0]}, height ${moved[1]})`);
   if (new Set(frames.map((x) => x[2])).size > 1) fail('the search field changed height when the keyboard closed');

@@ -1,0 +1,39 @@
+{
+ "id": "sureanu",
+ "name": "Șureanu",
+ "region": "Alba, RO",
+ "tz": "Europe/Bucharest",
+ "auto": true,
+ "area_osm": "way/319667791",
+ "include_ways": [
+  317406596,
+  317407576,
+  317407658,
+  918037736
+ ],
+ "osm_bbox": [
+  23.4974,
+  45.55,
+  23.5203,
+  45.5784
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "3fb321f7683a725a6cfbe9aafab1b011bb82fee5",
+  "cc": "RO",
+  "runs": 19,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "2869",
+  "web": "https://www.sureanu.com/"
+ },
+ "area_name": "Șureanu",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
