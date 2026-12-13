@@ -1,0 +1,36 @@
+{
+ "id": "loveland-valley",
+ "name": "Loveland Valley",
+ "region": "Colorado, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "way/184326663",
+ "include_ways": [
+  17023689,
+  17024049,
+  377602616,
+  1056534022
+ ],
+ "osm_bbox": [
+  -105.8895,
+  39.6749,
+  -105.8699,
+  39.6884
+ ],
+ "openskimap": {
+  "id": "e0538ef0f9aa7a9d8b5f5efbb289419018cb0ebc",
+  "cc": "US",
+  "runs": 7,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Loveland Valley Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

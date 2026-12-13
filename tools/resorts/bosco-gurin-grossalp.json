@@ -1,0 +1,40 @@
+{
+ "id": "bosco-gurin-grossalp",
+ "name": "Bosco Gurin – Grossalp",
+ "region": "Ticino, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/54913422",
+ "include_ways": [
+  54911925,
+  54911966,
+  54912054,
+  54912688
+ ],
+ "osm_bbox": [
+  8.4425,
+  46.3094,
+  8.4943,
+  46.3254
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "84fec65c59cbaf4d37901b0cf65f9539d41a3919",
+  "cc": "CH",
+  "runs": 23,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "3683",
+  "web": "https://www.bosco-gurin.ch"
+ },
+ "area_name": "Bosco Gurin – Grossalp",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

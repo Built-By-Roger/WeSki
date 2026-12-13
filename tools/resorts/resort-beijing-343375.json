@@ -1,0 +1,41 @@
+{
+ "id": "resort-beijing-343375",
+ "name": "西山滑雪场, Beijing Xishan",
+ "region": "Beijing, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/1355950571",
+ "include_ways": [
+  1355950578,
+  1355950579,
+  1355950581,
+  1355950582,
+  1355950583,
+  1355950584
+ ],
+ "osm_bbox": [
+  116.1447,
+  40.0253,
+  116.1581,
+  40.0391
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "343375f5dd45296f0edccce363f293ee2ccc011c",
+  "cc": "CN",
+  "runs": 9,
+  "lifts": 6,
+  "rated": 0.889,
+  "skimap": "13936",
+  "web": null
+ },
+ "area_name": "西山滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

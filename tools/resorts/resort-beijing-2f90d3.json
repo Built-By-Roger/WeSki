@@ -1,0 +1,43 @@
+{
+ "id": "resort-beijing-2f90d3",
+ "name": "温泉冰雪体育公园",
+ "region": "Beijing, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/1030939452",
+ "include_ways": [
+  1355950578,
+  1355950579,
+  1355950580,
+  1355950581,
+  1355950582,
+  1355950583,
+  1355950584
+ ],
+ "osm_bbox": [
+  116.1426,
+  40.0251,
+  116.1597,
+  40.0438
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "2f90d3cae0f6a069959387adf99cebd391e3a2a6",
+  "cc": "CN",
+  "runs": 9,
+  "lifts": 7,
+  "rated": 0.889,
+  "skimap": "13936",
+  "web": null
+ },
+ "area_name": "温泉冰雪体育公园",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "overlaps resort-beijing-343375 (7 shared lifts): two maps of one place"
+}

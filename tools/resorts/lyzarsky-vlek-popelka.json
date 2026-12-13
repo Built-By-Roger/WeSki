@@ -1,0 +1,38 @@
+{
+ "id": "lyzarsky-vlek-popelka",
+ "name": "Lyžařský vlek Popelka",
+ "region": "Hradec Králové, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/14022722",
+ "include_ways": [
+  38524260,
+  471124571,
+  471124574,
+  471124576
+ ],
+ "osm_bbox": [
+  15.6067,
+  50.6612,
+  15.6167,
+  50.6703
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "42064dbe8f995b399ceaf5c2b63ac241e5f7085b",
+  "cc": "CZ",
+  "runs": 6,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "16111",
+  "web": "https://www.strazne.eu/skiareal/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "overlaps skiareal-strazne (4 shared lifts): two maps of one place; only 4 runs on the map (OpenStreetMap is missing most of them)"
+}

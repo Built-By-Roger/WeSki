@@ -1,0 +1,37 @@
+{
+ "id": "marbachegg",
+ "name": "Marbachegg",
+ "region": "Lucerne, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9206148",
+ "include_ways": [
+  29389400,
+  29389451,
+  329980105,
+  548908750
+ ],
+ "osm_bbox": [
+  7.8916,
+  46.8314,
+  7.9214,
+  46.8531
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "1a0552c150a12e05420e272e4a600cb4e34044ae",
+  "cc": "CH",
+  "runs": 12,
+  "lifts": 4,
+  "rated": 0.667,
+  "skimap": "3720",
+  "web": "https://www.marbachegg.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "skicentrum-petr-udatny",
+ "name": "Skicentrum Petr Udatný",
+ "region": "Liberec, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/13933831",
+ "include_ways": [
+  44521956,
+  46911285,
+  46911286,
+  46911288,
+  46911290,
+  232239711,
+  1175907666
+ ],
+ "osm_bbox": [
+  15.4346,
+  50.7289,
+  15.4802,
+  50.7416
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "7890ec6ebdd055f87cfdcb39f84e99ca3dfc7be3",
+  "cc": "CZ",
+  "runs": 6,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "14155",
+  "web": "https://www.udatny.info/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Centrum 1",
+  "Hranice 1",
+  "Hranice 2",
+  "Rokytka"
+ ],
+ "isolated_notes": {
+  "Centrum 1": "rule: not joined to the rest of the lifts on the map",
+  "Hranice 1": "rule: not joined to the rest of the lifts on the map",
+  "Hranice 2": "rule: not joined to the rest of the lifts on the map",
+  "Rokytka": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 2 runs on the map (OpenStreetMap is missing most of them); 2 lift ends cut off: Hranice 1 (C2) (top): no way back; Centrum 1 (C4) (top): no way back"
+}

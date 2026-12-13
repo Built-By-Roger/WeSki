@@ -1,0 +1,37 @@
+{
+ "id": "hochwang",
+ "name": "Hochwang",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9052109",
+ "include_ways": [
+  304455122,
+  304459959,
+  891369605,
+  891930940
+ ],
+ "osm_bbox": [
+  9.6328,
+  46.8331,
+  9.6757,
+  46.8704
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "324a37b86791a433613850e56e488173bd1e6409",
+  "cc": "CH",
+  "runs": 16,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "4050",
+  "web": "https://www.hochwang.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

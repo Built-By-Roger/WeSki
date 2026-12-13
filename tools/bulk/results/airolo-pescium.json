@@ -1,0 +1,24 @@
+{
+ "id": "airolo-pescium",
+ "reachable": [
+  31,
+  31
+ ],
+ "auto_joins": 2,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/9053669 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [8.5882, 46.4994, 8.6279, 46.5267] to [8.5815, 46.4942, 8.6394, 46.5313]"
+ ],
+ "seconds": 84,
+ "failed": null,
+ "built": "2026-12-13"
+}

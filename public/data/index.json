@@ -254,6 +254,27 @@
   ]
  },
  {
+  "id": "aeschiallmend",
+  "name": "Aeschiallmend",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.63888,
+  "lon": 7.74386,
+  "baseLat": 46.65087,
+  "baseLon": 7.7298,
+  "top": 1384,
+  "base": 914,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 319361,
+  "checked": false,
+  "ext": [
+   2450,
+   2282
+  ]
+ },
+ {
   "id": "afton-alps",
   "name": "Afton Alps",
   "region": "Minnesota, USA",
@@ -315,6 +336,27 @@
   "ext": [
    3206,
    2660
+  ]
+ },
+ {
+  "id": "airolo-pescium",
+  "name": "Airolo Pesci\u00fcm",
+  "region": "Ticino, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.50213,
+  "lon": 8.60989,
+  "baseLat": 46.52402,
+  "baseLon": 8.60226,
+  "top": 2252,
+  "base": 1178,
+  "trails": 20,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 502353,
+  "checked": false,
+  "ext": [
+   3738,
+   3416
   ]
  },
  {
@@ -550,6 +592,27 @@
   "ext": [
    1624,
    1414
+  ]
+ },
+ {
+  "id": "alpine-valley-ohio",
+  "name": "Alpine Valley",
+  "region": "Ohio, USA",
+  "tz": "America/New_York",
+  "lat": 41.52866,
+  "lon": -81.2652,
+  "baseLat": 41.52693,
+  "baseLon": -81.26037,
+  "top": 410,
+  "base": 340,
+  "trails": 9,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 168397,
+  "checked": false,
+  "ext": [
+   1456,
+   1274
   ]
  },
  {
@@ -1130,6 +1193,28 @@
   ]
  },
  {
+  "id": "areal-premyslov",
+  "name": "Ski are\u00e1l P\u0159emyslov",
+  "region": "Olomouc, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.09999,
+  "lon": 17.06359,
+  "baseLat": 50.10555,
+  "baseLon": 17.06643,
+  "top": 939,
+  "base": 714,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 158465,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1358,
+   1722
+  ]
+ },
+ {
   "id": "areches-beaufort",
   "name": "Ar\u00eaches Beaufort",
   "region": "Savoie, France",
@@ -1257,6 +1342,27 @@
   ]
  },
  {
+  "id": "ascou",
+  "name": "Ascou",
+  "region": "Ari\u00e8ge, France",
+  "tz": "Europe/Paris",
+  "lat": 42.72372,
+  "lon": 1.97768,
+  "baseLat": 42.73031,
+  "baseLon": 1.95412,
+  "top": 2063,
+  "base": 1498,
+  "trails": 14,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 308653,
+  "checked": false,
+  "ext": [
+   3542,
+   2100
+  ]
+ },
+ {
   "id": "aspen-highlands",
   "name": "Aspen Highlands",
   "region": "Colorado, USA",
@@ -1380,6 +1486,27 @@
   "ext": [
    2590,
    5152
+  ]
+ },
+ {
+  "id": "axalp",
+  "name": "Axalp",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.7094,
+  "lon": 8.04269,
+  "baseLat": 46.71856,
+  "baseLon": 8.03741,
+  "top": 1936,
+  "base": 1540,
+  "trails": 9,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 356008,
+  "checked": false,
+  "ext": [
+   2268,
+   2688
   ]
  },
  {
@@ -2968,6 +3095,27 @@
   ]
  },
  {
+  "id": "brantling-slopes",
+  "name": "Brantling Ski Slopes",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 43.1501,
+  "lon": -77.06881,
+  "baseLat": 43.15104,
+  "baseLon": -77.0662,
+  "top": 194,
+  "base": 135,
+  "trails": 9,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 143221,
+  "checked": false,
+  "ext": [
+   1162,
+   1400
+  ]
+ },
+ {
   "id": "breckenridge",
   "name": "Breckenridge",
   "region": "Colorado, USA",
@@ -2986,6 +3134,28 @@
   "ext": [
    6594,
    6384
+  ]
+ },
+ {
+  "id": "brentonico",
+  "name": "Brentonico",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.76704,
+  "lon": 10.95442,
+  "baseLat": 45.7858,
+  "baseLon": 10.91992,
+  "top": 1584,
+  "base": 1191,
+  "trails": 23,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 629895,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4298,
+   3416
   ]
  },
  {
@@ -4228,6 +4398,27 @@
   ]
  },
  {
+  "id": "chabanon",
+  "name": "Chabanon",
+  "region": "Alpes-de-Haute-Provence, France",
+  "tz": "Europe/Paris",
+  "lat": 44.33173,
+  "lon": 6.27397,
+  "baseLat": 44.34566,
+  "baseLon": 6.28737,
+  "top": 2027,
+  "base": 1575,
+  "trails": 24,
+  "lifts": 12,
+  "zones": false,
+  "bytes": 540604,
+  "checked": false,
+  "ext": [
+   3682,
+   3066
+  ]
+ },
+ {
   "id": "chaillol-chalhol",
   "name": "Chaillol, Chalh\u00f2l",
   "region": "Hautes-Alpes, France",
@@ -4716,6 +4907,28 @@
   "ext": [
    1834,
    1288
+  ]
+ },
+ {
+  "id": "colere",
+  "name": "Colere",
+  "region": "Bergamo, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.96911,
+  "lon": 10.03844,
+  "baseLat": 45.97661,
+  "baseLon": 10.07384,
+  "top": 2171,
+  "base": 1059,
+  "trails": 13,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 367342,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3738,
+   2282
   ]
  },
  {
@@ -5252,6 +5465,27 @@
   ]
  },
  {
+  "id": "degersheim",
+  "name": "Degersheim",
+  "region": "Appenzell Ausserrhoden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 47.3573,
+  "lon": 9.20197,
+  "baseLat": 47.36953,
+  "baseLon": 9.19598,
+  "top": 1050,
+  "base": 808,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 326109,
+  "checked": false,
+  "ext": [
+   1428,
+   2352
+  ]
+ },
+ {
   "id": "destne-v-orlickych-horach",
   "name": "De\u0161tn\u00e9 v Orlick\u00fdch hor\u00e1ch",
   "region": "dolnoslaskie, Czechia",
@@ -5511,6 +5745,27 @@
   ]
  },
  {
+  "id": "du-col-de-rousset",
+  "name": "Station du Col de Rousset",
+  "region": "Dr\u00f4me, France",
+  "tz": "Europe/Paris",
+  "lat": 44.82911,
+  "lon": 5.43716,
+  "baseLat": 44.83912,
+  "baseLon": 5.40621,
+  "top": 1692,
+  "base": 1256,
+  "trails": 20,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 414101,
+  "checked": false,
+  "ext": [
+   3752,
+   2352
+  ]
+ },
+ {
   "id": "du-mont-gleason",
   "name": "Station du Mont Gleason",
   "region": "Quebec, Canada",
@@ -5746,6 +6001,28 @@
   ]
  },
  {
+  "id": "ehrwalder-alm",
+  "name": "Ehrwalder Alm",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.38697,
+  "lon": 10.98429,
+  "baseLat": 47.38734,
+  "baseLon": 10.93835,
+  "top": 1921,
+  "base": 1110,
+  "trails": 24,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 583192,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5068,
+   2632
+  ]
+ },
+ {
   "id": "elatohori",
   "name": "Elatohori",
   "region": "Central Macedonia, GR",
@@ -5874,6 +6151,28 @@
   ]
  },
  {
+  "id": "embergeralm",
+  "name": "Embergeralm",
+  "region": "Carinthia, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.78192,
+  "lon": 13.146,
+  "baseLat": 46.77042,
+  "baseLon": 13.15339,
+  "top": 2119,
+  "base": 1660,
+  "trails": 1,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 235908,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1778,
+   2198
+  ]
+ },
+ {
   "id": "espace-cambre-d-aze",
   "name": "Espace Cambre d'Aze",
   "region": "Pyr\u00e9n\u00e9es-Orientales, France",
@@ -5957,6 +6256,50 @@
   "ext": [
    6736,
    10944
+  ]
+ },
+ {
+  "id": "estacio-d-esqui-de-port-aine",
+  "name": "Estaci\u00f3 d'esqu\u00ed de Port-Ain\u00e9",
+  "region": "Lleida, Spain",
+  "tz": "Europe/Madrid",
+  "lat": 42.40934,
+  "lon": 1.21428,
+  "baseLat": 42.43484,
+  "baseLon": 1.21055,
+  "top": 2427,
+  "base": 1680,
+  "trails": 23,
+  "lifts": 8,
+  "zones": true,
+  "bytes": 483415,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2842,
+   3752
+  ]
+ },
+ {
+  "id": "estacio-d-esqui-i-muntanya-vallter-2000",
+  "name": "Estaci\u00f3 d'esqu\u00ed i muntanya Vallter 2000",
+  "region": "Girona, Spain",
+  "tz": "Europe/Madrid",
+  "lat": 42.4258,
+  "lon": 2.24462,
+  "baseLat": 42.42646,
+  "baseLon": 2.26351,
+  "top": 2494,
+  "base": 2161,
+  "trails": 20,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 319743,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2828,
+   2492
   ]
  },
  {
@@ -6157,6 +6500,28 @@
   ]
  },
  {
+  "id": "fanningberg",
+  "name": "Fanningberg",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.17419,
+  "lon": 13.66,
+  "baseLat": 47.16929,
+  "baseLon": 13.69345,
+  "top": 2091,
+  "base": 1494,
+  "trails": 14,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 636310,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3570,
+   3822
+  ]
+ },
+ {
   "id": "fanpark-bobrovy-log",
   "name": "\u0424\u0430\u043d\u043f\u0430\u0440\u043a \u0411\u043e\u0431\u0440\u043e\u0432\u044b\u0439 \u043b\u043e\u0433 (Fanpark Bobrovy Log)",
   "region": "Krasnoyarsk, RU",
@@ -6176,6 +6541,28 @@
   "ext": [
    3052,
    2394
+  ]
+ },
+ {
+  "id": "feldberg",
+  "name": "Feldberg",
+  "region": "Baden-W\u00fcrttemberg, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.86521,
+  "lon": 8.02504,
+  "baseLat": 47.85608,
+  "baseLon": 8.00486,
+  "top": 1444,
+  "base": 934,
+  "trails": 21,
+  "lifts": 20,
+  "zones": true,
+  "bytes": 1001343,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4256,
+   5250
   ]
  },
  {
@@ -6673,6 +7060,28 @@
   ]
  },
  {
+  "id": "galsterberg",
+  "name": "Galsterberg",
+  "region": "Styria, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.37615,
+  "lon": 13.86565,
+  "baseLat": 47.4051,
+  "baseLon": 13.86382,
+  "top": 1974,
+  "base": 1139,
+  "trails": 11,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 498833,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1806,
+   5908
+  ]
+ },
+ {
   "id": "galtur",
   "name": "Galt\u00fcr",
   "region": "Tyrol, Austria",
@@ -6692,6 +7101,27 @@
   "ext": [
    4788,
    2730
+  ]
+ },
+ {
+  "id": "gantrisch-gurnigel",
+  "name": "Gantrisch - Gurnigel",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.72333,
+  "lon": 7.44631,
+  "baseLat": 46.72577,
+  "baseLon": 7.46129,
+  "top": 1576,
+  "base": 1339,
+  "trails": 6,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 205179,
+  "checked": false,
+  "ext": [
+   2100,
+   1694
   ]
  },
  {
@@ -6866,6 +7296,27 @@
   "ext": [
    2576,
    2604
+  ]
+ },
+ {
+  "id": "gerardmer",
+  "name": "G\u00e9rardmer",
+  "region": "Vosges, France",
+  "tz": "Europe/Paris",
+  "lat": 48.04675,
+  "lon": 6.91661,
+  "baseLat": 48.05844,
+  "baseLon": 6.89511,
+  "top": 1124,
+  "base": 848,
+  "trails": 21,
+  "lifts": 18,
+  "zones": true,
+  "bytes": 593301,
+  "checked": false,
+  "ext": [
+   2968,
+   3080
   ]
  },
  {
@@ -7082,6 +7533,27 @@
   "ext": [
    8414,
    5306
+  ]
+ },
+ {
+  "id": "goulier-neige",
+  "name": "Goulier-Neige",
+  "region": "Ari\u00e8ge, France",
+  "tz": "Europe/Paris",
+  "lat": 42.73285,
+  "lon": 1.52255,
+  "baseLat": 42.73927,
+  "baseLon": 1.5137,
+  "top": 1824,
+  "base": 1483,
+  "trails": 8,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 173850,
+  "checked": false,
+  "ext": [
+   1680,
+   1708
   ]
  },
  {
@@ -7318,6 +7790,27 @@
   ]
  },
  {
+  "id": "greenpia-onuma",
+  "name": "\u30b0\u30ea\u30fc\u30f3\u30d4\u30a2\u5927\u6cbc, Greenpia Onuma",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 42.01109,
+  "lon": 140.59333,
+  "baseLat": 42.00307,
+  "baseLon": 140.60299,
+  "top": 436,
+  "base": 181,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 214697,
+  "checked": false,
+  "ext": [
+   1722,
+   2100
+  ]
+ },
+ {
   "id": "gressoney-saint-jean",
   "name": "Gressoney-Saint-Jean",
   "region": "Valle D'Aosta, Italy",
@@ -7424,6 +7917,28 @@
   "ext": [
    1904,
    2968
+  ]
+ },
+ {
+  "id": "grollerkopf-ubersaxen",
+  "name": "Gr\u00f6llerkopf-\u00dcbersaxen",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.25338,
+  "lon": 9.69137,
+  "baseLat": 47.25826,
+  "baseLon": 9.68226,
+  "top": 1197,
+  "base": 1012,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 188862,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1624,
+   1442
   ]
  },
  {
@@ -7684,6 +8199,28 @@
   ]
  },
  {
+  "id": "hagenberg",
+  "name": "Hagenberg",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.5302,
+  "lon": 9.8993,
+  "baseLat": 47.53627,
+  "baseLon": 9.88351,
+  "top": 917,
+  "base": 612,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 211396,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2156,
+   1582
+  ]
+ },
+ {
   "id": "hakodate-nanae-snowpark",
   "name": "\u51fd\u9928\u4e03\u98ef\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, Hakodate Nanae Snowpark",
   "region": "Hokkaido Prefecture, Japan",
@@ -7941,6 +8478,28 @@
   ]
  },
  {
+  "id": "hauser-kaibling",
+  "name": "Hauser Kaibling",
+  "region": "Styria, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.37382,
+  "lon": 13.77838,
+  "baseLat": 47.41152,
+  "baseLon": 13.77956,
+  "top": 2000,
+  "base": 725,
+  "trails": 21,
+  "lifts": 11,
+  "zones": true,
+  "bytes": 1098670,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3556,
+   6748
+  ]
+ },
+ {
   "id": "heavenly",
   "name": "Heavenly",
   "region": "California / Nevada, USA",
@@ -8047,6 +8606,28 @@
   "ext": [
    5712,
    5082
+  ]
+ },
+ {
+  "id": "heutal",
+  "name": "Heutal",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.66799,
+  "lon": 12.61249,
+  "baseLat": 47.66297,
+  "baseLon": 12.6505,
+  "top": 1541,
+  "base": 958,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 361087,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3752,
+   1932
   ]
  },
  {
@@ -8370,6 +8951,28 @@
   ]
  },
  {
+  "id": "hochkossen-unterberghorn",
+  "name": "Hochk\u00f6ssen - Unterberghorn",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.62474,
+  "lon": 12.43667,
+  "baseLat": 47.65339,
+  "baseLon": 12.42118,
+  "top": 1684,
+  "base": 614,
+  "trails": 1,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 517771,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2576,
+   4186
+  ]
+ },
+ {
   "id": "hochlitten-riefensberg",
   "name": "Hochlitten-Riefensberg",
   "region": "Bavaria, Germany",
@@ -8411,6 +9014,27 @@
   "ext": [
    4648,
    4172
+  ]
+ },
+ {
+  "id": "hochwang",
+  "name": "Hochwang",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.86294,
+  "lon": 9.64965,
+  "baseLat": 46.84035,
+  "baseLon": 9.6534,
+  "top": 2283,
+  "base": 1544,
+  "trails": 11,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 411776,
+  "checked": false,
+  "ext": [
+   2590,
+   3458
   ]
  },
  {
@@ -8497,6 +9121,27 @@
   "ext": [
    3094,
    2394
+  ]
+ },
+ {
+  "id": "hohwald-beatenberg",
+  "name": "Hohwald Beatenberg",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.71523,
+  "lon": 7.82429,
+  "baseLat": 46.70525,
+  "baseLon": 7.81485,
+  "top": 1604,
+  "base": 1290,
+  "trails": 1,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 268195,
+  "checked": false,
+  "ext": [
+   1848,
+   2212
   ]
  },
  {
@@ -8947,6 +9592,28 @@
   "ext": [
    3024,
    1778
+  ]
+ },
+ {
+  "id": "immenstadt",
+  "name": "Immenstadt",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.53708,
+  "lon": 10.21766,
+  "baseLat": 47.55467,
+  "baseLon": 10.21827,
+  "top": 1415,
+  "base": 754,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 390769,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1890,
+   2926
   ]
  },
  {
@@ -9523,6 +10190,28 @@
   "ext": [
    9648,
    9054
+  ]
+ },
+ {
+  "id": "juwel-reith-im-alpbachtal",
+  "name": "Ski Juwel - Reith im Alpbachtal",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.39614,
+  "lon": 11.87168,
+  "baseLat": 47.41454,
+  "baseLon": 11.8801,
+  "top": 1228,
+  "base": 654,
+  "trails": 4,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 347870,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1680,
+   2982
   ]
  },
  {
@@ -10236,6 +10925,28 @@
   ]
  },
  {
+  "id": "kliny",
+  "name": "Kl\u00edny",
+  "region": "\u00dasteck\u00fd, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.62828,
+  "lon": 13.56533,
+  "baseLat": 50.63173,
+  "baseLon": 13.57193,
+  "top": 719,
+  "base": 596,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 165327,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1400,
+   1330
+  ]
+ },
+ {
   "id": "klovsjo-storhogna",
   "name": "Kl\u00f6vsj\u00f6 / Storhogna",
   "region": "Jamtland, Sweden",
@@ -10455,6 +11166,28 @@
   ]
  },
  {
+  "id": "kreischberg",
+  "name": "Kreischberg",
+  "region": "Styria, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.05588,
+  "lon": 14.04876,
+  "baseLat": 47.09898,
+  "baseLon": 14.08538,
+  "top": 2116,
+  "base": 864,
+  "trails": 5,
+  "lifts": 11,
+  "zones": true,
+  "bytes": 1063494,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5614,
+   5712
+  ]
+ },
+ {
   "id": "kristberg-silbertal",
   "name": "Kristberg-Silbertal",
   "region": "Vorarlberg, Austria",
@@ -10496,6 +11229,28 @@
   "ext": [
    9700,
    12160
+  ]
+ },
+ {
+  "id": "krvavec",
+  "name": "Krvavec",
+  "region": "Upper Carniola, Slovenia",
+  "tz": "Europe/Ljubljana",
+  "lat": 46.308,
+  "lon": 14.54052,
+  "baseLat": 46.28479,
+  "baseLon": 14.49792,
+  "top": 1960,
+  "base": 608,
+  "trails": 21,
+  "lifts": 13,
+  "zones": true,
+  "bytes": 682318,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4438,
+   3472
   ]
  },
  {
@@ -10670,6 +11425,27 @@
   ]
  },
  {
+  "id": "la-bresse-lispach",
+  "name": "La Bresse - Lispach",
+  "region": "Vosges, France",
+  "tz": "Europe/Paris",
+  "lat": 48.04592,
+  "lon": 6.94489,
+  "baseLat": 48.0521,
+  "baseLon": 6.94553,
+  "top": 1113,
+  "base": 918,
+  "trails": 8,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 188660,
+  "checked": false,
+  "ext": [
+   1316,
+   1708
+  ]
+ },
+ {
   "id": "la-clusaz",
   "name": "La Clusaz",
   "region": "Haute-Savoie, France",
@@ -10688,6 +11464,27 @@
   "ext": [
    8778,
    6958
+  ]
+ },
+ {
+  "id": "la-feclaz",
+  "name": "La F\u00e9claz",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.6466,
+  "lon": 5.9707,
+  "baseLat": 45.64553,
+  "baseLon": 5.98202,
+  "top": 1529,
+  "base": 1324,
+  "trails": 16,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 479471,
+  "checked": false,
+  "ext": [
+   2576,
+   3136
   ]
  },
  {
@@ -10944,6 +11741,28 @@
   "ext": [
    2114,
    2128
+  ]
+ },
+ {
+  "id": "lachtal",
+  "name": "Lachtal",
+  "region": "Styria, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.27067,
+  "lon": 14.34383,
+  "baseLat": 47.25171,
+  "baseLon": 14.36562,
+  "top": 2198,
+  "base": 1574,
+  "trails": 23,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 585873,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3528,
+   3752
   ]
  },
  {
@@ -11204,6 +12023,27 @@
   ]
  },
  {
+  "id": "le-granier",
+  "name": "Le Granier",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.45971,
+  "lon": 5.91517,
+  "baseLat": 45.46269,
+  "baseLon": 5.89941,
+  "top": 1409,
+  "base": 995,
+  "trails": 4,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 197701,
+  "checked": false,
+  "ext": [
+   2156,
+   1288
+  ]
+ },
+ {
   "id": "le-lioran",
   "name": "Le Lioran",
   "region": "Cantal, France",
@@ -11246,6 +12086,27 @@
   ]
  },
  {
+  "id": "le-revard",
+  "name": "Le Revard",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.68764,
+  "lon": 5.98793,
+  "baseLat": 45.69212,
+  "baseLon": 5.99923,
+  "top": 1548,
+  "base": 1275,
+  "trails": 11,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 376513,
+  "checked": false,
+  "ext": [
+   2842,
+   2240
+  ]
+ },
+ {
   "id": "le-sauze-1400-le-super-sauze-1700",
   "name": "Le Sauze 1400 / Le Super-Sauze 1700",
   "region": "Alpes-de-Haute-Provence, France",
@@ -11264,6 +12125,27 @@
   "ext": [
    5264,
    5068
+  ]
+ },
+ {
+  "id": "le-semnoz",
+  "name": "Le Semnoz",
+  "region": "Haute-Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.79677,
+  "lon": 6.10435,
+  "baseLat": 45.78184,
+  "baseLon": 6.10763,
+  "top": 1693,
+  "base": 1414,
+  "trails": 21,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 401638,
+  "checked": false,
+  "ext": [
+   2030,
+   3906
   ]
  },
  {
@@ -11307,6 +12189,27 @@
   "ext": [
    2226,
    2030
+  ]
+ },
+ {
+  "id": "lelex",
+  "name": "L\u00e9lex",
+  "region": "Ain, France",
+  "tz": "Europe/Paris",
+  "lat": 46.2873,
+  "lon": 5.96166,
+  "baseLat": 46.28266,
+  "baseLon": 6.00685,
+  "top": 1659,
+  "base": 642,
+  "trails": 21,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 833151,
+  "checked": false,
+  "ext": [
+   6104,
+   3318
   ]
  },
  {
@@ -11992,6 +12895,27 @@
   ]
  },
  {
+  "id": "loveland-valley",
+  "name": "Loveland Valley",
+  "region": "Colorado, USA",
+  "tz": "America/Denver",
+  "lat": 39.68059,
+  "lon": -105.87382,
+  "baseLat": 39.68543,
+  "baseLon": -105.88359,
+  "top": 3492,
+  "base": 3243,
+  "trails": 7,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 213908,
+  "checked": false,
+  "ext": [
+   1876,
+   1764
+  ]
+ },
+ {
   "id": "lutsen-mountains",
   "name": "Lutsen Mountains",
   "region": "Minnesota, USA",
@@ -12180,6 +13104,28 @@
   "ext": [
    2254,
    2450
+  ]
+ },
+ {
+  "id": "makov",
+  "name": "Ski Makov",
+  "region": "Zilina, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.33722,
+  "lon": 18.47741,
+  "baseLat": 49.34973,
+  "baseLon": 18.47505,
+  "top": 944,
+  "base": 658,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 194245,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1260,
+   2324
   ]
  },
  {
@@ -12376,6 +13322,27 @@
   "ext": [
    1512,
    1400
+  ]
+ },
+ {
+  "id": "marbachegg",
+  "name": "Marbachegg",
+  "region": "Lucerne, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.83515,
+  "lon": 7.90613,
+  "baseLat": 46.85,
+  "baseLon": 7.89551,
+  "top": 1472,
+  "base": 885,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 413167,
+  "checked": false,
+  "ext": [
+   2800,
+   2926
   ]
  },
  {
@@ -12699,6 +13666,69 @@
   "ext": [
    2002,
    2478
+  ]
+ },
+ {
+  "id": "metabief-mont-d-or",
+  "name": "Metabief - Mont d'or",
+  "region": "Doubs, France",
+  "tz": "Europe/Paris",
+  "lat": 46.75137,
+  "lon": 6.35364,
+  "baseLat": 46.76762,
+  "baseLon": 6.35656,
+  "top": 1419,
+  "base": 1015,
+  "trails": 32,
+  "lifts": 12,
+  "zones": false,
+  "bytes": 796320,
+  "checked": false,
+  "ext": [
+   2982,
+   5012
+  ]
+ },
+ {
+  "id": "mijanes-donezan",
+  "name": "Mijan\u00e8s-Donezan",
+  "region": "Ari\u00e8ge, France",
+  "tz": "Europe/Paris",
+  "lat": 42.71662,
+  "lon": 2.00125,
+  "baseLat": 42.72804,
+  "baseLon": 2.01637,
+  "top": 2015,
+  "base": 1535,
+  "trails": 15,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 282246,
+  "checked": false,
+  "ext": [
+   2282,
+   2296
+  ]
+ },
+ {
+  "id": "mijoux-la-faucille",
+  "name": "Mijoux - La Faucille",
+  "region": "Ain, France",
+  "tz": "Europe/Paris",
+  "lat": 46.35772,
+  "lon": 6.01736,
+  "baseLat": 46.36698,
+  "baseLon": 5.99805,
+  "top": 1541,
+  "base": 997,
+  "trails": 14,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 426693,
+  "checked": false,
+  "ext": [
+   2884,
+   2254
   ]
  },
  {
@@ -13251,6 +14281,27 @@
   ]
  },
  {
+  "id": "mont-saxonnex",
+  "name": "Mont Saxonnex",
+  "region": "Haute-Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 46.02931,
+  "lon": 6.49959,
+  "baseLat": 46.04948,
+  "baseLon": 6.48791,
+  "top": 1543,
+  "base": 1037,
+  "trails": 8,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 433860,
+  "checked": false,
+  "ext": [
+   2660,
+   3304
+  ]
+ },
+ {
   "id": "mont-ste-marie",
   "name": "Mont Ste. Marie",
   "region": "Quebec, Canada",
@@ -13417,6 +14468,28 @@
   "ext": [
    3724,
    3570
+  ]
+ },
+ {
+  "id": "monte-pora",
+  "name": "Monte Pora",
+  "region": "Bergamo, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.8857,
+  "lon": 10.10847,
+  "baseLat": 45.88691,
+  "baseLon": 10.08049,
+  "top": 1869,
+  "base": 1439,
+  "trails": 21,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 547745,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3206,
+   3668
   ]
  },
  {
@@ -14705,6 +15778,28 @@
   ]
  },
  {
+  "id": "nesselwang-alpspitzbahnen",
+  "name": "Nesselwang - Alpspitzbahnen",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.59775,
+  "lon": 10.50014,
+  "baseLat": 47.61808,
+  "baseLon": 10.49719,
+  "top": 1469,
+  "base": 907,
+  "trails": 1,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 341506,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1638,
+   3178
+  ]
+ },
+ {
   "id": "nevis-range",
   "name": "Nevis Range",
   "region": "Highland, GB",
@@ -14961,6 +16056,28 @@
   ]
  },
  {
+  "id": "novy-hrozenkov-vranca",
+  "name": "Nov\u00fd Hrozenkov - Vran\u010da",
+  "region": "Zl\u00edn, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 49.32591,
+  "lon": 18.19236,
+  "baseLat": 49.33196,
+  "baseLon": 18.19793,
+  "top": 635,
+  "base": 466,
+  "trails": 6,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 176062,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1386,
+   1652
+  ]
+ },
+ {
   "id": "nowa-osada",
   "name": "Nowa Osada",
   "region": "Silesian Voivodeship, Poland",
@@ -15043,6 +16160,28 @@
   "ext": [
    2716,
    2128
+  ]
+ },
+ {
+  "id": "nybroberget",
+  "name": "Nybroberget",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 60.40349,
+  "lon": 15.4634,
+  "baseLat": 60.41083,
+  "baseLon": 15.46783,
+  "top": 329,
+  "base": 156,
+  "trails": 6,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 160308,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1302,
+   1806
   ]
  },
  {
@@ -16867,6 +18006,28 @@
   ]
  },
  {
+  "id": "radstadt-altenmarkt",
+  "name": "Radstadt - Altenmarkt",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.35251,
+  "lon": 13.45442,
+  "baseLat": 47.37243,
+  "baseLon": 13.46674,
+  "top": 1564,
+  "base": 855,
+  "trails": 9,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 566743,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4018,
+   3164
+  ]
+ },
+ {
   "id": "raggal",
   "name": "Raggal",
   "region": "Vorarlberg, Austria",
@@ -16929,6 +18090,28 @@
   "ext": [
    2254,
    2940
+  ]
+ },
+ {
+  "id": "rangger-kopfl",
+  "name": "Rangger K\u00f6pfl",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.24217,
+  "lon": 11.18176,
+  "baseLat": 47.24571,
+  "baseLon": 11.23749,
+  "top": 1932,
+  "base": 850,
+  "trails": 8,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 421879,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5152,
+   1806
   ]
  },
  {
@@ -16998,6 +18181,27 @@
   ]
  },
  {
+  "id": "reallon",
+  "name": "R\u00e9allon",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.57675,
+  "lon": 6.33984,
+  "baseLat": 44.57657,
+  "baseLon": 6.36097,
+  "top": 2111,
+  "base": 1555,
+  "trails": 14,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 387513,
+  "checked": false,
+  "ext": [
+   2814,
+   2352
+  ]
+ },
+ {
   "id": "red-lodge-mountain",
   "name": "Red Lodge Mountain",
   "region": "Montana, USA",
@@ -17062,6 +18266,28 @@
   ]
  },
  {
+  "id": "rein-in-taufers-riva-di-tures-rein-in-ta",
+  "name": "Rein in Taufers - Riva di Tures, Rein in Taufers, Riva di Tures",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.95472,
+  "lon": 12.05961,
+  "baseLat": 46.95043,
+  "baseLon": 12.06639,
+  "top": 1838,
+  "base": 1582,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 205721,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1568,
+   1624
+  ]
+ },
+ {
   "id": "reiteralm",
   "name": "Reiteralm",
   "region": "Salzburg, Austria",
@@ -17085,7 +18311,7 @@
  },
  {
   "id": "resort-beijing-050860",
-  "name": "\u519b\u90fd\u5c71\u6ed1\u96ea\u573a",
+  "name": "\u519b\u90fd\u5c71\u6ed1\u96ea\u573a, Jundushan Ski Resort",
   "region": "Beijing, China",
   "tz": "Asia/Shanghai",
   "lat": 40.24224,
@@ -17097,7 +18323,7 @@
   "trails": 8,
   "lifts": 11,
   "zones": false,
-  "bytes": 166412,
+  "bytes": 166434,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17106,8 +18332,30 @@
   ]
  },
  {
+  "id": "resort-beijing-343375",
+  "name": "\u897f\u5c71\u6ed1\u96ea\u573a, Beijing Xishan",
+  "region": "Beijing, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.02839,
+  "lon": 116.14889,
+  "baseLat": 40.03537,
+  "baseLon": 116.15309,
+  "top": 177,
+  "base": 75,
+  "trails": 8,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 178753,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1428,
+   1764
+  ]
+ },
+ {
   "id": "resort-bogovinje-municipality",
-  "name": "\u0421\u043a\u0438\u0458\u0430\u0447\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u041f\u043e\u043f\u043e\u0432\u0430 \u0448\u0430\u043f\u043a\u0430",
+  "name": "\u0421\u043a\u0438\u0458\u0430\u0447\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u041f\u043e\u043f\u043e\u0432\u0430 \u0448\u0430\u043f\u043a\u0430, Popova Shapka Ski Center",
   "region": "Bogovinje Municipality, MK",
   "tz": "Europe/Skopje",
   "lat": 42.01505,
@@ -17119,7 +18367,7 @@
   "trails": 16,
   "lifts": 8,
   "zones": false,
-  "bytes": 418314,
+  "bytes": 418340,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17239,7 +18487,7 @@
  },
  {
   "id": "resort-hebei-d6b4a4",
-  "name": "\u591a\u4e50\u7f8e\u5730\u5ea6\u5047\u5c71\u5e84&\u6ed1\u96ea\u573a",
+  "name": "\u591a\u4e50\u7f8e\u5730\u5ea6\u5047\u5c71\u5e84&\u6ed1\u96ea\u573a, Duolemeidi Ski Resort",
   "region": "Hebei, China",
   "tz": "Asia/Shanghai",
   "lat": 40.82929,
@@ -17251,7 +18499,7 @@
   "trails": 9,
   "lifts": 4,
   "zones": false,
-  "bytes": 231221,
+  "bytes": 231244,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17371,7 +18619,7 @@
  },
  {
   "id": "resort-leningrad",
-  "name": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430",
+  "name": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430, Zolotaya Dolina",
   "region": "Leningrad, RU",
   "tz": "Europe/Moscow",
   "lat": 60.52416,
@@ -17383,7 +18631,7 @@
   "trails": 7,
   "lifts": 13,
   "zones": true,
-  "bytes": 221957,
+  "bytes": 221974,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17437,7 +18685,7 @@
  },
  {
   "id": "resort-murmansk",
-  "name": "\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0412\u0443\u0434\u044a\u044f\u0432\u0440",
+  "name": "\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0412\u0443\u0434\u044a\u044f\u0432\u0440, Bolshoy Vudyavr",
   "region": "Murmansk, RU",
   "tz": "Europe/Moscow",
   "lat": 67.60822,
@@ -17449,7 +18697,7 @@
   "trails": 27,
   "lifts": 11,
   "zones": true,
-  "bytes": 536317,
+  "bytes": 536334,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17613,7 +18861,7 @@
  },
  {
   "id": "resort-xinjiang-uyghur-6230ab",
-  "name": "\u79be\u6728\uff08\u5409\u514b\u666e\u6797\uff09\u56fd\u9645\u6ed1\u96ea\u5ea6\u5047\u533a",
+  "name": "\u79be\u6728\uff08\u5409\u514b\u666e\u6797\uff09\u56fd\u9645\u6ed1\u96ea\u5ea6\u5047\u533a, Hemu Jikepulin Ski Resort",
   "region": "Xinjiang Uyghur, China",
   "tz": "Asia/Urumqi",
   "lat": 48.62961,
@@ -17625,7 +18873,7 @@
   "trails": 55,
   "lifts": 10,
   "zones": false,
-  "bytes": 881154,
+  "bytes": 881181,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17652,6 +18900,28 @@
   "ext": [
    7420,
    5502
+  ]
+ },
+ {
+  "id": "rhemes-notre-dame",
+  "name": "Rhemes - Notre Dame",
+  "region": "Valle D'Aosta, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.57613,
+  "lon": 7.13652,
+  "baseLat": 45.57865,
+  "baseLon": 7.12396,
+  "top": 2093,
+  "base": 1687,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 221990,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1918,
+   1540
   ]
  },
  {
@@ -17761,6 +19031,28 @@
   "ext": [
    3724,
    3808
+  ]
+ },
+ {
+  "id": "riserva-bianca",
+  "name": "Riserva Bianca",
+  "region": "Cuneo, Italy",
+  "tz": "Europe/Rome",
+  "lat": 44.15585,
+  "lon": 7.59597,
+  "baseLat": 44.19748,
+  "baseLon": 7.58302,
+  "top": 2053,
+  "base": 1066,
+  "trails": 33,
+  "lifts": 18,
+  "zones": false,
+  "bytes": 1263868,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5320,
+   6020
   ]
  },
  {
@@ -18044,6 +19336,28 @@
   ]
  },
  {
+  "id": "rucaski",
+  "name": "Rucaski",
+  "region": "Cuneo, Italy",
+  "tz": "Europe/Rome",
+  "lat": 44.74304,
+  "lon": 7.22006,
+  "baseLat": 44.75251,
+  "baseLon": 7.21627,
+  "top": 1788,
+  "base": 1482,
+  "trails": 10,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 185789,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1386,
+   2408
+  ]
+ },
+ {
   "id": "rukatunturi-ruka",
   "name": "Rukatunturi, Ruka",
   "region": "Northern Ostrobothnia, Finland",
@@ -18320,6 +19634,27 @@
   ]
  },
  {
+  "id": "sainte-anne-la-condamine",
+  "name": "Sainte-Anne la Condamine",
+  "region": "Alpes-de-Haute-Provence, France",
+  "tz": "Europe/Paris",
+  "lat": 44.45721,
+  "lon": 6.69758,
+  "baseLat": 44.46709,
+  "baseLon": 6.72088,
+  "top": 2409,
+  "base": 1835,
+  "trails": 14,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 337405,
+  "checked": false,
+  "ext": [
+   2772,
+   2758
+  ]
+ },
+ {
   "id": "sainte-foy-tarentaise",
   "name": "Sainte-Foy Tarentaise",
   "region": "Savoie, France",
@@ -18381,6 +19716,28 @@
   "ext": [
    1918,
    2226
+  ]
+ },
+ {
+  "id": "san-vigilio",
+  "name": "San Vigilio",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.63754,
+  "lon": 11.09775,
+  "baseLat": 46.6206,
+  "baseLon": 11.13983,
+  "top": 1840,
+  "base": 332,
+  "trails": 2,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 661041,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4620,
+   3318
   ]
  },
  {
@@ -18551,6 +19908,27 @@
   "ext": [
    2114,
    4886
+  ]
+ },
+ {
+  "id": "sarn-heinzenberg",
+  "name": "Sarn Heinzenberg",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.73202,
+  "lon": 9.36863,
+  "baseLat": 46.72227,
+  "baseLon": 9.40429,
+  "top": 2051,
+  "base": 1309,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 415851,
+  "checked": false,
+  "ext": [
+   3808,
+   2674
   ]
  },
  {
@@ -19454,6 +20832,28 @@
   ]
  },
  {
+  "id": "sillian-hochpustertal",
+  "name": "Sillian - Hochpustertal",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.77452,
+  "lon": 12.3831,
+  "baseLat": 46.75062,
+  "baseLon": 12.43322,
+  "top": 2400,
+  "base": 1083,
+  "trails": 6,
+  "lifts": 7,
+  "zones": true,
+  "bytes": 917899,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4746,
+   4760
+  ]
+ },
+ {
   "id": "silver-mountain",
   "name": "Silver Mountain",
   "region": "Idaho, USA",
@@ -19846,6 +21246,28 @@
   ]
  },
  {
+  "id": "skiareal-kuncice",
+  "name": "Skiare\u00e1l Kun\u010dice",
+  "region": "Olomouc, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.18874,
+  "lon": 16.93237,
+  "baseLat": 50.18641,
+  "baseLon": 16.93909,
+  "top": 751,
+  "base": 607,
+  "trails": 2,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 165616,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1442,
+   1638
+  ]
+ },
+ {
   "id": "skiareal-novako",
   "name": "Skiare\u00e1l Novako",
   "region": "Karlovy Vary, Czechia",
@@ -19887,6 +21309,28 @@
   "ext": [
    2632,
    3178
+  ]
+ },
+ {
+  "id": "skiareal-strazne",
+  "name": "Skiare\u00e1l Str\u00e1\u017en\u00e9",
+  "region": "Hradec Kr\u00e1lov\u00e9, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.66761,
+  "lon": 15.61099,
+  "baseLat": 50.66526,
+  "baseLon": 15.62058,
+  "top": 851,
+  "base": 678,
+  "trails": 2,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 183380,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1596,
+   1344
   ]
  },
  {
@@ -20445,6 +21889,27 @@
   ]
  },
  {
+  "id": "snowcruse-onze",
+  "name": "\u30b9\u30ce\u30fc\u30af\u30eb\u30fc\u30ba\u30aa\u30fc\u30f3\u30ba, Snowcruse ONZE, \u3059\u306e\u30fc\u304f\u308b\u30fc\u305a\u304a\u30fc\u3093\u305a",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.1413,
+  "lon": 141.12452,
+  "baseLat": 43.14675,
+  "baseLon": 141.13147,
+  "top": 303,
+  "base": 102,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 168524,
+  "checked": false,
+  "ext": [
+   1568,
+   1526
+  ]
+ },
+ {
   "id": "snowland",
   "name": "Snowland",
   "region": "Utah, USA",
@@ -20917,6 +22382,28 @@
   "ext": [
    1834,
    1764
+  ]
+ },
+ {
+  "id": "spiazzi-di-gromo",
+  "name": "Spiazzi di Gromo",
+  "region": "Bergamo, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.95622,
+  "lon": 9.97786,
+  "baseLat": 45.96891,
+  "baseLon": 9.95917,
+  "top": 1692,
+  "base": 1160,
+  "trails": 8,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 346165,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2492,
+   2548
   ]
  },
  {
@@ -21951,6 +23438,27 @@
   ]
  },
  {
+  "id": "swain-snowboard",
+  "name": "Swain Ski & Snowboard",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 42.47008,
+  "lon": -77.85624,
+  "baseLat": 42.47657,
+  "baseLon": -77.85341,
+  "top": 568,
+  "base": 403,
+  "trails": 35,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 273250,
+  "checked": false,
+  "ext": [
+   2212,
+   1778
+  ]
+ },
+ {
   "id": "swiss-valley-lodge",
   "name": "Swiss Valley Ski Lodge",
   "region": "Michigan, USA",
@@ -22187,6 +23695,28 @@
   ]
  },
  {
+  "id": "tannheim-neunerkopfle",
+  "name": "Tannheim - Neunerk\u00f6pfle",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.48318,
+  "lon": 10.54294,
+  "baseLat": 47.49829,
+  "baseLon": 10.52414,
+  "top": 1802,
+  "base": 1104,
+  "trails": 3,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 434506,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3192,
+   2800
+  ]
+ },
+ {
   "id": "tanvaldsky-spicak",
   "name": "Tanvaldsk\u00fd \u0160pi\u010d\u00e1k",
   "region": "Liberec, Czechia",
@@ -22292,6 +23822,28 @@
   "ext": [
    2604,
    2730
+  ]
+ },
+ {
+  "id": "tegelbergbahn",
+  "name": "Tegelbergbahn",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.55962,
+  "lon": 10.77898,
+  "baseLat": 47.56819,
+  "baseLon": 10.75622,
+  "top": 1715,
+  "base": 825,
+  "trails": 4,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 330198,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2982,
+   2338
   ]
  },
  {
@@ -22825,6 +24377,28 @@
   ]
  },
  {
+  "id": "trafoi",
+  "name": "Trafoi",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.575,
+  "lon": 10.501,
+  "baseLat": 46.55274,
+  "baseLon": 10.51062,
+  "top": 2382,
+  "base": 1525,
+  "trails": 6,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 322694,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2114,
+   3388
+  ]
+ },
+ {
   "id": "treetops-sylvan",
   "name": "Treetops Sylvan",
   "region": "Michigan, USA",
@@ -22951,6 +24525,28 @@
   "ext": [
    3822,
    4522
+  ]
+ },
+ {
+  "id": "turracher-hohe",
+  "name": "Turracher H\u00f6he",
+  "region": "Carinthia, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.91561,
+  "lon": 13.85588,
+  "baseLat": 46.94157,
+  "baseLon": 13.89013,
+  "top": 2191,
+  "base": 1394,
+  "trails": 38,
+  "lifts": 15,
+  "zones": true,
+  "bytes": 883224,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4340,
+   3934
   ]
  },
  {
@@ -23144,6 +24740,27 @@
   "ext": [
    10850,
    4704
+  ]
+ },
+ {
+  "id": "val-d-allos-le-seignus",
+  "name": "Val d'Allos - Le Seignus",
+  "region": "Alpes-de-Haute-Provence, France",
+  "tz": "Europe/Paris",
+  "lat": 44.21637,
+  "lon": 6.59826,
+  "baseLat": 44.24133,
+  "baseLon": 6.61525,
+  "top": 2413,
+  "base": 1515,
+  "trails": 19,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 636315,
+  "checked": false,
+  "ext": [
+   3472,
+   3850
   ]
  },
  {
@@ -23748,6 +25365,27 @@
   "ext": [
    1750,
    2240
+  ]
+ },
+ {
+  "id": "ward",
+  "name": "Ski Ward",
+  "region": "Massachusetts, USA",
+  "tz": "America/New_York",
+  "lat": 42.2984,
+  "lon": -71.68057,
+  "baseLat": 42.30112,
+  "baseLon": -71.68285,
+  "top": 162,
+  "base": 108,
+  "trails": 8,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 168246,
+  "checked": false,
+  "ext": [
+   1218,
+   1344
   ]
  },
  {
@@ -24362,6 +26000,28 @@
   "ext": [
    1974,
    2058
+  ]
+ },
+ {
+  "id": "winterwelt-rehefeld",
+  "name": "Winterwelt Rehefeld",
+  "region": "Saxony, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 50.72329,
+  "lon": 13.69331,
+  "baseLat": 50.72812,
+  "baseLon": 13.69615,
+  "top": 854,
+  "base": 723,
+  "trails": 3,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 193457,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1680,
+   1512
   ]
  },
  {

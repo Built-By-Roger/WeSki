@@ -1,0 +1,35 @@
+{
+ "id": "novy-hrozenkov-vranca",
+ "name": "Nový Hrozenkov - Vranča",
+ "region": "Zlín, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/13986682",
+ "include_ways": [
+  790651015,
+  1046576101
+ ],
+ "osm_bbox": [
+  18.1875,
+  49.3232,
+  18.2021,
+  49.3347
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "5e43be6d6f357120b3833e3e8774b66be917e7b1",
+  "cc": "CZ",
+  "runs": 7,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "16127",
+  "web": "https://www.vranca.cz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

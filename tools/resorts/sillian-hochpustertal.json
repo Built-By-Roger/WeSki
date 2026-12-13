@@ -1,0 +1,42 @@
+{
+ "id": "sillian-hochpustertal",
+ "name": "Sillian - Hochpustertal",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/342011644",
+ "include_ways": [
+  26600291,
+  52923476,
+  52929802,
+  105556596,
+  141041958,
+  141041964,
+  1527662909
+ ],
+ "osm_bbox": [
+  12.3783,
+  46.7478,
+  12.4383,
+  46.7855
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "87ac1b90bf35c1cd881dce0db26cad761aa90d13",
+  "cc": "AT",
+  "runs": 41,
+  "lifts": 7,
+  "rated": 0.976,
+  "skimap": "12431",
+  "web": "https://www.hochpustertal-ski.at/"
+ },
+ "area_name": "Sillian - Hochpustertal",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

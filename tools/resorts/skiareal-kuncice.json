@@ -1,0 +1,36 @@
+{
+ "id": "skiareal-kuncice",
+ "name": "Skiareál Kunčice",
+ "region": "Olomouc, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/15539611",
+ "include_ways": [
+  564123848,
+  564123849,
+  564123850
+ ],
+ "osm_bbox": [
+  16.9277,
+  50.1799,
+  16.9433,
+  50.1915
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c4384ef53e22313d35278f6f63a247afe74d4a04",
+  "cc": "CZ",
+  "runs": 9,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "14238",
+  "web": "https://skikuncice.cz"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "id": "mont-saxonnex",
+ "name": "Mont Saxonnex",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/1227322623",
+ "include_ways": [
+  109104597,
+  109104599,
+  109104600,
+  109104603,
+  110545382,
+  317606430
+ ],
+ "osm_bbox": [
+  6.4805,
+  46.0217,
+  6.5144,
+  46.0532
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "122d85b6950a30529dda2e0a212bbce999e91df6",
+  "cc": "FR",
+  "runs": 12,
+  "lifts": 6,
+  "rated": 0.917,
+  "skimap": "823",
+  "web": null
+ },
+ "area_name": "Mont Saxonnex",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Éterlou"
+ ],
+ "isolated_notes": {
+  "Éterlou": "rule: not joined to the rest of the lifts on the map"
+ }
+}

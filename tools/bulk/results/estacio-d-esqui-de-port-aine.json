@@ -1,0 +1,24 @@
+{
+ "id": "estacio-d-esqui-de-port-aine",
+ "reachable": [
+  45,
+  45
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/4638625 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [1.2057, 42.4069, 1.218, 42.4375] to [1.1904, 42.4022, 1.2332, 42.4421]"
+ ],
+ "seconds": 54,
+ "failed": null,
+ "built": "2026-12-13"
+}

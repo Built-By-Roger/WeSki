@@ -1,0 +1,42 @@
+{
+ "id": "estacio-d-esqui-i-muntanya-vallter-2000",
+ "name": "Estació d'esquí i muntanya Vallter 2000",
+ "region": "Girona, Spain",
+ "tz": "Europe/Madrid",
+ "auto": true,
+ "area_osm": "relation/7811657",
+ "include_ways": [
+  28257040,
+  206009789,
+  206009790,
+  206009791,
+  206009792,
+  206009796,
+  206009797,
+  206009798,
+  259985562
+ ],
+ "osm_bbox": [
+  2.2339,
+  42.4116,
+  2.2767,
+  42.4403
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "6e135ea2a7e28e5194c76ef6acba0c49302a02e1",
+  "cc": "ES",
+  "runs": 30,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "1984",
+  "web": "http://www.vallter2000.com"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

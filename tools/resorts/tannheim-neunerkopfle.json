@@ -1,0 +1,41 @@
+{
+ "id": "tannheim-neunerkopfle",
+ "name": "Tannheim - Neunerköpfle",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/21944544",
+ "include_ways": [
+  26296946,
+  28041926,
+  28041927,
+  28188063,
+  28188118,
+  1226344040
+ ],
+ "osm_bbox": [
+  10.5166,
+  47.4773,
+  10.5569,
+  47.5031
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "abaab70cb7f26d6c3e906a438b94adebba1ea5d3",
+  "cc": "AT",
+  "runs": 14,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "17155",
+  "web": "https://www.tannheimertal.com/"
+ },
+ "area_name": "Tannheim - Neunerköpfle",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
