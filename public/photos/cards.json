@@ -1104,6 +1104,11 @@
   "runs": 3,
   "lifts": 3
  },
+ "colere": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 5
+ },
  "cooper": {
   "made": "2026-12-13",
   "runs": 62,
@@ -1564,6 +1569,11 @@
   "runs": 4,
   "lifts": 9
  },
+ "gantrisch-gurnigel": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 2
+ },
  "garceau": {
   "made": "2026-12-13",
   "runs": 29,
@@ -1603,6 +1613,11 @@
   "made": "2026-12-13",
   "runs": 14,
   "lifts": 9
+ },
+ "gerardmer": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 18
  },
  "gerlitzen-alpe": {
   "made": "2026-12-13",
@@ -1653,6 +1668,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 6
+ },
+ "goulier-neige": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 5
  },
  "grachen": {
   "made": "2026-12-13",
@@ -1708,6 +1728,11 @@
   "made": "2026-12-13",
   "runs": 54,
   "lifts": 9
+ },
+ "greenpia-onuma": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "gressoney-saint-jean": {
   "made": "2026-12-13",
@@ -1878,6 +1903,11 @@
   "made": "2026-12-13",
   "runs": 20,
   "lifts": 15
+ },
+ "heutal": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
  },
  "hickory-center": {
   "made": "2026-12-13",
@@ -2389,6 +2419,11 @@
   "runs": 0,
   "lifts": 3
  },
+ "kliny": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "klovsjo-storhogna": {
   "made": "2026-12-13",
   "runs": 22,
@@ -2449,6 +2484,11 @@
   "runs": 50,
   "lifts": 27
  },
+ "krvavec": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 13
+ },
  "kubinska-hola": {
   "made": "2026-12-13",
   "runs": 7,
@@ -2487,6 +2527,11 @@
  "la-berra": {
   "made": "2026-12-13",
   "runs": 0,
+  "lifts": 5
+ },
+ "la-bresse-lispach": {
+  "made": "2026-12-13",
+  "runs": 8,
   "lifts": 5
  },
  "la-clusaz": {
@@ -2554,6 +2599,11 @@
   "runs": 23,
   "lifts": 5
  },
+ "lachtal": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 10
+ },
  "lagazuoi-5-torri": {
   "made": "2026-12-13",
   "runs": 17,
@@ -2613,6 +2663,11 @@
   "made": "2026-12-13",
   "runs": 136,
   "lifts": 69
+ },
+ "le-granier": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 4
  },
  "le-lioran": {
   "made": "2026-12-13",
@@ -2887,6 +2942,11 @@
  "maple-ridge": {
   "made": "2026-12-13",
   "runs": 11,
+  "lifts": 4
+ },
+ "marbachegg": {
+  "made": "2026-12-13",
+  "runs": 0,
   "lifts": 4
  },
  "marble-mountain": {
@@ -3494,6 +3554,11 @@
   "runs": 10,
   "lifts": 4
  },
+ "novy-hrozenkov-vranca": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 2
+ },
  "nowa-osada": {
   "made": "2026-12-13",
   "runs": 0,
@@ -3953,6 +4018,11 @@
   "made": "2026-12-13",
   "runs": 36,
   "lifts": 10
+ },
+ "rangger-kopfl": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 5
  },
  "ratschings-jaufen": {
   "made": "2026-12-13",
@@ -4769,6 +4839,11 @@
   "runs": 211,
   "lifts": 14
  },
+ "snowcruse-onze": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
+ },
  "snowland": {
   "made": "2026-12-13",
   "runs": 14,
@@ -4878,6 +4953,11 @@
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 4
+ },
+ "spiazzi-di-gromo": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 5
  },
  "spieljoch-fugen": {
   "made": "2026-12-13",
@@ -5683,6 +5763,11 @@
   "made": "2026-12-13",
   "runs": 25,
   "lifts": 10
+ },
+ "winterwelt-rehefeld": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 2
  },
  "wiriehorn": {
   "made": "2026-12-13",
