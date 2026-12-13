@@ -110,7 +110,7 @@ jobs:
           xcrun simctl bootstatus "$phone" -b
           xcrun simctl install "$phone" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app"
           xcrun simctl launch "$phone" app.builtbyroger.skiwithme
-          sleep 10
+          sleep 30   # the first start on a fresh simulator is slow: 10 seconds often showed a blank screen
           xcrun simctl io "$phone" screenshot "$RUNNER_TEMP/watch-shots/iphone-launch.png"
       - uses: actions/upload-artifact@v7
         if: always()
