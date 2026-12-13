@@ -1,0 +1,36 @@
+{
+ "id": "rathvel",
+ "name": "Rathvel",
+ "region": "Fribourg, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9364490",
+ "include_ways": [
+  327886288,
+  327886289,
+  327886290
+ ],
+ "osm_bbox": [
+  6.9588,
+  46.5363,
+  6.9838,
+  46.5483
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "78f4bcb9d9f709618fa42afb442c8ff72668e6d5",
+  "cc": "CH",
+  "runs": 12,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "18480",
+  "web": "https://www.rathvel.ch/hiver/index"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

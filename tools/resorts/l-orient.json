@@ -1,0 +1,37 @@
+{
+ "id": "l-orient",
+ "name": "L'Orient",
+ "region": "Vaud, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1226958565",
+ "include_ways": [
+  315069939
+ ],
+ "osm_bbox": [
+  6.233,
+  46.5891,
+  6.2534,
+  46.6033
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "ecaa20e8812d816c6405c37c6c28bf7e30e55bdc",
+  "cc": "CH",
+  "runs": 6,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "L'Orient",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

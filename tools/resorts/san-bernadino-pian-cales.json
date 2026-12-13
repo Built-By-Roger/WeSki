@@ -1,0 +1,37 @@
+{
+ "id": "san-bernadino-pian-cales",
+ "name": "San Bernadino - Pian Cales",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9059636",
+ "include_ways": [
+  334613394,
+  1098539710,
+  1119044934,
+  1119044935
+ ],
+ "osm_bbox": [
+  9.1889,
+  46.4591,
+  9.205,
+  46.4668
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "bff8dbc7e6bf853d24b88589e78a041564539762",
+  "cc": "CH",
+  "runs": 10,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "3799",
+  "web": "https://sanbernardino-swissalps.com/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

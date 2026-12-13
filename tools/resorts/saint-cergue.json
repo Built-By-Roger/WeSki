@@ -1,0 +1,48 @@
+{
+ "id": "saint-cergue",
+ "name": "Saint-Cergue",
+ "region": "Vaud, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1227349359",
+ "include_ways": [
+  50933853,
+  52290574,
+  157377166,
+  264170703,
+  264170707
+ ],
+ "osm_bbox": [
+  6.1427,
+  46.4392,
+  6.1617,
+  46.4536
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "782ff266d7645a719f98204a3d02f44b4a5c7489",
+  "cc": "CH",
+  "runs": 10,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Saint-Cergue",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Basse-Ruche",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Basse-Ruche": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

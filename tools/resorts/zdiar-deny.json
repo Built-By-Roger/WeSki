@@ -1,0 +1,49 @@
+{
+ "id": "zdiar-deny",
+ "name": "Ždiar - Deny",
+ "region": "Presov, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "relation/14599896",
+ "include_ways": [
+  99522946,
+  99522948,
+  815056693,
+  829576976,
+  1037153663,
+  1341606399,
+  1360544531
+ ],
+ "osm_bbox": [
+  20.3039,
+  49.2678,
+  20.3291,
+  49.2981
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "6c0a5c8cb925c168376496a535afb2f06341a9f0",
+  "cc": "SK",
+  "runs": 9,
+  "lifts": 7,
+  "rated": 0.889,
+  "skimap": "16040",
+  "web": "https://bachledka.sk/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "6 seats Franková",
+  "Tatrapoma"
+ ],
+ "isolated_notes": {
+  "6 seats Franková": "rule: not joined to the rest of the lifts on the map",
+  "Tatrapoma": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): 6 seats Franková"
+}

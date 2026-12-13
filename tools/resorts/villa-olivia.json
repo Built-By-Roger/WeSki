@@ -1,0 +1,38 @@
+{
+ "id": "villa-olivia",
+ "name": "Villa Olivia",
+ "region": "Illinois, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/1231945516",
+ "include_ways": [
+  256855871,
+  256855872,
+  256855873,
+  256855874,
+  1455707030
+ ],
+ "osm_bbox": [
+  -88.2275,
+  42.0084,
+  -88.2145,
+  42.0171
+ ],
+ "openskimap": {
+  "id": "1f1f2a35326f566a241ebc42e6c4913f3038e120",
+  "cc": "US",
+  "runs": 7,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "474",
+  "web": "https://bartlettparks.org/villa-olivia/"
+ },
+ "area_name": "Villa Olivia",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

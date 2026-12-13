@@ -1,0 +1,50 @@
+{
+ "id": "la-bresse-hohneck",
+ "name": "La Bresse - Hohneck",
+ "region": "Vosges, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/404277791",
+ "include_ways": [
+  48066457,
+  48066459,
+  48066460,
+  48066468,
+  48066483,
+  49590813,
+  49590814,
+  49590820,
+  50364607,
+  204515098,
+  220305642,
+  265649730,
+  265652570,
+  671889543,
+  888936499
+ ],
+ "osm_bbox": [
+  6.9589,
+  48.0184,
+  7.0086,
+  48.0494
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "715cbf095f34c993796845811d2d0195fa8a6756",
+  "cc": "FR",
+  "runs": 67,
+  "lifts": 15,
+  "rated": 0.687,
+  "skimap": "891",
+  "web": "https://labresse.labellemontagne.com"
+ },
+ "area_name": "La Bresse - Hohneck",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

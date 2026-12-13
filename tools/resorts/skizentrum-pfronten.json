@@ -1,0 +1,41 @@
+{
+ "id": "skizentrum-pfronten",
+ "name": "Skizentrum Pfronten",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "relation/10356623",
+ "include_ways": [
+  193197536,
+  193197562,
+  193197644,
+  918358999,
+  918359005,
+  1226344064
+ ],
+ "osm_bbox": [
+  10.5445,
+  47.5521,
+  10.5691,
+  47.5684
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8621c8401313018827546169f4d6584454e95f55",
+  "cc": "DE",
+  "runs": 24,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "19060",
+  "web": "https://skizentrum.pfronten.de"
+ },
+ "area_name": "Skizentrum Pfronten",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

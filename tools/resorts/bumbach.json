@@ -1,0 +1,36 @@
+{
+ "id": "bumbach",
+ "name": "Bumbach",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9206149",
+ "include_ways": [
+  259579233,
+  259579862
+ ],
+ "osm_bbox": [
+  7.8793,
+  46.7945,
+  7.895,
+  46.8159
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "dd96ad5d5d027fdc26aa2a86716dfbb71a813cd1",
+  "cc": "CH",
+  "runs": 5,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "5453",
+  "web": "https://bumbach.jimdo.com/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

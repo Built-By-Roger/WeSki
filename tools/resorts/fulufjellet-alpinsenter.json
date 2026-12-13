@@ -1,0 +1,37 @@
+{
+ "id": "fulufjellet-alpinsenter",
+ "name": "Fulufjellet alpinsenter",
+ "region": "Innlandet, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/12190788",
+ "include_ways": [
+  254165767,
+  254165769
+ ],
+ "osm_bbox": [
+  12.7386,
+  61.3856,
+  12.772,
+  61.3973
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "14ce5680c277a1a978f37d9bfe57c0dcab11774d",
+  "cc": "NO",
+  "runs": 8,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "14522",
+  "web": "https://www.fulufjellet.no/"
+ },
+ "area_name": "Fulufjellet alpinsenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

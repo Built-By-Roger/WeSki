@@ -28,3 +28,20 @@ export function problemsAt(problems, { ref, name, x, y }, max = 3) {
 export function sentByMe(mine, problem, maxAgeMs = 60 * 86400e3, now = Date.now()) {
   return (mine || []).some((m) => now - (m.at || 0) < maxAgeMs && joins(problem, m));
 }
+
+/** What a report adds to help the server judge it (#112, docs/PRIVACY_DATA.md). p: the spot; on: the run there (trailAt).
+ *  ctx: {dev, me, simulated, build, toLatLon}. `near` is a distance only, from a GPS fix under 10 minutes old. */
+export function reportExtras(p, on, { dev, me, simulated, build, toLatLon }, now = Date.now()) {
+  const out = { dev };
+  // a simulated position (Appearance & advanced) says nothing about where the reporter is
+  if (me && !simulated && me.inBounds && Number.isFinite(me.x) && now - (me.t || 0) < 600000) out.near = Math.round(Math.hypot(me.x - p.x, me.y - p.y) / 10) * 10;
+  if (on && Number.isInteger(on.t.id)) Object.assign(out, { run: on.t.id, build });
+  try { const [lat, lon] = toLatLon(p.x, p.y); if (Number.isFinite(lat) && Number.isFinite(lon)) Object.assign(out, { lat, lon }); } catch { /* no projection */ }
+  return out;
+}
+
+/** The same for a quick reply on a pin, which carries no run number. */
+export function replyExtras(...args) {
+  const { run, ...rest } = reportExtras(...args);
+  return rest;
+}

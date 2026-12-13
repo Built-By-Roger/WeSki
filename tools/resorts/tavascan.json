@@ -1,0 +1,45 @@
+{
+ "id": "tavascan",
+ "name": "Tavascan",
+ "region": "Lleida, Spain",
+ "tz": "Europe/Madrid",
+ "auto": true,
+ "area_osm": "relation/5596421",
+ "include_ways": [
+  189323023,
+  189323025,
+  259972111
+ ],
+ "osm_bbox": [
+  1.2042,
+  42.6635,
+  1.223,
+  42.6805
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "28ade7297d64ecd6d406c7ea58d7df8eaec8c582",
+  "cc": "ES",
+  "runs": 11,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "4669",
+  "web": "https://www.tavascan.net/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Telecadira La Pleta del Prat",
+  "Telesquí Mascarida"
+ ],
+ "isolated_notes": {
+  "Telecadira La Pleta del Prat": "rule: not joined to the rest of the lifts on the map",
+  "Telesquí Mascarida": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Telecadira La Pleta del Prat"
+}

@@ -1,0 +1,52 @@
+{
+ "id": "maniva",
+ "name": "Maniva",
+ "region": "Brescia, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/9415296",
+ "include_ways": [
+  194705949,
+  194706950,
+  194706951,
+  194706952,
+  194708169,
+  194708170,
+  311039699,
+  1299989881
+ ],
+ "osm_bbox": [
+  10.3731,
+  45.8203,
+  10.4227,
+  45.8439
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "befe47a02c9cf9d5de37a3138fc37e3cffdb50d4",
+  "cc": "IT",
+  "runs": 13,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "4438",
+  "web": "https://www.manivaski.it/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Bonardi",
+  "Persole - Dasdana",
+  "Zocchi"
+ ],
+ "isolated_notes": {
+  "Bonardi": "rule: not joined to the rest of the lifts on the map",
+  "Persole - Dasdana": "rule: not joined to the rest of the lifts on the map",
+  "Zocchi": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Persole - Dasdana, Zocchi"
+}

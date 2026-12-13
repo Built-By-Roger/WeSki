@@ -1,0 +1,50 @@
+{
+ "id": "superbagneres",
+ "name": "Superbagnères",
+ "region": "Haute-Garonne, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/2924626",
+ "include_ways": [
+  93158485,
+  93158487,
+  93158488,
+  95156522,
+  96005467,
+  96005468,
+  96005480,
+  104328085,
+  104328106,
+  265141454,
+  265141514,
+  393009496,
+  672909433,
+  1225451135
+ ],
+ "osm_bbox": [
+  0.5314,
+  42.7509,
+  0.6007,
+  42.7951
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "59daf3cc15cc3c231203bce41e59f1258093568a",
+  "cc": "FR",
+  "runs": 72,
+  "lifts": 14,
+  "rated": 0.972,
+  "skimap": "4410",
+  "web": "https://www.haute-garonne-montagne.com/en/luchon-superbagneres-winter/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Crémaillère Express"
+ ]
+}
