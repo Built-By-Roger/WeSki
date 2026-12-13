@@ -674,6 +674,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "aeschiallmend": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "afton-alps": {
    "country": "US",
    "checked": "2026-11-23"
@@ -1237,6 +1241,10 @@
    "label": "Breckenridge Ski Patrol",
    "source": "https://www.breckenridge.com/the-mountain/about-the-mountain/safety/safety-on-the-mountain.aspx",
    "checked": "2026-11-23"
+  },
+  "brentonico": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "bretton-woods": {
    "country": "US",
@@ -1816,6 +1824,10 @@
   },
   "elysian-gangchon": {
    "country": "KR",
+   "checked": "2026-12-13"
+  },
+  "embergeralm": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "espace-cambre-d-aze": {
@@ -2984,6 +2996,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "loveland-valley": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "lutsen-mountains": {
    "country": "US",
    "checked": "2026-11-23"
@@ -3529,6 +3545,10 @@
   },
   "nesfjellet-alpinsenter": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "nesselwang-alpspitzbahnen": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "nevis-range": {
@@ -4235,6 +4255,10 @@
   },
   "sam-hakusan-ichirino": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "san-vigilio": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "san-vito-di-cadore": {

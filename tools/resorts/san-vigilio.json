@@ -1,0 +1,40 @@
+{
+ "id": "san-vigilio",
+ "name": "San Vigilio",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/9465211",
+ "include_ways": [
+  25332714,
+  233359476,
+  245215171,
+  245215172
+ ],
+ "osm_bbox": [
+  11.0881,
+  46.6179,
+  11.1438,
+  46.6457
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "82141a5c047a57f0b678508e2c72386da2ba4495",
+  "cc": "IT",
+  "runs": 8,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "17225",
+  "web": "https://www.vigiljoch.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Vigiljoch - San Vigilio"
+ ]
+}

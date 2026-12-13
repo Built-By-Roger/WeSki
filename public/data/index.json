@@ -254,6 +254,27 @@
   ]
  },
  {
+  "id": "aeschiallmend",
+  "name": "Aeschiallmend",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.63888,
+  "lon": 7.74386,
+  "baseLat": 46.65087,
+  "baseLon": 7.7298,
+  "top": 1384,
+  "base": 914,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 268541,
+  "checked": false,
+  "ext": [
+   2450,
+   2282
+  ]
+ },
+ {
   "id": "afton-alps",
   "name": "Afton Alps",
   "region": "Minnesota, USA",
@@ -992,7 +1013,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1548,7 +1569,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2571,7 +2592,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2877,6 +2898,28 @@
   "ext": [
    6594,
    6384
+  ]
+ },
+ {
+  "id": "brentonico",
+  "name": "Brentonico",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.76704,
+  "lon": 10.95442,
+  "baseLat": 45.7858,
+  "baseLon": 10.91992,
+  "top": 1584,
+  "base": 1191,
+  "trails": 23,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 548278,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4298,
+   3416
   ]
  },
  {
@@ -3423,7 +3466,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3444,7 +3487,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4665,7 +4708,7 @@
   "trails": 202,
   "lifts": 102,
   "zones": true,
-  "bytes": 4519885,
+  "bytes": 4514158,
   "checked": true,
   "ext": [
    11675,
@@ -5654,6 +5697,28 @@
   "ext": [
    1694,
    1680
+  ]
+ },
+ {
+  "id": "embergeralm",
+  "name": "Embergeralm",
+  "region": "Carinthia, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.78192,
+  "lon": 13.146,
+  "baseLat": 46.77042,
+  "baseLon": 13.15339,
+  "top": 2119,
+  "base": 1660,
+  "trails": 1,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 194117,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1778,
+   2198
   ]
  },
  {
@@ -6895,7 +6960,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -7302,7 +7367,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -7710,7 +7775,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -11471,6 +11536,27 @@
   ]
  },
  {
+  "id": "loveland-valley",
+  "name": "Loveland Valley",
+  "region": "Colorado, USA",
+  "tz": "America/Denver",
+  "lat": 39.68059,
+  "lon": -105.87382,
+  "baseLat": 39.68543,
+  "baseLon": -105.88359,
+  "top": 3492,
+  "base": 3243,
+  "trails": 7,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 173988,
+  "checked": false,
+  "ext": [
+   1876,
+   1764
+  ]
+ },
+ {
   "id": "lutsen-mountains",
   "name": "Lutsen Mountains",
   "region": "Minnesota, USA",
@@ -12740,7 +12826,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -14050,6 +14136,28 @@
   "ext": [
    2702,
    2884
+  ]
+ },
+ {
+  "id": "nesselwang-alpspitzbahnen",
+  "name": "Nesselwang - Alpspitzbahnen",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.59775,
+  "lon": 10.50014,
+  "baseLat": 47.61808,
+  "baseLon": 10.49719,
+  "top": 1469,
+  "base": 907,
+  "trails": 1,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 299357,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1638,
+   3178
   ]
  },
  {
@@ -15608,7 +15716,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -17491,6 +17599,28 @@
   ]
  },
  {
+  "id": "san-vigilio",
+  "name": "San Vigilio",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.63754,
+  "lon": 11.09775,
+  "baseLat": 46.6206,
+  "baseLon": 11.13983,
+  "top": 1840,
+  "base": 332,
+  "trails": 2,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 573606,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4620,
+   3318
+  ]
+ },
+ {
   "id": "san-vito-di-cadore",
   "name": "San Vito di Cadore",
   "region": "Belluno, Italy",
@@ -18124,7 +18254,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -22760,7 +22890,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
