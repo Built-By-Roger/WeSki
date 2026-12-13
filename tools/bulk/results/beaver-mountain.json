@@ -1,0 +1,23 @@
+{
+ "id": "beaver-mountain",
+ "reachable": [
+  61,
+  61
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [-111.5714, 41.9585, -111.5326, 41.9863] to [-111.5767, 41.9421, -111.5281, 41.9933]"
+ ],
+ "seconds": 68,
+ "failed": null,
+ "built": "2026-12-13"
+}

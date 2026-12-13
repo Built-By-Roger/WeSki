@@ -1,0 +1,35 @@
+{
+ "id": "loup-loup-bowl",
+ "name": "Loup Loup Ski Bowl",
+ "region": "Washington, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "area_osm": "way/266484152",
+ "include_ways": [
+  257772433,
+  257772434,
+  257772435
+ ],
+ "osm_bbox": [
+  -119.9314,
+  48.3843,
+  -119.9051,
+  48.3991
+ ],
+ "openskimap": {
+  "id": "6f2e7781d5e962a308f9cb0261b09b937ffc06cc",
+  "cc": "US",
+  "runs": 19,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "192",
+  "web": "https://skitheloup.org/"
+ },
+ "area_name": "Loup Loup Ski Bowl",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

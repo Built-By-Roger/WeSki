@@ -1,0 +1,36 @@
+{
+ "id": "echo-valley-washington",
+ "name": "Echo Valley",
+ "region": "Washington, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "area_osm": "way/1017418156",
+ "include_ways": [
+  386276637,
+  386276825,
+  386276828,
+  1213958631
+ ],
+ "osm_bbox": [
+  -120.0659,
+  47.9319,
+  -120.0501,
+  47.9431
+ ],
+ "openskimap": {
+  "id": "480e1aed7a14ccdd8c7fe6e2c798d499b8976165",
+  "cc": "US",
+  "runs": 12,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "3322",
+  "web": "https://skiechovalley.com/"
+ },
+ "area_name": "Echo Valley Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
