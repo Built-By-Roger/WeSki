@@ -1,0 +1,29 @@
+{
+ "id": "saw-creek-estates",
+ "name": "Saw Creek Estates",
+ "region": "Pennsylvania, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1220661212",
+ "include_ways": [
+  1220661208
+ ],
+ "osm_bbox": [
+  -75.0578,
+  41.1233,
+  -75.0437,
+  41.1304
+ ],
+ "openskimap": {
+  "id": "158c669295c7409986fca606599a514559fd1a9e",
+  "cc": "US",
+  "runs": 6,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": "4982",
+  "web": "https://www.sawcreek.org/"
+ },
+ "area_name": "Saw Creek Estates Ski Area",
+ "area_buffer": 300,
+ "hold": "build stopped: no map"
+}

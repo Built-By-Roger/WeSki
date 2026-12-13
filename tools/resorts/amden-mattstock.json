@@ -1,0 +1,37 @@
+{
+ "id": "amden-mattstock",
+ "name": "Amden Mattstock",
+ "region": "Saint Gallen, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/19398875",
+ "include_ways": [
+  37727977,
+  129371682,
+  1521936102
+ ],
+ "osm_bbox": [
+  9.1393,
+  47.1471,
+  9.1565,
+  47.1741
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "d5f1881a856237ba5306a46b6b9de657b73cdc3f",
+  "cc": "CH",
+  "runs": 7,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "3725",
+  "web": "https://www.amden-weesen.ch/winter/skigebiet-amden"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

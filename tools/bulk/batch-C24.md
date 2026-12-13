@@ -1,0 +1,36 @@
+| Resort | Region | Time (s) | Lifts (ours / OpenSkiMap) | Runs shown / named (OpenSkiMap runs) | Run pieces reachable | Ratings | Terrain | Gate | Why held / notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Saint-Hilaire-du-Touvet (`saint-hilaire-du-touvet`) | Isère, France | 171 | 5 / 5 | 13 / 10 (13) | 13 / 13 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Aprica (`aprica`) | Sondrio, Italy | 49 | 15 / 15 | 121 / 28 (63) | 121 / 121 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| 飛騨かわいスキー場, Hida Kawai (`hida-kawai`) | Gifu Prefecture, Japan | 54 | 4 / 4 | 5 / 5 (6) | 6 / 6 | OpenStreetMap, not checked | 1 m | hold | only 6 runs on the map (OpenStreetMap is missing most of them); ratings not checked against the resort |
+| Vals (`vals`) | Graubunden, Switzerland | 96 | 4 / 4 | 15 / 6 (14) | 15 / 15 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Kristberg-Silbertal (`kristberg-silbertal`) | Vorarlberg, Austria | 36 | 3 / 3 | 8 / 1 (10) | 8 / 8 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Filzmoos-Neuberg (`filzmoos-neuberg`) | Salzburg, Austria | 49 | 7 / 7 | 21 / 12 (18) | 21 / 21 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Nordkette (`nordkette`) | Tyrol, Austria | 95 | 5 / 18 | 23 / 8 (18) | 24 / 24 | OpenStreetMap, not checked | 30 m | hold | lifts 5 of OpenSkiMap's 18; only 5 of the 18 lifts OpenSkiMap assigns are on the map; ratings not checked against the resort; 30 m terrain |
+| Hoch-Ybrig (`hoch-ybrig`) | Schwyz, Switzerland | 131 | 9 / 7 | 52 / 17 (42) | 52 / 52 | OpenStreetMap, not checked | 1 m | hold | 3 dead-end runs; ratings not checked against the resort |
+| Skilifte Ibergeregg (`skilifte-ibergeregg`) | Schwyz, Switzerland | 118 | 6 / 6 | 19 / 3 (21) | 12 / 19 | OpenStreetMap, not checked | 1 m | hold | only 12 of 19 run pieces reachable from a lift; 2 runs no lift reaches; 1 dead-end runs; lifts not joined to the rest of the map (isolated by rule): Luftseilbahn Illgau-Ried, Luftseilbahn Illgau - St. Karl; ratings not checked against the resort |
+| Skilift Oberiberg (`skilift-oberiberg`) | Schwyz, Switzerland | 32 | 4 / 4 | 10 / 0 (10) | 10 / 10 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Les Paccots (`les-paccots`) | Fribourg, Switzerland | 72 | 9 / 9 | 21 / 7 (20) | 21 / 21 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Les Pléiades (`les-pleiades`) | Vaud, Switzerland | 55 | 7 / 6 | 14 / 8 (13) | 14 / 14 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Glungezer (`glungezer`) | Tyrol, Austria | 81 | 6 / 6 | 16 / 10 (16) | 16 / 16 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Ladurns (`ladurns`) | Bolzano/Bozen, Italy | 34 | 3 / 3 | 15 / 8 (15) | 14 / 15 | OpenStreetMap, not checked | 30 m | hold | 1 runs climb more than 12 m; ratings not checked against the resort; 30 m terrain |
+| Zadní Telnice (`zadni-telnice`) | Saxony, Germany | 30 | 6 / 6 | 25 / 9 (27) | 25 / 25 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Kiental (`kiental`) | Bern, Switzerland | 52 | 2 / 2 | 10 / 5 (11) | 10 / 10 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Feldis (`feldis`) | Graubunden, Switzerland | 93 | 4 / 4 | 8 / 6 (8) | 8 / 8 | OpenStreetMap, not checked | 1 m | hold | lifts not joined to the rest of the map (isolated by rule): Luftseilbahn Rhäzüns-Feldis; ratings not checked against the resort |
+| Brunni-Holzegg-Rotenflue (`brunni-holzegg-rotenflue`) | Schwyz, Switzerland | 84 | 9 / 9 | 35 / 6 (27) | 34 / 35 | OpenStreetMap, not checked | 1 m | publish | isolated by rule: Magic carpet; ratings not checked against the resort |
+| Ibergeregg-Handgruobi (`ibergeregg-handgruobi`) | Schwyz, Switzerland | 46 | 5 / 5 | 17 / 8 (21) | 15 / 17 | OpenStreetMap, not checked | 1 m | hold | only 15 of 17 run pieces reachable from a lift; 2 runs no lift reaches; 1 runs climb more than 12 m; lifts not joined to the rest of the map (isolated by rule): ; ratings not checked against the resort |
+| Brunni-Haggenegg (`brunni-haggenegg`) | Schwyz, Switzerland | 44 | 5 / 4 | 11 / 3 (11) | 11 / 11 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort; 1 lift ends joined by rule |
+| Skilift Brunni (`skilift-brunni`) | Schwyz, Switzerland | 33 | 3 / 2 | 3 / 2 (10) | 3 / 3 | OpenStreetMap, not checked | 1 m | hold | only 3 runs on the map (OpenStreetMap is missing most of them); isolated by rule: Magic carpet; ratings not checked against the resort |
+| Ramsau am Dachstein (`ramsau-am-dachstein`) | Styria, Austria | 166 | 11 / 10 | 36 / 3 (46) | 29 / 37 | OpenStreetMap, not checked | 30 m | hold | only 29 of 37 run pieces reachable from a lift; 2 runs no lift reaches; 3 dead-end runs; lifts not joined to the rest of the map (isolated by rule): Dachstein Südwandbahn; ratings not checked against the resort; 30 m terrain |
+| Skigebiet Spitzingsee - Tegernsee (`spitzingsee-tegernsee`) | Bavaria, Germany | 45 | 11 / 11 | 38 / 10 (35) | 38 / 38 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Skigebiet Niedere (Andelsbuch-Bezau) (`niedere-andelsbuch-bezau`) | Vorarlberg, Austria | 38 | 4 / 4 | 11 / 4 (11) | 11 / 11 | OpenStreetMap, not checked | 30 m | hold | 1 dead-end runs; ratings not checked against the resort; 30 m terrain |
+| Romme (`romme`) | Haute-Savoie, France | 37 | 3 / 3 | 13 / 0 (10) | 10 / 13 | OpenStreetMap, not checked | 1 m | hold | only 10 of 13 run pieces reachable from a lift; 3 runs no lift reaches; ratings not checked against the resort |
+| Amden Arvenbüel (`amden-arvenbuel`) | Saint Gallen, Switzerland | 49 | 3 / 3 | 11 / 0 (10) | 11 / 11 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Amden Mattstock (`amden-mattstock`) | Saint Gallen, Switzerland | 47 | 3 / 3 | 5 / 0 (7) | 5 / 5 | OpenStreetMap, not checked | 1 m | hold | only 5 runs on the map (OpenStreetMap is missing most of them); ratings not checked against the resort |
+| San Vito di Cadore (`san-vito-di-cadore`) | Belluno, Italy | 32 | 5 / 3 | 11 / 8 (9) | 11 / 11 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| leMelette (`lemelette`) | Vicenza, Italy | 45 | 7 / 7 | 19 / 11 (16) | 19 / 19 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Serre Eyraud (`serre-eyraud`) | Hautes-Alpes, France | 167 | 3 / 3 | 11 / 8 (9) | 11 / 11 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+
+## Questions for the owner
+
+- None. Held for the gate's reasons: hida-kawai, nordkette (5 of 18 lifts; a big Innsbruck name worth hand-linking), hoch-ybrig, skilifte-ibergeregg, ladurns, feldis, ibergeregg-handgruobi, skilift-brunni, ramsau-am-dachstein, niedere-andelsbuch-bezau, romme, amden-mattstock.

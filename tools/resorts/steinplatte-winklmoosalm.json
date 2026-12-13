@@ -1,0 +1,56 @@
+{
+ "id": "steinplatte-winklmoosalm",
+ "name": "Skigebiet Steinplatte Winklmoosalm",
+ "region": "Bavaria, Austria",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "way/342015824",
+ "include_ways": [
+  22888177,
+  22888187,
+  23229701,
+  23229703,
+  23229704,
+  23229705,
+  47330719,
+  47330727,
+  51445007,
+  157595353,
+  158454008,
+  158454039,
+  323203509,
+  349666118,
+  852434003
+ ],
+ "osm_bbox": [
+  12.5332,
+  47.5847,
+  12.5911,
+  47.6611
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "337c8cd2d65a8c5457b0ed96d99891837d17af68",
+  "cc": "AT",
+  "runs": 70,
+  "lifts": 15,
+  "rated": 0.929,
+  "skimap": "19098",
+  "web": "https://www.steinplatte.tirol/"
+ },
+ "area_name": "Skigebiet Steinplatte Winklmoosalm",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ }
+}

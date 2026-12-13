@@ -1,0 +1,24 @@
+{
+ "id": "bergbahnen-werfenweng",
+ "reachable": [
+  30,
+  30
+ ],
+ "auto_joins": 1,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/3569116 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [13.2521, 47.4508, 13.3063, 47.4812] to [13.2448, 47.4419, 13.3209, 47.4857]"
+ ],
+ "seconds": 52,
+ "failed": null,
+ "built": "2026-12-13"
+}

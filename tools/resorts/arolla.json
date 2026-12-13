@@ -1,0 +1,41 @@
+{
+ "id": "arolla",
+ "name": "Arolla",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/19357160",
+ "include_ways": [
+  156839349,
+  156839350,
+  156839351,
+  233346942,
+  334419788,
+  911870708
+ ],
+ "osm_bbox": [
+  7.4395,
+  46.0132,
+  7.4862,
+  46.0387
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "0ae05d0db0046278c433fc2f19c026e1431d613e",
+  "cc": "CH",
+  "runs": 20,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "3782",
+  "web": "https://www.arolla.com/"
+ },
+ "area_name": "Arolla",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

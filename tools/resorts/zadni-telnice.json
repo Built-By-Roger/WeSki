@@ -1,0 +1,38 @@
+{
+ "id": "zadni-telnice",
+ "name": "Zadní Telnice",
+ "region": "Saxony, Germany",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "include_ways": [
+  206535167,
+  206536061,
+  206536217,
+  206536250,
+  240879091,
+  259567177
+ ],
+ "osm_bbox": [
+  13.9069,
+  50.7261,
+  13.9296,
+  50.7377
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "38f292aae029868e8078f3e5920435a4e7b2987d",
+  "cc": "DE",
+  "runs": 27,
+  "lifts": 6,
+  "rated": 0.963,
+  "skimap": "14118",
+  "web": "https://skilifte-telnice.de/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

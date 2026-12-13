@@ -752,6 +752,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "amden-arvenbuel": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "amihari-onsen": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -804,6 +808,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "aprica": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "arabba": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -839,6 +847,10 @@
    "label": "Ski patrol",
    "source": "https://skimap.org/skimaps/view/45907",
    "checked": "2026-11-24"
+  },
+  "arolla": {
+   "country": "CH",
+   "checked": "2026-12-13"
   },
   "arosa-lenzerheide": {
    "country": "CH",
@@ -1002,6 +1014,10 @@
   },
   "bergbahnen-disentis": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "bergbahnen-werfenweng": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "bergeralm": {
@@ -1295,6 +1311,18 @@
    "source": "https://brundage.com/slope-safety/",
    "checked": "2026-11-23"
   },
+  "brunni-haggenegg": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "brunni-holzegg-rotenflue": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "brusson": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "bryce": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1463,6 +1491,10 @@
   },
   "chaillol-chalhol": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "chamois": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "champorcher": {
@@ -1846,6 +1878,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "filzmoos-neuberg": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "fjatervalen": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -1883,6 +1919,10 @@
    "checked": "2026-12-13"
   },
   "fujimi-panorama": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "fukui-izumi": {
    "country": "JP",
    "checked": "2026-12-13"
   },
@@ -1938,6 +1978,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "gerlosstein-hainzenberg": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "geto-kogen": {
    "country": "JP",
    "checked": "2026-11-23"
@@ -1952,6 +1996,10 @@
   },
   "glencoe-mountain": {
    "country": "GB",
+   "checked": "2026-12-13"
+  },
+  "glungezer": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "golm": {
@@ -2024,6 +2072,10 @@
   },
   "groarltal-dorfgastein": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "groer-arber-velky-javor": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "grong-skisenter": {
@@ -2263,6 +2315,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "hornerbahn-bolsterlang": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "hornindal-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -2315,6 +2371,10 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "ifen": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "iizuna-higashi-kogen": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2333,6 +2393,10 @@
   },
   "iso-syote": {
    "country": "FI",
+   "checked": "2026-12-13"
+  },
+  "isola-2000": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "itoigawa-seaside-valley": {
@@ -2387,6 +2451,10 @@
    "country": "SK",
    "checked": "2026-12-13"
   },
+  "jaun-gastlosen-bergbahnen": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "javorinka": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -2414,6 +2482,10 @@
   "jiminy-peak": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "jochgrimm-passo-oclini": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "june-mountain": {
    "country": "US",
@@ -2479,6 +2551,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "katschberg-aineck": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "kaunertaler-gletscher": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -2511,6 +2587,10 @@
    "source": "https://skimap.org/skimaps/view/37138",
    "note": "printed on the resort 2025-26 trail map: ON-MOUNTAIN EMERGENCIES: Ski Patrol 250.439.5420",
    "checked": "2026-11-24"
+  },
+  "kiental": {
+   "country": "CH",
+   "checked": "2026-12-13"
   },
   "killington": {
    "country": "US",
@@ -2602,6 +2682,10 @@
   },
   "krasnoye-ozero": {
    "country": "RU",
+   "checked": "2026-12-13"
+  },
+  "kristberg-silbertal": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "kronplatz-plan-de-corones-kronplatz-plan": {
@@ -2760,6 +2844,10 @@
    "country": "GB",
    "checked": "2026-12-13"
   },
+  "lemelette": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "lermoos-grubigstein": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -2806,6 +2894,14 @@
   },
   "les-orres": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "les-paccots": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "les-pleiades": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "les-sybelles": {
@@ -2891,6 +2987,10 @@
   "lutsen-mountains": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "macugnaga-belvedere": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "mad-river-glen": {
    "country": "US",
@@ -3848,6 +3948,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "queyras-ceillac": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "queyras-haut-guil-abries": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -4109,6 +4213,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "saint-hilaire-du-touvet": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "saint-leger-les-melezes": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -4127,6 +4235,10 @@
   },
   "sam-hakusan-ichirino": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "san-vito-di-cadore": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "sandia-peak": {
@@ -4221,6 +4333,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "serre-eyraud": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "sestriere": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -4287,6 +4403,10 @@
   },
   "showdown": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "shuttleberg-flachauwinkl-kleinarl": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "shymbulak": {
@@ -4412,6 +4532,10 @@
   },
   "skilift-altenberg": {
    "country": "DE",
+   "checked": "2026-12-13"
+  },
+  "skilift-oberiberg": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "skimore-oslo": {
@@ -4602,12 +4726,24 @@
    "country": "PL",
    "checked": "2026-12-13"
   },
+  "spieljoch-fugen": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "spirit-mountain": {
    "country": "US",
    "checked": "2026-12-13"
   },
+  "spitzingsee-tegernsee": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "splugen-tambo": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "spring-mountain": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "spruce-mountain-slope": {
@@ -4653,6 +4789,10 @@
   },
   "steeplechase-snowboard": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "steinplatte-winklmoosalm": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "stevens-pass": {
@@ -4701,6 +4841,10 @@
   },
   "stryn-vinterski": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "sudelfeld-bayrischzell": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "sugadaira-kogen-davos-hill": {
@@ -5095,6 +5239,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "vals": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "varingskollen": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -5117,6 +5265,14 @@
   },
   "veterans-memorial": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "vicheres-bavon": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "vigo-di-fassa-ciampedie": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "visperterminen": {
@@ -5162,6 +5318,10 @@
    "label": "Waterville Valley Ski Patrol",
    "source": "https://www.waterville.com/contact-ski-patrol",
    "checked": "2026-11-23"
+  },
+  "weisee-gletscherwelt": {
+   "country": "AT",
+   "checked": "2026-12-13"
   },
   "welch-village": {
    "country": "US",
@@ -5355,6 +5515,10 @@
   },
   "yuzawa-park-yuzawa-paku-suki-ba": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "zadni-telnice": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "zao-onsen": {

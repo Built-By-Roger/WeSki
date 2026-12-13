@@ -1,0 +1,44 @@
+{
+ "id": "skilift-brunni",
+ "name": "Skilift Brunni",
+ "region": "Schwyz, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1456249417",
+ "include_ways": [
+  161957741,
+  1374943277
+ ],
+ "osm_bbox": [
+  8.6993,
+  47.0358,
+  8.7121,
+  47.0456
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "5a7c67539952349bfc593a2f099a3bcb32e1913b",
+  "cc": "CH",
+  "runs": 10,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "1004",
+  "web": "https://www.mythenregion.ch/"
+ },
+ "area_name": "Skilift Brunni",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 3 runs on the map (OpenStreetMap is missing most of them)"
+}
