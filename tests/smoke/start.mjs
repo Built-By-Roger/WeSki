@@ -216,7 +216,7 @@ try {
     if (under.length) fail(`with a notch, the list's title or grab bar went under it while gliding up (highest title ${Math.min(...nt.map((r) => r[0]))}, grab bar ${Math.min(...nt.map((r) => r[1]))})`);
     const end = nt[nt.length - 1];
     // it glides up as one piece, the same way it slides down to its bar: whole height from the first frame after letting
-    // go, and its slide (0.3 s) is running whenever it is looked at in the first 0.25 s (measuring it used to stop it dead)
+    // go, and its slide (0.34 s) is running whenever it is looked at in the first 0.25 s (measuring it used to stop it dead)
     const after = nt.slice(rel);
     if (new Set(after.map((r) => r[3])).size > 1) fail(`the list changed its height while gliding up (${[...new Set(after.map((r) => r[3]))].join(', ')} px): it should slide as one piece`);
     if (!after.some((r) => r[4]) || after.some((r) => !r[4] && r[5] - relAt < 250)) fail('the list jumped to the top instead of gliding there');
