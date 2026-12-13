@@ -436,7 +436,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -797,7 +797,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1452,7 +1452,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2044,7 +2044,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2065,7 +2065,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3868,7 +3868,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3975,11 +3975,32 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
    2898
+  ]
+ },
+ {
+  "id": "hakuba-iwatake",
+  "name": "\u767d\u99ac\u767d\u99ac\u5ca9\u5cb3, Hakuba Iwatake, \u767d\u99ac\u5ca9\u5cb3",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.72902,
+  "lon": 137.84015,
+  "baseLat": 36.71705,
+  "baseLon": 137.85862,
+  "top": 1283,
+  "base": 746,
+  "trails": 7,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 416470,
+  "checked": false,
+  "ext": [
+   3444,
+   3150
   ]
  },
  {
@@ -4124,7 +4145,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -4813,6 +4834,27 @@
   ]
  },
  {
+  "id": "katashina-ogna-hotaka-snow",
+  "name": "\u6b66\u5c0a\u30b9\u30ad\u30fc\u5834, Katashina Ogna Hotaka Snow",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.80952,
+  "lon": 139.18836,
+  "baseLat": 36.79596,
+  "baseLon": 139.19243,
+  "top": 1460,
+  "base": 1097,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 156397,
+  "checked": false,
+  "ext": [
+   1456,
+   2436
+  ]
+ },
+ {
   "id": "kaunertaler-gletscher",
   "name": "Kaunertaler Gletscher",
   "region": "Bolzano/Bozen, Italy",
@@ -5046,6 +5088,28 @@
   "ext": [
    13431,
    22935
+  ]
+ },
+ {
+  "id": "klappen",
+  "name": "Kl\u00e4ppen",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 61.02365,
+  "lon": 13.36371,
+  "baseLat": 61.03098,
+  "baseLon": 13.33996,
+  "top": 661,
+  "base": 356,
+  "trails": 39,
+  "lifts": 23,
+  "zones": true,
+  "bytes": 607974,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2730,
+   3206
   ]
  },
  {
@@ -6243,6 +6307,27 @@
   ]
  },
  {
+  "id": "meiho",
+  "name": "\u3081\u3044\u307b\u3046\u30b9\u30ad\u30fc\u5834, Meiho",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.95289,
+  "lon": 137.01692,
+  "baseLat": 35.94193,
+  "baseLon": 137.04185,
+  "top": 1576,
+  "base": 898,
+  "trails": 12,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 333720,
+  "checked": false,
+  "ext": [
+   3234,
+   2926
+  ]
+ },
+ {
   "id": "misery-mountain-hill",
   "name": "Misery Mountain Ski Hill",
   "region": "Alberta, Canada",
@@ -6656,7 +6741,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -8398,7 +8483,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -9353,7 +9438,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -9400,6 +9485,27 @@
   "ext": [
    3388,
    3150
+  ]
+ },
+ {
+  "id": "shinshu-matsumoto-nomugitoge",
+  "name": "\u4fe1\u5dde\u677e\u672c \u91ce\u9ea6\u5ce0\u30b9\u30ad\u30fc\u5834, Shinshu-Matsumoto Nomugitoge",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.04707,
+  "lon": 137.73751,
+  "baseLat": 36.04904,
+  "baseLon": 137.70817,
+  "top": 2116,
+  "base": 1433,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 223596,
+  "checked": false,
+  "ext": [
+   3570,
+   1652
   ]
  },
  {
@@ -10825,6 +10931,27 @@
   ]
  },
  {
+  "id": "takasu-snow-park",
+  "name": "\u9ad8\u9df2\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, Takasu Snow Park",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.99756,
+  "lon": 136.84875,
+  "baseLat": 35.99705,
+  "baseLon": 136.87507,
+  "top": 1520,
+  "base": 965,
+  "trails": 13,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 273655,
+  "checked": false,
+  "ext": [
+   3472,
+   1974
+  ]
+ },
+ {
   "id": "tamarack",
   "name": "Tamarack",
   "region": "Idaho, USA",
@@ -11729,7 +11856,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -12119,6 +12246,27 @@
   ]
  },
  {
+  "id": "winghills-shiratori",
+  "name": "\u30a6\u30a3\u30f3\u30b0\u30d2\u30eb\u30ba\u767d\u9ce5\u30ea\u30be\u30fc\u30c8, WINGHILLS Shiratori",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.98094,
+  "lon": 136.81891,
+  "baseLat": 35.96568,
+  "baseLon": 136.80344,
+  "top": 1339,
+  "base": 874,
+  "trails": 0,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 247828,
+  "checked": false,
+  "ext": [
+   2352,
+   2632
+  ]
+ },
+ {
   "id": "winsport-canada-olympic-park",
   "name": "WinSport (Canada Olympic Park)",
   "region": "Alberta, Canada",
@@ -12412,6 +12560,27 @@
   "ext": [
    1876,
    2114
+  ]
+ },
+ {
+  "id": "zao-onsen",
+  "name": "\u8535\u738b\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Zao Onsen",
+  "region": "Yamagata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 38.15496,
+  "lon": 140.43149,
+  "baseLat": 38.15758,
+  "baseLon": 140.38394,
+  "top": 1665,
+  "base": 792,
+  "trails": 15,
+  "lifts": 35,
+  "zones": false,
+  "bytes": 1090255,
+  "checked": false,
+  "ext": [
+   5348,
+   4606
   ]
  },
  {
