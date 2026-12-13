@@ -836,4 +836,5 @@ export default {
   1841: "Ambulância",
   1842: "Polícia",
   1843: "Bombeiros",
+  1844: "Retomar partilha",
 };

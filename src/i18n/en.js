@@ -1343,4 +1343,5 @@ export default {
   1841: "Ambulance",
   1842: "Police",
   1843: "Fire",
+  1844: "Resume sharing",
 };

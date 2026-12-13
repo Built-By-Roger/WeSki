@@ -3,6 +3,7 @@
 // sees the mountain well enough (Alaska: live radar only). Pictures come from /api/radar (worker/radar.js); the maths
 // is in src/radar.js, which also says which source serves a mountain (USA, Alaska, Canada, Japan, the Alps).
 // sheetWeather() puts radarCard()'s HTML on the page; paintRadar() then draws into it and keeps it up to date.
+import { esc } from './safetext.js';
 import { t } from './i18n.js';
 import { box, project, coverage, toGrid, rainSnowGrid, tilesFor, cellColour, describe, trend, outlook, dbzOf, dbzOfForecast, dbzOfCaModel, dbzOfJp, dbzOfDe, dbzOfEuModel, SIZE, HALF_KM, MIN_DBZ, SOURCES, onThirdHour } from './radar.js';
 
@@ -21,7 +22,7 @@ export function radarCard(place) {
   const limited = t(cov.ridges ? 'Ridges block the lowest radar beams here: light snow from low clouds may not show on the live radar.' : 'Light snow from low clouds may not show on the live radar here.');
   // Alaska has live radar only: there a poor view is still shown, with its warning
   const note = cov.tier === 'poor' ? (hours ? t('Forecast only: no weather radar sees this mountain well.') : limited) : cov.tier === 'limited' ? limited : '';
-  return `<div class="card radar" id="radar-card"><h3>${hours ? t('Radar · next {0} hours', hours) : t('Radar')}</h3>
+  return `<div class="card radar" id="radar-card"><h3>${hours ? t('Radar · next {0} hours', +hours) : t('Radar')}</h3>
     <div class="radar-map"><canvas id="radar-cv" role="img" aria-label="${t('Radar')}"></canvas><span class="radar-time" id="radar-time"></span></div>
     <div class="radar-bar"><button class="radar-play" data-act="radar-play" aria-label="${t('Play the radar')}">▶</button>
       <div class="radar-track"><div class="radar-parts" id="radar-parts"></div><input type="range" id="radar-slide" min="0" max="0" step="0.01" value="0" aria-label="${t('Time')}"><div class="radar-ticks" id="radar-ticks"></div></div></div>
@@ -353,7 +354,7 @@ function slider() {
     if (parts) parts.innerHTML = join < 0 ? '' : `${join > 0 ? `<span class="rp-live" style="min-width:${join}%">${t('Radar')}</span>${liveOnly ? '' : `<i class="rp-join" style="left:${join}%"></i>`}` : ''}${liveOnly ? '' : `<span class="rp-fut">${t('Forecast')}</span>`}`;
     ticks.innerHTML = n < 2 ? '' : st.frames.map((x, i) => {
       const ms = Date.parse(x.time), label = x.now ? t('Now') : x.future && onThirdHour(x.time, ctx.place.tz, every) && ms - nowAt > 75 * 60e3 && end - ms > 40 * 60e3 ? ctx.clock(x.time).replace(':00', '') : '';
-      return label ? `<span style="left:${(i / last) * 100}%"${x.now ? ' class="now"' : ''}>${label}</span>` : '';
+      return label ? `<span style="left:${(i / last) * 100}%"${x.now ? ' class="now"' : ''}>${esc(label)}</span>` : '';
     }).join('');
   }
 }

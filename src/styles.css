@@ -1153,3 +1153,14 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
 .modal-box.report-member label.radio input { width: 18px; height: 18px; accent-color: var(--teal, #2ec4b6); }
 .modal-box.report-member textarea.field { width: 100%; margin: 8px 0 12px; }
 .modal-box.report-member .note { font-size: 13px; margin-top: 8px; }
+
+/* "Resume sharing" after the app was opened again (#323): beside the map buttons, above the mountain bar */
+#resume-bar { position: absolute; left: 12px; right: 76px; max-width: 320px; bottom: calc(var(--tabs) + 84px); z-index: 4; padding: 14px; border-radius: 18px;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--edge); box-shadow: 0 4px 16px rgba(0, 0, 0, .3); transition: opacity .45s; }
+#resume-bar span { display: flex; align-items: center; min-height: 38px; padding-right: 46px; font-weight: 700; }
+#resume-bar .x { top: 14px; }
+#resume-bar .btn { min-height: 52px; margin: 10px 0 0; }
+body.navigating #resume-bar { bottom: calc(var(--tabs) + 14px); }
+body.playing #resume-bar { display: none; }
+body.flying #resume-bar { opacity: 0; pointer-events: none; }
+html.tablet #resume-bar { left: calc(var(--side) + 12px); }

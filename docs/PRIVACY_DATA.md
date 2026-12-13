@@ -259,7 +259,9 @@ holding another build of the map ignores them (run numbers differ between builds
 Since 2026-11-25 (owner's request) sharing switches on when a skier creates or joins a group: the Group screen says
 so above the Create and Join cards (moved there on 2026-12-11), and the start screen's Join a group box says it too, so
 pressing them is the informed choice. The location explanation shown before iOS asks names group sharing as well. The switch on the group screen
-pauses it, and leaving the group stops it. A group restored after a restart keeps the skier's last choice.
+pauses it, and leaving the group stops it. Opening the app again while the group is still there rejoins it with sharing
+off; if sharing was on, the map offers "Resume sharing", and location is not asked for before that is tapped (#323,
+`src/resume.js`). Only tapping Reload inside the app carries on as it was.
 
 Group safety (2026-12-11, App Review 1.2): display names and meeting-point names with an offensive word (`rude` in
 `worker/room.js`) are replaced by "Skier N" / "Meeting point"; map-report notes have such words replaced by

@@ -836,4 +836,5 @@ export default {
   1841: "Rettungsdienst",
   1842: "Polizei",
   1843: "Feuerwehr",
+  1844: "Teilen fortsetzen",
 };

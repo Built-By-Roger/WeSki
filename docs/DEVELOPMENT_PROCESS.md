@@ -23,7 +23,8 @@ reaches the live site, the live site changes only when an owner publishes a rele
    filled in, in plain language. Open it as a draft while work is still going; mark it ready when it is done. If it
    changes sign-in, groups or purchases, try it on the test site first (see "Test site" below).
 6. **Checks.** The "Checks" workflow runs on every pull request, whatever branch it targets, and must pass. It runs the
-   tests and the build, a bug-finding code check (`npm run lint`), a syntax check of the Python tools, a dry run of the
+   tests and the build, a bug-finding code check (`npm run lint`, which also fails on a value put into HTML without
+   `esc()`, see `tools/escape_rule.mjs`), a syntax check of the Python tools, a dry run of the
    Worker deploy, and a browser smoke test (`npm run smoke`: opens Jay Peak in headless Chrome). Its last part
    (`tests/smoke/server.mjs`) starts the real server on the same machine with the pass needed, and tries in the browser
    what needs a server: the "pass needed" answers, signing in with a code, directions and a group with a pass, two people
