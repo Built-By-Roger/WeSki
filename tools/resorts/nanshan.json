@@ -1,0 +1,58 @@
+{
+ "id": "nanshan",
+ "name": "南山滑雪场, Nanshan",
+ "region": "Beijing, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/46999143",
+ "include_ways": [
+  412874482,
+  412874483,
+  412874485,
+  1353554250,
+  1353554253,
+  1353554254,
+  1353554256,
+  1353554257,
+  1353554266,
+  1353554267,
+  1353554268,
+  1353554269,
+  1353554271,
+  1353554274,
+  1353554276,
+  1353554278,
+  1353554280,
+  1353554281,
+  1353554283,
+  1353554285,
+  1353554286,
+  1353554289,
+  1570587893
+ ],
+ "osm_bbox": [
+  116.8494,
+  40.3217,
+  116.8636,
+  40.3383
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "3d67e539bc06d7704c4a469db58672dd632be6b4",
+  "cc": "CN",
+  "runs": 36,
+  "lifts": 23,
+  "rated": 1.0,
+  "skimap": "1180",
+  "web": "https://www.nanshanski.com/"
+ },
+ "area_name": "南山滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

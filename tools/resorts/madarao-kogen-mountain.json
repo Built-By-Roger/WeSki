@@ -1,0 +1,44 @@
+{
+ "id": "madarao-kogen-mountain",
+ "name": "斑尾高原スキー場, Madarao Kogen Mountain",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/997044732",
+ "include_ways": [
+  473555208,
+  993979149,
+  993979151,
+  993979152,
+  993979153,
+  993979190,
+  993979191,
+  993979192,
+  993979193
+ ],
+ "osm_bbox": [
+  138.2669,
+  36.8384,
+  138.2939,
+  36.8585
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "b7e060a1861cfe2b1eadc171cebdc5d145178d5b",
+  "cc": "JP",
+  "runs": 59,
+  "lifts": 9,
+  "rated": 0.966,
+  "skimap": "1628",
+  "web": "https://www.madarao.jp/"
+ },
+ "area_name": "斑尾高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

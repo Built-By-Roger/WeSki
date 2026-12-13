@@ -232,6 +232,27 @@
   ]
  },
  {
+  "id": "andes-tower-hills",
+  "name": "Andes Tower Hills",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 45.84867,
+  "lon": -95.62882,
+  "baseLat": 45.85039,
+  "baseLon": -95.63537,
+  "top": 493,
+  "base": 428,
+  "trails": 16,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 189464,
+  "checked": false,
+  "ext": [
+   1568,
+   1260
+  ]
+ },
+ {
   "id": "angel-fire",
   "name": "Angel Fire",
   "region": "New Mexico, USA",
@@ -735,6 +756,28 @@
   "ext": [
    2002,
    2156
+  ]
+ },
+ {
+  "id": "beidahu",
+  "name": "Beidahu Ski Resort, \u5317\u5927\u6e56\u6ed1\u96ea\u5ea6\u5047\u533a",
+  "region": "Jilin, China",
+  "tz": "Asia/Shanghai",
+  "lat": 43.41143,
+  "lon": 126.65468,
+  "baseLat": 43.42136,
+  "baseLon": 126.6066,
+  "top": 1398,
+  "base": 506,
+  "trails": 46,
+  "lifts": 18,
+  "zones": true,
+  "bytes": 971704,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6916,
+   3654
   ]
  },
  {
@@ -1513,6 +1556,27 @@
   "ext": [
    3164,
    3654
+  ]
+ },
+ {
+  "id": "bruce-mound-winter-sports",
+  "name": "Bruce Mound Winter Sports Area",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 44.44447,
+  "lon": -90.79068,
+  "baseLat": 44.44555,
+  "baseLon": -90.78597,
+  "top": 402,
+  "base": 310,
+  "trails": 12,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 163682,
+  "checked": false,
+  "ext": [
+   1582,
+   1428
   ]
  },
  {
@@ -2570,6 +2634,27 @@
   ]
  },
  {
+  "id": "detroit-mountain",
+  "name": "Detroit Mountain",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 46.81605,
+  "lon": -95.7835,
+  "baseLat": 46.8163,
+  "baseLon": -95.78701,
+  "top": 499,
+  "base": 439,
+  "trails": 16,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 186069,
+  "checked": false,
+  "ext": [
+   1400,
+   1442
+  ]
+ },
+ {
   "id": "devil-s-head",
   "name": "Devil's Head",
   "region": "Wisconsin, USA",
@@ -2824,6 +2909,49 @@
   ]
  },
  {
+  "id": "fairview-hill",
+  "name": "Fairview Ski Hill",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 55.9947,
+  "lon": -118.61175,
+  "baseLat": 55.9925,
+  "baseLon": -118.60089,
+  "top": 587,
+  "base": 433,
+  "trails": 15,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 175727,
+  "checked": false,
+  "ext": [
+   1610,
+   1736
+  ]
+ },
+ {
+  "id": "falls-creek",
+  "name": "Falls Creek",
+  "region": "Victoria, Australia",
+  "tz": "Australia/Melbourne",
+  "lat": -36.86505,
+  "lon": 147.26557,
+  "baseLat": -36.86229,
+  "baseLon": 147.27683,
+  "top": 1774,
+  "base": 1508,
+  "trails": 70,
+  "lifts": 14,
+  "zones": false,
+  "bytes": 522878,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3024,
+   3360
+  ]
+ },
+ {
   "id": "fernie-alpine",
   "name": "Fernie Alpine",
   "region": "British Columbia, Canada",
@@ -2863,6 +2991,27 @@
   "ext": [
    1092,
    1190
+  ]
+ },
+ {
+  "id": "fu-s-snow",
+  "name": "\u30d5\u30c3\u30ba\u30b9\u30ce\u30fc\u30a8\u30ea\u30a2, Fu's snow area",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 42.94618,
+  "lon": 141.2749,
+  "baseLat": 42.95421,
+  "baseLon": 141.27795,
+  "top": 544,
+  "base": 251,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 212315,
+  "checked": false,
+  "ext": [
+   1372,
+   1862
   ]
  },
  {
@@ -3520,6 +3669,27 @@
   ]
  },
  {
+  "id": "huff-hills",
+  "name": "Huff Hills",
+  "region": "North Dakota, USA",
+  "tz": "America/North_Dakota/New_Salem",
+  "lat": 46.6231,
+  "lon": -100.72927,
+  "baseLat": 46.62679,
+  "baseLon": -100.72372,
+  "top": 668,
+  "base": 569,
+  "trails": 18,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 162980,
+  "checked": false,
+  "ext": [
+   1456,
+   1442
+  ]
+ },
+ {
   "id": "hunter-mountain",
   "name": "Hunter Mountain",
   "region": "New York, USA",
@@ -3625,6 +3795,50 @@
   ]
  },
  {
+  "id": "jasna-low-tatras",
+  "name": "Jasna Low Tatras",
+  "region": "Banska Bystrica, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 48.94379,
+  "lon": 19.59034,
+  "baseLat": 48.97984,
+  "baseLon": 19.59388,
+  "top": 2003,
+  "base": 944,
+  "trails": 42,
+  "lifts": 25,
+  "zones": true,
+  "bytes": 1433780,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3500,
+   7378
+  ]
+ },
+ {
+  "id": "javorinka",
+  "name": "Javorinka",
+  "region": "Zilina, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 48.94573,
+  "lon": 18.53108,
+  "baseLat": 48.9534,
+  "baseLon": 18.52091,
+  "top": 968,
+  "base": 659,
+  "trails": 0,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 197807,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1918,
+   1792
+  ]
+ },
+ {
   "id": "jay-peak",
   "name": "Jay Peak",
   "region": "Vermont, USA",
@@ -3685,6 +3899,28 @@
   "ext": [
    3640,
    4242
+  ]
+ },
+ {
+  "id": "karpacz-arena",
+  "name": "Karpacz Ski Arena",
+  "region": "dolnoslaskie, Poland",
+  "tz": "Europe/Warsaw",
+  "lat": 50.74771,
+  "lon": 15.72731,
+  "baseLat": 50.7675,
+  "baseLon": 15.72912,
+  "top": 1351,
+  "base": 823,
+  "trails": 4,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 386664,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2408,
+   3248
   ]
  },
  {
@@ -4534,6 +4770,27 @@
   ]
  },
  {
+  "id": "madarao-kogen-mountain",
+  "name": "\u6591\u5c3e\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Madarao Kogen Mountain",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.8413,
+  "lon": 138.27517,
+  "baseLat": 36.85142,
+  "baseLon": 138.28486,
+  "top": 1341,
+  "base": 918,
+  "trails": 30,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 426047,
+  "checked": false,
+  "ext": [
+   2660,
+   2464
+  ]
+ },
+ {
   "id": "madawaska-mountain",
   "name": "Madawaska Mountain",
   "region": "Ontario, Canada",
@@ -4791,6 +5048,27 @@
   ]
  },
  {
+  "id": "misery-mountain-hill",
+  "name": "Misery Mountain Ski Hill",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 56.21933,
+  "lon": -117.31269,
+  "baseLat": 56.2261,
+  "baseLon": -117.30211,
+  "top": 509,
+  "base": 339,
+  "trails": 30,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 218392,
+  "checked": false,
+  "ext": [
+   1736,
+   1778
+  ]
+ },
+ {
   "id": "mission-ridge",
   "name": "Mission Ridge",
   "region": "Washington, USA",
@@ -4893,6 +5171,27 @@
   "ext": [
    1974,
    1736
+  ]
+ },
+ {
+  "id": "mont-du-lac",
+  "name": "Mont du Lac",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 46.64823,
+  "lon": -92.28567,
+  "baseLat": 46.65179,
+  "baseLon": -92.28615,
+  "top": 280,
+  "base": 197,
+  "trails": 10,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 160659,
+  "checked": false,
+  "ext": [
+   1302,
+   1386
   ]
  },
  {
@@ -5274,6 +5573,28 @@
   ]
  },
  {
+  "id": "mount-cain-alpine-park",
+  "name": "Mount Cain Alpine Park",
+  "region": "British Columbia, Canada",
+  "tz": "America/Vancouver",
+  "lat": 50.22608,
+  "lon": -126.3367,
+  "baseLat": 50.21902,
+  "baseLon": -126.35321,
+  "top": 1612,
+  "base": 1190,
+  "trails": 20,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 255860,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2366,
+   1792
+  ]
+ },
+ {
   "id": "mount-gull",
   "name": "Mount Ski Gull",
   "region": "Minnesota, USA",
@@ -5528,6 +5849,27 @@
   ]
  },
  {
+  "id": "mount-zion",
+  "name": "Mount Zion",
+  "region": "Michigan, USA",
+  "tz": "America/Menominee",
+  "lat": 46.47648,
+  "lon": -90.1678,
+  "baseLat": 46.47411,
+  "baseLon": -90.16224,
+  "top": 525,
+  "base": 436,
+  "trails": 11,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 173095,
+  "checked": false,
+  "ext": [
+   1456,
+   1288
+  ]
+ },
+ {
   "id": "mountain-creek",
   "name": "Mountain Creek",
   "region": "New Jersey, USA",
@@ -5739,6 +6081,27 @@
   ]
  },
  {
+  "id": "mt-la-crosse",
+  "name": "Mt. La Crosse",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 43.73887,
+  "lon": -91.18225,
+  "baseLat": 43.74343,
+  "baseLon": -91.18322,
+  "top": 357,
+  "base": 227,
+  "trails": 19,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 183743,
+  "checked": false,
+  "ext": [
+   1540,
+   1470
+  ]
+ },
+ {
   "id": "mt-norquay",
   "name": "Mt Norquay",
   "region": "Alberta, Canada",
@@ -5845,6 +6208,28 @@
   "ext": [
    4102,
    2408
+  ]
+ },
+ {
+  "id": "nanshan",
+  "name": "\u5357\u5c71\u6ed1\u96ea\u573a, Nanshan",
+  "region": "Beijing, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.3247,
+  "lon": 116.85561,
+  "baseLat": 40.3328,
+  "baseLon": 116.85515,
+  "top": 254,
+  "base": 72,
+  "trails": 24,
+  "lifts": 23,
+  "zones": true,
+  "bytes": 240590,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1498,
+   2044
   ]
  },
  {
@@ -5992,6 +6377,27 @@
   "ext": [
    1526,
    1624
+  ]
+ },
+ {
+  "id": "nozawa-onsen",
+  "name": "\u91ce\u6ca2\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Nozawa Onsen",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.89799,
+  "lon": 138.48616,
+  "baseLat": 36.91534,
+  "baseLon": 138.44359,
+  "top": 1644,
+  "base": 562,
+  "trails": 39,
+  "lifts": 17,
+  "zones": false,
+  "bytes": 1145102,
+  "checked": false,
+  "ext": [
+   5390,
+   5138
   ]
  },
  {
@@ -6796,6 +7202,28 @@
   "ext": [
    1932,
    3150
+  ]
+ },
+ {
+  "id": "resort-xinjiang-uyghur-6230ab",
+  "name": "\u79be\u6728\uff08\u5409\u514b\u666e\u6797\uff09\u56fd\u9645\u6ed1\u96ea\u5ea6\u5047\u533a",
+  "region": "Xinjiang Uyghur, China",
+  "tz": "Asia/Urumqi",
+  "lat": 48.62961,
+  "lon": 87.55464,
+  "baseLat": 48.5854,
+  "baseLon": 87.53352,
+  "top": 2766,
+  "base": 1384,
+  "trails": 55,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 881154,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4676,
+   6132
   ]
  },
  {
@@ -8756,6 +9184,28 @@
   "ext": [
    1736,
    1694
+  ]
+ },
+ {
+  "id": "trysil",
+  "name": "Trysil",
+  "region": "Innlandet, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 61.30885,
+  "lon": 12.1692,
+  "baseLat": 61.3281,
+  "baseLon": 12.2222,
+  "top": 1104,
+  "base": 408,
+  "trails": 80,
+  "lifts": 39,
+  "zones": true,
+  "bytes": 2173040,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6538,
+   5726
   ]
  },
  {

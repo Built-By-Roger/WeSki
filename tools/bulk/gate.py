@@ -176,7 +176,25 @@ CC = {"USA": "US", "Canada": "CA"}
 GENERAL = {"CA": [{"phone": "911", "label": "Emergency services (police, fire, ambulance)", "tel": "911"}],
            # Italy: 112 is the single emergency number in every region (mountain rescue included, through the
            # NUE 112 centres); Bolzano/South Tyrol and the Dolomites areas use it too
-           "IT": [{"phone": "112", "label": "European emergency number (also mountain rescue)", "tel": "112"}]}
+           "IT": [{"phone": "112", "label": "European emergency number (also mountain rescue)", "tel": "112"}],
+           # Slovakia, Czechia, Poland: 112 reaches every service including mountain rescue
+           "SK": [{"phone": "112", "label": "European emergency number (also mountain rescue)", "tel": "112"}],
+           "CZ": [{"phone": "112", "label": "European emergency number (also mountain rescue)", "tel": "112"}],
+           "PL": [{"phone": "112", "label": "European emergency number (also mountain rescue)", "tel": "112"}],
+           # Norway: 112 police, 113 ambulance (medical emergencies), 110 fire
+           "NO": [{"phone": "113", "label": "Ambulance (medical emergency)", "tel": "113"},
+                  {"phone": "112", "label": "Police", "tel": "112"}, {"phone": "110", "label": "Fire", "tel": "110"}],
+           # China: 120 ambulance, 110 police, 119 fire
+           "CN": [{"phone": "120", "label": "Ambulance", "tel": "120"}, {"phone": "110", "label": "Police", "tel": "110"},
+                  {"phone": "119", "label": "Fire", "tel": "119"}]}
+
+
+# General numbers for other countries: tools/bulk/emergency_general.json, from Wikipedia's "List of emergency
+# telephone numbers" (read 2026-12-13). Lebanon is left out: the page contradicts itself.
+_EG = f"{ROOT}/tools/bulk/emergency_general.json"
+# These win over any number typed in elsewhere (a builder lane once added some from memory).
+SOURCED = json.load(open(_EG)) if os.path.exists(_EG) else {}
+GENERAL.update(SOURCED)
 
 
 def emergency(rows):
@@ -188,6 +206,7 @@ def emergency(rows):
     d = json.load(open(p))
     for cc, nums in GENERAL.items():
         d["general"].setdefault(cc, nums)
+    d["general"].update(SOURCED)
     for r in rows:
         cfg = load(f"{ROOT}/tools/resorts/{r['id']}.json")
         cc = cfg.get("openskimap", {}).get("cc") or CC.get(cfg["region"].rsplit(", ", 1)[-1])

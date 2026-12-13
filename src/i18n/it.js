@@ -833,4 +833,7 @@ export default {
   1838: "Riduci l’elenco delle montagne",
   1839: "Manca una parte delle previsioni di questo giorno.",
   1840: "Non puoi inviare altre segnalazioni in questo gruppo. Scrivi a hello@builtbyroger.app.",
+  1841: "Ambulanza",
+  1842: "Polizia",
+  1843: "Vigili del fuoco",
 };

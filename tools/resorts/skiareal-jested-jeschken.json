@@ -1,0 +1,41 @@
+{
+ "id": "skiareal-jested-jeschken",
+ "name": "Skiareál Ještěd, Jeschken",
+ "region": "Liberec, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/3604785",
+ "include_ways": [
+  59838269,
+  59838272,
+  132408562,
+  132408563,
+  135561418,
+  135562071,
+  135562072
+ ],
+ "osm_bbox": [
+  14.9742,
+  50.711,
+  15.0245,
+  50.7434
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "834f9604484c697de27d33b23224b5a4bef46f1e",
+  "cc": "CZ",
+  "runs": 26,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "14138",
+  "web": "https://www.skijested.cz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "2 dead-end runs"
+}

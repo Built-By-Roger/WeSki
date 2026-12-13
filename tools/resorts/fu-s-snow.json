@@ -1,0 +1,38 @@
+{
+ "id": "fu-s-snow",
+ "name": "フッズスノーエリア, Fu's snow area",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/256401232",
+ "include_ways": [
+  256401231,
+  282843179,
+  282843247
+ ],
+ "osm_bbox": [
+  141.2698,
+  42.9429,
+  141.2849,
+  42.9577
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "15a32771b46eab7aa1b0a8290c2312efbd7d9c42",
+  "cc": "JP",
+  "runs": 10,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1299",
+  "web": "https://www.fujino-yagai-sports.jp/"
+ },
+ "area_name": "フッズスノーエリア",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
