@@ -1,0 +1,38 @@
+{
+ "id": "avers",
+ "name": "Avers",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1227175529",
+ "include_ways": [
+  334617676,
+  334618280,
+  1569649702
+ ],
+ "osm_bbox": [
+  9.5314,
+  46.4376,
+  9.5653,
+  46.4544
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "c7414a087bac9aeaa09bde63c030c4372d7a458d",
+  "cc": "CH",
+  "runs": 11,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "4398",
+  "web": "https://skiferien-graubuenden.ch/"
+ },
+ "area_name": "Avers",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

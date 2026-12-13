@@ -20,7 +20,8 @@ reaches the live site, and anyone can see where the work stands.
    changes in a browser at phone width and desktop width. Keep to the issue's scope; small, focused changes in shared
    files (`src/main.js`, `index.html`, `src/styles.css`, the language files).
 5. **Pull request.** Open a pull request into `main` with "Closes #N" and the template
-   filled in, in plain language. Open it as a draft while work is still going; mark it ready when it is done.
+   filled in, in plain language. Open it as a draft while work is still going; mark it ready when it is done. If it
+   changes sign-in, groups or purchases, try it on the test site first (see "Test site" below).
 6. **Checks.** The "Checks" workflow runs on every pull request, whatever branch it targets, and must pass. It runs the
    tests and the build, a bug-finding code check (`npm run lint`), a syntax check of the Python tools, a dry run of the
    Worker deploy, and a browser smoke test (`npm run smoke`: opens Jay Peak in headless Chrome). Run `npm run lint` and
@@ -82,6 +83,49 @@ and Publish merges it. Changes to the Studio's own code still go through the nor
 When the live site is broken: open an issue anyway (one line is fine), branch, fix, open a pull request, and merge once
 the checks pass. Review can happen right after the merge in that case. Say so in the pull request.
 
+## Test site
+
+https://skiwithme-preview.cjmcg10.workers.dev is the preview and, since #426, also the place to try sign-in, groups and
+purchases before they reach the live site. Every page says "TEST SITE". It runs the branch's own server code with its
+own accounts and groups, Paddle's test account (the sandbox, where no real money moves) and no scheduled jobs. It
+sends sign-in codes to the testers only, and that server code gets no access to the map storage.
+
+**Use it before merging** a change to `worker/`, `src/account.js`, the group screens or the pass screens:
+
+1. Bring the branch up to date with `main`, then run `node tools/preview/deploy.mjs`. The next merge to `main` replaces it.
+2. Open the site and sign in with a tester's address.
+3. Buy a Day Pass with the test card 4242 4242 4242 4242 (any future date, security code 100).
+4. Create a group, and join it from a second phone.
+
+Still passed on to the live site, read-only: weather, forecasts, resort status, photos and app icons. Not available: the
+Map Studio, map help and reports, and App Store or Google Play purchases. New app icons on a branch do not show there.
+
+**Good to know:**
+
+- Accounts, groups and passes made there stay for the next branch. A branch that changes the stores' tables or adds a
+  `migrations` step leaves them changed: only put it there shortly before merging it, and undo nothing by hand.
+- A warning "The preview could not be updated" in a Deploy run means the test site still shows older code. The live site
+  is not affected.
+- Someone taken off the testers' list stays signed in until they sign out or stop using it for 180 days.
+
+**One-time setup by the owner** (about 15 minutes). Until it is done, sign-in and purchases stay closed there. Add each
+value in Cloudflare → Workers & Pages → `skiwithme-preview` → Settings → Variables and secrets → Add → type Secret. Never
+put one in a chat or an issue.
+
+1. `TEST_EMAILS`: who may sign in, separated by commas. Everyone else is refused and gets no email.
+2. `RESEND_API_KEY`: a new key made in Resend for the test site only, with "Sending access".
+3. `PADDLE_WEBHOOK_SECRET`: in Paddle's sandbox (sandbox-vendors.paddle.com) → Developer tools → Notifications, add the
+   destination `https://skiwithme-preview.cjmcg10.workers.dev/api/paddle/webhook` with the events listed in
+   `docs/PAID_TIER.md`, and copy its secret key. If an older destination there still points at the live site, delete it:
+   the live site refuses test purchases and counts them as errors.
+4. `IP_SALT` (optional): any long random text. Without it the limits per network and "one free day per network" are
+   looser than on the live site.
+5. `PADDLE_API_KEY` (optional): a sandbox API key, to try moving a Season Pass to Crew and deleting an account that has
+   a subscription.
+
+With a live Paddle token or API key the test site offers no checkout at all (`tools/preview/testsite.js`), and
+`tests/testsite.test.js` fails if its settings point at a live store or at the live Paddle account.
+
 ## Repository settings that enforce this
 
 On since 2026-12-13 (GitHub → Settings → Branches → the rule for `main`, #206):
@@ -94,23 +138,31 @@ On since 2026-12-13 (GitHub → Settings → Branches → the rule for `main`, #
 - Admins can still override in an emergency. A new job in `checks.yml` must be added to the rule by hand, and a renamed
   one replaced there, or every pull request waits for a check that never comes.
 
-**The `production` environment (#324).** The secrets that can change the live site or sign the apps belong in GitHub →
+**The `production` environment (#324).** The secrets that can change the live site or sign the apps are in GitHub →
 Settings → Environments → `production`, which only gives them to runs on `main`. A job that needs one must say
 `environment: production` (`tests/deploy-config.test.js` checks this). They are: `CLOUDFLARE_API_TOKEN`,
 `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`,
-`PLAY_SERVICE_ACCOUNT_JSON`, `IOS_CERTIFICATE_BASE64`, `IOS_CERTIFICATE_PASSWORD`, `IOS_PROFILE_BASE64`,
-`ASC_API_KEY_BASE64`, `STUDIO_GITHUB_TOKEN`, `SECRETS_ADMIN_TOKEN` and `USAGE_SECRET`. While one of them is still a
-repository secret (Settings → Secrets and variables → Actions), the jobs keep working with that copy, but any branch can
-read it. To move one:
+`IOS_CERTIFICATE_BASE64`, `IOS_CERTIFICATE_PASSWORD`, `IOS_PROFILE_BASE64`, `ASC_API_KEY_BASE64`, `STUDIO_GITHUB_TOKEN`
+and `USAGE_SECRET`; `PLAY_SERVICE_ACCOUNT_JSON` joins them once it exists. They were moved there on 2026-12-13 and the
+repository copies deleted.
 
-1. Add it to the environment, then check that its name is listed there (`gh secret list --env production`). A green run
-   proves nothing yet: a job quietly uses the repository copy when the environment has none.
-2. Delete the repository copy, then watch the next run on `main` that uses it.
+- Add or replace one there, never as a repository secret (Settings → Secrets and variables → Actions): any branch can
+  read those, and a job quietly uses one when the environment has none.
+- Two also have a copy on the live Worker in Cloudflare. `USAGE_SECRET` must be the same in both places
+  (`docs/USAGE_ALERTS.md`); `STUDIO_GITHUB_TOKEN` may differ, but both must work (`docs/MAP_STUDIO.md`).
+- `SECRETS_ADMIN_TOKEN` is only added for the workflow "Android upload key (one time)". Delete it afterwards, and the token
+  itself on GitHub.
+- **Never delete the four `ANDROID_...` secrets.** The upload key was made inside GitHub and never shown, so there may be
+  no other copy.
 
-**Do not delete the four `ANDROID_...` secrets until they are in the environment.** The upload key was made inside GitHub
-and never shown, so the repository's copy may be the only one. They have to be copied by a one-time workflow on `main`
-with a token that has "Environments: Read and write". Afterwards check that the "Android beta" download still contains
-`SkiWithMe-play.aab`: without the key that workflow skips the file and stays green.
+A green run does not prove every secret. After replacing one, check:
+
+- "Android beta": the download has `SkiWithMe-play.aab` (without the key it skips the file and stays green), and
+  `keytool -printcert -jarfile SkiWithMe-play.aab` shows the upload key's public SHA-256 fingerprint:
+  `C7:D5:48:A5:A4:E2:BC:E6:62:B7:F9:2E:BD:D2:75:8C:BA:F0:2B:6C:71:A7:37:E7:26:84:47:AA:6B:DC:2C:5F`
+- "Usage alerts": the report has the Worker's own count.
+- The Map Studio: a Save opens its pull request and the checks start on it. "Run the checks" is not enough: it stays green
+  without `STUDIO_GITHUB_TOKEN`.
 
 `CLOUDFLARE_R2_READ_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` stay repository secrets, because pull-request checks need them.
 

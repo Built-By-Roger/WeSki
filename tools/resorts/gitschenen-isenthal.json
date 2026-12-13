@@ -1,0 +1,41 @@
+{
+ "id": "gitschenen-isenthal",
+ "name": "Gitschenen – Isenthal",
+ "region": "Uri, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1227121146",
+ "include_ways": [
+  102312302,
+  137166967
+ ],
+ "osm_bbox": [
+  8.4926,
+  46.8932,
+  8.5265,
+  46.9055
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "4b3a2178702f15f1b715837ddc29851e423aaf57",
+  "cc": "CH",
+  "runs": 6,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Gitschenen – Isenthal",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Luftseilbahn St.Jakob-Gitschenen"
+ ],
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

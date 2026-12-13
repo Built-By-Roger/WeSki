@@ -1,0 +1,41 @@
+{
+ "id": "pejo-3000",
+ "name": "Pejo 3000",
+ "region": "Trento, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/542233865",
+ "include_ways": [
+  26724330,
+  36969823,
+  168485459,
+  168485461,
+  181081515,
+  474568281
+ ],
+ "osm_bbox": [
+  10.6259,
+  46.3523,
+  10.6761,
+  46.3918
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d2e1e84c6527c29dc0f4fbd22c9f7fd34bd61480",
+  "cc": "IT",
+  "runs": 24,
+  "lifts": 6,
+  "rated": 0.958,
+  "skimap": "4233",
+  "web": "https://www.skipejo.it/"
+ },
+ "area_name": "Pejo 3000",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

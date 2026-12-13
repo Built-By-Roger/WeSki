@@ -1,0 +1,42 @@
+{
+ "id": "boyce-park",
+ "name": "Boyce Park",
+ "region": "Pennsylvania, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/360578768",
+ "include_ways": [
+  218918256,
+  833908000,
+  833908001
+ ],
+ "osm_bbox": [
+  -79.7551,
+  40.4551,
+  -79.7428,
+  40.4643
+ ],
+ "openskimap": {
+  "id": "c118c96cc5075062633acc5f36a563e600ed347f",
+  "cc": "US",
+  "runs": 6,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "4110",
+  "web": "https://www.alleghenycounty.us/Parks-and-Events/Activities/Skiing-and-Snowboarding"
+ },
+ "area_name": "Boyce Park Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tubing Carpet"
+ ],
+ "isolated_notes": {
+  "Tubing Carpet": "rule: tubing or sledding lift"
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

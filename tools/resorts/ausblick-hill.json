@@ -1,0 +1,34 @@
+{
+ "id": "ausblick-hill",
+ "name": "Ausblick Ski Hill",
+ "region": "Wisconsin, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/474950465",
+ "include_ways": [
+  256888020,
+  1303179707
+ ],
+ "osm_bbox": [
+  -88.2726,
+  43.1292,
+  -88.2603,
+  43.1392
+ ],
+ "openskimap": {
+  "id": "408f28a98ebdac1ef42cfb3d6a37757410b7c89b",
+  "cc": "US",
+  "runs": 9,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "3279",
+  "web": "https://www.ausblick.org/"
+ },
+ "area_name": "Ausblick Ski Hill",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

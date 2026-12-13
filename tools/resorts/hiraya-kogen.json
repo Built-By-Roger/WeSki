@@ -1,0 +1,38 @@
+{
+ "id": "hiraya-kogen",
+ "name": "ひらや高原スキー場, Hiraya Kogen",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/941714799",
+ "include_ways": [
+  453861196,
+  453861197
+ ],
+ "osm_bbox": [
+  137.6198,
+  35.3013,
+  137.6294,
+  35.3101
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "6fdd4d2587f4152ebf208b45bc48d6aba3a27683",
+  "cc": "JP",
+  "runs": 5,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "1609",
+  "web": "https://hiraya-kougen.com/"
+ },
+ "area_name": "ひらや高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

@@ -1,0 +1,37 @@
+{
+ "id": "sedlonov",
+ "name": "Sedloňov",
+ "region": "Hradec Králové, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "include_ways": [
+  290287253,
+  1339610012,
+  1339612293,
+  1339612715
+ ],
+ "osm_bbox": [
+  16.3078,
+  50.3335,
+  16.3183,
+  50.3411
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f69d4a7bd91cdf4b9ed1161e1524f5914013b381",
+  "cc": "CZ",
+  "runs": 6,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "16104",
+  "web": "https://www.skisedlonov.cz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

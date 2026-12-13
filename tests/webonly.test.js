@@ -2,8 +2,9 @@
 // for the free two-day forecast.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { pocketOffered, removePocket } from '../src/pocket.js';
+import { tasteResort } from '../src/passrules.js';
 
-const main = readFileSync('src/main.js', 'utf8');
 const html = readFileSync('index.html', 'utf8');
 
 describe('pocket mode', () => {
@@ -11,9 +12,20 @@ describe('pocket mode', () => {
     expect(html).toMatch(/data-act="locate" aria-label="Show my location">.*\n\s*<button data-act="pocket"/);
     expect(html).toMatch(/<div id="pocket" class="hidden"/);
   });
-  it('is left out of the iPhone app', () => {
-    expect(main).toMatch(/const POCKET = !globalThis\.Capacitor\?\.isNativePlatform\?\.\(\);/);
-    expect(main).toMatch(/if \(!POCKET\) \{ el\?\.remove\(\); document\.querySelector\('#fabs \[data-act="pocket"\]'\)\?\.remove\(\); \}/);
+  it('is left out of the store apps', () => {
+    expect(pocketOffered({})).toBe(true);
+    expect(pocketOffered({ Capacitor: { isNativePlatform: () => false } })).toBe(true);
+    expect(pocketOffered({ Capacitor: { isNativePlatform: () => true } })).toBe(false);
+  });
+  it('is taken off the page there: the screen and its button', () => {
+    const removed = [];
+    const doc = (has) => ({
+      getElementById: (id) => (has && id === 'pocket' ? { remove: () => removed.push(id) } : null),
+      querySelector: (q) => (has && q === '#fabs [data-act="pocket"]' ? { remove: () => removed.push('button') } : null),
+    });
+    removePocket(doc(true));
+    expect(removed).toEqual(['pocket', 'button']);
+    expect(() => removePocket(doc(false))).not.toThrow();
   });
 });
 
@@ -31,6 +43,8 @@ describe('free forecast', () => {
     const ui = readFileSync('src/forecast/ui.js', 'utf8');
     expect(ui).toMatch(/data-act="fc-choose">\$\{t\('Change mountain'\)\}/);
     expect(ui).toMatch(/case 'fc-pick': pickResort\(d\.r\); break;/);
-    expect(ui).toMatch(/const tasteOf = \(\) => fc\.pick \|\| tasteResort\(fc\.here, fc\.list\);/);
+    const stowe = { id: 'stowe' }, jay = { id: 'jay-peak' }, burke = { id: 'burke' };
+    expect(tasteResort(stowe, [jay], burke)).toBe(burke);   // the one chosen wins over where you are
+    expect(tasteResort(stowe, [jay], null)).toBe(stowe);
   });
 });

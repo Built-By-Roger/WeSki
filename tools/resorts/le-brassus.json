@@ -1,0 +1,38 @@
+{
+ "id": "le-brassus",
+ "name": "Le Brassus",
+ "region": "Vaud, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1226958806",
+ "include_ways": [
+  145035791,
+  145035792
+ ],
+ "osm_bbox": [
+  6.2076,
+  46.5682,
+  6.2326,
+  46.5821
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "4284b8c91f35f6378fa013f4e91b41693510922b",
+  "cc": "CH",
+  "runs": 7,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Le Brassus",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

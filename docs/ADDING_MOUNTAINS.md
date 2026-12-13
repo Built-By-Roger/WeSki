@@ -396,5 +396,6 @@ python3 tools/build_index.py public/data                 # the committed index l
 - **Preview a branch before it reaches main:** `node tools/preview/deploy.mjs <ids>` bundles the app into the
   separate Worker `skiwithme-preview` (https://skiwithme-preview.cjmcg10.workers.dev) and uploads the named
   resorts' map files from disk to R2 under `preview/data/<id>/` (the live `data/` files are not touched). Every other
-  resort opens from the live map files. No groups, sign-in or purchases in the preview; weather and Forecast data come
-  from the live site. Remove it with `npx wrangler delete -c tools/preview/wrangler.jsonc`.
+  resort opens from the live map files. Sign-in, groups and purchases there are for testers only ("Test site" in
+  `docs/DEVELOPMENT_PROCESS.md`); weather and Forecast data come from the live site.
+  Remove it with `npx wrangler delete -c tools/preview/wrangler.jsonc`.

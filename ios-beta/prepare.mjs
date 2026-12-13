@@ -29,7 +29,7 @@ if (android) {
   // The app's files are inside the app, so the website's service worker (updates, offline copies) must not run.
   replace(main, "'serviceWorker' in navigator && location.protocol === 'https:'", 'false');
 }
-// The testing switches (simulated location, simulate free tier) are left out by src/main.js itself outside the preview.
+// The testing switches (simulated location, simulate free tier) are left out by src/testtools.js outside the preview.
 replace(main, "v.querySelector('iframe').src = href;", "v.querySelector('iframe').src = href.replace(/^(\\/(?:legal\\/[a-z]+|about))(?=$|#)/, '$1.html');");
 const withHtml = text => text.replace(/href="(\/legal\/[a-z]+|\/about)(#[^"]*)?"/g, 'href="$1.html$2"');
 for (const file of [...readdirSync('public/legal').filter(name => name.endsWith('.html')).map(name => 'public/legal/' + name), 'public/about.html']) {

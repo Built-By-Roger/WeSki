@@ -1,9 +1,9 @@
 // Touch targets, contrast and reduced motion (issue #218), checked in the styles and code.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { stepColor } from '../src/routesteps.js';
 
 const css = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
-const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
 const globe = readFileSync(new URL('../src/globe.js', import.meta.url), 'utf8');
 
 describe('reduced motion', () => {
@@ -44,8 +44,6 @@ describe('contrast', () => {
   };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   it('white step icons on the walking and climbing colour reach 4.5:1 (#b3620a gives 4.499)', () => {
-    expect(main).not.toContain("'#b87a0e'");
-    expect(main).toMatch(/s\.kind === 'walk' \|\| s\.kind === 'offwalk' \? '#b2610a'/);
-    expect(ratio('#ffffff', '#b2610a')).toBeGreaterThanOrEqual(4.5);
+    for (const kind of ['walk', 'offwalk', 'up', 'cross']) expect(ratio('#ffffff', stepColor(kind))).toBeGreaterThanOrEqual(4.5);
   });
 });

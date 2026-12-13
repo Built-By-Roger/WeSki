@@ -7,3 +7,12 @@ export const sameBuild = (resort, graph) => !resort?.build || !graph?.build || r
 
 /** Did the map's height grid change between two copies of resort.json (then its terrain files changed too)? */
 export const gridChanged = (a, b) => JSON.stringify([a?.grid, a?.surround]) !== JSON.stringify([b?.grid, b?.surround]);
+
+// Closures shared in a group are run numbers, so they only mean something on the build they were marked on (#326).
+/** This phone's closures as GroupClient.setClosures takes them: the list and the stamp of the map it belongs to. */
+export const sharedClosures = (closures, resort) => [[...closures], resort.build];
+
+/** Take the group's closures over this phone's? Only from the same build and when they differ; on joining (first), a
+ *  group without any does not clear the ones marked here. st: the group's state. */
+export const takeClosures = (resort, st, mine, first) => sameBuild(resort, { build: st.closuresBuild })
+  && st.closures.join() !== [...mine].sort().join() && !(first && mine.size && !st.closures.length);
