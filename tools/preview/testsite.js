@@ -1,0 +1,53 @@
+// What keeps the preview a test site (#426): its accounts, groups and purchases run the live server's code
+// (worker/index.js) with the settings made here. Only the settings named here get through, so a live key or the map
+// bucket added to the preview by mistake is never used.
+import { EMAIL_RE, normEmail } from '../../worker/accounts.js';
+
+/** Requests the live server's code answers here, with the preview's own stores. Everything else (the Map Studio, the
+ *  usage pages, map help, App Store and Google Play purchases) stays off. */
+const OWN = [
+  /^\/api\/(config|me|consent|trial|crew)$/, /^\/api\/auth\/[a-z-]+$/, /^\/api\/account\/delete$/, /^\/api\/pass\/upgrade$/,
+  /^\/api\/paddle\/webhook$/, /^\/api\/groups(\/|$)/,
+];
+export const ownRoute = (path) => OWN.some((re) => re.test(path));
+
+/** The people who may get email from the preview: the TEST_EMAILS secret, separated by commas. */
+export const testers = (env) => String(env.TEST_EMAILS || '').split(',').map(normEmail).filter((e) => EMAIL_RE.test(e));
+
+/** Paddle's settings, only when every one of them is for Paddle's test account (the sandbox); else none at all. */
+export function sandboxPaddle(env) {
+  const ok = env.PADDLE_ENV === 'sandbox' && /^test_/.test(env.PADDLE_CLIENT_TOKEN || '')
+    && (!env.PADDLE_API_KEY || /^pdl_sdbx_/.test(env.PADDLE_API_KEY));
+  if (!ok) return { PADDLE_ENV: 'sandbox' };
+  return {
+    PADDLE_ENV: 'sandbox', PADDLE_CLIENT_TOKEN: env.PADDLE_CLIENT_TOKEN, PADDLE_PRICES: env.PADDLE_PRICES,
+    PADDLE_WEBHOOK_SECRET: env.PADDLE_WEBHOOK_SECRET, PADDLE_API_KEY: env.PADDLE_API_KEY,
+  };
+}
+
+/** The settings the live server's code gets. No map bucket: nothing in that code can change a map from here. */
+export function testEnv(env) {
+  const mail = testers(env).length ? { RESEND_API_KEY: env.RESEND_API_KEY, MAIL_FROM: env.MAIL_FROM } : {};
+  return { ACCOUNTS: env.ACCOUNTS, GROUPS: env.GROUPS, RESORTLOG: env.RESORTLOG, PAYWALL: 'on', ...mail, ...sandboxPaddle(env) };
+}
+
+/** The same for the stores themselves, without email: a report about a group member would go to our real inbox. */
+export const storeEnv = (env) => ({ ...testEnv(env), RESEND_API_KEY: undefined, MAIL_FROM: undefined });
+
+/** A sign-in request for someone who is not a tester is answered here (no email goes out); null lets it through. */
+export async function refuseSignIn(request, env) {
+  let email = '';
+  try { email = normEmail(JSON.parse(await request.clone().text())?.email); } catch { /* the server's own check answers */ }
+  if (!EMAIL_RE.test(email) || testers(env).includes(email)) return null;
+  return new Response(JSON.stringify({ error: 'This is the test site. Only testers can sign in here.' }),
+    { status: 403, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+}
+
+const BADGE = '<div translate="no" style="position:fixed;z-index:2147483647;top:env(safe-area-inset-top,0);left:50%;transform:translateX(-50%);'
+  + 'padding:1px 10px;border-radius:0 0 8px 8px;background:#f59e0b;color:#1a1200;font:700 11px/1.5 system-ui,sans-serif;pointer-events:none">TEST SITE</div>';
+
+/** A page of the app with "TEST SITE" on it and in its title. */
+export function markPage(html) {
+  if (!/<title>/.test(html) || !/<body[^>]*>/.test(html)) throw new Error('page without a title or body: it cannot be marked as the test site');
+  return html.replace('<title>', '<title>TEST: ').replace(/<body[^>]*>/, (b) => b + BADGE);
+}

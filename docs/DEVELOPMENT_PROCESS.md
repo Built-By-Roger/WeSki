@@ -20,7 +20,8 @@ reaches the live site, and anyone can see where the work stands.
    changes in a browser at phone width and desktop width. Keep to the issue's scope; small, focused changes in shared
    files (`src/main.js`, `index.html`, `src/styles.css`, the language files).
 5. **Pull request.** Open a pull request into `main` with "Closes #N" and the template
-   filled in, in plain language. Open it as a draft while work is still going; mark it ready when it is done.
+   filled in, in plain language. Open it as a draft while work is still going; mark it ready when it is done. If it
+   changes sign-in, groups or purchases, try it on the test site first (see "Test site" below).
 6. **Checks.** The "Checks" workflow runs on every pull request, whatever branch it targets, and must pass. It runs the
    tests and the build, a bug-finding code check (`npm run lint`), a syntax check of the Python tools, a dry run of the
    Worker deploy, and a browser smoke test (`npm run smoke`: opens Jay Peak in headless Chrome). Run `npm run lint` and
@@ -81,6 +82,38 @@ and Publish merges it. Changes to the Studio's own code still go through the nor
 
 When the live site is broken: open an issue anyway (one line is fine), branch, fix, open a pull request, and merge once
 the checks pass. Review can happen right after the merge in that case. Say so in the pull request.
+
+## Test site
+
+https://skiwithme-preview.cjmcg10.workers.dev is the preview and, since #426, also the place to try sign-in, groups and
+purchases before they reach the live site. Every page says "TEST SITE". It runs the branch's own server code with its
+own accounts and groups, Paddle's test account (the sandbox, where no real money moves) and no scheduled jobs. It
+cannot email anyone but the testers, and that server code gets no access to the map storage.
+
+**Use it before merging** a change to `worker/`, `src/account.js`, the group screens or the pass screens:
+
+1. Bring the branch up to date with `main`, then run `node tools/preview/deploy.mjs`. The next merge to `main` replaces it.
+2. Open the site and sign in with a tester's address.
+3. Buy a Day Pass with the test card 4242 4242 4242 4242 (any future date, security code 100).
+4. Create a group, and join it from a second phone.
+
+Still passed on to the live site, read-only: weather, forecasts, resort status, photos and app icons. Not available: the
+Map Studio, map help and reports, and App Store or Google Play purchases.
+
+**One-time setup by the owner** (about 15 minutes). Until it is done, sign-in and purchases stay closed there. Add each
+value in Cloudflare → Workers & Pages → `skiwithme-preview` → Settings → Variables and secrets → Add → type Secret. Never
+put one in a chat or an issue.
+
+1. `TEST_EMAILS`: who may sign in, separated by commas. Everyone else is refused and gets no email.
+2. `RESEND_API_KEY`: a new key made in Resend for the test site only, with "Sending access".
+3. `PADDLE_WEBHOOK_SECRET`: in Paddle's sandbox (sandbox-vendors.paddle.com) → Developer tools → Notifications, add the
+   destination `https://skiwithme-preview.cjmcg10.workers.dev/api/paddle/webhook` with the events listed in
+   `docs/PAID_TIER.md`, and copy its secret key.
+4. `PADDLE_API_KEY` (optional): a sandbox API key, to try moving a Season Pass to Crew and deleting an account that has
+   a subscription.
+
+With a live Paddle token or API key the test site offers no checkout at all (`tools/preview/testsite.js`), and
+`tests/testsite.test.js` fails if its settings point at a live store or at the live Paddle account.
 
 ## Repository settings that enforce this
 

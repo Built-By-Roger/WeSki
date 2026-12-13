@@ -11,7 +11,9 @@
 // 2. uploads the map files of the resorts named (as they are on disk in public/data/<id>, e.g. with a new
 //    canopy.z8 or an enriched resort.json) to R2 under preview/data/<id>/: the live data/ files are not touched;
 // 3. deploys the Worker `skiwithme-preview` and prints its address.
-// Every other resort opens from the live map files. Photos and Forecast data come from the live site.
+// Every other resort opens from the live map files. Photos, app icons and Forecast data come from the live site.
+// Sign-in, groups and purchases run there with the preview's own stores and test keys (tools/preview/testsite.js,
+// "Test site" in docs/DEVELOPMENT_PROCESS.md).
 //
 // Needs the Cloudflare token: in a cloud session the proxy adds it; elsewhere CLOUDFLARE_API_TOKEN (and optionally
 // CLOUDFLARE_ACCOUNT_ID). To remove the preview: npx wrangler delete -c tools/preview/wrangler.jsonc
@@ -20,6 +22,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { join, relative, extname } from 'node:path';
 import { packResort } from '../heights_pack.mjs';
 import { splitGraph } from '../graph_split.mjs';
+import { markPage } from './testsite.js';
 
 const MAIN = process.argv.includes('--main');
 const ids = process.argv.slice(2).filter((a) => a !== '--main');
@@ -58,8 +61,8 @@ mkdirSync(out, { recursive: true });
 const files = [];
 const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else files.push(p); } };
 walk('dist');
-// map folders come from R2, photos and Forecast data from the live site: the Worker stays under the 3 MB limit
-const keep = files.filter((p) => { const u = '/' + relative('dist', p); return !/^\/(data\/[^/]+\/|photos\/|forecast\/)/.test(u) && !u.startsWith('/_'); });
+// map folders come from R2, photos, icons and Forecast data from the live site: the Worker stays under the 3 MB limit
+const keep = files.filter((p) => { const u = '/' + relative('dist', p); return !/^\/(data\/[^/]+\/|photos\/|forecast\/|icons\/)/.test(u) && !u.startsWith('/_'); });
 let imp = '', ent = '';
 keep.sort().forEach((p, i) => {
   let url = '/' + relative('dist', p).replace(/\\/g, '/');
@@ -67,6 +70,7 @@ keep.sort().forEach((p, i) => {
   // no offline caching in the preview: a tester always sees the latest deploy
   if (url === '/sw.js') writeFileSync(join(out, `f${i}.bin`), 'self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",(e)=>e.waitUntil(caches.keys().then((k)=>Promise.all(k.map((n)=>caches.delete(n))))));');
   if (url === '/offline.json') writeFileSync(join(out, `f${i}.bin`), '[]');
+  if (url.endsWith('.html')) writeFileSync(join(out, `f${i}.bin`), markPage(readFileSync(p, 'utf8')));
   imp += `import f${i} from './f${i}.bin';\n`;
   ent += `  ${JSON.stringify(url)}: [f${i}, ${JSON.stringify(TYPES[extname(p)] || 'application/octet-stream')}],\n`;
 });
