@@ -512,6 +512,10 @@
   ]
  },
  "resorts": {
+  "2in1-shirakaba-2-in-1": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "4-vallees-verbier-la-tzoumaz-nendaz-veys": {
    "country": "CH",
    "phone": "144",
@@ -1192,6 +1196,10 @@
    "source": "https://www.coppercolorado.com/the-mountain/mountain-safety-stats/general-safety-information/",
    "checked": "2026-11-23"
   },
+  "coronet-peak": {
+   "country": "NZ",
+   "checked": "2026-12-13"
+  },
   "courchevel-meribel": {
    "country": "FR",
    "phone": "+33 4 79 08 69 98",
@@ -1288,6 +1296,10 @@
   "dodge-ridge": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "dombay": {
+   "country": "RU",
+   "checked": "2026-12-13"
   },
   "dry-hill": {
    "country": "US",
@@ -1498,6 +1510,10 @@
    "source": "https://skiheavenly.com/explore-the-resort/about-the-resort/guest-services",
    "checked": "2026-11-23"
   },
+  "hemavan": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "hemsedal-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -1594,6 +1610,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "idre-himmelfjall": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "ishiuchi-maruyama": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -1622,6 +1642,10 @@
    "source": "https://www.jacksonhole.com/contact",
    "checked": "2026-11-23"
   },
+  "jarvsobacken": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "jasenska-dolina": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -1641,6 +1665,10 @@
    "label": "Jay Peak Ski Patrol",
    "source": "https://jaypeakresort.com/resort/contact",
    "checked": "2026-11-23"
+  },
+  "jiigatake-snow": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "jiminy-peak": {
    "country": "US",
@@ -1675,6 +1703,10 @@
    "checked": "2026-12-13"
   },
   "kashimayari-snow": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "katashina-kogen": {
    "country": "JP",
    "checked": "2026-12-13"
   },
@@ -1731,6 +1763,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "kiroro": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "kissing-bridge": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1757,6 +1793,10 @@
   },
   "kronplatz-plan-de-corones-kronplatz-plan": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "kusatsu-onsen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "la-clusaz": {
@@ -2297,6 +2337,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "mt-t": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "muikamachi-hakkaisan": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2330,8 +2374,16 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "naspa-garden-nasupa-suki-gaden": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "nesfjellet-alpinsenter": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "nevis-range": {
+   "country": "GB",
    "checked": "2026-12-13"
   },
   "niseko-united": {
@@ -2434,6 +2486,10 @@
    "source": "https://www.palisadestahoe.com/footer/safety",
    "checked": "2026-11-23"
   },
+  "pamporovo": {
+   "country": "BG",
+   "checked": "2026-12-13"
+  },
   "panorama-mountain": {
    "country": "CA",
    "phone": "250.341.3650",
@@ -2527,6 +2583,10 @@
    "note": "The resort asks guests to alert its slope rescue through the free EchoSOS app.",
    "checked": "2026-11-23"
   },
+  "platak": {
+   "country": "HR",
+   "checked": "2026-12-13"
+  },
   "plattekill-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2615,6 +2675,10 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "rauland-skisenter-2": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "red-lodge-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2637,6 +2701,10 @@
   },
   "resort-hebei-958659": {
    "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "resort-murmansk": {
+   "country": "RU",
    "checked": "2026-12-13"
   },
   "resort-xinjiang-uyghur-6230ab": {
@@ -2830,6 +2898,10 @@
    "checked": "2026-11-23"
   },
   "skiareal-horni-domky-lysa-hora": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
+  "skiareal-novako": {
    "country": "CZ",
    "checked": "2026-12-13"
   },
@@ -3242,6 +3314,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "trillevallen": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "trollhaugen": {
    "country": "US",
    "checked": "2026-12-13"
@@ -3308,6 +3384,10 @@
   },
   "vivaldi-park-skiworld": {
    "country": "KR",
+   "checked": "2026-12-13"
+  },
+  "voss-fjellheisar": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "vradal-panorama": {
@@ -3480,8 +3560,16 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "yamaboku-wild-snow-park": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "yawgoo-valley": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "yllas-akaslompolo": {
+   "country": "FI",
    "checked": "2026-12-13"
   },
   "yongpyong": {

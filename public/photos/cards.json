@@ -1,4 +1,9 @@
 {
+ "2in1-shirakaba-2-in-1": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 4
+ },
  "4-vallees-verbier-la-tzoumaz-nendaz-veys": {
   "made": "2026-11-25",
   "runs": 96,
@@ -709,6 +714,11 @@
   "runs": 149,
   "lifts": 23
  },
+ "coronet-peak": {
+  "made": "2026-12-13",
+  "runs": 37,
+  "lifts": 8
+ },
  "courchevel-meribel": {
   "made": "2026-11-25",
   "runs": 200,
@@ -803,6 +813,11 @@
   "made": "2026-11-25",
   "runs": 67,
   "lifts": 11
+ },
+ "dombay": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 13
  },
  "dry-hill": {
   "made": "2026-12-13",
@@ -1034,6 +1049,11 @@
   "runs": 132,
   "lifts": 24
  },
+ "hemavan": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 9
+ },
  "hemsedal-skisenter": {
   "made": "2026-12-13",
   "runs": 54,
@@ -1144,6 +1164,11 @@
   "runs": 11,
   "lifts": 8
  },
+ "idre-himmelfjall": {
+  "made": "2026-12-13",
+  "runs": 30,
+  "lifts": 13
+ },
  "ishiuchi-maruyama": {
   "made": "2026-12-13",
   "runs": 18,
@@ -1169,6 +1194,11 @@
   "runs": 143,
   "lifts": 17
  },
+ "jarvsobacken": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 13
+ },
  "jasenska-dolina": {
   "made": "2026-12-13",
   "runs": 0,
@@ -1188,6 +1218,11 @@
   "made": "2026-11-25",
   "runs": 91,
   "lifts": 9
+ },
+ "jiigatake-snow": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 5
  },
  "jiminy-peak": {
   "made": "2026-11-25",
@@ -1227,6 +1262,11 @@
  "kashimayari-snow": {
   "made": "2026-12-13",
   "runs": 11,
+  "lifts": 5
+ },
+ "katashina-kogen": {
+  "made": "2026-12-13",
+  "runs": 4,
   "lifts": 5
  },
  "kaunertaler-gletscher": {
@@ -1279,6 +1319,11 @@
   "runs": 74,
   "lifts": 13
  },
+ "kiroro": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 10
+ },
  "kissing-bridge": {
   "made": "2026-12-13",
   "runs": 35,
@@ -1313,6 +1358,11 @@
   "made": "2026-12-13",
   "runs": 50,
   "lifts": 27
+ },
+ "kusatsu-onsen": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 7
  },
  "la-clusaz": {
   "made": "2026-12-13",
@@ -1884,6 +1934,11 @@
   "runs": 65,
   "lifts": 8
  },
+ "mt-t": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "muikamachi-hakkaisan": {
   "made": "2026-12-13",
   "runs": 13,
@@ -1919,10 +1974,20 @@
   "runs": 17,
   "lifts": 12
  },
+ "naspa-garden-nasupa-suki-gaden": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
+ },
  "nesfjellet-alpinsenter": {
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 8
+ },
+ "nevis-range": {
+  "made": "2026-12-13",
+  "runs": 37,
+  "lifts": 10
  },
  "niseko-united": {
   "made": "2026-11-25",
@@ -2018,6 +2083,11 @@
   "made": "2026-11-25",
   "runs": 296,
   "lifts": 44
+ },
+ "pamporovo": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 13
  },
  "panorama-mountain": {
   "made": "2026-11-25",
@@ -2119,6 +2189,11 @@
   "runs": 39,
   "lifts": 14
  },
+ "platak": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 6
+ },
  "plattekill-mountain": {
   "made": "2026-12-13",
   "runs": 33,
@@ -2209,6 +2284,11 @@
   "runs": 36,
   "lifts": 10
  },
+ "rauland-skisenter-2": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 11
+ },
  "red-lodge-mountain": {
   "made": "2026-12-13",
   "runs": 57,
@@ -2238,6 +2318,11 @@
   "made": "2026-12-13",
   "runs": 33,
   "lifts": 9
+ },
+ "resort-murmansk": {
+  "made": "2026-12-13",
+  "runs": 27,
+  "lifts": 11
  },
  "resort-xinjiang-uyghur-6230ab": {
   "made": "2026-12-13",
@@ -2453,6 +2538,11 @@
   "made": "2026-12-13",
   "runs": 5,
   "lifts": 8
+ },
+ "skiareal-novako": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
  },
  "skiareal-plesivec": {
   "made": "2026-12-13",
@@ -2859,6 +2949,11 @@
   "runs": 21,
   "lifts": 4
  },
+ "trillevallen": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 9
+ },
  "trollhaugen": {
   "made": "2026-12-13",
   "runs": 27,
@@ -2933,6 +3028,11 @@
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 9
+ },
+ "voss-fjellheisar": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 11
  },
  "vradal-panorama": {
   "made": "2026-12-13",
@@ -3094,10 +3194,20 @@
   "runs": 0,
   "lifts": 6
  },
+ "yamaboku-wild-snow-park": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 3
+ },
  "yawgoo-valley": {
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 4
+ },
+ "yllas-akaslompolo": {
+  "made": "2026-12-13",
+  "runs": 37,
+  "lifts": 16
  },
  "yongpyong": {
   "made": "2026-12-13",
