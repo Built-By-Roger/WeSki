@@ -574,6 +574,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "arabba": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "arapahoe-basin": {
    "country": "US",
    "checked": "2026-11-24"
@@ -629,6 +633,10 @@
   "attitash-mountain": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "aussois": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "badger-pass": {
    "country": "US",
@@ -1004,6 +1012,10 @@
   },
   "cardrona-alpine": {
    "country": "NZ",
+   "checked": "2026-12-13"
+  },
+  "carezza": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "cascade-mountain": {
@@ -1583,6 +1595,10 @@
    "checked": "2026-12-13"
   },
   "la-clusaz": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "la-norma": {
    "country": "FR",
    "checked": "2026-12-13"
   },
@@ -2257,6 +2273,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "pila": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "pine-creek": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2419,6 +2439,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "saint-luc-chandolin": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "sandia-peak": {
    "country": "US",
    "checked": "2026-11-24"
@@ -2439,6 +2463,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "schnalstal": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "schuss-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2446,6 +2474,10 @@
   "schweitzer-mountain": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "scuol-motta-naluns": {
+   "country": "CH",
+   "checked": "2026-12-13"
   },
   "serfaus-fiss-ladis": {
    "country": "AT",
