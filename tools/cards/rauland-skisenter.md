@@ -1,4 +1,4 @@
-# Rauland skisenter (rauland-skisenter-vestfold-og-telemark-71df93)
+# Rauland skisenter (rauland-skisenter)
 
 Built 2026-12-13 by tools/pipeline.py. Terrain: copernicus.
 
@@ -11,4 +11,4 @@ Built 2026-12-13 by tools/pipeline.py. Terrain: copernicus.
 - pass: reachable from the base: 43 of 43 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
 - pass: 0 runs climb more than 12 m
-- **LOOK**: no mountain card made (rauland-skisenter-vestfold-og-telemark-71df93: not made (page.waitForFunction: Timeout 120000ms exceeded.)): run node tools/mountain_cards.mjs rauland-skisenter-vestfold-og-telemark-71df93
+- **LOOK**: no mountain card made (rauland-skisenter: not made (page.waitForFunction: Timeout 120000ms exceeded.)): run node tools/mountain_cards.mjs rauland-skisenter

@@ -1,10 +1,10 @@
 {
- "id": "rauland-skisenter-vestfold-og-telemark-71df93",
+ "id": "kartalkaya",
  "reachable": [
-  43,
-  43
+  31,
+  31
  ],
- "auto_joins": 0,
+ "auto_joins": 2,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 0,
@@ -14,8 +14,10 @@
  "terrain_shares": {
   "30m": 100.0
  },
- "notes": [],
- "seconds": 58,
+ "notes": [
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Doruk, Lift, Nazar"
+ ],
+ "seconds": 34,
  "failed": null,
  "built": "2026-12-13"
 }

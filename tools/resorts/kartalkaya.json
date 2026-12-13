@@ -1,0 +1,55 @@
+{
+ "id": "kartalkaya",
+ "name": "Kartalkaya",
+ "region": "Bolu, TR",
+ "tz": "Europe/Istanbul",
+ "auto": true,
+ "include_ways": [
+  219369244,
+  294098057,
+  294098059,
+  294098060,
+  294098062,
+  294098065,
+  294098069,
+  294098070,
+  294098071,
+  294098072,
+  294098074,
+  294098075,
+  294098076
+ ],
+ "osm_bbox": [
+  31.7825,
+  40.5705,
+  31.8251,
+  40.6019
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "49543ebcc6b81eab8a153ce56e4f00f33f8a4cf1",
+  "cc": "TR",
+  "runs": 28,
+  "lifts": 13,
+  "rated": 1.0,
+  "skimap": "2035",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Doruk",
+  "Lift",
+  "Nazar"
+ ],
+ "isolated_notes": {
+  "Doruk": "rule: not joined to the rest of the lifts on the map",
+  "Lift": "rule: not joined to the rest of the lifts on the map",
+  "Nazar": "rule: not joined to the rest of the lifts on the map"
+ }
+}

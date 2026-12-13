@@ -1,0 +1,25 @@
+{
+ "id": "mavrovo",
+ "reachable": [
+  23,
+  23
+ ],
+ "auto_joins": 1,
+ "rule_joins": [
+  "Surface lift (bottom) ski 111 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): C11 Galicki 1, C12 Galicki 2, C13 Belicki"
+ ],
+ "seconds": 41,
+ "failed": null,
+ "built": "2026-12-13"
+}

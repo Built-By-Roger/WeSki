@@ -1,34 +1,28 @@
 {
- "id": "rauland-skisenter-vestfold-og-telemark-71df93",
+ "id": "rauland-skisenter-2",
  "name": "Rauland skisenter",
  "region": "Vestfold og Telemark, Norway",
  "tz": "Europe/Oslo",
  "auto": true,
- "area_osm": "relation/8098722",
+ "area_osm": "relation/8098725",
  "include_ways": [
-  188678733,
-  188678736,
-  188678737,
-  262143858,
-  262143860,
-  262143861,
-  676052006,
-  678213444
+  188678739,
+  262143859
  ],
  "osm_bbox": [
-  8.1237,
-  59.7106,
-  8.1698,
-  59.7416
+  8.1144,
+  59.706,
+  8.1792,
+  59.7458
  ],
  "dem": {
   "source": "copernicus"
  },
  "openskimap": {
-  "id": "71df93e639395b86e8adb296c2ef18f1e9fceaca",
+  "id": "c9fc1039fcdac36332d0c2713fdeba3b7e3ce4b8",
   "cc": "NO",
-  "runs": 12,
-  "lifts": 8,
+  "runs": 16,
+  "lifts": 2,
   "rated": 1.0,
   "skimap": "14481",
   "web": "https://visitrauland.com/rauland-skisenter/"
@@ -39,7 +33,5 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- },
- "hold_by_hand": "id is longer than 40 characters, which the server routes do not accept; needs a shorter id",
- "hold": "id is longer than 40 characters, which the server routes do not accept; needs a shorter id"
+ }
 }
