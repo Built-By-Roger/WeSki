@@ -1,0 +1,37 @@
+{
+ "id": "shiga-kogen-hasuike",
+ "name": "志賀高原 蓮池スキー場, Shiga Kogen Hasuike",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937398571",
+ "include_ways": [
+  309503827
+ ],
+ "osm_bbox": [
+  138.4868,
+  36.7088,
+  138.4973,
+  36.7192
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "0b454312d4e0b89d39497313ba74c9a39587b6b3",
+  "cc": "JP",
+  "runs": 5,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": "1646",
+  "web": "https://www.shigakogen.gr.jp/"
+ },
+ "area_name": "志賀高原 蓮池スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

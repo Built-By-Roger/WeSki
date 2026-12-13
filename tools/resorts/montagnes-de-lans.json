@@ -1,0 +1,47 @@
+{
+ "id": "montagnes-de-lans",
+ "name": "Montagnes de Lans",
+ "region": "Isère, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/331655170",
+ "include_ways": [
+  43787113,
+  43787114,
+  43855427,
+  43855428,
+  43855430,
+  43855432,
+  43855434,
+  43855435,
+  43855436,
+  59876184,
+  151099496,
+  330018545
+ ],
+ "osm_bbox": [
+  5.6038,
+  45.0931,
+  5.6293,
+  45.1263
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "fee615baf934dc6ad08907e7dd408fd400bec368",
+  "cc": "FR",
+  "runs": 51,
+  "lifts": 12,
+  "rated": 0.902,
+  "skimap": "727",
+  "web": "https://www.lansenvercors.com"
+ },
+ "area_name": "Montagnes de Lans",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

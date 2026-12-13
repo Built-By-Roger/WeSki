@@ -1,0 +1,45 @@
+{
+ "id": "selfranga",
+ "name": "Selfranga",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9326268",
+ "include_ways": [
+  60731787,
+  60731788,
+  914485610
+ ],
+ "osm_bbox": [
+  9.8818,
+  46.8532,
+  9.8939,
+  46.8694
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "26708c81657893f1b900c9a53025ae96d4e81f64",
+  "cc": "CH",
+  "runs": 9,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Kinderlift",
+  "Skilift Selfranga"
+ ],
+ "isolated_notes": {
+  "Kinderlift": "rule: not joined to the rest of the lifts on the map",
+  "Skilift Selfranga": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 1 runs on the map (OpenStreetMap is missing most of them)"
+}

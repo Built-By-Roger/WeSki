@@ -1,0 +1,47 @@
+{
+ "id": "la-feclaz",
+ "name": "La Féclaz",
+ "region": "Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/549210956",
+ "include_ways": [
+  54386132,
+  86885072,
+  205416803,
+  205417829,
+  662999837,
+  1246306516
+ ],
+ "osm_bbox": [
+  5.9596,
+  45.6284,
+  6.0184,
+  45.6543
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "6974f46a05f7e2af3a09864cb94812d6ee183387",
+  "cc": "FR",
+  "runs": 18,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.savoiegrandrevard.com/"
+ },
+ "area_name": "La Féclaz",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Téléski du Gust"
+ ],
+ "isolated_notes": {
+  "Téléski du Gust": "rule: not joined to the rest of the lifts on the map"
+ }
+}

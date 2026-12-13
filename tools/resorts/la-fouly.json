@@ -1,0 +1,39 @@
+{
+ "id": "la-fouly",
+ "name": "La Fouly",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1225714414",
+ "include_ways": [
+  67386651,
+  113228967,
+  113237620,
+  267085715
+ ],
+ "osm_bbox": [
+  7.0933,
+  45.9238,
+  7.1168,
+  45.9388
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "98c30b097659e6ac54de536da05bb775c7c6c526",
+  "cc": "CH",
+  "runs": 33,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "3841",
+  "web": "https://www.saint-bernard.ch/fr/destination/la-fouly-val-ferret-27/"
+ },
+ "area_name": "La Fouly",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

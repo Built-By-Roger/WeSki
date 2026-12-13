@@ -1,0 +1,49 @@
+{
+ "id": "cerny-dul",
+ "name": "Černý Důl",
+ "region": "Hradec Králové, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/17566466",
+ "include_ways": [
+  204843094,
+  278786622,
+  395251828,
+  1280952410,
+  1280952411
+ ],
+ "osm_bbox": [
+  15.6919,
+  50.6341,
+  15.712,
+  50.6496
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "44876e5c09ce88544403542f689612eaa15986d0",
+  "cc": "CZ",
+  "runs": 5,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "14177",
+  "web": "https://skiresort.cz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Bönischovy Boudy",
+  "Family Express",
+  "Saxner"
+ ],
+ "isolated_notes": {
+  "Bönischovy Boudy": "rule: not joined to the rest of the lifts on the map",
+  "Family Express": "rule: not joined to the rest of the lifts on the map",
+  "Saxner": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 1 runs on the map (OpenStreetMap is missing most of them); lifts not joined to the rest of the map (isolated by rule): Saxner, Family Express"
+}

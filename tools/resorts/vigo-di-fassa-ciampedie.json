@@ -1,0 +1,41 @@
+{
+ "id": "vigo-di-fassa-ciampedie",
+ "name": "Vigo di Fassa - Ciampedie",
+ "region": "Trento, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/335031400",
+ "include_ways": [
+  30791793,
+  30792355,
+  30792482,
+  30792484,
+  30792512,
+  151641974
+ ],
+ "osm_bbox": [
+  11.6422,
+  46.4182,
+  11.698,
+  46.4462
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8ff7c34b93e1bc6da29f199f301a7c1871a9352b",
+  "cc": "IT",
+  "runs": 13,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "4230",
+  "web": "https://www.fassa.com/de/lifte-und-pisten/skigebiete/catinaccio"
+ },
+ "area_name": "Vigo di Fassa - Ciampedie",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

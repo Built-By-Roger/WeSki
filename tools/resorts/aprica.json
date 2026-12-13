@@ -1,0 +1,50 @@
+{
+ "id": "aprica",
+ "name": "Aprica",
+ "region": "Sondrio, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/540663720",
+ "include_ways": [
+  41994509,
+  76605687,
+  76605907,
+  76605929,
+  151166327,
+  151171199,
+  151174009,
+  151174013,
+  151174015,
+  151174604,
+  151177653,
+  151179258,
+  151179264,
+  322808489,
+  871914561
+ ],
+ "osm_bbox": [
+  10.1343,
+  46.1208,
+  10.1839,
+  46.16
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fe93095197fc1a4226c781072a9ce1c877bc18b2",
+  "cc": "IT",
+  "runs": 63,
+  "lifts": 15,
+  "rated": 0.952,
+  "skimap": "2054",
+  "web": "https://www.apricaonline.com/index.php"
+ },
+ "area_name": "Aprica",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

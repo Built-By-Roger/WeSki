@@ -1,0 +1,47 @@
+{
+ "id": "raurisertal",
+ "name": "Raurisertal",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/341989985",
+ "include_ways": [
+  40385638,
+  78106207,
+  99858746,
+  99858747,
+  244618320,
+  244627354,
+  244628743,
+  244661606,
+  268099978,
+  268099979,
+  268099980,
+  441900768
+ ],
+ "osm_bbox": [
+  12.9306,
+  47.2094,
+  12.9966,
+  47.2391
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "1586f10a5ae9a8f4707455ef38cb72a1bee343e6",
+  "cc": "AT",
+  "runs": 31,
+  "lifts": 12,
+  "rated": 1.0,
+  "skimap": "12294",
+  "web": "https://www.hochalmbahnen.at/"
+ },
+ "area_name": "Raurisertal",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

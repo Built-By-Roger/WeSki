@@ -13,4 +13,4 @@ Built 2026-12-13 by tools/pipeline.py. Terrain: gsi.
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
 - pass: 0 runs climb more than 12 m
 - pass: audit: nothing flagged
-- **LOOK**: no mountain card made (mikata-snow-park: not made (page.waitForFunction: Timeout 120000ms exceeded.)): run node tools/mountain_cards.mjs mikata-snow-park
+- **LOOK**: no mountain card made (Node.js v22.23.5): run node tools/mountain_cards.mjs mikata-snow-park

@@ -1,0 +1,40 @@
+{
+ "id": "kamui-misaka",
+ "name": "カムイみさかスキー場, Kamui Misaka Ski",
+ "region": "Yamanashi Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1178492889",
+ "include_ways": [
+  454030362,
+  454030363,
+  454030364,
+  454030365
+ ],
+ "osm_bbox": [
+  138.7493,
+  35.5735,
+  138.7592,
+  35.5853
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "dd6b1f8d7c42115f18e271a7676497523f9e0c9b",
+  "cc": "JP",
+  "runs": 5,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1586",
+  "web": "https://misaka.kamuisp.com/"
+ },
+ "area_name": "カムイみさかスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

@@ -1,0 +1,36 @@
+{
+ "id": "jizni-svahy",
+ "name": "Jižní svahy",
+ "region": "Olomouc, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/4285402",
+ "include_ways": [
+  317792854,
+  317792855
+ ],
+ "osm_bbox": [
+  17.1433,
+  50.1217,
+  17.157,
+  50.1311
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "47707fd8049dc68cc05c020ca16efdd4ed18c22f",
+  "cc": "CZ",
+  "runs": 5,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "14160",
+  "web": "https://cervenohorskesedlo.eu/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "Build failed: build_data.py found no runs (an empty list), so the OpenStreetMap data has no usable ski runs for it."
+}

@@ -1,0 +1,58 @@
+{
+ "id": "ramsau-am-dachstein",
+ "name": "Ramsau am Dachstein",
+ "region": "Styria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/660162742",
+ "include_ways": [
+  35552713,
+  37599769,
+  54932089,
+  94172466,
+  94172471,
+  179370389,
+  463150876,
+  681152880,
+  1339581972,
+  1339581973
+ ],
+ "osm_bbox": [
+  13.5965,
+  47.4013,
+  13.6875,
+  47.4696
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "78a67a64402b16aeb9a69bd582eb859b4a304886",
+  "cc": "AT",
+  "runs": 46,
+  "lifts": 10,
+  "rated": 0.957,
+  "skimap": "14610",
+  "web": "https://www.ramsau.com"
+ },
+ "area_name": "Ramsau am Dachstein",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Dachstein Südwandbahn",
+  "Drachenlift I",
+  "Drachenlift II",
+  "Schneemandl Lift"
+ ],
+ "isolated_notes": {
+  "Dachstein Südwandbahn": "rule: not joined to the rest of the lifts on the map",
+  "Drachenlift I": "rule: not joined to the rest of the lifts on the map",
+  "Drachenlift II": "rule: not joined to the rest of the lifts on the map",
+  "Schneemandl Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 29 of 37 run pieces reachable from a lift; 2 runs no lift reaches; 3 dead-end runs; lifts not joined to the rest of the map (isolated by rule): Dachstein Südwandbahn"
+}

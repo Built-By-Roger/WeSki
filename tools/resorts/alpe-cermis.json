@@ -1,0 +1,49 @@
+{
+ "id": "alpe-cermis",
+ "name": "Alpe Cermis",
+ "region": "Trento, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/542238137",
+ "include_ways": [
+  25426300,
+  25870996,
+  199513824,
+  199513826,
+  199513830,
+  317776329,
+  325847010,
+  933368870
+ ],
+ "osm_bbox": [
+  11.4592,
+  46.2314,
+  11.5101,
+  46.2891
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "6cec3bb37625a310c1c7cc1982a122a334049469",
+  "cc": "IT",
+  "runs": 34,
+  "lifts": 8,
+  "rated": 0.971,
+  "skimap": "2062",
+  "web": "https://www.alpecermis.it/"
+ },
+ "area_name": "Alpe Cermis",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Cavalese - Fondovalle"
+ ],
+ "isolated_notes": {
+  "Cavalese - Fondovalle": "rule: not joined to the rest of the lifts on the map"
+ }
+}

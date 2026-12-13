@@ -1,0 +1,55 @@
+{
+ "id": "sappada",
+ "name": "Sappada",
+ "region": "Belluno, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/9458840",
+ "include_ways": [
+  181755931,
+  181755933,
+  303856411,
+  303856412,
+  303978011,
+  303978020,
+  325624349,
+  681704045,
+  758748419
+ ],
+ "osm_bbox": [
+  12.6801,
+  46.5511,
+  12.7263,
+  46.5902
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "3cd692f072ced1edfcbc87b8d31d52c2ae3f5e35",
+  "cc": "IT",
+  "runs": 30,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "4220",
+  "web": "https://www.turismofvg.it/en/mountain365/ski-area-sappada?LangSetCMS=en"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Sciovia Campetto 1",
+  "Sciovia Campetto 2",
+  "Seggiovia Eiben Col dei Mughi",
+  "Tappeto Taisa"
+ ],
+ "isolated_notes": {
+  "Sciovia Campetto 1": "rule: not joined to the rest of the lifts on the map",
+  "Sciovia Campetto 2": "rule: not joined to the rest of the lifts on the map",
+  "Seggiovia Eiben Col dei Mughi": "rule: not joined to the rest of the lifts on the map",
+  "Tappeto Taisa": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 20 of 32 run pieces reachable from a lift"
+}

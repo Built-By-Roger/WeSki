@@ -1,0 +1,44 @@
+{
+ "id": "hochkossen-unterberghorn",
+ "name": "Hochkössen - Unterberghorn",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/342018332",
+ "include_ways": [
+  23440529,
+  23440530,
+  23440531,
+  23440532,
+  40579493,
+  40579494,
+  40579495,
+  47450610,
+  47450611
+ ],
+ "osm_bbox": [
+  12.4145,
+  47.6216,
+  12.4438,
+  47.6562
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "39d7d65463d79bff2f3267daa678c3cce9a0e1d7",
+  "cc": "AT",
+  "runs": 26,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "12430",
+  "web": "https://skisport.com/Hochkoessen"
+ },
+ "area_name": "Hochkössen - Unterberghorn",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

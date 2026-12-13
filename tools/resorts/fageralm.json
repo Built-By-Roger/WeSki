@@ -1,0 +1,41 @@
+{
+ "id": "fageralm",
+ "name": "Fageralm",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/341896331",
+ "include_ways": [
+  47273872,
+  47277663,
+  48055838,
+  54035178,
+  464531212,
+  1311583819
+ ],
+ "osm_bbox": [
+  13.5197,
+  47.3349,
+  13.5511,
+  47.3809
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "6f5988576051c04f6bbee8194b819b004a478a7e",
+  "cc": "AT",
+  "runs": 28,
+  "lifts": 6,
+  "rated": 0.964,
+  "skimap": "14612",
+  "web": "https://www.reiteralm.at/"
+ },
+ "area_name": "Fageralm",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

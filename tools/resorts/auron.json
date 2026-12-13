@@ -1,0 +1,58 @@
+{
+ "id": "auron",
+ "name": "Auron",
+ "region": "Alpes-Maritimes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/1137390776",
+ "include_ways": [
+  30321539,
+  30321540,
+  30321541,
+  30321544,
+  68665822,
+  68665828,
+  148762517,
+  148762525,
+  148762526,
+  148762528,
+  148817161,
+  229048669,
+  272086481,
+  272098635,
+  272105677,
+  373669284,
+  1015028041,
+  1035869255,
+  1035869256,
+  1035869257
+ ],
+ "osm_bbox": [
+  6.8721,
+  44.1999,
+  6.9497,
+  44.2593
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "46e449b1b9a7bcdaf078066b4aee6b3fabd1fb32",
+  "cc": "FR",
+  "runs": 65,
+  "lifts": 20,
+  "rated": 1.0,
+  "skimap": "694",
+  "web": "https://hiver.auron.com/"
+ },
+ "area_name": "Auron",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Télériou"
+ ]
+}

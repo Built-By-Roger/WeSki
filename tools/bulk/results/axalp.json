@@ -1,0 +1,24 @@
+{
+ "id": "axalp",
+ "reachable": [
+  17,
+  17
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/5634250 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [8.0316, 46.7062, 8.047, 46.7262] to [8.0247, 46.7012, 8.0635, 46.7315]"
+ ],
+ "seconds": 87,
+ "failed": null,
+ "built": "2026-12-13"
+}

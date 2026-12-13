@@ -1,0 +1,46 @@
+{
+ "id": "groeck-speiereck",
+ "name": "Großeck-Speiereck",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/540209109",
+ "include_ways": [
+  30189481,
+  30189483,
+  30189485,
+  30688676,
+  30688677,
+  150500116,
+  150500196,
+  150500202,
+  150500205,
+  298198898,
+  1050336042
+ ],
+ "osm_bbox": [
+  13.6198,
+  47.0969,
+  13.6681,
+  47.1461
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "96682590bffa8f01f852eac06bca6fa6dcea0945",
+  "cc": "AT",
+  "runs": 59,
+  "lifts": 11,
+  "rated": 0.966,
+  "skimap": "604",
+  "web": "https://www.grosseck-speiereck.at/"
+ },
+ "area_name": "Großeck-Speiereck",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

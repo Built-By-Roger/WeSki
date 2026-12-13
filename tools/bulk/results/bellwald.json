@@ -1,0 +1,24 @@
+{
+ "id": "bellwald",
+ "reachable": [
+  53,
+  53
+ ],
+ "auto_joins": 4,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/15310717 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [8.1579, 46.4263, 8.1773, 46.4554] to [8.1457, 46.4217, 8.1844, 46.4608]"
+ ],
+ "seconds": 77,
+ "failed": null,
+ "built": "2026-12-13"
+}

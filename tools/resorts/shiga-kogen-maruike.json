@@ -1,0 +1,38 @@
+{
+ "id": "shiga-kogen-maruike",
+ "name": "志賀高原 丸池スキー場, Shiga Kogen Maruike",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937398570",
+ "include_ways": [
+  309503828,
+  309503829
+ ],
+ "osm_bbox": [
+  138.483,
+  36.7097,
+  138.4955,
+  36.7202
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "ea53f7cb40be5c60de1b243daaa40b47e198a894",
+  "cc": "JP",
+  "runs": 8,
+  "lifts": 2,
+  "rated": 0.875,
+  "skimap": "1648",
+  "web": "https://www.shigakogen.gr.jp/"
+ },
+ "area_name": "志賀高原 丸池スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "17% of the run length has no rating in OpenStreetMap"
+}

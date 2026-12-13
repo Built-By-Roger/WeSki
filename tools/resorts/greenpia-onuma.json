@@ -1,0 +1,43 @@
+{
+ "id": "greenpia-onuma",
+ "name": "グリーンピア大沼, Greenpia Onuma",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1396132161",
+ "include_ways": [
+  257794300,
+  257794301
+ ],
+ "osm_bbox": [
+  140.5886,
+  41.9999,
+  140.6073,
+  42.0166
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "8d6ae001f8757dab2a5b5e3f7e78e58f6075d672",
+  "cc": "JP",
+  "runs": 7,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "1331",
+  "web": "https://www.gp-onuma.com/winter/"
+ },
+ "area_name": "グリーンピア大沼",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "第2ペアリフト【オーロラ】"
+ ],
+ "isolated_notes": {
+  "第2ペアリフト【オーロラ】": "rule: not joined to the rest of the lifts on the map"
+ }
+}

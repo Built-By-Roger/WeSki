@@ -1,0 +1,45 @@
+{
+ "id": "metabief-mont-d-or",
+ "name": "Metabief - Mont d'or",
+ "region": "Doubs, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/3161203",
+ "include_ways": [
+  31748651,
+  31748870,
+  31749121,
+  31749122,
+  80718339,
+  81254094,
+  81254095,
+  81825995,
+  81826004,
+  81826008,
+  266169312,
+  266169313
+ ],
+ "osm_bbox": [
+  6.3306,
+  46.7293,
+  6.3792,
+  46.7802
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "f8a135103929215d692c27c3b10670b5b8ff1e7b",
+  "cc": "FR",
+  "runs": 51,
+  "lifts": 12,
+  "rated": 0.98,
+  "skimap": "935",
+  "web": "https://www.station-metabief.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

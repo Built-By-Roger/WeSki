@@ -1,0 +1,46 @@
+{
+ "id": "kreischberg",
+ "name": "Kreischberg",
+ "region": "Styria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/340487306",
+ "include_ways": [
+  29426249,
+  29426324,
+  29426326,
+  29426349,
+  211788971,
+  232424022,
+  263118569,
+  404696395,
+  404789826,
+  404789831,
+  1526157269
+ ],
+ "osm_bbox": [
+  14.019,
+  47.0522,
+  14.0934,
+  47.1032
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c85b6de868247191eb8068ee3e485ab9df0dbfee",
+  "cc": "AT",
+  "runs": 69,
+  "lifts": 11,
+  "rated": 0.913,
+  "skimap": "4331",
+  "web": "https://www.kreischberg.at/"
+ },
+ "area_name": "Kreischberg",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

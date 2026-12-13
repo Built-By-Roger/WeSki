@@ -1,0 +1,39 @@
+{
+ "id": "heutal",
+ "name": "Heutal",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/659177633",
+ "include_ways": [
+  38717381,
+  204800681,
+  419948904,
+  463559503
+ ],
+ "osm_bbox": [
+  12.6078,
+  47.6564,
+  12.6549,
+  47.6719
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "cd80ac0e9cbf0f08d1fa13538210ed1cb82e6d19",
+  "cc": "AT",
+  "runs": 17,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "12364",
+  "web": "https://www.natursport-heutal.at/"
+ },
+ "area_name": "Heutal",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

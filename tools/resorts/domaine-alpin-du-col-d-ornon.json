@@ -1,0 +1,46 @@
+{
+ "id": "domaine-alpin-du-col-d-ornon",
+ "name": "Domaine Alpin du Col d'Ornon",
+ "region": "Isère, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/11958914",
+ "include_ways": [
+  152314612,
+  152314614,
+  152322805,
+  250744647
+ ],
+ "osm_bbox": [
+  5.9671,
+  45.0082,
+  5.9903,
+  45.034
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "cfbdf0c0870e8baf8c048438de3175df84e88082",
+  "cc": "FR",
+  "runs": 21,
+  "lifts": 4,
+  "rated": 0.952,
+  "skimap": "720",
+  "web": "https://www.col-dornon.com/fr/index.php"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Bois-Barlet",
+  "Clos de la Mure"
+ ],
+ "isolated_notes": {
+  "Bois-Barlet": "rule: not joined to the rest of the lifts on the map",
+  "Clos de la Mure": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): "
+}

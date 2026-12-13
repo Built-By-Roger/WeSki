@@ -1,0 +1,55 @@
+{
+ "id": "groarltal-dorfgastein",
+ "name": "Großarltal-Dorfgastein",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/341992395",
+ "include_ways": [
+  23028822,
+  23028823,
+  23028825,
+  23028826,
+  23028827,
+  23403970,
+  29553760,
+  29553786,
+  29980100,
+  32479738,
+  235508797,
+  449384383,
+  449812434,
+  453777507,
+  453779202,
+  759129159,
+  912864134,
+  1075282499,
+  1115265790,
+  1213805300
+ ],
+ "osm_bbox": [
+  13.1054,
+  47.222,
+  13.2021,
+  47.2544
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fc89413ef26e4479473070112eb1e72e15b3d23f",
+  "cc": "AT",
+  "runs": 106,
+  "lifts": 20,
+  "rated": 0.981,
+  "skimap": null,
+  "web": "https://www.grossarltal.info/"
+ },
+ "area_name": "Großarltal-Dorfgastein",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

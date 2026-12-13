@@ -1,0 +1,35 @@
+{
+ "id": "ward",
+ "name": "Ski Ward",
+ "region": "Massachusetts, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "include_ways": [
+  143792868,
+  143792869,
+  208645239,
+  208645240,
+  255820276,
+  255820277
+ ],
+ "osm_bbox": [
+  -71.6865,
+  42.2959,
+  -71.6765,
+  42.3049
+ ],
+ "openskimap": {
+  "id": "21d9cab45b8cb0fd1a02bc4d6688a63be7513c31",
+  "cc": "US",
+  "runs": 8,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "442",
+  "web": "https://skiward.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

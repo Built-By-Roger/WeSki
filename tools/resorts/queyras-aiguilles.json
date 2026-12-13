@@ -1,0 +1,37 @@
+{
+ "id": "queyras-aiguilles",
+ "name": "Queyras - Aiguilles",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/4522185",
+ "include_ways": [
+  243806082,
+  251663719,
+  251663807
+ ],
+ "osm_bbox": [
+  6.8525,
+  44.7577,
+  6.9081,
+  44.7845
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "1d75a36228060981017dbeb2fb1c283d2653390d",
+  "cc": "FR",
+  "runs": 7,
+  "lifts": 3,
+  "rated": 0.714,
+  "skimap": "671",
+  "web": "http://www.aiguilles.com"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them); only 3 of 5 run pieces reachable from a lift; 1 runs no lift reaches; 1 dead-end runs; 84% of the run length has no rating in OpenStreetMap"
+}

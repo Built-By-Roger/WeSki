@@ -1,0 +1,41 @@
+{
+ "id": "rohace-spalena",
+ "name": "Roháče - Spálená",
+ "region": "Zilina, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/100315791",
+ "include_ways": [
+  178548797,
+  178692809,
+  508171904,
+  827624034,
+  827624035
+ ],
+ "osm_bbox": [
+  19.6968,
+  49.2195,
+  19.7196,
+  49.2426
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "53958c3c1fbe8c518300d483c04b2eeca35d7267",
+  "cc": "SK",
+  "runs": 6,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "14226",
+  "web": "https://www.rohacespalena.sk/"
+ },
+ "area_name": "Roháče - Spálená",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

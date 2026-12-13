@@ -1,0 +1,53 @@
+{
+ "id": "feldberg",
+ "name": "Feldberg",
+ "region": "Baden-Württemberg, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "relation/8997548",
+ "include_ways": [
+  91846024,
+  149597303,
+  149597304,
+  149642782,
+  149642783,
+  149654034,
+  149654052,
+  149654097,
+  149656370,
+  188890153,
+  320361793,
+  382353384,
+  382559223,
+  918188039,
+  918188040,
+  1233811627,
+  1480391846,
+  1480391847,
+  1480391848,
+  1480775244
+ ],
+ "osm_bbox": [
+  7.9818,
+  47.8189,
+  8.0472,
+  47.8725
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ac6e8db707345e560695c24c1d0ec5bc069a797f",
+  "cc": "DE",
+  "runs": 52,
+  "lifts": 20,
+  "rated": 0.981,
+  "skimap": "976",
+  "web": "https://www.feldberg-erlebnis.de/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

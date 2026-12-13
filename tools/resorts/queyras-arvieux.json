@@ -1,0 +1,45 @@
+{
+ "id": "queyras-arvieux",
+ "name": "Queyras - Arvieux",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/6346133",
+ "include_ways": [
+  241321626,
+  241321627,
+  243809832,
+  477331019,
+  1032873942,
+  1032873943
+ ],
+ "osm_bbox": [
+  6.7182,
+  44.7746,
+  6.7603,
+  44.7976
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "99713653576c6e645d010ccfb24c164d181019fa",
+  "cc": "FR",
+  "runs": 29,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "673",
+  "web": "https://lequeyras.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ }
+}

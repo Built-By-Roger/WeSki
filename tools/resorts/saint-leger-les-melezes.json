@@ -1,0 +1,45 @@
+{
+ "id": "saint-leger-les-melezes",
+ "name": "Domaine Skiable Saint-Léger-Les-Mélèzes",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/1137686932",
+ "include_ways": [
+  168180391,
+  168180392,
+  168206788,
+  277150883,
+  277150884,
+  277150887,
+  306828265,
+  487734585,
+  1033647298,
+  1033647300
+ ],
+ "osm_bbox": [
+  6.1922,
+  44.6327,
+  6.2398,
+  44.6588
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "6698c89c2806a980983573e5c336bb90c49143a2",
+  "cc": "FR",
+  "runs": 20,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "690",
+  "web": "https://www.champsaur-valgaudemar.com/hiver/ski-et-neige/les-stations/saint-leger-les-melezes"
+ },
+ "area_name": "Domaine Skiable Saint-Léger-Les-Mélèzes",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

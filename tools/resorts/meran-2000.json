@@ -1,0 +1,50 @@
+{
+ "id": "meran-2000",
+ "name": "Meran 2000",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/9480447",
+ "include_ways": [
+  25381519,
+  25382346,
+  25385387,
+  34481008,
+  61635496,
+  131794314,
+  199343558,
+  319167319,
+  1149441846,
+  1525528342
+ ],
+ "osm_bbox": [
+  11.2062,
+  46.6634,
+  11.3069,
+  46.6956
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "7a164e4c774d9a66c0d90f9c78b30c340c36ed0c",
+  "cc": "IT",
+  "runs": 19,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "2074",
+  "web": "https://www.meran2000.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Bergbahn Meran 2000 - Funivia Merano 2000"
+ ],
+ "isolated_notes": {
+  "Bergbahn Meran 2000 - Funivia Merano 2000": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 runs climb more than 12 m; lifts not joined to the rest of the map (isolated by rule): Bergbahn Meran 2000 - Funivia Merano 2000"
+}

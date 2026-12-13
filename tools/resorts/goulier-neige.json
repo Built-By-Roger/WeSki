@@ -1,0 +1,38 @@
+{
+ "id": "goulier-neige",
+ "name": "Goulier-Neige",
+ "region": "Ariège, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/4638681",
+ "include_ways": [
+  239808343,
+  239808344,
+  255393450,
+  255393454,
+  1014375859
+ ],
+ "osm_bbox": [
+  1.51,
+  42.7302,
+  1.5262,
+  42.7424
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "535d5286b8d9d759e97c4727467dd9ad3f1ec13b",
+  "cc": "FR",
+  "runs": 15,
+  "lifts": 5,
+  "rated": 0.867,
+  "skimap": "862",
+  "web": "https://www.goulier-neige.fr/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "val-formica",
+ "name": "Val Formica",
+ "region": "Vicenza, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "include_ways": [
+  329505017,
+  329505230,
+  772440649
+ ],
+ "osm_bbox": [
+  11.3933,
+  45.9659,
+  11.4101,
+  45.9755
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "cdd1b6a86dc0e582ce6722d21625719abaac940f",
+  "cc": "IT",
+  "runs": 6,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "13784",
+  "web": "https://www.valformica.it/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

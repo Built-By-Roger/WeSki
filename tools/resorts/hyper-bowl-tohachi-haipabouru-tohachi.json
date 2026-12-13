@@ -1,0 +1,40 @@
+{
+ "id": "hyper-bowl-tohachi-haipabouru-tohachi",
+ "name": "ハイパーボウル東鉢, Hyper Bowl Tohachi, ハイパーボウル東鉢), Haipābouru tōhachi",
+ "region": "Hyogo Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/952183491",
+ "include_ways": [
+  449166522,
+  452147352,
+  452147353,
+  452147354
+ ],
+ "osm_bbox": [
+  134.5491,
+  35.383,
+  134.573,
+  35.3958
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "29f4f90cf65f355ffd3042ececd70bfe515a6d88",
+  "cc": "JP",
+  "runs": 6,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1736",
+  "web": "https://www.tohachi.jp/"
+ },
+ "area_name": "ハイパーボウル東鉢",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

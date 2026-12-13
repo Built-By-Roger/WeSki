@@ -1,0 +1,40 @@
+{
+ "id": "nebelhorn",
+ "name": "Skigebiet Nebelhorn",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "relation/18841440",
+ "include_ways": [
+  25204653,
+  27851890,
+  27851911,
+  30254115,
+  60453481,
+  60453483,
+  328037136
+ ],
+ "osm_bbox": [
+  10.2818,
+  47.4021,
+  10.3521,
+  47.4245
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "a4ab6152ad856758bbac95daa5cf3fdd077aea0f",
+  "cc": "DE",
+  "runs": 17,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

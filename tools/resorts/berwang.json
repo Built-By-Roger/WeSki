@@ -1,0 +1,59 @@
+{
+ "id": "berwang",
+ "name": "Berwang",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/7723005",
+ "include_ways": [
+  29044207,
+  29044208,
+  29044211,
+  30012765,
+  30087135,
+  30087155,
+  48470846,
+  125745584,
+  155050124,
+  338900768,
+  370531247,
+  370531248,
+  740374954,
+  750694545,
+  842254185
+ ],
+ "osm_bbox": [
+  10.7124,
+  47.3946,
+  10.7918,
+  47.4528
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "aa79e16f72e34c1d745bcdd0ef78760eeb41b33f",
+  "cc": "AT",
+  "runs": 65,
+  "lifts": 15,
+  "rated": 1.0,
+  "skimap": "17164",
+  "web": "https://www.berwang.tirol"
+ },
+ "area_name": "Berwang",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Karlift",
+  "Magic carpet: does not climb"
+ ],
+ "isolated_notes": {
+  "Karlift": "rule: not joined to the rest of the lifts on the map",
+  "Magic carpet: does not climb": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 lift ends cut off: Magic carpet: does not climb; 6 runs drawn twice"
+}

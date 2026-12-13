@@ -1,0 +1,49 @@
+{
+ "id": "venet",
+ "name": "Venet",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/4040646",
+ "include_ways": [
+  29445752,
+  29445990,
+  29446480,
+  29446482,
+  131115508,
+  155141607,
+  303431524
+ ],
+ "osm_bbox": [
+  10.5752,
+  47.1221,
+  10.6431,
+  47.1715
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "923cbc11a5682a2722026757ae291a64c7774928",
+  "cc": "AT",
+  "runs": 20,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "12354",
+  "web": "https://www.venet.at/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Riefenlift",
+  "Venetbahn"
+ ],
+ "isolated_notes": {
+  "Riefenlift": "rule: not joined to the rest of the lifts on the map",
+  "Venetbahn": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 14 of 17 run pieces reachable from a lift; 3 runs no lift reaches; 3 dead-end runs; lifts not joined to the rest of the map (isolated by rule): Venetbahn"
+}
