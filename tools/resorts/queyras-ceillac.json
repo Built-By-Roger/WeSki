@@ -1,0 +1,45 @@
+{
+ "id": "queyras-ceillac",
+ "name": "Queyras - Ceillac",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/6352206",
+ "include_ways": [
+  191597178,
+  191609714,
+  191611679,
+  191611680,
+  251669076,
+  1032873938
+ ],
+ "osm_bbox": [
+  6.768,
+  44.6128,
+  6.8321,
+  44.6778
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "b7833ccfbf2f1d33ea1771f80296d89830bc2d6d",
+  "cc": "FR",
+  "runs": 34,
+  "lifts": 6,
+  "rated": 0.971,
+  "skimap": "674",
+  "web": "https://ceillac.fr/hiver/le-ski-alpin/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Tourres"
+ ],
+ "isolated_notes": {
+  "Tourres": "rule: not joined to the rest of the lifts on the map"
+ }
+}
