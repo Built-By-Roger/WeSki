@@ -288,7 +288,8 @@ app launch together).
    (Season and Crew as yearly subscriptions). Create a notification destination for
    `https://<domain>/api/paddle/webhook` with the events `transaction.completed`, `subscription.created`,
    `subscription.updated`, `subscription.canceled`, `adjustment.created`, `adjustment.updated`. Put its secret in Cloudflare as `PADDLE_WEBHOOK_SECRET`. Send
-   Claude the client-side token and the four price ids (these are not secret). Test in Paddle's sandbox first.
+   Claude the client-side token and the four price ids (these are not secret). Test in Paddle's sandbox first: the test site
+   uses it ("Test site" in `docs/DEVELOPMENT_PROCESS.md`).
 5. Have a lawyer read the terms and privacy policy once (optional but recommended; Claude drafted them; they are
    not legal advice). Decide the governing-law state.
 6. The daily email of map-mistake reports needs nothing to set up: it uses the sign-in mail account (Resend, step 3)
