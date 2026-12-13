@@ -73,6 +73,44 @@
     "label": "European emergency number (also mountain rescue)",
     "tel": "112"
    }
+  ],
+  "PL": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "SK": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "AU": [
+   {
+    "phone": "000",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "000"
+   }
+  ],
+  "CN": [
+   {
+    "phone": "120",
+    "label": "Ambulance",
+    "tel": "120"
+   },
+   {
+    "phone": "110",
+    "label": "Police",
+    "tel": "110"
+   },
+   {
+    "phone": "119",
+    "label": "Fire",
+    "tel": "119"
+   }
   ]
  },
  "resorts": {
@@ -246,6 +284,10 @@
   "beech-mountain": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "beidahu": {
+   "country": "CN",
+   "checked": "2026-12-13"
   },
   "belle-neige": {
    "country": "CA",
@@ -701,6 +743,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "falls-creek": {
+   "country": "AU",
+   "checked": "2026-12-13"
+  },
   "fernie-alpine": {
    "country": "CA",
    "phone": "250.423.2426",
@@ -894,6 +940,10 @@
    "source": "https://www.jacksonhole.com/contact",
    "checked": "2026-11-23"
   },
+  "javorinka": {
+   "country": "SK",
+   "checked": "2026-12-13"
+  },
   "jay-peak": {
    "country": "US",
    "phone": "802-327-2187",
@@ -913,6 +963,10 @@
    "label": "Ski patrol",
    "source": "https://www.junemountain.com/mountain-information/safety-and-conduct",
    "checked": "2026-11-24"
+  },
+  "karpacz-arena": {
+   "country": "PL",
+   "checked": "2026-12-13"
   },
   "kelly-canyon": {
    "country": "US",
@@ -1582,6 +1636,10 @@
   "red-river": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "resort-xinjiang-uyghur-6230ab": {
+   "country": "CN",
+   "checked": "2026-12-13"
   },
   "revelstoke-mountain": {
    "country": "CA",
