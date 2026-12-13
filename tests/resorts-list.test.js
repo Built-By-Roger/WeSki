@@ -17,12 +17,15 @@ describe('the start-screen mountain list', () => {
 
   it('has no two built mountains with the same name or the same summit', () => {
     const norm = (s) => s.toLowerCase().replace(/^(mont|mount|mt\.?)\s+/, '').replace(/[^\p{L}\p{N}]/gu, '');
+    // collect, then check once: one expect per pair took over 5 s on CI with 880 mountains
+    const clashes = [];
     for (let i = 0; i < built.length; i++) {
       for (let j = i + 1; j < built.length; j++) {
         const a = built[i], b = built[j];
-        expect(norm(a.name) === norm(b.name) && a.region === b.region, `${a.id} and ${b.id} share a name`).toBe(false);
-        expect(km(a, b) < 0.5, `${a.id} and ${b.id} share a summit`).toBe(false);
+        if (norm(a.name) === norm(b.name) && a.region === b.region) clashes.push(`${a.id} and ${b.id} share a name`);
+        if (km(a, b) < 0.5) clashes.push(`${a.id} and ${b.id} share a summit`);
       }
     }
+    expect(clashes).toEqual([]);
   });
 });

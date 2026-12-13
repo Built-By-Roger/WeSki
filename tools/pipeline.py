@@ -308,7 +308,7 @@ def resolve_outline(rid, cfg, osm, notes):
     open(path, "a").write("\n")
 
 
-TERRAIN_NAMES = {"1m": "1 m lidar", "10m": "10 m national model", "30m": "30 m", "other": "other"}
+TERRAIN_NAMES = {"1m": "1 m lidar", "10m": "10 m national model", "30m": "30 m", "90m": "90 m (Copernicus GLO-90, where GLO-30 is withheld)", "other": "other"}
 
 
 def terrain_shares(out):

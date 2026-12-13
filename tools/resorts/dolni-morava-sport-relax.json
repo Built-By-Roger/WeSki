@@ -1,0 +1,45 @@
+{
+ "id": "dolni-morava-sport-relax",
+ "name": "Dolní Morava sport & relax resort",
+ "region": "Pardubice, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "way/1011031764",
+ "include_ways": [
+  28583998,
+  93387892,
+  260110840,
+  313965729,
+  313965733,
+  313965734,
+  1011031758,
+  1016900827,
+  1550299437,
+  1557310158
+ ],
+ "osm_bbox": [
+  16.8041,
+  50.1386,
+  16.8426,
+  50.1573
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d8134015c7eea81df6b101bc8f1622fec3e206f0",
+  "cc": "CZ",
+  "runs": 22,
+  "lifts": 10,
+  "rated": 0.955,
+  "skimap": "12243",
+  "web": "https://www.dolnimorava.cz/en/ski-slopes-and-chairlifts"
+ },
+ "area_name": "Dolní Morava sport & relax resort",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "itsukamachi",
+ "name": "五日町スキー場, Itsukamachi",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1040111000",
+ "include_ways": [
+  627187323,
+  627187326,
+  627187328,
+  627187329
+ ],
+ "osm_bbox": [
+  138.878,
+  37.1168,
+  138.9024,
+  37.1303
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "f48ce480d8886016c8c5152238488ba80d32aa68",
+  "cc": "JP",
+  "runs": 7,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1487",
+  "web": "http://www.itsukamachi.jp/"
+ },
+ "area_name": "五日町スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift, Lift"
+}

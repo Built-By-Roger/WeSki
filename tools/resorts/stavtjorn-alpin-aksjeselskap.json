@@ -1,0 +1,36 @@
+{
+ "id": "stavtjorn-alpin-aksjeselskap",
+ "name": "Stavtjorn Alpin Aksjeselskap",
+ "region": "Rogaland, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "include_ways": [
+  48428947,
+  156887599,
+  156887600,
+  156887601
+ ],
+ "osm_bbox": [
+  6.3374,
+  58.6935,
+  6.3708,
+  58.7026
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "21eb7dd6ddaebb4b38293d171ded8ec34cd051f7",
+  "cc": "NO",
+  "runs": 11,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "14315",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

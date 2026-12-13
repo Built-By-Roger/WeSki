@@ -1,0 +1,39 @@
+{
+ "id": "sotwiny-arena",
+ "name": "Słotwiny Arena",
+ "region": "Lesser Poland Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "way/1011845654",
+ "include_ways": [
+  333391136,
+  661035090,
+  1024309360,
+  1472095647
+ ],
+ "osm_bbox": [
+  20.9203,
+  49.4237,
+  20.9435,
+  49.4379
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "5bf24db989106f3eac5533e9e82b082a2edc473e",
+  "cc": "PL",
+  "runs": 16,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "12492",
+  "web": "https://slotwinyarena.pl/"
+ },
+ "area_name": "Słotwiny Arena",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -550,7 +550,7 @@ export default {
   1490: "Difficoltà aumentata: più ripida della sua classificazione su OpenStreetMap",
   1491: "Difficoltà non ancora verificata con l’elenco del comprensorio",
   1492: "Le difficoltà delle piste non sono ancora verificate con l’elenco del comprensorio: provengono da OpenStreetMap. La segnaletica in montagna ha sempre la precedenza.",
-  1493: "Terreno meno dettagliato per questa montagna (30 m): i pendii in 3D sembrano più dolci di quanto siano.",
+  1493: "Terreno meno dettagliato per questa montagna: i pendii in 3D sembrano più dolci di quanto siano.",
   1494: "Cancella il testo",
   1500: "1 giornata di sci salvata: sbloccala con un pass",
   1501: "{0} giornate di sci salvate: sbloccale con un pass",

@@ -1,0 +1,23 @@
+{
+ "id": "las-araucarias-formerly-llaima",
+ "reachable": [
+  11,
+  11
+ ],
+ "auto_joins": 1,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [-71.8043, -38.6918, -71.778, -38.683] to [-71.8101, -38.702, -71.7722, -38.6764]"
+ ],
+ "seconds": 25,
+ "failed": null,
+ "built": "2026-12-13"
+}

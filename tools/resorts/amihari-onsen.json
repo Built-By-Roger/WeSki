@@ -1,0 +1,46 @@
+{
+ "id": "amihari-onsen",
+ "name": "網張温泉スキー場, Amihari Onsen",
+ "region": "Iwate Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/678520467",
+ "include_ways": [
+  519079942,
+  519079943,
+  519079944,
+  519079945,
+  737877696
+ ],
+ "osm_bbox": [
+  140.9269,
+  39.8124,
+  140.9432,
+  39.8432
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "1f9e24e6c637609b0f42742006ebff26ecf75b2d",
+  "cc": "JP",
+  "runs": 11,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "13372",
+  "web": "https://qkamura.or.jp/iwate/ski/"
+ },
+ "area_name": "網張温泉スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

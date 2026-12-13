@@ -1,0 +1,38 @@
+{
+ "id": "minenohara-kogen",
+ "name": "峰の原高原スキー場, Minenohara Kogen",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1257427792",
+ "include_ways": [
+  502981085,
+  502981087,
+  502981088
+ ],
+ "osm_bbox": [
+  138.3445,
+  36.5502,
+  138.3638,
+  36.567
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "cd9704b0bb7823ab0f09f504fa3a55882f176624",
+  "cc": "JP",
+  "runs": 9,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1632",
+  "web": "https://minenoharakogen.com/"
+ },
+ "area_name": "峰の原高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

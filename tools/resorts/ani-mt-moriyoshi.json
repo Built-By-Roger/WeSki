@@ -1,0 +1,39 @@
+{
+ "id": "ani-mt-moriyoshi",
+ "name": "森吉山阿仁スキー場, Ani (Mt. Moriyoshi)",
+ "region": "Akita Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201573953",
+ "include_ways": [
+  302252847,
+  302252848,
+  302252849,
+  1128210996
+ ],
+ "osm_bbox": [
+  140.4866,
+  39.951,
+  140.5261,
+  39.9799
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "04b3594468a4346d8b19312d82a580af3d3d95e1",
+  "cc": "JP",
+  "runs": 16,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1378",
+  "web": "https://www.aniski.jp/ski/"
+ },
+ "area_name": "森吉山阿仁スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

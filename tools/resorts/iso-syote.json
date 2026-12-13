@@ -1,0 +1,40 @@
+{
+ "id": "iso-syote",
+ "name": "Iso-Syote",
+ "region": "Northern Ostrobothnia, Finland",
+ "tz": "Europe/Helsinki",
+ "auto": true,
+ "include_ways": [
+  32563020,
+  32563021,
+  32563023,
+  32563025,
+  32563026,
+  116017806,
+  263360935,
+  263360938
+ ],
+ "osm_bbox": [
+  27.5989,
+  65.6221,
+  27.6352,
+  65.6345
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "df37f87edf9ce2bd10bcf4c532ac709171b9394c",
+  "cc": "FI",
+  "runs": 16,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "14292",
+  "web": "https://www.isosyote.fi/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
