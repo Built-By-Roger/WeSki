@@ -34,6 +34,11 @@
   "runs": 63,
   "lifts": 21
  },
+ "adelboden-tschentenalp": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 5
+ },
  "adneram-skitrekk": {
   "made": "2026-12-13",
   "runs": 1,
@@ -769,6 +774,11 @@
   "runs": 1,
   "lifts": 3
  },
+ "charmey": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "cherry-peak": {
   "made": "2026-12-13",
   "runs": 41,
@@ -817,6 +827,11 @@
  "coffee-mill": {
   "made": "2026-12-13",
   "runs": 14,
+  "lifts": 3
+ },
+ "col-de-marcieu": {
+  "made": "2026-12-13",
+  "runs": 3,
   "lifts": 3
  },
  "cooper": {
@@ -878,6 +893,11 @@
   "made": "2026-11-25",
   "runs": 53,
   "lifts": 8
+ },
+ "crystal-ridge-rock-snowpark": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 6
  },
  "cypress-mountain": {
   "made": "2026-11-25",
@@ -1063,6 +1083,11 @@
   "made": "2026-11-25",
   "runs": 133,
   "lifts": 10
+ },
+ "fideriser-heuberge": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "fjatervalen": {
   "made": "2026-12-13",

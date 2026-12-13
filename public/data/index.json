@@ -148,6 +148,27 @@
   ]
  },
  {
+  "id": "adelboden-tschentenalp",
+  "name": "Adelboden - TschentenAlp",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.49832,
+  "lon": 7.54464,
+  "baseLat": 46.4929,
+  "baseLon": 7.55768,
+  "top": 1955,
+  "base": 1363,
+  "trails": 2,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 430673,
+  "checked": false,
+  "ext": [
+   2548,
+   2744
+  ]
+ },
+ {
   "id": "adneram-skitrekk",
   "name": "\u00c5dneram Skitrekk",
   "region": "Agder, Norway",
@@ -692,7 +713,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1118,7 +1139,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1969,7 +1990,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2583,7 +2604,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2604,7 +2625,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3277,6 +3298,27 @@
   ]
  },
  {
+  "id": "charmey",
+  "name": "Charmey",
+  "region": "Fribourg, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.62641,
+  "lon": 7.20773,
+  "baseLat": 46.61862,
+  "baseLon": 7.1689,
+  "top": 1621,
+  "base": 871,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 542918,
+  "checked": false,
+  "ext": [
+   5124,
+   3318
+  ]
+ },
+ {
   "id": "cherry-peak",
   "name": "Cherry Peak",
   "region": "Utah, USA",
@@ -3486,6 +3528,27 @@
   "ext": [
    1610,
    1750
+  ]
+ },
+ {
+  "id": "col-de-marcieu",
+  "name": "Col de Marcieu",
+  "region": "Is\u00e8re, France",
+  "tz": "Europe/Paris",
+  "lat": 45.35758,
+  "lon": 5.90926,
+  "baseLat": 45.35964,
+  "baseLon": 5.91992,
+  "top": 1271,
+  "base": 1022,
+  "trails": 3,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 156419,
+  "checked": false,
+  "ext": [
+   1834,
+   1288
   ]
  },
  {
@@ -3741,6 +3804,27 @@
   "ext": [
    1960,
    2240
+  ]
+ },
+ {
+  "id": "crystal-ridge-rock-snowpark",
+  "name": "Crystal Ridge (Rock Snowpark)",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 42.92032,
+  "lon": -88.01789,
+  "baseLat": 42.92307,
+  "baseLon": -88.01759,
+  "top": 280,
+  "base": 214,
+  "trails": 9,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 167673,
+  "checked": false,
+  "ext": [
+   1190,
+   1288
   ]
  },
  {
@@ -4537,6 +4621,27 @@
   ]
  },
  {
+  "id": "fideriser-heuberge",
+  "name": "Fideriser Heuberge",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.87113,
+  "lon": 9.71152,
+  "baseLat": 46.86654,
+  "baseLon": 9.73132,
+  "top": 2354,
+  "base": 1952,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 183493,
+  "checked": false,
+  "ext": [
+   3388,
+   2030
+  ]
+ },
+ {
   "id": "fjatervalen",
   "name": "Fj\u00e4terv\u00e5len",
   "region": "Dalarna, Sweden",
@@ -5169,7 +5274,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -5362,7 +5467,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -5748,7 +5853,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -9296,7 +9401,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -11645,7 +11750,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -13343,7 +13448,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -16808,7 +16913,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

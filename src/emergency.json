@@ -654,6 +654,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "adelboden-tschentenalp": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "adneram-skitrekk": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -1345,6 +1349,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "charmey": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "cherry-peak": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1383,6 +1391,10 @@
   },
   "coffee-mill": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "col-de-marcieu": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "cooper": {
@@ -1453,6 +1465,10 @@
    "label": "Ski patrol",
    "source": "https://crystalmountain.com/safety",
    "checked": "2026-11-24"
+  },
+  "crystal-ridge-rock-snowpark": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "cypress-mountain": {
    "country": "CA",
@@ -1613,6 +1629,10 @@
    "label": "Fernie Patrol / Dispatch",
    "source": "https://skimap.org/skimaps/view/41906",
    "checked": "2026-11-24"
+  },
+  "fideriser-heuberge": {
+   "country": "CH",
+   "checked": "2026-12-13"
   },
   "fjatervalen": {
    "country": "SE",

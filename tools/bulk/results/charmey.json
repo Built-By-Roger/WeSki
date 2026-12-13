@@ -1,0 +1,24 @@
+{
+ "id": "charmey",
+ "reachable": [
+  8,
+  8
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/9363438 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [7.165, 46.6159, 7.2238, 46.6419] to [7.1584, 46.6106, 7.2343, 46.6467]"
+ ],
+ "seconds": 63,
+ "failed": null,
+ "built": "2026-12-13"
+}

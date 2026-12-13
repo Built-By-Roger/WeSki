@@ -1,0 +1,45 @@
+{
+ "id": "adelboden-tschentenalp",
+ "name": "Adelboden - TschentenAlp",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/665125669",
+ "include_ways": [
+  35037933,
+  332344835,
+  332345122,
+  530292701
+ ],
+ "osm_bbox": [
+  7.5368,
+  46.4893,
+  7.565,
+  46.5116
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "ef59c0bc1bbda822afb8e7d0ee4d1e5cf79f32f1",
+  "cc": "CH",
+  "runs": 7,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "17213",
+  "web": "https://tschentenalp.ch/ski-und-snowboard/"
+ },
+ "area_name": "Adelboden - TschentenAlp",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Kleinskilift Norro"
+ ],
+ "isolated_notes": {
+  "Kleinskilift Norro": "rule: not joined to the rest of the lifts on the map"
+ }
+}

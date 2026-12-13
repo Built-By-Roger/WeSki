@@ -1,0 +1,41 @@
+{
+ "id": "brambruesch",
+ "name": "Brambrüesch",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9053169",
+ "include_ways": [
+  31129750,
+  31129838,
+  94387306,
+  94387308
+ ],
+ "osm_bbox": [
+  9.4916,
+  46.8019,
+  9.5297,
+  46.85
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "dcc09d80b8e54996b2b0992ae12be842cab4be40",
+  "cc": "CH",
+  "runs": 7,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "3801",
+  "web": "https://www.churbergbahnen.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Chur - Känzeli"
+ ],
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "yangji-pine",
+ "name": "양지파인리조트, Yangji Pine",
+ "region": "Kyeongki-Do, South Korea",
+ "tz": "Asia/Seoul",
+ "auto": true,
+ "area_osm": "way/902507962",
+ "include_ways": [
+  535722637,
+  535722642,
+  535722643,
+  535722645
+ ],
+ "osm_bbox": [
+  127.2896,
+  37.2053,
+  127.3061,
+  37.2178
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "171bcd83c4ef2f22869ec8b89eb22cc7e1703219",
+  "cc": "KR",
+  "runs": 5,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "12891",
+  "web": "https://www.pineresort.com/"
+ },
+ "area_name": "양지파인리조트",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}
