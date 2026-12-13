@@ -1,0 +1,58 @@
+{
+ "id": "tainai-and-snowboard",
+ "name": "胎内スキー場, Tainai Ski and Snowboard area",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1208479993",
+ "include_ways": [
+  627274582,
+  627274583,
+  627274597,
+  627274598,
+  627274600,
+  627274601,
+  627274602,
+  627274603
+ ],
+ "osm_bbox": [
+  139.4918,
+  37.9865,
+  139.5165,
+  38.019
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "0b358ae2acd74e4357a813f2d85abaedb0e2e096",
+  "cc": "JP",
+  "runs": 15,
+  "lifts": 8,
+  "rated": 0.933,
+  "skimap": "1498",
+  "web": "https://www.tainairesort.jp/"
+ },
+ "area_name": "胎内スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Kazakُra Kōgen No. 1 Pair Lift",
+  "Kazekura Pair Lift",
+  "Lift",
+  "Ogurasawa Pair Lift",
+  "Rabbit Pair Lift"
+ ],
+ "isolated_notes": {
+  "Kazakُra Kōgen No. 1 Pair Lift": "rule: not joined to the rest of the lifts on the map",
+  "Kazekura Pair Lift": "rule: not joined to the rest of the lifts on the map",
+  "Lift": "rule: not joined to the rest of the lifts on the map",
+  "Ogurasawa Pair Lift": "rule: not joined to the rest of the lifts on the map",
+  "Rabbit Pair Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Kazekura Pair Lift, Ogurasawa Pair Lift, Rabbit Pair Lift, Kazakُra Kōgen No. 1 Pair Lift, Lift"
+}

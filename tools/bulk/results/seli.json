@@ -1,0 +1,24 @@
+{
+ "id": "seli",
+ "reachable": [
+  16,
+  16
+ ],
+ "auto_joins": 4,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/3919332 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [22.001, 40.5177, 22.0167, 40.5459] to [21.9895, 40.5132, 22.0234, 40.5504]"
+ ],
+ "seconds": 34,
+ "failed": null,
+ "built": "2026-12-13"
+}

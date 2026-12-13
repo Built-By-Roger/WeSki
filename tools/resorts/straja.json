@@ -1,0 +1,51 @@
+{
+ "id": "straja",
+ "name": "Straja",
+ "region": "Hunedoara, RO",
+ "tz": "Europe/Bucharest",
+ "auto": true,
+ "area_osm": "way/262401139",
+ "include_ways": [
+  75839794,
+  278714066,
+  307502146,
+  307502148,
+  307502149,
+  307502161,
+  307502163,
+  761558748,
+  761558750,
+  1034707171
+ ],
+ "osm_bbox": [
+  23.2123,
+  45.301,
+  23.2704,
+  45.3418
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d117862bc389fdc72379c802b6af26db23d046e5",
+  "cc": "RO",
+  "runs": 23,
+  "lifts": 10,
+  "rated": 0.957,
+  "skimap": "1893",
+  "web": "https://skistraja.ro/"
+ },
+ "area_name": "Straja",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Telescaun Baloo"
+ ],
+ "isolated_notes": {
+  "Telescaun Baloo": "rule: not joined to the rest of the lifts on the map"
+ }
+}

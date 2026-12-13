@@ -1,0 +1,43 @@
+{
+ "id": "corralco",
+ "name": "Corralco",
+ "region": "De La Araucania, Chile",
+ "tz": "America/Santiago",
+ "auto": true,
+ "area_osm": "way/1412281678",
+ "include_ways": [
+  258959905,
+  258962266,
+  258962389,
+  367101531,
+  367101534,
+  679847387,
+  1412091341,
+  1538509817
+ ],
+ "osm_bbox": [
+  -71.5868,
+  -38.422,
+  -71.5416,
+  -38.3735
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "9aee4431102b1627a8858024851c278685391aca",
+  "cc": "CL",
+  "runs": 33,
+  "lifts": 8,
+  "rated": 0.939,
+  "skimap": "1156",
+  "web": "https://corralco.com/eng/19/Montana/"
+ },
+ "area_name": "Corralco",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
