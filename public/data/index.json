@@ -232,6 +232,27 @@
   ]
  },
  {
+  "id": "andes-tower-hills",
+  "name": "Andes Tower Hills",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 45.84867,
+  "lon": -95.62882,
+  "baseLat": 45.85039,
+  "baseLon": -95.63537,
+  "top": 493,
+  "base": 428,
+  "trails": 16,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 189464,
+  "checked": false,
+  "ext": [
+   1568,
+   1260
+  ]
+ },
+ {
   "id": "angel-fire",
   "name": "Angel Fire",
   "region": "New Mexico, USA",
@@ -1582,6 +1603,27 @@
   ]
  },
  {
+  "id": "bruce-mound-winter-sports",
+  "name": "Bruce Mound Winter Sports Area",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 44.44447,
+  "lon": -90.79068,
+  "baseLat": 44.44555,
+  "baseLon": -90.78597,
+  "top": 402,
+  "base": 310,
+  "trails": 12,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 163682,
+  "checked": false,
+  "ext": [
+   1582,
+   1428
+  ]
+ },
+ {
   "id": "brule",
   "name": "Ski Brule",
   "region": "Michigan, USA",
@@ -1642,6 +1684,28 @@
   "ext": [
    1400,
    1862
+  ]
+ },
+ {
+  "id": "bublava",
+  "name": "Bublava",
+  "region": "Karlovy Vary, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.36743,
+  "lon": 12.51152,
+  "baseLat": 50.37112,
+  "baseLon": 12.52132,
+  "top": 809,
+  "base": 623,
+  "trails": 7,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 195019,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2002,
+   1358
   ]
  },
  {
@@ -2107,6 +2171,28 @@
   "ext": [
    1680,
    2114
+  ]
+ },
+ {
+  "id": "centrum-drozdovo",
+  "name": "Ski centrum Drozdovo",
+  "region": "Banska Bystrica, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 48.42447,
+  "lon": 18.54846,
+  "baseLat": 48.42805,
+  "baseLon": 18.55372,
+  "top": 771,
+  "base": 657,
+  "trails": 4,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 129953,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1386,
+   1512
   ]
  },
  {
@@ -2680,6 +2766,27 @@
   ]
  },
  {
+  "id": "detroit-mountain",
+  "name": "Detroit Mountain",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 46.81605,
+  "lon": -95.7835,
+  "baseLat": 46.8163,
+  "baseLon": -95.78701,
+  "top": 499,
+  "base": 439,
+  "trails": 16,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 186069,
+  "checked": false,
+  "ext": [
+   1400,
+   1442
+  ]
+ },
+ {
   "id": "devil-s-head",
   "name": "Devil's Head",
   "region": "Wisconsin, USA",
@@ -2931,6 +3038,27 @@
   "ext": [
    2702,
    2184
+  ]
+ },
+ {
+  "id": "fairview-hill",
+  "name": "Fairview Ski Hill",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 55.9947,
+  "lon": -118.61175,
+  "baseLat": 55.9925,
+  "baseLon": -118.60089,
+  "top": 587,
+  "base": 433,
+  "trails": 15,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 175727,
+  "checked": false,
+  "ext": [
+   1610,
+   1736
   ]
  },
  {
@@ -3695,6 +3823,27 @@
   ]
  },
  {
+  "id": "huff-hills",
+  "name": "Huff Hills",
+  "region": "North Dakota, USA",
+  "tz": "America/North_Dakota/New_Salem",
+  "lat": 46.6231,
+  "lon": -100.72927,
+  "baseLat": 46.62679,
+  "baseLon": -100.72372,
+  "top": 668,
+  "base": 569,
+  "trails": 18,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 162980,
+  "checked": false,
+  "ext": [
+   1456,
+   1442
+  ]
+ },
+ {
   "id": "hunter-mountain",
   "name": "Hunter Mountain",
   "region": "New York, USA",
@@ -3797,6 +3946,50 @@
   "ext": [
    6972,
    5138
+  ]
+ },
+ {
+  "id": "jasenska-dolina",
+  "name": "Jasensk\u00e1 dolina",
+  "region": "Zilina, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.00646,
+  "lon": 19.01001,
+  "baseLat": 49.01214,
+  "baseLon": 19.00939,
+  "top": 682,
+  "base": 545,
+  "trails": 0,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 208100,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2338,
+   1694
+  ]
+ },
+ {
+  "id": "jasna-low-tatras",
+  "name": "Jasna Low Tatras",
+  "region": "Banska Bystrica, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 48.94379,
+  "lon": 19.59034,
+  "baseLat": 48.97984,
+  "baseLon": 19.59388,
+  "top": 2003,
+  "base": 944,
+  "trails": 42,
+  "lifts": 25,
+  "zones": true,
+  "bytes": 1433780,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3500,
+   7378
   ]
  },
  {
@@ -4096,6 +4289,28 @@
   "ext": [
    13431,
    22935
+  ]
+ },
+ {
+  "id": "kralicak",
+  "name": "Ski Kr\u00e1li\u010d\u00e1k",
+  "region": "Olomouc, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.16646,
+  "lon": 16.88308,
+  "baseLat": 50.17718,
+  "baseLon": 16.90826,
+  "top": 1011,
+  "base": 624,
+  "trails": 6,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 312192,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2758,
+   2968
   ]
  },
  {
@@ -4753,6 +4968,27 @@
   ]
  },
  {
+  "id": "madarao-kogen-mountain",
+  "name": "\u6591\u5c3e\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Madarao Kogen Mountain",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.8413,
+  "lon": 138.27517,
+  "baseLat": 36.85142,
+  "baseLon": 138.28486,
+  "top": 1341,
+  "base": 918,
+  "trails": 30,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 426047,
+  "checked": false,
+  "ext": [
+   2660,
+   2464
+  ]
+ },
+ {
   "id": "madawaska-mountain",
   "name": "Madawaska Mountain",
   "region": "Ontario, Canada",
@@ -4925,6 +5161,28 @@
   ]
  },
  {
+  "id": "martinske-hole-zilina-065bb4",
+  "name": "Martinsk\u00e9 Hole",
+  "region": "Zilina, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.0918,
+  "lon": 18.81535,
+  "baseLat": 49.0968,
+  "baseLon": 18.84161,
+  "top": 1452,
+  "base": 1151,
+  "trails": 9,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 274071,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2884,
+   1848
+  ]
+ },
+ {
   "id": "massanutten",
   "name": "Massanutten",
   "region": "Virginia, USA",
@@ -5032,6 +5290,27 @@
   ]
  },
  {
+  "id": "misery-mountain-hill",
+  "name": "Misery Mountain Ski Hill",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 56.21933,
+  "lon": -117.31269,
+  "baseLat": 56.2261,
+  "baseLon": -117.30211,
+  "top": 509,
+  "base": 339,
+  "trails": 30,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 218392,
+  "checked": false,
+  "ext": [
+   1736,
+   1778
+  ]
+ },
+ {
   "id": "mission-ridge",
   "name": "Mission Ridge",
   "region": "Washington, USA",
@@ -5134,6 +5413,27 @@
   "ext": [
    1974,
    1736
+  ]
+ },
+ {
+  "id": "mont-du-lac",
+  "name": "Mont du Lac",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 46.64823,
+  "lon": -92.28567,
+  "baseLat": 46.65179,
+  "baseLon": -92.28615,
+  "top": 280,
+  "base": 197,
+  "trails": 10,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 160659,
+  "checked": false,
+  "ext": [
+   1302,
+   1386
   ]
  },
  {
@@ -5515,6 +5815,28 @@
   ]
  },
  {
+  "id": "mount-cain-alpine-park",
+  "name": "Mount Cain Alpine Park",
+  "region": "British Columbia, Canada",
+  "tz": "America/Vancouver",
+  "lat": 50.22608,
+  "lon": -126.3367,
+  "baseLat": 50.21902,
+  "baseLon": -126.35321,
+  "top": 1612,
+  "base": 1190,
+  "trails": 20,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 255860,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2366,
+   1792
+  ]
+ },
+ {
   "id": "mount-gull",
   "name": "Mount Ski Gull",
   "region": "Minnesota, USA",
@@ -5769,6 +6091,27 @@
   ]
  },
  {
+  "id": "mount-zion",
+  "name": "Mount Zion",
+  "region": "Michigan, USA",
+  "tz": "America/Menominee",
+  "lat": 46.47648,
+  "lon": -90.1678,
+  "baseLat": 46.47411,
+  "baseLon": -90.16224,
+  "top": 525,
+  "base": 436,
+  "trails": 11,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 173095,
+  "checked": false,
+  "ext": [
+   1456,
+   1288
+  ]
+ },
+ {
   "id": "mountain-creek",
   "name": "Mountain Creek",
   "region": "New Jersey, USA",
@@ -5980,6 +6323,27 @@
   ]
  },
  {
+  "id": "mt-la-crosse",
+  "name": "Mt. La Crosse",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 43.73887,
+  "lon": -91.18225,
+  "baseLat": 43.74343,
+  "baseLon": -91.18322,
+  "top": 357,
+  "base": 227,
+  "trails": 19,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 183743,
+  "checked": false,
+  "ext": [
+   1540,
+   1470
+  ]
+ },
+ {
   "id": "mt-norquay",
   "name": "Mt Norquay",
   "region": "Alberta, Canada",
@@ -6086,6 +6450,28 @@
   "ext": [
    4102,
    2408
+  ]
+ },
+ {
+  "id": "nanshan",
+  "name": "\u5357\u5c71\u6ed1\u96ea\u573a, Nanshan",
+  "region": "Beijing, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.3247,
+  "lon": 116.85561,
+  "baseLat": 40.3328,
+  "baseLon": 116.85515,
+  "top": 254,
+  "base": 72,
+  "trails": 24,
+  "lifts": 23,
+  "zones": true,
+  "bytes": 240590,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1498,
+   2044
   ]
  },
  {
@@ -6233,6 +6619,27 @@
   "ext": [
    1526,
    1624
+  ]
+ },
+ {
+  "id": "nozawa-onsen",
+  "name": "\u91ce\u6ca2\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Nozawa Onsen",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.89799,
+  "lon": 138.48616,
+  "baseLat": 36.91534,
+  "baseLon": 138.44359,
+  "top": 1644,
+  "base": 562,
+  "trails": 39,
+  "lifts": 17,
+  "zones": false,
+  "bytes": 1145102,
+  "checked": false,
+  "ext": [
+   5390,
+   5138
   ]
  },
  {
@@ -6700,6 +7107,27 @@
   "ext": [
    1722,
    1736
+  ]
+ },
+ {
+  "id": "pippu-slopes-pippu-sukijo",
+  "name": "\u3074\u3063\u3077\u30b9\u30ad\u30fc\u5834, Pippu Ski Slopes, \u3074\u3063\u3077\u3059\u304d\u30fc\u3058\u3087\u3046, Pippu Suk\u012aj\u014d",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.93668,
+  "lon": 142.50716,
+  "baseLat": 43.93223,
+  "baseLon": 142.49527,
+  "top": 566,
+  "base": 245,
+  "trails": 11,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 207407,
+  "checked": false,
+  "ext": [
+   1988,
+   1750
   ]
  },
  {
@@ -7631,6 +8059,28 @@
   "ext": [
    1806,
    1946
+  ]
+ },
+ {
+  "id": "sipark-matraszentistvan",
+  "name": "S\u00edpark M\u00e1traszentistv\u00e1n",
+  "region": "Heves, HU",
+  "tz": "Europe/Budapest",
+  "lat": 47.92117,
+  "lon": 19.87034,
+  "baseLat": 47.92469,
+  "baseLon": 19.86654,
+  "top": 823,
+  "base": 679,
+  "trails": 9,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 187890,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1526,
+   1372
   ]
  },
  {
@@ -9195,6 +9645,28 @@
   "ext": [
    1736,
    1694
+  ]
+ },
+ {
+  "id": "trysil",
+  "name": "Trysil",
+  "region": "Innlandet, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 61.30885,
+  "lon": 12.1692,
+  "baseLat": 61.3281,
+  "baseLon": 12.2222,
+  "top": 1104,
+  "base": 408,
+  "trails": 80,
+  "lifts": 39,
+  "zones": true,
+  "bytes": 2173040,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6538,
+   5726
   ]
  },
  {

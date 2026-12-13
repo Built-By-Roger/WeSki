@@ -1,0 +1,42 @@
+{
+ "id": "mont-du-lac",
+ "name": "Mont du Lac",
+ "region": "Wisconsin, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/1314378058",
+ "include_ways": [
+  1154035755,
+  1154036264,
+  1341150849,
+  1364134675
+ ],
+ "osm_bbox": [
+  -92.2923,
+  46.6442,
+  -92.2754,
+  46.656
+ ],
+ "openskimap": {
+  "id": "048e2cb10f42a06f2ea5860611c0834554696e22",
+  "cc": "US",
+  "runs": 11,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "176",
+  "web": "https://www.mdlresort.com"
+ },
+ "area_name": "Mont du Lac",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ }
+}

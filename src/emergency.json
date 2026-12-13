@@ -542,6 +542,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "andes-tower-hills": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "angel-fire": {
    "country": "US",
    "checked": "2026-11-24"
@@ -872,6 +876,10 @@
    "source": "https://skimap.org/skimaps/view/39088",
    "checked": "2026-11-24"
   },
+  "bruce-mound-winter-sports": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "brule": {
    "country": "US",
    "checked": "2026-12-13"
@@ -887,6 +895,10 @@
   },
   "bryce": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "bublava": {
+   "country": "CZ",
    "checked": "2026-12-13"
   },
   "buck-hill": {
@@ -989,6 +1001,10 @@
   },
   "centre-vorlage": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "centrum-drozdovo": {
+   "country": "SK",
    "checked": "2026-12-13"
   },
   "chamrousse-isere-13e89a": {
@@ -1124,6 +1140,10 @@
    "source": "https://www.deervalley.com/explore-the-mountain/safety-and-conduct",
    "checked": "2026-11-23"
   },
+  "detroit-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "devil-s-head": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1173,6 +1193,10 @@
    "checked": "2026-12-13"
   },
   "fairmont-hot-springs": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "fairview-hill": {
    "country": "CA",
    "checked": "2026-12-13"
   },
@@ -1345,6 +1369,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "huff-hills": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "hunter-mountain": {
    "country": "US",
    "phone": "518-263-3800",
@@ -1376,6 +1404,14 @@
    "label": "Jackson Hole Ski Patrol (winter, emergencies only)",
    "source": "https://www.jacksonhole.com/contact",
    "checked": "2026-11-23"
+  },
+  "jasenska-dolina": {
+   "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "jasna-low-tatras": {
+   "country": "SK",
+   "checked": "2026-12-13"
   },
   "javorinka": {
    "country": "SK",
@@ -1453,6 +1489,10 @@
   "kitzski": {
    "country": "AT",
    "checked": "2026-11-24"
+  },
+  "kralicak": {
+   "country": "CZ",
+   "checked": "2026-12-13"
   },
   "la-clusaz": {
    "country": "FR",
@@ -1606,6 +1646,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "madarao-kogen-mountain": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "madawaska-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1646,6 +1690,10 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
+  "martinske-hole-zilina-065bb4": {
+   "country": "SK",
+   "checked": "2026-12-13"
+  },
   "massanutten": {
    "country": "US",
    "phone": "540-289-4925",
@@ -1667,6 +1715,10 @@
    "checked": "2026-12-13"
   },
   "medicine-lodge": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "misery-mountain-hill": {
    "country": "CA",
    "checked": "2026-12-13"
   },
@@ -1692,6 +1744,10 @@
   },
   "mont-cascades": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "mont-du-lac": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "mont-gabriel": {
@@ -1775,6 +1831,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "mount-cain-alpine-park": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mount-gull": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1832,6 +1892,10 @@
    "source": "https://skimap.org/skimaps/view/30655",
    "checked": "2026-11-23"
   },
+  "mount-zion": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "mountain-creek": {
    "country": "US",
    "phone": "973-864-8888",
@@ -1888,6 +1952,10 @@
    "source": "https://skimap.org/skimaps/view/49257",
    "checked": "2026-11-23"
   },
+  "mt-la-crosse": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "mt-norquay": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -1916,6 +1984,10 @@
    "source": "https://skinakiska.com/?p=5769",
    "note": "resort Emergency Line page: dial 1 (403) 591-7777 Ext. 7238 for ski patrol; found by web search (page not opened from the container)",
    "checked": "2026-11-24"
+  },
+  "nanshan": {
+   "country": "CN",
+   "checked": "2026-12-13"
   },
   "nashoba-valley": {
    "country": "US",
@@ -1947,6 +2019,10 @@
   },
   "norway-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "nozawa-onsen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "nub-s-nob": {
@@ -2067,6 +2143,10 @@
   },
   "pine-mountain-hill": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "pippu-slopes-pippu-sukijo": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "pizol": {
@@ -2282,6 +2362,10 @@
   },
   "sipapu-and-summer": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "sipark-matraszentistvan": {
+   "country": "HU",
    "checked": "2026-12-13"
   },
   "sir-sam-s": {
@@ -2663,6 +2747,10 @@
   },
   "trollhaugen": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "trysil": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "tussey-mountain": {

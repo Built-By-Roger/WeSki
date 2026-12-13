@@ -1,0 +1,42 @@
+{
+ "id": "mount-zion",
+ "name": "Mount Zion",
+ "region": "Michigan, USA",
+ "tz": "America/Menominee",
+ "auto": true,
+ "area_osm": "way/1560245613",
+ "include_ways": [
+  1218935295,
+  1218935296,
+  1218935298,
+  1218935299
+ ],
+ "osm_bbox": [
+  -90.1739,
+  46.4708,
+  -90.157,
+  46.4802
+ ],
+ "openskimap": {
+  "id": "b6af61d5aa1332a297fa0632483ddd666c329910",
+  "cc": "US",
+  "runs": 16,
+  "lifts": 4,
+  "rated": 0.938,
+  "skimap": "396",
+  "web": "https://www.gogebic.edu/community/mtzion.html"
+ },
+ "area_name": "Mount Zion Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tubing Tow"
+ ],
+ "isolated_notes": {
+  "Tubing Tow": "rule: tubing or sledding lift"
+ }
+}
