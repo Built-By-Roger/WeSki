@@ -1,0 +1,92 @@
+{
+ "id": "snow-space-salzburg",
+ "name": "Snow Space Salzburg",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/15072985",
+ "include_ways": [
+  22912867,
+  22912868,
+  22912870,
+  22912873,
+  22912882,
+  23149574,
+  23149613,
+  23149620,
+  23149642,
+  23149649,
+  23149659,
+  23149679,
+  23149709,
+  23659561,
+  23659562,
+  30745873,
+  49225040,
+  49225051,
+  49225057,
+  118144053,
+  120968513,
+  125064134,
+  143370523,
+  151643497,
+  151643500,
+  151643508,
+  151643577,
+  170144615,
+  199092958,
+  199093052,
+  199103987,
+  199103990,
+  253232925,
+  253232926,
+  256678210,
+  325933625,
+  325933626,
+  437944263,
+  445855262,
+  445855330,
+  449539136,
+  463742199,
+  810834059,
+  1077895653,
+  1551817347,
+  1551817348,
+  1558568450
+ ],
+ "osm_bbox": [
+  13.1902,
+  47.2966,
+  13.394,
+  47.3747
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ebc3833ff7fe9a3a6978c81bac56683ecae63cd2",
+  "cc": "AT",
+  "runs": 199,
+  "lifts": 47,
+  "rated": 0.995,
+  "skimap": "17193",
+  "web": "https://www.snow-space.com/"
+ },
+ "area_name": "Snow Space Salzburg",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Hahnbaumlift",
+  "Tellerlift Hetzenbichl",
+  "speedyjet"
+ ],
+ "isolated_notes": {
+  "Hahnbaumlift": "rule: not joined to the rest of the lifts on the map",
+  "Tellerlift Hetzenbichl": "rule: not joined to the rest of the lifts on the map",
+  "speedyjet": "rule: not joined to the rest of the lifts on the map"
+ }
+}

@@ -316,6 +316,27 @@
   ]
  },
  {
+  "id": "anzere",
+  "name": "Anz\u00e8re",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.3265,
+  "lon": 7.4019,
+  "baseLat": 46.29516,
+  "baseLon": 7.39492,
+  "top": 2412,
+  "base": 1548,
+  "trails": 40,
+  "lifts": 13,
+  "zones": true,
+  "bytes": 998242,
+  "checked": false,
+  "ext": [
+   5110,
+   5096
+  ]
+ },
+ {
   "id": "apache",
   "name": "Ski Apache",
   "region": "New Mexico, USA",
@@ -393,7 +414,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -690,7 +711,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -885,6 +906,28 @@
   "ext": [
    3164,
    3710
+  ]
+ },
+ {
+  "id": "belvedere-col-rodella-passo-pordoi",
+  "name": "Belvedere - Col Rodella - Passo Pordoi",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.50028,
+  "lon": 11.80775,
+  "baseLat": 46.47449,
+  "baseLon": 11.7467,
+  "top": 2857,
+  "base": 1415,
+  "trails": 32,
+  "lifts": 21,
+  "zones": true,
+  "bytes": 1450417,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7224,
+   6146
   ]
  },
  {
@@ -1280,7 +1323,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1784,7 +1827,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1805,7 +1848,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -2818,7 +2861,7 @@
   "trails": 9,
   "lifts": 4,
   "zones": false,
-  "bytes": 151480,
+  "bytes": 133219,
   "checked": false,
   "ext": [
    1288,
@@ -3346,7 +3389,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3410,7 +3453,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -3537,7 +3580,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -4264,6 +4307,28 @@
   "ext": [
    13431,
    22935
+  ]
+ },
+ {
+  "id": "kronplatz-plan-de-corones-kronplatz-plan",
+  "name": "Kronplatz - Plan de Corones, Kronplatz, Plan de Corones",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.73942,
+  "lon": 11.95983,
+  "baseLat": 46.79024,
+  "baseLon": 11.97811,
+  "top": 2272,
+  "base": 923,
+  "trails": 50,
+  "lifts": 27,
+  "zones": true,
+  "bytes": 2175270,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   9700,
+   12160
   ]
  },
  {
@@ -5656,7 +5721,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -7140,7 +7205,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -7902,7 +7967,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -8246,6 +8311,28 @@
   "ext": [
    1330,
    1274
+  ]
+ },
+ {
+  "id": "snow-space-salzburg",
+  "name": "Snow Space Salzburg",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.31557,
+  "lon": 13.34756,
+  "baseLat": 47.32127,
+  "baseLon": 13.19527,
+  "top": 1974,
+  "base": 736,
+  "trails": 76,
+  "lifts": 49,
+  "zones": true,
+  "bytes": 2688715,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   15642,
+   8756
   ]
  },
  {
@@ -9802,7 +9889,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

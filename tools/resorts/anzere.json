@@ -1,0 +1,48 @@
+{
+ "id": "anzere",
+ "name": "Anzère",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1027139922",
+ "include_ways": [
+  26584935,
+  28829444,
+  28830096,
+  28830354,
+  51191975,
+  234464195,
+  333355927,
+  333358075,
+  333358076,
+  333358242,
+  834713994,
+  1258336871,
+  1421591700
+ ],
+ "osm_bbox": [
+  7.378,
+  46.2916,
+  7.4415,
+  46.3357
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "5715439988a962bab375e89d7fcaa86583215933",
+  "cc": "CH",
+  "runs": 167,
+  "lifts": 13,
+  "rated": 0.922,
+  "skimap": "998",
+  "web": "https://www.anzere.ch"
+ },
+ "area_name": "Anzère",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

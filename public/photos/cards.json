@@ -74,6 +74,11 @@
   "runs": 40,
   "lifts": 3
  },
+ "anzere": {
+  "made": "2026-12-13",
+  "runs": 40,
+  "lifts": 13
+ },
  "apache": {
   "made": "2026-12-13",
   "runs": 44,
@@ -208,6 +213,11 @@
   "made": "2026-11-25",
   "runs": 51,
   "lifts": 8
+ },
+ "belvedere-col-rodella-passo-pordoi": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 21
  },
  "berkshire-east": {
   "made": "2026-11-25",
@@ -1008,6 +1018,11 @@
   "made": "2026-11-25",
   "runs": 97,
   "lifts": 62
+ },
+ "kronplatz-plan-de-corones-kronplatz-plan": {
+  "made": "2026-12-13",
+  "runs": 50,
+  "lifts": 27
  },
  "la-clusaz": {
   "made": "2026-12-13",
@@ -1948,6 +1963,11 @@
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 5
+ },
+ "snow-space-salzburg": {
+  "made": "2026-12-13",
+  "runs": 76,
+  "lifts": 49
  },
  "snow-summit": {
   "made": "2026-11-25",
