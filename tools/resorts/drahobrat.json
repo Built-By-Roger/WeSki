@@ -1,0 +1,62 @@
+{
+ "id": "drahobrat",
+ "name": "Драгобрат, Drahobrat",
+ "region": "Zakarpattia, UA",
+ "tz": "Europe/Kyiv",
+ "auto": true,
+ "area_osm": "way/641344485",
+ "include_ways": [
+  93227815,
+  93227817,
+  94109779,
+  94109816,
+  94109817,
+  96753898,
+  205239572,
+  205240513,
+  205240812,
+  205240924,
+  392866573,
+  553263690,
+  558265188,
+  897956052
+ ],
+ "osm_bbox": [
+  24.2205,
+  48.2315,
+  24.2576,
+  48.2541
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "e633bb23621dc44e4f0878a1c1a419ba102a0f6b",
+  "cc": "UA",
+  "runs": 21,
+  "lifts": 14,
+  "rated": 1.0,
+  "skimap": "2041",
+  "web": "https://www.drago-brat.com/"
+ },
+ "area_name": "Драгобрат",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Бугель \"ОАЗА 1\"",
+  "Бугель \"ОАЗА\"",
+  "Журавель",
+  "Мультиліфт \"ОАЗА\""
+ ],
+ "isolated_notes": {
+  "Бугель \"ОАЗА 1\"": "rule: not joined to the rest of the lifts on the map",
+  "Бугель \"ОАЗА\"": "rule: not joined to the rest of the lifts on the map",
+  "Журавель": "rule: not joined to the rest of the lifts on the map",
+  "Мультиліфт \"ОАЗА\"": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "2 lift ends cut off: Журавель (учбовий) (base): not reachable: no way back; Журавель (учбовий) (top): not reachable: no way back; 2 dead-end runs"
+}

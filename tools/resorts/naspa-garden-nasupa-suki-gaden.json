@@ -1,0 +1,41 @@
+{
+ "id": "naspa-garden-nasupa-suki-gaden",
+ "name": "ナスパスキーガーデン, NASPA Ski Garden, Nasupa sukī gāden",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/948360185",
+ "include_ways": [
+  504418461,
+  504418464,
+  504418465,
+  504418466,
+  504418467,
+  504418468
+ ],
+ "osm_bbox": [
+  138.7962,
+  36.9176,
+  138.8138,
+  36.9314
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "3efbab1611f30e4fea58b3eadc6c1aeb18ee8566",
+  "cc": "JP",
+  "runs": 10,
+  "lifts": 6,
+  "rated": 0.9,
+  "skimap": "1524",
+  "web": "https://naspa.co.jp/ski/"
+ },
+ "area_name": "ナスパスキーガーデン",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

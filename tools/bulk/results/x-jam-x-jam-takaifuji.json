@@ -1,0 +1,23 @@
+{
+ "id": "x-jam-x-jam-takaifuji",
+ "reachable": [
+  14,
+  15
+ ],
+ "auto_joins": 1,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [138.406, 36.7904, 138.4311, 36.8061] to [138.3983, 36.7828, 138.4363, 36.8101]"
+ ],
+ "seconds": 74,
+ "failed": null,
+ "built": "2026-12-13"
+}

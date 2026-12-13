@@ -1,0 +1,43 @@
+{
+ "id": "nevis-range",
+ "name": "Nevis Range",
+ "region": "Highland, GB",
+ "tz": "Europe/London",
+ "auto": true,
+ "area_osm": "relation/13283110",
+ "include_ways": [
+  258882727,
+  258882728,
+  258882731,
+  259221840,
+  259222780,
+  259222781,
+  259222782,
+  259222783,
+  860440455,
+  1051892697
+ ],
+ "osm_bbox": [
+  -5.0118,
+  56.8099,
+  -4.9333,
+  56.8593
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4f28d329e3135d4beda7482aac1820ad0f7cad63",
+  "cc": "GB",
+  "runs": 42,
+  "lifts": 10,
+  "rated": 0.929,
+  "skimap": "1053",
+  "web": "https://www.nevisrange.co.uk/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

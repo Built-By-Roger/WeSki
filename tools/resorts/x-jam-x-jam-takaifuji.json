@@ -1,0 +1,40 @@
+{
+ "id": "x-jam-x-jam-takaifuji",
+ "name": "X-JAM高井富士, X-JAM Takaifuji",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/954664891",
+ "include_ways": [
+  455830649,
+  455830650,
+  455830651,
+  455830652
+ ],
+ "osm_bbox": [
+  138.3983,
+  36.7828,
+  138.4363,
+  36.8101
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "3cce588aad86324514cbc524d1a636a9fd79f197",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1622",
+  "web": "https://x-jam.jp/"
+ },
+ "area_name": "X-JAM高井富士",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs no lift reaches"
+}

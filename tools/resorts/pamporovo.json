@@ -1,0 +1,54 @@
+{
+ "id": "pamporovo",
+ "name": "Pamporovo",
+ "region": "Smolyan, BG",
+ "tz": "Europe/Sofia",
+ "auto": true,
+ "area_osm": "way/98508528",
+ "include_ways": [
+  96532208,
+  98508786,
+  98512784,
+  98512787,
+  98512806,
+  98519363,
+  303748572,
+  303748573,
+  303748574,
+  550244982,
+  550363800,
+  1464368907,
+  1464368908
+ ],
+ "osm_bbox": [
+  24.6426,
+  41.6283,
+  24.7052,
+  41.663
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "6061d322d4f454df35aa4052f5cfcaaef53f4abe",
+  "cc": "BG",
+  "runs": 30,
+  "lifts": 13,
+  "rated": 0.967,
+  "skimap": "1822",
+  "web": "https://pamporovo.me/"
+ },
+ "area_name": "Pamporovo",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}
