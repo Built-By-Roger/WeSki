@@ -2883,6 +2883,28 @@
   ]
  },
  {
+  "id": "coronet-peak",
+  "name": "Coronet Peak",
+  "region": "Otago Region, New Zealand",
+  "tz": "Pacific/Auckland",
+  "lat": -44.91636,
+  "lon": 168.73927,
+  "baseLat": -44.92809,
+  "baseLon": 168.73135,
+  "top": 1617,
+  "base": 1168,
+  "trails": 37,
+  "lifts": 8,
+  "zones": true,
+  "bytes": 253607,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2702,
+   2240
+  ]
+ },
+ {
   "id": "courchevel-meribel",
   "name": "Courchevel \u2013 M\u00e9ribel",
   "region": "Savoie, France",
@@ -3282,6 +3304,28 @@
   "ext": [
    4158,
    3598
+  ]
+ },
+ {
+  "id": "dombay",
+  "name": "\u0414\u043e\u043c\u0431\u0430\u0439, Dombay",
+  "region": "Karachay-Cherkess, RU",
+  "tz": "Europe/Moscow",
+  "lat": 43.29016,
+  "lon": 41.68038,
+  "baseLat": 43.2906,
+  "baseLon": 41.62436,
+  "top": 3144,
+  "base": 1589,
+  "trails": 12,
+  "lifts": 13,
+  "zones": false,
+  "bytes": 519265,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5460,
+   2954
   ]
  },
  {
@@ -4726,6 +4770,28 @@
   "ext": [
    6972,
    5138
+  ]
+ },
+ {
+  "id": "jarvsobacken",
+  "name": "J\u00e4rvs\u00f6backen",
+  "region": "Gavleborg, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 61.71718,
+  "lon": 16.15009,
+  "baseLat": 61.71245,
+  "baseLon": 16.15817,
+  "top": 366,
+  "base": 175,
+  "trails": 20,
+  "lifts": 13,
+  "zones": false,
+  "bytes": 310333,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1778,
+   2338
   ]
  },
  {
@@ -7732,6 +7798,28 @@
   ]
  },
  {
+  "id": "nevis-range",
+  "name": "Nevis Range",
+  "region": "Highland, GB",
+  "tz": "Europe/London",
+  "lat": 56.8219,
+  "lon": -4.96443,
+  "baseLat": 56.85213,
+  "baseLon": -4.99867,
+  "top": 1190,
+  "base": 99,
+  "trails": 37,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 405407,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3514,
+   4340
+  ]
+ },
+ {
   "id": "niseko-united",
   "name": "Niseko United",
   "region": "Hokkaido Prefecture, Japan",
@@ -9091,6 +9179,28 @@
   "ext": [
    2156,
    2716
+  ]
+ },
+ {
+  "id": "resort-murmansk",
+  "name": "\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0412\u0443\u0434\u044a\u044f\u0432\u0440",
+  "region": "Murmansk, RU",
+  "tz": "Europe/Moscow",
+  "lat": 67.60822,
+  "lon": 33.7702,
+  "baseLat": 67.60919,
+  "baseLon": 33.69726,
+  "top": 1061,
+  "base": 389,
+  "trails": 27,
+  "lifts": 11,
+  "zones": true,
+  "bytes": 457155,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4326,
+   4242
   ]
  },
  {
@@ -11637,6 +11747,28 @@
   "ext": [
    1694,
    1330
+  ]
+ },
+ {
+  "id": "trillevallen",
+  "name": "Trillevallen",
+  "region": "Jamtland, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 63.2695,
+  "lon": 13.14312,
+  "baseLat": 63.26702,
+  "baseLon": 13.16159,
+  "top": 993,
+  "base": 742,
+  "trails": 20,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 423316,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3080,
+   3290
   ]
  },
  {

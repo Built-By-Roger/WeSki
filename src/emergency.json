@@ -1168,6 +1168,10 @@
    "source": "https://www.coppercolorado.com/the-mountain/mountain-safety-stats/general-safety-information/",
    "checked": "2026-11-23"
   },
+  "coronet-peak": {
+   "country": "NZ",
+   "checked": "2026-12-13"
+  },
   "courchevel-meribel": {
    "country": "FR",
    "phone": "+33 4 79 08 69 98",
@@ -1264,6 +1268,10 @@
   "dodge-ridge": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "dombay": {
+   "country": "RU",
+   "checked": "2026-12-13"
   },
   "dry-hill": {
    "country": "US",
@@ -1577,6 +1585,10 @@
    "label": "Jackson Hole Ski Patrol (winter, emergencies only)",
    "source": "https://www.jacksonhole.com/contact",
    "checked": "2026-11-23"
+  },
+  "jarvsobacken": {
+   "country": "SE",
+   "checked": "2026-12-13"
   },
   "jasenska-dolina": {
    "country": "SK",
@@ -2250,6 +2262,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "nevis-range": {
+   "country": "GB",
+   "checked": "2026-12-13"
+  },
   "niseko-united": {
    "country": "JP",
    "checked": "2026-11-24"
@@ -2557,6 +2573,10 @@
   },
   "resort-hebei-958659": {
    "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "resort-murmansk": {
+   "country": "RU",
    "checked": "2026-12-13"
   },
   "resort-xinjiang-uyghur-6230ab": {
@@ -3144,6 +3164,10 @@
   },
   "treetops-sylvan": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "trillevallen": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "trollhaugen": {

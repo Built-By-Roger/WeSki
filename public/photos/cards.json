@@ -679,6 +679,11 @@
   "runs": 149,
   "lifts": 23
  },
+ "coronet-peak": {
+  "made": "2026-12-13",
+  "runs": 37,
+  "lifts": 8
+ },
  "courchevel-meribel": {
   "made": "2026-11-25",
   "runs": 200,
@@ -773,6 +778,11 @@
   "made": "2026-11-25",
   "runs": 67,
   "lifts": 11
+ },
+ "dombay": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 13
  },
  "dry-hill": {
   "made": "2026-12-13",
@@ -1113,6 +1123,11 @@
   "made": "2026-11-25",
   "runs": 143,
   "lifts": 17
+ },
+ "jarvsobacken": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 13
  },
  "jasenska-dolina": {
   "made": "2026-12-13",
@@ -1819,6 +1834,11 @@
   "runs": 7,
   "lifts": 8
  },
+ "nevis-range": {
+  "made": "2026-12-13",
+  "runs": 37,
+  "lifts": 10
+ },
  "niseko-united": {
   "made": "2026-11-25",
   "runs": 77,
@@ -2138,6 +2158,11 @@
   "made": "2026-12-13",
   "runs": 33,
   "lifts": 9
+ },
+ "resort-murmansk": {
+  "made": "2026-12-13",
+  "runs": 27,
+  "lifts": 11
  },
  "resort-xinjiang-uyghur-6230ab": {
   "made": "2026-12-13",
@@ -2738,6 +2763,11 @@
   "made": "2026-12-13",
   "runs": 21,
   "lifts": 4
+ },
+ "trillevallen": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 9
  },
  "trollhaugen": {
   "made": "2026-12-13",
