@@ -1039,6 +1039,11 @@
   "runs": 28,
   "lifts": 22
  },
+ "hakuba-iwatake": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 9
+ },
  "hakuba-sanosaka-snow": {
   "made": "2026-12-13",
   "runs": 6,
@@ -1279,6 +1284,11 @@
   "runs": 4,
   "lifts": 5
  },
+ "katashina-ogna-hotaka-snow": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "kaunertaler-gletscher": {
   "made": "2026-12-13",
   "runs": 31,
@@ -1348,6 +1358,11 @@
   "made": "2026-11-25",
   "runs": 97,
   "lifts": 62
+ },
+ "klappen": {
+  "made": "2026-12-13",
+  "runs": 39,
+  "lifts": 23
  },
  "klovsjo-storhogna": {
   "made": "2026-12-13",
@@ -1653,6 +1668,11 @@
   "made": "2026-12-13",
   "runs": 12,
   "lifts": 4
+ },
+ "meiho": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 6
  },
  "minakami-kogen": {
   "made": "2026-12-13",
@@ -2509,6 +2529,11 @@
   "runs": 10,
   "lifts": 7
  },
+ "shinshu-matsumoto-nomugitoge": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "shirakaba-kogen-kokusai": {
   "made": "2026-12-13",
   "runs": 2,
@@ -2864,6 +2889,11 @@
   "runs": 17,
   "lifts": 5
  },
+ "takasu-snow-park": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 4
+ },
  "tamarack": {
   "made": "2026-11-25",
   "runs": 75,
@@ -3184,6 +3214,11 @@
   "runs": 56,
   "lifts": 10
  },
+ "winghills-shiratori": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "winsport-canada-olympic-park": {
   "made": "2026-12-13",
   "runs": 4,
@@ -3268,6 +3303,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 6
+ },
+ "zao-onsen": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 35
  },
  "zavazna-poruba-opalisko": {
   "made": "2026-12-13",
