@@ -280,7 +280,7 @@ describe('security headers (#323): the live site\'s, with the full policy enforc
   });
 
   it('on directions refused without a pass, and on a file the browser already has', async () => {
-    const refused = await setup({}, { hasPass: false }).call('/data/stowe/graph.json');
+    const refused = await setup({}, { hasPass: false }).call('/data/stowe/graph.json', SIGNED);
     expect(refused.status).toBe(402);
     expectHeaders(refused, '402');
     const kept = await setup({ ASSETS: { fetch: async () => new Response(null, { status: 304 }) } }).call('/photos/stowe.jpg');
