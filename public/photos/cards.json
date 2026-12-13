@@ -314,6 +314,11 @@
   "runs": 15,
   "lifts": 9
  },
+ "branas": {
+  "made": "2026-12-13",
+  "runs": 46,
+  "lifts": 33
+ },
  "brandywine": {
   "made": "2026-11-25",
   "runs": 9,
@@ -759,6 +764,11 @@
   "runs": 59,
   "lifts": 7
  },
+ "gransnow-okuibuki": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 11
+ },
  "great-divide": {
   "made": "2026-11-25",
   "runs": 125,
@@ -1078,6 +1088,11 @@
   "made": "2026-11-25",
   "runs": 20,
   "lifts": 8
+ },
+ "lindvallen": {
+  "made": "2026-12-13",
+  "runs": 45,
+  "lifts": 54
  },
  "long-lake": {
   "made": "2026-12-13",
@@ -1459,6 +1474,11 @@
   "runs": 65,
   "lifts": 8
  },
+ "muju-deogyusan-muju-deogyusan": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 11
+ },
  "mystery-mountain-winter-park": {
   "made": "2026-12-13",
   "runs": 16,
@@ -1703,6 +1723,11 @@
   "made": "2026-11-25",
   "runs": 68,
   "lifts": 7
+ },
+ "resort-hebei-958659": {
+  "made": "2026-12-13",
+  "runs": 33,
+  "lifts": 9
  },
  "resort-xinjiang-uyghur-6230ab": {
   "made": "2026-12-13",
@@ -2264,6 +2289,11 @@
   "runs": 25,
   "lifts": 3
  },
+ "white-world-oze-iwakura": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 11
+ },
  "whitecap-mountain": {
   "made": "2026-12-13",
   "runs": 47,
@@ -2363,6 +2393,11 @@
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 4
+ },
+ "yuzawa-nakazato": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 10
  },
  "zermatt": {
   "made": "2026-11-25",

@@ -372,7 +372,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -625,7 +625,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1215,7 +1215,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1325,6 +1325,28 @@
   "ext": [
    1358,
    1372
+  ]
+ },
+ {
+  "id": "branas",
+  "name": "Bran\u00e4s",
+  "region": "Varmland, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 60.65273,
+  "lon": 12.94462,
+  "baseLat": 60.6585,
+  "baseLon": 12.96516,
+  "top": 567,
+  "base": 153,
+  "trails": 46,
+  "lifts": 33,
+  "zones": true,
+  "bytes": 811142,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3276,
+   3444
   ]
  },
  {
@@ -1719,7 +1741,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1740,7 +1762,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3204,6 +3226,27 @@
   ]
  },
  {
+  "id": "gransnow-okuibuki",
+  "name": "\u30b0\u30e9\u30f3\u30b9\u30ce\u30fc\u5965\u4f0a\u5439, Gransnow Okuibuki",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.51365,
+  "lon": 136.39977,
+  "baseLat": 35.52147,
+  "baseLon": 136.38652,
+  "top": 1219,
+  "base": 738,
+  "trails": 11,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 222649,
+  "checked": false,
+  "ext": [
+   2296,
+   2044
+  ]
+ },
+ {
   "id": "great-divide",
   "name": "Great Divide",
   "region": "Montana, USA",
@@ -3238,7 +3281,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3302,7 +3345,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -3429,7 +3472,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -4559,6 +4602,28 @@
   ]
  },
  {
+  "id": "lindvallen",
+  "name": "Lindvallen",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 61.14619,
+  "lon": 13.1118,
+  "baseLat": 61.15122,
+  "baseLon": 13.20958,
+  "top": 885,
+  "base": 568,
+  "trails": 45,
+  "lifts": 54,
+  "zones": true,
+  "bytes": 1102481,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6748,
+   3318
+  ]
+ },
+ {
   "id": "long-lake",
   "name": "Long Lake",
   "region": "Alberta, Canada",
@@ -5439,7 +5504,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -6164,6 +6229,28 @@
   "ext": [
    3640,
    3962
+  ]
+ },
+ {
+  "id": "muju-deogyusan-muju-deogyusan",
+  "name": "\ubb34\uc8fc\ub355\uc720\uc0b0\ub9ac\uc870\ud2b8 (Muju Deogyusan Resort), Muju Deogyusan Resort, \ubb34\uc8fc\ub355\uc720\uc0b0\ub9ac\uc870\ud2b8",
+  "region": "Jeollabuk-Do, South Korea",
+  "tz": "Asia/Seoul",
+  "lat": 35.8658,
+  "lon": 127.74341,
+  "baseLat": 35.8887,
+  "baseLon": 127.74628,
+  "top": 1515,
+  "base": 723,
+  "trails": 24,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 472865,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3738,
+   3934
   ]
  },
  {
@@ -6901,7 +6988,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -7202,6 +7289,28 @@
   "ext": [
    1932,
    3150
+  ]
+ },
+ {
+  "id": "resort-hebei-958659",
+  "name": "\u5bcc\u9f99\u6ed1\u96ea\u573a",
+  "region": "Hebei, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.9608,
+  "lon": 115.30802,
+  "baseLat": 40.97632,
+  "baseLon": 115.29994,
+  "top": 1724,
+  "base": 1303,
+  "trails": 33,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 271871,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2156,
+   2716
   ]
  },
  {
@@ -7641,7 +7750,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -9475,7 +9584,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -9565,6 +9674,27 @@
   "ext": [
    2226,
    1988
+  ]
+ },
+ {
+  "id": "white-world-oze-iwakura",
+  "name": "\u30db\u30ef\u30a4\u30c8\u30ef\u30fc\u30eb\u30c9\u5c3e\u702c\u5ca9\u978d, White World Oze Iwakura",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.83041,
+  "lon": 139.20331,
+  "baseLat": 36.8153,
+  "baseLon": 139.21913,
+  "top": 1693,
+  "base": 1043,
+  "trails": 15,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 298045,
+  "checked": false,
+  "ext": [
+   3080,
+   2758
   ]
  },
  {
@@ -9986,6 +10116,27 @@
   "ext": [
    1372,
    1176
+  ]
+ },
+ {
+  "id": "yuzawa-nakazato",
+  "name": "\u6e6f\u6ca2\u4e2d\u91cc\u30b9\u30ad\u30fc\u30ea\u30be\u30fc\u30c8, Yuzawa Nakazato",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.90677,
+  "lon": 138.85589,
+  "baseLat": 36.91657,
+  "baseLon": 138.8502,
+  "top": 698,
+  "base": 464,
+  "trails": 9,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 260785,
+  "checked": false,
+  "ext": [
+   1876,
+   2114
   ]
  },
  {

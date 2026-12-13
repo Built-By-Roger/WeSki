@@ -1,0 +1,44 @@
+{
+ "id": "resort-hebei-958659",
+ "name": "富龙滑雪场",
+ "region": "Hebei, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/920010114",
+ "include_ways": [
+  771188115,
+  771188116,
+  771188117,
+  832037061,
+  832037062,
+  832037063,
+  832037064,
+  832037065,
+  832037320
+ ],
+ "osm_bbox": [
+  115.2923,
+  40.9569,
+  115.316,
+  40.9812
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "958659975a8ebdc240f41fe7431081b7543dad1e",
+  "cc": "CN",
+  "runs": 38,
+  "lifts": 9,
+  "rated": 0.947,
+  "skimap": "13871",
+  "web": "https://www.facebook.com/Fulong-Ski-Resort%E5%AF%8C%E9%BE%99%E5%BA%A6%E5%81%87%E5%B0%8F%E9%95%87-265322097230070/"
+ },
+ "area_name": "富龙滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

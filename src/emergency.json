@@ -804,6 +804,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "branas": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "brandywine": {
    "country": "US",
    "phone": "800-875-4241",
@@ -1236,6 +1240,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "gransnow-okuibuki": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "great-divide": {
    "country": "US",
    "phone": "406-430-0100",
@@ -1561,6 +1569,10 @@
    "label": "Liberty Ski Patrol",
    "source": "https://lbinfo.zendesk.com/hc/en-us/articles/24308210404379-How-can-I-contact-safety-ski-patrol",
    "checked": "2026-11-24"
+  },
+  "lindvallen": {
+   "country": "SE",
+   "checked": "2026-12-13"
   },
   "long-lake": {
    "country": "CA",
@@ -1928,6 +1940,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "muju-deogyusan-muju-deogyusan": {
+   "country": "KR",
+   "checked": "2026-12-13"
+  },
   "mystery-mountain-winter-park": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2181,6 +2197,10 @@
   "red-river": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "resort-hebei-958659": {
+   "country": "CN",
+   "checked": "2026-12-13"
   },
   "resort-xinjiang-uyghur-6230ab": {
    "country": "CN",
@@ -2757,6 +2777,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "white-world-oze-iwakura": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "whitecap-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2865,6 +2889,10 @@
   },
   "yawgoo-valley": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "yuzawa-nakazato": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "zermatt": {

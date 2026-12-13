@@ -1,0 +1,25 @@
+{
+ "id": "yuzawa-nakazato",
+ "reachable": [
+  17,
+  17
+ ],
+ "auto_joins": 0,
+ "rule_joins": [
+  "4th romance (bottom) ski 116 m",
+  "3rd romance (bottom) ski 124 m",
+  "Magic carpet (bottom) ski 138 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [],
+ "seconds": 71,
+ "failed": null,
+ "built": "2026-12-13"
+}

@@ -1,0 +1,50 @@
+{
+ "id": "tashiro",
+ "name": "田代エリア, Tashiro Area",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/682257433",
+ "include_ways": [
+  203603477,
+  203603479,
+  203603480,
+  203603481,
+  337583473,
+  390007386,
+  504305380,
+  504305383
+ ],
+ "osm_bbox": [
+  138.7055,
+  36.8338,
+  138.7847,
+  36.8641
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "597dbaa740f972dc33479c59f94f0df5c8710f74",
+  "cc": "JP",
+  "runs": 22,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "田代エリア",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Tashiro Ropeway"
+ ],
+ "isolated_notes": {
+  "Tashiro Ropeway": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Tashiro Ropeway"
+}

@@ -1,0 +1,46 @@
+{
+ "id": "white-world-oze-iwakura",
+ "name": "ホワイトワールド尾瀬岩鞍, White World Oze Iwakura",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/911279403",
+ "include_ways": [
+  503130236,
+  503130237,
+  503130238,
+  503130239,
+  503130240,
+  503130241,
+  503130242,
+  503130243,
+  503130244,
+  503130246,
+  911279402
+ ],
+ "osm_bbox": [
+  139.1889,
+  36.8102,
+  139.2301,
+  36.8344
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "3db580dd787e5f84eaf832c7e7c212439d3f54d8",
+  "cc": "JP",
+  "runs": 16,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": "1462",
+  "web": "https://www.oze-iwakura.co.jp/ski/"
+ },
+ "area_name": "ホワイトワールド尾瀬岩鞍",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
