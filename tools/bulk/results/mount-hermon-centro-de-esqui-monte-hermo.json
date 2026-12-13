@@ -1,0 +1,23 @@
+{
+ "id": "mount-hermon-centro-de-esqui-monte-hermo",
+ "reachable": [
+  37,
+  37
+ ],
+ "auto_joins": 2,
+ "rule_joins": [
+  "Visitors Chairlift (bottom) ski 116 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [],
+ "seconds": 32,
+ "failed": null,
+ "built": "2026-12-13"
+}
