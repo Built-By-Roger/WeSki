@@ -1,0 +1,42 @@
+{
+ "id": "resort-hebei-504760",
+ "name": "雪如意滑雪场",
+ "region": "Hebei, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/1313133992",
+ "include_ways": [
+  1313133085,
+  1313133086,
+  1313133087,
+  1313133088,
+  1313133089,
+  1313133991,
+  1460179688
+ ],
+ "osm_bbox": [
+  115.4636,
+  40.9074,
+  115.5029,
+  40.9425
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "504760d1b9e289f6fa6ab164c3ca7e7e38e714c5",
+  "cc": "CN",
+  "runs": 29,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "雪如意滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
