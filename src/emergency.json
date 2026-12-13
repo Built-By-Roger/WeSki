@@ -111,6 +111,211 @@
     "label": "Fire",
     "tel": "119"
    }
+  ],
+  "CZ": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "BG": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "SE": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "FI": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "HU": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "HR": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "GR": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "RO": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "LT": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "LV": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "RS": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "MK": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "GE": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "UA": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "TR": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "RU": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "KZ": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "KG": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "IS": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "AZ": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "GB": [
+   {
+    "phone": "999",
+    "label": "Emergency services (police, fire, ambulance, mountain rescue)",
+    "tel": "999"
+   },
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "NZ": [
+   {
+    "phone": "111",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "111"
+   }
+  ],
+  "NO": [
+   {
+    "phone": "113",
+    "label": "Ambulance",
+    "tel": "113"
+   },
+   {
+    "phone": "112",
+    "label": "Police",
+    "tel": "112"
+   },
+   {
+    "phone": "110",
+    "label": "Fire",
+    "tel": "110"
+   }
+  ],
+  "CL": [
+   {
+    "phone": "131",
+    "label": "Ambulance",
+    "tel": "131"
+   },
+   {
+    "phone": "133",
+    "label": "Police (Carabineros)",
+    "tel": "133"
+   },
+   {
+    "phone": "132",
+    "label": "Fire",
+    "tel": "132"
+   }
+  ],
+  "AR": [
+   {
+    "phone": "911",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "911"
+   },
+   {
+    "phone": "107",
+    "label": "Ambulance",
+    "tel": "107"
+   }
   ]
  },
  "resorts": {
