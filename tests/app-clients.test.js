@@ -51,6 +51,10 @@ describe('group connection (src/group.js)', () => {
     await expect(createGroup()).rejects.toMatchObject({ pass: true, message: expect.stringContaining('Joining a friend\'s group is free') });
     fetch.mockResolvedValueOnce(new Response('{}', { status: 500 }));
     await expect(createGroup()).rejects.toThrow('Check your connection');
+    for (const status of [409, 429]) {
+      fetch.mockResolvedValueOnce(new Response('{}', { status }));
+      await expect(createGroup()).rejects.toThrow('You have made several groups already');
+    }
   });
 
   it('connects to the group\'s address in capitals and says hello with the profile and the mountain', () => {

@@ -240,17 +240,30 @@ Free day (#227): when someone starts their free day, a 16-character hash of thei
 `Accounts`, so one network starts at most one free day in 30 days. It is not linked to the account and is deleted when
 its time has passed. The account also stores the normalised address its free day counted against (`trial_key`);
 deleted with the account.
+Groups (#328): the codes of the groups an account created and when (`made_groups` in `Accounts`), so it can have at most
+3 going and a group's directions follow its creator's pass. A code is removed when its group ends (if that message
+fails, the group's room sends it again every hour) and with the account. The group's room does not store the account, only a
+time up to which the pass is known to run (`passUntil`). While a group runs, its code in `Accounts` does connect the
+account to that group's room, and so to who is in it. Counts of groups created, per account and per network (the
+daily-changing network key), are kept in the `limits` tables and expire after a day and an hour.
+`public/legal/privacy.html` ("Location shared with a group", "Account", "Abuse protection") says the same.
+The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass. Store answers and `ios-beta/PrivacyInfo.xcprivacy` stay
+as they are: email, name, location, user ID and other user content are already declared as linked.
 
 ## Groups
 
-Unchanged: positions relay through the group's Durable Object while sharing is on; the room is wiped when the group
+Positions relay through the group's Durable Object while sharing is on; the room is wiped when the group
 ends or 12 hours after its last activity.
+
+A group cannot live on its phones' pings alone (#328): they count as activity for 24 hours after the last thing
+someone did (a position while sharing, joining, a meeting point, closures, switching sharing, leaving, removing, blocking,
+reporting, or a phone coming back after 3 hours away; `PINGS_KEEP_MS` in `worker/room.js`), and the room is wiped 12 hours
+after that. The room stores the time of that last thing (`active`) and of the last message (`heard`).
 
 Since 2026-12-11 (#318) the room keeps positions in memory and writes them to storage at most once a minute (joining,
 leaving, the meeting point, closures and every other change are still written at once), and sends phones the group at
 most once a second. If Cloudflare restarts the room, the newest positions (under a minute) are lost until the phones
-send again. The 12 hours are still counted from the last real activity: the room's alarm checks the time of the last
-message, stored or not. A member whose phone has sent nothing for 3 hours (`AWAY_MS` in `worker/room.js`) is no longer
+send again. The 12 hours are still counted from the last activity: the room's alarm checks its time, stored or not. A member whose phone has sent nothing for 3 hours (`AWAY_MS` in `worker/room.js`) is no longer
 shown or counted (group size, the 20-person limit) until their phone reconnects; their last position stays in the room
 until the room is wiped, as before, or a newcomer takes their place: when the room already holds 20 members, a new
 member joining deletes one away member (never the group's creator) with their position and details. Shared closures carry the stamp of the map build they were marked on, and a phone
@@ -266,7 +279,9 @@ off; if sharing was on, the map offers "Resume sharing", and location is not ask
 Group safety (2026-12-11, App Review 1.2): display names and meeting-point names with an offensive word (`rude` in
 `worker/room.js`) are replaced by "Skier N" / "Meeting point"; map-report notes have such words replaced by
 "[removed]". The creator can remove a member (`remove`): their entry and position are deleted at once and their member
-number goes on the room's `removed` list (at most 50, wiped with the room) so that phone cannot rejoin. "Report this
+number goes on the room's `removed` list (at most 100, wiped with the room) so that phone cannot rejoin. When the
+server gave the phone another number than it asked for, the member's entry keeps the asked one too (`from`, never sent to phones);
+it goes on the list as well, unless a member with that number was active meanwhile or has left. "Report this
 person" on a member's card opens an email to hello@ with the group code and the name shown; nothing else is sent.
 
 The group code is the only key to a group (#223, 2026-11-30):
@@ -280,12 +295,16 @@ The group code is the only key to a group (#223, 2026-11-30):
 - One connection can be only one member, and one connection may send at most 20 messages in 10 seconds (the app sends
   a position at most every 4 seconds); more are dropped.
 - Member keys (2026-12-11): on joining, the server gives each member a random key, kept in the group's room (wiped with
-  it) and on the phone (`weski:groupkeys` in the browser's storage). The phone drops it when it leaves or the group
-  ends, and two days after it last joined that group with it. The phone sends it back when it reconnects; a phone
-  without the right key joins as a new member. A connection sees the group only after joining, one that does not join
+  it) and on the phone (`weski:groupkeys` in the browser's storage). The phone drops it when the group
+  ends or it is removed, and a week after it last used it. When a member leaves, or gives up their place in a full
+  room, their position and details are deleted and the room keeps only their number and key (`left`, the last 100,
+  wiped with the room): the right key comes back as the same member, any other phone gets a number of its own. The phone sends it back when it
+  reconnects; a phone without the right key joins as a new member, and its old entry stays, offline, until it counts as
+  away (3 hours). The creator's role stays with the creator's key: a creator whose phone lost it comes back as an
+  ordinary member, nobody else gets the role, and the group ends by itself as usual. A connection sees the group only after joining, one that does not join
   within 10 seconds is closed, and a group holds at most 40 connections (when full, the oldest connection that has not
-  joined is closed). Phones on older app versions have no key and keep today's way of joining until they update; after
-  updating, a phone already in a group comes back into it as a new member, with a key.
+  joined is closed). Coming back as a member always takes its key: an app that sends no key can join a group,
+  but is told to update when it reconnects. After updating it comes back as a new member, with a key.
 - Member reports: each member can report up to 20 people in a group. A group emails at most 20 reports a day one by
   one; later reports that day are kept in the group's room (the same content as the email, at most 200, then only a
   count) and emailed together at the next midnight UTC or when the group ends, whichever is first. They are deleted

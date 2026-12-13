@@ -2,7 +2,7 @@
 // store on SQLite for the counts, and a stand-in group room.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { createRequire } from 'node:module';
-import { GROUP_MISSES_PER_HOUR, SAVE_MS, SEND_MS, IDLE_MS, HELLO_MS, MAX_SOCKETS, REPORTS_PER_DAY, HELD_MAX, HELD_LISTED, MSG_PER_WINDOW, MSG_WINDOW_MS } from '../worker/room.js';
+import { GROUP_MISSES_PER_HOUR, SAVE_MS, SEND_MS, IDLE_MS, HELLO_MS, MAX_SOCKETS, REPORTS_PER_DAY, HELD_MAX, HELD_LISTED, MSG_PER_WINDOW, MSG_WINDOW_MS, PINGS_KEEP_MS, PASS_CHECK_MS, OLD_GROUP_PASS_MS, EMPTY_MS, AWAY_MS, OPENING_MS } from '../worker/room.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 // worker/static/manifest.js is written by the build (tools/embed.mjs) and is not in git; the Worker only needs it
@@ -14,18 +14,24 @@ const { ALPHABET } = await import('../worker/room.js');
 const { weatherResponse } = await import('../worker/capture.js');
 const { elevationResponse } = await import('../worker/elevation.js');
 const { sha256 } = await import('../worker/accounts.js');
-const { ResortLog, GROUP_MISSES_ALL_PER_HOUR, GROUP_MISSES_BEFORE_ALL, NET_PER_HOUR } =await import('../worker/stores.js');
+const { Accounts, ResortLog, GROUP_MISSES_ALL_PER_HOUR, GROUP_MISSES_BEFORE_ALL, NET_PER_HOUR, GROUPS_PER_ACCOUNT, GROUPS_PER_DAY } = await import('../worker/stores.js');
 
-function fakeEnv(groups = { ABCDEF: { code: 'ABCDEF', resort: 'stowe', members: 2 } }) {
+function fakeSql() {
   // node:sqlite through require: Vite would strip the node: prefix of an import
   const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite');
   const db = new DatabaseSync(':memory:');
-  const sql = { exec: (q, ...a) => (a.length || !q.includes(';') ? db.prepare(q).all(...a) : (db.exec(q), [])) };
-  const gate = new ResortLog({ storage: { sql, getAlarm: async () => null, setAlarm: async () => {} } }, {});
+  return { exec: (q, ...a) => (a.length || !q.includes(';') ? db.prepare(q).all(...a) : (db.exec(q), [])) };
+}
+/** A store as the Worker reaches it: every answer is a promise. */
+const remote = (store) => new Proxy(store, { get: (o, k) => async (...a) => o[k](...a) });
+function fakeEnv(groups = { ABCDEF: { code: 'ABCDEF', resort: 'stowe', members: 2 } }) {
+  const store = new Accounts({ storage: { sql: fakeSql() } }, {});
+  const gate = new ResortLog({ storage: { sql: fakeSql(), getAlarm: async () => null, setAlarm: async () => {} } }, {});
   const logs = [];
   return {
     logs,
     IP_SALT: 'test',
+    ACCOUNTS: { idFromName: () => 'main', get: () => remote(store) },
     RESORTLOG: { idFromName: (id) => { logs.push(id); return id; }, get: () => gate },
     GROUPS: {
       idFromName: (code) => code,
@@ -204,7 +210,7 @@ function fakeRoom() {
   };
   ctx.waitUntil = () => {};
   const env = { RESEND_API_KEY: 'test', MAIL_FROM: 'test@app.test' };
-  return { ctx, stored, log, join, connect, wake: (withMail) => new GroupRoom(ctx, withMail ? env : {}) };
+  return { ctx, stored, log, join, connect, wake: (e = {}) => new GroupRoom(ctx, e === true ? env : e) };
 }
 const states = (ws) => ws.got.filter((m) => m.t === 'state');
 
@@ -357,6 +363,18 @@ describe('group room: connections and member keys', () => {
     expect(room.room.members['member-0001'].name).toBe('Ann');
     await b.say({ t: 'close' });
     expect(f.stored.has('room')).toBe(true);
+  });
+
+  it('a phone that comes back without sending a key is told to update, disconnected and shown nothing', async () => {
+    const f = fakeRoom(), room = f.wake();
+    await room.create('ABCDEF');
+    const a = await f.join(room, 1), old = f.connect(room);
+    await old.say({ t: 'hello', id: 'member-0001', name: 'Ann' });
+    await a.say({ t: 'pos', lat: 44, lon: -72 });
+    await vi.advanceTimersByTimeAsync(2 * SEND_MS);
+    expect(old.got).toEqual([{ t: 'error', code: 'bad_id', message: 'Update the app to come back to this group.' }]);
+    expect(old.closed).toBe(true);
+    expect(room.room.members['member-0001'].name).toBe('P1');
   });
 });
 
@@ -524,5 +542,343 @@ describe('group room: member reports past the daily email limit', () => {
     await f.wake(true).alarm();
     expect(sent.at(-1).subject).toContain('1 kept');
     expect(f.stored.size).toBe(0);
+  });
+});
+
+const HOUR = 3600e3, DAY = 24 * HOUR;
+
+describe('group room: how long pings keep a group', () => {
+  beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(1_000_000); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  /** A group whose room sleeps between messages, so only what was stored counts. `until` runs the clock in 10 minute
+   *  steps, calls each(ws) at every step and fires the room's alarm when due; it returns false once the group is gone. */
+  const sleepy = async () => {
+    const f = fakeRoom();
+    await f.wake().create('ABCDEF');
+    const ws = f.connect(null);
+    ws.say = (msg) => f.wake().webSocketMessage(ws, JSON.stringify(msg));
+    await ws.say({ t: 'hello', id: 'member-0001', name: 'Ann' });
+    const until = async (end, each) => {
+      while (Date.now() < end) {
+        vi.setSystemTime(Date.now() + 600e3);
+        if (Date.now() >= f.log.alarm) await f.wake().alarm();
+        if (!f.stored.has('room')) return false;
+        await each(ws);
+      }
+      return true;
+    };
+    return { f, ws, until, start: Date.now() };
+  };
+  const ping = (ws) => ws.say({ t: 'ping' });
+  const reconnect = async (ws) => { ws.serializeAttachment(null); await ws.say({ t: 'hello', id: 'member-0001', name: 'Ann', key: ws.got.find((m) => m.t === 'joined').key }); await ping(ws); };
+
+  it('a group where phones only ping lasts through the day and then ends, also when they reconnect', async () => {
+    for (const each of [ping, reconnect]) {
+      const { until, start, ws } = await sleepy();
+      expect(await until(start + PINGS_KEEP_MS + IDLE_MS - 2 * HOUR, each)).toBe(true);
+      expect(await until(start + PINGS_KEEP_MS + IDLE_MS + HOUR, each)).toBe(false);
+      expect(ws.got.at(-1)).toEqual({ t: 'closed' });
+    }
+  });
+
+  it('a phone that has pinged all along and reconnects late does not count as one coming back', async () => {
+    const { until, start, ws } = await sleepy();
+    await until(start + PINGS_KEEP_MS + 6 * HOUR, ping);
+    await reconnect(ws);
+    expect(await until(start + PINGS_KEEP_MS + IDLE_MS + HOUR, ping)).toBe(false);
+  });
+
+  it('a week of skiing keeps the group: positions by day, phones off at night', async () => {
+    const { until, start, ws } = await sleepy();
+    await ws.say({ t: 'share', on: true });
+    let n = 0;
+    const day = async (w) => { if ((Date.now() - start) % DAY < 14 * HOUR) await w.say({ t: 'pos', lat: 44 + n++ / 1e4, lon: -72 }); };
+    expect(await until(start + 7 * DAY, day)).toBe(true);
+  });
+
+  it('a week without sharing positions keeps the group when phones come back each morning', async () => {
+    const { until, start } = await sleepy();
+    let off = false;
+    const day = async (w) => {
+      if ((Date.now() - start) % DAY >= 14 * HOUR) { off = true; return; }
+      await (off ? reconnect(w) : ping(w));
+      off = false;
+    };
+    expect(await until(start + 7 * DAY, day)).toBe(true);
+  });
+
+  it('a meeting point starts the time again', async () => {
+    const { until, start, ws } = await sleepy();
+    await until(start + 20 * HOUR, ping);
+    await ws.say({ t: 'meet', point: { lat: 44, lon: -72, name: 'Lodge' } });
+    expect(await until(start + 20 * HOUR + PINGS_KEEP_MS + IDLE_MS - 2 * HOUR, ping)).toBe(true);
+  });
+});
+
+describe('groups and their creator\'s pass', () => {
+  const START = 1_700_000_000_000;
+  beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(START); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  /** The Worker with real Accounts, limits and group rooms. */
+  const world = async (accountEnv = {}) => {
+    const env = fakeEnv(), rooms = new Map();
+    const store = new Accounts({ storage: { sql: fakeSql() } }, accountEnv);
+    env.PAYWALL = 'on';
+    env.ACCOUNTS = { idFromName: () => 'main', get: () => remote(store) };
+    env.ASSETS = { fetch: async () => new Response('{"graph":1}') };
+    const at = (code) => {
+      if (!rooms.has(code)) { const f = fakeRoom(); rooms.set(code, { f, room: f.wake(env) }); }
+      return rooms.get(code);
+    };
+    env.GROUPS = { idFromName: (c) => c, get: (c) => at(c).room };
+    const { session, account } = await store.openSession('ski@example.com', 'iPhone');
+    let paid = 0;
+    const pay = (ends) => store.applyPurchase(`evt${++paid}`, { id: `p${paid}`, account, plan: 'season', status: 'active', starts: Date.now(), ends, sub: null });
+    let ip = 0;
+    const create = (cookie = `sw_session=${session}`, from = `10.0.0.${++ip}`) =>
+      worker.fetch(new Request('https://app.test/api/groups', { method: 'POST', headers: { cookie, 'cf-connecting-ip': from } }), env, { waitUntil() {} });
+    /** Create a group that a friend with no account joins: its code and the friend's connection. */
+    const group = async () => {
+      const res = await create();
+      expect(res.status).toBe(200);
+      const { code } = await res.json(), { f, room } = at(code), ws = f.connect(room);
+      await ws.say({ t: 'hello', id: 'member-0001', name: 'Ann', resort: 'stowe' });
+      return { code, ws, f, room };
+    };
+    const directions = async (code) => (await call(env, '/data/stowe/graph.json', '1.1.1.1', { 'x-group': code, 'x-member': 'member-0001' })).status;
+    const listed = () => store.rows('SELECT code FROM made_groups').map((r) => r.code);
+    return { env, store, session, account, pay, create, group, directions, listed, at };
+  };
+
+  it('members have directions while the creator\'s pass lasts; the group itself goes on after it', async () => {
+    const w = await world();
+    w.pay(START + 6 * HOUR);
+    const { code, ws, room } = await w.group();
+    vi.setSystemTime(START + 6 * HOUR - 1);
+    expect(await w.directions(code)).toBe(200);
+    vi.setSystemTime(START + 6 * HOUR);
+    expect(await w.directions(code)).toBe(402);
+    await ws.say({ t: 'share', on: true });
+    await ws.say({ t: 'pos', lat: 44, lon: -72 });
+    await ws.say({ t: 'meet', point: { lat: 44, lon: -72, name: 'Lodge' } });
+    expect(room.room.members['member-0001'].pos.lat).toBe(44);
+    expect(room.room.meet.name).toBe('Lodge');
+    w.pay(START + 30 * DAY);                                                       // renewed: directions come back
+    expect(await w.directions(code)).toBe(200);
+  });
+
+  it('a pass renewed before it ends never interrupts the group, and a free day counts as a pass', async () => {
+    const w = await world();
+    expect(await w.store.startTrial(w.session, 'net')).toEqual({ ok: true });
+    const { code } = await w.group();
+    vi.setSystemTime(START + 20 * HOUR);
+    w.pay(START + 5 * DAY);
+    for (const t of [23, 25, 60, 119]) { vi.setSystemTime(START + t * HOUR); expect(await w.directions(code), `${t} h`).toBe(200); }
+    vi.setSystemTime(START + 5 * DAY);
+    expect(await w.directions(code)).toBe(402);
+  });
+
+  it('an owner account has no end; a group of a deleted account keeps directions for at most a day', async () => {
+    const w = await world({ COMP_EMAILS: 'ski@example.com' });
+    const { code } = await w.group();
+    vi.setSystemTime(START + 30 * DAY);
+    expect(await w.directions(code)).toBe(200);
+    expect(w.listed()).toEqual([code]);
+    await w.store.deleteAccount(w.session);
+    expect(w.listed()).toEqual([]);
+    vi.setSystemTime(START + 30 * DAY + PASS_CHECK_MS);
+    expect(await w.directions(code)).toBe(402);
+  });
+
+  it('a group with no record of its creator\'s pass has directions for a week, also when its room slept in between', async () => {
+    const w = await world(), { f, room } = w.at('ABCDEF');
+    await room.create('ABCDEF');
+    const ws = f.connect(room);
+    await ws.say({ t: 'hello', id: 'member-0001', name: 'Ann', resort: 'stowe' });
+    expect(await w.directions('ABCDEF')).toBe(200);
+    const again = () => f.wake(w.env).isMember('member-0001', 'stowe');             // a room that just woke up
+    vi.setSystemTime(START + OLD_GROUP_PASS_MS - 1);
+    expect(await again()).toBe(true);
+    vi.setSystemTime(START + OLD_GROUP_PASS_MS);
+    expect(await again()).toBe(false);
+    expect(await w.directions('ABCDEF')).toBe(402);
+  });
+
+  it('a group made while everything is free is not bound to its creator\'s pass', async () => {
+    const w = await world();
+    w.env.PAYWALL = 'off';
+    const { code } = await w.group();
+    w.env.PAYWALL = 'on';
+    expect(await w.directions(code)).toBe(200);
+  });
+
+  it('a group that closes while its creator\'s pass is being checked gives no directions', async () => {
+    const w = await world();
+    w.pay(START + 30 * DAY);
+    const { code, ws, f, room } = await w.group(), pass = w.store.groupPass;
+    vi.setSystemTime(START + PASS_CHECK_MS);
+    w.store.groupPass = async (c) => { const until = pass.call(w.store, c); await ws.say({ t: 'close' }); return until; };
+    expect(await room.isMember('member-0001', 'stowe')).toBe(false);
+    expect(f.stored.has('room')).toBe(false);
+    expect(await w.directions(code)).toBe(402);
+  });
+
+  it('only a member\'s own number gets directions', async () => {
+    const w = await world();
+    w.pay(START + 30 * DAY);
+    const { room } = await w.group();
+    for (const id of ['constructor', 'hasOwnProperty', 'member-0002']) expect(await room.isMember(id, 'stowe'), id).toBe(false);
+    expect(await room.isMember('member-0001', 'stowe')).toBe(true);
+  });
+
+  it('groups asked for at the same moment share the three places, and those made keep their directions', async () => {
+    const w = await world(), get = w.env.GROUPS.get;
+    w.pay(START + 30 * DAY);
+    let open, refused = 0;
+    const gate = new Promise((r) => { open = r; });
+    w.env.GROUPS.get = (c) => { const room = get(c); return { over: (at) => room.over(at), create: async (...a) => { await gate; return room.create(...a); } }; };
+    const asked = Array.from({ length: 12 }, () => w.create().then((res) => { if (res.status === 409) refused++; return res; }));
+    await vi.waitFor(() => expect(refused).toBe(12 - GROUPS_PER_ACCOUNT));
+    open();
+    const made = await Promise.all((await Promise.all(asked)).filter((r) => r.status === 200).map(async (r) => (await r.json()).code));
+    w.env.GROUPS.get = get;
+    expect(made).toHaveLength(GROUPS_PER_ACCOUNT);
+    expect(w.listed().sort()).toEqual([...made].sort());
+    for (const code of made) await w.at(code).f.connect(w.at(code).room).say({ t: 'hello', id: 'member-0001', name: 'Ann', resort: 'stowe' });
+    vi.setSystemTime(START + PASS_CHECK_MS + HOUR);
+    for (const code of made) expect(await w.directions(code)).toBe(200);
+  });
+
+  it('a place whose room was never made is given back after a minute', async () => {
+    const w = await world();
+    w.pay(START + 30 * DAY);
+    for (let i = 0; i < GROUPS_PER_ACCOUNT; i++) await w.store.groupStart(w.session, `AAAAA${i}`);
+    vi.setSystemTime(START + OPENING_MS - 1);
+    expect((await w.create()).status).toBe(409);
+    vi.setSystemTime(START + OPENING_MS);
+    expect((await w.create()).status).toBe(200);
+  });
+
+  it('a code in another account\'s list is not given out, and an ended group only clears its own entry', async () => {
+    const w = await world(), other = await w.store.openSession('two@example.com', 'iPhone');
+    const { at } = await w.store.groupStart(w.session, 'ABCDEF');
+    expect(await w.store.groupStart(other.session, 'ABCDEF')).toEqual({ taken: true });
+    w.store.groupEnded('ABCDEF', at - 1);
+    expect(w.listed()).toEqual(['ABCDEF']);
+    w.store.groupEnded('ABCDEF', at);
+    expect(w.listed()).toEqual([]);
+  });
+
+  it('when the accounts cannot be told that a group ended, the room tells them an hour later', async () => {
+    const w = await world(), log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    w.pay(START + 30 * DAY);
+    const { code, ws, f } = await w.group(), ended = w.store.groupEnded;
+    w.store.groupEnded = () => { throw new Error('restarting'); };
+    try { await ws.say({ t: 'close' }); } finally { log.mockRestore(); }
+    w.store.groupEnded = ended;
+    expect(w.listed()).toEqual([code]);
+    expect(f.stored.has('room')).toBe(false);
+    expect(f.log.alarm).toBe(START + HOUR);
+    vi.setSystemTime(START + HOUR);
+    await f.wake(w.env).alarm();
+    expect(w.listed()).toEqual([]);
+    expect(f.stored.size).toBe(0);
+  });
+
+  it('an account has at most three groups going; closing one makes room', async () => {
+    const w = await world();
+    w.pay(START + 30 * DAY);
+    const mine = [];
+    for (let i = 0; i < GROUPS_PER_ACCOUNT; i++) mine.push(await w.group());
+    vi.setSystemTime(START + EMPTY_MS);
+    const refused = await w.create();
+    expect(refused.status).toBe(409);
+    expect((await refused.json()).error).toBe('too_many_groups');
+    for (const g of mine) expect(g.f.stored.has('room')).toBe(true);
+    await mine[0].ws.say({ t: 'close' });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(w.listed()).not.toContain(mine[0].code);
+    expect((await w.create()).status).toBe(200);
+    expect((await w.create()).status).toBe(409);
+  });
+
+  it('a group that ran out gives its place back, also when its message to the accounts was lost', async () => {
+    const w = await world(), log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    w.pay(START + 30 * DAY);
+    const mine = [];
+    for (let i = 0; i < GROUPS_PER_ACCOUNT; i++) mine.push(await w.group());
+    const ended = w.store.groupEnded;
+    w.store.groupEnded = async () => { throw new Error('restarting'); };
+    vi.setSystemTime(START + IDLE_MS);
+    try { for (const g of mine) await g.room.alarm(); await vi.advanceTimersByTimeAsync(0); } finally { log.mockRestore(); }
+    w.store.groupEnded = ended;
+    expect(w.listed()).toHaveLength(GROUPS_PER_ACCOUNT);
+    for (let i = 0; i < GROUPS_PER_ACCOUNT; i++) expect((await w.create()).status).toBe(200);
+    for (const g of mine) expect(w.listed()).not.toContain(g.code);
+  });
+
+  it('a new group ends only the oldest of the groups nobody is in', async () => {
+    const w = await world();
+    w.pay(START + 30 * DAY);
+    const mine = [];
+    for (let i = 0; i < GROUPS_PER_ACCOUNT; i++) { vi.setSystemTime(START + i * 1000); mine.push(await w.group()); }
+    const kept = () => mine.map((g) => g.f.stored.has('room'));
+    vi.setSystemTime(START + AWAY_MS + HOUR);
+    await mine[0].ws.say({ t: 'ping' });                                           // the oldest has someone in it
+    expect((await w.create()).status).toBe(200);
+    expect(kept()).toEqual([true, false, true]);
+    expect(w.listed()).toHaveLength(GROUPS_PER_ACCOUNT);
+    expect((await w.create()).status).toBe(200);
+    expect(kept()).toEqual([true, false, false]);
+  });
+
+  it('a group everyone left ends when its creator needs the place; one with people in it does not', async () => {
+    const w = await world();
+    w.pay(START + 30 * DAY);
+    const mine = [];
+    for (let i = 0; i < GROUPS_PER_ACCOUNT; i++) mine.push(await w.group());
+    await mine[1].ws.say({ t: 'leave' });
+    expect((await w.create()).status).toBe(409);                                   // they may be on their way back
+    vi.setSystemTime(START + EMPTY_MS);
+    expect((await w.create()).status).toBe(200);
+    expect(mine.map((g) => g.f.stored.has('room'))).toEqual([true, false, true]);
+  });
+
+  it('a group whose members have all been away for three hours makes room too', async () => {
+    const w = await world();
+    w.pay(START + 30 * DAY);
+    const mine = [];
+    for (let i = 0; i < GROUPS_PER_ACCOUNT; i++) mine.push(await w.group());
+    vi.setSystemTime(START + AWAY_MS - 1);
+    for (const i of [0, 2]) await mine[i].ws.say({ t: 'ping' });
+    expect((await w.create()).status).toBe(409);
+    vi.setSystemTime(START + AWAY_MS);
+    expect((await w.create()).status).toBe(200);
+    expect(mine.map((g) => g.f.stored.has('room'))).toEqual([true, false, true]);
+  });
+
+  it('a code that turns out to be in use takes no place', async () => {
+    const w = await world(), get = w.env.GROUPS.get;
+    w.pay(START + 30 * DAY);
+    w.env.GROUPS.get = () => ({ create: async () => false });
+    expect((await w.create()).status).toBe(503);
+    expect(w.listed()).toEqual([]);
+    w.env.GROUPS.get = get;
+    expect((await w.create()).status).toBe(200);
+  });
+
+  it('new groups are limited per account and day, and per network and hour', async () => {
+    const w = await world();
+    w.pay(START + 30 * DAY);
+    for (let i = 0; i < GROUPS_PER_DAY; i++) { const g = await w.group(); await g.ws.say({ t: 'close' }); await vi.advanceTimersByTimeAsync(0); }
+    expect((await w.create()).status).toBe(429);
+    vi.setSystemTime(START + DAY + 1000);
+    expect((await w.create()).status).toBe(200);
+    w.env.PAYWALL = 'off';
+    for (let i = 0; i < NET_PER_HOUR.groups; i++) expect((await w.create('', '9.9.9.9')).status).toBe(200);
+    expect((await w.create('', '9.9.9.9')).status).toBe(429);
+    expect((await w.create('', '8.8.8.8')).status).toBe(200);
   });
 });

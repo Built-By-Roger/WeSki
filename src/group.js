@@ -2,12 +2,13 @@
 export async function createGroup() {
   const res = await fetch('/api/groups', { method: 'POST' });
   if (res.status === 402) { const e = new Error('Creating a group needs a pass. Joining a friend\'s group is free.'); e.pass = true; throw e; }
+  if (res.status === 409 || res.status === 429) throw new Error('You have made several groups already. Close one, or try again later.');
   if (!res.ok) throw new Error('Could not create a group. Check your connection.');
   return (await res.json()).code;
 }
 
 const KEYS = 'weski:groupkeys';
-const KEEP_MS = 2 * 24 * 60 * 60 * 1000;
+const KEEP_MS = 7 * 24 * 60 * 60 * 1000; // a week's trip with days off: the creator stays the creator
 function saveKeys(all) { try { localStorage.setItem(KEYS, JSON.stringify(all)); } catch { /* private mode */ } }
 function keys() {
   let all;
@@ -22,6 +23,9 @@ function keepKey(code, me) {
   if (me) all[code] = { ...me, at: Date.now() }; else delete all[code];
   saveKeys(all);
 }
+// a key not used for a week goes when the app starts or comes back to the front, also when no group is opened
+keys();
+globalThis.document?.addEventListener('visibilitychange', keys);
 
 export class GroupClient {
   /** handlers: {state(s), sharing(on), saved(), status('connecting'|'online'|'offline'), error(msg, code), ended(reason)}
@@ -148,7 +152,8 @@ export class GroupClient {
   /** build: the stamp of the map the numbers in the list belong to (resort.json `build`). */
   setClosures(list, build) { this.send({ t: 'closures', list, build }); }
 
-  leave() { this.send({ t: 'leave' }); keepKey(this.code, null); this.stop(); }
+  /** The phone keeps its key, so it can come back to the group as the same member. */
+  leave() { this.send({ t: 'leave' }); this.stop(); }
   close() { this.send({ t: 'close' }); }
   /** Creator only: take a member out of the group; they cannot rejoin it. */
   remove(id) { this.send({ t: 'remove', id }); }
@@ -158,7 +163,7 @@ export class GroupClient {
   report(id, why, note) { return this.send({ t: 'report', id, why, note }); }
 
   end(reason, message) {
-    keepKey(this.code, null);
+    if (!['full', 'bad_name', 'left'].includes(reason)) keepKey(this.code, null); // after those the member can still come back
     this.stop();
     this.h.ended?.(reason, message);
   }

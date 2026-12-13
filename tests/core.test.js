@@ -258,7 +258,7 @@ describe('group room', () => {
     const room = newRoom('ABCDEF', 0);
     for (let i = 0; i < MAX_MEMBERS; i++) expect(applyMessage(room, null, hello(i), 1).join).toBeTruthy();
     expect(applyMessage(room, null, hello(99), 1).error).toBe('full');
-    expect(applyMessage(room, null, hello(3), 1).join).toBe('member-0003');
+    expect(applyMessage(room, null, { ...hello(3), key: room.members['member-0003'].key }, 1).join).toBe('member-0003');
   });
   it('a member whose phone went quiet for hours stops counting, and counts again when it comes back (#318)', () => {
     const room = newRoom('ABCDEF', 0);
@@ -267,7 +267,7 @@ describe('group room', () => {
     expect(publicState(room, new Set([a]), AWAY_MS - 1).members.map((m) => m.id)).toEqual([a, b]);
     expect(publicState(room, new Set([a]), AWAY_MS + 1).members.map((m) => m.id)).toEqual([a]);
     expect(roomInfo(room, AWAY_MS + 1).members).toBe(1);
-    applyMessage(room, null, hello(2), AWAY_MS + 2);
+    applyMessage(room, null, { ...hello(2), key: room.members[b].key }, AWAY_MS + 2);
     expect(publicState(room, new Set([a, b]), AWAY_MS + 3).members).toHaveLength(2);
     expect(room.members[b].joined).toBe(1);                                       // the same member, not a new one
   });
