@@ -1,0 +1,43 @@
+{
+ "id": "resort-jilin-4353a7",
+ "name": "长春莲花山滑雪场",
+ "region": "Jilin, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/1333161786",
+ "include_ways": [
+  1333161768,
+  1333161769,
+  1333161770,
+  1333161771,
+  1333161772,
+  1333161773,
+  1583004005
+ ],
+ "osm_bbox": [
+  125.7205,
+  43.8518,
+  125.7422,
+  43.8654
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4353a716934732ae1b5971e5854e2a42bd7d387a",
+  "cc": "CN",
+  "runs": 13,
+  "lifts": 7,
+  "rated": 0.769,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "长春莲花山滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "16% of the run length has no rating in OpenStreetMap"
+}

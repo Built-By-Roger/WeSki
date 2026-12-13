@@ -1,0 +1,40 @@
+{
+ "id": "sveitsin-hiihtokeskus",
+ "name": "Sveitsin Hiihtokeskus",
+ "region": "Uusimaa, Finland",
+ "tz": "Europe/Helsinki",
+ "auto": true,
+ "area_osm": "way/47312177",
+ "include_ways": [
+  146410714,
+  263253384,
+  263253385,
+  1132415490,
+  1312100660
+ ],
+ "osm_bbox": [
+  24.8105,
+  60.6492,
+  24.8294,
+  60.6587
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f8eb1f93b36c1b95d4b87ccd638831cf901d7059",
+  "cc": "FI",
+  "runs": 12,
+  "lifts": 5,
+  "rated": 0.917,
+  "skimap": "14551",
+  "web": "https://sveitsinhiihtokeskus.fi/"
+ },
+ "area_name": "Sveitsin Hiihtokeskus",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

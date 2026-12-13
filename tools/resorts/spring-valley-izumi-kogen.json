@@ -1,0 +1,40 @@
+{
+ "id": "spring-valley-izumi-kogen",
+ "name": "スプリングバレー泉高原スキー場, Spring Valley Izumi Kogen",
+ "region": "Miyagi Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/484287849",
+ "include_ways": [
+  484287845,
+  484287846,
+  484287847,
+  484287848
+ ],
+ "osm_bbox": [
+  140.7062,
+  38.4128,
+  140.7289,
+  38.4241
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "5129f1bb0e656ae6dd2ebe1941976c060072536e",
+  "cc": "JP",
+  "runs": 13,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1373",
+  "web": "https://www.springvalley.co.jp/"
+ },
+ "area_name": "スプリングバレー泉高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs climb more than 12 m; 21% of the run length has no rating in OpenStreetMap"
+}

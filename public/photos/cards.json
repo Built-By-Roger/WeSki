@@ -104,6 +104,11 @@
   "runs": 92,
   "lifts": 7
  },
+ "amihari-onsen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "andes-tower-hills": {
   "made": "2026-12-13",
   "runs": 16,
@@ -113,6 +118,16 @@
   "made": "2026-11-25",
   "runs": 89,
   "lifts": 9
+ },
+ "ani-mt-moriyoshi": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 4
+ },
+ "anilio-metsovo": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 4
  },
  "annaboda-storstenshojde": {
   "made": "2026-12-13",
@@ -253,6 +268,11 @@
   "made": "2026-12-13",
   "runs": 30,
   "lifts": 15
+ },
+ "base-chunkurchak": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "bear-creek-mountain-slopes": {
   "made": "2026-12-13",
@@ -448,6 +468,11 @@
   "made": "2026-12-13",
   "runs": 22,
   "lifts": 14
+ },
+ "bortelid-skisenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "boston-mills": {
   "made": "2026-11-25",
@@ -1649,6 +1674,11 @@
   "runs": 15,
   "lifts": 3
  },
+ "laajavuori": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 6
+ },
  "labrador-mountain": {
   "made": "2026-12-13",
   "runs": 23,
@@ -1759,6 +1789,11 @@
   "runs": 45,
   "lifts": 54
  },
+ "litmanova": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "lofsdalen": {
   "made": "2026-12-13",
   "runs": 24,
@@ -1843,6 +1878,11 @@
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 7
+ },
+ "malyovitsa": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 5
  },
  "mammoth": {
   "made": "2026-11-25",
@@ -2379,6 +2419,11 @@
   "runs": 125,
   "lifts": 21
  },
+ "okunakayamakogen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "okutadami-maruyama": {
   "made": "2026-12-13",
   "runs": 3,
@@ -2423,6 +2468,11 @@
   "made": "2026-11-25",
   "runs": 296,
   "lifts": 44
+ },
+ "pallas-hiihtokeskus-pallas": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "pamporovo": {
   "made": "2026-12-13",
@@ -2478,6 +2528,11 @@
   "made": "2026-12-13",
   "runs": 25,
   "lifts": 10
+ },
+ "pelion-agriolefkes-centre": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 5
  },
  "perfect-north-slopes": {
   "made": "2026-11-25",
@@ -2708,6 +2763,11 @@
   "made": "2026-12-13",
   "runs": 12,
   "lifts": 7
+ },
+ "resort-xinjiang-uyghur-1d4e49": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 8
  },
  "resort-xinjiang-uyghur-6230ab": {
   "made": "2026-12-13",
@@ -3129,6 +3189,11 @@
   "runs": 18,
   "lifts": 6
  },
+ "sogn-skisenter": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 4
+ },
  "solden": {
   "made": "2026-11-25",
   "runs": 60,
@@ -3179,6 +3244,11 @@
   "runs": 11,
   "lifts": 5
  },
+ "sotwiny-arena": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 4
+ },
  "spirit-mountain": {
   "made": "2026-12-13",
   "runs": 20,
@@ -3193,6 +3263,11 @@
   "made": "2026-11-25",
   "runs": 83,
   "lifts": 40
+ },
+ "stacja-narciarska-laskowa-kamionna": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
  },
  "steamboat": {
   "made": "2026-11-25",
@@ -3319,6 +3394,11 @@
   "runs": 50,
   "lifts": 7
  },
+ "sveitsin-hiihtokeskus": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 5
+ },
  "swiss-valley-lodge": {
   "made": "2026-12-13",
   "runs": 13,
@@ -3348,6 +3428,11 @@
   "made": "2026-11-25",
   "runs": 75,
   "lifts": 7
+ },
+ "tanay": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 3
  },
  "tandadalen": {
   "made": "2026-12-13",
