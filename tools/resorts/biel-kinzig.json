@@ -1,0 +1,47 @@
+{
+ "id": "biel-kinzig",
+ "name": "Biel - Kinzig",
+ "region": "Uri, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9284208",
+ "include_ways": [
+  30708113,
+  30708115,
+  37674362,
+  236999693,
+  307652185,
+  326004889,
+  331321589,
+  331321590,
+  1134228527
+ ],
+ "osm_bbox": [
+  8.6762,
+  46.8665,
+  8.7198,
+  46.9105
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "2e9f9eacafa4e8547af611b73b19941325210b17",
+  "cc": "CH",
+  "runs": 15,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "3724",
+  "web": "https://www.biel-kinzigag.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Luftseilbahn Brügg-Riedlig",
+  "Luftseilbahn Riedlig-Kinzig"
+ ],
+ "hold": "9 lift ends cut off: Luftseilbahn Eierschwand-Ruogig (base): no way back; Luftseilbahn Eierschwand-Ruogig (top): no way back; Luftseilbahn Brügg-Eierschwand (top): no way back; Luftseilbahn Witerschwanden-Eggenbergli (bas; 1 runs climb more than 12 m"
+}

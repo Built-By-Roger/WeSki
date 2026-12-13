@@ -1,0 +1,42 @@
+{
+ "id": "niederhorn",
+ "name": "Niederhorn",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9196877",
+ "include_ways": [
+  24668917,
+  24668918,
+  24668919,
+  24668920,
+  24668921,
+  24668922,
+  112229957,
+  230502953
+ ],
+ "osm_bbox": [
+  7.7433,
+  46.6828,
+  7.7979,
+  46.7182
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "6dd4003a0a39fd53c0390b203617c60845f92d6a",
+  "cc": "CH",
+  "runs": 6,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "3787",
+  "web": "https://www.niederhorn.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them); lifts 2 of OpenSkiMap's 8; only 2 of the 8 lifts OpenSkiMap assigns are on the map"
+}

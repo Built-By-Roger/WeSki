@@ -1,0 +1,60 @@
+{
+ "id": "estacion-de-esqui-y-montana-de-sierra-ne",
+ "name": "Estación de Esquí y Montaña de Sierra Nevada",
+ "region": "Granada, Spain",
+ "tz": "Europe/Madrid",
+ "auto": true,
+ "area_osm": "way/654498540",
+ "include_ways": [
+  140608490,
+  140608492,
+  140608496,
+  140608497,
+  140608502,
+  140608505,
+  140608507,
+  140614269,
+  140616286,
+  140616287,
+  140670411,
+  140670413,
+  147065675,
+  147065676,
+  147065683,
+  147065687,
+  147147438,
+  147148042,
+  251023018,
+  251023073,
+  259250345,
+  664799176,
+  1590808326,
+  1590808341,
+  1590814118
+ ],
+ "osm_bbox": [
+  -3.4132,
+  37.0463,
+  -3.3644,
+  37.1045
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "5ee4bbf3ab3be8e91b05b56e05180dd4ee735335",
+  "cc": "ES",
+  "runs": 147,
+  "lifts": 25,
+  "rated": 1.0,
+  "skimap": "1997",
+  "web": "https://sierranevada.es"
+ },
+ "area_name": "Estación de Esquí y Montaña de Sierra Nevada",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

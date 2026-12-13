@@ -1,0 +1,35 @@
+{
+ "id": "st-antonien",
+ "name": "St. Antönien",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9052149",
+ "include_ways": [
+  335842123
+ ],
+ "osm_bbox": [
+  9.7919,
+  46.9656,
+  9.8141,
+  46.9774
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "6bf3bc3c072614f9516e18f26c1ad951ad140f3f",
+  "cc": "CH",
+  "runs": 6,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": "18000",
+  "web": "https://www.skiliftjunker.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}
