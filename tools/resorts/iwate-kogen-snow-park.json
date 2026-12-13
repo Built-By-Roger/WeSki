@@ -1,0 +1,41 @@
+{
+ "id": "iwate-kogen-snow-park",
+ "name": "岩手高原スノーパーク, Iwate Kogen Snow Park",
+ "region": "Iwate Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201572452",
+ "include_ways": [
+  737877704,
+  737877705,
+  737877706,
+  737877707,
+  737877708,
+  737877710
+ ],
+ "osm_bbox": [
+  140.9561,
+  39.8108,
+  140.9742,
+  39.8346
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "e8ba98e7a6c5bf64f1ba3c45c3b5d141e7d40f76",
+  "cc": "JP",
+  "runs": 12,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1357",
+  "web": "https://iwatekogen.jp/"
+ },
+ "area_name": "岩手高原スノーパーク",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

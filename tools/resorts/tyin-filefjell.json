@@ -1,0 +1,40 @@
+{
+ "id": "tyin-filefjell",
+ "name": "Tyin-Filefjell",
+ "region": "Innlandet, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "way/1257436350",
+ "include_ways": [
+  261804207,
+  261804209,
+  261804210,
+  261804211,
+  261804212
+ ],
+ "osm_bbox": [
+  8.2088,
+  61.1777,
+  8.2581,
+  61.205
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "83b35be66cb9f01a9dbded0904c09f16ad2a544b",
+  "cc": "NO",
+  "runs": 17,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "14567",
+  "web": "https://www.tyinfilefjell.no/ski/skisenter/"
+ },
+ "area_name": "Tyin-Filefjell",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

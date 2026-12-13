@@ -1,0 +1,41 @@
+{
+ "id": "abzakovo",
+ "name": "Абзаково (Abzakovo)",
+ "region": "Bashkortostan, RU",
+ "tz": "Asia/Yekaterinburg",
+ "auto": true,
+ "include_ways": [
+  30098248,
+  30098249,
+  30100563,
+  96913581,
+  142240054,
+  894506057,
+  894506058,
+  894506059
+ ],
+ "osm_bbox": [
+  58.5921,
+  53.7811,
+  58.6386,
+  53.8207
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0373c6cdefbdb84dc4bd67eef2b3e6bd9369f50b",
+  "cc": "RU",
+  "runs": 19,
+  "lifts": 8,
+  "rated": 0.737,
+  "skimap": "1945",
+  "web": "https://abzakovo.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "33% of the run length has no rating in OpenStreetMap"
+}

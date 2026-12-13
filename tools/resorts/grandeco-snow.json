@@ -1,0 +1,40 @@
+{
+ "id": "grandeco-snow",
+ "name": "グランデコスノーリゾート, Grandeco Snow",
+ "region": "Fukushima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/320005478",
+ "include_ways": [
+  254086263,
+  254086283,
+  254086284,
+  254086285,
+  254086286
+ ],
+ "osm_bbox": [
+  140.1183,
+  37.6905,
+  140.1374,
+  37.7265
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "b2a727fbafce481ff205b09203009c53f5b41ab4",
+  "cc": "JP",
+  "runs": 21,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1417",
+  "web": "http://www.grandeco.com/hotel_resort/"
+ },
+ "area_name": "グランデコスノーリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
