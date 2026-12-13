@@ -1,0 +1,40 @@
+| Resort | Region | Time (s) | Lifts (ours / OpenSkiMap) | Runs shown / named (OpenSkiMap runs) | Run pieces reachable | Ratings | Terrain | Gate | Why held / notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Pra-Loup 1600 (`pra-loup-1600`) | Alpes-de-Haute-Provence, France | 174 | 21 / 21 | 265 / 130 (245) | 260 / 272 | OpenStreetMap, not checked | 1 m | hold | 13 runs drawn twice; lifts not joined to the rest of the map (isolated by rule): TSF3 Agneliers; ratings not checked against the resort |
+| Pal-Arinsal (`pal-arinsal`) | Massana, Andorra | 71 | 31 / 31 | 65 / 42 (63) | 65 / 65 | OpenStreetMap, not checked | 30 m | hold | lifts not joined to the rest of the map (isolated by rule): Arinsal-Pal, les Fonts, la Tossa, Port Negre, els Orriols, Arinsal, el Cortal; ratings not checked against the resort; 30 m terrain; 2 lift ends joined by rule |
+| Engelberg Titlis (`engelberg-titlis`) | Nidwalden, Switzerland | 93 | 22 / 30 | 95 / 25 (96) | 95 / 95 | OpenStreetMap, not checked | 1 m | hold | lifts 22 of OpenSkiMap's 30; only 22 of the 30 lifts OpenSkiMap assigns are on the map; lifts not joined to the rest of the map (isolated by rule): Titlis Connect; ratings not checked against the resort |
+| Mürren/Schilthorn (`murren-schilthorn`) | Bern, Switzerland | 190 | 17 / 18 | 62 / 26 (56) | 62 / 62 | OpenStreetMap, not checked | 1 m | hold | only 13 of the 18 lifts OpenSkiMap assigns are on the map; lifts not joined to the rest of the map (isolated by rule): Mürrenbahn; ratings not checked against the resort; 1 lift ends joined by rule |
+| Le Sauze 1400 / Le Super-Sauze 1700 (`le-sauze-1400-le-super-sauze-1700`) | Alpes-de-Haute-Provence, France | 191 | 19 / 19 | 123 / 45 (126) | 125 / 125 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Sansicario (`sansicario`) | Turin, Italy | 57 | 12 / 13 | 72 / 28 (67) | 72 / 72 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Brandnertal – Brand/​Bürserberg (`brandnertal-brand-burserberg`) | Vorarlberg, Austria | 83 | 12 / 12 | 86 / 8 (78) | 85 / 86 | OpenStreetMap, not checked | 30 m | publish | isolated by rule: Schedlerhoflift; ratings not checked against the resort; 30 m terrain |
+| Les Mosses (`les-mosses`) | Vaud, Switzerland | 114 | 14 / 14 | 44 / 24 (39) | 44 / 44 | OpenStreetMap, not checked | 1 m | hold | lifts not joined to the rest of the map (isolated by rule): ; ratings not checked against the resort |
+| Leysin (`leysin`) | Vaud, Switzerland | 113 | 12 / 13 | 64 / 2 (43) | 64 / 64 | OpenStreetMap, not checked | 1 m | publish | isolated by rule: Magic carpet; ratings not checked against the resort |
+| Queyras - Molines/Saint-Véran (`queyras-molines-saint-veran`) | Hautes-Alpes, France | 60 | 13 / 13 | 42 / 30 (44) | 42 / 42 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Grächen (`grachen`) | Valais, Switzerland | 91 | 15 / 15 | 43 / 1 (32) | 43 / 43 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| San Martino di Castrozza - Passo Rolle (`san-martino-di-castrozza-passo-rolle`) | Trento, Italy | 95 | 21 / 21 | 65 / 36 (64) | 38 / 65 | OpenStreetMap, not checked | 30 m | hold | lifts not joined to the rest of the map (isolated by rule): Paradiso, Ferrari, Cimon, Castellazzo, Cabinovia Colverde, Funivia Rosetta; ratings not checked against the resort; 30 m terrain |
+| Tauplitz / Bad Mitterndorf (`tauplitz-bad-mitterndorf`) | Styria, Austria | 79 | 18 / 18 | 118 / 20 (103) | 124 / 124 | OpenStreetMap, not checked | 30 m | hold | 9 dead-end runs; ratings not checked against the resort; 30 m terrain |
+| Zauchensee-Flachauwinkl (`zauchensee-flachauwinkl`) | Salzburg, Austria | 153 | 14 / 14 | 81 / 26 (79) | 84 / 84 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Brigels-Waltensburg-Andiast, Brigels-Waltenburg-Andiast, Breil-Vuorz-Andiast (`brigels-waltensburg-andiast-brigels-walt`) | Graubunden, Switzerland | 72 | 12 / 12 | 77 / 29 (49) | 77 / 77 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Masella (`masella`) | Barcelona, Spain | 40 | 20 / 18 | 104 / 79 (100) | 104 / 104 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| La Molina (`la-molina`) | Barcelona, Spain | 56 | 17 / 17 | 71 / 53 (64) | 71 / 71 | OpenStreetMap, not checked | 30 m | publish | lift ends: 0 outside the network, 2 with no run; isolated by rule: TQ Set Fonts, CT Comabella; ratings not checked against the resort; 30 m terrain |
+| Betelberg (`betelberg`) | Bern, Switzerland | 89 | 10 / 10 | 30 / 10 (30) | 30 / 30 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Skiarea San Domenico (`skiarea-san-domenico`) | Verbano-Cusio-Ossola, Italy | 34 | 7 / 7 | 51 / 23 (45) | 51 / 51 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Savognin (`savognin`) | Graubunden, Switzerland | 110 | 12 / 8 | 73 / 21 (57) | 73 / 73 | OpenStreetMap, not checked | 1 m | publish | isolated by rule: Kleinskilift Tigignas; ratings not checked against the resort; 1 lift ends joined by rule |
+| Ponte di Legno - Passo Tonale (`ponte-di-legno-passo-tonale`) | Brescia, Italy | 112 | 28 / 28 | 110 / 43 (98) | 110 / 110 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Bürchen - Törbel (`burchen-torbel`) | Valais, Switzerland | 55 | 7 / 7 | 41 / 31 (41) | 41 / 41 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Melchsee-Frutt (`melchsee-frutt`) | Bern, Switzerland | 105 | 14 / 14 | 71 / 17 (72) | 71 / 71 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Meiringen - Hasliberg (`meiringen-hasliberg`) | Bern, Switzerland | 212 | 16 / 16 | 62 / 6 (60) | 62 / 62 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| St Johann in Tirol (`st-johann-in-tirol`) | Tyrol, Austria | 80 | 13 / 13 | 64 / 34 (54) | 64 / 64 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Sainte-Foy Tarentaise (`sainte-foy-tarentaise`) | Savoie, France | 313 | 6 / 6 | 49 / 26 (33) | 49 / 49 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Les Angles, Els Angles (`les-angles-els-angles`) | Pyrénées-Orientales, France | 187 | 21 / 21 | 70 / 39 (67) | 70 / 70 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Paganella, Area sciistica Andalo Fai della Paganella (`paganella-sciistica-andalo-fai-della-pag`) | Trento, Italy | 54 | 16 / 16 | 65 / 27 (65) | 67 / 67 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Valfréjus (`valfrejus`) | Savoie, France | 87 | 10 / 9 | 84 / 28 (41) | 84 / 84 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Kolašin 1450 ski resort, Kolašin 1450 ski rezort, Колашин 1450 ски резорт (`kolasin-1450-kolasin-1450-rezort-1450`) | Andrijevica, ME | 12 | 5 / 5 | 27 / 14 (27) | 27 / 27 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+
+Not in the table: les-rousses-vaud failed to build (47% terrain holes) and is held in its config.
+
+## Questions for the owner
+
+- Big names held by the gate, which need hand-linking: engelberg-titlis (22 of 30 lifts), murren-schilthorn (13 of 18 lifts), pal-arinsal (Andorra; cut-off lifts), san-martino-di-castrozza-passo-rolle (cut-off lifts), pra-loup-1600 (13 runs drawn twice), tauplitz-bad-mitterndorf (9 dead ends), les-mosses (cut-off lifts).
+- kolasin-1450 publishes now that Montenegro's numbers are on main.
+- masella is held by hand: it shares its summit with la-molina (the linked Alp 2500 area); one map per place.

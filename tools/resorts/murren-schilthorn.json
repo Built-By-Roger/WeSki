@@ -1,0 +1,62 @@
+{
+ "id": "murren-schilthorn",
+ "name": "Mürren/Schilthorn",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/3412585",
+ "include_ways": [
+  25010804,
+  25010926,
+  150258430,
+  150259405,
+  150259832,
+  150266054,
+  150268087,
+  150268609,
+  150268906,
+  150270143,
+  154475630,
+  208096176,
+  230567296,
+  230567297,
+  817161870,
+  817161871,
+  817161872,
+  817161873
+ ],
+ "osm_bbox": [
+  7.8249,
+  46.5399,
+  7.9177,
+  46.6102
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "d9ac8983541d7960d801802ce64751267338b5e4",
+  "cc": "CH",
+  "runs": 56,
+  "lifts": 18,
+  "rated": 1.0,
+  "skimap": "17208",
+  "web": "https://schilthorn.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Stechelberg - Mürren",
+  "Stechelberg – Gimmelwald"
+ ],
+ "isolated_lifts": [
+  "Mürrenbahn"
+ ],
+ "isolated_notes": {
+  "Mürrenbahn": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 13 of the 18 lifts OpenSkiMap assigns are on the map; lifts not joined to the rest of the map (isolated by rule): Mürrenbahn"
+}

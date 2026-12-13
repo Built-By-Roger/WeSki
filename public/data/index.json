@@ -842,7 +842,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1290,7 +1290,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1594,6 +1594,27 @@
   "ext": [
    2254,
    2394
+  ]
+ },
+ {
+  "id": "betelberg",
+  "name": "Betelberg",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.42609,
+  "lon": 7.40695,
+  "baseLat": 46.45301,
+  "baseLon": 7.43697,
+  "top": 1999,
+  "base": 1098,
+  "trails": 10,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 674320,
+  "checked": false,
+  "ext": [
+   3332,
+   4550
   ]
  },
  {
@@ -2163,7 +2184,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2386,6 +2407,28 @@
   ]
  },
  {
+  "id": "brandnertal-brand-burserberg",
+  "name": "Brandnertal \u2013 Brand/\u200bB\u00fcrserberg",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.10929,
+  "lon": 9.6939,
+  "baseLat": 47.14355,
+  "baseLon": 9.77487,
+  "top": 1973,
+  "base": 890,
+  "trails": 8,
+  "lifts": 12,
+  "zones": false,
+  "bytes": 1507271,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7014,
+   6944
+  ]
+ },
+ {
   "id": "brandywine",
   "name": "Brandywine",
   "region": "Ohio, USA",
@@ -2509,6 +2552,27 @@
   "ext": [
    3822,
    4438
+  ]
+ },
+ {
+  "id": "brigels-waltensburg-andiast-brigels-walt",
+  "name": "Brigels-Waltensburg-Andiast, Brigels-Waltenburg-Andiast, Breil-Vuorz-Andiast",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.80811,
+  "lon": 9.05994,
+  "baseLat": 46.7768,
+  "baseLon": 9.10193,
+  "top": 2412,
+  "base": 1102,
+  "trails": 29,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 840865,
+  "checked": false,
+  "ext": [
+   4228,
+   5390
   ]
  },
  {
@@ -2787,6 +2851,27 @@
   ]
  },
  {
+  "id": "burchen-torbel",
+  "name": "B\u00fcrchen - T\u00f6rbel",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.23857,
+  "lon": 7.81216,
+  "baseLat": 46.27104,
+  "baseLon": 7.82651,
+  "top": 2509,
+  "base": 1565,
+  "trails": 31,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 576858,
+  "checked": false,
+  "ext": [
+   2604,
+   5292
+  ]
+ },
+ {
   "id": "burke",
   "name": "Burke Mountain",
   "region": "Vermont, USA",
@@ -2821,7 +2906,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2842,7 +2927,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -5528,6 +5613,27 @@
   ]
  },
  {
+  "id": "grachen",
+  "name": "Gr\u00e4chen",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.17567,
+  "lon": 7.85863,
+  "baseLat": 46.19668,
+  "baseLon": 7.84153,
+  "top": 2863,
+  "base": 1619,
+  "trails": 1,
+  "lifts": 15,
+  "zones": true,
+  "bytes": 751795,
+  "checked": false,
+  "ext": [
+   3388,
+   5908
+  ]
+ },
+ {
   "id": "grand-sunpia-inawashiro",
   "name": "\u30b0\u30e9\u30f3\u30c9\u30b5\u30f3\u30d4\u30a2\u732a\u82d7\u4ee3\u30ea\u30be\u30fc\u30c8\u30b9\u30ad\u30fc\u5834, Grand Sunpia Inawashiro",
   "region": "Fukushima Prefecture, Japan",
@@ -5710,7 +5816,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -5967,7 +6073,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -6375,7 +6481,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -8055,6 +8161,28 @@
   ]
  },
  {
+  "id": "kolasin-1450-kolasin-1450-rezort-1450",
+  "name": "Kola\u0161in 1450 ski resort, Kola\u0161in 1450 ski rezort, \u041a\u043e\u043b\u0430\u0448\u0438\u043d 1450 \u0441\u043a\u0438 \u0440\u0435\u0437\u043e\u0440\u0442",
+  "region": "Andrijevica, ME",
+  "tz": "Europe/Podgorica",
+  "lat": 42.81049,
+  "lon": 19.63401,
+  "baseLat": 42.82901,
+  "baseLon": 19.62952,
+  "top": 1915,
+  "base": 1424,
+  "trails": 14,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 346434,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3164,
+   3136
+  ]
+ },
+ {
   "id": "kolasin-1600",
   "name": "Kola\u0161in 1600",
   "region": "Kolasin, ME",
@@ -8336,6 +8464,28 @@
   "ext": [
    8778,
    6958
+  ]
+ },
+ {
+  "id": "la-molina",
+  "name": "La Molina",
+  "region": "Barcelona, Spain",
+  "tz": "Europe/Madrid",
+  "lat": 42.31973,
+  "lon": 1.89345,
+  "baseLat": 42.33468,
+  "baseLon": 1.93501,
+  "top": 2521,
+  "base": 1657,
+  "trails": 53,
+  "lifts": 17,
+  "zones": false,
+  "bytes": 850529,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6608,
+   3934
   ]
  },
  {
@@ -8745,6 +8895,27 @@
   ]
  },
  {
+  "id": "le-sauze-1400-le-super-sauze-1700",
+  "name": "Le Sauze 1400 / Le Super-Sauze 1700",
+  "region": "Alpes-de-Haute-Provence, France",
+  "tz": "Europe/Paris",
+  "lat": 44.34823,
+  "lon": 6.72914,
+  "baseLat": 44.37209,
+  "baseLon": 6.68049,
+  "top": 2388,
+  "base": 1378,
+  "trails": 45,
+  "lifts": 19,
+  "zones": true,
+  "bytes": 964793,
+  "checked": false,
+  "ext": [
+   5264,
+   5068
+  ]
+ },
+ {
   "id": "le-valinouet",
   "name": "Le Valinouet",
   "region": "Quebec, Canada",
@@ -8806,6 +8977,27 @@
   "ext": [
    5684,
    5460
+  ]
+ },
+ {
+  "id": "les-angles-els-angles",
+  "name": "Les Angles, Els Angles",
+  "region": "Pyr\u00e9n\u00e9es-Orientales, France",
+  "tz": "Europe/Paris",
+  "lat": 42.57844,
+  "lon": 2.03213,
+  "baseLat": 42.57727,
+  "baseLon": 2.07055,
+  "top": 2359,
+  "base": 1655,
+  "trails": 39,
+  "lifts": 21,
+  "zones": false,
+  "bytes": 928281,
+  "checked": false,
+  "ext": [
+   4172,
+   3822
   ]
  },
  {
@@ -8954,6 +9146,27 @@
   "ext": [
    4830,
    5250
+  ]
+ },
+ {
+  "id": "leysin",
+  "name": "Leysin",
+  "region": "Vaud, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.37209,
+  "lon": 6.99845,
+  "baseLat": 46.3762,
+  "baseLon": 7.04926,
+  "top": 2192,
+  "base": 1324,
+  "trails": 2,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 891797,
+  "checked": false,
+  "ext": [
+   4830,
+   5012
   ]
  },
  {
@@ -9817,6 +10030,48 @@
   ]
  },
  {
+  "id": "meiringen-hasliberg",
+  "name": "Meiringen - Hasliberg",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.7634,
+  "lon": 8.25893,
+  "baseLat": 46.72835,
+  "baseLon": 8.19212,
+  "top": 2432,
+  "base": 626,
+  "trails": 6,
+  "lifts": 16,
+  "zones": false,
+  "bytes": 1428655,
+  "checked": false,
+  "ext": [
+   7686,
+   5222
+  ]
+ },
+ {
+  "id": "melchsee-frutt",
+  "name": "Melchsee-Frutt",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.75354,
+  "lon": 8.28293,
+  "baseLat": 46.80192,
+  "baseLon": 8.27902,
+  "top": 2231,
+  "base": 1077,
+  "trails": 17,
+  "lifts": 14,
+  "zones": true,
+  "bytes": 713007,
+  "checked": false,
+  "ext": [
+   3822,
+   6398
+  ]
+ },
+ {
   "id": "meraker-alpinsenter",
   "name": "Mer\u00e5ker alpinsenter",
   "region": "Tr\u00f8ndelag, Norway",
@@ -10442,7 +10697,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -12374,6 +12629,28 @@
   ]
  },
  {
+  "id": "paganella-sciistica-andalo-fai-della-pag",
+  "name": "Paganella, Area sciistica Andalo Fai della Paganella",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.1439,
+  "lon": 11.0377,
+  "baseLat": 46.16137,
+  "baseLon": 11.00258,
+  "top": 2123,
+  "base": 1026,
+  "trails": 27,
+  "lifts": 16,
+  "zones": true,
+  "bytes": 1086448,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5390,
+   5222
+  ]
+ },
+ {
   "id": "pajarito-mountain",
   "name": "Pajarito Mountain",
   "region": "New Mexico, USA",
@@ -13030,7 +13307,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -13099,6 +13376,28 @@
   "ext": [
    2408,
    2352
+  ]
+ },
+ {
+  "id": "ponte-di-legno-passo-tonale",
+  "name": "Ponte di Legno - Passo Tonale",
+  "region": "Brescia, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.22009,
+  "lon": 10.58529,
+  "baseLat": 46.24648,
+  "baseLon": 10.47284,
+  "top": 2992,
+  "base": 1122,
+  "trails": 43,
+  "lifts": 28,
+  "zones": true,
+  "bytes": 1709887,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   9972,
+   8874
   ]
  },
  {
@@ -13375,6 +13674,27 @@
   "ext": [
    1344,
    1750
+  ]
+ },
+ {
+  "id": "queyras-molines-saint-veran",
+  "name": "Queyras - Molines/Saint-V\u00e9ran",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.704,
+  "lon": 6.89921,
+  "baseLat": 44.72054,
+  "baseLon": 6.84791,
+  "top": 2805,
+  "base": 1742,
+  "trails": 30,
+  "lifts": 13,
+  "zones": false,
+  "bytes": 664387,
+  "checked": false,
+  "ext": [
+   5082,
+   3626
   ]
  },
  {
@@ -14398,6 +14718,27 @@
   ]
  },
  {
+  "id": "sainte-foy-tarentaise",
+  "name": "Sainte-Foy Tarentaise",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.57294,
+  "lon": 6.92708,
+  "baseLat": 45.57707,
+  "baseLon": 6.89398,
+  "top": 2620,
+  "base": 1516,
+  "trails": 26,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 575332,
+  "checked": false,
+  "ext": [
+   3710,
+   3598
+  ]
+ },
+ {
   "id": "salla",
   "name": "Salla",
   "region": "Lapland, Finland",
@@ -14459,6 +14800,28 @@
   "ext": [
    2072,
    1414
+  ]
+ },
+ {
+  "id": "sansicario",
+  "name": "Sansicario",
+  "region": "Turin, Italy",
+  "tz": "Europe/Rome",
+  "lat": 44.97645,
+  "lon": 6.85988,
+  "baseLat": 44.94569,
+  "baseLon": 6.79729,
+  "top": 2687,
+  "base": 1361,
+  "trails": 28,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 956457,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6202,
+   4746
   ]
  },
  {
@@ -14607,6 +14970,27 @@
   "ext": [
    2268,
    3402
+  ]
+ },
+ {
+  "id": "savognin",
+  "name": "Savognin",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.56941,
+  "lon": 9.51468,
+  "baseLat": 46.59663,
+  "baseLon": 9.59177,
+  "top": 2700,
+  "base": 1167,
+  "trails": 21,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 1324218,
+  "checked": false,
+  "ext": [
+   6818,
+   6860
   ]
  },
  {
@@ -14924,7 +15308,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -15531,6 +15915,28 @@
   "ext": [
    1862,
    1428
+  ]
+ },
+ {
+  "id": "skiarea-san-domenico",
+  "name": "Skiarea San Domenico",
+  "region": "Verbano-Cusio-Ossola, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.26325,
+  "lon": 8.22143,
+  "baseLat": 46.24946,
+  "baseLon": 8.18819,
+  "top": 2486,
+  "base": 1370,
+  "trails": 23,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 424629,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3668,
+   3416
   ]
  },
  {
@@ -16562,6 +16968,28 @@
   "ext": [
    12254,
    11374
+  ]
+ },
+ {
+  "id": "st-johann-in-tirol",
+  "name": "St Johann in Tirol",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.48422,
+  "lon": 12.4283,
+  "baseLat": 47.51437,
+  "baseLon": 12.44922,
+  "top": 1600,
+  "base": 683,
+  "trails": 34,
+  "lifts": 13,
+  "zones": false,
+  "bytes": 1196020,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5040,
+   4970
   ]
  },
  {
@@ -18535,6 +18963,27 @@
   ]
  },
  {
+  "id": "valfrejus",
+  "name": "Valfr\u00e9jus",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.14448,
+  "lon": 6.67084,
+  "baseLat": 45.17553,
+  "baseLon": 6.65542,
+  "top": 2722,
+  "base": 1551,
+  "trails": 28,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 794067,
+  "checked": false,
+  "ext": [
+   4368,
+   5208
+  ]
+ },
+ {
   "id": "vallasen-hallandsas",
   "name": "Vall\u00e5sen (Hallands\u00e5s)",
   "region": "Halland, Sweden",
@@ -18892,7 +19341,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -19702,6 +20151,28 @@
   "ext": [
    5348,
    4606
+  ]
+ },
+ {
+  "id": "zauchensee-flachauwinkl",
+  "name": "Zauchensee-Flachauwinkl",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.27327,
+  "lon": 13.44635,
+  "baseLat": 47.29451,
+  "baseLon": 13.39895,
+  "top": 2171,
+  "base": 1011,
+  "trails": 26,
+  "lifts": 14,
+  "zones": false,
+  "bytes": 1070689,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7406,
+   4046
   ]
  },
  {

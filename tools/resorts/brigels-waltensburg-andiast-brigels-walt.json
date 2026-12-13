@@ -1,0 +1,45 @@
+{
+ "id": "brigels-waltensburg-andiast-brigels-walt",
+ "name": "Brigels-Waltensburg-Andiast, Brigels-Waltenburg-Andiast, Breil-Vuorz-Andiast",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9050228",
+ "include_ways": [
+  22920532,
+  22920533,
+  22920534,
+  22920535,
+  22920536,
+  22920537,
+  907534293,
+  919679055,
+  1457448612,
+  1457448613,
+  1457448614,
+  1457448618
+ ],
+ "osm_bbox": [
+  9.0555,
+  46.7653,
+  9.1059,
+  46.811
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "2826e74d5f33a0bd943b7353dcda7e1419c36ace",
+  "cc": "CH",
+  "runs": 49,
+  "lifts": 12,
+  "rated": 1.0,
+  "skimap": "1018",
+  "web": "https://www.brigels-bergbahnen.ch"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

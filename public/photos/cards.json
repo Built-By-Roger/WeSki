@@ -374,6 +374,11 @@
   "runs": 41,
   "lifts": 6
  },
+ "betelberg": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 10
+ },
  "big-bear": {
   "made": "2026-12-13",
   "runs": 15,
@@ -559,6 +564,11 @@
   "runs": 46,
   "lifts": 33
  },
+ "brandnertal-brand-burserberg": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 12
+ },
  "brandywine": {
   "made": "2026-11-25",
   "runs": 9,
@@ -588,6 +598,11 @@
   "made": "2026-11-25",
   "runs": 61,
   "lifts": 11
+ },
+ "brigels-waltensburg-andiast-brigels-walt": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 12
  },
  "brighton": {
   "made": "2026-11-25",
@@ -653,6 +668,11 @@
   "made": "2026-12-13",
   "runs": 69,
   "lifts": 27
+ },
+ "burchen-torbel": {
+  "made": "2026-12-13",
+  "runs": 31,
+  "lifts": 7
  },
  "burke": {
   "made": "2026-11-25",
@@ -1294,6 +1314,11 @@
   "runs": 15,
   "lifts": 6
  },
+ "grachen": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 15
+ },
  "grand-sunpia-inawashiro": {
   "made": "2026-12-13",
   "runs": 10,
@@ -1884,6 +1909,11 @@
   "runs": 0,
   "lifts": 3
  },
+ "kolasin-1450-kolasin-1450-rezort-1450": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 5
+ },
  "kolasin-1600": {
   "made": "2026-12-13",
   "runs": 17,
@@ -1948,6 +1978,11 @@
   "made": "2026-12-13",
   "runs": 78,
   "lifts": 51
+ },
+ "la-molina": {
+  "made": "2026-12-13",
+  "runs": 53,
+  "lifts": 17
  },
  "la-norma": {
   "made": "2026-12-13",
@@ -2044,6 +2079,11 @@
   "runs": 59,
   "lifts": 9
  },
+ "le-sauze-1400-le-super-sauze-1700": {
+  "made": "2026-12-13",
+  "runs": 45,
+  "lifts": 19
+ },
  "le-valinouet": {
   "made": "2026-12-13",
   "runs": 34,
@@ -2058,6 +2098,11 @@
   "made": "2026-12-13",
   "runs": 43,
   "lifts": 23
+ },
+ "les-angles-els-angles": {
+  "made": "2026-12-13",
+  "runs": 39,
+  "lifts": 21
  },
  "les-arcs": {
   "made": "2026-11-25",
@@ -2093,6 +2138,11 @@
   "made": "2026-12-13",
   "runs": 8,
   "lifts": 27
+ },
+ "leysin": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 12
  },
  "liberty-mountain": {
   "made": "2026-11-25",
@@ -2293,6 +2343,16 @@
   "made": "2026-12-13",
   "runs": 12,
   "lifts": 6
+ },
+ "meiringen-hasliberg": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 16
+ },
+ "melchsee-frutt": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 14
  },
  "meraker-alpinsenter": {
   "made": "2026-12-13",
@@ -2894,6 +2954,11 @@
   "runs": 35,
   "lifts": 6
  },
+ "paganella-sciistica-andalo-fai-della-pag": {
+  "made": "2026-12-13",
+  "runs": 27,
+  "lifts": 16
+ },
  "pajarito-mountain": {
   "made": "2026-11-25",
   "runs": 42,
@@ -3064,6 +3129,11 @@
   "runs": 33,
   "lifts": 3
  },
+ "ponte-di-legno-passo-tonale": {
+  "made": "2026-12-13",
+  "runs": 43,
+  "lifts": 28
+ },
  "porcupine-mountains-winter-sports-comple": {
   "made": "2026-12-13",
   "runs": 20,
@@ -3128,6 +3198,11 @@
   "made": "2026-12-13",
   "runs": 13,
   "lifts": 3
+ },
+ "queyras-molines-saint-veran": {
+  "made": "2026-12-13",
+  "runs": 30,
+  "lifts": 13
  },
  "ragged": {
   "made": "2026-11-25",
@@ -3364,6 +3439,11 @@
   "runs": 44,
   "lifts": 16
  },
+ "sainte-foy-tarentaise": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 6
+ },
  "salla": {
   "made": "2026-12-13",
   "runs": 8,
@@ -3378,6 +3458,11 @@
   "made": "2026-12-13",
   "runs": 8,
   "lifts": 3
+ },
+ "sansicario": {
+  "made": "2026-12-13",
+  "runs": 28,
+  "lifts": 12
  },
  "santa-fe-santa-fe-q38555": {
   "made": "2026-11-25",
@@ -3413,6 +3498,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 5
+ },
+ "savognin": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 12
  },
  "sawmill-family": {
   "made": "2026-12-13",
@@ -3628,6 +3718,11 @@
   "made": "2026-11-25",
   "runs": 17,
   "lifts": 5
+ },
+ "skiarea-san-domenico": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 7
  },
  "skiareal-benecko": {
   "made": "2026-12-13",
@@ -3868,6 +3963,11 @@
   "made": "2026-11-25",
   "runs": 83,
   "lifts": 40
+ },
+ "st-johann-in-tirol": {
+  "made": "2026-12-13",
+  "runs": 34,
+  "lifts": 13
  },
  "stacja-narciarska-laskowa-kamionna": {
   "made": "2026-12-13",
@@ -4329,6 +4429,11 @@
   "runs": 17,
   "lifts": 4
  },
+ "valfrejus": {
+  "made": "2026-12-13",
+  "runs": 28,
+  "lifts": 10
+ },
  "vallasen-hallandsas": {
   "made": "2026-12-13",
   "runs": 9,
@@ -4603,6 +4708,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 35
+ },
+ "zauchensee-flachauwinkl": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 14
  },
  "zavazna-poruba-opalisko": {
   "made": "2026-12-13",

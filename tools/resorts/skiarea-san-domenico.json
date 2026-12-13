@@ -1,0 +1,40 @@
+{
+ "id": "skiarea-san-domenico",
+ "name": "Skiarea San Domenico",
+ "region": "Verbano-Cusio-Ossola, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/6814689",
+ "include_ways": [
+  299978768,
+  299978769,
+  299978770,
+  299978771,
+  299978772,
+  912728655,
+  1548786194
+ ],
+ "osm_bbox": [
+  8.1843,
+  46.2468,
+  8.2253,
+  46.2748
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "85720b1495a8fdf4dd29a0e6d7eacb42fb241c29",
+  "cc": "IT",
+  "runs": 45,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "2052",
+  "web": "https://www.san-domenico.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

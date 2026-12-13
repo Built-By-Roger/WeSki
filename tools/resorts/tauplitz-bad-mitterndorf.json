@@ -1,0 +1,54 @@
+{
+ "id": "tauplitz-bad-mitterndorf",
+ "name": "Tauplitz / Bad Mitterndorf",
+ "region": "Styria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/321520268",
+ "include_ways": [
+  24530719,
+  24612514,
+  24612517,
+  24612519,
+  24613901,
+  24613905,
+  24613909,
+  24613915,
+  24614502,
+  24614513,
+  24614515,
+  24614519,
+  30559976,
+  32452614,
+  48657552,
+  98365863,
+  203768859,
+  1239992315
+ ],
+ "osm_bbox": [
+  13.9379,
+  47.5498,
+  14.0242,
+  47.6051
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "98392622932b17cf8ecfbcdb9ccfef413473fc77",
+  "cc": "AT",
+  "runs": 103,
+  "lifts": 18,
+  "rated": 0.99,
+  "skimap": "625",
+  "web": "https://www.dietauplitz.com/"
+ },
+ "area_name": "Tauplitz / Bad Mitterndorf",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "9 dead-end runs"
+}

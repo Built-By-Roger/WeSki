@@ -1,0 +1,27 @@
+{
+ "id": "savognin",
+ "reachable": [
+  73,
+  73
+ ],
+ "auto_joins": 2,
+ "rule_joins": [
+  "Surface lift (top) ski 119 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/6720604 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [9.5101, 46.5577, 9.5751, 46.5971] to [9.5035, 46.5493, 9.6027, 46.6165]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Kleinskilift Tigignas"
+ ],
+ "seconds": 110,
+ "failed": null,
+ "built": "2026-12-13"
+}
