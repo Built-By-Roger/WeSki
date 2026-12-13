@@ -528,6 +528,27 @@
   ]
  },
  {
+  "id": "big-bear",
+  "name": "Big Bear",
+  "region": "Pennsylvania, USA",
+  "tz": "America/New_York",
+  "lat": 41.52334,
+  "lon": -75.02395,
+  "baseLat": 41.52787,
+  "baseLon": -75.014,
+  "top": 391,
+  "base": 214,
+  "trails": 15,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 190169,
+  "checked": false,
+  "ext": [
+   1932,
+   1512
+  ]
+ },
+ {
   "id": "big-boulder",
   "name": "Big Boulder",
   "region": "Pennsylvania, USA",
@@ -694,6 +715,27 @@
   "ext": [
    1428,
    1400
+  ]
+ },
+ {
+  "id": "bousquet-mountain",
+  "name": "Bousquet Mountain",
+  "region": "Massachusetts, USA",
+  "tz": "America/New_York",
+  "lat": 42.41262,
+  "lon": -73.28435,
+  "baseLat": 42.4189,
+  "baseLon": -73.27757,
+  "top": 549,
+  "base": 343,
+  "trails": 19,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 173446,
+  "checked": false,
+  "ext": [
+   1638,
+   1708
   ]
  },
  {
@@ -1009,6 +1051,27 @@
   "ext": [
    2646,
    1974
+  ]
+ },
+ {
+  "id": "campgaw-mountain",
+  "name": "Campgaw Mountain",
+  "region": "New Jersey, USA",
+  "tz": "America/New_York",
+  "lat": 41.05861,
+  "lon": -74.20057,
+  "baseLat": 41.06002,
+  "baseLon": -74.19581,
+  "top": 220,
+  "base": 146,
+  "trails": 11,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 150314,
+  "checked": false,
+  "ext": [
+   1372,
+   1232
   ]
  },
  {
@@ -1582,6 +1645,27 @@
   ]
  },
  {
+  "id": "holiday-mountain-new-york",
+  "name": "Holiday Mountain",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 41.62489,
+  "lon": -74.60341,
+  "baseLat": 41.6276,
+  "baseLon": -74.61268,
+  "top": 438,
+  "base": 325,
+  "trails": 21,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 184044,
+  "checked": false,
+  "ext": [
+   1820,
+   1806
+  ]
+ },
+ {
   "id": "holiday-valley",
   "name": "Holiday Valley",
   "region": "New York, USA",
@@ -1621,6 +1705,27 @@
   "ext": [
    3458,
    3262
+  ]
+ },
+ {
+  "id": "horseshoe-valley",
+  "name": "Horseshoe Valley",
+  "region": "Ontario, Canada",
+  "tz": "America/Toronto",
+  "lat": 44.54581,
+  "lon": -79.67682,
+  "baseLat": 44.5496,
+  "baseLon": -79.6745,
+  "top": 402,
+  "base": 311,
+  "trails": 25,
+  "lifts": 7,
+  "zones": true,
+  "bytes": 204693,
+  "checked": false,
+  "ext": [
+   1596,
+   1694
   ]
  },
  {
@@ -2322,6 +2427,27 @@
   ]
  },
  {
+  "id": "mont-blanc",
+  "name": "Ski Mont Blanc",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 46.10242,
+  "lon": -74.48377,
+  "baseLat": 46.10765,
+  "baseLon": -74.4899,
+  "top": 543,
+  "base": 343,
+  "trails": 42,
+  "lifts": 7,
+  "zones": true,
+  "bytes": 356665,
+  "checked": false,
+  "ext": [
+   2492,
+   2128
+  ]
+ },
+ {
   "id": "mont-gabriel",
   "name": "Ski Mont Gabriel",
   "region": "Quebec, Canada",
@@ -2448,6 +2574,27 @@
   ]
  },
  {
+  "id": "morin-heights",
+  "name": "Ski Morin Heights",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 45.89548,
+  "lon": -74.27549,
+  "baseLat": 45.89929,
+  "baseLon": -74.27012,
+  "top": 453,
+  "base": 299,
+  "trails": 32,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 289760,
+  "checked": false,
+  "ext": [
+   1932,
+   2030
+  ]
+ },
+ {
   "id": "mount-ashland",
   "name": "Mount Ashland",
   "region": "Oregon, USA",
@@ -2466,6 +2613,27 @@
   "ext": [
    2716,
    1890
+  ]
+ },
+ {
+  "id": "mount-peter",
+  "name": "Mount Peter",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 41.24423,
+  "lon": -74.29187,
+  "baseLat": 41.2469,
+  "baseLon": -74.29513,
+  "top": 327,
+  "base": 244,
+  "trails": 16,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 153528,
+  "checked": false,
+  "ext": [
+   1274,
+   1400
   ]
  },
  {
@@ -3125,6 +3293,27 @@
   ]
  },
  {
+  "id": "plattekill-mountain",
+  "name": "Plattekill Mountain",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 42.28557,
+  "lon": -74.66252,
+  "baseLat": 42.28968,
+  "baseLon": -74.65396,
+  "top": 1008,
+  "base": 713,
+  "trails": 33,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 253019,
+  "checked": false,
+  "ext": [
+   1946,
+   2562
+  ]
+ },
+ {
   "id": "powder-mountain",
   "name": "Powder Mountain",
   "region": "Utah, USA",
@@ -3735,6 +3924,27 @@
   "ext": [
    3318,
    4396
+  ]
+ },
+ {
+  "id": "sommet-olympia",
+  "name": "Sommet Olympia",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 45.91552,
+  "lon": -74.11045,
+  "baseLat": 45.91465,
+  "baseLon": -74.12329,
+  "top": 441,
+  "base": 247,
+  "trails": 35,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 243470,
+  "checked": false,
+  "ext": [
+   2058,
+   1890
   ]
  },
  {

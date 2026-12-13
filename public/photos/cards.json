@@ -124,6 +124,11 @@
   "runs": 41,
   "lifts": 6
  },
+ "big-bear": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 6
+ },
  "big-boulder": {
   "made": "2026-11-25",
   "runs": 18,
@@ -163,6 +168,11 @@
   "made": "2026-11-25",
   "runs": 7,
   "lifts": 7
+ },
+ "bousquet-mountain": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 4
  },
  "boyne-highlands": {
   "made": "2026-11-25",
@@ -238,6 +248,11 @@
   "made": "2026-11-25",
   "runs": 35,
   "lifts": 15
+ },
+ "campgaw-mountain": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 7
  },
  "cannon-mountain": {
   "made": "2026-11-25",
@@ -374,6 +389,11 @@
   "runs": 30,
   "lifts": 7
  },
+ "holiday-mountain-new-york": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 5
+ },
  "holiday-valley": {
   "made": "2026-11-25",
   "runs": 69,
@@ -382,6 +402,11 @@
  "homewood": {
   "made": "2026-11-25",
   "runs": 65,
+  "lifts": 7
+ },
+ "horseshoe-valley": {
+  "made": "2026-12-13",
+  "runs": 25,
   "lifts": 7
  },
  "hunter-mountain": {
@@ -549,6 +574,11 @@
   "runs": 77,
   "lifts": 9
  },
+ "mont-blanc": {
+  "made": "2026-12-13",
+  "runs": 42,
+  "lifts": 7
+ },
  "mont-gabriel": {
   "made": "2026-12-13",
   "runs": 25,
@@ -579,9 +609,19 @@
   "runs": 60,
   "lifts": 6
  },
+ "morin-heights": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 5
+ },
  "mount-ashland": {
   "made": "2026-11-25",
   "runs": 52,
+  "lifts": 6
+ },
+ "mount-peter": {
+  "made": "2026-12-13",
+  "runs": 16,
   "lifts": 6
  },
  "mount-rose-tahoe": {
@@ -739,6 +779,11 @@
   "runs": 39,
   "lifts": 14
  },
+ "plattekill-mountain": {
+  "made": "2026-12-13",
+  "runs": 33,
+  "lifts": 2
+ },
  "powder-mountain": {
   "made": "2026-11-25",
   "runs": 150,
@@ -883,6 +928,11 @@
   "made": "2026-11-25",
   "runs": 87,
   "lifts": 9
+ },
+ "sommet-olympia": {
+  "made": "2026-12-13",
+  "runs": 35,
+  "lifts": 6
  },
  "sommet-saint-sauveur": {
   "made": "2026-11-25",

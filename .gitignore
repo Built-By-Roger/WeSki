@@ -236,6 +236,18 @@ design/store/.raw/
 design/store/.video/
 design/store/video/
 
+# lane A batch 1 (maps in R2)
+public/data/mount-peter/
+public/data/plattekill-mountain/
+public/data/bousquet-mountain/
+public/data/mont-blanc/
+public/data/sommet-olympia/
+public/data/horseshoe-valley/
+public/data/campgaw-mountain/
+public/data/big-bear/
+public/data/morin-heights/
+public/data/holiday-mountain-new-york/
+
 # lane A batch 2 (maps in R2)
 public/data/saskadena-six/
 public/data/thunder-ridge/
