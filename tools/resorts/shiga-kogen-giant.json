@@ -1,0 +1,39 @@
+{
+ "id": "shiga-kogen-giant",
+ "name": "志賀高原 ジャイアントスキー場, Shiga Kogen Giant",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937398573",
+ "include_ways": [
+  309503826,
+  538112889,
+  917853912
+ ],
+ "osm_bbox": [
+  138.4885,
+  36.709,
+  138.5018,
+  36.7241
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "f62b32b55ca87616e0acb32bb104c5488578cf52",
+  "cc": "JP",
+  "runs": 5,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1646",
+  "web": "https://shigakogen-ski.or.jp/lift/giant/"
+ },
+ "area_name": "志賀高原 ジャイアントスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

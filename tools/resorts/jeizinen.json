@@ -1,0 +1,48 @@
+{
+ "id": "jeizinen",
+ "name": "Jeizinen",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/14360202",
+ "include_ways": [
+  61313084,
+  110222871,
+  333492407,
+  333492949,
+  916938618,
+  1037908295
+ ],
+ "osm_bbox": [
+  7.7157,
+  46.3128,
+  7.7432,
+  46.3493
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "83e87ebe8a1f1de9592841d5a224edcb53916952",
+  "cc": "CH",
+  "runs": 15,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "4601",
+  "web": "https://www.gampel-bratsch-tourismus.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Luftseilbahn Gampel-Jeizinen"
+ ],
+ "isolated_lifts": [
+  "Jeizinen - Uflänge"
+ ],
+ "isolated_notes": {
+  "Jeizinen - Uflänge": "rule: not joined to the rest of the lifts on the map"
+ }
+}

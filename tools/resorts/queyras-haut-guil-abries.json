@@ -1,0 +1,49 @@
+{
+ "id": "queyras-haut-guil-abries",
+ "name": "Queyras - Haut-Guil (Abriès)",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/4522202",
+ "include_ways": [
+  185131609,
+  185131624,
+  243806078,
+  243806079,
+  251666768,
+  426750105,
+  426750106,
+  1040342339
+ ],
+ "osm_bbox": [
+  6.9193,
+  44.7645,
+  6.9795,
+  44.8241
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "534530805814dea3640ab85f879f4d122fec8aac",
+  "cc": "FR",
+  "runs": 37,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "670",
+  "web": "https://abries-queyras.com/ski-alpin-abries.html"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Auche",
+  "Combettes"
+ ],
+ "isolated_notes": {
+  "Auche": "rule: not joined to the rest of the lifts on the map",
+  "Combettes": "rule: not joined to the rest of the lifts on the map"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "new-greenpia-tsunan",
+ "name": "ニュー・グリーンピア, New Greenpia Tsunan",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1348679001",
+ "include_ways": [
+  504563774,
+  504563775,
+  504563776
+ ],
+ "osm_bbox": [
+  138.6804,
+  36.9411,
+  138.6962,
+  36.9642
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "148416521229b2b82d1afe5d04f35276e0087b0f",
+  "cc": "JP",
+  "runs": 7,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1526",
+  "web": "https://www.new-greenpia.com/"
+ },
+ "area_name": "ニュー・グリーンピア",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

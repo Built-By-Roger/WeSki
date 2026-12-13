@@ -1,0 +1,43 @@
+{
+ "id": "brixen-plose-plose-di-bressanone-brixen",
+ "name": "Brixen Plose - Plose di Bressanone, Brixen Plose, Plose di Bressanone",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/540700967",
+ "include_ways": [
+  48468606,
+  48468610,
+  48468616,
+  50061557,
+  103429372,
+  325832540,
+  1082102039,
+  1082102040
+ ],
+ "osm_bbox": [
+  11.6761,
+  46.6728,
+  11.7523,
+  46.7035
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "525c3d6dae6550a31a8fc5d3e576493153863b4e",
+  "cc": "IT",
+  "runs": 40,
+  "lifts": 8,
+  "rated": 0.975,
+  "skimap": "3151",
+  "web": "https://www.plose.org/"
+ },
+ "area_name": "Brixen Plose - Plose di Bressanone",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "jakobshorn",
+ "name": "Jakobshorn",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9326272",
+ "include_ways": [
+  29262311,
+  29262312,
+  29262320,
+  29262641,
+  29263247,
+  30092545,
+  30092547,
+  31064394,
+  31065221,
+  31065226,
+  31065232,
+  31065235,
+  213404322,
+  1590608264,
+  1590608265,
+  1590608266,
+  1590608267
+ ],
+ "osm_bbox": [
+  9.8065,
+  46.7467,
+  9.8923,
+  46.8147
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "c880b001fe8a065af66fca1a93ea7ce3d62e546a",
+  "cc": "CH",
+  "runs": 60,
+  "lifts": 17,
+  "rated": 1.0,
+  "skimap": "1009",
+  "web": "https://www.davosklostersmountains.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Bünda"
+ ],
+ "isolated_notes": {
+  "Bünda": "rule: not joined to the rest of the lifts on the map"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "nax-mont-noble",
+ "name": "Nax - Mont Noble",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9195449",
+ "include_ways": [
+  31265813,
+  31265818,
+  31265821,
+  31265828,
+  334255919
+ ],
+ "osm_bbox": [
+  7.4389,
+  46.1925,
+  7.505,
+  46.2326
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "2443e6d5755d0c52af63db1476e83f4f6dee52ac",
+  "cc": "CH",
+  "runs": 22,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "3783",
+  "web": "https://naxmontnoble.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

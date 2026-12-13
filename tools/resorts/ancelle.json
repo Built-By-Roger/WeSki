@@ -1,0 +1,55 @@
+{
+ "id": "ancelle",
+ "name": "Ancelle",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/8021598",
+ "include_ways": [
+  161885227,
+  229596727,
+  229596728,
+  229596729,
+  229596730,
+  229596731,
+  229596734,
+  229596735,
+  251496494,
+  251496495,
+  251496496,
+  251497674,
+  251497675,
+  1033258797
+ ],
+ "osm_bbox": [
+  6.1928,
+  44.6006,
+  6.234,
+  44.6228
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "5d982c5ba126dcd1a357cb1ab735ebcca8f708ee",
+  "cc": "FR",
+  "runs": 58,
+  "lifts": 14,
+  "rated": 1.0,
+  "skimap": "672",
+  "web": "https://ancelleski.fr/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Coste-Belle",
+  "Serreglier"
+ ],
+ "isolated_notes": {
+  "Coste-Belle": "rule: not joined to the rest of the lifts on the map",
+  "Serreglier": "rule: not joined to the rest of the lifts on the map"
+ }
+}

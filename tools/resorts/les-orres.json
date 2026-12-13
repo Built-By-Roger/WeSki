@@ -1,0 +1,56 @@
+{
+ "id": "les-orres",
+ "name": "Les Orres",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/296909728",
+ "include_ways": [
+  86246096,
+  86246137,
+  95976519,
+  95976548,
+  95976556,
+  95976560,
+  95976561,
+  146492548,
+  161021881,
+  161021883,
+  161021884,
+  161021886,
+  161021887,
+  161021888,
+  508187654,
+  1033917519,
+  1033917520,
+  1033917524,
+  1033917525,
+  1155453532,
+  1155453535
+ ],
+ "osm_bbox": [
+  6.547,
+  44.4629,
+  6.5913,
+  44.5024
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "d42aa81cb4e1cba7f24c0f4f19a158df01fe6086",
+  "cc": "FR",
+  "runs": 83,
+  "lifts": 21,
+  "rated": 1.0,
+  "skimap": "683",
+  "web": "https://www.lesorres.com"
+ },
+ "area_name": "Les Orres",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

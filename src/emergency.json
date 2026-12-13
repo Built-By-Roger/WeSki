@@ -698,6 +698,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "alpe-cermis": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "alpe-d-huez-grand-domaine": {
    "country": "FR",
    "phone": "+33 4 76 80 37 38",
@@ -746,6 +750,10 @@
   },
   "amihari-onsen": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "ancelle": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "andes-tower-hills": {
@@ -880,6 +888,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "balderschwang-hochschelpen-riedberger-ho": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "balme-vallorcine": {
    "country": "FR",
    "checked": "2026-11-24"
@@ -964,12 +976,20 @@
    "label": "Belleayre Summit Ski Patrol",
    "source": "https://skimap.org/skimaps/view/39221 (the resort's own trail map, phone printed on it)"
   },
+  "bellwald": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "belvedere-col-rodella-passo-pordoi": {
    "country": "IT",
    "checked": "2026-12-13"
   },
   "bergbahnen-disentis": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "bergeralm": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "berkshire-east": {
@@ -1222,6 +1242,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "brixen-plose-plose-di-bressanone-brixen": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "bromley-mountain-bromley-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1413,6 +1437,14 @@
    "country": "AR",
    "checked": "2026-12-13"
   },
+  "chaillol-chalhol": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "champorcher": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "chamrousse-isere-13e89a": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1578,6 +1610,10 @@
    "country": "IS",
    "checked": "2026-12-13"
   },
+  "damuls-mellau": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "de-du-mont-bellevue": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1698,12 +1734,20 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "elm": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "elsigenalp": {
    "country": "CH",
    "checked": "2026-12-13"
   },
   "elysian-gangchon": {
    "country": "KR",
+   "checked": "2026-12-13"
+  },
+  "espace-cambre-d-aze": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "espace-diamant": {
@@ -1756,6 +1800,10 @@
   },
   "fjatervalen": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "folgaria-sciistica-folgaria": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "folgarida-marilleva": {
@@ -1814,6 +1862,14 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "gargellen": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "garmisch-classic": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "gausta-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -1844,6 +1900,10 @@
   },
   "glencoe-mountain": {
    "country": "GB",
+   "checked": "2026-12-13"
+  },
+  "golm": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "gore-mountain": {
@@ -1900,6 +1960,18 @@
   },
   "greek-peak-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "gressoney-saint-jean": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "grindelwald-first": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "groarltal-dorfgastein": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "grong-skisenter": {
@@ -2079,6 +2151,14 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "hochlitten-riefensberg": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
+  "hochzeiger": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "hochzillertal-hochfugen": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -2098,6 +2178,10 @@
   "holiday-valley": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "holimont": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "homewood": {
    "country": "US",
@@ -2207,6 +2291,10 @@
    "source": "https://www.jacksonhole.com/contact",
    "checked": "2026-11-23"
   },
+  "jakobshorn": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "janske-lazne-cerna-hora": {
    "country": "CZ",
    "checked": "2026-12-13"
@@ -2234,6 +2322,10 @@
    "label": "Jay Peak Ski Patrol",
    "source": "https://jaypeakresort.com/resort/contact",
    "checked": "2026-11-23"
+  },
+  "jeizinen": {
+   "country": "CH",
+   "checked": "2026-12-13"
   },
   "jeunesse-kurikoma": {
    "country": "JP",
@@ -2273,6 +2365,10 @@
   },
   "kandatsu-kogen-kandatsu-kogen-suki-ba": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "kandersteg": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "kappl": {
@@ -2468,6 +2564,14 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "la-forclaz": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "la-fouly": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "la-molina": {
    "country": "ES",
    "checked": "2026-12-13"
@@ -2512,6 +2616,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "lagazuoi-5-torri": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "lake-louise": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -2534,6 +2642,10 @@
   },
   "laurel-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "le-chazelet": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "le-collet-d-allevard": {
@@ -2605,6 +2717,14 @@
    "checked": "2026-11-24"
   },
   "les-karellis": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "les-marecottes": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "les-orres": {
    "country": "FR",
    "checked": "2026-12-13"
   },
@@ -2710,6 +2830,10 @@
   },
   "madawaska-mountain": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "madrisa": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "magic-mountain": {
@@ -2947,6 +3071,10 @@
   },
   "montage-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "montagnes-de-lans": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "montana-snowbowl": {
@@ -3211,12 +3339,24 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "nax-mont-noble": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "nesfjellet-alpinsenter": {
    "country": "NO",
    "checked": "2026-12-13"
   },
   "nevis-range": {
    "country": "GB",
+   "checked": "2026-12-13"
+  },
+  "new-greenpia-tsunan": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "niederau-wildschonau": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "niseko-united": {
@@ -3297,6 +3437,10 @@
   },
   "oi-qaragai": {
    "country": "KZ",
+   "checked": "2026-12-13"
+  },
+  "ojiro": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "okemo": {
@@ -3455,6 +3599,10 @@
    "country": "GR",
    "checked": "2026-12-13"
   },
+  "pelvoux-vallouise": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "perfect-north-slopes": {
    "country": "US",
    "checked": "2026-11-24"
@@ -3503,6 +3651,10 @@
    "country": "CH",
    "note": "The resort asks guests to alert its slope rescue through the free EchoSOS app.",
    "checked": "2026-11-23"
+  },
+  "planai-hochwurzen": {
+   "country": "AT",
+   "checked": "2026-12-13"
   },
   "platak": {
    "country": "HR",
@@ -3592,8 +3744,20 @@
    "source": "https://skimap.org/skimaps/view/48835",
    "checked": "2026-11-23"
   },
+  "puy-saint-vincent": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "quechee": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "queyras-arvieux": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "queyras-haut-guil-abries": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "queyras-molines-saint-veran": {
@@ -3631,6 +3795,10 @@
   "red-river": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "reiteralm": {
+   "country": "AT",
+   "checked": "2026-12-13"
   },
   "resort-beijing-050860": {
    "country": "CN",
@@ -3805,7 +3973,15 @@
    "country": "FI",
    "checked": "2026-12-13"
   },
+  "saas-almagell-furggstalden-heidbodme": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "saas-fee": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "saas-grund": {
    "country": "CH",
    "checked": "2026-12-13"
   },
@@ -3901,6 +4077,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "schwarzsee": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "schweitzer-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -3982,6 +4162,10 @@
    "checked": "2026-12-13"
   },
   "shirakaba-kogen-kokusai": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "shirakabako-royal-hill": {
    "country": "JP",
    "checked": "2026-12-13"
   },
@@ -4094,6 +4278,10 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "skiarena-andermatt-sedrun": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "skiarena-fackovske-sedlo": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -4102,12 +4290,20 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "skiarena-steibis": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "skilift-altenberg": {
    "country": "DE",
    "checked": "2026-12-13"
   },
   "skimore-oslo": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "skiregion-dachstein-west": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "skiwelt": {
@@ -4141,6 +4337,10 @@
   },
   "snow-king-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "snow-park-oze-tokura": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "snow-ridge": {
@@ -4241,6 +4441,10 @@
    "label": "Solitude Ski Patrol (emergency only)",
    "source": "https://www.solitudemountain.com/mountain-and-village/mountain-information/mountain-safety",
    "checked": "2026-11-23"
+  },
+  "sollereck": {
+   "country": "DE",
+   "checked": "2026-12-13"
   },
   "solnechnaya-dolina-sunny-valley": {
    "country": "RU",
@@ -4575,6 +4779,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "thollon-les-memises": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "thredbo": {
    "country": "AU",
    "checked": "2026-12-13"
@@ -4639,6 +4847,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "torgnon": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "tottis-vigla": {
    "country": "GR",
    "checked": "2026-12-13"
@@ -4669,6 +4881,10 @@
   },
   "trysil": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "tschiertschen": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "tussey-mountain": {

@@ -1,0 +1,44 @@
+{
+ "id": "hochzeiger",
+ "name": "Hochzeiger",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/539400408",
+ "include_ways": [
+  39841989,
+  39850469,
+  47983263,
+  47983277,
+  47983300,
+  47983301,
+  214442903,
+  350475191,
+  971311658
+ ],
+ "osm_bbox": [
+  10.7474,
+  47.1403,
+  10.7997,
+  47.1783
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f3b4e79c767462bfb7b253fd94d2840cc52d7e1a",
+  "cc": "AT",
+  "runs": 63,
+  "lifts": 9,
+  "rated": 0.984,
+  "skimap": "636",
+  "web": "https://www.hochzeiger.com"
+ },
+ "area_name": "Hochzeiger",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

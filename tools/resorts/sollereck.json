@@ -1,0 +1,44 @@
+{
+ "id": "sollereck",
+ "name": "Skigebiet Söllereck",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "relation/4586651",
+ "include_ways": [
+  27117414,
+  33072277,
+  33243651,
+  144546166,
+  229824049,
+  229824051,
+  327987425,
+  516870578,
+  1020082934,
+  1456313734,
+  1482124475
+ ],
+ "osm_bbox": [
+  10.2341,
+  47.3759,
+  10.2565,
+  47.4054
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "36caeeb99dd1cc8a496f145ee01dbaeb1635545b",
+  "cc": "DE",
+  "runs": 20,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
