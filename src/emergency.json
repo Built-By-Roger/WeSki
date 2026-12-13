@@ -404,6 +404,10 @@
    "source": "https://catamountski.com/winter/the-mountain/uphill",
    "checked": "2026-11-23"
   },
+  "cherry-peak": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "china-peak-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -492,6 +496,10 @@
    "label": "Fernie Patrol / Dispatch",
    "source": "https://skimap.org/skimaps/view/41906",
    "checked": "2026-11-24"
+  },
+  "fox-hill": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "geto-kogen": {
    "country": "JP",
@@ -699,6 +707,10 @@
    "source": "https://lbinfo.zendesk.com/hc/en-us/articles/24308210404379-How-can-I-contact-safety-ski-patrol",
    "checked": "2026-11-24"
   },
+  "lookout-pass": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "loon": {
    "country": "US",
    "phone": "603-745-6359",
@@ -819,6 +831,10 @@
   "mount-ashland": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "mount-kato": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "mount-peter": {
    "country": "US",
@@ -1137,6 +1153,10 @@
    "country": "AT",
    "checked": "2026-11-24"
   },
+  "sipapu-and-summer": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "ski-sundown": {
    "country": "US",
    "checked": "2026-11-23"
@@ -1230,6 +1250,10 @@
    "source": "https://www.steamboat.com/the-mountain/safety-and-responsibility",
    "checked": "2026-11-23"
   },
+  "steeplechase-snowboard": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "stevens-pass": {
    "country": "US",
    "checked": "2026-11-23"
@@ -1285,6 +1309,10 @@
   "sun-valley-bald-mountain": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "sunburst": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "sundance": {
    "country": "US",
@@ -1353,6 +1381,10 @@
   "touristique-stoneham": {
    "country": "CA",
    "checked": "2026-11-24"
+  },
+  "utah-olympic-park": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "vail": {
    "country": "US",
@@ -1436,6 +1468,10 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
+  "wild-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "wildcat-mountain": {
    "country": "US",
    "phone": "603-466-4294",
@@ -1483,6 +1519,10 @@
   "wolf-creek": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "woodward": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "zermatt": {
    "country": "CH",

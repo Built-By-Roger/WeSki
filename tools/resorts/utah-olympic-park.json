@@ -1,0 +1,43 @@
+{
+ "id": "utah-olympic-park",
+ "name": "Utah Olympic Park",
+ "region": "Utah, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "way/1266097009",
+ "include_ways": [
+  844372239,
+  844372240,
+  844372241,
+  844372242,
+  844372243
+ ],
+ "osm_bbox": [
+  -111.5774,
+  40.6987,
+  -111.5518,
+  40.7165
+ ],
+ "openskimap": {
+  "id": "ffb201067aed5dc556d3f6ab49305749dc39b5a5",
+  "cc": "US",
+  "runs": 11,
+  "lifts": 5,
+  "rated": 0.727,
+  "skimap": "12767",
+  "web": "https://utaholympiclegacy.org/location/utah-olympic-park/"
+ },
+ "area_name": "Utah Olympic Park",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "West Peak Lift"
+ ],
+ "isolated_notes": {
+  "West Peak Lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

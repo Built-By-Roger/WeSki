@@ -274,6 +274,11 @@
   "runs": 46,
   "lifts": 7
  },
+ "cherry-peak": {
+  "made": "2026-12-13",
+  "runs": 41,
+  "lifts": 4
+ },
  "china-peak-mountain": {
   "made": "2026-11-25",
   "runs": 44,
@@ -343,6 +348,11 @@
   "made": "2026-11-25",
   "runs": 133,
   "lifts": 10
+ },
+ "fox-hill": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
  },
  "geto-kogen": {
   "made": "2026-11-25",
@@ -509,6 +519,11 @@
   "runs": 20,
   "lifts": 8
  },
+ "lookout-pass": {
+  "made": "2026-12-13",
+  "runs": 49,
+  "lifts": 5
+ },
  "loon": {
   "made": "2026-11-25",
   "runs": 76,
@@ -618,6 +633,11 @@
   "made": "2026-11-25",
   "runs": 52,
   "lifts": 6
+ },
+ "mount-kato": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 10
  },
  "mount-peter": {
   "made": "2026-12-13",
@@ -879,6 +899,11 @@
   "runs": 85,
   "lifts": 47
  },
+ "sipapu-and-summer": {
+  "made": "2026-12-13",
+  "runs": 40,
+  "lifts": 6
+ },
  "ski-sundown": {
   "made": "2026-11-25",
   "runs": 17,
@@ -949,6 +974,11 @@
   "runs": 195,
   "lifts": 23
  },
+ "steeplechase-snowboard": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 4
+ },
  "stevens-pass": {
   "made": "2026-11-25",
   "runs": 75,
@@ -993,6 +1023,11 @@
   "made": "2026-11-25",
   "runs": 101,
   "lifts": 12
+ },
+ "sunburst": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 11
  },
  "sundance": {
   "made": "2026-11-25",
@@ -1043,6 +1078,11 @@
   "made": "2026-11-25",
   "runs": 42,
   "lifts": 6
+ },
+ "utah-olympic-park": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 5
  },
  "vail": {
   "made": "2026-11-25",
@@ -1109,6 +1149,11 @@
   "runs": 95,
   "lifts": 5
  },
+ "wild-mountain": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 9
+ },
  "wildcat-mountain": {
   "made": "2026-11-25",
   "runs": 47,
@@ -1143,6 +1188,11 @@
   "made": "2026-11-25",
   "runs": 170,
   "lifts": 11
+ },
+ "woodward": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
  },
  "zermatt": {
   "made": "2026-11-25",

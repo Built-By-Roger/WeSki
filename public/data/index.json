@@ -1160,6 +1160,27 @@
   ]
  },
  {
+  "id": "cherry-peak",
+  "name": "Cherry Peak",
+  "region": "Utah, USA",
+  "tz": "America/Denver",
+  "lat": 41.91864,
+  "lon": -111.73969,
+  "baseLat": 41.92606,
+  "baseLon": -111.75714,
+  "top": 2417,
+  "base": 1764,
+  "trails": 41,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 239240,
+  "checked": false,
+  "ext": [
+   2436,
+   1890
+  ]
+ },
+ {
   "id": "china-peak-mountain",
   "name": "China Peak Mountain",
   "region": "California, USA",
@@ -1452,6 +1473,27 @@
   "ext": [
    3962,
    5390
+  ]
+ },
+ {
+  "id": "fox-hill",
+  "name": "Fox Hill",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 43.37313,
+  "lon": -88.25121,
+  "baseLat": 43.37565,
+  "baseLon": -88.25199,
+  "top": 381,
+  "base": 314,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 119277,
+  "checked": false,
+  "ext": [
+   1092,
+   1190
   ]
  },
  {
@@ -2153,6 +2195,27 @@
   ]
  },
  {
+  "id": "lookout-pass",
+  "name": "Lookout Pass",
+  "region": "Idaho, USA",
+  "tz": "America/Los_Angeles",
+  "lat": 47.44262,
+  "lon": -115.74147,
+  "baseLat": 47.44465,
+  "baseLon": -115.70968,
+  "top": 1876,
+  "base": 1374,
+  "trails": 49,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 603519,
+  "checked": false,
+  "ext": [
+   4424,
+   3178
+  ]
+ },
+ {
   "id": "loon",
   "name": "Loon Mountain",
   "region": "New Hampshire, USA",
@@ -2613,6 +2676,27 @@
   "ext": [
    2716,
    1890
+  ]
+ },
+ {
+  "id": "mount-kato",
+  "name": "Mount Kato",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 44.13098,
+  "lon": -94.03543,
+  "baseLat": 44.12816,
+  "baseLon": -94.04128,
+  "top": 307,
+  "base": 240,
+  "trails": 19,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 186345,
+  "checked": false,
+  "ext": [
+   1764,
+   1554
   ]
  },
  {
@@ -3716,6 +3800,27 @@
   ]
  },
  {
+  "id": "sipapu-and-summer",
+  "name": "Sipapu Ski and Summer",
+  "region": "New Mexico, USA",
+  "tz": "America/Denver",
+  "lat": 36.14682,
+  "lon": -105.55592,
+  "baseLat": 36.15391,
+  "baseLon": -105.54959,
+  "top": 2821,
+  "base": 2494,
+  "trails": 40,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 269905,
+  "checked": false,
+  "ext": [
+   1806,
+   1946
+  ]
+ },
+ {
   "id": "ski-sundown",
   "name": "Ski Sundown",
   "region": "Connecticut, USA",
@@ -4012,6 +4117,27 @@
   ]
  },
  {
+  "id": "steeplechase-snowboard",
+  "name": "Steeplechase Ski & Snowboard",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 44.24303,
+  "lon": -92.51628,
+  "baseLat": 44.24698,
+  "baseLon": -92.51566,
+  "top": 339,
+  "base": 275,
+  "trails": 22,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 134250,
+  "checked": false,
+  "ext": [
+   1484,
+   1386
+  ]
+ },
+ {
   "id": "stevens-pass",
   "name": "Stevens Pass",
   "region": "Washington, USA",
@@ -4202,6 +4328,27 @@
   ]
  },
  {
+  "id": "sunburst",
+  "name": "Sunburst",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 43.49325,
+  "lon": -88.22617,
+  "baseLat": 43.49418,
+  "baseLon": -88.22239,
+  "top": 356,
+  "base": 296,
+  "trails": 12,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 149299,
+  "checked": false,
+  "ext": [
+   1218,
+   1526
+  ]
+ },
+ {
   "id": "sundance",
   "name": "Sundance",
   "region": "Utah, USA",
@@ -4320,7 +4467,7 @@
   "trails": 72,
   "lifts": 20,
   "zones": true,
-  "bytes": 970972,
+  "bytes": 1055079,
   "checked": false,
   "ext": [
    3332,
@@ -4409,6 +4556,27 @@
   "ext": [
    2562,
    3318
+  ]
+ },
+ {
+  "id": "utah-olympic-park",
+  "name": "Utah Olympic Park",
+  "region": "Utah, USA",
+  "tz": "America/Denver",
+  "lat": 40.70462,
+  "lon": -111.57194,
+  "baseLat": 40.71232,
+  "baseLon": -111.56583,
+  "top": 2464,
+  "base": 2098,
+  "trails": 5,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 213508,
+  "checked": false,
+  "ext": [
+   2198,
+   1834
   ]
  },
  {
@@ -4688,6 +4856,27 @@
   ]
  },
  {
+  "id": "wild-mountain",
+  "name": "Wild Mountain",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 45.48831,
+  "lon": -92.71138,
+  "baseLat": 45.48996,
+  "baseLon": -92.70627,
+  "top": 318,
+  "base": 237,
+  "trails": 17,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 183606,
+  "checked": false,
+  "ext": [
+   1582,
+   1764
+  ]
+ },
+ {
   "id": "wildcat-mountain",
   "name": "Wildcat Mountain",
   "region": "New Hampshire, USA",
@@ -4832,6 +5021,27 @@
   "ext": [
    4144,
    4158
+  ]
+ },
+ {
+  "id": "woodward",
+  "name": "Woodward",
+  "region": "Utah, USA",
+  "tz": "America/Denver",
+  "lat": 40.74912,
+  "lon": -111.58464,
+  "baseLat": 40.75357,
+  "baseLon": -111.5844,
+  "top": 2073,
+  "base": 1967,
+  "trails": 7,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 155468,
+  "checked": false,
+  "ext": [
+   1400,
+   1414
   ]
  },
  {

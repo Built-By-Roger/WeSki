@@ -1,29 +1,63 @@
 [
  {
-  "id": "val-gardena-groden-gherdeina",
-  "name": "Val Gardena",
-  "region": "Bolzano/Bozen, Italy",
-  "seconds": 27,
-  "hold": [
-   "ratings not yet checked against the resort's own slope list (valgardena.it and dolomitisuperski.com were blocked by the network)"
-  ],
+  "id": "sunburst",
+  "name": "Sunburst",
+  "region": "Wisconsin, USA",
+  "seconds": 35,
+  "hold": [],
   "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
+   "ratings not checked against the resort"
   ],
-  "osk_lifts": 79,
-  "osk_runs": 208,
-  "lifts": 84,
-  "runs": 282,
-  "named": 169,
-  "km": 167.2,
+  "osk_lifts": 11,
+  "osk_runs": 13,
+  "lifts": 11,
+  "runs": 13,
+  "named": 12,
+  "km": 2.4,
   "osk_lift_ids_on_map": [
-   74,
-   74
+   11,
+   11
   ],
   "reachable": [
-   0,
-   0
+   13,
+   13
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 13,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "woodward",
+  "name": "Woodward",
+  "region": "Utah, USA",
+  "seconds": 36,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "1 lift ends joined by rule"
+  ],
+  "osk_lifts": 4,
+  "osk_runs": 13,
+  "lifts": 4,
+  "runs": 9,
+  "named": 7,
+  "km": 2.9,
+  "osk_lift_ids_on_map": [
+   4,
+   4
+  ],
+  "reachable": [
+   9,
+   9
   ],
   "conn": {
    "unreachable": 0,
@@ -35,66 +69,287 @@
   },
   "guess_pct": 0,
   "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "hold"
+  "terrain_res": 1,
+  "gate": "publish"
  },
  {
-  "id": "les-grands-montets",
-  "name": "Chamonix: Grands Montets",
-  "region": "Haute-Savoie, France",
+  "id": "sipapu-and-summer",
+  "name": "Sipapu Ski and Summer",
+  "region": "New Mexico, USA",
+  "seconds": 34,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 63,
+  "lifts": 6,
+  "runs": 64,
+  "named": 40,
+  "km": 16.5,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   64,
+   64
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 1
+  },
+  "guess_pct": 1,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "steeplechase-snowboard",
+  "name": "Steeplechase Ski & Snowboard",
+  "region": "Minnesota, USA",
+  "seconds": 59,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 4,
+  "osk_runs": 22,
+  "lifts": 4,
+  "runs": 22,
+  "named": 22,
+  "km": 3.9,
+  "osk_lift_ids_on_map": [
+   4,
+   4
+  ],
+  "reachable": [
+   22,
+   22
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "utah-olympic-park",
+  "name": "Utah Olympic Park",
+  "region": "Utah, USA",
+  "seconds": 53,
+  "hold": [],
+  "soft": [
+   "lift ends: 0 outside the network, 2 with no run",
+   "isolated by rule: West Peak Lift",
+   "ratings not checked against the resort",
+   "1 lift ends joined by rule"
+  ],
+  "osk_lifts": 5,
+  "osk_runs": 11,
+  "lifts": 5,
+  "runs": 9,
+  "named": 5,
+  "km": 4.7,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   3,
+   9
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 2,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "lookout-pass",
+  "name": "Lookout Pass",
+  "region": "Idaho, USA",
   "seconds": 73,
   "hold": [],
   "soft": [
-   "2 dead ends explained in the config (dead_end_notes)",
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 5,
+  "osk_runs": 56,
+  "lifts": 5,
+  "runs": 56,
+  "named": 49,
+  "km": 37.3,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   56,
+   56
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 1,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "cherry-peak",
+  "name": "Cherry Peak",
+  "region": "Utah, USA",
+  "seconds": 62,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 4,
+  "osk_runs": 38,
+  "lifts": 4,
+  "runs": 51,
+  "named": 41,
+  "km": 15.3,
+  "osk_lift_ids_on_map": [
+   4,
+   4
+  ],
+  "reachable": [
+   49,
+   51
+  ],
+  "conn": {
+   "unreachable": 2,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "fox-hill",
+  "name": "Fox Hill",
+  "region": "Wisconsin, USA",
+  "seconds": 38,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 4,
+  "osk_runs": 12,
+  "lifts": 4,
+  "runs": 12,
+  "named": 0,
+  "km": 1.4,
+  "osk_lift_ids_on_map": [
+   4,
+   4
+  ],
+  "reachable": [
+   12,
+   12
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "mount-kato",
+  "name": "Mount Kato",
+  "region": "Minnesota, USA",
+  "seconds": 35,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 10,
+  "osk_runs": 19,
+  "lifts": 10,
+  "runs": 19,
+  "named": 19,
+  "km": 5.3,
+  "osk_lift_ids_on_map": [
+   10,
+   10
+  ],
+  "reachable": [
+   19,
+   19
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "wild-mountain",
+  "name": "Wild Mountain",
+  "region": "Minnesota, USA",
+  "seconds": 33,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
    "1 lift ends joined by rule"
   ],
   "osk_lifts": 9,
-  "osk_runs": 40,
+  "osk_runs": 20,
   "lifts": 9,
-  "runs": 39,
-  "named": 21,
-  "km": 24.4,
+  "runs": 17,
+  "named": 17,
+  "km": 5.5,
   "osk_lift_ids_on_map": [
    9,
    9
   ],
   "reachable": [
-   40,
-   48
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 2,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "resort feed (Chamonix Grands Montets piste map 2026-2)",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "mountain-high",
-  "name": "Mountain High",
-  "region": "California, USA",
-  "seconds": 86,
-  "hold": [],
-  "soft": [],
-  "osk_lifts": 12,
-  "osk_runs": 43,
-  "lifts": 12,
-  "runs": 41,
-  "named": 35,
-  "km": 17.4,
-  "osk_lift_ids_on_map": [
-   12,
-   12
-  ],
-  "reachable": [
-   27,
-   43
+   17,
+   17
   ],
   "conn": {
    "unreachable": 0,
@@ -105,41 +360,7 @@
    "doubled": 0
   },
   "guess_pct": 0,
-  "ratings": "resort feed (Mountain High trail map 2019 (skimap.org)",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "boston-mills",
-  "name": "Boston Mills",
-  "region": "Ohio, USA",
-  "seconds": 31,
-  "hold": [],
-  "soft": [],
-  "osk_lifts": 7,
-  "osk_runs": 7,
-  "lifts": 7,
-  "runs": 7,
-  "named": 7,
-  "km": 1.7,
-  "osk_lift_ids_on_map": [
-   7,
-   7
-  ],
-  "reachable": [
-   7,
-   7
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "resort feed (Boston Mills trail map 2025-26 (skimap.o)",
+  "ratings": "OpenStreetMap, not checked",
   "terrain_res": 1,
   "gate": "publish"
  }
