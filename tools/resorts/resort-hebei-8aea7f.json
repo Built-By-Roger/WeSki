@@ -1,0 +1,40 @@
+{
+ "id": "resort-hebei-8aea7f",
+ "name": "拾雪川滑雪场",
+ "region": "Hebei, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/920010113",
+ "include_ways": [
+  863134935,
+  1299906244,
+  1355950612,
+  1566344602
+ ],
+ "osm_bbox": [
+  115.3124,
+  40.9643,
+  115.3272,
+  40.9807
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8aea7fb4a3f69902916b201dc78dad0a85539f09",
+  "cc": "CN",
+  "runs": 11,
+  "lifts": 4,
+  "rated": 0.818,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "拾雪川滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

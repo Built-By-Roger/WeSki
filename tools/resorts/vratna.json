@@ -1,0 +1,57 @@
+{
+ "id": "vratna",
+ "name": "Vrátna",
+ "region": "Zilina, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "relation/4815046",
+ "include_ways": [
+  49009338,
+  235636437,
+  305520007,
+  305520008,
+  331888563,
+  564099732,
+  564099734,
+  564099735,
+  827563383,
+  827563385,
+  1174333772,
+  1174333781,
+  1174333782
+ ],
+ "osm_bbox": [
+  19.0312,
+  49.1885,
+  19.0622,
+  49.2313
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "26ac3476ebcc3ff9c7e4d046d5cff2d674a22d1e",
+  "cc": "SK",
+  "runs": 29,
+  "lifts": 13,
+  "rated": 1.0,
+  "skimap": "1959",
+  "web": "http://www.vratna.sk/sk"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "8-MGD Chleb",
+  "Oštiepková mulda",
+  "Snilovské sedlo"
+ ],
+ "isolated_notes": {
+  "8-MGD Chleb": "rule: not joined to the rest of the lifts on the map",
+  "Oštiepková mulda": "rule: not joined to the rest of the lifts on the map",
+  "Snilovské sedlo": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): 8-MGD Chleb"
+}

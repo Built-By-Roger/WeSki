@@ -1,0 +1,49 @@
+{
+ "id": "mount-hotham",
+ "name": "Mount Hotham",
+ "region": "Victoria, Australia",
+ "tz": "Australia/Melbourne",
+ "auto": true,
+ "area_osm": "way/1225428207",
+ "include_ways": [
+  76537015,
+  76537016,
+  76537017,
+  76537019,
+  76537020,
+  76537021,
+  79452114,
+  215029600,
+  215031388,
+  215035963,
+  258827052,
+  778202749,
+  778202750,
+  1252228659
+ ],
+ "osm_bbox": [
+  147.127,
+  -36.9994,
+  147.167,
+  -36.9563
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "aea2abf24d2ee29ac2721b3053ab816c21bb39ae",
+  "cc": "AU",
+  "runs": 127,
+  "lifts": 14,
+  "rated": 1.0,
+  "skimap": "1169",
+  "web": "https://www.mthotham.com.au/"
+ },
+ "area_name": "Mount Hotham",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
