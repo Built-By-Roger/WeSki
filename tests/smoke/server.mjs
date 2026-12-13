@@ -83,10 +83,10 @@ const tab = (page, name) => page.locator(`[data-act="tab"][data-tab="${name}"]:n
 const inSheet = (page, text) => until(page, `the panel to show "${text}"`, (text) => globalThis.document.querySelector('#sheet:not(.hidden)')?.innerText.includes(text), text);
 const closeSheet = (page) => page.locator('#sheet [data-act="close-sheet"]').click();
 async function expectUpsell(page, title) {
-  const box = page.locator('#modal:not(.hidden) .modal-box.upsell', { hasText: title });
-  await box.waitFor({ state: 'visible', timeout: 15000 });
+  const shown = (title) => !!globalThis.document.querySelector('#modal:not(.hidden) .modal-box.upsell')?.textContent.includes(title);
+  await until(page, `the pass pop-up "${title}"`, shown, title);
   await page.locator('#modal [data-act="modal-cancel"]').first().click();
-  await box.waitFor({ state: 'hidden', timeout: 5000 });
+  await page.locator('#modal').waitFor({ state: 'hidden', timeout: 5000 });
 }
 /** Ask for directions to the top of the tram through the search, as a skier would. */
 async function askDirections(page) {
@@ -137,6 +137,7 @@ try {
   // what server-worker.js answers (-10 C at 1000 m, 10 m/s of wind, 1 cm of snow an hour), in the units on screen
   await closeSheet(anna);
   await anna.locator('#infobar').click();
+  await until(anna, 'the weather sheet to show the weather', () => globalThis.document.querySelector('#sheet:not(.hidden) [data-act="wx-site"]'));
   for (const [site, figures] of [['summit', ['12°F', 'Feels like 1°F', '9 in', '70%', '22 mph', '34 mph']], ['base', ['19°F', 'Feels like 8°F']]]) {
     await anna.locator(`#sheet [data-act="wx-site"][data-v="${site}"]`).click({ timeout: 15000 });
     await until(anna, `the ${site} weather to show ${figures.join(', ')}`, (want) => {
