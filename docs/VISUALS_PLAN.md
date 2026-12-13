@@ -133,3 +133,18 @@ Regenerating the stored styles: `python3 -I tools/enrich_osm.py <id> [<id> ...]`
 the network (Overpass, or an OpenStreetMap extract downloaded into `$PIPE_WORK`), also refreshes the lift and roof
 details it always adds, and changes only resort.json. Until a map is regenerated the app classifies its buildings
 itself, with less to go on (no tags), so nothing breaks.
+
+## Trees and the edge blend (2026-11-25)
+
+`buildTrees` in `src/map.js` caps trees at `TREES_PER_HA` (10 per hectare of full canopy) so small hills are no
+denser than big resorts (Southington had 87/ha, Stowe 10); big maps keep the 9,000-tree budget. Trees thin out
+gradually past the ski terrain (`TREE_FADE_M`, shortened on big maps) and carry on past the map edge as "fringe" trees
+on land-cover forest (`TREE_FRINGE_M`), from a separate 2,500-tree budget. The detailed ground uses the surround's
+valley green below treeline-820 m (`cValley`), so low hills no longer show a darker square. The app always tries
+`landcover.z8` (404 = none).
+
+## Runs through trees, lift ends on buildings (2026-11-23)
+
+Runs show through trees but never through the ground (stencil: ground first,
+runs once marking SEEN, trees skip SEEN pixels; #84, #88). A lift end on a mapped station building is drawn once
+(`stationClashes` in `src/liftmotion.js`: small building left out, big lodge kept and the terminal model left out).
