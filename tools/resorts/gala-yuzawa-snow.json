@@ -1,0 +1,51 @@
+{
+ "id": "gala-yuzawa-snow",
+ "name": "ガーラ湯沢スノーリゾート, Gala Yuzawa Snow",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/948328123",
+ "include_ways": [
+  408003181,
+  408003182,
+  408003185,
+  408003186,
+  504457835,
+  504457836,
+  504457837,
+  504457839,
+  504457841,
+  504457843
+ ],
+ "osm_bbox": [
+  138.7648,
+  36.9354,
+  138.804,
+  36.9641
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "7a28843429d0a4a1185a15bbd3c6a98d2547e856",
+  "cc": "JP",
+  "runs": 48,
+  "lifts": 10,
+  "rated": 0.812,
+  "skimap": "1480",
+  "web": "https://gala.co.jp/winter"
+ },
+ "area_name": "ガーラ湯沢スノーリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Landau"
+ ],
+ "isolated_notes": {
+  "Landau": "rule: not joined to the rest of the lifts on the map"
+ }
+}

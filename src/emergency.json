@@ -496,6 +496,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "adelboden-lenk": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "afton-alps": {
    "country": "US",
    "checked": "2026-11-23"
@@ -552,6 +556,10 @@
   },
   "antelope-butte": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "anzere": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "apache": {
@@ -690,6 +698,10 @@
    "label": "Belleayre Summit Ski Patrol",
    "source": "https://skimap.org/skimaps/view/39221 (the resort's own trail map, phone printed on it)"
   },
+  "belvedere-col-rodella-passo-pordoi": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "berkshire-east": {
    "country": "US",
    "phone": "413-214-7167",
@@ -784,10 +796,6 @@
    "country": "US",
    "checked": "2026-12-13"
   },
-  "borovets": {
-   "country": "BG",
-   "checked": "2026-12-13"
-  },
   "boston-mills": {
    "country": "US",
    "phone": "800-875-4241",
@@ -814,6 +822,10 @@
   },
   "bradford": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "branas": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "brandywine": {
@@ -930,10 +942,6 @@
    "country": "US",
    "checked": "2026-12-13"
   },
-  "bydalsfjallen": {
-   "country": "SE",
-   "checked": "2026-12-13"
-  },
   "caberfae-peaks": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1021,10 +1029,6 @@
   },
   "chantecler": {
    "country": "CA",
-   "checked": "2026-12-13"
-  },
-  "chapelco": {
-   "country": "AR",
    "checked": "2026-12-13"
   },
   "cherry-peak": {
@@ -1152,10 +1156,6 @@
    "source": "https://www.deervalley.com/explore-the-mountain/safety-and-conduct",
    "checked": "2026-11-23"
   },
-  "destne-v-orlickych-horach": {
-   "country": "CZ",
-   "checked": "2026-12-13"
-  },
   "detroit-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1240,16 +1240,16 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "gala-yuzawa-snow": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "galibier-thabor": {
    "country": "FR",
    "checked": "2026-12-13"
   },
   "garceau": {
    "country": "CA",
-   "checked": "2026-12-13"
-  },
-  "geilo-viken-5acf20": {
-   "country": "NO",
    "checked": "2026-12-13"
   },
   "geto-kogen": {
@@ -1283,6 +1283,10 @@
   "granite-peak": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "gransnow-okuibuki": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "great-divide": {
    "country": "US",
@@ -1405,6 +1409,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "ishiuchi-maruyama": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "jack-frost-mountain": {
    "country": "US",
    "phone": "570-443-4708",
@@ -1457,12 +1465,12 @@
    "source": "https://www.junemountain.com/mountain-information/safety-and-conduct",
    "checked": "2026-11-24"
   },
-  "karpacz-arena": {
-   "country": "PL",
+  "juwel-alpbachtal-wildschonau": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
-  "kayseri-erciyes": {
-   "country": "TR",
+  "karpacz-arena": {
+   "country": "PL",
    "checked": "2026-12-13"
   },
   "kelly-canyon": {
@@ -1518,8 +1526,16 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "kronplatz-plan-de-corones-kronplatz-plan": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "la-clusaz": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "la-parva": {
+   "country": "CL",
    "checked": "2026-12-13"
   },
   "la-plagne": {
@@ -1552,6 +1568,10 @@
   },
   "lakeridge": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "latemar-dolomites": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "laurel-mountain": {
@@ -1621,6 +1641,10 @@
    "label": "Liberty Ski Patrol",
    "source": "https://lbinfo.zendesk.com/hc/en-us/articles/24308210404379-How-can-I-contact-safety-ski-patrol",
    "checked": "2026-11-24"
+  },
+  "lindvallen": {
+   "country": "SE",
+   "checked": "2026-12-13"
   },
   "long-lake": {
    "country": "CA",
@@ -1855,6 +1879,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "mount-buller": {
+   "country": "AU",
+   "checked": "2026-12-13"
+  },
   "mount-cain-alpine-park": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1995,6 +2023,10 @@
   "mt-spokane": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "muju-deogyusan-muju-deogyusan": {
+   "country": "KR",
+   "checked": "2026-12-13"
   },
   "mystery-mountain-winter-park": {
    "country": "CA",
@@ -2258,6 +2290,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "resort-hebei-958659": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
   "resort-xinjiang-uyghur-6230ab": {
    "country": "CN",
    "checked": "2026-12-13"
@@ -2343,6 +2379,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "sestriere": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "seven-springs-mountain": {
    "country": "US",
    "phone": "582-682-7814",
@@ -2404,10 +2444,6 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
-  "skiareal-plesivec": {
-   "country": "CZ",
-   "checked": "2026-12-13"
-  },
   "skiarena-fackovske-sedlo": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -2443,6 +2479,10 @@
   },
   "snow-snake": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "snow-space-salzburg": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "snow-summit": {
@@ -2530,10 +2570,6 @@
   },
   "song-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
-  },
-  "songhua-lake": {
-   "country": "CN",
    "checked": "2026-12-13"
   },
   "spirit-mountain": {
@@ -2877,6 +2913,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "white-world-oze-iwakura": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "whitecap-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2918,6 +2958,10 @@
    "label": "Wildcat Ski Patrol",
    "source": "https://www.skiwildcat.com/-/aemasset/sitecore/wildcat/maps/20221122_WC_winter-trail_map_001.pdf",
    "checked": "2026-11-24"
+  },
+  "wildkogel": {
+   "country": "AT",
+   "checked": "2026-12-13"
   },
   "willamette-pass": {
    "country": "US",
@@ -2987,6 +3031,14 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "yongpyong": {
+   "country": "KR",
+   "checked": "2026-12-13"
+  },
+  "yuzawa-nakazato": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "zermatt": {
    "country": "CH",
    "phone": "144",
@@ -2995,6 +3047,10 @@
    "source": "https://www.zermatt.swiss/en/info/emergency-numbers",
    "note": "On the Italian side (Cervinia), 112 works too.",
    "checked": "2026-11-23"
+  },
+  "zieleniec": {
+   "country": "PL",
+   "checked": "2026-12-13"
   },
   "zillertal-arena": {
    "country": "AT",

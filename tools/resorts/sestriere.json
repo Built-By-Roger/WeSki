@@ -1,0 +1,57 @@
+{
+ "id": "sestriere",
+ "name": "Sestriere",
+ "region": "Turin, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/45438174",
+ "include_ways": [
+  44394876,
+  44394877,
+  44394878,
+  54611727,
+  54611728,
+  54611729,
+  54611739,
+  54611747,
+  54621603,
+  54621604,
+  54621605,
+  54621606,
+  54621607,
+  54621608,
+  240355515,
+  322162752,
+  322162954,
+  760701251,
+  1123874847,
+  1123936425,
+  1258678035,
+  1258678037
+ ],
+ "osm_bbox": [
+  6.8591,
+  44.9349,
+  6.9296,
+  44.9918
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "35a6ed0e1f5424feddcbc15b62e84b1b97f07624",
+  "cc": "IT",
+  "runs": 129,
+  "lifts": 22,
+  "rated": 0.992,
+  "skimap": null,
+  "web": "https://www.vialattea.it"
+ },
+ "area_name": "Sestriere",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

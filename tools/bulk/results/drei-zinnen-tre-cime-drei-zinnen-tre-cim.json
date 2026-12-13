@@ -1,0 +1,26 @@
+{
+ "id": "drei-zinnen-tre-cime-drei-zinnen-tre-cim",
+ "reachable": [
+  167,
+  245
+ ],
+ "auto_joins": 2,
+ "rule_joins": [
+  "Cortina – Mandres – Faloria (bottom) ski 145 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [12.154, 46.598, 12.4844, 46.7352] to [12.0931, 46.52, 12.4891, 46.7805]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Ansiei, Campo Scuola, Col d'la Tenda, Col de Varda, Cortina – Mandres – Faloria, Doris, Erschbaum, Guggenberg - Moncucco, Kameriot, La Loita, Lärchen, Magic carpet, Malón - Monte Agudo, Monte Baranci, Padeon, Pian de Ra Bigontina, Rienz - Rienza, Rio Gere - Pian de Ra Bigontina, Rio Gere - Son Forca, Skilift Pichl, Sonnleiten, Surface lift, Taiarezze - Malón, Tondi di Faloria, Trenker, Untertal, Vitelli"
+ ],
+ "seconds": 1740,
+ "failed": null,
+ "built": "2026-12-13"
+}

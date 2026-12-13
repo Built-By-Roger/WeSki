@@ -1,0 +1,55 @@
+{
+ "id": "ishiuchi-maruyama",
+ "name": "石打丸山スキー場, Ishiuchi Maruyama",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/464023310",
+ "include_ways": [
+  504529046,
+  504529047,
+  504529048,
+  504529051,
+  504529057,
+  504529058,
+  504529059,
+  504529060,
+  504529067,
+  504529068,
+  504529069,
+  592152120,
+  659007929,
+  659007930
+ ],
+ "osm_bbox": [
+  138.778,
+  36.9576,
+  138.8064,
+  36.9839
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "b9b1aa3f77c754adc69b9be785191b0d3f9b58f6",
+  "cc": "JP",
+  "runs": 43,
+  "lifts": 14,
+  "rated": 0.791,
+  "skimap": "1485",
+  "web": "https://www.ishiuchi.or.jp/"
+ },
+ "area_name": "石打丸山スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

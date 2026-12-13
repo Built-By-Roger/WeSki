@@ -1,0 +1,46 @@
+{
+ "id": "muju-deogyusan-muju-deogyusan",
+ "name": "무주덕유산리조트 (Muju Deogyusan Resort), Muju Deogyusan Resort, 무주덕유산리조트",
+ "region": "Jeollabuk-Do, South Korea",
+ "tz": "Asia/Seoul",
+ "auto": true,
+ "area_osm": "relation/9075171",
+ "include_ways": [
+  27909068,
+  293598170,
+  293598171,
+  293598175,
+  293598177,
+  293598179,
+  293598181,
+  293598183,
+  293598184,
+  293598186,
+  293598187
+ ],
+ "osm_bbox": [
+  127.7168,
+  35.8601,
+  127.7613,
+  35.9027
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "759e350fd9c3bc3e0a97d6131c9c315bcebe98ab",
+  "cc": "KR",
+  "runs": 28,
+  "lifts": 11,
+  "rated": 0.964,
+  "skimap": "1213",
+  "web": "http://www.mdysresort.com"
+ },
+ "area_name": "무주덕유산리조트 (Muju Deogyusan Resort)",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

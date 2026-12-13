@@ -1,0 +1,68 @@
+{
+ "id": "belvedere-col-rodella-passo-pordoi",
+ "name": "Belvedere - Col Rodella - Passo Pordoi",
+ "region": "Trento, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/13830109",
+ "include_ways": [
+  4702282,
+  24310196,
+  24310198,
+  28461142,
+  28461143,
+  28461145,
+  28461146,
+  28461147,
+  28461150,
+  28461151,
+  28461152,
+  32212412,
+  32547882,
+  49068270,
+  49493344,
+  145026784,
+  326020523,
+  326020524,
+  366561435,
+  1464345944
+ ],
+ "osm_bbox": [
+  11.7379,
+  46.4543,
+  11.8298,
+  46.5098
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ae637e469a9c9b8ecc7ed8724f9d5a29abcbf99c",
+  "cc": "IT",
+  "runs": 75,
+  "lifts": 20,
+  "rated": 0.92,
+  "skimap": "2068",
+  "web": "https://www.valdifassalift.it/"
+ },
+ "area_name": "Belvedere - Col Rodella - Passo Pordoi",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Col Rodella"
+ ],
+ "isolated_lifts": [
+  "Avisio",
+  "Magic carpet",
+  "Sass Pordoi"
+ ],
+ "isolated_notes": {
+  "Avisio": "rule: not joined to the rest of the lifts on the map",
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Sass Pordoi": "Public cable car from Passo Pordoi to the Sass Pordoi summit; no marked piste joins its top (off-piste route only)."
+ }
+}

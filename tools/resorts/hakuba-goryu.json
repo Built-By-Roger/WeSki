@@ -1,0 +1,47 @@
+{
+ "id": "hakuba-goryu",
+ "name": "白馬五竜, Hakuba Goryu",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/771665618",
+ "include_ways": [
+  309911071,
+  309911072,
+  309911073,
+  309911074,
+  309911075,
+  309911076,
+  309911077,
+  309911078,
+  309911079,
+  309911080,
+  309911081
+ ],
+ "osm_bbox": [
+  137.8071,
+  36.6556,
+  137.8434,
+  36.6734
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "c841118d2b5eed99ac5e30f569bb0f2e6ba7892a",
+  "cc": "JP",
+  "runs": 18,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "白馬五竜",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs no lift reaches"
+}
