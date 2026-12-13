@@ -1,0 +1,44 @@
+{
+ "id": "storlien",
+ "name": "Storlien",
+ "region": "Jamtland, Sweden",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "way/1445886511",
+ "include_ways": [
+  261155761,
+  261155858,
+  261156306,
+  261156513,
+  261156607,
+  261156666,
+  261156752,
+  261157042,
+  261157043
+ ],
+ "osm_bbox": [
+  12.0651,
+  63.3105,
+  12.1655,
+  63.3341
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "11dd6aff9e1629ff4fafe8c502f67111ba0c46e5",
+  "cc": "SE",
+  "runs": 27,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "2023",
+  "web": "https://www.storlienhogfjallshotell.se/en/activities-winter.html"
+ },
+ "area_name": "Storlien",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

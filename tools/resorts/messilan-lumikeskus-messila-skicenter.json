@@ -1,0 +1,44 @@
+{
+ "id": "messilan-lumikeskus-messila-skicenter",
+ "name": "Messilän Lumikeskus, Messilä Skicenter",
+ "region": "Paijanne Tavastia, Finland",
+ "tz": "Europe/Helsinki",
+ "auto": true,
+ "area_osm": "way/263231398",
+ "include_ways": [
+  46400503,
+  46401745,
+  46401746,
+  46403429,
+  46403431,
+  46403432,
+  46404386,
+  46404390,
+  46404391
+ ],
+ "osm_bbox": [
+  25.5386,
+  61.0105,
+  25.5683,
+  61.0242
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "3a3c6065d8fa97085a09b3b179f2870605512e31",
+  "cc": "FI",
+  "runs": 28,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "14306",
+  "web": "https://messila.fi/"
+ },
+ "area_name": "Messilän Lumikeskus",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
