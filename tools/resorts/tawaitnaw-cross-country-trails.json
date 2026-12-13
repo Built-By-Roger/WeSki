@@ -1,0 +1,40 @@
+{
+ "id": "tawaitnaw-cross-country-trails",
+ "name": "Tawaitnaw Cross Country Ski Trails",
+ "region": "Alberta, Canada",
+ "tz": "America/Edmonton",
+ "auto": true,
+ "area_osm": "way/757361191",
+ "include_ways": [
+  257981732,
+  257981733,
+  257981734,
+  257981735
+ ],
+ "osm_bbox": [
+  -113.4843,
+  54.2967,
+  -113.4558,
+  54.3152
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "b120c998e46941d19e34ac55c2a4d9332c2462a0",
+  "cc": "CA",
+  "runs": 26,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "2185",
+  "web": "https://tawatinawvalley.ca/"
+ },
+ "area_name": "Tawaitnaw Cross Country Ski Trails",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 0.0,
+  "30m": 100.0
+ }
+}

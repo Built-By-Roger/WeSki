@@ -1,0 +1,25 @@
+{
+ "id": "sunrise-park",
+ "reachable": [
+  53,
+  53
+ ],
+ "auto_joins": 6,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 10,
+ "terrain_shares": {
+  "1m": 19.4,
+  "10m": 80.6
+ },
+ "notes": [
+  "the resort's outline relation/3185443 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [-109.5756, 33.9385, -109.5558, 33.9756] to [-109.5867, 33.9325, -109.5488, 33.9803]"
+ ],
+ "seconds": 65,
+ "failed": null,
+ "built": "2026-12-13"
+}
