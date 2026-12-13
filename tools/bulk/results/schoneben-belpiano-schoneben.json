@@ -1,0 +1,27 @@
+{
+ "id": "schoneben-belpiano-schoneben",
+ "reachable": [
+  57,
+  59
+ ],
+ "auto_joins": 0,
+ "rule_joins": [
+  "Magic carpet (top) ski 128 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/9063556 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [10.4723, 46.7584, 10.5358, 46.8244] to [10.4655, 46.7521, 10.5423, 46.84]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Bergbahn Haideralm, Haideralm – Schöneben, Höllental, Magic carpet, Pofellift, Valatschlift"
+ ],
+ "seconds": 105,
+ "failed": null,
+ "built": "2026-12-13"
+}

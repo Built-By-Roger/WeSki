@@ -1,0 +1,46 @@
+{
+ "id": "la-norma",
+ "name": "La Norma",
+ "region": "Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/4675075",
+ "include_ways": [
+  25668065,
+  25668092,
+  25668109,
+  25668113,
+  25668126,
+  25668189,
+  30062270,
+  145484182,
+  145484184,
+  145484187,
+  145484188,
+  146511978,
+  320451635
+ ],
+ "osm_bbox": [
+  6.6813,
+  45.172,
+  6.7432,
+  45.21
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "1a0088907c983cf22ebde01fbc7d28fed495f34d",
+  "cc": "FR",
+  "runs": 44,
+  "lifts": 13,
+  "rated": 1.0,
+  "skimap": "759",
+  "web": "https://www.la-norma.ski/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

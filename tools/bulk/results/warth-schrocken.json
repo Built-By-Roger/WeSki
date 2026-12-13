@@ -1,0 +1,30 @@
+{
+ "id": "warth-schrocken",
+ "reachable": [
+  76,
+  79
+ ],
+ "auto_joins": 12,
+ "rule_joins": [],
+ "stuck_lift_ends": [
+  "Ski-Schaukel-Falken (Spielboden - Falkenkopf) (base): no way back",
+  "Ski-Schaukel-Falken (Spielboden - Falkenkopf) (top): no way back",
+  "Ski-Schaukel-Falken (Körbersee - Falkenkopf) (base): not reachable: no way back",
+  "Ski-Schaukel-Falken (Körbersee - Falkenkopf) (top): no way back"
+ ],
+ "climbing_runs": 3,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/3509387 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [10.1054, 47.224, 10.1804, 47.2702] to [10.0832, 47.2195, 10.187, 47.2747]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Kuchlbahn, Körbliftle, Salober-Jet, Ski-Schaukel-Falken"
+ ],
+ "seconds": 109,
+ "failed": null,
+ "built": "2026-12-13"
+}

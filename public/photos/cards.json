@@ -94,6 +94,11 @@
   "runs": 10,
   "lifts": 6
  },
+ "arabba": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 17
+ },
  "arapahoe-basin": {
   "made": "2026-11-24",
   "runs": 164,
@@ -138,6 +143,11 @@
   "made": "2026-11-25",
   "runs": 72,
   "lifts": 8
+ },
+ "aussois": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 10
  },
  "badger-pass": {
   "made": "2026-12-13",
@@ -503,6 +513,11 @@
   "made": "2026-12-13",
   "runs": 65,
   "lifts": 10
+ },
+ "carezza": {
+  "made": "2026-12-13",
+  "runs": 27,
+  "lifts": 15
  },
  "cascade-mountain": {
   "made": "2026-11-25",
@@ -1068,6 +1083,11 @@
   "made": "2026-12-13",
   "runs": 78,
   "lifts": 51
+ },
+ "la-norma": {
+  "made": "2026-12-13",
+  "runs": 31,
+  "lifts": 15
  },
  "la-parva": {
   "made": "2026-12-13",
@@ -1734,6 +1754,11 @@
   "runs": 57,
   "lifts": 7
  },
+ "pila": {
+  "made": "2026-12-13",
+  "runs": 45,
+  "lifts": 16
+ },
  "pine-creek": {
   "made": "2026-12-13",
   "runs": 28,
@@ -1889,6 +1914,11 @@
   "runs": 15,
   "lifts": 7
  },
+ "saint-luc-chandolin": {
+  "made": "2026-12-13",
+  "runs": 44,
+  "lifts": 16
+ },
  "sandia-peak": {
   "made": "2026-11-25",
   "runs": 62,
@@ -1914,6 +1944,11 @@
   "runs": 11,
   "lifts": 5
  },
+ "schnalstal": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 11
+ },
  "schuss-mountain": {
   "made": "2026-12-13",
   "runs": 36,
@@ -1923,6 +1958,11 @@
   "made": "2026-11-25",
   "runs": 92,
   "lifts": 10
+ },
+ "scuol-motta-naluns": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 13
  },
  "serfaus-fiss-ladis": {
   "made": "2026-12-13",

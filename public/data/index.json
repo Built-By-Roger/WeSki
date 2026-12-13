@@ -401,6 +401,28 @@
   ]
  },
  {
+  "id": "arabba",
+  "name": "Arabba",
+  "region": "Belluno, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.47311,
+  "lon": 11.86711,
+  "baseLat": 46.49542,
+  "baseLon": 11.87444,
+  "top": 2479,
+  "base": 1613,
+  "trails": 32,
+  "lifts": 17,
+  "zones": true,
+  "bytes": 1237253,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7574,
+   7168
+  ]
+ },
+ {
   "id": "arapahoe-basin",
   "name": "Arapahoe Basin",
   "region": "Colorado, USA",
@@ -414,7 +436,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -591,6 +613,27 @@
   ]
  },
  {
+  "id": "aussois",
+  "name": "Aussois",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.26456,
+  "lon": 6.74053,
+  "baseLat": 45.23259,
+  "baseLon": 6.7404,
+  "top": 2680,
+  "base": 1533,
+  "trails": 25,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 593511,
+  "checked": false,
+  "ext": [
+   2590,
+   5152
+  ]
+ },
+ {
   "id": "badger-pass",
   "name": "Badger Pass",
   "region": "California, USA",
@@ -711,7 +754,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1323,7 +1366,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1871,7 +1914,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1892,7 +1935,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -2129,6 +2172,28 @@
   "ext": [
    3892,
    3934
+  ]
+ },
+ {
+  "id": "carezza",
+  "name": "Carezza",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.44248,
+  "lon": 11.61182,
+  "baseLat": 46.47078,
+  "baseLon": 11.56039,
+  "top": 2324,
+  "base": 1128,
+  "trails": 27,
+  "lifts": 15,
+  "zones": false,
+  "bytes": 1819041,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6258,
+   9156
   ]
  },
  {
@@ -3520,7 +3585,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3584,7 +3649,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -3711,7 +3776,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -4525,6 +4590,27 @@
   "ext": [
    8778,
    6958
+  ]
+ },
+ {
+  "id": "la-norma",
+  "name": "La Norma",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.17963,
+  "lon": 6.71635,
+  "baseLat": 45.20035,
+  "baseLon": 6.6967,
+  "top": 2724,
+  "base": 1359,
+  "trails": 31,
+  "lifts": 15,
+  "zones": true,
+  "bytes": 720564,
+  "checked": false,
+  "ext": [
+   4172,
+   3542
   ]
  },
  {
@@ -5940,7 +6026,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -7350,6 +7436,28 @@
   ]
  },
  {
+  "id": "pila",
+  "name": "Pila ski",
+  "region": "Valle D'Aosta, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.65378,
+  "lon": 7.31194,
+  "baseLat": 45.73192,
+  "baseLon": 7.31926,
+  "top": 2721,
+  "base": 571,
+  "trails": 45,
+  "lifts": 16,
+  "zones": false,
+  "bytes": 1357574,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4060,
+   9604
+  ]
+ },
+ {
   "id": "pine-creek",
   "name": "Pine Creek",
   "region": "Wyoming, USA",
@@ -7489,7 +7597,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -8005,6 +8113,27 @@
   ]
  },
  {
+  "id": "saint-luc-chandolin",
+  "name": "Saint-Luc - Chandolin",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.23887,
+  "lon": 7.6546,
+  "baseLat": 46.24804,
+  "baseLon": 7.60419,
+  "top": 2973,
+  "base": 1939,
+  "trails": 44,
+  "lifts": 16,
+  "zones": true,
+  "bytes": 1101080,
+  "checked": false,
+  "ext": [
+   5810,
+   6426
+  ]
+ },
+ {
   "id": "sandia-peak",
   "name": "Sandia Peak",
   "region": "New Mexico, USA",
@@ -8110,6 +8239,28 @@
   ]
  },
  {
+  "id": "schnalstal",
+  "name": "Schnalstal",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.76996,
+  "lon": 10.79742,
+  "baseLat": 46.75551,
+  "baseLon": 10.78107,
+  "top": 3198,
+  "base": 2006,
+  "trails": 22,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 553830,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4452,
+   5502
+  ]
+ },
+ {
   "id": "schuss-mountain",
   "name": "Schuss Mountain",
   "region": "Michigan, USA",
@@ -8149,6 +8300,27 @@
   "ext": [
    4480,
    5292
+  ]
+ },
+ {
+  "id": "scuol-motta-naluns",
+  "name": "Scuol Motta Naluns",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.84315,
+  "lon": 10.26881,
+  "baseLat": 46.79532,
+  "baseLon": 10.28913,
+  "top": 2792,
+  "base": 1292,
+  "trails": 29,
+  "lifts": 13,
+  "zones": true,
+  "bytes": 1401865,
+  "checked": false,
+  "ext": [
+   8274,
+   6426
   ]
  },
  {
@@ -8273,7 +8445,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -10305,7 +10477,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
