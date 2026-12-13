@@ -1,0 +1,26 @@
+{
+ "id": "watles-vatles-watles-vatles",
+ "reachable": [
+  18,
+  19
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [
+  "Magic carpet: does not climb"
+ ],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [10.4796, 46.7002, 10.5141, 46.7229] to [10.4741, 46.6963, 10.5191, 46.7311]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Magic carpet: does not climb"
+ ],
+ "seconds": 32,
+ "failed": null,
+ "built": "2026-12-13"
+}

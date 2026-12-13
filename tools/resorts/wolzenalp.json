@@ -1,0 +1,39 @@
+{
+ "id": "wolzenalp",
+ "name": "Wolzenalp",
+ "region": "Saint Gallen, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/19911533",
+ "include_ways": [
+  49449443,
+  49449483,
+  255189005,
+  329596760,
+  1015962978,
+  1015962979
+ ],
+ "osm_bbox": [
+  9.1464,
+  47.2082,
+  9.1728,
+  47.2467
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "b59adc2cb12937bcc452818a9d3c6ae2ad4fb815",
+  "cc": "CH",
+  "runs": 9,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://wolzenalp.ch/de/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "ordino-arcalis",
+ "name": "Ordino-Arcalis",
+ "region": "Ordino, Andorra",
+ "tz": "Europe/Andorra",
+ "auto": true,
+ "area_osm": "relation/4638282",
+ "include_ways": [
+  48271354,
+  48271355,
+  52036011,
+  52083535,
+  52083655,
+  52697947,
+  98005843,
+  98005847,
+  261560213,
+  654208522,
+  1476139993
+ ],
+ "osm_bbox": [
+  1.4707,
+  42.6153,
+  1.5073,
+  42.6407
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "066c4b2d821452980329ab1a2fd4aee2d6251231",
+  "cc": "AD",
+  "runs": 29,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
