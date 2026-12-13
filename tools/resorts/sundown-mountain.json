@@ -1,0 +1,38 @@
+{
+ "id": "sundown-mountain",
+ "name": "Sundown Mountain",
+ "region": "Iowa, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/834317212",
+ "include_ways": [
+  202634978,
+  202635522,
+  202635523,
+  202635524,
+  202635525,
+  202635526
+ ],
+ "osm_bbox": [
+  -90.8315,
+  42.5113,
+  -90.8148,
+  42.5216
+ ],
+ "openskimap": {
+  "id": "fe0cf62c2877f98925dfdf45434f8577509b6686",
+  "cc": "US",
+  "runs": 20,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "466",
+  "web": "https://sundownmtn.com/"
+ },
+ "area_name": "Sundown Mountain Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

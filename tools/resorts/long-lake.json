@@ -1,0 +1,35 @@
+{
+ "id": "long-lake",
+ "name": "Long Lake",
+ "region": "Alberta, Canada",
+ "tz": "America/Edmonton",
+ "auto": true,
+ "include_ways": [
+  971506870,
+  971506880
+ ],
+ "osm_bbox": [
+  -112.7851,
+  54.4626,
+  -112.7701,
+  54.4708
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "7a29ac3faf6048ee01f87a34f9c588b704d1813e",
+  "cc": "CA",
+  "runs": 11,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "12244",
+  "web": "https://www.thorhildcounty.com/Community/Discover-Thorhild-County/Attractions/ArtMID/550/ArticleID/24/Long-Lake-Ski-Area"
+ },
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 0.0,
+  "30m": 100.0
+ }
+}
