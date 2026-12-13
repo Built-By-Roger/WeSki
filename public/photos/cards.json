@@ -349,6 +349,11 @@
   "runs": 9,
   "lifts": 8
  },
+ "bjorli-skisenter": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 6
+ },
  "bjornrike": {
   "made": "2026-12-13",
   "runs": 18,
@@ -378,6 +383,11 @@
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 6
+ },
+ "blasjons-fjallanlaggning": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 4
  },
  "blue-hills": {
   "made": "2026-12-13",
@@ -714,6 +724,11 @@
   "runs": 24,
   "lifts": 5
  },
+ "charmant-hiuchi-snow": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 3
+ },
  "cherry-peak": {
   "made": "2026-12-13",
   "runs": 41,
@@ -944,6 +959,11 @@
   "runs": 130,
   "lifts": 36
  },
+ "estacion-esqui-antillanca": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 5
+ },
  "fairmont-hot-springs": {
   "made": "2026-12-13",
   "runs": 13,
@@ -1084,6 +1104,11 @@
   "runs": 54,
   "lifts": 9
  },
+ "grong-skisenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "grouse-mountain": {
   "made": "2026-11-25",
   "runs": 41,
@@ -1128,6 +1153,11 @@
   "made": "2026-12-13",
   "runs": 6,
   "lifts": 4
+ },
+ "harpefossen-skisenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "harper-mountain": {
   "made": "2026-12-13",
@@ -1349,6 +1379,11 @@
   "runs": 32,
   "lifts": 22
  },
+ "kaimaktsalan": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 6
+ },
  "kandatsu-kogen-kandatsu-kogen-suki-ba": {
   "made": "2026-12-13",
   "runs": 16,
@@ -1368,6 +1403,11 @@
   "made": "2026-12-13",
   "runs": 4,
   "lifts": 9
+ },
+ "kartepe": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
  },
  "kashimayari-snow": {
   "made": "2026-12-13",
@@ -1803,6 +1843,11 @@
   "made": "2026-11-25",
   "runs": 59,
   "lifts": 7
+ },
+ "mizuho-highland": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
  },
  "mlade-buky": {
   "made": "2026-12-13",
@@ -2494,6 +2539,21 @@
   "runs": 10,
   "lifts": 5
  },
+ "resort-inner-mongolia-07484f": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 6
+ },
+ "resort-jilin-8ee1c9": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 5
+ },
+ "resort-liaoning-ab0f23": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 7
+ },
  "resort-murmansk": {
   "made": "2026-12-13",
   "runs": 27,
@@ -2508,6 +2568,11 @@
   "made": "2026-11-25",
   "runs": 71,
   "lifts": 7
+ },
+ "riihivuori": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 5
  },
  "riksgransen": {
   "made": "2026-12-13",
@@ -2543,6 +2608,11 @@
   "made": "2026-11-25",
   "runs": 100,
   "lifts": 82
+ },
+ "saariselka-laskuttelukeskus-sport-saaris": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 5
  },
  "saas-fee": {
   "made": "2026-12-13",
@@ -2592,6 +2662,11 @@
  "sasquatch-mountain": {
   "made": "2026-12-13",
   "runs": 38,
+  "lifts": 5
+ },
+ "sauda-skisenter": {
+  "made": "2026-12-13",
+  "runs": 0,
   "lifts": 5
  },
  "sawmill-family": {
@@ -2709,6 +2784,11 @@
   "runs": 49,
   "lifts": 13
  },
+ "silichy": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 7
+ },
  "silver-mountain": {
   "made": "2026-11-25",
   "runs": 75,
@@ -2792,6 +2872,11 @@
  "skypark-kurumayama-kogen-skypark": {
   "made": "2026-12-13",
   "runs": 7,
+  "lifts": 5
+ },
+ "slavske-zahar-berkut": {
+  "made": "2026-12-13",
+  "runs": 10,
   "lifts": 5
  },
  "smugglers-notch": {
@@ -2879,6 +2964,11 @@
   "runs": 18,
   "lifts": 6
  },
+ "sogndal-skisenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "solden": {
   "made": "2026-11-25",
   "runs": 60,
@@ -2924,6 +3014,11 @@
   "runs": 23,
   "lifts": 12
  },
+ "soszow": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "spirit-mountain": {
   "made": "2026-12-13",
   "runs": 20,
@@ -2938,6 +3033,11 @@
   "made": "2026-11-25",
   "runs": 83,
   "lifts": 40
+ },
+ "stacja-narciarska-mae-ciche": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "steamboat": {
   "made": "2026-11-25",
@@ -3058,6 +3158,16 @@
   "made": "2026-12-13",
   "runs": 50,
   "lifts": 7
+ },
+ "sureanu": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 4
+ },
+ "svanstein": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 4
  },
  "swiss-valley-lodge": {
   "made": "2026-12-13",
@@ -3223,6 +3333,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 4
+ },
+ "tuutari-park": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "tyrol-basin-and-snowboard": {
   "made": "2026-12-13",
