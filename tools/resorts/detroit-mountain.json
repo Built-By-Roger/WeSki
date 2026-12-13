@@ -1,0 +1,36 @@
+{
+ "id": "detroit-mountain",
+ "name": "Detroit Mountain",
+ "region": "Minnesota, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/1246948337",
+ "include_ways": [
+  681729984,
+  681729985,
+  774713503,
+  774713504
+ ],
+ "osm_bbox": [
+  -95.7914,
+  46.8099,
+  -95.7766,
+  46.8206
+ ],
+ "openskimap": {
+  "id": "7291db4e62e14b70ce9d3feb274a8b787c78a882",
+  "cc": "US",
+  "runs": 22,
+  "lifts": 4,
+  "rated": 0.955,
+  "skimap": "4463",
+  "web": "https://detroitmountain.com"
+ },
+ "area_name": "Detroit Mountain",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

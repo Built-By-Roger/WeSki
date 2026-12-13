@@ -211,6 +211,27 @@
   ]
  },
  {
+  "id": "andes-tower-hills",
+  "name": "Andes Tower Hills",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 45.84867,
+  "lon": -95.62882,
+  "baseLat": 45.85039,
+  "baseLon": -95.63537,
+  "top": 493,
+  "base": 428,
+  "trails": 16,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 163772,
+  "checked": false,
+  "ext": [
+   1568,
+   1260
+  ]
+ },
+ {
   "id": "angel-fire",
   "name": "Angel Fire",
   "region": "New Mexico, USA",
@@ -288,7 +309,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1285,6 +1306,27 @@
   ]
  },
  {
+  "id": "bruce-mound-winter-sports",
+  "name": "Bruce Mound Winter Sports Area",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 44.44447,
+  "lon": -90.79068,
+  "baseLat": 44.44555,
+  "baseLon": -90.78597,
+  "top": 402,
+  "base": 310,
+  "trails": 12,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 135660,
+  "checked": false,
+  "ext": [
+   1582,
+   1428
+  ]
+ },
+ {
   "id": "brundage",
   "name": "Brundage Mountain",
   "region": "Idaho, USA",
@@ -1980,6 +2022,27 @@
   ]
  },
  {
+  "id": "detroit-mountain",
+  "name": "Detroit Mountain",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 46.81605,
+  "lon": -95.7835,
+  "baseLat": 46.8163,
+  "baseLon": -95.78701,
+  "top": 499,
+  "base": 439,
+  "trails": 16,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 159795,
+  "checked": false,
+  "ext": [
+   1400,
+   1442
+  ]
+ },
+ {
   "id": "devil-s-head",
   "name": "Devil's Head",
   "region": "Wisconsin, USA",
@@ -2146,6 +2209,27 @@
   "ext": [
    2702,
    2184
+  ]
+ },
+ {
+  "id": "fairview-hill",
+  "name": "Fairview Ski Hill",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 55.9947,
+  "lon": -118.61175,
+  "baseLat": 55.9925,
+  "baseLon": -118.60089,
+  "top": 587,
+  "base": 433,
+  "trails": 15,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 148448,
+  "checked": false,
+  "ext": [
+   1610,
+   1736
   ]
  },
  {
@@ -2672,6 +2756,27 @@
   "ext": [
    1582,
    1764
+  ]
+ },
+ {
+  "id": "huff-hills",
+  "name": "Huff Hills",
+  "region": "North Dakota, USA",
+  "tz": "America/North_Dakota/New_Salem",
+  "lat": 46.6231,
+  "lon": -100.72927,
+  "baseLat": 46.62679,
+  "baseLon": -100.72372,
+  "top": 668,
+  "base": 569,
+  "trails": 18,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 135755,
+  "checked": false,
+  "ext": [
+   1456,
+   1442
   ]
  },
  {
@@ -3649,6 +3754,27 @@
   ]
  },
  {
+  "id": "misery-mountain-hill",
+  "name": "Misery Mountain Ski Hill",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 56.21933,
+  "lon": -117.31269,
+  "baseLat": 56.2261,
+  "baseLon": -117.30211,
+  "top": 509,
+  "base": 339,
+  "trails": 30,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 190077,
+  "checked": false,
+  "ext": [
+   1736,
+   1778
+  ]
+ },
+ {
   "id": "mission-ridge",
   "name": "Mission Ridge",
   "region": "Washington, USA",
@@ -3730,6 +3856,27 @@
   "ext": [
    2492,
    2128
+  ]
+ },
+ {
+  "id": "mont-du-lac",
+  "name": "Mont du Lac",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 46.64823,
+  "lon": -92.28567,
+  "baseLat": 46.65179,
+  "baseLon": -92.28615,
+  "top": 280,
+  "base": 197,
+  "trails": 10,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 133905,
+  "checked": false,
+  "ext": [
+   1302,
+   1386
   ]
  },
  {
@@ -4027,6 +4174,28 @@
   ]
  },
  {
+  "id": "mount-cain-alpine-park",
+  "name": "Mount Cain Alpine Park",
+  "region": "British Columbia, Canada",
+  "tz": "America/Vancouver",
+  "lat": 50.22608,
+  "lon": -126.3367,
+  "baseLat": 50.21902,
+  "baseLon": -126.35321,
+  "top": 1612,
+  "base": 1190,
+  "trails": 20,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 215430,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2366,
+   1792
+  ]
+ },
+ {
   "id": "mount-gull",
   "name": "Mount Ski Gull",
   "region": "Minnesota, USA",
@@ -4238,6 +4407,27 @@
   ]
  },
  {
+  "id": "mount-zion",
+  "name": "Mount Zion",
+  "region": "Michigan, USA",
+  "tz": "America/Menominee",
+  "lat": 46.47648,
+  "lon": -90.1678,
+  "baseLat": 46.47411,
+  "baseLon": -90.16224,
+  "top": 525,
+  "base": 436,
+  "trails": 11,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 148949,
+  "checked": false,
+  "ext": [
+   1456,
+   1288
+  ]
+ },
+ {
   "id": "mountain-creek",
   "name": "Mountain Creek",
   "region": "New Jersey, USA",
@@ -4446,6 +4636,27 @@
   "ext": [
    3808,
    2618
+  ]
+ },
+ {
+  "id": "mt-la-crosse",
+  "name": "Mt. La Crosse",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 43.73887,
+  "lon": -91.18225,
+  "baseLat": 43.74343,
+  "baseLon": -91.18322,
+  "top": 357,
+  "base": 227,
+  "trails": 19,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 152167,
+  "checked": false,
+  "ext": [
+   1540,
+   1470
   ]
  },
  {

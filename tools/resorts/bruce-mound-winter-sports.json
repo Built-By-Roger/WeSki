@@ -1,0 +1,44 @@
+{
+ "id": "bruce-mound-winter-sports",
+ "name": "Bruce Mound Winter Sports Area",
+ "region": "Wisconsin, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/613145242",
+ "include_ways": [
+  676271468,
+  1360484134,
+  1360484135,
+  1360484136,
+  1360484138,
+  1360484139
+ ],
+ "osm_bbox": [
+  -90.8055,
+  44.4385,
+  -90.7772,
+  44.4506
+ ],
+ "openskimap": {
+  "id": "54680712c4fb637352edec617e99b708be94d052",
+  "cc": "US",
+  "runs": 13,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "164",
+  "web": "https://www.clarkcountywi.gov/brucemound"
+ },
+ "area_name": "Bruce Mound Winter Sports Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tubing Magic Carpet"
+ ],
+ "isolated_notes": {
+  "Tubing Magic Carpet": "rule: tubing or sledding lift"
+ }
+}
