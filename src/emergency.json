@@ -747,6 +747,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "bjornrike": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "black-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -807,6 +811,10 @@
    "label": "Ski patrol",
    "source": "https://skimap.org/skimaps/view/38726",
    "checked": "2026-11-24"
+  },
+  "bournak": {
+   "country": "CZ",
+   "checked": "2026-12-13"
   },
   "bousquet-mountain": {
    "country": "US",
@@ -1546,6 +1554,14 @@
    "country": "AT",
    "checked": "2026-11-24"
   },
+  "klovsjo-storhogna": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "kongsberg": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "kralicak": {
    "country": "CZ",
    "checked": "2026-12-13"
@@ -1733,6 +1749,10 @@
    "label": "Magic Mountain Ski Patrol",
    "source": "https://magicmtn.com/?p=204",
    "checked": "2026-11-23"
+  },
+  "makov-kasarne": {
+   "country": "SK",
+   "checked": "2026-12-13"
   },
   "malino-brdo": {
    "country": "SK",
@@ -2072,6 +2092,10 @@
   "nashoba-valley": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "nesfjellet-alpinsenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
   },
   "niseko-united": {
    "country": "JP",
@@ -2891,6 +2915,10 @@
   },
   "vallee-bleue": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "vemdalsskalet": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "veterans-memorial": {

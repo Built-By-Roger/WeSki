@@ -1100,6 +1100,28 @@
   ]
  },
  {
+  "id": "bjornrike",
+  "name": "Bj\u00f6rnrike",
+  "region": "Jamtland, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 62.41472,
+  "lon": 13.99152,
+  "baseLat": 62.4122,
+  "baseLon": 13.95239,
+  "top": 949,
+  "base": 481,
+  "trails": 18,
+  "lifts": 15,
+  "zones": false,
+  "bytes": 488429,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3094,
+   3416
+  ]
+ },
+ {
   "id": "black-mountain",
   "name": "Black Mountain",
   "region": "New Hampshire, USA",
@@ -1371,6 +1393,28 @@
   "ext": [
    1428,
    1400
+  ]
+ },
+ {
+  "id": "bournak",
+  "name": "Bou\u0159\u0148\u00e1k",
+  "region": "\u00dasteck\u00fd, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.68605,
+  "lon": 13.70666,
+  "baseLat": 50.68917,
+  "baseLon": 13.71691,
+  "top": 871,
+  "base": 590,
+  "trails": 6,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 240682,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1974,
+   2422
   ]
  },
  {
@@ -4595,6 +4639,50 @@
   ]
  },
  {
+  "id": "klovsjo-storhogna",
+  "name": "Kl\u00f6vsj\u00f6 / Storhogna",
+  "region": "Jamtland, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 62.49846,
+  "lon": 14.09226,
+  "baseLat": 62.50288,
+  "baseLon": 14.17676,
+  "top": 875,
+  "base": 465,
+  "trails": 22,
+  "lifts": 17,
+  "zones": false,
+  "bytes": 578739,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5544,
+   2590
+  ]
+ },
+ {
+  "id": "kongsberg",
+  "name": "Kongsberg",
+  "region": "Viken, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 59.65786,
+  "lon": 9.59502,
+  "baseLat": 59.66284,
+  "baseLon": 9.62059,
+  "top": 570,
+  "base": 242,
+  "trails": 7,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 334517,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2632,
+   1988
+  ]
+ },
+ {
   "id": "kralicak",
   "name": "Ski Kr\u00e1li\u010d\u00e1k",
   "region": "Olomouc, Czechia",
@@ -5419,6 +5507,28 @@
   "ext": [
    2254,
    2450
+  ]
+ },
+ {
+  "id": "makov-kasarne",
+  "name": "Makov - Kas\u00e1rne",
+  "region": "Zilina, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.32311,
+  "lon": 18.37867,
+  "baseLat": 49.32858,
+  "baseLon": 18.37678,
+  "top": 1067,
+  "base": 902,
+  "trails": 6,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 150616,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1260,
+   1568
   ]
  },
  {
@@ -6928,6 +7038,28 @@
   "ext": [
    1862,
    1442
+  ]
+ },
+ {
+  "id": "nesfjellet-alpinsenter",
+  "name": "Nesfjellet Alpinsenter",
+  "region": "Viken, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 60.53438,
+  "lon": 9.05902,
+  "baseLat": 60.53607,
+  "baseLon": 9.02846,
+  "top": 1092,
+  "base": 753,
+  "trails": 7,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 484902,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2702,
+   2884
   ]
  },
  {
@@ -10381,6 +10513,28 @@
   "ext": [
    1484,
    1442
+  ]
+ },
+ {
+  "id": "vemdalsskalet",
+  "name": "Vemdalsskalet",
+  "region": "Jamtland, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 62.49769,
+  "lon": 13.96423,
+  "baseLat": 62.49218,
+  "baseLon": 13.94217,
+  "top": 943,
+  "base": 593,
+  "trails": 29,
+  "lifts": 13,
+  "zones": false,
+  "bytes": 607036,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2716,
+   3556
   ]
  },
  {
