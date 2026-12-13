@@ -1,0 +1,25 @@
+{
+ "id": "damuls-mellau-faschina",
+ "reachable": [
+  199,
+  205
+ ],
+ "auto_joins": 18,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 2,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/6940815 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [9.8515, 47.2653, 9.9123, 47.3501] to [9.8363, 47.2405, 9.9247, 47.3546]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Glatthorn, Guggernülli, Magic carpet, Stafelalpe, Übungslift Faschina, Übungslift Sunnegg"
+ ],
+ "seconds": 189,
+ "failed": null,
+ "built": "2026-12-13"
+}

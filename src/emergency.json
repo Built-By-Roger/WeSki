@@ -554,6 +554,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "anzere": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "apache": {
    "country": "US",
    "checked": "2026-12-13"
@@ -681,6 +685,10 @@
    "tel": "+18452546064",
    "label": "Belleayre Summit Ski Patrol",
    "source": "https://skimap.org/skimaps/view/39221 (the resort's own trail map, phone printed on it)"
+  },
+  "belvedere-col-rodella-passo-pordoi": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "berkshire-east": {
    "country": "US",
@@ -1457,6 +1465,10 @@
   "kitzski": {
    "country": "AT",
    "checked": "2026-11-24"
+  },
+  "kronplatz-plan-de-corones-kronplatz-plan": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "la-clusaz": {
    "country": "FR",
@@ -2351,6 +2363,10 @@
   },
   "snow-snake": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "snow-space-salzburg": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "snow-summit": {

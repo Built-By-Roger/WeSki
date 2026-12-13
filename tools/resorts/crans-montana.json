@@ -1,0 +1,64 @@
+{
+ "id": "crans-montana",
+ "name": "Crans-Montana",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/3162703",
+ "include_ways": [
+  29727631,
+  29901683,
+  29901685,
+  29910152,
+  29919592,
+  29919593,
+  29919595,
+  29919602,
+  31677466,
+  31692592,
+  31748633,
+  31792227,
+  31822717,
+  98707751,
+  259033516,
+  333360508,
+  436389224,
+  462136142,
+  470376135,
+  737003769,
+  737003771,
+  764453528,
+  893956542,
+  1549239745
+ ],
+ "osm_bbox": [
+  7.4497,
+  46.2929,
+  7.5526,
+  46.3785
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "7764d597cda909bb1bc7fd66a07bbfa6bb8ab695",
+  "cc": "CH",
+  "runs": 114,
+  "lifts": 24,
+  "rated": 1.0,
+  "skimap": "991",
+  "web": "https://www.crans-montana.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "10 dead-end runs"
+}
