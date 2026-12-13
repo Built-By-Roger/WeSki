@@ -1295,6 +1295,10 @@
    "source": "https://brundage.com/slope-safety/",
    "checked": "2026-11-23"
   },
+  "brunnalm-st-jakob": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "bryce": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2002,6 +2006,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "grasgehren": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "great-divide": {
    "country": "US",
    "phone": "406-430-0100",
@@ -2023,6 +2031,10 @@
    "checked": "2026-12-13"
   },
   "groarltal-dorfgastein": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "groeck-speiereck": {
    "country": "AT",
    "checked": "2026-12-13"
   },
@@ -4036,12 +4048,20 @@
    "country": "RU",
    "checked": "2026-12-13"
   },
+  "rosskopf": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "rosswald": {
    "country": "CH",
    "checked": "2026-12-13"
   },
   "rotarun": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "rothwald": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "roundhill-field": {
@@ -4200,6 +4220,10 @@
   "schweitzer-mountain": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "schwemmalm": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "scuol-motta-naluns": {
    "country": "CH",
@@ -4587,6 +4611,10 @@
    "checked": "2026-12-13"
   },
   "sonnenkopf": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "sonntag-stein": {
    "country": "AT",
    "checked": "2026-12-13"
   },

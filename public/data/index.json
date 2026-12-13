@@ -949,7 +949,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1484,7 +1484,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2485,7 +2485,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -3089,6 +3089,28 @@
   ]
  },
  {
+  "id": "brunnalm-st-jakob",
+  "name": "Brunnalm / St. Jakob",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.885,
+  "lon": 12.37867,
+  "baseLat": 46.91129,
+  "baseLon": 12.3512,
+  "top": 2684,
+  "base": 1405,
+  "trails": 2,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 537543,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3304,
+   4256
+  ]
+ },
+ {
   "id": "bryce",
   "name": "Bryce",
   "region": "Virginia, USA",
@@ -3273,7 +3295,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3294,7 +3316,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4493,7 +4515,7 @@
   "trails": 202,
   "lifts": 102,
   "zones": true,
-  "bytes": 4519885,
+  "bytes": 4514158,
   "checked": true,
   "ext": [
    11675,
@@ -6602,6 +6624,28 @@
   ]
  },
  {
+  "id": "grasgehren",
+  "name": "Skigebiet Grasgehren",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.44549,
+  "lon": 10.18323,
+  "baseLat": 47.44256,
+  "baseLon": 10.17696,
+  "top": 1672,
+  "base": 1440,
+  "trails": 12,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 209450,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2408,
+   1764
+  ]
+ },
+ {
   "id": "great-divide",
   "name": "Great Divide",
   "region": "Montana, USA",
@@ -6636,7 +6680,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -6706,6 +6750,28 @@
   "ext": [
    7616,
    3724
+  ]
+ },
+ {
+  "id": "groeck-speiereck",
+  "name": "Gro\u00dfeck-Speiereck",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.12675,
+  "lon": 13.62671,
+  "baseLat": 47.10095,
+  "baseLon": 13.64792,
+  "top": 2336,
+  "base": 1083,
+  "trails": 3,
+  "lifts": 11,
+  "zones": true,
+  "bytes": 814250,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3766,
+   5698
   ]
  },
  {
@@ -7021,7 +7087,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -7429,7 +7495,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -12200,7 +12266,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -15068,7 +15134,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -16462,6 +16528,28 @@
   ]
  },
  {
+  "id": "rosskopf",
+  "name": "Rosskopf",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.91497,
+  "lon": 11.38738,
+  "baseLat": 46.9042,
+  "baseLon": 11.42965,
+  "top": 2117,
+  "base": 960,
+  "trails": 12,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 438780,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4228,
+   2478
+  ]
+ },
+ {
   "id": "rosswald",
   "name": "Rosswald",
   "region": "Valais, Switzerland",
@@ -16501,6 +16589,27 @@
   "ext": [
    1176,
    1428
+  ]
+ },
+ {
+  "id": "rothwald",
+  "name": "Rothwald",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.27307,
+  "lon": 8.0603,
+  "baseLat": 46.28012,
+  "baseLon": 8.03749,
+  "top": 2259,
+  "base": 1754,
+  "trails": 1,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 270286,
+  "checked": false,
+  "ext": [
+   2870,
+   2184
   ]
  },
  {
@@ -17291,6 +17400,28 @@
   ]
  },
  {
+  "id": "schwemmalm",
+  "name": "Schwemmalm",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.54075,
+  "lon": 10.90458,
+  "baseLat": 46.52813,
+  "baseLon": 10.95549,
+  "top": 2623,
+  "base": 1145,
+  "trails": 9,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 499613,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4914,
+   2856
+  ]
+ },
+ {
   "id": "scuol-motta-naluns",
   "name": "Scuol Motta Naluns",
   "region": "Graubunden, Switzerland",
@@ -17499,7 +17630,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -19180,6 +19311,28 @@
   "ext": [
    6580,
    4452
+  ]
+ },
+ {
+  "id": "sonntag-stein",
+  "name": "Sonntag Stein",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.22234,
+  "lon": 9.93348,
+  "baseLat": 47.23961,
+  "baseLon": 9.90544,
+  "top": 1750,
+  "base": 893,
+  "trails": 3,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 373364,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3150,
+   3262
   ]
  },
  {
@@ -21897,7 +22050,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

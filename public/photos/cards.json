@@ -724,6 +724,11 @@
   "runs": 79,
   "lifts": 6
  },
+ "brunnalm-st-jakob": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 7
+ },
  "bryce": {
   "made": "2026-12-13",
   "runs": 12,
@@ -1544,6 +1549,11 @@
   "runs": 11,
   "lifts": 11
  },
+ "grasgehren": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 4
+ },
  "great-divide": {
   "made": "2026-11-25",
   "runs": 125,
@@ -1568,6 +1578,11 @@
   "made": "2026-12-13",
   "runs": 39,
   "lifts": 20
+ },
+ "groeck-speiereck": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 11
  },
  "grong-skisenter": {
   "made": "2026-12-13",
@@ -3844,6 +3859,11 @@
   "runs": 44,
   "lifts": 27
  },
+ "rosskopf": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 4
+ },
  "rosswald": {
   "made": "2026-12-13",
   "runs": 4,
@@ -3852,6 +3872,11 @@
  "rotarun": {
   "made": "2026-12-13",
   "runs": 7,
+  "lifts": 2
+ },
+ "rothwald": {
+  "made": "2026-12-13",
+  "runs": 1,
   "lifts": 2
  },
  "roundhill-field": {
@@ -4038,6 +4063,11 @@
   "made": "2026-11-25",
   "runs": 92,
   "lifts": 10
+ },
+ "schwemmalm": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 6
  },
  "scuol-motta-naluns": {
   "made": "2026-12-13",
@@ -4478,6 +4508,11 @@
   "made": "2026-12-13",
   "runs": 23,
   "lifts": 12
+ },
+ "sonntag-stein": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 3
  },
  "sorochany": {
   "made": "2026-12-13",
