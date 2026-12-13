@@ -1153,3 +1153,7 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
 .modal-box.report-member label.radio input { width: 18px; height: 18px; accent-color: var(--teal, #2ec4b6); }
 .modal-box.report-member textarea.field { width: 100%; margin: 8px 0 12px; }
 .modal-box.report-member .note { font-size: 13px; margin-top: 8px; }
+
+/* A mountain's local name (白樺2in1スキー場) under its Latin-letter name (owner, 2026-12-13) */
+.mrow small.local { display: block; font-size: 13.5px; opacity: .65; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#resort-card .local { margin: 2px 0 0; color: #dce8f3; opacity: .75; font-size: 15px; }

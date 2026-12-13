@@ -9,7 +9,9 @@ Each entry says whether the ratings were checked against the resort's own list (
 terrain, "coarse": the app's resort card says both. "ext" is the map's size in metres, used by the server to drop
 map-help squares outside the map.
 """
+import unicodedata
 import json
+import re
 import os
 import sys
 
@@ -41,6 +43,39 @@ r2 = json.load(open(f"{out}/r2.json"))["ids"] if os.path.exists(f"{out}/r2.json"
 have = {r["id"] for r in index}
 old = json.load(open(f"{out}/index.json")) if os.path.exists(f"{out}/index.json") else []
 index += [r for r in old if r["id"] in r2 and r["id"] not in have]
+
+
+ENGLISH = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "english_names.json")))
+
+
+def latin(part):
+    """True when every letter in the text is a Latin letter (any accents)."""
+    return all("LATIN" in unicodedata.name(c, "") for c in part if c.isalpha())
+
+
+def name_first(r):
+    """OpenStreetMap often names a resort "local, English" (白樺2in1スキー場, Shirakaba 2 in 1). Show the Latin-letter
+    name first and keep the local one for the line underneath (owner, 2026-12-13)."""
+    if "local" in r:
+        return
+    if r["id"] in ENGLISH and not latin(r["name"]):
+        r["name"], r["local"] = ENGLISH[r["id"]], r["name"]
+        return
+    parts = [p.strip() for p in r["name"].split(",") if p.strip()]
+    lat = [p for p in parts if latin(p) and any(c.isalpha() for c in p)]
+    loc = [p for p in parts if not latin(p)]
+    if lat and loc:
+        r["name"], r["local"] = lat[0], loc[0]
+        return
+    m = re.fullmatch(r"\s*(.+?)\s*\((.+)\)\s*", r["name"])  # "Губаха (Gubaha)" or "ChangBaiShan International (长白山)"
+    if m:
+        a, b = m.group(1), m.group(2)
+        if latin(a) != latin(b):
+            r["name"], r["local"] = (a, b) if latin(a) else (b, a)
+
+
+for r in index:
+    name_first(r)
 index.sort(key=lambda r: r["id"])
 json.dump(index, open(f"{out}/index.json", "w"), indent=1)
 print([(r["id"], r["trails"], r["lifts"], r["bytes"]) for r in index])

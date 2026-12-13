@@ -118,7 +118,7 @@ export const dropOf = (r) => (Number.isFinite(r.top) && Number.isFinite(r.base) 
  *  passes: { <pass key>: Set of mountain ids } (src/passes.json) }. */
 export function placeMatches(r, f, ctx = {}) {
   const q = (f.q || '').trim().toLowerCase();
-  if (q && !r.name.toLowerCase().includes(q) && !String(r.region || '').toLowerCase().includes(q)) return false;
+  if (q && !r.name.toLowerCase().includes(q) && !String(r.local || '').toLowerCase().includes(q) && !String(r.region || '').toLowerCase().includes(q)) return false;
   if (f.fav && !ctx.favs?.has(r.id)) return false;
   if (f.downloaded && !ctx.downloaded?.has(r.id)) return false;
   if (f.checked && !(r.available && r.checked)) return false;
