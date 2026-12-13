@@ -1,29 +1,29 @@
 [
  {
-  "id": "val-gardena-groden-gherdeina",
-  "name": "Val Gardena",
-  "region": "Bolzano/Bozen, Italy",
-  "seconds": 27,
+  "id": "silvretta-montafon",
+  "name": "Silvretta Montafon",
+  "region": "Vorarlberg, Austria",
+  "seconds": 177,
   "hold": [
-   "ratings not yet checked against the resort's own slope list (valgardena.it and dolomitisuperski.com were blocked by the network)"
+   "lifts not joined to the rest of the map (isolated by rule): Zamang Bahn, Hochjoch Bahn I, Grasjochbahn, Sennigrat Bahn I, Sennigrat Bahn II, Panorama Bahn, Kapell Bahn, Seebliga Bahn, Hochjoch Bahn II, Kropfen Bahn, Spatla, Freda Bahn, Hochalpilabahn"
   ],
   "soft": [
    "ratings not checked against the resort",
    "30 m terrain"
   ],
-  "osk_lifts": 79,
-  "osk_runs": 208,
-  "lifts": 84,
-  "runs": 282,
-  "named": 169,
-  "km": 167.2,
+  "osk_lifts": 37,
+  "osk_runs": 236,
+  "lifts": 37,
+  "runs": 257,
+  "named": 88,
+  "km": 118.5,
   "osk_lift_ids_on_map": [
-   74,
-   74
+   37,
+   37
   ],
   "reachable": [
-   0,
-   0
+   258,
+   258
   ],
   "conn": {
    "unreachable": 0,
@@ -31,7 +31,7 @@
    "outside_core": 0,
    "lift_end": 0,
    "uphill": 0,
-   "doubled": 0
+   "doubled": 1
   },
   "guess_pct": 0,
   "ratings": "OpenStreetMap, not checked",
@@ -39,62 +39,101 @@
   "gate": "hold"
  },
  {
-  "id": "les-grands-montets",
-  "name": "Chamonix: Grands Montets",
-  "region": "Haute-Savoie, France",
-  "seconds": 73,
+  "id": "espace-diamant",
+  "name": "Espace Diamant",
+  "region": "Savoie, France",
+  "seconds": 555,
   "hold": [],
   "soft": [
-   "2 dead ends explained in the config (dead_end_notes)",
+   "ratings not checked against the resort",
    "1 lift ends joined by rule"
   ],
-  "osk_lifts": 9,
-  "osk_runs": 40,
-  "lifts": 9,
-  "runs": 39,
-  "named": 21,
-  "km": 24.4,
+  "osk_lifts": 85,
+  "osk_runs": 321,
+  "lifts": 85,
+  "runs": 355,
+  "named": 156,
+  "km": 200.4,
   "osk_lift_ids_on_map": [
-   9,
-   9
+   85,
+   85
   ],
   "reachable": [
-   40,
-   48
+   354,
+   355
   ],
   "conn": {
    "unreachable": 0,
-   "dead_end": 2,
+   "dead_end": 4,
    "outside_core": 0,
    "lift_end": 0,
    "uphill": 0,
-   "doubled": 0
+   "doubled": 4
   },
   "guess_pct": 0,
-  "ratings": "resort feed (Chamonix Grands Montets piste map 2026-2)",
+  "ratings": "OpenStreetMap, not checked",
   "terrain_res": 1,
   "gate": "publish"
  },
  {
-  "id": "mountain-high",
-  "name": "Mountain High",
-  "region": "California, USA",
-  "seconds": 86,
+  "id": "val-cenis",
+  "name": "Val Cenis",
+  "region": "Savoie, France",
+  "seconds": 451,
   "hold": [],
-  "soft": [],
-  "osk_lifts": 12,
-  "osk_runs": 43,
-  "lifts": 12,
-  "runs": 41,
-  "named": 35,
-  "km": 17.4,
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 32,
+  "osk_runs": 154,
+  "lifts": 32,
+  "runs": 188,
+  "named": 63,
+  "km": 93.4,
   "osk_lift_ids_on_map": [
-   12,
-   12
+   32,
+   32
   ],
   "reachable": [
-   27,
-   43
+   189,
+   189
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 1
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "le-grand-massif",
+  "name": "Le Grand Massif",
+  "region": "Haute-Savoie, France",
+  "seconds": 566,
+  "hold": [],
+  "soft": [
+   "isolated by rule: Magic carpet, Feulatiere, Balme, Fontaines, Cascades",
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 69,
+  "osk_runs": 329,
+  "lifts": 69,
+  "runs": 348,
+  "named": 136,
+  "km": 175.7,
+  "osk_lift_ids_on_map": [
+   69,
+   69
+  ],
+  "reachable": [
+   351,
+   351
   ],
   "conn": {
    "unreachable": 0,
@@ -104,31 +143,34 @@
    "uphill": 0,
    "doubled": 0
   },
-  "guess_pct": 0,
-  "ratings": "resort feed (Mountain High trail map 2019 (skimap.org)",
+  "guess_pct": 1,
+  "ratings": "OpenStreetMap, not checked",
   "terrain_res": 1,
   "gate": "publish"
  },
  {
-  "id": "boston-mills",
-  "name": "Boston Mills",
-  "region": "Ohio, USA",
-  "seconds": 31,
+  "id": "le-grand-domaine",
+  "name": "Le Grand Domaine",
+  "region": "Savoie, France",
+  "seconds": 416,
   "hold": [],
-  "soft": [],
-  "osk_lifts": 7,
-  "osk_runs": 7,
-  "lifts": 7,
-  "runs": 7,
-  "named": 7,
-  "km": 1.7,
+  "soft": [
+   "ratings not checked against the resort",
+   "1 lift ends joined by rule"
+  ],
+  "osk_lifts": 53,
+  "osk_runs": 220,
+  "lifts": 56,
+  "runs": 270,
+  "named": 111,
+  "km": 130.2,
   "osk_lift_ids_on_map": [
-   7,
-   7
+   53,
+   53
   ],
   "reachable": [
-   7,
-   7
+   270,
+   270
   ],
   "conn": {
    "unreachable": 0,
@@ -136,10 +178,163 @@
    "outside_core": 0,
    "lift_end": 0,
    "uphill": 0,
+   "doubled": 4
+  },
+  "guess_pct": 1,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "les-sybelles",
+  "name": "Les Sybelles",
+  "region": "Savoie, France",
+  "seconds": 182,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 73,
+  "osk_runs": 249,
+  "lifts": 73,
+  "runs": 245,
+  "named": 132,
+  "km": 160.9,
+  "osk_lift_ids_on_map": [
+   73,
+   73
+  ],
+  "reachable": [
+   245,
+   245
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 1,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
    "doubled": 0
   },
   "guess_pct": 0,
-  "ratings": "resort feed (Boston Mills trail map 2025-26 (skimap.o)",
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "megeve",
+  "name": "Megève",
+  "region": "Haute-Savoie, France",
+  "seconds": 388,
+  "hold": [
+   "lifts not joined to the rest of the map (isolated by rule): Alpette, Caboche, Rochebrune, Petit Rochebrune, Grands Champs, Chamois, Petite Fontaine, Jardin, Radaz, Côte 2000, Rocharbois"
+  ],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 54,
+  "osk_runs": 172,
+  "lifts": 60,
+  "runs": 245,
+  "named": 99,
+  "km": 159.6,
+  "osk_lift_ids_on_map": [
+   53,
+   54
+  ],
+  "reachable": [
+   245,
+   245
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 1,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "hold"
+ },
+ {
+  "id": "monterosa",
+  "name": "Monterosa Ski",
+  "region": "Valle D'Aosta, Italy",
+  "seconds": 216,
+  "hold": [
+   "lifts 29 of OpenSkiMap's 37",
+   "only 29 of the 37 lifts OpenSkiMap assigns are on the map",
+   "lifts not joined to the rest of the map (isolated by rule): Crest - Alpe Ostafa III, Champoluc - Crest, Alpe Ostafa - Colle Sarezza II, Lago Ciarcerio - Belvedere, Lago Ciarcerio - Belvedere, Funivia Passo dei Salati-Punta Indren"
+  ],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 37,
+  "osk_runs": 96,
+  "lifts": 29,
+  "runs": 110,
+  "named": 51,
+  "km": 71.5,
+  "osk_lift_ids_on_map": [
+   29,
+   37
+  ],
+  "reachable": [
+   106,
+   110
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 1,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 2
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "hold"
+ },
+ {
+  "id": "les-deux-alpes",
+  "name": "Les Deux Alpes",
+  "region": "Hautes-Alpes, France",
+  "seconds": 170,
+  "hold": [],
+  "soft": [
+   "lift ends: 0 outside the network, 2 with no run",
+   "isolated by rule: Côte Brune, Lauze",
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 46,
+  "osk_runs": 219,
+  "lifts": 43,
+  "runs": 379,
+  "named": 84,
+  "km": 112.3,
+  "osk_lift_ids_on_map": [
+   43,
+   46
+  ],
+  "reachable": [
+   380,
+   380
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 2,
+   "uphill": 0,
+   "doubled": 4
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
   "terrain_res": 1,
   "gate": "publish"
  }

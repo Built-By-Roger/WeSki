@@ -485,6 +485,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "espace-diamant": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "fernie-alpine": {
    "country": "CA",
    "phone": "250.423.2426",
@@ -663,6 +667,14 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
+  "le-grand-domaine": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "le-grand-massif": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "le-massif": {
    "country": "CA",
    "phone": "418-632-5876 ext. 911",
@@ -687,9 +699,17 @@
    "source": "https://www.lescontamines.net/contact.html",
    "checked": "2026-11-23"
   },
+  "les-deux-alpes": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "les-grands-montets": {
    "country": "FR",
    "checked": "2026-11-24"
+  },
+  "les-sybelles": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "liberty-mountain": {
    "country": "US",
@@ -1361,6 +1381,10 @@
    "label": "Vail Ski Patrol (emergency)",
    "source": "https://www.vail.com/the-mountain/about-the-mountain/safety/safety-on-the-mountain.aspx",
    "checked": "2026-11-23"
+  },
+  "val-cenis": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "val-gardena-groden-gherdeina": {
    "country": "IT",
