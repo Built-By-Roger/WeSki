@@ -649,7 +649,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1032,7 +1032,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1444,6 +1444,28 @@
   ]
  },
  {
+  "id": "bike-spicak",
+  "name": "Ski&Bike \u0160pi\u010d\u00e1k",
+  "region": "Plze\u0148, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 49.1726,
+  "lon": 13.20906,
+  "baseLat": 49.16521,
+  "baseLon": 13.2215,
+  "top": 1201,
+  "base": 865,
+  "trails": 7,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 267379,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2310,
+   2086
+  ]
+ },
+ {
   "id": "bittersweet",
   "name": "Bittersweet",
   "region": "Michigan, USA",
@@ -1795,7 +1817,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2409,7 +2431,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2430,7 +2452,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3480,6 +3502,28 @@
   "ext": [
    10724,
    4116
+  ]
+ },
+ {
+  "id": "czarna-gora",
+  "name": "Czarna G\u00f3ra",
+  "region": "dolnoslaskie, Poland",
+  "tz": "Europe/Warsaw",
+  "lat": 50.25236,
+  "lon": 16.80703,
+  "baseLat": 50.25998,
+  "baseLon": 16.81915,
+  "top": 1162,
+  "base": 787,
+  "trails": 7,
+  "lifts": 13,
+  "zones": false,
+  "bytes": 328837,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2436,
+   2618
   ]
  },
  {
@@ -4604,7 +4648,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -4754,7 +4798,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -4989,7 +5033,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -5743,6 +5787,27 @@
   ]
  },
  {
+  "id": "kamui-links",
+  "name": "\u30ab\u30e0\u30a4\u30b9\u30ad\u30fc\u30ea\u30f3\u30af\u30b9, Kamui Ski Links",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.69517,
+  "lon": 142.21265,
+  "baseLat": 43.70276,
+  "baseLon": 142.18645,
+  "top": 736,
+  "base": 146,
+  "trails": 24,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 383671,
+  "checked": false,
+  "ext": [
+   3052,
+   2772
+  ]
+ },
+ {
   "id": "kandatsu-kogen-kandatsu-kogen-suki-ba",
   "name": "\u795e\u7acb\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Kandatsu Kogen Ski Resort, Kandatsu k\u014dgen suk\u012b-ba",
   "region": "Niigata Prefecture, Japan",
@@ -6321,6 +6386,28 @@
   "ext": [
    9700,
    12160
+  ]
+ },
+ {
+  "id": "kungsberget",
+  "name": "Kungsberget",
+  "region": "Gavleborg, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 60.75065,
+  "lon": 16.49031,
+  "baseLat": 60.759,
+  "baseLon": 16.49885,
+  "top": 307,
+  "base": 115,
+  "trails": 22,
+  "lifts": 13,
+  "zones": true,
+  "bytes": 383410,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2198,
+   2772
   ]
  },
  {
@@ -7045,6 +7132,28 @@
   "ext": [
    4480,
    3346
+  ]
+ },
+ {
+  "id": "los-puquios",
+  "name": "Los Puquios",
+  "region": "Mendoza, Argentina",
+  "tz": "America/Argentina/Mendoza",
+  "lat": -32.82265,
+  "lon": -69.88498,
+  "baseLat": -32.82712,
+  "baseLon": -69.88135,
+  "top": 2814,
+  "base": 2680,
+  "trails": 10,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 138139,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2226,
+   1596
   ]
  },
  {
@@ -8058,7 +8167,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -10079,7 +10188,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -10901,6 +11010,27 @@
   ]
  },
  {
+  "id": "sahoro",
+  "name": "\u5341\u52dd\u30b5\u30db\u30ed\u30ea\u30be\u30fc\u30c8, Sahoro",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.17391,
+  "lon": 142.78072,
+  "baseLat": 43.167,
+  "baseLon": 142.81148,
+  "top": 1043,
+  "base": 409,
+  "trails": 20,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 436047,
+  "checked": false,
+  "ext": [
+   3514,
+   2940
+  ]
+ },
+ {
   "id": "saint-bruno",
   "name": "Ski Saint-Bruno",
   "region": "Quebec, Canada",
@@ -10982,6 +11112,27 @@
   "ext": [
    3164,
    2198
+  ]
+ },
+ {
+  "id": "sapporo-kokusai-skiing",
+  "name": "\u672d\u5e4c\u56fd\u969b\u30b9\u30ad\u30fc\u5834, Sapporo Kokusai Skiing",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.069,
+  "lon": 141.05881,
+  "baseLat": 43.07268,
+  "baseLon": 141.08157,
+  "top": 1091,
+  "base": 620,
+  "trails": 7,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 283244,
+  "checked": false,
+  "ext": [
+   2912,
+   2030
   ]
  },
  {
@@ -11340,7 +11491,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -11515,6 +11666,28 @@
   "ext": [
    6608,
    6524
+  ]
+ },
+ {
+  "id": "siarena-vibe-park",
+  "name": "S\u00edar\u00e9na Vibe Park",
+  "region": "Veszpr\u00e9m, HU",
+  "tz": "Europe/Budapest",
+  "lat": 47.20641,
+  "lon": 17.93234,
+  "baseLat": 47.2131,
+  "baseLon": 17.93133,
+  "top": 508,
+  "base": 335,
+  "trails": 12,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 178900,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1792,
+   1694
   ]
  },
  {
@@ -13372,6 +13545,28 @@
   ]
  },
  {
+  "id": "thredbo",
+  "name": "Thredbo",
+  "region": "New South Wales, Australia",
+  "tz": "Australia/Sydney",
+  "lat": -36.49453,
+  "lon": 148.27897,
+  "baseLat": -36.50358,
+  "baseLon": 148.30405,
+  "top": 2037,
+  "base": 1367,
+  "trails": 75,
+  "lifts": 15,
+  "zones": true,
+  "bytes": 836421,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4326,
+   3360
+  ]
+ },
+ {
   "id": "three-summits",
   "name": "Three Summits",
   "region": "Washington, USA",
@@ -14150,7 +14345,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

@@ -1,0 +1,56 @@
+{
+ "id": "thredbo",
+ "name": "Thredbo",
+ "region": "New South Wales, Australia",
+ "tz": "Australia/Sydney",
+ "auto": true,
+ "area_osm": "way/499034347",
+ "include_ways": [
+  16357479,
+  16357480,
+  16357486,
+  16357489,
+  16357498,
+  16357499,
+  16357500,
+  258814277,
+  258815939,
+  427003028,
+  427003030,
+  427003031,
+  822592077,
+  822592078,
+  1303832958
+ ],
+ "osm_bbox": [
+  148.264,
+  -36.5123,
+  148.3216,
+  -36.4727
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d02b7dc18ab40ddd76c8e4d9882f8451121e479f",
+  "cc": "AU",
+  "runs": 106,
+  "lifts": 15,
+  "rated": 0.991,
+  "skimap": "1121",
+  "web": "https://www.thredbo.com.au/"
+ },
+ "area_name": "Thredbo Resort",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Easy Rider T-Bar"
+ ],
+ "isolated_notes": {
+  "Easy Rider T-Bar": "rule: not joined to the rest of the lifts on the map"
+ }
+}

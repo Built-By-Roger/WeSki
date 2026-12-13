@@ -339,6 +339,11 @@
   "runs": 106,
   "lifts": 16
  },
+ "bike-spicak": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 9
+ },
  "bittersweet": {
   "made": "2026-12-13",
   "runs": 16,
@@ -818,6 +823,11 @@
   "made": "2026-11-25",
   "runs": 63,
   "lifts": 8
+ },
+ "czarna-gora": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 13
  },
  "dagmar": {
   "made": "2026-12-13",
@@ -1349,6 +1359,11 @@
   "runs": 32,
   "lifts": 22
  },
+ "kamui-links": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 6
+ },
  "kandatsu-kogen-kandatsu-kogen-suki-ba": {
   "made": "2026-12-13",
   "runs": 16,
@@ -1483,6 +1498,11 @@
   "made": "2026-12-13",
   "runs": 50,
   "lifts": 27
+ },
+ "kungsberget": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 13
  },
  "kusatsu-onsen": {
   "made": "2026-12-13",
@@ -1653,6 +1673,11 @@
   "made": "2026-11-25",
   "runs": 76,
   "lifts": 12
+ },
+ "los-puquios": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 6
  },
  "lost-trail": {
   "made": "2026-11-25",
@@ -2559,6 +2584,11 @@
   "runs": 14,
   "lifts": 7
  },
+ "sahoro": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 9
+ },
  "saint-bruno": {
   "made": "2026-12-13",
   "runs": 15,
@@ -2578,6 +2608,11 @@
   "made": "2026-11-25",
   "runs": 79,
   "lifts": 7
+ },
+ "sapporo-kokusai-skiing": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
  },
  "sapporo-teine": {
   "made": "2026-12-13",
@@ -2703,6 +2738,11 @@
   "made": "2026-12-13",
   "runs": 13,
   "lifts": 11
+ },
+ "siarena-vibe-park": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 8
  },
  "sierra-at-tahoe": {
   "made": "2026-11-25",
@@ -3138,6 +3178,11 @@
   "made": "2026-12-13",
   "runs": 19,
   "lifts": 6
+ },
+ "thredbo": {
+  "made": "2026-12-13",
+  "runs": 75,
+  "lifts": 15
  },
  "three-summits": {
   "made": "2026-11-25",
