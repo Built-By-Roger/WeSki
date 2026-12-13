@@ -1,0 +1,73 @@
+{
+ "id": "folgaria-sciistica-folgaria",
+ "name": "Folgaria, Area sciistica Folgaria",
+ "region": "Trento, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/336229660",
+ "include_ways": [
+  31721148,
+  31721172,
+  31721283,
+  31721286,
+  47704960,
+  47704961,
+  50823787,
+  50823789,
+  67220309,
+  71376308,
+  96883645,
+  96883654,
+  96883666,
+  96887659,
+  97166948,
+  97177172,
+  97736969,
+  97736973,
+  97736975,
+  97736977,
+  97736981,
+  97736983,
+  258608509,
+  258608510,
+  312387754,
+  327009381,
+  327009382,
+  327009741,
+  327010032,
+  327010033,
+  751859443,
+  1478606378
+ ],
+ "osm_bbox": [
+  11.1531,
+  45.8709,
+  11.2689,
+  45.9213
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "712f8e147bed9e60894d62fb3dad2619ac81966a",
+  "cc": "IT",
+  "runs": 74,
+  "lifts": 32,
+  "rated": 0.986,
+  "skimap": "4227",
+  "web": "https://www.alpecimbra.it/de/skigebiet-alpe-cimbra/lavarone-folgaria-skigebiet/46-0.html"
+ },
+ "area_name": "Folgaria",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Baby Coston"
+ ],
+ "isolated_notes": {
+  "Baby Coston": "rule: not joined to the rest of the lifts on the map"
+ }
+}
