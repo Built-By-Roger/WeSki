@@ -126,6 +126,7 @@ struct NowView: View {
             .buttonStyle(.plain)
             .accessibilityLabel(tr("Emergency"))
         }
+        .padding(.trailing, 8)   // clear of the page and scroll marks on the right edge
     }
 
     @ViewBuilder
@@ -424,6 +425,7 @@ struct CallButton: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.roundedRectangle(radius: 14))   // the default capsule cuts into three lines of text
         .tint(primary ? .sos : .gray)
         .accessibilityLabel(tr("Call {0}, {1}", number.label, number.phone))
     }
