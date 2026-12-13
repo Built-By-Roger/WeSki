@@ -1,0 +1,36 @@
+{
+ "id": "woodward",
+ "name": "Woodward",
+ "region": "Utah, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "way/837687072",
+ "include_ways": [
+  773813220,
+  992330431,
+  992330432,
+  992330433
+ ],
+ "osm_bbox": [
+  -111.5914,
+  40.7457,
+  -111.5733,
+  40.7583
+ ],
+ "openskimap": {
+  "id": "98b38e9df8cb2b9c612ec17532df4a71b93a788d",
+  "cc": "US",
+  "runs": 13,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "5123",
+  "web": "https://www.woodwardparkcity.com/"
+ },
+ "area_name": "Woodward",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

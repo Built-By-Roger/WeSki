@@ -1,0 +1,37 @@
+{
+ "id": "lookout-pass",
+ "name": "Lookout Pass",
+ "region": "Idaho, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "area_osm": "way/1225427361",
+ "include_ways": [
+  257036061,
+  257036062,
+  257036489,
+  257036490,
+  1006229162
+ ],
+ "osm_bbox": [
+  -115.7494,
+  47.437,
+  -115.6915,
+  47.4652
+ ],
+ "openskimap": {
+  "id": "6203d7697ddd064b9db6405244468bf20fba9830",
+  "cc": "US",
+  "runs": 56,
+  "lifts": 5,
+  "rated": 0.982,
+  "skimap": "482",
+  "web": "https://skilookout.com/"
+ },
+ "area_name": "Lookout Pass",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

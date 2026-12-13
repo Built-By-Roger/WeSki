@@ -1,0 +1,41 @@
+{
+ "id": "wild-mountain",
+ "name": "Wild Mountain",
+ "region": "Minnesota, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/1240327159",
+ "include_ways": [
+  256882333,
+  256882334,
+  256882335,
+  256882336,
+  256882337,
+  256882338,
+  504490734,
+  504490737,
+  504491070
+ ],
+ "osm_bbox": [
+  -92.7179,
+  45.4809,
+  -92.6989,
+  45.4958
+ ],
+ "openskimap": {
+  "id": "1befbcd1d42a0dab3c38d749a0dbed538d3b6071",
+  "cc": "US",
+  "runs": 20,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "380",
+  "web": "https://wildmountain.com/"
+ },
+ "area_name": "Wild Mountain",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
