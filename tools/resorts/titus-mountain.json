@@ -1,0 +1,41 @@
+{
+ "id": "titus-mountain",
+ "name": "Titus Mountain",
+ "region": "New York, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/691518491",
+ "include_ways": [
+  139165765,
+  139165768,
+  139165769,
+  139165775,
+  256610915,
+  256610917,
+  256610919,
+  256610922,
+  1333328208
+ ],
+ "osm_bbox": [
+  -74.2505,
+  44.7376,
+  -74.2295,
+  44.7705
+ ],
+ "openskimap": {
+  "id": "30bdb26aafeede97f796dd60b7fd2c735c4eb778",
+  "cc": "US",
+  "runs": 37,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "316",
+  "web": "https://www.titusmountain.com/"
+ },
+ "area_name": "Titus Mountain",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

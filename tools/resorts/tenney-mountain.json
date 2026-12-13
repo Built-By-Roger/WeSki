@@ -1,0 +1,36 @@
+{
+ "id": "tenney-mountain",
+ "name": "Tenney Mountain",
+ "region": "New Hampshire, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1230198090",
+ "include_ways": [
+  568785740,
+  568785761,
+  777796759,
+  777796763
+ ],
+ "osm_bbox": [
+  -71.7884,
+  43.7354,
+  -71.7489,
+  43.7546
+ ],
+ "openskimap": {
+  "id": "7d26be88853e89f3377b2050201f439ebe390a0d",
+  "cc": "US",
+  "runs": 66,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1077",
+  "web": "https://www.skitenney.com/"
+ },
+ "area_name": "Tenney Mountain Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

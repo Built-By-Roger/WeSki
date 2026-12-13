@@ -1,0 +1,50 @@
+{
+ "id": "alpine-valley-michigan",
+ "name": "Alpine Valley",
+ "region": "Michigan, USA",
+ "tz": "America/Detroit",
+ "auto": true,
+ "area_osm": "way/278930064",
+ "include_ways": [
+  256917601,
+  256917602,
+  256917603,
+  256917605,
+  256917606,
+  256917609,
+  256917817,
+  256917818,
+  278853536,
+  1208362073
+ ],
+ "osm_bbox": [
+  -83.5325,
+  42.6464,
+  -83.5142,
+  42.6597
+ ],
+ "openskimap": {
+  "id": "7d191d45e6bbe142f1a96f967de6d71cdd875bc8",
+  "cc": "US",
+  "runs": 23,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "415",
+  "web": "http://www.skialpinevalley.com/"
+ },
+ "area_name": "Alpine Valley Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Rope 6",
+  "Rope 7"
+ ],
+ "isolated_notes": {
+  "Rope 6": "rule: not joined to the rest of the lifts on the map",
+  "Rope 7": "rule: not joined to the rest of the lifts on the map"
+ }
+}
