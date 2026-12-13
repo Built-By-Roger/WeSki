@@ -824,6 +824,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "branas": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "brandywine": {
    "country": "US",
    "phone": "800-875-4241",
@@ -909,6 +913,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "bublava": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "buck-hill": {
    "country": "US",
    "checked": "2026-12-13"
@@ -978,6 +986,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "cardrona-alpine": {
+   "country": "NZ",
+   "checked": "2026-12-13"
+  },
   "cascade-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1005,6 +1017,10 @@
   },
   "centre-vorlage": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "centrum-drozdovo": {
+   "country": "SK",
    "checked": "2026-12-13"
   },
   "chamrousse-isere-13e89a": {
@@ -1200,6 +1216,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "fajtuv-kopec": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "falls-creek": {
    "country": "AU",
    "checked": "2026-12-13"
@@ -1263,6 +1283,10 @@
   "granite-peak": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "gransnow-okuibuki": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "great-divide": {
    "country": "US",
@@ -1409,6 +1433,10 @@
    "source": "https://www.jacksonhole.com/contact",
    "checked": "2026-11-23"
   },
+  "jasenska-dolina": {
+   "country": "SK",
+   "checked": "2026-12-13"
+  },
   "jasna-low-tatras": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -1493,6 +1521,10 @@
   "kitzski": {
    "country": "AT",
    "checked": "2026-11-24"
+  },
+  "kralicak": {
+   "country": "CZ",
+   "checked": "2026-12-13"
   },
   "kronplatz-plan-de-corones-kronplatz-plan": {
    "country": "IT",
@@ -1610,6 +1642,10 @@
    "source": "https://lbinfo.zendesk.com/hc/en-us/articles/24308210404379-How-can-I-contact-safety-ski-patrol",
    "checked": "2026-11-24"
   },
+  "lindvallen": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "long-lake": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1701,6 +1737,10 @@
   "marmot-basin": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "martinske-hole-zilina-065bb4": {
+   "country": "SK",
+   "checked": "2026-12-13"
   },
   "massanutten": {
    "country": "US",
@@ -1984,6 +2024,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "muju-deogyusan-muju-deogyusan": {
+   "country": "KR",
+   "checked": "2026-12-13"
+  },
   "mystery-mountain-winter-park": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2053,6 +2097,10 @@
    "hours": "8 am to 4 pm",
    "source": "https://www.okemo.com/the-mountain/about-the-mountain/mountain-safety.aspx",
    "checked": "2026-11-23"
+  },
+  "oppdal-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
   },
   "otis-ridge": {
    "country": "US",
@@ -2153,6 +2201,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "pippu-slopes-pippu-sukijo": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "pizol": {
    "country": "CH",
    "note": "The resort asks guests to alert its slope rescue through the free EchoSOS app.",
@@ -2237,6 +2289,10 @@
   "red-river": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "resort-hebei-958659": {
+   "country": "CN",
+   "checked": "2026-12-13"
   },
   "resort-xinjiang-uyghur-6230ab": {
    "country": "CN",
@@ -2372,6 +2428,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "sipark-matraszentistvan": {
+   "country": "HU",
+   "checked": "2026-12-13"
+  },
   "sir-sam-s": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2379,6 +2439,10 @@
   "ski-sundown": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "skiareal-horni-domky-lysa-hora": {
+   "country": "CZ",
+   "checked": "2026-12-13"
   },
   "skiarena-fackovske-sedlo": {
    "country": "SK",
@@ -2557,6 +2621,10 @@
    "source": "https://www.stratton.com/the-mountain/safety-and-responsibility/ski-patrol",
    "checked": "2026-11-23"
   },
+  "strbske-pleso": {
+   "country": "SK",
+   "checked": "2026-12-13"
+  },
   "sugar-bowl": {
    "country": "US",
    "checked": "2026-11-23"
@@ -2629,6 +2697,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "tahko": {
+   "country": "FI",
+   "checked": "2026-12-13"
+  },
   "tahoe-donner-downhill": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2643,6 +2715,10 @@
   },
   "tanndalen": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "tanvaldsky-spicak": {
+   "country": "CZ",
    "checked": "2026-12-13"
   },
   "taos-valley": {
@@ -2837,6 +2913,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "white-world-oze-iwakura": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "whitecap-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2953,6 +3033,10 @@
   },
   "yongpyong": {
    "country": "KR",
+   "checked": "2026-12-13"
+  },
+  "yuzawa-nakazato": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "zermatt": {
