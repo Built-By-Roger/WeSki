@@ -32,6 +32,7 @@ function setup(over = {}, answers = {}) {
     },
   });
   const env = {
+    ASSETS: { fetch: async (r) => new Response(`own ${new URL(r.url).pathname}`) },
     ACCOUNTS: store('ACCOUNTS'), GROUPS: store('GROUPS'), RESORTLOG: store('RESORTLOG'), MAPS, ...site.vars,
     TEST_EMAILS: 'Tester@Example.com, two@example.com', RESEND_API_KEY: 're_x', PADDLE_WEBHOOK_SECRET: 'whsec', PADDLE_API_KEY: 'pdl_sdbx_apikey_x', ...over,
   };
@@ -161,11 +162,10 @@ describe('which server answers', () => {
     expect(await setup({}, { groupTry: true, info: {}, fetch: socket }).call('/api/groups/ABCDEF/ws', { headers: { upgrade: 'websocket' } })).toBe(socket);
   });
 
-  it('app icons and photos: the live site', async () => {
+  it('photos, app icons and Forecast data: its own copies, so a mountain that is merged but not released has its picture (#433)', async () => {
     const f = outside();
-    await setup().call('/icons/icon-192.png');
-    await setup().call('/photos/stowe.jpg');
-    expect(asked(f)).toEqual(['https://skiwithme.builtbyroger.app/icons/icon-192.png', 'https://skiwithme.builtbyroger.app/photos/stowe.jpg']);
+    for (const path of ['/icons/icon-192.png', '/photos/new-mountain.jpg', '/forecast/catalog-index.json']) expect(await (await setup().call(path)).text()).toBe(`own ${path}`);
+    expect(f).not.toHaveBeenCalled();
   });
 
   it('creating a group needs a pass', async () => {

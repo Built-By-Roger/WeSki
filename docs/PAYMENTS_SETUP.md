@@ -144,7 +144,7 @@ the go-live pull request, which is merged only after verification and website ap
 - `.dev.vars.example` lists the secrets (no values); `.dev.vars` is git-ignored.
 - The code reads everything Paddle-specific from settings: there are no sandbox price ids or sandbox URLs in the code.
   Going live changes only `PADDLE_ENV`, `PADDLE_CLIENT_TOKEN` and `PADDLE_PRICES` in `wrangler.assets.jsonc` (B8) and the
-  `PADDLE_WEBHOOK_SECRET` secret in Cloudflare. Merging that change deploys it, so it waits until verification has
+  `PADDLE_WEBHOOK_SECRET` secret in Cloudflare. The next release after that change is merged puts it live, so it waits until verification has
   passed and the domain is approved.
 
 **B8. Claude switches on, you test.**
@@ -273,7 +273,7 @@ Do these once Part C is done. Claude builds the app side at the same time.
 - **Test purchases last one hour (#225).** TestFlight, Xcode and App Review purchases are free (Apple's sandbox), so
   the server gives them one hour, not a real Day, Week or yearly pass. One hour is normally enough for App Review to
   see a purchase work. If Apple's reviewers ask for longer, set `APPLE_ALLOW_SANDBOX` to `"on"` in
-  `wrangler.assets.jsonc` (a small pull request, merged before the review), and back to `"off"` once the version is
+  `wrangler.assets.jsonc` (a small pull request, merged and released before the review), and back to `"off"` once the version is
   approved. While it is on, every tester's free purchase is a full pass.
 
 ---

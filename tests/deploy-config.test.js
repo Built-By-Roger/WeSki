@@ -14,13 +14,9 @@ describe('deploy configuration', () => {
     expect(pkg.scripts.deploy).toContain('-c wrangler.assets.jsonc');
   });
 
-  it('the automatic deploy uses the live config', () => {
-    expect(readFileSync('.github/workflows/deploy.yml', 'utf8')).toContain('wrangler deploy -c wrangler.assets.jsonc');
-  });
-
-  it('a job that uses a deploy or signing secret runs in the production environment, which only main may use (#324)', () => {
+  it('a job that uses a deploy or signing secret runs in the production environment, which only main and release tags may use (#324, #433)', () => {
     const anyBranch = ['CLOUDFLARE_R2_READ_TOKEN', 'CLOUDFLARE_ACCOUNT_ID'];
-    const inProduction = /^ {4}environment: (production|\$\{\{ github\.ref == 'refs\/heads\/main' && 'production' \|\| '' \}\})\s*(#.*)?$/m;
+    const inProduction = /^ {4}environment: (production|\$\{\{ \(github\.ref == 'refs\/heads\/main' \|\| startsWith\(github\.ref, 'refs\/tags\/v'\)\) && 'production' \|\| '' \}\})\s*(#.*)?$/m;
     /** The parts of a workflow (what is above its jobs, then each job) that use a protected secret outside the environment. */
     const wrong = (text) => {
       const [top, jobs] = text.split(/^jobs:.*\n/m);
@@ -62,5 +58,114 @@ describe('deploy configuration', () => {
   it('the daily report time matches the schedule', async () => {
     const { DIGEST_CRON } = await import('../worker/digest.js');
     expect(live.triggers.crons).toContain(DIGEST_CRON);
+  });
+});
+
+// Merging updates the test site; only a published release (or a hand run on its tag) goes live (#433). The conditions in
+// the workflows are worked out here for each way a run can start, so a rewritten condition is judged by what it does.
+describe('going live only with a release', () => {
+  const started = (event_name, ref, prerelease) => ({ event_name, ref, event: prerelease === undefined ? {} : { release: { prerelease } } });
+  const WAYS = {
+    merge: started('push', 'refs/heads/main'),
+    'hand run on main': started('workflow_dispatch', 'refs/heads/main'),
+    'hand run on a branch': started('workflow_dispatch', 'refs/heads/v2-idea'),
+    'pull request': started('pull_request', 'refs/pull/7/merge'),
+    release: started('release', 'refs/tags/v1.2.0', false),
+    'next release': started('release', 'refs/tags/v1.3.0', false),
+    'hand run on a release tag': started('workflow_dispatch', 'refs/tags/v1.1.0'),
+    'pre-release': started('release', 'refs/tags/v1.4.0', true),
+    'release without a version tag': started('release', 'refs/tags/test', false),
+    'hand run on another tag': started('workflow_dispatch', 'refs/tags/test'),
+  };
+  const LIVE = ['release', 'next release', 'hand run on a release tag'], MAIN = ['merge', 'hand run on main'];
+
+  const read = (name) => {
+    const text = readFileSync(`.github/workflows/${name}`, 'utf8').replace(/^\s*#.*\n/gm, '');
+    const jobs = text.split(/^jobs:.*\n/m)[1].split(/^(?= {2}[\w-]+:\s*$)/m).map((t) => [t.match(/^ {2}([\w-]+):/)[1], t]);
+    return { text, on: text.match(/^on:\n((?: .*\n)+)/m)[1], jobs: Object.fromEntries(jobs) };
+  };
+  /** A GitHub expression (or text with ${{ }} in it) worked out for one way of starting. */
+  const evaluate = (text, github) => {
+    const run = (e) => new Function('github', 'startsWith', `return ${e.replace(/\.release\./g, '.release?.')}`)(github, (a, b) => a.startsWith(b));
+    return /\$\{\{/.test(text) ? text.replace(/\$\{\{(.*?)\}\}/g, (_, e) => run(e)) : run(text);
+  };
+  const field = (job, name) => job.match(new RegExp(`^ {4}${name}: (.*?)(?: +#.*)?$`, 'm'))?.[1];
+  const events = (wf) => [...wf.on.matchAll(/^ {2}(\w+):/gm)].map((m) => m[1]);
+  /** The ways of starting in which a job of this workflow runs. */
+  const runsFor = (wf, job) => Object.keys(WAYS).filter((w) => events(wf).includes(WAYS[w].event_name) && (!field(job, 'if') || evaluate(field(job, 'if'), WAYS[w])));
+
+  const deploy = read('deploy.yml');
+
+  it('the live app is deployed only by a release or a hand run on its tag, after the tests, in the production environment', () => {
+    expect(runsFor(deploy, deploy.jobs.live)).toEqual(LIVE);
+    expect(field(deploy.jobs.live, 'environment')).toBe('production');
+    expect(deploy.jobs.live).toContain('npx wrangler deploy -c wrangler.assets.jsonc');
+  });
+
+  it('the test site is updated only from main, and a failure there fails the run', () => {
+    expect(runsFor(deploy, deploy.jobs['test-site'])).toEqual(MAIN);
+    expect(deploy.jobs['test-site']).toMatch(/node tools\/preview\/deploy\.mjs --main && exit 0\n[^]*\n {10}exit 1\n/);
+    expect(deploy.text).not.toMatch(/continue-on-error|::warning/);
+  });
+
+  it('both wait for every test, and the tests run for each of them', () => {
+    const tests = Object.keys(deploy.jobs).filter((j) => !['live', 'test-site'].includes(j));
+    expect(tests).toEqual(['lint-and-smoke', 'ios-prepare', 'test']);
+    for (const j of tests) for (const w of [...MAIN, ...LIVE]) expect(runsFor(deploy, deploy.jobs[j]), `${j}, ${w}`).toContain(w);
+    for (const j of ['live', 'test-site']) expect(field(deploy.jobs[j], 'needs'), j).toBe(`[${tests.join(', ')}]`);
+    expect(deploy.jobs.test).toMatch(/maps_r2\.mjs pull --all[^]*run: npm test\n/);
+  });
+
+  it('the map cache every run starts from is saved on main, and only there', () => {
+    const save = deploy.jobs.test.match(/name: Keep the maps[^\n]*\n {8}if: \$\{\{ !cancelled\(\) && (.*?) && steps\.maps-cache\.[^\n]*\n {8}uses: actions\/cache\/save/)[1];
+    expect(Object.keys(WAYS).filter((w) => evaluate(save, WAYS[w]))).toEqual(MAIN);
+  });
+
+  it('no other job deploys either site', () => {
+    for (const f of readdirSync('.github/workflows')) {
+      for (const [name, job] of Object.entries(read(f).jobs)) {
+        const lines = job.split('\n').filter((l) => !l.includes('--dry-run')).join('\n');
+        expect(/wrangler deploy|npm run deploy/.test(lines), `${f} ${name}: live`).toBe(f === 'deploy.yml' && name === 'live');
+        expect(/preview\/deploy\.mjs/.test(lines), `${f} ${name}: test site`).toBe(f === 'deploy.yml' && name === 'test-site');
+      }
+    }
+  });
+
+  it('it starts on merges to main and on published releases, not on a pushed tag', () => {
+    expect(deploy.on).toBe('  push:\n    branches: [main]\n  release:\n    types: [published]\n  workflow_dispatch:\n');
+  });
+
+  it('whatever can go live waits in one line, which nothing else shares', () => {
+    const group = (w) => evaluate(deploy.text.match(/^concurrency:\n {2}group: (.*)$/m)[1], WAYS[w]);
+    expect(deploy.text).toMatch(/^ {2}cancel-in-progress: false$/m);
+    const live = new Set(LIVE.map(group)), rest = Object.keys(WAYS).filter((w) => !LIVE.includes(w));
+    expect(live.size).toBe(1);
+    expect(rest.filter((w) => live.has(group(w)))).toEqual([]);
+    expect(group('merge')).toBe(group('hand run on main'));
+    expect(rest.filter((w) => !MAIN.includes(w) && group(w) === group('merge'))).toEqual([]);
+  });
+
+  it.each(['ios-beta.yml', 'android-beta.yml'])('%s builds for a release or by hand, not for a merge, with its signing secrets', (f) => {
+    const wf = read(f);
+    expect(events(wf)).not.toContain('push');
+    expect(wf.on).toContain('  release:\n    types: [published]\n');
+    const runs = runsFor(wf, wf.jobs.build);
+    for (const w of LIVE) expect(runs, w).toContain(w);
+    for (const w of ['pre-release', 'release without a version tag']) expect(runs, w).not.toContain(w);
+    for (const w of Object.keys(WAYS)) {
+      const signed = [...LIVE, ...MAIN, 'pre-release'].includes(w);
+      expect(evaluate(field(wf.jobs.build, 'environment'), WAYS[w]), w).toBe(signed ? 'production' : '');
+      // the steps that sign or hand out the app
+      for (const [, name, cond] of wf.text.matchAll(/name: ((?:Sign|Build the Play)[^\n]*)(?:\n {8}id: [\w-]+)?\n {8}if: (.*)/g)) expect(evaluate(cond, WAYS[w]), `${name}: ${w}`).toBe(signed);
+    }
+  });
+
+  it('testers get each signed iPhone build, and Google Play only a release', () => {
+    const ios = read('ios-beta.yml'), android = read('android-beta.yml');
+    expect(Object.keys(WAYS).filter((w) => evaluate(field(ios.jobs.distribute, 'if'), WAYS[w]))).toEqual([...MAIN, 'release', 'next release', 'hand run on a release tag', 'pre-release']);
+    expect(ios.text).toMatch(/name: Sign and upload to TestFlight\n {8}if: /);
+    expect(android.text).toMatch(/name: Build the Play Store file[^\n]*\n {8}id: play-file\n {8}if: /);
+    const send = android.text.match(/name: Send the Play Store file[^\n]*\n {8}if: (.*)/)[1];
+    expect(send).toContain("steps.play-file.outputs.built == 'true' && github.event_name == 'release' && ");
   });
 });

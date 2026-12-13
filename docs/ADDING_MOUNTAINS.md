@@ -213,7 +213,7 @@ pass the gate and the tests; held maps stay out until fixed.
 - Group mountains by source: all Alterra feed resorts together, all skimap.org picture maps together, all
   Intermaps resorts together. The first one in a batch sets the method; the rest repeat it.
 - Pass several ids to one `pipeline.py` run. It prints one table for the batch.
-- One commit and one push per batch (each push redeploys the site). Run `npm test` before it.
+- One commit and one push per batch (each merge runs every test and redeploys the test site). Run `npm test` before it.
 - Read the cards, not the logs. Open a log (`<work>/<id>.log`) only when a step failed or a card line needs
   the detail.
 - Expected pace: about 8 to 16 mountains per session including checks, more for feed resorts.
@@ -310,8 +310,8 @@ stays in git because the unit tests load it. 49 mountains used 46 MB (the free a
   the matching `.z16` too. `push` deletes older compact copies of the same grid.
   The 59 resorts uploaded before this have no matching compact files and serve the `.bin` until someone with R2
   access runs `node tools/maps_r2.mjs push --all` (only the new `.z16` files are sent, the rest is already current).
-- The deploy downloads every R2 map before `npm test`, so the tests still check every mountain, then drops them
-  before the app build. If the GitHub token cannot read R2 the deploy warns and tests only Jay Peak.
+- The Deploy workflow downloads every R2 map before `npm test`, so the tests still check every mountain. If the maps cannot
+  be downloaded it fails and deploys nothing.
 - `build_index.py` keeps index entries for R2 mountains that are not downloaded.
 
 ## Automatic builder (in progress, issue #45)
@@ -369,7 +369,9 @@ python3 tools/build_index.py public/data                 # the committed index l
   A candidate under the 10-run minimum (Boston Mills, Brandywine) can be appended to `candidates.json` from a
   `--min-runs 7` run of `candidates.py`, keeping the other ids as they are.
 - **Going live** after the owner approves the preview: `node tools/preview/maps.mjs fetch <ids>` (only if the maps are
-  not on disk: it copies them back from the preview), then `node tools/maps_r2.mjs push <ids>`, then merge.
+  not on disk: it copies them back from the preview), then `node tools/maps_r2.mjs push <ids>`, then merge. The
+  mountains show on the test site after the merge and on the live site with the next release; until then the live app does
+  not list them, although their files are in the live storage.
 
 ## Real trees, lift and building details, and previews (2026-11-22)
 
@@ -397,5 +399,5 @@ python3 tools/build_index.py public/data                 # the committed index l
   separate Worker `skiwithme-preview` (https://skiwithme-preview.cjmcg10.workers.dev) and uploads the named
   resorts' map files from disk to R2 under `preview/data/<id>/` (the live `data/` files are not touched). Every other
   resort opens from the live map files. Sign-in, groups and purchases there are for testers only ("Test site" in
-  `docs/DEVELOPMENT_PROCESS.md`); weather and Forecast data come from the live site.
+  `docs/DEVELOPMENT_PROCESS.md`); weather and resort status come from the live site.
   Remove it with `npx wrangler delete -c tools/preview/wrangler.jsonc`.

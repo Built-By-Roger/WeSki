@@ -2,7 +2,7 @@
 
 Agreed 2026-11-21 (Zach). Every change to this repository follows these steps, whether a person or a Claude session
 writes it. The goal is that Zach and Connor never work on the same thing by accident, every change is checked before it
-reaches the live site, and anyone can see where the work stands.
+reaches the live site, the live site changes only when an owner publishes a release, and anyone can see where the work stands.
 
 ## The lifecycle
 
@@ -27,25 +27,26 @@ reaches the live site, and anyone can see where the work stands.
    Worker deploy, and a browser smoke test (`npm run smoke`: opens Jay Peak in headless Chrome). Run `npm run lint` and
    `npm run smoke` yourself before pushing. The check fails when the maps cannot be downloaded, so green always means
    every mountain was tested (pull requests from forks and from Dependabot get no secrets: there the maps are skipped
-   with a notice). The downloaded maps are kept between runs (GitHub's cache, saved by the deploy on `main`), and
+   with a notice). The downloaded maps are kept between runs (GitHub's cache, saved by the "Deploy" runs on `main`), and
    `pull --all` downloads again only the mountains whose files in R2 changed since (each folder's `r2.etags.json`
    records what was downloaded; on your own machine a map you built or changed is never overwritten). Pull-request jobs only see the read-only map token `CLOUDFLARE_R2_READ_TOKEN`, never the deploy
-   token or the Android upload key. The "Deploy" workflow repeats the code check and the smoke test before it deploys. A separate weekly "Security audit" workflow warns about known problems in
+   token or the Android upload key. The "Deploy" workflow repeats the tests, the code check and the smoke test before it updates the test site or the live site. A separate weekly "Security audit" workflow warns about known problems in
    the app's libraries; it does not block pull requests.
 7. **Review.** The other person reviews: Zach reviews Connor's pull requests and Connor reviews Zach's. A Claude review
    can help, but a person approves. Address comments by pushing more commits to the same branch.
-8. **Merge = release.** Merging into `main` deploys to the live site through the
-   "Deploy" workflow. Merge only when the checks pass, the review is approved and the issue's "Releasable when" check
-   holds. Use "Squash and merge" so each change is one commit with a plain-language message.
-9. **Verify live.** Confirm the "Deploy" run succeeded and the change works at https://skiwithme.builtbyroger.app.
+8. **Merge = test site.** Merging into `main` runs every test and then puts `main` on the test site ("Test site" below).
+   The live site and the phone apps do not change. Merge only when the checks pass and the review is approved. Use
+   "Squash and merge" so each change is one commit with a plain-language message.
+9. **Release = live.** Either owner publishes a release when what is on the test site is ready for skiers: see
+   "Publishing a release". Everything merged since the last release goes live with it, so look at each issue's "Releasable
+   when" first.
 10. **Close.** The merged pull request closes the issue. Update `CLAUDE.md` or the feature's plan file if something a
     future session needs to know changed.
 
 ## iPhone app (TestFlight)
 
-- Every merge to `main` deploys the website and also uploads a new TestFlight build (about 11-15 minutes, the "iPhone beta"
-  workflow). Only changes to the app (`src/`, `public/`, `index.html`, `ios-beta/`, `package*.json`, `vite.config.js`)
-  trigger it; worker, tools, tests and docs changes do not.
+- Every published release also uploads a new TestFlight build (about 11-15 minutes, the "iPhone beta" workflow). Merges do
+  not. For a build in between: Actions → iPhone beta → Run workflow, on `main`.
 - Internal testers get the new build in TestFlight with no Apple review.
 - Once Apple finishes processing, the workflow's second job (`ios-beta/testflight_distribute.py`) adds the build to the
   `dev` tester group by itself and, for an outside-testers group, sets "What to Test" and sends it for beta review.
@@ -59,7 +60,7 @@ reaches the live site, and anyone can see where the work stands.
   `@capacitor/cli` itself asks for tar 8.
 - The Android app is built from the same folder as the iPhone app (`ios-beta/`): `prepare.mjs --android` makes the edits,
   `configure_android.py` sets the version, icon, opening screen and portrait mode. The "Android beta" workflow builds it
-  on every merge to `main` that changes the app (and on pull requests that touch `ios-beta/`), starts it on an emulated
+  for every published release (and on pull requests that touch `ios-beta/`), starts it on an emulated
   phone, and keeps three files on the run's page under "SkiWithMe-android": `SkiWithMe-test.apk` (a test version that
   installs on any Android phone), a screenshot of the first screen, and the app's log.
 - The upload key is made once by the workflow "Android upload key (one time)" (Actions → Run workflow): it creates
@@ -67,7 +68,7 @@ reaches the live site, and anyone can see where the work stands.
   token that may write secrets (`SECRETS_ADMIN_TOKEN`). A lost key is reset by Google from the Play Console.
 - Not there yet: nothing is sent to Google Play (needs the Play developer account and an upload key in the secrets
   `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`; with them the
-  workflow also makes the Play Store file `SkiWithMe-play.aab`, on `main` only: a pull request never gets the key).
+  workflow also makes the Play Store file `SkiWithMe-play.aab`, on `main` and releases only: a pull request never gets the key).
 - Passes in the Android app are bought through Google Play (built 2026-12-01, never tried on a phone): see "Google Play
   purchases" in `docs/PAID_TIER.md` and the owner's steps in `docs/STORE_RELEASE.md`.
 - The check `android-prepare` fails when `ios-beta/prepare.mjs --android` no longer matches `src/`, as `ios-prepare` does.
@@ -78,10 +79,76 @@ Edits an owner makes in the Map Studio (`/studio/`, `docs/MAP_STUDIO.md`) skip t
 pressing Publish is the approval. The Studio's workflow records each change on a `studio/<id>` branch and pull request,
 and Publish merges it. Changes to the Studio's own code still go through the normal process.
 
+## Publishing a release
+
+Since 2026-12-13 (#426, #433) the live site changes only when an owner publishes a release. Either owner may do it, without
+waiting for the other. A session may prepare one, but publishes only when an owner asks for that release.
+
+**Before:** Actions → Deploy: the newest run on `main` is green. Then look at the test site: it shows what will go live.
+
+**On GitHub's website** (about 3 minutes):
+
+1. Open the repository → Releases (right-hand side) → **Draft a new release**.
+2. **Choose a tag** → type the new version number, for example `v1.1.0` → **Create new tag on publish**. Leave the target on
+   `main`.
+3. Press **Generate release notes**, and type a title skiers would understand (outside
+   testers see it in TestFlight as "What to Test").
+4. Leave **"Set as a pre-release" unticked**: a pre-release does not go live.
+5. Press **Publish release**. Nothing starts while it is only saved as a draft.
+
+**Version numbers** start with a small `v`: without it the tests run but nothing goes live. The first is `v1.0.0`. An
+ordinary release raises the middle number (`v1.1.0`, `v1.2.0`), an urgent fix the last (`v1.1.1`). Never use a number twice.
+The version in the App Store and Google Play is separate and is still set in the apps' own files.
+
+**What starts by itself:** "Deploy" (all the tests on exactly that code, then the live site), "iPhone beta" (TestFlight) and
+"Android beta". A merge does not cancel or overtake a release that is waiting, and a release does not touch the test site.
+
+**Check afterwards:**
+
+1. Actions → Deploy → the run with the release's name is green, and its job "live" is too. If a test failed, the live site
+   still has the old version.
+2. Open https://skiwithme.builtbyroger.app, close it and open it again, and look at what changed.
+3. "iPhone beta" and "Android beta" are green. They run on their own: one can fail while the website is fine.
+
+**Good to know:**
+
+- A change that is merged but not finished goes live with the next release too. Keep unfinished work on its branch.
+- A new mountain shows on the live site from the first release after its merge, even when its map files are already in the
+  live storage. A new map of a mountain that is already live (the Map Studio's Publish, or `maps_r2.mjs push`) is live at
+  once, with no release.
+- Ticked "pre-release" by mistake? Actions → Deploy → Run workflow → choose that tag. The same for the two phone workflows.
+
 ## Urgent fixes
 
 When the live site is broken: open an issue anyway (one line is fine), branch, fix, open a pull request, and merge once
-the checks pass. Review can happen right after the merge in that case. Say so in the pull request.
+the checks pass. Review can happen right after the merge in that case. Say so in the pull request. Then publish a release
+with the last number raised (`v1.1.0` → `v1.1.1`).
+
+**When `main` holds something that must not go live yet**, release the fix without it:
+
+1. Start the branch from the last release, not from `main`: `git fetch --tags && git switch -c claude/<issue>-urgent v1.1.0`.
+2. Fix it, push, and open a pull request into `main`, so the checks run. The test site cannot show this branch: it only takes
+   branches that hold the newest `main`.
+3. Draft a release as above with the tag `v1.1.1`, but set the **target to this branch**. Publish it. The Deploy workflow runs
+   all the tests on it first.
+4. Bring `main` into the branch (after publishing, not before) and merge the pull request. Without this step the next release
+   would bring the fault back.
+
+## Going back to an earlier release
+
+Actions → Deploy → **Run workflow** → under "Use workflow from" open **Tags** and choose the earlier release → Run workflow.
+It runs the tests on that code and puts it live (the test site and the phone apps stay as they are). Then fix the fault on
+`main` and publish a new, higher release.
+
+- **Only the app and the server code go back.** Accounts, groups, passes and other stored data stay as they are, and so do the
+  map files (the Map Studio's History puts back a map).
+- **A release that added a `migrations` step** (the list in `wrangler.assets.jsonc`, which creates or removes a data store)
+  cannot be undone this way: Cloudflare is expected to refuse the older code (not tried). Its own Rollback button refuses too.
+  Publish a fix instead. If a release only changed the tables inside a store, ask Claude first whether the older code can
+  still read them.
+- **If the old code fails its tests** because the map files have changed since: Cloudflare → Workers & Pages → `skiwithme` →
+  Deployments → choose the earlier version → Rollback. It takes effect at once and runs no tests.
+- Releases from before this way of working do not exist, so the first one, `v1.0.0`, is the earliest you can go back to here.
 
 ## Test site
 
@@ -92,20 +159,23 @@ sends sign-in codes to the testers only, and that server code gets no access to 
 
 **Use it before merging** a change to `worker/`, `src/account.js`, the group screens or the pass screens:
 
-1. Bring the branch up to date with `main`, then run `node tools/preview/deploy.mjs`. The next merge to `main` replaces it.
+1. Bring the branch up to date with `main`, then run `node tools/preview/deploy.mjs`. The next merge to
+   `main` replaces it with `main`, and the job "test-site" of that Deploy run must be green.
 2. Open the site and sign in with a tester's address.
 3. Buy a Day Pass with the test card 4242 4242 4242 4242 (any future date, security code 100).
 4. Create a group, and join it from a second phone.
 
-Still passed on to the live site, read-only: weather, forecasts, resort status, photos and app icons. Not available: the
-Map Studio, map help and reports, and App Store or Google Play purchases. New app icons on a branch do not show there.
+It holds the newest `main`, so it is ahead of the live site until the next release: a mountain that is merged but not
+released shows there. Still passed on to the live site, read-only: weather, forecasts and resort status, so a change to that
+server code, and the resort status of a new mountain, only show after the release. Not available: the Map Studio, map help
+and reports, and App Store or Google Play purchases.
 
 **Good to know:**
 
 - Accounts, groups and passes made there stay for the next branch. A branch that changes the stores' tables or adds a
   `migrations` step leaves them changed: only put it there shortly before merging it, and undo nothing by hand.
-- A warning "The preview could not be updated" in a Deploy run means the test site still shows older code. The live site
-  is not affected.
+- A failed job "test-site" in a Deploy run means the test site may still show older code. The live site is not affected.
+  Run Deploy again on `main` before judging a release by the test site.
 - Someone taken off the testers' list stays signed in until they sign out or stop using it for 180 days.
 
 **One-time setup by the owner** (about 15 minutes). Until it is done, sign-in and purchases stay closed there. Add each
@@ -166,6 +236,7 @@ repository copy, start **new** runs on `main` and check:
 other copy. At the very end delete `SECRETS_ADMIN_TOKEN` in both places, and the token itself on GitHub.
 
 `CLOUDFLARE_R2_READ_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` stay repository secrets, because pull-request checks need them.
+The environment also accepts `v*` tags, so that a release can go live (#433).
 
 ## For Claude sessions
 

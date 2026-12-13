@@ -32,7 +32,7 @@ npm run worker:dev                  # the app plus the group, account and weathe
 npm test                            # about 40 seconds; the resort tests need the maps pulled
 ```
 
-Merging a pull request into `main` deploys to the live site (see [How we work](#how-we-work)).
+Merging a pull request into `main` updates the test site; publishing a release puts it live (see [How we work](#how-we-work)).
 
 ## How the maps are built
 
