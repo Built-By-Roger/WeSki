@@ -24,6 +24,11 @@
   "runs": 36,
   "lifts": 6
  },
+ "alpine-valley-wisconsin": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 15
+ },
  "alta": {
   "made": "2026-11-25",
   "runs": 143,
@@ -299,6 +304,11 @@
   "runs": 44,
   "lifts": 11
  },
+ "cooper": {
+  "made": "2026-12-13",
+  "runs": 62,
+  "lifts": 5
+ },
  "copper-mountain": {
   "made": "2026-11-25",
   "runs": 149,
@@ -343,6 +353,16 @@
   "made": "2026-11-25",
   "runs": 235,
   "lifts": 34
+ },
+ "devil-s-head": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 8
+ },
+ "diamond-peak": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 6
  },
  "dodge-ridge": {
   "made": "2026-11-25",
@@ -714,6 +734,11 @@
   "runs": 36,
   "lifts": 10
  },
+ "mt-baldy": {
+  "made": "2026-12-13",
+  "runs": 27,
+  "lifts": 4
+ },
  "mt-brighton": {
   "made": "2026-11-25",
   "runs": 21,
@@ -758,6 +783,11 @@
   "made": "2026-11-25",
   "runs": 77,
   "lifts": 29
+ },
+ "nordic-valley-wolf-mountain": {
+  "made": "2026-12-13",
+  "runs": 39,
+  "lifts": 6
  },
  "northstar-at-tahoe": {
   "made": "2026-11-25",
@@ -939,6 +969,11 @@
   "runs": 169,
   "lifts": 80
  },
+ "sky-tavern": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 4
+ },
  "smugglers-notch": {
   "made": "2026-11-25",
   "runs": 83,
@@ -968,6 +1003,11 @@
   "made": "2026-11-25",
   "runs": 63,
   "lifts": 13
+ },
+ "soda-springs": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 6
  },
  "solden": {
   "made": "2026-11-25",
@@ -1069,6 +1109,11 @@
   "runs": 139,
   "lifts": 19
  },
+ "the-mountain-top-at-grand-geneva-spa": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 6
+ },
  "three-summits": {
   "made": "2026-11-25",
   "runs": 72,
@@ -1143,6 +1188,11 @@
   "made": "2026-11-25",
   "runs": 529,
   "lifts": 36
+ },
+ "white-pass": {
+  "made": "2026-12-13",
+  "runs": 68,
+  "lifts": 8
  },
  "whiteface": {
   "made": "2026-11-25",

@@ -1,27 +1,26 @@
 [
  {
-  "id": "butternut",
-  "name": "Ski Butternut",
-  "region": "Massachusetts, USA",
-  "seconds": 46,
+  "id": "mt-baldy",
+  "name": "Mt. Baldy",
+  "region": "California, USA",
+  "seconds": 82,
   "hold": [],
   "soft": [
-   "ratings not checked against the resort",
-   "1 lift ends joined by rule"
+   "ratings not checked against the resort"
   ],
-  "osk_lifts": 10,
-  "osk_runs": 21,
-  "lifts": 10,
-  "runs": 20,
-  "named": 20,
-  "km": 12.1,
+  "osk_lifts": 4,
+  "osk_runs": 29,
+  "lifts": 4,
+  "runs": 33,
+  "named": 27,
+  "km": 15.1,
   "osk_lift_ids_on_map": [
-   10,
-   10
+   4,
+   4
   ],
   "reachable": [
-   20,
-   20
+   33,
+   33
   ],
   "conn": {
    "unreachable": 0,
@@ -37,137 +36,27 @@
   "gate": "publish"
  },
  {
-  "id": "greek-peak-mountain",
-  "name": "Greek Peak Mountain",
-  "region": "New York, USA",
-  "seconds": 63,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Magic carpet",
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 9,
-  "osk_runs": 60,
-  "lifts": 9,
-  "runs": 57,
-  "named": 54,
-  "km": 26.2,
-  "osk_lift_ids_on_map": [
-   9,
-   9
-  ],
-  "reachable": [
-   57,
-   57
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 1
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "pleasant-mountain",
-  "name": "Pleasant Mountain",
-  "region": "Maine, USA",
-  "seconds": 51,
+  "id": "the-mountain-top-at-grand-geneva-spa",
+  "name": "The Mountain Top at Grand Geneva Resort & Spa",
+  "region": "Wisconsin, USA",
+  "seconds": 49,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
-  ],
-  "osk_lifts": 5,
-  "osk_runs": 45,
-  "lifts": 5,
-  "runs": 45,
-  "named": 44,
-  "km": 15.9,
-  "osk_lift_ids_on_map": [
-   5,
-   5
-  ],
-  "reachable": [
-   45,
-   45
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "shawnee-mountain",
-  "name": "Shawnee Mountain",
-  "region": "Pennsylvania, USA",
-  "seconds": 47,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 10,
-  "osk_runs": 27,
-  "lifts": 10,
-  "runs": 26,
-  "named": 25,
-  "km": 9.2,
-  "osk_lift_ids_on_map": [
-   10,
-   10
-  ],
-  "reachable": [
-   26,
-   26
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "bear-creek-mountain-slopes",
-  "name": "Bear Creek Mountain Resort Ski Slopes",
-  "region": "Pennsylvania, USA",
-  "seconds": 46,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "1 lift ends joined by rule"
   ],
   "osk_lifts": 6,
-  "osk_runs": 22,
+  "osk_runs": 18,
   "lifts": 6,
-  "runs": 20,
-  "named": 20,
-  "km": 5.1,
+  "runs": 19,
+  "named": 19,
+  "km": 3.3,
   "osk_lift_ids_on_map": [
    6,
    6
   ],
   "reachable": [
-   20,
-   20
+   19,
+   19
   ],
   "conn": {
    "unreachable": 0,
@@ -183,20 +72,128 @@
   "gate": "publish"
  },
  {
-  "id": "montage-mountain",
-  "name": "Montage Mountain",
-  "region": "Pennsylvania, USA",
-  "seconds": 46,
+  "id": "cooper",
+  "name": "Ski Cooper",
+  "region": "Colorado, USA",
+  "seconds": 55,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 5,
+  "osk_runs": 63,
+  "lifts": 5,
+  "runs": 63,
+  "named": 62,
+  "km": 37.2,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   63,
+   63
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "alpine-valley-wisconsin",
+  "name": "Alpine Valley",
+  "region": "Wisconsin, USA",
+  "seconds": 71,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 15,
+  "osk_runs": 23,
+  "lifts": 15,
+  "runs": 21,
+  "named": 21,
+  "km": 5.8,
+  "osk_lift_ids_on_map": [
+   15,
+   15
+  ],
+  "reachable": [
+   22,
+   22
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "white-pass",
+  "name": "White Pass",
+  "region": "Washington, USA",
+  "seconds": 57,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 8,
+  "osk_runs": 64,
+  "lifts": 8,
+  "runs": 72,
+  "named": 68,
+  "km": 44.7,
+  "osk_lift_ids_on_map": [
+   8,
+   8
+  ],
+  "reachable": [
+   72,
+   72
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "diamond-peak",
+  "name": "Diamond Peak",
+  "region": "Nevada, USA",
+  "seconds": 68,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
   ],
   "osk_lifts": 6,
-  "osk_runs": 29,
+  "osk_runs": 31,
   "lifts": 6,
   "runs": 29,
-  "named": 22,
-  "km": 12.5,
+  "named": 29,
+  "km": 15.3,
   "osk_lift_ids_on_map": [
    6,
    6
@@ -219,177 +216,28 @@
   "gate": "publish"
  },
  {
-  "id": "west-mountain",
-  "name": "West Mountain",
-  "region": "New York, USA",
-  "seconds": 73,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 25,
-  "lifts": 6,
-  "runs": 25,
-  "named": 25,
-  "km": 9.7,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   25,
-   25
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "buttermilk",
-  "name": "Buttermilk",
-  "region": "Colorado, USA",
-  "seconds": 67,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Ski School Magic Carpet",
-   "ratings not checked against the resort",
-   "2 lift ends joined by rule"
-  ],
-  "osk_lifts": 8,
-  "osk_runs": 50,
-  "lifts": 8,
-  "runs": 50,
-  "named": 42,
-  "km": 40.0,
-  "osk_lift_ids_on_map": [
-   8,
-   8
-  ],
-  "reachable": [
-   50,
-   50
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "boreal-mountain",
-  "name": "Boreal Mountain",
-  "region": "California, USA",
-  "seconds": 50,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Flying Dutchman",
-   "ratings not checked against the resort",
-   "1 lift ends joined by rule"
-  ],
-  "osk_lifts": 7,
-  "osk_runs": 30,
-  "lifts": 7,
-  "runs": 26,
-  "named": 26,
-  "km": 11.3,
-  "osk_lift_ids_on_map": [
-   7,
-   7
-  ],
-  "reachable": [
-   26,
-   26
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "hidden-valley-missouri",
-  "name": "Hidden Valley",
-  "region": "Missouri, USA",
+  "id": "nordic-valley-wolf-mountain",
+  "name": "Nordic Valley (Wolf Mountain)",
+  "region": "Utah, USA",
   "seconds": 45,
   "hold": [],
   "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 8,
-  "osk_runs": 13,
-  "lifts": 8,
-  "runs": 13,
-  "named": 13,
-  "km": 3.5,
-  "osk_lift_ids_on_map": [
-   8,
-   8
-  ],
-  "reachable": [
-   13,
-   13
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "lee-canyon",
-  "name": "Lee Canyon",
-  "region": "Nevada, USA",
-  "seconds": 39,
-  "hold": [
-   "1 runs climb more than 12 m"
-  ],
-  "soft": [
-   "ratings not checked against the resort"
+   "ratings not checked against the resort",
+   "1 runs raised by the steepness check"
   ],
   "osk_lifts": 6,
-  "osk_runs": 29,
+  "osk_runs": 41,
   "lifts": 6,
-  "runs": 30,
-  "named": 29,
-  "km": 10.3,
+  "runs": 42,
+  "named": 39,
+  "km": 23.0,
   "osk_lift_ids_on_map": [
    6,
    6
   ],
   "reachable": [
-   30,
-   30
+   42,
+   42
   ],
   "conn": {
    "unreachable": 0,
@@ -398,168 +246,119 @@
    "lift_end": 0,
    "uphill": 0,
    "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "hold"
- },
- {
-  "id": "hakuba-happo-one",
-  "name": "白馬八方尾根, Hakuba Happo One",
-  "region": "Nagano Prefecture, Japan",
-  "seconds": 142,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Jumping Stadium Chair",
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 22,
-  "osk_runs": 48,
-  "lifts": 22,
-  "runs": 47,
-  "named": 28,
-  "km": 32.1,
-  "osk_lift_ids_on_map": [
-   22,
-   22
-  ],
-  "reachable": [
-   47,
-   47
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "lech-zurs",
-  "name": "Lech/Zürs",
-  "region": "Vorarlberg, Austria",
-  "seconds": 254,
-  "hold": [
-   "13 dead-end runs",
-   "6 runs climb more than 12 m",
-   "lifts not joined to the rest of the map (isolated by rule): Muggengratbahn, Zürsersee, Seekopfbahn, Übungshangbahn, Hexenboden, Trittalpbahn, Trittkopfbahn II, Trittkopfbahn I"
-  ],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 32,
-  "osk_runs": 180,
-  "lifts": 32,
-  "runs": 160,
-  "named": 79,
-  "km": 116.7,
-  "osk_lift_ids_on_map": [
-   32,
-   32
-  ],
-  "reachable": [
-   153,
-   160
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 13,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "hold"
- },
- {
-  "id": "cortina-d-ampezzo",
-  "name": "Cortina d'Ampezzo",
-  "region": "Belluno, Italy",
-  "seconds": 1290,
-  "hold": [
-   "lifts not joined to the rest of the map (isolated by rule): Cortina – Mandres – Faloria, Vitelli, Pian de Ra Bigontina, Rio Gere - Pian de Ra Bigontina, Rio Gere - Son Forca, Padeon, San Marco, Tambres, Col de Varda, Taiarezze - Malón, Malón - Monte Agudo"
-  ],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain",
-   "1 lift ends joined by rule"
-  ],
-  "osk_lifts": 25,
-  "osk_runs": 106,
-  "lifts": 25,
-  "runs": 99,
-  "named": 53,
-  "km": 71.9,
-  "osk_lift_ids_on_map": [
-   25,
-   25
-  ],
-  "reachable": [
-   32,
-   99
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 1,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "hold"
- },
- {
-  "id": "laax",
-  "name": "Laax",
-  "region": "Graubünden, Switzerland",
-  "seconds": 445,
-  "hold": [
-   "24 runs drawn twice"
-  ],
-  "soft": [
-   "isolated by rule: Kinderland Falera, Kinderland Laax",
-   "ratings not checked against the resort",
-   "1 lift ends joined by rule"
-  ],
-  "osk_lifts": 37,
-  "osk_runs": 158,
-  "lifts": 37,
-  "runs": 172,
-  "named": 113,
-  "km": 191.8,
-  "osk_lift_ids_on_map": [
-   37,
-   37
-  ],
-  "reachable": [
-   172,
-   172
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 7,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 24
   },
   "guess_pct": 2,
   "ratings": "OpenStreetMap, not checked",
   "terrain_res": 1,
-  "gate": "hold"
+  "gate": "publish"
+ },
+ {
+  "id": "soda-springs",
+  "name": "Soda Springs",
+  "region": "California, USA",
+  "seconds": 38,
+  "hold": [],
+  "soft": [
+   "isolated by rule: Surface lift",
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 18,
+  "lifts": 6,
+  "runs": 18,
+  "named": 18,
+  "km": 6.9,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   18,
+   18
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 3,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "devil-s-head",
+  "name": "Devil's Head",
+  "region": "Wisconsin, USA",
+  "seconds": 36,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 8,
+  "osk_runs": 28,
+  "lifts": 8,
+  "runs": 25,
+  "named": 19,
+  "km": 11.7,
+  "osk_lift_ids_on_map": [
+   8,
+   8
+  ],
+  "reachable": [
+   26,
+   28
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "sky-tavern",
+  "name": "Sky Tavern",
+  "region": "Nevada, USA",
+  "seconds": 40,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 4,
+  "osk_runs": 22,
+  "lifts": 4,
+  "runs": 22,
+  "named": 22,
+  "km": 6.6,
+  "osk_lift_ids_on_map": [
+   4,
+   4
+  ],
+  "reachable": [
+   22,
+   22
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
  }
 ]

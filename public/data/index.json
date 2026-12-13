@@ -105,6 +105,27 @@
   ]
  },
  {
+  "id": "alpine-valley-wisconsin",
+  "name": "Alpine Valley",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 42.73133,
+  "lon": -88.4271,
+  "baseLat": 42.73556,
+  "baseLon": -88.42761,
+  "top": 341,
+  "base": 253,
+  "trails": 21,
+  "lifts": 15,
+  "zones": false,
+  "bytes": 190030,
+  "checked": false,
+  "ext": [
+   1652,
+   1442
+  ]
+ },
+ {
   "id": "alta",
   "name": "Alta",
   "region": "Utah, USA",
@@ -225,7 +246,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1265,6 +1286,27 @@
   ]
  },
  {
+  "id": "cooper",
+  "name": "Ski Cooper",
+  "region": "Colorado, USA",
+  "tz": "America/Denver",
+  "lat": 39.34981,
+  "lon": -106.2841,
+  "baseLat": 39.35988,
+  "baseLon": -106.30081,
+  "top": 3580,
+  "base": 3231,
+  "trails": 62,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 458273,
+  "checked": false,
+  "ext": [
+   3122,
+   2730
+  ]
+ },
+ {
   "id": "copper-mountain",
   "name": "Copper Mountain",
   "region": "Colorado, USA",
@@ -1452,6 +1494,48 @@
   "ext": [
    8988,
    6804
+  ]
+ },
+ {
+  "id": "devil-s-head",
+  "name": "Devil's Head",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 43.42731,
+  "lon": -89.6197,
+  "baseLat": 43.41912,
+  "baseLon": -89.62654,
+  "top": 442,
+  "base": 283,
+  "trails": 19,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 249524,
+  "checked": false,
+  "ext": [
+   2226,
+   1946
+  ]
+ },
+ {
+  "id": "diamond-peak",
+  "name": "Diamond Peak",
+  "region": "Nevada, USA",
+  "tz": "America/Los_Angeles",
+  "lat": 39.25817,
+  "lon": -119.9017,
+  "baseLat": 39.25064,
+  "baseLon": -119.92656,
+  "top": 2597,
+  "base": 2052,
+  "trails": 29,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 392380,
+  "checked": false,
+  "ext": [
+   3024,
+   2436
   ]
  },
  {
@@ -3016,6 +3100,27 @@
   ]
  },
  {
+  "id": "mt-baldy",
+  "name": "Mt. Baldy",
+  "region": "California, USA",
+  "tz": "America/Los_Angeles",
+  "lat": 34.26523,
+  "lon": -117.606,
+  "baseLat": 34.27009,
+  "baseLon": -117.62177,
+  "top": 2609,
+  "base": 1974,
+  "trails": 27,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 320294,
+  "checked": false,
+  "ext": [
+   2716,
+   2786
+  ]
+ },
+ {
   "id": "mt-brighton",
   "name": "Mt. Brighton",
   "region": "Michigan, USA",
@@ -3205,6 +3310,27 @@
   "ext": [
    5586,
    6216
+  ]
+ },
+ {
+  "id": "nordic-valley-wolf-mountain",
+  "name": "Nordic Valley (Wolf Mountain)",
+  "region": "Utah, USA",
+  "tz": "America/Denver",
+  "lat": 41.29355,
+  "lon": -111.87341,
+  "baseLat": 41.3112,
+  "baseLon": -111.86421,
+  "top": 2156,
+  "base": 1631,
+  "trails": 39,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 326319,
+  "checked": false,
+  "ext": [
+   1946,
+   2954
   ]
  },
  {
@@ -3968,6 +4094,27 @@
   ]
  },
  {
+  "id": "sky-tavern",
+  "name": "Sky Tavern",
+  "region": "Nevada, USA",
+  "tz": "America/Los_Angeles",
+  "lat": 39.33209,
+  "lon": -119.8789,
+  "baseLat": 39.33605,
+  "baseLon": -119.8731,
+  "top": 2511,
+  "base": 2310,
+  "trails": 22,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 194575,
+  "checked": false,
+  "ext": [
+   1764,
+   1582
+  ]
+ },
+ {
   "id": "smugglers-notch",
   "name": "Smugglers' Notch",
   "region": "Vermont, USA",
@@ -4091,6 +4238,27 @@
   "ext": [
    3752,
    6034
+  ]
+ },
+ {
+  "id": "soda-springs",
+  "name": "Soda Springs",
+  "region": "California, USA",
+  "tz": "America/Los_Angeles",
+  "lat": 39.31646,
+  "lon": -120.38725,
+  "baseLat": 39.32188,
+  "baseLon": -120.38256,
+  "top": 2233,
+  "base": 2063,
+  "trails": 18,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 221839,
+  "checked": false,
+  "ext": [
+   1792,
+   1862
   ]
  },
  {
@@ -4517,6 +4685,27 @@
   ]
  },
  {
+  "id": "the-mountain-top-at-grand-geneva-spa",
+  "name": "The Mountain Top at Grand Geneva Resort & Spa",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 42.60978,
+  "lon": -88.38949,
+  "baseLat": 42.61136,
+  "baseLon": -88.38737,
+  "top": 293,
+  "base": 257,
+  "trails": 19,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 144271,
+  "checked": false,
+  "ext": [
+   1330,
+   1260
+  ]
+ },
+ {
   "id": "three-summits",
   "name": "Three Summits",
   "region": "Washington, USA",
@@ -4831,6 +5020,27 @@
   "ext": [
    10431,
    9804
+  ]
+ },
+ {
+  "id": "white-pass",
+  "name": "White Pass",
+  "region": "Washington, USA",
+  "tz": "America/Los_Angeles",
+  "lat": 46.60456,
+  "lon": -121.40719,
+  "baseLat": 46.63754,
+  "baseLon": -121.39009,
+  "top": 1988,
+  "base": 1369,
+  "trails": 68,
+  "lifts": 8,
+  "zones": true,
+  "bytes": 860401,
+  "checked": false,
+  "ext": [
+   4256,
+   4746
   ]
  },
  {
