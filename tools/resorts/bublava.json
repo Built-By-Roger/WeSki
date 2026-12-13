@@ -1,0 +1,39 @@
+{
+ "id": "bublava",
+ "name": "Bublava",
+ "region": "Karlovy Vary, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "include_ways": [
+  52507242,
+  52507243,
+  52507244,
+  233147897,
+  1018582353,
+  1018582354,
+  1018582358
+ ],
+ "osm_bbox": [
+  12.5021,
+  50.3647,
+  12.5255,
+  50.3741
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "2111127af15a962ac3646da74049b93d2babf1a9",
+  "cc": "CZ",
+  "runs": 15,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "14152",
+  "web": "https://www.bublava.cz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

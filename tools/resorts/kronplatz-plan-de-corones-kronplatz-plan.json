@@ -1,0 +1,62 @@
+{
+ "id": "kronplatz-plan-de-corones-kronplatz-plan",
+ "name": "Kronplatz - Plan de Corones, Kronplatz, Plan de Corones",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/474258174",
+ "include_ways": [
+  25991978,
+  25992183,
+  25992185,
+  25992186,
+  29188093,
+  29188094,
+  29203383,
+  29550188,
+  29550636,
+  30924289,
+  31723050,
+  31723170,
+  31723171,
+  31723172,
+  31723232,
+  31723331,
+  31723332,
+  31723333,
+  31723368,
+  47375293,
+  47745341,
+  47747544,
+  103583675,
+  106110470,
+  143758047,
+  426157866,
+  1580244395
+ ],
+ "osm_bbox": [
+  11.888,
+  46.6872,
+  12.0164,
+  46.7935
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0295b1657f53d93d0eb1fd692993c0d2909d6d73",
+  "cc": "IT",
+  "runs": 131,
+  "lifts": 27,
+  "rated": 1.0,
+  "skimap": "2087",
+  "web": "https://www.kronplatz.com/"
+ },
+ "area_name": "Kronplatz - Plan de Corones",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

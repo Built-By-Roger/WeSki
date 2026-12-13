@@ -1,0 +1,23 @@
+{
+ "id": "aizu-kogen-takatsue",
+ "reachable": [
+  15,
+  15
+ ],
+ "auto_joins": 5,
+ "rule_joins": [
+  "Sky Road 1 (bottom) ski 117 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [],
+ "seconds": 68,
+ "failed": null,
+ "built": "2026-12-13"
+}

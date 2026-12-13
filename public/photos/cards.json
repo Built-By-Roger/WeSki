@@ -74,6 +74,11 @@
   "runs": 40,
   "lifts": 3
  },
+ "anzere": {
+  "made": "2026-12-13",
+  "runs": 40,
+  "lifts": 13
+ },
  "apache": {
   "made": "2026-12-13",
   "runs": 44,
@@ -209,6 +214,11 @@
   "runs": 51,
   "lifts": 8
  },
+ "belvedere-col-rodella-passo-pordoi": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 21
+ },
  "berkshire-east": {
   "made": "2026-11-25",
   "runs": 41,
@@ -329,6 +339,11 @@
   "runs": 15,
   "lifts": 9
  },
+ "branas": {
+  "made": "2026-12-13",
+  "runs": 46,
+  "lifts": 33
+ },
  "brandywine": {
   "made": "2026-11-25",
   "runs": 9,
@@ -403,6 +418,11 @@
   "made": "2026-12-13",
   "runs": 12,
   "lifts": 6
+ },
+ "bublava": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 7
  },
  "buck-hill": {
   "made": "2026-12-13",
@@ -479,6 +499,11 @@
   "runs": 24,
   "lifts": 6
  },
+ "cardrona-alpine": {
+  "made": "2026-12-13",
+  "runs": 65,
+  "lifts": 10
+ },
  "cascade-mountain": {
   "made": "2026-11-25",
   "runs": 47,
@@ -508,6 +533,11 @@
   "made": "2026-12-13",
   "runs": 18,
   "lifts": 4
+ },
+ "centrum-drozdovo": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 3
  },
  "chamrousse-isere-13e89a": {
   "made": "2026-12-13",
@@ -714,6 +744,11 @@
   "runs": 15,
   "lifts": 4
  },
+ "fajtuv-kopec": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 4
+ },
  "falls-creek": {
   "made": "2026-12-13",
   "runs": 70,
@@ -783,6 +818,11 @@
   "made": "2026-11-25",
   "runs": 59,
   "lifts": 7
+ },
+ "gransnow-okuibuki": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 11
  },
  "great-divide": {
   "made": "2026-11-25",
@@ -929,6 +969,11 @@
   "runs": 143,
   "lifts": 17
  },
+ "jasenska-dolina": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
+ },
  "jasna-low-tatras": {
   "made": "2026-12-13",
   "runs": 42,
@@ -1008,6 +1053,16 @@
   "made": "2026-11-25",
   "runs": 97,
   "lifts": 62
+ },
+ "kralicak": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 6
+ },
+ "kronplatz-plan-de-corones-kronplatz-plan": {
+  "made": "2026-12-13",
+  "runs": 50,
+  "lifts": 27
  },
  "la-clusaz": {
   "made": "2026-12-13",
@@ -1124,6 +1179,11 @@
   "runs": 20,
   "lifts": 8
  },
+ "lindvallen": {
+  "made": "2026-12-13",
+  "runs": 45,
+  "lifts": 54
+ },
  "long-lake": {
   "made": "2026-12-13",
   "runs": 3,
@@ -1217,6 +1277,11 @@
  "marmot-basin": {
   "made": "2026-11-25",
   "runs": 91,
+  "lifts": 6
+ },
+ "martinske-hole-zilina-065bb4": {
+  "made": "2026-12-13",
+  "runs": 9,
   "lifts": 6
  },
  "massanutten": {
@@ -1514,6 +1579,11 @@
   "runs": 65,
   "lifts": 8
  },
+ "muju-deogyusan-muju-deogyusan": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 11
+ },
  "mystery-mountain-winter-park": {
   "made": "2026-12-13",
   "runs": 16,
@@ -1583,6 +1653,11 @@
   "made": "2026-11-25",
   "runs": 125,
   "lifts": 21
+ },
+ "oppdal-skisenter": {
+  "made": "2026-12-13",
+  "runs": 28,
+  "lifts": 15
  },
  "otis-ridge": {
   "made": "2026-12-13",
@@ -1674,6 +1749,11 @@
   "runs": 35,
   "lifts": 4
  },
+ "pippu-slopes-pippu-sukijo": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 4
+ },
  "pizol": {
   "made": "2026-11-25",
   "runs": 39,
@@ -1758,6 +1838,11 @@
   "made": "2026-11-25",
   "runs": 68,
   "lifts": 7
+ },
+ "resort-hebei-958659": {
+  "made": "2026-12-13",
+  "runs": 33,
+  "lifts": 9
  },
  "resort-xinjiang-uyghur-6230ab": {
   "made": "2026-12-13",
@@ -1899,6 +1984,11 @@
   "runs": 40,
   "lifts": 6
  },
+ "sipark-matraszentistvan": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 7
+ },
  "sir-sam-s": {
   "made": "2026-12-13",
   "runs": 11,
@@ -1908,6 +1998,11 @@
   "made": "2026-11-25",
   "runs": 17,
   "lifts": 5
+ },
+ "skiareal-horni-domky-lysa-hora": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 8
  },
  "skiarena-fackovske-sedlo": {
   "made": "2026-12-13",
@@ -1948,6 +2043,11 @@
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 5
+ },
+ "snow-space-salzburg": {
+  "made": "2026-12-13",
+  "runs": 76,
+  "lifts": 49
  },
  "snow-summit": {
   "made": "2026-11-25",
@@ -2069,6 +2169,11 @@
   "runs": 117,
   "lifts": 17
  },
+ "strbske-pleso": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 7
+ },
  "sugar-bowl": {
   "made": "2026-11-25",
   "runs": 111,
@@ -2139,6 +2244,11 @@
   "runs": 13,
   "lifts": 5
  },
+ "tahko": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 15
+ },
  "tahoe-donner-downhill": {
   "made": "2026-12-13",
   "runs": 17,
@@ -2153,6 +2263,11 @@
   "made": "2026-12-13",
   "runs": 33,
   "lifts": 17
+ },
+ "tanvaldsky-spicak": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 7
  },
  "taos-valley": {
   "made": "2026-11-25",
@@ -2344,6 +2459,11 @@
   "runs": 25,
   "lifts": 3
  },
+ "white-world-oze-iwakura": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 11
+ },
  "whitecap-mountain": {
   "made": "2026-12-13",
   "runs": 47,
@@ -2453,6 +2573,11 @@
   "made": "2026-12-13",
   "runs": 22,
   "lifts": 12
+ },
+ "yuzawa-nakazato": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 10
  },
  "zermatt": {
   "made": "2026-11-25",

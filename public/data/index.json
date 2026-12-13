@@ -316,6 +316,27 @@
   ]
  },
  {
+  "id": "anzere",
+  "name": "Anz\u00e8re",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.3265,
+  "lon": 7.4019,
+  "baseLat": 46.29516,
+  "baseLon": 7.39492,
+  "top": 2412,
+  "base": 1548,
+  "trails": 40,
+  "lifts": 13,
+  "zones": true,
+  "bytes": 1147543,
+  "checked": false,
+  "ext": [
+   5110,
+   5096
+  ]
+ },
+ {
   "id": "apache",
   "name": "Ski Apache",
   "region": "New Mexico, USA",
@@ -888,6 +909,28 @@
   ]
  },
  {
+  "id": "belvedere-col-rodella-passo-pordoi",
+  "name": "Belvedere - Col Rodella - Passo Pordoi",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.50028,
+  "lon": 11.80775,
+  "baseLat": 46.47449,
+  "baseLon": 11.7467,
+  "top": 2857,
+  "base": 1415,
+  "trails": 32,
+  "lifts": 21,
+  "zones": true,
+  "bytes": 1648358,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7224,
+   6146
+  ]
+ },
+ {
   "id": "berkshire-east",
   "name": "Berkshire East",
   "region": "Massachusetts, USA",
@@ -1393,6 +1436,28 @@
   ]
  },
  {
+  "id": "branas",
+  "name": "Bran\u00e4s",
+  "region": "Varmland, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 60.65273,
+  "lon": 12.94462,
+  "baseLat": 60.6585,
+  "baseLon": 12.96516,
+  "top": 567,
+  "base": 153,
+  "trails": 46,
+  "lifts": 33,
+  "zones": true,
+  "bytes": 858875,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3276,
+   3444
+  ]
+ },
+ {
   "id": "brandywine",
   "name": "Brandywine",
   "region": "Ohio, USA",
@@ -1705,6 +1770,28 @@
   "ext": [
    1400,
    1862
+  ]
+ },
+ {
+  "id": "bublava",
+  "name": "Bublava",
+  "region": "Karlovy Vary, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.36743,
+  "lon": 12.51152,
+  "baseLat": 50.37112,
+  "baseLon": 12.52132,
+  "top": 809,
+  "base": 623,
+  "trails": 7,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 223441,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2002,
+   1358
   ]
  },
  {
@@ -2023,6 +2110,28 @@
   ]
  },
  {
+  "id": "cardrona-alpine",
+  "name": "Cardrona Alpine",
+  "region": "Otago Region, New Zealand",
+  "tz": "Pacific/Auckland",
+  "lat": -44.85207,
+  "lon": 168.93946,
+  "baseLat": -44.87529,
+  "baseLon": 168.96318,
+  "top": 1908,
+  "base": 1267,
+  "trails": 65,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 527263,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3892,
+   3934
+  ]
+ },
+ {
   "id": "cascade-mountain",
   "name": "Cascade Mountain",
   "region": "Wisconsin, USA",
@@ -2148,6 +2257,28 @@
   "ext": [
    1680,
    2114
+  ]
+ },
+ {
+  "id": "centrum-drozdovo",
+  "name": "Ski centrum Drozdovo",
+  "region": "Banska Bystrica, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 48.42447,
+  "lon": 18.54846,
+  "baseLat": 48.42805,
+  "baseLon": 18.55372,
+  "top": 771,
+  "base": 657,
+  "trails": 4,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 160358,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1386,
+   1512
   ]
  },
  {
@@ -3017,6 +3148,28 @@
   ]
  },
  {
+  "id": "fajtuv-kopec",
+  "name": "Fajt\u016fv kopec",
+  "region": "Vysocina, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 49.36024,
+  "lon": 16.02618,
+  "baseLat": 49.3623,
+  "baseLon": 16.02872,
+  "top": 557,
+  "base": 495,
+  "trails": 3,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 147472,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1134,
+   1246
+  ]
+ },
+ {
   "id": "falls-creek",
   "name": "Falls Creek",
   "region": "Victoria, Australia",
@@ -3309,6 +3462,27 @@
   "ext": [
    2506,
    2072
+  ]
+ },
+ {
+  "id": "gransnow-okuibuki",
+  "name": "\u30b0\u30e9\u30f3\u30b9\u30ce\u30fc\u5965\u4f0a\u5439, Gransnow Okuibuki",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.51365,
+  "lon": 136.39977,
+  "baseLat": 35.52147,
+  "baseLon": 136.38652,
+  "top": 1219,
+  "base": 738,
+  "trails": 11,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 274056,
+  "checked": false,
+  "ext": [
+   2296,
+   2044
   ]
  },
  {
@@ -3924,6 +4098,28 @@
   ]
  },
  {
+  "id": "jasenska-dolina",
+  "name": "Jasensk\u00e1 dolina",
+  "region": "Zilina, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.00646,
+  "lon": 19.01001,
+  "baseLat": 49.01214,
+  "baseLon": 19.00939,
+  "top": 682,
+  "base": 545,
+  "trails": 0,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 248518,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2338,
+   1694
+  ]
+ },
+ {
   "id": "jasna-low-tatras",
   "name": "Jasna Low Tatras",
   "region": "Banska Bystrica, Slovakia",
@@ -4264,6 +4460,50 @@
   "ext": [
    13431,
    22935
+  ]
+ },
+ {
+  "id": "kralicak",
+  "name": "Ski Kr\u00e1li\u010d\u00e1k",
+  "region": "Olomouc, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.16646,
+  "lon": 16.88308,
+  "baseLat": 50.17718,
+  "baseLon": 16.90826,
+  "top": 1011,
+  "base": 624,
+  "trails": 6,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 361705,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2758,
+   2968
+  ]
+ },
+ {
+  "id": "kronplatz-plan-de-corones-kronplatz-plan",
+  "name": "Kronplatz - Plan de Corones, Kronplatz, Plan de Corones",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.73942,
+  "lon": 11.95983,
+  "baseLat": 46.79024,
+  "baseLon": 11.97811,
+  "top": 2272,
+  "base": 923,
+  "trails": 50,
+  "lifts": 27,
+  "zones": true,
+  "bytes": 2462800,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   9700,
+   12160
   ]
  },
  {
@@ -4754,6 +4994,28 @@
   ]
  },
  {
+  "id": "lindvallen",
+  "name": "Lindvallen",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 61.14619,
+  "lon": 13.1118,
+  "baseLat": 61.15122,
+  "baseLon": 13.20958,
+  "top": 885,
+  "base": 568,
+  "trails": 45,
+  "lifts": 54,
+  "zones": true,
+  "bytes": 1177400,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6748,
+   3318
+  ]
+ },
+ {
   "id": "long-lake",
   "name": "Long Lake",
   "region": "Alberta, Canada",
@@ -5155,6 +5417,28 @@
   "ext": [
    3892,
    3038
+  ]
+ },
+ {
+  "id": "martinske-hole-zilina-065bb4",
+  "name": "Martinsk\u00e9 Hole",
+  "region": "Zilina, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.0918,
+  "lon": 18.81535,
+  "baseLat": 49.0968,
+  "baseLon": 18.84161,
+  "top": 1452,
+  "base": 1151,
+  "trails": 9,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 317870,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2884,
+   1848
   ]
  },
  {
@@ -6406,6 +6690,28 @@
   ]
  },
  {
+  "id": "muju-deogyusan-muju-deogyusan",
+  "name": "\ubb34\uc8fc\ub355\uc720\uc0b0\ub9ac\uc870\ud2b8 (Muju Deogyusan Resort), Muju Deogyusan Resort, \ubb34\uc8fc\ub355\uc720\uc0b0\ub9ac\uc870\ud2b8",
+  "region": "Jeollabuk-Do, South Korea",
+  "tz": "Asia/Seoul",
+  "lat": 35.8658,
+  "lon": 127.74341,
+  "baseLat": 35.8887,
+  "baseLon": 127.74628,
+  "top": 1515,
+  "base": 723,
+  "trails": 24,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 557297,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3738,
+   3934
+  ]
+ },
+ {
   "id": "mystery-mountain-winter-park",
   "name": "Mystery Mountain Winter Park",
   "region": "Manitoba, Canada",
@@ -6701,6 +7007,28 @@
   "ext": [
    3892,
    5208
+  ]
+ },
+ {
+  "id": "oppdal-skisenter",
+  "name": "Oppdal Skisenter",
+  "region": "Tr\u00f8ndelag, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 62.62861,
+  "lon": 9.65449,
+  "baseLat": 62.60166,
+  "baseLon": 9.6856,
+  "top": 1325,
+  "base": 587,
+  "trails": 28,
+  "lifts": 15,
+  "zones": false,
+  "bytes": 994670,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5264,
+   4816
   ]
  },
  {
@@ -7085,6 +7413,27 @@
   ]
  },
  {
+  "id": "pippu-slopes-pippu-sukijo",
+  "name": "\u3074\u3063\u3077\u30b9\u30ad\u30fc\u5834, Pippu Ski Slopes, \u3074\u3063\u3077\u3059\u304d\u30fc\u3058\u3087\u3046, Pippu Suk\u012aj\u014d",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.93668,
+  "lon": 142.50716,
+  "baseLat": 43.93223,
+  "baseLon": 142.49527,
+  "top": 566,
+  "base": 245,
+  "trails": 11,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 241855,
+  "checked": false,
+  "ext": [
+   1988,
+   1750
+  ]
+ },
+ {
   "id": "pizol",
   "name": "Pizol",
   "region": "St. Gallen, Switzerland",
@@ -7441,6 +7790,28 @@
   "ext": [
    1932,
    3150
+  ]
+ },
+ {
+  "id": "resort-hebei-958659",
+  "name": "\u5bcc\u9f99\u6ed1\u96ea\u573a",
+  "region": "Hebei, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.9608,
+  "lon": 115.30802,
+  "baseLat": 40.97632,
+  "baseLon": 115.29994,
+  "top": 1724,
+  "base": 1303,
+  "trails": 33,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 319839,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2156,
+   2716
   ]
  },
  {
@@ -8038,6 +8409,28 @@
   ]
  },
  {
+  "id": "sipark-matraszentistvan",
+  "name": "S\u00edpark M\u00e1traszentistv\u00e1n",
+  "region": "Heves, HU",
+  "tz": "Europe/Budapest",
+  "lat": 47.92117,
+  "lon": 19.87034,
+  "baseLat": 47.92469,
+  "baseLon": 19.86654,
+  "top": 823,
+  "base": 679,
+  "trails": 9,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 216171,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1526,
+   1372
+  ]
+ },
+ {
   "id": "sir-sam-s",
   "name": "Sir Sam's",
   "region": "Ontario, Canada",
@@ -8077,6 +8470,28 @@
   "ext": [
    1862,
    1428
+  ]
+ },
+ {
+  "id": "skiareal-horni-domky-lysa-hora",
+  "name": "Skiare\u00e1l Horn\u00ed Domky - Lys\u00e1 Hora",
+  "region": "Liberec, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.75398,
+  "lon": 15.50658,
+  "baseLat": 50.7372,
+  "baseLon": 15.4789,
+  "top": 1311,
+  "base": 654,
+  "trails": 5,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 407568,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2870,
+   2800
   ]
  },
  {
@@ -8246,6 +8661,28 @@
   "ext": [
    1330,
    1274
+  ]
+ },
+ {
+  "id": "snow-space-salzburg",
+  "name": "Snow Space Salzburg",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.31557,
+  "lon": 13.34756,
+  "baseLat": 47.32127,
+  "baseLon": 13.19527,
+  "top": 1974,
+  "base": 736,
+  "trails": 76,
+  "lifts": 49,
+  "zones": true,
+  "bytes": 2973750,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   15642,
+   8756
   ]
  },
  {
@@ -8755,6 +9192,28 @@
   ]
  },
  {
+  "id": "strbske-pleso",
+  "name": "\u0160trbsk\u00e9 Pleso",
+  "region": "Presov, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.14424,
+  "lon": 20.04015,
+  "baseLat": 49.12912,
+  "baseLon": 20.05957,
+  "top": 1824,
+  "base": 1379,
+  "trails": 0,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 327403,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2338,
+   2646
+  ]
+ },
+ {
   "id": "sugar-bowl",
   "name": "Sugar Bowl",
   "region": "California, USA",
@@ -9050,6 +9509,28 @@
   ]
  },
  {
+  "id": "tahko",
+  "name": "Tahko",
+  "region": "Northern Savonia, Finland",
+  "tz": "Europe/Helsinki",
+  "lat": 63.28846,
+  "lon": 28.00006,
+  "baseLat": 63.29648,
+  "baseLon": 28.02747,
+  "top": 294,
+  "base": 102,
+  "trails": 15,
+  "lifts": 15,
+  "zones": false,
+  "bytes": 425850,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2576,
+   2198
+  ]
+ },
+ {
   "id": "tahoe-donner-downhill",
   "name": "Tahoe Donner Downhill",
   "region": "California, USA",
@@ -9111,6 +9592,28 @@
   "ext": [
    2940,
    3402
+  ]
+ },
+ {
+  "id": "tanvaldsky-spicak",
+  "name": "Tanvaldsk\u00fd \u0160pi\u010d\u00e1k",
+  "region": "Liberec, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.75151,
+  "lon": 15.28205,
+  "baseLat": 50.75953,
+  "baseLon": 15.27224,
+  "top": 806,
+  "base": 540,
+  "trails": 7,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 345317,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1918,
+   1918
   ]
  },
  {
@@ -9917,6 +10420,27 @@
   ]
  },
  {
+  "id": "white-world-oze-iwakura",
+  "name": "\u30db\u30ef\u30a4\u30c8\u30ef\u30fc\u30eb\u30c9\u5c3e\u702c\u5ca9\u978d, White World Oze Iwakura",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.83041,
+  "lon": 139.20331,
+  "baseLat": 36.8153,
+  "baseLon": 139.21913,
+  "top": 1693,
+  "base": 1043,
+  "trails": 15,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 365056,
+  "checked": false,
+  "ext": [
+   3080,
+   2758
+  ]
+ },
+ {
   "id": "whitecap-mountain",
   "name": "Whitecap Mountain",
   "region": "Wisconsin, USA",
@@ -10379,6 +10903,27 @@
   "ext": [
    3486,
    4564
+  ]
+ },
+ {
+  "id": "yuzawa-nakazato",
+  "name": "\u6e6f\u6ca2\u4e2d\u91cc\u30b9\u30ad\u30fc\u30ea\u30be\u30fc\u30c8, Yuzawa Nakazato",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.90677,
+  "lon": 138.85589,
+  "baseLat": 36.91657,
+  "baseLon": 138.8502,
+  "top": 698,
+  "base": 464,
+  "trails": 9,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 305065,
+  "checked": false,
+  "ext": [
+   1876,
+   2114
   ]
  },
  {

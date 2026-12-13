@@ -1,0 +1,42 @@
+{
+ "id": "strbske-pleso",
+ "name": "Štrbské Pleso",
+ "region": "Presov, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/190876251",
+ "include_ways": [
+  27918241,
+  27919055,
+  28108902,
+  200140200,
+  322874247,
+  1150289553,
+  1150289554
+ ],
+ "osm_bbox": [
+  20.0344,
+  49.1113,
+  20.0771,
+  49.1488
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "5cef6dfd321e230adc9f25b82155cd7b4d0a8a06",
+  "cc": "SK",
+  "runs": 13,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "20663",
+  "web": "https://www.vt.sk/en/stredisko/strediska/strbske-pleso"
+ },
+ "area_name": "Štrbské Pleso",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
