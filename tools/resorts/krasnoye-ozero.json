@@ -1,0 +1,39 @@
+{
+ "id": "krasnoye-ozero",
+ "name": "Красное озеро (Krasnoye Ozero)",
+ "region": "Leningrad, RU",
+ "tz": "Europe/Moscow",
+ "auto": true,
+ "include_ways": [
+  270877814,
+  270877817,
+  270877819,
+  272820714,
+  533686315,
+  555469374,
+  555469375
+ ],
+ "osm_bbox": [
+  29.7292,
+  60.5312,
+  29.756,
+  60.5423
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fa8973476a97c1b0336b6e272483eefe8c89d55b",
+  "cc": "RU",
+  "runs": 18,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "3095",
+  "web": "https://www.krasnoeozero.ru/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

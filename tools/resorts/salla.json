@@ -1,0 +1,42 @@
+{
+ "id": "salla",
+ "name": "Salla",
+ "region": "Lapland, Finland",
+ "tz": "Europe/Helsinki",
+ "auto": true,
+ "area_osm": "relation/2957907",
+ "include_ways": [
+  29733577,
+  92013221,
+  222947759,
+  222947760,
+  222953262,
+  222953266,
+  440355111
+ ],
+ "osm_bbox": [
+  28.757,
+  66.7562,
+  28.8076,
+  66.7732
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "240c7e43ad56fac07b4bfcba01023cb5796fc372",
+  "cc": "FI",
+  "runs": 12,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Salla Ski Resort",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

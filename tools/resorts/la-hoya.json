@@ -1,0 +1,43 @@
+{
+ "id": "la-hoya",
+ "name": "La Hoya",
+ "region": "Chubut, Argentina",
+ "tz": "America/Argentina/Catamarca",
+ "auto": true,
+ "area_osm": "way/378344849",
+ "include_ways": [
+  192353413,
+  192353414,
+  192353416,
+  192353418,
+  259046972,
+  259047381,
+  259048698,
+  259048699
+ ],
+ "osm_bbox": [
+  -71.2692,
+  -42.8371,
+  -71.2461,
+  -42.806
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "88e627fb236dca87b9a9a91560e593b705fa05d7",
+  "cc": "AR",
+  "runs": 14,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "1128",
+  "web": "https://www.skilahoya.com/"
+ },
+ "area_name": "La Hoya",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

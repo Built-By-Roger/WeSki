@@ -1,0 +1,39 @@
+{
+ "id": "shiga-kogen-ichinose-family",
+ "name": "志賀高原 一の瀬ファミリースキー場, Shiga Kogen Ichinose Family",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937384808",
+ "include_ways": [
+  92190486,
+  92190487,
+  92190489,
+  92190490
+ ],
+ "osm_bbox": [
+  138.5095,
+  36.7295,
+  138.5309,
+  36.7429
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "973e1ccde21c849f93f2019d4c62499cc22bbcc6",
+  "cc": "JP",
+  "runs": 16,
+  "lifts": 4,
+  "rated": 0.562,
+  "skimap": "1656",
+  "web": "https://www.shigakogen.gr.jp/"
+ },
+ "area_name": "志賀高原 一の瀬ファミリースキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "fanpark-bobrovy-log",
+ "name": "Фанпарк Бобровый лог (Fanpark Bobrovy Log)",
+ "region": "Krasnoyarsk, RU",
+ "tz": "Asia/Krasnoyarsk",
+ "auto": true,
+ "include_ways": [
+  137065393,
+  137065395,
+  300026643,
+  465208924,
+  907482633
+ ],
+ "osm_bbox": [
+  92.7621,
+  55.9464,
+  92.8059,
+  55.9646
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d25b5d14afd7cabbb81537a4181e8659e1d2123a",
+  "cc": "RU",
+  "runs": 18,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "4580",
+  "web": "https://bobrovylog.ru/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Каштак"
+ ],
+ "isolated_notes": {
+  "Каштак": "rule: not joined to the rest of the lifts on the map"
+ }
+}

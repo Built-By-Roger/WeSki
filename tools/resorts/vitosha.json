@@ -1,0 +1,41 @@
+{
+ "id": "vitosha",
+ "name": "Vitosha",
+ "region": "Sofiya, BG",
+ "tz": "Europe/Sofia",
+ "auto": true,
+ "area_osm": "way/1274875129",
+ "include_ways": [
+  53532390,
+  98653326,
+  98659517,
+  497682117,
+  497682119
+ ],
+ "osm_bbox": [
+  23.2728,
+  42.5599,
+  23.3098,
+  42.5922
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "82a0812ebad8ad4f78cd5d850dc5cc456370c88f",
+  "cc": "BG",
+  "runs": 19,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1823",
+  "web": "https://www.skivitosha.com/"
+ },
+ "area_name": "Vitosha",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 15 of 17 run pieces reachable from a lift; 2 runs no lift reaches; 1 dead-end runs"
+}

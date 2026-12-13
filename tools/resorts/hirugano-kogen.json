@@ -1,0 +1,38 @@
+{
+ "id": "hirugano-kogen",
+ "name": "ひるがの高原スキー場, Hirugano Kogen",
+ "region": "Gifu Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1189279617",
+ "include_ways": [
+  452715373,
+  452715374,
+  1562525405
+ ],
+ "osm_bbox": [
+  136.9047,
+  36.0006,
+  136.9241,
+  36.0109
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "480cfebb3173d2206cd0a52595d0e76eec07ef50",
+  "cc": "JP",
+  "runs": 10,
+  "lifts": 3,
+  "rated": 0.9,
+  "skimap": "1696",
+  "web": "https://www.hiruganokogen.com/"
+ },
+ "area_name": "ひるがの高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

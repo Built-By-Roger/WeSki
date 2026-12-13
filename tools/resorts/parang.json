@@ -1,0 +1,52 @@
+{
+ "id": "parang",
+ "name": "Parâng",
+ "region": "Hunedoara, RO",
+ "tz": "Europe/Bucharest",
+ "auto": true,
+ "area_osm": "way/762509621",
+ "include_ways": [
+  243292176,
+  527366360,
+  743725952,
+  743725953,
+  743725954,
+  743725956,
+  743725957,
+  743725958
+ ],
+ "osm_bbox": [
+  23.4311,
+  45.3805,
+  23.4942,
+  45.4044
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "a2f9671181ef85b1249d05539a016a62b30a50d7",
+  "cc": "RO",
+  "runs": 12,
+  "lifts": 8,
+  "rated": 0.833,
+  "skimap": "2623",
+  "web": "https://www.skiparang.ro"
+ },
+ "area_name": "Parâng",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Teleschi Partia C",
+  "Teleschi Poienita"
+ ],
+ "isolated_notes": {
+  "Teleschi Partia C": "rule: not joined to the rest of the lifts on the map",
+  "Teleschi Poienita": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 10 of 13 run pieces reachable from a lift; 3 runs no lift reaches; 2 dead-end runs; 1 runs climb more than 12 m; 30% of the run length has no rating in OpenStreetMap"
+}
