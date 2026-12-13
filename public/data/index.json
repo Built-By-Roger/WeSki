@@ -465,6 +465,27 @@
   ]
  },
  {
+  "id": "beaver-valley",
+  "name": "Beaver Valley",
+  "region": "Ontario, Canada",
+  "tz": "America/Toronto",
+  "lat": 44.35872,
+  "lon": -80.55549,
+  "baseLat": 44.35909,
+  "baseLon": -80.54569,
+  "top": 412,
+  "base": 266,
+  "trails": 26,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 222709,
+  "checked": false,
+  "ext": [
+   1694,
+   2464
+  ]
+ },
+ {
   "id": "beech-mountain",
   "name": "Beech Mountain",
   "region": "North Carolina, USA",
@@ -2088,6 +2109,27 @@
   ]
  },
  {
+  "id": "kissing-bridge",
+  "name": "Kissing Bridge",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 42.59244,
+  "lon": -78.66318,
+  "baseLat": 42.60687,
+  "baseLon": -78.65555,
+  "top": 539,
+  "base": 376,
+  "trails": 35,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 307168,
+  "checked": false,
+  "ext": [
+   2184,
+   2954
+  ]
+ },
+ {
   "id": "kitzski",
   "name": "Kitzb\u00fchel (KitzSki)",
   "region": "Tyrol, Austria",
@@ -2550,6 +2592,27 @@
   "ext": [
    2492,
    2128
+  ]
+ },
+ {
+  "id": "mont-gabriel",
+  "name": "Ski Mont Gabriel",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 45.92,
+  "lon": -74.15586,
+  "baseLat": 45.91472,
+  "baseLon": -74.1543,
+  "top": 342,
+  "base": 184,
+  "trails": 25,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 200553,
+  "checked": false,
+  "ext": [
+   1498,
+   1974
   ]
  },
  {
@@ -3187,6 +3250,48 @@
   ]
  },
  {
+  "id": "otis-ridge",
+  "name": "Otis Ridge",
+  "region": "Massachusetts, USA",
+  "tz": "America/New_York",
+  "lat": 42.19334,
+  "lon": -73.10114,
+  "baseLat": 42.19617,
+  "baseLon": -73.09824,
+  "top": 474,
+  "base": 379,
+  "trails": 13,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 150565,
+  "checked": false,
+  "ext": [
+   1456,
+   1288
+  ]
+ },
+ {
+  "id": "owl-s-head",
+  "name": "Owl's Head",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 45.06316,
+  "lon": -72.29849,
+  "baseLat": 45.08049,
+  "baseLon": -72.28945,
+  "top": 714,
+  "base": 238,
+  "trails": 35,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 304303,
+  "checked": false,
+  "ext": [
+   1918,
+   3080
+  ]
+ },
+ {
   "id": "pajarito-mountain",
   "name": "Pajarito Mountain",
   "region": "New Mexico, USA",
@@ -3648,6 +3753,27 @@
   "ext": [
    3164,
    2198
+  ]
+ },
+ {
+  "id": "saskadena-six",
+  "name": "Saskadena Six",
+  "region": "Vermont, USA",
+  "tz": "America/New_York",
+  "lat": 43.66131,
+  "lon": -72.54883,
+  "baseLat": 43.66531,
+  "baseLon": -72.54446,
+  "top": 412,
+  "base": 226,
+  "trails": 25,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 214577,
+  "checked": false,
+  "ext": [
+   1792,
+   1610
   ]
  },
  {
@@ -4412,6 +4538,27 @@
   ]
  },
  {
+  "id": "thunder-ridge",
+  "name": "Thunder Ridge",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 41.50867,
+  "lon": -73.5758,
+  "baseLat": 41.50786,
+  "baseLon": -73.58484,
+  "top": 267,
+  "base": 147,
+  "trails": 16,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 149960,
+  "checked": false,
+  "ext": [
+   1694,
+   1554
+  ]
+ },
+ {
   "id": "tignes-val-disere",
   "name": "Tignes \u2013 Val d'Is\u00e8re",
   "region": "Savoie, France",
@@ -4536,6 +4683,48 @@
   "ext": [
    9522,
    15847
+  ]
+ },
+ {
+  "id": "vallee-bleue",
+  "name": "Vall\u00e9e Bleue",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 46.02161,
+  "lon": -74.22227,
+  "baseLat": 46.0253,
+  "baseLon": -74.21767,
+  "top": 415,
+  "base": 317,
+  "trails": 23,
+  "lifts": 3,
+  "zones": true,
+  "bytes": 254590,
+  "checked": false,
+  "ext": [
+   1484,
+   1442
+  ]
+ },
+ {
+  "id": "veterans-memorial",
+  "name": "Veterans Memorial",
+  "region": "New Hampshire, USA",
+  "tz": "America/New_York",
+  "lat": 43.44159,
+  "lon": -71.6913,
+  "baseLat": 43.44488,
+  "baseLon": -71.69246,
+  "top": 305,
+  "base": 236,
+  "trails": 19,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 134622,
+  "checked": false,
+  "ext": [
+   1246,
+   1330
   ]
  },
  {

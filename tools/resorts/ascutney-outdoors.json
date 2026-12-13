@@ -1,0 +1,42 @@
+{
+ "id": "ascutney-outdoors",
+ "name": "Ascutney Outdoors",
+ "region": "Vermont, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1366784190",
+ "include_ways": [
+  771158862,
+  771158863,
+  1090779565
+ ],
+ "osm_bbox": [
+  -72.4785,
+  43.4459,
+  -72.4437,
+  43.4721
+ ],
+ "openskimap": {
+  "id": "f2d3f1e215f7e54f0062dd044b5e0fa0764bb13b",
+  "cc": "US",
+  "runs": 26,
+  "lifts": 3,
+  "rated": 0.962,
+  "skimap": "206",
+  "web": "https://www.ascutneyoutdoors.org/"
+ },
+ "area_name": "Ascutney Outdoors",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tubing Lift"
+ ],
+ "isolated_notes": {
+  "Tubing Lift": "rule: tubing or sledding lift"
+ },
+ "hold": "only 45 of 58 run pieces reachable from a lift; 13 runs no lift reaches"
+}
