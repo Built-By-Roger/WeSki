@@ -928,7 +928,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1398,7 +1398,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2399,7 +2399,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -3165,7 +3165,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3186,7 +3186,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4320,7 +4320,7 @@
   "trails": 202,
   "lifts": 102,
   "zones": true,
-  "bytes": 4519885,
+  "bytes": 4514158,
   "checked": true,
   "ext": [
    11675,
@@ -6002,6 +6002,28 @@
   ]
  },
  {
+  "id": "gerlosstein-hainzenberg",
+  "name": "Gerlosstein / Hainzenberg",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.19874,
+  "lon": 11.91125,
+  "baseLat": 47.21767,
+  "baseLon": 11.90011,
+  "top": 1829,
+  "base": 922,
+  "trails": 5,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 375412,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2968,
+   3150
+  ]
+ },
+ {
   "id": "geto-kogen",
   "name": "Geto Kogen",
   "region": "Iwate, Japan",
@@ -6355,7 +6377,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -6698,7 +6720,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -7106,7 +7128,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -7778,6 +7800,28 @@
   ]
  },
  {
+  "id": "ifen",
+  "name": "Skigebiet Ifen",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Vienna",
+  "lat": 47.35645,
+  "lon": 10.10576,
+  "baseLat": 47.34276,
+  "baseLon": 10.13671,
+  "top": 2021,
+  "base": 1275,
+  "trails": 10,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 423370,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4130,
+   3122
+  ]
+ },
+ {
   "id": "iizuna-higashi-kogen",
   "name": "\u3044\u3044\u3065\u306a\u30ea\u30be\u30fc\u30c8\u30b9\u30ad\u30fc\u5834, IIZUNA HIGASHI KOGEN RESORT",
   "region": "Nagano Prefecture, Japan",
@@ -8223,6 +8267,28 @@
   "ext": [
    2814,
    2576
+  ]
+ },
+ {
+  "id": "jochgrimm-passo-oclini",
+  "name": "Jochgrimm, Passo Oclini",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.33831,
+  "lon": 11.45068,
+  "baseLat": 46.34261,
+  "baseLon": 11.4367,
+  "top": 2225,
+  "base": 1846,
+  "trails": 6,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 230275,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2422,
+   2492
   ]
  },
  {
@@ -11768,7 +11834,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -14570,7 +14636,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -16872,7 +16938,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -18640,6 +18706,27 @@
   "ext": [
    2016,
    1624
+  ]
+ },
+ {
+  "id": "spring-mountain",
+  "name": "Spring Mountain",
+  "region": "Pennsylvania, USA",
+  "tz": "America/New_York",
+  "lat": 40.26861,
+  "lon": -75.45606,
+  "baseLat": 40.27304,
+  "baseLon": -75.45593,
+  "top": 155,
+  "base": 49,
+  "trails": 7,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 163499,
+  "checked": false,
+  "ext": [
+   1568,
+   1526
   ]
  },
  {
@@ -20957,6 +21044,28 @@
   ]
  },
  {
+  "id": "vigo-di-fassa-ciampedie",
+  "name": "Vigo di Fassa - Ciampedie",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.43332,
+  "lon": 11.6551,
+  "baseLat": 46.43834,
+  "baseLon": 11.69362,
+  "top": 2093,
+  "base": 1318,
+  "trails": 8,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 652327,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4354,
+   3388
+  ]
+ },
+ {
   "id": "vivaldi-park-skiworld",
   "name": "\ube44\ubc1c\ub514\ud30c\ud06c, Vivaldi Park Skiworld",
   "region": "Kangwon-Do, South Korea",
@@ -21163,7 +21272,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

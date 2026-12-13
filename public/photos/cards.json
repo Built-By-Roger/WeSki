@@ -1404,6 +1404,11 @@
   "runs": 14,
   "lifts": 9
  },
+ "gerlosstein-hainzenberg": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 6
+ },
  "geto-kogen": {
   "made": "2026-11-25",
   "runs": 13,
@@ -1819,6 +1824,11 @@
   "runs": 30,
   "lifts": 13
  },
+ "ifen": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 4
+ },
  "iizuna-higashi-kogen": {
   "made": "2026-12-13",
   "runs": 0,
@@ -1923,6 +1933,11 @@
   "made": "2026-11-25",
   "runs": 45,
   "lifts": 8
+ },
+ "jochgrimm-passo-oclini": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 6
  },
  "june-mountain": {
   "made": "2026-11-25",
@@ -4354,6 +4369,11 @@
   "runs": 20,
   "lifts": 8
  },
+ "spring-mountain": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 5
+ },
  "spruce-mountain-slope": {
   "made": "2026-12-13",
   "runs": 10,
@@ -4893,6 +4913,11 @@
   "made": "2026-12-13",
   "runs": 19,
   "lifts": 3
+ },
+ "vigo-di-fassa-ciampedie": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 6
  },
  "vivaldi-park-skiworld": {
   "made": "2026-12-13",

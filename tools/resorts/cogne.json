@@ -1,0 +1,44 @@
+{
+ "id": "cogne",
+ "name": "Cogne",
+ "region": "Valle D'Aosta, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/19452591",
+ "include_ways": [
+  322749595,
+  322749712,
+  322750034,
+  1356048698
+ ],
+ "osm_bbox": [
+  7.3442,
+  45.5809,
+  7.3832,
+  45.6147
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "55f7917f03593a03fdc6323c641e09b7e5f57ad0",
+  "cc": "IT",
+  "runs": 7,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "4202",
+  "web": "https://www.visitcogne.it"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Tapis roulant"
+ ],
+ "isolated_notes": {
+  "Tapis roulant": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}
