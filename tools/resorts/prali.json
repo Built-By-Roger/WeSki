@@ -1,0 +1,43 @@
+{
+ "id": "prali",
+ "name": "Prali",
+ "region": "Turin, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/3965876",
+ "include_ways": [
+  173149998,
+  173210746,
+  173210748,
+  298234722
+ ],
+ "osm_bbox": [
+  7.0394,
+  44.867,
+  7.0743,
+  44.8901
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d4475742159d10369d9fead55b18bb36ae781ad8",
+  "cc": "IT",
+  "runs": 12,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Baby Ghigo"
+ ],
+ "isolated_notes": {
+  "Baby Ghigo": "rule: not joined to the rest of the lifts on the map"
+ }
+}
