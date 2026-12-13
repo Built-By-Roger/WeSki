@@ -269,6 +269,11 @@
   "runs": 16,
   "lifts": 10
  },
+ "biwako-valley": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 8
+ },
  "black-mountain": {
   "made": "2026-12-13",
   "runs": 65,
@@ -903,6 +908,11 @@
   "made": "2026-11-25",
   "runs": 132,
   "lifts": 24
+ },
+ "hemsedal-skisenter": {
+  "made": "2026-12-13",
+  "runs": 54,
+  "lifts": 23
  },
  "hickory-center": {
   "made": "2026-12-13",
@@ -1659,6 +1669,11 @@
   "runs": 24,
   "lifts": 11
  },
+ "myoko-suginohara": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 5
+ },
  "mystery-mountain-winter-park": {
   "made": "2026-12-13",
   "runs": 16,
@@ -1729,6 +1744,11 @@
   "runs": 49,
   "lifts": 19
  },
+ "oguna-hotaka": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 6
+ },
  "okemo": {
   "made": "2026-11-25",
   "runs": 125,
@@ -1752,6 +1772,11 @@
  "pajarito-mountain": {
   "made": "2026-11-25",
   "runs": 42,
+  "lifts": 6
+ },
+ "palcall-tsumagoi-hotel": {
+  "made": "2026-12-13",
+  "runs": 0,
   "lifts": 6
  },
  "palisades-tahoe": {
@@ -2048,6 +2073,11 @@
   "made": "2026-12-13",
   "runs": 25,
   "lifts": 10
+ },
+ "shiga-kogen-kumanoyu": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 5
  },
  "shiga-kogen-yokoteyama": {
   "made": "2026-12-13",
@@ -2544,6 +2574,11 @@
   "runs": 19,
   "lifts": 3
  },
+ "vivaldi-park-skiworld": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 9
+ },
  "wachusett": {
   "made": "2026-11-25",
   "runs": 27,
@@ -2693,6 +2728,11 @@
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 4
+ },
+ "yabuhara-kogen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "yawgoo-valley": {
   "made": "2026-12-13",

@@ -755,6 +755,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "biwako-valley": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "black-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1364,6 +1368,10 @@
    "label": "Heavenly Ski Patrol (emergency)",
    "source": "https://skiheavenly.com/explore-the-resort/about-the-resort/guest-services",
    "checked": "2026-11-23"
+  },
+  "hemsedal-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
   },
   "hickory-center": {
    "country": "US",
@@ -2088,6 +2096,10 @@
    "country": "KR",
    "checked": "2026-12-13"
   },
+  "myoko-suginohara": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "mystery-mountain-winter-park": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2153,6 +2165,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "oguna-hotaka": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "okemo": {
    "country": "US",
    "phone": "802-228-1498",
@@ -2181,6 +2197,10 @@
    "label": "Pajarito Ski Patrol",
    "source": "https://skimap.org/skimaps/view/45703",
    "checked": "2026-11-23"
+  },
+  "palcall-tsumagoi-hotel": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "palisades-tahoe": {
    "country": "US",
@@ -2473,6 +2493,10 @@
   },
   "shawnee-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "shiga-kogen-kumanoyu": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "shiga-kogen-yokoteyama": {
@@ -2969,6 +2993,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "vivaldi-park-skiworld": {
+   "country": "KR",
+   "checked": "2026-12-13"
+  },
   "wachusett": {
    "country": "US",
    "phone": "978-464-3111",
@@ -3129,6 +3157,10 @@
   },
   "woodward": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "yabuhara-kogen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "yawgoo-valley": {
