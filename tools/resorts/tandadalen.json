@@ -1,0 +1,60 @@
+{
+ "id": "tandadalen",
+ "name": "Tandådalen",
+ "region": "Dalarna, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "relation/17961544",
+ "include_ways": [
+  44525144,
+  47824439,
+  47824441,
+  48069881,
+  48069913,
+  48069915,
+  48069917,
+  58742860,
+  58742887,
+  96941692,
+  261300516,
+  261300517,
+  261300663,
+  261301900,
+  261301901,
+  456961411,
+  456961412,
+  456961416,
+  456961417,
+  456961419,
+  660655013,
+  1200333616,
+  1347341956,
+  1347345604,
+  1586482322
+ ],
+ "osm_bbox": [
+  12.9671,
+  61.1629,
+  13.0618,
+  61.19
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "85b74f9e0d79a8d5e747a3ddd3279dbed72da183",
+  "cc": "SE",
+  "runs": 50,
+  "lifts": 25,
+  "rated": 1.0,
+  "skimap": "2027",
+  "web": "https://www.skistar.com/en/ski-destinations/salen"
+ },
+ "area_name": "Tandådalen",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

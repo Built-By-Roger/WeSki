@@ -1,0 +1,41 @@
+{
+ "id": "sun-meadows-kiyosato",
+ "name": "サンメドウズ清里スキー場, Sun Meadows Kiyosato",
+ "region": "Yamanashi Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/560525661",
+ "include_ways": [
+  50282648,
+  50282650,
+  423424977,
+  423727153,
+  423727157
+ ],
+ "osm_bbox": [
+  138.3972,
+  35.9424,
+  138.4212,
+  35.9565
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "d09ad9662fdb020e47baf870861f5af23ea314b8",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 5,
+  "rated": 0.786,
+  "skimap": "1587",
+  "web": "https://www.sunmeadows.co.jp/"
+ },
+ "area_name": "サンメドウズ清里スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "12 runs drawn twice"
+}
