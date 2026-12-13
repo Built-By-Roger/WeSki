@@ -1,0 +1,47 @@
+{
+ "id": "savognin",
+ "name": "Savognin",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/6720604",
+ "include_ways": [
+  30081284,
+  30081288,
+  30081290,
+  30081299,
+  31114638,
+  31114639,
+  31114640,
+  186651151
+ ],
+ "osm_bbox": [
+  9.5035,
+  46.5493,
+  9.6027,
+  46.6165
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "2cbe407409b5340a8a35266314043918b4f7526f",
+  "cc": "CH",
+  "runs": 57,
+  "lifts": 8,
+  "rated": 0.982,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Kleinskilift Tigignas"
+ ],
+ "isolated_notes": {
+  "Kleinskilift Tigignas": "rule: not joined to the rest of the lifts on the map"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "la-molina",
+ "name": "La Molina",
+ "region": "Barcelona, Spain",
+ "tz": "Europe/Madrid",
+ "auto": true,
+ "area_osm": "relation/19938694",
+ "include_ways": [
+  47853184,
+  47853348,
+  47853350,
+  47853351,
+  47853353,
+  47853357,
+  98002549,
+  98002551,
+  98002628,
+  98002665,
+  160165592,
+  259999836,
+  260000026,
+  260002330,
+  589088066,
+  589089033,
+  767694201
+ ],
+ "osm_bbox": [
+  1.8898,
+  42.307,
+  1.9644,
+  42.3392
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "6eebeff16c8b480fc1335c8bed596286706cb776",
+  "cc": "ES",
+  "runs": 64,
+  "lifts": 17,
+  "rated": 1.0,
+  "skimap": "1974",
+  "web": "https://www.masella.com/en/paginas/alp-2500-trail"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "CT Comabella",
+  "TQ Set Fonts"
+ ],
+ "isolated_notes": {
+  "CT Comabella": "rule: not joined to the rest of the lifts on the map",
+  "TQ Set Fonts": "rule: not joined to the rest of the lifts on the map"
+ }
+}

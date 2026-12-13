@@ -1,0 +1,24 @@
+{
+ "id": "melchsee-frutt",
+ "reachable": [
+  71,
+  71
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/9202821 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [8.2583, 46.7503, 8.2974, 46.8047] to [8.2473, 46.7458, 8.3066, 46.8095]"
+ ],
+ "seconds": 105,
+ "failed": null,
+ "built": "2026-12-13"
+}

@@ -1,0 +1,58 @@
+{
+ "id": "bodele",
+ "name": "Bödele",
+ "region": "Vorarlberg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/539433674",
+ "include_ways": [
+  30014820,
+  30014821,
+  30014822,
+  30014824,
+  315053133,
+  328028399,
+  328227934,
+  328227935,
+  328227936,
+  328227937,
+  329732484,
+  474034672
+ ],
+ "osm_bbox": [
+  9.794,
+  47.3909,
+  9.8625,
+  47.4279
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "3af3c1793ad3fae331761c902d529be6eb120afc",
+  "cc": "AT",
+  "runs": 55,
+  "lifts": 12,
+  "rated": 1.0,
+  "skimap": "2697",
+  "web": "https://www.boedele.info/"
+ },
+ "area_name": "Bödele",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Alpenblick",
+  "Haglift",
+  "Haldenlift"
+ ],
+ "isolated_notes": {
+  "Alpenblick": "rule: not joined to the rest of the lifts on the map",
+  "Haglift": "rule: not joined to the rest of the lifts on the map",
+  "Haldenlift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "6 dead-end runs; lifts not joined to the rest of the map (isolated by rule): "
+}

@@ -1,0 +1,52 @@
+{
+ "id": "hirmentaz-les-haberes",
+ "name": "Hirmentaz - Les Habères",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/5757153",
+ "include_ways": [
+  104661652,
+  104661656,
+  104661685,
+  104661692,
+  104661794,
+  104661796,
+  123753560,
+  266407435,
+  315497135,
+  315497136,
+  315497137,
+  315497148,
+  315497150,
+  315497152,
+  315497156,
+  745617604,
+  745617605,
+  1557956870,
+  1557956881
+ ],
+ "osm_bbox": [
+  6.4658,
+  46.2265,
+  6.5165,
+  46.2502
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "28bc6b32b26b2c57edacb1c31e4ebdc1ec6e518f",
+  "cc": "FR",
+  "runs": 59,
+  "lifts": 19,
+  "rated": 1.0,
+  "skimap": "817",
+  "web": "https://hirmentaz-bellevaux.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

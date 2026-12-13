@@ -1,0 +1,32 @@
+{
+ "id": "eagle-rock",
+ "name": "Eagle Rock",
+ "region": "Pennsylvania, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/390167295",
+ "include_ways": [
+  256647615,
+  256647616,
+  386387300,
+  1468975566
+ ],
+ "osm_bbox": [
+  -76.1156,
+  40.9197,
+  -76.0977,
+  40.9336
+ ],
+ "openskimap": {
+  "id": "8a81240a529917fb4af5ce8ba3690608bcc561da",
+  "cc": "US",
+  "runs": 9,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "250",
+  "web": "http://www.eaglerockresort.com/leisure-activities/ski/"
+ },
+ "area_name": "Eagle Rock Ski Resort",
+ "area_buffer": 300,
+ "hold": "build stopped: no map"
+}

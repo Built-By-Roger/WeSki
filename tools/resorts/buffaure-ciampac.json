@@ -1,0 +1,48 @@
+{
+ "id": "buffaure-ciampac",
+ "name": "Buffaure - Ciampac",
+ "region": "Trento, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/13830110",
+ "include_ways": [
+  4702278,
+  27255606,
+  29415727,
+  29428779,
+  49357308,
+  49357309,
+  49357314,
+  49357315,
+  84653314,
+  84653315,
+  84658109,
+  1030955551,
+  1591332577
+ ],
+ "osm_bbox": [
+  11.6868,
+  46.4119,
+  11.7932,
+  46.4612
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "3bfbf3fc95f82938cf30b2e4dcb3ffa5e5c0287c",
+  "cc": "IT",
+  "runs": 34,
+  "lifts": 13,
+  "rated": 1.0,
+  "skimap": "4231",
+  "web": "https://www.ciampac.it/"
+ },
+ "area_name": "Buffaure - Ciampac",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

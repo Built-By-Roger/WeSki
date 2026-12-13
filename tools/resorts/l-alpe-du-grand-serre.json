@@ -1,0 +1,49 @@
+{
+ "id": "l-alpe-du-grand-serre",
+ "name": "L'Alpe du Grand Serre",
+ "region": "Isère, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/549108702",
+ "include_ways": [
+  25667633,
+  25667646,
+  25667693,
+  25667702,
+  25667725,
+  25667750,
+  25667768,
+  25667809,
+  54500388,
+  157825439,
+  157825440,
+  157825445,
+  157825446,
+  157825447
+ ],
+ "osm_bbox": [
+  5.8223,
+  44.9854,
+  5.8678,
+  45.03
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "43f7d8df941a946e395669e6f8873afa581c9851",
+  "cc": "FR",
+  "runs": 52,
+  "lifts": 14,
+  "rated": 1.0,
+  "skimap": "728",
+  "web": "https://www.alpedugrandserre.info/"
+ },
+ "area_name": "L'Alpe du Grand Serre",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

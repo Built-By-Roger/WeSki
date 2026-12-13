@@ -1,0 +1,65 @@
+{
+ "id": "aramon-cerler",
+ "name": "Aramón Cerler",
+ "region": "Huesca, Spain",
+ "tz": "Europe/Madrid",
+ "auto": true,
+ "area_osm": "relation/2927134",
+ "include_ways": [
+  19138365,
+  19138392,
+  19138503,
+  19138537,
+  19138545,
+  19200708,
+  23322452,
+  24307927,
+  27153584,
+  27153750,
+  259643714,
+  259644183,
+  259644184,
+  259649617,
+  259652027,
+  259652028,
+  259653020,
+  259653022,
+  991503599,
+  1503685096,
+  1516572300
+ ],
+ "osm_bbox": [
+  0.5223,
+  42.5414,
+  0.6099,
+  42.6056
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "1b306639a276ae1103bb8f7f682db30d717d65be",
+  "cc": "ES",
+  "runs": 107,
+  "lifts": 21,
+  "rated": 0.888,
+  "skimap": "1979",
+  "web": "https://www.cerler.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet",
+  "Telecabina Benasque - Cerler",
+  "Telesilla Ampriu"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Telecabina Benasque - Cerler": "rule: not joined to the rest of the lifts on the map",
+  "Telesilla Ampriu": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Telecabina Benasque - Cerler, Telesilla Ampriu"
+}

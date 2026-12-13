@@ -1,0 +1,45 @@
+{
+ "id": "betelberg",
+ "name": "Betelberg",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1227291351",
+ "include_ways": [
+  4380584,
+  4380591,
+  4380592,
+  4380597,
+  26309383,
+  29376884,
+  150786571,
+  332354578,
+  556438985,
+  1541024297
+ ],
+ "osm_bbox": [
+  7.4017,
+  46.4226,
+  7.4444,
+  46.4624
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "351a0b3233b50602a3740734c2941c9f23dadc6d",
+  "cc": "CH",
+  "runs": 30,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "17214",
+  "web": "https://www.adelboden-lenk.ch/en/Experience/Skiregion/Betelberg"
+ },
+ "area_name": "Betelberg",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

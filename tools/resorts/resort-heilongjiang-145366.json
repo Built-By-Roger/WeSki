@@ -1,0 +1,44 @@
+{
+ "id": "resort-heilongjiang-145366",
+ "name": "吉华长寿山滑雪场",
+ "region": "Heilongjiang, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/1007213246",
+ "include_ways": [
+  1353602389,
+  1353602390
+ ],
+ "osm_bbox": [
+  127.2372,
+  45.6084,
+  127.2585,
+  45.6256
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "14536634e579825ac4451e8d5e83526cdd6e0634",
+  "cc": "CN",
+  "runs": 10,
+  "lifts": 2,
+  "rated": 0.8,
+  "skimap": "12794",
+  "web": "http://jihuahuaxue.com/"
+ },
+ "area_name": "吉华长寿山滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Lift, Lift"
+}

@@ -1,0 +1,46 @@
+{
+ "id": "resort-inner-mongolia-1ebfc0",
+ "name": "金龙山滑雪场",
+ "region": "Inner Mongolia, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/1346383172",
+ "include_ways": [
+  1354183445,
+  1354183446,
+  1354183454,
+  1354183459
+ ],
+ "osm_bbox": [
+  122.6134,
+  48.0388,
+  122.639,
+  48.0571
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "1ebfc0196ccfeab84482971eeac305effe20251d",
+  "cc": "CN",
+  "runs": 17,
+  "lifts": 4,
+  "rated": 0.059,
+  "skimap": "13883",
+  "web": null
+ },
+ "area_name": "金龙山滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "98% of the run length has no rating in OpenStreetMap; lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift, Lift"
+}
