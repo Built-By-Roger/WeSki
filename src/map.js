@@ -16,7 +16,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { loopTimer, detachSegments, shuttle, swing, tramRide, stationClashes } from './liftmotion.js';
 import { RideGroups, liftCapacity } from './liftgroups.js';
 import { scheme, cls, runColor, runSym, runName } from './rating.js';
-import { prepInput, prepTerrain, runRadius, shownAreas, chunkSurface, skirtLayout, pieceIndex, pickLevel, movingPr } from './terrainprep.js';
+import { prepInput, prepTerrain, runRadius, shownAreas, chunkSurface, skirtLayout, pieceIndex, pickLevel, movingPr, CHUNK, LOD_STEPS } from './terrainprep.js';
 import { simplifyRun, simplifyPath3 } from './simplify.js';
 import { borderLoop, borderOffsets, borderPlace, coarseAt, holeBox, surroundZ, seamStrip, smoothstep, FEATHER } from './seam.js';
 import { clearance, nextSeen, fade, stale, HIDE_DEPTH } from './sightline.js';
@@ -25,6 +25,8 @@ import { MapSquares } from './squares.js';
 // the app's other screens take these from ./mapstyle.js, so they need not load this file (and three.js) to start
 export { COLORS, ZONES, fmtAge };
 
+/** Map in squares (docs/MAP_SQUARES.md): ground spacing away from the squares, and the grid cell from which maps have them. */
+const FAR_M = 50, SQUARES_CELL = 15;
 const RED_UP = 5;   // metres the red lift line sits above its cables
 
 const POI_STYLE = {
@@ -307,12 +309,55 @@ export class SkiMap {
    * buildings and people sit on the facets instead of sinking into or floating over them.
    */
   surfaceZ(x, y) {
+    if (this.squares?.rect) {
+      const z = this.squares.heightAt(x, y);
+      if (z != null) return this.resort.grid.zmin + z;
+      return this.gridZ(x, y, this.farStep() || 1);      // away from the squares the ground is drawn coarser
+    }
+    return this.gridZ(x, y, 1);
+  }
+
+  /**
+   * Elevation of the map's ground drawn with every st-th height (the flat triangle under (x, y) at that step, split
+   * the same way as the full grid; pieces too small for the step keep full detail, as pieceSteps decides).
+   */
+  gridZ(x, y, st = 1) {
     const { nx, ny, cell, zmin } = this.resort.grid, h = this.geo.h;
-    if (this.squares?.rect) { const z = this.squares.heightAt(x, y); if (z != null) return zmin + z; }
     const fx = Math.min(Math.max(x / cell, 0), nx - 1.001), fy = Math.min(Math.max(y / cell, 0), ny - 1.001);
-    const i = fx | 0, j = fy | 0, u = fx - i, v = fy - j, o = j * nx + i;
-    const za = h[o], zb = h[o + 1], zd = h[o + nx], ze = h[o + nx + 1];
+    let ia = fx | 0, ib = ia + 1, ja = fy | 0, jb = ja + 1;
+    if (st > 1) {
+      const ci = Math.floor(fx / CHUNK) * CHUNK, cj = Math.floor(fy / CHUNK) * CHUNK;
+      const ci1 = Math.min(nx - 1, ci + CHUNK), cj1 = Math.min(ny - 1, cj + CHUNK);
+      if (ci1 - ci >= st * 2 && cj1 - cj >= st * 2) {
+        ia = ci + Math.floor((fx - ci) / st) * st; ib = Math.min(ia + st, ci1);
+        ja = cj + Math.floor((fy - cj) / st) * st; jb = Math.min(ja + st, cj1);
+      }
+    }
+    const u = (fx - ia) / (ib - ia), v = (fy - ja) / (jb - ja);
+    const za = h[ja * nx + ia], zb = h[ja * nx + ib], zd = h[jb * nx + ia], ze = h[jb * nx + ib];
     return zmin + (u >= v ? za + u * (zb - za) + v * (ze - zb) : za + u * (ze - zd) + v * (zd - za)) / 10;
+  }
+
+  /**
+   * On a map in squares (docs/MAP_SQUARES.md): the step, in grid cells, the ground is drawn with away from the
+   * detailed squares, the one nearest FAR_M metres apart. 0 on maps fine enough not to need squares.
+   */
+  farStep() {
+    if (this._farStep == null) {
+      const cell = this.resort.grid.cell;
+      this._farStep = cell < SQUARES_CELL ? 0 : LOD_STEPS.reduce((a, b) => (Math.abs(b * cell - FAR_M) < Math.abs(a * cell - FAR_M) ? b : a));
+    }
+    return this._farStep;
+  }
+
+  /**
+   * How far the coarse far ground (farStep) lies below the full-detail ground at (x, y), in metres (0 where it is
+   * higher). Towers, lift stations and buildings reach that much further down, so they stand on the ground
+   * whichever of the two is drawn under them.
+   */
+  groundDrop(x, y) {
+    const st = this.farStep();
+    return st > 1 ? Math.max(0, this.gridZ(x, y, 1) - this.gridZ(x, y, st)) : 0;
   }
 
   /**
@@ -409,7 +454,7 @@ export class SkiMap {
       const u = m.userData, errs = u.ch.errs;
       if (errs.length < 2) continue;
       const bs = u.geos[0].boundingSphere, d = is3 ? Math.max(1, cam.distanceTo(bs.center) - bs.radius) : 1;
-      const L = pickLevel(errs, mpp * d, px);
+      const L = Math.max(u.minL || 0, pickLevel(errs, mpp * d, px));   // minL: never finer than the far ground (squaresChanged)
       if (L === u.L) continue;
       if (!u.geos[L]) {
         const g = new THREE.BufferGeometry();
@@ -785,10 +830,13 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     for (const list of lists) {
       if (!list.length) continue;
       const mesh = new THREE.InstancedMesh(geo, treeMat, list.length);
+      // where each tree stands (NaN past the map's edge), to stand it on the ground again when that changes (reseatTrees)
+      const at = (mesh.userData.at = new Float32Array(list.length * 2).fill(NaN));
       list.forEach(([x, y, r, tall], i) => {
         const p = this.world(x, y, -0.5);
         // past the map's edge the tree stands on the land drawn there, not at the height of the map's edge
         if (x < 0 || y < 0 || x > W || y > H) { const g = this.drawnGroundY(p.x, p.z); if (g == null) { mesh.setMatrixAt(i, m.makeScale(0, 0, 0)); return; } p.y = g - 0.5; }
+        else { at[i * 2] = x; at[i * 2 + 1] = y; }
         // real height where known (the cone is 4.2 units tall), a little narrower than before; else as before
         if (tall) { const s = (tall * (0.85 + r * 0.3)) / 4.2; m.compose(p, qn, sc.set(s * 0.95, s, s * 0.95)); }
         else { const s = 2.6 + r * 1.5; m.compose(p, qn, sc.set(s * 1.3, s, s * 1.3)); }
@@ -817,6 +865,19 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     let best = null;
     for (const h of hits) if (best == null || h.point.y > best) best = h.point.y;
     return best;
+  }
+
+  /** Stand every tree on the map on the ground drawn now (the squares or the coarse far ground moved). */
+  reseatTrees() {
+    if (!this.trees) return;
+    const zmin = this.resort.grid.zmin;
+    for (const mesh of this.trees.children) {
+      const at = mesh.userData.at, a = mesh.instanceMatrix.array;
+      if (!at) continue;
+      for (let i = 0; i < at.length / 2; i++) if (at[i * 2] === at[i * 2]) a[i * 16 + 13] = this.surfaceZ(at[i * 2], at[i * 2 + 1]) - zmin - 0.5;
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.computeBoundingSphere();
+    }
   }
 
   /** Trees drawn per block: the quality step's share, thinned further with distance beyond TREES_FULL_M. */
@@ -1044,6 +1105,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
       if (tram) path.towerD = [];
       if (l.kind !== 'carpet') for (let i = 1; i < n - 1; i++) {
         const base = this.world(xy[i][0], xy[i][1], 0), at = this.alongAt(path, sup[i]);
+        base.y -= this.groundDrop(xy[i][0], xy[i][1]);   // reaches the coarse far ground too
         towerMats.push({ p: base, yaw, h: Math.max(K.th, this.pathPoint(path, at, 0).pos.y - base.y), kind: tk, r });
         if (tram) path.towerD.push(at);
       }
@@ -1051,9 +1113,11 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
       // detachable lift where its carriers slow down
       if (l.kind !== 'carpet') for (const e of [0, n - 1]) {
         if (skipEnd.has(`${l.id}:${e ? 1 : 0}`)) continue;
-        const g = M.stationGeometry(tk, STATION_COLOR, K.endH + 1, r, { end: e ? 1 : 0, detach: !!path.timer, drive: tram ? !!e : !e });
+        // as tall again as the coarse far ground lies below here, so the station stands on either ground
+        const dr = this.groundDrop(xy[e][0], xy[e][1]);
+        const g = M.stationGeometry(tk, STATION_COLOR, K.endH + 1 + dr, r, { end: e ? 1 : 0, detach: !!path.timer, drive: tram ? !!e : !e });
         const base = this.world(xy[e][0], xy[e][1], 0);
-        g.applyMatrix4(new THREE.Matrix4().makeRotationY(yaw).setPosition(base.x, base.y - 1, base.z));
+        g.applyMatrix4(new THREE.Matrix4().makeRotationY(yaw).setPosition(base.x, base.y - 1 - dr, base.z));
         stationGeos.push(g);
       }
       if (l.kind === 'carpet') { const b = M.beltGeometry(pts.map((q) => q.clone().setY(q.y - K.clear))); if (b) belts.push(b); }
@@ -1374,10 +1438,11 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     R.buildings.forEach((b, bi) => {
       if (this.skipBuildings?.has(bi)) return;   // a lift's own terminal model stands here (buildLifts)
       const ring = [];
-      let base = Infinity, area = 0, cx = 0, cz = 0;
+      let base = Infinity, area = 0, cx = 0, cz = 0, drop = 0;
       for (let i = 0; i < b.pts.length; i += 2) {
         const p = this.world(b.pts[i], b.pts[i + 1], 0);
         ring.push([p.x, p.z]); base = Math.min(base, p.y); cx += p.x; cz += p.z;
+        drop = Math.max(drop, this.groundDrop(b.pts[i], b.pts[i + 1]));
       }
       cx /= ring.length; cz /= ring.length;
       for (let i = 0; i < ring.length; i++) { const [x0, z0] = ring[i], [x1, z1] = ring[(i + 1) % ring.length]; area += x0 * z1 - x1 * z0; }
@@ -1409,7 +1474,8 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
       };
       // a chimney on every pitched hut roof and on most chalet-sized lodges, restaurants and hotels
       const chimney = shape !== 'flat' && area > 30 && area < 1500 && (L.chimney || (/lodge|rest|hotel/.test(st) && bi % 3 !== 2));
-      M.addBuilding(out, ring, base, h, wall, roof, shape, { storey, chimney, pitch: L.pitch, style });
+      // walls reach down to the coarse far ground too (groundDrop)
+      M.addBuilding(out, ring, base, h, wall, roof, shape, { storey, chimney, pitch: L.pitch, style, foot: drop });
     });
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(out.pos, 3));
@@ -1640,14 +1706,22 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
   squaresChanged(rect) {
     const cell = this.resort.grid.cell, cut = this.groundCutMat ||= this.groundMaterial(this.resort.grid.zmin, { cut: true });
     this._groundU.uCut.value.set(...(rect || [0, 0, -1, -1]));
+    const far = rect ? this.farStep() : 0;
     for (const m of this.terrainPieces) {
       const ch = m.userData.ch, x0 = ch.i0 * cell, y0 = ch.j0 * cell, x1 = ch.i1 * cell, y1 = ch.j1 * cell;
       const under = rect && x0 >= rect[0] && y0 >= rect[1] && x1 <= rect[2] && y1 <= rect[3];
       const part = rect && !under && x1 > rect[0] && y1 > rect[1] && x0 < rect[2] && y0 < rect[3];
       m.visible = !under;
       m.material = part ? cut : this.groundMat;
+      // away from the squares the ground is drawn coarse (farStep, about 50 m), wherever the camera is
+      m.userData.minL = far > 1 ? Math.max(0, ch.steps.indexOf(far)) : 0;
     }
+    // everything standing on the ground follows it: runs, labels, the route, tracks, trees, people, pins
     this._runPts = new WeakMap();
+    this.poiPts = null;
+    this.reseatTrees();
+    for (const [o, p] of [[this.pinObj, this.pin], [this.navPinObj, this.navPin], [this.meetObj, this.meet]]) if (o && p) o.position.copy(this.world(p.x, p.y, 0));
+    this.seatRiders();
     this.buildTrails();
     if (this.routeArgs) this.setRoute(...this.routeArgs);
     if (this.trackArgs) this.setTrack(this.trackArgs);
