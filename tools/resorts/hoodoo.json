@@ -1,0 +1,39 @@
+{
+ "id": "hoodoo",
+ "name": "Hoodoo",
+ "region": "Oregon, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "area_osm": "way/1260579139",
+ "include_ways": [
+  132579196,
+  132579197,
+  132579198,
+  132579199,
+  132579200,
+  1009399521
+ ],
+ "osm_bbox": [
+  -121.8957,
+  44.3928,
+  -121.8661,
+  44.4155
+ ],
+ "openskimap": {
+  "id": "acd006bbb7f5cc2bb54086eb2f4ff8475af88e28",
+  "cc": "US",
+  "runs": 48,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "268",
+  "web": "https://skihoodoo.com/"
+ },
+ "area_name": "Hoodoo Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (10 m national model 100%, 1 m lidar 0%)",
+ "terrain_res": 10,
+ "terrain_shares": {
+  "1m": 0.0,
+  "10m": 100.0
+ }
+}

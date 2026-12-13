@@ -1,0 +1,16 @@
+| Resort | Region | Time (s) | Lifts (ours / OpenSkiMap) | Runs shown / named (OpenSkiMap runs) | Run pieces reachable | Ratings | Terrain | Gate | Why held / notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Silvretta Montafon (`silvretta-montafon`) | Vorarlberg, Austria | 177 | 37 / 37 | 257 / 88 (236) | 258 / 258 | OpenStreetMap, not checked | 30 m | hold | lifts not joined to the rest of the map (isolated by rule): Zamang Bahn, Hochjoch Bahn I, Grasjochbahn, Sennigrat Bahn I, Sennigrat Bahn II, Panorama Bahn, Kapell Bahn, Seebliga Bahn, Hochjoch Bahn II, Kropfen Bahn, Spatla, Freda Bahn, Hochalpilabahn; ratings not checked against the resort; 30 m ter |
+| Espace Diamant (`espace-diamant`) | Savoie, France | 555 | 85 / 85 | 355 / 156 (321) | 354 / 355 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort; 1 lift ends joined by rule |
+| Val Cenis (`val-cenis`) | Savoie, France | 451 | 32 / 32 | 188 / 63 (154) | 189 / 189 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Le Grand Massif (`le-grand-massif`) | Haute-Savoie, France | 566 | 69 / 69 | 348 / 136 (329) | 351 / 351 | OpenStreetMap, not checked | 1 m | publish | isolated by rule: Magic carpet, Feulatiere, Balme, Fontaines, Cascades; ratings not checked against the resort |
+| Le Grand Domaine (`le-grand-domaine`) | Savoie, France | 416 | 56 / 53 | 270 / 111 (220) | 270 / 270 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort; 1 lift ends joined by rule |
+| Les Sybelles (`les-sybelles`) | Savoie, France | 182 | 73 / 73 | 245 / 132 (249) | 245 / 245 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Megève (`megeve`) | Haute-Savoie, France | 388 | 60 / 54 | 245 / 99 (172) | 245 / 245 | OpenStreetMap, not checked | 1 m | hold | lifts not joined to the rest of the map (isolated by rule): Alpette, Caboche, Rochebrune, Petit Rochebrune, Grands Champs, Chamois, Petite Fontaine, Jardin, Radaz, Côte 2000, Rocharbois; ratings not checked against the resort |
+| Monterosa Ski (`monterosa`) | Valle D'Aosta, Italy | 216 | 29 / 37 | 110 / 51 (96) | 106 / 110 | OpenStreetMap, not checked | 30 m | hold | lifts 29 of OpenSkiMap's 37; only 29 of the 37 lifts OpenSkiMap assigns are on the map; lifts not joined to the rest of the map (isolated by rule): Crest - Alpe Ostafa III, Champoluc - Crest, Alpe Ostafa - Colle Sarezza II, Lago Ciarcerio - Belvedere, Lago Ciarcerio - Belvedere, Funivia Passo dei Sa |
+| Les Deux Alpes (`les-deux-alpes`) | Hautes-Alpes, France | 170 | 43 / 46 | 379 / 84 (219) | 380 / 380 | OpenStreetMap, not checked | 1 m | publish | lift ends: 0 outside the network, 2 with no run; isolated by rule: Côte Brune, Lauze; ratings not checked against the resort |
+
+## Questions for the owner
+
+- espace-haute-maurienne-vanoise: held. The French IGN terrain has holes (1.6%) inside the resort's bounds on the Italian side, so the build fails. Needs a terrain patch (Copernicus GLO-30 fill); no owner decision needed, nobody has done it yet.
+- silvretta-montafon, megeve, monterosa: held by the gate (lifts cut off from the rest of the map; Monterosa also has 8 lifts missing). Linking them needs a person to look; see the table.

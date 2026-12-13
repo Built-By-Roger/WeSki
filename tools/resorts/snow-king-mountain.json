@@ -1,0 +1,47 @@
+{
+ "id": "snow-king-mountain",
+ "name": "Snow King Mountain",
+ "region": "Wyoming, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "way/1076348034",
+ "include_ways": [
+  206185260,
+  206185262,
+  969252277,
+  969252286,
+  1125559598,
+  1211717708,
+  1285656823,
+  1285656824,
+  1285965652
+ ],
+ "osm_bbox": [
+  -110.7737,
+  43.4538,
+  -110.7438,
+  43.4774
+ ],
+ "openskimap": {
+  "id": "c47e4e0cea10faf86129192a93cfe5136543c1da",
+  "cc": "US",
+  "runs": 47,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "156",
+  "web": "https://snowkingmountain.com/"
+ },
+ "area_name": "Snow King Mountain",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "King Tubes tow"
+ ],
+ "isolated_notes": {
+  "King Tubes tow": "rule: tubing or sledding lift"
+ }
+}

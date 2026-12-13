@@ -1,0 +1,38 @@
+{
+ "id": "little-switzerland",
+ "name": "Little Switzerland",
+ "region": "Wisconsin, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "include_ways": [
+  376556107,
+  376556125,
+  728113287,
+  728113288,
+  728113289,
+  728113290,
+  728113291,
+  728113292
+ ],
+ "osm_bbox": [
+  -88.2844,
+  43.3331,
+  -88.2699,
+  43.3411
+ ],
+ "openskimap": {
+  "id": "29f8e0b5cfd5534d2250b9a8060db8a3fa86c632",
+  "cc": "US",
+  "runs": 30,
+  "lifts": 8,
+  "rated": 0.9,
+  "skimap": "161",
+  "web": "https://www.littleswitz.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "hold": "17% of the run length has no rating in OpenStreetMap"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "devil-s-head",
+ "name": "Devil's Head",
+ "region": "Wisconsin, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/302670313",
+ "include_ways": [
+  208286544,
+  256892316,
+  256892317,
+  256892319,
+  256892320,
+  256892321,
+  256892324,
+  256892325
+ ],
+ "osm_bbox": [
+  -89.6398,
+  43.4132,
+  -89.6154,
+  43.4302
+ ],
+ "openskimap": {
+  "id": "d00cf562520aafc18cc988e8d4b0f7c53e4f63b0",
+  "cc": "US",
+  "runs": 28,
+  "lifts": 8,
+  "rated": 0.893,
+  "skimap": "179",
+  "web": "https://www.devilsheadresort.com/"
+ },
+ "area_name": "Devil's Head Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

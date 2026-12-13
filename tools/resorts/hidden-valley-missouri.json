@@ -1,0 +1,40 @@
+{
+ "id": "hidden-valley-missouri",
+ "name": "Hidden Valley",
+ "region": "Missouri, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/990531013",
+ "include_ways": [
+  256856492,
+  256856493,
+  256856494,
+  256856495,
+  256856496,
+  256856497,
+  276433270,
+  276433358
+ ],
+ "osm_bbox": [
+  -90.6649,
+  38.5299,
+  -90.6438,
+  38.5424
+ ],
+ "openskimap": {
+  "id": "05913b1b97919918fed5906bd52fa995e42a2acf",
+  "cc": "US",
+  "runs": 13,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "377",
+  "web": "https://www.hiddenvalleyski.com/"
+ },
+ "area_name": "Hidden Valley",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

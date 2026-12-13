@@ -1,0 +1,38 @@
+{
+ "id": "sipapu-and-summer",
+ "name": "Sipapu Ski and Summer",
+ "region": "New Mexico, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "relation/15048417",
+ "include_ways": [
+  257378477,
+  257378478,
+  257378479,
+  257378480,
+  755938392,
+  1471454034
+ ],
+ "osm_bbox": [
+  -105.5613,
+  36.1418,
+  -105.5443,
+  36.1571
+ ],
+ "openskimap": {
+  "id": "66934016f836f00b8955a87aedd5b2713603fdf2",
+  "cc": "US",
+  "runs": 63,
+  "lifts": 6,
+  "rated": 0.921,
+  "skimap": "337",
+  "web": "https://www.sipapu.ski/"
+ },
+ "area_name": "Sipapu Ski and Summer Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

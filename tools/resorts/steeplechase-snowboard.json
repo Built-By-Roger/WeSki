@@ -1,0 +1,33 @@
+{
+ "id": "steeplechase-snowboard",
+ "name": "Steeplechase Ski & Snowboard",
+ "region": "Minnesota, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "include_ways": [
+  1210622304,
+  1210622305,
+  1210622306,
+  1210622307
+ ],
+ "osm_bbox": [
+  -92.5231,
+  44.2403,
+  -92.5106,
+  44.2497
+ ],
+ "openskimap": {
+  "id": "438127b5f9183eabd5e186a1745264182c8f8573",
+  "cc": "US",
+  "runs": 22,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "4037",
+  "web": "https://www.steeplechaseevents.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

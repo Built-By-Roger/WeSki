@@ -1,0 +1,27 @@
+{
+ "id": "laax",
+ "reachable": [
+  172,
+  172
+ ],
+ "auto_joins": 7,
+ "rule_joins": [
+  "Kinderland Laax (bottom) ski 140 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 4,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/3578610 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [9.1502, 46.8003, 9.2854, 46.8835] to [9.1421, 46.7853, 9.3005, 46.8889]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Kinderland Falera, Kinderland Laax"
+ ],
+ "seconds": 445,
+ "failed": null,
+ "built": "2026-12-13"
+}

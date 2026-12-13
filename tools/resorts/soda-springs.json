@@ -1,0 +1,44 @@
+{
+ "id": "soda-springs",
+ "name": "Soda Springs",
+ "region": "California, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "area_osm": "relation/3185906",
+ "include_ways": [
+  144931286,
+  144931287,
+  236772145,
+  258164606,
+  258164607,
+  472036588
+ ],
+ "osm_bbox": [
+  -120.3935,
+  39.3112,
+  -120.3761,
+  39.325
+ ],
+ "openskimap": {
+  "id": "6c22ad41817da4397f9cc134df75dbacff4058f3",
+  "cc": "US",
+  "runs": 18,
+  "lifts": 6,
+  "rated": 0.944,
+  "skimap": "524",
+  "web": "https://www.skisodasprings.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift",
+  "Tube Express"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map",
+  "Tube Express": "rule: tubing or sledding lift"
+ }
+}
