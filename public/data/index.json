@@ -1142,7 +1142,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1762,7 +1762,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2807,7 +2807,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -3746,7 +3746,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3767,7 +3767,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -5052,7 +5052,7 @@
   "trails": 202,
   "lifts": 102,
   "zones": true,
-  "bytes": 4519885,
+  "bytes": 4514158,
   "checked": true,
   "ext": [
    11675,
@@ -7748,6 +7748,28 @@
   ]
  },
  {
+  "id": "graukogel",
+  "name": "Graukogel",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.10648,
+  "lon": 13.16796,
+  "baseLat": 47.11608,
+  "baseLon": 13.1398,
+  "top": 2007,
+  "base": 1075,
+  "trails": 7,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 378478,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3080,
+   2142
+  ]
+ },
+ {
   "id": "great-divide",
   "name": "Great Divide",
   "region": "Montana, USA",
@@ -7782,7 +7804,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -8276,7 +8298,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -8728,7 +8750,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -11788,6 +11810,28 @@
   ]
  },
  {
+  "id": "lagorai",
+  "name": "Lagorai",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.09673,
+  "lon": 11.656,
+  "baseLat": 46.11482,
+  "baseLon": 11.65977,
+  "top": 2042,
+  "base": 1613,
+  "trails": 12,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 252172,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2072,
+   3220
+  ]
+ },
+ {
   "id": "lake-louise",
   "name": "Lake Louise",
   "region": "Alberta, Canada",
@@ -12362,6 +12406,27 @@
   ]
  },
  {
+  "id": "les-entremonts",
+  "name": "Les Entremonts",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.46204,
+  "lon": 5.84636,
+  "baseLat": 45.45952,
+  "baseLon": 5.86415,
+  "top": 1426,
+  "base": 1105,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 179151,
+  "checked": false,
+  "ext": [
+   2338,
+   1554
+  ]
+ },
+ {
   "id": "les-grands-montets",
   "name": "Chamonix: Grands Montets",
   "region": "Haute-Savoie, France",
@@ -12913,6 +12978,27 @@
   "ext": [
    1876,
    1764
+  ]
+ },
+ {
+  "id": "lus-la-jarjatte",
+  "name": "Lus la Jarjatte",
+  "region": "Dr\u00f4me, France",
+  "tz": "Europe/Paris",
+  "lat": 44.66969,
+  "lon": 5.78338,
+  "baseLat": 44.6748,
+  "baseLon": 5.75807,
+  "top": 1518,
+  "base": 1180,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 221458,
+  "checked": false,
+  "ext": [
+   2940,
+   1498
   ]
  },
  {
@@ -14378,7 +14464,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -17509,7 +17595,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -17665,6 +17751,28 @@
   "ext": [
    4480,
    3360
+  ]
+ },
+ {
+  "id": "postalm",
+  "name": "Postalm",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.63802,
+  "lon": 13.4262,
+  "baseLat": 47.64644,
+  "baseLon": 13.43085,
+  "top": 1451,
+  "base": 1166,
+  "trails": 0,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 248997,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1568,
+   4228
   ]
  },
  {
@@ -20461,7 +20569,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -25487,7 +25595,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
