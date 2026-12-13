@@ -1,0 +1,40 @@
+{
+ "id": "les-planards-chamonix",
+ "name": "Les Planards (Chamonix)",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/642256846",
+ "include_ways": [
+  42681322,
+  231430219,
+  234296399,
+  319297894
+ ],
+ "osm_bbox": [
+  6.8741,
+  45.9199,
+  6.894,
+  45.9309
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "d762c4dccef598aa44826f873182a1dd4db55af3",
+  "cc": "FR",
+  "runs": 8,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.planards.fr/"
+ },
+ "area_name": "Les Planards (Chamonix)",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}
