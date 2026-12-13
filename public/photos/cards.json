@@ -324,6 +324,11 @@
   "runs": 26,
   "lifts": 7
  },
+ "borovets": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 14
+ },
  "boston-mills": {
   "made": "2026-11-25",
   "runs": 7,
@@ -459,6 +464,11 @@
   "runs": 20,
   "lifts": 10
  },
+ "bydalsfjallen": {
+  "made": "2026-12-13",
+  "runs": 44,
+  "lifts": 13
+ },
  "caberfae-peaks": {
   "made": "2026-12-13",
   "runs": 26,
@@ -558,6 +568,11 @@
   "made": "2026-12-13",
   "runs": 25,
   "lifts": 3
+ },
+ "chapelco": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 16
  },
  "cherry-peak": {
   "made": "2026-12-13",
@@ -684,6 +699,11 @@
   "runs": 235,
   "lifts": 34
  },
+ "destne-v-orlickych-horach": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 6
+ },
  "detroit-mountain": {
   "made": "2026-12-13",
   "runs": 16,
@@ -794,6 +814,11 @@
   "runs": 29,
   "lifts": 3
  },
+ "geilo-viken-5acf20": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 9
+ },
  "geto-kogen": {
   "made": "2026-11-25",
   "runs": 13,
@@ -854,6 +879,11 @@
   "runs": 51,
   "lifts": 6
  },
+ "hachikogen": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 11
+ },
  "hakuba-happo-one": {
   "made": "2026-12-13",
   "runs": 28,
@@ -913,6 +943,11 @@
   "made": "2026-12-13",
   "runs": 16,
   "lifts": 4
+ },
+ "hodaigi": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 7
  },
  "holiday-mountain-new-york": {
   "made": "2026-12-13",
@@ -1033,6 +1068,11 @@
   "made": "2026-12-13",
   "runs": 31,
   "lifts": 9
+ },
+ "kayseri-erciyes": {
+  "made": "2026-12-13",
+  "runs": 33,
+  "lifts": 16
  },
  "kelly-canyon": {
   "made": "2026-12-13",
@@ -1308,6 +1348,11 @@
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 6
+ },
+ "marunuma-kogen": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 8
  },
  "massanutten": {
   "made": "2026-11-25",
@@ -1759,6 +1804,11 @@
   "runs": 24,
   "lifts": 14
  },
+ "perisher": {
+  "made": "2026-12-13",
+  "runs": 106,
+  "lifts": 45
+ },
  "phoenix-mountain": {
   "made": "2026-12-13",
   "runs": 16,
@@ -1844,6 +1894,11 @@
   "runs": 48,
   "lifts": 5
  },
+ "prince-hotels-and-resorts-karuizawa": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 8
+ },
  "purgatory": {
   "made": "2026-11-25",
   "runs": 103,
@@ -1873,6 +1928,11 @@
   "made": "2026-11-25",
   "runs": 68,
   "lifts": 7
+ },
+ "resort-hebei-10ae86": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 10
  },
  "resort-hebei-958659": {
   "made": "2026-12-13",
@@ -1989,6 +2049,11 @@
   "runs": 25,
   "lifts": 10
  },
+ "shiga-kogen-yokoteyama": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 7
+ },
  "showdown": {
   "made": "2026-12-13",
   "runs": 34,
@@ -2038,6 +2103,11 @@
   "made": "2026-12-13",
   "runs": 5,
   "lifts": 8
+ },
+ "skiareal-plesivec": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "skiarena-fackovske-sedlo": {
   "made": "2026-12-13",
@@ -2164,6 +2234,11 @@
   "runs": 23,
   "lifts": 4
  },
+ "songhua-lake": {
+  "made": "2026-12-13",
+  "runs": 49,
+  "lifts": 15
+ },
  "spirit-mountain": {
   "made": "2026-12-13",
   "runs": 20,
@@ -2208,6 +2283,16 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 7
+ },
+ "sugadaira-kogen-davos-hill": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 6
+ },
+ "sugadairakogen-pine-beak": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 6
  },
  "sugar-bowl": {
   "made": "2026-11-25",
@@ -2378,6 +2463,16 @@
   "made": "2026-12-13",
   "runs": 46,
   "lifts": 9
+ },
+ "togakushi": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 7
+ },
+ "togari-onsen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 7
  },
  "touristique-du-massif-du-sud": {
   "made": "2026-12-13",
@@ -2608,6 +2703,16 @@
   "made": "2026-12-13",
   "runs": 22,
   "lifts": 12
+ },
+ "yunding-secret-garden": {
+  "made": "2026-12-13",
+  "runs": 34,
+  "lifts": 7
+ },
+ "yuzawa-kogen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 8
  },
  "yuzawa-nakazato": {
   "made": "2026-12-13",

@@ -804,6 +804,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "borovets": {
+   "country": "BG",
+   "checked": "2026-12-13"
+  },
   "boston-mills": {
    "country": "US",
    "phone": "800-875-4241",
@@ -950,6 +954,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "bydalsfjallen": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "caberfae-peaks": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1037,6 +1045,10 @@
   },
   "chantecler": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "chapelco": {
+   "country": "AR",
    "checked": "2026-12-13"
   },
   "cherry-peak": {
@@ -1164,6 +1176,10 @@
    "source": "https://www.deervalley.com/explore-the-mountain/safety-and-conduct",
    "checked": "2026-11-23"
   },
+  "destne-v-orlickych-horach": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "detroit-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1260,6 +1276,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "geilo-viken-5acf20": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "geto-kogen": {
    "country": "JP",
    "checked": "2026-11-23"
@@ -1321,6 +1341,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "hachikogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "hakuba-happo-one": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -1375,6 +1399,10 @@
   },
   "hockley-valley": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "hodaigi": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "holiday-mountain-new-york": {
@@ -1491,6 +1519,10 @@
   },
   "kaunertaler-gletscher": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "kayseri-erciyes": {
+   "country": "TR",
    "checked": "2026-12-13"
   },
   "kelly-canyon": {
@@ -1760,6 +1792,10 @@
   },
   "martinske-hole-zilina-065bb4": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "marunuma-kogen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "massanutten": {
@@ -2209,6 +2245,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "perisher": {
+   "country": "AU",
+   "checked": "2026-12-13"
+  },
   "phoenix-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2286,6 +2326,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "prince-hotels-and-resorts-karuizawa": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "purgatory": {
    "country": "US",
    "phone": "(970) 385-2178",
@@ -2317,6 +2361,10 @@
   "red-river": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "resort-hebei-10ae86": {
+   "country": "CN",
+   "checked": "2026-12-13"
   },
   "resort-hebei-958659": {
    "country": "CN",
@@ -2427,6 +2475,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "shiga-kogen-yokoteyama": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "showdown": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2469,6 +2521,10 @@
    "checked": "2026-11-23"
   },
   "skiareal-horni-domky-lysa-hora": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
+  "skiareal-plesivec": {
    "country": "CZ",
    "checked": "2026-12-13"
   },
@@ -2600,6 +2656,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "songhua-lake": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
   "spirit-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2651,6 +2711,14 @@
   },
   "strbske-pleso": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "sugadaira-kogen-davos-hill": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "sugadairakogen-pine-beak": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "sugar-bowl": {
@@ -2827,6 +2895,14 @@
   },
   "titus-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "togakushi": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "togari-onsen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "touristique-du-massif-du-sud": {
@@ -3061,6 +3137,14 @@
   },
   "yongpyong": {
    "country": "KR",
+   "checked": "2026-12-13"
+  },
+  "yunding-secret-garden": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "yuzawa-kogen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "yuzawa-nakazato": {
