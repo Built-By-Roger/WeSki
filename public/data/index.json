@@ -148,6 +148,27 @@
   ]
  },
  {
+  "id": "abondance",
+  "name": "Abondance",
+  "region": "Haute-Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 46.25873,
+  "lon": 6.69565,
+  "baseLat": 46.27566,
+  "baseLon": 6.72108,
+  "top": 1690,
+  "base": 950,
+  "trails": 10,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 479701,
+  "checked": false,
+  "ext": [
+   3472,
+   3444
+  ]
+ },
+ {
   "id": "adatara-kogen",
   "name": "\u3042\u3060\u305f\u3089\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Adatara Kogen",
   "region": "Fukushima Prefecture, Japan",
@@ -885,7 +906,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1333,7 +1354,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2291,7 +2312,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -3035,7 +3056,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3056,7 +3077,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4237,6 +4258,28 @@
   "ext": [
    4844,
    4802
+  ]
+ },
+ {
+  "id": "crevacol",
+  "name": "Cr\u00e9vacol",
+  "region": "Valle D'Aosta, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.83932,
+  "lon": 7.15332,
+  "baseLat": 45.82028,
+  "baseLon": 7.14821,
+  "top": 2448,
+  "base": 1648,
+  "trails": 12,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 377244,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3556,
+   3066
   ]
  },
  {
@@ -6030,7 +6073,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -6308,7 +6351,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -6716,7 +6759,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -11102,7 +11145,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -13755,7 +13798,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -14230,6 +14273,28 @@
   "ext": [
    2940,
    3752
+  ]
+ },
+ {
+  "id": "raurisertal",
+  "name": "Raurisertal",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.21431,
+  "lon": 12.93629,
+  "baseLat": 47.23236,
+  "baseLon": 12.99033,
+  "top": 2172,
+  "base": 926,
+  "trails": 13,
+  "lifts": 12,
+  "zones": false,
+  "bytes": 700194,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5194,
+   3402
   ]
  },
  {
@@ -15298,6 +15363,27 @@
   ]
  },
  {
+  "id": "saint-leger-les-melezes",
+  "name": "Domaine Skiable Saint-L\u00e9ger-Les-M\u00e9l\u00e8zes",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.63633,
+  "lon": 6.22457,
+  "baseLat": 44.64278,
+  "baseLon": 6.20128,
+  "top": 1982,
+  "base": 1272,
+  "trails": 13,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 497283,
+  "checked": false,
+  "ext": [
+   3948,
+   2772
+  ]
+ },
+ {
   "id": "saint-luc-chandolin",
   "name": "Saint-Luc - Chandolin",
   "region": "Valais, Switzerland",
@@ -15909,7 +15995,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -18110,6 +18196,28 @@
   ]
  },
  {
+  "id": "sulden",
+  "name": "Sulden",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.50291,
+  "lon": 10.62343,
+  "baseLat": 46.52608,
+  "baseLon": 10.58559,
+  "top": 3211,
+  "base": 1844,
+  "trails": 21,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 961230,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5936,
+   6384
+  ]
+ },
+ {
   "id": "sun-peaks",
   "name": "Sun Peaks",
   "region": "British Columbia, Canada",
@@ -18319,6 +18427,27 @@
   "ext": [
    2814,
    4634
+  ]
+ },
+ {
+  "id": "super-besse",
+  "name": "Super Besse",
+  "region": "Puy-de-D\u00f4me, France",
+  "tz": "Europe/Paris",
+  "lat": 45.52509,
+  "lon": 2.8219,
+  "baseLat": 45.55119,
+  "baseLon": 2.81314,
+  "top": 1832,
+  "base": 1225,
+  "trails": 67,
+  "lifts": 37,
+  "zones": true,
+  "bytes": 1113713,
+  "checked": false,
+  "ext": [
+   5194,
+   6258
   ]
  },
  {
@@ -20007,7 +20136,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

@@ -654,6 +654,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "abondance": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "adatara-kogen": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -1537,6 +1541,10 @@
    "label": "Crested Butte Ski Patrol",
    "source": "https://skimap.org/skimaps/view/36782",
    "checked": "2026-11-24"
+  },
+  "crevacol": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "crotched-mountain-ride": {
    "country": "US",
@@ -3620,6 +3628,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "raurisertal": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "red-lodge-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -3827,6 +3839,10 @@
   },
   "saint-bruno": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "saint-leger-les-melezes": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "saint-luc-chandolin": {
@@ -4415,6 +4431,10 @@
    "source": "https://www.sugarloaf.com/ski-patrol",
    "checked": "2026-11-23"
   },
+  "sulden": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "sun-peaks": {
    "country": "CA",
    "phone": "+1.250.578.5521",
@@ -4461,6 +4481,10 @@
   },
   "sunrise-park": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "super-besse": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "sureanu": {
