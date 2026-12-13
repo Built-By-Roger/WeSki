@@ -1,0 +1,41 @@
+{
+ "id": "yuzawa-park-yuzawa-paku-suki-ba",
+ "name": "湯沢パークスキー場, Yuzawa Park Ski Resort, Yuzawa pāku sukī- ba",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/949496196",
+ "include_ways": [
+  504416215,
+  504416216,
+  504416217,
+  504416218,
+  504416219,
+  504416220
+ ],
+ "osm_bbox": [
+  138.8492,
+  36.9182,
+  138.8697,
+  36.9302
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "c8b8609a7832092ee3693c5e699a52412ba62f67",
+  "cc": "JP",
+  "runs": 11,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1550",
+  "web": "https://www.park-resort.com/"
+ },
+ "area_name": "湯沢パークスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
