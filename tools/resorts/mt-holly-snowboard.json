@@ -1,0 +1,47 @@
+{
+ "id": "mt-holly-snowboard",
+ "name": "Mt. Holly Ski & Snowboard",
+ "region": "Michigan, USA",
+ "tz": "America/Detroit",
+ "auto": true,
+ "area_osm": "way/278923089",
+ "include_ways": [
+  49089909,
+  49089910,
+  49233044,
+  49233046,
+  49233054,
+  49233060,
+  49233064,
+  49233065,
+  256920167,
+  256921028,
+  256921349,
+  256921457,
+  278925792,
+  278925794,
+  1513890529
+ ],
+ "osm_bbox": [
+  -83.5726,
+  42.8231,
+  -83.5563,
+  42.8359
+ ],
+ "openskimap": {
+  "id": "20f3e7d04c5f3f52149f0c6c66f145bc66d97302",
+  "cc": "US",
+  "runs": 18,
+  "lifts": 15,
+  "rated": 1.0,
+  "skimap": "431",
+  "web": "https://www.skimtholly.com/"
+ },
+ "area_name": "Mt. Holly Ski & Snowboard Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

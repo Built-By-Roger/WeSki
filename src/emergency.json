@@ -106,6 +106,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "alpine-valley-michigan": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "alta": {
    "country": "US",
    "phone": "385-449-8633",
@@ -203,6 +207,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "belle-neige": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "belleayre-mountain-center": {
    "country": "US",
    "checked": "2026-11-24",
@@ -243,6 +251,10 @@
   "big-white": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "black-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "blue-mountain-ontario": {
    "country": "CA",
@@ -399,6 +411,10 @@
    "hours": "During lift operations",
    "source": "https://catamountski.com/winter/the-mountain/uphill",
    "checked": "2026-11-23"
+  },
+  "chantecler": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "china-peak-mountain": {
    "country": "US",
@@ -634,6 +650,10 @@
   "kimberley-alpine": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "king-pine": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "kirkwood-mountain": {
    "country": "US",
@@ -877,6 +897,10 @@
    "source": "https://mtbrighton.zendesk.com/hc/en-us/articles/30163448578587-Are-there-any-medical-facilities-or-first-aid-stations-easily-accessible-on-the-mountain",
    "checked": "2026-11-24"
   },
+  "mt-holly-snowboard": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "mt-hood-meadows": {
    "country": "US",
    "checked": "2026-11-23"
@@ -993,6 +1017,10 @@
   "pico-mountain": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "pine-knob-snowboard": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "pizol": {
    "country": "CH",
@@ -1133,6 +1161,10 @@
   "snow-summit": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "snow-valley": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "snow-valley-mountain": {
    "country": "US",
@@ -1298,6 +1330,10 @@
    "source": "https://tellurideskiresort.com/safety/",
    "checked": "2026-11-23"
   },
+  "tenney-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "three-summits": {
    "country": "US",
    "checked": "2026-11-23"
@@ -1321,6 +1357,10 @@
   "timberline-lodge": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "titus-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "touristique-stoneham": {
    "country": "CA",

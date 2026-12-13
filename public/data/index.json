@@ -105,6 +105,27 @@
   ]
  },
  {
+  "id": "alpine-valley-michigan",
+  "name": "Alpine Valley",
+  "region": "Michigan, USA",
+  "tz": "America/Detroit",
+  "lat": 42.65495,
+  "lon": -83.52779,
+  "baseLat": 42.65301,
+  "baseLon": -83.52357,
+  "top": 368,
+  "base": 294,
+  "trails": 20,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 187094,
+  "checked": false,
+  "ext": [
+   1624,
+   1414
+  ]
+ },
+ {
   "id": "alta",
   "name": "Alta",
   "region": "Utah, USA",
@@ -465,6 +486,27 @@
   ]
  },
  {
+  "id": "belle-neige",
+  "name": "Belle Neige",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 46.00234,
+  "lon": -74.22336,
+  "baseLat": 46.0014,
+  "baseLon": -74.21643,
+  "top": 458,
+  "base": 331,
+  "trails": 19,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 195206,
+  "checked": false,
+  "ext": [
+   1512,
+   1512
+  ]
+ },
+ {
   "id": "belleayre-mountain-center",
   "name": "Belleayre Mountain Ski Center",
   "region": "New York, USA",
@@ -589,6 +631,27 @@
   "ext": [
    5656,
    5628
+  ]
+ },
+ {
+  "id": "black-mountain",
+  "name": "Black Mountain",
+  "region": "New Hampshire, USA",
+  "tz": "America/New_York",
+  "lat": 44.18046,
+  "lon": -71.168,
+  "baseLat": 44.16655,
+  "baseLon": -71.16539,
+  "top": 749,
+  "base": 380,
+  "trails": 65,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 269027,
+  "checked": false,
+  "ext": [
+   1652,
+   2548
   ]
  },
  {
@@ -1136,6 +1199,27 @@
   "ext": [
    2324,
    1932
+  ]
+ },
+ {
+  "id": "chantecler",
+  "name": "Ski Chantecler",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 45.95451,
+  "lon": -74.17369,
+  "baseLat": 45.96132,
+  "baseLon": -74.17163,
+  "top": 458,
+  "base": 274,
+  "trails": 25,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 194944,
+  "checked": false,
+  "ext": [
+   1652,
+   1834
   ]
  },
  {
@@ -1917,6 +2001,27 @@
   "ext": [
    4354,
    3514
+  ]
+ },
+ {
+  "id": "king-pine",
+  "name": "King Pine",
+  "region": "New Hampshire, USA",
+  "tz": "America/New_York",
+  "lat": 43.87288,
+  "lon": -71.09112,
+  "baseLat": 43.87297,
+  "baseLon": -71.08699,
+  "top": 242,
+  "base": 143,
+  "trails": 17,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 180948,
+  "checked": false,
+  "ext": [
+   1526,
+   2002
   ]
  },
  {
@@ -2806,6 +2911,27 @@
   ]
  },
  {
+  "id": "mt-holly-snowboard",
+  "name": "Mt. Holly Ski & Snowboard",
+  "region": "Michigan, USA",
+  "tz": "America/Detroit",
+  "lat": 42.82696,
+  "lon": -83.56719,
+  "baseLat": 42.82836,
+  "baseLon": -83.56236,
+  "top": 379,
+  "base": 297,
+  "trails": 14,
+  "lifts": 15,
+  "zones": true,
+  "bytes": 208702,
+  "checked": false,
+  "ext": [
+   1484,
+   1526
+  ]
+ },
+ {
   "id": "mt-hood-meadows",
   "name": "Mt. Hood Meadows",
   "region": "Oregon, USA",
@@ -3164,6 +3290,27 @@
   "ext": [
    2268,
    3472
+  ]
+ },
+ {
+  "id": "pine-knob-snowboard",
+  "name": "Pine Knob Ski & Snowboard",
+  "region": "Michigan, USA",
+  "tz": "America/Detroit",
+  "lat": 42.74335,
+  "lon": -83.36941,
+  "baseLat": 42.74357,
+  "baseLon": -83.3632,
+  "top": 392,
+  "base": 314,
+  "trails": 13,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 194575,
+  "checked": false,
+  "ext": [
+   1568,
+   1344
   ]
  },
  {
@@ -3674,6 +3821,27 @@
   ]
  },
  {
+  "id": "snow-valley",
+  "name": "Snow Valley",
+  "region": "Ontario, Canada",
+  "tz": "America/Toronto",
+  "lat": 44.40991,
+  "lon": -79.78579,
+  "baseLat": 44.41089,
+  "baseLon": -79.79361,
+  "top": 322,
+  "base": 236,
+  "trails": 17,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 229135,
+  "checked": false,
+  "ext": [
+   1666,
+   1610
+  ]
+ },
+ {
   "id": "snow-valley-mountain",
   "name": "Snow Valley Mountain",
   "region": "California, USA",
@@ -4181,6 +4349,27 @@
   ]
  },
  {
+  "id": "tenney-mountain",
+  "name": "Tenney Mountain",
+  "region": "New Hampshire, USA",
+  "tz": "America/New_York",
+  "lat": 43.73853,
+  "lon": -71.78319,
+  "baseLat": 43.74661,
+  "baseLon": -71.76469,
+  "top": 653,
+  "base": 262,
+  "trails": 52,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 358529,
+  "checked": false,
+  "ext": [
+   2898,
+   2072
+  ]
+ },
+ {
   "id": "three-summits",
   "name": "Three Summits",
   "region": "Washington, USA",
@@ -4241,6 +4430,27 @@
   "ext": [
    5096,
    8764
+  ]
+ },
+ {
+  "id": "titus-mountain",
+  "name": "Titus Mountain",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 44.74134,
+  "lon": -74.23546,
+  "baseLat": 44.76319,
+  "baseLon": -74.23477,
+  "top": 608,
+  "base": 320,
+  "trails": 46,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 368859,
+  "checked": false,
+  "ext": [
+   1946,
+   3864
   ]
  },
  {

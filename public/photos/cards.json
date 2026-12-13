@@ -24,6 +24,11 @@
   "runs": 36,
   "lifts": 6
  },
+ "alpine-valley-michigan": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 10
+ },
  "alta": {
   "made": "2026-11-25",
   "runs": 143,
@@ -109,6 +114,11 @@
   "runs": 11,
   "lifts": 8
  },
+ "belle-neige": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 4
+ },
  "belleayre-mountain-center": {
   "made": "2026-11-25",
   "runs": 51,
@@ -138,6 +148,11 @@
   "made": "2026-11-25",
   "runs": 106,
   "lifts": 16
+ },
+ "black-mountain": {
+  "made": "2026-12-13",
+  "runs": 65,
+  "lifts": 5
  },
  "blue-mountain-ontario": {
   "made": "2026-11-25",
@@ -268,6 +283,11 @@
   "made": "2026-11-25",
   "runs": 46,
   "lifts": 7
+ },
+ "chantecler": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 3
  },
  "china-peak-mountain": {
   "made": "2026-11-25",
@@ -452,6 +472,11 @@
  "kimberley-alpine": {
   "made": "2026-11-25",
   "runs": 62,
+  "lifts": 5
+ },
+ "king-pine": {
+  "made": "2026-12-13",
+  "runs": 17,
   "lifts": 5
  },
  "kirkwood-mountain": {
@@ -664,6 +689,11 @@
   "runs": 21,
   "lifts": 12
  },
+ "mt-holly-snowboard": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 15
+ },
  "mt-hood-meadows": {
   "made": "2026-11-25",
   "runs": 126,
@@ -748,6 +778,11 @@
   "made": "2026-11-25",
   "runs": 57,
   "lifts": 7
+ },
+ "pine-knob-snowboard": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 12
  },
  "pizol": {
   "made": "2026-11-25",
@@ -869,6 +904,11 @@
   "runs": 30,
   "lifts": 15
  },
+ "snow-valley": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 8
+ },
  "snow-valley-mountain": {
   "made": "2026-11-25",
   "runs": 28,
@@ -989,6 +1029,11 @@
   "runs": 139,
   "lifts": 19
  },
+ "tenney-mountain": {
+  "made": "2026-12-13",
+  "runs": 52,
+  "lifts": 4
+ },
  "three-summits": {
   "made": "2026-11-25",
   "runs": 72,
@@ -1003,6 +1048,11 @@
   "made": "2026-11-25",
   "runs": 51,
   "lifts": 12
+ },
+ "titus-mountain": {
+  "made": "2026-12-13",
+  "runs": 46,
+  "lifts": 9
  },
  "touristique-stoneham": {
   "made": "2026-11-25",
