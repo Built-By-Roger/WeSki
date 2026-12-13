@@ -13,7 +13,7 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 
 | | iPhone | Android |
 | --- | --- | --- |
-| App builds on every merge | yes, to TestFlight | yes, a test file; the Play Store file once the upload key exists |
+| App builds on every published release | yes, to TestFlight | yes, a test file; the Play Store file once the upload key exists |
 | Buying passes | Apple in-app purchases (not yet tried on a real iPhone) | Google Play billing, built 2026-12-01 (not yet tried on a real phone; needs step 7 below) |
 | Restore purchases, manage subscription | yes | yes |
 | Delete my account in the app | yes | yes (same screen) |
@@ -254,8 +254,8 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
 8. **Automatic uploads (optional, after the first file is in Internal testing by hand).** Reuse the service account from
    step 7.3 and also give it "Release apps to testing tracks" for SkiWithMe in the Play Console. In the same Google Cloud
    page add a second JSON key; in GitHub → Settings → Environments → `production` add an environment **secret** named
-   `PLAY_SERVICE_ACCOUNT_JSON` with the whole contents of that file, then delete the file. From then on every merge to
-   main (not pull requests, not hand runs) whose build also starts on the emulated phone sends the file to Internal
+   `PLAY_SERVICE_ACCOUNT_JSON` with the whole contents of that file, then delete the file. From then on every
+   published release (not pull requests, not hand runs) whose build also starts on the emulated phone sends the file to Internal
    testing by itself, as a draft release you press Roll out on. While the app is still a draft on Play, Google only
    accepts drafts. After Google's first review, add a repository variable (Settings → Secrets and variables → Actions →
    Variables) `PLAY_RELEASE_STATUS` = `completed` so releases go out without the extra tap. Remove the secret to stop.

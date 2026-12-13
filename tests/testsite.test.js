@@ -32,6 +32,7 @@ function setup(over = {}, answers = {}) {
     },
   });
   const env = {
+    ASSETS: { fetch: async (r) => new Response(`own ${new URL(r.url).pathname}`) },
     ACCOUNTS: store('ACCOUNTS'), GROUPS: store('GROUPS'), RESORTLOG: store('RESORTLOG'), MAPS, ...site.vars,
     TEST_EMAILS: 'Tester@Example.com, two@example.com', RESEND_API_KEY: 're_x', PADDLE_WEBHOOK_SECRET: 'whsec', PADDLE_API_KEY: 'pdl_sdbx_apikey_x', ...over,
   };
@@ -44,6 +45,14 @@ const asked = (f) => f.mock.calls.map((c) => String(c[0]?.url || c[0]));
 afterEach(() => vi.unstubAllGlobals());
 
 describe('the test site\'s settings', () => {
+  it('photos, app icons and Forecast data are packed with it, and the Worker still answers every request (#433)', () => {
+    expect(site.assets).toEqual({ directory: '.build/site', binding: 'ASSETS', run_worker_first: true });
+    const pack = readFileSync('tools/preview/deploy.mjs', 'utf8');
+    expect(pack).toContain("const out = 'tools/preview/.build';");
+    expect(pack).toContain("files.filter((p) => /^(photos|forecast|icons)\\//.test(relative('dist', p)))");
+    expect(pack).toMatch(/for \(const p of big\) \{\n {2}const to = join\(out, 'site', relative\('dist', p\)\);\n.*\n {2}copyFileSync\(p, to\);/);
+  });
+
   it('its stores are its own, not the live app\'s', () => {
     expect(site.name).not.toBe(live.name);
     for (const b of site.durable_objects.bindings) {
@@ -161,11 +170,10 @@ describe('which server answers', () => {
     expect(await setup({}, { groupTry: true, info: {}, fetch: socket }).call('/api/groups/ABCDEF/ws', { headers: { upgrade: 'websocket' } })).toBe(socket);
   });
 
-  it('app icons and photos: the live site', async () => {
+  it('photos, app icons and Forecast data: its own copies, so a mountain that is merged but not released has its picture (#433)', async () => {
     const f = outside();
-    await setup().call('/icons/icon-192.png');
-    await setup().call('/photos/stowe.jpg');
-    expect(asked(f)).toEqual(['https://skiwithme.builtbyroger.app/icons/icon-192.png', 'https://skiwithme.builtbyroger.app/photos/stowe.jpg']);
+    for (const path of ['/icons/icon-192.png', '/photos/new-mountain.jpg', '/forecast/catalog-index.json']) expect(await (await setup().call(path)).text()).toBe(`own ${path}`);
+    expect(f).not.toHaveBeenCalled();
   });
 
   it('creating a group needs a pass', async () => {

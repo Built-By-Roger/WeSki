@@ -21,7 +21,7 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    environment: production   # its secrets are only given to runs on main (#324)
+    environment: production   # its secrets are only given to runs on main and on v* tags (#324)
     timeout-minutes: 10
     steps:
       - uses: actions/setup-java@v6

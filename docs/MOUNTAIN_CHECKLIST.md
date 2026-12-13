@@ -99,7 +99,8 @@ the score card in `tools/cards/<id>.md` says which items still need a person. Se
 ### 8. Release
 - [ ] `npm test` passes (it loads every built map).
 - [ ] The offline download size is reasonable.
-- [ ] Pushed, the deploy succeeded, and the live site serves the new mountain.
+- [ ] Merged, and the test site shows the new mountain.
+- [ ] Released ("Publishing a release" in `DEVELOPMENT_PROCESS.md`), and the live site serves it.
 - [ ] Its row added to "Where each mountain stands" below, and `CLAUDE.md` updated.
 
 ## Where each mountain stands (2026-11-18)
