@@ -288,7 +288,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -478,7 +478,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -583,7 +583,7 @@
   "trails": 26,
   "lifts": 6,
   "zones": true,
-  "bytes": 257312,
+  "bytes": 222709,
   "checked": false,
   "ext": [
    1694,
@@ -688,7 +688,7 @@
   "trails": 15,
   "lifts": 6,
   "zones": true,
-  "bytes": 222356,
+  "bytes": 190169,
   "checked": false,
   "ext": [
    1932,
@@ -941,7 +941,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -983,7 +983,7 @@
   "trails": 19,
   "lifts": 4,
   "zones": false,
-  "bytes": 205813,
+  "bytes": 173446,
   "checked": false,
   "ext": [
    1638,
@@ -1361,7 +1361,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1382,11 +1382,32 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
    2338
+  ]
+ },
+ {
+  "id": "caberfae-peaks",
+  "name": "Caberfae Peaks",
+  "region": "Michigan, USA",
+  "tz": "America/Detroit",
+  "lat": 44.2377,
+  "lon": -85.71772,
+  "baseLat": 44.24294,
+  "baseLon": -85.7208,
+  "top": 467,
+  "base": 357,
+  "trails": 26,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 174716,
+  "checked": false,
+  "ext": [
+   1498,
+   1806
   ]
  },
  {
@@ -1424,11 +1445,32 @@
   "trails": 11,
   "lifts": 7,
   "zones": false,
-  "bytes": 176414,
+  "bytes": 150314,
   "checked": false,
   "ext": [
    1372,
    1232
+  ]
+ },
+ {
+  "id": "canaan-valley-west-virginia-231b2f",
+  "name": "Canaan Valley",
+  "region": "West Virginia, USA",
+  "tz": "America/New_York",
+  "lat": 38.99947,
+  "lon": -79.43463,
+  "baseLat": 39.00878,
+  "baseLon": -79.44183,
+  "top": 1303,
+  "base": 1046,
+  "trails": 40,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 293570,
+  "checked": false,
+  "ext": [
+   2282,
+   2352
   ]
  },
  {
@@ -1959,6 +2001,27 @@
   ]
  },
  {
+  "id": "du-mont-gleason",
+  "name": "Station du Mont Gleason",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 45.92674,
+  "lon": -71.95096,
+  "baseLat": 45.92986,
+  "baseLon": -71.96273,
+  "top": 347,
+  "base": 158,
+  "trails": 17,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 180628,
+  "checked": false,
+  "ext": [
+   1932,
+   1890
+  ]
+ },
+ {
   "id": "echo-valley-washington",
   "name": "Echo Valley",
   "region": "Washington, USA",
@@ -2267,7 +2330,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -2331,7 +2394,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -2360,6 +2423,27 @@
   ]
  },
  {
+  "id": "hickory-center",
+  "name": "Hickory Ski Center",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 43.46691,
+  "lon": -73.81228,
+  "baseLat": 43.47573,
+  "baseLon": -73.81631,
+  "top": 540,
+  "base": 207,
+  "trails": 15,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 179390,
+  "checked": false,
+  "ext": [
+   1918,
+   1890
+  ]
+ },
+ {
   "id": "hidden-valley-missouri",
   "name": "Hidden Valley",
   "region": "Missouri, USA",
@@ -2373,7 +2457,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -2415,7 +2499,7 @@
   "trails": 21,
   "lifts": 5,
   "zones": false,
-  "bytes": 217527,
+  "bytes": 184044,
   "checked": false,
   "ext": [
    1820,
@@ -2499,7 +2583,7 @@
   "trails": 25,
   "lifts": 7,
   "zones": true,
-  "bytes": 233401,
+  "bytes": 204693,
   "checked": false,
   "ext": [
    1596,
@@ -2837,7 +2921,7 @@
   "trails": 35,
   "lifts": 8,
   "zones": false,
-  "bytes": 352722,
+  "bytes": 307168,
   "checked": false,
   "ext": [
    2184,
@@ -3492,7 +3576,7 @@
   "trails": 42,
   "lifts": 7,
   "zones": true,
-  "bytes": 400625,
+  "bytes": 356665,
   "checked": false,
   "ext": [
    2492,
@@ -3513,7 +3597,7 @@
   "trails": 25,
   "lifts": 5,
   "zones": true,
-  "bytes": 235022,
+  "bytes": 200553,
   "checked": false,
   "ext": [
    1498,
@@ -3639,7 +3723,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -3702,7 +3786,7 @@
   "trails": 32,
   "lifts": 5,
   "zones": true,
-  "bytes": 327010,
+  "bytes": 289760,
   "checked": false,
   "ext": [
    1932,
@@ -3828,7 +3912,7 @@
   "trails": 16,
   "lifts": 6,
   "zones": false,
-  "bytes": 182566,
+  "bytes": 153528,
   "checked": false,
   "ext": [
    1274,
@@ -4378,7 +4462,7 @@
   "trails": 13,
   "lifts": 4,
   "zones": true,
-  "bytes": 178715,
+  "bytes": 150565,
   "checked": false,
   "ext": [
    1456,
@@ -4399,7 +4483,7 @@
   "trails": 35,
   "lifts": 6,
   "zones": false,
-  "bytes": 348929,
+  "bytes": 304303,
   "checked": false,
   "ext": [
    1918,
@@ -4468,6 +4552,27 @@
   "ext": [
    5796,
    4970
+  ]
+ },
+ {
+  "id": "paoli-peaks",
+  "name": "Paoli Peaks",
+  "region": "Indiana, USA",
+  "tz": "America/Indiana/Indianapolis",
+  "lat": 38.5553,
+  "lon": -86.51153,
+  "baseLat": 38.55757,
+  "baseLon": -86.50737,
+  "top": 251,
+  "base": 165,
+  "trails": 14,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 141020,
+  "checked": false,
+  "ext": [
+   1470,
+   1652
   ]
  },
  {
@@ -4653,7 +4758,7 @@
   "trails": 33,
   "lifts": 2,
   "zones": false,
-  "bytes": 295015,
+  "bytes": 253019,
   "checked": false,
   "ext": [
    1946,
@@ -4674,7 +4779,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -5011,7 +5116,7 @@
   "trails": 25,
   "lifts": 3,
   "zones": false,
-  "bytes": 249000,
+  "bytes": 214577,
   "checked": false,
   "ext": [
    1792,
@@ -5037,6 +5142,27 @@
   "ext": [
    2520,
    2758
+  ]
+ },
+ {
+  "id": "schuss-mountain",
+  "name": "Schuss Mountain",
+  "region": "Michigan, USA",
+  "tz": "America/Detroit",
+  "lat": 44.94221,
+  "lon": -85.13816,
+  "baseLat": 44.94703,
+  "baseLon": -85.13233,
+  "top": 356,
+  "base": 253,
+  "trails": 36,
+  "lifts": 8,
+  "zones": true,
+  "bytes": 223012,
+  "checked": false,
+  "ext": [
+   1554,
+   1806
   ]
  },
  {
@@ -5095,7 +5221,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -5210,6 +5336,27 @@
   ]
  },
  {
+  "id": "sir-sam-s",
+  "name": "Sir Sam's",
+  "region": "Ontario, Canada",
+  "tz": "America/Toronto",
+  "lat": 45.1263,
+  "lon": -78.48618,
+  "baseLat": 45.12965,
+  "baseLon": -78.48365,
+  "top": 441,
+  "base": 360,
+  "trails": 11,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 154310,
+  "checked": false,
+  "ext": [
+   1778,
+   1358
+  ]
+ },
+ {
   "id": "ski-sundown",
   "name": "Ski Sundown",
   "region": "Connecticut, USA",
@@ -5312,6 +5459,27 @@
   "ext": [
    2870,
    2604
+  ]
+ },
+ {
+  "id": "snow-ridge",
+  "name": "Snow Ridge",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 43.6407,
+  "lon": -75.42876,
+  "baseLat": 43.6407,
+  "baseLon": -75.42146,
+  "top": 537,
+  "base": 404,
+  "trails": 32,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 217588,
+  "checked": false,
+  "ext": [
+   1568,
+   2170
   ]
  },
  {
@@ -5518,7 +5686,7 @@
   "trails": 35,
   "lifts": 6,
   "zones": true,
-  "bytes": 280869,
+  "bytes": 243470,
   "checked": false,
   "ext": [
    2058,
@@ -6045,7 +6213,7 @@
   "trails": 16,
   "lifts": 6,
   "zones": true,
-  "bytes": 182827,
+  "bytes": 149960,
   "checked": false,
   "ext": [
    1694,
@@ -6319,7 +6487,7 @@
   "trails": 23,
   "lifts": 3,
   "zones": true,
-  "bytes": 283689,
+  "bytes": 254590,
   "checked": false,
   "ext": [
    1484,
@@ -6340,7 +6508,7 @@
   "trails": 19,
   "lifts": 3,
   "zones": false,
-  "bytes": 162380,
+  "bytes": 134622,
   "checked": false,
   "ext": [
    1246,
@@ -6424,7 +6592,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -6788,6 +6956,27 @@
   "ext": [
    1400,
    1414
+  ]
+ },
+ {
+  "id": "yawgoo-valley",
+  "name": "Yawgoo Valley",
+  "region": "Rhode Island, USA",
+  "tz": "America/New_York",
+  "lat": 41.51661,
+  "lon": -71.53269,
+  "baseLat": 41.51731,
+  "baseLon": -71.52723,
+  "top": 89,
+  "base": 35,
+  "trails": 10,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 137338,
+  "checked": false,
+  "ext": [
+   1372,
+   1176
   ]
  },
  {
