@@ -1,0 +1,37 @@
+{
+ "id": "thaler-hohe",
+ "name": "Thaler Höhe",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "relation/9265430",
+ "include_ways": [
+  50585897,
+  50585899,
+  666513418,
+  666513419
+ ],
+ "osm_bbox": [
+  10.1047,
+  47.5741,
+  10.1216,
+  47.5901
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f49374161631a86dc10c4f731530f9d86c16118a",
+  "cc": "DE",
+  "runs": 9,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "14472",
+  "web": "https://www.thaler-hoehe.de/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

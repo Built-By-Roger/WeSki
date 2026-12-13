@@ -1,0 +1,44 @@
+{
+ "id": "hochkar",
+ "name": "Hochkar",
+ "region": "Lower Austria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/340480816",
+ "include_ways": [
+  15943687,
+  15943690,
+  15943691,
+  15943692,
+  15943694,
+  15943696,
+  15943697,
+  135169694,
+  207559812
+ ],
+ "osm_bbox": [
+  14.9011,
+  47.7071,
+  14.9351,
+  47.7265
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "16766c0a18951eaee26a3bb22c6494ceb9d198de",
+  "cc": "AT",
+  "runs": 48,
+  "lifts": 9,
+  "rated": 0.938,
+  "skimap": null,
+  "web": "https://www.hochkar.com/"
+ },
+ "area_name": "Hochkar",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
