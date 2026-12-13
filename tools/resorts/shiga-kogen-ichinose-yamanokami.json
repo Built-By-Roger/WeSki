@@ -1,0 +1,37 @@
+{
+ "id": "shiga-kogen-ichinose-yamanokami",
+ "name": "志賀高原 一の瀬山の神スキー場, Shiga Kogen Ichinose Yamanokami",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937384806",
+ "include_ways": [
+  309503823
+ ],
+ "osm_bbox": [
+  138.5009,
+  36.738,
+  138.5186,
+  36.7487
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "956c33e76089572ee7dfbfb95182522955b97b2e",
+  "cc": "JP",
+  "runs": 5,
+  "lifts": 1,
+  "rated": 0.8,
+  "skimap": "1651",
+  "web": "https://www.shigakogen.gr.jp/"
+ },
+ "area_name": "志賀高原 一の瀬山の神スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them); 2 dead-end runs"
+}

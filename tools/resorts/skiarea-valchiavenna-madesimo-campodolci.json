@@ -1,0 +1,47 @@
+{
+ "id": "skiarea-valchiavenna-madesimo-campodolci",
+ "name": "Skiarea Valchiavenna Madesimo/Campodolcino",
+ "region": "Sondrio, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/3498299",
+ "include_ways": [
+  128172363,
+  164733609,
+  232206577,
+  232206578,
+  232206579,
+  232206584,
+  232206585,
+  232206586,
+  301587177,
+  322975429,
+  373390766,
+  373390768,
+  554559097
+ ],
+ "osm_bbox": [
+  9.3442,
+  46.407,
+  9.4271,
+  46.4487
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "3fe9a6b2c3b2fddc054259af7b561d7d91f7b9f0",
+  "cc": "IT",
+  "runs": 71,
+  "lifts": 13,
+  "rated": 0.986,
+  "skimap": "2478",
+  "web": "https://www.skiareavalchiavenna.it/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "lifts 10 of OpenSkiMap's 13; only 10 of the 13 lifts OpenSkiMap assigns are on the map; 7 runs no lift reaches"
+}

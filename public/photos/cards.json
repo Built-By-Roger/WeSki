@@ -3189,6 +3189,11 @@
   "runs": 19,
   "lifts": 2
  },
+ "resort-hebei-d6b4a4": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 4
+ },
  "resort-heilongjiang-c1de4b": {
   "made": "2026-12-13",
   "runs": 14,
@@ -4253,6 +4258,11 @@
   "made": "2026-12-13",
   "runs": 80,
   "lifts": 39
+ },
+ "tschiertschen": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 5
  },
  "tussey-mountain": {
   "made": "2026-12-13",

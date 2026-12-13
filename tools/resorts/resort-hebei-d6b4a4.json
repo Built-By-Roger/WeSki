@@ -1,0 +1,39 @@
+{
+ "id": "resort-hebei-d6b4a4",
+ "name": "多乐美地度假山庄&滑雪场",
+ "region": "Hebei, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/533580382",
+ "include_ways": [
+  483984039,
+  483984040,
+  483984041,
+  1353602403
+ ],
+ "osm_bbox": [
+  115.3598,
+  40.8236,
+  115.3851,
+  40.8439
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d6b4a47a75a13abea43483a86081eca8523b2208",
+  "cc": "CN",
+  "runs": 9,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "15217",
+  "web": "https://www.saibeiski.com/"
+ },
+ "area_name": "多乐美地度假山庄&滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -842,7 +842,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1290,7 +1290,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2163,7 +2163,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2821,7 +2821,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2842,7 +2842,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -5710,7 +5710,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -5967,7 +5967,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -6375,7 +6375,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -10442,7 +10442,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -13030,7 +13030,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -13636,6 +13636,28 @@
   "ext": [
    2884,
    2366
+  ]
+ },
+ {
+  "id": "resort-hebei-d6b4a4",
+  "name": "\u591a\u4e50\u7f8e\u5730\u5ea6\u5047\u5c71\u5e84&\u6ed1\u96ea\u573a",
+  "region": "Hebei, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.82929,
+  "lon": 115.36688,
+  "baseLat": 40.83833,
+  "baseLon": 115.37851,
+  "top": 1972,
+  "base": 1660,
+  "trails": 9,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 187294,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2184,
+   2254
   ]
  },
  {
@@ -14924,7 +14946,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -18211,6 +18233,27 @@
   ]
  },
  {
+  "id": "tschiertschen",
+  "name": "Tschiertschen",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.79619,
+  "lon": 9.5841,
+  "baseLat": 46.8152,
+  "baseLon": 9.60723,
+  "top": 2378,
+  "base": 1356,
+  "trails": 15,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 639295,
+  "checked": false,
+  "ext": [
+   3822,
+   4522
+  ]
+ },
+ {
   "id": "tussey-mountain",
   "name": "Tussey Mountain",
   "region": "Pennsylvania, USA",
@@ -18892,7 +18935,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
