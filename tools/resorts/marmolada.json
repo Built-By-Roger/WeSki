@@ -1,0 +1,40 @@
+{
+ "id": "marmolada",
+ "name": "Marmolada",
+ "region": "Belluno, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/13798381",
+ "include_ways": [
+  24310341,
+  28461156,
+  32548266,
+  32548267,
+  48832839
+ ],
+ "osm_bbox": [
+  11.8515,
+  46.4171,
+  11.9414,
+  46.4712
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "a848fe66f4aa22f54b96871f9b731c037c04a43f",
+  "cc": "IT",
+  "runs": 22,
+  "lifts": 5,
+  "rated": 0.909,
+  "skimap": "13093",
+  "web": "https://www.visitmarmolada.com/"
+ },
+ "area_name": "Marmolada",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

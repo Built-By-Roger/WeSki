@@ -1,0 +1,54 @@
+{
+ "id": "lienzer-bergbahnen",
+ "name": "Lienzer Bergbahnen",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/10938166",
+ "include_ways": [
+  3998672,
+  19803223,
+  19803224,
+  19844106,
+  19844107,
+  161113452,
+  234352406,
+  295470072
+ ],
+ "osm_bbox": [
+  12.7002,
+  46.8107,
+  12.816,
+  46.8818
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "90012468db553ab22f972280531633ec1ca8a948",
+  "cc": "AT",
+  "runs": 46,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Lienzer Bergbahnen",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Hochstein 2",
+  "Schlossbergbahn",
+  "Taxermoos"
+ ],
+ "isolated_notes": {
+  "Hochstein 2": "rule: not joined to the rest of the lifts on the map",
+  "Schlossbergbahn": "rule: not joined to the rest of the lifts on the map",
+  "Taxermoos": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "overlaps lienz-zettersfeld (8 shared lifts): two maps of one place; lifts not joined to the rest of the map (isolated by rule): Hochstein 2, Schlossbergbahn"
+}

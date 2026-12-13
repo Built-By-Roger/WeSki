@@ -1,0 +1,60 @@
+{
+ "id": "valberg",
+ "name": "Domaine skiable Valberg",
+ "region": "Alpes-Maritimes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/368787406",
+ "include_ways": [
+  229923772,
+  240501989,
+  240501990,
+  240502011,
+  240502170,
+  278725674,
+  278725678,
+  278725688,
+  278725689,
+  278725690,
+  278725701,
+  278725703,
+  279003819,
+  279003823,
+  279003826,
+  279003852,
+  319787287,
+  319787288,
+  319787360,
+  319787779,
+  732439593,
+  732439594,
+  744174869,
+  1035869260,
+  1035869265
+ ],
+ "osm_bbox": [
+  6.917,
+  44.0472,
+  6.9896,
+  44.11
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "fc29dc943652ee283066ab19aa9eb0a74e5ef8e9",
+  "cc": "FR",
+  "runs": 97,
+  "lifts": 25,
+  "rated": 0.99,
+  "skimap": "703",
+  "web": "https://www.valberg.com"
+ },
+ "area_name": "Domaine skiable Valberg",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

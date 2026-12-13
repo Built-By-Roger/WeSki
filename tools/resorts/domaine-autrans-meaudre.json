@@ -1,0 +1,68 @@
+{
+ "id": "domaine-autrans-meaudre",
+ "name": "Domaine Autrans - Méaudre",
+ "region": "Isère, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/17273806",
+ "include_ways": [
+  31053752,
+  31053753,
+  31056579,
+  88664789,
+  92217878,
+  93272061,
+  93272063,
+  128191223,
+  128191243,
+  128191266,
+  181562115,
+  211245838,
+  331209853,
+  1027049799
+ ],
+ "osm_bbox": [
+  5.4882,
+  45.1142,
+  5.5987,
+  45.242
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "129041f019963cfb3767c5e96eede6bfa14de6be",
+  "cc": "FR",
+  "runs": 47,
+  "lifts": 14,
+  "rated": 1.0,
+  "skimap": "715",
+  "web": "https://station.autrans-meaudre.fr/"
+ },
+ "area_name": "Domaine Autrans - Méaudre",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Baby",
+  "Crêtes",
+  "Grand Poya",
+  "Grande Brèche 1",
+  "Grande Brèche 2",
+  "Mortier",
+  "Quoi"
+ ],
+ "isolated_notes": {
+  "Baby": "rule: not joined to the rest of the lifts on the map",
+  "Crêtes": "rule: not joined to the rest of the lifts on the map",
+  "Grand Poya": "rule: not joined to the rest of the lifts on the map",
+  "Grande Brèche 1": "rule: not joined to the rest of the lifts on the map",
+  "Grande Brèche 2": "rule: not joined to the rest of the lifts on the map",
+  "Mortier": "rule: not joined to the rest of the lifts on the map",
+  "Quoi": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 17 of 51 run pieces reachable from a lift; 4 runs no lift reaches; lifts not joined to the rest of the map (isolated by rule): Quoi"
+}

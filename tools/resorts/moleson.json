@@ -1,0 +1,54 @@
+{
+ "id": "moleson",
+ "name": "Moléson",
+ "region": "Fribourg, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9358658",
+ "include_ways": [
+  61458881,
+  70463114,
+  175985252,
+  175985253,
+  328465298,
+  968039903,
+  1040073415,
+  1040073416,
+  1040073417,
+  1216805402
+ ],
+ "osm_bbox": [
+  7.0008,
+  46.5446,
+  7.0423,
+  46.5652
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "29034ce295ebfee69385df760fb334123e724fe0",
+  "cc": "CH",
+  "runs": 10,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "3112",
+  "web": "https://www.moleson.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet",
+  "Moléson-Village",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Moléson-Village": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts 6 of OpenSkiMap's 10; only 6 of the 10 lifts OpenSkiMap assigns are on the map"
+}

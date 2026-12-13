@@ -1,0 +1,55 @@
+{
+ "id": "wurzeralm",
+ "name": "Wurzeralm",
+ "region": "Upper Austria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/335647554",
+ "include_ways": [
+  8102503,
+  22945240,
+  22945297,
+  22945379,
+  22945636,
+  50906661,
+  50906662,
+  50906663,
+  50906664,
+  50906665,
+  50906666,
+  50906667,
+  204621462,
+  855347847,
+  855347848,
+  1182207976,
+  1221557364,
+  1338648870,
+  1359323219
+ ],
+ "osm_bbox": [
+  14.2479,
+  47.6231,
+  14.3256,
+  47.6559
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "27209349e8b427e3a4a93cd1022e3a392cb08c18",
+  "cc": "AT",
+  "runs": 65,
+  "lifts": 19,
+  "rated": 1.0,
+  "skimap": "2579",
+  "web": "https://skisport.com/wurzeralm/de"
+ },
+ "area_name": "Wurzeralm",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "lifts 8 of OpenSkiMap's 19; only 8 of the 19 lifts OpenSkiMap assigns are on the map"
+}

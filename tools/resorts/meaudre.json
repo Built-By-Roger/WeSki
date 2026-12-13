@@ -1,0 +1,43 @@
+{
+ "id": "meaudre",
+ "name": "Méaudre",
+ "region": "Isère, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/999478349",
+ "include_ways": [
+  93272061,
+  93272063,
+  128191223,
+  128191243,
+  128191266,
+  181562115,
+  211245838
+ ],
+ "osm_bbox": [
+  5.4882,
+  45.1142,
+  5.5263,
+  45.1326
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "9e5e96e84cf42e0b3f8cc21f938ffe3ce5239fc9",
+  "cc": "FR",
+  "runs": 15,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "734",
+  "web": "https://autrans-meaudre.com"
+ },
+ "area_name": "Méaudre",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 17 of 19 run pieces reachable from a lift; 2 runs no lift reaches"
+}

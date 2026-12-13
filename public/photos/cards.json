@@ -69,6 +69,11 @@
   "runs": 14,
   "lifts": 3
  },
+ "aillon-margeriaz": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 10
+ },
  "aizu-kogen-daikura": {
   "made": "2026-12-13",
   "runs": 13,
@@ -103,6 +108,11 @@
   "made": "2026-11-25",
   "runs": 135,
   "lifts": 80
+ },
+ "alpe-devero": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 5
  },
  "alpe-lusia": {
   "made": "2026-12-13",
@@ -179,10 +189,20 @@
   "runs": 8,
   "lifts": 4
  },
+ "ankogel-mallnitz": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 6
+ },
  "annaboda-storstenshojde": {
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 5
+ },
+ "antagnod": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 4
  },
  "antelope-butte": {
   "made": "2026-12-13",
@@ -589,6 +609,11 @@
   "runs": 105,
   "lifts": 11
  },
+ "boi-taull": {
+  "made": "2026-12-13",
+  "runs": 41,
+  "lifts": 9
+ },
  "bolton-valley": {
   "made": "2026-11-25",
   "runs": 79,
@@ -744,6 +769,11 @@
   "runs": 79,
   "lifts": 6
  },
+ "brunnalm-st-jakob": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 7
+ },
  "brunni-haggenegg": {
   "made": "2026-12-13",
   "runs": 3,
@@ -768,6 +798,11 @@
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 7
+ },
+ "buchensteinwand-pillersee": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 8
  },
  "buck-hill": {
   "made": "2026-12-13",
@@ -873,6 +908,11 @@
   "made": "2026-12-13",
   "runs": 27,
   "lifts": 15
+ },
+ "cari": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 4
  },
  "cascade-mountain": {
   "made": "2026-11-25",
@@ -1119,6 +1159,11 @@
   "runs": 12,
   "lifts": 3
  },
+ "crevoux": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 5
+ },
  "crotched-mountain-ride": {
   "made": "2026-11-25",
   "runs": 25,
@@ -1234,6 +1279,11 @@
   "runs": 12,
   "lifts": 13
  },
+ "domobianca": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 10
+ },
  "dry-hill": {
   "made": "2026-12-13",
   "runs": 9,
@@ -1334,6 +1384,11 @@
   "runs": 156,
   "lifts": 85
  },
+ "espot": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 6
+ },
  "estacio-d-esqui-baqueira-beret": {
   "made": "2026-12-13",
   "runs": 130,
@@ -1344,10 +1399,25 @@
   "runs": 26,
   "lifts": 13
  },
+ "estacio-de-muntanya-vall-de-nuria": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 7
+ },
+ "estacion-de-esqui-y-montana-de-sierra-ne": {
+  "made": "2026-12-13",
+  "runs": 130,
+  "lifts": 25
+ },
  "estacion-esqui-antillanca": {
   "made": "2026-12-13",
   "runs": 16,
   "lifts": 5
+ },
+ "fageralm": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 6
  },
  "fairmont-hot-springs": {
   "made": "2026-12-13",
@@ -1394,6 +1464,11 @@
   "runs": 0,
   "lifts": 3
  },
+ "figura-praded": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 5
+ },
  "filzmoos-neuberg": {
   "made": "2026-12-13",
   "runs": 12,
@@ -1428,6 +1503,11 @@
   "made": "2026-12-13",
   "runs": 102,
   "lifts": 38
+ },
+ "forni-di-sopra": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 10
  },
  "fox-hill": {
   "made": "2026-12-13",
@@ -1514,10 +1594,20 @@
   "runs": 0,
   "lifts": 6
  },
+ "geikopf": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 8
+ },
  "geilo-viken-5acf20": {
   "made": "2026-12-13",
   "runs": 14,
   "lifts": 9
+ },
+ "gerlitzen-alpe": {
+  "made": "2026-12-13",
+  "runs": 46,
+  "lifts": 20
  },
  "gerlosstein-hainzenberg": {
   "made": "2026-12-13",
@@ -1604,6 +1694,11 @@
   "runs": 11,
   "lifts": 11
  },
+ "grasgehren": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 4
+ },
  "great-divide": {
   "made": "2026-11-25",
   "runs": 125,
@@ -1628,6 +1723,11 @@
   "made": "2026-12-13",
   "runs": 39,
   "lifts": 20
+ },
+ "groeck-speiereck": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 11
  },
  "groer-arber-velky-javor": {
   "made": "2026-12-13",
@@ -2074,6 +2174,11 @@
   "runs": 14,
   "lifts": 4
  },
+ "jaunpass": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
+ },
  "javorinka": {
   "made": "2026-12-13",
   "runs": 0,
@@ -2379,6 +2484,11 @@
   "runs": 34,
   "lifts": 14
  },
+ "la-berra": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "la-clusaz": {
   "made": "2026-12-13",
   "runs": 78,
@@ -2504,6 +2614,11 @@
   "runs": 136,
   "lifts": 69
  },
+ "le-lioran": {
+  "made": "2026-12-13",
+  "runs": 52,
+  "lifts": 19
+ },
  "le-massif": {
   "made": "2026-11-25",
   "runs": 59,
@@ -2573,6 +2688,11 @@
   "made": "2026-12-13",
   "runs": 8,
   "lifts": 4
+ },
+ "les-monts-d-olmes": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 12
  },
  "les-orres": {
   "made": "2026-12-13",
@@ -2689,6 +2809,11 @@
   "runs": 10,
   "lifts": 4
  },
+ "macugnaga-moro": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 5
+ },
  "mad-river-glen": {
   "made": "2026-11-25",
   "runs": 60,
@@ -2768,6 +2893,11 @@
   "made": "2026-12-13",
   "runs": 41,
   "lifts": 3
+ },
+ "marmolada": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 5
  },
  "marmot-basin": {
   "made": "2026-11-25",
@@ -2868,6 +2998,11 @@
   "made": "2026-11-25",
   "runs": 59,
   "lifts": 7
+ },
+ "mitterdorf": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 9
  },
  "miyagi-zao-shichikashuku": {
   "made": "2026-12-13",
@@ -2993,6 +3128,11 @@
   "made": "2026-12-13",
   "runs": 22,
   "lifts": 9
+ },
+ "monte-bondone": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 4
  },
  "montgenevre": {
   "made": "2026-12-13",
@@ -3214,6 +3354,11 @@
   "runs": 24,
   "lifts": 11
  },
+ "mulligan-s-hollow": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 6
+ },
  "muntele-mic": {
   "made": "2026-12-13",
   "runs": 7,
@@ -3278,6 +3423,11 @@
   "made": "2026-12-13",
   "runs": 8,
   "lifts": 5
+ },
+ "nebelhorn": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 7
  },
  "nesfjellet-alpinsenter": {
   "made": "2026-12-13",
@@ -3388,6 +3538,11 @@
   "made": "2026-12-13",
   "runs": 19,
   "lifts": 9
+ },
+ "ofterschwang-gunzesried": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 7
  },
  "oguna-hotaka": {
   "made": "2026-12-13",
@@ -3539,10 +3694,20 @@
   "runs": 25,
   "lifts": 3
  },
+ "passo-stelvio-stilfserjoch": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 8
+ },
  "pats-peak": {
   "made": "2026-11-25",
   "runs": 36,
   "lifts": 11
+ },
+ "patscherkofel": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 6
  },
  "paul-bunyan": {
   "made": "2026-12-13",
@@ -3593,6 +3758,16 @@
   "made": "2026-12-13",
   "runs": 16,
   "lifts": 2
+ },
+ "piancavallo": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 12
+ },
+ "piani-di-bobbio-valtorta-skiarea": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 13
  },
  "pico-mountain": {
   "made": "2026-11-25",
@@ -3709,6 +3884,11 @@
   "runs": 48,
   "lifts": 5
  },
+ "prali": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
+ },
  "pralognan-la-vanoise": {
   "made": "2026-12-13",
   "runs": 24,
@@ -3758,6 +3938,11 @@
   "made": "2026-12-13",
   "runs": 30,
   "lifts": 13
+ },
+ "raggal": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 3
  },
  "ragged": {
   "made": "2026-11-25",
@@ -3934,6 +4119,11 @@
   "runs": 71,
   "lifts": 7
  },
+ "riesneralm-donnersbachwald": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 8
+ },
  "rifflsee": {
   "made": "2026-12-13",
   "runs": 16,
@@ -3953,6 +4143,11 @@
   "made": "2026-12-13",
   "runs": 4,
   "lifts": 7
+ },
+ "rittner-horn-corno-del-renon": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 4
  },
  "rldal-skisenter": {
   "made": "2026-12-13",
@@ -3974,6 +4169,11 @@
   "runs": 44,
   "lifts": 27
  },
+ "rosskopf": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 4
+ },
  "rosswald": {
   "made": "2026-12-13",
   "runs": 4,
@@ -3982,6 +4182,11 @@
  "rotarun": {
   "made": "2026-12-13",
   "runs": 7,
+  "lifts": 2
+ },
+ "rothwald": {
+  "made": "2026-12-13",
+  "runs": 1,
   "lifts": 2
  },
  "roundhill-field": {
@@ -4169,6 +4374,11 @@
   "runs": 36,
   "lifts": 8
  },
+ "schwarzenlifte-eschach": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 14
+ },
  "schwarzsee": {
   "made": "2026-12-13",
   "runs": 10,
@@ -4178,6 +4388,16 @@
   "made": "2026-11-25",
   "runs": 92,
   "lifts": 10
+ },
+ "schwemmalm": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 6
+ },
+ "scopello-alpe-di-mera": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 5
  },
  "scuol-motta-naluns": {
   "made": "2026-12-13",
@@ -4464,6 +4684,11 @@
   "runs": 169,
   "lifts": 80
  },
+ "skiwelt-schoneck": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "sky-tavern": {
   "made": "2026-12-13",
   "runs": 22,
@@ -4633,6 +4858,11 @@
   "made": "2026-12-13",
   "runs": 23,
   "lifts": 12
+ },
+ "sonntag-stein": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 3
  },
  "sorochany": {
   "made": "2026-12-13",
@@ -4959,6 +5189,11 @@
   "runs": 16,
   "lifts": 4
  },
+ "tarvisio-tarvis": {
+  "made": "2026-12-13",
+  "runs": 28,
+  "lifts": 17
+ },
  "tateyama-sanroku": {
   "made": "2026-12-13",
   "runs": 0,
@@ -5174,6 +5409,11 @@
   "runs": 103,
   "lifts": 33
  },
+ "valberg": {
+  "made": "2026-12-13",
+  "runs": 57,
+  "lifts": 25
+ },
  "valcianska-dolina": {
   "made": "2026-12-13",
   "runs": 6,
@@ -5239,6 +5479,11 @@
   "runs": 16,
   "lifts": 12
  },
+ "verena-2000": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 5
+ },
  "veterans-memorial": {
   "made": "2026-12-13",
   "runs": 19,
@@ -5248,6 +5493,11 @@
   "made": "2026-12-13",
   "runs": 8,
   "lifts": 4
+ },
+ "victor-constant": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 2
  },
  "vigo-di-fassa-ciampedie": {
   "made": "2026-12-13",
@@ -5434,10 +5684,20 @@
   "runs": 25,
   "lifts": 10
  },
+ "wiriehorn": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 4
+ },
  "wisp": {
   "made": "2026-11-25",
   "runs": 32,
   "lifts": 12
+ },
+ "wispile-gstaad": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 5
  },
  "wolf-creek": {
   "made": "2026-11-25",
@@ -5538,5 +5798,10 @@
   "made": "2026-12-13",
   "runs": 82,
   "lifts": 55
+ },
+ "zuoz": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 7
  }
 }

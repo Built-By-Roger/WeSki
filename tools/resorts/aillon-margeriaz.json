@@ -1,0 +1,43 @@
+{
+ "id": "aillon-margeriaz",
+ "name": "Aillon-Margériaz",
+ "region": "Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/3922976",
+ "include_ways": [
+  29151092,
+  29151093,
+  29151094,
+  29151095,
+  29151096,
+  29151097,
+  29151098,
+  29153017,
+  204624963,
+  318653622
+ ],
+ "osm_bbox": [
+  6.0311,
+  45.6268,
+  6.0673,
+  45.647
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "df9a26b589d512af30d78fa6ad55e745a3a677e3",
+  "cc": "FR",
+  "runs": 46,
+  "lifts": 10,
+  "rated": 0.913,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "id": "domobianca",
+ "name": "Domobianca",
+ "region": "Verbano-Cusio-Ossola, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/3973699",
+ "include_ways": [
+  240474986,
+  240474987,
+  240474989,
+  240474990,
+  240474991,
+  240474992,
+  322595842,
+  322595844,
+  1547936450,
+  1547936452
+ ],
+ "osm_bbox": [
+  8.224,
+  46.0887,
+  8.2601,
+  46.1078
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d9332bf3676666dc7fb5749ff99faf2f6edc0d59",
+  "cc": "IT",
+  "runs": 27,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "4399",
+  "web": "https://www.domobianca365.it/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

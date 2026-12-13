@@ -1,0 +1,23 @@
+{
+ "id": "karwendel-bergbahn",
+ "reachable": [
+  15,
+  15
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [11.6826, 47.418, 11.7152, 47.44] to [11.6762, 47.4137, 11.7284, 47.4444]"
+ ],
+ "seconds": 36,
+ "failed": null,
+ "built": "2026-12-13"
+}

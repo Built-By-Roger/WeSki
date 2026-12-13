@@ -1,0 +1,56 @@
+{
+ "id": "gitschberg-jochtal-rio-pusteria",
+ "name": "Gitschberg Jochtal, Rio Pusteria",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/540697973",
+ "include_ways": [
+  27463446,
+  27463455,
+  41383347,
+  86850666,
+  97901946,
+  97901949,
+  98042933,
+  101713916,
+  101787476,
+  141213516,
+  142073282,
+  142074616,
+  325840089,
+  1549430847
+ ],
+ "osm_bbox": [
+  11.5875,
+  46.807,
+  11.6945,
+  46.8624
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "6ff57b9fc9073c238cb59e44b5b24b6b0aba269d",
+  "cc": "IT",
+  "runs": 48,
+  "lifts": 14,
+  "rated": 0.979,
+  "skimap": "4261",
+  "web": "https://www.gitschberg-jochtal.com"
+ },
+ "area_name": "Gitschberg Jochtal",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Tasa"
+ ],
+ "isolated_notes": {
+  "Tasa": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): "
+}

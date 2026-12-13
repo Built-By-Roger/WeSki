@@ -1,0 +1,48 @@
+{
+ "id": "tarvisio-tarvis",
+ "name": "Tarvisio, Tarvis",
+ "region": "Udine, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/4602473",
+ "include_ways": [
+  196797647,
+  196797660,
+  196797661,
+  196797662,
+  196797663,
+  196797664,
+  196797665,
+  196797666,
+  196797667,
+  196797669,
+  196797670,
+  196797673,
+  207601638,
+  1095120988,
+  1471916710
+ ],
+ "osm_bbox": [
+  13.5101,
+  46.4687,
+  13.5899,
+  46.5138
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "7ac48fc0dbac27e15b38832f1f0df58bfe60e84e",
+  "cc": "IT",
+  "runs": 82,
+  "lifts": 15,
+  "rated": 1.0,
+  "skimap": "3143",
+  "web": "https://www.turismofvg.it/en/mountain365/tarvisio"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "crevoux",
+ "name": "Crévoux",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/3584930",
+ "include_ways": [
+  97426524,
+  97426545,
+  97426553,
+  234993912,
+  234993913
+ ],
+ "osm_bbox": [
+  6.5919,
+  44.5119,
+  6.639,
+  44.5528
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "494122163c8aa3f93f43ccee9fd0ee83a3a03d62",
+  "cc": "FR",
+  "runs": 29,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "677",
+  "web": "https://www.serreponcon.com/crevoux/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
