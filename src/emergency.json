@@ -740,6 +740,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "ancelle": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "andes-tower-hills": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1770,6 +1774,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "gargellen": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "gausta-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -1800,6 +1808,10 @@
   },
   "glencoe-mountain": {
    "country": "GB",
+   "checked": "2026-12-13"
+  },
+  "golm": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "gore-mountain": {
@@ -1852,6 +1864,10 @@
   },
   "greek-peak-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "grindelwald-first": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "groarltal-dorfgastein": {
@@ -2624,6 +2640,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "madrisa": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "magic-mountain": {
    "country": "US",
    "phone": "802-428-3301",
@@ -2851,6 +2871,10 @@
   },
   "montage-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "montagnes-de-lans": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "montana-snowbowl": {
@@ -3488,8 +3512,16 @@
    "source": "https://skimap.org/skimaps/view/48835",
    "checked": "2026-11-23"
   },
+  "puy-saint-vincent": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "quechee": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "queyras-haut-guil-abries": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "ragged": {
@@ -3997,6 +4029,10 @@
   },
   "snow-king-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "snow-park-oze-tokura": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "snow-ridge": {

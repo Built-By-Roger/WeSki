@@ -552,6 +552,27 @@
   ]
  },
  {
+  "id": "ancelle",
+  "name": "Ancelle",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.60428,
+  "lon": 6.23026,
+  "baseLat": 44.62014,
+  "baseLon": 6.20233,
+  "top": 1798,
+  "base": 1327,
+  "trails": 6,
+  "lifts": 14,
+  "zones": true,
+  "bytes": 562189,
+  "checked": false,
+  "ext": [
+   3710,
+   3010
+  ]
+ },
+ {
   "id": "andes-tower-hills",
   "name": "Andes Tower Hills",
   "region": "Minnesota, USA",
@@ -5378,6 +5399,28 @@
   ]
  },
  {
+  "id": "gargellen",
+  "name": "Gargellen",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.96137,
+  "lon": 9.8915,
+  "baseLat": 46.96758,
+  "baseLon": 9.91929,
+  "top": 2268,
+  "base": 1435,
+  "trails": 26,
+  "lifts": 8,
+  "zones": true,
+  "bytes": 541352,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3640,
+   3514
+  ]
+ },
+ {
   "id": "gausta-skisenter",
   "name": "Gausta skisenter",
   "region": "Vestfold og Telemark, Norway",
@@ -5547,6 +5590,28 @@
   "ext": [
    2716,
    3108
+  ]
+ },
+ {
+  "id": "golm",
+  "name": "Golm",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.06093,
+  "lon": 9.83456,
+  "baseLat": 47.08947,
+  "baseLon": 9.86879,
+  "top": 2102,
+  "base": 652,
+  "trails": 5,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 1013352,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6048,
+   4116
   ]
  },
  {
@@ -5780,6 +5845,27 @@
   "ext": [
    3416,
    2450
+  ]
+ },
+ {
+  "id": "grindelwald-first",
+  "name": "Grindelwald First",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.67447,
+  "lon": 8.053,
+  "baseLat": 46.62312,
+  "baseLon": 8.047,
+  "top": 2499,
+  "base": 1025,
+  "trails": 28,
+  "lifts": 13,
+  "zones": true,
+  "bytes": 1270130,
+  "checked": false,
+  "ext": [
+   4816,
+   7252
   ]
  },
  {
@@ -9513,6 +9599,27 @@
   ]
  },
  {
+  "id": "madrisa",
+  "name": "Madrisa",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.92971,
+  "lon": 9.86674,
+  "baseLat": 46.88445,
+  "baseLon": 9.8756,
+  "top": 2613,
+  "base": 1136,
+  "trails": 14,
+  "lifts": 12,
+  "zones": false,
+  "bytes": 774908,
+  "checked": false,
+  "ext": [
+   4200,
+   6020
+  ]
+ },
+ {
   "id": "magic-mountain",
   "name": "Magic Mountain",
   "region": "Vermont, USA",
@@ -10597,6 +10704,27 @@
   "ext": [
    2268,
    2086
+  ]
+ },
+ {
+  "id": "montagnes-de-lans",
+  "name": "Montagnes de Lans",
+  "region": "Is\u00e8re, France",
+  "tz": "Europe/Paris",
+  "lat": 45.10437,
+  "lon": 5.61965,
+  "baseLat": 45.11889,
+  "baseLon": 5.61055,
+  "top": 1788,
+  "base": 1373,
+  "trails": 27,
+  "lifts": 12,
+  "zones": false,
+  "bytes": 406828,
+  "checked": false,
+  "ext": [
+   2240,
+   3990
   ]
  },
  {
@@ -13550,6 +13678,27 @@
   ]
  },
  {
+  "id": "puy-saint-vincent",
+  "name": "Puy-Saint-Vincent",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.80275,
+  "lon": 6.4559,
+  "baseLat": 44.82657,
+  "baseLon": 6.49757,
+  "top": 2665,
+  "base": 1412,
+  "trails": 31,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 958618,
+  "checked": false,
+  "ext": [
+   4172,
+   5054
+  ]
+ },
+ {
   "id": "quechee",
   "name": "Ski Quechee",
   "region": "Vermont, USA",
@@ -13568,6 +13717,27 @@
   "ext": [
    1344,
    1750
+  ]
+ },
+ {
+  "id": "queyras-haut-guil-abries",
+  "name": "Queyras - Haut-Guil (Abri\u00e8s)",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.79946,
+  "lon": 6.95561,
+  "baseLat": 44.79114,
+  "baseLon": 6.92975,
+  "top": 2399,
+  "base": 1550,
+  "trails": 21,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 881787,
+  "checked": false,
+  "ext": [
+   4004,
+   5880
   ]
  },
  {
@@ -16135,6 +16305,27 @@
   "ext": [
    2870,
    2604
+  ]
+ },
+ {
+  "id": "snow-park-oze-tokura",
+  "name": "\u30b9\u30ce\u30fc\u30d1\u30fc\u30af\u5c3e\u702c\u6238\u5009, Snow Park Oze Tokura",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.85387,
+  "lon": 139.25216,
+  "baseLat": 36.84979,
+  "baseLon": 139.23858,
+  "top": 1410,
+  "base": 1077,
+  "trails": 7,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 176046,
+  "checked": false,
+  "ext": [
+   2156,
+   1918
   ]
  },
  {

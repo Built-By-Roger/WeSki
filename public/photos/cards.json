@@ -129,6 +129,11 @@
   "runs": 0,
   "lifts": 5
  },
+ "ancelle": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 14
+ },
  "andes-tower-hills": {
   "made": "2026-12-13",
   "runs": 16,
@@ -1259,6 +1264,11 @@
   "runs": 29,
   "lifts": 3
  },
+ "gargellen": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 8
+ },
  "gausta-skisenter": {
   "made": "2026-12-13",
   "runs": 1,
@@ -1297,6 +1307,11 @@
  "glencoe-mountain": {
   "made": "2026-12-13",
   "runs": 26,
+  "lifts": 9
+ },
+ "golm": {
+  "made": "2026-12-13",
+  "runs": 5,
   "lifts": 9
  },
  "gore-mountain": {
@@ -1353,6 +1368,11 @@
   "made": "2026-12-13",
   "runs": 54,
   "lifts": 9
+ },
+ "grindelwald-first": {
+  "made": "2026-12-13",
+  "runs": 28,
+  "lifts": 13
  },
  "groarltal-dorfgastein": {
   "made": "2026-12-13",
@@ -2224,6 +2244,11 @@
   "runs": 17,
   "lifts": 2
  },
+ "madrisa": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 12
+ },
  "magic-mountain": {
   "made": "2026-11-25",
   "runs": 52,
@@ -2478,6 +2503,11 @@
   "made": "2026-12-13",
   "runs": 22,
   "lifts": 6
+ },
+ "montagnes-de-lans": {
+  "made": "2026-12-13",
+  "runs": 27,
+  "lifts": 12
  },
  "montana-snowbowl": {
   "made": "2026-11-25",
@@ -3169,10 +3199,20 @@
   "runs": 103,
   "lifts": 12
  },
+ "puy-saint-vincent": {
+  "made": "2026-12-13",
+  "runs": 31,
+  "lifts": 12
+ },
  "quechee": {
   "made": "2026-12-13",
   "runs": 13,
   "lifts": 3
+ },
+ "queyras-haut-guil-abries": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 8
  },
  "ragged": {
   "made": "2026-11-25",
@@ -3768,6 +3808,11 @@
   "made": "2026-12-13",
   "runs": 34,
   "lifts": 9
+ },
+ "snow-park-oze-tokura": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 6
  },
  "snow-ridge": {
   "made": "2026-12-13",
