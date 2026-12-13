@@ -1,0 +1,44 @@
+{
+ "id": "mount-baw-baw",
+ "name": "Mount Baw Baw",
+ "region": "Victoria, Australia",
+ "tz": "Australia/Melbourne",
+ "auto": true,
+ "area_osm": "way/1359215114",
+ "include_ways": [
+  237383367,
+  237383368,
+  246964173,
+  759326505,
+  759326506,
+  970360591,
+  1359215130,
+  1519189671
+ ],
+ "osm_bbox": [
+  146.2551,
+  -37.8481,
+  146.2837,
+  -37.8286
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "025c27ea3dbefda5f90f8c7285ecd9d1a68679cf",
+  "cc": "AU",
+  "runs": 23,
+  "lifts": 8,
+  "rated": 0.783,
+  "skimap": "1166",
+  "web": "https://www.mountbawbaw.com.au/"
+ },
+ "area_name": "Mount Baw Baw",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "19% of the run length has no rating in OpenStreetMap"
+}

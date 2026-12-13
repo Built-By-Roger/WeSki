@@ -1,0 +1,39 @@
+{
+ "id": "hida-funayama-snow-arkopia",
+ "name": "ひだ舟山スノーリゾートアルコピアスキー場くるみ, Hida Funayama Snow Resort Arkopia",
+ "region": "Gifu Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1176728877",
+ "include_ways": [
+  453389709,
+  453389710,
+  453389711,
+  453389712
+ ],
+ "osm_bbox": [
+  137.243,
+  36.0236,
+  137.2657,
+  36.0419
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "9d94126f216b85e6678f2a0efaaff499de03adc2",
+  "cc": "JP",
+  "runs": 10,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1691",
+  "web": "https://www.mugen.click/"
+ },
+ "area_name": "ひだ舟山スノーリゾートアルコピアスキー場くるみ",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
