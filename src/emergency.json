@@ -1016,6 +1016,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "bergbahnen-werfenweng": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "bergeralm": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -1313,6 +1317,10 @@
   },
   "brunni-holzegg-rotenflue": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "brusson": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "bryce": {
@@ -1970,6 +1978,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "gerlosstein-hainzenberg": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "geto-kogen": {
    "country": "JP",
    "checked": "2026-11-23"
@@ -2303,6 +2315,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "hornerbahn-bolsterlang": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "hornindal-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -2353,6 +2369,10 @@
   },
   "idre-himmelfjall": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "ifen": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "iizuna-higashi-kogen": {
@@ -2462,6 +2482,10 @@
   "jiminy-peak": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "jochgrimm-passo-oclini": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "june-mountain": {
    "country": "US",
@@ -2963,6 +2987,10 @@
   "lutsen-mountains": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "macugnaga-belvedere": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "mad-river-glen": {
    "country": "US",
@@ -4698,6 +4726,10 @@
    "country": "PL",
    "checked": "2026-12-13"
   },
+  "spieljoch-fugen": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "spirit-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -4708,6 +4740,10 @@
   },
   "splugen-tambo": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "spring-mountain": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "spruce-mountain-slope": {
@@ -4753,6 +4789,10 @@
   },
   "steeplechase-snowboard": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "steinplatte-winklmoosalm": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "stevens-pass": {
@@ -5229,6 +5269,10 @@
   },
   "vicheres-bavon": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "vigo-di-fassa-ciampedie": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "visperterminen": {
