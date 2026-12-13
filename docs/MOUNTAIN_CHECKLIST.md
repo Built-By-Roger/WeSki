@@ -4,8 +4,8 @@ Every mountain in SkiWithMe, new or already live, should pass every item on this
 mountain is added, copy the "New mountain" list into the commit or session notes and tick it off.
 When a mountain already live is improved, update its row in "Where each mountain stands" at the end.
 
-The commands are in `tools/` and are explained in `docs/MAPS.md` and `CLAUDE.md` ("Building and checking a
-resort"). The owner does not need to run them; this list is also how to see what is left.
+The commands are in `tools/` and are explained in `docs/MAPS.md` and `docs/ADDING_MOUNTAINS.md` ("Building and
+checking a resort, step by step"). The owner does not need to run them; this list is also how to see what is left.
 
 ## New mountain
 
@@ -58,7 +58,7 @@ the score card in `tools/cards/<id>.md` says which items still need a person. Se
 - [ ] Night-skiing runs marked, if the resort has any.
 - [ ] Glades and terrain parks show correctly.
 - [ ] Lines checked against aerial photos: `python3 tools/align_trails.py <id> <naip|swiss|ign|at|gsi> --only all`
-      for the OpenStreetMap runs and `--only traced --write` for runs drawn by hand (see "Line accuracy" below).
+      for the OpenStreetMap runs and `--only traced --write` for runs drawn by hand (see `docs/LINE_ACCURACY.md`).
       Look at the `--debug` pictures for every run it moved or flagged. Also `--shift` (whole map offset; set
       `shift_m` when the best shift is over 6 m and clearly better), and `node tools/check_downhill.mjs <id>` (no run
       may climb; fix with `node tools/fit_terrain.mjs`).
@@ -101,7 +101,7 @@ the score card in `tools/cards/<id>.md` says which items still need a person. Se
 - [ ] The offline download size is reasonable.
 - [ ] Merged, and the test site shows the new mountain.
 - [ ] Released ("Publishing a release" in `DEVELOPMENT_PROCESS.md`), and the live site serves it.
-- [ ] Its row added to "Where each mountain stands" below, and `CLAUDE.md` updated.
+- [ ] Its row added to "Where each mountain stands" below.
 
 ## Where each mountain stands (2026-11-18)
 
