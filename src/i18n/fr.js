@@ -184,7 +184,7 @@ export default {
   760: 'Aider à améliorer les cartes, signaler une erreur', 761: 'Tous les crédits et licences', 762: 'Signaler une erreur de carte ici',
   763: 'Les paiements ne sont pas encore ouverts.', 764: 'Impossible d’ouvrir le paiement. Vérifiez votre connexion.',
   765: 'Activer votre position', 766: 'SkiWithMe utilise votre position sur ce téléphone pour montrer où vous êtes, sur quelle piste, l’itinéraire et vos statistiques. Elle reste sur votre téléphone, sauf si vous créez ou rejoignez un groupe : ses membres voient alors votre position.', 767: 'Aider à améliorer les cartes ?', 768: 'Après chaque journée de ski, envoyer les pistes descendues et les endroits skiés hors des pistes de la carte. Jamais votre trace, vos heures, votre vitesse ni qui vous êtes, et rien des chalets, parkings ou remontées. Modifiable à tout moment dans Plus → Confidentialité et aide à la carte.', 769: 'Oui, aider à améliorer les cartes', 770: 'Non merci', 771: 'Touchez la carte à l’endroit de l’erreur, puis touchez à nouveau ce bouton (ou « Signaler une erreur de carte ici » sur l’épingle).',
-  772: 'Points de rendez-vous du groupe, avec l’itinéraire pour y aller ou rejoindre vos amis', 773: 'par an',
+  772: 'Points de rendez-vous du groupe ; itinéraire pour y aller ou rejoindre vos amis tant que le créateur du groupe a un pass', 773: 'par an',
   774: 'J’ai lu et j’accepte les Conditions d’utilisation et la Politique de confidentialité, y compris l’acceptation des risques.', 775: 'Je comprends et j’accepte',
   776: 'L’itinéraire partout sur la montagne', 777: 'Itinéraire étape par étape et guidage vocal vers toute piste, remontée, refuge ou épingle, sur des pistes de votre niveau.', 778: 'Créez votre propre groupe', 779: 'Créez un groupe, partagez le code et voyez tout le monde sur la carte. Vos amis le rejoignent gratuitement.', 780: 'Tout l’historique de vos journées', 781: 'Toutes vos journées de ski enregistrées, avec replays et statistiques.', 782: 'Pass', 783: 'Inclus dans le SkiWithMe Pass', 784: 'Pass journée {0} · Pass saison {1} par an', 785: 'Se connecter et essayer une journée gratuite', 786: 'Voir les formules', 787: 'Pas maintenant',
   788: 'À propos',
@@ -836,4 +836,6 @@ export default {
   1841: "Ambulance",
   1842: "Police",
   1843: "Pompiers",
+  1845: "Tu as déjà créé plusieurs groupes. Ferme-en un ou réessaie plus tard.",
+  1846: "L’itinéraire vers les amis et les points de rendez-vous fonctionne tant que le créateur du groupe a un pass.",
 };

@@ -337,13 +337,13 @@ async function loadGraph(id, pre) {
 }
 
 /** Paid feature check on this phone. The server checks again for the parts that matter.
- *  kind 'group': meeting points and directions to them or to a friend, free for everyone in a group. */
+ *  kind 'group': meeting points and directions to them or to a friend, free for everyone in a group while its creator has a pass. */
 async function needRouter(kind) {
   if (!(kind === 'group' && S.group) && !acct.hasPass()) { upsell('directions'); return false; }
   if (!S.router) await S.graphP;
   if (!S.router && (!S.graphLocked || S.group)) { S.graphP = loadGraph(S.place.id); await S.graphP; }
   if (S.router) return true;
-  if (S.graphLocked) upsell('directions');
+  if (S.graphLocked) upsell(kind === 'group' && S.group ? 'friend' : 'directions');
   else if (S.mapOutdated) toast(t('This mountain’s map was just updated. Leave and open the mountain again to use directions.'), 6000);
   else toast('Directions could not load. Check your connection and try again.');
   return false;
@@ -397,7 +397,7 @@ function hideSplash() {
 // ---------- terms and safety agreement
 // Shown before anything else until agreed. Asked again when the terms change (TERMS_V, the date on the legal pages),
 // after a year, or whenever this phone has no record of it (cleared data, new phone, a browser that dropped it).
-const TERMS_V = '2026-12-11', CONSENT_MAX_MS = 365 * 864e5;
+const TERMS_V = '2026-12-13', CONSENT_MAX_MS = 365 * 864e5;
 function consentOk() {
   const c = prefs.get('consent', null);
   return !!c && c.v === TERMS_V && Date.now() - c.at < CONSENT_MAX_MS;
@@ -2512,7 +2512,7 @@ function sheetMore() {
 
 // ---------- SkiWithMe Pass (paid tier), sign-in, map help, reports, safety notice
 const PLAN_TEXT = { day: '24 hours', week: '7 days in a row', season: 'A full year. Renews each year; cancel any time.', crew: 'Season Pass for you and 3 friends' };
-const FREE_LIST = ['3D map of every mountain', 'The map you open stays on your phone that day, even without signal', 'Where you are and which run you are on', 'Search, mountain weather, map legend', 'Ski forecast for today and tomorrow at one mountain', 'Join a friend’s group and share locations', 'Group meeting points, with directions there or to friends', 'Track and save every ski day, with today’s stats', 'Emergency numbers, offline'];
+const FREE_LIST = ['3D map of every mountain', 'The map you open stays on your phone that day, even without signal', 'Where you are and which run you are on', 'Search, mountain weather, map legend', 'Ski forecast for today and tomorrow at one mountain', 'Join a friend’s group and share locations', 'Group meeting points; directions there or to friends while the group’s creator has a pass', 'Track and save every ski day, with today’s stats', 'Emergency numbers, offline'];
 const PASS_LIST = ['Turn-by-turn and spoken directions anywhere on the mountain', 'Create your own groups', 'All your saved ski days, stats and replays, including days recorded before you bought the pass', 'The full ski forecast: week, calendar and trip planner', 'Download mountains for offline use'];
 const fmtDay = (x) => new Date(x).toLocaleDateString(locale(), { month: 'short', day: 'numeric', year: 'numeric' });
 
@@ -2530,6 +2530,7 @@ function passStatus(me) {
 // Paid features stay visible to everyone; tapping one without a pass opens this short pop-up.
 const UPSELL = {
   directions: ['Directions anywhere on the mountain', 'Turn-by-turn and spoken directions to any run, lift, lodge or dropped pin, along runs at your level.'],
+  friend: ['Directions anywhere on the mountain', 'Directions to friends and meeting points work while the group’s creator has a pass.'],
   group: ['Create your own group', 'Start a group, share the code and see everyone on the map. Friends join free.'],
   history: ['Unlock your saved ski days', 'Every ski day you track is kept on this phone. A pass opens all of them, with stats and replays, including days recorded before you bought it.'],
   forecast: ['The full ski forecast', 'See the full week, calendar and trip planner with a pass: scores for every mountain on your list, hour by hour.'],
@@ -2591,7 +2592,7 @@ const simNote = () => (acct.simulatingFree() ? `<div class="sim-note"><p class="
 
 function sheetPass(why) {
   const c = acct.config(), me = acct.account(), P = c.plans || {};
-  const reason = { directions: 'Directions are part of the SkiWithMe Pass.', group: 'Creating a group is part of the SkiWithMe Pass. Joining a friend’s group stays free.', history: t('Your saved ski days, stats and replays open with the SkiWithMe Pass, including days recorded before you buy it.'), forecast: t('The full ski forecast is part of the SkiWithMe Pass. Today and tomorrow at one mountain stay free.'), offline: t('Downloading mountains for offline use is part of the SkiWithMe Pass. The map you open stays on your phone that day, free.') }[why];
+  const reason = { directions: 'Directions are part of the SkiWithMe Pass.', friend: UPSELL.friend[1], group: 'Creating a group is part of the SkiWithMe Pass. Joining a friend’s group stays free.', history: t('Your saved ski days, stats and replays open with the SkiWithMe Pass, including days recorded before you buy it.'), forecast: t('The full ski forecast is part of the SkiWithMe Pass. Today and tomorrow at one mountain stay free.'), offline: t('Downloading mountains for offline use is part of the SkiWithMe Pass. The map you open stays on your phone that day, free.') }[why];
   const open = !c.paywall && !acct.simulatingFree();
   let who;
   if (me?.signedIn) {

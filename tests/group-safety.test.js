@@ -1,6 +1,6 @@
 // Group safety (App Store guideline 1.2): a name filter, and the creator can remove someone who then cannot rejoin.
 import { describe, it, expect } from 'vitest';
-import { applyMessage, newRoom, publicState, rude, unrude, REPORTS_PER_MEMBER, REPORTS_PER_DAY, REPORTERS_MAX } from '../worker/room.js';
+import { applyMessage, newRoom, publicState, rude, unrude, REPORTS_PER_MEMBER, REPORTS_PER_DAY, REPORTERS_MAX, AWAY_MS, PINGS_KEEP_MS } from '../worker/room.js';
 import { cleanReport } from '../worker/evidence.js';
 
 const hello = (room, id, name) => applyMessage(room, null, { t: 'hello', id, name }, 1);
@@ -96,19 +96,20 @@ describe('member keys', () => {
     expect(applyMessage(room, other.join, { t: 'remove', id: 'owner0001' }, 2).error).toBe('not_owner');
   });
 
-  it('a phone on an older app, with no key, joins and rejoins as before', () => {
+  it('a phone that sends no key joins, and is told to update when it comes back', () => {
     const room = newRoom('ABCDEF', 0);
-    expect(join(room, 'member001')).toEqual({ changed: true, join: 'member001' });
-    expect(join(room, 'member001')).toEqual({ changed: true, join: 'member001' });
-    expect(room.members.member001.key).toBeUndefined();
+    expect(join(room, 'member001').join).toBe('member001');
+    const before = structuredClone(room);
+    expect(join(room, 'member001')).toEqual({ error: 'bad_id', message: 'Update the app to come back to this group.', close: true });
+    expect(room).toEqual(before);
   });
 
-  it('a phone with keys cannot take over the id of a member who has no key, the creator included', () => {
+  it('a member with no key on record is nobody\'s to come back as, the creator included', () => {
     const room = newRoom('ABCDEF', 0);
-    join(room, 'owner0001');
-    join(room, 'member001');
+    for (const id of ['owner0001', 'member001']) { join(room, id); delete room.members[id].key; }
     const before = structuredClone(room.members);
     for (const id of ['owner0001', 'member001']) {
+      for (const key of [undefined, null, 5]) expect(join(room, id, key).error).toBe('bad_id');
       const res = join(room, id, '');
       expect(res.join).not.toBe(id);
       expect(res.key).toMatch(/^[0-9a-f]{32}$/);
@@ -118,7 +119,20 @@ describe('member keys', () => {
     expect(room.owner).toBe('owner0001');
     expect(room.members.owner0001).toEqual(before.owner0001);
     expect(room.members.member001).toEqual(before.member001);
-    expect(join(room, 'owner0001')).toEqual({ changed: true, join: 'owner0001' });
+  });
+
+  it('a phone that lost its key comes back as a new member, and its old entry is gone after three hours', () => {
+    const room = newRoom('ABCDEF', 0);
+    const creator = join(room, 'owner0001', '');
+    join(room, 'member001', '');
+    const back = join(room, 'owner0001', '');                                     // the creator's phone, storage cleared
+    expect(join(room, back.join, back.key)).toMatchObject({ join: back.join });   // and from then on with its new key
+    applyMessage(room, back.join, { t: 'ping' }, AWAY_MS + 1);
+    expect(publicState(room, new Set(), AWAY_MS + 1).members.map((m) => m.id)).toEqual([back.join]);
+    expect(room.owner).toBe('owner0001');                                         // the role waits for the creator's key
+    expect(applyMessage(room, back.join, { t: 'close' }, AWAY_MS + 2).error).toBe('not_owner');
+    join(room, 'owner0001', creator.key);
+    expect(applyMessage(room, 'owner0001', { t: 'close' }, AWAY_MS + 3)).toEqual({ closed: true });
   });
 
   it('a profile change on the joined connection needs no key, and keys never reach other phones', () => {
@@ -130,21 +144,153 @@ describe('member keys', () => {
   });
 });
 
+describe('member numbers', () => {
+  const join = (room, id, key, now = 1) => applyMessage(room, null, { t: 'hello', id, name: 'Sam', key }, now);
+  const remove = (room, id, now = 5) => applyMessage(room, 'owner0001', { t: 'remove', id }, now);
+
+  it('only numbers of real members count as members', () => {
+    const room = newRoom('ABCDEF', 0);
+    join(room, 'owner0001', '');
+    for (const id of ['constructor', 'toString', 'hasOwnProperty', '__proto__']) {
+      expect(join(room, id, '').error, id).toBe('bad_id');
+      expect(applyMessage(room, id, { t: 'ping' }, 2).error, id).toBe('not_joined');
+      for (const t of ['remove', 'block', 'report']) expect(applyMessage(room, 'owner0001', { t, id }, 2).error, `${t} ${id}`).toBe('bad_member');
+    }
+    expect(Object.keys(room.members)).toEqual(['owner0001']);
+    expect(room.removed).toBeUndefined();
+  });
+
+  it('removing a member covers the number their phone gave as well', () => {
+    const room = newRoom('ABCDEF', 0);
+    join(room, 'owner0001', '');
+    join(room, 'member001', '');
+    const back = join(room, 'member001', '', 2);
+    expect(join(room, back.join, back.key, 3).join).toBe(back.join);              // a reconnect does not forget it
+    expect(JSON.stringify(publicState(room, new Set(), 4).members.find((m) => m.id === back.join))).not.toContain('member001');
+    remove(room, back.join);
+    expect(join(room, back.join, back.key, 6).error).toBe('removed');
+    expect(join(room, 'member001', '', 6).error).toBe('removed');
+  });
+
+  it('removing someone never shuts out another member whose number they gave', () => {
+    for (const active of [true, false]) {
+      const room = newRoom('ABCDEF', 0);
+      join(room, 'owner0001', '');
+      const sue = join(room, 'member001', '');
+      const other = join(room, 'member001', 'guess', 2);
+      if (active) applyMessage(room, 'member001', { t: 'ping' }, 3);
+      remove(room, other.join);
+      expect(join(room, 'member001', sue.key, 6).join).toBe('member001');
+      if (!active) continue;
+      expect(join(room, 'member001', '', 6).error).toBeUndefined();                // also when her phone lost its key
+      applyMessage(room, 'member001', { t: 'leave' }, 7);
+      expect(join(room, 'member001', sue.key, 8).join).toBe('member001');
+    }
+  });
+
+  // Sue gives up her number by leaving; another phone gives the same one before or after that, and is removed
+  const copied = {
+    before: (room) => { const o = join(room, 'member001', '', 2); applyMessage(room, 'member001', { t: 'ping' }, 3); applyMessage(room, 'member001', { t: 'leave' }, 4); remove(room, o.join); return o; },
+    'before, and Sue left without another message': (room) => { const o = join(room, 'member001', '', 2); room.members.member001.seen = 1; applyMessage(room, 'member001', { t: 'leave' }, 2); remove(room, o.join); return o; },
+    after: (room) => { applyMessage(room, 'member001', { t: 'leave' }, 2); const o = join(room, 'member001', '', 3); remove(room, o.join); return o; },
+    'before, and Sue was quiet until it was removed': (room) => { const o = join(room, 'member001', '', 2); remove(room, o.join); applyMessage(room, 'member001', { t: 'leave' }, 6); return o; },
+  };
+  for (const [when, play] of Object.entries(copied)) {
+    it(`a member who left can come back, with or without their key (number given ${when})`, () => {
+      for (const withKey of [true, false]) {
+        const room = newRoom('ABCDEF', 0);
+        join(room, 'owner0001', '');
+        const sue = join(room, 'member001', ''), other = play(room);
+        expect(other.join).not.toBe('member001');
+        const back = join(room, 'member001', withKey ? sue.key : '', 8);
+        expect(back.error).toBeUndefined();
+        expect(back.join === 'member001').toBe(withKey);
+        expect(join(room, other.join, other.key, 9).error).toBe('removed');
+      }
+    });
+  }
+
+  it('a phone that left and came back with its key is the same member, so removing it holds', () => {
+    const room = newRoom('ABCDEF', 0);
+    join(room, 'owner0001', '');
+    join(room, 'member001', '');
+    const me = join(room, 'member001', '', 2);                                     // its key was lost: a new number
+    applyMessage(room, me.join, { t: 'leave' }, 3);
+    expect(room.left).toEqual({ [me.join]: { key: me.key, from: 'member001' } }); // nothing else is kept
+    expect(join(room, me.join, me.key, 4).join).toBe(me.join);
+    expect(room.left).toEqual({});
+    remove(room, me.join);
+    expect(join(room, me.join, me.key, 6).error).toBe('removed');
+    expect(join(room, 'member001', '', 6).error).toBe('removed');
+  });
+
+  it('someone who gave up their place in a full list comes back as the same member with their key', () => {
+    const room = newRoom('ABCDEF', 0);
+    join(room, 'owner0001', '');
+    const sue = join(room, 'member001', '');
+    for (let i = 100; i < 119; i++) join(room, `member${i}`, '', AWAY_MS + 1);
+    expect(room.members.member001).toBeUndefined();
+    applyMessage(room, 'member100', { t: 'leave' }, AWAY_MS + 2);
+    expect(join(room, 'member001', '', AWAY_MS + 3).join).not.toBe('member001');
+    expect(join(room, 'member001', sue.key, AWAY_MS + 3).join).toBe('member001');
+  });
+
+  it('the numbers of members who left are a bounded list that no phone is sent', () => {
+    const room = newRoom('ABCDEF', 0);
+    join(room, 'owner0001', '');
+    for (let i = 100; i < 205; i++) { join(room, `member${i}`, ''); applyMessage(room, `member${i}`, { t: 'leave' }, 2); }
+    expect(Object.keys(room.left)).toHaveLength(100);
+    expect(room.left.member204.key).toMatch(/^[0-9a-f]{32}$/);
+    expect(JSON.stringify(publicState(room, new Set(), 3))).not.toContain('member204');
+  });
+});
+
+describe('what counts as activity', () => {
+  const LATE = PINGS_KEEP_MS + 1000;
+  /** Is the group kept going by this message, long after the last thing someone did? */
+  const counts = (msg, before = []) => {
+    const room = newRoom('ABCDEF', 0);
+    hello(room, 'member001', 'Ann');
+    for (const m of before) applyMessage(room, 'member001', m, 2);
+    applyMessage(room, 'member001', msg, LATE);
+    expect(room.heard).toBe(LATE);
+    return room.touched === LATE;
+  };
+  const ON = { t: 'share', on: true }, POS = { t: 'pos', lat: 44, lon: -72 };
+
+  it('a position while sharing, a meeting point and switching sharing count', () => {
+    expect(counts(POS, [ON])).toBe(true);
+    expect(counts({ t: 'meet', point: { lat: 44, lon: -72 } })).toBe(true);
+    expect(counts(ON)).toBe(true);
+    expect(counts({ t: 'share', on: false }, [ON])).toBe(true);
+  });
+
+  it('a position while paused, the same sharing choice again and refused messages do not', () => {
+    expect(counts(POS)).toBe(false);
+    expect(counts(ON, [ON])).toBe(false);
+    expect(counts({ t: 'pos', lat: 95, lon: -72 }, [ON])).toBe(false);
+    expect(counts({ t: 'meet', point: { lat: 'x' } })).toBe(false);
+    expect(counts({ t: 'remove', id: 'nobody001' })).toBe(false);
+  });
+});
+
 describe('member report limits', () => {
   const DAY = 86400000;
-  const at = (room, id, now) => applyMessage(room, null, { t: 'hello', id, name: id }, now);
+  const at = (room, id, now, key) => applyMessage(room, null, { t: 'hello', id, name: id, key }, now);
   const pad = (i) => String(i).padStart(3, '0');
 
   it('a member who reached the limit cannot report again, and earlier reports are not forgotten', () => {
     const room = newRoom('ABCDEF', 0);
     hello(room, 'reporter1', 'Ann');
+    let first;
     for (let i = 0; i <= REPORTS_PER_MEMBER; i++) {
       const now = 2 + i * DAY;
-      at(room, `target${pad(i)}`, now);
+      const { key } = at(room, `target${pad(i)}`, now);
+      first ||= key;
       const res = applyMessage(room, 'reporter1', { t: 'report', id: `target${pad(i)}` }, now);
       if (i < REPORTS_PER_MEMBER) expect(res.report).toBeTruthy(); else expect(res.error).toBe('report_limit');
     }
-    at(room, 'target000', 3 + REPORTS_PER_MEMBER * DAY);
+    at(room, 'target000', 3 + REPORTS_PER_MEMBER * DAY, first);                    // it had given up its place in the list
     expect(applyMessage(room, 'reporter1', { t: 'report', id: 'target000' }, 3 + REPORTS_PER_MEMBER * DAY).error).toBe('already_reported');
   });
 
