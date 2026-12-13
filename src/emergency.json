@@ -896,6 +896,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "axalp": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "bachledova-dolina": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -2078,6 +2082,10 @@
    "country": "DE",
    "checked": "2026-12-13"
   },
+  "grollerkopf-ubersaxen": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "grong-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -2267,6 +2275,10 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "hochkossen-unterberghorn": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "hochlitten-riefensberg": {
    "country": "DE",
    "checked": "2026-12-13"
@@ -2377,6 +2389,10 @@
   },
   "iizuna-higashi-kogen": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "immenstadt": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "iox-arosa": {
@@ -2721,6 +2737,10 @@
    "checked": "2026-12-13"
   },
   "la-clusaz": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "la-feclaz": {
    "country": "FR",
    "checked": "2026-12-13"
   },
@@ -3122,6 +3142,10 @@
   },
   "meraker-alpinsenter": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "metabief-mont-d-or": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "milzkalns": {
@@ -5157,6 +5181,10 @@
   },
   "tschiertschen": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "turracher-hohe": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "tussey-mountain": {

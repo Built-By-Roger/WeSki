@@ -1,0 +1,37 @@
+{
+ "id": "axalp",
+ "name": "Axalp",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/5634250",
+ "include_ways": [
+  25936972,
+  25936973,
+  172793469,
+  188337465
+ ],
+ "osm_bbox": [
+  8.0247,
+  46.7012,
+  8.0635,
+  46.7315
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "e0683a5fb859192c48db792baa445ef24b238036",
+  "cc": "CH",
+  "runs": 15,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "3719",
+  "web": "https://www.axalp.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
