@@ -1,0 +1,55 @@
+{
+ "id": "center-kopaonik",
+ "name": "Ски центар Копаоник, Ski Center Kopaonik",
+ "region": "Mitrovica, RS",
+ "tz": "Europe/Belgrade",
+ "auto": true,
+ "area_osm": "relation/10372357",
+ "include_ways": [
+  44225628,
+  44225629,
+  44225630,
+  44225633,
+  44225634,
+  44225635,
+  44225636,
+  44225637,
+  44225638,
+  44225642,
+  44225643,
+  44225644,
+  44225645,
+  44225646,
+  47867550,
+  100376415,
+  148899643,
+  471488615,
+  727138463,
+  727150345,
+  727253784,
+  747343423
+ ],
+ "osm_bbox": [
+  20.7861,
+  43.2622,
+  20.8862,
+  43.3309
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "bc021726b4d576c20e3d1b1b55d15175eb5323a4",
+  "cc": "RS",
+  "runs": 40,
+  "lifts": 22,
+  "rated": 0.9,
+  "skimap": "1056",
+  "web": "https://www.skijalistasrbije.rs/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

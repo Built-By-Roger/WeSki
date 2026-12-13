@@ -197,6 +197,14 @@ SOURCED = json.load(open(_EG)) if os.path.exists(_EG) else {}
 GENERAL.update(SOURCED)
 
 
+# General numbers for other countries: tools/bulk/emergency_general.json, from Wikipedia's "List of emergency
+# telephone numbers" (read 2026-12-13). Lebanon is left out: the page contradicts itself.
+_EG = f"{ROOT}/tools/bulk/emergency_general.json"
+if os.path.exists(_EG):
+    for _cc, _n in json.load(open(_EG)).items():
+        GENERAL.setdefault(_cc, _n)
+
+
 def emergency(rows):
     """Every published mountain needs an entry in src/emergency.json (tests/emergency.test.js): its country only,
     so the SOS sheet shows the general numbers. A ski patrol number is never guessed: it is added by hand from the
