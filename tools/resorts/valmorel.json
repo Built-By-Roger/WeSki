@@ -62,5 +62,6 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "hold": "duplicate: Valmorel is part of Le Grand Domaine (le-grand-domaine), which is already on the map with the same summit"
 }
