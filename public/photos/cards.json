@@ -89,6 +89,11 @@
   "runs": 135,
   "lifts": 80
  },
+ "alpe-lusia": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 9
+ },
  "alpental": {
   "made": "2026-11-25",
   "runs": 36,
@@ -379,6 +384,11 @@
   "runs": 41,
   "lifts": 6
  },
+ "bernex": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 10
+ },
  "big-bear": {
   "made": "2026-12-13",
   "runs": 15,
@@ -653,6 +663,11 @@
   "made": "2026-12-13",
   "runs": 18,
   "lifts": 6
+ },
+ "buffaure-ciampac": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 13
  },
  "bukowina": {
   "made": "2026-12-13",
@@ -2044,6 +2059,11 @@
   "runs": 21,
   "lifts": 2
  },
+ "le-collet-d-allevard": {
+  "made": "2026-12-13",
+  "runs": 28,
+  "lifts": 10
+ },
  "le-grand-bornand": {
   "made": "2026-12-13",
   "runs": 49,
@@ -2784,6 +2804,11 @@
   "runs": 0,
   "lifts": 15
  },
+ "norn-minakami": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
+ },
  "northeast-slopes": {
   "made": "2026-12-13",
   "runs": 14,
@@ -3163,6 +3188,11 @@
   "made": "2026-12-13",
   "runs": 36,
   "lifts": 10
+ },
+ "ratschings-jaufen": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 12
  },
  "rauland-skisenter-2": {
   "made": "2026-12-13",
