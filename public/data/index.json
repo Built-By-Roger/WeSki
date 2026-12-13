@@ -359,6 +359,27 @@
   ]
  },
  {
+  "id": "badger-pass",
+  "name": "Badger Pass",
+  "region": "California, USA",
+  "tz": "America/Los_Angeles",
+  "lat": 37.65355,
+  "lon": -119.65915,
+  "baseLat": 37.66167,
+  "baseLon": -119.66412,
+  "top": 2376,
+  "base": 2203,
+  "trails": 10,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 205590,
+  "checked": false,
+  "ext": [
+   1918,
+   1876
+  ]
+ },
+ {
   "id": "balme-vallorcine",
   "name": "Chamonix: Balme \u2013 Le Tour \u2013 Vallorcine",
   "region": "Haute-Savoie, France",
@@ -1201,6 +1222,27 @@
   ]
  },
  {
+  "id": "canyon-red-deer",
+  "name": "Canyon (Ski Red Deer)",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 52.30461,
+  "lon": -113.69081,
+  "baseLat": 52.30459,
+  "baseLon": -113.68333,
+  "top": 968,
+  "base": 825,
+  "trails": 24,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 174346,
+  "checked": false,
+  "ext": [
+   1596,
+   2016
+  ]
+ },
+ {
   "id": "cascade-mountain",
   "name": "Cascade Mountain",
   "region": "Wisconsin, USA",
@@ -1283,6 +1325,27 @@
   "ext": [
    2660,
    2968
+  ]
+ },
+ {
+  "id": "coffee-mill",
+  "name": "Coffee Mill",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 44.35778,
+  "lon": -92.04139,
+  "baseLat": 44.36277,
+  "baseLon": -92.04367,
+  "top": 352,
+  "base": 230,
+  "trails": 14,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 160663,
+  "checked": false,
+  "ext": [
+   1610,
+   1750
   ]
  },
  {
@@ -2086,6 +2149,27 @@
   ]
  },
  {
+  "id": "kelly-canyon",
+  "name": "Kelly Canyon",
+  "region": "Idaho, USA",
+  "tz": "America/Boise",
+  "lat": 43.63388,
+  "lon": -111.62123,
+  "baseLat": 43.64573,
+  "baseLon": -111.63031,
+  "top": 2036,
+  "base": 1770,
+  "trails": 49,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 358040,
+  "checked": false,
+  "ext": [
+   2786,
+   2450
+  ]
+ },
+ {
   "id": "keystone",
   "name": "Keystone",
   "region": "Colorado, USA",
@@ -2868,6 +2952,27 @@
   ]
  },
  {
+  "id": "mount-bohemia",
+  "name": "Mount Bohemia",
+  "region": "Michigan, USA",
+  "tz": "America/Detroit",
+  "lat": 47.39161,
+  "lon": -88.01378,
+  "baseLat": 47.38587,
+  "baseLon": -88.00836,
+  "top": 443,
+  "base": 198,
+  "trails": 127,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 448130,
+  "checked": false,
+  "ext": [
+   2786,
+   2044
+  ]
+ },
+ {
   "id": "mount-peter",
   "name": "Mount Peter",
   "region": "New York, USA",
@@ -3503,6 +3608,28 @@
   ]
  },
  {
+  "id": "pass-powderkeg",
+  "name": "Pass Powderkeg ski",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 49.59994,
+  "lon": -114.45773,
+  "baseLat": 49.60648,
+  "baseLon": -114.44658,
+  "top": 1583,
+  "base": 1298,
+  "trails": 25,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 219128,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1778,
+   2100
+  ]
+ },
+ {
   "id": "pats-peak",
   "name": "Pats Peak",
   "region": "New Hampshire, USA",
@@ -3774,6 +3901,27 @@
   "ext": [
    7420,
    5502
+  ]
+ },
+ {
+  "id": "rotarun",
+  "name": "Rotarun",
+  "region": "Idaho, USA",
+  "tz": "America/Boise",
+  "lat": 43.49348,
+  "lon": -114.36438,
+  "baseLat": 43.49718,
+  "baseLon": -114.36471,
+  "top": 1789,
+  "base": 1669,
+  "trails": 7,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 95835,
+  "checked": false,
+  "ext": [
+   1176,
+   1428
   ]
  },
  {
@@ -4808,6 +4956,27 @@
   "ext": [
    2562,
    3318
+  ]
+ },
+ {
+  "id": "tyrol-basin-and-snowboard",
+  "name": "Tyrol Basin Ski And Snowboard Area",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 43.04438,
+  "lon": -89.78857,
+  "baseLat": 43.04568,
+  "baseLon": -89.78256,
+  "top": 348,
+  "base": 266,
+  "trails": 18,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 149129,
+  "checked": false,
+  "ext": [
+   1554,
+   1302
   ]
  },
  {

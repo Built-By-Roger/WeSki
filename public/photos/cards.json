@@ -84,6 +84,11 @@
   "runs": 72,
   "lifts": 8
  },
+ "badger-pass": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 5
+ },
  "balme-vallorcine": {
   "made": "2026-11-25",
   "runs": 22,
@@ -284,6 +289,11 @@
   "runs": 101,
   "lifts": 9
  },
+ "canyon-red-deer": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 6
+ },
  "cascade-mountain": {
   "made": "2026-11-25",
   "runs": 47,
@@ -303,6 +313,11 @@
   "made": "2026-11-25",
   "runs": 44,
   "lifts": 11
+ },
+ "coffee-mill": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 3
  },
  "cooper": {
   "made": "2026-12-13",
@@ -494,6 +509,11 @@
   "runs": 29,
   "lifts": 7
  },
+ "kelly-canyon": {
+  "made": "2026-12-13",
+  "runs": 49,
+  "lifts": 4
+ },
  "keystone": {
   "made": "2026-11-25",
   "runs": 154,
@@ -679,6 +699,11 @@
   "runs": 52,
   "lifts": 6
  },
+ "mount-bohemia": {
+  "made": "2026-12-13",
+  "runs": 127,
+  "lifts": 2
+ },
  "mount-peter": {
   "made": "2026-12-13",
   "runs": 16,
@@ -829,6 +854,11 @@
   "runs": 358,
   "lifts": 41
  },
+ "pass-powderkeg": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 3
+ },
  "pats-peak": {
   "made": "2026-11-25",
   "runs": 36,
@@ -893,6 +923,11 @@
   "made": "2026-11-25",
   "runs": 71,
   "lifts": 7
+ },
+ "rotarun": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 2
  },
  "roundtop-mountain": {
   "made": "2026-11-25",
@@ -1138,6 +1173,11 @@
   "made": "2026-11-25",
   "runs": 42,
   "lifts": 6
+ },
+ "tyrol-basin-and-snowboard": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 5
  },
  "vail": {
   "made": "2026-11-25",

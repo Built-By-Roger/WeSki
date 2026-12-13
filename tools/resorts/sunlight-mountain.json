@@ -1,0 +1,36 @@
+{
+ "id": "sunlight-mountain",
+ "name": "Sunlight Mountain",
+ "region": "Colorado, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "way/530530657",
+ "include_ways": [
+  99573792,
+  99573793,
+  99573794
+ ],
+ "osm_bbox": [
+  -107.3556,
+  39.3783,
+  -107.3234,
+  39.4044
+ ],
+ "openskimap": {
+  "id": "c4431109a3fd5c562c509e2320a86c169aed0dd7",
+  "cc": "US",
+  "runs": 67,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "506",
+  "web": "https://sunlightmtn.com/"
+ },
+ "area_name": "Sunlight Mountain Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "hold": "5 dead-end runs"
+}

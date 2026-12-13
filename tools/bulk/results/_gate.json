@@ -1,98 +1,138 @@
 [
  {
-  "id": "mt-baldy",
-  "name": "Mt. Baldy",
+  "id": "coffee-mill",
+  "name": "Coffee Mill",
+  "region": "Minnesota, USA",
+  "seconds": 34,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 12,
+  "lifts": 3,
+  "runs": 14,
+  "named": 14,
+  "km": 4.6,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   14,
+   14
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "pass-powderkeg",
+  "name": "Pass Powderkeg ski",
+  "region": "Alberta, Canada",
+  "seconds": 33,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 31,
+  "lifts": 3,
+  "runs": 25,
+  "named": 25,
+  "km": 9.6,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   25,
+   25
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "soldier-mountain",
+  "name": "Soldier Mountain",
+  "region": "Idaho, USA",
+  "seconds": 65,
+  "hold": [
+   "4 runs no lift reaches"
+  ],
+  "soft": [
+   "isolated by rule: Bird's Eye",
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 44,
+  "lifts": 3,
+  "runs": 48,
+  "named": 41,
+  "km": 27.4,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   44,
+   48
+  ],
+  "conn": {
+   "unreachable": 4,
+   "dead_end": 2,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "hold"
+ },
+ {
+  "id": "badger-pass",
+  "name": "Badger Pass",
   "region": "California, USA",
-  "seconds": 82,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 29,
-  "lifts": 4,
-  "runs": 33,
-  "named": 27,
-  "km": 15.1,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   33,
-   33
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "the-mountain-top-at-grand-geneva-spa",
-  "name": "The Mountain Top at Grand Geneva Resort & Spa",
-  "region": "Wisconsin, USA",
-  "seconds": 49,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 18,
-  "lifts": 6,
-  "runs": 19,
-  "named": 19,
-  "km": 3.3,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   19,
-   19
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "cooper",
-  "name": "Ski Cooper",
-  "region": "Colorado, USA",
-  "seconds": 55,
+  "seconds": 37,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
   ],
   "osk_lifts": 5,
-  "osk_runs": 63,
+  "osk_runs": 10,
   "lifts": 5,
-  "runs": 63,
-  "named": 62,
-  "km": 37.2,
+  "runs": 10,
+  "named": 10,
+  "km": 5.8,
   "osk_lift_ids_on_map": [
    5,
    5
   ],
   "reachable": [
-   63,
-   63
+   10,
+   10
   ],
   "conn": {
    "unreachable": 0,
@@ -108,169 +148,23 @@
   "gate": "publish"
  },
  {
-  "id": "alpine-valley-wisconsin",
-  "name": "Alpine Valley",
+  "id": "tyrol-basin-and-snowboard",
+  "name": "Tyrol Basin Ski And Snowboard Area",
   "region": "Wisconsin, USA",
-  "seconds": 71,
+  "seconds": 36,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
   ],
-  "osk_lifts": 15,
-  "osk_runs": 23,
-  "lifts": 15,
-  "runs": 21,
-  "named": 21,
-  "km": 5.8,
-  "osk_lift_ids_on_map": [
-   15,
-   15
-  ],
-  "reachable": [
-   22,
-   22
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "white-pass",
-  "name": "White Pass",
-  "region": "Washington, USA",
-  "seconds": 57,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 8,
-  "osk_runs": 64,
-  "lifts": 8,
-  "runs": 72,
-  "named": 68,
-  "km": 44.7,
-  "osk_lift_ids_on_map": [
-   8,
-   8
-  ],
-  "reachable": [
-   72,
-   72
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "diamond-peak",
-  "name": "Diamond Peak",
-  "region": "Nevada, USA",
-  "seconds": 68,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 31,
-  "lifts": 6,
-  "runs": 29,
-  "named": 29,
-  "km": 15.3,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   29,
-   29
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "nordic-valley-wolf-mountain",
-  "name": "Nordic Valley (Wolf Mountain)",
-  "region": "Utah, USA",
-  "seconds": 45,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "1 runs raised by the steepness check"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 41,
-  "lifts": 6,
-  "runs": 42,
-  "named": 39,
-  "km": 23.0,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   42,
-   42
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 2,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "soda-springs",
-  "name": "Soda Springs",
-  "region": "California, USA",
-  "seconds": 38,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Surface lift",
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 6,
+  "osk_lifts": 5,
   "osk_runs": 18,
-  "lifts": 6,
+  "lifts": 5,
   "runs": 18,
   "named": 18,
-  "km": 6.9,
+  "km": 4.2,
   "osk_lift_ids_on_map": [
-   6,
-   6
+   5,
+   5
   ],
   "reachable": [
    18,
@@ -284,33 +178,69 @@
    "uphill": 0,
    "doubled": 0
   },
-  "guess_pct": 3,
+  "guess_pct": 0,
   "ratings": "OpenStreetMap, not checked",
   "terrain_res": 1,
   "gate": "publish"
  },
  {
-  "id": "devil-s-head",
-  "name": "Devil's Head",
-  "region": "Wisconsin, USA",
-  "seconds": 36,
+  "id": "mount-bohemia",
+  "name": "Mount Bohemia",
+  "region": "Michigan, USA",
+  "seconds": 41,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
   ],
-  "osk_lifts": 8,
-  "osk_runs": 28,
-  "lifts": 8,
-  "runs": 25,
-  "named": 19,
-  "km": 11.7,
+  "osk_lifts": 2,
+  "osk_runs": 144,
+  "lifts": 2,
+  "runs": 148,
+  "named": 127,
+  "km": 39.0,
   "osk_lift_ids_on_map": [
-   8,
-   8
+   2,
+   2
   ],
   "reachable": [
-   26,
-   28
+   151,
+   151
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 1,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "rotarun",
+  "name": "Rotarun",
+  "region": "Idaho, USA",
+  "seconds": 29,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 2,
+  "osk_runs": 11,
+  "lifts": 2,
+  "runs": 11,
+  "named": 7,
+  "km": 2.7,
+  "osk_lift_ids_on_map": [
+   2,
+   2
+  ],
+  "reachable": [
+   11,
+   11
   ],
   "conn": {
    "unreachable": 0,
@@ -326,27 +256,103 @@
   "gate": "publish"
  },
  {
-  "id": "sky-tavern",
-  "name": "Sky Tavern",
-  "region": "Nevada, USA",
-  "seconds": 40,
+  "id": "sunlight-mountain",
+  "name": "Sunlight Mountain",
+  "region": "Colorado, USA",
+  "seconds": 50,
+  "hold": [
+   "5 dead-end runs"
+  ],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 67,
+  "lifts": 3,
+  "runs": 77,
+  "named": 73,
+  "km": 41.1,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   77,
+   77
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 5,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "hold"
+ },
+ {
+  "id": "kelly-canyon",
+  "name": "Kelly Canyon",
+  "region": "Idaho, USA",
+  "seconds": 37,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
   ],
   "osk_lifts": 4,
-  "osk_runs": 22,
+  "osk_runs": 61,
   "lifts": 4,
-  "runs": 22,
-  "named": 22,
-  "km": 6.6,
+  "runs": 60,
+  "named": 49,
+  "km": 26.3,
   "osk_lift_ids_on_map": [
    4,
    4
   ],
   "reachable": [
-   22,
-   22
+   60,
+   60
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "canyon-red-deer",
+  "name": "Canyon (Ski Red Deer)",
+  "region": "Alberta, Canada",
+  "seconds": 42,
+  "hold": [],
+  "soft": [
+   "isolated by rule: Red T-Bar",
+   "ratings not checked against the resort",
+   "1 lift ends joined by rule"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 31,
+  "lifts": 6,
+  "runs": 31,
+  "named": 24,
+  "km": 9.6,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   31,
+   31
   ],
   "conn": {
    "unreachable": 0,

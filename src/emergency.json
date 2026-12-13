@@ -175,6 +175,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "badger-pass": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "balme-vallorcine": {
    "country": "FR",
    "checked": "2026-11-24"
@@ -407,6 +411,10 @@
    "source": "https://www.cannonmt.com/policies",
    "checked": "2026-11-23"
   },
+  "canyon-red-deer": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "cascade-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -427,6 +435,10 @@
   "china-peak-mountain": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "coffee-mill": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "cooper": {
    "country": "US",
@@ -654,6 +666,10 @@
    "source": "https://www.junemountain.com/mountain-information/safety-and-conduct",
    "checked": "2026-11-24"
   },
+  "kelly-canyon": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "keystone": {
    "country": "US",
    "phone": "970-496-6911",
@@ -868,6 +884,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "mount-bohemia": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "mount-peter": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1054,6 +1074,10 @@
    "source": "https://www.parkcitymountain.com/Footer/ContactUs",
    "checked": "2026-11-23"
   },
+  "pass-powderkeg": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "pats-peak": {
    "country": "US",
    "phone": "603-428-7911",
@@ -1130,6 +1154,10 @@
    "label": "Revelstoke Ski Patrol",
    "source": "https://skimap.org/skimaps/view/39313",
    "checked": "2026-11-23"
+  },
+  "rotarun": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "roundtop-mountain": {
    "country": "US",
@@ -1429,6 +1457,10 @@
   "touristique-stoneham": {
    "country": "CA",
    "checked": "2026-11-24"
+  },
+  "tyrol-basin-and-snowboard": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "vail": {
    "country": "US",
