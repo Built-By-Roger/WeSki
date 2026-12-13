@@ -107,10 +107,12 @@ read it. To move one:
    proves nothing yet: a job quietly uses the repository copy when the environment has none.
 2. Delete the repository copy, then watch the next run on `main` that uses it.
 
-**Do not delete the four `ANDROID_...` secrets until they are in the environment.** The upload key was made inside GitHub
-and never shown, so the repository's copy may be the only one. They have to be copied by a one-time workflow on `main`
-with a token that has "Environments: Read and write". Afterwards check that the "Android beta" download still contains
-`SkiWithMe-play.aab`: without the key that workflow skips the file and stays green.
+The workflow "Copy secrets to production (one time)" does step 1 for all of them without showing a value. It needs
+`SECRETS_ADMIN_TOKEN` with "Environments: Read and write", and deletes nothing.
+
+**Do not delete the four `ANDROID_...` secrets until that workflow has copied them.** The upload key was made inside GitHub
+and never shown, so the repository's copy may be the only one. First run "Android beta" on `main` and check that its
+download still contains `SkiWithMe-play.aab`: without the key that workflow skips the file and stays green.
 
 `CLOUDFLARE_R2_READ_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` stay repository secrets, because pull-request checks need them.
 
