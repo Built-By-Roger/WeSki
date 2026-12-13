@@ -1,0 +1,62 @@
+{
+ "id": "les-mosses",
+ "name": "Les Mosses",
+ "region": "Vaud, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1138617897",
+ "include_ways": [
+  30324170,
+  30324176,
+  48829117,
+  48829122,
+  55796817,
+  55798390,
+  55799340,
+  95031677,
+  95031680,
+  327179491,
+  327179498,
+  327180047,
+  1474637207,
+  1474637208
+ ],
+ "osm_bbox": [
+  7.0664,
+  46.3863,
+  7.1292,
+  46.4293
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "a0ff12f1c7e58784375a6532825f9383cdf75715",
+  "cc": "CH",
+  "runs": 39,
+  "lifts": 14,
+  "rated": 1.0,
+  "skimap": "994",
+  "web": "https://www.leysin.ch/"
+ },
+ "area_name": "Les Mosses",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Baby-Lift",
+  "La Mossette",
+  "Les Eraisis",
+  "Pra Cornet"
+ ],
+ "isolated_notes": {
+  "Baby-Lift": "rule: not joined to the rest of the lifts on the map",
+  "La Mossette": "rule: not joined to the rest of the lifts on the map",
+  "Les Eraisis": "rule: not joined to the rest of the lifts on the map",
+  "Pra Cornet": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): "
+}

@@ -1,0 +1,41 @@
+{
+ "id": "slavske-menchil",
+ "name": "Slavske - Menchil",
+ "region": "Lviv, UA",
+ "tz": "Europe/Kyiv",
+ "auto": true,
+ "include_ways": [
+  194251590,
+  760430732
+ ],
+ "osm_bbox": [
+  23.4084,
+  48.867,
+  23.4306,
+  48.8841
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d1f942a0d25cf870d73b4c116dd685fb728620e0",
+  "cc": "UA",
+  "runs": 13,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "14048",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Бугель \"Грабовець\""
+ ],
+ "isolated_notes": {
+  "Бугель \"Грабовець\"": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): "
+}

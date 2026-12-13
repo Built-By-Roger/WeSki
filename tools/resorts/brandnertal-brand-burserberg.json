@@ -1,0 +1,53 @@
+{
+ "id": "brandnertal-brand-burserberg",
+ "name": "Brandnertal – Brand/​Bürserberg",
+ "region": "Vorarlberg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/1226671475",
+ "include_ways": [
+  30325994,
+  30490160,
+  30490186,
+  30490188,
+  31692806,
+  47460755,
+  47460757,
+  47628037,
+  49861983,
+  155436935,
+  184419647,
+  1445126933
+ ],
+ "osm_bbox": [
+  9.6888,
+  47.0917,
+  9.7815,
+  47.1497
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8209eb8445fb31f73b7de8b2a3c022ea8d2cdf3b",
+  "cc": "AT",
+  "runs": 78,
+  "lifts": 12,
+  "rated": 0.987,
+  "skimap": "2698",
+  "web": "https://www.vorarlberg-alpenregion.at/brandnertal/en/our-diversity/active/skiing"
+ },
+ "area_name": "Brandnertal – Brand/​Bürserberg",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Schedlerhoflift"
+ ],
+ "isolated_notes": {
+  "Schedlerhoflift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

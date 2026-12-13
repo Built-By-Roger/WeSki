@@ -1,0 +1,35 @@
+{
+ "id": "resort-north-ossetia-alania",
+ "name": "Мамисон",
+ "region": "North Ossetia-Alania, RU",
+ "tz": "Europe/Moscow",
+ "auto": true,
+ "area_osm": "relation/20348154",
+ "include_ways": [
+  1490288367,
+  1490288368
+ ],
+ "osm_bbox": [
+  43.7935,
+  42.6551,
+  43.8497,
+  42.7027
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "5b8e6302a9a8f647b21d354e4753dddb19106f8b",
+  "cc": "RU",
+  "runs": 12,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://mamison-resort.ru/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

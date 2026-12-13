@@ -1,0 +1,39 @@
+{
+ "id": "yachiho-kogen",
+ "name": "八千穂高原スキー場, Yachiho Kōgen",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/521974831",
+ "include_ways": [
+  454077576,
+  454077577,
+  454077578,
+  722820032
+ ],
+ "osm_bbox": [
+  138.3665,
+  36.0617,
+  138.3848,
+  36.0759
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "90d3f76726e3557f56793aa26b6c0876d3bbed92",
+  "cc": "JP",
+  "runs": 7,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1682",
+  "web": "http://yachiho-kogen.jp/ski/"
+ },
+ "area_name": "八千穂高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

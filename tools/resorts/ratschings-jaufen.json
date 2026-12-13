@@ -1,0 +1,45 @@
+{
+ "id": "ratschings-jaufen",
+ "name": "Ratschings-Jaufen",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/9469878",
+ "include_ways": [
+  22789138,
+  22789141,
+  22789147,
+  22789152,
+  22789154,
+  22789157,
+  207590650,
+  207590654,
+  208062338,
+  208062339,
+  208062340,
+  208062341
+ ],
+ "osm_bbox": [
+  11.2723,
+  46.8331,
+  11.337,
+  46.8716
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "43be2b7a7a7fc12ba084871981485ccd34a5424f",
+  "cc": "IT",
+  "runs": 32,
+  "lifts": 12,
+  "rated": 1.0,
+  "skimap": "2153",
+  "web": "https://www.ratschings-jaufen.it/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

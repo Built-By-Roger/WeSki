@@ -1,0 +1,39 @@
+{
+ "id": "sainte-foy-tarentaise",
+ "name": "Sainte-Foy Tarentaise",
+ "region": "Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/5502698",
+ "include_ways": [
+  23137723,
+  23137724,
+  23137725,
+  23137727,
+  224982632,
+  224982633
+ ],
+ "osm_bbox": [
+  6.8832,
+  45.5632,
+  6.9409,
+  45.6011
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "6d9ba323497049568dd1a62d9243f29a3ae5e29a",
+  "cc": "FR",
+  "runs": 33,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "784",
+  "web": "https://www.saintefoy-tarentaise.com/english/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

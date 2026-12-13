@@ -1,0 +1,79 @@
+{
+ "id": "san-martino-di-castrozza-passo-rolle",
+ "name": "San Martino di Castrozza - Passo Rolle",
+ "region": "Trento, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/7752047",
+ "include_ways": [
+  23450262,
+  23450264,
+  39275726,
+  39275727,
+  58178097,
+  58178103,
+  58178110,
+  58178122,
+  58230679,
+  58230680,
+  58230683,
+  60638450,
+  97089628,
+  103537053,
+  103537071,
+  103537079,
+  159499260,
+  325843978,
+  325845143,
+  767910846,
+  1219838097
+ ],
+ "osm_bbox": [
+  11.7474,
+  46.2303,
+  11.8375,
+  46.3076
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "11b4273361f22eb084db41a3270d66fe1db2e7c1",
+  "cc": "IT",
+  "runs": 64,
+  "lifts": 21,
+  "rated": 0.984,
+  "skimap": "2082",
+  "web": "https://www.sanmartino.com/"
+ },
+ "area_name": "San Martino di Castrozza - Passo Rolle",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Cabinovia Colverde",
+  "Castellazzo",
+  "Cimon",
+  "Ferrari",
+  "Funivia Rosetta",
+  "Magic carpet",
+  "Paradiso",
+  "Prà Nasse",
+  "Rolle"
+ ],
+ "isolated_notes": {
+  "Cabinovia Colverde": "rule: not joined to the rest of the lifts on the map",
+  "Castellazzo": "rule: not joined to the rest of the lifts on the map",
+  "Cimon": "rule: not joined to the rest of the lifts on the map",
+  "Ferrari": "rule: not joined to the rest of the lifts on the map",
+  "Funivia Rosetta": "rule: not joined to the rest of the lifts on the map",
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Paradiso": "rule: not joined to the rest of the lifts on the map",
+  "Prà Nasse": "rule: not joined to the rest of the lifts on the map",
+  "Rolle": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Paradiso, Ferrari, Cimon, Castellazzo, Cabinovia Colverde, Funivia Rosetta"
+}

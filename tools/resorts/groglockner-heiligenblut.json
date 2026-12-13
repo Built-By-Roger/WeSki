@@ -1,0 +1,65 @@
+{
+ "id": "groglockner-heiligenblut",
+ "name": "Großglockner Heiligenblut",
+ "region": "Carinthia, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/341908909",
+ "include_ways": [
+  4697517,
+  25675749,
+  52304764,
+  52305799,
+  52312890,
+  52314931,
+  52314934,
+  52314938,
+  54609859,
+  96914786,
+  96915735,
+  1287390141,
+  1287390142
+ ],
+ "osm_bbox": [
+  12.8099,
+  47.0301,
+  12.9201,
+  47.0841
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0e26601b28e950ea854b8e85adb5aa0a51ecc97f",
+  "cc": "AT",
+  "runs": 37,
+  "lifts": 13,
+  "rated": 0.946,
+  "skimap": "582",
+  "web": "https://www.heiligenblut.at/"
+ },
+ "area_name": "Großglockner Heiligenblut",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Ederfeld",
+  "Fleißbahn",
+  "Hochfleiß",
+  "Kidsworld",
+  "Schulwiese",
+  "Tunnelbahn Fleißalm"
+ ],
+ "isolated_notes": {
+  "Ederfeld": "rule: not joined to the rest of the lifts on the map",
+  "Fleißbahn": "rule: not joined to the rest of the lifts on the map",
+  "Hochfleiß": "rule: not joined to the rest of the lifts on the map",
+  "Kidsworld": "rule: not joined to the rest of the lifts on the map",
+  "Schulwiese": "rule: not joined to the rest of the lifts on the map",
+  "Tunnelbahn Fleißalm": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Tunnelbahn Fleißalm, Fleißbahn"
+}

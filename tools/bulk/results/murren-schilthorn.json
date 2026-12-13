@@ -1,0 +1,28 @@
+{
+ "id": "murren-schilthorn",
+ "reachable": [
+  62,
+  62
+ ],
+ "auto_joins": 1,
+ "rule_joins": [
+  "Mürrenbahn (bottom) ski 114 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/3412585 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [7.8315, 46.5444, 7.9057, 46.5842] to [7.8249, 46.5399, 7.9177, 46.6102]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Stechelberg - Mürren (rides both ways), Stechelberg – Gimmelwald (rides both ways)",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Mürrenbahn"
+ ],
+ "seconds": 190,
+ "failed": null,
+ "built": "2026-12-13"
+}

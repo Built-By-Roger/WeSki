@@ -1,0 +1,44 @@
+{
+ "id": "torgon",
+ "name": "Torgon",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/19457712",
+ "include_ways": [
+  24898731,
+  31770796,
+  31770797,
+  31770798,
+  31770799,
+  31770800,
+  31770801,
+  35881681,
+  593806449,
+  800472190
+ ],
+ "osm_bbox": [
+  6.8119,
+  46.2783,
+  6.8758,
+  46.3128
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "44e5bfbfe3e11ad75d642cc4225aaab79a936d91",
+  "cc": "FR",
+  "runs": 35,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "build stopped: build_data.py failed:"
+}

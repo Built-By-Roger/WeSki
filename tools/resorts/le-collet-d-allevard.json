@@ -1,0 +1,45 @@
+{
+ "id": "le-collet-d-allevard",
+ "name": "Le Collet d'Allevard",
+ "region": "Isère, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/294939838",
+ "include_ways": [
+  195652078,
+  195653718,
+  195779034,
+  195780159,
+  195782892,
+  195785862,
+  195785864,
+  195786725,
+  462094437,
+  1470851103
+ ],
+ "osm_bbox": [
+  6.1044,
+  45.3828,
+  6.1526,
+  45.4086
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "15e9705d5eb24444f170c8d1d9c9073b5f04afb1",
+  "cc": "FR",
+  "runs": 53,
+  "lifts": 10,
+  "rated": 0.943,
+  "skimap": "731",
+  "web": "https://www.lecollet.com"
+ },
+ "area_name": "Le Collet d'Allevard",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
