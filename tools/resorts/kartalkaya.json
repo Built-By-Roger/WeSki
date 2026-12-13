@@ -51,5 +51,6 @@
   "Doruk": "rule: not joined to the rest of the lifts on the map",
   "Lift": "rule: not joined to the rest of the lifts on the map",
   "Nazar": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Lift"
 }

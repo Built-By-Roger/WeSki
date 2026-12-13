@@ -19,6 +19,11 @@
   "runs": 37,
   "lifts": 20
  },
+ "al-skisenter": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 5
+ },
  "aletsch-arena": {
   "made": "2026-12-13",
   "runs": 74,
@@ -68,6 +73,11 @@
   "made": "2026-11-25",
   "runs": 89,
   "lifts": 9
+ },
+ "annaboda-storstenshojde": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 5
  },
  "antelope-butte": {
   "made": "2026-12-13",
@@ -223,6 +233,11 @@
   "made": "2026-12-13",
   "runs": 46,
   "lifts": 18
+ },
+ "beitostlen-skisenter": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 6
  },
  "belle-neige": {
   "made": "2026-12-13",
@@ -839,6 +854,11 @@
   "runs": 0,
   "lifts": 3
  },
+ "gala-alpinsenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
+ },
  "gala-yuzawa-snow": {
   "made": "2026-12-13",
   "runs": 19,
@@ -954,6 +974,11 @@
   "runs": 132,
   "lifts": 24
  },
+ "hemavan": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 9
+ },
  "hemsedal-skisenter": {
   "made": "2026-12-13",
   "runs": 54,
@@ -1058,6 +1083,11 @@
   "made": "2026-12-13",
   "runs": 11,
   "lifts": 8
+ },
+ "idre-himmelfjall": {
+  "made": "2026-12-13",
+  "runs": 30,
+  "lifts": 13
  },
  "ishiuchi-maruyama": {
   "made": "2026-12-13",
@@ -1639,6 +1669,11 @@
   "runs": 14,
   "lifts": 4
  },
+ "mount-racey": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 3
+ },
  "mount-rose-tahoe": {
   "made": "2026-11-25",
   "runs": 69,
@@ -1874,6 +1909,11 @@
   "runs": 296,
   "lifts": 44
  },
+ "pamporovo": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 13
+ },
  "panorama-mountain": {
   "made": "2026-11-25",
   "runs": 132,
@@ -1888,6 +1928,11 @@
   "made": "2026-11-25",
   "runs": 358,
   "lifts": 41
+ },
+ "paseky-nad-jizerou": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 5
  },
  "pass-powderkeg": {
   "made": "2026-12-13",
@@ -1969,6 +2014,11 @@
   "runs": 39,
   "lifts": 14
  },
+ "platak": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 6
+ },
  "plattekill-mountain": {
   "made": "2026-12-13",
   "runs": 33,
@@ -2049,6 +2099,16 @@
   "runs": 56,
   "lifts": 5
  },
+ "ramundberget": {
+  "made": "2026-12-13",
+  "runs": 36,
+  "lifts": 10
+ },
+ "rauland-skisenter-2": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 11
+ },
  "red-lodge-mountain": {
   "made": "2026-12-13",
   "runs": 57,
@@ -2088,6 +2148,11 @@
   "made": "2026-11-25",
   "runs": 71,
   "lifts": 7
+ },
+ "riksgransen": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 6
  },
  "rotarun": {
   "made": "2026-12-13",
@@ -2194,6 +2259,11 @@
   "runs": 41,
   "lifts": 16
  },
+ "severni-svahy": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 5
+ },
  "shames-mountain": {
   "made": "2026-12-13",
   "runs": 29,
@@ -2268,6 +2338,11 @@
   "made": "2026-12-13",
   "runs": 5,
   "lifts": 8
+ },
+ "skiareal-novako": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
  },
  "skiareal-plesivec": {
   "made": "2026-12-13",
@@ -2739,6 +2814,11 @@
   "runs": 9,
   "lifts": 9
  },
+ "voss-fjellheisar": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 11
+ },
  "vradal-panorama": {
   "made": "2026-12-13",
   "runs": 0,
@@ -2903,6 +2983,11 @@
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 4
+ },
+ "yllas-akaslompolo": {
+  "made": "2026-12-13",
+  "runs": 37,
+  "lifts": 16
  },
  "yongpyong": {
   "made": "2026-12-13",

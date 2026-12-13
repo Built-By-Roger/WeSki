@@ -52,5 +52,6 @@
   "C11 Galicki 1": "rule: not joined to the rest of the lifts on the map",
   "C12 Galicki 2": "rule: not joined to the rest of the lifts on the map",
   "C13 Belicki": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "1 runs climb more than 12 m; lifts not joined to the rest of the map (isolated by rule): "
 }

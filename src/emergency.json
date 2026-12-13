@@ -480,6 +480,35 @@
     "label": "Ambulance",
     "tel": "107"
    }
+  ],
+  "HR": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   },
+   {
+    "phone": "194",
+    "label": "Ambulance",
+    "tel": "194"
+   }
+  ],
+  "LI": [
+   {
+    "phone": "144",
+    "label": "Ambulance",
+    "tel": "144"
+   },
+   {
+    "phone": "117",
+    "label": "Police",
+    "tel": "117"
+   },
+   {
+    "phone": "118",
+    "label": "Fire",
+    "tel": "118"
+   }
   ]
  },
  "resorts": {
@@ -503,6 +532,10 @@
   "afton-alps": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "al-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
   },
   "aletsch-arena": {
    "country": "CH",
@@ -553,6 +586,10 @@
   "angel-fire": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "annaboda-storstenshojde": {
+   "country": "SE",
+   "checked": "2026-12-13"
   },
   "antelope-butte": {
    "country": "US",
@@ -700,6 +737,10 @@
   },
   "beidahu": {
    "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "beitostlen-skisenter": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "belle-neige": {
@@ -1296,6 +1337,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "gala-alpinsenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "gala-yuzawa-snow": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -1405,6 +1450,10 @@
    "source": "https://skiheavenly.com/explore-the-resort/about-the-resort/guest-services",
    "checked": "2026-11-23"
   },
+  "hemavan": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "hemsedal-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -1495,6 +1544,10 @@
   },
   "hyland-hills": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "idre-himmelfjall": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "ishiuchi-maruyama": {
@@ -2043,6 +2096,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "mount-racey": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "mount-rose-tahoe": {
    "country": "US",
    "checked": "2026-11-23"
@@ -2289,6 +2346,10 @@
    "source": "https://www.palisadestahoe.com/footer/safety",
    "checked": "2026-11-23"
   },
+  "pamporovo": {
+   "country": "BG",
+   "checked": "2026-12-13"
+  },
   "panorama-mountain": {
    "country": "CA",
    "phone": "250.341.3650",
@@ -2308,6 +2369,10 @@
    "label": "Park City Mountain Patrol",
    "source": "https://www.parkcitymountain.com/Footer/ContactUs",
    "checked": "2026-11-23"
+  },
+  "paseky-nad-jizerou": {
+   "country": "CZ",
+   "checked": "2026-12-13"
   },
   "pass-powderkeg": {
    "country": "CA",
@@ -2377,6 +2442,10 @@
    "country": "CH",
    "note": "The resort asks guests to alert its slope rescue through the free EchoSOS app.",
    "checked": "2026-11-23"
+  },
+  "platak": {
+   "country": "HR",
+   "checked": "2026-12-13"
   },
   "plattekill-mountain": {
    "country": "US",
@@ -2458,6 +2527,14 @@
    "source": "https://www.raggedmountainresort.com/winter-sports-safety-act/",
    "checked": "2026-11-23"
   },
+  "ramundberget": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "rauland-skisenter-2": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "red-lodge-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2493,6 +2570,10 @@
    "label": "Revelstoke Ski Patrol",
    "source": "https://skimap.org/skimaps/view/39313",
    "checked": "2026-11-23"
+  },
+  "riksgransen": {
+   "country": "NO",
+   "checked": "2026-12-13"
   },
   "rotarun": {
    "country": "US",
@@ -2591,6 +2672,10 @@
    "source": "https://skimap.org/skimaps/view/41939",
    "checked": "2026-11-23"
   },
+  "severni-svahy": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "shames-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2653,6 +2738,10 @@
    "checked": "2026-11-23"
   },
   "skiareal-horni-domky-lysa-hora": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
+  "skiareal-novako": {
    "country": "CZ",
    "checked": "2026-12-13"
   },
@@ -3125,6 +3214,10 @@
    "country": "KR",
    "checked": "2026-12-13"
   },
+  "voss-fjellheisar": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "vradal-panorama": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -3297,6 +3390,10 @@
   },
   "yawgoo-valley": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "yllas-akaslompolo": {
+   "country": "FI",
    "checked": "2026-12-13"
   },
   "yongpyong": {
