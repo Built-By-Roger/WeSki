@@ -1329,6 +1329,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "elysian-gangchon": {
+   "country": "KR",
+   "checked": "2026-12-13"
+  },
   "espace-diamant": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1471,6 +1475,10 @@
    "checked": "2026-12-13"
   },
   "hakuba-happo-one": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "hakuba-sanosaka-snow": {
    "country": "JP",
    "checked": "2026-12-13"
   },
@@ -1725,6 +1733,10 @@
   },
   "kissing-bridge": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "kitashiga-komaruyama-kitashiga-komaruyam": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "kitzski": {
@@ -2011,6 +2023,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "minakami-kogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "misery-mountain-hill": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2281,6 +2297,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "muikamachi-hakkaisan": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "muju-deogyusan-muju-deogyusan": {
    "country": "KR",
    "checked": "2026-12-13"
@@ -2527,6 +2547,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "portillo": {
+   "country": "CL",
+   "checked": "2026-12-13"
+  },
   "powder-king-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2749,6 +2773,14 @@
    "checked": "2026-12-13"
   },
   "shiga-kogen-yokoteyama": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "shijinglong": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "shirakaba-kogen-kokusai": {
    "country": "JP",
    "checked": "2026-12-13"
   },

@@ -1,0 +1,39 @@
+{
+ "id": "hakuba-sanosaka-snow",
+ "name": "白馬さのさか, Hakuba Sanosaka Snow",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/936978931",
+ "include_ways": [
+  454565259,
+  454565260,
+  454565261,
+  454565262
+ ],
+ "osm_bbox": [
+  137.8257,
+  36.6138,
+  137.8473,
+  36.6322
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "ece5006c66d60ddde5df1f6ccf9d2f6a3e8bcb52",
+  "cc": "JP",
+  "runs": 12,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1674",
+  "web": "https://sanosaka.jp/"
+ },
+ "area_name": "白馬さのさか",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

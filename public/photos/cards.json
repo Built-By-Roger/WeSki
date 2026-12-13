@@ -849,6 +849,11 @@
   "runs": 30,
   "lifts": 7
  },
+ "elysian-gangchon": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 6
+ },
  "espace-diamant": {
   "made": "2026-12-13",
   "runs": 156,
@@ -1008,6 +1013,11 @@
   "made": "2026-12-13",
   "runs": 28,
   "lifts": 22
+ },
+ "hakuba-sanosaka-snow": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 4
  },
  "harper-mountain": {
   "made": "2026-12-13",
@@ -1273,6 +1283,11 @@
   "made": "2026-12-13",
   "runs": 35,
   "lifts": 8
+ },
+ "kitashiga-komaruyama-kitashiga-komaruyam": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 5
  },
  "kitzski": {
   "made": "2026-11-25",
@@ -1579,6 +1594,11 @@
   "runs": 12,
   "lifts": 4
  },
+ "minakami-kogen": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 4
+ },
  "misery-mountain-hill": {
   "made": "2026-12-13",
   "runs": 30,
@@ -1864,6 +1884,11 @@
   "runs": 65,
   "lifts": 8
  },
+ "muikamachi-hakkaisan": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 4
+ },
  "muju-deogyusan-muju-deogyusan": {
   "made": "2026-12-13",
   "runs": 24,
@@ -2119,6 +2144,11 @@
   "runs": 20,
   "lifts": 3
  },
+ "portillo": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 14
+ },
  "powder-king-mountain": {
   "made": "2026-12-13",
   "runs": 40,
@@ -2358,6 +2388,16 @@
   "made": "2026-12-13",
   "runs": 12,
   "lifts": 7
+ },
+ "shijinglong": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 7
+ },
+ "shirakaba-kogen-kokusai": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 4
  },
  "showdown": {
   "made": "2026-12-13",

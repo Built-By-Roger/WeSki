@@ -1,0 +1,40 @@
+{
+ "id": "kitashiga-komaruyama-kitashiga-komaruyam",
+ "name": "北志賀小丸山スキー場, Kitashiga Komaruyama Ski Resort, Kitashiga Komaruyama sukī-ba",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/954647481",
+ "include_ways": [
+  781597242,
+  781597245,
+  781597246,
+  781597247,
+  890186344
+ ],
+ "osm_bbox": [
+  138.4448,
+  36.7885,
+  138.4671,
+  36.7981
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "b7fe850803c3f0cdcc6ce4d863957eb79886b7f7",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 5,
+  "rated": 0.857,
+  "skimap": "1620",
+  "web": "https://www.komaruyama.jp/"
+ },
+ "area_name": "北志賀小丸山スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
