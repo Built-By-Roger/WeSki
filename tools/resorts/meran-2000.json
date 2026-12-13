@@ -45,5 +45,6 @@
  ],
  "isolated_notes": {
   "Bergbahn Meran 2000 - Funivia Merano 2000": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "1 runs climb more than 12 m; lifts not joined to the rest of the map (isolated by rule): Bergbahn Meran 2000 - Funivia Merano 2000"
 }

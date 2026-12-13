@@ -686,6 +686,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "airolo-pescium": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "aizu-kogen-daikura": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -1521,6 +1525,10 @@
    "country": "AR",
    "checked": "2026-12-13"
   },
+  "chabanon": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "chaillol-chalhol": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1786,6 +1794,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "du-col-de-rousset": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "du-mont-gleason": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1871,6 +1883,14 @@
    "checked": "2026-12-13"
   },
   "estacio-d-esqui-baqueira-beret": {
+   "country": "ES",
+   "checked": "2026-12-13"
+  },
+  "estacio-d-esqui-de-port-aine": {
+   "country": "ES",
+   "checked": "2026-12-13"
+  },
+  "estacio-d-esqui-i-muntanya-vallter-2000": {
    "country": "ES",
    "checked": "2026-12-13"
   },
@@ -2259,6 +2279,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "hauser-kaibling": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "heavenly": {
    "country": "US",
    "phone": "530-542-6944",
@@ -2353,6 +2377,10 @@
   },
   "hochoetz": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "hochwang": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "hochzeiger": {
@@ -2928,12 +2956,20 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "le-semnoz": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "le-valinouet": {
    "country": "CA",
    "checked": "2026-12-13"
   },
   "lecht-2090": {
    "country": "GB",
+   "checked": "2026-12-13"
+  },
+  "lelex": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "lemelette": {
@@ -3228,6 +3264,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "mijoux-la-faucille": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "milzkalns": {
    "country": "LV",
    "checked": "2026-12-13"
@@ -3340,6 +3380,10 @@
   "mont-sainte-anne": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "mont-saxonnex": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "mont-ste-marie": {
    "country": "CA",
@@ -4104,6 +4148,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "radstadt-altenmarkt": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "raggal": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -4132,6 +4180,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "reallon": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "red-lodge-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -4149,6 +4201,10 @@
    "checked": "2026-12-13"
   },
   "resort-beijing-050860": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "resort-beijing-343375": {
    "country": "CN",
    "checked": "2026-12-13"
   },
@@ -4256,6 +4312,10 @@
    "source": "https://skimap.org/skimaps/view/39313",
    "checked": "2026-11-23"
   },
+  "rhemes-notre-dame": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "riesneralm-donnersbachwald": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -4274,6 +4334,10 @@
   },
   "rinerhorn": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "riserva-bianca": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "rittner-horn-corno-del-renon": {
@@ -4387,6 +4451,10 @@
   },
   "saint-luc-chandolin": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "sainte-anne-la-condamine": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "sainte-foy-tarentaise": {
@@ -4603,6 +4671,10 @@
   },
   "silichy": {
    "country": "BY",
+   "checked": "2026-12-13"
+  },
+  "sillian-hochpustertal": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "silver-mountain": {
@@ -5133,6 +5205,10 @@
   },
   "sveitsin-hiihtokeskus": {
    "country": "FI",
+   "checked": "2026-12-13"
+  },
+  "swain-snowboard": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "swiss-valley-lodge": {

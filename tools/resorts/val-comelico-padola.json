@@ -48,5 +48,5 @@
   "Col d'la Tenda": "rule: not joined to the rest of the lifts on the map",
   "Magic carpet": "rule: not joined to the rest of the lifts on the map"
  },
- "hold": "overlaps 3-zinnen-dolomites-dobbiaco-san-candido (6 shared lifts): two maps of one place"
+ "hold": "overlaps 3-zinnen-dolomites-dobbiaco-san-candido (6 shared lifts): two maps of one place; 1 runs climb more than 12 m; lifts not joined to the rest of the map (isolated by rule): Col d'la Tenda"
 }
