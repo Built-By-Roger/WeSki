@@ -179,6 +179,10 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
+  "bear-creek-mountain-slopes": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "bear-mountain": {
    "country": "US",
    "phone": "909-866-2447",
@@ -260,6 +264,10 @@
    "hours": "Only while the lifts are running",
    "source": "https://www.boltonvalley.com/the-resort/contact-us/",
    "checked": "2026-11-23"
+  },
+  "boreal-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "boston-mills": {
    "country": "US",
@@ -358,6 +366,14 @@
    "hours": "9 am to 4 pm",
    "source": "https://skiburke.com/plan-your-trip/contact-us",
    "checked": "2026-11-23"
+  },
+  "buttermilk": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "butternut": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "camelback-mountain": {
    "country": "US",
@@ -505,6 +521,10 @@
    "source": "https://skimap.org/skimaps/view/32012",
    "checked": "2026-11-24"
   },
+  "greek-peak-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "grouse-mountain": {
    "country": "CA",
    "phone": "604.998.4321",
@@ -518,6 +538,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "hakuba-happo-one": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "heavenly": {
    "country": "US",
    "phone": "530-542-6944",
@@ -525,6 +549,10 @@
    "label": "Heavenly Ski Patrol (emergency)",
    "source": "https://skiheavenly.com/explore-the-resort/about-the-resort/guest-services",
    "checked": "2026-11-23"
+  },
+  "hidden-valley-missouri": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "hidden-valley-pennsylvania": {
    "country": "US",
@@ -772,6 +800,10 @@
    "source": "https://skimap.org/skimaps/view/34847",
    "checked": "2026-11-23"
   },
+  "montage-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "montana-snowbowl": {
    "country": "US",
    "checked": "2026-11-23"
@@ -967,6 +999,10 @@
    "note": "The resort asks guests to alert its slope rescue through the free EchoSOS app.",
    "checked": "2026-11-23"
   },
+  "pleasant-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "powder-mountain": {
    "country": "US",
    "phone": "(801) 745-3772 ext. 3",
@@ -1055,6 +1091,10 @@
    "label": "Seven Springs Ski Patrol",
    "source": "https://skimap.org/skimaps/view/41939",
    "checked": "2026-11-23"
+  },
+  "shawnee-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "sierra-at-tahoe": {
    "country": "US",
@@ -1325,6 +1365,10 @@
   "welch-village": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "west-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "whistler-blackcomb": {
    "country": "CA",

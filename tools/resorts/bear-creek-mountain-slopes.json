@@ -1,0 +1,44 @@
+{
+ "id": "bear-creek-mountain-slopes",
+ "name": "Bear Creek Mountain Resort Ski Slopes",
+ "region": "Pennsylvania, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/281594168",
+ "include_ways": [
+  140402464,
+  140402466,
+  140402467,
+  140402468,
+  140402469,
+  140402470
+ ],
+ "osm_bbox": [
+  -75.6373,
+  40.4671,
+  -75.6224,
+  40.4822
+ ],
+ "openskimap": {
+  "id": "3078e997deb12b6686a9f0db8a3865acd3c0b733",
+  "cc": "US",
+  "runs": 22,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "256",
+  "web": "https://www.bcmountainresort.com/"
+ },
+ "area_name": "Bear Creek Mountain Resort Ski Slopes",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Snowtubing Lift"
+ ],
+ "isolated_notes": {
+  "Snowtubing Lift": "rule: tubing or sledding lift"
+ }
+}

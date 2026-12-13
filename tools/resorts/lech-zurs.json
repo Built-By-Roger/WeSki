@@ -1,0 +1,92 @@
+{
+ "id": "lech-zurs",
+ "name": "Lech/Zürs",
+ "region": "Vorarlberg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/3506940",
+ "include_ways": [
+  23102660,
+  29494017,
+  29494018,
+  29494019,
+  29494020,
+  29494021,
+  29494022,
+  46732262,
+  46732267,
+  46732281,
+  53634281,
+  105896648,
+  105896650,
+  105896652,
+  122886697,
+  122886698,
+  127674171,
+  127683356,
+  127683357,
+  148855663,
+  149174684,
+  149824162,
+  149824163,
+  155516904,
+  155516907,
+  156311727,
+  203110042,
+  338652956,
+  338661671,
+  458106192,
+  458106193,
+  1383788366
+ ],
+ "osm_bbox": [
+  10.0748,
+  47.1445,
+  10.2363,
+  47.2529
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c5107fc2eb3f59b23211a3251a229b06d36f765c",
+  "cc": "AT",
+  "runs": 180,
+  "lifts": 32,
+  "rated": 0.994,
+  "skimap": "627",
+  "web": "https://www.skiarlberg.at/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Babylift",
+  "Hexenboden",
+  "Magic carpet",
+  "Muggengratbahn",
+  "Schüttbodenlift",
+  "Seekopfbahn",
+  "Trittalpbahn",
+  "Trittkopfbahn I",
+  "Trittkopfbahn II",
+  "Zürsersee",
+  "Übungshangbahn"
+ ],
+ "isolated_notes": {
+  "Babylift": "rule: not joined to the rest of the lifts on the map",
+  "Hexenboden": "rule: not joined to the rest of the lifts on the map",
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Muggengratbahn": "rule: not joined to the rest of the lifts on the map",
+  "Schüttbodenlift": "rule: not joined to the rest of the lifts on the map",
+  "Seekopfbahn": "rule: not joined to the rest of the lifts on the map",
+  "Trittalpbahn": "rule: not joined to the rest of the lifts on the map",
+  "Trittkopfbahn I": "rule: not joined to the rest of the lifts on the map",
+  "Trittkopfbahn II": "rule: not joined to the rest of the lifts on the map",
+  "Zürsersee": "rule: not joined to the rest of the lifts on the map",
+  "Übungshangbahn": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "13 dead-end runs; 6 runs climb more than 12 m; lifts not joined to the rest of the map (isolated by rule): Muggengratbahn, Zürsersee, Seekopfbahn, Übungshangbahn, Hexenboden, Trittalpbahn, Trittkopfbahn II, Trittkopfbahn I"
+}

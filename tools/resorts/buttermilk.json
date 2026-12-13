@@ -1,0 +1,49 @@
+{
+ "id": "buttermilk",
+ "name": "Buttermilk",
+ "region": "Colorado, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "way/530538581",
+ "include_ways": [
+  40233623,
+  40233630,
+  99948692,
+  99948694,
+  99948697,
+  99948700,
+  258702586,
+  1211521065
+ ],
+ "osm_bbox": [
+  -106.8891,
+  39.1765,
+  -106.851,
+  39.2091
+ ],
+ "ratings_feed": {
+  "mtnpowder": 54
+ },
+ "openskimap": {
+  "id": "aecc514c89c8ea9a6b3b8bac5e7468ef23917b60",
+  "cc": "US",
+  "runs": 50,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "504",
+  "web": "https://www.aspensnowmass.com/four-mountains/buttermilk"
+ },
+ "area_name": "Buttermilk",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Ski School Magic Carpet"
+ ],
+ "isolated_notes": {
+  "Ski School Magic Carpet": "rule: not joined to the rest of the lifts on the map"
+ }
+}
