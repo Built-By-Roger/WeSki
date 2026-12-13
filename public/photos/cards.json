@@ -179,6 +179,11 @@
   "runs": 9,
   "lifts": 5
  },
+ "antagnod": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 4
+ },
  "antelope-butte": {
   "made": "2026-12-13",
   "runs": 40,
@@ -1088,6 +1093,11 @@
   "made": "2026-12-13",
   "runs": 12,
   "lifts": 3
+ },
+ "crevoux": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 5
  },
  "crotched-mountain-ride": {
   "made": "2026-11-25",
@@ -2599,6 +2609,11 @@
   "runs": 90,
   "lifts": 7
  },
+ "macugnaga-moro": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 5
+ },
  "mad-river-glen": {
   "made": "2026-11-25",
   "runs": 60,
@@ -3448,6 +3463,11 @@
   "made": "2026-12-13",
   "runs": 25,
   "lifts": 3
+ },
+ "passo-stelvio-stilfserjoch": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 8
  },
  "pats-peak": {
   "made": "2026-11-25",
@@ -5294,10 +5314,20 @@
   "runs": 25,
   "lifts": 10
  },
+ "wiriehorn": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 4
+ },
  "wisp": {
   "made": "2026-11-25",
   "runs": 32,
   "lifts": 12
+ },
+ "wispile-gstaad": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 5
  },
  "wolf-creek": {
   "made": "2026-11-25",

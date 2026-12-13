@@ -780,6 +780,10 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "antagnod": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "antelope-butte": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1612,6 +1616,10 @@
   },
   "crevacol": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "crevoux": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "crotched-mountain-ride": {
@@ -2920,6 +2928,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "macugnaga-moro": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "mad-river-glen": {
    "country": "US",
    "phone": "802-989-0012",
@@ -3693,6 +3705,10 @@
   },
   "pass-powderkeg": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "passo-stelvio-stilfserjoch": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "pats-peak": {
@@ -5345,6 +5361,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "wiriehorn": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "wisp": {
    "country": "US",
    "phone": "240-488-4311",
@@ -5352,6 +5372,10 @@
    "label": "Wisp Ski Patrol",
    "source": "https://www.wispresort.com/safety_stats/",
    "checked": "2026-11-24"
+  },
+  "wispile-gstaad": {
+   "country": "CH",
+   "checked": "2026-12-13"
   },
   "wolf-creek": {
    "country": "US",

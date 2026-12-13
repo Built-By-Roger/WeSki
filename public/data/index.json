@@ -766,6 +766,28 @@
   ]
  },
  {
+  "id": "antagnod",
+  "name": "Antagnod",
+  "region": "Valle D'Aosta, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.83077,
+  "lon": 7.67602,
+  "baseLat": 45.81803,
+  "baseLon": 7.69069,
+  "top": 2307,
+  "base": 1728,
+  "trails": 6,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 335727,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2548,
+   3024
+  ]
+ },
+ {
   "id": "antelope-butte",
   "name": "Antelope Butte",
   "region": "Wyoming, USA",
@@ -4648,6 +4670,27 @@
   "ext": [
    3556,
    3066
+  ]
+ },
+ {
+  "id": "crevoux",
+  "name": "Cr\u00e9voux",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.51912,
+  "lon": 6.61806,
+  "baseLat": 44.54559,
+  "baseLon": 6.60444,
+  "top": 2537,
+  "base": 1615,
+  "trails": 17,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 411296,
+  "checked": false,
+  "ext": [
+   3094,
+   3794
   ]
  },
  {
@@ -11124,6 +11167,28 @@
   ]
  },
  {
+  "id": "macugnaga-moro",
+  "name": "Macugnaga - Moro",
+  "region": "Verbano-Cusio-Ossola, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.99558,
+  "lon": 7.98394,
+  "baseLat": 45.9699,
+  "baseLon": 7.965,
+  "top": 2874,
+  "base": 1321,
+  "trails": 9,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 379650,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2534,
+   3934
+  ]
+ },
+ {
   "id": "mad-river-glen",
   "name": "Mad River Glen",
   "region": "Vermont, USA",
@@ -14753,6 +14818,28 @@
   "ext": [
    1778,
    2100
+  ]
+ },
+ {
+  "id": "passo-stelvio-stilfserjoch",
+  "name": "Passo Stelvio - Stilfserjoch",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.50025,
+  "lon": 10.47332,
+  "baseLat": 46.52727,
+  "baseLon": 10.45218,
+  "top": 3350,
+  "base": 2772,
+  "trails": 10,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 339680,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2632,
+   4508
   ]
  },
  {
@@ -22671,6 +22758,27 @@
   ]
  },
  {
+  "id": "wiriehorn",
+  "name": "Wiriehorn",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.58988,
+  "lon": 7.53864,
+  "baseLat": 46.61198,
+  "baseLon": 7.53185,
+  "top": 1725,
+  "base": 997,
+  "trails": 8,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 272212,
+  "checked": false,
+  "ext": [
+   1904,
+   3458
+  ]
+ },
+ {
   "id": "wisp",
   "name": "Wisp",
   "region": "Maryland, USA",
@@ -22689,6 +22797,27 @@
   "ext": [
    3346,
    2282
+  ]
+ },
+ {
+  "id": "wispile-gstaad",
+  "name": "Wispile \u2013 Gstaad",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.43734,
+  "lon": 7.29305,
+  "baseLat": 46.46366,
+  "baseLon": 7.28488,
+  "top": 1937,
+  "base": 1048,
+  "trails": 1,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 382276,
+  "checked": false,
+  "ext": [
+   2086,
+   4158
   ]
  },
  {
