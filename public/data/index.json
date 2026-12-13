@@ -436,7 +436,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -797,7 +797,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1452,7 +1452,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2044,7 +2044,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2065,7 +2065,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3388,6 +3388,28 @@
   ]
  },
  {
+  "id": "elysian-gangchon",
+  "name": "\uc5d8\ub9ac\uc2dc\uc548 \uac15\ucd0c, Elysian Gangchon",
+  "region": "Kangwon-Do, South Korea",
+  "tz": "Asia/Seoul",
+  "lat": 37.81475,
+  "lon": 127.58287,
+  "baseLat": 37.82024,
+  "baseLon": 127.5893,
+  "top": 264,
+  "base": 90,
+  "trails": 10,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 163513,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1694,
+   1680
+  ]
+ },
+ {
   "id": "espace-diamant",
   "name": "Espace Diamant",
   "region": "Savoie, France",
@@ -3868,7 +3890,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3975,11 +3997,32 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
    2898
+  ]
+ },
+ {
+  "id": "hakuba-sanosaka-snow",
+  "name": "\u767d\u99ac\u3055\u306e\u3055\u304b, Hakuba Sanosaka Snow",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.61982,
+  "lon": 137.82999,
+  "baseLat": 36.6282,
+  "baseLon": 137.8418,
+  "top": 1147,
+  "base": 792,
+  "trails": 6,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 190418,
+  "checked": false,
+  "ext": [
+   1946,
+   2156
   ]
  },
  {
@@ -4124,7 +4167,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -5024,6 +5067,27 @@
   "ext": [
    2184,
    2954
+  ]
+ },
+ {
+  "id": "kitashiga-komaruyama-kitashiga-komaruyam",
+  "name": "\u5317\u5fd7\u8cc0\u5c0f\u4e38\u5c71\u30b9\u30ad\u30fc\u5834, Kitashiga Komaruyama Ski Resort, Kitashiga Komaruyama suk\u012b-ba",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.79225,
+  "lon": 138.46188,
+  "baseLat": 36.79509,
+  "baseLon": 138.44888,
+  "top": 1109,
+  "base": 795,
+  "trails": 6,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 153609,
+  "checked": false,
+  "ext": [
+   2086,
+   1344
   ]
  },
  {
@@ -6243,6 +6307,27 @@
   ]
  },
  {
+  "id": "minakami-kogen",
+  "name": "\u6c34\u4e0a\u9ad8\u539f\u30b9\u30ad\u30fc\u30ea\u30be\u30fc\u30c8, Minakami Kogen",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.85818,
+  "lon": 139.08778,
+  "baseLat": 36.86307,
+  "baseLon": 139.07183,
+  "top": 1244,
+  "base": 851,
+  "trails": 8,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 202091,
+  "checked": false,
+  "ext": [
+   2380,
+   2142
+  ]
+ },
+ {
   "id": "misery-mountain-hill",
   "name": "Misery Mountain Ski Hill",
   "region": "Alberta, Canada",
@@ -6656,7 +6741,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -7424,6 +7509,27 @@
   "ext": [
    3640,
    3962
+  ]
+ },
+ {
+  "id": "muikamachi-hakkaisan",
+  "name": "\u516b\u6d77\u5c71\u30b9\u30ad\u30fc\u5834, Muikamachi Hakkaisan",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 37.12446,
+  "lon": 138.99262,
+  "baseLat": 37.10802,
+  "baseLon": 138.97766,
+  "top": 1166,
+  "base": 357,
+  "trails": 13,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 251423,
+  "checked": false,
+  "ext": [
+   2338,
+   2786
   ]
  },
  {
@@ -8398,7 +8504,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -8466,6 +8572,28 @@
   "ext": [
    2170,
    1988
+  ]
+ },
+ {
+  "id": "portillo",
+  "name": "Portillo",
+  "region": "De Valparaiso, Chile",
+  "tz": "America/Santiago",
+  "lat": -32.83526,
+  "lon": -70.15362,
+  "baseLat": -32.84937,
+  "baseLon": -70.13646,
+  "top": 3941,
+  "base": 2578,
+  "trails": 7,
+  "lifts": 14,
+  "zones": false,
+  "bytes": 342044,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4480,
+   3360
   ]
  },
  {
@@ -9353,7 +9481,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -9400,6 +9528,49 @@
   "ext": [
    3388,
    3150
+  ]
+ },
+ {
+  "id": "shijinglong",
+  "name": "\u4e07\u79d1\u77f3\u4eac\u9f99\u6ed1\u96ea\u573a, Shijinglong",
+  "region": "Beijing, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.53077,
+  "lon": 115.95948,
+  "baseLat": 40.52242,
+  "baseLon": 115.96255,
+  "top": 815,
+  "base": 526,
+  "trails": 10,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 123750,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1456,
+   1834
+  ]
+ },
+ {
+  "id": "shirakaba-kogen-kokusai",
+  "name": "\u767d\u6a3a\u9ad8\u539f\u56fd\u969b\u30b9\u30ad\u30fc\u5834, Shirakaba Kogen Kokusai Ski, \u3057\u3089\u304b\u3070\u3053\u3046\u3052\u3093\u3053\u304f\u3055\u3044\u3059\u304d\u3044\u3058\u3087",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.12742,
+  "lon": 138.2891,
+  "baseLat": 36.12938,
+  "baseLon": 138.27275,
+  "top": 1836,
+  "base": 1559,
+  "trails": 2,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 237688,
+  "checked": false,
+  "ext": [
+   2380,
+   2352
   ]
  },
  {
@@ -11729,7 +11900,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

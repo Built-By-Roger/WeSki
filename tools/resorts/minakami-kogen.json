@@ -1,0 +1,45 @@
+{
+ "id": "minakami-kogen",
+ "name": "水上高原スキーリゾート, Minakami Kogen",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/568836635",
+ "include_ways": [
+  503238165,
+  503238167,
+  503238168,
+  503238169
+ ],
+ "osm_bbox": [
+  139.0679,
+  36.849,
+  139.0919,
+  36.8665
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "c39c5ee361e76a9c6d0b37fd7f2794f43ab4bb13",
+  "cc": "JP",
+  "runs": 12,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1454",
+  "web": "https://fujiwaraski.com/"
+ },
+ "area_name": "水上高原スキーリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "第3ロマンス"
+ ],
+ "isolated_notes": {
+  "第3ロマンス": "rule: not joined to the rest of the lifts on the map"
+ }
+}
