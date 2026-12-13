@@ -169,7 +169,9 @@ sends sign-in codes to the testers only, and that server code gets no access to 
 
 1. Bring the branch up to date with `main`, then run `node tools/preview/deploy.mjs`. The next merge to
    `main` replaces it with `main`, and the job "test-site" of that Deploy run must be green.
-2. Open the site and sign in with a tester's address.
+2. Open the site. Someone not signed in counts as a tester with a pass (owner, 2026-12-13; "Simulate free tier" in
+   Appearance & advanced shows the free app). To try real sign-in: pass screen → Sign out (this ends the tester pass on
+   that phone), then sign in with a tester's address.
 3. Buy a Day Pass with the test card 4242 4242 4242 4242 (any future date, security code 100).
 4. Create a group, and join it from a second phone.
 
