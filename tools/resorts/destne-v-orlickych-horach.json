@@ -1,0 +1,38 @@
+{
+ "id": "destne-v-orlickych-horach",
+ "name": "Deštné v Orlických horách",
+ "region": "dolnoslaskie, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "include_ways": [
+  175938594,
+  175938596,
+  175938597,
+  194170380,
+  194170381,
+  891071579
+ ],
+ "osm_bbox": [
+  16.3548,
+  50.2902,
+  16.3788,
+  50.3029
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "6cd36457c09b291433ae3aed935c90e77836ac6e",
+  "cc": "CZ",
+  "runs": 15,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "3057",
+  "web": "https://destne.cz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "id": "borovets",
+ "name": "Borovets",
+ "region": "Sofia, BG",
+ "tz": "Europe/Sofia",
+ "auto": true,
+ "area_osm": "relation/10622878",
+ "include_ways": [
+  26563270,
+  90514079,
+  90514082,
+  90514095,
+  124262041,
+  124263349,
+  152312820,
+  267247157,
+  401287827,
+  403308169,
+  1024512872,
+  1024512876,
+  1024524653,
+  1526249375
+ ],
+ "osm_bbox": [
+  23.5655,
+  42.1995,
+  23.6269,
+  42.2735
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c32e64673614d65c65f0123491f1976f62e9a55c",
+  "cc": "BG",
+  "runs": 51,
+  "lifts": 14,
+  "rated": 0.961,
+  "skimap": "1820",
+  "web": "https://www.borovets-bg.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
