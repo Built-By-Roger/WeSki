@@ -778,7 +778,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1226,7 +1226,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2077,7 +2077,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2735,7 +2735,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2756,7 +2756,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4798,6 +4798,49 @@
   ]
  },
  {
+  "id": "folgarida-marilleva",
+  "name": "Folgarida-Marilleva",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.27517,
+  "lon": 10.82695,
+  "baseLat": 46.31918,
+  "baseLon": 10.8362,
+  "top": 2166,
+  "base": 814,
+  "trails": 40,
+  "lifts": 26,
+  "zones": true,
+  "bytes": 1566237,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5446,
+   7070
+  ]
+ },
+ {
+  "id": "font-romeu-pyrenees-2000-font-romeu",
+  "name": "Font-Romeu Pyr\u00e9n\u00e9es 2000, Font-Romeu",
+  "region": "Pyr\u00e9n\u00e9es-Orientales, France",
+  "tz": "Europe/Paris",
+  "lat": 42.53553,
+  "lon": 2.0155,
+  "baseLat": 42.54394,
+  "baseLon": 2.03954,
+  "top": 2215,
+  "base": 1716,
+  "trails": 35,
+  "lifts": 25,
+  "zones": true,
+  "bytes": 1226014,
+  "checked": false,
+  "ext": [
+   5404,
+   5222
+  ]
+ },
+ {
   "id": "foret-blanche-vars-risoul",
   "name": "For\u00eat Blanche : Vars/Risoul",
   "region": "Hautes-Alpes, France",
@@ -5408,7 +5451,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -5622,7 +5665,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -6008,7 +6051,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -6142,6 +6185,27 @@
   "ext": [
    3598,
    8092
+  ]
+ },
+ {
+  "id": "hirmentaz-les-haberes",
+  "name": "Hirmentaz - Les Hab\u00e8res",
+  "region": "Haute-Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 46.2301,
+  "lon": 6.49501,
+  "baseLat": 46.24456,
+  "baseLon": 6.47126,
+  "top": 1604,
+  "base": 943,
+  "trails": 29,
+  "lifts": 19,
+  "zones": true,
+  "bytes": 607383,
+  "checked": false,
+  "ext": [
+   4200,
+   3164
   ]
  },
  {
@@ -7019,6 +7083,28 @@
   "ext": [
    2856,
    3780
+  ]
+ },
+ {
+  "id": "kals-matrei",
+  "name": "Kals-Matrei",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.99179,
+  "lon": 12.59699,
+  "baseLat": 46.99062,
+  "baseLon": 12.54331,
+  "top": 2420,
+  "base": 931,
+  "trails": 14,
+  "lifts": 15,
+  "zones": false,
+  "bytes": 1428567,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   8372,
+   4256
   ]
  },
  {
@@ -9859,7 +9945,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -11384,6 +11470,28 @@
   ]
  },
  {
+  "id": "obertauern",
+  "name": "Obertauern",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.23927,
+  "lon": 13.54806,
+  "baseLat": 47.24096,
+  "baseLon": 13.57217,
+  "top": 2296,
+  "base": 1629,
+  "trails": 29,
+  "lifts": 28,
+  "zones": false,
+  "bytes": 1090669,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5474,
+   5012
+  ]
+ },
+ {
   "id": "oc-bjelasnica-zoi-84",
   "name": "OC Bjela\u0161nica ZOI '84",
   "region": "Sarajevo, BA",
@@ -12360,7 +12468,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -13298,6 +13406,27 @@
   ]
  },
  {
+  "id": "roc-d-enfer",
+  "name": "Roc d'Enfer",
+  "region": "Haute-Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 46.19885,
+  "lon": 6.6126,
+  "baseLat": 46.22609,
+  "baseLon": 6.64135,
+  "top": 1792,
+  "base": 945,
+  "trails": 26,
+  "lifts": 16,
+  "zones": false,
+  "bytes": 968476,
+  "checked": false,
+  "ext": [
+   6426,
+   4270
+  ]
+ },
+ {
   "id": "romme-alpin",
   "name": "Romme Alpin",
   "region": "Dalarna, Sweden",
@@ -14145,7 +14274,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -17916,7 +18045,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

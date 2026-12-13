@@ -1124,6 +1124,16 @@
   "runs": 10,
   "lifts": 4
  },
+ "folgarida-marilleva": {
+  "made": "2026-12-13",
+  "runs": 40,
+  "lifts": 26
+ },
+ "font-romeu-pyrenees-2000-font-romeu": {
+  "made": "2026-12-13",
+  "runs": 35,
+  "lifts": 25
+ },
  "foret-blanche-vars-risoul": {
   "made": "2026-12-13",
   "runs": 102,
@@ -1439,6 +1449,11 @@
   "runs": 24,
   "lifts": 23
  },
+ "hirmentaz-les-haberes": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 19
+ },
  "hirugano-kogen": {
   "made": "2026-12-13",
   "runs": 8,
@@ -1643,6 +1658,11 @@
   "made": "2026-12-13",
   "runs": 2,
   "lifts": 6
+ },
+ "kals-matrei": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 15
  },
  "kamui-links": {
   "made": "2026-12-13",
@@ -2664,6 +2684,11 @@
   "runs": 49,
   "lifts": 19
  },
+ "obertauern": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 28
+ },
  "oc-bjelasnica-zoi-84": {
   "made": "2026-12-13",
   "runs": 19,
@@ -3108,6 +3133,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 6
+ },
+ "roc-d-enfer": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 16
  },
  "romme-alpin": {
   "made": "2026-12-13",

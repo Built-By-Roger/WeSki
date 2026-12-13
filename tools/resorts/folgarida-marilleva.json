@@ -1,0 +1,61 @@
+{
+ "id": "folgarida-marilleva",
+ "name": "Folgarida-Marilleva",
+ "region": "Trento, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/540714398",
+ "include_ways": [
+  30286316,
+  30286590,
+  30286605,
+  37132695,
+  39823167,
+  42438171,
+  42445774,
+  42445776,
+  42445777,
+  42445778,
+  42445779,
+  42445781,
+  42445782,
+  47099328,
+  50840884,
+  50844355,
+  94364347,
+  94364355,
+  94364358,
+  107041756,
+  702183347,
+  907693526,
+  907693527,
+  907693550,
+  908011728,
+  1360625135
+ ],
+ "osm_bbox": [
+  10.8026,
+  46.2607,
+  10.8724,
+  46.3229
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "29b30f99e12f6399919a7bbd34ab3ad948bf6ede",
+  "cc": "IT",
+  "runs": 92,
+  "lifts": 26,
+  "rated": 0.989,
+  "skimap": null,
+  "web": "https://www.visittrentino.info/en/trentino/ski-areas/alpine-skiing/folgarida-marilleva-skiarea-campiglio-dolomiti-di-brenta-val-di-sole-val-rendena_md_2211"
+ },
+ "area_name": "Folgarida-Marilleva",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
