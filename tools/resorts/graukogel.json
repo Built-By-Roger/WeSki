@@ -1,0 +1,36 @@
+{
+ "id": "graukogel",
+ "name": "Graukogel",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/14367672",
+ "include_ways": [
+  32014886,
+  187922256,
+  443576005
+ ],
+ "osm_bbox": [
+  13.1358,
+  47.1038,
+  13.1719,
+  47.1188
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "44685c49517f5a52c35d765c5defd207be75edbf",
+  "cc": "AT",
+  "runs": 9,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "597",
+  "web": "https://www.skigastein.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

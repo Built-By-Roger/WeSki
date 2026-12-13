@@ -1,0 +1,51 @@
+{
+ "id": "brusti-attinghausen",
+ "name": "Brüsti – Attinghausen",
+ "region": "Uri, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1227118142",
+ "include_ways": [
+  331318846,
+  331320407,
+  401876758,
+  1043079658,
+  1552392943
+ ],
+ "osm_bbox": [
+  8.595,
+  46.8377,
+  8.6329,
+  46.864
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "71cf9958c639247ae6cac4a3bec2eb9137937e60",
+  "cc": "CH",
+  "runs": 5,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "17936",
+  "web": "https://www.xn--brsti-surenenpass-32b.ch/"
+ },
+ "area_name": "Brüsti – Attinghausen",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Luftseilbahn Attinghausen-Kohlplatz",
+  "Luftseilbahn Kohlplatz–Brüsti",
+  "Waldnacht-Brüsti"
+ ],
+ "isolated_notes": {
+  "Luftseilbahn Attinghausen-Kohlplatz": "rule: not joined to the rest of the lifts on the map",
+  "Luftseilbahn Kohlplatz–Brüsti": "rule: not joined to the rest of the lifts on the map",
+  "Waldnacht-Brüsti": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them); lifts not joined to the rest of the map (isolated by rule): Waldnacht-Brüsti, Luftseilbahn Kohlplatz–Brüsti, Luftseilbahn Attinghausen-Kohlplatz"
+}

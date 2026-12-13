@@ -1,0 +1,46 @@
+{
+ "id": "gresse-en-vercors",
+ "name": "Gresse en Vercors",
+ "region": "Isère, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/549102651",
+ "include_ways": [
+  164060063,
+  213110385,
+  213110387,
+  213110408,
+  213110409,
+  213110410,
+  213110412,
+  213110417,
+  213110420,
+  1027511018
+ ],
+ "osm_bbox": [
+  5.5222,
+  44.8738,
+  5.5572,
+  44.9005
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "b2b17f3b9d21a8d5f61a25fbd662766b17b4d8ad",
+  "cc": "FR",
+  "runs": 20,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "723",
+  "web": "https://www.gresse-en-vercors.fr"
+ },
+ "area_name": "Gresse en Vercors",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

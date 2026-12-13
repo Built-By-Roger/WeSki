@@ -1,0 +1,37 @@
+{
+ "id": "springenboden",
+ "name": "Springenboden",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1446373111",
+ "include_ways": [
+  220730600
+ ],
+ "osm_bbox": [
+  7.5653,
+  46.6092,
+  7.5891,
+  46.6227
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "03afb38e0ea197ad18a15fb38a24df3725d8f0ad",
+  "cc": "CH",
+  "runs": 5,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Springenboden",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "nayoro-piyashiri",
+ "name": "ピヤシリスキー場, Nayoro Piyashiri",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/290283443",
+ "include_ways": [
+  513101461,
+  513101462,
+  513101463
+ ],
+ "osm_bbox": [
+  142.503,
+  44.3993,
+  142.5249,
+  44.4186
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "a3f7c06cc2a668b54ab2ad04f49467e845ffe787",
+  "cc": "JP",
+  "runs": 8,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1247",
+  "web": "https://www.nayoro.co.jp/piyashiri/"
+ },
+ "area_name": "ピヤシリスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
