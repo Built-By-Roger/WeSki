@@ -1,0 +1,42 @@
+{
+ "id": "abondance",
+ "name": "Abondance",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/5763633",
+ "include_ways": [
+  55037927,
+  55038474,
+  151490329,
+  151490330,
+  151490331,
+  151490332,
+  316300475,
+  317447558,
+  889626179
+ ],
+ "osm_bbox": [
+  6.6834,
+  46.256,
+  6.7297,
+  46.2853
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "d3d69f021189f84fe11396cd2078f905ebd0beb9",
+  "cc": "FR",
+  "runs": 19,
+  "lifts": 9,
+  "rated": 0.947,
+  "skimap": "4389",
+  "web": "https://www.portesdusoleil.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -34,6 +34,11 @@
   "runs": 83,
   "lifts": 7
  },
+ "abondance": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 9
+ },
  "adatara-kogen": {
   "made": "2026-12-13",
   "runs": 6,
@@ -1033,6 +1038,11 @@
   "made": "2026-11-25",
   "runs": 243,
   "lifts": 15
+ },
+ "crevacol": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 3
  },
  "crotched-mountain-ride": {
   "made": "2026-11-25",
@@ -3534,6 +3544,11 @@
   "runs": 29,
   "lifts": 11
  },
+ "raurisertal": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 12
+ },
  "red-lodge-mountain": {
   "made": "2026-12-13",
   "runs": 57,
@@ -3793,6 +3808,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 7
+ },
+ "saint-leger-les-melezes": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 10
  },
  "saint-luc-chandolin": {
   "made": "2026-12-13",
@@ -4484,6 +4504,11 @@
   "runs": 154,
   "lifts": 15
  },
+ "sulden": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 11
+ },
  "sun-peaks": {
   "made": "2026-11-25",
   "runs": 174,
@@ -4533,6 +4558,11 @@
   "made": "2026-12-13",
   "runs": 50,
   "lifts": 7
+ },
+ "super-besse": {
+  "made": "2026-12-13",
+  "runs": 67,
+  "lifts": 37
  },
  "sureanu": {
   "made": "2026-12-13",
