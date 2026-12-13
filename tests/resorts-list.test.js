@@ -16,7 +16,7 @@ describe('the start-screen mountain list', () => {
   });
 
   it('has no two built mountains with the same name or the same summit', () => {
-    const norm = (s) => s.toLowerCase().replace(/^(mont|mount|mt\.?)\s+/, '').replace(/[^a-z0-9]/g, '');
+    const norm = (s) => s.toLowerCase().replace(/^(mont|mount|mt\.?)\s+/, '').replace(/[^\p{L}\p{N}]/gu, '');
     for (let i = 0; i < built.length; i++) {
       for (let j = i + 1; j < built.length; j++) {
         const a = built[i], b = built[j];

@@ -414,7 +414,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -711,7 +711,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1323,7 +1323,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1871,7 +1871,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1892,7 +1892,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3021,6 +3021,27 @@
   ]
  },
  {
+  "id": "echo-valley-nagano-prefecture",
+  "name": "\u30a8\u30b3\u30fc\u30d0\u30ec\u30fc, Echo Valley",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.11646,
+  "lon": 138.19084,
+  "baseLat": 36.12049,
+  "baseLon": 138.21049,
+  "top": 1790,
+  "base": 1459,
+  "trails": 0,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 194432,
+  "checked": false,
+  "ext": [
+   2702,
+   1694
+  ]
+ },
+ {
   "id": "echo-valley-washington",
   "name": "Echo Valley",
   "region": "Washington, USA",
@@ -3520,7 +3541,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3571,6 +3592,28 @@
   ]
  },
  {
+  "id": "hafjell",
+  "name": "Hafjell",
+  "region": "Innlandet, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 61.23185,
+  "lon": 10.52188,
+  "baseLat": 61.23513,
+  "baseLon": 10.44717,
+  "top": 1056,
+  "base": 194,
+  "trails": 24,
+  "lifts": 17,
+  "zones": true,
+  "bytes": 1651757,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5124,
+   4606
+  ]
+ },
+ {
   "id": "hakuba-happo-one",
   "name": "\u767d\u99ac\u516b\u65b9\u5c3e\u6839, Hakuba Happo One",
   "region": "Nagano Prefecture, Japan",
@@ -3584,7 +3627,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -3711,7 +3754,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -4035,6 +4078,27 @@
   ]
  },
  {
+  "id": "iwappara",
+  "name": "\u5ca9\u539f\u30b9\u30ad\u30fc\u5834, Iwappara",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.9542,
+  "lon": 138.83832,
+  "baseLat": 36.93249,
+  "baseLon": 138.84104,
+  "top": 983,
+  "base": 396,
+  "trails": 0,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 282849,
+  "checked": false,
+  "ext": [
+   1862,
+   3388
+  ]
+ },
+ {
   "id": "jack-frost-mountain",
   "name": "Jack Frost Mountain",
   "region": "Pennsylvania, USA",
@@ -4246,6 +4310,27 @@
   "ext": [
    9648,
    9054
+  ]
+ },
+ {
+  "id": "kandatsu-kogen-kandatsu-kogen-suki-ba",
+  "name": "\u795e\u7acb\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Kandatsu Kogen Ski Resort, Kandatsu k\u014dgen suk\u012b-ba",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.89594,
+  "lon": 138.80657,
+  "baseLat": 36.91085,
+  "baseLon": 138.81282,
+  "top": 969,
+  "base": 469,
+  "trails": 16,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 271077,
+  "checked": false,
+  "ext": [
+   2422,
+   2576
   ]
  },
  {
@@ -5940,7 +6025,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -7307,6 +7392,28 @@
   ]
  },
  {
+  "id": "pheonix-park",
+  "name": "\ud718\ub2c9\uc2a4 \ud3c9\ucc3d, Pheonix Park",
+  "region": "Kangwon-Do, South Korea",
+  "tz": "Asia/Seoul",
+  "lat": 37.57429,
+  "lon": 128.30984,
+  "baseLat": 37.58197,
+  "baseLon": 128.32564,
+  "top": 1055,
+  "base": 657,
+  "trails": 20,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 261609,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2758,
+   2128
+  ]
+ },
+ {
   "id": "phoenix-mountain",
   "name": "Phoenix Mountain",
   "region": "British Columbia, Canada",
@@ -7489,7 +7596,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -7790,6 +7897,28 @@
   "ext": [
    1932,
    3150
+  ]
+ },
+ {
+  "id": "resort-hebei-504760",
+  "name": "\u96ea\u5982\u610f\u6ed1\u96ea\u573a",
+  "region": "Hebei, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.93169,
+  "lon": 115.48925,
+  "baseLat": 40.91651,
+  "baseLon": 115.47121,
+  "top": 2120,
+  "base": 1664,
+  "trails": 29,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 376658,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3234,
+   4102
   ]
  },
  {
@@ -8273,7 +8402,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -9211,6 +9340,27 @@
   "ext": [
    2338,
    2646
+  ]
+ },
+ {
+  "id": "sugadaira-taro",
+  "name": "\u83c5\u5e73\u9ad8\u539f\u592a\u90ce\u30b9\u30ad\u30fc\u5834, Sugadaira Taro Area",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.536,
+  "lon": 138.33489,
+  "baseLat": 36.53189,
+  "baseLon": 138.33016,
+  "top": 1443,
+  "base": 1267,
+  "trails": 7,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 214694,
+  "checked": false,
+  "ext": [
+   1932,
+   2114
   ]
  },
  {
@@ -10305,7 +10455,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

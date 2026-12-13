@@ -1188,6 +1188,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "echo-valley-nagano-prefecture": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "echo-valley-washington": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1313,6 +1317,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "hafjell": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "hakuba-happo-one": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -1413,6 +1421,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "iwappara": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "jack-frost-mountain": {
    "country": "US",
    "phone": "570-443-4708",
@@ -1467,6 +1479,10 @@
   },
   "juwel-alpbachtal-wildschonau": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "kandatsu-kogen-kandatsu-kogen-suki-ba": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "karpacz-arena": {
@@ -2181,6 +2197,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "pheonix-park": {
+   "country": "KR",
+   "checked": "2026-12-13"
+  },
   "phoenix-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2289,6 +2309,10 @@
   "red-river": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "resort-hebei-504760": {
+   "country": "CN",
+   "checked": "2026-12-13"
   },
   "resort-hebei-958659": {
    "country": "CN",
@@ -2623,6 +2647,10 @@
   },
   "strbske-pleso": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "sugadaira-taro": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "sugar-bowl": {

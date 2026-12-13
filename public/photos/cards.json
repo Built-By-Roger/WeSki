@@ -714,6 +714,11 @@
   "runs": 15,
   "lifts": 2
  },
+ "echo-valley-nagano-prefecture": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 7
+ },
  "echo-valley-washington": {
   "made": "2026-12-13",
   "runs": 7,
@@ -844,6 +849,11 @@
   "runs": 51,
   "lifts": 6
  },
+ "hafjell": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 17
+ },
  "hakuba-happo-one": {
   "made": "2026-12-13",
   "runs": 28,
@@ -954,6 +964,11 @@
   "runs": 18,
   "lifts": 14
  },
+ "iwappara": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 7
+ },
  "jack-frost-mountain": {
   "made": "2026-11-25",
   "runs": 21,
@@ -1003,6 +1018,11 @@
   "made": "2026-12-13",
   "runs": 32,
   "lifts": 22
+ },
+ "kandatsu-kogen-kandatsu-kogen-suki-ba": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 6
  },
  "karpacz-arena": {
   "made": "2026-12-13",
@@ -1724,6 +1744,11 @@
   "runs": 24,
   "lifts": 14
  },
+ "pheonix-park": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 7
+ },
  "phoenix-mountain": {
   "made": "2026-12-13",
   "runs": 16,
@@ -1837,6 +1862,11 @@
  "red-river": {
   "made": "2026-11-25",
   "runs": 68,
+  "lifts": 7
+ },
+ "resort-hebei-504760": {
+  "made": "2026-12-13",
+  "runs": 29,
   "lifts": 7
  },
  "resort-hebei-958659": {
@@ -2172,6 +2202,11 @@
  "strbske-pleso": {
   "made": "2026-12-13",
   "runs": 0,
+  "lifts": 7
+ },
+ "sugadaira-taro": {
+  "made": "2026-12-13",
+  "runs": 7,
   "lifts": 7
  },
  "sugar-bowl": {
