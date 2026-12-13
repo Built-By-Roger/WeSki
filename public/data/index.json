@@ -992,7 +992,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1548,7 +1548,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2571,7 +2571,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2856,6 +2856,27 @@
   "ext": [
    1498,
    1330
+  ]
+ },
+ {
+  "id": "brantling-slopes",
+  "name": "Brantling Ski Slopes",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 43.1501,
+  "lon": -77.06881,
+  "baseLat": 43.15104,
+  "baseLon": -77.0662,
+  "top": 194,
+  "base": 135,
+  "trails": 9,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 119058,
+  "checked": false,
+  "ext": [
+   1162,
+   1400
   ]
  },
  {
@@ -3423,7 +3444,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3444,7 +3465,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4665,7 +4686,7 @@
   "trails": 202,
   "lifts": 102,
   "zones": true,
-  "bytes": 4519885,
+  "bytes": 4514158,
   "checked": true,
   "ext": [
    11675,
@@ -5054,6 +5075,27 @@
   "ext": [
    8988,
    6804
+  ]
+ },
+ {
+  "id": "degersheim",
+  "name": "Degersheim",
+  "region": "Appenzell Ausserrhoden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 47.3573,
+  "lon": 9.20197,
+  "baseLat": 47.36953,
+  "baseLon": 9.19598,
+  "top": 1050,
+  "base": 808,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 290485,
+  "checked": false,
+  "ext": [
+   1428,
+   2352
   ]
  },
  {
@@ -6895,7 +6937,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -7302,7 +7344,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -7710,7 +7752,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -9065,6 +9107,28 @@
   "ext": [
    9648,
    9054
+  ]
+ },
+ {
+  "id": "juwel-reith-im-alpbachtal",
+  "name": "Ski Juwel - Reith im Alpbachtal",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.39614,
+  "lon": 11.87168,
+  "baseLat": 47.41454,
+  "baseLon": 11.8801,
+  "top": 1228,
+  "base": 654,
+  "trails": 4,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 302705,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1680,
+   2982
   ]
  },
  {
@@ -12740,7 +12804,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -15608,7 +15672,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -16253,6 +16317,28 @@
   "ext": [
    1932,
    3150
+  ]
+ },
+ {
+  "id": "rein-in-taufers-riva-di-tures-rein-in-ta",
+  "name": "Rein in Taufers - Riva di Tures, Rein in Taufers, Riva di Tures",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.95472,
+  "lon": 12.05961,
+  "baseLat": 46.95043,
+  "baseLon": 12.06639,
+  "top": 1838,
+  "base": 1582,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 169816,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1568,
+   1624
   ]
  },
  {
@@ -17661,6 +17747,27 @@
   ]
  },
  {
+  "id": "sarn-heinzenberg",
+  "name": "Sarn Heinzenberg",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.73202,
+  "lon": 9.36863,
+  "baseLat": 46.72227,
+  "baseLon": 9.40429,
+  "top": 2051,
+  "base": 1309,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 343193,
+  "checked": false,
+  "ext": [
+   3808,
+   2674
+  ]
+ },
+ {
   "id": "saskadena-six",
   "name": "Saskadena Six",
   "region": "Vermont, USA",
@@ -18124,7 +18231,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -22662,6 +22769,27 @@
   ]
  },
  {
+  "id": "ward",
+  "name": "Ski Ward",
+  "region": "Massachusetts, USA",
+  "tz": "America/New_York",
+  "lat": 42.2984,
+  "lon": -71.68057,
+  "baseLat": 42.30112,
+  "baseLon": -71.68285,
+  "top": 162,
+  "base": 108,
+  "trails": 8,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 143296,
+  "checked": false,
+  "ext": [
+   1218,
+   1344
+  ]
+ },
+ {
   "id": "washigatake",
   "name": "\u9df2\u30f6\u5cb3\u30b9\u30ad\u30fc\u5834, Washigatake",
   "region": "Gifu Prefecture, Japan",
@@ -22760,7 +22888,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

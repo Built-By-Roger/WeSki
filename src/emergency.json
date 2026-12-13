@@ -1230,6 +1230,10 @@
    "source": "https://skimap.org/skimaps/view/38728",
    "checked": "2026-11-24"
   },
+  "brantling-slopes": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "breckenridge": {
    "country": "US",
    "phone": "970-496-7911",
@@ -1701,6 +1705,10 @@
    "label": "Deer Valley Ski Patrol",
    "source": "https://www.deervalley.com/explore-the-mountain/safety-and-conduct",
    "checked": "2026-11-23"
+  },
+  "degersheim": {
+   "country": "CH",
+   "checked": "2026-12-13"
   },
   "destne-v-orlickych-horach": {
    "country": "CZ",
@@ -2496,6 +2504,10 @@
    "checked": "2026-11-24"
   },
   "juwel-alpbachtal-wildschonau": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "juwel-reith-im-alpbachtal": {
    "country": "AT",
    "checked": "2026-12-13"
   },
@@ -3996,6 +4008,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "rein-in-taufers-riva-di-tures-rein-in-ta": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "reiteralm": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -4267,6 +4283,10 @@
   },
   "sapporo-teine": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "sarn-heinzenberg": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "saskadena-six": {
@@ -5305,6 +5325,10 @@
   },
   "wakasa-hyonosen-wakasa-hyonosen-suki-ba": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "ward": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "washigatake": {
