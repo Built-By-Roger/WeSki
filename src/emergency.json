@@ -958,6 +958,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "cardrona-alpine": {
+   "country": "NZ",
+   "checked": "2026-12-13"
+  },
   "cascade-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1170,6 +1174,10 @@
   },
   "fairmont-hot-springs": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "fajtuv-kopec": {
+   "country": "CZ",
    "checked": "2026-12-13"
   },
   "falls-creek": {
@@ -1958,6 +1966,10 @@
    "source": "https://www.okemo.com/the-mountain/about-the-mountain/mountain-safety.aspx",
    "checked": "2026-11-23"
   },
+  "oppdal-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "otis-ridge": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2280,6 +2292,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "skiareal-horni-domky-lysa-hora": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "skiarena-fackovske-sedlo": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -2453,6 +2469,10 @@
    "source": "https://www.stratton.com/the-mountain/safety-and-responsibility/ski-patrol",
    "checked": "2026-11-23"
   },
+  "strbske-pleso": {
+   "country": "SK",
+   "checked": "2026-12-13"
+  },
   "sugar-bowl": {
    "country": "US",
    "checked": "2026-11-23"
@@ -2525,6 +2545,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "tahko": {
+   "country": "FI",
+   "checked": "2026-12-13"
+  },
   "tahoe-donner-downhill": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2539,6 +2563,10 @@
   },
   "tanndalen": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "tanvaldsky-spicak": {
+   "country": "CZ",
    "checked": "2026-12-13"
   },
   "taos-valley": {

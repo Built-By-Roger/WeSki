@@ -1,0 +1,50 @@
+{
+ "id": "oppdal-skisenter",
+ "name": "Oppdal Skisenter",
+ "region": "Trøndelag, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "way/1359304443",
+ "include_ways": [
+  30081228,
+  30081230,
+  30081231,
+  30081232,
+  51360326,
+  85339795,
+  85351478,
+  85351487,
+  85737751,
+  85737754,
+  85737757,
+  1356656096,
+  1356660483,
+  1356662307,
+  1496439071
+ ],
+ "osm_bbox": [
+  9.6364,
+  62.5986,
+  9.7337,
+  62.6394
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "290900246f080b8a494d14c645c06175710b1003",
+  "cc": "NO",
+  "runs": 56,
+  "lifts": 15,
+  "rated": 0.982,
+  "skimap": "1850",
+  "web": "https://www.alpinco.com/no/oppdal"
+ },
+ "area_name": "Oppdal Skisenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

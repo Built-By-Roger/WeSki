@@ -1960,6 +1960,28 @@
   ]
  },
  {
+  "id": "cardrona-alpine",
+  "name": "Cardrona Alpine",
+  "region": "Otago Region, New Zealand",
+  "tz": "Pacific/Auckland",
+  "lat": -44.85207,
+  "lon": 168.93946,
+  "baseLat": -44.87529,
+  "baseLon": 168.96318,
+  "top": 1908,
+  "base": 1267,
+  "trails": 65,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 446007,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3892,
+   3934
+  ]
+ },
+ {
   "id": "cascade-mountain",
   "name": "Cascade Mountain",
   "region": "Wisconsin, USA",
@@ -2909,6 +2931,28 @@
   "ext": [
    2702,
    2184
+  ]
+ },
+ {
+  "id": "fajtuv-kopec",
+  "name": "Fajt\u016fv kopec",
+  "region": "Vysocina, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 49.36024,
+  "lon": 16.02618,
+  "baseLat": 49.3623,
+  "baseLon": 16.02872,
+  "top": 557,
+  "base": 495,
+  "trails": 3,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 123765,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1134,
+   1246
   ]
  },
  {
@@ -6256,6 +6300,28 @@
   ]
  },
  {
+  "id": "oppdal-skisenter",
+  "name": "Oppdal Skisenter",
+  "region": "Tr\u00f8ndelag, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 62.62861,
+  "lon": 9.65449,
+  "baseLat": 62.60166,
+  "baseLon": 9.6856,
+  "top": 1325,
+  "base": 587,
+  "trails": 28,
+  "lifts": 15,
+  "zones": false,
+  "bytes": 902465,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5264,
+   4816
+  ]
+ },
+ {
   "id": "otis-ridge",
   "name": "Otis Ridge",
   "region": "Massachusetts, USA",
@@ -7610,6 +7676,28 @@
   ]
  },
  {
+  "id": "skiareal-horni-domky-lysa-hora",
+  "name": "Skiare\u00e1l Horn\u00ed Domky - Lys\u00e1 Hora",
+  "region": "Liberec, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.75398,
+  "lon": 15.50658,
+  "baseLat": 50.7372,
+  "baseLon": 15.4789,
+  "top": 1311,
+  "base": 654,
+  "trails": 5,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 359325,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2870,
+   2800
+  ]
+ },
+ {
   "id": "skiarena-fackovske-sedlo",
   "name": "Skiarena Fa\u010dkovsk\u00e9 sedlo",
   "region": "Trenciansky kraj, Slovakia",
@@ -8285,6 +8373,28 @@
   ]
  },
  {
+  "id": "strbske-pleso",
+  "name": "\u0160trbsk\u00e9 Pleso",
+  "region": "Presov, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.14424,
+  "lon": 20.04015,
+  "baseLat": 49.12912,
+  "baseLon": 20.05957,
+  "top": 1824,
+  "base": 1379,
+  "trails": 0,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 280739,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2338,
+   2646
+  ]
+ },
+ {
   "id": "sugar-bowl",
   "name": "Sugar Bowl",
   "region": "California, USA",
@@ -8580,6 +8690,28 @@
   ]
  },
  {
+  "id": "tahko",
+  "name": "Tahko",
+  "region": "Northern Savonia, Finland",
+  "tz": "Europe/Helsinki",
+  "lat": 63.28846,
+  "lon": 28.00006,
+  "baseLat": 63.29648,
+  "baseLon": 28.02747,
+  "top": 294,
+  "base": 102,
+  "trails": 15,
+  "lifts": 15,
+  "zones": false,
+  "bytes": 394399,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2576,
+   2198
+  ]
+ },
+ {
   "id": "tahoe-donner-downhill",
   "name": "Tahoe Donner Downhill",
   "region": "California, USA",
@@ -8641,6 +8773,28 @@
   "ext": [
    2940,
    3402
+  ]
+ },
+ {
+  "id": "tanvaldsky-spicak",
+  "name": "Tanvaldsk\u00fd \u0160pi\u010d\u00e1k",
+  "region": "Liberec, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.75151,
+  "lon": 15.28205,
+  "baseLat": 50.75953,
+  "baseLon": 15.27224,
+  "top": 806,
+  "base": 540,
+  "trails": 7,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 314881,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1918,
+   1918
   ]
  },
  {
