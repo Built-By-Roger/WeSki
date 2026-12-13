@@ -799,6 +799,11 @@
   "runs": 143,
   "lifts": 17
  },
+ "jasna-low-tatras": {
+  "made": "2026-12-13",
+  "runs": 42,
+  "lifts": 25
+ },
  "jay-peak": {
   "made": "2026-11-25",
   "runs": 91,
@@ -988,6 +993,11 @@
   "made": "2026-11-25",
   "runs": 14,
   "lifts": 11
+ },
+ "madarao-kogen-mountain": {
+  "made": "2026-12-13",
+  "runs": 30,
+  "lifts": 9
  },
  "magic-mountain": {
   "made": "2026-11-25",
@@ -1259,6 +1269,11 @@
   "runs": 70,
   "lifts": 6
  },
+ "nanshan": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 23
+ },
  "nashoba-valley": {
   "made": "2026-11-25",
   "runs": 17,
@@ -1288,6 +1303,11 @@
   "made": "2026-11-25",
   "runs": 92,
   "lifts": 20
+ },
+ "nozawa-onsen": {
+  "made": "2026-12-13",
+  "runs": 39,
+  "lifts": 17
  },
  "nub-s-nob": {
   "made": "2026-12-13",
@@ -1883,6 +1903,11 @@
   "made": "2026-12-13",
   "runs": 27,
   "lifts": 9
+ },
+ "trysil": {
+  "made": "2026-12-13",
+  "runs": 80,
+  "lifts": 39
  },
  "tussey-mountain": {
   "made": "2026-12-13",

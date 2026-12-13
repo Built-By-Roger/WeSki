@@ -351,7 +351,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -562,7 +562,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1088,7 +1088,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1550,7 +1550,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1571,7 +1571,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -2836,7 +2836,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -2900,7 +2900,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -3027,7 +3027,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -3369,6 +3369,28 @@
   "ext": [
    6972,
    5138
+  ]
+ },
+ {
+  "id": "jasna-low-tatras",
+  "name": "Jasna Low Tatras",
+  "region": "Banska Bystrica, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 48.94379,
+  "lon": 19.59034,
+  "baseLat": 48.97984,
+  "baseLon": 19.59388,
+  "top": 2003,
+  "base": 944,
+  "trails": 42,
+  "lifts": 25,
+  "zones": true,
+  "bytes": 1323788,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3500,
+   7378
   ]
  },
  {
@@ -4175,6 +4197,27 @@
   ]
  },
  {
+  "id": "madarao-kogen-mountain",
+  "name": "\u6591\u5c3e\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Madarao Kogen Mountain",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.8413,
+  "lon": 138.27517,
+  "baseLat": 36.85142,
+  "baseLon": 138.28486,
+  "top": 1341,
+  "base": 918,
+  "trails": 30,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 373616,
+  "checked": false,
+  "ext": [
+   2660,
+   2464
+  ]
+ },
+ {
   "id": "magic-mountain",
   "name": "Magic Mountain",
   "region": "Vermont, USA",
@@ -4653,7 +4696,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -5317,6 +5360,28 @@
   ]
  },
  {
+  "id": "nanshan",
+  "name": "\u5357\u5c71\u6ed1\u96ea\u573a, Nanshan",
+  "region": "Beijing, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.3247,
+  "lon": 116.85561,
+  "baseLat": 40.3328,
+  "baseLon": 116.85515,
+  "top": 254,
+  "base": 72,
+  "trails": 24,
+  "lifts": 23,
+  "zones": true,
+  "bytes": 208711,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1498,
+   2044
+  ]
+ },
+ {
   "id": "nashoba-valley",
   "name": "Nashoba Valley",
   "region": "Massachusetts, USA",
@@ -5440,6 +5505,27 @@
   "ext": [
    4256,
    5670
+  ]
+ },
+ {
+  "id": "nozawa-onsen",
+  "name": "\u91ce\u6ca2\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Nozawa Onsen",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.89799,
+  "lon": 138.48616,
+  "baseLat": 36.91534,
+  "baseLon": 138.44359,
+  "top": 1644,
+  "base": 562,
+  "trails": 39,
+  "lifts": 17,
+  "zones": false,
+  "bytes": 991326,
+  "checked": false,
+  "ext": [
+   5390,
+   5138
   ]
  },
  {
@@ -5922,7 +6008,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -6512,7 +6598,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -7953,6 +8039,28 @@
   ]
  },
  {
+  "id": "trysil",
+  "name": "Trysil",
+  "region": "Innlandet, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 61.30885,
+  "lon": 12.1692,
+  "baseLat": 61.3281,
+  "baseLon": 12.2222,
+  "top": 1104,
+  "base": 408,
+  "trails": 80,
+  "lifts": 39,
+  "zones": true,
+  "bytes": 2056908,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6538,
+   5726
+  ]
+ },
+ {
   "id": "tussey-mountain",
   "name": "Tussey Mountain",
   "region": "Pennsylvania, USA",
@@ -8219,7 +8327,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

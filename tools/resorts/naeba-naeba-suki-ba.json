@@ -1,0 +1,51 @@
+{
+ "id": "naeba-naeba-suki-ba",
+ "name": "苗場スキー場, Naeba Ski Resort, Naeba sukī-ba",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/952129313",
+ "include_ways": [
+  390181227,
+  391119290,
+  391700138,
+  391700404,
+  391863929,
+  391863932,
+  391865126,
+  391865127,
+  391865128,
+  391865129,
+  391865130,
+  391867018,
+  1088882880,
+  1088882881,
+  1089536726
+ ],
+ "osm_bbox": [
+  138.7452,
+  36.7818,
+  138.7891,
+  36.8453
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "5426b57377f8351750f77011e858ee74328d8c3a",
+  "cc": "JP",
+  "runs": 32,
+  "lifts": 15,
+  "rated": 1.0,
+  "skimap": "1505",
+  "web": "https://www.princehotels.co.jp/ski/naeba/"
+ },
+ "area_name": "苗場スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

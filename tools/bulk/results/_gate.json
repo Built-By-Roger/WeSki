@@ -1,562 +1,144 @@
 [
  {
-  "id": "aletsch-arena",
-  "name": "Aletsch Arena",
-  "region": "Valais, Switzerland",
-  "seconds": 252,
+  "id": "nozawa-onsen",
+  "name": "野沢温泉スキー場, Nozawa Onsen",
+  "region": "Nagano Prefecture, Japan",
+  "seconds": 132,
   "hold": [],
   "soft": [
-   "lift ends: 0 outside the network, 4 with no run",
+   "lift ends: 0 outside the network, 1 with no run",
    "ratings not checked against the resort"
   ],
-  "osk_lifts": 43,
-  "osk_runs": 206,
-  "lifts": 40,
-  "runs": 225,
-  "named": 74,
-  "km": 98.4,
+  "osk_lifts": 17,
+  "osk_runs": 55,
+  "lifts": 17,
+  "runs": 64,
+  "named": 39,
+  "km": 41.9,
   "osk_lift_ids_on_map": [
-   40,
-   43
+   17,
+   17
   ],
   "reachable": [
-   225,
-   225
+   64,
+   64
   ],
   "conn": {
    "unreachable": 0,
-   "dead_end": 5,
+   "dead_end": 0,
    "outside_core": 0,
+   "lift_end": 1,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "joetsu-international-joetsu-kokusai",
+  "name": "上越国際, Joetsu International, Jōetsu kokusai",
+  "region": "Niigata Prefecture, Japan",
+  "seconds": 155,
+  "hold": [
+   "lifts not joined to the rest of the map (isolated by rule): Touma No. 4 Quad Lift, Touma No. 3 Romance Lift, 当間第2ロマンスリフト, Touma No. 1 Romance Lift, Touma No. 5 Romance Lift"
+  ],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 19,
+  "osk_runs": 41,
+  "lifts": 19,
+  "runs": 51,
+  "named": 5,
+  "km": 23.0,
+  "osk_lift_ids_on_map": [
+   19,
+   19
+  ],
+  "reachable": [
+   42,
+   51
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "hold"
+ },
+ {
+  "id": "skiresort-cerna-hora-pec",
+  "name": "Skiresort Černá Hora-Pec",
+  "region": "dolnoslaskie, Poland",
+  "seconds": 184,
+  "hold": [
+   "2 lift ends cut off: Vlek chata Hajenka (nefunkcni) (base): not reachable: no way back; Vlek chata Hajenka (nefunkcni) (top): not reachable: no way back",
+   "lifts not joined to the rest of the map (isolated by rule): Saxner, Family Express, Black Mountain Express, Protěž, Hofmanky Express, Lanová dráha Portášky"
+  ],
+  "soft": [
+   "lift ends: 2 outside the network, 4 with no run",
+   "ratings not checked against the resort",
+   "30 m terrain",
+   "4 lift ends joined by rule"
+  ],
+  "osk_lifts": 58,
+  "osk_runs": 103,
+  "lifts": 63,
+  "runs": 97,
+  "named": 40,
+  "km": 38.1,
+  "osk_lift_ids_on_map": [
+   58,
+   58
+  ],
+  "reachable": [
+   39,
+   98
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 2,
    "lift_end": 4,
    "uphill": 0,
-   "doubled": 2
-  },
-  "guess_pct": 4,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "antelope-butte",
-  "name": "Antelope Butte",
-  "region": "Wyoming, USA",
-  "seconds": 62,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 3,
-  "osk_runs": 47,
-  "lifts": 3,
-  "runs": 47,
-  "named": 40,
-  "km": 19.1,
-  "osk_lift_ids_on_map": [
-   3,
-   3
-  ],
-  "reachable": [
-   47,
-   47
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 1,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "apache",
-  "name": "Ski Apache",
-  "region": "New Mexico, USA",
-  "seconds": 78,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Apache Bowl Triple Chair #6",
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 9,
-  "osk_runs": 46,
-  "lifts": 9,
-  "runs": 49,
-  "named": 44,
-  "km": 31.2,
-  "osk_lift_ids_on_map": [
-   9,
-   9
-  ],
-  "reachable": [
-   49,
-   49
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
    "doubled": 0
   },
   "guess_pct": 0,
   "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "arctic-valley",
-  "name": "Arctic Valley",
-  "region": "Alaska, USA",
-  "seconds": 83,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 3,
-  "osk_runs": 21,
-  "lifts": 3,
-  "runs": 21,
-  "named": 18,
-  "km": 9.6,
-  "osk_lift_ids_on_map": [
-   3,
-   3
-  ],
-  "reachable": [
-   21,
-   21
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 10,
-  "gate": "publish"
- },
- {
-  "id": "black-mountain-of-maine",
-  "name": "Black Mountain of Maine",
-  "region": "Maine, USA",
-  "seconds": 43,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 3,
-  "osk_runs": 32,
+  "terrain_res": 30,
   "gate": "hold"
  },
  {
-  "id": "blacktail-mountain",
-  "name": "Blacktail Mountain",
-  "region": "Montana, USA",
-  "seconds": 41,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 23,
-  "lifts": 4,
-  "runs": 23,
-  "named": 21,
-  "km": 21.7,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   23,
-   23
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "blue-knob",
-  "name": "Blue Knob",
-  "region": "Pennsylvania, USA",
-  "seconds": 56,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 5,
-  "osk_runs": 31,
-  "lifts": 5,
-  "runs": 36,
-  "named": 30,
-  "km": 12.9,
-  "osk_lift_ids_on_map": [
-   5,
-   5
-  ],
-  "reachable": [
-   36,
-   36
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "bluewood",
-  "name": "Bluewood",
-  "region": "Washington, USA",
-  "seconds": 86,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 30,
-  "lifts": 4,
-  "runs": 43,
-  "named": 37,
-  "km": 23.6,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   43,
-   43
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "brule",
-  "name": "Ski Brule",
-  "region": "Michigan, USA",
-  "seconds": 43,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 12,
-  "osk_runs": 23,
-  "lifts": 12,
-  "runs": 24,
-  "named": 17,
-  "km": 8.7,
-  "osk_lift_ids_on_map": [
-   12,
-   12
-  ],
-  "reachable": [
-   24,
-   24
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "caberfae-peaks",
-  "name": "Caberfae Peaks",
-  "region": "Michigan, USA",
-  "seconds": 44,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Taxi Surface Lift, East Peak Triple Chair",
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 5,
-  "osk_runs": 26,
-  "lifts": 5,
-  "runs": 26,
-  "named": 26,
-  "km": 7.8,
-  "osk_lift_ids_on_map": [
-   5,
-   5
-  ],
-  "reachable": [
-   26,
-   26
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 1
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "calabogie-peaks",
-  "name": "Calabogie Peaks",
-  "region": "Ontario, Canada",
-  "seconds": 47,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 3,
-  "osk_runs": 28,
-  "lifts": 3,
-  "runs": 28,
-  "named": 20,
-  "km": 13.7,
-  "osk_lift_ids_on_map": [
-   3,
-   3
-  ],
-  "reachable": [
-   28,
-   28
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "camp-fortune",
-  "name": "Camp Fortune",
-  "region": "Quebec, Canada",
-  "seconds": 52,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 7,
-  "osk_runs": 28,
-  "lifts": 7,
-  "runs": 31,
-  "named": 25,
-  "km": 12.2,
-  "osk_lift_ids_on_map": [
-   7,
-   7
-  ],
-  "reachable": [
-   32,
-   32
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "canaan-valley-west-virginia-231b2f",
-  "name": "Canaan Valley",
-  "region": "West Virginia, USA",
-  "seconds": 43,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Magic carpet, Magic carpet",
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 38,
-  "lifts": 6,
-  "runs": 45,
-  "named": 40,
-  "km": 14.1,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   45,
-   45
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 1
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "canaan-valley-west-virginia-aae8e9",
-  "name": "Canaan Valley",
-  "region": "West Virginia, USA",
-  "seconds": 50,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 3,
-  "osk_runs": 25,
-  "gate": "hold"
- },
- {
-  "id": "cannonsburg",
-  "name": "Cannonsburg",
-  "region": "Michigan, USA",
-  "seconds": 46,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 8,
-  "osk_runs": 16,
-  "lifts": 8,
-  "runs": 10,
-  "named": 10,
-  "km": 3.1,
-  "osk_lift_ids_on_map": [
-   8,
-   8
-  ],
-  "reachable": [
-   10,
-   10
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "centre-vorlage",
-  "name": "Centre Vorlage",
-  "region": "Quebec, Canada",
-  "seconds": 49,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 22,
-  "lifts": 4,
-  "runs": 23,
-  "named": 18,
-  "km": 7.2,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   23,
-   23
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 2,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "courmayeur",
-  "name": "Courmayeur",
-  "region": "Valle D'Aosta, Italy",
-  "seconds": 124,
+  "id": "nanshan",
+  "name": "南山滑雪场, Nanshan",
+  "region": "Beijing, China",
+  "seconds": 26,
   "hold": [],
   "soft": [
    "ratings not checked against the resort",
-   "30 m terrain",
-   "1 lift ends joined by rule"
+   "30 m terrain"
   ],
-  "osk_lifts": 24,
-  "osk_runs": 93,
-  "lifts": 24,
-  "runs": 100,
-  "named": 33,
-  "km": 45.4,
+  "osk_lifts": 23,
+  "osk_runs": 36,
+  "lifts": 23,
+  "runs": 25,
+  "named": 24,
+  "km": 7.0,
   "osk_lift_ids_on_map": [
-   24,
-   24
+   23,
+   23
   ],
   "reachable": [
-   102,
-   102
+   25,
+   25
   ],
   "conn": {
    "unreachable": 0,
@@ -572,132 +154,176 @@
   "gate": "publish"
  },
  {
-  "id": "de-du-mont-bellevue",
-  "name": "Station de ski du Mont-Bellevue",
-  "region": "Quebec, Canada",
-  "seconds": 56,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 2,
-  "osk_runs": 11,
-  "lifts": 2,
-  "runs": 13,
-  "named": 1,
-  "km": 3.7,
-  "osk_lift_ids_on_map": [
-   2,
-   2
-  ],
-  "reachable": [
-   13,
-   13
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "deer-mountain-village",
-  "name": "Deer Mountain Village",
-  "region": "South Dakota, USA",
-  "seconds": 34,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 3,
-  "osk_runs": 52,
-  "lifts": 3,
-  "runs": 51,
-  "named": 50,
-  "km": 14.6,
-  "osk_lift_ids_on_map": [
-   3,
-   3
-  ],
-  "reachable": [
-   51,
-   51
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 1
-  },
-  "guess_pct": 2,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "dry-hill",
-  "name": "Dry Hill",
-  "region": "New York, USA",
-  "seconds": 62,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 11,
-  "lifts": 4,
-  "runs": 10,
-  "named": 9,
-  "km": 2.5,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   10,
-   10
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "du-mont-gleason",
-  "name": "Station du Mont Gleason",
-  "region": "Quebec, Canada",
-  "seconds": 44,
+  "id": "jasna-low-tatras",
+  "name": "Jasna Low Tatras",
+  "region": "Banska Bystrica, Slovakia",
+  "seconds": 84,
   "hold": [],
   "soft": [
    "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 26,
+  "osk_runs": 185,
+  "lifts": 25,
+  "runs": 230,
+  "named": 42,
+  "km": 51.2,
+  "osk_lift_ids_on_map": [
+   25,
+   26
+  ],
+  "reachable": [
+   229,
+   230
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 2
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "salen",
+  "name": "Sälen",
+  "region": "Dalarna, Sweden",
+  "seconds": 229,
+  "hold": [
+   "lifts not joined to the rest of the map (isolated by rule): West Express, East Express, Väggenbanan, Tandådalen Express, Pulsen Express"
+  ],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain",
    "1 lift ends joined by rule"
   ],
-  "osk_lifts": 5,
-  "osk_runs": 23,
-  "lifts": 5,
-  "runs": 29,
-  "named": 17,
-  "km": 8.1,
+  "osk_lifts": 99,
+  "osk_runs": 172,
+  "lifts": 100,
+  "runs": 175,
+  "named": 92,
+  "km": 98.1,
   "osk_lift_ids_on_map": [
-   5,
-   5
+   99,
+   99
+  ],
+  "reachable": [
+   79,
+   176
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "hold"
+ },
+ {
+  "id": "naeba-naeba-suki-ba",
+  "name": "苗場スキー場, Naeba Ski Resort, Naeba sukī-ba",
+  "region": "Niigata Prefecture, Japan",
+  "seconds": 134,
+  "hold": [
+   "1 runs climb more than 12 m"
+  ],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 15,
+  "osk_runs": 32,
+  "lifts": 15,
+  "runs": 31,
+  "named": 24,
+  "km": 19.9,
+  "osk_lift_ids_on_map": [
+   15,
+   15
+  ],
+  "reachable": [
+   31,
+   31
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "hold"
+ },
+ {
+  "id": "madarao-kogen-mountain",
+  "name": "斑尾高原スキー場, Madarao Kogen Mountain",
+  "region": "Nagano Prefecture, Japan",
+  "seconds": 92,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 9,
+  "osk_runs": 59,
+  "lifts": 9,
+  "runs": 55,
+  "named": 30,
+  "km": 23.5,
+  "osk_lift_ids_on_map": [
+   9,
+   9
+  ],
+  "reachable": [
+   55,
+   55
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "akakura-onsen",
+  "name": "赤倉温泉スキー場, Akakura Onsen",
+  "region": "Niigata Prefecture, Japan",
+  "seconds": 73,
+  "hold": [
+   "lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift"
+  ],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 15,
+  "osk_runs": 28,
+  "lifts": 15,
+  "runs": 29,
+  "named": 15,
+  "km": 13.8,
+  "osk_lift_ids_on_map": [
+   15,
+   15
   ],
   "reachable": [
    29,
@@ -714,1861 +340,44 @@
   "guess_pct": 0,
   "ratings": "OpenStreetMap, not checked",
   "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "eagle-point",
-  "name": "Eagle Point",
-  "region": "Utah, USA",
-  "seconds": 65,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 5,
-  "osk_runs": 45,
   "gate": "hold"
  },
  {
-  "id": "eastlink-park",
-  "name": "Eastlink Park",
-  "region": "Alberta, Canada",
-  "seconds": 28,
+  "id": "trysil",
+  "name": "Trysil",
+  "region": "Innlandet, Norway",
+  "seconds": 107,
   "hold": [],
   "soft": [
+   "isolated by rule: Rullebånd, Rullebånd, Håvi 2",
    "ratings not checked against the resort",
    "30 m terrain"
   ],
-  "osk_lifts": 2,
-  "osk_runs": 15,
-  "lifts": 2,
-  "runs": 16,
-  "named": 15,
-  "km": 4.0,
+  "osk_lifts": 39,
+  "osk_runs": 188,
+  "lifts": 39,
+  "runs": 188,
+  "named": 80,
+  "km": 97.8,
   "osk_lift_ids_on_map": [
-   2,
-   2
+   39,
+   39
   ],
   "reachable": [
-   16,
-   16
+   191,
+   193
   ],
   "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "espace-liberte",
-  "name": "Espace Liberté",
-  "region": "Haute-Savoie, France",
-  "seconds": 855,
-  "hold": [
-   "build stopped: build_data.py failed:"
-  ],
-  "soft": [],
-  "osk_lifts": 53,
-  "osk_runs": 227,
-  "gate": "hold"
- },
- {
-  "id": "flumserberg",
-  "name": "Flumserberg",
-  "region": "Saint Gallen, Switzerland",
-  "seconds": 153,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 24,
-  "osk_runs": 123,
-  "gate": "hold"
- },
- {
-  "id": "harper-mountain",
-  "name": "Harper Mountain",
-  "region": "British Columbia, Canada",
-  "seconds": 33,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 21,
-  "lifts": 4,
-  "runs": 20,
-  "named": 15,
-  "km": 13.4,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   20,
-   20
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "hatley-pointe",
-  "name": "Hatley Pointe",
-  "region": "North Carolina, USA",
-  "seconds": 40,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 22,
-  "lifts": 4,
-  "runs": 21,
-  "named": 20,
-  "km": 4.3,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   21,
-   21
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "hickory-center",
-  "name": "Hickory Ski Center",
-  "region": "New York, USA",
-  "seconds": 88,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 14,
-  "lifts": 4,
-  "runs": 15,
-  "named": 15,
-  "km": 5.6,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   15,
-   15
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "hidden-valley-highlands",
-  "name": "Hidden Valley Highlands",
-  "region": "Ontario, Canada",
-  "seconds": 42,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 13,
-  "lifts": 4,
-  "runs": 14,
-  "named": 14,
-  "km": 5.5,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   14,
-   14
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "hillberg",
-  "name": "Hillberg",
-  "region": "Alaska, USA",
-  "seconds": 40,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 2,
-  "osk_runs": 18,
-  "lifts": 2,
-  "runs": 18,
-  "named": 17,
-  "km": 4.8,
-  "osk_lift_ids_on_map": [
-   2,
-   2
-  ],
-  "reachable": [
-   18,
-   18
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 10,
-  "gate": "publish"
- },
- {
-  "id": "hilltop",
-  "name": "Hilltop",
-  "region": "Alaska, USA",
-  "seconds": 64,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 2,
-  "osk_runs": 14,
-  "lifts": 2,
-  "runs": 14,
-  "named": 12,
-  "km": 3.6,
-  "osk_lift_ids_on_map": [
-   2,
-   2
-  ],
-  "reachable": [
-   14,
-   14
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 10,
-  "gate": "publish"
- },
- {
-  "id": "hockley-valley",
-  "name": "Hockley Valley",
-  "region": "Ontario, Canada",
-  "seconds": 38,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 17,
-  "lifts": 4,
-  "runs": 17,
-  "named": 16,
-  "km": 3.5,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   17,
-   17
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "hudson-bay-mountain",
-  "name": "Hudson Bay Mountain",
-  "region": "British Columbia, Canada",
-  "seconds": 98,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 45,
-  "lifts": 4,
-  "runs": 46,
-  "named": 40,
-  "km": 43.4,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   46,
-   46
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 1,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "jackson-creek-summit",
-  "name": "Jackson Creek Summit",
-  "region": "Michigan, USA",
-  "seconds": 56,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 34,
-  "lifts": 6,
-  "runs": 34,
-  "named": 32,
-  "km": 15.4,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   34,
-   34
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "labrador-mountain",
-  "name": "Labrador Mountain",
-  "region": "New York, USA",
-  "seconds": 41,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 5,
-  "osk_runs": 23,
-  "lifts": 5,
-  "runs": 24,
-  "named": 23,
-  "km": 13.5,
-  "osk_lift_ids_on_map": [
-   5,
-   5
-  ],
-  "reachable": [
-   24,
-   24
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "lakeridge",
-  "name": "Ski Lakeridge",
-  "region": "Ontario, Canada",
-  "seconds": 40,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 21,
-  "lifts": 6,
-  "runs": 17,
-  "named": 17,
-  "km": 5.0,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   17,
-   17
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "le-grand-bornand",
-  "name": "Le Grand-Bornand",
-  "region": "Haute-Savoie, France",
-  "seconds": 94,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 26,
-  "osk_runs": 120,
-  "lifts": 26,
-  "runs": 110,
-  "named": 49,
-  "km": 57.2,
-  "osk_lift_ids_on_map": [
-   26,
-   26
-  ],
-  "reachable": [
-   111,
-   111
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "les-houches-saint-gervais",
-  "name": "Les Houches - Saint-Gervais",
-  "region": "Haute-Savoie, France",
-  "seconds": 227,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 27,
-  "osk_runs": 70,
-  "gate": "hold"
- },
- {
-  "id": "les-portes-du-mont-blanc",
-  "name": "Les Portes du Mont-Blanc",
-  "region": "Haute-Savoie, France",
-  "seconds": 498,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 24,
-  "osk_runs": 144,
-  "gate": "hold"
- },
- {
-  "id": "maple-ridge",
-  "name": "Maple Ski Ridge",
-  "region": "New York, USA",
-  "seconds": 36,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 12,
-  "lifts": 4,
-  "runs": 11,
-  "named": 11,
-  "km": 2.8,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   11,
-   11
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "mccauley-mountain",
-  "name": "McCauley Mountain",
-  "region": "New York, USA",
-  "seconds": 45,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 5,
-  "osk_runs": 21,
-  "lifts": 5,
-  "runs": 21,
-  "named": 19,
-  "km": 7.3,
-  "osk_lift_ids_on_map": [
-   5,
-   5
-  ],
-  "reachable": [
-   21,
-   21
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "mont-cascades",
-  "name": "Mont Cascades Ski",
-  "region": "Quebec, Canada",
-  "seconds": 44,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 27,
-  "lifts": 6,
-  "runs": 28,
-  "named": 24,
-  "km": 9.1,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   28,
-   28
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 1,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "mont-ste-marie",
-  "name": "Mont Ste. Marie",
-  "region": "Quebec, Canada",
-  "seconds": 65,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 3,
-  "osk_runs": 37,
-  "lifts": 3,
-  "runs": 32,
-  "named": 28,
-  "km": 18.0,
-  "osk_lift_ids_on_map": [
-   3,
-   3
-  ],
-  "reachable": [
-   32,
-   32
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 1,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 1,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "mount-pakenham-hill",
-  "name": "Mount Pakenham Ski Hill",
-  "region": "Ontario, Canada",
-  "seconds": 40,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 6,
-  "osk_runs": 15,
-  "gate": "hold"
- },
- {
-  "id": "mount-pleasant-of-edinboro",
-  "name": "Mount Pleasant of Edinboro",
-  "region": "Pennsylvania, USA",
-  "seconds": 40,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 17,
-  "lifts": 4,
-  "runs": 17,
-  "named": 14,
-  "km": 4.9,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   17,
-   17
-  ],
-  "conn": {
-   "unreachable": 0,
+   "unreachable": 1,
    "dead_end": 0,
    "outside_core": 0,
    "lift_end": 0,
    "uphill": 0,
    "doubled": 1
   },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "mt-shasta-park",
-  "name": "Mt. Shasta Ski Park",
-  "region": "California, USA",
-  "seconds": 60,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 6,
-  "osk_runs": 36,
-  "gate": "hold"
- },
- {
-  "id": "nauders-bergkastel",
-  "name": "Nauders Bergkastel",
-  "region": "Tyrol, Austria",
-  "seconds": 90,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 21,
-  "osk_runs": 105,
-  "gate": "hold"
- },
- {
-  "id": "oak-mountain-center",
-  "name": "Oak Mountain Ski Center",
-  "region": "New York, USA",
-  "seconds": 43,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 4,
-  "osk_runs": 21,
-  "gate": "hold"
- },
- {
-  "id": "paoli-peaks",
-  "name": "Paoli Peaks",
-  "region": "Indiana, USA",
-  "seconds": 38,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 12,
-  "lifts": 6,
-  "runs": 14,
-  "named": 14,
-  "km": 4.5,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   14,
-   14
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "pebble-creek",
-  "name": "Pebble Creek",
-  "region": "Idaho, USA",
-  "seconds": 56,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 3,
-  "osk_runs": 58,
-  "lifts": 3,
-  "runs": 60,
-  "named": 51,
-  "km": 25.5,
-  "osk_lift_ids_on_map": [
-   3,
-   3
-  ],
-  "reachable": [
-   60,
-   60
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "phoenix-mountain",
-  "name": "Phoenix Mountain",
-  "region": "British Columbia, Canada",
-  "seconds": 76,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 2,
-  "osk_runs": 18,
-  "lifts": 2,
-  "runs": 17,
-  "named": 16,
-  "km": 7.8,
-  "osk_lift_ids_on_map": [
-   2,
-   2
-  ],
-  "reachable": [
-   17,
-   17
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
+  "guess_pct": 2,
   "ratings": "OpenStreetMap, not checked",
   "terrain_res": 30,
   "gate": "publish"
- },
- {
-  "id": "pine-creek",
-  "name": "Pine Creek",
-  "region": "Wyoming, USA",
-  "seconds": 51,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 2,
-  "osk_runs": 33,
-  "lifts": 2,
-  "runs": 34,
-  "named": 28,
-  "km": 17.9,
-  "osk_lift_ids_on_map": [
-   2,
-   2
-  ],
-  "reachable": [
-   34,
-   34
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 11,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "pine-mountain-hill",
-  "name": "Pine Mountain Ski Hill",
-  "region": "Michigan, USA",
-  "seconds": 33,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 36,
-  "lifts": 4,
-  "runs": 36,
-  "named": 35,
-  "km": 9.3,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   36,
-   36
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "pomerelle-mountain",
-  "name": "Pomerelle Mountain",
-  "region": "Idaho, USA",
-  "seconds": 36,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 3,
-  "osk_runs": 47,
-  "lifts": 3,
-  "runs": 46,
-  "named": 33,
-  "km": 20.7,
-  "osk_lift_ids_on_map": [
-   3,
-   3
-  ],
-  "reachable": [
-   46,
-   46
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "powderhorn",
-  "name": "Powderhorn",
-  "region": "Colorado, USA",
-  "seconds": 59,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 5,
-  "osk_runs": 56,
-  "lifts": 5,
-  "runs": 60,
-  "named": 48,
-  "km": 37.6,
-  "osk_lift_ids_on_map": [
-   5,
-   5
-  ],
-  "reachable": [
-   60,
-   60
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "saas-fee",
-  "name": "Saas Fee",
-  "region": "Valais, Switzerland",
-  "seconds": 139,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Hannig, Surface lift, Surface lift, Surface lift",
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 30,
-  "osk_runs": 85,
-  "lifts": 26,
-  "runs": 98,
-  "named": 35,
-  "km": 49.5,
-  "osk_lift_ids_on_map": [
-   26,
-   30
-  ],
-  "reachable": [
-   98,
-   98
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 1
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "saint-bruno",
-  "name": "Ski Saint-Bruno",
-  "region": "Quebec, Canada",
-  "seconds": 46,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 7,
-  "osk_runs": 22,
-  "lifts": 7,
-  "runs": 22,
-  "named": 15,
-  "km": 6.2,
-  "osk_lift_ids_on_map": [
-   7,
-   7
-  ],
-  "reachable": [
-   22,
-   22
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "sawmill-family",
-  "name": "Ski Sawmill Family",
-  "region": "Pennsylvania, USA",
-  "seconds": 43,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 5,
-  "osk_runs": 17,
-  "lifts": 5,
-  "runs": 12,
-  "named": 11,
-  "km": 3.2,
-  "osk_lift_ids_on_map": [
-   5,
-   5
-  ],
-  "reachable": [
-   12,
-   12
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "schuss-mountain",
-  "name": "Schuss Mountain",
-  "region": "Michigan, USA",
-  "seconds": 37,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 8,
-  "osk_runs": 40,
-  "lifts": 8,
-  "runs": 38,
-  "named": 36,
-  "km": 8.7,
-  "osk_lift_ids_on_map": [
-   8,
-   8
-  ],
-  "reachable": [
-   38,
-   38
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "showdown",
-  "name": "Showdown",
-  "region": "Montana, USA",
-  "seconds": 63,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 43,
-  "lifts": 4,
-  "runs": 40,
-  "named": 34,
-  "km": 26.1,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   40,
-   40
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "sir-sam-s",
-  "name": "Sir Sam's",
-  "region": "Ontario, Canada",
-  "seconds": 38,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 5,
-  "osk_runs": 17,
-  "lifts": 5,
-  "runs": 16,
-  "named": 11,
-  "km": 4.9,
-  "osk_lift_ids_on_map": [
-   5,
-   5
-  ],
-  "reachable": [
-   16,
-   16
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "snow-ridge",
-  "name": "Snow Ridge",
-  "region": "New York, USA",
-  "seconds": 40,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Snow Pocket",
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 20,
-  "lifts": 6,
-  "runs": 33,
-  "named": 32,
-  "km": 13.5,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   33,
-   33
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 1
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "snowland",
-  "name": "Snowland",
-  "region": "Utah, USA",
-  "seconds": 33,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 3,
-  "osk_runs": 15,
-  "lifts": 3,
-  "runs": 15,
-  "named": 14,
-  "km": 7.2,
-  "osk_lift_ids_on_map": [
-   3,
-   3
-  ],
-  "reachable": [
-   15,
-   15
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "snowy-range",
-  "name": "Snowy Range",
-  "region": "Wyoming, USA",
-  "seconds": 35,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 5,
-  "osk_runs": 36,
-  "lifts": 5,
-  "runs": 36,
-  "named": 35,
-  "km": 18.9,
-  "osk_lift_ids_on_map": [
-   5,
-   5
-  ],
-  "reachable": [
-   36,
-   36
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "sommet-edelweiss",
-  "name": "Sommet Edelweiss",
-  "region": "Quebec, Canada",
-  "seconds": 44,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "1 lift ends joined by rule"
-  ],
-  "osk_lifts": 6,
-  "osk_runs": 26,
-  "lifts": 6,
-  "runs": 22,
-  "named": 20,
-  "km": 8.6,
-  "osk_lift_ids_on_map": [
-   6,
-   6
-  ],
-  "reachable": [
-   22,
-   22
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "song-mountain",
-  "name": "Song Mountain",
-  "region": "New York, USA",
-  "seconds": 39,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 26,
-  "lifts": 4,
-  "runs": 27,
-  "named": 23,
-  "km": 9.7,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   27,
-   27
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "spirit-mountain",
-  "name": "Spirit Mountain",
-  "region": "Minnesota, USA",
-  "seconds": 38,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 8,
-  "osk_runs": 23,
-  "lifts": 8,
-  "runs": 21,
-  "named": 20,
-  "km": 8.5,
-  "osk_lift_ids_on_map": [
-   8,
-   8
-  ],
-  "reachable": [
-   21,
-   21
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 1,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "spruce-mountain-slope",
-  "name": "Spruce Mountain Ski Slope",
-  "region": "Maine, USA",
-  "seconds": 47,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 3,
-  "osk_runs": 10,
-  "lifts": 3,
-  "runs": 10,
-  "named": 10,
-  "km": 2.0,
-  "osk_lift_ids_on_map": [
-   3,
-   3
-  ],
-  "reachable": [
-   10,
-   10
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "sunridge",
-  "name": "Sunridge",
-  "region": "Alberta, Canada",
-  "seconds": 42,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 5,
-  "osk_runs": 16,
-  "lifts": 5,
-  "runs": 13,
-  "named": 12,
-  "km": 2.1,
-  "osk_lift_ids_on_map": [
-   5,
-   5
-  ],
-  "reachable": [
-   13,
-   13
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "sunrise-park",
-  "name": "Sunrise Park",
-  "region": "Arizona, USA",
-  "seconds": 65,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 7,
-  "osk_runs": 51,
-  "lifts": 7,
-  "runs": 53,
-  "named": 50,
-  "km": 42.4,
-  "osk_lift_ids_on_map": [
-   7,
-   7
-  ],
-  "reachable": [
-   53,
-   53
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 10,
-  "gate": "publish"
- },
- {
-  "id": "swiss-valley-lodge",
-  "name": "Swiss Valley Ski Lodge",
-  "region": "Michigan, USA",
-  "seconds": 37,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 5,
-  "osk_runs": 12,
-  "lifts": 5,
-  "runs": 13,
-  "named": 13,
-  "km": 2.3,
-  "osk_lift_ids_on_map": [
-   5,
-   5
-  ],
-  "reachable": [
-   13,
-   13
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 4,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "tawaitnaw-cross-country-trails",
-  "name": "Tawaitnaw Cross Country Ski Trails",
-  "region": "Alberta, Canada",
-  "seconds": 28,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 4,
-  "osk_runs": 26,
-  "gate": "hold"
- },
- {
-  "id": "titcomb-mountain",
-  "name": "Titcomb Mountain",
-  "region": "Maine, USA",
-  "seconds": 37,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 3,
-  "osk_runs": 17,
-  "lifts": 3,
-  "runs": 16,
-  "named": 16,
-  "km": 4.8,
-  "osk_lift_ids_on_map": [
-   3,
-   3
-  ],
-  "reachable": [
-   16,
-   16
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "treetops-sylvan",
-  "name": "Treetops Sylvan",
-  "region": "Michigan, USA",
-  "seconds": 36,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 20,
-  "lifts": 4,
-  "runs": 21,
-  "named": 21,
-  "km": 5.6,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   21,
-   21
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "troll",
-  "name": "Troll",
-  "region": "British Columbia, Canada",
-  "seconds": 45,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 5,
-  "osk_runs": 38,
-  "gate": "hold"
- },
- {
-  "id": "tussey-mountain",
-  "name": "Tussey Mountain",
-  "region": "Pennsylvania, USA",
-  "seconds": 39,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 15,
-  "lifts": 4,
-  "runs": 16,
-  "named": 15,
-  "km": 3.8,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   16,
-   16
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 1,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "winsport-canada-olympic-park",
-  "name": "WinSport (Canada Olympic Park)",
-  "region": "Alberta, Canada",
-  "seconds": 49,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 7,
-  "osk_runs": 13,
-  "lifts": 7,
-  "runs": 12,
-  "named": 4,
-  "km": 3.0,
-  "osk_lift_ids_on_map": [
-   7,
-   7
-  ],
-  "reachable": [
-   12,
-   12
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "woods-valley",
-  "name": "Woods Valley",
-  "region": "New York, USA",
-  "seconds": 39,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 3,
-  "osk_runs": 19,
-  "lifts": 3,
-  "runs": 19,
-  "named": 19,
-  "km": 6.8,
-  "osk_lift_ids_on_map": [
-   3,
-   3
-  ],
-  "reachable": [
-   19,
-   19
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "yawgoo-valley",
-  "name": "Yawgoo Valley",
-  "region": "Rhode Island, USA",
-  "seconds": 46,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 14,
-  "lifts": 4,
-  "runs": 13,
-  "named": 10,
-  "km": 2.7,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   13,
-   13
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "zinal-grimentz",
-  "name": "Zinal / Grimentz",
-  "region": "Valais, Switzerland",
-  "seconds": 308,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 23,
-  "osk_runs": 112,
-  "gate": "hold"
  }
 ]
