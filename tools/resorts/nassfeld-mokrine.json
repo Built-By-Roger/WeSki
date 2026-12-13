@@ -1,0 +1,63 @@
+{
+ "id": "nassfeld-mokrine",
+ "name": "Nassfeld, Mokrine",
+ "region": "Udine, Italy",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/29463355",
+ "include_ways": [
+  26976014,
+  26976015,
+  29385168,
+  29385169,
+  29385170,
+  29385171,
+  29385179,
+  29385182,
+  29385185,
+  29385189,
+  29385193,
+  29385195,
+  29385198,
+  29385199,
+  29385200,
+  29385201,
+  29430686,
+  31111914,
+  31118530,
+  31364584,
+  31364588,
+  335577193,
+  393043378,
+  899946975,
+  1257445104,
+  1257445105,
+  1257445106,
+  1584292046
+ ],
+ "osm_bbox": [
+  13.2204,
+  46.5538,
+  13.3211,
+  46.6149
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "5dc251b4f21c4dba246f745b3d00859d183d5d06",
+  "cc": "IT",
+  "runs": 158,
+  "lifts": 28,
+  "rated": 1.0,
+  "skimap": "587",
+  "web": "https://www.nassfeld.at/"
+ },
+ "area_name": "Nassfeld",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

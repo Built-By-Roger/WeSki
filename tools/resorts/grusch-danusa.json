@@ -1,0 +1,42 @@
+{
+ "id": "grusch-danusa",
+ "name": "Grüsch-Danusa",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9052147",
+ "include_ways": [
+  82712779,
+  303560134,
+  304164152,
+  304599052,
+  304599055,
+  335842552,
+  335842553,
+  335842554,
+  1526169871
+ ],
+ "osm_bbox": [
+  9.6163,
+  46.9399,
+  9.6636,
+  46.9753
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "451134c6cbbe578b3234e79827871ecd81ddf3c3",
+  "cc": "CH",
+  "runs": 22,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "3712",
+  "web": "https://www.gruesch-danusa.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

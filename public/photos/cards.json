@@ -314,6 +314,11 @@
   "runs": 30,
   "lifts": 15
  },
+ "bardonecchia-jafferau": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 5
+ },
  "base-chunkurchak": {
   "made": "2026-12-13",
   "runs": 0,
@@ -558,6 +563,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 3
+ },
+ "bormio": {
+  "made": "2026-12-13",
+  "runs": 42,
+  "lifts": 14
  },
  "borovets": {
   "made": "2026-12-13",
@@ -983,6 +993,11 @@
   "made": "2026-12-13",
   "runs": 33,
   "lifts": 8
+ },
+ "corvatsch-furtschellas": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 15
  },
  "courchevel-meribel": {
   "made": "2026-11-25",
@@ -1483,6 +1498,11 @@
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 6
+ },
+ "grusch-danusa": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 9
  },
  "gstaad-saanen-rougemont": {
   "made": "2026-12-13",
@@ -2969,6 +2989,11 @@
   "runs": 0,
   "lifts": 6
  },
+ "nassfeld-mokrine": {
+  "made": "2026-12-13",
+  "runs": 48,
+  "lifts": 28
+ },
  "nesfjellet-alpinsenter": {
   "made": "2026-12-13",
   "runs": 7,
@@ -3108,6 +3133,11 @@
   "made": "2026-12-13",
   "runs": 41,
   "lifts": 26
+ },
+ "ordino-arcalis": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 11
  },
  "osa": {
   "made": "2026-12-13",
@@ -3588,6 +3618,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 6
+ },
+ "rinerhorn": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 7
  },
  "rldal-skisenter": {
   "made": "2026-12-13",

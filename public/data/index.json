@@ -1341,6 +1341,28 @@
   ]
  },
  {
+  "id": "bardonecchia-jafferau",
+  "name": "Bardonecchia - Jafferau",
+  "region": "Turin, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.08724,
+  "lon": 6.76656,
+  "baseLat": 45.08109,
+  "baseLon": 6.71309,
+  "top": 2706,
+  "base": 1349,
+  "trails": 14,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 455970,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5152,
+   2100
+  ]
+ },
+ {
   "id": "base-chunkurchak",
   "name": "\u0413\u043e\u0440\u043d\u043e\u043b\u044b\u0436\u043d\u0430\u044f \u0431\u0430\u0437\u0430 \u0427\u0443\u043d\u043a\u0443\u0440\u0447\u0430\u043a, Ski base Chunkurchak",
   "region": "Chuy, KG",
@@ -2382,6 +2404,28 @@
   "ext": [
    3122,
    1988
+  ]
+ },
+ {
+  "id": "bormio",
+  "name": "Bormio Ski",
+  "region": "Sondrio, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.4205,
+  "lon": 10.41102,
+  "baseLat": 46.46214,
+  "baseLon": 10.37244,
+  "top": 3014,
+  "base": 1202,
+  "trails": 42,
+  "lifts": 14,
+  "zones": true,
+  "bytes": 898265,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4102,
+   5670
   ]
  },
  {
@@ -4195,6 +4239,27 @@
   "ext": [
    3626,
    4830
+  ]
+ },
+ {
+  "id": "corvatsch-furtschellas",
+  "name": "Corvatsch-Furtschellas",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.41803,
+  "lon": 9.82139,
+  "baseLat": 46.43254,
+  "baseLon": 9.77288,
+  "top": 3295,
+  "base": 1799,
+  "trails": 26,
+  "lifts": 15,
+  "zones": true,
+  "bytes": 1286157,
+  "checked": false,
+  "ext": [
+   6286,
+   8652
   ]
  },
  {
@@ -6339,6 +6404,27 @@
   "ext": [
    1820,
    1554
+  ]
+ },
+ {
+  "id": "grusch-danusa",
+  "name": "Gr\u00fcsch-Danusa",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.94576,
+  "lon": 9.64969,
+  "baseLat": 46.97256,
+  "baseLon": 9.63991,
+  "top": 1773,
+  "base": 597,
+  "trails": 10,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 636943,
+  "checked": false,
+  "ext": [
+   3976,
+   4298
   ]
  },
  {
@@ -12694,6 +12780,28 @@
   ]
  },
  {
+  "id": "nassfeld-mokrine",
+  "name": "Nassfeld, Mokrine",
+  "region": "Udine, Italy",
+  "tz": "Europe/Vienna",
+  "lat": 46.56435,
+  "lon": 13.22675,
+  "baseLat": 46.61147,
+  "baseLon": 13.27936,
+  "top": 2003,
+  "base": 615,
+  "trails": 48,
+  "lifts": 28,
+  "zones": true,
+  "bytes": 1811458,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7896,
+   7000
+  ]
+ },
+ {
   "id": "nesfjellet-alpinsenter",
   "name": "Nesfjellet Alpinsenter",
   "region": "Viken, Norway",
@@ -13291,6 +13399,28 @@
   "ext": [
    4774,
    5670
+  ]
+ },
+ {
+  "id": "ordino-arcalis",
+  "name": "Ordino-Arcalis",
+  "region": "Ordino, Andorra",
+  "tz": "Europe/Andorra",
+  "lat": 42.63798,
+  "lon": 1.47441,
+  "baseLat": 42.63154,
+  "baseLon": 1.50071,
+  "top": 2623,
+  "base": 1944,
+  "trails": 26,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 346946,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3402,
+   3248
   ]
  },
  {
@@ -15360,6 +15490,27 @@
   "ext": [
    3934,
    3500
+  ]
+ },
+ {
+  "id": "rinerhorn",
+  "name": "Rinerhorn",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.72914,
+  "lon": 9.8155,
+  "baseLat": 46.74544,
+  "baseLon": 9.78055,
+  "top": 2491,
+  "base": 1459,
+  "trails": 4,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 515843,
+  "checked": false,
+  "ext": [
+   3724,
+   3808
   ]
  },
  {
