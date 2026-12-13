@@ -18,6 +18,7 @@ import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 let mapCodeP = null;
 const mapCode = () => (mapCodeP ||= import('./map.js'));
 import { Locator } from './location.js';
+import { mergeAge } from './agesignal.js';
 import { scheme, cls, runColor, runSym, runCss, runName, levelName, classesUsed } from './rating.js';
 import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMatches, panelCount, sortPlaces, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
 import PASSES from './passes.json';
@@ -34,14 +35,15 @@ import { watchUpdates } from './update.js';
 import { placeTr } from './placenames.js';
 import { watchClearButtons, syncClear, scan as addClearButtons } from './clearfield.js';
 import * as acct from './account.js';
-import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, staleMountains, localDay, planChoices } from './passrules.js';
-import { say, setBehindInert, escapeAction, pillState } from './a11y.js';
+import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, tidyCache, localDay, planChoices } from './passrules.js';
+import { say, setBehindInert, escapeAction, pillState, openDialog } from './a11y.js';
 import { FC_SHEETS } from './forecast/sheets.js';
 import { isUprightTablet } from './tablet.js';
 import { debounce, pageRows, LIST_FIRST, LIST_STEP } from './listpage.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from './emergency.js';
 import { watchFriends, watchMeet, watchSos, watchNav, watchSnapshot, unescapeHtml, TurnCues, watchLift } from './watchlink.js';
 import { FEEDBACK_TAGS, FEEDBACK_LABELS, FEEDBACK_MAX_AGE_DAYS, feedbackAsked, answerFeedback, flushFeedback } from './feedback.js';
+import { createErrorNotes, appKind } from './errornotes.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -91,6 +93,8 @@ const TEST_TOOLS = import.meta.env.DEV || import.meta.env.VITE_TEST_TOOLS === '1
 function simFreeSaved() { if (!TEST_TOOLS) return false; try { return sessionStorage.getItem('weski:simFree') === '1'; } catch { return false; } }
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const STALE_S = 120;          // a friend's location older than this is "stale"
+const GROUP_CODE = /^[A-Z2-9]{6}$/;
+const hexColor = (c) => (/^#[0-9a-f]{6}$/i.test(c) ? c : '#ff5a36');
 const PALETTE = ['#ff3b30', '#ff9f0a', '#ffd60a', '#34c759', '#00c7be', '#0a84ff', '#5e5ce6', '#bf5af2', '#ff2d92', '#8e6e53'];
 
 const S = {
@@ -124,6 +128,22 @@ const S = {
 };
 prefs.set('profile', S.profile);
 
+// ---------- app error notes (#317, src/errornotes.js): a short private note to the owners when something breaks on a
+// phone. Never a position, email, account or group. Off in local development unless local storage "weski:errorNotes"
+// is "1", and off in preview builds with the test tools.
+const errorNotes = createErrorNotes({
+  enabled: import.meta.env.DEV ? (() => { try { return localStorage.getItem('weski:errorNotes') === '1'; } catch { return false; } })() : !TEST_TOOLS,
+  context: () => ({ screen: currentScreen(), v: import.meta.env.VITE_APP_BUILD || 'unknown', resort: S.place?.id || '', app: appKind() }),
+  send: (note) => fetch('/api/client-error', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(note) }),
+});
+errorNotes.listen(window);
+/** The screen an error happened on, for its note: "start", "tab:map", "sheet:more"... */
+function currentScreen() {
+  const start = $('#start');
+  const where = start && !start.classList.contains('hidden') ? (S.sheet ? 'start:' + S.sheet : 'start') : S.sheet ? 'sheet:' + S.sheet : 'tab:' + S.tab;
+  return String(where).toLowerCase().replace(/[^a-z0-9:_-]/g, '').slice(0, 32);
+}
+
 function randomId() {
   const a = crypto.getRandomValues(new Uint8Array(12));
   return [...a].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -153,6 +173,7 @@ function toast(msg, ms = 3200) {
 
 /** Picture of a rider for the avatar picker and member lists (64x64). */
 function avatarSvg(type, color) {
+  color = hexColor(color);
   const [who, ride] = type.split('-');
   const girl = who === 'girl', board = ride === 'board';
   const dark = '#1b2430', skin = '#f2c49b', hair = '#8a4b22';
@@ -316,7 +337,7 @@ function initMap(id) {
 async function fetchGraph(id) {
   // a group member without a pass gets it through the group, for meeting points
   // (in headers, not the address, so server logs never hold the group code and member id)
-  const headers = S.group?.code && !acct.hasPass() ? { 'x-group': S.group.code, 'x-member': S.profile.id } : {};
+  const headers = S.group?.code && !acct.hasPass() ? { 'x-group': S.group.code, 'x-member': myId() } : {};
   const r = await fetch(`/data/${id}/graph.json`, { credentials: 'same-origin', headers });
   if (r.status === 402) return { locked: true };
   if (!r.ok) throw new Error(String(r.status));
@@ -388,6 +409,8 @@ function watchPassEnd() {
 
 function bootFailed(e) {
   console.error(e);
+  // a phone that is simply offline is not a fault worth a note
+  if (navigator.onLine !== false) errorNotes.report('map', e);
   const msg = navigator.onLine === false
     ? 'You are offline and the map has not been downloaded on this phone yet. Connect once to load it.'
     : 'Could not load the map. Check your connection and reopen.';
@@ -404,7 +427,7 @@ function hideSplash() {
 // ---------- terms and safety agreement
 // Shown before anything else until agreed. Asked again when the terms change (TERMS_V, the date on the legal pages),
 // after a year, or whenever this phone has no record of it (cleared data, new phone, a browser that dropped it).
-const TERMS_V = '2026-12-07', CONSENT_MAX_MS = 365 * 864e5;
+const TERMS_V = '2026-12-11', CONSENT_MAX_MS = 365 * 864e5;
 function consentOk() {
   const c = prefs.get('consent', null);
   return !!c && c.v === TERMS_V && Date.now() - c.at < CONSENT_MAX_MS;
@@ -418,15 +441,17 @@ function showConsent() {
       <h2 id="consent-h">Before you ski</h2>
       <p>SkiWithMe is a guide, not a safety device. Maps, ratings, closures and directions can be wrong or out of date, and GPS can be off by tens of metres.</p>
       <ul class="ticks"><li>Resort signs, ropes, closures and ski patrol always come first.</li><li>Ski only terrain within your ability. A route can include runs harder than you chose when there is no other way.</li><li>Do not look at your phone while moving. Use spoken directions and stop in a safe place to check the map.</li><li>Your battery and signal can fail: know how to get down without the app.</li></ul>
-      <p class="consent-links"><a href="/legal/terms" target="_blank">Terms</a> · <a href="/legal/privacy" target="_blank">Privacy policy</a> · <a href="/legal/refunds" target="_blank">Refunds</a> · <a href="/about" target="_blank">About</a> · <a href="mailto:hello@builtbyroger.app" translate="no">hello@builtbyroger.app</a></p>
+      <p class="consent-links"><a href="/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a> · <a href="/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a> · <a href="/legal/refunds" target="_blank" rel="noopener noreferrer">Refunds</a> · <a href="/about" target="_blank" rel="noopener noreferrer">About</a> · <a href="mailto:hello@builtbyroger.app" translate="no">hello@builtbyroger.app</a></p>
       <label class="consent-tick"><input type="checkbox" id="f-consent" /><span>I have read and agree to the Terms of Use and the Privacy Policy, including the assumption of risk.</span></label>
       <button class="btn" id="consent-ok" disabled>I understand and agree</button></div>`;
     document.body.appendChild(el);
+    const dlg = openDialog(el.querySelector('.consent-box'));
     const tick = el.querySelector('#f-consent'), ok = el.querySelector('#consent-ok');
     tick.addEventListener('change', () => { ok.disabled = !tick.checked; });
     ok.addEventListener('click', () => {
       if (!tick.checked) return;
       prefs.set('consent', { v: TERMS_V, at: Date.now() });
+      dlg.close();
       el.remove();
       acct.syncConsent(TERMS_V).catch(() => {});
       resolve();
@@ -449,6 +474,7 @@ async function boot() {
       history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
     }
   }
+  const ageChecked = storeAgeCheck().catch(() => {});
   // Straight to the map when rejoining a group (you're mid-ski-day) or when asked to skip.
   const saved = prefs.get('group', null), q = new URLSearchParams(location.search), back = takeReopen();
   if (saved || back || q.has('skip')) {
@@ -456,7 +482,7 @@ async function boot() {
     try {
       await initMap(placeById(want)?.available ? want : 'jay-peak');
       hideSplash();
-      if (saved) joinGroup(saved.code, saved.sharing, true);
+      if (saved) ageChecked.then(() => { if (prefs.get('group', null)) joinGroup(saved.code, saved.sharing, true); });
       if (back?.resort === want) restoreAfterReload(back, acctReady);
     } catch (e) { bootFailed(e); }
     return;
@@ -613,6 +639,7 @@ function clearStartPlace() {
  *  `snap`: go there at once, with no glide (used when the search is tapped, see the focus handler below). */
 function goStart(state, from = null, g = startGeom(), snap = false) {
   const el = $('#start-panel'), start = $('#start'), prev = startState(), tok = ++startTok;
+  markGrab(state);
   if (snap) {
     if (prev === state) return;
     el.classList.add('dragging');
@@ -655,7 +682,18 @@ function resetStartPanel() {
   clearStartPlace();
   $('#start-panel').classList.remove('mini', 'full', 'dragging');
   $('#start').classList.remove('full');
+  markGrab('normal');
   globe?.setPaused(false);
+}
+function markGrab(state) {
+  const b = $('#start-grab');
+  b.setAttribute('aria-expanded', String(state === 'full'));
+  b.setAttribute('aria-label', state === 'full' ? 'Make the mountain list smaller' : 'Make the mountain list bigger');
+}
+function cycleStart() {
+  const now = startState();
+  goStart(now === 'mini' ? 'normal' : now === 'normal' ? 'full' : 'normal');
+  return true;
 }
 function hideStartPanel() { resetStartPanel(); $('#start-panel').classList.add('hidden'); }
 function showStartPanel() { resetStartPanel(); $('#start-panel').classList.remove('hidden'); }
@@ -874,32 +912,29 @@ function nearMe() {
 
 /** Joined from inside a mountain, but the group is on another one: offer to go there. */
 function offerGroupMountain(code, r) {
-  const m = $('#modal');
-  m.innerHTML = `<div class="modal-box"><h2>Your group is at ${esc(r.name)}</h2><p>Group ${esc(code)} is skiing at ${esc(r.name)}, not ${esc(S.place.name)}. Go there to see everyone on the right map?</p>
-    <button class="btn" data-act="go-group-mtn" data-code="${esc(code)}" data-id="${r.id}">Go to ${esc(r.name)}</button><button class="btn alt" data-act="modal-cancel">Stay here</button></div>`;
-  m.classList.remove('hidden');
+  showModal(`<div class="modal-box"><h2>Your group is at ${esc(r.name)}</h2><p>Group ${esc(code)} is skiing at ${esc(r.name)}, not ${esc(S.place.name)}. Go there to see everyone on the right map?</p>
+    <button class="btn" data-act="go-group-mtn" data-code="${esc(code)}" data-id="${r.id}">Go to ${esc(r.name)}</button><button class="btn alt" data-act="modal-cancel">Stay here</button></div>`);
 }
 async function goGroupMountain(code, id) {
-  $('#modal').classList.add('hidden');
+  hideModal();
   await leaveResort(true);                       // saves the day so far, leaves the group here, back to the globe
   if (globe) await travelToGroup(code, placeById(id));
 }
 
 // ---------- join a group from the start screen: the code says which mountain, so go straight there
 function startJoinAsk() {
-  const m = $('#modal');
-  m.innerHTML = `<div class="modal-box"><h2>Join a group</h2><p>Enter the code your friend shared. You'll go straight to the mountain the group is on.</p>
+  showModal(`<div class="modal-box"><h2>Join a group</h2><p>Enter the code your friend shared. You'll go straight to the mountain the group is on.</p>
     <input class="field code" id="f-join" maxlength="6" placeholder="CODE" autocapitalize="characters" autocomplete="off" />
     <p class="err" id="join-err"></p>
-    <button class="btn" data-act="start-join-go">Join Group</button><button class="btn alt" data-act="modal-cancel">Cancel</button></div>`;
-  m.classList.remove('hidden');
+    <p class="note">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
+    <button class="btn" data-act="start-join-go">Join Group</button><button class="btn alt" data-act="modal-cancel">Cancel</button></div>`);
   setTimeout(() => $('#f-join')?.focus(), 50);
 }
 
 async function startJoinGo(btn) {
   const code = ($('#f-join').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const err = (t) => { $('#join-err').textContent = t; btn.disabled = false; btn.textContent = 'Join Group'; };
-  if (!/^[A-Z2-9]{6}$/.test(code)) return err('A group code is 6 letters and numbers.');
+  if (!GROUP_CODE.test(code)) return err('A group code is 6 letters and numbers.');
   btn.disabled = true; btn.textContent = 'Finding the group…';
   let info;
   try {
@@ -912,7 +947,7 @@ async function startJoinGo(btn) {
   const r = info.resort ? placeById(info.resort) : null;
   if (!r) return err('This group has not picked a mountain yet. Ask your friend to open the group on their mountain.');
   if (!r.available) return err(`This group is at ${r.name}, whose map is not ready yet.`);
-  $('#modal').classList.add('hidden');
+  hideModal();
   await travelToGroup(code, r);
 }
 
@@ -921,7 +956,7 @@ async function travelToGroup(code, r) {
   hideStartPanel();
   $('#start').classList.add('focus');
   const card = $('#resort-card');
-  card.innerHTML = `<p class="soon" style="text-align:center;margin:10px 0 14px">Joining group <b>${code}</b> at <b>${esc(r.name)}</b>…</p>`;
+  card.innerHTML = `<p class="soon" style="text-align:center;margin:10px 0 14px">Joining group <b>${esc(code)}</b> at <b>${esc(r.name)}</b>…</p>`;
   card.classList.remove('hidden'); card.dataset.id = r.id;
   initMap(r.id).catch(() => {});
   await globe.flyTo(r, 1.4);
@@ -961,7 +996,7 @@ async function goSki(id, btn, joinCode = null) {
   await landing;
   document.body.classList.remove('flying');
   renderChrome();
-  if (joinCode) { await joinGroup(joinCode, true); openSheet('group'); }
+  if (joinCode && ageOk(async () => { await joinGroup(joinCode, true); openSheet('group'); })) { await joinGroup(joinCode, true); openSheet('group'); }
 }
 
 /** Leave the mountain: climb away into the haze, then pull back from the ground to the spinning globe. */
@@ -998,7 +1033,7 @@ async function exitToGlobe() {
 
 /** "Choose a different resort": wrap up the ski day (saving it or not), then go back to the globe. */
 async function leaveResort(save) {
-  $('#modal').classList.add('hidden');
+  hideModal();
   if (S.player) stopReplay();
   if (S.nav) endNav();
   await stopCrumbs();
@@ -1031,18 +1066,34 @@ async function leaveResort(save) {
   await exitToGlobe();
 }
 
+let modalDlg = null, modalLater = null;
+function showModal(html) {
+  if (!isHidden('#mlock')) { modalLater = html; return; }
+  const m = $('#modal'), prev = modalDlg;
+  modalDlg = null; modalLater = null;
+  prev?.close(false);
+  m.innerHTML = html;
+  m.classList.remove('hidden');
+  modalDlg = openDialog(m, { opener: prev?.opener, escape: () => m.querySelector('[data-act="modal-cancel"]')?.click() });
+}
+function hideModal() {
+  modalLater = null;
+  $('#modal').classList.add('hidden');
+  modalDlg?.close();
+  modalDlg = null;
+}
+
 function askLeaveResort() {
   const st = S.tracker ? S.tracker.stats : null;
   const what = S.session
     ? (S.session.kind === 'group' ? t('This group session has {0} runs and {1} GPS points.', st.runCount, S.tracker.points.length) : t('This tracking session has {0} runs and {1} GPS points.', st.runCount, S.tracker.points.length))
       + (S.session.routes.length ? ' ' + t('It also has {0} saved routes.', S.session.routes.length) : '')
     : t('Nothing is being tracked right now, so there is no new ski data to save.');
-  $('#modal').innerHTML = `<div class="modal-box"><h2>Choose a different resort?</h2>
+  showModal(`<div class="modal-box"><h2>Choose a different resort?</h2>
     <p>${what}${S.group ? ' You will also leave your group.' : ''}</p>
     <button class="btn go" data-act="exit-save">Save ski data and exit</button>
     <button class="btn danger" data-act="exit-nosave">Exit without saving</button>
-    <button class="btn alt" data-act="modal-cancel">Stay at ${esc(S.place.name)}</button></div>`;
-  $('#modal').classList.remove('hidden');
+    <button class="btn alt" data-act="modal-cancel">Stay at ${esc(S.place.name)}</button></div>`);
 }
 
 // New versions: reload by itself only while the start screen shows and nothing is under way (no directions, group,
@@ -1152,20 +1203,34 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   openDoc(u.pathname + u.hash);
 }, true);
+let docDlg = null;
 function openDoc(href) {
   let v = $('#docview');
   if (!v) {
     v = document.createElement('div'); v.id = 'docview';
-    v.innerHTML = `<div class="doc-bar"><button class="doc-back" data-doc="close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>${t('Back')}</button><span class="doc-title"></span></div><iframe title=""></iframe>`;
+    v.innerHTML = `<div class="doc-bar"><button class="doc-back" data-doc="close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>${t('Back')}</button><span class="doc-title"></span></div><iframe></iframe>`;
     document.body.appendChild(v);
     v.querySelector('[data-doc="close"]').addEventListener('click', closeDoc);
-    v.querySelector('iframe').addEventListener('load', () => { try { v.querySelector('.doc-title').textContent = v.querySelector('iframe').contentDocument.title.replace(/^SkiWithMe:?\s*/, ''); } catch { /* ignore */ } });
+    v.querySelector('iframe').addEventListener('load', () => {
+      try {
+        const title = v.querySelector('iframe').contentDocument.title.replace(/^SkiWithMe:?\s*/, '');
+        v.querySelector('.doc-title').textContent = title;
+        if (title) { v.setAttribute('aria-label', title); v.querySelector('iframe').title = title; }
+      } catch { /* ignore */ }
+    });
   }
   v.querySelector('.doc-title').textContent = '';
+  v.setAttribute('aria-label', t('Terms, privacy and About pages'));
+  v.querySelector('iframe').title = t('Terms, privacy and About pages');
   v.querySelector('iframe').src = href;
   v.classList.remove('hidden');
+  docDlg ||= openDialog(v, { focus: v.querySelector('.doc-back'), escape: closeDoc });
 }
-function closeDoc() { $('#docview')?.classList.add('hidden'); }
+function closeDoc() {
+  $('#docview')?.classList.add('hidden');
+  docDlg?.close();
+  docDlg = null;
+}
 // the pages ask to close the viewer (their own "Back to the app" link, or a link to the app itself)
 window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'skiwithme:close-doc') closeDoc(); });
 // Pull panels down by their grab bar: the mountain list shrinks (the globe grows into the space),
@@ -1178,8 +1243,9 @@ dragStops($('#start-panel'), {
   current: startState,
   move: (p, stops) => placeStart({ ...startGeom(), pos: stops }, p),
   settle: (state, p) => goStart(state, p),
-  onTap: () => { const now = startState(); goStart(now === 'mini' ? 'normal' : now === 'normal' ? 'full' : 'normal'); return true; },
+  onTap: cycleStart,
 });
+$('#start-grab').addEventListener('click', cycleStart);
 // Starting a search: give the list the whole screen, so more results show above the keyboard.
 // On an iPhone the first tap used to push the search bar off the top of the screen: the phone scrolls the page to keep
 // the field above the keyboard, measuring it where it sat before the list had glided up. So the list now jumps to the
@@ -1277,14 +1343,13 @@ function trackNotice() {
   // the iPhone and Android apps keep tracking with the phone locked, so the notice is for the website only
   if (prefs.get('trackNoteOff', false) || !POCKET) return;
   if ($('#modal .maphelp') && !$('#modal').classList.contains('hidden')) { S.noteAfterAsk = true; return; }
-  $('#modal').innerHTML = `<div class="modal-box"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
+  showModal(`<div class="modal-box"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <h2>Keep SkiWithMe open</h2>
     <p>Tracking only runs while the app is open on screen. If the phone locks or you switch apps, tracking pauses until you come back.</p>
     ${POCKET ? '<p>To save battery, turn on <b>Pocket mode</b>: the screen goes dark and ignores touches in your pocket, while tracking, GPS and spoken directions keep going. Press and hold to unlock.</p>' : ''}
     <label class="check"><input type="checkbox" id="f-tracknote" /> Don't show this again</label>
     ${POCKET ? '<button class="btn" data-act="track-pocket">Turn on pocket mode</button>' : ''}
-    <button class="btn alt" data-act="modal-cancel">Got it</button></div>`;
-  $('#modal').classList.remove('hidden');
+    <button class="btn alt" data-act="modal-cancel">Got it</button></div>`);
 }
 
 // ---------- location
@@ -1347,29 +1412,65 @@ function ensureLocation() {
 /** People who switched map help on before lift waits existed agreed to "never times": ask them once, never assume. */
 function askLiftWaits() {
   if (!prefs.get('contrib', null) || prefs.get('contribW', null) != null || !$('#modal').classList.contains('hidden')) return;
-  $('#modal').innerHTML = `<div class="modal-box maphelp">
+  showModal(`<div class="modal-box maphelp">
     <h2>Map help can now include lift waits</h2>
     <p>You are helping improve the maps. May the app also send how long you waited at each lift, with the hour of day? It is used to show the usual wait at each lift and to pick quicker lifts in directions.</p>
     <p class="sub">Each wait is also sent as you board, so others see the line right now; those are deleted after one hour.</p>
     <p class="sub">Never your track, exact times, speed or who you are. A lift’s usual wait is shown only once at least 5 different ski days reported it. Change it any time in More → Privacy &amp; map help.</p>
     <button class="btn" data-act="liftwaits" data-v="1">Yes, include lift waits</button>
     <button class="btn alt" data-act="liftwaits" data-v="0">No, keep it as it is</button>
-    <p class="note" style="text-align:center"><a href="/legal/privacy" target="_blank">Privacy policy</a></p></div>`;
-  $('#modal').classList.remove('hidden');
+    <p class="note" style="text-align:center"><a href="/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a></p></div>`);
+}
+
+// ---------- age (terms section 1, privacy policy "Children"): accounts, groups and anything sent to us need 13 or over.
+// Asked once, neutrally (a year of birth, not "are you over 13?"), the first time one of them is used. Only the outcome is
+// kept on the phone, never the year; an answer under 13 is remembered so the question cannot simply be answered again.
+const AGE_GATED = new Set(['create-group', 'join-group', 'start-join-go', 'signin-start', 'report-send', 'report-reply', 'fb-send']);
+const AGE_MIN = 13;
+/** Where the law makes the App Store or Google Play share the person's age range (Texas SB 2420; ios-beta/native.js
+ *  sets window.SkiWithMeAge), the store's answer decides ahead of the year-of-birth question. A store's "under 13"
+ *  closes the same features, and stops what this phone was still sending: the group is left, map help switched off and
+ *  the account signed out on this phone. The website has no store signal and keeps the question alone. */
+async function storeAgeCheck() {
+  const store = await window.SkiWithMeAge?.check().catch(() => null);
+  if (!store) return;
+  prefs.set('ageGate', mergeAge(prefs.get('ageGate', null), store));
+  if (store !== 'under') return;
+  prefs.set('contrib', null); prefs.set('contribW', false); prefs.set('group', null);
+  if (S.group) await leaveGroup(false).catch(() => {});
+  if (acct.signedIn()) { await acct.signOut().catch(() => {}); await afterPassChange().catch(() => {}); }
+}
+/** True when the person may go on; otherwise asks (then calls `then` if 13 or over) or explains, and returns false. */
+function ageOk(then) {
+  const a = prefs.get('ageGate', null);
+  if (a === 'ok') return true;
+  if (a === 'under') { ageRefused(); return false; }
+  S.ageThen = then;
+  const now = new Date().getFullYear();
+  const years = Array.from({ length: 100 }, (_, i) => now - i);
+  showModal(`<div class="modal-box agegate"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
+    <h2>${t('What year were you born?')}</h2>
+    <select class="field" id="f-birthyear"><option value="">${t('Year')}</option>${years.map((y) => `<option value="${y}">${y}</option>`).join('')}</select>
+    <button class="btn" data-act="age-go">${t('Continue')}</button></div>`);
+  return false;
+}
+function ageRefused() {
+  showModal(`<div class="modal-box agegate"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
+    <h2>${t('Ask a parent or guardian')}</h2><p>${t('Accounts, groups and sending things to SkiWithMe are for people 13 and over. You can still look at the map with a parent or guardian.')}</p>
+    <button class="btn" data-act="modal-cancel">OK</button></div>`);
 }
 
 function askMapHelp() {
   if ($('#modal .maphelp')) return;
-  $('#modal').innerHTML = `<div class="modal-box maphelp">
+  showModal(`<div class="modal-box maphelp">
     <h2>Turning on your location</h2>
-    <p>SkiWithMe uses your location on this phone to show where you are, which run you are on, directions and your stats. It stays on your phone.</p>
+    <p>SkiWithMe uses your location on this phone to show where you are, which run you are on, directions and your stats. It stays on your phone, unless you create or join a group: then the group’s members see your position.</p>
     <h3 style="margin:14px 0 4px">Help improve the maps?</h3>
     <p class="sub">After each ski day, send which runs you skied, the spots you skied off the mapped runs, and how long you waited at each lift with the hour of day. Never your track, exact times, speed or who you are, and nothing from lodges or car parks. Change it any time in More → Privacy &amp; map help.</p>
     <p class="sub">Each wait is also sent as you board, so others see the line right now; those are deleted after one hour.</p>
     <button class="btn" data-act="maphelp" data-v="1">Yes, help improve the maps</button>
     <button class="btn alt" data-act="maphelp" data-v="0">No thanks</button>
-    <p class="note" style="text-align:center"><a href="/legal/privacy" target="_blank">Privacy policy</a></p></div>`;
-  $('#modal').classList.remove('hidden');
+    <p class="note" style="text-align:center"><a href="/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a></p></div>`);
 }
 
 let lock = null;
@@ -1510,8 +1611,11 @@ function tracksCard() {
 }
 
 // ---------- group
+function myId() { return S.group?.client?.id || S.profile.id; }
+
 async function joinGroup(code, sharing = false, silent = false) {
-  code = code.toUpperCase().trim();
+  code = String(code ?? '').toUpperCase().trim();
+  if (!GROUP_CODE.test(code)) { if (!silent) toast('A group code is 6 letters and numbers.'); return; }
   if (S.group) S.group.client.stop();
   const g = (S.group = { code, state: null, status: 'connecting', client: null });
   S.sharing = sharing;
@@ -1523,21 +1627,23 @@ async function joinGroup(code, sharing = false, silent = false) {
       if (first && st.resort && st.resort !== S.place.id && placeById(st.resort)?.available) offerGroupMountain(g.code, placeById(st.resort));
       if (first) {
         startSession('group');
-        if (S.closures.size && !st.closures.length) g.client.setClosures([...S.closures]);
+        if (S.closures.size && !st.closures.length) g.client.setClosures([...S.closures], S.resort.build);
         if (!silent) toast(`Joined group ${code}`);
       }
-      if (st.closures.join() !== [...S.closures].sort().join() && !(first && S.closures.size && !st.closures.length)) setClosures(new Set(st.closures), false);
+      // shared closures are run numbers: taken only when they were marked on this phone's build of the map
+      if (sameBuild(S.resort, { build: st.closuresBuild }) && st.closures.join() !== [...S.closures].sort().join() && !(first && S.closures.size && !st.closures.length)) setClosures(new Set(st.closures), false);
       syncFriends();
       if (S.nav) recalcNav();
       renderChrome();
       refreshGroupSheet();
     },
-    error: (m) => toast(m),
+    error: (m) => toast(t(m)),
+    reported: () => toast(t('Thank you. We will look at your report.')),
     ended: (reason, message) => {
       const was = S.group === g;
       if (was) { S.group = null; S.sharing = false; prefs.set('group', null); S.map.setFriends([]); S.map.setMeet(null); }
       if (was && S.nav && ['friend', 'meet'].includes(S.nav.target.type)) endNav();
-      if (reason === 'closed') endSession('The group was closed.'); else if (reason !== 'left') toast(message || 'Could not join that group.');
+      if (reason === 'closed') endSession('The group was closed.'); else if (reason === 'removed') endSession(t('The group creator removed you from this group.')); else if (reason !== 'left') toast(message || 'Could not join that group.');
       renderChrome();
       if (S.sheet === 'group') renderSheet();
     },
@@ -1585,7 +1691,7 @@ function friends() {
   const g = S.group;
   if (!g?.state) return [];
   const now = Date.now() - (g.skew || 0);
-  return g.state.members.filter((m) => m.id !== S.profile.id).map((m) => {
+  return g.state.members.filter((m) => m.id !== myId()).map((m) => {
     const f = { ...m, age: null, stale: true, has: false, paused: !m.sharing && !!m.pos };
     if (m.pos) {
       [f.x, f.y] = S.geo.toLocal(m.pos.lat, m.pos.lon);
@@ -1613,7 +1719,7 @@ function setClosures(set, share = true) {
   S.closures = set;
   prefs.set(pkey('closures'), [...set]);
   S.map.setClosures(set);
-  if (share && S.group) S.group.client.setClosures([...set]);
+  if (share && S.group) S.group.client.setClosures([...set], S.resort.build);
   if (S.nav) recalcNav(true);
 }
 
@@ -1622,7 +1728,7 @@ function setClosures(set, share = true) {
 const fitGroupOn = () => prefs.get('fitGroup', true);
 const groupSize = () => (S.group && fitGroupOn() ? S.group.state?.members.length || 1 : 1);
 const routeOpts = () => {
-  const w = S.resort && S.waitsPub ? currentWaits(S.waitsPub, S.resort.lifts) : {};
+  const w = S.resort && S.waitsPub ? currentWaits(S.waitsPub, S.resort.lifts, new Date(), S.place?.tz) : {};
   return { maxDiff: S.maxDiff, closed: S.closures, tol: S.uphill, unofficial: S.unofficial, waits: w.waits, live: w.live, group: groupSize() };
 };
 
@@ -1812,14 +1918,13 @@ function setMotionLock(on) {
   mlockReset();
   if (on) {
     mlockSpeed();
-    const a = document.activeElement;
-    S.mlockFocus = a && a !== document.body && !el.contains(a) ? a : null;
-    $('#mlock-h').focus({ preventScroll: true });
+    S.mlockDlg = openDialog(el, { focus: $('#mlock-h'), keep: ['pocket'] });
   } else {
-    const o = S.mlockFocus; S.mlockFocus = null;
-    if (el.contains(document.activeElement) || document.activeElement === document.body) o?.isConnected && o.focus({ preventScroll: true });
+    S.mlockDlg?.close();
+    S.mlockDlg = null;
   }
   renderChrome();
+  if (!on && modalLater) showModal(modalLater);
 }
 function mlockSpeed() {
   const v = S.mlock?.speed || 0;
@@ -1987,7 +2092,10 @@ function announcePills(pills) {
   if (said.length) say($('#sr-status'), said.join('. '));
 }
 function renderChrome() {
-  $('#sheet').classList.toggle('over-lock', S.sheet === 'sos' && !isHidden('#mlock'));
+  const sosOverLock = S.sheet === 'sos' && !isHidden('#mlock') && !isHidden('#sheet');
+  $('#sheet').classList.toggle('over-lock', sosOverLock);
+  if (sosOverLock && !S.sosDlg) S.sosDlg = openDialog($('#sheet'), { keep: ['mlock', 'pocket'], opener: null });
+  else if (!sosOverLock && S.sosDlg) { S.sosDlg.close(false); S.sosDlg = null; }
   const gp = $('#gps-pill');
   if (S.testMode) { gp.innerHTML = ICON.sim + (S.me ? (S.lift ? 'On lift' : 'Simulation') : 'Simulation: tap map'); gp.className = 'pill sim'; }
   else if (S.me && Date.now() - S.me.t < 20000) { gp.textContent = S.lift ? '● On lift' : S.tracker ? ['● Tracking', '● Skiing', '● On lift'][S.tracker.state] : `GPS ±${Math.round(S.me.acc)} m`; gp.className = 'pill ok'; }
@@ -2255,20 +2363,20 @@ function profileForm() {
 function sheetGroup() {
   const g = S.group;
   if (!g) {
-    return ['Group', `<div class="card"><h4>Create a private group</h4><p class="sub">Up to 20 people. Share the code with friends; everyone in the group sees where the others are.</p><button class="btn" data-act="create-group">Create Group${passBadge()}</button></div>
+    return ['Group', `<p class="note" style="text-align:center">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
+      <div class="card"><h4>Create a private group</h4><p class="sub">Up to 20 people. Share the code with friends; everyone in the group sees where the others are.</p><button class="btn" data-act="create-group">Create Group${passBadge()}</button></div>
       <div class="card"><h4>Join with a code</h4><input class="field code" id="f-code" maxlength="6" placeholder="CODE" autocapitalize="characters" autocomplete="off" /><button class="btn outline" data-act="join-group" style="margin-bottom:2px">Join Group</button></div>
-      <p class="note" style="text-align:center">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
       <div class="plain"><div class="sec-title">Profile <small>(optional)</small></div>${profileFields()}</div>`];
   }
-  const st = g.state, mine = st?.members.find((m) => m.id === S.profile.id);
-  const owner = st?.owner === S.profile.id;
+  const st = g.state, mine = st?.members.find((m) => m.id === myId());
+  const owner = st?.owner === myId();
   const people = st ? [mine, ...friends()].filter(Boolean) : [];
   S.groupSig = groupSig();
   const rows = people.map((m) => {
-    const me = m.id === S.profile.id, [status, cls] = memberStatus(m);
-    return `<div class="member"><div class="dot" style="background:${m.color}22">${riderPic(m.avatar, m.color)}</div>
-      <div class="grow" style="flex:1;min-width:0"><div class="nm">${esc(m.name)}${me ? ' <span class="tag">you</span>' : ''}${st.owner === m.id ? ' <span class="tag">creator</span>' : ''}</div><div class="st ${cls}" data-st="${m.id}">${status}</div></div>
-      ${me ? '' : `<button class="btn sm go" data-act="nav-friend" data-id="${m.id}">Directions</button>`}</div>`;
+    const me = m.id === myId(), [status, cls] = memberStatus(m);
+    return `<div class="member"><div class="dot" style="background:${hexColor(m.color)}22">${riderPic(m.avatar, m.color)}</div>
+      <div class="grow" style="flex:1;min-width:0"><div class="nm">${esc(m.name)}${me ? ' <span class="tag">you</span>' : ''}${st.owner === m.id ? ' <span class="tag">creator</span>' : ''}</div><div class="st ${cls}" data-st="${esc(m.id)}">${status}</div></div>
+      ${me ? '' : `<button class="btn sm go" data-act="nav-friend" data-id="${esc(m.id)}">Directions</button>`}</div>`;
   }).join('');
   const meet = st?.meet;
   return [`Group ${g.code}`, `
@@ -2286,7 +2394,7 @@ function sheetGroup() {
 }
 
 function memberStatus(m) {
-  const me = m.id === S.profile.id;
+  const me = m.id === myId();
   let status, cls = '';
   if (me) return [S.sharing ? (S.me ? 'Sharing your location' : 'Sharing on — waiting for GPS') : 'Not sharing', ''];
   if (!m.has) status = m.sharing ? 'Sharing on — no location yet' : 'Not sharing';
@@ -2308,9 +2416,9 @@ function groupSig() {
 function refreshGroupSheet() {
   if (S.sheet !== 'group') return;
   if (groupSig() !== S.groupSig) { renderSheet(); return; }
-  const mine = S.group?.state?.members.find((m) => m.id === S.profile.id);
+  const mine = S.group?.state?.members.find((m) => m.id === myId());
   for (const m of [mine, ...friends()].filter(Boolean)) {
-    const el = document.querySelector(`[data-st="${m.id}"]`);
+    const el = document.querySelector(`[data-st="${CSS.escape(m.id)}"]`);
     if (!el) continue;
     const [status, cls] = memberStatus(m);
     if (el.textContent !== status) el.textContent = status;
@@ -2460,7 +2568,7 @@ function sheetMore() {
     <div class="card"><button class="row-link" data-act="open-sheet" data-s="privacy">${ICON.lock}<div class="grow">Privacy &amp; map help<small>${prefs.get('contrib', null) ? 'Helping improve the maps' : 'Help improve the maps, report a mistake'}</small></div><span class="chev">›</span></button></div>
     <button class="btn outline" data-act="change-resort">${ICON.mtn}Change mountain</button>
     <div class="card"><h4>Install SkiWithMe</h4><div class="icon-row">${ICON.share}<div class="txt">In Safari tap Share → Add to Home Screen. Open SkiWithMe from the icon for full screen and offline use.</div></div></div>
-    <div class="card"><h4>Map credits</h4><div class="icon-row">${ICON.layers}<div class="txt">Terrain: ${esc(src.terrain)}.<br>Trails, lifts, buildings, places: ${esc(src.map)}.${src.zones ? `<br>Zones: ${esc(src.zones)}.` : ''}<br><a href="/legal/credits" target="_blank">All credits and licences</a></div></div></div>
+    <div class="card"><h4>Map credits</h4><div class="icon-row">${ICON.layers}<div class="txt">Terrain: ${esc(src.terrain)}.<br>Trails, lifts, buildings, places: ${esc(src.map)}.${src.zones ? `<br>Zones: ${esc(src.zones)}.` : ''}<br><a href="/legal/credits" target="_blank" rel="noopener noreferrer">All credits and licences</a></div></div></div>
     <div class="card"><div class="icon-row">${ICON.shield}<div class="txt">Not an official ${esc(S.place.name)} product. Closures are user-marked, not a live resort feed. Follow mountain signs, ropes and ski patrol.</div></div></div>`];
 }
 
@@ -2498,15 +2606,14 @@ function upsell(why) {
   const trialBtn = !trialLeft ? '' : me?.signedIn
     ? '<button class="btn" data-act="up-trial">Try a free day</button>'
     : `<button class="btn" data-act="up-plans" data-why="${why}">Sign in and try a free day</button>`;
-  $('#modal').innerHTML = `<div class="modal-box upsell"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
+  showModal(`<div class="modal-box upsell"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <p class="kicker">${ICON.ticket} ${t('Part of the SkiWithMe Pass')}</p>
     <h2>${title}</h2><p>${text}</p>
     ${P.day && P.season ? `<p class="sub">${t('Day Pass {0} · Season Pass {1} a year', price('day'), price('season'))}</p>` : ''}
     ${P.crew ? `<p class="sub">${t('Skiing with friends? The Crew Season Pass covers 4 people for {0} a year.', price('crew'))}</p>` : ''}
     ${trialBtn}
     <button class="btn ${trialBtn ? 'alt' : ''}" data-act="up-plans" data-why="${why}">See plans</button>
-    <button class="learn" data-act="modal-cancel">Not now</button></div>`;
-  $('#modal').classList.remove('hidden');
+    <button class="learn" data-act="modal-cancel">Not now</button></div>`);
 }
 
 /** Buy a plan. Without an account, first ask for the email (sign-in makes the account), then open checkout. */
@@ -2604,7 +2711,7 @@ function sheetPass(why) {
     <div class="card"><h4>Plans</h4>${plans}${planNote}${trial}${store ? `<p class="note">${google ? t('Payment is charged to your Google Play account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time in Manage subscription (or Google Play → Payments & subscriptions → Subscriptions); the pass runs to the end of the year you paid for. Day and Week passes do not renew.') : t('Payment is charged to your Apple Account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel at least 24 hours before the renewal date in Manage subscription (or iPhone Settings → your name → Subscriptions). Day and Week passes do not renew.')}</p>
       ${google && !canBuy ? `<p class="note">${t('Passes cannot be bought in the Android app yet. A pass already on your account works here after you sign in.')}</p>` : ''}<button class="btn alt" data-act="store-restore">${t('Restore purchases')}</button><button class="btn alt" data-act="store-manage">${t('Manage subscription')}</button>`
     : `<p class="note">${canBuy ? 'Payments are handled by Paddle, our reseller. Prices in US dollars; tax is added where it applies.' : 'Payments open with the paid launch.'}</p>${canBuy ? `<p class="note">${t('Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time from the link in your Paddle receipt; the pass runs to the end of the year you paid for. Day and Week passes do not renew.')}</p>` : ''}`}</div>
-    <p class="foot"><a href="/about" target="_blank">About</a> · <a href="/legal/terms" target="_blank">Terms</a> · <a href="/legal/privacy" target="_blank">Privacy</a> · <a href="/legal/refunds" target="_blank">Refunds</a></p>`];
+    <p class="foot"><a href="/about" target="_blank" rel="noopener noreferrer">About</a> · <a href="/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a> · <a href="/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy</a> · <a href="/legal/refunds" target="_blank" rel="noopener noreferrer">Refunds</a></p>`];
 }
 
 // ---------- help improve the maps (opt-in) and reports
@@ -2617,7 +2724,7 @@ function sheetPrivacy() {
     <div class="card"><h4>Ski-day feedback</h4><p class="sub">After a saved ski day you can rate it from 1 to 5 and tag what it was like. It is optional and asked once per day. Only the mountain, the date, your rating and tags are sent. No name, account, location or time of day.</p></div>
     <div class="card"><h4>Report a map mistake</h4><p class="sub">A run missing or in the wrong place, a wrong rating, a run that does not exist. Drop a pin on the spot first (tap the map), then report it from the pin.</p><button class="btn alt" data-act="report-open">Report a mistake</button></div>
     <div class="card"><h4>Your data</h4><p class="sub">Your ski days, settings and favorites stay on this phone. Group locations pass through our server only while you share them and are not stored after the group ends. Read the full privacy policy for what is kept and for how long.</p>
-      <p class="foot" style="text-align:left"><a href="/legal/privacy" target="_blank">Privacy policy</a> · <a href="/legal/terms" target="_blank">Terms</a> · <a href="/legal/credits" target="_blank">Map and data credits</a></p></div>
+      <p class="foot" style="text-align:left"><a href="/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a> · <a href="/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a> · <a href="/legal/credits" target="_blank" rel="noopener noreferrer">Map and data credits</a></p></div>
     <button class="btn alt" data-act="tab" data-tab="more">Back to More</button>`];
 }
 
@@ -2634,7 +2741,7 @@ function reportExtras(p, on) {
   const me = S.me;
   // a simulated position (Appearance & advanced) says nothing about where the reporter is
   if (me && !S.testMode && me.inBounds && Number.isFinite(me.x) && Date.now() - (me.t || 0) < 600000) out.near = Math.round(Math.hypot(me.x - p.x, me.y - p.y) / 10) * 10;
-  if (on && Number.isInteger(on.t.id)) out.run = on.t.id;
+  if (on && Number.isInteger(on.t.id)) Object.assign(out, { run: on.t.id, build: S.resort.build });
   try { const [lat, lon] = S.geo.toLatLon(p.x, p.y); if (Number.isFinite(lat) && Number.isFinite(lon)) Object.assign(out, { lat, lon }); } catch { /* no projection */ }
   return out;
 }
@@ -2719,7 +2826,7 @@ function knownProblemCard(p) {
   if (!known.length) return '';
   const replied = known.every((k) => sentByMe(prefs.get('myReplies', []), k));
   return `<div class="card known-prob"><h4>${t('Known map problem here')}</h4>
-    ${known.map((k) => `<p class="sub">${kindLabel(k.kind)}${k.name ? ` · <span translate="no">${esc(k.name)}</span>` : ''} · ${k.people === 1 ? t('1 skier reported it') : t('{0} skiers reported it', k.people)}</p>`).join('')}
+    ${known.map((k) => `<p class="sub">${esc(kindLabel(k.kind))}${k.name ? ` · <span translate="no">${esc(k.name)}</span>` : ''} · ${k.people === 1 ? t('1 skier reported it') : t('{0} skiers reported it', esc(k.people))}</p>`).join('')}
     ${replied ? `<p class="ok-text">${t('Thanks for letting us know.')}</p>`
     : `<p class="sub">${t('Does it look right to you now?')}</p><div class="cols2"><button class="btn alt sm" data-act="report-reply" data-v="fine">${t('This spot is fine')}</button><button class="btn alt sm" data-act="report-reply" data-v="fixed">${t('It’s been fixed, thanks')}</button></div>`}</div>`;
 }
@@ -2727,7 +2834,7 @@ function knownProblemCard(p) {
 function sheetSafety() {
   return ['Before you ski', `<div class="card"><p>SkiWithMe is a guide, not a safety device. Maps, ratings, closures and directions can be wrong or out of date, and GPS can be off by tens of metres.</p>
     <ul class="ticks"><li>Resort signs, ropes, closures and ski patrol always come first.</li><li>Ski only terrain within your ability. A route can include runs harder than you chose when there is no other way.</li><li>Do not look at your phone while moving. Use spoken directions and stop in a safe place to check the map.</li><li>Your battery and signal can fail: know how to get down without the app.</li></ul>
-    <p class="sub"><a href="/legal/terms" target="_blank">By continuing you agree to the Terms of Use.</a></p>
+    <p class="sub"><a href="/legal/terms" target="_blank" rel="noopener noreferrer">By continuing you agree to the Terms of Use.</a></p>
     <button class="btn" data-act="safety-ok">I understand</button></div>`];
 }
 
@@ -2741,7 +2848,7 @@ function sheetSos() {
       ${P.hours ? `<p class="sub">${t('Hours: {0}', esc(P.hours))}. ${t('Outside them, call {0}.', esc(main.phone))}</p>` : ''}
       ${(P.more || []).map((m) => `<p class="sos-label" translate="no">${esc(m.label)}</p>${callBtn(m, 'alt')}`).join('')}
       ${E.note ? `<p class="sub" translate="no">${esc(E.note)}</p>` : ''}
-      <p class="note">${t('Source: {0}, checked {1}.', `<a href="${esc(P.source)}" target="_blank" rel="noopener" translate="no">${esc(sourceHost(P.source))}</a>`, esc(fmtDay(P.checked + 'T12:00:00')))} ${t('Numbers can change: check the trail map or signs at the resort.')}</p></div>`
+      <p class="note">${t('Source: {0}, checked {1}.', `<a href="${esc(P.source)}" target="_blank" rel="noopener noreferrer" translate="no">${esc(sourceHost(P.source))}</a>`, esc(fmtDay(P.checked + 'T12:00:00')))} ${t('Numbers can change: check the trail map or signs at the resort.')}</p></div>`
     : `<div class="card sos-card"><h4>Ski patrol at this mountain</h4><p class="sub">No ski patrol number found for this mountain. Use the general emergency number, or tell any lift attendant or resort staff member.</p>${E.note ? `<p class="sub" translate="no">${esc(E.note)}</p>` : ''}</div>`;
   const gen = `<div class="card sos-card"><h4>General emergency number</h4>${general.map((g) => `<p class="sos-label">${esc(g.label)}</p>${callBtn(g, g === main ? 'red' : 'alt')}`).join('')}</div>`;
   let pos;
@@ -2792,11 +2899,11 @@ async function flushContrib() {
     for (const s of list) daySummary(s.points, deps, runs, cells, onCells);
     // lift waits: only with "Include lift waits" on, and only from days skied after it was switched on
     const wsince = prefs.get('contribW', null);
-    const waits = wsince ? waitRows(list.filter((s) => s.start >= wsince).flatMap((s) => liftWaits(s.points, S.resort.lifts, S.resort.buildings))) : [];
+    const waits = wsince ? waitRows(list.filter((s) => s.start >= wsince).flatMap((s) => liftWaits(s.points, S.resort.lifts, S.resort.buildings)), S.place.tz) : [];
     const key = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
     // on: how many 20 m squares on the shown runs were skied (a count only, never which squares), so the server can
     // tell what share of the skiing was on the drawn runs (#112)
-    const body = contribBody(S.place.id, key, day, runs, cells, onCells);
+    const body = contribBody(S.place.id, key, day, runs, cells, onCells, S.resort.build);
     if (waits.length) body.waits = waits;
     const r = await fetch('/api/contrib', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
     if (!r || (!r.ok && r.status !== 400)) return;            // offline or busy: try again next time
@@ -2994,7 +3101,7 @@ function sheetPlace(ev) {
   if (ev.type === 'friend') {
     const f = friends().find((m) => m.id === ev.id);
     if (!f) return [t('Friend'), '<p class="sub">No longer in the group.</p>', true];
-    return [f.name, `<div class="rowf"><div class="dot" style="width:48px;height:48px;border-radius:50%;background:${f.color}22;display:grid;place-items:center">${riderPic(f.avatar, f.color)}</div><div class="grow"><div class="sub ${f.stale ? 'warn-ink' : ''}">${!f.sharing ? 'Sharing paused' : f.stale ? 'Location is stale' : 'Live'} · last updated ${fmtAge(f.age)}</div><div class="sub">${describeSpot(f.x, f.y, f.acc)}</div></div></div><button class="btn go" data-act="nav-friend" data-id="${f.id}">Directions to ${esc(f.name)}</button>`, true];
+    return [f.name, `<div class="rowf"><div class="dot" style="width:48px;height:48px;border-radius:50%;background:${hexColor(f.color)}22;display:grid;place-items:center">${riderPic(f.avatar, f.color)}</div><div class="grow"><div class="sub ${f.stale ? 'warn-ink' : ''}">${!f.sharing ? 'Sharing paused' : f.stale ? 'Location is stale' : 'Live'} · last updated ${fmtAge(f.age)}</div><div class="sub">${describeSpot(f.x, f.y, f.acc)}</div></div></div><button class="btn go" data-act="nav-friend" data-id="${esc(f.id)}">Directions to ${esc(f.name)}</button>${memberSafety(f)}`, true];
   }
   if (ev.type === 'meet') {
     const m = S.map.meet;
@@ -3011,6 +3118,16 @@ function sheetPlace(ev) {
     <button class="learn" data-act="report-open">Report a map mistake here</button>`, true];
 }
 
+/** Report and, for the group's creator, remove (App Store guideline 1.2): under a group member's card. */
+function memberSafety(f) {
+  const st = S.group?.state;
+  if (!st) return '';
+  return `<button class="btn alt" data-act="block-member" data-id="${esc(f.id)}">${t('Block this person')}</button>
+    ${st.owner === myId() ? `<button class="btn alt" data-act="remove-member" data-id="${esc(f.id)}">${t('Remove from the group')}</button>` : ''}
+    <button class="learn" data-act="report-member" data-id="${esc(f.id)}">${t('Report this person')}</button>
+    <p class="note">${t('Blocking hides you from each other in this group. Only the group creator can remove someone. Anyone can leave a group at any time. Reports go to hello@builtbyroger.app.')}</p>`;
+}
+
 function sheetSteps() {
   const r = S.nav?.route;
   if (!r) return ['Directions', '<p class="sub">No route.</p>', true];
@@ -3020,7 +3137,7 @@ function sheetSteps() {
 // ---------- weather
 const tempU = (c) => (imp() ? Math.round(c * 1.8 + 32) : Math.round(c));
 const fmtTemp = (c) => `${tempU(c)}°`;
-const fmtWind = (ms) => `${Math.round(imp() ? ms * 2.23694 : ms * 3.6)}`;
+const fmtWind = (ms) => (ms == null ? '–' : `${Math.round(imp() ? ms * 2.23694 : ms * 3.6)}`);
 const fmtSnow = (cm) => (imp() ? `${cm / 2.54 < 0.95 && cm > 0.2 ? '<1' : Math.round(cm / 2.54)} in` : `${cm < 0.95 && cm > 0.2 ? '<1' : Math.round(cm)} cm`);
 const compass = (deg) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(deg / 45) % 8];
 const hourLabel = (iso) => { const h = +iso.slice(11, 13); return `${h % 12 || 12}${h < 12 ? 'a' : 'p'}`; };
@@ -3063,13 +3180,13 @@ function sheetWeather() {
   const s = atBase ? base : summit, other = atBase ? summit : base, where = atBase ? 'base' : 'summit';
   const c = s.current, d = s.daily, h = s.hourly, hi = hourIndex(s);
   const [label, glyph] = describeCode(c.weather_code);
-  const day = (i) => ({ snow: d.snowfall_sum[i] || 0, rain: d.rain_sum[i] || 0, gust: d.wind_gusts_10m_max[i] || 0, feelsMin: d.apparent_temperature_min[i], tMax: d.temperature_2m_max[i], tMin: d.temperature_2m_min[i] });
+  const day = (i) => ({ snow: d.snowfall_sum[i], rain: d.rain_sum[i], gust: d.wind_gusts_10m_max[i], feelsMin: d.apparent_temperature_min[i], tMax: d.temperature_2m_max[i], tMin: d.temperature_2m_min[i] });
   const vis = h.visibility?.[hi], frz = h.freezing_level_height?.[hi];
   const next24 = h.snowfall.slice(hi, hi + 24).reduce((n, v) => n + (v || 0), 0);
   const cbox = (v, l) => `<div class="box cap"><b>${v}</b><span>${l}</span></div>`;
   const segs = `<div class="seg solid"><button data-act="wx-site" data-v="summit" class="${atBase ? '' : 'on'}">Summit</button><button data-act="wx-site" data-v="base" class="${atBase ? 'on' : ''}">Base</button></div>
     <div class="seg solid" style="margin-top:8px"><button data-act="wx-view" data-v="today" class="${week ? '' : 'on'}">Today</button><button data-act="wx-view" data-v="week" class="${week ? 'on' : ''}">7 days</button></div>`;
-  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}<br>${wx.data.source === 'met' || wx.data.fillSource === 'met' ? `${t('gusts estimated')} · ` : ''}<a href="/legal/credits#wx" target="_blank">${t('Credits')}</a></div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div>`;
+  const foot = `<div class="wx-foot"><div class="grow"><b>${stale ? 'Saved ' : 'Updated '}${fmtClock(at)}${wx.loading ? ' · refreshing…' : ''}</b>Summit ${fmtVert(S.place.top)} / Base ${fmtVert(S.place.base)}<br>${wx.data.source === 'met' || wx.data.fillSource === 'met' ? `${t('gusts estimated')} · ` : ''}<a href="/legal/credits#wx" target="_blank" rel="noopener noreferrer">${t('Credits')}</a></div><button class="btn" data-act="wx-refresh">${ICON.refresh} Refresh</button></div>`;
   if (week) {
     const rows = d.time.map((t, i) => {
       const n = skiNotes(day(i), null, fmtSnow)[0];
@@ -3176,20 +3293,20 @@ function setOfflineMap(id, v) {
   prefs.set('offlineMaps', all);
   try { localStorage.removeItem(`weski:offline:${id}`); } catch { /* storage blocked */ }
 }
-/** Remember that this mountain was opened today, so its saved map is kept until the day ends. */
+/** Remember that this mountain was opened today, so its saved map is kept until the day ends, and when, so a pass
+ *  holder's phone keeps the mountains opened last. */
 function markOpened(id) {
   const today = localDay(Date.now()), was = prefs.get('openedMaps', {});
   prefs.set('openedMaps', { ...Object.fromEntries(Object.entries(was).filter(([, d]) => d === today)), [id]: today });
+  prefs.set('recentMaps', { ...prefs.get('recentMaps', {}), [id]: Date.now() });
 }
-/** Without a pass, remove maps opened on earlier days. Only on a sure answer from the server (acct.passKnown). */
+/** Remove saved maps the rules no longer keep (staleMountains): without a pass those opened on earlier days, with one
+ *  all but the downloads and the few opened last. Only on a sure answer from the server (acct.passKnown). */
 async function tidyMaps() {
   if (typeof caches === 'undefined') return;
   try {
-    const cache = await caches.open(MAP_CACHE), keys = await cache.keys();
-    const byId = new Map();
-    for (const req of keys) { const id = mountainOfPath(new URL(req.url).pathname); if (id) (byId.get(id) || byId.set(id, []).get(id)).push(req); }
-    const stale = staleMountains({ cached: [...byId.keys()], opened: prefs.get('openedMaps', {}), today: localDay(Date.now()), pass: acct.hasPass(), keep: S.place ? [S.place.id] : [], known: acct.passKnown() });
-    for (const id of stale) { for (const req of byId.get(id)) await cache.delete(req); if (offlineMaps()[id]) setOfflineMap(id, null); }
+    const stale = await tidyCache(await caches.open(MAP_CACHE), prefs, { today: localDay(Date.now()), pass: acct.hasPass(), known: acct.passKnown(), keep: [S.place?.id, mapId].filter(Boolean), offline: Object.keys(offlineMaps()) });
+    for (const id of stale) if (offlineMaps()[id]) setOfflineMap(id, null);
   } catch { /* storage unavailable */ }
 }
 /** Delete one downloaded mountain from the phone. */
@@ -3298,6 +3415,7 @@ function onInput(e) {
   }
   else if (t.id === 'f-fitgroup' && e.type === 'change') { prefs.set('fitGroup', t.checked); if (S.nav) recalcNav(true); renderSheet(); }
   else if (t.id === 'f-contrib' && e.type === 'change') {
+    if (t.checked && !ageOk(() => { t.checked = true; t.dispatchEvent(new Event('change', { bubbles: true })); })) { t.checked = false; return; }
     // the switch-on time is kept so only days skied after it are ever sent
     prefs.set('contrib', t.checked ? Date.now() : null); prefs.set('contribAsked', Date.now());
     // lift waits start off here: they have their own switch, shown once map help is on
@@ -3339,6 +3457,7 @@ async function onClick(e) {
   if (!b) return;
   const act = b.dataset.act, d = b.dataset;
   if (act.startsWith('fc-')) { fcUi?.onClick(b); return; }
+  if ((AGE_GATED.has(act) || (act === 'maphelp' && d.v === '1')) && !ageOk(() => onClick({ target: b }))) return;
   switch (act) {
     case 'tab':
       if (d.tab === 'track' && !S.historyLoaded) loadHistory();
@@ -3402,12 +3521,23 @@ async function onClick(e) {
     case 'change-resort': askLeaveResort(); break;
     case 'exit-save': leaveResort(true); break;
     case 'exit-nosave': leaveResort(false); break;
-    case 'modal-cancel': $('#modal').classList.add('hidden'); break;
+    case 'modal-cancel': hideModal(); break;
+    case 'age-go': {
+      const y = +$('#f-birthyear')?.value;
+      if (!y) break;
+      // born in the year that makes 13 this year counts as 13: a year alone cannot tell, and asking the day is more than needed
+      const ok = new Date().getFullYear() - y >= AGE_MIN;
+      prefs.set('ageGate', ok ? 'ok' : 'under');
+      hideModal();
+      const then = S.ageThen; S.ageThen = null;
+      if (ok) then?.(); else ageRefused();
+      break;
+    }
     case 'update-reload': b.disabled = true; await reloadKeepingPlace(); break;
     case 'update-later': $('#update-bar')?.remove(); break;
-    case 'up-plans': $('#modal').classList.add('hidden'); if (!$('#start').classList.contains('hidden')) $('#sheet').classList.add('over-start'); openSheet('pass', d.why); break;
+    case 'up-plans': hideModal(); if (!$('#start').classList.contains('hidden')) $('#sheet').classList.add('over-start'); openSheet('pass', d.why); break;
     case 'up-trial': {
-      $('#modal').classList.add('hidden');
+      hideModal();
       const r = await acct.startTrial().catch(() => ({}));
       toast(r.ok ? 'Your free day has started: 24 hours of everything.' : 'The free day could not start.');
       await afterPassChange(); break;
@@ -3416,7 +3546,7 @@ async function onClick(e) {
       const yes = d.v === '1';
       prefs.set('contribAsked', Date.now());
       prefs.set('contrib', yes ? Date.now() : null); prefs.set('contribW', yes ? Date.now() : false);
-      $('#modal').classList.add('hidden');
+      hideModal();
       if (yes) toast('Thank you. Your next ski days will help improve the maps.');
       S.loc.start();
       if (S.noteAfterAsk) { S.noteAfterAsk = false; trackNotice(); }
@@ -3425,7 +3555,7 @@ async function onClick(e) {
     }
     case 'liftwaits': {
       prefs.set('contribW', d.v === '1' ? Date.now() : false);
-      $('#modal').classList.add('hidden');
+      hideModal();
       if (d.v === '1') toast('Thank you. Your lift waits will help everyone pick the quicker lift.');
       if (S.sheet === 'privacy') renderSheet();
       break;
@@ -3433,7 +3563,7 @@ async function onClick(e) {
     case 'simfree-off':
       setSimFree(false); toast('Free tier simulation off.');
       break;
-    case 'track-pocket': $('#modal').classList.add('hidden'); closeSheet(); setPocket(true); break;
+    case 'track-pocket': hideModal(); closeSheet(); setPocket(true); break;
     case 'locate':
       if (S.testMode) { if (S.me) S.map.focus(S.me.x, S.me.y, 700); else toast('Test mode: tap the map, then “Put me here”.'); break; }
       ensureLocation();
@@ -3565,6 +3695,30 @@ async function onClick(e) {
     }
     case 'leave-group': if (confirm(t('Leave this group? Your runs, routes and stats will be saved on this phone.'))) leaveGroup(false); break;
     case 'close-group': if (confirm(t('Close the group for everyone? All shared locations are deleted and each person keeps their own runs.'))) leaveGroup(true); break;
+    case 'report-member': {
+      // in-app report (App Store 1.2, Google Play user-content rules): the server emails it to us (worker/room.js)
+      const f = friends().find((m) => m.id === d.id);
+      if (!S.group || !f) break;
+      $('#modal').innerHTML = `<div class="modal-box report-member"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
+        <h2>${t('Report this person')}</h2><p class="sub"><span translate="no">${esc(f.name)}</span></p>
+        <p>${t('Why are you reporting this person?')}</p>
+        ${[['name', 'Offensive name or meeting point'], ['tracking', 'Unwanted tracking or following'], ['harassment', 'Harassment or bullying'], ['other', 'Something else']]
+          .map(([v, l], i) => `<label class="radio"><input type="radio" name="f-why" value="${v}"${i ? '' : ' checked'}> ${t(l)}</label>`).join('')}
+        <textarea class="field" id="f-repnote" maxlength="500" rows="3" placeholder="${t('Anything else we should know? (optional)')}"></textarea>
+        <button class="btn" data-act="report-member-go" data-id="${esc(f.id)}">${t('Send report')}</button>
+        <p class="note">${t('Your report goes to SkiWithMe, not to this person. You can also block them.')}</p></div>`;
+      $('#modal').classList.remove('hidden');
+      break;
+    }
+    case 'report-member-go': {
+      const why = document.querySelector('input[name="f-why"]:checked')?.value || 'other';
+      const sent = S.group?.client.report(d.id, why, $('#f-repnote')?.value || '');
+      $('#modal').classList.add('hidden');
+      if (!sent) toast(t('Could not send the report. Check your connection and try again, or email hello@builtbyroger.app.'), 6000);
+      break;
+    }
+    case 'block-member': if (S.group && confirm(t('Block this person? From now on neither of you sees the other’s location, name or meeting points in this group.'))) { S.group.client.block(d.id); closeSheet(); } break;
+    case 'remove-member': if (S.group && confirm(t('Remove this person from the group? Their location is deleted and they cannot rejoin this group.'))) { S.group.client.remove(d.id); closeSheet(); } break;
     case 'nav-friend': { const f = friends().find((m) => m.id === d.id); if (f) startNav({ type: 'friend', id: f.id, name: f.name }); break; }
     case 'nav-poi': startNav({ type: 'poi', id: +d.id, name: S.resort.pois[+d.id].name }); break;
     case 'nav-pin': if (S.pin) startNav({ type: 'pin', name: S.pin.name || 'Dropped pin', x: S.pin.x, y: S.pin.y }); break;
@@ -3747,18 +3901,22 @@ function watchCommand(c) {
 
 function tick() {
   ticks++;
+  // hidden (another app in front, screen off): only what tracking, directions and saving need keeps running (#327)
+  const shown = document.visibilityState === 'visible';
   if (S.group?.state) {
     syncFriends();
-    refreshGroupSheet();
-    if (S.sheet === 'place' && S.sheetArg?.type === 'friend') renderSheet();
+    if (shown) refreshGroupSheet();
+    if (shown && S.sheet === 'place' && S.sheetArg?.type === 'friend') renderSheet();
     if (S.nav?.target.type === 'friend' && ticks % 5 === 0) recalcNav(true);
   }
   if (S.session && ticks % 20 === 0) autosave();
-  if (S.crumbsOn && (S.tracker || S.crumbRec) && ticks % 4 === 0) showTracks();
   if (S.crumbRec && ticks % 30 === 0) saveTracks(true);
-  if (ticks % 5 === 0) renderChrome();
   if (S.mlock?.stale(Date.now())) setMotionLock(false);
+  // keep above the return: the phone build adds the background-GPS switch to renderChrome (ios-beta/prepare.mjs)
+  if (ticks % 5 === 0) renderChrome();
+  if (!shown) return;
+  if (S.crumbsOn && (S.tracker || S.crumbRec) && ticks % 4 === 0) showTracks();
   // live lift waits: fresh every 3 minutes while the app is in front (sooner while following directions)
-  if (S.place && S.resort && ticks % (S.nav ? 90 : 180) === 0 && document.visibilityState === 'visible') loadWaits(S.place.id).catch(() => {});
+  if (S.place && S.resort && ticks % (S.nav ? 90 : 180) === 0) loadWaits(S.place.id).catch(() => {});
   if (S.sheet === 'track' && S.tracker) renderTrackLive();
 }

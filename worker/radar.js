@@ -263,7 +263,7 @@ export async function europePlan(radarCaps, modelCaps, now = Date.now(), hasPict
 
 async function plan(src, count, now = Date.now()) {
   if (src === 'us' || src === 'ak') {
-    const { ws, b, t } = MRMS[src];
+    const { ws, b } = MRMS[src];
     const [latest, fut] = await Promise.all([
       caps(`${NOAA}/${ws}/${b}/ows?service=WMS&version=1.1.1&request=GetCapabilities`, count).then(latestTime).catch(() => null),
       src === 'us' ? future(count, now) : null,
@@ -296,11 +296,12 @@ async function plan(src, count, now = Date.now()) {
   return { ...japanPlan(n1, n2, rasrf, now), tiles: true };
 }
 
-async function cached(url, ttl, type, count, guard) {
+async function cached(url, ttl, type, count, guard, allow) {
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   const key = new Request(url);
   const hit = cache && (await cache.match(key));
   if (hit) return hit;
+  if (allow && !(await allow())) throw Object.assign(new Error('radar budget used up'), { status: 429 });
   if (guard && !(await guard())) throw new Error('radar picture belongs to another model run');
   count?.('out:radar');
   const res = await fetch(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(10000) });
@@ -311,7 +312,7 @@ async function cached(url, ttl, type, count, guard) {
   return out;
 }
 
-export async function radarResponse(url, { count } = {}) {
+export async function radarResponse(url, { count, allow } = {}) {
   try {
     const q = Object.fromEntries(url.searchParams);
     if (url.pathname === '/api/radar') {
@@ -336,9 +337,10 @@ export async function radarResponse(url, { count } = {}) {
     // the US picture service is not asked for a run: it serves whichever it holds for that minute, so a forecast picture
     // is only fetched while that minute still belongs to the run the phone asked for (one run per card, never a mix)
     const guard = q.l === 'f' && (!q.src || q.src === 'us') ? async () => (await runOf(count)(q.m).catch(() => null)) === q.init : null;
-    const img = await cached(target, ttl, type, count, guard);
+    const img = await cached(target, ttl, type, count, guard, allow);
     return new Response(img.body, { headers: { 'content-type': type, 'cache-control': `public, max-age=${ttl}` } });
   } catch (e) {
+    if (e?.status === 429) return json({ error: 'too_many' }, 429);
     // the JMA has no tile where its forecast does not reach (open sea): the phone draws that square empty
     if (e?.status === 404 && url.pathname === '/api/radar/tile') return json({ error: 'No picture here' }, 404, 600);
     return json({ error: 'The radar service did not answer' }, 502);

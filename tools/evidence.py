@@ -61,7 +61,10 @@ pts = lambda f: [(f["pts"][i], f["pts"][i + 1]) for i in range(0, len(f["pts"]),
 def heat_for(rid):
     """The app's published ski counts, or empty ones when the server has none or cannot be reached."""
     try:
-        return clean_heat(fetch_json(f"{A.server.rstrip('/')}/api/heat/{rid}"))
+        server = A.server.rstrip('/')
+        raw = fetch_json(f"{server}/api/heat/{rid}")
+        stamped = isinstance(raw, dict) and raw.get("builds")
+        return clean_heat(raw, fetch_json(f"{server}/data/{rid}/resort.json").get("build") if stamped else None)
     except RuntimeError as e:
         print(f"  ski counts: {e}; carrying on without them", file=sys.stderr)
         return empty_heat()

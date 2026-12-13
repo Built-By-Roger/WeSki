@@ -1911,7 +1911,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     c.enabled = false;
     this.paused = false;
     return new Promise((resolve) => {
-      this.flight = { dir, t: 0, dur: seconds, view, top, color: new THREE.Color(color), resolve };
+      this.flight = { dir, t: 0, dur: reduceMotion() ? Math.min(seconds, 0.4) : seconds, view, top, color: new THREE.Color(color), resolve };
       // draw the first frame of the flight now, so the canvas never shows a stale view when revealed
       this.dt = 0;
       this.frame();

@@ -4,25 +4,27 @@ import { DurableObject } from 'cloudflare:workers';
 import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
 // The Worker entry module must export only handlers (functions or classes): wrangler dev / workerd rejects other named exports; constants belong in room.js.
-import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue } from './room.js';
-import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent } from './accounts.js';
+import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, SAVE_MS, SEND_MS, reportEmail, reportNoticeEmail, heldReportsEmail, HELLO_MS, MAX_SOCKETS, HELD_MAX } from './room.js';
+import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent, unknownPrices } from './accounts.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
-import { lookUp, confirm as confirmGoogle, eventId as googleEventId } from './google.js';
+import { lookUp, confirm as confirmGoogle, eventId as googleEventId, CONFIRM_WINDOW_MS } from './google.js';
 import { cleanSummary, cleanReport, cellsInside } from './evidence.js';
 import { cleanLive } from '../src/waits.js';
 import { randomChars } from '../src/random.js';
 import { fromR2 } from './maps.js';
 import { studioResponse } from './studio.js';
+import { SECURITY_HEADERS } from './headers.js';
 import { radarResponse } from './radar.js';
 import { weatherResponse, historyResponse, ENSEMBLE_STORE, keepHistory } from './capture.js';
 import { statusResponse } from './resort-status.js';
 import { feedbackResponse, archiveExportResponse, networkOf } from './calibration.js';
 import { elevationResponse } from './elevation.js';
-import { count, flush, routeKey, usageResponse, mailResponse } from './usage.js';
+import { count, flush, routeKey, usageResponse, mailResponse, reportError } from './usage.js';
 // DIGEST_CRON lives in digest.js: a Worker module's named exports must be functions, classes or handlers, and
 // local workerd (wrangler dev) refuses to start on an exported string.
 import { runDigest, DIGEST_INDEX, DIGEST_CRON, SITE, isKnownResort } from './digest.js';
+import { clientErrorResponse, CLIENT_ERRORS } from './clienterrors.js';
 import mappedPlaces from '../public/data/index.json';
 export { Accounts, ResortLog, ForecastHistory } from './stores.js';
 
@@ -47,9 +49,26 @@ const accounts = (env) => env.ACCOUNTS.get(env.ACCOUNTS.idFromName('main'));
 const resortLog = (env, id) => env.RESORTLOG.get(env.RESORTLOG.idFromName(id));
 const session = (request) => sessionFromCookie(request.headers.get('cookie'));
 // a rough, daily-changing key for rate limits: the address itself is never stored
-const ipKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + (env.IP_SALT || '') + new Date().toISOString().slice(0, 10))).slice(0, 16);
+let localSalt = '';
+const ipSalt = (env) => env.IP_SALT || (localSalt ||= randomChars(ALPHABET, 32));
+const ipKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + ipSalt(env) + new Date().toISOString().slice(0, 10))).slice(0, 16);
 // the same network's key for the free day (#227), kept 30 days, so it does not change with the date
-const trialNetKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + (env.IP_SALT || '') + ':free-day')).slice(0, 16);
+const trialNetKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + ipSalt(env) + ':free-day')).slice(0, 16);
+const PUBLIC_GATE = '_public';
+const warned = new Set();
+const warnOnce = (key, message, detail) => {
+  if (warned.has(key)) return;
+  warned.add(key);
+  console.error(message, JSON.stringify(detail));
+};
+const netAllow = async (request, env, what) => {
+  try {
+    return await resortLog(env, PUBLIC_GATE).netAllow(what, await ipKey(request, env));
+  } catch (e) {
+    warnOnce('net-limit', 'network limit unavailable', { what, message: e?.message || String(e) });
+    return true;
+  }
+};
 const readJson = async (request, max = 200000) => {
   const raw = await request.text();
   if (raw.length > max) return null;
@@ -57,14 +76,25 @@ const readJson = async (request, max = 200000) => {
 };
 const priceMap = (env) => { try { return JSON.parse(env.PADDLE_PRICES || '{}'); } catch { return {}; } }; // {price id: plan}
 
+/** Where members' reports about each other are emailed (the address the terms and privacy policy give). */
+const REPORTS_TO = 'hello@builtbyroger.app';
+
 /** Send one email through Resend (the sign-in mail account). Returns true when Resend accepted it. */
-async function sendMail(env, to, mail) {
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST', headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject: mail.subject, text: mail.text, html: mail.html }),
-  });
-  if (res.ok) count('out:resend');
-  return res.ok;
+async function sendMail(env, to, mail, ctx, force = false) {
+  let res;
+  try {
+    res = await fetch('https://api.resend.com/emails', {
+      method: 'POST', headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject: mail.subject, text: mail.text, html: mail.html }),
+    });
+  } catch (e) {
+    reportError(env, ctx, 'resend', 'unreachable', { message: e?.message }, { force });
+    return false;
+  }
+  if (res.ok) { count('out:resend'); return true; }
+  const why = await res.json().catch(() => null);
+  reportError(env, ctx, 'resend', 'refused', { status: res.status, code: why?.name || null, message: why?.message || null }, { force: force || res.status !== 429 });
+  return false;
 }
 
 /** After a sign-in to an account that already existed: email its owner which device signed in, with a link that signs
@@ -72,7 +102,7 @@ async function sendMail(env, to, mail) {
 function noticeSignIn(out, env, url, ctx) {
   if (!out?.notice || !env.RESEND_API_KEY || !env.MAIL_FROM) return;
   const mail = newSignInEmail(out.notice.device, Date.now(), `${url.origin}/api/auth/revoke?t=${out.notice.token}`);
-  const job = sendMail(env, out.notice.email, mail).catch(() => false);
+  const job = sendMail(env, out.notice.email, mail, ctx);
   if (ctx?.waitUntil) ctx.waitUntil(job);
 }
 
@@ -91,7 +121,7 @@ function revokePage(state, token = '') {
  *  with no-referrer, browsers send `Origin: null` with the page's form, which the origin check refuses. */
 function smallPage(body, status = 200) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>SkiWithMe</title><style>body{font:16px/1.5 system-ui,sans-serif;background:#010c1b;color:#e8eef5;margin:0;padding:40px 20px}main{max-width:480px;margin:auto}h1{font-size:22px}button{font:600 16px system-ui;background:#16a3a3;color:#fff;border:0;border-radius:10px;padding:12px 20px}a{color:#5fd3d3}</style></head><body><main>${body}</main></body></html>`;
-  return new Response(html, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'same-origin', 'x-robots-tag': 'noindex' } });
+  return new Response(html, { status, headers: { ...SECURITY_HEADERS, 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'same-origin', 'x-robots-tag': 'noindex' } });
 }
 
 const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -135,13 +165,15 @@ async function api(request, env, url, ctx) {
   }
   if (path === '/api/admin/usage' && method === 'GET') return usageResponse(request, url, env);
   if (path === '/api/admin/usage/mail' && method === 'POST') return mailResponse(request, env);
-  if (path === '/api/weather' && method === 'GET') return weatherResponse(url, env, ctx);
-  if ((path === '/api/radar' || path === '/api/radar/img' || path === '/api/radar/tile') && method === 'GET') return radarResponse(url, { count });
-  if (path === '/api/elevation' && method === 'GET') return elevationResponse(url);
+  if (path === '/api/weather' && method === 'GET') return weatherResponse(url, env, ctx, { allow: () => netAllow(request, env, 'weather') });
+  if ((path === '/api/radar' || path === '/api/radar/img' || path === '/api/radar/tile') && method === 'GET') return radarResponse(url, { count, allow: () => netAllow(request, env, 'radar') });
+  if (path === '/api/elevation' && method === 'GET') return elevationResponse(url, { allow: () => netAllow(request, env, 'elevation') });
   const historyId = method === 'GET' && /^\/api\/history\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (historyId) return historyResponse(historyId, env);
   const statusId = method === 'GET' && /^\/api\/resort-status\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (statusId) return statusResponse(statusId);
+  // app error notes (#317, worker/clienterrors.js)
+  if (path === '/api/client-error' && method === 'POST') return clientErrorResponse(request, resortLog(env, CLIENT_ERRORS), await ipKey(request, env), isKnownResort);
   if (path === '/api/feedback' && method === 'POST') return feedbackResponse(await request.text(), env, await ipKey(request, env));
   const archiveId = method === 'GET' && /^\/api\/forecast-archive\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (archiveId) return archiveExportResponse(request, url, archiveId, env);
@@ -160,10 +192,10 @@ async function api(request, env, url, ctx) {
     if (!EMAIL_RE.test(email)) return json({ error: 'Enter a valid email address' }, 400);
     if (!env.RESEND_API_KEY || !env.MAIL_FROM) return json({ error: 'Sign-in is not open yet' }, 503);
     const login = await accounts(env).startLogin(email, await ipKey(request, env));
-    if (!login) return json({ error: 'Too many sign-in emails. Try again in an hour.' }, 429);
+    if (!login) return json({ error: 'Too many sign-in emails. Try again later.' }, 429);
     if (login.review) return json({ ok: true }); // the store reviewers' account: its code is fixed, no email goes out
     const mail = signInEmail(`${url.origin}/api/auth/finish?t=${login.token}`, login.code);
-    if (!(await sendMail(env, email, mail))) return json({ error: 'The email could not be sent. Try again in a moment.' }, 502);
+    if (!(await sendMail(env, email, mail, ctx))) return json({ error: 'The email could not be sent. Try again in a moment.' }, 502);
     return json({ ok: true });
   }
   if (path === '/api/auth/finish' && method === 'GET') {
@@ -183,7 +215,8 @@ async function api(request, env, url, ctx) {
   if (path === '/api/auth/code' && method === 'POST') {
     const b = await readJson(request, 2000), email = normEmail(b?.email), code = String(b?.code || '').replace(/\D/g, '');
     if (!EMAIL_RE.test(email) || code.length !== 6) return json({ error: 'Enter the 6-digit code from the email' }, 400);
-    const out = await accounts(env).finishCode(email, code, request.headers.get('user-agent'));
+    const out = await accounts(env).finishCode(email, code, request.headers.get('user-agent'), await ipKey(request, env));
+    if (out?.limited) return json({ error: 'Too many codes tried from this network. Try again in an hour.' }, 429);
     if (!out) return json({ error: 'That code is wrong or has expired. After five wrong tries, ask for a new email.' }, 401);
     noticeSignIn(out, env, url, ctx);
     return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'set-cookie': sessionCookie(out.session, Math.floor(SESSION_TTL_MS / 1000)) } });
@@ -227,6 +260,7 @@ async function api(request, env, url, ctx) {
     return json({ ok }, ok ? 200 : 401);
   }
   if (path === '/api/trial' && method === 'POST') {
+    if (!env.IP_SALT) warnOnce('ip-salt', 'config failed', { reason: 'IP_SALT missing' });
     const r = await accounts(env).startTrial(session(request), await trialNetKey(request, env));
     return json(r, r.ok ? 200 : r.error === 'signed_out' ? 401 : 409);
   }
@@ -249,14 +283,17 @@ async function api(request, env, url, ctx) {
   }
   if (path === '/api/paddle/webhook' && method === 'POST') {
     // only Paddle's published addresses may deliver; the list comes from Paddle (worker/paddleips.js)
+    const refuse = (reason, error, status, detail, opts) => { reportError(env, ctx, 'paddle', reason, detail, opts); return json({ error }, status); };
     const ips = await paddleIps(env.PADDLE_ENV === 'production');
-    if (!ips) return json({ error: 'Address list unavailable' }, 503); // Paddle retries later
-    if (!ipAllowed(request.headers.get('cf-connecting-ip'), ips)) return json({ error: 'Forbidden' }, 403);
+    if (!ips) return refuse('address list unavailable', 'Address list unavailable', 503, null, { force: false }); // Paddle retries later
+    if (!ipAllowed(request.headers.get('cf-connecting-ip'), ips)) return refuse('address not allowed', 'Forbidden', 403, null, { key: 'paddle:refused-ip', force: false });
     const raw = await request.text();
-    if (!(await verifyPaddle(request.headers.get('paddle-signature'), raw, env.PADDLE_WEBHOOK_SECRET))) return json({ error: 'Bad signature' }, 401);
+    if (!(await verifyPaddle(request.headers.get('paddle-signature'), raw, env.PADDLE_WEBHOOK_SECRET))) return refuse('bad signature', 'Bad signature', 401, null, { force: false });
     let ev;
-    try { ev = JSON.parse(raw); } catch { return json({ error: 'Bad body' }, 400); }
+    try { ev = JSON.parse(raw); } catch { return refuse('unreadable body', 'Bad body', 400); }
     const eventId = ev.event_id || ev.notification_id;
+    const unknown = unknownPrices(ev, priceMap(env));
+    if (unknown) return refuse('unknown price', 'Unknown price', 500, { event: ev.event_type, prices: unknown });
     if (/^adjustment\./.test(ev.event_type || '')) await accounts(env).applyRefund(eventId, refundFromEvent(ev));
     else await accounts(env).applyPurchase(eventId, purchaseFromEvent(ev, priceMap(env)));
     return json({ ok: true });
@@ -286,7 +323,10 @@ async function api(request, env, url, ctx) {
     const r = await accounts(env).googleFromApp(session(request), googleEventId(found.record), found.record);
     // delivered: tell Google, or it refunds the purchase after three days
     if (r.ok) {
-      const job = confirmGoogle(env, found.record, b.token).catch(() => false);
+      const settled = found.record.done || found.record.revoked;
+      const job = (settled ? Promise.resolve(true) : confirmPlay(env, ctx, found.record, b.token))
+        .then((ok) => (ok ? accounts(env).googleConfirmed(b.token)
+          : accounts(env).googleUnconfirmed(b.token, found.record.plan, found.record.starts + CONFIRM_WINDOW_MS)));
       if (ctx?.waitUntil) ctx.waitUntil(job); else await job;
     }
     return json(r, r.ok ? 200 : r.error === 'signed_out' ? 401 : 409);
@@ -345,7 +385,7 @@ async function api(request, env, url, ctx) {
   const probs = path.match(/^\/api\/reports\/([a-z0-9-]{2,40})\/problems$/);
   if (probs && method === 'GET') {
     if (!isKnownResort(probs[1])) return json({ error: 'unknown mountain' }, 404);
-    return json(await resortLog(env, probs[1]).problems());
+    return json(await resortLog(env, probs[1]).problems(probs[1]));
   }
   return null;
 }
@@ -360,6 +400,28 @@ export async function refreshGoogle(env, now = Date.now(), fetcher = fetch) {
     if (found.record) await accounts(env).googleFromCheck(googleEventId(found.record), found.record);
   }
   return due.length;
+}
+
+async function confirmPlay(env, ctx, record, token, fetcher = fetch) {
+  const ok = await confirmGoogle(env, record, token, fetcher).catch((e) => e?.message || 'unreachable');
+  if (ok === true) return true;
+  reportError(env, ctx, 'google', 'confirmation refused', { plan: record.plan, why: ok });
+  return false;
+}
+
+export async function retryGoogleConfirm(env, ctx, now = Date.now(), fetcher = fetch) {
+  if (!env.GOOGLE_PLAY_KEY) return 0;
+  const { due, expired } = await accounts(env).googleConfirmDue(now);
+  if (expired) reportError(env, ctx, 'google', 'confirmation window passed', { purchases: expired });
+  let done = 0;
+  for (const d of due) {
+    const found = await lookUp(env, d.plan, d.token, fetcher);
+    if (found.error === 'google' || found.error === 'not_configured') { reportError(env, ctx, 'google', 'look-up failed', { why: found.error }); continue; }
+    if (found.record && !found.record.done && !found.record.revoked && !(await confirmPlay(env, ctx, found.record, d.token, fetcher))) continue;
+    await accounts(env).googleConfirmed(d.token);
+    done++;
+  }
+  return done;
 }
 
 /** The scheduled job (cron in wrangler.assets.jsonc): one step of reading MeteoSwiss ensemble files (worker/meteoswiss.js). */
@@ -381,14 +443,18 @@ export default {
   async scheduled(controller, env, ctx) {
     const now = controller.scheduledTime || Date.now();
     if (controller.cron === DIGEST_CRON) {
-      ctx.waitUntil(runDigest(env, resortLog, now)
-        .then((r) => console.log('report digest', JSON.stringify(r)))
-        .catch((e) => console.error('report digest failed', e?.message || e)));
-      ctx.waitUntil(refreshGoogle(env, now).then((n) => n && console.log('play subscriptions checked', n))
-        .catch((e) => console.error('play subscription check failed', e?.message || e)));
-      ctx.waitUntil(sendRenewalReminders(accounts(env), env, (to, mail) => sendMail(env, to, mail), SITE, now)
-        .then((n) => n && console.log('renewal reminders sent', n))
-        .catch((e) => console.error('renewal reminders failed', e?.message || e)));
+      ctx.waitUntil(Promise.allSettled([
+        runDigest(env, resortLog, now)
+          .then((r) => { console.log('report digest', JSON.stringify(r)); count('ok:digest'); })
+          .catch((e) => reportError(env, ctx, 'digest', 'job failed', { message: e?.message || String(e) })),
+        refreshGoogle(env, now).then((n) => n && console.log('play subscriptions checked', n))
+          .catch((e) => console.error('play subscription check failed', e?.message || e)),
+        retryGoogleConfirm(env, ctx, now).then((n) => n && console.log('play purchases confirmed on retry', n))
+          .catch((e) => reportError(env, ctx, 'google', 'retry job failed', { message: e?.message || String(e) })),
+        sendRenewalReminders(accounts(env), env, (to, mail) => sendMail(env, to, mail, ctx, true), SITE, now)
+          .then((n) => n && console.log('renewal reminders sent', n))
+          .catch((e) => console.error('renewal reminders failed', e?.message || e)),
+      ]).then(() => flush(env, ctx, { force: true })));
       return;
     }
     ctx.waitUntil(runEnsemble(env, now));
@@ -461,16 +527,17 @@ function serveStatic(request, url) {
     file = FILES[path];
   }
   const headers = {
+    ...SECURITY_HEADERS,
     'content-type': file.type,
     etag: file.etag,
     'cache-control': path.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache',
-    'x-content-type-options': 'nosniff',
     'referrer-policy': 'no-referrer',
-    'permissions-policy': 'geolocation=(self)',
   };
   if (request.headers.get('if-none-match') === file.etag) return new Response(null, { status: 304, headers });
   return new Response(request.method === 'HEAD' ? null : file.body, { headers });
 }
+
+const RETRY_MS = 60 * 60 * 1000;
 
 export class GroupRoom extends DurableObject {
   async load() {
@@ -479,9 +546,55 @@ export class GroupRoom extends DurableObject {
   }
 
   async save() {
+    clearTimeout(this.saveTimer); this.saveTimer = null;
+    this.savedAt = Date.now();
     await this.ctx.storage.put('room', this.room);
-    this.savedTouched = this.room?.touched;
-    await this.ctx.storage.setAlarm(Date.now() + IDLE_MS);
+    this.savedTouched = this.room.touched;
+    await this.ctx.storage.setAlarm(Math.min(this.room.touched + IDLE_MS, this.room.heldDue ?? Infinity));
+  }
+
+  /** A position arrived: stored now if nothing was stored in the last SAVE_MS, otherwise once that time is up.
+   *  (A pending timer also keeps the room in memory, so the positions waiting to be stored are not dropped by sleep.) */
+  saveSoon() {
+    const wait = (this.savedAt ?? -SAVE_MS) + SAVE_MS - Date.now();
+    if (wait <= 0) return this.save();
+    this.saveTimer ||= setTimeout(() => {
+      this.saveTimer = null;
+      if (this.room) this.save().catch((e) => console.error('group save failed', { message: e.message }));
+    }, wait);
+  }
+
+  /** The group is over (closed by its creator, or idle for IDLE_MS): tell everyone, wipe all stored locations. */
+  async wipe(reason) {
+    const sent = await this.flush(), extra = this.room?.heldExtra || 0;
+    const bye = JSON.stringify({ t: 'closed' });
+    for (const s of this.ctx.getWebSockets()) {
+      try { s.send(bye); s.close(4001, reason); } catch { /* ignore */ }
+    }
+    clearTimeout(this.saveTimer); clearTimeout(this.sendTimer);
+    this.saveTimer = this.sendTimer = null;
+    this.room = null;
+    if (sent) return this.ctx.storage.deleteAll();
+    await this.ctx.storage.delete('room');
+    if (extra) await this.ctx.storage.put('heldExtra', extra);
+    await this.ctx.storage.setAlarm(Date.now() + RETRY_MS);
+  }
+
+  async flush() {
+    const held = await this.ctx.storage.list({ prefix: 'held:' });
+    const extra = this.room ? this.room.heldExtra || 0 : (await this.ctx.storage.get('heldExtra')) || 0;
+    if (!held.size && !extra) return true;
+    const env = this.env, list = [...held.values()];
+    if (env?.RESEND_API_KEY && env?.MAIL_FROM
+      && !(await sendMail(env, REPORTS_TO, heldReportsEmail(this.room?.code || list[0]?.code, list, extra), this.ctx))) return false;
+    await this.ctx.storage.delete([...held.keys(), 'heldExtra']);
+    if (this.room) this.room.heldExtra = 0;
+    return true;
+  }
+
+  mail(msg) {
+    const env = this.env;
+    if (env?.RESEND_API_KEY && env?.MAIL_FROM) this.ctx.waitUntil(sendMail(env, REPORTS_TO, msg, this.ctx).catch(() => false));
   }
 
   /** Create the room; false if the code is already in use. */
@@ -501,7 +614,7 @@ export class GroupRoom extends DurableObject {
   /** The mountain this group is on (see roomInfo), or null when there is no such group. */
   async info() {
     const room = await this.load();
-    return room ? roomInfo(room) : null;
+    return room ? roomInfo(room, Date.now()) : null;
   }
 
   async fetch(request) {
@@ -512,16 +625,45 @@ export class GroupRoom extends DurableObject {
     if (!room) {
       server.send(JSON.stringify({ t: 'error', code: 'not_found', message: 'No group with that code' }));
       server.close(4004, 'not_found');
-    }
+    } else this.admit(server);
     return new Response(null, { status: 101, webSocket: client });
   }
 
-  broadcast() {
-    const now = Date.now();
-    const online = new Set(this.ctx.getWebSockets().map((ws) => ws.deserializeAttachment()?.id).filter(Boolean));
-    const msg = JSON.stringify({ t: 'state', ...publicState(this.room, online, now) });
+  admit(ws) {
+    ws.serializeAttachment({ at: Date.now() });
+    if (this.sweep() > MAX_SOCKETS) {
+      const at = (s) => s.deserializeAttachment()?.at ?? 0;
+      const quiet = this.ctx.getWebSockets().filter((s) => s !== ws && !s.deserializeAttachment()?.id).sort((a, b) => at(a) - at(b))[0];
+      (quiet || ws).close(4009, 'busy');
+    }
+    setTimeout(() => this.sweep(), HELLO_MS);
+  }
+
+  sweep(now = Date.now()) {
+    let open = 0;
     for (const ws of this.ctx.getWebSockets()) {
-      try { ws.send(msg); } catch { /* socket closing */ }
+      const a = ws.deserializeAttachment();
+      if (a?.id || now - (a?.at ?? 0) < HELLO_MS) open++;
+      else try { ws.close(4008, 'no_hello'); } catch { /* closing */ }
+    }
+    return open;
+  }
+
+  /** Send everyone the group, at most once every SEND_MS: changes in between go out together when that time is up. */
+  broadcast() {
+    const wait = (this.sentAt ?? -SEND_MS) + SEND_MS - Date.now();
+    if (wait <= 0) return this.sendState();
+    this.sendTimer ||= setTimeout(() => { this.sendTimer = null; if (this.room) this.sendState(); }, wait);
+  }
+
+  sendState() {
+    const now = (this.sentAt = Date.now());
+    const online = new Set(this.ctx.getWebSockets().map((ws) => ws.deserializeAttachment()?.id).filter(Boolean));
+    // each member gets their own view: people they blocked, or who blocked them, are left out
+    for (const ws of this.ctx.getWebSockets()) {
+      const viewer = ws.deserializeAttachment()?.id;
+      if (!viewer) continue;
+      try { ws.send(JSON.stringify({ t: 'state', ...publicState(this.room, online, now, viewer) })); } catch { /* socket closing */ }
     }
   }
 
@@ -543,19 +685,32 @@ export class GroupRoom extends DurableObject {
       return;
     }
     if (res.join) ws.serializeAttachment({ id: res.join });
+    if (res.key) ws.send(JSON.stringify({ t: 'joined', id: res.join, key: res.key }));
     if (res.closed) {
-      // Owner closed the group: tell everyone, wipe all stored locations.
-      const bye = JSON.stringify({ t: 'closed' });
-      for (const s of this.ctx.getWebSockets()) {
-        try { s.send(bye); s.close(4001, 'closed'); } catch { /* ignore */ }
-      }
-      this.room = null;
-      await this.ctx.storage.deleteAll();
+      await this.wipe('closed');
       return;
     }
+    if (res.report) {
+      // a member's report reaches us by email at once (terms section 8); without the mail settings it is dropped
+      if (res.mail === 'each') this.mail(reportEmail(res.report));
+      else {
+        if (res.mail === 'notice') this.mail(reportNoticeEmail(res.report.code));
+        if ((await this.ctx.storage.list({ prefix: 'held:', limit: HELD_MAX })).size >= HELD_MAX) room.heldExtra = (room.heldExtra || 0) + 1;
+        else await this.ctx.storage.put(`held:${res.report.at}:${res.report.by.id}:${res.report.target.id}`, res.report);
+      }
+      ws.send(JSON.stringify({ t: 'reported', id: res.report.target.id }));
+    }
     if (res.left) ws.close(1000, 'left');
+    if (res.kick) {
+      // the removed member's phone is told and disconnected
+      const out = JSON.stringify({ t: 'error', code: 'removed', message: 'The group creator removed you from this group.' });
+      for (const s of this.ctx.getWebSockets()) {
+        if (s.deserializeAttachment()?.id !== res.kick) continue;
+        try { s.send(out); s.close(4005, 'removed'); } catch { /* closing */ }
+      }
+    }
     if (res.changed) {
-      await this.save();
+      await (res.pos ? this.saveSoon() : this.save());
       this.broadcast();
     } else if (touchDue(room, this.savedTouched)) await this.save();   // keep the activity time
   }
@@ -569,18 +724,21 @@ export class GroupRoom extends DurableObject {
     if (await this.load()) this.broadcast();
   }
 
-  /** Rooms with no activity for IDLE_MS are deleted along with every stored location. */
+  /** Rooms with no activity for IDLE_MS are deleted along with every stored location. The alarm is set from the
+   *  activity time as last stored, which can be older than the real one (positions up to SAVE_MS, pings up to
+   *  TOUCH_SAVE_MS), so a room still in memory is checked against its real activity time and waits out the rest. */
   async alarm() {
     const room = await this.load();
-    if (!room) return;
-    if (this.ctx.getWebSockets().length === 0 || Date.now() - room.touched >= IDLE_MS) {
-      for (const s of this.ctx.getWebSockets()) {
-        try { s.send(JSON.stringify({ t: 'closed' })); s.close(4001, 'expired'); } catch { /* ignore */ }
-      }
-      this.room = null;
-      await this.ctx.storage.deleteAll();
-    } else {
-      await this.ctx.storage.setAlarm(Date.now() + IDLE_MS);
+    if (!room) {
+      if (!(await this.flush())) await this.ctx.storage.setAlarm(Date.now() + RETRY_MS);
+      return;
     }
+    const now = Date.now(), due = room.touched + IDLE_MS;
+    if (now >= due) return this.wipe('expired');
+    if (room.heldDue && now >= room.heldDue) {
+      room.heldDue = (await this.flush()) ? null : now + RETRY_MS;
+      return this.save();
+    }
+    await this.ctx.storage.setAlarm(Math.min(due, room.heldDue ?? Infinity));
   }
 }

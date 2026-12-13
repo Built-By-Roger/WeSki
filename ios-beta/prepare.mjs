@@ -9,14 +9,17 @@ function replace(path, before, after) {
 // `node ios-beta/prepare.mjs --android` prepares the Android app: the same edits, plus the few below marked android.
 const android = process.argv.includes('--android');
 const main = 'src/main.js';
+// the live address, from the deploy settings (one place to change it)
+const host = readFileSync('wrangler.assets.jsonc', 'utf8').match(/"routes":\s*\[\{\s*"pattern":\s*"([^"]+)"/)?.[1];
+if (!host || !/^[a-z0-9.-]+$/i.test(host)) throw Error('Review the live address in wrangler.assets.jsonc "routes": a bare host name is needed');
 replace(main,"import { Locator } from './location.js';","import { PhoneLocator as Locator } from '../ios-beta/native.js';");
 replace(main,'function renderChrome() {','function renderChrome() {\n  S.loc?.setBackground(Boolean(S.session || S.sharing || S.nav));');
 replace(main,'if (S.testMode) S.loc.setSim(true);','S.loc.onNotice = (m) => toast(m, 9000);\n    if (S.testMode) S.loc.setSim(true);');
 replace(main,"const store = await caches.open(MAP_CACHE);","// Native map requests are saved to IndexedDB as each file arrives.");
 replace(main,'await store.put(at, res);','// The bundled shell and local maps are already available offline.');
 replace(main,"const app = await (await fetch('/offline.json', { cache: 'no-store' })).json();","const app = [];");
-replace(main,"location.origin, S.group.code","'https://skiwithme.builtbyroger.app', S.group.code");
-replace('src/group.js','new WebSocket(`${proto}://${location.host}/api/groups/${this.code}/ws`)','new WebSocket(`wss://skiwithme.builtbyroger.app/api/groups/${this.code}/ws`)');
+replace(main,"location.origin, S.group.code",`'https://${host}', S.group.code`);
+replace('src/group.js','new WebSocket(`${proto}://${location.host}/api/groups/${this.code}/ws`)','new WebSocket(`wss://' + host + '/api/groups/${this.code}/ws`)');
 replace('src/account.js','export const setSimFree = (on) => { simFree = !!on; };','export const setSimFree = () => { simFree = false; };');
 // Inside the iPhone app passes are bought through Apple only (ios-beta/native.js): Paddle's checkout must never open.
 replace('src/account.js','const c = config();',android ? "throw new Error('Passes cannot be bought in the Android app yet.');" : "throw new Error('Passes are bought through the App Store in the iPhone app.');");
@@ -31,4 +34,15 @@ replace(main, "v.querySelector('iframe').src = href;", "v.querySelector('iframe'
 const withHtml = text => text.replace(/href="(\/legal\/[a-z]+|\/about)(#[^"]*)?"/g, 'href="$1.html$2"');
 for (const file of [...readdirSync('public/legal').filter(name => name.endsWith('.html')).map(name => 'public/legal/' + name), 'public/about.html']) {
   writeFileSync(file, withHtml(readFileSync(file, 'utf8')));
+}
+// Inside the store apps the About page shows no website prices, Paddle or "add this site to your phone" steps: the stores
+// sell the passes there (App Review 3.1.1, 3.1.3; Google Play payments policy), so nothing points to buying elsewhere.
+{
+  const about = readFileSync('public/about.html', 'utf8');
+  const start = about.indexOf('<h3>Plans</h3>'), end = about.indexOf('<h2>Safety</h2>');
+  if (start < 0 || end < start) throw Error('Review the About page step in ios-beta/prepare.mjs');
+  writeFileSync('public/about.html', about.slice(0, start) + `<h3>Plans</h3>
+<p class="note">Day, Week, Season and Crew Season passes are bought in the app (More → SkiWithMe Pass) through ${android ? 'Google Play' : 'the App Store'}, which shows each price before you pay. Every account can try the pass free for one day. See the <a href="/legal/refunds.html">refund policy</a>.</p>
+
+` + about.slice(end));
 }

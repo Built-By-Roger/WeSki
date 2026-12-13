@@ -34,7 +34,9 @@ Until then, a person reviews each weekly pull request.
   was from the spot, and the confidence of the problem it belongs to. Under each mountain it lists that mountain's open
   problems, most certain first, with the reasons, then the mountain's map help (below). The app link opens the
   mountain (`?skip=<id>`); the app cannot yet open on a given spot. Mountains with new map-help days but no new reports
-  get a short map-help part of their own. Nothing is sent on days with nothing new.
+  get a short map-help part of their own. Since #317 (2026-12-10) the email ends with "App errors yesterday": the
+  error notes phones sent the day before (`worker/clienterrors.js`, see "App error notes" in `docs/PRIVACY_DATA.md`).
+  Nothing is sent on days with nothing new.
 - **Confidence scores.** `GET /api/reports/<id>/problems` returns each mountain's problems with a score, a level
   (low, medium, high) and the reasons. The same list is in the email.
 - **Public lists are rounded (#228).** `GET /api/reports/<id>` and the problem list show places rounded to about 20 m
@@ -76,8 +78,11 @@ Every number is in the one constant `FIXES` (and `GAPS` in `worker/mapgaps.js`),
   or the points of an `extra_trails` run in `tools/resorts/<id>.json`, written by `align_trails.py --write`.
 - **Hide a connecting piece nobody skis**: a piece that is not on the resort's trail list (shown only as a link), 40 m
   or longer, skied on fewer than 5 days, next to a run skied on 20+ days, over a whole season on the current map: 300+
-  map-help ski days with counts, spanning 90+ days, all after the live map was last rebuilt (so run numbers from an
-  older build cannot mix in). The change is `"hide": {"way <OSM id>": reason}` in `tools/official/<id>.json`, which
+  map-help ski days with counts, spanning 90+ days, all after the live map was last rebuilt. Run numbers change at
+  a rebuild, so the phone sends the map's build stamp (#326) and the server adds run counts only from summaries
+  stamped with the live map's build (read from R2 at most hourly, `ResortLog.liveBuild`); it keeps the live build and
+  the one before it. A summary with any other stamp adds its squares and its day, no run counts, and a report made on
+  another build counts as a report but adds no GPS evidence. The change is `"hide": {"way <OSM id>": reason}` in `tools/official/<id>.json`, which
   `tools/verify_exists.py` applies at the next rebuild. The rebuild's connection checks must still pass.
 
 **NEEDS REVIEW** (listed for a person, never written):

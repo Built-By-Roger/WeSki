@@ -418,6 +418,21 @@ group('radar server', () => {
     const res = await radarResponse(new URL('https://x/api/radar/img?l=b&lat=1&lon=2&t=now'));
     expect(res.status).toBe(400);
   });
+  it('asks the network budget before fetching a picture the cache lacks, and answers 429 once it is used up', async () => {
+    const fetched = [];
+    vi.stubGlobal('fetch', async (u) => { fetched.push(u); return new Response('jpg', { headers: { 'content-type': 'image/jpeg' } }); });
+    try {
+      const url = new URL('https://x/api/radar/img?l=g&lat=44.53&lon=-72.78');
+      const refused = await radarResponse(url, { allow: async () => false });
+      expect(refused.status).toBe(429);
+      expect(fetched).toEqual([]);
+      const ok = await radarResponse(url, { allow: async () => true });
+      expect(ok.status).toBe(200);
+      expect(fetched).toHaveLength(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });
 
 group('which model run the server shows (#268)', () => {

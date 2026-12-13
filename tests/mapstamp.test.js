@@ -62,7 +62,6 @@ describe('service worker: asking for the newest map (#204)', () => {
     expect((await sw.get('/data/jay-peak/resort.json')).body).toBe('old');   // first open saves it
     body = 'new';
     expect((await sw.get('/data/jay-peak/resort.json')).body).toBe('old');   // a normal open answers from the phone
-    await new Promise((r) => setTimeout(r, 0));                               // (and refreshes it in the background)
     body = 'newer';
     expect((await sw.get('/data/jay-peak/resort.json', { cache: 'reload' })).body).toBe('newer');
     expect(sw.store.get('/data/jay-peak/resort.json').body).toBe('newer');

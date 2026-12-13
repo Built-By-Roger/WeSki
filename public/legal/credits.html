@@ -125,9 +125,5 @@ own licences.</p>
 
 <h2>Contact</h2>
 <p>Built By Roger LLC, 78 Laning St, Apt 2-1A, Southington, CT 06489, USA. Email: <a href="mailto:hello@builtbyroger.app">hello@builtbyroger.app</a></p>
-<script>
-fetch('/photos/cards.json').then((r) => r.json()).then((c) => {
-  document.getElementById('cards').textContent = Object.keys(c).map((id) => id.replace(/-/g, ' ')).join(', ') || 'none';
-}).catch(() => { document.getElementById('cards').textContent = 'see the mountain list'; });
-</script>
+<script src="/legal/credits.js"></script>
 </main></body></html>

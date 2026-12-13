@@ -79,7 +79,7 @@ describe('on-map share: the phone counts on-run squares, the server keeps per-da
     expect(off.size).toBe(5);                                               // x 100..180: squares 5..9 (the rest is near the lodge)
     const body = contribBody('stowe', KEY, '2026-11-23', runs, off, on);
     expect(body.on).toBe(5);
-    expect(Object.keys(body).sort()).toEqual(['cells', 'day', 'key', 'on', 'resort', 'runs']);
+    expect(Object.keys(body).sort()).toEqual(['build', 'cells', 'day', 'key', 'on', 'resort', 'runs']);
   });
 });
 
@@ -148,6 +148,14 @@ describe('suggested fixes and their safety class', () => {
     expect(suggestFixes({ ...ctx, mapSince: '2026-03-15' }).find((s) => s.action === 'hide_piece')).toBeUndefined();
     // someone skied it on 5+ days: never
     expect(suggestFixes({ ...ctx, heat: { ...HEAT, runs: { ...HEAT.runs, 1: 5 } } }).find((s) => s.action === 'hide_piece')).toBeUndefined();
+    // the live map is another build than the one the counts were made on: its run numbers mean other runs (#326)
+    const rebuilt = { ...MAP, build: 'b'.repeat(12) };
+    expect(suggestFixes({ ...ctx, map: rebuilt }).find((s) => s.action === 'hide_piece')).toBeUndefined();
+    const counted = { ...HEAT, builds: { [rebuilt.build]: { days: 400, runs: HEAT.runs } } };
+    expect(suggestFixes({ ...ctx, map: rebuilt, heat: counted }).find((s) => s.action === 'hide_piece').safety).toBe('safe');
+    const said = { kind: 'not_real', level: 'high', runs: [1], build: 'a'.repeat(12), reports: [5], why: [], x: 0, y: 0 };
+    expect(suggestFixes({ ...ctx, map: rebuilt, heat: counted, problems: [said] }).find((s) => s.action === 'hide_piece').confidence).toBe('medium');
+    expect(suggestFixes({ ...ctx, map: rebuilt, heat: counted, problems: [{ ...said, build: rebuilt.build }] }).find((s) => s.action === 'hide_piece').confidence).toBe('high');
     // listed runs are never hidden this way
     const listed = { ...MAP, trails: MAP.trails.map((t) => (t.id === 1 ? { ...t, unl: 0, ok: true } : t)) };
     expect(suggestFixes({ ...ctx, map: listed }).find((s) => s.action === 'hide_piece')).toBeUndefined();
@@ -295,6 +303,39 @@ describe('the ResortLog store keeps per-day totals (real SQLite, as in the Durab
     expect(log.heat()).toMatchObject({ days: K_ANON, runs: { 3: K_ANON }, onMap: [{ day: today, days: K_ANON, pct: 90 }] });
     expect(Object.keys(log.heat().cells)).toEqual(['1,1', '1,2']);
   });
+
+  it('counts runs for the live map build only, keeps the build before it, and a report keeps its build (#326)', async () => {
+    const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite');
+    const { ResortLog, LIVE_BUILD_TTL_MS } = await import('../worker/stores.js');
+    const db = new DatabaseSync(':memory:');
+    const sql = { exec: (q, ...a) => (a.length || !q.includes(';') ? db.prepare(q).all(...a) : (db.exec(q), [])) };
+    let alarm = null;
+    const OLD = 'a'.repeat(12), NEW = 'b'.repeat(12), live = { etag: 'e1', build: OLD };
+    const MAPS = { head: async () => ({ etag: live.etag }), get: async () => ({ json: async () => ({ build: live.build }) }) };
+    const log = new ResortLog({ storage: { sql, getAlarm: async () => alarm, setAlarm: async (t) => { alarm = t; } } }, { MAPS });
+    const today = new Date().toISOString().slice(0, 10);
+    const send = async (build, n, from) => {
+      for (let k = from; k < from + n; k++) await log.addDay(cleanSummary({ resort: 'stowe', key: String(k).padStart(32, '0'), day: today, build, runs: [3], cells: [] }), 'net' + k);
+    };
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      await send(OLD, K_ANON, 0);
+      await log.alarm();
+      Object.assign(live, { etag: 'e2', build: NEW });
+      vi.setSystemTime(Date.now() + LIVE_BUILD_TTL_MS);
+      await send(NEW, K_ANON + 1, 100);
+      await send(undefined, K_ANON, 200);
+      await send(OLD, K_ANON, 300);
+      await log.alarm();
+      expect(log.heat()).toMatchObject({ days: 4 * K_ANON + 1, builds: { '': { days: K_ANON, runs: {} }, [OLD]: { days: K_ANON, runs: { 3: K_ANON } }, [NEW]: { days: K_ANON + 1, runs: { 3: K_ANON + 1 } } } });
+      log.addReport({ at: Date.now(), kind: 'not_real', x: 1, y: 2, ref: '', name: '', text: '', run: 3, build: NEW }, 'net');
+      expect(log.scoringReports(Date.now())[0]).toMatchObject({ run: 3, build: NEW });
+      expect((await log.problems('stowe')).problems[0]).toMatchObject({ build: NEW, runs: [3] });
+      expect(log.reports()[0].build).toBeUndefined();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe('limits on one mountain\'s map-help store (#224)', () => {
@@ -348,6 +389,37 @@ describe('limits on one mountain\'s map-help store (#224)', () => {
     expect(t.days).toBe(5);
     expect(t.runs[3]).toBe(5);
     expect(Object.keys(t.cells).length).toBe(MAX_NET_CELLS_PER_DAY + 6000);   // net-a: 6000 + 6000 + 3000 + 0
+  });
+
+  it('one network alone never brings a square to the publishing minimum in a day', async () => {
+    const { MAP_HELP_PER_NETWORK_PER_DAY } = await import('../worker/stores.js');
+    expect(MAP_HELP_PER_NETWORK_PER_DAY).toBeLessThan(K_ANON);
+    const log = await store();
+    for (let k = 0; k < MAP_HELP_PER_NETWORK_PER_DAY; k++) expect(await log.addDay(summary(k, [[7, 7]]), 'net-a')).toEqual({ ok: true });
+    expect(await log.addDay(summary(50, [[7, 7]]), 'net-a')).toEqual({ error: 'too_many' });
+    expect(log.heat().cells).toEqual({});
+    expect(await log.addDay(summary(51, [[7, 7]]), 'net-b')).toEqual({ ok: true });
+    expect(log.heat().cells).toEqual({ '7,7': K_ANON });
+  });
+
+  it('a live lift wait shows only once phones on two different networks reported it', async () => {
+    const log = await store();
+    const now = Date.now();
+    const row = (key) => ({ k: 'chair-1', min: 6, key });
+    log.addLive(row('a'.repeat(32)), 'net-a', now);
+    log.addLive(row('b'.repeat(32)), 'net-a', now);
+    expect(log.liftWaits(now).now).toEqual({});
+    log.addLive(row('c'.repeat(32)), 'net-b', now);
+    expect(log.liftWaits(now).now['chair-1']).toMatchObject({ n: 3, wait: 360 });
+  });
+
+  it('the two networks must be among the reports the live wait is built from', async () => {
+    const log = await store();
+    const now = Date.now();
+    const row = (key) => ({ k: 'chair-1', min: 6, key });
+    log.addLive(row('d'.repeat(32)), 'net-b', now - 20 * 60e3);
+    for (const key of ['a', 'b', 'c']) log.addLive(row(key.repeat(32)), 'net-a', now);
+    expect(log.liftWaits(now).now).toEqual({});
   });
 });
 

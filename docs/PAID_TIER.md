@@ -34,8 +34,12 @@ How each gate behaves without a pass (rules in `src/passrules.js`, tested in `te
   Tapping one opens the pop-up (`upsell('history')`). A pass opens all of them (nothing depends on the purchase date).
   This replaced "the latest day stays free".
 - **Offline maps** (`downloadMountain`, `tidyMaps`, `offlineBlock`, `offlineListCard` in `src/main.js`): the service
-  worker keeps every map file it loads, as before. The phone notes the day each mountain was opened
-  (`prefs openedMaps`). With no pass, at start-up and only once the server has answered (`acct.passKnown()`: never
+  worker keeps every map file it loads, as before. A saved file opens from the phone; at most every six hours
+  (`REVALIDATE_MS` in `public/sw.js`) the worker asks the server whether it changed (a "not modified" answer, by the
+  file's ETag) and downloads it only if it did; never in the phone's data-saver mode; a file the phone has no room
+  for is simply not saved (#319). The phone notes the day each mountain was opened
+  (`prefs openedMaps`) and when (`prefs recentMaps`). With a pass, at start-up, the downloads and the five mountains
+  opened last (`KEEP_RECENT` in `src/passrules.js`) stay and other saved maps are deleted. With no pass, at start-up and only once the server has answered (`acct.passKnown()`: never
   while offline, on a failed request, or while "Simulate free tier" is on), map files of mountains opened on an
   earlier day are deleted from the `weski-map` cache; the map opened today is never touched. "Download for offline"
   (in the start screen's mountain card and in More) needs a pass and stores the app, `resort.json`, both terrain
@@ -59,7 +63,7 @@ Free day limits (#227, `startTrial` in `worker/stores.js`): one per account; one
 written (`trialEmail` in `worker/accounts.js`: `name+anything@x` counts as `name@x`, and Gmail addresses ignore dots,
 `googlemail.com` = `gmail.com`); and at most `TRIAL_PER_NETWORK` (1) started from one network (IPv4 address, or the
 first half of an IPv6 address) in `TRIAL_NETWORK_DAYS` (30). The network is kept only as a 16-character hash (with
-`IP_SALT` when set) in the `limits` table for those 30 days. A refused try answers 409 `network` and does not use up
+`IP_SALT`; when it is missing, the server instance's own random value, which makes the network rule weaker, and an error is logged) in the `limits` table for those 30 days. A refused try answers 409 `network` and does not use up
 the account's free day; the phone shows "The free day could not start." Known costs: people who share one address
 (a lodge's Wi-Fi, some mobile carriers that put many phones behind one address) share one free day a month; the first
 one there gets it. Raising `TRIAL_PER_NETWORK` is a one-line change if that proves too strict. Throwaway email domains
@@ -102,7 +106,8 @@ The prices live in one place: `PLANS` in `worker/accounts.js`. The pass sheet an
    price keeps its price id, so nothing else changes. If Paddle does not allow editing it, add a new price on the same
    product instead, archive the old one, and send the new price id (it is not secret): it goes into `PADDLE_PRICES`
    in `wrangler.assets.jsonc`. Existing yearly subscribers keep the price they signed up at unless Paddle is told
-   otherwise.
+   otherwise. Keep the old price id in `PADDLE_PRICES` too: a renewal or cancellation for a subscriber still on
+   it would otherwise be answered 500 and raise the usage alert every day (`docs/USAGE_ALERTS.md`).
 3. Check with a sandbox purchase that the checkout shows the new amount.
 
 ## Terms agreement
@@ -146,8 +151,9 @@ when the terms change), after 365 days, or when the record is missing. Signed-in
   (`/legal/credits.html` says so). The paid value is the working, checked, up-to-date service, not secret data.
 
 Sign-in: email with a 6-digit code (also a link, for browsers). The code is needed because on iPhone a link in an
-email opens Safari, which does not share sign-ins with the app added to the home screen. Limits: 5 emails per address
-per hour, 20 per network per hour, 5 wrong codes end a code, 10 wrong codes per address per day. Sessions are a random
+email opens Safari, which does not share sign-ins with the app added to the home screen. Limits: 3 emails per address
+per hour, 6 per address and network per day and 30 per address per day, 90 for owner addresses (`SIGN_IN_MAILS`), 20 per network per hour, 5 wrong codes end a code, 10 wrong codes per address per day, 30 code
+tries per network per hour. Sessions are a random
 256-bit cookie (`sw_session`, HttpOnly, Secure, SameSite=Lax); only its SHA-256 is stored; 180
 days unused signs out.
 The emailed link (`/api/auth/finish?t=`) opens a page naming the account ("You will be signed in as ...") with a

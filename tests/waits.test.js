@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { liftWaits, waitRows, addWaits, publicWaits, usualWaits, liftKey, isWeekend, waitJustNow, liveNow, cleanLive, currentWaits, offLimits } from '../src/waits.js';
+import { liftWaits, waitRows, addWaits, publicWaits, usualWaits, mountainClock, liftKey, isWeekend, waitJustNow, liveNow, cleanLive, currentWaits, offLimits } from '../src/waits.js';
 import { ST } from '../src/tracker.js';
 import { cleanSummary, addSummary, publicLiftWaits } from '../worker/evidence.js';
 import { Router } from '../src/routing.js';
@@ -195,5 +195,29 @@ describe('live waits use every recent report sensibly', () => {
       { at: now - 4 * m, k: '77', min: 6, key: key('c') }, { at: now - 2 * m, k: '77', min: 28, key: key('d') }];
     expect(liveNow(rows, now)['77'].n).toBe(3);
     expect(liveNow(rows, now)['77'].wait).toBe(300);
+  });
+});
+
+describe('wait hours follow the mountain\'s clock, not the phone\'s (#326)', () => {
+  const boarded = Date.UTC(2026, 11, 5, 9, 42);   // Saturday 10:42 in Zermatt, 04:42 in New York, 18:42 in Tokyo
+  it('files a wait under the hour it was on the mountain, wherever the phone is when it sends', () => {
+    const waits = [{ lift: 0, key: '77', wait: 250, t: boarded }];
+    expect(waitRows(waits, 'Europe/Zurich')).toEqual([['77', 4, 10]]);
+    expect(waitRows(waits, 'America/New_York')).toEqual([['77', 4, 4]]);
+    expect(waitRows(waits, 'Asia/Tokyo')).toEqual([['77', 4, 18]]);
+  });
+  it('looks the usual wait up by the mountain\'s hour and weekday', () => {
+    const pub = { lifts: { 77: { any: 60, n: 9, c: { w10: 750, w8: 300 } } } };
+    expect(usualWaits(pub, LIFTS, new Date(boarded), 'Europe/Zurich')).toEqual({ 0: 750 });
+    expect(usualWaits(pub, LIFTS, new Date(boarded), 'Asia/Tokyo')).toEqual({ 0: 60 });
+    const fridayNightUtc = new Date(Date.UTC(2026, 11, 4, 23, 30));   // already Saturday 08:30 in Japan
+    expect(usualWaits(pub, LIFTS, fridayNightUtc, 'Asia/Tokyo')).toEqual({ 0: 300 });
+    expect(usualWaits(pub, LIFTS, fridayNightUtc, 'America/New_York')).toEqual({ 0: 60 });
+    expect(currentWaits(pub, LIFTS, new Date(boarded), 'Europe/Zurich').waits).toEqual({ 0: 750 });
+  });
+  it('falls back to the phone\'s clock without a usable time zone', () => {
+    const d = new Date(boarded);
+    expect(mountainClock(boarded)).toEqual({ hour: d.getHours(), day: d.getDay() });
+    expect(mountainClock(boarded, 'Not/AZone')).toEqual({ hour: d.getHours(), day: d.getDay() });
   });
 });

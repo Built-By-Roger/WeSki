@@ -29,8 +29,11 @@ On the phone (`flushContrib` in `src/main.js`, `daySummary` and `contribBody` in
 - Squares skied on the shown runs (going downhill, same rules) are counted too, and only the count is sent (`on`, added
   2026-11-24 for #112): which squares they were never leaves the phone. It lets the server say what share of the skiing
   was on the drawn runs.
-- Body: `{resort, key (random 128 bits, new each upload), day, runs: [ids], cells: [[i, j]], on: number}`. No times or
-  order.
+- Body: `{resort, key (random 128 bits, new each upload), day, build, runs: [ids], cells: [[i, j]], on: number}`. No
+  times or order. `build` is the stamp of the map the phone holds (the same for everyone with that map; it says nothing
+  about the skier): run ids change when a mountain is rebuilt, so the server adds run counts only when the stamp is
+  the live map's (it keeps the live build's counts and the previous build's) and never reads one build's count for
+  another build's run (#326). A map-mistake report about a run carries the same stamp.
 
 On the server (`ResortLog` Durable Object, one per resort, `worker/stores.js`; rules in `worker/evidence.js`):
 - `seen`: upload keys, deleted after 3 days (drops a retried duplicate).
@@ -41,7 +44,7 @@ On the server (`ResortLog` Durable Object, one per resort, `worker/stores.js`; r
   This is all that is kept.
 - `GET /api/heat/<id>` publishes only counts of at least 5. The on-map share (`onMap`: date, ski days, percent) is
   published only for dates with at least 5 ski days; other dates are left out entirely ("not enough ski days yet").
-- Rate limit: 30 summaries a day per network, keyed by a daily-salted hash of the IP that is never stored as an address.
+- Rate limit: 4 summaries a day per network and mountain (`MAP_HELP_PER_NETWORK_PER_DAY`), keyed by a daily-salted hash of the IP that is never stored as an address.
 - Limits against made-up uploads (#224, 2026-11-30): squares outside the map (its size in metres is `ext` in
   `public/data/index.json`) are dropped before storing; one network adds at most 15,000 squares a day to a mountain
   (beyond that its uploads still count runs and the day, not squares); a mountain keeps at most 250,000 different
@@ -72,7 +75,7 @@ counts, since repeat visits add to the same squares.
   of the lift line or within 35 m of it is exempt (Stowe's gondola barn; checked on all 3,354 lifts: none has its
   loading point inside an excluded building). Not caught: singles or ski-school lanes, and someone who drifts forward
   with the line while not really queueing.
-- **Sent** with the day-after summary as `waits`: rows of `[lift, whole minutes, hour of day 0-23]`, at most 80. The
+- **Sent** with the day-after summary as `waits`: rows of `[lift, whole minutes, hour of day 0-23 on the mountain's clock]`, at most 80. The
   lift is its OpenStreetMap id (or its name where it has none). No clock time finer than the hour, no order, no place.
 - **On the server** (`cleanSummary`, `addSummary` in `worker/evidence.js`; `addWaits`, `publicWaits` in `src/waits.js`;
   the `waits` bucket of `ResortLog`): a ski day counts once per lift and once per lift-and-hour (weekday and weekend
@@ -85,9 +88,10 @@ counts, since repeat visits add to the same squares.
   `sendLiveWait` (`src/main.js`) measures the line just finished (`waitJustNow`) and posts
   `{resort, lift, min, key}` to `POST /api/waits/now`. `key` is 128 random bits made on the phone, new every day, so
   one phone counts once; it is not tied to an account, the install id or the day-after summary's key. Not sent in
-  simulated-location mode. The server (`ResortLog.addLive`, table `live`) keeps a report one hour, drops a phone's
+  simulated-location mode. The server (`ResortLog.addLive`, table `live`) keeps a report one hour with the day's network
+  key (the same hash as the rate limits), drops a phone's
   repeat for the same lift within 4 minutes, allows 120 a day per network, and answers `now` in `GET /api/waits/<id>`:
-  per lift the middle wait, only when at least 2 different keys reported it in the last 30 minutes (`liveNow`,
+  per lift the middle wait, only when at least 2 different keys from 2 different networks reported it in the last 30 minutes (`liveNow`,
   `LIVE_MIN`, `LIVE_WINDOW_S`). Every phone in the window counts once, with its newest report; with 3 or more phones in
   the last 15 minutes only those are used, and with 3 or more reports one above three times the middle (and more than
   5 minutes above it) is left out. With exactly two, the lower is shown. The owner chose live data with the usual wait as fallback (2026-11-29); the bar of two
@@ -122,7 +126,7 @@ Optional, never pre-filled, and not tied to the map-help switch: each answer is 
 - Server (`worker/calibration.js`, table `feedback` in the `ResortLog` Durable Object): `POST /api/feedback` checks the
   mountain is on the server-side resort list (`worker/catalog.js`), the date is a real date within 120 days, the rating is
   1 to 5 and every tag is on the list. It adds to one row per date: five rating counts and a count per tag. Nothing from the
-  request is kept. Rate limit: 20 answers a day per network. The key is a 16-character hash of the network (IPv4 address, or the first 64 bits of an IPv6 address) plus the date plus the optional Worker secret `IP_SALT` (the date alone when unset; set it with `npx wrangler secret put IP_SALT -c wrangler.assets.jsonc` so the hashes cannot be guessed from the public date). Limiter rows (`limits` table, `ResortLog` and `Accounts`) are deleted whenever `allow()` runs after their time has passed, so the keys do not pile up; an unused resort keeps its few rows until its next request.
+  request is kept. Rate limit: 20 answers a day per network. The key is a 16-character hash of the network (IPv4 address, or the first 64 bits of an IPv6 address) plus the date plus the Worker secret `IP_SALT` (when unset, a random value each server instance makes for itself and never stores; set it with `npx wrangler secret put IP_SALT -c wrangler.assets.jsonc` so the hashes cannot be guessed from the public date). Limiter rows (`limits` table, `ResortLog` and `Accounts`) are deleted whenever `allow()` runs after their time has passed, so the keys do not pile up; an unused resort keeps its few rows until its next request. The same daily network key is kept for up to an hour (`limits` table of the `_public` `ResortLog`) when a weather, radar or elevation request needs a fresh answer from the outside source, for the hourly limits in `NET_PER_HOUR`.
 - Counts are not public. They are read only through the admin export below, to compare scores with how days skied.
 - Because an answer has no identity it cannot be found or deleted later; the privacy policy says so.
 - Because no key is kept, a person can send twice for one day by reinstalling or clearing data. The rate limit bounds it and
@@ -177,10 +181,50 @@ Added 2026-11-24 for the phone side of #112 (step 5); nothing new about the pers
 - Map help is unchanged. Issue #112 also proposed sending short simplified lines of the off-run squares; that was
   **not** built: the off-run squares already sent are enough.
 
+## App error notes (#317, 2026-12-10)
+
+When something breaks on a phone, the app sends the owners a short note (`src/errornotes.js`, wired in `src/main.js`):
+uncaught errors (`window` `error`), unhandled promise rejections, the map failing to load or build (`bootFailed`, not
+when the phone is offline) and lost WebGL drawing on the map or globe (`webglcontextlost`).
+- **Sent:** `{kind, msg, stack, screen, v, resort, app}`: the kind (error, rejection, map, webgl), the error text (300
+  characters at most), the top 5 stack lines (160 characters each) with every web address cut down to its file name
+  (no host, path, query or hash), the screen (`start`, `tab:map`, `sheet:more`...), the app version (the commit the
+  build was made from, `VITE_APP_BUILD` in `vite.config.js`), the mountain open at the time, and `web`, `ios` or
+  `android`.
+- **Never sent:** position, email, account, sign-in, group code, member id, install id or any device identifier.
+  `scrub()` removes from the text and stack anything that looks like an email (but not a Safari stack line such as
+  `draw@index-Ab12.js:3:4`), a pair of coordinates or a number with 3 or more decimals (degrees, map metres), a phone
+  number, a group code (any 6 characters of the code alphabet in `worker/room.js`), a sign-in token (JWT, long base64)
+  or a long random id; web addresses (`http`, `ws` and app-local ones) are cut to the file name and relative addresses
+  lose their query and hash. The server runs the same `scrub()` again (`worker/clienterrors.js`). A rejection with a
+  value that is not an error or text sends only its type (`Object`), never its contents. Lost WebGL drawing is not
+  sent while the page is hidden (iOS drops it in the background) or within 30 seconds of a map build failure.
+- **How many:** at most 5 notes per app session, each message once. Nothing is sent from `npm run dev` unless local
+  storage `weski:errorNotes` is `1`, and nothing from builds with the test tools (`VITE_TEST_TOOLS`, the preview).
+  Error notes are not part of map help: they are about the app, not the skier, and carry nothing about the person.
+- **Server:** `POST /api/client-error` (4,000 bytes at most, refused by its declared length before it is read) checks every field, keeps only mountains in the app's
+  index, and adds the note to a count in the `ResortLog` object named `_errors`, table `client_errors`: one row per
+  (UTC day, error hash, version, app) with the count, the scrubbed text and stack, and the latest screen and mountain.
+  The error hash is the first 16 characters of SHA-256(kind | text | first stack line). At most 500 different errors a
+  day, and at most 20 new ones a day from one network (more are dropped; known ones still count). Rows older than 30
+  days are deleted with the next note and by the daily email's read, so they go within a day. Rate limit: 30 notes a
+  day per network, with the same daily-changing network key as the other limits, kept in the `limits`
+  table only (never with the notes) and deleted within a day.
+- **Daily email:** `worker/digest.js` adds "App errors yesterday": the 10 most frequent errors of the previous UTC
+  day with counts, versions and apps, where each was last seen, and the first stack lines. The email now also goes
+  out on a day that has only app errors.
+- `public/legal/privacy.html` ("App error notes" row, "Abuse protection", and the exception under "Children") says
+  the same. `TERMS_V` was not bumped: the terms did not change.
+- Store answers: Apple "Crash Data" (not linked, App Functionality, no tracking) and Google Play "Crash logs", in
+  `docs/STORE_RELEASE.md` and `ios-beta/PrivacyInfo.xcprivacy`. There is no switch and no age question for error
+  notes: they are sent from every phone, including one that never signed in or joined a group.
+
 ## Offline maps and locked days (on the phone only, 2026-11-23)
 
-Two small lists in the phone's settings, never sent: `openedMaps` {mountain id: local date it was opened today} and
-`offlineMaps` {mountain id: {at, bytes}} for downloads. Without a pass, map files of mountains opened on an earlier day
+Three small lists in the phone's settings, never sent: `openedMaps` {mountain id: local date it was opened today},
+`recentMaps` {mountain id: time it was last opened} and `offlineMaps` {mountain id: {at, bytes}} for downloads. With a
+pass, the downloads and the five mountains opened last stay on the phone and other saved maps are deleted at start-up
+(#319). Without a pass, map files of mountains opened on an earlier day
 are deleted from the phone's `weski-map` cache at the next start-up with a server answer. Saved ski days are never
 deleted for lack of a pass: earlier days are only shown locked (`historyView` in `src/passrules.js`).
 `public/legal/privacy.html` ("What stays only on your phone") says the same.
@@ -189,9 +233,10 @@ deleted for lack of a pass: earlier days are only shown locked (`historyView` in
 
 See `docs/PAID_TIER.md`. Email, hashed session keys, first 80 characters of the browser name per signed-in phone,
 purchases (plan, dates, Paddle, Apple or Google ids; for a Google Play subscription also its purchase token, needed to
-ask Google about renewals), which renewal date got a reminder email, crew emails. Deleted with the account. Paddle, Apple and Google hold card data, not us.
+ask Google about renewals; a Google Play purchase Google has not yet accepted as delivered keeps its token, plan and
+deadline, with no account, until confirmed or for at most three days, #316), which renewal date got a reminder email, crew emails. Deleted with the account. Paddle, Apple and Google hold card data, not us.
 Free day (#227): when someone starts their free day, a 16-character hash of their network (IPv4 address, or the first
-64 bits of an IPv6 address, plus `IP_SALT` when set; no date in it) is kept for 30 days in the `limits` table of
+64 bits of an IPv6 address, plus `IP_SALT`, or the server instance's own random value when it is unset; no date in it) is kept for 30 days in the `limits` table of
 `Accounts`, so one network starts at most one free day in 30 days. It is not linked to the account and is deleted when
 its time has passed. The account also stores the normalised address its free day counted against (`trial_key`);
 deleted with the account.
@@ -201,9 +246,26 @@ deleted with the account.
 Unchanged: positions relay through the group's Durable Object while sharing is on; the room is wiped when the group
 ends or 12 hours after its last activity.
 
+Since 2026-12-11 (#318) the room keeps positions in memory and writes them to storage at most once a minute (joining,
+leaving, the meeting point, closures and every other change are still written at once), and sends phones the group at
+most once a second. If Cloudflare restarts the room, the newest positions (under a minute) are lost until the phones
+send again. The 12 hours are still counted from the last real activity: the room's alarm checks the time of the last
+message, stored or not. A member whose phone has sent nothing for 3 hours (`AWAY_MS` in `worker/room.js`) is no longer
+shown or counted (group size, the 20-person limit) until their phone reconnects; their last position stays in the room
+until the room is wiped, as before, or a newcomer takes their place: when the room already holds 20 members, a new
+member joining deletes one away member (never the group's creator) with their position and details. Shared closures carry the stamp of the map build they were marked on, and a phone
+holding another build of the map ignores them (run numbers differ between builds).
+
 Since 2026-11-25 (owner's request) sharing switches on when a skier creates or joins a group: the Group screen says
-so right under the Create and Join buttons, so pressing them is the informed choice. The switch on the group screen
+so above the Create and Join cards (moved there on 2026-12-11), and the start screen's Join a group box says it too, so
+pressing them is the informed choice. The location explanation shown before iOS asks names group sharing as well. The switch on the group screen
 pauses it, and leaving the group stops it. A group restored after a restart keeps the skier's last choice.
+
+Group safety (2026-12-11, App Review 1.2): display names and meeting-point names with an offensive word (`rude` in
+`worker/room.js`) are replaced by "Skier N" / "Meeting point"; map-report notes have such words replaced by
+"[removed]". The creator can remove a member (`remove`): their entry and position are deleted at once and their member
+number goes on the room's `removed` list (at most 50, wiped with the room) so that phone cannot rejoin. "Report this
+person" on a member's card opens an email to hello@ with the group code and the name shown; nothing else is sent.
 
 The group code is the only key to a group (#223, 2026-11-30):
 - Looking a code up (`GET /api/groups/<code>`) tells only the group's mountain and how many are in it. It no longer
@@ -215,7 +277,38 @@ The group code is the only key to a group (#223, 2026-11-30):
   mobile carrier) shares the count.
 - One connection can be only one member, and one connection may send at most 20 messages in 10 seconds (the app sends
   a position at most every 4 seconds); more are dropped.
-- Not done: codes are still 6 characters, and there is no per-member join secret (a bigger change to how joining works).
+- Member keys (2026-12-11): on joining, the server gives each member a random key, kept in the group's room (wiped with
+  it) and on the phone (`weski:groupkeys` in the browser's storage). The phone drops it when it leaves or the group
+  ends, and two days after it last joined that group with it. The phone sends it back when it reconnects; a phone
+  without the right key joins as a new member. A connection sees the group only after joining, one that does not join
+  within 10 seconds is closed, and a group holds at most 40 connections (when full, the oldest connection that has not
+  joined is closed). Phones on older app versions have no key and keep today's way of joining until they update; after
+  updating, a phone already in a group comes back into it as a new member, with a key.
+- Member reports: each member can report up to 20 people in a group. A group emails at most 20 reports a day one by
+  one; later reports that day are kept in the group's room (the same content as the email, at most 200, then only a
+  count) and emailed together at the next midnight UTC or when the group ends, whichever is first. They are deleted
+  once that email has gone; if it fails, they are kept (also after the group ends) and the email is tried again every
+  hour. The room also keeps a count of today's reports, and who reported whom for at most 40 people.
+- Not done: codes are still 6 characters.
+
+## App Store labels, privacy manifest and licence text (2026-12-11, #329)
+
+An audit of iPhone build 721 checked every data flow against Apple's definitions. The answers are in
+`docs/STORE_RELEASE.md` ("What both stores ask about data") and in the app's privacy manifest
+`ios-beta/PrivacyInfo.xcprivacy` (added to the Xcode project by `ios-beta/configure.py`). What decided them:
+- **Linked:** Name, Precise Location and Other User Content count as linked, because a group's room keeps positions and
+  meeting points with the display name and the member number (`S.profile.id`, made once on the phone and reused in every
+  group). Map help, lift waits, feedback and reports stay anonymous, but Apple takes one answer per data type.
+- **Not collected:** ski stats and tracks, searches, favourites and the forecast watchlist stay on the phone. No push,
+  crash, analytics or advertising SDK; no IDFA or IDFV.
+- **Crash Data, not linked:** the app error notes (#317, above) are sent by the app's own code and carry no identifier.
+- **Third parties seen by the phone directly:** the Forecast pin map loads MapLibre from cdnjs.cloudflare.com and map data
+  from tiles.openfreemap.org (they see the phone's IP address). Workers Logs (`observability` in the wrangler configs) keep
+  request URLs, including a forecast pin's position, for a few days.
+- Any new data the app sends must update the privacy policy, this file, the store answers and the manifest together.
+- The terms carry Apple's required route-guidance notice (Developer Program License Agreement 3.3.3) and Apple's minimum
+  licence terms (section 4a). `docs/APP_STORE_EULA.txt` is the same text for App Store Connect's custom licence box;
+  `python3 tools/eula_text.py` rewrites it and `tests/legal.test.js` fails when it falls behind the terms.
 
 ## Legal points to keep true
 
@@ -224,4 +317,10 @@ The group code is the only key to a group (#223, 2026-11-30):
 - US states that treat precise geolocation as sensitive (for example California, Colorado, Connecticut, Virginia,
   Oregon, Texas): we collect it only with the user's choice, for the stated purpose, never sell or share it for
   advertising. Revisit if any feature ever sends raw tracks to the server.
-- Under 13: not for unsupervised use (COPPA).
+- Under 13: the map only, with a parent; the year-of-birth check (`ageOk` in `src/main.js`) keeps accounts, groups and
+  anything sent to us closed (COPPA). Location sharing for under-13s needs verified parental consent first: plan in
+  issue #331 / draft PR #332. Terms section 1 and the privacy policy's "Children" say so; change them with the feature.
+- Group member reports (`report` in `worker/room.js`): emailed to hello@ at once with both members' display names and
+  member numbers, reason, note and group code; the room keeps only who reported whom (wiped with the room).
+- Store age signals (Texas SB 2420, `src/agesignal.js`, `ios-beta/native.js`): read only where the store says the law
+  requires it; only "ok" or "under" is kept on the phone, nothing is sent to the server.

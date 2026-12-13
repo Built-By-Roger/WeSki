@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite';
+import { configDefaults } from 'vitest/config';
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { packResort } from './tools/heights_pack.mjs';
 import { splitGraph } from './tools/graph_split.mjs';
 
@@ -55,7 +57,14 @@ function swManifest() {
   };
 }
 
+// The app's version in its error notes (#317, src/errornotes.js): the commit the build was made from.
+function buildId() {
+  if (process.env.GITHUB_SHA) return process.env.GITHUB_SHA.slice(0, 7);
+  try { return execFileSync('git', ['rev-parse', '--short=7', 'HEAD'], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || 'local'; } catch { return 'local'; }
+}
+
 export default defineConfig({
+  define: { 'import.meta.env.VITE_APP_BUILD': JSON.stringify(buildId()) },
   build: {
     target: 'es2020', chunkSizeWarningLimit: 1200,
     rollupOptions: {
@@ -70,5 +79,6 @@ export default defineConfig({
   },
   plugins: [swManifest()],
   server: { proxy: { '/api': { target: 'http://127.0.0.1:8787', ws: true } } },
-  test: { environment: 'node' },
+  // agent worktrees under .claude/ hold whole copies of the repository, tests included
+  test: { environment: 'node', exclude: [...configDefaults.exclude, '**/.claude/**'] },
 });

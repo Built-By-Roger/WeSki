@@ -220,6 +220,10 @@
    "source": "https://berkshireeast.com/the-resort/policies",
    "checked": "2026-11-23"
   },
+  "big-bear": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "big-boulder": {
    "country": "US",
    "phone": "570-443-8425",
@@ -268,6 +272,10 @@
    "label": "Ski patrol",
    "source": "https://skimap.org/skimaps/view/38726",
    "checked": "2026-11-24"
+  },
+  "bousquet-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "boyne-highlands": {
    "country": "US",
@@ -362,6 +370,10 @@
   "camelback-mountain": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "campgaw-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "cannon-mountain": {
    "country": "US",
@@ -534,6 +546,10 @@
    "source": "https://skimap.org/skimaps/view/30652",
    "checked": "2026-11-24"
   },
+  "holiday-mountain-new-york": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "holiday-valley": {
    "country": "US",
    "checked": "2026-11-24"
@@ -541,6 +557,10 @@
   "homewood": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "horseshoe-valley": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "hunter-mountain": {
    "country": "US",
@@ -747,6 +767,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "mont-blanc": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mont-orford": {
    "country": "CA",
    "phone": "819-843-6548 ext. 8448",
@@ -776,9 +800,17 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "morin-heights": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mount-ashland": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "mount-peter": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "mount-rose-tahoe": {
    "country": "US",
@@ -967,6 +999,10 @@
    "note": "The resort asks guests to alert its slope rescue through the free EchoSOS app.",
    "checked": "2026-11-23"
   },
+  "plattekill-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "powder-mountain": {
    "country": "US",
    "phone": "(801) 745-3772 ext. 3",
@@ -1144,6 +1180,10 @@
    "label": "Solitude Ski Patrol (emergency only)",
    "source": "https://www.solitudemountain.com/mountain-and-village/mountain-information/mountain-safety",
    "checked": "2026-11-23"
+  },
+  "sommet-olympia": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "sommet-saint-sauveur": {
    "country": "CA",

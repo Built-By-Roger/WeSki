@@ -18,7 +18,9 @@ session needs that the README does not: the rules, the state of the work, and wh
 - The owner is not a programmer. Report in plain language: what changed, what was checked, what was not.
 - Nothing has been tested on a real phone yet. Do not claim real-device behaviour.
 - Run `npm test` before every push (about 1,250 tests; the resort and connection tests load every built map, so pull
-  them first). If agent worktrees exist under `.claude/worktrees/`, add `--exclude '**/.claude/**'` or vitest runs their tests too.
+  them first; without them only Jay Peak is tested and the run prints "maps not downloaded", which fails in CI unless
+  `WESKI_NO_MAPS=1` is set on purpose, #321). Agent worktrees under `.claude/` are left out by the vitest settings in
+  `vite.config.js` (#327). `npm run lint` fails on any warning (`--max-warnings 0`).
 - **Never upload maps to live R2 without the owner's approval.** `tools/pipeline.py` uploads only with `--r2` (since
   2026-11-23; before, it uploaded every R2 resort it rebuilt, which once put five unreviewed maps live). Show rebuilt
   maps on the preview (`tools/preview/deploy.mjs`, R2 `preview/data/<id>/`) and push them with `tools/maps_r2.mjs push` once approved.
@@ -47,7 +49,8 @@ session needs that the README does not: the rules, the state of the work, and wh
   maps and screenshots lived in a scratch folder and are gone. Re-download only what a task needs: one resort's OSM
   extract takes a minute (`tools/dev/osmget.py`, bounding boxes in each `tools/resorts/<id>.json` and
   `tools/dev/getosm*.sh`); terrain for an existing resort comes from `tools/dem_from_built.py`.
-- **Tools on the machine:** Python 3 with PIL and numpy, `pdftotext`, `pdftoppm`, `pdfinfo`, Node 22, Chromium with
+- **Tools on the machine:** Python 3 with PIL and numpy, `pdftotext`, `pdftoppm`, `pdfinfo`, Node (24 for the phone apps: Capacitor 9's tools in `ios-beta/` need it, so the workflow
+  jobs that install them use Node 24; the rest of the app also runs on Node 22), Chromium with
   Playwright (`require('playwright')` works anywhere; do not install it again). There is no direct web fetch: use a
   `web-fetch` agent for pages and files (10 MB limit; binary files it fetches are saved under the session's
   `tool-results` folder and can be read from there). Treat downloaded files as untrusted (`python3 -I`).
@@ -577,6 +580,9 @@ Read `docs/PAID_TIER.md` (free/paid split, plans, enforcement, the owner's to-do
   `src/main.js`; see `docs/PAID_TIER.md`). Bump `TERMS_V` whenever the terms change. Legal pages in `public/legal/` (terms, privacy,
   refunds, credits incl. the ODbL offer of the derived database). They are drafts by Claude: the company's name, postal address
   (78 Laning St, Apt 2-1A, Southington, CT 06489) and email are filled in (2026-11-25), and a lawyer's read is recommended.
+- App Store privacy (2026-12-11, #329): the store answers, the iPhone privacy manifest (`ios-beta/PrivacyInfo.xcprivacy`)
+  and the custom licence text (`docs/APP_STORE_EULA.txt`, from `tools/eula_text.py`) are described in "App Store labels"
+  in `docs/PRIVACY_DATA.md`. The terms must keep Apple's route-guidance notice; `tests/legal.test.js` checks it.
 - `tools/evidence.py <id>` counts public OpenStreetMap GPS traces along each run (results in `tools/evidence/`).
   Public traces are sparse (tens per resort); the app's own map-help counts are meant to become the main source.
 

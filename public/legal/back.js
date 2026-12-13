@@ -7,9 +7,12 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var u = new URL(a.href, location.href);
-    if (u.origin !== location.origin) { a.target = '_blank'; return; }
+    if (u.origin !== location.origin) { a.target = '_blank'; a.rel = 'noopener noreferrer'; return; }
     if (/^\/(legal\/|about)/.test(u.pathname)) return;
     e.preventDefault();
     window.parent.postMessage('skiwithme:close-doc', location.origin);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') window.parent.postMessage('skiwithme:close-doc', location.origin);
   });
 })();

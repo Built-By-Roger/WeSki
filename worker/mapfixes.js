@@ -19,7 +19,7 @@
 // - "review": a person decides. Adding a whole missing run, hiding a run on the resort's list, joining runs, names, and
 //   ratings. Ratings are never changed from GPS or from reports: a wrong, easier rating can send someone onto terrain
 //   above their level, so they go to a person and the resort's own list.
-import { K_ANON } from './evidence.js';
+import { K_ANON, runCounts } from './evidence.js';
 import { KIND_NAMES } from './confidence.js';
 
 export const FIXES = {
@@ -86,7 +86,8 @@ const runLabel = (t) => t.name || `unnamed piece (OSM way ${t.osm})`;
 export function suggestFixes(ctx, f = FIXES) {
   const { id, heat, map, problems = [], places = [], photo = null, mapSince = null } = ctx;
   const out = [];
-  const runs = heat?.runs || {};
+  const runs = runCounts(heat, map?.build).runs;
+  const runsOf = (p) => ((p.build || '') === (map?.build || '') ? p.runs || [] : []);
   const trails = (map?.trails || []).filter((t) => t.pts?.length >= 4);
   const byId = new Map(trails.map((t) => [t.id, t]));
   const used = new Set();   // problems already behind a GPS suggestion (by their first report id): not listed twice
@@ -147,7 +148,7 @@ export function suggestFixes(ctx, f = FIXES) {
     const neighbours = trails.filter((o) => o !== t && !o.hide && ends(t).some(([x, y]) => nearLine(o.pts, x, y, f.hideNeighbourM)));
     const busy = neighbours.filter((o) => (runs[o.id] || 0) >= f.hideNeighbourDays);
     if (!busy.length) continue;
-    const reported = problems.find((p) => ['not_real', 'closed_for_good'].includes(p.kind) && (p.runs || []).includes(t.id));
+    const reported = problems.find((p) => ['not_real', 'closed_for_good'].includes(p.kind) && runsOf(p).includes(t.id));
     const reasons = [];
     if (!mapSince) reasons.push('the date of the live map is not known, so the counts may mix two map builds');
     if (season.days < f.hideMinDays) reasons.push(`only ${season.days} map-help ski days with counts on the current map (needs ${f.hideMinDays})`);
@@ -187,7 +188,7 @@ export function suggestFixes(ctx, f = FIXES) {
     if (LEVELS[p.level] < LEVELS[f.reviewMinLevel]) continue;
     const [action, how] = ACTIONS[p.kind] || ACTIONS.other;
     if (used.has(p.reports[0])) continue;   // listed with its GPS suggestion above
-    const listed = p.runs?.length ? byId.get(p.runs[0]) : null;
+    const listed = byId.get(runsOf(p)[0]) ?? null;
     out.push({
       key: `problem:${p.kind}:${p.reports[0]}`, action, safety: 'review', confidence: p.level,
       title: `${KIND_NAMES[p.kind] || p.kind}${p.name ? `: ${p.name}` : ''}${p.should ? ` (should be ${p.should.name})` : ''}`,

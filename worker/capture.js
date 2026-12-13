@@ -19,6 +19,25 @@ const watchedId = (url) => (RESORT_RE.test(url.searchParams.get('id') || '') ? u
 const gateKey = (id, now) => new Request(`https://history.invalid/gate/${id}/${Math.floor(now / (RECORD_GATE_S * 1000))}`);
 const edgeCache = () => (typeof caches !== 'undefined' ? caches.default : null);
 
+const WARM_S = 300;
+const warmKey = (url) => {
+  const p = placeFrom(url);
+  return p.error ? null : new Request(`https://weather.invalid/warm/${[p.lat, p.lon, p.blat, p.blon].map((v) => v.toFixed(4)).join('/')}/${Math.round(p.top)}/${Math.round(p.base)}`);
+};
+
+async function coldAndRefused(url, allow) {
+  const key = allow && warmKey(url);
+  if (!key) return false;
+  const cache = edgeCache();
+  if (cache && (await cache.match(key))) return false;
+  return !(await allow());
+}
+
+async function markWarm(url) {
+  const key = warmKey(url);
+  if (key) await edgeCache()?.put(key, new Response('1', { headers: { 'cache-control': `max-age=${WARM_S}` } }));
+}
+
 async function gateClosed(id, now) {
   const cache = edgeCache();
   return Boolean(cache && (await cache.match(gateKey(id, now))));
@@ -45,7 +64,7 @@ async function observationsFor(site, now, observe) {
 
 /** Writes one fetched forecast (and, in the USA, the stations' measurements) into the resort's store.
  *  pendingToo: also keep the forecast hours still ahead for a US resort, so its history has no gaps between recordings. */
-async function recordResult(env, listed, result, now, observe, pendingToo = false) {
+async function recordResult(env, listed, result, now, observe, pendingToo = false, target = store(env, listed.id)) {
   const { lat, lon, top, base, blat, blon } = listed.place;
   const { grid, summit, base: basePoints } = result.hours;
   const issuedAt = Date.parse(result.issuedAt);
@@ -57,7 +76,7 @@ async function recordResult(env, listed, result, now, observe, pendingToo = fals
   ]);
   const weather = { ...result };
   delete weather.hours;
-  return store(env, listed.id).record({
+  return target.record({
     id: listed.id, place: listed.place, source: result.source, model: result.model, issuedAt, fetchedAt: Date.parse(result.fetchedAt), ms0: grid[0],
     forecast: { summit: forecastRows(summit, grid, tag), base: forecastRows(basePoints, grid, tag) }, observed: { summit: summitObs, base: baseObs }, weather,
     pending: observing && !pendingToo ? undefined : { summit: pendingRows(summit, grid, tag), base: pendingRows(basePoints, grid, tag) },
@@ -84,8 +103,6 @@ async function capture(env, id, url, result, now, observe, resolve) {
 
 /** Mountains recorded per run of the 5 minute scheduled job. 4 a run takes every mapped mountain about every 4.5 hours. */
 export const KEEP_PER_RUN = 4;
-/** The store that does the keeper's fetching (an extra ForecastHistory instance; no resort id starts with an underscore). */
-export const KEEPER_STORE = '_keeper';
 const KEEP_EVERY_MS = 5 * 60e3;
 
 /** Which ids a run takes: the list is walked in order, KEEP_PER_RUN at a time, by the run's 5 minute slot. */
@@ -95,17 +112,22 @@ export function keepSlice(ids, now, per = KEEP_PER_RUN) {
   return [...new Set(Array.from({ length: Math.min(per, ids.length) }, (_, k) => ids[(start + k) % ids.length]))];
 }
 
-/** Fetch and record one listed resort's forecast now (runs inside the keeper's Durable Object, see ForecastHistory.keep). */
-export async function keepResort(env, id, now = Date.now(), { forecastFn = forecast, observe = siteObservations, resolve = resortPlace } = {}) {
+/**
+ * Fetch and record one listed resort's forecast now. Runs inside that resort's own Durable Object (ForecastHistory.keep),
+ * which passes itself as `here` so the gate and the record need no extra call (an id that resolves to another resort
+ * through an alias goes to that resort's store).
+ */
+export async function keepResort(env, id, now = Date.now(), { forecastFn = forecast, observe = siteObservations, resolve = resortPlace, here = null } = {}) {
   try {
     const listed = await resolve(env, id, now);
     if (!listed) return { id, kept: false, why: 'not on the resort list' };
-    if (!(await store(env, listed.id).due(now))) return { id, kept: false, why: 'recorded in the last 30 minutes' };
+    const target = here && listed.id === id ? here : store(env, listed.id);
+    if (!(await target.due(now))) return { id, kept: false, why: 'recorded in the last 30 minutes' };
     const p = listed.place, url = new URL('https://keeper.invalid/api/weather');
     for (const [k, v] of Object.entries({ lat: p.lat, lon: p.lon, blat: p.blat, blon: p.blon, top: Math.round(p.top), base: Math.round(p.base), tz: p.tz })) url.searchParams.set(k, v);
     const result = await forecastFn(url, now);
     if (result.error) return { id, kept: false, why: result.error };
-    const outcome = await recordResult(env, listed, result, now, observe, true);
+    const outcome = await recordResult(env, listed, result, now, observe, true, target);
     return { id, kept: !!outcome.recorded, why: outcome.reason };
   } catch (e) {
     console.error('history keeper failed', { id, message: e.message });
@@ -113,10 +135,14 @@ export async function keepResort(env, id, now = Date.now(), { forecastFn = forec
   }
 }
 
-/** One run of the keeper: the next few mapped mountains, each fetched and recorded by the keeper's Durable Object. */
+/**
+ * One run of the keeper: the next few mapped mountains, each fetched and recorded by its own Durable Object. Calls running
+ * at the same time inside one object share that object's allowance of outside requests (50 on the free plan, and every
+ * cache lookup counts): when all four went through one shared object, about two in three failed with "Too many
+ * subrequests" (December 2026). One mountain takes about 30 with a cold cache.
+ */
 export async function keepHistory(env, ids, now = Date.now()) {
-  const keeper = store(env, KEEPER_STORE);
-  const out = await Promise.all(keepSlice(ids, now).map((id) => keeper.keep(id, now).catch((e) => ({ id, kept: false, why: e.message }))));
+  const out = await Promise.all(keepSlice(ids, now).map((id) => store(env, id).keep(id, now).catch((e) => ({ id, kept: false, why: e.message }))));
   const missed = out.filter((o) => !o.kept);
   if (missed.length) console.log('history keeper', JSON.stringify(missed));
   return out;
@@ -137,8 +163,9 @@ async function lastGood(env, id, now) {
  * the forecast also feeds that resort's 72 hour history and archive. With `&stale=1` as well, when no source answers the
  * last good forecast is served, labelled stale with its age; without it the answer is a 502 as before.
  */
-export async function weatherResponse(url, env, ctx, { forecastFn = forecast, observe = siteObservations, now = Date.now(), resolve = resortPlace } = {}) {
+export async function weatherResponse(url, env, ctx, { forecastFn = forecast, observe = siteObservations, now = Date.now(), resolve = resortPlace, allow = null } = {}) {
   const id = watchedId(url);
+  if (await coldAndRefused(url, allow)) return respond({ error: 'too_many' }, 429);
   let result;
   try {
     result = await forecastFn(url, now);
@@ -148,6 +175,7 @@ export async function weatherResponse(url, env, ctx, { forecastFn = forecast, ob
     return stale ? respond(stale, 200, STALE_CACHE) : respond({ error: 'The weather service did not answer.' }, 502);
   }
   if (result.error) return respond({ error: result.error }, result.status);
+  if (allow) ctx.waitUntil(markWarm(url).catch(() => {}));
   if (id) ctx.waitUntil(capture(env, id, url, result, now, observe, resolve));
   const out = { ...result };
   delete out.hours;

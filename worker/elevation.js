@@ -101,13 +101,14 @@ export async function elevationAt(lat, lon, fetchImpl = fetch) {
 
 const cacheKey = ({ lat, lon }) => new Request(`https://elevation.invalid/v1/${lat.toFixed(4)}/${lon.toFixed(4)}`);
 
-export async function elevationResponse(url, { fetchImpl = fetch } = {}) {
+export async function elevationResponse(url, { fetchImpl = fetch, allow = null } = {}) {
   const place = parsePlace(url);
   if (!place) return respond({ error: 'Give lat between -85 and 85 and lon between -180 and 180.' }, 400);
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   const key = cacheKey(place);
   const hit = cache && (await cache.match(key));
   if (hit) return hit;
+  if (allow && !(await allow())) return respond({ error: 'too_many' }, 429);
   try {
     const out = respond({ elevation: await elevationAt(place.lat, place.lon, fetchImpl), source: SOURCE }, 200, `public, max-age=86400, s-maxage=${CACHE_S}`);
     if (cache) await cache.put(key, out.clone());

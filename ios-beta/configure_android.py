@@ -16,6 +16,8 @@ gradle = app / "build.gradle"
 text = gradle.read_text()
 text, n = re.subn(r"versionCode \d+", f"versionCode {code}", text)
 assert n == 1, "versionCode not found in app/build.gradle"
+assert text.count("minifyEnabled true") == 1, "release minifyEnabled not found in app/build.gradle"
+text = text.replace("minifyEnabled true", "minifyEnabled false")
 text += """
 // Release builds are signed only when a keystore is supplied (the Play Store upload key).
 if (System.getenv("ANDROID_KEYSTORE")) {
@@ -38,6 +40,19 @@ manifest = app / "src/main/AndroidManifest.xml"
 text = manifest.read_text()
 assert text.count('android:name=".MainActivity"') == 1
 text = text.replace('android:name=".MainActivity"', 'android:name=".MainActivity"\n            android:screenOrientation="portrait"')
+assert text.count('android:allowBackup="true"') == 1, "allowBackup not found in AndroidManifest.xml"
+text = text.replace('android:allowBackup="true"',
+                    'android:allowBackup="false"\n        android:dataExtractionRules="@xml/data_extraction_rules"')
+rules = "".join(f'        <exclude domain="{d}" path="."/>\n' for d in ("root", "file", "database", "sharedpref", "external"))
+(res / "xml").mkdir(exist_ok=True)
+(res / "xml/data_extraction_rules.xml").write_text(f"""<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+{rules}    </cloud-backup>
+    <device-transfer>
+{rules}    </device-transfer>
+</data-extraction-rules>
+""")
 NOTIFICATIONS = '<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>'
 if "android.permission.POST_NOTIFICATIONS" not in text:
     assert text.count("</manifest>") == 1
@@ -55,9 +70,14 @@ strings.write_text(text.replace("</resources>", '    <string name="capacitor_bac
 java = app / "src/main/java/app/builtbyroger/skiwithme"
 activity = java / "MainActivity.java"
 text = activity.read_text()
-assert text.count("public class MainActivity extends BridgeActivity {}") == 1, "MainActivity has changed shape"
-activity.write_text(text.replace("import com.getcapacitor.BridgeActivity;", "import android.os.Bundle;\nimport com.getcapacitor.BridgeActivity;").replace(
-    "public class MainActivity extends BridgeActivity {}", """public class MainActivity extends BridgeActivity {
+if text.count("super.onCreate(savedInstanceState);") == 1:
+    # Capacitor 9's template already has onCreate (it turns on edge-to-edge): register our plugin before it runs.
+    activity.write_text(text.replace("super.onCreate(savedInstanceState);",
+                                     "registerPlugin(TrackingNoticePlugin.class);\n        super.onCreate(savedInstanceState);"))
+else:
+    assert text.count("public class MainActivity extends BridgeActivity {}") == 1, "MainActivity has changed shape"
+    activity.write_text(text.replace("import com.getcapacitor.BridgeActivity;", "import android.os.Bundle;\nimport com.getcapacitor.BridgeActivity;").replace(
+        "public class MainActivity extends BridgeActivity {}", """public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(TrackingNoticePlugin.class);

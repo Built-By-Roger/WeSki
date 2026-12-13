@@ -3,7 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 import {
   sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, TRIAL_PER_NETWORK, TRIAL_NETWORK_DAYS, GRACE_MS, REMINDER_DAYS, trialEmail, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
 } from './accounts.js';
-import { addSummary, publicTotals, publicLiftWaits, cellBand, MAX_NET_CELLS_PER_DAY, publicReport, publicProblem } from './evidence.js';
+import { addSummary, publicTotals, publicLiftWaits, cellBand, MAX_NET_CELLS_PER_DAY, publicReport, publicProblem, buildOf, K_ANON } from './evidence.js';
 import { liveNow, LIVE_WINDOW_S, LIVE_KEEP_S } from '../src/waits.js';
 import { randomBelow } from '../src/random.js';
 import { HistoryStore } from './history.js';
@@ -12,6 +12,17 @@ import { keepResort } from './capture.js';
 import { flush } from './usage.js';
 import { addFeedbackCounts, FEEDBACK_PER_NETWORK_PER_DAY } from './calibration.js';
 import { CONFIDENCE, scoreProblems } from './confidence.js';
+import { addClientError, clientErrorsOn, NOTES_PER_NETWORK_PER_DAY, NEW_KINDS_PER_NETWORK_PER_DAY } from './clienterrors.js';
+import { loadMap } from './digest.js';
+import { inR2 } from './maps.js';
+
+export const LIVE_BUILD_TTL_MS = 3600e3;
+export const LIVE_BUILD_RETRY_MS = 300e3;
+export const NET_PER_HOUR = { weather: 600, elevation: 120, radar: 600 };
+export const GROUP_MISSES_ALL_PER_HOUR = 500;
+export const GROUP_MISSES_BEFORE_ALL = 2;
+export const MAP_HELP_PER_NETWORK_PER_DAY = K_ANON - 1;
+export const SIGN_IN_MAILS = { hour: 3, day: 6, dayAll: 30 };
 
 /** One per watched resort: 72 hours of weather history, the last good forecast and the forecast archive (see docs/FORECAST_HISTORY.md). */
 export class ForecastHistory extends DurableObject {
@@ -31,12 +42,13 @@ export class ForecastHistory extends DurableObject {
     try { return await ensembleStep(this.ctx.storage, (url, init) => fetch(url, init), now); } finally { flush(this.env, this.ctx, { force: true }); }
   }
   ensembleFor(id, now) { return ensembleRecord(this.ctx.storage, id, now); }
-  // The history keeper (issue #186) does its fetching in one more instance, '_keeper': a Durable Object call has its own
-  // allowance of CPU time and outside requests, which the scheduled job itself does not have room for.
+  // The history keeper (issue #186) does each mountain's fetching in that mountain's own instance: a Durable Object call
+  // has its own allowance of CPU time and outside requests, which the scheduled job itself does not have room for, and
+  // calls running together in one object share it (one shared '_keeper' object failed two runs in three).
   // The outside fetches it counts are written to the usage counts here: the Worker's own flush never runs in this object
   // (issue #221). Forced, since the keeper runs only every few minutes.
   async keep(id, now) {
-    try { return await keepResort(this.env, id, now); } finally { flush(this.env, this.ctx, { force: true }); }
+    try { return await keepResort(this.env, id, now, { here: this }); } finally { flush(this.env, this.ctx, { force: true }); }
   }
 }
 
@@ -55,6 +67,7 @@ export class Accounts extends DurableObject {
       CREATE TABLE IF NOT EXISTS consents (account TEXT, v TEXT, at INTEGER, PRIMARY KEY (account, v));
       CREATE TABLE IF NOT EXISTS usage (day TEXT, k TEXT, n INTEGER, PRIMARY KEY (day, k));
       CREATE TABLE IF NOT EXISTS revokes (hash TEXT PRIMARY KEY, account TEXT, expires INTEGER);
+      CREATE TABLE IF NOT EXISTS google_unconfirmed (token TEXT PRIMARY KEY, plan TEXT, until INTEGER);
     `);
     // each account's App Store token (a UUID the iPhone app attaches to purchases, so Apple's messages name the account)
     if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === 'apple_token')) this.sql.exec('ALTER TABLE accounts ADD COLUMN apple_token TEXT');
@@ -122,7 +135,8 @@ export class Accounts extends DurableObject {
    *  sign-ins with an app added to the home screen. */
   async startLogin(email, ipKey, fill) {
     email = normEmail(email);
-    if (!this.allow('mail:' + email, 5, 3600e3) || !this.allow('ip:' + ipKey, 20, 3600e3)) return null;
+    if (!this.allow('mail:' + email, SIGN_IN_MAILS.hour, 3600e3) || !this.allow(`mailday:${email}:${ipKey}`, SIGN_IN_MAILS.day, 864e5)
+      || !this.allow('mailday:' + email, SIGN_IN_MAILS.dayAll * (this.isComp(email) ? 3 : 1), 864e5) ||!this.allow('ip:' + ipKey, 20, 3600e3)) return null;
     // App Store and Google Play reviewers cannot read our emails: the one account named in the secret REVIEW_EMAIL
     // signs in with the fixed 6-digit code in the secret REVIEW_CODE (both set by the owner in Cloudflare, given to the
     // stores in the review notes). It is an ordinary free account; wrong tries are capped like any other (#265).
@@ -144,15 +158,18 @@ export class Accounts extends DurableObject {
     return !!who && normEmail(email || '') === who && /^\d{6}$/.test(code) && !this.isComp(email);
   }
 
-  /** Sign in with the code from the email: five wrong tries end that email's code. */
-  async finishCode(email, code, device) {
+  /** Sign in with the code from the email: five wrong tries end that email's code. Returns {limited: true} once the
+   *  network (netKey: a hash of it, never the address) has tried 30 codes in an hour. */
+  async finishCode(email, code, device, netKey) {
     email = normEmail(email);
+    const given = await sha256(email + ':' + String(code));
+    if (netKey && !this.allow('codenet:' + netKey, 30, 3600e3)) return { limited: true };
     const row = this.one('SELECT hash, code, tries, expires FROM logins WHERE email = ? ORDER BY expires DESC LIMIT 1', email);
     if (!row || row.expires < Date.now()) return null;
     // wrong codes are also capped per email per day (10), so guessing never pays
     const fails = this.one('SELECT n, until FROM limits WHERE k = ?', 'codefail:' + email);
     if (fails && fails.until > Date.now() && fails.n >= 10) return null;
-    if (row.code !== await sha256(email + ':' + String(code))) {
+    if (row.code !== given) {
       this.allow('codefail:' + email, 10, 864e5);
       if (row.tries + 1 >= 5) this.sql.exec('DELETE FROM logins WHERE email = ?', email);
       else this.sql.exec('UPDATE logins SET tries = tries + 1 WHERE hash = ?', row.hash);
@@ -430,6 +447,22 @@ export class Accounts extends DurableObject {
       .map((r) => ({ plan: r.plan, token: r.sub.slice(6) }));
   }
 
+  googleUnconfirmed(token, plan, until) {
+    this.sql.exec('INSERT OR REPLACE INTO google_unconfirmed VALUES (?, ?, ?)', token, plan, until);
+  }
+
+  googleConfirmDue(now = Date.now()) {
+    const expired = this.one('SELECT COUNT(*) AS n FROM google_unconfirmed WHERE until <= ?', now).n;
+    this.sql.exec('DELETE FROM google_unconfirmed WHERE until <= ?', now);
+    // 20 a day: each costs two outside requests (look-up, confirm), and the Workers Free plan allows about 50 per
+    // scheduled run, shared with the map-report digest and the other daily jobs
+    return { due: this.rows('SELECT token, plan FROM google_unconfirmed ORDER BY until LIMIT 20'), expired };
+  }
+
+  googleConfirmed(token) {
+    this.sql.exec('DELETE FROM google_unconfirmed WHERE token = ?', token);
+  }
+
   /** Website (Paddle) yearly passes that renew within REMINDER_DAYS and have no reminder yet (at most `limit`, soonest first):
    *  marks each as reminded and returns [{account, email, plan, renews, amount, currency}]. Apple and Google passes are not
    *  Paddle subscriptions ('sub_...'), so the stores' own notices cover them; passes set not to renew, owner accounts
@@ -522,23 +555,38 @@ export class ResortLog extends DurableObject {
     `);
     // columns added for #112 (older objects have the first version of the table)
     const cols = new Set([...this.sql.exec('PRAGMA table_info(reports)')].map((r) => r.name));
-    for (const [c, type] of [['dev', 'TEXT'], ['near', 'INTEGER'], ['run', 'INTEGER'], ['lat', 'REAL'], ['lon', 'REAL'], ['should', 'INTEGER'], ['scale', 'TEXT'], ['about', 'TEXT']]) {
+    for (const [c, type] of [['dev', 'TEXT'], ['near', 'INTEGER'], ['run', 'INTEGER'], ['lat', 'REAL'], ['lon', 'REAL'], ['should', 'INTEGER'], ['scale', 'TEXT'], ['about', 'TEXT'], ['build', 'TEXT']]) {
       if (!cols.has(c)) this.sql.exec(`ALTER TABLE reports ADD COLUMN ${c} ${type}`);
     }
+    if (![...this.sql.exec('PRAGMA table_info(live)')].some((r) => r.name === 'net')) this.sql.exec('ALTER TABLE live ADD COLUMN net TEXT');
   }
 
   // ---- group-code guessing (#223), on the object named GROUP_GATE only: misses per network key and hour
   /** May this network look up another group code? (Only lookups that found no group are counted.) */
   groupTry(ipKey, max, now = Date.now()) {
-    const r = [...this.sql.exec('SELECT n, until FROM limits WHERE k = ?', 'gm:' + ipKey)][0];
-    return !r || r.until < now || r.n < max;
+    const used = (k) => { const r = [...this.sql.exec('SELECT n, until FROM limits WHERE k = ?', k)][0]; return r && r.until >= now ? r.n : 0; };
+    const mine = used('gm:' + ipKey);
+    return mine < max && !(mine >= GROUP_MISSES_BEFORE_ALL && used('gm:all') >= GROUP_MISSES_ALL_PER_HOUR);
   }
 
   /** Count one lookup that found no group. */
-  groupMiss(ipKey) { this.allow('gm:' + ipKey, Number.MAX_SAFE_INTEGER, 3600e3); }
+  groupMiss(ipKey) {
+    this.allow('gm:' + ipKey, Number.MAX_SAFE_INTEGER, 3600e3);
+    this.allow('gm:all', Number.MAX_SAFE_INTEGER, 3600e3);
+  }
+
+  netAllow(what, ipKey) { return this.allow(`${what}:${ipKey}`, NET_PER_HOUR[what], 3600e3); }
 
   kvGet(k) { return [...this.sql.exec('SELECT v FROM kv WHERE k = ?', k)][0]?.v ?? null; }
   kvSet(k, v) { this.sql.exec('INSERT OR REPLACE INTO kv VALUES (?, ?)', k, String(v)); }
+
+  // ---- app error notes (#317), on the object named CLIENT_ERRORS only (worker/clienterrors.js)
+  clientError(note, hash, ipKey, now = Date.now()) {
+    if (!this.allow('ce:' + ipKey, NOTES_PER_NETWORK_PER_DAY, 86400e3)) return { error: 'too_many' };
+    return addClientError(this.sql, note, hash, now, () => this.allow('cen:' + ipKey, NEW_KINDS_PER_NETWORK_PER_DAY, 86400e3));
+  }
+
+  clientErrors(dayText) { return clientErrorsOn(this.sql, dayText); }
 
   /** "How was it?" answers as counts per local date. No identity is stored; the network key only feeds the rate limit. */
   addFeedback(f, ipKey) {
@@ -567,10 +615,10 @@ export class ResortLog extends DurableObject {
   // Each upload is stored as one row in "pending"; every few minutes they are added into the totals, which are
   // kept in 1 km bands. Few storage writes, and nothing is lost if the object is unloaded in between.
   load() {
-    const t = { runs: {}, cells: {}, days: 0, daily: {}, waits: {} };
+    const t = { runs: {}, cells: {}, days: 0, old: 0, builds: {}, daily: {}, waits: {} };
     for (const r of this.sql.exec('SELECT k, v FROM buckets')) {
       const v = JSON.parse(r.v);
-      if (r.k === 'meta') { t.runs = v.runs; t.days = v.days; } else if (r.k === 'daily') t.daily = v; else if (r.k === 'waits') t.waits = v; else Object.assign(t.cells, v);
+      if (r.k === 'meta') { t.runs = v.runs; t.days = v.days; t.old = v.old ?? v.days; t.builds = v.builds || {}; } else if (r.k === 'daily') t.daily = v; else if (r.k === 'waits') t.waits = v; else Object.assign(t.cells, v);
     }
     return t;
   }
@@ -578,12 +626,12 @@ export class ResortLog extends DurableObject {
   pendingRows() {
     return [...this.sql.exec('SELECT id, v FROM pending ORDER BY id')].map((r) => {
       const v = JSON.parse(r.v);
-      return { id: r.id, s: { runs: new Set(v.runs), cells: new Set(v.cells), day: v.day, on: v.on ?? null, waits: v.waits || [] } };
+      return { id: r.id, s: { build: v.build || '', runs: new Set(v.runs), cells: new Set(v.cells), day: v.day, on: v.on ?? null, waits: v.waits || [] } };
     });
   }
 
   async addDay(s, ipKey) {
-    if (!this.allow('ip:' + ipKey, 30, 86400e3)) return { error: 'too_many' };
+    if (!this.allow('ip:' + ipKey, MAP_HELP_PER_NETWORK_PER_DAY, 86400e3)) return { error: 'too_many' };
     // squares one network may add per day (#224): beyond the budget the upload keeps its runs and day, not its squares
     if (s.cells.size) {
       const used = Number([...this.sql.exec('SELECT n FROM limits WHERE k = ? AND until >= ?', 'cells:' + ipKey, Date.now())][0]?.n || 0);
@@ -597,16 +645,48 @@ export class ResortLog extends DurableObject {
     this.sql.exec('DELETE FROM seen WHERE at < ?', Date.now() - 3 * 86400e3);
     if ([...this.sql.exec('SELECT key FROM seen WHERE key = ?', s.key)].length) return { ok: true, duplicate: true };
     this.sql.exec('INSERT INTO seen VALUES (?, ?)', s.key, Date.now());
-    this.sql.exec('INSERT INTO pending (v) VALUES (?)', JSON.stringify({ runs: [...s.runs], cells: [...s.cells], day: s.day, on: s.on ?? null, waits: s.waits?.length ? s.waits : undefined }));
+    await this.liveBuild(s.resort);
+    this.sql.exec('INSERT INTO pending (v) VALUES (?)', JSON.stringify({ build: s.build || undefined, runs: [...s.runs], cells: [...s.cells], day: s.day, on: s.on ?? null, waits: s.waits?.length ? s.waits : undefined }));
     if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(Date.now() + 5 * 60e3);
     return { ok: true };
   }
 
+  /** The live map's build stamp ('' for a map without one), from R2 or, for a map not in R2, the served file. Asked at
+   *  most once an hour (every LIVE_BUILD_RETRY_MS after a failed read, keeping the last stamp); an R2 file is read again
+   *  only when its etag has changed. */
+  async liveBuild(id, now = Date.now()) {
+    const c = JSON.parse(this.kvGet('liveBuild') || '{}');
+    if (now - (c.at || 0) < (c.failed ? LIVE_BUILD_RETRY_MS : LIVE_BUILD_TTL_MS)) return c.build || '';
+    const r2 = inR2(id) && this.env?.MAPS;
+    let etag = '', build = null, why = 'map not read';
+    try {
+      const head = r2 ? await this.env.MAPS.head(`data/${id}/resort.json`) : null;
+      etag = head?.etag || '';
+      if (r2 && !head) build = '';
+      else if (etag && etag === c.etag) build = c.build || '';
+      else {
+        const map = await loadMap(this.env, id);
+        if (map) build = buildOf(map);
+      }
+    } catch (e) {
+      why = e?.message || e;
+    }
+    if (build == null) {
+      console.error('live map build not read', id, why);
+      this.kvSet('liveBuild', JSON.stringify({ ...c, at: now, failed: true }));
+      return c.build || '';
+    }
+    this.kvSet('liveBuild', JSON.stringify({ at: now, etag, build }));
+    return build;
+  }
+
+  cachedBuild() { return JSON.parse(this.kvGet('liveBuild') || '{}').build || ''; }
+
   async alarm() {
-    const t = this.load(), rows = this.pendingRows(), bands = new Set();
+    const t = this.load(), rows = this.pendingRows(), bands = new Set(), live = this.cachedBuild();
     const band = cellBand;
-    for (const { s } of rows) { addSummary(t, s); for (const c of s.cells) bands.add(band(c)); }
-    this.sql.exec('INSERT OR REPLACE INTO buckets VALUES (?, ?)', 'meta', JSON.stringify({ runs: t.runs, days: t.days }));
+    for (const { s } of rows) { addSummary(t, s, live); for (const c of s.cells) bands.add(band(c)); }
+    this.sql.exec('INSERT OR REPLACE INTO buckets VALUES (?, ?)', 'meta', JSON.stringify({ runs: t.runs, days: t.days, old: t.old, builds: t.builds }));
     // per-day totals for the on-map share (#112): small (one row of three numbers per day), rewritten whole
     this.sql.exec('INSERT OR REPLACE INTO buckets VALUES (?, ?)', 'daily', JSON.stringify(t.daily));
     // usual lift waits: counts per lift and hour (src/waits.js), small, rewritten whole
@@ -619,9 +699,9 @@ export class ResortLog extends DurableObject {
     if (rows.length) this.sql.exec('DELETE FROM pending WHERE id <= ?', rows[rows.length - 1].id);
   }
 
-  heat() {
+  heat(live = this.cachedBuild()) {
     const t = this.load();
-    for (const { s } of this.pendingRows()) addSummary(t, s);
+    for (const { s } of this.pendingRows()) addSummary(t, s, live);
     return publicTotals(t);
   }
 
@@ -629,7 +709,7 @@ export class ResortLog extends DurableObject {
   liftWaits(now = Date.now()) {
     const t = this.load();
     for (const { s } of this.pendingRows()) addSummary(t, s);
-    const rows = [...this.sql.exec('SELECT at, k, min, key FROM live WHERE at >= ?', now - LIVE_WINDOW_S * 1000)];
+    const rows = [...this.sql.exec('SELECT at, k, min, key, net FROM live WHERE at >= ?', now - LIVE_WINDOW_S * 1000)];
     return { ...publicLiftWaits(t), now: liveNow(rows, now) };
   }
 
@@ -638,15 +718,15 @@ export class ResortLog extends DurableObject {
     if (!this.allow('live:' + ipKey, 120, 86400e3)) return { error: 'too_many' };
     this.sql.exec('DELETE FROM live WHERE at < ?', now - LIVE_KEEP_S * 1000);
     if ([...this.sql.exec('SELECT at FROM live WHERE key = ? AND k = ? AND at >= ?', row.key, row.k, now - 240e3)].length) return { ok: true, duplicate: true };
-    this.sql.exec('INSERT INTO live VALUES (?, ?, ?, ?)', now, row.k, row.min, row.key);
+    this.sql.exec('INSERT INTO live (at, k, min, key, net) VALUES (?, ?, ?, ?, ?)', now, row.k, row.min, row.key, ipKey);
     return { ok: true };
   }
 
   /** `r.dev` must already be the per-mountain hash of the phone's install id (see worker/index.js), or ''. */
   addReport(r, ipKey) {
     if (!this.allow('rep:' + ipKey, 10, 86400e3)) return { error: 'too_many' };
-    this.sql.exec('INSERT INTO reports (at, kind, x, y, ref, name, text, dev, near, run, lat, lon, should, scale, about) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      r.at, r.kind, r.x, r.y, r.ref, r.name, r.text, r.dev || null, r.near ?? null, r.run ?? null, r.lat ?? null, r.lon ?? null, r.should ?? null, r.scale ?? null, r.about ?? null);
+    this.sql.exec('INSERT INTO reports (at, kind, x, y, ref, name, text, dev, near, run, lat, lon, should, scale, about, build) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      r.at, r.kind, r.x, r.y, r.ref, r.name, r.text, r.dev || null, r.near ?? null, r.run ?? null, r.lat ?? null, r.lon ?? null, r.should ?? null, r.scale ?? null, r.about ?? null, r.build || null);
     return { ok: true };
   }
 
@@ -659,26 +739,27 @@ export class ResortLog extends DurableObject {
   /** Reports young enough to count towards a confidence score, with the fields scoring needs (kept inside the server).
    *  The newest 5,000 when there are more (scoring sorts them by time itself). */
   scoringReports(now) {
-    return [...this.sql.exec('SELECT id, at, kind, x, y, ref, name, text, status, dev, near, run, lat, lon, should, scale, about FROM reports WHERE at >= ? ORDER BY id DESC LIMIT 5000',
+    return [...this.sql.exec('SELECT id, at, kind, x, y, ref, name, text, status, dev, near, run, lat, lon, should, scale, about, build FROM reports WHERE at >= ? ORDER BY id DESC LIMIT 5000',
       now - CONFIDENCE.fadeDays * 86400e3)];
   }
 
   /** The scored problem list (worker/confidence.js). Public: counts and reasons only, nothing that identifies a phone. */
-  problems(now = Date.now(), exact = false) {
-    const heat = this.heat();
-    const problems = scoreProblems(this.scoringReports(now), heat, now);
+  async problems(id, now = Date.now(), exact = false) {
+    const live = await this.liveBuild(id, now);
+    const heat = this.heat(live);
+    const problems = scoreProblems(this.scoringReports(now), heat, now, live);
     // public: place to about 20 m and the newest report's time to the day; the daily email asks for the exact values
     return { days: heat.days, k: heat.k, confidence: CONFIDENCE, problems: exact ? problems : problems.map(publicProblem) };
   }
 
   // ---- daily digest (worker/digest.js). On a mountain's object: the reports not yet emailed.
-  digestPart(now = Date.now()) {
+  async digestPart(now = Date.now(), id = '') {
     const sent = Number(this.kvGet('digestSent') || 0);
     // the first digest for a mountain sends only the last two days, not every report made before the email existed
     const since = this.kvGet('digestSent') == null ? now - 2 * 86400e3 : 0;
     const reports = [...this.sql.exec('SELECT id, at, kind, x, y, ref, name, text, near, run, lat, lon, should, scale, about FROM reports WHERE id > ? AND at >= ? ORDER BY id', sent, since)];
+    const p = await this.problems(id, now, true);
     const heat = this.heat();
-    const p = this.problems(now, true);
     // heat: the public map-help counts (only what K_ANON or more ski days reached), for the email's map-help part
     return { reports, problems: p.problems, days: p.days, heat, maxId: reports.length ? reports[reports.length - 1].id : sent };
   }

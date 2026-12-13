@@ -22,4 +22,24 @@ describe('deploy configuration', () => {
     expect(live.name).toBe('skiwithme');
     expect(local.name).not.toBe(live.name);
   });
+
+  it('both configs carry the same stores, migrations, schedules and settings (#327)', () => {
+    for (const key of ['main', 'compatibility_date', 'durable_objects', 'migrations', 'triggers']) expect(local[key], key).toEqual(live[key]);
+    expect(Object.keys(local.vars).sort()).toEqual(Object.keys(live.vars).sort());
+  });
+
+  it('every store in the configs is a class the Worker exports, and every exported store is configured', () => {
+    const src = readFileSync('worker/index.js', 'utf8');
+    const exported = [...src.matchAll(/^export class (\w+) extends DurableObject/gm)].map((m) => m[1])
+      .concat(...[...src.matchAll(/^export \{([^}]+)\} from '\.\/stores\.js'/gm)].map((m) => m[1].split(',').map((s) => s.trim())));
+    const bound = live.durable_objects.bindings.map((b) => b.class_name);
+    const migrated = live.migrations.flatMap((m) => m.new_sqlite_classes || []);
+    expect(bound.sort()).toEqual([...exported].sort());
+    expect(migrated.sort()).toEqual([...exported].sort());
+  });
+
+  it('the daily report time matches the schedule', async () => {
+    const { DIGEST_CRON } = await import('../worker/digest.js');
+    expect(live.triggers.crons).toContain(DIGEST_CRON);
+  });
 });

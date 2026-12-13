@@ -14,7 +14,9 @@ reaches the live site, and anyone can see where the work stands.
 3. **Branch.** One branch per issue, started from the tip of `main`, named
    `claude/<issue number>-<short name>` (for example `claude/2-forecast-scoring`). If a Claude Code session is given
    its own branch name, use that and mention the issue number in commits. Comment the branch name on the issue.
-4. **Build and test locally.** `node tools/maps_r2.mjs pull --all`, then `npm test` before every push. Look at screen
+4. **Build and test locally.** `node tools/maps_r2.mjs pull --all`, then `npm test` before every push. Without the
+   maps only Jay Peak is tested: on your own machine the tests then print "maps not downloaded" and carry on; in the
+   checks and the deploy they fail (`WESKI_NO_MAPS=1` turns that failure back into the notice, on purpose). Look at screen
    changes in a browser at phone width and desktop width. Keep to the issue's scope; small, focused changes in shared
    files (`src/main.js`, `index.html`, `src/styles.css`, the language files).
 5. **Pull request.** Open a pull request into `main` with "Closes #N" and the template
@@ -22,7 +24,12 @@ reaches the live site, and anyone can see where the work stands.
 6. **Checks.** The "Checks" workflow runs on every pull request, whatever branch it targets, and must pass. It runs the
    tests and the build, a bug-finding code check (`npm run lint`), a syntax check of the Python tools, a dry run of the
    Worker deploy, and a browser smoke test (`npm run smoke`: opens Jay Peak in headless Chrome). Run `npm run lint` and
-   `npm run smoke` yourself before pushing. A separate weekly "Security audit" workflow warns about known problems in
+   `npm run smoke` yourself before pushing. The check fails when the maps cannot be downloaded, so green always means
+   every mountain was tested (pull requests from forks and from Dependabot get no secrets: there the maps are skipped
+   with a notice). The downloaded maps are kept between runs (GitHub's cache, saved by the deploy on `main`), and
+   `pull --all` downloads again only the mountains whose files in R2 changed since (each folder's `r2.etags.json`
+   records what was downloaded; on your own machine a map you built or changed is never overwritten). Pull-request jobs only see the read-only map token `CLOUDFLARE_R2_READ_TOKEN`, never the deploy
+   token or the Android upload key. The "Deploy" workflow repeats the code check and the smoke test before it deploys. A separate weekly "Security audit" workflow warns about known problems in
    the app's libraries; it does not block pull requests.
 7. **Review.** The other person reviews: Zach reviews Connor's pull requests and Connor reviews Zach's. A Claude review
    can help, but a person approves. Address comments by pushing more commits to the same branch.
@@ -59,7 +66,7 @@ reaches the live site, and anyone can see where the work stands.
   token that may write secrets (`SECRETS_ADMIN_TOKEN`). A lost key is reset by Google from the Play Console.
 - Not there yet: nothing is sent to Google Play (needs the Play developer account and an upload key in the secrets
   `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`; with them the
-  workflow also makes the Play Store file `SkiWithMe-play.aab`).
+  workflow also makes the Play Store file `SkiWithMe-play.aab`, on `main` only: a pull request never gets the key).
 - Passes in the Android app are bought through Google Play (built 2026-12-01, never tried on a phone): see "Google Play
   purchases" in `docs/PAID_TIER.md` and the owner's steps in `docs/STORE_RELEASE.md`.
 - The check `android-prepare` fails when `ios-beta/prepare.mjs --android` no longer matches `src/`, as `ios-prepare` does.

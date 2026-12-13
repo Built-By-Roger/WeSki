@@ -43,7 +43,7 @@ export function daySummary(P, { trailOf, inBounds, near = [] }, runs, cells, onC
   }
 }
 
-/** The body POSTed to /api/contrib: no time, no order, no identity; `on` is a count only. */
-export function contribBody(resort, key, day, runs, cells, onCells) {
-  return { resort, key, day, runs: [...runs].slice(0, 400), cells: [...cells].slice(0, 6000).map((c) => c.split(',').map(Number)), on: Math.min(onCells.size, 20000) };
+/** The body POSTed to /api/contrib: no time, no order, no identity; `on` is a count only; `build` is the map's stamp (its run numbers change at a rebuild). */
+export function contribBody(resort, key, day, runs, cells, onCells, build) {
+  return { resort, key, day, build, runs: [...runs].slice(0, 400), cells: [...cells].slice(0, 6000).map((c) => c.split(',').map(Number)), on: Math.min(onCells.size, 20000) };
 }

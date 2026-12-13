@@ -18,3 +18,8 @@ patched; the fix reaches people through the next update.
 ## What to expect
 
 We aim to reply within a week, and will tell you when it is fixed.
+
+## How the site protects itself
+
+The security headers every page is sent with (what the browser may load, no framing by other sites, https only) are
+described in `docs/SECURITY_HEADERS.md`.

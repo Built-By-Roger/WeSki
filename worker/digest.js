@@ -15,7 +15,8 @@ import { KIND_NAMES, ratingName } from './confidence.js';
 import { findGaps, placeText } from './mapgaps.js';
 import { suggestFixes, photoSource } from './mapfixes.js';
 import { inR2 } from './maps.js';
-import { K_ANON } from './evidence.js';
+import { K_ANON, hasRunCounts } from './evidence.js';
+import { CLIENT_ERRORS, KEEP_DAYS as ERROR_KEEP_DAYS } from './clienterrors.js';
 import places from '../public/data/index.json';
 
 export const DIGEST_INDEX = '_digest';
@@ -26,6 +27,7 @@ export const MAX_REPORTS_PER_MOUNTAIN = 40;
 export const MAX_PROBLEMS_PER_MOUNTAIN = 10;
 export const MAX_PLACES_PER_MOUNTAIN = 3;     // "Places people keep leaving the map": the top few lines
 export const MAX_FIXES_PER_MOUNTAIN = 5;      // "Suggested fixes": the top few (safe ones first)
+export const MAX_APP_ERRORS = 10;             // "App errors yesterday": the most frequent few
 
 const NAMES = new Map(places.map((p) => [p.id, p.name]));
 const REGIONS = new Map(places.map((p) => [p.id, p.region]));
@@ -97,20 +99,53 @@ function mapHelpLines(p, L) {
   }
 }
 
+const countList = (o) => Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k, n]) => `${k} (${n})`).join(', ');
+
+/**
+ * "App errors yesterday" (#317): the error notes phones sent on `dayText`, as grouped by clientErrorsOn
+ * (worker/clienterrors.js), most frequent first. Adds nothing when there were none.
+ */
+export function appErrorLines(errors, dayText, L) {
+  if (!errors?.length) return;
+  const total = errors.reduce((s, e) => s + e.n, 0);
+  L.push('');
+  L.push(`== App errors yesterday (${dayText}): ${plural(total, 'note')}, ${plural(errors.length, 'different error')} ==`);
+  L.push(`Sent by the app when something broke on a phone: the error, the screen, the app version and the mountain only (kept ${ERROR_KEEP_DAYS} days).`);
+  for (const e of errors.slice(0, MAX_APP_ERRORS)) {
+    L.push(`- ${e.n}x ${e.kind}: ${oneLine(e.msg)}`);
+    L.push(`    versions: ${countList(e.versions)}; ${countList(e.apps)}`);
+    const where = [e.screen && `screen ${e.screen}`, e.resort && `mountain ${resortName(e.resort)} (${e.resort})`].filter(Boolean).join(', ');
+    if (where) L.push(`    last seen on: ${where}`);
+    for (const line of (e.stack || []).slice(0, 3)) L.push(`    ${oneLine(line)}`);
+  }
+  if (errors.length > MAX_APP_ERRORS) {
+    const rest = errors.slice(MAX_APP_ERRORS);
+    L.push(`  ...and ${plural(rest.length, 'more error')} (${plural(rest.reduce((s, e) => s + e.n, 0), 'note')})`);
+  }
+}
+
 /**
  * The email for one day. `parts`: [{resort, reports: [new reports, oldest first], problems: [scored, see confidence.js],
  * days (map-help ski days at the mountain), mapHelp (mapHelpPart, optional)}]. Returns {subject, text}, or null when
  * there is nothing new. `failed`: mountains that could not be read today (named at the end; they are tried again tomorrow).
+ * `appErrors`: yesterday's app error notes (appErrorLines), listed after the mountains.
  */
-export function buildDigest(parts, now = Date.now(), failed = []) {
+export function buildDigest(parts, now = Date.now(), failed = [], appErrors = []) {
   const withNew = parts.filter((p) => p.reports?.length);
   const helpOnly = parts.filter((p) => !p.reports?.length && (p.mapHelp?.share?.yesterday || p.mapHelp?.places.length || p.mapHelp?.fixes.length));
-  if (!withNew.length && !helpOnly.length) return null;
+  const errors = appErrors || [];
+  if (!withNew.length && !helpOnly.length && !errors.length) return null;
   const total = withNew.reduce((s, p) => s + p.reports.length, 0);
   const subject = withNew.length
     ? `SkiWithMe map reports: ${plural(total, 'new report')} at ${plural(withNew.length, 'mountain')} (${day(now)})`
-    : `SkiWithMe map help: ${plural(helpOnly.length, 'mountain')} (${day(now)})`;
+    : helpOnly.length ? `SkiWithMe map help: ${plural(helpOnly.length, 'mountain')} (${day(now)})`
+      : `SkiWithMe app errors: ${plural(errors.reduce((s, e) => s + e.n, 0), 'note')} (${day(now)})`;
   const L = [];
+  if (!withNew.length && !helpOnly.length) {
+    L.push('No new map-mistake reports or map help today; app errors below.');
+    appErrorLines(errors, day(now - 86400e3), L);
+    return finish(L, subject, failed);
+  }
   L.push(withNew.length ? `${plural(total, 'new map-mistake report')} since the last digest.` : 'No new map-mistake reports today; map help from skiers below.');
   L.push('');
   L.push('Confidence says how sure we are that a problem is real: low, medium or high. It counts separate phones that');
@@ -172,13 +207,18 @@ export function buildDigest(parts, now = Date.now(), failed = []) {
     L.push(`Open the mountain in the app: ${appLink(p.resort)}`);
     mapHelpLines(p, L);
   }
+  appErrorLines(errors, day(now - 86400e3), L);
+  return finish(L, subject, failed);
+}
+
+function finish(L, subject, failed) {
   if (failed.length) {
     L.push('');
     L.push(`Could not be read today (tried again tomorrow; see the Worker's logs): ${failed.map((id) => `${resortName(id)} (${id})`).join(', ')}`);
   }
   L.push('');
   L.push('--');
-  L.push('Sent once a day by the SkiWithMe Worker, only on days with new reports or map help. Reports are anonymous public');
+  L.push('Sent once a day by the SkiWithMe Worker, only on days with new reports, map help or app errors. Reports are anonymous public');
   L.push('notes; map help is counts only. How this works: docs/MAP_REPORTS.md in the repository.');
   return { subject, text: L.join('\n') + '\n' };
 }
@@ -235,16 +275,22 @@ export async function runDigest(env, log, now = Date.now(), send = sendMail, get
   const unknown = state.resorts.filter((id) => !isKnownResort(id));
   const known = state.resorts.filter(isKnownResort).slice(0, DIGEST_MAX_MOUNTAINS);
   if (unknown.length) await index.digestDone(unknown, null, now);
-  if (!known.length) { await index.digestRelease(); return { sent: false, why: 'nothing new' }; }
+  // yesterday's app error notes (#317); a store that cannot be read never stops the email
+  let appErrors = [];
+  try {
+    const store = log(env, CLIENT_ERRORS);
+    if (store?.clientErrors) appErrors = (await store.clientErrors(day(now - 86400e3))) || [];
+  } catch (e) { console.error('report digest: app errors skipped', e?.message || e); }
+  if (!known.length && !appErrors.length) { await index.digestRelease(); return { sent: false, why: 'nothing new' }; }
   const parts = [], failed = [];
   for (const id of known) {
     // one mountain that cannot be read (a store error, a bug in scoring) is skipped and stays due for tomorrow;
     // it must never stop the email for every other mountain (#211)
     try {
-      const part = { resort: id, ...(await log(env, id).digestPart(now)) };
+      const part = { resort: id, ...(await log(env, id).digestPart(now, id)) };
       const h = part.heat;
       // the map is needed only when map help has published something there
-      const map = h && (Object.keys(h.cells || {}).length || Object.keys(h.runs || {}).length) ? await getMap(env, id) : null;
+      const map = h && (Object.keys(h.cells || {}).length || hasRunCounts(h)) ? await getMap(env, id) : null;
       part.mapHelp = mapHelpPart(id, h, map, part.problems, now);
       delete part.heat;
       parts.push(part);
@@ -254,10 +300,10 @@ export async function runDigest(env, log, now = Date.now(), send = sendMail, get
     }
   }
   const done = known.filter((id) => !failed.includes(id));
-  const mail = buildDigest(parts, now, failed);
+  const mail = buildDigest(parts, now, failed, appErrors);
   if (!mail) { if (done.length) await index.digestDone(done, null, now); await index.digestRelease(); return { sent: false, why: 'nothing new', failed }; }
   try { await send(env, cfg, mail, now); } catch (e) { await index.digestRelease(); throw e; }
   for (const p of parts) if (p.reports.length) await log(env, p.resort).digestSent(p.maxId);
   await index.digestDone(done, day(now), now);
-  return { sent: true, mountains: parts.filter((p) => p.reports.length).length, reports: parts.reduce((s, p) => s + p.reports.length, 0), mapHelp: parts.filter((p) => p.mapHelp).length, failed };
+  return { sent: true, mountains: parts.filter((p) => p.reports.length).length, reports: parts.reduce((s, p) => s + p.reports.length, 0), mapHelp: parts.filter((p) => p.mapHelp).length, appErrors: appErrors.length, failed };
 }
