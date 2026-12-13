@@ -480,6 +480,35 @@
     "label": "Ambulance",
     "tel": "107"
    }
+  ],
+  "HR": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   },
+   {
+    "phone": "194",
+    "label": "Ambulance",
+    "tel": "194"
+   }
+  ],
+  "LI": [
+   {
+    "phone": "144",
+    "label": "Ambulance",
+    "tel": "144"
+   },
+   {
+    "phone": "117",
+    "label": "Police",
+    "tel": "117"
+   },
+   {
+    "phone": "118",
+    "label": "Fire",
+    "tel": "118"
+   }
   ]
  },
  "resorts": {
