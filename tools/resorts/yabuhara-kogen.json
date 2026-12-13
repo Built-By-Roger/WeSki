@@ -1,0 +1,41 @@
+{
+ "id": "yabuhara-kogen",
+ "name": "やぶはら高原 スキー場, Yabuhara Kogen",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201230108",
+ "include_ways": [
+  453536380,
+  453536381,
+  453536382,
+  453536383,
+  453536384,
+  453536385
+ ],
+ "osm_bbox": [
+  137.7183,
+  35.9465,
+  137.7454,
+  35.969
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "24d16f2fe771e74cfee8cafc7791b28db92eb557",
+  "cc": "JP",
+  "runs": 17,
+  "lifts": 6,
+  "rated": 0.941,
+  "skimap": "1681",
+  "web": "https://www.yabuhara-kogen.jp/"
+ },
+ "area_name": "やぶはら高原 スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

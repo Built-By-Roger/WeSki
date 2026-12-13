@@ -1,0 +1,58 @@
+{
+ "id": "hintertuxer-gletscher",
+ "name": "Hintertuxer Gletscher",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/539199305",
+ "include_ways": [
+  4388461,
+  4388462,
+  4388465,
+  4388468,
+  4388469,
+  4388470,
+  4388471,
+  4388472,
+  4388475,
+  4388476,
+  4388477,
+  4388478,
+  4388479,
+  29219135,
+  48242821,
+  89838103,
+  107406252,
+  390185349,
+  444748764,
+  777171487,
+  1054061897,
+  1458666414,
+  1536770200
+ ],
+ "osm_bbox": [
+  11.6389,
+  47.0457,
+  11.6956,
+  47.1287
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fd2502303c53c45c2a6c5dd332f5105bb3c95179",
+  "cc": "AT",
+  "runs": 100,
+  "lifts": 23,
+  "rated": 0.94,
+  "skimap": "644",
+  "web": "https://www.hintertuxergletscher.at"
+ },
+ "area_name": "Hintertuxer Gletscher",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

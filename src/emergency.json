@@ -480,35 +480,6 @@
     "label": "Ambulance",
     "tel": "107"
    }
-  ],
-  "HR": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   },
-   {
-    "phone": "194",
-    "label": "Ambulance",
-    "tel": "194"
-   }
-  ],
-  "LI": [
-   {
-    "phone": "144",
-    "label": "Ambulance",
-    "tel": "144"
-   },
-   {
-    "phone": "117",
-    "label": "Police",
-    "tel": "117"
-   },
-   {
-    "phone": "118",
-    "label": "Fire",
-    "tel": "118"
-   }
   ]
  },
  "resorts": {
@@ -532,10 +503,6 @@
   "afton-alps": {
    "country": "US",
    "checked": "2026-11-23"
-  },
-  "al-skisenter": {
-   "country": "NO",
-   "checked": "2026-12-13"
   },
   "aletsch-arena": {
    "country": "CH",
@@ -586,10 +553,6 @@
   "angel-fire": {
    "country": "US",
    "checked": "2026-11-24"
-  },
-  "annaboda-storstenshojde": {
-   "country": "SE",
-   "checked": "2026-12-13"
   },
   "antelope-butte": {
    "country": "US",
@@ -739,10 +702,6 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
-  "beitostlen-skisenter": {
-   "country": "NO",
-   "checked": "2026-12-13"
-  },
   "belle-neige": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -802,6 +761,10 @@
   },
   "bittersweet": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "biwako-valley": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "bjornrike": {
@@ -1333,16 +1296,16 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
-  "gala-alpinsenter": {
-   "country": "NO",
-   "checked": "2026-12-13"
-  },
   "gala-yuzawa-snow": {
    "country": "JP",
    "checked": "2026-12-13"
   },
   "galibier-thabor": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "galtur": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "garceau": {
@@ -1442,6 +1405,10 @@
    "source": "https://skiheavenly.com/explore-the-resort/about-the-resort/guest-services",
    "checked": "2026-11-23"
   },
+  "hemsedal-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "hickory-center": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1468,6 +1435,10 @@
   },
   "hilltop": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "hintertuxer-gletscher": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "hochzillertal-hochfugen": {
@@ -2072,10 +2043,6 @@
    "country": "US",
    "checked": "2026-12-13"
   },
-  "mount-racey": {
-   "country": "JP",
-   "checked": "2026-12-13"
-  },
   "mount-rose-tahoe": {
    "country": "US",
    "checked": "2026-11-23"
@@ -2197,6 +2164,10 @@
    "country": "KR",
    "checked": "2026-12-13"
   },
+  "myoko-suginohara": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "mystery-mountain-winter-park": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2266,6 +2237,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "oguna-hotaka": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "okemo": {
    "country": "US",
    "phone": "802-228-1498",
@@ -2294,6 +2269,10 @@
    "label": "Pajarito Ski Patrol",
    "source": "https://skimap.org/skimaps/view/45703",
    "checked": "2026-11-23"
+  },
+  "palcall-tsumagoi-hotel": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "palisades-tahoe": {
    "country": "US",
@@ -2329,10 +2308,6 @@
    "label": "Park City Mountain Patrol",
    "source": "https://www.parkcitymountain.com/Footer/ContactUs",
    "checked": "2026-11-23"
-  },
-  "paseky-nad-jizerou": {
-   "country": "CZ",
-   "checked": "2026-12-13"
   },
   "pass-powderkeg": {
    "country": "CA",
@@ -2451,6 +2426,14 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "pralognan-la-vanoise": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "praz-de-lys-sommand": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "prince-hotels-and-resorts-karuizawa": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2474,10 +2457,6 @@
    "label": "Ragged Mountain on-site incident line",
    "source": "https://www.raggedmountainresort.com/winter-sports-safety-act/",
    "checked": "2026-11-23"
-  },
-  "ramundberget": {
-   "country": "SE",
-   "checked": "2026-12-13"
   },
   "red-lodge-mountain": {
    "country": "US",
@@ -2514,10 +2493,6 @@
    "label": "Revelstoke Ski Patrol",
    "source": "https://skimap.org/skimaps/view/39313",
    "checked": "2026-11-23"
-  },
-  "riksgransen": {
-   "country": "NO",
-   "checked": "2026-12-13"
   },
   "rotarun": {
    "country": "US",
@@ -2616,16 +2591,16 @@
    "source": "https://skimap.org/skimaps/view/41939",
    "checked": "2026-11-23"
   },
-  "severni-svahy": {
-   "country": "CZ",
-   "checked": "2026-12-13"
-  },
   "shames-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
   },
   "shawnee-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "shiga-kogen-kumanoyu": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "shiga-kogen-yokoteyama": {
@@ -2815,6 +2790,10 @@
   },
   "songhua-lake": {
    "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "sonnenkopf": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "spirit-mountain": {
@@ -3134,8 +3113,16 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "vercorin": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "veterans-memorial": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "vivaldi-park-skiworld": {
+   "country": "KR",
    "checked": "2026-12-13"
   },
   "vradal-panorama": {
@@ -3302,6 +3289,10 @@
   },
   "woodward": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "yabuhara-kogen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "yawgoo-valley": {
