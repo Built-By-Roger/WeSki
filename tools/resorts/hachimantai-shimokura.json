@@ -1,0 +1,38 @@
+{
+ "id": "hachimantai-shimokura",
+ "name": "八幡平リゾート, Hachimantai Resort Shimokura Ski area",
+ "region": "Iwate Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/960915602",
+ "include_ways": [
+  613656066,
+  613656067,
+  613656068
+ ],
+ "osm_bbox": [
+  140.927,
+  39.8903,
+  140.9617,
+  39.9039
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "ea3fb66e764c2538ad01b48188a24d58a9cc3eb0",
+  "cc": "JP",
+  "runs": 10,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1354",
+  "web": "https://www.hachimantai.co.jp"
+ },
+ "area_name": "八幡平リゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

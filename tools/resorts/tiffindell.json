@@ -1,0 +1,41 @@
+{
+ "id": "tiffindell",
+ "name": "Tiffindell",
+ "region": "Eastern Cape, ZA",
+ "tz": "Africa/Johannesburg",
+ "auto": true,
+ "area_osm": "way/608655628",
+ "include_ways": [
+  23907055,
+  1154396444,
+  1154396447,
+  1154396448,
+  1154396449,
+  1154396462
+ ],
+ "osm_bbox": [
+  27.9224,
+  -30.6565,
+  27.9306,
+  -30.6444
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f6fda7ad6b600d199dc26b0846a541e4103e7629",
+  "cc": "ZA",
+  "runs": 11,
+  "lifts": 6,
+  "rated": 0.636,
+  "skimap": "1120",
+  "web": "https://tiffindell.co.za/"
+ },
+ "area_name": "Tiffindell",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

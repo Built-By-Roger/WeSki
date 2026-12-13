@@ -1,0 +1,35 @@
+{
+ "id": "agnasbacken",
+ "name": "Agnasbacken",
+ "region": "Vasterbotten County, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "include_ways": [
+  260995880,
+  260995881,
+  260995882
+ ],
+ "osm_bbox": [
+  19.2472,
+  63.834,
+  19.2712,
+  63.8466
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ca8cb11f500c98bf2a21337972deaf07044646a2",
+  "cc": "SE",
+  "runs": 11,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "14354",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
