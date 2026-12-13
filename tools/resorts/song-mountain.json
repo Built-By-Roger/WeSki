@@ -1,0 +1,36 @@
+{
+ "id": "song-mountain",
+ "name": "Song Mountain",
+ "region": "New York, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/691521200",
+ "include_ways": [
+  245329758,
+  245329761,
+  256606272,
+  256606273
+ ],
+ "osm_bbox": [
+  -76.1724,
+  42.7639,
+  -76.151,
+  42.7777
+ ],
+ "openskimap": {
+  "id": "fa2eed8414df38d62dc3e7922c5747a79249bb4e",
+  "cc": "US",
+  "runs": 26,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "308",
+  "web": "https://www.skicny.com/"
+ },
+ "area_name": "Song Mountain Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "mount-pleasant-of-edinboro",
+ "name": "Mount Pleasant of Edinboro",
+ "region": "Pennsylvania, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/860101380",
+ "include_ways": [
+  1024906836,
+  1125907284,
+  1125907285,
+  1125907286
+ ],
+ "osm_bbox": [
+  -80.0837,
+  41.8469,
+  -80.0663,
+  41.8552
+ ],
+ "openskimap": {
+  "id": "799d4b137a1bf1c3453a52674289932850537347",
+  "cc": "US",
+  "runs": 17,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "245",
+  "web": "https://www.skimountpleasant.com/"
+ },
+ "area_name": "Mount Pleasant of Edinboro",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tube Tow"
+ ],
+ "isolated_notes": {
+  "Tube Tow": "rule: tubing or sledding lift"
+ }
+}
