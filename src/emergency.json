@@ -625,6 +625,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "3-5-3-5-pigadia": {
+   "country": "GR",
+   "checked": "2026-12-13"
+  },
   "365-imajo-365": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -1470,8 +1474,16 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "edelweis": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "edelweiss": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "edsasdalen": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "eldora": {
@@ -1514,6 +1526,10 @@
    "country": "AU",
    "checked": "2026-12-13"
   },
+  "fanpark-bobrovy-log": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "fellhorn-kanzelwand": {
    "country": "DE",
    "checked": "2026-12-13"
@@ -1525,6 +1541,10 @@
    "label": "Fernie Patrol / Dispatch",
    "source": "https://skimap.org/skimaps/view/41906",
    "checked": "2026-11-24"
+  },
+  "fjatervalen": {
+   "country": "SE",
+   "checked": "2026-12-13"
   },
   "foret-blanche-vars-risoul": {
    "country": "FR",
@@ -1558,6 +1578,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "geihoku-kokusai": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "geilo-viken-5acf20": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -1585,6 +1609,10 @@
   "grand-targhee": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "grandeco-snow": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "grandvalira": {
    "country": "AD",
@@ -1791,6 +1819,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "iwate-kogen-snow-park": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "jack-frost-mountain": {
    "country": "US",
    "phone": "570-443-4708",
@@ -1873,6 +1905,10 @@
   },
   "kashimayari-snow": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "kasprowy-wierch": {
+   "country": "PL",
    "checked": "2026-12-13"
   },
   "katashina-kogen": {
@@ -1966,6 +2002,10 @@
   },
   "kralicak": {
    "country": "CZ",
+   "checked": "2026-12-13"
+  },
+  "krasnaya-glinka": {
+   "country": "RU",
    "checked": "2026-12-13"
   },
   "kronplatz-plan-de-corones-kronplatz-plan": {
@@ -2196,6 +2236,10 @@
    "source": "https://www.mammothmountain.com/on-the-mountain/safety",
    "checked": "2026-11-23"
   },
+  "manganui": {
+   "country": "NZ",
+   "checked": "2026-12-13"
+  },
   "manning-park": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2227,6 +2271,10 @@
    "label": "Massanutten Ski & Bike Patrol",
    "source": "https://www.massresort.com/play/safety-message/ski-patrol/",
    "checked": "2026-11-24"
+  },
+  "master-lesser-poland-voivodeship-eec299": {
+   "country": "PL",
+   "checked": "2026-12-13"
   },
   "mayrhofen-hippach": {
    "country": "AT",
@@ -2379,6 +2427,10 @@
   },
   "mount-cain-alpine-park": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "mount-dobson-field": {
+   "country": "NZ",
    "checked": "2026-12-13"
   },
   "mount-gull": {
@@ -2924,6 +2976,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "roundhill-field": {
+   "country": "NZ",
+   "checked": "2026-12-13"
+  },
   "roundtop-mountain": {
    "country": "US",
    "phone": "717-432-1847",
@@ -3278,6 +3334,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "sorochany": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "spirit-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -3567,6 +3627,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "tyin-filefjell": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "tyrol-basin-and-snowboard": {
    "country": "US",
    "checked": "2026-12-13"
@@ -3600,6 +3664,10 @@
    "checked": "2026-11-23"
   },
   "valfjallet-skicenter": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "vallasen-hallandsas": {
    "country": "SE",
    "checked": "2026-12-13"
   },

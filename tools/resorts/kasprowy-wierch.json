@@ -1,0 +1,44 @@
+{
+ "id": "kasprowy-wierch",
+ "name": "Kasprowy Wierch",
+ "region": "Lesser Poland Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "relation/21522812",
+ "include_ways": [
+  32130815,
+  32130859,
+  241576428,
+  274676499,
+  274723583
+ ],
+ "osm_bbox": [
+  19.9576,
+  49.2298,
+  20.0012,
+  49.272
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "a12b471bc19ea23fb51bbf32dcc1c37acda7231d",
+  "cc": "PL",
+  "runs": 17,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "12572",
+  "web": "https://www.pkl.pl/kasprowy-wierch/kasprowy.html"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

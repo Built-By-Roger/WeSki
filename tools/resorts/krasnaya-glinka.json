@@ -1,0 +1,40 @@
+{
+ "id": "krasnaya-glinka",
+ "name": "Красная Глинка (Krasnaya Glinka)",
+ "region": "Samara, RU",
+ "tz": "Europe/Samara",
+ "auto": true,
+ "include_ways": [
+  50893835,
+  50893836,
+  50893837,
+  50893838,
+  50893839,
+  229054981,
+  265009557,
+  270128489
+ ],
+ "osm_bbox": [
+  50.1685,
+  53.3825,
+  50.1929,
+  53.3983
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "e09d7fb3912ae558f10c410f3f9472a3178c778e",
+  "cc": "RU",
+  "runs": 14,
+  "lifts": 8,
+  "rated": 0.857,
+  "skimap": "6112",
+  "web": "https://glksok.ru/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

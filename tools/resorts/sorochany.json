@@ -1,0 +1,37 @@
+{
+ "id": "sorochany",
+ "name": "Сорочаны (Sorochany)",
+ "region": "Moscow Oblast, RU",
+ "tz": "Europe/Moscow",
+ "auto": true,
+ "include_ways": [
+  103401472,
+  261939643,
+  261939646,
+  261939661,
+  261939662
+ ],
+ "osm_bbox": [
+  37.555,
+  56.2626,
+  37.5758,
+  56.28
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c4cff0b159e5cdfa94ed639e30a57602e0660d91",
+  "cc": "RU",
+  "runs": 17,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1939",
+  "web": "https://www.sorochany.ru/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
