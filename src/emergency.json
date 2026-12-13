@@ -155,6 +155,10 @@
    "source": "https://skimap.org/skimaps/view/45907",
    "checked": "2026-11-24"
   },
+  "arosa-lenzerheide": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "aspen-highlands": {
    "country": "US",
    "phone": "970-544-3052",
@@ -484,6 +488,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "chamrousse-isere-13e89a": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "chantecler": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -506,6 +514,10 @@
   },
   "christmas-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "civetta": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "cockaigne": {
@@ -887,6 +899,10 @@
    "source": "https://skimap.org/skimaps/view/45251",
    "checked": "2026-11-23"
   },
+  "les-7-laux": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "les-arcs": {
    "country": "FR",
    "phone": "+33 4 79 07 85 66",
@@ -994,6 +1010,10 @@
    "label": "Massanutten Ski & Bike Patrol",
    "source": "https://www.massresort.com/play/safety-message/ski-patrol/",
    "checked": "2026-11-24"
+  },
+  "mayrhofen-hippach": {
+   "country": "AT",
+   "checked": "2026-12-13"
   },
   "mcintyre": {
    "country": "US",
@@ -1458,6 +1478,10 @@
   },
   "serfaus-fiss-ladis": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "serre-chevalier": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "seven-springs-mountain": {
@@ -1960,6 +1984,10 @@
    "source": "https://www.zermatt.swiss/en/info/emergency-numbers",
    "note": "On the Italian side (Cervinia), 112 works too.",
    "checked": "2026-11-23"
+  },
+  "zillertal-arena": {
+   "country": "AT",
+   "checked": "2026-12-13"
   }
  }
 }

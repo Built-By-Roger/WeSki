@@ -288,7 +288,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -314,6 +314,27 @@
   "ext": [
    3962,
    2030
+  ]
+ },
+ {
+  "id": "arosa-lenzerheide",
+  "name": "Arosa Lenzerheide",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.7426,
+  "lon": 9.59748,
+  "baseLat": 46.7773,
+  "baseLon": 9.54167,
+  "top": 2853,
+  "base": 1244,
+  "trails": 146,
+  "lifts": 48,
+  "zones": true,
+  "bytes": 2978505,
+  "checked": false,
+  "ext": [
+   15072,
+   10944
   ]
  },
  {
@@ -478,7 +499,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -941,7 +962,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1382,7 +1403,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1403,7 +1424,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -1580,6 +1601,27 @@
   ]
  },
  {
+  "id": "chamrousse-isere-13e89a",
+  "name": "Chamrousse",
+  "region": "Is\u00e8re, France",
+  "tz": "Europe/Paris",
+  "lat": 45.1257,
+  "lon": 5.90389,
+  "baseLat": 45.13982,
+  "baseLon": 5.88825,
+  "top": 2246,
+  "base": 1411,
+  "trails": 51,
+  "lifts": 20,
+  "zones": true,
+  "bytes": 1226809,
+  "checked": false,
+  "ext": [
+   4242,
+   5152
+  ]
+ },
+ {
   "id": "chantecler",
   "name": "Ski Chantecler",
   "region": "Quebec, Canada",
@@ -1703,6 +1745,28 @@
   "ext": [
    1400,
    1218
+  ]
+ },
+ {
+  "id": "civetta",
+  "name": "Ski Civetta",
+  "region": "Belluno, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.42378,
+  "lon": 12.04547,
+  "baseLat": 46.40524,
+  "baseLon": 12.02323,
+  "top": 2079,
+  "base": 988,
+  "trails": 51,
+  "lifts": 28,
+  "zones": false,
+  "bytes": 1812512,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7888,
+   9440
   ]
  },
  {
@@ -2414,7 +2478,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -2478,7 +2542,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -2520,7 +2584,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -3205,6 +3269,27 @@
   ]
  },
  {
+  "id": "les-7-laux",
+  "name": "Les 7 Laux",
+  "region": "Is\u00e8re, France",
+  "tz": "Europe/Paris",
+  "lat": 45.24458,
+  "lon": 6.03246,
+  "baseLat": 45.25622,
+  "baseLon": 5.9954,
+  "top": 2372,
+  "base": 1332,
+  "trails": 43,
+  "lifts": 23,
+  "zones": true,
+  "bytes": 1123303,
+  "checked": false,
+  "ext": [
+   5684,
+   5460
+  ]
+ },
+ {
   "id": "les-arcs",
   "name": "Les Arcs",
   "region": "Savoie, France",
@@ -3606,6 +3691,28 @@
   ]
  },
  {
+  "id": "mayrhofen-hippach",
+  "name": "Mayrhofen Hippach",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.19378,
+  "lon": 11.76404,
+  "baseLat": 47.19056,
+  "baseLon": 11.85777,
+  "top": 2468,
+  "base": 625,
+  "trails": 64,
+  "lifts": 54,
+  "zones": true,
+  "bytes": 2551206,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   14280,
+   8757
+  ]
+ },
+ {
   "id": "mcintyre",
   "name": "McIntyre",
   "region": "New Hampshire, USA",
@@ -3893,7 +4000,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -5035,7 +5142,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -5465,6 +5572,27 @@
   ]
  },
  {
+  "id": "serre-chevalier",
+  "name": "Serre-Chevalier",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.93487,
+  "lon": 6.49148,
+  "baseLat": 44.89677,
+  "baseLon": 6.63001,
+  "top": 2765,
+  "base": 1204,
+  "trails": 113,
+  "lifts": 70,
+  "zones": true,
+  "bytes": 3191013,
+  "checked": false,
+  "ext": [
+   12260,
+   9600
+  ]
+ },
+ {
   "id": "seven-springs-mountain",
   "name": "Seven Springs Mountain",
   "region": "Pennsylvania, USA",
@@ -5499,7 +5627,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -6891,7 +7019,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -7318,6 +7446,28 @@
   "ext": [
    15548,
    18226
+  ]
+ },
+ {
+  "id": "zillertal-arena",
+  "name": "Zillertal Arena",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.25349,
+  "lon": 11.97812,
+  "baseLat": 47.24048,
+  "baseLon": 11.90031,
+  "top": 2499,
+  "base": 573,
+  "trails": 82,
+  "lifts": 55,
+  "zones": true,
+  "bytes": 2576851,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   20260,
+   5700
   ]
  }
 ]

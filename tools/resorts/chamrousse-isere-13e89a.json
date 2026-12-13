@@ -1,0 +1,61 @@
+{
+ "id": "chamrousse-isere-13e89a",
+ "name": "Chamrousse",
+ "region": "Isère, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/8763133",
+ "include_ways": [
+  45765575,
+  45765577,
+  45765579,
+  45765582,
+  50506939,
+  50847246,
+  51345734,
+  95362933,
+  104004202,
+  153259946,
+  153259950,
+  168923145,
+  168956150,
+  170199286,
+  296167150,
+  449574002,
+  629192747,
+  699918160,
+  1026849549,
+  1256730818
+ ],
+ "osm_bbox": [
+  5.8593,
+  45.0825,
+  5.9205,
+  45.1427
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "13e89a4b35899c5870e686d3481b0c3f25892320",
+  "cc": "FR",
+  "runs": 125,
+  "lifts": 20,
+  "rated": 1.0,
+  "skimap": "717",
+  "web": "https://www.chamrousse.com/"
+ },
+ "area_name": "Chamrousse",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

@@ -74,6 +74,11 @@
   "runs": 51,
   "lifts": 8
  },
+ "arosa-lenzerheide": {
+  "made": "2026-12-13",
+  "runs": 146,
+  "lifts": 48
+ },
  "aspen-highlands": {
   "made": "2026-11-25",
   "runs": 111,
@@ -374,6 +379,11 @@
   "runs": 31,
   "lifts": 7
  },
+ "chamrousse-isere-13e89a": {
+  "made": "2026-12-13",
+  "runs": 51,
+  "lifts": 20
+ },
  "chantecler": {
   "made": "2026-12-13",
   "runs": 25,
@@ -403,6 +413,11 @@
   "made": "2026-12-13",
   "runs": 12,
   "lifts": 2
+ },
+ "civetta": {
+  "made": "2026-12-13",
+  "runs": 51,
+  "lifts": 28
  },
  "cockaigne": {
   "made": "2026-12-13",
@@ -759,6 +774,11 @@
   "runs": 59,
   "lifts": 9
  },
+ "les-7-laux": {
+  "made": "2026-12-13",
+  "runs": 43,
+  "lifts": 23
+ },
  "les-arcs": {
   "made": "2026-11-25",
   "runs": 128,
@@ -853,6 +873,11 @@
   "made": "2026-11-25",
   "runs": 21,
   "lifts": 9
+ },
+ "mayrhofen-hippach": {
+  "made": "2026-12-13",
+  "runs": 64,
+  "lifts": 54
  },
  "mcintyre": {
   "made": "2026-12-13",
@@ -1294,6 +1319,11 @@
   "runs": 124,
   "lifts": 48
  },
+ "serre-chevalier": {
+  "made": "2026-12-13",
+  "runs": 113,
+  "lifts": 70
+ },
  "seven-springs-mountain": {
   "made": "2026-11-25",
   "runs": 41,
@@ -1733,5 +1763,10 @@
   "made": "2026-11-25",
   "runs": 149,
   "lifts": 66
+ },
+ "zillertal-arena": {
+  "made": "2026-12-13",
+  "runs": 82,
+  "lifts": 55
  }
 }

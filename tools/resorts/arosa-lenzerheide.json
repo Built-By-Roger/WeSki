@@ -1,0 +1,88 @@
+{
+ "id": "arosa-lenzerheide",
+ "name": "Arosa Lenzerheide",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/7119568",
+ "include_ways": [
+  23366856,
+  23366857,
+  23366858,
+  23366859,
+  23366860,
+  23366873,
+  23366874,
+  23436929,
+  23436933,
+  24278790,
+  24278818,
+  27332555,
+  28157726,
+  28157733,
+  30420917,
+  30421313,
+  30421315,
+  30421318,
+  30421539,
+  31110453,
+  31110454,
+  31111513,
+  31112357,
+  31112362,
+  31112365,
+  31112373,
+  32045114,
+  32045115,
+  32045116,
+  32045117,
+  32449534,
+  32819023,
+  39346872,
+  39348093,
+  49301926,
+  104846768,
+  156094720,
+  214185622,
+  252177214,
+  254782108,
+  326159430,
+  327288223,
+  335303493,
+  388035152,
+  471235641,
+  471235643,
+  754884607,
+  1197168476,
+  1198952510
+ ],
+ "osm_bbox": [
+  9.4896,
+  46.7068,
+  9.6958,
+  46.8084
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "4ae9b0cba5454d6f0921bf413c33a267f1d63cca",
+  "cc": "CH",
+  "runs": 298,
+  "lifts": 49,
+  "rated": 0.987,
+  "skimap": "1010",
+  "web": "http://arosalenzerheide.ch"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Fastatsch"
+ ],
+ "isolated_notes": {
+  "Fastatsch": "rule: not joined to the rest of the lifts on the map"
+ }
+}
