@@ -1,0 +1,41 @@
+{
+ "id": "sugadairakogen-pine-beak",
+ "name": "菅平高原パインビークスキー場, Sugadairakogen Pine Beak",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1257259815",
+ "include_ways": [
+  610873292,
+  610873293,
+  610873294,
+  610873295,
+  610873296,
+  610873297
+ ],
+ "osm_bbox": [
+  138.2957,
+  36.5077,
+  138.3262,
+  36.5332
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "bafe4de9b7cf784bd91d5a0218f75baf5bbe9689",
+  "cc": "JP",
+  "runs": 29,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://pinebeak.jp/"
+ },
+ "area_name": "菅平高原パインビークスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
