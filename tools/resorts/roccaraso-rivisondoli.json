@@ -66,5 +66,13 @@
  ],
  "isolated_notes": {
   "Heidi": "Heidi sector: a lift with its own runs (Furetto, Peter) about 700 m from the nearest run of the rest of the area; no lift or run on the map joins it, so it is a separate small sector"
+ },
+ "drop_ways": {
+  "1445803415": "a walking path that made a join over 1 km (the build joins the runs it passes by walking): left out so no long walk is drawn between runs",
+  "91084479": "a walking path that made a join over 1 km (the build joins the runs it passes by walking): left out so no long walk is drawn between runs",
+  "1249547373": "a walking path that made a join over 1 km (the build joins the runs it passes by walking): left out so no long walk is drawn between runs",
+  "1445801694": "a walking path that made a join over 1 km (the build joins the runs it passes by walking): left out so no long walk is drawn between runs",
+  "1448247950": "a walking path that made a join over 1 km (the build joins the runs it passes by walking): left out so no long walk is drawn between runs",
+  "91113584": "a walking path that made a join over 1 km (the build joins the runs it passes by walking): left out so no long walk is drawn between runs"
  }
 }

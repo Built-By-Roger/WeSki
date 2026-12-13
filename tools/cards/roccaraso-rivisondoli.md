@@ -11,6 +11,7 @@ Built 2026-12-13 by tools/pipeline.py. Terrain: copernicus.
 - info: 2 joins made automatically (look at the longest ones on the map)  
   None top ski 44 m; Magic carpet (bottom) ski 118 m
 - info: audit: no rating: 2, run climbs: 2
+- info: same counts as the previous build
 - pass: reachable from the base: 117 of 117 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
 - pass: 0 runs climb more than 12 m
