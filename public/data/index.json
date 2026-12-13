@@ -564,7 +564,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -925,7 +925,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1666,7 +1666,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2258,7 +2258,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2279,7 +2279,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4300,7 +4300,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -4407,7 +4407,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -4642,7 +4642,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -4732,6 +4732,27 @@
   "ext": [
    3598,
    8092
+  ]
+ },
+ {
+  "id": "hirugano-kogen",
+  "name": "\u3072\u308b\u304c\u306e\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Hirugano Kogen",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.00712,
+  "lon": 136.91933,
+  "baseLat": 36.00569,
+  "baseLon": 136.90837,
+  "top": 1033,
+  "base": 867,
+  "trails": 8,
+  "lifts": 3,
+  "zones": true,
+  "bytes": 136158,
+  "checked": false,
+  "ext": [
+   1904,
+   1386
   ]
  },
  {
@@ -4968,6 +4989,28 @@
   ]
  },
  {
+  "id": "hundfjallet",
+  "name": "Hundfj\u00e4llet",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 61.16685,
+  "lon": 12.9798,
+  "baseLat": 61.17611,
+  "baseLon": 12.9656,
+  "top": 831,
+  "base": 592,
+  "trails": 25,
+  "lifts": 20,
+  "zones": false,
+  "bytes": 449154,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2730,
+   2744
+  ]
+ },
+ {
   "id": "hunter-mountain",
   "name": "Hunter Mountain",
   "region": "New York, USA",
@@ -5134,6 +5177,28 @@
   "ext": [
    6972,
    5138
+  ]
+ },
+ {
+  "id": "janske-lazne-cerna-hora",
+  "name": "Jansk\u00e9 L\u00e1zn\u011b - \u010cern\u00e1 hora",
+  "region": "Hradec Kr\u00e1lov\u00e9, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.65092,
+  "lon": 15.74849,
+  "baseLat": 50.63143,
+  "baseLon": 15.7704,
+  "top": 1280,
+  "base": 687,
+  "trails": 17,
+  "lifts": 17,
+  "zones": false,
+  "bytes": 958562,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4746,
+   5264
   ]
  },
  {
@@ -7559,7 +7624,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -9117,6 +9182,28 @@
   ]
  },
  {
+  "id": "park-snow-donovaly",
+  "name": "Park snow Donovaly",
+  "region": "Banska Bystrica, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 48.88873,
+  "lon": 19.23118,
+  "baseLat": 48.87811,
+  "baseLon": 19.23579,
+  "top": 1357,
+  "base": 917,
+  "trails": 17,
+  "lifts": 22,
+  "zones": true,
+  "bytes": 484559,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2660,
+   3374
+  ]
+ },
+ {
   "id": "paseky-nad-jizerou",
   "name": "Paseky nad Jizerou",
   "region": "Liberec, Czechia",
@@ -9536,7 +9623,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -10032,6 +10119,28 @@
   "ext": [
    2156,
    2716
+  ]
+ },
+ {
+  "id": "resort-hebei-c5960e",
+  "name": "\u91d1\u5c71\u5cad\u6ed1\u96ea\u573a",
+  "region": "Hebei, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.78189,
+  "lon": 117.50244,
+  "baseLat": 40.78912,
+  "baseLon": 117.48283,
+  "top": 1670,
+  "base": 1142,
+  "trails": 19,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 265014,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2884,
+   2366
   ]
  },
  {
@@ -10666,7 +10775,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -10692,6 +10801,27 @@
   "ext": [
    1582,
    1974
+  ]
+ },
+ {
+  "id": "shiga-kogen-nishidateyama",
+  "name": "\u5fd7\u8cc0\u9ad8\u539f \u897f\u9928\u5c71\u30b9\u30ad\u30fc\u5834, Shiga Kogen Nishidateyama",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.73212,
+  "lon": 138.50466,
+  "baseLat": 36.72187,
+  "baseLon": 138.49741,
+  "top": 1739,
+  "base": 1329,
+  "trails": 4,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 190188,
+  "checked": false,
+  "ext": [
+   1806,
+   2240
   ]
  },
  {
@@ -11034,6 +11164,28 @@
   "ext": [
    2870,
    2800
+  ]
+ },
+ {
+  "id": "skiareal-klinovec",
+  "name": "Skiare\u00e1l Kl\u00ednovec",
+  "region": "Karlovy Vary, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.39752,
+  "lon": 12.96769,
+  "baseLat": 50.38509,
+  "baseLon": 12.94293,
+  "top": 1240,
+  "base": 762,
+  "trails": 25,
+  "lifts": 17,
+  "zones": true,
+  "bytes": 808486,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4914,
+   3836
   ]
  },
  {
@@ -13202,6 +13354,27 @@
   ]
  },
  {
+  "id": "wakasa-hyonosen-wakasa-hyonosen-suki-ba",
+  "name": "\u308f\u304b\u3055\u6c37\u30ce\u5c71\u30b9\u30ad\u30fc\u5834, Wakasa Hyonosen Ski Resort, Wakasa hy\u014dnosen suk\u012b-ba",
+  "region": "Tottori Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.34144,
+  "lon": 134.49302,
+  "baseLat": 35.35232,
+  "baseLon": 134.4884,
+  "top": 1186,
+  "base": 771,
+  "trails": 0,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 178817,
+  "checked": false,
+  "ext": [
+   1750,
+   2240
+  ]
+ },
+ {
   "id": "waterville-valley",
   "name": "Waterville Valley",
   "region": "New Hampshire, USA",
@@ -13257,7 +13430,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

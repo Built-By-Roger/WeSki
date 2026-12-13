@@ -1566,6 +1566,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "hirugano-kogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "hochzillertal-hochfugen": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -1608,6 +1612,10 @@
   },
   "huff-hills": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "hundfjallet": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "hunter-mountain": {
@@ -1653,6 +1661,10 @@
    "label": "Jackson Hole Ski Patrol (winter, emergencies only)",
    "source": "https://www.jacksonhole.com/contact",
    "checked": "2026-11-23"
+  },
+  "janske-lazne-cerna-hora": {
+   "country": "CZ",
+   "checked": "2026-12-13"
   },
   "jarvsobacken": {
    "country": "SE",
@@ -2542,6 +2554,10 @@
    "source": "https://www.parkcitymountain.com/Footer/ContactUs",
    "checked": "2026-11-23"
   },
+  "park-snow-donovaly": {
+   "country": "SK",
+   "checked": "2026-12-13"
+  },
   "paseky-nad-jizerou": {
    "country": "CZ",
    "checked": "2026-12-13"
@@ -2735,6 +2751,10 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "resort-hebei-c5960e": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
   "resort-murmansk": {
    "country": "RU",
    "checked": "2026-12-13"
@@ -2876,6 +2896,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "shiga-kogen-nishidateyama": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "shiga-kogen-okushiga-kogen": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2942,6 +2966,10 @@
    "checked": "2026-11-23"
   },
   "skiareal-horni-domky-lysa-hora": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
+  "skiareal-klinovec": {
    "country": "CZ",
    "checked": "2026-12-13"
   },
@@ -3449,6 +3477,10 @@
    "label": "Wachusett Ski Patrol",
    "source": "https://www.wachusett.com/wp-content/uploads/2025/09/Coordinator-Manual.pdf",
    "checked": "2026-11-23"
+  },
+  "wakasa-hyonosen-wakasa-hyonosen-suki-ba": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "waterville-valley": {
    "country": "US",

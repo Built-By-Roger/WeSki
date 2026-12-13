@@ -1114,6 +1114,11 @@
   "runs": 24,
   "lifts": 23
  },
+ "hirugano-kogen": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 3
+ },
  "hochzillertal-hochfugen": {
   "made": "2026-12-13",
   "runs": 30,
@@ -1169,6 +1174,11 @@
   "runs": 18,
   "lifts": 4
  },
+ "hundfjallet": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 20
+ },
  "hunter-mountain": {
   "made": "2026-11-25",
   "runs": 65,
@@ -1207,6 +1217,11 @@
  "jackson-hole": {
   "made": "2026-11-25",
   "runs": 143,
+  "lifts": 17
+ },
+ "janske-lazne-cerna-hora": {
+  "made": "2026-12-13",
+  "runs": 17,
   "lifts": 17
  },
  "jarvsobacken": {
@@ -2144,6 +2159,11 @@
   "runs": 358,
   "lifts": 41
  },
+ "park-snow-donovaly": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 22
+ },
  "paseky-nad-jizerou": {
   "made": "2026-12-13",
   "runs": 9,
@@ -2359,6 +2379,11 @@
   "runs": 33,
   "lifts": 9
  },
+ "resort-hebei-c5960e": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 2
+ },
  "resort-murmansk": {
   "made": "2026-12-13",
   "runs": 27,
@@ -2514,6 +2539,11 @@
   "runs": 12,
   "lifts": 5
  },
+ "shiga-kogen-nishidateyama": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 3
+ },
  "shiga-kogen-okushiga-kogen": {
   "made": "2026-12-13",
   "runs": 13,
@@ -2593,6 +2623,11 @@
   "made": "2026-12-13",
   "runs": 5,
   "lifts": 8
+ },
+ "skiareal-klinovec": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 17
  },
  "skiareal-novako": {
   "made": "2026-12-13",
@@ -3103,6 +3138,11 @@
   "made": "2026-11-25",
   "runs": 27,
   "lifts": 8
+ },
+ "wakasa-hyonosen-wakasa-hyonosen-suki-ba": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
  },
  "waterville-valley": {
   "made": "2026-11-25",

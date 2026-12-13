@@ -1,0 +1,57 @@
+{
+ "id": "park-snow-donovaly",
+ "name": "Park snow Donovaly",
+ "region": "Banska Bystrica, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/190875417",
+ "include_ways": [
+  99893621,
+  99893630,
+  99893664,
+  99896937,
+  99897654,
+  136300225,
+  136300226,
+  136300227,
+  136300228,
+  136300229,
+  136300232,
+  321515901,
+  560471183,
+  560471184,
+  987533592,
+  1241374693,
+  1241374694,
+  1241374695,
+  1241374696,
+  1241374697,
+  1241374698,
+  1241374699
+ ],
+ "osm_bbox": [
+  19.2145,
+  48.8649,
+  19.2467,
+  48.8932
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "b07fd2724a593fc517367cafec90c8bd19fd7c13",
+  "cc": "SK",
+  "runs": 19,
+  "lifts": 22,
+  "rated": 0.895,
+  "skimap": "1954",
+  "web": "https://www.parksnow.sk/sk/"
+ },
+ "area_name": "Park snow Donovaly",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
