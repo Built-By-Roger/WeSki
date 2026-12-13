@@ -1,5 +1,5 @@
 // The preview site (skiwithme-preview.<account>.workers.dev): a branch's app, before it reaches main.
-// - The app itself is bundled into this Worker (tools/preview/deploy.mjs).
+// - The app itself is bundled into this Worker, its photos, icons and Forecast data uploaded with it (tools/preview/deploy.mjs).
 // - Map files come from R2: preview/data/<id>/<file> (the branch's own rebuilt maps) first, else the live
 //   data/<id>/<file>, so every mountain opens and the ones rebuilt for the branch show the new data.
 // - Sign-in, groups and purchases run the branch's own server code (worker/) with the preview's own stores, Paddle's
@@ -34,15 +34,12 @@ async function answer(req, env, ctx) {
     }
     return new Response('{}', { headers: { 'content-type': 'application/json' } });
   }
-  // photos, app icons and Forecast data are large and hardly ever changed by a branch: straight from the live site
+  // too large for the Worker itself. The code's own copies: main can hold a new mountain the live site does not have yet (#433)
   if (/^\/(photos|forecast|icons)\//.test(url.pathname)) {
-    // a branch's own new pictures (e.g. mountain cards) are uploaded to R2 under preview/photos/
-    if (url.pathname.startsWith('/photos/') && env.MAPS) {
-      const own = await env.MAPS.get('preview' + url.pathname);
-      if (own) return new Response(own.body, { headers: { 'content-type': url.pathname.endsWith('.json') ? 'application/json' : 'image/jpeg', 'cache-control': 'no-cache' } });
-    }
-    const r = await fetch(LIVE + url.pathname, { headers: { 'user-agent': 'skiwithme-preview' } });
-    return new Response(r.body, { status: r.status, headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream' } });
+    const r = await env.ASSETS.fetch(req);
+    const out = new Response(r.body, r);
+    out.headers.set('cache-control', 'no-cache');
+    return out;
   }
   // directions need a pass here too; the live code decides, the file itself comes from below
   if (/^\/data\/[a-z0-9-]+\/graph\.json$/.test(url.pathname)) {

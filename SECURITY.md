@@ -12,7 +12,7 @@ no details of the problem in it. The owners will then set up a private way for y
 
 ## What gets fixed
 
-Only the live version: the `main` branch, which is the website and the current app builds. Older app builds are not
+Only the live version: the latest published release, which is the website and the current app builds. Older app builds are not
 patched; the fix reaches people through the next update.
 
 ## What to expect

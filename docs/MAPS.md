@@ -146,13 +146,14 @@ tests/            unit tests (routing, tracker, group rules, resort data, transl
 
 ## Hosting and deploys
 
-`.github/workflows/deploy.yml` runs the tests, builds, and deploys on every push to `main`. It uses
+`.github/workflows/deploy.yml` runs the tests, then puts a merge to `main` on the test site and a published release on
+the live site ("Publishing a release" in [`DEVELOPMENT_PROCESS.md`](DEVELOPMENT_PROCESS.md)). The live deploy uses
 `wrangler.assets.jsonc`, which uploads the app and map data as Cloudflare static assets (so resort data is not bound by
 the 3 MB Worker limit; the resorts are tens of MB) and leaves the Worker to serve `/api/*` only. It needs two
 secrets: `CLOUDFLARE_API_TOKEN` (in the `production` environment, #324) and `CLOUDFLARE_ACCOUNT_ID`.
 
 `npm run deploy` embeds the files in the Worker instead and only fits while the data stays under 3 MB compressed, which
-it no longer does: deploy by merging a pull request.
+it no longer does: go live by publishing a release.
 
 Everything runs on Cloudflare's free tier. A group's shared locations are deleted when its creator closes it or after
 12 hours without activity.

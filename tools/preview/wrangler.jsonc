@@ -6,6 +6,8 @@
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "preview_urls": false,
+  // photos, app icons and Forecast data of the same code (deploy.mjs puts them there); the Worker answers every request
+  "assets": { "directory": ".build/site", "binding": "ASSETS", "run_worker_first": true },
   "r2_buckets": [{ "binding": "MAPS", "bucket_name": "skiwithme-maps" }],
   // A store belongs to the Worker that declares it. Never add "script_name" here: that would open the live app's stores.
   "durable_objects": {

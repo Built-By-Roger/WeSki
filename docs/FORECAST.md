@@ -62,7 +62,7 @@ Full detail: `docs/FORECAST_HISTORY.md` (server) and `docs/PRIVACY_DATA.md`.
 | Calibration | `tools/forecast_backtest.mjs`, `tools/forecast_calibrate.mjs` |
 | Tests | `tests/forecast-*.test.js`, `tests/weather-sources.test.js`, `tests/worker-catalog.test.js`, `tests/worker-elevation.test.js`; recorded data in `tests/fixtures/forecast/` (each file says in `_label` what it is and when it was recorded) |
 | Docs | `FORECAST_PLAN.md`, `FORECAST_SPEC.md`, `FORECAST_SCORING.md`, `FORECAST_HISTORY.md`, `FORECAST_SOURCES.md`, design in `design/forecast/approved-design.md` |
-| iPhone beta | `ios-beta/`, `.github/workflows/ios-beta.yml`: every merge to `main` also uploads a TestFlight build |
+| iPhone beta | `ios-beta/`, `.github/workflows/ios-beta.yml`: every published release also uploads a TestFlight build |
 
 ## Checking it again
 
