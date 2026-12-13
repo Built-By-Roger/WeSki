@@ -1,25 +1,26 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { esc, hexColor, groupCode } from '../src/safetext.js';
+import { avatarSvg } from '../src/riderpic.js';
+import { GroupClient } from '../src/group.js';
 
 const main = readFileSync('src/main.js', 'utf8');
 const fnBody = (name) => { const i = main.search(new RegExp(`(async )?function ${name}\\(`)); return main.slice(i, main.indexOf('\n}\n', i) + 2); };
-const constLine = (name) => main.split('\n').find((l) => l.startsWith(`const ${name} = `));
-const helpers = new Function(`${constLine('esc')}\n${constLine('hexColor')}\n${fnBody('avatarSvg')}\nreturn { esc, hexColor, avatarSvg };`)();
 const sources = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? sources(join(dir, e.name)) : e.name.endsWith('.js') ? [join(dir, e.name)] : []));
 
 describe('text from the server or other members is escaped on the phone (#323)', () => {
   const evil = '"><img src=x onerror=alert(1)>';
 
   it('a member colour that is not a plain hex colour falls back to the default', () => {
-    expect(helpers.hexColor('#0a84ff')).toBe('#0a84ff');
-    expect(helpers.hexColor(evil)).toBe('#ff5a36');
-    expect(helpers.hexColor('red;background:url(//x)')).toBe('#ff5a36');
-    expect(helpers.hexColor(undefined)).toBe('#ff5a36');
+    expect(hexColor('#0a84ff')).toBe('#0a84ff');
+    expect(hexColor(evil)).toBe('#ff5a36');
+    expect(hexColor('red;background:url(//x)')).toBe('#ff5a36');
+    expect(hexColor(undefined)).toBe('#ff5a36');
   });
 
   it('a rider picture never carries a bad colour into the page', () => {
-    const svg = helpers.avatarSvg('boy-ski', evil);
+    const svg = avatarSvg('boy-ski', evil);
     expect(svg).not.toContain('<img');
     expect(svg).toContain('#ff5a36');
   });
@@ -33,11 +34,16 @@ describe('text from the server or other members is escaped on the phone (#323)',
     expect(fnBody('knownProblemCard')).toContain("t('{0} skiers reported it', esc(k.people))");
   });
 
-  it('joining refuses a group code that is not six letters and digits before connecting', () => {
-    const join = fnBody('joinGroup');
-    expect(join.indexOf('GROUP_CODE.test(code)')).toBeGreaterThan(-1);
-    expect(join.indexOf('GROUP_CODE.test(code)')).toBeLessThan(join.indexOf('new GroupClient('));
-    expect(helpers.esc(evil)).toBe('&quot;&gt;&lt;img src=x onerror=alert(1)&gt;');
+  it('a group code that is not six letters and digits is refused, and can never connect', () => {
+    expect(groupCode(' abcd23 ')).toBe('ABCD23');
+    for (const bad of [evil, 'ABCDE', 'ABCDEFG', 'ABC/DE', 'ABCD01', '', null, undefined]) expect(groupCode(bad)).toBe(null);
+    expect(() => new GroupClient(groupCode(evil), {}, {})).toThrow(TypeError);
+  });
+
+  it('esc turns markup into plain text', () => {
+    expect(esc(evil)).toBe('&quot;&gt;&lt;img src=x onerror=alert(1)&gt;');
+    expect(esc("a & 'b'")).toBe('a &amp; &#39;b&#39;');
+    expect(esc(null)).toBe('');
   });
 });
 
