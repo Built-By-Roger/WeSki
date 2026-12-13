@@ -1,0 +1,40 @@
+{
+ "id": "saint-bruno",
+ "name": "Ski Saint-Bruno",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "relation/5303695",
+ "include_ways": [
+  51128458,
+  51128459,
+  51128460,
+  51128461,
+  51128566,
+  258777839,
+  258777840
+ ],
+ "osm_bbox": [
+  -73.3412,
+  45.5497,
+  -73.3248,
+  45.5616
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "b6a4ea696c3ce7ff680fcb2878b769de28c9e155",
+  "cc": "CA",
+  "runs": 22,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "2211",
+  "web": "https://skisaintbruno.ca/"
+ },
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
