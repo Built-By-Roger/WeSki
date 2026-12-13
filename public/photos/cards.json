@@ -349,6 +349,11 @@
   "runs": 41,
   "lifts": 20
  },
+ "auronzo": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 3
+ },
  "ausblick-hill": {
   "made": "2026-12-13",
   "runs": 8,
@@ -403,6 +408,11 @@
   "made": "2026-11-25",
   "runs": 160,
   "lifts": 14
+ },
+ "bankut-siklub": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "bansko": {
   "made": "2026-12-13",
@@ -868,6 +878,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 12
+ },
+ "budor-skitrekk": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "buena-vista": {
   "made": "2026-12-13",
@@ -1499,6 +1514,11 @@
   "runs": 9,
   "lifts": 6
  },
+ "eschenlohe-auf-der-rieder": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 1
+ },
  "espace-cambre-d-aze": {
   "made": "2026-12-13",
   "runs": 25,
@@ -1824,6 +1844,11 @@
   "runs": 10,
   "lifts": 6
  },
+ "goldeck": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 8
+ },
  "golm": {
   "made": "2026-12-13",
   "runs": 5,
@@ -2009,6 +2034,11 @@
   "runs": 0,
   "lifts": 2
  },
+ "hahnenkamm": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 2
+ },
  "hakodate-nanae-snowpark": {
   "made": "2026-12-13",
   "runs": 2,
@@ -2038,6 +2068,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 4
+ },
+ "haldenkopfle": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 8
  },
  "hallingskarvet-skisenter": {
   "made": "2026-12-13",
@@ -2192,6 +2227,11 @@
  "hochficht-bohmerwald": {
   "made": "2026-12-13",
   "runs": 17,
+  "lifts": 9
+ },
+ "hochkar": {
+  "made": "2026-12-13",
+  "runs": 27,
   "lifts": 9
  },
  "hochkossen-unterberghorn": {
@@ -2448,6 +2488,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 5
+ },
+ "javorovy-vrch": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "jay-peak": {
   "made": "2026-11-25",
@@ -2848,6 +2893,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 4
+ },
+ "la-quillane": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 3
  },
  "la-rosiere": {
   "made": "2026-12-13",
@@ -3344,6 +3394,11 @@
   "runs": 12,
   "lifts": 4
  },
+ "megahiraonsen-megahira": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "meiho": {
   "made": "2026-12-13",
   "runs": 12,
@@ -3453,6 +3508,11 @@
   "made": "2026-11-25",
   "runs": 77,
   "lifts": 9
+ },
+ "monichkirchen-mariensee": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 5
  },
  "mont-blanc": {
   "made": "2026-12-13",
@@ -3849,6 +3909,11 @@
   "runs": 4,
   "lifts": 6
  },
+ "nasfjallet": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 1
+ },
  "nashoba-valley": {
   "made": "2026-11-25",
   "runs": 17,
@@ -3898,6 +3963,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 3
+ },
+ "niederalpl": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 5
  },
  "niederau-wildschonau": {
   "made": "2026-12-13",
@@ -4319,6 +4389,11 @@
   "runs": 13,
   "lifts": 5
  },
+ "polytech": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 3
+ },
  "pomerelle-mountain": {
   "made": "2026-12-13",
   "runs": 33,
@@ -4328,6 +4403,11 @@
   "made": "2026-12-13",
   "runs": 43,
   "lifts": 28
+ },
+ "pontechianale": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
  },
  "porcupine-mountains-winter-sports-comple": {
   "made": "2026-12-13",
@@ -4654,6 +4734,11 @@
   "runs": 0,
   "lifts": 2
  },
+ "rieseralm": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 5
+ },
  "riesneralm-donnersbachwald": {
   "made": "2026-12-13",
   "runs": 16,
@@ -4814,6 +4899,11 @@
   "runs": 4,
   "lifts": 5
  },
+ "saint-george": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
+ },
  "saint-gree-di-viola": {
   "made": "2026-12-13",
   "runs": 0,
@@ -4959,6 +5049,11 @@
   "runs": 36,
   "lifts": 8
  },
+ "schuttannen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
+ },
  "schwarzenlifte-eschach": {
   "made": "2026-12-13",
   "runs": 11,
@@ -4978,6 +5073,11 @@
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 6
+ },
+ "sciistica-ventasso-laghi": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "scistica-zum-zeri": {
   "made": "2026-12-13",
@@ -5884,6 +5984,11 @@
   "runs": 38,
   "lifts": 3
  },
+ "thaler-hohe": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "the-homestead": {
   "made": "2026-12-13",
   "runs": 14,
@@ -5948,6 +6053,11 @@
   "made": "2026-12-13",
   "runs": 46,
   "lifts": 9
+ },
+ "todtnauberg": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 6
  },
  "togakushi": {
   "made": "2026-12-13",
@@ -6024,6 +6134,11 @@
   "runs": 38,
   "lifts": 15
  },
+ "turufjell-skisenter": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 3
+ },
  "tussey-mountain": {
   "made": "2026-12-13",
   "runs": 15,
@@ -6053,6 +6168,11 @@
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 8
+ },
+ "unterberg": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 5
  },
  "utah-olympic-park": {
   "made": "2026-12-13",
@@ -6164,6 +6284,11 @@
   "runs": 11,
   "lifts": 5
  },
+ "vernar-studnicky": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "veterans-memorial": {
   "made": "2026-12-13",
   "runs": 19,
@@ -6193,6 +6318,11 @@
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 9
+ },
+ "volda-skisenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "voss-fjellheisar": {
   "made": "2026-12-13",
@@ -6503,6 +6633,11 @@
   "made": "2026-12-13",
   "runs": 82,
   "lifts": 55
+ },
+ "zinkenlifte-durrnberg-hallein": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 3
  },
  "zoblen-schattwald": {
   "made": "2026-12-13",
