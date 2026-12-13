@@ -35,5 +35,6 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
 }

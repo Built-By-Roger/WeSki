@@ -139,6 +139,11 @@
   "runs": 0,
   "lifts": 5
  },
+ "ancelle": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 14
+ },
  "andes-tower-hills": {
   "made": "2026-12-13",
   "runs": 16,
@@ -284,6 +289,11 @@
   "runs": 19,
   "lifts": 2
  },
+ "balderschwang-hochschelpen-riedberger-ho": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 11
+ },
  "balme-vallorcine": {
   "made": "2026-11-25",
   "runs": 22,
@@ -373,6 +383,11 @@
   "made": "2026-11-25",
   "runs": 51,
   "lifts": 8
+ },
+ "bellwald": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 4
  },
  "belvedere-col-rodella-passo-pordoi": {
   "made": "2026-12-13",
@@ -1034,6 +1049,11 @@
   "runs": 1,
   "lifts": 3
  },
+ "damuls-mellau": {
+  "made": "2026-12-13",
+  "runs": 58,
+  "lifts": 25
+ },
  "de-du-mont-bellevue": {
   "made": "2026-12-13",
   "runs": 1,
@@ -1174,6 +1194,11 @@
   "runs": 30,
   "lifts": 7
  },
+ "elm": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 8
+ },
  "elsigenalp": {
   "made": "2026-12-13",
   "runs": 20,
@@ -1243,6 +1268,11 @@
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 4
+ },
+ "folgaria-sciistica-folgaria": {
+  "made": "2026-12-13",
+  "runs": 39,
+  "lifts": 32
  },
  "folgarida-marilleva": {
   "made": "2026-12-13",
@@ -1314,6 +1344,16 @@
   "runs": 29,
   "lifts": 3
  },
+ "gargellen": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 8
+ },
+ "garmisch-classic": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 18
+ },
  "gausta-skisenter": {
   "made": "2026-12-13",
   "runs": 1,
@@ -1352,6 +1392,11 @@
  "glencoe-mountain": {
   "made": "2026-12-13",
   "runs": 26,
+  "lifts": 9
+ },
+ "golm": {
+  "made": "2026-12-13",
+  "runs": 5,
   "lifts": 9
  },
  "gore-mountain": {
@@ -1413,6 +1458,16 @@
   "made": "2026-12-13",
   "runs": 54,
   "lifts": 9
+ },
+ "grindelwald-first": {
+  "made": "2026-12-13",
+  "runs": 28,
+  "lifts": 13
+ },
+ "groarltal-dorfgastein": {
+  "made": "2026-12-13",
+  "runs": 39,
+  "lifts": 20
  },
  "grong-skisenter": {
   "made": "2026-12-13",
@@ -1619,6 +1674,11 @@
   "runs": 17,
   "lifts": 9
  },
+ "hochzeiger": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 9
+ },
  "hochzillertal-hochfugen": {
   "made": "2026-12-13",
   "runs": 30,
@@ -1643,6 +1703,11 @@
   "made": "2026-11-25",
   "runs": 69,
   "lifts": 13
+ },
+ "holimont": {
+  "made": "2026-12-13",
+  "runs": 41,
+  "lifts": 6
  },
  "homewood": {
   "made": "2026-11-25",
@@ -1762,6 +1827,11 @@
  "jackson-hole": {
   "made": "2026-11-25",
   "runs": 143,
+  "lifts": 17
+ },
+ "jakobshorn": {
+  "made": "2026-12-13",
+  "runs": 16,
   "lifts": 17
  },
  "janske-lazne-cerna-hora": {
@@ -2219,6 +2289,11 @@
   "runs": 26,
   "lifts": 14
  },
+ "les-orres": {
+  "made": "2026-12-13",
+  "runs": 44,
+  "lifts": 21
+ },
  "les-sybelles": {
   "made": "2026-12-13",
   "runs": 132,
@@ -2333,6 +2408,11 @@
   "made": "2026-12-13",
   "runs": 17,
   "lifts": 2
+ },
+ "madrisa": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 12
  },
  "magic-mountain": {
   "made": "2026-11-25",
@@ -2598,6 +2678,11 @@
   "made": "2026-12-13",
   "runs": 22,
   "lifts": 6
+ },
+ "montagnes-de-lans": {
+  "made": "2026-12-13",
+  "runs": 27,
+  "lifts": 12
  },
  "montana-snowbowl": {
   "made": "2026-11-25",
@@ -3204,6 +3289,11 @@
   "runs": 39,
   "lifts": 14
  },
+ "planai-hochwurzen": {
+  "made": "2026-12-13",
+  "runs": 53,
+  "lifts": 26
+ },
  "platak": {
   "made": "2026-12-13",
   "runs": 11,
@@ -3299,10 +3389,20 @@
   "runs": 103,
   "lifts": 12
  },
+ "puy-saint-vincent": {
+  "made": "2026-12-13",
+  "runs": 31,
+  "lifts": 12
+ },
  "quechee": {
   "made": "2026-12-13",
   "runs": 13,
   "lifts": 3
+ },
+ "queyras-haut-guil-abries": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 8
  },
  "queyras-molines-saint-veran": {
   "made": "2026-12-13",
@@ -3343,6 +3443,11 @@
   "made": "2026-11-25",
   "runs": 68,
   "lifts": 7
+ },
+ "reiteralm": {
+  "made": "2026-12-13",
+  "runs": 30,
+  "lifts": 13
  },
  "resort-beijing-050860": {
   "made": "2026-12-13",
@@ -3894,6 +3999,11 @@
   "runs": 0,
   "lifts": 6
  },
+ "skiarena-andermatt-sedrun": {
+  "made": "2026-12-13",
+  "runs": 51,
+  "lifts": 18
+ },
  "skiarena-fackovske-sedlo": {
   "made": "2026-12-13",
   "runs": 3,
@@ -3948,6 +4058,11 @@
   "made": "2026-12-13",
   "runs": 34,
   "lifts": 9
+ },
+ "snow-park-oze-tokura": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 6
  },
  "snow-ridge": {
   "made": "2026-12-13",
@@ -4467,6 +4582,11 @@
  "tomamu": {
   "made": "2026-12-13",
   "runs": 29,
+  "lifts": 7
+ },
+ "torgnon": {
+  "made": "2026-12-13",
+  "runs": 10,
   "lifts": 7
  },
  "tottis-vigla": {

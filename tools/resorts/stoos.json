@@ -62,5 +62,6 @@
  },
  "two_way_lifts": [
   "Luftseilbahn Morschach-Stoos"
- ]
+ ],
+ "hold": "lifts 13 of OpenSkiMap's 30; only 13 of the 30 lifts OpenSkiMap assigns are on the map"
 }
