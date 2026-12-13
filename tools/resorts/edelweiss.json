@@ -1,0 +1,40 @@
+{
+ "id": "edelweiss",
+ "name": "エーデルワイススキーリゾート, Edelweiss",
+ "region": "Tochigi Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1458424098",
+ "include_ways": [
+  1458424116,
+  1458424332,
+  1458424476,
+  1458424567,
+  1458425492
+ ],
+ "osm_bbox": [
+  139.7443,
+  36.9098,
+  139.7608,
+  36.9279
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "67f3b6c1d33e63c5d6d657413c3533f4feb88376",
+  "cc": "JP",
+  "runs": 17,
+  "lifts": 5,
+  "rated": 0.706,
+  "skimap": "3907",
+  "web": "https://edelsnow.com/"
+ },
+ "area_name": "エーデルワイススキーリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

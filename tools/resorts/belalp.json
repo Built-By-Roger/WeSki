@@ -1,0 +1,53 @@
+{
+ "id": "belalp",
+ "name": "Belalp",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/15310559",
+ "include_ways": [
+  23551010,
+  23551013,
+  23602193,
+  23602221,
+  23602226,
+  23602293,
+  154193976,
+  218092588,
+  333503696,
+  365650592,
+  365650593,
+  1231171767,
+  1231171768
+ ],
+ "osm_bbox": [
+  7.9487,
+  46.3517,
+  8.0152,
+  46.4143
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "e9c0a197353bef2c6ed47d85c268582cae8ad8ea",
+  "cc": "CH",
+  "runs": 97,
+  "lifts": 13,
+  "rated": 0.99,
+  "skimap": "18041",
+  "web": "https://www.belalp.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "6 runs drawn twice; lifts not joined to the rest of the map (isolated by rule): Lift"
+}

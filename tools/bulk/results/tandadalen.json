@@ -1,0 +1,23 @@
+{
+ "id": "tandadalen",
+ "reachable": [
+  48,
+  48
+ ],
+ "auto_joins": 2,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [12.9862, 61.1669, 13.0535, 61.1856] to [12.9671, 61.1629, 13.0618, 61.19]"
+ ],
+ "seconds": 56,
+ "failed": null,
+ "built": "2026-12-13"
+}

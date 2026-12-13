@@ -1,0 +1,43 @@
+{
+ "id": "muntele-mic",
+ "name": "Muntele Mic",
+ "region": "Caras-Severin, RO",
+ "tz": "Europe/Bucharest",
+ "auto": true,
+ "area_osm": "way/1031421319",
+ "include_ways": [
+  28777908,
+  653401955,
+  653401968,
+  655035180,
+  898628523,
+  1031407832,
+  1031407834,
+  1246379100
+ ],
+ "osm_bbox": [
+  22.4601,
+  45.3536,
+  22.495,
+  45.374
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "b7443d19e7d96e34523f321fcfd44bddd0d9aca4",
+  "cc": "RO",
+  "runs": 29,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "12753",
+  "web": "https://weski.ro/"
+ },
+ "area_name": "Muntele Mic",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "id": "klausberg-skiarena",
+ "name": "Klausberg Skiarena",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/7751891",
+ "include_ways": [
+  27496067,
+  29202169,
+  29202173,
+  29202175,
+  29202499,
+  29202500,
+  29202662,
+  50649703,
+  50650081,
+  51046043,
+  51046051,
+  93842866,
+  93842867,
+  300289819,
+  327138778,
+  327139062,
+  679241490,
+  818895894,
+  818900135,
+  1239878172
+ ],
+ "osm_bbox": [
+  11.8543,
+  46.9115,
+  12.0718,
+  46.9975
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d68b7ce7be8a7b5b3a0e020eeb9dce4770f0da6b",
+  "cc": "IT",
+  "runs": 83,
+  "lifts": 20,
+  "rated": 1.0,
+  "skimap": "4418",
+  "web": "https://www.kronplatz.com/de/klausberg"
+ },
+ "area_name": "Klausberg Skiarena",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Alm-Express",
+  "Alpinwellt Family Skilift Weißenbach",
+  "Berger",
+  "Bernhard Glück",
+  "Family Fun Park",
+  "Pichler",
+  "Seenock",
+  "Snow Tubing Area",
+  "Sonnklar",
+  "Speikboden - Monte Spico",
+  "Tottomandl"
+ ],
+ "isolated_notes": {
+  "Alm-Express": "rule: not joined to the rest of the lifts on the map",
+  "Alpinwellt Family Skilift Weißenbach": "rule: not joined to the rest of the lifts on the map",
+  "Berger": "rule: not joined to the rest of the lifts on the map",
+  "Bernhard Glück": "rule: not joined to the rest of the lifts on the map",
+  "Family Fun Park": "rule: not joined to the rest of the lifts on the map",
+  "Pichler": "rule: not joined to the rest of the lifts on the map",
+  "Seenock": "rule: not joined to the rest of the lifts on the map",
+  "Snow Tubing Area": "rule: tubing or sledding lift",
+  "Sonnklar": "rule: not joined to the rest of the lifts on the map",
+  "Speikboden - Monte Spico": "rule: not joined to the rest of the lifts on the map",
+  "Tottomandl": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 39 of 82 run pieces reachable from a lift; lifts not joined to the rest of the map (isolated by rule): Speikboden - Monte Spico, Seenock, Sonnklar, Alm-Express, Bernhard Glück, Pichler"
+}

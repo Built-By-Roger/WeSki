@@ -1,0 +1,76 @@
+{
+ "id": "zao-onsen",
+ "name": "蔵王温泉スキー場, Zao Onsen",
+ "region": "Yamagata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/488305112",
+ "include_ways": [
+  27086487,
+  27086489,
+  27086492,
+  192598428,
+  192598429,
+  309920429,
+  309920430,
+  309920431,
+  309920432,
+  309920433,
+  309920434,
+  309920435,
+  309920436,
+  309920437,
+  309920438,
+  309920439,
+  309920440,
+  309920441,
+  309920442,
+  309920443,
+  309920444,
+  309920445,
+  309920446,
+  309920447,
+  309920448,
+  309920450,
+  309920452,
+  309920454,
+  309920456,
+  309920458,
+  309920459,
+  309920460,
+  310636837,
+  310636838,
+  854826601
+ ],
+ "osm_bbox": [
+  140.3773,
+  38.1418,
+  140.4352,
+  38.1808
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "7cfdd8ccb96dd792c0ee2357d28a9fd44c7d19c9",
+  "cc": "JP",
+  "runs": 91,
+  "lifts": 35,
+  "rated": 1.0,
+  "skimap": "1402",
+  "web": "https://www.zao-ski.or.jp/"
+ },
+ "area_name": "蔵王温泉スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "パラダイス第３ペア"
+ ],
+ "isolated_notes": {
+  "パラダイス第３ペア": "rule: not joined to the rest of the lifts on the map"
+ }
+}

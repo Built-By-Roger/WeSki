@@ -509,10 +509,123 @@
     "label": "Fire",
     "tel": "118"
    }
+  ],
+  "ME": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   },
+   {
+    "phone": "124",
+    "label": "Ambulance",
+    "tel": "124"
+   },
+   {
+    "phone": "122",
+    "label": "Police",
+    "tel": "122"
+   },
+   {
+    "phone": "123",
+    "label": "Fire",
+    "tel": "123"
+   }
+  ],
+  "AM": [
+   {
+    "phone": "112",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "112"
+   },
+   {
+    "phone": "103",
+    "label": "Ambulance",
+    "tel": "103"
+   },
+   {
+    "phone": "102",
+    "label": "Police",
+    "tel": "102"
+   },
+   {
+    "phone": "101",
+    "label": "Fire",
+    "tel": "101"
+   }
+  ],
+  "BY": [
+   {
+    "phone": "103",
+    "label": "Ambulance",
+    "tel": "103"
+   },
+   {
+    "phone": "102",
+    "label": "Police",
+    "tel": "102"
+   },
+   {
+    "phone": "101",
+    "label": "Fire",
+    "tel": "101"
+   }
+  ],
+  "CY": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "ZA": [
+   {
+    "phone": "10177",
+    "label": "Fire and ambulance",
+    "tel": "10177"
+   },
+   {
+    "phone": "10111",
+    "label": "Police",
+    "tel": "10111"
+   },
+   {
+    "phone": "112",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "112"
+   }
+  ],
+  "IR": [
+   {
+    "phone": "115",
+    "label": "Ambulance",
+    "tel": "115"
+   },
+   {
+    "phone": "110",
+    "label": "Police",
+    "tel": "110"
+   },
+   {
+    "phone": "125",
+    "label": "Fire",
+    "tel": "125"
+   }
+  ],
+  "IN": [
+   {
+    "phone": "112",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "112"
+   }
   ]
  },
  "resorts": {
   "2in1-shirakaba-2-in-1": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "365-imajo-365": {
    "country": "JP",
    "checked": "2026-12-13"
   },
@@ -537,11 +650,19 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "adneram-skitrekk": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "afton-alps": {
    "country": "US",
    "checked": "2026-11-23"
   },
   "aizu-kogen-daikura": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "aizu-kogen-takahata": {
    "country": "JP",
    "checked": "2026-12-13"
   },
@@ -689,6 +810,10 @@
   },
   "aussois": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "bachledova-dolina": {
+   "country": "SK",
    "checked": "2026-12-13"
   },
   "badger-pass": {
@@ -1160,6 +1285,10 @@
    "country": "AR",
    "checked": "2026-12-13"
   },
+  "charlotte-pass": {
+   "country": "AU",
+   "checked": "2026-12-13"
+  },
   "cherry-peak": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1305,6 +1434,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "diedamskopf": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "dodge-ridge": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1341,6 +1474,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "edelweiss": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "eldora": {
    "country": "US",
    "phone": "303-258-8102",
@@ -1359,6 +1496,10 @@
   },
   "espace-diamant": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "estacio-d-esqui-baqueira-beret": {
+   "country": "ES",
    "checked": "2026-12-13"
   },
   "fairmont-hot-springs": {
@@ -1494,6 +1635,10 @@
    "note": "the resort page says FOR PATROL AND EMERGENCIES, CALL 604.998.4321; found by web search (page not opened from the container), and the page is the summer safety page",
    "checked": "2026-11-24"
   },
+  "grovelfjall": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "gunstock-recreation": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1511,6 +1656,10 @@
    "checked": "2026-12-13"
   },
   "hakuba-happo-one": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "hakuba-iwatake": {
    "country": "JP",
    "checked": "2026-12-13"
   },
@@ -1638,6 +1787,14 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "iizuna-higashi-kogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "isaberg-hestra": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "ishiuchi-maruyama": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -1734,6 +1891,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "katashina-ogna-hotaka-snow": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "kaunertaler-gletscher": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -1806,6 +1967,10 @@
   "kitzski": {
    "country": "AT",
    "checked": "2026-11-24"
+  },
+  "klappen": {
+   "country": "SE",
+   "checked": "2026-12-13"
   },
   "klovsjo-storhogna": {
    "country": "SE",
@@ -2097,6 +2262,10 @@
   },
   "medicine-lodge": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "meiho": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "minakami-kogen": {
@@ -2499,8 +2668,16 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "orcieres-merlette": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "otis-ridge": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "ovronnaz": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "owl-s-head": {
@@ -2775,6 +2952,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "rosa-khutor": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "rotarun": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2808,6 +2989,10 @@
    "source": "https://www.saddlebackmaine.com/about-us/ski-patrol/",
    "checked": "2026-11-23"
   },
+  "safsen": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "saint-bruno": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2823,6 +3008,10 @@
   "santa-fe-santa-fe-q38555": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "sapporo-teine": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "saskadena-six": {
    "country": "US",
@@ -2840,6 +3029,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "schonried-saanenmoser-zweisimmen-st-step": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "schuss-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2850,6 +3043,10 @@
   },
   "scuol-motta-naluns": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "see": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "serfaus-fiss-ladis": {
@@ -2898,6 +3095,10 @@
   },
   "shijinglong": {
    "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "shinshu-matsumoto-nomugitoge": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "shirakaba-kogen-kokusai": {
@@ -2971,6 +3172,10 @@
   },
   "skiarena-fackovske-sedlo": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "skiarena-karlov": {
+   "country": "CZ",
    "checked": "2026-12-13"
   },
   "skiwelt": {
@@ -3063,6 +3268,10 @@
   },
   "snowy-range": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "sobolinaya": {
+   "country": "RU",
    "checked": "2026-12-13"
   },
   "soda-springs": {
@@ -3270,6 +3479,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "takasu-snow-park": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "tamarack": {
    "country": "US",
    "phone": "208-325-1031",
@@ -3277,6 +3490,10 @@
    "label": "Tamarack emergencies only (security)",
    "source": "https://skimap.org/skimaps/view/49309",
    "checked": "2026-11-23"
+  },
+  "tandadalen": {
+   "country": "SE",
+   "checked": "2026-12-13"
   },
   "tanndalen": {
    "country": "SE",
@@ -3564,6 +3781,10 @@
    "source": "https://www.skiwildcat.com/-/aemasset/sitecore/wildcat/maps/20221122_WC_winter-trail_map_001.pdf",
    "checked": "2026-11-24"
   },
+  "wildhaus": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "wildkogel": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -3587,6 +3808,10 @@
    "label": "Windham Ski Patrol first aid room (emergencies)",
    "source": "https://www.windhammountainclub.com/contact-us/",
    "checked": "2026-11-23"
+  },
+  "winghills-shiratori": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "winsport-canada-olympic-park": {
    "country": "CA",
@@ -3665,6 +3890,10 @@
    "checked": "2026-12-13"
   },
   "yuzawa-park-yuzawa-paku-suki-ba": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "zao-onsen": {
    "country": "JP",
    "checked": "2026-12-13"
   },

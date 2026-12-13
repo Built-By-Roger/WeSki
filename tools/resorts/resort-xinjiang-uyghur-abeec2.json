@@ -1,0 +1,56 @@
+{
+ "id": "resort-xinjiang-uyghur-abeec2",
+ "name": "将军山滑雪场",
+ "region": "Xinjiang Uyghur, China",
+ "tz": "Asia/Urumqi",
+ "auto": true,
+ "area_osm": "way/913214961",
+ "include_ways": [
+  913214956,
+  913214957,
+  913214960,
+  1020463114,
+  1020463115,
+  1095470831,
+  1095470834,
+  1095470852,
+  1333156654,
+  1344750340,
+  1344750341,
+  1344750342,
+  1344750343,
+  1344750344,
+  1470041738
+ ],
+ "osm_bbox": [
+  88.1317,
+  47.8013,
+  88.1788,
+  47.848
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "abeec2d49d52dd669f98e426fa601a59a1badd1c",
+  "cc": "CN",
+  "runs": 28,
+  "lifts": 15,
+  "rated": 0.607,
+  "skimap": "13918",
+  "web": null
+ },
+ "area_name": "将军山滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

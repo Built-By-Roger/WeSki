@@ -1,0 +1,39 @@
+{
+ "id": "winghills-shiratori",
+ "name": "ウィングヒルズ白鳥リゾート, WINGHILLS Shiratori",
+ "region": "Gifu Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/257625735",
+ "include_ways": [
+  257625744,
+  257625745,
+  257625746,
+  452691964
+ ],
+ "osm_bbox": [
+  136.7988,
+  35.9626,
+  136.8228,
+  35.984
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "ad7cd6055fe2c3a26b5ccc2c6416c6fd10069cb5",
+  "cc": "JP",
+  "runs": 13,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1716",
+  "web": "https://winghills.net/"
+ },
+ "area_name": "ウィングヒルズ白鳥リゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

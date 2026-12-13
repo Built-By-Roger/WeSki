@@ -200,6 +200,9 @@ GENERAL = {"CA": [{"phone": "911", "label": "Emergency services (police, fire, a
 # Sourced general numbers (tools/bulk/emergency_general.json): Wikipedia's "List of emergency telephone numbers"
 # (read 2026-12-13); Croatia from "Telephone numbers in Croatia"; Liechtenstein from the "112" article, where 112
 # reaches the police only, so the ambulance number 144 comes first. Lebanon is left out: the page contradicts itself.
+# Added 2026-12-13 from the "112" article's country list: Armenia, Belarus (112 reaches fire only, so it is left out),
+# Cyprus, South Africa, Iran (112 there is the Red Crescent ambulance, so 115 comes first) and India; Montenegro from
+# "Telephone numbers in Montenegro". Uzbekistan and Greenland are left out: no clear source.
 # These win over the numbers typed into GENERAL above, and a country with neither is held (never guess a number).
 _EG = f"{ROOT}/tools/bulk/emergency_general.json"
 SOURCED = json.load(open(_EG)) if os.path.exists(_EG) else {}

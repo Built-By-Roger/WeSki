@@ -434,5 +434,114 @@
    "label": "Fire",
    "tel": "118"
   }
+ ],
+ "ME": [
+  {
+   "phone": "112",
+   "label": "European emergency number",
+   "tel": "112"
+  },
+  {
+   "phone": "124",
+   "label": "Ambulance",
+   "tel": "124"
+  },
+  {
+   "phone": "122",
+   "label": "Police",
+   "tel": "122"
+  },
+  {
+   "phone": "123",
+   "label": "Fire",
+   "tel": "123"
+  }
+ ],
+ "AM": [
+  {
+   "phone": "112",
+   "label": "Emergency services (police, fire, ambulance)",
+   "tel": "112"
+  },
+  {
+   "phone": "103",
+   "label": "Ambulance",
+   "tel": "103"
+  },
+  {
+   "phone": "102",
+   "label": "Police",
+   "tel": "102"
+  },
+  {
+   "phone": "101",
+   "label": "Fire",
+   "tel": "101"
+  }
+ ],
+ "BY": [
+  {
+   "phone": "103",
+   "label": "Ambulance",
+   "tel": "103"
+  },
+  {
+   "phone": "102",
+   "label": "Police",
+   "tel": "102"
+  },
+  {
+   "phone": "101",
+   "label": "Fire",
+   "tel": "101"
+  }
+ ],
+ "CY": [
+  {
+   "phone": "112",
+   "label": "European emergency number",
+   "tel": "112"
+  }
+ ],
+ "ZA": [
+  {
+   "phone": "10177",
+   "label": "Fire and ambulance",
+   "tel": "10177"
+  },
+  {
+   "phone": "10111",
+   "label": "Police",
+   "tel": "10111"
+  },
+  {
+   "phone": "112",
+   "label": "Emergency services (police, fire, ambulance)",
+   "tel": "112"
+  }
+ ],
+ "IR": [
+  {
+   "phone": "115",
+   "label": "Ambulance",
+   "tel": "115"
+  },
+  {
+   "phone": "110",
+   "label": "Police",
+   "tel": "110"
+  },
+  {
+   "phone": "125",
+   "label": "Fire",
+   "tel": "125"
+  }
+ ],
+ "IN": [
+  {
+   "phone": "112",
+   "label": "Emergency services (police, fire, ambulance)",
+   "tel": "112"
+  }
  ]
 }

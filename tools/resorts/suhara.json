@@ -1,0 +1,46 @@
+{
+ "id": "suhara",
+ "name": "須原スキー場, Suhara",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201570295",
+ "include_ways": [
+  627250553,
+  627250554,
+  627250555,
+  627250556
+ ],
+ "osm_bbox": [
+  139.0002,
+  37.3203,
+  139.0201,
+  37.339
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "dad423758a960bf437b02a307a0695c74903cdbb",
+  "cc": "JP",
+  "runs": 11,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "3554",
+  "web": "https://www.suhara-ski.com/"
+ },
+ "area_name": "須原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift, Lift"
+}
