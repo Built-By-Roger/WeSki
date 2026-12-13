@@ -1,0 +1,44 @@
+{
+ "id": "glencoe-mountain",
+ "name": "Glencoe Mountain",
+ "region": "Highland, GB",
+ "tz": "Europe/London",
+ "auto": true,
+ "area_osm": "way/258880201",
+ "include_ways": [
+  21040208,
+  21040210,
+  21040211,
+  21040213,
+  21040214,
+  22821386,
+  847122043,
+  847122044,
+  1497530684
+ ],
+ "osm_bbox": [
+  -4.8573,
+  56.6089,
+  -4.8219,
+  56.6345
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fafa43aac37c73502229a75ea9bd44ad2c66dcba",
+  "cc": "GB",
+  "runs": 31,
+  "lifts": 9,
+  "rated": 0.935,
+  "skimap": "1050",
+  "web": "http://www.glencoemountain.com/"
+ },
+ "area_name": "Glencoe Mountain Resort",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

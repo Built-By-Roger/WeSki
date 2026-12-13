@@ -1,0 +1,58 @@
+{
+ "id": "dwie-doliny-muszyna-wierchomla",
+ "name": "Dwie Doliny Muszyna-Wierchomla",
+ "region": "Lesser Poland Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "relation/4718160",
+ "include_ways": [
+  203984303,
+  203984305,
+  203984308,
+  203984312,
+  203984313,
+  203984314,
+  203984316,
+  330305892,
+  331333924,
+  493543774
+ ],
+ "osm_bbox": [
+  20.818,
+  49.3916,
+  20.8648,
+  49.4327
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ff5fc21811a019eb62ce83b0b8b8220dd63faec7",
+  "cc": "PL",
+  "runs": 24,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "12542",
+  "web": "https://www.wierchomla.com.pl/stacja-narciarska-zima"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Frycek",
+  "Płatek",
+  "Surface lift",
+  "Szczawnik I",
+  "Szczawnik II"
+ ],
+ "isolated_notes": {
+  "Frycek": "rule: not joined to the rest of the lifts on the map",
+  "Płatek": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map",
+  "Szczawnik I": "rule: not joined to the rest of the lifts on the map",
+  "Szczawnik II": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Szczawnik I"
+}

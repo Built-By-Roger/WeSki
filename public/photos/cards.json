@@ -674,6 +674,11 @@
   "runs": 31,
   "lifts": 13
  },
+ "cerro-castor": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 11
+ },
  "chamrousse-isere-13e89a": {
   "made": "2026-12-13",
   "runs": 51,
@@ -994,6 +999,11 @@
   "runs": 29,
   "lifts": 3
  },
+ "gautefall-skisenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "geilo-viken-5acf20": {
   "made": "2026-12-13",
   "runs": 14,
@@ -1013,6 +1023,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 6
+ },
+ "glencoe-mountain": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 9
  },
  "gore-mountain": {
   "made": "2026-11-25",
@@ -1414,6 +1429,11 @@
   "runs": 6,
   "lifts": 5
  },
+ "kittelfjall": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 5
+ },
  "kitzski": {
   "made": "2026-11-25",
   "runs": 97,
@@ -1538,6 +1558,11 @@
   "made": "2026-12-13",
   "runs": 34,
   "lifts": 5
+ },
+ "lecht-2090": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 11
  },
  "les-7-laux": {
   "made": "2026-12-13",
@@ -1744,6 +1769,11 @@
   "runs": 8,
   "lifts": 4
  },
+ "minami-furano": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 2
+ },
  "misery-mountain-hill": {
   "made": "2026-12-13",
   "runs": 30,
@@ -1892,6 +1922,11 @@
  "mount-gull": {
   "made": "2026-12-13",
   "runs": 10,
+  "lifts": 5
+ },
+ "mount-hutt": {
+  "made": "2026-12-13",
+  "runs": 32,
   "lifts": 5
  },
  "mount-kato": {
@@ -2048,6 +2083,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 5
+ },
+ "myrkdalen": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 9
  },
  "mystery-mountain-winter-park": {
   "made": "2026-12-13",
@@ -2323,6 +2363,11 @@
   "made": "2026-12-13",
   "runs": 20,
   "lifts": 3
+ },
+ "porters": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 6
  },
  "portillo": {
   "made": "2026-12-13",
@@ -2624,6 +2669,11 @@
   "runs": 34,
   "lifts": 4
  },
+ "shymbulak": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 11
+ },
  "sierra-at-tahoe": {
   "made": "2026-11-25",
   "runs": 49,
@@ -2809,6 +2859,11 @@
   "runs": 87,
   "lifts": 9
  },
+ "solnechnaya-dolina-sunny-valley": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 10
+ },
  "sommet-edelweiss": {
   "made": "2026-12-13",
   "runs": 20,
@@ -2868,6 +2923,11 @@
   "made": "2026-11-25",
   "runs": 75,
   "lifts": 14
+ },
+ "storlien": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 9
  },
  "stoten-i-salen": {
   "made": "2026-12-13",
@@ -2973,6 +3033,11 @@
   "made": "2026-12-13",
   "runs": 13,
   "lifts": 5
+ },
+ "szczyrk-mountain": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 11
  },
  "tahko": {
   "made": "2026-12-13",
