@@ -79,7 +79,7 @@ to that mountain come in with your edits: look over the preview before publishin
 2. Save it twice, never in a chat:
    - Cloudflare: Workers & Pages → `skiwithme` → Settings → Variables and secrets → add a **secret** named
      `STUDIO_GITHUB_TOKEN`.
-   - GitHub: the repository → Settings → Secrets and variables → Actions → New repository secret `STUDIO_GITHUB_TOKEN`.
+   - GitHub: the repository → Settings → Environments → `production` → Add environment secret `STUDIO_GITHUB_TOKEN`.
 3. GitHub: the repository → Settings → Actions → General → Workflow permissions: tick **"Allow GitHub Actions to create
    and approve pull requests"** (only needed if the record pull request is not opened).
 4. If `main` requires reviews before merging, either let the owners' token bypass that rule for `studio/*` branches,

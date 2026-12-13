@@ -108,8 +108,7 @@ The table under it lists every limit with the amount used, the change per day ov
    - on the Worker: `npx wrangler secret put USAGE_SECRET -c wrangler.assets.jsonc` (it asks for the value), or
      Cloudflare dashboard → Workers & Pages → skiwithme → Settings → Variables and secrets → Add → type Secret, name
      `USAGE_SECRET`;
-   - in GitHub, the same value: Settings → Secrets and variables → Actions → **Secrets** → New repository secret,
-     name `USAGE_SECRET`.
+   - in GitHub, the same value: Settings → Environments → `production` → Add environment secret, name `USAGE_SECRET`.
 4. **Email as well as GitHub (optional).** GitHub already emails the owners. To also get the alert at
    hello@builtbyroger.app (which the owner forwards to their own inbox), set the repository variable `USAGE_EMAIL` =
    `on` (step 3 above must be done too: the workflow uses the secret). Nothing else to set up: the Worker sends it

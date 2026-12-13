@@ -71,6 +71,7 @@ jobs:
   deploy:
     needs: [lint-and-smoke, ios-prepare]
     runs-on: ubuntu-latest
+    environment: production   # its secrets are only given to runs on main (#324)
     timeout-minutes: 60   # room for a full map download when nothing was kept and the API asks us to wait
     steps:
       - uses: actions/checkout@v7

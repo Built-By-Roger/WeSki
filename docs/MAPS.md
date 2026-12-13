@@ -148,8 +148,8 @@ tests/            unit tests (routing, tracker, group rules, resort data, transl
 
 `.github/workflows/deploy.yml` runs the tests, builds, and deploys on every push to `main`. It uses
 `wrangler.assets.jsonc`, which uploads the app and map data as Cloudflare static assets (so resort data is not bound by
-the 3 MB Worker limit; the resorts are tens of MB) and leaves the Worker to serve `/api/*` only. It needs two repository
-secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+the 3 MB Worker limit; the resorts are tens of MB) and leaves the Worker to serve `/api/*` only. It needs two
+secrets: `CLOUDFLARE_API_TOKEN` (in the `production` environment, #324) and `CLOUDFLARE_ACCOUNT_ID`.
 
 `npm run deploy` embeds the files in the Worker instead and only fits while the data stays under 3 MB compressed, which
 it no longer does: deploy by merging a pull request.

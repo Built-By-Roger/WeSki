@@ -219,9 +219,9 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
 
 1. **Create app:** name SkiWithMe; English (United States); App; Free (passes are in-app purchases; a free app cannot be
    made paid later, which is fine); tick both declarations.
-2. **Upload key (once):** add a GitHub token that may write secrets as the secret `SECRETS_ADMIN_TOKEN` (GitHub →
-   Settings → Developer settings → Fine-grained tokens: this repository only, "Secrets: Read and write"), then Actions →
-   "Android upload key (one time)" → Run workflow. Afterwards the token can be deleted.
+2. **Upload key (once):** add a GitHub token that may write the `production` environment's secrets to that environment as
+   `SECRETS_ADMIN_TOKEN` (GitHub → Settings → Developer settings → Fine-grained tokens: this repository only,
+   "Environments: Read and write"), then Actions → "Android upload key (one time)" → Run workflow. Afterwards the token can be deleted.
 3. **Get the Play Store file:** Actions → "Android beta" → Run workflow → when it finishes, download "SkiWithMe-android"
    and unzip it: `SkiWithMe-play.aab` is the file for Google.
 4. **Internal testing:** Play Console → Testing → Internal testing → Create new release → let Google manage the app
