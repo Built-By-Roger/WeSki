@@ -108,7 +108,8 @@ The version in the App Store and Google Play is separate and is still set in the
 **Check afterwards:**
 
 1. Actions → Deploy → the run with the release's name is green, and its job "live" is too. If a test failed, the live site
-   still has the old version. If it failed by chance (a slow download, say), press "Re-run failed jobs" on that run.
+   still has the old version. If it failed by chance (a slow download, say), press "Re-run failed jobs" on that run,
+   but only if no newer release has been published since: it would put this older version over the newer one.
 2. Open https://skiwithme.builtbyroger.app, close it and open it again, and look at what changed.
 3. "iPhone beta" and "Android beta" are green. They run on their own: one can fail while the website is fine.
 

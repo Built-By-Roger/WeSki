@@ -120,6 +120,7 @@ describe('going live only with a release', () => {
     for (const j of ['live', 'test-site']) expect(field(deploy.jobs[j], 'needs'), j).toBe(`[${tests.join(', ')}]`);
     // each step exactly so: nothing that lets it fail quietly, skips the maps or takes other code than the run's own
     expect(deploy.jobs['lint-and-smoke']).toMatch(/\n {6}- run: npm run lint\n {6}- [^]*\n {6}- run: npm run smoke\n {6}- /);
+    expect(deploy.jobs['ios-prepare']).toMatch(/\n {6}- run: node ios-beta\/prepare\.mjs\n {6}- run: npm run build:assets\s*$/);
     expect(deploy.jobs.test).toMatch(/\n {10}node tools\/maps_r2\.mjs pull --all\n[^]*\n {6}- run: npm test\s*$/);
     expect(deploy.text).not.toMatch(/WESKI_NO_MAPS|^\s+(- )?(ref|repository):/m);
   });
@@ -132,7 +133,7 @@ describe('going live only with a release', () => {
   it('no other job deploys either site', () => {
     for (const f of readdirSync('.github/workflows')) {
       for (const [name, job] of Object.entries(read(f).jobs)) {
-        const lines = job.split('\n').filter((l) => !l.includes('--dry-run'));
+        const lines = job.replace(/\\\n\s*/g, '').split('\n').filter((l) => !l.includes('--dry-run'));
         const deploys = lines.filter((l) => /wrangler\S*\s+(\S+\s+)*(deploy|rollback)\b|wrangler-action|npm run deploy/.test(l)).map((l) => l.trim());
         expect(deploys, `${f} ${name}: live`).toEqual(f === 'deploy.yml' && name === 'live' ? ['npx wrangler deploy -c wrangler.assets.jsonc && exit 0'] : []);
         expect(/preview\/deploy\.mjs/.test(lines.join('\n')), `${f} ${name}: test site`).toBe(f === 'deploy.yml' && name === 'test-site');
@@ -145,7 +146,7 @@ describe('going live only with a release', () => {
     for (const f of readdirSync('.github/workflows')) {
       const wf = read(f);
       expect(wf.text, f).not.toContain('pull_request_target');
-      for (const [name, job] of Object.entries(wf.jobs)) if (/secrets\W+CLOUDFLARE_API_TOKEN\b|\(\s*secrets\s*\)|secrets: *inherit/.test(job)) withToken.push(`${f} ${name}`);
+      for (const [name, job] of Object.entries(wf.jobs)) if (/secrets\W+CLOUDFLARE_API_TOKEN\b|\(\s*secrets\s*\)|secrets: *inherit/i.test(job)) withToken.push(`${f} ${name}`);
     }
     expect(withToken.sort()).toEqual(['deploy.yml live', 'deploy.yml test-site', 'studio.yml rebuild', 'usage.yml usage']);
   });
