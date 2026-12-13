@@ -1,0 +1,59 @@
+{
+ "id": "montgenevre",
+ "name": "Montgenèvre",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/45438172",
+ "include_ways": [
+  39180558,
+  44395978,
+  44395979,
+  44395981,
+  44395982,
+  44395983,
+  44395984,
+  44395985,
+  44395988,
+  44395989,
+  44395990,
+  44398074,
+  44398075,
+  100627252,
+  203990392,
+  203991091,
+  203991845,
+  203992925,
+  203995364,
+  320329462,
+  475657398,
+  769086851,
+  1033917540,
+  1033917573
+ ],
+ "osm_bbox": [
+  6.7017,
+  44.8901,
+  6.7558,
+  44.9666
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "b1a655113e872a26a397061747cc833b8a6932b2",
+  "cc": "FR",
+  "runs": 132,
+  "lifts": 24,
+  "rated": 0.985,
+  "skimap": null,
+  "web": "https://www.montgenevre.com"
+ },
+ "area_name": "Montgenèvre",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
