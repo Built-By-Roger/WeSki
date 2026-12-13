@@ -1,0 +1,23 @@
+{
+ "id": "eikedalen-skisenter",
+ "reachable": [
+  19,
+  19
+ ],
+ "auto_joins": 1,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [5.8922, 60.3999, 5.9325, 60.4243] to [5.8832, 60.3924, 5.9349, 60.4275]"
+ ],
+ "seconds": 41,
+ "failed": null,
+ "built": "2026-12-13"
+}

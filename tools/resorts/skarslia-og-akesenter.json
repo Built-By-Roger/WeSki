@@ -1,0 +1,38 @@
+{
+ "id": "skarslia-og-akesenter",
+ "name": "Skarslia Ski- og Akesenter",
+ "region": "Viken, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "way/543929603",
+ "include_ways": [
+  48151461,
+  1352304724
+ ],
+ "osm_bbox": [
+  8.2727,
+  60.6793,
+  8.2973,
+  60.6926
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f701c21276cd116589764b4deda1dbb5e8383c61",
+  "cc": "NO",
+  "runs": 10,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "14593",
+  "web": "https://skarslia.no/"
+ },
+ "area_name": "Skarslia Ski- og Akesenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "30% of the run length has no rating in OpenStreetMap"
+}
