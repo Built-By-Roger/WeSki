@@ -842,7 +842,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1290,7 +1290,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1573,6 +1573,27 @@
   "ext": [
    7224,
    6146
+  ]
+ },
+ {
+  "id": "bergbahnen-disentis",
+  "name": "Bergbahnen Disentis",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.72373,
+  "lon": 8.78359,
+  "baseLat": 46.70095,
+  "baseLon": 8.84101,
+  "top": 2770,
+  "base": 1224,
+  "trails": 30,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 1126273,
+  "checked": false,
+  "ext": [
+   6594,
+   5586
   ]
  },
  {
@@ -2163,7 +2184,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2821,7 +2842,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2842,7 +2863,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4796,6 +4817,27 @@
   ]
  },
  {
+  "id": "elsigenalp",
+  "name": "Elsigenalp",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.53163,
+  "lon": 7.63595,
+  "baseLat": 46.5291,
+  "baseLon": 7.60647,
+  "top": 2282,
+  "base": 1322,
+  "trails": 20,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 467724,
+  "checked": false,
+  "ext": [
+   3850,
+   3570
+  ]
+ },
+ {
   "id": "elysian-gangchon",
   "name": "\uc5d8\ub9ac\uc2dc\uc548 \uac15\ucd0c, Elysian Gangchon",
   "region": "Kangwon-Do, South Korea",
@@ -5710,7 +5752,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -5781,6 +5823,27 @@
   "ext": [
    1820,
    1554
+  ]
+ },
+ {
+  "id": "gstaad-saanen-rougemont",
+  "name": "Gstaad - Saanen - Rougemont",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.45974,
+  "lon": 7.20458,
+  "baseLat": 46.48575,
+  "baseLon": 7.20853,
+  "top": 2157,
+  "base": 968,
+  "trails": 11,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 1142486,
+  "checked": false,
+  "ext": [
+   7000,
+   5082
   ]
  },
  {
@@ -5967,7 +6030,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -6375,7 +6438,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -8318,6 +8381,27 @@
   ]
  },
  {
+  "id": "l-alpe-du-grand-serre",
+  "name": "L'Alpe du Grand Serre",
+  "region": "Is\u00e8re, France",
+  "tz": "Europe/Paris",
+  "lat": 44.99138,
+  "lon": 5.84506,
+  "baseLat": 45.02217,
+  "baseLon": 5.8621,
+  "top": 2166,
+  "base": 1375,
+  "trails": 34,
+  "lifts": 14,
+  "zones": false,
+  "bytes": 636183,
+  "checked": false,
+  "ext": [
+   3640,
+   5166
+  ]
+ },
+ {
   "id": "la-clusaz",
   "name": "La Clusaz",
   "region": "Haute-Savoie, France",
@@ -8932,6 +9016,27 @@
   "ext": [
    9880,
    11440
+  ]
+ },
+ {
+  "id": "leukerbad-torrent",
+  "name": "Leukerbad (Torrent)",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.37438,
+  "lon": 7.66263,
+  "baseLat": 46.37387,
+  "baseLon": 7.62912,
+  "top": 2595,
+  "base": 1385,
+  "trails": 21,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 650939,
+  "checked": false,
+  "ext": [
+   4004,
+   3766
   ]
  },
  {
@@ -10442,7 +10547,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -13030,7 +13135,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -14924,7 +15029,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -18892,7 +18997,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

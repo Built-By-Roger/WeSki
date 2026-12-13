@@ -1,0 +1,45 @@
+{
+ "id": "gstaad-saanen-rougemont",
+ "name": "Gstaad - Saanen - Rougemont",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/665161040",
+ "include_ways": [
+  49070881,
+  82714880,
+  86249797,
+  86249799,
+  86249803,
+  86249813,
+  86249829,
+  124787982,
+  386943453,
+  1462657010
+ ],
+ "osm_bbox": [
+  7.1969,
+  46.4449,
+  7.2861,
+  46.4904
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "6706227f52c321acb67f28aea019d52a65fdbeb0",
+  "cc": "CH",
+  "runs": 34,
+  "lifts": 10,
+  "rated": 0.971,
+  "skimap": "1000",
+  "web": "https://www.gstaad.ch/bergbahnen/"
+ },
+ "area_name": "Gstaad - Saanen - Rougemont",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
