@@ -1,0 +1,53 @@
+{
+ "id": "beidahu",
+ "name": "Beidahu Ski Resort, 北大湖滑雪度假区",
+ "region": "Jilin, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/1232164322",
+ "include_ways": [
+  917201337,
+  917201340,
+  917201342,
+  917201357,
+  917201366,
+  917201368,
+  917204617,
+  1145016961,
+  1241796718,
+  1241796719,
+  1241796720,
+  1241796721,
+  1313129891,
+  1564657042,
+  1564657046,
+  1564657047,
+  1564657048,
+  1564657049
+ ],
+ "osm_bbox": [
+  126.5755,
+  43.3947,
+  126.6602,
+  43.4304
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "1de6206a0bf70c0499d14cff30a1db68d3b89a1f",
+  "cc": "CN",
+  "runs": 80,
+  "lifts": 18,
+  "rated": 0.738,
+  "skimap": "1178",
+  "web": "https://www.beidahu.com/"
+ },
+ "area_name": "Beidahu Ski Resort",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

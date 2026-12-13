@@ -164,6 +164,11 @@
   "runs": 11,
   "lifts": 8
  },
+ "beidahu": {
+  "made": "2026-12-13",
+  "runs": 46,
+  "lifts": 18
+ },
  "belle-neige": {
   "made": "2026-12-13",
   "runs": 19,
@@ -609,6 +614,11 @@
   "runs": 13,
   "lifts": 3
  },
+ "falls-creek": {
+  "made": "2026-12-13",
+  "runs": 70,
+  "lifts": 14
+ },
  "fernie-alpine": {
   "made": "2026-11-25",
   "runs": 133,
@@ -618,6 +628,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 4
+ },
+ "fu-s-snow": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "galibier-thabor": {
   "made": "2026-12-13",
@@ -799,6 +814,11 @@
   "runs": 143,
   "lifts": 17
  },
+ "javorinka": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "jay-peak": {
   "made": "2026-11-25",
   "runs": 91,
@@ -813,6 +833,11 @@
   "made": "2026-11-25",
   "runs": 29,
   "lifts": 7
+ },
+ "karpacz-arena": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 9
  },
  "kelly-canyon": {
   "made": "2026-12-13",
@@ -1458,6 +1483,11 @@
   "made": "2026-11-25",
   "runs": 68,
   "lifts": 7
+ },
+ "resort-xinjiang-uyghur-6230ab": {
+  "made": "2026-12-13",
+  "runs": 55,
+  "lifts": 10
  },
  "revelstoke-mountain": {
   "made": "2026-11-25",

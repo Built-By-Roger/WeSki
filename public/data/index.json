@@ -351,7 +351,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -562,7 +562,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -667,7 +667,7 @@
   "trails": 26,
   "lifts": 6,
   "zones": true,
-  "bytes": 257312,
+  "bytes": 222709,
   "checked": false,
   "ext": [
    1694,
@@ -693,6 +693,28 @@
   "ext": [
    2002,
    2156
+  ]
+ },
+ {
+  "id": "beidahu",
+  "name": "Beidahu Ski Resort, \u5317\u5927\u6e56\u6ed1\u96ea\u5ea6\u5047\u533a",
+  "region": "Jilin, China",
+  "tz": "Asia/Shanghai",
+  "lat": 43.41143,
+  "lon": 126.65468,
+  "baseLat": 43.42136,
+  "baseLon": 126.6066,
+  "top": 1398,
+  "base": 506,
+  "trails": 46,
+  "lifts": 18,
+  "zones": true,
+  "bytes": 861540,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6916,
+   3654
   ]
  },
  {
@@ -772,7 +794,7 @@
   "trails": 15,
   "lifts": 6,
   "zones": true,
-  "bytes": 222356,
+  "bytes": 190169,
   "checked": false,
   "ext": [
    1932,
@@ -1088,7 +1110,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1130,7 +1152,7 @@
   "trails": 19,
   "lifts": 4,
   "zones": false,
-  "bytes": 205813,
+  "bytes": 173446,
   "checked": false,
   "ext": [
    1638,
@@ -1550,7 +1572,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1571,7 +1593,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -1676,7 +1698,7 @@
   "trails": 11,
   "lifts": 7,
   "zones": false,
-  "bytes": 176414,
+  "bytes": 150314,
   "checked": false,
   "ext": [
    1372,
@@ -2571,6 +2593,28 @@
   ]
  },
  {
+  "id": "falls-creek",
+  "name": "Falls Creek",
+  "region": "Victoria, Australia",
+  "tz": "Australia/Melbourne",
+  "lat": -36.86505,
+  "lon": 147.26557,
+  "baseLat": -36.86229,
+  "baseLon": 147.27683,
+  "top": 1774,
+  "base": 1508,
+  "trails": 70,
+  "lifts": 14,
+  "zones": false,
+  "bytes": 467655,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3024,
+   3360
+  ]
+ },
+ {
   "id": "fernie-alpine",
   "name": "Fernie Alpine",
   "region": "British Columbia, Canada",
@@ -2610,6 +2654,27 @@
   "ext": [
    1092,
    1190
+  ]
+ },
+ {
+  "id": "fu-s-snow",
+  "name": "\u30d5\u30c3\u30ba\u30b9\u30ce\u30fc\u30a8\u30ea\u30a2, Fu's snow area",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 42.94618,
+  "lon": 141.2749,
+  "baseLat": 42.95421,
+  "baseLon": 141.27795,
+  "top": 544,
+  "base": 251,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 176616,
+  "checked": false,
+  "ext": [
+   1372,
+   1862
   ]
  },
  {
@@ -2836,7 +2901,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -2900,7 +2965,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -3027,7 +3092,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -3132,7 +3197,7 @@
   "trails": 21,
   "lifts": 5,
   "zones": false,
-  "bytes": 217527,
+  "bytes": 184044,
   "checked": false,
   "ext": [
    1820,
@@ -3216,7 +3281,7 @@
   "trails": 25,
   "lifts": 7,
   "zones": true,
-  "bytes": 233401,
+  "bytes": 204693,
   "checked": false,
   "ext": [
    1596,
@@ -3372,6 +3437,28 @@
   ]
  },
  {
+  "id": "javorinka",
+  "name": "Javorinka",
+  "region": "Zilina, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 48.94573,
+  "lon": 18.53108,
+  "baseLat": 48.9534,
+  "baseLon": 18.52091,
+  "top": 968,
+  "base": 659,
+  "trails": 0,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 160974,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1918,
+   1792
+  ]
+ },
+ {
   "id": "jay-peak",
   "name": "Jay Peak",
   "region": "Vermont, USA",
@@ -3432,6 +3519,28 @@
   "ext": [
    3640,
    4242
+  ]
+ },
+ {
+  "id": "karpacz-arena",
+  "name": "Karpacz Ski Arena",
+  "region": "dolnoslaskie, Poland",
+  "tz": "Europe/Warsaw",
+  "lat": 50.74771,
+  "lon": 15.72731,
+  "baseLat": 50.7675,
+  "baseLon": 15.72912,
+  "top": 1351,
+  "base": 823,
+  "trails": 4,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 338930,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2408,
+   3248
   ]
  },
  {
@@ -3597,7 +3706,7 @@
   "trails": 35,
   "lifts": 8,
   "zones": false,
-  "bytes": 352722,
+  "bytes": 307168,
   "checked": false,
   "ext": [
    2184,
@@ -4443,7 +4552,7 @@
   "trails": 42,
   "lifts": 7,
   "zones": true,
-  "bytes": 400625,
+  "bytes": 356665,
   "checked": false,
   "ext": [
    2492,
@@ -4485,7 +4594,7 @@
   "trails": 25,
   "lifts": 5,
   "zones": true,
-  "bytes": 235022,
+  "bytes": 200553,
   "checked": false,
   "ext": [
    1498,
@@ -4653,7 +4762,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -4716,7 +4825,7 @@
   "trails": 32,
   "lifts": 5,
   "zones": true,
-  "bytes": 327010,
+  "bytes": 289760,
   "checked": false,
   "ext": [
    1932,
@@ -4863,7 +4972,7 @@
   "trails": 16,
   "lifts": 6,
   "zones": false,
-  "bytes": 182566,
+  "bytes": 153528,
   "checked": false,
   "ext": [
    1274,
@@ -5520,7 +5629,7 @@
   "trails": 13,
   "lifts": 4,
   "zones": true,
-  "bytes": 178715,
+  "bytes": 150565,
   "checked": false,
   "ext": [
    1456,
@@ -5541,7 +5650,7 @@
   "trails": 35,
   "lifts": 6,
   "zones": false,
-  "bytes": 348929,
+  "bytes": 304303,
   "checked": false,
   "ext": [
    1918,
@@ -5901,7 +6010,7 @@
   "trails": 33,
   "lifts": 2,
   "zones": false,
-  "bytes": 295015,
+  "bytes": 253019,
   "checked": false,
   "ext": [
    1946,
@@ -5922,7 +6031,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -6162,6 +6271,28 @@
   ]
  },
  {
+  "id": "resort-xinjiang-uyghur-6230ab",
+  "name": "\u79be\u6728\uff08\u5409\u514b\u666e\u6797\uff09\u56fd\u9645\u6ed1\u96ea\u5ea6\u5047\u533a",
+  "region": "Xinjiang Uyghur, China",
+  "tz": "Asia/Urumqi",
+  "lat": 48.62961,
+  "lon": 87.55464,
+  "baseLat": 48.5854,
+  "baseLon": 87.53352,
+  "top": 2766,
+  "base": 1384,
+  "trails": 55,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 760589,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4676,
+   6132
+  ]
+ },
+ {
   "id": "revelstoke-mountain",
   "name": "Revelstoke Mountain",
   "region": "British Columbia, Canada",
@@ -6364,7 +6495,7 @@
   "trails": 25,
   "lifts": 3,
   "zones": false,
-  "bytes": 249000,
+  "bytes": 214577,
   "checked": false,
   "ext": [
    1792,
@@ -6512,7 +6643,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -7103,7 +7234,7 @@
   "trails": 35,
   "lifts": 6,
   "zones": true,
-  "bytes": 280869,
+  "bytes": 243470,
   "checked": false,
   "ext": [
    2058,
@@ -7756,7 +7887,7 @@
   "trails": 16,
   "lifts": 6,
   "zones": true,
-  "bytes": 182827,
+  "bytes": 149960,
   "checked": false,
   "ext": [
    1694,
@@ -8114,7 +8245,7 @@
   "trails": 23,
   "lifts": 3,
   "zones": true,
-  "bytes": 283689,
+  "bytes": 254590,
   "checked": false,
   "ext": [
    1484,
@@ -8135,7 +8266,7 @@
   "trails": 19,
   "lifts": 3,
   "zones": false,
-  "bytes": 162380,
+  "bytes": 134622,
   "checked": false,
   "ext": [
    1246,
@@ -8219,7 +8350,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
