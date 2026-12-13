@@ -1,0 +1,39 @@
+{
+ "id": "sam-hakusan-ichirino",
+ "name": "白山一里野温泉スキー場, SAM Hakusan Ichirino",
+ "region": "Ishikawa Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1202438976",
+ "include_ways": [
+  452826535,
+  452826537,
+  452826538,
+  452826539
+ ],
+ "osm_bbox": [
+  136.7008,
+  36.2535,
+  136.7197,
+  36.2713
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "eafdcb708843d08149292164121fff90d8553dc2",
+  "cc": "JP",
+  "runs": 8,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1563",
+  "web": "https://sam-hakusan.com/sam-snow/ichirino/"
+ },
+ "area_name": "白山一里野温泉スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "les-rousses-jura",
+ "name": "Les Rousses",
+ "region": "Jura, Switzerland",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/758334415",
+ "include_ways": [
+  30634702,
+  30634703,
+  30634707,
+  30634711,
+  30656555,
+  30656558,
+  50345063,
+  266178758,
+  670793976,
+  673055422
+ ],
+ "osm_bbox": [
+  5.9856,
+  46.3975,
+  6.1101,
+  46.4955
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "2f49ef262294472419cb8c3af34f11a5160091f4",
+  "cc": "CH",
+  "runs": 41,
+  "lifts": 10,
+  "rated": 0.951,
+  "skimap": "931",
+  "web": "https://www.lesrousses.com"
+ },
+ "area_name": "Les Rousses",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "Build failed: the terrain has holes over 72% of the resort bounds on the Swiss border; needs a Copernicus fill (lane A commit 54a8511) once it reaches main. Same as les-rousses-vaud."
+}

@@ -1,0 +1,35 @@
+{
+ "id": "brulisau",
+ "name": "Brülisau",
+ "region": "Appenzell Innerrhoden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9291188",
+ "include_ways": [
+  201030560
+ ],
+ "osm_bbox": [
+  9.443,
+  47.29,
+  9.4589,
+  47.299
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "b45fcb7e4f8a2096af3a39a562140e55074046bf",
+  "cc": "CH",
+  "runs": 5,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": "17913",
+  "web": "https://skiliftbruelisau.ch"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 2 runs on the map (OpenStreetMap is missing most of them)"
+}

@@ -1,0 +1,46 @@
+{
+ "id": "font-d-urle-chaud-clapier",
+ "name": "Font d'Urle Chaud Clapier",
+ "region": "Drôme, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/601135063",
+ "include_ways": [
+  86309964,
+  86309968,
+  86309974,
+  86309979,
+  86309980,
+  86309992,
+  213183851,
+  319635395,
+  319635454,
+  469160902,
+  887847781
+ ],
+ "osm_bbox": [
+  5.3061,
+  44.8952,
+  5.3408,
+  44.9251
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "8ed780a048377fa824a6473c49bb2552a9472e12",
+  "cc": "FR",
+  "runs": 48,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": "707",
+  "web": "https://www.lesstationsdeladrome.fr/"
+ },
+ "area_name": "Font d'Urle Chaud Clapier",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
