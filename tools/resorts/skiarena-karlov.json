@@ -1,0 +1,42 @@
+{
+ "id": "skiarena-karlov",
+ "name": "Skiarena Karlov",
+ "region": "Moravian-Silesian, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "way/1010743372",
+ "include_ways": [
+  49857806,
+  253144495,
+  253144497,
+  253144501,
+  266118923,
+  266118926,
+  670971999
+ ],
+ "osm_bbox": [
+  17.2777,
+  50.0096,
+  17.3031,
+  50.0214
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "a679deb3ab0ece7f1aedbadedc5b92c48a9b1651",
+  "cc": "CZ",
+  "runs": 16,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "16488",
+  "web": "https://www.skikarlov.cz/"
+ },
+ "area_name": "Skiarena Karlov",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

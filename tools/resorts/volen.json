@@ -1,0 +1,44 @@
+{
+ "id": "volen",
+ "name": "Волен (Volen)",
+ "region": "Moscow Oblast, RU",
+ "tz": "Europe/Moscow",
+ "auto": true,
+ "include_ways": [
+  95222318,
+  95222352,
+  202089268,
+  390644481,
+  456360626,
+  456360628,
+  461832335,
+  461832336,
+  461832337,
+  475532866,
+  1215366809
+ ],
+ "osm_bbox": [
+  37.465,
+  56.265,
+  37.4838,
+  56.2812
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "46b753d9ac8c04c353e13617750b74918d90019d",
+  "cc": "RU",
+  "runs": 23,
+  "lifts": 11,
+  "rated": 0.609,
+  "skimap": "5766",
+  "web": "https://www.volen.ru/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "17% of the run length has no rating in OpenStreetMap"
+}

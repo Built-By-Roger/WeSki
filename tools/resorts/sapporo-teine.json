@@ -1,0 +1,53 @@
+{
+ "id": "sapporo-teine",
+ "name": "サッポロテイネ, Sapporo Teine",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1083658291",
+ "include_ways": [
+  331943619,
+  331945091,
+  331945092,
+  342421879,
+  342421951,
+  342422045,
+  342422195,
+  342422237,
+  342422238,
+  506729406,
+  506729440,
+  1445314815
+ ],
+ "osm_bbox": [
+  141.1923,
+  43.0665,
+  141.216,
+  43.1084
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "330b1f0a72ad873b34e8ae392d9d42181757cf8c",
+  "cc": "JP",
+  "runs": 20,
+  "lifts": 12,
+  "rated": 0.95,
+  "skimap": "1307",
+  "web": "https://sapporo-teine.com/snow/"
+ },
+ "area_name": "サッポロテイネ",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

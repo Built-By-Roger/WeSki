@@ -21,6 +21,27 @@
   ]
  },
  {
+  "id": "365-imajo-365",
+  "name": "\u4eca\u5e84365\u30b9\u30ad\u30fc\u5834, Imajo 365",
+  "region": "Fukui Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.72111,
+  "lon": 136.13512,
+  "baseLat": 35.72256,
+  "baseLon": 136.14842,
+  "top": 754,
+  "base": 433,
+  "trails": 3,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 229182,
+  "checked": false,
+  "ext": [
+   2198,
+   1806
+  ]
+ },
+ {
   "id": "4-vallees-verbier-la-tzoumaz-nendaz-veys",
   "name": "Verbier \u2013 4 Vall\u00e9es",
   "region": "Valais, Switzerland",
@@ -105,6 +126,28 @@
   ]
  },
  {
+  "id": "adneram-skitrekk",
+  "name": "\u00c5dneram Skitrekk",
+  "region": "Agder, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 59.02158,
+  "lon": 6.89789,
+  "baseLat": 59.02205,
+  "baseLon": 6.92258,
+  "top": 827,
+  "base": 575,
+  "trails": 1,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 217438,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2338,
+   1470
+  ]
+ },
+ {
   "id": "afton-alps",
   "name": "Afton Alps",
   "region": "Minnesota, USA",
@@ -144,6 +187,27 @@
   "ext": [
    2324,
    1680
+  ]
+ },
+ {
+  "id": "aizu-kogen-takahata",
+  "name": "\u4f1a\u6d25\u9ad8\u539f \u9ad8\u7551\u30b9\u30ad\u30fc\u5834, Aizu Kogen Takahata",
+  "region": "Fukushima Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 37.08439,
+  "lon": 139.46225,
+  "baseLat": 37.09987,
+  "baseLon": 139.44851,
+  "top": 1249,
+  "base": 715,
+  "trails": 10,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 282185,
+  "checked": false,
+  "ext": [
+   2212,
+   2772
   ]
  },
  {
@@ -780,6 +844,28 @@
   "ext": [
    2590,
    5152
+  ]
+ },
+ {
+  "id": "bachledova-dolina",
+  "name": "Bachledova dolina",
+  "region": "Presov, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.28594,
+  "lon": 20.31493,
+  "baseLat": 49.27222,
+  "baseLon": 20.30992,
+  "top": 1150,
+  "base": 888,
+  "trails": 8,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 382198,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2142,
+   3528
   ]
  },
  {
@@ -1461,6 +1547,28 @@
   "ext": [
    2884,
    3080
+  ]
+ },
+ {
+  "id": "blafjoll",
+  "name": "Bl\u00e1fj\u00f6ll",
+  "region": "South, IS",
+  "tz": "Atlantic/Reykjavik",
+  "lat": 63.9782,
+  "lon": -21.63445,
+  "baseLat": 63.98417,
+  "baseLon": -21.6454,
+  "top": 681,
+  "base": 456,
+  "trails": 6,
+  "lifts": 13,
+  "zones": false,
+  "bytes": 230881,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2198,
+   2282
   ]
  },
  {
@@ -2713,6 +2821,28 @@
   ]
  },
  {
+  "id": "centrum-kozinec",
+  "name": "Ski centrum Kozinec",
+  "region": "Zilina, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.29035,
+  "lon": 19.18339,
+  "baseLat": 49.29691,
+  "baseLon": 19.18783,
+  "top": 999,
+  "base": 705,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 199527,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1820,
+   1638
+  ]
+ },
+ {
   "id": "cerro-bayo",
   "name": "Cerro Bayo",
   "region": "Neuquen, Argentina",
@@ -2796,6 +2926,28 @@
   "ext": [
    3864,
    3794
+  ]
+ },
+ {
+  "id": "charlotte-pass",
+  "name": "Charlotte Pass",
+  "region": "New South Wales, Australia",
+  "tz": "Australia/Sydney",
+  "lat": -36.43765,
+  "lon": 148.32463,
+  "baseLat": -36.43301,
+  "baseLon": 148.33443,
+  "top": 1929,
+  "base": 1751,
+  "trails": 24,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 246092,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2114,
+   2086
   ]
  },
  {
@@ -3647,6 +3799,27 @@
   ]
  },
  {
+  "id": "edelweiss",
+  "name": "\u30a8\u30fc\u30c7\u30eb\u30ef\u30a4\u30b9\u30b9\u30ad\u30fc\u30ea\u30be\u30fc\u30c8, Edelweiss",
+  "region": "Tochigi Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.91298,
+  "lon": 139.75702,
+  "baseLat": 36.92519,
+  "baseLon": 139.75034,
+  "top": 1475,
+  "base": 1246,
+  "trails": 6,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 233235,
+  "checked": false,
+  "ext": [
+   1722,
+   2282
+  ]
+ },
+ {
   "id": "eldora",
   "name": "Eldora",
   "region": "Colorado, USA",
@@ -4330,6 +4503,28 @@
   ]
  },
  {
+  "id": "grovelfjall",
+  "name": "Grovelfjall",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 62.0868,
+  "lon": 12.33683,
+  "baseLat": 62.08329,
+  "baseLon": 12.32835,
+  "top": 921,
+  "base": 762,
+  "trails": 10,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 191931,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1820,
+   1554
+  ]
+ },
+ {
   "id": "gunstock-recreation",
   "name": "Gunstock Recreation Area",
   "region": "New Hampshire, USA",
@@ -4391,6 +4586,27 @@
   "ext": [
    5124,
    4606
+  ]
+ },
+ {
+  "id": "hakodate-nanae-snowpark",
+  "name": "\u51fd\u9928\u4e03\u98ef\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, Hakodate Nanae Snowpark",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 41.95793,
+  "lon": 140.76526,
+  "baseLat": 41.98637,
+  "baseLon": 140.74686,
+  "top": 951,
+  "base": 257,
+  "trails": 2,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 429209,
+  "checked": false,
+  "ext": [
+   2632,
+   4130
   ]
  },
  {
@@ -5029,6 +5245,49 @@
   "ext": [
    4144,
    3668
+  ]
+ },
+ {
+  "id": "iizuna-higashi-kogen",
+  "name": "\u3044\u3044\u3065\u306a\u30ea\u30be\u30fc\u30c8\u30b9\u30ad\u30fc\u5834, IIZUNA HIGASHI KOGEN RESORT",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.74379,
+  "lon": 138.14736,
+  "baseLat": 36.73879,
+  "baseLon": 138.17122,
+  "top": 1471,
+  "base": 924,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 254647,
+  "checked": false,
+  "ext": [
+   3024,
+   1778
+  ]
+ },
+ {
+  "id": "isaberg-hestra",
+  "name": "Isaberg (Hestra)",
+  "region": "Jonkoping, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 57.43175,
+  "lon": 13.61034,
+  "baseLat": 57.43211,
+  "baseLon": 13.61784,
+  "top": 309,
+  "base": 173,
+  "trails": 10,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 232869,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1596,
+   1582
   ]
  },
  {
@@ -6503,6 +6762,28 @@
   "ext": [
    6748,
    3318
+  ]
+ },
+ {
+  "id": "lofsdalen",
+  "name": "Lofsdalen",
+  "region": "Jamtland, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 62.1288,
+  "lon": 13.3177,
+  "baseLat": 62.11457,
+  "baseLon": 13.2946,
+  "top": 1107,
+  "base": 631,
+  "trails": 24,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 584902,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3094,
+   3836
   ]
  },
  {
@@ -10122,6 +10403,28 @@
   ]
  },
  {
+  "id": "rosa-khutor",
+  "name": "\u0420\u043e\u0437\u0430 \u0425\u0443\u0442\u043e\u0440, Rosa Khutor",
+  "region": "Krasnodar, RU",
+  "tz": "Europe/Moscow",
+  "lat": 43.61217,
+  "lon": 40.33151,
+  "baseLat": 43.6718,
+  "baseLon": 40.29802,
+  "top": 2453,
+  "base": 563,
+  "trails": 44,
+  "lifts": 27,
+  "zones": true,
+  "bytes": 1719440,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4732,
+   8652
+  ]
+ },
+ {
   "id": "rotarun",
   "name": "Rotarun",
   "region": "Idaho, USA",
@@ -10248,6 +10551,28 @@
   ]
  },
  {
+  "id": "safsen",
+  "name": "S\u00e4fsen",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 60.11967,
+  "lon": 14.42131,
+  "baseLat": 60.12297,
+  "baseLon": 14.43116,
+  "top": 469,
+  "base": 317,
+  "trails": 14,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 232924,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1652,
+   1848
+  ]
+ },
+ {
   "id": "saint-bruno",
   "name": "Ski Saint-Bruno",
   "region": "Quebec, Canada",
@@ -10329,6 +10654,27 @@
   "ext": [
    3164,
    2198
+  ]
+ },
+ {
+  "id": "sapporo-teine",
+  "name": "\u30b5\u30c3\u30dd\u30ed\u30c6\u30a4\u30cd, Sapporo Teine",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.07391,
+  "lon": 141.19698,
+  "baseLat": 43.10425,
+  "baseLon": 141.2076,
+  "top": 986,
+  "base": 340,
+  "trails": 14,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 461997,
+  "checked": false,
+  "ext": [
+   2114,
+   4886
   ]
  },
  {
@@ -10994,6 +11340,28 @@
   ]
  },
  {
+  "id": "sirdal-skisenter",
+  "name": "Sirdal Skisenter",
+  "region": "Agder, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 58.91205,
+  "lon": 6.81297,
+  "baseLat": 58.91335,
+  "baseLon": 6.83689,
+  "top": 920,
+  "base": 606,
+  "trails": 0,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 416265,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3864,
+   2408
+  ]
+ },
+ {
   "id": "ski-sundown",
   "name": "Ski Sundown",
   "region": "Connecticut, USA",
@@ -11100,6 +11468,28 @@
   "ext": [
    1750,
    1442
+  ]
+ },
+ {
+  "id": "skiarena-karlov",
+  "name": "Skiarena Karlov",
+  "region": "Moravian-Silesian, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.01322,
+  "lon": 17.28716,
+  "baseLat": 50.01797,
+  "baseLon": 17.29502,
+  "top": 851,
+  "base": 686,
+  "trails": 9,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 236742,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1974,
+   1638
   ]
  },
  {
@@ -11479,6 +11869,28 @@
   "ext": [
    2954,
    1778
+  ]
+ },
+ {
+  "id": "sobolinaya",
+  "name": "\u0413\u043e\u0440\u0430 \u0421\u043e\u0431\u043e\u043b\u0438\u043d\u0430\u044f (Sobolinaya)",
+  "region": "Irkutsk, RU",
+  "tz": "Asia/Irkutsk",
+  "lat": 51.49312,
+  "lon": 104.11046,
+  "baseLat": 51.50784,
+  "baseLon": 104.12795,
+  "top": 997,
+  "base": 532,
+  "trails": 18,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 302449,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2282,
+   2646
   ]
  },
  {
@@ -12330,6 +12742,28 @@
   ]
  },
  {
+  "id": "tandadalen",
+  "name": "Tand\u00e5dalen",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 61.17384,
+  "lon": 13.02334,
+  "baseLat": 61.17502,
+  "baseLon": 13.00022,
+  "top": 857,
+  "base": 627,
+  "trails": 26,
+  "lifts": 26,
+  "zones": true,
+  "bytes": 586094,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4424,
+   2282
+  ]
+ },
+ {
   "id": "tanndalen",
   "name": "T\u00e4nndalen",
   "region": "Jamtland, Sweden",
@@ -13048,6 +13482,28 @@
   "ext": [
    1484,
    1442
+  ]
+ },
+ {
+  "id": "varingskollen",
+  "name": "Varingskollen",
+  "region": "Viken, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 60.09335,
+  "lon": 10.83619,
+  "baseLat": 60.10558,
+  "baseLon": 10.84496,
+  "top": 546,
+  "base": 174,
+  "trails": 5,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 319003,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1722,
+   2296
   ]
  },
  {

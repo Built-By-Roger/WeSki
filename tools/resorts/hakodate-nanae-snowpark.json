@@ -1,0 +1,38 @@
+{
+ "id": "hakodate-nanae-snowpark",
+ "name": "函館七飯スノーパーク, Hakodate Nanae Snowpark",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1351168972",
+ "include_ways": [
+  257964009,
+  257964018,
+  257964022
+ ],
+ "osm_bbox": [
+  140.7428,
+  41.9548,
+  140.7714,
+  41.9914
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "4e7f359f1bf199d9a7a031ab5493675c5b4f01ef",
+  "cc": "JP",
+  "runs": 13,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1332",
+  "web": "https://hakodate-nanae.jp/"
+ },
+ "area_name": "函館七飯スノーパーク",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

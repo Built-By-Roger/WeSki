@@ -1,0 +1,36 @@
+{
+ "id": "centrum-kozinec",
+ "name": "Ski centrum Kozinec",
+ "region": "Zilina, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "relation/15877515",
+ "include_ways": [
+  827560013,
+  827560014,
+  827560015
+ ],
+ "osm_bbox": [
+  19.1717,
+  49.2832,
+  19.2062,
+  49.3041
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "a91c4401f9acd187b31bc6d43b6ada6963af7865",
+  "cc": "SK",
+  "runs": 11,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "16176",
+  "web": "http://www.ski-kozinec.sk/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

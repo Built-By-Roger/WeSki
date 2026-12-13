@@ -1,0 +1,39 @@
+{
+ "id": "isaberg-hestra",
+ "name": "Isaberg (Hestra)",
+ "region": "Jonkoping, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "include_ways": [
+  24005357,
+  32144985,
+  32144989,
+  32144990,
+  32144991,
+  32144992,
+  32145662
+ ],
+ "osm_bbox": [
+  13.6032,
+  57.4288,
+  13.6242,
+  57.4402
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "eb53bea46208edf913103d951b52924b9724e42f",
+  "cc": "SE",
+  "runs": 16,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "2011",
+  "web": "https://www.isaberg.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

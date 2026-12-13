@@ -5,7 +5,7 @@ import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, 
 
 const INDEX = JSON.parse(readFileSync(new URL('../public/data/index.json', import.meta.url), 'utf8'));
 // A tel value: E.164 (+ then 8 to 15 digits) with an optional ",extension", or a short emergency code.
-const TEL = /^(\+[1-9]\d{7,14}(,\d{1,6})?|\d{3,4})$/;
+const TEL = /^(\+[1-9]\d{7,14}(,\d{1,6})?|\d{3,5})$/; // 3-5 digit short codes (South Africa: 10111 police, 10177 ambulance)
 const DIGITS = (s) => s.replace(/ext\..*$/, '').replace(/\D/g, '');
 
 describe('emergency numbers data', () => {

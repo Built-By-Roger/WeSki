@@ -1,0 +1,39 @@
+{
+ "id": "safsen",
+ "name": "Säfsen",
+ "region": "Dalarna, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "include_ways": [
+  104997529,
+  104997548,
+  104997552,
+  105012358,
+  105012368,
+  105012371,
+  1042043294
+ ],
+ "osm_bbox": [
+  14.404,
+  60.1083,
+  14.4461,
+  60.131
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fe7c8b4ffd71120ed3803305637262f6f9665186",
+  "cc": "SE",
+  "runs": 17,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "14440",
+  "web": "https://www.safsen.se/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

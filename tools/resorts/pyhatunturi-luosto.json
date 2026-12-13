@@ -1,0 +1,61 @@
+{
+ "id": "pyhatunturi-luosto",
+ "name": "Pyhätunturi - Luosto",
+ "region": "Lapland, Finland",
+ "tz": "Europe/Helsinki",
+ "auto": true,
+ "area_osm": "way/404378976",
+ "include_ways": [
+  110317808,
+  110317811,
+  110317820,
+  154589894,
+  177207643,
+  177207877,
+  177207878,
+  263364849,
+  263366637,
+  263366788,
+  263367094,
+  985563001,
+  1019561234
+ ],
+ "osm_bbox": [
+  26.767,
+  66.9765,
+  27.3441,
+  67.2092
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "1eaeae6618bf9e883d06529977f7b6a9e699ca82",
+  "cc": "FI",
+  "runs": 54,
+  "lifts": 13,
+  "rated": 0.593,
+  "skimap": "3964",
+  "web": "https://www.luosto.fi/"
+ },
+ "area_name": "Pyhätunturi - Luosto",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Aurinkohissi",
+  "Kantahissi",
+  "Perhe- ja Lastenhissi",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Aurinkohissi": "rule: not joined to the rest of the lifts on the map",
+  "Kantahissi": "rule: not joined to the rest of the lifts on the map",
+  "Perhe- ja Lastenhissi": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "29% of the run length has no rating in OpenStreetMap; lifts not joined to the rest of the map (isolated by rule): "
+}

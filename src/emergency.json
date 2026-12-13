@@ -509,10 +509,123 @@
     "label": "Fire",
     "tel": "118"
    }
+  ],
+  "ME": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   },
+   {
+    "phone": "124",
+    "label": "Ambulance",
+    "tel": "124"
+   },
+   {
+    "phone": "122",
+    "label": "Police",
+    "tel": "122"
+   },
+   {
+    "phone": "123",
+    "label": "Fire",
+    "tel": "123"
+   }
+  ],
+  "AM": [
+   {
+    "phone": "112",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "112"
+   },
+   {
+    "phone": "103",
+    "label": "Ambulance",
+    "tel": "103"
+   },
+   {
+    "phone": "102",
+    "label": "Police",
+    "tel": "102"
+   },
+   {
+    "phone": "101",
+    "label": "Fire",
+    "tel": "101"
+   }
+  ],
+  "BY": [
+   {
+    "phone": "103",
+    "label": "Ambulance",
+    "tel": "103"
+   },
+   {
+    "phone": "102",
+    "label": "Police",
+    "tel": "102"
+   },
+   {
+    "phone": "101",
+    "label": "Fire",
+    "tel": "101"
+   }
+  ],
+  "CY": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "ZA": [
+   {
+    "phone": "10177",
+    "label": "Fire and ambulance",
+    "tel": "10177"
+   },
+   {
+    "phone": "10111",
+    "label": "Police",
+    "tel": "10111"
+   },
+   {
+    "phone": "112",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "112"
+   }
+  ],
+  "IR": [
+   {
+    "phone": "115",
+    "label": "Ambulance",
+    "tel": "115"
+   },
+   {
+    "phone": "110",
+    "label": "Police",
+    "tel": "110"
+   },
+   {
+    "phone": "125",
+    "label": "Fire",
+    "tel": "125"
+   }
+  ],
+  "IN": [
+   {
+    "phone": "112",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "112"
+   }
   ]
  },
  "resorts": {
   "2in1-shirakaba-2-in-1": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "365-imajo-365": {
    "country": "JP",
    "checked": "2026-12-13"
   },
@@ -537,11 +650,19 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "adneram-skitrekk": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "afton-alps": {
    "country": "US",
    "checked": "2026-11-23"
   },
   "aizu-kogen-daikura": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "aizu-kogen-takahata": {
    "country": "JP",
    "checked": "2026-12-13"
   },
@@ -689,6 +810,10 @@
   },
   "aussois": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "bachledova-dolina": {
+   "country": "SK",
    "checked": "2026-12-13"
   },
   "badger-pass": {
@@ -842,6 +967,10 @@
   },
   "blacktail-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "blafjoll": {
+   "country": "IS",
    "checked": "2026-12-13"
   },
   "blanche-takayama": {
@@ -1132,6 +1261,10 @@
    "country": "SK",
    "checked": "2026-12-13"
   },
+  "centrum-kozinec": {
+   "country": "SK",
+   "checked": "2026-12-13"
+  },
   "cerro-bayo": {
    "country": "AR",
    "checked": "2026-12-13"
@@ -1146,6 +1279,10 @@
   },
   "chapelco": {
    "country": "AR",
+   "checked": "2026-12-13"
+  },
+  "charlotte-pass": {
+   "country": "AU",
    "checked": "2026-12-13"
   },
   "cherry-peak": {
@@ -1333,6 +1470,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "edelweiss": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "eldora": {
    "country": "US",
    "phone": "303-258-8102",
@@ -1482,6 +1623,10 @@
    "note": "the resort page says FOR PATROL AND EMERGENCIES, CALL 604.998.4321; found by web search (page not opened from the container), and the page is the summer safety page",
    "checked": "2026-11-24"
   },
+  "grovelfjall": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "gunstock-recreation": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1492,6 +1637,10 @@
   },
   "hafjell": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "hakodate-nanae-snowpark": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "hakuba-happo-one": {
@@ -1623,6 +1772,14 @@
    "checked": "2026-12-13"
   },
   "idre-himmelfjall": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "iizuna-higashi-kogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "isaberg-hestra": {
    "country": "SE",
    "checked": "2026-12-13"
   },
@@ -1948,6 +2105,10 @@
    "checked": "2026-11-24"
   },
   "lindvallen": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "lofsdalen": {
    "country": "SE",
    "checked": "2026-12-13"
   },
@@ -2755,6 +2916,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "rosa-khutor": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "rotarun": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2788,6 +2953,10 @@
    "source": "https://www.saddlebackmaine.com/about-us/ski-patrol/",
    "checked": "2026-11-23"
   },
+  "safsen": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "saint-bruno": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2803,6 +2972,10 @@
   "santa-fe-santa-fe-q38555": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "sapporo-teine": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "saskadena-six": {
    "country": "US",
@@ -2937,6 +3110,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "sirdal-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "ski-sundown": {
    "country": "US",
    "checked": "2026-11-23"
@@ -2955,6 +3132,10 @@
   },
   "skiarena-fackovske-sedlo": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "skiarena-karlov": {
+   "country": "CZ",
    "checked": "2026-12-13"
   },
   "skiwelt": {
@@ -3047,6 +3228,10 @@
   },
   "snowy-range": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "sobolinaya": {
+   "country": "RU",
    "checked": "2026-12-13"
   },
   "soda-springs": {
@@ -3254,6 +3439,10 @@
    "source": "https://skimap.org/skimaps/view/49309",
    "checked": "2026-11-23"
   },
+  "tandadalen": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "tanndalen": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -3416,6 +3605,10 @@
   },
   "vallee-bleue": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "varingskollen": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "vemdalsskalet": {
