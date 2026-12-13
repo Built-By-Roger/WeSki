@@ -763,6 +763,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "biwako-valley": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "bjornrike": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -1300,6 +1304,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "galtur": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "garceau": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1397,6 +1405,10 @@
    "source": "https://skiheavenly.com/explore-the-resort/about-the-resort/guest-services",
    "checked": "2026-11-23"
   },
+  "hemsedal-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "hickory-center": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1423,6 +1435,10 @@
   },
   "hilltop": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "hintertuxer-gletscher": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "hochzillertal-hochfugen": {
@@ -2148,6 +2164,10 @@
    "country": "KR",
    "checked": "2026-12-13"
   },
+  "myoko-suginohara": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "mystery-mountain-winter-park": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2217,6 +2237,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "oguna-hotaka": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "okemo": {
    "country": "US",
    "phone": "802-228-1498",
@@ -2245,6 +2269,10 @@
    "label": "Pajarito Ski Patrol",
    "source": "https://skimap.org/skimaps/view/45703",
    "checked": "2026-11-23"
+  },
+  "palcall-tsumagoi-hotel": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "palisades-tahoe": {
    "country": "US",
@@ -2396,6 +2424,14 @@
   },
   "powderhorn": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "pralognan-la-vanoise": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "praz-de-lys-sommand": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "prince-hotels-and-resorts-karuizawa": {
@@ -2561,6 +2597,10 @@
   },
   "shawnee-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "shiga-kogen-kumanoyu": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "shiga-kogen-yokoteyama": {
@@ -2750,6 +2790,10 @@
   },
   "songhua-lake": {
    "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "sonnenkopf": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "spirit-mountain": {
@@ -3069,8 +3113,16 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "vercorin": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "veterans-memorial": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "vivaldi-park-skiworld": {
+   "country": "KR",
    "checked": "2026-12-13"
   },
   "vradal-panorama": {
@@ -3237,6 +3289,10 @@
   },
   "woodward": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "yabuhara-kogen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "yawgoo-valley": {

@@ -1186,6 +1186,27 @@
   ]
  },
  {
+  "id": "biwako-valley",
+  "name": "\u3073\u308f\u6e56\u30d0\u30ec\u30a4 \u30b9\u30ad\u30fc\u5834, Biwako Valley",
+  "region": "Shiga Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.20985,
+  "lon": 135.88533,
+  "baseLat": 35.20308,
+  "baseLon": 135.90756,
+  "top": 1171,
+  "base": 310,
+  "trails": 9,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 337382,
+  "checked": false,
+  "ext": [
+   2968,
+   2548
+  ]
+ },
+ {
   "id": "bjornrike",
   "name": "Bj\u00f6rnrike",
   "region": "Jamtland, Sweden",
@@ -2478,6 +2499,28 @@
   ]
  },
  {
+  "id": "cerro-bayo",
+  "name": "Cerro Bayo",
+  "region": "Neuquen, Argentina",
+  "tz": "America/Argentina/Salta",
+  "lat": -40.7424,
+  "lon": -71.61136,
+  "baseLat": -40.75411,
+  "baseLon": -71.59219,
+  "top": 1783,
+  "base": 1046,
+  "trails": 31,
+  "lifts": 13,
+  "zones": false,
+  "bytes": 424420,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2632,
+   3248
+  ]
+ },
+ {
   "id": "chamrousse-isere-13e89a",
   "name": "Chamrousse",
   "region": "Is\u00e8re, France",
@@ -3558,6 +3601,28 @@
   ]
  },
  {
+  "id": "galtur",
+  "name": "Galt\u00fcr",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.95608,
+  "lon": 10.12708,
+  "baseLat": 46.96463,
+  "baseLon": 10.16223,
+  "top": 2294,
+  "base": 1635,
+  "trails": 4,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 535631,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4788,
+   2730
+  ]
+ },
+ {
   "id": "garceau",
   "name": "Ski Garceau",
   "region": "Quebec, Canada",
@@ -3982,6 +4047,28 @@
   ]
  },
  {
+  "id": "hemsedal-skisenter",
+  "name": "Hemsedal skisenter",
+  "region": "Viken, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 60.83843,
+  "lon": 8.53106,
+  "baseLat": 60.86235,
+  "baseLon": 8.51427,
+  "top": 1441,
+  "base": 645,
+  "trails": 54,
+  "lifts": 23,
+  "zones": false,
+  "bytes": 1097656,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5390,
+   3878
+  ]
+ },
+ {
   "id": "hickory-center",
   "name": "Hickory Ski Center",
   "region": "New York, USA",
@@ -4105,6 +4192,28 @@
   "ext": [
    1540,
    1232
+  ]
+ },
+ {
+  "id": "hintertuxer-gletscher",
+  "name": "Hintertuxer Gletscher",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.06364,
+  "lon": 11.67953,
+  "baseLat": 47.10683,
+  "baseLon": 11.67498,
+  "top": 3226,
+  "base": 1503,
+  "trails": 24,
+  "lifts": 23,
+  "zones": true,
+  "bytes": 944303,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3598,
+   8092
   ]
  },
  {
@@ -6176,6 +6285,28 @@
   ]
  },
  {
+  "id": "mlade-buky",
+  "name": "Mlad\u00e9 Buky",
+  "region": "Hradec Kr\u00e1lov\u00e9, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.59643,
+  "lon": 15.84793,
+  "baseLat": 50.60098,
+  "baseLon": 15.84574,
+  "top": 591,
+  "base": 482,
+  "trails": 0,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 195240,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1386,
+   1428
+  ]
+ },
+ {
   "id": "mohawk-mountain",
   "name": "Mohawk Mountain",
   "region": "Connecticut, USA",
@@ -7318,6 +7449,27 @@
   ]
  },
  {
+  "id": "myoko-suginohara",
+  "name": "\u5999\u9ad8\u6749\u30ce\u539f\u30b9\u30ad\u30fc\u5834, Myoko Suginohara",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.87658,
+  "lon": 138.1157,
+  "baseLat": 36.85025,
+  "baseLon": 138.16063,
+  "top": 1857,
+  "base": 739,
+  "trails": 15,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 753454,
+  "checked": false,
+  "ext": [
+   5040,
+   3962
+  ]
+ },
+ {
   "id": "mystery-mountain-winter-park",
   "name": "Mystery Mountain Winter Park",
   "region": "Manitoba, Canada",
@@ -7638,6 +7790,27 @@
   ]
  },
  {
+  "id": "oguna-hotaka",
+  "name": "\u30aa\u30b0\u30ca\u307b\u305f\u304b\u30b9\u30ad\u30fc\u5834, Oguna Hotaka",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.78779,
+  "lon": 139.15177,
+  "baseLat": 36.77684,
+  "baseLon": 139.17231,
+  "top": 1803,
+  "base": 1242,
+  "trails": 14,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 310723,
+  "checked": false,
+  "ext": [
+   2968,
+   2366
+  ]
+ },
+ {
   "id": "okemo",
   "name": "Okemo",
   "region": "Vermont, USA",
@@ -7741,6 +7914,27 @@
   "ext": [
    3654,
    2618
+  ]
+ },
+ {
+  "id": "palcall-tsumagoi-hotel",
+  "name": "\u30d1\u30eb\u30b3\u30fc\u30eb\u5b2c\u604b\u30ea\u30be\u30fc\u30c8 \u30b9\u30ad\u30fc & \u30db\u30c6\u30eb, Palcall Tsumagoi Resort Ski & Hotel",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.56038,
+  "lon": 138.42768,
+  "baseLat": 36.5502,
+  "baseLon": 138.46642,
+  "top": 2088,
+  "base": 1386,
+  "trails": 0,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 435944,
+  "checked": false,
+  "ext": [
+   4480,
+   2408
   ]
  },
  {
@@ -8378,6 +8572,48 @@
   "ext": [
    3668,
    2814
+  ]
+ },
+ {
+  "id": "pralognan-la-vanoise",
+  "name": "Pralognan-la-Vanoise",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.39526,
+  "lon": 6.74838,
+  "baseLat": 45.38076,
+  "baseLon": 6.72226,
+  "top": 2336,
+  "base": 1412,
+  "trails": 24,
+  "lifts": 12,
+  "zones": false,
+  "bytes": 769765,
+  "checked": false,
+  "ext": [
+   4046,
+   3346
+  ]
+ },
+ {
+  "id": "praz-de-lys-sommand",
+  "name": "Praz de Lys Sommand",
+  "region": "Haute-Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 46.14808,
+  "lon": 6.56348,
+  "baseLat": 46.15569,
+  "baseLon": 6.59139,
+  "top": 1959,
+  "base": 1246,
+  "trails": 54,
+  "lifts": 23,
+  "zones": false,
+  "bytes": 1202706,
+  "checked": false,
+  "ext": [
+   6006,
+   4956
   ]
  },
  {
@@ -9125,6 +9361,27 @@
   ]
  },
  {
+  "id": "shiga-kogen-kumanoyu",
+  "name": "\u5fd7\u8cc0\u9ad8\u539f \u718a\u306e\u6e6f\u30b9\u30ad\u30fc\u5834, Shiga Kogen Kumanoyu",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.67551,
+  "lon": 138.49948,
+  "baseLat": 36.68353,
+  "baseLon": 138.49535,
+  "top": 1952,
+  "base": 1680,
+  "trails": 12,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 218788,
+  "checked": false,
+  "ext": [
+   1582,
+   1974
+  ]
+ },
+ {
   "id": "shiga-kogen-yokoteyama",
   "name": "\u5fd7\u8cc0\u9ad8\u539f \u6a2a\u624b\u5c71\u30b9\u30ad\u30fc\u5834, Shiga Kogen Yokoteyama",
   "region": "Gunma Prefecture, Japan",
@@ -9250,6 +9507,28 @@
   "ext": [
    13593,
    11040
+  ]
+ },
+ {
+  "id": "sinaia",
+  "name": "Sinaia",
+  "region": "Prahova, RO",
+  "tz": "Europe/Bucharest",
+  "lat": 45.36367,
+  "lon": 25.49238,
+  "baseLat": 45.34949,
+  "baseLon": 25.54595,
+  "top": 2085,
+  "base": 844,
+  "trails": 22,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 925878,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6594,
+   3206
   ]
  },
  {
@@ -9929,6 +10208,28 @@
   "ext": [
    4200,
    3710
+  ]
+ },
+ {
+  "id": "sonnenkopf",
+  "name": "Sonnenkopf",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.10126,
+  "lon": 10.08073,
+  "baseLat": 47.12854,
+  "baseLon": 10.0562,
+  "top": 2289,
+  "base": 1002,
+  "trails": 23,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 1182971,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6580,
+   4452
   ]
  },
  {
@@ -11201,6 +11502,28 @@
   ]
  },
  {
+  "id": "valfjallet-skicenter",
+  "name": "Valfj\u00e4llet Skicenter",
+  "region": "Varmland, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 59.82684,
+  "lon": 12.23463,
+  "baseLat": 59.82614,
+  "baseLon": 12.25539,
+  "top": 310,
+  "base": 98,
+  "trails": 17,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 249620,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2240,
+   1526
+  ]
+ },
+ {
   "id": "vallee-bleue",
   "name": "Vall\u00e9e Bleue",
   "region": "Quebec, Canada",
@@ -11244,6 +11567,27 @@
   ]
  },
  {
+  "id": "vercorin",
+  "name": "Vercorin",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.22527,
+  "lon": 7.53177,
+  "baseLat": 46.26772,
+  "baseLon": 7.51185,
+  "top": 2367,
+  "base": 514,
+  "trails": 16,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 1049662,
+  "checked": false,
+  "ext": [
+   3640,
+   5894
+  ]
+ },
+ {
   "id": "veterans-memorial",
   "name": "Veterans Memorial",
   "region": "New Hampshire, USA",
@@ -11262,6 +11606,50 @@
   "ext": [
    1246,
    1330
+  ]
+ },
+ {
+  "id": "vivaldi-park-skiworld",
+  "name": "\ube44\ubc1c\ub514\ud30c\ud06c, Vivaldi Park Skiworld",
+  "region": "Kangwon-Do, South Korea",
+  "tz": "Asia/Seoul",
+  "lat": 37.63752,
+  "lon": 127.69035,
+  "baseLat": 37.64406,
+  "baseLon": 127.68214,
+  "top": 576,
+  "base": 283,
+  "trails": 9,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 238364,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2142,
+   1876
+  ]
+ },
+ {
+  "id": "vradal-panorama",
+  "name": "Vr\u00e5dal Panorama",
+  "region": "Vestfold og Telemark, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 59.29831,
+  "lon": 8.41887,
+  "baseLat": 59.30961,
+  "baseLon": 8.44353,
+  "top": 724,
+  "base": 269,
+  "trails": 0,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 399028,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2520,
+   2296
   ]
  },
  {
@@ -11899,6 +12287,27 @@
   ]
  },
  {
+  "id": "yabuhara-kogen",
+  "name": "\u3084\u3076\u306f\u3089\u9ad8\u539f \u30b9\u30ad\u30fc\u5834, Yabuhara Kogen",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.94932,
+  "lon": 137.724,
+  "baseLat": 35.96456,
+  "baseLon": 137.74197,
+  "top": 1681,
+  "base": 1123,
+  "trails": 0,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 323930,
+  "checked": false,
+  "ext": [
+   2660,
+   2800
+  ]
+ },
+ {
   "id": "yawgoo-valley",
   "name": "Yawgoo Valley",
   "region": "Rhode Island, USA",
@@ -12003,6 +12412,28 @@
   "ext": [
    1876,
    2114
+  ]
+ },
+ {
+  "id": "zavazna-poruba-opalisko",
+  "name": "Z\u00e1va\u017en\u00e1 Poruba - Opalisko",
+  "region": "Zilina, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.03704,
+  "lon": 19.63706,
+  "baseLat": 49.04427,
+  "baseLon": 19.6397,
+  "top": 967,
+  "base": 683,
+  "trails": 4,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 188863,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1484,
+   1750
   ]
  },
  {

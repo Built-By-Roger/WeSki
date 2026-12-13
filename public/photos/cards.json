@@ -279,6 +279,11 @@
   "runs": 16,
   "lifts": 10
  },
+ "biwako-valley": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 8
+ },
  "bjornrike": {
   "made": "2026-12-13",
   "runs": 18,
@@ -844,6 +849,11 @@
   "runs": 90,
   "lifts": 34
  },
+ "galtur": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 9
+ },
  "garceau": {
   "made": "2026-12-13",
   "runs": 29,
@@ -944,6 +954,11 @@
   "runs": 132,
   "lifts": 24
  },
+ "hemsedal-skisenter": {
+  "made": "2026-12-13",
+  "runs": 54,
+  "lifts": 23
+ },
  "hickory-center": {
   "made": "2026-12-13",
   "runs": 15,
@@ -973,6 +988,11 @@
   "made": "2026-12-13",
   "runs": 12,
   "lifts": 2
+ },
+ "hintertuxer-gletscher": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 23
  },
  "hochzillertal-hochfugen": {
   "made": "2026-12-13",
@@ -1734,6 +1754,11 @@
   "runs": 24,
   "lifts": 11
  },
+ "myoko-suginohara": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 5
+ },
  "mystery-mountain-winter-park": {
   "made": "2026-12-13",
   "runs": 16,
@@ -1809,6 +1834,11 @@
   "runs": 49,
   "lifts": 19
  },
+ "oguna-hotaka": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 6
+ },
  "okemo": {
   "made": "2026-11-25",
   "runs": 125,
@@ -1832,6 +1862,11 @@
  "pajarito-mountain": {
   "made": "2026-11-25",
   "runs": 42,
+  "lifts": 6
+ },
+ "palcall-tsumagoi-hotel": {
+  "made": "2026-12-13",
+  "runs": 0,
   "lifts": 6
  },
  "palisades-tahoe": {
@@ -1983,6 +2018,16 @@
   "made": "2026-12-13",
   "runs": 48,
   "lifts": 5
+ },
+ "pralognan-la-vanoise": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 12
+ },
+ "praz-de-lys-sommand": {
+  "made": "2026-12-13",
+  "runs": 54,
+  "lifts": 23
  },
  "prince-hotels-and-resorts-karuizawa": {
   "made": "2026-12-13",
@@ -2158,6 +2203,11 @@
   "made": "2026-12-13",
   "runs": 25,
   "lifts": 10
+ },
+ "shiga-kogen-kumanoyu": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 5
  },
  "shiga-kogen-yokoteyama": {
   "made": "2026-12-13",
@@ -2353,6 +2403,11 @@
   "made": "2026-12-13",
   "runs": 49,
   "lifts": 15
+ },
+ "sonnenkopf": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 12
  },
  "spirit-mountain": {
   "made": "2026-12-13",
@@ -2669,10 +2724,20 @@
   "runs": 29,
   "lifts": 13
  },
+ "vercorin": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 12
+ },
  "veterans-memorial": {
   "made": "2026-12-13",
   "runs": 19,
   "lifts": 3
+ },
+ "vivaldi-park-skiworld": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 9
  },
  "vradal-panorama": {
   "made": "2026-12-13",
@@ -2828,6 +2893,11 @@
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 4
+ },
+ "yabuhara-kogen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "yawgoo-valley": {
   "made": "2026-12-13",
