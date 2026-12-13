@@ -1,0 +1,38 @@
+{
+ "id": "mont-adstock",
+ "name": "Mont Adstock",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/1580785155",
+ "include_ways": [
+  360382145
+ ],
+ "osm_bbox": [
+  -71.215,
+  46.021,
+  -71.177,
+  46.0414
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "0045ee251b8cd2d28a01701a52911f58cbfee3ea",
+  "cc": "CA",
+  "runs": 27,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": "2231",
+  "web": "https://montadstock.ca/"
+ },
+ "area_name": "Mont Adstock",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%, 30 m 0%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 99.9,
+  "30m": 0.1
+ },
+ "hold": "4 dead-end runs"
+}

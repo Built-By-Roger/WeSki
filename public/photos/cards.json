@@ -324,6 +324,11 @@
   "runs": 25,
   "lifts": 10
  },
+ "avers": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "bachledova-dolina": {
   "made": "2026-12-13",
   "runs": 8,
@@ -5798,6 +5803,11 @@
   "made": "2026-12-13",
   "runs": 82,
   "lifts": 55
+ },
+ "zoblen-schattwald": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 4
  },
  "zuoz": {
   "made": "2026-12-13",

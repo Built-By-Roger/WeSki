@@ -912,6 +912,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "avers": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "bachledova-dolina": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -5755,6 +5759,10 @@
    "checked": "2026-12-13"
   },
   "zillertal-arena": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "zoblen-schattwald": {
    "country": "AT",
    "checked": "2026-12-13"
   },
