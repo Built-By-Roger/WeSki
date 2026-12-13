@@ -1,0 +1,41 @@
+{
+ "id": "karwendel-bergbahn",
+ "name": "Karwendel Bergbahn",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/659166394",
+ "include_ways": [
+  127973159,
+  127973162,
+  146644966,
+  347352845,
+  347353557
+ ],
+ "osm_bbox": [
+  11.6762,
+  47.4137,
+  11.7284,
+  47.4444
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "9617775bb748e7210211aa47cabd4da122dcea81",
+  "cc": "AT",
+  "runs": 14,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "14233",
+  "web": "https://www.karwendel-bergbahn.at"
+ },
+ "area_name": "Karwendel Bergbahn",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "1 dead-end runs"
+}

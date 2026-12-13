@@ -1,0 +1,46 @@
+{
+ "id": "feldis",
+ "name": "Feldis",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9053171",
+ "include_ways": [
+  19897290,
+  116748382,
+  1479708400,
+  1484756142
+ ],
+ "osm_bbox": [
+  9.3913,
+  46.7833,
+  9.4705,
+  46.8114
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "2b1e86f96a3078624004d715e64f1227364d50d4",
+  "cc": "CH",
+  "runs": 8,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "4397",
+  "web": "https://viamala.ch/informieren/destination/domleschg/bergbahnen-feldis/winter.html"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Luftseilbahn Rhäzüns-Feldis",
+  "Ponylift"
+ ],
+ "isolated_notes": {
+  "Luftseilbahn Rhäzüns-Feldis": "rule: not joined to the rest of the lifts on the map",
+  "Ponylift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Luftseilbahn Rhäzüns-Feldis"
+}

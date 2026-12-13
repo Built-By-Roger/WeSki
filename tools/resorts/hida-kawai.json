@@ -1,0 +1,40 @@
+{
+ "id": "hida-kawai",
+ "name": "飛騨かわいスキー場, Hida Kawai",
+ "region": "Gifu Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1176708933",
+ "include_ways": [
+  452935318,
+  452935319,
+  452935320,
+  452935321
+ ],
+ "osm_bbox": [
+  137.0693,
+  36.2272,
+  137.0862,
+  36.2429
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "08e6a349f12939361ec39eca5ff087e67ca5dcae",
+  "cc": "JP",
+  "runs": 6,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1692",
+  "web": "https://www.hidakawai.com/"
+ },
+ "area_name": "飛騨かわいスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

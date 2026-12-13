@@ -1,0 +1,64 @@
+{
+ "id": "foppolo-carona",
+ "name": "Foppolo-Carona",
+ "region": "Bergamo, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/9442251",
+ "include_ways": [
+  53638193,
+  53638194,
+  72525504,
+  110789344,
+  202580392,
+  202580396,
+  313229958,
+  313230341,
+  313232881,
+  322924429,
+  322925294,
+  322925296
+ ],
+ "osm_bbox": [
+  9.7473,
+  45.9968,
+  9.8079,
+  46.0487
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "5bde5697444960d0cca1ab4814300524b1651091",
+  "cc": "IT",
+  "runs": 30,
+  "lifts": 12,
+  "rated": 1.0,
+  "skimap": "2404",
+  "web": "https://www.foppolo.ski/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Alpe Soliva",
+  "Bimby",
+  "Carisole - Conca Nevosa",
+  "Funivia ENEL Carona - Pian Casere",
+  "Funivia ENEL Carona - Sardegnana",
+  "Magic carpet",
+  "Paese - Piazzale Alberghi"
+ ],
+ "isolated_notes": {
+  "Alpe Soliva": "rule: not joined to the rest of the lifts on the map",
+  "Bimby": "rule: not joined to the rest of the lifts on the map",
+  "Carisole - Conca Nevosa": "rule: not joined to the rest of the lifts on the map",
+  "Funivia ENEL Carona - Pian Casere": "rule: not joined to the rest of the lifts on the map",
+  "Funivia ENEL Carona - Sardegnana": "rule: not joined to the rest of the lifts on the map",
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Paese - Piazzale Alberghi": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Paese - Piazzale Alberghi, Funivia ENEL Carona - Pian Casere, Alpe Soliva, Carisole - Conca Nevosa, Funivia ENEL Carona - Sardegnana"
+}

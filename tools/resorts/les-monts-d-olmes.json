@@ -1,0 +1,45 @@
+{
+ "id": "les-monts-d-olmes",
+ "name": "Les Monts d'Olmes",
+ "region": "Ariège, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/4638678",
+ "include_ways": [
+  204091300,
+  204091301,
+  204091302,
+  204091303,
+  204093926,
+  204093927,
+  245533105,
+  265146744,
+  265146847,
+  1038099492,
+  1038099493,
+  1038099494
+ ],
+ "osm_bbox": [
+  1.7325,
+  42.8267,
+  1.7529,
+  42.8476
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "d439a81c89522f99d9f58daedda995c9b189d301",
+  "cc": "FR",
+  "runs": 29,
+  "lifts": 12,
+  "rated": 0.862,
+  "skimap": "869",
+  "web": "https://www.montsdolmes.ski/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "fukui-izumi",
+ "name": "福井和泉スキー場, Fukui Izumi",
+ "region": "Fukui Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1189288449",
+ "include_ways": [
+  452684375,
+  452684376
+ ],
+ "osm_bbox": [
+  136.6749,
+  35.9313,
+  136.6971,
+  35.9428
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "f4a7bdb15f26d595db7a264e161895a383b927bc",
+  "cc": "JP",
+  "runs": 8,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "1575",
+  "web": "https://www.fukuiizumi.com/"
+ },
+ "area_name": "福井和泉スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "crevoux",
+ "reachable": [
+  23,
+  23
+ ],
+ "auto_joins": 1,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/3584930 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [6.5991, 44.5164, 6.6273, 44.5483] to [6.5919, 44.5119, 6.639, 44.5528]"
+ ],
+ "seconds": 44,
+ "failed": null,
+ "built": "2026-12-13"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "kanazawa-municipal",
+ "name": "金沢市営医王山スキー場, Kanazawa Municipal",
+ "region": "Ishikawa Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1220492415",
+ "include_ways": [
+  452863684,
+  452863685
+ ],
+ "osm_bbox": [
+  136.7461,
+  36.5207,
+  136.7581,
+  36.5308
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "e97a241fccac45a6a6f610d4efcf39a3bbb00c8f",
+  "cc": "JP",
+  "runs": 6,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "1566",
+  "web": "https://www.kanazawa-sports.jp/sisetu/ski/ski.htm"
+ },
+ "area_name": "金沢市営医王山スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

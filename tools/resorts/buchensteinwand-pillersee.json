@@ -1,0 +1,43 @@
+{
+ "id": "buchensteinwand-pillersee",
+ "name": "Buchensteinwand (Pillersee)",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/665205657",
+ "include_ways": [
+  53453514,
+  104975076,
+  307618278,
+  348061611,
+  767700105,
+  1150506523,
+  1246465281,
+  1246465282
+ ],
+ "osm_bbox": [
+  12.5629,
+  47.4736,
+  12.6164,
+  47.5048
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "22b11fcce2846372ccbaafebb23f9038e105b3e5",
+  "cc": "AT",
+  "runs": 25,
+  "lifts": 8,
+  "rated": 0.84,
+  "skimap": "3116",
+  "web": "https://www.bergbahn-pillersee.com/"
+ },
+ "area_name": "Buchensteinwand (Pillersee)",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

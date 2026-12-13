@@ -1,0 +1,66 @@
+{
+ "id": "axamer-lizum-muttereralm",
+ "name": "Axamer Lizum - Muttereralm",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/6151487",
+ "include_ways": [
+  24568276,
+  24568282,
+  25298607,
+  26746748,
+  26746897,
+  26746906,
+  93697082,
+  93697084,
+  93697087,
+  144280300,
+  153958730,
+  648743960,
+  657212836,
+  807878117,
+  893773372,
+  1064844583,
+  1270704705,
+  1526166177
+ ],
+ "osm_bbox": [
+  11.265,
+  47.1717,
+  11.3772,
+  47.2391
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4d065e674fc26a1c1142f9449bee9528e741468b",
+  "cc": "AT",
+  "runs": 55,
+  "lifts": 18,
+  "rated": 0.982,
+  "skimap": "628",
+  "web": "https://www.muttereralm.at/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Almbodenlift",
+  "Magic carpet",
+  "Muttereralmbahn",
+  "Nockspitzbahn",
+  "Pfriemesköpfl"
+ ],
+ "isolated_notes": {
+  "Almbodenlift": "rule: not joined to the rest of the lifts on the map",
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Muttereralmbahn": "rule: not joined to the rest of the lifts on the map",
+  "Nockspitzbahn": "rule: not joined to the rest of the lifts on the map",
+  "Pfriemesköpfl": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Nockspitzbahn, Muttereralmbahn, Pfriemesköpfl"
+}
