@@ -1,0 +1,45 @@
+{
+ "id": "fairy-land-kaneyama",
+ "name": "フェアリーランドかねやまスキー場, Fairy Land Kaneyama",
+ "region": "Fukushima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/319965805",
+ "include_ways": [
+  319965821,
+  319965822,
+  319965823
+ ],
+ "osm_bbox": [
+  139.5293,
+  37.4344,
+  139.5553,
+  37.4507
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "6e4808dcad5d822630516614c05551ca9b0d0aec",
+  "cc": "JP",
+  "runs": 5,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1416",
+  "web": "http://www.aizukaneyama.co.jp/sp/"
+ },
+ "area_name": "フェアリーランドかねやまスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "第３リフト"
+ ],
+ "isolated_notes": {
+  "第３リフト": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

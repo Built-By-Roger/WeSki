@@ -1,0 +1,38 @@
+{
+ "id": "seki-onsen",
+ "name": "関温泉スキー場, Seki Onsen",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937100228",
+ "include_ways": [
+  455384936,
+  455384937
+ ],
+ "osm_bbox": [
+  138.1488,
+  36.8997,
+  138.1656,
+  36.9119
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "4a6b01e22ba88e76ac353213cf3c4fc82033d32e",
+  "cc": "JP",
+  "runs": 5,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "1512",
+  "web": "https://www.sekionsen.jp/"
+ },
+ "area_name": "関温泉スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}
