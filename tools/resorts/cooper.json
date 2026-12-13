@@ -1,0 +1,37 @@
+{
+ "id": "cooper",
+ "name": "Ski Cooper",
+ "region": "Colorado, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "way/531009606",
+ "include_ways": [
+  153859387,
+  153860391,
+  258663199,
+  258663200,
+  770741766
+ ],
+ "osm_bbox": [
+  -106.3055,
+  39.3431,
+  -106.2721,
+  39.3659
+ ],
+ "openskimap": {
+  "id": "caf0bd6c118f5974144ef382d4a267f5aefb2366",
+  "cc": "US",
+  "runs": 63,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "512",
+  "web": "https://www.skicooper.com/"
+ },
+ "area_name": "Ski Cooper",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

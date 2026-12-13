@@ -1,0 +1,36 @@
+{
+ "id": "sky-tavern",
+ "name": "Sky Tavern",
+ "region": "Nevada, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "area_osm": "way/1581988145",
+ "include_ways": [
+  38795552,
+  38795553,
+  1211522973,
+  1211522974
+ ],
+ "osm_bbox": [
+  -119.8857,
+  39.3281,
+  -119.8682,
+  39.3408
+ ],
+ "openskimap": {
+  "id": "75be6088a4f644a9086c61b972b7e9c9607f890f",
+  "cc": "US",
+  "runs": 22,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "2260",
+  "web": "https://www.skytavern.org/"
+ },
+ "area_name": "Sky Tavern",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

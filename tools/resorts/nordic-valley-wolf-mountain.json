@@ -1,0 +1,36 @@
+{
+ "id": "nordic-valley-wolf-mountain",
+ "name": "Nordic Valley (Wolf Mountain)",
+ "region": "Utah, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "relation/14773786",
+ "include_ways": [
+  257799883,
+  257799884,
+  257799885,
+  257799886,
+  843302010,
+  1110626199
+ ],
+ "osm_bbox": [
+  -111.8773,
+  41.2902,
+  -111.8534,
+  41.3144
+ ],
+ "openskimap": {
+  "id": "ea9d33fa9e878e325e20d33e6ae1b855ef51eade",
+  "cc": "US",
+  "runs": 41,
+  "lifts": 6,
+  "rated": 0.976,
+  "skimap": "221",
+  "web": "https://nordicvalley.ski/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

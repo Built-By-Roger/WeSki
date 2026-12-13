@@ -106,6 +106,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "alpine-valley-wisconsin": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "alta": {
    "country": "US",
    "phone": "385-449-8633",
@@ -392,6 +396,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "cooper": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "copper-mountain": {
    "country": "US",
    "phone": "970-968-3311",
@@ -452,6 +460,14 @@
    "label": "Deer Valley Ski Patrol",
    "source": "https://www.deervalley.com/explore-the-mountain/safety-and-conduct",
    "checked": "2026-11-23"
+  },
+  "devil-s-head": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "diamond-peak": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "dodge-ridge": {
    "country": "US",
@@ -837,6 +853,10 @@
    "source": "https://skimap.org/skimaps/view/49246",
    "checked": "2026-11-24"
   },
+  "mt-baldy": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "mt-brighton": {
    "country": "US",
    "phone": "810-229-4046",
@@ -889,6 +909,10 @@
   "niseko-united": {
    "country": "JP",
    "checked": "2026-11-24"
+  },
+  "nordic-valley-wolf-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "northstar-at-tahoe": {
    "country": "US",
@@ -1085,6 +1109,10 @@
    "country": "AT",
    "checked": "2026-11-23"
   },
+  "sky-tavern": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "smugglers-notch": {
    "country": "US",
    "phone": "802-644-1182",
@@ -1128,6 +1156,10 @@
    ],
    "source": "https://www.snowshoemtn.com/mountain-info/safety-and-conduct",
    "checked": "2026-11-23"
+  },
+  "soda-springs": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "solden": {
    "country": "AT",
@@ -1258,6 +1290,10 @@
    "source": "https://tellurideskiresort.com/safety/",
    "checked": "2026-11-23"
   },
+  "the-mountain-top-at-grand-geneva-spa": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "three-summits": {
    "country": "US",
    "checked": "2026-11-23"
@@ -1333,6 +1369,10 @@
    "label": "Whistler Blackcomb mountain emergency",
    "source": "https://skimap.org/skimaps/view/44244",
    "checked": "2026-11-23"
+  },
+  "white-pass": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "whiteface": {
    "country": "US",

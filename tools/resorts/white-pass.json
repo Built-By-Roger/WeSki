@@ -1,0 +1,40 @@
+{
+ "id": "white-pass",
+ "name": "White Pass",
+ "region": "Washington, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "area_osm": "way/1254864194",
+ "include_ways": [
+  257791123,
+  257791124,
+  257791125,
+  257791126,
+  257791128,
+  257791129,
+  257791130,
+  1373233210
+ ],
+ "osm_bbox": [
+  -121.4241,
+  46.6015,
+  -121.37,
+  46.6417
+ ],
+ "openskimap": {
+  "id": "da6da566549a988c9265ac7bc387e2c7fb59bd56",
+  "cc": "US",
+  "runs": 64,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "184",
+  "web": "https://www.skiwhitepass.com"
+ },
+ "area_name": "White Pass Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
