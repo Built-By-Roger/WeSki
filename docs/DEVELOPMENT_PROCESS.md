@@ -82,17 +82,37 @@ and Publish merges it. Changes to the Studio's own code still go through the nor
 When the live site is broken: open an issue anyway (one line is fine), branch, fix, open a pull request, and merge once
 the checks pass. Review can happen right after the merge in that case. Say so in the pull request.
 
-## Repository settings that enforce this (an owner sets these once)
+## Repository settings that enforce this
 
-In GitHub, Settings → Branches → add a branch protection rule (or ruleset) for `main`:
+On since 2026-12-13 (GitHub → Settings → Branches → the rule for `main`, #206):
 
-- Require a pull request before merging, with 1 approval.
-- Require these status checks to pass (all seven jobs in `.github/workflows/checks.yml`): "Checks / test-and-build",
+- A pull request is required before merging. GitHub does not ask for an approval (the rule is set to 0): the review in
+  step 7 is still our agreement.
+- The branch must have the latest `main`, and these status checks must pass (all seven jobs in `.github/workflows/checks.yml`): "Checks / test-and-build",
   "Checks / ios-prepare", "Checks / android-prepare", "Checks / lint", "Checks / python-syntax",
   "Checks / worker-dry-run" and "Checks / smoke-test".
-- Do not allow direct pushes (owners can still override in an emergency).
+- Admins can still override in an emergency. A new job in `checks.yml` must be added to the rule by hand, and a renamed
+  one replaced there, or every pull request waits for a check that never comes.
 
-Until those settings are on, this process is a team agreement rather than something GitHub enforces.
+**The `production` environment (#324).** The secrets that can change the live site or sign the apps belong in GitHub →
+Settings → Environments → `production`, which only gives them to runs on `main`. A job that needs one must say
+`environment: production` (`tests/deploy-config.test.js` checks this). They are: `CLOUDFLARE_API_TOKEN`,
+`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`,
+`PLAY_SERVICE_ACCOUNT_JSON`, `IOS_CERTIFICATE_BASE64`, `IOS_CERTIFICATE_PASSWORD`, `IOS_PROFILE_BASE64`,
+`ASC_API_KEY_BASE64`, `STUDIO_GITHUB_TOKEN`, `SECRETS_ADMIN_TOKEN` and `USAGE_SECRET`. While one of them is still a
+repository secret (Settings → Secrets and variables → Actions), the jobs keep working with that copy, but any branch can
+read it. To move one:
+
+1. Add it to the environment, then check that its name is listed there (`gh secret list --env production`). A green run
+   proves nothing yet: a job quietly uses the repository copy when the environment has none.
+2. Delete the repository copy, then watch the next run on `main` that uses it.
+
+**Do not delete the four `ANDROID_...` secrets until they are in the environment.** The upload key was made inside GitHub
+and never shown, so the repository's copy may be the only one. They have to be copied by a one-time workflow on `main`
+with a token that has "Environments: Read and write". Afterwards check that the "Android beta" download still contains
+`SkiWithMe-play.aab`: without the key that workflow skips the file and stays green.
+
+`CLOUDFLARE_R2_READ_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` stay repository secrets, because pull-request checks need them.
 
 ## For Claude sessions
 
