@@ -2,6 +2,7 @@
 // (worker/index.js) with the settings made here. Only the settings named here get through, so a live key or the map
 // bucket added to the preview by mistake is never used.
 import { EMAIL_RE, normEmail } from '../../worker/accounts.js';
+import { CSP, SECURITY_HEADERS } from '../../worker/headers.js';
 
 /** Requests the live server's code answers here, with the preview's own stores. Everything else (the Map Studio, the
  *  usage pages, map help, App Store and Google Play purchases) stays off. */
@@ -42,6 +43,16 @@ export async function refuseSignIn(request, env) {
   return new Response(JSON.stringify({ error: 'This is the test site. Only testers can sign in here.' }),
     { status: 403, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 }
+
+const { 'content-security-policy-report-only': _, ...LIVE_HEADERS } = SECURITY_HEADERS;
+
+/** The live site's security headers, with the full policy enforced instead of only reported (#323), so a blocked script or
+ *  picture shows up here before a release. The policy names the live site's group addresses; this site's own is added here
+ *  (older iPhone Safari does not count it as 'self'). */
+export const testHeaders = (url) => ({
+  ...LIVE_HEADERS,
+  'content-security-policy': CSP.replace("connect-src 'self'", `$& ${url.origin.replace(/^http/, 'ws')}`),
+});
 
 const BADGE = '<div translate="no" style="position:fixed;z-index:2147483647;top:env(safe-area-inset-top,0);left:50%;transform:translateX(-50%);'
   + 'padding:1px 10px;border-radius:0 0 8px 8px;background:#f59e0b;color:#1a1200;font:700 11px/1.5 system-ui,sans-serif;pointer-events:none">TEST SITE</div>';

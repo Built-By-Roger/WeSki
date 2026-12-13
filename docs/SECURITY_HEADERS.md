@@ -36,6 +36,22 @@ Comments and links people tap do not count. It is a plain text search: an addres
 **Waiting for the checkout trial:** scripts are allowed from all of `*.paddle.com`. Once a real checkout has shown that
 only `cdn.paddle.com` is needed, narrow `script-src` to that host.
 
+## The test site enforces it
+
+The test site (https://skiwithme-preview.cjmcg10.workers.dev, "Test site" in `docs/DEVELOPMENT_PROCESS.md`) sends the same
+headers on its pages and files, made from `worker/headers.js` by `testHeaders` in `tools/preview/testsite.js`, with the
+full policy **enforced**. Every merge reaches it before a release does, so a script or picture the policy blocks is missing
+there first, with a "Content Security Policy" line in the browser's console. Two differences from the live site:
+
+- There is no report-only header: the same policy twice would only write every warning twice.
+- Its own address is added to the connections with `wss://` (the policy itself names only the two live ones), so groups
+  also connect in an older iPhone Safari. The live policy is not widened for it.
+
+`tests/testsite.test.js` fails when the test site drops a header, stops enforcing, or differs from the live policy in
+anything else. To try it on your own computer with no Cloudflare account: `node tools/preview/deploy.mjs --local`, then
+`npx wrangler dev -c tools/preview/wrangler.jsonc` (the map storage is empty there, so mountains open only after their files
+are put in it with `npx wrangler r2 object put ... --local`).
+
 ## Checking it
 
 `node tests/smoke/csp.mjs` (part of `npm run smoke`) opens the app with the full policy **enforced** and fails on any
@@ -50,17 +66,22 @@ checkout (only the live Paddle account is set up, and opening its checkout would
 
 ## Turning the full policy on
 
-Check these by hand first, on https://skiwithme.builtbyroger.app with the browser's console open. Nothing that mentions
-"Content Security Policy" or "Report Only" may appear:
+Check these by hand first, with the browser's console open. Nothing that mentions "Content Security Policy" or "Report
+Only" may appear. "Test site" means the check can be done there, where a blocked thing is really missing; "live" means
+https://skiwithme.builtbyroger.app. Checks 2, 3 and 5 need a pass or an account, so they can only be done on the test site
+once testers can sign in there (the owner's one-time setup in `docs/DEVELOPMENT_PROCESS.md`; not done yet on 2026-12-13).
 
-1. The start screen and a mountain's 3D map.
-2. Joining a group, with the other person showing up on the map.
-3. Forecast, "Add by map pin": the map draws, also after zooming in.
-4. A legal page, inside the app and on its own.
-5. A real checkout, opened up to the payment form (this also settles the `cdn.paddle.com` question above).
-6. The Map Studio's photo and shading layers, signed in as an owner, at a mountain in each of the USA, Switzerland,
-   France, Austria and Japan.
-7. Steps 1 to 5 again in Safari, and step 2 on the oldest iPhone at hand.
+| | Check | Where |
+| --- | --- | --- |
+| 1 | The start screen and a mountain's 3D map. | Test site, now |
+| 2 | Joining a group, with the other person showing up on the map. | Test site once testers can sign in (creating a group needs a pass); until then live |
+| 3 | Forecast, "Add by map pin": the map draws, also after zooming in. | The same (without a pass there is no pin button) |
+| 4 | A legal page, inside the app and on its own. | Test site, now |
+| 5 | A real checkout, opened up to the payment form (this also settles the `cdn.paddle.com` question above). | Live. The test site's checkout uses Paddle's test account: a useful first try once testers can sign in, but the live account can load other things (Paddle Retain) |
+| 6 | The Map Studio's photo and shading layers, signed in as an owner, at a mountain in each of the USA, Switzerland, France, Austria and Japan. | Live only: the Studio is off on the test site |
+| 7 | Checks 1 to 5 again in Safari, and check 2 on the oldest iPhone at hand. | Each where it is done above; the oldest iPhone also on live, because the group addresses in the policy differ |
+
+Finish with a quick look at check 1 on the live site: its files are sent by Cloudflare's asset store, not by the Worker.
 
 Then move the full policy from `content-security-policy-report-only` to `content-security-policy` in `worker/headers.js`
 and `public/_headers`, and update the test in `tests/headers.test.js` that expects the report-only header.
