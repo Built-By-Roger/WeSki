@@ -1,0 +1,43 @@
+{
+ "id": "hurdal-skisenter-viken-4bcf6f",
+ "name": "Hurdal Skisenter",
+ "region": "Viken, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/16388054",
+ "include_ways": [
+  23498021
+ ],
+ "osm_bbox": [
+  11.0581,
+  60.4582,
+  11.0869,
+  60.469
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4bcf6facc2054fc8884bf8a41be76b53d7299b9c",
+  "cc": "NO",
+  "runs": 7,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": "14342",
+  "web": null
+ },
+ "area_name": "Hurdal Skisenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Sesamtrekker"
+ ],
+ "isolated_notes": {
+  "Sesamtrekker": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "overlaps hurdal-skisenter (4 shared lifts): two maps of one place; 24% of the run length has no rating in OpenStreetMap"
+}

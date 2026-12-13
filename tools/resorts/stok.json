@@ -1,0 +1,39 @@
+{
+ "id": "stok",
+ "name": "Stok",
+ "region": "Silesian Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "way/1560908745",
+ "include_ways": [
+  31649517,
+  919865464,
+  919865465
+ ],
+ "osm_bbox": [
+  18.8117,
+  49.6564,
+  18.8291,
+  49.6673
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "7e344c294db193bef7cbde01345006ebbbaad588",
+  "cc": "PL",
+  "runs": 5,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "12504",
+  "web": "https://www.hotelstok.pl/"
+ },
+ "area_name": "Stok",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

@@ -1,0 +1,44 @@
+{
+ "id": "kashkulak",
+ "name": "Горнолыжная база Кашкулак, Kashkulak ski resort",
+ "region": "Chuy, KG",
+ "tz": "Asia/Bishkek",
+ "auto": true,
+ "area_osm": "way/1233994797",
+ "include_ways": [
+  385116598,
+  665094344
+ ],
+ "osm_bbox": [
+  74.5115,
+  42.6283,
+  74.5267,
+  42.6446
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fbd5dc5ec402a0f7f89abe04f17b5a7c9d8ca938",
+  "cc": "KG",
+  "runs": 9,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "2639",
+  "web": null
+ },
+ "area_name": "Горнолыжная база Кашкулак",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Lift, Lift"
+}

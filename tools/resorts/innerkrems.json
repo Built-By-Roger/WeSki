@@ -1,0 +1,51 @@
+{
+ "id": "innerkrems",
+ "name": "Innerkrems",
+ "region": "Carinthia, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/14032435",
+ "include_ways": [
+  32689130,
+  32689131,
+  32689132,
+  32689133,
+  148937095,
+  205059681,
+  205059682,
+  206136251,
+  1161054232
+ ],
+ "osm_bbox": [
+  13.7111,
+  46.9492,
+  13.7779,
+  47.001
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "51f6e42428d24b4c79a9206a8b32a40515bff554",
+  "cc": "AT",
+  "runs": 22,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "583",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Schlepplift Mattehanshöhe",
+  "Snowtubing Almresort Fruhauf"
+ ],
+ "isolated_notes": {
+  "Schlepplift Mattehanshöhe": "rule: not joined to the rest of the lifts on the map",
+  "Snowtubing Almresort Fruhauf": "rule: tubing or sledding lift"
+ },
+ "hold": "2 lift ends cut off: Schlepplift Mattehanshöhe (Innerkrems) (base): no way back; Schlepplift Mattehanshöhe (Innerkrems) (top): no way back; 2 runs climb more than 12 m"
+}
