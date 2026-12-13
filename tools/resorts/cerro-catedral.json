@@ -1,0 +1,68 @@
+{
+ "id": "cerro-catedral",
+ "name": "Cerro Catedral",
+ "region": "Rio Negro, Argentina",
+ "tz": "America/Argentina/Salta",
+ "auto": true,
+ "area_osm": "way/28707473",
+ "include_ways": [
+  30616900,
+  30829511,
+  30829512,
+  30829516,
+  132761884,
+  132761885,
+  132761886,
+  132764558,
+  132764561,
+  132765200,
+  132765201,
+  259057063,
+  259060406,
+  259061033,
+  259061172,
+  259061659,
+  259061661,
+  259062206,
+  259063008,
+  259064227,
+  331762865,
+  331763335,
+  331764298,
+  331764299,
+  331812655,
+  740862254,
+  1056638867,
+  1068485150,
+  1078936096,
+  1078936102,
+  1551644529,
+  1551647916,
+  1551650425
+ ],
+ "osm_bbox": [
+  -71.4962,
+  -41.1918,
+  -71.4331,
+  -41.148
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "996de78b34e97c95d665d00cd0b668cfaee6e150",
+  "cc": "AR",
+  "runs": 97,
+  "lifts": 33,
+  "rated": 0.845,
+  "skimap": "1124",
+  "web": "https://www.catedralaltapatagonia.com/"
+ },
+ "area_name": "Cerro Catedral",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

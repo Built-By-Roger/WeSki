@@ -1,0 +1,76 @@
+{
+ "id": "geilo-viken-039270",
+ "name": "Ski Geilo",
+ "region": "Viken, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/17004845",
+ "include_ways": [
+  31468683,
+  31468685,
+  31468686,
+  31468689,
+  31468690,
+  31468693,
+  31468694,
+  31468696,
+  31468699,
+  99731150,
+  261992762,
+  261993200,
+  261993552,
+  261995360,
+  261996020,
+  261996128,
+  261996294,
+  261996296,
+  1020897768,
+  1149993201
+ ],
+ "osm_bbox": [
+  8.1697,
+  60.5034,
+  8.2343,
+  60.5582
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0392700fa3d85d490486e5f561205789eec5b90e",
+  "cc": "NO",
+  "runs": 70,
+  "lifts": 20,
+  "rated": 1.0,
+  "skimap": "1843",
+  "web": "https://www.skigeilo.no/"
+ },
+ "area_name": "Ski Geilo",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Bjødnaheisen",
+  "Hufseheisen",
+  "Kikutheisen Express",
+  "Magic carpet",
+  "Toppheisen",
+  "Trollheisen",
+  "Trollklubben",
+  "Vestliheisen Express"
+ ],
+ "isolated_notes": {
+  "Bjødnaheisen": "rule: not joined to the rest of the lifts on the map",
+  "Hufseheisen": "rule: not joined to the rest of the lifts on the map",
+  "Kikutheisen Express": "rule: not joined to the rest of the lifts on the map",
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Toppheisen": "rule: not joined to the rest of the lifts on the map",
+  "Trollheisen": "rule: not joined to the rest of the lifts on the map",
+  "Trollklubben": "rule: not joined to the rest of the lifts on the map",
+  "Vestliheisen Express": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Vestliheisen Express, Kikutheisen Express"
+}

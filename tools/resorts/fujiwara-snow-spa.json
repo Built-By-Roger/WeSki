@@ -1,0 +1,39 @@
+{
+ "id": "fujiwara-snow-spa",
+ "name": "藤原スキー場, Fujiwara Snow&Spa",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/569151593",
+ "include_ways": [
+  503255522,
+  503255523,
+  503255525
+ ],
+ "osm_bbox": [
+  139.0625,
+  36.846,
+  139.0751,
+  36.8588
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "621656ec126fecadf7785496d8da8147392fcc4c",
+  "cc": "JP",
+  "runs": 11,
+  "lifts": 3,
+  "rated": 0.909,
+  "skimap": "1453",
+  "web": "https://fujiwaraski.com/"
+ },
+ "area_name": "藤原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "18% of the run length has no rating in OpenStreetMap"
+}
