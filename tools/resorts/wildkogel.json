@@ -1,0 +1,64 @@
+{
+ "id": "wildkogel",
+ "name": "Wildkogel",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/15023775",
+ "include_ways": [
+  39207599,
+  39207822,
+  39208765,
+  39209093,
+  39209327,
+  39209432,
+  39250773,
+  39250774,
+  91607134,
+  91607135,
+  139014983,
+  209821824,
+  444903368,
+  444905580,
+  444905581,
+  444905747,
+  462852026,
+  462852027,
+  478378623,
+  549394654,
+  1137060112
+ ],
+ "osm_bbox": [
+  12.2442,
+  47.2365,
+  12.3706,
+  47.3053
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "df2bd5abc7c60af896261373af4d7b9d6085e5bf",
+  "cc": "AT",
+  "runs": 148,
+  "lifts": 21,
+  "rated": 1.0,
+  "skimap": "12433",
+  "web": "https://www.wildkogel-arena.at/de/bergbahnen-wildkogel/oeffnungszeiten-tarife-sommer.html"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Preimis",
+  "Wennsergletscher I",
+  "Wennsergletscher II"
+ ],
+ "isolated_notes": {
+  "Preimis": "rule: not joined to the rest of the lifts on the map",
+  "Wennsergletscher I": "rule: not joined to the rest of the lifts on the map",
+  "Wennsergletscher II": "rule: not joined to the rest of the lifts on the map"
+ }
+}

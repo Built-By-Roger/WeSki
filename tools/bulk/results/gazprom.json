@@ -1,0 +1,26 @@
+{
+ "id": "gazprom",
+ "reachable": [
+  54,
+  60
+ ],
+ "auto_joins": 14,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/6929818 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [40.2765, 43.6274, 40.3538, 43.7103] to [40.2703, 43.6138, 40.3603, 43.7149]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): 3S-канатная дорога Псехако II-A3 (rides both ways), A (rides both ways), A1 (rides both ways), Lift (rides both ways)",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Surface lift, Детский подъемник"
+ ],
+ "seconds": 124,
+ "failed": null,
+ "built": "2026-12-13"
+}

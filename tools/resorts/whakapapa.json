@@ -1,0 +1,46 @@
+{
+ "id": "whakapapa",
+ "name": "Whakapapa",
+ "region": "Manawatu-Wanganui Region, New Zealand",
+ "tz": "Pacific/Auckland",
+ "auto": true,
+ "area_osm": "relation/11082908",
+ "include_ways": [
+  28569726,
+  28569731,
+  28569733,
+  28569734,
+  28569736,
+  39629790,
+  258839266,
+  258839268,
+  618109565,
+  618109566,
+  772028384,
+  998004014,
+  1568380826
+ ],
+ "osm_bbox": [
+  175.5478,
+  -39.265,
+  175.573,
+  -39.2314
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "650eebed3cbc4d95ec15ed68c8266794c735683d",
+  "cc": "NZ",
+  "runs": 64,
+  "lifts": 13,
+  "rated": 1.0,
+  "skimap": "1094",
+  "web": "https://www.whakapapa.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

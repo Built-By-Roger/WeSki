@@ -9,6 +9,11 @@
   "runs": 83,
   "lifts": 7
  },
+ "adelboden-lenk": {
+  "made": "2026-12-13",
+  "runs": 63,
+  "lifts": 21
+ },
  "afton-alps": {
   "made": "2026-11-25",
   "runs": 37,
@@ -94,6 +99,11 @@
   "runs": 18,
   "lifts": 3
  },
+ "areal-kycerka": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 9
+ },
  "arizona-snowbowl": {
   "made": "2026-11-25",
   "runs": 51,
@@ -143,6 +153,11 @@
   "made": "2026-11-25",
   "runs": 160,
   "lifts": 14
+ },
+ "bansko": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 19
  },
  "bear-creek-mountain-slopes": {
   "made": "2026-12-13",
@@ -479,6 +494,11 @@
   "runs": 46,
   "lifts": 7
  },
+ "center-kopaonik": {
+  "made": "2026-12-13",
+  "runs": 45,
+  "lifts": 27
+ },
  "centre-de-le-relais": {
   "made": "2026-12-13",
   "runs": 31,
@@ -714,6 +734,11 @@
   "runs": 0,
   "lifts": 3
  },
+ "gala-yuzawa-snow": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 11
+ },
  "galibier-thabor": {
   "made": "2026-12-13",
   "runs": 90,
@@ -884,6 +909,11 @@
   "runs": 11,
   "lifts": 8
  },
+ "ishiuchi-maruyama": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 14
+ },
  "jack-frost-mountain": {
   "made": "2026-11-25",
   "runs": 21,
@@ -923,6 +953,11 @@
   "made": "2026-11-25",
   "runs": 29,
   "lifts": 7
+ },
+ "juwel-alpbachtal-wildschonau": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 22
  },
  "karpacz-arena": {
   "made": "2026-12-13",
@@ -979,6 +1014,11 @@
   "runs": 78,
   "lifts": 51
  },
+ "la-parva": {
+  "made": "2026-12-13",
+  "runs": 55,
+  "lifts": 15
+ },
  "la-plagne": {
   "made": "2026-11-25",
   "runs": 158,
@@ -1013,6 +1053,11 @@
   "made": "2026-12-13",
   "runs": 17,
   "lifts": 6
+ },
+ "latemar-dolomites": {
+  "made": "2026-12-13",
+  "runs": 53,
+  "lifts": 20
  },
  "laurel-mountain": {
   "made": "2026-12-13",
@@ -1143,6 +1188,11 @@
   "made": "2026-11-25",
   "runs": 52,
   "lifts": 6
+ },
+ "malino-brdo": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 7
  },
  "mammoth": {
   "made": "2026-11-25",
@@ -1318,6 +1368,11 @@
   "made": "2026-12-13",
   "runs": 127,
   "lifts": 2
+ },
+ "mount-buller": {
+  "made": "2026-12-13",
+  "runs": 89,
+  "lifts": 21
  },
  "mount-cain-alpine-park": {
   "made": "2026-12-13",
@@ -1794,6 +1849,11 @@
   "runs": 113,
   "lifts": 70
  },
+ "sestriere": {
+  "made": "2026-12-13",
+  "runs": 39,
+  "lifts": 22
+ },
  "seven-springs-mountain": {
   "made": "2026-11-25",
   "runs": 41,
@@ -1848,6 +1908,11 @@
   "made": "2026-11-25",
   "runs": 17,
   "lifts": 5
+ },
+ "skiarena-fackovske-sedlo": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 4
  },
  "skiwelt": {
   "made": "2026-11-25",
@@ -2084,10 +2149,20 @@
   "runs": 75,
   "lifts": 7
  },
+ "tanndalen": {
+  "made": "2026-12-13",
+  "runs": 33,
+  "lifts": 17
+ },
  "taos-valley": {
   "made": "2026-11-25",
   "runs": 111,
   "lifts": 14
+ },
+ "telgart": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 7
  },
  "telluride": {
   "made": "2026-11-25",
@@ -2244,6 +2319,11 @@
   "runs": 25,
   "lifts": 6
  },
+ "whakapapa": {
+  "made": "2026-12-13",
+  "runs": 57,
+  "lifts": 13
+ },
  "whaleback-mountain": {
   "made": "2026-12-13",
   "runs": 31,
@@ -2298,6 +2378,11 @@
   "made": "2026-11-25",
   "runs": 47,
   "lifts": 4
+ },
+ "wildkogel": {
+  "made": "2026-12-13",
+  "runs": 34,
+  "lifts": 21
  },
  "willamette-pass": {
   "made": "2026-12-13",
@@ -2364,10 +2449,20 @@
   "runs": 10,
   "lifts": 4
  },
+ "yongpyong": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 12
+ },
  "zermatt": {
   "made": "2026-11-25",
   "runs": 149,
   "lifts": 66
+ },
+ "zieleniec": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 33
  },
  "zillertal-arena": {
   "made": "2026-12-13",
