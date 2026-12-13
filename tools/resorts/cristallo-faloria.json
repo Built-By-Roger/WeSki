@@ -1,0 +1,42 @@
+{
+ "id": "cristallo-faloria",
+ "name": "Cristallo - Faloria",
+ "region": "Belluno, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/475486812",
+ "include_ways": [
+  26497948,
+  38434699,
+  46895206,
+  144909784,
+  144909785,
+  144909787,
+  352383907
+ ],
+ "osm_bbox": [
+  12.1339,
+  46.5233,
+  12.1997,
+  46.5866
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "36ad81f41071f89cb8f2dda631b35cf5bcd71bc5",
+  "cc": "IT",
+  "runs": 32,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://faloriacristallo.it/"
+ },
+ "area_name": "Cristallo - Faloria",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

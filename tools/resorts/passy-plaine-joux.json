@@ -1,0 +1,48 @@
+{
+ "id": "passy-plaine-joux",
+ "name": "Passy - Plaine Joux",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/294930896",
+ "include_ways": [
+  208433533,
+  208433535,
+  652399479,
+  936227222,
+  936227223,
+  1032742866,
+  1184249390
+ ],
+ "osm_bbox": [
+  6.7325,
+  45.9454,
+  6.7696,
+  45.9628
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "b43d707a61700ab70e2622eb56e23767d9d81d72",
+  "cc": "FR",
+  "runs": 21,
+  "lifts": 7,
+  "rated": 0.952,
+  "skimap": "827",
+  "web": "https://www.passy-mont-blanc.com"
+ },
+ "area_name": "Passy - Plaine Joux",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Arc en ciel"
+ ],
+ "isolated_notes": {
+  "Arc en ciel": "rule: not joined to the rest of the lifts on the map"
+ }
+}

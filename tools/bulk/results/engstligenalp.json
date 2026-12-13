@@ -1,0 +1,25 @@
+{
+ "id": "engstligenalp",
+ "reachable": [
+  16,
+  16
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/14360201 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [7.5612, 46.4275, 7.5844, 46.4619] to [7.5537, 46.4193, 7.5923, 46.4664]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Bockmatti, Globi Luftseilbahn, Kleinskilift, Ponylift, Unter dem Birg-Engstligenalp"
+ ],
+ "seconds": 74,
+ "failed": null,
+ "built": "2026-12-13"
+}

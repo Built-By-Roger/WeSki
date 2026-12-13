@@ -1,0 +1,38 @@
+{
+ "id": "karuizawa-snow-park",
+ "name": "プレジデントリゾート軽井沢　軽井沢スノーパーク, Karuizawa Snow Park",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/914531708",
+ "include_ways": [
+  914531700,
+  914531703,
+  914608322
+ ],
+ "osm_bbox": [
+  138.6203,
+  36.4162,
+  138.6337,
+  36.4259
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "26e78747f077d217cc68e6130b105c47d0ef6706",
+  "cc": "JP",
+  "runs": 6,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1461",
+  "web": "https://www.presidentresort.jp/snowpark/"
+ },
+ "area_name": "プレジデントリゾート軽井沢　軽井沢スノーパーク",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

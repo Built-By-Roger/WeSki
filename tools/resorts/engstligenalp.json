@@ -1,0 +1,55 @@
+{
+ "id": "engstligenalp",
+ "name": "Engstligenalp",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/14360201",
+ "include_ways": [
+  33127855,
+  33127856,
+  33127857,
+  298592018,
+  332349995,
+  332349996,
+  1514626685,
+  1514626687
+ ],
+ "osm_bbox": [
+  7.5537,
+  46.4193,
+  7.5923,
+  46.4664
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "74b11097056348d4cf78c158c5ecec65a67ed4c6",
+  "cc": "CH",
+  "runs": 17,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "17212",
+  "web": "https://engstligenalp.ch"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Bockmatti",
+  "Globi Luftseilbahn",
+  "Kleinskilift",
+  "Ponylift",
+  "Unter dem Birg-Engstligenalp"
+ ],
+ "isolated_notes": {
+  "Bockmatti": "rule: not joined to the rest of the lifts on the map",
+  "Globi Luftseilbahn": "rule: not joined to the rest of the lifts on the map",
+  "Kleinskilift": "rule: not joined to the rest of the lifts on the map",
+  "Ponylift": "rule: not joined to the rest of the lifts on the map",
+  "Unter dem Birg-Engstligenalp": "rule: not joined to the rest of the lifts on the map"
+ }
+}
