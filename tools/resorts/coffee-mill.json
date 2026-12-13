@@ -1,0 +1,32 @@
+{
+ "id": "coffee-mill",
+ "name": "Coffee Mill",
+ "region": "Minnesota, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "include_ways": [
+  256871194,
+  256871196,
+  256871198
+ ],
+ "osm_bbox": [
+  -92.05,
+  44.3551,
+  -92.0376,
+  44.3668
+ ],
+ "openskimap": {
+  "id": "4698a2814f1374dddd210b42649757ebf99ede87",
+  "cc": "US",
+  "runs": 12,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "378",
+  "web": "https://cmskiarea.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
