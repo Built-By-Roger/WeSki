@@ -1,0 +1,40 @@
+{
+ "id": "mont-grand-fonds-quebec-9c6841",
+ "name": "Mont Grand-Fonds",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/1561815888",
+ "include_ways": [
+  200662300,
+  200662302,
+  200662304
+ ],
+ "osm_bbox": [
+  -70.1114,
+  47.7539,
+  -70.0729,
+  47.7839
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "9c6841718ba0c7f81e345f5eb89cd8eb88cd145e",
+  "cc": "CA",
+  "runs": 14,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "84",
+  "web": "https://montgrandfonds.com"
+ },
+ "area_name": "Mont Grand-Fonds",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 99%, 30 m 1%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 99.4,
+  "30m": 0.6
+ },
+ "hold": "overlaps mont-grand-fonds-quebec-f5eaf0 (3 shared lifts): two maps of one place"
+}
