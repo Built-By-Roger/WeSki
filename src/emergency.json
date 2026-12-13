@@ -582,6 +582,10 @@
    "source": "https://skimap.org/skimaps/view/45907",
    "checked": "2026-11-24"
   },
+  "arosa-lenzerheide": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "aspen-highlands": {
    "country": "US",
    "phone": "970-544-3052",
@@ -611,6 +615,10 @@
    "checked": "2026-11-23"
   },
   "badger-pass": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "bald-mountain": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -703,6 +711,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "big-rock-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "big-sky": {
    "country": "US",
    "phone": "406-995-5880",
@@ -720,6 +732,10 @@
    "checked": "2026-12-13"
   },
   "black-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "black-river-basin": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -877,6 +893,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "buena-vista": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "burke": {
    "country": "US",
    "phone": "802-626-7377",
@@ -900,6 +920,10 @@
   },
   "calabogie-peaks": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "camden-snow-bowl": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "camelback-mountain": {
@@ -963,11 +987,19 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "chamrousse-isere-13e89a": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "chantecler": {
    "country": "CA",
    "checked": "2026-12-13"
   },
   "cherry-peak": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "chestnut-mountain": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -985,6 +1017,10 @@
   },
   "christmas-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "civetta": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "cockaigne": {
@@ -1018,6 +1054,10 @@
   },
   "courmayeur": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "crabbe-mountain": {
+   "country": "CA",
    "checked": "2026-12-13"
   },
   "cranmore-mountain": {
@@ -1064,6 +1104,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "de-mont-edouard": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "deer-mountain-village": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1094,6 +1138,10 @@
   },
   "du-mont-gleason": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "eaglecrest": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "eastlink-park": {
@@ -1418,6 +1466,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "la-tuque": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "labrador-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1453,6 +1505,14 @@
    "label": "Le Massif emergency line",
    "source": "https://skimap.org/skimaps/view/45251",
    "checked": "2026-11-23"
+  },
+  "le-valinouet": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "les-7-laux": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "les-arcs": {
    "country": "FR",
@@ -1490,6 +1550,10 @@
    "source": "https://lbinfo.zendesk.com/hc/en-us/articles/24308210404379-How-can-I-contact-safety-ski-patrol",
    "checked": "2026-11-24"
   },
+  "long-lake": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "lookout-pass": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1505,6 +1569,10 @@
   "lost-trail": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "lost-valley": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "loup-loup-bowl": {
    "country": "US",
@@ -1529,6 +1597,10 @@
   "mad-river-mountain": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "madawaska-mountain": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "magic-mountain": {
    "country": "US",
@@ -1558,6 +1630,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "marble-mountain": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "marmot-basin": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -1569,6 +1645,10 @@
    "label": "Massanutten Ski & Bike Patrol",
    "source": "https://www.massresort.com/play/safety-message/ski-patrol/",
    "checked": "2026-11-24"
+  },
+  "mayrhofen-hippach": {
+   "country": "AT",
+   "checked": "2026-12-13"
   },
   "mccauley-mountain": {
    "country": "US",
@@ -1610,6 +1690,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "mont-grand-fonds-quebec-f5eaf0": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mont-habitant": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1623,8 +1707,16 @@
    "note": "printed beside Patrouille on the resort 2025-26 trail map",
    "checked": "2026-11-24"
   },
+  "mont-orignal": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mont-rigaud": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "mont-ripley": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "mont-sainte-anne": {
@@ -1720,6 +1812,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "mount-timothy": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mount-washington-alpine": {
    "country": "CA",
    "phone": "250-334-5741",
@@ -1800,6 +1896,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "mystery-mountain-winter-park": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "nakiska": {
    "country": "CA",
    "phone": "1 (403) 591-7777 ext. 7238",
@@ -1836,6 +1936,10 @@
    "label": "Northstar Ski Patrol",
    "source": "https://skimap.org/skimaps/view/43194",
    "checked": "2026-11-23"
+  },
+  "norway-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "nub-s-nob": {
    "country": "US",
@@ -1917,6 +2021,10 @@
    "source": "https://patspeak.com/?p=3375",
    "checked": "2026-11-23"
   },
+  "paul-bunyan": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "pebble-creek": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1962,8 +2070,20 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "poley-mountain": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "pomerelle-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "porcupine-mountains-winter-sports-comple": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "powder-king-mountain": {
+   "country": "CA",
    "checked": "2026-12-13"
   },
   "powder-mountain": {
@@ -2046,6 +2166,10 @@
    "source": "https://www.skiroundtop.com/-/aemasset/sitecore/roundtop/maps/20221130_RO_Winter-trail_map_001.pdf",
    "checked": "2026-11-24"
   },
+  "royal-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "saalbach": {
    "country": "AT",
    "note": "The resort says to report accidents at the nearest lift station; its lift companies’ numbers are printed on the piste map.",
@@ -2099,6 +2223,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "serre-chevalier": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "seven-springs-mountain": {
    "country": "US",
    "phone": "582-682-7814",
@@ -2106,6 +2234,10 @@
    "label": "Seven Springs Ski Patrol",
    "source": "https://skimap.org/skimaps/view/41939",
    "checked": "2026-11-23"
+  },
+  "shames-mountain": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "shawnee-mountain": {
    "country": "US",
@@ -2178,6 +2310,10 @@
    "checked": "2026-12-13"
   },
   "snow-ridge": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "snow-snake": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -2373,6 +2509,10 @@
    "source": "https://www.sundayriver.com/contact",
    "checked": "2026-11-23"
   },
+  "sundown-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "sunridge": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2425,6 +2565,14 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "teton-pass": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "the-homestead": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "the-mountain-top-at-grand-geneva-spa": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2471,6 +2619,10 @@
   },
   "titus-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "touristique-du-massif-du-sud": {
+   "country": "CA",
    "checked": "2026-12-13"
   },
   "touristique-stoneham": {
@@ -2573,6 +2725,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "white-pine": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "whitecap-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2655,6 +2811,10 @@
    "source": "https://skimap.org/skimaps/view/48788",
    "checked": "2026-11-24"
   },
+  "winterplace": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "wisp": {
    "country": "US",
    "phone": "240-488-4311",
@@ -2687,6 +2847,10 @@
    "source": "https://www.zermatt.swiss/en/info/emergency-numbers",
    "note": "On the Italian side (Cervinia), 112 works too.",
    "checked": "2026-11-23"
+  },
+  "zillertal-arena": {
+   "country": "AT",
+   "checked": "2026-12-13"
   }
  }
 }

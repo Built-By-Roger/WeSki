@@ -1,0 +1,36 @@
+{
+ "id": "mont-ripley",
+ "name": "Mont Ripley",
+ "region": "Michigan, USA",
+ "tz": "America/Detroit",
+ "auto": true,
+ "area_osm": "relation/19733089",
+ "include_ways": [
+  127271496,
+  127271497,
+  127271498,
+  1218935297
+ ],
+ "osm_bbox": [
+  -88.5687,
+  47.1243,
+  -88.5514,
+  47.1363
+ ],
+ "openskimap": {
+  "id": "af975d2da6cc5807757e938661e9894ae228718d",
+  "cc": "US",
+  "runs": 35,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "427",
+  "web": "https://www.mtu.edu/"
+ },
+ "area_name": "Mont Ripley Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

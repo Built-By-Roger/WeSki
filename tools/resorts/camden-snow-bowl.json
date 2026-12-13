@@ -1,0 +1,36 @@
+{
+ "id": "camden-snow-bowl",
+ "name": "Camden Snow Bowl",
+ "region": "Maine, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1366642639",
+ "include_ways": [
+  242110553,
+  242110554,
+  671313247,
+  1366697382
+ ],
+ "osm_bbox": [
+  -69.1557,
+  44.2069,
+  -69.1273,
+  44.2207
+ ],
+ "openskimap": {
+  "id": "217767f4b5f73eb3d4c1ab7f5084952516bf912e",
+  "cc": "US",
+  "runs": 31,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "452",
+  "web": "https://www.camdensnowbowl.com/"
+ },
+ "area_name": "Camden Snow Bowl",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

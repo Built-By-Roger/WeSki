@@ -1,0 +1,37 @@
+{
+ "id": "de-mont-edouard",
+ "name": "Station de ski Mont-Édouard",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "relation/10672845",
+ "include_ways": [
+  678848728,
+  678848730
+ ],
+ "osm_bbox": [
+  -70.3063,
+  48.1273,
+  -70.2662,
+  48.1745
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "376ba1fb724275ccb68f0e6871c6fd0c9cfe97c0",
+  "cc": "CA",
+  "runs": 35,
+  "lifts": 2,
+  "rated": 0.943,
+  "skimap": "1064",
+  "web": "https://www.montedouard.com/"
+ },
+ "area_name": "Station de ski Mont-Édouard",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

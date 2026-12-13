@@ -1,0 +1,36 @@
+{
+ "id": "porcupine-mountains-winter-sports-comple",
+ "name": "Porcupine Mountains Winter Sports Complex",
+ "region": "Michigan, USA",
+ "tz": "America/Detroit",
+ "auto": true,
+ "area_osm": "way/1264696900",
+ "include_ways": [
+  256991203,
+  256991204,
+  1219076315
+ ],
+ "osm_bbox": [
+  -89.668,
+  46.8069,
+  -89.6418,
+  46.8229
+ ],
+ "openskimap": {
+  "id": "588eea659f4d1c63d749d838123291bc83243433",
+  "cc": "US",
+  "runs": 24,
+  "lifts": 3,
+  "rated": 0.958,
+  "skimap": "426",
+  "web": "https://www.michigan.gov/skitheporkies"
+ },
+ "area_name": "Porcupine Mountains Winter Sports Complex",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 90%, 10 m national model 10%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 89.5,
+  "10m": 10.5
+ }
+}

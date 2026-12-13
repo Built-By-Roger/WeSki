@@ -1,0 +1,98 @@
+{
+ "id": "mayrhofen-hippach",
+ "name": "Mayrhofen Hippach",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/539196496",
+ "include_ways": [
+  25842594,
+  25842657,
+  25842760,
+  26158182,
+  26158183,
+  26158184,
+  26158261,
+  26158267,
+  29159902,
+  29160837,
+  29160839,
+  29160840,
+  29160841,
+  29160842,
+  29160843,
+  29160845,
+  29160846,
+  29164678,
+  30978865,
+  31892240,
+  31892241,
+  31892242,
+  31892248,
+  32076202,
+  32076222,
+  47511946,
+  47511949,
+  51110759,
+  51781539,
+  51781540,
+  51781543,
+  68262826,
+  93738823,
+  97725127,
+  130580355,
+  156215470,
+  156220204,
+  208444895,
+  208444896,
+  208720781,
+  209254360,
+  331853331,
+  343558827,
+  475122533,
+  564726491,
+  598626246,
+  655440326,
+  777532865,
+  1040656054,
+  1040656055,
+  1040656056,
+  1057114985,
+  1257898107,
+  1547790150
+ ],
+ "osm_bbox": [
+  11.6951,
+  47.1233,
+  11.8895,
+  47.2086
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0e7ba1fd10a2afbc6e188d1f9936f843cc665583",
+  "cc": "AT",
+  "runs": 222,
+  "lifts": 54,
+  "rated": 1.0,
+  "skimap": "634",
+  "web": "https://www.zillertal.at/en/winter/holidays/ski-areas/ski-und-gletscherwelt-3000.html"
+ },
+ "area_name": "Mayrhofen Hippach",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Finkenberger Almbahn I"
+ ],
+ "isolated_lifts": [
+  "Übungsland Horberg"
+ ],
+ "isolated_notes": {
+  "Übungsland Horberg": "rule: not joined to the rest of the lifts on the map"
+ }
+}
