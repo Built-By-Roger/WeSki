@@ -1,0 +1,37 @@
+{
+ "id": "snow-snake",
+ "name": "Snow Snake",
+ "region": "Michigan, USA",
+ "tz": "America/Detroit",
+ "auto": true,
+ "area_osm": "way/1478893920",
+ "include_ways": [
+  256921837,
+  256921838,
+  256921839,
+  256921840,
+  1092214093
+ ],
+ "osm_bbox": [
+  -84.7895,
+  43.954,
+  -84.7759,
+  43.9637
+ ],
+ "openskimap": {
+  "id": "3f883cb0e826b264fd5675fbc5e4bdf78adb6fbe",
+  "cc": "US",
+  "runs": 10,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Snow Snake Ski Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
