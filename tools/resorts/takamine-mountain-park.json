@@ -1,0 +1,39 @@
+{
+ "id": "takamine-mountain-park",
+ "name": "高峰マウンテンパークスキー場, Takamine Mountain Park",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1178696581",
+ "include_ways": [
+  503432045,
+  503432046,
+  503432047,
+  503432050
+ ],
+ "osm_bbox": [
+  138.4544,
+  36.4021,
+  138.4725,
+  36.4147
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "5be2b17e1c73136cd3316af8895a436f00fc5939",
+  "cc": "JP",
+  "runs": 9,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1590",
+  "web": "https://www.asama2000.com/"
+ },
+ "area_name": "高峰マウンテンパークスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

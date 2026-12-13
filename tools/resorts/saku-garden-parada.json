@@ -1,0 +1,44 @@
+{
+ "id": "saku-garden-parada",
+ "name": "パラダ, Saku Ski Garden Parada",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1202441820",
+ "include_ways": [
+  503442424,
+  503442425,
+  503442426,
+  503442427,
+  503442429,
+  503442430,
+  503442431,
+  503442432
+ ],
+ "osm_bbox": [
+  138.5045,
+  36.2757,
+  138.5231,
+  36.2967
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "68bed90944408d3eb15fdaed282bc09496211555",
+  "cc": "JP",
+  "runs": 7,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "1643",
+  "web": "https://www.saku-parada.jp/"
+ },
+ "area_name": "パラダ",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

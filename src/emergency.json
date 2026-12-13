@@ -1321,6 +1321,10 @@
    "country": "AU",
    "checked": "2026-12-13"
   },
+  "chateraise-valley-koumi": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "cherry-peak": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2084,6 +2088,10 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "koide": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "kongsberg": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -2401,6 +2409,10 @@
    "checked": "2026-12-13"
   },
   "minami-furano": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "minenohara-kogen": {
    "country": "JP",
    "checked": "2026-12-13"
   },
@@ -3709,6 +3721,10 @@
   },
   "tahoe-donner-downhill": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "takamine-mountain-park": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "takasu-snow-park": {

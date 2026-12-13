@@ -692,7 +692,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1097,7 +1097,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1882,7 +1882,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2496,7 +2496,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2517,7 +2517,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3144,6 +3144,27 @@
   "ext": [
    2114,
    2086
+  ]
+ },
+ {
+  "id": "chateraise-valley-koumi",
+  "name": "\u30b7\u30e3\u30c8\u30ec\u30fc\u30bc\u30b9\u30ad\u30fc\u30d0\u30ec\u30fc\u5c0f\u6d77, Chateraise Ski Valley Koumi",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.05078,
+  "lon": 138.39504,
+  "baseLat": 36.05774,
+  "baseLon": 138.41229,
+  "top": 1770,
+  "base": 1408,
+  "trails": 0,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 204644,
+  "checked": false,
+  "ext": [
+   2576,
+   1848
   ]
  },
  {
@@ -4973,7 +4994,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -5123,7 +5144,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -5358,7 +5379,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -6754,6 +6775,27 @@
   "ext": [
    5544,
    2590
+  ]
+ },
+ {
+  "id": "koide",
+  "name": "\u5c0f\u51fa\u30b9\u30ad\u30fc\u5834, Koide",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 37.22715,
+  "lon": 138.94764,
+  "baseLat": 37.22834,
+  "baseLon": 138.95485,
+  "top": 258,
+  "base": 129,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 135997,
+  "checked": false,
+  "ext": [
+   1666,
+   1330
   ]
  },
  {
@@ -8254,6 +8296,27 @@
   ]
  },
  {
+  "id": "minenohara-kogen",
+  "name": "\u5cf0\u306e\u539f\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Minenohara Kogen",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.56332,
+  "lon": 138.34915,
+  "baseLat": 36.55698,
+  "baseLon": 138.35154,
+  "top": 1546,
+  "base": 1390,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 175012,
+  "checked": false,
+  "ext": [
+   1876,
+   2044
+  ]
+ },
+ {
   "id": "misery-mountain-hill",
   "name": "Misery Mountain Ski Hill",
   "region": "Alberta, Canada",
@@ -8667,7 +8730,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -10863,7 +10926,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -12322,7 +12385,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -14250,6 +14313,27 @@
   ]
  },
  {
+  "id": "takamine-mountain-park",
+  "name": "\u9ad8\u5cf0\u30de\u30a6\u30f3\u30c6\u30f3\u30d1\u30fc\u30af\u30b9\u30ad\u30fc\u5834, Takamine Mountain Park",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.40498,
+  "lon": 138.4622,
+  "baseLat": 36.41066,
+  "baseLon": 138.46484,
+  "top": 2047,
+  "base": 1881,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 167910,
+  "checked": false,
+  "ext": [
+   1890,
+   1722
+  ]
+ },
+ {
   "id": "takasu-snow-park",
   "name": "\u9ad8\u9df2\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, Takasu Snow Park",
   "region": "Gifu Prefecture, Japan",
@@ -15436,7 +15520,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

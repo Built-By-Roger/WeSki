@@ -739,6 +739,11 @@
   "runs": 24,
   "lifts": 5
  },
+ "chateraise-valley-koumi": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "cherry-peak": {
   "made": "2026-12-13",
   "runs": 41,
@@ -1584,6 +1589,11 @@
   "runs": 22,
   "lifts": 17
  },
+ "koide": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "kongsberg": {
   "made": "2026-12-13",
   "runs": 7,
@@ -1933,6 +1943,11 @@
   "made": "2026-12-13",
   "runs": 5,
   "lifts": 2
+ },
+ "minenohara-kogen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "misery-mountain-hill": {
   "made": "2026-12-13",
@@ -3338,6 +3353,11 @@
   "made": "2026-12-13",
   "runs": 17,
   "lifts": 5
+ },
+ "takamine-mountain-park": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
  },
  "takasu-snow-park": {
   "made": "2026-12-13",
