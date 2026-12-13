@@ -56,5 +56,6 @@
   "Kantahissi": "rule: not joined to the rest of the lifts on the map",
   "Perhe- ja Lastenhissi": "rule: not joined to the rest of the lifts on the map",
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "29% of the run length has no rating in OpenStreetMap; lifts not joined to the rest of the map (isolated by rule): "
 }

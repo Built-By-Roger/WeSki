@@ -844,6 +844,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "blafjoll": {
+   "country": "IS",
+   "checked": "2026-12-13"
+  },
   "blanche-takayama": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -1129,6 +1133,10 @@
    "checked": "2026-12-13"
   },
   "centrum-drozdovo": {
+   "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "centrum-kozinec": {
    "country": "SK",
    "checked": "2026-12-13"
   },
@@ -1484,6 +1492,10 @@
   },
   "hafjell": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "hakodate-nanae-snowpark": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "hakuba-happo-one": {
@@ -1928,6 +1940,10 @@
    "checked": "2026-11-24"
   },
   "lindvallen": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "lofsdalen": {
    "country": "SE",
    "checked": "2026-12-13"
   },
@@ -2893,6 +2909,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "sirdal-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "ski-sundown": {
    "country": "US",
    "checked": "2026-11-23"
@@ -3368,6 +3388,10 @@
   },
   "vallee-bleue": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "varingskollen": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "vemdalsskalet": {
