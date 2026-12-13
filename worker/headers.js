@@ -6,6 +6,8 @@ const PADDLE = 'https://*.paddle.com';                      // checkout: script 
 const PROFITWELL = 'https://public.profitwell.com';         // loaded by Paddle's script when Paddle Retain is on
 const MAPLIBRE = 'https://cdnjs.cloudflare.com';            // the Forecast pin map's library and style sheet (src/forecast/pinmap.js)
 const OPENFREEMAP = 'https://tiles.openfreemap.org';        // the pin map's style, tiles, sprites and letters
+// the group connection's live addresses (wrangler.assets.jsonc): older iPhone Safari did not count wss: as part of 'self'
+const LIVE_SOCKETS = 'wss://skiwithme.builtbyroger.app wss://skiwithme.cjmcg10.workers.dev';
 const STUDIO_TILES = [                                      // Map Studio's aerial photos and shading (src/studio/layers.js)
   'https://imagery.nationalmap.gov', 'https://basemap.nationalmap.gov', 'https://elevation.nationalmap.gov',
   'https://wmts.geo.admin.ch', 'https://data.geopf.fr', 'https://mapsneu.wien.gv.at', 'https://cyberjapandata.gsi.go.jp',
@@ -19,7 +21,7 @@ export const CSP = [
   `style-src 'self' 'unsafe-inline' ${PADDLE} ${MAPLIBRE}`,
   `img-src 'self' data: blob: ${PADDLE} ${OPENFREEMAP} ${STUDIO_TILES.join(' ')}`,
   "font-src 'self' data:",
-  `connect-src 'self' ${PADDLE} ${PROFITWELL} ${OPENFREEMAP}`,
+  `connect-src 'self' ${LIVE_SOCKETS} ${PADDLE} ${PROFITWELL} ${OPENFREEMAP}`,
   // the 3D map's ground worker is a file of the app; the pin map's library starts its workers from blob: URLs
   "worker-src 'self' blob:",
   "child-src 'self' blob:",
@@ -45,4 +47,5 @@ export const SECURITY_HEADERS = {
   'strict-transport-security': 'max-age=31536000; includeSubDomains',
   'x-content-type-options': 'nosniff',
   'permissions-policy': 'geolocation=(self)',
+  'referrer-policy': 'no-referrer',
 };
