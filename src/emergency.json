@@ -533,6 +533,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "aizu-kogen-daikura": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "aletsch-arena": {
    "country": "CH",
    "checked": "2026-12-13"
@@ -605,6 +609,10 @@
   },
   "arabba": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "arai-snow": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "arapahoe-basin": {
@@ -1261,6 +1269,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "dynaland": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "eaglecrest": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1602,6 +1614,10 @@
    "country": "PL",
    "checked": "2026-12-13"
   },
+  "kashimayari-snow": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "kaunertaler-gletscher": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -1719,6 +1735,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "las-lenas": {
+   "country": "AR",
+   "checked": "2026-12-13"
+  },
   "latemar-dolomites": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -1781,6 +1801,10 @@
   },
   "les-sybelles": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "levin-hiihtokeskus-levi": {
+   "country": "FI",
    "checked": "2026-12-13"
   },
   "liberty-mountain": {
@@ -2279,6 +2303,10 @@
    "source": "https://www.okemo.com/the-mountain/about-the-mountain/mountain-safety.aspx",
    "checked": "2026-11-23"
   },
+  "okutadami-maruyama": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "oppdal-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -2701,6 +2729,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "skypark-kurumayama-kogen-skypark": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "smugglers-notch": {
    "country": "US",
    "phone": "802-644-1182",
@@ -2857,6 +2889,10 @@
   "stevens-pass": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "stoten-i-salen": {
+   "country": "SE",
+   "checked": "2026-12-13"
   },
   "stowe": {
    "country": "US",

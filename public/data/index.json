@@ -84,6 +84,27 @@
   ]
  },
  {
+  "id": "aizu-kogen-daikura",
+  "name": "\u4f1a\u6d25\u9ad8\u539f\u3060\u3044\u304f\u3089\u30b9\u30ad\u30fc\u5834, Aizu Kogen Daikura",
+  "region": "Fukushima Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 37.17619,
+  "lon": 139.62226,
+  "baseLat": 37.18023,
+  "baseLon": 139.63755,
+  "top": 1225,
+  "base": 835,
+  "trails": 13,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 183118,
+  "checked": false,
+  "ext": [
+   2324,
+   1680
+  ]
+ },
+ {
   "id": "aletsch-arena",
   "name": "Aletsch Arena",
   "region": "Valais, Switzerland",
@@ -423,6 +444,27 @@
   ]
  },
  {
+  "id": "arai-snow",
+  "name": "\u30a2\u30e9\u30a4\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8, ARAI SNOW RESORT",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.99314,
+  "lon": 138.13824,
+  "baseLat": 36.99084,
+  "baseLon": 138.1802,
+  "top": 1290,
+  "base": 338,
+  "trails": 12,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 416987,
+  "checked": false,
+  "ext": [
+   4676,
+   2632
+  ]
+ },
+ {
   "id": "arapahoe-basin",
   "name": "Arapahoe Basin",
   "region": "Colorado, USA",
@@ -436,7 +478,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -797,7 +839,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1452,7 +1494,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2044,7 +2086,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2065,7 +2107,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3261,6 +3303,27 @@
   ]
  },
  {
+  "id": "dynaland",
+  "name": "\u30c0\u30a4\u30ca\u30e9\u30f3\u30c9\u30b9\u30ad\u30fc\u5834, Dynaland",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.99546,
+  "lon": 136.85477,
+  "baseLat": 35.98979,
+  "baseLon": 136.8706,
+  "top": 1425,
+  "base": 985,
+  "trails": 17,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 219379,
+  "checked": false,
+  "ext": [
+   2520,
+   2002
+  ]
+ },
+ {
   "id": "eaglecrest",
   "name": "Eaglecrest",
   "region": "Alaska, USA",
@@ -3868,7 +3931,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3975,7 +4038,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -4124,7 +4187,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -4813,6 +4876,27 @@
   ]
  },
  {
+  "id": "kashimayari-snow",
+  "name": "\u9e7f\u5cf6\u69cd\u30b9\u30ad\u30fc\u5834, Kashimayari Snow",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.59279,
+  "lon": 137.82024,
+  "baseLat": 36.59453,
+  "baseLon": 137.83826,
+  "top": 1333,
+  "base": 842,
+  "trails": 11,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 250030,
+  "checked": false,
+  "ext": [
+   2534,
+   2464
+  ]
+ },
+ {
   "id": "kaunertaler-gletscher",
   "name": "Kaunertaler Gletscher",
   "region": "Bolzano/Bozen, Italy",
@@ -5350,6 +5434,28 @@
   ]
  },
  {
+  "id": "las-lenas",
+  "name": "Las Le\u00f1as",
+  "region": "Mendoza, Argentina",
+  "tz": "America/Argentina/Mendoza",
+  "lat": -35.12829,
+  "lon": -70.11499,
+  "baseLat": -35.14646,
+  "baseLon": -70.08223,
+  "top": 3419,
+  "base": 2245,
+  "trails": 33,
+  "lifts": 13,
+  "zones": false,
+  "bytes": 473632,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5166,
+   3752
+  ]
+ },
+ {
   "id": "latemar-dolomites",
   "name": "Latemar Dolomites",
   "region": "Bolzano/Bozen, Italy",
@@ -5621,6 +5727,28 @@
   "ext": [
    9880,
    11440
+  ]
+ },
+ {
+  "id": "levin-hiihtokeskus-levi",
+  "name": "Levin hiihtokeskus, Levi",
+  "region": "Lapland, Finland",
+  "tz": "Europe/Helsinki",
+  "lat": 67.78443,
+  "lon": 24.85546,
+  "baseLat": 67.79889,
+  "baseLon": 24.87223,
+  "top": 528,
+  "base": 198,
+  "trails": 8,
+  "lifts": 27,
+  "zones": true,
+  "bytes": 1254361,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4830,
+   5250
   ]
  },
  {
@@ -6656,7 +6784,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -7832,6 +7960,27 @@
   ]
  },
  {
+  "id": "okutadami-maruyama",
+  "name": "\u5965\u53ea\u898b\u4e38\u5c71\u30b9\u30ad\u30fc\u5834, Okutadami Maruyama",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 37.1553,
+  "lon": 139.23033,
+  "baseLat": 37.16179,
+  "baseLon": 139.24689,
+  "top": 1236,
+  "base": 742,
+  "trails": 3,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 205483,
+  "checked": false,
+  "ext": [
+   2576,
+   1862
+  ]
+ },
+ {
   "id": "oppdal-skisenter",
   "name": "Oppdal Skisenter",
   "region": "Tr\u00f8ndelag, Norway",
@@ -8398,7 +8547,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -9353,7 +9502,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -9722,6 +9871,27 @@
   "ext": [
    1764,
    1582
+  ]
+ },
+ {
+  "id": "skypark-kurumayama-kogen-skypark",
+  "name": "\u8eca\u5c71\u9ad8\u539fSKYPARK\u30b9\u30ad\u30fc\u5834, Kurumayama Kogen SKYPARK",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.10307,
+  "lon": 138.19851,
+  "baseLat": 36.10179,
+  "baseLon": 138.21331,
+  "top": 1911,
+  "base": 1569,
+  "trails": 7,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 182943,
+  "checked": false,
+  "ext": [
+   2394,
+   1540
   ]
  },
  {
@@ -10357,6 +10527,28 @@
   "ext": [
    3878,
    2982
+  ]
+ },
+ {
+  "id": "stoten-i-salen",
+  "name": "St\u00f6ten i S\u00e4len",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 61.25722,
+  "lon": 12.8756,
+  "baseLat": 61.27168,
+  "baseLon": 12.87073,
+  "top": 836,
+  "base": 465,
+  "trails": 55,
+  "lifts": 27,
+  "zones": true,
+  "bytes": 856068,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4004,
+   4522
   ]
  },
  {
@@ -11729,7 +11921,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
