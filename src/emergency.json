@@ -953,6 +953,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "bjorkliden": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "bjornrike": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -1339,6 +1343,10 @@
   },
   "coronet-peak": {
    "country": "NZ",
+   "checked": "2026-12-13"
+  },
+  "corralco": {
+   "country": "CL",
    "checked": "2026-12-13"
   },
   "courchevel-meribel": {
@@ -2562,6 +2570,10 @@
    "country": "KR",
    "checked": "2026-12-13"
   },
+  "muntele-mic": {
+   "country": "RO",
+   "checked": "2026-12-13"
+  },
   "myoko-suginohara": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2820,6 +2832,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "poiana-brasov": {
+   "country": "RO",
+   "checked": "2026-12-13"
+  },
   "poley-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2930,6 +2946,10 @@
   },
   "resort-hebei-958659": {
    "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "resort-leningrad": {
+   "country": "RU",
    "checked": "2026-12-13"
   },
   "resort-murmansk": {
@@ -3371,6 +3391,10 @@
    "source": "https://stowe.zendesk.com/hc/en-us/articles/21862819088539-How-can-I-contact-safety-ski-patrol",
    "checked": "2026-11-23"
   },
+  "straja": {
+   "country": "RO",
+   "checked": "2026-12-13"
+  },
   "stratton": {
    "country": "US",
    "phone": "802-297-4911",
@@ -3650,6 +3674,10 @@
    "label": "Val Thorens piste service",
    "source": "https://www.valthorens.com/en/ski/securite-secours/",
    "checked": "2026-11-23"
+  },
+  "valdres-alpinsenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
   },
   "valfjallet-skicenter": {
    "country": "SE",
