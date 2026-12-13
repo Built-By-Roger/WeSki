@@ -3,6 +3,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { createHmac } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { CSP, SECURITY_HEADERS } from '../worker/headers.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 // both manifests are written by the builds and are not in git (named both ways: they may or may not be on disk)
@@ -52,6 +53,13 @@ describe('the test site\'s settings', () => {
     expect(pack).toContain("const out = 'tools/preview/.build';");
     expect(pack).toContain("files.filter((p) => /^(photos|forecast|icons)\\//.test(relative('dist', p)))");
     expect(pack).toMatch(/for \(const p of big\) \{\n {2}const to = join\(out, 'site', relative\('dist', p\)\);\n.*\n {2}copyFileSync\(p, to\);/);
+  });
+
+  it('a build to try on your own computer (--local) stops before anything is uploaded, removed or deployed', () => {
+    const code = readFileSync('tools/preview/deploy.mjs', 'utf8').replace(/^\s*\/\/.*$/gm, '');
+    const stop = code.indexOf('\nif (LOCAL) process.exit(0);\n');
+    expect(stop).toBeGreaterThan(0);
+    for (const change of ["'PUT'", "'DELETE'", "'deploy'"]) expect(code.indexOf(change), change).toBeGreaterThan(stop);
   });
 
   it('its stores are its own, not the live app\'s', () => {
@@ -253,5 +261,43 @@ describe('the page says it is the test site', () => {
     }
     expect(markPage(readFileSync('index.html', 'utf8'))).toContain('name="apple-mobile-web-app-title" content="TEST SkiWithMe"');
     expect(() => markPage('<p>no head</p>')).toThrow(/cannot be marked/);
+  });
+});
+
+describe('security headers (#323): the live site\'s, with the full policy enforced', () => {
+  const REPORT = 'content-security-policy-report-only';
+  /** Every live header with its live value, but the full policy under the enforcing name; `over`: a page's own values. */
+  const expectHeaders = (res, what, over = {}) => {
+    const enforced = res.headers.get('content-security-policy');
+    expect(enforced, what).toContain("connect-src 'self' wss://preview.test ");   // the group connection here
+    expect(enforced.replace(' wss://preview.test', ''), what).toBe(CSP);          // and nothing else differs
+    expect(res.headers.has(REPORT), what).toBe(false);                            // the same policy twice would report twice
+    for (const [k, v] of Object.entries({ ...SECURITY_HEADERS, ...over })) if (k !== REPORT && k !== 'content-security-policy') expect(res.headers.get(k), `${what}: ${k}`).toBe(v);
+  };
+
+  it('on every page and file, also one that is not found', async () => {
+    for (const path of ['/', '/stowe', '/photos/stowe.jpg', '/icons/icon-192.png', '/data/stowe/resort.json', '/missing.js']) expectHeaders(await setup().call(path), path);
+  });
+
+  it('on directions refused without a pass, and on a file the browser already has', async () => {
+    const refused = await setup({}, { hasPass: false }).call('/data/stowe/graph.json', SIGNED);
+    expect(refused.status).toBe(402);
+    expectHeaders(refused, '402');
+    const kept = await setup({ ASSETS: { fetch: async () => new Response(null, { status: 304 }) } }).call('/photos/stowe.jpg');
+    expect(kept.status).toBe(304);
+    expectHeaders(kept, '304');
+  });
+
+  it('on the server\'s own small pages, which keep their own referrer policy: their form needs it', async () => {
+    for (const path of ['finish', 'revoke']) {
+      const res = await setup({}, { loginEmail: 'tester@example.com', revokeValid: true }).call(`/api/auth/${path}?t=${'ab'.repeat(32)}`);
+      expect(await res.text(), path).toContain('<form method="post"');
+      expectHeaders(res, path, { 'referrer-policy': 'same-origin' });
+    }
+  });
+
+  it('not on other answers from /api/, as on the live site', async () => {
+    outside();
+    for (const path of ['/api/config', '/api/weather']) expect((await setup().call(path)).headers.has('content-security-policy'), path).toBe(false);
   });
 });

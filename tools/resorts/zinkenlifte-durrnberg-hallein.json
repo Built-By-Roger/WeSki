@@ -1,0 +1,38 @@
+{
+ "id": "zinkenlifte-durrnberg-hallein",
+ "name": "Zinkenlifte – Dürrnberg (Hallein)",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/599441045",
+ "include_ways": [
+  39725510,
+  143207859,
+  143207862
+ ],
+ "osm_bbox": [
+  13.0807,
+  47.642,
+  13.1026,
+  47.6642
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ae3cd8edec4919c6e3888b22332b75c4c3092cc1",
+  "cc": "DE",
+  "runs": 17,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "13791",
+  "web": "https://www.duerrnberg.at"
+ },
+ "area_name": "Zinkenlifte – Dürrnberg (Hallein)",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "innerkrems",
+ "reachable": [
+  20,
+  20
+ ],
+ "auto_joins": 3,
+ "rule_joins": [
+  "Surface lift (bottom) ski 118 m"
+ ],
+ "stuck_lift_ends": [
+  "Schlepplift Mattehanshöhe (Innerkrems) (base): no way back",
+  "Schlepplift Mattehanshöhe (Innerkrems) (top): no way back"
+ ],
+ "climbing_runs": 2,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/14032435 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [13.7177, 46.956, 13.7621, 46.9965] to [13.7111, 46.9492, 13.7779, 47.001]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Schlepplift Mattehanshöhe, Snowtubing Almresort Fruhauf"
+ ],
+ "seconds": 79,
+ "failed": null,
+ "built": "2026-12-13"
+}

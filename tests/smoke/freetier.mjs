@@ -4,6 +4,7 @@
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
+import { landed, until } from './wait.mjs';
 
 const PORT = 4175;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
@@ -100,7 +101,7 @@ try {
   await expectUpsell('Download mountains for offline', 'start-card-upsell');
   await page.locator('[data-act="ski-here"][data-id="jay-peak"]').click({ timeout: 15000 });
   await page.locator('#map canvas').first().waitFor({ state: 'visible', timeout: 60000 });
-  await page.waitForTimeout(2500);
+  await landed(page);
 
   // History inside the mountain: today's day open, two locked cards under the unlock line
   await page.locator('[data-act="tab"][data-tab="history"]').click();
@@ -126,11 +127,9 @@ try {
   // More: offline card, download needs the pass, weather stays free
   await page.locator('[data-act="tab"][data-tab="more"]').click();
   await page.locator('#sheet [data-act="download"]').waitFor({ state: 'visible', timeout: 10000 });
-  // More redraws once the phone reports its storage use, which can replace the button mid-scroll: try again then
-  for (let i = 0; ; i++) {
-    try { await page.locator('#sheet [data-act="download"]').scrollIntoViewIfNeeded({ timeout: 5000 }); break; }
-    catch (e) { if (i >= 4 || !/not attached/.test(String(e))) throw e; await page.waitForTimeout(300); }
-  }
+  // More redraws once the phone reports its storage use, which would replace the button mid-scroll: scroll after that
+  await until(page, 'the phone to report its storage use in More', () => globalThis.window.skiwithme.storage?.used !== undefined);
+  await page.locator('#sheet [data-act="download"]').scrollIntoViewIfNeeded({ timeout: 5000 });
   await shot('more-offline');
   await page.locator('#sheet [data-act="download"]').click();
   await expectUpsell('Download mountains for offline', 'more-offline-upsell');

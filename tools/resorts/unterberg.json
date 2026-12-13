@@ -1,0 +1,40 @@
+{
+ "id": "unterberg",
+ "name": "Unterberg",
+ "region": "Lower Austria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/335616071",
+ "include_ways": [
+  84162409,
+  84162416,
+  84162428,
+  84286374,
+  151710180
+ ],
+ "osm_bbox": [
+  15.808,
+  47.9231,
+  15.8678,
+  47.9505
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c0904713ffd5ab17e96a773b7cc3a60a83fbec7e",
+  "cc": "AT",
+  "runs": 21,
+  "lifts": 5,
+  "rated": 0.857,
+  "skimap": "15824",
+  "web": "https://www.schigebiet-unterberg.at/"
+ },
+ "area_name": "Unterberg",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

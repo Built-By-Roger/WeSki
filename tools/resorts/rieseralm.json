@@ -1,0 +1,40 @@
+{
+ "id": "rieseralm",
+ "name": "Rieseralm",
+ "region": "Styria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/341889677",
+ "include_ways": [
+  198773525,
+  198773526,
+  198773527,
+  1200820077,
+  1200820080
+ ],
+ "osm_bbox": [
+  14.5946,
+  47.0854,
+  14.6233,
+  47.0981
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d5e40594c555e9e439b186f3ab49bb5319047ef9",
+  "cc": "AT",
+  "runs": 19,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "18427",
+  "web": "https://www.rieseralm.at/"
+ },
+ "area_name": "Rieseralm",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
