@@ -75,6 +75,7 @@ and lift they are on or near, and the source and check date. Free, never behind 
 (`src/emergency.json`, `src/emergency.js`), so it works offline.
 Adding a mountain's number: "Emergency number" in `docs/ADDING_MOUNTAINS.md`.
 Calling has not been tried on a real phone or in the TestFlight app.
+On screens up to 700 px high the map buttons stand in two columns, SOS top right, so the top labels never cover it (#443).
 
 ## Lift waits, group seats, ski pass filter (2026-11-29, #185, #187)
 

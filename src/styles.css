@@ -1164,3 +1164,15 @@ body.navigating #resume-bar { bottom: calc(var(--tabs) + 14px); }
 body.playing #resume-bar { display: none; }
 body.flying #resume-bar { opacity: 0; pointer-events: none; }
 html.tablet #resume-bar { left: calc(var(--side) + 12px); }
+
+/* Short and narrow screens (#443): the top labels never lie over the map buttons. SOS wins over any label, whatever the
+   height; on a short screen the buttons stand in two columns, which leaves the labels room above them. */
+#fabs { z-index: 6; }
+@media (max-height: 700px) {
+  #fabs { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; direction: rtl; }
+  #resume-bar { right: 139px; }
+}
+@media (max-width: 389px) {
+  #topbar .pills { min-width: 0; }
+  #topbar .pills .pill { white-space: normal; }
+}

@@ -7,6 +7,7 @@
 //  6. A pop-up is a named dialog that holds the focus; Escape closes it and puts the focus back.
 //  7. "Resume sharing" after opening the app again in a group: offered, announced, covers no button, asks location only then.
 //  8. the same on the way to the group's mountain, when the creator closes the group, and with the app open twice.
+//  9. On a 320 x 568 screen every map button, SOS first, can be tapped with every top label showing, in all languages (#443).
 // SHOT_DIR=<folder> keeps screenshots at 360 px and desktop width.
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
@@ -198,6 +199,33 @@ try {
     if (!(await page.locator('#pocket.hidden').count())) fail('holding Enter did not unlock pocket mode');
   }
 
+  // 9. the labels' longest texts, on the smallest phone
+  const smallScreen = async () => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    for (const lang of ['de', 'es', 'fr', 'it', 'ja', 'ko', 'nl', 'pt', 'zh', 'en']) {
+      const blocked = await page.evaluate(async (lang) => {
+        const S = window.skiwithme;
+        S.testMode = S.simFree = S.sharing = true;
+        S.group.status = 'offline';
+        S.group.state.members = Array(12).fill(S.group.state.members[0]);
+        await window.skiwithmeI18n.setLang(lang);
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const labels = [...document.querySelectorAll('#topbar .pill:not(.hidden)')];
+        const out = labels.length === 3 ? [] : [`only ${labels.length} of 3 labels show`];
+        for (const el of [...document.querySelectorAll('#fabs button'), ...labels]) {
+          const b = el.getBoundingClientRect();
+          for (const [x, y] of [[0.5, 0.5], [0.12, 0.12], [0.88, 0.12], [0.12, 0.88], [0.88, 0.88]]) {
+            const hit = document.elementFromPoint(b.left + b.width * x, b.top + b.height * y);
+            if (!el.contains(hit)) { out.push(`${el.id || el.dataset.act} under ${hit?.closest('[id]')?.id || 'the edge of the screen'}`); break; }
+          }
+        }
+        return out;
+      }, lang);
+      if (blocked.length) fail(`320 x 568, ${lang}: ${blocked.join(', ')}`);
+    }
+    await shot('a11y-labels-320');
+  };
+
   // 7. opened again in a group with sharing on: rejoined with sharing off, and "Resume sharing" is offered (#323)
   await page.context().close();
   for (const [width, height, theme] of [[360, 640, 'dark'], [430, 932, 'light']]) {
@@ -246,6 +274,7 @@ try {
     if (!(await page.evaluate(() => window.gpsAsked))) fail('after "Not now" the ski day is tracked without ever asking for location');
     await open();
     if (await bar.count()) fail('the offer came back after "Not now"');
+    if (width === 360) await smallScreen();
     await page.context().close();
   }
 
@@ -406,5 +435,5 @@ if (problems.length) {
   console.error('Accessibility test FAILED:\n' + problems.map((p) => ' - ' + p).join('\n'));
   process.exit(1);
 }
-console.log('Accessibility test passed: panel focus, Escape, inert background, pocket mode by keyboard, agreement screen, legal viewer, pop-ups and "Resume sharing".');
+console.log('Accessibility test passed: panel focus, Escape, inert background, pocket mode by keyboard, agreement screen, legal viewer, pop-ups, "Resume sharing" and the map buttons on a small screen.');
 process.exit(0);
