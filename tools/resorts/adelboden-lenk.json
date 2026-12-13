@@ -1,0 +1,64 @@
+{
+ "id": "adelboden-lenk",
+ "name": "Adelboden - Lenk",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/665124161",
+ "include_ways": [
+  4388830,
+  4389264,
+  4389265,
+  4389266,
+  4389284,
+  8402416,
+  23300776,
+  29569916,
+  148806182,
+  148806183,
+  148806184,
+  167162763,
+  307206289,
+  330910426,
+  332350536,
+  388634786,
+  397784101,
+  446250954,
+  472647099,
+  475945537,
+  1462362374
+ ],
+ "osm_bbox": [
+  7.4531,
+  46.4327,
+  7.5667,
+  46.4944
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "42e7619de4170fbbc68d4be51114f7cf54fb0d30",
+  "cc": "CH",
+  "runs": 148,
+  "lifts": 21,
+  "rated": 1.0,
+  "skimap": "1002",
+  "web": "https://www.adelboden-lenk.ch/de/Erlebnis/Skiregion/Adelboden-Lenk"
+ },
+ "area_name": "Adelboden - Lenk",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Kleinskilift Norro",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Kleinskilift Norro": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

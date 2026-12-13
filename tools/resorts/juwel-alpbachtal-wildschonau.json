@@ -1,0 +1,61 @@
+{
+ "id": "juwel-alpbachtal-wildschonau",
+ "name": "Ski Juwel Alpbachtal-Wildschönau",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/14300493",
+ "include_ways": [
+  35334503,
+  38216160,
+  38216389,
+  50594393,
+  50594394,
+  50594396,
+  50594397,
+  50594398,
+  50594399,
+  50594400,
+  54376666,
+  98422346,
+  132065113,
+  137006820,
+  205604061,
+  205604062,
+  298884597,
+  335216711,
+  338704031,
+  338705319,
+  338706194,
+  1462594127
+ ],
+ "osm_bbox": [
+  11.9099,
+  47.3447,
+  12.0478,
+  47.4299
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4ae8be1df66f9e30fd3ba0b03cd191cda44665bc",
+  "cc": "AT",
+  "runs": 123,
+  "lifts": 22,
+  "rated": 0.992,
+  "skimap": "626",
+  "web": "https://skijuwel.com"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Böglerlift"
+ ],
+ "isolated_notes": {
+  "Böglerlift": "rule: not joined to the rest of the lifts on the map"
+ }
+}
