@@ -54,6 +54,11 @@
   "runs": 89,
   "lifts": 9
  },
+ "antelope-butte": {
+  "made": "2026-12-13",
+  "runs": 40,
+  "lifts": 3
+ },
  "apex-mountain": {
   "made": "2026-11-25",
   "runs": 63,
@@ -464,6 +469,11 @@
   "runs": 67,
   "lifts": 11
  },
+ "eastlink-park": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 2
+ },
  "echo-valley-washington": {
   "made": "2026-12-13",
   "runs": 7,
@@ -569,6 +579,11 @@
   "runs": 30,
   "lifts": 7
  },
+ "hilltop": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 2
+ },
  "holiday-mountain-new-york": {
   "made": "2026-12-13",
   "runs": 21,
@@ -597,6 +612,11 @@
  "howelson-hill": {
   "made": "2026-12-13",
   "runs": 14,
+  "lifts": 4
+ },
+ "hudson-bay-mountain": {
+  "made": "2026-12-13",
+  "runs": 40,
   "lifts": 4
  },
  "hunter-mountain": {
@@ -1094,6 +1114,11 @@
   "runs": 13,
   "lifts": 12
  },
+ "pine-mountain-hill": {
+  "made": "2026-12-13",
+  "runs": 35,
+  "lifts": 4
+ },
  "pizol": {
   "made": "2026-11-25",
   "runs": 39,
@@ -1108,6 +1133,11 @@
   "made": "2026-12-13",
   "runs": 44,
   "lifts": 5
+ },
+ "pomerelle-mountain": {
+  "made": "2026-12-13",
+  "runs": 33,
+  "lifts": 3
  },
  "powder-mountain": {
   "made": "2026-11-25",
@@ -1209,6 +1239,11 @@
   "runs": 25,
   "lifts": 10
  },
+ "showdown": {
+  "made": "2026-12-13",
+  "runs": 34,
+  "lifts": 4
+ },
  "sierra-at-tahoe": {
   "made": "2026-11-25",
   "runs": 49,
@@ -1284,10 +1319,20 @@
   "runs": 211,
   "lifts": 14
  },
+ "snowland": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 3
+ },
  "snowshoe": {
   "made": "2026-11-25",
   "runs": 63,
   "lifts": 13
+ },
+ "snowy-range": {
+  "made": "2026-12-13",
+  "runs": 35,
+  "lifts": 5
  },
  "soda-springs": {
   "made": "2026-12-13",

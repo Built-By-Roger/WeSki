@@ -232,6 +232,27 @@
   ]
  },
  {
+  "id": "antelope-butte",
+  "name": "Antelope Butte",
+  "region": "Wyoming, USA",
+  "tz": "America/Denver",
+  "lat": 44.60013,
+  "lon": -107.51029,
+  "baseLat": 44.61146,
+  "baseLon": -107.51522,
+  "top": 2872,
+  "base": 2562,
+  "trails": 40,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 286935,
+  "checked": false,
+  "ext": [
+   2366,
+   2310
+  ]
+ },
+ {
   "id": "apex-mountain",
   "name": "Apex Mountain",
   "region": "British Columbia, Canada",
@@ -288,7 +309,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1959,6 +1980,28 @@
   ]
  },
  {
+  "id": "eastlink-park",
+  "name": "Eastlink Park",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 54.13307,
+  "lon": -115.6521,
+  "baseLat": 54.13614,
+  "baseLon": -115.65492,
+  "top": 747,
+  "base": 692,
+  "trails": 15,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 123471,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1414,
+   1260
+  ]
+ },
+ {
   "id": "echo-valley-washington",
   "name": "Echo Valley",
   "region": "Washington, USA",
@@ -2402,6 +2445,27 @@
   ]
  },
  {
+  "id": "hilltop",
+  "name": "Hilltop",
+  "region": "Alaska, USA",
+  "tz": "America/Anchorage",
+  "lat": 61.14043,
+  "lon": -149.73204,
+  "baseLat": 61.14096,
+  "baseLon": -149.7437,
+  "top": 238,
+  "base": 147,
+  "trails": 12,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 149272,
+  "checked": false,
+  "ext": [
+   1540,
+   1232
+  ]
+ },
+ {
   "id": "holiday-mountain-new-york",
   "name": "Holiday Mountain",
   "region": "New York, USA",
@@ -2525,6 +2589,28 @@
   "ext": [
    1582,
    1764
+  ]
+ },
+ {
+  "id": "hudson-bay-mountain",
+  "name": "Hudson Bay Mountain",
+  "region": "British Columbia, Canada",
+  "tz": "America/Vancouver",
+  "lat": 54.77306,
+  "lon": -127.27024,
+  "baseLat": 54.77387,
+  "baseLon": -127.23345,
+  "top": 1668,
+  "base": 1143,
+  "trails": 40,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 865601,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5964,
+   4410
   ]
  },
  {
@@ -4619,6 +4705,27 @@
   ]
  },
  {
+  "id": "pine-mountain-hill",
+  "name": "Pine Mountain Ski Hill",
+  "region": "Michigan, USA",
+  "tz": "America/Menominee",
+  "lat": 45.83382,
+  "lon": -88.08688,
+  "baseLat": 45.8399,
+  "baseLon": -88.08729,
+  "top": 464,
+  "base": 352,
+  "trails": 35,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 207643,
+  "checked": false,
+  "ext": [
+   1722,
+   1736
+  ]
+ },
+ {
   "id": "pizol",
   "name": "Pizol",
   "region": "St. Gallen, Switzerland",
@@ -4679,6 +4786,27 @@
   "ext": [
    2450,
    2338
+  ]
+ },
+ {
+  "id": "pomerelle-mountain",
+  "name": "Pomerelle Mountain",
+  "region": "Idaho, USA",
+  "tz": "America/Boise",
+  "lat": 42.30743,
+  "lon": -113.61474,
+  "baseLat": 42.31807,
+  "baseLon": -113.60835,
+  "top": 2639,
+  "base": 2353,
+  "trails": 33,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 255543,
+  "checked": false,
+  "ext": [
+   2408,
+   2352
   ]
  },
  {
@@ -5103,6 +5231,27 @@
   ]
  },
  {
+  "id": "showdown",
+  "name": "Showdown",
+  "region": "Montana, USA",
+  "tz": "America/Denver",
+  "lat": 46.83839,
+  "lon": -110.71684,
+  "baseLat": 46.82705,
+  "baseLon": -110.699,
+  "top": 2495,
+  "base": 2092,
+  "trails": 34,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 366539,
+  "checked": false,
+  "ext": [
+   2828,
+   2870
+  ]
+ },
+ {
   "id": "sierra-at-tahoe",
   "name": "Sierra-at-Tahoe",
   "region": "California, USA",
@@ -5420,6 +5569,27 @@
   ]
  },
  {
+  "id": "snowland",
+  "name": "Snowland",
+  "region": "Utah, USA",
+  "tz": "America/Denver",
+  "lat": 39.66919,
+  "lon": -111.32699,
+  "baseLat": 39.67574,
+  "baseLon": -111.32825,
+  "top": 2708,
+  "base": 2607,
+  "trails": 14,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 158457,
+  "checked": false,
+  "ext": [
+   1400,
+   1722
+  ]
+ },
+ {
   "id": "snowshoe",
   "name": "Snowshoe",
   "region": "West Virginia, USA",
@@ -5438,6 +5608,27 @@
   "ext": [
    3752,
    6034
+  ]
+ },
+ {
+  "id": "snowy-range",
+  "name": "Snowy Range",
+  "region": "Wyoming, USA",
+  "tz": "America/Denver",
+  "lat": 41.33669,
+  "lon": -106.18999,
+  "baseLat": 41.33671,
+  "baseLon": -106.1659,
+  "top": 2939,
+  "base": 2674,
+  "trails": 35,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 288412,
+  "checked": false,
+  "ext": [
+   2954,
+   1778
   ]
  },
  {

@@ -135,6 +135,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "antelope-butte": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "apex-mountain": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -581,6 +585,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "eastlink-park": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "echo-valley-washington": {
    "country": "US",
    "checked": "2026-12-13"
@@ -694,6 +702,10 @@
    "source": "https://skimap.org/skimaps/view/30652",
    "checked": "2026-11-24"
   },
+  "hilltop": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "holiday-mountain-new-york": {
    "country": "US",
    "checked": "2026-12-13"
@@ -716,6 +728,10 @@
   },
   "howelson-hill": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "hudson-bay-mountain": {
+   "country": "CA",
    "checked": "2026-12-13"
   },
   "hunter-mountain": {
@@ -1270,6 +1286,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "pine-mountain-hill": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "pizol": {
    "country": "CH",
    "note": "The resort asks guests to alert its slope rescue through the free EchoSOS app.",
@@ -1280,6 +1300,10 @@
    "checked": "2026-12-13"
   },
   "pleasant-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "pomerelle-mountain": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -1396,6 +1420,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "showdown": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "sierra-at-tahoe": {
    "country": "US",
    "checked": "2026-11-23"
@@ -1470,6 +1498,10 @@
    "source": "https://www.snowbird.com/contact/",
    "checked": "2026-11-23"
   },
+  "snowland": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "snowshoe": {
    "country": "US",
    "phone": "304-572-5695",
@@ -1484,6 +1516,10 @@
    ],
    "source": "https://www.snowshoemtn.com/mountain-info/safety-and-conduct",
    "checked": "2026-11-23"
+  },
+  "snowy-range": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "soda-springs": {
    "country": "US",

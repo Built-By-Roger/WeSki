@@ -1,0 +1,35 @@
+{
+ "id": "pomerelle-mountain",
+ "name": "Pomerelle Mountain",
+ "region": "Idaho, USA",
+ "tz": "America/Boise",
+ "auto": true,
+ "area_osm": "way/1213960940",
+ "include_ways": [
+  158789249,
+  158789252,
+  158789254
+ ],
+ "osm_bbox": [
+  -113.6275,
+  42.3044,
+  -113.6008,
+  42.3231
+ ],
+ "openskimap": {
+  "id": "14ec9ceb98c4ce0cdc13b6fc73ab12fe20c95a1f",
+  "cc": "US",
+  "runs": 47,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "477",
+  "web": "https://www.pomerelle-mtn.com/"
+ },
+ "area_name": "Pomerelle Mountain Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

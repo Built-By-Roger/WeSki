@@ -1,0 +1,38 @@
+{
+ "id": "eastlink-park",
+ "name": "Eastlink Park",
+ "region": "Alberta, Canada",
+ "tz": "America/Edmonton",
+ "auto": true,
+ "area_osm": "way/1580814631",
+ "include_ways": [
+  999751047,
+  999751048
+ ],
+ "osm_bbox": [
+  -115.6627,
+  54.1302,
+  -115.6454,
+  54.139
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "37d5100e90aa9a9e4b8fc7214b8b15e42ca92bbc",
+  "cc": "CA",
+  "runs": 15,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "5028",
+  "web": "https://eastlinkpark.com/"
+ },
+ "area_name": "Eastlink Park",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 0.0,
+  "30m": 100.0
+ }
+}
