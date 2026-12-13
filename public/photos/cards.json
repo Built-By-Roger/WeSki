@@ -729,6 +729,11 @@
   "runs": 46,
   "lifts": 7
  },
+ "center-brezovica": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 7
+ },
  "center-kopaonik": {
   "made": "2026-12-13",
   "runs": 45,
@@ -1134,10 +1139,20 @@
   "runs": 0,
   "lifts": 4
  },
+ "fox-peak": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 5
+ },
  "fu-s-snow": {
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 3
+ },
+ "fujimi-panorama": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 7
  },
  "funasdalen": {
   "made": "2026-12-13",
@@ -1283,6 +1298,11 @@
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 6
+ },
+ "gubaha": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 9
  },
  "gunstock-recreation": {
   "made": "2026-11-25",
@@ -1559,6 +1579,11 @@
   "runs": 0,
   "lifts": 8
  },
+ "itoigawa-seaside-valley": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "iwappara": {
   "made": "2026-12-13",
   "runs": 0,
@@ -1809,6 +1834,11 @@
   "runs": 10,
   "lifts": 8
  },
+ "krasnoye-ozero": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 7
+ },
  "kronplatz-plan-de-corones-kronplatz-plan": {
   "made": "2026-12-13",
   "runs": 50,
@@ -1828,6 +1858,11 @@
   "made": "2026-12-13",
   "runs": 4,
   "lifts": 7
+ },
+ "kuzuryu": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
  },
  "kvitfjell": {
   "made": "2026-12-13",
@@ -2619,6 +2654,11 @@
   "runs": 0,
   "lifts": 15
  },
+ "norn-minakami": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
+ },
  "northeast-slopes": {
   "made": "2026-12-13",
   "runs": 14,
@@ -2834,6 +2874,11 @@
   "runs": 106,
   "lifts": 45
  },
+ "peuramaa": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 8
+ },
  "pheonix-park": {
   "made": "2026-12-13",
   "runs": 20,
@@ -3034,6 +3079,11 @@
   "runs": 19,
   "lifts": 2
  },
+ "resort-hebei-d6b4a4": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 4
+ },
  "resort-heilongjiang-c1de4b": {
   "made": "2026-12-13",
   "runs": 14,
@@ -3107,6 +3157,11 @@
  "riksgransen": {
   "made": "2026-12-13",
   "runs": 15,
+  "lifts": 6
+ },
+ "rldal-skisenter": {
+  "made": "2026-12-13",
+  "runs": 1,
   "lifts": 6
  },
  "romme-alpin": {
@@ -3418,6 +3473,11 @@
   "made": "2026-12-13",
   "runs": 4,
   "lifts": 4
+ },
+ "skagahgdi-skisenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "skalafell": {
   "made": "2026-12-13",
@@ -3879,6 +3939,11 @@
   "runs": 75,
   "lifts": 7
  },
+ "tambara-park": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
+ },
  "tanay": {
   "made": "2026-12-13",
   "runs": 3,
@@ -4063,6 +4128,11 @@
   "made": "2026-12-13",
   "runs": 18,
   "lifts": 5
+ },
+ "ulricehamn-skicenter": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 8
  },
  "utah-olympic-park": {
   "made": "2026-12-13",

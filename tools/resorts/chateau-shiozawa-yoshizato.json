@@ -41,5 +41,6 @@
  ],
  "isolated_notes": {
   "Lift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them); lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift, Lift"
 }

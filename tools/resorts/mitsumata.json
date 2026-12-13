@@ -44,5 +44,6 @@
  "isolated_notes": {
   "mitsumata ropeway": "rule: not joined to the rest of the lifts on the map",
   "みつまた第2高速リフト": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "1 dead-end runs; lifts not joined to the rest of the map (isolated by rule): mitsumata ropeway, みつまた第2高速リフト"
 }

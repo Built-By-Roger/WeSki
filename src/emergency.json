@@ -1313,6 +1313,10 @@
    "source": "https://catamountski.com/winter/the-mountain/uphill",
    "checked": "2026-11-23"
   },
+  "center-brezovica": {
+   "country": "XK",
+   "checked": "2026-12-13"
+  },
   "center-kopaonik": {
    "country": "RS",
    "checked": "2026-12-13"
@@ -1670,7 +1674,15 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "fox-peak": {
+   "country": "NZ",
+   "checked": "2026-12-13"
+  },
   "fu-s-snow": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "fujimi-panorama": {
    "country": "JP",
    "checked": "2026-12-13"
   },
@@ -1801,6 +1813,10 @@
   },
   "grovelfjall": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "gubaha": {
+   "country": "RU",
    "checked": "2026-12-13"
   },
   "gunstock-recreation": {
@@ -2035,6 +2051,10 @@
    "country": "FI",
    "checked": "2026-12-13"
   },
+  "itoigawa-seaside-valley": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "iwappara": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2264,6 +2284,10 @@
    "country": "RU",
    "checked": "2026-12-13"
   },
+  "krasnoye-ozero": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "kronplatz-plan-de-corones-kronplatz-plan": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -2277,6 +2301,10 @@
    "checked": "2026-12-13"
   },
   "kusatsu-onsen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "kuzuryu": {
    "country": "JP",
    "checked": "2026-12-13"
   },
@@ -2999,6 +3027,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "norn-minakami": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "northeast-slopes": {
    "country": "US",
    "checked": "2026-12-13"
@@ -3207,6 +3239,10 @@
    "country": "AU",
    "checked": "2026-12-13"
   },
+  "peuramaa": {
+   "country": "FI",
+   "checked": "2026-12-13"
+  },
   "pheonix-park": {
    "country": "KR",
    "checked": "2026-12-13"
@@ -3384,6 +3420,10 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "resort-hebei-d6b4a4": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
   "resort-heilongjiang-c1de4b": {
    "country": "CN",
    "checked": "2026-12-13"
@@ -3445,6 +3485,10 @@
    "checked": "2026-12-13"
   },
   "riksgransen": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "rldal-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
   },
@@ -3711,6 +3755,10 @@
    "checked": "2026-12-13"
   },
   "sjusjen-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "skagahgdi-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
   },
@@ -4147,6 +4195,10 @@
    "source": "https://skimap.org/skimaps/view/49309",
    "checked": "2026-11-23"
   },
+  "tambara-park": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "tanay": {
    "country": "RU",
    "checked": "2026-12-13"
@@ -4313,6 +4365,10 @@
   },
   "tyrol-basin-and-snowboard": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "ulricehamn-skicenter": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "utah-olympic-park": {
