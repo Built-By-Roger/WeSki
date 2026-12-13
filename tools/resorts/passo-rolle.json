@@ -1,0 +1,42 @@
+{
+ "id": "passo-rolle",
+ "name": "Passo Rolle",
+ "region": "Trento, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/542230189",
+ "include_ways": [
+  58230679,
+  58230680,
+  58230683,
+  97089628,
+  103537071,
+  103537079
+ ],
+ "osm_bbox": [
+  11.7729,
+  46.2843,
+  11.8036,
+  46.3076
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c8a21c0d291c6d6ac4f1f805b7edc5793ca0f8d5",
+  "cc": "IT",
+  "runs": 20,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.sanmartino.com"
+ },
+ "area_name": "Passo Rolle",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "overlaps san-martino-di-castrozza (6 shared lifts): two maps of one place"
+}

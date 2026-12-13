@@ -1,0 +1,39 @@
+{
+ "id": "les-marecottes",
+ "name": "Les Marecottes",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1225714078",
+ "include_ways": [
+  39523529,
+  39523532,
+  1097364483,
+  1456314652
+ ],
+ "osm_bbox": [
+  6.9766,
+  46.1075,
+  7.0118,
+  46.1294
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "ca6edf6b8029a5937ebdf4eac9107cae9cea16da",
+  "cc": "CH",
+  "runs": 27,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "4387",
+  "web": "https://www.verticalp-lesmarecottes.ch/"
+ },
+ "area_name": "Les Marecottes",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

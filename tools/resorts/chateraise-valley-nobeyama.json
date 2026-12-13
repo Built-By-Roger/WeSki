@@ -1,0 +1,45 @@
+{
+ "id": "chateraise-valley-nobeyama",
+ "name": "シャトレーゼスキーバレー野辺山, Chateraise Ski Valley Nobeyama",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1202440345",
+ "include_ways": [
+  215956472,
+  215956474,
+  215956481
+ ],
+ "osm_bbox": [
+  138.4916,
+  35.9242,
+  138.5086,
+  35.9355
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "7808467caadbd0f17c4c0e9e6dedb80be26fea28",
+  "cc": "JP",
+  "runs": 7,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1593",
+  "web": "https://www.chateraiseresort.co.jp/"
+ },
+ "area_name": "シャトレーゼスキーバレー野辺山",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "アルペンリフト"
+ ],
+ "isolated_notes": {
+  "アルペンリフト": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

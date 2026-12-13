@@ -1,0 +1,43 @@
+{
+ "id": "porte-puymorens",
+ "name": "Porté-Puymorens",
+ "region": "Pyrénées-Orientales, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/2935724",
+ "include_ways": [
+  88216605,
+  88216609,
+  88216616,
+  88216623,
+  88216627,
+  88216628,
+  88216631,
+  88216688,
+  1037839829
+ ],
+ "osm_bbox": [
+  1.7586,
+  42.5322,
+  1.8345,
+  42.567
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "cede63bd5d98d56e4c424bf3d57e851e57caf33d",
+  "cc": "FR",
+  "runs": 31,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "876",
+  "web": "https://www.trio-pyrenees.com/porte-puymorens/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}
