@@ -88,7 +88,7 @@ the checks pass. Review can happen right after the merge in that case. Say so in
 https://skiwithme-preview.cjmcg10.workers.dev is the preview and, since #426, also the place to try sign-in, groups and
 purchases before they reach the live site. Every page says "TEST SITE". It runs the branch's own server code with its
 own accounts and groups, Paddle's test account (the sandbox, where no real money moves) and no scheduled jobs. It
-cannot email anyone but the testers, and that server code gets no access to the map storage.
+sends sign-in codes to the testers only, and that server code gets no access to the map storage.
 
 **Use it before merging** a change to `worker/`, `src/account.js`, the group screens or the pass screens:
 
@@ -98,7 +98,15 @@ cannot email anyone but the testers, and that server code gets no access to the 
 4. Create a group, and join it from a second phone.
 
 Still passed on to the live site, read-only: weather, forecasts, resort status, photos and app icons. Not available: the
-Map Studio, map help and reports, and App Store or Google Play purchases.
+Map Studio, map help and reports, and App Store or Google Play purchases. New app icons on a branch do not show there.
+
+**Good to know:**
+
+- Accounts, groups and passes made there stay for the next branch. A branch that changes the stores' tables or adds a
+  `migrations` step leaves them changed: only put it there shortly before merging it, and undo nothing by hand.
+- A warning "The preview could not be updated" in a Deploy run means the test site still shows older code. The live site
+  is not affected.
+- Someone taken off the testers' list stays signed in until they sign out or stop using it for 180 days.
 
 **One-time setup by the owner** (about 15 minutes). Until it is done, sign-in and purchases stay closed there. Add each
 value in Cloudflare → Workers & Pages → `skiwithme-preview` → Settings → Variables and secrets → Add → type Secret. Never
@@ -108,8 +116,11 @@ put one in a chat or an issue.
 2. `RESEND_API_KEY`: a new key made in Resend for the test site only, with "Sending access".
 3. `PADDLE_WEBHOOK_SECRET`: in Paddle's sandbox (sandbox-vendors.paddle.com) → Developer tools → Notifications, add the
    destination `https://skiwithme-preview.cjmcg10.workers.dev/api/paddle/webhook` with the events listed in
-   `docs/PAID_TIER.md`, and copy its secret key.
-4. `PADDLE_API_KEY` (optional): a sandbox API key, to try moving a Season Pass to Crew and deleting an account that has
+   `docs/PAID_TIER.md`, and copy its secret key. If an older destination there still points at the live site, delete it:
+   the live site refuses test purchases and counts them as errors.
+4. `IP_SALT` (optional): any long random text. Without it the limits per network and "one free day per network" are
+   looser than on the live site.
+5. `PADDLE_API_KEY` (optional): a sandbox API key, to try moving a Season Pass to Crew and deleting an account that has
    a subscription.
 
 With a live Paddle token or API key the test site offers no checkout at all (`tools/preview/testsite.js`), and

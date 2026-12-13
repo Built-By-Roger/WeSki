@@ -34,7 +34,7 @@ async function answer(req, env, ctx) {
     }
     return new Response('{}', { headers: { 'content-type': 'application/json' } });
   }
-  // photos, app icons and Forecast data are large and unchanged by a branch: straight from the live site
+  // photos, app icons and Forecast data are large and hardly ever changed by a branch: straight from the live site
   if (/^\/(photos|forecast|icons)\//.test(url.pathname)) {
     // a branch's own new pictures (e.g. mountain cards) are uploaded to R2 under preview/photos/
     if (url.pathname.startsWith('/photos/') && env.MAPS) {

@@ -70,6 +70,7 @@ keep.sort().forEach((p, i) => {
   // no offline caching in the preview: a tester always sees the latest deploy
   if (url === '/sw.js') writeFileSync(join(out, `f${i}.bin`), 'self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",(e)=>e.waitUntil(caches.keys().then((k)=>Promise.all(k.map((n)=>caches.delete(n))))));');
   if (url === '/offline.json') writeFileSync(join(out, `f${i}.bin`), '[]');
+  if (url === '/manifest.webmanifest') writeFileSync(join(out, `f${i}.bin`), readFileSync(p, 'utf8').replaceAll('"SkiWithMe"', '"TEST SkiWithMe"'));   // its name on the home screen
   if (url.endsWith('.html')) writeFileSync(join(out, `f${i}.bin`), markPage(readFileSync(p, 'utf8')));
   imp += `import f${i} from './f${i}.bin';\n`;
   ent += `  ${JSON.stringify(url)}: [f${i}, ${JSON.stringify(TYPES[extname(p)] || 'application/octet-stream')}],\n`;

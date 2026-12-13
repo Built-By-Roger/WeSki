@@ -1,6 +1,7 @@
 // The preview as a test site (#426): sign-in, groups and purchases run there with its own stores, Paddle's test account
 // and email to testers only. These tests fail if its settings ever point at a live store or the live Paddle account.
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { createHmac } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
@@ -136,6 +137,37 @@ describe('which server answers', () => {
     expect(f).not.toHaveBeenCalled();
   });
 
+  it('a test purchase: Paddle\'s signed message reaches the test site\'s own accounts', async () => {
+    const s = setup();
+    vi.stubGlobal('fetch', vi.fn(async (u) => {
+      expect(String(u)).toBe('https://sandbox-api.paddle.com/ips');
+      return Response.json({ data: { ipv4_cidrs: ['1.2.3.4/32'] } });
+    }));
+    const price = Object.entries(JSON.parse(site.vars.PADDLE_PRICES)).find(([, plan]) => plan === 'day')[0], at = new Date().toISOString();
+    const body = JSON.stringify({ event_id: 'evt_1', event_type: 'transaction.completed', occurred_at: at,
+      data: { id: 'txn_1', custom_data: { account: 'acc1' }, billed_at: at, items: [{ price: { id: price } }] } });
+    const send = (secret) => {
+      const ts = Math.floor(Date.now() / 1000), h1 = createHmac('sha256', secret).update(`${ts}:${body}`).digest('hex');
+      return s.call('/api/paddle/webhook', { method: 'POST', body, headers: { 'paddle-signature': `ts=${ts};h1=${h1}`, 'cf-connecting-ip': '1.2.3.4' } });
+    };
+    expect((await send('another secret')).status).toBe(401);
+    expect(s.calls.filter((c) => c[2] === 'applyPurchase')).toEqual([]);
+    expect((await send('whsec')).status).toBe(200);
+    expect(s.calls.find((c) => c[2] === 'applyPurchase')).toMatchObject(['ACCOUNTS', expect.anything(), 'applyPurchase', 'evt_1', { plan: 'day' }]);
+  });
+
+  it('a group connection is handed over as it is', async () => {
+    const socket = { status: 101, webSocket: {} };
+    expect(await setup({}, { groupTry: true, info: {}, fetch: socket }).call('/api/groups/ABCDEF/ws', { headers: { upgrade: 'websocket' } })).toBe(socket);
+  });
+
+  it('app icons and photos: the live site', async () => {
+    const f = outside();
+    await setup().call('/icons/icon-192.png');
+    await setup().call('/photos/stowe.jpg');
+    expect(asked(f)).toEqual(['https://skiwithme.builtbyroger.app/icons/icon-192.png', 'https://skiwithme.builtbyroger.app/photos/stowe.jpg']);
+  });
+
   it('creating a group needs a pass', async () => {
     expect((await setup({}, { hasPass: false }).post('/api/groups', {})).status).toBe(402);
   });
@@ -187,6 +219,7 @@ describe('the page says it is the test site', () => {
       expect(out, f).toMatch(/<title>TEST: /);
       expect(out, f).toMatch(/<body[^>]*><div[^>]*>TEST SITE<\/div>/);
     }
+    expect(markPage(readFileSync('index.html', 'utf8'))).toContain('name="apple-mobile-web-app-title" content="TEST SkiWithMe"');
     expect(() => markPage('<p>no head</p>')).toThrow(/cannot be marked/);
   });
 });

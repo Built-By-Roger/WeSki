@@ -28,7 +28,7 @@ export function sandboxPaddle(env) {
 /** The settings the live server's code gets. No map bucket: nothing in that code can change a map from here. */
 export function testEnv(env) {
   const mail = testers(env).length ? { RESEND_API_KEY: env.RESEND_API_KEY, MAIL_FROM: env.MAIL_FROM } : {};
-  return { ACCOUNTS: env.ACCOUNTS, GROUPS: env.GROUPS, RESORTLOG: env.RESORTLOG, PAYWALL: 'on', ...mail, ...sandboxPaddle(env) };
+  return { ACCOUNTS: env.ACCOUNTS, GROUPS: env.GROUPS, RESORTLOG: env.RESORTLOG, IP_SALT: env.IP_SALT, PAYWALL: 'on', ...mail, ...sandboxPaddle(env) };
 }
 
 /** The same for the stores themselves, without email: a report about a group member would go to our real inbox. */
@@ -46,8 +46,8 @@ export async function refuseSignIn(request, env) {
 const BADGE = '<div translate="no" style="position:fixed;z-index:2147483647;top:env(safe-area-inset-top,0);left:50%;transform:translateX(-50%);'
   + 'padding:1px 10px;border-radius:0 0 8px 8px;background:#f59e0b;color:#1a1200;font:700 11px/1.5 system-ui,sans-serif;pointer-events:none">TEST SITE</div>';
 
-/** A page of the app with "TEST SITE" on it and in its title. */
+/** A page of the app with "TEST SITE" on it, and "TEST" in its title and in its name on an iPhone's home screen. */
 export function markPage(html) {
   if (!/<title>/.test(html) || !/<body[^>]*>/.test(html)) throw new Error('page without a title or body: it cannot be marked as the test site');
-  return html.replace('<title>', '<title>TEST: ').replace(/<body[^>]*>/, (b) => b + BADGE);
+  return html.replace('<title>', '<title>TEST: ').replace('apple-mobile-web-app-title" content="', '$&TEST ').replace(/<body[^>]*>/, (b) => b + BADGE);
 }
