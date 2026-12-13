@@ -1,0 +1,43 @@
+{
+ "id": "mt-shasta-park",
+ "name": "Mt. Shasta Ski Park",
+ "region": "California, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "area_osm": "relation/4666979",
+ "include_ways": [
+  188552094,
+  188552097,
+  188552136,
+  258166091,
+  530730510,
+  1088248964
+ ],
+ "osm_bbox": [
+  -122.2196,
+  41.3128,
+  -122.175,
+  41.3531
+ ],
+ "openskimap": {
+  "id": "d02d16e39611d48a0421991064355899bce16402",
+  "cc": "US",
+  "runs": 36,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "532",
+  "web": "https://www.skipark.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Gray Butte Lift"
+ ],
+ "isolated_notes": {
+  "Gray Butte Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Gray Butte Lift"
+}

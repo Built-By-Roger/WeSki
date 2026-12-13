@@ -288,7 +288,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -886,6 +886,27 @@
   ]
  },
  {
+  "id": "bluewood",
+  "name": "Bluewood",
+  "region": "Washington, USA",
+  "tz": "America/Los_Angeles",
+  "lat": 46.07183,
+  "lon": -117.86542,
+  "baseLat": 46.08243,
+  "baseLon": -117.85091,
+  "top": 1734,
+  "base": 1386,
+  "trails": 37,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 358509,
+  "checked": false,
+  "ext": [
+   2772,
+   2492
+  ]
+ },
+ {
   "id": "bogus-basin-mountain-recreation",
   "name": "Bogus Basin Mountain Recreation Area",
   "region": "Idaho, USA",
@@ -1261,6 +1282,27 @@
   "ext": [
    3164,
    3654
+  ]
+ },
+ {
+  "id": "brule",
+  "name": "Ski Brule",
+  "region": "Michigan, USA",
+  "tz": "America/Menominee",
+  "lat": 46.02737,
+  "lon": -88.70709,
+  "baseLat": 46.02782,
+  "baseLon": -88.70073,
+  "top": 563,
+  "base": 469,
+  "trails": 17,
+  "lifts": 12,
+  "zones": false,
+  "bytes": 214374,
+  "checked": false,
+  "ext": [
+   1708,
+   1750
   ]
  },
  {
@@ -1875,6 +1917,27 @@
   ]
  },
  {
+  "id": "deer-mountain-village",
+  "name": "Deer Mountain Village",
+  "region": "South Dakota, USA",
+  "tz": "America/Denver",
+  "lat": 44.30191,
+  "lon": -103.82554,
+  "baseLat": 44.3084,
+  "baseLon": -103.81888,
+  "top": 2026,
+  "base": 1842,
+  "trails": 50,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 269776,
+  "checked": false,
+  "ext": [
+   2408,
+   1904
+  ]
+ },
+ {
   "id": "deer-valley",
   "name": "Deer Valley",
   "region": "Utah, USA",
@@ -2402,6 +2465,27 @@
   ]
  },
  {
+  "id": "hillberg",
+  "name": "Hillberg",
+  "region": "Alaska, USA",
+  "tz": "America/Anchorage",
+  "lat": 61.27212,
+  "lon": -149.81548,
+  "baseLat": 61.27565,
+  "baseLon": -149.81969,
+  "top": 112,
+  "base": 42,
+  "trails": 17,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 139963,
+  "checked": false,
+  "ext": [
+   1344,
+   1582
+  ]
+ },
+ {
   "id": "holiday-mountain-new-york",
   "name": "Holiday Mountain",
   "region": "New York, USA",
@@ -2588,6 +2672,27 @@
   "ext": [
    1834,
    1792
+  ]
+ },
+ {
+  "id": "jackson-creek-summit",
+  "name": "Jackson Creek Summit",
+  "region": "Michigan, USA",
+  "tz": "America/Menominee",
+  "lat": 46.50039,
+  "lon": -89.97007,
+  "baseLat": 46.50844,
+  "baseLon": -89.97428,
+  "top": 531,
+  "base": 368,
+  "trails": 32,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 239971,
+  "checked": false,
+  "ext": [
+   2282,
+   1960
   ]
  },
  {
@@ -4535,6 +4640,27 @@
   ]
  },
  {
+  "id": "pebble-creek",
+  "name": "Pebble Creek",
+  "region": "Idaho, USA",
+  "tz": "America/Boise",
+  "lat": 42.77093,
+  "lon": -112.14485,
+  "baseLat": 42.78158,
+  "baseLon": -112.16344,
+  "top": 2594,
+  "base": 1945,
+  "trails": 51,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 365978,
+  "checked": false,
+  "ext": [
+   2660,
+   3066
+  ]
+ },
+ {
   "id": "peek-n-peak",
   "name": "Peek'n Peak",
   "region": "New York, USA",
@@ -4595,6 +4721,27 @@
   "ext": [
    2268,
    3472
+  ]
+ },
+ {
+  "id": "pine-creek",
+  "name": "Pine Creek",
+  "region": "Wyoming, USA",
+  "tz": "America/Denver",
+  "lat": 42.09436,
+  "lon": -110.81842,
+  "baseLat": 42.10325,
+  "baseLon": -110.8284,
+  "top": 2506,
+  "base": 2093,
+  "trails": 28,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 250234,
+  "checked": false,
+  "ext": [
+   2044,
+   2632
   ]
  },
  {
@@ -5544,6 +5691,27 @@
   "ext": [
    3696,
    1960
+  ]
+ },
+ {
+  "id": "spirit-mountain",
+  "name": "Spirit Mountain",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 46.71652,
+  "lon": -92.22038,
+  "baseLat": 46.71578,
+  "baseLon": -92.20648,
+  "top": 391,
+  "base": 219,
+  "trails": 20,
+  "lifts": 8,
+  "zones": true,
+  "bytes": 236466,
+  "checked": false,
+  "ext": [
+   2016,
+   1624
   ]
  },
  {

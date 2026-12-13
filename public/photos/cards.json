@@ -209,6 +209,11 @@
   "runs": 33,
   "lifts": 15
  },
+ "bluewood": {
+  "made": "2026-12-13",
+  "runs": 37,
+  "lifts": 4
+ },
  "bogus-basin-mountain-recreation": {
   "made": "2026-11-25",
   "runs": 105,
@@ -298,6 +303,11 @@
   "made": "2026-11-25",
   "runs": 107,
   "lifts": 11
+ },
+ "brule": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 12
  },
  "brundage": {
   "made": "2026-11-25",
@@ -444,6 +454,11 @@
   "runs": 63,
   "lifts": 8
  },
+ "deer-mountain-village": {
+  "made": "2026-12-13",
+  "runs": 50,
+  "lifts": 3
+ },
  "deer-valley": {
   "made": "2026-11-25",
   "runs": 235,
@@ -569,6 +584,11 @@
   "runs": 30,
   "lifts": 7
  },
+ "hillberg": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 2
+ },
  "holiday-mountain-new-york": {
   "made": "2026-12-13",
   "runs": 21,
@@ -613,6 +633,11 @@
   "made": "2026-11-25",
   "runs": 21,
   "lifts": 7
+ },
+ "jackson-creek-summit": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 6
  },
  "jackson-hole": {
   "made": "2026-11-25",
@@ -1074,6 +1099,11 @@
   "runs": 36,
   "lifts": 11
  },
+ "pebble-creek": {
+  "made": "2026-12-13",
+  "runs": 51,
+  "lifts": 3
+ },
  "peek-n-peak": {
   "made": "2026-12-13",
   "runs": 25,
@@ -1088,6 +1118,11 @@
   "made": "2026-11-25",
   "runs": 57,
   "lifts": 7
+ },
+ "pine-creek": {
+  "made": "2026-12-13",
+  "runs": 28,
+  "lifts": 2
  },
  "pine-knob-snowboard": {
   "made": "2026-12-13",
@@ -1313,6 +1348,11 @@
   "made": "2026-11-25",
   "runs": 39,
   "lifts": 17
+ },
+ "spirit-mountain": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 8
  },
  "st-anton-st-christoph-stuben": {
   "made": "2026-11-25",

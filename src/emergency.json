@@ -300,6 +300,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "bluewood": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "bogus-basin-mountain-recreation": {
    "country": "US",
    "checked": "2026-11-23"
@@ -404,6 +408,10 @@
    "label": "Bromont Ski Patrol (during opening hours; otherwise 911)",
    "source": "https://skimap.org/skimaps/view/39088",
    "checked": "2026-11-24"
+  },
+  "brule": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "brundage": {
    "country": "US",
@@ -561,6 +569,10 @@
    "country": "CA",
    "checked": "2026-11-24"
   },
+  "deer-mountain-village": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "deer-valley": {
    "country": "US",
    "phone": "435-645-6804",
@@ -694,6 +706,10 @@
    "source": "https://skimap.org/skimaps/view/30652",
    "checked": "2026-11-24"
   },
+  "hillberg": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "holiday-mountain-new-york": {
    "country": "US",
    "checked": "2026-12-13"
@@ -737,6 +753,10 @@
    "label": "Jack Frost Ski Patrol",
    "source": "https://jfbbinfo.zendesk.com/hc/en-us/articles/24161987288859-How-can-I-contact-safety-ski-patrol",
    "checked": "2026-11-24"
+  },
+  "jackson-creek-summit": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "jackson-hole": {
    "country": "US",
@@ -1254,6 +1274,10 @@
    "source": "https://patspeak.com/?p=3375",
    "checked": "2026-11-23"
   },
+  "pebble-creek": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "peek-n-peak": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1265,6 +1289,10 @@
   "pico-mountain": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "pine-creek": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "pine-knob-snowboard": {
    "country": "US",
@@ -1512,6 +1540,10 @@
   "sommet-saint-sauveur": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "spirit-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "st-anton-st-christoph-stuben": {
    "country": "AT",

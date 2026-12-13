@@ -1,0 +1,34 @@
+{
+ "id": "hillberg",
+ "name": "Hillberg",
+ "region": "Alaska, USA",
+ "tz": "America/Anchorage",
+ "auto": true,
+ "area_osm": "way/974189591",
+ "include_ways": [
+  993089082,
+  993089083
+ ],
+ "osm_bbox": [
+  -149.8265,
+  61.2692,
+  -149.8069,
+  61.2798
+ ],
+ "openskimap": {
+  "id": "6db9dcec78aa4c9ce6bc52c3a4f492e67b743d1b",
+  "cc": "US",
+  "runs": 18,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "12858",
+  "web": "https://jberlife.com/Hillberg/"
+ },
+ "area_name": "Hillberg Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (10 m national model 100%)",
+ "terrain_res": 10,
+ "terrain_shares": {
+  "10m": 100.0
+ }
+}
