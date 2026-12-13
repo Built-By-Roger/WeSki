@@ -334,6 +334,11 @@
   "runs": 20,
   "lifts": 10
  },
+ "camden-snow-bowl": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 4
+ },
  "camelback-mountain": {
   "made": "2026-11-25",
   "runs": 35,
@@ -429,6 +434,11 @@
   "runs": 200,
   "lifts": 102
  },
+ "crabbe-mountain": {
+  "made": "2026-12-13",
+  "runs": 33,
+  "lifts": 3
+ },
  "cranmore-mountain": {
   "made": "2026-11-25",
   "runs": 55,
@@ -463,6 +473,11 @@
   "made": "2026-12-13",
   "runs": 20,
   "lifts": 6
+ },
+ "de-mont-edouard": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 2
  },
  "deer-valley": {
   "made": "2026-11-25",
@@ -803,6 +818,11 @@
   "made": "2026-11-25",
   "runs": 69,
   "lifts": 8
+ },
+ "lost-valley": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 3
  },
  "loup-loup-bowl": {
   "made": "2026-12-13",
@@ -1194,6 +1214,11 @@
   "runs": 44,
   "lifts": 5
  },
+ "poley-mountain": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 5
+ },
  "powder-mountain": {
   "made": "2026-11-25",
   "runs": 150,
@@ -1253,6 +1278,11 @@
   "made": "2026-11-25",
   "runs": 21,
   "lifts": 9
+ },
+ "royal-mountain": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 4
  },
  "saalbach": {
   "made": "2026-11-25",
@@ -1358,6 +1388,11 @@
   "made": "2026-12-13",
   "runs": 34,
   "lifts": 9
+ },
+ "snow-snake": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 5
  },
  "snow-summit": {
   "made": "2026-11-25",
@@ -1524,6 +1559,11 @@
   "runs": 52,
   "lifts": 4
  },
+ "the-homestead": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 4
+ },
  "the-mountain-top-at-grand-geneva-spa": {
   "made": "2026-12-13",
   "runs": 19,
@@ -1563,6 +1603,11 @@
   "made": "2026-12-13",
   "runs": 46,
   "lifts": 9
+ },
+ "touristique-du-massif-du-sud": {
+  "made": "2026-12-13",
+  "runs": 27,
+  "lifts": 2
  },
  "touristique-stoneham": {
   "made": "2026-11-25",
@@ -1713,6 +1758,11 @@
   "made": "2026-11-25",
   "runs": 24,
   "lifts": 9
+ },
+ "winterplace": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 10
  },
  "wisp": {
   "made": "2026-11-25",

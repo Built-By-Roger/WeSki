@@ -443,6 +443,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "camden-snow-bowl": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "camelback-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -537,6 +541,10 @@
    "note": "Printed as 'Sécurité des pistes – Méribel' on a Méribel piste map (found by web search; the file itself could not be opened from the container). On the Courchevel side the first-aid posts (e.g. Chenus) answer on +33 4 79 08 99 00 (courchevel.com/en/a/poste-de-secours-chenus-courchevel-7563385).",
    "checked": "2026-11-24"
   },
+  "crabbe-mountain": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "cranmore-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -574,6 +582,10 @@
    "checked": "2026-11-24"
   },
   "dagmar": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "de-mont-edouard": {
    "country": "CA",
    "checked": "2026-12-13"
   },
@@ -938,6 +950,10 @@
   "lost-trail": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "lost-valley": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "loup-loup-bowl": {
    "country": "US",
@@ -1351,6 +1367,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "poley-mountain": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "powder-mountain": {
    "country": "US",
    "phone": "(801) 745-3772 ext. 3",
@@ -1422,6 +1442,10 @@
    "label": "Roundtop Ski Patrol Dispatch",
    "source": "https://www.skiroundtop.com/-/aemasset/sitecore/roundtop/maps/20221130_RO_Winter-trail_map_001.pdf",
    "checked": "2026-11-24"
+  },
+  "royal-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "saalbach": {
    "country": "AT",
@@ -1523,6 +1547,10 @@
    "checked": "2026-12-13"
   },
   "snow-king-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "snow-snake": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -1726,6 +1754,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "the-homestead": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "the-mountain-top-at-grand-geneva-spa": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1768,6 +1800,10 @@
   },
   "titus-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "touristique-du-massif-du-sud": {
+   "country": "CA",
    "checked": "2026-12-13"
   },
   "touristique-stoneham": {
@@ -1935,6 +1971,10 @@
    "label": "Wintergreen Ski Patrol",
    "source": "https://skimap.org/skimaps/view/48788",
    "checked": "2026-11-24"
+  },
+  "winterplace": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "wisp": {
    "country": "US",
