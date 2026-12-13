@@ -1,0 +1,35 @@
+{
+ "id": "northeast-slopes",
+ "name": "Northeast Slopes",
+ "region": "Vermont, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/759657892",
+ "include_ways": [
+  759658202,
+  759658443,
+  759658819
+ ],
+ "osm_bbox": [
+  -72.2594,
+  44.0659,
+  -72.246,
+  44.0767
+ ],
+ "openskimap": {
+  "id": "417415bae14bee212558f569ef31a58f65dea81a",
+  "cc": "US",
+  "runs": 15,
+  "lifts": 3,
+  "rated": 0.867,
+  "skimap": "3019",
+  "web": "https://www.northeastslopes.org/"
+ },
+ "area_name": "Northeast Slopes",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

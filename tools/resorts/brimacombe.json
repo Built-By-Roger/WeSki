@@ -1,0 +1,46 @@
+{
+ "id": "brimacombe",
+ "name": "Brimacombe",
+ "region": "Ontario, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "relation/5428792",
+ "include_ways": [
+  206984084,
+  206985850,
+  257949360,
+  257949875,
+  257949878,
+  257949879,
+  257949881
+ ],
+ "osm_bbox": [
+  -78.5874,
+  44.0187,
+  -78.5694,
+  44.0297
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "2d5c06eea65f3619ebb4dd2a81a49175e66f1c69",
+  "cc": "CA",
+  "runs": 29,
+  "lifts": 7,
+  "rated": 0.931,
+  "skimap": "121",
+  "web": "https://brimacombe.ca/"
+ },
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "T-Bar #8"
+ ],
+ "isolated_notes": {
+  "T-Bar #8": "rule: not joined to the rest of the lifts on the map"
+ }
+}
