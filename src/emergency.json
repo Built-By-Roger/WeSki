@@ -1411,6 +1411,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "bugnenets-savagnieres": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "bukowina": {
    "country": "UA",
    "checked": "2026-12-13"
@@ -1427,6 +1431,10 @@
    "hours": "9 am to 4 pm",
    "source": "https://skiburke.com/plan-your-trip/contact-us",
    "checked": "2026-11-23"
+  },
+  "buron": {
+   "country": "DE",
+   "checked": "2026-12-13"
   },
   "buttermilk": {
    "country": "US",
@@ -1547,6 +1555,10 @@
   },
   "centrum-kozinec": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "cerkno": {
+   "country": "SI",
    "checked": "2026-12-13"
   },
   "cerro-bayo": {
@@ -1920,6 +1932,10 @@
   },
   "embergeralm": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "engstingen": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "espace-cambre-d-aze": {
@@ -2968,6 +2984,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "l-audibergue": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "la-berra": {
    "country": "CH",
    "checked": "2026-12-13"
@@ -3037,6 +3057,10 @@
    "checked": "2026-12-13"
   },
   "lachtal": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "lackenhof-otscher": {
    "country": "AT",
    "checked": "2026-12-13"
   },
@@ -3238,6 +3262,14 @@
   },
   "litmanova": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "little-hill": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "ljosland-skisenter": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "lofsdalen": {
@@ -3842,6 +3874,10 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "nagyvillam-sipalya-visegrad": {
+   "country": "HU",
+   "checked": "2026-12-13"
+  },
   "nakiska": {
    "country": "CA",
    "phone": "1 (403) 591-7777 ext. 7238",
@@ -3877,6 +3913,10 @@
   },
   "nax-mont-noble": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "nayoro-piyashiri": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "nebelhorn": {
@@ -3969,6 +4009,10 @@
   },
   "obergurgl-hochgurgl": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "oberholz-farner": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "obersaxen": {
@@ -4665,6 +4709,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "saint-gree-di-viola": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "saint-hilaire-du-touvet": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -4782,6 +4830,10 @@
    "checked": "2026-11-24"
   },
   "schwemmalm": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "scistica-zum-zeri": {
    "country": "IT",
    "checked": "2026-12-13"
   },
@@ -5210,6 +5262,10 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "sonnenbuhl": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "sonnenkopf": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -5433,6 +5489,10 @@
   },
   "sunne": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "sunnmrsalpane-skiarena-fjellseter": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "sunridge": {
@@ -6011,6 +6071,10 @@
   },
   "winterplace": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "wintersport-arena-holzelfingen": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "winterwelt-rehefeld": {

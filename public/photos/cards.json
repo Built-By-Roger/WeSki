@@ -869,6 +869,11 @@
   "runs": 21,
   "lifts": 13
  },
+ "bugnenets-savagnieres": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 10
+ },
  "bukowina": {
   "made": "2026-12-13",
   "runs": 69,
@@ -883,6 +888,11 @@
   "made": "2026-11-25",
   "runs": 56,
   "lifts": 5
+ },
+ "buron": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "buttermilk": {
   "made": "2026-12-13",
@@ -1023,6 +1033,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 3
+ },
+ "cerkno": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 6
  },
  "cerro-bayo": {
   "made": "2026-12-13",
@@ -1453,6 +1468,11 @@
   "made": "2026-12-13",
   "runs": 1,
   "lifts": 5
+ },
+ "engstingen": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 6
  },
  "espace-cambre-d-aze": {
   "made": "2026-12-13",
@@ -2689,6 +2709,11 @@
   "runs": 34,
   "lifts": 14
  },
+ "l-audibergue": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 7
+ },
  "la-berra": {
   "made": "2026-12-13",
   "runs": 0,
@@ -2773,6 +2798,11 @@
   "made": "2026-12-13",
   "runs": 23,
   "lifts": 10
+ },
+ "lackenhof-otscher": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 8
  },
  "lagazuoi-5-torri": {
   "made": "2026-12-13",
@@ -3003,6 +3033,16 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 5
+ },
+ "little-hill": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 1
+ },
+ "ljosland-skisenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
  },
  "lofsdalen": {
   "made": "2026-12-13",
@@ -3679,6 +3719,11 @@
   "runs": 8,
   "lifts": 6
  },
+ "nagyvillam-sipalya-visegrad": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 10
+ },
  "nakiska": {
   "made": "2026-11-25",
   "runs": 70,
@@ -3718,6 +3763,11 @@
   "made": "2026-12-13",
   "runs": 8,
   "lifts": 5
+ },
+ "nayoro-piyashiri": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "nebelhorn": {
   "made": "2026-12-13",
@@ -3828,6 +3878,11 @@
   "made": "2026-12-13",
   "runs": 32,
   "lifts": 26
+ },
+ "oberholz-farner": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "obersaxen": {
   "made": "2026-12-13",
@@ -4619,6 +4674,11 @@
   "runs": 15,
   "lifts": 7
  },
+ "saint-gree-di-viola": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "saint-hilaire-du-touvet": {
   "made": "2026-12-13",
   "runs": 10,
@@ -4768,6 +4828,11 @@
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 6
+ },
+ "scistica-zum-zeri": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "scopello-alpe-di-mera": {
   "made": "2026-12-13",
@@ -5254,6 +5319,11 @@
   "runs": 49,
   "lifts": 15
  },
+ "sonnenbuhl": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 7
+ },
  "sonnenkopf": {
   "made": "2026-12-13",
   "runs": 23,
@@ -5493,6 +5563,11 @@
   "made": "2026-12-13",
   "runs": 8,
   "lifts": 3
+ },
+ "sunnmrsalpane-skiarena-fjellseter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
  },
  "sunridge": {
   "made": "2026-12-13",
@@ -6128,6 +6203,11 @@
   "made": "2026-12-13",
   "runs": 25,
   "lifts": 10
+ },
+ "wintersport-arena-holzelfingen": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 6
  },
  "winterwelt-rehefeld": {
   "made": "2026-12-13",

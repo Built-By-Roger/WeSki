@@ -1,0 +1,46 @@
+{
+ "id": "stacja-narciarska-swiniorka",
+ "name": "Stacja Narciarska Świniorka",
+ "region": "Silesian Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "way/970157728",
+ "include_ways": [
+  31649228,
+  207088567,
+  1024902750,
+  1024902751
+ ],
+ "osm_bbox": [
+  18.8956,
+  49.6811,
+  18.9168,
+  49.6921
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fdd2079c646ab376267434f3e843b288aababb75",
+  "cc": "PL",
+  "runs": 7,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "12540",
+  "web": "https://skidolina.pl/"
+ },
+ "area_name": "Stacja Narciarska Świniorka",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Snowtubing"
+ ],
+ "isolated_notes": {
+  "Snowtubing": "rule: tubing or sledding lift"
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

@@ -1,0 +1,51 @@
+{
+ "id": "nagyvillam-sipalya-visegrad",
+ "name": "Nagyvillám Sípálya Visegrád",
+ "region": "Pest, HU",
+ "tz": "Europe/Budapest",
+ "auto": true,
+ "area_osm": "way/228386953",
+ "include_ways": [
+  45744278,
+  45744813,
+  45745429,
+  45745430,
+  148751288,
+  148751289,
+  148751290,
+  148751291,
+  148759318,
+  356947160
+ ],
+ "osm_bbox": [
+  18.9852,
+  47.7903,
+  18.9975,
+  47.8028
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0c01b5c9b54c1a8d4f841607994d4d9628544e1c",
+  "cc": "HU",
+  "runs": 8,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "2611",
+  "web": "https://www.visegradsipalya.hu/"
+ },
+ "area_name": "Nagyvillám Sípálya Visegrád",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}
