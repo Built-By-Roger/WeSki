@@ -1,0 +1,46 @@
+{
+ "id": "hachikogen",
+ "name": "ハチ高原スキー場, Hachikogen",
+ "region": "Hyogo Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1220421289",
+ "include_ways": [
+  97189992,
+  97189997,
+  97190003,
+  97190006,
+  452147333,
+  452147334,
+  452147335,
+  452147336,
+  1568529368,
+  1568529370,
+  1568529371
+ ],
+ "osm_bbox": [
+  134.5198,
+  35.371,
+  134.543,
+  35.3979
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "5df8750eb6e59ec9d20563f0342933ad3764ae6c",
+  "cc": "JP",
+  "runs": 18,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": "1734",
+  "web": "https://www.hachi-hachikita.co.jp/"
+ },
+ "area_name": "ハチ高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

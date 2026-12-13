@@ -1,0 +1,46 @@
+{
+ "id": "yuzawa-kogen",
+ "name": "湯沢高原スキー場, Yuzawa Kogen",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/948328283",
+ "include_ways": [
+  94053504,
+  404929197,
+  404929198,
+  404929199,
+  404929200,
+  404929201,
+  504457840,
+  1238347536
+ ],
+ "osm_bbox": [
+  138.7764,
+  36.9209,
+  138.8079,
+  36.946
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "e0debe67628e6b9f62fea0bcfb51c2757e1cc717",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "1548",
+  "web": "https://www.yuzawakogen.com/"
+ },
+ "area_name": "湯沢高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Landau"
+ ]
+}
