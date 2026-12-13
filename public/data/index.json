@@ -382,6 +382,28 @@
   ]
  },
  {
+  "id": "alpe-lusia",
+  "name": "Ski Area Alpe Lusia",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.34504,
+  "lon": 11.72127,
+  "baseLat": 46.36809,
+  "baseLon": 11.68778,
+  "top": 2338,
+  "base": 1369,
+  "trails": 25,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 1173031,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5656,
+   7784
+  ]
+ },
+ {
   "id": "alpental",
   "name": "Alpental",
   "region": "Washington, USA",
@@ -842,7 +864,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1290,7 +1312,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1594,6 +1616,27 @@
   "ext": [
    2254,
    2394
+  ]
+ },
+ {
+  "id": "bernex",
+  "name": "Bernex",
+  "region": "Haute-Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 46.33849,
+  "lon": 6.71601,
+  "baseLat": 46.35607,
+  "baseLon": 6.68972,
+  "top": 1870,
+  "base": 996,
+  "trails": 12,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 477597,
+  "checked": false,
+  "ext": [
+   3304,
+   2940
   ]
  },
  {
@@ -2163,7 +2206,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2765,6 +2808,28 @@
   ]
  },
  {
+  "id": "buffaure-ciampac",
+  "name": "Buffaure - Ciampac",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.43634,
+  "lon": 11.75954,
+  "baseLat": 46.42898,
+  "baseLon": 11.6944,
+  "top": 2437,
+  "base": 1334,
+  "trails": 21,
+  "lifts": 13,
+  "zones": false,
+  "bytes": 1345653,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   8162,
+   5684
+  ]
+ },
+ {
   "id": "bukowina",
   "name": "\u0411\u0443\u043a\u043e\u0432\u0435\u043b\u044c, Bukowina",
   "region": "Ivano-Frankivs'k, UA",
@@ -2821,7 +2886,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2842,7 +2907,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -5710,7 +5775,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -5967,7 +6032,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -6375,7 +6440,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -8661,6 +8726,27 @@
   ]
  },
  {
+  "id": "le-collet-d-allevard",
+  "name": "Le Collet d'Allevard",
+  "region": "Is\u00e8re, France",
+  "tz": "Europe/Paris",
+  "lat": 45.38639,
+  "lon": 6.14817,
+  "baseLat": 45.39353,
+  "baseLon": 6.10838,
+  "top": 2083,
+  "base": 1420,
+  "trails": 28,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 547691,
+  "checked": false,
+  "ext": [
+   4074,
+   3038
+  ]
+ },
+ {
   "id": "le-grand-bornand",
   "name": "Le Grand-Bornand",
   "region": "Haute-Savoie, France",
@@ -10442,7 +10528,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -11798,6 +11884,27 @@
   ]
  },
  {
+  "id": "norn-minakami",
+  "name": "\u30ce\u30eb\u30f3\u6c34\u4e0a, Norn Minakami",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.74327,
+  "lon": 138.92583,
+  "baseLat": 36.74242,
+  "baseLon": 138.94183,
+  "top": 1214,
+  "base": 823,
+  "trails": 7,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 166650,
+  "checked": false,
+  "ext": [
+   2380,
+   1568
+  ]
+ },
+ {
   "id": "northeast-slopes",
   "name": "Northeast Slopes",
   "region": "Vermont, USA",
@@ -13030,7 +13137,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -13418,6 +13525,28 @@
   "ext": [
    2254,
    2940
+  ]
+ },
+ {
+  "id": "ratschings-jaufen",
+  "name": "Ratschings-Jaufen",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.8416,
+  "lon": 11.28444,
+  "baseLat": 46.86408,
+  "baseLon": 11.30899,
+  "top": 2141,
+  "base": 1294,
+  "trails": 20,
+  "lifts": 12,
+  "zones": false,
+  "bytes": 525640,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4228,
+   3598
   ]
  },
  {
@@ -14924,7 +15053,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -18892,7 +19021,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

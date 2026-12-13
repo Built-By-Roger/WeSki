@@ -703,6 +703,10 @@
    "note": "Also printed as 'Numéro d'urgence domaine skiable' on the 2025-26 piste map (alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf).",
    "checked": "2026-11-24"
   },
+  "alpe-lusia": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "alpental": {
    "country": "US",
    "checked": "2026-11-24"
@@ -969,6 +973,10 @@
    "source": "https://berkshireeast.com/the-resort/policies",
    "checked": "2026-11-23"
   },
+  "bernex": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "big-bear": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1233,6 +1241,10 @@
   },
   "buena-vista": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "buffaure-ciampac": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "bukowina": {
@@ -2440,6 +2452,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "le-collet-d-allevard": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "le-grand-bornand": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -3111,6 +3127,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "norn-minakami": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "northeast-slopes": {
    "country": "US",
    "checked": "2026-12-13"
@@ -3466,6 +3486,10 @@
   },
   "ramundberget": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "ratschings-jaufen": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "rauland-skisenter-2": {
