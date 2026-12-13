@@ -2852,6 +2852,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "le-lioran": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "le-massif": {
    "country": "CA",
    "phone": "418-632-5876 ext. 911",
@@ -3502,6 +3506,10 @@
    "country": "KR",
    "checked": "2026-12-13"
   },
+  "mulligan-s-hollow": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "muntele-mic": {
    "country": "RO",
    "checked": "2026-12-13"
@@ -4010,6 +4018,10 @@
   },
   "queyras-molines-saint-veran": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "raggal": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "ragged": {
@@ -5071,6 +5083,10 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "tarvisio-tarvis": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "tateyama-sanroku": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -5608,6 +5624,10 @@
   },
   "zillertal-arena": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "zuoz": {
+   "country": "CH",
    "checked": "2026-12-13"
   }
  }

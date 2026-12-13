@@ -10878,6 +10878,27 @@
   ]
  },
  {
+  "id": "le-lioran",
+  "name": "Le Lioran",
+  "region": "Cantal, France",
+  "tz": "Europe/Paris",
+  "lat": 45.05962,
+  "lon": 2.76202,
+  "baseLat": 45.08712,
+  "baseLon": 2.74294,
+  "top": 1822,
+  "base": 1193,
+  "trails": 52,
+  "lifts": 19,
+  "zones": false,
+  "bytes": 1193812,
+  "checked": false,
+  "ext": [
+   6846,
+   5698
+  ]
+ },
+ {
   "id": "le-massif",
   "name": "Le Massif",
   "region": "Quebec, Canada",
@@ -13924,6 +13945,27 @@
   ]
  },
  {
+  "id": "mulligan-s-hollow",
+  "name": "Mulligan's Hollow",
+  "region": "Michigan, USA",
+  "tz": "America/Detroit",
+  "lat": 43.05631,
+  "lon": -86.23763,
+  "baseLat": 43.05757,
+  "baseLon": -86.24012,
+  "top": 232,
+  "base": 186,
+  "trails": 8,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 164472,
+  "checked": false,
+  "ext": [
+   1148,
+   1204
+  ]
+ },
+ {
   "id": "muntele-mic",
   "name": "Muntele Mic",
   "region": "Caras-Severin, RO",
@@ -16365,6 +16407,28 @@
   "ext": [
    5082,
    3626
+  ]
+ },
+ {
+  "id": "raggal",
+  "name": "Raggal",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.20292,
+  "lon": 9.82626,
+  "baseLat": 47.20922,
+  "baseLon": 9.84401,
+  "top": 1253,
+  "base": 963,
+  "trails": 1,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 261001,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2240,
+   1764
   ]
  },
  {
@@ -21556,6 +21620,28 @@
   ]
  },
  {
+  "id": "tarvisio-tarvis",
+  "name": "Tarvisio, Tarvis",
+  "region": "Udine, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.47788,
+  "lon": 13.52613,
+  "baseLat": 46.50378,
+  "baseLon": 13.57082,
+  "top": 1773,
+  "base": 750,
+  "trails": 29,
+  "lifts": 17,
+  "zones": true,
+  "bytes": 1103925,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5460,
+   4326
+  ]
+ },
+ {
   "id": "tateyama-sanroku",
   "name": "\u7acb\u5c71\u5c71\u9e93\u30b9\u30ad\u30fc\u5834, Tateyama Sanroku",
   "region": "Toyama Prefecture, Japan",
@@ -24050,6 +24136,27 @@
   "ext": [
    20260,
    5700
+  ]
+ },
+ {
+  "id": "zuoz",
+  "name": "Zuoz",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.61063,
+  "lon": 9.93368,
+  "baseLat": 46.59796,
+  "baseLon": 9.9553,
+  "top": 2448,
+  "base": 1711,
+  "trails": 11,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 373541,
+  "checked": false,
+  "ext": [
+   2772,
+   2898
   ]
  }
 ]

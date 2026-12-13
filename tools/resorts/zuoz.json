@@ -1,0 +1,40 @@
+{
+ "id": "zuoz",
+ "name": "Zuoz",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/8905224",
+ "include_ways": [
+  50537912,
+  50537913,
+  132076982,
+  331237066,
+  1472359637,
+  1472359639,
+  1472359641
+ ],
+ "osm_bbox": [
+  9.9298,
+  46.5953,
+  9.9611,
+  46.6183
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "2d73aefe73288de3bb47f15bdc7475846d7dfa98",
+  "cc": "CH",
+  "runs": 29,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "17104",
+  "web": "https://www.engadin.ch/en/ski-snowboard/zuoz/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
