@@ -1,0 +1,38 @@
+{
+ "id": "skiareal-olesnice-v-orlickych-horach",
+ "name": "Skiareál Olešnice v Orlických horách",
+ "region": "Hradec Králové, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/10578251",
+ "include_ways": [
+  208151017,
+  208151020,
+  1287221431
+ ],
+ "osm_bbox": [
+  16.3004,
+  50.3557,
+  16.3158,
+  50.3668
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "53f4b6a165702d6bc2c202bec6d35df2edcc2f62",
+  "cc": "CZ",
+  "runs": 7,
+  "lifts": 3,
+  "rated": 0.857,
+  "skimap": "3058",
+  "web": "https://www.skiolesnice.cz/"
+ },
+ "area_name": "Skiareál Olešnice v Orlických horách",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

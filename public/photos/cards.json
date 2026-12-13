@@ -879,6 +879,11 @@
   "runs": 11,
   "lifts": 7
  },
+ "camurac": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 5
+ },
  "canaan-valley-west-virginia-231b2f": {
   "made": "2026-12-13",
   "runs": 40,
@@ -1438,6 +1443,11 @@
   "made": "2026-12-13",
   "runs": 70,
   "lifts": 14
+ },
+ "familienparadies-kranzberg": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 7
  },
  "fanpark-bobrovy-log": {
   "made": "2026-12-13",
@@ -3134,6 +3144,11 @@
   "runs": 17,
   "lifts": 4
  },
+ "monte-popolo-eben-im-pongau": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 3
+ },
  "montgenevre": {
   "made": "2026-12-13",
   "runs": 54,
@@ -3954,6 +3969,11 @@
   "runs": 36,
   "lifts": 10
  },
+ "rathvel": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "ratschings-jaufen": {
   "made": "2026-12-13",
   "runs": 20,
@@ -4258,6 +4278,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 7
+ },
+ "saint-cergue": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 5
  },
  "saint-hilaire-du-touvet": {
   "made": "2026-12-13",
@@ -4633,6 +4658,11 @@
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 4
+ },
+ "skiareal-olesnice-v-orlickych-horach": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "skiareal-plesivec": {
   "made": "2026-12-13",
