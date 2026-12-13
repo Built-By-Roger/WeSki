@@ -1,0 +1,91 @@
+{
+ "id": "les-menuires",
+ "name": "Les Ménuires",
+ "region": "Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/3962219",
+ "include_ways": [
+  22463110,
+  22463141,
+  22516258,
+  23454748,
+  23454749,
+  23454751,
+  23454754,
+  23454757,
+  23454949,
+  23454950,
+  23455202,
+  24877621,
+  29419493,
+  30892133,
+  46721333,
+  46721336,
+  46936326,
+  53508788,
+  53513552,
+  92079036,
+  98939351,
+  100063942,
+  104588244,
+  107706611,
+  368612819,
+  763936849,
+  763936932,
+  763937301,
+  844436979,
+  987049257,
+  987049258,
+  1168275374,
+  1231052414
+ ],
+ "osm_bbox": [
+  6.4935,
+  45.2518,
+  6.589,
+  45.3956
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "075db540453d13b0e660135085f40523940b95ba",
+  "cc": "FR",
+  "runs": 164,
+  "lifts": 33,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Biolley 1",
+  "Biolley 2",
+  "Granges",
+  "Jardin d'Enfants",
+  "Mont de la Chambre",
+  "Roc 2",
+  "Saint Martin 1",
+  "Saint Martin Express",
+  "Teppes",
+  "Village"
+ ],
+ "isolated_notes": {
+  "Biolley 1": "rule: not joined to the rest of the lifts on the map",
+  "Biolley 2": "rule: not joined to the rest of the lifts on the map",
+  "Granges": "rule: not joined to the rest of the lifts on the map",
+  "Jardin d'Enfants": "rule: not joined to the rest of the lifts on the map",
+  "Mont de la Chambre": "rule: not joined to the rest of the lifts on the map",
+  "Roc 2": "rule: not joined to the rest of the lifts on the map",
+  "Saint Martin 1": "rule: not joined to the rest of the lifts on the map",
+  "Saint Martin Express": "rule: not joined to the rest of the lifts on the map",
+  "Teppes": "rule: not joined to the rest of the lifts on the map",
+  "Village": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "13 runs no lift reaches; lifts not joined to the rest of the map (isolated by rule): Saint Martin 1, Mont de la Chambre, Roc 2, Granges, Saint Martin Express"
+}
