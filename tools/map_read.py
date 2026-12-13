@@ -29,7 +29,7 @@
          ("Cresent" / "Crescent", "Headwall Forrest") and to runs the resort splits into upper and lower
          parts that the map has as one ("Grumble" / "Grumble Upper" + "Grumble Lower"). --write puts the
          spelling fixes in the config's "rename" and gives a whole run the harder of its parts' official
-         ratings (the rule in CLAUDE.md). Close calls are only printed. Rebuild afterwards.
+         ratings (the rule in docs/TRAIL_RATINGS.md). Close calls are only printed. Rebuild afterwards.
 
 The cheap way to use it (see docs/ADDING_MOUNTAINS.md): a smaller model reads the tiles against the
 sheet and writes the notes; official_ratings.py check then lists where the notes and OpenStreetMap

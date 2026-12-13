@@ -1,0 +1,106 @@
+# The app's screens: how they work and why
+
+The pass, sign-in and locked features are in `docs/PAID_TIER.md`; weather and radar in `docs/RADAR.md`; the Forecast in
+`docs/FORECAST.md`; how the 3D map is drawn in `docs/VISUALS_PLAN.md`.
+
+## Look and screens (owner's mock-ups, 2026-11-17)
+
+The owner sent 15 phone mock-ups and the screens were restyled to match: header with the logo and resort name, a
+mountain button top right (hidden while a status pill shows), a resort-and-weather bar above the tabs (opens weather),
+dark navy panels with low-poly peaks in each title (the SVG is in `index.html`), outlined cards, teal for the main
+button and selected choices. Styles are the "2026-11 look" block at the end of `src/styles.css`. Screens in
+`src/main.js`: Group (mock-up 3: profile, then Create and Join cards; mock-up 2 had Join/Create tabs instead), Stats
+"Your ski day", History "Your ski days" (the welcome screen with its own Start tracking button shows only when there is
+no saved day at that mountain: the owner's rule), More (menu) with two sub-screens, Route preferences and Appearance &
+advanced (the test mode is now "Simulated location" there, with an orange Simulation badge in the header), Map legend,
+Mountain weather (Summit/Base and Today/7 days switches, "More conditions" folds).
+
+## Start screen and globe
+
+Start screen (owner's mock-up, 2026-11-17; title and pull-up changed 2026-11-23, #83): no logo picture any more;
+"SkiWithMe" in Bowlby One (self-hosted in `public/fonts`, licence on the credits page; the owner chose it over Lilita One
+and Kanit) with the slogan in spaced capitals. The "Find your mountain" panel has three positions (full screen, normal,
+shrunk) dragged by its bar or tapped (`startState`, `dragStops` in `src/drag.js`); full screen hides the globe, title and
+backdrop and pauses the globe. Tapping the search jumps the panel to full screen at once (no glide, so iOS measures the
+field at the top before scrolling for the keyboard), keeps the page unscrolled, and while the keyboard is up pins the panel
+to `visualViewport` (`fitStartToKeyboard`, `.kb`; #100). Picking a mountain downloads it during the globe's turn but builds
+its 3D map only once the globe arrives, Ski Here is tapped or 4 s pass (`holdMapBuild` in `src/main.js`; the build froze the
+turn). `tests/smoke/start.mjs` (part of `npm run smoke`) checks both with an imitated keyboard. Earlier description: "Your mountain. Your crew." over a low-poly mountain backdrop
+(`.start-sky` in `index.html`, drawn in front of the globe and kept while zoomed to a resort; it fades when the dive into
+the mountain starts), a smaller globe higher up (sizes in `Globe.resize`), the "Find your mountain" panel (search,
+Use my location sorts by distance, Favorites filter; favourites are kept on the phone as `favorites`), a painted
+thumbnail per resort (`thumbSvg`, generated, not photos), a preview card with a Favorite star, Ski Here and Join Group.
+Globe (2026-11-18): the first tap on the globe slides the mountain list down to its bar (as dragging the bar down does)
+so the globe fills the space (`globe.onTap` in `openStart`); after that, tapping zooms in on that spot (`zoomAt` in `src/globe.js`, four steps down to about 220 km
+up); a tap on a resort dot opens its card (`onPick`, only when no other dot is close enough to be the one meant, so tap
+to zoom first in crowded areas); two fingers pinch-zoom; a wheel zooms on a computer; the round button top right
+(`#globe-out`) or a tap off the globe zooms back out. Closing a card picked while zoomed in returns to that zoom.
+The viewer's own position shows on the globe as a blue dot with a pulsing halo (`globe.setMe`, `showMeOnGlobe` in
+`src/main.js`) when location is already allowed for the site, or once "Use my location" is used; it never asks by itself.
+"Use my location" sorts purely by distance; the "Last visited" mountain keeps its tag but is only put first otherwise.
+Join Group from the start screen asks for the code, looks up the group's mountain (`GET /api/groups/<code>`, served by
+`roomInfo` in `worker/room.js`) and flies straight there, then joins. A group records its mountain from the first
+member's hello (the creator); a group without one says it "has not picked a mountain yet" (#223). Joining from inside a mountain when
+the group is elsewhere offers to go there.
+
+## Directions that leave the trails (2026-11-18)
+
+Directions can now start or end off the trail network: to a building, a dropped pin or a friend standing off a run.
+`src/routing.js` `_walkOff` adds a straight walk of up to `WALK_MAX` (1000 m) between the place and the nearest trail
+or lift point. Those parts are drawn orange and dashed (`COLORS.walk` in `src/map.js`) and listed in the map legend.
+Not yet tried on a phone.
+
+## Languages (2026-11-18)
+
+Ten languages (en, es, fr, de, it, pt, nl, ja, ko, zh), chosen under More → Language (defaults to the phone's language).
+Every English phrase has a number in `src/i18n/en.js`; each language file uses the same numbers. Code calls
+`t('English text', ...)`; text put on the page is translated automatically by a watcher in `src/i18n.js` (exact phrase,
+then `{0}` patterns, then " · " pieces and sentences). Mark names with `translate="no"`. **When adding UI text, add the
+English to en.js with a new number and the translation to all nine files** (`tests/i18n.test.js` checks slots and gaps).
+Place names: `src/placenames.js` translates common words only (hut, top station, lake…) and shows the meaning in
+brackets under the real name on the map, in search and in the place card; proper names are left alone. Translations
+were written by Claude, not checked by native speakers.
+
+## Emergency button (2026-11-23, issue #92)
+
+A red SOS button at the top of the map's right-hand column (and "Emergency" at the top of More) opens a sheet with the
+mountain's ski patrol number (tel: link), the country's general numbers (US 911; France 112; Switzerland 144, Rega 1414,
+112; Austria 140, 144, 112; Japan 119), the rule "if unsure, call the general number", the skier's coordinates, the run
+and lift they are on or near, and the source and check date. Free, never behind the paywall, bundled into the app
+(`src/emergency.json`, `src/emergency.js`), so it works offline.
+Adding a mountain's number: "Emergency number" in `docs/ADDING_MOUNTAINS.md`.
+Calling has not been tried on a real phone or in the TestFlight app.
+
+## Lift waits, group seats, ski pass filter (2026-11-29, #185, #187)
+
+- **Lift waits** (`src/waits.js`, read "Lift waits" in `docs/PRIVACY_DATA.md` first): the phone measures the line before
+  each lift ride; with "Include lift waits" on (part of map help, its own consent: people who had map help on before are
+  asked once, `askLiftWaits`) the day-after summary carries [lift, minutes, hour of day]. The server keeps counts per lift
+  and hour and publishes a usual wait only from 5 ski days (`/api/waits/<id>`); directions use it (`opts.waits`) in place
+  of the fixed 2.5 minutes and the lift step shows it. **Live waits** (owner, 2026-11-29: live first, usual as the
+  fallback): with the same switch, the phone posts each wait as the skier boards (`POST /api/waits/now`), kept one hour;
+  a lift's live wait shows from 2 phones in the last 30 minutes (`now` in the same answer; the app refetches every 3
+  minutes). The test site passes only GET calls to the live server, so live reports cannot be tried there before release.
+  Until skiers have sent reports, every mountain is empty and directions behave as before.
+  Quality rules (owner, 2026-11-29): a wait is dropped when the skier stood on one spot 3 minutes away from the
+  loading point, or spent a minute inside a mapped building; a lift's own station buildings are exempt (`offLimits`:
+  Stowe's gondola barn). Live: every phone counts once; 3+ phones in 15 minutes win over older reports; a report over
+  three times the middle is left out. Details in `docs/PRIVACY_DATA.md`.
+- **Group tab "Prefer lifts that fit the whole group"** (`prefs fitGroup`, on by default): `opts.group` = member count;
+  a lift with fewer seats costs the search 5 extra minutes (`SPLIT_COST`) and its step says the group would split.
+  About a third of lifts have no seat count in OpenStreetMap (`seats: 0`) and are treated as fitting.
+- **Ski pass filter** (start screen Filters, "Ski pass"): `src/passes.json` lists the app's mountains with days on Epic,
+  Ikon, Indy and Mountain Collective for the season named there, with the source of each list. Redo it each spring and
+  autumn (passes change partners): Indy and Mountain Collective from their own sites, Ikon from its site map, Epic from
+  Wikipedia plus news (epicpass.com refuses automated clients). Add new mountains' ids when a batch is built.
+
+## Motion lock (2026-12-07, issue #307)
+
+While someone skis or rides fast, a screen covers the app ("Eyes on the snow", live speed), like a car pausing its
+screen while driving. Rules in `src/motionlock.js` (tested in `tests/motionlock.test.js`, `tests/smoke/motionlock.mjs`):
+locks after 3 s at 3 m/s (about 7 mph) or more inside the map with GPS good to 30 m (6 s near a lift line, so a two-way
+gondola ride down is recognised first); never on a lift (lift detector, or 20 s of steady climbing, or a rise of 3 m+
+in the last 5 s); short rises during a run keep it locked; unlocks by itself after 3 s below 1 m/s, on leaving the map,
+or 20 s without a position. The SOS button on it opens the emergency panel above it. A passenger ticks "I'm a
+passenger" and drags the slider all the way across: off for 10 minutes. Always on, no setting (owner, 2026-12-07);
+the terms say so (TERMS_V 2026-12-07). Pocket mode (website only) stays on top of it. Not tried on a real phone.
