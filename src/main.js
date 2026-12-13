@@ -46,12 +46,36 @@ import { createErrorNotes, appKind } from './errornotes.js';
 
 const $ = (s) => document.querySelector(s);
 
+let lastTop = ''; // the status-bar colour last set (matchTopColour)
 /** Dark by default; light can be chosen in More. */
 function applyTheme(t) {
   document.documentElement.dataset.theme = t;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'light' ? '#f5f7fa' : '#030b16');
+  lastTop = '';
 }
 applyTheme((() => { try { return JSON.parse(localStorage.getItem('weski:theme')) || 'dark'; } catch { return 'dark'; } })());
+/**
+ * The colour iOS paints behind the clock and battery. Newer iOS versions can place a home-screen web app below the
+ * status bar instead of under it, and then fill the strip with this colour: it showed as a black band above the start
+ * screen (owner, 2026-12-13). Keep it matching the top of whatever is on screen: the start screen's sky, the map's
+ * sky, a full-screen page's background. Where the app is drawn under the bar, the colour is hidden anyway.
+ */
+function topColour() {
+  const dark = document.documentElement.dataset.theme !== 'light';
+  if ($('#consent') || $('#docview:not(.hidden)')) return dark ? '#010c1b' : '#f5f7fa';
+  const start = $('#start');
+  if (start && !start.classList.contains('hidden')) return '#001026';
+  const bg = S.map?.scene?.background;
+  if (bg?.getHexString) return '#' + bg.getHexString();
+  return dark ? '#030b16' : '#f5f7fa';
+}
+function matchTopColour() {
+  const c = topColour();
+  if (c === lastTop) return;
+  lastTop = c;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c);
+}
+setInterval(() => { if (!document.hidden) matchTopColour(); }, 1000);
 
 /**
  * Use the whole screen. An iPhone home-screen app with a see-through status bar reports a
@@ -720,7 +744,7 @@ function renderResortList(q) {
   if (S.listKey !== key) { S.listKey = key; S.listMax = LIST_FIRST; }
   const { rows, more } = pageRows(list, S.listMax);
   $('#resort-list').innerHTML = list.length
-    ? rows.map(({ r, d }) => `<button class="mrow ${r.id === last ? 'sel' : ''}" data-act="pick-resort" data-id="${r.id}">${thumbPic(r)}<span class="grow"><span class="nm"><b>${esc(r.name)}</b>${S.favs.has(r.id) ? '<span class="star">★</span>' : ''}${r.id === last ? '<span class="lastv">Last visited</span>' : ''}</span><small>${esc(r.region)}${near ? ` · ${away(d)}` : ''}</small>${r.available ? '' : '<em class="soon-tag">Map coming soon</em>'}</span><i>›</i></button>`).join('')
+    ? rows.map(({ r, d }) => `<button class="mrow ${r.id === last ? 'sel' : ''}" data-act="pick-resort" data-id="${r.id}">${thumbPic(r)}<span class="grow"><span class="nm"><b>${esc(r.name)}</b>${S.favs.has(r.id) ? '<span class="star">★</span>' : ''}${r.id === last ? '<span class="lastv">Last visited</span>' : ''}</span>${r.local ? `<small class="local" translate="no">${esc(r.local)}</small>` : ''}<small>${esc(r.region)}${near ? ` · ${away(d)}` : ''}</small>${r.available ? '' : '<em class="soon-tag">Map coming soon</em>'}</span><i>›</i></button>`).join('')
       + (more ? `<button class="list-more" data-act="list-more">${esc(t('Show {0} more', Math.min(more, LIST_STEP)))}</button>` : '')
     : `<p class="start-empty">${S.favOnly && !S.favs.size ? 'No favorites yet. Open a mountain and tap its star to add it here.' : S.mf.downloaded && !ctx.downloaded.size ? 'No mountains downloaded yet.' : filtered ? 'No mountain matches these filters.' : 'No mountain matches that search yet.'}</p>`;
   if (globe && !$('#start').classList.contains('focus') && !$('#start-panel').classList.contains('hidden')) requestAnimationFrame(() => layoutGlobe(true));
@@ -839,7 +863,7 @@ function resortCard(r) {
   const fav = S.favs.has(r.id);
   const photo = hasPic(r.id) ? `<div class="photo-big"><img src="/photos/${r.id}.jpg" width="768" height="360" alt="${esc(r.name)}" /><small>Made from our 3D map · © OpenStreetMap contributors</small></div>` : '';
   return `<button class="back" data-act="resort-back">‹ All mountains</button>${photo}
-    <div class="head">${photo ? '' : thumbSvg(r)}<div class="grow"><h2>${esc(r.name)}</h2><p class="region">${esc(r.region)}</p></div><button class="fav ${fav ? 'on' : ''}" data-act="fav" data-id="${r.id}">${STAR}${fav ? 'Favorite' : 'Favorite'}</button></div>
+    <div class="head">${photo ? '' : thumbSvg(r)}<div class="grow"><h2>${esc(r.name)}</h2>${r.local ? `<p class="local" translate="no">${esc(r.local)}</p>` : ''}<p class="region">${esc(r.region)}</p></div><button class="fav ${fav ? 'on' : ''}" data-act="fav" data-id="${r.id}">${STAR}${fav ? 'Favorite' : 'Favorite'}</button></div>
     ${r.available ? `<div class="facts"><div><b>${fmtVert(r.top)}</b><span>Summit</span></div><div><b>${fmtVert(r.top - r.base)}</b><span>Vertical</span></div><div><b>${r.trails}</b><span>Trails</span></div><div><b>${r.lifts}</b><span>Lifts</span></div></div>
       ${r.checked === false ? '<p class="note map-note">Trail ratings not yet checked against the resort’s own list: they come from OpenStreetMap. Signs on the mountain always win.</p>' : ''}
       ${r.coarse ? '<p class="note map-note">Lower-detail terrain for this mountain: the 3D slopes look smoother than they are.</p>' : ''}

@@ -1,0 +1,23 @@
+{
+ "_note": "English or Latin-letter names for mountains whose OpenStreetMap name is only in another script (build_index.py shows these first and the local name underneath). Usual English names where one is in use, otherwise pinyin or standard transliteration.",
+ "resort-bogovinje-municipality": "Popova Shapka",
+ "resort-hebei-10ae86": "Thaiwoo",
+ "resort-hebei-504760": "Snow Ruyi",
+ "resort-hebei-958659": "Fulong",
+ "resort-hebei-aad9d1": "Cuiyunshan Galaxy",
+ "resort-hebei-c5960e": "Jinshanling",
+ "resort-heilongjiang-c1de4b": "Yabuli Sun Mountain",
+ "resort-henan": "Songding",
+ "resort-inner-mongolia-07484f": "Mazongshan",
+ "resort-jilin-8ee1c9": "Tiandingshan",
+ "resort-khanty-mansi": "Kamenny Mys",
+ "resort-leningrad": "Zolotaya Dolina",
+ "resort-liaoning-ab0f23": "Northeast Asia (Dongbeiya)",
+ "resort-lviv": "Plai",
+ "resort-murmansk": "Bolshoy Vudyavr",
+ "resort-nizhny-novgorod": "Khabarskoye",
+ "resort-shanxi": "Datong Wanlong Baidengshan",
+ "resort-sichuan-75041c": "Xiling Snow Mountain",
+ "resort-xinjiang-uyghur-1d4e49": "Silk Road",
+ "resort-xinjiang-uyghur-6230ab": "Hemu (Jikepulin)"
+}
