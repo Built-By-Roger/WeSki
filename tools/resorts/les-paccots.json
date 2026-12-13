@@ -1,0 +1,42 @@
+{
+ "id": "les-paccots",
+ "name": "Les Paccots",
+ "region": "Fribourg, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9364494",
+ "include_ways": [
+  241958181,
+  241958182,
+  241958183,
+  327884566,
+  327884909,
+  327885373,
+  327885489,
+  327885938,
+  328463181
+ ],
+ "osm_bbox": [
+  6.9273,
+  46.5046,
+  6.9701,
+  46.525
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "294f61ad7fdee39ceb26c78317c2606ecea844d0",
+  "cc": "CH",
+  "runs": 20,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "4835",
+  "web": "https://www.les-paccots.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

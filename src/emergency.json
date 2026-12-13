@@ -752,6 +752,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "amden-arvenbuel": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "amihari-onsen": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -802,6 +806,10 @@
   },
   "appalachian-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "aprica": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "arabba": {
@@ -1298,6 +1306,14 @@
    "hours": "During operating hours",
    "source": "https://brundage.com/slope-safety/",
    "checked": "2026-11-23"
+  },
+  "brunni-haggenegg": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "brunni-holzegg-rotenflue": {
+   "country": "CH",
+   "checked": "2026-12-13"
   },
   "bryce": {
    "country": "US",
@@ -1854,6 +1870,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "filzmoos-neuberg": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "fjatervalen": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -1964,6 +1984,10 @@
   },
   "glencoe-mountain": {
    "country": "GB",
+   "checked": "2026-12-13"
+  },
+  "glungezer": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "golm": {
@@ -2540,6 +2564,10 @@
    "note": "printed on the resort 2025-26 trail map: ON-MOUNTAIN EMERGENCIES: Ski Patrol 250.439.5420",
    "checked": "2026-11-24"
   },
+  "kiental": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "killington": {
    "country": "US",
    "phone": "802-422-1243",
@@ -2630,6 +2658,10 @@
   },
   "krasnoye-ozero": {
    "country": "RU",
+   "checked": "2026-12-13"
+  },
+  "kristberg-silbertal": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "kronplatz-plan-de-corones-kronplatz-plan": {
@@ -2788,6 +2820,10 @@
    "country": "GB",
    "checked": "2026-12-13"
   },
+  "lemelette": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "lermoos-grubigstein": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -2834,6 +2870,14 @@
   },
   "les-orres": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "les-paccots": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "les-pleiades": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "les-sybelles": {
@@ -4141,6 +4185,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "saint-hilaire-du-touvet": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "saint-leger-les-melezes": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -4159,6 +4207,10 @@
   },
   "sam-hakusan-ichirino": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "san-vito-di-cadore": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "sandia-peak": {
@@ -4250,6 +4302,10 @@
    "checked": "2026-12-13"
   },
   "serre-chevalier": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "serre-eyraud": {
    "country": "FR",
    "checked": "2026-12-13"
   },
@@ -4450,6 +4506,10 @@
    "country": "DE",
    "checked": "2026-12-13"
   },
+  "skilift-oberiberg": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "skimore-oslo": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -4640,6 +4700,10 @@
   },
   "spirit-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "spitzingsee-tegernsee": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "splugen-tambo": {
@@ -5135,6 +5199,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "vals": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "varingskollen": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -5403,6 +5471,10 @@
   },
   "yuzawa-park-yuzawa-paku-suki-ba": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "zadni-telnice": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "zao-onsen": {

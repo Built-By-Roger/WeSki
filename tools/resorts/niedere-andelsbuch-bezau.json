@@ -1,0 +1,41 @@
+{
+ "id": "niedere-andelsbuch-bezau",
+ "name": "Skigebiet Niedere (Andelsbuch-Bezau)",
+ "region": "Vorarlberg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/7035169",
+ "include_ways": [
+  9195709,
+  143573395,
+  143573396,
+  337698254
+ ],
+ "osm_bbox": [
+  9.9167,
+  47.3828,
+  9.951,
+  47.4042
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4d8598fc6bfc5fe53b2017e5ba153c2c84f94f69",
+  "cc": "AT",
+  "runs": 11,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "2696",
+  "web": "https://www.bergbahnen-andelsbuch.at/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Seilbahn Bezau"
+ ],
+ "hold": "1 dead-end runs"
+}

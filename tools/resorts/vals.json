@@ -1,0 +1,37 @@
+{
+ "id": "vals",
+ "name": "Vals",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9051528",
+ "include_ways": [
+  30981570,
+  30981572,
+  30981574,
+  30981614
+ ],
+ "osm_bbox": [
+  9.0934,
+  46.5902,
+  9.1774,
+  46.6119
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "24863feade13e8e7d0bc8f9427f8bfaace8c11d5",
+  "cc": "CH",
+  "runs": 14,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1019",
+  "web": "https://www.vals.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

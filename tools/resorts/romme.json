@@ -1,0 +1,39 @@
+{
+ "id": "romme",
+ "name": "Romme",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/1227322319",
+ "include_ways": [
+  257779309,
+  257779314,
+  257779322
+ ],
+ "osm_bbox": [
+  6.5686,
+  46.0198,
+  6.5872,
+  46.0362
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "613eb2a4ee7272c0bbbb5ed7c2fba25316ef9bdb",
+  "cc": "FR",
+  "runs": 10,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "831",
+  "web": null
+ },
+ "area_name": "Romme",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 10 of 13 run pieces reachable from a lift; 3 runs no lift reaches"
+}
