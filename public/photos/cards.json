@@ -149,6 +149,16 @@
   "runs": 106,
   "lifts": 16
  },
+ "bittersweet": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 10
+ },
+ "blue-hills": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 4
+ },
  "blue-mountain-ontario": {
   "made": "2026-11-25",
   "runs": 50,
@@ -299,6 +309,11 @@
   "runs": 44,
   "lifts": 11
  },
+ "cockaigne": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 4
+ },
  "copper-mountain": {
   "made": "2026-11-25",
   "runs": 149,
@@ -363,6 +378,11 @@
   "made": "2026-11-25",
   "runs": 133,
   "lifts": 10
+ },
+ "garceau": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 3
  },
  "geto-kogen": {
   "made": "2026-11-25",
@@ -519,6 +539,11 @@
   "runs": 161,
   "lifts": 13
  },
+ "laurel-mountain": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 2
+ },
  "le-massif": {
   "made": "2026-11-25",
   "runs": 59,
@@ -593,6 +618,11 @@
   "made": "2026-11-25",
   "runs": 21,
   "lifts": 9
+ },
+ "mcintyre": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 5
  },
  "mission-ridge": {
   "made": "2026-11-25",
@@ -764,6 +794,11 @@
   "runs": 92,
   "lifts": 20
  },
+ "nub-s-nob": {
+  "made": "2026-12-13",
+  "runs": 48,
+  "lifts": 9
+ },
  "okemo": {
   "made": "2026-11-25",
   "runs": 125,
@@ -843,6 +878,11 @@
   "made": "2026-11-25",
   "runs": 103,
   "lifts": 12
+ },
+ "quechee": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 3
  },
  "ragged": {
   "made": "2026-11-25",
@@ -1083,6 +1123,11 @@
   "made": "2026-11-25",
   "runs": 182,
   "lifts": 80
+ },
+ "timber-ridge": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 9
  },
  "timberline-lodge": {
   "made": "2026-11-25",

@@ -225,7 +225,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -394,7 +394,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -478,7 +478,7 @@
   "trails": 26,
   "lifts": 6,
   "zones": true,
-  "bytes": 257312,
+  "bytes": 222709,
   "checked": false,
   "ext": [
    1694,
@@ -562,7 +562,7 @@
   "trails": 15,
   "lifts": 6,
   "zones": true,
-  "bytes": 222356,
+  "bytes": 190169,
   "checked": false,
   "ext": [
    1932,
@@ -631,6 +631,48 @@
   "ext": [
    5656,
    5628
+  ]
+ },
+ {
+  "id": "bittersweet",
+  "name": "Bittersweet",
+  "region": "Michigan, USA",
+  "tz": "America/Detroit",
+  "lat": 42.46319,
+  "lon": -85.76328,
+  "baseLat": 42.46741,
+  "baseLon": -85.76005,
+  "top": 310,
+  "base": 215,
+  "trails": 16,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 161073,
+  "checked": false,
+  "ext": [
+   1498,
+   1470
+  ]
+ },
+ {
+  "id": "blue-hills",
+  "name": "Blue Hills",
+  "region": "Massachusetts, USA",
+  "tz": "America/New_York",
+  "lat": 42.21281,
+  "lon": -71.1156,
+  "baseLat": 42.21473,
+  "baseLon": -71.11904,
+  "top": 176,
+  "base": 80,
+  "trails": 13,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 175081,
+  "checked": false,
+  "ext": [
+   1232,
+   1470
   ]
  },
  {
@@ -731,7 +773,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -773,7 +815,7 @@
   "trails": 19,
   "lifts": 4,
   "zones": false,
-  "bytes": 205813,
+  "bytes": 173446,
   "checked": false,
   "ext": [
    1638,
@@ -1088,7 +1130,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1109,7 +1151,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -1151,7 +1193,7 @@
   "trails": 11,
   "lifts": 7,
   "zones": false,
-  "bytes": 176414,
+  "bytes": 150314,
   "checked": false,
   "ext": [
    1372,
@@ -1262,6 +1304,27 @@
   "ext": [
    2660,
    2968
+  ]
+ },
+ {
+  "id": "cockaigne",
+  "name": "Cockaigne",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 42.26312,
+  "lon": -79.17442,
+  "baseLat": 42.26411,
+  "baseLon": -79.16279,
+  "top": 613,
+  "base": 480,
+  "trails": 14,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 180052,
+  "checked": false,
+  "ext": [
+   1918,
+   1904
   ]
  },
  {
@@ -1539,6 +1602,27 @@
   ]
  },
  {
+  "id": "garceau",
+  "name": "Ski Garceau",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 46.34289,
+  "lon": -74.20762,
+  "baseLat": 46.33733,
+  "baseLon": -74.21934,
+  "top": 641,
+  "base": 388,
+  "trails": 29,
+  "lifts": 3,
+  "zones": true,
+  "bytes": 241861,
+  "checked": false,
+  "ext": [
+   2226,
+   1694
+  ]
+ },
+ {
   "id": "geto-kogen",
   "name": "Geto Kogen",
   "region": "Iwate, Japan",
@@ -1657,7 +1741,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -1721,7 +1805,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -1763,7 +1847,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -1805,7 +1889,7 @@
   "trails": 21,
   "lifts": 5,
   "zones": false,
-  "bytes": 217527,
+  "bytes": 184044,
   "checked": false,
   "ext": [
    1820,
@@ -1868,7 +1952,7 @@
   "trails": 25,
   "lifts": 7,
   "zones": true,
-  "bytes": 233401,
+  "bytes": 204693,
   "checked": false,
   "ext": [
    1596,
@@ -2122,7 +2206,7 @@
   "trails": 35,
   "lifts": 8,
   "zones": false,
-  "bytes": 352722,
+  "bytes": 307168,
   "checked": false,
   "ext": [
    2184,
@@ -2192,6 +2276,27 @@
   "ext": [
    5390,
    5628
+  ]
+ },
+ {
+  "id": "laurel-mountain",
+  "name": "Laurel Mountain",
+  "region": "Pennsylvania, USA",
+  "tz": "America/New_York",
+  "lat": 40.16425,
+  "lon": -79.16502,
+  "baseLat": 40.16985,
+  "baseLon": -79.16789,
+  "top": 842,
+  "base": 611,
+  "trails": 21,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 168947,
+  "checked": false,
+  "ext": [
+   1932,
+   1568
   ]
  },
  {
@@ -2511,6 +2616,27 @@
   ]
  },
  {
+  "id": "mcintyre",
+  "name": "McIntyre",
+  "region": "New Hampshire, USA",
+  "tz": "America/New_York",
+  "lat": 43.00376,
+  "lon": -71.43873,
+  "baseLat": 43.00602,
+  "baseLon": -71.44092,
+  "top": 155,
+  "base": 107,
+  "trails": 12,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 214403,
+  "checked": false,
+  "ext": [
+   1232,
+   1190
+  ]
+ },
+ {
   "id": "mission-ridge",
   "name": "Mission Ridge",
   "region": "Washington, USA",
@@ -2587,7 +2713,7 @@
   "trails": 42,
   "lifts": 7,
   "zones": true,
-  "bytes": 400625,
+  "bytes": 356665,
   "checked": false,
   "ext": [
    2492,
@@ -2608,7 +2734,7 @@
   "trails": 25,
   "lifts": 5,
   "zones": true,
-  "bytes": 235022,
+  "bytes": 200553,
   "checked": false,
   "ext": [
    1498,
@@ -2713,7 +2839,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -2755,7 +2881,7 @@
   "trails": 32,
   "lifts": 5,
   "zones": true,
-  "bytes": 327010,
+  "bytes": 289760,
   "checked": false,
   "ext": [
    1932,
@@ -2797,7 +2923,7 @@
   "trails": 16,
   "lifts": 6,
   "zones": false,
-  "bytes": 182566,
+  "bytes": 153528,
   "checked": false,
   "ext": [
    1274,
@@ -3229,6 +3355,27 @@
   ]
  },
  {
+  "id": "nub-s-nob",
+  "name": "Nub's Nob",
+  "region": "Michigan, USA",
+  "tz": "America/Detroit",
+  "lat": 45.46699,
+  "lon": -84.90114,
+  "baseLat": 45.458,
+  "baseLon": -84.90823,
+  "top": 403,
+  "base": 280,
+  "trails": 48,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 324163,
+  "checked": false,
+  "ext": [
+   1960,
+   2660
+  ]
+ },
+ {
   "id": "okemo",
   "name": "Okemo",
   "region": "Vermont, USA",
@@ -3263,7 +3410,7 @@
   "trails": 13,
   "lifts": 4,
   "zones": true,
-  "bytes": 178715,
+  "bytes": 150565,
   "checked": false,
   "ext": [
    1456,
@@ -3284,7 +3431,7 @@
   "trails": 35,
   "lifts": 6,
   "zones": false,
-  "bytes": 348929,
+  "bytes": 304303,
   "checked": false,
   "ext": [
    1918,
@@ -3474,7 +3621,7 @@
   "trails": 33,
   "lifts": 2,
   "zones": false,
-  "bytes": 295015,
+  "bytes": 253019,
   "checked": false,
   "ext": [
    1946,
@@ -3495,7 +3642,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -3563,6 +3710,27 @@
   "ext": [
    5348,
    2982
+  ]
+ },
+ {
+  "id": "quechee",
+  "name": "Ski Quechee",
+  "region": "Vermont, USA",
+  "tz": "America/New_York",
+  "lat": 43.66363,
+  "lon": -72.44702,
+  "baseLat": 43.65723,
+  "baseLon": -72.44315,
+  "top": 377,
+  "base": 197,
+  "trails": 13,
+  "lifts": 3,
+  "zones": true,
+  "bytes": 168137,
+  "checked": false,
+  "ext": [
+   1344,
+   1750
   ]
  },
  {
@@ -3769,7 +3937,7 @@
   "trails": 25,
   "lifts": 3,
   "zones": false,
-  "bytes": 249000,
+  "bytes": 214577,
   "checked": false,
   "ext": [
    1792,
@@ -3832,7 +4000,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -4150,7 +4318,7 @@
   "trails": 35,
   "lifts": 6,
   "zones": true,
-  "bytes": 280869,
+  "bytes": 243470,
   "checked": false,
   "ext": [
    2058,
@@ -4551,7 +4719,7 @@
   "trails": 16,
   "lifts": 6,
   "zones": true,
-  "bytes": 182827,
+  "bytes": 149960,
   "checked": false,
   "ext": [
    1694,
@@ -4577,6 +4745,27 @@
   "ext": [
    16978,
    11752
+  ]
+ },
+ {
+  "id": "timber-ridge",
+  "name": "Timber Ridge",
+  "region": "Michigan, USA",
+  "tz": "America/Detroit",
+  "lat": 42.39112,
+  "lon": -85.78609,
+  "baseLat": 42.39181,
+  "baseLon": -85.78127,
+  "top": 287,
+  "base": 225,
+  "trails": 22,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 153606,
+  "checked": false,
+  "ext": [
+   1400,
+   1498
   ]
  },
  {
@@ -4699,7 +4888,7 @@
   "trails": 23,
   "lifts": 3,
   "zones": true,
-  "bytes": 283689,
+  "bytes": 254590,
   "checked": false,
   "ext": [
    1484,
@@ -4720,7 +4909,7 @@
   "trails": 19,
   "lifts": 3,
   "zones": false,
-  "bytes": 162380,
+  "bytes": 134622,
   "checked": false,
   "ext": [
    1246,
@@ -4804,7 +4993,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

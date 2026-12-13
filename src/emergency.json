@@ -252,6 +252,14 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
+  "bittersweet": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "blue-hills": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "blue-mountain-ontario": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -424,6 +432,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "cockaigne": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "copper-mountain": {
    "country": "US",
    "phone": "970-968-3311",
@@ -508,6 +520,10 @@
    "label": "Fernie Patrol / Dispatch",
    "source": "https://skimap.org/skimaps/view/41906",
    "checked": "2026-11-24"
+  },
+  "garceau": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "geto-kogen": {
    "country": "JP",
@@ -691,6 +707,10 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
+  "laurel-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "le-massif": {
    "country": "CA",
    "phone": "418-632-5876 ext. 911",
@@ -786,6 +806,10 @@
    "label": "Massanutten Ski & Bike Patrol",
    "source": "https://www.massresort.com/play/safety-message/ski-patrol/",
    "checked": "2026-11-24"
+  },
+  "mcintyre": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "mission-ridge": {
    "country": "US",
@@ -974,6 +998,10 @@
    "source": "https://skimap.org/skimaps/view/43194",
    "checked": "2026-11-23"
   },
+  "nub-s-nob": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "okemo": {
    "country": "US",
    "phone": "802-228-1498",
@@ -1082,6 +1110,10 @@
    "label": "Purgatory Ski Patrol dispatch",
    "source": "https://skimap.org/skimaps/view/48835",
    "checked": "2026-11-23"
+  },
+  "quechee": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "ragged": {
    "country": "US",
@@ -1385,6 +1417,10 @@
    ],
    "source": "https://www.valdisere.ski/en/ski-safely",
    "checked": "2026-11-23"
+  },
+  "timber-ridge": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "timberline-lodge": {
    "country": "US",
