@@ -1,0 +1,57 @@
+{
+ "id": "akakura-onsen",
+ "name": "赤倉温泉スキー場, Akakura Onsen",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937100227",
+ "include_ways": [
+  455394386,
+  455394397,
+  455394398,
+  455394399,
+  455394400,
+  455394407,
+  455394409,
+  455394424,
+  455394426,
+  455394427,
+  455394429,
+  455394430,
+  455394435,
+  455394437,
+  1307428711
+ ],
+ "osm_bbox": [
+  138.1516,
+  36.8869,
+  138.1868,
+  36.9059
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "b6c5382952620aebf1455b847b783e08c7ede07c",
+  "cc": "JP",
+  "runs": 28,
+  "lifts": 15,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "赤倉温泉スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift, Lift"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "skiresort-cerna-hora-pec",
+ "reachable": [
+  39,
+  98
+ ],
+ "auto_joins": 3,
+ "rule_joins": [
+  "Horizont (bottom) ski 140 m",
+  "Sport Formánek 1 (bottom) ski 125 m",
+  "Sport Formánek 3 (bottom) ski 134 m",
+  "Magic carpet (bottom) ski 144 m"
+ ],
+ "stuck_lift_ends": [
+  "Vlek chata Hajenka (nefunkcni) (base): not reachable: no way back",
+  "Vlek chata Hajenka (nefunkcni) (top): not reachable: no way back"
+ ],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/17566471 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Anděl, Black Mountain Express, Bönischovy Boudy, Duncan, Family Express, Formánek 2 - pojízdný pás, Hofer, Hofmanky Express, Idyla, Kladenka, Kolbenka, Kolínská bouda, Koštálka 1, Koštálka 2, Lanová dráha Portášky, Lesní hřeben, Lučiny, Magic carpet, Protěž, Rennerovka, SKiMU Park Provázek, Sagasserovy boudy, Saxner, Severka, Sport 1, Sport 2, Sport Formánek 1, Sport Formánek 3, Surface lift, Trautenberk, U Kostela 1000, U Kostela 400, U Lesa 1, U Lesa 2, Vebrovy boudy, Veronika, Vlek Modřín, Vlek chata Hajenka, chata Dakota"
+ ],
+ "seconds": 184,
+ "failed": null,
+ "built": "2026-12-13"
+}
