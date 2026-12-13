@@ -1,0 +1,24 @@
+{
+ "id": "lienz-zettersfeld",
+ "reachable": [
+  48,
+  56
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [12.772, 46.8391, 12.816, 46.8818] to [12.7162, 46.8099, 12.8218, 46.8859]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Hochstein 2, Schlossbergbahn, Taxermoos"
+ ],
+ "seconds": 128,
+ "failed": null,
+ "built": "2026-12-13"
+}

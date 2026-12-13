@@ -276,6 +276,27 @@
   ]
  },
  {
+  "id": "aillon-margeriaz",
+  "name": "Aillon-Marg\u00e9riaz",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.6353,
+  "lon": 6.03439,
+  "baseLat": 45.64255,
+  "baseLon": 6.06061,
+  "top": 1833,
+  "base": 1393,
+  "trails": 23,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 375325,
+  "checked": false,
+  "ext": [
+   3206,
+   2660
+  ]
+ },
+ {
   "id": "aizu-kogen-daikura",
   "name": "\u4f1a\u6d25\u9ad8\u539f\u3060\u3044\u304f\u3089\u30b9\u30ad\u30fc\u5834, Aizu Kogen Daikura",
   "region": "Fukushima Prefecture, Japan",
@@ -928,7 +949,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1398,7 +1419,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2344,6 +2365,28 @@
   ]
  },
  {
+  "id": "boi-taull",
+  "name": "Bo\u00ed Ta\u00fcll",
+  "region": "Lleida, Spain",
+  "tz": "Europe/Madrid",
+  "lat": 42.47683,
+  "lon": 0.88955,
+  "baseLat": 42.4782,
+  "baseLon": 0.87047,
+  "top": 2745,
+  "base": 2039,
+  "trails": 41,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 394728,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3640,
+   3878
+  ]
+ },
+ {
   "id": "bolton-valley",
   "name": "Bolton Valley",
   "region": "Vermont, USA",
@@ -2399,7 +2442,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -3024,6 +3067,28 @@
   ]
  },
  {
+  "id": "buchensteinwand-pillersee",
+  "name": "Buchensteinwand (Pillersee)",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.48408,
+  "lon": 12.58063,
+  "baseLat": 47.50075,
+  "baseLon": 12.57161,
+  "top": 1449,
+  "base": 859,
+  "trails": 18,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 544361,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3934,
+   3710
+  ]
+ },
+ {
   "id": "buck-hill",
   "name": "Buck Hill",
   "region": "Minnesota, USA",
@@ -3165,7 +3230,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3186,7 +3251,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4320,7 +4385,7 @@
   "trails": 202,
   "lifts": 102,
   "zones": true,
-  "bytes": 4519885,
+  "bytes": 4514158,
   "checked": true,
   "ext": [
    11675,
@@ -5355,6 +5420,28 @@
   ]
  },
  {
+  "id": "fageralm",
+  "name": "Fageralm",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.3385,
+  "lon": 13.53474,
+  "baseLat": 47.37765,
+  "baseLon": 13.54627,
+  "top": 1852,
+  "base": 934,
+  "trails": 17,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 586579,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2576,
+   5320
+  ]
+ },
+ {
   "id": "fairmont-hot-springs",
   "name": "Fairmont Hot Springs",
   "region": "British Columbia, Canada",
@@ -6355,7 +6442,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -6698,7 +6785,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -7106,7 +7193,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -11768,7 +11855,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -14129,6 +14216,28 @@
   ]
  },
  {
+  "id": "patscherkofel",
+  "name": "Patscherkofel Ski",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.21025,
+  "lon": 11.45219,
+  "baseLat": 47.22207,
+  "baseLon": 11.42675,
+  "top": 1964,
+  "base": 1007,
+  "trails": 10,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 591834,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4004,
+   3318
+  ]
+ },
+ {
   "id": "paul-bunyan",
   "name": "Paul Bunyan",
   "region": "Wisconsin, USA",
@@ -14341,6 +14450,28 @@
   "ext": [
    1708,
    1666
+  ]
+ },
+ {
+  "id": "piancavallo",
+  "name": "Piancavallo",
+  "region": "Pordenone, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.11445,
+  "lon": 12.49173,
+  "baseLat": 46.10493,
+  "baseLon": 12.51097,
+  "top": 1811,
+  "base": 1266,
+  "trails": 22,
+  "lifts": 12,
+  "zones": false,
+  "bytes": 442703,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2870,
+   2940
   ]
  },
  {
@@ -14570,7 +14701,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -16872,7 +17003,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -21163,7 +21294,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

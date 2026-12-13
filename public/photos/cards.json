@@ -64,6 +64,11 @@
   "runs": 14,
   "lifts": 3
  },
+ "aillon-margeriaz": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 10
+ },
  "aizu-kogen-daikura": {
   "made": "2026-12-13",
   "runs": 13,
@@ -549,6 +554,11 @@
   "runs": 105,
   "lifts": 11
  },
+ "boi-taull": {
+  "made": "2026-12-13",
+  "runs": 41,
+  "lifts": 9
+ },
  "bolton-valley": {
   "made": "2026-11-25",
   "runs": 79,
@@ -708,6 +718,11 @@
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 7
+ },
+ "buchensteinwand-pillersee": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 8
  },
  "buck-hill": {
   "made": "2026-12-13",
@@ -1253,6 +1268,11 @@
   "made": "2026-12-13",
   "runs": 16,
   "lifts": 5
+ },
+ "fageralm": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 6
  },
  "fairmont-hot-springs": {
   "made": "2026-12-13",
@@ -3304,6 +3324,11 @@
   "runs": 36,
   "lifts": 11
  },
+ "patscherkofel": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 6
+ },
  "paul-bunyan": {
   "made": "2026-12-13",
   "runs": 9,
@@ -3353,6 +3378,11 @@
   "made": "2026-12-13",
   "runs": 16,
   "lifts": 2
+ },
+ "piancavallo": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 12
  },
  "pico-mountain": {
   "made": "2026-11-25",
