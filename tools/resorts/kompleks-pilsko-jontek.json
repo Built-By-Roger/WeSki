@@ -1,0 +1,43 @@
+{
+ "id": "kompleks-pilsko-jontek",
+ "name": "Kompleks Pilsko-Jontek",
+ "region": "Silesian Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "way/695832451",
+ "include_ways": [
+  148940326,
+  148940327,
+  148940329,
+  148940330,
+  148940331,
+  148940332,
+  668509438,
+  668509439
+ ],
+ "osm_bbox": [
+  19.3111,
+  49.5317,
+  19.352,
+  49.5626
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c2efaa85c65b61e420ad763f405b3e66c8256cb8",
+  "cc": "PL",
+  "runs": 17,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "12624",
+  "web": "https://pilsko.org/"
+ },
+ "area_name": "Kompleks Pilsko-Jontek",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

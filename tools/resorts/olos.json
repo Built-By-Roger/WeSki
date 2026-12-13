@@ -1,0 +1,40 @@
+{
+ "id": "olos",
+ "name": "Olos",
+ "region": "Lapland, Finland",
+ "tz": "Europe/Helsinki",
+ "auto": true,
+ "area_osm": "relation/13877535",
+ "include_ways": [
+  23443931,
+  23443932,
+  263351212,
+  421669883,
+  1493943395
+ ],
+ "osm_bbox": [
+  23.7962,
+  67.9211,
+  23.8276,
+  67.9349
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "e3ac0b08bd5f95e93ff7b05b682d0062420db2fc",
+  "cc": "FI",
+  "runs": 31,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "14542",
+  "web": "https://www.laplandhotels.com/en/ski-resorts/olos-ski-resort"
+ },
+ "area_name": "Olos Ski Resort",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
