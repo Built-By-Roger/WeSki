@@ -1,0 +1,37 @@
+{
+ "id": "runal-pera-trun",
+ "name": "Runal Péra Trun",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1162567956",
+ "include_ways": [
+  347002669
+ ],
+ "osm_bbox": [
+  8.9574,
+  46.7346,
+  8.975,
+  46.7437
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "55ace2c1de2c40cb69b6cd0fb476d9d82dbec452",
+  "cc": "CH",
+  "runs": 11,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://runalpera.ch/de/"
+ },
+ "area_name": "Runal Péra Trun",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}
