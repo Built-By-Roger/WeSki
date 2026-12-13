@@ -3776,7 +3776,7 @@
  },
  {
   "id": "bugnenets-savagnieres",
-  "name": "Bugnenets-Savagni\u00e8res",
+  "name": "Bugnenets-Savagnières",
   "region": "Neuchatel, Switzerland",
   "tz": "Europe/Zurich",
   "lat": 47.12573,
@@ -4594,7 +4594,7 @@
  },
  {
   "id": "certov-javorniky",
-  "name": "Ski \u010certov Javorn\u00edky",
+  "name": "Ski Čertov Javorníky",
   "region": "Trenciansky kraj, Slovakia",
   "tz": "Europe/Bratislava",
   "lat": 49.27247,
@@ -6422,7 +6422,7 @@
  {
   "id": "engstingen",
   "name": "Engstingen",
-  "region": "Baden-W\u00fcrttemberg, Germany",
+  "region": "Baden-Württemberg, Germany",
   "tz": "Europe/Berlin",
   "lat": 48.38627,
   "lon": 9.31927,
@@ -7140,8 +7140,8 @@
  },
  {
   "id": "formigueres",
-  "name": "Formigu\u00e8res",
-  "region": "Pyr\u00e9n\u00e9es-Orientales, France",
+  "name": "Formiguères",
+  "region": "Pyrénées-Orientales, France",
   "tz": "Europe/Paris",
   "lat": 42.62793,
   "lon": 2.03218,
@@ -7358,7 +7358,7 @@
  },
  {
   "id": "fussener-jochle-gran",
-  "name": "F\u00fcssener J\u00f6chle-Gr\u00e4n",
+  "name": "Füssener Jöchle-Grän",
   "region": "Tyrol, Austria",
   "tz": "Europe/Vienna",
   "lat": 47.51503,
@@ -8224,7 +8224,7 @@
  },
  {
   "id": "greolieres-les-neiges",
-  "name": "Gr\u00e9oli\u00e8res-Les-Neiges",
+  "name": "Gréolières-Les-Neiges",
   "region": "Alpes-Maritimes, France",
   "tz": "Europe/Paris",
   "lat": 43.81793,
@@ -10979,7 +10979,7 @@
  },
  {
   "id": "kasberg-grunau-almtal",
-  "name": "Kasberg Gr\u00fcnau - Almtal",
+  "name": "Kasberg Grünau - Almtal",
   "region": "Upper Austria, Austria",
   "tz": "Europe/Vienna",
   "lat": 47.80605,
@@ -12435,7 +12435,7 @@
  },
  {
   "id": "lackenhof-otscher",
-  "name": "Lackenhof - \u00d6tscher",
+  "name": "Lackenhof - Ötscher",
   "region": "Lower Austria, Austria",
   "tz": "Europe/Vienna",
   "lat": 47.85623,
@@ -13737,7 +13737,7 @@
  {
   "id": "lus-la-jarjatte",
   "name": "Lus la Jarjatte",
-  "region": "Dr\u00f4me, France",
+  "region": "Drôme, France",
   "tz": "Europe/Paris",
   "lat": 44.66969,
   "lon": 5.78338,
@@ -16462,7 +16462,7 @@
  },
  {
   "id": "nagyvillam-sipalya-visegrad",
-  "name": "Nagyvill\u00e1m S\u00edp\u00e1lya Visegr\u00e1d",
+  "name": "Nagyvillám Sípálya Visegrád",
   "region": "Pest, HU",
   "tz": "Europe/Budapest",
   "lat": 47.79495,
@@ -16680,7 +16680,7 @@
  },
  {
   "id": "nayoro-piyashiri",
-  "name": "\u30d4\u30e4\u30b7\u30ea\u30b9\u30ad\u30fc\u5834, Nayoro Piyashiri",
+  "name": "ピヤシリスキー場, Nayoro Piyashiri",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 44.41535,
@@ -19605,7 +19605,7 @@
  },
  {
   "id": "resort-hebei-b2201b",
-  "name": "\u6d9e\u6e90\u4e03\u5c71\u6ed1\u96ea\u573a",
+  "name": "Laiyuan Qishan Ski Resort",
   "region": "Hebei, China",
   "tz": "Asia/Shanghai",
   "lat": 39.32922,
@@ -19623,7 +19623,8 @@
   "ext": [
    2086,
    1834
-  ]
+  ],
+  "local": "涞源七山滑雪场"
  },
  {
   "id": "resort-hebei-c5960e",
@@ -20669,7 +20670,7 @@
  },
  {
   "id": "sachty",
-  "name": "Ski \u0160achty",
+  "name": "Ski Šachty",
   "region": "Liberec, Czechia",
   "tz": "Europe/Prague",
   "lat": 50.69468,
@@ -20798,7 +20799,7 @@
  },
  {
   "id": "saint-gree-di-viola",
-  "name": "Saint Gr\u00e9e di Viola",
+  "name": "Saint Grée di Viola",
   "region": "Cuneo, Italy",
   "tz": "Europe/Rome",
   "lat": 44.25724,
@@ -22642,8 +22643,8 @@
  },
  {
   "id": "skiareal-olesnice-v-orlickych-horach",
-  "name": "Skiare\u00e1l Ole\u0161nice v Orlick\u00fdch hor\u00e1ch",
-  "region": "Hradec Kr\u00e1lov\u00e9, Czechia",
+  "name": "Skiareál Olešnice v Orlických horách",
+  "region": "Hradec Králové, Czechia",
   "tz": "Europe/Prague",
   "lat": 50.35869,
   "lon": 16.30908,
@@ -23677,8 +23678,8 @@
  },
  {
   "id": "sonnenbuhl",
-  "name": "Sonnenb\u00fchl",
-  "region": "Baden-W\u00fcrttemberg, Germany",
+  "name": "Sonnenbühl",
+  "region": "Baden-Württemberg, Germany",
   "tz": "Europe/Berlin",
   "lat": 48.40532,
   "lon": 9.1733,
@@ -24737,8 +24738,8 @@
  },
  {
   "id": "sunnmrsalpane-skiarena-fjellseter",
-  "name": "Sunnm\u00f8rsalpane Skiarena Fjellseter",
-  "region": "M\u00f8re and Romsdal, Norway",
+  "name": "Sunnmørsalpane Skiarena Fjellseter",
+  "region": "Møre and Romsdal, Norway",
   "tz": "Europe/Oslo",
   "lat": 62.34567,
   "lon": 6.73713,
@@ -24822,7 +24823,7 @@
  },
  {
   "id": "superbagneres",
-  "name": "Superbagn\u00e8res",
+  "name": "Superbagnères",
   "region": "Haute-Garonne, France",
   "tz": "Europe/Paris",
   "lat": 42.76397,
@@ -27534,7 +27535,7 @@
  {
   "id": "wintersport-arena-holzelfingen",
   "name": "Wintersport Arena Holzelfingen",
-  "region": "Baden-W\u00fcrttemberg, Germany",
+  "region": "Baden-Württemberg, Germany",
   "tz": "Europe/Berlin",
   "lat": 48.42234,
   "lon": 9.29635,
@@ -27923,8 +27924,8 @@
  },
  {
   "id": "zacler-arrakis",
-  "name": "\u017dacl\u00e9\u0159 - Arrakis",
-  "region": "Hradec Kr\u00e1lov\u00e9, Czechia",
+  "name": "Žacléř - Arrakis",
+  "region": "Hradec Králové, Czechia",
   "tz": "Europe/Prague",
   "lat": 50.6425,
   "lon": 15.88644,
@@ -28098,7 +28099,7 @@
  },
  {
   "id": "zoblen-schattwald",
-  "name": "Z\u00f6blen-Schattwald",
+  "name": "Zöblen-Schattwald",
   "region": "Tyrol, Austria",
   "tz": "Europe/Vienna",
   "lat": 47.50714,
@@ -28120,7 +28121,7 @@
  },
  {
   "id": "zoncolan-concolan",
-  "name": "Zoncolan, \u00c7oncolan",
+  "name": "Zoncolan, Çoncolan",
   "region": "Udine, Italy",
   "tz": "Europe/Rome",
   "lat": 46.49048,
