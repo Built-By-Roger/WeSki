@@ -14,7 +14,19 @@ seconds; its loudness is set for social apps (-14 LUFS). A light grade adds a li
 import json, os, subprocess, sys
 
 R = json.load(open(sys.argv[1]))
-FPS = 30
+FPS = int(os.environ.get('PROMO_FPS', 60))   # the finished video: 60 fps, so titles and the phone move smoothly
+
+
+def src_fps(d):
+    """The frame rate a folder of frames was drawn at: fps.txt (text.mjs, phone.mjs, card.mjs), shot.json (fly.mjs), else 30."""
+    try:
+        return float(open(os.path.join(d, 'fps.txt')).read())
+    except OSError:
+        pass
+    try:
+        return float(json.load(open(os.path.join(d, 'shot.json'))).get('fps', 30))
+    except (OSError, ValueError):
+        return 30.0
 BLUR = ',gblur=sigma=14,eq=brightness=-0.10:saturation=1.1'   # a soft, darker backdrop behind a phone
 DIM = ',eq=brightness=-0.09:saturation=0.92'   # a calmer, darker picture under longer text
 inputs, chains = [], []
@@ -31,22 +43,23 @@ for i, c in enumerate(R['clips']):
     ext = os.path.splitext(fs[0])[1]
     start = int(c.get('from', 0))
     speed = float(c.get('speed', 1))
-    need = int(round(float(c['secs']) * FPS * speed))
-    secs = need / (FPS * speed)  # real length after rounding to frames
+    cf = src_fps(c['src'])
+    need = int(round(float(c['secs']) * cf * speed))
+    secs = round(need / (cf * speed) * FPS) / FPS  # real length after rounding to frames
     if start + need > len(fs):
         start = max(0, len(fs) - need)
-    inputs += ['-framerate', str(FPS * speed), '-start_number', str(start), '-i', os.path.join(c['src'], '%04d' + ext)]
+    inputs += ['-framerate', str(cf * speed), '-start_number', str(start), '-i', os.path.join(c['src'], '%04d' + ext)]
     n = i
-    chains.append(f"[{n}:v]trim=end_frame={need},setpts=PTS-STARTPTS,fps={FPS},scale=1080:1920,setsar=1{BLUR if c.get('blur') else ''}{DIM if c.get('dim') else ''},format=yuv420p[c{i}]")
+    chains.append(f"[{n}:v]trim=end_frame={need},setpts=PTS-STARTPTS,fps={FPS},settb=1/{FPS},scale=1080:1920,setsar=1{BLUR if c.get('blur') else ''}{DIM if c.get('dim') else ''},format=yuv420p[c{i}]")
     if cur is None:
         cur, total = f"c{i}", secs
         continue
     xf = float(c.get('xf', 0))
     if xf > 0:
-        chains.append(f"[{cur}]settb=AVTB[p{i}];[c{i}]settb=AVTB[q{i}];[p{i}][q{i}]xfade=transition={c.get('t', 'fade')}:duration={xf}:offset={total - xf:.3f}[j{i}]")
+        chains.append(f"[{cur}][c{i}]xfade=transition={c.get('t', 'fade')}:duration={xf}:offset={total - xf:.4f},fps={FPS},settb=1/{FPS}[j{i}]")
         total += secs - xf
     else:
-        chains.append(f"[{cur}][c{i}]concat=n=2:v=1:a=0[j{i}]")
+        chains.append(f"[{cur}][c{i}]concat=n=2:v=1:a=0,settb=1/{FPS}[j{i}]")
         total += secs
     cur = f"j{i}"
 
@@ -54,13 +67,19 @@ if R.get('grade', True):
     chains.append(f"[{cur}]eq=contrast=1.05:saturation=1.08,vignette=angle=0.35[g]")
     cur = 'g'
 nclips = len(R['clips'])
+# every layer on the same clock as the picture (whole frames of 1/FPS s): a title at a time between two frames, or
+# timestamps rounded differently on the two inputs, made a 30 fps title repeat every third frame (it looked jerky)
+chains.append(f"[{cur}]fps={FPS},settb=1/{FPS}[base]")
+cur = 'base'
 for k, t in enumerate((R.get('texts', []) + R.get('layers', []))):
-    inputs += ['-framerate', str(FPS), '-i', os.path.join(t['src'], '%04d.png')]
+    lf = src_fps(t['src'])
+    inputs += ['-framerate', str(lf), '-i', os.path.join(t['src'], '%04d.png')]
     n = nclips + k
-    chains.append(f"[{n}:v]format=rgba,setpts=PTS-STARTPTS+{float(t['at']):.3f}/TB[t{k}]")
+    chains.append(f"[{n}:v]format=rgba,fps={FPS},settb=1/{FPS},setpts=PTS-STARTPTS+{round(float(t['at']) * FPS)}[t{k}]")
     chains.append(f"[{cur}][t{k}]overlay=0:0:eof_action=pass:format=auto[o{k}]")
     cur = f"o{k}"
-chains.append(f"[{cur}]format=yuv420p[v]")
+# phones read video as BT.709: convert from the BT.601 used while mixing, and say so in the file (else colours dull)
+chains.append(f"[{cur}]format=yuv420p,scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv[v]")
 
 music = R['music']
 ms, fade = float(R.get('music_start', 0)), float(R.get('fade', 1.2))
@@ -77,6 +96,15 @@ if isinstance(music, list):
         chains.append(f"[{acur}][m{k}]acrossfade=d={mxf}:c1=qsin:c2=qsin[mx{k}]")
         acur = f'mx{k}'
     src = f'[{acur}]'
+elif music.endswith('store-30s.m4a'):
+    # the owner replaced the store track with their 80 s flyover track (2026-12-12): fitted to this video, ending kept
+    import tempfile
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from fitmusic import fit
+    fitted = os.path.join(tempfile.mkdtemp(), 'music.wav')
+    fit(round(total, 3), fitted)
+    inputs += ['-i', fitted]
+    src, fade = f'[{an}:a]', 0.05
 else:
     inputs += ['-ss', str(ms), '-i', music]
     src = f'[{an}:a]'
@@ -86,6 +114,6 @@ out = R['out']
 os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
 cmd = ['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(chains), '-map', '[v]', '-map', '[a]',
        '-t', f'{total:.3f}', '-r', str(FPS), '-c:v', 'libx264', '-profile:v', 'high', '-crf', '18', '-preset', 'slow',
-       '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ac', '2', '-movflags', '+faststart', out]
+       '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '192k', '-ac', '2', '-movflags', '+faststart', out]
 subprocess.run(cmd, check=True)
 print(f'{out}: {total:.2f} s')

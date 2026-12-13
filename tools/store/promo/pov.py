@@ -23,8 +23,8 @@ def clip(s):
 jobs, layers = [], []
 def text(n, *x): jobs.append(['node', 'tools/store/promo/text.mjs', '--out', f'{L}/{a.tag}-{n}', *x]); return f'{L}/{a.tag}-{n}'
 def phone(n, *x): jobs.append(['node', 'tools/store/promo/phone.mjs', '--out', f'{L}/{a.tag}-{n}', *x]); return f'{L}/{a.tag}-{n}'
-layers.append({'src': text('l1', '--secs', '3.75', '--style', 'line', '--pos', '36%', '--text', a.line[0]), 'at': 0.1})
-layers.append({'src': text('l2', '--secs', '3.75', '--style', 'line', '--pos', '36%', '--text', a.line[1], '--hold'), 'at': round(2 * BAR + 0.05, 3)})
+layers.append({'src': text('l1', '--secs', '3.75', '--style', 'line', '--pos', 'top', '--text', a.line[0]), 'at': 0.1})
+layers.append({'src': text('l2', '--secs', '3.75', '--style', 'line', '--pos', 'top', '--text', a.line[1], '--hold'), 'at': round(2 * BAR + 0.05, 3)})
 for k, sc in enumerate(a.screen[:2]):
     name, kick, title = sc.split('|')
     t0 = 4 * BAR if k == 0 else 6 * BAR - 0.25

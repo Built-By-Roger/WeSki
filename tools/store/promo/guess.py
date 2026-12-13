@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-""""Guess the mountain": a slow flyover with no name while the store track builds, three choices, "comment your guess",
-a 3-2-1, then the name and numbers land on the drop, then the end card (about 19 s).
+""""Guess the mountain": a slow flyover with no name, three choices, "comment your guess", then "find the answer on our
+story" and the end card (about 19 s). The video never names the mountain (owner, 2026-12-12: people comment and go to
+the profile for the answer). A second, short video is the answer for the Story: the name and numbers over the
+flyover, then the end card (about 9 s).
 
   PROMO=<scratch promo dir> python3 tools/store/promo/guess.py <id> <clip dir (fly.mjs --no-text, 16 s)> "Wrong 1" "Wrong 2" [--answer B]
 
@@ -38,18 +40,23 @@ def text(n, *a):
 
 
 lay = [(text('hook', '--secs', '3.6', '--style', 'punch', '--text', 'Guess the *mountain*'), 0.2),
-       (text('opts', '--secs', '3.8', '--style', 'kicker', '--pos', '30%', '--kick', 'IS IT…', '--text', 'A, B or C?',
+       (text('opts', '--secs', '7.6', '--style', 'kicker', '--pos', 'top', '--kick', 'IS IT…', '--text', 'A, B or C?',
              '--sub', '<span style="font-size:31px;line-height:1.45">' + '<br>'.join(f'<b style="color:#3ee6c4">{k}</b>&nbsp; {o}' for k, o in zip('ABC', opts)) + '</span>'), 2 * BAR),
-       (text('comment', '--secs', '2.0', '--style', 'punch', '--text', 'Comment your *guess*'), 4 * BAR)]
-for k, n in enumerate('321'):
-    lay.append((text(f'n{n}', '--secs', '0.64', '--style', 'big', '--pos', '30%', '--text', n, '--hold'), 9.69 + k * 0.642))
-lay.append((text('reveal', '--secs', f'{2 * BAR + 0.2:.2f}', '--style', 'reveal', '--pos', '24%', '--kick', "IT'S", '--text', name, '--sub', region, '--chips', chips, '--hold'), DROP - 0.1))
+       (text('comment', '--secs', '3.75', '--style', 'punch', '--pos', 'low', '--text', 'Comment your *guess*'), 4 * BAR),
+       (text('story', '--secs', f'{2 * BAR - 0.25:.2f}', '--style', 'punch', '--text', 'Find the answer\non our *story*'), DROP - 0.1)]  # gone before the end card
+ans_lay = [(text('reveal', '--secs', '5.6', '--style', 'reveal', '--pos', 'top', '--kick', 'THE ANSWER IS', '--text', name, '--sub', region, '--chips', chips, '--hold'), 0.3)]
 for j in jobs:
     if j.wait():
         sys.exit('title failed')
+card = f'{S}/seg/card-launch-4b'
 recipe = {'out': f'{S}/out/Guess the mountain - {name}.mp4', 'music': 'design/promo/music/store-30s.m4a', 'fade': 1.0,
-          'clips': [{'src': clip, 'secs': DROP + 2 * BAR}, {'src': f'{S}/seg/card-launch-4b', 'secs': 4.0, 'xf': 0.3}],
+          'clips': [{'src': clip, 'secs': DROP + 2 * BAR}, {'src': card, 'secs': 4.0, 'xf': 0.3}],
           'layers': [{'src': s, 'at': round(t, 3)} for s, t in lay]}
-rp = f'{L}/recipe.json'
-json.dump(recipe, open(rp, 'w'), indent=1)
-subprocess.run([sys.executable, f'{here}/montage.py', rp], check=True)
+answer = {'out': f'{S}/out/Guess the mountain - {name} - answer (Story).mp4', 'music': 'design/promo/music/store-30s.m4a', 'fade': 1.0,
+          'clips': [{'src': clip, 'from': 150, 'secs': 6.2}, {'src': card, 'secs': 3.2, 'xf': 0.3}],
+          'layers': [{'src': s, 'at': round(t, 3)} for s, t in ans_lay]}
+for k, r in (('recipe', recipe), ('answer', answer)):
+    rp = f'{L}/{k}.json'
+    json.dump(r, open(rp, 'w'), indent=1)
+    subprocess.run([sys.executable, f'{here}/montage.py', rp], check=True)
+

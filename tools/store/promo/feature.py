@@ -23,7 +23,7 @@ per = mid / len(o.screen)
 jobs, layers = [], []
 def text(n, *x): jobs.append(['node', f'{here}/text.mjs', '--out', f'{L}/{n}', *x]); return f'{L}/{n}'
 def phone(n, *x): jobs.append(['node', f'{here}/phone.mjs', '--out', f'{L}/{n}', *x]); return f'{L}/{n}'
-layers.append({'src': text('hook', '--secs', f'{HOOK - 0.1:.2f}', '--style', 'punch', '--pos', '30%', '--text', o.hook), 'at': 0.05})
+layers.append({'src': text('hook', '--secs', f'{HOOK - 0.1:.2f}', '--style', 'punch', '--pos', 'top', '--text', o.hook), 'at': 0.05})
 for k, sc in enumerate(o.screen):
     name, kick, title, sub, *z = sc.split('|') + ['']
     t = HOOK - XF + k * per - (0.35 if k else 0)          # the next phone comes in while the last one leaves

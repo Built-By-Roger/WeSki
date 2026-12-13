@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// A phone showing one of the app's real screens, moving on a see-through layer (PNG frames, 1080 x 1920, 30 fps)
+// A phone showing one of the app's real screens, moving on a see-through layer (PNG frames, 1080 x 1920, 60 fps; PROMO_FPS changes it)
 // for montage.py to lay over a (blurred) flyover. The screens are the raw store pictures (design/store/.raw/iphone,
 // made by tools/store/shots.mjs --raw), never mock-ups.
 //
@@ -17,10 +17,15 @@ import { join } from 'node:path';
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args[i + 1]; };
 const SCREEN = opt('--screen'), OUT = opt('--out'), SECS = +opt('--secs', '3.8'), ENTER = opt('--enter', 'up');
-const SIZE = +opt('--size', '0.74'), Y = +opt('--y', '0.56'), TILT = +opt('--tilt', '8'), EXIT = args.includes('--exit');
+// kept inside what TikTok, Reels and Shorts leave visible: below the title band (27% down) and above the caption and
+// username area (bottom 22%); a bigger or lower phone is shrunk and moved to fit
+const SAFE_TOP = 0.27, SAFE_BOT = 0.78;
+let SIZE = Math.min(+opt('--size', '0.74'), SAFE_BOT - SAFE_TOP), Y = +opt('--y', '0.56');
+Y = Math.min(Math.max(Y, SAFE_TOP + SIZE / 2), SAFE_BOT - SIZE / 2);
+const TILT = +opt('--tilt', '8'), EXIT = args.includes('--exit');
 const ZOOM = opt('--zoom', ''), ZAT = +opt('--zoom-at', '1.2');
 if (!SCREEN || !OUT) { console.error('usage: phone.mjs --screen <png> --out <dir> [...]'); process.exit(1); }
-const FPS = 30, FRAMES = Math.round(SECS * FPS);
+const FPS = +(process.env.PROMO_FPS || 60), FRAMES = Math.round(SECS * FPS);  // 60 fps: smooth motion (the flyovers are 30 and are shown twice each)
 const img = `data:image/${SCREEN.endsWith('.png') ? 'png' : 'jpeg'};base64,${readFileSync(SCREEN).toString('base64')}`;
 const H = 960 * SIZE, W = H * (1320 / 2868) + 18;          // the screen's own shape plus the bezel
 const [fx, fy, zs] = ZOOM ? ZOOM.split(',').map(Number) : [0.5, 0.5, 1];
@@ -49,7 +54,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
   await page.setContent(html);
   await page.waitForFunction(() => document.querySelector('img').complete);
-  rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
+  rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true }); writeFileSync(join(OUT, 'fps.txt'), String(FPS));
   for (let f = 0; f < FRAMES; f++) {
     await page.evaluate((ms) => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = ms; } }, (f / FPS) * 1000);
     writeFileSync(join(OUT, `${String(f).padStart(4, '0')}.png`), await page.screenshot({ type: 'png', omitBackground: true }));

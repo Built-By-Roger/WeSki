@@ -25,7 +25,9 @@ const id = args.find((a) => !a.startsWith('--'));
 if (!id) { console.error('usage: fly.mjs <id> --shot orbit|push|reveal|arc|rise|drift [...]'); process.exit(1); }
 const OUT = opt('--out', `design/store/.promo/${id}-${SHOT}`);
 let PORT = +opt('--port', '5330');
-const FPS = 30, W = 540, H = 960, SCALE = 2, FRAMES = Math.round(SECS * FPS);
+// --size WxH (CSS pixels, drawn at twice that) for other shapes, e.g. the App Store header 1920x823 -> 3840 x 1646
+const [W, H] = opt('--size', '540x960').split('x').map(Number);
+const FPS = 30, SCALE = 2, FRAMES = Math.round(SECS * FPS);
 
 // ---------------------------------------------------------------- the numbers (as on the owner's videos)
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
@@ -147,7 +149,7 @@ function overlay({ n, tag, caption, notext }) {
     <div class="chips">${n.chips.map(([v, l]) => `<div class="chip"><b>${v}</b><span>${l}</span></div>`).join('')}</div>${cap ? `<div class="cap low">${cap}</div>` : ''}`;
   document.body.appendChild(el);
   const h1 = el.querySelector('h1');
-  if (h1) for (let s = 64; s > 30 && h1.scrollWidth > 500; s -= 2) h1.style.fontSize = `${s - 2}px`;
+  if (h1) for (let s = 64; s > 30 && h1.scrollWidth > 400; s -= 2) h1.style.fontSize = `${s - 2}px`;
   return document.fonts.ready.then(() => true);
 }
 
@@ -167,19 +169,19 @@ html.promo-shot #map::before { content: ''; position: absolute; inset: 0 0 auto 
 html.promo-shot #map::after { content: ''; position: absolute; inset: auto 0 0 0; height: 30%; z-index: 2; pointer-events: none;
   background: linear-gradient(0deg, rgba(3, 11, 22, .7), rgba(3, 11, 22, 0)); }
 #promo-overlay { position: fixed; inset: 0; pointer-events: none; color: #fff; font-family: 'Montserrat Variable', 'Nunito Sans Variable', system-ui, sans-serif; z-index: 10; }
-#promo-overlay .head { position: absolute; top: 74px; left: 0; right: 0; text-align: center; animation: pin .9s cubic-bezier(.2,.7,.2,1) .15s both; }
+#promo-overlay .head { position: absolute; top: 128px; left: 0; right: 0; text-align: center; animation: pin .9s cubic-bezier(.2,.7,.2,1) .15s both; }
 #promo-overlay .tag { margin: 0 0 8px; font-size: 15px; font-weight: 800; letter-spacing: 3px; color: #3ee6c4; }
 #promo-overlay h1 { margin: 0; font: 400 64px/1.04 'Bowlby One', sans-serif; letter-spacing: .5px; text-shadow: 0 3px 14px rgba(0,0,0,.55); white-space: nowrap; }
 #promo-overlay .reg { margin: 8px 0 0; font-size: 17px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; color: #dfe9f3; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
 #promo-overlay .chips { position: absolute; left: 0; right: 0; top: 68.5%; display: flex; justify-content: center; gap: 12px; }
-#promo-overlay .chip { min-width: 112px; padding: 10px 14px 9px; border-radius: 16px; text-align: center; background: rgba(4, 20, 36, .78);
+#promo-overlay .chip { min-width: 104px; padding: 10px 12px 9px; border-radius: 16px; text-align: center; background: rgba(4, 20, 36, .78);
   border: 2px solid rgba(62, 230, 196, .75); box-shadow: 0 6px 20px rgba(0,0,0,.35); animation: pop .7s cubic-bezier(.2,.8,.25,1.2) both; }
 #promo-overlay .chip:nth-child(1) { animation-delay: .7s; } #promo-overlay .chip:nth-child(2) { animation-delay: .85s; } #promo-overlay .chip:nth-child(3) { animation-delay: 1s; }
 #promo-overlay .chip b { display: block; font-size: 32px; font-weight: 900; line-height: 1; }
 #promo-overlay .chip span { display: block; margin-top: 5px; font-size: 11.5px; font-weight: 800; letter-spacing: 1.6px; color: #3ee6c4; }
-#promo-overlay .cap { position: absolute; left: 24px; right: 24px; top: 90px; text-align: center; font: 400 44px/1.12 'Bowlby One', sans-serif;
+#promo-overlay .cap { position: absolute; left: 70px; right: 70px; top: 128px; text-align: center; font: 400 44px/1.12 'Bowlby One', sans-serif;
   text-shadow: 0 3px 14px rgba(0,0,0,.6); animation: pin .9s cubic-bezier(.2,.7,.2,1) .2s both; }
-#promo-overlay .cap.low { top: auto; bottom: 120px; font-size: 34px; animation-delay: 1.6s; }
+#promo-overlay .cap.low { top: auto; bottom: 240px; font-size: 34px; animation-delay: 1.6s; }
 #promo-overlay em { font-style: normal; color: #3ee6c4; }
 @keyframes pin { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: translateY(18px) scale(.86); } to { opacity: 1; transform: none; } }

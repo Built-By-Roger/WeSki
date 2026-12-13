@@ -42,7 +42,11 @@ def lower(i):
     out = f'{lay}/low-{i}'
     if i in names:
         n = names[i]; out += '-' + re.sub(r'[^a-z0-9]+', '-', n.lower())
-    if not os.path.exists(out + '/0057.png'):
+    try:   # reuse a name bar drawn earlier only at today's frame rate
+        same = open(out + '/fps.txt').read().strip() == os.environ.get('PROMO_FPS', '60')
+    except OSError:
+        same = False
+    if not same:
         text(os.path.basename(out), '--secs', '1.95', '--style', 'lower', '--text', n, '--sub', (R.get('region') or '').split(',')[0].strip(), '--hold')
     return out
 
@@ -58,14 +62,14 @@ if a.teaser:
 for k, i in enumerate(pre):
     secs = (DROP - (len(pre) - 1) * 2 * BAR) if k == len(pre) - 1 else 2 * BAR
     clips.append({'src': clip(i, True, secs), 'secs': secs}); t += secs
-layers.append({'src': text(f'reel-{slug}-t', '--secs', f'{(2 * BAR - 0.35) if a.teaser else 2 * BAR * 1.6:.2f}', '--style', 'kicker', '--pos', '36%', '--kick', a.kick, '--text', a.title), 'at': 0.2})
+layers.append({'src': text(f'reel-{slug}-t', '--secs', f'{(2 * BAR - 0.35) if a.teaser else 2 * BAR * 1.6:.2f}', '--style', 'kicker', '--pos', 'top', '--kick', a.kick, '--text', a.title), 'at': 0.2})
 for k, i in enumerate(pre[1:], 1):
     layers.append({'src': lower(i), 'at': k * 2 * BAR})
 for k, i in enumerate(post):
     clips.append({'src': clip(i, need=BAR + 0.2), 'secs': BAR, 'from': 6}); t += BAR
     layers.append({'src': lower(i), 'at': DROP + k * BAR})
 if a.drop_text:
-    layers.append({'src': text(f'reel-{slug}-d', '--secs', f'{2 * BAR:.2f}', '--style', 'punch', '--pos', '20%', '--text', a.drop_text), 'at': DROP - 0.3})
+    layers.append({'src': text(f'reel-{slug}-d', '--secs', f'{2 * BAR:.2f}', '--style', 'punch', '--pos', 'top', '--text', a.drop_text), 'at': DROP - 0.3})
 LEN = 15.0 if a.teaser else 29.8
 clips.append({'src': card, 'secs': LEN - t})
 recipe = {'out': a.out, 'music': 'design/promo/music/store-30s.m4a', 'music_start': round(DROP0 - DROP, 3), 'fade': 0.8, 'clips': clips, 'layers': layers}

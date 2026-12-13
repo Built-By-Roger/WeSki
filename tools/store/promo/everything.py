@@ -35,7 +35,7 @@ per = (drop - intro) / len(CH)
 jobs, layers = [], []
 def job(n, *x):
     jobs.append(['node', 'tools/store/promo/' + x[0], '--out', f'{L}/all-{n}', *x[1:]]); return f'{L}/all-{n}'
-layers.append({'src': job('t', 'text.mjs', '--secs', f'{intro - 1.2:.2f}', '--style', 'kicker', '--pos', '36%', '--kick', 'NOW ON IPHONE AND ANDROID',
+layers.append({'src': job('t', 'text.mjs', '--secs', f'{intro - 1.2:.2f}', '--style', 'kicker', '--pos', 'top', '--kick', 'NOW ON IPHONE AND ANDROID',
                           '--text', 'Everything<br>*SkiWithMe* does'), 'at': 0.6})
 for k, (scr, kick, title) in enumerate(CH):
     t0 = intro + k * per
@@ -43,7 +43,7 @@ for k, (scr, kick, title) in enumerate(CH):
                               '--y', '0.66', '--size', '0.64', '--tilt', '5' if k % 2 == 0 else '-5'), 'at': round(t0, 3)})
     layers.append({'src': job(f'k{k}', 'text.mjs', '--secs', f'{per - 0.15:.2f}', '--style', 'kicker', '--pos', 'top', '--kick', f'{k + 1:02d} · {kick}', '--text', title),
                    'at': round(t0 + 0.05, 3)})
-layers.append({'src': job('end', 'text.mjs', '--secs', f'{2 * BAR - 0.2:.2f}', '--style', 'punch', '--pos', '36%', '--text', '211 mountains. *One app.*'), 'at': round(drop + 0.05, 3)})
+layers.append({'src': job('end', 'text.mjs', '--secs', f'{2 * BAR - 0.2:.2f}', '--style', 'punch', '--pos', 'top', '--text', '211 mountains. *One app.*'), 'at': round(drop + 0.05, 3)})
 with ThreadPoolExecutor(4) as ex: list(ex.map(lambda j: subprocess.run(j, check=True, stdout=subprocess.DEVNULL), jobs))
 
 def clip(s):

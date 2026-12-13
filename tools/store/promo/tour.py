@@ -30,7 +30,7 @@ for k, c in enumerate(stops):
     clips.append({'src': f'{C}/{c}', 'secs': per + (DX if k else 0), **({'xf': DX} if k else {})})
     layers.append({'src': text(f'{tag}-low-{k}', '--secs', f'{per - 0.9:.2f}', '--style', 'lower', '--text', n, '--sub', f"{k + 1} of {len(stops)} · {reg}"),
                    'at': round(k * per + (2.6 if k == 0 else 0.6), 3)})
-layers.append({'src': text(f'{tag}-hi', '--secs', '4.2', '--style', 'kicker', '--pos', '30%', '--kick', cfg['kick'], '--text', cfg['title']), 'at': 0.2})
+layers.append({'src': text(f'{tag}-hi', '--secs', '4.2', '--style', 'kicker', '--pos', 'top', '--kick', cfg['kick'], '--text', cfg['title']), 'at': 0.2})
 for c in cfg['finale']:
     clips.append({'src': f'{C}/{c}', 'secs': BAR / 2, 'from': 20})
 layers.append({'src': text(f'{tag}-all', '--secs', f'{2 * BAR:.2f}', '--style', 'punch', '--text', cfg.get('punch', '211 mountains. *One app.*'), '--hold'), 'at': round(tour + 0.05, 3)})

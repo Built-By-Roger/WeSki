@@ -18,7 +18,7 @@ S = os.environ['PROMO']; L = S + '/lay'
 def clip(s):
     src, _, fr = s.partition('@'); return {'src': src if src.startswith('/') else f'{S}/clip/{src}', 'from': int(fr or 0)}
 name, kick, title = a.screen.split('|')
-jobs = [['node', 'tools/store/promo/text.mjs', '--out', f'{L}/{a.tag}-h', '--secs', f'{2 * BAR - 0.2:.2f}', '--style', 'line', '--pos', '36%', '--text', a.hook],
+jobs = [['node', 'tools/store/promo/text.mjs', '--out', f'{L}/{a.tag}-h', '--secs', f'{2 * BAR - 0.2:.2f}', '--style', 'line', '--pos', 'top', '--text', a.hook],
         ['node', 'tools/store/promo/phone.mjs', '--out', f'{L}/{a.tag}-p', '--screen', f'design/promo/screens/{name}.jpg', '--secs', f'{4 * BAR:.2f}',
          '--enter', 'up', '--y', '0.66', '--size', '0.64', '--tilt', '5'],
         ['node', 'tools/store/promo/text.mjs', '--out', f'{L}/{a.tag}-k', '--secs', f'{4 * BAR - 0.1:.2f}', '--style', 'kicker', '--pos', 'top', '--kick', kick, '--text', title]]

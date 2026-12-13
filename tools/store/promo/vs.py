@@ -58,7 +58,7 @@ def text(n, *a):
 pre = 4 * BAR
 lay = [(text('hook', '--secs', f'{2 * BAR:.2f}', '--style', 'punch', '--pos', '44%', '--text', 'Which one are you *skiing?*'), 0.15),
        (text('vs', '--secs', f'{pre:.2f}', '--style', 'vs', '--text', f'{A[0]}|{B[0]}', '--sub', f'{A[1]}|{B[1]}', '--chips', f'{A[2]}|{B[2]}', '--hold'), 2 * BAR),
-       (text('cmt', '--secs', f'{2 * BAR:.2f}', '--style', 'kicker', '--pos', '33%', '--kick', 'TOP OR BOTTOM?', '--text', 'Comment *below*', '--hold'), pre + 0.05)]
+       (text('cmt', '--secs', f'{2 * BAR:.2f}', '--style', 'kicker', '--pos', '36.5%', '--kick', 'TOP OR BOTTOM?', '--text', '<span style="font-size:38px">Comment *below*</span>', '--hold'), pre + 0.05)]
 for j in jobs:
     if j.wait():
         sys.exit('title failed')
