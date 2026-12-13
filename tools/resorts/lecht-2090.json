@@ -1,0 +1,46 @@
+{
+ "id": "lecht-2090",
+ "name": "Lecht 2090",
+ "region": "Aberdeenshire, GB",
+ "tz": "Europe/London",
+ "auto": true,
+ "area_osm": "way/1578459456",
+ "include_ways": [
+  144791747,
+  144791749,
+  144791750,
+  144791751,
+  259224996,
+  647843849,
+  647843850,
+  647843851,
+  647843852,
+  647843853,
+  1119250765
+ ],
+ "osm_bbox": [
+  -3.2694,
+  57.1931,
+  -3.2371,
+  57.209
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4929d36f86fd60029745e1e8ec320d27a9c2ebfb",
+  "cc": "GB",
+  "runs": 22,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": "1052",
+  "web": "https://www.lecht.co.uk/"
+ },
+ "area_name": "Lecht 2090",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

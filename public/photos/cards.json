@@ -654,6 +654,11 @@
   "runs": 31,
   "lifts": 13
  },
+ "cerro-castor": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 11
+ },
  "chamrousse-isere-13e89a": {
   "made": "2026-12-13",
   "runs": 51,
@@ -1349,6 +1354,11 @@
   "runs": 6,
   "lifts": 5
  },
+ "kittelfjall": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 5
+ },
  "kitzski": {
   "made": "2026-11-25",
   "runs": 97,
@@ -1468,6 +1478,11 @@
   "made": "2026-12-13",
   "runs": 34,
   "lifts": 5
+ },
+ "lecht-2090": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 11
  },
  "les-7-laux": {
   "made": "2026-12-13",
@@ -1669,6 +1684,11 @@
   "runs": 8,
   "lifts": 4
  },
+ "minami-furano": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 2
+ },
  "misery-mountain-hill": {
   "made": "2026-12-13",
   "runs": 30,
@@ -1817,6 +1837,11 @@
  "mount-gull": {
   "made": "2026-12-13",
   "runs": 10,
+  "lifts": 5
+ },
+ "mount-hutt": {
+  "made": "2026-12-13",
+  "runs": 32,
   "lifts": 5
  },
  "mount-kato": {
@@ -1973,6 +1998,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 5
+ },
+ "myrkdalen": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 9
  },
  "mystery-mountain-winter-park": {
   "made": "2026-12-13",
@@ -2508,6 +2538,11 @@
   "made": "2026-12-13",
   "runs": 34,
   "lifts": 4
+ },
+ "shymbulak": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 11
  },
  "sierra-at-tahoe": {
   "made": "2026-11-25",

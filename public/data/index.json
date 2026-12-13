@@ -2779,6 +2779,28 @@
   ]
  },
  {
+  "id": "cerro-castor",
+  "name": "Cerro Castor",
+  "region": "Tierra del Fuego, Argentina",
+  "tz": "America/Argentina/Ushuaia",
+  "lat": -54.70453,
+  "lon": -68.00269,
+  "baseLat": -54.72293,
+  "baseLon": -68.0195,
+  "top": 987,
+  "base": 189,
+  "trails": 26,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 460829,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4186,
+   3122
+  ]
+ },
+ {
   "id": "chamrousse-isere-13e89a",
   "name": "Chamrousse",
   "region": "Is\u00e8re, France",
@@ -5737,6 +5759,28 @@
   ]
  },
  {
+  "id": "kittelfjall",
+  "name": "Kittelfj\u00e4ll",
+  "region": "Vasterbotten County, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 65.25801,
+  "lon": 15.46929,
+  "baseLat": 65.25123,
+  "baseLon": 15.4991,
+  "top": 942,
+  "base": 538,
+  "trails": 32,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 368949,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3094,
+   2590
+  ]
+ },
+ {
   "id": "kitzski",
   "name": "Kitzb\u00fchel (KitzSki)",
   "region": "Tyrol, Austria",
@@ -6248,6 +6292,28 @@
   "ext": [
    3136,
    2450
+  ]
+ },
+ {
+  "id": "lecht-2090",
+  "name": "Lecht 2090",
+  "region": "Aberdeenshire, GB",
+  "tz": "Europe/London",
+  "lat": 57.20312,
+  "lon": -3.26369,
+  "baseLat": 57.20065,
+  "baseLon": -3.24872,
+  "top": 776,
+  "base": 633,
+  "trails": 0,
+  "lifts": 11,
+  "zones": true,
+  "bytes": 161435,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2226,
+   2030
   ]
  },
  {
@@ -7104,6 +7170,27 @@
   ]
  },
  {
+  "id": "minami-furano",
+  "name": "\u56fd\u8a2d\u5357\u3075\u3089\u306e\u30b9\u30ad\u30fc\u5834, Minami Furano",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.15813,
+  "lon": 142.54923,
+  "baseLat": 43.15956,
+  "baseLon": 142.55814,
+  "top": 600,
+  "base": 385,
+  "trails": 5,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 126552,
+  "checked": false,
+  "ext": [
+   1652,
+   1176
+  ]
+ },
+ {
   "id": "misery-mountain-hill",
   "name": "Misery Mountain Ski Hill",
   "region": "Alberta, Canada",
@@ -7734,6 +7821,28 @@
   "ext": [
    1456,
    1344
+  ]
+ },
+ {
+  "id": "mount-hutt",
+  "name": "Mount Hutt",
+  "region": "Canterbury Region, New Zealand",
+  "tz": "Pacific/Auckland",
+  "lat": -43.48456,
+  "lon": 171.53215,
+  "baseLat": -43.49927,
+  "baseLon": 171.53699,
+  "top": 2067,
+  "base": 1419,
+  "trails": 32,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 244901,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2702,
+   2618
   ]
  },
  {
@@ -8391,6 +8500,28 @@
   "ext": [
    5040,
    3962
+  ]
+ },
+ {
+  "id": "myrkdalen",
+  "name": "Myrkdalen",
+  "region": "Vestland, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 60.87753,
+  "lon": 6.46696,
+  "baseLat": 60.85778,
+  "baseLon": 6.49148,
+  "top": 1068,
+  "base": 459,
+  "trails": 20,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 543755,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3598,
+   4074
   ]
  },
  {
@@ -10671,6 +10802,28 @@
   "ext": [
    2828,
    2870
+  ]
+ },
+ {
+  "id": "shymbulak",
+  "name": "\u0428\u044b\u043c\u0431\u04b1\u043b\u0430\u049b, Shymbulak, \u0428\u044b\u043c\u0431\u0443\u043b\u0430\u043a",
+  "region": "Almaty, KZ",
+  "tz": "Asia/Almaty",
+  "lat": 43.11204,
+  "lon": 77.11062,
+  "baseLat": 43.16279,
+  "baseLon": 77.05153,
+  "top": 3210,
+  "base": 1630,
+  "trails": 13,
+  "lifts": 11,
+  "zones": true,
+  "bytes": 946589,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6608,
+   6524
   ]
  },
  {

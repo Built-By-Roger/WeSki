@@ -1144,6 +1144,10 @@
    "country": "AR",
    "checked": "2026-12-13"
   },
+  "cerro-castor": {
+   "country": "AR",
+   "checked": "2026-12-13"
+  },
   "chamrousse-isere-13e89a": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1787,6 +1791,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "kittelfjall": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "kitzski": {
    "country": "AT",
    "checked": "2026-11-24"
@@ -1889,6 +1897,10 @@
   },
   "le-valinouet": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "lecht-2090": {
+   "country": "GB",
    "checked": "2026-12-13"
   },
   "les-7-laux": {
@@ -2083,6 +2095,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "minami-furano": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "misery-mountain-hill": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2214,6 +2230,10 @@
   },
   "mount-gull": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "mount-hutt": {
+   "country": "NZ",
    "checked": "2026-12-13"
   },
   "mount-kato": {
@@ -2367,6 +2387,10 @@
   },
   "myoko-suginohara": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "myrkdalen": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "mystery-mountain-winter-park": {
@@ -2691,10 +2715,6 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
-  "rauland-skisenter-2": {
-   "country": "NO",
-   "checked": "2026-12-13"
-  },
   "red-lodge-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2870,6 +2890,10 @@
   },
   "showdown": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "shymbulak": {
+   "country": "KZ",
    "checked": "2026-12-13"
   },
   "sierra-at-tahoe": {

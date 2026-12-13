@@ -33,5 +33,6 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "hold": "overlaps rauland-skisenter-vestfold-og-telemark-71df93 (11 shared lifts): two maps of one place"
 }
