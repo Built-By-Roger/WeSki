@@ -1,0 +1,39 @@
+{
+ "id": "mont-deus-hida-kuraiyama-snow-park",
+ "name": "モンデウス飛騨位山スノーパーク, Mont Deus Hida-kuraiyama Snow Park",
+ "region": "Gifu Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1176717812",
+ "include_ways": [
+  453385840,
+  453385841,
+  453385842
+ ],
+ "osm_bbox": [
+  137.2128,
+  36.0525,
+  137.2301,
+  36.0663
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "67e25c186fd5788180010835cbbdd6fb2eab6fda",
+  "cc": "JP",
+  "runs": 7,
+  "lifts": 3,
+  "rated": 0.857,
+  "skimap": "1704",
+  "web": "https://www.montdeus.jp/"
+ },
+ "area_name": "モンデウス飛騨位山スノーパーク",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}
