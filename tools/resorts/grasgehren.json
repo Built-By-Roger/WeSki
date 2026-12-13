@@ -1,0 +1,39 @@
+{
+ "id": "grasgehren",
+ "name": "Skigebiet Grasgehren",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "relation/21953107",
+ "include_ways": [
+  24889514,
+  26901966,
+  26901967,
+  29403243
+ ],
+ "osm_bbox": [
+  10.1602,
+  47.4375,
+  10.1884,
+  47.451
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ceef59e86b93c3aa70974208b20f1582712a97e0",
+  "cc": "DE",
+  "runs": 25,
+  "lifts": 4,
+  "rated": 0.96,
+  "skimap": "4574",
+  "web": "https://www.bergbahnen-bg.de/skigebiet/die-skigebiete.html"
+ },
+ "area_name": "Skigebiet Grasgehren",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

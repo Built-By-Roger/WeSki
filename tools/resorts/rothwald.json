@@ -1,0 +1,35 @@
+{
+ "id": "rothwald",
+ "name": "Rothwald",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9144992",
+ "include_ways": [
+  333498087,
+  333498153
+ ],
+ "osm_bbox": [
+  8.0336,
+  46.2691,
+  8.0643,
+  46.2828
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "2fd3ea41b43990640ccea08d12efa5bf5682437c",
+  "cc": "CH",
+  "runs": 13,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "2890",
+  "web": "https://www.rothwald.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
