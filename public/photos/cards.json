@@ -4,6 +4,11 @@
   "runs": 96,
   "lifts": 75
  },
+ "47-hakuba-47": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
+ },
  "49-north-mountain": {
   "made": "2026-11-25",
   "runs": 83,
@@ -224,6 +229,11 @@
   "runs": 46,
   "lifts": 18
  },
+ "beijing-huaibei-international": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 8
+ },
  "belle-neige": {
   "made": "2026-12-13",
   "runs": 19,
@@ -298,6 +308,11 @@
   "made": "2026-12-13",
   "runs": 21,
   "lifts": 4
+ },
+ "blanche-takayama": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 6
  },
  "blue-hills": {
   "made": "2026-12-13",
@@ -1113,6 +1128,11 @@
   "made": "2026-12-13",
   "runs": 31,
   "lifts": 9
+ },
+ "kawaba-kawaba-suki-ba": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 6
  },
  "kayseri-erciyes": {
   "made": "2026-12-13",
@@ -2149,6 +2169,11 @@
   "runs": 25,
   "lifts": 10
  },
+ "shiga-kogen-okushiga-kogen": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 6
+ },
  "shiga-kogen-yokoteyama": {
   "made": "2026-12-13",
   "runs": 12,
@@ -2828,6 +2853,11 @@
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 10
+ },
+ "yuzawa-park-yuzawa-paku-suki-ba": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "zermatt": {
   "made": "2026-11-25",

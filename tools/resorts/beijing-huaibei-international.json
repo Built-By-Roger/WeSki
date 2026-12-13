@@ -1,0 +1,43 @@
+{
+ "id": "beijing-huaibei-international",
+ "name": "怀北国际滑雪场, Beijing Huaibei International",
+ "region": "Beijing, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/756859588",
+ "include_ways": [
+  761204297,
+  761204298,
+  761204299,
+  761204300,
+  761204301,
+  761204302,
+  761204303,
+  761204304
+ ],
+ "osm_bbox": [
+  116.6404,
+  40.4409,
+  116.6618,
+  40.4522
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "2bdbc370e39deed87434f41f861913ca6074eed2",
+  "cc": "CN",
+  "runs": 16,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "4360",
+  "web": null
+ },
+ "area_name": "怀北国际滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

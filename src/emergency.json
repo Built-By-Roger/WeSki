@@ -492,6 +492,10 @@
    "note": "No separate ski patrol number was found; the resort's own pages give 144.",
    "checked": "2026-11-24"
   },
+  "47-hakuba-47": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "49-north-mountain": {
    "country": "US",
    "checked": "2026-11-23"
@@ -702,6 +706,10 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "beijing-huaibei-international": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
   "belle-neige": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -777,6 +785,10 @@
   },
   "blacktail-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "blanche-takayama": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "blue-hills": {
@@ -1555,6 +1567,10 @@
   },
   "kaunertaler-gletscher": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "kawaba-kawaba-suki-ba": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "kayseri-erciyes": {
@@ -2555,6 +2571,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "shiga-kogen-okushiga-kogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "shiga-kogen-yokoteyama": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -3236,6 +3256,10 @@
    "checked": "2026-12-13"
   },
   "yuzawa-nakazato": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "yuzawa-park-yuzawa-paku-suki-ba": {
    "country": "JP",
    "checked": "2026-12-13"
   },

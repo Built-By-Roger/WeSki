@@ -21,6 +21,27 @@
   ]
  },
  {
+  "id": "47-hakuba-47",
+  "name": "\u767d\u99ac47, Hakuba 47",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.66055,
+  "lon": 137.81133,
+  "baseLat": 36.68456,
+  "baseLon": 137.82773,
+  "top": 1638,
+  "base": 820,
+  "trails": 0,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 345933,
+  "checked": false,
+  "ext": [
+   2814,
+   3612
+  ]
+ },
+ {
   "id": "49-north-mountain",
   "name": "49\u00b0 North Mountain",
   "region": "Washington, USA",
@@ -436,7 +457,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -797,7 +818,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -950,6 +971,28 @@
   "ext": [
    6916,
    3654
+  ]
+ },
+ {
+  "id": "beijing-huaibei-international",
+  "name": "\u6000\u5317\u56fd\u9645\u6ed1\u96ea\u573a, Beijing Huaibei International",
+  "region": "Beijing, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.44698,
+  "lon": 116.6456,
+  "baseLat": 40.44505,
+  "baseLon": 116.65542,
+  "top": 305,
+  "base": 136,
+  "trails": 12,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 158031,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1820,
+   1512
   ]
  },
  {
@@ -1271,6 +1314,27 @@
   ]
  },
  {
+  "id": "blanche-takayama",
+  "name": "\u30d6\u30e9\u30f3\u30b7\u30e5\u305f\u304b\u3084\u307e\u30b9\u30ad\u30fc\u5834, Blanche Takayama",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.12613,
+  "lon": 138.19515,
+  "baseLat": 36.1479,
+  "baseLon": 138.20542,
+  "top": 1799,
+  "base": 1372,
+  "trails": 9,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 290129,
+  "checked": false,
+  "ext": [
+   2338,
+   3402
+  ]
+ },
+ {
   "id": "blue-hills",
   "name": "Blue Hills",
   "region": "Massachusetts, USA",
@@ -1431,7 +1495,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2023,7 +2087,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2044,7 +2108,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3803,7 +3867,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3910,7 +3974,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -4037,7 +4101,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -4723,6 +4787,27 @@
   "ext": [
    3374,
    5236
+  ]
+ },
+ {
+  "id": "kawaba-kawaba-suki-ba",
+  "name": "\u5ddd\u5834\u30b9\u30ad\u30fc\u5834, Kawaba Ski Resort, Kawaba suk\u012b-ba",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.78954,
+  "lon": 139.11955,
+  "baseLat": 36.76999,
+  "baseLon": 139.10862,
+  "top": 1843,
+  "base": 1289,
+  "trails": 9,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 251405,
+  "checked": false,
+  "ext": [
+   2282,
+   3094
   ]
  },
  {
@@ -6525,7 +6610,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -8204,7 +8289,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -9117,11 +9202,32 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
    2142
+  ]
+ },
+ {
+  "id": "shiga-kogen-okushiga-kogen",
+  "name": "\u5965\u5fd7\u8cc0\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Shiga Kogen Okushiga Kogen",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.76279,
+  "lon": 138.5113,
+  "baseLat": 36.76637,
+  "baseLon": 138.53511,
+  "top": 2000,
+  "base": 1473,
+  "trails": 13,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 345044,
+  "checked": false,
+  "ext": [
+   3080,
+   3010
   ]
  },
  {
@@ -11341,7 +11447,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -12003,6 +12109,27 @@
   "ext": [
    1876,
    2114
+  ]
+ },
+ {
+  "id": "yuzawa-park-yuzawa-paku-suki-ba",
+  "name": "\u6e6f\u6ca2\u30d1\u30fc\u30af\u30b9\u30ad\u30fc\u5834, Yuzawa Park Ski Resort, Yuzawa p\u0101ku suk\u012b- ba",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.92199,
+  "lon": 138.86063,
+  "baseLat": 36.9259,
+  "baseLon": 138.85541,
+  "top": 638,
+  "base": 448,
+  "trails": 0,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 157590,
+  "checked": false,
+  "ext": [
+   1974,
+   1498
   ]
  },
  {
