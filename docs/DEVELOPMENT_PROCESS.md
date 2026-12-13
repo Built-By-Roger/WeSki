@@ -148,11 +148,21 @@ repository copies deleted.
 
 - Add or replace one there, never as a repository secret (Settings → Secrets and variables → Actions): any branch can
   read those, and a job quietly uses one when the environment has none.
+- Two also have a copy on the live Worker in Cloudflare. `USAGE_SECRET` must be the same in both places
+  (`docs/USAGE_ALERTS.md`); `STUDIO_GITHUB_TOKEN` may differ, but both must work (`docs/MAP_STUDIO.md`).
+- `SECRETS_ADMIN_TOKEN` is only added for the workflow "Android upload key (one time)". Delete it afterwards, and the token
+  itself on GitHub.
 - **Never delete the four `ANDROID_...` secrets.** The upload key was made inside GitHub and never shown, so there may be
   no other copy.
-- A green run does not prove every secret. After replacing one, check: "Android beta" has `SkiWithMe-play.aab` in its
-  download, signed with the fingerprint printed by the run that made the key (without the key it skips the file and stays
-  green); the "Usage alerts" report has the Worker's own count; "Run the checks" in the Map Studio works.
+
+A green run does not prove every secret. After replacing one, check:
+
+- "Android beta": the download has `SkiWithMe-play.aab` (without the key it skips the file and stays green), and
+  `keytool -printcert -jarfile SkiWithMe-play.aab` shows the upload key's public SHA-256 fingerprint:
+  `C7:D5:48:A5:A4:E2:BC:E6:62:B7:F9:2E:BD:D2:75:8C:BA:F0:2B:6C:71:A7:37:E7:26:84:47:AA:6B:DC:2C:5F`
+- "Usage alerts": the report has the Worker's own count.
+- The Map Studio: a Save opens its pull request and the checks start on it. "Run the checks" is not enough: it stays green
+  without `STUDIO_GITHUB_TOKEN`.
 
 `CLOUDFLARE_R2_READ_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` stay repository secrets, because pull-request checks need them.
 
