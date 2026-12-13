@@ -1,0 +1,47 @@
+{
+ "id": "feuerkogel",
+ "name": "Feuerkogel",
+ "region": "Upper Austria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/341892411",
+ "include_ways": [
+  23689124,
+  49939456,
+  50008560,
+  50009188,
+  50009189,
+  50009191,
+  50010274,
+  1479240806,
+  1479240807
+ ],
+ "osm_bbox": [
+  13.7052,
+  47.8014,
+  13.7635,
+  47.8194
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "359fe484adda3faa6e97dabffe5c7aa90364e48e",
+  "cc": "AT",
+  "runs": 29,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "649",
+  "web": "https://feuerkogel.info/"
+ },
+ "area_name": "Feuerkogel",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Feuerkogelseilbahn"
+ ]
+}
