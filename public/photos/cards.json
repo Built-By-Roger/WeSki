@@ -74,6 +74,11 @@
   "runs": 89,
   "lifts": 9
  },
+ "annaboda-storstenshojde": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 5
+ },
  "antelope-butte": {
   "made": "2026-12-13",
   "runs": 40,
@@ -1634,6 +1639,11 @@
   "runs": 14,
   "lifts": 4
  },
+ "mount-racey": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 3
+ },
  "mount-rose-tahoe": {
   "made": "2026-11-25",
   "runs": 69,
@@ -2024,6 +2034,11 @@
   "runs": 56,
   "lifts": 5
  },
+ "ramundberget": {
+  "made": "2026-12-13",
+  "runs": 36,
+  "lifts": 10
+ },
  "red-lodge-mountain": {
   "made": "2026-12-13",
   "runs": 57,
@@ -2063,6 +2078,11 @@
   "made": "2026-11-25",
   "runs": 71,
   "lifts": 7
+ },
+ "riksgransen": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 6
  },
  "rotarun": {
   "made": "2026-12-13",

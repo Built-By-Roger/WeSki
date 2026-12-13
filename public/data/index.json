@@ -317,6 +317,28 @@
   ]
  },
  {
+  "id": "annaboda-storstenshojde",
+  "name": "\u00c5nnaboda Storstensh\u00f6jde",
+  "region": "Orebro, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 59.32845,
+  "lon": 14.92778,
+  "baseLat": 59.32414,
+  "baseLon": 14.92247,
+  "top": 272,
+  "base": 173,
+  "trails": 9,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 183821,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1456,
+   1792
+  ]
+ },
+ {
   "id": "antelope-butte",
   "name": "Antelope Butte",
   "region": "Wyoming, USA",
@@ -6939,6 +6961,27 @@
   ]
  },
  {
+  "id": "mount-racey",
+  "name": "\u30de\u30a6\u30f3\u30c8\u30ec\u30fc\u30b9\u30a4\u30b9\u30ad\u30fc\u5834, Mount Racey",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.04533,
+  "lon": 141.98947,
+  "baseLat": 43.05147,
+  "baseLon": 141.9705,
+  "top": 699,
+  "base": 298,
+  "trails": 2,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 296381,
+  "checked": false,
+  "ext": [
+   2590,
+   2296
+  ]
+ },
+ {
   "id": "mount-rose-tahoe",
   "name": "Mount Rose Ski Tahoe",
   "region": "Nevada, USA",
@@ -8597,6 +8640,28 @@
   ]
  },
  {
+  "id": "ramundberget",
+  "name": "Ramundberget",
+  "region": "Jamtland, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 62.68811,
+  "lon": 12.38626,
+  "baseLat": 62.69464,
+  "baseLon": 12.39745,
+  "top": 958,
+  "base": 706,
+  "trails": 36,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 401303,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2254,
+   2940
+  ]
+ },
+ {
   "id": "red-lodge-mountain",
   "name": "Red Lodge Mountain",
   "region": "Montana, USA",
@@ -8767,6 +8832,28 @@
   "ext": [
    7420,
    5502
+  ]
+ },
+ {
+  "id": "riksgransen",
+  "name": "Riksgr\u00e4nsen",
+  "region": "Nordland, Norway",
+  "tz": "Europe/Stockholm",
+  "lat": 68.40653,
+  "lon": 18.09082,
+  "baseLat": 68.42687,
+  "baseLon": 18.11883,
+  "top": 1044,
+  "base": 522,
+  "trails": 15,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 416257,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3934,
+   3500
   ]
  },
  {

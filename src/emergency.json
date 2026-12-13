@@ -558,6 +558,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "annaboda-storstenshojde": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "antelope-butte": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2039,6 +2043,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "mount-racey": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "mount-rose-tahoe": {
    "country": "US",
    "checked": "2026-11-23"
@@ -2438,6 +2446,10 @@
    "source": "https://www.raggedmountainresort.com/winter-sports-safety-act/",
    "checked": "2026-11-23"
   },
+  "ramundberget": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "red-lodge-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2473,6 +2485,10 @@
    "label": "Revelstoke Ski Patrol",
    "source": "https://skimap.org/skimaps/view/39313",
    "checked": "2026-11-23"
+  },
+  "riksgransen": {
+   "country": "NO",
+   "checked": "2026-12-13"
   },
   "rotarun": {
    "country": "US",
