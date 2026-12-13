@@ -1,0 +1,40 @@
+{
+ "id": "kuju-forest-park",
+ "name": "九重森林公園スキー場, Kuju Forest Park",
+ "region": "Oita Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1086115253",
+ "include_ways": [
+  451756014,
+  451756015,
+  451756016,
+  1086115251
+ ],
+ "osm_bbox": [
+  131.1752,
+  33.0929,
+  131.1925,
+  33.1027
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "0d0ca364442784b59ad5ae8cf9746bf4fe36274e",
+  "cc": "JP",
+  "runs": 10,
+  "lifts": 4,
+  "rated": 0.5,
+  "skimap": "1797",
+  "web": "https://www.kujyuski.co.jp/"
+ },
+ "area_name": "九重森林公園スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "17% of the run length has no rating in OpenStreetMap"
+}

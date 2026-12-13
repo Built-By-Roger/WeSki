@@ -621,6 +621,10 @@
   ]
  },
  "resorts": {
+  "191-yawata-highland-191": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "2in1-shirakaba-2-in-1": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -986,6 +990,10 @@
    "checked": "2026-11-23"
   },
   "bike-spicak": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
+  "bila-bila": {
    "country": "CZ",
    "checked": "2026-12-13"
   },
@@ -1975,6 +1983,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "hornindal-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "horseshoe-valley": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2282,6 +2294,10 @@
   },
   "kvitfjell": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "kyowa-snow-park": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "la-clusaz": {
@@ -3420,8 +3436,20 @@
    "country": "RU",
    "checked": "2026-12-13"
   },
+  "resort-north-ossetia-alania": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
+  "resort-sichuan-4bed4a": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
   "resort-sichuan-75041c": {
    "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "resort-udmurt": {
+   "country": "RU",
    "checked": "2026-12-13"
   },
   "resort-xinjiang-uyghur-1d4e49": {
@@ -3668,6 +3696,10 @@
   "sierra-at-tahoe": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "siglufjordur": {
+   "country": "IS",
+   "checked": "2026-12-13"
   },
   "silichy": {
    "country": "BY",
@@ -4017,6 +4049,10 @@
   },
   "strbske-pleso": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "stryn-vinterski": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "sugadaira-kogen-davos-hill": {

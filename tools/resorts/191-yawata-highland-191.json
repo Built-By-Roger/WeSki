@@ -1,0 +1,39 @@
+{
+ "id": "191-yawata-highland-191",
+ "name": "やわたハイランド１９１リゾート, Yawata Highland 191",
+ "region": "Hiroshima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1188624622",
+ "include_ways": [
+  278011077,
+  278011078,
+  278011079,
+  278011080
+ ],
+ "osm_bbox": [
+  132.1475,
+  34.6898,
+  132.1635,
+  34.699
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "6ead07cf2ae47e0984136f32f52cb813e023430c",
+  "cc": "JP",
+  "runs": 15,
+  "lifts": 4,
+  "rated": 0.667,
+  "skimap": "1782",
+  "web": "https://yawata191.com/"
+ },
+ "area_name": "やわたハイランド１９１リゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

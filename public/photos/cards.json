@@ -1,4 +1,9 @@
 {
+ "191-yawata-highland-191": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "2in1-shirakaba-2-in-1": {
   "made": "2026-12-13",
   "runs": 13,
@@ -388,6 +393,11 @@
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 9
+ },
+ "bila-bila": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
  },
  "bittersweet": {
   "made": "2026-12-13",
@@ -1489,6 +1499,11 @@
   "runs": 40,
   "lifts": 6
  },
+ "hornindal-skisenter": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 2
+ },
  "horseshoe-valley": {
   "made": "2026-12-13",
   "runs": 25,
@@ -1833,6 +1848,11 @@
   "made": "2026-12-13",
   "runs": 35,
   "lifts": 14
+ },
+ "kyowa-snow-park": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "la-clusaz": {
   "made": "2026-12-13",
@@ -3079,10 +3099,25 @@
   "runs": 12,
   "lifts": 7
  },
+ "resort-north-ossetia-alania": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 2
+ },
+ "resort-sichuan-4bed4a": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
+ },
  "resort-sichuan-75041c": {
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 4
+ },
+ "resort-udmurt": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 2
  },
  "resort-xinjiang-uyghur-1d4e49": {
   "made": "2026-12-13",
@@ -3368,6 +3403,11 @@
   "made": "2026-11-25",
   "runs": 49,
   "lifts": 13
+ },
+ "siglufjordur": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
  },
  "silichy": {
   "made": "2026-12-13",
@@ -3743,6 +3783,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 7
+ },
+ "stryn-vinterski": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "sugadaira-kogen-davos-hill": {
   "made": "2026-12-13",
