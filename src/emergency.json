@@ -1421,6 +1421,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "gautefall-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "geilo-viken-5acf20": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -1435,6 +1439,10 @@
   },
   "glen-eden": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "glencoe-mountain": {
+   "country": "GB",
    "checked": "2026-12-13"
   },
   "gore-mountain": {
@@ -2647,6 +2655,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "porters": {
+   "country": "NZ",
+   "checked": "2026-12-13"
+  },
   "portillo": {
    "country": "CL",
    "checked": "2026-12-13"
@@ -3073,6 +3085,10 @@
    "source": "https://www.solitudemountain.com/mountain-and-village/mountain-information/mountain-safety",
    "checked": "2026-11-23"
   },
+  "solnechnaya-dolina-sunny-valley": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "sommet-edelweiss": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -3129,6 +3145,10 @@
   "stevens-pass": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "storlien": {
+   "country": "SE",
+   "checked": "2026-12-13"
   },
   "stoten-i-salen": {
    "country": "SE",
@@ -3236,6 +3256,10 @@
   },
   "swiss-valley-lodge": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "szczyrk-mountain": {
+   "country": "PL",
    "checked": "2026-12-13"
   },
   "tahko": {

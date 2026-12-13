@@ -53,5 +53,6 @@
   "Surface lift": "rule: not joined to the rest of the lifts on the map",
   "Szczawnik I": "rule: not joined to the rest of the lifts on the map",
   "Szczawnik II": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Szczawnik I"
 }

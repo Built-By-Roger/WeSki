@@ -959,6 +959,11 @@
   "runs": 29,
   "lifts": 3
  },
+ "gautefall-skisenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "geilo-viken-5acf20": {
   "made": "2026-12-13",
   "runs": 14,
@@ -978,6 +983,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 6
+ },
+ "glencoe-mountain": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 9
  },
  "gore-mountain": {
   "made": "2026-11-25",
@@ -2269,6 +2279,11 @@
   "runs": 20,
   "lifts": 3
  },
+ "porters": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 6
+ },
  "portillo": {
   "made": "2026-12-13",
   "runs": 7,
@@ -2719,6 +2734,11 @@
   "runs": 87,
   "lifts": 9
  },
+ "solnechnaya-dolina-sunny-valley": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 10
+ },
  "sommet-edelweiss": {
   "made": "2026-12-13",
   "runs": 20,
@@ -2778,6 +2798,11 @@
   "made": "2026-11-25",
   "runs": 75,
   "lifts": 14
+ },
+ "storlien": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 9
  },
  "stoten-i-salen": {
   "made": "2026-12-13",
@@ -2883,6 +2908,11 @@
   "made": "2026-12-13",
   "runs": 13,
   "lifts": 5
+ },
+ "szczyrk-mountain": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 11
  },
  "tahko": {
   "made": "2026-12-13",

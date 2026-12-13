@@ -46,5 +46,6 @@
  ],
  "isolated_notes": {
   "E索": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): E索"
 }

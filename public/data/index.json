@@ -4076,6 +4076,28 @@
   ]
  },
  {
+  "id": "gautefall-skisenter",
+  "name": "Gautefall skisenter",
+  "region": "Vestfold og Telemark, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 59.05292,
+  "lon": 8.73271,
+  "baseLat": 59.06029,
+  "baseLon": 8.72413,
+  "top": 636,
+  "base": 457,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 264133,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1890,
+   1946
+  ]
+ },
+ {
   "id": "geilo-viken-5acf20",
   "name": "Geilo",
   "region": "Viken, Norway",
@@ -4158,6 +4180,28 @@
   "ext": [
    1484,
    1638
+  ]
+ },
+ {
+  "id": "glencoe-mountain",
+  "name": "Glencoe Mountain",
+  "region": "Highland, GB",
+  "tz": "Europe/London",
+  "lat": 56.61218,
+  "lon": -4.8497,
+  "baseLat": 56.63185,
+  "baseLon": -4.82834,
+  "top": 1080,
+  "base": 364,
+  "trails": 26,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 260162,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2716,
+   3108
   ]
  },
  {
@@ -9654,6 +9698,28 @@
   ]
  },
  {
+  "id": "porters",
+  "name": "Porters",
+  "region": "Canterbury Region, New Zealand",
+  "tz": "Pacific/Auckland",
+  "lat": -43.27284,
+  "lon": 171.62334,
+  "baseLat": -43.27323,
+  "baseLon": 171.64249,
+  "top": 1944,
+  "base": 1315,
+  "trails": 20,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 202186,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2604,
+   2394
+  ]
+ },
+ {
   "id": "portillo",
   "name": "Portillo",
   "region": "De Valparaiso, Chile",
@@ -11573,6 +11639,28 @@
   ]
  },
  {
+  "id": "solnechnaya-dolina-sunny-valley",
+  "name": "\u0421\u043e\u043b\u043d\u0435\u0447\u043d\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430 (Solnechnaya Dolina, Sunny Valley)",
+  "region": "Chelyabinsk, RU",
+  "tz": "Asia/Yekaterinburg",
+  "lat": 55.05356,
+  "lon": 59.96526,
+  "baseLat": 55.0463,
+  "baseLon": 59.97439,
+  "top": 570,
+  "base": 345,
+  "trails": 11,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 280973,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2184,
+   2618
+  ]
+ },
+ {
   "id": "sommet-edelweiss",
   "name": "Sommet Edelweiss",
   "region": "Quebec, Canada",
@@ -11825,6 +11913,28 @@
   "ext": [
    3878,
    2982
+  ]
+ },
+ {
+  "id": "storlien",
+  "name": "Storlien",
+  "region": "Jamtland, Sweden",
+  "tz": "Europe/Oslo",
+  "lat": 63.3306,
+  "lon": 12.08664,
+  "baseLat": 63.32143,
+  "baseLon": 12.08462,
+  "top": 781,
+  "base": 590,
+  "trails": 23,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 297194,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2380,
+   2492
   ]
  },
  {
@@ -12269,6 +12379,28 @@
   "ext": [
    1288,
    1484
+  ]
+ },
+ {
+  "id": "szczyrk-mountain",
+  "name": "Szczyrk Mountain",
+  "region": "Silesian Voivodeship, Poland",
+  "tz": "Europe/Warsaw",
+  "lat": 49.68536,
+  "lon": 19.03063,
+  "baseLat": 49.69619,
+  "baseLon": 18.9917,
+  "top": 1244,
+  "base": 590,
+  "trails": 16,
+  "lifts": 11,
+  "zones": true,
+  "bytes": 780894,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5572,
+   3808
   ]
  },
  {
