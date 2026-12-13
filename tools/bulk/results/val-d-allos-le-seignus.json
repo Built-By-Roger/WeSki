@@ -1,0 +1,24 @@
+{
+ "id": "val-d-allos-le-seignus",
+ "reachable": [
+  39,
+  39
+ ],
+ "auto_joins": 2,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/19437918 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [6.5908, 44.2137, 6.6198, 44.244] to [6.5795, 44.209, 6.6313, 44.2493]"
+ ],
+ "seconds": 46,
+ "failed": null,
+ "built": "2026-12-13"
+}
