@@ -17,6 +17,8 @@ permissions:
 jobs:
   build:
     runs-on: macos-26
+    # The signing secrets are only given to runs on main; a hand run on another branch builds without them (#324).
+    environment: ${{ github.ref == 'refs/heads/main' && 'production' || '' }}
     timeout-minutes: 35
     # One build and upload at a time. Only this job is serialised here, so a new merge's build does not wait behind
     # the previous run's distribute job (which can poll Apple for up to 40 minutes); that job has its own group.
@@ -153,6 +155,7 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    environment: production
     timeout-minutes: 50
     concurrency:
       group: skiwithme-ios-distribute
