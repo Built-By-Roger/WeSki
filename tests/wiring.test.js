@@ -27,7 +27,7 @@ describe('main.js is wired to the tested modules', () => {
     expect(f.slice(0, chrome)).not.toContain('return');
   });
   it('pass sheet: "See plans" in the pop-up about directions to a friend leads to the same explanation', () => {
-    expect(part('function upsell(')).toContain('data-act=\'up-plans\'data-why=\'${why}\'');
+    expect(part('function upsell(')).toContain('data-act=\'up-plans\'data-why=\'${esc(why)}\'');
     expect(part('function sheetPass(')).toMatch(/constreason=\{[^;]*friend:UPSELL\.friend\[1\],[^;]*\}\[why\];/);
   });
   it('group closures: always sent with the map stamp, taken only when takeClosures says so', () => {
