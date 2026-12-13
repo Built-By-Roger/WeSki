@@ -1,0 +1,53 @@
+{
+ "id": "speikboden",
+ "name": "Speikboden",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/542210743",
+ "include_ways": [
+  29202499,
+  29202500,
+  29202662,
+  50650081,
+  93842866,
+  93842867,
+  300289819,
+  818895894,
+  818900135
+ ],
+ "osm_bbox": [
+  11.8543,
+  46.9115,
+  11.9441,
+  46.9574
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "65838d5e688d997892ba7e54d6b445d97294458b",
+  "cc": "IT",
+  "runs": 33,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "4418",
+  "web": "https://www.skiworldahrntal.it/"
+ },
+ "area_name": "Speikboden",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Alpinwellt Family Skilift Weißenbach",
+  "Snow Tubing Area"
+ ],
+ "isolated_notes": {
+  "Alpinwellt Family Skilift Weißenbach": "rule: not joined to the rest of the lifts on the map",
+  "Snow Tubing Area": "rule: tubing or sledding lift"
+ },
+ "hold": "only 27 of 32 run pieces reachable from a lift; 2 runs no lift reaches; 3 dead-end runs"
+}
