@@ -263,7 +263,7 @@ without the entitlement (the workflow prints a warning) and only the year-of-bir
    conversion finished). The licence and terms name the LLC; under the individual account the seller would not match.
 2. **Shared Location: Yes** in the age-rating questionnaire (required for every submission since 16 November 2026).
 3. **The merged build.** The block, remove, report, word filter and age check exist only in this pull request. Build 721 and the
-   live server do not have them. Merge, let the deploy and the new TestFlight build finish, try them on a real phone, then submit.
+   live server do not have them. Merge, publish a release, let the deploy and the new TestFlight build finish, try them on a real phone, then submit.
 4. Call +1 (959) 800-6492 once to check it rings through to you: it is published in the licence and Apple's contact details.
 5. **Texas age signals** (fourth pass): built in the same PR. Before the iPhone build that is submitted, add the
    Declared Age Range capability and a new signing profile (steps above), or the iPhone app ships without it.
@@ -289,7 +289,7 @@ without the entitlement (the workflow prints a warning) and only the year-of-bir
    highest). This is what makes Season to Crew an immediate upgrade with Apple's prorated refund, as the terms say.
 8. App Information: Privacy Policy URL `https://skiwithme.builtbyroger.app/legal/privacy`; description ends with
    "Terms of Use (EULA): https://skiwithme.builtbyroger.app/legal/terms".
-9. The version: choose the new build made after this pull request is merged; App Review Information: the review account, contact
+9. The version: choose the new build made by the first release after this pull request is merged; App Review Information: the review account, contact
    phone +1 (959) 800-6492, and the notes below.
 
 **Google Play Console**
@@ -304,7 +304,7 @@ without the entitlement (the workflow prints a warning) and only the year-of-bir
 ## Builds and deployment
 
 - **iPhone and Android: new builds needed** (bundled pages, group and age screens, ten language files).
-- **Website and server: a deploy is needed**, which merging does (block, remove and the word filter run on the server). Phones
+- **Website and server: a deploy is needed**, which the next published release does (block, remove and the word filter run on the server). Phones
   with build 721 keep working against the new server.
 - Nothing is merged, deployed or submitted by this pull request.
 

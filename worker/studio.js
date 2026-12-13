@@ -114,7 +114,7 @@ async function backupLive(env, id, stamp) {
 export async function publish(env, id, { now = Date.now(), fetchImpl = fetch, by = 'owner' } = {}) {
   const st = await getStatus(env, id, now);
   if (st.state !== 'ready') return { error: st.state === 'published' ? 'already published' : 'nothing ready to publish: Save first and wait for the rebuild' };
-  if (!r2.ids.includes(id)) return { error: 'this mountain is kept in git, not R2: it goes live when its record pull request is merged' };
+  if (!r2.ids.includes(id)) return { error: 'this mountain is kept in git, not R2: it goes live with the first release after its record pull request is merged' };
   const prev = (await listAll(env, `preview/data/${id}/`)).map((o) => ({ key: o.key.slice('preview/data/'.length + id.length + 1), name: o.key.split('/').pop() }));
   if (!prev.some((f) => f.name === 'resort.json')) return { error: 'the rebuilt map is not on the preview' };
   const stamp = stampOf(now);

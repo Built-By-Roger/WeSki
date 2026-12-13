@@ -10,7 +10,8 @@
 //                           tools/align_trails.py --write (only when the aerial photo agrees with the skiers' strip)
 //     --no-photo            do not run the aerial-photo check (safe line moves are then listed, not written)
 //     --map-since YYYY-MM-DD  the day the live map was last rebuilt (default: the last git commit touching the
-//                           mountain's configs or the build scripts; nothing is hidden when it is not known)
+//                           mountain's configs or the build scripts; nothing is hidden when it is not known). Jay Peak,
+//                           kept in git, changes with a release: give that release's day
 //     --server URL          another server (default https://skiwithme.builtbyroger.app)
 //     --out DIR             where the reports go (default tools/fixes)
 //     --changed FILE        write the ids whose configs changed to FILE, one per line (for the weekly workflow)

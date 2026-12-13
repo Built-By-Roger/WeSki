@@ -17,4 +17,4 @@ What was not checked:
 
 ## Releasable?
 
-<!-- Merging this deploys to the live site. Say yes only if the issue's "Releasable when" check passes. -->
+<!-- Merging this updates the test site, and it goes live with the next release, whoever publishes it. Say yes only if the issue's "Releasable when" check passes. -->
