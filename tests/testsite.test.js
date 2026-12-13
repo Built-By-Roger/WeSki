@@ -18,6 +18,7 @@ const site = jsonc('tools/preview/wrangler.jsonc'), live = jsonc('wrangler.asset
 const ORIGIN = 'https://preview.test';
 
 /** An environment with every secret set; `calls` lists what reached a store, `keys` what was read from the map bucket. */
+const SIGNED = { headers: { cookie: `sw_session=${'a'.repeat(64)}` } };
 function setup(over = {}, answers = {}) {
   const calls = [], keys = [];
   const store = (binding) => ({
@@ -140,7 +141,7 @@ describe('sign-in emails', () => {
 describe('which server answers', () => {
   it('sign-in, groups and purchases: the test site itself', async () => {
     const s = setup({}, { me: null, hasPass: true, create: true }), f = outside();
-    expect(await (await s.call('/api/me')).json()).toEqual({ signedIn: false, paywall: true });
+    expect(await (await s.call('/api/me', { headers: { cookie: `sw_session=${'a'.repeat(64)}` } })).json()).toEqual({ signedIn: false, paywall: true });
     expect((await (await s.post('/api/groups', {})).json()).code).toMatch(/^[A-Z2-9]{6}$/);
     expect(s.calls.map((c) => c[0])).toContain('GROUPS');
     expect(f).not.toHaveBeenCalled();
@@ -198,6 +199,29 @@ describe('which server answers', () => {
   });
 });
 
+describe('someone not signed in is a tester with a pass (owner, 2026-12-13)', () => {
+  it('/api/me says signed in with a pass, without asking the accounts', async () => {
+    const s = setup();
+    const me = await (await s.call('/api/me')).json();
+    expect(me.signedIn && me.pass.active && me.paywall).toBe(true);
+    expect(s.calls).toEqual([]);
+  });
+
+  it('after Sign out the phone is signed out for real, so a tester can sign in', async () => {
+    const s = setup({}, { signOut: true });
+    const res = await s.post('/api/auth/signout', {});
+    expect(res.headers.get('set-cookie')).toContain('sw_preview_real=1');
+    const me = await (await s.call('/api/me', { headers: { cookie: 'sw_preview_real=1' } })).json();
+    expect(me.signedIn).toBe(false);
+    expect((await s.call('/data/stowe/graph.json', { headers: { cookie: 'sw_preview_real=1' } })).status).toBe(402);
+  });
+
+  it('directions open without a sign-in', async () => {
+    const s = setup({}, { hasPass: false });
+    expect(await (await s.call('/data/stowe/graph.json')).text()).toBe('map');
+  });
+});
+
 describe('maps on the test site', () => {
   it('come from the preview copy first, then the live one', async () => {
     const s = setup();
@@ -205,12 +229,12 @@ describe('maps on the test site', () => {
     expect(s.keys).toEqual(['preview/data/stowe/resort.json', 'data/stowe/resort.json']);
   });
 
-  it('directions need a pass', async () => {
+  it('directions need a pass when signed in', async () => {
     const none = setup({}, { hasPass: false });
-    expect((await none.call('/data/stowe/graph.json')).status).toBe(402);
+    expect((await none.call('/data/stowe/graph.json', SIGNED)).status).toBe(402);
     expect(none.keys).toEqual([]);
     const some = setup({}, { hasPass: true });
-    expect(await (await some.call('/data/stowe/graph.json')).text()).toBe('map');
+    expect(await (await some.call('/data/stowe/graph.json', SIGNED)).text()).toBe('map');
     expect(some.keys).toEqual(['preview/data/stowe/graph.json', 'data/stowe/graph.json']);
   });
 });
