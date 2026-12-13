@@ -36,5 +36,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "hold_by_hand": "same name and region as master-lesser-poland-voivodeship-eec299, which is already built; check whether it is the same place",
+ "hold": "same name and region as master-lesser-poland-voivodeship-eec299, which is already built; check whether it is the same place"
 }
