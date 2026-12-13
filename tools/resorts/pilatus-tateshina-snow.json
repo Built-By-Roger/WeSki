@@ -1,0 +1,39 @@
+{
+ "id": "pilatus-tateshina-snow",
+ "name": "ピラタス蓼科スノーリゾート, Pilatus Tateshina Snow",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1202441057",
+ "include_ways": [
+  72547051,
+  308363406,
+  454083901
+ ],
+ "osm_bbox": [
+  138.2973,
+  36.0655,
+  138.3267,
+  36.0821
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "cd302f02c4b72a2766b937a15c602aaecf0c558b",
+  "cc": "JP",
+  "runs": 8,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1639",
+  "web": "https://www.pilatus.jp/"
+ },
+ "area_name": "ピラタス蓼科スノーリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}
