@@ -1,0 +1,40 @@
+{
+ "id": "jiigatake-snow",
+ "name": "爺ガ岳スキー場, Jiigatake Snow",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/324162841",
+ "include_ways": [
+  324162816,
+  324162817,
+  324162818,
+  324162819,
+  1437033019
+ ],
+ "osm_bbox": [
+  137.7865,
+  36.5547,
+  137.8101,
+  36.5661
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "a49c1598156961b75dba1bdd98423521965cfe64",
+  "cc": "JP",
+  "runs": 11,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1614",
+  "web": "https://www.jiigatake.com/"
+ },
+ "area_name": "爺ガ岳スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

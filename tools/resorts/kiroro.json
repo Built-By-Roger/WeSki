@@ -1,0 +1,45 @@
+{
+ "id": "kiroro",
+ "name": "キロロリゾート, Kiroro",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1081650641",
+ "include_ways": [
+  264453834,
+  264453835,
+  264453839,
+  264453842,
+  264453844,
+  278755617,
+  278755619,
+  278755624,
+  327029525,
+  1037700107
+ ],
+ "osm_bbox": [
+  140.9807,
+  43.0481,
+  141.0314,
+  43.078
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "dc149ee3d21fe9e7835c7c46db72272c25a6c040",
+  "cc": "JP",
+  "runs": 39,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "1311",
+  "web": "https://www.kiroro.co.jp/"
+ },
+ "area_name": "キロロリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "id": "yomase-onsen",
+ "name": "よませ温泉スキー場, Yomase Onsen",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/954663673",
+ "include_ways": [
+  161032389,
+  161032488,
+  161032679,
+  455835031,
+  1562516452
+ ],
+ "osm_bbox": [
+  138.4019,
+  36.7788,
+  138.4229,
+  36.7994
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "12352f587892e4f6fccbb208d5c054aacf3d1885",
+  "cc": "JP",
+  "runs": 12,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1621",
+  "web": "https://x-jam.jp/"
+ },
+ "area_name": "よませ温泉スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "第3連絡ペア"
+ ],
+ "isolated_notes": {
+  "第3連絡ペア": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 dead-end runs"
+}
