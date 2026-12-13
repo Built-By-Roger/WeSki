@@ -1,0 +1,53 @@
+{
+ "id": "skiareal-spindleruv-mlyn-medvedin",
+ "name": "Skiareál Špindlerův Mlýn - Medvědín",
+ "region": "dolnoslaskie, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/13943327",
+ "include_ways": [
+  27595087,
+  27595198,
+  28577868,
+  108211378,
+  109002848,
+  150477408,
+  337353251,
+  531759789,
+  1559005234
+ ],
+ "osm_bbox": [
+  15.5612,
+  50.7049,
+  15.6229,
+  50.7441
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0bd87c732c1cffdf2ef8743e9b73c520a67e6bf4",
+  "cc": "CZ",
+  "runs": 49,
+  "lifts": 9,
+  "rated": 0.898,
+  "skimap": "1828",
+  "web": "https://www.skiareal.cz/en/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Přehradní",
+  "Surface lift",
+  "Svatý Petr – hřiště"
+ ],
+ "isolated_notes": {
+  "Přehradní": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map",
+  "Svatý Petr – hřiště": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Přehradní"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "honokidaira",
+ "name": "ほうのき平スキー場, Honokidaira",
+ "region": "Gifu Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/449289364",
+ "include_ways": [
+  453398328,
+  453398329,
+  453398330,
+  453398331,
+  453398332
+ ],
+ "osm_bbox": [
+  137.4834,
+  36.1616,
+  137.4996,
+  36.1783
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "bbc4e9d4b8347211afa235c542a35248fbf8548a",
+  "cc": "JP",
+  "runs": 18,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1697",
+  "web": "https://hounoki-daira.com/"
+ },
+ "area_name": "ほうのき平スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

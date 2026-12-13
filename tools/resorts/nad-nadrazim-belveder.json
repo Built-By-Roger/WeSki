@@ -1,0 +1,39 @@
+{
+ "id": "nad-nadrazim-belveder",
+ "name": "Nad Nádražím - Belveder",
+ "region": "Plzeň, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/13986972",
+ "include_ways": [
+  45898959,
+  745696146,
+  745696147,
+  745696149,
+  745696155,
+  745696156
+ ],
+ "osm_bbox": [
+  13.2263,
+  49.1387,
+  13.2494,
+  49.1486
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "eb5ec1ee952234e9b1f63b3082d85617b129523a",
+  "cc": "CZ",
+  "runs": 13,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

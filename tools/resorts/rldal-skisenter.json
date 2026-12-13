@@ -1,0 +1,41 @@
+{
+ "id": "rldal-skisenter",
+ "name": "Røldal Skisenter",
+ "region": "Vestland, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "way/353490262",
+ "include_ways": [
+  248966857,
+  248966858,
+  248966859,
+  248966860,
+  248966870,
+  312090307
+ ],
+ "osm_bbox": [
+  6.7,
+  59.8112,
+  6.7671,
+  59.8418
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4c70c3b5d8568a6c58b2bc41f33a0c60084d60be",
+  "cc": "NO",
+  "runs": 22,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "4069",
+  "web": "https://www.roldal.com/"
+ },
+ "area_name": "Røldal Skisenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

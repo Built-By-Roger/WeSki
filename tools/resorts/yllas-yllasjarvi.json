@@ -1,0 +1,58 @@
+{
+ "id": "yllas-yllasjarvi",
+ "name": "Ylläs Ski Resort, Ylläsjärvi",
+ "region": "Lapland, Finland",
+ "tz": "Europe/Helsinki",
+ "auto": true,
+ "area_osm": "relation/8361489",
+ "include_ways": [
+  23480595,
+  23480598,
+  33433976,
+  33433977,
+  33433979,
+  33433980,
+  51100913,
+  51100917,
+  51100918,
+  51441958,
+  51441960,
+  108944654,
+  151260101,
+  151260102,
+  151260104,
+  151260105,
+  263409508,
+  263410514,
+  263420887,
+  787118687,
+  787118688,
+  1378175515
+ ],
+ "osm_bbox": [
+  24.1777,
+  67.5435,
+  24.2681,
+  67.5856
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "3b80ccceffc9f4a1723bca0c6d1610ee3d5d9bb6",
+  "cc": "FI",
+  "runs": 83,
+  "lifts": 22,
+  "rated": 1.0,
+  "skimap": "1835",
+  "web": "https://ski.yllas.fi/"
+ },
+ "area_name": "Ylläs Ski Resort, Ylläsjärvi",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "overlaps yllas-akaslompolo (already built): same ski area"
+}

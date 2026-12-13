@@ -1,0 +1,46 @@
+{
+ "id": "silichy",
+ "name": "Silichy",
+ "region": "Minskaya Voblasts', BY",
+ "tz": "Europe/Minsk",
+ "auto": true,
+ "area_osm": "way/305737721",
+ "include_ways": [
+  51338743,
+  95973310,
+  305731220,
+  305739675,
+  474128288,
+  963423588,
+  1419277166
+ ],
+ "osm_bbox": [
+  27.8222,
+  54.1494,
+  27.8469,
+  54.168
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4b823ad4454abc12fe3302ced585fdaefc3e1a1e",
+  "cc": "BY",
+  "runs": 12,
+  "lifts": 7,
+  "rated": 0.833,
+  "skimap": "1810",
+  "web": "https://silichy.by/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Вейк-парк"
+ ],
+ "isolated_notes": {
+  "Вейк-парк": "rule: not joined to the rest of the lifts on the map"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "sogndal-skisenter",
+ "name": "Sogndal skisenter",
+ "region": "Vestland, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/5743184",
+ "include_ways": [
+  208920308,
+  262474805,
+  591309495,
+  591309496,
+  1119925490
+ ],
+ "osm_bbox": [
+  6.9467,
+  61.2867,
+  6.9955,
+  61.3048
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "35f2773d2b582e0fae33444d7f1964d9c95766ec",
+  "cc": "NO",
+  "runs": 13,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "14569",
+  "web": "https://www.sogndalskisenter.no/"
+ },
+ "area_name": "Sogndal skisenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
