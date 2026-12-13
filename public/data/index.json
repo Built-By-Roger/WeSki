@@ -1623,6 +1623,27 @@
   ]
  },
  {
+  "id": "espace-diamant",
+  "name": "Espace Diamant",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.78117,
+  "lon": 6.58983,
+  "baseLat": 45.8333,
+  "baseLon": 6.57086,
+  "top": 2047,
+  "base": 1008,
+  "trails": 156,
+  "lifts": 85,
+  "zones": false,
+  "bytes": 3470258,
+  "checked": false,
+  "ext": [
+   10604,
+   13068
+  ]
+ },
+ {
   "id": "fernie-alpine",
   "name": "Fernie Alpine",
   "region": "British Columbia, Canada",
@@ -1805,7 +1826,7 @@
   "trails": 51,
   "lifts": 6,
   "zones": true,
-  "bytes": 480338,
+  "bytes": 449535,
   "checked": true,
   "ext": [
    2492,
@@ -2363,6 +2384,48 @@
   ]
  },
  {
+  "id": "le-grand-domaine",
+  "name": "Le Grand Domaine",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.44394,
+  "lon": 6.35859,
+  "baseLat": 45.47887,
+  "baseLon": 6.42127,
+  "top": 2515,
+  "base": 1255,
+  "trails": 111,
+  "lifts": 56,
+  "zones": true,
+  "bytes": 2272608,
+  "checked": false,
+  "ext": [
+   9320,
+   11840
+  ]
+ },
+ {
+  "id": "le-grand-massif",
+  "name": "Le Grand Massif",
+  "region": "Haute-Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.97667,
+  "lon": 6.70244,
+  "baseLat": 46.08139,
+  "baseLon": 6.68058,
+  "top": 2483,
+  "base": 687,
+  "trails": 136,
+  "lifts": 69,
+  "zones": true,
+  "bytes": 3281971,
+  "checked": false,
+  "ext": [
+   11396,
+   12650
+  ]
+ },
+ {
   "id": "le-massif",
   "name": "Le Massif",
   "region": "Quebec, Canada",
@@ -2426,6 +2489,27 @@
   ]
  },
  {
+  "id": "les-deux-alpes",
+  "name": "Les Deux Alpes",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.99875,
+  "lon": 6.23708,
+  "baseLat": 44.98761,
+  "baseLon": 6.11607,
+  "top": 3511,
+  "base": 958,
+  "trails": 84,
+  "lifts": 43,
+  "zones": true,
+  "bytes": 2088939,
+  "checked": false,
+  "ext": [
+   11344,
+   6064
+  ]
+ },
+ {
   "id": "les-grands-montets",
   "name": "Chamonix: Grands Montets",
   "region": "Haute-Savoie, France",
@@ -2444,6 +2528,27 @@
   "ext": [
    4214,
    4844
+  ]
+ },
+ {
+  "id": "les-sybelles",
+  "name": "Les Sybelles",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.20924,
+  "lon": 6.18276,
+  "baseLat": 45.29281,
+  "baseLon": 6.23167,
+  "top": 2587,
+  "base": 1092,
+  "trails": 132,
+  "lifts": 73,
+  "zones": true,
+  "bytes": 2445409,
+  "checked": false,
+  "ext": [
+   9880,
+   11440
   ]
  },
  {
@@ -5022,6 +5127,27 @@
   ]
  },
  {
+  "id": "val-cenis",
+  "name": "Val Cenis",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.26122,
+  "lon": 6.93306,
+  "baseLat": 45.27382,
+  "baseLon": 6.81703,
+  "top": 2738,
+  "base": 1307,
+  "trails": 63,
+  "lifts": 32,
+  "zones": true,
+  "bytes": 2045690,
+  "checked": false,
+  "ext": [
+   10850,
+   4704
+  ]
+ },
+ {
   "id": "val-gardena-groden-gherdeina",
   "name": "Val Gardena",
   "region": "Bolzano/Bozen, Italy",
@@ -5141,7 +5267,7 @@
   "trails": 67,
   "lifts": 10,
   "zones": false,
-  "bytes": 463548,
+  "bytes": 405555,
   "checked": true,
   "ext": [
    3346,

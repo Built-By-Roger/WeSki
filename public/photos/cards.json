@@ -384,6 +384,11 @@
   "runs": 30,
   "lifts": 7
  },
+ "espace-diamant": {
+  "made": "2026-12-13",
+  "runs": 156,
+  "lifts": 85
+ },
  "fernie-alpine": {
   "made": "2026-11-25",
   "runs": 133,
@@ -559,6 +564,16 @@
   "runs": 161,
   "lifts": 13
  },
+ "le-grand-domaine": {
+  "made": "2026-12-13",
+  "runs": 111,
+  "lifts": 56
+ },
+ "le-grand-massif": {
+  "made": "2026-12-13",
+  "runs": 136,
+  "lifts": 69
+ },
  "le-massif": {
   "made": "2026-11-25",
   "runs": 59,
@@ -574,10 +589,20 @@
   "runs": 46,
   "lifts": 27
  },
+ "les-deux-alpes": {
+  "made": "2026-12-13",
+  "runs": 84,
+  "lifts": 43
+ },
  "les-grands-montets": {
   "made": "2026-11-25",
   "runs": 21,
   "lifts": 9
+ },
+ "les-sybelles": {
+  "made": "2026-12-13",
+  "runs": 132,
+  "lifts": 73
  },
  "liberty-mountain": {
   "made": "2026-11-25",
@@ -1187,6 +1212,11 @@
  "vail": {
   "made": "2026-11-25",
   "runs": 212,
+  "lifts": 32
+ },
+ "val-cenis": {
+  "made": "2026-12-13",
+  "runs": 63,
   "lifts": 32
  },
  "val-gardena-groden-gherdeina": {
