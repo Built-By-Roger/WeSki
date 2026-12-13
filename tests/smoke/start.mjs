@@ -126,6 +126,7 @@ try {
   // keyboard closed (Done): the list does not move at all. A jolt can be over in 0.1 s, so a recording that looked away
   // for that long is made again, up to five times.
   let frames, gap, moved;
+  const gaps = [];
   for (let i = 1; i <= 5; i++) {
     if (i > 1) {
       await page.evaluate(() => { document.querySelector('#f-resort').focus(); window.__kbSet({ height: 450, offsetTop: 0 }); });
@@ -142,9 +143,11 @@ try {
     await listSettled();
     frames = await recorded();
     gap = Math.round(await page.evaluate(() => window.__rec.gap));
+    gaps.push(gap);
     moved = frames.find(([t, h]) => Math.abs(t) > 1 || Math.abs(h - 844) > 1);
     if (moved || gap < 90) break;
   }
+  console.log(`Keyboard closing: looked away for at most ${gaps.join(', ')} ms (90 or more is recorded again), ${gaps.length - 1} repeat(s) of at most 4.`);
   if (gap >= 90 && !moved) fail(`could not check that the list stays still when the keyboard closes: each of five recordings looked away too long (the last one for ${gap} ms), the machine is too slow`);
   if (moved) fail(`the list jolted when the keyboard closed (top ${moved[0]}, height ${moved[1]})`);
   if (new Set(frames.map((x) => x[2])).size > 1) fail('the search field changed height when the keyboard closed');
@@ -201,23 +204,22 @@ try {
     await until(page, 'the imitated notch to apply', () => getComputedStyle(document.documentElement).getPropertyValue('--sat').trim() === '47px');
     await listSettled();
     const g = await page.locator('#start-panel .grab').boundingBox();
-    await page.evaluate(() => { const pn = document.querySelector('#start-panel'), h = pn.querySelector('h2'), b = pn.querySelector('.grab'); window.__record(() => [Math.round(h.getBoundingClientRect().top), Math.round(b.getBoundingClientRect().top), Math.round(pn.getBoundingClientRect().top), Math.round(pn.getBoundingClientRect().height)], 1400); });
+    await page.evaluate(() => { const pn = document.querySelector('#start-panel'), h = pn.querySelector('h2'), b = pn.querySelector('.grab'); window.__record(() => [Math.round(h.getBoundingClientRect().top), Math.round(b.getBoundingClientRect().top), Math.round(pn.getBoundingClientRect().top), Math.round(pn.getBoundingClientRect().height),
+      // whether the panel's slide animation is running, and when: places alone can miss it on a slow machine
+      pn.getAnimations().some((a) => a.transitionProperty === 'transform'), performance.now()], 1400); });
     await page.evaluate(async ({ x, y }) => { const el = document.elementFromPoint(x, y); const ev = (t, yy) => el.dispatchEvent(new PointerEvent(t, { bubbles: true, clientX: x, clientY: yy, pointerId: 1, pointerType: 'touch', isPrimary: true }));
-      ev('pointerdown', y); for (let i = 1; i <= 6; i++) { await new Promise((r) => requestAnimationFrame(r)); ev('pointermove', y - 40 * i); } window.__rel = window.__rec.frames.length; ev('pointerup', y - 240);
-      // whether the panel's slide animation is running just after letting go (frames alone can miss it on a slow machine)
-      await new Promise((r) => requestAnimationFrame(r)); window.__anim = document.querySelector('#start-panel').getAnimations().some((a) => a.transitionProperty === 'transform'); }, { x: g.x + g.width / 2, y: g.y + g.height / 2 });
+      ev('pointerdown', y); for (let i = 1; i <= 6; i++) { await new Promise((r) => requestAnimationFrame(r)); ev('pointermove', y - 40 * i); } window.__rel = [window.__rec.frames.length, performance.now()]; ev('pointerup', y - 240); }, { x: g.x + g.width / 2, y: g.y + g.height / 2 });
     await listSettled();
-    const nt = await recorded(), [rel, anim] = await page.evaluate(() => [window.__rel, window.__anim]);
+    const nt = await recorded(), [rel, relAt] = await page.evaluate(() => window.__rel);
     if (!(await page.locator('#start-panel.full').count())) fail('a quick slide up did not open the list to the whole screen');
     const under = nt.filter(([h, b]) => h < 47 || b < 47);
     if (under.length) fail(`with a notch, the list's title or grab bar went under it while gliding up (highest title ${Math.min(...nt.map((r) => r[0]))}, grab bar ${Math.min(...nt.map((r) => r[1]))})`);
     const end = nt[nt.length - 1];
     // it glides up as one piece, the same way it slides down to its bar: whole height from the first frame after letting
-    // go, and at least one frame between where the finger left it and the top (measuring it used to stop the glide dead)
-    const before = nt[rel - 1][2], after = nt.slice(rel);
-    const glide = after.filter(([, , t]) => t > 2 && t < before - 2);
+    // go, and its slide (0.3 s) is running whenever it is looked at in the first 0.25 s (measuring it used to stop it dead)
+    const after = nt.slice(rel);
     if (new Set(after.map((r) => r[3])).size > 1) fail(`the list changed its height while gliding up (${[...new Set(after.map((r) => r[3]))].join(', ')} px): it should slide as one piece`);
-    if (!glide.length && !anim) fail('the list jumped to the top instead of gliding there');
+    if (!after.some((r) => r[4]) || after.some((r) => !r[4] && r[5] - relAt < 250)) fail('the list jumped to the top instead of gliding there');
     if (nt.some(([h]) => h < end[0] - 4)) fail(`the title went above its final place and came back down (lowest ${Math.min(...nt.map((r) => r[0]))}, final ${end[0]})`);
     await page.locator('#start-panel .grab').tap();
     await listSettled();
