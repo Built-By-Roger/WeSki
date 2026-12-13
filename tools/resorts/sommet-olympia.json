@@ -1,0 +1,41 @@
+{
+ "id": "sommet-olympia",
+ "name": "Sommet Olympia",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/397906931",
+ "include_ways": [
+  208507359,
+  208507360,
+  208507361,
+  258792772,
+  258792775,
+  258792777
+ ],
+ "osm_bbox": [
+  -74.1295,
+  45.9076,
+  -74.1057,
+  45.9226
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "8707cfba777ce41e7e7d47fa8013786a604c62e4",
+  "cc": "CA",
+  "runs": 45,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "73",
+  "web": "https://www.sommets.com/fr/discover-les-sommets/sommet-olympia/"
+ },
+ "area_name": "Sommet Olympia",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

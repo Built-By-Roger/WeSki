@@ -179,10 +179,6 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
-  "bear-creek-mountain-slopes": {
-   "country": "US",
-   "checked": "2026-12-13"
-  },
   "bear-mountain": {
    "country": "US",
    "phone": "909-866-2447",
@@ -223,6 +219,10 @@
    "hours": "During operating hours",
    "source": "https://berkshireeast.com/the-resort/policies",
    "checked": "2026-11-23"
+  },
+  "big-bear": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "big-boulder": {
    "country": "US",
@@ -265,10 +265,6 @@
    "source": "https://www.boltonvalley.com/the-resort/contact-us/",
    "checked": "2026-11-23"
   },
-  "boreal-mountain": {
-   "country": "US",
-   "checked": "2026-12-13"
-  },
   "boston-mills": {
    "country": "US",
    "phone": "800-875-4241",
@@ -276,6 +272,10 @@
    "label": "Ski patrol",
    "source": "https://skimap.org/skimaps/view/38726",
    "checked": "2026-11-24"
+  },
+  "bousquet-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "boyne-highlands": {
    "country": "US",
@@ -367,17 +367,13 @@
    "source": "https://skiburke.com/plan-your-trip/contact-us",
    "checked": "2026-11-23"
   },
-  "buttermilk": {
-   "country": "US",
-   "checked": "2026-12-13"
-  },
-  "butternut": {
-   "country": "US",
-   "checked": "2026-12-13"
-  },
   "camelback-mountain": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "campgaw-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "cannon-mountain": {
    "country": "US",
@@ -521,10 +517,6 @@
    "source": "https://skimap.org/skimaps/view/32012",
    "checked": "2026-11-24"
   },
-  "greek-peak-mountain": {
-   "country": "US",
-   "checked": "2026-12-13"
-  },
   "grouse-mountain": {
    "country": "CA",
    "phone": "604.998.4321",
@@ -538,10 +530,6 @@
    "country": "US",
    "checked": "2026-11-24"
   },
-  "hakuba-happo-one": {
-   "country": "JP",
-   "checked": "2026-12-13"
-  },
   "heavenly": {
    "country": "US",
    "phone": "530-542-6944",
@@ -549,10 +537,6 @@
    "label": "Heavenly Ski Patrol (emergency)",
    "source": "https://skiheavenly.com/explore-the-resort/about-the-resort/guest-services",
    "checked": "2026-11-23"
-  },
-  "hidden-valley-missouri": {
-   "country": "US",
-   "checked": "2026-12-13"
   },
   "hidden-valley-pennsylvania": {
    "country": "US",
@@ -562,6 +546,10 @@
    "source": "https://skimap.org/skimaps/view/30652",
    "checked": "2026-11-24"
   },
+  "holiday-mountain-new-york": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "holiday-valley": {
    "country": "US",
    "checked": "2026-11-24"
@@ -569,6 +557,10 @@
   "homewood": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "horseshoe-valley": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "hunter-mountain": {
    "country": "US",
@@ -775,6 +767,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "mont-blanc": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mont-orford": {
    "country": "CA",
    "phone": "819-843-6548 ext. 8448",
@@ -800,17 +796,21 @@
    "source": "https://skimap.org/skimaps/view/34847",
    "checked": "2026-11-23"
   },
-  "montage-mountain": {
-   "country": "US",
-   "checked": "2026-12-13"
-  },
   "montana-snowbowl": {
    "country": "US",
    "checked": "2026-11-23"
   },
+  "morin-heights": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mount-ashland": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "mount-peter": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "mount-rose-tahoe": {
    "country": "US",
@@ -999,7 +999,7 @@
    "note": "The resort asks guests to alert its slope rescue through the free EchoSOS app.",
    "checked": "2026-11-23"
   },
-  "pleasant-mountain": {
+  "plattekill-mountain": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -1092,10 +1092,6 @@
    "source": "https://skimap.org/skimaps/view/41939",
    "checked": "2026-11-23"
   },
-  "shawnee-mountain": {
-   "country": "US",
-   "checked": "2026-12-13"
-  },
   "sierra-at-tahoe": {
    "country": "US",
    "checked": "2026-11-23"
@@ -1184,6 +1180,10 @@
    "label": "Solitude Ski Patrol (emergency only)",
    "source": "https://www.solitudemountain.com/mountain-and-village/mountain-information/mountain-safety",
    "checked": "2026-11-23"
+  },
+  "sommet-olympia": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "sommet-saint-sauveur": {
    "country": "CA",
@@ -1365,10 +1365,6 @@
   "welch-village": {
    "country": "US",
    "checked": "2026-11-23"
-  },
-  "west-mountain": {
-   "country": "US",
-   "checked": "2026-12-13"
   },
   "whistler-blackcomb": {
    "country": "CA",

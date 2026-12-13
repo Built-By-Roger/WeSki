@@ -1,0 +1,48 @@
+{
+ "id": "horseshoe-valley",
+ "name": "Horseshoe Valley",
+ "region": "Ontario, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/1274873851",
+ "include_ways": [
+  257961134,
+  257961135,
+  257961138,
+  257961140,
+  1019743658,
+  1019743659,
+  1132614105
+ ],
+ "osm_bbox": [
+  -79.6822,
+  44.5398,
+  -79.6642,
+  44.5544
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "e60a38601caaf68c3154b8092bc6be2b478fef69",
+  "cc": "CA",
+  "runs": 31,
+  "lifts": 7,
+  "rated": 0.935,
+  "skimap": "2164",
+  "web": "https://www.horseshoeresort.com/"
+ },
+ "area_name": "Horseshoe Valley Resort",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ }
+}
