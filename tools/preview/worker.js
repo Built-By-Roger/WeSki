@@ -2,6 +2,7 @@
 // - The app itself is bundled into this Worker (tools/preview/deploy.mjs).
 // - Map files come from R2: preview/data/<id>/<file> (the branch's own rebuilt maps) first, else the live
 //   data/<id>/<file>, so every mountain opens and the ones rebuilt for the branch show the new data.
+// - GET /api/me answers as a signed-in tester with a pass ("Simulate free tier" turns it off).
 // - GET /api/* (weather, forecast, resort status) is passed to the live site; groups, sign-in and purchases are not
 //   available in the preview and answer with an empty reply.
 import { FILES } from './.build/manifest.js';
@@ -16,6 +17,11 @@ export default {
     // the radar is served here, so a branch that changes it can be tried before the live site has it
     if (req.method === 'GET' && /^\/api\/radar(\/img|\/tile)?$/.test(url.pathname)) return radarResponse(url);
     if (url.pathname.startsWith('/api/')) {
+      // Everyone on the preview is a signed-in tester with a pass (owner's request, 2026-12-13), so paid features can
+      // be tried; "Simulate free tier" in Appearance & advanced turns it off. Nothing reaches the live accounts.
+      if (req.method === 'GET' && url.pathname === '/api/me') {
+        return new Response(JSON.stringify({ signedIn: true, email: 'preview tester', pass: { active: true, comp: true }, trialUsed: true, purchases: [], terms: [], paywall: true }), { headers: { 'content-type': 'application/json' } });
+      }
       if (req.method === 'GET' && !url.pathname.startsWith('/api/groups')) {
         const r = await fetch(LIVE + url.pathname + url.search, { headers: { 'user-agent': 'skiwithme-preview' } });
         return new Response(r.body, { status: r.status, headers: { 'content-type': r.headers.get('content-type') || 'application/json' } });
