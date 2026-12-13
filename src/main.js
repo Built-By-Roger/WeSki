@@ -20,6 +20,7 @@ import { stepColor, stepLevel, overWarning } from './routesteps.js';
 import { pocketOffered, removePocket } from './pocket.js';
 import { ticksDue } from './ticks.js';
 import { closeDay } from './dayend.js';
+import { reopened } from './resume.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 // The 3D map (three.js) loads when the first mountain opens, not with the start screen.
 let mapCodeP = null;
@@ -295,7 +296,7 @@ function initMap(id) {
     renderChrome();
     S.wx = null; refreshWeather(false).catch(() => {});
     await recoverSession();
-    if (S.crumbsOn) { startCrumbs(); loadHistory(); }
+    if (S.crumbsOn) { startCrumbs(resumeOffered()); loadHistory(); }
     if (!ticking) { ticking = true; setInterval(tick, 1000); }
     window.skiwithme = S; // handy for debugging from the Safari console
     flushContrib().catch(() => {});
@@ -445,13 +446,14 @@ async function boot() {
   }
   const ageChecked = storeAgeCheck().catch(() => {});
   // Straight to the map when rejoining a group (you're mid-ski-day) or when asked to skip.
-  const saved = prefs.get('group', null), q = new URLSearchParams(location.search), back = takeReopen();
+  const q = new URLSearchParams(location.search), back = takeReopen(), saved = reopened(prefs.get('group', null), !!back);
+  if (saved) prefs.set('group', saved);
   if (saved || back || q.has('skip')) {
     const want = (saved && saved.resort) || back?.resort || q.get('skip') || 'jay-peak';
     try {
       await initMap(placeById(want)?.available ? want : 'jay-peak');
       hideSplash();
-      if (saved) ageChecked.then(() => { if (prefs.get('group', null)) joinGroup(saved.code, saved.sharing, true); });
+      if (saved) ageChecked.then(() => { if (prefs.get('group', null)) joinGroup(saved.code, saved.sharing, true, saved.resume); });
       if (back?.resort === want) restoreAfterReload(back, acctReady);
     } catch (e) { bootFailed(e); }
     return;
@@ -1081,8 +1083,8 @@ function showUpdateBar() {
     <button class="up-x" data-act="update-later" aria-label="${esc(t('Not now'))}">✕</button>`;
   document.body.appendChild(el);
 }
-// Tapping Reload inside a mountain comes back to it: the ski day is saved first and resumes, the group rejoins as on any
-// start, and a dropped pin and the directions being followed are put back.
+// Tapping Reload inside a mountain comes back to it: the ski day is saved first and resumes, the group rejoins with
+// sharing as it was (src/resume.js), and a dropped pin and the directions being followed are put back.
 const REOPEN = 'weski:reopen';
 async function reloadKeepingPlace() {
   if (S.map && S.place && isHidden('#start')) {
@@ -1367,8 +1369,10 @@ function fpsReadout() {
   tick(); fpsReadout.timer = setInterval(tick, 500);
 }
 
-function ensureLocation() {
+/** quiet: use location only if it is already allowed, and ask nothing (while "Resume sharing" is on offer). */
+function ensureLocation(quiet = false) {
   if (S.loc.active) return;
+  if (quiet) { S.loc.startIfAllowed(); return; }
   // The first time location is turned on, ask once (an active choice, never pre-ticked) whether to help the maps.
   if (!S.testMode && prefs.get('contribAsked', null) == null) { askMapHelp(); return; }
   S.loc.start();
@@ -1452,7 +1456,7 @@ function startSession(kind) {
   S.tracker = new Tracker(S.geo, S.resort.lifts);
   stopCrumbs();                               // stats tracking records the track itself from here on
   S.session = { id: 's' + Date.now(), resort: S.place.id, kind, group: kind === 'group' ? S.group?.code : null, start: Date.now(), sim: S.testMode, end: null, active: true, routes: [], points: S.tracker.points, stats: null };
-  ensureLocation();
+  ensureLocation(kind === 'group' && resumeOffered());
   wakeLock();
 }
 
@@ -1497,7 +1501,7 @@ async function recoverSession() {
       S.tracker.points = s.points;
       S.tracker.state = s.points.length ? s.points[s.points.length - 1][4] : 0;
       S.session = s;
-      ensureLocation(); wakeLock();
+      ensureLocation(resumeOffered()); wakeLock();
       toast('Resumed your tracking session.');
     } else {
       s.active = false; s.end = lastT; s.stats = stripStats({ ...computeStats(s.points), rejected: s.stats?.rejected || 0 });
@@ -1524,10 +1528,10 @@ function skiOnly(P) {
   return out;
 }
 
-function startCrumbs() {
+function startCrumbs(quiet = false) {
   if (!S.crumbsOn || S.tracker || S.crumbRec || !S.map) return;
   S.crumbRec = new Tracker(S.geo, S.resort.lifts);
-  ensureLocation();
+  ensureLocation(quiet);
   wakeLock();
 }
 
@@ -1578,7 +1582,10 @@ function tracksCard() {
 // ---------- group
 function myId() { return S.group?.client?.id || S.profile.id; }
 
-async function joinGroup(code, sharing = false, silent = false) {
+/** Sharing was on when the app was last closed, and the person has not answered the offer to resume it yet. */
+function resumeOffered() { return !!prefs.get('group', null)?.resume; }
+
+async function joinGroup(code, sharing = false, silent = false, resume = false) {
   code = groupCode(code);
   if (!code) { if (!silent) toast('A group code is 6 letters and numbers.'); return; }
   if (S.group) S.group.client.stop();
@@ -1614,7 +1621,7 @@ async function joinGroup(code, sharing = false, silent = false) {
     },
   }, S.place.id);
   g.client.sharing = sharing;
-  prefs.set('group', { code, sharing, resort: S.place.id });
+  prefs.set('group', { code, sharing, resort: S.place.id, resume });
   if (sharing) { ensureLocation(); wakeLock(); }
   renderChrome();
 }
@@ -2049,7 +2056,10 @@ function renderChrome() {
     g.textContent = `${S.group.code} · ${n}${S.group.status === 'online' ? '' : ' · offline'}${S.sharing ? ' · sharing' : ''}`;
     g.className = 'pill' + (S.sharing && S.group.status === 'online' ? ' live' : '');
   } else g.className = 'pill hidden';
-  announcePills([gp, fp, g]);
+  const offer = !!S.group && resumeOffered();
+  $('#resume-bar').classList.toggle('hidden', !offer);
+  // spoken once the group has answered: the pill's "offline" and "online" just before would cut it off
+  announcePills([gp, fp, g, offer && S.group.state && $('#resume-bar span')]);
   $('#resort-btn-name').textContent = S.place?.name || '';
   $('#infobar').classList.toggle('hidden', !S.place);
   $('#searchbtn').classList.toggle('hidden', !S.place);
@@ -3464,6 +3474,7 @@ async function onClick(e) {
       if (ok) then?.(); else ageRefused();
       break;
     }
+    case 'resume-sharing': case 'resume-later': $('#group-pill').focus(); setSharing(act === 'resume-sharing'); break;
     case 'update-reload': b.disabled = true; await reloadKeepingPlace(); break;
     case 'update-later': $('#update-bar')?.remove(); break;
     case 'up-plans': hideModal(); if (!$('#start').classList.contains('hidden')) $('#sheet').classList.add('over-start'); openSheet('pass', d.why); break;

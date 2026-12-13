@@ -5,6 +5,7 @@
 //  4. Pocket mode can be unlocked by holding Enter.
 //  5. "Before you ski" and the legal viewer over it are named, hold the focus and make everything behind them inert.
 //  6. A pop-up is a named dialog that holds the focus; Escape closes it and puts the focus back.
+//  7. "Resume sharing" after opening the app again in a group: offered, announced, covers no button, asks location only then.
 // SHOT_DIR=<folder> keeps screenshots at 360 px and desktop width.
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
@@ -184,6 +185,55 @@ try {
     if (!(await page.locator('#pocket.hidden').count())) fail('holding Enter did not unlock pocket mode');
   }
 
+  // 7. opened again in a group with sharing on: rejoined with sharing off, and "Resume sharing" is offered (#323)
+  await page.context().close();
+  for (const [width, height, theme] of [[360, 640, 'dark'], [430, 932, 'light']]) {
+    page = await newPage(width, height, true);
+    const sent = [];
+    await page.context().routeWebSocket(/\/api\/groups\/ABC234\/ws/, (ws) => ws.onMessage((m) => {
+      const msg = JSON.parse(m);
+      sent.push(msg);
+      if (msg.t === 'hello') ws.send(JSON.stringify({ t: 'state', now: Date.now(), resort: 'jay-peak', members: [{ id: msg.id, name: 'Ann', sharing: false }], closures: [] }));
+    }));
+    await page.addInitScript((theme) => {
+      localStorage.setItem('weski:theme', JSON.stringify(theme));
+      localStorage.setItem('weski:contribAsked', 'true');
+      if (!localStorage.getItem('weski:group')) localStorage.setItem('weski:group', JSON.stringify({ code: 'ABC234', sharing: true, resort: 'jay-peak' }));
+      window.gpsAsked = 0;
+      navigator.geolocation.watchPosition = () => ++window.gpsAsked;
+      navigator.geolocation.getCurrentPosition = () => { window.gpsAsked++; };
+    }, theme);
+    const bar = page.locator('#resume-bar:not(.hidden)');
+    const open = async () => { sent.length = 0; await page.goto(ORIGIN); await page.locator('#group-pill:not(.hidden)').waitFor({ timeout: 60000 }); for (let i = 0; i < 50 && sent.length < 2; i++) await page.waitForTimeout(100); await page.waitForTimeout(1500); };
+    const shares = () => sent.filter((m) => m.t === 'share').map((m) => m.on).join();
+    for (const time of ['first', 'second']) {
+      await open();
+      if (!(await bar.isVisible())) fail(`opened again, ${time} time: "Resume sharing" is not offered`);
+      if (shares() !== 'false') fail(`opened again, ${time} time: the group was told sharing "${shares()}", not off`);
+      if (await page.evaluate(() => window.gpsAsked)) fail(`opened again, ${time} time: location was asked for before "Resume sharing" was tapped`);
+    }
+    if (!(await page.locator('#sr-status').textContent()).includes('Sharing paused')) fail('the offer to resume sharing was not announced');
+    const covered = await page.evaluate(() => {
+      const box = (el) => el.getBoundingClientRect(), b = box(document.querySelector('#resume-bar'));
+      const small = [...document.querySelectorAll('#resume-bar button')].filter((el) => box(el).height < 38).length;
+      return [...document.querySelectorAll('#fabs button, #searchbtn, #infobar, #tabs, #topbar button')].filter((el) => { const r = box(el); return r.width && r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top; })
+        .map((el) => el.id || el.dataset.act).concat(small ? ['(its own buttons are too small)'] : []);
+    });
+    if (covered.length) fail(`the offer to resume sharing at ${width} px covers ${covered.join(', ')}`);
+    await shot(`a11y-resume-${width}-${theme}`);
+    await page.getByRole('button', { name: 'Resume sharing' }).click();
+    if (await bar.count()) fail('the offer stayed after "Resume sharing"');
+    if (shares() !== 'false,true') fail(`"Resume sharing" told the group "${shares()}"`);
+    if (!(await page.evaluate(() => window.gpsAsked))) fail('"Resume sharing" did not turn location on');
+    if (await focusId() !== 'group-pill') fail(`after "Resume sharing" the focus is on ${await focusId()}`);
+    await open();
+    await page.locator('#resume-bar').getByRole('button', { name: 'Not now' }).click();
+    if (await bar.count()) fail('the offer stayed after "Not now"');
+    await open();
+    if (await bar.count()) fail('the offer came back after "Not now"');
+    await page.context().close();
+  }
+
   // desktop width picture
   if (KEEP_SHOTS) {
     const desk = await newPage(1280, 800, false);
@@ -208,5 +258,5 @@ if (problems.length) {
   console.error('Accessibility test FAILED:\n' + problems.map((p) => ' - ' + p).join('\n'));
   process.exit(1);
 }
-console.log('Accessibility test passed: panel focus, Escape, inert background, pocket mode by keyboard, agreement screen, legal viewer and pop-ups.');
+console.log('Accessibility test passed: panel focus, Escape, inert background, pocket mode by keyboard, agreement screen, legal viewer, pop-ups and "Resume sharing".');
 process.exit(0);

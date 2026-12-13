@@ -34,6 +34,11 @@ export class Locator {
     );
   }
 
+  /** Start only if location is already allowed here: never brings up the question. */
+  async startIfAllowed() {
+    try { if ((await navigator.permissions.query({ name: 'geolocation' })).state === 'granted') this.start(); } catch { /* cannot tell: wait for a tap */ }
+  }
+
   stop() {
     if (this.watch != null) navigator.geolocation.clearWatch(this.watch);
     this.watch = null;

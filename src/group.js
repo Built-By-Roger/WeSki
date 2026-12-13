@@ -57,11 +57,9 @@ export class GroupClient {
       this.retry = 0;
       this.kept = false;
       this.send({ ...this.hello(), resort: this.resort });
-      // Restore our sharing choice after a reconnect, and re-send the latest fix.
-      if (this.sharing) {
-        this.send({ t: 'share', on: true });
-        if (this.lastPos) this.send({ t: 'pos', ...this.lastPos });
-      }
+      // The room keeps a member's last choice: say ours each time, then re-send the latest fix.
+      this.send({ t: 'share', on: this.sharing });
+      if (this.sharing && this.lastPos) this.send({ t: 'pos', ...this.lastPos });
       this.h.status?.('online');
       clearInterval(this.ping);
       this.ping = setInterval(() => this.send({ t: 'ping' }), 25000);

@@ -54,6 +54,14 @@ describe('main.js is wired to the tested modules', () => {
     expect(main).toContain('nav.over=overWarning(S.resort,r,S.maxDiff,fmtDist)');
     expect(part('function sheetSteps(')).toContain('stepLevel(S.resort,s)');
   });
+  it('opening the app again in a group: sharing waits for a tap, and location is asked for only then', () => {
+    expect(part('async function boot(')).toContain("saved=reopened(prefs.get('group',null),!!back);if(saved)prefs.set('group',saved);");
+    expect(part('async function boot(')).toContain('joinGroup(saved.code,saved.sharing,true,saved.resume)');
+    expect(main).toContain('startCrumbs(resumeOffered())');
+    expect(part('function startSession(')).toContain("ensureLocation(kind==='group'&&resumeOffered())");
+    expect(part('async function recoverSession(')).toContain('ensureLocation(resumeOffered())');
+    expect(part('function ensureLocation(')).toMatch(/if\(quiet\)\{S\.loc\.startIfAllowed\(\);return;\}/);
+  });
   it('free forecast: the chosen mountain is passed on (src/forecast/ui.js)', () => {
     expect(tight(code('src/forecast/ui.js'))).toContain('tasteResort(fc.here,fc.list,fc.pick)');
   });

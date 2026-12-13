@@ -59,7 +59,7 @@ describe('group connection (src/group.js)', () => {
     expect(last().url).toBe('wss://app.test/api/groups/ABC234/ws');
     expect(h.seen.status).toEqual(['connecting']);
     last().open();
-    expect(last().sent).toEqual([{ t: 'hello', id: 'member-0001', name: 'Ann', resort: 'stowe', key: '' }]);
+    expect(last().sent).toEqual([{ t: 'hello', id: 'member-0001', name: 'Ann', resort: 'stowe', key: '' }, { t: 'share', on: false }]);
     expect(h.seen.status).toEqual(['connecting', 'online']);
     vi.advanceTimersByTime(25000);
     expect(last().sent.at(-1)).toEqual({ t: 'ping' });
@@ -70,14 +70,22 @@ describe('group connection (src/group.js)', () => {
     const g = new GroupClient('ABC234', { id: 'member-0001' }, handlers());
     last().open();
     g.sendPos({ x: 1, y: 2 });
-    expect(last().sent.map((m) => m.t)).toEqual(['hello']);
+    expect(last().sent.map((m) => m.t)).toEqual(['hello', 'share']);
     g.setSharing(true);
     g.sendPos({ x: 3, y: 4 });
-    expect(last().sent.slice(1)).toEqual([{ t: 'share', on: true, clear: false }, { t: 'pos', x: 3, y: 4 }]);
+    expect(last().sent.slice(2)).toEqual([{ t: 'share', on: true, clear: false }, { t: 'pos', x: 3, y: 4 }]);
     last().close();
     vi.advanceTimersByTime(1000);
     last().open();
     expect(last().sent).toEqual([{ t: 'hello', id: 'member-0001', resort: null, key: '' }, { t: 'share', on: true }, { t: 'pos', x: 3, y: 4 }]);
+    g.stop();
+  });
+
+  it('rejoining without sharing tells the room so: it would otherwise go on showing the member as sharing', () => {
+    const g = new GroupClient('ABC234', { id: 'member-0001' }, handlers());
+    g.lastPos = { x: 3, y: 4 };
+    last().open();
+    expect(last().sent.slice(1)).toEqual([{ t: 'share', on: false }]);
     g.stop();
   });
 
@@ -211,6 +219,17 @@ describe('location source (src/location.js)', () => {
     expect(errors[1]).toContain('Location Services');
     expect(gps.clearWatch).toHaveBeenCalledWith(7);
     expect(loc.active).toBe(false);
+  });
+
+  it('started quietly, it watches only where location is already allowed', async () => {
+    for (const [permissions, calls] of [[undefined, 0], [{ query: async () => { throw new TypeError(); } }, 0], [{ query: async () => ({ state: 'prompt' }) }, 0],
+      [{ query: async () => ({ state: 'denied' }) }, 0], [{ query: async () => ({ state: 'granted' }) }, 1]]) {
+      vi.stubGlobal('navigator', { geolocation: gps, permissions });
+      const { loc, errors } = make();
+      await loc.startIfAllowed();
+      expect(gps.watchPosition).toHaveBeenCalledTimes(calls);
+      expect(errors).toEqual([]);
+    }
   });
 
   it('simulated location stops the GPS, ignores its fixes, and places the skier where tapped', () => {

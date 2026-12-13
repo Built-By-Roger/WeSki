@@ -836,4 +836,5 @@ export default {
   1841: "Ambulance",
   1842: "Politie",
   1843: "Brandweer",
+  1844: "Delen hervatten",
 };
