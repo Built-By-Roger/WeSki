@@ -1,0 +1,43 @@
+{
+ "id": "nesfjellet-alpinsenter",
+ "name": "Nesfjellet Alpinsenter",
+ "region": "Viken, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/10819804",
+ "include_ways": [
+  50021512,
+  50021513,
+  50021515,
+  103814919,
+  262099758,
+  1144855981,
+  1144855986,
+  1144855987
+ ],
+ "osm_bbox": [
+  9.0128,
+  60.5212,
+  9.0745,
+  60.5533
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "56e0ec7dcc0d6d29f5fc11779075ee1132b8b009",
+  "cc": "NO",
+  "runs": 24,
+  "lifts": 8,
+  "rated": 0.958,
+  "skimap": "14353",
+  "web": "https://www.nesfjelletalpin.no/"
+ },
+ "area_name": "Nesfjellet Alpinsenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

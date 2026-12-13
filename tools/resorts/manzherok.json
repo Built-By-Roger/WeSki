@@ -1,0 +1,62 @@
+{
+ "id": "manzherok",
+ "name": "Манжерок (Manzherok)",
+ "region": "Gorno-Altay, RU",
+ "tz": "Asia/Barnaul",
+ "auto": true,
+ "area_osm": "way/742790547",
+ "include_ways": [
+  727010838,
+  727713968,
+  727714215,
+  1058860778,
+  1351828326,
+  1351828332,
+  1467739308,
+  1467739309,
+  1467789148,
+  1467789149,
+  1505713100,
+  1505713101
+ ],
+ "osm_bbox": [
+  85.8002,
+  51.7875,
+  85.8611,
+  51.8299
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8442e0780976e5416791e4d7fff01ca279bc71eb",
+  "cc": "RU",
+  "runs": 55,
+  "lifts": 12,
+  "rated": 0.982,
+  "skimap": "5850",
+  "web": "https://xn--80akcrghjp.xn--p1ai/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "\"Легенда 1000\"",
+  "\"Легенда 390\"",
+  "\"Легенда 390\": does not climb",
+  "\"Легенда 610\"",
+  "Перевал 1100",
+  "Перевал 890"
+ ],
+ "isolated_notes": {
+  "\"Легенда 1000\"": "rule: not joined to the rest of the lifts on the map",
+  "\"Легенда 390\"": "rule: not joined to the rest of the lifts on the map",
+  "\"Легенда 390\": does not climb": "rule: not joined to the rest of the lifts on the map",
+  "\"Легенда 610\"": "rule: not joined to the rest of the lifts on the map",
+  "Перевал 1100": "rule: not joined to the rest of the lifts on the map",
+  "Перевал 890": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 lift ends cut off: \"Легенда 390\": does not climb; lifts not joined to the rest of the map (isolated by rule): \"Легенда 390\", \"Легенда 1000\", \"Легенда 610\", Перевал 1100, Перевал 890"
+}

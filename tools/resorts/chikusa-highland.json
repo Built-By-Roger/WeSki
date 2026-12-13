@@ -1,0 +1,40 @@
+{
+ "id": "chikusa-highland",
+ "name": "ちくさ高原スキー場, Chikusa Highland Ski resort",
+ "region": "Hyogo Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1458631222",
+ "include_ways": [
+  300394411,
+  300394412,
+  300394413,
+  581700213
+ ],
+ "osm_bbox": [
+  134.378,
+  35.2118,
+  134.3946,
+  35.2231
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "fe6a758834828abb686a979e686051fe63aaa83b",
+  "cc": "JP",
+  "runs": 12,
+  "lifts": 4,
+  "rated": 0.0,
+  "skimap": "1733",
+  "web": "https://www.chikusakogen.com/"
+ },
+ "area_name": "ちくさ高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "100% of the run length has no rating in OpenStreetMap"
+}

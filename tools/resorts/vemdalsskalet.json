@@ -1,0 +1,48 @@
+{
+ "id": "vemdalsskalet",
+ "name": "Vemdalsskalet",
+ "region": "Jamtland, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "way/1021886212",
+ "include_ways": [
+  21235993,
+  21235994,
+  21235995,
+  21235997,
+  21329035,
+  21329037,
+  21329039,
+  210557213,
+  261144273,
+  402323775,
+  404317298,
+  1238532296,
+  1427907296
+ ],
+ "osm_bbox": [
+  13.9226,
+  62.4734,
+  13.9804,
+  62.5109
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "39e1e0519b46f39867bdbfb1e2bbdb65ef473536",
+  "cc": "SE",
+  "runs": 50,
+  "lifts": 13,
+  "rated": 0.98,
+  "skimap": "2029",
+  "web": "https://www.skistar.com/"
+ },
+ "area_name": "Vemdalsskalet",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
