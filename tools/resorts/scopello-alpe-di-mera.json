@@ -1,0 +1,40 @@
+{
+ "id": "scopello-alpe-di-mera",
+ "name": "Scopello / Alpe di Mera",
+ "region": "Vercelli, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/1227290040",
+ "include_ways": [
+  172706020,
+  213198217,
+  213198218,
+  224360328,
+  234938550
+ ],
+ "osm_bbox": [
+  8.067,
+  45.7338,
+  8.097,
+  45.7724
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d9965566ba3a7abba8abc92d7b1dcec002cf86de",
+  "cc": "IT",
+  "runs": 28,
+  "lifts": 5,
+  "rated": 0.929,
+  "skimap": "4441",
+  "web": "https://alpedimera.it/"
+ },
+ "area_name": "Scopello / Alpe di Mera",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
