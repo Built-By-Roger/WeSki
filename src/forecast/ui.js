@@ -63,7 +63,7 @@ function current(resort) {
 }
 // Part of the SkiWithMe Pass (owner, 2026-11-23): without one, a free taste of one mountain's today and tomorrow.
 const hasPass = () => host.pass?.() ?? true;
-const tasteOf = () => fc.pick || tasteResort(fc.here, fc.list);
+const tasteOf = () => tasteResort(fc.here, fc.list, fc.pick);
 const todayOf = (r) => (r?.tz ? localToday(r.tz) : null);
 
 // The mountain the skier is at, when the Forecast opens from inside a resort (setHere): shown first, tagged

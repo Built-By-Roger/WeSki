@@ -497,7 +497,7 @@ describe('replies to a known problem: "this spot is fine" and "it\'s been fixed"
 });
 
 describe('the phone: "N other skiers reported this" and quick replies (src/reportmatch.js)', async () => {
-  const { matchProblem, problemsAt, sentByMe, joins } = await import('../src/reportmatch.js');
+  const { matchProblem, problemsAt, sentByMe, joins, reportExtras, replyExtras } = await import('../src/reportmatch.js');
   const reports = [
     rep({ kind: 'wrong_rating', ref: '300000001', name: 'Lower Lord', dev: 'a', should: 2 }),
     rep({ kind: 'wrong_rating', ref: '300000002', name: 'Lower Lord', dev: 'b', should: 2, x: 900 }),
@@ -534,13 +534,27 @@ describe('the phone: "N other skiers reported this" and quick replies (src/repor
     expect(joins(null, { kind: 'missing' })).toBe(false);
   });
 
-  it('a reply from a simulated location carries no distance (the same reportExtras as a report)', async () => {
-    const { readFileSync } = await import('node:fs');
-    const src = readFileSync('src/main.js', 'utf8');
-    expect(src).toMatch(/if \(me && !S\.testMode && me\.inBounds/);
-    const replyCase = src.slice(src.indexOf("case 'report-reply'"), src.indexOf("case 'safety-ok'"));
-    expect(replyCase).toContain('reportExtras(p, tg.on)');
-    expect(replyCase).not.toMatch(/near:/);
+  describe('what a report or quick reply adds', () => {
+    const spot = { x: 100, y: 0 }, on = { t: { id: 7 } };
+    const ctx = (o = {}) => ({ dev: 'a'.repeat(32), me: { x: 0, y: 4, t: NOW - 60000, inBounds: true }, simulated: false, build: 'b1', toLatLon: () => [44.5, -72.7], ...o });
+    it('a report: how far the phone was to the nearest 10 m, the run on this map, the spot', () => {
+      expect(reportExtras(spot, on, ctx(), NOW)).toEqual({ dev: 'a'.repeat(32), near: 100, run: 7, build: 'b1', lat: 44.5, lon: -72.7 });
+    });
+    it('no distance from a simulated, old, off-map or missing position, for a report or a reply', () => {
+      const me = ctx().me;
+      for (const o of [{ simulated: true }, { me: { ...me, t: NOW - 600000 } }, { me: { ...me, inBounds: false } }, { me: null }]) {
+        expect(reportExtras(spot, on, ctx(o), NOW)).not.toHaveProperty('near');
+        expect(replyExtras(spot, on, ctx(o), NOW)).not.toHaveProperty('near');
+      }
+    });
+    it('a reply is the same without the run number', () => {
+      const { run, ...rest } = reportExtras(spot, on, ctx(), NOW);
+      expect(run).toBe(7);
+      expect(replyExtras(spot, on, ctx(), NOW)).toEqual(rest);
+    });
+    it('a spot off the runs, or a map without a projection, leaves those parts out', () => {
+      expect(reportExtras(spot, null, ctx({ me: null, toLatLon: () => { throw new Error('no projection'); } }), NOW)).toEqual({ dev: 'a'.repeat(32) });
+    });
   });
 });
 
