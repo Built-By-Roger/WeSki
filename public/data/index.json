@@ -3739,6 +3739,28 @@
   ]
  },
  {
+  "id": "didveli",
+  "name": "Didveli",
+  "region": "Samtskhe-Javakheti, GE",
+  "tz": "Asia/Tbilisi",
+  "lat": 41.69384,
+  "lon": 43.52485,
+  "baseLat": 41.71934,
+  "baseLon": 43.53474,
+  "top": 2668,
+  "base": 1852,
+  "trails": 8,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 360993,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3164,
+   3794
+  ]
+ },
+ {
   "id": "diedamskopf",
   "name": "Skigebiet Diedamskopf",
   "region": "Vorarlberg, Austria",

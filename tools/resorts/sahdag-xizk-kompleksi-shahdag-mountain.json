@@ -52,5 +52,6 @@
  "isolated_notes": {
   "Lift": "rule: not joined to the rest of the lifts on the map",
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "15% of the run length has no rating in OpenStreetMap; lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift, Lift"
 }
