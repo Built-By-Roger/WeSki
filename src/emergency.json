@@ -504,6 +504,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "al-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "aletsch-arena": {
    "country": "CH",
    "checked": "2026-12-13"
@@ -700,6 +704,10 @@
   },
   "beidahu": {
    "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "beitostlen-skisenter": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "belle-neige": {
@@ -1290,6 +1298,10 @@
   },
   "fu-s-snow": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "gala-alpinsenter": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "gala-yuzawa-snow": {
@@ -2281,6 +2293,10 @@
    "source": "https://www.parkcitymountain.com/Footer/ContactUs",
    "checked": "2026-11-23"
   },
+  "paseky-nad-jizerou": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "pass-powderkeg": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2554,6 +2570,10 @@
    "label": "Seven Springs Ski Patrol",
    "source": "https://skimap.org/skimaps/view/41939",
    "checked": "2026-11-23"
+  },
+  "severni-svahy": {
+   "country": "CZ",
+   "checked": "2026-12-13"
   },
   "shames-mountain": {
    "country": "CA",

@@ -39,5 +39,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "hold_by_hand": "id is longer than 40 characters, which the server routes do not accept; needs a shorter id",
+ "hold": "id is longer than 40 characters, which the server routes do not accept; needs a shorter id"
 }

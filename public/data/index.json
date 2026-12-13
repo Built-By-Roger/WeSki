@@ -84,6 +84,28 @@
   ]
  },
  {
+  "id": "al-skisenter",
+  "name": "\u00c5l skisenter",
+  "region": "Viken, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 60.66672,
+  "lon": 8.50745,
+  "baseLat": 60.66516,
+  "baseLon": 8.54216,
+  "top": 1039,
+  "base": 566,
+  "trails": 13,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 310607,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2842,
+   2268
+  ]
+ },
+ {
   "id": "aletsch-arena",
   "name": "Aletsch Arena",
   "region": "Valais, Switzerland",
@@ -436,7 +458,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -478,7 +500,7 @@
   "trails": 6,
   "lifts": 9,
   "zones": false,
-  "bytes": 202270,
+  "bytes": 168701,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -753,7 +775,7 @@
   "trails": 18,
   "lifts": 19,
   "zones": false,
-  "bytes": 1493252,
+  "bytes": 1333508,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -797,7 +819,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -902,7 +924,7 @@
   "trails": 26,
   "lifts": 6,
   "zones": true,
-  "bytes": 257312,
+  "bytes": 222709,
   "checked": false,
   "ext": [
    1694,
@@ -944,12 +966,34 @@
   "trails": 46,
   "lifts": 18,
   "zones": true,
-  "bytes": 971704,
+  "bytes": 861540,
   "checked": false,
   "coarse": true,
   "ext": [
    6916,
    3654
+  ]
+ },
+ {
+  "id": "beitostlen-skisenter",
+  "name": "Beitost\u00f8len Skisenter",
+  "region": "Innlandet, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 61.25944,
+  "lon": 8.91142,
+  "baseLat": 61.24947,
+  "baseLon": 8.90475,
+  "top": 1099,
+  "base": 901,
+  "trails": 18,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 323778,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1946,
+   2156
   ]
  },
  {
@@ -1051,7 +1095,7 @@
   "trails": 15,
   "lifts": 6,
   "zones": true,
-  "bytes": 222356,
+  "bytes": 190169,
   "checked": false,
   "ext": [
    1932,
@@ -1199,7 +1243,7 @@
   "trails": 18,
   "lifts": 15,
   "zones": false,
-  "bytes": 537362,
+  "bytes": 488429,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -1431,7 +1475,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1452,7 +1496,7 @@
   "trails": 22,
   "lifts": 14,
   "zones": false,
-  "bytes": 1215038,
+  "bytes": 1076230,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -1495,7 +1539,7 @@
   "trails": 6,
   "lifts": 5,
   "zones": false,
-  "bytes": 277355,
+  "bytes": 240682,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -1517,7 +1561,7 @@
   "trails": 19,
   "lifts": 4,
   "zones": false,
-  "bytes": 205813,
+  "bytes": 173446,
   "checked": false,
   "ext": [
    1638,
@@ -1938,7 +1982,7 @@
   "trails": 7,
   "lifts": 7,
   "zones": false,
-  "bytes": 223441,
+  "bytes": 195019,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -2023,7 +2067,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2044,7 +2088,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -2065,7 +2109,7 @@
   "trails": 44,
   "lifts": 13,
   "zones": true,
-  "bytes": 1020964,
+  "bytes": 911995,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -2192,7 +2236,7 @@
   "trails": 11,
   "lifts": 7,
   "zones": false,
-  "bytes": 176414,
+  "bytes": 150314,
   "checked": false,
   "ext": [
    1372,
@@ -2297,7 +2341,7 @@
   "trails": 65,
   "lifts": 10,
   "zones": false,
-  "bytes": 527263,
+  "bytes": 446007,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -2405,7 +2449,7 @@
   "trails": 45,
   "lifts": 27,
   "zones": true,
-  "bytes": 1985411,
+  "bytes": 1788791,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -2469,12 +2513,34 @@
   "trails": 4,
   "lifts": 3,
   "zones": false,
-  "bytes": 160358,
+  "bytes": 129953,
   "checked": false,
   "coarse": true,
   "ext": [
    1386,
    1512
+  ]
+ },
+ {
+  "id": "cerro-bayo",
+  "name": "Cerro Bayo",
+  "region": "Neuquen, Argentina",
+  "tz": "America/Argentina/Salta",
+  "lat": -40.7424,
+  "lon": -71.61136,
+  "baseLat": -40.75411,
+  "baseLon": -71.59219,
+  "top": 1783,
+  "base": 1046,
+  "trails": 31,
+  "lifts": 13,
+  "zones": false,
+  "bytes": 370071,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2632,
+   3248
   ]
  },
  {
@@ -2533,7 +2599,7 @@
   "trails": 24,
   "lifts": 16,
   "zones": false,
-  "bytes": 653228,
+  "bytes": 574774,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -3083,7 +3149,7 @@
   "trails": 6,
   "lifts": 6,
   "zones": false,
-  "bytes": 257806,
+  "bytes": 227317,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -3422,7 +3488,7 @@
   "trails": 3,
   "lifts": 4,
   "zones": false,
-  "bytes": 147472,
+  "bytes": 123765,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -3444,7 +3510,7 @@
   "trails": 70,
   "lifts": 14,
   "zones": false,
-  "bytes": 522878,
+  "bytes": 467655,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -3508,11 +3574,33 @@
   "trails": 0,
   "lifts": 3,
   "zones": false,
-  "bytes": 212315,
+  "bytes": 176616,
   "checked": false,
   "ext": [
    1372,
    1862
+  ]
+ },
+ {
+  "id": "gala-alpinsenter",
+  "name": "G\u00e5l\u00e5 Alpinsenter",
+  "region": "Innlandet, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 61.49585,
+  "lon": 9.73983,
+  "baseLat": 61.50739,
+  "baseLon": 9.77134,
+  "top": 1090,
+  "base": 783,
+  "trails": 0,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 465824,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4060,
+   2506
   ]
  },
  {
@@ -3592,7 +3680,7 @@
   "trails": 14,
   "lifts": 9,
   "zones": true,
-  "bytes": 433927,
+  "bytes": 395470,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -3803,7 +3891,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3910,7 +3998,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -4037,7 +4125,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -4185,7 +4273,7 @@
   "trails": 21,
   "lifts": 5,
   "zones": false,
-  "bytes": 217527,
+  "bytes": 184044,
   "checked": false,
   "ext": [
    1820,
@@ -4269,7 +4357,7 @@
   "trails": 25,
   "lifts": 7,
   "zones": true,
-  "bytes": 233401,
+  "bytes": 204693,
   "checked": false,
   "ext": [
    1596,
@@ -4501,7 +4589,7 @@
   "trails": 0,
   "lifts": 6,
   "zones": false,
-  "bytes": 248518,
+  "bytes": 208100,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -4545,7 +4633,7 @@
   "trails": 0,
   "lifts": 5,
   "zones": false,
-  "bytes": 197807,
+  "bytes": 160974,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -4695,7 +4783,7 @@
   "trails": 4,
   "lifts": 9,
   "zones": false,
-  "bytes": 386664,
+  "bytes": 338930,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -4739,7 +4827,7 @@
   "trails": 33,
   "lifts": 16,
   "zones": false,
-  "bytes": 1114753,
+  "bytes": 905924,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -4910,7 +4998,7 @@
   "trails": 35,
   "lifts": 8,
   "zones": false,
-  "bytes": 352722,
+  "bytes": 307168,
   "checked": false,
   "ext": [
    2184,
@@ -4953,7 +5041,7 @@
   "trails": 22,
   "lifts": 17,
   "zones": false,
-  "bytes": 638890,
+  "bytes": 578739,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -4975,7 +5063,7 @@
   "trails": 7,
   "lifts": 9,
   "zones": false,
-  "bytes": 373781,
+  "bytes": 334517,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -4997,7 +5085,7 @@
   "trails": 6,
   "lifts": 6,
   "zones": false,
-  "bytes": 361705,
+  "bytes": 312192,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -5845,7 +5933,7 @@
   "trails": 6,
   "lifts": 6,
   "zones": false,
-  "bytes": 181392,
+  "bytes": 150616,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -5867,7 +5955,7 @@
   "trails": 7,
   "lifts": 7,
   "zones": false,
-  "bytes": 512228,
+  "bytes": 451250,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -5997,7 +6085,7 @@
   "trails": 9,
   "lifts": 6,
   "zones": false,
-  "bytes": 317870,
+  "bytes": 274071,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -6176,6 +6264,28 @@
   ]
  },
  {
+  "id": "mlade-buky",
+  "name": "Mlad\u00e9 Buky",
+  "region": "Hradec Kr\u00e1lov\u00e9, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.59643,
+  "lon": 15.84793,
+  "baseLat": 50.60098,
+  "baseLon": 15.84574,
+  "top": 591,
+  "base": 482,
+  "trails": 0,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 169076,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1386,
+   1428
+  ]
+ },
+ {
   "id": "mohawk-mountain",
   "name": "Mohawk Mountain",
   "region": "Connecticut, USA",
@@ -6231,7 +6341,7 @@
   "trails": 42,
   "lifts": 7,
   "zones": true,
-  "bytes": 400625,
+  "bytes": 356665,
   "checked": false,
   "ext": [
    2492,
@@ -6294,7 +6404,7 @@
   "trails": 25,
   "lifts": 5,
   "zones": true,
-  "bytes": 235022,
+  "bytes": 200553,
   "checked": false,
   "ext": [
    1498,
@@ -6525,7 +6635,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -6609,7 +6719,7 @@
   "trails": 32,
   "lifts": 5,
   "zones": true,
-  "bytes": 327010,
+  "bytes": 289760,
   "checked": false,
   "ext": [
    1932,
@@ -6800,7 +6910,7 @@
   "trails": 16,
   "lifts": 6,
   "zones": false,
-  "bytes": 182566,
+  "bytes": 153528,
   "checked": false,
   "ext": [
    1274,
@@ -7418,7 +7528,7 @@
   "trails": 7,
   "lifts": 8,
   "zones": false,
-  "bytes": 529313,
+  "bytes": 484902,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -7672,7 +7782,7 @@
   "trails": 28,
   "lifts": 15,
   "zones": false,
-  "bytes": 994670,
+  "bytes": 902465,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -7694,7 +7804,7 @@
   "trails": 13,
   "lifts": 4,
   "zones": true,
-  "bytes": 178715,
+  "bytes": 150565,
   "checked": false,
   "ext": [
    1456,
@@ -7715,7 +7825,7 @@
   "trails": 35,
   "lifts": 6,
   "zones": false,
-  "bytes": 348929,
+  "bytes": 304303,
   "checked": false,
   "ext": [
    1918,
@@ -7826,6 +7936,28 @@
   "ext": [
    9386,
    10868
+  ]
+ },
+ {
+  "id": "paseky-nad-jizerou",
+  "name": "Paseky nad Jizerou",
+  "region": "Liberec, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.72985,
+  "lon": 15.37877,
+  "baseLat": 50.72301,
+  "baseLon": 15.39056,
+  "top": 859,
+  "base": 624,
+  "trails": 9,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 213700,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2100,
+   1946
   ]
  },
  {
@@ -8141,7 +8273,7 @@
   "trails": 11,
   "lifts": 4,
   "zones": true,
-  "bytes": 241855,
+  "bytes": 207407,
   "checked": false,
   "ext": [
    1988,
@@ -8183,7 +8315,7 @@
   "trails": 33,
   "lifts": 2,
   "zones": false,
-  "bytes": 295015,
+  "bytes": 253019,
   "checked": false,
   "ext": [
    1946,
@@ -8204,7 +8336,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -8608,7 +8740,7 @@
   "trails": 55,
   "lifts": 10,
   "zones": false,
-  "bytes": 881154,
+  "bytes": 760589,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -8861,7 +8993,7 @@
   "trails": 25,
   "lifts": 3,
   "zones": false,
-  "bytes": 249000,
+  "bytes": 214577,
   "checked": false,
   "ext": [
    1792,
@@ -9082,6 +9214,28 @@
   ]
  },
  {
+  "id": "severni-svahy",
+  "name": "Severn\u00ed svahy",
+  "region": "Olomouc, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.11956,
+  "lon": 17.16246,
+  "baseLat": 50.12846,
+  "baseLon": 17.15928,
+  "top": 1160,
+  "base": 875,
+  "trails": 5,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 176059,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1820,
+   1974
+  ]
+ },
+ {
   "id": "shames-mountain",
   "name": "Shames Mountain",
   "region": "British Columbia, Canada",
@@ -9117,7 +9271,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -9253,6 +9407,28 @@
   ]
  },
  {
+  "id": "sinaia",
+  "name": "Sinaia",
+  "region": "Prahova, RO",
+  "tz": "Europe/Bucharest",
+  "lat": 45.36367,
+  "lon": 25.49238,
+  "baseLat": 45.34949,
+  "baseLon": 25.54595,
+  "top": 2085,
+  "base": 844,
+  "trails": 22,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 821967,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6594,
+   3206
+  ]
+ },
+ {
   "id": "sipapu-and-summer",
   "name": "Sipapu Ski and Summer",
   "region": "New Mexico, USA",
@@ -9287,7 +9463,7 @@
   "trails": 9,
   "lifts": 7,
   "zones": false,
-  "bytes": 216171,
+  "bytes": 187890,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -9351,7 +9527,7 @@
   "trails": 5,
   "lifts": 8,
   "zones": false,
-  "bytes": 407568,
+  "bytes": 359325,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -9373,7 +9549,7 @@
   "trails": 0,
   "lifts": 6,
   "zones": false,
-  "bytes": 452230,
+  "bytes": 404320,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -9395,7 +9571,7 @@
   "trails": 3,
   "lifts": 4,
   "zones": false,
-  "bytes": 181364,
+  "bytes": 147042,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -9860,7 +10036,7 @@
   "trails": 35,
   "lifts": 6,
   "zones": true,
-  "bytes": 280869,
+  "bytes": 243470,
   "checked": false,
   "ext": [
    2058,
@@ -9923,7 +10099,7 @@
   "trails": 49,
   "lifts": 15,
   "zones": true,
-  "bytes": 630838,
+  "bytes": 556087,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -10114,7 +10290,7 @@
   "trails": 0,
   "lifts": 7,
   "zones": false,
-  "bytes": 327403,
+  "bytes": 280739,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -10494,7 +10670,7 @@
   "trails": 15,
   "lifts": 15,
   "zones": false,
-  "bytes": 425850,
+  "bytes": 394399,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -10558,7 +10734,7 @@
   "trails": 33,
   "lifts": 17,
   "zones": true,
-  "bytes": 513114,
+  "bytes": 466629,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -10580,7 +10756,7 @@
   "trails": 7,
   "lifts": 7,
   "zones": false,
-  "bytes": 345317,
+  "bytes": 314881,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -10623,7 +10799,7 @@
   "trails": 10,
   "lifts": 7,
   "zones": false,
-  "bytes": 243656,
+  "bytes": 202640,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -10771,7 +10947,7 @@
   "trails": 16,
   "lifts": 6,
   "zones": true,
-  "bytes": 182827,
+  "bytes": 149960,
   "checked": false,
   "ext": [
    1694,
@@ -11201,6 +11377,28 @@
   ]
  },
  {
+  "id": "valfjallet-skicenter",
+  "name": "Valfj\u00e4llet Skicenter",
+  "region": "Varmland, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 59.82684,
+  "lon": 12.23463,
+  "baseLat": 59.82614,
+  "baseLon": 12.25539,
+  "top": 310,
+  "base": 98,
+  "trails": 17,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 218896,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2240,
+   1526
+  ]
+ },
+ {
   "id": "vallee-bleue",
   "name": "Vall\u00e9e Bleue",
   "region": "Quebec, Canada",
@@ -11214,7 +11412,7 @@
   "trails": 23,
   "lifts": 3,
   "zones": true,
-  "bytes": 283689,
+  "bytes": 254590,
   "checked": false,
   "ext": [
    1484,
@@ -11235,7 +11433,7 @@
   "trails": 29,
   "lifts": 13,
   "zones": false,
-  "bytes": 651848,
+  "bytes": 607036,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -11257,11 +11455,33 @@
   "trails": 19,
   "lifts": 3,
   "zones": false,
-  "bytes": 162380,
+  "bytes": 134622,
   "checked": false,
   "ext": [
    1246,
    1330
+  ]
+ },
+ {
+  "id": "vradal-panorama",
+  "name": "Vr\u00e5dal Panorama",
+  "region": "Vestfold og Telemark, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 59.29831,
+  "lon": 8.41887,
+  "baseLat": 59.30961,
+  "baseLon": 8.44353,
+  "top": 724,
+  "base": 269,
+  "trails": 0,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 358508,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2520,
+   2296
   ]
  },
  {
@@ -11341,7 +11561,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -11362,7 +11582,7 @@
   "trails": 57,
   "lifts": 13,
   "zones": false,
-  "bytes": 431395,
+  "bytes": 370046,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -12003,6 +12223,28 @@
   "ext": [
    1876,
    2114
+  ]
+ },
+ {
+  "id": "zavazna-poruba-opalisko",
+  "name": "Z\u00e1va\u017en\u00e1 Poruba - Opalisko",
+  "region": "Zilina, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.03704,
+  "lon": 19.63706,
+  "baseLat": 49.04427,
+  "baseLon": 19.6397,
+  "top": 967,
+  "base": 683,
+  "trails": 4,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 155771,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1484,
+   1750
   ]
  },
  {

@@ -19,6 +19,11 @@
   "runs": 37,
   "lifts": 20
  },
+ "al-skisenter": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 5
+ },
  "aletsch-arena": {
   "made": "2026-12-13",
   "runs": 74,
@@ -223,6 +228,11 @@
   "made": "2026-12-13",
   "runs": 46,
   "lifts": 18
+ },
+ "beitostlen-skisenter": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 6
  },
  "belle-neige": {
   "made": "2026-12-13",
@@ -833,6 +843,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 3
+ },
+ "gala-alpinsenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "gala-yuzawa-snow": {
   "made": "2026-12-13",
@@ -1854,6 +1869,11 @@
   "runs": 358,
   "lifts": 41
  },
+ "paseky-nad-jizerou": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 5
+ },
  "pass-powderkeg": {
   "made": "2026-12-13",
   "runs": 25,
@@ -2148,6 +2168,11 @@
   "made": "2026-11-25",
   "runs": 41,
   "lifts": 16
+ },
+ "severni-svahy": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 5
  },
  "shames-mountain": {
   "made": "2026-12-13",

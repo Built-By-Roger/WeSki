@@ -51,5 +51,6 @@
  "isolated_notes": {
   "Råtjärnsliften": "rule: not joined to the rest of the lifts on the map",
   "Östliften": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "1 runs climb more than 12 m"
 }
