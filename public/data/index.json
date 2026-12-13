@@ -2197,6 +2197,28 @@
   ]
  },
  {
+  "id": "biberwier-marienberg",
+  "name": "Biberwier - Marienberg",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.35,
+  "lon": 10.90096,
+  "baseLat": 47.37372,
+  "baseLon": 10.89116,
+  "top": 1824,
+  "base": 1015,
+  "trails": 5,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 359006,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2044,
+   4410
+  ]
+ },
+ {
   "id": "big-bear",
   "name": "Big Bear",
   "region": "Pennsylvania, USA",
@@ -19486,6 +19508,28 @@
   ]
  },
  {
+  "id": "sachty",
+  "name": "Ski \u0160achty",
+  "region": "Liberec, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.69468,
+  "lon": 15.38782,
+  "baseLat": 50.69898,
+  "baseLon": 15.40004,
+  "top": 714,
+  "base": 511,
+  "trails": 6,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 185590,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1820,
+   1862
+  ]
+ },
+ {
   "id": "saddleback",
   "name": "Saddleback",
   "region": "Maine, USA",
@@ -21548,6 +21592,28 @@
   "ext": [
    1568,
    2198
+  ]
+ },
+ {
+  "id": "skizentrum-pfronten",
+  "name": "Skizentrum Pfronten",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.55589,
+  "lon": 10.55336,
+  "baseLat": 47.5656,
+  "baseLon": 10.56102,
+  "top": 1270,
+  "base": 862,
+  "trails": 6,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 275439,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2044,
+   2016
   ]
  },
  {
