@@ -1,0 +1,39 @@
+{
+ "id": "tengendai-kogen",
+ "name": "天元台高原, Tengendai Kogen",
+ "region": "Yamagata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/481413697",
+ "include_ways": [
+  363485097,
+  363485098,
+  363485099,
+  363485100
+ ],
+ "osm_bbox": [
+  140.1201,
+  37.7514,
+  140.146,
+  37.7816
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "a9a3a838ae0d33984bb02ee9f9ab43c7237b95a3",
+  "cc": "JP",
+  "runs": 10,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1400",
+  "web": "https://www.tengendai.jp/"
+ },
+ "area_name": "天元台高原",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

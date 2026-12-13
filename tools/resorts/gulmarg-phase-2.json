@@ -1,0 +1,34 @@
+{
+ "id": "gulmarg-phase-2",
+ "name": "Gulmarg Ski Resort area Phase 2",
+ "region": "Jammu and Kashmir, IN",
+ "tz": "Asia/Kolkata",
+ "auto": true,
+ "area_osm": "way/1475183373",
+ "include_ways": [
+  41703497,
+  41703499,
+  41703507,
+  41747295,
+  222088304
+ ],
+ "osm_bbox": [
+  74.3402,
+  34.0155,
+  74.3932,
+  34.0542
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "7b90db5563af65f3d07a5bc8469f632c313301e1",
+  "cc": "IN",
+  "runs": 12,
+  "lifts": 5,
+  "rated": 0.917,
+  "skimap": "1117",
+  "web": "https://skigulmarg.com/"
+ },
+ "hold": "Owner question (coordinator instruction): Gulmarg is in Kashmir, a disputed region; the owner decides whether and how to list it. Not built."
+}

@@ -1,0 +1,39 @@
+{
+ "id": "nowa-osada",
+ "name": "Nowa Osada",
+ "region": "Silesian Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "way/970450775",
+ "include_ways": [
+  250279835,
+  385629500,
+  909178047,
+  1369195325
+ ],
+ "osm_bbox": [
+  18.8835,
+  49.6327,
+  18.9046,
+  49.6451
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "b313b1bfa9a3a361af254be73619248ee6400fbb",
+  "cc": "PL",
+  "runs": 10,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "12609",
+  "web": "https://www.nowaosada.pl/"
+ },
+ "area_name": "Nowa Osada",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

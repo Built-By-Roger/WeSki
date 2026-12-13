@@ -99,6 +99,11 @@
   "runs": 92,
   "lifts": 58
  },
+ "altay-alps": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "alyeska": {
   "made": "2026-11-25",
   "runs": 92,
@@ -463,6 +468,11 @@
   "made": "2026-12-13",
   "runs": 26,
   "lifts": 7
+ },
+ "borgafjallbackarna": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 3
  },
  "borovets": {
   "made": "2026-12-13",
@@ -1239,6 +1249,11 @@
   "runs": 10,
   "lifts": 11
  },
+ "hachimantai-panorama-are": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "hafjell": {
   "made": "2026-12-13",
   "runs": 24,
@@ -1699,6 +1714,11 @@
   "runs": 39,
   "lifts": 23
  },
+ "klimpfjallsbackarna": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "klovsjo-storhogna": {
   "made": "2026-12-13",
   "runs": 22,
@@ -1788,6 +1808,11 @@
   "made": "2026-12-13",
   "runs": 17,
   "lifts": 6
+ },
+ "las-araucarias-formerly-llaima": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 4
  },
  "las-lenas": {
   "made": "2026-12-13",
@@ -2083,6 +2108,16 @@
   "made": "2026-11-25",
   "runs": 59,
   "lifts": 7
+ },
+ "miyagi-zao-shichikashuku": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 4
+ },
+ "miyagi-zao-shiroishi": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 4
  },
  "mizuho-highland": {
   "made": "2026-12-13",
@@ -2504,6 +2539,11 @@
   "runs": 17,
   "lifts": 5
  },
+ "nowa-osada": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "nozawa-onsen": {
   "made": "2026-12-13",
   "runs": 39,
@@ -2559,10 +2599,20 @@
   "runs": 28,
   "lifts": 15
  },
+ "orava-snow": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 4
+ },
  "orcieres-merlette": {
   "made": "2026-12-13",
   "runs": 41,
   "lifts": 26
+ },
+ "osa": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
  },
  "oslo-skisenter": {
   "made": "2026-12-13",
@@ -2874,6 +2924,11 @@
   "runs": 14,
   "lifts": 9
  },
+ "resort-henan": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "resort-inner-mongolia-07484f": {
   "made": "2026-12-13",
   "runs": 13,
@@ -2908,6 +2963,11 @@
   "made": "2026-12-13",
   "runs": 12,
   "lifts": 7
+ },
+ "resort-sichuan-75041c": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
  },
  "resort-xinjiang-uyghur-6230ab": {
   "made": "2026-12-13",
@@ -3234,6 +3294,11 @@
   "runs": 4,
   "lifts": 4
  },
+ "skalafell": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "skalanka": {
   "made": "2026-12-13",
   "runs": 0,
@@ -3389,6 +3454,11 @@
   "runs": 60,
   "lifts": 37
  },
+ "solheisen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
+ },
  "solitude": {
   "made": "2026-11-25",
   "runs": 87,
@@ -3459,6 +3529,11 @@
   "runs": 0,
   "lifts": 6
  },
+ "stavtjorn-alpin-aksjeselskap": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "steamboat": {
   "made": "2026-11-25",
   "runs": 195,
@@ -3473,6 +3548,11 @@
   "made": "2026-11-25",
   "runs": 75,
   "lifts": 14
+ },
+ "storklinten": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 3
  },
  "storlien": {
   "made": "2026-12-13",
@@ -3673,6 +3753,11 @@
   "made": "2026-11-25",
   "runs": 139,
   "lifts": 19
+ },
+ "tengendai-kogen": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 4
  },
  "tenney-mountain": {
   "made": "2026-12-13",

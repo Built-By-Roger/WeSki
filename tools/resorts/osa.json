@@ -1,0 +1,40 @@
+{
+ "id": "osa",
+ "name": "芸北高原大佐スキー場, Osa",
+ "region": "Hiroshima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1188627524",
+ "include_ways": [
+  278011062,
+  278011066,
+  278011069,
+  278011076,
+  451859163
+ ],
+ "osm_bbox": [
+  132.1997,
+  34.741,
+  132.2249,
+  34.7518
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "77576f38a895c4a42e235215b675e3e81a044bb5",
+  "cc": "JP",
+  "runs": 10,
+  "lifts": 5,
+  "rated": 0.9,
+  "skimap": "1775",
+  "web": "https://osaski.co.jp/"
+ },
+ "area_name": "芸北高原大佐スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

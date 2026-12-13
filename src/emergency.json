@@ -716,6 +716,10 @@
    "country": "IT",
    "checked": "2026-11-24"
   },
+  "altay-alps": {
+   "country": "KZ",
+   "checked": "2026-12-13"
+  },
   "alyeska": {
    "country": "US",
    "checked": "2026-11-23"
@@ -1052,6 +1056,10 @@
   },
   "boreal-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "borgafjallbackarna": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "borovets": {
@@ -1767,6 +1775,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "hachimantai-panorama-are": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "hafjell": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -2176,6 +2188,10 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "klimpfjallsbackarna": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "klovsjo-storhogna": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -2250,6 +2266,10 @@
   },
   "lakeridge": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "las-araucarias-formerly-llaima": {
+   "country": "CL",
    "checked": "2026-12-13"
   },
   "las-lenas": {
@@ -2523,6 +2543,14 @@
   "mission-ridge": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "miyagi-zao-shichikashuku": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "miyagi-zao-shiroishi": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "mizuho-highland": {
    "country": "JP",
@@ -2911,6 +2939,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "nowa-osada": {
+   "country": "PL",
+   "checked": "2026-12-13"
+  },
   "nozawa-onsen": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2960,8 +2992,16 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "orava-snow": {
+   "country": "SK",
+   "checked": "2026-12-13"
+  },
   "orcieres-merlette": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "osa": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "oslo-skisenter": {
@@ -3256,6 +3296,10 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "resort-henan": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
   "resort-inner-mongolia-07484f": {
    "country": "CN",
    "checked": "2026-12-13"
@@ -3282,6 +3326,10 @@
   },
   "resort-nizhny-novgorod": {
    "country": "RU",
+   "checked": "2026-12-13"
+  },
+  "resort-sichuan-75041c": {
+   "country": "CN",
    "checked": "2026-12-13"
   },
   "resort-xinjiang-uyghur-6230ab": {
@@ -3566,6 +3614,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "skalafell": {
+   "country": "IS",
+   "checked": "2026-12-13"
+  },
   "skalanka": {
    "country": "PL",
    "checked": "2026-12-13"
@@ -3714,6 +3766,10 @@
    "source": "https://www.soelden.com/safety-tips",
    "checked": "2026-11-24"
   },
+  "solheisen": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "solitude": {
    "country": "US",
    "phone": "801-536-5753",
@@ -3779,6 +3835,10 @@
    "country": "PL",
    "checked": "2026-12-13"
   },
+  "stavtjorn-alpin-aksjeselskap": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "steamboat": {
    "country": "US",
    "phone": "970-871-5911",
@@ -3794,6 +3854,10 @@
   "stevens-pass": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "storklinten": {
+   "country": "SE",
+   "checked": "2026-12-13"
   },
   "storlien": {
    "country": "SE",
@@ -3990,6 +4054,10 @@
    "label": "Telluride Ski Patrol",
    "source": "https://tellurideskiresort.com/safety/",
    "checked": "2026-11-23"
+  },
+  "tengendai-kogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "tenney-mountain": {
    "country": "US",
