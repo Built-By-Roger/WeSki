@@ -682,6 +682,10 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "airolo-pescium": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "aizu-kogen-daikura": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -714,6 +718,10 @@
    "source": "https://www.alpedhuez.com/en/winter/types-apidae/commerce-et-service-types-apidae/pistes-services",
    "note": "Also printed as 'Numéro d'urgence domaine skiable' on the 2025-26 piste map (alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf).",
    "checked": "2026-11-24"
+  },
+  "alpe-devero": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "alpe-lusia": {
    "country": "IT",
@@ -782,6 +790,10 @@
   },
   "annaboda-storstenshojde": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "antagnod": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "antelope-butte": {
@@ -1489,6 +1501,10 @@
    "country": "AR",
    "checked": "2026-12-13"
   },
+  "chabanon": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "chaillol-chalhol": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1638,6 +1654,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "crevoux": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "crotched-mountain-ride": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1742,6 +1762,10 @@
    "country": "RU",
    "checked": "2026-12-13"
   },
+  "domobianca": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "dry-hill": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1824,6 +1848,10 @@
   },
   "espace-diamant": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "espot": {
+   "country": "ES",
    "checked": "2026-12-13"
   },
   "estacio-d-esqui-baqueira-beret": {
@@ -2844,6 +2872,10 @@
    "country": "GB",
    "checked": "2026-12-13"
   },
+  "lelex": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "lemelette": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -2992,6 +3024,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "macugnaga-moro": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "mad-river-glen": {
    "country": "US",
    "phone": "802-989-0012",
@@ -3068,6 +3104,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "marmolada": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "marmot-basin": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -3122,6 +3162,10 @@
   },
   "meraker-alpinsenter": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "mijoux-la-faucille": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "milzkalns": {
@@ -3232,6 +3276,10 @@
   "mont-sainte-anne": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "mont-saxonnex": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "mont-ste-marie": {
    "country": "CA",
@@ -3527,6 +3575,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "nebelhorn": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "nesfjellet-alpinsenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -3617,6 +3669,10 @@
   },
   "oc-bjelasnica-zoi-84": {
    "country": "BA",
+   "checked": "2026-12-13"
+  },
+  "ofterschwang-gunzesried": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "oguna-hotaka": {
@@ -3765,6 +3821,10 @@
   },
   "pass-powderkeg": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "passo-stelvio-stilfserjoch": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "pats-peak": {
@@ -3916,6 +3976,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "prali": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "pralognan-la-vanoise": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -3984,6 +4048,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "reallon": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "red-lodge-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -4001,6 +4069,10 @@
    "checked": "2026-12-13"
   },
   "resort-beijing-050860": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "resort-beijing-343375": {
    "country": "CN",
    "checked": "2026-12-13"
   },
@@ -4122,6 +4194,14 @@
   },
   "rinerhorn": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "riserva-bianca": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "rittner-horn-corno-del-renon": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "rldal-skisenter": {
@@ -5211,6 +5291,10 @@
    "source": "https://www.valthorens.com/en/ski/securite-secours/",
    "checked": "2026-11-23"
   },
+  "valberg": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "valcianska-dolina": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -5457,6 +5541,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "wiriehorn": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "wisp": {
    "country": "US",
    "phone": "240-488-4311",
@@ -5464,6 +5552,10 @@
    "label": "Wisp Ski Patrol",
    "source": "https://www.wispresort.com/safety_stats/",
    "checked": "2026-11-24"
+  },
+  "wispile-gstaad": {
+   "country": "CH",
+   "checked": "2026-12-13"
   },
   "wolf-creek": {
    "country": "US",
