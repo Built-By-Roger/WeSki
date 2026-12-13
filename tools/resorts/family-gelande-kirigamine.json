@@ -1,0 +1,38 @@
+{
+ "id": "family-gelande-kirigamine",
+ "name": "ファミリーゲレンデ 霧ヶ峰スキー場, Family Gelände Kirigamine",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1463884606",
+ "include_ways": [
+  361858820,
+  1463883673
+ ],
+ "osm_bbox": [
+  138.1565,
+  36.0921,
+  138.1686,
+  36.1008
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "57afc3d63aa2d5885dd370db20a0309743f37f99",
+  "cc": "JP",
+  "runs": 5,
+  "lifts": 2,
+  "rated": 0.0,
+  "skimap": "1618",
+  "web": "http://www.suwanet.net/~kirigamine/ski.htm"
+ },
+ "area_name": "ファミリーゲレンデ 霧ヶ峰スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them); 100% of the run length has no rating in OpenStreetMap"
+}

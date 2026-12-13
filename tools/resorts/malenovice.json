@@ -1,0 +1,36 @@
+{
+ "id": "malenovice",
+ "name": "Ski Malenovice",
+ "region": "Moravian-Silesian, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/4560324",
+ "include_ways": [
+  309945199,
+  309945200,
+  309945215
+ ],
+ "osm_bbox": [
+  18.4009,
+  49.5623,
+  18.4135,
+  49.5733
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "708bda2b9bf13cc00fe05c8cfc43518a94aafdbe",
+  "cc": "CZ",
+  "runs": 12,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "16128",
+  "web": "https://skimalenovice.cz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

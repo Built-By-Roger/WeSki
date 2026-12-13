@@ -1,0 +1,37 @@
+{
+ "id": "shiga-kogen-hoppo-bunadaira",
+ "name": "志賀高原 発哺ブナ平スキー場, Shiga Kogen Hoppo Bunadaira Ski Area, 発哺ブナ平スキー場",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937398574",
+ "include_ways": [
+  92190491
+ ],
+ "osm_bbox": [
+  138.494,
+  36.7173,
+  138.5135,
+  36.7266
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "fed642dff38044b0620cc442015a1bd7c5ea68a9",
+  "cc": "JP",
+  "runs": 7,
+  "lifts": 1,
+  "rated": 0.286,
+  "skimap": "5890",
+  "web": "https://www.shigakogen.co.jp/highlight/buna"
+ },
+ "area_name": "志賀高原 発哺ブナ平スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them); 20% of the run length has no rating in OpenStreetMap"
+}

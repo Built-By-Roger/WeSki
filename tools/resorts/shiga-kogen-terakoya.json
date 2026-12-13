@@ -1,0 +1,37 @@
+{
+ "id": "shiga-kogen-terakoya",
+ "name": "志賀高原 寺小屋スキー場, Shiga Kogen Terakoya",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937398576",
+ "include_ways": [
+  255524053,
+  255524054
+ ],
+ "osm_bbox": [
+  138.5173,
+  36.7227,
+  138.5353,
+  36.7374
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "87b83d283c0beea90439513eba3cdcd2d4915dab",
+  "cc": "JP",
+  "runs": 9,
+  "lifts": 2,
+  "rated": 0.778,
+  "skimap": "1657",
+  "web": "https://www.shigakogen.gr.jp/"
+ },
+ "area_name": "志賀高原 寺小屋スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

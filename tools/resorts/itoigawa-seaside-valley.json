@@ -1,0 +1,40 @@
+{
+ "id": "itoigawa-seaside-valley",
+ "name": "糸魚川シーサイドバレースキー場, Itoigawa Seaside Valley",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/323049815",
+ "include_ways": [
+  323049791,
+  323049792,
+  323049793,
+  323049797,
+  323049799
+ ],
+ "osm_bbox": [
+  137.8789,
+  36.9187,
+  137.903,
+  36.9442
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "cce542db08a0f7aacbbfa314c2a36c9dc054f7b2",
+  "cc": "JP",
+  "runs": 15,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1486",
+  "web": "https://www.seasidevalley.com/"
+ },
+ "area_name": "糸魚川シーサイドバレースキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "kirpichiki",
+ "name": "Kirpichiki (Кирпичики)",
+ "region": "Kamchatka, RU",
+ "tz": "Asia/Kamchatka",
+ "auto": true,
+ "include_ways": [
+  840409071,
+  1019540723,
+  1134607794
+ ],
+ "osm_bbox": [
+  158.6744,
+  53.0561,
+  158.6955,
+  53.0703
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "76b1a28af8a76ca6dee38b104a4d0522bd5a685d",
+  "cc": "RU",
+  "runs": 10,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "18008",
+  "web": "https://www.edelweis-kam.ru/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "ookuradake-kogen",
+ "name": "大倉岳高原スキー場, Ookuradake Kogen",
+ "region": "Ishikawa Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1202438491",
+ "include_ways": [
+  452827822,
+  452827823,
+  452827825,
+  452827826
+ ],
+ "osm_bbox": [
+  136.5331,
+  36.2723,
+  136.5439,
+  36.2863
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "b70bf93cca8b8ae58c36c28cc64c76e5c6852ff2",
+  "cc": "JP",
+  "runs": 5,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1571",
+  "web": "https://komatsu-ccf.com/sports/ookuradake_kogen_ski_resort/"
+ },
+ "area_name": "大倉岳高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

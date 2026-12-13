@@ -1,0 +1,41 @@
+{
+ "id": "fox-peak",
+ "name": "Fox Peak",
+ "region": "Canterbury Region, New Zealand",
+ "tz": "Pacific/Auckland",
+ "auto": true,
+ "area_osm": "way/1304015654",
+ "include_ways": [
+  175822490,
+  175822503,
+  175822613,
+  175822622,
+  1382364073
+ ],
+ "osm_bbox": [
+  170.7959,
+  -43.8604,
+  170.8198,
+  -43.8434
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "3aca722e3877e41866835e487ec7231ca19b7fba",
+  "cc": "NZ",
+  "runs": 14,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1108",
+  "web": "https://www.foxpeak.co.nz/"
+ },
+ "area_name": "Fox Peak Ski Area",
+ "area_buffer": 300,
+ "area_access": "customers",
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

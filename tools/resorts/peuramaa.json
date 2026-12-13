@@ -1,0 +1,40 @@
+{
+ "id": "peuramaa",
+ "name": "Peuramaa",
+ "region": "Uusimaa, Finland",
+ "tz": "Europe/Helsinki",
+ "auto": true,
+ "include_ways": [
+  29893254,
+  29893255,
+  29893256,
+  29893470,
+  252251239,
+  263234268,
+  1109624341,
+  1109624346
+ ],
+ "osm_bbox": [
+  24.4569,
+  60.0967,
+  24.4727,
+  60.1052
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "07921f38f1bf4fc7c51f58f8018d658fa2f2cfd6",
+  "cc": "FI",
+  "runs": 15,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "14555",
+  "web": "https://www.peuramaa.fi/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
