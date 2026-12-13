@@ -42,11 +42,11 @@ jobs:
           path: smoke-output/acceptance/
           if-no-files-found: ignore
 
-  # One open issue while the Monday check fails, closed by the next Monday that passes. A job of its own, so the one that
-  # installs packages cannot write to the repository.
+  # One open issue while the Monday check fails or runs out of time, closed by the next Monday that passes. A job of its
+  # own, so the one that installs packages cannot write to the repository.
   report:
     needs: forecast
-    if: ${{ always() && github.event_name == 'schedule' && needs.forecast.result != 'cancelled' }}
+    if: ${{ always() && github.event_name == 'schedule' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -66,5 +66,5 @@ jobs:
           elif [ -n "$n" ]; then
             gh issue comment "$n" --body "Failed again: $RUN"
           else
-            gh issue create --title "$TITLE" --body "The weekly check opened the Forecast on the live site and something was not as expected. The run has the details, and the pictures under \"forecast-acceptance\": $RUN"
+            gh issue create --title "$TITLE" --body "The weekly check of the Forecast on the live site did not pass. The run has the details, and any pictures under \"forecast-acceptance\": $RUN"
           fi
