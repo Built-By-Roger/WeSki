@@ -1,0 +1,26 @@
+{
+ "id": "valmorel",
+ "reachable": [
+  270,
+  270
+ ],
+ "auto_joins": 5,
+ "rule_joins": [
+  "Tapis 2 (bottom) ski 148 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/20046699 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [6.3914, 45.4262, 6.4611, 45.5016] to [6.3369, 45.396, 6.4675, 45.5063]"
+ ],
+ "seconds": 332,
+ "failed": null,
+ "built": "2026-12-13"
+}

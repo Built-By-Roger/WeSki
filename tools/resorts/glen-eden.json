@@ -1,0 +1,41 @@
+{
+ "id": "glen-eden",
+ "name": "Glen Eden",
+ "region": "Ontario, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/1254861406",
+ "include_ways": [
+  207235826,
+  207235828,
+  207235829,
+  207235832,
+  207235833,
+  1460591132
+ ],
+ "osm_bbox": [
+  -79.9524,
+  43.4975,
+  -79.9361,
+  43.5106
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "1631cab97d0dd91b596676b6c9e7751419854497",
+  "cc": "CA",
+  "runs": 19,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "112",
+  "web": "https://www.gleneden.on.ca/"
+ },
+ "area_name": "Glen Eden",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

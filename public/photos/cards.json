@@ -284,6 +284,11 @@
   "runs": 62,
   "lifts": 8
  },
+ "brimacombe": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 7
+ },
  "bristol-mountain": {
   "made": "2026-11-25",
   "runs": 39,
@@ -379,6 +384,11 @@
   "runs": 41,
   "lifts": 4
  },
+ "chicopee": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 8
+ },
  "china-peak-mountain": {
   "made": "2026-11-25",
   "runs": 44,
@@ -388,6 +398,11 @@
   "made": "2026-12-13",
   "runs": 27,
   "lifts": 5
+ },
+ "christmas-mountain": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 2
  },
  "cockaigne": {
   "made": "2026-12-13",
@@ -444,6 +459,11 @@
   "runs": 63,
   "lifts": 8
  },
+ "dagmar": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 6
+ },
  "deer-valley": {
   "made": "2026-11-25",
   "runs": 235,
@@ -499,6 +519,11 @@
   "runs": 0,
   "lifts": 4
  },
+ "galibier-thabor": {
+  "made": "2026-12-13",
+  "runs": 90,
+  "lifts": 34
+ },
  "garceau": {
   "made": "2026-12-13",
   "runs": 29,
@@ -508,6 +533,16 @@
   "made": "2026-11-25",
   "runs": 13,
   "lifts": 5
+ },
+ "giants-ridge": {
+  "made": "2026-12-13",
+  "runs": 35,
+  "lifts": 9
+ },
+ "glen-eden": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 6
  },
  "gore-mountain": {
   "made": "2026-11-25",
@@ -679,10 +714,25 @@
   "runs": 97,
   "lifts": 62
  },
+ "la-clusaz": {
+  "made": "2026-12-13",
+  "runs": 78,
+  "lifts": 51
+ },
  "la-plagne": {
   "made": "2026-11-25",
   "runs": 158,
   "lifts": 87
+ },
+ "la-rosiere": {
+  "made": "2026-12-13",
+  "runs": 48,
+  "lifts": 29
+ },
+ "la-thuile": {
+  "made": "2026-12-13",
+  "runs": 55,
+  "lifts": 19
  },
  "lake-louise": {
   "made": "2026-11-25",
@@ -809,6 +859,11 @@
   "runs": 12,
   "lifts": 5
  },
+ "medicine-lodge": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 4
+ },
  "mission-ridge": {
   "made": "2026-11-25",
   "runs": 59,
@@ -843,6 +898,11 @@
   "made": "2026-11-25",
   "runs": 59,
   "lifts": 8
+ },
+ "mont-rigaud": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 3
  },
  "mont-sainte-anne": {
   "made": "2026-11-25",
@@ -893,6 +953,11 @@
   "made": "2026-12-13",
   "runs": 127,
   "lifts": 2
+ },
+ "mount-gull": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 5
  },
  "mount-kato": {
   "made": "2026-12-13",
@@ -964,6 +1029,11 @@
   "runs": 27,
   "lifts": 4
  },
+ "mt-baldy-family": {
+  "made": "2026-12-13",
+  "runs": 41,
+  "lifts": 3
+ },
  "mt-brighton": {
   "made": "2026-11-25",
   "runs": 21,
@@ -1014,10 +1084,20 @@
   "runs": 77,
   "lifts": 29
  },
+ "nordic-mountain": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 7
+ },
  "nordic-valley-wolf-mountain": {
   "made": "2026-12-13",
   "runs": 39,
   "lifts": 6
+ },
+ "northeast-slopes": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 3
  },
  "northstar-at-tahoe": {
   "made": "2026-11-25",
@@ -1028,6 +1108,11 @@
   "made": "2026-12-13",
   "runs": 48,
   "lifts": 9
+ },
+ "obergurgl-hochgurgl": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 26
  },
  "okemo": {
   "made": "2026-11-25",
@@ -1139,6 +1224,11 @@
   "runs": 56,
   "lifts": 5
  },
+ "red-lodge-mountain": {
+  "made": "2026-12-13",
+  "runs": 57,
+  "lifts": 7
+ },
  "red-mountain": {
   "made": "2026-11-25",
   "runs": 103,
@@ -1199,6 +1289,11 @@
   "runs": 92,
   "lifts": 10
  },
+ "serfaus-fiss-ladis": {
+  "made": "2026-12-13",
+  "runs": 124,
+  "lifts": 48
+ },
  "seven-springs-mountain": {
   "made": "2026-11-25",
   "runs": 41,
@@ -1254,6 +1349,11 @@
   "runs": 83,
   "lifts": 9
  },
+ "snow-creek": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 6
+ },
  "snow-king-mountain": {
   "made": "2026-12-13",
   "runs": 34,
@@ -1263,6 +1363,11 @@
   "made": "2026-11-25",
   "runs": 30,
   "lifts": 15
+ },
+ "snow-trails": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 8
  },
  "snow-valley": {
   "made": "2026-12-13",
@@ -1449,6 +1554,11 @@
   "runs": 51,
   "lifts": 12
  },
+ "timberline-mountain": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 4
+ },
  "titus-mountain": {
   "made": "2026-12-13",
   "runs": 46,
@@ -1539,6 +1649,11 @@
   "runs": 68,
   "lifts": 8
  },
+ "whitecap-mountain": {
+  "made": "2026-12-13",
+  "runs": 47,
+  "lifts": 6
+ },
  "whiteface": {
   "made": "2026-11-25",
   "runs": 100,
@@ -1573,6 +1688,11 @@
   "made": "2026-12-13",
   "runs": 34,
   "lifts": 6
+ },
+ "willard-mountain": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 5
  },
  "wilmot-mountain": {
   "made": "2026-11-25",

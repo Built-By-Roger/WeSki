@@ -1201,6 +1201,27 @@
   ]
  },
  {
+  "id": "brimacombe",
+  "name": "Brimacombe",
+  "region": "Ontario, Canada",
+  "tz": "America/Toronto",
+  "lat": 44.02248,
+  "lon": -78.57868,
+  "baseLat": 44.0268,
+  "baseLon": -78.57693,
+  "top": 313,
+  "base": 224,
+  "trails": 23,
+  "lifts": 7,
+  "zones": true,
+  "bytes": 208757,
+  "checked": false,
+  "ext": [
+   1834,
+   1582
+  ]
+ },
+ {
   "id": "bristol-mountain",
   "name": "Bristol Mountain",
   "region": "New York, USA",
@@ -1601,6 +1622,27 @@
   ]
  },
  {
+  "id": "chicopee",
+  "name": "Chicopee",
+  "region": "Ontario, Canada",
+  "tz": "America/Toronto",
+  "lat": 43.4334,
+  "lon": -80.42167,
+  "baseLat": 43.43629,
+  "baseLon": -80.42005,
+  "top": 373,
+  "base": 318,
+  "trails": 14,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 317189,
+  "checked": false,
+  "ext": [
+   1344,
+   1652
+  ]
+ },
+ {
   "id": "china-peak-mountain",
   "name": "China Peak Mountain",
   "region": "California, USA",
@@ -1640,6 +1682,27 @@
   "ext": [
    1526,
    1512
+  ]
+ },
+ {
+  "id": "christmas-mountain",
+  "name": "Christmas Mountain",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 43.60608,
+  "lon": -89.86189,
+  "baseLat": 43.60877,
+  "baseLon": -89.85979,
+  "top": 370,
+  "base": 312,
+  "trails": 12,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 168391,
+  "checked": false,
+  "ext": [
+   1400,
+   1218
   ]
  },
  {
@@ -1875,6 +1938,27 @@
   ]
  },
  {
+  "id": "dagmar",
+  "name": "Dagmar",
+  "region": "Ontario, Canada",
+  "tz": "America/Toronto",
+  "lat": 44.00937,
+  "lon": -79.05658,
+  "baseLat": 44.01053,
+  "baseLon": -79.06089,
+  "top": 332,
+  "base": 277,
+  "trails": 20,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 183313,
+  "checked": false,
+  "ext": [
+   1442,
+   1344
+  ]
+ },
+ {
   "id": "deer-valley",
   "name": "Deer Valley",
   "region": "Utah, USA",
@@ -2107,6 +2191,27 @@
   ]
  },
  {
+  "id": "galibier-thabor",
+  "name": "Galibier-Thabor",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.17004,
+  "lon": 6.53305,
+  "baseLat": 45.16482,
+  "baseLon": 6.43091,
+  "top": 2737,
+  "base": 1404,
+  "trails": 90,
+  "lifts": 34,
+  "zones": true,
+  "bytes": 2682466,
+  "checked": false,
+  "ext": [
+   9888,
+   7456
+  ]
+ },
+ {
   "id": "garceau",
   "name": "Ski Garceau",
   "region": "Quebec, Canada",
@@ -2146,6 +2251,48 @@
   "ext": [
    2506,
    2548
+  ]
+ },
+ {
+  "id": "giants-ridge",
+  "name": "Giants Ridge",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 47.57302,
+  "lon": -92.31065,
+  "baseLat": 47.5764,
+  "baseLon": -92.30378,
+  "top": 562,
+  "base": 431,
+  "trails": 35,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 276207,
+  "checked": false,
+  "ext": [
+   1862,
+   1778
+  ]
+ },
+ {
+  "id": "glen-eden",
+  "name": "Glen Eden",
+  "region": "Ontario, Canada",
+  "tz": "America/Toronto",
+  "lat": 43.50261,
+  "lon": -79.94167,
+  "baseLat": 43.50643,
+  "baseLon": -79.94296,
+  "top": 322,
+  "base": 247,
+  "trails": 15,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 204177,
+  "checked": false,
+  "ext": [
+   1484,
+   1638
   ]
  },
  {
@@ -2867,6 +3014,27 @@
   ]
  },
  {
+  "id": "la-clusaz",
+  "name": "La Clusaz",
+  "region": "Haute-Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.89664,
+  "lon": 6.50152,
+  "baseLat": 45.90341,
+  "baseLon": 6.42244,
+  "top": 2477,
+  "base": 1031,
+  "trails": 78,
+  "lifts": 51,
+  "zones": true,
+  "bytes": 2597022,
+  "checked": false,
+  "ext": [
+   8778,
+   6958
+  ]
+ },
+ {
   "id": "la-plagne",
   "name": "La Plagne",
   "region": "Savoie, France",
@@ -2885,6 +3053,49 @@
   "ext": [
    12167,
    12719
+  ]
+ },
+ {
+  "id": "la-rosiere",
+  "name": "La Rosi\u00e8re",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.66373,
+  "lon": 6.89702,
+  "baseLat": 45.6334,
+  "baseLon": 6.82324,
+  "top": 2799,
+  "base": 1191,
+  "trails": 48,
+  "lifts": 29,
+  "zones": true,
+  "bytes": 1986571,
+  "checked": false,
+  "ext": [
+   8880,
+   8368
+  ]
+ },
+ {
+  "id": "la-thuile",
+  "name": "La Thuile ski",
+  "region": "Valle D'Aosta, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.68143,
+  "lon": 6.90315,
+  "baseLat": 45.71143,
+  "baseLon": 6.94916,
+  "top": 2611,
+  "base": 1469,
+  "trails": 55,
+  "lifts": 19,
+  "zones": false,
+  "bytes": 1130965,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6300,
+   4662
   ]
  },
  {
@@ -3416,6 +3627,28 @@
   ]
  },
  {
+  "id": "medicine-lodge",
+  "name": "Medicine Lodge",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 52.45167,
+  "lon": -114.26052,
+  "baseLat": 52.45511,
+  "baseLon": -114.25793,
+  "top": 1112,
+  "base": 1006,
+  "trails": 12,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 159933,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1568,
+   1456
+  ]
+ },
+ {
   "id": "mission-ridge",
   "name": "Mission Ridge",
   "region": "Washington, USA",
@@ -3560,6 +3793,27 @@
   "ext": [
    3570,
    2646
+  ]
+ },
+ {
+  "id": "mont-rigaud",
+  "name": "Mont Rigaud",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 45.4649,
+  "lon": -74.33121,
+  "baseLat": 45.46814,
+  "baseLon": -74.33838,
+  "top": 166,
+  "base": 58,
+  "trails": 7,
+  "lifts": 3,
+  "zones": true,
+  "bytes": 187759,
+  "checked": false,
+  "ext": [
+   1540,
+   1512
   ]
  },
  {
@@ -3770,6 +4024,27 @@
   "ext": [
    2786,
    2044
+  ]
+ },
+ {
+  "id": "mount-gull",
+  "name": "Mount Ski Gull",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 46.44373,
+  "lon": -94.37839,
+  "baseLat": 46.44615,
+  "baseLon": -94.37925,
+  "top": 442,
+  "base": 383,
+  "trails": 10,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 166605,
+  "checked": false,
+  "ext": [
+   1456,
+   1344
   ]
  },
  {
@@ -4068,6 +4343,28 @@
   ]
  },
  {
+  "id": "mt-baldy-family",
+  "name": "Mt. Baldy Family",
+  "region": "British Columbia, Canada",
+  "tz": "America/Vancouver",
+  "lat": 49.16249,
+  "lon": -119.24868,
+  "baseLat": 49.15344,
+  "baseLon": -119.23601,
+  "top": 2118,
+  "base": 1731,
+  "trails": 41,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 517420,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3528,
+   2884
+  ]
+ },
+ {
   "id": "mt-brighton",
   "name": "Mt. Brighton",
   "region": "Michigan, USA",
@@ -4281,6 +4578,27 @@
   ]
  },
  {
+  "id": "nordic-mountain",
+  "name": "Nordic Mountain",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 44.11849,
+  "lon": -89.18364,
+  "baseLat": 44.12104,
+  "baseLon": -89.18148,
+  "top": 344,
+  "base": 286,
+  "trails": 14,
+  "lifts": 7,
+  "zones": true,
+  "bytes": 197615,
+  "checked": false,
+  "ext": [
+   1666,
+   1400
+  ]
+ },
+ {
   "id": "nordic-valley-wolf-mountain",
   "name": "Nordic Valley (Wolf Mountain)",
   "region": "Utah, USA",
@@ -4299,6 +4617,27 @@
   "ext": [
    1946,
    2954
+  ]
+ },
+ {
+  "id": "northeast-slopes",
+  "name": "Northeast Slopes",
+  "region": "Vermont, USA",
+  "tz": "America/New_York",
+  "lat": 44.07019,
+  "lon": -72.2551,
+  "baseLat": 44.07208,
+  "baseLon": -72.24991,
+  "top": 349,
+  "base": 246,
+  "trails": 14,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 158445,
+  "checked": false,
+  "ext": [
+   1344,
+   1358
   ]
  },
  {
@@ -4341,6 +4680,28 @@
   "ext": [
    1960,
    2660
+  ]
+ },
+ {
+  "id": "obergurgl-hochgurgl",
+  "name": "Obergurgl-Hochgurgl",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.88028,
+  "lon": 11.08382,
+  "baseLat": 46.8978,
+  "baseLon": 11.04074,
+  "top": 3017,
+  "base": 1787,
+  "trails": 32,
+  "lifts": 26,
+  "zones": true,
+  "bytes": 1398962,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6132,
+   7980
   ]
  },
  {
@@ -4808,6 +5169,27 @@
   ]
  },
  {
+  "id": "red-lodge-mountain",
+  "name": "Red Lodge Mountain",
+  "region": "Montana, USA",
+  "tz": "America/Denver",
+  "lat": 45.18015,
+  "lon": -109.35601,
+  "baseLat": 45.20125,
+  "baseLon": -109.35602,
+  "top": 2857,
+  "base": 2160,
+  "trails": 57,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 706593,
+  "checked": false,
+  "ext": [
+   4144,
+   3500
+  ]
+ },
+ {
   "id": "red-mountain",
   "name": "Red Mountain",
   "region": "British Columbia, Canada",
@@ -5061,6 +5443,28 @@
   ]
  },
  {
+  "id": "serfaus-fiss-ladis",
+  "name": "Serfaus Fiss Ladis",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.01272,
+  "lon": 10.47316,
+  "baseLat": 47.07041,
+  "baseLon": 10.64513,
+  "top": 2814,
+  "base": 1225,
+  "trails": 124,
+  "lifts": 48,
+  "zones": true,
+  "bytes": 2811298,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   14146,
+   10120
+  ]
+ },
+ {
   "id": "seven-springs-mountain",
   "name": "Seven Springs Mountain",
   "region": "Pennsylvania, USA",
@@ -5294,6 +5698,27 @@
   ]
  },
  {
+  "id": "snow-creek",
+  "name": "Snow Creek",
+  "region": "Missouri, USA",
+  "tz": "America/Chicago",
+  "lat": 39.46367,
+  "lon": -94.96793,
+  "baseLat": 39.46656,
+  "baseLon": -94.97078,
+  "top": 330,
+  "base": 252,
+  "trails": 12,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 156791,
+  "checked": false,
+  "ext": [
+   1330,
+   1344
+  ]
+ },
+ {
   "id": "snow-king-mountain",
   "name": "Snow King Mountain",
   "region": "Wyoming, USA",
@@ -5333,6 +5758,27 @@
   "ext": [
    2408,
    2702
+  ]
+ },
+ {
+  "id": "snow-trails",
+  "name": "Snow Trails",
+  "region": "Ohio, USA",
+  "tz": "America/New_York",
+  "lat": 40.669,
+  "lon": -82.50184,
+  "baseLat": 40.67183,
+  "baseLon": -82.49934,
+  "top": 443,
+  "base": 373,
+  "trails": 14,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 203837,
+  "checked": false,
+  "ext": [
+   1554,
+   1358
   ]
  },
  {
@@ -6116,6 +6562,27 @@
   ]
  },
  {
+  "id": "timberline-mountain",
+  "name": "Timberline Mountain",
+  "region": "West Virginia, USA",
+  "tz": "America/New_York",
+  "lat": 39.03222,
+  "lon": -79.39521,
+  "baseLat": 39.04251,
+  "baseLon": -79.40039,
+  "top": 1298,
+  "base": 1002,
+  "trails": 25,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 352715,
+  "checked": false,
+  "ext": [
+   2534,
+   2086
+  ]
+ },
+ {
   "id": "titus-mountain",
   "name": "Titus Mountain",
   "region": "New York, USA",
@@ -6496,6 +6963,27 @@
   ]
  },
  {
+  "id": "whitecap-mountain",
+  "name": "Whitecap Mountain",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 46.40503,
+  "lon": -90.40566,
+  "baseLat": 46.40864,
+  "baseLon": -90.39585,
+  "top": 542,
+  "base": 442,
+  "trails": 47,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 365979,
+  "checked": false,
+  "ext": [
+   2100,
+   2212
+  ]
+ },
+ {
   "id": "whiteface",
   "name": "Whiteface",
   "region": "New York, USA",
@@ -6641,6 +7129,27 @@
   "ext": [
    3360,
    2842
+  ]
+ },
+ {
+  "id": "willard-mountain",
+  "name": "Willard Mountain",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 43.02039,
+  "lon": -73.52262,
+  "baseLat": 43.02124,
+  "baseLon": -73.51746,
+  "top": 420,
+  "base": 286,
+  "trails": 15,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 170881,
+  "checked": false,
+  "ext": [
+   1610,
+   1344
   ]
  },
  {

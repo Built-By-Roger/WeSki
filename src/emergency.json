@@ -389,6 +389,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "brimacombe": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "bristol-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -488,11 +492,19 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "chicopee": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "china-peak-mountain": {
    "country": "US",
    "checked": "2026-11-24"
   },
   "christie-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "christmas-mountain": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -561,6 +573,10 @@
    "country": "CA",
    "checked": "2026-11-24"
   },
+  "dagmar": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "deer-valley": {
    "country": "US",
    "phone": "435-645-6804",
@@ -617,6 +633,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "galibier-thabor": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "garceau": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -624,6 +644,14 @@
   "geto-kogen": {
    "country": "JP",
    "checked": "2026-11-23"
+  },
+  "giants-ridge": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "glen-eden": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "gore-mountain": {
    "country": "US",
@@ -815,6 +843,10 @@
    "country": "AT",
    "checked": "2026-11-24"
   },
+  "la-clusaz": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "la-plagne": {
    "country": "FR",
    "phone": "+33 4 79 09 67 60",
@@ -822,6 +854,14 @@
    "label": "La Plagne slope rescue",
    "source": "https://www.skipass-laplagne.com/en/good-practice",
    "checked": "2026-11-23"
+  },
+  "la-rosiere": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "la-thuile": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "lake-louise": {
    "country": "CA",
@@ -959,6 +999,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "medicine-lodge": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mission-ridge": {
    "country": "US",
    "checked": "2026-11-24"
@@ -995,6 +1039,10 @@
    "source": "https://skimap.org/skimaps/view/44295",
    "note": "printed beside Patrouille on the resort 2025-26 trail map",
    "checked": "2026-11-24"
+  },
+  "mont-rigaud": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "mont-sainte-anne": {
    "country": "CA",
@@ -1037,6 +1085,10 @@
    "checked": "2026-11-23"
   },
   "mount-bohemia": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "mount-gull": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -1113,6 +1165,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "mt-baldy-family": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mt-brighton": {
    "country": "US",
    "phone": "810-229-4046",
@@ -1170,7 +1226,15 @@
    "country": "JP",
    "checked": "2026-11-24"
   },
+  "nordic-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "nordic-valley-wolf-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "northeast-slopes": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -1184,6 +1248,10 @@
   },
   "nub-s-nob": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "obergurgl-hochgurgl": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "okemo": {
@@ -1323,6 +1391,10 @@
    "source": "https://www.raggedmountainresort.com/winter-sports-safety-act/",
    "checked": "2026-11-23"
   },
+  "red-lodge-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "red-mountain": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -1384,6 +1456,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "serfaus-fiss-ladis": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "seven-springs-mountain": {
    "country": "US",
    "phone": "582-682-7814",
@@ -1442,6 +1518,10 @@
    "source": "https://smuggs.com/wp-content/uploads/2024/11/trailmap_2425.pdf",
    "checked": "2026-11-23"
   },
+  "snow-creek": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "snow-king-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1449,6 +1529,10 @@
   "snow-summit": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "snow-trails": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "snow-valley": {
    "country": "CA",
@@ -1678,6 +1762,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "timberline-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "titus-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1770,6 +1858,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "whitecap-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "whiteface": {
    "country": "US",
    "phone": "518-946-8111",
@@ -1809,6 +1901,10 @@
    "checked": "2026-11-24"
   },
   "willamette-pass": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "willard-mountain": {
    "country": "US",
    "checked": "2026-12-13"
   },
