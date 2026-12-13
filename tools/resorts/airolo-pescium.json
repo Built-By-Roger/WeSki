@@ -1,0 +1,41 @@
+{
+ "id": "airolo-pescium",
+ "name": "Airolo Pesciüm",
+ "region": "Ticino, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9053669",
+ "include_ways": [
+  93062831,
+  93062832,
+  93062836,
+  93062837,
+  93062838,
+  93062839,
+  385736621,
+  385736622
+ ],
+ "osm_bbox": [
+  8.5815,
+  46.4942,
+  8.6394,
+  46.5313
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "67a84872331001ee2d7615a03eb9d424c66e6006",
+  "cc": "CH",
+  "runs": 31,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "3169",
+  "web": "https://airolo.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

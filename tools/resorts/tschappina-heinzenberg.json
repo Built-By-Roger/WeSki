@@ -1,0 +1,38 @@
+{
+ "id": "tschappina-heinzenberg",
+ "name": "Tschappina Heinzenberg",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/8906622",
+ "include_ways": [
+  38415022,
+  129367866,
+  334774170,
+  334774604
+ ],
+ "osm_bbox": [
+  9.3356,
+  46.6811,
+  9.4236,
+  46.7089
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "60b6c3587cb9094ca8bdb03ce188a1b150e168c6",
+  "cc": "CH",
+  "runs": 14,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "3728",
+  "web": "https://www.skilifte-tschappina.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "3 dead-end runs"
+}

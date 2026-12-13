@@ -1,0 +1,51 @@
+{
+ "id": "lelex",
+ "name": "Lélex",
+ "region": "Ain, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/1577987264",
+ "include_ways": [
+  4866703,
+  19091762,
+  19091763,
+  19104418,
+  19105708,
+  51343933,
+  163399848,
+  163399849,
+  266636580,
+  670189399
+ ],
+ "osm_bbox": [
+  5.936,
+  46.28,
+  6.0108,
+  46.3091
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "f9ee86349de47cdb81618bb6ba19b5e9f2bcf752",
+  "cc": "FR",
+  "runs": 44,
+  "lifts": 10,
+  "rated": 0.909,
+  "skimap": "938",
+  "web": "https://www.paysdegex-montsjura.com/station-monts-jura/"
+ },
+ "area_name": "Lélex",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Muiset"
+ ],
+ "isolated_notes": {
+  "Muiset": "rule: not joined to the rest of the lifts on the map"
+ }
+}
