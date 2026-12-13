@@ -18867,7 +18867,7 @@
  },
  {
   "id": "resort-north-ossetia-alania",
-  "name": "Мамисон",
+  "name": "Mamison",
   "region": "North Ossetia-Alania, RU",
   "tz": "Europe/Moscow",
   "lat": 42.68937,
@@ -18885,7 +18885,8 @@
   "ext": [
    3864,
    4620
-  ]
+  ],
+  "local": "Мамисон"
  },
  {
   "id": "resort-shanxi",
@@ -18912,7 +18913,7 @@
  },
  {
   "id": "resort-sichuan-4bed4a",
-  "name": "羌人谷滑雪场",
+  "name": "Qiangrengu Ski Resort",
   "region": "Sichuan, China",
   "tz": "Asia/Shanghai",
   "lat": 31.68297,
@@ -18930,7 +18931,8 @@
   "ext": [
    1582,
    2212
-  ]
+  ],
+  "local": "羌人谷滑雪场"
  },
  {
   "id": "resort-sichuan-75041c",
@@ -18957,7 +18959,7 @@
  },
  {
   "id": "resort-udmurt",
-  "name": "СТЦ Нечкино",
+  "name": "Nechkino Ski Resort",
   "region": "Udmurt, RU",
   "tz": "Europe/Samara",
   "lat": 56.66728,
@@ -18975,7 +18977,8 @@
   "ext": [
    1680,
    1610
-  ]
+  ],
+  "local": "СТЦ Нечкино"
  },
  {
   "id": "resort-xinjiang-uyghur-1d4e49",
