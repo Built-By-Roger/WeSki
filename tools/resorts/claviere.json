@@ -1,0 +1,46 @@
+{
+ "id": "claviere",
+ "name": "Claviere",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/49393402",
+ "include_ways": [
+  49369246,
+  49369247,
+  49369253,
+  49369254,
+  49369255,
+  49369271,
+  49419288,
+  155527610,
+  189264389,
+  1258678033
+ ],
+ "osm_bbox": [
+  6.7446,
+  44.8994,
+  6.8012,
+  44.95
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "5c965369d0727ccd79ab98ae91909542a33c7fe6",
+  "cc": "FR",
+  "runs": 79,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "2096",
+  "web": "https://www.vialattea.it"
+ },
+ "area_name": "Claviere",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "5 runs no lift reaches"
+}

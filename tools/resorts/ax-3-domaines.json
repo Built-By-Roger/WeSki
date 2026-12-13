@@ -1,0 +1,64 @@
+{
+ "id": "ax-3-domaines",
+ "name": "Ax 3 Domaines",
+ "region": "Ariège, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/2927215",
+ "include_ways": [
+  49579156,
+  49579157,
+  49579158,
+  49579162,
+  49579170,
+  49579171,
+  49579175,
+  49579176,
+  49579183,
+  49900287,
+  206983040,
+  206983042,
+  206983043,
+  206987675,
+  265421807,
+  679125745,
+  679608935,
+  679608940,
+  1023711271,
+  1038050271,
+  1038050272,
+  1038050275,
+  1241339461,
+  1266442393
+ ],
+ "osm_bbox": [
+  1.7839,
+  42.6539,
+  1.8408,
+  42.7215
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "cb17ba3f010488194237ab23a00c94f211bf46da",
+  "cc": "FR",
+  "runs": 76,
+  "lifts": 24,
+  "rated": 0.947,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Baou"
+ ],
+ "isolated_notes": {
+  "Baou": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Baou"
+}

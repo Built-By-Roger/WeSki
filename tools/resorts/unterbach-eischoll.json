@@ -1,0 +1,60 @@
+{
+ "id": "unterbach-eischoll",
+ "name": "Unterbäch - Eischoll",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9142700",
+ "include_ways": [
+  85489106,
+  85489948,
+  85490224,
+  85611127,
+  85611130,
+  85611134,
+  115086551,
+  115086555,
+  115086556,
+  958208569,
+  1235220567
+ ],
+ "osm_bbox": [
+  7.7528,
+  46.2343,
+  7.8052,
+  46.306
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "0ed67f04f2e5d0f8e1b8be3507c577fcfcb60215",
+  "cc": "CH",
+  "runs": 70,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": "5676",
+  "web": "https://unterbaech.ch/unterbaech/ferienregion/augstbordregion/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Luftseilbahn Raron - Unterbäch"
+ ],
+ "isolated_lifts": [
+  "Luftseilbahn Raron – Eischoll",
+  "Sessellift Eischoll - Strygge",
+  "Skilift Strygge - Erez",
+  "Übungslift Strygge"
+ ],
+ "isolated_notes": {
+  "Luftseilbahn Raron – Eischoll": "rule: not joined to the rest of the lifts on the map",
+  "Sessellift Eischoll - Strygge": "rule: not joined to the rest of the lifts on the map",
+  "Skilift Strygge - Erez": "rule: not joined to the rest of the lifts on the map",
+  "Übungslift Strygge": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Sessellift Eischoll - Strygge, Luftseilbahn Raron – Eischoll"
+}
