@@ -26,7 +26,10 @@ const ll = (lat, lon, r = 1) => {
 
 // Resort peaks: only mountains with a map are shown (owner, 2026-11-24), all alike: rock grey with a snow cap.
 const ROCK = '#7d8794', SNOW = '#f6fbff';
-const MAX_PEAK = 0.075; // the tallest peak's height in globe radii at scale 1 (the old dots were 0.012 across)
+const MAX_PEAK = 0.075;
+// How solid the other mountains stay while one is picked (owner, 2026-12-13: "15 to 20% opacity"). The preview can try
+// another value with ?fade=0.3 in the address.
+const FOCUS_DIM = (() => { try { const v = +new URLSearchParams(location.search).get('fade'); return v > 0 && v <= 1 ? v : 0.18; } catch { return 0.18; } })(); // the tallest peak's height in globe radii at scale 1 (the old dots were 0.012 across)
 
 /**
  * The shape of one mountain: a seven-sided cone with slightly uneven, faceted sides, 1 tall and 0.6 across,
@@ -74,12 +77,16 @@ function makePeaks(list, order = 11) {
   const geo = mountainGeo();
   const mat = new THREE.ShaderMaterial({
     transparent: true,               // drawn in the last pass (see the globe's constructor); fully opaque all the same
-    uniforms: { uScale: { value: 1 }, uMax: { value: MAX_PEAK }, uSnow: { value: new THREE.Color(SNOW) } },
+    uniforms: { uScale: { value: 1 }, uMax: { value: MAX_PEAK }, uSnow: { value: new THREE.Color(SNOW) },
+      // a picked mountain: the others fade to uDim (owner, 2026-12-13); uFocus is its instance, -1 for none
+      uFocus: { value: -1 }, uFade: { value: 0 }, uDim: { value: FOCUS_DIM } },
     vertexShader: `
       uniform float uScale, uMax;
-      varying vec3 vCol; varying float vLight, vY, vAng, vH;
+      uniform int uFocus;
+      varying vec3 vCol; varying float vLight, vY, vAng, vH, vMine;
       varying vec3 vView, vCentre;
       void main() {
+        vMine = gl_InstanceID == uFocus ? 1.0 : 0.0;
         vec3 anchor = instanceMatrix[3].xyz;
         float h = instanceMatrix[1][1], yaw = instanceMatrix[0][1];
         // the mountain's own axes on the globe: Y straight up from the Earth's centre, X east, Z north
@@ -101,14 +108,17 @@ function makePeaks(list, order = 11) {
       }`,
     fragmentShader: `
       uniform vec3 uSnow;
-      varying vec3 vCol; varying float vLight, vY, vAng, vH;
+      uniform int uFocus;
+      uniform float uFade, uDim;
+      varying vec3 vCol; varying float vLight, vY, vAng, vH, vMine;
       ${BEHIND_EARTH}
       void main() {
         if (behindEarth()) discard;
+        if (vMine > 0.5) discard; // the picked mountain is drawn solid by its own mesh, after the faded ones
         // a ragged snow line; taller peaks carry more snow
         float line = 1.0 - (0.3 + 0.22 * vH) + 0.05 * sin(vAng * 3.0);
         vec3 col = mix(vCol, uSnow, step(line, vY));
-        gl_FragColor = vec4(col * vLight, 1.0);
+        gl_FragColor = vec4(col * vLight, uFocus >= 0 ? 1.0 - uFade * (1.0 - uDim) : 1.0);
         #include <colorspace_fragment>
       }`,
   });
@@ -462,13 +472,32 @@ export class Globe {
     // lay the ring flat on the sphere: its face normal (+Z) points straight out from the surface
     this.ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), this.ring.position.clone().normalize());
     this.ring.visible = true;
+    this.setFocus(rs);
     // CARD_LIFT puts the resort about a third of the way down, above the resort card
     return this.go({ y: this.globe.rotation.y + dy, x: a.x, d: Math.min(CARD_DIST, this.dist), l: lift }, seconds, this.backTo ? { zoom: true } : {});
+  }
+
+  /**
+   * Pick out one mountain: the others fade to FOCUS_DIM so it and its place stand out; null brings them all back.
+   * The picked one is drawn by a mesh of its own after the faded ones, solid and in front of them where it is.
+   */
+  setFocus(rs) {
+    const i = rs ? this.pins.findIndex((p) => p.rs.id === rs.id) : -1;
+    const u = this.peaks.material.uniforms;
+    if (this.focusPeak) { this.globe.remove(this.focusPeak); this.focusPeak.geometry.dispose(); this.focusPeak.material.dispose(); this.focusPeak = null; }
+    if (i < 0) { this.fadeTo = 0; return; }
+    if (u.uFocus.value !== i) u.uFade.value = 0;
+    u.uFocus.value = i;
+    this.fadeTo = 1;
+    const p = this.pins[i];
+    this.focusPeak = makePeaks([{ at: p.at, h: p.h, color: ROCK }], 12);
+    this.globe.add(this.focusPeak);
   }
 
   /** Back to the slow spin (after closing a resort card). */
   release() {
     this.focused = null; this.ring.visible = false; this.diving = false;
+    this.setFocus(null);
     if (this.stay) {
       // the mountain was touched on the globe: stay turned and zoomed as it is (only re-centre it in the taller frame
       // the closed card leaves), so the person carries on looking around from there
@@ -578,6 +607,16 @@ export class Globe {
     for (const p of this.pins) p.visible = shown;
     this.peaks.visible = shown;
     this.peaks.material.uniforms.uScale.value = ps;
+    { // fade the other mountains in or out over about a third of a second
+      const u = this.peaks.material.uniforms, to = this.fadeTo || 0;
+      if (u.uFocus.value >= 0) {
+        u.uFade.value += Math.sign(to - u.uFade.value) * Math.min(Math.abs(to - u.uFade.value), dt * 3);
+        if (to === 0 && u.uFade.value <= 0) u.uFocus.value = -1;
+      }
+      // faded mountains must not hide each other or the picked one: they stop writing depth while faded
+      this.peaks.material.depthWrite = u.uFocus.value < 0 || u.uFade.value <= 0;
+      if (this.focusPeak) { this.focusPeak.visible = shown; this.focusPeak.material.uniforms.uScale.value = ps; }
+    }
     if (this.me.visible) {
       this.globe.updateMatrixWorld();
       const mw = this.me.getWorldPosition(new THREE.Vector3());
