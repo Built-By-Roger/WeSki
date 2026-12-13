@@ -2150,6 +2150,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "prince-hotels-and-resorts-karuizawa": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "purgatory": {
    "country": "US",
    "phone": "(970) 385-2178",
@@ -2181,6 +2185,10 @@
   "red-river": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "resort-hebei-10ae86": {
+   "country": "CN",
+   "checked": "2026-12-13"
   },
   "resort-xinjiang-uyghur-6230ab": {
    "country": "CN",
@@ -2281,6 +2289,10 @@
   },
   "shawnee-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "shiga-kogen-yokoteyama": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "showdown": {
@@ -2489,6 +2501,10 @@
    "source": "https://www.stratton.com/the-mountain/safety-and-responsibility/ski-patrol",
    "checked": "2026-11-23"
   },
+  "sugadairakogen-pine-beak": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "sugar-bowl": {
    "country": "US",
    "checked": "2026-11-23"
@@ -2647,6 +2663,10 @@
   },
   "titus-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "togakushi": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "touristique-du-massif-du-sud": {
@@ -2865,6 +2885,10 @@
   },
   "yawgoo-valley": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "yunding-secret-garden": {
+   "country": "CN",
    "checked": "2026-12-13"
   },
   "zermatt": {

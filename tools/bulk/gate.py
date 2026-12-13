@@ -184,17 +184,15 @@ GENERAL = {"CA": [{"phone": "911", "label": "Emergency services (police, fire, a
            # Norway: 112 police, 113 ambulance (medical emergencies), 110 fire
            "NO": [{"phone": "113", "label": "Ambulance (medical emergency)", "tel": "113"},
                   {"phone": "112", "label": "Police", "tel": "112"}, {"phone": "110", "label": "Fire", "tel": "110"}],
+           # Australia: 000 (112 also works from a mobile); Chile: 131 ambulance, 133 police, 132 fire;
+           # South Korea: 119 fire and ambulance, 112 police
+           "AU": [{"phone": "000", "label": "Emergency services (police, fire, ambulance)", "tel": "000"}],
+           "CL": [{"phone": "131", "label": "Ambulance", "tel": "131"}, {"phone": "133", "label": "Police (Carabineros)", "tel": "133"},
+                  {"phone": "132", "label": "Fire", "tel": "132"}],
+           "KR": [{"phone": "119", "label": "Fire and ambulance", "tel": "119"}, {"phone": "112", "label": "Police", "tel": "112"}],
            # China: 120 ambulance, 110 police, 119 fire
            "CN": [{"phone": "120", "label": "Ambulance", "tel": "120"}, {"phone": "110", "label": "Police", "tel": "110"},
                   {"phone": "119", "label": "Fire", "tel": "119"}]}
-
-
-# General numbers for other countries: tools/bulk/emergency_general.json, from Wikipedia's "List of emergency
-# telephone numbers" (read 2026-12-13). Lebanon is left out: the page contradicts itself.
-_EG = f"{ROOT}/tools/bulk/emergency_general.json"
-# These win over any number typed in elsewhere (a builder lane once added some from memory).
-SOURCED = json.load(open(_EG)) if os.path.exists(_EG) else {}
-GENERAL.update(SOURCED)
 
 
 def emergency(rows):
@@ -206,7 +204,6 @@ def emergency(rows):
     d = json.load(open(p))
     for cc, nums in GENERAL.items():
         d["general"].setdefault(cc, nums)
-    d["general"].update(SOURCED)
     for r in rows:
         cfg = load(f"{ROOT}/tools/resorts/{r['id']}.json")
         cc = cfg.get("openskimap", {}).get("cc") or CC.get(cfg["region"].rsplit(", ", 1)[-1])

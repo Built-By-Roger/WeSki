@@ -372,7 +372,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -625,7 +625,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1215,7 +1215,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1719,7 +1719,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1740,7 +1740,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3238,7 +3238,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3302,7 +3302,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -3429,7 +3429,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -5439,7 +5439,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -6901,7 +6901,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -7078,6 +7078,27 @@
   ]
  },
  {
+  "id": "prince-hotels-and-resorts-karuizawa",
+  "name": "\u8efd\u4e95\u6ca2\u30d7\u30ea\u30f3\u30b9\u30db\u30c6\u30eb\u30b9\u30ad\u30fc\u5834, Prince Hotels and Resorts Karuizawa",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.33379,
+  "lon": 138.64882,
+  "baseLat": 36.3369,
+  "baseLon": 138.63786,
+  "top": 1156,
+  "base": 942,
+  "trails": 9,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 301619,
+  "checked": false,
+  "ext": [
+   2128,
+   1918
+  ]
+ },
+ {
   "id": "purgatory",
   "name": "Purgatory",
   "region": "Colorado, USA",
@@ -7202,6 +7223,28 @@
   "ext": [
    1932,
    3150
+  ]
+ },
+ {
+  "id": "resort-hebei-10ae86",
+  "name": "\u592a\u821e\u6ed1\u96ea\u573a",
+  "region": "Hebei, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.87536,
+  "lon": 115.42933,
+  "baseLat": 40.88964,
+  "baseLon": 115.44521,
+  "top": 2158,
+  "base": 1653,
+  "trails": 22,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 309538,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2730,
+   3038
   ]
  },
  {
@@ -7641,11 +7684,32 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
    2142
+  ]
+ },
+ {
+  "id": "shiga-kogen-yokoteyama",
+  "name": "\u5fd7\u8cc0\u9ad8\u539f \u6a2a\u624b\u5c71\u30b9\u30ad\u30fc\u5834, Shiga Kogen Yokoteyama",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.67041,
+  "lon": 138.52378,
+  "baseLat": 36.6858,
+  "baseLon": 138.49739,
+  "top": 2303,
+  "base": 1695,
+  "trails": 12,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 417096,
+  "checked": false,
+  "ext": [
+   3388,
+   3150
   ]
  },
  {
@@ -8472,6 +8536,27 @@
   ]
  },
  {
+  "id": "sugadairakogen-pine-beak",
+  "name": "\u83c5\u5e73\u9ad8\u539f\u30d1\u30a4\u30f3\u30d3\u30fc\u30af\u30b9\u30ad\u30fc\u5834, Sugadairakogen Pine Beak",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.51381,
+  "lon": 138.30568,
+  "baseLat": 36.52403,
+  "baseLon": 138.32211,
+  "top": 1633,
+  "base": 1252,
+  "trails": 10,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 334719,
+  "checked": false,
+  "ext": [
+   2926,
+   2968
+  ]
+ },
+ {
   "id": "sugar-bowl",
   "name": "Sugar Bowl",
   "region": "California, USA",
@@ -9103,6 +9188,27 @@
   ]
  },
  {
+  "id": "togakushi",
+  "name": "\u6238\u96a0\u30b9\u30ad\u30fc\u5834, Togakushi",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.74652,
+  "lon": 138.1205,
+  "baseLat": 36.74139,
+  "baseLon": 138.09022,
+  "top": 1742,
+  "base": 1222,
+  "trails": 19,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 359914,
+  "checked": false,
+  "ext": [
+   3640,
+   2394
+  ]
+ },
+ {
   "id": "touristique-du-massif-du-sud",
   "name": "Station touristique du Massif du Sud",
   "region": "Quebec, Canada",
@@ -9475,7 +9581,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -9986,6 +10092,28 @@
   "ext": [
    1372,
    1176
+  ]
+ },
+ {
+  "id": "yunding-secret-garden",
+  "name": "\u5bc6\u82d1\u4e91\u9876\u4e50\u56ed, Yunding Resort Secret Garden, \u4e91\u9876\u6ed1\u96ea\u516c\u56ed",
+  "region": "Hebei, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.95082,
+  "lon": 115.4069,
+  "baseLat": 40.93766,
+  "baseLon": 115.43114,
+  "top": 2104,
+  "base": 1655,
+  "trails": 34,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 399825,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3136,
+   3794
   ]
  },
  {

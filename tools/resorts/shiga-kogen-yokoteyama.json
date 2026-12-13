@@ -1,0 +1,48 @@
+{
+ "id": "shiga-kogen-yokoteyama",
+ "name": "志賀高原 横手山スキー場, Shiga Kogen Yokoteyama",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937404335",
+ "include_ways": [
+  310082417,
+  310082418,
+  310082420,
+  310082421,
+  310082422,
+  310082423,
+  538112900
+ ],
+ "osm_bbox": [
+  138.494,
+  36.6647,
+  138.5294,
+  36.6905
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "30e931eaf450495b756ea63f7518a2d9951e4e65",
+  "cc": "JP",
+  "runs": 21,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "1665",
+  "web": "https://snoway.jp/gelande/10556/"
+ },
+ "area_name": "志賀高原 横手山スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Maeyama Summer Lift"
+ ],
+ "isolated_notes": {
+  "Maeyama Summer Lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

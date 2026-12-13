@@ -1674,6 +1674,11 @@
   "runs": 48,
   "lifts": 5
  },
+ "prince-hotels-and-resorts-karuizawa": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 8
+ },
  "purgatory": {
   "made": "2026-11-25",
   "runs": 103,
@@ -1703,6 +1708,11 @@
   "made": "2026-11-25",
   "runs": 68,
   "lifts": 7
+ },
+ "resort-hebei-10ae86": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 10
  },
  "resort-xinjiang-uyghur-6230ab": {
   "made": "2026-12-13",
@@ -1808,6 +1818,11 @@
   "made": "2026-12-13",
   "runs": 25,
   "lifts": 10
+ },
+ "shiga-kogen-yokoteyama": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 7
  },
  "showdown": {
   "made": "2026-12-13",
@@ -2004,6 +2019,11 @@
   "runs": 117,
   "lifts": 17
  },
+ "sugadairakogen-pine-beak": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 6
+ },
  "sugar-bowl": {
   "made": "2026-11-25",
   "runs": 111,
@@ -2153,6 +2173,11 @@
   "made": "2026-12-13",
   "runs": 46,
   "lifts": 9
+ },
+ "togakushi": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 7
  },
  "touristique-du-massif-du-sud": {
   "made": "2026-12-13",
@@ -2363,6 +2388,11 @@
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 4
+ },
+ "yunding-secret-garden": {
+  "made": "2026-12-13",
+  "runs": 34,
+  "lifts": 7
  },
  "zermatt": {
   "made": "2026-11-25",
