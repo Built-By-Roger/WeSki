@@ -1621,6 +1621,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "confin-san-bernardino": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "cooper": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1983,6 +1987,10 @@
    "checked": "2026-12-13"
   },
   "foret-blanche-vars-risoul": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "formigueres": {
    "country": "FR",
    "checked": "2026-12-13"
   },
@@ -2645,6 +2653,10 @@
   },
   "kartepe": {
    "country": "TR",
+   "checked": "2026-12-13"
+  },
+  "kasberg-grunau-almtal": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "kashimayari-snow": {
@@ -3667,6 +3679,10 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "nara": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "narvikfjellet": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -3961,6 +3977,10 @@
   },
   "peek-n-peak": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "pejo-3000": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "pelion-agriolefkes-centre": {
@@ -4469,6 +4489,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "san-bernadino-pian-cales": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "san-vito-di-cadore": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -4522,6 +4546,10 @@
    "checked": "2026-12-13"
   },
   "schetteregg": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "schlick-2000": {
    "country": "AT",
    "checked": "2026-12-13"
   },

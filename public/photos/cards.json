@@ -1114,6 +1114,11 @@
   "runs": 3,
   "lifts": 3
  },
+ "confin-san-bernardino": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 6
+ },
  "cooper": {
   "made": "2026-12-13",
   "runs": 62,
@@ -1528,6 +1533,11 @@
   "made": "2026-12-13",
   "runs": 102,
   "lifts": 38
+ },
+ "formigueres": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 7
  },
  "forni-di-sopra": {
   "made": "2026-12-13",
@@ -2303,6 +2313,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 5
+ },
+ "kasberg-grunau-almtal": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 13
  },
  "kashimayari-snow": {
   "made": "2026-12-13",
@@ -3454,6 +3469,11 @@
   "runs": 24,
   "lifts": 23
  },
+ "nara": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 7
+ },
  "narvikfjellet": {
   "made": "2026-12-13",
   "runs": 4,
@@ -3778,6 +3798,11 @@
   "made": "2026-12-13",
   "runs": 25,
   "lifts": 10
+ },
+ "pejo-3000": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 6
  },
  "pelion-agriolefkes-centre": {
   "made": "2026-12-13",
@@ -4374,6 +4399,11 @@
   "runs": 0,
   "lifts": 4
  },
+ "san-bernadino-pian-cales": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 4
+ },
  "san-vito-di-cadore": {
   "made": "2026-12-13",
   "runs": 8,
@@ -4443,6 +4473,11 @@
   "made": "2026-12-13",
   "runs": 8,
   "lifts": 6
+ },
+ "schlick-2000": {
+  "made": "2026-12-13",
+  "runs": 34,
+  "lifts": 14
  },
  "schnalstal": {
   "made": "2026-12-13",

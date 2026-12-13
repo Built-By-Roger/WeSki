@@ -4761,6 +4761,27 @@
   ]
  },
  {
+  "id": "confin-san-bernardino",
+  "name": "Confin / San Bernardino",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.45778,
+  "lon": 9.14315,
+  "baseLat": 46.46257,
+  "baseLon": 9.18427,
+  "top": 2504,
+  "base": 1635,
+  "trails": 11,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 333164,
+  "checked": false,
+  "ext": [
+   4130,
+   2408
+  ]
+ },
+ {
   "id": "cooper",
   "name": "Ski Cooper",
   "region": "Colorado, USA",
@@ -6542,6 +6563,27 @@
   "ext": [
    8528,
    8304
+  ]
+ },
+ {
+  "id": "formigueres",
+  "name": "Formigu\u00e8res",
+  "region": "Pyr\u00e9n\u00e9es-Orientales, France",
+  "tz": "Europe/Paris",
+  "lat": 42.62793,
+  "lon": 2.03218,
+  "baseLat": 42.62325,
+  "baseLon": 2.06873,
+  "top": 2304,
+  "base": 1752,
+  "trails": 21,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 404228,
+  "checked": false,
+  "ext": [
+   4060,
+   2352
   ]
  },
  {
@@ -9868,6 +9910,28 @@
   "ext": [
    2590,
    2268
+  ]
+ },
+ {
+  "id": "kasberg-grunau-almtal",
+  "name": "Kasberg Gr\u00fcnau - Almtal",
+  "region": "Upper Austria, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.80605,
+  "lon": 13.97912,
+  "baseLat": 47.84543,
+  "baseLon": 14.00483,
+  "top": 1595,
+  "base": 625,
+  "trails": 18,
+  "lifts": 13,
+  "zones": true,
+  "bytes": 642227,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3136,
+   5362
   ]
  },
  {
@@ -14788,6 +14852,27 @@
   ]
  },
  {
+  "id": "nara",
+  "name": "Nara",
+  "region": "Ticino, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.47539,
+  "lon": 8.86919,
+  "baseLat": 46.46158,
+  "baseLon": 8.92045,
+  "top": 2114,
+  "base": 923,
+  "trails": 7,
+  "lifts": 7,
+  "zones": true,
+  "bytes": 507270,
+  "checked": false,
+  "ext": [
+   4928,
+   3038
+  ]
+ },
+ {
   "id": "narvikfjellet",
   "name": "Narvikfjellet",
   "region": "Nordland, Norway",
@@ -16179,6 +16264,28 @@
   "ext": [
    1876,
    2058
+  ]
+ },
+ {
+  "id": "pejo-3000",
+  "name": "Pejo 3000",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.38375,
+  "lon": 10.63141,
+  "baseLat": 46.35604,
+  "baseLon": 10.66247,
+  "top": 2975,
+  "base": 1407,
+  "trails": 12,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 579382,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4186,
+   4410
   ]
  },
  {
@@ -18748,6 +18855,27 @@
   ]
  },
  {
+  "id": "san-bernadino-pian-cales",
+  "name": "San Bernadino - Pian Cales",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.4632,
+  "lon": 9.20052,
+  "baseLat": 46.46175,
+  "baseLon": 9.1928,
+  "top": 1783,
+  "base": 1609,
+  "trails": 4,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 212202,
+  "checked": false,
+  "ext": [
+   1540,
+   1442
+  ]
+ },
+ {
   "id": "san-vito-di-cadore",
   "name": "San Vito di Cadore",
   "region": "Belluno, Italy",
@@ -19043,6 +19171,28 @@
   "ext": [
    2184,
    2170
+  ]
+ },
+ {
+  "id": "schlick-2000",
+  "name": "Schlick 2000",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.13751,
+  "lon": 11.29474,
+  "baseLat": 47.1553,
+  "baseLon": 11.34354,
+  "top": 2235,
+  "base": 1010,
+  "trails": 34,
+  "lifts": 14,
+  "zones": true,
+  "bytes": 810271,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5166,
+   3598
   ]
  },
  {
