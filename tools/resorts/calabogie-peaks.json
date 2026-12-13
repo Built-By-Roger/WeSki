@@ -1,0 +1,38 @@
+{
+ "id": "calabogie-peaks",
+ "name": "Calabogie Peaks",
+ "region": "Ontario, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/387979659",
+ "include_ways": [
+  257835802,
+  257835803,
+  257835804
+ ],
+ "osm_bbox": [
+  -76.7966,
+  45.2609,
+  -76.7757,
+  45.2779
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "f6950418728474f314474e4a9f083b8928636181",
+  "cc": "CA",
+  "runs": 28,
+  "lifts": 3,
+  "rated": 0.964,
+  "skimap": "111",
+  "web": "https://www.calabogie.com/"
+ },
+ "area_name": "Calabogie Peaks",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

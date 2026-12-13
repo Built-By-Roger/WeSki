@@ -439,11 +439,19 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "calabogie-peaks": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "camelback-mountain": {
    "country": "US",
    "checked": "2026-11-24"
   },
   "campgaw-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "canaan-valley-west-virginia-aae8e9": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -454,6 +462,10 @@
    "label": "Cannon Ski Patrol",
    "source": "https://www.cannonmt.com/policies",
    "checked": "2026-11-23"
+  },
+  "cannonsburg": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "canyon-red-deer": {
    "country": "CA",
@@ -580,6 +592,10 @@
   "dodge-ridge": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "dry-hill": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "echo-valley-washington": {
    "country": "US",
@@ -954,6 +970,10 @@
    "label": "Massanutten Ski & Bike Patrol",
    "source": "https://www.massresort.com/play/safety-message/ski-patrol/",
    "checked": "2026-11-24"
+  },
+  "mccauley-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "mcintyre": {
    "country": "US",
@@ -1513,6 +1533,10 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
+  "spruce-mountain-slope": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "st-anton-st-christoph-stuben": {
    "country": "AT",
    "phone": "+43 5446 2352 223",
@@ -1678,6 +1702,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "titcomb-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "titus-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1685,6 +1713,10 @@
   "touristique-stoneham": {
    "country": "CA",
    "checked": "2026-11-24"
+  },
+  "treetops-sylvan": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "trollhaugen": {
    "country": "US",
@@ -1851,6 +1883,10 @@
   "wolf-creek": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "woods-valley": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "woodward": {
    "country": "US",
