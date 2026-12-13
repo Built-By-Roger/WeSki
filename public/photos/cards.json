@@ -1084,6 +1084,11 @@
   "runs": 2,
   "lifts": 3
  },
+ "hakuba-cortina": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 6
+ },
  "hakuba-happo-one": {
   "made": "2026-12-13",
   "runs": 28,
@@ -1133,6 +1138,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 4
+ },
+ "hida-nagareha": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 6
  },
  "hidden-valley-highlands": {
   "made": "2026-12-13",
@@ -1193,6 +1203,11 @@
   "made": "2026-11-25",
   "runs": 65,
   "lifts": 7
+ },
+ "honokidaira": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 5
  },
  "hoodoo": {
   "made": "2026-12-13",
@@ -1894,6 +1909,11 @@
   "runs": 10,
   "lifts": 5
  },
+ "mount-hotham": {
+  "made": "2026-12-13",
+  "runs": 105,
+  "lifts": 14
+ },
  "mount-kato": {
   "made": "2026-12-13",
   "runs": 19,
@@ -2098,6 +2118,11 @@
   "made": "2026-12-13",
   "runs": 39,
   "lifts": 6
+ },
+ "norefjell": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 15
  },
  "northeast-slopes": {
   "made": "2026-12-13",
@@ -2503,6 +2528,11 @@
   "made": "2026-11-25",
   "runs": 79,
   "lifts": 7
+ },
+ "sapporo-bankei": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 6
  },
  "sapporo-teine": {
   "made": "2026-12-13",

@@ -628,7 +628,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1011,7 +1011,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1774,7 +1774,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2366,7 +2366,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2387,7 +2387,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4473,7 +4473,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -4610,6 +4610,27 @@
   ]
  },
  {
+  "id": "hakuba-cortina",
+  "name": "\u767d\u99ac\u30b3\u30eb\u30c1\u30ca, Hakuba Cortina, \u767d\u99ac\u5ca9\u5cb3\u30b3\u30eb\u30c1\u30ca",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.78302,
+  "lon": 137.87035,
+  "baseLat": 36.77044,
+  "baseLon": 137.88499,
+  "top": 1392,
+  "base": 808,
+  "trails": 16,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 312187,
+  "checked": false,
+  "ext": [
+   2814,
+   2954
+  ]
+ },
+ {
   "id": "hakuba-happo-one",
   "name": "\u767d\u99ac\u516b\u65b9\u5c3e\u6839, Hakuba Happo One",
   "region": "Nagano Prefecture, Japan",
@@ -4623,7 +4644,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -4824,6 +4845,27 @@
   ]
  },
  {
+  "id": "hida-nagareha",
+  "name": "\u30b9\u30bf\u30fc\u30b7\u30e5\u30d7\u30fc\u30eb\u98db\u9a28\u6d41\u8449\u30b9\u30ad\u30fc\u5834, Hida Nagareha",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.32301,
+  "lon": 137.23245,
+  "baseLat": 36.3077,
+  "baseLon": 137.24453,
+  "top": 1398,
+  "base": 746,
+  "trails": 5,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 289732,
+  "checked": false,
+  "ext": [
+   2506,
+   3010
+  ]
+ },
+ {
   "id": "hidden-valley-highlands",
   "name": "Hidden Valley Highlands",
   "region": "Ontario, Canada",
@@ -4858,7 +4900,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -5075,6 +5117,27 @@
   "ext": [
    3458,
    3262
+  ]
+ },
+ {
+  "id": "honokidaira",
+  "name": "\u307b\u3046\u306e\u304d\u5e73\u30b9\u30ad\u30fc\u5834, Honokidaira",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.16469,
+  "lon": 137.49569,
+  "baseLat": 36.17536,
+  "baseLon": 137.48984,
+  "top": 1537,
+  "base": 1230,
+  "trails": 16,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 174196,
+  "checked": false,
+  "ext": [
+   1750,
+   2086
   ]
  },
  {
@@ -7840,7 +7903,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -8057,6 +8120,28 @@
   "ext": [
    1456,
    1344
+  ]
+ },
+ {
+  "id": "mount-hotham",
+  "name": "Mount Hotham",
+  "region": "Victoria, Australia",
+  "tz": "Australia/Melbourne",
+  "lat": -36.97684,
+  "lon": 147.13184,
+  "baseLat": -36.98641,
+  "baseLon": 147.15621,
+  "top": 1856,
+  "base": 1451,
+  "trails": 105,
+  "lifts": 14,
+  "zones": false,
+  "bytes": 697226,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3374,
+   4620
   ]
  },
  {
@@ -8929,6 +9014,28 @@
   "ext": [
    1946,
    2954
+  ]
+ },
+ {
+  "id": "norefjell",
+  "name": "Norefjell",
+  "region": "Viken, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 60.24191,
+  "lon": 9.54774,
+  "baseLat": 60.22066,
+  "baseLon": 9.59796,
+  "top": 1162,
+  "base": 193,
+  "trails": 0,
+  "lifts": 15,
+  "zones": false,
+  "bytes": 887039,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5320,
+   4340
   ]
  },
  {
@@ -9817,7 +9924,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -10657,6 +10764,27 @@
   ]
  },
  {
+  "id": "sapporo-bankei",
+  "name": "\u3055\u3063\u307d\u308d\u3070\u3093\u3051\u3044\u30b9\u30ad\u30fc\u5834, Sapporo Bankei",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.02413,
+  "lon": 141.27666,
+  "baseLat": 43.0319,
+  "baseLon": 141.27603,
+  "top": 436,
+  "base": 194,
+  "trails": 16,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 211633,
+  "checked": false,
+  "ext": [
+   1778,
+   1960
+  ]
+ },
+ {
   "id": "sapporo-teine",
   "name": "\u30b5\u30c3\u30dd\u30ed\u30c6\u30a4\u30cd, Sapporo Teine",
   "region": "Hokkaido Prefecture, Japan",
@@ -11012,7 +11140,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -13713,7 +13841,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
