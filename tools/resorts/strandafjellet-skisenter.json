@@ -1,0 +1,42 @@
+{
+ "id": "strandafjellet-skisenter",
+ "name": "Strandafjellet skisenter",
+ "region": "Møre and Romsdal, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/6812300",
+ "include_ways": [
+  262543433,
+  262543434,
+  262543435,
+  262544446,
+  262545388,
+  461126962,
+  461126969
+ ],
+ "osm_bbox": [
+  6.7964,
+  62.2719,
+  6.8824,
+  62.3163
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "bc5ba2343fde067957610f2666dabf89b3e2ee22",
+  "cc": "NO",
+  "runs": 24,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "4062",
+  "web": "https://strandafjellet.no/"
+ },
+ "area_name": "Strandafjellet skisenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

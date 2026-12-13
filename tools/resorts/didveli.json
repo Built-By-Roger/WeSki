@@ -1,0 +1,38 @@
+{
+ "id": "didveli",
+ "name": "Didveli",
+ "region": "Samtskhe-Javakheti, GE",
+ "tz": "Asia/Tbilisi",
+ "auto": true,
+ "area_osm": "way/442469241",
+ "include_ways": [
+  249697044,
+  368666534,
+  368666535,
+  464349602,
+  1079514217,
+  1079514218,
+  1079514219
+ ],
+ "osm_bbox": [
+  43.5127,
+  41.69,
+  43.549,
+  41.7245
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "57d884ff853a45cecd05215c028bf19d70440c13",
+  "cc": "GE",
+  "runs": 24,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Didveli",
+ "area_buffer": 300,
+ "hold": "build stopped: fetch_dem.py failed:"
+}

@@ -2995,6 +2995,28 @@
   ]
  },
  {
+  "id": "changbaishan-international",
+  "name": "ChangBaiShan International (\u957f\u767d\u5c71)",
+  "region": "Jilin, China",
+  "tz": "Asia/Shanghai",
+  "lat": 42.0987,
+  "lon": 127.48786,
+  "baseLat": 42.11125,
+  "baseLon": 127.48176,
+  "top": 1206,
+  "base": 838,
+  "trails": 24,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 375220,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2898,
+   3178
+  ]
+ },
+ {
   "id": "chantecler",
   "name": "Ski Chantecler",
   "region": "Quebec, Canada",
@@ -4870,6 +4892,28 @@
   ]
  },
  {
+  "id": "hallingskarvet-skisenter",
+  "name": "Hallingskarvet skisenter",
+  "region": "Viken, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 60.63424,
+  "lon": 8.00382,
+  "baseLat": 60.64654,
+  "baseLon": 8.02849,
+  "top": 1234,
+  "base": 741,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 218698,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2324,
+   2338
+  ]
+ },
+ {
   "id": "harper-mountain",
   "name": "Harper Mountain",
   "region": "British Columbia, Canada",
@@ -4889,6 +4933,28 @@
   "ext": [
    2198,
    2184
+  ]
+ },
+ {
+  "id": "hassela",
+  "name": "Hassela",
+  "region": "Gavleborg, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 62.06338,
+  "lon": 16.74363,
+  "baseLat": 62.07617,
+  "baseLon": 16.73197,
+  "top": 450,
+  "base": 153,
+  "trails": 19,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 294162,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2156,
+   2898
   ]
  },
  {
@@ -7713,6 +7779,28 @@
   ]
  },
  {
+  "id": "milzkalns",
+  "name": "Milzkalns",
+  "region": "Engures, LV",
+  "tz": "Europe/Riga",
+  "lat": 56.99909,
+  "lon": 23.20737,
+  "baseLat": 57.00098,
+  "baseLon": 23.20853,
+  "top": 117,
+  "base": 70,
+  "trails": 4,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 148331,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1344,
+   1540
+  ]
+ },
+ {
   "id": "minakami-kogen",
   "name": "\u6c34\u4e0a\u9ad8\u539f\u30b9\u30ad\u30fc\u30ea\u30be\u30fc\u30c8, Minakami Kogen",
   "region": "Gunma Prefecture, Japan",
@@ -9690,6 +9778,27 @@
   ]
  },
  {
+  "id": "osorakan-snow-park",
+  "name": "\u6050\u7f85\u6f22\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, Osorakan Snow Park",
+  "region": "Hiroshima Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 34.59542,
+  "lon": 132.13152,
+  "baseLat": 34.59584,
+  "baseLon": 132.1463,
+  "top": 1275,
+  "base": 882,
+  "trails": 15,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 205040,
+  "checked": false,
+  "ext": [
+   2282,
+   1890
+  ]
+ },
+ {
   "id": "otis-ridge",
   "name": "Otis Ridge",
   "region": "Massachusetts, USA",
@@ -10795,6 +10904,28 @@
   "ext": [
    1932,
    3150
+  ]
+ },
+ {
+  "id": "resort-bogovinje-municipality",
+  "name": "\u0421\u043a\u0438\u0458\u0430\u0447\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u041f\u043e\u043f\u043e\u0432\u0430 \u0448\u0430\u043f\u043a\u0430",
+  "region": "Bogovinje Municipality, MK",
+  "tz": "Europe/Skopje",
+  "lat": 42.01505,
+  "lon": 20.85593,
+  "baseLat": 42.0111,
+  "baseLon": 20.88686,
+  "top": 2383,
+  "base": 1664,
+  "trails": 16,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 357273,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3794,
+   3038
   ]
  },
  {
@@ -13002,6 +13133,28 @@
   ]
  },
  {
+  "id": "strandafjellet-skisenter",
+  "name": "Strandafjellet skisenter",
+  "region": "M\u00f8re and Romsdal, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 62.30829,
+  "lon": 6.84469,
+  "baseLat": 62.29074,
+  "baseLon": 6.84486,
+  "top": 1138,
+  "base": 450,
+  "trails": 0,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 537478,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3864,
+   4186
+  ]
+ },
+ {
   "id": "stratton",
   "name": "Stratton",
   "region": "Vermont, USA",
@@ -14319,6 +14472,28 @@
   ]
  },
  {
+  "id": "vassfjellet-skisenter",
+  "name": "Vassfjellet skisenter",
+  "region": "Tr\u00f8ndelag, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 63.26696,
+  "lon": 10.36503,
+  "baseLat": 63.2651,
+  "baseLon": 10.40146,
+  "top": 656,
+  "base": 197,
+  "trails": 11,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 347097,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2842,
+   2660
+  ]
+ },
+ {
   "id": "vemdalsskalet",
   "name": "Vemdalsskalet",
   "region": "Jamtland, Sweden",
@@ -14446,6 +14621,28 @@
   "ext": [
    2520,
    2296
+  ]
+ },
+ {
+  "id": "vuokatinrinteet",
+  "name": "Vuokatinrinteet",
+  "region": "Kainuu, Finland",
+  "tz": "Europe/Helsinki",
+  "lat": 64.12721,
+  "lon": 28.26933,
+  "baseLat": 64.13444,
+  "baseLon": 28.27564,
+  "top": 322,
+  "base": 155,
+  "trails": 10,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 303992,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2072,
+   2268
   ]
  },
  {

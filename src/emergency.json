@@ -1293,6 +1293,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "changbaishan-international": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
   "chantecler": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1691,8 +1695,16 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "hallingskarvet-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "harper-mountain": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "hassela": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "hatley-pointe": {
@@ -2304,6 +2316,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "milzkalns": {
+   "country": "LV",
+   "checked": "2026-12-13"
+  },
   "minakami-kogen": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2732,6 +2748,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "osorakan-snow-park": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "otis-ridge": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2983,6 +3003,10 @@
   "red-river": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "resort-bogovinje-municipality": {
+   "country": "MK",
+   "checked": "2026-12-13"
   },
   "resort-hebei-10ae86": {
    "country": "CN",
@@ -3459,6 +3483,10 @@
    "country": "RO",
    "checked": "2026-12-13"
   },
+  "strandafjellet-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "stratton": {
    "country": "US",
    "phone": "802-297-4911",
@@ -3759,6 +3787,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "vassfjellet-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "vemdalsskalet": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -3781,6 +3813,10 @@
   },
   "vradal-panorama": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "vuokatinrinteet": {
+   "country": "FI",
    "checked": "2026-12-13"
   },
   "wachusett": {

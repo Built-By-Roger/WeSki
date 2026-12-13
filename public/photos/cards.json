@@ -704,6 +704,11 @@
   "runs": 51,
   "lifts": 20
  },
+ "changbaishan-international": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 9
+ },
  "chantecler": {
   "made": "2026-12-13",
   "runs": 25,
@@ -1144,10 +1149,20 @@
   "runs": 6,
   "lifts": 4
  },
+ "hallingskarvet-skisenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "harper-mountain": {
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 4
+ },
+ "hassela": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 8
  },
  "hatley-pointe": {
   "made": "2026-12-13",
@@ -1809,6 +1824,11 @@
   "runs": 12,
   "lifts": 6
  },
+ "milzkalns": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 10
+ },
  "minakami-kogen": {
   "made": "2026-12-13",
   "runs": 8,
@@ -2274,6 +2294,11 @@
   "runs": 5,
   "lifts": 4
  },
+ "osorakan-snow-park": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 8
+ },
  "otis-ridge": {
   "made": "2026-12-13",
   "runs": 13,
@@ -2533,6 +2558,11 @@
   "made": "2026-11-25",
   "runs": 68,
   "lifts": 7
+ },
+ "resort-bogovinje-municipality": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 8
  },
  "resort-hebei-10ae86": {
   "made": "2026-12-13",
@@ -3049,6 +3079,11 @@
   "runs": 8,
   "lifts": 10
  },
+ "strandafjellet-skisenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 7
+ },
  "stratton": {
   "made": "2026-11-25",
   "runs": 117,
@@ -3359,6 +3394,11 @@
   "runs": 5,
   "lifts": 5
  },
+ "vassfjellet-skisenter": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 9
+ },
  "vemdalsskalet": {
   "made": "2026-12-13",
   "runs": 29,
@@ -3387,6 +3427,11 @@
  "vradal-panorama": {
   "made": "2026-12-13",
   "runs": 0,
+  "lifts": 8
+ },
+ "vuokatinrinteet": {
+  "made": "2026-12-13",
+  "runs": 10,
   "lifts": 8
  },
  "wachusett": {
