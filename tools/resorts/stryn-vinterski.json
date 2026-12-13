@@ -1,0 +1,38 @@
+{
+ "id": "stryn-vinterski",
+ "name": "Stryn Vinterski",
+ "region": "Vestland, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/5872300",
+ "include_ways": [
+  30198755,
+  258269341,
+  1117992316
+ ],
+ "osm_bbox": [
+  6.6822,
+  61.9194,
+  6.7206,
+  61.9471
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "61838d90a5d9e7f706898d65fdfb4284f04ec5c1",
+  "cc": "NO",
+  "runs": 10,
+  "lifts": 3,
+  "rated": 0.9,
+  "skimap": "1854",
+  "web": "https://www.strynvinterski.no/"
+ },
+ "area_name": "Stryn Vinterski",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
