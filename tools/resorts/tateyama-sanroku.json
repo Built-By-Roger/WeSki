@@ -1,0 +1,43 @@
+{
+ "id": "tateyama-sanroku",
+ "name": "立山山麓スキー場, Tateyama Sanroku",
+ "region": "Toyama Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1220494270",
+ "include_ways": [
+  503448987,
+  627383015,
+  627383016,
+  627383017,
+  627383018,
+  627383019,
+  627383020,
+  627383021
+ ],
+ "osm_bbox": [
+  137.4123,
+  36.5569,
+  137.4381,
+  36.5795
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "b862b9b19fad419f80dc5ce396a8067dd5a9d6ca",
+  "cc": "JP",
+  "runs": 11,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "1557",
+  "web": "https://www.tateyama36.co.jp/ski"
+ },
+ "area_name": "立山山麓スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

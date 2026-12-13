@@ -1,0 +1,24 @@
+{
+ "id": "tateyama-sanroku",
+ "reachable": [
+  12,
+  12
+ ],
+ "auto_joins": 0,
+ "rule_joins": [
+  "Lift (top) ski 128 m",
+  "Lift (bottom) ski 142 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [],
+ "seconds": 86,
+ "failed": null,
+ "built": "2026-12-13"
+}

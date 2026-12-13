@@ -1,0 +1,73 @@
+{
+ "id": "sheregesh",
+ "name": "Шерегеш, Sheregesh",
+ "region": "Kemerovo, RU",
+ "tz": "Asia/Novokuznetsk",
+ "auto": true,
+ "area_osm": "way/1266093626",
+ "include_ways": [
+  49481032,
+  49481033,
+  49481034,
+  49481035,
+  49481036,
+  49481942,
+  49481944,
+  49481945,
+  49481946,
+  49481947,
+  54181666,
+  85943538,
+  210554646,
+  269857804,
+  272833204,
+  646469605,
+  662010362,
+  880685021,
+  880685023,
+  1006077551,
+  1006077562,
+  1244513806,
+  1584568480,
+  1590711229
+ ],
+ "osm_bbox": [
+  87.8567,
+  52.9199,
+  87.9734,
+  52.983
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "7cfe42a40302da186f52d064cb0ea1dd256ae061",
+  "cc": "RU",
+  "runs": 103,
+  "lifts": 24,
+  "rated": 0.971,
+  "skimap": "1935",
+  "web": "https://www.sheregesh.su/"
+ },
+ "area_name": "Шерегеш",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Gesh Fly"
+ ],
+ "isolated_lifts": [
+  "Асыр",
+  "Центральная",
+  "Шермонт"
+ ],
+ "isolated_notes": {
+  "Асыр": "rule: not joined to the rest of the lifts on the map",
+  "Центральная": "rule: not joined to the rest of the lifts on the map",
+  "Шермонт": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 113 of 126 run pieces reachable from a lift; lifts not joined to the rest of the map (isolated by rule): Асыр, Центральная, Шермонт"
+}

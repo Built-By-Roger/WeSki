@@ -1538,6 +1538,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "furano": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "gala-alpinsenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -1974,6 +1978,10 @@
   },
   "kusatsu-onsen": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "kvitfjell": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "la-clusaz": {
@@ -2936,6 +2944,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "rukatunturi-ruka": {
+   "country": "FI",
+   "checked": "2026-12-13"
+  },
   "saalbach": {
    "country": "AT",
    "note": "The resort says to report accidents at the nearest lift station; its lift companies’ numbers are printed on the piste map.",
@@ -3043,6 +3055,10 @@
   },
   "shawnee-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "shiga-kogen-ichinose-family": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "shiga-kogen-kumanoyu": {
@@ -3458,6 +3474,10 @@
    "label": "Taos Ski Patrol (on-mountain accidents, emergencies only)",
    "source": "https://skimap.org/skimaps/view/48818",
    "checked": "2026-11-23"
+  },
+  "tateyama-sanroku": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "telgart": {
    "country": "SK",
