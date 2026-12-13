@@ -1,0 +1,41 @@
+{
+ "id": "kokava-linia",
+ "name": "Kokava - Línia",
+ "region": "Banska Bystrica, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/1240155770",
+ "include_ways": [
+  8119718,
+  8119719,
+  8119720,
+  29234766,
+  30212219
+ ],
+ "osm_bbox": [
+  19.728,
+  48.5847,
+  19.7401,
+  48.5938
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "74ed99ec31ef70262cb4c862a6a4734c7f36caf2",
+  "cc": "SK",
+  "runs": 6,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "19666",
+  "web": "https://www.kokava.sk/lyziarske-stredisko-kokava-linia.html"
+ },
+ "area_name": "Kokava - Línia",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

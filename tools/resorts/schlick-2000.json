@@ -1,0 +1,41 @@
+{
+ "id": "schlick-2000",
+ "name": "Schlick 2000",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/5974835",
+ "include_ways": [
+  26506233,
+  29262933,
+  29263186,
+  29263205,
+  29263441,
+  29321276,
+  324328520,
+  1526166754
+ ],
+ "osm_bbox": [
+  11.2762,
+  47.1301,
+  11.3546,
+  47.1677
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "222578468bd24884d04bf5d8d29f7e2fe76a5198",
+  "cc": "AT",
+  "runs": 48,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "2542",
+  "web": "https://www.stubai.at/skigebiete/schlick2000/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

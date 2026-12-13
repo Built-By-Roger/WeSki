@@ -1,0 +1,39 @@
+{
+ "id": "ljosland-skisenter",
+ "name": "Ljosland skisenter",
+ "region": "Agder, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/11850090",
+ "include_ways": [
+  262286956,
+  262286957,
+  575029297,
+  575029298
+ ],
+ "osm_bbox": [
+  7.3264,
+  58.7778,
+  7.3481,
+  58.7915
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8a6c3e7a08037c2bb3faf46b984bfa87ddde5b27",
+  "cc": "NO",
+  "runs": 9,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "14350",
+  "web": "https://ljoslandinfo.no/skisenter"
+ },
+ "area_name": "Ljosland skisenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

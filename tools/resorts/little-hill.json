@@ -1,0 +1,33 @@
+{
+ "id": "little-hill",
+ "name": "Little Ski Hill",
+ "region": "Idaho, USA",
+ "tz": "America/Boise",
+ "auto": true,
+ "area_osm": "way/767350052",
+ "include_ways": [
+  767350053
+ ],
+ "osm_bbox": [
+  -116.1689,
+  44.9236,
+  -116.1532,
+  44.933
+ ],
+ "openskimap": {
+  "id": "495dcdfe0af083de093aae64616588ed36e8ca87",
+  "cc": "US",
+  "runs": 10,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": "3009",
+  "web": "https://payettelakesskiclub.org/pages/little-ski-hill"
+ },
+ "area_name": "Little Ski Hill",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "id": "roccaraso-rivisondoli",
+ "name": "Roccaraso - Rivisondoli",
+ "region": "L'Aquila, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/1282432449",
+ "include_ways": [
+  94132516,
+  94132819,
+  94132821,
+  94136369,
+  94136390,
+  94140636,
+  94140653,
+  94146657,
+  111580740,
+  156615870,
+  156617229,
+  156633720,
+  198509252,
+  238121252,
+  238123645,
+  238126538,
+  238165597,
+  238165600,
+  238165601,
+  238165603,
+  297367841,
+  297367848,
+  324616057,
+  324616305,
+  767912667,
+  767912669,
+  767912670,
+  1249547383,
+  1592818500
+ ],
+ "osm_bbox": [
+  13.9845,
+  41.8057,
+  14.0561,
+  41.8585
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "12680fc9a50678784c430e16dd665faa22a6c47c",
+  "cc": "IT",
+  "runs": 111,
+  "lifts": 29,
+  "rated": 0.982,
+  "skimap": "2090",
+  "web": "https://roccaraso.net/"
+ },
+ "area_name": "Roccaraso - Rivisondoli",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Heidi"
+ ],
+ "isolated_notes": {
+  "Heidi": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): "
+}
