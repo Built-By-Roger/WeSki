@@ -17862,6 +17862,28 @@
   ]
  },
  {
+  "id": "pontechianale",
+  "name": "Pontechianale",
+  "region": "Cuneo, Italy",
+  "tz": "Europe/Rome",
+  "lat": 44.64257,
+  "lon": 7.05036,
+  "baseLat": 44.62329,
+  "baseLon": 7.02878,
+  "top": 2658,
+  "base": 1619,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 344631,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2800,
+   3780
+  ]
+ },
+ {
   "id": "porcupine-mountains-winter-sports-comple",
   "name": "Porcupine Mountains Winter Sports Complex",
   "region": "Michigan, USA",
@@ -20445,6 +20467,28 @@
   "ext": [
    1554,
    1806
+  ]
+ },
+ {
+  "id": "schuttannen",
+  "name": "Schuttannen",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.36145,
+  "lon": 9.73647,
+  "baseLat": 47.36641,
+  "baseLon": 9.74507,
+  "top": 1319,
+  "base": 1150,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 148888,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1652,
+   1582
   ]
  },
  {
@@ -25497,6 +25541,28 @@
   "ext": [
    1890,
    2604
+  ]
+ },
+ {
+  "id": "vernar-studnicky",
+  "name": "Vern\u00e1r - Studni\u010dky",
+  "region": "Presov, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 48.92418,
+  "lon": 20.24826,
+  "baseLat": 48.92395,
+  "baseLon": 20.25973,
+  "top": 1008,
+  "base": 807,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 121217,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1764,
+   1120
   ]
  },
  {

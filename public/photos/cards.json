@@ -4169,6 +4169,11 @@
   "runs": 43,
   "lifts": 28
  },
+ "pontechianale": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "porcupine-mountains-winter-sports-comple": {
   "made": "2026-12-13",
   "runs": 20,
@@ -4768,6 +4773,11 @@
   "made": "2026-12-13",
   "runs": 36,
   "lifts": 8
+ },
+ "schuttannen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "schwarzenlifte-eschach": {
   "made": "2026-12-13",
@@ -5943,6 +5953,11 @@
   "made": "2026-12-13",
   "runs": 11,
   "lifts": 5
+ },
+ "vernar-studnicky": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
  },
  "veterans-memorial": {
   "made": "2026-12-13",
