@@ -1,6 +1,24 @@
 {
  "id": "les-portes-du-soleil",
- "seconds": 1510,
- "failed": "build_data.py failed:\nleft out 8 abandoned, closed or summer-only lifts and runs: Gazelle, Gazelle, 54, 56, way 1544692150, way 1544692151, way 1544692153, way 1544692152\nDEM has holes inside the resort bounds: 2024 cells (0.67%), E 995022..996954, N 6576024..6586524 (needed E 974589..999033, N 6564789..6586545)",
- "built": "2026-12-13"
+ "seconds": 960,
+ "failed": null,
+ "built": "2026-12-13",
+ "reachable": [
+  800,
+  970
+ ],
+ "auto_joins": 17,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 7,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Champéry - Croix de Culet (rides both ways)",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Bambi, Bray, Cabri, Chargeau, Chéry Nord, Combe, Corne 1, Corne 2, Crêt Béni, Dahu, Esserailloux, Essert, Follys, Follys 1, Follys 2, Fontaines, Grand Frémoux, Grande Terche, Graydon, La Pointe, Lac, Lanches, Les Luttins, Loy, Magic carpet, Mont Chéry, Petit Covagny, Petit Frémoux, Planeys, Pointe Chery Express, Prés 1, Prés 2, Terchette, Torchon, Têtes, École 1, École 2, Étangs"
+ ]
 }
