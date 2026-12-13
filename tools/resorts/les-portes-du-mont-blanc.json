@@ -1,0 +1,74 @@
+{
+ "id": "les-portes-du-mont-blanc",
+ "name": "Les Portes du Mont-Blanc",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/5993417",
+ "include_ways": [
+  36113788,
+  36113792,
+  36113794,
+  40842183,
+  40842184,
+  40842185,
+  40842186,
+  40842190,
+  40842192,
+  40842193,
+  40842195,
+  40842196,
+  40842198,
+  93506830,
+  93506831,
+  93506833,
+  152308832,
+  152308838,
+  220925225,
+  220934769,
+  319199932,
+  319200894,
+  1029443130,
+  1116886623
+ ],
+ "osm_bbox": [
+  6.5087,
+  45.851,
+  6.6442,
+  45.9239
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "aa87548d9445d366123e7ef7aee40af9d4a78dff",
+  "cc": "FR",
+  "runs": 144,
+  "lifts": 24,
+  "rated": 0.993,
+  "skimap": "17257",
+  "web": "https://www.lesportesdumontblanc.fr/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Darbelin",
+  "Frébouge",
+  "Herney 1",
+  "Herney 2",
+  "Les Lutins",
+  "Pattes"
+ ],
+ "isolated_notes": {
+  "Darbelin": "rule: not joined to the rest of the lifts on the map",
+  "Frébouge": "rule: not joined to the rest of the lifts on the map",
+  "Herney 1": "rule: not joined to the rest of the lifts on the map",
+  "Herney 2": "rule: not joined to the rest of the lifts on the map",
+  "Les Lutins": "rule: not joined to the rest of the lifts on the map",
+  "Pattes": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): "
+}

@@ -1,0 +1,59 @@
+{
+ "id": "le-grand-bornand",
+ "name": "Le Grand-Bornand",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/5994252",
+ "include_ways": [
+  23255496,
+  23265312,
+  23265359,
+  23316115,
+  23316116,
+  23316117,
+  23316118,
+  108576511,
+  108576513,
+  146079317,
+  146080521,
+  147192597,
+  147192599,
+  147192600,
+  147192601,
+  147192602,
+  199915290,
+  199915292,
+  199915293,
+  319050677,
+  319050993,
+  319051108,
+  1031858982,
+  1031858988,
+  1152725733,
+  1349953215
+ ],
+ "osm_bbox": [
+  6.4311,
+  45.942,
+  6.5309,
+  45.9773
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "8af93a64c41b59fca4705d30c106ef29fb24e042",
+  "cc": "FR",
+  "runs": 120,
+  "lifts": 26,
+  "rated": 0.95,
+  "skimap": "808",
+  "web": "https://www.legrandbornand.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

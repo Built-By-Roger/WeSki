@@ -1,0 +1,69 @@
+{
+ "id": "courmayeur",
+ "name": "Courmayeur",
+ "region": "Valle D'Aosta, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/447819146",
+ "include_ways": [
+  23266459,
+  23266529,
+  23266530,
+  23267264,
+  23267265,
+  23267266,
+  23267267,
+  95749070,
+  95749071,
+  95749074,
+  96468252,
+  96468257,
+  96468269,
+  96468283,
+  96468308,
+  96468311,
+  96646419,
+  97469700,
+  97469749,
+  287196413,
+  322782738,
+  383326394,
+  383326395,
+  1503330892
+ ],
+ "osm_bbox": [
+  6.8782,
+  45.759,
+  6.9809,
+  45.8542
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f93e740601821a663803ec50529854339b744b27",
+  "cc": "IT",
+  "runs": 93,
+  "lifts": 24,
+  "rated": 0.989,
+  "skimap": "2066",
+  "web": "https://www.courmayeur-montblanc.com/"
+ },
+ "area_name": "Courmayeur",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Courmayeur",
+  "Val Veny"
+ ],
+ "isolated_lifts": [
+  "Skyway Monte Bianco"
+ ],
+ "isolated_notes": {
+  "Skyway Monte Bianco": "Tourist cable car from Courmayeur up to Punta Helbronner on the glacier; it does not join the resort pistes, and nothing else uses its top."
+ }
+}

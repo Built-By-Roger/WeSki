@@ -63,6 +63,27 @@
   ]
  },
  {
+  "id": "aletsch-arena",
+  "name": "Aletsch Arena",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.42718,
+  "lon": 8.09329,
+  "baseLat": 46.35658,
+  "baseLon": 8.04564,
+  "top": 2869,
+  "base": 765,
+  "trails": 74,
+  "lifts": 40,
+  "zones": true,
+  "bytes": 2645961,
+  "checked": false,
+  "ext": [
+   9990,
+   9072
+  ]
+ },
+ {
   "id": "alpe-d-huez-grand-domaine",
   "name": "Alpe d'Huez",
   "region": "Is\u00e8re, France",
@@ -288,7 +309,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -478,7 +499,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -941,7 +962,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1361,7 +1382,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1382,7 +1403,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -1745,6 +1766,28 @@
   "ext": [
    11675,
    16025
+  ]
+ },
+ {
+  "id": "courmayeur",
+  "name": "Courmayeur",
+  "region": "Valle D'Aosta, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.84702,
+  "lon": 6.93,
+  "baseLat": 45.78523,
+  "baseLon": 6.97061,
+  "top": 3410,
+  "base": 1207,
+  "trails": 33,
+  "lifts": 24,
+  "zones": true,
+  "bytes": 1480714,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7312,
+   9856
   ]
  },
  {
@@ -2267,7 +2310,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -2331,7 +2374,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -2373,7 +2416,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -2928,6 +2971,27 @@
   "ext": [
    1932,
    1568
+  ]
+ },
+ {
+  "id": "le-grand-bornand",
+  "name": "Le Grand-Bornand",
+  "region": "Haute-Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.9597,
+  "lon": 6.47625,
+  "baseLat": 45.94474,
+  "baseLon": 6.43541,
+  "top": 2028,
+  "base": 932,
+  "trails": 50,
+  "lifts": 26,
+  "zones": true,
+  "bytes": 1334537,
+  "checked": false,
+  "ext": [
+   7952,
+   4410
   ]
  },
  {
@@ -3639,7 +3703,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -4674,7 +4738,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -4935,6 +4999,27 @@
   ]
  },
  {
+  "id": "saas-fee",
+  "name": "Saas Fee",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.05191,
+  "lon": 7.8981,
+  "baseLat": 46.10606,
+  "baseLon": 7.92817,
+  "top": 3539,
+  "base": 1780,
+  "trails": 35,
+  "lifts": 26,
+  "zones": true,
+  "bytes": 1165934,
+  "checked": false,
+  "ext": [
+   5026,
+   8022
+  ]
+ },
+ {
   "id": "saddleback",
   "name": "Saddleback",
   "region": "Maine, USA",
@@ -5095,7 +5180,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -6424,7 +6509,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

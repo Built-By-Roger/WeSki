@@ -1,0 +1,61 @@
+{
+ "id": "les-houches-saint-gervais",
+ "name": "Les Houches - Saint-Gervais",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/5993393",
+ "include_ways": [
+  23575292,
+  23575295,
+  23575302,
+  23575304,
+  23575308,
+  23575314,
+  23575315,
+  23575323,
+  23575326,
+  92256755,
+  188071581,
+  188071582,
+  191379386,
+  191379388,
+  191606934,
+  191606935,
+  201244754,
+  201248180,
+  201275212,
+  201278035,
+  258685725,
+  363362859,
+  375553933,
+  1098021720,
+  1098021721,
+  1187339272,
+  1187339273
+ ],
+ "osm_bbox": [
+  6.707,
+  45.8671,
+  6.7927,
+  45.9009
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "ea9dfe26da36c33e8cf007b22b628c153ac69ab4",
+  "cc": "FR",
+  "runs": 70,
+  "lifts": 27,
+  "rated": 1.0,
+  "skimap": "818",
+  "web": "https://leshouches.montblancnaturalresort.com/en"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "lifts 15 of OpenSkiMap's 27; only 15 of the 27 lifts OpenSkiMap assigns are on the map"
+}
