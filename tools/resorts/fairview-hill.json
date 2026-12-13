@@ -1,0 +1,39 @@
+{
+ "id": "fairview-hill",
+ "name": "Fairview Ski Hill",
+ "region": "Alberta, Canada",
+ "tz": "America/Edmonton",
+ "auto": true,
+ "area_osm": "way/896906716",
+ "include_ways": [
+  896919769,
+  896919770,
+  896919771,
+  896919779
+ ],
+ "osm_bbox": [
+  -118.617,
+  55.9878,
+  -118.5955,
+  56.0009
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "c2cf32c86a8ac02d2c47e6f9c5406a4c02f39be7",
+  "cc": "CA",
+  "runs": 19,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "3406",
+  "web": "https://www.skifairview.com/"
+ },
+ "area_name": "Fairview Ski Hill",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

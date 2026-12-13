@@ -1,0 +1,36 @@
+{
+ "id": "mt-la-crosse",
+ "name": "Mt. La Crosse",
+ "region": "Wisconsin, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/817289254",
+ "include_ways": [
+  207993087,
+  207993088,
+  207993089,
+  207993090
+ ],
+ "osm_bbox": [
+  -91.2002,
+  43.7357,
+  -91.1667,
+  43.7536
+ ],
+ "openskimap": {
+  "id": "5361bf97f76459a12d2ce4e0495bde3422873ded",
+  "cc": "US",
+  "runs": 23,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "171",
+  "web": "https://www.mtlacrosse.com/"
+ },
+ "area_name": "Mt. La Crosse",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
