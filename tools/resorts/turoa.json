@@ -1,0 +1,41 @@
+{
+ "id": "turoa",
+ "name": "Tūroa",
+ "region": "Manawatu-Wanganui Region, New Zealand",
+ "tz": "Pacific/Auckland",
+ "auto": true,
+ "area_osm": "relation/11082909",
+ "include_ways": [
+  28584182,
+  28584188,
+  28584191,
+  28584197,
+  39582980,
+  39628018,
+  39628021
+ ],
+ "osm_bbox": [
+  175.5235,
+  -39.3089,
+  175.5584,
+  -39.2921
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "37981ab9fdd4fdbdd99a6c6b4294ce1ccd473a41",
+  "cc": "NZ",
+  "runs": 32,
+  "lifts": 7,
+  "rated": 0.969,
+  "skimap": "1095",
+  "web": "https://www.pureturoa.nz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

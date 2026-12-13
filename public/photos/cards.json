@@ -1044,6 +1044,11 @@
   "runs": 111,
   "lifts": 14
  },
+ "gorny-vozdukh-mountain-air": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 6
+ },
  "grand-targhee": {
   "made": "2026-11-25",
   "runs": 94,
@@ -1929,6 +1934,11 @@
   "runs": 20,
   "lifts": 3
  },
+ "mount-cheeseman": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 3
+ },
  "mount-gull": {
   "made": "2026-12-13",
   "runs": 10,
@@ -2188,6 +2198,11 @@
   "made": "2026-12-13",
   "runs": 49,
   "lifts": 19
+ },
+ "oc-bjelasnica-zoi-84": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 9
  },
  "oguna-hotaka": {
   "made": "2026-12-13",
@@ -2743,6 +2758,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 11
+ },
+ "sjusjen-skisenter": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 4
  },
  "ski-sundown": {
   "made": "2026-11-25",

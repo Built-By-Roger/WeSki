@@ -4443,6 +4443,28 @@
   ]
  },
  {
+  "id": "gorny-vozdukh-mountain-air",
+  "name": "\u0413\u043e\u0440\u043d\u044b\u0439 \u0412\u043e\u0437\u0434\u0443\u0445 (Gorny Vozdukh Mountain Air)",
+  "region": "Sakhalin, RU",
+  "tz": "Asia/Sakhalin",
+  "lat": 46.93444,
+  "lon": 142.83449,
+  "baseLat": 46.9533,
+  "baseLon": 142.76358,
+  "top": 759,
+  "base": 104,
+  "trails": 15,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 1426696,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   8414,
+   5306
+  ]
+ },
+ {
   "id": "grand-targhee",
   "name": "Grand Targhee",
   "region": "Wyoming, USA",
@@ -8214,6 +8236,28 @@
   ]
  },
  {
+  "id": "mount-cheeseman",
+  "name": "Mount Cheeseman",
+  "region": "Canterbury Region, New Zealand",
+  "tz": "Pacific/Auckland",
+  "lat": -43.15386,
+  "lon": 171.65905,
+  "baseLat": -43.15683,
+  "baseLon": 171.66854,
+  "top": 1855,
+  "base": 1550,
+  "trails": 19,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 153361,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1750,
+   1736
+  ]
+ },
+ {
   "id": "mount-gull",
   "name": "Mount Ski Gull",
   "region": "Minnesota, USA",
@@ -9318,6 +9362,28 @@
   "ext": [
    7752,
    10064
+  ]
+ },
+ {
+  "id": "oc-bjelasnica-zoi-84",
+  "name": "OC Bjela\u0161nica ZOI '84",
+  "region": "Sarajevo, BA",
+  "tz": "Europe/Sarajevo",
+  "lat": 43.70358,
+  "lon": 18.25726,
+  "baseLat": 43.71531,
+  "baseLon": 18.28352,
+  "top": 2065,
+  "base": 1270,
+  "trails": 19,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 325878,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3304,
+   2226
   ]
  },
  {
@@ -11688,6 +11754,28 @@
   "ext": [
    3864,
    2408
+  ]
+ },
+ {
+  "id": "sjusjen-skisenter",
+  "name": "Sjusj\u00f8en Skisenter",
+  "region": "Innlandet, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 61.12334,
+  "lon": 10.75218,
+  "baseLat": 61.11474,
+  "baseLon": 10.74421,
+  "top": 949,
+  "base": 738,
+  "trails": 4,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 239069,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1932,
+   1974
   ]
  },
  {
