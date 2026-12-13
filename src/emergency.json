@@ -1670,6 +1670,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "fox-peak": {
+   "country": "NZ",
+   "checked": "2026-12-13"
+  },
   "fu-s-snow": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -3448,6 +3452,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "rldal-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "romme-alpin": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -4313,6 +4321,10 @@
   },
   "tyrol-basin-and-snowboard": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "ulricehamn-skicenter": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "utah-olympic-park": {

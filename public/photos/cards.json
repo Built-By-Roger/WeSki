@@ -1134,6 +1134,11 @@
   "runs": 0,
   "lifts": 4
  },
+ "fox-peak": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 5
+ },
  "fu-s-snow": {
   "made": "2026-12-13",
   "runs": 0,
@@ -3109,6 +3114,11 @@
   "runs": 15,
   "lifts": 6
  },
+ "rldal-skisenter": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 6
+ },
  "romme-alpin": {
   "made": "2026-12-13",
   "runs": 39,
@@ -4063,6 +4073,11 @@
   "made": "2026-12-13",
   "runs": 18,
   "lifts": 5
+ },
+ "ulricehamn-skicenter": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 8
  },
  "utah-olympic-park": {
   "made": "2026-12-13",
