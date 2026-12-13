@@ -586,6 +586,10 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "areches-beaufort": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "arizona-snowbowl": {
    "country": "US",
    "phone": "928-214-4005",
@@ -644,6 +648,10 @@
   },
   "bansko": {
    "country": "BG",
+   "checked": "2026-12-13"
+  },
+  "bardonecchia": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "bear-creek-mountain-slopes": {
@@ -747,10 +755,6 @@
    "country": "US",
    "checked": "2026-12-13"
   },
-  "bjornrike": {
-   "country": "SE",
-   "checked": "2026-12-13"
-  },
   "black-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -811,10 +815,6 @@
    "label": "Ski patrol",
    "source": "https://skimap.org/skimaps/view/38726",
    "checked": "2026-11-24"
-  },
-  "bournak": {
-   "country": "CZ",
-   "checked": "2026-12-13"
   },
   "bousquet-mountain": {
    "country": "US",
@@ -1341,6 +1341,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "hachikogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "hakuba-happo-one": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -1389,8 +1393,16 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "hochzillertal-hochfugen": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "hockley-valley": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "hodaigi": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "holiday-mountain-new-york": {
@@ -1497,8 +1509,16 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "kaprun-kitzsteinhorn-maiskogel": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "karpacz-arena": {
    "country": "PL",
+   "checked": "2026-12-13"
+  },
+  "kaunertaler-gletscher": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "kayseri-erciyes": {
@@ -1553,14 +1573,6 @@
   "kitzski": {
    "country": "AT",
    "checked": "2026-11-24"
-  },
-  "klovsjo-storhogna": {
-   "country": "SE",
-   "checked": "2026-12-13"
-  },
-  "kongsberg": {
-   "country": "NO",
-   "checked": "2026-12-13"
   },
   "kralicak": {
    "country": "CZ",
@@ -1750,10 +1762,6 @@
    "source": "https://magicmtn.com/?p=204",
    "checked": "2026-11-23"
   },
-  "makov-kasarne": {
-   "country": "SK",
-   "checked": "2026-12-13"
-  },
   "malino-brdo": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -1784,6 +1792,10 @@
   },
   "martinske-hole-zilina-065bb4": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "marunuma-kogen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "massanutten": {
@@ -1905,6 +1917,10 @@
   },
   "montcalm": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "montgenevre": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "morin-heights": {
@@ -2093,10 +2109,6 @@
    "country": "US",
    "checked": "2026-11-24"
   },
-  "nesfjellet-alpinsenter": {
-   "country": "NO",
-   "checked": "2026-12-13"
-  },
   "niseko-united": {
    "country": "JP",
    "checked": "2026-11-24"
@@ -2135,6 +2147,10 @@
   },
   "obergurgl-hochgurgl": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "obersaxen": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "okemo": {
@@ -2229,6 +2245,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "perisher": {
+   "country": "AU",
+   "checked": "2026-12-13"
+  },
   "phoenix-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2306,6 +2326,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "prince-hotels-and-resorts-karuizawa": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "purgatory": {
    "country": "US",
    "phone": "(970) 385-2178",
@@ -2337,6 +2361,10 @@
   "red-river": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "resort-hebei-10ae86": {
+   "country": "CN",
+   "checked": "2026-12-13"
   },
   "resort-hebei-958659": {
    "country": "CN",
@@ -2445,6 +2473,10 @@
   },
   "shawnee-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "shiga-kogen-yokoteyama": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "showdown": {
@@ -2681,6 +2713,14 @@
    "country": "SK",
    "checked": "2026-12-13"
   },
+  "sugadaira-kogen-davos-hill": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "sugadairakogen-pine-beak": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "sugar-bowl": {
    "country": "US",
    "checked": "2026-11-23"
@@ -2857,6 +2897,14 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "togakushi": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "togari-onsen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "touristique-du-massif-du-sud": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2915,10 +2963,6 @@
   },
   "vallee-bleue": {
    "country": "CA",
-   "checked": "2026-12-13"
-  },
-  "vemdalsskalet": {
-   "country": "SE",
    "checked": "2026-12-13"
   },
   "veterans-memorial": {
@@ -3093,6 +3137,14 @@
   },
   "yongpyong": {
    "country": "KR",
+   "checked": "2026-12-13"
+  },
+  "yunding-secret-garden": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "yuzawa-kogen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "yuzawa-nakazato": {

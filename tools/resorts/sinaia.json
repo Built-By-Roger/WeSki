@@ -1,0 +1,48 @@
+{
+ "id": "sinaia",
+ "name": "Sinaia",
+ "region": "Prahova, RO",
+ "tz": "Europe/Bucharest",
+ "auto": true,
+ "area_osm": "way/1254864727",
+ "include_ways": [
+  29092479,
+  29092491,
+  233728068,
+  242343794,
+  390912030,
+  600678845,
+  1151935540,
+  1157966854,
+  1157966855,
+  1468906889
+ ],
+ "osm_bbox": [
+  25.4676,
+  45.3456,
+  25.5509,
+  45.3718
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "249b71bbd0b0e12a38288b69152091243ea65f00",
+  "cc": "RO",
+  "runs": 55,
+  "lifts": 10,
+  "rated": 0.964,
+  "skimap": "1873",
+  "web": "https://sinaiago.ro/"
+ },
+ "area_name": "Sinaia",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Telecabina Sinaia - Cota 1400"
+ ]
+}

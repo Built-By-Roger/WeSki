@@ -1,0 +1,48 @@
+{
+ "id": "svaty-petr-plan",
+ "name": "Svatý Petr - Pláň",
+ "region": "Hradec Králové, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/13943326",
+ "include_ways": [
+  28577865,
+  28577866,
+  29292430,
+  46725108,
+  150611213
+ ],
+ "osm_bbox": [
+  15.5965,
+  50.7043,
+  15.647,
+  50.7277
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f5a337e7d6c0c1fbcb7e18fcc9c27da5384917fb",
+  "cc": "CZ",
+  "runs": 15,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Hromovka",
+  "Snowtubingová dráha",
+  "Svatý Petr – černá"
+ ],
+ "isolated_notes": {
+  "Hromovka": "rule: not joined to the rest of the lifts on the map",
+  "Snowtubingová dráha": "rule: not joined to the rest of the lifts on the map",
+  "Svatý Petr – černá": "rule: not joined to the rest of the lifts on the map"
+ }
+}

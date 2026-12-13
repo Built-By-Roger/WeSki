@@ -1,0 +1,59 @@
+{
+ "id": "chaserrugg-alt-st-johann",
+ "name": "Chäserrugg-Alt St. Johann",
+ "region": "Saint Gallen, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/601297222",
+ "include_ways": [
+  4961027,
+  22722498,
+  22722500,
+  22722504,
+  23551051,
+  26462276,
+  207467174,
+  221516579,
+  221516580,
+  221516581,
+  222237899,
+  222237900,
+  390223469,
+  693542557,
+  693547365,
+  693547367,
+  1526251876,
+  1544673410,
+  1544673411,
+  1544673416,
+  1544673417,
+  1544686723,
+  1544686724
+ ],
+ "osm_bbox": [
+  9.278,
+  47.1488,
+  9.335,
+  47.2015
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "696bb1ffa7c5cbea2123abdb0821791dfaaad100",
+  "cc": "CH",
+  "runs": 46,
+  "lifts": 23,
+  "rated": 1.0,
+  "skimap": "14640",
+  "web": "https://www.chaeserrugg.ch/"
+ },
+ "area_name": "Chäserrugg-Alt St. Johann",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "lifts 8 of OpenSkiMap's 23; only 8 of the 23 lifts OpenSkiMap assigns are on the map; 6 dead-end runs"
+}

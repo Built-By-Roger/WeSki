@@ -1,0 +1,47 @@
+{
+ "id": "tazawako",
+ "name": "たざわ湖スキー場, Tazawako",
+ "region": "Akita Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201573017",
+ "include_ways": [
+  457372116,
+  457372120,
+  457375711,
+  457375717,
+  457400732,
+  457401046
+ ],
+ "osm_bbox": [
+  140.7553,
+  39.7554,
+  140.7871,
+  39.7693
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "c602257d6161adbcd8f1e18ed4e3ae037ac9327b",
+  "cc": "JP",
+  "runs": 18,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1377",
+  "web": "https://www.tazawako-ski.com/"
+ },
+ "area_name": "たざわ湖スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "かもしかクワッドリフト"
+ ],
+ "isolated_notes": {
+  "かもしかクワッドリフト": "rule: not joined to the rest of the lifts on the map"
+ }
+}

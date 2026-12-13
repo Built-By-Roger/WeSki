@@ -1,0 +1,60 @@
+{
+ "id": "sauze-d-oulx",
+ "name": "Sauze D'Oulx",
+ "region": "Turin, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/45438173",
+ "include_ways": [
+  44394866,
+  44394867,
+  44394869,
+  44394870,
+  44394882,
+  54611751,
+  54611758,
+  54611766,
+  233500945,
+  233500950,
+  309226132,
+  405006164,
+  606066060,
+  667720193,
+  669770622,
+  1136456696,
+  1227922141,
+  1258678036
+ ],
+ "osm_bbox": [
+  6.8391,
+  44.9706,
+  6.9089,
+  45.0329
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "a82f34f376325886d7e9645f44a5f0e20084e78f",
+  "cc": "IT",
+  "runs": 110,
+  "lifts": 18,
+  "rated": 0.982,
+  "skimap": null,
+  "web": "https://www.vialattea.it"
+ },
+ "area_name": "Sauze D'Oulx",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Rio Nero"
+ ],
+ "isolated_notes": {
+  "Rio Nero": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "4 runs drawn twice; lifts not joined to the rest of the map (isolated by rule): "
+}

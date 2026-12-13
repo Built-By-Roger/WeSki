@@ -1,0 +1,43 @@
+{
+ "id": "prince-hotels-and-resorts-karuizawa",
+ "name": "軽井沢プリンスホテルスキー場, Prince Hotels and Resorts Karuizawa",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1202442731",
+ "include_ways": [
+  486946108,
+  486946109,
+  486946110,
+  486946111,
+  486946112,
+  487452032,
+  487452033,
+  893219510
+ ],
+ "osm_bbox": [
+  138.6329,
+  36.329,
+  138.654,
+  36.3438
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "784197e38b734c90519106bd31c6df5488aeff31",
+  "cc": "JP",
+  "runs": 19,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "1616",
+  "web": "https://www.princehotels.co.jp/ski/karuizawa/"
+ },
+ "area_name": "軽井沢プリンスホテルスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

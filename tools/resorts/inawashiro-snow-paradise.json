@@ -1,0 +1,46 @@
+{
+ "id": "inawashiro-snow-paradise",
+ "name": "猪苗代スキー場, Inawashiro Snow Paradise",
+ "region": "Fukushima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/322310187",
+ "include_ways": [
+  253928727,
+  253928728,
+  253928729,
+  253928730,
+  253928741,
+  253928742,
+  253928743,
+  253928744,
+  253928745,
+  1099483804,
+  1099483805
+ ],
+ "osm_bbox": [
+  140.0772,
+  37.5692,
+  140.1043,
+  37.5943
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "68cdd4737546eae7847ae81dc2db65e3257d2345",
+  "cc": "JP",
+  "runs": 32,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": "1421",
+  "web": "https://www.inawashiro-ski.com/"
+ },
+ "area_name": "猪苗代スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
