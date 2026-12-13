@@ -11,6 +11,7 @@ import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:net';
+import { landed, until } from './wait.mjs';
 
 const PORT = await new Promise((res) => { const s = createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => res(port)); }); });
 const ORIGIN = `http://127.0.0.1:${PORT}`;
@@ -125,7 +126,7 @@ try {
   await page.locator('[data-act="ski-here"][data-id="jay-peak"]').click({ timeout: 15000 });
   await page.locator('#start').waitFor({ state: 'hidden', timeout: 60000 });
   await page.locator('#searchbtn').waitFor({ state: 'visible', timeout: 30000 });
-  await page.waitForTimeout(1000);
+  await landed(page);
 
   // an ordinary panel: title focused, map still usable, Escape returns to the tab button
   const tab = (name) => page.locator(`#tabs [data-tab="${name}"]`);
@@ -179,9 +180,20 @@ try {
     await page.locator('#fabs [data-act="pocket"]').click();
     await page.locator('#pocket:not(.hidden)').waitFor({ timeout: 5000 });
     if (await focusId() !== 'pocket') fail(`pocket mode on: focus on ${await focusId()}, not the pocket screen`);
+    // timed inside the page, from the key going down to the screen going away
+    await page.evaluate(() => {
+      const el = document.querySelector('#pocket');
+      document.addEventListener('keydown', () => {
+        const t0 = performance.now();
+        new MutationObserver((_, o) => { if (el.classList.contains('hidden')) { window.__held = performance.now() - t0; o.disconnect(); } }).observe(el, { attributeFilter: ['class'] });
+      }, { once: true, capture: true });
+    });
     await page.keyboard.down('Enter');
-    await page.waitForTimeout(1800);
+    await until(page, 'pocket mode to unlock while Enter is held', () => window.__held !== undefined, null, 10000);
     await page.keyboard.up('Enter');
+    const held = Math.round(await page.evaluate(() => window.__held));
+    // the app promises 1.5 s; a busy machine can only make it later
+    if (held < 1400 || held > 4000) fail(`pocket mode unlocked after Enter was held for ${held} ms, not about 1500`);
     if (!(await page.locator('#pocket.hidden').count())) fail('holding Enter did not unlock pocket mode');
   }
 

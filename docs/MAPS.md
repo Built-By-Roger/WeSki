@@ -48,7 +48,8 @@ a piste colour. Each resort has a treeline, above which open ground is drawn as 
 
 Ratings are checked against each resort's own published list: `python3 tools/official_ratings.py check <id>` compares
 the map with `tools/official/<id>.json`, and the zones step applies that file on every build, so the resort's rating
-wins over the map data. Every built resort has been checked; `CLAUDE.md` lists the source used for each.
+wins over the map data. Where no list has been read yet, the app says the ratings are not
+checked; `docs/TRAIL_RATINGS.md` has the rules and the sources used.
 
 ## Checking accuracy
 
@@ -118,7 +119,7 @@ easier one, and a step above the limit is never dropped as too short.
    used as lifts: station `[lon, lat]` points, `kind` train/funicular and `rail: true` to follow the mapped track),
    `links` (hand-made joins: a summit tunnel between stations, a lift top to a trail, or `"trail:Name"` first for a run
    that stops short of a lift base), `cell` (terrain grid spacing; chosen automatically for very large resorts).
-   `CLAUDE.md` lists the newer keys (`extra_trails`, `way_names`, `split_ways`, `shift_m` and others).
+   `docs/MAP_CONFIG.md` lists the newer keys (`extra_trails`, `way_names`, `split_ways`, `shift_m` and others).
 2. Download an OSM extract covering it (`tools/dev/osmget.py`) and an elevation model: USGS 1 m DEM tiles (The National
    Map) in the USA, `tools/fetch_dem.py` for Switzerland, France, Austria and Japan. Any GeoTIFF in a metric projection
    works.
