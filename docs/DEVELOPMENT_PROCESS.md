@@ -47,12 +47,13 @@ reaches the live site, the live site changes only when an owner publishes a rele
 9. **Release = live.** Either owner publishes a release when what is on the test site is ready for skiers: see
    "Publishing a release". Everything merged since the last release goes live with it, so look at each issue's "Releasable
    when" first.
-10. **Close.** The merged pull request closes the issue. Update `CLAUDE.md` or the feature's plan file if something a
-    future session needs to know changed.
+10. **Close.** The merged pull request closes the issue. Update the document for that subject (the list in
+    `CLAUDE.md` says which) when something a future session needs to know changed. `CLAUDE.md` itself holds only current rules;
+    dated history goes to `docs/PROJECT_LOG.md`.
 
 ## iPhone app (TestFlight)
 
-- Every published release also uploads a new TestFlight build (about 11-15 minutes, the "iPhone beta" workflow). Merges do
+- Every published release also uploads a new TestFlight build (about 12 to 25 minutes, the "iPhone beta" workflow). Merges do
   not. For a build in between: Actions → iPhone beta → Run workflow, on `main`. Do not
   build from an old tag: the build gets a higher number, so testers would get the old code as the newest build.
 - Internal testers get the new build in TestFlight with no Apple review.
@@ -69,7 +70,8 @@ reaches the live site, the live site changes only when an owner publishes a rele
 - The Android app is built from the same folder as the iPhone app (`ios-beta/`): `prepare.mjs --android` makes the edits,
   `configure_android.py` sets the version, icon, opening screen and portrait mode. The "Android beta" workflow builds it
   for every published release (and on pull requests that touch `ios-beta/`), starts it on an emulated
-  phone, and keeps three files on the run's page under "SkiWithMe-android": `SkiWithMe-test.apk` (a test version that
+  phone (the Android SDK cannot be downloaded in the cloud container, where dl.google.com is not reachable, so the build only
+  runs on GitHub), and keeps three files on the run's page under "SkiWithMe-android": `SkiWithMe-test.apk` (a test version that
   installs on any Android phone), a screenshot of the first screen, and the app's log.
 - The upload key is made once by the workflow "Android upload key (one time)" (Actions → Run workflow): it creates
   the key and stores it straight into the four secrets below, never showing it (the repository is public). It needs a
