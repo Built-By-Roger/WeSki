@@ -158,7 +158,7 @@ const fmtDist = (m) => (imp() ? (m < 300 ? `${Math.round(m * 3.28084)} ft` : `${
 const distParts = (m) => (imp() ? [(m / 1609.34).toFixed(1), 'mi'] : [(m / 1000).toFixed(1), 'km']);
 const vertParts = (m) => (imp() ? [Math.round(m * 3.28084).toLocaleString(), 'ft'] : [Math.round(m).toLocaleString(), 'm']);
 const fmtVert = (m) => vertParts(m).join(' ');
-const fmtDur = (s) => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? `${h}h ${m}m` : m ? `${m} min` : `${s}s`; };
+const fmtDur = (sec) => { const s = Math.round(sec), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? `${h}h ${m}m` : m ? `${m} min` : `${s}s`; };
 const fmtClock = (x) => new Date(x).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' });
 const fmtDate = (x) => new Date(x).toLocaleDateString(locale(), { weekday: 'short', month: 'short', day: 'numeric' });
 /** Dates and times in the app's language (the phone's own format when that is the same language). */
@@ -693,7 +693,7 @@ function renderResortList(q) {
   if (S.listKey !== key) { S.listKey = key; S.listMax = LIST_FIRST; }
   const { rows, more } = pageRows(list, S.listMax);
   $('#resort-list').innerHTML = list.length
-    ? rows.map(({ r, d }) => `<button class="mrow ${r.id === last ? 'sel' : ''}" data-act="pick-resort" data-id="${r.id}">${thumbPic(r)}<span class="grow"><span class="nm"><b>${esc(r.name)}</b>${S.favs.has(r.id) ? '<span class="star">★</span>' : ''}${r.id === last ? '<span class="lastv">Last visited</span>' : ''}</span><small>${esc(r.region)}${near ? ` · ${away(d)}` : ''}</small>${r.available ? '' : '<em class="soon-tag">Map coming soon</em>'}</span><i>›</i></button>`).join('')
+    ? rows.map(({ r, d }) => `<button class="mrow ${r.id === last ? 'sel' : ''}" data-act="pick-resort" data-id="${esc(r.id)}">${thumbPic(r)}<span class="grow"><span class="nm"><b>${esc(r.name)}</b>${S.favs.has(r.id) ? '<span class="star">★</span>' : ''}${r.id === last ? '<span class="lastv">Last visited</span>' : ''}</span><small>${esc(r.region)}${near ? ` · ${away(d)}` : ''}</small>${r.available ? '' : '<em class="soon-tag">Map coming soon</em>'}</span><i>›</i></button>`).join('')
       + (more ? `<button class="list-more" data-act="list-more">${esc(t('Show {0} more', Math.min(more, LIST_STEP)))}</button>` : '')
     : `<p class="start-empty">${S.favOnly && !S.favs.size ? 'No favorites yet. Open a mountain and tap its star to add it here.' : S.mf.downloaded && !ctx.downloaded.size ? 'No mountains downloaded yet.' : filtered ? 'No mountain matches these filters.' : 'No mountain matches that search yet.'}</p>`;
   if (globe && !$('#start').classList.contains('focus') && !$('#start-panel').classList.contains('hidden')) requestAnimationFrame(() => layoutGlobe(true));
@@ -713,16 +713,16 @@ function renderStartFilters(count) {
     const vs = vertSlider();
     // Region: tick boxes, several at once. A country's row opens its groups (New England...) and states.
     const RC = regionChoices(PLACES), R = S.mf.region;
-    const box = (v, label, on) => `<button class="fchip chk${on ? ' on' : ''}" data-act="mf-region" data-v="${esc(v)}" role="checkbox" aria-checked="${on}"><i class="cb"></i>${label}</button>`;
-    const sum = regionSummary(R, RC).map((x) => (x.kind === 'group' ? t(x.name) : esc(x.name))).join(', ');
+    const box = (v, label, on) => `<button class="fchip chk${on ? ' on' : ''}" data-act="mf-region" data-v="${esc(v)}" role="checkbox" aria-checked="${!!on}"><i class="cb"></i>${label}</button>`;
+    const sum = regionSummary(R, RC).map((x) => (x.kind === 'group' ? esc(t(x.name)) : esc(x.name))).join(', ');
     const regions = !S.mfReg ? '' : `<div class="fregs">${RC.map((c) => {
       const open = S.mfCtry.has(c.country), whole = R.includes('c:' + c.country), gs = groupsOf(c);
-      return `<div class="fctry"><div class="fctry-h">${box('c:' + c.country, `<span translate="no">${esc(c.country)}</span> (${c.n})`, whole)}${c.states.length > 1 ? `<button class="fexp" data-act="mf-ctry" data-c="${esc(c.country)}" aria-expanded="${open}">${t('Pick areas')}<i class="chev">${open ? '▴' : '▾'}</i></button>` : ''}</div>
-        ${open ? `${gs.length ? `<div class="fchips wrap">${gs.map((g) => box(`g:${g.name}|${c.country}`, t(g.name), g.states.every((s) => stateOn(R, s, c.country)))).join('')}</div>` : ''}<div class="fchips wrap sts" translate="no">${c.states.map((st) => box(`s:${st.name}|${c.country}`, `${esc(st.name)} (${st.n})`, stateOn(R, st.name, c.country))).join('')}</div>` : ''}</div>`;
+      return `<div class="fctry"><div class="fctry-h">${box('c:' + c.country, `<span translate="no">${esc(c.country)}</span> (${+c.n})`, whole)}${c.states.length > 1 ? `<button class="fexp" data-act="mf-ctry" data-c="${esc(c.country)}" aria-expanded="${open}">${t('Pick areas')}<i class="chev">${open ? '▴' : '▾'}</i></button>` : ''}</div>
+        ${open ? `${gs.length ? `<div class="fchips wrap">${gs.map((g) => box(`g:${g.name}|${c.country}`, esc(t(g.name)), g.states.every((s) => stateOn(R, s, c.country)))).join('')}</div>` : ''}<div class="fchips wrap sts" translate="no">${c.states.map((st) => box(`s:${st.name}|${c.country}`, `${esc(st.name)} (${+st.n})`, stateOn(R, st.name, c.country))).join('')}</div>` : ''}</div>`;
     }).join('')}</div>`;
     const only = (act, label, on) => `<button class="fchip${on ? ' on' : ''}" data-act="${act}">${label}</button>`;
     const html = `<div class="frow"><span class="flab">${t('Show only')}</span><div class="fchips">${only('start-dl', t('Downloaded'), S.mf.downloaded)}${only('start-chk', t('Checked ratings'), S.mf.checked)}</div></div>
-      <div class="frow"><span class="flab">${t('Region')}</span><button class="fsel freg${R.length ? ' on' : ''}" data-act="mf-reg" aria-expanded="${S.mfReg}"><span>${sum || t('Anywhere')}</span><i class="chev">${S.mfReg ? '▴' : '▾'}</i></button>${regions}</div>
+      <div class="frow"><span class="flab">${t('Region')}</span><button class="fsel freg${R.length ? ' on' : ''}" data-act="mf-reg" aria-expanded="${!!S.mfReg}"><span>${sum || t('Anywhere')}</span><i class="chev">${S.mfReg ? '▴' : '▾'}</i></button>${regions}</div>
       <div class="frow"><span class="flab">${t('Ski pass')}</span><div class="fchips">${PASSES.passes.map((p) => `<button class="fchip${S.mf.pass === p.key ? ' on' : ''}" data-act="mf-set" data-k="pass" data-v="${p.key}" translate="no">${esc(p.name)}</button>`).join('')}</div>${S.mf.pass ? `<p class="fnote">${t('Mountains with days on the pass for the {0} season. Check with the pass before you go.', PASSES.season)}</p>` : ''}</div>
       <div class="frow"><span class="flab">${t('Minimum vertical drop')} <b id="f-vmin-v"></b></span><input id="f-vmin" class="fslide" type="range" min="0" max="${vs.max}" step="${vs.step}" aria-label="${t('Minimum vertical drop')}"></div>
       <div class="frow"><span class="flab">${t('Sort by')}</span><div class="fchips">${chip('sort', '', t('Suggested'), !S.mf.sort && !S.nearMe)}${chip('sort', 'near', t('Nearest'), !S.mf.sort && !!S.nearMe)}${chip('sort', 'name', t('Name'))}${chip('sort', 'runs', t('Most runs'))}${chip('sort', 'vert', t('Biggest vertical'))}</div></div>`;
@@ -756,7 +756,7 @@ async function renderDayList(q) {
   const name = (s) => placeById(resortOf(s))?.name || resortOf(s);
   const days = S.allDays.filter((s) => !q || name(s).toLowerCase().includes(q));
   $('#resort-list').innerHTML = days.length
-    ? days.map((s) => `<button class="mrow day${dayOpen(s, acct.hasPass()) ? '' : ' locked'}" data-act="${dayOpen(s, acct.hasPass()) ? 'start-day' : 'day-locked'}" data-id="${s.id}" data-r="${resortOf(s)}">${thumbPic(placeById(resortOf(s)) || { id: resortOf(s), name: name(s), region: '' })}<span class="grow"><span class="nm"><b>${esc(name(s))}</b></span><small>${fmtDate(s.start)} · ${s.kind === 'group' ? 'Group' : 'Solo'}</small>${dayOpen(s, acct.hasPass()) ? `<small>${s.stats.runCount} run${s.stats.runCount === 1 ? '' : 's'} · ${fmtVert(s.stats.vert)} · top ${fmtSpeed(s.stats.topSpeed)} ${speedUnit()}</small>` : `<small class="locked-note">${t('Locked: unlock your ski days with a pass')}</small>`}</span><i>${dayOpen(s, acct.hasPass()) ? '›' : ICON.lock}</i></button>`).join('')
+    ? days.map((s) => `<button class="mrow day${dayOpen(s, acct.hasPass()) ? '' : ' locked'}" data-act="${dayOpen(s, acct.hasPass()) ? 'start-day' : 'day-locked'}" data-id="${esc(s.id)}" data-r="${esc(resortOf(s))}">${thumbPic(placeById(resortOf(s)) || { id: resortOf(s), name: name(s), region: '' })}<span class="grow"><span class="nm"><b>${esc(name(s))}</b></span><small>${fmtDate(s.start)} · ${s.kind === 'group' ? 'Group' : 'Solo'}</small>${dayOpen(s, acct.hasPass()) ? `<small>${+s.stats.runCount} run${s.stats.runCount === 1 ? '' : 's'} · ${fmtVert(s.stats.vert)} · top ${fmtSpeed(s.stats.topSpeed)} ${speedUnit()}</small>` : `<small class="locked-note">${t('Locked: unlock your ski days with a pass')}</small>`}</span><i>${dayOpen(s, acct.hasPass()) ? '›' : ICON.lock}</i></button>`).join('')
     : `<p class="start-empty">${S.allDays.length ? 'No saved day matches that search.' : 'No saved ski days yet. Start tracking on a mountain and your days will be listed here.'}</p>`;
   if (globe && !$('#start').classList.contains('focus') && !$('#start-panel').classList.contains('hidden')) requestAnimationFrame(() => layoutGlobe(true));
 }
@@ -789,7 +789,7 @@ function thumbSvg(r) {
   for (const c of r.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   const rnd = () => ((h = (h * 1103515245 + 12345) >>> 0) / 4294967296);
   const px = 38 + rnd() * 30, py = 10 + rnd() * 8, lx = 10 + rnd() * 20, ly = 26 + rnd() * 8, rx = 84 + rnd() * 16, ry = 22 + rnd() * 10;
-  const k = 'g' + r.id.replace(/[^a-z0-9]/g, '');
+  const k = esc('g' + r.id.replace(/[^a-z0-9]/g, ''));
   const trees = Array.from({ length: 9 }, (_, i) => { const x = i * 12.5 + rnd() * 6, t = 40 + rnd() * 6; return `M${x.toFixed(1)} 56 ${(x + 3.5).toFixed(1)} ${t.toFixed(1)} ${(x + 7).toFixed(1)} 56z`; }).join('');
   return `<svg class="thumb" viewBox="0 0 104 56" aria-hidden="true"><defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fd6"/><stop offset="1" stop-color="#a8d4f5"/></linearGradient><clipPath id="c${k}"><rect width="104" height="56" rx="9"/></clipPath></defs><g clip-path="url(#c${k})">
     <rect width="104" height="56" fill="url(#${k})"/>
@@ -804,19 +804,19 @@ function thumbSvg(r) {
  *  painted one (mountains coming soon, or before cards.json has loaded). */
 const hasPic = (id) => !!CARDS[id];
 function thumbPic(r) {
-  return hasPic(r.id) ? `<img class="thumb photo" src="/photos/${r.id}-s.jpg" width="208" height="112" alt="" loading="lazy" />` : thumbSvg(r);
+  return hasPic(r.id) ? `<img class="thumb photo" src="/photos/${esc(r.id)}-s.jpg" width="208" height="112" alt="" loading="lazy" />` : thumbSvg(r);
 }
 
 const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"><path d="M12 3.200l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 17l-5.400 2.900 1.100-6.100L3.200 9.600l6.100-.8z"/></svg>';
 function resortCard(r) {
   const fav = S.favs.has(r.id);
-  const photo = hasPic(r.id) ? `<div class="photo-big"><img src="/photos/${r.id}.jpg" width="768" height="360" alt="${esc(r.name)}" /><small>Made from our 3D map · © OpenStreetMap contributors</small></div>` : '';
+  const photo = hasPic(r.id) ? `<div class="photo-big"><img src="/photos/${esc(r.id)}.jpg" width="768" height="360" alt="${esc(r.name)}" /><small>Made from our 3D map · © OpenStreetMap contributors</small></div>` : '';
   return `<button class="back" data-act="resort-back">‹ All mountains</button>${photo}
-    <div class="head">${photo ? '' : thumbSvg(r)}<div class="grow"><h2>${esc(r.name)}</h2><p class="region">${esc(r.region)}</p></div><button class="fav ${fav ? 'on' : ''}" data-act="fav" data-id="${r.id}">${STAR}${fav ? 'Favorite' : 'Favorite'}</button></div>
-    ${r.available ? `<div class="facts"><div><b>${fmtVert(r.top)}</b><span>Summit</span></div><div><b>${fmtVert(r.top - r.base)}</b><span>Vertical</span></div><div><b>${r.trails}</b><span>Trails</span></div><div><b>${r.lifts}</b><span>Lifts</span></div></div>
+    <div class="head">${photo ? '' : thumbSvg(r)}<div class="grow"><h2>${esc(r.name)}</h2><p class="region">${esc(r.region)}</p></div><button class="fav ${fav ? 'on' : ''}" data-act="fav" data-id="${esc(r.id)}">${STAR}${fav ? 'Favorite' : 'Favorite'}</button></div>
+    ${r.available ? `<div class="facts"><div><b>${fmtVert(r.top)}</b><span>Summit</span></div><div><b>${fmtVert(r.top - r.base)}</b><span>Vertical</span></div><div><b>${esc(r.trails)}</b><span>Trails</span></div><div><b>${esc(r.lifts)}</b><span>Lifts</span></div></div>
       ${r.checked === false ? '<p class="note map-note">Trail ratings not yet checked against the resort’s own list: they come from OpenStreetMap. Signs on the mountain always win.</p>' : ''}
       ${r.coarse ? '<p class="note map-note">Lower-detail terrain for this mountain: the 3D slopes look smoother than they are.</p>' : ''}
-      <button class="ski-here" data-act="ski-here" data-id="${r.id}">Ski Here</button>
+      <button class="ski-here" data-act="ski-here" data-id="${esc(r.id)}">Ski Here</button>
       <div class="card-offline">${offlineBlock(r.id, r.name, true)}</div>`
     : '<p class="soon">The 3D map for this mountain has not been built yet.</p><button class="ski-here off" disabled>Map coming soon</button>'}
     <button class="btn outline join-btn" data-act="start-join">Join Group</button>`;
@@ -884,7 +884,7 @@ function nearMe() {
 /** Joined from inside a mountain, but the group is on another one: offer to go there. */
 function offerGroupMountain(code, r) {
   showModal(`<div class="modal-box"><h2>Your group is at ${esc(r.name)}</h2><p>Group ${esc(code)} is skiing at ${esc(r.name)}, not ${esc(S.place.name)}. Go there to see everyone on the right map?</p>
-    <button class="btn" data-act="go-group-mtn" data-code="${esc(code)}" data-id="${r.id}">Go to ${esc(r.name)}</button><button class="btn alt" data-act="modal-cancel">Stay here</button></div>`);
+    <button class="btn" data-act="go-group-mtn" data-code="${esc(code)}" data-id="${esc(r.id)}">Go to ${esc(r.name)}</button><button class="btn alt" data-act="modal-cancel">Stay here</button></div>`);
 }
 async function goGroupMountain(code, id) {
   hideModal();
@@ -1057,7 +1057,7 @@ function askLeaveResort() {
       + (S.session.routes.length ? ' ' + t('It also has {0} saved routes.', S.session.routes.length) : '')
     : t('Nothing is being tracked right now, so there is no new ski data to save.');
   showModal(`<div class="modal-box"><h2>Choose a different resort?</h2>
-    <p>${what}${S.group ? ' You will also leave your group.' : ''}</p>
+    <p>${esc(what)}${S.group ? ' You will also leave your group.' : ''}</p>
     <button class="btn go" data-act="exit-save">Save ski data and exit</button>
     <button class="btn danger" data-act="exit-nosave">Exit without saving</button>
     <button class="btn alt" data-act="modal-cancel">Stay at ${esc(S.place.name)}</button></div>`);
@@ -2210,7 +2210,7 @@ function renderSheet() {
   if (same && a && body.contains(a) && a.tagName === 'INPUT' && a.type !== 'checkbox') return;
   if (same && html === S.sheetHtml) return; // nothing changed: leave the DOM (and any tap in progress) alone
   S.sheetHtml = html;
-  body.innerHTML = html;
+  body.innerHTML = /* safe: each sheet builds its own HTML and is checked there */ html;
   addClearButtons(body);   // before anything focuses a field: wrapping a focused field would drop its focus
   if (same) body.scrollTop = keep;
   if (isForecastSheet(S.sheet)) fcUi?.afterRender(S.sheet);
@@ -2249,7 +2249,7 @@ const FIRST_DAY = `<svg viewBox="0 0 210 120" aria-hidden="true"><path d="M18 10
 /** A rider picture for lists: 3D when the phone can draw it, the flat drawing otherwise. */
 function riderPic(avatar, color, size = 96) {
   if (!avatarView) loadAvatarView();
-  try { if (avatarView) return `<img class="rider" src="${avatarView.avatarThumb(avatar, color, size)}" alt="" />`; } catch { /* no 3D: flat drawing */ }
+  try { if (avatarView) return `<img class="rider" src="${/* safe: a picture we draw, as a data: address */ avatarView.avatarThumb(avatar, color, size)}" alt="" />`; } catch { /* no 3D: flat drawing */ }
   return avatarSvg(String(avatar).split('~')[0], color);
 }
 // The 3D riders (three.js) load the first time a panel shows one; until then the flat drawing stands in.
@@ -2269,7 +2269,7 @@ function profileFields() {
     <label class="lbl">Jacket color</label><div class="swatches">${PALETTE.map((c) => `<button data-act="color" data-v="${c}" class="${p.color === c ? 'on' : ''}" style="background:${c}" aria-label="color"></button>`).join('')}</div>`;
 }
 
-const sw = (k, list, cur, jacket) => `<div class="swatches">${list.map((c, i) => `<button data-act="look" data-k="${k}" data-v="${i}" class="${cur === i ? 'on' : ''} ${c === 'match' ? 'match' : ''}" style="background:${c === 'match' ? jacket : c}" aria-label="${k} ${i}">${c === 'match' ? '=' : ''}</button>`).join('')}</div>`;
+const sw = (k, list, cur, jacket) => `<div class="swatches">${list.map((c, i) => `<button data-act="look" data-k="${k}" data-v="${i}" class="${cur === i ? 'on' : ''} ${c === 'match' ? 'match' : ''}" style="background:${c === 'match' ? esc(jacket) : c}" aria-label="${k} ${i}">${c === 'match' ? '=' : ''}</button>`).join('')}</div>`;
 const chips = (k, list, cur) => `<div class="seg wrap">${list.map(([, n], i) => `<button data-act="look" data-k="${k}" data-v="${i}" class="${cur === i ? 'on' : ''}">${n}</button>`).join('')}</div>`;
 function sheetCustomize() {
   const p = S.profile, L = parseLook(p.avatar);
@@ -2323,12 +2323,12 @@ function sheetGroup() {
   const rows = people.map((m) => {
     const me = m.id === myId(), [status, cls] = memberStatus(m);
     return `<div class="member"><div class="dot" style="background:${hexColor(m.color)}22">${riderPic(m.avatar, m.color)}</div>
-      <div class="grow" style="flex:1;min-width:0"><div class="nm">${esc(m.name)}${me ? ' <span class="tag">you</span>' : ''}${st.owner === m.id ? ' <span class="tag">creator</span>' : ''}</div><div class="st ${cls}" data-st="${esc(m.id)}">${status}</div></div>
+      <div class="grow" style="flex:1;min-width:0"><div class="nm">${esc(m.name)}${me ? ' <span class="tag">you</span>' : ''}${st.owner === m.id ? ' <span class="tag">creator</span>' : ''}</div><div class="st ${esc(cls)}" data-st="${esc(m.id)}">${esc(status)}</div></div>
       ${me ? '' : `<button class="btn sm go" data-act="nav-friend" data-id="${esc(m.id)}">Directions</button>`}</div>`;
   }).join('');
   const meet = st?.meet;
   return [`Group ${g.code}`, `
-    <div class="card"><div class="bigcode">${esc(g.code)}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p><button class="btn alt" data-act="share-code">Share invite</button></div>
+    <div class="card"><div class="bigcode">${esc(g.code)}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${+st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p><button class="btn alt" data-act="share-code">Share invite</button></div>
     <div class="card"><div class="rowf"><div class="grow"><b>Share my GPS location</b><div class="sub">${S.sharing ? 'On — your group sees you live. Turn off to pause.' : 'Off — your group cannot see you.'}</div></div><label class="switch"><input type="checkbox" id="f-share" ${S.sharing ? 'checked' : ''} /><i></i></label></div>
       ${POCKET ? '<p class="note">Keep SkiWithMe open with the screen on while sharing: iPhone pauses web-app GPS when the screen locks. Your last location then shows as stale with its time.</p>' : ''}</div>
     <div class="card"><h3>Members</h3>${rows || '<p class="sub">Connecting…</p>'}</div>
@@ -2378,13 +2378,13 @@ function trackChip() {
   if (!S.tracker) return '<div class="status-chip"><i></i>Not tracking</div>';
   return `<div class="status-chip on"><i></i>${S.me ? ['Tracking', 'Skiing', 'On lift'][S.tracker.stats.state] : 'Tracking · finding GPS'}</div>`;
 }
-const box = (label, val, unit = '') => `<div class="box"><span>${label}</span><b>${val}${unit ? `<small>${unit}</small>` : ''}</b></div>`;
+const box = (label, val, unit = '') => `<div class="box"><span>${label}</span><b>${esc(val)}${unit ? `<small>${unit}</small>` : ''}</b></div>`;
 
 function statGrid(st, live) {
   const d = distParts(st.skiDist), v = vertParts(st.vert);
   return `<div class="boxes b4">${box('Runs', st.runCount)}${box('Vertical', v[0], v[1])}${box('Distance', d[0], d[1])}${live ? box('Speed', fmtSpeed(st.speed), speedUnit()) : box('Top speed', fmtSpeed(st.topSpeed), speedUnit())}</div>
   <div class="boxes b3">${box('Avg ski speed', fmtSpeed(st.avgSpeed), speedUnit())}${live ? box('Top speed', fmtSpeed(st.topSpeed), speedUnit()) : box('Lift rides', st.liftCount)}${box('Ski time', fmtDur(st.skiTime).replace(' min', 'm'))}</div>
-  <div class="card"><h3>Lifts (not counted in ski stats)</h3><div class="liftbox"><span><b>${st.liftCount}</b> rides</span><span><b>${fmtVert(st.liftVert)}</b> up</span><span><b>${fmtDist(st.liftDist)}</b></span><span><b>${fmtDur(st.liftTime)}</b></span></div></div>`;
+  <div class="card"><h3>Lifts (not counted in ski stats)</h3><div class="liftbox"><span><b>${+st.liftCount}</b> rides</span><span><b>${fmtVert(st.liftVert)}</b> up</span><span><b>${fmtDist(st.liftDist)}</b></span><span><b>${fmtDur(st.liftTime)}</b></span></div></div>`;
 }
 
 function sheetTrack() {
@@ -2399,7 +2399,7 @@ function sheetTrack() {
   const st = S.tracker.stats, s = S.session;
   return [s.kind === 'group' ? `Group ski day ${s.group || ''}` : 'Your ski day', `<div id="live-stats">${trackChip()}${statGrid(st, true)}</div>
     ${tracksCard()}
-    <p class="note">Started ${fmtClock(s.start)} · ${S.tracker.points.length} GPS points${st.rejected ? ` · ${st.rejected} bad fixes filtered` : ''}</p>
+    <p class="note">Started ${fmtClock(s.start)} · ${S.tracker.points.length} GPS points${st.rejected ? ` · ${+st.rejected} bad fixes filtered` : ''}</p>
     ${s.kind === 'group' && S.group ? '<p class="note">This session ends and saves when you leave or close the group.</p><button class="btn danger" data-act="leave-group">Leave group &amp; save</button>' : '<button class="btn danger" data-act="end-track">End &amp; save</button>'}`];
 }
 function renderTrackLive() {
@@ -2412,7 +2412,7 @@ function sheetHistory() {
   if (!S.historyLoaded) { loadHistory(); return ['Your ski days', '<p class="sub">Loading…</p>']; }
   const loose = prefs.get(pkey('routes'), []);
   const looseHtml = loose.length ? `<div class="card"><h3>Recent directions</h3>${loose.slice().reverse().map((r, k) => routeRow(r, 'loose', loose.length - 1 - k)).join('')}</div>` : '';
-  const elsewhere = S.historyElsewhere ? `<p class="note">${S.historyElsewhere} saved day${S.historyElsewhere > 1 ? 's' : ''} at other resorts: open that resort to see ${S.historyElsewhere > 1 ? 'them' : 'it'}.</p>` : '';
+  const elsewhere = S.historyElsewhere ? `<p class="note">${+S.historyElsewhere} saved day${S.historyElsewhere > 1 ? 's' : ''} at other resorts: open that resort to see ${S.historyElsewhere > 1 ? 'them' : 'it'}.</p>` : '';
   // The welcome screen, with its own Start tracking button, only shows before the first saved day at this mountain.
   if (!list.length) {
     return ['Your ski days', `<div class="empty">${FIRST_DAY}<h3>Your first ski day<br>starts here</h3><p>Finish a tracking session to save your runs and replay them.</p>
@@ -2422,7 +2422,7 @@ function sheetHistory() {
   // Every day stays saved on the phone. Without a pass, days before today are listed locked (date and mountain
   // only); with a pass they all open, including the ones recorded before buying (src/passrules.js).
   const { open: shown, locked } = historyView(list, acct.hasPass());
-  const dayCard = (s) => `<button class="day-card" data-act="open-session" data-id="${s.id}"><div class="grow"><div class="t">${fmtDate(s.start)} <span class="tag ${s.kind}">${s.kind === 'group' ? 'Group ' + esc(s.group || '') : 'Solo'}</span></div><div class="s">${fmtClock(s.start)}–${fmtClock(s.end)} · ${s.stats.runCount} runs · ${fmtVert(s.stats.vert)} · top ${fmtSpeed(s.stats.topSpeed)} ${speedUnit()}${s.routes?.length ? ` · ${s.routes.length} route${s.routes.length > 1 ? 's' : ''}` : ''}</div></div><span class="chev">›</span></button>`;
+  const dayCard = (s) => `<button class="day-card" data-act="open-session" data-id="${esc(s.id)}"><div class="grow"><div class="t">${fmtDate(s.start)} <span class="tag ${esc(s.kind)}">${s.kind === 'group' ? 'Group ' + esc(s.group || '') : 'Solo'}</span></div><div class="s">${fmtClock(s.start)}–${fmtClock(s.end)} · ${+s.stats.runCount} runs · ${fmtVert(s.stats.vert)} · top ${fmtSpeed(s.stats.topSpeed)} ${speedUnit()}${s.routes?.length ? ` · ${s.routes.length} route${s.routes.length > 1 ? 's' : ''}` : ''}</div></div><span class="chev">›</span></button>`;
   const lockedCard = (s) => `<button class="day-card locked" data-act="day-locked"><div class="grow"><div class="t">${fmtDate(s.start)}</div><div class="s" translate="no">${esc(placeById(resortOf(s))?.name || resortOf(s))}</div></div><span class="lock-ico">${ICON.lock}</span></button>`;
   const lockHead = locked.length ? `<div class="card lock-head"><p style="margin-top:0"><b>${locked.length === 1 ? t('1 ski day saved — unlock it with a pass') : t('{0} ski days saved — unlock them with a pass', locked.length)}</b></p><p class="sub">${t('Every day you track is kept on this phone. A pass opens all of them, with stats and replays, including days recorded before you bought it.')}</p><button class="btn" data-act="day-locked">${t('Unlock my ski days')}${passBadge()}</button></div>` : '';
   return ['Your ski days', `${shown.map(dayCard).join('')}
@@ -2456,17 +2456,17 @@ function sheetSession(id) {
   const s = (S.history || []).find((x) => x.id === id);
   if (!s) return ['Session', '<p class="sub">Not found.</p>'];
   if (!dayOpen(s, acct.hasPass())) return [fmtDate(s.start), `<div class="card"><p style="margin-top:0">${t('This ski day is saved on this phone. Open it, with stats and replay, with a pass.')}</p><button class="btn" data-act="day-locked">${t('Unlock my ski days')}${passBadge()}</button><button class="btn alt" data-act="tab" data-tab="history">Back to history</button></div>`];
-  const runs = s.stats.runs.map((r, i) => `<button class="list-item" data-act="replay" data-id="${s.id}" data-run="${i}"><div class="grow"><div class="t">Run ${i + 1} · ${fmtClock(r.t0)}</div><div class="s">${fmtDist(r.dist)} · ${fmtVert(r.vert)} · top ${fmtSpeed(r.top)} ${speedUnit()} · ${fmtDur(r.time)}</div></div><span class="chev">▶</span></button>`).join('');
+  const runs = s.stats.runs.map((r, i) => `<button class="list-item" data-act="replay" data-id="${esc(s.id)}" data-run="${i}"><div class="grow"><div class="t">Run ${i + 1} · ${fmtClock(r.t0)}</div><div class="s">${fmtDist(r.dist)} · ${fmtVert(r.vert)} · top ${fmtSpeed(r.top)} ${speedUnit()} · ${fmtDur(r.time)}</div></div><span class="chev">▶</span></button>`).join('');
   const routes = (s.routes || []).map((r, i) => routeRow(r, s.id, i)).join('');
   return [`${fmtDate(s.start)} · ${s.kind === 'group' ? 'Group' : 'Solo'}`, `
     ${feedbackCard(s)}
-    <button class="btn" data-act="replay" data-id="${s.id}" ${s.points.length < 2 ? 'disabled' : ''}>▶ Replay on map</button>
+    <button class="btn" data-act="replay" data-id="${esc(s.id)}" ${s.points.length < 2 ? 'disabled' : ''}>▶ Replay on map</button>
     ${statGrid(s.stats, false)}
     ${liftLines(s)}
     <div class="card"><h3>Runs</h3>${runs || '<p class="sub">No complete runs in this session.</p>'}</div>
     ${routes ? `<div class="card"><h3>Routes</h3>${routes}</div>` : ''}
     <button class="btn alt" data-act="tab" data-tab="history">Back to history</button>
-    <button class="btn danger" data-act="delete-session" data-id="${s.id}">Delete session</button>`];
+    <button class="btn danger" data-act="delete-session" data-id="${esc(s.id)}">Delete session</button>`];
 }
 
 const skiDayOf = (s) => new Date(s.start).toLocaleDateString('en-CA');
@@ -2481,8 +2481,8 @@ function feedbackCard(s) {
     <p class="sub">Optional. Rate the day from 1 (poor) to 5 (great). It is sent without your name, location or time of day: only the mountain, the date and your answer.</p>
     <div class="seg" role="group" aria-label="${t('How was it?')}">${rate}</div>
     <div class="seg wrap" role="group" aria-label="${t('What was it like?')}">${tags}</div>
-    <button class="btn" data-act="fb-send" data-id="${s.id}" ${f.rating ? '' : 'disabled'}>Send</button>
-    <button class="btn alt" data-act="fb-skip" data-id="${s.id}">Skip</button></div>`;
+    <button class="btn" data-act="fb-send" data-id="${esc(s.id)}" ${f.rating ? '' : 'disabled'}>Send</button>
+    <button class="btn alt" data-act="fb-skip" data-id="${esc(s.id)}">Skip</button></div>`;
 }
 
 async function answerSkiDayFeedback(id, send) {
@@ -2495,7 +2495,7 @@ async function answerSkiDayFeedback(id, send) {
 }
 
 function routeRow(r, id, i) {
-  return `<button class="list-item" data-act="show-route" data-id="${id}" data-i="${i}"><div class="grow"><div class="t">To ${esc(r.to)} · ${fmtDate(r.t)} ${fmtClock(r.t)}</div><div class="s">${fmtDur(r.time)} · ${fmtDist(r.dist)} · ${r.steps.filter((x) => x.name).map((x) => esc(x.name)).slice(0, 4).join(' → ')}</div></div><span class="chev">›</span></button>`;
+  return `<button class="list-item" data-act="show-route" data-id="${esc(id)}" data-i="${i}"><div class="grow"><div class="t">To ${esc(r.to)} · ${fmtDate(r.t)} ${fmtClock(r.t)}</div><div class="s">${fmtDur(r.time)} · ${fmtDist(r.dist)} · ${r.steps.filter((x) => x.name).map((x) => esc(x.name)).slice(0, 4).join(' → ')}</div></div><span class="chev">›</span></button>`;
 }
 
 function sheetMore() {
@@ -2504,7 +2504,7 @@ function sheetMore() {
   const me = acct.account();
   return ['More', `
     <div class="card sos-row"><button class="row-link" data-act="sos">${ICON.sos}<div class="grow">Emergency<small>Ski patrol and emergency numbers, your position</small></div><span class="chev">›</span></button></div>
-    <div class="card"><button class="row-link" data-act="open-sheet" data-s="pass">${ICON.ticket}<div class="grow">SkiWithMe Pass<small>${acct.config().paywall ? (me?.signedIn ? passStatus(me) : 'Sign in, plans and prices') : 'Free during the preview · plans and prices'}</small></div><span class="chev">›</span></button></div>
+    <div class="card"><button class="row-link" data-act="open-sheet" data-s="pass">${ICON.ticket}<div class="grow">SkiWithMe Pass<small>${acct.config().paywall ? (me?.signedIn ? esc(passStatus(me)) : 'Sign in, plans and prices') : 'Free during the preview · plans and prices'}</small></div><span class="chev">›</span></button></div>
     <div class="card"><button class="row-link" data-act="open-sheet" data-s="routeprefs">${ICON.route}<div class="grow">Route preferences<small>Hardest trail: ${esc(levelName(S.resort, S.maxDiff))} · Uphill: ${esc(TOLERANCE[S.uphill].label)}</small></div><span class="chev">›</span></button></div>
     <div class="card"><div class="rowf"><div class="grow"><h4>Spoken directions</h4><div class="sub">Turn-by-turn voice through the speaker or headphones, timed ahead of each turn for your speed.</div></div><label class="switch"><input type="checkbox" id="f-voice" ${S.voice ? 'checked' : ''} /><i></i></label></div>
       <div class="rowf sub" style="margin-top:10px;gap:12px">${ICON.phone}<span>${POCKET ? 'Keep screen on for directions • Use Pocket mode while riding.' : 'Keep the screen on for directions.'}</span></div></div>
@@ -2553,14 +2553,14 @@ function upsell(why) {
   const trialLeft = !me?.trialUsed && !me?.pass?.active;
   const trialBtn = !trialLeft ? '' : me?.signedIn
     ? '<button class="btn" data-act="up-trial">Try a free day</button>'
-    : `<button class="btn" data-act="up-plans" data-why="${why}">Sign in and try a free day</button>`;
+    : `<button class="btn" data-act="up-plans" data-why="${esc(why)}">Sign in and try a free day</button>`;
   showModal(`<div class="modal-box upsell"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <p class="kicker">${ICON.ticket} ${t('Part of the SkiWithMe Pass')}</p>
     <h2>${title}</h2><p>${text}</p>
     ${P.day && P.season ? `<p class="sub">${t('Day Pass {0} · Season Pass {1} a year', price('day'), price('season'))}</p>` : ''}
     ${P.crew ? `<p class="sub">${t('Skiing with friends? The Crew Season Pass covers 4 people for {0} a year.', price('crew'))}</p>` : ''}
     ${trialBtn}
-    <button class="btn ${trialBtn ? 'alt' : ''}" data-act="up-plans" data-why="${why}">See plans</button>
+    <button class="btn ${trialBtn ? 'alt' : ''}" data-act="up-plans" data-why="${esc(why)}">See plans</button>
     <button class="learn" data-act="modal-cancel">Not now</button></div>`);
 }
 
@@ -2606,7 +2606,7 @@ function sheetPass(why) {
   let who;
   if (me?.signedIn) {
     const own = me.pass?.comp || (me.purchases || []).find((p) => p.plan === 'crew' && p.ends > Date.now());
-    who = `<div class="card"><h4>Your account</h4><p class="sub" translate="no">${esc(me.email)}</p><p class="${me.pass?.active ? 'ok-text' : 'sub'}">${passStatus(me)}</p>
+    who = `<div class="card"><h4>Your account</h4><p class="sub" translate="no">${esc(me.email)}</p><p class="${me.pass?.active ? 'ok-text' : 'sub'}">${esc(passStatus(me))}</p>
       ${own ? `<label class="lbl">Your crew (up to 3 friends’ emails)</label>${[0, 1, 2].map((i) => `<input class="field" id="f-crew${i}" type="email" autocomplete="off" placeholder="friend@example.com" value="${esc(me.crew?.[i] || '')}" />`).join('')}<button class="btn alt" data-act="crew-save">Save crew</button><p class="note">Each friend signs in with that email to use the pass.</p>` : ''}
       ${deviceList(me.devices)}
       <button class="btn alt" data-act="signout">Sign out</button>
@@ -2638,14 +2638,14 @@ function sheetPass(why) {
     const a = pick.action[k] || 'buy';
     if (a === 'have') return `<div class="per ok-text">${t('Your pass')}</div>`;
     if (a === 'upgrade') return `<button class="btn sm" data-act="upgrade-ask">${t('Upgrade')}</button>`;
-    return a === 'buy' && canBuy ? `<button class="btn sm" data-act="buy" data-plan="${k}">Buy</button>` : '';
+    return a === 'buy' && canBuy ? `<button class="btn sm" data-act="buy" data-plan="${esc(k)}">Buy</button>` : '';
   };
   const plans = Object.entries(P).map(([k, p]) => `<div class="plan${k === 'season' ? ' best' : ''}"><div class="grow"><b>${esc(p.name)}</b>${k === 'season' ? ' <span class="tag">best value</span>' : ''}<div class="sub">${PLAN_TEXT[k] || ''}</div></div><div class="pr"><div class="price">${esc(S.storePrices?.[k] || `$${p.price.toFixed(2)}`)}</div><div class="per">${p.renews ? 'a year' : ''}</div>
     ${button(k)}</div></div>`).join('');
   const planNote = [
     pick.yearly && pick.yearly.plan !== 'comp' ? t('Your {0} is on until {1}, so Day and Week passes are not needed.', t(P[pick.yearly.plan]?.name || 'Pass'), fmtDay(pick.yearly.until)) : '',
     pick.shortUntil ? t('A new Day or Week Pass starts when your current pass ends: {0}.', `${fmtDay(pick.shortUntil)} ${fmtClock(pick.shortUntil)}`) : '',
-  ].filter(Boolean).map((x) => `<p class="note">${x}</p>`).join('')
+  ].filter(Boolean).map((x) => `<p class="note">${esc(x)}</p>`).join('')
     + (pick.action.crew === 'upgrade' && S.askUpgrade
       ? `<p class="note">${store ? t('Upgrade to the Crew Season Pass? Apple starts it now and refunds the unused part of your Season Pass, then charges {0} a year. Your pass then covers you and 3 friends.', esc(S.storePrices?.crew || `$${P.crew?.price?.toFixed(2)}`))
         : t('Upgrade to the Crew Season Pass? Paddle charges the difference for the rest of your year now, then {0} a year. Your pass then covers you and 3 friends.', `$${P.crew?.price?.toFixed(2)}`)}</p><button class="btn" data-act="upgrade">${t('Confirm upgrade')}</button>`
@@ -2901,7 +2901,7 @@ function sheetClosures() {
   for (const t of S.resort.trails) if (t.name && !t.hide) { const e = names.get(t.name) || { d: t.d, c: t.c, ids: [] }; e.ids.push('t' + t.id); names.set(t.name, e); }
   const row = (name, ids, badge) => {
     const on = ids.every((i) => S.closures.has(i));
-    return `<div class="list-item"><div class="grow t" style="font-weight:600">${badge} ${esc(name)}</div><span class="sub">${on ? 'Closed' : 'Open'}</span><label class="switch"><input type="checkbox" data-closure="${ids.join(',')}" ${on ? 'checked' : ''} /><i></i></label></div>`;
+    return `<div class="list-item"><div class="grow t" style="font-weight:600">${badge} ${esc(name)}</div><span class="sub">${on ? 'Closed' : 'Open'}</span><label class="switch"><input type="checkbox" data-closure="${esc(ids.join(','))}" ${on ? 'checked' : ''} /><i></i></label></div>`;
   };
   const lifts = S.resort.lifts.filter((l) => !l.hide && l.name.toLowerCase().includes(q)).map((l) => row(l.name, ['l' + l.id], `<span style="color:${COLORS.lift}">↑</span>`)).join('');
   const trails = [...names.entries()].filter(([n]) => n.toLowerCase().includes(q)).sort((a, b) => a[0].localeCompare(b[0])).map(([n, e]) => row(n, e.ids, `<span class="${runCss(S.resort, e)}">${runSym(S.resort, e)}</span>`)).join('');
@@ -2952,7 +2952,7 @@ function searchIndex() {
 function searchChips() {
   const all = searchIndex(), f = S.sf, R = S.resort, sc = scheme(R);
   const has = (fn) => all.some(fn);
-  const chip = (act, v, label, on, extra = '') => `<button class="fchip${on ? ' on' : ''} ${extra}" data-act="${act}" data-v="${v}">${label}</button>`;
+  const chip = (act, v, label, on, extra = '') => `<button class="fchip${on ? ' on' : ''} ${extra}" data-act="${act}" data-v="${esc(v)}">${label}</button>`;
   const KIND = { all: 'All', trail: 'Runs', lift: 'Lifts', food: 'Food', lodge: 'Lodges', parking: 'Parking', shelter: 'Shelters', service: 'Services', park: 'Terrain parks' };
   const LG = { chair: 'Chairs', cabin: 'Gondolas & trams', surface: 'Surface lifts' }, FLAG = { glade: 'Glades', groom: 'Groomed', lit: 'Night skiing' };
   const n = (f.kind !== 'all' ? 1 : 0) + f.cls.length + (f.glade ? 1 : 0) + (f.groom ? 1 : 0) + (f.lit ? 1 : 0) + (f.lg ? 1 : 0);
@@ -2984,7 +2984,7 @@ function searchResults() {
   const me = S.me && S.me.inBounds && Date.now() - S.me.t < 60000 ? S.me : null;
   const rows = orderItems(hit, q, me);
   const head = filtered ? `<p class="found">${rows.length === 1 ? t('1 found') : t('{0} found', rows.length)}${me ? ' · ' + t('nearest first') : ''}</p>` : '';
-  return head + rows.slice(0, 80).map(({ it: i, d }) => { const m = i.k !== 'trail' && placeTr(i.name); return `<button class="srow" data-act="search-go" data-k="${i.k}" data-v="${i.v}">${i.badge}<span class="grow"><b translate="no">${esc(i.name)}</b>${m ? `<small class="means" translate="no">(${esc(m)})</small>` : ''}<small>${esc(i.sub)}${me && Number.isFinite(d) ? ` · ${fmtDist(d)}` : ''}</small></span><i>›</i></button>`; }).join('');
+  return head + rows.slice(0, 80).map(({ it: i, d }) => { const m = i.k !== 'trail' && placeTr(i.name); return `<button class="srow" data-act="search-go" data-k="${esc(i.k)}" data-v="${esc(i.v)}">${/* safe: made in searchIndex from our own signs */ i.badge}<span class="grow"><b translate="no">${esc(i.name)}</b>${m ? `<small class="means" translate="no">(${esc(m)})</small>` : ''}<small>${esc(i.sub)}${me && Number.isFinite(d) ? ` · ${fmtDist(d)}` : ''}</small></span><i>›</i></button>`; }).join('');
 }
 function sheetSearch() {
   return [`Search ${S.place.name}`, `<label class="search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg><input id="f-search" type="search" placeholder="Lodges, runs, lifts, food…" value="${esc(S.searchQ || '')}" autocomplete="off" autocorrect="off" spellcheck="false" /></label>
@@ -3037,7 +3037,7 @@ function sheetPlace(ev) {
     const p = S.resort.pois[ev.id];
     const kind = { lodge: 'Lodge', lift: 'Lift base', lifttop: 'Lift top', food: 'Food & drink', peak: 'Summit', service: 'Service', parking: 'Parking', shelter: 'Shelter' }[p.kind];
     const means = placeTr(p.name);
-    return [p.name, `${means ? `<p class="means" translate="no">(${esc(means)})</p>` : ''}<p class="sub">${kind} · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}</p><button class="btn go" data-act="nav-poi" data-id="${p.id}">Directions${passBadge()}</button>`, true];
+    return [p.name, `${means ? `<p class="means" translate="no">(${esc(means)})</p>` : ''}<p class="sub">${kind} · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}</p><button class="btn go" data-act="nav-poi" data-id="${esc(p.id)}">Directions${passBadge()}</button>`, true];
   }
   if (ev.type === 'friend') {
     const f = friends().find((m) => m.id === ev.id);
@@ -3131,21 +3131,21 @@ function sheetWeather() {
   if (week) {
     const rows = d.time.map((t, i) => {
       const n = skiNotes(day(i), null, fmtSnow)[0];
-      return `<div class="wx-day"><b class="dn">${dayLabel(t, i)}</b><i>${emo(describeCode(d.weather_code[i])[1])}</i><span class="tt">${fmtTemp(d.temperature_2m_min[i])} / ${fmtTemp(d.temperature_2m_max[i])}</span><span class="sn ${d.snowfall_sum[i] >= 5 ? 'pow' : ''}">❄ ${fmtSnow(d.snowfall_sum[i] || 0)}</span><span class="wd">${fmtWind(d.wind_gusts_10m_max[i])} ${speedUnit()}</span><small class="${n[0]}">${esc(describeCode(d.weather_code[i])[0])}${d.rain_sum[i] >= 1 ? ' · rain' : ''}${d.precipitation_probability_max[i] != null ? ` · ${d.precipitation_probability_max[i]}% precip` : ''} · feels ${fmtTemp(d.apparent_temperature_min[i])} at coldest${n[0] !== 'good' || d.snowfall_sum[i] >= 5 ? ' · ' + esc(n[1].split(':')[0].split(' — ')[0]) : ''}</small></div>`;
+      return `<div class="wx-day"><b class="dn">${dayLabel(t, i)}</b><i>${emo(describeCode(d.weather_code[i])[1])}</i><span class="tt">${fmtTemp(d.temperature_2m_min[i])} / ${fmtTemp(d.temperature_2m_max[i])}</span><span class="sn ${d.snowfall_sum[i] >= 5 ? 'pow' : ''}">❄ ${fmtSnow(d.snowfall_sum[i] || 0)}</span><span class="wd">${fmtWind(d.wind_gusts_10m_max[i])} ${speedUnit()}</span><small class="${esc(n[0])}">${esc(describeCode(d.weather_code[i])[0])}${d.rain_sum[i] >= 1 ? ' · rain' : ''}${d.precipitation_probability_max[i] != null ? ` · ${+d.precipitation_probability_max[i]}% precip` : ''} · feels ${fmtTemp(d.apparent_temperature_min[i])} at coldest${n[0] !== 'good' || d.snowfall_sum[i] >= 5 ? ' · ' + esc(n[1].split(':')[0].split(' — ')[0]) : ''}</small></div>`;
     }).join('');
     return [T, `${segs}<div class="card"><h3>7-day ski forecast (${where})</h3><div class="wx-head"><span>Day</span><span>Low / High</span><span>Snow</span><span>Gust</span></div>${rows}</div>${foot}`];
   }
   const hours = h.time.slice(hi, hi + 12).map((t, k) => {
     const i = hi + k;
-    return `<div class="wx-hour"><span>${k === 0 ? 'Now' : hourLabel(t)}</span><i>${emo(describeCode(h.weather_code[i])[1])}</i><b>${fmtTemp(h.temperature_2m[i])}</b><small>${h.snowfall[i] > 0.05 ? '❄ ' + fmtSnow(h.snowfall[i]) : h.precipitation_probability[i] != null ? h.precipitation_probability[i] + '%' : '–'}</small><small>${fmtWind(h.wind_gusts_10m[i])} ${speedUnit()}</small></div>`;
+    return `<div class="wx-hour"><span>${k === 0 ? 'Now' : hourLabel(t)}</span><i>${emo(describeCode(h.weather_code[i])[1])}</i><b>${fmtTemp(h.temperature_2m[i])}</b><small>${h.snowfall[i] > 0.05 ? '❄ ' + fmtSnow(h.snowfall[i]) : h.precipitation_probability[i] != null ? +h.precipitation_probability[i] + '%' : '–'}</small><small>${fmtWind(h.wind_gusts_10m[i])} ${speedUnit()}</small></div>`;
   }).join('');
-  const notes = skiNotes(day(0), { vis }, fmtSnow).map(([k, t]) => `<div class="wx-note ${k}">${esc(t)}</div>`).join('');
+  const notes = skiNotes(day(0), { vis }, fmtSnow).map(([k, t]) => `<div class="wx-note ${esc(k)}">${esc(t)}</div>`).join('');
   const open = S.wxMore !== false;
   return [T, `${segs}
     <div class="wx-hero"><div class="g">${emo(glyph)}</div><div><div class="t">${fmtTemp(c.temperature_2m)}${tUnit()}</div><div class="l">${label} · Feels like ${fmtTemp(c.apparent_temperature)}${tUnit()}</div><div class="l">${atBase ? 'Summit' : 'Base'} ${fmtTemp(other.current.temperature_2m)}${tUnit()} · today ${fmtTemp(d.temperature_2m_min[0])} to ${fmtTemp(d.temperature_2m_max[0])}</div></div></div>
     ${notes}
     <div class="boxes b3">
-      ${cbox(unitSplit(fmtSnow(d.snowfall_sum[0] || 0)), 'New snow')}${cbox(unitSplit(fmtSnow(next24)), 'Next 24 h')}${cbox(d.precipitation_probability_max[0] != null ? `${d.precipitation_probability_max[0]}<small>%</small>` : '–', 'Precip chance')}
+      ${cbox(unitSplit(fmtSnow(d.snowfall_sum[0] || 0)), 'New snow')}${cbox(unitSplit(fmtSnow(next24)), 'Next 24 h')}${cbox(d.precipitation_probability_max[0] != null ? `${+d.precipitation_probability_max[0]}<small>%</small>` : '–', 'Precip chance')}
       ${cbox(`${fmtWind(c.wind_speed_10m)}<small>${speedUnit()}</small>`, `Wind ${compass(c.wind_direction_10m)}`)}${cbox(`${fmtWind(c.wind_gusts_10m)}<small>${speedUnit()}</small>`, 'Gusts')}${cbox(`${fmtWind(d.wind_gusts_10m_max[0])}<small>${speedUnit()}</small>`, 'Peak gust today')}
     </div>
     ${radarCard(S.place)}
@@ -3153,11 +3153,11 @@ function sheetWeather() {
     <div class="wx-more ${open ? 'open' : ''}"><button data-act="wx-more">More conditions<i>⌄</i></button>${open ? `<div class="cols">
       <div><b>${vis != null ? (imp() ? `${(vis / 1609.34).toFixed(vis < 1609 ? 1 : 0)}<small>mi</small>` : `${(vis / 1000).toFixed(vis < 1000 ? 1 : 0)}<small>km</small>`) : '–'}</b><span>Visibility</span></div>
       <div><b>${frz != null ? unitSplit(fmtVert(frz)) : '–'}</b><span>Freezing level</span></div>
-      <div><b>${c.cloud_cover}<small>%</small></b><span>Cloud cover</span></div></div>` : ''}</div>
+      <div><b>${esc(c.cloud_cover)}<small>%</small></b><span>Cloud cover</span></div></div>` : ''}</div>
     <p class="wx-sun">Sunrise ${hourLabelFull(d.sunrise[0])} · Sunset ${hourLabelFull(d.sunset[0])}</p>
     ${foot}`];
 }
-const hourLabelFull = (iso) => { const h = +iso.slice(11, 13); return `${h % 12 || 12}:${iso.slice(14, 16)} ${h < 12 ? 'am' : 'pm'}`; };
+const hourLabelFull = (iso) => { const h = +iso.slice(11, 13); return `${h % 12 || 12}:${esc(iso.slice(14, 16))} ${h < 12 ? 'am' : 'pm'}`; };
 
 // ---------- playback
 function startReplay(s, runIdx) {
@@ -3310,18 +3310,18 @@ function offlineBlock(id, name, compact = false) {
   const off = offlineMaps()[id];
   if (compact) {
     const done = off ? `<p class="sub" style="margin:0 0 2px">✓ ${t('Downloaded for offline')} • ${fmtMB(off.bytes)}</p>` : '';
-    return `<div class="dl-box" data-dl="${id}">${done}</div><button class="btn ${off ? 'alt' : ''}" data-act="download" data-id="${id}">${off ? t('Download again') : t('Download for offline')}${passBadge()}</button>`;
+    return `<div class="dl-box" data-dl="${esc(id)}">${done}</div><button class="btn ${off ? 'alt' : ''}" data-act="download" data-id="${esc(id)}">${off ? t('Download again') : t('Download for offline')}${passBadge()}</button>`;
   }
   const open = S.place?.id === id && S.map;   // inside this mountain: it is on the phone today
   const free = `<p class="sub">${open ? t('This mountain stays on your phone today, even without signal.') : t('The map you open stays on your phone that day, even without signal')}</p>`;
   const saved = off ? `<p class="ok-text" style="margin:4px 0 2px">✓ ${t('Downloaded for offline')}</p><p class="sub" style="margin:0 0 4px 22px">${fmtMB(off.bytes)} • ${fmtDate(off.at)}</p>` : `<p class="sub">${t('Download the whole {0} map ahead of time (3D terrain, trails, lifts, buildings and the app itself) so it opens with no signal on any day.', esc(name))}</p>`;
-  return `<div class="dl-box" data-dl="${id}">${free}${saved}</div><button class="btn ${off ? 'alt' : ''}" data-act="download" data-id="${id}">${off ? t('Download again') : t('Download for offline')}${passBadge()}</button>`;
+  return `<div class="dl-box" data-dl="${esc(id)}">${free}${saved}</div><button class="btn ${off ? 'alt' : ''}" data-act="download" data-id="${esc(id)}">${off ? t('Download again') : t('Download for offline')}${passBadge()}</button>`;
 }
 function offlineListCard() {
   const all = Object.entries(offlineMaps()).sort((a, b) => b[1].at - a[1].at);
   if (S.storage === undefined || S.storage === null) { S.storage = { used: undefined }; storageUsed(); }
   const used = S.storage?.used;
-  const rows = all.map(([id, o]) => `<div class="rowf dl-row"><div class="grow"><b translate="no">${esc(placeById(id)?.name || id)}</b><div class="sub">${fmtMB(o.bytes)} • ${fmtDate(o.at)}</div></div><button class="btn sm alt" data-act="offline-delete" data-id="${id}">${t('Delete')}</button></div>`).join('');
+  const rows = all.map(([id, o]) => `<div class="rowf dl-row"><div class="grow"><b translate="no">${esc(placeById(id)?.name || id)}</b><div class="sub">${fmtMB(o.bytes)} • ${fmtDate(o.at)}</div></div><button class="btn sm alt" data-act="offline-delete" data-id="${esc(id)}">${t('Delete')}</button></div>`).join('');
   const total = all.reduce((n, [, o]) => n + (o.bytes || 0), 0);
   return `<div class="card"><h4>${t('Downloaded mountains')}</h4>${rows || `<p class="sub">${t('No mountains downloaded yet.')}</p>`}
     <p class="note">${all.length ? t('Downloads: {0}', fmtMB(total)) : ''}${used != null ? `${all.length ? ' · ' : ''}${t('SkiWithMe uses {0} on this phone in all', fmtMB(used))}` : ''}</p>
@@ -3380,7 +3380,7 @@ function onInput(e) {
   } else if (t.id === 'f-closure-q') {
     S.closureQ = t.value;
     const tmp = document.createElement('div'); tmp.innerHTML = sheetClosures()[1];
-    $('#closure-list').innerHTML = tmp.querySelector('#closure-list').innerHTML;
+    $('#closure-list').innerHTML = /* safe: taken from HTML already built above */ tmp.querySelector('#closure-list').innerHTML;
   } else if (t.dataset.closure && e.type === 'change') {
     const set = new Set(S.closures);
     for (const id of t.dataset.closure.split(',')) t.checked ? set.add(id) : set.delete(id);

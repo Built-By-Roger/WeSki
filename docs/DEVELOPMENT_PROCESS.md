@@ -23,7 +23,7 @@ reaches the live site, the live site changes only when an owner publishes a rele
    filled in, in plain language. Open it as a draft while work is still going; mark it ready when it is done. If it
    changes sign-in, groups or purchases, try it on the test site first (see "Test site" below).
 6. **Checks.** The "Checks" workflow runs on every pull request, whatever branch it targets, and must pass. It runs the
-   tests and the build, a bug-finding code check (`npm run lint`), a syntax check of the Python tools, a dry run of the
+   tests and the build, a bug-finding code check (`npm run lint`, which also fails on a value put into HTML without `esc()`, see `tools/escape_rule.mjs`), a syntax check of the Python tools, a dry run of the
    Worker deploy, and a browser smoke test (`npm run smoke`: opens Jay Peak in headless Chrome). Run `npm run lint` and
    `npm run smoke` yourself before pushing. The check fails when the maps cannot be downloaded, so green always means
    every mountain was tested (pull requests from forks and from Dependabot get no secrets: there the maps are skipped
