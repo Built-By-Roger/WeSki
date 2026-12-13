@@ -101,7 +101,17 @@ Settings → Environments → `production`, which only gives them to runs on `ma
 `PLAY_SERVICE_ACCOUNT_JSON`, `IOS_CERTIFICATE_BASE64`, `IOS_CERTIFICATE_PASSWORD`, `IOS_PROFILE_BASE64`,
 `ASC_API_KEY_BASE64`, `STUDIO_GITHUB_TOKEN`, `SECRETS_ADMIN_TOKEN` and `USAGE_SECRET`. While one of them is still a
 repository secret (Settings → Secrets and variables → Actions), the jobs keep working with that copy, but any branch can
-read it: add it to the environment, see one run on `main` succeed, then delete the repository copy.
+read it. To move one:
+
+1. Add it to the environment, then check that its name is listed there (`gh secret list --env production`). A green run
+   proves nothing yet: a job quietly uses the repository copy when the environment has none.
+2. Delete the repository copy, then watch the next run on `main` that uses it.
+
+**Do not delete the four `ANDROID_...` secrets until they are in the environment.** The upload key was made inside GitHub
+and never shown, so the repository's copy may be the only one. They have to be copied by a one-time workflow on `main`
+with a token that has "Environments: Read and write". Afterwards check that the "Android beta" download still contains
+`SkiWithMe-play.aab`: without the key that workflow skips the file and stays green.
+
 `CLOUDFLARE_R2_READ_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` stay repository secrets, because pull-request checks need them.
 
 ## For Claude sessions

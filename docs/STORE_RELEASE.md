@@ -253,7 +253,7 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
       purchase that our server could not check is refunded by Google by itself.
 8. **Automatic uploads (optional, after the first file is in Internal testing by hand).** Reuse the service account from
    step 7.3 and also give it "Release apps to testing tracks" for SkiWithMe in the Play Console. In the same Google Cloud
-   page add a second JSON key; in GitHub → Settings → Secrets and variables → Actions add a **secret** named
+   page add a second JSON key; in GitHub → Settings → Environments → `production` add an environment **secret** named
    `PLAY_SERVICE_ACCOUNT_JSON` with the whole contents of that file, then delete the file. From then on every merge to
    main (not pull requests, not hand runs) whose build also starts on the emulated phone sends the file to Internal
    testing by itself, as a draft release you press Roll out on. While the app is still a draft on Play, Google only

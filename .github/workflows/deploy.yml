@@ -1,5 +1,5 @@
 # Tests, builds and deploys SkiWithMe to Cloudflare on every push.
-# Needs two repository secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+# Needs two secrets: CLOUDFLARE_API_TOKEN (in the "production" environment) and CLOUDFLARE_ACCOUNT_ID (in the repository).
 name: Deploy
 
 on:
@@ -119,7 +119,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID under Settings > Secrets and variables > Actions"
+            echo "::error::Add CLOUDFLARE_API_TOKEN under Settings > Environments > production, and CLOUDFLARE_ACCOUNT_ID under Settings > Secrets and variables > Actions"
             exit 1
           fi
       - name: Deploy to Cloudflare

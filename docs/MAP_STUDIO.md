@@ -82,9 +82,10 @@ to that mountain come in with your edits: look over the preview before publishin
    - GitHub: the repository → Settings → Environments → `production` → Add environment secret `STUDIO_GITHUB_TOKEN`.
 3. GitHub: the repository → Settings → Actions → General → Workflow permissions: tick **"Allow GitHub Actions to create
    and approve pull requests"** (only needed if the record pull request is not opened).
-4. If `main` requires reviews before merging, either let the owners' token bypass that rule for `studio/*` branches,
-   or merge the record pull request by hand after Publish (the map is already live; the pull request only records the
-   config). The Studio says when it could not merge.
+4. `main` requires passing checks and the latest `main` in the branch (since 2026-12-13). GitHub may refuse Publish's
+   merge of the record pull request when `main` has moved on, unless the token's owner may bypass the rule. If so, update
+   and merge the record pull request by hand (the map is already live; the pull request only records the config). The
+   Studio says when it could not merge.
 
 Without the token, Save answers "STUDIO_GITHUB_TOKEN is not set in Cloudflare" and nothing else changes.
 
