@@ -160,6 +160,7 @@ export function applyMessage(room, memberId, msg, now) {
       return { changed: true, pos: true };
     }
     case 'share': {
+      if (!!msg.on === me.sharing && !msg.clear) return { changed: false };   // said again on every connection
       me.sharing = !!msg.on;
       if (msg.clear) me.pos = null; // member chose to remove their last location too
       return { changed: true };

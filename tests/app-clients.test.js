@@ -89,6 +89,21 @@ describe('group connection (src/group.js)', () => {
     g.stop();
   });
 
+  it('a choice made in another window of the same app is taken over, but only once the group has shown ours back', () => {
+    const on = [], g = new GroupClient('ABC234', { id: 'member-0001' }, { ...handlers(), sharing: (x) => on.push(x) });
+    const told = (sharing) => last().receive({ t: 'state', now: 0, members: [{ id: 'other-0002', sharing: !sharing }, { id: 'member-0001', sharing }] });
+    last().open();
+    g.setSharing(true);
+    told(false);                                  // from before the group heard us
+    expect([g.sharing, on]).toEqual([true, []]);
+    told(true); told(false);
+    expect([g.sharing, on]).toEqual([false, [false]]);
+    const sent = last().sent.length;
+    g.sendPos({ x: 1, y: 2 });
+    expect(last().sent).toHaveLength(sent);       // nothing is said back: the other window already has
+    g.stop();
+  });
+
   it('a dropped connection says offline and tries again after 1, 2, 4 ... seconds, never waiting more than 15', () => {
     const h = handlers();
     const g = new GroupClient('ABC234', {}, h);

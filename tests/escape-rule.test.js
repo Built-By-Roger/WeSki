@@ -22,6 +22,10 @@ const UNSAFE = {
   'written to the page': ['export const f = (el, m) => { el.innerHTML = m.name; };', 'm.name'],
   'inserted into the page': ["export const f = (el, m) => el.insertAdjacentHTML('beforeend', m.name);", 'm.name'],
   'from another file that is not on the list': ["import { runName } from './rating.js'; const f = () => `<b>${runName()}</b>`;", 'runName()'],
+  'written under the name in brackets': ["export const f = (el, m) => { el['innerHTML'] = m.name; };", 'm.name'],
+  'kept deep in an object': ["export function f(m) { const o = { a: {} }; o.a.n = m.name; return `<b>${o.a.n}</b>`; }", 'o.a.n'],
+  'kept on a class': ["export class A { html = ''; set(m) { this.html = m.name; } draw() { return `<b>${this.html}</b>`; } }", 'this.html'],
+  'from a method of the class': ['export class A { lab(m) { return m.name; } draw(m) { return `<b>${this.lab(m)}</b>`; } }', 'this.lab(m)'],
   'marked without a reason': ['const f = (m) => `<b>${/* safe: */ m.name}</b>`;', 'm.name'],
   'in two variables that feed each other': ["export function f(m) { let a = '', b = ''; b = a; a = b + m.name; return `<i>${a}</i><b>${b}</b>`; }", 'a', 'b'],
 };
@@ -31,6 +35,7 @@ const SAFE = {
   'our own words': "const NAMES = { a: 'One' }; const f = (m) => `<b class=\"${m.on ? 'on' : ''}\">${NAMES[m.k]}</b>`;",
   'other checked HTML': "import { esc } from './safetext.js'; const row = (m) => `<li>${esc(m.name)}</li>`; const f = (l) => `<ul>${l.map(row).join('')}</ul>`;",
   'named in the settings': "import { levelName } from './rating.js'; const f = (ctx) => `<b>${levelName(1)}${ctx.back('x')}</b>`;",
+  'our own words kept on a class': "export class A { n = 0; word = 'One'; more() { this.n = 1; this.word = 'Two'; } say() { return 'x'; } draw() { return `<b>${this.n} ${this.word} ${this.say()}</b>`; } }",
   'marked with a reason': 'const f = (m) => `<b>${/* safe: drawn by us */ m.svg}</b>`;',
   'text that is not HTML': 'const f = (el, m) => { el.textContent = `Hi ${m.name}`; };',
 };

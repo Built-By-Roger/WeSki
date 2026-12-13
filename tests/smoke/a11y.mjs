@@ -6,6 +6,7 @@
 //  5. "Before you ski" and the legal viewer over it are named, hold the focus and make everything behind them inert.
 //  6. A pop-up is a named dialog that holds the focus; Escape closes it and puts the focus back.
 //  7. "Resume sharing" after opening the app again in a group: offered, announced, covers no button, asks location only then.
+//  8. the same on the way to the group's mountain, when the creator closes the group, and with the app open twice.
 // SHOT_DIR=<folder> keeps screenshots at 360 px and desktop width.
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
@@ -241,10 +242,83 @@ try {
     await open();
     await page.locator('#resume-bar').getByRole('button', { name: 'Not now' }).click();
     if (await bar.count()) fail('the offer stayed after "Not now"');
+    // the ski day in the group is being recorded: it needs location, which this tap may ask for
+    if (!(await page.evaluate(() => window.gpsAsked))) fail('after "Not now" the ski day is tracked without ever asking for location');
     await open();
     if (await bar.count()) fail('the offer came back after "Not now"');
     await page.context().close();
   }
+
+  // 8. a group whose server remembers the choice: the trip to its mountain, a group closed by its creator, two windows (#323)
+  const groupPage = async (p, resort) => {
+    const g = { on: false, sent: [], sockets: new Set(), away: false };
+    const say = () => { for (const ws of g.sockets) ws.send(JSON.stringify({ t: 'state', now: Date.now(), resort, members: [{ id: ws.member, name: 'Ann', sharing: g.on }], closures: [] })); };
+    g.serve = (pg, own = []) => pg.routeWebSocket(/\/api\/groups\/ABC234\/ws/, (ws) => {
+      if (g.away === pg) { ws.close(); return; }
+      ws.onMessage((m) => {
+        const msg = JSON.parse(m);
+        g.sent.push(msg); own.push(msg);
+        if (msg.t === 'hello') { ws.member = msg.id; ws.of = pg; g.sockets.add(ws); }
+        if (msg.t === 'share') g.on = msg.on;
+        if (msg.t === 'leave') g.sockets.delete(ws); else if (msg.t === 'hello' || msg.t === 'share') say();
+      });
+    });
+    await g.serve(p);
+    await p.context().addInitScript(() => {
+      localStorage.setItem('weski:contribAsked', 'true');
+      localStorage.setItem('weski:crumbsOn', 'true');
+      if (!localStorage.getItem('weski:group')) localStorage.setItem('weski:group', JSON.stringify({ code: 'ABC234', sharing: true, resort: 'jay-peak' }));
+      window.gpsAsked = 0;
+      navigator.geolocation.watchPosition = () => ++window.gpsAsked;
+    });
+    return g;
+  };
+  const shown = (p, what, ms = 60000) => until(p, what, () => !document.querySelector('#resume-bar').classList.contains('hidden'), null, ms);
+  const pill = (p) => p.evaluate(() => document.querySelector('#group-pill').textContent);
+
+  page = await newPage(390, 844, true);
+  const trip = await groupPage(page, 'stowe');
+  // only Jay Peak's map is here for sure: the other mountain gets its files
+  await page.route('**/data/stowe/**', async (route) => route.fulfill({ response: await route.fetch({ url: route.request().url().replace('/stowe/', '/jay-peak/') }) }));
+  await page.goto(ORIGIN);
+  // clicked in the page: the handler in newPage closes a pop-up that a Playwright click finds open
+  await until(page, 'the offer to go to the group\'s mountain', () => !!document.querySelector('#modal:not(.hidden) [data-act="go-group-mtn"]'), null, 60000);
+  trip.sent.length = 0;
+  await page.evaluate(() => document.querySelector('[data-act="go-group-mtn"]').click());
+  await until(page, 'the group on its own mountain', () => window.skiwithme.place.id === 'stowe' && !!window.skiwithme.group?.state, null, 90000);
+  await page.waitForTimeout(500);
+  if (trip.sent.some((m) => m.t === 'share' && m.on)) fail('going to the group\'s mountain turned sharing on without "Resume sharing"');
+  if (await page.evaluate(() => window.gpsAsked)) fail('going to the group\'s mountain asked for location before "Resume sharing" was tapped');
+  if (!(await page.locator('#resume-bar:not(.hidden)').count())) fail('the offer to resume sharing was lost on the way to the group\'s mountain');
+  for (const ws of trip.sockets) ws.send(JSON.stringify({ t: 'closed' }));
+  await until(page, 'the closed group to go', () => !window.skiwithme.group && !!window.skiwithme.crumbRec, null, 10000);
+  if (await page.evaluate(() => window.gpsAsked)) fail('the creator closing the group made the app ask for location');
+  await page.context().close();
+
+  page = await newPage(390, 844, true);
+  const two = await groupPage(page, 'jay-peak'), first = [];
+  await two.serve(page, first);
+  await page.goto(ORIGIN);
+  await shown(page, 'the offer in the first window');
+  await page.getByRole('button', { name: 'Resume sharing' }).click();
+  if (!(await pill(page)).includes('sharing')) fail(`first window, sharing: the pill says "${await pill(page)}"`);
+  const other = await page.context().newPage();
+  await two.serve(other);
+  await other.goto(ORIGIN);
+  await shown(other, 'the offer in the second window');
+  await shown(page, 'the first window to notice that sharing is off', 10000);
+  if ((await pill(page)).includes('sharing')) fail(`sharing went off in the second window, the first still says "${await pill(page)}"`);
+  // the first window loses its connection while the choice changes: coming back, it must not switch sharing on again
+  await page.evaluate(() => document.querySelector('[data-act="resume-sharing"]').click());
+  await until(other, 'the second window to notice that sharing is on', () => document.querySelector('#group-pill').textContent.includes('sharing'), null, 10000);
+  two.away = page;
+  for (const ws of two.sockets) if (ws.of === page) { two.sockets.delete(ws); await ws.close(); }
+  await other.evaluate(() => { document.querySelector('[data-act="group"], #group-pill').click(); });
+  await other.locator('#f-share').evaluate((el) => el.click());
+  first.length = 0; two.away = false;
+  for (let i = 0; i < 200 && !first.some((m) => m.t === 'share'); i++) await page.waitForTimeout(100);
+  if (first.find((m) => m.t === 'share')?.on !== false) fail('a window that was offline switched sharing on again after it was paused in the other one');
+  await page.context().close();
 
   // desktop width picture
   if (KEEP_SHOTS) {

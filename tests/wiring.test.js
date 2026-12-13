@@ -60,6 +60,7 @@ describe('main.js is wired to the tested modules', () => {
     expect(main).toContain('startCrumbs(resumeOffered())');
     expect(part('function startSession(')).toContain("ensureLocation(kind==='group'&&resumeOffered())");
     expect(part('async function recoverSession(')).toContain('ensureLocation(resumeOffered())');
+    expect(part('async function endSession(')).toContain('if(!leaving)startCrumbs(quiet);');
     expect(part('function ensureLocation(')).toMatch(/if\(quiet\)\{S\.loc\.startIfAllowed\(\);return;\}/);
   });
   it('free forecast: the chosen mountain is passed on (src/forecast/ui.js)', () => {

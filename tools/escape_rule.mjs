@@ -3,7 +3,14 @@
 // in this file, a number, true/false, or something through a helper that escapes? It follows variables, small functions
 // and lists within the file. Anything else needs esc(), or a note on the spot saying why it is safe:
 //   `<b>${/* safe: whole HTML from sheetMap() */ html}</b>`
-// It cannot see into other files: what is imported is trusted only if eslint.config.js names it.
+// It cannot see into other files: what is imported is trusted only if eslint.config.js names it. It also misses:
+// - a list or object filled other than by push(), unshift() or =: with Object.assign(), under a second name for it, by a
+//   function it is handed to, or (a class's own fields) from outside the class
+// - HTML written by other means: Object.assign(el, { innerHTML }), document.write(), or text without a tag handed to a
+//   function that writes it
+// - a "length" or "size" that is not a number
+// - a wrong name in the trusted list, a wrong "safe:" note, and a local function called esc or t that does not escape
+// - link addresses (javascript:) and CSS, where escaping is not enough
 const TAG = /<[a-z!/]/i;
 const SINKS = new Set(['innerHTML', 'outerHTML', 'srcdoc']);
 const NUMBER_PROPS = new Set(['length', 'size']);
@@ -12,7 +19,7 @@ const NUMBER_METHODS = new Set(['toFixed', 'getTime', 'getFullYear', 'toLocaleTi
 const LIST_CALLBACKS = new Set(['map', 'flatMap', 'filter', 'find', 'forEach', 'some', 'every', 'sort', 'findIndex']);
 const ADDERS = new Set(['push', 'unshift']);
 const isFunction = (n) => !!n && /Function/.test(n.type);
-const nameOf = (m) => (m.computed ? null : m.property.name);
+const nameOf = (m) => (!m.computed ? m.property.name : m.property.type === 'Literal' ? String(m.property.value) : null);
 
 export default {
   meta: {
@@ -78,12 +85,34 @@ export default {
       if (def.type !== 'Variable') return def.type === 'FunctionName';
       return v.references.every((r) => {
         if (r.isWrite()) return safe(r.writeExpr);
-        // a list or object filled in afterwards: list.push(x), object[key] = x
-        const m = r.identifier.parent;
-        if (m.type !== 'MemberExpression' || m.object !== r.identifier) return true;
-        if (m.parent.type === 'AssignmentExpression' && m.parent.left === m) return safe(m.parent.right);
-        return !(ADDERS.has(nameOf(m)) && m.parent.type === 'CallExpression') || m.parent.arguments.every(safe);
+        return safeFill(r.identifier);
       });
+    }
+    /** A list or object filled in afterwards: list.push(x), object[key] = x, object.a.b = x. */
+    function safeFill(n) {
+      let m = n;
+      while (m.parent.type === 'MemberExpression' && m.parent.object === m) m = m.parent;
+      if (m === n) return true;
+      if (m.parent.type === 'AssignmentExpression' && m.parent.left === m) return safe(m.parent.right);
+      return !(ADDERS.has(nameOf(m)) && m.parent.type === 'CallExpression' && m.parent.callee === m) || m.parent.arguments.every(safe);
+    }
+    /** this.name in a class: every value the class gives it, and what it returns when it is a method. */
+    function safeField(n) {
+      let c = n;
+      while (c && c.type !== 'ClassBody') c = c.parent;
+      const name = nameOf(n), given = [];
+      const walk = (x) => {
+        if (!x || typeof x.type !== 'string') return;
+        if (x.type === 'PropertyDefinition' && x.value && nameOf({ computed: x.computed, property: x.key }) === name) given.push(safe(x.value));
+        if (x.type === 'MethodDefinition' && nameOf({ computed: x.computed, property: x.key }) === name) given.push(x.kind === 'set' || returnsSafe(x.value));
+        if (x.type === 'MemberExpression' && x.object.type === 'ThisExpression' && nameOf(x) === name) {
+          if (x.parent.type === 'AssignmentExpression' && x.parent.left === x) given.push(safe(x.parent.right));
+          else if (!safeFill(x)) given.push(false);
+        }
+        for (const k of code.visitorKeys[x.type] || []) for (const y of [x[k]].flat()) walk(y);
+      };
+      if (name) walk(c);
+      return given.length > 0 && given.every(Boolean);
     }
 
     function safeCall(n) {
@@ -103,13 +132,14 @@ export default {
       if (f.object.type === 'Identifier' && f.object.name === 'Array' && method === 'from') return n.arguments[1] ? returnsSafe1(n.arguments[1]) : args();
       if (method === 'map' || method === 'flatMap') return returnsSafe1(n.arguments[0]);
       if (method === 'filter' || method === 'find' || method === 'sort') return safe(f.object);
+      if (f.object.type === 'ThisExpression') return safeField(f);
       return safe(f.object) && args();
     }
     const returnsSafe1 = (f) => (isFunction(f) ? returnsSafe(f) : f.type === 'Identifier' && (NUMBER_CALLS.has(f.name) || f.name === 'esc' || trusted.has(f.name) || (!!functionOf(f) && returnsSafe(functionOf(f)))));
 
     function look(n) {
       switch (n.type) {
-        case 'Literal': case 'UnaryExpression': case 'UpdateExpression': case 'ThisExpression': return true;
+        case 'Literal': case 'UnaryExpression': case 'UpdateExpression': return true;
         case 'TemplateLiteral': return TAG.test(textOf(n)) || n.expressions.every(safe);   // one with tags is checked by itself
         case 'BinaryExpression': return n.operator !== '+' || (safe(n.left) && safe(n.right));
         case 'LogicalExpression': return safe(n.right) && (n.operator === '&&' || safe(n.left));
@@ -121,9 +151,9 @@ export default {
         case 'ArrayExpression': return n.elements.every((e) => !e || safe(e));
         case 'ObjectExpression': return n.properties.every((p) => safe(p.type === 'Property' ? p.value : p));
         case 'Identifier': return safeName(n);
-        case 'MemberExpression': return NUMBER_PROPS.has(nameOf(n)) || safe(n.object);
+        case 'MemberExpression': return NUMBER_PROPS.has(nameOf(n)) || (n.object.type === 'ThisExpression' ? safeField(n) : safe(n.object));
         case 'CallExpression': return safeCall(n);
-        default: return isFunction(n);
+        default: return isFunction(n) && returnsSafe(n);
       }
     }
     /** While a value that depends on itself is being worked out it counts as safe: the rest of it decides. A "safe" that

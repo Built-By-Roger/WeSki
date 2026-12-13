@@ -115,6 +115,7 @@ const S = {
   me: null,                 // {x, y, lat, lon, heading, acc, t}
   gpsMsg: '',
   group: null,              // {code, client, state, status}
+  joining: null,            // {code, sharing, resume} while flying to the group's mountain
   sharing: false,
   tracker: null, session: null,
   nav: null,                // {target, route, problem, lastCalc}
@@ -887,9 +888,10 @@ function offerGroupMountain(code, r) {
     <button class="btn" data-act="go-group-mtn" data-code="${esc(code)}" data-id="${esc(r.id)}">Go to ${esc(r.name)}</button><button class="btn alt" data-act="modal-cancel">Stay here</button></div>`);
 }
 async function goGroupMountain(code, id) {
+  const { sharing } = S, resume = resumeOffered();   // a paused group stays paused on the other mountain
   hideModal();
   await leaveResort(true);                       // saves the day so far, leaves the group here, back to the globe
-  if (globe) await travelToGroup(code, placeById(id));
+  if (globe) await travelToGroup(code, placeById(id), sharing, resume);
 }
 
 // ---------- join a group from the start screen: the code says which mountain, so go straight there
@@ -923,20 +925,20 @@ async function startJoinGo(btn) {
 }
 
 /** From the globe: fly to the group's mountain and join it there. */
-async function travelToGroup(code, r) {
+async function travelToGroup(code, r, sharing = true, resume = false) {
+  S.joining = { code, sharing, resume };
   hideStartPanel();
   $('#start').classList.add('focus');
   const card = $('#resort-card');
   card.innerHTML = `<p class="soon" style="text-align:center;margin:10px 0 14px">Joining group <b>${esc(code)}</b> at <b>${esc(r.name)}</b>…</p>`;
   card.classList.remove('hidden'); card.dataset.id = r.id;
   initMap(r.id).catch(() => {});
-  await globe.flyTo(r, 1.4);
-  await goSki(r.id, null, code);
+  try { await globe.flyTo(r, 1.4); await goSki(r.id, null, S.joining); } finally { S.joining = null; }
 }
 
 const skiHere = (btn) => goSki(btn.dataset.id, btn);
-/** Dive from the globe into a mountain; with `joinCode`, join that group once there. */
-async function goSki(id, btn, joinCode = null) {
+/** Dive from the globe into a mountain; with `join` ({code, sharing, resume}), join that group once there. */
+async function goSki(id, btn, join = null) {
   if (btn) { btn.disabled = true; btn.textContent = 'Loading the mountain…'; }
   openMapGate();                                // tapped before the globe arrived: build it now
   const r = placeById(id);
@@ -967,7 +969,8 @@ async function goSki(id, btn, joinCode = null) {
   await landing;
   document.body.classList.remove('flying');
   renderChrome();
-  if (joinCode && ageOk(async () => { await joinGroup(joinCode, true); openSheet('group'); })) { await joinGroup(joinCode, true); openSheet('group'); }
+  const arrive = async () => { await joinGroup(join.code, join.sharing, false, join.resume); openSheet('group'); };
+  if (join && ageOk(arrive)) await arrive();
 }
 
 /** Leave the mountain: climb away into the haze, then pull back from the ground to the spinning globe. */
@@ -1014,7 +1017,7 @@ async function leaveResort(save) {
     S.map.setFriends([]); S.map.setMeet(null);
   }
   await closeDay(S, save, {
-    end: () => endSession('Ski day saved.'),
+    end: () => endSession('Ski day saved.', { leaving: true }),
     discard: async () => {
       const id = S.session.id;
       S.session = null; S.tracker = null;
@@ -1467,7 +1470,8 @@ async function autosave() {
   try { await sessions.put({ ...S.session }); } catch (e) { console.warn('autosave failed', e); }
 }
 
-async function endSession(reason) {
+/** quiet: ask nothing about location. leaving: the mountain is being closed, so its tracks do not start again. */
+async function endSession(reason, { quiet = false, leaving = false } = {}) {
   if (!S.session) return null;
   const s = S.session;
   s.stats = stripStats(S.tracker.stats);
@@ -1479,7 +1483,7 @@ async function endSession(reason) {
   const worth = s.points.length >= 5 || s.routes.length;
   try { if (worth) await sessions.put(s); else await sessions.del(s.id); } catch (e) { toast('Could not save this session on the phone.'); return null; }
   S.historyLoaded = false;
-  if (S.crumbsOn) { loadHistory(); startCrumbs(); }
+  if (S.crumbsOn) { loadHistory(); if (!leaving) startCrumbs(quiet); }
   if (worth) toast(`${reason} ${s.stats.runCount === 1 ? t('Saved 1 run to History.') : t('Saved {0} runs to History.', s.stats.runCount)}`);
   renderChrome();
   return worth ? s : null;
@@ -1583,7 +1587,7 @@ function tracksCard() {
 function myId() { return S.group?.client?.id || S.profile.id; }
 
 /** Sharing was on when the app was last closed, and the person has not answered the offer to resume it yet. */
-function resumeOffered() { return !!prefs.get('group', null)?.resume; }
+function resumeOffered() { return !!(S.joining || prefs.get('group', null))?.resume; }
 
 async function joinGroup(code, sharing = false, silent = false, resume = false) {
   code = groupCode(code);
@@ -1591,8 +1595,20 @@ async function joinGroup(code, sharing = false, silent = false, resume = false) 
   if (S.group) S.group.client.stop();
   const g = (S.group = { code, state: null, status: 'connecting', client: null });
   S.sharing = sharing;
+  // the app open twice is one member: the choice made in the other window counts here too, without asking or saving
+  const follow = (on) => {
+    if (S.group !== g || on === S.sharing) return;
+    S.sharing = g.client.sharing = on;
+    if (on) { ensureLocation(true); wakeLock(); } else releaseWake();
+    renderChrome(); refreshGroupSheet();
+  };
   g.client = new GroupClient(code, S.profile, {
-    status: (st) => { g.status = st; renderChrome(); refreshGroupSheet(); },
+    status: (st) => {
+      const saved = prefs.get('group', null);
+      if (st === 'connecting' && g.client && saved?.code === code) follow(!!saved.sharing);   // before this window tells the group its own
+      g.status = st; renderChrome(); refreshGroupSheet();
+    },
+    sharing: follow,
     state: (st) => {
       const first = !g.state;
       g.state = st; g.skew = g.client.skew || 0;
@@ -1612,10 +1628,10 @@ async function joinGroup(code, sharing = false, silent = false, resume = false) 
     error: (m) => toast(t(m)),
     reported: () => toast(t('Thank you. We will look at your report.')),
     ended: (reason, message) => {
-      const was = S.group === g;
+      const was = S.group === g, quiet = resumeOffered();
       if (was) { S.group = null; S.sharing = false; prefs.set('group', null); S.map.setFriends([]); S.map.setMeet(null); }
       if (was && S.nav && ['friend', 'meet'].includes(S.nav.target.type)) endNav();
-      if (reason === 'closed') endSession('The group was closed.'); else if (reason === 'removed') endSession(t('The group creator removed you from this group.')); else if (reason !== 'left') toast(message || 'Could not join that group.');
+      if (reason === 'closed') endSession('The group was closed.', { quiet }); else if (reason === 'removed') endSession(t('The group creator removed you from this group.'), { quiet }); else if (reason !== 'left') toast(message || 'Could not join that group.');
       renderChrome();
       if (S.sheet === 'group') renderSheet();
     },
@@ -2056,7 +2072,7 @@ function renderChrome() {
     g.textContent = `${S.group.code} · ${n}${S.group.status === 'online' ? '' : ' · offline'}${S.sharing ? ' · sharing' : ''}`;
     g.className = 'pill' + (S.sharing && S.group.status === 'online' ? ' live' : '');
   } else g.className = 'pill hidden';
-  const offer = !!S.group && resumeOffered();
+  const offer = !!S.group && !S.sharing && resumeOffered();
   $('#resume-bar').classList.toggle('hidden', !offer);
   // spoken once the group has answered: the pill's "offline" and "online" just before would cut it off
   announcePills([gp, fp, g, offer && S.group.state && $('#resume-bar span')]);
@@ -3474,7 +3490,11 @@ async function onClick(e) {
       if (ok) then?.(); else ageRefused();
       break;
     }
-    case 'resume-sharing': case 'resume-later': $('#group-pill').focus(); setSharing(act === 'resume-sharing'); break;
+    case 'resume-sharing': case 'resume-later':
+      $('#group-pill').focus(); setSharing(act === 'resume-sharing');
+      // stats and tracks waited for this answer, whichever it is: they need location too
+      if (S.tracker || S.crumbRec) ensureLocation();
+      break;
     case 'update-reload': b.disabled = true; await reloadKeepingPlace(); break;
     case 'update-later': $('#update-bar')?.remove(); break;
     case 'up-plans': hideModal(); if (!$('#start').classList.contains('hidden')) $('#sheet').classList.add('over-start'); openSheet('pass', d.why); break;

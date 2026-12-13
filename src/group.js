@@ -24,7 +24,7 @@ function keepKey(code, me) {
 }
 
 export class GroupClient {
-  /** handlers: {state(s), status('connecting'|'online'|'offline'), error(msg, code), ended(reason)} */
+  /** handlers: {state(s), sharing(on), status('connecting'|'online'|'offline'), error(msg, code), ended(reason)} */
   constructor(code, profile, handlers, resort = null) {
     this.code = code.toUpperCase();
     this.resort = resort; // the mountain this phone is on, recorded by the server if the group has none yet
@@ -34,6 +34,7 @@ export class GroupClient {
     this.stopped = false;
     this.retry = 0;
     this.sharing = false;
+    this.agreed = false; // the group has shown our own choice back to us: a different one after that was made in another window
     this.lastPos = null;
     this.me = keys()[this.code] || null;
     this.connect();
@@ -55,7 +56,7 @@ export class GroupClient {
     this.ws = ws;
     ws.onopen = () => {
       this.retry = 0;
-      this.kept = false;
+      this.kept = this.agreed = false;
       this.send({ ...this.hello(), resort: this.resort });
       // The room keeps a member's last choice: say ours each time, then re-send the latest fix.
       this.send({ t: 'share', on: this.sharing });
@@ -70,6 +71,9 @@ export class GroupClient {
       if (m.t === 'state') {
         if (this.me && !this.kept) { this.kept = true; keepKey(this.code, this.me); }
         this.skew = Date.now() - m.now; // compare server timestamps against this phone's clock
+        const mine = m.members?.find((x) => x.id === this.id);
+        if (mine && !!mine.sharing === this.sharing) this.agreed = true;
+        else if (mine && this.agreed) { this.sharing = !!mine.sharing; this.h.sharing?.(this.sharing); }
         this.h.state?.(m);
       } else if (m.t === 'closed') this.end('closed');
       else if (m.t === 'reported') this.h.reported?.(m.id);
@@ -95,6 +99,7 @@ export class GroupClient {
 
   setSharing(on, clear = false) {
     this.sharing = on;
+    this.agreed = false;
     this.send({ t: 'share', on, clear });
   }
 
