@@ -1,0 +1,38 @@
+{
+ "id": "minowa",
+ "name": "箕輪スキー場, Minowa",
+ "region": "Fukushima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/322328454",
+ "include_ways": [
+  257209484,
+  257209485,
+  257209486
+ ],
+ "osm_bbox": [
+  140.2439,
+  37.6453,
+  140.2768,
+  37.6568
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "297b8601e096e0795464f5f0484405a6cbd1ae4d",
+  "cc": "JP",
+  "runs": 13,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1423",
+  "web": "https://www.inawashiro-minowa.com/"
+ },
+ "area_name": "箕輪スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

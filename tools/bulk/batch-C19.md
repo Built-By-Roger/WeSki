@@ -1,0 +1,36 @@
+| Resort | Region | Time (s) | Lifts (ours / OpenSkiMap) | Runs shown / named (OpenSkiMap runs) | Run pieces reachable | Ratings | Terrain | Gate | Why held / notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Ski centar "Ravna Planina", Pale, Ski Center "Ravna Planina" Pale, Ски центар Равна Планина, Пале (`centar-ravna-planina-pale-center-ravna-p`) | Republic of Srpska, BA | 29 | 3 / 3 | 26 / 6 (14) | 26 / 26 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Гірськолижний комплекс "Плай" (`resort-lviv`) | Lviv, UA | 30 | 3 / 3 | 17 / 0 (16) | 17 / 17 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Røros Alpinsenter Hummelfjell (`rros-alpinsenter-hummelfjell`) | Innlandet, Norway | 43 | 3 / 3 | 12 / 0 (13) | 13 / 13 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Rainbow (`rainbow`) | Tasman Region, New Zealand | 29 | 5 / 5 | 11 / 8 (10) | 11 / 11 | OpenStreetMap, not checked | 30 m | hold | 1 dead-end runs; 1 runs climb more than 12 m; ratings not checked against the resort; 30 m terrain |
+| 大鰐温泉スキー場 国際エリア, Owani Onsen Ski Resort International Area (`owani-onsen-international`) | Aomori Prefecture, Japan | 86 | 3 / 3 | 13 / 0 (13) | 13 / 13 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Nalovardo (`nalovardo`) | Vasterbotten County, Sweden | 41 | 3 / 3 | 21 / 17 (13) | 21 / 21 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| みやぎ蔵王スキー場 すみかわスノーパーク, Miyagi Zao Sumikawasu Snow Park (`miyagi-zao-sumikawasu-snow-park`) | Miyagi Prefecture, Japan | 56 | 3 / 3 | 13 / 9 (13) | 13 / 13 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| 箕輪スキー場, Minowa (`minowa`) | Fukushima Prefecture, Japan | 39 | 3 / 3 | 13 / 11 (13) | 13 / 13 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Kolašin 1600 (`kolasin-1600`) | Kolasin, ME | 33 | 2 / 2 | 25 / 17 (20) | 25 / 25 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| 大同万龙白登山国际滑雪场 (`resort-shanxi`) | Shanxi, China | 26 | 3 / 3 | 15 / 1 (15) | 15 / 15 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Stafdalur (`stafdalur`) | Austurland, IS | 35 | 3 / 3 | 13 / 0 (12) | 13 / 13 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| 美林谷滑雪场 (`resort-inner-mongolia-c92b9a`) | Inner Mongolia, China | 33 | 3 / 3 | 13 / 0 (12) | 8 / 13 | OpenStreetMap, not checked | 30 m | hold | lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift; ratings not checked against the resort; 30 m terrain |
+| Ski Malenovice (`malenovice`) | Moravian-Silesian, Czechia | 32 | 3 / 3 | 12 / 6 (12) | 12 / 12 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Elatohori (`elatohori`) | Central Macedonia, GR | 30 | 3 / 3 | 14 / 1 (12) | 14 / 14 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Dalirnir tveir (`dalirnir-tveir`) | Westfjords, IS | 39 | 3 / 3 | 14 / 1 (12) | 14 / 14 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| あだたら高原スキー場, Adatara Kogen (`adatara-kogen`) | Fukushima Prefecture, Japan | 34 | 3 / 3 | 12 / 6 (12) | 12 / 12 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+| Suomutunturi (`suomutunturi`) | Lapland, Finland | 40 | 4 / 4 | 13 / 11 (13) | 13 / 13 | OpenStreetMap, not checked | 30 m | hold | lifts not joined to the rest of the map (isolated by rule): ; ratings not checked against the resort; 30 m terrain |
+| Konaklı Kayak Merkezi (`konakl-kayak-merkezi`) | Erzurum, TR | 25 | 4 / 4 | 15 / 0 (15) | 11 / 15 | OpenStreetMap, not checked | 30 m | hold | only 11 of 15 run pieces reachable from a lift; 4 runs no lift reaches; ratings not checked against the resort; 30 m terrain |
+| Valdelén (`valdelen`) | Santa Cruz, Argentina | 26 | 3 / 3 | 11 / 0 (11) | 11 / 11 | OpenStreetMap, not checked | 30 m | publish | isolated by rule: Poma de atras; ratings not checked against the resort; 30 m terrain |
+| Ozolkalns (`ozolkalns`) | Amatas, LV | 34 | 8 / 8 | 9 / 5 (10) | 6 / 9 | OpenStreetMap, not checked | 30 m | hold | 41% of the run length has no rating in OpenStreetMap; isolated by rule: Surface lift, Lift, Surface lift, Surface lift, Surface lift, Surface lift, Surface lift, Surface lift; ratings not checked against the resort; 30 m terrain |
+| Новинки (Novinki) (`novinki`) | Nizhny Novgorod, RU | 31 | 4 / 4 | 11 / 10 (10) | 11 / 11 | OpenStreetMap, not checked | 30 m | publish | isolated by rule: Surface lift, Surface lift, Surface lift; ratings not checked against the resort; 30 m terrain |
+| Agnasbacken (`agnasbacken`) | Vasterbotten County, Sweden | 36 | 3 / 3 | 14 / 14 (11) | 14 / 14 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Harghita Ski (`harghita`) | Harghita, RO | 28 | 3 / 3 | 13 / 6 (13) | 13 / 13 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Divisadero (Formerly Cerro El Fraile) (`divisadero-formerly-cerro-el-fraile`) | De Aisen, Chile | 28 | 2 / 2 | 15 / 10 (15) | 15 / 15 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain; 1 runs raised by the steepness check |
+| Troodos (`troodos`) | Limassol, CY | 30 | 4 / 4 | 26 / 7 (21) | 18 / 26 | OpenStreetMap, not checked | 30 m | hold | 2 lift ends cut off: Hera Lift (North Face II) (base): not reachable: no way back; Hera Lift (North Face II) (top): not reachable: no way back; 26% of the run length has no rating in OpenStreetMap; lift ends: 2 outside the network, 0 with no run; isolated by rule: Zeus Chairlift; ratings not checked |
+| Tromsø Alpinpark (`troms-alpinpark`) | Troms og Finnmark, Norway | 43 | 3 / 3 | 9 / 4 (10) | 9 / 9 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Tottis Vigla (`tottis-vigla`) | West Macedonia, GR | 29 | 3 / 3 | 10 / 0 (10) | 10 / 10 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Tiffindell (`tiffindell`) | Eastern Cape, ZA | 25 | 6 / 6 | 17 / 4 (11) | 17 / 17 | OpenStreetMap, not checked | 30 m | publish | ratings not checked against the resort; 30 m terrain |
+| Kirpichiki (Кирпичики) (`kirpichiki`) | Kamchatka, RU | 31 | 3 / 3 | 10 / 0 (10) | 9 / 10 | OpenStreetMap, not checked | 30 m | publish | isolated by rule: Surface lift, Surface lift, Surface lift; ratings not checked against the resort; 30 m terrain |
+| 八幡平リゾート, Hachimantai Resort Shimokura Ski area (`hachimantai-shimokura`) | Iwate Prefecture, Japan | 55 | 3 / 3 | 14 / 0 (10) | 14 / 14 | OpenStreetMap, not checked | 1 m | publish | ratings not checked against the resort |
+
+## Questions for the owner
+
+- None. Held for the gate's reasons: rainbow, resort-inner-mongolia-c92b9a, suomutunturi, konakl-kayak-merkezi, ozolkalns, troodos.

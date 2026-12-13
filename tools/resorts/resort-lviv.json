@@ -1,0 +1,38 @@
+{
+ "id": "resort-lviv",
+ "name": "Гірськолижний комплекс \"Плай\"",
+ "region": "Lviv, UA",
+ "tz": "Europe/Kyiv",
+ "auto": true,
+ "area_osm": "way/193063318",
+ "include_ways": [
+  190556473,
+  193063523,
+  668483850
+ ],
+ "osm_bbox": [
+  23.2769,
+  48.8941,
+  23.3061,
+  48.9066
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "255c2d03d5913e4c6d07d8a6c42fb069c75e5908",
+  "cc": "UA",
+  "runs": 16,
+  "lifts": 3,
+  "rated": 0.938,
+  "skimap": "14595",
+  "web": "https://plaj.at.ua/"
+ },
+ "area_name": "Гірськолижний комплекс \"Плай\"",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "novinki",
+ "name": "Новинки (Novinki)",
+ "region": "Nizhny Novgorod, RU",
+ "tz": "Europe/Moscow",
+ "auto": true,
+ "include_ways": [
+  97284743,
+  97284744,
+  97284746,
+  675107060
+ ],
+ "osm_bbox": [
+  43.8337,
+  56.1933,
+  43.8519,
+  56.2023
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "9d373b0c67f92517c3a117ba744118dca1e4e32f",
+  "cc": "RU",
+  "runs": 10,
+  "lifts": 4,
+  "rated": 0.9,
+  "skimap": "6116",
+  "web": "https://www.novinki-nn.ru/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

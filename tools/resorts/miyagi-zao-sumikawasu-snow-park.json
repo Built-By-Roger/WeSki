@@ -1,0 +1,38 @@
+{
+ "id": "miyagi-zao-sumikawasu-snow-park",
+ "name": "みやぎ蔵王スキー場 すみかわスノーパーク, Miyagi Zao Sumikawasu Snow Park",
+ "region": "Miyagi Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/482033651",
+ "include_ways": [
+  482033633,
+  482033634,
+  482033635
+ ],
+ "osm_bbox": [
+  140.4702,
+  38.1211,
+  140.5006,
+  38.139
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "366e911e8bc8299d17e87f2469a7752544fe55cb",
+  "cc": "JP",
+  "runs": 13,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1371",
+  "web": "http://www.zao-sumikawa.jp/"
+ },
+ "area_name": "みやぎ蔵王スキー場 すみかわスノーパーク",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

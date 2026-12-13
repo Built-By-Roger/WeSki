@@ -29,6 +29,11 @@
   "runs": 83,
   "lifts": 7
  },
+ "adatara-kogen": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 3
+ },
  "adelboden-lenk": {
   "made": "2026-12-13",
   "runs": 63,
@@ -43,6 +48,11 @@
   "made": "2026-11-25",
   "runs": 37,
   "lifts": 20
+ },
+ "agnasbacken": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 3
  },
  "aizu-kogen-daikura": {
   "made": "2026-12-13",
@@ -694,6 +704,11 @@
   "runs": 46,
   "lifts": 7
  },
+ "centar-ravna-planina-pale-center-ravna-p": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 3
+ },
  "center-kopaonik": {
   "made": "2026-12-13",
   "runs": 45,
@@ -894,6 +909,11 @@
   "runs": 20,
   "lifts": 6
  },
+ "dalirnir-tveir": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 3
+ },
  "de-du-mont-bellevue": {
   "made": "2026-12-13",
   "runs": 1,
@@ -938,6 +958,11 @@
   "made": "2026-12-13",
   "runs": 30,
   "lifts": 10
+ },
+ "divisadero-formerly-cerro-el-fraile": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 2
  },
  "dodge-ridge": {
   "made": "2026-11-25",
@@ -998,6 +1023,11 @@
   "made": "2026-12-13",
   "runs": 13,
   "lifts": 5
+ },
+ "elatohori": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 3
  },
  "eldora": {
   "made": "2026-11-25",
@@ -1239,6 +1269,11 @@
   "runs": 10,
   "lifts": 11
  },
+ "hachimantai-shimokura": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "hafjell": {
   "made": "2026-12-13",
   "runs": 24,
@@ -1277,6 +1312,11 @@
  "hallingskarvet-skisenter": {
   "made": "2026-12-13",
   "runs": 0,
+  "lifts": 3
+ },
+ "harghita": {
+  "made": "2026-12-13",
+  "runs": 6,
   "lifts": 3
  },
  "harpefossen-skisenter": {
@@ -1674,6 +1714,11 @@
   "runs": 24,
   "lifts": 10
  },
+ "kirpichiki": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "kissing-bridge": {
   "made": "2026-12-13",
   "runs": 35,
@@ -1703,6 +1748,11 @@
   "made": "2026-12-13",
   "runs": 22,
   "lifts": 17
+ },
+ "kolasin-1600": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 2
  },
  "kongsberg": {
   "made": "2026-12-13",
@@ -1974,6 +2024,11 @@
   "runs": 13,
   "lifts": 8
  },
+ "malenovice": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 3
+ },
  "malino-brdo": {
   "made": "2026-12-13",
   "runs": 7,
@@ -2074,6 +2129,11 @@
   "runs": 5,
   "lifts": 2
  },
+ "minowa": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 3
+ },
  "misery-mountain-hill": {
   "made": "2026-12-13",
   "runs": 30,
@@ -2083,6 +2143,11 @@
   "made": "2026-11-25",
   "runs": 59,
   "lifts": 7
+ },
+ "miyagi-zao-sumikawasu-snow-park": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 3
  },
  "mizuho-highland": {
   "made": "2026-12-13",
@@ -2439,6 +2504,11 @@
   "runs": 70,
   "lifts": 6
  },
+ "nalovardo": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 3
+ },
  "nanshan": {
   "made": "2026-12-13",
   "runs": 24,
@@ -2503,6 +2573,11 @@
   "made": "2026-12-13",
   "runs": 17,
   "lifts": 5
+ },
+ "novinki": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 4
  },
  "nozawa-onsen": {
   "made": "2026-12-13",
@@ -2583,6 +2658,11 @@
   "made": "2026-12-13",
   "runs": 18,
   "lifts": 7
+ },
+ "owani-onsen-international": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "owl-s-head": {
   "made": "2026-12-13",
@@ -2899,6 +2979,11 @@
   "runs": 10,
   "lifts": 7
  },
+ "resort-lviv": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "resort-murmansk": {
   "made": "2026-12-13",
   "runs": 27,
@@ -2908,6 +2993,11 @@
   "made": "2026-12-13",
   "runs": 12,
   "lifts": 7
+ },
+ "resort-shanxi": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 3
  },
  "resort-xinjiang-uyghur-6230ab": {
   "made": "2026-12-13",
@@ -2958,6 +3048,11 @@
   "made": "2026-12-13",
   "runs": 21,
   "lifts": 4
+ },
+ "rros-alpinsenter-hummelfjell": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "rukatunturi-ruka": {
   "made": "2026-12-13",
@@ -3459,6 +3554,11 @@
   "runs": 0,
   "lifts": 6
  },
+ "stafdalur": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "steamboat": {
   "made": "2026-11-25",
   "runs": 195,
@@ -3709,6 +3809,11 @@
   "runs": 16,
   "lifts": 6
  },
+ "tiffindell": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 6
+ },
  "tignes-val-disere": {
   "made": "2026-11-25",
   "runs": 182,
@@ -3754,6 +3859,11 @@
   "runs": 29,
   "lifts": 7
  },
+ "tottis-vigla": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "touristique-du-massif-du-sud": {
   "made": "2026-12-13",
   "runs": 27,
@@ -3778,6 +3888,11 @@
   "made": "2026-12-13",
   "runs": 27,
   "lifts": 9
+ },
+ "troms-alpinpark": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 3
  },
  "trysil": {
   "made": "2026-12-13",
@@ -3838,6 +3953,11 @@
   "made": "2026-12-13",
   "runs": 6,
   "lifts": 7
+ },
+ "valdelen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "valdres-alpinsenter": {
   "made": "2026-12-13",

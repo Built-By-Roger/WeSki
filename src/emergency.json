@@ -650,6 +650,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "adatara-kogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "adelboden-lenk": {
    "country": "CH",
    "checked": "2026-12-13"
@@ -661,6 +665,10 @@
   "afton-alps": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "agnasbacken": {
+   "country": "SE",
+   "checked": "2026-12-13"
   },
   "aizu-kogen-daikura": {
    "country": "JP",
@@ -1285,6 +1293,10 @@
    "source": "https://catamountski.com/winter/the-mountain/uphill",
    "checked": "2026-11-23"
   },
+  "centar-ravna-planina-pale-center-ravna-p": {
+   "country": "BA",
+   "checked": "2026-12-13"
+  },
   "center-kopaonik": {
    "country": "RS",
    "checked": "2026-12-13"
@@ -1466,6 +1478,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "dalirnir-tveir": {
+   "country": "IS",
+   "checked": "2026-12-13"
+  },
   "de-du-mont-bellevue": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1504,6 +1520,10 @@
   },
   "diedamskopf": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "divisadero-formerly-cerro-el-fraile": {
+   "country": "CL",
    "checked": "2026-12-13"
   },
   "dodge-ridge": {
@@ -1552,6 +1572,10 @@
   },
   "edsasdalen": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "elatohori": {
+   "country": "GR",
    "checked": "2026-12-13"
   },
   "eldora": {
@@ -1767,6 +1791,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "hachimantai-shimokura": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "hafjell": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -1797,6 +1825,10 @@
   },
   "hallingskarvet-skisenter": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "harghita": {
+   "country": "RO",
    "checked": "2026-12-13"
   },
   "harpefossen-skisenter": {
@@ -2156,6 +2188,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "kirpichiki": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "kissing-bridge": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2178,6 +2214,10 @@
   },
   "klovsjo-storhogna": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "kolasin-1600": {
+   "country": "ME",
    "checked": "2026-12-13"
   },
   "kongsberg": {
@@ -2428,6 +2468,10 @@
    "country": "LI",
    "checked": "2026-12-13"
   },
+  "malenovice": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "malino-brdo": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -2516,6 +2560,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "minowa": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "misery-mountain-hill": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2523,6 +2571,10 @@
   "mission-ridge": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "miyagi-zao-sumikawasu-snow-park": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "mizuho-highland": {
    "country": "JP",
@@ -2855,6 +2907,10 @@
    "note": "resort Emergency Line page: dial 1 (403) 591-7777 Ext. 7238 for ski patrol; found by web search (page not opened from the container)",
    "checked": "2026-11-24"
   },
+  "nalovardo": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "nanshan": {
    "country": "CN",
    "checked": "2026-12-13"
@@ -2909,6 +2965,10 @@
   },
   "norway-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "novinki": {
+   "country": "RU",
    "checked": "2026-12-13"
   },
   "nozawa-onsen": {
@@ -2978,6 +3038,10 @@
   },
   "ovronnaz": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "owani-onsen-international": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "owl-s-head": {
@@ -3276,12 +3340,20 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "resort-lviv": {
+   "country": "UA",
+   "checked": "2026-12-13"
+  },
   "resort-murmansk": {
    "country": "RU",
    "checked": "2026-12-13"
   },
   "resort-nizhny-novgorod": {
    "country": "RU",
+   "checked": "2026-12-13"
+  },
+  "resort-shanxi": {
+   "country": "CN",
    "checked": "2026-12-13"
   },
   "resort-xinjiang-uyghur-6230ab": {
@@ -3330,6 +3402,10 @@
   },
   "royal-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "rros-alpinsenter-hummelfjell": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "rukatunturi-ruka": {
@@ -3779,6 +3855,10 @@
    "country": "PL",
    "checked": "2026-12-13"
   },
+  "stafdalur": {
+   "country": "IS",
+   "checked": "2026-12-13"
+  },
   "steamboat": {
    "country": "US",
    "phone": "970-871-5911",
@@ -4019,6 +4099,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "tiffindell": {
+   "country": "ZA",
+   "checked": "2026-12-13"
+  },
   "tignes-val-disere": {
    "country": "FR",
    "phone": "+33 4 79 06 02 10",
@@ -4067,6 +4151,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "tottis-vigla": {
+   "country": "GR",
+   "checked": "2026-12-13"
+  },
   "touristique-du-massif-du-sud": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -4085,6 +4173,10 @@
   },
   "trollhaugen": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "troms-alpinpark": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "trysil": {
@@ -4141,6 +4233,10 @@
   },
   "valcianska-dolina": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "valdelen": {
+   "country": "AR",
    "checked": "2026-12-13"
   },
   "valdres-alpinsenter": {

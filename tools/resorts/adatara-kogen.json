@@ -1,0 +1,38 @@
+{
+ "id": "adatara-kogen",
+ "name": "あだたら高原スキー場, Adatara Kogen",
+ "region": "Fukushima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/319798776",
+ "include_ways": [
+  319806450,
+  319806455,
+  319806456
+ ],
+ "osm_bbox": [
+  140.3054,
+  37.6162,
+  140.3296,
+  37.6277
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "f630bc9725be6e5b8b8cd52db5e80be67ae5c120",
+  "cc": "JP",
+  "runs": 12,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1407",
+  "web": "http://www.adatara-resort.com/ski/"
+ },
+ "area_name": "あだたら高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
