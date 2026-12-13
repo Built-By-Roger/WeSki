@@ -1,0 +1,41 @@
+{
+ "id": "stacja-narciarska-mae-ciche",
+ "name": "Stacja narciarska Małe Ciche",
+ "region": "Lesser Poland Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "way/1469454995",
+ "include_ways": [
+  177396056,
+  253073406,
+  253073407,
+  329435032,
+  329437968,
+  1245854905
+ ],
+ "osm_bbox": [
+  20.0701,
+  49.299,
+  20.0971,
+  49.3104
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "7257f42e3bbd34521697ad3f33c9b35471b6a247",
+  "cc": "PL",
+  "runs": 11,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "12596",
+  "web": "https://maleciche.com/"
+ },
+ "area_name": "Stacja narciarska Małe Ciche",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

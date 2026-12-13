@@ -1,0 +1,40 @@
+{
+ "id": "mizuho-highland",
+ "name": "瑞穂ハイランド, Mizuho Highland",
+ "region": "Hiroshima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1208477331",
+ "include_ways": [
+  451884726,
+  451884727,
+  451884728,
+  451884729,
+  451884739
+ ],
+ "osm_bbox": [
+  132.3785,
+  34.7775,
+  132.4039,
+  34.8182
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "b1d1105afb185343eef3b73ac1fa23c48257f1fa",
+  "cc": "JP",
+  "runs": 13,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1764",
+  "web": "https://www.mizuhohighland.com/"
+ },
+ "area_name": "瑞穂ハイランド",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

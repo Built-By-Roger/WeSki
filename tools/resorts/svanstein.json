@@ -1,0 +1,36 @@
+{
+ "id": "svanstein",
+ "name": "Svanstein",
+ "region": "Norrbotten, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "include_ways": [
+  261125231,
+  261125232,
+  261125544,
+  850435210
+ ],
+ "osm_bbox": [
+  23.774,
+  66.6444,
+  23.8091,
+  66.6614
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c45e8500c5b4785e15e33e7747bcb993b90c9d71",
+  "cc": "SE",
+  "runs": 20,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "14083",
+  "web": "https://www.facebook.com/svansteinskise/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
