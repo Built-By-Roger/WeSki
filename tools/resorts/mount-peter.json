@@ -1,0 +1,44 @@
+{
+ "id": "mount-peter",
+ "name": "Mount Peter",
+ "region": "New York, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/910582532",
+ "include_ways": [
+  256599376,
+  256599377,
+  256599380,
+  910570202,
+  910570203,
+  910570204
+ ],
+ "osm_bbox": [
+  -74.3006,
+  41.2411,
+  -74.2871,
+  41.2522
+ ],
+ "openskimap": {
+  "id": "21e8d78976e4deca5e1dd1b65d361bafe03b3312",
+  "cc": "US",
+  "runs": 17,
+  "lifts": 6,
+  "rated": 0.941,
+  "skimap": "307",
+  "web": "https://www.mtpeter.com/"
+ },
+ "area_name": "Mount Peter",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tubing Carpet"
+ ],
+ "isolated_notes": {
+  "Tubing Carpet": "rule: tubing or sledding lift"
+ }
+}

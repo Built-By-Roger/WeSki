@@ -1,0 +1,39 @@
+{
+ "id": "campgaw-mountain",
+ "name": "Campgaw Mountain",
+ "region": "New Jersey, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/39834766",
+ "include_ways": [
+  80572857,
+  80572858,
+  256627893,
+  256627895,
+  693551542,
+  693551543,
+  693551544
+ ],
+ "osm_bbox": [
+  -74.2047,
+  41.0549,
+  -74.1903,
+  41.0647
+ ],
+ "openskimap": {
+  "id": "d18f425faeb966fb9058e4b67c11a90d96830ecd",
+  "cc": "US",
+  "runs": 13,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "340",
+  "web": "https://www.skicampgaw.com/"
+ },
+ "area_name": "Campgaw Mountain Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
