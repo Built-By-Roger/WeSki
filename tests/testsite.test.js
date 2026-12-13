@@ -45,6 +45,14 @@ const asked = (f) => f.mock.calls.map((c) => String(c[0]?.url || c[0]));
 afterEach(() => vi.unstubAllGlobals());
 
 describe('the test site\'s settings', () => {
+  it('photos, app icons and Forecast data are packed with it, and the Worker still answers every request (#433)', () => {
+    expect(site.assets).toEqual({ directory: '.build/site', binding: 'ASSETS', run_worker_first: true });
+    const pack = readFileSync('tools/preview/deploy.mjs', 'utf8');
+    expect(pack).toContain("const out = 'tools/preview/.build';");
+    expect(pack).toContain("files.filter((p) => /^(photos|forecast|icons)\\//.test(relative('dist', p)))");
+    expect(pack).toMatch(/for \(const p of big\) \{\n {2}const to = join\(out, 'site', relative\('dist', p\)\);\n.*\n {2}copyFileSync\(p, to\);/);
+  });
+
   it('its stores are its own, not the live app\'s', () => {
     expect(site.name).not.toBe(live.name);
     for (const b of site.durable_objects.bindings) {

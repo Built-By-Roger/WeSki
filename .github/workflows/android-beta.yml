@@ -16,7 +16,7 @@ permissions:
   contents: read
 concurrency:
   group: skiwithme-android-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}   # a hand run on a tag must not stop that release's build
 jobs:
   build:
     # not for a pre-release, nor for a release whose tag is not a version

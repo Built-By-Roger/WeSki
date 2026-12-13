@@ -46,7 +46,8 @@ reaches the live site, the live site changes only when an owner publishes a rele
 ## iPhone app (TestFlight)
 
 - Every published release also uploads a new TestFlight build (about 11-15 minutes, the "iPhone beta" workflow). Merges do
-  not. For a build in between: Actions → iPhone beta → Run workflow, on `main`.
+  not. For a build in between: Actions → iPhone beta → Run workflow, on `main`. Do not
+  build from an old tag: the build gets a higher number, so testers would get the old code as the newest build.
 - Internal testers get the new build in TestFlight with no Apple review.
 - Once Apple finishes processing, the workflow's second job (`ios-beta/testflight_distribute.py`) adds the build to the
   `dev` tester group by itself and, for an outside-testers group, sets "What to Test" and sends it for beta review.
@@ -96,7 +97,8 @@ waiting for the other. A session may prepare one, but publishes only when an own
 4. Leave **"Set as a pre-release" unticked**: a pre-release does not go live.
 5. Press **Publish release**. Nothing starts while it is only saved as a draft.
 
-**Version numbers** start with a small `v`: without it the tests run but nothing goes live. The first is `v1.0.0`. An
+**Version numbers** start with a small `v`. Without it the tests run but nothing goes live; with a capital `V` the live
+job starts and GitHub refuses it. The first is `v1.0.0`. An
 ordinary release raises the middle number (`v1.1.0`, `v1.2.0`), an urgent fix the last (`v1.1.1`). Never use a number twice.
 The version in the App Store and Google Play is separate and is still set in the apps' own files.
 
@@ -106,7 +108,7 @@ The version in the App Store and Google Play is separate and is still set in the
 **Check afterwards:**
 
 1. Actions → Deploy → the run with the release's name is green, and its job "live" is too. If a test failed, the live site
-   still has the old version.
+   still has the old version. If it failed by chance (a slow download, say), press "Re-run failed jobs" on that run.
 2. Open https://skiwithme.builtbyroger.app, close it and open it again, and look at what changed.
 3. "iPhone beta" and "Android beta" are green. They run on their own: one can fail while the website is fine.
 
@@ -116,7 +118,8 @@ The version in the App Store and Google Play is separate and is still set in the
 - A new mountain shows on the live site from the first release after its merge, even when its map files are already in the
   live storage. A new map of a mountain that is already live (the Map Studio's Publish, or `maps_r2.mjs push`) is live at
   once, with no release.
-- Ticked "pre-release" by mistake? Actions → Deploy → Run workflow → choose that tag. The same for the two phone workflows.
+- Ticked "pre-release" by mistake? Actions → Deploy → Run workflow → choose that tag. The same for the two phone workflows,
+  but a hand run never sends the Android app to Google Play: only a published release does.
 
 ## Urgent fixes
 
@@ -128,7 +131,8 @@ with the last number raised (`v1.1.0` → `v1.1.1`).
 
 1. Start the branch from the last release, not from `main`: `git fetch --tags && git switch -c claude/<issue>-urgent v1.1.0`.
 2. Fix it, push, and open a pull request into `main`, so the checks run. The test site cannot show this branch: it only takes
-   branches that hold the newest `main`.
+   branches that hold the newest `main`. If the fix conflicts with `main`, the pull request's checks do not start: carry on,
+   the release's own tests still cover what goes live, and the conflict is solved in step 4.
 3. Draft a release as above with the tag `v1.1.1`, but set the **target to this branch**. Publish it. The Deploy workflow runs
    all the tests on it first.
 4. Bring `main` into the branch (after publishing, not before) and merge the pull request. Without this step the next release
@@ -139,6 +143,9 @@ with the last number raised (`v1.1.0` → `v1.1.1`).
 Actions → Deploy → **Run workflow** → under "Use workflow from" open **Tags** and choose the earlier release → Run workflow.
 It runs the tests on that code and puts it live (the test site and the phone apps stay as they are). Then fix the fault on
 `main` and publish a new, higher release.
+
+**Never press "Re-run" on a Deploy run from before this change (#433, December 2026).** It uses the old rules and puts that old
+code live. GitHub offers the button for about 30 days.
 
 - **Only the app and the server code go back.** Accounts, groups, passes and other stored data stay as they are, and so do the
   map files (the Map Studio's History puts back a map).
@@ -207,10 +214,12 @@ On since 2026-12-13 (GitHub → Settings → Branches → the rule for `main`, #
   "Checks / worker-dry-run" and "Checks / smoke-test".
 - Admins can still override in an emergency. A new job in `checks.yml` must be added to the rule by hand, and a renamed
   one replaced there, or every pull request waits for a check that never comes.
+- Only the owners can create, move or delete a `v*` tag, and so publish a release (Settings → Rules → Rulesets → "Release
+  tags: owners only", #433).
 
 **The `production` environment (#324).** The secrets that can change the live site or sign the apps are in GitHub →
-Settings → Environments → `production`, which only gives them to runs on `main`. A job that needs one must say
-`environment: production` (`tests/deploy-config.test.js` checks this). They are: `CLOUDFLARE_API_TOKEN`,
+Settings → Environments → `production`, which only gives them to runs on `main` and on `v*` tags (so that a release
+can go live, #433). A job that needs one must say `environment: production` (`tests/deploy-config.test.js` checks this). They are: `CLOUDFLARE_API_TOKEN`,
 `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`,
 `IOS_CERTIFICATE_BASE64`, `IOS_CERTIFICATE_PASSWORD`, `IOS_PROFILE_BASE64`, `ASC_API_KEY_BASE64`, `STUDIO_GITHUB_TOKEN`
 and `USAGE_SECRET`; `PLAY_SERVICE_ACCOUNT_JSON` joins them once it exists. They were moved there on 2026-12-13 and the
@@ -235,7 +244,6 @@ A green run does not prove every secret. After replacing one, check:
   without `STUDIO_GITHUB_TOKEN`.
 
 `CLOUDFLARE_R2_READ_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` stay repository secrets, because pull-request checks need them.
-The environment also accepts `v*` tags, so that a release can go live (#433).
 
 ## For Claude sessions
 
