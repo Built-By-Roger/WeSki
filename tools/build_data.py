@@ -1202,6 +1202,17 @@ def drop_duplicates(trails, ways, elev, on_list=lambda n: None, separate=(), sha
             tl = tol if t.get("traced") else tight
             other = [k for k in kept if key and k["name"] and _dkey(k["name"]) != key
                      and frozenset((key, _dkey(k["name"]))) not in sep and k["_line"].distance(a) < tl]
+            # an outline and a line of one glade or bowl: "Arthur's Choice" and "Arthur's Choice Glades" (one name is
+            # the other plus Glades / Area / Bowl). They lie on each other (OpenStreetMap draws the outline around the
+            # line), so allow the wider `GLADE_PAIR_M` that the doubled-run check uses
+            gk = _gkey(t["name"]) if t["name"] else None
+            if gk:
+                pair = [k for k in kept if k["name"] and _dkey(k["name"]) != key and _gkey(k["name"]) == gk
+                        and frozenset((key, _dkey(k["name"]))) not in sep and k["_line"].distance(a) < GLADE_PAIR_M]
+                if pair:
+                    cv = cover(a, pair, GLADE_PAIR_M)
+                    if sum(cv) / len(cv) >= 0.75:
+                        other, tl = pair, GLADE_PAIR_M
             if other:
                 cov = cover(a, other, tl)
                 f = sum(cov) / len(cov)
@@ -1302,6 +1313,16 @@ def _densify(pts, step=10.0):
         for k in range(1, n + 1):
             out.append((a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n))
     return out
+
+
+GLADE_PAIR_M = 18.0
+
+
+def _gkey(name):
+    """A run's name without a trailing Glades / Glade / Area / Bowl, so a glade's outline and its line match
+    ("Arthur's Choice" and "Arthur's Choice Glades"); None when nothing is left to strip."""
+    base = re.sub(r"(?:\s+(?:glades?|area|bowl))+\s*$", "", (name or "").strip(), flags=re.I)
+    return _dkey(base) if base and base != (name or "").strip() else _dkey(name)
 
 
 def _nkey(name):
