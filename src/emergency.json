@@ -836,6 +836,10 @@
    "source": "https://skimap.org/skimaps/view/45907",
    "checked": "2026-11-24"
   },
+  "arolla": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "arosa-lenzerheide": {
    "country": "CH",
    "checked": "2026-12-13"
@@ -905,6 +909,10 @@
    "checked": "2026-12-13"
   },
   "bardonecchia": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "bardonecchia-jafferau": {
    "country": "IT",
    "checked": "2026-12-13"
   },
@@ -1136,6 +1144,10 @@
   },
   "borgafjallbackarna": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "bormio": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "borovets": {
@@ -1441,6 +1453,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "chamois": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "champorcher": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -1539,6 +1555,10 @@
   },
   "corralco": {
    "country": "CL",
+   "checked": "2026-12-13"
+  },
+  "corvatsch-furtschellas": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "courchevel-meribel": {
@@ -1991,6 +2011,10 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "grusch-danusa": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "gstaad-saanen-rougemont": {
    "country": "CH",
    "checked": "2026-12-13"
@@ -2401,6 +2425,10 @@
   },
   "katashina-ogna-hotaka-snow": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "katschberg-aineck": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "kaunertaler-gletscher": {
@@ -3339,6 +3367,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "nassfeld-mokrine": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "nax-mont-noble": {
    "country": "CH",
    "checked": "2026-12-13"
@@ -3474,6 +3506,10 @@
   },
   "orcieres-merlette": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "ordino-arcalis": {
+   "country": "AD",
    "checked": "2026-12-13"
   },
   "osa": {
@@ -3916,6 +3952,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "rinerhorn": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "rldal-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -4171,6 +4211,10 @@
   },
   "showdown": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "shuttleberg-flachauwinkl-kleinarl": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "shymbulak": {
@@ -5026,6 +5070,10 @@
    "label": "Waterville Valley Ski Patrol",
    "source": "https://www.waterville.com/contact-ski-patrol",
    "checked": "2026-11-23"
+  },
+  "weisee-gletscherwelt": {
+   "country": "AT",
+   "checked": "2026-12-13"
   },
   "welch-village": {
    "country": "US",

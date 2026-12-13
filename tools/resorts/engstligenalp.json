@@ -51,5 +51,6 @@
   "Kleinskilift": "rule: not joined to the rest of the lifts on the map",
   "Ponylift": "rule: not joined to the rest of the lifts on the map",
   "Unter dem Birg-Engstligenalp": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Unter dem Birg-Engstligenalp, Globi Luftseilbahn"
 }

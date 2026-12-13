@@ -244,6 +244,11 @@
   "runs": 51,
   "lifts": 8
  },
+ "arolla": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 6
+ },
  "arosa-lenzerheide": {
   "made": "2026-12-13",
   "runs": 146,
@@ -318,6 +323,11 @@
   "made": "2026-12-13",
   "runs": 30,
   "lifts": 15
+ },
+ "bardonecchia-jafferau": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 5
  },
  "base-chunkurchak": {
   "made": "2026-12-13",
@@ -568,6 +578,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 3
+ },
+ "bormio": {
+  "made": "2026-12-13",
+  "runs": 42,
+  "lifts": 14
  },
  "borovets": {
   "made": "2026-12-13",
@@ -889,6 +904,11 @@
   "runs": 10,
   "lifts": 9
  },
+ "chamois": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 7
+ },
  "champorcher": {
   "made": "2026-12-13",
   "runs": 19,
@@ -1008,6 +1028,11 @@
   "made": "2026-12-13",
   "runs": 33,
   "lifts": 8
+ },
+ "corvatsch-furtschellas": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 15
  },
  "courchevel-meribel": {
   "made": "2026-11-25",
@@ -1519,6 +1544,11 @@
   "runs": 10,
   "lifts": 6
  },
+ "grusch-danusa": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 9
+ },
  "gstaad-saanen-rougemont": {
   "made": "2026-12-13",
   "runs": 11,
@@ -1998,6 +2028,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 4
+ },
+ "katschberg-aineck": {
+  "made": "2026-12-13",
+  "runs": 37,
+  "lifts": 18
  },
  "kaunertaler-gletscher": {
   "made": "2026-12-13",
@@ -3044,6 +3079,11 @@
   "runs": 0,
   "lifts": 6
  },
+ "nassfeld-mokrine": {
+  "made": "2026-12-13",
+  "runs": 48,
+  "lifts": 28
+ },
  "nax-mont-noble": {
   "made": "2026-12-13",
   "runs": 8,
@@ -3203,6 +3243,11 @@
   "made": "2026-12-13",
   "runs": 41,
   "lifts": 26
+ },
+ "ordino-arcalis": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 11
  },
  "osa": {
   "made": "2026-12-13",
@@ -3694,6 +3739,11 @@
   "runs": 15,
   "lifts": 6
  },
+ "rinerhorn": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 7
+ },
  "rldal-skisenter": {
   "made": "2026-12-13",
   "runs": 1,
@@ -3998,6 +4048,11 @@
   "made": "2026-12-13",
   "runs": 34,
   "lifts": 4
+ },
+ "shuttleberg-flachauwinkl-kleinarl": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 9
  },
  "shymbulak": {
   "made": "2026-12-13",
@@ -4933,6 +4988,11 @@
   "made": "2026-11-25",
   "runs": 67,
   "lifts": 10
+ },
+ "weisee-gletscherwelt": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 9
  },
  "welch-village": {
   "made": "2026-11-25",

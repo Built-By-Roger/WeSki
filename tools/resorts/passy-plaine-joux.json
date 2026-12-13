@@ -44,5 +44,6 @@
  ],
  "isolated_notes": {
   "Arc en ciel": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "4 dead-end runs; lifts not joined to the rest of the map (isolated by rule): "
 }

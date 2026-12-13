@@ -41,5 +41,6 @@
  ],
  "isolated_notes": {
   "Lac": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "only 1 of 18 run pieces reachable from a lift; 2 runs no lift reaches"
 }
