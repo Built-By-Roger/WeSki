@@ -1,0 +1,42 @@
+{
+ "id": "pelvoux-vallouise",
+ "name": "Pelvoux-Vallouise",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/1254211640",
+ "include_ways": [
+  46961751,
+  98116812,
+  98116815,
+  98116816,
+  98116817,
+  257257172,
+  660456208
+ ],
+ "osm_bbox": [
+  6.4548,
+  44.8525,
+  6.4917,
+  44.8704
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "e6785badc6edee0517405a996973fe5020974cda",
+  "cc": "FR",
+  "runs": 36,
+  "lifts": 7,
+  "rated": 0.972,
+  "skimap": "686",
+  "web": "https://www.ski-pelvoux.com/"
+ },
+ "area_name": "Pelvoux-Vallouise",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

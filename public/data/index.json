@@ -885,7 +885,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1333,7 +1333,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1637,6 +1637,28 @@
   "ext": [
    6594,
    5586
+  ]
+ },
+ {
+  "id": "bergeralm",
+  "name": "Bergeralm",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.06031,
+  "lon": 11.44309,
+  "baseLat": 47.08684,
+  "baseLon": 11.45974,
+  "top": 2177,
+  "base": 1070,
+  "trails": 20,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 447845,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2422,
+   4410
   ]
  },
  {
@@ -2291,7 +2313,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2746,6 +2768,28 @@
   ]
  },
  {
+  "id": "brixen-plose-plose-di-bressanone-brixen",
+  "name": "Brixen Plose - Plose di Bressanone, Brixen Plose, Plose di Bressanone",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.69237,
+  "lon": 11.74723,
+  "baseLat": 46.69814,
+  "baseLon": 11.68296,
+  "top": 2502,
+  "base": 1061,
+  "trails": 21,
+  "lifts": 8,
+  "zones": true,
+  "bytes": 782849,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6076,
+   3556
+  ]
+ },
+ {
   "id": "bromley-mountain-bromley-mountain",
   "name": "Bromley Mountain",
   "region": "Vermont, USA",
@@ -3035,7 +3079,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3056,7 +3100,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3641,6 +3685,49 @@
   "ext": [
    4578,
    4214
+  ]
+ },
+ {
+  "id": "chaillol-chalhol",
+  "name": "Chaillol, Chalh\u00f2l",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.69834,
+  "lon": 6.15363,
+  "baseLat": 44.68786,
+  "baseLon": 6.1574,
+  "top": 1930,
+  "base": 1548,
+  "trails": 10,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 391897,
+  "checked": false,
+  "ext": [
+   2590,
+   2688
+  ]
+ },
+ {
+  "id": "champorcher",
+  "name": "Champorcher",
+  "region": "Valle D'Aosta, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.60323,
+  "lon": 7.56596,
+  "baseLat": 45.621,
+  "baseLon": 7.60587,
+  "top": 2492,
+  "base": 1447,
+  "trails": 19,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 447040,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4074,
+   3136
   ]
  },
  {
@@ -5053,6 +5140,27 @@
   ]
  },
  {
+  "id": "espace-cambre-d-aze",
+  "name": "Espace Cambre d'Aze",
+  "region": "Pyr\u00e9n\u00e9es-Orientales, France",
+  "tz": "Europe/Paris",
+  "lat": 42.46155,
+  "lon": 2.11505,
+  "baseLat": 42.48461,
+  "baseLon": 2.11941,
+  "top": 2377,
+  "base": 1631,
+  "trails": 25,
+  "lifts": 15,
+  "zones": false,
+  "bytes": 580831,
+  "checked": false,
+  "ext": [
+   2800,
+   3668
+  ]
+ },
+ {
   "id": "espace-diamant",
   "name": "Espace Diamant",
   "region": "Savoie, France",
@@ -6030,11 +6138,33 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
    2450
+  ]
+ },
+ {
+  "id": "gressoney-saint-jean",
+  "name": "Gressoney-Saint-Jean",
+  "region": "Valle D'Aosta, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.74824,
+  "lon": 7.82524,
+  "baseLat": 45.76084,
+  "baseLon": 7.83405,
+  "top": 2042,
+  "base": 1365,
+  "trails": 11,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 304279,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2016,
+   3010
   ]
  },
  {
@@ -6308,7 +6438,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -6716,7 +6846,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -7666,6 +7796,27 @@
   ]
  },
  {
+  "id": "jeizinen",
+  "name": "Jeizinen",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.34616,
+  "lon": 7.71981,
+  "baseLat": 46.31553,
+  "baseLon": 7.73929,
+  "top": 2189,
+  "base": 634,
+  "trails": 4,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 593127,
+  "checked": false,
+  "ext": [
+   2450,
+   4368
+  ]
+ },
+ {
   "id": "jeunesse-kurikoma",
   "name": "\u30b8\u30e5\u30cd\u30b9\u6817\u99d2\u30b9\u30ad\u30fc\u5834, Jeunesse Kurikoma",
   "region": "Akita Prefecture, Japan",
@@ -7855,6 +8006,27 @@
   "ext": [
    2422,
    2576
+  ]
+ },
+ {
+  "id": "kandersteg",
+  "name": "Kandersteg",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.50324,
+  "lon": 7.70133,
+  "baseLat": 46.49758,
+  "baseLon": 7.68276,
+  "top": 1719,
+  "base": 1198,
+  "trails": 0,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 314382,
+  "checked": false,
+  "ext": [
+   3290,
+   2030
   ]
  },
  {
@@ -8830,6 +9002,27 @@
   ]
  },
  {
+  "id": "la-forclaz",
+  "name": "La Forclaz",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.09322,
+  "lon": 7.53368,
+  "baseLat": 46.09157,
+  "baseLon": 7.51658,
+  "top": 2204,
+  "base": 1695,
+  "trails": 7,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 259392,
+  "checked": false,
+  "ext": [
+   2240,
+   1904
+  ]
+ },
+ {
   "id": "la-molina",
   "name": "La Molina",
   "region": "Barcelona, Spain",
@@ -9044,6 +9237,28 @@
   ]
  },
  {
+  "id": "lagazuoi-5-torri",
+  "name": "Lagazuoi - 5 Torri",
+  "region": "Belluno, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.52764,
+  "lon": 12.00898,
+  "baseLat": 46.51936,
+  "baseLon": 12.0708,
+  "top": 2715,
+  "base": 1732,
+  "trails": 17,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 1282896,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   8602,
+   9112
+  ]
+ },
+ {
   "id": "lake-louise",
   "name": "Lake Louise",
   "region": "Alberta, Canada",
@@ -9171,6 +9386,27 @@
   "ext": [
    1932,
    1568
+  ]
+ },
+ {
+  "id": "le-chazelet",
+  "name": "Le Chazelet",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 45.0512,
+  "lon": 6.26894,
+  "baseLat": 45.05658,
+  "baseLon": 6.28034,
+  "top": 2159,
+  "base": 1734,
+  "trails": 11,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 266957,
+  "checked": false,
+  "ext": [
+   3024,
+   2506
   ]
  },
  {
@@ -9487,6 +9723,27 @@
   "ext": [
    3808,
    4396
+  ]
+ },
+ {
+  "id": "les-marecottes",
+  "name": "Les Marecottes",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.12351,
+  "lon": 6.98175,
+  "baseLat": 46.11124,
+  "baseLon": 7.00646,
+  "top": 2196,
+  "base": 1118,
+  "trails": 8,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 408926,
+  "checked": false,
+  "ext": [
+   3052,
+   2618
   ]
  },
  {
@@ -11102,7 +11359,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -12329,6 +12586,27 @@
   ]
  },
  {
+  "id": "nax-mont-noble",
+  "name": "Nax - Mont Noble",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.20656,
+  "lon": 7.4908,
+  "baseLat": 46.2253,
+  "baseLon": 7.46225,
+  "top": 2637,
+  "base": 1508,
+  "trails": 8,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 530644,
+  "checked": false,
+  "ext": [
+   4410,
+   3752
+  ]
+ },
+ {
   "id": "nesfjellet-alpinsenter",
   "name": "Nesfjellet Alpinsenter",
   "region": "Viken, Norway",
@@ -12370,6 +12648,49 @@
   "ext": [
    3514,
    4340
+  ]
+ },
+ {
+  "id": "new-greenpia-tsunan",
+  "name": "\u30cb\u30e5\u30fc\u30fb\u30b0\u30ea\u30fc\u30f3\u30d4\u30a2, New Greenpia Tsunan",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.94474,
+  "lon": 138.6865,
+  "baseLat": 36.96135,
+  "baseLon": 138.68656,
+  "top": 961,
+  "base": 657,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 202550,
+  "checked": false,
+  "ext": [
+   1680,
+   2856
+  ]
+ },
+ {
+  "id": "niederau-wildschonau",
+  "name": "Niederau (Wildsch\u00f6nau)",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.43175,
+  "lon": 12.08239,
+  "baseLat": 47.44751,
+  "baseLon": 12.09242,
+  "top": 1562,
+  "base": 843,
+  "trails": 10,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 632584,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3780,
+   3010
   ]
  },
  {
@@ -12776,6 +13097,27 @@
   "ext": [
    2100,
    2254
+  ]
+ },
+ {
+  "id": "ojiro",
+  "name": "\u304a\u3058\u308d\u30b9\u30ad\u30fc\u5834, Ojiro",
+  "region": "Hyogo Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.46644,
+  "lon": 134.50677,
+  "baseLat": 35.45214,
+  "baseLon": 134.5311,
+  "top": 863,
+  "base": 254,
+  "trails": 6,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 307287,
+  "checked": false,
+  "ext": [
+   3150,
+   2590
   ]
  },
  {
@@ -13442,6 +13784,27 @@
   ]
  },
  {
+  "id": "pelvoux-vallouise",
+  "name": "Pelvoux-Vallouise",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.85765,
+  "lon": 6.45933,
+  "baseLat": 44.86495,
+  "baseLon": 6.48594,
+  "top": 2219,
+  "base": 1232,
+  "trails": 20,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 382352,
+  "checked": false,
+  "ext": [
+   3122,
+   2282
+  ]
+ },
+ {
   "id": "perfect-north-slopes",
   "name": "Perfect North Slopes",
   "region": "Indiana, USA",
@@ -13755,7 +14118,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -14122,6 +14485,27 @@
   "ext": [
    1344,
    1750
+  ]
+ },
+ {
+  "id": "queyras-arvieux",
+  "name": "Queyras - Arvieux",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.77752,
+  "lon": 6.75599,
+  "baseLat": 44.78194,
+  "baseLon": 6.73598,
+  "top": 2106,
+  "base": 1692,
+  "trails": 11,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 450883,
+  "checked": false,
+  "ext": [
+   3766,
+   2758
   ]
  },
  {
@@ -15192,6 +15576,27 @@
   ]
  },
  {
+  "id": "saas-almagell-furggstalden-heidbodme",
+  "name": "Saas-Almagell - Furggstalden/Heidbodme",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.08212,
+  "lon": 7.97544,
+  "baseLat": 46.09222,
+  "baseLon": 7.95796,
+  "top": 2343,
+  "base": 1681,
+  "trails": 8,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 298306,
+  "checked": false,
+  "ext": [
+   2296,
+   2310
+  ]
+ },
+ {
   "id": "saas-fee",
   "name": "Saas Fee",
   "region": "Valais, Switzerland",
@@ -15210,6 +15615,27 @@
   "ext": [
    5026,
    8022
+  ]
+ },
+ {
+  "id": "saas-grund",
+  "name": "Saas Grund",
+  "region": "Valais, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.13974,
+  "lon": 7.99104,
+  "baseLat": 46.12812,
+  "baseLon": 7.93856,
+  "top": 3140,
+  "base": 1553,
+  "trails": 13,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 612524,
+  "checked": false,
+  "ext": [
+   5908,
+   3038
   ]
  },
  {
@@ -15680,6 +16106,27 @@
   ]
  },
  {
+  "id": "schwarzsee",
+  "name": "Schwarzsee",
+  "region": "Fribourg, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.65838,
+  "lon": 7.31511,
+  "baseLat": 46.66926,
+  "baseLon": 7.28824,
+  "top": 1748,
+  "base": 1049,
+  "trails": 10,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 338890,
+  "checked": false,
+  "ext": [
+   3066,
+   3402
+  ]
+ },
+ {
   "id": "schweitzer-mountain",
   "name": "Schweitzer Mountain",
   "region": "Idaho, USA",
@@ -15909,7 +16356,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -16104,6 +16551,27 @@
   "ext": [
    2380,
    2352
+  ]
+ },
+ {
+  "id": "shirakabako-royal-hill",
+  "name": "\u767d\u6a3a\u6e56\u30ed\u30a4\u30e4\u30eb\u30d2\u30eb\u30b9\u30ad\u30fc\u5834, Shirakabako Royal Hill",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.09263,
+  "lon": 138.24285,
+  "baseLat": 36.10192,
+  "baseLon": 138.23475,
+  "top": 1713,
+  "base": 1448,
+  "trails": 0,
+  "lifts": 3,
+  "zones": true,
+  "bytes": 228957,
+  "checked": false,
+  "ext": [
+   1848,
+   2016
   ]
  },
  {
@@ -17311,6 +17779,28 @@
   "ext": [
    3318,
    4396
+  ]
+ },
+ {
+  "id": "sollereck",
+  "name": "Skigebiet S\u00f6llereck",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.37856,
+  "lon": 10.24117,
+  "baseLat": 47.40024,
+  "baseLon": 10.24251,
+  "top": 1448,
+  "base": 986,
+  "trails": 12,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 359369,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2044,
+   3738
   ]
  },
  {
@@ -18858,6 +19348,27 @@
   ]
  },
  {
+  "id": "thollon-les-memises",
+  "name": "Thollon-les-M\u00e9mises",
+  "region": "Haute-Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 46.37182,
+  "lon": 6.74239,
+  "baseLat": 46.39044,
+  "baseLon": 6.7172,
+  "top": 1872,
+  "base": 1031,
+  "trails": 23,
+  "lifts": 16,
+  "zones": true,
+  "bytes": 492378,
+  "checked": false,
+  "ext": [
+   4508,
+   2898
+  ]
+ },
+ {
   "id": "thredbo",
   "name": "Thredbo",
   "region": "New South Wales, Australia",
@@ -20007,7 +20518,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
