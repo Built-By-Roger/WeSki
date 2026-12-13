@@ -788,8 +788,16 @@
    "country": "GR",
    "checked": "2026-12-13"
   },
+  "ankogel-mallnitz": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "annaboda-storstenshojde": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "antagnod": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "antelope-butte": {
@@ -1323,6 +1331,10 @@
    "source": "https://brundage.com/slope-safety/",
    "checked": "2026-11-23"
   },
+  "brunnalm-st-jakob": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "brunni-haggenegg": {
    "country": "CH",
    "checked": "2026-12-13"
@@ -1438,6 +1450,10 @@
   },
   "carezza": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "cari": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "cascade-mountain": {
@@ -1654,6 +1670,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "crevoux": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "crotched-mountain-ride": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1858,6 +1878,14 @@
    "country": "ES",
    "checked": "2026-12-13"
   },
+  "estacio-de-muntanya-vall-de-nuria": {
+   "country": "ES",
+   "checked": "2026-12-13"
+  },
+  "estacion-de-esqui-y-montana-de-sierra-ne": {
+   "country": "ES",
+   "checked": "2026-12-13"
+  },
   "estacion-esqui-antillanca": {
    "country": "CL",
    "checked": "2026-12-13"
@@ -1906,6 +1934,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "figura-praded": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "filzmoos-neuberg": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -1932,6 +1964,10 @@
   },
   "foret-blanche-vars-risoul": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "forni-di-sopra": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "fox-hill": {
@@ -2002,8 +2038,16 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "geikopf": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "geilo-viken-5acf20": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "gerlitzen-alpe": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "gerlosstein-hainzenberg": {
@@ -2078,6 +2122,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "grasgehren": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "great-divide": {
    "country": "US",
    "phone": "406-430-0100",
@@ -2099,6 +2147,10 @@
    "checked": "2026-12-13"
   },
   "groarltal-dorfgastein": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "groeck-speiereck": {
    "country": "AT",
    "checked": "2026-12-13"
   },
@@ -2483,6 +2535,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "jaunpass": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "javorinka": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -2748,6 +2804,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "la-berra": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "la-clusaz": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -2924,6 +2984,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "les-monts-d-olmes": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "les-orres": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -3021,6 +3085,10 @@
    "checked": "2026-11-23"
   },
   "macugnaga-belvedere": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "macugnaga-moro": {
    "country": "IT",
    "checked": "2026-12-13"
   },
@@ -3188,6 +3256,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "mitterdorf": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "miyagi-zao-shichikashuku": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -3299,6 +3371,10 @@
   },
   "montcalm": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "monte-bondone": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "montgenevre": {
@@ -3815,6 +3891,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "passo-stelvio-stilfserjoch": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "pats-peak": {
    "country": "US",
    "phone": "603-428-7911",
@@ -3868,6 +3948,10 @@
    "checked": "2026-12-13"
   },
   "piancavallo": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "piani-di-bobbio-valtorta-skiarea": {
    "country": "IT",
    "checked": "2026-12-13"
   },
@@ -4172,6 +4256,10 @@
    "source": "https://skimap.org/skimaps/view/39313",
    "checked": "2026-11-23"
   },
+  "riesneralm-donnersbachwald": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "rifflsee": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -4208,12 +4296,20 @@
    "country": "RU",
    "checked": "2026-12-13"
   },
+  "rosskopf": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "rosswald": {
    "country": "CH",
    "checked": "2026-12-13"
   },
   "rotarun": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "rothwald": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "roundhill-field": {
@@ -4373,6 +4469,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "schwarzenlifte-eschach": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "schwarzsee": {
    "country": "CH",
    "checked": "2026-12-13"
@@ -4380,6 +4480,14 @@
   "schweitzer-mountain": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "schwemmalm": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "scopello-alpe-di-mera": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "scuol-motta-naluns": {
    "country": "CH",
@@ -4618,6 +4726,10 @@
    "country": "AT",
    "checked": "2026-11-23"
   },
+  "skiwelt-schoneck": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "sky-tavern": {
    "country": "US",
    "checked": "2026-12-13"
@@ -4779,6 +4891,10 @@
    "checked": "2026-12-13"
   },
   "sonnenkopf": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "sonntag-stein": {
    "country": "AT",
    "checked": "2026-12-13"
   },
@@ -5339,12 +5455,20 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "verena-2000": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "veterans-memorial": {
    "country": "US",
    "checked": "2026-12-13"
   },
   "vicheres-bavon": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "victor-constant": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "vigo-di-fassa-ciampedie": {
@@ -5533,6 +5657,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "wiriehorn": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "wisp": {
    "country": "US",
    "phone": "240-488-4311",
@@ -5540,6 +5668,10 @@
    "label": "Wisp Ski Patrol",
    "source": "https://www.wispresort.com/safety_stats/",
    "checked": "2026-11-24"
+  },
+  "wispile-gstaad": {
+   "country": "CH",
+   "checked": "2026-12-13"
   },
   "wolf-creek": {
    "country": "US",
