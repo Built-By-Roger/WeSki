@@ -211,6 +211,27 @@
   ]
  },
  {
+  "id": "aizukogen-nango",
+  "name": "\u5357\u90f7\u30b9\u30ad\u30fc\u5834, Aizukogen Nango",
+  "region": "Fukushima Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 37.25624,
+  "lon": 139.56994,
+  "baseLat": 37.26641,
+  "baseLon": 139.54589,
+  "top": 996,
+  "base": 517,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 307452,
+  "checked": false,
+  "ext": [
+   3108,
+   2296
+  ]
+ },
+ {
   "id": "al-skisenter",
   "name": "\u00c5l skisenter",
   "region": "Viken, Norway",
@@ -2332,6 +2353,28 @@
   ]
  },
  {
+  "id": "bukowina",
+  "name": "\u0411\u0443\u043a\u043e\u0432\u0435\u043b\u044c, Bukowina",
+  "region": "Ivano-Frankivs'k, UA",
+  "tz": "Europe/Kyiv",
+  "lat": 48.36813,
+  "lon": 24.36914,
+  "baseLat": 48.35369,
+  "baseLon": 24.41635,
+  "top": 1371,
+  "base": 879,
+  "trails": 69,
+  "lifts": 27,
+  "zones": true,
+  "bytes": 1434311,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5278,
+   5306
+  ]
+ },
+ {
   "id": "burke",
   "name": "Burke Mountain",
   "region": "Vermont, USA",
@@ -2862,6 +2905,50 @@
   "ext": [
    2632,
    3248
+  ]
+ },
+ {
+  "id": "cerro-castor",
+  "name": "Cerro Castor",
+  "region": "Tierra del Fuego, Argentina",
+  "tz": "America/Argentina/Ushuaia",
+  "lat": -54.70453,
+  "lon": -68.00269,
+  "baseLat": -54.72293,
+  "baseLon": -68.0195,
+  "top": 987,
+  "base": 189,
+  "trails": 26,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 532140,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4186,
+   3122
+  ]
+ },
+ {
+  "id": "cerro-catedral",
+  "name": "Cerro Catedral",
+  "region": "Rio Negro, Argentina",
+  "tz": "America/Argentina/Salta",
+  "lat": -41.16948,
+  "lon": -71.48655,
+  "baseLat": -41.16445,
+  "baseLon": -71.44395,
+  "top": 2094,
+  "base": 1036,
+  "trails": 53,
+  "lifts": 33,
+  "zones": true,
+  "bytes": 926464,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4578,
+   4214
   ]
  },
  {
@@ -4227,6 +4314,28 @@
   ]
  },
  {
+  "id": "gautefall-skisenter",
+  "name": "Gautefall skisenter",
+  "region": "Vestfold og Telemark, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 59.05292,
+  "lon": 8.73271,
+  "baseLat": 59.06029,
+  "baseLon": 8.72413,
+  "top": 636,
+  "base": 457,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 297912,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1890,
+   1946
+  ]
+ },
+ {
   "id": "geilo-viken-5acf20",
   "name": "Geilo",
   "region": "Viken, Norway",
@@ -4309,6 +4418,28 @@
   "ext": [
    1484,
    1638
+  ]
+ },
+ {
+  "id": "glencoe-mountain",
+  "name": "Glencoe Mountain",
+  "region": "Highland, GB",
+  "tz": "Europe/London",
+  "lat": 56.61218,
+  "lon": -4.8497,
+  "baseLat": 56.63185,
+  "baseLon": -4.82834,
+  "top": 1080,
+  "base": 364,
+  "trails": 26,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 307749,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2716,
+   3108
   ]
  },
  {
@@ -4948,6 +5079,28 @@
   "ext": [
    3598,
    8092
+  ]
+ },
+ {
+  "id": "hochficht-bohmerwald",
+  "name": "Hochficht-B\u00f6hmerwald",
+  "region": "South Bohemian, Czechia",
+  "tz": "Europe/Vienna",
+  "lat": 48.73688,
+  "lon": 13.92061,
+  "baseLat": 48.73843,
+  "baseLon": 13.88585,
+  "top": 1334,
+  "base": 858,
+  "trails": 17,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 693247,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5712,
+   2968
   ]
  },
  {
@@ -6017,6 +6170,28 @@
   ]
  },
  {
+  "id": "kittelfjall",
+  "name": "Kittelfj\u00e4ll",
+  "region": "Vasterbotten County, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 65.25801,
+  "lon": 15.46929,
+  "baseLat": 65.25123,
+  "baseLon": 15.4991,
+  "top": 942,
+  "base": 538,
+  "trails": 32,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 415204,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3094,
+   2590
+  ]
+ },
+ {
   "id": "kitzski",
   "name": "Kitzb\u00fchel (KitzSki)",
   "region": "Tyrol, Austria",
@@ -6550,6 +6725,28 @@
   "ext": [
    3136,
    2450
+  ]
+ },
+ {
+  "id": "lecht-2090",
+  "name": "Lecht 2090",
+  "region": "Aberdeenshire, GB",
+  "tz": "Europe/London",
+  "lat": 57.20312,
+  "lon": -3.26369,
+  "baseLat": 57.20065,
+  "baseLon": -3.24872,
+  "top": 776,
+  "base": 633,
+  "trails": 0,
+  "lifts": 11,
+  "zones": true,
+  "bytes": 195208,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2226,
+   2030
   ]
  },
  {
@@ -7427,6 +7624,27 @@
   ]
  },
  {
+  "id": "minami-furano",
+  "name": "\u56fd\u8a2d\u5357\u3075\u3089\u306e\u30b9\u30ad\u30fc\u5834, Minami Furano",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.15813,
+  "lon": 142.54923,
+  "baseLat": 43.15956,
+  "baseLon": 142.55814,
+  "top": 600,
+  "base": 385,
+  "trails": 5,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 158008,
+  "checked": false,
+  "ext": [
+   1652,
+   1176
+  ]
+ },
+ {
   "id": "misery-mountain-hill",
   "name": "Misery Mountain Ski Hill",
   "region": "Alberta, Canada",
@@ -8057,6 +8275,28 @@
   "ext": [
    1456,
    1344
+  ]
+ },
+ {
+  "id": "mount-hutt",
+  "name": "Mount Hutt",
+  "region": "Canterbury Region, New Zealand",
+  "tz": "Pacific/Auckland",
+  "lat": -43.48456,
+  "lon": 171.53215,
+  "baseLat": -43.49927,
+  "baseLon": 171.53699,
+  "top": 2067,
+  "base": 1419,
+  "trails": 32,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 292751,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2702,
+   2618
   ]
  },
  {
@@ -8714,6 +8954,28 @@
   "ext": [
    5040,
    3962
+  ]
+ },
+ {
+  "id": "myrkdalen",
+  "name": "Myrkdalen",
+  "region": "Vestland, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 60.87753,
+  "lon": 6.46696,
+  "baseLat": 60.85778,
+  "baseLon": 6.49148,
+  "top": 1068,
+  "base": 459,
+  "trails": 20,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 613115,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3598,
+   4074
   ]
  },
  {
@@ -9888,6 +10150,28 @@
   ]
  },
  {
+  "id": "porters",
+  "name": "Porters",
+  "region": "Canterbury Region, New Zealand",
+  "tz": "Pacific/Auckland",
+  "lat": -43.27284,
+  "lon": 171.62334,
+  "baseLat": -43.27323,
+  "baseLon": 171.64249,
+  "top": 1944,
+  "base": 1315,
+  "trails": 20,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 248612,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2604,
+   2394
+  ]
+ },
+ {
   "id": "portillo",
   "name": "Portillo",
   "region": "De Valparaiso, Chile",
@@ -10316,6 +10600,28 @@
   ]
  },
  {
+  "id": "resort-hebei-aad9d1",
+  "name": "\u7fe0\u4e91\u5c71\u94f6\u6cb3\u6ed1\u96ea\u573a",
+  "region": "Hebei, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.99686,
+  "lon": 115.31635,
+  "baseLat": 40.99805,
+  "baseLon": 115.30192,
+  "top": 1633,
+  "base": 1333,
+  "trails": 10,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 198041,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2184,
+   1568
+  ]
+ },
+ {
   "id": "resort-murmansk",
   "name": "\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0412\u0443\u0434\u044a\u044f\u0432\u0440",
   "region": "Murmansk, RU",
@@ -10400,6 +10706,28 @@
   "ext": [
    3934,
    3500
+  ]
+ },
+ {
+  "id": "romme-alpin",
+  "name": "Romme Alpin",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 60.38293,
+  "lon": 15.42393,
+  "baseLat": 60.39186,
+  "baseLon": 15.38416,
+  "top": 408,
+  "base": 143,
+  "trails": 39,
+  "lifts": 17,
+  "zones": false,
+  "bytes": 516424,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3262,
+   2814
   ]
  },
  {
@@ -11165,6 +11493,28 @@
   "ext": [
    2828,
    2870
+  ]
+ },
+ {
+  "id": "shymbulak",
+  "name": "\u0428\u044b\u043c\u0431\u04b1\u043b\u0430\u049b, Shymbulak, \u0428\u044b\u043c\u0431\u0443\u043b\u0430\u043a",
+  "region": "Almaty, KZ",
+  "tz": "Asia/Almaty",
+  "lat": 43.11204,
+  "lon": 77.11062,
+  "baseLat": 43.16279,
+  "baseLon": 77.05153,
+  "top": 3210,
+  "base": 1630,
+  "trails": 13,
+  "lifts": 11,
+  "zones": true,
+  "bytes": 1145779,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6608,
+   6524
   ]
  },
  {
@@ -11958,6 +12308,28 @@
   ]
  },
  {
+  "id": "solnechnaya-dolina-sunny-valley",
+  "name": "\u0421\u043e\u043b\u043d\u0435\u0447\u043d\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430 (Solnechnaya Dolina, Sunny Valley)",
+  "region": "Chelyabinsk, RU",
+  "tz": "Asia/Yekaterinburg",
+  "lat": 55.05356,
+  "lon": 59.96526,
+  "baseLat": 55.0463,
+  "baseLon": 59.97439,
+  "top": 570,
+  "base": 345,
+  "trails": 11,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 319144,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2184,
+   2618
+  ]
+ },
+ {
   "id": "sommet-edelweiss",
   "name": "Sommet Edelweiss",
   "region": "Quebec, Canada",
@@ -12210,6 +12582,28 @@
   "ext": [
    3878,
    2982
+  ]
+ },
+ {
+  "id": "storlien",
+  "name": "Storlien",
+  "region": "Jamtland, Sweden",
+  "tz": "Europe/Oslo",
+  "lat": 63.3306,
+  "lon": 12.08664,
+  "baseLat": 63.32143,
+  "baseLon": 12.08462,
+  "top": 781,
+  "base": 590,
+  "trails": 23,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 331461,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2380,
+   2492
   ]
  },
  {
@@ -12654,6 +13048,28 @@
   "ext": [
    1288,
    1484
+  ]
+ },
+ {
+  "id": "szczyrk-mountain",
+  "name": "Szczyrk Mountain",
+  "region": "Silesian Voivodeship, Poland",
+  "tz": "Europe/Warsaw",
+  "lat": 49.68536,
+  "lon": 19.03063,
+  "baseLat": 49.69619,
+  "baseLon": 18.9917,
+  "top": 1244,
+  "base": 590,
+  "trails": 16,
+  "lifts": 11,
+  "zones": true,
+  "bytes": 883730,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5572,
+   3808
   ]
  },
  {
@@ -13655,6 +14071,27 @@
   "ext": [
    1974,
    2506
+  ]
+ },
+ {
+  "id": "washigatake",
+  "name": "\u9df2\u30f6\u5cb3\u30b9\u30ad\u30fc\u5834, Washigatake",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.94732,
+  "lon": 136.94304,
+  "baseLat": 35.9444,
+  "baseLon": 136.9196,
+  "top": 1347,
+  "base": 901,
+  "trails": 6,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 289894,
+  "checked": false,
+  "ext": [
+   3024,
+   1722
   ]
  },
  {
