@@ -1,0 +1,32 @@
+{
+ "id": "big-creek",
+ "name": "Big Creek",
+ "region": "Ohio, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "include_ways": [
+  256781571,
+  256781572
+ ],
+ "osm_bbox": [
+  -81.1891,
+  41.644,
+  -81.1801,
+  41.6512
+ ],
+ "openskimap": {
+  "id": "452080a5c18d95487f1b5e6042c16778298aac54",
+  "cc": "US",
+  "runs": 5,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "3269",
+  "web": "https://www.clevelandskiclub.com/about"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

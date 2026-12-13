@@ -1,0 +1,38 @@
+{
+ "id": "rossfeld",
+ "name": "Rossfeld",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "relation/3557915",
+ "include_ways": [
+  31520804,
+  31536782,
+  31544936,
+  31544986
+ ],
+ "osm_bbox": [
+  13.0485,
+  47.6208,
+  13.1085,
+  47.6576
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8394e228c6499b01b1159b31d00a9347ead9499e",
+  "cc": "DE",
+  "runs": 15,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "12760",
+  "web": "https://www.rossfeld.info/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "7 dead-end runs"
+}
