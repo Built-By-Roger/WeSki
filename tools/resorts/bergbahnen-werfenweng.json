@@ -1,0 +1,41 @@
+{
+ "id": "bergbahnen-werfenweng",
+ "name": "Bergbahnen Werfenweng",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/3569116",
+ "include_ways": [
+  37108997,
+  154888271,
+  154888273,
+  155017010,
+  155017011,
+  155017013,
+  155017014,
+  247041880
+ ],
+ "osm_bbox": [
+  13.2448,
+  47.4419,
+  13.3209,
+  47.4857
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "2fede7b59c44a1e3b56e9de3001562b9da83b757",
+  "cc": "AT",
+  "runs": 30,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "12314",
+  "web": "https://www.bergbahnen-werfenweng.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
