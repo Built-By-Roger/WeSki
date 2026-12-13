@@ -1,0 +1,37 @@
+{
+ "id": "touristique-du-massif-du-sud",
+ "name": "Station touristique du Massif du Sud",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/1561814599",
+ "include_ways": [
+  200643595,
+  200643596
+ ],
+ "osm_bbox": [
+  -70.5083,
+  46.6025,
+  -70.4671,
+  46.6256
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "7ac7509f0329dd89bb3912b2456e3178a52f2e8b",
+  "cc": "CA",
+  "runs": 34,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "95",
+  "web": "https://massifdusud.net/"
+ },
+ "area_name": "Station touristique du Massif du Sud",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

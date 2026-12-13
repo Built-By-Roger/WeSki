@@ -1,0 +1,37 @@
+{
+ "id": "le-valinouet",
+ "name": "Le Valinouet",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "include_ways": [
+  259805000,
+  260475258,
+  260475259,
+  260475261,
+  260475262
+ ],
+ "osm_bbox": [
+  -70.9218,
+  48.6347,
+  -70.8699,
+  48.6629
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "d07ab9fcb782b80a88c895a9aa3d8f1e803af18f",
+  "cc": "CA",
+  "runs": 28,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1066",
+  "web": "https://www.valinouet.qc.ca/"
+ },
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

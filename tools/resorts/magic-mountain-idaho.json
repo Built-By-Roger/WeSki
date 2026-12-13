@@ -1,0 +1,42 @@
+{
+ "id": "magic-mountain-idaho",
+ "name": "Magic Mountain",
+ "region": "Idaho, USA",
+ "tz": "America/Boise",
+ "auto": true,
+ "area_osm": "way/859506501",
+ "include_ways": [
+  341689335,
+  1213962093,
+  1213962094
+ ],
+ "osm_bbox": [
+  -114.2982,
+  42.1798,
+  -114.2716,
+  42.193
+ ],
+ "openskimap": {
+  "id": "26eda109442576aa257d97624b341a941867f96e",
+  "cc": "US",
+  "runs": 41,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "490",
+  "web": "https://magicmountainresort.com/"
+ },
+ "area_name": "Magic Mountain Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tubing"
+ ],
+ "isolated_notes": {
+  "Tubing": "rule: tubing or sledding lift"
+ },
+ "hold": "only 40 of 45 run pieces reachable from a lift; 3 runs no lift reaches"
+}

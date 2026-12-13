@@ -94,6 +94,11 @@
   "runs": 51,
   "lifts": 8
  },
+ "arosa-lenzerheide": {
+  "made": "2026-12-13",
+  "runs": 146,
+  "lifts": 48
+ },
  "aspen-highlands": {
   "made": "2026-11-25",
   "runs": 111,
@@ -118,6 +123,11 @@
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 5
+ },
+ "bald-mountain": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 2
  },
  "balme-vallorcine": {
   "made": "2026-11-25",
@@ -194,6 +204,11 @@
   "runs": 43,
   "lifts": 10
  },
+ "big-rock-mountain": {
+  "made": "2026-12-13",
+  "runs": 33,
+  "lifts": 4
+ },
  "big-sky": {
   "made": "2026-11-25",
   "runs": 340,
@@ -212,6 +227,11 @@
  "black-mountain": {
   "made": "2026-12-13",
   "runs": 65,
+  "lifts": 5
+ },
+ "black-river-basin": {
+  "made": "2026-12-13",
+  "runs": 21,
   "lifts": 5
  },
  "blacktail-mountain": {
@@ -359,6 +379,11 @@
   "runs": 15,
   "lifts": 12
  },
+ "buena-vista": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 6
+ },
  "burke": {
   "made": "2026-11-25",
   "runs": 56,
@@ -383,6 +408,11 @@
   "made": "2026-12-13",
   "runs": 20,
   "lifts": 3
+ },
+ "camden-snow-bowl": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 4
  },
  "camelback-mountain": {
   "made": "2026-11-25",
@@ -444,6 +474,11 @@
   "runs": 18,
   "lifts": 4
  },
+ "chamrousse-isere-13e89a": {
+  "made": "2026-12-13",
+  "runs": 51,
+  "lifts": 20
+ },
  "chantecler": {
   "made": "2026-12-13",
   "runs": 25,
@@ -453,6 +488,11 @@
   "made": "2026-12-13",
   "runs": 41,
   "lifts": 4
+ },
+ "chestnut-mountain": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 8
  },
  "chicopee": {
   "made": "2026-12-13",
@@ -473,6 +513,11 @@
   "made": "2026-12-13",
   "runs": 12,
   "lifts": 2
+ },
+ "civetta": {
+  "made": "2026-12-13",
+  "runs": 51,
+  "lifts": 28
  },
  "cockaigne": {
   "made": "2026-12-13",
@@ -503,6 +548,11 @@
   "made": "2026-12-13",
   "runs": 33,
   "lifts": 24
+ },
+ "crabbe-mountain": {
+  "made": "2026-12-13",
+  "runs": 33,
+  "lifts": 3
  },
  "cranmore-mountain": {
   "made": "2026-11-25",
@@ -544,6 +594,11 @@
   "runs": 1,
   "lifts": 2
  },
+ "de-mont-edouard": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 2
+ },
  "deer-mountain-village": {
   "made": "2026-12-13",
   "runs": 50,
@@ -578,6 +633,11 @@
   "made": "2026-12-13",
   "runs": 17,
   "lifts": 5
+ },
+ "eaglecrest": {
+  "made": "2026-12-13",
+  "runs": 39,
+  "lifts": 3
  },
  "eastlink-park": {
   "made": "2026-12-13",
@@ -879,6 +939,11 @@
   "runs": 55,
   "lifts": 19
  },
+ "la-tuque": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 3
+ },
  "labrador-mountain": {
   "made": "2026-12-13",
   "runs": 23,
@@ -919,6 +984,16 @@
   "runs": 59,
   "lifts": 9
  },
+ "le-valinouet": {
+  "made": "2026-12-13",
+  "runs": 34,
+  "lifts": 5
+ },
+ "les-7-laux": {
+  "made": "2026-12-13",
+  "runs": 43,
+  "lifts": 23
+ },
  "les-arcs": {
   "made": "2026-11-25",
   "runs": 128,
@@ -949,6 +1024,11 @@
   "runs": 20,
   "lifts": 8
  },
+ "long-lake": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 2
+ },
  "lookout-pass": {
   "made": "2026-12-13",
   "runs": 49,
@@ -963,6 +1043,11 @@
   "made": "2026-11-25",
   "runs": 69,
   "lifts": 8
+ },
+ "lost-valley": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 3
  },
  "loup-loup-bowl": {
   "made": "2026-12-13",
@@ -989,6 +1074,11 @@
   "runs": 14,
   "lifts": 11
  },
+ "madawaska-mountain": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 2
+ },
  "magic-mountain": {
   "made": "2026-11-25",
   "runs": 52,
@@ -1009,6 +1099,11 @@
   "runs": 11,
   "lifts": 4
  },
+ "marble-mountain": {
+  "made": "2026-12-13",
+  "runs": 41,
+  "lifts": 3
+ },
  "marmot-basin": {
   "made": "2026-11-25",
   "runs": 91,
@@ -1018,6 +1113,11 @@
   "made": "2026-11-25",
   "runs": 21,
   "lifts": 9
+ },
+ "mayrhofen-hippach": {
+  "made": "2026-12-13",
+  "runs": 64,
+  "lifts": 54
  },
  "mccauley-mountain": {
   "made": "2026-12-13",
@@ -1064,6 +1164,11 @@
   "runs": 25,
   "lifts": 5
  },
+ "mont-grand-fonds-quebec-f5eaf0": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 3
+ },
  "mont-habitant": {
   "made": "2026-12-13",
   "runs": 12,
@@ -1074,10 +1179,20 @@
   "runs": 59,
   "lifts": 8
  },
+ "mont-orignal": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 3
+ },
  "mont-rigaud": {
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 3
+ },
+ "mont-ripley": {
+  "made": "2026-12-13",
+  "runs": 30,
+  "lifts": 4
  },
  "mont-sainte-anne": {
   "made": "2026-11-25",
@@ -1184,6 +1299,11 @@
   "runs": 74,
   "lifts": 10
  },
+ "mount-timothy": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 4
+ },
  "mount-washington-alpine": {
   "made": "2026-11-25",
   "runs": 100,
@@ -1254,6 +1374,11 @@
   "runs": 65,
   "lifts": 8
  },
+ "mystery-mountain-winter-park": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 5
+ },
  "nakiska": {
   "made": "2026-11-25",
   "runs": 70,
@@ -1288,6 +1413,11 @@
   "made": "2026-11-25",
   "runs": 92,
   "lifts": 20
+ },
+ "norway-mountain": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 5
  },
  "nub-s-nob": {
   "made": "2026-12-13",
@@ -1349,6 +1479,11 @@
   "runs": 36,
   "lifts": 11
  },
+ "paul-bunyan": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 6
+ },
  "pebble-creek": {
   "made": "2026-12-13",
   "runs": 51,
@@ -1404,9 +1539,24 @@
   "runs": 44,
   "lifts": 5
  },
+ "poley-mountain": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 5
+ },
  "pomerelle-mountain": {
   "made": "2026-12-13",
   "runs": 33,
+  "lifts": 3
+ },
+ "porcupine-mountains-winter-sports-comple": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 3
+ },
+ "powder-king-mountain": {
+  "made": "2026-12-13",
+  "runs": 40,
   "lifts": 3
  },
  "powder-mountain": {
@@ -1474,6 +1624,11 @@
   "runs": 21,
   "lifts": 9
  },
+ "royal-mountain": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 4
+ },
  "saalbach": {
   "made": "2026-11-25",
   "runs": 100,
@@ -1534,10 +1689,20 @@
   "runs": 124,
   "lifts": 48
  },
+ "serre-chevalier": {
+  "made": "2026-12-13",
+  "runs": 113,
+  "lifts": 70
+ },
  "seven-springs-mountain": {
   "made": "2026-11-25",
   "runs": 41,
   "lifts": 16
+ },
+ "shames-mountain": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 3
  },
  "shawnee-mountain": {
   "made": "2026-12-13",
@@ -1613,6 +1778,11 @@
   "made": "2026-12-13",
   "runs": 32,
   "lifts": 6
+ },
+ "snow-snake": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 5
  },
  "snow-summit": {
   "made": "2026-11-25",
@@ -1784,6 +1954,11 @@
   "runs": 136,
   "lifts": 19
  },
+ "sundown-mountain": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 6
+ },
  "sunridge": {
   "made": "2026-12-13",
   "runs": 12,
@@ -1822,6 +1997,16 @@
  "tenney-mountain": {
   "made": "2026-12-13",
   "runs": 52,
+  "lifts": 4
+ },
+ "teton-pass": {
+  "made": "2026-12-13",
+  "runs": 38,
+  "lifts": 3
+ },
+ "the-homestead": {
+  "made": "2026-12-13",
+  "runs": 14,
   "lifts": 4
  },
  "the-mountain-top-at-grand-geneva-spa": {
@@ -1868,6 +2053,11 @@
   "made": "2026-12-13",
   "runs": 46,
   "lifts": 9
+ },
+ "touristique-du-massif-du-sud": {
+  "made": "2026-12-13",
+  "runs": 27,
+  "lifts": 2
  },
  "touristique-stoneham": {
   "made": "2026-11-25",
@@ -1964,6 +2154,11 @@
   "runs": 68,
   "lifts": 8
  },
+ "white-pine": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 3
+ },
  "whitecap-mountain": {
   "made": "2026-12-13",
   "runs": 47,
@@ -2034,6 +2229,11 @@
   "runs": 24,
   "lifts": 9
  },
+ "winterplace": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 10
+ },
  "wisp": {
   "made": "2026-11-25",
   "runs": 32,
@@ -2063,5 +2263,10 @@
   "made": "2026-11-25",
   "runs": 149,
   "lifts": 66
+ },
+ "zillertal-arena": {
+  "made": "2026-12-13",
+  "runs": 82,
+  "lifts": 55
  }
 }
