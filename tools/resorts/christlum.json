@@ -1,0 +1,45 @@
+{
+ "id": "christlum",
+ "name": "Christlum",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/659166379",
+ "include_ways": [
+  30070221,
+  30070222,
+  30070244,
+  30070248,
+  30070250,
+  30070252,
+  30070253,
+  125538054,
+  549990293
+ ],
+ "osm_bbox": [
+  11.6534,
+  47.4978,
+  11.7042,
+  47.5172
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "daeda6699aff32076cc90fd43fc0eaf0156ce7cd",
+  "cc": "AT",
+  "runs": 34,
+  "lifts": 9,
+  "rated": 0.971,
+  "skimap": "3764",
+  "web": "https://www.christlum.at/"
+ },
+ "area_name": "Christlum",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "2 dead-end runs"
+}

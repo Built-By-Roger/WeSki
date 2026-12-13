@@ -1,0 +1,37 @@
+{
+ "id": "jaun-gastlosen-bergbahnen",
+ "name": "Jaun-Gastlosen Bergbahnen",
+ "region": "Fribourg, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/4772764",
+ "include_ways": [
+  169071997,
+  169071998,
+  169071999,
+  313222035
+ ],
+ "osm_bbox": [
+  7.2676,
+  46.588,
+  7.3057,
+  46.6168
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "4e5142c99424c78912f24890c8a3b827ade3c82b",
+  "cc": "CH",
+  "runs": 25,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "4186",
+  "web": "https://www.jaun.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

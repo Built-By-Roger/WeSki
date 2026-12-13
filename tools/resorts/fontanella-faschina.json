@@ -1,0 +1,40 @@
+{
+ "id": "fontanella-faschina",
+ "name": "Skigebiet Fontanella-Faschina",
+ "region": "Vorarlberg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/19789327",
+ "include_ways": [
+  144830665,
+  144830931,
+  319150098,
+  319150099,
+  1430710655,
+  1430710656
+ ],
+ "osm_bbox": [
+  9.8575,
+  47.2405,
+  9.9247,
+  47.2854
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "09da652053c09ec6d50a52de55085b40ec9fac74",
+  "cc": "AT",
+  "runs": 43,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "2702",
+  "web": "https://www.fontanella.at/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 47 of 53 run pieces reachable from a lift; 5 runs no lift reaches"
+}

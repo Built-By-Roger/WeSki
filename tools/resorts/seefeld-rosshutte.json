@@ -1,0 +1,60 @@
+{
+ "id": "seefeld-rosshutte",
+ "name": "Seefeld - Rosshütte",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/539217104",
+ "include_ways": [
+  146140694,
+  146140696,
+  146140698,
+  146140700,
+  146140703,
+  146140704,
+  146140708,
+  151276412,
+  536061253,
+  536061255,
+  536061257,
+  536061258,
+  657184110,
+  668160146,
+  668160280,
+  668160281,
+  668160282,
+  668160283,
+  668160284,
+  668160285,
+  668160286,
+  668160287,
+  668160288,
+  668160289
+ ],
+ "osm_bbox": [
+  11.1941,
+  47.318,
+  11.2442,
+  47.3453
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "80df521c68af114484e505e0c55efbf832f64b41",
+  "cc": "AT",
+  "runs": 25,
+  "lifts": 24,
+  "rated": 0.96,
+  "skimap": "639",
+  "web": "https://www.seefeld.com/en/rosshuette-winter.html"
+ },
+ "area_name": "Seefeld - Rosshütte",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "lifts 12 of OpenSkiMap's 24; only 12 of the 24 lifts OpenSkiMap assigns are on the map"
+}

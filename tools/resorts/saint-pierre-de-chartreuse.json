@@ -1,0 +1,59 @@
+{
+ "id": "saint-pierre-de-chartreuse",
+ "name": "Saint-Pierre-de-Chartreuse",
+ "region": "Isère, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/549189984",
+ "include_ways": [
+  82898404,
+  139931347,
+  139931348,
+  139931349,
+  201622965,
+  211901777,
+  211901778,
+  211901846,
+  242457795,
+  549189998
+ ],
+ "osm_bbox": [
+  5.8129,
+  45.3405,
+  5.8556,
+  45.3718
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "afae22214cb276b801450bd677be5e8acde5a0a9",
+  "cc": "FR",
+  "runs": 15,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "19328",
+  "web": "https://www.ski-alpin-chartreuse.com"
+ },
+ "area_name": "Saint-Pierre-de-Chartreuse",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Creux de la Neige",
+  "Mickey",
+  "Scia",
+  "Timelles",
+  "Uzet"
+ ],
+ "isolated_notes": {
+  "Creux de la Neige": "rule: not joined to the rest of the lifts on the map",
+  "Mickey": "rule: not joined to the rest of the lifts on the map",
+  "Scia": "rule: not joined to the rest of the lifts on the map",
+  "Timelles": "rule: not joined to the rest of the lifts on the map",
+  "Uzet": "rule: not joined to the rest of the lifts on the map"
+ }
+}

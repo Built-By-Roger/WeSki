@@ -1,0 +1,50 @@
+{
+ "id": "ebenalp-horn",
+ "name": "Ebenalp-Horn",
+ "region": "Appenzell Innerrhoden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/19451117",
+ "include_ways": [
+  25204305,
+  118972536,
+  121705853,
+  329341356,
+  668057387,
+  668057392
+ ],
+ "osm_bbox": [
+  9.3942,
+  47.2752,
+  9.4371,
+  47.3034
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "10400cd9ba66f3c58414ad6746dda13be05be84c",
+  "cc": "CH",
+  "runs": 18,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "3839",
+  "web": "https://www.ebenalp.ch/de/winter-info"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Luftseilbahn Wasserauen-Ebenalp"
+ ],
+ "isolated_lifts": [
+  "Skilift Horn",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Skilift Horn": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

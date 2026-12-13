@@ -1,0 +1,45 @@
+{
+ "id": "vent",
+ "name": "Vent",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/507947712",
+ "include_ways": [
+  26950678,
+  48065824,
+  48066727,
+  48068253
+ ],
+ "osm_bbox": [
+  10.8873,
+  46.8501,
+  10.9256,
+  46.8767
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "6cfae7091be2a4d5e189e19aff8b4db5c8d0036b",
+  "cc": "AT",
+  "runs": 14,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "12429",
+  "web": "https://www.vent.at"
+ },
+ "area_name": "Vent",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Ochsenkopflift"
+ ],
+ "isolated_notes": {
+  "Ochsenkopflift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "bergun-bravuogn",
+ "name": "Bergün/Bravuogn",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/8993453",
+ "include_ways": [
+  22987111,
+  38135726,
+  115734752,
+  115734755,
+  144145134,
+  335479898,
+  1125903515
+ ],
+ "osm_bbox": [
+  9.7283,
+  46.6197,
+  9.7992,
+  46.6311
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "57b40dff085a069d2e9c9a974647fe22cbaee1a6",
+  "cc": "CH",
+  "runs": 19,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "4396",
+  "web": "https://www.berguen-filisur.graubuenden.ch/en/bergun-filisur-tourismus-ag-sportbahnen"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Piz Darlux",
+  "Sesselbahn Bergün",
+  "Sesselbahn Darlux"
+ ],
+ "isolated_notes": {
+  "Piz Darlux": "rule: not joined to the rest of the lifts on the map",
+  "Sesselbahn Bergün": "rule: not joined to the rest of the lifts on the map",
+  "Sesselbahn Darlux": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Sesselbahn Bergün, Sesselbahn Darlux"
+}

@@ -1,0 +1,44 @@
+{
+ "id": "sulden",
+ "name": "Sulden",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/11683931",
+ "include_ways": [
+  10695802,
+  23740708,
+  23740872,
+  23740873,
+  41762353,
+  48068313,
+  77383575,
+  292614105,
+  292614106,
+  315867648,
+  1525574291
+ ],
+ "osm_bbox": [
+  10.5525,
+  46.4794,
+  10.6381,
+  46.5434
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "45625a91e8f6714ebecb456492ca9e39b1bc677b",
+  "cc": "IT",
+  "runs": 43,
+  "lifts": 11,
+  "rated": 0.977,
+  "skimap": "2093",
+  "web": "https://seilbahnensulden.it/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

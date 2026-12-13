@@ -1,0 +1,52 @@
+{
+ "id": "braunwald",
+ "name": "Braunwald",
+ "region": "Glarus, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9051525",
+ "include_ways": [
+  7832695,
+  7832700,
+  7836956,
+  7836958,
+  26214977,
+  75117500,
+  75117515,
+  75117545,
+  75117548,
+  572405746,
+  572405747,
+  718786648,
+  829796441,
+  898038915,
+  902368550,
+  902369928,
+  1082465181,
+  1082465182,
+  1154057566
+ ],
+ "osm_bbox": [
+  8.9715,
+  46.9259,
+  9.0154,
+  46.9755
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "e18255e7d2167bde2ed8fb9099d3b4e3dfd3f1a3",
+  "cc": "CH",
+  "runs": 25,
+  "lifts": 19,
+  "rated": 1.0,
+  "skimap": "1023",
+  "web": "https://www.braunwald.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
