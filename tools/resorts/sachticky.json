@@ -1,0 +1,39 @@
+{
+ "id": "sachticky",
+ "name": "Šachtičky",
+ "region": "Banska Bystrica, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/190874905",
+ "include_ways": [
+  35894449,
+  35894450,
+  35894451
+ ],
+ "osm_bbox": [
+  19.1432,
+  48.789,
+  19.166,
+  48.8111
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "206098d3650c378cddb996318127ebf19f498b43",
+  "cc": "SK",
+  "runs": 16,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "14234",
+  "web": "https://www.skisachticky.sk/"
+ },
+ "area_name": "Šachtičky",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

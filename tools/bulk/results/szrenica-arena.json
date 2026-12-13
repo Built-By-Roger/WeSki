@@ -1,0 +1,27 @@
+{
+ "id": "szrenica-arena",
+ "reachable": [
+  14,
+  14
+ ],
+ "auto_joins": 2,
+ "rule_joins": [
+  "Świąteczny Kamień (bottom) ski 137 m",
+  "Surface lift (top) ski 127 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [15.4937, 50.7882, 15.5279, 50.8211] to [15.4866, 50.7837, 15.5351, 50.8284]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Hala Szrenicka I, Hala Szrenicka II"
+ ],
+ "seconds": 51,
+ "failed": null,
+ "built": "2026-12-13"
+}

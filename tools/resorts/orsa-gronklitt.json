@@ -1,0 +1,56 @@
+{
+ "id": "orsa-gronklitt",
+ "name": "Orsa Grönklitt",
+ "region": "Dalarna, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "include_ways": [
+  103455937,
+  103455939,
+  103455944,
+  103455947,
+  103455948,
+  103455969,
+  103455970,
+  103455976,
+  103455982,
+  103455992,
+  103455997,
+  154073371,
+  561900959,
+  1462872850,
+  1572031343
+ ],
+ "osm_bbox": [
+  14.5323,
+  61.2054,
+  14.5657,
+  61.2302
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f7e8ea4ac354b2911618c71c1f9ebc3235340da4",
+  "cc": "SE",
+  "runs": 28,
+  "lifts": 15,
+  "rated": 1.0,
+  "skimap": "14443",
+  "web": "https://www.orsagronklitt.se"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Råtjärnsliften",
+  "Östliften"
+ ],
+ "isolated_notes": {
+  "Råtjärnsliften": "rule: not joined to the rest of the lifts on the map",
+  "Östliften": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 runs climb more than 12 m"
+}

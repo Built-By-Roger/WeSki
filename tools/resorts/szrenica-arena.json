@@ -1,0 +1,51 @@
+{
+ "id": "szrenica-arena",
+ "name": "Szrenica Ski Arena",
+ "region": "dolnoslaskie, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "way/1485439851",
+ "include_ways": [
+  23567167,
+  24401838,
+  24401839,
+  24401840,
+  24401842,
+  151052025,
+  332949604
+ ],
+ "osm_bbox": [
+  15.4866,
+  50.7837,
+  15.5351,
+  50.8284
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "cfa186f0b18634684fa4889ca1a1e0a4545a25d8",
+  "cc": "PL",
+  "runs": 10,
+  "lifts": 7,
+  "rated": 0.8,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Szrenica Ski Arena",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Hala Szrenicka I",
+  "Hala Szrenicka II"
+ ],
+ "isolated_notes": {
+  "Hala Szrenicka I": "rule: not joined to the rest of the lifts on the map",
+  "Hala Szrenicka II": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 dead-end runs; 29% of the run length has no rating in OpenStreetMap"
+}

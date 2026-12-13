@@ -1,0 +1,49 @@
+{
+ "id": "uvdal-alpinsenter-senteret",
+ "name": "Uvdal alpinsenter (Senteret)",
+ "region": "Viken, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/10881200",
+ "include_ways": [
+  224138925,
+  240834903,
+  262076474,
+  262076802,
+  297191316,
+  297191317,
+  297191318
+ ],
+ "osm_bbox": [
+  8.4967,
+  60.279,
+  8.545,
+  60.3307
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "bf3fe5e4df519f1f010feefc476572e9ef3e7246",
+  "cc": "NO",
+  "runs": 35,
+  "lifts": 7,
+  "rated": 0.629,
+  "skimap": "14587",
+  "web": "https://www.skimore.no/uvdal"
+ },
+ "area_name": "Uvdal alpinsenter (Senteret)",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "5 dead-end runs; 53% of the run length has no rating in OpenStreetMap; lifts not joined to the rest of the map (isolated by rule): "
+}

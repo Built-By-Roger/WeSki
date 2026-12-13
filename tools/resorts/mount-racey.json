@@ -1,0 +1,38 @@
+{
+ "id": "mount-racey",
+ "name": "マウントレースイスキー場, Mount Racey",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1083653058",
+ "include_ways": [
+  327025713,
+  327025717,
+  327026441
+ ],
+ "osm_bbox": [
+  141.9648,
+  43.0371,
+  141.9943,
+  43.0556
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "e5e2e92ad96673a731e4718706b0173baae63eca",
+  "cc": "JP",
+  "runs": 23,
+  "lifts": 3,
+  "rated": 0.87,
+  "skimap": "1291",
+  "web": "https://yubari-resort.co.jp/"
+ },
+ "area_name": "マウントレースイスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
