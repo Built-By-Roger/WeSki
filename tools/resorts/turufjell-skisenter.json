@@ -1,0 +1,38 @@
+{
+ "id": "turufjell-skisenter",
+ "name": "Turufjell Skisenter",
+ "region": "Viken, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "way/832382629",
+ "include_ways": [
+  832382624,
+  964437086,
+  1360942615
+ ],
+ "osm_bbox": [
+  9.4688,
+  60.4547,
+  9.5569,
+  60.4838
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "9140b56ca37522c9cdb86b18731b0ba4d9b538b5",
+  "cc": "NO",
+  "runs": 7,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "19379",
+  "web": "https://www.turufjell.no/"
+ },
+ "area_name": "Turufjell Skisenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

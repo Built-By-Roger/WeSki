@@ -1,0 +1,40 @@
+{
+ "id": "resort-murmansk-fd2b30",
+ "name": "Кукисвумчорр",
+ "region": "Murmansk, RU",
+ "tz": "Europe/Moscow",
+ "auto": true,
+ "area_osm": "way/1460691777",
+ "include_ways": [
+  24457415,
+  24457416,
+  58550353,
+  1055404833
+ ],
+ "osm_bbox": [
+  33.6799,
+  67.6594,
+  33.7201,
+  67.6728
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fd2b300e51d88776163cb0d49fedc4262ebb1d2f",
+  "cc": "RU",
+  "runs": 7,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "3083",
+  "web": "http://www.25chorr.ru/"
+ },
+ "area_name": "Кукисвумчорр",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

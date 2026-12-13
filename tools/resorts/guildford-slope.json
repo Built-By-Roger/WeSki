@@ -1,0 +1,35 @@
+{
+ "id": "guildford-slope",
+ "name": "Guildford Ski Slope",
+ "region": "Surrey, GB",
+ "tz": "Europe/London",
+ "auto": true,
+ "include_ways": [
+  1291932015,
+  1291932016
+ ],
+ "osm_bbox": [
+  -0.5858,
+  51.2534,
+  -0.5764,
+  51.2592
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "79921eb2bfcf733d480c3c8e7bf39ff219854413",
+  "cc": "GB",
+  "runs": 6,
+  "lifts": 2,
+  "rated": 0.833,
+  "skimap": "14447",
+  "web": "https://guildfordskislope.co.uk/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "Artificial slope with no named runs (coordinator rule: skip indoor or artificial slopes)."
+}

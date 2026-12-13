@@ -849,6 +849,11 @@
   "runs": 15,
   "lifts": 12
  },
+ "budor-skitrekk": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "buena-vista": {
   "made": "2026-12-13",
   "runs": 18,
@@ -1444,6 +1449,11 @@
   "runs": 1,
   "lifts": 5
  },
+ "eschenlohe-auf-der-rieder": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 1
+ },
  "espace-cambre-d-aze": {
   "made": "2026-12-13",
   "runs": 25,
@@ -1949,6 +1959,11 @@
   "runs": 0,
   "lifts": 4
  },
+ "haldenkopfle": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 8
+ },
  "hallingskarvet-skisenter": {
   "made": "2026-12-13",
   "runs": 0,
@@ -2338,6 +2353,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 5
+ },
+ "javorovy-vrch": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "jay-peak": {
   "made": "2026-11-25",
@@ -3169,6 +3189,11 @@
   "runs": 12,
   "lifts": 4
  },
+ "megahiraonsen-megahira": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "meiho": {
   "made": "2026-12-13",
   "runs": 12,
@@ -3278,6 +3303,11 @@
   "made": "2026-11-25",
   "runs": 77,
   "lifts": 9
+ },
+ "monichkirchen-mariensee": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 5
  },
  "mont-blanc": {
   "made": "2026-12-13",
@@ -3654,6 +3684,11 @@
   "runs": 4,
   "lifts": 6
  },
+ "nasfjallet": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 1
+ },
  "nashoba-valley": {
   "made": "2026-11-25",
   "runs": 17,
@@ -3698,6 +3733,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 3
+ },
+ "niederalpl": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 5
  },
  "niederau-wildschonau": {
   "made": "2026-12-13",
@@ -4099,6 +4139,11 @@
   "runs": 13,
   "lifts": 5
  },
+ "polytech": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 3
+ },
  "pomerelle-mountain": {
   "made": "2026-12-13",
   "runs": 33,
@@ -4414,6 +4459,11 @@
   "runs": 0,
   "lifts": 2
  },
+ "rieseralm": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 5
+ },
  "riesneralm-donnersbachwald": {
   "made": "2026-12-13",
   "runs": 16,
@@ -4713,6 +4763,11 @@
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 6
+ },
+ "sciistica-ventasso-laghi": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "scopello-alpe-di-mera": {
   "made": "2026-12-13",
@@ -5649,6 +5704,11 @@
   "runs": 46,
   "lifts": 9
  },
+ "todtnauberg": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 6
+ },
  "togakushi": {
   "made": "2026-12-13",
   "runs": 19,
@@ -5724,6 +5784,11 @@
   "runs": 38,
   "lifts": 15
  },
+ "turufjell-skisenter": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 3
+ },
  "tussey-mountain": {
   "made": "2026-12-13",
   "runs": 15,
@@ -5753,6 +5818,11 @@
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 8
+ },
+ "unterberg": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 5
  },
  "utah-olympic-park": {
   "made": "2026-12-13",
@@ -5888,6 +5958,11 @@
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 9
+ },
+ "volda-skisenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "voss-fjellheisar": {
   "made": "2026-12-13",

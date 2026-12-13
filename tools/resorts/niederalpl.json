@@ -1,0 +1,40 @@
+{
+ "id": "niederalpl",
+ "name": "Niederalpl",
+ "region": "Styria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/340482649",
+ "include_ways": [
+  90674473,
+  90674478,
+  90674480,
+  90674482,
+  550256414
+ ],
+ "osm_bbox": [
+  15.3655,
+  47.6774,
+  15.4007,
+  47.6908
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "e94743d5f1e782908964ac487a6e6b7bd38b77d2",
+  "cc": "AT",
+  "runs": 13,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "12790",
+  "web": "https://www.niederalpl.at/"
+ },
+ "area_name": "Niederalpl",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
