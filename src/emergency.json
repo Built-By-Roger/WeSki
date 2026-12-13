@@ -74,25 +74,18 @@
     "tel": "112"
    }
   ],
-  "PL": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "SK": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
   "AU": [
    {
     "phone": "000",
     "label": "Emergency services (police, fire, ambulance)",
     "tel": "000"
+   }
+  ],
+  "NZ": [
+   {
+    "phone": "111",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "111"
    }
   ],
   "CN": [
@@ -112,163 +105,23 @@
     "tel": "119"
    }
   ],
-  "CZ": [
+  "KR": [
    {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "BG": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "SE": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "FI": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "HU": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "HR": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "GR": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "RO": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "LT": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "LV": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "RS": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "MK": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "GE": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "UA": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "TR": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "RU": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "KZ": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "KG": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "IS": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
-   }
-  ],
-  "AZ": [
-   {
-    "phone": "112",
-    "label": "European emergency number",
-    "tel": "112"
+    "phone": "119",
+    "label": "Fire and ambulance",
+    "tel": "119"
    }
   ],
   "GB": [
    {
     "phone": "999",
-    "label": "Emergency services (police, fire, ambulance, mountain rescue)",
+    "label": "Emergency services (police, fire, ambulance)",
     "tel": "999"
    },
    {
     "phone": "112",
     "label": "European emergency number",
     "tel": "112"
-   }
-  ],
-  "NZ": [
-   {
-    "phone": "111",
-    "label": "Emergency services (police, fire, ambulance)",
-    "tel": "111"
    }
   ],
   "NO": [
@@ -288,6 +141,317 @@
     "tel": "110"
    }
   ],
+  "SE": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "FI": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "IS": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "RO": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "SI": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "ES": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "LT": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
+  ],
+  "GE": [
+   {
+    "phone": "112",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "112"
+   }
+  ],
+  "KG": [
+   {
+    "phone": "112",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "112"
+   }
+  ],
+  "TR": [
+   {
+    "phone": "112",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "112"
+   }
+  ],
+  "PL": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   },
+   {
+    "phone": "999",
+    "label": "Ambulance",
+    "tel": "999"
+   }
+  ],
+  "CZ": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   },
+   {
+    "phone": "155",
+    "label": "Ambulance",
+    "tel": "155"
+   }
+  ],
+  "SK": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   },
+   {
+    "phone": "155",
+    "label": "Ambulance",
+    "tel": "155"
+   }
+  ],
+  "DE": [
+   {
+    "phone": "112",
+    "label": "Fire and ambulance",
+    "tel": "112"
+   },
+   {
+    "phone": "110",
+    "label": "Police",
+    "tel": "110"
+   }
+  ],
+  "AD": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   },
+   {
+    "phone": "116",
+    "label": "Ambulance",
+    "tel": "116"
+   },
+   {
+    "phone": "110",
+    "label": "Police",
+    "tel": "110"
+   }
+  ],
+  "BG": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   },
+   {
+    "phone": "150",
+    "label": "Ambulance",
+    "tel": "150"
+   }
+  ],
+  "RS": [
+   {
+    "phone": "194",
+    "label": "Ambulance",
+    "tel": "194"
+   },
+   {
+    "phone": "192",
+    "label": "Police",
+    "tel": "192"
+   },
+   {
+    "phone": "193",
+    "label": "Fire",
+    "tel": "193"
+   }
+  ],
+  "BA": [
+   {
+    "phone": "124",
+    "label": "Ambulance",
+    "tel": "124"
+   },
+   {
+    "phone": "122",
+    "label": "Police",
+    "tel": "122"
+   },
+   {
+    "phone": "123",
+    "label": "Fire",
+    "tel": "123"
+   }
+  ],
+  "XK": [
+   {
+    "phone": "194",
+    "label": "Ambulance",
+    "tel": "194"
+   },
+   {
+    "phone": "192",
+    "label": "Police",
+    "tel": "192"
+   },
+   {
+    "phone": "193",
+    "label": "Fire",
+    "tel": "193"
+   }
+  ],
+  "MK": [
+   {
+    "phone": "112",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "112"
+   },
+   {
+    "phone": "194",
+    "label": "Ambulance",
+    "tel": "194"
+   }
+  ],
+  "GR": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   },
+   {
+    "phone": "166",
+    "label": "Ambulance",
+    "tel": "166"
+   }
+  ],
+  "RU": [
+   {
+    "phone": "112",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "112"
+   },
+   {
+    "phone": "103",
+    "label": "Ambulance",
+    "tel": "103"
+   }
+  ],
+  "KZ": [
+   {
+    "phone": "112",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "112"
+   },
+   {
+    "phone": "103",
+    "label": "Ambulance",
+    "tel": "103"
+   }
+  ],
+  "AZ": [
+   {
+    "phone": "112",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "112"
+   },
+   {
+    "phone": "103",
+    "label": "Ambulance",
+    "tel": "103"
+   }
+  ],
+  "UA": [
+   {
+    "phone": "112",
+    "label": "Emergency services (police, fire, ambulance)",
+    "tel": "112"
+   },
+   {
+    "phone": "103",
+    "label": "Ambulance",
+    "tel": "103"
+   }
+  ],
+  "IL": [
+   {
+    "phone": "101",
+    "label": "Ambulance",
+    "tel": "101"
+   },
+   {
+    "phone": "100",
+    "label": "Police",
+    "tel": "100"
+   },
+   {
+    "phone": "102",
+    "label": "Fire",
+    "tel": "102"
+   }
+  ],
+  "LV": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   },
+   {
+    "phone": "113",
+    "label": "Ambulance",
+    "tel": "113"
+   }
+  ],
+  "HU": [
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   },
+   {
+    "phone": "104",
+    "label": "Ambulance",
+    "tel": "104"
+   }
+  ],
   "CL": [
    {
     "phone": "131",
@@ -296,7 +460,7 @@
    },
    {
     "phone": "133",
-    "label": "Police (Carabineros)",
+    "label": "Police",
     "tel": "133"
    },
    {
@@ -489,10 +653,6 @@
   "beech-mountain": {
    "country": "US",
    "checked": "2026-11-24"
-  },
-  "beidahu": {
-   "country": "CN",
-   "checked": "2026-12-13"
   },
   "belle-neige": {
    "country": "CA",
@@ -948,10 +1108,6 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
-  "falls-creek": {
-   "country": "AU",
-   "checked": "2026-12-13"
-  },
   "fernie-alpine": {
    "country": "CA",
    "phone": "250.423.2426",
@@ -962,10 +1118,6 @@
   },
   "fox-hill": {
    "country": "US",
-   "checked": "2026-12-13"
-  },
-  "fu-s-snow": {
-   "country": "JP",
    "checked": "2026-12-13"
   },
   "galibier-thabor": {
@@ -1145,10 +1297,6 @@
    "source": "https://www.jacksonhole.com/contact",
    "checked": "2026-11-23"
   },
-  "javorinka": {
-   "country": "SK",
-   "checked": "2026-12-13"
-  },
   "jay-peak": {
    "country": "US",
    "phone": "802-327-2187",
@@ -1168,10 +1316,6 @@
    "label": "Ski patrol",
    "source": "https://www.junemountain.com/mountain-information/safety-and-conduct",
    "checked": "2026-11-24"
-  },
-  "karpacz-arena": {
-   "country": "PL",
-   "checked": "2026-12-13"
   },
   "kelly-canyon": {
    "country": "US",
@@ -1841,10 +1985,6 @@
   "red-river": {
    "country": "US",
    "checked": "2026-11-23"
-  },
-  "resort-xinjiang-uyghur-6230ab": {
-   "country": "CN",
-   "checked": "2026-12-13"
   },
   "revelstoke-mountain": {
    "country": "CA",
