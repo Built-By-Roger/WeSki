@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
+import { landed } from './wait.mjs';
 
 const PORT = 4173;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
@@ -73,7 +74,7 @@ try {
   await page.locator('[data-act="ski-here"][data-id="jay-peak"]').click({ timeout: 15000 });
 
   await page.locator('#map canvas').first().waitFor({ state: 'visible', timeout: 60000 });
-  await page.waitForTimeout(3000);
+  await landed(page);
 
   // Emergency: the red SOS button opens the numbers sheet: Jay Peak's patrol line and 911, both as tel: links
   await page.locator('#sos-btn').click();

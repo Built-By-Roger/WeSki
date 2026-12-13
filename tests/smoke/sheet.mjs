@@ -14,6 +14,7 @@ import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:net';
+import { landed, settled, until } from './wait.mjs';
 
 const PORT = await new Promise((res) => { const s = createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => res(port)); }); });
 const ORIGIN = `http://127.0.0.1:${PORT}`;
@@ -98,32 +99,48 @@ try {
   await page.locator('[data-act="ski-here"][data-id="jay-peak"]').click({ timeout: 15000 });
   await page.locator('#start').waitFor({ state: 'hidden', timeout: 60000 });
   await page.locator('#searchbtn').waitFor({ state: 'visible', timeout: 30000 });
-  await page.waitForTimeout(1500);
+  await landed(page);
 
   const rect = (sel) => page.evaluate((s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), height: Math.round(r.height) }; }, sel);
   const rows = () => page.locator('#search-list .srow').count();
+  // do something that changes a search, and wait for its list to be drawn again (once typing pauses, 120 ms)
+  const redraws = async (list, what, change) => {
+    await page.evaluate((s) => { document.querySelector(s).firstElementChild.__old = true; }, list);
+    await change();
+    await until(page, `${list} to redraw after ${what}`, (s) => { const e = document.querySelector(s)?.firstElementChild; return e && !e.__old; }, list);
+  };
+  // before checking that the panel did not move
+  const stayed = async () => {
+    await page.waitForTimeout(300);   // a fixed time on purpose: a move that starts late has to show too
+    await settled(page, '#sheet');
+  };
+  const keyboardUp = async () => {
+    await page.evaluate((kb) => window.__kbSet(kb), KB);
+    await until(page, 'the panel to notice the keyboard', () => document.querySelector('#sheet.kb'));
+    await stayed();
+  };
+  const keyboardGone = () => until(page, 'the panel to notice that the keyboard closed', () => !document.querySelector('#sheet.kb'));
 
   // ---- 1. in-map search
   await page.locator('#searchbtn').click();
   await page.locator('#sheet:not(.hidden) #f-search').waitFor({ state: 'visible', timeout: 10000 });
   await page.waitForFunction(() => document.activeElement?.id === 'f-search', null, { timeout: 5000 }).catch(() => fail('search field not focused when the search opened'));
-  await page.waitForTimeout(400);
+  await settled(page, '#sheet');
   const open = await rect('#sheet');
   // without the keyboard: as tall as a panel can be, and the same height with one result
-  await page.locator('#f-search').fill('zzzz-nothing');
-  await page.waitForTimeout(300);   // the list redraws once typing pauses (120 ms)
+  await redraws('#search-list', 'typing a name nothing has', () => page.locator('#f-search').fill('zzzz-nothing'));
+  await stayed();
   const empty = await rect('#sheet');
   if (Math.abs(empty.height - open.height) > 1) fail(`search panel changed height with no results (${open.height} -> ${empty.height})`);
-  await page.locator('#f-search').fill('');
+  await redraws('#search-list', 'emptying the field', () => page.locator('#f-search').fill(''));
 
-  await page.evaluate((kb) => window.__kbSet(kb), KB);
-  await page.waitForTimeout(150);
+  await keyboardUp();
   const pinned = await rect('#sheet');
   if (Math.abs(pinned.top - open.top) > 1 || Math.abs(pinned.bottom - open.bottom) > 1) fail(`with the keyboard up the search panel was cut or moved (${open.top}-${open.bottom} -> ${pinned.top}-${pinned.bottom}); it should keep its size and place`);
   const f = await rect('#f-search');
   if (f.top < 0 || f.bottom > KB.height) fail(`with the keyboard up the search field is not visible (top ${f.top}, bottom ${f.bottom})`);
-  await page.locator('#f-search').pressSequentially('a', { delay: 20 });
-  await page.waitForTimeout(300);   // the list redraws once typing pauses (120 ms)
+  await redraws('#search-list', 'typing "a"', () => page.locator('#f-search').pressSequentially('a', { delay: 20 }));
+  await settled(page, '#sheet');
   const many = await rows();
   const withMany = await rect('#sheet');
   await shot('search-many');
@@ -132,8 +149,8 @@ try {
     const names = [...document.querySelectorAll('#search-list .srow b')].map((b) => b.textContent.toLowerCase());
     return names.find((n) => names.filter((m) => m.includes(n)).length === 1);
   });
-  await page.locator('#f-search').fill(one || 'jay');
-  await page.waitForTimeout(300);   // the list redraws once typing pauses (120 ms)
+  await redraws('#search-list', 'typing one name', () => page.locator('#f-search').fill(one || 'jay'));
+  await stayed();
   const few = await rows();
   const withOne = await rect('#sheet');
   if (few >= many || few < 1) fail(`could not narrow the search to a few results (${many} -> ${few})`);
@@ -152,15 +169,14 @@ try {
   if (xr && (xr.width < 44 || xr.height < 44)) fail(`X button smaller than 44 px (${xr.width}x${xr.height})`);
   const ir = await page.evaluate(() => { const i = document.querySelector('#f-search'); return { pr: parseFloat(getComputedStyle(i).paddingRight), right: i.getBoundingClientRect().right }; });
   await shot('field-x-search');
-  await x.tap();
-  await page.waitForTimeout(300);   // the list redraws once typing pauses (120 ms)
+  await redraws('#search-list', 'tapping X', () => x.tap());
   if (await page.inputValue('#f-search') !== '') fail('X did not empty the in-map search');
   if (await page.evaluate(() => document.activeElement?.id) !== 'f-search') fail('X took the focus away from the search (the keyboard would close)');
   if ((await rows()) < many) fail(`results did not reset after X (${await rows()}, before ${many})`);
   if (await page.locator('#sheet .clr.has-val').count()) fail('X still shown with the field empty');
   if (ir.pr < 30) fail(`search text can run under the X (right padding ${ir.pr} px)`);
   await page.evaluate(() => { document.activeElement?.blur(); window.__kbSet(null); });
-  await page.waitForTimeout(100);
+  await keyboardGone();
   if (await page.locator('#sheet.kb').count()) fail('panel stayed pinned after the keyboard closed');
   await page.locator('#sheet [data-act="close-sheet"]').click();
 
@@ -171,10 +187,11 @@ try {
   await page.locator('#fc-q').focus();
   await page.evaluate((kb) => window.__kbSet(kb), KB);
   await page.locator('#fc-q').fill('mount');
-  await page.waitForTimeout(300);
+  await page.locator('#fc-results .fc-res').first().waitFor({ timeout: 30000 });   // the list of mountains has to load first
+  await settled(page, '#sheet');
   const fa = await rect('#sheet');
-  await page.locator('#fc-q').fill('jay peak');
-  await page.waitForTimeout(300);
+  await redraws('#fc-results', 'typing "jay peak"', () => page.locator('#fc-q').fill('jay peak'));
+  await stayed();
   const fb = await rect('#sheet');
   if (Math.abs(fa.height - fb.height) > 1 || Math.abs(fa.top - fb.top) > 1) fail(`Forecast add search did not keep its height (${fa.top}-${fa.bottom} -> ${fb.top}-${fb.bottom})`);
   if (fa.bottom < KB.height + 100) fail(`Forecast add search was cut off at the keyboard (bottom ${fa.bottom}, keyboard from ${KB.height})`);
@@ -187,23 +204,25 @@ try {
   // ---- 3b. a panel without a list: Join with a code sits on top of the keyboard
   await page.locator('#tabs [data-act="tab"][data-tab="group"]').click();
   await page.locator('#f-code').waitFor({ state: 'visible', timeout: 10000 });
+  await settled(page, '#sheet');
   const g0 = await rect('#sheet');
   await page.locator('#f-code').focus();
-  await page.evaluate((kb) => window.__kbSet(kb), KB);
+  await keyboardUp();
   await page.locator('#f-code').fill('ABC');
-  await page.waitForTimeout(200);
+  await stayed();
   const g = await rect('#sheet'), gf = await rect('#f-code');
   if (Math.abs(g.bottom - g0.bottom) > 1 || Math.abs(g.top - g0.top) > 1) fail(`group panel was cut or moved by the keyboard (${g0.top}-${g0.bottom} -> ${g.top}-${g.bottom})`);
   if (gf.top < g.top || gf.bottom > KB.height) fail(`group code field hidden by the keyboard (top ${gf.top}, bottom ${gf.bottom}, keyboard from ${KB.height})`);
   await shot('group-keyboard');
   if (!(await page.locator('#sheet .clr.has-val .clr-x').first().isVisible())) fail('group code field shows no X');
   await page.evaluate(() => window.__kbSet(null));
-  await page.waitForTimeout(150);
+  await keyboardGone();
   await shot('field-x-group');
 
   // ---- 4. every other panel with a text field keeps its size and place, with the field above the keyboard
   const keeps = async (label, field) => {
     await page.locator(field).waitFor({ state: 'visible', timeout: 15000 });
+    await settled(page, '#sheet');
     const s0 = await rect('#sheet');
     // a real tap, as on the phone: the app focuses the field itself without letting the page scroll (the "jolt")
     await page.evaluate(() => {
@@ -213,14 +232,13 @@ try {
     await page.locator(field).tap();
     if (await page.evaluate((sel) => document.activeElement !== document.querySelector(sel), field)) fail(`${label}: tapping the field did not focus it (no keyboard would come up)`);
     if (await page.evaluate(() => window.__tapNoScroll) !== true) fail(`${label}: the tap was left to the phone, which scrolls the page to the field (the jolt)`);
-    await page.evaluate((kb) => window.__kbSet(kb), KB);
-    await page.waitForTimeout(200);
+    await keyboardUp();
     const s1 = await rect('#sheet'), f1 = await rect(field);
     if (Math.abs(s1.top - s0.top) > 1 || Math.abs(s1.bottom - s0.bottom) > 1) fail(`${label}: the panel was cut or moved by the keyboard (${s0.top}-${s0.bottom} -> ${s1.top}-${s1.bottom})`);
     if (f1.top < Math.max(0, s1.top) || f1.bottom > KB.height) fail(`${label}: the field is hidden by the keyboard (top ${f1.top}, bottom ${f1.bottom}, keyboard from ${KB.height})`);
     await shot(`keyboard-${label.replace(/[^a-z]+/gi, '-').toLowerCase()}`);
     await page.evaluate(() => { document.activeElement?.blur(); window.__kbSet(null); });
-    await page.waitForTimeout(150);
+    await keyboardGone();
   };
   await keeps('Group display name', '#f-name');
   await page.locator('#tabs [data-act="tab"][data-tab="more"]').click();
@@ -241,17 +259,17 @@ try {
   if (choices.length !== 4 || !/Green/.test(choices[0]) || !/Double black/.test(choices[3])) fail(`Wrong rating "It should be" choices are not green to double black: ${JSON.stringify(choices)}`);
   await page.locator('#f-report').fill('the sign at the top says black');
   await page.locator('#sheet [data-act="report-send"]').click();
-  await page.waitForTimeout(300);
+  await page.locator('#toast:not(.hidden)', { hasText: 'Choose what the rating should be.' }).waitFor({ timeout: 10000 });
+  await page.waitForTimeout(300);   // a fixed time on purpose: checks that nothing is sent
   if (sentReports.length) fail('a wrong-rating report was sent without saying what the rating should be');
   await page.locator('#report-should [data-v="2"]').click();
   if (await page.inputValue('#f-report') !== 'the sign at the top says black') fail('choosing a rating lost the typed note');
   await page.locator('#sheet [data-act="report-send"]').click();
-  await page.waitForTimeout(500);
+  await until(page, 'the report to be sent and its panel to close', () => document.querySelector('#sheet').classList.contains('hidden'));
   const sentReport = sentReports[0];
   if (!sentReport) fail('the report was not sent after choosing a rating');
   else if (sentReport.kind !== 'wrong_rating' || sentReport.should !== 2 || sentReport.scale !== 'us' || !sentReport.name || !/^(\d{6,}|)$/.test(sentReport.ref)) fail(`report body is wrong: ${JSON.stringify({ ...sentReport, dev: undefined })}`);
   else console.log(`Report sheet: "${sentReport.name}" (ref ${sentReport.ref || 'none'}) should be ${choices[2].trim()}.`);
-  if (await page.locator('#sheet:not(.hidden)').count()) await page.locator('#sheet [data-act="close-sheet"]').click();
   // the same panels opened over the start screen
   await page.goto(ORIGIN);
   await page.locator('[data-act="start-forecast"]').waitFor({ state: 'visible', timeout: 30000 });
