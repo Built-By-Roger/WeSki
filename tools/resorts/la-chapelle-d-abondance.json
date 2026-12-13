@@ -1,0 +1,45 @@
+{
+ "id": "la-chapelle-d-abondance",
+ "name": "La Chapelle d'Abondance",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/5763676",
+ "include_ways": [
+  31349026,
+  31349047,
+  31349048,
+  31349049,
+  31738075,
+  31738076,
+  31770794,
+  31770796,
+  31770798,
+  35881681,
+  317444742
+ ],
+ "osm_bbox": [
+  6.7603,
+  46.2716,
+  6.8538,
+  46.3128
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "8ab6f8a4372774042033a0721b21c2fbb8df2c9c",
+  "cc": "FR",
+  "runs": 48,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "build stopped: build_data.py failed:"
+}

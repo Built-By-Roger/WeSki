@@ -369,6 +369,11 @@
   "runs": 32,
   "lifts": 21
  },
+ "bergbahnen-disentis": {
+  "made": "2026-12-13",
+  "runs": 30,
+  "lifts": 12
+ },
  "berkshire-east": {
   "made": "2026-11-25",
   "runs": 41,
@@ -1124,6 +1129,11 @@
   "runs": 30,
   "lifts": 7
  },
+ "elsigenalp": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 11
+ },
  "elysian-gangchon": {
   "made": "2026-12-13",
   "runs": 10,
@@ -1353,6 +1363,11 @@
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 6
+ },
+ "gstaad-saanen-rougemont": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 10
  },
  "gubaha": {
   "made": "2026-12-13",
@@ -1944,6 +1959,11 @@
   "runs": 35,
   "lifts": 14
  },
+ "l-alpe-du-grand-serre": {
+  "made": "2026-12-13",
+  "runs": 34,
+  "lifts": 14
+ },
  "la-clusaz": {
   "made": "2026-12-13",
   "runs": 78,
@@ -2088,6 +2108,11 @@
   "made": "2026-12-13",
   "runs": 132,
   "lifts": 73
+ },
+ "leukerbad-torrent": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 8
  },
  "levin-hiihtokeskus-levi": {
   "made": "2026-12-13",

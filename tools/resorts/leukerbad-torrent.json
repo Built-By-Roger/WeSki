@@ -1,0 +1,43 @@
+{
+ "id": "leukerbad-torrent",
+ "name": "Leukerbad (Torrent)",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1226017306",
+ "include_ways": [
+  23105983,
+  28091606,
+  30666569,
+  30666573,
+  30666574,
+  1044750680,
+  1044750681,
+  1526156670
+ ],
+ "osm_bbox": [
+  7.617,
+  46.3532,
+  7.6687,
+  46.3848
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "cecc6336ead1c4d3fd9e805c04004885f10e32f2",
+  "cc": "CH",
+  "runs": 50,
+  "lifts": 8,
+  "rated": 0.94,
+  "skimap": "996",
+  "web": "https://www.leukerbad.ch/"
+ },
+ "area_name": "Leukerbad (Torrent)",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -960,6 +960,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "bergbahnen-disentis": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "berkshire-east": {
    "country": "US",
    "phone": "413-214-7167",
@@ -1658,6 +1662,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "elsigenalp": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "elysian-gangchon": {
    "country": "KR",
    "checked": "2026-12-13"
@@ -1857,6 +1865,10 @@
   },
   "grovelfjall": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "gstaad-saanen-rougemont": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "gubaha": {
@@ -2372,6 +2384,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "l-alpe-du-grand-serre": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "la-clusaz": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -2502,6 +2518,10 @@
   },
   "les-sybelles": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "leukerbad-torrent": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "levin-hiihtokeskus-levi": {
