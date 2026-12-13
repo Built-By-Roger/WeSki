@@ -964,6 +964,10 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
+  "bankut-siklub": {
+   "country": "HU",
+   "checked": "2026-12-13"
+  },
   "bansko": {
    "country": "BG",
    "checked": "2026-12-13"
@@ -2158,6 +2162,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "goldeck": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "golm": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -2308,6 +2316,10 @@
    "checked": "2026-12-13"
   },
   "hagenberg": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "hahnenkamm": {
    "country": "AT",
    "checked": "2026-12-13"
   },
@@ -4619,6 +4631,10 @@
   },
   "saint-bruno": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "saint-george": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "saint-hilaire-du-touvet": {

@@ -389,6 +389,11 @@
   "runs": 160,
   "lifts": 14
  },
+ "bankut-siklub": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
+ },
  "bansko": {
   "made": "2026-12-13",
   "runs": 18,
@@ -1744,6 +1749,11 @@
   "runs": 10,
   "lifts": 6
  },
+ "goldeck": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 8
+ },
  "golm": {
   "made": "2026-12-13",
   "runs": 5,
@@ -1917,6 +1927,11 @@
  "hagenberg": {
   "made": "2026-12-13",
   "runs": 0,
+  "lifts": 2
+ },
+ "hahnenkamm": {
+  "made": "2026-12-13",
+  "runs": 3,
   "lifts": 2
  },
  "hakodate-nanae-snowpark": {
@@ -4563,6 +4578,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 7
+ },
+ "saint-george": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "saint-hilaire-du-touvet": {
   "made": "2026-12-13",

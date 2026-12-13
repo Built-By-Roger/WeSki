@@ -1142,7 +1142,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1661,6 +1661,28 @@
   ]
  },
  {
+  "id": "bankut-siklub",
+  "name": "B\u00e1nk\u00fat s\u00edklub",
+  "region": "Borsod-Abauj Zemplen, HU",
+  "tz": "Europe/Budapest",
+  "lat": 48.09974,
+  "lon": 20.4915,
+  "baseLat": 48.10427,
+  "baseLon": 20.49058,
+  "top": 931,
+  "base": 760,
+  "trails": 0,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 152352,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1596,
+   1624
+  ]
+ },
+ {
   "id": "bansko",
   "name": "Bansko",
   "region": "Blagoevgrad, BG",
@@ -1762,7 +1784,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2807,7 +2829,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -3746,7 +3768,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3767,7 +3789,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -5052,7 +5074,7 @@
   "trails": 202,
   "lifts": 102,
   "zones": true,
-  "bytes": 4519885,
+  "bytes": 4514158,
   "checked": true,
   "ext": [
    11675,
@@ -7471,6 +7493,28 @@
   ]
  },
  {
+  "id": "goldeck",
+  "name": "Goldeck",
+  "region": "Carinthia, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.75894,
+  "lon": 13.45748,
+  "baseLat": 46.79223,
+  "baseLon": 13.47022,
+  "top": 2118,
+  "base": 546,
+  "trails": 24,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 686843,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3654,
+   4872
+  ]
+ },
+ {
   "id": "golm",
   "name": "Golm",
   "region": "Vorarlberg, Austria",
@@ -7782,7 +7826,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -8221,6 +8265,28 @@
   ]
  },
  {
+  "id": "hahnenkamm",
+  "name": "Hahnenkamm",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.47723,
+  "lon": 10.64218,
+  "baseLat": 47.47692,
+  "baseLon": 10.67871,
+  "top": 1877,
+  "base": 916,
+  "trails": 3,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 293936,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3710,
+   1834
+  ]
+ },
+ {
   "id": "hakodate-nanae-snowpark",
   "name": "\u51fd\u9928\u4e03\u98ef\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, Hakodate Nanae Snowpark",
   "region": "Hokkaido Prefecture, Japan",
@@ -8276,7 +8342,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -8728,7 +8794,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -14378,7 +14444,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -17509,7 +17575,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -19571,6 +19637,27 @@
   ]
  },
  {
+  "id": "saint-george",
+  "name": "Saint George",
+  "region": "Vaud, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.51889,
+  "lon": 6.2503,
+  "baseLat": 46.51552,
+  "baseLon": 6.25744,
+  "top": 1144,
+  "base": 977,
+  "trails": 0,
+  "lifts": 2,
+  "zones": true,
+  "bytes": 190624,
+  "checked": false,
+  "ext": [
+   1680,
+   1302
+  ]
+ },
+ {
   "id": "saint-hilaire-du-touvet",
   "name": "Saint-Hilaire-du-Touvet",
   "region": "Is\u00e8re, France",
@@ -20461,7 +20548,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -25487,7 +25574,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

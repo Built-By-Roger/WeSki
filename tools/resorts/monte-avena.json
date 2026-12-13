@@ -1,0 +1,43 @@
+{
+ "id": "monte-avena",
+ "name": "Monte Avena",
+ "region": "Belluno, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/5563537",
+ "include_ways": [
+  325347965,
+  325347991,
+  325348012
+ ],
+ "osm_bbox": [
+  11.8044,
+  46.0233,
+  11.8458,
+  46.0576
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "1563f296e90c481517071fb4d6413ab5325bb620",
+  "cc": "IT",
+  "runs": 11,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "4402",
+  "web": "https://comune.pedavena.bl.it/vivere-il-comune/cose-da-fare-e-vedere/monte-avena/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 dead-end runs"
+}
