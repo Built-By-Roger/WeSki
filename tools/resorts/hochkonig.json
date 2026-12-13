@@ -1,0 +1,74 @@
+{
+ "id": "hochkonig",
+ "name": "Hochkönig",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/342008514",
+ "include_ways": [
+  30783674,
+  30783676,
+  30783677,
+  30783679,
+  30783685,
+  30783686,
+  30783688,
+  30833227,
+  30953921,
+  31061145,
+  31061147,
+  31990610,
+  31990674,
+  31990725,
+  32003247,
+  124904830,
+  130292318,
+  144064175,
+  144083280,
+  144089183,
+  144089191,
+  449244220,
+  449356369,
+  671082149,
+  671087942,
+  698595419,
+  1147675688,
+  1236339285
+ ],
+ "osm_bbox": [
+  12.8936,
+  47.35,
+  13.1405,
+  47.4239
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "31ba9e7c28dd9574c86fa6e4c0ead48553e45ba7",
+  "cc": "AT",
+  "runs": 120,
+  "lifts": 28,
+  "rated": 0.992,
+  "skimap": "602",
+  "web": "https://www.hochkoenig.at"
+ },
+ "area_name": "Hochkönig",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Faschinglift 1",
+  "Faschinglift 2",
+  "Sonnleitenlift"
+ ],
+ "isolated_notes": {
+  "Faschinglift 1": "rule: not joined to the rest of the lifts on the map",
+  "Faschinglift 2": "rule: not joined to the rest of the lifts on the map",
+  "Sonnleitenlift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "Fails the resort test (tests/resorts.test.js) although the gate passed: 25 lifts' ends cannot be skied or walked down to the base of the Karlift (base), so directions could not get anyone back to it. Needs a link from a run bottom to the Karlift base ('links' or two_way_lifts); the gate's own lift-end check missed it."
+}

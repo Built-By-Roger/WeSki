@@ -1,0 +1,57 @@
+{
+ "id": "vercorin",
+ "name": "Vercorin",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9195450",
+ "include_ways": [
+  30342291,
+  30342749,
+  30343758,
+  48517321,
+  156291724,
+  330638266,
+  330638267,
+  330638268,
+  965879049,
+  966162746,
+  966162747,
+  1525847878
+ ],
+ "osm_bbox": [
+  7.508,
+  46.2219,
+  7.5496,
+  46.2704
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "d6582b43907eabfba13b7f54f9c96dc569d64e62",
+  "cc": "CH",
+  "runs": 42,
+  "lifts": 12,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Baby Lift ESS Lavioz",
+  "Magic carpet",
+  "Surface lift",
+  "Téléphérique Chalais - Vercorin"
+ ],
+ "isolated_notes": {
+  "Baby Lift ESS Lavioz": "rule: not joined to the rest of the lifts on the map",
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map",
+  "Téléphérique Chalais - Vercorin": "Public valley cable car from the village of Chalais up to Vercorin; no run reaches its bottom."
+ }
+}
