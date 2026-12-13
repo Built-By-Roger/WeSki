@@ -9,6 +9,11 @@
   "runs": 83,
   "lifts": 7
  },
+ "adelboden-lenk": {
+  "made": "2026-12-13",
+  "runs": 63,
+  "lifts": 21
+ },
  "afton-alps": {
   "made": "2026-11-25",
   "runs": 37,
@@ -874,6 +879,11 @@
   "runs": 29,
   "lifts": 7
  },
+ "juwel-alpbachtal-wildschonau": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 22
+ },
  "kelly-canyon": {
   "made": "2026-12-13",
   "runs": 49,
@@ -958,6 +968,11 @@
   "made": "2026-12-13",
   "runs": 17,
   "lifts": 6
+ },
+ "latemar-dolomites": {
+  "made": "2026-12-13",
+  "runs": 53,
+  "lifts": 20
  },
  "laurel-mountain": {
   "made": "2026-12-13",
@@ -1694,6 +1709,11 @@
   "runs": 113,
   "lifts": 70
  },
+ "sestriere": {
+  "made": "2026-12-13",
+  "runs": 39,
+  "lifts": 22
+ },
  "seven-springs-mountain": {
   "made": "2026-11-25",
   "runs": 41,
@@ -2193,6 +2213,11 @@
   "made": "2026-11-25",
   "runs": 47,
   "lifts": 4
+ },
+ "wildkogel": {
+  "made": "2026-12-13",
+  "runs": 34,
+  "lifts": 21
  },
  "willamette-pass": {
   "made": "2026-12-13",

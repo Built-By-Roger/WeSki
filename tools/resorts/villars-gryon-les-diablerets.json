@@ -1,0 +1,66 @@
+{
+ "id": "villars-gryon-les-diablerets",
+ "name": "Villars/Gryon/Les Diablerets",
+ "region": "Vaud, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/660210948",
+ "include_ways": [
+  23663858,
+  23663884,
+  23663914,
+  23663933,
+  23663955,
+  23663970,
+  28748510,
+  28748560,
+  28748578,
+  28748694,
+  28748707,
+  28748736,
+  28748761,
+  28748815,
+  29235976,
+  29235978,
+  29279529,
+  29279533,
+  29279555,
+  30632847,
+  47199730,
+  58714472,
+  58716073,
+  60008545,
+  99316770,
+  639376260,
+  645966405,
+  1462648171,
+  1462648174,
+  1462648176
+ ],
+ "osm_bbox": [
+  7.049,
+  46.2784,
+  7.2038,
+  46.3815
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "b63d5d59b7283cde4430ef60dc439bd31b07214d",
+  "cc": "CH",
+  "runs": 109,
+  "lifts": 30,
+  "rated": 1.0,
+  "skimap": "995",
+  "web": "https://www.tvgd.ch/"
+ },
+ "area_name": "Villars/Gryon/Les Diablerets",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "5 runs drawn twice"
+}

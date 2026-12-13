@@ -42,6 +42,27 @@
   ]
  },
  {
+  "id": "adelboden-lenk",
+  "name": "Adelboden - Lenk",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.46249,
+  "lon": 7.49478,
+  "baseLat": 46.44203,
+  "baseLon": 7.45706,
+  "top": 2196,
+  "base": 1072,
+  "trails": 63,
+  "lifts": 21,
+  "zones": true,
+  "bytes": 1923401,
+  "checked": false,
+  "ext": [
+   8904,
+   6958
+  ]
+ },
+ {
   "id": "afton-alps",
   "name": "Afton Alps",
   "region": "Minnesota, USA",
@@ -351,7 +372,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -604,7 +625,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1172,7 +1193,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1655,7 +1676,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1676,7 +1697,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3089,7 +3110,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3153,7 +3174,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -3280,7 +3301,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -3688,6 +3709,28 @@
   ]
  },
  {
+  "id": "juwel-alpbachtal-wildschonau",
+  "name": "Ski Juwel Alpbachtal-Wildsch\u00f6nau",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.35886,
+  "lon": 11.92339,
+  "baseLat": 47.39621,
+  "baseLon": 11.92432,
+  "top": 2028,
+  "base": 825,
+  "trails": 32,
+  "lifts": 22,
+  "zones": false,
+  "bytes": 1976552,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   9648,
+   9054
+  ]
+ },
+ {
   "id": "kelly-canyon",
   "name": "Kelly Canyon",
   "region": "Idaho, USA",
@@ -4047,6 +4090,28 @@
   "ext": [
    1470,
    1540
+  ]
+ },
+ {
+  "id": "latemar-dolomites",
+  "name": "Latemar Dolomites",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.34567,
+  "lon": 11.52048,
+  "baseLat": 46.32772,
+  "baseLon": 11.60205,
+  "top": 2421,
+  "base": 1056,
+  "trails": 53,
+  "lifts": 20,
+  "zones": true,
+  "bytes": 1504481,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7252,
+   7056
   ]
  },
  {
@@ -5140,7 +5205,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -6495,7 +6560,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -7157,6 +7222,28 @@
   ]
  },
  {
+  "id": "sestriere",
+  "name": "Sestriere",
+  "region": "Turin, Italy",
+  "tz": "Europe/Rome",
+  "lat": 44.95414,
+  "lon": 6.92138,
+  "baseLat": 44.98817,
+  "baseLon": 6.91823,
+  "top": 2785,
+  "base": 1600,
+  "trails": 39,
+  "lifts": 22,
+  "zones": true,
+  "bytes": 1205836,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5516,
+   5824
+  ]
+ },
+ {
   "id": "seven-springs-mountain",
   "name": "Seven Springs Mountain",
   "region": "Pennsylvania, USA",
@@ -7213,7 +7300,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -9025,7 +9112,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -9263,6 +9350,28 @@
   "ext": [
    2912,
    2786
+  ]
+ },
+ {
+  "id": "wildkogel",
+  "name": "Wildkogel",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.29507,
+  "lon": 12.26747,
+  "baseLat": 47.27255,
+  "baseLon": 12.34061,
+  "top": 2124,
+  "base": 823,
+  "trails": 34,
+  "lifts": 21,
+  "zones": true,
+  "bytes": 2222177,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   8960,
+   6944
   ]
  },
  {

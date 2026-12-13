@@ -89,6 +89,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "adelboden-lenk": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "afton-alps": {
    "country": "US",
    "checked": "2026-11-23"
@@ -958,6 +962,10 @@
    "source": "https://www.junemountain.com/mountain-information/safety-and-conduct",
    "checked": "2026-11-24"
   },
+  "juwel-alpbachtal-wildschonau": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "kelly-canyon": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1041,6 +1049,10 @@
   },
   "lakeridge": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "latemar-dolomites": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "laurel-mountain": {
@@ -1780,6 +1792,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "sestriere": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "seven-springs-mountain": {
    "country": "US",
    "phone": "582-682-7814",
@@ -2307,6 +2323,10 @@
    "label": "Wildcat Ski Patrol",
    "source": "https://www.skiwildcat.com/-/aemasset/sitecore/wildcat/maps/20221122_WC_winter-trail_map_001.pdf",
    "checked": "2026-11-24"
+  },
+  "wildkogel": {
+   "country": "AT",
+   "checked": "2026-12-13"
   },
   "willamette-pass": {
    "country": "US",
