@@ -1,153 +1,26 @@
 [
  {
-  "id": "4-berge-skischaukel-schladming-4-mountai",
-  "name": "4-Berge-Skischaukel Schladming, 4-mountain ski area Schladming",
-  "region": "Styria, Austria",
-  "seconds": 1436,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 50,
-  "osk_runs": 238,
-  "gate": "hold"
- },
- {
-  "id": "belalp",
-  "name": "Belalp",
-  "region": "Valais, Switzerland",
-  "seconds": 115,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 13,
-  "osk_runs": 97,
-  "gate": "hold"
- },
- {
-  "id": "diedamskopf",
-  "name": "Skigebiet Diedamskopf",
-  "region": "Vorarlberg, Austria",
-  "seconds": 53,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 10,
-  "osk_runs": 60,
-  "lifts": 10,
-  "runs": 54,
-  "named": 30,
-  "km": 33.6,
-  "osk_lift_ids_on_map": [
-   10,
-   10
-  ],
-  "reachable": [
-   55,
-   55
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 1
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "espace-lumiere",
-  "name": "Espace Lumière",
-  "region": "Alpes-de-Haute-Provence, France",
-  "seconds": 152,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 39,
-  "osk_runs": 427,
-  "gate": "hold"
- },
- {
-  "id": "estacio-d-esqui-baqueira-beret",
-  "name": "Estació d'Esquí Baqueira-Beret",
-  "region": "Lleida, Spain",
-  "seconds": 94,
-  "hold": [],
-  "soft": [
-   "isolated by rule: TS Esquirós",
-   "ratings not checked against the resort",
-   "30 m terrain"
-  ],
-  "osk_lifts": 36,
-  "osk_runs": 152,
-  "lifts": 36,
-  "runs": 174,
-  "named": 130,
-  "km": 153.8,
-  "osk_lift_ids_on_map": [
-   36,
-   36
-  ],
-  "reachable": [
-   174,
-   174
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 3
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 30,
-  "gate": "publish"
- },
- {
-  "id": "grindelwald-wengen-kleine-scheidegg-mann",
-  "name": "Grindelwald - Wengen (Kleine Scheidegg - Männlichen)",
-  "region": "Bern, Switzerland",
-  "seconds": 163,
-  "hold": [
-   "build stopped: no map"
-  ],
-  "soft": [],
-  "osk_lifts": 27,
-  "osk_runs": 105,
-  "gate": "hold"
- },
- {
-  "id": "hakuba-iwatake",
-  "name": "白馬白馬岩岳, Hakuba Iwatake, 白馬岩岳",
-  "region": "Nagano Prefecture, Japan",
-  "seconds": 43,
+  "id": "365-imajo-365",
+  "name": "今庄365スキー場, Imajo 365",
+  "region": "Fukui Prefecture, Japan",
+  "seconds": 77,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
   ],
-  "osk_lifts": 9,
-  "osk_runs": 33,
-  "lifts": 9,
-  "runs": 33,
-  "named": 7,
-  "km": 20.5,
+  "osk_lifts": 4,
+  "osk_runs": 12,
+  "lifts": 4,
+  "runs": 12,
+  "named": 3,
+  "km": 5.8,
   "osk_lift_ids_on_map": [
-   9,
-   9
+   4,
+   4
   ],
   "reachable": [
-   33,
-   33
+   12,
+   12
   ],
   "conn": {
    "unreachable": 0,
@@ -163,10 +36,60 @@
   "gate": "publish"
  },
  {
-  "id": "katashina-ogna-hotaka-snow",
-  "name": "武尊スキー場, Katashina Ogna Hotaka Snow",
-  "region": "Gunma Prefecture, Japan",
+  "id": "adneram-skitrekk",
+  "name": "Ådneram Skitrekk",
+  "region": "Agder, Norway",
+  "seconds": 39,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 4,
+  "osk_runs": 33,
+  "lifts": 4,
+  "runs": 42,
+  "named": 1,
+  "km": 6.8,
+  "osk_lift_ids_on_map": [
+   4,
+   4
+  ],
+  "reachable": [
+   42,
+   42
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 1,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "adzhigardak",
+  "name": "Аджигардак (Adzhigardak)",
+  "region": "Chelyabinsk, RU",
   "seconds": 40,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 8,
+  "osk_runs": 13,
+  "gate": "hold"
+ },
+ {
+  "id": "aizu-kogen-takahata",
+  "name": "会津高原 高畑スキー場, Aizu Kogen Takahata",
+  "region": "Fukushima Prefecture, Japan",
+  "seconds": 73,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
@@ -174,12 +97,101 @@
   "osk_lifts": 4,
   "osk_runs": 10,
   "lifts": 4,
-  "runs": 11,
-  "named": 0,
-  "km": 5.9,
+  "runs": 10,
+  "named": 10,
+  "km": 7.6,
   "osk_lift_ids_on_map": [
    4,
    4
+  ],
+  "reachable": [
+   10,
+   10
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "amirsay-mountain",
+  "name": "\"Амирсай\" Горнолыжный курорт, \"Amirsay\" Mountain",
+  "region": "Toshkent, UZ",
+  "seconds": 52,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 5,
+  "osk_runs": 28,
+  "gate": "hold"
+ },
+ {
+  "id": "appi-kogen",
+  "name": "安比高原スキー場, Appi Kogen",
+  "region": "Iwate Prefecture, Japan",
+  "seconds": 156,
+  "hold": [
+   "4 runs no lift reaches"
+  ],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 8,
+  "osk_runs": 45,
+  "lifts": 8,
+  "runs": 55,
+  "named": 28,
+  "km": 37.5,
+  "osk_lift_ids_on_map": [
+   8,
+   8
+  ],
+  "reachable": [
+   51,
+   55
+  ],
+  "conn": {
+   "unreachable": 4,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "hold"
+ },
+ {
+  "id": "bachledova-dolina",
+  "name": "Bachledova dolina",
+  "region": "Presov, Slovakia",
+  "seconds": 33,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain",
+   "1 lift ends joined by rule"
+  ],
+  "osk_lifts": 8,
+  "osk_runs": 10,
+  "lifts": 11,
+  "runs": 11,
+  "named": 8,
+  "km": 7.4,
+  "osk_lift_ids_on_map": [
+   8,
+   8
   ],
   "reachable": [
    11,
@@ -195,33 +207,69 @@
   },
   "guess_pct": 0,
   "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
+  "terrain_res": 30,
   "gate": "publish"
  },
  {
-  "id": "klappen",
-  "name": "Kläppen",
-  "region": "Dalarna, Sweden",
-  "seconds": 69,
+  "id": "blafjoll",
+  "name": "Bláfjöll",
+  "region": "South, IS",
+  "seconds": 38,
   "hold": [],
   "soft": [
-   "isolated by rule: Örnen",
    "ratings not checked against the resort",
    "30 m terrain"
   ],
-  "osk_lifts": 23,
-  "osk_runs": 67,
-  "lifts": 23,
-  "runs": 60,
-  "named": 39,
-  "km": 26.2,
+  "osk_lifts": 13,
+  "osk_runs": 34,
+  "lifts": 13,
+  "runs": 34,
+  "named": 6,
+  "km": 11.6,
   "osk_lift_ids_on_map": [
-   23,
-   23
+   13,
+   13
   ],
   "reachable": [
-   60,
-   60
+   34,
+   34
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 4,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "centrum-kozinec",
+  "name": "Ski centrum Kozinec",
+  "region": "Zilina, Slovakia",
+  "seconds": 31,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 11,
+  "lifts": 3,
+  "runs": 15,
+  "named": 0,
+  "km": 5.0,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   15,
+   15
   ],
   "conn": {
    "unreachable": 0,
@@ -237,50 +285,663 @@
   "gate": "publish"
  },
  {
-  "id": "klausberg-skiarena",
-  "name": "Klausberg Skiarena",
-  "region": "Bolzano/Bozen, Italy",
-  "seconds": 221,
+  "id": "charlotte-pass",
+  "name": "Charlotte Pass",
+  "region": "New South Wales, Australia",
+  "seconds": 28,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 5,
+  "osk_runs": 24,
+  "lifts": 5,
+  "runs": 25,
+  "named": 24,
+  "km": 11.2,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   25,
+   25
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "davraz-dag",
+  "name": "Davraz Dağı",
+  "region": "Isparta, TR",
+  "seconds": 27,
   "hold": [
    "build stopped: no map"
   ],
   "soft": [],
-  "osk_lifts": 20,
-  "osk_runs": 83,
+  "osk_lifts": 7,
+  "osk_runs": 18,
   "gate": "hold"
  },
  {
-  "id": "kopaonik",
-  "name": "Kopaonik",
-  "region": "Mitrovica, RS",
-  "seconds": 69,
+  "id": "edelweiss",
+  "name": "エーデルワイススキーリゾート, Edelweiss",
+  "region": "Tochigi Prefecture, Japan",
+  "seconds": 64,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 5,
+  "osk_runs": 17,
+  "lifts": 5,
+  "runs": 17,
+  "named": 6,
+  "km": 8.7,
+  "osk_lift_ids_on_map": [
+   5,
+   5
+  ],
+  "reachable": [
+   17,
+   17
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 15,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "eikedalen-skisenter",
+  "name": "Eikedalen skisenter",
+  "region": "Vestland, Norway",
+  "seconds": 41,
   "hold": [
-   "overlaps center-kopaonik (already built): same ski area, 27 shared lifts",
    "build stopped: no map"
   ],
   "soft": [],
-  "osk_lifts": 27,
-  "osk_runs": 128,
+  "osk_lifts": 9,
+  "osk_runs": 18,
   "gate": "hold"
  },
  {
-  "id": "meiho",
-  "name": "めいほうスキー場, Meiho",
-  "region": "Gifu Prefecture, Japan",
+  "id": "grovelfjall",
+  "name": "Grovelfjall",
+  "region": "Dalarna, Sweden",
+  "seconds": 66,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 6,
+  "osk_runs": 20,
+  "lifts": 6,
+  "runs": 27,
+  "named": 10,
+  "km": 6.8,
+  "osk_lift_ids_on_map": [
+   6,
+   6
+  ],
+  "reachable": [
+   27,
+   27
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "hakodate-nanae-snowpark",
+  "name": "函館七飯スノーパーク, Hakodate Nanae Snowpark",
+  "region": "Hokkaido Prefecture, Japan",
+  "seconds": 74,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 13,
+  "lifts": 3,
+  "runs": 13,
+  "named": 2,
+  "km": 14.4,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   13,
+   13
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "hliarfjall",
+  "name": "Hlíðarfjall",
+  "region": "Northeast, IS",
+  "seconds": 47,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 7,
+  "osk_runs": 16,
+  "gate": "hold"
+ },
+ {
+  "id": "iizuna-higashi-kogen",
+  "name": "いいづなリゾートスキー場, IIZUNA HIGASHI KOGEN RESORT",
+  "region": "Nagano Prefecture, Japan",
   "seconds": 61,
   "hold": [],
   "soft": [
    "ratings not checked against the resort"
   ],
-  "osk_lifts": 6,
-  "osk_runs": 18,
-  "lifts": 6,
-  "runs": 18,
-  "named": 12,
-  "km": 12.7,
+  "osk_lifts": 3,
+  "osk_runs": 14,
+  "lifts": 3,
+  "runs": 14,
+  "named": 0,
+  "km": 8.2,
   "osk_lift_ids_on_map": [
-   6,
-   6
+   3,
+   3
+  ],
+  "reachable": [
+   14,
+   14
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "isaberg-hestra",
+  "name": "Isaberg (Hestra)",
+  "region": "Jonkoping, Sweden",
+  "seconds": 32,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 7,
+  "osk_runs": 16,
+  "lifts": 7,
+  "runs": 17,
+  "named": 10,
+  "km": 3.8,
+  "osk_lift_ids_on_map": [
+   7,
+   7
+  ],
+  "reachable": [
+   17,
+   17
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "kokhta-mitarbi",
+  "name": "Kokhta - Mitarbi",
+  "region": "Samtskhe-Javakheti, GE",
+  "seconds": 10,
+  "hold": [
+   "build stopped: fetch_dem.py failed:"
+  ],
+  "soft": [],
+  "osk_lifts": 5,
+  "osk_runs": 26,
+  "gate": "hold"
+ },
+ {
+  "id": "kolasin-1450-kolasin-1450-rezort-1450",
+  "name": "Kolašin 1450 ski resort, Kolašin 1450 ski rezort, Колашин 1450 ски резорт",
+  "region": "Andrijevica, ME",
+  "seconds": 30,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 5,
+  "osk_runs": 27,
+  "gate": "hold"
+ },
+ {
+  "id": "lofsdalen",
+  "name": "Lofsdalen",
+  "region": "Jamtland, Sweden",
+  "seconds": 64,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 10,
+  "osk_runs": 32,
+  "lifts": 10,
+  "runs": 32,
+  "named": 24,
+  "km": 26.6,
+  "osk_lift_ids_on_map": [
+   10,
+   10
+  ],
+  "reachable": [
+   32,
+   32
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "luoteis-himos",
+  "name": "Luoteis-Himos",
+  "region": "Central Finland, Finland",
+  "seconds": 47,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 7,
+  "osk_runs": 16,
+  "gate": "hold"
+ },
+ {
+  "id": "ontake",
+  "name": "御嶽スキー場, Ontake",
+  "region": "Nagano Prefecture, Japan",
+  "seconds": 103,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 3,
+  "osk_runs": 16,
+  "gate": "hold"
+ },
+ {
+  "id": "pyhatunturi-luosto",
+  "name": "Pyhätunturi - Luosto",
+  "region": "Lapland, Finland",
+  "seconds": 1066,
+  "hold": [
+   "29% of the run length has no rating in OpenStreetMap",
+   "lifts not joined to the rest of the map (isolated by rule): "
+  ],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 13,
+  "osk_runs": 54,
+  "lifts": 13,
+  "runs": 55,
+  "named": 24,
+  "km": 22.4,
+  "osk_lift_ids_on_map": [
+   13,
+   13
+  ],
+  "reachable": [
+   41,
+   55
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 29,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "hold"
+ },
+ {
+  "id": "ramzova",
+  "name": "Ramzová",
+  "region": "Olomouc, Czechia",
+  "seconds": 48,
+  "hold": [
+   "4 dead-end runs"
+  ],
+  "soft": [
+   "isolated by rule: Moby",
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 3,
+  "osk_runs": 12,
+  "lifts": 3,
+  "runs": 10,
+  "named": 0,
+  "km": 3.1,
+  "osk_lift_ids_on_map": [
+   3,
+   3
+  ],
+  "reachable": [
+   10,
+   10
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 4,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "hold"
+ },
+ {
+  "id": "rosa-khutor",
+  "name": "Роза Хутор, Rosa Khutor",
+  "region": "Krasnodar, RU",
+  "seconds": 70,
+  "hold": [],
+  "soft": [
+   "lift ends: 0 outside the network, 8 with no run",
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 26,
+  "osk_runs": 124,
+  "lifts": 27,
+  "runs": 175,
+  "named": 44,
+  "km": 62.5,
+  "osk_lift_ids_on_map": [
+   26,
+   26
+  ],
+  "reachable": [
+   174,
+   176
+  ],
+  "conn": {
+   "unreachable": 2,
+   "dead_end": 8,
+   "outside_core": 0,
+   "lift_end": 8,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "safsen",
+  "name": "Säfsen",
+  "region": "Dalarna, Sweden",
+  "seconds": 30,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 7,
+  "osk_runs": 17,
+  "lifts": 7,
+  "runs": 17,
+  "named": 14,
+  "km": 8.3,
+  "osk_lift_ids_on_map": [
+   7,
+   7
+  ],
+  "reachable": [
+   17,
+   17
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "sapporo-teine",
+  "name": "サッポロテイネ, Sapporo Teine",
+  "region": "Hokkaido Prefecture, Japan",
+  "seconds": 90,
+  "hold": [],
+  "soft": [
+   "isolated by rule: Lift",
+   "ratings not checked against the resort"
+  ],
+  "osk_lifts": 12,
+  "osk_runs": 20,
+  "lifts": 12,
+  "runs": 21,
+  "named": 14,
+  "km": 14.0,
+  "osk_lift_ids_on_map": [
+   12,
+   12
+  ],
+  "reachable": [
+   21,
+   21
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 1,
+  "gate": "publish"
+ },
+ {
+  "id": "sirdal-skisenter",
+  "name": "Sirdal Skisenter",
+  "region": "Agder, Norway",
+  "seconds": 48,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 11,
+  "osk_runs": 27,
+  "lifts": 11,
+  "runs": 31,
+  "named": 0,
+  "km": 14.9,
+  "osk_lift_ids_on_map": [
+   11,
+   11
+  ],
+  "reachable": [
+   31,
+   31
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "skarslia-og-akesenter",
+  "name": "Skarslia Ski- og Akesenter",
+  "region": "Viken, Norway",
+  "seconds": 32,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 2,
+  "osk_runs": 10,
+  "gate": "hold"
+ },
+ {
+  "id": "skiarena-karlov",
+  "name": "Skiarena Karlov",
+  "region": "Moravian-Silesian, Czechia",
+  "seconds": 31,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 7,
+  "osk_runs": 16,
+  "lifts": 7,
+  "runs": 15,
+  "named": 9,
+  "km": 6.2,
+  "osk_lift_ids_on_map": [
+   7,
+   7
+  ],
+  "reachable": [
+   15,
+   15
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 0,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 0
+  },
+  "guess_pct": 0,
+  "ratings": "OpenStreetMap, not checked",
+  "terrain_res": 30,
+  "gate": "publish"
+ },
+ {
+  "id": "slavske-trostyan",
+  "name": "Slavske - Trostyan",
+  "region": "Lviv, UA",
+  "seconds": 44,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 7,
+  "osk_runs": 15,
+  "gate": "hold"
+ },
+ {
+  "id": "sobolinaya",
+  "name": "Гора Соболиная (Sobolinaya)",
+  "region": "Irkutsk, RU",
+  "seconds": 28,
+  "hold": [],
+  "soft": [
+   "ratings not checked against the resort",
+   "30 m terrain"
+  ],
+  "osk_lifts": 7,
+  "osk_runs": 15,
+  "lifts": 7,
+  "runs": 18,
+  "named": 18,
+  "km": 13.2,
+  "osk_lift_ids_on_map": [
+   7,
+   7
   ],
   "reachable": [
    18,
@@ -294,35 +955,38 @@
    "uphill": 0,
    "doubled": 0
   },
-  "guess_pct": 6,
+  "guess_pct": 0,
   "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
+  "terrain_res": 30,
   "gate": "publish"
  },
  {
-  "id": "orcieres-merlette",
-  "name": "Orcières Merlette",
-  "region": "Hautes-Alpes, France",
-  "seconds": 212,
-  "hold": [],
+  "id": "stacja-narciarska-kotelnica-biaczanska-k",
+  "name": "Stacja Narciarska Kotelnica Białczańska, Kotelnica Białczańska Ski Station",
+  "region": "Lesser Poland Voivodeship, Poland",
+  "seconds": 45,
+  "hold": [
+   "overlaps osrodek-narciarski-kotelnica-biaczanska (12 shared lifts): two maps of one place",
+   "8 runs drawn twice"
+  ],
   "soft": [
-   "isolated by rule: Soleil, ESF, Clot, jardin des neiges",
+   "isolated by rule: T-bar 12",
    "ratings not checked against the resort",
-   "2 lift ends joined by rule"
+   "30 m terrain"
   ],
-  "osk_lifts": 26,
-  "osk_runs": 67,
-  "lifts": 26,
-  "runs": 104,
-  "named": 41,
-  "km": 49.4,
+  "osk_lifts": 11,
+  "osk_runs": 28,
+  "lifts": 12,
+  "runs": 37,
+  "named": 28,
+  "km": 23.3,
   "osk_lift_ids_on_map": [
-   26,
-   26
+   11,
+   11
   ],
   "reachable": [
-   104,
-   104
+   37,
+   37
   ],
   "conn": {
    "unreachable": 0,
@@ -330,122 +994,49 @@
    "outside_core": 0,
    "lift_end": 0,
    "uphill": 0,
-   "doubled": 0
+   "doubled": 8
   },
   "guess_pct": 0,
   "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
+  "terrain_res": 30,
+  "gate": "hold"
  },
  {
-  "id": "ovronnaz",
-  "name": "Ovronnaz",
-  "region": "Valais, Switzerland",
-  "seconds": 82,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Bébé Ovronnaz",
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 7,
-  "osk_runs": 40,
-  "lifts": 7,
-  "runs": 43,
-  "named": 18,
-  "km": 17.2,
-  "osk_lift_ids_on_map": [
-   7,
-   7
-  ],
-  "reachable": [
-   43,
-   44
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "schladming-dachstein",
-  "name": "Schladming Dachstein",
-  "region": "Styria, Austria",
-  "seconds": null,
+  "id": "sun-meadows-kiyosato",
+  "name": "サンメドウズ清里スキー場, Sun Meadows Kiyosato",
+  "region": "Yamanashi Prefecture, Japan",
+  "seconds": 69,
   "hold": [
    "build stopped: no map"
   ],
   "soft": [],
-  "osk_lifts": 73,
-  "osk_runs": 342,
+  "osk_lifts": 5,
+  "osk_runs": 14,
   "gate": "hold"
  },
  {
-  "id": "schonried-saanenmoser-zweisimmen-st-step",
-  "name": "Schönried - Saanenmöser - Zweisimmen - St. Stephan",
-  "region": "Bern, Switzerland",
-  "seconds": 216,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 16,
-  "osk_runs": 74,
-  "lifts": 16,
-  "runs": 75,
-  "named": 20,
-  "km": 60.8,
-  "osk_lift_ids_on_map": [
-   16,
-   16
-  ],
-  "reachable": [
-   75,
-   75
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 1,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "see",
-  "name": "See",
-  "region": "Tyrol, Austria",
-  "seconds": 80,
+  "id": "tandadalen",
+  "name": "Tandådalen",
+  "region": "Dalarna, Sweden",
+  "seconds": 56,
   "hold": [],
   "soft": [
    "ratings not checked against the resort",
    "30 m terrain"
   ],
-  "osk_lifts": 10,
-  "osk_runs": 72,
-  "lifts": 10,
-  "runs": 88,
-  "named": 34,
-  "km": 38.5,
+  "osk_lifts": 25,
+  "osk_runs": 50,
+  "lifts": 26,
+  "runs": 48,
+  "named": 26,
+  "km": 23.8,
   "osk_lift_ids_on_map": [
-   10,
-   10
+   25,
+   25
   ],
   "reachable": [
-   93,
-   93
+   48,
+   48
   ],
   "conn": {
    "unreachable": 0,
@@ -461,27 +1052,28 @@
   "gate": "publish"
  },
  {
-  "id": "shinshu-matsumoto-nomugitoge",
-  "name": "信州松本 野麦峠スキー場, Shinshu-Matsumoto Nomugitoge",
-  "region": "Nagano Prefecture, Japan",
-  "seconds": 81,
+  "id": "varingskollen",
+  "name": "Varingskollen",
+  "region": "Viken, Norway",
+  "seconds": 40,
   "hold": [],
   "soft": [
-   "ratings not checked against the resort"
+   "ratings not checked against the resort",
+   "30 m terrain"
   ],
-  "osk_lifts": 4,
-  "osk_runs": 11,
-  "lifts": 4,
-  "runs": 12,
-  "named": 0,
-  "km": 8.2,
+  "osk_lifts": 5,
+  "osk_runs": 14,
+  "lifts": 5,
+  "runs": 21,
+  "named": 5,
+  "km": 5.1,
   "osk_lift_ids_on_map": [
-   4,
-   4
+   5,
+   5
   ],
   "reachable": [
-   12,
-   12
+   21,
+   21
   ],
   "conn": {
    "unreachable": 0,
@@ -493,166 +1085,46 @@
   },
   "guess_pct": 0,
   "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
+  "terrain_res": 30,
   "gate": "publish"
  },
  {
-  "id": "suhara",
-  "name": "須原スキー場, Suhara",
-  "region": "Niigata Prefecture, Japan",
-  "seconds": 77,
+  "id": "vihti-center",
+  "name": "Vihti Ski Center",
+  "region": "Uusimaa, Finland",
+  "seconds": 30,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 10,
+  "osk_runs": 28,
+  "gate": "hold"
+ },
+ {
+  "id": "volen",
+  "name": "Волен (Volen)",
+  "region": "Moscow Oblast, RU",
+  "seconds": 33,
+  "hold": [
+   "build stopped: no map"
+  ],
+  "soft": [],
+  "osk_lifts": 11,
+  "osk_runs": 23,
+  "gate": "hold"
+ },
+ {
+  "id": "whitepia-takasu",
+  "name": "ホワイトピアたかす, WhitePIA Takasu",
+  "region": "Gifu Prefecture, Japan",
+  "seconds": 79,
   "hold": [
    "build stopped: no map"
   ],
   "soft": [],
   "osk_lifts": 4,
-  "osk_runs": 11,
-  "gate": "hold"
- },
- {
-  "id": "takasu-snow-park",
-  "name": "高鷲スノーパーク, Takasu Snow Park",
-  "region": "Gifu Prefecture, Japan",
-  "seconds": 55,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
   "osk_runs": 20,
-  "lifts": 4,
-  "runs": 20,
-  "named": 13,
-  "km": 16.9,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   20,
-   20
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 2,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "wildhaus",
-  "name": "Wildhaus",
-  "region": "Saint Gallen, Switzerland",
-  "seconds": 226,
-  "hold": [],
-  "soft": [
-   "isolated by rule: Magic carpet, Magic carpet",
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 9,
-  "osk_runs": 35,
-  "lifts": 9,
-  "runs": 50,
-  "named": 15,
-  "km": 30.7,
-  "osk_lift_ids_on_map": [
-   9,
-   9
-  ],
-  "reachable": [
-   50,
-   50
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 1,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 1
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "winghills-shiratori",
-  "name": "ウィングヒルズ白鳥リゾート, WINGHILLS Shiratori",
-  "region": "Gifu Prefecture, Japan",
-  "seconds": 73,
-  "hold": [],
-  "soft": [
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 4,
-  "osk_runs": 13,
-  "lifts": 4,
-  "runs": 12,
-  "named": 0,
-  "km": 10.1,
-  "osk_lift_ids_on_map": [
-   4,
-   4
-  ],
-  "reachable": [
-   12,
-   12
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 0
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
- },
- {
-  "id": "zao-onsen",
-  "name": "蔵王温泉スキー場, Zao Onsen",
-  "region": "Yamagata Prefecture, Japan",
-  "seconds": 114,
-  "hold": [],
-  "soft": [
-   "isolated by rule: パラダイス第３ペア",
-   "ratings not checked against the resort"
-  ],
-  "osk_lifts": 35,
-  "osk_runs": 91,
-  "lifts": 35,
-  "runs": 88,
-  "named": 15,
-  "km": 39.9,
-  "osk_lift_ids_on_map": [
-   35,
-   35
-  ],
-  "reachable": [
-   88,
-   88
-  ],
-  "conn": {
-   "unreachable": 0,
-   "dead_end": 0,
-   "outside_core": 0,
-   "lift_end": 0,
-   "uphill": 0,
-   "doubled": 1
-  },
-  "guess_pct": 0,
-  "ratings": "OpenStreetMap, not checked",
-  "terrain_res": 1,
-  "gate": "publish"
+  "gate": "hold"
  }
 ]
