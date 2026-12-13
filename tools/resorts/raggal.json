@@ -1,0 +1,38 @@
+{
+ "id": "raggal",
+ "name": "Raggal",
+ "region": "Vorarlberg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/539425634",
+ "include_ways": [
+  128279862,
+  128279871,
+  128279901
+ ],
+ "osm_bbox": [
+  9.8219,
+  47.2001,
+  9.8487,
+  47.2149
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d53d93d837134aac8529a0541c4a761acf0a0ad5",
+  "cc": "AT",
+  "runs": 16,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "http://www.skilifte-raggal.com/"
+ },
+ "area_name": "Raggal",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

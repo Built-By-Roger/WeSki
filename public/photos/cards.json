@@ -2399,6 +2399,11 @@
   "runs": 136,
   "lifts": 69
  },
+ "le-lioran": {
+  "made": "2026-12-13",
+  "runs": 52,
+  "lifts": 19
+ },
  "le-massif": {
   "made": "2026-11-25",
   "runs": 59,
@@ -3089,6 +3094,11 @@
   "runs": 24,
   "lifts": 11
  },
+ "mulligan-s-hollow": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 6
+ },
  "muntele-mic": {
   "made": "2026-12-13",
   "runs": 7,
@@ -3628,6 +3638,11 @@
   "made": "2026-12-13",
   "runs": 30,
   "lifts": 13
+ },
+ "raggal": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 3
  },
  "ragged": {
   "made": "2026-11-25",
@@ -4779,6 +4794,11 @@
   "runs": 16,
   "lifts": 4
  },
+ "tarvisio-tarvis": {
+  "made": "2026-12-13",
+  "runs": 28,
+  "lifts": 17
+ },
  "tateyama-sanroku": {
   "made": "2026-12-13",
   "runs": 0,
@@ -5333,5 +5353,10 @@
   "made": "2026-12-13",
   "runs": 82,
   "lifts": 55
+ },
+ "zuoz": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 7
  }
 }
