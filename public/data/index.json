@@ -147,6 +147,27 @@
   ]
  },
  {
+  "id": "aizukogen-nango",
+  "name": "\u5357\u90f7\u30b9\u30ad\u30fc\u5834, Aizukogen Nango",
+  "region": "Fukushima Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 37.25624,
+  "lon": 139.56994,
+  "baseLat": 37.26641,
+  "baseLon": 139.54589,
+  "top": 996,
+  "base": 517,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 245396,
+  "checked": false,
+  "ext": [
+   3108,
+   2296
+  ]
+ },
+ {
   "id": "al-skisenter",
   "name": "\u00c5l skisenter",
   "region": "Viken, Norway",
@@ -564,7 +585,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -925,7 +946,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1666,7 +1687,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2224,6 +2245,28 @@
   ]
  },
  {
+  "id": "bukowina",
+  "name": "\u0411\u0443\u043a\u043e\u0432\u0435\u043b\u044c, Bukowina",
+  "region": "Ivano-Frankivs'k, UA",
+  "tz": "Europe/Kyiv",
+  "lat": 48.36813,
+  "lon": 24.36914,
+  "baseLat": 48.35369,
+  "baseLon": 24.41635,
+  "top": 1371,
+  "base": 879,
+  "trails": 69,
+  "lifts": 27,
+  "zones": true,
+  "bytes": 1315087,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5278,
+   5306
+  ]
+ },
+ {
   "id": "burke",
   "name": "Burke Mountain",
   "region": "Vermont, USA",
@@ -2258,7 +2301,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2279,7 +2322,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -2732,6 +2775,28 @@
   "ext": [
    2632,
    3248
+  ]
+ },
+ {
+  "id": "cerro-catedral",
+  "name": "Cerro Catedral",
+  "region": "Rio Negro, Argentina",
+  "tz": "America/Argentina/Salta",
+  "lat": -41.16948,
+  "lon": -71.48655,
+  "baseLat": -41.16445,
+  "baseLon": -71.44395,
+  "top": 2094,
+  "base": 1036,
+  "trails": 53,
+  "lifts": 33,
+  "zones": true,
+  "bytes": 838468,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4578,
+   4214
   ]
  },
  {
@@ -4256,7 +4321,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -4363,7 +4428,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -4577,7 +4642,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -4667,6 +4732,28 @@
   "ext": [
    3598,
    8092
+  ]
+ },
+ {
+  "id": "hochficht-bohmerwald",
+  "name": "Hochficht-B\u00f6hmerwald",
+  "region": "South Bohemian, Czechia",
+  "tz": "Europe/Vienna",
+  "lat": 48.73688,
+  "lon": 13.92061,
+  "baseLat": 48.73843,
+  "baseLon": 13.88585,
+  "top": 1334,
+  "base": 858,
+  "trails": 17,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 606053,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5712,
+   2968
   ]
  },
  {
@@ -7430,7 +7517,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -9365,7 +9452,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -9864,6 +9951,28 @@
   ]
  },
  {
+  "id": "resort-hebei-aad9d1",
+  "name": "\u7fe0\u4e91\u5c71\u94f6\u6cb3\u6ed1\u96ea\u573a",
+  "region": "Hebei, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.99686,
+  "lon": 115.31635,
+  "baseLat": 40.99805,
+  "baseLon": 115.30192,
+  "top": 1633,
+  "base": 1333,
+  "trails": 10,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 159284,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2184,
+   1568
+  ]
+ },
+ {
   "id": "resort-murmansk",
   "name": "\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0412\u0443\u0434\u044a\u044f\u0432\u0440",
   "region": "Murmansk, RU",
@@ -9948,6 +10057,28 @@
   "ext": [
    3934,
    3500
+  ]
+ },
+ {
+  "id": "romme-alpin",
+  "name": "Romme Alpin",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 60.38293,
+  "lon": 15.42393,
+  "baseLat": 60.39186,
+  "baseLon": 15.38416,
+  "top": 408,
+  "base": 143,
+  "trails": 39,
+  "lifts": 17,
+  "zones": false,
+  "bytes": 468866,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3262,
+   2814
   ]
  },
  {
@@ -10452,7 +10583,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -12946,6 +13077,27 @@
   ]
  },
  {
+  "id": "washigatake",
+  "name": "\u9df2\u30f6\u5cb3\u30b9\u30ad\u30fc\u5834, Washigatake",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.94732,
+  "lon": 136.94304,
+  "baseLat": 35.9444,
+  "baseLon": 136.9196,
+  "top": 1347,
+  "base": 901,
+  "trails": 6,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 239307,
+  "checked": false,
+  "ext": [
+   3024,
+   1722
+  ]
+ },
+ {
   "id": "waterville-valley",
   "name": "Waterville Valley",
   "region": "New Hampshire, USA",
@@ -13001,7 +13153,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

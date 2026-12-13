@@ -545,6 +545,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "aizukogen-nango": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "al-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -1026,6 +1030,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "bukowina": {
+   "country": "UA",
+   "checked": "2026-12-13"
+  },
   "burke": {
    "country": "US",
    "phone": "802-626-7377",
@@ -1133,6 +1141,10 @@
    "checked": "2026-12-13"
   },
   "cerro-bayo": {
+   "country": "AR",
+   "checked": "2026-12-13"
+  },
+  "cerro-catedral": {
    "country": "AR",
    "checked": "2026-12-13"
   },
@@ -1552,6 +1564,10 @@
   },
   "hintertuxer-gletscher": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "hochficht-bohmerwald": {
+   "country": "CZ",
    "checked": "2026-12-13"
   },
   "hochzillertal-hochfugen": {
@@ -2703,6 +2719,10 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "resort-hebei-aad9d1": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
   "resort-murmansk": {
    "country": "RU",
    "checked": "2026-12-13"
@@ -2721,6 +2741,10 @@
   },
   "riksgransen": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "romme-alpin": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "rotarun": {
@@ -3401,6 +3425,10 @@
    "label": "Wachusett Ski Patrol",
    "source": "https://www.wachusett.com/wp-content/uploads/2025/09/Coordinator-Manual.pdf",
    "checked": "2026-11-23"
+  },
+  "washigatake": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "waterville-valley": {
    "country": "US",
