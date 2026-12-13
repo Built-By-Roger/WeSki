@@ -1,0 +1,36 @@
+{
+ "id": "gonten",
+ "name": "Gonten",
+ "region": "Appenzell Innerrhoden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/6051281",
+ "include_ways": [
+  96395336,
+  96395337
+ ],
+ "osm_bbox": [
+  9.3359,
+  47.3123,
+  9.3536,
+  47.322
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "50fde6201d44abc28b7fb507385622ce82d763f3",
+  "cc": "CH",
+  "runs": 6,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.skilifte-alpsteinblick.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}
