@@ -49,6 +49,11 @@
   "runs": 63,
   "lifts": 4
  },
+ "appalachian-mountain": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 6
+ },
  "arapahoe-basin": {
   "made": "2026-11-24",
   "runs": 164,
@@ -184,6 +189,11 @@
   "runs": 62,
   "lifts": 10
  },
+ "bradford": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 9
+ },
  "brandywine": {
   "made": "2026-11-25",
   "runs": 9,
@@ -239,6 +249,11 @@
   "runs": 79,
   "lifts": 6
  },
+ "bryce": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 6
+ },
  "burke": {
   "made": "2026-11-25",
   "runs": 56,
@@ -272,6 +287,11 @@
  "catamount": {
   "made": "2026-11-25",
   "runs": 46,
+  "lifts": 7
+ },
+ "centre-de-le-relais": {
+  "made": "2026-12-13",
+  "runs": 31,
   "lifts": 7
  },
  "china-peak-mountain": {
@@ -358,6 +378,11 @@
   "made": "2026-11-25",
   "runs": 94,
   "lifts": 6
+ },
+ "granite-gorge": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 4
  },
  "granite-peak": {
   "made": "2026-11-25",
@@ -584,6 +609,11 @@
   "runs": 25,
   "lifts": 5
  },
+ "mont-habitant": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 3
+ },
  "mont-orford": {
   "made": "2026-11-25",
   "runs": 59,
@@ -609,9 +639,19 @@
   "runs": 60,
   "lifts": 6
  },
+ "montcalm": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 9
+ },
  "morin-heights": {
   "made": "2026-12-13",
   "runs": 32,
+  "lifts": 5
+ },
+ "mount-abram": {
+  "made": "2026-12-13",
+  "runs": 50,
   "lifts": 5
  },
  "mount-ashland": {
@@ -763,6 +803,11 @@
   "made": "2026-11-25",
   "runs": 36,
   "lifts": 11
+ },
+ "peek-n-peak": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 10
  },
  "perfect-north-slopes": {
   "made": "2026-11-25",
@@ -1083,6 +1128,11 @@
   "made": "2026-11-25",
   "runs": 48,
   "lifts": 10
+ },
+ "whaleback-mountain": {
+  "made": "2026-12-13",
+  "runs": 31,
+  "lifts": 5
  },
  "whistler-blackcomb": {
   "made": "2026-11-25",

@@ -131,6 +131,10 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
+  "appalachian-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "arapahoe-basin": {
    "country": "US",
    "checked": "2026-11-24"
@@ -293,6 +297,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "bradford": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "brandywine": {
    "country": "US",
    "phone": "800-875-4241",
@@ -362,6 +370,10 @@
    "source": "https://brundage.com/slope-safety/",
    "checked": "2026-11-23"
   },
+  "bryce": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "burke": {
    "country": "US",
    "phone": "802-626-7377",
@@ -403,6 +415,10 @@
    "hours": "During lift operations",
    "source": "https://catamountski.com/winter/the-mountain/uphill",
    "checked": "2026-11-23"
+  },
+  "centre-de-le-relais": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "china-peak-mountain": {
    "country": "US",
@@ -508,6 +524,10 @@
   "grand-targhee": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "granite-gorge": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "granite-peak": {
    "country": "US",
@@ -783,6 +803,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "mont-habitant": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mont-orford": {
    "country": "CA",
    "phone": "819-843-6548 ext. 8448",
@@ -812,8 +836,16 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "montcalm": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "morin-heights": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "mount-abram": {
+   "country": "US",
    "checked": "2026-12-13"
   },
   "mount-ashland": {
@@ -1005,6 +1037,10 @@
    "label": "Pats Peak Ski Patrol",
    "source": "https://patspeak.com/?p=3375",
    "checked": "2026-11-23"
+  },
+  "peek-n-peak": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "perfect-north-slopes": {
    "country": "US",
@@ -1401,6 +1437,10 @@
   "welch-village": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "whaleback-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "whistler-blackcomb": {
    "country": "CA",

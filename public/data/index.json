@@ -212,6 +212,27 @@
   ]
  },
  {
+  "id": "appalachian-mountain",
+  "name": "Appalachian Mountain",
+  "region": "North Carolina, USA",
+  "tz": "America/New_York",
+  "lat": 36.17114,
+  "lon": -81.66469,
+  "baseLat": 36.17411,
+  "baseLon": -81.66298,
+  "top": 1192,
+  "base": 1114,
+  "trails": 10,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 160826,
+  "checked": false,
+  "ext": [
+   1372,
+   1302
+  ]
+ },
+ {
   "id": "arapahoe-basin",
   "name": "Arapahoe Basin",
   "region": "Colorado, USA",
@@ -781,6 +802,27 @@
   ]
  },
  {
+  "id": "bradford",
+  "name": "Ski Bradford",
+  "region": "Massachusetts, USA",
+  "tz": "America/New_York",
+  "lat": 42.74175,
+  "lon": -71.05856,
+  "baseLat": 42.743,
+  "baseLon": -71.05474,
+  "top": 80,
+  "base": 15,
+  "trails": 15,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 156458,
+  "checked": false,
+  "ext": [
+   1358,
+   1372
+  ]
+ },
+ {
   "id": "brandywine",
   "name": "Brandywine",
   "region": "Ohio, USA",
@@ -1012,6 +1054,27 @@
   ]
  },
  {
+  "id": "bryce",
+  "name": "Bryce",
+  "region": "Virginia, USA",
+  "tz": "America/New_York",
+  "lat": 38.81043,
+  "lon": -78.76818,
+  "baseLat": 38.81726,
+  "baseLon": -78.76534,
+  "top": 515,
+  "base": 383,
+  "trails": 12,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 186685,
+  "checked": false,
+  "ext": [
+   1400,
+   1862
+  ]
+ },
+ {
   "id": "burke",
   "name": "Burke Mountain",
   "region": "Vermont, USA",
@@ -1157,6 +1220,27 @@
   "ext": [
    2324,
    1932
+  ]
+ },
+ {
+  "id": "centre-de-le-relais",
+  "name": "Centre de Ski Le Relais",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 46.93291,
+  "lon": -71.29417,
+  "baseLat": 46.93777,
+  "baseLon": -71.30363,
+  "top": 427,
+  "base": 206,
+  "trails": 32,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 301916,
+  "checked": false,
+  "ext": [
+   1918,
+   2366
   ]
  },
  {
@@ -1515,6 +1599,27 @@
   "ext": [
    3752,
    5040
+  ]
+ },
+ {
+  "id": "granite-gorge",
+  "name": "Granite Gorge",
+  "region": "New Hampshire, USA",
+  "tz": "America/New_York",
+  "lat": 42.9669,
+  "lon": -72.21312,
+  "baseLat": 42.97062,
+  "baseLon": -72.21215,
+  "top": 400,
+  "base": 250,
+  "trails": 16,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 145849,
+  "checked": false,
+  "ext": [
+   1582,
+   1358
   ]
  },
  {
@@ -2469,6 +2574,27 @@
   ]
  },
  {
+  "id": "mont-habitant",
+  "name": "Mont Habitant",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 45.87492,
+  "lon": -74.16906,
+  "baseLat": 45.88051,
+  "baseLon": -74.17578,
+  "top": 370,
+  "base": 206,
+  "trails": 12,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 179540,
+  "checked": false,
+  "ext": [
+   1554,
+   1624
+  ]
+ },
+ {
   "id": "mont-orford",
   "name": "Mont Orford",
   "region": "Quebec, Canada",
@@ -2574,6 +2700,27 @@
   ]
  },
  {
+  "id": "montcalm",
+  "name": "Ski Montcalm",
+  "region": "Quebec, Canada",
+  "tz": "America/Toronto",
+  "lat": 46.03729,
+  "lon": -73.8299,
+  "baseLat": 46.04343,
+  "baseLon": -73.82868,
+  "top": 324,
+  "base": 213,
+  "trails": 22,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 210724,
+  "checked": false,
+  "ext": [
+   2002,
+   1778
+  ]
+ },
+ {
   "id": "morin-heights",
   "name": "Ski Morin Heights",
   "region": "Quebec, Canada",
@@ -2592,6 +2739,27 @@
   "ext": [
    1932,
    2030
+  ]
+ },
+ {
+  "id": "mount-abram",
+  "name": "Mount Abram",
+  "region": "Maine, USA",
+  "tz": "America/New_York",
+  "lat": 44.36957,
+  "lon": -70.71315,
+  "baseLat": 44.37933,
+  "baseLon": -70.70663,
+  "top": 606,
+  "base": 291,
+  "trails": 50,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 310018,
+  "checked": false,
+  "ext": [
+   2380,
+   2366
   ]
  },
  {
@@ -3227,6 +3395,27 @@
   "ext": [
    2016,
    2478
+  ]
+ },
+ {
+  "id": "peek-n-peak",
+  "name": "Peek'n Peak",
+  "region": "New York, USA",
+  "tz": "America/New_York",
+  "lat": 42.06314,
+  "lon": -79.74451,
+  "baseLat": 42.06378,
+  "baseLon": -79.73658,
+  "top": 537,
+  "base": 431,
+  "trails": 25,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 234771,
+  "checked": false,
+  "ext": [
+   1876,
+   2058
   ]
  },
  {
@@ -4578,6 +4767,27 @@
   "ext": [
    1946,
    2436
+  ]
+ },
+ {
+  "id": "whaleback-mountain",
+  "name": "Whaleback Mountain",
+  "region": "New Hampshire, USA",
+  "tz": "America/New_York",
+  "lat": 43.59528,
+  "lon": -72.18343,
+  "baseLat": 43.6016,
+  "baseLon": -72.18108,
+  "top": 544,
+  "base": 347,
+  "trails": 31,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 214477,
+  "checked": false,
+  "ext": [
+   1736,
+   1890
   ]
  },
  {
