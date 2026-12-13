@@ -10,6 +10,8 @@ import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:net';
+import { LOCK } from '../../src/motionlock.js';
+import { settled, until } from './wait.mjs';
 
 const PORT = await new Promise((res) => { const s = createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => res(port)); }); });
 const ORIGIN = `http://127.0.0.1:${PORT}`;
@@ -49,7 +51,7 @@ async function travel(pts, speed, { secs = Infinity, from = 0 } = {}) {
   const states = [];
   for (const [latitude, longitude] of ll) {
     await context.setGeolocation({ latitude, longitude, accuracy: 5 });
-    await page.waitForTimeout(1000);
+    await page.waitForTimeout(1000);   // a fixed time on purpose: the app works out the speed from one position a second
     states.push(await locked());
   }
   return states;
@@ -97,7 +99,7 @@ try {
   const [lat0, lon0] = await page.evaluate((p) => globalThis.window.skiwithme.geo.toLatLon(p[0], p[1]), run);
   await context.setGeolocation({ latitude: lat0, longitude: lon0, accuracy: 5 });
   await page.locator('#fabs [data-act="locate"]').click();
-  await page.waitForTimeout(1500);
+  await until(page, 'the first position to reach the app', () => globalThis.window.skiwithme.me);
 
   // ---- 1. skiing locks
   let st = await travel(run, 9, { secs: 8 });
@@ -110,7 +112,7 @@ try {
 
   // ---- 2. SOS opens above the lock
   await page.locator('#mlock [data-act="sos"]').click();
-  await page.waitForTimeout(400);
+  await settled(page, '#sheet');
   const sosTop = await page.evaluate(() => { const r = globalThis.document.querySelector('#sheet').getBoundingClientRect(); const e = globalThis.document.elementFromPoint(r.left + r.width / 2, r.top + 40); return !!e && !!e.closest('#sheet'); });
   if (!sosTop) fail('the emergency panel opened from the lock is not on top of it');
   if (await page.evaluate(() => !!globalThis.document.querySelector('#sheet').closest('[inert]'))) fail('the emergency panel opened from the lock is inert');
@@ -125,11 +127,11 @@ try {
     globalThis.document.body.append(b); b.click(); b.remove();
   }, { a, extra });
   await act('tab', { tab: 'more' });
-  await page.waitForTimeout(300);
+  await until(page, 'More to open behind the lock', () => globalThis.window.skiwithme.sheet === 'more' && !globalThis.document.querySelector('#sheet').classList.contains('hidden'));
   if (!(await page.evaluate(() => !!globalThis.document.querySelector('#sheet').closest('[inert]')))) fail('a panel other than the emergency one is reachable behind the lock');
   await act('close-sheet');
   await act('change-resort');
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(300);   // a fixed time on purpose: checks that no pop-up opens
   const lockLive = await page.evaluate(() => {
     const d = globalThis.document, sos = d.querySelector('#mlock [data-act="sos"]');
     sos.focus();
@@ -150,18 +152,20 @@ try {
     await page.mouse.down();
     await page.mouse.move(to, box.y + box.height / 2, { steps: 12 });
     await page.mouse.up();
-    await page.waitForTimeout(350);
   };
+  // a fixed time on purpose: checks that a drag does not unlock
+  const stillLocked = async () => { await page.waitForTimeout(350); return locked(); };
   await drag(track.x + track.width - 10);
-  if (!(await locked())) fail('the slider unlocked without the passenger box ticked');
+  if (!(await stillLocked())) fail('the slider unlocked without the passenger box ticked');
   await page.locator('#f-mlock-pass').check();
   await drag(track.x + track.width / 2);
-  if (!(await locked())) fail('a half drag unlocked');
+  if (!(await stillLocked())) fail('a half drag unlocked');
   const back = await page.evaluate(() => globalThis.document.querySelector('#mlock-knob').getAttribute('aria-valuenow'));
   if (back !== '0') fail(`the slider did not go back after a half drag (${back})`);
   await shot('passenger-ticked');
   await drag(track.x + track.width - 10);
-  if (await locked()) fail('a full drag after ticking did not unlock');
+  // unlocked by the slider (passenger time started), not by the app letting go of a lock that got no positions for 20 s
+  await until(page, 'a full drag after ticking to unlock', () => globalThis.document.querySelector('#mlock').classList.contains('hidden') && globalThis.window.skiwithme.mlock.passengerUntil > 0, null, 10000);
   const waited = await page.evaluate(() => {
     const m = globalThis.document.querySelector('#modal'), shown = !m.classList.contains('hidden');
     m.querySelector('[data-act="modal-cancel"]')?.click();
@@ -177,12 +181,14 @@ try {
   if (!st.some(Boolean)) fail('did not lock again after the passenger time');
   const [la, lo] = await page.evaluate(() => [globalThis.window.skiwithme.me.lat, globalThis.window.skiwithme.me.lon]);
   const stopped = [];
+  // a fixed time on purpose, as in travel(): standing still is one unchanged position a second
   for (let i = 0; i < 7; i++) { await context.setGeolocation({ latitude: la, longitude: lo, accuracy: 5 }); await page.waitForTimeout(1000); stopped.push(await locked()); }
   if (stopped.at(-1)) fail(`stopping did not unlock (${stopped.join(',')})`);
   if (!stopped[0]) fail('unlocked the moment the skier stopped (it should wait about 3 s)');
 
   // ---- 5. a chairlift ride never locks
-  await page.waitForTimeout(16000);   // a gap in positions: the next ones start afresh
+  // a gap in positions, as long as the app itself counts as one: the next ones start afresh
+  await until(page, 'the last position to be old enough to count as a gap', (gap) => Date.now() - globalThis.window.skiwithme.me.t > gap, LOCK.GAP_MS);
   st = await travel(lift, 5, { secs: 40 });
   if (st.some(Boolean)) fail(`riding a chairlift locked the screen (${st.join(',')})`);
   await shot('lift');
