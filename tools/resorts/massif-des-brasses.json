@@ -1,0 +1,45 @@
+{
+ "id": "massif-des-brasses",
+ "name": "Massif des Brasses",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/5757130",
+ "include_ways": [
+  196290058,
+  314367786,
+  314368050,
+  314369183,
+  314369184,
+  314369185,
+  314369186,
+  314369187,
+  314369188,
+  314369189,
+  954629475
+ ],
+ "osm_bbox": [
+  6.436,
+  46.1564,
+  6.4718,
+  46.199
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "45a940355cca76e598e2a54c273e06cd0916e04f",
+  "cc": "FR",
+  "runs": 34,
+  "lifts": 11,
+  "rated": 0.912,
+  "skimap": "813",
+  "web": "https://lesbrasses.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "6 dead-end runs"
+}
