@@ -344,6 +344,11 @@
   "runs": 21,
   "lifts": 4
  },
+ "blafjoll": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 13
+ },
  "blanche-takayama": {
   "made": "2026-12-13",
   "runs": 9,
@@ -637,6 +642,11 @@
  "centrum-drozdovo": {
   "made": "2026-12-13",
   "runs": 4,
+  "lifts": 3
+ },
+ "centrum-kozinec": {
+  "made": "2026-12-13",
+  "runs": 0,
   "lifts": 3
  },
  "cerro-bayo": {
@@ -1033,6 +1043,11 @@
   "made": "2026-12-13",
   "runs": 24,
   "lifts": 17
+ },
+ "hakodate-nanae-snowpark": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 3
  },
  "hakuba-happo-one": {
   "made": "2026-12-13",
@@ -1528,6 +1543,11 @@
   "made": "2026-12-13",
   "runs": 45,
   "lifts": 54
+ },
+ "lofsdalen": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 10
  },
  "long-lake": {
   "made": "2026-12-13",
@@ -2584,6 +2604,11 @@
   "runs": 11,
   "lifts": 5
  },
+ "sirdal-skisenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 11
+ },
  "ski-sundown": {
   "made": "2026-11-25",
   "runs": 17,
@@ -3068,6 +3093,11 @@
   "made": "2026-12-13",
   "runs": 23,
   "lifts": 3
+ },
+ "varingskollen": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 5
  },
  "vemdalsskalet": {
   "made": "2026-12-13",
