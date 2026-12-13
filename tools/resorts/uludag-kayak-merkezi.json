@@ -1,0 +1,67 @@
+{
+ "id": "uludag-kayak-merkezi",
+ "name": "Uludağ Kayak Merkezi",
+ "region": "Bursa, TR",
+ "tz": "Europe/Istanbul",
+ "auto": true,
+ "include_ways": [
+  24774556,
+  24774655,
+  294047235,
+  294047236,
+  294047237,
+  294047238,
+  294047240,
+  294047241,
+  294047242,
+  294047243,
+  294047244,
+  294047245,
+  294047246,
+  294047247,
+  368335379,
+  604651589,
+  604655155,
+  604655156,
+  604655158,
+  604655160,
+  604655161,
+  604655162,
+  673637421,
+  779440186,
+  1462531048,
+  1462531049
+ ],
+ "osm_bbox": [
+  29.0797,
+  40.0863,
+  29.177,
+  40.1739
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "55f494094e664f029e9790d7502d7ed6ca8023f1",
+  "cc": "TR",
+  "runs": 26,
+  "lifts": 26,
+  "rated": 0.846,
+  "skimap": "2039",
+  "web": "https://www.uludaginfo.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Bursa Teferrüç-Kurbağakaya Uludağ Teleferiği",
+  "Teferrüç-Oteller Bölgesi Telefrik Hattı"
+ ],
+ "isolated_notes": {
+  "Bursa Teferrüç-Kurbağakaya Uludağ Teleferiği": "rule: not joined to the rest of the lifts on the map",
+  "Teferrüç-Oteller Bölgesi Telefrik Hattı": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Bursa Teferrüç-Kurbağakaya Uludağ Teleferiği, Teferrüç-Oteller Bölgesi Telefrik Hattı"
+}

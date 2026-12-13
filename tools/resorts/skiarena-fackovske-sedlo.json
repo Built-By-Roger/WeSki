@@ -1,0 +1,37 @@
+{
+ "id": "skiarena-fackovske-sedlo",
+ "name": "Skiarena Fačkovské sedlo",
+ "region": "Trenciansky kraj, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "relation/14939075",
+ "include_ways": [
+  169196229,
+  169196230,
+  320552287,
+  320552288
+ ],
+ "osm_bbox": [
+  18.5952,
+  48.9573,
+  18.6148,
+  48.966
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "b758b5377b77d2135b41e05139731f58af540c78",
+  "cc": "SK",
+  "runs": 12,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "12230",
+  "web": "https://www.skiarena-fackovskesedlo.sk/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

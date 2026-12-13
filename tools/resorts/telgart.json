@@ -1,0 +1,42 @@
+{
+ "id": "telgart",
+ "name": "Ski Telgárt",
+ "region": "Banska Bystrica, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/547493174",
+ "include_ways": [
+  547493177,
+  547493178,
+  547493179,
+  559508262,
+  559508266,
+  559508268,
+  559508276
+ ],
+ "osm_bbox": [
+  20.1997,
+  48.8395,
+  20.2316,
+  48.853
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "73c8f57310f7929226b81f16ff4cf4dd51cc4988",
+  "cc": "SK",
+  "runs": 18,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "14219",
+  "web": "https://skitelgart.sk/"
+ },
+ "area_name": "Ski Telgárt",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -570,6 +570,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "areal-kycerka": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "arizona-snowbowl": {
    "country": "US",
    "phone": "928-214-4005",
@@ -617,6 +621,10 @@
   "banff-sunshine-village": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "bansko": {
+   "country": "BG",
+   "checked": "2026-12-13"
   },
   "bear-creek-mountain-slopes": {
    "country": "US",
@@ -942,6 +950,10 @@
    "hours": "During lift operations",
    "source": "https://catamountski.com/winter/the-mountain/uphill",
    "checked": "2026-11-23"
+  },
+  "center-kopaonik": {
+   "country": "RS",
+   "checked": "2026-12-13"
   },
   "centre-de-le-relais": {
    "country": "CA",
@@ -1525,6 +1537,10 @@
    "label": "Magic Mountain Ski Patrol",
    "source": "https://magicmtn.com/?p=204",
    "checked": "2026-11-23"
+  },
+  "malino-brdo": {
+   "country": "SK",
+   "checked": "2026-12-13"
   },
   "mammoth": {
    "country": "US",
@@ -2132,6 +2148,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "skiarena-fackovske-sedlo": {
+   "country": "SK",
+   "checked": "2026-12-13"
+  },
   "skiwelt": {
    "country": "AT",
    "checked": "2026-11-23"
@@ -2377,6 +2397,10 @@
    "source": "https://skimap.org/skimaps/view/49309",
    "checked": "2026-11-23"
   },
+  "tanndalen": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "taos-valley": {
    "country": "US",
    "phone": "575.776.0505",
@@ -2384,6 +2408,10 @@
    "label": "Taos Ski Patrol (on-mountain accidents, emergencies only)",
    "source": "https://skimap.org/skimaps/view/48818",
    "checked": "2026-11-23"
+  },
+  "telgart": {
+   "country": "SK",
+   "checked": "2026-12-13"
   },
   "telluride": {
    "country": "US",
@@ -2523,6 +2551,10 @@
   },
   "west-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "whakapapa": {
+   "country": "NZ",
    "checked": "2026-12-13"
   },
   "whaleback-mountain": {

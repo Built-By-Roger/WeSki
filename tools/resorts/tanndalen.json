@@ -1,0 +1,52 @@
+{
+ "id": "tanndalen",
+ "name": "Tänndalen",
+ "region": "Jamtland, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "way/1263733241",
+ "include_ways": [
+  49220357,
+  49220416,
+  49222515,
+  49222517,
+  49222518,
+  49222519,
+  49222520,
+  148927268,
+  148927269,
+  260319486,
+  261272040,
+  261274105,
+  700921480,
+  774751851,
+  1285525227,
+  1354927884,
+  1354927885
+ ],
+ "osm_bbox": [
+  12.2052,
+  62.5478,
+  12.2591,
+  62.5762
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "43d4d2c436cf3eab266ca84e8f9f66be811c0e02",
+  "cc": "SE",
+  "runs": 48,
+  "lifts": 17,
+  "rated": 0.979,
+  "skimap": "14406",
+  "web": "https://www.tanndalen.com/"
+ },
+ "area_name": "Tänndalen",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
