@@ -810,6 +810,7 @@ export function addBuilding(out, ring, base, h, wall, roof, shape = 'hipped', o 
     inset = eave.map(([x, z]) => [cx + (x - cx) * k, cz + (z - cz) * k]);
   }
   const Z = [0, 0, 0, 0], st = o.storey || 3, seed = S ? S.seed : 0;
+  const foot = o.foot || 0;   // walls reach this much further down (to coarser ground drawn far away)
   // windows only on walls of a real building (not a shed or a kiosk)
   const real = h >= 2.6 && area >= 25;
   const code = S ? S.upper + 16 * S.lower : 0, low = S ? S.low : 0;
@@ -834,8 +835,8 @@ export function addBuilding(out, ring, base, h, wall, roof, shape = 'hipped', o 
     const W = (uu, vv) => [uu, vv, st, h];
     const kind = !S || !real ? (S ? 0 : real ? 1 : 0) : i === front ? S.front : S.win;
     const sa = [code, low, kind, seed];
-    quad([w.x0, base - 2, w.z0], [w.x1, base - 2, w.z1], [w.x1, top, w.z1], [w.x0, top, w.z0], wall,
-      W(w.u, -2), W(w.u + w.L, -2), W(w.u + w.L, h), W(w.u, h), sa);
+    quad([w.x0, base - 2 - foot, w.z0], [w.x1, base - 2 - foot, w.z1], [w.x1, top, w.z1], [w.x0, top, w.z0], wall,
+      W(w.u, -2 - foot), W(w.u + w.L, -2 - foot), W(w.u + w.L, h), W(w.u, h), sa);
   });
   for (let i = 0; i < n; i++) {
     const [x0, z0] = eave[i], [x1, z1] = eave[(i + 1) % n];
