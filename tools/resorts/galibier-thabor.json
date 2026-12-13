@@ -1,0 +1,67 @@
+{
+ "id": "galibier-thabor",
+ "name": "Galibier-Thabor",
+ "region": "Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/5731035",
+ "include_ways": [
+  48520812,
+  48520823,
+  48520825,
+  48520826,
+  48520828,
+  48520831,
+  48520833,
+  48520834,
+  48520837,
+  48520840,
+  48520842,
+  48520848,
+  48520863,
+  48520878,
+  48520882,
+  48520885,
+  48520886,
+  48520889,
+  49072741,
+  162699092,
+  186899451,
+  228980298,
+  244594226,
+  244594239,
+  255046352,
+  320445639,
+  707366542,
+  722928823,
+  1030521393,
+  1030521399,
+  1030521400,
+  1030521401,
+  1257305597,
+  1257305598
+ ],
+ "osm_bbox": [
+  6.4076,
+  45.1237,
+  6.5435,
+  45.1971
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "0c1ee22aff92dce160be7b206226d0e3b73328b2",
+  "cc": "FR",
+  "runs": 180,
+  "lifts": 34,
+  "rated": 0.978,
+  "skimap": "791",
+  "web": "https://www.skipass-valmeinier.com/en/domaine-galibier-thabor"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

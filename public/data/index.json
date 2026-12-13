@@ -288,7 +288,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -457,7 +457,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -836,7 +836,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1256,7 +1256,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1277,7 +1277,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -1875,6 +1875,27 @@
   ]
  },
  {
+  "id": "galibier-thabor",
+  "name": "Galibier-Thabor",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.17004,
+  "lon": 6.53305,
+  "baseLat": 45.16482,
+  "baseLon": 6.43091,
+  "top": 2737,
+  "base": 1404,
+  "trails": 90,
+  "lifts": 34,
+  "zones": true,
+  "bytes": 2407109,
+  "checked": false,
+  "ext": [
+   9888,
+   7456
+  ]
+ },
+ {
   "id": "geto-kogen",
   "name": "Geto Kogen",
   "region": "Iwate, Japan",
@@ -2014,7 +2035,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -2078,7 +2099,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -2120,7 +2141,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -2593,6 +2614,27 @@
   ]
  },
  {
+  "id": "la-clusaz",
+  "name": "La Clusaz",
+  "region": "Haute-Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.89664,
+  "lon": 6.50152,
+  "baseLat": 45.90341,
+  "baseLon": 6.42244,
+  "top": 2477,
+  "base": 1031,
+  "trails": 78,
+  "lifts": 51,
+  "zones": true,
+  "bytes": 2298179,
+  "checked": false,
+  "ext": [
+   8778,
+   6958
+  ]
+ },
+ {
   "id": "la-plagne",
   "name": "La Plagne",
   "region": "Savoie, France",
@@ -2611,6 +2653,49 @@
   "ext": [
    12167,
    12719
+  ]
+ },
+ {
+  "id": "la-rosiere",
+  "name": "La Rosi\u00e8re",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.66373,
+  "lon": 6.89702,
+  "baseLat": 45.6334,
+  "baseLon": 6.82324,
+  "top": 2799,
+  "base": 1191,
+  "trails": 48,
+  "lifts": 29,
+  "zones": true,
+  "bytes": 1689801,
+  "checked": false,
+  "ext": [
+   8880,
+   8368
+  ]
+ },
+ {
+  "id": "la-thuile",
+  "name": "La Thuile ski",
+  "region": "Valle D'Aosta, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.68143,
+  "lon": 6.90315,
+  "baseLat": 45.71143,
+  "baseLon": 6.94916,
+  "top": 2611,
+  "base": 1469,
+  "trails": 55,
+  "lifts": 19,
+  "zones": false,
+  "bytes": 998585,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6300,
+   4662
   ]
  },
  {
@@ -3302,7 +3387,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -3944,6 +4029,28 @@
   ]
  },
  {
+  "id": "obergurgl-hochgurgl",
+  "name": "Obergurgl-Hochgurgl",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.88028,
+  "lon": 11.08382,
+  "baseLat": 46.8978,
+  "baseLon": 11.04074,
+  "top": 3017,
+  "base": 1787,
+  "trails": 32,
+  "lifts": 26,
+  "zones": true,
+  "bytes": 1190015,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6132,
+   7980
+  ]
+ },
+ {
   "id": "okemo",
   "name": "Okemo",
   "region": "Vermont, USA",
@@ -4252,7 +4359,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -4555,6 +4662,28 @@
   ]
  },
  {
+  "id": "serfaus-fiss-ladis",
+  "name": "Serfaus Fiss Ladis",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.01272,
+  "lon": 10.47316,
+  "baseLat": 47.07041,
+  "baseLon": 10.64513,
+  "top": 2814,
+  "base": 1225,
+  "trails": 124,
+  "lifts": 48,
+  "zones": true,
+  "bytes": 2516469,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   14146,
+   10120
+  ]
+ },
+ {
   "id": "seven-springs-mountain",
   "name": "Seven Springs Mountain",
   "region": "Pennsylvania, USA",
@@ -4589,7 +4718,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -5779,6 +5908,27 @@
   ]
  },
  {
+  "id": "valmorel",
+  "name": "Valmorel",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.44394,
+  "lon": 6.35859,
+  "baseLat": 45.47887,
+  "baseLon": 6.42127,
+  "top": 2515,
+  "base": 1255,
+  "trails": 111,
+  "lifts": 56,
+  "zones": true,
+  "bytes": 2272829,
+  "checked": false,
+  "ext": [
+   9320,
+   11840
+  ]
+ },
+ {
   "id": "veterans-memorial",
   "name": "Veterans Memorial",
   "region": "New Hampshire, USA",
@@ -5876,7 +6026,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

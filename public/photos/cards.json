@@ -444,6 +444,11 @@
   "runs": 0,
   "lifts": 4
  },
+ "galibier-thabor": {
+  "made": "2026-12-13",
+  "runs": 90,
+  "lifts": 34
+ },
  "geto-kogen": {
   "made": "2026-11-25",
   "runs": 13,
@@ -614,10 +619,25 @@
   "runs": 97,
   "lifts": 62
  },
+ "la-clusaz": {
+  "made": "2026-12-13",
+  "runs": 78,
+  "lifts": 51
+ },
  "la-plagne": {
   "made": "2026-11-25",
   "runs": 158,
   "lifts": 87
+ },
+ "la-rosiere": {
+  "made": "2026-12-13",
+  "runs": 48,
+  "lifts": 29
+ },
+ "la-thuile": {
+  "made": "2026-12-13",
+  "runs": 55,
+  "lifts": 19
  },
  "lake-louise": {
   "made": "2026-11-25",
@@ -934,6 +954,11 @@
   "runs": 92,
   "lifts": 20
  },
+ "obergurgl-hochgurgl": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 26
+ },
  "okemo": {
   "made": "2026-11-25",
   "runs": 125,
@@ -1078,6 +1103,11 @@
   "made": "2026-11-25",
   "runs": 92,
   "lifts": 10
+ },
+ "serfaus-fiss-ladis": {
+  "made": "2026-12-13",
+  "runs": 124,
+  "lifts": 48
  },
  "seven-springs-mountain": {
   "made": "2026-11-25",
@@ -1368,6 +1398,11 @@
   "made": "2026-12-13",
   "runs": 23,
   "lifts": 3
+ },
+ "valmorel": {
+  "made": "2026-12-13",
+  "runs": 111,
+  "lifts": 56
  },
  "veterans-memorial": {
   "made": "2026-12-13",
