@@ -186,7 +186,14 @@ def copernicus(out, w, s, e, n):
             ns, ew = ("N" if lat >= 0 else "S") + f"{abs(lat):02d}", ("E" if lon >= 0 else "W") + f"{abs(lon):03d}"
             t = f"Copernicus_DSM_COG_10_{ns}_00_{ew}_00_DEM"
             urls.append(f"https://copernicus-dem-30m.s3.amazonaws.com/{t}/{t}.tif")
-    cog(out, w, s, e, n, utm_epsg(w, s, e, n), urls, res=10.0, names={u: "30m" for u in urls})
+    # Copernicus withholds some 30 m tiles (Azerbaijan, parts of Georgia); the 90 m tiles fill whatever is left
+    coarse = []
+    for u in urls:
+        t = u.rsplit("/", 1)[-1][:-4].replace("_COG_10_", "_COG_30_")
+        coarse.append(f"https://copernicus-dem-90m.s3.amazonaws.com/{t}/{t}.tif")
+    names = {u: "30m" for u in urls}
+    names.update({u: "90m" for u in coarse})
+    cog(out, w, s, e, n, utm_epsg(w, s, e, n), urls + coarse, res=10.0, names=names)
 
 
 def swiss(out, w, s, e, n):
