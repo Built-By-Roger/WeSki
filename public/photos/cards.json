@@ -1,4 +1,9 @@
 {
+ "2in1-shirakaba-2-in-1": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 4
+ },
  "4-vallees-verbier-la-tzoumaz-nendaz-veys": {
   "made": "2026-11-25",
   "runs": 96,
@@ -1104,6 +1109,11 @@
   "runs": 91,
   "lifts": 9
  },
+ "jiigatake-snow": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 5
+ },
  "jiminy-peak": {
   "made": "2026-11-25",
   "runs": 45,
@@ -1133,6 +1143,11 @@
   "made": "2026-12-13",
   "runs": 4,
   "lifts": 9
+ },
+ "katashina-kogen": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 5
  },
  "kaunertaler-gletscher": {
   "made": "2026-12-13",
@@ -1179,6 +1194,11 @@
   "runs": 74,
   "lifts": 13
  },
+ "kiroro": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 10
+ },
  "kissing-bridge": {
   "made": "2026-12-13",
   "runs": 35,
@@ -1208,6 +1228,11 @@
   "made": "2026-12-13",
   "runs": 50,
   "lifts": 27
+ },
+ "kusatsu-onsen": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 7
  },
  "la-clusaz": {
   "made": "2026-12-13",
@@ -1749,6 +1774,11 @@
   "runs": 65,
   "lifts": 8
  },
+ "mt-t": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "muju-deogyusan-muju-deogyusan": {
   "made": "2026-12-13",
   "runs": 24,
@@ -1778,6 +1808,11 @@
   "made": "2026-11-25",
   "runs": 17,
   "lifts": 12
+ },
+ "naspa-garden-nasupa-suki-gaden": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "nesfjellet-alpinsenter": {
   "made": "2026-12-13",
@@ -2898,6 +2933,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 6
+ },
+ "yamaboku-wild-snow-park": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 3
  },
  "yawgoo-valley": {
   "made": "2026-12-13",

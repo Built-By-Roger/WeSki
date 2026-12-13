@@ -483,6 +483,10 @@
   ]
  },
  "resorts": {
+  "2in1-shirakaba-2-in-1": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "4-vallees-verbier-la-tzoumaz-nendaz-veys": {
    "country": "CH",
    "phone": "144",
@@ -1545,6 +1549,10 @@
    "source": "https://jaypeakresort.com/resort/contact",
    "checked": "2026-11-23"
   },
+  "jiigatake-snow": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "jiminy-peak": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1571,6 +1579,10 @@
   },
   "karpacz-arena": {
    "country": "PL",
+   "checked": "2026-12-13"
+  },
+  "katashina-kogen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "kaunertaler-gletscher": {
@@ -1622,6 +1634,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "kiroro": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "kissing-bridge": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1644,6 +1660,10 @@
   },
   "kronplatz-plan-de-corones-kronplatz-plan": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "kusatsu-onsen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "la-clusaz": {
@@ -2160,6 +2180,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "mt-t": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "muju-deogyusan-muju-deogyusan": {
    "country": "KR",
    "checked": "2026-12-13"
@@ -2188,6 +2212,10 @@
   "nashoba-valley": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "naspa-garden-nasupa-suki-gaden": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "nesfjellet-alpinsenter": {
    "country": "NO",
@@ -3292,6 +3320,10 @@
    "checked": "2026-12-13"
   },
   "yabuhara-kogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "yamaboku-wild-snow-park": {
    "country": "JP",
    "checked": "2026-12-13"
   },

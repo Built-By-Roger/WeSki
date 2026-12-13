@@ -1,0 +1,40 @@
+{
+ "id": "mt-t",
+ "name": "谷川岳天神平スキー場, Mt. T",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1221235497",
+ "include_ways": [
+  61414271,
+  61414272,
+  503094306,
+  503094307,
+  503094308
+ ],
+ "osm_bbox": [
+  138.9419,
+  36.8115,
+  138.9655,
+  36.8393
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "d764592885db846086b2e701a8519bb27ca70e55",
+  "cc": "JP",
+  "runs": 10,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1467",
+  "web": "https://tanigawadake-joch.com/mt-t/"
+ },
+ "area_name": "谷川岳天神平スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

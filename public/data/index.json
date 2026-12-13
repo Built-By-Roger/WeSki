@@ -1,5 +1,26 @@
 [
  {
+  "id": "2in1-shirakaba-2-in-1",
+  "name": "\u767d\u6a3a2in1\u30b9\u30ad\u30fc\u5834, Shirakaba 2 in 1",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.09119,
+  "lon": 138.26255,
+  "baseLat": 36.09881,
+  "baseLon": 138.25654,
+  "top": 1828,
+  "base": 1567,
+  "trails": 13,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 165721,
+  "checked": false,
+  "ext": [
+   1932,
+   1778
+  ]
+ },
+ {
   "id": "4-vallees-verbier-la-tzoumaz-nendaz-veys",
   "name": "Verbier \u2013 4 Vall\u00e9es",
   "region": "Valais, Switzerland",
@@ -436,7 +457,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -797,7 +818,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1452,7 +1473,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2044,7 +2065,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2065,7 +2086,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3868,7 +3889,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3975,7 +3996,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -4124,7 +4145,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -4684,6 +4705,27 @@
   ]
  },
  {
+  "id": "jiigatake-snow",
+  "name": "\u723a\u30ac\u5cb3\u30b9\u30ad\u30fc\u5834, Jiigatake Snow",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.56282,
+  "lon": 137.79051,
+  "baseLat": 36.55807,
+  "baseLon": 137.80286,
+  "top": 1178,
+  "base": 920,
+  "trails": 5,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 154661,
+  "checked": false,
+  "ext": [
+   2058,
+   1484
+  ]
+ },
+ {
   "id": "jiminy-peak",
   "name": "Jiminy Peak",
   "region": "Massachusetts, USA",
@@ -4810,6 +4852,27 @@
   "ext": [
    2408,
    3248
+  ]
+ },
+ {
+  "id": "katashina-kogen",
+  "name": "\u304b\u305f\u3057\u306a\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Katashina Kogen",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.81133,
+  "lon": 139.21222,
+  "baseLat": 36.81121,
+  "baseLon": 139.22926,
+  "top": 1262,
+  "base": 949,
+  "trails": 4,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 174403,
+  "checked": false,
+  "ext": [
+   2436,
+   1568
   ]
  },
  {
@@ -5006,6 +5069,27 @@
   ]
  },
  {
+  "id": "kiroro",
+  "name": "\u30ad\u30ed\u30ed\u30ea\u30be\u30fc\u30c8, Kiroro",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.05661,
+  "lon": 141.02693,
+  "baseLat": 43.07451,
+  "baseLon": 140.98438,
+  "top": 1181,
+  "base": 523,
+  "trails": 24,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 599181,
+  "checked": false,
+  "ext": [
+   4382,
+   3542
+  ]
+ },
+ {
   "id": "kissing-bridge",
   "name": "Kissing Bridge",
   "region": "New York, USA",
@@ -5134,6 +5218,27 @@
   "ext": [
    9700,
    12160
+  ]
+ },
+ {
+  "id": "kusatsu-onsen",
+  "name": "\u8349\u6d25\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Kusatsu Onsen",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.63025,
+  "lon": 138.56214,
+  "baseLat": 36.62789,
+  "baseLon": 138.58612,
+  "top": 1621,
+  "base": 1241,
+  "trails": 4,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 240289,
+  "checked": false,
+  "ext": [
+   3178,
+   1778
   ]
  },
  {
@@ -6656,7 +6761,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -7427,6 +7532,27 @@
   ]
  },
  {
+  "id": "mt-t",
+  "name": "\u8c37\u5ddd\u5cb3\u5929\u795e\u5e73\u30b9\u30ad\u30fc\u5834, Mt. T",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.81552,
+  "lon": 138.94602,
+  "baseLat": 36.83636,
+  "baseLon": 138.9619,
+  "top": 1490,
+  "base": 743,
+  "trails": 0,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 307340,
+  "checked": false,
+  "ext": [
+   2422,
+   3318
+  ]
+ },
+ {
   "id": "muju-deogyusan-muju-deogyusan",
   "name": "\ubb34\uc8fc\ub355\uc720\uc0b0\ub9ac\uc870\ud2b8 (Muju Deogyusan Resort), Muju Deogyusan Resort, \ubb34\uc8fc\ub355\uc720\uc0b0\ub9ac\uc870\ud2b8",
   "region": "Jeollabuk-Do, South Korea",
@@ -7554,6 +7680,27 @@
   "ext": [
    1862,
    1442
+  ]
+ },
+ {
+  "id": "naspa-garden-nasupa-suki-gaden",
+  "name": "\u30ca\u30b9\u30d1\u30b9\u30ad\u30fc\u30ac\u30fc\u30c7\u30f3, NASPA Ski Garden, Nasupa suk\u012b g\u0101den",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.92662,
+  "lon": 138.80151,
+  "baseLat": 36.92695,
+  "baseLon": 138.80923,
+  "top": 682,
+  "base": 431,
+  "trails": 0,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 162784,
+  "checked": false,
+  "ext": [
+   1722,
+   1778
   ]
  },
  {
@@ -8398,7 +8545,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -9353,7 +9500,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -11729,7 +11876,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -12305,6 +12452,27 @@
   "ext": [
    2660,
    2800
+  ]
+ },
+ {
+  "id": "yamaboku-wild-snow-park",
+  "name": "\u30e4\u30de\u30dc\u30af\u30ef\u30a4\u30eb\u30c9\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, YAMABOKU Wild Snow Park",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.67633,
+  "lon": 138.47322,
+  "baseLat": 36.66775,
+  "baseLon": 138.46078,
+  "top": 1955,
+  "base": 1497,
+  "trails": 13,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 220552,
+  "checked": false,
+  "ext": [
+   2590,
+   2212
   ]
  },
  {
