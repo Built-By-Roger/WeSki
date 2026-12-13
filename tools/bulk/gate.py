@@ -182,9 +182,9 @@ GENERAL = {"CA": [{"phone": "911", "label": "Emergency services (police, fire, a
 # General numbers for other countries: tools/bulk/emergency_general.json, from Wikipedia's "List of emergency
 # telephone numbers" (read 2026-12-13). Lebanon is left out: the page contradicts itself.
 _EG = f"{ROOT}/tools/bulk/emergency_general.json"
-if os.path.exists(_EG):
-    for _cc, _n in json.load(open(_EG)).items():
-        GENERAL.setdefault(_cc, _n)
+# These win over any number typed in elsewhere (a builder lane once added some from memory).
+SOURCED = json.load(open(_EG)) if os.path.exists(_EG) else {}
+GENERAL.update(SOURCED)
 
 
 def emergency(rows):
@@ -196,6 +196,7 @@ def emergency(rows):
     d = json.load(open(p))
     for cc, nums in GENERAL.items():
         d["general"].setdefault(cc, nums)
+    d["general"].update(SOURCED)
     for r in rows:
         cfg = load(f"{ROOT}/tools/resorts/{r['id']}.json")
         cc = cfg.get("openskimap", {}).get("cc") or CC.get(cfg["region"].rsplit(", ", 1)[-1])
