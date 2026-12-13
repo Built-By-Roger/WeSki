@@ -165,6 +165,23 @@ describe('group connection (src/group.js)', () => {
     }
   });
 
+  it('told it is not in the group it goes in again, once per connection; after that the message shows', () => {
+    const h = handlers(), g = new GroupClient('ABC234', { id: 'member-0001' }, { ...h, saved: () => false });
+    const refuse = () => last().receive({ t: 'error', code: 'not_joined', message: 'Join the group first' });
+    const said = () => last().sent.map((m) => m.t);
+    last().open();
+    refuse();
+    expect([said(), h.seen.errors]).toEqual([['hello', 'share', 'hello', 'share'], []]);
+    refuse(); refuse();
+    expect([said().length, h.seen.errors.length]).toEqual([4, 2]);
+    last().close();
+    vi.advanceTimersByTime(1000);
+    last().open();
+    refuse(); refuse();
+    expect([said().length, h.seen.errors.length]).toEqual([4, 3]);
+    g.stop();
+  });
+
   it('a dropped connection says offline and tries again after 1, 2, 4 ... seconds, never waiting more than 15', () => {
     const h = handlers();
     const g = new GroupClient('ABC234', {}, h);

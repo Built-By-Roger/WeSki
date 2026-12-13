@@ -68,14 +68,10 @@ export class GroupClient {
     this.ws = ws;
     ws.onopen = () => {
       this.retry = 0;
-      this.kept = this.agreed = false;
+      this.kept = this.rejoined = false;
       const last = this.h.saved?.();
       if (last === 'left') { this.end('left'); return; }
-      if (typeof last === 'boolean') this.follow(last);   // changed in another window while we were away
-      this.send({ ...this.hello(), resort: this.resort });
-      // The room keeps a member's last choice: say ours each time, then re-send the latest fix.
-      this.send({ t: 'share', on: this.sharing });
-      if (this.sharing && this.lastPos) this.send({ t: 'pos', ...this.lastPos });
+      this.join(last);
       this.h.status?.('online');
       clearInterval(this.ping);
       this.ping = setInterval(() => this.send({ t: 'ping' }), 25000);
@@ -99,7 +95,10 @@ export class GroupClient {
       else if (m.t === 'reported') this.h.reported?.(m.id);
       else if (m.t === 'joined') { this.me = { id: m.id, key: m.key }; keepKey(this.code, this.me); }
       else if (m.t === 'error') {
+        const last = this.h.saved?.();
         if (['not_found', 'full', 'bad_name', 'bad_id', 'removed'].includes(m.code)) this.end(m.code, m.message);
+        // another window's "leave" got there after the person had come back: go in again, once per connection
+        else if (m.code === 'not_joined' && typeof last === 'boolean' && !this.rejoined) { this.rejoined = true; this.join(last); }
         else this.h.error?.(m.message, m.code);
       }
     };
@@ -115,6 +114,16 @@ export class GroupClient {
   send(msg) {
     if (this.ws?.readyState === 1) { this.ws.send(JSON.stringify(msg)); return true; }
     return false;
+  }
+
+  /** Go into the group with the choice saved last on this device (changed in another window while we were away), or ours. */
+  join(last) {
+    this.agreed = false;
+    if (typeof last === 'boolean') this.follow(last);
+    this.send({ ...this.hello(), resort: this.resort });
+    // The room keeps a member's last choice: say ours each time, then re-send the latest fix.
+    this.send({ t: 'share', on: this.sharing });
+    if (this.sharing && this.lastPos) this.send({ t: 'pos', ...this.lastPos });
   }
 
   /** Take over a choice made in another window, saying nothing to the group. */
