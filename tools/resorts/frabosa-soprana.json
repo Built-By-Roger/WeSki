@@ -1,0 +1,41 @@
+{
+ "id": "frabosa-soprana",
+ "name": "Frabosa Soprana",
+ "region": "Cuneo, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/3545207",
+ "include_ways": [
+  44373687,
+  44373688,
+  44373689,
+  44373690,
+  44373692,
+  44373693,
+  321562347
+ ],
+ "osm_bbox": [
+  7.7772,
+  44.2414,
+  7.8249,
+  44.2916
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "355784fa59846ad33382490c4fcf63f1756d10db",
+  "cc": "IT",
+  "runs": 25,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "2089",
+  "web": "https://www.pratonevoso.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}
