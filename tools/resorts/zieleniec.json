@@ -1,0 +1,72 @@
+{
+ "id": "zieleniec",
+ "name": "Zieleniec",
+ "region": "dolnoslaskie, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "way/1274872971",
+ "include_ways": [
+  185542491,
+  242898256,
+  242898279,
+  242898306,
+  242898335,
+  242898339,
+  242898340,
+  242898425,
+  242898447,
+  327113285,
+  329134298,
+  390896562,
+  390896563,
+  390896567,
+  390896573,
+  390896576,
+  390896583,
+  390896605,
+  467604663,
+  467604838,
+  467605057,
+  470313443,
+  471192352,
+  927825263,
+  963172145,
+  963172173,
+  1022677854,
+  1022677855,
+  1022736953,
+  1022741259,
+  1022741260
+ ],
+ "osm_bbox": [
+  16.3744,
+  50.3205,
+  16.4045,
+  50.3467
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fd0ec06eda21e684cc4b06fe2d8d2b4f685ca07f",
+  "cc": "PL",
+  "runs": 80,
+  "lifts": 31,
+  "rated": 1.0,
+  "skimap": "3060",
+  "web": "https://zieleniec.pl/"
+ },
+ "area_name": "Zieleniec",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Šerlich"
+ ],
+ "isolated_notes": {
+  "Šerlich": "rule: not joined to the rest of the lifts on the map"
+ }
+}

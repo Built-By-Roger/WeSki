@@ -1,0 +1,47 @@
+{
+ "id": "yongpyong",
+ "name": "용평리조트, Yongpyong",
+ "region": "Kangwon-Do, South Korea",
+ "tz": "Asia/Seoul",
+ "auto": true,
+ "area_osm": "way/377688820",
+ "include_ways": [
+  376364815,
+  477491147,
+  477491151,
+  533413168,
+  533419417,
+  533419419,
+  533426025,
+  1457094309,
+  1457094310,
+  1464511412,
+  1562973111,
+  1562973114
+ ],
+ "osm_bbox": [
+  128.6567,
+  37.607,
+  128.6974,
+  37.6473
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "a41ce0437ee1f189337fe833c125de6e0d30c15c",
+  "cc": "KR",
+  "runs": 36,
+  "lifts": 12,
+  "rated": 0.861,
+  "skimap": "1217",
+  "web": "https://www.yongpyong.co.kr/"
+ },
+ "area_name": "용평리조트",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

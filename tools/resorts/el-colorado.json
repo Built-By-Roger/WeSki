@@ -1,0 +1,58 @@
+{
+ "id": "el-colorado",
+ "name": "El Colorado",
+ "region": "Metropolitana, Chile",
+ "tz": "America/Santiago",
+ "auto": true,
+ "area_osm": "relation/6559485",
+ "include_ways": [
+  149067631,
+  149068376,
+  149068377,
+  149068378,
+  258936580,
+  258936581,
+  258936583,
+  258936584,
+  258936585,
+  258936586,
+  258937430,
+  258937431,
+  258940961,
+  258940962
+ ],
+ "osm_bbox": [
+  -70.307,
+  -33.3566,
+  -70.2515,
+  -33.3286
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "35632469fb7cccf46b30c15b9f1758f7dff918ac",
+  "cc": "CL",
+  "runs": 103,
+  "lifts": 14,
+  "rated": 1.0,
+  "skimap": "1144",
+  "web": "https://www.elcolorado.cl/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Los Zorros 1",
+  "Los Zorros 2",
+  "Yaretas"
+ ],
+ "isolated_notes": {
+  "Los Zorros 1": "rule: not joined to the rest of the lifts on the map",
+  "Los Zorros 2": "rule: not joined to the rest of the lifts on the map",
+  "Yaretas": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): "
+}

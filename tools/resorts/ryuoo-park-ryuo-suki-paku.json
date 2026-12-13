@@ -1,0 +1,56 @@
+{
+ "id": "ryuoo-park-ryuo-suki-paku",
+ "name": "竜王スキーパーク, Ryuoo Ski Park, Ryūō sukī pāku",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/954656377",
+ "include_ways": [
+  455838277,
+  455838281,
+  455838282,
+  455838283,
+  455838284,
+  455838285,
+  455838286,
+  455838287,
+  455838288,
+  954656379,
+  954660993,
+  954660998
+ ],
+ "osm_bbox": [
+  138.4459,
+  36.7659,
+  138.4977,
+  36.792
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "226326faa97a5034b3355cbf182ab0b9224eff8f",
+  "cc": "JP",
+  "runs": 32,
+  "lifts": 12,
+  "rated": 0.812,
+  "skimap": "1620",
+  "web": "https://www.ryuoo.com/"
+ },
+ "area_name": "竜王スキーパーク",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "S1 lift",
+  "S3 lift"
+ ],
+ "isolated_notes": {
+  "S1 lift": "rule: not joined to the rest of the lifts on the map",
+  "S3 lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 runs climb more than 12 m; lifts not joined to the rest of the map (isolated by rule): S1 lift"
+}

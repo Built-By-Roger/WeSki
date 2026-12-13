@@ -1,0 +1,56 @@
+{
+ "id": "mount-buller",
+ "name": "Mount Buller",
+ "region": "Victoria, Australia",
+ "tz": "Australia/Melbourne",
+ "auto": true,
+ "area_osm": "way/1225432526",
+ "include_ways": [
+  25794523,
+  25794543,
+  25794691,
+  25794732,
+  25794735,
+  25794738,
+  25794749,
+  25794758,
+  25794759,
+  25794785,
+  25794801,
+  25794803,
+  25794809,
+  25794812,
+  25795704,
+  167147456,
+  167147462,
+  167582974,
+  231539933,
+  258828576,
+  969703756
+ ],
+ "osm_bbox": [
+  146.4183,
+  -37.1637,
+  146.4605,
+  -37.1333
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fa08874099e7e3e2ae78ebd0e5a4c842d080d7e9",
+  "cc": "AU",
+  "runs": 105,
+  "lifts": 21,
+  "rated": 0.99,
+  "skimap": "1168",
+  "web": "https://www.mtbuller.com.au/"
+ },
+ "area_name": "Mount Buller",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
