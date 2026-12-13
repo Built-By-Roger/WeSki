@@ -1824,6 +1824,11 @@
   "runs": 12,
   "lifts": 4
  },
+ "graukogel": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 3
+ },
  "great-divide": {
   "made": "2026-11-25",
   "runs": 125,
@@ -2774,6 +2779,11 @@
   "runs": 17,
   "lifts": 8
  },
+ "lagorai": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 5
+ },
  "lake-louise": {
   "made": "2026-11-25",
   "runs": 161,
@@ -2909,6 +2919,11 @@
   "runs": 84,
   "lifts": 43
  },
+ "les-entremonts": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "les-grands-montets": {
   "made": "2026-11-25",
   "runs": 21,
@@ -3037,6 +3052,11 @@
  "loveland-valley": {
   "made": "2026-12-13",
   "runs": 7,
+  "lifts": 4
+ },
+ "lus-la-jarjatte": {
+  "made": "2026-12-13",
+  "runs": 0,
   "lifts": 4
  },
  "lutsen-mountains": {
@@ -4148,6 +4168,11 @@
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 14
+ },
+ "postalm": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "powder-king-mountain": {
   "made": "2026-12-13",

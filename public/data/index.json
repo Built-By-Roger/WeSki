@@ -7813,6 +7813,28 @@
   ]
  },
  {
+  "id": "graukogel",
+  "name": "Graukogel",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.10648,
+  "lon": 13.16796,
+  "baseLat": 47.11608,
+  "baseLon": 13.1398,
+  "top": 2007,
+  "base": 1075,
+  "trails": 7,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 378478,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3080,
+   2142
+  ]
+ },
+ {
   "id": "great-divide",
   "name": "Great Divide",
   "region": "Montana, USA",
@@ -11897,6 +11919,28 @@
   ]
  },
  {
+  "id": "lagorai",
+  "name": "Lagorai",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.09673,
+  "lon": 11.656,
+  "baseLat": 46.11482,
+  "baseLon": 11.65977,
+  "top": 2042,
+  "base": 1613,
+  "trails": 12,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 252172,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2072,
+   3220
+  ]
+ },
+ {
   "id": "lake-louise",
   "name": "Lake Louise",
   "region": "Alberta, Canada",
@@ -12471,6 +12515,27 @@
   ]
  },
  {
+  "id": "les-entremonts",
+  "name": "Les Entremonts",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.46204,
+  "lon": 5.84636,
+  "baseLat": 45.45952,
+  "baseLon": 5.86415,
+  "top": 1426,
+  "base": 1105,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 179151,
+  "checked": false,
+  "ext": [
+   2338,
+   1554
+  ]
+ },
+ {
   "id": "les-grands-montets",
   "name": "Chamonix: Grands Montets",
   "region": "Haute-Savoie, France",
@@ -13022,6 +13087,27 @@
   "ext": [
    1876,
    1764
+  ]
+ },
+ {
+  "id": "lus-la-jarjatte",
+  "name": "Lus la Jarjatte",
+  "region": "Dr\u00f4me, France",
+  "tz": "Europe/Paris",
+  "lat": 44.66969,
+  "lon": 5.78338,
+  "baseLat": 44.6748,
+  "baseLon": 5.75807,
+  "top": 1518,
+  "base": 1180,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 221458,
+  "checked": false,
+  "ext": [
+   2940,
+   1498
   ]
  },
  {
@@ -17774,6 +17860,28 @@
   "ext": [
    4480,
    3360
+  ]
+ },
+ {
+  "id": "postalm",
+  "name": "Postalm",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.63802,
+  "lon": 13.4262,
+  "baseLat": 47.64644,
+  "baseLon": 13.43085,
+  "top": 1451,
+  "base": 1166,
+  "trails": 0,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 248997,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1568,
+   4228
   ]
  },
  {

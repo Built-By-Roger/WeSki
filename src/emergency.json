@@ -2226,6 +2226,10 @@
    "country": "DE",
    "checked": "2026-12-13"
   },
+  "graukogel": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "great-divide": {
    "country": "US",
    "phone": "406-430-0100",
@@ -3040,6 +3044,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "lagorai": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "lake-louise": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -3160,6 +3168,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "les-entremonts": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "les-grands-montets": {
    "country": "FR",
    "checked": "2026-11-24"
@@ -3270,6 +3282,10 @@
   },
   "loveland-valley": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "lus-la-jarjatte": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "lutsen-mountains": {
@@ -4258,6 +4274,10 @@
   },
   "portillo": {
    "country": "CL",
+   "checked": "2026-12-13"
+  },
+  "postalm": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "powder-king-mountain": {
