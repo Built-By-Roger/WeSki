@@ -1,0 +1,6 @@
+{
+ "id": "sahdag-xizk-kompleksi-shahdag-mountain",
+ "seconds": 1,
+ "failed": "build_data.py failed:\nDEM has holes inside the resort bounds: 156723 cells (100.00%), E 259084..264068, N 4573324..4579456 (needed E 259077..264075, N 4573317..4579463)",
+ "built": "2026-12-13"
+}

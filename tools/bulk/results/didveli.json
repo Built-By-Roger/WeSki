@@ -1,0 +1,6 @@
+{
+ "id": "didveli",
+ "seconds": 1,
+ "failed": "build_data.py failed:\nDEM has holes inside the resort bounds: 61744 cells (100.00%), E 376208..379372, N 4616374..4620168 (needed E 376201..379379, N 4616367..4620175)",
+ "built": "2026-12-13"
+}
