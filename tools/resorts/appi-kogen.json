@@ -1,0 +1,43 @@
+{
+ "id": "appi-kogen",
+ "name": "安比高原スキー場, Appi Kogen",
+ "region": "Iwate Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1087368359",
+ "include_ways": [
+  261598033,
+  261598043,
+  261598046,
+  261598053,
+  261598056,
+  261598057,
+  261598058,
+  1130628000
+ ],
+ "osm_bbox": [
+  140.9364,
+  39.9696,
+  140.9982,
+  40.0048
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "a1014f93cfa79a80399253712be268ff44b50a0e",
+  "cc": "JP",
+  "runs": 45,
+  "lifts": 8,
+  "rated": 0.978,
+  "skimap": "1352",
+  "web": "https://www.appi.co.jp/ski/"
+ },
+ "area_name": "安比高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

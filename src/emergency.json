@@ -512,6 +512,10 @@
   ]
  },
  "resorts": {
+  "2in1-shirakaba-2-in-1": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "4-vallees-verbier-la-tzoumaz-nendaz-veys": {
    "country": "CH",
    "phone": "144",
@@ -520,6 +524,10 @@
    "source": "https://www.verbier.ch/en/practice/shop-stores-and-boutique/health-and-emergencies/",
    "note": "No separate ski patrol number was found; the resort's own pages give 144.",
    "checked": "2026-11-24"
+  },
+  "47-hakuba-47": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "49-north-mountain": {
    "country": "US",
@@ -532,6 +540,10 @@
   "afton-alps": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "aizu-kogen-daikura": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "al-skisenter": {
    "country": "NO",
@@ -613,6 +625,10 @@
   },
   "arabba": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "arai-snow": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "arapahoe-basin": {
@@ -739,6 +755,10 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "beijing-huaibei-international": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
   "beitostlen-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -824,6 +844,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "blanche-takayama": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "blue-hills": {
    "country": "US",
    "checked": "2026-12-13"
@@ -856,6 +880,10 @@
    "hours": "Only while the lifts are running",
    "source": "https://www.boltonvalley.com/the-resort/contact-us/",
    "checked": "2026-11-23"
+  },
+  "bonneval-sur-arc": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "boreal-mountain": {
    "country": "US",
@@ -1281,6 +1309,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "dynaland": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "eaglecrest": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1309,6 +1341,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "elysian-gangchon": {
+   "country": "KR",
+   "checked": "2026-12-13"
+  },
   "espace-diamant": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1329,6 +1365,10 @@
    "country": "AU",
    "checked": "2026-12-13"
   },
+  "fellhorn-kanzelwand": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "fernie-alpine": {
    "country": "CA",
    "phone": "250.423.2426",
@@ -1336,6 +1376,10 @@
    "label": "Fernie Patrol / Dispatch",
    "source": "https://skimap.org/skimaps/view/41906",
    "checked": "2026-11-24"
+  },
+  "foret-blanche-vars-risoul": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "fox-hill": {
    "country": "US",
@@ -1393,6 +1437,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "grandvalira": {
+   "country": "AD",
+   "checked": "2026-12-13"
+  },
   "granite-gorge": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1442,6 +1490,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "hakuba-sanosaka-snow": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "harper-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1464,6 +1516,10 @@
   },
   "hemsedal-skisenter": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "heuberg-arena-walmendingerhorn": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "hickory-center": {
@@ -1610,6 +1666,10 @@
    "source": "https://jaypeakresort.com/resort/contact",
    "checked": "2026-11-23"
   },
+  "jiigatake-snow": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "jiminy-peak": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1630,6 +1690,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "kappl": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "kaprun-kitzsteinhorn-maiskogel": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -1638,8 +1702,20 @@
    "country": "PL",
    "checked": "2026-12-13"
   },
+  "kashimayari-snow": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "katashina-kogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "kaunertaler-gletscher": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "kawaba-kawaba-suki-ba": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "kayseri-erciyes": {
@@ -1687,8 +1763,16 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "kiroro": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "kissing-bridge": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "kitashiga-komaruyama-kitashiga-komaruyam": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "kitzski": {
@@ -1709,6 +1793,10 @@
   },
   "kronplatz-plan-de-corones-kronplatz-plan": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "kusatsu-onsen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "la-clusaz": {
@@ -1753,6 +1841,10 @@
   },
   "lakeridge": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "las-lenas": {
+   "country": "AR",
    "checked": "2026-12-13"
   },
   "latemar-dolomites": {
@@ -1815,8 +1907,16 @@
    "country": "FR",
    "checked": "2026-11-24"
   },
+  "les-karellis": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "les-sybelles": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "levin-hiihtokeskus-levi": {
+   "country": "FI",
    "checked": "2026-12-13"
   },
   "liberty-mountain": {
@@ -1899,6 +1999,10 @@
    "country": "SK",
    "checked": "2026-12-13"
   },
+  "malbun": {
+   "country": "LI",
+   "checked": "2026-12-13"
+  },
   "malino-brdo": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -1957,6 +2061,10 @@
   },
   "medicine-lodge": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "minakami-kogen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "misery-mountain-hill": {
@@ -2229,6 +2337,14 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "mt-t": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "muikamachi-hakkaisan": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "muju-deogyusan-muju-deogyusan": {
    "country": "KR",
    "checked": "2026-12-13"
@@ -2257,6 +2373,10 @@
   "nashoba-valley": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "naspa-garden-nasupa-suki-gaden": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "nesfjellet-alpinsenter": {
    "country": "NO",
@@ -2322,6 +2442,10 @@
    "hours": "8 am to 4 pm",
    "source": "https://www.okemo.com/the-mountain/about-the-mountain/mountain-safety.aspx",
    "checked": "2026-11-23"
+  },
+  "okutadami-maruyama": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "oppdal-skisenter": {
    "country": "NO",
@@ -2481,6 +2605,10 @@
   },
   "porcupine-mountains-winter-sports-comple": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "portillo": {
+   "country": "CL",
    "checked": "2026-12-13"
   },
   "powder-king-mountain": {
@@ -2708,7 +2836,19 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "shiga-kogen-okushiga-kogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "shiga-kogen-yokoteyama": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "shijinglong": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "shirakaba-kogen-kokusai": {
    "country": "JP",
    "checked": "2026-12-13"
   },
@@ -2779,6 +2919,10 @@
   },
   "sky-tavern": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "skypark-kurumayama-kogen-skypark": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "smugglers-notch": {
@@ -2937,6 +3081,10 @@
   "stevens-pass": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "stoten-i-salen": {
+   "country": "SE",
+   "checked": "2026-12-13"
   },
   "stowe": {
    "country": "US",
@@ -3412,6 +3560,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "yamaboku-wild-snow-park": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "yawgoo-valley": {
    "country": "US",
    "checked": "2026-12-13"
@@ -3433,6 +3585,10 @@
    "checked": "2026-12-13"
   },
   "yuzawa-nakazato": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "yuzawa-park-yuzawa-paku-suki-ba": {
    "country": "JP",
    "checked": "2026-12-13"
   },

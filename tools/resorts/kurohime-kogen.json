@@ -1,0 +1,48 @@
+{
+ "id": "kurohime-kogen",
+ "name": "黒姫高原スノーパーク, Kurohime Kogen",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937080875",
+ "include_ways": [
+  455519532,
+  455519533,
+  455519534,
+  455519535,
+  455519536,
+  455519537
+ ],
+ "osm_bbox": [
+  138.143,
+  36.8181,
+  138.1746,
+  36.8319
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "e114a895c228f294696ff89fce51e35a8f976996",
+  "cc": "JP",
+  "runs": 12,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1626",
+  "web": "https://www.kurohime-kogen.co.jp/ski/"
+ },
+ "area_name": "黒姫高原スノーパーク",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift, Lift, Lift, Lift"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "blafjoll",
+ "name": "Bláfjöll",
+ "region": "South, IS",
+ "tz": "Atlantic/Reykjavik",
+ "auto": true,
+ "include_ways": [
+  259104852,
+  259104986,
+  259105006,
+  259105174,
+  259105175,
+  259105176,
+  259107652,
+  259109246,
+  1034551336,
+  1034551351,
+  1348056506,
+  1348056510,
+  1348057643
+ ],
+ "osm_bbox": [
+  -21.6575,
+  63.9725,
+  -21.6196,
+  63.9875
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d82e28553db93364cfe7d4b915d6123cca23099c",
+  "cc": "IS",
+  "runs": 34,
+  "lifts": 13,
+  "rated": 0.794,
+  "skimap": "2119",
+  "web": "https://skidasvaedi.is/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

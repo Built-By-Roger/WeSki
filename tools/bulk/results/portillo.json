@@ -1,0 +1,25 @@
+{
+ "id": "portillo",
+ "reachable": [
+  34,
+  35
+ ],
+ "auto_joins": 2,
+ "rule_joins": [
+  "Princesa (top) ski 114 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [-70.1535, -32.8527, -70.1101, -32.8241] to [-70.1624, -32.8566, -70.1072, -32.8203]"
+ ],
+ "seconds": 30,
+ "failed": null,
+ "built": "2026-12-13"
+}

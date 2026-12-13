@@ -1,0 +1,40 @@
+{
+ "id": "skypark-kurumayama-kogen-skypark",
+ "name": "車山高原SKYPARKスキー場, Kurumayama Kogen SKYPARK",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/664620348",
+ "include_ways": [
+  277476588,
+  277476589,
+  454326569,
+  454326571,
+  454326572
+ ],
+ "osm_bbox": [
+  138.1939,
+  36.0982,
+  138.2184,
+  36.1104
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "6cfbb266015937db41eebf19e2a492eaaef6c382",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1627",
+  "web": "https://kurumayama.com/"
+ },
+ "area_name": "車山高原SKYPARKスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

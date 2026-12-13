@@ -1,0 +1,41 @@
+{
+ "id": "kawaba-kawaba-suki-ba",
+ "name": "川場スキー場, Kawaba Ski Resort, Kawaba sukī-ba",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/389726275",
+ "include_ways": [
+  92512414,
+  92512415,
+  92512416,
+  92512417,
+  92512418,
+  914022009
+ ],
+ "osm_bbox": [
+  139.1025,
+  36.7625,
+  139.1282,
+  36.7931
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "c0c5a365320ab8858876d73fe0726c00f78a7626",
+  "cc": "JP",
+  "runs": 13,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1446",
+  "web": "https://www.kawaba.co.jp/snow/"
+ },
+ "area_name": "川場スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "blanche-takayama",
+ "name": "ブランシュたかやまスキー場, Blanche Takayama",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/664629851",
+ "include_ways": [
+  309998520,
+  309998521,
+  309998522,
+  309998523,
+  309998524,
+  454335552
+ ],
+ "osm_bbox": [
+  138.1865,
+  36.1223,
+  138.2101,
+  36.1514
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "f957a099b3986ae31b42c4f64a5e9fad4dd3f836",
+  "cc": "JP",
+  "runs": 13,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1592",
+  "web": "https://www.blanche-ski.com/"
+ },
+ "area_name": "ブランシュたかやまスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

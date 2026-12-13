@@ -1,0 +1,39 @@
+{
+ "id": "muikamachi-hakkaisan",
+ "name": "八海山スキー場, Muikamachi Hakkaisan",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/626844179",
+ "include_ways": [
+  436910597,
+  626699786,
+  626699787,
+  626699788
+ ],
+ "osm_bbox": [
+  138.9726,
+  37.1041,
+  138.997,
+  37.1286
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "2957e49285bcb66ac4d6cc88ca2999500579fb52",
+  "cc": "JP",
+  "runs": 13,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1506",
+  "web": "https://www.princehotels.co.jp/ski/hakkaisan/"
+ },
+ "area_name": "八海山スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

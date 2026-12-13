@@ -1,0 +1,40 @@
+{
+ "id": "grandee-hatoriko",
+ "name": "グランディ羽鳥湖スキーリゾート, Grandee Hatoriko",
+ "region": "Fukushima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/319727007",
+ "include_ways": [
+  319727049,
+  319727051,
+  319727054,
+  319727056
+ ],
+ "osm_bbox": [
+  140.0104,
+  37.2022,
+  140.0334,
+  37.2239
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "8334a84e3c467724a34b5787d5f72cb29c0adf2d",
+  "cc": "JP",
+  "runs": 17,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1418",
+  "web": "https://hatoriko.com/index.html"
+ },
+ "area_name": "グランディ羽鳥湖スキーリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "17% of the run length has no rating in OpenStreetMap"
+}

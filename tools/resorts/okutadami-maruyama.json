@@ -1,0 +1,40 @@
+{
+ "id": "okutadami-maruyama",
+ "name": "奥只見丸山スキー場, Okutadami Maruyama",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/233173940",
+ "include_ways": [
+  233173945,
+  627205981,
+  627205982,
+  627205983,
+  627205984
+ ],
+ "osm_bbox": [
+  139.2239,
+  37.1522,
+  139.2507,
+  37.1668
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "eb437ac8d8ac01ec8ad8fe77aca2cbce234cd002",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1529",
+  "web": "https://www.okutadami.co.jp/"
+ },
+ "area_name": "奥只見丸山スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

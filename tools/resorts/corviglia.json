@@ -1,0 +1,93 @@
+{
+ "id": "corviglia",
+ "name": "Corviglia",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9061197",
+ "include_ways": [
+  26291610,
+  28181414,
+  28181415,
+  28181416,
+  28181418,
+  30050051,
+  30050764,
+  32177499,
+  32177504,
+  32177513,
+  32177514,
+  32177516,
+  32177520,
+  32339154,
+  32339238,
+  36740026,
+  69969749,
+  158408897,
+  209032846,
+  209032850,
+  209032964,
+  211200436,
+  211200437,
+  211200438,
+  211200439,
+  233454121,
+  233454122,
+  337484536,
+  337486972,
+  373330796,
+  373330799,
+  461614958,
+  472167100,
+  514187814,
+  837266006,
+  837266007,
+  837266008,
+  837266009,
+  916832598,
+  1003389939,
+  1004956064,
+  1004956065,
+  1238457040,
+  1238457041,
+  1321449030,
+  1531436251,
+  1531436252,
+  1531436253,
+  1531436254
+ ],
+ "osm_bbox": [
+  9.7654,
+  46.4735,
+  9.878,
+  46.546
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
+  "cc": "CH",
+  "runs": 112,
+  "lifts": 49,
+  "rated": 0.964,
+  "skimap": "1011",
+  "web": "https://www.mountains.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet",
+  "Ponylift Marguns",
+  "Skilift Survih"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Ponylift Marguns": "rule: not joined to the rest of the lifts on the map",
+  "Skilift Survih": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts 25 of OpenSkiMap's 49; only 25 of the 49 lifts OpenSkiMap assigns are on the map"
+}

@@ -1,5 +1,26 @@
 [
  {
+  "id": "2in1-shirakaba-2-in-1",
+  "name": "\u767d\u6a3a2in1\u30b9\u30ad\u30fc\u5834, Shirakaba 2 in 1",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.09119,
+  "lon": 138.26255,
+  "baseLat": 36.09881,
+  "baseLon": 138.25654,
+  "top": 1828,
+  "base": 1567,
+  "trails": 13,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 204440,
+  "checked": false,
+  "ext": [
+   1932,
+   1778
+  ]
+ },
+ {
   "id": "4-vallees-verbier-la-tzoumaz-nendaz-veys",
   "name": "Verbier \u2013 4 Vall\u00e9es",
   "region": "Valais, Switzerland",
@@ -18,6 +39,27 @@
   "ext": [
    17457,
    18117
+  ]
+ },
+ {
+  "id": "47-hakuba-47",
+  "name": "\u767d\u99ac47, Hakuba 47",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.66055,
+  "lon": 137.81133,
+  "baseLat": 36.68456,
+  "baseLon": 137.82773,
+  "top": 1638,
+  "base": 820,
+  "trails": 0,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 423952,
+  "checked": false,
+  "ext": [
+   2814,
+   3612
   ]
  },
  {
@@ -84,6 +126,27 @@
   ]
  },
  {
+  "id": "aizu-kogen-daikura",
+  "name": "\u4f1a\u6d25\u9ad8\u539f\u3060\u3044\u304f\u3089\u30b9\u30ad\u30fc\u5834, Aizu Kogen Daikura",
+  "region": "Fukushima Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 37.17619,
+  "lon": 139.62226,
+  "baseLat": 37.18023,
+  "baseLon": 139.63755,
+  "top": 1225,
+  "base": 835,
+  "trails": 13,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 227534,
+  "checked": false,
+  "ext": [
+   2324,
+   1680
+  ]
+ },
+ {
   "id": "al-skisenter",
   "name": "\u00c5l skisenter",
   "region": "Viken, Norway",
@@ -97,7 +160,7 @@
   "trails": 13,
   "lifts": 5,
   "zones": false,
-  "bytes": 310607,
+  "bytes": 352571,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -330,7 +393,7 @@
   "trails": 9,
   "lifts": 5,
   "zones": false,
-  "bytes": 183821,
+  "bytes": 210303,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -467,6 +530,27 @@
   ]
  },
  {
+  "id": "arai-snow",
+  "name": "\u30a2\u30e9\u30a4\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8, ARAI SNOW RESORT",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.99314,
+  "lon": 138.13824,
+  "baseLat": 36.99084,
+  "baseLon": 138.1802,
+  "top": 1290,
+  "base": 338,
+  "trails": 12,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 506940,
+  "checked": false,
+  "ext": [
+   4676,
+   2632
+  ]
+ },
+ {
   "id": "arapahoe-basin",
   "name": "Arapahoe Basin",
   "region": "Colorado, USA",
@@ -480,7 +564,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 904511,
+  "bytes": 798935,
   "checked": true,
   "ext": [
    3738,
@@ -522,7 +606,7 @@
   "trails": 6,
   "lifts": 9,
   "zones": false,
-  "bytes": 168701,
+  "bytes": 202270,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -797,7 +881,7 @@
   "trails": 18,
   "lifts": 19,
   "zones": false,
-  "bytes": 1333508,
+  "bytes": 1493252,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -841,7 +925,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 239213,
+  "bytes": 207804,
   "checked": false,
   "ext": [
    1540,
@@ -946,7 +1030,7 @@
   "trails": 26,
   "lifts": 6,
   "zones": true,
-  "bytes": 222709,
+  "bytes": 257312,
   "checked": false,
   "ext": [
    1694,
@@ -988,12 +1072,34 @@
   "trails": 46,
   "lifts": 18,
   "zones": true,
-  "bytes": 861540,
+  "bytes": 971704,
   "checked": false,
   "coarse": true,
   "ext": [
    6916,
    3654
+  ]
+ },
+ {
+  "id": "beijing-huaibei-international",
+  "name": "\u6000\u5317\u56fd\u9645\u6ed1\u96ea\u573a, Beijing Huaibei International",
+  "region": "Beijing, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.44698,
+  "lon": 116.6456,
+  "baseLat": 40.44505,
+  "baseLon": 116.65542,
+  "top": 305,
+  "base": 136,
+  "trails": 12,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 195233,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1820,
+   1512
   ]
  },
  {
@@ -1010,7 +1116,7 @@
   "trails": 18,
   "lifts": 6,
   "zones": true,
-  "bytes": 323778,
+  "bytes": 353193,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -1117,7 +1223,7 @@
   "trails": 15,
   "lifts": 6,
   "zones": true,
-  "bytes": 190169,
+  "bytes": 222356,
   "checked": false,
   "ext": [
    1932,
@@ -1286,7 +1392,7 @@
   "trails": 18,
   "lifts": 15,
   "zones": false,
-  "bytes": 488429,
+  "bytes": 537362,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -1355,6 +1461,27 @@
   "ext": [
    2884,
    3080
+  ]
+ },
+ {
+  "id": "blanche-takayama",
+  "name": "\u30d6\u30e9\u30f3\u30b7\u30e5\u305f\u304b\u3084\u307e\u30b9\u30ad\u30fc\u5834, Blanche Takayama",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.12613,
+  "lon": 138.19515,
+  "baseLat": 36.1479,
+  "baseLon": 138.20542,
+  "top": 1799,
+  "base": 1372,
+  "trails": 9,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 349399,
+  "checked": false,
+  "ext": [
+   2338,
+   3402
   ]
  },
  {
@@ -1505,6 +1632,27 @@
   ]
  },
  {
+  "id": "bonneval-sur-arc",
+  "name": "Bonneval-sur-Arc",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.35183,
+  "lon": 7.0581,
+  "baseLat": 45.37439,
+  "baseLon": 7.05641,
+  "top": 2946,
+  "base": 1814,
+  "trails": 26,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 508081,
+  "checked": false,
+  "ext": [
+   3122,
+   3542
+  ]
+ },
+ {
   "id": "boreal-mountain",
   "name": "Boreal Mountain",
   "region": "California, USA",
@@ -1518,7 +1666,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 318747,
+  "bytes": 273253,
   "checked": false,
   "ext": [
    2478,
@@ -1539,7 +1687,7 @@
   "trails": 22,
   "lifts": 14,
   "zones": false,
-  "bytes": 1076230,
+  "bytes": 1215038,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -1582,7 +1730,7 @@
   "trails": 6,
   "lifts": 5,
   "zones": false,
-  "bytes": 240682,
+  "bytes": 277355,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -1604,7 +1752,7 @@
   "trails": 19,
   "lifts": 4,
   "zones": false,
-  "bytes": 173446,
+  "bytes": 205813,
   "checked": false,
   "ext": [
    1638,
@@ -2025,7 +2173,7 @@
   "trails": 7,
   "lifts": 7,
   "zones": false,
-  "bytes": 195019,
+  "bytes": 223441,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -2110,7 +2258,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 734546,
+  "bytes": 650260,
   "checked": false,
   "ext": [
    3598,
@@ -2131,7 +2279,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 279080,
+  "bytes": 238634,
   "checked": false,
   "ext": [
    1960,
@@ -2152,7 +2300,7 @@
   "trails": 44,
   "lifts": 13,
   "zones": true,
-  "bytes": 911995,
+  "bytes": 1020964,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -2279,7 +2427,7 @@
   "trails": 11,
   "lifts": 7,
   "zones": false,
-  "bytes": 150314,
+  "bytes": 176414,
   "checked": false,
   "ext": [
    1372,
@@ -2384,7 +2532,7 @@
   "trails": 65,
   "lifts": 10,
   "zones": false,
-  "bytes": 446007,
+  "bytes": 527263,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -2492,7 +2640,7 @@
   "trails": 45,
   "lifts": 27,
   "zones": true,
-  "bytes": 1788791,
+  "bytes": 1985411,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -2556,7 +2704,7 @@
   "trails": 4,
   "lifts": 3,
   "zones": false,
-  "bytes": 129953,
+  "bytes": 160358,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -2642,7 +2790,7 @@
   "trails": 24,
   "lifts": 16,
   "zones": false,
-  "bytes": 574774,
+  "bytes": 653228,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -2896,7 +3044,7 @@
   "trails": 37,
   "lifts": 8,
   "zones": true,
-  "bytes": 253607,
+  "bytes": 301598,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -3214,7 +3362,7 @@
   "trails": 6,
   "lifts": 6,
   "zones": false,
-  "bytes": 227317,
+  "bytes": 257806,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -3320,7 +3468,7 @@
   "trails": 12,
   "lifts": 13,
   "zones": false,
-  "bytes": 519265,
+  "bytes": 604239,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -3368,6 +3516,27 @@
   "ext": [
    1932,
    1890
+  ]
+ },
+ {
+  "id": "dynaland",
+  "name": "\u30c0\u30a4\u30ca\u30e9\u30f3\u30c9\u30b9\u30ad\u30fc\u5834, Dynaland",
+  "region": "Gifu Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.99546,
+  "lon": 136.85477,
+  "baseLat": 35.98979,
+  "baseLon": 136.8706,
+  "top": 1425,
+  "base": 985,
+  "trails": 17,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 269676,
+  "checked": false,
+  "ext": [
+   2520,
+   2002
   ]
  },
  {
@@ -3498,6 +3667,28 @@
   ]
  },
  {
+  "id": "elysian-gangchon",
+  "name": "\uc5d8\ub9ac\uc2dc\uc548 \uac15\ucd0c, Elysian Gangchon",
+  "region": "Kangwon-Do, South Korea",
+  "tz": "Asia/Seoul",
+  "lat": 37.81475,
+  "lon": 127.58287,
+  "baseLat": 37.82024,
+  "baseLon": 127.5893,
+  "top": 264,
+  "base": 90,
+  "trails": 10,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 201711,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1694,
+   1680
+  ]
+ },
+ {
   "id": "espace-diamant",
   "name": "Espace Diamant",
   "region": "Savoie, France",
@@ -3575,7 +3766,7 @@
   "trails": 3,
   "lifts": 4,
   "zones": false,
-  "bytes": 123765,
+  "bytes": 147472,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -3597,12 +3788,34 @@
   "trails": 70,
   "lifts": 14,
   "zones": false,
-  "bytes": 467655,
+  "bytes": 522878,
   "checked": false,
   "coarse": true,
   "ext": [
    3024,
    3360
+  ]
+ },
+ {
+  "id": "fellhorn-kanzelwand",
+  "name": "Skigebiet Fellhorn/Kanzelwand",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.34816,
+  "lon": 10.21603,
+  "baseLat": 47.35231,
+  "baseLon": 10.26293,
+  "top": 1964,
+  "base": 918,
+  "trails": 32,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 1081156,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7126,
+   3780
   ]
  },
  {
@@ -3624,6 +3837,27 @@
   "ext": [
    3962,
    5390
+  ]
+ },
+ {
+  "id": "foret-blanche-vars-risoul",
+  "name": "For\u00eat Blanche : Vars/Risoul",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.56904,
+  "lon": 6.64466,
+  "baseLat": 44.59702,
+  "baseLon": 6.68868,
+  "top": 2720,
+  "base": 1632,
+  "trails": 102,
+  "lifts": 38,
+  "zones": true,
+  "bytes": 2455234,
+  "checked": false,
+  "ext": [
+   8528,
+   8304
   ]
  },
  {
@@ -3661,7 +3895,7 @@
   "trails": 0,
   "lifts": 3,
   "zones": false,
-  "bytes": 176616,
+  "bytes": 212315,
   "checked": false,
   "ext": [
    1372,
@@ -3682,7 +3916,7 @@
   "trails": 0,
   "lifts": 6,
   "zones": false,
-  "bytes": 465824,
+  "bytes": 516802,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -3789,7 +4023,7 @@
   "trails": 14,
   "lifts": 9,
   "zones": true,
-  "bytes": 395470,
+  "bytes": 433927,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -3903,6 +4137,28 @@
   ]
  },
  {
+  "id": "grandvalira",
+  "name": "GrandValira",
+  "region": "Andorra",
+  "tz": "Europe/Andorra",
+  "lat": 42.52549,
+  "lon": 1.7238,
+  "baseLat": 42.53545,
+  "baseLon": 1.58759,
+  "top": 2624,
+  "base": 1327,
+  "trails": 137,
+  "lifts": 73,
+  "zones": true,
+  "bytes": 2648636,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   12958,
+   7638
+  ]
+ },
+ {
   "id": "granite-gorge",
   "name": "Granite Gorge",
   "region": "New Hampshire, USA",
@@ -4000,7 +4256,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 526913,
+  "bytes": 474764,
   "checked": false,
   "ext": [
    3416,
@@ -4107,11 +4363,32 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 683143,
+  "bytes": 596825,
   "checked": false,
   "ext": [
    4452,
    2898
+  ]
+ },
+ {
+  "id": "hakuba-sanosaka-snow",
+  "name": "\u767d\u99ac\u3055\u306e\u3055\u304b, Hakuba Sanosaka Snow",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.61982,
+  "lon": 137.82999,
+  "baseLat": 36.6282,
+  "baseLon": 137.8418,
+  "top": 1147,
+  "base": 792,
+  "trails": 6,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 236910,
+  "checked": false,
+  "ext": [
+   1946,
+   2156
   ]
  },
  {
@@ -4192,7 +4469,7 @@
   "trails": 32,
   "lifts": 9,
   "zones": true,
-  "bytes": 785209,
+  "bytes": 864503,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -4220,6 +4497,28 @@
   "ext": [
    5390,
    3878
+  ]
+ },
+ {
+  "id": "heuberg-arena-walmendingerhorn",
+  "name": "Skigebiet Heuberg Arena/Walmendingerhorn",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.3257,
+  "lon": 10.12859,
+  "baseLat": 47.35502,
+  "baseLon": 10.17745,
+  "top": 1937,
+  "base": 1069,
+  "trails": 20,
+  "lifts": 15,
+  "zones": false,
+  "bytes": 1241004,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5712,
+   5082
   ]
  },
  {
@@ -4278,7 +4577,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 193471,
+  "bytes": 160781,
   "checked": false,
   "ext": [
    1750,
@@ -4448,7 +4747,7 @@
   "trails": 21,
   "lifts": 5,
   "zones": false,
-  "bytes": 184044,
+  "bytes": 217527,
   "checked": false,
   "ext": [
    1820,
@@ -4532,7 +4831,7 @@
   "trails": 25,
   "lifts": 7,
   "zones": true,
-  "bytes": 204693,
+  "bytes": 233401,
   "checked": false,
   "ext": [
    1596,
@@ -4659,7 +4958,7 @@
   "trails": 30,
   "lifts": 13,
   "zones": false,
-  "bytes": 599614,
+  "bytes": 660431,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -4786,7 +5085,7 @@
   "trails": 20,
   "lifts": 13,
   "zones": false,
-  "bytes": 310333,
+  "bytes": 343016,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -4808,7 +5107,7 @@
   "trails": 0,
   "lifts": 6,
   "zones": false,
-  "bytes": 208100,
+  "bytes": 248518,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -4852,7 +5151,7 @@
   "trails": 0,
   "lifts": 5,
   "zones": false,
-  "bytes": 160974,
+  "bytes": 197807,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -4879,6 +5178,27 @@
   "ext": [
    3402,
    3108
+  ]
+ },
+ {
+  "id": "jiigatake-snow",
+  "name": "\u723a\u30ac\u5cb3\u30b9\u30ad\u30fc\u5834, Jiigatake Snow",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.56282,
+  "lon": 137.79051,
+  "baseLat": 36.55807,
+  "baseLon": 137.80286,
+  "top": 1178,
+  "base": 920,
+  "trails": 5,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 196542,
+  "checked": false,
+  "ext": [
+   2058,
+   1484
   ]
  },
  {
@@ -4967,6 +5287,28 @@
   ]
  },
  {
+  "id": "kappl",
+  "name": "Kappl",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.08463,
+  "lon": 10.33859,
+  "baseLat": 47.06036,
+  "baseLon": 10.3742,
+  "top": 2636,
+  "base": 1176,
+  "trails": 8,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 933342,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4970,
+   4046
+  ]
+ },
+ {
   "id": "kaprun-kitzsteinhorn-maiskogel",
   "name": "Kaprun - Kitzsteinhorn/Maiskogel",
   "region": "Salzburg, Austria",
@@ -5002,12 +5344,54 @@
   "trails": 4,
   "lifts": 9,
   "zones": false,
-  "bytes": 338930,
+  "bytes": 386664,
   "checked": false,
   "coarse": true,
   "ext": [
    2408,
    3248
+  ]
+ },
+ {
+  "id": "kashimayari-snow",
+  "name": "\u9e7f\u5cf6\u69cd\u30b9\u30ad\u30fc\u5834, Kashimayari Snow",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.59279,
+  "lon": 137.82024,
+  "baseLat": 36.59453,
+  "baseLon": 137.83826,
+  "top": 1333,
+  "base": 842,
+  "trails": 11,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 307748,
+  "checked": false,
+  "ext": [
+   2534,
+   2464
+  ]
+ },
+ {
+  "id": "katashina-kogen",
+  "name": "\u304b\u305f\u3057\u306a\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Katashina Kogen",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.81133,
+  "lon": 139.21222,
+  "baseLat": 36.81121,
+  "baseLon": 139.22926,
+  "top": 1262,
+  "base": 949,
+  "trails": 4,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 218819,
+  "checked": false,
+  "ext": [
+   2436,
+   1568
   ]
  },
  {
@@ -5033,6 +5417,27 @@
   ]
  },
  {
+  "id": "kawaba-kawaba-suki-ba",
+  "name": "\u5ddd\u5834\u30b9\u30ad\u30fc\u5834, Kawaba Ski Resort, Kawaba suk\u012b-ba",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.78954,
+  "lon": 139.11955,
+  "baseLat": 36.76999,
+  "baseLon": 139.10862,
+  "top": 1843,
+  "base": 1289,
+  "trails": 9,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 312988,
+  "checked": false,
+  "ext": [
+   2282,
+   3094
+  ]
+ },
+ {
   "id": "kayseri-erciyes",
   "name": "Kayseri-Erciyes",
   "region": "Kayseri, TR",
@@ -5046,7 +5451,7 @@
   "trails": 33,
   "lifts": 16,
   "zones": false,
-  "bytes": 905924,
+  "bytes": 1114753,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -5204,6 +5609,27 @@
   ]
  },
  {
+  "id": "kiroro",
+  "name": "\u30ad\u30ed\u30ed\u30ea\u30be\u30fc\u30c8, Kiroro",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.05661,
+  "lon": 141.02693,
+  "baseLat": 43.07451,
+  "baseLon": 140.98438,
+  "top": 1181,
+  "base": 523,
+  "trails": 24,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 688849,
+  "checked": false,
+  "ext": [
+   4382,
+   3542
+  ]
+ },
+ {
   "id": "kissing-bridge",
   "name": "Kissing Bridge",
   "region": "New York, USA",
@@ -5217,11 +5643,32 @@
   "trails": 35,
   "lifts": 8,
   "zones": false,
-  "bytes": 307168,
+  "bytes": 352722,
   "checked": false,
   "ext": [
    2184,
    2954
+  ]
+ },
+ {
+  "id": "kitashiga-komaruyama-kitashiga-komaruyam",
+  "name": "\u5317\u5fd7\u8cc0\u5c0f\u4e38\u5c71\u30b9\u30ad\u30fc\u5834, Kitashiga Komaruyama Ski Resort, Kitashiga Komaruyama suk\u012b-ba",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.79225,
+  "lon": 138.46188,
+  "baseLat": 36.79509,
+  "baseLon": 138.44888,
+  "top": 1109,
+  "base": 795,
+  "trails": 6,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 191405,
+  "checked": false,
+  "ext": [
+   2086,
+   1344
   ]
  },
  {
@@ -5260,7 +5707,7 @@
   "trails": 22,
   "lifts": 17,
   "zones": false,
-  "bytes": 578739,
+  "bytes": 638890,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -5282,7 +5729,7 @@
   "trails": 7,
   "lifts": 9,
   "zones": false,
-  "bytes": 334517,
+  "bytes": 373781,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -5304,7 +5751,7 @@
   "trails": 6,
   "lifts": 6,
   "zones": false,
-  "bytes": 312192,
+  "bytes": 361705,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -5332,6 +5779,27 @@
   "ext": [
    9700,
    12160
+  ]
+ },
+ {
+  "id": "kusatsu-onsen",
+  "name": "\u8349\u6d25\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Kusatsu Onsen",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.63025,
+  "lon": 138.56214,
+  "baseLat": 36.62789,
+  "baseLon": 138.58612,
+  "top": 1621,
+  "base": 1241,
+  "trails": 4,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 293154,
+  "checked": false,
+  "ext": [
+   3178,
+   1778
   ]
  },
  {
@@ -5545,6 +6013,28 @@
   "ext": [
    1470,
    1540
+  ]
+ },
+ {
+  "id": "las-lenas",
+  "name": "Las Le\u00f1as",
+  "region": "Mendoza, Argentina",
+  "tz": "America/Argentina/Mendoza",
+  "lat": -35.12829,
+  "lon": -70.11499,
+  "baseLat": -35.14646,
+  "baseLon": -70.08223,
+  "top": 3419,
+  "base": 2245,
+  "trails": 33,
+  "lifts": 13,
+  "zones": false,
+  "bytes": 567277,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5166,
+   3752
   ]
  },
  {
@@ -5801,6 +6291,27 @@
   ]
  },
  {
+  "id": "les-karellis",
+  "name": "Les Karellis",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.20573,
+  "lon": 6.38672,
+  "baseLat": 45.22765,
+  "baseLon": 6.40834,
+  "top": 2484,
+  "base": 1547,
+  "trails": 26,
+  "lifts": 14,
+  "zones": true,
+  "bytes": 837349,
+  "checked": false,
+  "ext": [
+   3808,
+   4396
+  ]
+ },
+ {
   "id": "les-sybelles",
   "name": "Les Sybelles",
   "region": "Savoie, France",
@@ -5819,6 +6330,28 @@
   "ext": [
    9880,
    11440
+  ]
+ },
+ {
+  "id": "levin-hiihtokeskus-levi",
+  "name": "Levin hiihtokeskus, Levi",
+  "region": "Lapland, Finland",
+  "tz": "Europe/Helsinki",
+  "lat": 67.78443,
+  "lon": 24.85546,
+  "baseLat": 67.79889,
+  "baseLon": 24.87223,
+  "top": 528,
+  "base": 198,
+  "trails": 8,
+  "lifts": 27,
+  "zones": true,
+  "bytes": 1342134,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4830,
+   5250
   ]
  },
  {
@@ -6152,12 +6685,34 @@
   "trails": 6,
   "lifts": 6,
   "zones": false,
-  "bytes": 150616,
+  "bytes": 181392,
   "checked": false,
   "coarse": true,
   "ext": [
    1260,
    1568
+  ]
+ },
+ {
+  "id": "malbun",
+  "name": "Malbun",
+  "region": "Liechtenstein, Liechtenstein",
+  "tz": "Europe/Vaduz",
+  "lat": 47.10289,
+  "lon": 9.61967,
+  "baseLat": 47.1055,
+  "baseLon": 9.60377,
+  "top": 1988,
+  "base": 1544,
+  "trails": 13,
+  "lifts": 8,
+  "zones": true,
+  "bytes": 476481,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2772,
+   2926
   ]
  },
  {
@@ -6174,7 +6729,7 @@
   "trails": 7,
   "lifts": 7,
   "zones": false,
-  "bytes": 451250,
+  "bytes": 512228,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -6304,7 +6859,7 @@
   "trails": 9,
   "lifts": 6,
   "zones": false,
-  "bytes": 274071,
+  "bytes": 317870,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -6441,6 +6996,27 @@
   ]
  },
  {
+  "id": "minakami-kogen",
+  "name": "\u6c34\u4e0a\u9ad8\u539f\u30b9\u30ad\u30fc\u30ea\u30be\u30fc\u30c8, Minakami Kogen",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.85818,
+  "lon": 139.08778,
+  "baseLat": 36.86307,
+  "baseLon": 139.07183,
+  "top": 1244,
+  "base": 851,
+  "trails": 8,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 252461,
+  "checked": false,
+  "ext": [
+   2380,
+   2142
+  ]
+ },
+ {
   "id": "misery-mountain-hill",
   "name": "Misery Mountain Ski Hill",
   "region": "Alberta, Canada",
@@ -6560,7 +7136,7 @@
   "trails": 42,
   "lifts": 7,
   "zones": true,
-  "bytes": 356665,
+  "bytes": 400625,
   "checked": false,
   "ext": [
    2492,
@@ -6623,7 +7199,7 @@
   "trails": 25,
   "lifts": 5,
   "zones": true,
-  "bytes": 200553,
+  "bytes": 235022,
   "checked": false,
   "ext": [
    1498,
@@ -6854,7 +7430,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 315782,
+  "bytes": 276385,
   "checked": false,
   "ext": [
    2268,
@@ -6938,7 +7514,7 @@
   "trails": 32,
   "lifts": 5,
   "zones": true,
-  "bytes": 289760,
+  "bytes": 327010,
   "checked": false,
   "ext": [
    1932,
@@ -7129,7 +7705,7 @@
   "trails": 16,
   "lifts": 6,
   "zones": false,
-  "bytes": 153528,
+  "bytes": 182566,
   "checked": false,
   "ext": [
    1274,
@@ -7171,7 +7747,7 @@
   "trails": 2,
   "lifts": 3,
   "zones": false,
-  "bytes": 296381,
+  "bytes": 350251,
   "checked": false,
   "ext": [
    2590,
@@ -7646,6 +8222,48 @@
   ]
  },
  {
+  "id": "mt-t",
+  "name": "\u8c37\u5ddd\u5cb3\u5929\u795e\u5e73\u30b9\u30ad\u30fc\u5834, Mt. T",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.81552,
+  "lon": 138.94602,
+  "baseLat": 36.83636,
+  "baseLon": 138.9619,
+  "top": 1490,
+  "base": 743,
+  "trails": 0,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 376610,
+  "checked": false,
+  "ext": [
+   2422,
+   3318
+  ]
+ },
+ {
+  "id": "muikamachi-hakkaisan",
+  "name": "\u516b\u6d77\u5c71\u30b9\u30ad\u30fc\u5834, Muikamachi Hakkaisan",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 37.12446,
+  "lon": 138.99262,
+  "baseLat": 37.10802,
+  "baseLon": 138.97766,
+  "top": 1166,
+  "base": 357,
+  "trails": 13,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 311811,
+  "checked": false,
+  "ext": [
+   2338,
+   2786
+  ]
+ },
+ {
   "id": "muju-deogyusan-muju-deogyusan",
   "name": "\ubb34\uc8fc\ub355\uc720\uc0b0\ub9ac\uc870\ud2b8 (Muju Deogyusan Resort), Muju Deogyusan Resort, \ubb34\uc8fc\ub355\uc720\uc0b0\ub9ac\uc870\ud2b8",
   "region": "Jeollabuk-Do, South Korea",
@@ -7776,6 +8394,27 @@
   ]
  },
  {
+  "id": "naspa-garden-nasupa-suki-gaden",
+  "name": "\u30ca\u30b9\u30d1\u30b9\u30ad\u30fc\u30ac\u30fc\u30c7\u30f3, NASPA Ski Garden, Nasupa suk\u012b g\u0101den",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.92662,
+  "lon": 138.80151,
+  "baseLat": 36.92695,
+  "baseLon": 138.80923,
+  "top": 682,
+  "base": 431,
+  "trails": 0,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 204280,
+  "checked": false,
+  "ext": [
+   1722,
+   1778
+  ]
+ },
+ {
   "id": "nesfjellet-alpinsenter",
   "name": "Nesfjellet Alpinsenter",
   "region": "Viken, Norway",
@@ -7789,7 +8428,7 @@
   "trails": 7,
   "lifts": 8,
   "zones": false,
-  "bytes": 484902,
+  "bytes": 529313,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -7811,7 +8450,7 @@
   "trails": 37,
   "lifts": 10,
   "zones": false,
-  "bytes": 405407,
+  "bytes": 479505,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -8073,6 +8712,27 @@
   ]
  },
  {
+  "id": "okutadami-maruyama",
+  "name": "\u5965\u53ea\u898b\u4e38\u5c71\u30b9\u30ad\u30fc\u5834, Okutadami Maruyama",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 37.1553,
+  "lon": 139.23033,
+  "baseLat": 37.16179,
+  "baseLon": 139.24689,
+  "top": 1236,
+  "base": 742,
+  "trails": 3,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 256443,
+  "checked": false,
+  "ext": [
+   2576,
+   1862
+  ]
+ },
+ {
   "id": "oppdal-skisenter",
   "name": "Oppdal Skisenter",
   "region": "Tr\u00f8ndelag, Norway",
@@ -8086,7 +8746,7 @@
   "trails": 28,
   "lifts": 15,
   "zones": false,
-  "bytes": 902465,
+  "bytes": 994670,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -8108,7 +8768,7 @@
   "trails": 13,
   "lifts": 4,
   "zones": true,
-  "bytes": 150565,
+  "bytes": 178715,
   "checked": false,
   "ext": [
    1456,
@@ -8129,7 +8789,7 @@
   "trails": 35,
   "lifts": 6,
   "zones": false,
-  "bytes": 304303,
+  "bytes": 348929,
   "checked": false,
   "ext": [
    1918,
@@ -8213,7 +8873,7 @@
   "trails": 12,
   "lifts": 13,
   "zones": false,
-  "bytes": 725841,
+  "bytes": 826198,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -8299,7 +8959,7 @@
   "trails": 9,
   "lifts": 5,
   "zones": false,
-  "bytes": 213700,
+  "bytes": 248340,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -8620,7 +9280,7 @@
   "trails": 11,
   "lifts": 4,
   "zones": true,
-  "bytes": 207407,
+  "bytes": 241855,
   "checked": false,
   "ext": [
    1988,
@@ -8662,7 +9322,7 @@
   "trails": 11,
   "lifts": 6,
   "zones": false,
-  "bytes": 242210,
+  "bytes": 282707,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -8684,7 +9344,7 @@
   "trails": 33,
   "lifts": 2,
   "zones": false,
-  "bytes": 253019,
+  "bytes": 295015,
   "checked": false,
   "ext": [
    1946,
@@ -8705,7 +9365,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 322185,
+  "bytes": 282876,
   "checked": false,
   "ext": [
    2450,
@@ -8773,6 +9433,28 @@
   "ext": [
    2170,
    1988
+  ]
+ },
+ {
+  "id": "portillo",
+  "name": "Portillo",
+  "region": "De Valparaiso, Chile",
+  "tz": "America/Santiago",
+  "lat": -32.83526,
+  "lon": -70.15362,
+  "baseLat": -32.84937,
+  "baseLon": -70.13646,
+  "top": 3941,
+  "base": 2578,
+  "trails": 7,
+  "lifts": 14,
+  "zones": false,
+  "bytes": 426577,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4480,
+   3360
   ]
  },
  {
@@ -9021,7 +9703,7 @@
   "trails": 36,
   "lifts": 10,
   "zones": true,
-  "bytes": 401303,
+  "bytes": 438449,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -9043,7 +9725,7 @@
   "trails": 29,
   "lifts": 11,
   "zones": false,
-  "bytes": 655214,
+  "bytes": 707975,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -9195,7 +9877,7 @@
   "trails": 27,
   "lifts": 11,
   "zones": true,
-  "bytes": 457155,
+  "bytes": 536317,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -9217,7 +9899,7 @@
   "trails": 55,
   "lifts": 10,
   "zones": false,
-  "bytes": 760589,
+  "bytes": 881154,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -9260,7 +9942,7 @@
   "trails": 15,
   "lifts": 6,
   "zones": false,
-  "bytes": 416257,
+  "bytes": 483271,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -9492,7 +10174,7 @@
   "trails": 25,
   "lifts": 3,
   "zones": false,
-  "bytes": 214577,
+  "bytes": 249000,
   "checked": false,
   "ext": [
    1792,
@@ -9726,7 +10408,7 @@
   "trails": 5,
   "lifts": 5,
   "zones": false,
-  "bytes": 176059,
+  "bytes": 210476,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -9770,7 +10452,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 274297,
+  "bytes": 235370,
   "checked": false,
   "ext": [
    2030,
@@ -9799,6 +10481,27 @@
   ]
  },
  {
+  "id": "shiga-kogen-okushiga-kogen",
+  "name": "\u5965\u5fd7\u8cc0\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Shiga Kogen Okushiga Kogen",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.76279,
+  "lon": 138.5113,
+  "baseLat": 36.76637,
+  "baseLon": 138.53511,
+  "top": 2000,
+  "base": 1473,
+  "trails": 13,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 414736,
+  "checked": false,
+  "ext": [
+   3080,
+   3010
+  ]
+ },
+ {
   "id": "shiga-kogen-yokoteyama",
   "name": "\u5fd7\u8cc0\u9ad8\u539f \u6a2a\u624b\u5c71\u30b9\u30ad\u30fc\u5834, Shiga Kogen Yokoteyama",
   "region": "Gunma Prefecture, Japan",
@@ -9817,6 +10520,49 @@
   "ext": [
    3388,
    3150
+  ]
+ },
+ {
+  "id": "shijinglong",
+  "name": "\u4e07\u79d1\u77f3\u4eac\u9f99\u6ed1\u96ea\u573a, Shijinglong",
+  "region": "Beijing, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.53077,
+  "lon": 115.95948,
+  "baseLat": 40.52242,
+  "baseLon": 115.96255,
+  "top": 815,
+  "base": 526,
+  "trails": 10,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 156896,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1456,
+   1834
+  ]
+ },
+ {
+  "id": "shirakaba-kogen-kokusai",
+  "name": "\u767d\u6a3a\u9ad8\u539f\u56fd\u969b\u30b9\u30ad\u30fc\u5834, Shirakaba Kogen Kokusai Ski, \u3057\u3089\u304b\u3070\u3053\u3046\u3052\u3093\u3053\u304f\u3055\u3044\u3059\u304d\u3044\u3058\u3087",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.12742,
+  "lon": 138.2891,
+  "baseLat": 36.12938,
+  "baseLon": 138.27275,
+  "top": 1836,
+  "base": 1559,
+  "trails": 2,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 286159,
+  "checked": false,
+  "ext": [
+   2380,
+   2352
   ]
  },
  {
@@ -9983,7 +10729,7 @@
   "trails": 9,
   "lifts": 7,
   "zones": false,
-  "bytes": 187890,
+  "bytes": 216171,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -10047,7 +10793,7 @@
   "trails": 5,
   "lifts": 8,
   "zones": false,
-  "bytes": 359325,
+  "bytes": 407568,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -10069,7 +10815,7 @@
   "trails": 7,
   "lifts": 4,
   "zones": false,
-  "bytes": 195118,
+  "bytes": 224318,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -10091,7 +10837,7 @@
   "trails": 0,
   "lifts": 6,
   "zones": false,
-  "bytes": 404320,
+  "bytes": 452230,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -10113,7 +10859,7 @@
   "trails": 3,
   "lifts": 4,
   "zones": false,
-  "bytes": 147042,
+  "bytes": 181364,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -10161,6 +10907,27 @@
   "ext": [
    1764,
    1582
+  ]
+ },
+ {
+  "id": "skypark-kurumayama-kogen-skypark",
+  "name": "\u8eca\u5c71\u9ad8\u539fSKYPARK\u30b9\u30ad\u30fc\u5834, Kurumayama Kogen SKYPARK",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.10307,
+  "lon": 138.19851,
+  "baseLat": 36.10179,
+  "baseLon": 138.21331,
+  "top": 1911,
+  "base": 1569,
+  "trails": 7,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 222893,
+  "checked": false,
+  "ext": [
+   2394,
+   1540
   ]
  },
  {
@@ -10578,7 +11345,7 @@
   "trails": 35,
   "lifts": 6,
   "zones": true,
-  "bytes": 243470,
+  "bytes": 280869,
   "checked": false,
   "ext": [
    2058,
@@ -10641,7 +11408,7 @@
   "trails": 49,
   "lifts": 15,
   "zones": true,
-  "bytes": 556087,
+  "bytes": 630838,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -10799,6 +11566,28 @@
   ]
  },
  {
+  "id": "stoten-i-salen",
+  "name": "St\u00f6ten i S\u00e4len",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 61.25722,
+  "lon": 12.8756,
+  "baseLat": 61.27168,
+  "baseLon": 12.87073,
+  "top": 836,
+  "base": 465,
+  "trails": 55,
+  "lifts": 27,
+  "zones": true,
+  "bytes": 925121,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4004,
+   4522
+  ]
+ },
+ {
   "id": "stowe",
   "name": "Stowe",
   "region": "Vermont, USA",
@@ -10854,7 +11643,7 @@
   "trails": 0,
   "lifts": 7,
   "zones": false,
-  "bytes": 280739,
+  "bytes": 327403,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -11234,7 +12023,7 @@
   "trails": 15,
   "lifts": 15,
   "zones": false,
-  "bytes": 394399,
+  "bytes": 425850,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -11298,7 +12087,7 @@
   "trails": 33,
   "lifts": 17,
   "zones": true,
-  "bytes": 466629,
+  "bytes": 513114,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -11320,7 +12109,7 @@
   "trails": 7,
   "lifts": 7,
   "zones": false,
-  "bytes": 314881,
+  "bytes": 345317,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -11363,7 +12152,7 @@
   "trails": 10,
   "lifts": 7,
   "zones": false,
-  "bytes": 202640,
+  "bytes": 243656,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -11511,7 +12300,7 @@
   "trails": 16,
   "lifts": 6,
   "zones": true,
-  "bytes": 149960,
+  "bytes": 182827,
   "checked": false,
   "ext": [
    1694,
@@ -11763,7 +12552,7 @@
   "trails": 20,
   "lifts": 9,
   "zones": false,
-  "bytes": 423316,
+  "bytes": 474378,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -11998,7 +12787,7 @@
   "trails": 23,
   "lifts": 3,
   "zones": true,
-  "bytes": 254590,
+  "bytes": 283689,
   "checked": false,
   "ext": [
    1484,
@@ -12019,7 +12808,7 @@
   "trails": 29,
   "lifts": 13,
   "zones": false,
-  "bytes": 607036,
+  "bytes": 651848,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -12062,7 +12851,7 @@
   "trails": 19,
   "lifts": 3,
   "zones": false,
-  "bytes": 134622,
+  "bytes": 162380,
   "checked": false,
   "ext": [
    1246,
@@ -12105,7 +12894,7 @@
   "trails": 17,
   "lifts": 11,
   "zones": false,
-  "bytes": 865562,
+  "bytes": 954472,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -12212,7 +13001,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 268002,
+  "bytes": 228881,
   "checked": false,
   "ext": [
    2296,
@@ -12233,7 +13022,7 @@
   "trails": 57,
   "lifts": 13,
   "zones": false,
-  "bytes": 370046,
+  "bytes": 431395,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -12791,6 +13580,27 @@
   ]
  },
  {
+  "id": "yamaboku-wild-snow-park",
+  "name": "\u30e4\u30de\u30dc\u30af\u30ef\u30a4\u30eb\u30c9\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, YAMABOKU Wild Snow Park",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.67633,
+  "lon": 138.47322,
+  "baseLat": 36.66775,
+  "baseLon": 138.46078,
+  "top": 1955,
+  "base": 1497,
+  "trails": 13,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 275069,
+  "checked": false,
+  "ext": [
+   2590,
+   2212
+  ]
+ },
+ {
   "id": "yawgoo-valley",
   "name": "Yawgoo Valley",
   "region": "Rhode Island, USA",
@@ -12825,7 +13635,7 @@
   "trails": 37,
   "lifts": 16,
   "zones": true,
-  "bytes": 445312,
+  "bytes": 486877,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -12917,6 +13727,27 @@
   "ext": [
    1876,
    2114
+  ]
+ },
+ {
+  "id": "yuzawa-park-yuzawa-paku-suki-ba",
+  "name": "\u6e6f\u6ca2\u30d1\u30fc\u30af\u30b9\u30ad\u30fc\u5834, Yuzawa Park Ski Resort, Yuzawa p\u0101ku suk\u012b- ba",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.92199,
+  "lon": 138.86063,
+  "baseLat": 36.9259,
+  "baseLon": 138.85541,
+  "top": 638,
+  "base": 448,
+  "trails": 0,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 198460,
+  "checked": false,
+  "ext": [
+   1974,
+   1498
   ]
  },
  {
