@@ -26,6 +26,17 @@ function staticHeaders() {
   return out;
 }
 
+/** The outside addresses (scheme and host) a piece of code, style or page loads from. Not loads, so left out: comments,
+ *  links people tap, and the name inside an svg picture (xmlns). Plain text search: an address put together from pieces
+ *  is not seen. */
+function outsideAddresses(text) {
+  const code = text.replace(/(^|[\s;,){}])(?:\/\/.*|\/\*[\s\S]*?\*\/)|<!--[\s\S]*?-->/gm, '$1')
+    .replace(/(<a\s[^>]*?\bhref=)(["']).*?\2/g, '$1').replace(/window\.open\(\s*(['"`]).*?\1/g, '')
+    .replace(/https?:\/\/www\.w3\.org\//g, '');
+  return [...code.matchAll(/(https?|wss?):\/\/([^/\s'"`)]+)/g)].map((m) => `${m[1]}://${m[2]}`)
+    .concat([...code.matchAll(/['"`(]\/\/([\w-]+(?:\.[\w-]+)+)/g)].map((m) => `https://${m[1]}`));   // '//host/...': the page's own scheme
+}
+
 describe('the policy', () => {
   it('forbids framing by other sites but lets the app frame its own pages (the legal viewer)', () => {
     expect(CSP_ENFORCED).toContain("frame-ancestors 'self'");
@@ -47,14 +58,18 @@ describe('the policy', () => {
   });
 
   it('every outside host the app loads from is in the policy', () => {
-    const hosts = new Set();
-    for (const f of readdirSync('src', { recursive: true }).filter((n) => /\.(js|css)$/.test(n))) {
-      // not loads: a link the reader taps, and the name inside an svg picture (xmlns)
-      const code = readFileSync(`src/${f}`, 'utf8').replace(/<a href="https?:[^"]*"|https?:\/\/www\.w3\.org\//g, '');
-      for (const m of code.matchAll(/(?:https?|wss?):\/\/([^/\s'"`)]+)/g)) if (m[1] !== '${location.host}') hosts.add(m[1]);
-    }
-    expect(hosts.size).toBeGreaterThan(8);
-    for (const h of hosts) expect(CSP.includes(`https://${h}`) || (h.endsWith('.paddle.com') && CSP.includes('https://*.paddle.com')), h).toBe(true);
+    const entries = CSP.split(/[; ]+/), wild = entries.filter((e) => e.startsWith('https://*.')).map((e) => e.slice('https://*'.length));
+    const files = readdirSync('src', { recursive: true }).filter((n) => /\.(js|css)$/.test(n)).map((n) => `src/${n}`);
+    const used = new Set([...files, 'index.html', 'studio/index.html'].flatMap((f) => outsideAddresses(readFileSync(f, 'utf8'))));
+    expect(used.size).toBeGreaterThan(8);
+    for (const a of used) expect(entries.includes(a) || wild.some((w) => a.startsWith('https://') && a.endsWith(w)), a).toBe(true);
+  });
+
+  it('the search for outside hosts finds every kind of load, and only loads', () => {
+    for (const load of ["fetch('https://a.example/x')", "s.src = '//a.example/x.js'", 'url(//a.example/x.png)', '@import "//a.example/x.css";',
+      '<img alt="" src="https://a.example/x.png">']) expect(outsideAddresses(load), load).toEqual(['https://a.example']);
+    for (const other of ['// see https://a.example/x', 'x(); /* https://a.example/x */', '<!-- https://a.example/x -->',
+      '<a class="b" href="https://a.example/x">', "window.open('https://a.example/x', '_blank')"]) expect(outsideAddresses(other), other).toEqual([]);
   });
 
   it("names the group connection's live addresses, which older iPhone Safari did not count as 'self'", () => {

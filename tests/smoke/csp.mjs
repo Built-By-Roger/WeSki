@@ -4,8 +4,8 @@
 // Forecast tab and its pin map (outside library, tiles and blob workers; the map must really draw), the legal pages on
 // their own and the Map Studio page. Not covered: Paddle's checkout (only the live account is set up; opening it would
 // leave a draft sale there).
-// The deploy runs this too, so an outside server being down only gives a warning: the run fails on what the policy blocks,
-// on the app's own files, and on a pin map that does not draw although its outside servers answer.
+// The deploy runs this too, so an outside server being down or slow only gives a warning: the run fails on what the policy
+// blocks, on the app's own files, and on a pin map that does not draw although its outside servers answered.
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -19,7 +19,8 @@ const PIN_HOSTS = ['cdnjs.cloudflare.com', new URL(STYLE_URL).host];   // the pi
 const problems = [];
 const warnings = [];
 const outside = [];            // failed requests to outside servers: { host, url, why }
-const unanswered = new Set();  // requests to outside servers with no answer yet (cancelled ones stay)
+const waiting = new Set();     // requests to outside servers whose answer has not fully arrived
+const cancelled = [];          // those the app or a page change cancelled before that: { url, at }
 
 const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1', '--bypass-lock'], { stdio: 'ignore', detached: true });
 const stop = () => { try { process.kill(-server.pid); } catch { server.kill(); } };
@@ -33,21 +34,9 @@ async function waitForServer() {
   throw new Error('vite preview did not start');
 }
 
-/** Proof that an outside server the pin map needs did not answer, or null. Counts this attempt's failed requests; with
- *  none, the style and whatever the browser got no answer to are asked for from here. Slowness alone is no proof. */
-async function pinServerDown(since) {
-  const failed = outside.slice(since).find((f) => PIN_HOSTS.includes(f.host));
-  if (failed) return `${failed.url} ${failed.why}`;
-  const urls = new Set([STYLE_URL, ...[...unanswered].filter((u) => PIN_HOSTS.includes(new URL(u).host))]);
-  const answers = await Promise.all([...urls].map(async (url) => {
-    try {
-      const res = await fetch(url, { headers: { 'user-agent': 'weski-build' }, signal: AbortSignal.timeout(15000) });
-      await res.arrayBuffer();
-      return res.ok ? null : `${url} HTTP ${res.status}`;
-    } catch (e) { return `${url} ${e.cause?.code || e.message}`; }
-  }));
-  return answers.find(Boolean) ?? null;
-}
+/** Addresses the pin map still waited for when it gave up, a moment ago. Giving up cancels them, so those count too. */
+const pinWaiting = () => [...[...waiting].map((r) => r.url()), ...cancelled.filter((c) => Date.now() - c.at < 2000).map((c) => c.url)]
+  .filter((url) => PIN_HOSTS.includes(new URL(url).host) && !problems.some((p) => p.includes(url)));   // not what the policy blocked
 
 let browser;
 let page;
@@ -91,17 +80,23 @@ try {
   page.on('console', (m) => { if (m.type() === 'error' && /content security policy/i.test(m.text())) problems.push(`console: ${m.text()}`); });
   const isOwn = (url) => new URL(url).origin === ORIGIN;
   const isOutside = (url) => /^https?:/.test(url) && !isOwn(url);
-  const outsideFailed = (url, why) => { unanswered.delete(url); outside.push({ host: new URL(url).host, url, why }); };
-  page.on('request', (r) => { if (isOutside(r.url())) unanswered.add(r.url()); });
+  const outsideFailed = (url, why) => outside.push({ host: new URL(url).host, url, why });
+  page.on('request', (r) => { if (isOutside(r.url())) waiting.add(r); });
+  page.on('requestfinished', (r) => waiting.delete(r));
   page.on('response', (r) => {
-    const url = r.url(), bad = r.status() >= 400;
-    if (isOutside(url)) { if (bad) outsideFailed(url, `HTTP ${r.status()}`); else unanswered.delete(url); return; }
+    const url = r.url(), status = r.status();
+    if (status < 400) return;
+    if (isOutside(url)) {
+      // "not found" and the like for the library or the style: the address in src/forecast/pinmap.js is wrong, no outage
+      const wrongAddress = status < 500 && ![408, 429].includes(status) && (url.startsWith(new URL('.', STYLE_URL).href) || new URL(url).host === PIN_HOSTS[0]);
+      if (wrongAddress) problems.push(`HTTP ${status} for an address the pin map needs: ${url}`);
+      else outsideFailed(url, `HTTP ${status}`);
     // only Jay Peak's map files are in git: the other mountains' are not in a plain build
-    if (bad && !/^\/data\/(?!jay-peak\/)[^/]+\//.test(new URL(url).pathname)) problems.push(`HTTP ${r.status()}: ${url}`);
+    } else if (!/^\/data\/(?!jay-peak\/)[^/]+\//.test(new URL(url).pathname)) problems.push(`HTTP ${status}: ${url}`);
   });
   page.on('requestfailed', (r) => {
-    const url = r.url(), why = r.failure()?.errorText ?? 'failed';
-    if (why === 'net::ERR_ABORTED') return;   // the app or a page change cancelled it
+    const url = r.url(), why = r.failure()?.errorText ?? 'failed', waited = waiting.delete(r);
+    if (why === 'net::ERR_ABORTED') { if (waited) cancelled.push({ url, at: Date.now() }); return; }   // the app or a page change cancelled it
     if (isOutside(url) && !/csp|ERR_BLOCKED_BY/i.test(why)) outsideFailed(url, why);   // "csp": the policy blocked it
     else problems.push(`request failed: ${url} ${why}`);
   });
@@ -137,30 +132,29 @@ try {
   await page.locator('[data-act="fc-pin-new"]').click({ timeout: 15000 });
   // the app turns the first button on once the map has loaded its tiles, and shows the second when it gives up (20 s)
   const ready = page.locator('[data-act="fc-pin-set"][data-v="base"]:not([disabled])'), again = page.locator('#fc-pin-retry:visible');
+  const slow = [];
   const loaded = async () => {
     await ready.or(again).first().waitFor({ timeout: 30000 }).catch(() => {});
-    return ready.isVisible();
+    if (await ready.isVisible()) return true;
+    slow.push(...pinWaiting());
+    return false;
   };
-  let since = outside.length, wrong = null;
   if (!(await loaded()) && await again.isVisible()) {   // one lost tile is enough to stop the map: try once more
-    since = outside.length;
-    unanswered.clear();
     await again.click();
     await loaded();
   }
   await page.waitForTimeout(1000);   // the tiles fade in
   mkdirSync(SHOT_DIR, { recursive: true });
   await page.screenshot({ path: `${SHOT_DIR}/csp-pinmap.png` });
-  if (!(await ready.isVisible())) wrong = 'did not load';
-  else {
+  if (await ready.isVisible()) {
     const share = await commonestColour(await page.locator('#fc-map canvas').screenshot());
-    if (share > 0.8) wrong = `is blank (${Math.round(share * 100)}% of it is one colour)`;
-  }
-  pinMapDrawn = !wrong;
-  if (wrong) {
-    const down = await pinServerDown(since);
-    if (down) warnings.push(`the Forecast pin map ${wrong} and was not checked, because an outside server did not answer: ${down}`);
-    else problems.push(`the Forecast pin map ${wrong}, although its outside servers answer`);
+    if (share > 0.8) problems.push(`the Forecast pin map is blank (${Math.round(share * 100)}% of it is one colour)`);
+    else pinMapDrawn = true;
+  } else if (!problems.length) {   // a problem found already fails the run, and is the likelier reason
+    const failed = outside.find((f) => PIN_HOSTS.includes(f.host));
+    const why = failed ? `a request failed: ${failed.url} ${failed.why}` : slow.length ? `an answer was still missing when it gave up: ${slow[0]}` : null;
+    if (why) warnings.push(`the Forecast pin map did not load and was not checked, because of an outside server: ${why}`);
+    else problems.push('the Forecast pin map did not load, although its outside servers answered');
   }
 
   // pages on their own
