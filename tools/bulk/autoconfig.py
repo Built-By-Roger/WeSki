@@ -17,7 +17,7 @@ Reads tools/bulk/candidates.json (tools/bulk/candidates.py) and OpenSkiMap's lif
   dem                       terrain source by country: USA automatic (USGS 1 m, 10 m filler), Canada NRCan HRDEM 1 m
                             with MRDEM 30 m filler, Switzerland swisstopo, France IGN, Japan GSI, elsewhere
                             Copernicus GLO-30 (tools/fetch_dem.py)
-  ratings_feed              a resort feed with a trail list, where one is known (mtnpowder ids, CLAUDE.md)
+  ratings_feed              a resort feed with a trail list, where one is known (mtnpowder ids, docs/TRAIL_RATINGS.md)
   openskimap                OpenSkiMap's id and run and lift counts, kept for the quality gate (tools/bulk/gate.py)
   auto                      true: built by rule; build_data.py applies the rule-based lift-end joins
 
@@ -36,7 +36,7 @@ COUNTRY = {"US": "USA", "CA": "Canada", "CH": "Switzerland", "AT": "Austria", "F
            "SI": "Slovenia", "LI": "Liechtenstein", "ES": "Spain", "CZ": "Czechia", "PL": "Poland", "SK": "Slovakia",
            "NZ": "New Zealand", "AU": "Australia", "CL": "Chile", "AR": "Argentina", "KR": "South Korea", "CN": "China"}
 DEM = {"CA": {"source": "canada"}, "CH": {"source": "swiss"}, "FR": {"source": "ign"}, "JP": {"source": "gsi"}}
-# resort feeds that still returned a trail list when last checked (CLAUDE.md, 2026-11-21), by candidate id
+# resort feeds that still returned a trail list when last checked (docs/TRAIL_RATINGS.md, 2026-11-21), by candidate id
 FEEDS = {"mont-tremblant-mont-tremblant": 4, "blue-mountain-ontario": 3, "june-mountain": 59, "bear-mountain": 57,
          "snow-summit": 58, "lake-louise": 74, "mt-norquay": 75, "banff-sunshine-village": 76,
          "revelstoke-mountain": 77, "taos-valley": 78, "brighton": 66, "eldora": 56, "aspen-snowmass": 51,
