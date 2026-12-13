@@ -1,0 +1,38 @@
+{
+ "id": "crevacol",
+ "name": "Crévacol",
+ "region": "Valle D'Aosta, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/556114102",
+ "include_ways": [
+  298776207,
+  298776208,
+  298776209
+ ],
+ "osm_bbox": [
+  7.1293,
+  45.8169,
+  7.1728,
+  45.8429
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "88c9bcf0c1f08bf1abf15b020d0fca4e2ce44eb9",
+  "cc": "IT",
+  "runs": 30,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "12959",
+  "web": "https://www.crevacol.it"
+ },
+ "area_name": "Crévacol",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

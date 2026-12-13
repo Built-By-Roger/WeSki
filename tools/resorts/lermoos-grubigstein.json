@@ -1,0 +1,43 @@
+{
+ "id": "lermoos-grubigstein",
+ "name": "Lermoos Grubigstein",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/9068421",
+ "include_ways": [
+  33759209,
+  33760129,
+  33760131,
+  150432536,
+  150432537,
+  150432538,
+  151591241,
+  276555999,
+  348075063,
+  1000788477
+ ],
+ "osm_bbox": [
+  10.8429,
+  47.3796,
+  10.8906,
+  47.4041
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d5a7de306263a468a29d6d1c9fa093ed27b6452d",
+  "cc": "AT",
+  "runs": 48,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "17159",
+  "web": "https://www.bergbahnen-langes.at/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

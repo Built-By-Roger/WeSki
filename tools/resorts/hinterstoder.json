@@ -1,0 +1,54 @@
+{
+ "id": "hinterstoder",
+ "name": "Skigebiet Hinterstoder",
+ "region": "Upper Austria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/1156442220",
+ "include_ways": [
+  26378061,
+  26378066,
+  28734179,
+  28734181,
+  28734182,
+  28734184,
+  28734186,
+  28734187,
+  28734188,
+  47087566,
+  691750348,
+  691750351,
+  691750352,
+  691750354,
+  691750355,
+  1112074813,
+  1190043187,
+  1190043188,
+  1366280030
+ ],
+ "osm_bbox": [
+  14.1496,
+  47.6517,
+  14.1888,
+  47.7047
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "b0bddc47ef4ca3986252ef0f2a22daa242427f15",
+  "cc": "AT",
+  "runs": 73,
+  "lifts": 19,
+  "rated": 1.0,
+  "skimap": "650",
+  "web": "https://skisport.com/hinterstoder/"
+ },
+ "area_name": "Skigebiet Hinterstoder",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

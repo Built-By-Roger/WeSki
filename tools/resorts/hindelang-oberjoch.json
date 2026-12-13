@@ -1,0 +1,41 @@
+{
+ "id": "hindelang-oberjoch",
+ "name": "Hindelang Oberjoch",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "relation/10356629",
+ "include_ways": [
+  29389694,
+  29389696,
+  29389698,
+  29389700,
+  100616847
+ ],
+ "osm_bbox": [
+  10.3936,
+  47.4988,
+  10.4423,
+  47.5243
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "05daf7a62f901c8633e382b459c284b89ec9b4c1",
+  "cc": "DE",
+  "runs": 37,
+  "lifts": 5,
+  "rated": 0.973,
+  "skimap": "980",
+  "web": "https://www.bergbahnen-hindelang-oberjoch.de/"
+ },
+ "area_name": "Hindelang Oberjoch",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "2 runs climb more than 12 m"
+}
