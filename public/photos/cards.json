@@ -809,6 +809,11 @@
   "runs": 29,
   "lifts": 6
  },
+ "diedamskopf": {
+  "made": "2026-12-13",
+  "runs": 30,
+  "lifts": 10
+ },
  "dodge-ridge": {
   "made": "2026-11-25",
   "runs": 67,
@@ -3148,6 +3153,11 @@
   "made": "2026-11-25",
   "runs": 47,
   "lifts": 4
+ },
+ "wildhaus": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 9
  },
  "wildkogel": {
   "made": "2026-12-13",

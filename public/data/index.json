@@ -3434,6 +3434,28 @@
   ]
  },
  {
+  "id": "diedamskopf",
+  "name": "Skigebiet Diedamskopf",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.3468,
+  "lon": 10.0274,
+  "baseLat": 47.31733,
+  "baseLon": 10.0085,
+  "top": 2056,
+  "base": 843,
+  "trails": 30,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 686932,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3668,
+   4844
+  ]
+ },
+ {
   "id": "dodge-ridge",
   "name": "Dodge Ridge",
   "region": "California, USA",
@@ -13389,6 +13411,27 @@
   "ext": [
    2912,
    2786
+  ]
+ },
+ {
+  "id": "wildhaus",
+  "name": "Wildhaus",
+  "region": "Saint Gallen, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 47.15951,
+  "lon": 9.33782,
+  "baseLat": 47.19894,
+  "baseLon": 9.34218,
+  "top": 2070,
+  "base": 1016,
+  "trails": 15,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 1504964,
+  "checked": false,
+  "ext": [
+   8988,
+   5530
   ]
  },
  {

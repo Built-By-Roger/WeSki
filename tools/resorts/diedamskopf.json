@@ -1,0 +1,43 @@
+{
+ "id": "diedamskopf",
+ "name": "Skigebiet Diedamskopf",
+ "region": "Vorarlberg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/4815928",
+ "include_ways": [
+  29715543,
+  29715746,
+  29715776,
+  29715869,
+  29715951,
+  149524016,
+  337899140,
+  1454021957,
+  1454021958,
+  1454021959
+ ],
+ "osm_bbox": [
+  9.9977,
+  47.3044,
+  10.0557,
+  47.354
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "9159a8a28bc8accd268e8eeb330ae53c379b1391",
+  "cc": "AT",
+  "runs": 60,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "2701",
+  "web": "https://www.diedamskopf.at/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

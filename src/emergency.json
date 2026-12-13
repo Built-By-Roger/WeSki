@@ -1293,6 +1293,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "diedamskopf": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "dodge-ridge": {
    "country": "US",
    "checked": "2026-11-24"
@@ -3507,6 +3511,10 @@
    "label": "Wildcat Ski Patrol",
    "source": "https://www.skiwildcat.com/-/aemasset/sitecore/wildcat/maps/20221122_WC_winter-trail_map_001.pdf",
    "checked": "2026-11-24"
+  },
+  "wildhaus": {
+   "country": "CH",
+   "checked": "2026-12-13"
   },
   "wildkogel": {
    "country": "AT",
