@@ -1,0 +1,36 @@
+{
+ "id": "pine-mountain-hill",
+ "name": "Pine Mountain Ski Hill",
+ "region": "Michigan, USA",
+ "tz": "America/Menominee",
+ "auto": true,
+ "area_osm": "way/1043087316",
+ "include_ways": [
+  256987672,
+  256987673,
+  256987674,
+  256987745
+ ],
+ "osm_bbox": [
+  -88.097,
+  45.8303,
+  -88.0763,
+  45.845
+ ],
+ "openskimap": {
+  "id": "e9e53434c85990c4832361e9d821f667cffa64f0",
+  "cc": "US",
+  "runs": 36,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "433",
+  "web": "https://www.pinemountainresort.com/"
+ },
+ "area_name": "Pine Mountain Ski Hill",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
