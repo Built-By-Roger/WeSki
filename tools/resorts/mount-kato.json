@@ -1,0 +1,48 @@
+{
+ "id": "mount-kato",
+ "name": "Mount Kato",
+ "region": "Minnesota, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/713467426",
+ "include_ways": [
+  256876629,
+  256876630,
+  256876632,
+  256876634,
+  256876635,
+  256876637,
+  256876639,
+  1103945659,
+  1103945660,
+  1104980720
+ ],
+ "osm_bbox": [
+  -94.0466,
+  44.1238,
+  -94.0267,
+  44.1391
+ ],
+ "openskimap": {
+  "id": "d1be1aa1d5386c2876dfd032af576492a7714a8d",
+  "cc": "US",
+  "runs": 19,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "387",
+  "web": "https://mountkato.com/"
+ },
+ "area_name": "Mount Kato Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tubing Conveyor Lift"
+ ],
+ "isolated_notes": {
+  "Tubing Conveyor Lift": "rule: tubing or sledding lift"
+ }
+}

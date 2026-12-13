@@ -1,0 +1,35 @@
+{
+ "id": "thunder-ridge",
+ "name": "Thunder Ridge",
+ "region": "New York, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "include_ways": [
+  256608942,
+  256609665,
+  256609666,
+  256609667,
+  256609668,
+  256609670
+ ],
+ "osm_bbox": [
+  -73.5884,
+  41.5041,
+  -73.5722,
+  41.5117
+ ],
+ "openskimap": {
+  "id": "37fe3ad0ee6a598976687b5ed1c132c481d6188d",
+  "cc": "US",
+  "runs": 17,
+  "lifts": 6,
+  "rated": 0.941,
+  "skimap": "300",
+  "web": "https://thunderridgeski.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

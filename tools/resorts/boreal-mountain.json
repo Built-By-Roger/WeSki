@@ -1,0 +1,43 @@
+{
+ "id": "boreal-mountain",
+ "name": "Boreal Mountain",
+ "region": "California, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "area_osm": "relation/3184061",
+ "include_ways": [
+  187436928,
+  187436932,
+  187436933,
+  187436935,
+  187436936,
+  1039221744,
+  1370990331
+ ],
+ "osm_bbox": [
+  -120.3621,
+  39.3245,
+  -120.337,
+  39.3392
+ ],
+ "openskimap": {
+  "id": "7de4fd5d40ce5ad4386d01ac4a4042e69d064b44",
+  "cc": "US",
+  "runs": 30,
+  "lifts": 7,
+  "rated": 0.9,
+  "skimap": "523",
+  "web": "https://www.rideboreal.com/winter"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Flying Dutchman"
+ ],
+ "isolated_notes": {
+  "Flying Dutchman": "rule: not joined to the rest of the lifts on the map"
+ }
+}

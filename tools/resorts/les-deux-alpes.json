@@ -1,0 +1,89 @@
+{
+ "id": "les-deux-alpes",
+ "name": "Les Deux Alpes",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/45146739",
+ "include_ways": [
+  23425063,
+  23425064,
+  23425065,
+  23425340,
+  23425412,
+  23425413,
+  30213036,
+  30483272,
+  30483318,
+  30483342,
+  30483352,
+  30483362,
+  30483367,
+  30483387,
+  30483406,
+  30483470,
+  44607340,
+  44625842,
+  44626187,
+  44626192,
+  148482936,
+  219275186,
+  306822077,
+  306822079,
+  644315307,
+  729373657,
+  930510569,
+  1026455287,
+  1026455299,
+  1026455301,
+  1026455307,
+  1049903244,
+  1163032786,
+  1229057878,
+  1246124472,
+  1246124474,
+  1341235760,
+  1348539889,
+  1348539892,
+  1348957622,
+  1361005452,
+  1381076260,
+  1381076261,
+  1410918442,
+  1422101045,
+  1488678658
+ ],
+ "osm_bbox": [
+  6.0994,
+  44.9808,
+  6.2418,
+  45.037
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "0476a1aa89a08fae0039137271c0f9dd37b5d96f",
+  "cc": "FR",
+  "runs": 219,
+  "lifts": 46,
+  "rated": 0.977,
+  "skimap": "732",
+  "web": "https://www.les2alpes.com"
+ },
+ "area_name": "Les Deux Alpes",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Côte Brune",
+  "Lauze"
+ ],
+ "isolated_notes": {
+  "Côte Brune": "rule: not joined to the rest of the lifts on the map",
+  "Lauze": "rule: not joined to the rest of the lifts on the map"
+ }
+}

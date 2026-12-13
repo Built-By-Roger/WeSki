@@ -1,0 +1,6 @@
+{
+ "id": "les-portes-du-soleil",
+ "seconds": 1510,
+ "failed": "build_data.py failed:\nleft out 8 abandoned, closed or summer-only lifts and runs: Gazelle, Gazelle, 54, 56, way 1544692150, way 1544692151, way 1544692153, way 1544692152\nDEM has holes inside the resort bounds: 2024 cells (0.67%), E 995022..996954, N 6576024..6586524 (needed E 974589..999033, N 6564789..6586545)",
+ "built": "2026-12-13"
+}

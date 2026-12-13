@@ -1,0 +1,44 @@
+{
+ "id": "pine-knob-snowboard",
+ "name": "Pine Knob Ski & Snowboard",
+ "region": "Michigan, USA",
+ "tz": "America/Detroit",
+ "auto": true,
+ "area_osm": "way/278929769",
+ "include_ways": [
+  256918874,
+  256918875,
+  256918876,
+  256918877,
+  256918878,
+  256918879,
+  256918880,
+  256918881,
+  256918882,
+  278379818,
+  278379819,
+  278383197
+ ],
+ "osm_bbox": [
+  -83.3758,
+  42.7386,
+  -83.3565,
+  42.7513
+ ],
+ "openskimap": {
+  "id": "37e26fde4da4333ed176af19d3eae8556fbdd661",
+  "cc": "US",
+  "runs": 16,
+  "lifts": 12,
+  "rated": 1.0,
+  "skimap": "425",
+  "web": "https://www.skipineknob.com/"
+ },
+ "area_name": "Pine Knob Ski & Snowboard Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

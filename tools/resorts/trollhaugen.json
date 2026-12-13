@@ -1,0 +1,44 @@
+{
+ "id": "trollhaugen",
+ "name": "Trollhaugen",
+ "region": "Wisconsin, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "include_ways": [
+  256898644,
+  256898645,
+  256898646,
+  256898647,
+  256898648,
+  256898649,
+  256898650,
+  256898651,
+  1344832384
+ ],
+ "osm_bbox": [
+  -92.6279,
+  45.3437,
+  -92.6118,
+  45.3557
+ ],
+ "openskimap": {
+  "id": "d1118f723cb1ffdace02c494efb80f6790c65ee0",
+  "cc": "US",
+  "runs": 29,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "159",
+  "web": "https://www.trollhaugen.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Snow Tubing Lift"
+ ],
+ "isolated_notes": {
+  "Snow Tubing Lift": "rule: tubing or sledding lift"
+ }
+}

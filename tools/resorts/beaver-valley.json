@@ -1,0 +1,45 @@
+{
+ "id": "beaver-valley",
+ "name": "Beaver Valley",
+ "region": "Ontario, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "relation/5429073",
+ "include_ways": [
+  257966212,
+  257966213,
+  257966214,
+  257966215,
+  257966216,
+  257966217
+ ],
+ "osm_bbox": [
+  -80.5655,
+  44.3411,
+  -80.5356,
+  44.3695
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "0d9126b0f39537f2e8ae5b4be473496996b0bb00",
+  "cc": "CA",
+  "runs": 30,
+  "lifts": 6,
+  "rated": 0.9,
+  "skimap": "134",
+  "web": "https://www.beavervalley.ca/"
+ },
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Avalanche"
+ ],
+ "isolated_notes": {
+  "Avalanche": "rule: not joined to the rest of the lifts on the map"
+ }
+}
