@@ -72,6 +72,8 @@ R2 has no plan to upgrade: past the free amount it keeps working and bills the c
 - The free 100,000 Worker requests a day are shared by **every Worker in the Cloudflare account**. The account also
   runs other Workers (the preview and other projects); on 22 November it served 5,620 requests in all, of which the
   `skiwithme` Worker made 2,650. The check counts the whole account and names the app's share.
+  Since #426 the preview also has its own accounts and groups: they use the same daily Durable Object limits, and its
+  sign-in emails count toward Resend's 100 a day. A few testers are far below both; never run a load test there.
 - R2 reads were about 30,000 a day on 22 and 23 November, mostly from map uploads and every Deploy and Checks run
   pulling all maps (probably: the app's Worker served only about 2,600 requests a day), not from phones. 61,700 so far this month against 10 million.
 - R2 storage: 0.27 GB of 10 GB.
@@ -108,8 +110,7 @@ The table under it lists every limit with the amount used, the change per day ov
    - on the Worker: `npx wrangler secret put USAGE_SECRET -c wrangler.assets.jsonc` (it asks for the value), or
      Cloudflare dashboard → Workers & Pages → skiwithme → Settings → Variables and secrets → Add → type Secret, name
      `USAGE_SECRET`;
-   - in GitHub, the same value: Settings → Secrets and variables → Actions → **Secrets** → New repository secret,
-     name `USAGE_SECRET`.
+   - in GitHub, the same value: Settings → Environments → `production` → Add environment secret, name `USAGE_SECRET`.
 4. **Email as well as GitHub (optional).** GitHub already emails the owners. To also get the alert at
    hello@builtbyroger.app (which the owner forwards to their own inbox), set the repository variable `USAGE_EMAIL` =
    `on` (step 3 above must be done too: the workflow uses the secret). Nothing else to set up: the Worker sends it

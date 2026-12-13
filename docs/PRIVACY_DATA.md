@@ -152,7 +152,7 @@ against the trail map and photos, fix, then mark it done (status column).
 
 Added 2026-11-24 for the confidence scores (#112), kept on the server and never in the public list:
 - **Install id.** The phone makes a random 128-bit id the first time it sends a report (`installId` in local storage,
-  `reportExtras` in `src/main.js`) and sends it with each report. It is not tied to an account, a sign-in, the map-help
+  `extrasContext` in `src/main.js`) and sends it with each report. It is not tied to an account, a sign-in, the map-help
   summaries or anything else, and it is gone when the app is removed or its data cleared. The server stores only the
   first 16 characters of SHA-256(mountain id + ":" + id), so the same phone cannot be followed from one mountain to
   another, and the id itself is never stored. It is used only to count separate phones per problem.

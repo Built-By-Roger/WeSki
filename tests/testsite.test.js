@@ -1,0 +1,225 @@
+// The preview as a test site (#426): sign-in, groups and purchases run there with its own stores, Paddle's test account
+// and email to testers only. These tests fail if its settings ever point at a live store or the live Paddle account.
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { createHmac } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
+vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
+// both manifests are written by the builds and are not in git (named both ways: they may or may not be on disk)
+vi.mock('./static/manifest.js', () => ({ FILES: {} }));
+vi.mock('./.build/manifest.js', () => ({ FILES: { '/index.html': ['<p>app</p>', 'text/html'] } }));
+vi.mock('../tools/preview/.build/manifest.js', () => ({ FILES: { '/index.html': ['<p>app</p>', 'text/html'] } }));
+
+const preview = await import('../tools/preview/worker.js');
+const { markPage, ownRoute, testEnv } = await import('../tools/preview/testsite.js');
+
+const jsonc = (f) => JSON.parse(readFileSync(f, 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/,(\s*[}\]])/g, '$1'));
+const site = jsonc('tools/preview/wrangler.jsonc'), live = jsonc('wrangler.assets.jsonc');
+const ORIGIN = 'https://preview.test';
+
+/** An environment with every secret set; `calls` lists what reached a store, `keys` what was read from the map bucket. */
+function setup(over = {}, answers = {}) {
+  const calls = [], keys = [];
+  const store = (binding) => ({
+    idFromName: (n) => n,
+    get: (name) => new Proxy({}, { get: (_, k) => (k === 'then' ? undefined : async (...a) => { calls.push([binding, name, k, ...a]); return answers[k]; }) }),
+  });
+  const MAPS = new Proxy({}, {
+    get: (_, k) => async (key) => {
+      if (!['get', 'head'].includes(k)) throw new Error(`the preview tried to ${k} ${key} in the map bucket`);
+      keys.push(key);
+      return key.startsWith('data/') ? { body: 'map', etag: 'abc' } : null;
+    },
+  });
+  const env = {
+    ACCOUNTS: store('ACCOUNTS'), GROUPS: store('GROUPS'), RESORTLOG: store('RESORTLOG'), MAPS, ...site.vars,
+    TEST_EMAILS: 'Tester@Example.com, two@example.com', RESEND_API_KEY: 're_x', PADDLE_WEBHOOK_SECRET: 'whsec', PADDLE_API_KEY: 'pdl_sdbx_apikey_x', ...over,
+  };
+  const call = (path, init) => preview.default.fetch(new Request(ORIGIN + path, init), env, { waitUntil() {} });
+  const post = (path, body) => call(path, { method: 'POST', body: JSON.stringify(body), headers: { origin: ORIGIN } });
+  return { env, calls, keys, call, post };
+}
+const outside = () => { const f = vi.fn(async () => new Response('{"live":1}')); vi.stubGlobal('fetch', f); return f; };
+const asked = (f) => f.mock.calls.map((c) => String(c[0]?.url || c[0]));
+afterEach(() => vi.unstubAllGlobals());
+
+describe('the test site\'s settings', () => {
+  it('its stores are its own, not the live app\'s', () => {
+    expect(site.name).not.toBe(live.name);
+    for (const b of site.durable_objects.bindings) {
+      // without script_name a store belongs to the Worker that declares it
+      expect(Object.keys(b).sort(), b.name).toEqual(['class_name', 'name']);
+      expect(preview[b.class_name], b.class_name).toBeTypeOf('function');
+    }
+    expect(site.migrations.flatMap((m) => m.new_sqlite_classes).sort()).toEqual(site.durable_objects.bindings.map((b) => b.class_name).sort());
+    for (const key of ['routes', 'route', 'services', 'kv_namespaces', 'd1_databases', 'env']) expect(site[key], key).toBeUndefined();
+  });
+
+  it('it uses Paddle\'s test account, with none of the live prices', () => {
+    expect(site.vars.PADDLE_ENV).toBe('sandbox');
+    expect(site.vars.PADDLE_CLIENT_TOKEN).toMatch(/^test_/);
+    const prices = JSON.parse(site.vars.PADDLE_PRICES), livePrices = Object.keys(JSON.parse(live.vars.PADDLE_PRICES));
+    expect(Object.values(prices).sort()).toEqual(['crew', 'day', 'season', 'week']);
+    expect(Object.keys(prices).filter((id) => livePrices.includes(id))).toEqual([]);
+  });
+
+  it('it runs no scheduled jobs', () => {
+    expect(site.triggers).toBeUndefined();
+    expect(preview.default.scheduled).toBeUndefined();
+  });
+});
+
+describe('what the live server\'s code gets on the test site', () => {
+  it('offers Paddle\'s test checkout', async () => {
+    const cfg = await (await setup().call('/api/config')).json();
+    expect(cfg).toMatchObject({ paywall: true, signIn: true, paddle: { env: 'sandbox', token: site.vars.PADDLE_CLIENT_TOKEN } });
+  });
+
+  it.each([
+    ['live environment', { PADDLE_ENV: 'production' }],
+    ['live checkout token', { PADDLE_CLIENT_TOKEN: live.vars.PADDLE_CLIENT_TOKEN }],
+    ['live API key', { PADDLE_API_KEY: 'pdl_live_apikey_x' }],
+    ['API key of an unknown kind', { PADDLE_API_KEY: 'x' }],
+  ])('starts no checkout with a %s', async (_, over) => {
+    const s = setup(over);
+    expect((await (await s.call('/api/config')).json()).paddle).toBeNull();
+    expect(testEnv(s.env)).toMatchObject({ PADDLE_ENV: 'sandbox' });
+    expect(testEnv(s.env).PADDLE_API_KEY).toBeUndefined();
+    expect(testEnv(s.env).PADDLE_WEBHOOK_SECRET).toBeUndefined();
+  });
+
+  it('never the map bucket, the Studio key or the owner list, even if they are set', () => {
+    const env = testEnv(setup({ STUDIO_GITHUB_TOKEN: 'x', COMP_EMAILS: 'x@example.com', GOOGLE_PLAY_KEY: 'x', USAGE_SECRET: 'x' }).env);
+    for (const key of ['MAPS', 'STUDIO_GITHUB_TOKEN', 'COMP_EMAILS', 'GOOGLE_PLAY_KEY', 'USAGE_SECRET']) expect(env[key], key).toBeUndefined();
+  });
+
+  it('its groups cannot send email: reports about a member would reach our real inbox', () => {
+    const { env } = setup();
+    expect(testEnv(env).RESEND_API_KEY).toBe('re_x');
+    const ctx = { storage: { sql: { exec: () => [] } } };
+    for (const C of [preview.GroupRoom, preview.Accounts, preview.ResortLog]) expect(new C(ctx, env).env.RESEND_API_KEY, C.name).toBeUndefined();
+  });
+});
+
+describe('sign-in emails', () => {
+  const login = { startLogin: { token: 'a'.repeat(64), code: '123456' } };
+
+  it('go to a tester', async () => {
+    const s = setup({}, login), f = outside();
+    expect((await s.post('/api/auth/start', { email: 'tester@example.com' })).status).toBe(200);
+    expect(asked(f)).toEqual(['https://api.resend.com/emails']);
+    expect(JSON.parse(f.mock.calls[0][1].body)).toMatchObject({ to: ['tester@example.com'], from: site.vars.MAIL_FROM });
+  });
+
+  it('go to nobody else', async () => {
+    const s = setup({}, login), f = outside();
+    const res = await s.post('/api/auth/start', { email: 'someone@example.com' });
+    expect(res.status).toBe(403);
+    expect((await res.json()).error).toMatch(/test site/);
+    expect(f).not.toHaveBeenCalled();
+    expect(s.calls).toEqual([]);
+  });
+
+  it.each([undefined, '', ' , ', 'not-an-address'])('are off without a list of testers (%j)', async (TEST_EMAILS) => {
+    const s = setup({ TEST_EMAILS }, login), f = outside();
+    expect((await (await s.call('/api/config')).json()).signIn).toBe(false);
+    for (const email of ['tester@example.com', '', 'not-an-address']) expect((await s.post('/api/auth/start', { email })).ok, email).toBe(false);
+    expect(f).not.toHaveBeenCalled();
+  });
+});
+
+describe('which server answers', () => {
+  it('sign-in, groups and purchases: the test site itself', async () => {
+    const s = setup({}, { me: null, hasPass: true, create: true }), f = outside();
+    expect(await (await s.call('/api/me')).json()).toEqual({ signedIn: false, paywall: true });
+    expect((await (await s.post('/api/groups', {})).json()).code).toMatch(/^[A-Z2-9]{6}$/);
+    expect(s.calls.map((c) => c[0])).toContain('GROUPS');
+    expect(f).not.toHaveBeenCalled();
+  });
+
+  it('a test purchase: Paddle\'s signed message reaches the test site\'s own accounts', async () => {
+    const s = setup();
+    vi.stubGlobal('fetch', vi.fn(async (u) => {
+      expect(String(u)).toBe('https://sandbox-api.paddle.com/ips');
+      return Response.json({ data: { ipv4_cidrs: ['1.2.3.4/32'] } });
+    }));
+    const price = Object.entries(JSON.parse(site.vars.PADDLE_PRICES)).find(([, plan]) => plan === 'day')[0], at = new Date().toISOString();
+    const body = JSON.stringify({ event_id: 'evt_1', event_type: 'transaction.completed', occurred_at: at,
+      data: { id: 'txn_1', custom_data: { account: 'acc1' }, billed_at: at, items: [{ price: { id: price } }] } });
+    const send = (secret) => {
+      const ts = Math.floor(Date.now() / 1000), h1 = createHmac('sha256', secret).update(`${ts}:${body}`).digest('hex');
+      return s.call('/api/paddle/webhook', { method: 'POST', body, headers: { 'paddle-signature': `ts=${ts};h1=${h1}`, 'cf-connecting-ip': '1.2.3.4' } });
+    };
+    expect((await send('another secret')).status).toBe(401);
+    expect(s.calls.filter((c) => c[2] === 'applyPurchase')).toEqual([]);
+    expect((await send('whsec')).status).toBe(200);
+    expect(s.calls.find((c) => c[2] === 'applyPurchase')).toMatchObject(['ACCOUNTS', expect.anything(), 'applyPurchase', 'evt_1', { plan: 'day' }]);
+  });
+
+  it('a group connection is handed over as it is', async () => {
+    const socket = { status: 101, webSocket: {} };
+    expect(await setup({}, { groupTry: true, info: {}, fetch: socket }).call('/api/groups/ABCDEF/ws', { headers: { upgrade: 'websocket' } })).toBe(socket);
+  });
+
+  it('app icons and photos: the live site', async () => {
+    const f = outside();
+    await setup().call('/icons/icon-192.png');
+    await setup().call('/photos/stowe.jpg');
+    expect(asked(f)).toEqual(['https://skiwithme.builtbyroger.app/icons/icon-192.png', 'https://skiwithme.builtbyroger.app/photos/stowe.jpg']);
+  });
+
+  it('creating a group needs a pass', async () => {
+    expect((await setup({}, { hasPass: false }).post('/api/groups', {})).status).toBe(402);
+  });
+
+  it('weather and the like: the live site, without the visitor\'s sign-in', async () => {
+    const f = outside();
+    expect(await (await setup().call('/api/weather?lat=1', { headers: { cookie: 'sw_session=x' } })).json()).toEqual({ live: 1 });
+    expect(asked(f)).toEqual(['https://skiwithme.builtbyroger.app/api/weather?lat=1']);
+    expect(JSON.stringify(f.mock.calls[0][1])).not.toContain('sw_session');
+  });
+
+  it('map help, reports, the Studio and store purchases: nothing is sent or stored', async () => {
+    const s = setup(), f = outside();
+    for (const path of ['/api/contrib', '/api/reports', '/api/waits/now', '/api/studio/publish', '/api/admin/usage/mail', '/api/apple/transaction', '/api/google/purchase']) {
+      expect(ownRoute(path), path).toBe(false);
+      expect(await (await s.post(path, {})).text(), path).toBe('{}');
+    }
+    expect(f).not.toHaveBeenCalled();
+    expect(s.calls).toEqual([]);
+  });
+});
+
+describe('maps on the test site', () => {
+  it('come from the preview copy first, then the live one', async () => {
+    const s = setup();
+    expect(await (await s.call('/data/stowe/resort.json')).text()).toBe('map');
+    expect(s.keys).toEqual(['preview/data/stowe/resort.json', 'data/stowe/resort.json']);
+  });
+
+  it('directions need a pass', async () => {
+    const none = setup({}, { hasPass: false });
+    expect((await none.call('/data/stowe/graph.json')).status).toBe(402);
+    expect(none.keys).toEqual([]);
+    const some = setup({}, { hasPass: true });
+    expect(await (await some.call('/data/stowe/graph.json')).text()).toBe('map');
+    expect(some.keys).toEqual(['preview/data/stowe/graph.json', 'data/stowe/graph.json']);
+  });
+});
+
+describe('the page says it is the test site', () => {
+  it('every answer asks search engines to stay away', async () => {
+    outside();
+    for (const path of ['/', '/api/config', '/api/weather', '/data/stowe/resort.json']) expect((await setup().call(path)).headers.get('x-robots-tag'), path).toBe('noindex');
+  });
+
+  it('every page of the app can be marked', () => {
+    for (const f of ['index.html', 'studio/index.html', 'public/about.html', ...['terms', 'privacy', 'refunds', 'credits'].map((p) => `public/legal/${p}.html`)]) {
+      const out = markPage(readFileSync(f, 'utf8'));
+      expect(out, f).toMatch(/<title>TEST: /);
+      expect(out, f).toMatch(/<body[^>]*><div[^>]*>TEST SITE<\/div>/);
+    }
+    expect(markPage(readFileSync('index.html', 'utf8'))).toContain('name="apple-mobile-web-app-title" content="TEST SkiWithMe"');
+    expect(() => markPage('<p>no head</p>')).toThrow(/cannot be marked/);
+  });
+});

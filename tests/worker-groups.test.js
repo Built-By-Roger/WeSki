@@ -2,7 +2,7 @@
 // store on SQLite for the counts, and a stand-in group room.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { createRequire } from 'node:module';
-import { GROUP_MISSES_PER_HOUR, SAVE_MS, SEND_MS, IDLE_MS, HELLO_MS, MAX_SOCKETS, REPORTS_PER_DAY, HELD_MAX, HELD_LISTED } from '../worker/room.js';
+import { GROUP_MISSES_PER_HOUR, SAVE_MS, SEND_MS, IDLE_MS, HELLO_MS, MAX_SOCKETS, REPORTS_PER_DAY, HELD_MAX, HELD_LISTED, MSG_PER_WINDOW, MSG_WINDOW_MS } from '../worker/room.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 // worker/static/manifest.js is written by the build (tools/embed.mjs) and is not in git; the Worker only needs it
@@ -343,6 +343,85 @@ describe('group room: connections and member keys', () => {
     expect(room.room.members['member-0001'].name).toBe('Ann');
     await b.say({ t: 'close' });
     expect(f.stored.has('room')).toBe(true);
+  });
+});
+
+describe('group room: messages it must not act on (#322)', () => {
+  beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(1_000_000); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  /** A group with two members and nothing waiting to be stored or sent; `quiet` checks that it stayed that way. */
+  const settled = async () => {
+    const f = fakeRoom(), room = f.wake();
+    await room.create('ABCDEF');
+    const a = await f.join(room, 1), b = await f.join(room, 2);
+    await vi.advanceTimersByTimeAsync(MSG_WINDOW_MS);
+    const puts = f.log.puts, stored = structuredClone(f.stored), seen = states(b).length;
+    const quiet = async () => {
+      await vi.advanceTimersByTimeAsync(2 * SEND_MS);
+      expect(f.log.puts).toBe(puts);
+      expect(f.stored).toEqual(stored);
+      expect(states(b).length).toBe(seen);
+    };
+    return { f, room, a, b, quiet };
+  };
+  const meet = (name) => ({ t: 'meet', point: { lat: 44, lon: -72, name } });
+
+  it('a message over 4,096 characters is dropped, and one of exactly that length is not', async () => {
+    const { f, room, a, quiet } = await settled();
+    const sized = (n) => { const m = { ...meet('Lodge'), pad: '' }; m.pad = 'x'.repeat(n - JSON.stringify(m).length); return JSON.stringify(m); };
+    const before = a.got.length;
+    await room.webSocketMessage(a, sized(4097));
+    await quiet();
+    expect(a.got.length).toBe(before);
+    expect(a.closed).toBe(false);
+    await room.webSocketMessage(a, sized(4096));
+    expect(f.stored.get('room').meet.name).toBe('Lodge');
+  });
+
+  it('a message that is not JSON text is dropped without an answer, and the member stays connected', async () => {
+    const { f, room, a, quiet } = await settled();
+    const before = a.got.length;
+    for (const raw of ['', '{', 'hello', '{"t":"close"', new TextEncoder().encode('{"t":"close"}').buffer]) await room.webSocketMessage(a, raw);
+    await quiet();
+    expect(a.got.length).toBe(before);
+    expect(a.closed).toBe(false);
+    await a.say(meet('Lodge'));
+    expect(f.stored.get('room').meet.name).toBe('Lodge');
+  });
+
+  it('JSON that is not a known message is answered with an error and changes nothing', async () => {
+    const { room, a, quiet } = await settled();
+    const raws = ['null', '5', '"close"', '[]', '{}', '{"t":"nonsense"}'], before = a.got.length;
+    for (const raw of raws) await room.webSocketMessage(a, raw);
+    expect(a.got.slice(before).map((m) => [m.t, m.code])).toEqual(raws.map(() => ['error', 'bad_message']));
+    expect(a.closed).toBe(false);
+    await quiet();
+  });
+
+  it('messages over the budget are dropped for that connection alone, until the next window', async () => {
+    const { f, room, a, b } = await settled();
+    for (let i = 1; i <= MSG_PER_WINDOW; i++) await a.say(meet(`Spot ${i}`));
+    expect(room.room.meet.name).toBe(`Spot ${MSG_PER_WINDOW}`);
+    const puts = f.log.puts, answers = a.got.filter((m) => m.t !== 'state').length;
+    await a.say(meet('One too many'));
+    await room.webSocketMessage(a, '{}');                                          // not even an error is sent back
+    await a.say({ t: 'close' });
+    expect(f.log.puts).toBe(puts);
+    expect(a.got.filter((m) => m.t !== 'state').length).toBe(answers);
+    expect(f.stored.get('room').meet.name).toBe(`Spot ${MSG_PER_WINDOW}`);
+    await b.say(meet('From the other phone'));                                     // everyone has their own budget
+    expect(f.stored.get('room').meet.name).toBe('From the other phone');
+    await vi.advanceTimersByTimeAsync(MSG_WINDOW_MS);
+    await a.say(meet('Next window'));
+    expect(f.stored.get('room').meet.name).toBe('Next window');
+  });
+
+  it('broken and oversized messages use up the budget too', async () => {
+    const { f, room, a } = await settled();
+    for (let i = 0; i < MSG_PER_WINDOW; i++) await room.webSocketMessage(a, i % 2 ? '{' : 'x'.repeat(5000));
+    await a.say(meet('Lodge'));
+    expect(f.stored.get('room').meet).toBe(null);
   });
 });
 

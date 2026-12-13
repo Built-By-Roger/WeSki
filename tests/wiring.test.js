@@ -1,0 +1,60 @@
+// main.js is wired to the tested modules (#327). The rules themselves are tested where they live; main.js cannot run
+// here, so this reads its text, without comments, spacing or trailing commas, to see that it still calls them.
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+
+const code = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replace(/^\s*\/\*[\s\S]*?\*\//gm, '').replace(/(^|\s)\/\/.*$/gm, '');
+const tight = (s) => s.replace(/\s+/g, '').replace(/"/g, "'").replace(/,(?=[)\]}])/g, '');
+const src = code('src/main.js'), main = tight(src);
+/** The source from `from` up to `to` (a whole function by default). */
+const part = (from, to = '\n}\n') => {
+  const i = src.indexOf(from), j = src.indexOf(to, i);
+  if (i < 0 || j < 0) throw new Error(`not found in src/main.js: ${from}`);
+  return tight(src.slice(i, j));
+};
+
+describe('main.js is wired to the tested modules', () => {
+  it('directions data: the address and headers come from graphRequest', () => {
+    const f = part('function fetchGraph(');
+    expect(f).toMatch(/\{url,headers\}=graphRequest\(id,\{/);
+    expect(f).toMatch(/fetch\(url,\{[^}]*headers\}/);
+    expect(main).not.toContain('graph.json');
+  });
+  it('timer: nothing returns before renderChrome, which runs hidden too', () => {
+    const f = part('function tick('), chrome = f.search(/if\(due\.chrome\)\{?renderChrome\(\)/);
+    expect(f).toContain('due=ticksDue(ticks,shown,!!S.nav)');
+    expect(chrome).toBeGreaterThan(0);
+    expect(f.slice(0, chrome)).not.toContain('return');
+  });
+  it('group closures: always sent with the map stamp, taken only when takeClosures says so', () => {
+    expect(main.match(/client\.setClosures\(/g)).toHaveLength(2);
+    expect(part('function joinGroup(')).toContain('client.setClosures(...sharedClosures(S.closures,S.resort))');
+    expect(part('function setClosures(')).toContain('client.setClosures(...sharedClosures(set,S.resort))');
+    expect(part('function joinGroup(')).toMatch(/if\(takeClosures\(S\.resort,st,S\.closures,first\)\)\{?setClosures\(/);
+  });
+  it('group code: checked before anything connects', () => {
+    expect(part('function joinGroup(')).toMatch(/code=groupCode\(code\);if\(!code\)\{.*?return;?\}.*newGroupClient\(/);
+    expect(part('function startJoinGo(')).toMatch(/if\(!groupCode\(code\)\)\{?return.*fetch\(/);
+  });
+  it('map reports: simulated positions are marked, and a reply carries no run number', () => {
+    expect(part('function extrasContext(')).toContain('simulated:S.testMode');
+    expect(part("case 'report-send'", "case 'report-dup-ok'")).toContain('...reportExtras(p,tg.on,extrasContext())');
+    const reply = part("case 'report-reply'", "case 'safety-ok'");
+    expect(reply).toContain('extras=replyExtras(p,tg.on,extrasContext())');
+    expect(reply).not.toMatch(/reportExtras|\brun:|\.run\b|near:/);
+  });
+  it('leaving a mountain, pocket mode, the testing switches and the steps', () => {
+    expect(part('function leaveResort(')).toContain('awaitcloseDay(S,save,{');
+    expect(main).toContain('POCKET=pocketOffered()');
+    expect(main).toMatch(/if\(!POCKET\)\{?removePocket\(document\)/);
+    const state = part('const S = {', '\n};\n');
+    expect(state).toContain('testMode:savedTestMode(prefs)');
+    expect(state).toContain('simFree:savedSimFree()');
+    expect(part('function stepIcon(')).toContain('stepColor(s.kind)');
+    expect(main).toContain('nav.over=overWarning(S.resort,r,S.maxDiff,fmtDist)');
+    expect(part('function sheetSteps(')).toContain('stepLevel(S.resort,s)');
+  });
+  it('free forecast: the chosen mountain is passed on (src/forecast/ui.js)', () => {
+    expect(tight(code('src/forecast/ui.js'))).toContain('tasteResort(fc.here,fc.list,fc.pick)');
+  });
+});
