@@ -543,7 +543,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -904,7 +904,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1645,7 +1645,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2237,7 +2237,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2258,7 +2258,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3391,6 +3391,28 @@
   ]
  },
  {
+  "id": "diedamskopf",
+  "name": "Skigebiet Diedamskopf",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.3468,
+  "lon": 10.0274,
+  "baseLat": 47.31733,
+  "baseLon": 10.0085,
+  "top": 2056,
+  "base": 843,
+  "trails": 30,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 686932,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3668,
+   4844
+  ]
+ },
+ {
   "id": "dodge-ridge",
   "name": "Dodge Ridge",
   "region": "California, USA",
@@ -4169,7 +4191,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -4276,7 +4298,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -4447,7 +4469,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -7130,7 +7152,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -8936,7 +8958,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -9957,7 +9979,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -12397,7 +12419,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -12678,6 +12700,27 @@
   "ext": [
    2912,
    2786
+  ]
+ },
+ {
+  "id": "wildhaus",
+  "name": "Wildhaus",
+  "region": "Saint Gallen, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 47.15951,
+  "lon": 9.33782,
+  "baseLat": 47.19894,
+  "baseLon": 9.34218,
+  "top": 2070,
+  "base": 1016,
+  "trails": 15,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 1504964,
+  "checked": false,
+  "ext": [
+   8988,
+   5530
   ]
  },
  {
