@@ -1,0 +1,44 @@
+{
+ "id": "hochficht-bohmerwald",
+ "name": "Hochficht-Böhmerwald",
+ "region": "South Bohemian, Czechia",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/335603013",
+ "include_ways": [
+  30078716,
+  30078720,
+  30078725,
+  96995804,
+  253084230,
+  253084640,
+  253476271,
+  253477987,
+  1525596204
+ ],
+ "osm_bbox": [
+  13.849,
+  48.7278,
+  13.925,
+  48.7522
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "076ac97cbe83353dbe1443b863343a1c5baf1f2b",
+  "cc": "CZ",
+  "runs": 29,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "651",
+  "web": "https://www.hochficht.at/"
+ },
+ "area_name": "Hochficht-Böhmerwald",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

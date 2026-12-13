@@ -1,0 +1,43 @@
+{
+ "id": "miyagi-zao-eboshi",
+ "name": "みやぎ蔵王えぼしリゾート, Miyagi Zao Eboshi",
+ "region": "Miyagi Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/481830420",
+ "include_ways": [
+  481830381,
+  481830382,
+  481830383,
+  481830384,
+  481830385,
+  481830386,
+  481830387,
+  481830388
+ ],
+ "osm_bbox": [
+  140.4933,
+  38.1158,
+  140.5357,
+  38.1325
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "161f57c2aeb591549612d6391ad1adbc8de09dbc",
+  "cc": "JP",
+  "runs": 23,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "1368",
+  "web": "https://www.eboshi.co.jp/"
+ },
+ "area_name": "みやぎ蔵王えぼしリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

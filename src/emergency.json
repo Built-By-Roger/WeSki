@@ -666,6 +666,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "aizukogen-nango": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "al-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -953,10 +957,6 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
-  "bjorkliden": {
-   "country": "SE",
-   "checked": "2026-12-13"
-  },
   "bjornrike": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -1159,6 +1159,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "bukowina": {
+   "country": "UA",
+   "checked": "2026-12-13"
+  },
   "burke": {
    "country": "US",
    "phone": "802-626-7377",
@@ -1277,6 +1281,10 @@
    "country": "AR",
    "checked": "2026-12-13"
   },
+  "cerro-catedral": {
+   "country": "AR",
+   "checked": "2026-12-13"
+  },
   "chamrousse-isere-13e89a": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1343,10 +1351,6 @@
   },
   "coronet-peak": {
    "country": "NZ",
-   "checked": "2026-12-13"
-  },
-  "corralco": {
-   "country": "CL",
    "checked": "2026-12-13"
   },
   "courchevel-meribel": {
@@ -1602,10 +1606,6 @@
    "source": "https://skimap.org/skimaps/view/36591",
    "checked": "2026-11-24"
   },
-  "gorny-vozdukh-mountain-air": {
-   "country": "RU",
-   "checked": "2026-12-13"
-  },
   "grand-targhee": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1737,6 +1737,10 @@
   },
   "hintertuxer-gletscher": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "hochficht-bohmerwald": {
+   "country": "CZ",
    "checked": "2026-12-13"
   },
   "hochzillertal-hochfugen": {
@@ -2417,10 +2421,6 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
-  "mount-cheeseman": {
-   "country": "NZ",
-   "checked": "2026-12-13"
-  },
   "mount-gull": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2578,10 +2578,6 @@
    "country": "KR",
    "checked": "2026-12-13"
   },
-  "muntele-mic": {
-   "country": "RO",
-   "checked": "2026-12-13"
-  },
   "myoko-suginohara": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2665,10 +2661,6 @@
   },
   "obersaxen": {
    "country": "CH",
-   "checked": "2026-12-13"
-  },
-  "oc-bjelasnica-zoi-84": {
-   "country": "BA",
    "checked": "2026-12-13"
   },
   "oguna-hotaka": {
@@ -2844,10 +2836,6 @@
    "country": "US",
    "checked": "2026-12-13"
   },
-  "poiana-brasov": {
-   "country": "RO",
-   "checked": "2026-12-13"
-  },
   "poley-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2960,8 +2948,8 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
-  "resort-leningrad": {
-   "country": "RU",
+  "resort-hebei-aad9d1": {
+   "country": "CN",
    "checked": "2026-12-13"
   },
   "resort-murmansk": {
@@ -2982,6 +2970,10 @@
   },
   "riksgransen": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "romme-alpin": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "rosa-khutor": {
@@ -3183,10 +3175,6 @@
    "checked": "2026-12-13"
   },
   "sirdal-skisenter": {
-   "country": "NO",
-   "checked": "2026-12-13"
-  },
-  "sjusjen-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
   },
@@ -3406,10 +3394,6 @@
    "label": "Stowe Ski Patrol",
    "source": "https://stowe.zendesk.com/hc/en-us/articles/21862819088539-How-can-I-contact-safety-ski-patrol",
    "checked": "2026-11-23"
-  },
-  "straja": {
-   "country": "RO",
-   "checked": "2026-12-13"
   },
   "stratton": {
    "country": "US",
@@ -3691,10 +3675,6 @@
    "source": "https://www.valthorens.com/en/ski/securite-secours/",
    "checked": "2026-11-23"
   },
-  "valdres-alpinsenter": {
-   "country": "NO",
-   "checked": "2026-12-13"
-  },
   "valfjallet-skicenter": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -3738,6 +3718,10 @@
    "label": "Wachusett Ski Patrol",
    "source": "https://www.wachusett.com/wp-content/uploads/2025/09/Coordinator-Manual.pdf",
    "checked": "2026-11-23"
+  },
+  "washigatake": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "waterville-valley": {
    "country": "US",

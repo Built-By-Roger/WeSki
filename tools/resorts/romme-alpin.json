@@ -1,0 +1,52 @@
+{
+ "id": "romme-alpin",
+ "name": "Romme Alpin",
+ "region": "Dalarna, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "way/1228623236",
+ "include_ways": [
+  44553550,
+  44618200,
+  44619780,
+  44619781,
+  44627727,
+  47079311,
+  47119753,
+  51969109,
+  55652975,
+  55652976,
+  201229785,
+  1089387575,
+  1089387576,
+  1125136068,
+  1157902266,
+  1157960801,
+  1184844869
+ ],
+ "osm_bbox": [
+  15.3729,
+  60.3734,
+  15.4318,
+  60.3993
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f54edf4eb846b74ae58ad68a608eef4ae1599627",
+  "cc": "SE",
+  "runs": 57,
+  "lifts": 17,
+  "rated": 1.0,
+  "skimap": "2022",
+  "web": "https://www.rommealpin.se"
+ },
+ "area_name": "Romme Alpin",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

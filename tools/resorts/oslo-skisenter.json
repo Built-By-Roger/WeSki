@@ -1,0 +1,39 @@
+{
+ "id": "oslo-skisenter",
+ "name": "Oslo Skisenter",
+ "region": "Oslo, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/1762278",
+ "include_ways": [
+  65393518,
+  65442712,
+  65442715,
+  65442717
+ ],
+ "osm_bbox": [
+  10.7993,
+  59.9491,
+  10.82,
+  59.9643
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "595ff3e3c0cf2457f144812ed6d1ea363e5e4e69",
+  "cc": "NO",
+  "runs": 12,
+  "lifts": 4,
+  "rated": 0.917,
+  "skimap": "14334",
+  "web": "http://www.oslo-skisenter.no/"
+ },
+ "area_name": "Oslo Skisenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

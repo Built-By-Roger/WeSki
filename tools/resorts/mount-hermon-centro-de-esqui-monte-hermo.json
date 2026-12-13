@@ -1,0 +1,45 @@
+{
+ "id": "mount-hermon-centro-de-esqui-monte-hermo",
+ "name": "אתר סקי הר החרמון, Mount Hermon ski resort, Centro de esquí Monte Hermón",
+ "region": "Northern, IL",
+ "tz": "Asia/Jerusalem",
+ "auto": true,
+ "area_osm": "way/94669391",
+ "include_ways": [
+  33840481,
+  33840490,
+  33840607,
+  33841088,
+  94667497,
+  94667908,
+  94668375,
+  94668456,
+  94669490,
+  94777484
+ ],
+ "osm_bbox": [
+  35.7677,
+  33.2981,
+  35.7918,
+  33.3258
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8353a9b6ab06bad4f5336d2aeed9e2b5c2b3ceda",
+  "cc": "IL",
+  "runs": 24,
+  "lifts": 10,
+  "rated": 0.875,
+  "skimap": "1205",
+  "web": "https://skihermon.co.il/"
+ },
+ "area_name": "אתר סקי הר החרמון",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
