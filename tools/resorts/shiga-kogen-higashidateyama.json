@@ -1,0 +1,37 @@
+{
+ "id": "shiga-kogen-higashidateyama",
+ "name": "志賀高原 東館山スキー場, Shiga Kogen Higashidateyama",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937398575",
+ "include_ways": [
+  91658523
+ ],
+ "osm_bbox": [
+  138.503,
+  36.72,
+  138.5296,
+  36.7331
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "490be64d20f03ec50f2f274129ae0509349213bf",
+  "cc": "JP",
+  "runs": 8,
+  "lifts": 1,
+  "rated": 0.75,
+  "skimap": "5890",
+  "web": "https://www.shigakogen.gr.jp/"
+ },
+ "area_name": "志賀高原 東館山スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "shares a summit with shiga-kogen-ichinose-family (same Shiga Kogen area)"
+}

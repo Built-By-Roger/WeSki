@@ -1,0 +1,26 @@
+{
+ "id": "madrisa",
+ "reachable": [
+  26,
+  26
+ ],
+ "auto_joins": 1,
+ "rule_joins": [
+  "Madrisabahn (bottom) ski 128 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/9326271 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [9.8542, 46.8818, 9.8928, 46.9327] to [9.8456, 46.877, 9.9097, 46.9376]"
+ ],
+ "seconds": 94,
+ "failed": null,
+ "built": "2026-12-13"
+}

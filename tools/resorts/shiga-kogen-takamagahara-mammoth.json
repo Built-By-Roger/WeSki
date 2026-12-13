@@ -1,0 +1,39 @@
+{
+ "id": "shiga-kogen-takamagahara-mammoth",
+ "name": "志賀高原 高天ヶ原マンモススキー場, Shiga Kogen Takamagahara Mammoth Ski Area, 高天ヶ原マンモススキー場",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937384810",
+ "include_ways": [
+  92190492,
+  92190494,
+  92190495
+ ],
+ "osm_bbox": [
+  138.5041,
+  36.7256,
+  138.5255,
+  36.7353
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "6da2b2a987966fa1d46460469cc1bd0c446c6c86",
+  "cc": "JP",
+  "runs": 8,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1656",
+  "web": "https://www.shigakogen.gr.jp/"
+ },
+ "area_name": "志賀高原 高天ヶ原マンモススキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 7 of 8 run pieces reachable from a lift; 1 runs no lift reaches"
+}

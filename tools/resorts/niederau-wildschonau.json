@@ -1,0 +1,46 @@
+{
+ "id": "niederau-wildschonau",
+ "name": "Niederau (Wildschönau)",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/642536248",
+ "include_ways": [
+  134895244,
+  145567581,
+  146390540,
+  146390541,
+  156517354,
+  156517377,
+  156517384,
+  156517424,
+  338709256,
+  338710543,
+  1462500225
+ ],
+ "osm_bbox": [
+  12.0689,
+  47.4252,
+  12.1185,
+  47.4557
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "3185aba25eb1b4d8d9c544cf00a8fe4d7a91aa24",
+  "cc": "AT",
+  "runs": 44,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": "17175",
+  "web": "https://www.wildschoenau.com/en/villages/niederau"
+ },
+ "area_name": "Niederau (Wildschönau)",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

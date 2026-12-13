@@ -1,0 +1,64 @@
+{
+ "id": "planai-hochwurzen",
+ "name": "Planai & Hochwurzen",
+ "region": "Styria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/341898615",
+ "include_ways": [
+  32679035,
+  32679039,
+  32679040,
+  32679047,
+  32679059,
+  32679060,
+  32679077,
+  32679082,
+  32679085,
+  32679097,
+  39782705,
+  50344597,
+  51510455,
+  51566461,
+  51735905,
+  91414566,
+  91414574,
+  91486811,
+  92335800,
+  326893907,
+  450680029,
+  577593468,
+  577593469,
+  854035108,
+  1006302018,
+  1340793628
+ ],
+ "osm_bbox": [
+  13.6086,
+  47.3549,
+  13.7599,
+  47.3962
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "a52b30a524e35adb64e78425a0a8e62dad0f0006",
+  "cc": "AT",
+  "runs": 133,
+  "lifts": 26,
+  "rated": 0.977,
+  "skimap": "623",
+  "web": "https://www.planai.at"
+ },
+ "area_name": "Planai & Hochwurzen",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Planai West I"
+ ]
+}

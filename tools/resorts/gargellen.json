@@ -1,0 +1,43 @@
+{
+ "id": "gargellen",
+ "name": "Gargellen",
+ "region": "Vorarlberg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/539422692",
+ "include_ways": [
+  39830452,
+  43685451,
+  46829377,
+  46829383,
+  46833865,
+  46887424,
+  47080447,
+  47080760
+ ],
+ "osm_bbox": [
+  9.8807,
+  46.9445,
+  9.9264,
+  46.9748
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "08c17237e63893cd6cda8ad038a3cd30c0796ea0",
+  "cc": "AT",
+  "runs": 62,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "2704",
+  "web": "https://www.montafon.at/bergbahnen-gargellen"
+ },
+ "area_name": "Gargellen",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

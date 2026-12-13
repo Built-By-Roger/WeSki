@@ -1,0 +1,41 @@
+{
+ "id": "kandersteg",
+ "name": "Kandersteg",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1227110570",
+ "include_ways": [
+  2573724,
+  4229314,
+  4229315,
+  1422674028,
+  1422675845,
+  1422675850
+ ],
+ "osm_bbox": [
+  7.6783,
+  46.4905,
+  7.7184,
+  46.5066
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "c2d815c7960d40f5ef2ea4f7e826f2423d97e44e",
+  "cc": "CH",
+  "runs": 22,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "3786",
+  "web": "https://www.oeschinensee.ch/"
+ },
+ "area_name": "Kandersteg",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

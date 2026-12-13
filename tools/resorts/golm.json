@@ -1,0 +1,44 @@
+{
+ "id": "golm",
+ "name": "Golm",
+ "region": "Vorarlberg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/539424277",
+ "include_ways": [
+  8283966,
+  8283967,
+  8310649,
+  30183747,
+  30245259,
+  48309995,
+  48309997,
+  98506582,
+  256100318
+ ],
+ "osm_bbox": [
+  9.8221,
+  47.0537,
+  9.911,
+  47.0967
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d6419e857f84da3c06e3c910a1f0122eb3f8fba1",
+  "cc": "AT",
+  "runs": 50,
+  "lifts": 9,
+  "rated": 0.96,
+  "skimap": "2705",
+  "web": "https://www.golm.at"
+ },
+ "area_name": "Golm",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

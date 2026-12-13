@@ -1,0 +1,43 @@
+{
+ "id": "lagazuoi-5-torri",
+ "name": "Lagazuoi - 5 Torri",
+ "region": "Belluno, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/13798380",
+ "include_ways": [
+  32126810,
+  32126945,
+  32127068,
+  32212852,
+  32212855,
+  850621640,
+  900787867,
+  1004286464
+ ],
+ "osm_bbox": [
+  11.9618,
+  46.4838,
+  12.0911,
+  46.5635
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "2d05530b7aa5658d531c06a0d6db9fb749b208bd",
+  "cc": "IT",
+  "runs": 47,
+  "lifts": 8,
+  "rated": 0.851,
+  "skimap": null,
+  "web": "https://cortinadelicious.it/"
+ },
+ "area_name": "Lagazuoi - 5 Torri",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
