@@ -54,6 +54,11 @@
   "runs": 92,
   "lifts": 7
  },
+ "andes-tower-hills": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 5
+ },
  "angel-fire": {
   "made": "2026-11-25",
   "runs": 89,
@@ -364,6 +369,11 @@
   "runs": 107,
   "lifts": 11
  },
+ "bruce-mound-winter-sports": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 6
+ },
  "brule": {
   "made": "2026-12-13",
   "runs": 17,
@@ -614,6 +624,11 @@
   "runs": 235,
   "lifts": 34
  },
+ "detroit-mountain": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 4
+ },
  "devil-s-head": {
   "made": "2026-12-13",
   "runs": 19,
@@ -673,6 +688,11 @@
   "made": "2026-12-13",
   "runs": 13,
   "lifts": 3
+ },
+ "fairview-hill": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 4
  },
  "falls-creek": {
   "made": "2026-12-13",
@@ -849,6 +869,11 @@
   "runs": 40,
   "lifts": 4
  },
+ "huff-hills": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 4
+ },
  "hunter-mountain": {
   "made": "2026-11-25",
   "runs": 65,
@@ -873,6 +898,11 @@
   "made": "2026-11-25",
   "runs": 143,
   "lifts": 17
+ },
+ "jasna-low-tatras": {
+  "made": "2026-12-13",
+  "runs": 42,
+  "lifts": 25
  },
  "javorinka": {
   "made": "2026-12-13",
@@ -1099,6 +1129,11 @@
   "runs": 14,
   "lifts": 11
  },
+ "madarao-kogen-mountain": {
+  "made": "2026-12-13",
+  "runs": 30,
+  "lifts": 9
+ },
  "madawaska-mountain": {
   "made": "2026-12-13",
   "runs": 17,
@@ -1159,6 +1194,11 @@
   "runs": 12,
   "lifts": 4
  },
+ "misery-mountain-hill": {
+  "made": "2026-12-13",
+  "runs": 30,
+  "lifts": 3
+ },
  "mission-ridge": {
   "made": "2026-11-25",
   "runs": 59,
@@ -1183,6 +1223,11 @@
   "made": "2026-12-13",
   "runs": 24,
   "lifts": 6
+ },
+ "mont-du-lac": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 4
  },
  "mont-gabriel": {
   "made": "2026-12-13",
@@ -1274,6 +1319,11 @@
   "runs": 127,
   "lifts": 2
  },
+ "mount-cain-alpine-park": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 3
+ },
  "mount-gull": {
   "made": "2026-12-13",
   "runs": 10,
@@ -1334,6 +1384,11 @@
   "runs": 100,
   "lifts": 10
  },
+ "mount-zion": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 4
+ },
  "mountain-creek": {
   "made": "2026-11-25",
   "runs": 41,
@@ -1384,6 +1439,11 @@
   "runs": 70,
   "lifts": 9
  },
+ "mt-la-crosse": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 4
+ },
  "mt-norquay": {
   "made": "2026-11-25",
   "runs": 74,
@@ -1408,6 +1468,11 @@
   "made": "2026-11-25",
   "runs": 70,
   "lifts": 6
+ },
+ "nanshan": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 23
  },
  "nashoba-valley": {
   "made": "2026-11-25",
@@ -1443,6 +1508,11 @@
   "made": "2026-12-13",
   "runs": 17,
   "lifts": 5
+ },
+ "nozawa-onsen": {
+  "made": "2026-12-13",
+  "runs": 39,
+  "lifts": 17
  },
  "nub-s-nob": {
   "made": "2026-12-13",
@@ -2103,6 +2173,11 @@
   "made": "2026-12-13",
   "runs": 27,
   "lifts": 9
+ },
+ "trysil": {
+  "made": "2026-12-13",
+  "runs": 80,
+  "lifts": 39
  },
  "tussey-mountain": {
   "made": "2026-12-13",
