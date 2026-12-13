@@ -1,0 +1,44 @@
+{
+ "id": "kaunertaler-gletscher",
+ "name": "Kaunertaler Gletscher",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/601130440",
+ "include_ways": [
+  44800652,
+  44800654,
+  44800656,
+  60925598,
+  740374955,
+  954007493,
+  1435081418,
+  1512990096,
+  1526165266
+ ],
+ "osm_bbox": [
+  10.6864,
+  46.8457,
+  10.7264,
+  46.8904
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "1bba0722fca7212bd8f83bb2be93a17087299287",
+  "cc": "IT",
+  "runs": 80,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.kaunertaler-gletscher.at"
+ },
+ "area_name": "Kaunertaler Gletscher",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

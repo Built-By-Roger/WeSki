@@ -1,0 +1,67 @@
+{
+ "id": "hochzillertal-hochfugen",
+ "name": "Hochzillertal-Hochfügen",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/5675207",
+ "include_ways": [
+  26322053,
+  26322055,
+  26322057,
+  26322058,
+  26322059,
+  30121336,
+  30121350,
+  30121372,
+  30121814,
+  30122090,
+  30122091,
+  30122331,
+  30122976,
+  30123554,
+  30284995,
+  30886471,
+  30958624,
+  30959604,
+  30959605,
+  30959607,
+  30959709,
+  31263294,
+  31269057,
+  48087656,
+  124334847,
+  258364090,
+  259221225,
+  344382219,
+  344382221,
+  344382294,
+  344382338,
+  381123924,
+  660926940,
+  766522289
+ ],
+ "osm_bbox": [
+  11.7409,
+  47.2364,
+  11.901,
+  47.2973
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "99cef648d8c6f7231b60448092fb29de26069d0f",
+  "cc": "AT",
+  "runs": 163,
+  "lifts": 34,
+  "rated": 1.0,
+  "skimap": "12306",
+  "web": "https://www.hochzillertal.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -586,6 +586,10 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "areches-beaufort": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "arizona-snowbowl": {
    "country": "US",
    "phone": "928-214-4005",
@@ -644,6 +648,10 @@
   },
   "bansko": {
    "country": "BG",
+   "checked": "2026-12-13"
+  },
+  "bardonecchia": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "bear-creek-mountain-slopes": {
@@ -1361,6 +1369,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "hochzillertal-hochfugen": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "hockley-valley": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1469,8 +1481,16 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "kaprun-kitzsteinhorn-maiskogel": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "karpacz-arena": {
    "country": "PL",
+   "checked": "2026-12-13"
+  },
+  "kaunertaler-gletscher": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "kelly-canyon": {
@@ -1863,6 +1883,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "montgenevre": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "morin-heights": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2087,6 +2111,10 @@
   },
   "obergurgl-hochgurgl": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "obersaxen": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "okemo": {

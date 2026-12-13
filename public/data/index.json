@@ -414,7 +414,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -462,6 +462,27 @@
   "ext": [
    1512,
    1694
+  ]
+ },
+ {
+  "id": "areches-beaufort",
+  "name": "Ar\u00eaches Beaufort",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.6395,
+  "lon": 6.55072,
+  "baseLat": 45.68529,
+  "baseLon": 6.5659,
+  "top": 2318,
+  "base": 1022,
+  "trails": 40,
+  "lifts": 15,
+  "zones": true,
+  "bytes": 1076778,
+  "checked": false,
+  "ext": [
+   4466,
+   6104
   ]
  },
  {
@@ -698,6 +719,28 @@
   ]
  },
  {
+  "id": "bardonecchia",
+  "name": "Bardonecchia",
+  "region": "Turin, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.03359,
+  "lon": 6.70459,
+  "baseLat": 45.07068,
+  "baseLon": 6.69774,
+  "top": 2384,
+  "base": 1275,
+  "trails": 30,
+  "lifts": 15,
+  "zones": true,
+  "bytes": 792361,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3416,
+   5054
+  ]
+ },
+ {
   "id": "bear-creek-mountain-slopes",
   "name": "Bear Creek Mountain Resort Ski Slopes",
   "region": "Pennsylvania, USA",
@@ -711,7 +754,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1323,7 +1366,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1871,7 +1914,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1892,7 +1935,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3520,7 +3563,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3584,7 +3627,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -3711,7 +3754,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -3779,6 +3822,28 @@
   "ext": [
    1540,
    1232
+  ]
+ },
+ {
+  "id": "hochzillertal-hochfugen",
+  "name": "Hochzillertal-Hochf\u00fcgen",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.25707,
+  "lon": 11.80725,
+  "baseLat": 47.28931,
+  "baseLon": 11.87275,
+  "top": 2373,
+  "base": 556,
+  "trails": 30,
+  "lifts": 34,
+  "zones": true,
+  "bytes": 1792918,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   11360,
+   6368
   ]
  },
  {
@@ -4249,6 +4314,28 @@
   ]
  },
  {
+  "id": "kaprun-kitzsteinhorn-maiskogel",
+  "name": "Kaprun - Kitzsteinhorn/Maiskogel",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.18902,
+  "lon": 12.68489,
+  "baseLat": 47.27374,
+  "baseLon": 12.75667,
+  "top": 3028,
+  "base": 767,
+  "trails": 22,
+  "lifts": 22,
+  "zones": true,
+  "bytes": 1466173,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7565,
+   10217
+  ]
+ },
+ {
   "id": "karpacz-arena",
   "name": "Karpacz Ski Arena",
   "region": "dolnoslaskie, Poland",
@@ -4268,6 +4355,28 @@
   "ext": [
    2408,
    3248
+  ]
+ },
+ {
+  "id": "kaunertaler-gletscher",
+  "name": "Kaunertaler Gletscher",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Vienna",
+  "lat": 46.84876,
+  "lon": 10.7022,
+  "baseLat": 46.88667,
+  "baseLon": 10.71915,
+  "top": 3108,
+  "base": 2178,
+  "trails": 31,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 445844,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3374,
+   5236
   ]
  },
  {
@@ -5940,7 +6049,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -5987,6 +6096,27 @@
   "ext": [
    2002,
    1778
+  ]
+ },
+ {
+  "id": "montgenevre",
+  "name": "Montgen\u00e8vre",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.90711,
+  "lon": 6.74956,
+  "baseLat": 44.93269,
+  "baseLon": 6.73787,
+  "top": 2580,
+  "base": 1807,
+  "trails": 54,
+  "lifts": 24,
+  "zones": true,
+  "bytes": 1406715,
+  "checked": false,
+  "ext": [
+   4564,
+   8568
   ]
  },
  {
@@ -6989,6 +7119,27 @@
   ]
  },
  {
+  "id": "obersaxen",
+  "name": "Obersaxen",
+  "region": "Graubunden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.709,
+  "lon": 9.10016,
+  "baseLat": 46.7615,
+  "baseLon": 9.1382,
+  "top": 2268,
+  "base": 1245,
+  "trails": 49,
+  "lifts": 19,
+  "zones": false,
+  "bytes": 1915480,
+  "checked": false,
+  "ext": [
+   7752,
+   10064
+  ]
+ },
+ {
   "id": "okemo",
   "name": "Okemo",
   "region": "Vermont, USA",
@@ -7489,7 +7640,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -8273,7 +8424,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -10305,7 +10456,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

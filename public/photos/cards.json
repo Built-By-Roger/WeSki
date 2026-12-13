@@ -109,6 +109,11 @@
   "runs": 6,
   "lifts": 9
  },
+ "areches-beaufort": {
+  "made": "2026-12-13",
+  "runs": 40,
+  "lifts": 15
+ },
  "arizona-snowbowl": {
   "made": "2026-11-25",
   "runs": 51,
@@ -163,6 +168,11 @@
   "made": "2026-12-13",
   "runs": 18,
   "lifts": 19
+ },
+ "bardonecchia": {
+  "made": "2026-12-13",
+  "runs": 30,
+  "lifts": 15
  },
  "bear-creek-mountain-slopes": {
   "made": "2026-12-13",
@@ -894,6 +904,11 @@
   "runs": 12,
   "lifts": 2
  },
+ "hochzillertal-hochfugen": {
+  "made": "2026-12-13",
+  "runs": 30,
+  "lifts": 34
+ },
  "hockley-valley": {
   "made": "2026-12-13",
   "runs": 16,
@@ -1004,9 +1019,19 @@
   "runs": 32,
   "lifts": 22
  },
+ "kaprun-kitzsteinhorn-maiskogel": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 22
+ },
  "karpacz-arena": {
   "made": "2026-12-13",
   "runs": 4,
+  "lifts": 9
+ },
+ "kaunertaler-gletscher": {
+  "made": "2026-12-13",
+  "runs": 31,
   "lifts": 9
  },
  "kelly-canyon": {
@@ -1414,6 +1439,11 @@
   "runs": 22,
   "lifts": 9
  },
+ "montgenevre": {
+  "made": "2026-12-13",
+  "runs": 54,
+  "lifts": 24
+ },
  "morin-heights": {
   "made": "2026-12-13",
   "runs": 32,
@@ -1648,6 +1678,11 @@
   "made": "2026-12-13",
   "runs": 32,
   "lifts": 26
+ },
+ "obersaxen": {
+  "made": "2026-12-13",
+  "runs": 49,
+  "lifts": 19
  },
  "okemo": {
   "made": "2026-11-25",

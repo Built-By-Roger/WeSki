@@ -1,0 +1,92 @@
+{
+ "id": "hochoetz-kuhtai",
+ "name": "Hochoetz-Kühtai",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/7718003",
+ "include_ways": [
+  23362764,
+  23362765,
+  23362767,
+  23362771,
+  23362773,
+  23362775,
+  23362777,
+  23362778,
+  27755623,
+  30816450,
+  30816451,
+  30816521,
+  30816522,
+  30816523,
+  30816525,
+  37126033,
+  93716244,
+  150275370,
+  201629810,
+  201629811,
+  201629812,
+  446057873,
+  655628223,
+  823527287,
+  1149651440,
+  1316808630
+ ],
+ "osm_bbox": [
+  10.8984,
+  47.1965,
+  11.0466,
+  47.2343
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ac19567d24dc4579c52d9eeef24309e3665dfa89",
+  "cc": "AT",
+  "runs": 140,
+  "lifts": 26,
+  "rated": 0.964,
+  "skimap": "2539",
+  "web": "https://www.kuehtai.info/en/winter/ski-area.html"
+ },
+ "area_name": "Hochoetz-Kühtai",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Acherkogel Sektion II",
+  "Acherkogelbahn",
+  "Balbach",
+  "Balbach Wiesenlift",
+  "Brunnenkopf",
+  "Kühtaile",
+  "Mohrenkopf",
+  "Ochsengartenbahn",
+  "Weselelift",
+  "Wetterkreuzbahn",
+  "WidiLift",
+  "Zirbenlift",
+  "Ötzilift"
+ ],
+ "isolated_notes": {
+  "Acherkogel Sektion II": "rule: not joined to the rest of the lifts on the map",
+  "Acherkogelbahn": "rule: not joined to the rest of the lifts on the map",
+  "Balbach": "rule: not joined to the rest of the lifts on the map",
+  "Balbach Wiesenlift": "rule: not joined to the rest of the lifts on the map",
+  "Brunnenkopf": "rule: not joined to the rest of the lifts on the map",
+  "Kühtaile": "rule: not joined to the rest of the lifts on the map",
+  "Mohrenkopf": "rule: not joined to the rest of the lifts on the map",
+  "Ochsengartenbahn": "rule: not joined to the rest of the lifts on the map",
+  "Weselelift": "rule: not joined to the rest of the lifts on the map",
+  "Wetterkreuzbahn": "rule: not joined to the rest of the lifts on the map",
+  "WidiLift": "rule: not joined to the rest of the lifts on the map",
+  "Zirbenlift": "rule: not joined to the rest of the lifts on the map",
+  "Ötzilift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Acherkogelbahn, Brunnenkopf, Acherkogel Sektion II, Ochsengartenbahn, Kühtaile, Mohrenkopf, Balbach, Wetterkreuzbahn"
+}
