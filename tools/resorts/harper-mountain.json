@@ -1,0 +1,46 @@
+{
+ "id": "harper-mountain",
+ "name": "Harper Mountain",
+ "region": "British Columbia, Canada",
+ "tz": "America/Vancouver",
+ "auto": true,
+ "area_osm": "way/476841704",
+ "include_ways": [
+  101303253,
+  101303254,
+  101303265,
+  1100753271
+ ],
+ "osm_bbox": [
+  -120.1464,
+  50.7135,
+  -120.1174,
+  50.731
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "68f4ae00702202f5b8aa14acb6f074e4878c9074",
+  "cc": "CA",
+  "runs": 21,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "53",
+  "web": "https://www.harpermountain.com/"
+ },
+ "area_name": "Harper Mountain",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 0.0,
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Tube Tow"
+ ],
+ "isolated_notes": {
+  "Tube Tow": "rule: tubing or sledding lift"
+ }
+}

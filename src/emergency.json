@@ -135,6 +135,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "apache": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "apex-mountain": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -146,6 +150,10 @@
   "arapahoe-basin": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "arctic-valley": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "arizona-snowbowl": {
    "country": "US",
@@ -269,6 +277,10 @@
    "checked": "2026-11-23"
   },
   "black-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "blacktail-mountain": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -624,6 +636,10 @@
   },
   "hakuba-happo-one": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "harper-mountain": {
+   "country": "CA",
    "checked": "2026-12-13"
   },
   "heavenly": {
@@ -1182,6 +1198,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "phoenix-mountain": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "pico-mountain": {
    "country": "US",
    "checked": "2026-11-23"
@@ -1218,6 +1238,10 @@
    "label": "Powder Ridge Ski Patrol",
    "source": "https://powderridgepark.com/hours-directions/",
    "checked": "2026-11-23"
+  },
+  "powderhorn": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "purgatory": {
    "country": "US",
@@ -1514,6 +1538,14 @@
    "source": "https://www.sundayriver.com/contact",
    "checked": "2026-11-23"
   },
+  "sunridge": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "sunrise-park": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "tahoe-donner-downhill": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1533,6 +1565,10 @@
    "label": "Taos Ski Patrol (on-mountain accidents, emergencies only)",
    "source": "https://skimap.org/skimaps/view/48818",
    "checked": "2026-11-23"
+  },
+  "tawaitnaw-cross-country-trails": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "telluride": {
    "country": "US",
@@ -1715,6 +1751,10 @@
    "label": "Windham Ski Patrol first aid room (emergencies)",
    "source": "https://www.windhammountainclub.com/contact-us/",
    "checked": "2026-11-23"
+  },
+  "winsport-canada-olympic-park": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "winter-park": {
    "country": "US",

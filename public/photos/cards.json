@@ -54,6 +54,11 @@
   "runs": 89,
   "lifts": 9
  },
+ "apache": {
+  "made": "2026-12-13",
+  "runs": 44,
+  "lifts": 9
+ },
  "apex-mountain": {
   "made": "2026-11-25",
   "runs": 63,
@@ -68,6 +73,11 @@
   "made": "2026-11-24",
   "runs": 164,
   "lifts": 9
+ },
+ "arctic-valley": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 3
  },
  "arizona-snowbowl": {
   "made": "2026-11-25",
@@ -173,6 +183,11 @@
   "made": "2026-12-13",
   "runs": 65,
   "lifts": 5
+ },
+ "blacktail-mountain": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 4
  },
  "blue-mountain-ontario": {
   "made": "2026-11-25",
@@ -493,6 +508,11 @@
   "made": "2026-12-13",
   "runs": 28,
   "lifts": 22
+ },
+ "harper-mountain": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 4
  },
  "heavenly": {
   "made": "2026-11-25",
@@ -984,6 +1004,11 @@
   "runs": 24,
   "lifts": 14
  },
+ "phoenix-mountain": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 2
+ },
  "pico-mountain": {
   "made": "2026-11-25",
   "runs": 57,
@@ -1018,6 +1043,11 @@
   "made": "2026-11-25",
   "runs": 12,
   "lifts": 8
+ },
+ "powderhorn": {
+  "made": "2026-12-13",
+  "runs": 48,
+  "lifts": 5
  },
  "purgatory": {
   "made": "2026-11-25",
@@ -1274,6 +1304,16 @@
   "runs": 136,
   "lifts": 19
  },
+ "sunridge": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 5
+ },
+ "sunrise-park": {
+  "made": "2026-12-13",
+  "runs": 50,
+  "lifts": 7
+ },
  "tahoe-donner-downhill": {
   "made": "2026-12-13",
   "runs": 17,
@@ -1288,6 +1328,11 @@
   "made": "2026-11-25",
   "runs": 111,
   "lifts": 14
+ },
+ "tawaitnaw-cross-country-trails": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 4
  },
  "telluride": {
   "made": "2026-11-25",
@@ -1448,6 +1493,11 @@
   "made": "2026-11-25",
   "runs": 56,
   "lifts": 10
+ },
+ "winsport-canada-olympic-park": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 7
  },
  "winter-park": {
   "made": "2026-11-25",

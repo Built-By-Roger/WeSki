@@ -232,6 +232,27 @@
   ]
  },
  {
+  "id": "apache",
+  "name": "Ski Apache",
+  "region": "New Mexico, USA",
+  "tz": "America/Denver",
+  "lat": 33.38957,
+  "lon": -105.81039,
+  "baseLat": 33.39033,
+  "baseLon": -105.78458,
+  "top": 3491,
+  "base": 2943,
+  "trails": 44,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 435126,
+  "checked": false,
+  "ext": [
+   3724,
+   2618
+  ]
+ },
+ {
   "id": "apex-mountain",
   "name": "Apex Mountain",
   "region": "British Columbia, Canada",
@@ -288,11 +309,32 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
    4396
+  ]
+ },
+ {
+  "id": "arctic-valley",
+  "name": "Arctic Valley",
+  "region": "Alaska, USA",
+  "tz": "America/Anchorage",
+  "lat": 61.25018,
+  "lon": -149.50654,
+  "baseLat": 61.24422,
+  "baseLon": -149.53682,
+  "top": 1242,
+  "base": 772,
+  "trails": 18,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 186801,
+  "checked": false,
+  "ext": [
+   2632,
+   2408
   ]
  },
  {
@@ -736,6 +778,27 @@
   "ext": [
    1652,
    2548
+  ]
+ },
+ {
+  "id": "blacktail-mountain",
+  "name": "Blacktail Mountain",
+  "region": "Montana, USA",
+  "tz": "America/Denver",
+  "lat": 48.01383,
+  "lon": -114.36669,
+  "baseLat": 48.0266,
+  "baseLon": -114.36577,
+  "top": 2031,
+  "base": 1597,
+  "trails": 21,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 392267,
+  "checked": false,
+  "ext": [
+   2884,
+   3080
   ]
  },
  {
@@ -2083,6 +2146,28 @@
   "ext": [
    4452,
    2898
+  ]
+ },
+ {
+  "id": "harper-mountain",
+  "name": "Harper Mountain",
+  "region": "British Columbia, Canada",
+  "tz": "America/Vancouver",
+  "lat": 50.71809,
+  "lon": -120.12881,
+  "baseLat": 50.72793,
+  "baseLon": -120.13847,
+  "top": 1471,
+  "base": 1073,
+  "trails": 15,
+  "lifts": 4,
+  "zones": true,
+  "bytes": 252089,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2198,
+   2184
   ]
  },
  {
@@ -4155,6 +4240,28 @@
   ]
  },
  {
+  "id": "phoenix-mountain",
+  "name": "Phoenix Mountain",
+  "region": "British Columbia, Canada",
+  "tz": "America/Vancouver",
+  "lat": 49.10385,
+  "lon": -118.58426,
+  "baseLat": 49.10906,
+  "baseLon": -118.58622,
+  "top": 1478,
+  "base": 1268,
+  "trails": 16,
+  "lifts": 2,
+  "zones": true,
+  "bytes": 176224,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1708,
+   1666
+  ]
+ },
+ {
   "id": "pico-mountain",
   "name": "Pico Mountain",
   "region": "Vermont, USA",
@@ -4299,6 +4406,27 @@
   "ext": [
    1708,
    1386
+  ]
+ },
+ {
+  "id": "powderhorn",
+  "name": "Powderhorn",
+  "region": "Colorado, USA",
+  "tz": "America/Denver",
+  "lat": 39.05294,
+  "lon": -108.16929,
+  "baseLat": 39.0696,
+  "baseLon": -108.15961,
+  "top": 2996,
+  "base": 2493,
+  "trails": 48,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 485851,
+  "checked": false,
+  "ext": [
+   3668,
+   2814
   ]
  },
  {
@@ -5379,6 +5507,48 @@
   ]
  },
  {
+  "id": "sunridge",
+  "name": "Sunridge",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 53.56661,
+  "lon": -113.37035,
+  "baseLat": 53.56619,
+  "baseLon": -113.37475,
+  "top": 665,
+  "base": 614,
+  "trails": 12,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 132461,
+  "checked": false,
+  "ext": [
+   1288,
+   1386
+  ]
+ },
+ {
+  "id": "sunrise-park",
+  "name": "Sunrise Park",
+  "region": "Arizona, USA",
+  "tz": "America/Phoenix",
+  "lat": 33.94043,
+  "lon": -109.56231,
+  "baseLat": 33.9729,
+  "baseLon": -109.56393,
+  "top": 3328,
+  "base": 2852,
+  "trails": 50,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 536880,
+  "checked": false,
+  "ext": [
+   2814,
+   4634
+  ]
+ },
+ {
   "id": "tahoe-donner-downhill",
   "name": "Tahoe Donner Downhill",
   "region": "California, USA",
@@ -5439,6 +5609,28 @@
   "ext": [
    3178,
    4704
+  ]
+ },
+ {
+  "id": "tawaitnaw-cross-country-trails",
+  "name": "Tawaitnaw Cross Country Ski Trails",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 54.3034,
+  "lon": -113.47013,
+  "baseLat": 54.30247,
+  "baseLon": -113.4767,
+  "top": 682,
+  "base": 616,
+  "trails": 23,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 158117,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1498,
+   1666
   ]
  },
  {
@@ -6114,6 +6306,27 @@
   "ext": [
    3528,
    2744
+  ]
+ },
+ {
+  "id": "winsport-canada-olympic-park",
+  "name": "WinSport (Canada Olympic Park)",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 51.07676,
+  "lon": -114.21556,
+  "baseLat": 51.08206,
+  "baseLon": -114.21645,
+  "top": 1267,
+  "base": 1129,
+  "trails": 4,
+  "lifts": 7,
+  "zones": true,
+  "bytes": 258505,
+  "checked": false,
+  "ext": [
+   1302,
+   1652
   ]
  },
  {
