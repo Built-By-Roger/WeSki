@@ -1,0 +1,33 @@
+{
+ "id": "blue-hills",
+ "name": "Blue Hills",
+ "region": "Massachusetts, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "include_ways": [
+  255805182,
+  903463065,
+  903463066,
+  903463067
+ ],
+ "osm_bbox": [
+  -71.1228,
+  42.2101,
+  -71.112,
+  42.2201
+ ],
+ "openskimap": {
+  "id": "ce12cf879e40086a49f3c3f2a567e532b72a3ab6",
+  "cc": "US",
+  "runs": 15,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "440",
+  "web": "https://www.bluehillsboston.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
