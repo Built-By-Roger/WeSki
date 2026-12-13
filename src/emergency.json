@@ -690,6 +690,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "airolo-pescium": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "aizu-kogen-daikura": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -736,6 +740,10 @@
    "checked": "2026-11-24"
   },
   "alpine-valley-michigan": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "alpine-valley-ohio": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -852,6 +860,10 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "areal-premyslov": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "areches-beaufort": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -878,6 +890,10 @@
   },
   "asarigawa-onsen": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "ascou": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "aspen-highlands": {
@@ -1537,6 +1553,10 @@
    "country": "AR",
    "checked": "2026-12-13"
   },
+  "chabanon": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "chaillol-chalhol": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1810,6 +1830,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "du-col-de-rousset": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "du-mont-gleason": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1852,6 +1876,10 @@
   },
   "edsasdalen": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "ehrwalder-alm": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "elatohori": {
@@ -1902,6 +1930,14 @@
    "country": "ES",
    "checked": "2026-12-13"
   },
+  "estacio-d-esqui-de-port-aine": {
+   "country": "ES",
+   "checked": "2026-12-13"
+  },
+  "estacio-d-esqui-i-muntanya-vallter-2000": {
+   "country": "ES",
+   "checked": "2026-12-13"
+  },
   "estacio-d-esqui-port-del-comte": {
    "country": "ES",
    "checked": "2026-12-13"
@@ -1938,8 +1974,16 @@
    "country": "AU",
    "checked": "2026-12-13"
   },
+  "fanningberg": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "fanpark-bobrovy-log": {
    "country": "RU",
+   "checked": "2026-12-13"
+  },
+  "feldberg": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "fellhorn-kanzelwand": {
@@ -2036,6 +2080,10 @@
   },
   "galibier-thabor": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "galsterberg": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "galtur": {
@@ -2259,6 +2307,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "hagenberg": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "hakodate-nanae-snowpark": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2305,6 +2357,10 @@
   },
   "hatley-pointe": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "hauser-kaibling": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "heavenly": {
@@ -2411,6 +2467,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "hochwang": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "hochzeiger": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -2425,6 +2485,10 @@
   },
   "hodaigi": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "hohwald-beatenberg": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "holiday-mountain-new-york": {
@@ -2836,6 +2900,10 @@
    "country": "RU",
    "checked": "2026-12-13"
   },
+  "kreischberg": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "kristberg-silbertal": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -3012,7 +3080,15 @@
    "source": "https://skimap.org/skimaps/view/45251",
    "checked": "2026-11-23"
   },
+  "le-revard": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "le-sauze-1400-le-super-sauze-1700": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "le-semnoz": {
    "country": "FR",
    "checked": "2026-12-13"
   },
@@ -3022,6 +3098,10 @@
   },
   "lecht-2090": {
    "country": "GB",
+   "checked": "2026-12-13"
+  },
+  "lelex": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "lemelette": {
@@ -3216,6 +3296,10 @@
    "source": "https://magicmtn.com/?p=204",
    "checked": "2026-11-23"
   },
+  "makov": {
+   "country": "SK",
+   "checked": "2026-12-13"
+  },
   "makov-kasarne": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -3325,6 +3409,14 @@
    "checked": "2026-12-13"
   },
   "metabief-mont-d-or": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "mijanes-donezan": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "mijoux-la-faucille": {
    "country": "FR",
    "checked": "2026-12-13"
   },
@@ -3441,6 +3533,10 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
+  "mont-saxonnex": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "mont-ste-marie": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -3474,6 +3570,10 @@
    "checked": "2026-12-13"
   },
   "monte-bondone": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "monte-pora": {
    "country": "IT",
    "checked": "2026-12-13"
   },
@@ -3825,6 +3925,10 @@
   },
   "numajiri": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "nybroberget": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "obergurgl-hochgurgl": {
@@ -4212,6 +4316,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "radstadt-altenmarkt": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "raggal": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -4244,6 +4352,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "reallon": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "red-lodge-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -4265,6 +4377,10 @@
    "checked": "2026-12-13"
   },
   "resort-beijing-050860": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "resort-beijing-343375": {
    "country": "CN",
    "checked": "2026-12-13"
   },
@@ -4372,6 +4488,10 @@
    "source": "https://skimap.org/skimaps/view/39313",
    "checked": "2026-11-23"
   },
+  "rhemes-notre-dame": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "riesneralm-donnersbachwald": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -4390,6 +4510,10 @@
   },
   "rinerhorn": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "riserva-bianca": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "rittner-horn-corno-del-renon": {
@@ -4448,6 +4572,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "rucaski": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "rukatunturi-ruka": {
    "country": "FI",
    "checked": "2026-12-13"
@@ -4503,6 +4631,10 @@
   },
   "saint-luc-chandolin": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "sainte-anne-la-condamine": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "sainte-foy-tarentaise": {
@@ -4729,6 +4861,10 @@
    "country": "BY",
    "checked": "2026-12-13"
   },
+  "sillian-hochpustertal": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "silver-mountain": {
    "country": "US",
    "checked": "2026-11-23"
@@ -4806,11 +4942,19 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "skiareal-kuncice": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "skiareal-novako": {
    "country": "CZ",
    "checked": "2026-12-13"
   },
   "skiareal-plesivec": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
+  "skiareal-strazne": {
    "country": "CZ",
    "checked": "2026-12-13"
   },
@@ -5267,6 +5411,10 @@
    "country": "FI",
    "checked": "2026-12-13"
   },
+  "swain-snowboard": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "swiss-valley-lodge": {
    "country": "US",
    "checked": "2026-12-13"
@@ -5315,6 +5463,10 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "tannheim-neunerkopfle": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "tanvaldsky-spicak": {
    "country": "CZ",
    "checked": "2026-12-13"
@@ -5337,6 +5489,10 @@
   },
   "tateyama-sanroku": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "tegelbergbahn": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "telgart": {
@@ -5455,6 +5611,10 @@
    "country": "CA",
    "checked": "2026-11-24"
   },
+  "trafoi": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "treetops-sylvan": {
    "country": "US",
    "checked": "2026-12-13"
@@ -5520,6 +5680,10 @@
    "checked": "2026-11-23"
   },
   "val-cenis": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "val-d-allos-le-seignus": {
    "country": "FR",
    "checked": "2026-12-13"
   },
