@@ -1,0 +1,43 @@
+{
+ "id": "solan",
+ "name": "Soláň",
+ "region": "Zlín, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "include_ways": [
+  529562621,
+  529562686,
+  529563055,
+  529563530
+ ],
+ "osm_bbox": [
+  18.2455,
+  49.3897,
+  18.2613,
+  49.4024
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d69b2ccab082f00a38ad86fdbc3ea4f921a27465",
+  "cc": "CZ",
+  "runs": 6,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "16080",
+  "web": "https://www.skiarealsolan.cz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

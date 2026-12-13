@@ -1,0 +1,38 @@
+{
+ "id": "kouty",
+ "name": "Kouty",
+ "region": "Olomouc, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/9438005",
+ "include_ways": [
+  91641416,
+  91641422,
+  204837354,
+  492382110,
+  492382111
+ ],
+ "osm_bbox": [
+  17.1099,
+  50.0776,
+  17.1441,
+  50.1023
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "e7c8a2a533a74321ec42ced9c5b8ee8a74a7cb08",
+  "cc": "CZ",
+  "runs": 6,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "14242",
+  "web": "https://kouty.cz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

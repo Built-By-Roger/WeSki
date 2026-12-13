@@ -1709,6 +1709,11 @@
   "runs": 7,
   "lifts": 9
  },
+ "kouty": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "kralicak": {
   "made": "2026-12-13",
   "runs": 6,
@@ -1888,6 +1893,11 @@
   "made": "2026-12-13",
   "runs": 45,
   "lifts": 54
+ },
+ "liptovska-teplicka-smreciny": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 4
  },
  "lofsdalen": {
   "made": "2026-12-13",

@@ -2184,6 +2184,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "kouty": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "kralicak": {
    "country": "CZ",
    "checked": "2026-12-13"
@@ -2346,6 +2350,10 @@
   },
   "lindvallen": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "liptovska-teplicka-smreciny": {
+   "country": "SK",
    "checked": "2026-12-13"
   },
   "lofsdalen": {

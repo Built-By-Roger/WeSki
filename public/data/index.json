@@ -692,7 +692,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1118,7 +1118,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1969,7 +1969,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2583,7 +2583,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2604,7 +2604,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -5169,7 +5169,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -5362,7 +5362,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -5748,7 +5748,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -7299,6 +7299,28 @@
   ]
  },
  {
+  "id": "kouty",
+  "name": "Kouty",
+  "region": "Olomouc, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.08641,
+  "lon": 17.13896,
+  "baseLat": 50.09906,
+  "baseLon": 17.12157,
+  "top": 1094,
+  "base": 610,
+  "trails": 0,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 251147,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2716,
+   2338
+  ]
+ },
+ {
   "id": "kralicak",
   "name": "Ski Kr\u00e1li\u010d\u00e1k",
   "region": "Olomouc, Czechia",
@@ -8066,6 +8088,28 @@
   "ext": [
    6748,
    3318
+  ]
+ },
+ {
+  "id": "liptovska-teplicka-smreciny",
+  "name": "Liptovsk\u00e1 Tepli\u010dka - Smre\u010diny",
+  "region": "Presov, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 48.96213,
+  "lon": 20.0556,
+  "baseLat": 48.9643,
+  "baseLon": 20.07397,
+  "top": 1255,
+  "base": 947,
+  "trails": 3,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 145222,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2338,
+   1316
   ]
  },
  {
@@ -9296,7 +9340,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -11645,7 +11689,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -13343,7 +13387,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -16808,7 +16852,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

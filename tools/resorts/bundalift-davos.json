@@ -1,0 +1,37 @@
+{
+ "id": "bundalift-davos",
+ "name": "Bündalift – Davos",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/601300464",
+ "include_ways": [
+  213404322
+ ],
+ "osm_bbox": [
+  9.8404,
+  46.8025,
+  9.8558,
+  46.8111
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "fc70da490a7e971de7a6fec2071d91b4e18e452a",
+  "cc": "CH",
+  "runs": 5,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.ssd.ch/infos/skigebiet-davos-klosters/"
+ },
+ "area_name": "Bündalift – Davos",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 4 runs on the map (OpenStreetMap is missing most of them)"
+}
