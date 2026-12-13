@@ -519,6 +519,11 @@
   "runs": 10,
   "lifts": 10
  },
+ "biberwier-marienberg": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 6
+ },
  "big-bear": {
   "made": "2026-12-13",
   "runs": 15,
@@ -4599,6 +4604,11 @@
   "runs": 13,
   "lifts": 6
  },
+ "sachty": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 5
+ },
  "saddleback": {
   "made": "2026-11-25",
   "runs": 66,
@@ -5093,6 +5103,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 5
+ },
+ "skizentrum-pfronten": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 6
  },
  "sky-tavern": {
   "made": "2026-12-13",
