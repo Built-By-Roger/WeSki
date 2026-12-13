@@ -344,6 +344,11 @@
   "runs": 41,
   "lifts": 20
  },
+ "auronzo": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 3
+ },
  "aussois": {
   "made": "2026-12-13",
   "runs": 25,
@@ -2089,6 +2094,11 @@
   "runs": 17,
   "lifts": 9
  },
+ "hochkar": {
+  "made": "2026-12-13",
+  "runs": 27,
+  "lifts": 9
+ },
  "hochkossen-unterberghorn": {
   "made": "2026-12-13",
   "runs": 1,
@@ -2713,6 +2723,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 4
+ },
+ "la-quillane": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 3
  },
  "la-rosiere": {
   "made": "2026-12-13",
@@ -5584,6 +5599,11 @@
   "runs": 38,
   "lifts": 3
  },
+ "thaler-hohe": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "the-homestead": {
   "made": "2026-12-13",
   "runs": 14,
@@ -6183,6 +6203,11 @@
   "made": "2026-12-13",
   "runs": 82,
   "lifts": 55
+ },
+ "zinkenlifte-durrnberg-hallein": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 3
  },
  "zuoz": {
   "made": "2026-12-13",

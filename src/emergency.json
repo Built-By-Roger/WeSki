@@ -928,6 +928,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "auronzo": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "aussois": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -2455,6 +2459,10 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "hochkar": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "hochkossen-unterberghorn": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -2989,6 +2997,10 @@
    "checked": "2026-11-23"
   },
   "la-poya-chamonix": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "la-quillane": {
    "country": "FR",
    "checked": "2026-12-13"
   },
@@ -5519,6 +5531,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "thaler-hohe": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "the-homestead": {
    "country": "US",
    "checked": "2026-12-13"
@@ -6064,6 +6080,10 @@
   },
   "zillertal-arena": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "zinkenlifte-durrnberg-hallein": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "zuoz": {

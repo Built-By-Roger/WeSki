@@ -1142,7 +1142,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1468,6 +1468,28 @@
   ]
  },
  {
+  "id": "auronzo",
+  "name": "Auronzo",
+  "region": "Belluno, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.5464,
+  "lon": 12.40511,
+  "baseLat": 46.55878,
+  "baseLon": 12.4193,
+  "top": 1580,
+  "base": 861,
+  "trails": 7,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 263476,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2534,
+   2282
+  ]
+ },
+ {
   "id": "aussois",
   "name": "Aussois",
   "region": "Savoie, France",
@@ -1762,7 +1784,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2807,7 +2829,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -3746,7 +3768,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3767,7 +3789,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -5052,7 +5074,7 @@
   "trails": 202,
   "lifts": 102,
   "zones": true,
-  "bytes": 4519885,
+  "bytes": 4514158,
   "checked": true,
   "ext": [
    11675,
@@ -7782,7 +7804,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -8276,7 +8298,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -8728,7 +8750,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -8948,6 +8970,28 @@
   "ext": [
    5712,
    2968
+  ]
+ },
+ {
+  "id": "hochkar",
+  "name": "Hochkar",
+  "region": "Lower Austria, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.71057,
+  "lon": 14.90626,
+  "baseLat": 47.7217,
+  "baseLon": 14.91116,
+  "top": 1787,
+  "base": 1379,
+  "trails": 27,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 332643,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2730,
+   2422
   ]
  },
  {
@@ -11634,6 +11678,27 @@
   "ext": [
    1372,
    1414
+  ]
+ },
+ {
+  "id": "la-quillane",
+  "name": "La Quillane",
+  "region": "Pyr\u00e9n\u00e9es-Orientales, France",
+  "tz": "Europe/Paris",
+  "lat": 42.53856,
+  "lon": 2.11271,
+  "baseLat": 42.54165,
+  "baseLon": 2.11775,
+  "top": 1805,
+  "base": 1709,
+  "trails": 5,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 132424,
+  "checked": false,
+  "ext": [
+   1456,
+   1386
   ]
  },
  {
@@ -14378,7 +14443,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -17509,7 +17574,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -20461,7 +20526,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -23953,6 +24018,28 @@
   ]
  },
  {
+  "id": "thaler-hohe",
+  "name": "Thaler H\u00f6he",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.57682,
+  "lon": 10.11759,
+  "baseLat": 47.58717,
+  "baseLon": 10.10942,
+  "top": 1160,
+  "base": 925,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 166027,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1610,
+   2086
+  ]
+ },
+ {
   "id": "the-homestead",
   "name": "The Homestead",
   "region": "Michigan, USA",
@@ -25487,7 +25574,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -26513,6 +26600,28 @@
   "ext": [
    20260,
    5700
+  ]
+ },
+ {
+  "id": "zinkenlifte-durrnberg-hallein",
+  "name": "Zinkenlifte \u2013 D\u00fcrrnberg (Hallein)",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Vienna",
+  "lat": 47.64941,
+  "lon": 13.0888,
+  "baseLat": 47.65942,
+  "baseLon": 13.09234,
+  "top": 1317,
+  "base": 833,
+  "trails": 2,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 286989,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1554,
+   2842
   ]
  },
  {
