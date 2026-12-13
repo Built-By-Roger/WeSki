@@ -1,7 +1,7 @@
 // The live Worker is deployed from wrangler.assets.jsonc. wrangler.jsonc is for local development and must never
 // carry the live Worker's name, or a plain `wrangler deploy` would replace the live app with test settings (#212).
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const jsonc = (f) => JSON.parse(readFileSync(f, 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/,(\s*[}\]])/g, '$1'));
 
@@ -16,6 +16,27 @@ describe('deploy configuration', () => {
 
   it('the automatic deploy uses the live config', () => {
     expect(readFileSync('.github/workflows/deploy.yml', 'utf8')).toContain('wrangler deploy -c wrangler.assets.jsonc');
+  });
+
+  it('a job that uses a deploy or signing secret runs in the production environment, which only main may use (#324)', () => {
+    const anyBranch = ['CLOUDFLARE_R2_READ_TOKEN', 'CLOUDFLARE_ACCOUNT_ID'];
+    const inProduction = /^ {4}environment: (production|\$\{\{ github\.ref == 'refs\/heads\/main' && 'production' \|\| '' \}\})\s*(#.*)?$/m;
+    /** The parts of a workflow (what is above its jobs, then each job) that use a protected secret outside the environment. */
+    const wrong = (text) => {
+      const [top, jobs] = text.split(/^jobs:.*\n/m);
+      return [top, ...jobs.split(/^(?= {2}[\w-]+:\s*(?:#.*)?$)/m)].filter((part) => !inProduction.test(part)
+        && [...part.matchAll(/\bsecrets(?:\.(\w+)|\[\s*['"](\w+)|: *inherit)|\(\s*secrets\s*\)/g)].some((m) => !anyBranch.includes(m[1] || m[2])))
+        .map((part) => part.trim().split('\n')[0]);
+    };
+    for (const f of readdirSync('.github/workflows')) expect(wrong(readFileSync(`.github/workflows/${f}`, 'utf8')), f).toEqual([]);
+    // the check itself: each of these must be caught
+    const job = (name, ...lines) => [`  ${name}`, ...lines.map((l) => `    ${l}`), ''].join('\n');
+    const use = 'run: ${{ secrets.CLOUDFLARE_API_TOKEN }}', ok = job('a:', 'environment: production', use);
+    expect(wrong(`on: push\njobs:\n${ok}`)).toEqual([]);
+    expect(wrong(`env:\n  T: \${{ secrets.CLOUDFLARE_API_TOKEN }}\njobs:\n${ok}`)).toEqual(['env:']);
+    for (const bad of [[use], ["run: ${{ secrets['CLOUDFLARE_API_TOKEN'] }}"], ['secrets: inherit'], ['run: ${{ toJSON(secrets) }}'], ['environment: production-test', use]]) {
+      expect(wrong(`on: push\njobs:\n${ok}${job('b: # note', ...bad)}`), bad.join()).toEqual(['b: # note']);
+    }
   });
 
   it('the local config cannot overwrite the live Worker', () => {
