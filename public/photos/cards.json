@@ -4,6 +4,11 @@
   "runs": 96,
   "lifts": 75
  },
+ "47-hakuba-47": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
+ },
  "49-north-mountain": {
   "made": "2026-11-25",
   "runs": 83,
@@ -18,6 +23,16 @@
   "made": "2026-11-25",
   "runs": 37,
   "lifts": 20
+ },
+ "aizu-kogen-daikura": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 6
+ },
+ "al-skisenter": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 5
  },
  "aletsch-arena": {
   "made": "2026-12-13",
@@ -69,6 +84,11 @@
   "runs": 89,
   "lifts": 9
  },
+ "annaboda-storstenshojde": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 5
+ },
  "antelope-butte": {
   "made": "2026-12-13",
   "runs": 40,
@@ -98,6 +118,11 @@
   "made": "2026-12-13",
   "runs": 32,
   "lifts": 17
+ },
+ "arai-snow": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 5
  },
  "arapahoe-basin": {
   "made": "2026-11-24",
@@ -224,6 +249,16 @@
   "runs": 46,
   "lifts": 18
  },
+ "beijing-huaibei-international": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 8
+ },
+ "beitostlen-skisenter": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 6
+ },
  "belle-neige": {
   "made": "2026-12-13",
   "runs": 19,
@@ -304,6 +339,11 @@
   "runs": 21,
   "lifts": 4
  },
+ "blanche-takayama": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 6
+ },
  "blue-hills": {
   "made": "2026-12-13",
   "runs": 13,
@@ -338,6 +378,11 @@
   "made": "2026-11-25",
   "runs": 79,
   "lifts": 6
+ },
+ "bonneval-sur-arc": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 11
  },
  "boreal-mountain": {
   "made": "2026-12-13",
@@ -769,6 +814,11 @@
   "runs": 17,
   "lifts": 5
  },
+ "dynaland": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 5
+ },
  "eaglecrest": {
   "made": "2026-12-13",
   "runs": 39,
@@ -824,10 +874,20 @@
   "runs": 70,
   "lifts": 14
  },
+ "fellhorn-kanzelwand": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 12
+ },
  "fernie-alpine": {
   "made": "2026-11-25",
   "runs": 133,
   "lifts": 10
+ },
+ "foret-blanche-vars-risoul": {
+  "made": "2026-12-13",
+  "runs": 102,
+  "lifts": 38
  },
  "fox-hill": {
   "made": "2026-12-13",
@@ -838,6 +898,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 3
+ },
+ "gala-alpinsenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "gala-yuzawa-snow": {
   "made": "2026-12-13",
@@ -888,6 +953,11 @@
   "made": "2026-11-25",
   "runs": 94,
   "lifts": 6
+ },
+ "grandvalira": {
+  "made": "2026-12-13",
+  "runs": 137,
+  "lifts": 73
  },
  "granite-gorge": {
   "made": "2026-12-13",
@@ -958,6 +1028,11 @@
   "made": "2026-12-13",
   "runs": 54,
   "lifts": 23
+ },
+ "heuberg-arena-walmendingerhorn": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 15
  },
  "hickory-center": {
   "made": "2026-12-13",
@@ -1124,6 +1199,11 @@
   "runs": 16,
   "lifts": 6
  },
+ "kappl": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 12
+ },
  "kaprun-kitzsteinhorn-maiskogel": {
   "made": "2026-12-13",
   "runs": 22,
@@ -1134,10 +1214,20 @@
   "runs": 4,
   "lifts": 9
  },
+ "kashimayari-snow": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 5
+ },
  "kaunertaler-gletscher": {
   "made": "2026-12-13",
   "runs": 31,
   "lifts": 9
+ },
+ "kawaba-kawaba-suki-ba": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 6
  },
  "kayseri-erciyes": {
   "made": "2026-12-13",
@@ -1259,6 +1349,11 @@
   "runs": 17,
   "lifts": 6
  },
+ "las-lenas": {
+  "made": "2026-12-13",
+  "runs": 33,
+  "lifts": 13
+ },
  "latemar-dolomites": {
   "made": "2026-12-13",
   "runs": 53,
@@ -1319,10 +1414,20 @@
   "runs": 21,
   "lifts": 9
  },
+ "les-karellis": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 14
+ },
  "les-sybelles": {
   "made": "2026-12-13",
   "runs": 132,
   "lifts": 73
+ },
+ "levin-hiihtokeskus-levi": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 27
  },
  "liberty-mountain": {
   "made": "2026-11-25",
@@ -1403,6 +1508,11 @@
   "made": "2026-12-13",
   "runs": 6,
   "lifts": 6
+ },
+ "malbun": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 8
  },
  "malino-brdo": {
   "made": "2026-12-13",
@@ -1639,6 +1749,11 @@
   "runs": 14,
   "lifts": 4
  },
+ "mount-racey": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 3
+ },
  "mount-rose-tahoe": {
   "made": "2026-11-25",
   "runs": 69,
@@ -1844,6 +1959,11 @@
   "runs": 125,
   "lifts": 21
  },
+ "okutadami-maruyama": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 5
+ },
  "oppdal-skisenter": {
   "made": "2026-12-13",
   "runs": 28,
@@ -1888,6 +2008,11 @@
   "made": "2026-11-25",
   "runs": 358,
   "lifts": 41
+ },
+ "paseky-nad-jizerou": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 5
  },
  "pass-powderkeg": {
   "made": "2026-12-13",
@@ -2049,6 +2174,11 @@
   "runs": 56,
   "lifts": 5
  },
+ "ramundberget": {
+  "made": "2026-12-13",
+  "runs": 36,
+  "lifts": 10
+ },
  "red-lodge-mountain": {
   "made": "2026-12-13",
   "runs": 57,
@@ -2088,6 +2218,11 @@
   "made": "2026-11-25",
   "runs": 71,
   "lifts": 7
+ },
+ "riksgransen": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 6
  },
  "rotarun": {
   "made": "2026-12-13",
@@ -2194,6 +2329,11 @@
   "runs": 41,
   "lifts": 16
  },
+ "severni-svahy": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 5
+ },
  "shames-mountain": {
   "made": "2026-12-13",
   "runs": 29,
@@ -2208,6 +2348,11 @@
   "made": "2026-12-13",
   "runs": 12,
   "lifts": 5
+ },
+ "shiga-kogen-okushiga-kogen": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 6
  },
  "shiga-kogen-yokoteyama": {
   "made": "2026-12-13",
@@ -2288,6 +2433,11 @@
   "made": "2026-12-13",
   "runs": 22,
   "lifts": 4
+ },
+ "skypark-kurumayama-kogen-skypark": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 5
  },
  "smugglers-notch": {
   "made": "2026-11-25",
@@ -2438,6 +2588,11 @@
   "made": "2026-11-25",
   "runs": 75,
   "lifts": 14
+ },
+ "stoten-i-salen": {
+  "made": "2026-12-13",
+  "runs": 55,
+  "lifts": 27
  },
  "stowe": {
   "made": "2026-11-25",
@@ -2923,6 +3078,11 @@
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 10
+ },
+ "yuzawa-park-yuzawa-paku-suki-ba": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "zavazna-poruba-opalisko": {
   "made": "2026-12-13",

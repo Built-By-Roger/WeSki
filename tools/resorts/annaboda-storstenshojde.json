@@ -1,0 +1,37 @@
+{
+ "id": "annaboda-storstenshojde",
+ "name": "Ånnaboda Storstenshöjde",
+ "region": "Orebro, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "include_ways": [
+  216673788,
+  216673789,
+  260038644,
+  260038645,
+  260038646
+ ],
+ "osm_bbox": [
+  14.9161,
+  59.3214,
+  14.9353,
+  59.3345
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "b3d026520e6611549164bb7ff376ead01140979e",
+  "cc": "SE",
+  "runs": 12,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "2024",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

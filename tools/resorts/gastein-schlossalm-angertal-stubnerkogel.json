@@ -1,0 +1,57 @@
+{
+ "id": "gastein-schlossalm-angertal-stubnerkogel",
+ "name": "Ski Gastein - Schlossalm/Angertal/Stubnerkogel",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/14367673",
+ "include_ways": [
+  22719615,
+  22719616,
+  22719617,
+  28622626,
+  29576286,
+  33380449,
+  48974093,
+  48974546,
+  99059608,
+  137085519,
+  175644801,
+  187714641,
+  233094021,
+  233094022,
+  233094024,
+  233094026,
+  448910019,
+  448912799,
+  448912800,
+  463998027,
+  510822840,
+  563394543,
+  1195630062
+ ],
+ "osm_bbox": [
+  13.0331,
+  47.0979,
+  13.1792,
+  47.1786
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8ebbe708c3f7b24aac9cd9d3293dc3b53d405f92",
+  "cc": "AT",
+  "runs": 82,
+  "lifts": 23,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "14 runs drawn twice"
+}

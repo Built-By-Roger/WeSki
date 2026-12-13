@@ -1,0 +1,41 @@
+{
+ "id": "47-hakuba-47",
+ "name": "白馬47, Hakuba 47",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/771665619",
+ "include_ways": [
+  309911066,
+  309911067,
+  309911068,
+  309911069,
+  309911070,
+  383933117
+ ],
+ "osm_bbox": [
+  137.8066,
+  36.6564,
+  137.8367,
+  36.688
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "6d8c8a9a4114428e603d1c434b147d1217879f85",
+  "cc": "JP",
+  "runs": 12,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1598",
+  "web": "https://www.hakuba47.co.jp"
+ },
+ "area_name": "白馬47",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

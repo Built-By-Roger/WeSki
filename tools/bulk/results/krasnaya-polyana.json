@@ -1,0 +1,26 @@
+{
+ "id": "krasnaya-polyana",
+ "reachable": [
+  65,
+  66
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/6929819 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [40.2449, 43.6366, 40.2719, 43.6859] to [40.2335, 43.6291, 40.2848, 43.6904]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Krasnaya Polyana (rides both ways)",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Freeride, K14, Ost forest, Start of champion, Waterfall of Polikar"
+ ],
+ "seconds": 49,
+ "failed": null,
+ "built": "2026-12-13"
+}
