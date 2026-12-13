@@ -1,0 +1,41 @@
+{
+ "id": "eaglecrest",
+ "name": "Eaglecrest",
+ "region": "Alaska, USA",
+ "tz": "America/Juneau",
+ "auto": true,
+ "area_osm": "way/1010412985",
+ "include_ways": [
+  131231082,
+  131231083,
+  257388299
+ ],
+ "osm_bbox": [
+  -134.5446,
+  58.2491,
+  -134.4826,
+  58.2838
+ ],
+ "openskimap": {
+  "id": "2820cb0c70bf04efad30d45b4e2f15538927bdd9",
+  "cc": "US",
+  "runs": 37,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "553",
+  "web": "https://skieaglecrest.com/"
+ },
+ "area_name": "Eaglecrest Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (10 m national model 100%)",
+ "terrain_res": 10,
+ "terrain_shares": {
+  "10m": 100.0
+ },
+ "isolated_lifts": [
+  "Porcupine Chair"
+ ],
+ "isolated_notes": {
+  "Porcupine Chair": "rule: not joined to the rest of the lifts on the map"
+ }
+}

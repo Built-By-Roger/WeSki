@@ -1,0 +1,40 @@
+{
+ "id": "chestnut-mountain",
+ "name": "Chestnut Mountain",
+ "region": "Illinois, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/867570853",
+ "include_ways": [
+  202623102,
+  202623135,
+  202623161,
+  202623172,
+  202623236,
+  202623237,
+  202623335,
+  554664957
+ ],
+ "osm_bbox": [
+  -90.406,
+  42.3114,
+  -90.3893,
+  42.3233
+ ],
+ "openskimap": {
+  "id": "0616e43c11b30eff017588df1476d152509dd952",
+  "cc": "US",
+  "runs": 21,
+  "lifts": 8,
+  "rated": 0.905,
+  "skimap": "471",
+  "web": "https://www.chestnutmtn.com/"
+ },
+ "area_name": "Chestnut Mountain Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

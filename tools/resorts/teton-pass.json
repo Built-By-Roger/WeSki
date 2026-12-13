@@ -1,0 +1,36 @@
+{
+ "id": "teton-pass",
+ "name": "Teton Pass",
+ "region": "Montana, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "way/1256292826",
+ "include_ways": [
+  257010000,
+  257010001,
+  257010002
+ ],
+ "osm_bbox": [
+  -112.8228,
+  47.9223,
+  -112.7999,
+  47.939
+ ],
+ "openskimap": {
+  "id": "84582c65d504fffbe98f87bb7be74beb9b853bd0",
+  "cc": "US",
+  "runs": 39,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "372",
+  "web": "https://www.skitetonmt.com/"
+ },
+ "area_name": "Teton Pass Ski Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 51%, 10 m national model 49%)",
+ "terrain_res": 10,
+ "terrain_shares": {
+  "1m": 50.6,
+  "10m": 49.4
+ }
+}
