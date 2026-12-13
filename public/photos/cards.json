@@ -129,6 +129,11 @@
   "runs": 20,
   "lifts": 10
  },
+ "alpine-valley-ohio": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 5
+ },
  "alpine-valley-wisconsin": {
   "made": "2026-12-13",
   "runs": 21,
@@ -293,6 +298,11 @@
   "made": "2026-12-13",
   "runs": 8,
   "lifts": 4
+ },
+ "ascou": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 7
  },
  "aspen-highlands": {
   "made": "2026-11-25",
@@ -2964,6 +2974,11 @@
   "runs": 0,
   "lifts": 6
  },
+ "mijanes-donezan": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 5
+ },
  "milzkalns": {
   "made": "2026-12-13",
   "runs": 4,
@@ -3513,6 +3528,11 @@
   "made": "2026-12-13",
   "runs": 14,
   "lifts": 6
+ },
+ "nybroberget": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 4
  },
  "obergurgl-hochgurgl": {
   "made": "2026-12-13",
@@ -5199,6 +5219,11 @@
   "runs": 0,
   "lifts": 8
  },
+ "tegelbergbahn": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 7
+ },
  "telgart": {
   "made": "2026-12-13",
   "runs": 10,
@@ -5398,6 +5423,11 @@
   "made": "2026-12-13",
   "runs": 63,
   "lifts": 32
+ },
+ "val-d-allos-le-seignus": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 6
  },
  "val-gardena-groden-gherdeina": {
   "made": "2026-11-25",

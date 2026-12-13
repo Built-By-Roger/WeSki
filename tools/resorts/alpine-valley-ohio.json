@@ -1,0 +1,37 @@
+{
+ "id": "alpine-valley-ohio",
+ "name": "Alpine Valley",
+ "region": "Ohio, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1432790358",
+ "include_ways": [
+  256781568,
+  256781570,
+  868879367,
+  1318344072,
+  1318344081
+ ],
+ "osm_bbox": [
+  -81.2698,
+  41.5232,
+  -81.2527,
+  41.5335
+ ],
+ "openskimap": {
+  "id": "209437aa417a69f51e4b5c8b4f7b96e7d1d816c0",
+  "cc": "US",
+  "runs": 9,
+  "lifts": 5,
+  "rated": 0.889,
+  "skimap": "277",
+  "web": "https://www.alpinevalleyohio.com/"
+ },
+ "area_name": "Alpine Valley",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

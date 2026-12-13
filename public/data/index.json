@@ -553,6 +553,27 @@
   ]
  },
  {
+  "id": "alpine-valley-ohio",
+  "name": "Alpine Valley",
+  "region": "Ohio, USA",
+  "tz": "America/New_York",
+  "lat": 41.52866,
+  "lon": -81.2652,
+  "baseLat": 41.52693,
+  "baseLon": -81.26037,
+  "top": 410,
+  "base": 340,
+  "trails": 9,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 142800,
+  "checked": false,
+  "ext": [
+   1456,
+   1274
+  ]
+ },
+ {
   "id": "alpine-valley-wisconsin",
   "name": "Alpine Valley",
   "region": "Wisconsin, USA",
@@ -1079,7 +1100,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1254,6 +1275,27 @@
   "ext": [
    2604,
    2478
+  ]
+ },
+ {
+  "id": "ascou",
+  "name": "Ascou",
+  "region": "Ari\u00e8ge, France",
+  "tz": "Europe/Paris",
+  "lat": 42.72372,
+  "lon": 1.97768,
+  "baseLat": 42.73031,
+  "baseLon": 1.95412,
+  "top": 2063,
+  "base": 1498,
+  "trails": 14,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 251034,
+  "checked": false,
+  "ext": [
+   3542,
+   2100
   ]
  },
  {
@@ -1635,7 +1677,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2680,7 +2722,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -3576,7 +3618,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3597,7 +3639,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4839,7 +4881,7 @@
   "trails": 202,
   "lifts": 102,
   "zones": true,
-  "bytes": 4519885,
+  "bytes": 4514158,
   "checked": true,
   "ext": [
    11675,
@@ -7310,7 +7352,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -7739,7 +7781,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -8147,7 +8189,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -12702,6 +12744,27 @@
   ]
  },
  {
+  "id": "mijanes-donezan",
+  "name": "Mijan\u00e8s-Donezan",
+  "region": "Ari\u00e8ge, France",
+  "tz": "Europe/Paris",
+  "lat": 42.71662,
+  "lon": 2.00125,
+  "baseLat": 42.72804,
+  "baseLon": 2.01637,
+  "top": 2015,
+  "base": 1535,
+  "trails": 15,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 235774,
+  "checked": false,
+  "ext": [
+   2282,
+   2296
+  ]
+ },
+ {
   "id": "milzkalns",
   "name": "Milzkalns",
   "region": "Engures, LV",
@@ -13327,7 +13390,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -15046,6 +15109,28 @@
   ]
  },
  {
+  "id": "nybroberget",
+  "name": "Nybroberget",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 60.40349,
+  "lon": 15.4634,
+  "baseLat": 60.41083,
+  "baseLon": 15.46783,
+  "top": 329,
+  "base": 156,
+  "trails": 6,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 133309,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1302,
+   1806
+  ]
+ },
+ {
   "id": "obergurgl-hochgurgl",
   "name": "Obergurgl-Hochgurgl",
   "region": "Tyrol, Austria",
@@ -16370,7 +16455,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -17085,7 +17170,7 @@
  },
  {
   "id": "resort-beijing-050860",
-  "name": "\u519b\u90fd\u5c71\u6ed1\u96ea\u573a",
+  "name": "\u519b\u90fd\u5c71\u6ed1\u96ea\u573a, Jundushan Ski Resort",
   "region": "Beijing, China",
   "tz": "Asia/Shanghai",
   "lat": 40.24224,
@@ -17097,7 +17182,7 @@
   "trails": 8,
   "lifts": 11,
   "zones": false,
-  "bytes": 166412,
+  "bytes": 166434,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17107,7 +17192,7 @@
  },
  {
   "id": "resort-bogovinje-municipality",
-  "name": "\u0421\u043a\u0438\u0458\u0430\u0447\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u041f\u043e\u043f\u043e\u0432\u0430 \u0448\u0430\u043f\u043a\u0430",
+  "name": "\u0421\u043a\u0438\u0458\u0430\u0447\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u041f\u043e\u043f\u043e\u0432\u0430 \u0448\u0430\u043f\u043a\u0430, Popova Shapka Ski Center",
   "region": "Bogovinje Municipality, MK",
   "tz": "Europe/Skopje",
   "lat": 42.01505,
@@ -17119,7 +17204,7 @@
   "trails": 16,
   "lifts": 8,
   "zones": false,
-  "bytes": 418314,
+  "bytes": 418340,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17239,7 +17324,7 @@
  },
  {
   "id": "resort-hebei-d6b4a4",
-  "name": "\u591a\u4e50\u7f8e\u5730\u5ea6\u5047\u5c71\u5e84&\u6ed1\u96ea\u573a",
+  "name": "\u591a\u4e50\u7f8e\u5730\u5ea6\u5047\u5c71\u5e84&\u6ed1\u96ea\u573a, Duolemeidi Ski Resort",
   "region": "Hebei, China",
   "tz": "Asia/Shanghai",
   "lat": 40.82929,
@@ -17251,7 +17336,7 @@
   "trails": 9,
   "lifts": 4,
   "zones": false,
-  "bytes": 231221,
+  "bytes": 231244,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17371,7 +17456,7 @@
  },
  {
   "id": "resort-leningrad",
-  "name": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430",
+  "name": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430, Zolotaya Dolina",
   "region": "Leningrad, RU",
   "tz": "Europe/Moscow",
   "lat": 60.52416,
@@ -17383,7 +17468,7 @@
   "trails": 7,
   "lifts": 13,
   "zones": true,
-  "bytes": 221957,
+  "bytes": 221974,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17437,7 +17522,7 @@
  },
  {
   "id": "resort-murmansk",
-  "name": "\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0412\u0443\u0434\u044a\u044f\u0432\u0440",
+  "name": "\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0412\u0443\u0434\u044a\u044f\u0432\u0440, Bolshoy Vudyavr",
   "region": "Murmansk, RU",
   "tz": "Europe/Moscow",
   "lat": 67.60822,
@@ -17449,7 +17534,7 @@
   "trails": 27,
   "lifts": 11,
   "zones": true,
-  "bytes": 536317,
+  "bytes": 536334,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17613,7 +17698,7 @@
  },
  {
   "id": "resort-xinjiang-uyghur-6230ab",
-  "name": "\u79be\u6728\uff08\u5409\u514b\u666e\u6797\uff09\u56fd\u9645\u6ed1\u96ea\u5ea6\u5047\u533a",
+  "name": "\u79be\u6728\uff08\u5409\u514b\u666e\u6797\uff09\u56fd\u9645\u6ed1\u96ea\u5ea6\u5047\u533a, Hemu Jikepulin Ski Resort",
   "region": "Xinjiang Uyghur, China",
   "tz": "Asia/Urumqi",
   "lat": 48.62961,
@@ -17625,7 +17710,7 @@
   "trails": 55,
   "lifts": 10,
   "zones": false,
-  "bytes": 881154,
+  "bytes": 881181,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -19083,7 +19168,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -22295,6 +22380,28 @@
   ]
  },
  {
+  "id": "tegelbergbahn",
+  "name": "Tegelbergbahn",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.55962,
+  "lon": 10.77898,
+  "baseLat": 47.56819,
+  "baseLon": 10.75622,
+  "top": 1715,
+  "base": 825,
+  "trails": 4,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 275685,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2982,
+   2338
+  ]
+ },
+ {
   "id": "telgart",
   "name": "Ski Telg\u00e1rt",
   "region": "Banska Bystrica, Slovakia",
@@ -23147,6 +23254,27 @@
   ]
  },
  {
+  "id": "val-d-allos-le-seignus",
+  "name": "Val d'Allos - Le Seignus",
+  "region": "Alpes-de-Haute-Provence, France",
+  "tz": "Europe/Paris",
+  "lat": 44.21637,
+  "lon": 6.59826,
+  "baseLat": 44.24133,
+  "baseLon": 6.61525,
+  "top": 2413,
+  "base": 1515,
+  "trails": 19,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 548543,
+  "checked": false,
+  "ext": [
+   3472,
+   3850
+  ]
+ },
+ {
   "id": "val-gardena-groden-gherdeina",
   "name": "Val Gardena",
   "region": "Bolzano/Bozen, Italy",
@@ -23849,7 +23977,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

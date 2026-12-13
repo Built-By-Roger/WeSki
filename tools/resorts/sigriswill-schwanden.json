@@ -1,0 +1,43 @@
+{
+ "id": "sigriswill-schwanden",
+ "name": "Sigriswill-Schwanden",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9196556",
+ "include_ways": [
+  35784427,
+  35784428,
+  108201909
+ ],
+ "osm_bbox": [
+  7.7272,
+  46.7218,
+  7.7566,
+  46.7386
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "e410120f5240ca332675de666e3f19f08bdc04a5",
+  "cc": "CH",
+  "runs": 12,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "17801",
+  "web": "https://ski-schwanden-sigriswil.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Skilift Wilerallmi"
+ ],
+ "isolated_notes": {
+  "Skilift Wilerallmi": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 dead-end runs; lifts not joined to the rest of the map (isolated by rule): "
+}

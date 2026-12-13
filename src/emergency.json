@@ -735,6 +735,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "alpine-valley-ohio": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "alpine-valley-wisconsin": {
    "country": "US",
    "checked": "2026-12-13"
@@ -874,6 +878,10 @@
   },
   "asarigawa-onsen": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "ascou": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "aspen-highlands": {
@@ -3228,6 +3236,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "mijanes-donezan": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "milzkalns": {
    "country": "LV",
    "checked": "2026-12-13"
@@ -3717,6 +3729,10 @@
   },
   "numajiri": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "nybroberget": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "obergurgl-hochgurgl": {
@@ -5207,6 +5223,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "tegelbergbahn": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "telgart": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -5384,6 +5404,10 @@
    "checked": "2026-11-23"
   },
   "val-cenis": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "val-d-allos-le-seignus": {
    "country": "FR",
    "checked": "2026-12-13"
   },
