@@ -1,0 +1,43 @@
+# Opens the Forecast on the live site once a week as a visitor would, with the real weather services behind it, and keeps
+# the pictures (tests/acceptance/acceptance.mjs, docs/FORECAST.md). "Run workflow" does the same for the test site.
+# This is a warning light, not a gate: it never blocks a pull request or a release. It reads the site like any visitor:
+# no secrets, no sign-in.
+name: Forecast acceptance
+
+on:
+  schedule:
+    # every Monday at 08:00 UTC
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Which site to open
+        type: choice
+        options: [live, test]
+        default: live
+
+permissions:
+  contents: read
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE: ${{ inputs.site == 'test' && 'https://skiwithme-preview.cjmcg10.workers.dev' || 'https://skiwithme.builtbyroger.app' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/acceptance/acceptance.mjs "$SITE"
+      - name: Keep the pictures and the report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: forecast-acceptance
+          path: smoke-output/acceptance/
+          if-no-files-found: ignore
