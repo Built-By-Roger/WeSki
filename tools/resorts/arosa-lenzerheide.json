@@ -84,5 +84,9 @@
  ],
  "isolated_notes": {
   "Fastatsch": "rule: not joined to the rest of the lifts on the map"
+ },
+ "rename": {
+  "Heimfahrtpiste Robinson": "Heimfahrtspiste Robinson",
+  "Cumascheals blau": "Chumscheals blau"
  }
 }

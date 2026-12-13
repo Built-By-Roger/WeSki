@@ -5,7 +5,7 @@
  "dead_end": {
   "Bossi Hang": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
   "(unnamed run 290)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Heimfahrtpiste Robinson": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Heimfahrtspiste Robinson": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
  },
  "outside_core": {},
  "lift_end": {},
