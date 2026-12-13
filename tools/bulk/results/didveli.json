@@ -1,6 +1,21 @@
 {
  "id": "didveli",
- "seconds": 1,
- "failed": "build_data.py failed:\nDEM has holes inside the resort bounds: 61744 cells (100.00%), E 376208..379372, N 4616374..4620168 (needed E 376201..379379, N 4616367..4620175)",
+ "reachable": [
+  23,
+  24
+ ],
+ "auto_joins": 2,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "90m": 100.0
+ },
+ "notes": [],
+ "seconds": 27,
+ "failed": null,
  "built": "2026-12-13"
 }
