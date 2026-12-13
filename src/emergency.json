@@ -1938,6 +1938,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "gerlitzen-alpe": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "geto-kogen": {
    "country": "JP",
    "checked": "2026-11-23"
@@ -2387,6 +2391,10 @@
    "country": "SK",
    "checked": "2026-12-13"
   },
+  "jaunpass": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "javorinka": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -2636,6 +2644,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "la-berra": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "la-clusaz": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -2802,6 +2814,10 @@
   },
   "les-marecottes": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "les-monts-d-olmes": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "les-orres": {
@@ -4193,6 +4209,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "schwarzenlifte-eschach": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "schwarzsee": {
    "country": "CH",
    "checked": "2026-12-13"
@@ -4200,6 +4220,10 @@
   "schweitzer-mountain": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "scopello-alpe-di-mera": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "scuol-motta-naluns": {
    "country": "CH",
@@ -5116,6 +5140,10 @@
    "checked": "2026-12-13"
   },
   "veterans-memorial": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "victor-constant": {
    "country": "US",
    "checked": "2026-12-13"
   },

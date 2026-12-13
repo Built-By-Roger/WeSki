@@ -1469,6 +1469,11 @@
   "runs": 14,
   "lifts": 9
  },
+ "gerlitzen-alpe": {
+  "made": "2026-12-13",
+  "runs": 46,
+  "lifts": 20
+ },
  "geto-kogen": {
   "made": "2026-11-25",
   "runs": 13,
@@ -1989,6 +1994,11 @@
   "runs": 42,
   "lifts": 25
  },
+ "jaunpass": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
+ },
  "javorinka": {
   "made": "2026-12-13",
   "runs": 0,
@@ -2274,6 +2284,11 @@
   "runs": 34,
   "lifts": 14
  },
+ "la-berra": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
+ },
  "la-clusaz": {
   "made": "2026-12-13",
   "runs": 78,
@@ -2463,6 +2478,11 @@
   "made": "2026-12-13",
   "runs": 8,
   "lifts": 4
+ },
+ "les-monts-d-olmes": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 12
  },
  "les-orres": {
   "made": "2026-12-13",
@@ -4029,6 +4049,11 @@
   "runs": 36,
   "lifts": 8
  },
+ "schwarzenlifte-eschach": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 14
+ },
  "schwarzsee": {
   "made": "2026-12-13",
   "runs": 10,
@@ -4038,6 +4063,11 @@
   "made": "2026-11-25",
   "runs": 92,
   "lifts": 10
+ },
+ "scopello-alpe-di-mera": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 5
  },
  "scuol-motta-naluns": {
   "made": "2026-12-13",
@@ -5058,6 +5088,11 @@
   "made": "2026-12-13",
   "runs": 19,
   "lifts": 3
+ },
+ "victor-constant": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 2
  },
  "visperterminen": {
   "made": "2026-12-13",

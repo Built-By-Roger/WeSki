@@ -1,0 +1,49 @@
+{
+ "id": "schwarzenlifte-eschach",
+ "name": "Schwärzenlifte Eschach",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "way/1578153773",
+ "include_ways": [
+  24691560,
+  24691561,
+  552921864,
+  552921865,
+  552921866,
+  552921867,
+  552921868,
+  901667759,
+  901667760,
+  1469514888,
+  1469514889,
+  1469514890,
+  1469514891,
+  1585622814
+ ],
+ "osm_bbox": [
+  10.1893,
+  47.7036,
+  10.2031,
+  47.7128
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "08ea9ff83bb5eb1c0b7360be711d014531fe61d0",
+  "cc": "DE",
+  "runs": 15,
+  "lifts": 14,
+  "rated": 1.0,
+  "skimap": "14477",
+  "web": "https://www.schwaerzenlifte.de/"
+ },
+ "area_name": "Schwärzenlifte Eschach",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

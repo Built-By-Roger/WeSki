@@ -1,0 +1,50 @@
+{
+ "id": "montclar",
+ "name": "Montclar",
+ "region": "Alpes-de-Haute-Provence, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/547665070",
+ "include_ways": [
+  135350761,
+  135350763,
+  135350764,
+  135350766,
+  135350767,
+  229231340,
+  279667297,
+  1012155570
+ ],
+ "osm_bbox": [
+  6.3474,
+  44.3898,
+  6.4137,
+  44.4141
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "3939037c0a139e51388b6e7c1c3e8e986ced4829",
+  "cc": "FR",
+  "runs": 42,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "665",
+  "web": "https://www.montclar.com"
+ },
+ "area_name": "Montclar",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Dormillouse"
+ ],
+ "isolated_notes": {
+  "Dormillouse": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): "
+}

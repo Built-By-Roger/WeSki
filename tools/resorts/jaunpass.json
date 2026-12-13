@@ -1,0 +1,35 @@
+{
+ "id": "jaunpass",
+ "name": "Jaunpass",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9356119",
+ "include_ways": [
+  208370459,
+  208370460
+ ],
+ "osm_bbox": [
+  7.3338,
+  46.5899,
+  7.3536,
+  46.6013
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "37c497392c43bcd2ddd57b50c81eac60ee83385e",
+  "cc": "CH",
+  "runs": 9,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "4187",
+  "web": "https://www.sportbahnen-jaunpass.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
