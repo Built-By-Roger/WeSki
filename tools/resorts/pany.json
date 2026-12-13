@@ -1,0 +1,35 @@
+{
+ "id": "pany",
+ "name": "Pany",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9052150",
+ "include_ways": [
+  257650397
+ ],
+ "osm_bbox": [
+  9.7432,
+  46.9225,
+  9.7769,
+  46.9459
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "2ef818a7d8f37c424a7cc57924443ec3acfab0f8",
+  "cc": "CH",
+  "runs": 6,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": "17999",
+  "web": "https://www.skiliftpany.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

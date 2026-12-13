@@ -1,0 +1,41 @@
+{
+ "id": "kubasok",
+ "name": "Kubašok",
+ "region": "Presov, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/1273470939",
+ "include_ways": [
+  827582113,
+  827582114,
+  827582115,
+  827582116,
+  827582117
+ ],
+ "osm_bbox": [
+  20.2406,
+  48.9758,
+  20.2533,
+  48.9869
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "3f33d4e7a8c14759d807d78f2710988848f01600",
+  "cc": "SK",
+  "runs": 9,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "14269",
+  "web": "https://kubasok.sk/"
+ },
+ "area_name": "Kubašok",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

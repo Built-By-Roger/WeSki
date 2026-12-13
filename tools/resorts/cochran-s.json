@@ -1,0 +1,31 @@
+{
+ "id": "cochran-s",
+ "name": "Cochran's",
+ "region": "Vermont, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/492412302",
+ "include_ways": [
+  242648881,
+  242648882,
+  759655562
+ ],
+ "osm_bbox": [
+  -72.9874,
+  44.3866,
+  -72.9762,
+  44.3994
+ ],
+ "openskimap": {
+  "id": "a831062068f3e8869567b4e0bd0393ac431c8c46",
+  "cc": "US",
+  "runs": 8,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "207",
+  "web": "https://cochranskiarea.com/"
+ },
+ "area_name": "Cochran's Ski Area",
+ "area_buffer": 300,
+ "hold": "build stopped: no map"
+}
