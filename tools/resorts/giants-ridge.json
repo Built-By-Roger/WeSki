@@ -1,0 +1,47 @@
+{
+ "id": "giants-ridge",
+ "name": "Giants Ridge",
+ "region": "Minnesota, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/1314867881",
+ "include_ways": [
+  148220933,
+  148221714,
+  148221716,
+  148221719,
+  148221724,
+  256872418,
+  1202057831,
+  1202110117,
+  1587144195
+ ],
+ "osm_bbox": [
+  -92.3388,
+  47.542,
+  -92.2893,
+  47.6005
+ ],
+ "openskimap": {
+  "id": "d34550723433e7a5960a8c0c70717987b13f5368",
+  "cc": "US",
+  "runs": 37,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "388",
+  "web": "https://www.giantsridge.com/"
+ },
+ "area_name": "Giants Ridge Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Snow Tubing Lift"
+ ],
+ "isolated_notes": {
+  "Snow Tubing Lift": "rule: tubing or sledding lift"
+ }
+}

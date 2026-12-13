@@ -288,7 +288,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1496,6 +1496,27 @@
   ]
  },
  {
+  "id": "christmas-mountain",
+  "name": "Christmas Mountain",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 43.60608,
+  "lon": -89.86189,
+  "baseLat": 43.60877,
+  "baseLon": -89.85979,
+  "top": 370,
+  "base": 312,
+  "trails": 12,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 143051,
+  "checked": false,
+  "ext": [
+   1400,
+   1218
+  ]
+ },
+ {
   "id": "cooper",
   "name": "Ski Cooper",
   "region": "Colorado, USA",
@@ -1893,6 +1914,27 @@
   "ext": [
    2506,
    2548
+  ]
+ },
+ {
+  "id": "giants-ridge",
+  "name": "Giants Ridge",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 47.57302,
+  "lon": -92.31065,
+  "baseLat": 47.5764,
+  "baseLon": -92.30378,
+  "top": 562,
+  "base": 431,
+  "trails": 35,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 247028,
+  "checked": false,
+  "ext": [
+   1862,
+   1778
   ]
  },
  {
@@ -3079,6 +3121,28 @@
   ]
  },
  {
+  "id": "medicine-lodge",
+  "name": "Medicine Lodge",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 52.45167,
+  "lon": -114.26052,
+  "baseLat": 52.45511,
+  "baseLon": -114.25793,
+  "top": 1112,
+  "base": 1006,
+  "trails": 12,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 137621,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1568,
+   1456
+  ]
+ },
+ {
   "id": "mission-ridge",
   "name": "Mission Ridge",
   "region": "Washington, USA",
@@ -3415,6 +3479,27 @@
   ]
  },
  {
+  "id": "mount-gull",
+  "name": "Mount Ski Gull",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 46.44373,
+  "lon": -94.37839,
+  "baseLat": 46.44615,
+  "baseLon": -94.37925,
+  "top": 442,
+  "base": 383,
+  "trails": 10,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 142042,
+  "checked": false,
+  "ext": [
+   1456,
+   1344
+  ]
+ },
+ {
   "id": "mount-kato",
   "name": "Mount Kato",
   "region": "Minnesota, USA",
@@ -3689,6 +3774,28 @@
   ]
  },
  {
+  "id": "mt-baldy-family",
+  "name": "Mt. Baldy Family",
+  "region": "British Columbia, Canada",
+  "tz": "America/Vancouver",
+  "lat": 49.16249,
+  "lon": -119.24868,
+  "baseLat": 49.15344,
+  "baseLon": -119.23601,
+  "top": 2118,
+  "base": 1731,
+  "trails": 41,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 454341,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3528,
+   2884
+  ]
+ },
+ {
   "id": "mt-brighton",
   "name": "Mt. Brighton",
   "region": "Michigan, USA",
@@ -3899,6 +4006,27 @@
   "ext": [
    5586,
    6216
+  ]
+ },
+ {
+  "id": "nordic-mountain",
+  "name": "Nordic Mountain",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 44.11849,
+  "lon": -89.18364,
+  "baseLat": 44.12104,
+  "baseLon": -89.18148,
+  "top": 344,
+  "base": 286,
+  "trails": 14,
+  "lifts": 7,
+  "zones": true,
+  "bytes": 171068,
+  "checked": false,
+  "ext": [
+   1666,
+   1400
   ]
  },
  {
@@ -4344,6 +4472,27 @@
   ]
  },
  {
+  "id": "red-lodge-mountain",
+  "name": "Red Lodge Mountain",
+  "region": "Montana, USA",
+  "tz": "America/Denver",
+  "lat": 45.18015,
+  "lon": -109.35601,
+  "baseLat": 45.20125,
+  "baseLon": -109.35602,
+  "top": 2857,
+  "base": 2160,
+  "trails": 57,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 623503,
+  "checked": false,
+  "ext": [
+   4144,
+   3500
+  ]
+ },
+ {
   "id": "red-mountain",
   "name": "Red Mountain",
   "region": "British Columbia, Canada",
@@ -4785,6 +4934,27 @@
   "ext": [
    3556,
    4480
+  ]
+ },
+ {
+  "id": "snow-creek",
+  "name": "Snow Creek",
+  "region": "Missouri, USA",
+  "tz": "America/Chicago",
+  "lat": 39.46367,
+  "lon": -94.96793,
+  "baseLat": 39.46656,
+  "baseLon": -94.97078,
+  "top": 330,
+  "base": 252,
+  "trails": 12,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 129478,
+  "checked": false,
+  "ext": [
+   1330,
+   1344
   ]
  },
  {
@@ -5945,6 +6115,27 @@
   "ext": [
    4256,
    4746
+  ]
+ },
+ {
+  "id": "whitecap-mountain",
+  "name": "Whitecap Mountain",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 46.40503,
+  "lon": -90.40566,
+  "baseLat": 46.40864,
+  "baseLon": -90.39585,
+  "top": 542,
+  "base": 442,
+  "trails": 47,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 330613,
+  "checked": false,
+  "ext": [
+   2100,
+   2212
   ]
  },
  {

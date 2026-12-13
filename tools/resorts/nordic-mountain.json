@@ -1,0 +1,45 @@
+{
+ "id": "nordic-mountain",
+ "name": "Nordic Mountain",
+ "region": "Wisconsin, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/734699864",
+ "include_ways": [
+  256897932,
+  256897933,
+  256897934,
+  256897935,
+  256897936,
+  256897937,
+  736284374
+ ],
+ "osm_bbox": [
+  -89.1915,
+  44.1147,
+  -89.1733,
+  44.1259
+ ],
+ "openskimap": {
+  "id": "9c2b06be97c298fc9532c5372a123f8892325473",
+  "cc": "US",
+  "runs": 22,
+  "lifts": 7,
+  "rated": 0.955,
+  "skimap": "157",
+  "web": "https://www.nordicmountain.com/"
+ },
+ "area_name": "Nordic Mountain",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tubing Lift"
+ ],
+ "isolated_notes": {
+  "Tubing Lift": "rule: tubing or sledding lift"
+ }
+}

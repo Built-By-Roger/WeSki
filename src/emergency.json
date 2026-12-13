@@ -468,6 +468,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "christmas-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "cooper": {
    "country": "US",
    "checked": "2026-12-13"
@@ -576,6 +580,10 @@
   "geto-kogen": {
    "country": "JP",
    "checked": "2026-11-23"
+  },
+  "giants-ridge": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "gore-mountain": {
    "country": "US",
@@ -895,6 +903,10 @@
    "source": "https://www.massresort.com/play/safety-message/ski-patrol/",
    "checked": "2026-11-24"
   },
+  "medicine-lodge": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mission-ridge": {
    "country": "US",
    "checked": "2026-11-24"
@@ -972,6 +984,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "mount-gull": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "mount-kato": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1041,6 +1057,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "mt-baldy-family": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mt-brighton": {
    "country": "US",
    "phone": "810-229-4046",
@@ -1097,6 +1117,10 @@
   "niseko-united": {
    "country": "JP",
    "checked": "2026-11-24"
+  },
+  "nordic-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "nordic-valley-wolf-mountain": {
    "country": "US",
@@ -1235,6 +1259,10 @@
    "source": "https://www.raggedmountainresort.com/winter-sports-safety-act/",
    "checked": "2026-11-23"
   },
+  "red-lodge-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "red-mountain": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -1345,6 +1373,10 @@
    "hours": "8 am to 4:30 pm",
    "source": "https://smuggs.com/wp-content/uploads/2024/11/trailmap_2425.pdf",
    "checked": "2026-11-23"
+  },
+  "snow-creek": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "snow-king-mountain": {
    "country": "US",
@@ -1663,6 +1695,10 @@
    "checked": "2026-11-23"
   },
   "white-pass": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "whitecap-mountain": {
    "country": "US",
    "checked": "2026-12-13"
   },

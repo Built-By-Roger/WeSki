@@ -1,0 +1,49 @@
+{
+ "id": "discovery",
+ "name": "Discovery",
+ "region": "Montana, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "way/1263735248",
+ "include_ways": [
+  5562941,
+  257008371,
+  257008372,
+  257008373,
+  257008374,
+  257009997,
+  257009998,
+  257009999
+ ],
+ "osm_bbox": [
+  -113.2888,
+  46.2442,
+  -113.2142,
+  46.2856
+ ],
+ "openskimap": {
+  "id": "c2aa4bc4a3f18ed27833da4df260df5a40ecfb03",
+  "cc": "US",
+  "runs": 68,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "366",
+  "web": "https://www.skidiscovery.com/"
+ },
+ "area_name": "Discovery Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Granite",
+  "Silver Chief"
+ ],
+ "isolated_notes": {
+  "Granite": "rule: not joined to the rest of the lifts on the map",
+  "Silver Chief": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Silver Chief, Granite"
+}

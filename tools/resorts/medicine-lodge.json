@@ -1,0 +1,40 @@
+{
+ "id": "medicine-lodge",
+ "name": "Medicine Lodge",
+ "region": "Alberta, Canada",
+ "tz": "America/Edmonton",
+ "auto": true,
+ "area_osm": "way/1320939665",
+ "include_ways": [
+  971525487,
+  971525493,
+  971525496,
+  971525503
+ ],
+ "osm_bbox": [
+  -114.2691,
+  52.4479,
+  -114.2499,
+  52.4592
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "02b1a95fab05dca634975ff224ba0eb1916a5837",
+  "cc": "CA",
+  "runs": 17,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "2176",
+  "web": "https://www.medicinelodgeskihill.com/"
+ },
+ "area_name": "Medicine Lodge Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 0.0,
+  "30m": 100.0
+ }
+}

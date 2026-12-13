@@ -354,6 +354,11 @@
   "runs": 44,
   "lifts": 11
  },
+ "christmas-mountain": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 2
+ },
  "cooper": {
   "made": "2026-12-13",
   "runs": 62,
@@ -448,6 +453,11 @@
   "made": "2026-11-25",
   "runs": 13,
   "lifts": 5
+ },
+ "giants-ridge": {
+  "made": "2026-12-13",
+  "runs": 35,
+  "lifts": 9
  },
  "gore-mountain": {
   "made": "2026-11-25",
@@ -729,6 +739,11 @@
   "runs": 21,
   "lifts": 9
  },
+ "medicine-lodge": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 4
+ },
  "mission-ridge": {
   "made": "2026-11-25",
   "runs": 59,
@@ -809,6 +824,11 @@
   "runs": 52,
   "lifts": 6
  },
+ "mount-gull": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 5
+ },
  "mount-kato": {
   "made": "2026-12-13",
   "runs": 19,
@@ -874,6 +894,11 @@
   "runs": 27,
   "lifts": 4
  },
+ "mt-baldy-family": {
+  "made": "2026-12-13",
+  "runs": 41,
+  "lifts": 3
+ },
  "mt-brighton": {
   "made": "2026-11-25",
   "runs": 21,
@@ -923,6 +948,11 @@
   "made": "2026-11-25",
   "runs": 77,
   "lifts": 29
+ },
+ "nordic-mountain": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 7
  },
  "nordic-valley-wolf-mountain": {
   "made": "2026-12-13",
@@ -1029,6 +1059,11 @@
   "runs": 56,
   "lifts": 5
  },
+ "red-lodge-mountain": {
+  "made": "2026-12-13",
+  "runs": 57,
+  "lifts": 7
+ },
  "red-mountain": {
   "made": "2026-11-25",
   "runs": 103,
@@ -1133,6 +1168,11 @@
   "made": "2026-11-25",
   "runs": 83,
   "lifts": 9
+ },
+ "snow-creek": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 6
  },
  "snow-king-mountain": {
   "made": "2026-12-13",
@@ -1408,6 +1448,11 @@
   "made": "2026-12-13",
   "runs": 68,
   "lifts": 8
+ },
+ "whitecap-mountain": {
+  "made": "2026-12-13",
+  "runs": 47,
+  "lifts": 6
  },
  "whiteface": {
   "made": "2026-11-25",
