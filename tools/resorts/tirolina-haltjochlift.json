@@ -1,0 +1,36 @@
+{
+ "id": "tirolina-haltjochlift",
+ "name": "Tirolina - Haltjochlift",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/14292844",
+ "include_ways": [
+  452368842,
+  452369440
+ ],
+ "osm_bbox": [
+  12.0614,
+  47.5747,
+  12.0712,
+  47.5861
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "6cf06dd44411dacb87d18fda0fcfef18f38dc2aa",
+  "cc": "AT",
+  "runs": 7,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "15204",
+  "web": "https://www.tirolina.at/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}
