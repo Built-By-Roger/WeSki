@@ -199,6 +199,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "beaver-valley": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "beech-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -619,6 +623,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "kissing-bridge": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "kitzski": {
    "country": "AT",
    "checked": "2026-11-24"
@@ -746,6 +754,10 @@
   "monarch-mountain": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "mont-gabriel": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "mont-orford": {
    "country": "CA",
@@ -907,6 +919,14 @@
    "source": "https://www.okemo.com/the-mountain/about-the-mountain/mountain-safety.aspx",
    "checked": "2026-11-23"
   },
+  "otis-ridge": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "owl-s-head": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "pajarito-mountain": {
    "country": "US",
    "phone": "(505) 662-1991",
@@ -1043,6 +1063,10 @@
   "santa-fe-santa-fe-q38555": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "saskadena-six": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "schweitzer-mountain": {
    "country": "US",
@@ -1262,6 +1286,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "thunder-ridge": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "tignes-val-disere": {
    "country": "FR",
    "phone": "+33 4 79 06 02 10",
@@ -1305,6 +1333,14 @@
    "label": "Val Thorens piste service",
    "source": "https://www.valthorens.com/en/ski/securite-secours/",
    "checked": "2026-11-23"
+  },
+  "vallee-bleue": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "veterans-memorial": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "wachusett": {
    "country": "US",

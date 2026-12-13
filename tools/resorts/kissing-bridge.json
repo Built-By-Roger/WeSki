@@ -1,0 +1,46 @@
+{
+ "id": "kissing-bridge",
+ "name": "Kissing Bridge",
+ "region": "New York, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1026091819",
+ "include_ways": [
+  256594535,
+  256596318,
+  256596319,
+  256596321,
+  256596322,
+  256596323,
+  256596324,
+  1026090906
+ ],
+ "osm_bbox": [
+  -78.6702,
+  42.5877,
+  -78.6471,
+  42.6118
+ ],
+ "openskimap": {
+  "id": "e73bf437e9de8843a1f6ffa585ccd3a2157c98d5",
+  "cc": "US",
+  "runs": 35,
+  "lifts": 8,
+  "rated": 0.971,
+  "skimap": "292",
+  "web": "https://www.kissingbridge.com/"
+ },
+ "area_name": "Kissing Bridge",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Rope Tow 1"
+ ],
+ "isolated_notes": {
+  "Rope Tow 1": "rule: not joined to the rest of the lifts on the map"
+ }
+}
