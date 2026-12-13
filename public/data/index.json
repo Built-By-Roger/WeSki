@@ -692,7 +692,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1097,7 +1097,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1882,7 +1882,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2496,7 +2496,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2517,7 +2517,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3869,6 +3869,28 @@
   ]
  },
  {
+  "id": "dolni-morava-sport-relax",
+  "name": "Doln\u00ed Morava sport & relax resort",
+  "region": "Pardubice, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.15433,
+  "lon": 16.83799,
+  "baseLat": 50.14336,
+  "baseLon": 16.80881,
+  "top": 1230,
+  "base": 667,
+  "trails": 8,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 368301,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3038,
+   2408
+  ]
+ },
+ {
   "id": "dombay",
   "name": "\u0414\u043e\u043c\u0431\u0430\u0439, Dombay",
   "region": "Karachay-Cherkess, RU",
@@ -4973,7 +4995,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -5123,7 +5145,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -5358,7 +5380,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -5682,6 +5704,28 @@
   "ext": [
    1596,
    1694
+  ]
+ },
+ {
+  "id": "hovden-alpinsenter",
+  "name": "Hovden Alpinsenter",
+  "region": "Agder, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 59.57984,
+  "lon": 7.33107,
+  "baseLat": 59.57058,
+  "baseLon": 7.30202,
+  "top": 1182,
+  "base": 764,
+  "trails": 26,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 504496,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3864,
+   3080
   ]
  },
  {
@@ -6132,6 +6176,27 @@
   "ext": [
    3402,
    3108
+  ]
+ },
+ {
+  "id": "jeunesse-kurikoma",
+  "name": "\u30b8\u30e5\u30cd\u30b9\u6817\u99d2\u30b9\u30ad\u30fc\u5834, Jeunesse Kurikoma",
+  "region": "Akita Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 39.15558,
+  "lon": 140.74276,
+  "baseLat": 39.1617,
+  "baseLon": 140.7296,
+  "top": 770,
+  "base": 390,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 204654,
+  "checked": false,
+  "ext": [
+   2632,
+   2016
   ]
  },
  {
@@ -6842,6 +6907,28 @@
   "ext": [
    9700,
    12160
+  ]
+ },
+ {
+  "id": "kubinska-hola",
+  "name": "Kub\u00ednsk\u00e1 hola",
+  "region": "Zilina, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.27154,
+  "lon": 19.24987,
+  "baseLat": 49.25094,
+  "baseLon": 19.26643,
+  "top": 1391,
+  "base": 745,
+  "trails": 7,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 373564,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2380,
+   3346
   ]
  },
  {
@@ -8667,7 +8754,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -10863,7 +10950,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -11946,6 +12033,27 @@
   ]
  },
  {
+  "id": "sanlaiva",
+  "name": "\u30b5\u30f3\u30e9\u30a4\u30d0\u30b9\u30ad\u30fc\u5834, Sanlaiva",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 42.52236,
+  "lon": 141.09036,
+  "baseLat": 42.52264,
+  "baseLon": 141.10408,
+  "top": 720,
+  "base": 356,
+  "trails": 8,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 162456,
+  "checked": false,
+  "ext": [
+   2072,
+   1414
+  ]
+ },
+ {
   "id": "santa-fe-santa-fe-q38555",
   "name": "Ski Santa Fe, Santa Fe, Q38555",
   "region": "New Mexico, USA",
@@ -12322,7 +12430,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -12780,6 +12888,28 @@
   ]
  },
  {
+  "id": "skeikampen",
+  "name": "Skeikampen",
+  "region": "Innlandet, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 61.35051,
+  "lon": 10.08723,
+  "baseLat": 61.33881,
+  "baseLon": 10.08547,
+  "top": 1115,
+  "base": 784,
+  "trails": 0,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 457071,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2730,
+   3626
+  ]
+ },
+ {
   "id": "ski-sundown",
   "name": "Ski Sundown",
   "region": "Connecticut, USA",
@@ -12798,6 +12928,28 @@
   "ext": [
    1862,
    1428
+  ]
+ },
+ {
+  "id": "skiareal-benecko",
+  "name": "Skiare\u00e1l Benecko",
+  "region": "Liberec, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.66403,
+  "lon": 15.55546,
+  "baseLat": 50.65794,
+  "baseLon": 15.548,
+  "top": 854,
+  "base": 668,
+  "trails": 13,
+  "lifts": 13,
+  "zones": true,
+  "bytes": 291461,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1974,
+   2352
   ]
  },
  {
@@ -12930,6 +13082,28 @@
   "ext": [
    1974,
    1638
+  ]
+ },
+ {
+  "id": "skimore-oslo",
+  "name": "Skimore Oslo",
+  "region": "Oslo, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 59.98951,
+  "lon": 10.66865,
+  "baseLat": 59.99001,
+  "baseLon": 10.63193,
+  "top": 530,
+  "base": 152,
+  "trails": 16,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 414430,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3080,
+   2072
   ]
  },
  {
@@ -15436,7 +15610,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

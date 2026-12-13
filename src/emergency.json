@@ -1482,6 +1482,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "dolni-morava-sport-relax": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "dombay": {
    "country": "RU",
    "checked": "2026-12-13"
@@ -1851,6 +1855,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "hovden-alpinsenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "howelson-hill": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1950,6 +1958,10 @@
    "label": "Jay Peak Ski Patrol",
    "source": "https://jaypeakresort.com/resort/contact",
    "checked": "2026-11-23"
+  },
+  "jeunesse-kurikoma": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "jiigatake-snow": {
    "country": "JP",
@@ -2098,6 +2110,10 @@
   },
   "kronplatz-plan-de-corones-kronplatz-plan": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "kubinska-hola": {
+   "country": "SK",
    "checked": "2026-12-13"
   },
   "kusatsu-onsen": {
@@ -3209,6 +3225,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "sanlaiva": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "santa-fe-santa-fe-q38555": {
    "country": "US",
    "checked": "2026-11-23"
@@ -3374,9 +3394,17 @@
    "country": "PL",
    "checked": "2026-12-13"
   },
+  "skeikampen": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "ski-sundown": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "skiareal-benecko": {
+   "country": "CZ",
+   "checked": "2026-12-13"
   },
   "skiareal-horni-domky-lysa-hora": {
    "country": "CZ",
@@ -3400,6 +3428,10 @@
   },
   "skiarena-karlov": {
    "country": "CZ",
+   "checked": "2026-12-13"
+  },
+  "skimore-oslo": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "skiwelt": {

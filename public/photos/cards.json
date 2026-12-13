@@ -909,6 +909,11 @@
   "runs": 67,
   "lifts": 11
  },
+ "dolni-morava-sport-relax": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 10
+ },
  "dombay": {
   "made": "2026-12-13",
   "runs": 12,
@@ -1334,6 +1339,11 @@
   "runs": 25,
   "lifts": 7
  },
+ "hovden-alpinsenter": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 9
+ },
  "howelson-hill": {
   "made": "2026-12-13",
   "runs": 14,
@@ -1438,6 +1448,11 @@
   "made": "2026-11-25",
   "runs": 91,
   "lifts": 9
+ },
+ "jeunesse-kurikoma": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
  },
  "jiigatake-snow": {
   "made": "2026-12-13",
@@ -1603,6 +1618,11 @@
   "made": "2026-12-13",
   "runs": 50,
   "lifts": 27
+ },
+ "kubinska-hola": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 9
  },
  "kusatsu-onsen": {
   "made": "2026-12-13",
@@ -2799,6 +2819,11 @@
   "runs": 62,
   "lifts": 5
  },
+ "sanlaiva": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 3
+ },
  "santa-fe-santa-fe-q38555": {
   "made": "2026-11-25",
   "runs": 79,
@@ -2994,10 +3019,20 @@
   "runs": 0,
   "lifts": 7
  },
+ "skeikampen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 11
+ },
  "ski-sundown": {
   "made": "2026-11-25",
   "runs": 17,
   "lifts": 5
+ },
+ "skiareal-benecko": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 13
  },
  "skiareal-horni-domky-lysa-hora": {
   "made": "2026-12-13",
@@ -3028,6 +3063,11 @@
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 7
+ },
+ "skimore-oslo": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 11
  },
  "skiwelt": {
   "made": "2026-11-25",

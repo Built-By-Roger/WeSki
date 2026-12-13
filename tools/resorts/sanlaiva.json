@@ -1,0 +1,38 @@
+{
+ "id": "sanlaiva",
+ "name": "サンライバスキー場, Sanlaiva",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1084951198",
+ "include_ways": [
+  506287023,
+  506287024,
+  506287025
+ ],
+ "osm_bbox": [
+  141.0857,
+  42.5162,
+  141.1081,
+  42.5265
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "adc52355c9c3fbf0e38840aa579f5d65f607fbf8",
+  "cc": "JP",
+  "runs": 12,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1328",
+  "web": "https://www.sanlaiva.com/"
+ },
+ "area_name": "サンライバスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
