@@ -19,6 +19,11 @@
   "runs": 37,
   "lifts": 20
  },
+ "aizu-kogen-daikura": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 6
+ },
  "aletsch-arena": {
   "made": "2026-12-13",
   "runs": 74,
@@ -98,6 +103,11 @@
   "made": "2026-12-13",
   "runs": 32,
   "lifts": 17
+ },
+ "arai-snow": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 5
  },
  "arapahoe-basin": {
   "made": "2026-11-24",
@@ -759,6 +769,11 @@
   "runs": 17,
   "lifts": 5
  },
+ "dynaland": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 5
+ },
  "eaglecrest": {
   "made": "2026-12-13",
   "runs": 39,
@@ -1109,6 +1124,11 @@
   "runs": 4,
   "lifts": 9
  },
+ "kashimayari-snow": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 5
+ },
  "kaunertaler-gletscher": {
   "made": "2026-12-13",
   "runs": 31,
@@ -1234,6 +1254,11 @@
   "runs": 17,
   "lifts": 6
  },
+ "las-lenas": {
+  "made": "2026-12-13",
+  "runs": 33,
+  "lifts": 13
+ },
  "latemar-dolomites": {
   "made": "2026-12-13",
   "runs": 53,
@@ -1298,6 +1323,11 @@
   "made": "2026-12-13",
   "runs": 132,
   "lifts": 73
+ },
+ "levin-hiihtokeskus-levi": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 27
  },
  "liberty-mountain": {
   "made": "2026-11-25",
@@ -1804,6 +1834,11 @@
   "runs": 125,
   "lifts": 21
  },
+ "okutadami-maruyama": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 5
+ },
  "oppdal-skisenter": {
   "made": "2026-12-13",
   "runs": 28,
@@ -2224,6 +2259,11 @@
   "runs": 22,
   "lifts": 4
  },
+ "skypark-kurumayama-kogen-skypark": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 5
+ },
  "smugglers-notch": {
   "made": "2026-11-25",
   "runs": 83,
@@ -2368,6 +2408,11 @@
   "made": "2026-11-25",
   "runs": 75,
   "lifts": 14
+ },
+ "stoten-i-salen": {
+  "made": "2026-12-13",
+  "runs": 55,
+  "lifts": 27
  },
  "stowe": {
   "made": "2026-11-25",
