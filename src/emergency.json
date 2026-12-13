@@ -876,6 +876,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "artesina": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "asarigawa-onsen": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -1523,6 +1527,10 @@
   },
   "cerro-catedral": {
    "country": "AR",
+   "checked": "2026-12-13"
+  },
+  "certov-javorniky": {
+   "country": "SK",
    "checked": "2026-12-13"
   },
   "chabanon": {
@@ -2405,6 +2413,10 @@
   },
   "hodaigi": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "hohenbogen": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "holiday-mountain-new-york": {
@@ -4003,6 +4015,10 @@
    "country": "FI",
    "checked": "2026-12-13"
   },
+  "peyragudes": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "pheonix-park": {
    "country": "KR",
    "checked": "2026-12-13"
@@ -4598,6 +4614,10 @@
    "checked": "2026-12-13"
   },
   "serfaus-fiss-ladis": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "serlesbahnen": {
    "country": "AT",
    "checked": "2026-12-13"
   },
@@ -5860,6 +5880,10 @@
   },
   "zillertal-arena": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "zoncolan-concolan": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "zuoz": {

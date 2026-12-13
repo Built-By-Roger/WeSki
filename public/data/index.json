@@ -1257,6 +1257,28 @@
   ]
  },
  {
+  "id": "artesina",
+  "name": "Artesina",
+  "region": "Cuneo, Italy",
+  "tz": "Europe/Rome",
+  "lat": 44.23118,
+  "lon": 7.73337,
+  "baseLat": 44.2673,
+  "baseLon": 7.73641,
+  "top": 2088,
+  "base": 805,
+  "trails": 28,
+  "lifts": 13,
+  "zones": true,
+  "bytes": 935849,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5208,
+   5670
+  ]
+ },
+ {
   "id": "asarigawa-onsen",
   "name": "\u671d\u91cc\u5ddd\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Asarigawa Onsen",
   "region": "Hokkaido Prefecture, Japan",
@@ -4246,6 +4268,28 @@
   "ext": [
    4578,
    4214
+  ]
+ },
+ {
+  "id": "certov-javorniky",
+  "name": "Ski \u010certov Javorn\u00edky",
+  "region": "Trenciansky kraj, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.27247,
+  "lon": 18.23898,
+  "baseLat": 49.27846,
+  "baseLon": 18.21919,
+  "top": 865,
+  "base": 535,
+  "trails": 7,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 237624,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2604,
+   2170
   ]
  },
  {
@@ -8689,6 +8733,28 @@
   "ext": [
    3094,
    2394
+  ]
+ },
+ {
+  "id": "hohenbogen",
+  "name": "Hohenbogen",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 49.23488,
+  "lon": 12.94382,
+  "baseLat": 49.24372,
+  "baseLon": 12.95496,
+  "top": 1047,
+  "base": 660,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 193673,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1988,
+   1988
   ]
  },
  {
@@ -16397,6 +16463,27 @@
   ]
  },
  {
+  "id": "peyragudes",
+  "name": "Peyragudes",
+  "region": "Haute-Garonne, France",
+  "tz": "Europe/Paris",
+  "lat": 42.76287,
+  "lon": 0.46147,
+  "baseLat": 42.79934,
+  "baseLon": 0.41119,
+  "top": 2359,
+  "base": 959,
+  "trails": 52,
+  "lifts": 23,
+  "zones": true,
+  "bytes": 1099547,
+  "checked": false,
+  "ext": [
+   6832,
+   5418
+  ]
+ },
+ {
   "id": "pheonix-park",
   "name": "\ud718\ub2c9\uc2a4 \ud3c9\ucc3d, Pheonix Park",
   "region": "Kangwon-Do, South Korea",
@@ -19452,6 +19539,28 @@
   "ext": [
    14146,
    10120
+  ]
+ },
+ {
+  "id": "serlesbahnen",
+  "name": "Serlesbahnen",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.14581,
+  "lon": 11.39976,
+  "baseLat": 47.16358,
+  "baseLon": 11.38006,
+  "top": 1677,
+  "base": 961,
+  "trails": 6,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 389170,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2674,
+   3206
   ]
  },
  {
@@ -25410,6 +25519,28 @@
   "ext": [
    20260,
    5700
+  ]
+ },
+ {
+  "id": "zoncolan-concolan",
+  "name": "Zoncolan, \u00c7oncolan",
+  "region": "Udine, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.49048,
+  "lon": 12.93626,
+  "baseLat": 46.52154,
+  "baseLon": 12.91984,
+  "top": 1963,
+  "base": 891,
+  "trails": 36,
+  "lifts": 16,
+  "zones": true,
+  "bytes": 717353,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3738,
+   4424
   ]
  },
  {
