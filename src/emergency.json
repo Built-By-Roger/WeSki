@@ -957,6 +957,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "bjorkliden": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "bjornrike": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -1353,6 +1357,10 @@
    "country": "NZ",
    "checked": "2026-12-13"
   },
+  "corralco": {
+   "country": "CL",
+   "checked": "2026-12-13"
+  },
   "courchevel-meribel": {
    "country": "FR",
    "phone": "+33 4 79 08 69 98",
@@ -1606,6 +1614,10 @@
    "source": "https://skimap.org/skimaps/view/36591",
    "checked": "2026-11-24"
   },
+  "gorny-vozdukh-mountain-air": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "grand-targhee": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1726,6 +1738,10 @@
    "label": "Hidden Valley Ski Patrol",
    "source": "https://skimap.org/skimaps/view/30652",
    "checked": "2026-11-24"
+  },
+  "hiihtokeskus-himosvuori": {
+   "country": "FI",
+   "checked": "2026-12-13"
   },
   "hillberg": {
    "country": "US",
@@ -2140,6 +2156,10 @@
    "source": "https://lbinfo.zendesk.com/hc/en-us/articles/24308210404379-How-can-I-contact-safety-ski-patrol",
    "checked": "2026-11-24"
   },
+  "liepkalnis-lipowka": {
+   "country": "LT",
+   "checked": "2026-12-13"
+  },
   "lindvallen": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -2421,8 +2441,16 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "mount-cheeseman": {
+   "country": "NZ",
+   "checked": "2026-12-13"
+  },
   "mount-gull": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "mount-hermon-centro-de-esqui-monte-hermo": {
+   "country": "IL",
    "checked": "2026-12-13"
   },
   "mount-hutt": {
@@ -2435,6 +2463,10 @@
   },
   "mount-lemmon-valley": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "mount-lyford-alpine": {
+   "country": "NZ",
    "checked": "2026-12-13"
   },
   "mount-peter": {
@@ -2578,6 +2610,10 @@
    "country": "KR",
    "checked": "2026-12-13"
   },
+  "muntele-mic": {
+   "country": "RO",
+   "checked": "2026-12-13"
+  },
   "myoko-suginohara": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2663,6 +2699,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "oc-bjelasnica-zoi-84": {
+   "country": "BA",
+   "checked": "2026-12-13"
+  },
   "oguna-hotaka": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2686,6 +2726,10 @@
   },
   "orcieres-merlette": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "oslo-skisenter": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "otis-ridge": {
@@ -2836,6 +2880,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "poiana-brasov": {
+   "country": "RO",
+   "checked": "2026-12-13"
+  },
   "poley-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2950,6 +2998,10 @@
   },
   "resort-hebei-aad9d1": {
    "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "resort-leningrad": {
+   "country": "RU",
    "checked": "2026-12-13"
   },
   "resort-murmansk": {
@@ -3073,6 +3125,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "selwyn-snow": {
+   "country": "AU",
+   "checked": "2026-12-13"
+  },
   "serfaus-fiss-ladis": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -3175,6 +3231,10 @@
    "checked": "2026-12-13"
   },
   "sirdal-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "sjusjen-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
   },
@@ -3395,6 +3455,10 @@
    "source": "https://stowe.zendesk.com/hc/en-us/articles/21862819088539-How-can-I-contact-safety-ski-patrol",
    "checked": "2026-11-23"
   },
+  "straja": {
+   "country": "RO",
+   "checked": "2026-12-13"
+  },
   "stratton": {
    "country": "US",
    "phone": "802-297-4911",
@@ -3477,6 +3541,10 @@
   },
   "sundown-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "sunne": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "sunridge": {
@@ -3674,6 +3742,10 @@
    "label": "Val Thorens piste service",
    "source": "https://www.valthorens.com/en/ski/securite-secours/",
    "checked": "2026-11-23"
+  },
+  "valdres-alpinsenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
   },
   "valfjallet-skicenter": {
    "country": "SE",

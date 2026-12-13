@@ -1,15 +1,8 @@
 {
-<<<<<<<< HEAD:tools/bulk/results/jaworzyna-krynicka.json
  "id": "jaworzyna-krynicka",
  "reachable": [
   37,
   37
-========
- "id": "mount-hutt",
- "reachable": [
-  47,
-  47
->>>>>>>> origin/main:tools/bulk/results/mount-hutt.json
  ],
  "auto_joins": 0,
  "rule_joins": [],
@@ -22,11 +15,7 @@
   "30m": 100.0
  },
  "notes": [],
-<<<<<<<< HEAD:tools/bulk/results/jaworzyna-krynicka.json
  "seconds": 50,
-========
- "seconds": 28,
->>>>>>>> origin/main:tools/bulk/results/mount-hutt.json
  "failed": null,
  "built": "2026-12-13"
 }

@@ -44,5 +44,7 @@
  ],
  "isolated_notes": {
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold_by_hand": "the Elbrus-3 cable car top cannot reach the other lifts (13 lift ends not connected); needs a hand look at the joins",
+ "hold": "the Elbrus-3 cable car top cannot reach the other lifts (13 lift ends not connected); needs a hand look at the joins"
 }

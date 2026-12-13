@@ -39,5 +39,6 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "hold": "1 runs climb more than 12 m"
 }

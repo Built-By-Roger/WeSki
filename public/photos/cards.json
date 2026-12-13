@@ -349,6 +349,11 @@
   "runs": 9,
   "lifts": 8
  },
+ "bjorkliden": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 5
+ },
  "bjornrike": {
   "made": "2026-12-13",
   "runs": 18,
@@ -774,6 +779,11 @@
   "runs": 37,
   "lifts": 8
  },
+ "corralco": {
+  "made": "2026-12-13",
+  "runs": 33,
+  "lifts": 8
+ },
  "courchevel-meribel": {
   "made": "2026-11-25",
   "runs": 200,
@@ -1049,6 +1059,11 @@
   "runs": 111,
   "lifts": 14
  },
+ "gorny-vozdukh-mountain-air": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 6
+ },
  "grand-targhee": {
   "made": "2026-11-25",
   "runs": 94,
@@ -1178,6 +1193,11 @@
   "made": "2026-11-25",
   "runs": 30,
   "lifts": 7
+ },
+ "hiihtokeskus-himosvuori": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 11
  },
  "hillberg": {
   "made": "2026-12-13",
@@ -1629,6 +1649,11 @@
   "runs": 20,
   "lifts": 8
  },
+ "liepkalnis-lipowka": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 10
+ },
  "lindvallen": {
   "made": "2026-12-13",
   "runs": 45,
@@ -1939,10 +1964,20 @@
   "runs": 20,
   "lifts": 3
  },
+ "mount-cheeseman": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 3
+ },
  "mount-gull": {
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 5
+ },
+ "mount-hermon-centro-de-esqui-monte-hermo": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 10
  },
  "mount-hutt": {
   "made": "2026-12-13",
@@ -1958,6 +1993,11 @@
   "made": "2026-12-13",
   "runs": 21,
   "lifts": 3
+ },
+ "mount-lyford-alpine": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 6
  },
  "mount-peter": {
   "made": "2026-12-13",
@@ -2099,6 +2139,11 @@
   "runs": 24,
   "lifts": 11
  },
+ "muntele-mic": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 8
+ },
  "myoko-suginohara": {
   "made": "2026-12-13",
   "runs": 15,
@@ -2194,6 +2239,11 @@
   "runs": 49,
   "lifts": 19
  },
+ "oc-bjelasnica-zoi-84": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 9
+ },
  "oguna-hotaka": {
   "made": "2026-12-13",
   "runs": 14,
@@ -2218,6 +2268,11 @@
   "made": "2026-12-13",
   "runs": 41,
   "lifts": 26
+ },
+ "oslo-skisenter": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 4
  },
  "otis-ridge": {
   "made": "2026-12-13",
@@ -2369,6 +2424,11 @@
   "runs": 44,
   "lifts": 5
  },
+ "poiana-brasov": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 8
+ },
  "poley-mountain": {
   "made": "2026-12-13",
   "runs": 13,
@@ -2493,6 +2553,11 @@
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 5
+ },
+ "resort-leningrad": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 13
  },
  "resort-murmansk": {
   "made": "2026-12-13",
@@ -2629,6 +2694,11 @@
   "runs": 34,
   "lifts": 10
  },
+ "selwyn-snow": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 8
+ },
  "serfaus-fiss-ladis": {
   "made": "2026-12-13",
   "runs": 124,
@@ -2748,6 +2818,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 11
+ },
+ "sjusjen-skisenter": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 4
  },
  "ski-sundown": {
   "made": "2026-11-25",
@@ -2969,6 +3044,11 @@
   "runs": 129,
   "lifts": 12
  },
+ "straja": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 10
+ },
  "stratton": {
   "made": "2026-11-25",
   "runs": 117,
@@ -3048,6 +3128,11 @@
   "made": "2026-12-13",
   "runs": 20,
   "lifts": 6
+ },
+ "sunne": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 3
  },
  "sunridge": {
   "made": "2026-12-13",
@@ -3253,6 +3338,11 @@
   "made": "2026-11-25",
   "runs": 103,
   "lifts": 33
+ },
+ "valdres-alpinsenter": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 5
  },
  "valfjallet-skicenter": {
   "made": "2026-12-13",
