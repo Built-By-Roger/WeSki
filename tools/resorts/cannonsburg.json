@@ -1,0 +1,40 @@
+{
+ "id": "cannonsburg",
+ "name": "Cannonsburg",
+ "region": "Michigan, USA",
+ "tz": "America/Detroit",
+ "auto": true,
+ "area_osm": "way/524527169",
+ "include_ways": [
+  256915906,
+  256915908,
+  256915910,
+  256915912,
+  256915914,
+  256915916,
+  256915918,
+  256915920
+ ],
+ "osm_bbox": [
+  -85.5139,
+  43.0432,
+  -85.4925,
+  43.0599
+ ],
+ "openskimap": {
+  "id": "8bdcbc7129f21442997cdd4d5c96642b8eeef1ed",
+  "cc": "US",
+  "runs": 16,
+  "lifts": 8,
+  "rated": 0.625,
+  "skimap": "413",
+  "web": "https://cannonsburg.com"
+ },
+ "area_name": "Cannonsburg Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "mccauley-mountain",
+ "name": "McCauley Mountain",
+ "region": "New York, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1085935982",
+ "include_ways": [
+  256598287,
+  256598289,
+  256598291,
+  256598292,
+  256598294
+ ],
+ "osm_bbox": [
+  -74.9725,
+  43.6895,
+  -74.9512,
+  43.702
+ ],
+ "openskimap": {
+  "id": "367ab5aa27576eec7a90701646bd99e9b689fb53",
+  "cc": "US",
+  "runs": 21,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "328",
+  "web": "https://mccauleyny.com/"
+ },
+ "area_name": "McCauley Mountain Ski Area",
+ "area_buffer": 300,
+ "area_access": "yes",
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
