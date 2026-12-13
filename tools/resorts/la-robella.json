@@ -1,0 +1,40 @@
+{
+ "id": "la-robella",
+ "name": "La Robella",
+ "region": "Vaud, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1226395122",
+ "include_ways": [
+  42982075,
+  42982602,
+  42982606,
+  992319848
+ ],
+ "osm_bbox": [
+  6.534,
+  46.8484,
+  6.5638,
+  46.8892
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "df6e1e712f83ac6851095e4d138acbc5e8512129",
+  "cc": "CH",
+  "runs": 13,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "4388",
+  "web": "https://www.robella.ch/"
+ },
+ "area_name": "La Robella",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs no lift reaches"
+}

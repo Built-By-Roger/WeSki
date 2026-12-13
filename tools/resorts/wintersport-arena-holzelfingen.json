@@ -1,0 +1,45 @@
+{
+ "id": "wintersport-arena-holzelfingen",
+ "name": "Wintersport Arena Holzelfingen",
+ "region": "Baden-Württemberg, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "relation/4586566",
+ "include_ways": [
+  34778080,
+  114302079,
+  148998353,
+  327399026,
+  327399044,
+  328246031
+ ],
+ "osm_bbox": [
+  9.2633,
+  48.3978,
+  9.3057,
+  48.4301
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "66da500e43ecba5d05c64c286693805c54e065ea",
+  "cc": "DE",
+  "runs": 19,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "15743",
+  "web": "https://www.wintersport-arena.com"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Skilift Traifelberg"
+ ],
+ "isolated_notes": {
+  "Skilift Traifelberg": "rule: not joined to the rest of the lifts on the map"
+ }
+}

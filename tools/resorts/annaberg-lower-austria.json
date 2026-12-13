@@ -1,0 +1,43 @@
+{
+ "id": "annaberg-lower-austria",
+ "name": "Annaberg",
+ "region": "Lower Austria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/335644325",
+ "include_ways": [
+  30268242,
+  30268282,
+  30268311,
+  30334389,
+  30334417,
+  463501536,
+  463501539
+ ],
+ "osm_bbox": [
+  15.3441,
+  47.8658,
+  15.3935,
+  47.8947
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "bbee996f84713640d893567e421ca931d1130f76",
+  "cc": "AT",
+  "runs": 23,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "596",
+  "web": "https://www.annaberg.info/"
+ },
+ "area_name": "Annaberg",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 18 of 22 run pieces reachable from a lift; 2 runs no lift reaches; 2 dead-end runs"
+}

@@ -1,0 +1,50 @@
+{
+ "id": "ballon-d-alsace",
+ "name": "Ballon d'Alsace",
+ "region": "Territoire de Belfort, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/9478574",
+ "include_ways": [
+  150003995,
+  150003997,
+  150003999,
+  150008523,
+  150008525,
+  150008527,
+  150008532,
+  150009487,
+  150009488,
+  265684376
+ ],
+ "osm_bbox": [
+  6.8329,
+  47.7908,
+  6.872,
+  47.8228
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "d39336da0c51e94780c04757b4430dda81cd4e79",
+  "cc": "FR",
+  "runs": 27,
+  "lifts": 10,
+  "rated": 0.704,
+  "skimap": "882",
+  "web": "https://www.ballondalsace.fr/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Manheimer"
+ ],
+ "isolated_notes": {
+  "Manheimer": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 runs climb more than 12 m"
+}

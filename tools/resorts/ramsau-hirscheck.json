@@ -1,0 +1,38 @@
+{
+ "id": "ramsau-hirscheck",
+ "name": "Skigebiet Ramsau - Hirscheck",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "relation/14291632",
+ "include_ways": [
+  23554844,
+  230012855,
+  230012856,
+  295212800
+ ],
+ "osm_bbox": [
+  12.8902,
+  47.621,
+  12.9247,
+  47.6337
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "e00cae442b6a0b8fe60c2fccb53ac6ba207e3de5",
+  "cc": "DE",
+  "runs": 6,
+  "lifts": 4,
+  "rated": 0.833,
+  "skimap": "16611",
+  "web": "https://www.hochschwarzeck.info/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

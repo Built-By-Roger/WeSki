@@ -1142,7 +1142,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1762,7 +1762,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2807,7 +2807,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -3669,6 +3669,27 @@
   ]
  },
  {
+  "id": "bugnenets-savagnieres",
+  "name": "Bugnenets-Savagni\u00e8res",
+  "region": "Neuchatel, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 47.12573,
+  "lon": 7.02682,
+  "baseLat": 47.119,
+  "baseLon": 7.00505,
+  "top": 1449,
+  "base": 1079,
+  "trails": 0,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 395272,
+  "checked": false,
+  "ext": [
+   3010,
+   3290
+  ]
+ },
+ {
   "id": "bukowina",
   "name": "\u0411\u0443\u043a\u043e\u0432\u0435\u043b\u044c, Bukowina",
   "region": "Ivano-Frankivs'k, UA",
@@ -3733,6 +3754,28 @@
   ]
  },
  {
+  "id": "buron",
+  "name": "Buron",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.59444,
+  "lon": 10.45663,
+  "baseLat": 47.61032,
+  "baseLon": 10.44952,
+  "top": 1432,
+  "base": 897,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 210510,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1890,
+   2716
+  ]
+ },
+ {
   "id": "buttermilk",
   "name": "Buttermilk",
   "region": "Colorado, USA",
@@ -3746,7 +3789,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3767,7 +3810,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4329,6 +4372,28 @@
   "ext": [
    1820,
    1638
+  ]
+ },
+ {
+  "id": "cerkno",
+  "name": "Cerkno",
+  "region": "Upper Carniola, Slovenia",
+  "tz": "Europe/Ljubljana",
+  "lat": 46.16439,
+  "lon": 14.06534,
+  "baseLat": 46.15555,
+  "baseLon": 14.04933,
+  "top": 1289,
+  "base": 950,
+  "trails": 6,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 334400,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2562,
+   3024
   ]
  },
  {
@@ -5052,7 +5117,7 @@
   "trails": 202,
   "lifts": 102,
   "zones": true,
-  "bytes": 4519885,
+  "bytes": 4514158,
   "checked": true,
   "ext": [
    11675,
@@ -6170,6 +6235,28 @@
   "ext": [
    1778,
    2198
+  ]
+ },
+ {
+  "id": "engstingen",
+  "name": "Engstingen",
+  "region": "Baden-W\u00fcrttemberg, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 48.38627,
+  "lon": 9.31927,
+  "baseLat": 48.3914,
+  "baseLon": 9.31566,
+  "top": 788,
+  "base": 699,
+  "trails": 9,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 142970,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1582,
+   1582
   ]
  },
  {
@@ -7782,7 +7869,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -8276,7 +8363,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -8728,7 +8815,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -11404,6 +11491,27 @@
   ]
  },
  {
+  "id": "l-audibergue",
+  "name": "L'Audibergue",
+  "region": "Alpes-Maritimes, France",
+  "tz": "Europe/Paris",
+  "lat": 43.74893,
+  "lon": 6.78346,
+  "baseLat": 43.75555,
+  "baseLon": 6.76346,
+  "top": 1632,
+  "base": 1352,
+  "trails": 22,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 360771,
+  "checked": false,
+  "ext": [
+   3346,
+   2576
+  ]
+ },
+ {
   "id": "la-berra",
   "name": "La Berra",
   "region": "Fribourg, Switzerland",
@@ -11763,6 +11871,28 @@
   "ext": [
    3528,
    3752
+  ]
+ },
+ {
+  "id": "lackenhof-otscher",
+  "name": "Lackenhof - \u00d6tscher",
+  "region": "Lower Austria, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.85623,
+  "lon": 15.17961,
+  "baseLat": 47.86965,
+  "baseLon": 15.15526,
+  "top": 1432,
+  "base": 816,
+  "trails": 8,
+  "lifts": 8,
+  "zones": true,
+  "bytes": 467537,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3780,
+   3024
   ]
  },
  {
@@ -12700,6 +12830,49 @@
   "ext": [
    2002,
    1554
+  ]
+ },
+ {
+  "id": "little-hill",
+  "name": "Little Ski Hill",
+  "region": "Idaho, USA",
+  "tz": "America/Boise",
+  "lat": 44.92676,
+  "lon": -116.15766,
+  "baseLat": 44.92903,
+  "baseLon": -116.16423,
+  "top": 1701,
+  "base": 1581,
+  "trails": 10,
+  "lifts": 1,
+  "zones": false,
+  "bytes": 124059,
+  "checked": false,
+  "ext": [
+   1456,
+   1288
+  ]
+ },
+ {
+  "id": "ljosland-skisenter",
+  "name": "Ljosland skisenter",
+  "region": "Agder, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 58.78089,
+  "lon": 7.33701,
+  "baseLat": 58.78689,
+  "baseLon": 7.34236,
+  "top": 778,
+  "base": 513,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 189120,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1540,
+   1792
   ]
  },
  {
@@ -14378,7 +14551,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -15561,6 +15734,28 @@
   ]
  },
  {
+  "id": "nagyvillam-sipalya-visegrad",
+  "name": "Nagyvill\u00e1m S\u00edp\u00e1lya Visegr\u00e1d",
+  "region": "Pest, HU",
+  "tz": "Europe/Budapest",
+  "lat": 47.79495,
+  "lon": 18.99342,
+  "baseLat": 47.79958,
+  "baseLon": 18.9904,
+  "top": 374,
+  "base": 240,
+  "trails": 1,
+  "lifts": 10,
+  "zones": false,
+  "bytes": 196918,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1232,
+   1680
+  ]
+ },
+ {
   "id": "nakiska",
   "name": "Nakiska",
   "region": "Alberta, Canada",
@@ -15731,6 +15926,27 @@
   "ext": [
    4410,
    3752
+  ]
+ },
+ {
+  "id": "nayoro-piyashiri",
+  "name": "\u30d4\u30e4\u30b7\u30ea\u30b9\u30ad\u30fc\u5834, Nayoro Piyashiri",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 44.41535,
+  "lon": 142.50856,
+  "baseLat": 44.40267,
+  "baseLon": 142.51479,
+  "top": 661,
+  "base": 214,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 197696,
+  "checked": false,
+  "ext": [
+   1904,
+   2338
   ]
  },
  {
@@ -16204,6 +16420,27 @@
   "ext": [
    6132,
    7980
+  ]
+ },
+ {
+  "id": "oberholz-farner",
+  "name": "Oberholz - Farner",
+  "region": "Saint Gallen, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 47.28365,
+  "lon": 8.95557,
+  "baseLat": 47.28905,
+  "baseLon": 8.94364,
+  "top": 1169,
+  "base": 851,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 177199,
+  "checked": false,
+  "ext": [
+   2170,
+   1512
   ]
  },
  {
@@ -17509,7 +17746,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -19571,6 +19808,28 @@
   ]
  },
  {
+  "id": "saint-gree-di-viola",
+  "name": "Saint Gr\u00e9e di Viola",
+  "region": "Cuneo, Italy",
+  "tz": "Europe/Rome",
+  "lat": 44.25724,
+  "lon": 7.952,
+  "baseLat": 44.27496,
+  "baseLon": 7.95476,
+  "top": 1738,
+  "base": 1054,
+  "trails": 0,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 257006,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1638,
+   2982
+  ]
+ },
+ {
   "id": "saint-hilaire-du-touvet",
   "name": "Saint-Hilaire-du-Touvet",
   "region": "Is\u00e8re, France",
@@ -20210,6 +20469,28 @@
   ]
  },
  {
+  "id": "scistica-zum-zeri",
+  "name": "Area Scistica Zum Zeri",
+  "region": "Massa-Carrara, Italy",
+  "tz": "Europe/Rome",
+  "lat": 44.3857,
+  "lon": 9.74361,
+  "baseLat": 44.38768,
+  "baseLon": 9.75385,
+  "top": 1587,
+  "base": 1361,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 154210,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1764,
+   1694
+  ]
+ },
+ {
   "id": "scopello-alpe-di-mera",
   "name": "Scopello / Alpe di Mera",
   "region": "Vercelli, Italy",
@@ -20461,7 +20742,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -22275,6 +22556,28 @@
   ]
  },
  {
+  "id": "sonnenbuhl",
+  "name": "Sonnenb\u00fchl",
+  "region": "Baden-W\u00fcrttemberg, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 48.40532,
+  "lon": 9.1733,
+  "baseLat": 48.35452,
+  "baseLon": 9.17512,
+  "top": 834,
+  "base": 755,
+  "trails": 1,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 702256,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4270,
+   7098
+  ]
+ },
+ {
   "id": "sonnenkopf",
   "name": "Sonnenkopf",
   "region": "Vorarlberg, Austria",
@@ -23306,6 +23609,28 @@
   "ext": [
    2352,
    1806
+  ]
+ },
+ {
+  "id": "sunnmrsalpane-skiarena-fjellseter",
+  "name": "Sunnm\u00f8rsalpane Skiarena Fjellseter",
+  "region": "M\u00f8re and Romsdal, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 62.34567,
+  "lon": 6.73713,
+  "baseLat": 62.33674,
+  "baseLon": 6.76671,
+  "top": 877,
+  "base": 357,
+  "trails": 0,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 195242,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2408,
+   1974
   ]
  },
  {
@@ -25487,7 +25812,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -26000,6 +26325,28 @@
   "ext": [
    1974,
    2058
+  ]
+ },
+ {
+  "id": "wintersport-arena-holzelfingen",
+  "name": "Wintersport Arena Holzelfingen",
+  "region": "Baden-W\u00fcrttemberg, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 48.42234,
+  "lon": 9.29635,
+  "baseLat": 48.40184,
+  "baseLon": 9.26974,
+  "top": 799,
+  "base": 711,
+  "trails": 4,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 395921,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3486,
+   3990
   ]
  },
  {
