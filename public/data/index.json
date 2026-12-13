@@ -414,7 +414,7 @@
   "trails": 32,
   "lifts": 17,
   "zones": true,
-  "bytes": 1237253,
+  "bytes": 1478237,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -436,7 +436,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 904511,
+  "bytes": 798935,
   "checked": true,
   "ext": [
    3738,
@@ -647,7 +647,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 593511,
+  "bytes": 680996,
   "checked": false,
   "ext": [
    2590,
@@ -797,7 +797,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 239213,
+  "bytes": 207804,
   "checked": false,
   "ext": [
    1540,
@@ -1186,6 +1186,28 @@
   ]
  },
  {
+  "id": "bjornrike",
+  "name": "Bj\u00f6rnrike",
+  "region": "Jamtland, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 62.41472,
+  "lon": 13.99152,
+  "baseLat": 62.4122,
+  "baseLon": 13.95239,
+  "top": 949,
+  "base": 481,
+  "trails": 18,
+  "lifts": 15,
+  "zones": false,
+  "bytes": 537362,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3094,
+   3416
+  ]
+ },
+ {
   "id": "black-mountain",
   "name": "Black Mountain",
   "region": "New Hampshire, USA",
@@ -1409,7 +1431,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 318747,
+  "bytes": 273253,
   "checked": false,
   "ext": [
    2478,
@@ -1457,6 +1479,28 @@
   "ext": [
    1428,
    1400
+  ]
+ },
+ {
+  "id": "bournak",
+  "name": "Bou\u0159\u0148\u00e1k",
+  "region": "\u00dasteck\u00fd, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.68605,
+  "lon": 13.70666,
+  "baseLat": 50.68917,
+  "baseLon": 13.71691,
+  "top": 871,
+  "base": 590,
+  "trails": 6,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 277355,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1974,
+   2422
   ]
  },
  {
@@ -1979,7 +2023,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 734546,
+  "bytes": 650260,
   "checked": false,
   "ext": [
    3598,
@@ -2000,7 +2044,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 279080,
+  "bytes": 238634,
   "checked": false,
   "ext": [
    1960,
@@ -2275,7 +2319,7 @@
   "trails": 27,
   "lifts": 15,
   "zones": false,
-  "bytes": 1819041,
+  "bytes": 2067789,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -3217,6 +3261,27 @@
   ]
  },
  {
+  "id": "echo-valley-nagano-prefecture",
+  "name": "\u30a8\u30b3\u30fc\u30d0\u30ec\u30fc, Echo Valley",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.11646,
+  "lon": 138.19084,
+  "baseLat": 36.12049,
+  "baseLon": 138.21049,
+  "top": 1790,
+  "base": 1459,
+  "trails": 0,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 239483,
+  "checked": false,
+  "ext": [
+   2702,
+   1694
+  ]
+ },
+ {
   "id": "echo-valley-washington",
   "name": "Echo Valley",
   "region": "Washington, USA",
@@ -3738,7 +3803,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 526913,
+  "bytes": 474764,
   "checked": false,
   "ext": [
    3416,
@@ -3810,6 +3875,28 @@
   ]
  },
  {
+  "id": "hafjell",
+  "name": "Hafjell",
+  "region": "Innlandet, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 61.23185,
+  "lon": 10.52188,
+  "baseLat": 61.23513,
+  "baseLon": 10.44717,
+  "top": 1056,
+  "base": 194,
+  "trails": 24,
+  "lifts": 17,
+  "zones": true,
+  "bytes": 1728120,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5124,
+   4606
+  ]
+ },
+ {
   "id": "hakuba-happo-one",
   "name": "\u767d\u99ac\u516b\u65b9\u5c3e\u6839, Hakuba Happo One",
   "region": "Nagano Prefecture, Japan",
@@ -3823,7 +3910,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 683143,
+  "bytes": 596825,
   "checked": false,
   "ext": [
    4452,
@@ -3950,7 +4037,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 193471,
+  "bytes": 160781,
   "checked": false,
   "ext": [
    1750,
@@ -4317,6 +4404,27 @@
   ]
  },
  {
+  "id": "iwappara",
+  "name": "\u5ca9\u539f\u30b9\u30ad\u30fc\u5834, Iwappara",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.9542,
+  "lon": 138.83832,
+  "baseLat": 36.93249,
+  "baseLon": 138.84104,
+  "top": 983,
+  "base": 396,
+  "trails": 0,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 338721,
+  "checked": false,
+  "ext": [
+   1862,
+   3388
+  ]
+ },
+ {
   "id": "jack-frost-mountain",
   "name": "Jack Frost Mountain",
   "region": "Pennsylvania, USA",
@@ -4528,6 +4636,27 @@
   "ext": [
    9648,
    9054
+  ]
+ },
+ {
+  "id": "kandatsu-kogen-kandatsu-kogen-suki-ba",
+  "name": "\u795e\u7acb\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Kandatsu Kogen Ski Resort, Kandatsu k\u014dgen suk\u012b-ba",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.89594,
+  "lon": 138.80657,
+  "baseLat": 36.91085,
+  "baseLon": 138.81282,
+  "top": 969,
+  "base": 469,
+  "trails": 16,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 329322,
+  "checked": false,
+  "ext": [
+   2422,
+   2576
   ]
  },
  {
@@ -4811,6 +4940,50 @@
   ]
  },
  {
+  "id": "klovsjo-storhogna",
+  "name": "Kl\u00f6vsj\u00f6 / Storhogna",
+  "region": "Jamtland, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 62.49846,
+  "lon": 14.09226,
+  "baseLat": 62.50288,
+  "baseLon": 14.17676,
+  "top": 875,
+  "base": 465,
+  "trails": 22,
+  "lifts": 17,
+  "zones": false,
+  "bytes": 638890,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5544,
+   2590
+  ]
+ },
+ {
+  "id": "kongsberg",
+  "name": "Kongsberg",
+  "region": "Viken, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 59.65786,
+  "lon": 9.59502,
+  "baseLat": 59.66284,
+  "baseLon": 9.62059,
+  "top": 570,
+  "base": 242,
+  "trails": 7,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 373781,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2632,
+   1988
+  ]
+ },
+ {
   "id": "kralicak",
   "name": "Ski Kr\u00e1li\u010d\u00e1k",
   "region": "Olomouc, Czechia",
@@ -4889,7 +5062,7 @@
   "trails": 31,
   "lifts": 15,
   "zones": true,
-  "bytes": 720564,
+  "bytes": 814176,
   "checked": false,
   "ext": [
    4172,
@@ -5659,6 +5832,28 @@
   ]
  },
  {
+  "id": "makov-kasarne",
+  "name": "Makov - Kas\u00e1rne",
+  "region": "Zilina, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.32311,
+  "lon": 18.37867,
+  "baseLat": 49.32858,
+  "baseLon": 18.37678,
+  "top": 1067,
+  "base": 902,
+  "trails": 6,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 181392,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1260,
+   1568
+  ]
+ },
+ {
   "id": "malino-brdo",
   "name": "Malin\u00f4 Brdo",
   "region": "Zilina, Slovakia",
@@ -6330,7 +6525,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 315782,
+  "bytes": 276385,
   "checked": false,
   "ext": [
    2268,
@@ -7210,6 +7405,28 @@
   ]
  },
  {
+  "id": "nesfjellet-alpinsenter",
+  "name": "Nesfjellet Alpinsenter",
+  "region": "Viken, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 60.53438,
+  "lon": 9.05902,
+  "baseLat": 60.53607,
+  "baseLon": 9.02846,
+  "top": 1092,
+  "base": 753,
+  "trails": 7,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 529313,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2702,
+   2884
+  ]
+ },
+ {
   "id": "niseko-united",
   "name": "Niseko United",
   "region": "Hokkaido Prefecture, Japan",
@@ -7761,6 +7978,28 @@
   ]
  },
  {
+  "id": "pheonix-park",
+  "name": "\ud718\ub2c9\uc2a4 \ud3c9\ucc3d, Pheonix Park",
+  "region": "Kangwon-Do, South Korea",
+  "tz": "Asia/Seoul",
+  "lat": 37.57429,
+  "lon": 128.30984,
+  "baseLat": 37.58197,
+  "baseLon": 128.32564,
+  "top": 1055,
+  "base": 657,
+  "trails": 20,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 310481,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2758,
+   2128
+  ]
+ },
+ {
   "id": "phoenix-mountain",
   "name": "Phoenix Mountain",
   "region": "British Columbia, Canada",
@@ -7817,7 +8056,7 @@
   "trails": 45,
   "lifts": 16,
   "zones": false,
-  "bytes": 1357574,
+  "bytes": 1527584,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -7965,7 +8204,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 322185,
+  "bytes": 282876,
   "checked": false,
   "ext": [
    2450,
@@ -8312,6 +8551,28 @@
   ]
  },
  {
+  "id": "resort-hebei-504760",
+  "name": "\u96ea\u5982\u610f\u6ed1\u96ea\u573a",
+  "region": "Hebei, China",
+  "tz": "Asia/Shanghai",
+  "lat": 40.93169,
+  "lon": 115.48925,
+  "baseLat": 40.91651,
+  "baseLon": 115.47121,
+  "top": 2120,
+  "base": 1664,
+  "trails": 29,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 445530,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3234,
+   4102
+  ]
+ },
+ {
   "id": "resort-hebei-958659",
   "name": "\u5bcc\u9f99\u6ed1\u96ea\u573a",
   "region": "Hebei, China",
@@ -8537,7 +8798,7 @@
   "trails": 44,
   "lifts": 16,
   "zones": true,
-  "bytes": 1101080,
+  "bytes": 1300442,
   "checked": false,
   "ext": [
    5810,
@@ -8663,7 +8924,7 @@
   "trails": 22,
   "lifts": 11,
   "zones": false,
-  "bytes": 553830,
+  "bytes": 672041,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -8727,7 +8988,7 @@
   "trails": 29,
   "lifts": 13,
   "zones": true,
-  "bytes": 1401865,
+  "bytes": 1671875,
   "checked": false,
   "ext": [
    8274,
@@ -8856,7 +9117,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 274297,
+  "bytes": 235370,
   "checked": false,
   "ext": [
    2030,
@@ -9880,6 +10141,27 @@
   "ext": [
    3052,
    2772
+  ]
+ },
+ {
+  "id": "sugadaira-taro",
+  "name": "\u83c5\u5e73\u9ad8\u539f\u592a\u90ce\u30b9\u30ad\u30fc\u5834, Sugadaira Taro Area",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.536,
+  "lon": 138.33489,
+  "baseLat": 36.53189,
+  "baseLon": 138.33016,
+  "top": 1443,
+  "base": 1267,
+  "trails": 7,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 256344,
+  "checked": false,
+  "ext": [
+   1932,
+   2114
   ]
  },
  {
@@ -10940,6 +11222,28 @@
   ]
  },
  {
+  "id": "vemdalsskalet",
+  "name": "Vemdalsskalet",
+  "region": "Jamtland, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 62.49769,
+  "lon": 13.96423,
+  "baseLat": 62.49218,
+  "baseLon": 13.94217,
+  "top": 943,
+  "base": 593,
+  "trails": 29,
+  "lifts": 13,
+  "zones": false,
+  "bytes": 651848,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2716,
+   3556
+  ]
+ },
+ {
   "id": "veterans-memorial",
   "name": "Veterans Memorial",
   "region": "New Hampshire, USA",
@@ -11037,7 +11341,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 268002,
+  "bytes": 228881,
   "checked": false,
   "ext": [
    2296,
