@@ -1,0 +1,47 @@
+{
+ "id": "adzhigardak",
+ "name": "Аджигардак (Adzhigardak)",
+ "region": "Chelyabinsk, RU",
+ "tz": "Asia/Yekaterinburg",
+ "auto": true,
+ "include_ways": [
+  115392556,
+  115392564,
+  115392570,
+  316252800,
+  316252802,
+  388720695,
+  509877925,
+  573406256
+ ],
+ "osm_bbox": [
+  57.3139,
+  54.9659,
+  57.383,
+  55.002
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "bf84a37cc70d5392f741ffad9d2cfb34e79ed42f",
+  "cc": "RU",
+  "runs": 13,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "5980",
+  "web": "https://vk.com/adzhigardaklife"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "№10"
+ ],
+ "isolated_notes": {
+  "№10": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 runs climb more than 12 m; 20% of the run length has no rating in OpenStreetMap"
+}

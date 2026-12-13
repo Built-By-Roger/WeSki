@@ -24,6 +24,11 @@
   "runs": 63,
   "lifts": 21
  },
+ "adneram-skitrekk": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 4
+ },
  "afton-alps": {
   "made": "2026-11-25",
   "runs": 37,
@@ -183,6 +188,11 @@
   "made": "2026-12-13",
   "runs": 25,
   "lifts": 10
+ },
+ "bachledova-dolina": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 11
  },
  "badger-pass": {
   "made": "2026-12-13",
@@ -659,6 +669,11 @@
   "runs": 24,
   "lifts": 16
  },
+ "charlotte-pass": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 5
+ },
  "cherry-peak": {
   "made": "2026-12-13",
   "runs": 41,
@@ -1009,6 +1024,11 @@
   "runs": 41,
   "lifts": 8
  },
+ "grovelfjall": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 6
+ },
  "gunstock-recreation": {
   "made": "2026-11-25",
   "runs": 51,
@@ -1168,6 +1188,11 @@
   "made": "2026-12-13",
   "runs": 30,
   "lifts": 13
+ },
+ "isaberg-hestra": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 7
  },
  "ishiuchi-maruyama": {
   "made": "2026-12-13",
@@ -2369,6 +2394,11 @@
   "runs": 66,
   "lifts": 5
  },
+ "safsen": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 7
+ },
  "saint-bruno": {
   "made": "2026-12-13",
   "runs": 15,
@@ -2554,6 +2584,11 @@
   "runs": 3,
   "lifts": 4
  },
+ "skiarena-karlov": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 7
+ },
  "skiwelt": {
   "made": "2026-11-25",
   "runs": 169,
@@ -2643,6 +2678,11 @@
   "made": "2026-12-13",
   "runs": 35,
   "lifts": 5
+ },
+ "sobolinaya": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 7
  },
  "soda-springs": {
   "made": "2026-12-13",

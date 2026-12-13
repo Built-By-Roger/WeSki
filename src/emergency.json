@@ -537,6 +537,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "adneram-skitrekk": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "afton-alps": {
    "country": "US",
    "checked": "2026-11-23"
@@ -689,6 +693,10 @@
   },
   "aussois": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "bachledova-dolina": {
+   "country": "SK",
    "checked": "2026-12-13"
   },
   "badger-pass": {
@@ -1148,6 +1156,10 @@
    "country": "AR",
    "checked": "2026-12-13"
   },
+  "charlotte-pass": {
+   "country": "AU",
+   "checked": "2026-12-13"
+  },
   "cherry-peak": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1474,6 +1486,10 @@
    "note": "the resort page says FOR PATROL AND EMERGENCIES, CALL 604.998.4321; found by web search (page not opened from the container), and the page is the summer safety page",
    "checked": "2026-11-24"
   },
+  "grovelfjall": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "gunstock-recreation": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1611,6 +1627,10 @@
    "checked": "2026-12-13"
   },
   "idre-himmelfjall": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "isaberg-hestra": {
    "country": "SE",
    "checked": "2026-12-13"
   },
@@ -2756,6 +2776,10 @@
    "source": "https://www.saddlebackmaine.com/about-us/ski-patrol/",
    "checked": "2026-11-23"
   },
+  "safsen": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "saint-bruno": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2913,6 +2937,10 @@
    "country": "SK",
    "checked": "2026-12-13"
   },
+  "skiarena-karlov": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "skiwelt": {
    "country": "AT",
    "checked": "2026-11-23"
@@ -3003,6 +3031,10 @@
   },
   "snowy-range": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "sobolinaya": {
+   "country": "RU",
    "checked": "2026-12-13"
   },
   "soda-springs": {

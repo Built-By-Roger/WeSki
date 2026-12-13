@@ -105,6 +105,28 @@
   ]
  },
  {
+  "id": "adneram-skitrekk",
+  "name": "\u00c5dneram Skitrekk",
+  "region": "Agder, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 59.02158,
+  "lon": 6.89789,
+  "baseLat": 59.02205,
+  "baseLon": 6.92258,
+  "top": 827,
+  "base": 575,
+  "trails": 1,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 180889,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2338,
+   1470
+  ]
+ },
+ {
   "id": "afton-alps",
   "name": "Afton Alps",
   "region": "Minnesota, USA",
@@ -564,7 +586,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -783,6 +805,28 @@
   ]
  },
  {
+  "id": "bachledova-dolina",
+  "name": "Bachledova dolina",
+  "region": "Presov, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.28594,
+  "lon": 20.31493,
+  "baseLat": 49.27222,
+  "baseLon": 20.30992,
+  "top": 1150,
+  "base": 888,
+  "trails": 8,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 330388,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2142,
+   3528
+  ]
+ },
+ {
   "id": "badger-pass",
   "name": "Badger Pass",
   "region": "California, USA",
@@ -925,7 +969,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1666,7 +1710,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2258,7 +2302,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2279,7 +2323,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -2796,6 +2840,28 @@
   "ext": [
    3864,
    3794
+  ]
+ },
+ {
+  "id": "charlotte-pass",
+  "name": "Charlotte Pass",
+  "region": "New South Wales, Australia",
+  "tz": "Australia/Sydney",
+  "lat": -36.43765,
+  "lon": 148.32463,
+  "baseLat": -36.43301,
+  "baseLon": 148.33443,
+  "top": 1929,
+  "base": 1751,
+  "trails": 24,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 207586,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2114,
+   2086
   ]
  },
  {
@@ -4256,7 +4322,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -4283,6 +4349,28 @@
   "ext": [
    3150,
    2730
+  ]
+ },
+ {
+  "id": "grovelfjall",
+  "name": "Grovelfjall",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 62.0868,
+  "lon": 12.33683,
+  "baseLat": 62.08329,
+  "baseLon": 12.32835,
+  "top": 921,
+  "base": 762,
+  "trails": 10,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 166283,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1820,
+   1554
   ]
  },
  {
@@ -4363,7 +4451,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -4577,7 +4665,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -4964,6 +5052,28 @@
   "ext": [
    4144,
    3668
+  ]
+ },
+ {
+  "id": "isaberg-hestra",
+  "name": "Isaberg (Hestra)",
+  "region": "Jonkoping, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 57.43175,
+  "lon": 13.61034,
+  "baseLat": 57.43211,
+  "baseLon": 13.61784,
+  "top": 309,
+  "base": 173,
+  "trails": 10,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 206972,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1596,
+   1582
   ]
  },
  {
@@ -7430,7 +7540,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -9365,7 +9475,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -10077,6 +10187,28 @@
   ]
  },
  {
+  "id": "safsen",
+  "name": "S\u00e4fsen",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 60.11967,
+  "lon": 14.42131,
+  "baseLat": 60.12297,
+  "baseLon": 14.43116,
+  "top": 469,
+  "base": 317,
+  "trails": 14,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 203411,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1652,
+   1848
+  ]
+ },
+ {
   "id": "saint-bruno",
   "name": "Ski Saint-Bruno",
   "region": "Quebec, Canada",
@@ -10452,7 +10584,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -10868,6 +11000,28 @@
   ]
  },
  {
+  "id": "skiarena-karlov",
+  "name": "Skiarena Karlov",
+  "region": "Moravian-Silesian, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.01322,
+  "lon": 17.28716,
+  "baseLat": 50.01797,
+  "baseLon": 17.29502,
+  "top": 851,
+  "base": 686,
+  "trails": 9,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 206253,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1974,
+   1638
+  ]
+ },
+ {
   "id": "skiwelt",
   "name": "SkiWelt",
   "region": "Tyrol, Austria",
@@ -11244,6 +11398,28 @@
   "ext": [
    2954,
    1778
+  ]
+ },
+ {
+  "id": "sobolinaya",
+  "name": "\u0413\u043e\u0440\u0430 \u0421\u043e\u0431\u043e\u043b\u0438\u043d\u0430\u044f (Sobolinaya)",
+  "region": "Irkutsk, RU",
+  "tz": "Asia/Irkutsk",
+  "lat": 51.49312,
+  "lon": 104.11046,
+  "baseLat": 51.50784,
+  "baseLon": 104.12795,
+  "top": 997,
+  "base": 532,
+  "trails": 18,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 265259,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2282,
+   2646
   ]
  },
  {
@@ -13001,7 +13177,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

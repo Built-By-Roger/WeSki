@@ -1,0 +1,6 @@
+{
+ "id": "kokhta-mitarbi",
+ "seconds": 10,
+ "failed": "fetch_dem.py failed:\n  File \"/home/user/WeSki/tools/fetch_dem.py\", line 61, in write\n    print(f\"{path}: {arr.shape[1]}x{arr.shape[0]}, z {arr[arr > -9000].min():.0f}..{arr.max():.0f}, holes {(arr < -9000).mean() * 100:.2f}%\")\n                                                      ~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py\", line 45, in _amin\n    return umr_minimum(a, axis, None, out, keepdims, initial, where)\nValueError: zero-size array to reduction operation minimum which has no identity",
+ "built": "2026-12-13"
+}
