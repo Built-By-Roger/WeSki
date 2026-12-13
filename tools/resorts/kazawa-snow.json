@@ -1,0 +1,52 @@
+{
+ "id": "kazawa-snow",
+ "name": "鹿沢スノーエリア, Kazawa Snow Area",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1469703172",
+ "include_ways": [
+  89183074,
+  89183075,
+  89183076,
+  89183077,
+  89183078,
+  92178198,
+  92181288,
+  92181289
+ ],
+ "osm_bbox": [
+  138.4166,
+  36.4562,
+  138.4381,
+  36.4745
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "6fbfe7ae03d44c73a41200213b6603d571c27996",
+  "cc": "JP",
+  "runs": 11,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "1447",
+  "web": "http://www.kazawa.com/"
+ },
+ "area_name": "鹿沢スノーエリア",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "カマン第１クワッドリフト",
+  "第３リフト"
+ ],
+ "isolated_notes": {
+  "カマン第１クワッドリフト": "rule: not joined to the rest of the lifts on the map",
+  "第３リフト": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): カマン第１クワッドリフト, 第３リフト"
+}

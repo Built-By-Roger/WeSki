@@ -1,0 +1,42 @@
+{
+ "id": "togari-onsen",
+ "name": "戸狩温泉スキー場, Togari Onsen",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1174493817",
+ "include_ways": [
+  503411285,
+  503411286,
+  503411287,
+  503411288,
+  503411290,
+  503411291,
+  503411292
+ ],
+ "osm_bbox": [
+  138.3645,
+  36.9286,
+  138.3964,
+  36.9515
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "2d0444657597437042f88000cae4cf8468681dea",
+  "cc": "JP",
+  "runs": 16,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "1679",
+  "web": "https://www.togari.jp/"
+ },
+ "area_name": "戸狩温泉スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

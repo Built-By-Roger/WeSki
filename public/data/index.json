@@ -393,7 +393,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -690,7 +690,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1280,7 +1280,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -1784,7 +1784,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -1805,7 +1805,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3346,7 +3346,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3397,6 +3397,27 @@
   ]
  },
  {
+  "id": "hachikogen",
+  "name": "\u30cf\u30c1\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Hachikogen",
+  "region": "Hyogo Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.39507,
+  "lon": 134.53622,
+  "baseLat": 35.37434,
+  "baseLon": 134.53273,
+  "top": 1220,
+  "base": 674,
+  "trails": 10,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 300161,
+  "checked": false,
+  "ext": [
+   2170,
+   3220
+  ]
+ },
+ {
   "id": "hakuba-happo-one",
   "name": "\u767d\u99ac\u516b\u65b9\u5c3e\u6839, Hakuba Happo One",
   "region": "Nagano Prefecture, Japan",
@@ -3410,7 +3431,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -3537,7 +3558,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -3626,6 +3647,27 @@
   "ext": [
    1344,
    1330
+  ]
+ },
+ {
+  "id": "hodaigi",
+  "name": "\u5b9d\u53f0\u6a39\u30b9\u30ad\u30fc\u5834, Hodaigi",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.82585,
+  "lon": 139.09521,
+  "baseLat": 36.83843,
+  "baseLon": 139.07048,
+  "top": 1383,
+  "base": 831,
+  "trails": 15,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 276485,
+  "checked": false,
+  "ext": [
+   3094,
+   2394
   ]
  },
  {
@@ -5158,6 +5200,27 @@
   ]
  },
  {
+  "id": "marunuma-kogen",
+  "name": "\u4e38\u6cbc\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Marunuma Kogen",
+  "region": "Gunma Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.8068,
+  "lon": 139.3551,
+  "baseLat": 36.81582,
+  "baseLon": 139.33045,
+  "top": 1992,
+  "base": 1383,
+  "trails": 17,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 265564,
+  "checked": false,
+  "ext": [
+   3150,
+   2212
+  ]
+ },
+ {
   "id": "massanutten",
   "name": "Massanutten",
   "region": "Virginia, USA",
@@ -5656,7 +5719,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -6979,6 +7042,28 @@
   ]
  },
  {
+  "id": "perisher",
+  "name": "Perisher",
+  "region": "New South Wales, Australia",
+  "tz": "Australia/Sydney",
+  "lat": -36.40922,
+  "lon": 148.38681,
+  "baseLat": -36.37897,
+  "baseLon": 148.40735,
+  "top": 2040,
+  "base": 1605,
+  "trails": 106,
+  "lifts": 45,
+  "zones": true,
+  "bytes": 1313643,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5880,
+   5502
+  ]
+ },
+ {
   "id": "phoenix-mountain",
   "name": "Phoenix Mountain",
   "region": "British Columbia, Canada",
@@ -7140,7 +7225,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -7902,7 +7987,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -8755,6 +8840,27 @@
   ]
  },
  {
+  "id": "sugadaira-kogen-davos-hill",
+  "name": "\u83c5\u5e73\u9ad8\u539f\u30c0\u30dc\u30b9\u306e\u5ca1\u30b9\u30ad\u30fc\u5834, Sugadaira Kogen Davos Hill",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.54934,
+  "lon": 138.36379,
+  "baseLat": 36.53986,
+  "baseLon": 138.34038,
+  "top": 1598,
+  "base": 1325,
+  "trails": 1,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 337550,
+  "checked": false,
+  "ext": [
+   3052,
+   2772
+  ]
+ },
+ {
   "id": "sugar-bowl",
   "name": "Sugar Bowl",
   "region": "California, USA",
@@ -9430,6 +9536,27 @@
   ]
  },
  {
+  "id": "togari-onsen",
+  "name": "\u6238\u72e9\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Togari Onsen",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.94262,
+  "lon": 138.36828,
+  "baseLat": 36.93146,
+  "baseLon": 138.38732,
+  "top": 847,
+  "base": 387,
+  "trails": 0,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 416963,
+  "checked": false,
+  "ext": [
+   3066,
+   2828
+  ]
+ },
+ {
   "id": "touristique-du-massif-du-sud",
   "name": "Station touristique du Massif du Sud",
   "region": "Quebec, Canada",
@@ -9802,7 +9929,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -10379,6 +10506,27 @@
   "ext": [
    3486,
    4564
+  ]
+ },
+ {
+  "id": "yuzawa-kogen",
+  "name": "\u6e6f\u6ca2\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Yuzawa Kogen",
+  "region": "Niigata Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.92889,
+  "lon": 138.78598,
+  "baseLat": 36.94331,
+  "baseLon": 138.80206,
+  "top": 1144,
+  "base": 348,
+  "trails": 0,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 389684,
+  "checked": false,
+  "ext": [
+   3080,
+   3052
   ]
  },
  {

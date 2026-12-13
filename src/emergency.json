@@ -1281,6 +1281,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "hachikogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "hakuba-happo-one": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -1331,6 +1335,10 @@
   },
   "hockley-valley": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "hodaigi": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "holiday-mountain-new-york": {
@@ -1689,6 +1697,10 @@
   "marmot-basin": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "marunuma-kogen": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "massanutten": {
    "country": "US",
@@ -2121,6 +2133,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "perisher": {
+   "country": "AU",
+   "checked": "2026-12-13"
+  },
   "phoenix-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2541,6 +2557,10 @@
    "source": "https://www.stratton.com/the-mountain/safety-and-responsibility/ski-patrol",
    "checked": "2026-11-23"
   },
+  "sugadaira-kogen-davos-hill": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "sugar-bowl": {
    "country": "US",
    "checked": "2026-11-23"
@@ -2707,6 +2727,10 @@
   },
   "titus-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "togari-onsen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "touristique-du-massif-du-sud": {
@@ -2937,6 +2961,10 @@
   },
   "yongpyong": {
    "country": "KR",
+   "checked": "2026-12-13"
+  },
+  "yuzawa-kogen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "zermatt": {

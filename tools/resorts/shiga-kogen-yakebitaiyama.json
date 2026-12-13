@@ -1,0 +1,41 @@
+{
+ "id": "shiga-kogen-yakebitaiyama",
+ "name": "志賀高原 焼額山スキー場, Shiga Kogen Yakebitaiyama Ski Area, 焼額山スキー場",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937384805",
+ "include_ways": [
+  92189045,
+  92189046,
+  92189050,
+  92189051,
+  456116578
+ ],
+ "osm_bbox": [
+  138.5031,
+  36.7403,
+  138.5364,
+  36.7649
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "894ab14e1896c260cde7bd239cd48a966ee62c7a",
+  "cc": "JP",
+  "runs": 25,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1653",
+  "web": "https://www.shigakogen.gr.jp/"
+ },
+ "area_name": "志賀高原 焼額山スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "2 dead-end runs"
+}
