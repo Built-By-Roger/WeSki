@@ -179,6 +179,8 @@ GENERAL = {"CA": [{"phone": "911", "label": "Emergency services (police, fire, a
            "IT": [{"phone": "112", "label": "European emergency number (also mountain rescue)", "tel": "112"}],
            # Slovakia, Czechia, Poland: 112 reaches every service including mountain rescue
            "SK": [{"phone": "112", "label": "European emergency number (also mountain rescue)", "tel": "112"}],
+           "LI": [{"phone": "144", "label": "Ambulance and rescue", "tel": "144"},
+                  {"phone": "112", "label": "European emergency number", "tel": "112"}],
            "CZ": [{"phone": "112", "label": "European emergency number (also mountain rescue)", "tel": "112"}],
            "PL": [{"phone": "112", "label": "European emergency number (also mountain rescue)", "tel": "112"}],
            # Norway: 112 police, 113 ambulance (medical emergencies), 110 fire

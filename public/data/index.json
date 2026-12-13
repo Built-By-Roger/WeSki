@@ -436,7 +436,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -797,7 +797,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1418,6 +1418,27 @@
   ]
  },
  {
+  "id": "bonneval-sur-arc",
+  "name": "Bonneval-sur-Arc",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.35183,
+  "lon": 7.0581,
+  "baseLat": 45.37439,
+  "baseLon": 7.05641,
+  "top": 2946,
+  "base": 1814,
+  "trails": 26,
+  "lifts": 11,
+  "zones": false,
+  "bytes": 429354,
+  "checked": false,
+  "ext": [
+   3122,
+   3542
+  ]
+ },
+ {
   "id": "boreal-mountain",
   "name": "Boreal Mountain",
   "region": "California, USA",
@@ -1431,7 +1452,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2023,7 +2044,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2044,7 +2065,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3453,6 +3474,28 @@
   ]
  },
  {
+  "id": "fellhorn-kanzelwand",
+  "name": "Skigebiet Fellhorn/Kanzelwand",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.34816,
+  "lon": 10.21603,
+  "baseLat": 47.35231,
+  "baseLon": 10.26293,
+  "top": 1964,
+  "base": 918,
+  "trails": 32,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 951152,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7126,
+   3780
+  ]
+ },
+ {
   "id": "fernie-alpine",
   "name": "Fernie Alpine",
   "region": "British Columbia, Canada",
@@ -3471,6 +3514,27 @@
   "ext": [
    3962,
    5390
+  ]
+ },
+ {
+  "id": "foret-blanche-vars-risoul",
+  "name": "For\u00eat Blanche : Vars/Risoul",
+  "region": "Hautes-Alpes, France",
+  "tz": "Europe/Paris",
+  "lat": 44.56904,
+  "lon": 6.64466,
+  "baseLat": 44.59702,
+  "baseLon": 6.68868,
+  "top": 2720,
+  "base": 1632,
+  "trails": 102,
+  "lifts": 38,
+  "zones": true,
+  "bytes": 2215998,
+  "checked": false,
+  "ext": [
+   8528,
+   8304
   ]
  },
  {
@@ -3706,6 +3770,28 @@
   ]
  },
  {
+  "id": "grandvalira",
+  "name": "GrandValira",
+  "region": "Andorra",
+  "tz": "Europe/Andorra",
+  "lat": 42.52549,
+  "lon": 1.7238,
+  "baseLat": 42.53545,
+  "baseLon": 1.58759,
+  "top": 2624,
+  "base": 1327,
+  "trails": 137,
+  "lifts": 73,
+  "zones": true,
+  "bytes": 2409862,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   12958,
+   7638
+  ]
+ },
+ {
   "id": "granite-gorge",
   "name": "Granite Gorge",
   "region": "New Hampshire, USA",
@@ -3803,7 +3889,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -3910,7 +3996,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -3982,6 +4068,28 @@
   ]
  },
  {
+  "id": "heuberg-arena-walmendingerhorn",
+  "name": "Skigebiet Heuberg Arena/Walmendingerhorn",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.3257,
+  "lon": 10.12859,
+  "baseLat": 47.35502,
+  "baseLon": 10.17745,
+  "top": 1937,
+  "base": 1069,
+  "trails": 20,
+  "lifts": 15,
+  "zones": false,
+  "bytes": 1103649,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5712,
+   5082
+  ]
+ },
+ {
   "id": "hickory-center",
   "name": "Hickory Ski Center",
   "region": "New York, USA",
@@ -4037,7 +4145,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -4657,6 +4765,28 @@
   "ext": [
    2422,
    2576
+  ]
+ },
+ {
+  "id": "kappl",
+  "name": "Kappl",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.08463,
+  "lon": 10.33859,
+  "baseLat": 47.06036,
+  "baseLon": 10.3742,
+  "top": 2636,
+  "base": 1176,
+  "trails": 8,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 829699,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4970,
+   4046
   ]
  },
  {
@@ -5494,6 +5624,27 @@
   ]
  },
  {
+  "id": "les-karellis",
+  "name": "Les Karellis",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.20573,
+  "lon": 6.38672,
+  "baseLat": 45.22765,
+  "baseLon": 6.40834,
+  "top": 2484,
+  "base": 1547,
+  "trails": 26,
+  "lifts": 14,
+  "zones": true,
+  "bytes": 736424,
+  "checked": false,
+  "ext": [
+   3808,
+   4396
+  ]
+ },
+ {
   "id": "les-sybelles",
   "name": "Les Sybelles",
   "region": "Savoie, France",
@@ -5851,6 +6002,28 @@
   "ext": [
    1260,
    1568
+  ]
+ },
+ {
+  "id": "malbun",
+  "name": "Malbun",
+  "region": "Liechtenstein, Liechtenstein",
+  "tz": "Europe/Vaduz",
+  "lat": 47.10289,
+  "lon": 9.61967,
+  "baseLat": 47.1055,
+  "baseLon": 9.60377,
+  "top": 1988,
+  "base": 1544,
+  "trails": 13,
+  "lifts": 8,
+  "zones": true,
+  "bytes": 420108,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2772,
+   2926
   ]
  },
  {
@@ -6525,7 +6698,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -8204,7 +8377,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -9117,7 +9290,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -11341,7 +11514,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

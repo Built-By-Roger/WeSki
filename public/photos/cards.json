@@ -334,6 +334,11 @@
   "runs": 79,
   "lifts": 6
  },
+ "bonneval-sur-arc": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 11
+ },
  "boreal-mountain": {
   "made": "2026-12-13",
   "runs": 26,
@@ -814,10 +819,20 @@
   "runs": 70,
   "lifts": 14
  },
+ "fellhorn-kanzelwand": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 12
+ },
  "fernie-alpine": {
   "made": "2026-11-25",
   "runs": 133,
   "lifts": 10
+ },
+ "foret-blanche-vars-risoul": {
+  "made": "2026-12-13",
+  "runs": 102,
+  "lifts": 38
  },
  "fox-hill": {
   "made": "2026-12-13",
@@ -873,6 +888,11 @@
   "made": "2026-11-25",
   "runs": 94,
   "lifts": 6
+ },
+ "grandvalira": {
+  "made": "2026-12-13",
+  "runs": 137,
+  "lifts": 73
  },
  "granite-gorge": {
   "made": "2026-12-13",
@@ -938,6 +958,11 @@
   "made": "2026-11-25",
   "runs": 132,
   "lifts": 24
+ },
+ "heuberg-arena-walmendingerhorn": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 15
  },
  "hickory-center": {
   "made": "2026-12-13",
@@ -1098,6 +1123,11 @@
   "made": "2026-12-13",
   "runs": 16,
   "lifts": 6
+ },
+ "kappl": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 12
  },
  "kaprun-kitzsteinhorn-maiskogel": {
   "made": "2026-12-13",
@@ -1294,6 +1324,11 @@
   "runs": 21,
   "lifts": 9
  },
+ "les-karellis": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 14
+ },
  "les-sybelles": {
   "made": "2026-12-13",
   "runs": 132,
@@ -1378,6 +1413,11 @@
   "made": "2026-12-13",
   "runs": 6,
   "lifts": 6
+ },
+ "malbun": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 8
  },
  "malino-brdo": {
   "made": "2026-12-13",

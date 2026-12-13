@@ -480,6 +480,18 @@
     "label": "Ambulance",
     "tel": "107"
    }
+  ],
+  "LI": [
+   {
+    "phone": "144",
+    "label": "Ambulance and rescue",
+    "tel": "144"
+   },
+   {
+    "phone": "112",
+    "label": "European emergency number",
+    "tel": "112"
+   }
   ]
  },
  "resorts": {
@@ -811,6 +823,10 @@
    "hours": "Only while the lifts are running",
    "source": "https://www.boltonvalley.com/the-resort/contact-us/",
    "checked": "2026-11-23"
+  },
+  "bonneval-sur-arc": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "boreal-mountain": {
    "country": "US",
@@ -1272,6 +1288,10 @@
    "country": "AU",
    "checked": "2026-12-13"
   },
+  "fellhorn-kanzelwand": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "fernie-alpine": {
    "country": "CA",
    "phone": "250.423.2426",
@@ -1279,6 +1299,10 @@
    "label": "Fernie Patrol / Dispatch",
    "source": "https://skimap.org/skimaps/view/41906",
    "checked": "2026-11-24"
+  },
+  "foret-blanche-vars-risoul": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "fox-hill": {
    "country": "US",
@@ -1327,6 +1351,10 @@
   "grand-targhee": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "grandvalira": {
+   "country": "AD",
+   "checked": "2026-12-13"
   },
   "granite-gorge": {
    "country": "US",
@@ -1392,6 +1420,10 @@
    "label": "Heavenly Ski Patrol (emergency)",
    "source": "https://skiheavenly.com/explore-the-resort/about-the-resort/guest-services",
    "checked": "2026-11-23"
+  },
+  "heuberg-arena-walmendingerhorn": {
+   "country": "AT",
+   "checked": "2026-12-13"
   },
   "hickory-center": {
    "country": "US",
@@ -1543,6 +1575,10 @@
   },
   "kandatsu-kogen-kandatsu-kogen-suki-ba": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "kappl": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "kaprun-kitzsteinhorn-maiskogel": {
@@ -1730,6 +1766,10 @@
    "country": "FR",
    "checked": "2026-11-24"
   },
+  "les-karellis": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "les-sybelles": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1812,6 +1852,10 @@
   },
   "makov-kasarne": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "malbun": {
+   "country": "LI",
    "checked": "2026-12-13"
   },
   "malino-brdo": {
