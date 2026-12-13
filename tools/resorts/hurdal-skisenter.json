@@ -39,5 +39,6 @@
  ],
  "isolated_notes": {
   "Sesamtrekker": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "24% of the run length has no rating in OpenStreetMap"
 }

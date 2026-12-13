@@ -1478,6 +1478,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "dundret-gallivare": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "dynaland": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -1843,6 +1847,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "iso-syote": {
+   "country": "FI",
+   "checked": "2026-12-13"
+  },
   "iwappara": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2018,6 +2026,10 @@
   },
   "klovsjo-storhogna": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "kompleks-pilsko-jontek": {
+   "country": "PL",
    "checked": "2026-12-13"
   },
   "kongsberg": {
@@ -2734,6 +2746,10 @@
   },
   "okutadami-maruyama": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "olos": {
+   "country": "FI",
    "checked": "2026-12-13"
   },
   "oppdal-skisenter": {

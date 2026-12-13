@@ -904,6 +904,11 @@
   "runs": 17,
   "lifts": 5
  },
+ "dundret-gallivare": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 8
+ },
  "dynaland": {
   "made": "2026-12-13",
   "runs": 17,
@@ -1319,6 +1324,11 @@
   "runs": 18,
   "lifts": 14
  },
+ "iso-syote": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 8
+ },
  "iwappara": {
   "made": "2026-12-13",
   "runs": 0,
@@ -1503,6 +1513,11 @@
   "made": "2026-12-13",
   "runs": 22,
   "lifts": 17
+ },
+ "kompleks-pilsko-jontek": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 9
  },
  "kongsberg": {
   "made": "2026-12-13",
@@ -2277,6 +2292,11 @@
  "okutadami-maruyama": {
   "made": "2026-12-13",
   "runs": 3,
+  "lifts": 5
+ },
+ "olos": {
+  "made": "2026-12-13",
+  "runs": 1,
   "lifts": 5
  },
  "oppdal-skisenter": {

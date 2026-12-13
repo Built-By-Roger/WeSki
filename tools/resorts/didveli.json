@@ -33,5 +33,6 @@
   "web": null
  },
  "area_name": "Didveli",
- "area_buffer": 300
+ "area_buffer": 300,
+ "hold": "build stopped: build_data.py failed:"
 }

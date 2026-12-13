@@ -39,5 +39,6 @@
   "web": "https://www.shahdag.az/"
  },
  "area_name": "Şahdağ Xizək Kompleksi",
- "area_buffer": 300
+ "area_buffer": 300,
+ "hold": "build stopped: build_data.py failed:"
 }

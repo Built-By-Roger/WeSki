@@ -42,5 +42,6 @@
  ],
  "isolated_notes": {
   "Lift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "2 runs climb more than 12 m; lifts not joined to the rest of the map (isolated by rule): Lift, Lift"
 }

@@ -3846,6 +3846,28 @@
   ]
  },
  {
+  "id": "dundret-gallivare",
+  "name": "Dundret / Gallivare",
+  "region": "Norrbotten, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 67.10175,
+  "lon": 20.61516,
+  "baseLat": 67.10559,
+  "baseLon": 20.63864,
+  "top": 755,
+  "base": 425,
+  "trails": 12,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 284728,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2408,
+   2702
+  ]
+ },
+ {
   "id": "dynaland",
   "name": "\u30c0\u30a4\u30ca\u30e9\u30f3\u30c9\u30b9\u30ad\u30fc\u5834, Dynaland",
   "region": "Gifu Prefecture, Japan",
@@ -5619,6 +5641,28 @@
   ]
  },
  {
+  "id": "iso-syote",
+  "name": "Iso-Syote",
+  "region": "Northern Ostrobothnia, Finland",
+  "tz": "Europe/Helsinki",
+  "lat": 65.62601,
+  "lon": 27.60546,
+  "baseLat": 65.62484,
+  "baseLon": 27.62869,
+  "top": 425,
+  "base": 235,
+  "trails": 0,
+  "lifts": 8,
+  "zones": true,
+  "bytes": 213117,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2184,
+   1848
+  ]
+ },
+ {
   "id": "iwappara",
   "name": "\u5ca9\u539f\u30b9\u30ad\u30fc\u5834, Iwappara",
   "region": "Niigata Prefecture, Japan",
@@ -6409,6 +6453,28 @@
   "ext": [
    5544,
    2590
+  ]
+ },
+ {
+  "id": "kompleks-pilsko-jontek",
+  "name": "Kompleks Pilsko-Jontek",
+  "region": "Silesian Voivodeship, Poland",
+  "tz": "Europe/Warsaw",
+  "lat": 49.53554,
+  "lon": 19.31892,
+  "baseLat": 49.55951,
+  "baseLon": 19.34735,
+  "top": 1433,
+  "base": 711,
+  "trails": 8,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 522545,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3290,
+   3990
   ]
  },
  {
@@ -9710,6 +9776,28 @@
   "ext": [
    2576,
    1862
+  ]
+ },
+ {
+  "id": "olos",
+  "name": "Olos",
+  "region": "Lapland, Finland",
+  "tz": "Europe/Helsinki",
+  "lat": 67.92376,
+  "lon": 23.80978,
+  "baseLat": 67.93168,
+  "baseLon": 23.81734,
+  "top": 504,
+  "base": 332,
+  "trails": 1,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 203246,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1568,
+   1820
   ]
  },
  {
