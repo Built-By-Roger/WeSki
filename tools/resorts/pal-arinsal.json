@@ -62,33 +62,10 @@
   "30m": 100.0
  },
  "two_way_lifts": [
-  "La Massana gondola"
- ],
- "isolated_lifts": [
-  "Arinsal",
   "Arinsal-Pal",
-  "Port Negre",
-  "el Cortal",
-  "els Orriols",
-  "els Planels",
-  "l'Escola I",
-  "l'Escola II",
-  "la Capa",
-  "la Tossa",
-  "les Fonts"
+  "La Massana gondola",
+  "els Orriols"
  ],
- "isolated_notes": {
-  "Arinsal": "rule: not joined to the rest of the lifts on the map",
-  "Arinsal-Pal": "rule: not joined to the rest of the lifts on the map",
-  "Port Negre": "rule: not joined to the rest of the lifts on the map",
-  "el Cortal": "rule: not joined to the rest of the lifts on the map",
-  "els Orriols": "rule: not joined to the rest of the lifts on the map",
-  "els Planels": "rule: not joined to the rest of the lifts on the map",
-  "l'Escola I": "rule: not joined to the rest of the lifts on the map",
-  "l'Escola II": "rule: not joined to the rest of the lifts on the map",
-  "la Capa": "rule: not joined to the rest of the lifts on the map",
-  "la Tossa": "rule: not joined to the rest of the lifts on the map",
-  "les Fonts": "rule: not joined to the rest of the lifts on the map"
- },
- "hold": "lifts not joined to the rest of the map (isolated by rule): Arinsal-Pal, les Fonts, la Tossa, Port Negre, els Orriols, Arinsal, el Cortal"
+ "isolated_lifts": [],
+ "isolated_notes": {}
 }
