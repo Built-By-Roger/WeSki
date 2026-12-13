@@ -1,0 +1,65 @@
+{
+ "id": "alpika",
+ "name": "Альпика-Сервис, Alpika",
+ "region": "Krasnodar, RU",
+ "tz": "Europe/Moscow",
+ "auto": true,
+ "area_osm": "relation/6930666",
+ "include_ways": [
+  329346916,
+  404919882,
+  404919883,
+  451858277,
+  549162052,
+  550835677,
+  550835680,
+  550835686,
+  554526240,
+  554526246,
+  916372668,
+  1022079631
+ ],
+ "osm_bbox": [
+  40.2744,
+  43.6138,
+  40.3485,
+  43.683
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "13d149d99871da1a68d9c327c075c67f7c5677d3",
+  "cc": "RU",
+  "runs": 8,
+  "lifts": 12,
+  "rated": 1.0,
+  "skimap": "2678",
+  "web": "https://polyanaski.ru/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Tirol"
+ ],
+ "isolated_lifts": [
+  "Dafna",
+  "Solo",
+  "Surface lift",
+  "Бугель 1600 верх",
+  "Бугель 1600 низ",
+  "Бугель в сноупарке"
+ ],
+ "isolated_notes": {
+  "Dafna": "rule: not joined to the rest of the lifts on the map",
+  "Solo": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map",
+  "Бугель 1600 верх": "rule: not joined to the rest of the lifts on the map",
+  "Бугель 1600 низ": "rule: not joined to the rest of the lifts on the map",
+  "Бугель в сноупарке": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "4 lift ends cut off: Бугель в сноупарке (верх) (base): not reachable: no way back; Бугель в сноупарке (верх) (top): not reachable: no way back; Бугель в сноупарке (низ) (base): not reachable: no way back; Бугель в сноупар; only 22 of 50 run pieces reachable from a lift; 5 runs no lift reaches; 6 dead-end runs; lifts not joined to the rest of the map (isolated by rule): Dafna"
+}

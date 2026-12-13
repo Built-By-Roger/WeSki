@@ -1,0 +1,39 @@
+{
+ "id": "sattel-hochstuckli",
+ "name": "Sattel-Hochstuckli",
+ "region": "Schwyz, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9080780",
+ "include_ways": [
+  27517489,
+  32100989,
+  394409096,
+  662018667,
+  662018668,
+  666300959
+ ],
+ "osm_bbox": [
+  8.6239,
+  47.051,
+  8.6793,
+  47.0863
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "04363b99935eba601ebcb4260527765fd732ebd6",
+  "cc": "CH",
+  "runs": 20,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "12960",
+  "web": "https://www.sattel-hochstuckli.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

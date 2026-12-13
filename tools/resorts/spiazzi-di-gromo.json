@@ -1,0 +1,40 @@
+{
+ "id": "spiazzi-di-gromo",
+ "name": "Spiazzi di Gromo",
+ "region": "Bergamo, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/1359316356",
+ "include_ways": [
+  238282334,
+  238282950,
+  253350778,
+  376992597,
+  1114966238
+ ],
+ "osm_bbox": [
+  9.9427,
+  45.9509,
+  9.9868,
+  45.9755
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "b7eea8038ccf0b8147528f2ab7e977c4f9f0c950",
+  "cc": "IT",
+  "runs": 16,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "4431",
+  "web": "https://www.spiazzidigromo.it/"
+ },
+ "area_name": "Spiazzi di Gromo",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

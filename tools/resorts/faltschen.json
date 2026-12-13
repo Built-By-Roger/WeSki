@@ -1,0 +1,38 @@
+{
+ "id": "faltschen",
+ "name": "Faltschen",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1227110188",
+ "include_ways": [
+  203276457,
+  205881904
+ ],
+ "osm_bbox": [
+  7.7144,
+  46.6208,
+  7.7351,
+  46.6341
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "acf498aaae3fcc01d9d302f0053ce7804361abde",
+  "cc": "CH",
+  "runs": 7,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "18059",
+  "web": "https://www.skilift-faltschen.ch/"
+ },
+ "area_name": "Faltschen",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

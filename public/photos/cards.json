@@ -59,6 +59,11 @@
   "runs": 1,
   "lifts": 4
  },
+ "aeschiallmend": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "afton-alps": {
   "made": "2026-11-25",
   "runs": 37,
@@ -133,6 +138,11 @@
   "made": "2026-12-13",
   "runs": 20,
   "lifts": 10
+ },
+ "alpine-valley-ohio": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 5
  },
  "alpine-valley-wisconsin": {
   "made": "2026-12-13",
@@ -269,6 +279,11 @@
   "runs": 6,
   "lifts": 9
  },
+ "areal-premyslov": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "areches-beaufort": {
   "made": "2026-12-13",
   "runs": 40,
@@ -294,15 +309,15 @@
   "runs": 146,
   "lifts": 48
  },
- "artesina": {
-  "made": "2026-12-13",
-  "runs": 28,
-  "lifts": 13
- },
  "asarigawa-onsen": {
   "made": "2026-12-13",
   "runs": 8,
   "lifts": 4
+ },
+ "ascou": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 7
  },
  "aspen-highlands": {
   "made": "2026-11-25",
@@ -333,6 +348,11 @@
   "made": "2026-12-13",
   "runs": 25,
   "lifts": 10
+ },
+ "axalp": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 4
  },
  "bachledova-dolina": {
   "made": "2026-12-13",
@@ -704,10 +724,20 @@
   "runs": 9,
   "lifts": 9
  },
+ "brantling-slopes": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 6
+ },
  "breckenridge": {
   "made": "2026-11-25",
   "runs": 213,
   "lifts": 35
+ },
+ "brentonico": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 11
  },
  "bretton-woods": {
   "made": "2026-11-25",
@@ -999,11 +1029,6 @@
   "runs": 53,
   "lifts": 33
  },
- "certov-javorniky": {
-  "made": "2026-12-13",
-  "runs": 7,
-  "lifts": 6
- },
  "chabanon": {
   "made": "2026-12-13",
   "runs": 24,
@@ -1124,10 +1149,10 @@
   "runs": 3,
   "lifts": 3
  },
- "confin-san-bernardino": {
+ "colere": {
   "made": "2026-12-13",
-  "runs": 11,
-  "lifts": 6
+  "runs": 13,
+  "lifts": 5
  },
  "cooper": {
   "made": "2026-12-13",
@@ -1254,6 +1279,11 @@
   "runs": 235,
   "lifts": 34
  },
+ "degersheim": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "destne-v-orlickych-horach": {
   "made": "2026-12-13",
   "runs": 6,
@@ -1374,6 +1404,11 @@
   "runs": 13,
   "lifts": 5
  },
+ "ehrwalder-alm": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 6
+ },
  "elatohori": {
   "made": "2026-12-13",
   "runs": 1,
@@ -1403,6 +1438,11 @@
   "made": "2026-12-13",
   "runs": 10,
   "lifts": 6
+ },
+ "embergeralm": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 5
  },
  "espace-cambre-d-aze": {
   "made": "2026-12-13",
@@ -1479,10 +1519,20 @@
   "runs": 70,
   "lifts": 14
  },
+ "fanningberg": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 5
+ },
  "fanpark-bobrovy-log": {
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 5
+ },
+ "feldberg": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 20
  },
  "fellhorn-kanzelwand": {
   "made": "2026-12-13",
@@ -1544,11 +1594,6 @@
   "runs": 102,
   "lifts": 38
  },
- "formigueres": {
-  "made": "2026-12-13",
-  "runs": 21,
-  "lifts": 7
- },
  "forni-di-sopra": {
   "made": "2026-12-13",
   "runs": 14,
@@ -1604,10 +1649,20 @@
   "runs": 90,
   "lifts": 34
  },
+ "galsterberg": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 5
+ },
  "galtur": {
   "made": "2026-12-13",
   "runs": 4,
   "lifts": 9
+ },
+ "gantrisch-gurnigel": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 2
  },
  "garceau": {
   "made": "2026-12-13",
@@ -1648,6 +1703,11 @@
   "made": "2026-12-13",
   "runs": 14,
   "lifts": 9
+ },
+ "gerardmer": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 18
  },
  "gerlitzen-alpe": {
   "made": "2026-12-13",
@@ -1698,6 +1758,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 6
+ },
+ "goulier-neige": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 5
  },
  "grachen": {
   "made": "2026-12-13",
@@ -1754,6 +1819,11 @@
   "runs": 54,
   "lifts": 9
  },
+ "greenpia-onuma": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
+ },
  "gressoney-saint-jean": {
   "made": "2026-12-13",
   "runs": 11,
@@ -1778,6 +1848,11 @@
   "made": "2026-12-13",
   "runs": 11,
   "lifts": 10
+ },
+ "grollerkopf-ubersaxen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "grong-skisenter": {
   "made": "2026-12-13",
@@ -1838,6 +1913,11 @@
   "made": "2026-12-13",
   "runs": 24,
   "lifts": 17
+ },
+ "hagenberg": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "hakodate-nanae-snowpark": {
   "made": "2026-12-13",
@@ -1929,6 +2009,11 @@
   "runs": 20,
   "lifts": 15
  },
+ "heutal": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 4
+ },
  "hickory-center": {
   "made": "2026-12-13",
   "runs": 15,
@@ -2004,6 +2089,11 @@
   "runs": 17,
   "lifts": 9
  },
+ "hochkossen-unterberghorn": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 9
+ },
  "hochlitten-riefensberg": {
   "made": "2026-12-13",
   "runs": 0,
@@ -2039,10 +2129,10 @@
   "runs": 15,
   "lifts": 7
  },
- "hohenbogen": {
+ "hohwald-beatenberg": {
   "made": "2026-12-13",
-  "runs": 0,
-  "lifts": 2
+  "runs": 1,
+  "lifts": 3
  },
  "holiday-mountain-new-york": {
   "made": "2026-12-13",
@@ -2148,6 +2238,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 3
+ },
+ "immenstadt": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "iox-arosa": {
   "made": "2026-12-13",
@@ -2284,6 +2379,11 @@
   "runs": 32,
   "lifts": 22
  },
+ "juwel-reith-im-alpbachtal": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 5
+ },
  "kaimaktsalan": {
   "made": "2026-12-13",
   "runs": 2,
@@ -2328,11 +2428,6 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 5
- },
- "kasberg-grunau-almtal": {
-  "made": "2026-12-13",
-  "runs": 18,
-  "lifts": 13
  },
  "kashimayari-snow": {
   "made": "2026-12-13",
@@ -2454,6 +2549,11 @@
   "runs": 0,
   "lifts": 3
  },
+ "kliny": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "klovsjo-storhogna": {
   "made": "2026-12-13",
   "runs": 22,
@@ -2504,6 +2604,11 @@
   "runs": 3,
   "lifts": 7
  },
+ "kreischberg": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 11
+ },
  "kristberg-silbertal": {
   "made": "2026-12-13",
   "runs": 1,
@@ -2513,6 +2618,11 @@
   "made": "2026-12-13",
   "runs": 50,
   "lifts": 27
+ },
+ "krvavec": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 13
  },
  "kubinska-hola": {
   "made": "2026-12-13",
@@ -2554,10 +2664,20 @@
   "runs": 0,
   "lifts": 5
  },
+ "la-bresse-lispach": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 5
+ },
  "la-clusaz": {
   "made": "2026-12-13",
   "runs": 78,
   "lifts": 51
+ },
+ "la-feclaz": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 6
  },
  "la-forclaz": {
   "made": "2026-12-13",
@@ -2619,6 +2739,11 @@
   "runs": 23,
   "lifts": 5
  },
+ "lachtal": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 10
+ },
  "lagazuoi-5-torri": {
   "made": "2026-12-13",
   "runs": 17,
@@ -2679,6 +2804,11 @@
   "runs": 136,
   "lifts": 69
  },
+ "le-granier": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 4
+ },
  "le-lioran": {
   "made": "2026-12-13",
   "runs": 52,
@@ -2688,6 +2818,11 @@
   "made": "2026-11-25",
   "runs": 59,
   "lifts": 9
+ },
+ "le-revard": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 5
  },
  "le-sauze-1400-le-super-sauze-1700": {
   "made": "2026-12-13",
@@ -2874,6 +3009,11 @@
   "runs": 86,
   "lifts": 7
  },
+ "loveland-valley": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
+ },
  "lutsen-mountains": {
   "made": "2026-11-25",
   "runs": 90,
@@ -2919,6 +3059,11 @@
   "runs": 52,
   "lifts": 6
  },
+ "makov": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "makov-kasarne": {
   "made": "2026-12-13",
   "runs": 6,
@@ -2962,6 +3107,11 @@
  "maple-ridge": {
   "made": "2026-12-13",
   "runs": 11,
+  "lifts": 4
+ },
+ "marbachegg": {
+  "made": "2026-12-13",
+  "runs": 0,
   "lifts": 4
  },
  "marble-mountain": {
@@ -3038,6 +3188,16 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 6
+ },
+ "metabief-mont-d-or": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 12
+ },
+ "mijanes-donezan": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 5
  },
  "mijoux-la-faucille": {
   "made": "2026-12-13",
@@ -3218,6 +3378,11 @@
   "made": "2026-12-13",
   "runs": 17,
   "lifts": 4
+ },
+ "monte-pora": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 7
  },
  "montgenevre": {
   "made": "2026-12-13",
@@ -3484,11 +3649,6 @@
   "runs": 24,
   "lifts": 23
  },
- "nara": {
-  "made": "2026-12-13",
-  "runs": 7,
-  "lifts": 7
- },
  "narvikfjellet": {
   "made": "2026-12-13",
   "runs": 4,
@@ -3523,6 +3683,11 @@
   "made": "2026-12-13",
   "runs": 7,
   "lifts": 8
+ },
+ "nesselwang-alpspitzbahnen": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 7
  },
  "nevis-range": {
   "made": "2026-12-13",
@@ -3584,6 +3749,11 @@
   "runs": 10,
   "lifts": 4
  },
+ "novy-hrozenkov-vranca": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 2
+ },
  "nowa-osada": {
   "made": "2026-12-13",
   "runs": 0,
@@ -3603,6 +3773,11 @@
   "made": "2026-12-13",
   "runs": 14,
   "lifts": 6
+ },
+ "nybroberget": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 4
  },
  "obergurgl-hochgurgl": {
   "made": "2026-12-13",
@@ -3814,11 +3989,6 @@
   "runs": 25,
   "lifts": 10
  },
- "pejo-3000": {
-  "made": "2026-12-13",
-  "runs": 12,
-  "lifts": 6
- },
  "pelion-agriolefkes-centre": {
   "made": "2026-12-13",
   "runs": 4,
@@ -3843,11 +4013,6 @@
   "made": "2026-12-13",
   "runs": 11,
   "lifts": 8
- },
- "peyragudes": {
-  "made": "2026-12-13",
-  "runs": 52,
-  "lifts": 23
  },
  "pheonix-park": {
   "made": "2026-12-13",
@@ -4059,6 +4224,11 @@
   "runs": 36,
   "lifts": 10
  },
+ "rangger-kopfl": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 5
+ },
  "ratschings-jaufen": {
   "made": "2026-12-13",
   "runs": 20,
@@ -4093,6 +4263,11 @@
   "made": "2026-11-25",
   "runs": 68,
   "lifts": 7
+ },
+ "rein-in-taufers-riva-di-tures-rein-in-ta": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "reiteralm": {
   "made": "2026-12-13",
@@ -4334,6 +4509,11 @@
   "runs": 0,
   "lifts": 3
  },
+ "rucaski": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 3
+ },
  "rukatunturi-ruka": {
   "made": "2026-12-13",
   "runs": 38,
@@ -4419,9 +4599,9 @@
   "runs": 0,
   "lifts": 4
  },
- "san-bernadino-pian-cales": {
+ "san-vigilio": {
   "made": "2026-12-13",
-  "runs": 4,
+  "runs": 2,
   "lifts": 4
  },
  "san-vito-di-cadore": {
@@ -4464,6 +4644,11 @@
   "runs": 14,
   "lifts": 12
  },
+ "sarn-heinzenberg": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
+ },
  "saskadena-six": {
   "made": "2026-12-13",
   "runs": 25,
@@ -4493,11 +4678,6 @@
   "made": "2026-12-13",
   "runs": 8,
   "lifts": 6
- },
- "schlick-2000": {
-  "made": "2026-12-13",
-  "runs": 34,
-  "lifts": 14
  },
  "schnalstal": {
   "made": "2026-12-13",
@@ -4558,11 +4738,6 @@
   "made": "2026-12-13",
   "runs": 124,
   "lifts": 48
- },
- "serlesbahnen": {
-  "made": "2026-12-13",
-  "runs": 6,
-  "lifts": 4
  },
  "serre-chevalier": {
   "made": "2026-12-13",
@@ -4779,6 +4954,11 @@
   "runs": 25,
   "lifts": 17
  },
+ "skiareal-kuncice": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 3
+ },
  "skiareal-novako": {
   "made": "2026-12-13",
   "runs": 7,
@@ -4787,6 +4967,11 @@
  "skiareal-plesivec": {
   "made": "2026-12-13",
   "runs": 0,
+  "lifts": 6
+ },
+ "skiareal-strazne": {
+  "made": "2026-12-13",
+  "runs": 2,
   "lifts": 6
  },
  "skiarena-andermatt-sedrun": {
@@ -4919,6 +5104,11 @@
   "runs": 211,
   "lifts": 14
  },
+ "snowcruse-onze": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
+ },
  "snowland": {
   "made": "2026-12-13",
   "runs": 14,
@@ -5028,6 +5218,11 @@
   "made": "2026-12-13",
   "runs": 9,
   "lifts": 4
+ },
+ "spiazzi-di-gromo": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 5
  },
  "spieljoch-fugen": {
   "made": "2026-12-13",
@@ -5329,6 +5524,11 @@
   "runs": 33,
   "lifts": 17
  },
+ "tannheim-neunerkopfle": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 6
+ },
  "tanvaldsky-spicak": {
   "made": "2026-12-13",
   "runs": 7,
@@ -5353,6 +5553,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 8
+ },
+ "tegelbergbahn": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 7
  },
  "telgart": {
   "made": "2026-12-13",
@@ -5479,6 +5684,11 @@
   "runs": 42,
   "lifts": 6
  },
+ "trafoi": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 3
+ },
  "treetops-sylvan": {
   "made": "2026-12-13",
   "runs": 21,
@@ -5508,6 +5718,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 5
+ },
+ "turracher-hohe": {
+  "made": "2026-12-13",
+  "runs": 38,
+  "lifts": 15
  },
  "tussey-mountain": {
   "made": "2026-12-13",
@@ -5553,6 +5768,11 @@
   "made": "2026-12-13",
   "runs": 63,
   "lifts": 32
+ },
+ "val-d-allos-le-seignus": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 6
  },
  "val-gardena-groden-gherdeina": {
   "made": "2026-11-25",
@@ -5693,6 +5913,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 5
+ },
+ "ward": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 6
  },
  "washigatake": {
   "made": "2026-12-13",
@@ -5839,6 +6064,11 @@
   "runs": 25,
   "lifts": 10
  },
+ "winterwelt-rehefeld": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 2
+ },
  "wiriehorn": {
   "made": "2026-12-13",
   "runs": 8,
@@ -5953,11 +6183,6 @@
   "made": "2026-12-13",
   "runs": 82,
   "lifts": 55
- },
- "zoncolan-concolan": {
-  "made": "2026-12-13",
-  "runs": 36,
-  "lifts": 16
  },
  "zuoz": {
   "made": "2026-12-13",

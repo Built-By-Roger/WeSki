@@ -1,0 +1,61 @@
+{
+ "id": "bannalp",
+ "name": "Bannalp",
+ "region": "Nidwalden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/14360203",
+ "include_ways": [
+  64260600,
+  173321438,
+  292300750,
+  292300752,
+  308794551,
+  308794553,
+  330517899,
+  330518170
+ ],
+ "osm_bbox": [
+  8.4135,
+  46.8676,
+  8.4573,
+  46.9002
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "e89d7aa7c9d0c48e2aebd902b6e39e3adc82d78f",
+  "cc": "CH",
+  "runs": 6,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "15595",
+  "web": "https://www.bannalp.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Luftseilbahn Fell-Chrüzhütte",
+  "Luftseilbahn Fell-Spis",
+  "Luftseilbahn Fellboden-Bannalpsee",
+  "Luftseilbahn Post-Haldiwald",
+  "Luftseilbahn Post-Schmidsboden",
+  "Luftseilbahn Spis-Sinsgäu",
+  "Skilift Chrüzhütte-Nätschboden",
+  "Skilift Urnerstafel-Nätschboden"
+ ],
+ "isolated_notes": {
+  "Luftseilbahn Fell-Chrüzhütte": "rule: not joined to the rest of the lifts on the map",
+  "Luftseilbahn Fell-Spis": "rule: not joined to the rest of the lifts on the map",
+  "Luftseilbahn Fellboden-Bannalpsee": "rule: not joined to the rest of the lifts on the map",
+  "Luftseilbahn Post-Haldiwald": "rule: not joined to the rest of the lifts on the map",
+  "Luftseilbahn Post-Schmidsboden": "rule: not joined to the rest of the lifts on the map",
+  "Luftseilbahn Spis-Sinsgäu": "rule: not joined to the rest of the lifts on the map",
+  "Skilift Chrüzhütte-Nätschboden": "rule: not joined to the rest of the lifts on the map",
+  "Skilift Urnerstafel-Nätschboden": "rule: not joined to the rest of the lifts on the map"
+ }
+}

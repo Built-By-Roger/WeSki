@@ -1,0 +1,38 @@
+{
+ "id": "lopusna-dolina",
+ "name": "Lopušná Dolina",
+ "region": "Presov, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "relation/17230201",
+ "include_ways": [
+  254270886,
+  254270889,
+  254325264,
+  254325265
+ ],
+ "osm_bbox": [
+  20.154,
+  49.0312,
+  20.1661,
+  49.0432
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "5252672a8d1ee5f2a707f5f8ce279a36dff88b83",
+  "cc": "SK",
+  "runs": 5,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "14261",
+  "web": "https://svitlopusnadolina.sk/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}
