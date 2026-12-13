@@ -1,0 +1,52 @@
+{
+ "id": "les-rousses-vaud",
+ "name": "Les Rousses",
+ "region": "Vaud, Switzerland",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/3161169",
+ "include_ways": [
+  23439632,
+  23439639,
+  23439657,
+  30634700,
+  30634702,
+  30634703,
+  30634707,
+  30634709,
+  30634711,
+  30656555,
+  30656558,
+  119960026,
+  246077632,
+  266178758,
+  266618671,
+  673055422,
+  819455133,
+  908224287
+ ],
+ "osm_bbox": [
+  6.0409,
+  46.423,
+  6.1407,
+  46.5359
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "c4b221a54713b4e084b5bae02668c68dfaf6c1e3",
+  "cc": "CH",
+  "runs": 94,
+  "lifts": 18,
+  "rated": 0.989,
+  "skimap": "931",
+  "web": "https://www.lesrousses.com/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "Build failed: the terrain has holes over 47% of the resort bounds (Swiss terrain source); needs a Copernicus fill, as in lane A commit 54a8511 once it reaches main."
+}

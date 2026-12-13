@@ -1,0 +1,61 @@
+{
+ "id": "pra-loup-1600",
+ "name": "Pra-Loup 1600",
+ "region": "Alpes-de-Haute-Provence, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/19325185",
+ "include_ways": [
+  218801804,
+  218802155,
+  218802156,
+  218802157,
+  218807885,
+  218807886,
+  218807888,
+  251556194,
+  251556681,
+  251556784,
+  262941063,
+  276718520,
+  276718521,
+  276718523,
+  276781307,
+  320262611,
+  320262808,
+  551027030,
+  1034649021,
+  1155187487,
+  1410910544
+ ],
+ "osm_bbox": [
+  6.5378,
+  44.2939,
+  6.6237,
+  44.3774
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "4236aff4e09a8a34af56ec12b7c0085e579204db",
+  "cc": "FR",
+  "runs": 245,
+  "lifts": 21,
+  "rated": 1.0,
+  "skimap": "664",
+  "web": "https://www.praloup.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "TSF3 Agneliers"
+ ],
+ "isolated_notes": {
+  "TSF3 Agneliers": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "13 runs drawn twice; lifts not joined to the rest of the map (isolated by rule): TSF3 Agneliers"
+}

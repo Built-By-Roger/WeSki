@@ -1,0 +1,75 @@
+{
+ "id": "engelberg-titlis",
+ "name": "Engelberg Titlis",
+ "region": "Nidwalden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9202820",
+ "include_ways": [
+  14968159,
+  14968163,
+  14968166,
+  14968168,
+  14968171,
+  14968174,
+  23345217,
+  26691873,
+  31869548,
+  40399282,
+  52315350,
+  105068746,
+  105068763,
+  105068765,
+  255455136,
+  305675264,
+  330855836,
+  333299932,
+  333299933,
+  719574404,
+  719574405,
+  968150754,
+  969609557,
+  969807654,
+  1079129619,
+  1365215913,
+  1387051174,
+  1507486394,
+  1507486395,
+  1528211013
+ ],
+ "osm_bbox": [
+  8.3568,
+  46.7635,
+  8.444,
+  46.8236
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "97e9df8fc8d999cf9e62628866e49af00598fba0",
+  "cc": "CH",
+  "runs": 96,
+  "lifts": 30,
+  "rated": 0.927,
+  "skimap": "1005",
+  "web": "https://www.engelberg.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Luftseilbahn Gerschnialp-Trübsee"
+ ],
+ "isolated_lifts": [
+  "Kinderskilift \"Snowtubing\"",
+  "Titlis Connect"
+ ],
+ "isolated_notes": {
+  "Kinderskilift \"Snowtubing\"": "rule: tubing or sledding lift",
+  "Titlis Connect": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts 22 of OpenSkiMap's 30; only 22 of the 30 lifts OpenSkiMap assigns are on the map; lifts not joined to the rest of the map (isolated by rule): Titlis Connect"
+}

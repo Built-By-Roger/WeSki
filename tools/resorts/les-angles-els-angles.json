@@ -1,0 +1,54 @@
+{
+ "id": "les-angles-els-angles",
+ "name": "Les Angles, Els Angles",
+ "region": "Pyrénées-Orientales, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/2946722",
+ "include_ways": [
+  28661115,
+  28661122,
+  31052037,
+  33043633,
+  88074341,
+  88074349,
+  88074373,
+  88074498,
+  88074508,
+  88091566,
+  88091578,
+  88091579,
+  88091582,
+  88091584,
+  88091590,
+  203981327,
+  265432098,
+  265432099,
+  265432100,
+  1037839820,
+  1037839826
+ ],
+ "osm_bbox": [
+  2.0222,
+  42.5513,
+  2.0813,
+  42.5916
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "a2fed1f3149f7c9e4f9ccaac4b8e29f0bfccd632",
+  "cc": "FR",
+  "runs": 67,
+  "lifts": 21,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
