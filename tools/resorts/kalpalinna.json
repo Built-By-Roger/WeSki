@@ -1,0 +1,43 @@
+{
+ "id": "kalpalinna",
+ "name": "Kalpalinna",
+ "region": "Tavastia Proper, Finland",
+ "tz": "Europe/Helsinki",
+ "auto": true,
+ "area_osm": "way/292433765",
+ "include_ways": [
+  196668542,
+  196668549,
+  564839797,
+  564839889,
+  564839948,
+  1007781070,
+  1009712255
+ ],
+ "osm_bbox": [
+  24.5801,
+  60.9237,
+  24.613,
+  60.936
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0e2c565d2cef733700f4aa490cf4c692e9cbfbd3",
+  "cc": "FI",
+  "runs": 13,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "14294",
+  "web": "https://kalpalinna.fi/"
+ },
+ "area_name": "Kalpalinna",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "5 runs drawn twice; 1 runs climb more than 12 m; 25% of the run length has no rating in OpenStreetMap"
+}

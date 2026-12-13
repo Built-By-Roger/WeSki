@@ -1,0 +1,50 @@
+{
+ "id": "resort-nizhny-novgorod",
+ "name": "Горнолыжный комплекс \"Хабарское\"",
+ "region": "Nizhny Novgorod, RU",
+ "tz": "Europe/Moscow",
+ "auto": true,
+ "area_osm": "way/1243584830",
+ "include_ways": [
+  207565143,
+  207565144,
+  207565148,
+  207565152,
+  207565156,
+  228474824,
+  1243584832
+ ],
+ "osm_bbox": [
+  43.4185,
+  56.1763,
+  43.4415,
+  56.1895
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "baad45b9124f4fc5173e03a59f5b945aa1c20480",
+  "cc": "RU",
+  "runs": 13,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "6119",
+  "web": "https://habarskoe.ru/"
+ },
+ "area_name": "Горнолыжный комплекс \"Хабарское\"",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}
