@@ -234,6 +234,11 @@
   "runs": 62,
   "lifts": 8
  },
+ "brimacombe": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 7
+ },
  "bristol-mountain": {
   "made": "2026-11-25",
   "runs": 39,
@@ -299,6 +304,11 @@
   "runs": 46,
   "lifts": 7
  },
+ "chicopee": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 8
+ },
  "china-peak-mountain": {
   "made": "2026-11-25",
   "runs": 44,
@@ -349,6 +359,11 @@
   "runs": 63,
   "lifts": 8
  },
+ "dagmar": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 6
+ },
  "deer-valley": {
   "made": "2026-11-25",
   "runs": 235,
@@ -388,6 +403,11 @@
   "made": "2026-11-25",
   "runs": 13,
   "lifts": 5
+ },
+ "glen-eden": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 6
  },
  "gore-mountain": {
   "made": "2026-11-25",
@@ -644,6 +664,11 @@
   "runs": 59,
   "lifts": 8
  },
+ "mont-rigaud": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 3
+ },
  "mont-sainte-anne": {
   "made": "2026-11-25",
   "runs": 70,
@@ -788,6 +813,11 @@
   "made": "2026-12-13",
   "runs": 39,
   "lifts": 6
+ },
+ "northeast-slopes": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 3
  },
  "northstar-at-tahoe": {
   "made": "2026-11-25",
@@ -984,6 +1014,11 @@
   "runs": 30,
   "lifts": 15
  },
+ "snow-trails": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 8
+ },
  "snow-valley-mountain": {
   "made": "2026-11-25",
   "runs": 28,
@@ -1134,6 +1169,11 @@
   "runs": 51,
   "lifts": 12
  },
+ "timberline-mountain": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 4
+ },
  "touristique-stoneham": {
   "made": "2026-11-25",
   "runs": 42,
@@ -1218,6 +1258,11 @@
   "made": "2026-11-25",
   "runs": 47,
   "lifts": 4
+ },
+ "willard-mountain": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 5
  },
  "wilmot-mountain": {
   "made": "2026-11-25",

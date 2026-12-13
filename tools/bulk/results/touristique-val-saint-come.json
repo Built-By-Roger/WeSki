@@ -1,0 +1,23 @@
+{
+ "id": "touristique-val-saint-come",
+ "reachable": [
+  49,
+  49
+ ],
+ "auto_joins": 1,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [-73.8864, 46.2686, -73.8628, 46.2828] to [-73.8946, 46.2634, -73.8564, 46.2913]"
+ ],
+ "seconds": 52,
+ "failed": null,
+ "built": "2026-12-13"
+}

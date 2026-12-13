@@ -349,6 +349,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "brimacombe": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "bristol-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -424,6 +428,10 @@
    "source": "https://catamountski.com/winter/the-mountain/uphill",
    "checked": "2026-11-23"
   },
+  "chicopee": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "china-peak-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -485,6 +493,10 @@
    "country": "CA",
    "checked": "2026-11-24"
   },
+  "dagmar": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "deer-valley": {
    "country": "US",
    "phone": "435-645-6804",
@@ -528,6 +540,10 @@
   "geto-kogen": {
    "country": "JP",
    "checked": "2026-11-23"
+  },
+  "glen-eden": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "gore-mountain": {
    "country": "US",
@@ -836,6 +852,10 @@
    "note": "printed beside Patrouille on the resort 2025-26 trail map",
    "checked": "2026-11-24"
   },
+  "mont-rigaud": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mont-sainte-anne": {
    "country": "CA",
    "checked": "2026-11-23"
@@ -987,6 +1007,10 @@
    "checked": "2026-11-24"
   },
   "nordic-valley-wolf-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "northeast-slopes": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -1226,6 +1250,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "snow-trails": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "snow-valley-mountain": {
    "country": "US",
    "checked": "2026-11-23"
@@ -1426,6 +1454,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "timberline-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "touristique-stoneham": {
    "country": "CA",
    "checked": "2026-11-24"
@@ -1527,6 +1559,10 @@
    "label": "Wildcat Ski Patrol",
    "source": "https://www.skiwildcat.com/-/aemasset/sitecore/wildcat/maps/20221122_WC_winter-trail_map_001.pdf",
    "checked": "2026-11-24"
+  },
+  "willard-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "wilmot-mountain": {
    "country": "US",
