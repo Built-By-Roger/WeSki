@@ -179,8 +179,6 @@ GENERAL = {"CA": [{"phone": "911", "label": "Emergency services (police, fire, a
            "IT": [{"phone": "112", "label": "European emergency number (also mountain rescue)", "tel": "112"}],
            # Slovakia, Czechia, Poland: 112 reaches every service including mountain rescue
            "SK": [{"phone": "112", "label": "European emergency number (also mountain rescue)", "tel": "112"}],
-           "LI": [{"phone": "144", "label": "Ambulance and rescue", "tel": "144"},
-                  {"phone": "112", "label": "European emergency number", "tel": "112"}],
            "CZ": [{"phone": "112", "label": "European emergency number (also mountain rescue)", "tel": "112"}],
            "PL": [{"phone": "112", "label": "European emergency number (also mountain rescue)", "tel": "112"}],
            # Norway: 112 police, 113 ambulance (medical emergencies), 110 fire
@@ -197,15 +195,6 @@ GENERAL = {"CA": [{"phone": "911", "label": "Emergency services (police, fire, a
                   {"phone": "119", "label": "Fire", "tel": "119"}]}
 
 
-# Sourced general numbers (tools/bulk/emergency_general.json): Wikipedia's "List of emergency telephone numbers"
-# (read 2026-12-13); Croatia from "Telephone numbers in Croatia"; Liechtenstein from the "112" article, where 112
-# reaches the police only, so the ambulance number 144 comes first. Lebanon is left out: the page contradicts itself.
-# These win over the numbers typed into GENERAL above, and a country with neither is held (never guess a number).
-_EG = f"{ROOT}/tools/bulk/emergency_general.json"
-SOURCED = json.load(open(_EG)) if os.path.exists(_EG) else {}
-GENERAL.update(SOURCED)
-
-
 def emergency(rows):
     """Every published mountain needs an entry in src/emergency.json (tests/emergency.test.js): its country only,
     so the SOS sheet shows the general numbers. A ski patrol number is never guessed: it is added by hand from the
@@ -215,7 +204,6 @@ def emergency(rows):
     d = json.load(open(p))
     for cc, nums in GENERAL.items():
         d["general"].setdefault(cc, nums)
-    d["general"].update(SOURCED)
     for r in rows:
         cfg = load(f"{ROOT}/tools/resorts/{r['id']}.json")
         cc = cfg.get("openskimap", {}).get("cc") or CC.get(cfg["region"].rsplit(", ", 1)[-1])

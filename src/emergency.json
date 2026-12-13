@@ -512,6 +512,10 @@
   ]
  },
  "resorts": {
+  "365-imajo-365": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "4-vallees-verbier-la-tzoumaz-nendaz-veys": {
    "country": "CH",
    "phone": "144",
@@ -538,6 +542,10 @@
    "checked": "2026-11-23"
   },
   "aizu-kogen-daikura": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "aizu-kogen-takahata": {
    "country": "JP",
    "checked": "2026-12-13"
   },
@@ -1317,6 +1325,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "edelweiss": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "eldora": {
    "country": "US",
    "phone": "303-258-8102",
@@ -1584,6 +1596,10 @@
   },
   "hyland-hills": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "iizuna-higashi-kogen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "ishiuchi-maruyama": {
@@ -2631,6 +2647,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "rosa-khutor": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "rotarun": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2679,6 +2699,10 @@
   "santa-fe-santa-fe-q38555": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "sapporo-teine": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "saskadena-six": {
    "country": "US",
@@ -3101,6 +3125,10 @@
    "label": "Tamarack emergencies only (security)",
    "source": "https://skimap.org/skimaps/view/49309",
    "checked": "2026-11-23"
+  },
+  "tandadalen": {
+   "country": "SE",
+   "checked": "2026-12-13"
   },
   "tanndalen": {
    "country": "SE",

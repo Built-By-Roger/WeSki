@@ -1,5 +1,26 @@
 [
  {
+  "id": "365-imajo-365",
+  "name": "\u4eca\u5e84365\u30b9\u30ad\u30fc\u5834, Imajo 365",
+  "region": "Fukui Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 35.72111,
+  "lon": 136.13512,
+  "baseLat": 35.72256,
+  "baseLon": 136.14842,
+  "top": 754,
+  "base": 433,
+  "trails": 3,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 186220,
+  "checked": false,
+  "ext": [
+   2198,
+   1806
+  ]
+ },
+ {
   "id": "4-vallees-verbier-la-tzoumaz-nendaz-veys",
   "name": "Verbier \u2013 4 Vall\u00e9es",
   "region": "Valais, Switzerland",
@@ -123,6 +144,27 @@
   "ext": [
    2324,
    1680
+  ]
+ },
+ {
+  "id": "aizu-kogen-takahata",
+  "name": "\u4f1a\u6d25\u9ad8\u539f \u9ad8\u7551\u30b9\u30ad\u30fc\u5834, Aizu Kogen Takahata",
+  "region": "Fukushima Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 37.08439,
+  "lon": 139.46225,
+  "baseLat": 37.09987,
+  "baseLon": 139.44851,
+  "top": 1249,
+  "base": 715,
+  "trails": 10,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 224966,
+  "checked": false,
+  "ext": [
+   2212,
+   2772
   ]
  },
  {
@@ -543,7 +585,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -904,7 +946,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1645,7 +1687,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2237,7 +2279,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2258,7 +2300,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -3560,6 +3602,27 @@
   ]
  },
  {
+  "id": "edelweiss",
+  "name": "\u30a8\u30fc\u30c7\u30eb\u30ef\u30a4\u30b9\u30b9\u30ad\u30fc\u30ea\u30be\u30fc\u30c8, Edelweiss",
+  "region": "Tochigi Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.91298,
+  "lon": 139.75702,
+  "baseLat": 36.92519,
+  "baseLon": 139.75034,
+  "top": 1475,
+  "base": 1246,
+  "trails": 6,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 188943,
+  "checked": false,
+  "ext": [
+   1722,
+   2282
+  ]
+ },
+ {
   "id": "eldora",
   "name": "Eldora",
   "region": "Colorado, USA",
@@ -4169,7 +4232,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -4276,7 +4339,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -4447,7 +4510,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -4812,6 +4875,27 @@
   "ext": [
    1204,
    1666
+  ]
+ },
+ {
+  "id": "iizuna-higashi-kogen",
+  "name": "\u3044\u3044\u3065\u306a\u30ea\u30be\u30fc\u30c8\u30b9\u30ad\u30fc\u5834, IIZUNA HIGASHI KOGEN RESORT",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.74379,
+  "lon": 138.14736,
+  "baseLat": 36.73879,
+  "baseLon": 138.17122,
+  "top": 1471,
+  "base": 924,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 204650,
+  "checked": false,
+  "ext": [
+   3024,
+   1778
   ]
  },
  {
@@ -7130,7 +7214,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -8936,7 +9020,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -9456,6 +9540,28 @@
   ]
  },
  {
+  "id": "rosa-khutor",
+  "name": "\u0420\u043e\u0437\u0430 \u0425\u0443\u0442\u043e\u0440, Rosa Khutor",
+  "region": "Krasnodar, RU",
+  "tz": "Europe/Moscow",
+  "lat": 43.61217,
+  "lon": 40.33151,
+  "baseLat": 43.6718,
+  "baseLon": 40.29802,
+  "top": 2453,
+  "base": 563,
+  "trails": 44,
+  "lifts": 27,
+  "zones": true,
+  "bytes": 1546399,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4732,
+   8652
+  ]
+ },
+ {
   "id": "rotarun",
   "name": "Rotarun",
   "region": "Idaho, USA",
@@ -9663,6 +9769,27 @@
   "ext": [
    3164,
    2198
+  ]
+ },
+ {
+  "id": "sapporo-teine",
+  "name": "\u30b5\u30c3\u30dd\u30ed\u30c6\u30a4\u30cd, Sapporo Teine",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.07391,
+  "lon": 141.19698,
+  "baseLat": 43.10425,
+  "baseLon": 141.2076,
+  "top": 986,
+  "base": 340,
+  "trails": 14,
+  "lifts": 12,
+  "zones": true,
+  "bytes": 391644,
+  "checked": false,
+  "ext": [
+   2114,
+   4886
   ]
  },
  {
@@ -9957,7 +10084,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -11514,6 +11641,28 @@
   ]
  },
  {
+  "id": "tandadalen",
+  "name": "Tand\u00e5dalen",
+  "region": "Dalarna, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 61.17384,
+  "lon": 13.02334,
+  "baseLat": 61.17502,
+  "baseLon": 13.00022,
+  "top": 857,
+  "base": 627,
+  "trails": 26,
+  "lifts": 26,
+  "zones": true,
+  "bytes": 540598,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4424,
+   2282
+  ]
+ },
+ {
   "id": "tanndalen",
   "name": "T\u00e4nndalen",
   "region": "Jamtland, Sweden",
@@ -12397,7 +12546,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

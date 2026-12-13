@@ -1,0 +1,39 @@
+{
+ "id": "365-imajo-365",
+ "name": "今庄365スキー場, Imajo 365",
+ "region": "Fukui Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201640645",
+ "include_ways": [
+  452644577,
+  452644578,
+  452644579,
+  452644580
+ ],
+ "osm_bbox": [
+  136.1315,
+  35.7149,
+  136.1529,
+  35.7285
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "84355f966737ef3a9be6efdc3606b52914715f1a",
+  "cc": "JP",
+  "runs": 12,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1576",
+  "web": "https://imajyo365.jp/"
+ },
+ "area_name": "今庄365スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

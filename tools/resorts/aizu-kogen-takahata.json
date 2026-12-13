@@ -1,0 +1,39 @@
+{
+ "id": "aizu-kogen-takahata",
+ "name": "会津高原 高畑スキー場, Aizu Kogen Takahata",
+ "region": "Fukushima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/322328448",
+ "include_ways": [
+  257216473,
+  257216481,
+  257216486,
+  257216488
+ ],
+ "osm_bbox": [
+  139.4451,
+  37.0806,
+  139.4669,
+  37.1037
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "b21394c2e565cffa82d8a028df952a1b08b7e71b",
+  "cc": "JP",
+  "runs": 10,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1410",
+  "web": "https://www.takahata-ski.net/"
+ },
+ "area_name": "会津高原 高畑スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
