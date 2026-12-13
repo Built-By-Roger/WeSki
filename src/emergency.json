@@ -423,6 +423,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "camp-fortune": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "campgaw-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -525,6 +529,10 @@
    "country": "CA",
    "checked": "2026-11-24"
   },
+  "de-du-mont-bellevue": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "deer-valley": {
    "country": "US",
    "phone": "435-645-6804",
@@ -626,6 +634,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "hatley-pointe": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "heavenly": {
    "country": "US",
    "phone": "530-542-6944",
@@ -645,6 +657,10 @@
    "label": "Hidden Valley Ski Patrol",
    "source": "https://skimap.org/skimaps/view/30652",
    "checked": "2026-11-24"
+  },
+  "hockley-valley": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "holiday-mountain-new-york": {
    "country": "US",
@@ -774,6 +790,10 @@
   "lake-louise": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "lakeridge": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "le-grand-domaine": {
    "country": "FR",
@@ -915,6 +935,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "mont-cascades": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mont-gabriel": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -935,6 +959,10 @@
   "mont-sainte-anne": {
    "country": "CA",
    "checked": "2026-11-23"
+  },
+  "mont-ste-marie": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "mont-sutton": {
    "country": "CA",
@@ -1272,6 +1300,10 @@
    "source": "https://www.saddlebackmaine.com/about-us/ski-patrol/",
    "checked": "2026-11-23"
   },
+  "saint-bruno": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "sandia-peak": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1409,6 +1441,10 @@
    "source": "https://www.solitudemountain.com/mountain-and-village/mountain-information/mountain-safety",
    "checked": "2026-11-23"
   },
+  "sommet-edelweiss": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "sommet-olympia": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1513,6 +1549,10 @@
    "label": "Sunday River Ski Patrol",
    "source": "https://www.sundayriver.com/contact",
    "checked": "2026-11-23"
+  },
+  "swiss-valley-lodge": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "tahoe-donner-downhill": {
    "country": "US",

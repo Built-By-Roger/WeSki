@@ -309,6 +309,11 @@
   "runs": 35,
   "lifts": 15
  },
+ "camp-fortune": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 7
+ },
  "campgaw-mountain": {
   "made": "2026-12-13",
   "runs": 11,
@@ -398,6 +403,11 @@
   "made": "2026-11-25",
   "runs": 63,
   "lifts": 8
+ },
+ "de-du-mont-bellevue": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 2
  },
  "deer-valley": {
   "made": "2026-11-25",
@@ -494,6 +504,11 @@
   "runs": 28,
   "lifts": 22
  },
+ "hatley-pointe": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 4
+ },
  "heavenly": {
   "made": "2026-11-25",
   "runs": 132,
@@ -508,6 +523,11 @@
   "made": "2026-11-25",
   "runs": 30,
   "lifts": 7
+ },
+ "hockley-valley": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 4
  },
  "holiday-mountain-new-york": {
   "made": "2026-12-13",
@@ -623,6 +643,11 @@
   "made": "2026-11-25",
   "runs": 161,
   "lifts": 13
+ },
+ "lakeridge": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 6
  },
  "le-grand-domaine": {
   "made": "2026-12-13",
@@ -749,6 +774,11 @@
   "runs": 42,
   "lifts": 7
  },
+ "mont-cascades": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 6
+ },
  "mont-gabriel": {
   "made": "2026-12-13",
   "runs": 25,
@@ -768,6 +798,11 @@
   "made": "2026-11-25",
   "runs": 70,
   "lifts": 9
+ },
+ "mont-ste-marie": {
+  "made": "2026-12-13",
+  "runs": 28,
+  "lifts": 3
  },
  "mont-sutton": {
   "made": "2026-11-25",
@@ -1059,6 +1094,11 @@
   "runs": 66,
   "lifts": 5
  },
+ "saint-bruno": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 7
+ },
  "sandia-peak": {
   "made": "2026-11-25",
   "runs": 62,
@@ -1184,6 +1224,11 @@
   "runs": 87,
   "lifts": 9
  },
+ "sommet-edelweiss": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 6
+ },
  "sommet-olympia": {
   "made": "2026-12-13",
   "runs": 35,
@@ -1273,6 +1318,11 @@
   "made": "2026-11-25",
   "runs": 136,
   "lifts": 19
+ },
+ "swiss-valley-lodge": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 5
  },
  "tahoe-donner-downhill": {
   "made": "2026-12-13",

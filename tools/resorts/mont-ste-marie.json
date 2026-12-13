@@ -1,0 +1,38 @@
+{
+ "id": "mont-ste-marie",
+ "name": "Mont Ste. Marie",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/387976211",
+ "include_ways": [
+  258782200,
+  258782201,
+  258782202
+ ],
+ "osm_bbox": [
+  -75.898,
+  45.92,
+  -75.8443,
+  45.9548
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "d24745dc804b0fcdeb509d24a353f5f7a7947d63",
+  "cc": "CA",
+  "runs": 37,
+  "lifts": 3,
+  "rated": 0.946,
+  "skimap": "92",
+  "web": "https://montstemarie.com/"
+ },
+ "area_name": "Mont Ste. Marie",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}
