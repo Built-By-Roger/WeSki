@@ -1,0 +1,42 @@
+{
+ "id": "ikenotaira-onsen-alpen-blick",
+ "name": "池の平温泉アルペンブリックスキー場, Ikenotaira Onsen ALPEN BLICK",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937086873",
+ "include_ways": [
+  397896336,
+  397896400,
+  397896563,
+  397896603,
+  397904737,
+  455397218
+ ],
+ "osm_bbox": [
+  138.1355,
+  36.8655,
+  138.1755,
+  36.8816
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "70117d575894ee68db6d7763a4c54da70f5fc4ae",
+  "cc": "JP",
+  "runs": 18,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1511",
+  "web": "https://alpenblick-resort.com/"
+ },
+ "area_name": "池の平温泉アルペンブリックスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs no lift reaches"
+}

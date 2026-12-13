@@ -574,6 +574,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "arabba": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "arapahoe-basin": {
    "country": "US",
    "checked": "2026-11-24"
@@ -629,6 +633,10 @@
   "attitash-mountain": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "aussois": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "badger-pass": {
    "country": "US",
@@ -755,6 +763,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "bjornrike": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "black-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -815,6 +827,10 @@
    "label": "Ski patrol",
    "source": "https://skimap.org/skimaps/view/38726",
    "checked": "2026-11-24"
+  },
+  "bournak": {
+   "country": "CZ",
+   "checked": "2026-12-13"
   },
   "bousquet-mountain": {
    "country": "US",
@@ -1004,6 +1020,10 @@
   },
   "cardrona-alpine": {
    "country": "NZ",
+   "checked": "2026-12-13"
+  },
+  "carezza": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "cascade-mountain": {
@@ -1212,6 +1232,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "echo-valley-nagano-prefecture": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "echo-valley-washington": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1345,6 +1369,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "hafjell": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "hakuba-happo-one": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -1453,6 +1481,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "iwappara": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "jack-frost-mountain": {
    "country": "US",
    "phone": "570-443-4708",
@@ -1507,6 +1539,10 @@
   },
   "juwel-alpbachtal-wildschonau": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "kandatsu-kogen-kandatsu-kogen-suki-ba": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "kaprun-kitzsteinhorn-maiskogel": {
@@ -1574,6 +1610,14 @@
    "country": "AT",
    "checked": "2026-11-24"
   },
+  "klovsjo-storhogna": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "kongsberg": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "kralicak": {
    "country": "CZ",
    "checked": "2026-12-13"
@@ -1583,6 +1627,10 @@
    "checked": "2026-12-13"
   },
   "la-clusaz": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "la-norma": {
    "country": "FR",
    "checked": "2026-12-13"
   },
@@ -1761,6 +1809,10 @@
    "label": "Magic Mountain Ski Patrol",
    "source": "https://magicmtn.com/?p=204",
    "checked": "2026-11-23"
+  },
+  "makov-kasarne": {
+   "country": "SK",
+   "checked": "2026-12-13"
   },
   "malino-brdo": {
    "country": "SK",
@@ -2109,6 +2161,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "nesfjellet-alpinsenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "niseko-united": {
    "country": "JP",
    "checked": "2026-11-24"
@@ -2249,6 +2305,10 @@
    "country": "AU",
    "checked": "2026-12-13"
   },
+  "pheonix-park": {
+   "country": "KR",
+   "checked": "2026-12-13"
+  },
   "phoenix-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2256,6 +2316,10 @@
   "pico-mountain": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "pila": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "pine-creek": {
    "country": "US",
@@ -2366,6 +2430,10 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "resort-hebei-504760": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
   "resort-hebei-958659": {
    "country": "CN",
    "checked": "2026-12-13"
@@ -2419,6 +2487,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "saint-luc-chandolin": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "sandia-peak": {
    "country": "US",
    "checked": "2026-11-24"
@@ -2439,6 +2511,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "schnalstal": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "schuss-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2446,6 +2522,10 @@
   "schweitzer-mountain": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "scuol-motta-naluns": {
+   "country": "CH",
+   "checked": "2026-12-13"
   },
   "serfaus-fiss-ladis": {
    "country": "AT",
@@ -2717,6 +2797,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "sugadaira-taro": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "sugadairakogen-pine-beak": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2963,6 +3047,10 @@
   },
   "vallee-bleue": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "vemdalsskalet": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "veterans-memorial": {
