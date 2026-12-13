@@ -1059,6 +1059,10 @@
    "country": "SK",
    "checked": "2026-12-13"
   },
+  "cerro-bayo": {
+   "country": "AR",
+   "checked": "2026-12-13"
+  },
   "chamrousse-isere-13e89a": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1882,6 +1886,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "mlade-buky": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "mohawk-mountain": {
    "country": "US",
    "phone": "860-672-6100 ext. 134",
@@ -2584,6 +2592,10 @@
    "country": "AT",
    "checked": "2026-11-24"
   },
+  "sinaia": {
+   "country": "RO",
+   "checked": "2026-12-13"
+  },
   "sipapu-and-summer": {
    "country": "US",
    "checked": "2026-12-13"
@@ -3045,6 +3057,10 @@
    "source": "https://www.valthorens.com/en/ski/securite-secours/",
    "checked": "2026-11-23"
   },
+  "valfjallet-skicenter": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "vallee-bleue": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -3055,6 +3071,10 @@
   },
   "veterans-memorial": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "vradal-panorama": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "wachusett": {
@@ -3237,6 +3257,10 @@
   },
   "yuzawa-nakazato": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "zavazna-poruba-opalisko": {
+   "country": "SK",
    "checked": "2026-12-13"
   },
   "zermatt": {
