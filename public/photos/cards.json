@@ -99,6 +99,11 @@
   "runs": 10,
   "lifts": 5
  },
+ "bald-mountain": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 2
+ },
  "balme-vallorcine": {
   "made": "2026-11-25",
   "runs": 22,
@@ -318,6 +323,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 12
+ },
+ "buena-vista": {
+  "made": "2026-12-13",
+  "runs": 18,
+  "lifts": 6
  },
  "burke": {
   "made": "2026-11-25",
@@ -789,6 +799,11 @@
   "runs": 20,
   "lifts": 8
  },
+ "long-lake": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 2
+ },
  "lookout-pass": {
   "made": "2026-12-13",
   "runs": 49,
@@ -1104,6 +1119,11 @@
   "runs": 92,
   "lifts": 20
  },
+ "norway-mountain": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 5
+ },
  "nub-s-nob": {
   "made": "2026-12-13",
   "runs": 48,
@@ -1159,6 +1179,11 @@
   "runs": 36,
   "lifts": 11
  },
+ "paul-bunyan": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 6
+ },
  "peek-n-peak": {
   "made": "2026-12-13",
   "runs": 25,
@@ -1193,6 +1218,11 @@
   "made": "2026-12-13",
   "runs": 44,
   "lifts": 5
+ },
+ "porcupine-mountains-winter-sports-comple": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 3
  },
  "powder-mountain": {
   "made": "2026-11-25",
@@ -1298,6 +1328,11 @@
   "made": "2026-11-25",
   "runs": 41,
   "lifts": 16
+ },
+ "shames-mountain": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 3
  },
  "shawnee-mountain": {
   "made": "2026-12-13",
@@ -1499,6 +1534,11 @@
   "runs": 136,
   "lifts": 19
  },
+ "sundown-mountain": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 6
+ },
  "tahoe-donner-downhill": {
   "made": "2026-12-13",
   "runs": 17,
@@ -1648,6 +1688,11 @@
   "made": "2026-12-13",
   "runs": 68,
   "lifts": 8
+ },
+ "white-pine": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 3
  },
  "whitecap-mountain": {
   "made": "2026-12-13",

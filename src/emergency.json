@@ -187,6 +187,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "bald-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "balme-vallorcine": {
    "country": "FR",
    "checked": "2026-11-24"
@@ -423,6 +427,10 @@
    "checked": "2026-12-13"
   },
   "buck-hill": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "buena-vista": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -923,6 +931,10 @@
    "source": "https://lbinfo.zendesk.com/hc/en-us/articles/24308210404379-How-can-I-contact-safety-ski-patrol",
    "checked": "2026-11-24"
   },
+  "long-lake": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "lookout-pass": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1246,6 +1258,10 @@
    "source": "https://skimap.org/skimaps/view/43194",
    "checked": "2026-11-23"
   },
+  "norway-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "nub-s-nob": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1322,6 +1338,10 @@
    "source": "https://patspeak.com/?p=3375",
    "checked": "2026-11-23"
   },
+  "paul-bunyan": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "peek-n-peak": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1348,6 +1368,10 @@
    "checked": "2026-12-13"
   },
   "pleasant-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "porcupine-mountains-winter-sports-comple": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -1467,6 +1491,10 @@
    "label": "Seven Springs Ski Patrol",
    "source": "https://skimap.org/skimaps/view/41939",
    "checked": "2026-11-23"
+  },
+  "shames-mountain": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "shawnee-mountain": {
    "country": "US",
@@ -1694,6 +1722,10 @@
    "source": "https://www.sundayriver.com/contact",
    "checked": "2026-11-23"
   },
+  "sundown-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "tahoe-donner-downhill": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1855,6 +1887,10 @@
    "checked": "2026-11-23"
   },
   "white-pass": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "white-pine": {
    "country": "US",
    "checked": "2026-12-13"
   },

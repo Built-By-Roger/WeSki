@@ -288,7 +288,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -419,6 +419,27 @@
   "ext": [
    1918,
    1876
+  ]
+ },
+ {
+  "id": "bald-mountain",
+  "name": "Bald Mountain",
+  "region": "Idaho, USA",
+  "tz": "America/Los_Angeles",
+  "lat": 46.5666,
+  "lon": -115.87228,
+  "baseLat": 46.57475,
+  "baseLon": -115.87094,
+  "top": 1346,
+  "base": 1143,
+  "trails": 19,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 174409,
+  "checked": false,
+  "ext": [
+   1694,
+   2072
   ]
  },
  {
@@ -1345,6 +1366,27 @@
   "ext": [
    1344,
    1372
+  ]
+ },
+ {
+  "id": "buena-vista",
+  "name": "Buena Vista",
+  "region": "Minnesota, USA",
+  "tz": "America/Chicago",
+  "lat": 47.65897,
+  "lon": -94.87603,
+  "baseLat": 47.65888,
+  "baseLon": -94.87861,
+  "top": 468,
+  "base": 415,
+  "trails": 18,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 137472,
+  "checked": false,
+  "ext": [
+   1358,
+   1344
   ]
  },
  {
@@ -3331,6 +3373,28 @@
   ]
  },
  {
+  "id": "long-lake",
+  "name": "Long Lake",
+  "region": "Alberta, Canada",
+  "tz": "America/Edmonton",
+  "lat": 54.46528,
+  "lon": -112.78016,
+  "baseLat": 54.4672,
+  "baseLon": -112.77473,
+  "top": 709,
+  "base": 645,
+  "trails": 3,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 118301,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1330,
+   1330
+  ]
+ },
+ {
   "id": "lookout-pass",
   "name": "Lookout Pass",
   "region": "Idaho, USA",
@@ -4662,6 +4726,27 @@
   ]
  },
  {
+  "id": "norway-mountain",
+  "name": "Norway Mountain",
+  "region": "Michigan, USA",
+  "tz": "America/Menominee",
+  "lat": 45.78814,
+  "lon": -87.8665,
+  "baseLat": 45.79449,
+  "baseLon": -87.86839,
+  "top": 401,
+  "base": 308,
+  "trails": 17,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 169912,
+  "checked": false,
+  "ext": [
+   1526,
+   1624
+  ]
+ },
+ {
   "id": "nub-s-nob",
   "name": "Nub's Nob",
   "region": "Michigan, USA",
@@ -4896,6 +4981,27 @@
   ]
  },
  {
+  "id": "paul-bunyan",
+  "name": "Paul Bunyan",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 45.3232,
+  "lon": -88.52573,
+  "baseLat": 45.32568,
+  "baseLon": -88.52507,
+  "top": 416,
+  "base": 379,
+  "trails": 9,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 135759,
+  "checked": false,
+  "ext": [
+   1232,
+   1232
+  ]
+ },
+ {
   "id": "peek-n-peak",
   "name": "Peek'n Peak",
   "region": "New York, USA",
@@ -5040,6 +5146,27 @@
   "ext": [
    2450,
    2338
+  ]
+ },
+ {
+  "id": "porcupine-mountains-winter-sports-comple",
+  "name": "Porcupine Mountains Winter Sports Complex",
+  "region": "Michigan, USA",
+  "tz": "America/Detroit",
+  "lat": 46.81196,
+  "lon": -89.66,
+  "baseLat": 46.81753,
+  "baseLon": -89.64948,
+  "top": 415,
+  "base": 240,
+  "trails": 20,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 219149,
+  "checked": false,
+  "ext": [
+   2170,
+   1988
   ]
  },
  {
@@ -5483,6 +5610,28 @@
   "ext": [
    3038,
    3094
+  ]
+ },
+ {
+  "id": "shames-mountain",
+  "name": "Shames Mountain",
+  "region": "British Columbia, Canada",
+  "tz": "America/Vancouver",
+  "lat": 54.49888,
+  "lon": -128.9643,
+  "baseLat": 54.48512,
+  "baseLon": -128.95308,
+  "top": 1156,
+  "base": 720,
+  "trails": 29,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 296531,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2478,
+   2702
   ]
  },
  {
@@ -6331,6 +6480,27 @@
   ]
  },
  {
+  "id": "sundown-mountain",
+  "name": "Sundown Mountain",
+  "region": "Iowa, USA",
+  "tz": "America/Chicago",
+  "lat": 42.51789,
+  "lon": -90.81892,
+  "baseLat": 42.51803,
+  "baseLon": -90.82667,
+  "top": 351,
+  "base": 220,
+  "trails": 20,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 151723,
+  "checked": false,
+  "ext": [
+   1540,
+   1288
+  ]
+ },
+ {
   "id": "tahoe-donner-downhill",
   "name": "Tahoe Donner Downhill",
   "region": "California, USA",
@@ -6960,6 +7130,27 @@
   "ext": [
    4256,
    4746
+  ]
+ },
+ {
+  "id": "white-pine",
+  "name": "White Pine",
+  "region": "Wyoming, USA",
+  "tz": "America/Denver",
+  "lat": 42.96773,
+  "lon": -109.74821,
+  "baseLat": 42.97731,
+  "baseLon": -109.75789,
+  "top": 2845,
+  "base": 2571,
+  "trails": 25,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 241061,
+  "checked": false,
+  "ext": [
+   2226,
+   1988
   ]
  },
  {

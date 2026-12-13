@@ -1,0 +1,41 @@
+{
+ "id": "paul-bunyan",
+ "name": "Paul Bunyan",
+ "region": "Wisconsin, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "include_ways": [
+  1251391823,
+  1251391824,
+  1251391825,
+  1251391826,
+  1251391827,
+  1251391828
+ ],
+ "osm_bbox": [
+  -88.5305,
+  45.3204,
+  -88.5186,
+  45.3285
+ ],
+ "openskimap": {
+  "id": "03cb8154c75418bb8fa6d8302927baf5f7797fbd",
+  "cc": "US",
+  "runs": 20,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "5010",
+  "web": "https://skipaulbunyan.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tubing Tow"
+ ],
+ "isolated_notes": {
+  "Tubing Tow": "rule: tubing or sledding lift"
+ }
+}
