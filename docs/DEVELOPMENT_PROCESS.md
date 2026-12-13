@@ -107,12 +107,19 @@ read it. To move one:
    proves nothing yet: a job quietly uses the repository copy when the environment has none.
 2. Delete the repository copy, then watch the next run on `main` that uses it.
 
-The workflow "Copy secrets to production (one time)" does step 1 for all of them without showing a value. It needs
-`SECRETS_ADMIN_TOKEN` with "Environments: Read and write", and deletes nothing.
+The workflow "Copy secrets to production (one time)" does step 1 for eleven of them without showing a value (not for
+`SECRETS_ADMIN_TOKEN`, which it uses, and `PLAY_SERVICE_ACCOUNT_JSON`, which does not exist yet). It needs
+`SECRETS_ADMIN_TOKEN` with "Environments: Read and write", and deletes nothing. After it is green, and before deleting a
+repository copy, start **new** runs on `main` and check:
 
-**Do not delete the four `ANDROID_...` secrets until that workflow has copied them.** The upload key was made inside GitHub
-and never shown, so the repository's copy may be the only one. First run "Android beta" on `main` and check that its
-download still contains `SkiWithMe-play.aab`: without the key that workflow skips the file and stays green.
+- Deploy and "iPhone beta": every job is green.
+- "Android beta": the download contains `SkiWithMe-play.aab`, and `keytool -printcert -jarfile SkiWithMe-play.aab` shows the
+  fingerprint printed by the run that made the key. Without the key the workflow skips the file and stays green.
+- "Usage alerts": the report has the Worker's own count (a wrong `USAGE_SECRET` only leaves it out).
+- The Map Studio: a Save opens its pull request (a missing `STUDIO_GITHUB_TOKEN` does not turn the run red).
+
+**Delete the four `ANDROID_...` copies last.** The upload key was made inside GitHub and never shown, so they may be the only
+other copy. At the very end delete `SECRETS_ADMIN_TOKEN` in both places, and the token itself on GitHub.
 
 `CLOUDFLARE_R2_READ_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` stay repository secrets, because pull-request checks need them.
 
