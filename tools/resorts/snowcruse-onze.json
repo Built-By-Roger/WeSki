@@ -1,0 +1,37 @@
+{
+ "id": "snowcruse-onze",
+ "name": "スノークルーズオーンズ, Snowcruse ONZE, すのーくるーずおーんず",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/341164658",
+ "include_ways": [
+  279647687,
+  279648694
+ ],
+ "osm_bbox": [
+  141.1188,
+  43.1383,
+  141.1366,
+  43.1495
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "15a22dde2d29ece5fad69477707108b90ae09af4",
+  "cc": "JP",
+  "runs": 9,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "1324",
+  "web": "https://onze.jp/"
+ },
+ "area_name": "スノークルーズオーンズ",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

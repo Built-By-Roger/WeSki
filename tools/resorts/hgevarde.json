@@ -1,0 +1,37 @@
+{
+ "id": "hgevarde",
+ "name": "Høgevarde",
+ "region": "Viken, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "include_ways": [
+  519936710,
+  519937091,
+  876137338,
+  971624195
+ ],
+ "osm_bbox": [
+  9.483,
+  60.3352,
+  9.51,
+  60.3483
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "79b5a5717acb86591bb362e14f21e7786ded7b14",
+  "cc": "NO",
+  "runs": 8,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "15821",
+  "web": "https://hogevarde.no/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "No forecast catalog row within 8 km (tools/bulk/catalog_add.py needs one added by hand); held rather than hand-editing the catalog. Told the coordinator."
+}

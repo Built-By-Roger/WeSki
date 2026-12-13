@@ -1,0 +1,39 @@
+{
+ "id": "le-granier",
+ "name": "Le Granier",
+ "region": "Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/549179618",
+ "include_ways": [
+  154937101,
+  154937104,
+  154937107,
+  154937108
+ ],
+ "osm_bbox": [
+  5.8952,
+  45.4561,
+  5.9192,
+  45.4657
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "4ded708b04a73a5a58c60da497616699c6687477",
+  "cc": "FR",
+  "runs": 8,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "19329",
+  "web": "https://www.stationdugranier.com/"
+ },
+ "area_name": "Le Granier",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1629,6 +1629,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "colere": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "cooper": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2038,6 +2042,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "gantrisch-gurnigel": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "garceau": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2068,6 +2076,10 @@
   },
   "geilo-viken-5acf20": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "gerardmer": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "gerlitzen-alpe": {
@@ -2112,6 +2124,10 @@
   },
   "gorny-vozdukh-mountain-air": {
    "country": "RU",
+   "checked": "2026-12-13"
+  },
+  "goulier-neige": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "grachen": {
@@ -2160,6 +2176,10 @@
   },
   "greek-peak-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "greenpia-onuma": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "gressoney-saint-jean": {
@@ -2308,6 +2328,10 @@
    "checked": "2026-12-13"
   },
   "heuberg-arena-walmendingerhorn": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "heutal": {
    "country": "AT",
    "checked": "2026-12-13"
   },
@@ -2768,6 +2792,10 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "kliny": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "klovsjo-storhogna": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -2816,6 +2844,10 @@
    "country": "IT",
    "checked": "2026-12-13"
   },
+  "krvavec": {
+   "country": "SI",
+   "checked": "2026-12-13"
+  },
   "kubinska-hola": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -2846,6 +2878,10 @@
   },
   "la-berra": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "la-bresse-lispach": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "la-clusaz": {
@@ -2908,6 +2944,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "lachtal": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "lagazuoi-5-torri": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -2953,6 +2993,10 @@
    "checked": "2026-12-13"
   },
   "le-grand-massif": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "le-granier": {
    "country": "FR",
    "checked": "2026-12-13"
   },
@@ -3210,6 +3254,10 @@
   },
   "maple-ridge": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "marbachegg": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "marble-mountain": {
@@ -3759,6 +3807,10 @@
    "country": "RU",
    "checked": "2026-12-13"
   },
+  "novy-hrozenkov-vranca": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "nowa-osada": {
    "country": "PL",
    "checked": "2026-12-13"
@@ -4174,6 +4226,10 @@
   },
   "ramundberget": {
    "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "rangger-kopfl": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "ratschings-jaufen": {
@@ -4871,6 +4927,10 @@
    "source": "https://www.snowbird.com/contact/",
    "checked": "2026-11-23"
   },
+  "snowcruse-onze": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "snowland": {
    "country": "US",
    "checked": "2026-12-13"
@@ -4976,6 +5036,10 @@
   },
   "sotwiny-arena": {
    "country": "PL",
+   "checked": "2026-12-13"
+  },
+  "spiazzi-di-gromo": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "spieljoch-fugen": {
@@ -5731,6 +5795,10 @@
   },
   "winterplace": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "winterwelt-rehefeld": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "wiriehorn": {

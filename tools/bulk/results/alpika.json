@@ -1,0 +1,31 @@
+{
+ "id": "alpika",
+ "reachable": [
+  22,
+  50
+ ],
+ "auto_joins": 22,
+ "rule_joins": [],
+ "stuck_lift_ends": [
+  "Бугель в сноупарке (верх) (base): not reachable: no way back",
+  "Бугель в сноупарке (верх) (top): not reachable: no way back",
+  "Бугель в сноупарке (низ) (base): not reachable: no way back",
+  "Бугель в сноупарке (низ) (top): not reachable: no way back"
+ ],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/6930666 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [40.2806, 43.6245, 40.3418, 43.6785] to [40.2744, 43.6138, 40.3485, 43.683]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Tirol (rides both ways)",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Dafna, Solo, Surface lift, Бугель 1600 верх, Бугель 1600 низ, Бугель в сноупарке"
+ ],
+ "seconds": 58,
+ "failed": null,
+ "built": "2026-12-13"
+}

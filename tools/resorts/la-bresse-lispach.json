@@ -1,0 +1,40 @@
+{
+ "id": "la-bresse-lispach",
+ "name": "La Bresse - Lispach",
+ "region": "Vosges, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/563477779",
+ "include_ways": [
+  256320594,
+  256320595,
+  256320596,
+  256320602,
+  256320603
+ ],
+ "osm_bbox": [
+  6.9361,
+  48.0424,
+  6.9509,
+  48.0551
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "32fd5d38648afcf99a4093883384a03fa2d2f4b8",
+  "cc": "FR",
+  "runs": 11,
+  "lifts": 5,
+  "rated": 0.909,
+  "skimap": "903",
+  "web": "https://lispach.com"
+ },
+ "area_name": "La Bresse - Lispach",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
