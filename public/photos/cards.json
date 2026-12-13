@@ -324,6 +324,11 @@
   "runs": 25,
   "lifts": 10
  },
+ "axalp": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 4
+ },
  "bachledova-dolina": {
   "made": "2026-12-13",
   "runs": 8,
@@ -1744,6 +1749,11 @@
   "runs": 11,
   "lifts": 10
  },
+ "grollerkopf-ubersaxen": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
+ },
  "grong-skisenter": {
   "made": "2026-12-13",
   "runs": 0,
@@ -1964,6 +1974,11 @@
   "runs": 17,
   "lifts": 9
  },
+ "hochkossen-unterberghorn": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 9
+ },
  "hochlitten-riefensberg": {
   "made": "2026-12-13",
   "runs": 0,
@@ -2098,6 +2113,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 3
+ },
+ "immenstadt": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
  },
  "iox-arosa": {
   "made": "2026-12-13",
@@ -2508,6 +2528,11 @@
   "made": "2026-12-13",
   "runs": 78,
   "lifts": 51
+ },
+ "la-feclaz": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 6
  },
  "la-forclaz": {
   "made": "2026-12-13",
@@ -2978,6 +3003,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 6
+ },
+ "metabief-mont-d-or": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 12
  },
  "milzkalns": {
   "made": "2026-12-13",
@@ -5378,6 +5408,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 5
+ },
+ "turracher-hohe": {
+  "made": "2026-12-13",
+  "runs": 38,
+  "lifts": 15
  },
  "tussey-mountain": {
   "made": "2026-12-13",

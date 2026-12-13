@@ -1383,6 +1383,27 @@
   ]
  },
  {
+  "id": "axalp",
+  "name": "Axalp",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.7094,
+  "lon": 8.04269,
+  "baseLat": 46.71856,
+  "baseLon": 8.03741,
+  "top": 1936,
+  "base": 1540,
+  "trails": 9,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 302052,
+  "checked": false,
+  "ext": [
+   2268,
+   2688
+  ]
+ },
+ {
   "id": "bachledova-dolina",
   "name": "Bachledova dolina",
   "region": "Presov, Slovakia",
@@ -7469,6 +7490,28 @@
   ]
  },
  {
+  "id": "grollerkopf-ubersaxen",
+  "name": "Gr\u00f6llerkopf-\u00dcbersaxen",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.25338,
+  "lon": 9.69137,
+  "baseLat": 47.25826,
+  "baseLon": 9.68226,
+  "top": 1197,
+  "base": 1012,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 155420,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1624,
+   1442
+  ]
+ },
+ {
   "id": "grong-skisenter",
   "name": "Grong skisenter",
   "region": "Tr\u00f8ndelag, Norway",
@@ -8412,6 +8455,28 @@
   ]
  },
  {
+  "id": "hochkossen-unterberghorn",
+  "name": "Hochk\u00f6ssen - Unterberghorn",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.62474,
+  "lon": 12.43667,
+  "baseLat": 47.65339,
+  "baseLon": 12.42118,
+  "top": 1684,
+  "base": 614,
+  "trails": 1,
+  "lifts": 9,
+  "zones": false,
+  "bytes": 446241,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2576,
+   4186
+  ]
+ },
+ {
   "id": "hochlitten-riefensberg",
   "name": "Hochlitten-Riefensberg",
   "region": "Bavaria, Germany",
@@ -8989,6 +9054,28 @@
   "ext": [
    3024,
    1778
+  ]
+ },
+ {
+  "id": "immenstadt",
+  "name": "Immenstadt",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.53708,
+  "lon": 10.21766,
+  "baseLat": 47.55467,
+  "baseLon": 10.21827,
+  "top": 1415,
+  "base": 754,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 347000,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1890,
+   2926
   ]
  },
  {
@@ -10752,6 +10839,27 @@
   "ext": [
    8778,
    6958
+  ]
+ },
+ {
+  "id": "la-feclaz",
+  "name": "La F\u00e9claz",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.6466,
+  "lon": 5.9707,
+  "baseLat": 45.64553,
+  "baseLon": 5.98202,
+  "top": 1529,
+  "base": 1324,
+  "trails": 16,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 421097,
+  "checked": false,
+  "ext": [
+   2576,
+   3136
   ]
  },
  {
@@ -12763,6 +12871,27 @@
   "ext": [
    2002,
    2478
+  ]
+ },
+ {
+  "id": "metabief-mont-d-or",
+  "name": "Metabief - Mont d'or",
+  "region": "Doubs, France",
+  "tz": "Europe/Paris",
+  "lat": 46.75137,
+  "lon": 6.35364,
+  "baseLat": 46.76762,
+  "baseLon": 6.35656,
+  "top": 1419,
+  "base": 1015,
+  "trails": 32,
+  "lifts": 12,
+  "zones": false,
+  "bytes": 714428,
+  "checked": false,
+  "ext": [
+   2982,
+   5012
   ]
  },
  {
@@ -23058,6 +23187,28 @@
   "ext": [
    3822,
    4522
+  ]
+ },
+ {
+  "id": "turracher-hohe",
+  "name": "Turracher H\u00f6he",
+  "region": "Carinthia, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.91561,
+  "lon": 13.85588,
+  "baseLat": 46.94157,
+  "baseLon": 13.89013,
+  "top": 2191,
+  "base": 1394,
+  "trails": 38,
+  "lifts": 15,
+  "zones": true,
+  "bytes": 794355,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4340,
+   3934
   ]
  },
  {

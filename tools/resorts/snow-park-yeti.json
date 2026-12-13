@@ -1,0 +1,42 @@
+{
+ "id": "snow-park-yeti",
+ "name": "スノーパーク イエティ, Snow Park Yeti",
+ "region": "Shizuoka Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1178491952",
+ "include_ways": [
+  242589438,
+  242589439,
+  242589440,
+  454023582,
+  1520639838,
+  1520639876
+ ],
+ "osm_bbox": [
+  138.7653,
+  35.296,
+  138.779,
+  35.3062
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "dd15d58c5ef5c66a34929ba05e1c1a101a0b3dcc",
+  "cc": "JP",
+  "runs": 5,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1584",
+  "web": "https://www.yeti-resort.com/"
+ },
+ "area_name": "スノーパーク イエティ",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 4 runs on the map (OpenStreetMap is missing most of them)"
+}

@@ -1,0 +1,50 @@
+{
+ "id": "turracher-hohe",
+ "name": "Turracher Höhe",
+ "region": "Carinthia, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/341903564",
+ "include_ways": [
+  27354179,
+  27354180,
+  27354181,
+  31766472,
+  31766473,
+  31766474,
+  31766475,
+  31766477,
+  31766479,
+  31766480,
+  49807069,
+  50491004,
+  392627428,
+  1165043507,
+  1473377629
+ ],
+ "osm_bbox": [
+  13.8454,
+  46.9097,
+  13.9008,
+  46.9449
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "75013e890fb113df12278e9402b86cb3d0d8dd84",
+  "cc": "AT",
+  "runs": 67,
+  "lifts": 15,
+  "rated": 0.955,
+  "skimap": "590",
+  "web": "https://www.turracherhoehe.at/"
+ },
+ "area_name": "Turracher Höhe",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
