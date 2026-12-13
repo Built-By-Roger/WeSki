@@ -1,0 +1,79 @@
+{
+ "id": "laax",
+ "name": "Laax",
+ "region": "Graubünden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/3578610",
+ "include_ways": [
+  22772701,
+  22775343,
+  22775345,
+  29992709,
+  29992719,
+  29993406,
+  29993407,
+  29993409,
+  29993418,
+  29993429,
+  29996790,
+  29996792,
+  29997632,
+  30072472,
+  48629485,
+  48629486,
+  174349172,
+  209858438,
+  313030681,
+  334944005,
+  334946905,
+  379062006,
+  404477784,
+  1102729082,
+  1102729083,
+  1102988550,
+  1103458655,
+  1103458656,
+  1103458657,
+  1103458659,
+  1148032971,
+  1148032972,
+  1148032973,
+  1148032974,
+  1316390496,
+  1316391792,
+  1316392659
+ ],
+ "osm_bbox": [
+  9.1421,
+  46.7853,
+  9.3005,
+  46.8889
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "d5ff708ce6a4ab382afaeb81310e7317494b6fbb",
+  "cc": "CH",
+  "runs": 158,
+  "lifts": 37,
+  "rated": 0.987,
+  "skimap": "1012",
+  "web": "https://www.laax.com/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Kinderland Falera",
+  "Kinderland Laax"
+ ],
+ "isolated_notes": {
+  "Kinderland Falera": "rule: not joined to the rest of the lifts on the map",
+  "Kinderland Laax": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "24 runs drawn twice"
+}

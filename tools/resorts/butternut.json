@@ -1,0 +1,48 @@
+{
+ "id": "butternut",
+ "name": "Ski Butternut",
+ "region": "Massachusetts, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1244085914",
+ "include_ways": [
+  143792509,
+  143792511,
+  143792515,
+  143792517,
+  143792519,
+  255835856,
+  255835857,
+  255835858,
+  255835859,
+  255836217
+ ],
+ "osm_bbox": [
+  -73.3303,
+  42.1689,
+  -73.3072,
+  42.1892
+ ],
+ "openskimap": {
+  "id": "693e9c8d76f05e298edc758bb6c41d7879498a1f",
+  "cc": "US",
+  "runs": 21,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "441",
+  "web": "https://skibutternut.com/"
+ },
+ "area_name": "Ski Butternut",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tubing Carpet Lift"
+ ],
+ "isolated_notes": {
+  "Tubing Carpet Lift": "rule: tubing or sledding lift"
+ }
+}

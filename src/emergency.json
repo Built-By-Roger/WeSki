@@ -183,6 +183,10 @@
    "country": "CA",
    "checked": "2026-11-23"
   },
+  "bear-creek-mountain-slopes": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "bear-mountain": {
    "country": "US",
    "phone": "909-866-2447",
@@ -202,6 +206,10 @@
   "beaver-creek-arrowhead-mountain": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "beaver-valley": {
+   "country": "CA",
+   "checked": "2026-12-13"
   },
   "beech-mountain": {
    "country": "US",
@@ -276,6 +284,10 @@
    "hours": "Only while the lifts are running",
    "source": "https://www.boltonvalley.com/the-resort/contact-us/",
    "checked": "2026-11-23"
+  },
+  "boreal-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "boston-mills": {
    "country": "US",
@@ -378,6 +390,14 @@
    "hours": "9 am to 4 pm",
    "source": "https://skiburke.com/plan-your-trip/contact-us",
    "checked": "2026-11-23"
+  },
+  "buttermilk": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "butternut": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "camelback-mountain": {
    "country": "US",
@@ -533,6 +553,10 @@
    "source": "https://skimap.org/skimaps/view/32012",
    "checked": "2026-11-24"
   },
+  "greek-peak-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "grouse-mountain": {
    "country": "CA",
    "phone": "604.998.4321",
@@ -546,6 +570,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "hakuba-happo-one": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "heavenly": {
    "country": "US",
    "phone": "530-542-6944",
@@ -553,6 +581,10 @@
    "label": "Heavenly Ski Patrol (emergency)",
    "source": "https://skiheavenly.com/explore-the-resort/about-the-resort/guest-services",
    "checked": "2026-11-23"
+  },
+  "hidden-valley-missouri": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "hidden-valley-pennsylvania": {
    "country": "US",
@@ -658,6 +690,10 @@
   "kirkwood-mountain": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "kissing-bridge": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "kitzski": {
    "country": "AT",
@@ -791,6 +827,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "mont-gabriel": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "mont-orford": {
    "country": "CA",
    "phone": "819-843-6548 ext. 8448",
@@ -815,6 +855,10 @@
    "label": "Tremblant Ski Patrol",
    "source": "https://skimap.org/skimaps/view/34847",
    "checked": "2026-11-23"
+  },
+  "montage-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "montana-snowbowl": {
    "country": "US",
@@ -963,6 +1007,14 @@
    "source": "https://www.okemo.com/the-mountain/about-the-mountain/mountain-safety.aspx",
    "checked": "2026-11-23"
   },
+  "otis-ridge": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "owl-s-head": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "pajarito-mountain": {
    "country": "US",
    "phone": "(505) 662-1991",
@@ -1028,6 +1080,10 @@
    "checked": "2026-11-23"
   },
   "plattekill-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "pleasant-mountain": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -1108,6 +1164,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "saskadena-six": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "schweitzer-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1119,6 +1179,10 @@
    "label": "Seven Springs Ski Patrol",
    "source": "https://skimap.org/skimaps/view/41939",
    "checked": "2026-11-23"
+  },
+  "shawnee-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "sierra-at-tahoe": {
    "country": "US",
@@ -1338,6 +1402,10 @@
    "country": "US",
    "checked": "2026-11-23"
   },
+  "thunder-ridge": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "tignes-val-disere": {
    "country": "FR",
    "phone": "+33 4 79 06 02 10",
@@ -1386,6 +1454,14 @@
    "source": "https://www.valthorens.com/en/ski/securite-secours/",
    "checked": "2026-11-23"
   },
+  "vallee-bleue": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "veterans-memorial": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "wachusett": {
    "country": "US",
    "phone": "978-464-3111",
@@ -1405,6 +1481,10 @@
   "welch-village": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "west-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "whistler-blackcomb": {
    "country": "CA",

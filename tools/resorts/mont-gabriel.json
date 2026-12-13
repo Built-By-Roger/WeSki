@@ -1,0 +1,40 @@
+{
+ "id": "mont-gabriel",
+ "name": "Ski Mont Gabriel",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/397906933",
+ "include_ways": [
+  258791526,
+  258791528,
+  258791529,
+  258791985,
+  258791986
+ ],
+ "osm_bbox": [
+  -74.1636,
+  45.9114,
+  -74.147,
+  45.9269
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "c4d3dbb8aa677d8c162bf57c68049fbf17b4051e",
+  "cc": "CA",
+  "runs": 28,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "106",
+  "web": "http://www.skimontgabriel.com/"
+ },
+ "area_name": "Ski Mont Gabriel",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

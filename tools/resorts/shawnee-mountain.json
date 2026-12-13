@@ -1,0 +1,48 @@
+{
+ "id": "shawnee-mountain",
+ "name": "Shawnee Mountain",
+ "region": "Pennsylvania, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1223350355",
+ "include_ways": [
+  246011919,
+  246011921,
+  246011922,
+  246011923,
+  246011925,
+  246011926,
+  256657079,
+  256657080,
+  256657081,
+  256657082
+ ],
+ "osm_bbox": [
+  -75.0928,
+  41.026,
+  -75.067,
+  41.0443
+ ],
+ "openskimap": {
+  "id": "355c556419de6098b79e1a9f6b714c000068a8fe",
+  "cc": "US",
+  "runs": 27,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "246",
+  "web": "https://www.shawneemt.com/"
+ },
+ "area_name": "Shawnee Mountain",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tubing Carpet"
+ ],
+ "isolated_notes": {
+  "Tubing Carpet": "rule: tubing or sledding lift"
+ }
+}

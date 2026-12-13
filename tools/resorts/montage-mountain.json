@@ -1,0 +1,38 @@
+{
+ "id": "montage-mountain",
+ "name": "Montage Mountain",
+ "region": "Pennsylvania, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/45096232",
+ "include_ways": [
+  44670021,
+  44670029,
+  44670030,
+  44670031,
+  44670032,
+  256656195
+ ],
+ "osm_bbox": [
+  -75.6728,
+  41.3437,
+  -75.6447,
+  41.3629
+ ],
+ "openskimap": {
+  "id": "a81d1a654cb6d27a2c57ab333b861e73cab51385",
+  "cc": "US",
+  "runs": 29,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "248",
+  "web": "Montage Mountain Ski Resort"
+ },
+ "area_name": "Montage Mountain Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

@@ -94,6 +94,11 @@
   "runs": 160,
   "lifts": 14
  },
+ "bear-creek-mountain-slopes": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 6
+ },
  "bear-mountain": {
   "made": "2026-11-25",
   "runs": 25,
@@ -108,6 +113,11 @@
   "made": "2026-11-25",
   "runs": 163,
   "lifts": 25
+ },
+ "beaver-valley": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 6
  },
  "beech-mountain": {
   "made": "2026-11-25",
@@ -173,6 +183,11 @@
   "made": "2026-11-25",
   "runs": 79,
   "lifts": 6
+ },
+ "boreal-mountain": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 7
  },
  "boston-mills": {
   "made": "2026-11-25",
@@ -253,6 +268,16 @@
   "made": "2026-11-25",
   "runs": 56,
   "lifts": 5
+ },
+ "buttermilk": {
+  "made": "2026-12-13",
+  "runs": 42,
+  "lifts": 8
+ },
+ "butternut": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 10
  },
  "camelback-mountain": {
   "made": "2026-11-25",
@@ -384,6 +409,11 @@
   "runs": 125,
   "lifts": 6
  },
+ "greek-peak-mountain": {
+  "made": "2026-12-13",
+  "runs": 54,
+  "lifts": 9
+ },
  "grouse-mountain": {
   "made": "2026-11-25",
   "runs": 41,
@@ -394,10 +424,20 @@
   "runs": 51,
   "lifts": 6
  },
+ "hakuba-happo-one": {
+  "made": "2026-12-13",
+  "runs": 28,
+  "lifts": 22
+ },
  "heavenly": {
   "made": "2026-11-25",
   "runs": 132,
   "lifts": 24
+ },
+ "hidden-valley-missouri": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 8
  },
  "hidden-valley-pennsylvania": {
   "made": "2026-11-25",
@@ -483,6 +523,11 @@
   "made": "2026-11-25",
   "runs": 74,
   "lifts": 13
+ },
+ "kissing-bridge": {
+  "made": "2026-12-13",
+  "runs": 35,
+  "lifts": 8
  },
  "kitzski": {
   "made": "2026-11-25",
@@ -594,6 +639,11 @@
   "runs": 42,
   "lifts": 7
  },
+ "mont-gabriel": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 5
+ },
  "mont-orford": {
   "made": "2026-11-25",
   "runs": 59,
@@ -613,6 +663,11 @@
   "made": "2026-11-25",
   "runs": 114,
   "lifts": 14
+ },
+ "montage-mountain": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 6
  },
  "montana-snowbowl": {
   "made": "2026-11-25",
@@ -744,6 +799,16 @@
   "runs": 125,
   "lifts": 21
  },
+ "otis-ridge": {
+  "made": "2026-12-13",
+  "runs": 13,
+  "lifts": 4
+ },
+ "owl-s-head": {
+  "made": "2026-12-13",
+  "runs": 35,
+  "lifts": 6
+ },
  "pajarito-mountain": {
   "made": "2026-11-25",
   "runs": 42,
@@ -793,6 +858,11 @@
   "made": "2026-12-13",
   "runs": 33,
   "lifts": 2
+ },
+ "pleasant-mountain": {
+  "made": "2026-12-13",
+  "runs": 44,
+  "lifts": 5
  },
  "powder-mountain": {
   "made": "2026-11-25",
@@ -854,6 +924,11 @@
   "runs": 79,
   "lifts": 7
  },
+ "saskadena-six": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 3
+ },
  "schweitzer-mountain": {
   "made": "2026-11-25",
   "runs": 92,
@@ -863,6 +938,11 @@
   "made": "2026-11-25",
   "runs": 41,
   "lifts": 16
+ },
+ "shawnee-mountain": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 10
  },
  "sierra-at-tahoe": {
   "made": "2026-11-25",
@@ -1039,6 +1119,11 @@
   "runs": 72,
   "lifts": 20
  },
+ "thunder-ridge": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 6
+ },
  "tignes-val-disere": {
   "made": "2026-11-25",
   "runs": 182,
@@ -1074,6 +1159,16 @@
   "runs": 103,
   "lifts": 33
  },
+ "vallee-bleue": {
+  "made": "2026-12-13",
+  "runs": 23,
+  "lifts": 3
+ },
+ "veterans-memorial": {
+  "made": "2026-12-13",
+  "runs": 19,
+  "lifts": 3
+ },
  "wachusett": {
   "made": "2026-11-25",
   "runs": 27,
@@ -1088,6 +1183,11 @@
   "made": "2026-11-25",
   "runs": 48,
   "lifts": 10
+ },
+ "west-mountain": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 6
  },
  "whistler-blackcomb": {
   "made": "2026-11-25",
