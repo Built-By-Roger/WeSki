@@ -1,0 +1,52 @@
+{
+ "id": "hafjell",
+ "name": "Hafjell",
+ "region": "Innlandet, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "way/268326089",
+ "include_ways": [
+  29324611,
+  29324626,
+  29324635,
+  29324650,
+  30285803,
+  30285805,
+  93306380,
+  93306397,
+  93306410,
+  261947671,
+  261947673,
+  264023167,
+  558136885,
+  793648316,
+  1136698932,
+  1289215756,
+  1299925780
+ ],
+ "osm_bbox": [
+  10.4321,
+  61.2109,
+  10.5402,
+  61.2585
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "58c88c13884c54c2d81a7d45f8afd901a66cace0",
+  "cc": "NO",
+  "runs": 132,
+  "lifts": 17,
+  "rated": 0.977,
+  "skimap": "1844",
+  "web": "https://www.alpinco.com/no/hafjell"
+ },
+ "area_name": "Hafjell",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

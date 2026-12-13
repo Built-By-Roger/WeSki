@@ -1,0 +1,53 @@
+{
+ "id": "carezza",
+ "name": "Carezza",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/334817747",
+ "include_ways": [
+  4699599,
+  30803036,
+  31749384,
+  31749417,
+  151641971,
+  152622199,
+  152622202,
+  210471393,
+  210471395,
+  394926966,
+  395092218,
+  776227464,
+  998112601,
+  1018864820,
+  1420822479
+ ],
+ "osm_bbox": [
+  11.5408,
+  46.3921,
+  11.6198,
+  46.4735
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4962137f680dfe1ca23f2daecde5b1de8883f32e",
+  "cc": "IT",
+  "runs": 62,
+  "lifts": 15,
+  "rated": 0.984,
+  "skimap": "4239",
+  "web": "https://carezza.it/"
+ },
+ "area_name": "Carezza",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Tiers am Rosengarten - Frommeralm"
+ ]
+}

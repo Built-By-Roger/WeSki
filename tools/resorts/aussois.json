@@ -1,0 +1,45 @@
+{
+ "id": "aussois",
+ "name": "Aussois",
+ "region": "Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/45524871",
+ "include_ways": [
+  25666944,
+  25666953,
+  25667338,
+  25667356,
+  25667477,
+  47120995,
+  47120996,
+  1029082298,
+  1029082299,
+  1029082300
+ ],
+ "osm_bbox": [
+  6.7197,
+  45.2286,
+  6.7552,
+  45.2729
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "756e0502aecee6a9d48efb3419be7efaac92341d",
+  "cc": "FR",
+  "runs": 58,
+  "lifts": 10,
+  "rated": 0.931,
+  "skimap": "745",
+  "web": "https://www.aussois.com"
+ },
+ "area_name": "Aussois",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

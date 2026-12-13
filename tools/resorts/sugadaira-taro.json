@@ -1,0 +1,42 @@
+{
+ "id": "sugadaira-taro",
+ "name": "菅平高原太郎スキー場, Sugadaira Taro Area",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1475616299",
+ "include_ways": [
+  610873285,
+  610873286,
+  610873287,
+  610873288,
+  610873289,
+  610873290,
+  610873291
+ ],
+ "osm_bbox": [
+  138.3229,
+  36.527,
+  138.3444,
+  36.5438
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "8b0fb3febc7118982235ec4d0e028ccb500f2a65",
+  "cc": "JP",
+  "runs": 21,
+  "lifts": 7,
+  "rated": 0.857,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "菅平高原太郎スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

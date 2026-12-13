@@ -94,6 +94,11 @@
   "runs": 10,
   "lifts": 6
  },
+ "arabba": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 17
+ },
  "arapahoe-basin": {
   "made": "2026-11-24",
   "runs": 164,
@@ -143,6 +148,11 @@
   "made": "2026-11-25",
   "runs": 72,
   "lifts": 8
+ },
+ "aussois": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 10
  },
  "badger-pass": {
   "made": "2026-12-13",
@@ -534,6 +544,11 @@
   "runs": 65,
   "lifts": 10
  },
+ "carezza": {
+  "made": "2026-12-13",
+  "runs": 27,
+  "lifts": 15
+ },
  "cascade-mountain": {
   "made": "2026-11-25",
   "runs": 47,
@@ -759,6 +774,11 @@
   "runs": 15,
   "lifts": 2
  },
+ "echo-valley-nagano-prefecture": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 7
+ },
  "echo-valley-washington": {
   "made": "2026-12-13",
   "runs": 7,
@@ -899,6 +919,11 @@
   "runs": 10,
   "lifts": 11
  },
+ "hafjell": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 17
+ },
  "hakuba-happo-one": {
   "made": "2026-12-13",
   "runs": 28,
@@ -1019,6 +1044,11 @@
   "runs": 18,
   "lifts": 14
  },
+ "iwappara": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 7
+ },
  "jack-frost-mountain": {
   "made": "2026-11-25",
   "runs": 21,
@@ -1068,6 +1098,11 @@
   "made": "2026-12-13",
   "runs": 32,
   "lifts": 22
+ },
+ "kandatsu-kogen-kandatsu-kogen-suki-ba": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 6
  },
  "kaprun-kitzsteinhorn-maiskogel": {
   "made": "2026-12-13",
@@ -1158,6 +1193,11 @@
   "made": "2026-12-13",
   "runs": 78,
   "lifts": 51
+ },
+ "la-norma": {
+  "made": "2026-12-13",
+  "runs": 31,
+  "lifts": 15
  },
  "la-parva": {
   "made": "2026-12-13",
@@ -1849,6 +1889,11 @@
   "runs": 106,
   "lifts": 45
  },
+ "pheonix-park": {
+  "made": "2026-12-13",
+  "runs": 20,
+  "lifts": 7
+ },
  "phoenix-mountain": {
   "made": "2026-12-13",
   "runs": 16,
@@ -1858,6 +1903,11 @@
   "made": "2026-11-25",
   "runs": 57,
   "lifts": 7
+ },
+ "pila": {
+  "made": "2026-12-13",
+  "runs": 45,
+  "lifts": 16
  },
  "pine-creek": {
   "made": "2026-12-13",
@@ -1974,6 +2024,11 @@
   "runs": 22,
   "lifts": 10
  },
+ "resort-hebei-504760": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 7
+ },
  "resort-hebei-958659": {
   "made": "2026-12-13",
   "runs": 33,
@@ -2024,6 +2079,11 @@
   "runs": 15,
   "lifts": 7
  },
+ "saint-luc-chandolin": {
+  "made": "2026-12-13",
+  "runs": 44,
+  "lifts": 16
+ },
  "sandia-peak": {
   "made": "2026-11-25",
   "runs": 62,
@@ -2049,6 +2109,11 @@
   "runs": 11,
   "lifts": 5
  },
+ "schnalstal": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 11
+ },
  "schuss-mountain": {
   "made": "2026-12-13",
   "runs": 36,
@@ -2058,6 +2123,11 @@
   "made": "2026-11-25",
   "runs": 92,
   "lifts": 10
+ },
+ "scuol-motta-naluns": {
+  "made": "2026-12-13",
+  "runs": 29,
+  "lifts": 13
  },
  "serfaus-fiss-ladis": {
   "made": "2026-12-13",
@@ -2333,6 +2403,11 @@
   "made": "2026-12-13",
   "runs": 1,
   "lifts": 6
+ },
+ "sugadaira-taro": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 7
  },
  "sugadairakogen-pine-beak": {
   "made": "2026-12-13",

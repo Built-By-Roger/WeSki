@@ -1,0 +1,44 @@
+{
+ "id": "severni-svahy",
+ "name": "Severní svahy",
+ "region": "Olomouc, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/4285403",
+ "include_ways": [
+  18945001,
+  18945003,
+  205477444,
+  205480672,
+  1049126530
+ ],
+ "osm_bbox": [
+  17.1459,
+  50.1164,
+  17.1667,
+  50.1312
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "322b632f84137f2f08c4d9bcf6c50932ada120ed",
+  "cc": "CZ",
+  "runs": 12,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "14160",
+  "web": "https://cervenohorskesedlo.eu/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "SKI-BAG"
+ ],
+ "isolated_notes": {
+  "SKI-BAG": "rule: not joined to the rest of the lifts on the map"
+ }
+}

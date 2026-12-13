@@ -1,0 +1,42 @@
+{
+ "id": "iwappara",
+ "name": "岩原スキー場, Iwappara",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/680045685",
+ "include_ways": [
+  343207193,
+  404916440,
+  404916442,
+  404916443,
+  404916444,
+  404916446,
+  404916447
+ ],
+ "osm_bbox": [
+  138.8324,
+  36.9296,
+  138.8519,
+  36.9581
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "95a6c1056f849572c1ddcb03d9be3dd2752ad5a8",
+  "cc": "JP",
+  "runs": 16,
+  "lifts": 7,
+  "rated": 0.938,
+  "skimap": "1488",
+  "web": "https://www.iwa-ppara.com/"
+ },
+ "area_name": "岩原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
