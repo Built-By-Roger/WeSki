@@ -46,7 +46,7 @@ reaches the live site, the live site changes only when an owner publishes a rele
 
 ## iPhone app (TestFlight)
 
-- Every published release also uploads a new TestFlight build (about 11-15 minutes, the "iPhone beta" workflow). Merges do
+- Every published release also uploads a new TestFlight build (about 12 to 25 minutes, the "iPhone beta" workflow). Merges do
   not. For a build in between: Actions → iPhone beta → Run workflow, on `main`. Do not
   build from an old tag: the build gets a higher number, so testers would get the old code as the newest build.
 - Internal testers get the new build in TestFlight with no Apple review.

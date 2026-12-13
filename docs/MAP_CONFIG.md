@@ -17,7 +17,7 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   explained in the official json, never just dropped: `same_as` (the resort's other name for a map run), `not_runs`
   (gates, uphill routes, terrain parks, report lines that group several runs) and `elsewhere` (a separate lift area
   outside the map, e.g. SkiWelt's Kelchsau and Schwoich). Numbered resorts also print numbers not found on the map.
-- `build_data.py` now: turns a named bowl or glade mapped only as an outline into a run down its middle; uses a
+- `build_data.py` turns a named bowl or glade mapped only as an outline into a run down its middle; uses a
   road's or lift line's `piste:name` as the run name (unless the road's own name is on the resort's list); applies
   `way_names` ({osm way id: name}) for upper and lower parts OpenStreetMap lumps together; joins loose run ends to the
   nearest run or lift end (450 m for bowls, 250 m for lines; ski across if level or above, walk if not); and finally
@@ -57,7 +57,7 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   the same name (or has no name), and cuts a partly overlapping one back to its own part; the kept run takes the harder
   rating. It prints "duplicate runs left out" and "duplicate parts cut off". Before it, about 440 run pairs overlapped
   across the 50 mountains, mostly OSM mapping one run as two ways.
-- Doubled runs (2026-11-23, after the owner saw Keystone's Outback drawn twice): `build_data.py` now (1) leaves out a
+- Doubled runs (2026-11-23, after the owner saw Keystone's Outback drawn twice): `build_data.py` (1) leaves out a
   hand-drawn `extra_trails` run or `extra_lifts` lift once OpenStreetMap has a run line (not an area outline) or lift of
   the same name, printing "hand-drawn runs and lifts OpenStreetMap now maps" (remove them from the config; `keep_traced`
   [names] keeps one when OSM's run is only a piece); (2) `drop_duplicates` compares same-name and unnamed pieces within
@@ -112,7 +112,7 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
 ## Only what the resort itself shows (existence check, 2026-11-20)
 
 The owner found a lift and runs at Sunday River (Merrill Hill II and runs toward it) that are not on the resort's map.
-Rule since then: **nothing is shown that the resort itself does not show.** `tools/verify_exists.py <id> <osm>` runs
+The rule: **nothing is shown that the resort itself does not show.** `tools/verify_exists.py <id> <osm>` runs
 after `build_zones.py` and marks `hide: reason` on runs and lifts in resort.json; the app leaves hidden ones off the
 map, out of search, labels, on-trail detection and directions (lift tracking still knows them). Rules:
 - a run on the resort's list (`ok`) or under `confirm` in the official json is shown;

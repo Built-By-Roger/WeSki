@@ -17,19 +17,24 @@ Mountain weather (Summit/Base and Today/7 days switches, "More conditions" folds
 
 ## Start screen and globe
 
-Start screen (owner's mock-up, 2026-11-17; title and pull-up changed 2026-11-23, #83): no logo picture any more;
-"SkiWithMe" in Bowlby One (self-hosted in `public/fonts`, licence on the credits page; the owner chose it over Lilita One
-and Kanit) with the slogan in spaced capitals. The "Find your mountain" panel has three positions (full screen, normal,
-shrunk) dragged by its bar or tapped (`startState`, `dragStops` in `src/drag.js`); full screen hides the globe, title and
-backdrop and pauses the globe. Tapping the search jumps the panel to full screen at once (no glide, so iOS measures the
-field at the top before scrolling for the keyboard), keeps the page unscrolled, and while the keyboard is up pins the panel
-to `visualViewport` (`fitStartToKeyboard`, `.kb`; #100). Picking a mountain downloads it during the globe's turn but builds
-its 3D map only once the globe arrives, Ski Here is tapped or 4 s pass (`holdMapBuild` in `src/main.js`; the build froze the
-turn). `tests/smoke/start.mjs` (part of `npm run smoke`) checks both with an imitated keyboard. Earlier description: "Your mountain. Your crew." over a low-poly mountain backdrop
-(`.start-sky` in `index.html`, drawn in front of the globe and kept while zoomed to a resort; it fades when the dive into
-the mountain starts), a smaller globe higher up (sizes in `Globe.resize`), the "Find your mountain" panel (search,
-Use my location sorts by distance, Favorites filter; favourites are kept on the phone as `favorites`), a painted
-thumbnail per resort (`thumbSvg`, generated, not photos), a preview card with a Favorite star, Ski Here and Join Group.
+Start screen (owner's mock-up, 2026-11-17; title and pull-up from 2026-11-23, #83): no logo picture, "SkiWithMe" in
+Bowlby One (self-hosted in `public/fonts`, licence on the credits page; the owner chose it over Lilita One and Kanit)
+with the slogan "Your mountain. Your crew." in spaced capitals, over a low-poly mountain backdrop (`.start-sky` in
+`index.html`, drawn in front of the globe and kept while zoomed to a resort; it fades when the dive into the mountain
+starts). The globe's sizes are in `Globe.resize`.
+
+The "Find your mountain" panel has three positions (full screen, normal, shrunk) dragged by its bar or tapped
+(`startState`, `dragStops` in `src/drag.js`); full screen hides the globe, title and backdrop and pauses the globe.
+Tapping the search jumps the panel to full screen at once (no glide, so iOS measures the field at the top before
+scrolling for the keyboard), keeps the page unscrolled, and while the keyboard is up pins the panel to `visualViewport`
+(`fitStartToKeyboard`, `.kb`; #100). Picking a mountain downloads it during the globe's turn but builds its 3D map only
+once the globe arrives, Ski Here is tapped or 4 s pass (`holdMapBuild` in `src/main.js`; the build froze the turn).
+`tests/smoke/start.mjs` (part of `npm run smoke`) checks both with an imitated keyboard.
+
+The panel has the search, Use my location (sorts by distance) and a Favorites filter (favourites are kept on the phone as
+`favorites`). Each mountain shows its mountain card picture, or a painted `thumbSvg` when it has none, and opens a preview
+card with a Favorite star, Ski Here and Join Group.
+
 Globe (2026-11-18): the first tap on the globe slides the mountain list down to its bar (as dragging the bar down does)
 so the globe fills the space (`globe.onTap` in `openStart`); after that, tapping zooms in on that spot (`zoomAt` in `src/globe.js`, four steps down to about 220 km
 up); a tap on a resort dot opens its card (`onPick`, only when no other dot is close enough to be the one meant, so tap
@@ -55,8 +60,8 @@ Not yet tried on a phone.
 Ten languages (en, es, fr, de, it, pt, nl, ja, ko, zh), chosen under More → Language (defaults to the phone's language).
 Every English phrase has a number in `src/i18n/en.js`; each language file uses the same numbers. Code calls
 `t('English text', ...)`; text put on the page is translated automatically by a watcher in `src/i18n.js` (exact phrase,
-then `{0}` patterns, then " · " pieces and sentences). Mark names with `translate="no"`. **When adding UI text, add the
-English to en.js with a new number and the translation to all nine files** (`tests/i18n.test.js` checks slots and gaps).
+then `{0}` patterns, then " · " pieces and sentences). Mark names with `translate="no"`. Adding text: see "New text on
+screen" in `CLAUDE.md`; `tests/i18n.test.js` checks slots and gaps.
 Place names: `src/placenames.js` translates common words only (hut, top station, lake…) and shows the meaning in
 brackets under the real name on the map, in search and in the place card; proper names are left alone. Translations
 were written by Claude, not checked by native speakers.
@@ -103,4 +108,4 @@ gondola ride down is recognised first); never on a lift (lift detector, or 20 s 
 in the last 5 s); short rises during a run keep it locked; unlocks by itself after 3 s below 1 m/s, on leaving the map,
 or 20 s without a position. The SOS button on it opens the emergency panel above it. A passenger ticks "I'm a
 passenger" and drags the slider all the way across: off for 10 minutes. Always on, no setting (owner, 2026-12-07);
-the terms say so (TERMS_V 2026-12-07). Pocket mode (website only) stays on top of it. Not tried on a real phone.
+the terms say so. Pocket mode (website only) stays on top of it. Not tried on a real phone.

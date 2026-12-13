@@ -15,9 +15,12 @@ document for that subject, and dated notes in the log. Where a note and the code
 - **Never upload maps to live R2 without the owner's approval.** `tools/pipeline.py` uploads only with `--r2` (before
   that rule it once put five unreviewed maps live). Show rebuilt maps on the preview (R2 `preview/data/<id>/`, with
   `node tools/preview/maps.mjs <ids>`, or `tools/preview/deploy.mjs` for maps and app), then push them with
-  `node tools/maps_r2.mjs push <ids>` once approved. One standing approval: new mountains picked with the owner's score
-  go live without a preview check if they pass the gate and the tests ("Choosing which mountains to add next" in
-  `docs/ADDING_MOUNTAINS.md`).
+  `node tools/maps_r2.mjs push <ids>` once approved. One exception: when the owner has approved a list of new mountains
+  picked with their score, that batch needs no preview check. Every map must still pass the gate and the tests, and held
+  maps stay out until fixed ("Choosing which mountains to add next" in `docs/ADDING_MOUNTAINS.md`). The running mountain
+  loop works under a separate standing request, `tools/bulk/LOOP.md`: it picks by the same score, merges a batch once the
+  gate and the checks pass, and holds any mountain that needs the owner's decision. It covers
+  nothing else.
 - **A pushed map of a live mountain is live at once**, with no release. A new mountain shows from the next release.
 - **A wrong rating can send someone down a run above their level.** The resort's own published rating wins over
   OpenStreetMap; a resort counts as rating-checked only when `tools/official/<id>.json` exists; a run with no rating is
@@ -39,13 +42,14 @@ document for that subject, and dated notes in the log. Where a note and the code
   the approval, so make sure of it. Never push straight to `main`. Only Map Studio edits skip the second review.
 - **Merged is not live.** A merge updates only the test site, https://skiwithme-preview.cjmcg10.workers.dev. The live
   site, https://skiwithme.builtbyroger.app, changes only when a GitHub release (`v1.2.0`) is published, which also
-  builds the iPhone app (TestFlight, about 11-15 minutes) and the Android app. Pushes to a `claude/...` branch never
+  builds the iPhone app (TestFlight) and the Android app. Pushes to a `claude/...` branch never
   deploy. **Never publish a release or create a `v*` tag unless an owner asks for that release.** Steps, urgent fixes
   and going back: "Publishing a release" in `docs/DEVELOPMENT_PROCESS.md`.
 - **Confirm a release:** the "Deploy" run of its tag succeeded, job "live" included (after a merge: the run on `main`,
-  then look at the test site). A deploy takes one to four minutes. Then read a changed file from the live site, for
-  example `https://skiwithme.cjmcg10.workers.dev/data/<id>/resort.json`; curl from the container works for the live
-  address too.
+  then look at the test site). The run takes about 10 to 30 minutes, tests included. Then check what the live site
+  serves: `/offline.json` lists its `/assets/main-....js`, and that file contains the first 7 characters of the commit it
+  was built from, which must be the tag's (`git rev-parse --short=7 <tag>^{commit}`). curl from the container reaches the
+  live address. A map file (`/data/<id>/...`) proves nothing: it comes from R2 and changes with a map push.
 - **The preview is the test site.** Sign-in, groups and purchases run there with their own stores and Paddle's sandbox:
   try changes to those there first ("Test site" in `docs/DEVELOPMENT_PROCESS.md`). Every merge puts `main` on it
   (`deploy.mjs --main`, clearing preview map copies older than the live map; newer ones stay). `deploy.mjs` refuses a
@@ -55,7 +59,8 @@ document for that subject, and dated notes in the log. Where a note and the code
   and `v*` tags can use. `CLOUDFLARE_R2_READ_TOKEN` (reads maps) and `CLOUDFLARE_ACCOUNT_ID` are repository secrets.
 - **Commits:** plain-language subject, a short body saying what changed for the user. No model names in code or commits
   beyond the attribution lines the session itself supplies.
-- **New text on screen** goes into `src/i18n/en.js` with a new number and into all nine other language files.
+- **New text on screen** goes into `src/i18n/en.js` with a new number and into all nine other language files
+  (`docs/APP_SCREENS.md`).
 - **When the terms change,** bump `TERMS_V` in `src/main.js`. They must keep Apple's route-guidance notice.
 
 ## Run and test
@@ -63,9 +68,9 @@ document for that subject, and dated notes in the log. Where a note and the code
 - Map files are in Cloudflare R2, not git (all but Jay Peak): `node tools/maps_r2.mjs pull --all` before map work or a
   full test.
 - `npm run dev` runs the app alone; `npm run worker:dev` the app with the group server.
-- `npm test` before every push (about two minutes; the resort and connection tests load every built map). Without the
-  maps only Jay Peak is tested and the run prints "maps not downloaded", which fails in CI unless `WESKI_NO_MAPS=1` is
-  set on purpose. Agent worktrees under `.claude/` are left out by `vite.config.js`.
+- `npm test` before every push (4 to 5 minutes on GitHub with every map; the resort and connection tests load them all).
+  Without the maps only Jay Peak is tested and the run prints "maps not downloaded", which fails in CI unless
+  `WESKI_NO_MAPS=1` is set on purpose. Agent worktrees under `.claude/` are left out by `vite.config.js`.
 - `npm run lint` fails on any warning (`--max-warnings 0`). `npm run smoke` opens the app in headless Chrome.
 - The checks `ios-prepare` and `android-prepare` fail when `ios-beta/prepare.mjs` no longer matches `src/`: update the
   matching line there.
@@ -75,7 +80,8 @@ document for that subject, and dated notes in the log. Where a note and the code
 - The environment is called `weski`. Its network only reaches listed hosts: the terrain and map sources the pipeline
   uses, `mtnpowder.com`, the app's own addresses, and the six Epic resort sites (which refuse automated clients anyway).
   A blocked host shows as a proxy refusal: request the exact host through the environment tools (the owner approves a
-  prompt).
+  prompt). The Cloudflare token is a secret of that network: the proxy adds it to requests, so a session never sees it
+  and the tools send a placeholder (`tools/maps_r2.mjs`).
 - Nothing outside the repository survives a session: OpenStreetMap extracts (about 900 MB in all), terrain tiles, trail
   maps and screenshots are gone. Download again only what a task needs. One resort's extract takes a minute
   (`tools/dev/osmget.py`, boxes in `tools/resorts/<id>.json` and `tools/dev/getosm*.sh`); terrain for a built resort
@@ -104,8 +110,8 @@ document for that subject, and dated notes in the log. Where a note and the code
 - **Name:** SkiWithMe, one word. The repository, the `weski-build` User-Agent and the `weski:` storage labels keep the
   old name on purpose. Name, company, addresses, trademark and logo: `docs/NAME_AND_LOGO.md`.
 - **Launch order:** paid web app first, then the App Store and Google Play.
-- **Price:** the map is free everywhere; the pass is Day $2.99, Week $5.99, Season $24.99 a year, Crew Season $44.99 a
-  year for 4. It may still change, in one place: `PLANS` in `worker/accounts.js`, then Paddle (`docs/PAID_TIER.md`).
+- **Price:** the map is free everywhere. The passes (Day, Week, Season, Crew Season) and their prices are `PLANS` in
+  `worker/accounts.js`; a change goes there first, then Paddle ("Changing a price" in `docs/PAID_TIER.md`).
 - **Never locked:** emergency numbers, the weather sheet, and group meeting points and directions to friends for every
   group member. Saved days are never deleted when a pass ends.
 - **Skier data:** map help and lift waits are opt-in, never pre-ticked (`docs/PRIVACY_DATA.md`).

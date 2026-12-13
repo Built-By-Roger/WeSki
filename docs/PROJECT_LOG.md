@@ -16,8 +16,8 @@ into current rules, documents by subject and this log the same day (#327).
 
 ## 2026-11-25: trees and land cover
 
-The 210 land-cover files (`landcover.z8`) were uploaded to R2 `preview/data/<id>/` only, to be pushed live once the owner
-approved, and the branch then merged. The trees and the edge blend were on the preview only until then.
+The 210 land-cover files (`landcover.z8`) were uploaded to R2 `preview/data/<id>/` only, waiting for the owner's approval.
+They have since gone live with the trees and the edge blend (a sample checked on the live site on 2026-12-13).
 
 ## 2026-11-24: batch 2 of the automatic builder
 
@@ -105,6 +105,9 @@ Not checked again when this log was made (2026-12-13).
 
 ## 2026-11-17: screens restyled
 
+The start screen then had a painted thumbnail for every resort (`thumbSvg`, generated, not photos); built mountains have had
+their own picture since 2026-11-24 ("Mountain cards" in `docs/ADDING_MOUNTAINS.md`).
+
 Not yet confirmed with the owner:
 which Group mock-up they prefer, and putting test mode under Appearance & advanced rather than at the top of More.
 
@@ -145,10 +148,9 @@ and, as a TestFlight build (`.github/workflows/ios-beta.yml`, `ios-beta/`), test
    the trail-count test now only asks for more than 7 runs where the index lists fewer than 30. Built 2026-11-21 with the new pipeline (the owner asked to work up toward 2,000+):
    Palisades Tahoe, Deer Valley, Solitude, Crystal Mountain, Snowshoe, Big Sky, Jackson Hole, Snowbird, Alta, Telluride
    (60 in all). Next: Aspen Snowmass, Beaver Creek, Northstar, Tremblant, Blue Mountain, Bear Mountain, June, Taos,
-   Brighton, Sun Valley. On 2026-11-24 the owner approved a list of 50 picked by a score (skiers 35%, people within
-   2.5 h 25%, big pass or sister 15%, how much a map helps 15%, ease of build 10%; see "Choosing which mountains to add
-   next" in `docs/ADDING_MOUNTAINS.md`): **use that score every time the owner asks for more mountains**, and batches
-   picked this way go live without a preview check (owner's waiver), as long as they pass the gate and the tests.
+   Brighton, Sun Valley. On 2026-11-24 the owner approved a list of 50 picked by a score, and
+   waived the preview check for it. The score and the conditions: "Choosing which mountains to add next" in
+   `docs/ADDING_MOUNTAINS.md`.
 5. Native wrapper (Capacitor) for the stores: background GPS, in-app purchases, demo mode for reviewers.
 6. Trademark: the owner intends to file "SKIWITHME" (one word) themselves at the USPTO; Claude drafts, the owner files.
 7. Open questions from the owner's phone: frame rate dropped from 120 to 30 fps at times; motion is now capped

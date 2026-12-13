@@ -370,7 +370,8 @@ python3 tools/build_index.py public/data                 # the committed index l
   A candidate under the 10-run minimum (Boston Mills, Brandywine) can be appended to `candidates.json` from a
   `--min-runs 7` run of `candidates.py`, keeping the other ids as they are.
 - **Going live** after the owner approves the preview: `node tools/preview/maps.mjs fetch <ids>` (only if the maps are
-  not on disk: it copies them back from the preview), then `node tools/maps_r2.mjs push <ids>`, then merge. The
+  not on disk: it copies them back from the preview), then `node tools/maps_r2.mjs push <ids>`, then merge. **The index
+  must not reach `main` before that push**: it would list mountains whose map files are not there. The
   mountains show on the test site after the merge and on the live site with the next release; until then the live app does
   not list them, although their files are in the live storage.
 
@@ -418,7 +419,9 @@ python3 tools/build_index.py public/data                 # the committed index l
 4. `python3 tools/build_extras.py public/data/<id>` (surrounding terrain).
 5. `python3 tools/build_zones.py tools/resorts/<id>.json <osm> public/data/<id>` (zones, ratings, piste colours,
    treeline, trims loose run ends, applies official ratings). Re-runnable at any time without terrain.
-6. `python3 tools/build_index.py public/data` and `python3 tools/build_globe.py public/data`.
+6. `python3 tools/build_index.py public/data` and `python3 tools/build_globe.py public/data`. In the cloud session
+   `build_globe.py` needs `GLOBE_NPM_DIR`, because cdn.jsdelivr.net is not reachable there: a folder holding the unpacked
+   map packages (how to fill it is at the top of `get` in the script).
 6b. Existence: `python3 tools/verify_exists.py <id> <osm> --list` (after every `build_zones.py`; see "Only what the resort
     itself shows" in `docs/MAP_CONFIG.md`).
 7. Check: `python3 tools/audit.py tools/resorts/<id>.json <osm> public/data/<id> --list`, then `npm test`,
