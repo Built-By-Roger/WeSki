@@ -521,6 +521,10 @@
    "note": "No separate ski patrol number was found; the resort's own pages give 144.",
    "checked": "2026-11-24"
   },
+  "47-hakuba-47": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "49-north-mountain": {
    "country": "US",
    "checked": "2026-11-23"
@@ -535,6 +539,10 @@
   },
   "aizu-kogen-daikura": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "al-skisenter": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "aletsch-arena": {
@@ -586,6 +594,10 @@
   "angel-fire": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "annaboda-storstenshojde": {
+   "country": "SE",
+   "checked": "2026-12-13"
   },
   "antelope-butte": {
    "country": "US",
@@ -739,6 +751,14 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "beijing-huaibei-international": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "beitostlen-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "belle-neige": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -820,6 +840,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "blanche-takayama": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "blue-hills": {
    "country": "US",
    "checked": "2026-12-13"
@@ -852,6 +876,10 @@
    "hours": "Only while the lifts are running",
    "source": "https://www.boltonvalley.com/the-resort/contact-us/",
    "checked": "2026-11-23"
+  },
+  "bonneval-sur-arc": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "boreal-mountain": {
    "country": "US",
@@ -1321,6 +1349,10 @@
    "country": "AU",
    "checked": "2026-12-13"
   },
+  "fellhorn-kanzelwand": {
+   "country": "DE",
+   "checked": "2026-12-13"
+  },
   "fernie-alpine": {
    "country": "CA",
    "phone": "250.423.2426",
@@ -1329,12 +1361,20 @@
    "source": "https://skimap.org/skimaps/view/41906",
    "checked": "2026-11-24"
   },
+  "foret-blanche-vars-risoul": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "fox-hill": {
    "country": "US",
    "checked": "2026-12-13"
   },
   "fu-s-snow": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "gala-alpinsenter": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "gala-yuzawa-snow": {
@@ -1380,6 +1420,10 @@
   "grand-targhee": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "grandvalira": {
+   "country": "AD",
+   "checked": "2026-12-13"
   },
   "granite-gorge": {
    "country": "US",
@@ -1448,6 +1492,10 @@
   },
   "hemsedal-skisenter": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "heuberg-arena-walmendingerhorn": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "hickory-center": {
@@ -1606,6 +1654,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "kappl": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "kaprun-kitzsteinhorn-maiskogel": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -1620,6 +1672,10 @@
   },
   "kaunertaler-gletscher": {
    "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "kawaba-kawaba-suki-ba": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "kayseri-erciyes": {
@@ -1799,6 +1855,10 @@
    "country": "FR",
    "checked": "2026-11-24"
   },
+  "les-karellis": {
+   "country": "FR",
+   "checked": "2026-12-13"
+  },
   "les-sybelles": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1885,6 +1945,10 @@
   },
   "makov-kasarne": {
    "country": "SK",
+   "checked": "2026-12-13"
+  },
+  "malbun": {
+   "country": "LI",
    "checked": "2026-12-13"
   },
   "malino-brdo": {
@@ -2094,6 +2158,10 @@
   },
   "mount-pleasant-of-edinboro": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "mount-racey": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "mount-rose-tahoe": {
@@ -2366,6 +2434,10 @@
    "source": "https://www.parkcitymountain.com/Footer/ContactUs",
    "checked": "2026-11-23"
   },
+  "paseky-nad-jizerou": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "pass-powderkeg": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2515,6 +2587,10 @@
    "source": "https://www.raggedmountainresort.com/winter-sports-safety-act/",
    "checked": "2026-11-23"
   },
+  "ramundberget": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "red-lodge-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -2550,6 +2626,10 @@
    "label": "Revelstoke Ski Patrol",
    "source": "https://skimap.org/skimaps/view/39313",
    "checked": "2026-11-23"
+  },
+  "riksgransen": {
+   "country": "NO",
+   "checked": "2026-12-13"
   },
   "rotarun": {
    "country": "US",
@@ -2648,6 +2728,10 @@
    "source": "https://skimap.org/skimaps/view/41939",
    "checked": "2026-11-23"
   },
+  "severni-svahy": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "shames-mountain": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2657,6 +2741,10 @@
    "checked": "2026-12-13"
   },
   "shiga-kogen-kumanoyu": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "shiga-kogen-okushiga-kogen": {
    "country": "JP",
    "checked": "2026-12-13"
   },
@@ -3377,6 +3465,10 @@
    "checked": "2026-12-13"
   },
   "yuzawa-nakazato": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "yuzawa-park-yuzawa-paku-suki-ba": {
    "country": "JP",
    "checked": "2026-12-13"
   },
