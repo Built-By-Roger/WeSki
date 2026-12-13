@@ -1,0 +1,42 @@
+{
+ "id": "hodaigi",
+ "name": "宝台樹スキー場, Hodaigi",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/908946630",
+ "include_ways": [
+  92552271,
+  503235498,
+  503235505,
+  503235507,
+  503235508,
+  503235509,
+  503235511
+ ],
+ "osm_bbox": [
+  139.0659,
+  36.8207,
+  139.1001,
+  36.8421
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "e68137ff7e6ad28d28c8260d2a455171182224b1",
+  "cc": "JP",
+  "runs": 18,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "1452",
+  "web": "https://hodaigi.jp/"
+ },
+ "area_name": "宝台樹スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

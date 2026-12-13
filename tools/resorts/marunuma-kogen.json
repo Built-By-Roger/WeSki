@@ -1,0 +1,43 @@
+{
+ "id": "marunuma-kogen",
+ "name": "丸沼高原スキー場, Marunuma Kogen",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/911525687",
+ "include_ways": [
+  357211516,
+  503232564,
+  503232565,
+  503232566,
+  503232567,
+  503232568,
+  503232569,
+  503232570
+ ],
+ "osm_bbox": [
+  139.3245,
+  36.8027,
+  139.3599,
+  36.8203
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "a734ac0e819264211eb4d859c9bcc2429a8154fc",
+  "cc": "JP",
+  "runs": 17,
+  "lifts": 8,
+  "rated": 0.941,
+  "skimap": "1450",
+  "web": "https://www.marunuma.jp/winter/"
+ },
+ "area_name": "丸沼高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "togakushi",
+ "name": "戸隠スキー場, Togakushi",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/936983347",
+ "include_ways": [
+  455535264,
+  455535265,
+  455535267,
+  455535269,
+  455535271,
+  455535272,
+  455535274
+ ],
+ "osm_bbox": [
+  138.0858,
+  36.7378,
+  138.1246,
+  36.758
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "ddb30131027e2ed35f6d5740bb6bdfba7074bcbd",
+  "cc": "JP",
+  "runs": 23,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "1678",
+  "web": "https://www.togakusi.com/"
+ },
+ "area_name": "戸隠スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "id": "nationales-alpin-zentrum-xiaohaituo-nati",
+ "name": "国家高山滑雪中心, Nationales Ski-Alpin-Zentrum Xiaohaituo, National Alpine Skiing Centre, centro nazionale di sci alpino Xiaohaituo, Национальный горнолыжный центр",
+ "region": "Beijing, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/997113561",
+ "include_ways": [
+  674488058,
+  746133409,
+  746134852,
+  746134853,
+  746134854,
+  997113228,
+  997113229,
+  997113230,
+  1343275036,
+  1343275037,
+  1526813815
+ ],
+ "osm_bbox": [
+  115.7788,
+  40.5203,
+  115.825,
+  40.5625
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "bd0ac8f338378806c6de96186d4326eb055d6371",
+  "cc": "CN",
+  "runs": 22,
+  "lifts": 11,
+  "rated": 0.955,
+  "skimap": "14022",
+  "web": "https://english.beijing.gov.cn/beijing2022/venues/yanqing/202103/t20210316_2308898.html"
+ },
+ "area_name": "国家高山滑雪中心",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "2 runs climb more than 12 m"
+}
