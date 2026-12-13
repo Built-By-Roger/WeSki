@@ -334,6 +334,11 @@
   "runs": 20,
   "lifts": 10
  },
+ "caberfae-peaks": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 5
+ },
  "camelback-mountain": {
   "made": "2026-11-25",
   "runs": 35,
@@ -343,6 +348,11 @@
   "made": "2026-12-13",
   "runs": 11,
   "lifts": 7
+ },
+ "canaan-valley-west-virginia-231b2f": {
+  "made": "2026-12-13",
+  "runs": 40,
+  "lifts": 6
  },
  "cannon-mountain": {
   "made": "2026-11-25",
@@ -484,6 +494,11 @@
   "runs": 67,
   "lifts": 11
  },
+ "du-mont-gleason": {
+  "made": "2026-12-13",
+  "runs": 17,
+  "lifts": 5
+ },
  "echo-valley-washington": {
   "made": "2026-12-13",
   "runs": 7,
@@ -593,6 +608,11 @@
   "made": "2026-11-25",
   "runs": 132,
   "lifts": 24
+ },
+ "hickory-center": {
+  "made": "2026-12-13",
+  "runs": 15,
+  "lifts": 4
  },
  "hidden-valley-missouri": {
   "made": "2026-12-13",
@@ -1144,6 +1164,11 @@
   "runs": 132,
   "lifts": 10
  },
+ "paoli-peaks": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 6
+ },
  "park-city": {
   "made": "2026-11-25",
   "runs": 358,
@@ -1284,6 +1309,11 @@
   "runs": 38,
   "lifts": 5
  },
+ "schuss-mountain": {
+  "made": "2026-12-13",
+  "runs": 36,
+  "lifts": 8
+ },
  "schweitzer-mountain": {
   "made": "2026-11-25",
   "runs": 92,
@@ -1329,6 +1359,11 @@
   "runs": 40,
   "lifts": 6
  },
+ "sir-sam-s": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 5
+ },
  "ski-sundown": {
   "made": "2026-11-25",
   "runs": 17,
@@ -1358,6 +1393,11 @@
   "made": "2026-12-13",
   "runs": 34,
   "lifts": 9
+ },
+ "snow-ridge": {
+  "made": "2026-12-13",
+  "runs": 32,
+  "lifts": 6
  },
  "snow-summit": {
   "made": "2026-11-25",
@@ -1727,6 +1767,11 @@
  "woodward": {
   "made": "2026-12-13",
   "runs": 7,
+  "lifts": 4
+ },
+ "yawgoo-valley": {
+  "made": "2026-12-13",
+  "runs": 10,
   "lifts": 4
  },
  "zermatt": {

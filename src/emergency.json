@@ -443,11 +443,19 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "caberfae-peaks": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "camelback-mountain": {
    "country": "US",
    "checked": "2026-11-24"
   },
   "campgaw-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "canaan-valley-west-virginia-231b2f": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -597,6 +605,10 @@
    "country": "US",
    "checked": "2026-11-24"
   },
+  "du-mont-gleason": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "echo-valley-washington": {
    "country": "US",
    "checked": "2026-12-13"
@@ -709,6 +721,10 @@
    "label": "Heavenly Ski Patrol (emergency)",
    "source": "https://skiheavenly.com/explore-the-resort/about-the-resort/guest-services",
    "checked": "2026-11-23"
+  },
+  "hickory-center": {
+   "country": "US",
+   "checked": "2026-12-13"
   },
   "hidden-valley-missouri": {
    "country": "US",
@@ -1302,6 +1318,10 @@
    "source": "https://skimap.org/skimaps/view/29614",
    "checked": "2026-11-23"
   },
+  "paoli-peaks": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "park-city": {
    "country": "US",
    "phone": "435-615-1911",
@@ -1452,6 +1472,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "schuss-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
   "schweitzer-mountain": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1497,6 +1521,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "sir-sam-s": {
+   "country": "CA",
+   "checked": "2026-12-13"
+  },
   "ski-sundown": {
    "country": "US",
    "checked": "2026-11-23"
@@ -1523,6 +1551,10 @@
    "checked": "2026-12-13"
   },
   "snow-king-mountain": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "snow-ridge": {
    "country": "US",
    "checked": "2026-12-13"
   },
@@ -1949,6 +1981,10 @@
    "checked": "2026-11-23"
   },
   "woodward": {
+   "country": "US",
+   "checked": "2026-12-13"
+  },
+  "yawgoo-valley": {
    "country": "US",
    "checked": "2026-12-13"
   },

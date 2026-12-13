@@ -1,0 +1,35 @@
+{
+ "id": "paoli-peaks",
+ "name": "Paoli Peaks",
+ "region": "Indiana, USA",
+ "tz": "America/Indiana/Indianapolis",
+ "auto": true,
+ "include_ways": [
+  256848875,
+  256848876,
+  256848878,
+  256848879,
+  256848880,
+  256848881
+ ],
+ "osm_bbox": [
+  -86.5165,
+  38.5524,
+  -86.5039,
+  38.5635
+ ],
+ "openskimap": {
+  "id": "a3712cf80065932887fd5e1c84ea6a51c02a2e99",
+  "cc": "US",
+  "runs": 12,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "468",
+  "web": "https://www.paolipeaks.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

@@ -35,7 +35,7 @@ describe('mountain cards', () => {
   it('holds only cards of built mountains (no left-over photos)', () => {
     const ids = new Set(built.map((r) => r.id));
     expect(Object.keys(cards).filter((id) => !ids.has(id))).toEqual([]);
-    const stray = readdirSync(dir).filter((f) => f !== 'cards.json' && !(f.endsWith('.jpg') && ids.has(f.replace(/(-s)?\.jpg$/, ''))));
+    const stray = readdirSync(dir).filter((f) => f !== 'cards.json' && !(f.endsWith('.jpg') && (ids.has(f.replace(/\.jpg$/, '')) || ids.has(f.replace(/-s\.jpg$/, '')))));
     expect(stray).toEqual([]);
   });
 });
