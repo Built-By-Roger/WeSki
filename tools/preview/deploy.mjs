@@ -2,6 +2,8 @@
 //
 //   node tools/preview/deploy.mjs [<resort id> ...]
 //   node tools/preview/deploy.mjs --main      (run by the Deploy workflow after every merge to main)
+//   node tools/preview/deploy.mjs --local     (only builds it, with no token or upload; then open it on this computer with
+//                                              npx wrangler dev -c tools/preview/wrangler.jsonc)
 //
 // The preview always holds the newest main (#142), which is newer than the live app until the next release (#433): after
 // every merge the Deploy workflow puts main on the preview with --main, which also clears every preview map copy older
@@ -27,11 +29,12 @@ import { packResort } from '../heights_pack.mjs';
 import { splitGraph } from '../graph_split.mjs';
 import { markPage } from './testsite.js';
 
-const MAIN = process.argv.includes('--main');
-const ids = process.argv.slice(2).filter((a) => a !== '--main');
+const MAIN = process.argv.includes('--main'), LOCAL = process.argv.includes('--local');
+const ids = process.argv.slice(2).filter((a) => a !== '--main' && a !== '--local');
+if (LOCAL && (MAIN || ids.length)) throw new Error('--local only builds; it takes no --main and no resort ids');
 if (MAIN && ids.length) throw new Error('--main puts main on the preview; it takes no resort ids');
 // a branch must hold every change already on main, so what is tried on the preview is what will be released
-if (!MAIN) {
+if (!MAIN && !LOCAL) {
   const git = (...a) => execFileSync('git', a, { stdio: ['ignore', 'pipe', 'pipe'] }).toString().trim();
   git('fetch', '-q', 'origin', 'main');
   try { git('merge-base', '--is-ancestor', 'origin/main', 'HEAD'); } catch {
@@ -49,7 +52,7 @@ const curl = (args) => {
   const last = out.lastIndexOf('}{"success"');
   return last < 0 ? out : out.slice(last + 1);
 };
-const ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID || JSON.parse(curl(['https://api.cloudflare.com/client/v4/accounts'])).result[0].id;
+const ACCOUNT = LOCAL ? '' : process.env.CLOUDFLARE_ACCOUNT_ID || JSON.parse(curl(['https://api.cloudflare.com/client/v4/accounts'])).result[0].id;
 const BUCKET = JSON.parse(readFileSync('public/data/r2.json', 'utf8')).bucket;
 
 // 1. the app
@@ -86,6 +89,7 @@ keep.sort().forEach((p, i) => {
 });
 writeFileSync(join(out, 'manifest.js'), `${imp}export const FILES = {\n${ent}};\n`);
 console.log(`bundled ${keep.length} app files; ${big.length} photos, icons and Forecast files next to them`);
+if (LOCAL) process.exit(0);
 
 // 2. the rebuilt maps, under preview/
 const put = (key, file, type) => {
