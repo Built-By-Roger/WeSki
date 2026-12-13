@@ -42,12 +42,13 @@ export class ForecastHistory extends DurableObject {
     try { return await ensembleStep(this.ctx.storage, (url, init) => fetch(url, init), now); } finally { flush(this.env, this.ctx, { force: true }); }
   }
   ensembleFor(id, now) { return ensembleRecord(this.ctx.storage, id, now); }
-  // The history keeper (issue #186) does its fetching in one more instance, '_keeper': a Durable Object call has its own
-  // allowance of CPU time and outside requests, which the scheduled job itself does not have room for.
+  // The history keeper (issue #186) does each mountain's fetching in that mountain's own instance: a Durable Object call
+  // has its own allowance of CPU time and outside requests, which the scheduled job itself does not have room for, and
+  // calls running together in one object share it (one shared '_keeper' object failed two runs in three).
   // The outside fetches it counts are written to the usage counts here: the Worker's own flush never runs in this object
   // (issue #221). Forced, since the keeper runs only every few minutes.
   async keep(id, now) {
-    try { return await keepResort(this.env, id, now); } finally { flush(this.env, this.ctx, { force: true }); }
+    try { return await keepResort(this.env, id, now, { here: this }); } finally { flush(this.env, this.ctx, { force: true }); }
   }
 }
 
