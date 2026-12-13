@@ -1,0 +1,35 @@
+{
+ "id": "st-margrethenberg",
+ "name": "St. Margrethenberg",
+ "region": "Saint Gallen, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/19384494",
+ "include_ways": [
+  217646247
+ ],
+ "osm_bbox": [
+  9.497,
+  46.9728,
+  9.5118,
+  46.9838
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "bff95499ecc225dc0901d9a9b8022a9d3fd32dd8",
+  "cc": "CH",
+  "runs": 5,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.skilift-tristeli.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

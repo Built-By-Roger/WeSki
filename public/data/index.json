@@ -992,7 +992,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1040,6 +1040,28 @@
   "ext": [
    1512,
    1694
+  ]
+ },
+ {
+  "id": "areal-premyslov",
+  "name": "Ski are\u00e1l P\u0159emyslov",
+  "region": "Olomouc, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.09999,
+  "lon": 17.06359,
+  "baseLat": 50.10555,
+  "baseLon": 17.06643,
+  "top": 939,
+  "base": 714,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 128793,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1358,
+   1722
   ]
  },
  {
@@ -1548,7 +1570,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2571,7 +2593,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -3423,7 +3445,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3444,7 +3466,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4665,7 +4687,7 @@
   "trails": 202,
   "lifts": 102,
   "zones": true,
-  "bytes": 4519885,
+  "bytes": 4514158,
   "checked": true,
   "ext": [
    11675,
@@ -5529,6 +5551,28 @@
   ]
  },
  {
+  "id": "ehrwalder-alm",
+  "name": "Ehrwalder Alm",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.38697,
+  "lon": 10.98429,
+  "baseLat": 47.38734,
+  "baseLon": 10.93835,
+  "top": 1921,
+  "base": 1110,
+  "trails": 24,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 502739,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5068,
+   2632
+  ]
+ },
+ {
   "id": "elatohori",
   "name": "Elatohori",
   "region": "Central Macedonia, GR",
@@ -5852,6 +5896,28 @@
   ]
  },
  {
+  "id": "fanningberg",
+  "name": "Fanningberg",
+  "region": "Salzburg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.17419,
+  "lon": 13.66,
+  "baseLat": 47.16929,
+  "baseLon": 13.69345,
+  "top": 2091,
+  "base": 1494,
+  "trails": 14,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 556574,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3570,
+   3822
+  ]
+ },
+ {
   "id": "fanpark-bobrovy-log",
   "name": "\u0424\u0430\u043d\u043f\u0430\u0440\u043a \u0411\u043e\u0431\u0440\u043e\u0432\u044b\u0439 \u043b\u043e\u0433 (Fanpark Bobrovy Log)",
   "region": "Krasnoyarsk, RU",
@@ -5871,6 +5937,28 @@
   "ext": [
    3052,
    2394
+  ]
+ },
+ {
+  "id": "feldberg",
+  "name": "Feldberg",
+  "region": "Baden-W\u00fcrttemberg, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.86521,
+  "lon": 8.02504,
+  "baseLat": 47.85608,
+  "baseLon": 8.00486,
+  "top": 1444,
+  "base": 934,
+  "trails": 21,
+  "lifts": 20,
+  "zones": true,
+  "bytes": 893309,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4256,
+   5250
   ]
  },
  {
@@ -6321,6 +6409,28 @@
   "ext": [
    9888,
    7456
+  ]
+ },
+ {
+  "id": "galsterberg",
+  "name": "Galsterberg",
+  "region": "Styria, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.37615,
+  "lon": 13.86565,
+  "baseLat": 47.4051,
+  "baseLon": 13.86382,
+  "top": 1974,
+  "base": 1139,
+  "trails": 11,
+  "lifts": 5,
+  "zones": true,
+  "bytes": 429260,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1806,
+   5908
   ]
  },
  {
@@ -6895,7 +7005,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -7247,6 +7357,28 @@
   ]
  },
  {
+  "id": "hagenberg",
+  "name": "Hagenberg",
+  "region": "Vorarlberg, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.5302,
+  "lon": 9.8993,
+  "baseLat": 47.53627,
+  "baseLon": 9.88351,
+  "top": 917,
+  "base": 612,
+  "trails": 0,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 175611,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2156,
+   1582
+  ]
+ },
+ {
   "id": "hakodate-nanae-snowpark",
   "name": "\u51fd\u9928\u4e03\u98ef\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, Hakodate Nanae Snowpark",
   "region": "Hokkaido Prefecture, Japan",
@@ -7302,7 +7434,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -7710,7 +7842,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -8060,6 +8192,27 @@
   "ext": [
    3094,
    2394
+  ]
+ },
+ {
+  "id": "hohwald-beatenberg",
+  "name": "Hohwald Beatenberg",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.71523,
+  "lon": 7.82429,
+  "baseLat": 46.70525,
+  "baseLon": 7.81485,
+  "top": 1604,
+  "base": 1290,
+  "trails": 1,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 225413,
+  "checked": false,
+  "ext": [
+   1848,
+   2212
   ]
  },
  {
@@ -9997,6 +10150,28 @@
   ]
  },
  {
+  "id": "kreischberg",
+  "name": "Kreischberg",
+  "region": "Styria, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.05588,
+  "lon": 14.04876,
+  "baseLat": 47.09898,
+  "baseLon": 14.08538,
+  "top": 2116,
+  "base": 864,
+  "trails": 5,
+  "lifts": 11,
+  "zones": true,
+  "bytes": 917395,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5614,
+   5712
+  ]
+ },
+ {
   "id": "kristberg-silbertal",
   "name": "Kristberg-Silbertal",
   "region": "Vorarlberg, Austria",
@@ -10743,6 +10918,27 @@
   "ext": [
    4144,
    2898
+  ]
+ },
+ {
+  "id": "le-revard",
+  "name": "Le Revard",
+  "region": "Savoie, France",
+  "tz": "Europe/Paris",
+  "lat": 45.68764,
+  "lon": 5.98793,
+  "baseLat": 45.69212,
+  "baseLon": 5.99923,
+  "top": 1548,
+  "base": 1275,
+  "trails": 11,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 324453,
+  "checked": false,
+  "ext": [
+   2842,
+   2240
   ]
  },
  {
@@ -11637,6 +11833,28 @@
   "ext": [
    2254,
    2450
+  ]
+ },
+ {
+  "id": "makov",
+  "name": "Ski Makov",
+  "region": "Zilina, Slovakia",
+  "tz": "Europe/Bratislava",
+  "lat": 49.33722,
+  "lon": 18.47741,
+  "baseLat": 49.34973,
+  "baseLon": 18.47505,
+  "top": 944,
+  "base": 658,
+  "trails": 0,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 159461,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1260,
+   2324
   ]
  },
  {
@@ -12740,7 +12958,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -12808,6 +13026,28 @@
   "ext": [
    2002,
    1778
+  ]
+ },
+ {
+  "id": "monte-pora",
+  "name": "Monte Pora",
+  "region": "Bergamo, Italy",
+  "tz": "Europe/Rome",
+  "lat": 45.8857,
+  "lon": 10.10847,
+  "baseLat": 45.88691,
+  "baseLon": 10.08049,
+  "top": 1869,
+  "base": 1439,
+  "trails": 21,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 475982,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3206,
+   3668
   ]
  },
  {
@@ -15608,7 +15848,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -17151,6 +17391,28 @@
   ]
  },
  {
+  "id": "rucaski",
+  "name": "Rucaski",
+  "region": "Cuneo, Italy",
+  "tz": "Europe/Rome",
+  "lat": 44.74304,
+  "lon": 7.22006,
+  "baseLat": 44.75251,
+  "baseLon": 7.21627,
+  "top": 1788,
+  "base": 1482,
+  "trails": 10,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 149103,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1386,
+   2408
+  ]
+ },
+ {
   "id": "rukatunturi-ruka",
   "name": "Rukatunturi, Ruka",
   "region": "Northern Ostrobothnia, Finland",
@@ -18124,7 +18386,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -18887,6 +19149,28 @@
   ]
  },
  {
+  "id": "skiareal-kuncice",
+  "name": "Skiare\u00e1l Kun\u010dice",
+  "region": "Olomouc, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.18874,
+  "lon": 16.93237,
+  "baseLat": 50.18641,
+  "baseLon": 16.93909,
+  "top": 751,
+  "base": 607,
+  "trails": 2,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 136819,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1442,
+   1638
+  ]
+ },
+ {
   "id": "skiareal-novako",
   "name": "Skiare\u00e1l Novako",
   "region": "Karlovy Vary, Czechia",
@@ -18928,6 +19212,28 @@
   "ext": [
    2632,
    3178
+  ]
+ },
+ {
+  "id": "skiareal-strazne",
+  "name": "Skiare\u00e1l Str\u00e1\u017en\u00e9",
+  "region": "Hradec Kr\u00e1lov\u00e9, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.66761,
+  "lon": 15.61099,
+  "baseLat": 50.66526,
+  "baseLon": 15.62058,
+  "top": 851,
+  "base": 678,
+  "trails": 2,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 155493,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1596,
+   1344
   ]
  },
  {
@@ -21184,6 +21490,28 @@
   ]
  },
  {
+  "id": "tannheim-neunerkopfle",
+  "name": "Tannheim - Neunerk\u00f6pfle",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.48318,
+  "lon": 10.54294,
+  "baseLat": 47.49829,
+  "baseLon": 10.52414,
+  "top": 1802,
+  "base": 1104,
+  "trails": 3,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 373547,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3192,
+   2800
+  ]
+ },
+ {
   "id": "tanvaldsky-spicak",
   "name": "Tanvaldsk\u00fd \u0160pi\u010d\u00e1k",
   "region": "Liberec, Czechia",
@@ -21797,6 +22125,28 @@
   "ext": [
    2562,
    3318
+  ]
+ },
+ {
+  "id": "trafoi",
+  "name": "Trafoi",
+  "region": "Bolzano/Bozen, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.575,
+  "lon": 10.501,
+  "baseLat": 46.55274,
+  "baseLon": 10.51062,
+  "top": 2382,
+  "base": 1525,
+  "trails": 6,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 266491,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2114,
+   3388
   ]
  },
  {
@@ -22760,7 +23110,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,

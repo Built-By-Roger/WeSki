@@ -832,6 +832,10 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "areal-premyslov": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "areches-beaufort": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1790,6 +1794,10 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "ehrwalder-alm": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "elatohori": {
    "country": "GR",
    "checked": "2026-12-13"
@@ -1854,8 +1862,16 @@
    "country": "AU",
    "checked": "2026-12-13"
   },
+  "fanningberg": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "fanpark-bobrovy-log": {
    "country": "RU",
+   "checked": "2026-12-13"
+  },
+  "feldberg": {
+   "country": "DE",
    "checked": "2026-12-13"
   },
   "fellhorn-kanzelwand": {
@@ -1944,6 +1960,10 @@
   },
   "galibier-thabor": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "galsterberg": {
+   "country": "AT",
    "checked": "2026-12-13"
   },
   "galtur": {
@@ -2131,6 +2151,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "hagenberg": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "hakodate-nanae-snowpark": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2289,6 +2313,10 @@
   },
   "hodaigi": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "hohwald-beatenberg": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "holiday-mountain-new-york": {
@@ -2684,6 +2712,10 @@
    "country": "RU",
    "checked": "2026-12-13"
   },
+  "kreischberg": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "kristberg-silbertal": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -2831,6 +2863,10 @@
    "label": "Le Massif emergency line",
    "source": "https://skimap.org/skimaps/view/45251",
    "checked": "2026-11-23"
+  },
+  "le-revard": {
+   "country": "FR",
+   "checked": "2026-12-13"
   },
   "le-sauze-1400-le-super-sauze-1700": {
    "country": "FR",
@@ -3023,6 +3059,10 @@
    "label": "Magic Mountain Ski Patrol",
    "source": "https://magicmtn.com/?p=204",
    "checked": "2026-11-23"
+  },
+  "makov": {
+   "country": "SK",
+   "checked": "2026-12-13"
   },
   "makov-kasarne": {
    "country": "SK",
@@ -3263,6 +3303,10 @@
   },
   "montcalm": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "monte-pora": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "montgenevre": {
@@ -4168,6 +4212,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "rucaski": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "rukatunturi-ruka": {
    "country": "FI",
    "checked": "2026-12-13"
@@ -4506,11 +4554,19 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "skiareal-kuncice": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "skiareal-novako": {
    "country": "CZ",
    "checked": "2026-12-13"
   },
   "skiareal-plesivec": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
+  "skiareal-strazne": {
    "country": "CZ",
    "checked": "2026-12-13"
   },
@@ -4999,6 +5055,10 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "tannheim-neunerkopfle": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "tanvaldsky-spicak": {
    "country": "CZ",
    "checked": "2026-12-13"
@@ -5134,6 +5194,10 @@
   "touristique-stoneham": {
    "country": "CA",
    "checked": "2026-11-24"
+  },
+  "trafoi": {
+   "country": "IT",
+   "checked": "2026-12-13"
   },
   "treetops-sylvan": {
    "country": "US",

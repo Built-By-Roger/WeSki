@@ -1,0 +1,38 @@
+{
+ "id": "makov",
+ "name": "Ski Makov",
+ "region": "Zilina, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/1011850680",
+ "include_ways": [
+  217900705,
+  827448124,
+  827448125
+ ],
+ "osm_bbox": [
+  18.4688,
+  49.3343,
+  18.4843,
+  49.3538
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "2bd9f3e1b6064a2b00eddef015c8f4f4c3aebc0b",
+  "cc": "SK",
+  "runs": 8,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "14244",
+  "web": "http://www.skimakov.sk/"
+ },
+ "area_name": "Ski Makov",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

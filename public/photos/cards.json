@@ -244,6 +244,11 @@
   "runs": 6,
   "lifts": 9
  },
+ "areal-premyslov": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
+ },
  "areches-beaufort": {
   "made": "2026-12-13",
   "runs": 40,
@@ -1294,6 +1299,11 @@
   "runs": 13,
   "lifts": 5
  },
+ "ehrwalder-alm": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 6
+ },
  "elatohori": {
   "made": "2026-12-13",
   "runs": 1,
@@ -1369,10 +1379,20 @@
   "runs": 70,
   "lifts": 14
  },
+ "fanningberg": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 5
+ },
  "fanpark-bobrovy-log": {
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 5
+ },
+ "feldberg": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 20
  },
  "fellhorn-kanzelwand": {
   "made": "2026-12-13",
@@ -1478,6 +1498,11 @@
   "made": "2026-12-13",
   "runs": 90,
   "lifts": 34
+ },
+ "galsterberg": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 5
  },
  "galtur": {
   "made": "2026-12-13",
@@ -1694,6 +1719,11 @@
   "runs": 24,
   "lifts": 17
  },
+ "hagenberg": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 2
+ },
  "hakodate-nanae-snowpark": {
   "made": "2026-12-13",
   "runs": 2,
@@ -1883,6 +1913,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 7
+ },
+ "hohwald-beatenberg": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 3
  },
  "holiday-mountain-new-york": {
   "made": "2026-12-13",
@@ -2334,6 +2369,11 @@
   "runs": 3,
   "lifts": 7
  },
+ "kreischberg": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 11
+ },
  "kristberg-silbertal": {
   "made": "2026-12-13",
   "runs": 1,
@@ -2508,6 +2548,11 @@
   "made": "2026-11-25",
   "runs": 59,
   "lifts": 9
+ },
+ "le-revard": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 5
  },
  "le-sauze-1400-le-super-sauze-1700": {
   "made": "2026-12-13",
@@ -2718,6 +2763,11 @@
   "made": "2026-11-25",
   "runs": 52,
   "lifts": 6
+ },
+ "makov": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 3
  },
  "makov-kasarne": {
   "made": "2026-12-13",
@@ -2993,6 +3043,11 @@
   "made": "2026-12-13",
   "runs": 22,
   "lifts": 9
+ },
+ "monte-pora": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 7
  },
  "montgenevre": {
   "made": "2026-12-13",
@@ -4004,6 +4059,11 @@
   "runs": 0,
   "lifts": 3
  },
+ "rucaski": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 3
+ },
  "rukatunturi-ruka": {
   "made": "2026-12-13",
   "runs": 38,
@@ -4409,6 +4469,11 @@
   "runs": 25,
   "lifts": 17
  },
+ "skiareal-kuncice": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 3
+ },
  "skiareal-novako": {
   "made": "2026-12-13",
   "runs": 7,
@@ -4417,6 +4482,11 @@
  "skiareal-plesivec": {
   "made": "2026-12-13",
   "runs": 0,
+  "lifts": 6
+ },
+ "skiareal-strazne": {
+  "made": "2026-12-13",
+  "runs": 2,
   "lifts": 6
  },
  "skiarena-andermatt-sedrun": {
@@ -4944,6 +5014,11 @@
   "runs": 33,
   "lifts": 17
  },
+ "tannheim-neunerkopfle": {
+  "made": "2026-12-13",
+  "runs": 3,
+  "lifts": 6
+ },
  "tanvaldsky-spicak": {
   "made": "2026-12-13",
   "runs": 7,
@@ -5088,6 +5163,11 @@
   "made": "2026-11-25",
   "runs": 42,
   "lifts": 6
+ },
+ "trafoi": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 3
  },
  "treetops-sylvan": {
   "made": "2026-12-13",

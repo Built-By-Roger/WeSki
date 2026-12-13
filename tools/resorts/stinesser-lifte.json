@@ -1,0 +1,38 @@
+{
+ "id": "stinesser-lifte",
+ "name": "Stinesser Lifte",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "way/1578702622",
+ "include_ways": [
+  24886174,
+  202514785
+ ],
+ "osm_bbox": [
+  10.2606,
+  47.4515,
+  10.2725,
+  47.4605
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f3748b21a15f203356a5f0580f9e4753b5e35225",
+  "cc": "DE",
+  "runs": 6,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "14474",
+  "web": "https://www.stinesser-lifte.de/"
+ },
+ "area_name": "Stinesser Lifte",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

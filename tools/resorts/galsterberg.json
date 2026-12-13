@@ -1,0 +1,40 @@
+{
+ "id": "galsterberg",
+ "name": "Galsterberg",
+ "region": "Styria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/407301057",
+ "include_ways": [
+  31660796,
+  31660798,
+  126243492,
+  207793908,
+  351535227
+ ],
+ "osm_bbox": [
+  13.8498,
+  47.3688,
+  13.8826,
+  47.4282
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "24067706846ece5b2d1bd5041e16746cb329951d",
+  "cc": "AT",
+  "runs": 25,
+  "lifts": 5,
+  "rated": 0.96,
+  "skimap": "13534",
+  "web": "https://www.galsterberg.at"
+ },
+ "area_name": "Galsterberg",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
