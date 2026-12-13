@@ -18,9 +18,11 @@ same pull request as the work it describes.
 | Adding both targets to the generated Xcode project (embed steps, same version and build number as the iPhone app, icon from the logo) | `ios-beta/watch/add_watch.py`, called by `configure.py` when `SKIWITHME_WATCH=1` | `ios-beta/test_add_watch.py` against a saved copy of Capacitor 8's project (`watch/testdata/`): every reference resolves, files go to the right targets |
 | CI | `.github/workflows/watch-build.yml` (pull requests touching `ios-beta/` or `src/watchlink.js`): device and simulator builds, checks the watch app and widget are embedded, screenshots of each watch screen with made-up data (`-demo 1 -page N`) and of the iPhone app starting; `ios-beta.yml` adds the watch only when `vars.WATCH_IN_TESTFLIGHT == 'true'` | artifact "SkiWithMe-watch" on the run |
 
-Not built yet: wrist taps *before* a turn (needs the distance to the next turn from the phone), lift waits on the watch,
-phase 3, Live Activity, watch-screen translations (the watch's own labels are English; text the phone sends is
-translated), and a watch-side unit test target.
+Added on 2026-12-10 and 2026-12-11: a wrist tap before each turn and the distance to it (`TurnCues` in
+`src/watchlink.js`, same timing as the spoken directions), lift waits (`watchLift`), and the watch's own labels in the
+app's ten languages (`ios-beta/watch/strings.py`, made into `shared/L10n.swift` by `make_l10n.py`).
+
+Not built yet: phase 3, Live Activity, and a watch-side unit test target.
 
 ### Before the watch can go to TestFlight (Connor, in the Apple developer website)
 
