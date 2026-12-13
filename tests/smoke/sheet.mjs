@@ -109,10 +109,15 @@ try {
     await change();
     await until(page, `${list} to redraw after ${what}`, (s) => { const e = document.querySelector(s)?.firstElementChild; return e && !e.__old; }, list);
   };
+  // before checking that the panel did not move
+  const stayed = async () => {
+    await page.waitForTimeout(300);   // a fixed time on purpose: a move that starts late has to show too
+    await settled(page, '#sheet');
+  };
   const keyboardUp = async () => {
     await page.evaluate((kb) => window.__kbSet(kb), KB);
     await until(page, 'the panel to notice the keyboard', () => document.querySelector('#sheet.kb'));
-    await settled(page, '#sheet');
+    await stayed();
   };
   const keyboardGone = () => until(page, 'the panel to notice that the keyboard closed', () => !document.querySelector('#sheet.kb'));
 
@@ -124,7 +129,7 @@ try {
   const open = await rect('#sheet');
   // without the keyboard: as tall as a panel can be, and the same height with one result
   await redraws('#search-list', 'typing a name nothing has', () => page.locator('#f-search').fill('zzzz-nothing'));
-  await settled(page, '#sheet');
+  await stayed();
   const empty = await rect('#sheet');
   if (Math.abs(empty.height - open.height) > 1) fail(`search panel changed height with no results (${open.height} -> ${empty.height})`);
   await redraws('#search-list', 'emptying the field', () => page.locator('#f-search').fill(''));
@@ -145,7 +150,7 @@ try {
     return names.find((n) => names.filter((m) => m.includes(n)).length === 1);
   });
   await redraws('#search-list', 'typing one name', () => page.locator('#f-search').fill(one || 'jay'));
-  await settled(page, '#sheet');
+  await stayed();
   const few = await rows();
   const withOne = await rect('#sheet');
   if (few >= many || few < 1) fail(`could not narrow the search to a few results (${many} -> ${few})`);
@@ -186,7 +191,7 @@ try {
   await settled(page, '#sheet');
   const fa = await rect('#sheet');
   await redraws('#fc-results', 'typing "jay peak"', () => page.locator('#fc-q').fill('jay peak'));
-  await settled(page, '#sheet');
+  await stayed();
   const fb = await rect('#sheet');
   if (Math.abs(fa.height - fb.height) > 1 || Math.abs(fa.top - fb.top) > 1) fail(`Forecast add search did not keep its height (${fa.top}-${fa.bottom} -> ${fb.top}-${fb.bottom})`);
   if (fa.bottom < KB.height + 100) fail(`Forecast add search was cut off at the keyboard (bottom ${fa.bottom}, keyboard from ${KB.height})`);
@@ -204,7 +209,7 @@ try {
   await page.locator('#f-code').focus();
   await keyboardUp();
   await page.locator('#f-code').fill('ABC');
-  await settled(page, '#sheet');
+  await stayed();
   const g = await rect('#sheet'), gf = await rect('#f-code');
   if (Math.abs(g.bottom - g0.bottom) > 1 || Math.abs(g.top - g0.top) > 1) fail(`group panel was cut or moved by the keyboard (${g0.top}-${g0.bottom} -> ${g.top}-${g.bottom})`);
   if (gf.top < g.top || gf.bottom > KB.height) fail(`group code field hidden by the keyboard (top ${gf.top}, bottom ${gf.bottom}, keyboard from ${KB.height})`);

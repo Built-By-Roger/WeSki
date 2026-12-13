@@ -14,11 +14,12 @@ export const landed = (page) => until(page, 'the flight down to the mountain to 
 }, null, 60000);
 
 let calls = 0;
-/** The element shows, none of its animations is running, and it kept one place and size for six frames in a row. */
+/** The element shows, none of its animations is running, and it kept one place and size for six frames in a row.
+ *  (Not for an element with an animation of its own that never ends or holds its last picture: it never counts as still.) */
 export const settled = (page, sel) => until(page, `${sel} to show and stop moving`, ({ sel, call }) => {
   const e = globalThis.document.querySelector(sel), r = e?.getBoundingClientRect();
   if (!r?.height || e.getAnimations().length) return false;
-  const at = [call, r.top, r.left, r.width, r.height].join(), was = globalThis.__still;
-  if (was?.at !== at) { globalThis.__still = { at, frames: 1 }; return false; }
+  const at = [r.top, r.left, r.width, r.height].join(), all = globalThis.__still ||= {}, was = all[call];
+  if (was?.at !== at) { all[call] = { at, frames: 1 }; return false; }
   return ++was.frames >= 6;
 }, { sel, call: ++calls });

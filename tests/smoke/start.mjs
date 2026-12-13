@@ -53,11 +53,16 @@ try {
     }
     Object.defineProperty(window, 'visualViewport', { configurable: true, get: () => fake });
     window.__kbSet = (kb) => { window.__kb = kb; fake.dispatchEvent(new Event('resize')); fake.dispatchEvent(new Event('scroll')); };
-    // Note down sample() now and on every frame, for at least `ms` and until recorded() says the step is over.
+    // Note down sample() now, on every frame and every 15 ms between frames, for at least `ms` and until recorded() says
+    // the step is over. Frames alone are not enough: drawn in software, the globe leaves them 0.2 to 2 s apart, also for a
+    // while after it is paused. `gap` is the longest time nothing was noted down.
     window.__record = (sample, ms) => {
-      const rec = window.__rec = { frames: [], over: false, done: false }, t0 = performance.now();
-      const f = () => { rec.frames.push(sample()); if (performance.now() - t0 < ms || !rec.over) requestAnimationFrame(f); else rec.done = true; };
-      f();
+      const rec = window.__rec = { frames: [], gap: 0, over: false, done: false }, t0 = performance.now();
+      let last = t0;
+      const note = () => { const now = performance.now(); rec.gap = Math.max(rec.gap, now - last); last = now; rec.frames.push(sample()); };
+      const f = () => { note(); if (performance.now() - t0 < ms || !rec.over) requestAnimationFrame(f); else rec.done = true; };
+      const between = () => { if (!rec.done) { note(); setTimeout(between, 15); } };
+      f(); setTimeout(between, 15);
     };
   }, termsV);
   page = await context.newPage();
@@ -75,7 +80,14 @@ try {
   const recorded = async () => {
     await page.evaluate(() => { window.__rec.over = true; });
     await until(page, 'the frame recorder to finish', () => window.__rec.done);
-    return page.evaluate(() => window.__rec.frames);
+    const frames = await page.evaluate(() => window.__rec.frames);
+    if (frames.length < 10) fail(`a recording of the list has only ${frames.length} entries, too few to prove anything: the machine is too slow`);
+    return frames;
+  };
+  // Before checking that the list did not move.
+  const stayed = async () => {
+    await page.waitForTimeout(400);   // a fixed time on purpose: a move that starts late has to show too
+    await listSettled();
   };
   await until(page, 'the fonts to load', () => document.fonts.status === 'loaded');
   await listSettled();
@@ -104,18 +116,36 @@ try {
   // its lower part, as with the panels), the field stays visible and the results get room to scroll clear of the keyboard.
   await page.evaluate(() => window.__kbSet({ height: 450, offsetTop: 0 }));
   await until(page, 'the list to notice the keyboard', () => document.querySelector('#start-panel.kb'));
-  await listSettled();
+  await stayed();
   const up = await rect('#start-panel');
   if (Math.abs(up.top) > 1 || Math.abs(up.height - 844) > 1) fail(`with the keyboard up the list moved or changed size (top ${up.top}, height ${up.height}; want 0 and 844)`);
   const f2 = await rect('#f-resort');
   if (f2.top < 0 || f2.bottom > 450) fail(`with the keyboard up the search field is not visible (top ${f2.top})`);
   const room = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('#resort-list')).paddingBottom));
   if (room < 380) fail(`with the keyboard up the results cannot scroll clear of it (room at the bottom ${room} px)`);
-  // keyboard closed (Done): the list does not move at all, on any frame
-  await page.evaluate(() => { const p = document.querySelector('#start-panel'), field = document.querySelector('#f-resort'); window.__record(() => { const r = p.getBoundingClientRect(); return [r.top, r.height, field.getBoundingClientRect().height]; }, 600); field.blur(); window.__kbSet(null); });
-  await listSettled();
-  const frames = await recorded();
-  const moved = frames.find(([t, h]) => Math.abs(t) > 1 || Math.abs(h - 844) > 1);
+  // keyboard closed (Done): the list does not move at all. A jolt can be over in 0.1 s, so a recording that looked away
+  // for that long is made again, up to five times.
+  let frames, gap, moved;
+  for (let i = 1; i <= 5; i++) {
+    if (i > 1) {
+      await page.evaluate(() => { document.querySelector('#f-resort').focus(); window.__kbSet({ height: 450, offsetTop: 0 }); });
+      await until(page, 'the list to notice the keyboard again', () => document.querySelector('#start-panel.kb'));
+      await listSettled();
+    }
+    // frames close together again now that the globe is paused; after 10 s go on without, the recorder looks between frames
+    await page.evaluate(() => new Promise((res) => {
+      const t0 = performance.now(); let last = t0, n = 0;
+      const f = () => { const now = performance.now(); n = now - last < 50 ? n + 1 : 0; last = now; if (n >= 10 || now - t0 > 10000) res(); else requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    }));
+    await page.evaluate(() => { const p = document.querySelector('#start-panel'), field = document.querySelector('#f-resort'); window.__record(() => { const r = p.getBoundingClientRect(); return [r.top, r.height, field.getBoundingClientRect().height]; }, 600); field.blur(); window.__kbSet(null); });
+    await listSettled();
+    frames = await recorded();
+    gap = Math.round(await page.evaluate(() => window.__rec.gap));
+    moved = frames.find(([t, h]) => Math.abs(t) > 1 || Math.abs(h - 844) > 1);
+    if (moved || gap < 90) break;
+  }
+  if (gap >= 90 && !moved) fail(`could not check that the list stays still when the keyboard closes: each of five recordings looked away too long (the last one for ${gap} ms), the machine is too slow`);
   if (moved) fail(`the list jolted when the keyboard closed (top ${moved[0]}, height ${moved[1]})`);
   if (new Set(frames.map((x) => x[2])).size > 1) fail('the search field changed height when the keyboard closed');
   // dragging the list down and back up: the search field keeps its height on every frame
@@ -143,7 +173,7 @@ try {
   if (!(await page.locator('#start-panel.full').count())) { await page.locator('#f-resort').tap(); await listSettled(); await page.evaluate(() => document.querySelector('#f-resort').blur()); }
   // tapping search again while it already fills the screen: still at the top
   await page.locator('#f-resort').tap();
-  await listSettled();
+  await stayed();
   if ((await rect('#start-panel')).top !== 0) fail('second tap on search moved the list');
   await page.evaluate(() => document.querySelector('#f-resort').blur());
   // back to the normal place by tapping the grab bar
