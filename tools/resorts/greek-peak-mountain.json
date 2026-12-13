@@ -1,0 +1,47 @@
+{
+ "id": "greek-peak-mountain",
+ "name": "Greek Peak Mountain",
+ "region": "New York, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/691521201",
+ "include_ways": [
+  256584743,
+  256584744,
+  256584745,
+  256584746,
+  256584747,
+  256584748,
+  256584749,
+  256584750,
+  1018296169
+ ],
+ "osm_bbox": [
+  -76.1585,
+  42.4916,
+  -76.1196,
+  42.5133
+ ],
+ "openskimap": {
+  "id": "7562c396d81596d2faea3f12adbb2ca323603642",
+  "cc": "US",
+  "runs": 60,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "297",
+  "web": "https://greekpeakmtnresort.com/"
+ },
+ "area_name": "Greek Peak Mountain Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ }
+}

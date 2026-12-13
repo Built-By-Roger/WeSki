@@ -1,0 +1,63 @@
+{
+ "id": "hakuba-happo-one",
+ "name": "白馬八方尾根, Hakuba Happo One",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/771668333",
+ "include_ways": [
+  31895855,
+  31895856,
+  31895857,
+  237507764,
+  237507766,
+  237507767,
+  309906541,
+  309906542,
+  309906543,
+  309906544,
+  309906545,
+  309906546,
+  309906548,
+  309906549,
+  309906550,
+  309906551,
+  309906552,
+  309906553,
+  697290292,
+  820099808,
+  1443131198,
+  1443133797
+ ],
+ "osm_bbox": [
+  137.7951,
+  36.6909,
+  137.8428,
+  36.7164
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "071cfb8584ae4280b20fce6e0f9a4cabe8e00165",
+  "cc": "JP",
+  "runs": 48,
+  "lifts": 22,
+  "rated": 0.979,
+  "skimap": "1601",
+  "web": "https://www.happo-one.jp/"
+ },
+ "area_name": "白馬八方尾根",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Jumping Stadium Chair"
+ ],
+ "isolated_notes": {
+  "Jumping Stadium Chair": "rule: not joined to the rest of the lifts on the map"
+ }
+}
