@@ -984,6 +984,11 @@
   "runs": 1,
   "lifts": 3
  },
+ "damuls-mellau": {
+  "made": "2026-12-13",
+  "runs": 58,
+  "lifts": 25
+ },
  "de-du-mont-bellevue": {
   "made": "2026-12-13",
   "runs": 1,
@@ -1189,6 +1194,11 @@
   "runs": 10,
   "lifts": 4
  },
+ "folgaria-sciistica-folgaria": {
+  "made": "2026-12-13",
+  "runs": 39,
+  "lifts": 32
+ },
  "foret-blanche-vars-risoul": {
   "made": "2026-12-13",
   "runs": 102,
@@ -1208,6 +1218,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 3
+ },
+ "fujimi-panorama": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 7
  },
  "funasdalen": {
   "made": "2026-12-13",
@@ -1338,6 +1353,11 @@
   "made": "2026-12-13",
   "runs": 54,
   "lifts": 9
+ },
+ "groarltal-dorfgastein": {
+  "made": "2026-12-13",
+  "runs": 39,
+  "lifts": 20
  },
  "grong-skisenter": {
   "made": "2026-12-13",
@@ -1674,6 +1694,11 @@
   "runs": 143,
   "lifts": 17
  },
+ "jakobshorn": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 17
+ },
  "janske-lazne-cerna-hora": {
   "made": "2026-12-13",
   "runs": 17,
@@ -1939,6 +1964,11 @@
   "runs": 4,
   "lifts": 7
  },
+ "kuzuryu": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
+ },
  "kvitfjell": {
   "made": "2026-12-13",
   "runs": 35,
@@ -2083,6 +2113,11 @@
   "made": "2026-12-13",
   "runs": 26,
   "lifts": 14
+ },
+ "les-orres": {
+  "made": "2026-12-13",
+  "runs": 44,
+  "lifts": 21
  },
  "les-sybelles": {
   "made": "2026-12-13",
@@ -2759,6 +2794,11 @@
   "runs": 0,
   "lifts": 15
  },
+ "norn-minakami": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
+ },
  "northeast-slopes": {
   "made": "2026-12-13",
   "runs": 14,
@@ -3034,6 +3074,11 @@
   "runs": 39,
   "lifts": 14
  },
+ "planai-hochwurzen": {
+  "made": "2026-12-13",
+  "runs": 53,
+  "lifts": 26
+ },
  "platak": {
   "made": "2026-12-13",
   "runs": 11,
@@ -3159,6 +3204,11 @@
   "runs": 68,
   "lifts": 7
  },
+ "resort-beijing-050860": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 11
+ },
  "resort-bogovinje-municipality": {
   "made": "2026-12-13",
   "runs": 16,
@@ -3188,6 +3238,11 @@
   "made": "2026-12-13",
   "runs": 19,
   "lifts": 2
+ },
+ "resort-hebei-d6b4a4": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 4
  },
  "resort-heilongjiang-c1de4b": {
   "made": "2026-12-13",
@@ -3654,6 +3709,11 @@
   "runs": 0,
   "lifts": 6
  },
+ "skiarena-andermatt-sedrun": {
+  "made": "2026-12-13",
+  "runs": 51,
+  "lifts": 18
+ },
  "skiarena-fackovske-sedlo": {
   "made": "2026-12-13",
   "runs": 3,
@@ -4078,6 +4138,11 @@
   "made": "2026-11-25",
   "runs": 75,
   "lifts": 7
+ },
+ "tambara-park": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "tanay": {
   "made": "2026-12-13",

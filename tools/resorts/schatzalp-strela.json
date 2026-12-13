@@ -39,5 +39,6 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "hold": "lifts 6 of OpenSkiMap's 10; only 6 of the 10 lifts OpenSkiMap assigns are on the map; 1 dead-end runs"
 }

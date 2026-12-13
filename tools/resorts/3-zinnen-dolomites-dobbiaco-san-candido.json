@@ -77,5 +77,6 @@
   "Surface lift": "rule: not joined to the rest of the lifts on the map",
   "Trenker": "rule: not joined to the rest of the lifts on the map",
   "Untertal": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Monte Baranci, Col d'la Tenda"
 }
