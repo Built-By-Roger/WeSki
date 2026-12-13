@@ -1,0 +1,49 @@
+{
+ "id": "gulmarg",
+ "name": "گلمرگ, Gulmarg",
+ "region": "Jammu and Kashmir, India",
+ "tz": "Asia/Kolkata",
+ "auto": true,
+ "area_osm": "way/1475183373",
+ "include_ways": [
+  41703497,
+  41703499,
+  41703507,
+  41747295,
+  222088304
+ ],
+ "osm_bbox": [
+  74.327,
+  34.0111,
+  74.3987,
+  34.0587
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "7b90db5563af65f3d07a5bc8469f632c313301e1",
+  "cc": "IN",
+  "runs": 12,
+  "lifts": 5,
+  "rated": 0.917,
+  "skimap": "1117",
+  "web": "https://skigulmarg.com/"
+ },
+ "area_name": "Gulmarg Ski Resort area Phase 2",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "T-Lift- 2",
+  "T-Lift-1"
+ ],
+ "isolated_notes": {
+  "T-Lift- 2": "rule: not joined to the rest of the lifts on the map",
+  "T-Lift-1": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "built 2026-12-13 as gulmarg (Copernicus 90 m terrain works now): fails the gate: 4 runs no lift reaches, 6 dead-end runs, Bunny Slopes not joined to the gondola base; most runs are unnamed OSM pieces (no ratings source, 1 guessed). Needs hand links and the resort's trail map (skimap 1117) before it can go live."
+}

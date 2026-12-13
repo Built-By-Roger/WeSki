@@ -1,0 +1,24 @@
+{
+ "id": "gulmarg",
+ "reachable": [
+  16,
+  18
+ ],
+ "auto_joins": 5,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [74.3402, 34.0155, 74.3932, 34.0542] to [74.327, 34.0111, 74.3987, 34.0587]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): T-Lift- 2, T-Lift-1"
+ ],
+ "seconds": 60,
+ "failed": null,
+ "built": "2026-12-13"
+}
