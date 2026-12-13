@@ -1,0 +1,94 @@
+{
+ "id": "pal-arinsal",
+ "name": "Pal-Arinsal",
+ "region": "Massana, Andorra",
+ "tz": "Europe/Andorra",
+ "auto": true,
+ "area_osm": "relation/4638280",
+ "include_ways": [
+  29376254,
+  29376356,
+  42014211,
+  52008425,
+  52008767,
+  52009081,
+  52009565,
+  52010630,
+  52010729,
+  52010876,
+  52038527,
+  52038627,
+  52112646,
+  52114939,
+  52114942,
+  52114952,
+  52121995,
+  52692961,
+  52692965,
+  98007155,
+  98007176,
+  261555164,
+  261556519,
+  261556791,
+  261559361,
+  261559362,
+  1206430892,
+  1242378365,
+  1242378366,
+  1242378367,
+  1349056256
+ ],
+ "osm_bbox": [
+  1.4408,
+  42.5236,
+  1.5175,
+  42.5797
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "5ecb06388006e4740e7ce8234e26d036ce85edb7",
+  "cc": "AD",
+  "runs": 63,
+  "lifts": 31,
+  "rated": 0.968,
+  "skimap": "1807",
+  "web": "https://www.vallnord.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "La Massana gondola"
+ ],
+ "isolated_lifts": [
+  "Arinsal",
+  "Arinsal-Pal",
+  "Port Negre",
+  "el Cortal",
+  "els Orriols",
+  "els Planels",
+  "l'Escola I",
+  "l'Escola II",
+  "la Capa",
+  "la Tossa",
+  "les Fonts"
+ ],
+ "isolated_notes": {
+  "Arinsal": "rule: not joined to the rest of the lifts on the map",
+  "Arinsal-Pal": "rule: not joined to the rest of the lifts on the map",
+  "Port Negre": "rule: not joined to the rest of the lifts on the map",
+  "el Cortal": "rule: not joined to the rest of the lifts on the map",
+  "els Orriols": "rule: not joined to the rest of the lifts on the map",
+  "els Planels": "rule: not joined to the rest of the lifts on the map",
+  "l'Escola I": "rule: not joined to the rest of the lifts on the map",
+  "l'Escola II": "rule: not joined to the rest of the lifts on the map",
+  "la Capa": "rule: not joined to the rest of the lifts on the map",
+  "la Tossa": "rule: not joined to the rest of the lifts on the map",
+  "les Fonts": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Arinsal-Pal, les Fonts, la Tossa, Port Negre, els Orriols, Arinsal, el Cortal"
+}

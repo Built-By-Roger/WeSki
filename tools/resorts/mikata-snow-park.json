@@ -1,0 +1,40 @@
+{
+ "id": "mikata-snow-park",
+ "name": "ミカタスノーパーク, Mikata Snow Park",
+ "region": "Hyogo Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1220421900",
+ "include_ways": [
+  388356707,
+  388356708,
+  388356709,
+  388356710
+ ],
+ "osm_bbox": [
+  134.5217,
+  35.4026,
+  134.5403,
+  35.4166
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "3a7294096746c40c2595228719298abacaccc3ae",
+  "cc": "JP",
+  "runs": 7,
+  "lifts": 4,
+  "rated": 0.857,
+  "skimap": "1743",
+  "web": null
+ },
+ "area_name": "ミカタスノーパーク",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

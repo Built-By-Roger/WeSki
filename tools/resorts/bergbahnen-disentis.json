@@ -1,0 +1,47 @@
+{
+ "id": "bergbahnen-disentis",
+ "name": "Bergbahnen Disentis",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1210030245",
+ "include_ways": [
+  27771237,
+  27771242,
+  93181472,
+  93181473,
+  95704829,
+  100663079,
+  150960347,
+  323479560,
+  329734897,
+  334938421,
+  639767947,
+  653927627
+ ],
+ "osm_bbox": [
+  8.7647,
+  46.6794,
+  8.8481,
+  46.7283
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "f5f2c00bd39ea5b35e0c6a65ce696b312c94e0c6",
+  "cc": "CH",
+  "runs": 68,
+  "lifts": 12,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://andermatt-sedrun-disentis.ch"
+ },
+ "area_name": "Bergbahnen Disentis",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

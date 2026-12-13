@@ -15,10 +15,9 @@
   "30m": 100.0
  },
  "notes": [
-  "the resort's outline relation/10374197 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
-  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [19.6168, 42.8078, 19.6434, 42.8326] to [19.6097, 42.8028, 19.6569, 42.8371]"
+  "the resort's outline relation/10374197 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)"
  ],
- "seconds": 30,
+ "seconds": 12,
  "failed": null,
  "built": "2026-12-13"
 }

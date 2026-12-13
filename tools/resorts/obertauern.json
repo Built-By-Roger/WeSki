@@ -1,0 +1,61 @@
+{
+ "id": "obertauern",
+ "name": "Obertauern",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/3165847",
+ "include_ways": [
+  23040142,
+  23040323,
+  23040324,
+  23040327,
+  23045755,
+  23049456,
+  23055174,
+  23112689,
+  23112692,
+  30797683,
+  30797684,
+  30797685,
+  30797690,
+  30898133,
+  30898289,
+  30978605,
+  30978635,
+  30978652,
+  30978664,
+  30978665,
+  30978666,
+  30978714,
+  31092558,
+  31130352,
+  31130427,
+  31243558,
+  1019706618,
+  1528325487
+ ],
+ "osm_bbox": [
+  13.5107,
+  47.2292,
+  13.5927,
+  47.2805
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "b28af962323890eb2dc4f2705ed7b6893d894add",
+  "cc": "AT",
+  "runs": 263,
+  "lifts": 28,
+  "rated": 0.913,
+  "skimap": "605",
+  "web": "https://www.obertauern.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

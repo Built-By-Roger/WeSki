@@ -1,0 +1,49 @@
+{
+ "id": "zauchensee-flachauwinkl",
+ "name": "Zauchensee-Flachauwinkl",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/461926159",
+ "include_ways": [
+  23037870,
+  23037872,
+  23037873,
+  23037875,
+  30754011,
+  32653509,
+  32653512,
+  32653526,
+  46913407,
+  49063158,
+  49063163,
+  97019597,
+  320164854,
+  449491419
+ ],
+ "osm_bbox": [
+  13.3931,
+  47.2702,
+  13.4904,
+  47.3034
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c1bb41346278aa404c3e62769608553e1d22d149",
+  "cc": "AT",
+  "runs": 79,
+  "lifts": 14,
+  "rated": 0.987,
+  "skimap": "17332",
+  "web": "https://www.zauchensee.at/"
+ },
+ "area_name": "Zauchensee-Flachauwinkl",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

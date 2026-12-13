@@ -1,0 +1,47 @@
+{
+ "id": "shirao",
+ "name": "しらおスキー場, Shirao",
+ "region": "Gifu Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1221233782",
+ "include_ways": [
+  452769171,
+  452769172,
+  452769173,
+  452769174,
+  452769175
+ ],
+ "osm_bbox": [
+  136.9258,
+  35.8913,
+  136.9527,
+  35.908
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "ef64122dc762ce5c0896629423bb0dfd4bf29395",
+  "cc": "JP",
+  "runs": 9,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1708",
+  "web": null
+ },
+ "area_name": "しらおスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift, Lift, Lift"
+}

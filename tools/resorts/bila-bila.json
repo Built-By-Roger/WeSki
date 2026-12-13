@@ -1,0 +1,45 @@
+{
+ "id": "bila-bila",
+ "name": "Bílá, Bila",
+ "region": "Moravian-Silesian, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/4140603",
+ "include_ways": [
+  204181227,
+  233904106,
+  309933309,
+  668870076
+ ],
+ "osm_bbox": [
+  18.4485,
+  49.4329,
+  18.468,
+  49.4523
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "733df26cdcde200d9d4d7be2b3642dc49885acfc",
+  "cc": "CZ",
+  "runs": 10,
+  "lifts": 4,
+  "rated": 0.8,
+  "skimap": "14144",
+  "web": "https://www.skibila.cz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Miki",
+  "Zalomený"
+ ],
+ "isolated_notes": {
+  "Miki": "rule: not joined to the rest of the lifts on the map",
+  "Zalomený": "rule: not joined to the rest of the lifts on the map"
+ }
+}

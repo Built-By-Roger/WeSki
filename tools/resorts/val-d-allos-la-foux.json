@@ -1,0 +1,52 @@
+{
+ "id": "val-d-allos-la-foux",
+ "name": "Val d'Allos - La Foux",
+ "region": "Alpes-de-Haute-Provence, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/19325367",
+ "include_ways": [
+  62201347,
+  62201348,
+  62201351,
+  62201352,
+  123141760,
+  123141763,
+  123981828,
+  123981831,
+  123981832,
+  127961488,
+  186901100,
+  186901141,
+  254048338,
+  320256257,
+  551064274,
+  724636832,
+  724636833,
+  1423966398
+ ],
+ "osm_bbox": [
+  6.5316,
+  44.2802,
+  6.5952,
+  44.3344
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "05ec7627488328fb30e0d502b021045a348af622",
+  "cc": "FR",
+  "runs": 186,
+  "lifts": 18,
+  "rated": 0.984,
+  "skimap": "664",
+  "web": "https://www.valdallos.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "6 runs drawn twice"
+}

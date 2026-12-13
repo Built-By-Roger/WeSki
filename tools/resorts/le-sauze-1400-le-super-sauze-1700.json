@@ -1,0 +1,52 @@
+{
+ "id": "le-sauze-1400-le-super-sauze-1700",
+ "name": "Le Sauze 1400 / Le Super-Sauze 1700",
+ "region": "Alpes-de-Haute-Provence, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/19550313",
+ "include_ways": [
+  229231593,
+  229231594,
+  229231595,
+  229804776,
+  229804777,
+  229804778,
+  229804779,
+  229804781,
+  229804783,
+  229804784,
+  229804786,
+  229804787,
+  229804788,
+  251701863,
+  251701993,
+  251702359,
+  251702972,
+  251702988,
+  1035369258
+ ],
+ "osm_bbox": [
+  6.6767,
+  44.3318,
+  6.7329,
+  44.3751
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "0e32d9bd72195acaa33ba6c2d18ba4ad1562a055",
+  "cc": "FR",
+  "runs": 126,
+  "lifts": 19,
+  "rated": 1.0,
+  "skimap": "667",
+  "web": "https://www.sauze.com"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

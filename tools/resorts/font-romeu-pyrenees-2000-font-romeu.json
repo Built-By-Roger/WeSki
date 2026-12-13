@@ -1,0 +1,58 @@
+{
+ "id": "font-romeu-pyrenees-2000-font-romeu",
+ "name": "Font-Romeu Pyrénées 2000, Font-Romeu",
+ "region": "Pyrénées-Orientales, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/2946754",
+ "include_ways": [
+  31051486,
+  31051488,
+  31051489,
+  31051567,
+  47435668,
+  47435670,
+  47435673,
+  47436388,
+  67558625,
+  80417696,
+  80417716,
+  88196055,
+  88196060,
+  88196061,
+  187376582,
+  187376584,
+  265436532,
+  265436533,
+  265436534,
+  265436672,
+  265436718,
+  265437403,
+  265437404,
+  1037802628,
+  1368071927
+ ],
+ "osm_bbox": [
+  2.0017,
+  42.5026,
+  2.0635,
+  42.5466
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "4a30e21219abb7c297eea39860578ad22572d0eb",
+  "cc": "FR",
+  "runs": 92,
+  "lifts": 25,
+  "rated": 1.0,
+  "skimap": "859",
+  "web": "https://font-romeu.fr/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

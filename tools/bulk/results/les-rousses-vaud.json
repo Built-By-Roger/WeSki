@@ -1,0 +1,6 @@
+{
+ "id": "les-rousses-vaud",
+ "seconds": 129,
+ "failed": "build_data.py failed:\nleft out 5 abandoned, closed or summer-only lifts and runs: Cuvaloup 3, Couvaloup 2, Tabagnoz, Valdappes, Cuvaloup 1\nDEM has holes inside the resort bounds: 139402 cells (47.47%), E 2492439..2500590, N 1141881..1154839 (needed E 2492430..2500600, N 1141872..1154848)",
+ "built": "2026-12-13"
+}

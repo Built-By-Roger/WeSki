@@ -1,0 +1,37 @@
+{
+ "id": "kyowa-snow-park",
+ "name": "大仙市営協和スキー場, Kyowa Snow Park",
+ "region": "Akita Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/775045162",
+ "include_ways": [
+  505838226,
+  505838227
+ ],
+ "osm_bbox": [
+  140.3889,
+  39.6699,
+  140.4125,
+  39.6841
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "049809c3c5561ab30652ce340e87cc00e6866e6f",
+  "cc": "JP",
+  "runs": 10,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "1383",
+  "web": "https://kyowasnow.net/ski/"
+ },
+ "area_name": "大仙市営協和スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

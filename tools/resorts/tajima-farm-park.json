@@ -1,0 +1,38 @@
+{
+ "id": "tajima-farm-park",
+ "name": "但馬牧場公園スキー場, Tajima Farm Park",
+ "region": "Hyogo Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1220422294",
+ "include_ways": [
+  452154926,
+  1049107754
+ ],
+ "osm_bbox": [
+  134.4837,
+  35.5111,
+  134.4996,
+  35.5199
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "a9bb23e7c7f83da4999512f3e471d773809580f6",
+  "cc": "JP",
+  "runs": 6,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "1747",
+  "web": "https://www.bokujyo.com/"
+ },
+ "area_name": "但馬牧場公園スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

@@ -1,0 +1,71 @@
+{
+ "id": "klewenalp-stockhutte",
+ "name": "Klewenalp - Stockhütte",
+ "region": "Nidwalden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1225716833",
+ "include_ways": [
+  23093079,
+  25650667,
+  26195286,
+  29359669,
+  29359675,
+  38774625,
+  49997114,
+  49997116,
+  49997121,
+  49997136,
+  49997142,
+  49997147,
+  49997150,
+  92316368,
+  149101640,
+  330451497,
+  330451995,
+  330452353,
+  1352754108,
+  1352754138
+ ],
+ "osm_bbox": [
+  8.4631,
+  46.9118,
+  8.5388,
+  46.9689
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "cc230857c5e1b30400e87df6ecaaf2c47e02aebe",
+  "cc": "CH",
+  "runs": 73,
+  "lifts": 20,
+  "rated": 0.986,
+  "skimap": "12392",
+  "web": "https://www.klewenalp.ch/"
+ },
+ "area_name": "Klewenalp - Stockhütte",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Luftseilbahn Beckenried-Klewenalp"
+ ],
+ "isolated_lifts": [
+  "Luftseilbahn Egg-Hammen",
+  "Luftseilbahn Emmetten-Eggeli",
+  "Luftseilbahn Emmetten-Niederbauen",
+  "Luftseilbahn Waldi-Chalthütte"
+ ],
+ "isolated_notes": {
+  "Luftseilbahn Egg-Hammen": "rule: not joined to the rest of the lifts on the map",
+  "Luftseilbahn Emmetten-Eggeli": "rule: not joined to the rest of the lifts on the map",
+  "Luftseilbahn Emmetten-Niederbauen": "rule: not joined to the rest of the lifts on the map",
+  "Luftseilbahn Waldi-Chalthütte": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Luftseilbahn Waldi-Chalthütte, Luftseilbahn Emmetten-Eggeli, Luftseilbahn Egg-Hammen, Luftseilbahn Emmetten-Niederbauen"
+}

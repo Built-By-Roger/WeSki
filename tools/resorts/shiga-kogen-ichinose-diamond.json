@@ -1,0 +1,38 @@
+{
+ "id": "shiga-kogen-ichinose-diamond",
+ "name": "志賀高原 一の瀬ダイヤモンドスキー場, Shiga Kogen Ichinose Diamond",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937384807",
+ "include_ways": [
+  309503822,
+  917853913
+ ],
+ "osm_bbox": [
+  138.5031,
+  36.735,
+  138.5166,
+  36.7437
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "46dace158e39e52c5689e9898b2ac36db18cd95a",
+  "cc": "JP",
+  "runs": 5,
+  "lifts": 2,
+  "rated": 0.8,
+  "skimap": "1651",
+  "web": "https://www.shigakogen.gr.jp/"
+ },
+ "area_name": "志賀高原 一の瀬ダイヤモンドスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

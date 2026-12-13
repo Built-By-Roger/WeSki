@@ -1,0 +1,52 @@
+{
+ "id": "sansicario",
+ "name": "Sansicario",
+ "region": "Turin, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/45438175",
+ "include_ways": [
+  44394879,
+  44394880,
+  44394881,
+  44394883,
+  100875567,
+  100875568,
+  100875578,
+  100875588,
+  100875595,
+  100875596,
+  438901236,
+  1258651620,
+  1258678034
+ ],
+ "osm_bbox": [
+  6.7917,
+  44.9421,
+  6.8734,
+  44.9853
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "bd7b3458f542e69b67d1aadb4d474ffe5f5aa157",
+  "cc": "IT",
+  "runs": 67,
+  "lifts": 13,
+  "rated": 0.985,
+  "skimap": "2096",
+  "web": "https://www.vialattea.it"
+ },
+ "area_name": "Sansicario",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%, 90 m (Copernicus GLO-90, where GLO-30 is withheld) 0%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 99.9,
+  "90m": 0.1
+ },
+ "two_way_lifts": [
+  "Cesana-Ski Lodge 1"
+ ]
+}

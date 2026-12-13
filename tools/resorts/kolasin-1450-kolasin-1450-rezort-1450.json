@@ -34,6 +34,5 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- },
- "hold": "no general emergency numbers for ME (tools/bulk/emergency_general.json has none); told the coordinator."
+ }
 }

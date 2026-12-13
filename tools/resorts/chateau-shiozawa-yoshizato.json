@@ -1,0 +1,46 @@
+{
+ "id": "chateau-shiozawa-yoshizato",
+ "name": "シャトー塩沢スキー場, Chateau Shiozawa Ski Area Yoshizato",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1042547889",
+ "include_ways": [
+  504564482,
+  504564483,
+  626862143,
+  626862144
+ ],
+ "osm_bbox": [
+  138.8138,
+  37.0457,
+  138.8434,
+  37.0613
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "15a05649ab34b1766b1fafbcb9ca9072a53976cc",
+  "cc": "JP",
+  "runs": 7,
+  "lifts": 4,
+  "rated": 0.857,
+  "skimap": "1476",
+  "web": "https://chateau-shiozawa.jp/"
+ },
+ "area_name": "シャトー塩沢スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them); lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift, Lift"
+}
