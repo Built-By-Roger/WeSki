@@ -1,0 +1,41 @@
+{
+ "id": "crystal-ridge-rock-snowpark",
+ "name": "Crystal Ridge (Rock Snowpark)",
+ "region": "Wisconsin, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "include_ways": [
+  733681543,
+  733681544,
+  733681545,
+  741726417,
+  741726418,
+  1303381642
+ ],
+ "osm_bbox": [
+  -88.0216,
+  42.9172,
+  -88.0111,
+  42.9258
+ ],
+ "openskimap": {
+  "id": "fd6a32313b8b32860378ba3b94dcc5037ec2e06c",
+  "cc": "US",
+  "runs": 6,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "174",
+  "web": "https://crystalridge.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tubing Conveyor"
+ ],
+ "isolated_notes": {
+  "Tubing Conveyor": "rule: tubing or sledding lift"
+ }
+}

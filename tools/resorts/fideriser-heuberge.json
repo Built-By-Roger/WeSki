@@ -1,0 +1,36 @@
+{
+ "id": "fideriser-heuberge",
+ "name": "Fideriser Heuberge",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9052110",
+ "include_ways": [
+  54200181,
+  54200182,
+  54200183
+ ],
+ "osm_bbox": [
+  9.7076,
+  46.8589,
+  9.7474,
+  46.8738
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "edc48a6e5af67b189417264a0a5e8696c4c6ed12",
+  "cc": "CH",
+  "runs": 9,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "5029",
+  "web": "https://www.heuberge.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
