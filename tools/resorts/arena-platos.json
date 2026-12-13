@@ -1,0 +1,42 @@
+{
+ "id": "arena-platos",
+ "name": "Arena Platoș",
+ "region": "Sibiu, RO",
+ "tz": "Europe/Bucharest",
+ "auto": true,
+ "area_osm": "way/901978606",
+ "include_ways": [
+  309732434,
+  309732435,
+  309732436,
+  309732438,
+  901937210,
+  901942827,
+  901954700
+ ],
+ "osm_bbox": [
+  23.9294,
+  45.6667,
+  23.9503,
+  45.6786
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f009902cc05f00b81532f183156412d8388339a3",
+  "cc": "RO",
+  "runs": 14,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "12740",
+  "web": "https://paltinisarena.ro/"
+ },
+ "area_name": "Arena Platoș",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

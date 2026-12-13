@@ -229,7 +229,7 @@ try {
   if (back[1] < 150) fail(`after leaving a mountain the list covers the globe (top ${back[1]})`);
 
 } catch (e) {
-  fail(`start screen test stopped: ${e.message}`);
+  fail(`start screen test stopped: ${e.stack || e.message}`);
 }
 
 if (problems.length && page) {
