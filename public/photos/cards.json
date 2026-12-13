@@ -319,6 +319,11 @@
   "runs": 41,
   "lifts": 20
  },
+ "ausblick-hill": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 2
+ },
  "aussois": {
   "made": "2026-12-13",
   "runs": 25,
@@ -1544,6 +1549,11 @@
   "runs": 28,
   "lifts": 10
  },
+ "fussener-jochle-gran": {
+  "made": "2026-12-13",
+  "runs": 2,
+  "lifts": 5
+ },
  "gala-alpinsenter": {
   "made": "2026-12-13",
   "runs": 0,
@@ -1949,6 +1959,11 @@
   "runs": 8,
   "lifts": 3
  },
+ "hoch-imst": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 4
+ },
  "hochficht-bohmerwald": {
   "made": "2026-12-13",
   "runs": 17,
@@ -2233,6 +2248,11 @@
   "made": "2026-12-13",
   "runs": 14,
   "lifts": 15
+ },
+ "kampenwand": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "kamui-links": {
   "made": "2026-12-13",
@@ -5104,6 +5124,11 @@
   "runs": 67,
   "lifts": 37
  },
+ "superbagneres": {
+  "made": "2026-12-13",
+  "runs": 37,
+  "lifts": 14
+ },
  "sureanu": {
   "made": "2026-12-13",
   "runs": 15,
@@ -5763,6 +5788,11 @@
   "made": "2026-12-13",
   "runs": 0,
   "lifts": 6
+ },
+ "zacler-arrakis": {
+  "made": "2026-12-13",
+  "runs": 1,
+  "lifts": 3
  },
  "zadni-telnice": {
   "made": "2026-12-13",

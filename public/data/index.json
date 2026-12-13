@@ -1079,7 +1079,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1362,6 +1362,27 @@
   ]
  },
  {
+  "id": "ausblick-hill",
+  "name": "Ausblick Ski Hill",
+  "region": "Wisconsin, USA",
+  "tz": "America/Chicago",
+  "lat": 43.13219,
+  "lon": -88.267,
+  "baseLat": 43.1339,
+  "baseLon": -88.26464,
+  "top": 350,
+  "base": 298,
+  "trails": 8,
+  "lifts": 2,
+  "zones": false,
+  "bytes": 111149,
+  "checked": false,
+  "ext": [
+   1190,
+   1204
+  ]
+ },
+ {
   "id": "aussois",
   "name": "Aussois",
   "region": "Savoie, France",
@@ -1635,7 +1656,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -2680,7 +2701,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -3576,7 +3597,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -3597,7 +3618,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4839,7 +4860,7 @@
   "trails": 202,
   "lifts": 102,
   "zones": true,
-  "bytes": 4519885,
+  "bytes": 4514158,
   "checked": true,
   "ext": [
    11675,
@@ -6609,6 +6630,28 @@
   ]
  },
  {
+  "id": "fussener-jochle-gran",
+  "name": "F\u00fcssener J\u00f6chle-Gr\u00e4n",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.51503,
+  "lon": 10.59181,
+  "baseLat": 47.50499,
+  "baseLon": 10.56427,
+  "top": 1871,
+  "base": 1204,
+  "trails": 2,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 424833,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4200,
+   2744
+  ]
+ },
+ {
   "id": "gala-alpinsenter",
   "name": "G\u00e5l\u00e5 Alpinsenter",
   "region": "Innlandet, Norway",
@@ -7310,7 +7353,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -7739,7 +7782,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -8147,7 +8190,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -8345,6 +8388,28 @@
   "ext": [
    1904,
    1386
+  ]
+ },
+ {
+  "id": "hoch-imst",
+  "name": "Hoch-Imst",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.25594,
+  "lon": 10.67698,
+  "baseLat": 47.24196,
+  "baseLon": 10.72168,
+  "top": 2026,
+  "base": 1051,
+  "trails": 7,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 422854,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4396,
+   2590
   ]
  },
  {
@@ -9567,6 +9632,28 @@
   "ext": [
    8372,
    4256
+  ]
+ },
+ {
+  "id": "kampenwand",
+  "name": "Kampenwand",
+  "region": "Bavaria, Germany",
+  "tz": "Europe/Berlin",
+  "lat": 47.75562,
+  "lon": 12.35492,
+  "baseLat": 47.76504,
+  "baseLon": 12.32548,
+  "top": 1478,
+  "base": 622,
+  "trails": 0,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 446098,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3920,
+   2450
   ]
  },
  {
@@ -13327,7 +13414,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -16370,7 +16457,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -17085,7 +17172,7 @@
  },
  {
   "id": "resort-beijing-050860",
-  "name": "\u519b\u90fd\u5c71\u6ed1\u96ea\u573a",
+  "name": "\u519b\u90fd\u5c71\u6ed1\u96ea\u573a, Jundushan Ski Resort",
   "region": "Beijing, China",
   "tz": "Asia/Shanghai",
   "lat": 40.24224,
@@ -17097,7 +17184,7 @@
   "trails": 8,
   "lifts": 11,
   "zones": false,
-  "bytes": 166412,
+  "bytes": 166434,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17107,7 +17194,7 @@
  },
  {
   "id": "resort-bogovinje-municipality",
-  "name": "\u0421\u043a\u0438\u0458\u0430\u0447\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u041f\u043e\u043f\u043e\u0432\u0430 \u0448\u0430\u043f\u043a\u0430",
+  "name": "\u0421\u043a\u0438\u0458\u0430\u0447\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u041f\u043e\u043f\u043e\u0432\u0430 \u0448\u0430\u043f\u043a\u0430, Popova Shapka Ski Center",
   "region": "Bogovinje Municipality, MK",
   "tz": "Europe/Skopje",
   "lat": 42.01505,
@@ -17119,7 +17206,7 @@
   "trails": 16,
   "lifts": 8,
   "zones": false,
-  "bytes": 418314,
+  "bytes": 418340,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17239,7 +17326,7 @@
  },
  {
   "id": "resort-hebei-d6b4a4",
-  "name": "\u591a\u4e50\u7f8e\u5730\u5ea6\u5047\u5c71\u5e84&\u6ed1\u96ea\u573a",
+  "name": "\u591a\u4e50\u7f8e\u5730\u5ea6\u5047\u5c71\u5e84&\u6ed1\u96ea\u573a, Duolemeidi Ski Resort",
   "region": "Hebei, China",
   "tz": "Asia/Shanghai",
   "lat": 40.82929,
@@ -17251,7 +17338,7 @@
   "trails": 9,
   "lifts": 4,
   "zones": false,
-  "bytes": 231221,
+  "bytes": 231244,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17371,7 +17458,7 @@
  },
  {
   "id": "resort-leningrad",
-  "name": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430",
+  "name": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430, Zolotaya Dolina",
   "region": "Leningrad, RU",
   "tz": "Europe/Moscow",
   "lat": 60.52416,
@@ -17383,7 +17470,7 @@
   "trails": 7,
   "lifts": 13,
   "zones": true,
-  "bytes": 221957,
+  "bytes": 221974,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17437,7 +17524,7 @@
  },
  {
   "id": "resort-murmansk",
-  "name": "\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0412\u0443\u0434\u044a\u044f\u0432\u0440",
+  "name": "\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0412\u0443\u0434\u044a\u044f\u0432\u0440, Bolshoy Vudyavr",
   "region": "Murmansk, RU",
   "tz": "Europe/Moscow",
   "lat": 67.60822,
@@ -17449,7 +17536,7 @@
   "trails": 27,
   "lifts": 11,
   "zones": true,
-  "bytes": 536317,
+  "bytes": 536334,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -17613,7 +17700,7 @@
  },
  {
   "id": "resort-xinjiang-uyghur-6230ab",
-  "name": "\u79be\u6728\uff08\u5409\u514b\u666e\u6797\uff09\u56fd\u9645\u6ed1\u96ea\u5ea6\u5047\u533a",
+  "name": "\u79be\u6728\uff08\u5409\u514b\u666e\u6797\uff09\u56fd\u9645\u6ed1\u96ea\u5ea6\u5047\u533a, Hemu Jikepulin Ski Resort",
   "region": "Xinjiang Uyghur, China",
   "tz": "Asia/Urumqi",
   "lat": 48.62961,
@@ -17625,7 +17712,7 @@
   "trails": 55,
   "lifts": 10,
   "zones": false,
-  "bytes": 881154,
+  "bytes": 881181,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -19083,7 +19170,7 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
@@ -21885,6 +21972,27 @@
   ]
  },
  {
+  "id": "superbagneres",
+  "name": "Superbagn\u00e8res",
+  "region": "Haute-Garonne, France",
+  "tz": "Europe/Paris",
+  "lat": 42.76397,
+  "lon": 0.54301,
+  "baseLat": 42.78793,
+  "baseLon": 0.59088,
+  "top": 2123,
+  "base": 636,
+  "trails": 37,
+  "lifts": 14,
+  "zones": false,
+  "bytes": 894007,
+  "checked": false,
+  "ext": [
+   5054,
+   4116
+  ]
+ },
+ {
   "id": "sureanu",
   "name": "\u0218ureanu",
   "region": "Alba, RO",
@@ -23849,7 +23957,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
@@ -24701,6 +24809,28 @@
   "ext": [
    1974,
    1498
+  ]
+ },
+ {
+  "id": "zacler-arrakis",
+  "name": "\u017dacl\u00e9\u0159 - Arrakis",
+  "region": "Hradec Kr\u00e1lov\u00e9, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.6425,
+  "lon": 15.88644,
+  "baseLat": 50.64945,
+  "baseLon": 15.89776,
+  "top": 849,
+  "base": 571,
+  "trails": 1,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 163647,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   1806,
+   1722
   ]
  },
  {
