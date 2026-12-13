@@ -104,6 +104,11 @@
   "runs": 40,
   "lifts": 13
  },
+ "aomori-spring": {
+  "made": "2026-12-13",
+  "runs": 21,
+  "lifts": 4
+ },
  "apache": {
   "made": "2026-12-13",
   "runs": 44,
@@ -148,6 +153,11 @@
   "made": "2026-12-13",
   "runs": 40,
   "lifts": 15
+ },
+ "arena-platos": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 7
  },
  "arizona-snowbowl": {
   "made": "2026-11-25",
@@ -624,6 +634,11 @@
   "runs": 45,
   "lifts": 27
  },
+ "center-stara-planina": {
+  "made": "2026-12-13",
+  "runs": 7,
+  "lifts": 6
+ },
  "centre-de-le-relais": {
   "made": "2026-12-13",
   "runs": 31,
@@ -688,6 +703,11 @@
   "made": "2026-12-13",
   "runs": 12,
   "lifts": 2
+ },
+ "cienkow": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
  },
  "civetta": {
   "made": "2026-12-13",
@@ -929,6 +949,11 @@
   "runs": 0,
   "lifts": 3
  },
+ "funasdalen": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 5
+ },
  "gala-alpinsenter": {
   "made": "2026-12-13",
   "runs": 0,
@@ -978,6 +1003,11 @@
   "made": "2026-11-25",
   "runs": 111,
   "lifts": 14
+ },
+ "grand-sunpia-inawashiro": {
+  "made": "2026-12-13",
+  "runs": 10,
+  "lifts": 4
  },
  "grand-targhee": {
   "made": "2026-11-25",
@@ -1098,6 +1128,11 @@
   "made": "2026-11-25",
   "runs": 30,
   "lifts": 7
+ },
+ "hiihtokeskus-ukkohalla": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 5
  },
  "hillberg": {
   "made": "2026-12-13",
@@ -1674,6 +1709,11 @@
   "runs": 12,
   "lifts": 6
  },
+ "meraker-alpinsenter": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
+ },
  "minakami-kogen": {
   "made": "2026-12-13",
   "runs": 8,
@@ -1999,6 +2039,11 @@
   "runs": 24,
   "lifts": 23
  },
+ "narvikfjellet": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 6
+ },
  "nashoba-valley": {
   "made": "2026-11-25",
   "runs": 17,
@@ -2059,6 +2104,11 @@
   "runs": 48,
   "lifts": 9
  },
+ "numajiri": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 6
+ },
  "obergurgl-hochgurgl": {
   "made": "2026-12-13",
   "runs": 32,
@@ -2072,6 +2122,11 @@
  "oguna-hotaka": {
   "made": "2026-12-13",
   "runs": 14,
+  "lifts": 6
+ },
+ "oi-qaragai": {
+  "made": "2026-12-13",
+  "runs": 10,
   "lifts": 6
  },
  "okemo": {
@@ -2359,10 +2414,25 @@
   "runs": 33,
   "lifts": 9
  },
+ "resort-heilongjiang-c1de4b": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 9
+ },
+ "resort-khanty-mansi": {
+  "made": "2026-12-13",
+  "runs": 9,
+  "lifts": 6
+ },
  "resort-murmansk": {
   "made": "2026-12-13",
   "runs": 27,
   "lifts": 11
+ },
+ "resort-nizhny-novgorod": {
+  "made": "2026-12-13",
+  "runs": 12,
+  "lifts": 7
  },
  "resort-xinjiang-uyghur-6230ab": {
   "made": "2026-12-13",
@@ -2418,6 +2488,11 @@
   "made": "2026-12-13",
   "runs": 44,
   "lifts": 16
+ },
+ "salla": {
+  "made": "2026-12-13",
+  "runs": 8,
+  "lifts": 7
  },
  "sandia-peak": {
   "made": "2026-11-25",
@@ -2583,6 +2658,11 @@
   "made": "2026-12-13",
   "runs": 11,
   "lifts": 5
+ },
+ "skalanka": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 7
  },
  "ski-sundown": {
   "made": "2026-11-25",
@@ -2914,6 +2994,11 @@
   "runs": 111,
   "lifts": 14
  },
+ "tarmaby": {
+  "made": "2026-12-13",
+  "runs": 16,
+  "lifts": 4
+ },
  "telgart": {
   "made": "2026-12-13",
   "runs": 10,
@@ -3028,6 +3113,11 @@
   "made": "2026-12-13",
   "runs": 15,
   "lifts": 4
+ },
+ "tylicz": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 5
  },
  "tyrol-basin-and-snowboard": {
   "made": "2026-12-13",

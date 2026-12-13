@@ -1,0 +1,40 @@
+{
+ "id": "tylicz",
+ "name": "Tylicz-Ski",
+ "region": "Lesser Poland Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "way/764656820",
+ "include_ways": [
+  203985734,
+  423795062,
+  423795063,
+  759674622,
+  759674624
+ ],
+ "osm_bbox": [
+  20.9904,
+  49.3795,
+  21.0086,
+  49.3918
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "e87a2d5634a0b9c3a9785d1d94c310cf8032389b",
+  "cc": "PL",
+  "runs": 21,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "12678",
+  "web": "https://tylicz.ski/"
+ },
+ "area_name": "Tylicz-Ski",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

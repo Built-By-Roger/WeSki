@@ -1,0 +1,39 @@
+{
+ "id": "aomori-spring",
+ "name": "青森スプリング・スキーリゾート, Aomori Spring",
+ "region": "Aomori Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/677033105",
+ "include_ways": [
+  505927675,
+  505927678,
+  505927680,
+  505927682
+ ],
+ "osm_bbox": [
+  140.2695,
+  40.6649,
+  140.3021,
+  40.6994
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "e0494e78dbf7a68f9f2df5e72370b0797b4f282c",
+  "cc": "JP",
+  "runs": 26,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "6212",
+  "web": "https://aomorispringski.com"
+ },
+ "area_name": "青森スプリング・スキーリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

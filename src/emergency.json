@@ -611,6 +611,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "aomori-spring": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "apache": {
    "country": "US",
    "checked": "2026-12-13"
@@ -645,6 +649,10 @@
   },
   "areches-beaufort": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "arena-platos": {
+   "country": "RO",
    "checked": "2026-12-13"
   },
   "arizona-snowbowl": {
@@ -1120,6 +1128,10 @@
    "country": "RS",
    "checked": "2026-12-13"
   },
+  "center-stara-planina": {
+   "country": "RS",
+   "checked": "2026-12-13"
+  },
   "centre-de-le-relais": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1170,6 +1182,10 @@
   },
   "christmas-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "cienkow": {
+   "country": "PL",
    "checked": "2026-12-13"
   },
   "civetta": {
@@ -1397,6 +1413,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "funasdalen": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "gala-alpinsenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -1440,6 +1460,10 @@
    "label": "Gore Mountain daytime emergency number (ski patrol)",
    "source": "https://skimap.org/skimaps/view/36591",
    "checked": "2026-11-24"
+  },
+  "grand-sunpia-inawashiro": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "grand-targhee": {
    "country": "US",
@@ -1553,6 +1577,10 @@
    "label": "Hidden Valley Ski Patrol",
    "source": "https://skimap.org/skimaps/view/30652",
    "checked": "2026-11-24"
+  },
+  "hiihtokeskus-ukkohalla": {
+   "country": "FI",
+   "checked": "2026-12-13"
   },
   "hillberg": {
    "country": "US",
@@ -2087,6 +2115,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "meraker-alpinsenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "minakami-kogen": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2394,6 +2426,10 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "narvikfjellet": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "nashoba-valley": {
    "country": "US",
    "checked": "2026-11-24"
@@ -2446,6 +2482,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "numajiri": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "obergurgl-hochgurgl": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -2456,6 +2496,10 @@
   },
   "oguna-hotaka": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "oi-qaragai": {
+   "country": "KZ",
    "checked": "2026-12-13"
   },
   "okemo": {
@@ -2735,7 +2779,19 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "resort-heilongjiang-c1de4b": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "resort-khanty-mansi": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "resort-murmansk": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
+  "resort-nizhny-novgorod": {
    "country": "RU",
    "checked": "2026-12-13"
   },
@@ -2794,6 +2850,10 @@
   },
   "saint-luc-chandolin": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "salla": {
+   "country": "FI",
    "checked": "2026-12-13"
   },
   "sandia-peak": {
@@ -2935,6 +2995,10 @@
   },
   "sir-sam-s": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "skalanka": {
+   "country": "PL",
    "checked": "2026-12-13"
   },
   "ski-sundown": {
@@ -3270,6 +3334,10 @@
    "source": "https://skimap.org/skimaps/view/48818",
    "checked": "2026-11-23"
   },
+  "tarmaby": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "telgart": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -3376,6 +3444,10 @@
   },
   "tussey-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "tylicz": {
+   "country": "PL",
    "checked": "2026-12-13"
   },
   "tyrol-basin-and-snowboard": {
