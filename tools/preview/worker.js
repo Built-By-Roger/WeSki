@@ -32,10 +32,10 @@ export default {
       const r = await fetch(LIVE + url.pathname, { headers: { 'user-agent': 'skiwithme-preview' } });
       return new Response(r.body, { status: r.status, headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream' } });
     }
-    const m = url.pathname.match(/^\/data\/([a-z0-9-]{2,40})\/([a-z]+\.(json|bin|z16|z8))$/);
+    const m = url.pathname.match(/^\/data\/([a-z0-9-]{2,40})\/((?:sq\/\d{1,3}_\d{1,3}|[a-z]+)\.(json|bin|z16|z8))$/);
     if (m && env.MAPS) {
       let obj = await env.MAPS.get(`preview/data/${m[1]}/${m[2]}`);
-      if (!obj && m[3] === 'z16') {
+      if (!obj && m[3] === 'z16' && !m[2].startsWith('sq/')) {
         // live compact grids are stored under the checksum of their .bin (tools/maps_r2.mjs)
         const bin = await env.MAPS.head(`data/${m[1]}/${m[2].replace('.z16', '.bin')}`);
         if (bin) obj = await env.MAPS.get(`data/${m[1]}/${m[2].replace('.z16', `.${bin.etag.slice(0, 12)}.z16`)}`);

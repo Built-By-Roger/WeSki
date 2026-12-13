@@ -253,7 +253,7 @@ function initMap(id) {
     if (!pl?.available) throw new Error('no map for ' + id);
     const resortP = fetchOk(`/data/${id}/resort.json`).then((r) => r.json());
     const graphP = fetchGraph(id).catch(() => null);   // directions data, asked for with the map files and compared below
-    let [{ SkiMap }, resort, buf, sur, canopy, landcover] = await Promise.all([
+    let [{ SkiMap }, resort, buf, sur, canopy, landcover, squares] = await Promise.all([
       mapCode(),
       resortP,
       fetchHeights(`/data/${id}/terrain`, resortP.then((R) => R.grid), undefined, noZ16),
@@ -262,6 +262,8 @@ function initMap(id) {
       // what covers the land around the map (forest, fields, water), for maps built with it
       // (tried for every map: a map without one answers "not found" and keeps its plain surroundings)
       fetchLandcover(`/data/${id}/landcover`),
+      // map in squares (docs/MAP_SQUARES.md): very large maps have detailed squares around the skier; others answer "not found"
+      fetchSquares(id),
     ]);
     if (mapBuild !== build) return;                 // another resort was picked while this one was loading
     // The map saved on the phone can be older than the directions data from the server (the mountain was rebuilt):
@@ -305,6 +307,9 @@ function initMap(id) {
     S.me = null; S.pin = null; S.nav = null; S.wx = null; S.history = null; S.historyLoaded = false; S.crumbRec = null;
     S.hasCanopy = !!canopy; S.hasLandcover = !!landcover;
     S.map = map;
+    // ?squares=off draws a big map the old way, ?squares=cam moves its detailed squares with the camera (for trying it)
+    const sqMode = new URLSearchParams(location.search).get('squares');
+    if (squares && sqMode !== 'off' && typeof DecompressionStream !== 'undefined') map.useSquares(squares, `/data/${id}/sq`, sqMode === 'cam' ? 'cam' : 'me');
     if (import.meta.env.DEV) window.__map = S.map;   // for local browser checks only
     S.map.maxFps = S.fps120 ? 120 : 60;
     if (q0) S.map.setQuality(q0);
@@ -333,6 +338,15 @@ function initMap(id) {
 }
 
 /** Ask the server for a mountain's directions data: {graph}, or {locked: true} without a pass. Throws when it fails. */
+/** A very large map's index of detailed squares (tools/build_tiles.py), or null for every other map. */
+async function fetchSquares(id) {
+  try {
+    const r = await fetch(`/data/${id}/squares.json`);
+    if (!r.ok || (r.headers.get('content-type') || '').includes('text/html')) return null;
+    const j = await r.json();
+    return j?.tiles && j.sq && j.cell ? j : null;
+  } catch { return null; }
+}
 async function fetchGraph(id) {
   // a group member without a pass gets it through the group, for meeting points
   // (in headers, not the address, so server logs never hold the group code and member id)
@@ -3328,6 +3342,9 @@ async function downloadMountain(id, box) {
     const app = await (await fetch('/offline.json', { cache: 'no-store' })).json();
     const files = mountainFiles(id, { z16: typeof DecompressionStream !== 'undefined', pass: acct.hasPass(), graphInline: !!(S.place?.id === id && S.resort?.graph) });
     const required = new Set([...app, ...files.required]), list = [...required, ...files.optional];
+    // a very large map's detailed squares (docs/MAP_SQUARES.md): all of them, so every part of it is detailed offline
+    const sq = await fetchSquares(id);
+    if (sq) list.push(`/data/${id}/squares.json`, ...Object.keys(sq.tiles).map((k) => `/data/${id}/sq/${k}.z16`));
     const store = await caches.open(MAP_CACHE);
     let done = 0, bytes = 0;
     say(`<p class="sub">${t('Downloading…')} <span class="dl-n">0</span>/${list.length}</p><progress class="dl-p" max="${list.length}" value="0"></progress>`);

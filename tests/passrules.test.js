@@ -104,6 +104,8 @@ describe('offline maps', () => {
   });
   it('knows which cached files belong to a mountain', () => {
     expect(mountainOfPath('/data/stowe/terrain.z16')).toBe('stowe');
+    expect(mountainOfPath('/data/courchevel-meribel/sq/2_3.z16')).toBe('courchevel-meribel');
+    expect(mountainOfPath('/data/stowe/x/y/z.json')).toBe(null);
     expect(mountainOfPath('/data/index.json')).toBe(null);
     expect(mountainOfPath('/forecast/catalog-index.json')).toBe(null);
     expect(mountainOfPath('/assets/index.js')).toBe(null);
