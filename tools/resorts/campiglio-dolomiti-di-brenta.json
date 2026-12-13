@@ -77,5 +77,8 @@
   "Pinzolo Campiglio express I",
   "Pinzolo Campiglio express II",
   "Pinzolo Campiglio express III"
- ]
+ ],
+ "drop_ways": {
+  "38939495": "8.1 km mountain road (highway=unclassified) from Pinzolo up to Prà Rodont, beside the Pinzolo - Prà Rodont gondola: not a walk a skier would take, and directions could send people on an hour-long walk"
+ }
 }
