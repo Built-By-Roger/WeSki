@@ -74,10 +74,6 @@ function matchTopColour() {
   if (c === lastTop) return;
   lastTop = c;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c);
-  // Safari from iOS 26 ignores theme-color and tints the strip from the page's own background, which was the
-  // near-black --page: give the page the same colour (everything on screen covers it anyway)
-  document.documentElement.style.backgroundColor = c;
-  document.body.style.backgroundColor = c;
 }
 setInterval(() => { if (!document.hidden) matchTopColour(); }, 1000);
 
