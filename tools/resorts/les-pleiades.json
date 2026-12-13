@@ -1,0 +1,41 @@
+{
+ "id": "les-pleiades",
+ "name": "Les Pléiades",
+ "region": "Vaud, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1227363750",
+ "include_ways": [
+  85509618,
+  228391208,
+  913458740,
+  913458741,
+  1027014851,
+  1027014853
+ ],
+ "osm_bbox": [
+  6.9057,
+  46.4809,
+  6.9244,
+  46.5034
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "eb95f5e3fc5020f839667d5f228a0468841c3ea0",
+  "cc": "CH",
+  "runs": 13,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "3727",
+  "web": "https://www.lespleiades.ch/"
+ },
+ "area_name": "Les Pléiades",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
