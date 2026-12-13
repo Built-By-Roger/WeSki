@@ -96,8 +96,12 @@ Check the feature list against the app before pasting; change the mountain count
 in the order to upload them: `1-crew`, `2-meet`, `3-friend`, `4-mountains`, `5-stats`, `6-map`, `7-weather`,
 `8-forecast`.
 
-- `design/store/iphone/`: the eight iPhone screenshots, 1320 × 2868 (App Store Connect → the 6.9" iPhone slot; Apple
-  scales them for the other sizes).
+- `design/store/iphone/`: the eight iPhone screenshots, 1320 × 2868. App Store Connect → iPhone tab: the REQUIRED slot
+  is "iPhone with Dynamic Island (medium display)" (6.1"/6.3"), which takes 1206 × 2622 or 1179 × 2556, so upload these
+  resized to 1206 × 2622 there; the 1320 × 2868 originals go in the optional "iPhone with Dynamic Island (large
+  display)" slot. Leave every other iPhone slot empty (Apple scales). The App Store preview video (886 × 1920, 15-30 s)
+  goes in both Dynamic Island slots.
+- `design/store/ipad/`: 2064 × 2752 for the iPad tab's "iPad 13-inch display" slot (required: the app installs on iPads).
 - `design/store/google/`: the same eight at 1242 × 2208 for Play's phone screenshots (`1-crew.jpg` to `8-forecast.jpg`),
   the 7-inch tablet set at 1200 × 1920 (`tablet7-1-crew.jpg` to `tablet7-8-forecast.jpg`), the 10-inch tablet set at
   1600 × 2560 (`tablet10-1-crew.jpg` to `tablet10-8-forecast.jpg`), `feature-graphic.png` (1024 × 500) and
@@ -109,6 +113,17 @@ They are the app's own screens at Stowe with a caption above each. The skiers in
 Jo) are made up; the weather and forecast are the real ones from the day the pictures were taken. They were taken from
 the app running in a desktop browser at phone size, not on a phone. Retake them when the look of the app changes (the
 commands are at the top of `tools/store/shots.mjs`).
+
+Rules learned from the owner's review (2026-12-13):
+- Always retake every picture on the current `main` (with the newest index), never re-frame old raw screens: the
+  globe in `4-mountains` showed fewer mountains than the app had. Raise the caption's mountain count with the app.
+- `4-mountains` shows the list with "Near me" on (Stowe, Smugglers' Notch, Bolton), not the default order, which can
+  start with foreign-script names.
+- `6-map` ("Know every run before you drop in") must show the whole mountain face with its green, blue and black runs,
+  from an appealing angle, never a close-up, and with the trails in the middle of the picture, not the empty valley
+  between Mansfield and Spruce Peak (owner, 2026-12-13). The default `MAPVIEW` in `shots.mjs` (looking west up
+  Mansfield from the east, summit ridge at the top, the base lodges below) does this.
+- Look at every picture before handing them over; a pack built from older copies once carried a stale close-up.
 
 **Video** (made 2026-12-02 by `tools/store/video.mjs` and `tools/store/video_compose.mjs`; the files are not in git,
 make them again with the commands at the top of `video.mjs`):

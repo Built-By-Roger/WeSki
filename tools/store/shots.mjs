@@ -28,13 +28,14 @@ const DEVICES = {
   google: { w: 412, h: 915, scale: 2.625, phone: 'android' },  // a Pixel-sized Android phone
   tablet7: { w: 600, h: 960, scale: 2, phone: 'tablet' },
   tablet10: { w: 600, h: 960, scale: 8 / 3, phone: 'tablet' },   // at 800 px wide the app keeps a phone-width column; a denser screen shows the tablet layout
+  ipad: { w: 1032, h: 1376, scale: 2, phone: 'tablet' },        // iPad 13" (App Store asks for it when the app runs on iPad)
 };
 /** Caption (*teal*), the small line under it, and the time of day the scene happens. */
 const SCENES = {
   crew: { caption: 'Ski *together*, even when you’re apart', sub: 'Your whole crew, live on a 3D map', at: '10:24' },
   meet: { caption: 'Lunch at the lodge? *Everyone* knows where', sub: 'Set a meeting point for the group', at: '12:06' },
-  friend: { caption: 'Catch up with Maya on runs *you like*', sub: 'Directions that match your level', at: '13:41' },
-  mountains: { caption: 'More than *200* mountains', sub: 'USA, Canada, the Alps and Japan', at: '08:12' },
+  friend: { caption: 'Get directions to your *friends*', sub: 'Routes that match your level', at: '13:41' },
+  mountains: { caption: 'More than *1,000* mountains', sub: 'North America, Europe, Japan and beyond', at: '08:12' },
   stats: { caption: 'Every run, every foot of *vertical*', sub: 'Your ski day, tracked', at: '15:52' },
   map: { caption: 'Know every run *before* you drop in', sub: 'Real terrain and every run’s rating', at: '11:08' },
   weather: { caption: 'Fresh snow overnight? *You’ll know first*', sub: 'Summit and base weather, live radar', at: '10:30' },   // daytime at Stowe on the day of the run; the weather stays live
@@ -69,11 +70,51 @@ const onFakeClock = (plan, ahead) => {
   if (plan.made) plan.made = move(plan.made);
   return Buffer.from(JSON.stringify(plan));
 };
+
+/** Store-picture weather (STAGE=1): a snowstorm coming into Stowe, and a different kind of day at each watched mountain,
+ *  so the weather and forecast pictures show what those screens do. The app scores it as it would real weather. */
+const PLAN = {   // per day from today: s snow cm (summit, whole day), r rain mm, w gusts m/s, t max temp °C, c weather code
+  stowe: [{ s: 10, c: 73, t: -5 }, { s: 30, c: 75, t: -6 }, { s: 3, c: 71, t: -9, w: 11 }, { c: 45, t: -4, w: 21 }, { c: 3, t: -3, w: 17 }, { s: 6, c: 73, t: -6 }, { c: 3, t: -5 }],
+  'jay-peak': [{ c: 2, t: -4 }, { c: 45, t: -2, w: 12 }, { c: 3, t: -1, w: 23 }, { s: 8, c: 73, t: -5 }, { c: 45, t: -1, w: 20 }, { c: 2, t: -3 }, { s: 4, c: 71, t: -5 }],
+  sugarbush: [{ c: 45, t: -3, w: 14 }, { s: 12, c: 73, t: -6 }, { c: 3, t: -3, w: 12 }, { c: 3, t: -2, w: 23 }, { c: 45, t: 1, w: 20 }, { c: 3, t: -1 }, { c: 2, t: -4 }],
+  killington: [{ c: 45, t: 0, w: 17 }, { c: 2, t: -6 }, { c: 45, t: -1, w: 15 }, { s: 10, c: 73, t: -6 }, { c: 3, t: 0, w: 16 }, { c: 3, t: -2 }, { c: 3, t: 0 }],
+};
+function stage(d, id) {
+  const plan = PLAN[id]; if (!plan || !d.summit) return d;
+  for (const [part, k] of [['summit', 1], ['base', 0.6]]) {
+    const x = d[part]; if (!x?.hourly) continue;
+    const H = x.hourly, D = x.daily;
+    D.time.forEach((day, i) => {
+      const p = plan[i] || {}; const t = (p.t ?? -4) + (k < 1 ? 4 : 0);
+      D.weather_code[i] = p.r && k < 1 ? 61 : p.c ?? 2; D.snowfall_sum[i] = +((p.s || 0) * k).toFixed(1); D.rain_sum[i] = p.r || 0;
+      D.precipitation_probability_max[i] = p.s || p.r ? 90 : 10; D.temperature_2m_max[i] = t; D.temperature_2m_min[i] = t - 6; D.apparent_temperature_min[i] = t - (t < -15 ? 16 : 9);
+      D.wind_speed_10m_max[i] = (p.w || 6) * 0.6 * k; D.wind_gusts_10m_max[i] = (p.w || 6) * k;
+      H.time.forEach((h, j) => {
+        if (!h.startsWith(day)) return;
+        const hr = +h.slice(11, 13);
+        H.snowfall[j] = +(((p.s || 0) * k) / 24).toFixed(2); H.precipitation_probability[j] = p.s || p.r ? 90 : 5;
+        H.temperature_2m[j] = t - 6 + 6 * Math.max(0, Math.sin(((hr - 12) / 24) * 2 * Math.PI)); H.apparent_temperature[j] = H.temperature_2m[j] - (t < -15 ? 10 : 3);
+        H.weather_code[j] = D.weather_code[i]; H.wind_speed_10m[j] = (p.w || 6) * 0.55 * k; H.wind_gusts_10m[j] = (p.w || 6) * 0.9 * k;
+        H.visibility[j] = p.c === 45 ? 900 : p.s ? 1500 : 16000; H.freezing_level_height[j] = t > 0 ? 1400 : 0;
+        if (H.rain) H.rain[j] = (p.r || 0) / 24;
+        if (H.precipitation) H.precipitation[j] = ((p.r || 0) + (p.s || 0) / 10) / 24;
+      });
+    });
+    const now = H.time.indexOf(x.current?.time);
+    if (x.current && now >= 0) Object.assign(x.current, { temperature_2m: H.temperature_2m[now], apparent_temperature: H.apparent_temperature[now], weather_code: H.weather_code[now],
+      snowfall: H.snowfall[now], wind_speed_10m: H.wind_speed_10m[now], wind_gusts_10m: H.wind_gusts_10m[now], cloud_cover: 95 });
+  }
+  return d;
+}
+// staged pictures: count the history as checked against weather stations, as on a mountain with observations
+const observed = (h) => { for (const k of ['summit', 'base']) if (h[k]?.hourly?.time) h[k].hourly.observed = h[k].hourly.time.map(() => true); return h; };
 const live = (ahead = 0) => (r) => {
   const u = new URL(r.request().url());
   try {
     let body = execFileSync('curl', ['-s', '-A', 'weski-build', LIVE + u.pathname + u.search], { maxBuffer: 1 << 26 });
     if (u.pathname === '/api/radar') body = onFakeClock(JSON.parse(body), ahead);
+    if (u.pathname.startsWith('/api/history/') && process.env.STAGE) body = Buffer.from(JSON.stringify(observed(JSON.parse(body))));
+  if (u.pathname === '/api/weather' && process.env.STAGE) body = Buffer.from(JSON.stringify(stage(JSON.parse(body), u.searchParams.get('id'))));
     r.fulfill({ status: 200, contentType: body[0] === 0x7b || body[0] === 0x5b ? 'application/json' : body[0] === 0xff ? 'image/jpeg' : 'image/png', body });
   } catch { r.abort(); }
 };
@@ -85,13 +126,16 @@ async function phone(dev, scene, url, { store = {}, time = null } = {}) {
     timezoneId: 'America/New_York', locale: 'en-US', permissions: ['geolocation'], geolocation: { latitude: 44.53, longitude: -72.78 } });
   await context.addInitScript(([v, me, extra, ins]) => {
     const put = (k, x) => localStorage.setItem('weski:' + k, JSON.stringify(x));
-    put('installSeen', true); put('consent', { v, at: Date.now() }); put('trackNoteOff', true); put('profile', me); put('maxDiff', 1);
+    put('installSeen', true); put('consent', { v, at: Date.now() }); put('trackNoteOff', true); put('profile', me); put('maxDiff', 1); put('ageGate', 'ok');
     for (const k of Object.keys(extra)) put(k, extra[k]);
     window.Capacitor = { isNativePlatform: () => true };          // what the store apps report: no pocket mode
     document.addEventListener('DOMContentLoaded', () => {
       const s = document.createElement('style');
-      s.textContent = `:root{--sat:${ins.top}px!important;--sab:${ins.bottom}px!important}`;
+      s.textContent = `:root{--sat:${ins.top}px!important;--sab:${ins.bottom}px!important}`
+        + '#start > .start-actions{padding-bottom:calc(var(--sab) + 8px)!important}';   // clear of the home bar and the screen's round corners in the frame
       document.head.append(s);
+      const ml = document.getElementById('mlock');   // the motion lock would cover the screen while the made-up crew moves
+      if (ml) ml.classList.toggle = () => false;
     });
   }, [termsV, CREW.you, store, inset]);
   const page = await context.newPage();
@@ -100,6 +144,7 @@ async function phone(dev, scene, url, { store = {}, time = null } = {}) {
   await page.clock.install({ time: start });
   await page.route('**/api/weather**', live());
   await page.route('**/api/radar**', live(start - Date.now()));
+  await page.route('**/api/history/**', live());   // the server's real snow history, which the forecast's confidence uses
   await page.goto(ORIGIN + url);
   return { context, page, dev, scene };
 }
@@ -146,7 +191,8 @@ async function tapMap(page, x, y, lift = 3) {
 /** Start a group on this phone and bring the friends in. */
 async function crew(c, names) {
   await c.page.click('#tabs [data-tab="group"]');
-  await c.page.click('[data-act="create-group"]'); await c.page.waitForSelector('.bigcode', { timeout: 20000 });
+  await c.page.click('[data-act="create-group"]');
+  await c.page.waitForSelector('.bigcode', { timeout: 20000 }).catch(async (e) => { await c.page.screenshot({ path: process.env.SHOTS_DEBUG || 'shots-debug.png' }); throw e; });
   const code = (await c.page.textContent('.bigcode')).trim();
   await c.page.click('[data-act="close-sheet"]');
   const fr = {};
@@ -239,7 +285,9 @@ const SCENE_RUN = {
   // 4. The start screen: the globe and "Find your mountain".
   async mountains(dev) {
     const c = await phone(dev, 'mountains', '/');
-    await c.page.waitForTimeout(14000);
+    await c.page.waitForTimeout(12000);
+    await c.page.click('#near-btn').catch(() => {});
+    await c.page.waitForTimeout(2500);
     await take(c, 'mountains'); await done(c);
   },
   // 5. The end of the day: a day of laps tracked by the app (fed in at real speeds on the fake clock), then saved.
@@ -257,9 +305,13 @@ const SCENE_RUN = {
     await where(c, day.at(-1));
     await c.page.waitForTimeout(2000);
     c.page.once('dialog', (d) => d.accept());
+    // the motion lock (hidden in these pictures) still marks the app inert while the replayed skier moves: release it
+    await c.page.evaluate(() => document.querySelectorAll('[inert]').forEach((e) => { e.inert = false; }));
     await c.page.click('[data-act="end-track"]');
     await c.page.waitForTimeout(4000);
-    await c.page.click('button:has-text("Skip")').catch(() => {});      // the optional "How was it?" question
+    // the optional "How was it?" question: its Skip button (the only one showing)
+    await c.page.evaluate(() => document.querySelectorAll('[inert]').forEach((e) => { e.inert = false; }));
+    await c.page.locator('button:visible', { hasText: /^\s*Skip\s*$/ }).first().click({ timeout: 5000 }).catch((e) => console.log('no Skip button:', e.message.split('\n')[0]));
     await c.page.waitForTimeout(2500);
     await take(c, 'stats'); await done(c);
   },
@@ -267,7 +319,7 @@ const SCENE_RUN = {
   async map(dev) {
     const c = await phone(dev, 'map', '/?skip=stowe'); await mapReady(c.page);
     await gpsOn(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
-    const [mx, my, md, max, may, mp] = (process.env.MAPVIEW || '1500,2750,3300,1000,-350,32').split(',').map(Number);
+    const [mx, my, md, max, may, mp] = (process.env.MAPVIEW || '2000,2700,6000,1000,0,35').split(',').map(Number);
     const whole = () => view(c.page, [mx, my], dev.startsWith('tablet') ? md * 1.15 : md, [max, may], mp);
     await whole();
     await c.page.waitForTimeout(8000);
@@ -299,7 +351,7 @@ if (!flags.includes('--compose')) for (const dev of sets) for (const name of ORD
 if (!flags.includes('--raw')) {
   const font = await browser.newContext();
   for (const dev of sets) {
-    const D = DEVICES[dev], layout = dev, out = path.resolve('design/store', dev === 'iphone' ? 'iphone' : 'google');
+    const D = DEVICES[dev], layout = dev, out = path.resolve('design/store', dev === 'iphone' || dev === 'ipad' ? dev : 'google');
     mkdirSync(out, { recursive: true });
     for (const name of ORDER.filter(want)) {
       const dir = path.join('design/store/.raw', dev), file = path.join(dir, name + '.png');
