@@ -307,6 +307,22 @@ try {
   await shown(page, 'the offer in the first window');
   await page.getByRole('button', { name: 'Resume sharing' }).click();
   if (!(await pill(page)).includes('sharing')) fail(`first window, sharing: the pill says "${await pill(page)}"`);
+  // storage is full: a pause that could not be saved still holds when the connection comes back
+  const press = (p, act) => p.evaluate((a) => document.querySelector(`[data-act="${a}"]`).click(), act);
+  await page.evaluate(() => {
+    const save = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) { if (k === 'weski:group') throw new Error('full'); save.call(this, k, v); };
+    window.storageFree = () => { Storage.prototype.setItem = save; };
+  });
+  await press(page, 'resume-later');
+  first.length = 0;
+  for (const ws of two.sockets) { two.sockets.delete(ws); await ws.close(); }
+  for (let i = 0; i < 600 && !first.some((m) => m.t === 'share'); i++) await page.waitForTimeout(50);
+  const again = first.filter((m) => m.t === 'share').map((m) => m.on).join() || 'nothing';
+  if (again !== 'false') fail(`paused with storage full, then reconnected: the group was told sharing "${again}", not off`);
+  await page.evaluate(() => window.storageFree());
+  await press(page, 'resume-sharing');
+  if (!(await page.evaluate(() => window.skiwithme.group.stored))) fail('a choice that was saved again does not count as saved');
   const other = await page.context().newPage();
   await two.serve(other);
   await other.goto(ORIGIN);
@@ -314,7 +330,6 @@ try {
   await shown(page, 'the first window to notice that sharing is off', 10000);
   if ((await pill(page)).includes('sharing')) fail(`sharing went off in the second window, the first still says "${await pill(page)}"`);
   // the first window loses its connection, and the second pauses at the worst moment of it coming back: the pause must win
-  const press = (p, act) => p.evaluate((a) => document.querySelector(`[data-act="${a}"]`).click(), act);
   await press(page, 'resume-sharing');
   const says = (p, what, on) => until(p, what, (on) => document.querySelector('#group-pill').textContent.includes('sharing') === on, on, 20000);
   await says(other, 'the second window to notice that sharing is on', true);

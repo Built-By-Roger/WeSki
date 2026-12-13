@@ -1607,7 +1607,7 @@ async function joinGroup(code, sharing = false, silent = false, resume = false) 
   g.client = new GroupClient(code, S.profile, {
     status: (st) => { g.status = st; renderChrome(); refreshGroupSheet(); },
     sharing: follow,
-    saved: () => { const s = prefs.get('group', null); return s?.code === code ? !!s.sharing : g.stored ? 'left' : null; },
+    saved: () => { if (!g.stored) return null; const s = prefs.get('group', null); return s?.code === code ? !!s.sharing : 'left'; },
     state: (st) => {
       const first = !g.state;
       g.state = st; g.skew = g.client.skew || 0;
@@ -1660,6 +1660,7 @@ function setSharing(on) {
   S.sharing = on;
   S.group?.client.setSharing(on);
   prefs.set('group', { code: S.group.code, sharing: on, resort: S.place.id });
+  S.group.stored = prefs.get('group', null)?.sharing === on;   // with storage full the old choice is still there
   if (on) { ensureLocation(); wakeLock(); S.lastSent = null; if (S.me) onFix({ lat: S.me.lat, lon: S.me.lon, acc: S.me.acc, heading: S.me.heading, t: Date.now() }); }
   else releaseWake();
   renderChrome(); renderSheet();
