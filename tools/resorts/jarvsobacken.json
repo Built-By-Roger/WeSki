@@ -1,0 +1,48 @@
+{
+ "id": "jarvsobacken",
+ "name": "Järvsöbacken",
+ "region": "Gavleborg, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "way/1355210065",
+ "include_ways": [
+  231539170,
+  231539171,
+  260789327,
+  260789328,
+  260792675,
+  260793568,
+  260794249,
+  260794250,
+  828562135,
+  1150449851,
+  1151035748,
+  1351199585,
+  1537104326
+ ],
+ "osm_bbox": [
+  16.1359,
+  61.7084,
+  16.1677,
+  61.7278
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "b52af9fdfc801d31bbd6a69f9b16e1bf0f4df842",
+  "cc": "SE",
+  "runs": 25,
+  "lifts": 13,
+  "rated": 1.0,
+  "skimap": "14400",
+  "web": "https://www.jarvsobacken.se/"
+ },
+ "area_name": "Järvsöbacken",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

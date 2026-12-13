@@ -1,0 +1,46 @@
+{
+ "id": "voss-fjellheisar",
+ "name": "Voss Resort Fjellheisar",
+ "region": "Vestland, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/4107373",
+ "include_ways": [
+  30743028,
+  30743152,
+  30743155,
+  30743181,
+  41931981,
+  52265018,
+  262461713,
+  262461903,
+  262470110,
+  675982736,
+  1081886218
+ ],
+ "osm_bbox": [
+  6.3643,
+  60.6265,
+  6.4268,
+  60.6728
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "982c9241c57dd4a42bd2525ef81566069ee06448",
+  "cc": "NO",
+  "runs": 43,
+  "lifts": 11,
+  "rated": 0.93,
+  "skimap": "1859",
+  "web": "https://vossresort.no/no/vinter/"
+ },
+ "area_name": "Voss Resort Fjellheisar",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

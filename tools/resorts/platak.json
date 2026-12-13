@@ -35,7 +35,5 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- },
- "hold_by_hand": "no general emergency numbers for HR (Croatia); needs a source for them",
- "hold": "no general emergency numbers for HR (Croatia); needs a source for them"
+ }
 }

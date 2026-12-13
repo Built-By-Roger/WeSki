@@ -1,0 +1,44 @@
+{
+ "id": "hemavan",
+ "name": "Hemavan",
+ "region": "Vasterbotten County, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "way/1215416734",
+ "include_ways": [
+  54365501,
+  54365502,
+  54365503,
+  54365506,
+  54365508,
+  261101125,
+  261101126,
+  491619753,
+  1035152914
+ ],
+ "osm_bbox": [
+  15.0512,
+  65.8045,
+  15.1626,
+  65.8531
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "882b24fcf0e5d062c513a00cf717a49bf23c9965",
+  "cc": "SE",
+  "runs": 47,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://hemavan.nu"
+ },
+ "area_name": "Hemavan",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}
