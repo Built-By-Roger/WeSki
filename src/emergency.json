@@ -625,6 +625,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "3-5-3-5-pigadia": {
+   "country": "GR",
+   "checked": "2026-12-13"
+  },
   "365-imajo-365": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -736,6 +740,10 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "aomori-spring": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "apache": {
    "country": "US",
    "checked": "2026-12-13"
@@ -770,6 +778,10 @@
   },
   "areches-beaufort": {
    "country": "FR",
+   "checked": "2026-12-13"
+  },
+  "arena-platos": {
+   "country": "RO",
    "checked": "2026-12-13"
   },
   "arizona-snowbowl": {
@@ -955,6 +967,10 @@
   },
   "biwako-valley": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "bjorkliden": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "bjornrike": {
@@ -1257,6 +1273,10 @@
    "country": "RS",
    "checked": "2026-12-13"
   },
+  "center-stara-planina": {
+   "country": "RS",
+   "checked": "2026-12-13"
+  },
   "centre-de-le-relais": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -1325,6 +1345,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "cienkow": {
+   "country": "PL",
+   "checked": "2026-12-13"
+  },
   "civetta": {
    "country": "IT",
    "checked": "2026-12-13"
@@ -1351,6 +1375,10 @@
   },
   "coronet-peak": {
    "country": "NZ",
+   "checked": "2026-12-13"
+  },
+  "corralco": {
+   "country": "CL",
    "checked": "2026-12-13"
   },
   "courchevel-meribel": {
@@ -1486,8 +1514,16 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "edelweis": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "edelweiss": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "edsasdalen": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "eldora": {
@@ -1530,6 +1566,10 @@
    "country": "AU",
    "checked": "2026-12-13"
   },
+  "fanpark-bobrovy-log": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "fellhorn-kanzelwand": {
    "country": "DE",
    "checked": "2026-12-13"
@@ -1542,6 +1582,10 @@
    "source": "https://skimap.org/skimaps/view/41906",
    "checked": "2026-11-24"
   },
+  "fjatervalen": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "foret-blanche-vars-risoul": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1552,6 +1596,10 @@
   },
   "fu-s-snow": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "funasdalen": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "furano": {
@@ -1582,6 +1630,10 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "geihoku-kokusai": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "geilo-viken-5acf20": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -1610,9 +1662,21 @@
    "source": "https://skimap.org/skimaps/view/36591",
    "checked": "2026-11-24"
   },
+  "gorny-vozdukh-mountain-air": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
+  "grand-sunpia-inawashiro": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "grand-targhee": {
    "country": "US",
    "checked": "2026-11-24"
+  },
+  "grandeco-snow": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "grandvalira": {
    "country": "AD",
@@ -1731,6 +1795,10 @@
    "source": "https://skimap.org/skimaps/view/30652",
    "checked": "2026-11-24"
   },
+  "hiihtokeskus-ukkohalla": {
+   "country": "FI",
+   "checked": "2026-12-13"
+  },
   "hillberg": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1741,6 +1809,10 @@
   },
   "hintertuxer-gletscher": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "hirugano-kogen": {
+   "country": "JP",
    "checked": "2026-12-13"
   },
   "hochficht-bohmerwald": {
@@ -1791,6 +1863,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "hundfjallet": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "hunter-mountain": {
    "country": "US",
    "phone": "518-263-3800",
@@ -1823,6 +1899,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "iwate-kogen-snow-park": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "jack-frost-mountain": {
    "country": "US",
    "phone": "570-443-4708",
@@ -1842,6 +1922,10 @@
    "label": "Jackson Hole Ski Patrol (winter, emergencies only)",
    "source": "https://www.jacksonhole.com/contact",
    "checked": "2026-11-23"
+  },
+  "janske-lazne-cerna-hora": {
+   "country": "CZ",
+   "checked": "2026-12-13"
   },
   "jarvsobacken": {
    "country": "SE",
@@ -1905,6 +1989,10 @@
   },
   "kashimayari-snow": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "kasprowy-wierch": {
+   "country": "PL",
    "checked": "2026-12-13"
   },
   "katashina-kogen": {
@@ -2002,6 +2090,10 @@
   },
   "kralicak": {
    "country": "CZ",
+   "checked": "2026-12-13"
+  },
+  "krasnaya-glinka": {
+   "country": "RU",
    "checked": "2026-12-13"
   },
   "kronplatz-plan-de-corones-kronplatz-plan": {
@@ -2240,6 +2332,10 @@
    "source": "https://www.mammothmountain.com/on-the-mountain/safety",
    "checked": "2026-11-23"
   },
+  "manganui": {
+   "country": "NZ",
+   "checked": "2026-12-13"
+  },
   "manning-park": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2272,6 +2368,10 @@
    "source": "https://www.massresort.com/play/safety-message/ski-patrol/",
    "checked": "2026-11-24"
   },
+  "master-lesser-poland-voivodeship-eec299": {
+   "country": "PL",
+   "checked": "2026-12-13"
+  },
   "mayrhofen-hippach": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -2290,6 +2390,10 @@
   },
   "meiho": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "meraker-alpinsenter": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "minakami-kogen": {
@@ -2427,6 +2531,14 @@
   },
   "mount-cain-alpine-park": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "mount-cheeseman": {
+   "country": "NZ",
+   "checked": "2026-12-13"
+  },
+  "mount-dobson-field": {
+   "country": "NZ",
    "checked": "2026-12-13"
   },
   "mount-gull": {
@@ -2586,6 +2698,10 @@
    "country": "KR",
    "checked": "2026-12-13"
   },
+  "muntele-mic": {
+   "country": "RO",
+   "checked": "2026-12-13"
+  },
   "myoko-suginohara": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -2609,6 +2725,10 @@
   },
   "nanshan": {
    "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "narvikfjellet": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "nashoba-valley": {
@@ -2663,6 +2783,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "numajiri": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "obergurgl-hochgurgl": {
    "country": "AT",
    "checked": "2026-12-13"
@@ -2671,8 +2795,16 @@
    "country": "CH",
    "checked": "2026-12-13"
   },
+  "oc-bjelasnica-zoi-84": {
+   "country": "BA",
+   "checked": "2026-12-13"
+  },
   "oguna-hotaka": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "oi-qaragai": {
+   "country": "KZ",
    "checked": "2026-12-13"
   },
   "okemo": {
@@ -2759,6 +2891,10 @@
    "source": "https://www.parkcitymountain.com/Footer/ContactUs",
    "checked": "2026-11-23"
   },
+  "park-snow-donovaly": {
+   "country": "SK",
+   "checked": "2026-12-13"
+  },
   "paseky-nad-jizerou": {
    "country": "CZ",
    "checked": "2026-12-13"
@@ -2842,6 +2978,10 @@
   },
   "pleasant-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "poiana-brasov": {
+   "country": "RO",
    "checked": "2026-12-13"
   },
   "poley-mountain": {
@@ -2960,7 +3100,27 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "resort-hebei-c5960e": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "resort-heilongjiang-c1de4b": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
+  "resort-khanty-mansi": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
+  "resort-leningrad": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "resort-murmansk": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
+  "resort-nizhny-novgorod": {
    "country": "RU",
    "checked": "2026-12-13"
   },
@@ -2990,6 +3150,10 @@
   },
   "rotarun": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "roundhill-field": {
+   "country": "NZ",
    "checked": "2026-12-13"
   },
   "roundtop-mountain": {
@@ -3035,6 +3199,10 @@
   },
   "saint-luc-chandolin": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "salla": {
+   "country": "FI",
    "checked": "2026-12-13"
   },
   "sandia-peak": {
@@ -3125,6 +3293,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "shiga-kogen-nishidateyama": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "shiga-kogen-okushiga-kogen": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -3194,11 +3366,23 @@
    "country": "NO",
    "checked": "2026-12-13"
   },
+  "sjusjen-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "skalanka": {
+   "country": "PL",
+   "checked": "2026-12-13"
+  },
   "ski-sundown": {
    "country": "US",
    "checked": "2026-11-23"
   },
   "skiareal-horni-domky-lysa-hora": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
+  "skiareal-klinovec": {
    "country": "CZ",
    "checked": "2026-12-13"
   },
@@ -3362,6 +3546,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "sorochany": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "spirit-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -3410,6 +3598,10 @@
    "label": "Stowe Ski Patrol",
    "source": "https://stowe.zendesk.com/hc/en-us/articles/21862819088539-How-can-I-contact-safety-ski-patrol",
    "checked": "2026-11-23"
+  },
+  "straja": {
+   "country": "RO",
+   "checked": "2026-12-13"
   },
   "stratton": {
    "country": "US",
@@ -3551,6 +3743,10 @@
    "source": "https://skimap.org/skimaps/view/48818",
    "checked": "2026-11-23"
   },
+  "tarmaby": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "tateyama-sanroku": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -3663,6 +3859,14 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "tyin-filefjell": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "tylicz": {
+   "country": "PL",
+   "checked": "2026-12-13"
+  },
   "tyrol-basin-and-snowboard": {
    "country": "US",
    "checked": "2026-12-13"
@@ -3695,7 +3899,15 @@
    "source": "https://www.valthorens.com/en/ski/securite-secours/",
    "checked": "2026-11-23"
   },
+  "valdres-alpinsenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "valfjallet-skicenter": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
+  "vallasen-hallandsas": {
    "country": "SE",
    "checked": "2026-12-13"
   },
@@ -3738,6 +3950,10 @@
    "label": "Wachusett Ski Patrol",
    "source": "https://www.wachusett.com/wp-content/uploads/2025/09/Coordinator-Manual.pdf",
    "checked": "2026-11-23"
+  },
+  "wakasa-hyonosen-wakasa-hyonosen-suki-ba": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "washigatake": {
    "country": "JP",
