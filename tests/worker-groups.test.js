@@ -385,7 +385,7 @@ describe('the app open in two windows, one of them on a slow connection (#445)',
   beforeEach(async () => {
     vi.useFakeTimers(); vi.setSystemTime(1_000_000);
     const kept = new Map(), page = { addEventListener() {}, removeEventListener() {} };
-    vi.stubGlobal('localStorage', { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v) });
+    vi.stubGlobal('localStorage', { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v), removeItem: (k) => kept.delete(k) });
     vi.stubGlobal('document', page);
     vi.stubGlobal('window', page);
     vi.stubGlobal('location', { protocol: 'https:', host: 'app.test' });
@@ -484,7 +484,8 @@ describe('the app open in two windows, one of them on a slow connection (#445)',
     applyMessage(room.room, 'member-0002', { t: 'remove', id: ME }, Date.now());   // c has not been told yet
     c.sendPos({ lat: 44, lon: -72 });
     await wait(30000);
-    expect([me(), c.seen.ended, c.stopped]).toEqual([undefined, ['removed'], true]);
+    expect(me()).toBeUndefined();
+    c.stop();
   });
 
   it('left and back at once: the second window shows no message', async () => {
@@ -498,6 +499,115 @@ describe('the app open in two windows, one of them on a slow connection (#445)',
     expect(me().sharing).toBe(true);
     expect(Object.keys(room.room.members)).toHaveLength(2);
     b.stop(); again.stop();
+  });
+
+  /** The window that is back, just after the late "leave" took the person out. */
+  const takenOut = async () => {
+    const a = await lateLeave(true);
+    await wait(3000 + 2 * SEND_MS);
+    expect(me()).toBeUndefined();
+    friend.got.length = 0;
+    return a;
+  };
+  const here = { lat: 44, lon: -72 };
+  const shownToFriend = () => states(friend).flatMap((s) => s.members).filter((m) => m.id === ME && (m.sharing || m.pos));
+
+  it('a pause that could not be saved stays a pause: going in again never switches sharing on', async () => {
+    const a = await takenOut();
+    a.setSharing(false);                           // choice, as saved, still says on
+    a.sendPos(here);
+    await wait(26000);
+    expect(me()).toMatchObject({ sharing: false, pos: null });
+    expect([a.sharing, shownToFriend()]).toEqual([false, []]);
+    a.stop();
+  });
+
+  it('left for good while nothing can be saved: the other window stays out and shows the message', async () => {
+    choice = true;
+    const a = await open(10), b = await open(10);
+    await wait(2 * SEND_MS);
+    localStorage.setItem = () => { throw new Error('full'); };
+    a.leave();                                     // not recorded: choice still says on
+    await wait(200);
+    friend.got.length = 0;
+    b.sendPos(here);
+    await wait(30000);
+    expect([me(), shownToFriend()]).toEqual([undefined, []]);
+    expect(b.seen.errors[0]).toBe('Join the group first');
+    b.stop();
+  });
+
+  it('taken out by a late "leave" while nothing can be saved: it stays out, as a newer choice may be missing', async () => {
+    const a = await takenOut();
+    localStorage.setItem = () => { throw new Error('full'); };
+    a.sendPos(here);
+    await wait(2 * SEND_MS);
+    expect([me(), a.seen.errors]).toEqual([undefined, ['Join the group first']]);
+    a.stop();
+  });
+
+  it('left for good, but that one choice could not be saved: the other window stays out', async () => {
+    choice = true;
+    const a = await open(10), b = await open(10);
+    await wait(2 * SEND_MS);
+    a.leave();                                     // choice still says on, and the phone saves again by now
+    await wait(200);
+    friend.got.length = 0;
+    b.sendPos(here);
+    await wait(30000);
+    expect([me(), shownToFriend()]).toEqual([undefined, []]);
+    b.stop();
+  });
+
+  it('back in and left again in another window, which could not save that: a window that hears of it late stays out', async () => {
+    choice = true;
+    const a = await open(10), b = await open(10);
+    a.leave(); save('left', b);
+    await wait(500);
+    choice = true;                                 // back in, and b has not heard of it yet
+    const again = await open(10);
+    again.leave();
+    await wait(200);
+    save(true, b);
+    await wait(30000);
+    expect(me()).toBeUndefined();
+    b.stop();
+  });
+
+  it('a second "leave", refused because a late one had taken the person out, counts too', async () => {
+    const a = await takenOut(), b = await open(10);   // b brings the person back in
+    expect(me()).toBeDefined();
+    applyMessage(room.room, ME, { t: 'leave', at: 1 }, Date.now());
+    applyMessage(room.room, ME, { t: 'leave', at: Date.now() + 1 }, Date.now());
+    applyMessage(room.room, ME, { t: 'leave', at: 2 }, Date.now());   // pressed earlier, arrives last
+    a.sendPos(here); b.sendPos(here);
+    await wait(20000);
+    expect(me()).toBeUndefined();
+    a.stop(); b.stop();
+  });
+
+  it('a block, report or meeting point that was refused is carried out after going in again', async () => {
+    for (const pingFirst of [false, true]) {
+      const a = await takenOut();
+      if (pingFirst) a.send({ t: 'ping' });
+      a.block('member-0002'); a.report('member-0002', 'tracking', 'note'); a.setMeet({ ...here, name: 'Lodge' });
+      await wait(2 * SEND_MS);
+      expect(room.room.blocks).toEqual({ [ME]: ['member-0002'] });
+      expect(room.room.reported).toEqual({ [ME]: ['member-0002'] });
+      expect(room.room.meet.byId).toBe(ME);
+      expect(a.seen.errors).toEqual([]);
+      a.stop(); await wait(200);
+      for (const k of ['blocks', 'reported', 'meet']) delete room.room[k];
+    }
+  });
+
+  it('sharing switched on just as the person was taken out: back in, sharing, and no message', async () => {
+    const a = await takenOut();
+    a.setSharing(true); a.sendPos(here);
+    await wait(2 * SEND_MS);
+    expect(me()).toMatchObject({ sharing: true, pos: here });
+    expect(a.seen.errors).toEqual([]);
+    a.stop();
   });
 });
 

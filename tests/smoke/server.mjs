@@ -193,6 +193,7 @@ try {
   await join(ben, code);
   await sees(anna, 'Anna', 'Ben', BEN_LATER);
   // someone who has only just joined has nothing to save, and is told all the same
+  await until(ben, "Ben's ski day to start", () => !!globalThis.window.skiwithme.session);
   await ben.evaluate(() => { globalThis.window.skiwithme.session.points.length = 0; });
   await anna.locator('#sheet [data-act="close-group"]').click();
   await until(ben, 'Ben to be told that the group was closed', () => /The group was closed/.test(globalThis.document.querySelector('#toast').textContent) && !globalThis.window.skiwithme.group);
