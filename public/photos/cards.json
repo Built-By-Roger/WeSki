@@ -989,6 +989,11 @@
   "runs": 0,
   "lifts": 3
  },
+ "furano": {
+  "made": "2026-12-13",
+  "runs": 28,
+  "lifts": 10
+ },
  "gala-alpinsenter": {
   "made": "2026-12-13",
   "runs": 0,
@@ -1488,6 +1493,11 @@
   "made": "2026-12-13",
   "runs": 4,
   "lifts": 7
+ },
+ "kvitfjell": {
+  "made": "2026-12-13",
+  "runs": 35,
+  "lifts": 14
  },
  "la-clusaz": {
   "made": "2026-12-13",
@@ -2539,6 +2549,11 @@
   "runs": 21,
   "lifts": 4
  },
+ "rukatunturi-ruka": {
+  "made": "2026-12-13",
+  "runs": 38,
+  "lifts": 24
+ },
  "saalbach": {
   "made": "2026-11-25",
   "runs": 100,
@@ -2663,6 +2678,11 @@
   "made": "2026-12-13",
   "runs": 25,
   "lifts": 10
+ },
+ "shiga-kogen-ichinose-family": {
+  "made": "2026-12-13",
+  "runs": 5,
+  "lifts": 4
  },
  "shiga-kogen-kumanoyu": {
   "made": "2026-12-13",
@@ -3108,6 +3128,11 @@
   "made": "2026-11-25",
   "runs": 111,
   "lifts": 14
+ },
+ "tateyama-sanroku": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 8
  },
  "telgart": {
   "made": "2026-12-13",

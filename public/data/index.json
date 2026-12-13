@@ -649,7 +649,7 @@
   "trails": 169,
   "lifts": 9,
   "zones": false,
-  "bytes": 798935,
+  "bytes": 904511,
   "checked": true,
   "ext": [
    3738,
@@ -1032,7 +1032,7 @@
   "trails": 20,
   "lifts": 6,
   "zones": true,
-  "bytes": 207804,
+  "bytes": 239213,
   "checked": false,
   "ext": [
    1540,
@@ -1795,7 +1795,7 @@
   "trails": 26,
   "lifts": 7,
   "zones": true,
-  "bytes": 273253,
+  "bytes": 318747,
   "checked": false,
   "ext": [
    2478,
@@ -2409,7 +2409,7 @@
   "trails": 42,
   "lifts": 8,
   "zones": false,
-  "bytes": 650260,
+  "bytes": 734546,
   "checked": false,
   "ext": [
    3598,
@@ -2430,7 +2430,7 @@
   "trails": 20,
   "lifts": 10,
   "zones": true,
-  "bytes": 238634,
+  "bytes": 279080,
   "checked": false,
   "ext": [
    1960,
@@ -4207,6 +4207,27 @@
   ]
  },
  {
+  "id": "furano",
+  "name": "\u5bcc\u826f\u91ce\u30b9\u30ad\u30fc\u5834, Furano ski resort, \u3075\u3089\u306e\u30b9\u30ad\u30fc\u5834",
+  "region": "Hokkaido Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 43.32432,
+  "lon": 142.31925,
+  "baseLat": 43.3439,
+  "baseLon": 142.36011,
+  "top": 1063,
+  "base": 235,
+  "trails": 28,
+  "lifts": 10,
+  "zones": true,
+  "bytes": 594625,
+  "checked": false,
+  "ext": [
+   4200,
+   3416
+  ]
+ },
+ {
   "id": "gala-alpinsenter",
   "name": "G\u00e5l\u00e5 Alpinsenter",
   "region": "Innlandet, Norway",
@@ -4604,7 +4625,7 @@
   "trails": 54,
   "lifts": 9,
   "zones": true,
-  "bytes": 474764,
+  "bytes": 526913,
   "checked": false,
   "ext": [
    3416,
@@ -4754,7 +4775,7 @@
   "trails": 28,
   "lifts": 22,
   "zones": true,
-  "bytes": 596825,
+  "bytes": 683143,
   "checked": false,
   "ext": [
    4452,
@@ -4989,7 +5010,7 @@
   "trails": 13,
   "lifts": 8,
   "zones": false,
-  "bytes": 160781,
+  "bytes": 193471,
   "checked": false,
   "ext": [
    1750,
@@ -6342,6 +6363,28 @@
   "ext": [
    3178,
    1778
+  ]
+ },
+ {
+  "id": "kvitfjell",
+  "name": "Kvitfjell",
+  "region": "Innlandet, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 61.46044,
+  "lon": 10.12924,
+  "baseLat": 61.4723,
+  "baseLon": 10.16728,
+  "top": 1040,
+  "base": 186,
+  "trails": 35,
+  "lifts": 14,
+  "zones": false,
+  "bytes": 1149092,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5110,
+   5180
   ]
  },
  {
@@ -8058,7 +8101,7 @@
   "trails": 22,
   "lifts": 6,
   "zones": false,
-  "bytes": 276385,
+  "bytes": 315782,
   "checked": false,
   "ext": [
    2268,
@@ -10079,7 +10122,7 @@
   "trails": 44,
   "lifts": 5,
   "zones": false,
-  "bytes": 282876,
+  "bytes": 322185,
   "checked": false,
   "ext": [
    2450,
@@ -10816,6 +10859,28 @@
   ]
  },
  {
+  "id": "rukatunturi-ruka",
+  "name": "Rukatunturi, Ruka",
+  "region": "Northern Ostrobothnia, Finland",
+  "tz": "Europe/Helsinki",
+  "lat": 66.16582,
+  "lon": 29.15138,
+  "baseLat": 66.17277,
+  "baseLon": 29.16129,
+  "top": 490,
+  "base": 316,
+  "trails": 38,
+  "lifts": 24,
+  "zones": true,
+  "bytes": 641387,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2590,
+   3038
+  ]
+ },
+ {
   "id": "saalbach",
   "name": "Saalbach Hinterglemm",
   "region": "Salzburg, Austria",
@@ -11340,11 +11405,32 @@
   "trails": 25,
   "lifts": 10,
   "zones": true,
-  "bytes": 235370,
+  "bytes": 274297,
   "checked": false,
   "ext": [
    2030,
    2142
+  ]
+ },
+ {
+  "id": "shiga-kogen-ichinose-family",
+  "name": "\u5fd7\u8cc0\u9ad8\u539f \u4e00\u306e\u702c\u30d5\u30a1\u30df\u30ea\u30fc\u30b9\u30ad\u30fc\u5834, Shiga Kogen Ichinose Family",
+  "region": "Nagano Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.73263,
+  "lon": 138.52228,
+  "baseLat": 36.73874,
+  "baseLon": 138.51357,
+  "top": 1952,
+  "base": 1626,
+  "trails": 5,
+  "lifts": 4,
+  "zones": false,
+  "bytes": 200164,
+  "checked": false,
+  "ext": [
+   2170,
+   1736
   ]
  },
  {
@@ -13245,6 +13331,27 @@
   ]
  },
  {
+  "id": "tateyama-sanroku",
+  "name": "\u7acb\u5c71\u5c71\u9e93\u30b9\u30ad\u30fc\u5834, Tateyama Sanroku",
+  "region": "Toyama Prefecture, Japan",
+  "tz": "Asia/Tokyo",
+  "lat": 36.56074,
+  "lon": 137.43447,
+  "baseLat": 36.57509,
+  "baseLon": 137.41694,
+  "top": 1177,
+  "base": 489,
+  "trails": 0,
+  "lifts": 8,
+  "zones": false,
+  "bytes": 298445,
+  "checked": false,
+  "ext": [
+   2604,
+   2730
+  ]
+ },
+ {
   "id": "telgart",
   "name": "Ski Telg\u00e1rt",
   "region": "Banska Bystrica, Slovakia",
@@ -14150,7 +14257,7 @@
   "trails": 25,
   "lifts": 6,
   "zones": false,
-  "bytes": 228881,
+  "bytes": 268002,
   "checked": false,
   "ext": [
    2296,
