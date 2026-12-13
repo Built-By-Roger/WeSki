@@ -299,6 +299,11 @@
   "runs": 26,
   "lifts": 7
  },
+ "borovets": {
+  "made": "2026-12-13",
+  "runs": 22,
+  "lifts": 14
+ },
  "boston-mills": {
   "made": "2026-11-25",
   "runs": 7,
@@ -429,6 +434,11 @@
   "runs": 20,
   "lifts": 10
  },
+ "bydalsfjallen": {
+  "made": "2026-12-13",
+  "runs": 44,
+  "lifts": 13
+ },
  "caberfae-peaks": {
   "made": "2026-12-13",
   "runs": 26,
@@ -528,6 +538,11 @@
   "made": "2026-12-13",
   "runs": 25,
   "lifts": 3
+ },
+ "chapelco": {
+  "made": "2026-12-13",
+  "runs": 24,
+  "lifts": 16
  },
  "cherry-peak": {
   "made": "2026-12-13",
@@ -654,6 +669,11 @@
   "runs": 235,
   "lifts": 34
  },
+ "destne-v-orlickych-horach": {
+  "made": "2026-12-13",
+  "runs": 6,
+  "lifts": 6
+ },
  "detroit-mountain": {
   "made": "2026-12-13",
   "runs": 16,
@@ -758,6 +778,11 @@
   "made": "2026-12-13",
   "runs": 29,
   "lifts": 3
+ },
+ "geilo-viken-5acf20": {
+  "made": "2026-12-13",
+  "runs": 14,
+  "lifts": 9
  },
  "geto-kogen": {
   "made": "2026-11-25",
@@ -968,6 +993,11 @@
   "made": "2026-12-13",
   "runs": 4,
   "lifts": 9
+ },
+ "kayseri-erciyes": {
+  "made": "2026-12-13",
+  "runs": 33,
+  "lifts": 16
  },
  "kelly-canyon": {
   "made": "2026-12-13",
@@ -1924,6 +1954,11 @@
   "runs": 5,
   "lifts": 8
  },
+ "skiareal-plesivec": {
+  "made": "2026-12-13",
+  "runs": 0,
+  "lifts": 6
+ },
  "skiarena-fackovske-sedlo": {
   "made": "2026-12-13",
   "runs": 3,
@@ -2043,6 +2078,11 @@
   "made": "2026-12-13",
   "runs": 23,
   "lifts": 4
+ },
+ "songhua-lake": {
+  "made": "2026-12-13",
+  "runs": 49,
+  "lifts": 15
  },
  "spirit-mountain": {
   "made": "2026-12-13",

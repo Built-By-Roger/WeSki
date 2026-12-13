@@ -784,6 +784,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "borovets": {
+   "country": "BG",
+   "checked": "2026-12-13"
+  },
   "boston-mills": {
    "country": "US",
    "phone": "800-875-4241",
@@ -926,6 +930,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "bydalsfjallen": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "caberfae-peaks": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1013,6 +1021,10 @@
   },
   "chantecler": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "chapelco": {
+   "country": "AR",
    "checked": "2026-12-13"
   },
   "cherry-peak": {
@@ -1140,6 +1152,10 @@
    "source": "https://www.deervalley.com/explore-the-mountain/safety-and-conduct",
    "checked": "2026-11-23"
   },
+  "destne-v-orlickych-horach": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "detroit-mountain": {
    "country": "US",
    "checked": "2026-12-13"
@@ -1230,6 +1246,10 @@
   },
   "garceau": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "geilo-viken-5acf20": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "geto-kogen": {
@@ -1439,6 +1459,10 @@
   },
   "karpacz-arena": {
    "country": "PL",
+   "checked": "2026-12-13"
+  },
+  "kayseri-erciyes": {
+   "country": "TR",
    "checked": "2026-12-13"
   },
   "kelly-canyon": {
@@ -2380,6 +2404,10 @@
    "country": "CZ",
    "checked": "2026-12-13"
   },
+  "skiareal-plesivec": {
+   "country": "CZ",
+   "checked": "2026-12-13"
+  },
   "skiarena-fackovske-sedlo": {
    "country": "SK",
    "checked": "2026-12-13"
@@ -2502,6 +2530,10 @@
   },
   "song-mountain": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "songhua-lake": {
+   "country": "CN",
    "checked": "2026-12-13"
   },
   "spirit-mountain": {

@@ -1267,6 +1267,28 @@
   ]
  },
  {
+  "id": "borovets",
+  "name": "Borovets",
+  "region": "Sofia, BG",
+  "tz": "Europe/Sofia",
+  "lat": 42.2075,
+  "lon": 23.57657,
+  "baseLat": 42.26629,
+  "baseLon": 23.60299,
+  "top": 2539,
+  "base": 1321,
+  "trails": 22,
+  "lifts": 14,
+  "zones": false,
+  "bytes": 1076230,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4270,
+   7602
+  ]
+ },
+ {
   "id": "boston-mills",
   "name": "Boston Mills",
   "region": "Ohio, USA",
@@ -1814,6 +1836,28 @@
   ]
  },
  {
+  "id": "bydalsfjallen",
+  "name": "Bydalsfj\u00e4llen",
+  "region": "Jamtland, Sweden",
+  "tz": "Europe/Stockholm",
+  "lat": 63.10695,
+  "lon": 13.75266,
+  "baseLat": 63.08572,
+  "baseLon": 13.77096,
+  "top": 1000,
+  "base": 584,
+  "trails": 44,
+  "lifts": 13,
+  "zones": true,
+  "bytes": 911995,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4690,
+   6314
+  ]
+ },
+ {
   "id": "caberfae-peaks",
   "name": "Caberfae Peaks",
   "region": "Michigan, USA",
@@ -2235,6 +2279,28 @@
   "ext": [
    1652,
    1834
+  ]
+ },
+ {
+  "id": "chapelco",
+  "name": "Chapelco",
+  "region": "Neuquen, Argentina",
+  "tz": "America/Argentina/Salta",
+  "lat": -40.22185,
+  "lon": -71.30037,
+  "baseLat": -40.19916,
+  "baseLon": -71.31948,
+  "top": 1973,
+  "base": 1259,
+  "trails": 24,
+  "lifts": 16,
+  "zones": false,
+  "bytes": 574774,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3864,
+   3794
   ]
  },
  {
@@ -2766,6 +2832,28 @@
   ]
  },
  {
+  "id": "destne-v-orlickych-horach",
+  "name": "De\u0161tn\u00e9 v Orlick\u00fdch hor\u00e1ch",
+  "region": "dolnoslaskie, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.29292,
+  "lon": 16.37163,
+  "baseLat": 50.29982,
+  "baseLon": 16.36102,
+  "top": 873,
+  "base": 653,
+  "trails": 6,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 227317,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2030,
+   1750
+  ]
+ },
+ {
   "id": "detroit-mountain",
   "name": "Detroit Mountain",
   "region": "Minnesota, USA",
@@ -3208,6 +3296,28 @@
   "ext": [
    2226,
    1694
+  ]
+ },
+ {
+  "id": "geilo-viken-5acf20",
+  "name": "Geilo",
+  "region": "Viken, Norway",
+  "tz": "Europe/Oslo",
+  "lat": 60.50689,
+  "lon": 8.21788,
+  "baseLat": 60.52117,
+  "baseLon": 8.19849,
+  "top": 1066,
+  "base": 782,
+  "trails": 14,
+  "lifts": 9,
+  "zones": true,
+  "bytes": 395470,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2576,
+   2604
   ]
  },
  {
@@ -4097,6 +4207,28 @@
   "ext": [
    2408,
    3248
+  ]
+ },
+ {
+  "id": "kayseri-erciyes",
+  "name": "Kayseri-Erciyes",
+  "region": "Kayseri, TR",
+  "tz": "Europe/Istanbul",
+  "lat": 38.53803,
+  "lon": 35.46395,
+  "baseLat": 38.59143,
+  "baseLon": 35.4639,
+  "top": 3342,
+  "base": 2088,
+  "trails": 33,
+  "lifts": 16,
+  "zones": false,
+  "bytes": 905924,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6888,
+   8260
   ]
  },
  {
@@ -8148,6 +8280,28 @@
   ]
  },
  {
+  "id": "skiareal-plesivec",
+  "name": "Skiare\u00e1l Ple\u0161ivec",
+  "region": "Karlovy Vary, Czechia",
+  "tz": "Europe/Prague",
+  "lat": 50.35692,
+  "lon": 12.84001,
+  "baseLat": 50.34686,
+  "baseLon": 12.82453,
+  "top": 1015,
+  "base": 710,
+  "trails": 0,
+  "lifts": 6,
+  "zones": false,
+  "bytes": 404320,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   2632,
+   3178
+  ]
+ },
+ {
   "id": "skiarena-fackovske-sedlo",
   "name": "Skiarena Fa\u010dkovsk\u00e9 sedlo",
   "region": "Trenciansky kraj, Slovakia",
@@ -8651,6 +8805,28 @@
   "ext": [
    1778,
    1722
+  ]
+ },
+ {
+  "id": "songhua-lake",
+  "name": "\u677e\u82b1\u6e56\u6ed1\u96ea\u573a, Songhua Lake",
+  "region": "Jilin, China",
+  "tz": "Asia/Shanghai",
+  "lat": 43.66049,
+  "lon": 126.62012,
+  "baseLat": 43.68437,
+  "baseLon": 126.60791,
+  "top": 910,
+  "base": 331,
+  "trails": 49,
+  "lifts": 15,
+  "zones": true,
+  "bytes": 556087,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   4200,
+   3710
   ]
  },
  {

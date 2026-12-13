@@ -1,0 +1,54 @@
+{
+ "id": "bydalsfjallen",
+ "name": "Bydalsfjällen",
+ "region": "Jamtland, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "way/1446694205",
+ "include_ways": [
+  71572118,
+  261276584,
+  261276585,
+  261277145,
+  261277419,
+  261278005,
+  261278412,
+  261278480,
+  261279099,
+  261279187,
+  261279642,
+  786596854,
+  1564419100
+ ],
+ "osm_bbox": [
+  13.7392,
+  63.0689,
+  13.8332,
+  63.1243
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0cdce6c13d9cd00975f851529f826e166a90ffe9",
+  "cc": "SE",
+  "runs": 52,
+  "lifts": 13,
+  "rated": 1.0,
+  "skimap": "2003",
+  "web": "https://www.bydalsfjallen.se/"
+ },
+ "area_name": "Bydalsfjällen",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Falkfångarliften"
+ ],
+ "isolated_notes": {
+  "Falkfångarliften": "rule: not joined to the rest of the lifts on the map"
+ }
+}
