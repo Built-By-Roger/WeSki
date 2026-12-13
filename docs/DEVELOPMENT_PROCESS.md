@@ -138,32 +138,31 @@ On since 2026-12-13 (GitHub → Settings → Branches → the rule for `main`, #
 - Admins can still override in an emergency. A new job in `checks.yml` must be added to the rule by hand, and a renamed
   one replaced there, or every pull request waits for a check that never comes.
 
-**The `production` environment (#324).** The secrets that can change the live site or sign the apps belong in GitHub →
+**The `production` environment (#324).** The secrets that can change the live site or sign the apps are in GitHub →
 Settings → Environments → `production`, which only gives them to runs on `main`. A job that needs one must say
 `environment: production` (`tests/deploy-config.test.js` checks this). They are: `CLOUDFLARE_API_TOKEN`,
 `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`,
-`PLAY_SERVICE_ACCOUNT_JSON`, `IOS_CERTIFICATE_BASE64`, `IOS_CERTIFICATE_PASSWORD`, `IOS_PROFILE_BASE64`,
-`ASC_API_KEY_BASE64`, `STUDIO_GITHUB_TOKEN`, `SECRETS_ADMIN_TOKEN` and `USAGE_SECRET`. While one of them is still a
-repository secret (Settings → Secrets and variables → Actions), the jobs keep working with that copy, but any branch can
-read it. To move one:
+`IOS_CERTIFICATE_BASE64`, `IOS_CERTIFICATE_PASSWORD`, `IOS_PROFILE_BASE64`, `ASC_API_KEY_BASE64`, `STUDIO_GITHUB_TOKEN`
+and `USAGE_SECRET`; `PLAY_SERVICE_ACCOUNT_JSON` joins them once it exists. They were moved there on 2026-12-13 and the
+repository copies deleted.
 
-1. Add it to the environment, then check that its name is listed there (`gh secret list --env production`). A green run
-   proves nothing yet: a job quietly uses the repository copy when the environment has none.
-2. Delete the repository copy, then watch the next run on `main` that uses it.
+- Add or replace one there, never as a repository secret (Settings → Secrets and variables → Actions): any branch can
+  read those, and a job quietly uses one when the environment has none.
+- Two also have a copy on the live Worker in Cloudflare. `USAGE_SECRET` must be the same in both places
+  (`docs/USAGE_ALERTS.md`); `STUDIO_GITHUB_TOKEN` may differ, but both must work (`docs/MAP_STUDIO.md`).
+- `SECRETS_ADMIN_TOKEN` is only added for the workflow "Android upload key (one time)". Delete it afterwards, and the token
+  itself on GitHub.
+- **Never delete the four `ANDROID_...` secrets.** The upload key was made inside GitHub and never shown, so there may be
+  no other copy.
 
-The workflow "Copy secrets to production (one time)" does step 1 for eleven of them without showing a value (not for
-`SECRETS_ADMIN_TOKEN`, which it uses, and `PLAY_SERVICE_ACCOUNT_JSON`, which does not exist yet). It needs
-`SECRETS_ADMIN_TOKEN` with "Environments: Read and write", and deletes nothing. After it is green, and before deleting a
-repository copy, start **new** runs on `main` and check:
+A green run does not prove every secret. After replacing one, check:
 
-- Deploy and "iPhone beta": every job is green.
-- "Android beta": the download contains `SkiWithMe-play.aab`, and `keytool -printcert -jarfile SkiWithMe-play.aab` shows the
-  fingerprint printed by the run that made the key. Without the key the workflow skips the file and stays green.
-- "Usage alerts": the report has the Worker's own count (a wrong `USAGE_SECRET` only leaves it out).
-- The Map Studio: a Save opens its pull request (a missing `STUDIO_GITHUB_TOKEN` does not turn the run red).
-
-**Delete the four `ANDROID_...` copies last.** The upload key was made inside GitHub and never shown, so they may be the only
-other copy. At the very end delete `SECRETS_ADMIN_TOKEN` in both places, and the token itself on GitHub.
+- "Android beta": the download has `SkiWithMe-play.aab` (without the key it skips the file and stays green), and
+  `keytool -printcert -jarfile SkiWithMe-play.aab` shows the upload key's public SHA-256 fingerprint:
+  `C7:D5:48:A5:A4:E2:BC:E6:62:B7:F9:2E:BD:D2:75:8C:BA:F0:2B:6C:71:A7:37:E7:26:84:47:AA:6B:DC:2C:5F`
+- "Usage alerts": the report has the Worker's own count.
+- The Map Studio: a Save opens its pull request and the checks start on it. "Run the checks" is not enough: it stays green
+  without `STUDIO_GITHUB_TOKEN`.
 
 `CLOUDFLARE_R2_READ_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` stay repository secrets, because pull-request checks need them.
 
