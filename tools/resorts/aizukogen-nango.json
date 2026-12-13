@@ -1,0 +1,38 @@
+{
+ "id": "aizukogen-nango",
+ "name": "南郷スキー場, Aizukogen Nango",
+ "region": "Fukushima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1144295326",
+ "include_ways": [
+  1144295327,
+  1144295328,
+  1144295329
+ ],
+ "osm_bbox": [
+  139.5414,
+  37.2513,
+  139.5738,
+  37.2697
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "2dfb43932edeee1f9cf6099a516152d9fe397681",
+  "cc": "JP",
+  "runs": 12,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1409",
+  "web": "https://www.nango-ski.com/"
+ },
+ "area_name": "南郷スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

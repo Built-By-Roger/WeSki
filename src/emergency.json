@@ -666,6 +666,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "aizukogen-nango": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "al-skisenter": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -1155,6 +1159,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "bukowina": {
+   "country": "UA",
+   "checked": "2026-12-13"
+  },
   "burke": {
    "country": "US",
    "phone": "802-626-7377",
@@ -1266,6 +1274,14 @@
    "checked": "2026-12-13"
   },
   "cerro-bayo": {
+   "country": "AR",
+   "checked": "2026-12-13"
+  },
+  "cerro-castor": {
+   "country": "AR",
+   "checked": "2026-12-13"
+  },
+  "cerro-catedral": {
    "country": "AR",
    "checked": "2026-12-13"
   },
@@ -1558,6 +1574,10 @@
    "country": "CA",
    "checked": "2026-12-13"
   },
+  "gautefall-skisenter": {
+   "country": "NO",
+   "checked": "2026-12-13"
+  },
   "geilo-viken-5acf20": {
    "country": "NO",
    "checked": "2026-12-13"
@@ -1572,6 +1592,10 @@
   },
   "glen-eden": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "glencoe-mountain": {
+   "country": "GB",
    "checked": "2026-12-13"
   },
   "gore-mountain": {
@@ -1713,6 +1737,10 @@
   },
   "hintertuxer-gletscher": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "hochficht-bohmerwald": {
+   "country": "CZ",
    "checked": "2026-12-13"
   },
   "hochzillertal-hochfugen": {
@@ -1948,6 +1976,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "kittelfjall": {
+   "country": "SE",
+   "checked": "2026-12-13"
+  },
   "kitzski": {
    "country": "AT",
    "checked": "2026-11-24"
@@ -2054,6 +2086,10 @@
   },
   "le-valinouet": {
    "country": "CA",
+   "checked": "2026-12-13"
+  },
+  "lecht-2090": {
+   "country": "GB",
    "checked": "2026-12-13"
   },
   "les-7-laux": {
@@ -2252,6 +2288,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "minami-furano": {
+   "country": "JP",
+   "checked": "2026-12-13"
+  },
   "misery-mountain-hill": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -2383,6 +2423,10 @@
   },
   "mount-gull": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "mount-hutt": {
+   "country": "NZ",
    "checked": "2026-12-13"
   },
   "mount-kato": {
@@ -2536,6 +2580,10 @@
   },
   "myoko-suginohara": {
    "country": "JP",
+   "checked": "2026-12-13"
+  },
+  "myrkdalen": {
+   "country": "NO",
    "checked": "2026-12-13"
   },
   "mystery-mountain-winter-park": {
@@ -2800,6 +2848,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "porters": {
+   "country": "NZ",
+   "checked": "2026-12-13"
+  },
   "portillo": {
    "country": "CL",
    "checked": "2026-12-13"
@@ -2896,6 +2948,10 @@
    "country": "CN",
    "checked": "2026-12-13"
   },
+  "resort-hebei-aad9d1": {
+   "country": "CN",
+   "checked": "2026-12-13"
+  },
   "resort-murmansk": {
    "country": "RU",
    "checked": "2026-12-13"
@@ -2914,6 +2970,10 @@
   },
   "riksgransen": {
    "country": "NO",
+   "checked": "2026-12-13"
+  },
+  "romme-alpin": {
+   "country": "SE",
    "checked": "2026-12-13"
   },
   "rosa-khutor": {
@@ -3071,6 +3131,10 @@
   },
   "showdown": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "shymbulak": {
+   "country": "KZ",
    "checked": "2026-12-13"
   },
   "sierra-at-tahoe": {
@@ -3254,6 +3318,10 @@
    "source": "https://www.solitudemountain.com/mountain-and-village/mountain-information/mountain-safety",
    "checked": "2026-11-23"
   },
+  "solnechnaya-dolina-sunny-valley": {
+   "country": "RU",
+   "checked": "2026-12-13"
+  },
   "sommet-edelweiss": {
    "country": "CA",
    "checked": "2026-12-13"
@@ -3310,6 +3378,10 @@
   "stevens-pass": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "storlien": {
+   "country": "SE",
+   "checked": "2026-12-13"
   },
   "stoten-i-salen": {
    "country": "SE",
@@ -3417,6 +3489,10 @@
   },
   "swiss-valley-lodge": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "szczyrk-mountain": {
+   "country": "PL",
    "checked": "2026-12-13"
   },
   "tahko": {
@@ -3642,6 +3718,10 @@
    "label": "Wachusett Ski Patrol",
    "source": "https://www.wachusett.com/wp-content/uploads/2025/09/Coordinator-Manual.pdf",
    "checked": "2026-11-23"
+  },
+  "washigatake": {
+   "country": "JP",
+   "checked": "2026-12-13"
   },
   "waterville-valley": {
    "country": "US",

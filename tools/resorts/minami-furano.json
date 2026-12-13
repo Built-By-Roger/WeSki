@@ -1,0 +1,37 @@
+{
+ "id": "minami-furano",
+ "name": "国設南ふらのスキー場, Minami Furano",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/934298187",
+ "include_ways": [
+  666811008,
+  666811010
+ ],
+ "osm_bbox": [
+  142.5397,
+  43.1498,
+  142.5622,
+  43.1638
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "2906d68988ad74042a126bc1e7ef3bd45c104bc2",
+  "cc": "JP",
+  "runs": 16,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "1245",
+  "web": "https://www.town.minamifurano.hokkaido.jp/all-facility/minamifuranoski/"
+ },
+ "area_name": "国設南ふらのスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

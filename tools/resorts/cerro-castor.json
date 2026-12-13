@@ -1,0 +1,46 @@
+{
+ "id": "cerro-castor",
+ "name": "Cerro Castor",
+ "region": "Tierra del Fuego, Argentina",
+ "tz": "America/Argentina/Ushuaia",
+ "auto": true,
+ "area_osm": "way/934046989",
+ "include_ways": [
+  222220883,
+  222222227,
+  222222228,
+  222222470,
+  222222471,
+  222223218,
+  222223440,
+  222583374,
+  222583375,
+  222583376,
+  227602313
+ ],
+ "osm_bbox": [
+  -68.0254,
+  -54.7277,
+  -67.9653,
+  -54.7022
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "3a2bcbac8ee8206b1fe28fcff0620e624bc18189",
+  "cc": "AR",
+  "runs": 45,
+  "lifts": 11,
+  "rated": 0.756,
+  "skimap": "1125",
+  "web": "https://www.cerrocastor.com/"
+ },
+ "area_name": "Cerro Castor",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

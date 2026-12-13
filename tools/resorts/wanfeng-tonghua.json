@@ -1,0 +1,51 @@
+{
+ "id": "wanfeng-tonghua",
+ "name": "万峰通化滑雪度假区, Wanfeng Tonghua",
+ "region": "Jilin, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/1097096892",
+ "include_ways": [
+  1206831858,
+  1206831874,
+  1206831875,
+  1206831876,
+  1206831877,
+  1206831878,
+  1206831879,
+  1206831880,
+  1206831881
+ ],
+ "osm_bbox": [
+  125.9326,
+  41.6326,
+  125.9677,
+  41.6633
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ec66fe3530b0deae2b35369484136524601ec775",
+  "cc": "CN",
+  "runs": 28,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "15794",
+  "web": "http://www.wanfengtonghuaski.com/"
+ },
+ "area_name": "万峰通化滑雪度假区",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "E索"
+ ],
+ "isolated_notes": {
+  "E索": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): E索"
+}
