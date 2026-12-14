@@ -15972,11 +15972,11 @@
   "baseLon": -119.87644,
   "top": 2915,
   "base": 2419,
-  "trails": 70,
+  "trails": 75,
   "lifts": 8,
   "zones": true,
-  "bytes": 514550,
-  "checked": false,
+  "bytes": 525200,
+  "checked": true,
   "ext": [
    3136,
    2940
