@@ -1425,4 +1425,8 @@ export default {
   1923: "Umbrella",
   1924: "Treasure chest",
   1925: "Snowflake kite",
+  1926: "Reset",
+  1927: "Reset your rider?",
+  1928: "Everything goes back to the starting look: costume, hat, colors and all.",
+  1929: "No goggles",
 };

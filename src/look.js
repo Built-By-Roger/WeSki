@@ -18,7 +18,7 @@ export const HAIRS = [['none', 'None'], ['short', 'Short'], ['pony', 'Ponytail']
 // to the group, so reordering would change what friends see. An older app ignores these keys (a normal rider).
 export const OUTFITS = [['none', 'None'], ['banana', 'Banana'], ['penguin', 'Penguin'], ['dino', 'Dinosaur'], ['duck', 'Duck'], ['alien', 'Alien'], ['pizza', 'Pizza slice'], ['yeti', 'Yeti'], ['polarbear', 'Polar bear'], ['snowman', 'Snowman'], ['fries', 'French fries'], ['gingerbread', 'Gingerbread rider'], ['cocoa', 'Hot cocoa mug'], ['shark', 'Shark'], ['narwhal', 'Narwhal'], ['reindeer', 'Reindeer'], ['hotdog', 'Hot dog'], ['taco', 'Taco'], ['robot', 'Robot'], ['astronaut', 'Astronaut'], ['bee', 'Bumblebee'], ['octopus', 'Octopus'], ['pineapple', 'Pineapple']];
 export const TOPPERS = [['none', 'None'], ['viking', 'Viking horns'], ['antlers', 'Reindeer antlers'], ['unicorn', 'Unicorn horn'], ['propeller', 'Propeller beanie'], ['crown', 'Crown'], ['cone', 'Traffic cone'], ['bunny', 'Bunny ears'], ['disco', 'Disco ball'], ['chef', "Chef's hat"], ['tophat', 'Top hat'], ['party', 'Party hat'], ['sharkfin', 'Shark fin'], ['icecream', 'Ice cream cone'], ['halo', 'Halo'], ['mohawk', 'Mohawk crest'], ['pirate', 'Pirate hat'], ['wizard', 'Wizard hat'], ['cowboy', 'Cowboy hat'], ['tiara', 'Snowflake tiara'], ['earmuffs', 'Giant earmuffs'], ['cake', 'Birthday cake'], ['snowbuddy', 'Snowman buddy'], ['marshmallow', 'Marshmallow']];
-export const EYES = [['none', 'Goggles'], ['googly', 'Googly eyes'], ['crab', 'Crab eyes'], ['heart', 'Heart goggles'], ['cyclops', 'Cyclops goggle'], ['stargoggles', 'Star goggles'], ['icicles', 'Icicle beard'], ['moustache', 'Curly moustache'], ['sunglasses', 'Giant sunglasses'], ['spiral', 'Spiral goggles'], ['visor', 'Robot visor'], ['monocle', 'Monocle'], ['snorkel', 'Snorkel mask']];
+export const EYES = [['none', 'Goggles'], ['googly', 'Googly eyes'], ['crab', 'Crab eyes'], ['heart', 'Heart goggles'], ['cyclops', 'Cyclops goggle'], ['stargoggles', 'Star goggles'], ['icicles', 'Icicle beard'], ['moustache', 'Curly moustache'], ['sunglasses', 'Giant sunglasses'], ['spiral', 'Spiral goggles'], ['visor', 'Robot visor'], ['monocle', 'Monocle'], ['snorkel', 'Snorkel mask'], ['bare', 'No goggles']];
 export const BACKS = [['none', 'None'], ['cape', 'Cape'], ['jetpack', 'Jetpack'], ['wings', 'Wings'], ['shell', 'Turtle shell'], ['dinotail', 'Dinosaur tail'], ['fish', 'Fish in the backpack'], ['balloon', 'Balloon'], ['snowpack', 'Snowman buddy backpack'], ['umbrella', 'Umbrella'], ['chest', 'Treasure chest'], ['kite', 'Snowflake kite']];
 const FUN = ['outfit', 'topper', 'eyes', 'back'];
 
@@ -65,8 +65,11 @@ export function lookColors(L, jacket) {
   };
 }
 
+/** Choices in the fun lists that are part of the basic rider, free for everyone: going without goggles. */
+export const isBasic = (k, i) => k === 'eyes' && EYES[i]?.[0] === 'bare';
+
 /** Whether a look wears any fun item (costume, headgear, eyes or back item). */
-export const hasFun = (L) => FUN.some((k) => L[k] > 0);
+export const hasFun = (L) => FUN.some((k) => L[k] > 0 && !isBasic(k, L[k]));
 
 /**
  * Who may show fun items (#477, owner 2026-12-14): a pass holder always; without a pass only while in a group.
@@ -78,6 +81,6 @@ export const funUnlocked = ({ pass = false, inGroup = false } = {}) => pass || i
 export function shownLook(L, access) {
   if (funUnlocked(access) || !hasFun(L)) return L;
   const out = { ...L };
-  for (const k of FUN) out[k] = 0;
+  for (const k of FUN) if (!isBasic(k, out[k])) out[k] = 0;
   return out;
 }

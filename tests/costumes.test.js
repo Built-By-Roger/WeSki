@@ -1,14 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
 import { FUN_PARTS, pieceGeometry, funHides, ownHead, suitLimbs } from '../src/costumes.js';
-import { OUTFITS, TOPPERS, EYES, BACKS, parseLook, lookString, lookColors } from '../src/look.js';
+import { OUTFITS, TOPPERS, EYES, BACKS, parseLook, lookString, lookColors, hasFun, shownLook } from '../src/look.js';
 import { makeAvatar } from '../src/models.js';
 
 const ITEMS = [...OUTFITS, ...TOPPERS, ...EYES, ...BACKS].map(([k]) => k).filter((k) => k !== 'none');
 
 describe('costumes (#477)', () => {
   it('every item in Customize has its parts, and every part list is in Customize', () => {
-    for (const k of ITEMS) expect(FUN_PARTS[k]?.length, k).toBeGreaterThan(0);
+    for (const k of ITEMS.filter((x) => x !== 'bare')) expect(FUN_PARTS[k]?.length, k).toBeGreaterThan(0);   // no goggles: nothing added
     for (const k of Object.keys(FUN_PARTS)) expect(ITEMS, k).toContain(k);
   });
   it('every piece builds to finite shapes', () => {
@@ -56,6 +56,15 @@ describe('a costume is its own body (#477)', () => {
       const skin = hasColour(av.userData.body, skinOf(who));
       expect(skin, `${who} ${key}: rider's face ${ownHead(key) ? 'pokes through' : 'should show'}`).toBe(!ownHead(key));
     }
+  });
+  it('no goggles is free for everyone: it shows the rider’s eyes without goggles, also without a pass', () => {
+    const bare = EYES.findIndex((e) => e[0] === 'bare'), L = { ...parseLook('boy-ski'), eyes: bare };
+    expect(bare).toBe(EYES.length - 1);                                  // new items go at the end of the lists
+    expect(hasFun(L)).toBe(false);
+    expect(shownLook(L, { pass: false, inGroup: false }).eyes).toBe(bare);
+    const hides = funHides(L, { eyes: 'bare' });
+    expect(hides.has('goggles') && hides.has('strap')).toBe(true);
+    expect(() => makeAvatar(lookString(L), '#0a84ff')).not.toThrow();
   });
   it('only the French fries and the cocoa mug show the rider’s face', () => {
     expect(OUTFITS.slice(1).map(([k]) => k).filter((k) => !ownHead(k))).toEqual(['fries', 'cocoa']);

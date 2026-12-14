@@ -918,4 +918,8 @@ export default {
   1923: "Paraguas",
   1924: "Cofre del tesoro",
   1925: "Cometa de copo de nieve",
+  1926: "Restablecer",
+  1927: "¿Restablecer tu esquiador?",
+  1928: "Todo vuelve al aspecto inicial: disfraz, gorro, colores y todo lo demás.",
+  1929: "Sin gafas",
 };

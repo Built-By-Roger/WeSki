@@ -126,7 +126,10 @@ export function makeAvatar(avatar, color, pose = 'stand') {
     parts.push(part(box(0.33, 0.13, 0.08), 0x15181f, 0, 1.63, 0.31));
     parts.push(part(box(0.29, 0.09, 0.03), C.lens, 0, 1.63, 0.355));
   }
-  if (!hides.has('face')) parts.push(part(new THREE.CylinderGeometry(0.212, 0.212, 0.05, 12, 1, true), 0x15181f, 0, 1.63, 0.13));
+  if (!hides.has('face') && !hides.has('strap')) parts.push(part(new THREE.CylinderGeometry(0.212, 0.212, 0.05, 12, 1, true), 0x15181f, 0, 1.63, 0.13));
+  if (fun.eyes === 'bare' && !hides.has('face')) {     // no goggles: two dark eyes on the face
+    for (const x of [-0.065, 0.065]) parts.push(part(new THREE.IcosahedronGeometry(0.03, 1), 0x15181f, x, 1.565, 0.315));
+  }
   if (sit) for (let i = headFrom; i < parts.length; i++) parts[i].translate(0, 0.02, -0.05);   // head over the upright back
   const { arm: armFun, suit } = funPieces(fun, jacket, sit, parts, girl, packOn, limbs && sleeve);
   // A costume's own face can sit further back than a rider's (the hot dog's sausage): the goggles go onto it instead

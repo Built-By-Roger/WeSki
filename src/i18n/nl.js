@@ -918,4 +918,8 @@ export default {
   1923: "Paraplu",
   1924: "Schatkist",
   1925: "Sneeuwvlokvlieger",
+  1926: "Herstellen",
+  1927: "Je rijder herstellen?",
+  1928: "Alles gaat terug naar het begin: kostuum, muts, kleuren en de rest.",
+  1929: "Geen skibril",
 };

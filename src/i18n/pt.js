@@ -918,4 +918,8 @@ export default {
   1923: "Guarda-chuva",
   1924: "Baú do tesouro",
   1925: "Pipa de floco de neve",
+  1926: "Repor",
+  1927: "Repor o seu esquiador?",
+  1928: "Tudo volta ao visual inicial: fantasia, chapéu, cores e o resto.",
+  1929: "Sem óculos",
 };

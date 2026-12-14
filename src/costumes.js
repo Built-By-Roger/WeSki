@@ -1016,6 +1016,7 @@ export function funHides(L, keys) {
   }
   if (L.back > 0 && !packMounted(keys.back)) add(REPLACES.back);
   for (const k of [keys.topper, keys.eyes]) add(REPLACES[k]);
+  if (keys.eyes === 'bare') add(['goggles', 'strap']);   // no goggles: the rider's own eyes
   return out;
 }
 

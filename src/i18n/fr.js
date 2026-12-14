@@ -918,4 +918,8 @@ export default {
   1923: "Parapluie",
   1924: "Coffre au trésor",
   1925: "Cerf-volant flocon",
+  1926: "Réinitialiser",
+  1927: "Réinitialiser votre skieur ?",
+  1928: "Tout revient à l’apparence de départ : costume, chapeau, couleurs et le reste.",
+  1929: "Sans masque",
 };

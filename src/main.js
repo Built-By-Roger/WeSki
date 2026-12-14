@@ -37,7 +37,7 @@ import { loadWeather, describeCode, hourIndex, skiNotes } from './weather.js';
 import { COMING_SOON } from './resorts.js';
 import { Clouds } from './clouds.js';
 import { dragPanel, dragStops } from './drag.js';
-import { parseLook, lookString, shownLook, funUnlocked, hasFun, SKIN, HAIR_COLORS, LENS, HAT_COLORS, PANTS, GEAR, HEADS, HAIRS, OUTFITS, TOPPERS, EYES, BACKS } from './look.js';
+import { parseLook, lookString, shownLook, funUnlocked, hasFun, isBasic, SKIN, HAIR_COLORS, LENS, HAT_COLORS, PANTS, GEAR, HEADS, HAIRS, OUTFITS, TOPPERS, EYES, BACKS } from './look.js';
 import { t, getLang, setLang, initialLang, watchPage, onLangChange, LANGS } from './i18n.js';
 import { localizePlaces } from './mountainnames.js';
 import { watchUpdates } from './update.js';
@@ -2316,7 +2316,7 @@ function profileFields() {
     <label class="lbl">Your rider</label>
     <div class="rider-stage"><div id="av-preview" class="av-preview" title="Tap to wave"></div>
       <button class="btn outline sm" data-act="open-sheet" data-s="customize">Customize</button></div>
-    <label class="lbl">Jacket color</label><div class="swatches">${PALETTE.map((c) => `<button data-act="color" data-v="${c}" class="${p.color === c ? 'on' : ''}" style="background:${c}" aria-label="color"></button>`).join('')}</div>`;
+`;
 }
 
 const sw = (k, list, cur, jacket) => `<div class="swatches">${list.map((c, i) => `<button data-act="look" data-k="${k}" data-v="${i}" class="${cur === i ? 'on' : ''} ${c === 'match' ? 'match' : ''}" style="background:${c === 'match' ? esc(jacket) : c}" aria-label="${k} ${i}">${c === 'match' ? '=' : ''}</button>`).join('')}</div>`;
@@ -2329,7 +2329,7 @@ function funPanel(k, L, color) {
   const note = open ? (S.group ? 'Everyone in your group sees your costume.' : 'With your pass, your costume shows everywhere.')
     : 'Costumes show while you are in a group. With a pass you can wear them any time, also skiing on your own.';
   const tiles = FUN_LISTS[k].map(([, n], i) => {
-    const lockedItem = !open && i > 0;
+    const lockedItem = !open && i > 0 && !isBasic(k, i);
     return `<button data-act="${lockedItem ? 'fun-locked' : 'look'}" data-k="${esc(k)}" data-v="${i}" class="${L[k] === i ? 'on' : ''}${lockedItem ? ' locked' : ''}">${riderPic(lookString({ ...L, [k]: i }), color, 72)}<span>${esc(n)}</span>${lockedItem ? `<i class="lock">${ICON.lock}</i>` : ''}</button>`;
   }).join('');
   return `<div class="card"><p class="sub" style="margin-top:0">${note}</p>${!open && hasFun(L) ? `<p class="sub">${t('Your costume is saved and comes back in a group.')}</p>` : ''}<div class="avatars chars fun" data-keep-x="fun-${esc(k)}">${tiles}</div></div>`;
@@ -2337,7 +2337,7 @@ function funPanel(k, L, color) {
 function sheetCustomize() {
   const p = S.profile, L = parseLook(p.avatar), tab = S.custTab || 'rider';
   const tabs = `<div class="seg cust-tabs">${CUST_TABS.map(([k, n]) => `<button data-act="cust-tab" data-v="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
-  const stage = `<div class="rider-stage big"><div id="av-preview" class="av-preview" title="Tap to wave"></div><p class="sub">Drag your rider to turn them round, tap to wave. Your group sees this look on the map.</p></div>`;
+  const stage = `<div class="rider-stage big"><button class="btn sm alt reset-look" data-act="look-reset">${ICON.refresh} ${t('Reset')}</button><div id="av-preview" class="av-preview" title="Tap to wave"></div><p class="sub">Drag your rider to turn them round, tap to wave. Your group sees this look on the map.</p></div>`;
   // the build (body shape) sits with the costumes: both change the rider's shape
   const build = `<div class="card"><h3>Build</h3><div class="seg"><button data-act="look" data-k="who" data-v="boy" class="${L.who === 'boy' ? 'on' : ''}">Square jacket</button><button data-act="look" data-k="who" data-v="girl" class="${L.who === 'girl' ? 'on' : ''}">Fitted jacket</button></div></div>`;
   if (tab !== 'rider') return ['Customize rider', `${stage}${tabs}${funPanel(tab, L, p.color)}${tab === 'outfit' ? build : ''}<button class="btn" data-act="tab" data-tab="group">Done</button>`];
@@ -3597,6 +3597,11 @@ async function onClick(e) {
     case 'color': saveProfile({ color: d.v }); break;
     case 'look': setLook(d.k, d.v); break;
     case 'cust-tab': S.custTab = d.v; renderSheet(); break;
+    case 'look-reset':
+      showModal(`<div class="modal-box"><h2>${t('Reset your rider?')}</h2><p>${t('Everything goes back to the starting look: costume, hat, colors and all.')}</p>
+        <button class="btn" data-act="look-reset-go">${t('Reset')}</button><button class="btn alt" data-act="modal-cancel">${t('Cancel')}</button></div>`);
+      break;
+    case 'look-reset-go': hideModal(); saveProfile({ avatar: 'boy-ski', color: PALETTE[5] }); break;
     case 'fun-locked': upsell('costume'); break;
     case 'signin-start': {
       const email = ($('#f-email').value || '').trim();

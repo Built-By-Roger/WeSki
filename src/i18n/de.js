@@ -918,4 +918,8 @@ export default {
   1923: "Regenschirm",
   1924: "Schatztruhe",
   1925: "Schneeflocken-Drachen",
+  1926: "Zurücksetzen",
+  1927: "Fahrer zurücksetzen?",
+  1928: "Alles kehrt zum Startaussehen zurück: Kostüm, Hut, Farben und alles andere.",
+  1929: "Keine Skibrille",
 };

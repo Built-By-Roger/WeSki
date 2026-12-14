@@ -918,4 +918,8 @@ export default {
   1923: "Ombrello",
   1924: "Forziere",
   1925: "Aquilone a fiocco di neve",
+  1926: "Ripristina",
+  1927: "Ripristinare il tuo sciatore?",
+  1928: "Tutto torna all’aspetto iniziale: costume, cappello, colori e tutto il resto.",
+  1929: "Senza maschera",
 };

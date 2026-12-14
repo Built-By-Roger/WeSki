@@ -1199,3 +1199,8 @@ body:not(.flying) #fabs button { pointer-events: auto; }
 .back-x::after { content: ''; position: absolute; inset: -6px; }
 :root[data-theme="light"] .back-x { color: var(--ink); background: #e7edf3; }
 #sheet.has-back .sheet-head h2 { padding-left: 50px; }
+
+/* reset the look to the starting rider: a small button in the corner of the preview */
+.rider-stage { position: relative; }
+.rider-stage .reset-look { position: absolute; top: 8px; right: 8px; z-index: 1; padding: 6px 10px; font-size: 13px; }
+.rider-stage .reset-look svg { width: 15px; height: 15px; vertical-align: -3px; }
