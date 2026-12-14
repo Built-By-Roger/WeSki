@@ -66,10 +66,10 @@ export function makeAvatar(avatar, color, pose = 'stand') {
   }
   // left arm with glove (the right arm is separate, below)
   if (sit) {                             // hand resting on the thigh
-    parts.push(part(box(0.14, 0.5, 0.15), sleeve, 0.33, 1.1, 0.14, -0.35));
+    if (!hides.has('sleeves')) parts.push(part(box(0.14, 0.5, 0.15), sleeve, 0.33, 1.1, 0.14, -0.35));
     parts.push(part(box(0.15, 0.13, 0.16), glove, 0.31, 0.95, 0.32, -0.35));
   } else {
-    parts.push(part(box(0.14, 0.5, 0.15), sleeve, 0.37, 1.08, 0.15, -0.7));
+    if (!hides.has('sleeves')) parts.push(part(box(0.14, 0.5, 0.15), sleeve, 0.37, 1.08, 0.15, -0.7));
     parts.push(part(box(0.15, 0.13, 0.16), glove, 0.37, 0.88, 0.36, -0.7));
   }
   const headFrom = parts.length;
@@ -167,7 +167,8 @@ export function makeAvatar(avatar, color, pose = 'stand') {
   if (sit && !board) parts.push(part(box(0.03, 0.95, 0.03), 0x30343c, 0.42, 0.75, 0.3, 0.5));
   const body = new THREE.Mesh(mergeGeometries(parts), vcMat());
   // right arm: a separate piece pivoting at the shoulder, so it can wave
-  const armParts = [part(box(0.14, 0.5, 0.15), sleeve, 0, -0.24, 0), part(box(0.15, 0.13, 0.16), glove, 0, -0.5, 0), ...armFun];
+  const armParts = [part(box(0.15, 0.13, 0.16), glove, 0, -0.5, 0), ...armFun];
+  if (!hides.has('sleeves')) armParts.push(part(box(0.14, 0.5, 0.15), sleeve, 0, -0.24, 0));
   if (!board && !sit) armParts.push(part(box(0.03, 0.95, 0.03), 0x30343c, 0, -0.5, -0.33, 1.3));
   const arm = new THREE.Mesh(mergeGeometries(armParts), vcMat());
   const shoulder = new THREE.Group();

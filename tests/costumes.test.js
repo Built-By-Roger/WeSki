@@ -25,6 +25,11 @@ describe('costumes (#477)', () => {
     const back = (key) => funHides(parseLook('boy-ski~y' + BACKS.findIndex((b) => b[0] === key).toString(36)), { back: key });
     for (const key of ['balloon', 'umbrella', 'kite']) expect(back(key).has('pack')).toBe(false);
     for (const key of ['shell', 'jetpack', 'chest']) expect(back(key).has('pack')).toBe(true);
+    // the alien's goggles and the astronaut's visor are their own (no ski goggles on top); the snowman's arms are twigs
+    const suit = (key) => funHides({ ...parseLook('boy-ski'), outfit: OUTFITS.findIndex((o) => o[0] === key) }, { outfit: key });
+    for (const key of ['alien', 'astronaut']) expect(suit(key).has('goggles'), key).toBe(true);
+    expect(suit('penguin').has('goggles')).toBe(false);
+    expect(suit('snowman').has('sleeves')).toBe(true);
   });
   it('every rider, standing and seated, builds with every item', () => {
     for (const who of ['boy-ski', 'girl-board']) for (const [key, list] of [['outfit', OUTFITS], ['topper', TOPPERS], ['eyes', EYES], ['back', BACKS]])
