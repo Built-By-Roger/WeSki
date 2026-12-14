@@ -1129,6 +1129,28 @@
   ]
  },
  {
+  "id": "aramon-cerler",
+  "name": "Aram\u00f3n Cerler",
+  "region": "Huesca, Spain",
+  "tz": "Europe/Madrid",
+  "lat": 42.54403,
+  "lon": 0.55591,
+  "baseLat": 42.60295,
+  "baseLon": 0.52599,
+  "top": 2619,
+  "base": 1128,
+  "trails": 70,
+  "lifts": 21,
+  "zones": true,
+  "bytes": 1428628,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7364,
+   7630
+  ]
+ },
+ {
   "id": "arapahoe-basin",
   "name": "Arapahoe Basin",
   "region": "Colorado, USA",
