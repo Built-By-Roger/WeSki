@@ -237,3 +237,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - coffee-mill: 11 runs from the 2026 map, 0 differences; dry-hill skipped (604 px map). Next: quechee.
 
 - quechee: 12 runs from the 2025 map, 0 differences. Next: spruce-mountain-slope.
+
+- spruce-mountain-slope: 9 runs from the 2025 map (Lower Ear blue vs OSM green); Cross Cut left out (resort easier). Next: christmas-mountain, ausblick-hill, victor-constant, mount-bohemia.
