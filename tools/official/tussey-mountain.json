@@ -1,0 +1,21 @@
+{
+ "source": "Tussey Mountain trail map 2019",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Chicken Ridge": 1,
+  "Deer Run": 0,
+  "Doc White": 1,
+  "Grizzly": 1,
+  "Grizzly Glades": 2,
+  "Lion's Way": 0,
+  "Little Bear": 0,
+  "Lower Shamokin": 1,
+  "Lower Tuscarora": 1,
+  "Tower 3 Chute": 1,
+  "Upper Shamokin": 2,
+  "Upper Tuscarora": 2,
+  "Utah": 1,
+  "Winter's Way": 1
+ },
+ "blue_black": []
+}
