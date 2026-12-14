@@ -101,3 +101,7 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - tenney-mountain: 37 runs from the 2026 map (new ratings). Roller Coaster resort blue vs OSM black (resort wins, one level). Unrated: glades, Hornet, parks. Next: mount-abram.
 
 - mount-abram: 27 runs from the 2025 map. Left out: Easy Rider (resort green, built Upper part blue; kept harder), glades, Lower Rocky's/Zephyr/Fairy Tales pieces. Lower Round-a-Bout resort blue vs OSM green (harder, wins). Next: deer-mountain-village, pleasant-mountain.
+
+- deer-mountain-village: skipped. Only community/master-plan maps, no resort trail map with ratings. Next: pleasant-mountain.
+
+- pleasant-mountain: 24 runs from the 2025 map (tiny symbols; check flagged only Jack Spratt, resort black vs OSM blue, kept resort harder). Left out: The Gut (OSM double black), Haggett's/Kancamangus upper, many unlisted. Next: schuss-mountain (no skimap id, skip), swain-snowboard.
