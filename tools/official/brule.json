@@ -1,0 +1,20 @@
+{
+ "source": "Ski Brule trail map (skimap 13422)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Big Bear": 2,
+  "Double Doodle": 3,
+  "Homestead": 0,
+  "Hot Cider": 1,
+  "Log Jam": 1,
+  "Maple Syrup": 0,
+  "North Forty": 1,
+  "Otterslide": 1,
+  "Snowshoe": 1,
+  "Spillway": 1,
+  "Sunrise": 1,
+  "Timberdoodle": 2,
+  "Whitewater": 2
+ },
+ "blue_black": []
+}
