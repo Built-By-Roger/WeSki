@@ -17976,6 +17976,28 @@
   ]
  },
  {
+  "id": "pal-arinsal",
+  "name": "Pal-Arinsal",
+  "region": "Massana, Andorra",
+  "tz": "Europe/Andorra",
+  "lat": 42.56396,
+  "lon": 1.45179,
+  "baseLat": 42.5473,
+  "baseLon": 1.51386,
+  "top": 2491,
+  "base": 1240,
+  "trails": 42,
+  "lifts": 31,
+  "zones": true,
+  "bytes": 1523470,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6566,
+   6664
+  ]
+ },
+ {
   "id": "palcall-tsumagoi-hotel",
   "name": "\u30d1\u30eb\u30b3\u30fc\u30eb\u5b2c\u604b\u30ea\u30be\u30fc\u30c8 \u30b9\u30ad\u30fc & \u30db\u30c6\u30eb, Palcall Tsumagoi Resort Ski & Hotel",
   "region": "Gunma Prefecture, Japan",
