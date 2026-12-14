@@ -75,3 +75,6 @@ Source: resort map 2023 (skimap 37727), numbered list with colours and double-di
 
 ## Canyon Red Deer: done (21 runs)
 Source: resort map 2021 (skimap 23102). Holiday, Waskasoo and Dog Leg show both a blue and a black symbol: kept black (harder). Left out: Deerfoot (resort black, OSM green: two levels apart, needs a check), Karl's Mistake (symbol unclear), Springbox (not on the resort map). Wineskin blue (OSM green). Next: mont-cascades.
+
+## Mont Cascades: done (21 runs, 1 difference with OSM: Competition double black per resort)
+Source: resort ski map 2025 (skimap 36861; the first map listed, 44366, is the waterpark summer map and has no runs). Upper/Lower Hogan covered by Hogan (not listed separately); "Detour Detour" not on the resort map. Next: brimacombe.
