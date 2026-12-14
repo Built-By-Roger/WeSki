@@ -70,6 +70,7 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | tschiertschen | 31099 | live (colour scheme, map on page 2 of the PDF): no change; 3 unnamed segments hidden |
 | wildhaus | 46296 | live (colour scheme): no change; 1 unnamed segment hidden |
 | cima-piazzi-san-colombano | 48696 | live (colour scheme): 2 harder (Fochin, Masucco) |
+| colere | 32185 | live (colour scheme): no change; 2 unnamed segments hidden |
 | stoten-i-salen | 46845 | live (colour scheme, names matched the map text): 4 harder; Solvägen read easier, kept |
 | les-sybelles | 49820 | live (colour scheme): 2 harder; Combe du Coin, Coq, Techette, Vachers read easier, kept |
 | serfaus-fiss-ladis | 47888 | live (colour scheme): 25 harder (mostly ski routes); 5 read easier, kept; 8 unnamed segments hidden |
@@ -77,6 +78,7 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | pomerelle-mountain, snowy-range, horseshoe-valley, diamond-peak, pine-creek, willamette-pass, white-pine, whitecap-mountain, blacktail-mountain, sky-tavern, showdown, mont-ripley, boreal-mountain, mt-baldy, blue-knob | see official json | live: 13 runs harder; runs read easier kept |
 
 Held:
+- fanningberg, mont-orignal (numbered pistes, no name list), saariselka-laskuttelukeskus-sport-saaris (map of another resort), loup-loup-bowl (summer trail map), geilo-viken, hiihtokeskus-ukkohalla, sainte-anne-la-condamine, snowland (tiny maps): not applied.
 - svanstein (sheet names are bare numbers, no legend), weinebene (no names or legend), saint-bruno, tahko, agnasbacken, ascou (tiny maps): not applied.
 - tyin-filefjell (coded labels only), riesneralm-donnersbachwald (numbers only), szczyrk-mountain (summer map), detroit-mountain (Nordic map): not applied. Transport links are never rated as routes (trysil, voss-fjellheisar): set them to ? in the notes.
 - park-snow-donovaly (map of a different resort), shuttleberg-flachauwinkl-kleinarl (lifts only, no piste names), fageralm, hillberg, nalovardo, piani-di-bobbio-valtorta-skiarea (tiny maps): not applied.
