@@ -47,3 +47,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Wild Mountain: done (16 runs, 2025 map skimap 46036; The Wall double checked up close; 0 differences). Next: bradford, schuss-mountain, kissing-bridge.
 
 - Ski Bradford: done (15 runs, old low-resolution map skimap 7487, 600 px, numbered key; Upper Hornet looked at closely: resort black, map double black). Check others at a rebuild. Next: schuss-mountain, kissing-bridge, spirit-mountain.
+
+- Kissing Bridge: done (34 runs, rev 12-21 map skimap 38285; doubles looked at up close: Devils Funnel, Right On, World Of Your Own, Black Jack; the first three show black on the built map, so a rebuild raises them). Twister is a terrain park on the built map, not rated. Next: schuss-mountain (no skimap id), spirit-mountain, chestnut-mountain.
