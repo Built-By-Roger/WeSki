@@ -25,3 +25,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Peek'n Peak: done (25 runs, 2023 numbered map skimap 26768; 0 differences from the built map). Next: butternut, alpine-valley-michigan, mount-kato.
 
 - Ski Butternut: done (19 runs, 2025 map skimap 37434, 0 differences from the built map). Next: alpine-valley-michigan, mount-kato, bittersweet.
+
+- Alpine Valley (MI): done (14 runs, 2023 map skimap 25480, 0 differences). Built map has runs the resort map does not show (Bunny Bowl, Hidden Splendor, NASTAR Hill, Rendezvous, Secret Spot, Solitude, Teeple View): owner/rebuild decision. Resort map has Ridge Run, Sunrise, I-275 not on the built map. Next: mount-kato, bittersweet, greek-peak-mountain.
