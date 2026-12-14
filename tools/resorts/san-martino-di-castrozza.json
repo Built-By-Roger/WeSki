@@ -69,5 +69,6 @@
   "Prà Nasse": "rule: not joined to the rest of the lifts on the map",
   "Rolle": "rule: not joined to the rest of the lifts on the map"
  },
- "hold": "lifts not joined to the rest of the map (isolated by rule): Castellazzo, Paradiso, Ferrari, Cimon, Cabinovia Colverde, Funivia Rosetta"
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Castellazzo, Paradiso, Ferrari, Cimon, Cabinovia Colverde, Funivia Rosetta",
+ "hold_by_hand": "second OpenSkiMap area of the same place: San Martino di Castrozza - Passo Rolle (64 runs, 21 lifts) is kept instead"
 }

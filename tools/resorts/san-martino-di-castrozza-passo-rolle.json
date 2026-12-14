@@ -65,15 +65,14 @@
   "Rolle"
  ],
  "isolated_notes": {
-  "Cabinovia Colverde": "rule: not joined to the rest of the lifts on the map",
-  "Castellazzo": "rule: not joined to the rest of the lifts on the map",
-  "Cimon": "rule: not joined to the rest of the lifts on the map",
-  "Ferrari": "rule: not joined to the rest of the lifts on the map",
-  "Funivia Rosetta": "rule: not joined to the rest of the lifts on the map",
-  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
-  "Paradiso": "rule: not joined to the rest of the lifts on the map",
-  "Prà Nasse": "rule: not joined to the rest of the lifts on the map",
-  "Rolle": "rule: not joined to the rest of the lifts on the map"
- },
- "hold": "lifts not joined to the rest of the map (isolated by rule): Paradiso, Ferrari, Cimon, Castellazzo, Cabinovia Colverde, Funivia Rosetta"
+  "Paradiso": "Passo Rolle sector: a separate part of the ski area a few kilometres up the road from San Martino, reached by road and the resort's ski bus, not by lifts or runs",
+  "Ferrari": "Passo Rolle sector: a separate part of the ski area a few kilometres up the road from San Martino, reached by road and the resort's ski bus, not by lifts or runs",
+  "Cimon": "Passo Rolle sector: a separate part of the ski area a few kilometres up the road from San Martino, reached by road and the resort's ski bus, not by lifts or runs",
+  "Castellazzo": "Passo Rolle sector: a separate part of the ski area a few kilometres up the road from San Martino, reached by road and the resort's ski bus, not by lifts or runs",
+  "Rolle": "Passo Rolle sector: a separate part of the ski area a few kilometres up the road from San Martino, reached by road and the resort's ski bus, not by lifts or runs",
+  "Magic carpet": "Passo Rolle sector: a separate part of the ski area a few kilometres up the road from San Martino, reached by road and the resort's ski bus, not by lifts or runs",
+  "Cabinovia Colverde": "valley cable car up to the Rosetta plateau; no run on this map starts at its top (the plateau is for walkers and ski tourers)",
+  "Funivia Rosetta": "valley cable car up to the Rosetta plateau; no run on this map starts at its top (the plateau is for walkers and ski tourers)",
+  "Prà Nasse": "children's tows beside the village station of the Colverde cable car; no run on this map joins them"
+ }
 }

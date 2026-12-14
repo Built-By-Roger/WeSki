@@ -22,8 +22,7 @@
   160042350,
   160043791,
   325827334,
-  325827335,
-  1061407840
+  325827335
  ],
  "osm_bbox": [
   11.774,
@@ -50,11 +49,7 @@
  "terrain_shares": {
   "30m": 100.0
  },
- "isolated_lifts": [
-  "Funivia ENEL Lago Cavia"
- ],
- "isolated_notes": {
-  "Funivia ENEL Lago Cavia": "rule: not joined to the rest of the lifts on the map"
- },
- "hold": "lifts not joined to the rest of the map (isolated by rule): Funivia ENEL Lago Cavia"
+ "drop_ways": {
+  "1061407840": "Funivia ENEL Lago Cavia: the power company's private cable car to its dam, which skiers cannot ride (owner's decision, 2026-12-13)"
+ }
 }

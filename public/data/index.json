@@ -1129,6 +1129,28 @@
   ]
  },
  {
+  "id": "aramon-cerler",
+  "name": "Aram\u00f3n Cerler",
+  "region": "Huesca, Spain",
+  "tz": "Europe/Madrid",
+  "lat": 42.54403,
+  "lon": 0.55591,
+  "baseLat": 42.60295,
+  "baseLon": 0.52599,
+  "top": 2619,
+  "base": 1128,
+  "trails": 70,
+  "lifts": 21,
+  "zones": true,
+  "bytes": 1428628,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7364,
+   7630
+  ]
+ },
+ {
   "id": "arapahoe-basin",
   "name": "Arapahoe Basin",
   "region": "Colorado, USA",
@@ -4118,6 +4140,28 @@
   ]
  },
  {
+  "id": "campiglio-dolomiti-di-brenta",
+  "name": "Madonna di Campiglio \u2013 Pinzolo",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.21113,
+  "lon": 10.90211,
+  "baseLat": 46.16352,
+  "baseLon": 10.76571,
+  "top": 2509,
+  "base": 792,
+  "trails": 64,
+  "lifts": 34,
+  "zones": true,
+  "bytes": 2007978,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   11352,
+   12254
+  ]
+ },
+ {
   "id": "camurac",
   "name": "Camurac",
   "region": "Aude, France",
@@ -6451,6 +6495,27 @@
   "ext": [
    1778,
    2198
+  ]
+ },
+ {
+  "id": "engelberg-titlis",
+  "name": "Engelberg Titlis",
+  "region": "Nidwalden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.77085,
+  "lon": 8.42639,
+  "baseLat": 46.81622,
+  "baseLon": 8.39665,
+  "top": 3038,
+  "base": 997,
+  "trails": 25,
+  "lifts": 23,
+  "zones": true,
+  "bytes": 893664,
+  "checked": false,
+  "ext": [
+   6006,
+   5964
   ]
  },
  {
@@ -9626,25 +9691,25 @@
   ]
  },
  {
-  "id": "hochoetz",
-  "name": "Hochoetz",
+  "id": "hochoetz-kuhtai",
+  "name": "Hochoetz-K\u00fchtai",
   "region": "Tyrol, Austria",
   "tz": "Europe/Vienna",
-  "lat": 47.21127,
-  "lon": 10.94846,
+  "lat": 47.23029,
+  "lon": 11.02762,
   "baseLat": 47.19987,
   "baseLon": 10.90307,
-  "top": 2269,
+  "top": 2506,
   "base": 808,
-  "trails": 18,
-  "lifts": 13,
-  "zones": false,
-  "bytes": 841210,
+  "trails": 34,
+  "lifts": 26,
+  "zones": true,
+  "bytes": 1471081,
   "checked": false,
   "coarse": true,
   "ext": [
-   4648,
-   4172
+   11270,
+   4536
   ]
  },
  {
@@ -16536,6 +16601,27 @@
   ]
  },
  {
+  "id": "murren-schilthorn",
+  "name": "M\u00fcrren/Schilthorn",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.55736,
+  "lon": 7.83538,
+  "baseLat": 46.59877,
+  "baseLon": 7.9072,
+  "top": 2957,
+  "base": 802,
+  "trails": 26,
+  "lifts": 19,
+  "zones": true,
+  "bytes": 1346867,
+  "checked": false,
+  "ext": [
+   6384,
+   7126
+  ]
+ },
+ {
   "id": "myoko-suginohara",
   "name": "\u5999\u9ad8\u6749\u30ce\u539f\u30b9\u30ad\u30fc\u5834, Myoko Suginohara",
   "region": "Niigata Prefecture, Japan",
@@ -17934,6 +18020,28 @@
   ]
  },
  {
+  "id": "pal-arinsal",
+  "name": "Pal-Arinsal",
+  "region": "Massana, Andorra",
+  "tz": "Europe/Andorra",
+  "lat": 42.56396,
+  "lon": 1.45179,
+  "baseLat": 42.5473,
+  "baseLon": 1.51386,
+  "top": 2491,
+  "base": 1240,
+  "trails": 42,
+  "lifts": 31,
+  "zones": true,
+  "bytes": 1523470,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6566,
+   6664
+  ]
+ },
+ {
   "id": "palcall-tsumagoi-hotel",
   "name": "\u30d1\u30eb\u30b3\u30fc\u30eb\u5b2c\u604b\u30ea\u30be\u30fc\u30c8 \u30b9\u30ad\u30fc & \u30db\u30c6\u30eb, Palcall Tsumagoi Resort Ski & Hotel",
   "region": "Gunma Prefecture, Japan",
@@ -18666,6 +18774,28 @@
   ]
  },
  {
+  "id": "pitztaler-gletscher",
+  "name": "Pitztaler Gletscher",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.91279,
+  "lon": 10.86247,
+  "baseLat": 46.92239,
+  "baseLon": 10.88979,
+  "top": 3384,
+  "base": 2685,
+  "trails": 4,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 299211,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3556,
+   3234
+  ]
+ },
+ {
   "id": "pizol",
   "name": "Pizol",
   "region": "St. Gallen, Switzerland",
@@ -19093,6 +19223,27 @@
   "ext": [
    3668,
    2814
+  ]
+ },
+ {
+  "id": "pra-loup-1600",
+  "name": "Pra-Loup 1600",
+  "region": "Alpes-de-Haute-Provence, France",
+  "tz": "Europe/Paris",
+  "lat": 44.34814,
+  "lon": 6.56514,
+  "baseLat": 44.3597,
+  "baseLon": 6.61369,
+  "top": 2496,
+  "base": 1495,
+  "trails": 121,
+  "lifts": 21,
+  "zones": true,
+  "bytes": 1883174,
+  "checked": false,
+  "ext": [
+   5950,
+   8722
   ]
  },
  {
@@ -20529,6 +20680,28 @@
   ]
  },
  {
+  "id": "roccaraso-rivisondoli",
+  "name": "Roccaraso - Rivisondoli",
+  "region": "L'Aquila, Italy",
+  "tz": "Europe/Rome",
+  "lat": 41.8179,
+  "lon": 14.01269,
+  "baseLat": 41.85322,
+  "baseLon": 14.02606,
+  "top": 2138,
+  "base": 1300,
+  "trails": 55,
+  "lifts": 30,
+  "zones": false,
+  "bytes": 920327,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5936,
+   5894
+  ]
+ },
+ {
   "id": "romme-alpin",
   "name": "Romme Alpin",
   "region": "Dalarna, Sweden",
@@ -21231,6 +21404,50 @@
   "ext": [
    1540,
    1442
+  ]
+ },
+ {
+  "id": "san-martino-di-castrozza-passo-rolle",
+  "name": "San Martino di Castrozza - Passo Rolle",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.26482,
+  "lon": 11.83294,
+  "baseLat": 46.25497,
+  "baseLon": 11.79882,
+  "top": 2615,
+  "base": 1406,
+  "trails": 36,
+  "lifts": 21,
+  "zones": true,
+  "bytes": 1636105,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7084,
+   8708
+  ]
+ },
+ {
+  "id": "san-pellegrino-falcade",
+  "name": "Ski Area San Pellegrino - Falcade",
+  "region": "Belluno, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.36711,
+  "lon": 11.79333,
+  "baseLat": 46.34937,
+  "baseLon": 11.85928,
+  "top": 2515,
+  "base": 1217,
+  "trails": 40,
+  "lifts": 17,
+  "zones": false,
+  "bytes": 1465896,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7126,
+   7910
   ]
  },
  {
@@ -24010,6 +24227,27 @@
   ]
  },
  {
+  "id": "sorenberg",
+  "name": "S\u00f6renberg",
+  "region": "Obwalden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.78727,
+  "lon": 8.04448,
+  "baseLat": 46.82077,
+  "baseLon": 8.03394,
+  "top": 2284,
+  "base": 1159,
+  "trails": 11,
+  "lifts": 17,
+  "zones": false,
+  "bytes": 993663,
+  "checked": false,
+  "ext": [
+   5502,
+   5642
+  ]
+ },
+ {
   "id": "sorochany",
   "name": "\u0421\u043e\u0440\u043e\u0447\u0430\u043d\u044b (Sorochany)",
   "region": "Moscow Oblast, RU",
@@ -24440,6 +24678,27 @@
   "ext": [
    3878,
    2982
+  ]
+ },
+ {
+  "id": "stoos",
+  "name": "Stoos",
+  "region": "Schwyz, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.95707,
+  "lon": 8.67592,
+  "baseLat": 46.99124,
+  "baseLon": 8.67339,
+  "top": 1927,
+  "base": 562,
+  "trails": 7,
+  "lifts": 14,
+  "zones": false,
+  "bytes": 673492,
+  "checked": false,
+  "ext": [
+   4298,
+   4760
   ]
  },
  {
@@ -25748,6 +26007,28 @@
   "ext": [
    1330,
    1260
+  ]
+ },
+ {
+  "id": "the-remarkables",
+  "name": "The Remarkables",
+  "region": "Otago Region, New Zealand",
+  "tz": "Pacific/Auckland",
+  "lat": -45.06046,
+  "lon": 168.80581,
+  "baseLat": -45.05334,
+  "baseLon": 168.81534,
+  "top": 2009,
+  "base": 1607,
+  "trails": 36,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 274473,
+  "checked": true,
+  "coarse": true,
+  "ext": [
+   3164,
+   3080
   ]
  },
  {

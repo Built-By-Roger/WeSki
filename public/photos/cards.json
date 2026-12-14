@@ -264,6 +264,11 @@
   "runs": 12,
   "lifts": 5
  },
+ "aramon-cerler": {
+  "made": "2026-12-13",
+  "runs": 70,
+  "lifts": 21
+ },
  "arapahoe-basin": {
   "made": "2026-11-24",
   "runs": 164,
@@ -964,6 +969,11 @@
   "runs": 11,
   "lifts": 7
  },
+ "campiglio-dolomiti-di-brenta": {
+  "made": "2026-12-13",
+  "runs": 64,
+  "lifts": 34
+ },
  "camurac": {
   "made": "2026-12-13",
   "runs": 11,
@@ -1508,6 +1518,11 @@
   "made": "2026-12-13",
   "runs": 1,
   "lifts": 5
+ },
+ "engelberg-titlis": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 23
  },
  "engstingen": {
   "made": "2026-12-13",
@@ -2244,10 +2259,10 @@
   "runs": 0,
   "lifts": 4
  },
- "hochoetz": {
+ "hochoetz-kuhtai": {
   "made": "2026-12-13",
-  "runs": 18,
-  "lifts": 13
+  "runs": 34,
+  "lifts": 26
  },
  "hochwang": {
   "made": "2026-12-13",
@@ -3859,6 +3874,11 @@
   "runs": 7,
   "lifts": 8
  },
+ "murren-schilthorn": {
+  "made": "2026-12-13",
+  "runs": 26,
+  "lifts": 19
+ },
  "myoko-suginohara": {
   "made": "2026-12-13",
   "runs": 15,
@@ -4184,6 +4204,11 @@
   "runs": 42,
   "lifts": 6
  },
+ "pal-arinsal": {
+  "made": "2026-12-13",
+  "runs": 42,
+  "lifts": 31
+ },
  "palcall-tsumagoi-hotel": {
   "made": "2026-12-13",
   "runs": 0,
@@ -4354,6 +4379,11 @@
   "runs": 11,
   "lifts": 4
  },
+ "pitztaler-gletscher": {
+  "made": "2026-12-13",
+  "runs": 4,
+  "lifts": 6
+ },
  "pizol": {
   "made": "2026-11-25",
   "runs": 39,
@@ -4453,6 +4483,11 @@
   "made": "2026-12-13",
   "runs": 48,
   "lifts": 5
+ },
+ "pra-loup-1600": {
+  "made": "2026-12-13",
+  "runs": 121,
+  "lifts": 21
  },
  "prali": {
   "made": "2026-12-13",
@@ -4784,6 +4819,11 @@
   "runs": 26,
   "lifts": 16
  },
+ "roccaraso-rivisondoli": {
+  "made": "2026-12-13",
+  "runs": 55,
+  "lifts": 30
+ },
  "romme-alpin": {
   "made": "2026-12-13",
   "runs": 39,
@@ -4948,6 +4988,16 @@
   "made": "2026-12-13",
   "runs": 4,
   "lifts": 4
+ },
+ "san-martino-di-castrozza-passo-rolle": {
+  "made": "2026-12-13",
+  "runs": 36,
+  "lifts": 21
+ },
+ "san-pellegrino-falcade": {
+  "made": "2026-12-13",
+  "runs": 40,
+  "lifts": 17
  },
  "san-vigilio": {
   "made": "2026-12-13",
@@ -5594,6 +5644,11 @@
   "runs": 3,
   "lifts": 3
  },
+ "sorenberg": {
+  "made": "2026-12-13",
+  "runs": 11,
+  "lifts": 17
+ },
  "sorochany": {
   "made": "2026-12-13",
   "runs": 11,
@@ -5692,6 +5747,11 @@
  "stevens-pass": {
   "made": "2026-11-25",
   "runs": 75,
+  "lifts": 14
+ },
+ "stoos": {
+  "made": "2026-12-13",
+  "runs": 7,
   "lifts": 14
  },
  "storklinten": {
@@ -5998,6 +6058,11 @@
   "made": "2026-12-13",
   "runs": 19,
   "lifts": 6
+ },
+ "the-remarkables": {
+  "made": "2026-12-14",
+  "runs": 36,
+  "lifts": 7
  },
  "thollon-les-memises": {
   "made": "2026-12-13",
