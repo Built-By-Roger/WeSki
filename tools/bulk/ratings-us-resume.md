@@ -19,6 +19,7 @@ See the branches above. Loveland: 2022 map read for legibility, 2025 cross-check
 - snowbasin: skimap lists only summer maps. big-bear: only 17 runs on our map. buttermilk: resort feed empty.
 
 - white-pass: DONE (44 rated, 0 disagree with OSM; 25 unrated incl. carpets/cat tracks; left_untraced Mahre Run, PCT, Rib Eye).
+- cooper: DONE (41 rated, 0 disagree with OSM; 21 not on the resort map left unrated).
 
 ## Next
 SCOPE (coordinator): I keep the WEST (Rockies and west, plus Alaska); lane B has everything east of the Rockies, so skip eastern mountains (e.g. greek-peak-mountain, tenney-mountain, mount-abram, nub-s-nob).
