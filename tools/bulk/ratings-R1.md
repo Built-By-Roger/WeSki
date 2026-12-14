@@ -38,6 +38,7 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | pomerelle-mountain, snowy-range, horseshoe-valley, diamond-peak, pine-creek, willamette-pass, white-pine, whitecap-mountain, blacktail-mountain, sky-tavern, showdown, mont-ripley, boreal-mountain, mt-baldy, blue-knob | see official json | live: 13 runs harder; runs read easier kept |
 
 Held:
+- trysil (49631): reader rated 73 of 80, but the apply turned 'Transport' links (green) into level 3 and re-rated runs named only by number (1, 7, 22, 30); not pushed. aletsch-arena (45265, brochure map, 57 of 74 unreadable), mayrhofen-hippach (49179, too low-res), adelboden-lenk (44969, pistes numbered only): reader could not match names, not applied.
 - Europe: skimap.py find now searches Europe/Asia/Oceania; ratings_finish.py takes --colour. espace-diamant (46133 is a summer bike map), arosa-lenzerheide (50239: pistes numbered only), le-grand-massif (matched the wrong area), grandvalira, baqueira-beret, pra-loup-1600 (no skimap area).
 - mccauley-mountain (24063: Nordic map), mount-kato (30524: numbered runs, no names): reader got no names; bald-mountain only a 2010 map; porcupine-mountains no skimap area.
 - wolf-creek (45863): painted map, 55 of ~185 names without a readable symbol.
