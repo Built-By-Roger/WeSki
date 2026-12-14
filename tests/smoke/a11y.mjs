@@ -224,6 +224,14 @@ try {
       if (blocked.length) fail(`320 x 568, ${lang}: ${blocked.join(', ')}`);
     }
     await shot('a11y-labels-320');
+    // a directions banner long enough to reach every map button: SOS alone lies over it
+    const over = await page.evaluate(async () => {
+      window.skiwithme.nav = { target: {}, lastCalc: Infinity, problem: { title: 'Long warning', text: 'A warning of many lines. '.repeat(60) } };
+      await window.skiwithmeI18n.setLang('en');
+      const free = [...document.querySelectorAll('#fabs button')].filter((el) => { const b = el.getBoundingClientRect(); return el.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)); });
+      return free.map((el) => el.id || el.dataset.act).join();
+    });
+    if (over !== 'sos-btn') fail(`over a long directions banner there should be SOS alone, not "${over}"`);
   };
 
   // 7. opened again in a group with sharing on: rejoined with sharing off, and "Resume sharing" is offered (#323)
