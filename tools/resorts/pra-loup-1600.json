@@ -51,11 +51,30 @@
  "terrain_shares": {
   "other": 100.0
  },
- "isolated_lifts": [
-  "TSF3 Agneliers"
- ],
- "isolated_notes": {
-  "TSF3 Agneliers": "rule: not joined to the rest of the lifts on the map"
+ "isolated_lifts": [],
+ "isolated_notes": {},
+ "drop_ways": {
+  "1414901619": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
+  "1414901621": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
+  "1416617328": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
+  "1426286255": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
+  "1426286256": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
+  "1444778632": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
+  "1446398801": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
+  "1482045372": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
+  "1482586682": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
+  "1444592941": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
+  "1478591465": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
+  "1481624558": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
+  "1412603651": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice"
  },
- "hold": "13 runs drawn twice; lifts not joined to the rest of the map (isolated by rule): TSF3 Agneliers"
+ "links": [
+  [
+   "trail:Chemin des Agneliers (bottom)",
+   "TSF3 Agneliers (base)"
+  ]
+ ],
+ "links_notes": {
+  "trail:Chemin des Agneliers (bottom) -> TSF3 Agneliers (base)": "the Chemin des Agneliers ends at the Refuge des Agneliers, about 350 m short of the base of the TSF3 Agneliers chair, which stands 37 m lower; without the join the chair could not be reached and the run led nowhere"
+ }
 }

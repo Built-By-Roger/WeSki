@@ -19182,6 +19182,27 @@
   ]
  },
  {
+  "id": "pra-loup-1600",
+  "name": "Pra-Loup 1600",
+  "region": "Alpes-de-Haute-Provence, France",
+  "tz": "Europe/Paris",
+  "lat": 44.34814,
+  "lon": 6.56514,
+  "baseLat": 44.3597,
+  "baseLon": 6.61369,
+  "top": 2496,
+  "base": 1495,
+  "trails": 121,
+  "lifts": 21,
+  "zones": true,
+  "bytes": 1883174,
+  "checked": false,
+  "ext": [
+   5950,
+   8722
+  ]
+ },
+ {
   "id": "prali",
   "name": "Prali",
   "region": "Turin, Italy",
