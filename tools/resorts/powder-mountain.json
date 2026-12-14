@@ -105,5 +105,8 @@
    ""
   ]
  },
- "split_ways_note": "Wonderland (way 1132346824) runs from the top of Mary's along the ridge, past the tops of Yin, Yang and Bluebell, then down Mary's Bowl. The ridge part is the top of Lay of the Land on the 2026 trail map (public); the Mary's Bowl part is member terrain and hidden (official json 'hide')."
+ "split_ways_note": "Wonderland (way 1132346824) runs from the top of Mary's along the ridge, past the tops of Yin, Yang and Bluebell, then down Mary's Bowl. The ridge part is the top of Lay of the Land on the 2026 trail map (public); the Mary's Bowl part is member terrain and hidden (official json 'hide').",
+ "drop_ways": {
+  "274688089": "Powder Country Boundary: the resort's boundary rope line (the trail map legend's dotted 'Resort Area Boundary Line' around Powder Country), not a ski run; 1,626 m climbing 62 m (owners' decision, 2026-12-14)"
+ }
 }
