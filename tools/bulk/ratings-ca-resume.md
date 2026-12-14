@@ -96,3 +96,6 @@ Source: resort map 2024 (skimap 30321). The six runs the resort lists as terrain
 
 ## Mount Cain: done (20 runs, 0 differences with fresh OSM; built map has Kokanee and Ridge easier than the resort)
 Source: resort map 2025 (skimap 45480). Ridge shows blue and green, Kokanee green and black: harder kept. "4 x 4" is not on the built map. A rebuild would pick these up. Next: sommet-edelweiss.
+
+## Sommet Edelweiss: done (18 runs, 0 differences with OSM)
+Source: resort painted map 2025 (skimap 37157). Left out Top Notch and Transit Sommet (no clear symbol). Next: belle-neige.
