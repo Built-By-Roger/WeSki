@@ -1,10 +1,10 @@
 {
  "id": "mt-bachelor",
  "reachable": [
-  133,
+  135,
   135
  ],
- "auto_joins": 26,
+ "auto_joins": 22,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 3,
