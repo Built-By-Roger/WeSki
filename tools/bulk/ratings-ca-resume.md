@@ -153,3 +153,6 @@ Source: resort map 2026 (skimap 44912). Left out Dutchman's Glades (glade marker
 
 ## Mont Grand-Fonds: done (13 runs, 0 differences with OSM)
 Source: resort map 2026-27 (skimap 49232, numbered key with double-diamond for La Chouenneuse and Nagano). Left out "Tom-Pit-Chevaux" (the resort has Pit-Cheveaux blue and Tom green; the built name merges them). Next: mont-orignal.
+
+## Mont Orignal: skipped
+The resort map on skimap (2023, id 30106) numbers every run (2, 4, 9, 16A...) and has no name key; built names are Abénaquis, Beauce, Chaudière... No safe match. Needs the resort's own trail list. Next: fairmont-hot-springs.
