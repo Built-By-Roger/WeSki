@@ -66,3 +66,6 @@ Notes: read the map's own spelling before renaming (a reader turned "Boutry's Bo
 
 ## Horseshoe Valley: skipped
 Both resort maps on skimap (2017 and 2023) show "The Heights" layout with names (Chalet Schuss, Hot Shot, Huronia...). The built map has completely different horse-themed names (Bronco, Canter, Pony Express...), so 0 of 24 runs match. Not safe to guess a link between them. Needs a rebuild from current OSM/resort data first, then rating from the matching map. Next: mont-gabriel.
+
+## Mont Gabriel: done (24 runs, 0 differences with OSM)
+Source: Sommet Gabriel 2025 painted map (skimap 35013). Left out: plain "La Caribou" (the map only shows Sous-bois La Caribou) and "La 15" (not on the built map). Next: pass-powderkeg.
