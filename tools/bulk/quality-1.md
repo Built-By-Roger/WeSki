@@ -1263,7 +1263,13 @@ Preview only, no map changed. Each needs a source the resort itself shows, or an
 - 24 Crystal Mountain: Three Way Exit Chute, Pickhandle Ridge and the employee-housing runs need the resort map read. Listed.
 - 25 Alpe d'Huez: 1 lift end, 1 doubled run; no source. Listed.
 
+### Items 26 to 29 (2026-12-14), listed, nothing fixed
+- 26 Arapahoe Basin: the 11 dead ends are East Wall and hike-to terrain (Steep Gully 1 to 5, Lightning Trees, Crags, Janitors Only, The Cellar, Bald Spot, Grand Portage). Their exits need the resort's trail map read at full size. Listed.
+- 27 Wildkogel: Autobahn (way 1104058286, 1464 m) sits 83% on Pfeifferkoepfl ("Autobahn") (way 48214568, 2425 m); probably the same piste mapped twice, but no resort source names it, so no way is dropped. Listed.
+- 28 Marmolada: Serrai di Sottoguda is a gorge route; the two loose lift ends are the Coston d'Antermoja lift ends, no resort list. Listed.
+- 29 Zillertal Arena: five doubled pairs between unnamed runs and numbered pistes (33, 31b, 33a); no source. Listed.
+
 ## Resume note (2026-12-14)
 
 
-Resume at item 26 (Arapahoe Basin: 11 dead ends). Items 13-25 are listed above. Rebuilt Whistler, Powder Mountain and Banff builds carry fresh-OSM drift: do not push them live as they are.
+Resume at item 30. Items 13-29 are listed above. Rebuilt Whistler, Powder Mountain and Banff builds carry fresh-OSM drift: do not push them live as they are.
