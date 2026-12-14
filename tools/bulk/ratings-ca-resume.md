@@ -111,3 +111,6 @@ Source: resort map 2025-27 (skimap 42103). Several runs are named by number on b
 
 ## Lakeridge: done (17 runs, 1 difference with OSM: Upper Chute blue per resort, OSM black)
 Source: resort map 2025 (skimap 36853). Mogul Alley and Rieky's Run have the double-diamond icon. Park/tube runs not rated. Next: madawaska-mountain.
+
+## Madawaska Mountain: done (17 runs, 0 differences with OSM)
+Source: resort map from skimap (2015 version, id 10710; newest available). Deer Alley (green) is not on the built map. Next: snow-valley.
