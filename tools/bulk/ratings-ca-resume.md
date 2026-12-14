@@ -132,3 +132,6 @@ Source: resort map 2020 (skimap 20040, PDF with numbered list). JAGway and Over 
 
 ## Fairview Hill: done (12 runs, 2 differences with OSM: Green Island and Scotswood Way black per resort, OSM blue)
 Source: resort map (skimap 6247, PDF with a numbered key; the colours of the numbered marks come from the photo map 14307). Golden Meadow and Hines Creek Highway are not on the built map; Bluesky is a terrain park (not rated). Next: glen-eden.
+
+## Glen Eden: done (15 runs, 0 differences with OSM)
+Source: resort map 2025/26 (skimap 45547). Quarry Run and Scimitar are terrain park (not rated). Next: harper-mountain.
