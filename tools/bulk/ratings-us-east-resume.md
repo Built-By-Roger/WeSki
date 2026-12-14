@@ -75,3 +75,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - montage-mountain: 19 runs from the 2026 map's trail list. Connection and Snake: resort blue vs map green (resort harder, wins). Unrated: Glades, Runaround, Snake;Upper Runway. Next: sundown-mountain.
 
 - sundown-mountain: 15 runs from the 2025 map (line colours). Unrated: Andrew's, Kids Park, North Slope, Racer's Edge, Show Devil (terrain-park orange lines). Next: bear-creek-mountain-slopes.
+
+- bear-creek-mountain-slopes: 19 runs from the 2024 map (line colours), 0 differences. Unrated: Discovery. Next: the-mountain-top-at-grand-geneva-spa.
