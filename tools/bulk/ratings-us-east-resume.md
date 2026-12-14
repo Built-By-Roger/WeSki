@@ -172,3 +172,4 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - andes-tower-hills: 16 runs from the 2024 map, 0 differences. Next: granite-gorge.
 
 - granite-gorge: 16 runs from the 2025 map, 0 differences. Next: detroit-mountain.
+- detroit-mountain: skipped, the listed maps are cross-country and bike maps with no alpine ratings.
