@@ -102,3 +102,6 @@ Source: resort painted map 2025 (skimap 37157). Left out Top Notch and Transit S
 
 ## Belle Neige: done (18 runs)
 Source: resort map 2025 (skimap 34867; found under area 105). Orignal, Dynamique (built as Dynamite) and Pic-Bois have the wide double-diamond icon. Left out Cocotte (resort green, OSM black: two levels apart, needs a check). Next: centre-vorlage.
+
+## Centre Vorlage: done (18 runs, 1 difference with OSM: Arcade blue per resort, OSM black)
+Source: resort map 2025 (skimap 45544, PDF with numbered list). Park/touring/bike runs not rated. Next: du-mont-gleason.
