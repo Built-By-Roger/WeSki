@@ -69,3 +69,6 @@ Both resort maps on skimap (2017 and 2023) show "The Heights" layout with names 
 
 ## Mont Gabriel: done (24 runs, 0 differences with OSM)
 Source: Sommet Gabriel 2025 painted map (skimap 35013). Left out: plain "La Caribou" (the map only shows Sous-bois La Caribou) and "La 15" (not on the built map). Next: pass-powderkeg.
+
+## Pass Powderkeg: done (27 runs, 1 difference with OSM: Angel blue per resort, OSM green)
+Source: resort map 2023 (skimap 37727), numbered list with colours and double-diamond marks. Peak-A-Boo is not on the built map. Next: canyon-red-deer.
