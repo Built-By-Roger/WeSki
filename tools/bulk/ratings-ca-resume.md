@@ -78,3 +78,6 @@ Source: resort map 2021 (skimap 23102). Holiday, Waskasoo and Dog Leg show both 
 
 ## Mont Cascades: done (21 runs, 1 difference with OSM: Competition double black per resort)
 Source: resort ski map 2025 (skimap 36861; the first map listed, 44366, is the waterpark summer map and has no runs). Upper/Lower Hogan covered by Hogan (not listed separately); "Detour Detour" not on the resort map. Next: brimacombe.
+
+## Brimacombe: skipped
+Both resort maps on skimap (2016, 2018) mark runs with numbers only; the key with names is not on the map, so no run can be matched to the built map by name. Needs the resort's own trail list (not found). Next: vallee-bleue.
