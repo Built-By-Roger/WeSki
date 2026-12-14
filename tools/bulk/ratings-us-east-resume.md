@@ -53,3 +53,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Spirit Mountain: done (19 runs, 2025 map skimap 37168, colours by label with a 3-symbol legend; Juggler Joe resort green, map blue; Skyhooker-2 left to OSM). Next: schuss-mountain (no skimap id), chestnut-mountain, devil-s-head.
 
 - Chestnut Mountain: done (18 runs, 2024 map skimap 30519, 0 differences; the resort's far-side map (30520) was not read). Next: devil-s-head, snow-trails, hidden-valley-missouri; schuss-mountain still needs a skimap id.
+
+- Devil's Head: done (16 runs, 2021 map skimap 21205, 0 differences). Devil's Playground (green dot beside the label) and Dante's Inferno (squares not clearly linked to the label) left out. Next: snow-trails, hidden-valley-missouri; schuss-mountain still needs a skimap id.
