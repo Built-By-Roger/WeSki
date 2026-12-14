@@ -56,7 +56,8 @@ SDKs. Saved ski days and their tracks never leave the phone.
   - Sharing starts only on create or join, after a notice. It can be paused at any time, or the group left.
   - Any member can block another; the creator can remove someone, who cannot rejoin.
   - In-app "Report this person" reaches us at once.
-  - Positions are wiped 12 hours after the group's last activity. Member numbers are random and not tied to accounts.
+  - Positions are wiped 12 hours after the group's last activity. Member numbers are random
+    and not stored with accounts; the creator's account lists the group's code while the group runs.
 - **Risk 2.**
   - A neutral year-of-birth check comes before groups, sign-in, map help, lift waits, reports and feedback. Under 13 closes
     them, and the answer is remembered.
