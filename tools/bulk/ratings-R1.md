@@ -56,10 +56,10 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | zieleniec | 47279 | live (colour scheme): 3 harder (G1, G3, G4 Prawa); lift Jodla hidden (OpenStreetMap: private) |
 | boi-taull | 30831 | live (colour scheme): 2 harder (Marmotes, Bassada); 6 itinerary routes read black, kept as routes |
 | chabanon | 41659 | live (colour scheme): 2 harder (Chabane vieille rouge, Le Jas du Sanglier); 1 unnamed segment hidden |
-| bergeralm | 47643 | live (colour scheme): no change |
-| elm | 41546 | live (colour scheme): several Piste Pleus / Brustplangge pieces harder (green to blue); 3 unnamed segments hidden |
-| myrkdalen | 41605 | live (colour scheme): 1 harder (Bygardsloypo); Fessarholeloypo, Myrkdalsloypo read easier, kept |
-| monte-pora | 41610 | live (colour scheme): 1 harder (Raccordo Cima Pora) |
+| bergeralm | 47140 | live (colour scheme): no change |
+| elm | 44999 | live (colour scheme): several Piste Pleus / Brustplangge pieces harder (green to blue); 3 unnamed segments hidden |
+| myrkdalen | 41507 | live (colour scheme): 1 harder (Bygardsloypo); Fessarholeloypo, Myrkdalsloypo read easier, kept |
+| monte-pora | 21287 | live (colour scheme): 1 harder (Raccordo Cima Pora) |
 | stoten-i-salen | 46845 | live (colour scheme, names matched the map text): 4 harder; Solvägen read easier, kept |
 | les-sybelles | 49820 | live (colour scheme): 2 harder; Combe du Coin, Coq, Techette, Vachers read easier, kept |
 | serfaus-fiss-ladis | 47888 | live (colour scheme): 25 harder (mostly ski routes); 5 read easier, kept; 8 unnamed segments hidden |
