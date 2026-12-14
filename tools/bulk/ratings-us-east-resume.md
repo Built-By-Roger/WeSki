@@ -55,3 +55,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Chestnut Mountain: done (18 runs, 2024 map skimap 30519, 0 differences; the resort's far-side map (30520) was not read). Next: devil-s-head, snow-trails, hidden-valley-missouri; schuss-mountain still needs a skimap id.
 
 - Devil's Head: done (16 runs, 2021 map skimap 21205, 0 differences). Devil's Playground (green dot beside the label) and Dante's Inferno (squares not clearly linked to the label) left out. Next: snow-trails, hidden-valley-missouri; schuss-mountain still needs a skimap id.
+
+- Snow Trails: done (12 runs, 2026-27 map skimap 45674, 0 differences). Next: hidden-valley-missouri; schuss-mountain still needs a skimap id.
