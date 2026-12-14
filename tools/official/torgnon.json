@@ -1,0 +1,16 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Chantorné": 1,
+  "Collet": 2,
+  "Fontin": 2,
+  "La Vieille": 2,
+  "Larici": 3,
+  "Piergiorgio Grange": 2,
+  "Pista Beuc Teup": 2,
+  "Tronc": 1,
+  "bis - Variante": 3
+ },
+ "scheme": "colour"
+}

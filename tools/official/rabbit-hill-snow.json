@@ -1,0 +1,14 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Avalanch": 2,
+  "Bay St.": 1,
+  "Bunny Hill": 0,
+  "Bunny Hop": 1,
+  "Easter Bowl": 2,
+  "River Run": 0,
+  "Route 27": 1
+ },
+ "blue_black": []
+}
