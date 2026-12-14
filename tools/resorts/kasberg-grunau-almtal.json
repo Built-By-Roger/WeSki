@@ -1,0 +1,46 @@
+{
+ "id": "kasberg-grunau-almtal",
+ "name": "Kasberg Grünau - Almtal",
+ "region": "Upper Austria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/18701245",
+ "include_ways": [
+  29852183,
+  29852191,
+  29852203,
+  30248260,
+  30248264,
+  30248283,
+  30248290,
+  30248299,
+  30248311,
+  30248320,
+  51707236,
+  150528338,
+  1357844195
+ ],
+ "osm_bbox": [
+  13.9742,
+  47.8027,
+  14.0088,
+  47.8481
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "64a4879a2a2c802d498419c7f97401156810641a",
+  "cc": "AT",
+  "runs": 67,
+  "lifts": 13,
+  "rated": 0.985,
+  "skimap": "645",
+  "web": "https://www.kasberg.at/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

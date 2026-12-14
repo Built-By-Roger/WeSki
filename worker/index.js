@@ -4,7 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
 // The Worker entry module must export only handlers (functions or classes): wrangler dev / workerd rejects other named exports; constants belong in room.js.
-import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, SAVE_MS, SEND_MS, reportEmail, reportNoticeEmail, heldReportsEmail, HELLO_MS, MAX_SOCKETS, HELD_MAX } from './room.js';
+import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, heard, SAVE_MS, SEND_MS, reportEmail, reportNoticeEmail, heldReportsEmail, HELLO_MS, MAX_SOCKETS, HELD_MAX, PASS_CHECK_MS, OLD_GROUP_PASS_MS, EMPTY_MS, OPENING_MS, present } from './room.js';
 import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent, unknownPrices } from './accounts.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
@@ -148,6 +148,31 @@ async function groupOk(request, url, env, resort) {
   const code = (h.get('x-group') || url.searchParams.get('g') || '').toUpperCase(), member = h.get('x-member') || url.searchParams.get('m') || '';
   if (!CODE_RE.test(code) || !/^[A-Za-z0-9_-]{8,40}$/.test(member)) return false;
   return env.GROUPS.get(env.GROUPS.idFromName(code)).isMember(member, resort);
+}
+
+const tooManyGroups = (status) => json({ error: 'too_many_groups', message: 'You have made several groups already. Close one, or try again later.' }, status);
+
+async function createGroup(request, env) {
+  if (!(await passOk(request, env))) return json({ error: 'pass_required', message: 'Creating a group needs a pass. Joining a friend\'s group is free.' }, 402);
+  if (!(await netAllow(request, env, 'groups'))) return tooManyGroups(429);
+  const store = accounts(env), room = (code) => env.GROUPS.get(env.GROUPS.idFromName(code));
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const code = randomChars(ALPHABET, 6), place = await store.groupStart(session(request), code);
+    if (place.limited) return tooManyGroups(429);
+    if (place.open) {
+      // the rooms decide, so a group that ended without its message arriving still gives its place back
+      // (oldest first, and only one: asking ends a group nobody is in)
+      let ended;
+      for (const g of place.open) if (await room(g.code).over(g.at)) { ended = g; break; }
+      if (!ended) return tooManyGroups(409);
+      await store.groupEnded(ended.code, ended.at);
+      continue;
+    }
+    if (place.taken) continue;
+    if (await room(code).create(code, place.at, paywallOn(env) ? place.until : undefined)) return json({ code });
+    await store.groupEnded(code, place.at);
+  }
+  return json({ error: 'Could not create a group, try again' }, 503);
 }
 
 async function api(request, env, url, ctx) {
@@ -469,7 +494,7 @@ export default {
     flush(env, ctx);
     // directions data is part of the paid tier: served only with a pass when the paywall is on
     const graph = url.pathname.match(/^\/data\/([a-z0-9-]{2,40})\/graph\.json$/);
-    // Members of a group get it too, for meeting points (a group is only created with a pass, so someone paid).
+    // Members of a group get it too, for meeting points and friends, while the group's creator has a pass.
     if (graph && !(await passOk(request, env)) && !(await groupOk(request, url, env, graph[1]))) return json({ error: 'pass_required' }, 402);
     const map = await fromR2(request, env, url);
     if (map) return map;
@@ -477,15 +502,7 @@ export default {
       const res = await api(request, env, url, ctx);
       if (res) return res;
     }
-    if (url.pathname === '/api/groups' && request.method === 'POST') {
-      if (!(await passOk(request, env))) return json({ error: 'pass_required', message: 'Creating a group needs a pass. Joining a friend\'s group is free.' }, 402);
-      for (let attempt = 0; attempt < 5; attempt++) {
-        const code = randomChars(ALPHABET, 6);
-        const stub = env.GROUPS.get(env.GROUPS.idFromName(code));
-        if (await stub.create(code)) return json({ code });
-      }
-      return json({ error: 'Could not create a group, try again' }, 503);
-    }
+    if (url.pathname === '/api/groups' && request.method === 'POST') return createGroup(request, env);
     // Looking up a code and connecting to it are limited per network: only tries that find no group count, so a
     // group's own members reconnecting are never slowed, while guessing codes is (#223).
     const info = url.pathname.match(/^\/api\/groups\/([A-Za-z0-9]{6})$/);
@@ -531,7 +548,6 @@ function serveStatic(request, url) {
     'content-type': file.type,
     etag: file.etag,
     'cache-control': path.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache',
-    'referrer-policy': 'no-referrer',
   };
   if (request.headers.get('if-none-match') === file.etag) return new Response(null, { status: 304, headers });
   return new Response(request.method === 'HEAD' ? null : file.body, { headers });
@@ -541,7 +557,7 @@ const RETRY_MS = 60 * 60 * 1000;
 
 export class GroupRoom extends DurableObject {
   async load() {
-    if (this.room === undefined) { this.room = (await this.ctx.storage.get('room')) || null; this.savedTouched = this.room?.touched; }
+    if (this.room === undefined) { this.room = (await this.ctx.storage.get('room')) || null; this.savedHeard = heard(this.room); }
     return this.room;
   }
 
@@ -549,7 +565,7 @@ export class GroupRoom extends DurableObject {
     clearTimeout(this.saveTimer); this.saveTimer = null;
     this.savedAt = Date.now();
     await this.ctx.storage.put('room', this.room);
-    this.savedTouched = this.room.touched;
+    this.savedHeard = heard(this.room);
     await this.ctx.storage.setAlarm(Math.min(this.room.touched + IDLE_MS, this.room.heldDue ?? Infinity));
   }
 
@@ -564,8 +580,9 @@ export class GroupRoom extends DurableObject {
     }, wait);
   }
 
-  /** The group is over (closed by its creator, or idle for IDLE_MS): tell everyone, wipe all stored locations. */
+  /** The group is over (closed by its creator, idle for IDLE_MS, or empty): tell everyone, wipe all stored locations. */
   async wipe(reason) {
+    const { code, created } = this.room;
     const sent = await this.flush(), extra = this.room?.heldExtra || 0;
     const bye = JSON.stringify({ t: 'closed' });
     for (const s of this.ctx.getWebSockets()) {
@@ -574,10 +591,23 @@ export class GroupRoom extends DurableObject {
     clearTimeout(this.saveTimer); clearTimeout(this.sendTimer);
     this.saveTimer = this.sendTimer = null;
     this.room = null;
-    if (sent) return this.ctx.storage.deleteAll();
-    await this.ctx.storage.delete('room');
+    await (sent ? this.ctx.storage.deleteAll() : this.ctx.storage.delete('room'));
     if (extra) await this.ctx.storage.put('heldExtra', extra);
-    await this.ctx.storage.setAlarm(Date.now() + RETRY_MS);
+    if (!(await this.giveBack({ code, at: created })) || !sent) await this.ctx.storage.setAlarm(Date.now() + RETRY_MS);
+  }
+
+  /** Take an ended group off its creator's account. When that fails it is kept, and the alarm tries again. */
+  async giveBack(ended) {
+    if (!ended || !this.env?.ACCOUNTS) return true;
+    try {
+      await accounts(this.env).groupEnded(ended.code, ended.at);
+      await this.ctx.storage.delete('ended');
+      return true;
+    } catch (e) {
+      console.error('group place not given back', { message: e?.message });
+      await this.ctx.storage.put('ended', ended);
+      return false;
+    }
   }
 
   async flush() {
@@ -597,18 +627,36 @@ export class GroupRoom extends DurableObject {
     if (env?.RESEND_API_KEY && env?.MAIL_FROM) this.ctx.waitUntil(sendMail(env, REPORTS_TO, msg, this.ctx).catch(() => false));
   }
 
-  /** Create the room; false if the code is already in use. */
-  async create(code) {
+  /** Create the room; false if the code is already in use. passUntil: the end of its creator's pass. */
+  async create(code, at = Date.now(), passUntil = undefined) {
     if (await this.load()) return false;
-    this.room = newRoom(code, Date.now());
+    this.room = newRoom(code, at);
+    if (passUntil !== undefined) this.room.passUntil = Math.min(passUntil, at + PASS_CHECK_MS);
     await this.save();
     return true;
   }
 
-  /** Is this member id in the group, and is the group on this mountain? */
+  /** May this member have the mountain's directions data: in the group, on this mountain, and its creator has a pass? */
   async isMember(member, resort) {
+    const room = await this.load(), now = Date.now();
+    if (!room || room.resort !== resort || !Object.hasOwn(room.members, member)) return false;
+    if (room.passUntil > now) return true;
+    const until = room.passUntil === undefined ? now + OLD_GROUP_PASS_MS
+      : Math.min(await accounts(this.env).groupPass(room.code), now + PASS_CHECK_MS);
+    if (until <= now || this.room !== room) return false;
+    room.passUntil = until;
+    await this.save();
+    return true;
+  }
+
+  /** Is the group made at this time over? One that nobody is in any more ends here. */
+  async over(at) {
     const room = await this.load();
-    return !!room && room.resort === resort && !!room.members[member];
+    if (!room) return Date.now() - at >= OPENING_MS;
+    if (room.created !== at) return true;
+    if (present(room, Date.now()).length || Date.now() - room.touched < EMPTY_MS) return false;
+    await this.wipe('empty');
+    return true;
   }
 
   /** The mountain this group is on (see roomInfo), or null when there is no such group. */
@@ -658,11 +706,11 @@ export class GroupRoom extends DurableObject {
 
   sendState() {
     const now = (this.sentAt = Date.now());
-    const online = new Set(this.ctx.getWebSockets().map((ws) => ws.deserializeAttachment()?.id).filter(Boolean));
+    // someone who left gets no more group updates, also on another connection of theirs, until it says hello again
+    const views = this.ctx.getWebSockets().map((ws) => [ws, ws.deserializeAttachment()?.id]).filter(([, id]) => id && Object.hasOwn(this.room.members, id));
+    const online = new Set(views.map(([, id]) => id));
     // each member gets their own view: people they blocked, or who blocked them, are left out
-    for (const ws of this.ctx.getWebSockets()) {
-      const viewer = ws.deserializeAttachment()?.id;
-      if (!viewer) continue;
+    for (const [ws, viewer] of views) {
       try { ws.send(JSON.stringify({ t: 'state', ...publicState(this.room, online, now, viewer) })); } catch { /* socket closing */ }
     }
   }
@@ -712,7 +760,8 @@ export class GroupRoom extends DurableObject {
     if (res.changed) {
       await (res.pos ? this.saveSoon() : this.save());
       this.broadcast();
-    } else if (touchDue(room, this.savedTouched)) await this.save();   // keep the activity time
+    } else if (touchDue(room, this.savedHeard)) await this.save();   // keep the activity times
+    if (res.gone) { ws.send(JSON.stringify({ t: 'gone' })); ws.close(1000, 'left'); }
   }
 
   async webSocketClose(ws) {
@@ -730,7 +779,8 @@ export class GroupRoom extends DurableObject {
   async alarm() {
     const room = await this.load();
     if (!room) {
-      if (!(await this.flush())) await this.ctx.storage.setAlarm(Date.now() + RETRY_MS);
+      const told = await this.giveBack(await this.ctx.storage.get('ended'));
+      if (!(await this.flush()) || !told) await this.ctx.storage.setAlarm(Date.now() + RETRY_MS);
       return;
     }
     const now = Date.now(), due = room.touched + IDLE_MS;

@@ -1,0 +1,47 @@
+{
+ "id": "kaberlaba",
+ "name": "Kaberlaba",
+ "region": "Vicenza, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/9767951",
+ "include_ways": [
+  123876112,
+  126498840,
+  126498866,
+  325331443,
+  325331622,
+  325331623,
+  1418757601
+ ],
+ "osm_bbox": [
+  11.4921,
+  45.8422,
+  11.5038,
+  45.8571
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f959273518ba72d7f047c7a6e5d468b2de464321",
+  "cc": "IT",
+  "runs": 6,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "13782",
+  "web": "https://www.kaberland.com/inverno/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them); lifts not joined to the rest of the map (isolated by rule): Lift"
+}

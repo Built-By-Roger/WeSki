@@ -1,7 +1,8 @@
 # SkiWithMe Pass: the paid tier
 
-Written 2026-11-20. The switch `PAYWALL` in both wrangler configs is `"off"` until launch: everything is free and the
-pass screen says so. Turning it `"on"` (after the owner's accounts are set up) enforces everything below.
+Written 2026-11-20. The switch `PAYWALL` is `"on"` in both wrangler configs since the Paddle go-live switch (#165), with
+`PADDLE_ENV` "production" in `wrangler.assets.jsonc`, so everything below is enforced. With it `"off"`, everything is free
+and the pass screen says "free during the preview".
 
 ## Free and paid
 
@@ -14,7 +15,7 @@ Changed by the owner on 2026-11-23 (issue #115): the Forecast, saved days and of
 | Search, legend, mountain weather (the weather sheet: now, today and 7 days) | All saved ski days, stats and replays, including days recorded before buying |
 | Ski forecast: today's and tomorrow's score for one mountain | The full Forecast: every listed mountain, the whole week, calendar, sorting by day, trip planner |
 | Joining a group and sharing locations | "Download for offline": whole mountains stored ahead of time, list with sizes, delete |
-| Group meeting points; directions to a meeting point or to a friend in the group (owner, 2026-11-21) | |
+| Group meeting points; directions to a meeting point or to a friend in the group while the group's creator has a pass | |
 | Tracking and saving every ski day (automatic), today's stats and today's saved days | |
 | Emergency (SOS) sheet, offline | |
 | Report a map mistake, map help | |
@@ -123,11 +124,20 @@ when the terms change), after 365 days, or when the record is missing. Signed-in
   - Directions data. The build moves each resort's routing graph out of `resort.json` into `graph.json`
     (`vite.config.js`). The Worker returns 402 for `/data/<id>/graph.json` unless the request carries a session cookie
     of an account with an active pass. Without the graph the phone cannot compute routes.
-  - Creating groups (`POST /api/groups` returns 402).
+  - Creating groups (`POST /api/groups` returns 402). An account can have 3 groups going that it created
+    (`GROUPS_PER_ACCOUNT`; a 4th gets 409) and create 10 a day (`GROUPS_PER_DAY`; 429); one network can create 60 an hour
+    (429). A group that ends gives its place back by a message to `Accounts`; before refusing a 4th, the server also
+    asks the three groups themselves, so a lost message never keeps a place (the room also sends it again every hour). A group with nobody in it for 10 minutes
+    (members away for 3 hours do not count) is ended then. The app says "You have made several groups already" for both.
   - Exception: `graph.json` with the headers `x-group: <group code>` and `x-member: <member id>` (since #228; before,
     `?g=<code>&m=<id>` in the address, which logs can record and which is still read for phones not yet updated) is served when that member id is in that group and the group
-    is on that mountain (`GroupRoom.isMember`), so free members get meeting points and directions to friends. Every
-    group was created by someone with a pass. The phone allows only those routes (`needRouter('group')`); directions
+    is on that mountain (`GroupRoom.isMember`), so free members get directions to meeting points and friends while the
+    group's creator has a pass. The group stores when
+    the pass ends and asks `Accounts` again then, and at least once a day (`PASS_CHECK_MS`), so a renewal, an upgrade,
+    a refund or a deleted account counts. Once the creator has no pass, members get the same 402 as outside a group, and the
+    pass pop-up says why; the group, positions and meeting points go on, and directions return if the pass is renewed. Owner
+    accounts have no end; a free day counts as a pass. A group with no record of its creator's pass has directions for 7 days from its
+    first request (`OLD_GROUP_PASS_MS`). The phone allows only those routes (`needRouter('group')`); directions
     to places and pins with that copy are a phone-only gate, and leaving the group drops the copy.
   - The pass itself: only Paddle's signed webhook (`/api/paddle/webhook`, HMAC-SHA256 over `ts:body`, 5-minute replay
     window, each event applied once) creates purchases. The phone never tells the server it has paid.
@@ -149,6 +159,10 @@ when the terms change), after 365 days, or when the record is missing. Signed-in
   after the pass ends (the service worker asks the server first and deletes the copy on a 402, but cannot stop a copy
   made by hand). OpenStreetMap's licence (ODbL) also means the derived map database must be offered on request
   (`/legal/credits.html` says so). The paid value is the working, checked, up-to-date service, not secret data.
+
+The phone side is `src/account.js` and the `pass` sheet in `src/main.js`. `public/sw.js` fetches `graph.json` from the
+network first and drops its copy on a 402. Accounts live in the Durable Object `Accounts` (one, SQLite); reports and map-help counts in
+`ResortLog` (one per resort), both in `worker/stores.js` (migration tag v2).
 
 Sign-in: email with a 6-digit code (also a link, for browsers). The code is needed because on iPhone a link in an
 email opens Safari, which does not share sign-ins with the app added to the home screen. Limits: 3 emails per address
@@ -288,7 +302,8 @@ app launch together).
    (Season and Crew as yearly subscriptions). Create a notification destination for
    `https://<domain>/api/paddle/webhook` with the events `transaction.completed`, `subscription.created`,
    `subscription.updated`, `subscription.canceled`, `adjustment.created`, `adjustment.updated`. Put its secret in Cloudflare as `PADDLE_WEBHOOK_SECRET`. Send
-   Claude the client-side token and the four price ids (these are not secret). Test in Paddle's sandbox first.
+   Claude the client-side token and the four price ids (these are not secret). Test in Paddle's sandbox first: the test site
+   uses it ("Test site" in `docs/DEVELOPMENT_PROCESS.md`).
 5. Have a lawyer read the terms and privacy policy once (optional but recommended; Claude drafted them; they are
    not legal advice). Decide the governing-law state.
 6. The daily email of map-mistake reports needs nothing to set up: it uses the sign-in mail account (Resend, step 3)
@@ -310,3 +325,20 @@ owner). The first upgrade to expect is the Workers Paid plan, $5 a month for the
 `COMP_EMAILS` (Cloudflare secret, comma-separated emails) gives those accounts every paid feature with no end date
 (`Accounts.isComp` in `worker/stores.js`; `/api/me` shows `pass.comp`). They can also add up to 3 crew emails, who
 get the pass too. The emails stay out of the code and the repository.
+
+## How it looks in the app
+
+- Paid buttons stay visible to free users with a small "Pass" badge (`passBadge`); tapping one opens a short pop-up
+  (`upsell(why)` in `src/main.js`: free day, See plans, Not now). Nothing would show if `PAYWALL` were switched off.
+- Start screen: a "Sign in" button (account initial once signed in, teal ring with a pass) at the top right of the
+  "Find your mountain" panel opens the pass sheet above the start screen (`renderAcctChip`, `#sheet.over-start`).
+  Appearance & advanced has "Simulate free tier" (`acct.setSimFree`): the phone acts as if it had no pass, to try the
+  badges and pop-up. The Paddle sandbox is used by the test site (prices and test token in `tools/preview/wrangler.jsonc`).
+- Buy buttons show to everyone once Paddle is connected; without an account, Buy highlights the sign-in card
+  ("Create your account or sign in") and opens checkout for that plan right after the code (`buyPlan`, `S.buyAfter`).
+- Links to `/legal/*` and `/about` inside the app open in a viewer over the app (`openDoc`, `#docview`, big Back
+  button), so the map, group and panel stay as they were. The pages load `/legal/back.js`: inside the viewer they hide
+  their own "Back to the app" bar and a link to the app closes the viewer; opened on their own they show the bar.
+- The public website for Paddle's review is `public/about.html` (served at `/about`): features, free vs pass, prices,
+  install steps, contact, company. Link legal pages without `.html` (`/legal/terms`); the server redirects `.html`, and
+  `public/sw.js` leaves page loads of `/legal/` and `/about` to the network (answering them broke on that redirect).

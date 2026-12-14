@@ -63,7 +63,7 @@ function current(resort) {
 }
 // Part of the SkiWithMe Pass (owner, 2026-11-23): without one, a free taste of one mountain's today and tomorrow.
 const hasPass = () => host.pass?.() ?? true;
-const tasteOf = () => fc.pick || tasteResort(fc.here, fc.list);
+const tasteOf = () => tasteResort(fc.here, fc.list, fc.pick);
 const todayOf = (r) => (r?.tz ? localToday(r.tz) : null);
 
 // The mountain the skier is at, when the Forecast opens from inside a resort (setHere): shown first, tagged
@@ -214,7 +214,7 @@ function credits(forecasts) {
   return `<p class="fc-credit"><a href="/legal/credits#wx" target="_blank" rel="noopener noreferrer">${t('Credits')}</a>${sources.has('met') ? ` · ${t('gusts estimated')}` : ''}</p>`;
 }
 
-const back = (act, label) => `<button class="fc-back" data-act="${act}">‹ ${t(label)}</button>`;
+const back = (act, label) => `<button class="fc-back" data-act="${esc(act)}">‹ ${esc(t(label))}</button>`;
 
 const offlineBanner = () => (online() ? '' : `<div class="wx-note warn">${t('You’re offline. Showing saved forecasts.')}</div>`);
 
@@ -235,7 +235,7 @@ function cellHtml(row, date) {
   const { resort, entry: e } = row;
   const label = nameOf(resort);
   const long = fmtLongDate(date);
-  const open = `data-act="fc-day" data-r="${esc(resort.id)}" data-d="${date}"`;
+  const open = `data-act="fc-day" data-r="${esc(resort.id)}" data-d="${esc(date)}"`;
   if (e.state === 'loading') return `<td><button class="fc-cell skeleton" ${open} aria-label="${esc(t('{0}, {1}: {2}.', label, long, t('Loading forecasts…')))}"><span class="sk"></span><span class="sk short"></span></button></td>`;
   const day = dayOf(row.forecast, date);
   const plain = (cls, top, line) => `<td><button class="fc-cell ${cls}" ${open} aria-label="${esc(t('{0}, {1}: {2}.', label, long, line))}"><b class="st">${top}</b><span class="win">${esc(line)}</span></button></td>`;
@@ -252,7 +252,7 @@ function cellHtml(row, date) {
     : w.kind === 'hidden'
     ? t('{0}, {1}: ski score {2}, {3}. Confidence {4}.', label, long, shown, t(word), t(day.confidence.level))
     : t('{0}, {1}: ski score {2}, {3}. Best window {4}. Confidence {5}.', label, long, shown, t(word), winText, t(day.confidence.level));
-  return `<td><button class="fc-cell b${band}" ${open} aria-label="${esc(aria)}"><span class="sc"><b>${shown}</b><span class="lb">${t(word)}</span></span><span class="win" aria-hidden="true">${esc(winText)}</span><span class="conf" aria-hidden="true">${bars(level)}${confWord(day.confidence.level, true)}</span></button></td>`;
+  return `<td><button class="fc-cell b${band}" ${open} aria-label="${esc(aria)}"><span class="sc"><b>${shown}</b><span class="lb">${t(word)}</span></span><span class="win" aria-hidden="true">${esc(winText)}</span><span class="conf" aria-hidden="true">${bars(level)}${esc(confWord(day.confidence.level, true))}</span></button></td>`;
 }
 
 function rowHtml(row, dates, topId, closeIds = null) {
@@ -280,7 +280,7 @@ function emptyCalendar() {
 function tasteDayCard(resort, forecast, date, i) {
   const label = i === 0 ? t('Today') : t('Tomorrow');
   const day = dayOf(forecast, date);
-  const open = `data-act="fc-day" data-r="${esc(resort.id)}" data-d="${date}"`;
+  const open = `data-act="fc-day" data-r="${esc(resort.id)}" data-d="${esc(date)}"`;
   if (!day || day.status === 'closed' || day.status === 'insufficient') {
     const word = !day ? t('No forecast') : day.status === 'closed' ? t('Closed') : t('Insufficient data');
     return `<button class="fc-cell none fc-taste-day" ${open}><span class="win">${label} · ${esc(fmtShortDate(date))}</span><b class="st">${esc(word)}</b></button>`;
@@ -301,7 +301,7 @@ function sheetTaste() {
   let body;
   if (e.state === 'nodata') body = `<div class="card"><p class="sub">${esc(unavailableText(resort))}</p></div>`;
   else if (!forecast && e.state === 'loading') body = `<div class="card"><span class="sk big"></span><p class="sub">${t('Loading forecasts…')}</p></div>`;
-  else if (!forecast) body = `<div class="card"><p class="sub">${online() ? t('Couldn’t load the forecast for {0}.', nameOf(resort)) : t('Not saved on this device while you’re offline.')}</p><button class="btn alt" data-act="fc-retry" data-r="${esc(resort.id)}">${t('Try again')}</button></div>`;
+  else if (!forecast) body = `<div class="card"><p class="sub">${online() ? esc(t('Couldn’t load the forecast for {0}.', nameOf(resort))) : t('Not saved on this device while you’re offline.')}</p><button class="btn alt" data-act="fc-retry" data-r="${esc(resort.id)}">${t('Try again')}</button></div>`;
   else {
     const dates = tasteDates(forecast.scored.days.map((d) => d.date), todayOf(resort));
     body = dates.length
@@ -332,7 +332,7 @@ export function sheetCalendar() {
   const failedAll = all.length > 0 && all.every((r) => r.entry.state === 'error');
   const todays = [...hereExtra(), ...fc.list].filter((r) => r.tz).map((r) => localToday(r.tz)).sort();
   const dayLabel = (d) => (d === todays[0] ? t('Today') : d === nextDay(todays[0]) ? t('Tomorrow') : fmtWeekday(d));
-  const head = dates.map((d) => `<th scope="col" aria-sort="${d === sortDate ? 'descending' : 'none'}"><button class="fc-datehead${d === sortDate ? ' on' : ''}" data-act="fc-sort" data-d="${d}"><span>${dayLabel(d)}</span><b>${fmtDayNumber(d)}</b><i aria-hidden="true">${d === sortDate ? '↓' : '↕'}</i></button></th>`).join('');
+  const head = dates.map((d) => `<th scope="col" aria-sort="${d === sortDate ? 'descending' : 'none'}"><button class="fc-datehead${d === sortDate ? ' on' : ''}" data-act="fc-sort" data-d="${esc(d)}"><span>${dayLabel(d)}</span><b>${fmtDayNumber(d)}</b><i aria-hidden="true">${d === sortDate ? '↓' : '↕'}</i></button></th>`).join('');
   const table = dates.length
     ? `<div class="fc-scroll"><table class="fc-grid"><caption class="sr">${t('Ski score for each mountain on your list, by date')}</caption><thead><tr><th scope="col" class="fc-corner"><span class="sr">${t('Mountain')}</span></th>${head}</tr></thead><tbody>${shown.map((r) => rowHtml(r, dates, topId, closeIds)).join('')}</tbody></table></div>`
     : `<div class="fc-scroll"><table class="fc-grid"><tbody>${shown.map((r) => rowHtml(r, ['·'], null)).join('')}</tbody></table></div>`;
@@ -413,7 +413,7 @@ function siteCard(resort, forecast, day) {
       <dt>${t('Snow surface')}</dt><dd>${none ? t('Not in forecast') : esc(codeText(hourSite.surface, 'Not in forecast'))}</dd></dl></div>`;
   };
   const cols = single ? col(t('Mountain (one estimate)'), singleKey, rep.base ?? rep.upper) : col(t('Base'), 'base', rep.base) + col(t('Summit'), 'summit', rep.upper);
-  const switcher = `<div class="seg solid fc-tod" role="group" aria-label="${esc(t('Time of day'))}">${blocks.map((b) => `<button data-act="fc-tod" data-v="${b.id}" aria-pressed="${b.id === pick.id}" class="${b.id === pick.id ? 'on' : ''}">${t(b.label)}</button>`).join('')}</div>`;
+  const switcher = `<div class="seg solid fc-tod" role="group" aria-label="${esc(t('Time of day'))}">${blocks.map((b) => `<button data-act="fc-tod" data-v="${esc(b.id)}" aria-pressed="${b.id === pick.id}" class="${b.id === pick.id ? 'on' : ''}">${esc(t(b.label))}</button>`).join('')}</div>`;
   return `<div class="card"><h3>${t('Base and summit')}</h3>${switcher}<p class="sub">${esc(fmtHour(rep.hour))}</p><div class="fc-sites${single ? ' one' : ''}">${cols}</div></div>`;
 }
 
@@ -429,7 +429,7 @@ function dayBody(resort, forecast, day) {
   const range = fmtHourRange(from, to);
   const cbox = (v, l) => `<div class="box cap"><b>${v}</b><span>${l}</span></div>`;
   const blocks = timeBlocks(day);
-  const blockList = () => `<div class="card"><h3>${t('Time blocks')}</h3><p class="sub">${t('Hourly detail is less reliable this far ahead, so scores are shown in time blocks.')}</p><ul class="fc-blocks" role="list">${blocks.map((b) => { const s = bandOf(b.score); return `<li><b>${t(b.label)}</b><span>${esc(fmtHourRange(b.from, b.to))}</span><span>${s.shown} ${t(s.label)}</span>${day.broadWindow?.part === b.id ? tag('Best window') : ''}</li>`; }).join('')}</ul></div>`;
+  const blockList = () => `<div class="card"><h3>${t('Time blocks')}</h3><p class="sub">${t('Hourly detail is less reliable this far ahead, so scores are shown in time blocks.')}</p><ul class="fc-blocks" role="list">${blocks.map((b) => { const s = bandOf(b.score); return `<li><b>${esc(t(b.label))}</b><span>${esc(fmtHourRange(b.from, b.to))}</span><span>${s.shown} ${t(s.label)}</span>${day.broadWindow?.part === b.id ? tag('Best window') : ''}</li>`; }).join('')}</ul></div>`;
   const hourly = () => `<div class="card"><h3>${t('Hourly scores')}</h3>${chartSvg(day)}<p class="fc-legend"><span aria-hidden="true">▲</span> ${t('Peak hour')} · <span aria-hidden="true">▬</span> ${t('Best window')}</p>${hourList(day)}</div>`;
   const detail = day.detail === 'hourly' ? hourly() : day.detail === 'windows' ? blockList() : '';
   const hidden = w.kind === 'hidden';
@@ -437,7 +437,7 @@ function dayBody(resort, forecast, day) {
   const statusOld = forecast.status && !forecast.status.assumed && isStale(statusAgeHours(forecast.status, Date.now()));
   const noSeason = seasonUnknown(forecast);
   return `
-    <div class="fc-hero b${band}"><div class="score"><b>${shown}</b><span>${t(label)}</span></div><div class="meta"><span>${t('Score out of 100')}</span>${day.range ? `<span>${t('Likely range: {0}–{1}', roundHalfUp(day.range.low), roundHalfUp(day.range.high))}</span>` : ''}<span>${t('Confidence: {0}', t(day.confidence.level))} ${bars(CONF_LEVEL[day.confidence.level])}</span></div></div>
+    <div class="fc-hero b${band}"><div class="score"><b>${shown}</b><span>${t(label)}</span></div><div class="meta"><span>${t('Score out of 100')}</span>${day.range ? `<span>${t('Likely range: {0}–{1}', roundHalfUp(day.range.low), roundHalfUp(day.range.high))}</span>` : ''}<span>${esc(t('Confidence: {0}', t(day.confidence.level)))} ${bars(CONF_LEVEL[day.confidence.level])}</span></div></div>
     <p class="fc-why">${esc(codeText(day.explain))}</p>
     <p class="fc-note">${esc(codeText(day.confidence.reason))}</p>
     ${day.range ? `<p class="fc-note">${t('The range shows how the score moves if the temperature, snow or wind ends up at the low or high end of the MeteoSwiss ensemble forecast.')}</p>` : ''}
@@ -445,7 +445,7 @@ function dayBody(resort, forecast, day) {
     ${statusOld ? `<p class="fc-notice">${t('Opening hours and closures are from an older check, so they are treated as assumed.')}</p>` : ''}
     ${noSeason ? `<p class="fc-note">${t('Season dates unknown. This score assumes the lifts are running.')}</p>` : ''}
     <div class="boxes b3 fc-facts">${boxes}</div>
-    ${hidden ? '' : `<p class="fc-note">${t('Window timing confidence: {0}.', t(day.windowConfidence.level))} ${esc(codeText(day.windowConfidence.reason))}</p>`}
+    ${hidden ? '' : `<p class="fc-note">${esc(t('Window timing confidence: {0}.', t(day.windowConfidence.level)))} ${esc(codeText(day.windowConfidence.reason))}</p>`}
     ${detail}
     ${day.detail === 'hourly' || day.detail === 'windows' ? siteCard(resort, f, day) : ''}`;
 }
@@ -462,7 +462,7 @@ export function sheetDay(arg) {
   const dates = forecast ? forecast.scored.days.map((d) => d.date) : [];
   const i = dates.indexOf(arg.date);
   const locked = (d) => free && !forecastDayOpen(false, dates, d, todayOf(resort));
-  const step = (dir, d) => (d && locked(d) ? `<button class="btn sm alt" data-act="fc-upsell">${esc(fmtWeekday(d))} › <span class="pass-badge">${t('Pass')}</span></button>` : d ? `<button class="btn sm alt" data-act="fc-step" data-dir="${dir}" data-r="${esc(resort.id)}" data-d="${d}" aria-label="${esc(t(dir === 'prev' ? 'Previous day, {0}' : 'Next day, {0}', fmtLongDate(d)))}">${dir === 'prev' ? `‹ ${esc(fmtWeekday(d))}` : `${esc(fmtWeekday(d))} ›`}</button>` : '<span></span>');
+  const step = (dir, d) => (d && locked(d) ? `<button class="btn sm alt" data-act="fc-upsell">${esc(fmtWeekday(d))} › <span class="pass-badge">${t('Pass')}</span></button>` : d ? `<button class="btn sm alt" data-act="fc-step" data-dir="${dir}" data-r="${esc(resort.id)}" data-d="${esc(d)}" aria-label="${esc(t(dir === 'prev' ? 'Previous day, {0}' : 'Next day, {0}', fmtLongDate(d)))}">${dir === 'prev' ? `‹ ${esc(fmtWeekday(d))}` : `${esc(fmtWeekday(d))} ›`}</button>` : '<span></span>');
   const stepper = i >= 0 || forecast ? `<div class="fc-stepper" role="group" aria-label="${esc(t('Change day'))}">${step('prev', dates[i - 1])}${step('next', dates[i + 1])}</div>` : '';
   let body;
   if (e.state === 'nodata') body = `<div class="card"><p class="sub">${esc(unavailableText(resort))}</p></div>`;

@@ -1,0 +1,37 @@
+{
+ "id": "sciistica-ventasso-laghi",
+ "name": "Area Sciistica Ventasso Laghi",
+ "region": "Reggio Nell'Emilia, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/379703134",
+ "include_ways": [
+  310146376,
+  310147175
+ ],
+ "osm_bbox": [
+  10.2661,
+  44.3752,
+  10.2831,
+  44.3902
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "17176ad6d61a72ec67a79cc7e857a1a89bff6b27",
+  "cc": "IT",
+  "runs": 11,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "5117",
+  "web": "https://stazione-sciistica-ventasso-laghi.webnode.it/"
+ },
+ "area_name": "Area Sciistica Ventasso Laghi",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -5,11 +5,11 @@ import { readState, gotWorse, LEVELS_TEXT } from './assess.mjs';
 export const ALERT_LABEL = 'usage-alert';
 export const SUMMARY_LABEL = 'usage-summary';
 
-/** A tiny GitHub REST client: gh(method, path, body) -> parsed JSON. */
+/** A tiny GitHub REST client: gh(method, path, body) -> parsed JSON. Without a token it can only read public things. */
 export function client({ token, repo, fetchFn = fetch }) {
   return async (method, path, body) => {
     const res = await fetchFn(`https://api.github.com/repos/${repo}${path}`, {
-      method, headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'user-agent': 'weski-build', 'content-type': 'application/json' },
+      method, headers: { ...(token && { authorization: `Bearer ${token}` }), accept: 'application/vnd.github+json', 'user-agent': 'weski-build', 'content-type': 'application/json' },
       body: body ? JSON.stringify(body) : undefined,
     });
     if (method === 'POST' && path === '/labels' && res.status === 422) return null; // the label already exists

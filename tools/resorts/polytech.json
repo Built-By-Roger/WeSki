@@ -1,0 +1,38 @@
+{
+ "id": "polytech",
+ "name": "Горнолыжная база Политех, Polytech ski resort",
+ "region": "Chuy, KG",
+ "tz": "Asia/Bishkek",
+ "auto": true,
+ "area_osm": "way/1233994798",
+ "include_ways": [
+  1237284446,
+  1237284447,
+  1237284448
+ ],
+ "osm_bbox": [
+  74.4945,
+  42.6302,
+  74.5159,
+  42.6494
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "57d52631517a9e42d8ee8ca08c974b08c2bf1a88",
+  "cc": "KG",
+  "runs": 7,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Горнолыжная база Политех",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

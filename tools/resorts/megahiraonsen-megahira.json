@@ -1,0 +1,38 @@
+{
+ "id": "megahiraonsen-megahira",
+ "name": "女鹿平温泉めがひらスキー場, Megahiraonsen Megahira",
+ "region": "Hiroshima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1188617893",
+ "include_ways": [
+  451787834,
+  451787835,
+  451787837
+ ],
+ "osm_bbox": [
+  132.1227,
+  34.4915,
+  132.1469,
+  34.5021
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "df8061fee97287c701f70762d6f6334242cc6443",
+  "cc": "JP",
+  "runs": 8,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1774",
+  "web": "https://www.megahira.co.jp/"
+ },
+ "area_name": "女鹿平温泉めがひらスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

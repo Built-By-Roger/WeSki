@@ -1,24 +1,20 @@
 name: iPhone beta
+# Builds the iPhone app and sends it to TestFlight: for every published release (#433), or by hand on main or a v* tag.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'index.html'
-      - 'ios-beta/**'
-      - 'package*.json'
-      - 'vite.config.js'
-      - 'tools/heights_pack.mjs'
-      - '.github/workflows/ios-beta.yml'
+  release:
+    types: [published]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   build:
+    # not for a pre-release, nor for a release whose tag is not a version
+    if: github.event_name != 'release' || (startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease)
     runs-on: macos-26
+    # The signing secrets are only given to runs on main and v* tags; a hand run on another branch builds without them (#324).
+    environment: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || '' }}
     timeout-minutes: 35
-    # One build and upload at a time. Only this job is serialised here, so a new merge's build does not wait behind
+    # One build and upload at a time. Only this job is serialised here, so a new release's build does not wait behind
     # the previous run's distribute job (which can poll Apple for up to 40 minutes); that job has its own group.
     concurrency:
       group: skiwithme-ios-beta
@@ -75,7 +71,7 @@ jobs:
             ${{ runner.temp }}/SkiWithMe-unsigned.zip
             ${{ runner.temp }}/SkiWithMe-launch.png
       - name: Sign and upload to TestFlight
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         working-directory: ios-beta
         shell: bash
         env:
@@ -151,8 +147,9 @@ jobs:
           rm -f "$signing/AuthKey_$KEY_ID.p8"
   distribute:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    environment: production
     timeout-minutes: 50
     concurrency:
       group: skiwithme-ios-distribute
@@ -171,7 +168,7 @@ jobs:
           ASC_KEY_ID: P23JUVP933
           ASC_ISSUER_ID: 310f2b16-3524-41de-a797-be8b331d6f1f
           BUILD_NUMBER: ${{ needs.build.outputs.build_number }}
-          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          RELEASE_TITLE: ${{ github.event.release.name || github.event.release.tag_name }}
           TESTFLIGHT_GROUPS: dev
         run: |
           set -euo pipefail
@@ -182,6 +179,6 @@ jobs:
           printf '%s' "$API_KEY" | base64 -d > "$key"
           unset API_KEY
           export ASC_KEY_PATH="$key"
-          WHATS_NEW=$(printf '%s' "${COMMIT_MESSAGE:-}" | head -n 1)
+          WHATS_NEW=$(printf '%s' "${RELEASE_TITLE:-}" | head -n 1)
           export WHATS_NEW
           python3 testflight_distribute.py

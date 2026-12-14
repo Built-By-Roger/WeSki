@@ -184,7 +184,7 @@ export default {
   760: 'Aiuta a migliorare le mappe, segnala un errore', 761: 'Tutti i crediti e le licenze', 762: 'Segnala qui un errore della mappa',
   763: 'I pagamenti non sono ancora aperti.', 764: 'Impossibile aprire il pagamento. Controlla la connessione.',
   765: 'Attivare la posizione', 766: 'SkiWithMe usa la tua posizione su questo telefono per mostrare dove sei, su quale pista, le indicazioni e le statistiche. Resta sul tuo telefono, a meno che tu crei un gruppo o ti unisca a uno: allora i membri vedono la tua posizione.', 767: 'Aiuti a migliorare le mappe?', 768: 'Dopo ogni giornata, invia quali piste hai fatto e i punti in cui hai sciato fuori dalle piste della mappa. Mai la tua traccia, gli orari, la velocità o chi sei, e niente da rifugi, parcheggi o impianti. Puoi cambiarlo quando vuoi in Altro → Privacy e aiuto alla mappa.', 769: 'Sì, aiuta a migliorare le mappe', 770: 'No, grazie', 771: 'Tocca la mappa dove c’è l’errore, poi tocca di nuovo questo pulsante (o «Segnala qui un errore della mappa» sul segnaposto).',
-  772: 'Punti d’incontro del gruppo, con indicazioni per arrivarci o raggiungere gli amici', 773: 'all’anno',
+  772: 'Punti d’incontro del gruppo; indicazioni per arrivarci o raggiungere gli amici finché chi ha creato il gruppo ha un pass', 773: 'all’anno',
   774: 'Ho letto e accetto i Termini d’uso e l’Informativa sulla privacy, compresa l’assunzione del rischio.', 775: 'Ho capito e accetto',
   776: 'Indicazioni ovunque sulla montagna', 777: 'Indicazioni passo passo e vocali verso qualsiasi pista, impianto, rifugio o segnaposto, su piste del tuo livello.', 778: 'Crea il tuo gruppo', 779: 'Crea un gruppo, condividi il codice e vedi tutti sulla mappa. Gli amici entrano gratis.', 780: 'Tutto lo storico delle giornate', 781: 'Tutte le giornate di sci salvate, con replay e statistiche.', 782: 'Pass', 783: 'Incluso nello SkiWithMe Pass', 784: 'Pass giornaliero {0} · Pass stagionale {1} all’anno', 785: 'Accedi e prova un giorno gratis', 786: 'Vedi i piani', 787: 'Non ora',
   788: 'Info',
@@ -836,4 +836,7 @@ export default {
   1841: "Ambulanza",
   1842: "Polizia",
   1843: "Vigili del fuoco",
+  1844: "Riprendi condivisione",
+  1845: "Hai già creato diversi gruppi. Chiudine uno o riprova più tardi.",
+  1846: "Le indicazioni verso gli amici e i punti d’incontro funzionano finché chi ha creato il gruppo ha un pass.",
 };

@@ -27,7 +27,7 @@ function askNotifications(notice) {
     .catch(console.warn);
   return notificationsAsked;
 }
-export const server = 'https://skiwithme.builtbyroger.app';
+export const server = 'written by prepare.mjs';
 const bundledFetch = window.fetch.bind(window);
 const remoteMaps = bundledFetch('/data/r2.json').then(r => r.json()).then(data => new Set(data.ids));
 let mapDB;
@@ -126,26 +126,32 @@ export class PhoneLocator extends Locator {
   setBackground(enabled) {
     if (this.backgroundEnabled === enabled) return;
     this.backgroundEnabled = enabled;
-    if (this.watch != null && !this.sim) { this.stop(); this.start(); }
+    if (this.watch != null && !this.sim) { const {ask} = this.watch; this.stop(); this.start(ask); }
   }
-  start() {
-    if (this.sim || this.watch != null) return;
-    const token = {};
+  /** A start that asked nothing counts only once a position arrives, so the skier's next tap can still ask. */
+  get active() { return this.sim || Boolean(this.watch?.ask); }
+  startIfAllowed() { this.start(false); }
+  start(ask = true) {
+    if (this.sim || (this.watch && (this.watch.ask || !ask))) return;
+    this.stop();
+    const token = {ask};
     this.watch = token;
     const fail = error => {
       if (this.watch !== token) return;
+      if (!token.ask) { this.stop(); return; }
       this.onError(error.code === 'NOT_AUTHORIZED' ? (ANDROID ? 'Location is blocked. Open Settings → Apps → SkiWithMe → Permissions → Location to enable tracking.' : 'Location is blocked. Open iPhone Settings → SkiWithMe → Location to enable tracking.') : error.message);
       if (error.code === 'NOT_AUTHORIZED') this.stop();
     };
     // In the background on Android, ask for notifications first, so the tracking notification can show.
-    const ready = ANDROID && this.backgroundEnabled ?
+    const ready = ANDROID && ask && this.backgroundEnabled ?
       Promise.race([askNotifications(m => this.onNotice(m)), new Promise(resolve => setTimeout(resolve, notificationsAskTimeout))]) : Promise.resolve();
     token.promise = ready.then(() => this.watch !== token ? null : background.addWatcher({
-      requestPermissions:true, stale:false, distanceFilter:2,
+      requestPermissions:ask, stale:false, distanceFilter:2,
       ...(this.backgroundEnabled ? {backgroundMessage:'Recording your ski session'} : {})
     }, (fix, error) => {
       if (error) { fail(error); return; }
       if (!fix || this.watch !== token) return;
+      token.ask = true;
       this.onFix({lat:fix.latitude, lon:fix.longitude, acc:fix.accuracy, alt:fix.altitude ?? NaN,
         heading:fix.bearing != null && fix.speed > 1 ? fix.bearing * Math.PI / 180 : null,
         speed:fix.speed, t:fix.time ?? Date.now()});

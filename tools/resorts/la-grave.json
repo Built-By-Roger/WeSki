@@ -1,0 +1,39 @@
+{
+ "id": "la-grave",
+ "name": "La Grave",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/45146740",
+ "include_ways": [
+  44605998,
+  225935724,
+  260106977
+ ],
+ "osm_bbox": [
+  6.2435,
+  44.9917,
+  6.3153,
+  45.0473
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "93786d96853572c25eee46045a183144e3652788",
+  "cc": "FR",
+  "runs": 9,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "724",
+  "web": "https://www.la-grave.com"
+ },
+ "area_name": "La Grave",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

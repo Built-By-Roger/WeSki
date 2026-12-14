@@ -1,0 +1,40 @@
+{
+ "id": "riedbergerhorn",
+ "name": "Skigebiet Riedbergerhorn",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "way/1577454742",
+ "include_ways": [
+  23078766,
+  23078767,
+  151662714,
+  202512567
+ ],
+ "osm_bbox": [
+  10.1217,
+  47.4532,
+  10.1493,
+  47.4626
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "202dce36dcb0553ed5d336d290b678ed29b4b064",
+  "cc": "DE",
+  "runs": 11,
+  "lifts": 4,
+  "rated": 0.818,
+  "skimap": "17743",
+  "web": "https://www.bergbahnen-bg.de/skigebiet/die-skigebiete.html"
+ },
+ "area_name": "Skigebiet Riedbergerhorn",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "overlaps balderschwang-hochschelpen-riedberger-ho (4 shared lifts): two maps of one place"
+}

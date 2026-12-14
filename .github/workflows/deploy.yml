@@ -1,14 +1,23 @@
-# Tests, builds and deploys SkiWithMe to Cloudflare on every push.
-# Needs two repository secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+# Two places, one set of tests (#433; "Publishing a release" in docs/DEVELOPMENT_PROCESS.md):
+# - a merge to main, or a run started by hand on main, updates the test site (skiwithme-preview), never the live app;
+# - a published release, or a run started by hand on a release's v* tag (the way back), puts that version live and leaves
+#   the test site alone, because main may be newer.
+# A run started by hand anywhere else only tests. tests/deploy-config.test.js guards this against the mistakes
+# we know of; it cannot rule out every way.
+# Needs two secrets: CLOUDFLARE_API_TOKEN (in the "production" environment) and CLOUDFLARE_ACCOUNT_ID (in the repository).
 name: Deploy
 
 on:
   push:
     branches: [main]
+  release:
+    types: [published]
   workflow_dispatch:
 
+# One run at a time, in the order they were started. The waiting run of a group is dropped when a newer one arrives, so
+# everything that can go live shares one group of its own: a merge never drops a waiting release, nor the other way round.
 concurrency:
-  group: deploy
+  group: deploy-${{ startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease && 'live' || github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -19,7 +28,7 @@ jobs:
   # that reaches main another way (a Map Studio publish, an admin merge) is not deployed on the unit tests alone (#321).
   lint-and-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -68,8 +77,8 @@ jobs:
       - run: node ios-beta/prepare.mjs
       - run: npm run build:assets
 
-  deploy:
-    needs: [lint-and-smoke, ios-prepare]
+  # Every mountain's map is tested. Only reads the maps, so it gets the token that can do no more, as in checks.yml.
+  test:
     runs-on: ubuntu-latest
     timeout-minutes: 60   # room for a full map download when nothing was kept and the API asks us to wait
     steps:
@@ -81,7 +90,8 @@ jobs:
       - run: npm ci
       # maps kept in Cloudflare R2 are downloaded so the tests check every mountain. A failed download stops the
       # deploy: without the maps their tests would be skipped quietly and an untested release could go live (#215).
-      # The maps are kept between runs; a cache saved here, on main, is the one every pull request's "Checks" starts from.
+      # The maps are kept between runs; a cache saved here, on main, is the one every pull request's "Checks" and every
+      # release starts from. A release saves none: nothing else could read it.
       # The same steps are in checks.yml; keep them identical.
       - name: Put back the maps kept from an earlier run
         id: maps-cache
@@ -94,14 +104,14 @@ jobs:
           restore-keys: r2-maps-v1-
       - name: Download maps from R2
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_R2_READ_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           git checkout -- public/data
           node tools/maps_r2.mjs pull --all
           du -sh public/data
       - name: Keep the maps for the next run (only when R2 changed)
-        if: ${{ !cancelled() && steps.maps-cache.outputs.cache-matched-key != format('r2-maps-v1-{0}', hashFiles('public/data/*/r2.etags.json')) }}
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && steps.maps-cache.outputs.cache-matched-key != format('r2-maps-v1-{0}', hashFiles('public/data/*/r2.etags.json')) }}
         uses: actions/cache/save@v6
         with:
           path: |
@@ -109,36 +119,70 @@ jobs:
             !public/data/jay-peak/*
           key: r2-maps-v1-${{ hashFiles('public/data/*/r2.etags.json') }}
       - run: npm test
-      # the app build leaves R2 maps out: the Worker serves them from the bucket
-      - run: node tools/maps_r2.mjs drop
-      - run: npm run build:assets
-      - name: Check Cloudflare secrets
+
+  # main on the test site (#142). Preview map copies that are older than the live map are cleared; maps still waiting for
+  # approval stay.
+  test-site:
+    needs: [lint-and-smoke, ios-prepare, test]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production   # its secrets are only given to runs on main and on v* tags (#324, #433)
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Put main on the test site
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # tried again for the same reason as the live deploy below
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID under Settings > Secrets and variables > Actions"
+            echo "::error::Add CLOUDFLARE_API_TOKEN under Settings > Environments > production, and CLOUDFLARE_ACCOUNT_ID under Settings > Secrets and variables > Actions"
             exit 1
           fi
+          for i in 1 2 3 4; do
+            node tools/preview/deploy.mjs --main && exit 0
+            echo "Test site attempt $i failed; waiting $((i * 60)) s before trying again"
+            sleep $((i * 60))
+          done
+          exit 1
+
+  # The live app. The tag is checked here too, so that no other way of starting this workflow can go live.
+  live:
+    needs: [lint-and-smoke, ios-prepare, test]
+    if: startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    environment: production   # its secrets are only given to runs on main and on v* tags (#324, #433)
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # the app build leaves R2 maps out (some are in git too): the Worker serves them from the bucket
+      - run: node tools/maps_r2.mjs drop
+      - run: npm run build:assets
       - name: Deploy to Cloudflare
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         # Cloudflare turns requests away for a moment when our token has sent too many (code 971, e.g. right after the
-        # map download above, or when several deploys overlap). Wait and try again, up to four times.
+        # tests downloaded the maps, or when several deploys overlap). Wait and try again, up to four times.
         run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN under Settings > Environments > production, and CLOUDFLARE_ACCOUNT_ID under Settings > Secrets and variables > Actions"
+            exit 1
+          fi
           for i in 1 2 3 4; do
             npx wrangler deploy -c wrangler.assets.jsonc && exit 0
             echo "Deploy attempt $i failed; waiting $((i * 60)) s before trying again"
             sleep $((i * 60))
           done
           exit 1
-      # The preview site follows the live app (#142): main goes on the preview too, and preview map copies that have
-      # since gone live are cleared (maps still waiting for approval stay). A failure here only warns: the live site is
-      # already deployed.
-      - name: Put the live app on the preview
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: node tools/preview/deploy.mjs --main || echo "::warning::The preview could not be updated to the live app"

@@ -32,7 +32,7 @@ python3 tools/skimap.py get <map id> <out file>
 - `new_resort.py` downloads OpenStreetMap around the point (a point on the mountain, from the resort's
   OpenStreetMap area or its trail map), finds the ski area's outline, and writes `tools/resorts/<id>.json` with
   the box, area name and time zone (USA: from the state).
-- `pipeline.py` does steps 1 to 7 of "Building and checking a resort" in CLAUDE.md. US terrain is found and
+- `pipeline.py` does steps 1 to 7 of "Building and checking a resort, step by step" below. US terrain is found and
   read automatically: it asks the USGS National Map which 1 m LiDAR surveys cover the box, takes the newest that
   covers all of it, and reads only the resort's window out of the cloud files (about 30 s, instead of
   downloading 400 MB tiles). Outside the USA, the config needs `"dem"` (see the top of `tools/pipeline.py`).
@@ -120,7 +120,7 @@ A separate area reached by shuttle (Snowshoe's Silver Creek) goes in `isolated_l
 
 Stop at the first source that works:
 
-1. **Resort feed** (no reading): `mtnpowder.com` ids are listed in CLAUDE.md (Alterra resorts and others).
+1. **Resort feed** (no reading): `mtnpowder.com` ids are listed in `docs/TRAIL_RATINGS.md` (Alterra resorts and others).
    Put `"ratings_feed": {"mtnpowder": <n>}` in the config (or `--feed` on `new_resort.py`); the pipeline
    fetches it.
 2. **Typed data behind an interactive map**: Intermaps (`winter.intermaps.com/<map>/data?lang=de`), infosnow
@@ -213,7 +213,7 @@ pass the gate and the tests; held maps stay out until fixed.
 - Group mountains by source: all Alterra feed resorts together, all skimap.org picture maps together, all
   Intermaps resorts together. The first one in a batch sets the method; the rest repeat it.
 - Pass several ids to one `pipeline.py` run. It prints one table for the batch.
-- One commit and one push per batch (each push redeploys the site). Run `npm test` before it.
+- One commit and one push per batch (each merge runs every test and redeploys the test site). Run `npm test` before it.
 - Read the cards, not the logs. Open a log (`<work>/<id>.log`) only when a step failed or a card line needs
   the detail.
 - Expected pace: about 8 to 16 mountains per session including checks, more for feed resorts.
@@ -274,7 +274,8 @@ line: reports arrive at `/api/reports/<id>`. Fix reported runs first in the next
   squares skied off the shown runs as possible missing runs (size, ski days, nearest run, OpenStreetMap link). Both go
   into `tools/evidence/<id>.json` (`"ski"` per run and `"ski": {"days", "k", "off"}`). `--heat-only` refreshes only
   the ski counts without downloading GPS traces again. With nothing published yet (or the server unreachable) it
-  carries on with zero counts.
+  carries on with zero counts. Public traces are sparse (tens per resort); the app's own counts are meant to become the
+  main source.
 
 ## Owners' edits in the Map Studio (2026-11-29)
 
@@ -310,8 +311,8 @@ stays in git because the unit tests load it. 49 mountains used 46 MB (the free a
   the matching `.z16` too. `push` deletes older compact copies of the same grid.
   The 59 resorts uploaded before this have no matching compact files and serve the `.bin` until someone with R2
   access runs `node tools/maps_r2.mjs push --all` (only the new `.z16` files are sent, the rest is already current).
-- The deploy downloads every R2 map before `npm test`, so the tests still check every mountain, then drops them
-  before the app build. If the GitHub token cannot read R2 the deploy warns and tests only Jay Peak.
+- The Deploy workflow downloads every R2 map before `npm test`, so the tests still check every mountain. If the maps cannot
+  be downloaded it fails and deploys nothing.
 - `build_index.py` keeps index entries for R2 mountains that are not downloaded.
 
 ## Automatic builder (in progress, issue #45)
@@ -369,7 +370,10 @@ python3 tools/build_index.py public/data                 # the committed index l
   A candidate under the 10-run minimum (Boston Mills, Brandywine) can be appended to `candidates.json` from a
   `--min-runs 7` run of `candidates.py`, keeping the other ids as they are.
 - **Going live** after the owner approves the preview: `node tools/preview/maps.mjs fetch <ids>` (only if the maps are
-  not on disk: it copies them back from the preview), then `node tools/maps_r2.mjs push <ids>`, then merge.
+  not on disk: it copies them back from the preview), then `node tools/maps_r2.mjs push <ids>`, then merge. **The index
+  must not reach `main` before that push**: it would list mountains whose map files are not there. The
+  mountains show on the test site after the merge and on the live site with the next release; until then the live app does
+  not list them, although their files are in the live storage.
 
 ## Real trees, lift and building details, and previews (2026-11-22)
 
@@ -396,5 +400,50 @@ python3 tools/build_index.py public/data                 # the committed index l
 - **Preview a branch before it reaches main:** `node tools/preview/deploy.mjs <ids>` bundles the app into the
   separate Worker `skiwithme-preview` (https://skiwithme-preview.cjmcg10.workers.dev) and uploads the named
   resorts' map files from disk to R2 under `preview/data/<id>/` (the live `data/` files are not touched). Every other
-  resort opens from the live map files. No groups, sign-in or purchases in the preview; weather and Forecast data come
-  from the live site. Remove it with `npx wrangler delete -c tools/preview/wrangler.jsonc`.
+  resort opens from the live map files. Sign-in, groups and purchases there are for testers only ("Test site" in
+  `docs/DEVELOPMENT_PROCESS.md`); weather and resort status come from the live site.
+  Remove it with `npx wrangler delete -c tools/preview/wrangler.jsonc`.
+
+## Building and checking a resort, step by step
+
+`tools/pipeline.py` runs these. By hand, the order matters; every step is in `tools/`.
+
+1. OSM extract: `python3 tools/dev/osmget.py <out.osm> <west> <south> <east> <north> [splits]`. The bounding
+   boxes used so far are in `tools/dev/getosm*.sh`. Extracts are large and are not in the repository.
+2. Terrain: USGS 1 m tiles for the USA (see `tools/dev/getdem*.sh`), `tools/fetch_dem.py` elsewhere.
+   To rebuild an existing resort without downloading terrain again:
+   `python3 tools/dem_from_built.py public/data/<id> <out.tif>` (exact as long as the extent does not grow).
+3. `python3 tools/build_data.py tools/resorts/<id>.json <osm> public/data/<id> <dem.tif> [...]`
+   Read its connectivity report. It leaves out abandoned, removed, planned and summer-only lifts and runs,
+   and draws outlined glades as one line down the middle.
+4. `python3 tools/build_extras.py public/data/<id>` (surrounding terrain).
+5. `python3 tools/build_zones.py tools/resorts/<id>.json <osm> public/data/<id>` (zones, ratings, piste colours,
+   treeline, trims loose run ends, applies official ratings). Re-runnable at any time without terrain.
+6. `python3 tools/build_index.py public/data` and `python3 tools/build_globe.py public/data`. In the cloud session
+   `build_globe.py` needs `GLOBE_NPM_DIR`, because cdn.jsdelivr.net is not reachable there: a folder holding the unpacked
+   map packages (how to fill it is at the top of `get` in the script).
+6b. Existence: `python3 tools/verify_exists.py <id> <osm> --list` (after every `build_zones.py`; see "Only what the resort
+    itself shows" in `docs/MAP_CONFIG.md`).
+7. Check: `python3 tools/audit.py tools/resorts/<id>.json <osm> public/data/<id> --list`, then `npm test`,
+   then look at it in a browser (`tools/dev/zshot.js` takes screenshots against a local `wrangler dev`).
+
+`tools/dev/` holds the working scripts from earlier sessions (fetch lists, `rebuild_all.sh`, screenshot and
+terrain fetch lists, performance tests). Some contain an old scratch path at the top; change it before running.
+Ten scripts nothing referred to were removed on 2026-11-30 (they are in git history). `tools/dev/zmap.txt` maps
+each resort id to the name of its OSM extract.
+
+## Mountain cards (2026-11-24)
+
+Every built mountain's picture in the app (list thumbnail and the big resort card) is its mountain card, made from
+our own map (owner, 2026-11-24: "push that for all mountains... a much better design"). The Wikimedia photos and
+`public/photos/credits.json` were removed then, and their credits with them. `node tools/mountain_cards.mjs <ids> |
+--all | --missing` (needs the maps pulled; `PW_CHROMIUM=/opt/pw-browsers/chromium`; about 7 s a mountain, all 157 in
+about 20 minutes). It opens the app's 3D map (vite dev, `?skip=<id>`), puts the camera below the base looking up the
+fall line framed on all shown runs, evening light (haze scaled to the camera distance, so big areas are not washed
+out), and lays the numbers from resort.json over it (summit, vertical, named runs by rating, unrated ones counted
+apart, lifts; metres first outside the USA). Writes `public/photos/<id>.jpg` (768 x 360) and `<id>-s.jpg` (208 x 112)
+and `public/photos/cards.json`. `tools/pipeline.py` makes the cards of the mountains it builds (after build_index;
+`--no-cards` skips it, a failure is a LOOK line on the score card) and `tests/cards.test.js` fails when a built
+mountain has no card or a file in `public/photos` belongs to no built mountain. Rerun it after rebuilding a mountain
+(the numbers change). Text in the picture is English only. It never uses a port another vite already answers on
+(another worktree's server once answered instead of ours and gave wrong pictures): it takes the next free port from 5197. Coming-soon mountains keep the painted `thumbSvg`.

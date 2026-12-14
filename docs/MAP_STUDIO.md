@@ -56,13 +56,16 @@ pressing Publish is the approval. Everything else still follows `docs/DEVELOPMEN
 5. **Publish.** The question names the mountain, who saved the rebuild, its edits and note, and any edits in the
    tab that are not part of it. Copies the preview map over the live one in R2 (the live map is backed up first to
    `studio/backup/<id>/<time>/`), names the compact height grids after the new `.bin` as the app expects, and merges the
-   pull request. Phones get the new map the next time they open the mountain (the service worker re-checks map files).
+   pull request. Phones get the new map the next time they open the mountain (the service worker re-checks map files):
+   no release is needed. What the app itself carries (the counts in the mountain list, the mountain's picture) follows with
+   the next release.
    **History** lists the backups; "Put this back" restores one (and backs up what it replaces). After a put-back the
    config on GitHub still holds the later edits: redo or reverse them in the Studio, or ask Claude.
 6. **Trail maps.** Upload the resort's own trail map (jpg, png, webp or pdf, up to 15 MB) to keep it next to the map
    while tracing. It is stored in R2 `studio/trailmaps/<id>/` and served only to owners (it is the resort's copyright).
 
-**Always the newest app.** The workflow and every tool it runs come from `main`; earlier unpublished Studio edits of a
+**Always the newest app.** The workflow and every tool it runs come from `main`, which can be newer than the live app: if a
+change to how maps are stored is merged but not released, publish that release before publishing a map. Earlier unpublished Studio edits of a
 mountain are carried over by merging `main` into their `studio/<id>` branch (if they no longer fit, the run stops and
 says so). The page itself never uses the app's offline copies of map files (`public/sw.js` leaves the Studio alone), so
 "Live map" is always what is live now. A rebuild downloads OpenStreetMap afresh, so other recent OpenStreetMap changes
@@ -79,12 +82,13 @@ to that mountain come in with your edits: look over the preview before publishin
 2. Save it twice, never in a chat:
    - Cloudflare: Workers & Pages → `skiwithme` → Settings → Variables and secrets → add a **secret** named
      `STUDIO_GITHUB_TOKEN`.
-   - GitHub: the repository → Settings → Secrets and variables → Actions → New repository secret `STUDIO_GITHUB_TOKEN`.
+   - GitHub: the repository → Settings → Environments → `production` → Add environment secret `STUDIO_GITHUB_TOKEN`.
 3. GitHub: the repository → Settings → Actions → General → Workflow permissions: tick **"Allow GitHub Actions to create
    and approve pull requests"** (only needed if the record pull request is not opened).
-4. If `main` requires reviews before merging, either let the owners' token bypass that rule for `studio/*` branches,
-   or merge the record pull request by hand after Publish (the map is already live; the pull request only records the
-   config). The Studio says when it could not merge.
+4. `main` requires passing checks and the latest `main` in the branch (since 2026-12-13). GitHub may refuse Publish's
+   merge of the record pull request when `main` has moved on, unless the token's owner may bypass the rule. If so, update
+   and merge the record pull request by hand (the map is already live; the pull request only records the config). The
+   Studio says when it could not merge.
 
 Without the token, Save answers "STUDIO_GITHUB_TOKEN is not set in Cloudflare" and nothing else changes.
 
@@ -96,7 +100,7 @@ Without the token, Save answers "STUDIO_GITHUB_TOKEN is not set in Cloudflare" a
   usual `extra_trails`, `extra_lifts`, `drop_ways`, `way_names`, `keep_traced` and `links`. Hand-drawn lines from the
   Studio say so in their `why`.
 - Jay Peak (kept in git, not R2) cannot be published from the Studio: its record pull request carries the rebuilt files
-  only if a session adds them.
+  only if a session adds them, and the new map then goes live with the next release.
 - A Studio rebuild re-uploads all of the mountain's files to the preview, including any preview-only files (such as the
   land cover files waiting for approval on 2026-11-25); Publish puts those live for that mountain.
 - The page: `studio/index.html`, `src/studio/main.js`, `src/studio/layers.js`, `src/studio/studio.css`. The server:

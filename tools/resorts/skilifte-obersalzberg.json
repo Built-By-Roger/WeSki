@@ -1,0 +1,41 @@
+{
+ "id": "skilifte-obersalzberg",
+ "name": "Skilifte Obersalzberg",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "way/1577641820",
+ "include_ways": [
+  732132211,
+  732152406,
+  788089851,
+  788089852,
+  1473675690
+ ],
+ "osm_bbox": [
+  13.0283,
+  47.6306,
+  13.0496,
+  47.6406
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ee53211c6ffb479938a82844c4780bccf8704d67",
+  "cc": "DE",
+  "runs": 7,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "16612",
+  "web": "https://www.skigebiet-berchtesgaden.de/"
+ },
+ "area_name": "Skilifte Obersalzberg",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

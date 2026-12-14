@@ -1,5 +1,5 @@
 // The pass counts only for a signed-in account that paid, and only until it ends (owner, 2026-11-26).
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { passActive } from '../src/account.js';
 
@@ -27,11 +27,30 @@ describe('who gets the paid tier', () => {
 });
 
 describe('testing switches stay off the live app', () => {
-  const main = readFileSync('src/main.js', 'utf8');
-  it('only the preview build and local development turn them on', () => {
-    expect(main).toMatch(/const TEST_TOOLS = import\.meta\.env\.DEV \|\| import\.meta\.env\.VITE_TEST_TOOLS === '1';/);
-    expect(main).toMatch(/testMode: TEST_TOOLS && prefs\.get\('testMode', false\)/);
-    expect(main).toMatch(/function simFreeSaved\(\) \{ if \(!TEST_TOOLS\) return false;/);
+  afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.resetModules(); });
+  // a phone with both switches saved as on, in a build with these settings
+  const build = async (dev, tools) => {
+    vi.resetModules();
+    vi.stubEnv('DEV', dev); vi.stubEnv('VITE_TEST_TOOLS', tools);
+    vi.stubGlobal('sessionStorage', { getItem: (k) => (k === 'weski:simFree' ? '1' : null) });
+    const m = await import('../src/testtools.js');
+    return [m.TEST_TOOLS, m.savedTestMode({ get: (k, d) => (k === 'testMode' ? true : d) }), m.savedSimFree()];
+  };
+  it('only the preview build and local development turn them on, whatever the phone has saved', async () => {
+    expect(await build(false, undefined)).toEqual([false, false, false]);
+    expect(await build(false, '0')).toEqual([false, false, false]);
+    expect(await build(false, '1')).toEqual([true, true, true]);
+    expect(await build(true, undefined)).toEqual([true, true, true]);
+  });
+  it('are off when nothing is saved or the phone refuses storage', async () => {
+    await build(false, '1');
+    const m = await import('../src/testtools.js');
+    expect(m.savedTestMode({ get: (k, d) => d })).toBe(false);
+    vi.stubGlobal('sessionStorage', { getItem: () => { throw new Error('private mode'); } });
+    expect(m.savedSimFree()).toBe(false);
+  });
+  it('the switches are drawn only with the test tools, and only the preview build asks for them', () => {
+    const main = readFileSync('src/main.js', 'utf8');
     expect(main).toMatch(/\$\{TEST_TOOLS \? `<div class="card"><div class="rowf"><div class="grow"><h4>Simulated location<\/h4>/);
     expect(readFileSync('tools/preview/deploy.mjs', 'utf8')).toMatch(/VITE_TEST_TOOLS: '1'/);
   });

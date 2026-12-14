@@ -1,0 +1,28 @@
+// How a step of directions is shown: its colour, its level in words, and the warning when it is above the limit.
+import { scheme, cls, levelName } from './rating.js';
+import { COLORS } from './mapstyle.js';
+import { t } from './i18n.js';
+
+/** Background of a step's icon (a ski step has its run's colour). The symbol on it is white: the walking and climbing
+ *  orange gives 4.5:1 (#218). */
+export const stepColor = (kind) => (kind === 'lift' ? COLORS.lift : ['up', 'cross', 'walk', 'offwalk'].includes(kind) ? '#b2610a' : '#59636e');
+
+/** The level a ski step counts as against the limit, in words: a blue-black run says so (it counts above a blue
+ *  limit), and a run whose rating is a guess says the rating is unconfirmed (it counts one level harder). */
+export function stepLevel(R, s) {
+  const tr = R.trails[s.ref], sc = scheme(R), name = tr ? sc.names[cls(R, tr)] : levelName(R, s.d);
+  if (tr?.bb && sc.id === 'us' && s.d < 3) return `${name} / ${sc.names[s.d + 1]}`;
+  if (tr?.u) return t('{0}, rating unconfirmed', name);
+  return name;
+}
+
+/** Warning text when a route has to use trails above the skier's chosen maximum. fmtDist: metres to text. */
+export function overWarning(R, r, maxDiff, fmtDist) {
+  if (!r.over.length) return null;
+  const names = [...new Set(r.over.map((s) => `${s.name} (${stepLevel(R, s)})`))];
+  const dist = fmtDist(r.over.reduce((n, s) => n + s.dist, 0)), lim = levelName(R, maxDiff);
+  const later = r.over.filter((s) => !(r.overNow && s === r.steps[0]));
+  if (r.overNow && !later.length) return { title: `You're on a trail above your ${lim} limit`, text: `This route gets you off ${names.join(', ')} the quickest way (${dist}), then stays within your limit.` };
+  if (r.overNow) return { title: `Above your ${lim} limit`, text: `You're on a harder trail now, and there is no other way from here: ${dist} on ${names.join(', ')}. Take it slow or ask patrol for help.` };
+  return { title: `No ${lim}-only way there`, text: `The only route includes ${dist} above your limit: ${names.join(', ')}. Everything else stays within it.` };
+}

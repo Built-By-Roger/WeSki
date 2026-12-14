@@ -13,7 +13,7 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 
 | | iPhone | Android |
 | --- | --- | --- |
-| App builds on every merge | yes, to TestFlight | yes, a test file; the Play Store file once the upload key exists |
+| App builds on every published release | yes, to TestFlight | yes, a test file; the Play Store file once the upload key exists |
 | Buying passes | Apple in-app purchases (not yet tried on a real iPhone) | Google Play billing, built 2026-12-01 (not yet tried on a real phone; needs step 7 below) |
 | Restore purchases, manage subscription | yes | yes |
 | Delete my account in the app | yes | yes (same screen) |
@@ -62,7 +62,7 @@ THE MOUNTAIN IN 3D
 SKI WITH YOUR CREW
 • Create a group and share a short code
 • See everyone live on the map
-• Set a meeting point and get directions to it, or to a friend
+• Set a meeting point and get directions to it, or to a friend, while the group's creator has a pass
 
 DIRECTIONS THAT FIT YOU
 • Run-by-run and lift-by-lift routes to any run, lift, lodge or friend
@@ -83,7 +83,7 @@ SAFETY
 • SkiWithMe is a guide. Always follow the resort's signs, closures and ski patrol.
 
 FREE AND PASS
-The map, your position, groups you join, the weather and the emergency button are free. A SkiWithMe Pass adds directions, creating groups, the full forecast, offline downloads and your earlier ski days: Day, Week, Season or Crew Season (four people). Season and Crew Season renew every year until cancelled.
+The map, your position, groups you join, the weather and the emergency button are free, and so are directions to your group's meeting point and friends while the group's creator has a pass. A SkiWithMe Pass adds directions, creating groups, the full forecast, offline downloads and your earlier ski days: Day, Week, Season or Crew Season (four people). Season and Crew Season renew every year until cancelled.
 
 Terms: https://skiwithme.builtbyroger.app/legal/terms
 Privacy: https://skiwithme.builtbyroger.app/legal/privacy
@@ -219,9 +219,9 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
 
 1. **Create app:** name SkiWithMe; English (United States); App; Free (passes are in-app purchases; a free app cannot be
    made paid later, which is fine); tick both declarations.
-2. **Upload key (once):** add a GitHub token that may write secrets as the secret `SECRETS_ADMIN_TOKEN` (GitHub →
-   Settings → Developer settings → Fine-grained tokens: this repository only, "Secrets: Read and write"), then Actions →
-   "Android upload key (one time)" → Run workflow. Afterwards the token can be deleted.
+2. **Upload key (once):** add a GitHub token that may write the `production` environment's secrets to that environment as
+   `SECRETS_ADMIN_TOKEN` (GitHub → Settings → Developer settings → Fine-grained tokens: this repository only,
+   "Environments: Read and write"), then Actions → "Android upload key (one time)" → Run workflow. Afterwards the token can be deleted.
 3. **Get the Play Store file:** Actions → "Android beta" → Run workflow → when it finishes, download "SkiWithMe-android"
    and unzip it: `SkiWithMe-play.aab` is the file for Google.
 4. **Internal testing:** Play Console → Testing → Internal testing → Create new release → let Google manage the app
@@ -253,9 +253,9 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
       purchase that our server could not check is refunded by Google by itself.
 8. **Automatic uploads (optional, after the first file is in Internal testing by hand).** Reuse the service account from
    step 7.3 and also give it "Release apps to testing tracks" for SkiWithMe in the Play Console. In the same Google Cloud
-   page add a second JSON key; in GitHub → Settings → Secrets and variables → Actions add a **secret** named
-   `PLAY_SERVICE_ACCOUNT_JSON` with the whole contents of that file, then delete the file. From then on every merge to
-   main (not pull requests, not hand runs) whose build also starts on the emulated phone sends the file to Internal
+   page add a second JSON key; in GitHub → Settings → Environments → `production` add an environment **secret** named
+   `PLAY_SERVICE_ACCOUNT_JSON` with the whole contents of that file, then delete the file. From then on every
+   published release (not pull requests, not hand runs) whose build also starts on the emulated phone sends the file to Internal
    testing by itself, as a draft release you press Roll out on. While the app is still a draft on Play, Google only
    accepts drafts. After Google's first review, add a repository variable (Settings → Secrets and variables → Actions →
    Variables) `PLAY_RELEASE_STATUS` = `completed` so releases go out without the extra tap. Remove the secret to stop.
