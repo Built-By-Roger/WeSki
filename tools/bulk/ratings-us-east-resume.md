@@ -111,3 +111,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - pine-mountain-hill: 14 runs from the 2025 map. Left out: Here To There (resort green vs OSM blue, kept harder), the double-diamond moguls/backcountry runs (Turbulence, Adrenaline, Compromise, Ying, Yang, C'est La Vie), right-hand runs not read. Next: big-rock-mountain.
 
 - big-rock-mountain: 16 runs from the 2026 map (the painted map has only line colours, no symbols). Left out: Upper Outer Orbit, Upper Uncle Bud's (OSM black vs my blue reading, kept harder), Aurora (not on built map). Next: plattekill-mountain.
+
+- plattekill-mountain: 31 runs from the 2024 map, 0 differences. Unrated: Horseshoe, Northface. Next: jackson-creek-summit, whaleback-mountain.
