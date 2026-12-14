@@ -61,3 +61,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Hidden Valley (MO): done (7 runs, 2025 map skimap 36909; 0 differences). The built map has six runs the resort map does not show (Betty's Butte, Josh's Jaunt, Lauren's Lane, Missi's Wish, Skid Row, Slow Poke) and the resort map has runs not in the built map (Arch Way, 270, Ozark, Spirit Lane, Gateway, Meramec Valley, Red Bird Lane, T-Rav Way): owner/rebuild question. Next: continue down the list by lift count; schuss-mountain needs a skimap id.
 
 - lutsen-mountains: 43 runs rated from the 2025 maps (perspective images, small symbols). Left out: Adrenaline, Fall Line, Freefall, Lift Line, Split Rock (map double black vs my black reading), Valley Run (unclear); ~47 built runs unrated (glades and minor runs). Next: whitecap-mountain.
+
+- whitecap-mountain: skipped. The only maps are drawn by skimap.org itself (not the resort's own), with tiny names. Next: holimont.
