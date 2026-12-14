@@ -21,6 +21,7 @@ import { simplifyRun, simplifyPath3 } from './simplify.js';
 import { borderLoop, borderOffsets, borderPlace, coarseAt, holeBox, surroundZ, seamStrip, smoothstep, FEATHER } from './seam.js';
 import { clearance, nextSeen, fade, stale, HIDE_DEPTH } from './sightline.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
+import { slopeTilt, tiltReach } from './slope.js';
 // the app's other screens take these from ./mapstyle.js, so they need not load this file (and three.js) to start
 export { COLORS, ZONES, fmtAge };
 
@@ -1502,8 +1503,24 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
       u.yawNow += d * (1 - Math.exp(-dt * 6));
       obj.rotation.y = u.yawNow;
     }
+    this.tiltToSlope(obj, dt);
     if (u.avatar && !u.avatar.userData.ride) M.animateAvatar(u.avatar, this.t, dt, u.moving);
     if (u.wave) this.waveStep(obj);
+  }
+
+  /** On the snow, lean a person with the ground along the way they face: nose down going downhill, up going uphill
+   *  (src/slope.js). Upright on a lift, in a car and in the flat 2D map. */
+  tiltToSlope(obj, dt) {
+    const u = obj.userData;
+    let want = 0;
+    if (this.mode === '3d' && u.avatar && !u.avatar.userData.ride && u.yawNow != null) {
+      const r = tiltReach(obj.scale.x), fx = Math.sin(u.yawNow) * r, fz = Math.cos(u.yawNow) * r, p = obj.position;
+      want = slopeTilt(this.groundY(p.x + fx, p.z + fz), this.groundY(p.x - fx, p.z - fz), 2 * r);
+    }
+    u.tilt = want;
+    u.tiltNow = (u.tiltNow ?? want) + (want - (u.tiltNow ?? want)) * (1 - Math.exp(-dt * 6));
+    obj.rotation.order = 'YXZ';
+    obj.rotation.x = u.tiltNow;
   }
 
   /** Does this person still need smooth redraws: moving, gliding into place, turning or waving? */
@@ -1512,6 +1529,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     if (!u.target) return false;
     if (u.wave || u.moving || (u.avatar?.userData.amt || 0) > 0.002) return true;
     if (obj.position.distanceToSquared(u.target) > 0.0025) return true;      // more than 5 cm from where they are going
+    if (Math.abs((u.tilt ?? 0) - (u.tiltNow ?? 0)) > 0.005) return true;   // still leaning into a new slope
     return u.yaw != null && Math.abs(Math.atan2(Math.sin(u.yaw - u.yawNow), Math.cos(u.yaw - u.yawNow))) > 0.005;
   }
 
