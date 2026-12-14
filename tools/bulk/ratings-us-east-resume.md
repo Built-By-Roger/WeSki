@@ -105,3 +105,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - deer-mountain-village: skipped. Only community/master-plan maps, no resort trail map with ratings. Next: pleasant-mountain.
 
 - pleasant-mountain: 24 runs from the 2025 map (tiny symbols; check flagged only Jack Spratt, resort black vs OSM blue, kept resort harder). Left out: The Gut (OSM double black), Haggett's/Kancamangus upper, many unlisted. Next: schuss-mountain (no skimap id, skip), swain-snowboard.
+
+- swain-snowboard: 34 runs from the 2019 map, 0 differences. Unrated: Shadow Mountain. Next: pine-mountain-hill.
