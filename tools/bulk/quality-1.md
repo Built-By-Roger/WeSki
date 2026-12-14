@@ -1255,7 +1255,15 @@ Preview only, no map changed. Each needs a source the resort itself shows, or an
 - 18 Snowbasin: Blackbird, Porky Nose, Kiko and the Sister's Bowl Traverse need the resort map read. Listed.
 - 19 Wolf Creek: the resort's 2025-26 painted map (skimap 45863) shows Horseshoe Bowl, Alberta Peak, Sleeping Beauty Glades and Camino Del Monte Sol inside the area, reached by marked hike-to gates (pink "G" lines) along the ridge. "No lift reaches" is expected for these. Hike links need exact gate positions from a full-size read; left listed.
 
+### Items 20 to 25 (2026-12-14), listed, nothing fixed
+- 20 Snow Space Salzburg: the 5 runs no lift reaches are 15 to 160 m beginner bits beside lifts that are missing from the map (Beginnerlift Flachauwinkl and Kleinarl, Highliner I, Panorama Link and the shuttles). Adding lifts needs their positions from the resort's own map. Listed.
+- 21 GrandValira: Daina ~ Speedcheck is a timed race course (zone "race") drawn on purpose over Daina, not a doubled run. The other pair (unnamed run 246 / Jardi de neu) and the Funicamp 1 lift ends have no source. Listed.
+- 22 Saalbach Hinterglemm: the four dead ends (Wallegghof, Kendlhof, Eibing routes) are valley ski routes that end at farms or walking paths; the resort lists them as routes. Left as they are. Listed.
+- 23 Espace Diamant: dead ends are old closed pistes (Epervier, Aigle, GBU: "ancienne") and Les Pres; no source for joins. Listed.
+- 24 Crystal Mountain: Three Way Exit Chute, Pickhandle Ridge and the employee-housing runs need the resort map read. Listed.
+- 25 Alpe d'Huez: 1 lift end, 1 doubled run; no source. Listed.
+
 ## Resume note (2026-12-14)
 
 
-Resume at item 20 (Snow Space Salzburg: 11 lifts missing, see whole-check column). Items 13-19 are listed above. Rebuilt Whistler, Powder Mountain and Banff builds carry fresh-OSM drift: do not push them live as they are.
+Resume at item 26 (Arapahoe Basin: 11 dead ends). Items 13-25 are listed above. Rebuilt Whistler, Powder Mountain and Banff builds carry fresh-OSM drift: do not push them live as they are.
