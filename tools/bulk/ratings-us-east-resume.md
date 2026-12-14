@@ -244,3 +244,7 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - ausblick-hill: skipped, no built map in this checkout.
 
 - victor-constant: 7 runs from the 2016 map, 0 differences; ausblick-hill skipped (no built map here). Next: mount-bohemia.
+- mount-bohemia: skipped, 127 expert runs with tiny symbols on a painted panorama, not reliably readable (almost every run is black or double black already).
+
+## Status
+All candidates from the east list are done or skipped. Not covered: snow-snake (no skimap id), fox-hill (no runs built), schuss-mountain (no skimap id). No run found much easier than the resort rates it, so no east rebuilds are needed.
