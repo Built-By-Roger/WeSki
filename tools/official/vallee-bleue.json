@@ -1,0 +1,30 @@
+{
+ "source": "Ski Vallée Bleue trail map 2024 (skimap 34858)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Apollo": 2,
+  "Black Foot": 0,
+  "Chamois": 2,
+  "Expert": 2,
+  "Forêt de Charlotte": 1,
+  "Forêt des Frimousses": 1,
+  "Forêt des Lingat": 2,
+  "Forêt des Marmottes": 1,
+  "Glacier": 1,
+  "L'École": 0,
+  "Lapin": 1,
+  "Le passage": 0,
+  "Panorama": 2,
+  "Robin Hood": 0,
+  "Route 42": 0,
+  "Saute-Moutons": 2,
+  "Seneca": 1,
+  "Sous-Chaise": 1,
+  "St-Germain": 1,
+  "St-John": 1,
+  "Twist": 1,
+  "Vallée Bleue": 1,
+  "Ziggy-Doo": 2
+ },
+ "blue_black": []
+}

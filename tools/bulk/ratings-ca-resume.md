@@ -81,3 +81,6 @@ Source: resort ski map 2025 (skimap 36861; the first map listed, 44366, is the w
 
 ## Brimacombe: skipped
 Both resort maps on skimap (2016, 2018) mark runs with numbers only; the key with names is not on the map, so no run can be matched to the built map by name. Needs the resort's own trail list (not found). Next: vallee-bleue.
+
+## Vallée Bleue: done (23 runs)
+Source: resort map 2024 (skimap 34858). Left out La Débarque (icon looks wider than the others, OSM double: kept OSM). Forêt des Frimousses is listed twice (18A blue, 18B green): kept blue. Sous-Chaise is not on the built map. Next: montcalm.
