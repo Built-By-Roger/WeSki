@@ -21,6 +21,7 @@ See the branches above. Loveland: 2022 map read for legibility, 2025 cross-check
 - white-pass: DONE (44 rated, 0 disagree with OSM; 25 unrated incl. carpets/cat tracks; left_untraced Mahre Run, PCT, Rib Eye).
 
 ## Next
+SCOPE (coordinator): I keep the WEST (Rockies and west, plus Alaska); lane B has everything east of the Rockies, so skip eastern mountains (e.g. greek-peak-mountain, tenney-mountain, mount-abram, nub-s-nob).
 Queue now (US, no official file yet, by run count, after the ones skipped above): black-mountain (NH), cooper, montana-snowbowl, red-lodge-mountain, greek-peak-mountain, tenney-mountain, pebble-creek, sunrise-park, mount-abram, ... (182 left in all).
 The older line below is out of date.
 then the rest of the US list biggest first.
