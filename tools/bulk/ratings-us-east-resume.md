@@ -241,3 +241,6 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - spruce-mountain-slope: 9 runs from the 2025 map (Lower Ear blue vs OSM green); Cross Cut left out (resort easier). Next: christmas-mountain, ausblick-hill, victor-constant, mount-bohemia.
 
 - christmas-mountain: 10 runs from the 2024 map, 0 differences; Bunny Hill labelled black on the map, left out. Next: ausblick-hill, victor-constant, mount-bohemia.
+- ausblick-hill: skipped, no built map in this checkout.
+
+- victor-constant: 7 runs from the 2016 map, 0 differences; ausblick-hill skipped (no built map here). Next: mount-bohemia.
