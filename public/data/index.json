@@ -25798,20 +25798,20 @@
   "name": "Three Summits",
   "region": "Washington, USA",
   "tz": "America/Los_Angeles",
-  "lat": 47.45874,
-  "lon": -121.41664,
+  "lat": 47.40186,
+  "lon": -121.42476,
   "baseLat": 47.3903,
   "baseLon": -121.39621,
-  "top": 1900,
+  "top": 1182,
   "base": 800,
-  "trails": 111,
-  "lifts": 26,
+  "trails": 72,
+  "lifts": 20,
   "zones": true,
-  "bytes": 1979914,
+  "bytes": 1068215,
   "checked": true,
   "ext": [
-   4746,
-   10066
+   3332,
+   5838
   ]
  },
  {
