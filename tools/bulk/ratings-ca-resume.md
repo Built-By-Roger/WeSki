@@ -63,3 +63,6 @@ Notes: read the map's own spelling before renaming (a reader turned "Boutry's Bo
 - Camp Fortune: done (25 runs, 2025 map skimap 36686, legend zoom-checked; 0 differences from OpenStreetMap). Official file only. Not on the built map: Alexander, McDonald, Monkey Trail (resort lists them). Next: Chantecler, then the remaining small Canadian mountains from the list.
 
 - Chantecler: done (24 runs from the numbered key of the 2023 map, skimap 28389; double diamonds zoom-checked: Le Sous Bois, La Rebelle, L'À-Pic-Bois, Le Rocher, Alexandre Despatie, L'Extrême, La Villard; Kamikaze and François Jodoin single). 0 differences from OpenStreetMap except La Pratique: the key shows green (58) but OSM says black, two levels apart, so it was left out for a human look (our map keeps black). Official file only. Next, by size: Horseshoe Valley, Mont Gabriel, Pass Powderkeg, Canyon Red Deer, Mont Cascades, Brimacombe.
+
+## Horseshoe Valley: skipped
+Both resort maps on skimap (2017 and 2023) show "The Heights" layout with names (Chalet Schuss, Hot Shot, Huronia...). The built map has completely different horse-themed names (Bronco, Canter, Pony Express...), so 0 of 24 runs match. Not safe to guess a link between them. Needs a rebuild from current OSM/resort data first, then rating from the matching map. Next: mont-gabriel.
