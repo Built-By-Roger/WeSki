@@ -22,6 +22,7 @@ See the branches above. Loveland: 2022 map read for legibility, 2025 cross-check
 - cooper: DONE (41 rated, 0 disagree with OSM; 21 not on the resort map left unrated).
 - montana-snowbowl: DONE (59 rated; BAM! read black vs OSM double, left `?`; Fox Trot not found; left_untraced Big Sky, Hell's Kitchen, Il Gornino).
 - red-lodge-mountain: DONE (65 rated, 0 disagree with OSM; left_untraced 12; Bear Paw, HFNT, Hellroaring Traverse unrated).
+- pebble-creek: DONE (47 rated; The Face, Rattlesnake, North Traverse read easier than OSM from line colour only, left `?`; left_untraced 3).
 
 ## Next
 SCOPE (coordinator): I keep the WEST (Rockies and west, plus Alaska); lane B has everything east of the Rockies, so skip eastern mountains (e.g. greek-peak-mountain, tenney-mountain, mount-abram, nub-s-nob).
