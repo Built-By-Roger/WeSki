@@ -156,5 +156,13 @@
   "Teton Quad Chair",
   "Thunder Quad Chair",
   "Union Pass Quad Chair"
- ]
+ ],
+ "hide": {
+  "Cody Bowl": "out of bounds: the resort's trail map labels this area 'exit through gates only' (backcountry beyond the boundary), not a run to ski from a lift",
+  "Rock Springs Bowl": "out of bounds: the resort's trail map labels this area 'exit through gates only' (backcountry beyond the boundary), not a run to ski from a lift",
+  "Pucker Face": "Cody Peak gate chute: not shown on the resort's trail map (backcountry beyond the boundary)",
+  "Four Shadows": "Cody Peak gate chute: not shown on the resort's trail map (backcountry beyond the boundary)",
+  "Powder 8": "Cody Peak gate chute: not shown on the resort's trail map (backcountry beyond the boundary)",
+  "No Shadows": "Cody Peak gate chute: not shown on the resort's trail map (backcountry beyond the boundary)"
+ }
 }
