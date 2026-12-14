@@ -165,3 +165,6 @@ Source: resort map 2025-27 (skimap 49229, PDF with colour-coded lists). Glades l
 
 ## Medicine Lodge: done (11 runs, 1 difference with OSM: Sidewinder blue per resort, OSM black)
 Source: resort map from skimap (id 23426; the scan is rotated sideways). Names use the built spelling (Truck & Go, Maskeptoon, Beddoes Bottom). Short & Sweet, Liftie's Way, Big Easy, Roller Coaster, Far Out are on the resort map but not on the built map. Next: mont-habitant.
+
+## Mont Habitant: skipped
+The resort maps on skimap (2023, 2025) mark runs with numbers only (1, 2, 3 ... 10) and have no name key; built names are Bonbon, Caribou, La Cabane... No safe match. Needs the resort's own trail list. Next: sunridge.
