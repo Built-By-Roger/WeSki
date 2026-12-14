@@ -11,7 +11,7 @@ See the branches above. Loveland: 2022 map read for legibility, 2025 cross-check
 - stevens-pass: DONE (map is page 2 of skimap 30425; 28 names unrated: reference-only names, no symbol; Lower Terminal not found on the map, left unrated).
 - tamarack: DONE (18 names unrated: no symbol / not found on the map).
 - kirkwood-mountain: DONE (the skimap list's first map 43196 is the summer bike map; used winter map 38415).
-- three-summits (The Summit at Snoqualmie, skimap 194): DONE (4 maps; East Peak and Gala left unrated; 13 names without symbols).
+- three-summits (The Summit at Snoqualmie, skimap 194): DONE (West/Central/East maps only: Alpental is its own mountain with its own rating file, so its names stay out of three-summits' notes, otherwise the build widens the area; East Peak unrated; names without symbols unrated).
 - wolf-creek: reader left 67 of 175 names without rating symbols (not counted as checked).
 - snowbasin: skimap lists only summer maps. big-bear: only 17 runs on our map. buttermilk: resort feed empty.
 

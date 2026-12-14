@@ -28,10 +28,10 @@
   1293289378
  ],
  "osm_bbox": [
-  -121.4561,
-  47.3736,
-  -121.3856,
-  47.4705
+  -121.4318,
+  47.3779,
+  -121.3914,
+  47.429
  ],
  "openskimap": {
   "id": "bd78d22761819b620dbaca7bdbdafc9205b08a32",
@@ -50,24 +50,9 @@
   "1m": 100.0
  },
  "isolated_lifts": [
-  "Alpental Carpet",
-  "Armstrong Express",
-  "Edelweiss",
-  "Internationale",
-  "Magic carpet",
-  "Saint Bernard",
-  "Sessel"
+  "Magic carpet"
  ],
  "isolated_notes": {
-  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
-  "Alpental Carpet": "rule: not joined to the rest of the lifts on the map",
-  "Armstrong Express": "rule: not joined to the rest of the lifts on the map",
-  "Edelweiss": "rule: not joined to the rest of the lifts on the map",
-  "Internationale": "rule: not joined to the rest of the lifts on the map",
-  "Saint Bernard": "rule: not joined to the rest of the lifts on the map",
-  "Sessel": "rule: not joined to the rest of the lifts on the map"
- },
- "rename": {
-  "Schlucht": "Schluct"
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map"
  }
 }
