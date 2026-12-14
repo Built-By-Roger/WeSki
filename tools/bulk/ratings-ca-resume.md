@@ -120,3 +120,6 @@ Source: resort map 2019-24 (skimap 28310). Family Hill/Front Hill/Recken Run are
 
 ## Hockley Valley: done (14 runs, 0 differences with OSM)
 Source: resort map 2023-26 (skimap 28237). Nosedive has the double-diamond mark. Magic Carpet/terrain park not rated. Next: mystery-mountain-winter-park.
+
+## Mystery Mountain: done (15 runs, 0 differences with OSM)
+Source: resort map (skimap 36887, drawn 2015). Raven's Run shows both green and black marks: kept black. Polar Bear (built as one run, map has Polar Bear 1 blue and 2 black) left out; Halfpipe not on the built map. Next: phoenix-mountain.
