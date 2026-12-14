@@ -9,6 +9,8 @@ import sys
 import unicodedata
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalog_json  # noqa: E402
 
 FIELDS = ["id", "name", "aliases", "towns", "region", "cc", "lat", "lon", "baseLat", "baseLon", "top", "base", "tz", "flags"]
 F_TOP_MISSING, F_BASE_MISSING, F_APPROX, F_HAS_MAP, F_STATUS_UNKNOWN = 1, 2, 4, 8, 16
@@ -464,7 +466,7 @@ def write_outputs(records, out, source, id_aliases):
         ])
     index = {"v": 1, "source": source, "fields": FIELDS, "countries": countries, "tz": zones, "idAliases": dict(sorted(id_aliases.items())), "rows": rows}
     index_path = os.path.join(out, "catalog-index.json")
-    json.dump(index, open(index_path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    catalog_json.dump_index(index, index_path)
     shards = defaultdict(dict)
     for r in records:
         shards[r["cc"] or "XX"][r["id"]] = {
@@ -472,7 +474,7 @@ def write_outputs(records, out, source, id_aliases):
             "base": r["base"], "top": r["top"], "sectors": r["sectors"], **({"dem": r["dem"]} if r.get("dem") else {}),
         }
     for cc, data in shards.items():
-        json.dump(data, open(os.path.join(out, "detail", f"{cc}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        catalog_json.dump_detail(data, os.path.join(out, "detail", f"{cc}.json"))
     return index_path
 
 
