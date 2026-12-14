@@ -73,3 +73,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - west-mountain: 11 runs (small symbols on perspective map). Left out: Chute, Race Face, Turtle Back (map greens vs OSM blue, unsure of reading), The Cure (OSM double black). Next: montage-mountain.
 
 - montage-mountain: 19 runs from the 2026 map's trail list. Connection and Snake: resort blue vs map green (resort harder, wins). Unrated: Glades, Runaround, Snake;Upper Runway. Next: sundown-mountain.
+
+- sundown-mountain: 15 runs from the 2025 map (line colours). Unrated: Andrew's, Kids Park, North Slope, Racer's Edge, Show Devil (terrain-park orange lines). Next: bear-creek-mountain-slopes.
