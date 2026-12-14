@@ -95,6 +95,12 @@ and Publish merges it. Changes to the Studio's own code still go through the nor
 Since 2026-12-13 (#426, #433) the live site changes only when an owner publishes a release. Either owner may do it, without
 waiting for the other. A session may prepare one, but publishes only when an owner asks for that release.
 
+The issue "Waiting for release" lists what is merged and not live yet, and mentions both owners at most once a week while
+something has waited over 7 days (#454, `tools/waiting_release.mjs`). It goes by the newest published release: it does not
+notice a failed Deploy or a return to an earlier release. An urgent fix released from its own branch leaves the list once
+its pull request is merged, so anything else added to that pull request after the release is not listed. Another pull request
+built on the branch of an urgent fix may be missing from the list too. The issue is pinned once, by hand.
+
 **Before:** Actions → Deploy: the newest run on `main` is green. Then look at the test site: it shows what will go live.
 
 **On GitHub's website** (about 3 minutes):
@@ -130,7 +136,8 @@ The version in the App Store and Google Play is separate and is still set in the
   live storage. A new map of a mountain that is already live (the Map Studio's Publish, or `maps_r2.mjs push`) is live at
   once, with no release.
 - Ticked "pre-release" by mistake? Actions → Deploy → Run workflow → choose that tag. The same for the two phone workflows,
-  but a hand run never sends the Android app to Google Play: only a published release does.
+  but a hand run never sends the Android app to Google Play: only a published release does. Once Deploy is green, also
+  untick "pre-release" on that release, or the issue "Waiting for release" goes by the release before.
 
 ## Urgent fixes
 
@@ -179,7 +186,9 @@ sends sign-in codes to the testers only, and that server code gets no access to 
 
 1. Bring the branch up to date with `main`, then run `node tools/preview/deploy.mjs`. The next merge to
    `main` replaces it with `main`, and the job "test-site" of that Deploy run must be green.
-2. Open the site and sign in with a tester's address.
+2. Open the site. Someone not signed in counts as a tester with a pass (owner, 2026-12-13; "Simulate free tier" in
+   Appearance & advanced shows the free app). To try real sign-in: pass screen → Sign out (this ends the tester pass on
+   that phone), then sign in with a tester's address.
 3. Buy a Day Pass with the test card 4242 4242 4242 4242 (any future date, security code 100).
 4. Create a group, and join it from a second phone.
 

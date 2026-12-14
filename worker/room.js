@@ -50,7 +50,8 @@ const leftOf = (room, id) => (id && room.left && Object.hasOwn(room.left, id) ? 
 /** Take a member out, keeping their number and key: only their own phone can come back under that number. */
 function depart(room, { id, key, from }) {
   delete room.members[id];
-  room.left = Object.fromEntries([...Object.entries(room.left || {}).filter(([k]) => k !== id), [id, { key, from }]].slice(-100));
+  const left = [...Object.entries(room.left || {}).filter(([k]) => k !== id), [id, { key, from }]];
+  room.left = Object.fromEntries(left.filter(([k], i) => i >= left.length - 100 || k === room.creator)); // the creator's number stays theirs
 }
 /** When the last message of any kind came. */
 export const heard = (room) => room?.heard ?? room?.touched;
@@ -111,7 +112,7 @@ export function heldReportsEmail(code, list, extra = 0) {
 }
 
 export function newRoom(code, now) {
-  return { code, created: now, touched: now, active: now, owner: null, resort: null, members: {}, meet: null, closures: [] };
+  return { code, created: now, touched: now, active: now, owner: null, creator: null, resort: null, members: {}, meet: null, closures: [] };
 }
 
 /** Keep the group going: always when someone did something, for a ping or a reconnecting phone only for PINGS_KEEP_MS. */
@@ -124,7 +125,7 @@ const DID = ['meet', 'closures', 'leave', 'remove', 'block', 'report'];
 
 /**
  * Apply one client message. `memberId` is the id this socket already joined as (or null).
- * Returns { changed, pos (only a position changed), join, key, left, closed } or { error, message, close }.
+ * Returns { changed, pos (only a position changed), join, key, left, gone, closed } or { error, message, close }.
  */
 export function applyMessage(room, memberId, msg, now) {
   if (!msg || typeof msg !== 'object') return { error: 'bad_message', message: 'Bad message' };
@@ -166,17 +167,27 @@ export function applyMessage(room, memberId, msg, now) {
       color: /^#[0-9a-fA-F]{6}$/.test(msg.color) ? msg.color : '#ff5a36',
       sharing: existing ? existing.sharing : false,
       pos: existing ? existing.pos : null,
-      joined: existing ? existing.joined : now,
+      joined: existing && !msg.back ? existing.joined : now, // back: they had left, and the "leave" may still be on its way
       seen: now,
       ...(key && { key }),
       ...(from && { from }), // the number the phone gave when the server gave it another one; never sent to phones
     };
-    if (!room.owner) room.owner = id;
+    // Whoever made the group has the creator's role (`owner`) whenever they are in it. Groups from before 2026-12-13
+    // have no `creator`: there the role stays with whom it passed to.
+    if (room.creator === null) room.creator = id;
+    if (!room.owner || (same && room.creator === id)) room.owner = id;
     // The group's mountain: set by the first member to arrive (the creator), so a code alone tells a
     // new member's phone which map to open.
     if (!room.resort && typeof msg.resort === 'string' && /^[a-z0-9-]{2,40}$/.test(msg.resort)) room.resort = msg.resort;
     keep(room, now, !existing || away(existing, now));
     return { changed: true, join: id, ...(key && key !== existing?.key && { key }) };
+  }
+  if (msg.t === 'gone' && !memberId) {
+    // A "leave" that had no connection at the time, said later without joining. The answer is the same whatever the
+    // number and key are; without `since` it could mean a newer stay, so nothing happens.
+    const them = memberOf(room, clean(msg.id, 40));
+    const mine = them?.key && msg.key === them.key && num(msg.since, 0, Infinity) !== null;
+    return { changed: !!mine && act(room, them.id, them, { t: 'leave', since: msg.since }, now).changed, gone: true };
   }
   const me = memberOf(room, memberId);
   if (!me) return { error: 'not_joined', message: 'Join the group first' };
