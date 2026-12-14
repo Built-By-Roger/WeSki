@@ -61,6 +61,9 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | myrkdalen | 41507 | live (colour scheme): 1 harder (Bygardsloypo); Fessarholeloypo, Myrkdalsloypo read easier, kept |
 | monte-pora | 21287 | live (colour scheme): 1 harder (Raccordo Cima Pora) |
 | hassela | 15975 | live (colour scheme): no change |
+| crevoux | 41658 | live (colour scheme): no change; 1 unnamed segment hidden |
+| monte-bondone | 46923 | live (colour scheme): 1 harder (Topolino) |
+| soda-springs | 20042 | live: no change (map without legend, standard colours used) |
 | stoten-i-salen | 46845 | live (colour scheme, names matched the map text): 4 harder; Solvägen read easier, kept |
 | les-sybelles | 49820 | live (colour scheme): 2 harder; Combe du Coin, Coq, Techette, Vachers read easier, kept |
 | serfaus-fiss-ladis | 47888 | live (colour scheme): 25 harder (mostly ski routes); 5 read easier, kept; 8 unnamed segments hidden |
@@ -68,6 +71,7 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | pomerelle-mountain, snowy-range, horseshoe-valley, diamond-peak, pine-creek, willamette-pass, white-pine, whitecap-mountain, blacktail-mountain, sky-tavern, showdown, mont-ripley, boreal-mountain, mt-baldy, blue-knob | see official json | live: 13 runs harder; runs read easier kept |
 
 Held:
+- park-snow-donovaly (map of a different resort), shuttleberg-flachauwinkl-kleinarl (lifts only, no piste names), fageralm, hillberg, nalovardo, piani-di-bobbio-valtorta-skiarea (tiny maps): not applied.
 - buchensteinwand-pillersee, champorcher, arolla (no names or numbers only), alpe-cermis (map of a different resort), trillevallen (640 px map): not applied.
 - sulden (regional panorama), jarvsobacken (numbers only), hochzeiger and krvavec (summer maps), du-col-de-rousset (cross-country): not applied.
 - espot, piancavallo, balderschwang-hochschelpen-riedberger-ho: reader skipped the tiles (read an overview only); redo with every tile. brentonico (summer bike map), gerardmer (cross-country map), sudelfeld-bayrischzell (different area), feldberg (numbers only): not applied.
