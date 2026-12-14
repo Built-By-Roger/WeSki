@@ -93,3 +93,6 @@ Source: resort map 2025 (skimap 37877), colours only (green/blue/black, no doubl
 
 ## Dagmar: done (14 runs, 0 differences with OSM)
 Source: resort map 2024 (skimap 30321). The six runs the resort lists as terrain park (Puppy Pound ... Compound) are left out. Next: mount-cain-alpine-park.
+
+## Mount Cain: done (20 runs, 0 differences with fresh OSM; built map has Kokanee and Ridge easier than the resort)
+Source: resort map 2025 (skimap 45480). Ridge shows blue and green, Kokanee green and black: harder kept. "4 x 4" is not on the built map. A rebuild would pick these up. Next: sommet-edelweiss.
