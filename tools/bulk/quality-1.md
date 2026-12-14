@@ -43,15 +43,15 @@ Clean (score 0): 104 mountains. Listed below: 1227.
 | 29 | Zillertal Arena (`zillertal-arena`) | 284 / 55 | 12.1 | 5 run(s) drawn twice on the same ground; 1 run(s) that climb more than 12 m; 11 long made-up join(s) to check | ok; no lift list from the resort |
 | 30 | Anzère (`anzere`) | 159 / 13 | 12.1 | 1 run(s) no lift reaches; 2 run(s) drawn twice on the same ground; 5 dead-end run(s); 1 long made-up join(s) to check | ok; no lift list from the resort |
 | 31 | Feldberg (`feldberg`) | 64 / 19 | 12.1 | 3 run(s) no lift reaches; 3 dead-end run(s); 1 long made-up join(s) to check | ok; no lift list from the resort |
-| 32 | Kitzbühel (KitzSki) (`kitzski`) | 275 / 62 | 12.0 | 5 dead-end run(s); 6 run(s) that climb more than 12 m; 10 long made-up join(s) to check | not run |
-| 33 | St. Anton am Arlberg (`st-anton-st-christoph-stuben`) | 198 / 40 | 12.0 | 11 run(s) that climb more than 12 m; 10 long made-up join(s) to check | not run |
-| 34 | La Molina (`la-molina`) | 71 / 17 | 11.4 | 2 lift end(s) cannot reach the rest of the map; 1 dead-end run(s); 1 run end(s) overshooting a junction; 2 long made-up join(s) to check | not run |
-| 35 | Idre Fjäll (`idre-fjall`) | 60 / 24 | 11.4 | 2 lift end(s) cannot reach the rest of the map; 1 run(s) that climb more than 12 m; 4 long made-up join(s) to check | not run |
-| 36 | Keystone (`keystone`) | 201 / 20 | 11.3 | 9 dead-end run(s); 23 long made-up join(s) to check | not run |
-| 37 | Pila ski (`pila`) | 103 / 16 | 11.2 | 2 lift end(s) cannot reach the rest of the map; 1 run(s) that climb more than 12 m; 2 long made-up join(s) to check | not run |
-| 38 | Les Contamines (`les-contamines`) | 96 / 27 | 11.1 | 2 lift(s) cut off from the main network; 1 run(s) that climb more than 12 m; 1 long made-up join(s) to check | not run |
-| 39 | Montgenèvre (`montgenevre`) | 132 / 24 | 10.5 | 2 run(s) no lift reaches; 1 run(s) drawn twice on the same ground; 2 dead-end run(s); 5 long made-up join(s) to check | not run |
-| 40 | Solitude (`solitude`) | 102 / 9 | 10.5 | 6 dead-end run(s); 4 run(s) that climb more than 12 m; 5 long made-up join(s) to check | not run |
+| 32 | Kitzbühel (KitzSki) (`kitzski`) | 275 / 62 | 12.0 | 5 dead-end run(s); 6 run(s) that climb more than 12 m; 10 long made-up join(s) to check | ok |
+| 33 | St. Anton am Arlberg (`st-anton-st-christoph-stuben`) | 198 / 40 | 12.0 | 11 run(s) that climb more than 12 m; 10 long made-up join(s) to check | LOOK; joined lifts not on the map: Babylift, Hexenboden, Madlochbahn, Muggengratbahn, Schüttbodenlift, Seekopfbahn, Trittalpbahn, Trittkopfbahn I, Trittkopfbahn II, Zürsersee, way 122886697, way 122886698, way 1383788366, way 1476637265, way 148855663, Übungshangbahn; runs on the resort's list, joined but not on the map: 26 (Balmen, Balmen unten, Familienabfahrt, Hexenboden Direkte, Hexenboden Standard, Hohe Standard, Jazzi, Kurtschuss, Madloch-Lech, Madlochalm, Monzabonsee, Muggengrat - Täli); box would grow |
+| 34 | La Molina (`la-molina`) | 71 / 17 | 11.4 | 2 lift end(s) cannot reach the rest of the map; 1 dead-end run(s); 1 run end(s) overshooting a junction; 2 long made-up join(s) to check | ok; no lift list from the resort |
+| 35 | Idre Fjäll (`idre-fjall`) | 60 / 24 | 11.4 | 2 lift end(s) cannot reach the rest of the map; 1 run(s) that climb more than 12 m; 4 long made-up join(s) to check | LOOK; joined lifts not on the map: Nordtransporten; box would grow; no lift list from the resort |
+| 36 | Keystone (`keystone`) | 201 / 20 | 11.3 | 9 dead-end run(s); 23 long made-up join(s) to check | ok |
+| 37 | Pila ski (`pila`) | 103 / 16 | 11.2 | 2 lift end(s) cannot reach the rest of the map; 1 run(s) that climb more than 12 m; 2 long made-up join(s) to check | ok; no lift list from the resort |
+| 38 | Les Contamines (`les-contamines`) | 96 / 27 | 11.1 | 2 lift(s) cut off from the main network; 1 run(s) that climb more than 12 m; 1 long made-up join(s) to check | ok |
+| 39 | Montgenèvre (`montgenevre`) | 132 / 24 | 10.5 | 2 run(s) no lift reaches; 1 run(s) drawn twice on the same ground; 2 dead-end run(s); 5 long made-up join(s) to check | ok; no lift list from the resort |
+| 40 | Solitude (`solitude`) | 102 / 9 | 10.5 | 6 dead-end run(s); 4 run(s) that climb more than 12 m; 5 long made-up join(s) to check | ok |
 | 41 | アライスノーリゾート, ARAI SNOW RESORT (`arai-snow`) | 14 / 5 | 10.4 | 2 lift end(s) cannot reach the rest of the map; 4 long made-up join(s) to check | not run |
 | 42 | Mount Washington Alpine (`mount-washington-alpine`) | 199 / 10 | 10.2 | 2 run(s) drawn twice on the same ground; 2 dead-end run(s); 3 run(s) that climb more than 12 m; 1 run end(s) overshooting a junction; 10 long made-up join(s) to check | not run |
 | 43 | Palisades Tahoe (`palisades-tahoe`) | 358 / 44 | 10.2 | 2 'ski' join(s) that go uphill; 3 dead-end run(s); 1 run(s) that climb more than 12 m; 22 long made-up join(s) to check | not run |
@@ -1244,3 +1244,7 @@ Clean (score 0): 104 mountains. Listed below: 1227.
 | 1225 | `naspa-garden-nasupa-suki-gaden` | 0.1 | 1 long made-up join(s) to check |
 | 1226 | `sonnenbuhl` | 0.1 | 1 long made-up join(s) to check |
 | 1227 | `fukui-izumi` | 0.1 | 1 long made-up join(s) to check |
+
+## Resume note (2026-12-14)
+
+Items 1-12 are done or listed. Next: item 13 (bear-valley), then onwards. Skip auto-built dead-end lists with no source and list them instead. Rebuilt Whistler, Powder Mountain and Banff builds carry fresh-OSM drift: do not push them live as they are.
