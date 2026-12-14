@@ -83,3 +83,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - buena-vista: 16 runs from the 2025 front and back maps, 0 differences. Unrated: Bear Track (park), Bunny Hill (tow). Next: thunder-ridge.
 
 - thunder-ridge: 13 runs from the 2026 map, 0 differences. Unrated: Fawn Meadow, Sissy Schuss, The Road. Next: mount-peter.
+
+- mount-peter: 14 runs from the 2026-27 map, 0 differences. Unrated: Lower River Bottom, The Basin. Next: big-bear (check the id is the US east one), paoli-peaks.
