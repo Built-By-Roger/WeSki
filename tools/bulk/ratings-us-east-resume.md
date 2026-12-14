@@ -35,3 +35,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Greek Peak: done (55 runs, 2026/27 map skimap 45684, read from zoomed crops; Hercules, Labyrinth Glade, Nemesis, Spartan, Olympian double). Wendy's Way resort black, map blue. Not rated: Alcmene, Freebird, Pipe Cutter (not clearly on the resort map). Next: nub-s-nob, titus-mountain, giants-ridge.
 
 - Nub's Nob: partial (17 runs from the north-side labels of the 2024 map skimap 29855; the image is only 791 px wide, so the south side and Pintail Peak runs are too small to read: 31 built runs not rated). 0 differences from the built map. A larger map would complete it. Next: titus-mountain, giants-ridge, trollhaugen.
+
+- Titus Mountain: done (44 runs, 2019-27 map skimap 21543, read from three zoomed crops). Resort double, map black: Bernardi's Party, mon Dieu!. Left out: Outer Limits (the map prints 'Outer, Outer', not matched), Wrap Around, Little Terrain Park, Meadow Mountain. Force Five and Meadow Run are not on the built map. Next: giants-ridge, trollhaugen, timber-ridge.
