@@ -1,7 +1,7 @@
 // The issue "Waiting for release" (#454): what it lists, when it reminds, and that it can do nothing else.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { plain, newestRelease, waitingFrom, plan, apply, LABEL, TITLE, REMINDER, MAX_LISTED } from '../tools/waiting_release.mjs';
+import { plain, newestRelease, waitingFrom, plan, apply, LABEL, TITLE, MARKER, REMINDER, MAX_LISTED } from '../tools/waiting_release.mjs';
 
 const REPO = 'o/r', NOW = Date.parse('2026-12-20T12:00:00Z'), BOT = 'github-actions[bot]';
 const ago = (days) => new Date(NOW - days * 864e5).toISOString();
@@ -26,9 +26,13 @@ function github(state) {
     if (method === 'GET' && at === '/commits/tagged/pulls') return state.pulls;
     if (method === 'GET' && at === '/issues') {
       expect([url.searchParams.get('labels'), url.searchParams.get('state'), url.searchParams.get('creator')]).toEqual([LABEL, 'all', BOT]);
-      return state.issue ? [state.issue] : [];
+      const list = [...(state.others || []), ...(state.issue ? [state.issue] : [])].sort((a, b) => b.number - a.number); // newest first, as GitHub does
+      return url.searchParams.get('direction') === 'asc' ? list.reverse() : list;
     }
-    if (method === 'GET' && at === '/issues/9/comments') return page(state.comments || []);
+    if (method === 'GET' && at === '/issues/9/comments') {
+      expect(url.searchParams.get('since')).toBe(ago(7));
+      return page((state.comments || []).filter((c) => (c.updated_at || c.created_at) >= url.searchParams.get('since')));
+    }
     throw new Error(`not expected: ${method} ${path}`);
   };
   const run = async () => { const p = await plan(gh, REPO, NOW); calls.length = 0; await apply(gh, p); return p; };
@@ -84,6 +88,14 @@ describe('what is waiting', () => {
     expect(body).not.toContain('Urgent');
   });
 
+  it('a hostile title and release name reach the body only as text', async () => {
+    const nasty = 'x](https://evil.example) @someone #12 <!-- y -->', safe = plain(nasty);
+    const { body } = await github({ releases: [release('v1.1.0', 10, { name: nasty })], commits: line(commit('a', `${nasty} (#1)`, 2)) }).run();
+    expect(body).toContain(`- [${safe}](https://github.com/o/r/pull/1), merged`);
+    expect(body).toContain(`[v1\\.1\\.0: ${safe}](https://github.com/o/r/releases/tag/v1.1.0), live since`);
+    expect(body).not.toMatch(/@someone|#12|\(https:\/\/evil|<!-- y/);
+  });
+
   it('titles stay text: no mention, reference, markdown or HTML, and the body never gets too long', async () => {
     const nasty = 'a](https://evil.example) @someone #12 <!-- x --> **b** `c` ‮ www.evil.example';
     const text = plain(nasty);
@@ -114,6 +126,25 @@ describe('the one issue', () => {
     expect(g.state.issue.state).toBe('open');
   });
 
+  it('is found by its title or its hidden marker, the oldest first, and no other issue with the label is touched', async () => {
+    const summary = { number: 3, state: 'open', title: 'Usage: weekly summary', body: 'Each Monday' };
+    const pull = { number: 4, state: 'open', title: TITLE, body: MARKER, pull_request: {} };
+    const copy = { number: 12, state: 'open', title: TITLE, body: MARKER };
+    const run = async (issue) => { const g = github({ releases: RELEASES, commits: one(2), others: [summary, pull, copy], issue }); await g.run(); return g; };
+    for (const changed of [{ title: 'Renamed', body: `Edited ${MARKER}` }, { title: TITLE, body: 'Edited, marker gone' }]) {
+      const g = await run({ number: 9, state: 'open', ...changed });
+      expect(g.calls.map((c) => `${c.method} ${c.path}`)).toEqual(['PATCH /issues/9']);
+      expect(g.state.issue.title).toBe(TITLE);
+      expect(g.state.issue.body).toContain(MARKER);
+    }
+    const alone = github({ releases: RELEASES, commits: one(2), others: [summary, pull] });
+    expect((await alone.run()).action).toBe('create');
+    // only the title changed: that alone is put back
+    alone.state.issue.title = 'Renamed';
+    expect((await alone.run()).action).toBe('update');
+    expect(alone.state.issue.title).toBe(TITLE);
+  });
+
   it('without any release it says so and reminds nobody', async () => {
     const p = await github({ releases: [release('v1.0.0', 9, { draft: true })] }).run();
     expect(p.body).toContain('No release has been published yet');
@@ -126,10 +157,11 @@ describe('the one issue', () => {
     expect(g.state.comments).toHaveLength(1);
     expect((await g.run()).reminder).toBe(null);
 
-    const reminder = async (commits, ...comments) => (await github({ releases: RELEASES, commits, comments, issue: { number: 9 } }).run()).reminder;
+    const reminder = async (commits, ...comments) => (await github({ releases: RELEASES, commits, comments, issue: { number: 9, title: TITLE } }).run()).reminder;
     const own = { user: { login: BOT }, body: `x ${REMINDER}`, created_at: ago(6.9) };
     expect(await reminder(one(8), own)).toBe(null);
     expect(await reminder(one(8), { ...own, created_at: ago(7.1) })).not.toBe(null);
+    expect(await reminder(one(8), { ...own, created_at: ago(7.1), updated_at: ago(1) })).not.toBe(null);
     // someone else's copy of the marker, and another comment by the workflow, do not count
     expect(await reminder(one(8), { ...own, user: { login: 'someone' } }, { ...own, body: 'other' })).not.toBe(null);
     expect(await reminder(one(6.9))).toBe(null);

@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { client } from './usage/github.mjs';
 
 export const LABEL = 'waiting-for-release', TITLE = 'Waiting for release', MAX_LISTED = 50;
+export const MARKER = '<!-- waiting-for-release -->';
 export const REMINDER = '<!-- waiting-for-release reminder -->';
 const BOT = 'github-actions[bot]', WEEK = 7 * 864e5;
 
@@ -38,7 +39,7 @@ export function waitingFrom(commits, live = []) {
 const oldestOf = (waiting) => waiting.map((w) => w.date).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
 
 export function bodyOf(repo, release, waiting) {
-  const foot = `How to release: ${guide(repo)}. This text is kept up to date by itself; dates are in UTC.`;
+  const foot = `How to release: ${guide(repo)}. This text is kept up to date by itself; dates are in UTC.\n\n${MARKER}`;
   if (!release) return `No release has been published yet, so there is nothing to compare with.\n\n${foot}`;
   const live = `**Newest release:** [${plain(release.tag_name)}: ${plain(release.name || release.tag_name)}](${release.html_url}), live since ${day(release.published_at)}.`;
   if (!waiting.length) return `${live}\n\nNothing is waiting: everything on \`main\` is in that release.\n\n${foot}`;
@@ -77,8 +78,10 @@ export async function plan(gh, repo, now = Date.now()) {
     waiting = waitingFrom(commits, live);
   }
   const body = bodyOf(repo, release, waiting);
-  // also when closed: it is reopened, so there is only ever one. Only the workflow's own issue is ever overwritten.
-  const issue = (await gh('GET', `/issues?creator=${encodeURIComponent(BOT)}&labels=${LABEL}&state=all&direction=asc`)).find((i) => !i.pull_request) || null;
+  // also when closed: it is reopened, so there is only ever one. The label alone is not enough: someone can put it on
+  // another issue of the workflow, which must not be overwritten.
+  const issue = (await gh('GET', `/issues?creator=${encodeURIComponent(BOT)}&labels=${LABEL}&state=all&direction=asc`))
+    .find((i) => !i.pull_request && (i.title === TITLE || i.body?.includes(MARKER))) || null;
   const comments = issue ? await all(gh, `/issues/${issue.number}/comments?since=${new Date(now - WEEK).toISOString()}`) : [];
   const action = !issue ? 'create' : issue.state !== 'open' || issue.title !== TITLE || issue.body !== body ? 'update' : 'none';
   return { action, number: issue?.number, body, reminder: reminderFor(repo, waiting, comments, now), waiting: waiting.length };
