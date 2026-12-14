@@ -143,3 +143,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - holiday-mountain-new-york: 20 runs from the 2026-27 map; Turkey Trot left out (map harder). Next: black-river-basin.
 
 - black-river-basin: only 4 runs (Log Jam, Lower Spillway, River Drive, Whitesides Crossing); most built names differ from the resort map, Upper Spillway left out (map harder). Next: treetops-sylvan.
+
+- treetops-sylvan: 20 runs from the 2024 map (Schuss Away blue vs OSM black, Timber Trail black vs OSM double: resort wins); Tournament Hill unmarked. Next: royal-mountain.
