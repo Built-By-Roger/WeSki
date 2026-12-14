@@ -21,3 +21,5 @@ Next, biggest first (Canadian mountains still without official files, by run cou
 Notes: read the map's own spelling before renaming (a reader turned "Boutry's Bowl" into "Bounty's"); remove stray held maps from `public/data` before `npm test` (a leftover les-portes-du-soleil made the route speed test fail).
 
 - Hudson Bay Mountain: done (44 runs, resort trail map skimap 45451, 0 differences from OpenStreetMap). Official file only. Lower Gully: resort blue, built map green (fixes itself on the next rebuild). Not on built map: Bob's Your Uncle, Seven Sisters Glades, Smoke Chaser, Trail to Town, Twinkle Bowl, Whitefang. Cabin Runs (no level symbol) and Name That Run left out. Next: Mt Baldy Family, Powder King, Sommet Saint-Sauveur.
+
+- Mt Baldy Family: done (34 runs, 2025 map skimap 49223, 0 differences from OpenStreetMap; no double blacks). Official file only. Spelling to fix on next rebuild: Fairweather, Forney's Glades, Hulton's Hollow, J.J. Short Cut, Southridge Trail. Built map has runs the resort map does not show (Dash, Elevator, Snags, The Chutes, Wizard, Cascade): owner/rebuild decision, not touched. Next: Powder King, Sommet Saint-Sauveur, Sasquatch.
