@@ -175,3 +175,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - detroit-mountain: skipped, the listed maps are cross-country and bike maps with no alpine ratings.
 
 - titcomb-mountain: 16 runs from the 2025-27 map, 0 differences. Next: willard-mountain.
+
+- willard-mountain: 14 runs from the 2018 map (newest available); Large Learning Center green vs OSM blue; Shady Lane left out (resort easier, old map). Next: tussey-mountain.
