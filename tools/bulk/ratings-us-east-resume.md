@@ -200,3 +200,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - bruce-mound-winter-sports: 10 runs from the 2020 map, 0 differences. Next: appalachian-mountain.
 
 - appalachian-mountain: 9 runs from the 2025 map, 0 differences. Next: paul-bunyan.
+
+- paul-bunyan: 9 runs from the 2025 map, 0 differences. Next: crystal-ridge-rock-snowpark.
