@@ -144,3 +144,6 @@ Source: resort map 2025 (skimap 44357, PDF with numbered key). Left out Latuquoi
 
 ## Saint-Bruno: skipped
 The resort's 2023-24 maps on skimap (north and south sides) mark runs with numbers (1, 4a, 9a, 15a...) and no name key, and the built map names runs differently (Bassin, La Couture...). No safe match. Needs the resort's own trail list. Next: chicopee.
+
+## Chicopee: done (13 runs, 0 differences with OSM)
+Source: resort maps 2025 (skimap 37413 front, 37414 back). The Park is terrain park (not rated). Next: hidden-valley-highlands.
