@@ -20,6 +20,7 @@ See the branches above. Loveland: 2022 map read for legibility, 2025 cross-check
 
 - white-pass: DONE (44 rated, 0 disagree with OSM; 25 unrated incl. carpets/cat tracks; left_untraced Mahre Run, PCT, Rib Eye).
 - cooper: DONE (41 rated, 0 disagree with OSM; 21 not on the resort map left unrated).
+- montana-snowbowl: DONE (59 rated; BAM! read black vs OSM double, left `?`; Fox Trot not found; left_untraced Big Sky, Hell's Kitchen, Il Gornino).
 
 ## Next
 SCOPE (coordinator): I keep the WEST (Rockies and west, plus Alaska); lane B has everything east of the Rockies, so skip eastern mountains (e.g. greek-peak-mountain, tenney-mountain, mount-abram, nub-s-nob).
