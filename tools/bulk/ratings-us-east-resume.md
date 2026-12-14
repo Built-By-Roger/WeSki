@@ -107,3 +107,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - pleasant-mountain: 24 runs from the 2025 map (tiny symbols; check flagged only Jack Spratt, resort black vs OSM blue, kept resort harder). Left out: The Gut (OSM double black), Haggett's/Kancamangus upper, many unlisted. Next: schuss-mountain (no skimap id, skip), swain-snowboard.
 
 - swain-snowboard: 34 runs from the 2019 map, 0 differences. Unrated: Shadow Mountain. Next: pine-mountain-hill.
+
+- pine-mountain-hill: 14 runs from the 2025 map. Left out: Here To There (resort green vs OSM blue, kept harder), the double-diamond moguls/backcountry runs (Turbulence, Adrenaline, Compromise, Ying, Yang, C'est La Vie), right-hand runs not read. Next: big-rock-mountain.
