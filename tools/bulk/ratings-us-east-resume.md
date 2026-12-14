@@ -37,3 +37,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Nub's Nob: partial (17 runs from the north-side labels of the 2024 map skimap 29855; the image is only 791 px wide, so the south side and Pintail Peak runs are too small to read: 31 built runs not rated). 0 differences from the built map. A larger map would complete it. Next: titus-mountain, giants-ridge, trollhaugen.
 
 - Titus Mountain: done (44 runs, 2019-27 map skimap 21543, read from three zoomed crops). Resort double, map black: Bernardi's Party, mon Dieu!. Left out: Outer Limits (the map prints 'Outer, Outer', not matched), Wrap Around, Little Terrain Park, Meadow Mountain. Force Five and Meadow Run are not on the built map. Next: giants-ridge, trollhaugen, timber-ridge.
+
+- Giants Ridge: done (32 runs, 2024 map skimap 37132; Sochi resort green, map blue). Helsinki Race, Insbruck Race, St. Moritz not rated (race lines and a symbol I could not read). Next: trollhaugen, timber-ridge, wild-mountain.
