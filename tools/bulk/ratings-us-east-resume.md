@@ -115,3 +115,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - plattekill-mountain: 31 runs from the 2024 map, 0 differences. Unrated: Horseshoe, Northface. Next: jackson-creek-summit, whaleback-mountain.
 
 - jackson-creek-summit: 15 runs from the 2025 map (west/Voyageur side only; symbols small). Bear Creek and Black River sides, double-diamond and glade runs not read. Next: whaleback-mountain.
+
+- whaleback-mountain: 29 runs from the 2022 map, 0 differences. Unrated: Ishmael's Alley, Upper Spout (two labels on map). Next: blue-knob.
