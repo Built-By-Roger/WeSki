@@ -21,7 +21,17 @@
   -45.0408
  ],
  "dem": {
-  "source": "copernicus"
+  "source": "cog",
+  "epsg": 32759,
+  "urls": [
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2021/dem_1m/2193/CC11_10000_0104.tiff",
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2021/dem_1m/2193/CC11_10000_0105.tiff",
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2021/dem_1m/2193/CC11_10000_0204.tiff",
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0104.tiff",
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0105.tiff",
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0204.tiff",
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0205.tiff"
+  ]
  },
  "openskimap": {
   "id": "976d9a75995718d0e06985401b49091331695b48",
@@ -34,7 +44,7 @@
  },
  "area_name": "The Remarkables Ski Area",
  "area_buffer": 300,
- "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_source": "LINZ New Zealand LiDAR 1 m DEM (CC BY 4.0)",
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
