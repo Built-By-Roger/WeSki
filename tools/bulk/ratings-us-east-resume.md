@@ -15,3 +15,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Pine Knob: done (13 runs, 2025 map skimap 37405, photo of the lodge board; The Wall double; Landslide resort blue, map green; Intrepid, Snowbird, Timberline, Pinery not on the built map). Next: sunburst, big-powderhorn-mountain, winterplace.
 
 - Sunburst: done (7 runs, 2025 map skimap 45590, legend with double diamond; The Other Way double; Freida's Run resort green, map blue). Ripper's Run, Tubing Area and the parks not rated (not shown as ski runs). Next: big-powderhorn-mountain, winterplace, shawnee-mountain.
+
+- Big Powderhorn: done (34 runs, resort PDF map skimap 21907, colours by line and symbol). Left out: Buckshot (printed twice, black square and green), Katie's Catwalk and Louie's Chute (symbols overlap, maybe double), Powderkeg Park. Back Bowl East resort blue, map green; Upper Double Barrel (read as Double Barrel) black, map blue. Next: winterplace, shawnee-mountain, peek-n-peak.
