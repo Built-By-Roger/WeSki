@@ -123,3 +123,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - mont-ripley: skipped. Map is an aerial photo with tiny, unreadable markers. Next: christie-mountain.
 
 - christie-mountain: 24 runs from the 2021 map. Left out: Maple Grove and Porcupine (OSM double black vs resort black, kept harder), Timber Wolf (not on built map). Rusty's Revenge is terrain park. Next: caberfae-peaks.
+
+- caberfae-peaks: 25 runs from the 2025 map. Olympia resort blue vs OSM black (resort easier by one level; resort wins, not 'much easier'). Unrated: 1-75 (double black). Next: timberline-mountain.
