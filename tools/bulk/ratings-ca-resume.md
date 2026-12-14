@@ -126,3 +126,6 @@ Source: resort map (skimap 36887, drawn 2015). Raven's Run shows both green and 
 
 ## Phoenix Mountain: done (16 runs, 0 differences with OSM)
 Source: resort map 2024 (skimap 37356; photo of the trail-map sign, numbered list read at 4x). "Gulch" is the resort's Don's Gultch. Not on the built map: Doumont Alley, Kim's Kitchen, Glenside Trail, Gold Drop. Next: eastlink-park.
+
+## Eastlink Park: done (15 runs, 0 differences with OSM)
+Source: resort map 2020 (skimap 20040, PDF with numbered list). JAGway and Over The Edge (black on the resort map) are not named that way on the built map. Next: fairview-hill.
