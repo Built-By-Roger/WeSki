@@ -87,3 +87,6 @@ Source: resort map 2024 (skimap 34858). Left out La Débarque (icon looks wider 
 
 ## Montcalm: skipped (needs a rebuild first)
 The built map names runs with number prefixes ("1. Début", "7. Compétition") and has no OSM ratings, so official names (Début, Compétition...) match none of the 22 runs. Read from the resort ski map 2024-26 (skimap 41677) before dropping: Début, Promenade, Perfection, La traverse, Bonbon Haut/Bas, Cantel, Le passage green; Détour, Olympic, Nancy Greene, Grande-Allée, Tout Croche, L'École, Cat, Sous-Bois XL, Zip-Zap, Mash-Up, Lucky's, Forêt enchantée blue; Short Cut, Mur, Pitch, Compétition, Cachette, Tornade black. Rebuild the map with clean names, then write the official file. Next: calabogie-peaks.
+
+## Calabogie Peaks: done (19 runs, 1 difference with OSM: O'Brien's black per resort map, OSM blue)
+Source: resort map 2025 (skimap 37877), colours only (green/blue/black, no double marks; the map image is small). Left out Dilon's Dip (shown in the snow-park colour). Next: dagmar.
