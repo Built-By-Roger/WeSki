@@ -227,6 +227,7 @@ function act(room, memberId, me, msg, now) {
       return { changed: true };
     }
     case 'leave': {
+      if (num(msg.since, 0, Infinity) !== null && msg.since < me.joined) return { changed: false }; // meant an earlier stay: they are back
       depart(room, me);
       if (room.removed) room.removed = room.removed.filter((id) => id !== memberId);
       if (room.owner === memberId) room.owner = (present(room, now)[0] || Object.values(room.members)[0])?.id || null;
@@ -298,6 +299,7 @@ export function publicState(room, onlineIds, now, viewer = null) {
     owner: room.owner,
     resort: room.resort || null,
     now,
+    since: memberOf(room, viewer)?.joined, // the viewer's own, sent back with a "leave"
     max: MAX_MEMBERS,
     meet: room.meet && hidden(room.meet.byId) ? null : room.meet,
     blocked: viewer ? room.blocks?.[viewer] || [] : [],
