@@ -25751,6 +25751,28 @@
   ]
  },
  {
+  "id": "the-remarkables",
+  "name": "The Remarkables",
+  "region": "Otago Region, New Zealand",
+  "tz": "Pacific/Auckland",
+  "lat": -45.06046,
+  "lon": 168.80581,
+  "baseLat": -45.05334,
+  "baseLon": 168.81534,
+  "top": 2009,
+  "base": 1607,
+  "trails": 36,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 274473,
+  "checked": true,
+  "coarse": true,
+  "ext": [
+   3164,
+   3080
+  ]
+ },
+ {
   "id": "thollon-les-memises",
   "name": "Thollon-les-M\u00e9mises",
   "region": "Haute-Savoie, France",
