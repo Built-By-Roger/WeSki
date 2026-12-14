@@ -24638,6 +24638,27 @@
   ]
  },
  {
+  "id": "stoos",
+  "name": "Stoos",
+  "region": "Schwyz, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.95707,
+  "lon": 8.67592,
+  "baseLat": 46.99124,
+  "baseLon": 8.67339,
+  "top": 1927,
+  "base": 562,
+  "trails": 7,
+  "lifts": 14,
+  "zones": false,
+  "bytes": 673492,
+  "checked": false,
+  "ext": [
+   4298,
+   4760
+  ]
+ },
+ {
   "id": "storklinten",
   "name": "Storklinten",
   "region": "Norrbotten, Sweden",
