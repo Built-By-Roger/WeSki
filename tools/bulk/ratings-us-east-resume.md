@@ -33,3 +33,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Bittersweet: done (15 runs, 2023 map skimap 30454, 0 differences; built spellings kept: Cripeeng Myrtle, Babies Breath, Chickdry for the resort's Chickory). Poison Ivy is a terrain park on the resort map. Next: greek-peak-mountain, nub-s-nob, titus-mountain.
 
 - Greek Peak: done (55 runs, 2026/27 map skimap 45684, read from zoomed crops; Hercules, Labyrinth Glade, Nemesis, Spartan, Olympian double). Wendy's Way resort black, map blue. Not rated: Alcmene, Freebird, Pipe Cutter (not clearly on the resort map). Next: nub-s-nob, titus-mountain, giants-ridge.
+
+- Nub's Nob: partial (17 runs from the north-side labels of the 2024 map skimap 29855; the image is only 791 px wide, so the south side and Pintail Peak runs are too small to read: 31 built runs not rated). 0 differences from the built map. A larger map would complete it. Next: titus-mountain, giants-ridge, trollhaugen.
