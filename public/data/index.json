@@ -4118,6 +4118,28 @@
   ]
  },
  {
+  "id": "campiglio-dolomiti-di-brenta",
+  "name": "Madonna di Campiglio \u2013 Pinzolo",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.21113,
+  "lon": 10.90211,
+  "baseLat": 46.16352,
+  "baseLon": 10.76571,
+  "top": 2509,
+  "base": 792,
+  "trails": 64,
+  "lifts": 34,
+  "zones": true,
+  "bytes": 2007978,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   11352,
+   12254
+  ]
+ },
+ {
   "id": "camurac",
   "name": "Camurac",
   "region": "Aude, France",

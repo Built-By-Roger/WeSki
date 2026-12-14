@@ -51,5 +51,6 @@
  "isolated_notes": {
   "Pinzolo Campiglio express II": "rule: not joined to the rest of the lifts on the map"
  },
- "hold": "lifts not joined to the rest of the map (isolated by rule): Pinzolo Campiglio express II"
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Pinzolo Campiglio express II",
+ "hold_by_hand": "merged into campiglio-dolomiti-di-brenta (Madonna di Campiglio – Pinzolo): the two areas are linked by the Pinzolo Campiglio express gondolas and are one map"
 }
