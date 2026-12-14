@@ -166,3 +166,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - huff-hills: skipped, the only map is an aerial photo with hand-drawn coloured lines and no legend.
 
 - norway-mountain: 13 runs from the 2026 map (Idun black vs OSM green); Elf, Woods Run left out (resort easier), Odin unclear. Next: king-pine.
+
+- king-pine: 17 runs from the 2025 map, 0 differences. Next: andes-tower-hills.
