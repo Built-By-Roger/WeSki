@@ -12,11 +12,12 @@ See the branches above. Loveland: 2022 map read for legibility, 2025 cross-check
 - tamarack: DONE (18 names unrated: no symbol / not found on the map).
 - kirkwood-mountain: DONE (the skimap list's first map 43196 is the summer bike map; used winter map 38415).
 - three-summits (The Summit at Snoqualmie, skimap 194): DONE (West/Central/East maps only: Alpental is its own mountain with its own rating file, so its names stay out of three-summits' notes, otherwise the build widens the area; East Peak unrated; names without symbols unrated).
+- mount-rose-tahoe: DONE (low-resolution map: the 8 Chutes read single first, a zoom showed double; 14 names unrated; other single/double calls from this map were not individually zoomed).
 - wolf-creek: reader left 67 of 175 names without rating symbols (not counted as checked).
 - snowbasin: skimap lists only summer maps. big-bear: only 17 runs on our map. buttermilk: resort feed empty.
 
 ## Next
-mount-rose-tahoe, then the rest of the US list biggest first.
+then the rest of the US list biggest first.
 
 ## Method
 `tools/skimap.py find/maps/get` -> `map_read.py tiles/sheet` -> one sonnet reader -> `notes` -> `pipeline.py <id> --no-index --no-cards`
