@@ -37,3 +37,7 @@ now skippable with `--skip-unknown`), kronplatz, kitzsteinhorn, silvretta_arena,
 Next candidates: espace-diamant, grandvalira, le-grand-massif, les-sybelles, baqueira-beret, sierra-nevada,
 serfaus-fiss-ladis, serre-chevalier (French, Spanish and Tyrol resorts: no Intermaps map found by guessing names; other typed
 sources still to look for: Skiinfo-style piste lists, resort piste reports, PDF text).
+
+Blocked (2026-12-14): the resorts' own sites for the big French, Spanish and Andorran candidates (grandvalira.com checked)
+are not reachable from this session, and zillertal.intermaps.com is not either. Without a typed source the only route is
+reading the resort's trail map (skimap.org), which is slow. Asked the coordinator which to do.
