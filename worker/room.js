@@ -50,7 +50,8 @@ const leftOf = (room, id) => (id && room.left && Object.hasOwn(room.left, id) ? 
 /** Take a member out, keeping their number and key: only their own phone can come back under that number. */
 function depart(room, { id, key, from }) {
   delete room.members[id];
-  room.left = Object.fromEntries([...Object.entries(room.left || {}).filter(([k]) => k !== id), [id, { key, from }]].slice(-100));
+  const left = [...Object.entries(room.left || {}).filter(([k]) => k !== id), [id, { key, from }]];
+  room.left = Object.fromEntries(left.filter(([k], i) => i >= left.length - 100 || k === room.creator)); // the creator's number stays theirs
 }
 /** When the last message of any kind came. */
 export const heard = (room) => room?.heard ?? room?.touched;
@@ -111,7 +112,7 @@ export function heldReportsEmail(code, list, extra = 0) {
 }
 
 export function newRoom(code, now) {
-  return { code, created: now, touched: now, active: now, owner: null, resort: null, members: {}, meet: null, closures: [] };
+  return { code, created: now, touched: now, active: now, owner: null, creator: null, resort: null, members: {}, meet: null, closures: [] };
 }
 
 /** Keep the group going: always when someone did something, for a ping or a reconnecting phone only for PINGS_KEEP_MS. */
@@ -171,7 +172,10 @@ export function applyMessage(room, memberId, msg, now) {
       ...(key && { key }),
       ...(from && { from }), // the number the phone gave when the server gave it another one; never sent to phones
     };
-    if (!room.owner) room.owner = id;
+    // Whoever made the group has the creator's role (`owner`) whenever they are in it. Groups from before 2026-12-13
+    // have no `creator`: there the role stays with whom it passed to.
+    if (room.creator === null) room.creator = id;
+    if (!room.owner || (same && room.creator === id)) room.owner = id;
     // The group's mountain: set by the first member to arrive (the creator), so a code alone tells a
     // new member's phone which map to open.
     if (!room.resort && typeof msg.resort === 'string' && /^[a-z0-9-]{2,40}$/.test(msg.resort)) room.resort = msg.resort;
