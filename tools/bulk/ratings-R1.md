@@ -35,12 +35,14 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | perisher | 47241 | live: 3 harder; 10 runs read easier, kept; 7 unnamed segments hidden |
 | mount-hotham | 47243 | live: 2 harder; Drift Return read easier, kept |
 | falls-creek | 47242 | live: 1 harder; Village read easier, kept |
+| stoten-i-salen | 46845 | live (colour scheme, names matched the map text): 4 harder; Solvägen read easier, kept |
 | les-sybelles | 49820 | live (colour scheme): 2 harder; Combe du Coin, Coq, Techette, Vachers read easier, kept |
 | serfaus-fiss-ladis | 47888 | live (colour scheme): 25 harder (mostly ski routes); 5 read easier, kept; 8 unnamed segments hidden |
 
 | pomerelle-mountain, snowy-range, horseshoe-valley, diamond-peak, pine-creek, willamette-pass, white-pine, whitecap-mountain, blacktail-mountain, sky-tavern, showdown, mont-ripley, boreal-mountain, mt-baldy, blue-knob | see official json | live: 13 runs harder; runs read easier kept |
 
 Held:
+- hemsedal-skisenter (49628): low-res map, Superbreidalen read green to route; not applied. la-thuile (40345) and valberg (41637): skimap area matched the wrong resort (maps of Val d'Ala and Ax 3 Domaines).
 - cardrona-alpine (41406): painted panorama, no legend, only 11 coloured runs. Triage (tools/bulk/ratings_triage.py, 2026-12-14): most European maps match under 25% of run names by text (numbered pistes), so they are not read; image-only maps are read by eye.
 - trysil (49631): reader rated 73 of 80, but the apply turned 'Transport' links (green) into level 3 and re-rated runs named only by number (1, 7, 22, 30); not pushed. aletsch-arena (45265, brochure map, 57 of 74 unreadable), mayrhofen-hippach (49179, too low-res), adelboden-lenk (44969, pistes numbered only): reader could not match names, not applied.
 - Europe: skimap.py find now searches Europe/Asia/Oceania; ratings_finish.py takes --colour. espace-diamant (46133 is a summer bike map), arosa-lenzerheide (50239: pistes numbered only), le-grand-massif (matched the wrong area), grandvalira, baqueira-beret, pra-loup-1600 (no skimap area).
