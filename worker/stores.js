@@ -18,11 +18,13 @@ import { inR2 } from './maps.js';
 
 export const LIVE_BUILD_TTL_MS = 3600e3;
 export const LIVE_BUILD_RETRY_MS = 300e3;
-export const NET_PER_HOUR = { weather: 600, elevation: 120, radar: 600 };
+export const NET_PER_HOUR = { weather: 600, elevation: 120, radar: 600, groups: 60 };
 export const GROUP_MISSES_ALL_PER_HOUR = 500;
 export const GROUP_MISSES_BEFORE_ALL = 2;
 export const MAP_HELP_PER_NETWORK_PER_DAY = K_ANON - 1;
 export const SIGN_IN_MAILS = { hour: 3, day: 6, dayAll: 30 };
+export const GROUPS_PER_ACCOUNT = 3;
+export const GROUPS_PER_DAY = 10;
 
 /** One per watched resort: 72 hours of weather history, the last good forecast and the forecast archive (see docs/FORECAST_HISTORY.md). */
 export class ForecastHistory extends DurableObject {
@@ -68,6 +70,7 @@ export class Accounts extends DurableObject {
       CREATE TABLE IF NOT EXISTS usage (day TEXT, k TEXT, n INTEGER, PRIMARY KEY (day, k));
       CREATE TABLE IF NOT EXISTS revokes (hash TEXT PRIMARY KEY, account TEXT, expires INTEGER);
       CREATE TABLE IF NOT EXISTS google_unconfirmed (token TEXT PRIMARY KEY, plan TEXT, until INTEGER);
+      CREATE TABLE IF NOT EXISTS made_groups (code TEXT PRIMARY KEY, account TEXT, at INTEGER);
     `);
     // each account's App Store token (a UUID the iPhone app attaches to purchases, so Apple's messages name the account)
     if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === 'apple_token')) this.sql.exec('ALTER TABLE accounts ADD COLUMN apple_token TEXT');
@@ -271,7 +274,6 @@ export class Accounts extends DurableObject {
     const mine = await sha256(session);
     const acc = this.one('SELECT * FROM accounts WHERE id = ?', id);
     const own = this.rows('SELECT * FROM purchases WHERE account = ?', id);
-    const crewOf = this.rows(`SELECT p.* FROM crew c JOIN purchases p ON p.account = c.owner WHERE c.email = ? AND p.plan = 'crew'`, acc.email);
     let appleToken = acc.apple_token;
     if (!appleToken) {
       appleToken = crypto.randomUUID();
@@ -279,13 +281,7 @@ export class Accounts extends DurableObject {
     }
     return {
       account: id, email: acc.email, trialUsed: !!acc.trial_used, appleToken, paddleCustomer: acc.paddle_customer || null,
-      pass: this.isComp(acc.email) ? { active: true, plan: 'comp', until: 4102444800000, comp: true, trial: false }
-        : this.rows('SELECT a.email FROM crew c JOIN accounts a ON a.id = c.owner WHERE c.email = ?', acc.email).some((r) => this.isComp(r.email))
-          ? { active: true, plan: 'crew', until: 4102444800000, member: true, trial: false }
-          // the store reviewers must reach every paid feature (Google's App access, Apple's review), while the plans
-          // stay on sale so they can still try buying; ends when the owner deletes the review secrets
-          : this.isReview(acc.email) ? { active: true, plan: 'review', until: 4102444800000, review: true, trial: false }
-          : entitlement(own, crewOf, acc.trial_until),
+      pass: this.passOf(acc, own),
       purchases: own.map((p) => ({ plan: p.plan, status: p.status, starts: p.starts, ends: p.ends, renews: PLANS[p.plan]?.renews,
         store: /^apple:/.test(p.id) ? 'apple' : /^google:/.test(p.id) ? 'google' : 'paddle' })),
       crew: this.rows('SELECT email FROM crew WHERE owner = ?', id).map((r) => r.email),
@@ -295,10 +291,44 @@ export class Accounts extends DurableObject {
     };
   }
 
+  passOf(acc, own = this.rows('SELECT * FROM purchases WHERE account = ?', acc.id)) {
+    if (this.isComp(acc.email)) return { active: true, plan: 'comp', until: 4102444800000, comp: true, trial: false };
+    if (this.rows('SELECT a.email FROM crew c JOIN accounts a ON a.id = c.owner WHERE c.email = ?', acc.email).some((r) => this.isComp(r.email))) {
+      return { active: true, plan: 'crew', until: 4102444800000, member: true, trial: false };
+    }
+    // the store reviewers must reach every paid feature (Google's App access, Apple's review), while the plans
+    // stay on sale so they can still try buying; ends when the owner deletes the review secrets
+    if (this.isReview(acc.email)) return { active: true, plan: 'review', until: 4102444800000, review: true, trial: false };
+    const crewOf = this.rows(`SELECT p.* FROM crew c JOIN purchases p ON p.account = c.owner WHERE c.email = ? AND p.plan = 'crew'`, acc.email);
+    return entitlement(own, crewOf, acc.trial_until);
+  }
+
   async hasPass(session) {
     const me = await this.me(session);
     return !!me?.pass.active;
   }
+
+  /** Take one of the account's GROUPS_PER_ACCOUNT places for a new group: {at, until: its pass's end, 0 without one};
+   *  {taken} when the code is in use, {open: its groups, oldest first} when all places are, {limited} after GROUPS_PER_DAY.
+   *  Signed out (only possible with the paywall off) nothing is recorded. */
+  async groupStart(session, code) {
+    const id = await this.accountFor(session), at = Date.now();
+    if (!id) return { at, until: 0 };
+    if (this.one('SELECT code FROM made_groups WHERE code = ?', code)) return { taken: true };
+    const open = this.rows('SELECT code, at FROM made_groups WHERE account = ? ORDER BY at', id);
+    if (open.length >= GROUPS_PER_ACCOUNT) return { open };
+    if (!this.allow('groups:' + id, GROUPS_PER_DAY, 864e5)) return { limited: true };
+    this.sql.exec('INSERT INTO made_groups VALUES (?, ?, ?)', code, id, at);
+    return { at, until: this.groupPass(code) };
+  }
+
+  /** The end of the pass of the account that made this group, 0 without one. */
+  groupPass(code) {
+    const acc = this.one('SELECT a.* FROM made_groups g JOIN accounts a ON a.id = g.account WHERE g.code = ?', code);
+    return acc ? this.passOf(acc).until : 0;
+  }
+
+  groupEnded(code, at) { this.sql.exec('DELETE FROM made_groups WHERE code = ? AND at = ?', code, at); }
 
   /** Start the free day: once per account, once per address however it is written (trialEmail), and at most
    *  TRIAL_PER_NETWORK per network in TRIAL_NETWORK_DAYS (netKey: a hash of the network, never the address; #227). */
@@ -530,7 +560,7 @@ export class Accounts extends DurableObject {
     const id = await this.accountFor(session);
     if (!id) return false;
     const acc = this.one('SELECT email FROM accounts WHERE id = ?', id);
-    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
+    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM made_groups WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
     this.sql.exec('DELETE FROM crew WHERE email = ?', acc.email);
     this.sql.exec('DELETE FROM logins WHERE email = ?', acc.email);
     return true;

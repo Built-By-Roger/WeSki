@@ -14,7 +14,7 @@ vi.mock('../tools/preview/.build/manifest.js', () => ({ FILES: { '/index.html': 
 const preview = await import('../tools/preview/worker.js');
 const { markPage, ownRoute, testEnv } = await import('../tools/preview/testsite.js');
 
-const jsonc = (f) => JSON.parse(readFileSync(f, 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/,(\s*[}\]])/g, '$1'));
+const jsonc = (f) => JSON.parse(readFileSync(f, 'utf8').replace(/(^|\s)\/\/.*$/gm, '').replace(/,(\s*[}\]])/g, '$1'));
 const site = jsonc('tools/preview/wrangler.jsonc'), live = jsonc('wrangler.assets.jsonc');
 const ORIGIN = 'https://preview.test';
 
@@ -148,7 +148,7 @@ describe('sign-in emails', () => {
 
 describe('which server answers', () => {
   it('sign-in, groups and purchases: the test site itself', async () => {
-    const s = setup({}, { me: null, hasPass: true, create: true }), f = outside();
+    const s = setup({}, { me: null, hasPass: true, netAllow: true, groupStart: { at: 1, until: 2 }, create: true }), f = outside();
     expect(await (await s.call('/api/me', { headers: { cookie: `sw_session=${'a'.repeat(64)}` } })).json()).toEqual({ signedIn: false, paywall: true });
     expect((await (await s.post('/api/groups', {})).json()).code).toMatch(/^[A-Z2-9]{6}$/);
     expect(s.calls.map((c) => c[0])).toContain('GROUPS');

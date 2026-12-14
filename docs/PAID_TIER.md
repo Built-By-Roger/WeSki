@@ -15,7 +15,7 @@ Changed by the owner on 2026-11-23 (issue #115): the Forecast, saved days and of
 | Search, legend, mountain weather (the weather sheet: now, today and 7 days) | All saved ski days, stats and replays, including days recorded before buying |
 | Ski forecast: today's and tomorrow's score for one mountain | The full Forecast: every listed mountain, the whole week, calendar, sorting by day, trip planner |
 | Joining a group and sharing locations | "Download for offline": whole mountains stored ahead of time, list with sizes, delete |
-| Group meeting points; directions to a meeting point or to a friend in the group (owner, 2026-11-21) | |
+| Group meeting points; directions to a meeting point or to a friend in the group while the group's creator has a pass | |
 | Tracking and saving every ski day (automatic), today's stats and today's saved days | |
 | Emergency (SOS) sheet, offline | |
 | Report a map mistake, map help | |
@@ -124,11 +124,20 @@ when the terms change), after 365 days, or when the record is missing. Signed-in
   - Directions data. The build moves each resort's routing graph out of `resort.json` into `graph.json`
     (`vite.config.js`). The Worker returns 402 for `/data/<id>/graph.json` unless the request carries a session cookie
     of an account with an active pass. Without the graph the phone cannot compute routes.
-  - Creating groups (`POST /api/groups` returns 402).
+  - Creating groups (`POST /api/groups` returns 402). An account can have 3 groups going that it created
+    (`GROUPS_PER_ACCOUNT`; a 4th gets 409) and create 10 a day (`GROUPS_PER_DAY`; 429); one network can create 60 an hour
+    (429). A group that ends gives its place back by a message to `Accounts`; before refusing a 4th, the server also
+    asks the three groups themselves, so a lost message never keeps a place (the room also sends it again every hour). A group with nobody in it for 10 minutes
+    (members away for 3 hours do not count) is ended then. The app says "You have made several groups already" for both.
   - Exception: `graph.json` with the headers `x-group: <group code>` and `x-member: <member id>` (since #228; before,
     `?g=<code>&m=<id>` in the address, which logs can record and which is still read for phones not yet updated) is served when that member id is in that group and the group
-    is on that mountain (`GroupRoom.isMember`), so free members get meeting points and directions to friends. Every
-    group was created by someone with a pass. The phone allows only those routes (`needRouter('group')`); directions
+    is on that mountain (`GroupRoom.isMember`), so free members get directions to meeting points and friends while the
+    group's creator has a pass. The group stores when
+    the pass ends and asks `Accounts` again then, and at least once a day (`PASS_CHECK_MS`), so a renewal, an upgrade,
+    a refund or a deleted account counts. Once the creator has no pass, members get the same 402 as outside a group, and the
+    pass pop-up says why; the group, positions and meeting points go on, and directions return if the pass is renewed. Owner
+    accounts have no end; a free day counts as a pass. A group with no record of its creator's pass has directions for 7 days from its
+    first request (`OLD_GROUP_PASS_MS`). The phone allows only those routes (`needRouter('group')`); directions
     to places and pins with that copy are a phone-only gate, and leaving the group drops the copy.
   - The pass itself: only Paddle's signed webhook (`/api/paddle/webhook`, HMAC-SHA256 over `ts:body`, 5-minute replay
     window, each event applied once) creates purchases. The phone never tells the server it has paid.

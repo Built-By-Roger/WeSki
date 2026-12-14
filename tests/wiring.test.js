@@ -26,6 +26,10 @@ describe('main.js is wired to the tested modules', () => {
     expect(chrome).toBeGreaterThan(0);
     expect(f.slice(0, chrome)).not.toContain('return');
   });
+  it('pass sheet: "See plans" in the pop-up about directions to a friend leads to the same explanation', () => {
+    expect(part('function upsell(')).toContain('data-act=\'up-plans\'data-why=\'${esc(why)}\'');
+    expect(part('function sheetPass(')).toMatch(/constreason=\{[^;]*friend:UPSELL\.friend\[1\],[^;]*\}\[why\];/);
+  });
   it('group closures: always sent with the map stamp, taken only when takeClosures says so', () => {
     expect(main.match(/client\.setClosures\(/g)).toHaveLength(2);
     expect(part('function joinGroup(')).toContain('client.setClosures(...sharedClosures(S.closures,S.resort))');
@@ -53,6 +57,16 @@ describe('main.js is wired to the tested modules', () => {
     expect(part('function stepIcon(')).toContain('stepColor(s.kind)');
     expect(main).toContain('nav.over=overWarning(S.resort,r,S.maxDiff,fmtDist)');
     expect(part('function sheetSteps(')).toContain('stepLevel(S.resort,s)');
+  });
+  it('opening the app again in a group: sharing waits for a tap, and location is asked for only then', () => {
+    expect(part('async function boot(')).toContain("saved=reopened(prefs.get('group',null),!!back);if(saved)prefs.set('group',saved);");
+    expect(part('async function boot(')).toContain('joinGroup(saved.code,saved.sharing,true,saved.resume)');
+    expect(main).toContain('startCrumbs(resumeOffered())');
+    expect(part('function startSession(')).toContain("ensureLocation(kind==='group'&&resumeOffered())");
+    expect(part('async function recoverSession(')).toContain('ensureLocation(resumeOffered())');
+    expect(part('async function endSession(')).toContain('if(!leaving)startCrumbs(quiet);');
+    expect(part('function ensureLocation(')).toContain('if(quiet){const{loc}=S;loc.startIfAllowed(()=>S.loc===loc&&needsLocation());return;}');
+    expect(part('function renderChrome(')).toContain("gp.className=S.loc&&needsLocation()?'pillwarn':'pillhidden'");
   });
   it('free forecast: the chosen mountain is passed on (src/forecast/ui.js)', () => {
     expect(tight(code('src/forecast/ui.js'))).toContain('tasteResort(fc.here,fc.list,fc.pick)');
