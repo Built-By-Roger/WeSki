@@ -66,3 +66,13 @@ les-sybelles (765), le-grand-massif (805, only summer maps seen), sierra-nevada.
 Usage limit hit (resets 14:50 UTC). Serfaus-Fiss-Ladis: skimap 47888 downloaded, tiles cut (scratchpad sf/), the reading helper
 was cut off before writing notes.txt; redo: `python3 tools/skimap.py get 47888 m.bin`, `map_read.py tiles ... --dpi 400`,
 `map_read.py sheet serfaus-fiss-ladis`, one helper reads, a second re-reads only disagreements, keep "sure" readings.
+
+## State at the pause (2026-12-14, owner decision: builders paused)
+Done, preview only, pushed: `claude/ratings-eu-1` (nassfeld-mokrine, bad-kleinkirchheim: Intermaps; gate holds both for lifts
+the maps lack) and `claude/ratings-eu-2` (Intermaps: skiarena-andermatt-sedrun, bergbahnen-disentis, planai-hochwurzen,
+katschberg-aineck; hand-read maps: espace-diamant, grandvalira, estacio-d-esqui-baqueira-beret). Gate passes for all but
+Nassfeld, Bad Kleinkirchheim (missing lifts) and Planai-Hochwurzen (3 old doubled runs).
+Not done: serfaus-fiss-ladis (the reading helper was stopped before writing notes; the files in scratchpad are gone with the
+session, redo the steps above), serre-chevalier (skimap 692), les-sybelles (765), le-grand-massif (805), sierra-nevada, and the
+rest of the candidate list. Gerlitzen Alpe can be done with `intermaps_ratings.py gerlitzen gerlitzen-alpe --skip-unknown`.
+Both ratings branches also carry `tools/intermaps_ratings.py`, which is not on main.
