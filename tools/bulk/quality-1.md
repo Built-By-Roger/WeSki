@@ -1245,6 +1245,16 @@ Clean (score 0): 104 mountains. Listed below: 1227.
 | 1226 | `sonnenbuhl` | 0.1 | 1 long made-up join(s) to check |
 | 1227 | `fukui-izumi` | 0.1 | 1 long made-up join(s) to check |
 
+### Items 13 to 19 (2026-12-14), listed, nothing fixed
+Preview only, no map changed. Each needs a source the resort itself shows, or an owners' decision:
+- 13 Bear Valley: 19 auto-built dead ends, no resort list or typed source. Listed.
+- 14 Immenstadt: map has 0 runs and 2 lifts (4 lift ends loose). Needs runs added from a resort source. Listed.
+- 15 Les Deux Alpes: 4 doubled pairs, mostly unnamed runs (Bellecombe and Whoops de Bellecombe are different features). No source says they are the same run. Listed.
+- 16 Tignes - Val d'Isere: Col Pers (6 km) and the two Balme couloirs are freeride routes; no source on joins. Listed.
+- 17 Deer Valley: Georgeanna, Tycoon, Molly's, Black Forest and Flat Iron dead ends need the resort map read at full size. Listed.
+- 18 Snowbasin: Blackbird, Porky Nose, Kiko and the Sister's Bowl Traverse need the resort map read. Listed.
+- 19 Wolf Creek: the resort's 2025-26 painted map (skimap 45863) shows Horseshoe Bowl, Alberta Peak, Sleeping Beauty Glades and Camino Del Monte Sol inside the area, reached by marked hike-to gates (pink "G" lines) along the ridge. "No lift reaches" is expected for these. Hike links need exact gate positions from a full-size read; left listed.
+
 ## Resume note (2026-12-14)
 
 
