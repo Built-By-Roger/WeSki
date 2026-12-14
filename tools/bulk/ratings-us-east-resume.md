@@ -185,3 +185,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - nordic-mountain: 10 runs from the 2024 map (small image), 0 differences. Next: the-homestead.
 
 - the-homestead: 13 runs from the 2021 map, 0 differences; Bunch Benny (terrain park) unrated. Next: mount-pleasant-of-edinboro.
+
+- mount-pleasant-of-edinboro: 13 runs from the 2022 map, 0 differences; the two Glades unclear, left out. Next: cockaigne.
