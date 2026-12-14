@@ -686,6 +686,36 @@ describe('the app open in two windows, one of them on a slow connection (#445)',
       expect(me()).toBeUndefined();
     });
 
+    it('is told by the window that is still open when the one it was said in was closed', async () => {
+      const b = await open(10);
+      const a = new GroupClient('ABCDEF', { id: ME, name: 'Ann' }, { saved: () => choice });
+      deaf = a;                                    // it has not heard of any stay
+      await wait(2100);
+      lose(b); b.leave();
+      const now = Date.now();
+      vi.clearAllTimers(); vi.setSystemTime(now);  // b is closed
+      save('left', a);
+      await wait(1100);
+      expect([a.stopped, a.since, !!me()]).toEqual([true, undefined, true]);
+      signal = true;
+      await wait(16000);
+      expect(me()).toBeUndefined();
+      await quiet();
+      expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it('is kept when the person leaves before the group has answered, if an earlier stay is known', async () => {
+      (await open(10)).stop();
+      await wait(1000);
+      signal = false;
+      new GroupClient('ABCDEF', { id: ME, name: 'Ann' }, { saved: () => choice }).leave();
+      await wait(1000);
+      signal = true;
+      expect(me()).toBeDefined();
+      await wait(20000);
+      expect(me()).toBeUndefined();
+    });
+
     describe('is told at once, over one connection', () => {
       let on;
       const fire = (k) => on[k].forEach((fn) => fn());

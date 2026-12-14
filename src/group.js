@@ -211,11 +211,9 @@ export class GroupClient {
   /** Say "leave", and keep it until the group confirms it: an open connection may have lost its signal already.
    *  stay: the one that is kept as left. */
   sayLeft(since, stay = since) {
-    if (this.me && stay) {
-      keepKey(this.code, { ...this.me, since: stay, gone: Date.now() });
-      clearTimeout(tellTimer);
-      tellTimer = setTimeout(tellLeft, AGAIN_MS);
-    }
+    if (this.me && stay) keepKey(this.code, { ...this.me, since: stay, gone: Date.now() });
+    clearTimeout(tellTimer);                      // also for what another window, closed by now, has kept
+    tellTimer = setTimeout(tellLeft, AGAIN_MS);
     this.send({ t: 'leave', since });
   }
 
