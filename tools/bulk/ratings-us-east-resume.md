@@ -170,3 +170,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - king-pine: 17 runs from the 2025 map, 0 differences. Next: andes-tower-hills.
 
 - andes-tower-hills: 16 runs from the 2024 map, 0 differences. Next: granite-gorge.
+
+- granite-gorge: 16 runs from the 2025 map, 0 differences. Next: detroit-mountain.
