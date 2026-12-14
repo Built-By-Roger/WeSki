@@ -49,5 +49,13 @@
  "terrain_shares": {
   "1m": 0.0,
   "30m": 100.0
- }
+ },
+ "links": [
+  [
+   "Great Divide Express Quad (top)",
+   "trail:Delirium Dive",
+   "hike"
+  ]
+ ],
+ "links_note": "Delirium Dive: the resort's Lookout Mountain map shows the 'Delirium Dive Entrance' at the top of Lookout beside the Great Divide Express (freeride zone, special restrictions apply); reached on foot from the lift top (owners' instruction, 2026-12-14)"
 }
