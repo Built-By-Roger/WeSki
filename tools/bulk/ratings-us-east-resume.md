@@ -147,3 +147,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - treetops-sylvan: 20 runs from the 2024 map (Schuss Away blue vs OSM black, Timber Trail black vs OSM double: resort wins); Tournament Hill unmarked. Next: royal-mountain.
 
 - royal-mountain: 20 runs from the 2025 map (3 glades now double black); Merchant Glades unrated. Next: laurel-mountain.
+
+- laurel-mountain: 18 runs from the 2024 map, 0 differences. Next: hatley-pointe.
