@@ -37,7 +37,7 @@ import { loadWeather, describeCode, hourIndex, skiNotes } from './weather.js';
 import { COMING_SOON } from './resorts.js';
 import { Clouds } from './clouds.js';
 import { dragPanel, dragStops } from './drag.js';
-import { parseLook, lookString, CHARACTERS, SKIN, HAIR_COLORS, LENS, HAT_COLORS, PANTS, GEAR, HEADS, HAIRS } from './look.js';
+import { parseLook, lookString, shownLook, funUnlocked, hasFun, CHARACTERS, SKIN, HAIR_COLORS, LENS, HAT_COLORS, PANTS, GEAR, HEADS, HAIRS, OUTFITS, TOPPERS, EYES, BACKS } from './look.js';
 import { t, getLang, setLang, initialLang, watchPage, onLangChange, LANGS } from './i18n.js';
 import { localizePlaces } from './mountainnames.js';
 import { watchUpdates } from './update.js';
@@ -1354,7 +1354,7 @@ function onFix(fix) {
   if (S.mlock.update({ t: fix.t, x, y, z: S.geo.elev(x, y), speed: fix.speed, acc: fix.acc, inBounds: S.me.inBounds, onLift: !!S.lift })) setMotionLock(S.mlock.locked);
   else if (S.mlock.locked) mlockSpeed();
   const riding = speed > 1.2 && !S.lift;
-  S.map.setMe(S.me.inBounds ? { x, y, heading, avatar: S.profile.avatar, color: S.profile.color, moving: riding, lift: S.lift } : null);
+  S.map.setMe(S.me.inBounds ? { x, y, heading, avatar: myAvatar(), color: S.profile.color, moving: riding, lift: S.lift } : null);
   if (S.group && S.sharing) {
     const now = Date.now(), last = S.lastSent;
     const moved = last ? Math.hypot(x - last.x, y - last.y) : Infinity;
@@ -2249,7 +2249,7 @@ function renderSheet() {
   const pv = $('#av-preview');
   if (pv) {
     const flat = () => { pv.innerHTML = avatarSvg(S.profile.avatar.split('~')[0], S.profile.color); };
-    if (!avatarView) { flat(); loadAvatarView(); } else { try { avatarView.mountPreview(pv, S.profile.avatar, S.profile.color); } catch { flat(); } }
+    if (!avatarView) { flat(); loadAvatarView(); } else { try { avatarView.mountPreview(pv, myAvatar(), S.profile.color); } catch { flat(); } }
   }
 }
 
@@ -2287,21 +2287,42 @@ function loadAvatarView() {
   return avatarP;
 }
 
+/** Fun items show in a group (its creator has a pass) or with your own pass; alone without one, the basic rider (#477). */
+const funAccess = () => ({ pass: acct.hasPass(), inGroup: !!S.group });
+/** Your rider as you and others see it now (the saved look keeps the fun items for later). */
+const myAvatar = () => lookString(shownLook(parseLook(S.profile.avatar), funAccess()));
+
 function profileFields() {
   const p = S.profile, L = parseLook(p.avatar), base = `${L.who}-${L.ride}`;
   return `<label class="lbl">Display name</label><input class="field" id="f-name" maxlength="20" placeholder="Optional" value="${esc(p.name)}" autocomplete="off" />
     <label class="lbl">Your rider</label>
     <div class="rider-stage"><div id="av-preview" class="av-preview" title="Tap to wave"></div>
       <button class="btn outline sm" data-act="open-sheet" data-s="customize">Customize</button></div>
-    <label class="lbl">Characters</label><div class="avatars chars">${CHARACTERS.map(([k, n]) => `<button data-act="avatar" data-v="${k}" class="${base === k ? 'on' : ''}">${riderPic(base === k ? p.avatar : k, p.color)}<span>${n}</span></button>`).join('')}</div>
+    <label class="lbl">Characters</label><div class="avatars chars">${CHARACTERS.map(([k, n]) => `<button data-act="avatar" data-v="${k}" class="${base === k ? 'on' : ''}">${riderPic(base === k ? myAvatar() : k, p.color)}<span>${n}</span></button>`).join('')}</div>
     <label class="lbl">Jacket color</label><div class="swatches">${PALETTE.map((c) => `<button data-act="color" data-v="${c}" class="${p.color === c ? 'on' : ''}" style="background:${c}" aria-label="color"></button>`).join('')}</div>`;
 }
 
 const sw = (k, list, cur, jacket) => `<div class="swatches">${list.map((c, i) => `<button data-act="look" data-k="${k}" data-v="${i}" class="${cur === i ? 'on' : ''} ${c === 'match' ? 'match' : ''}" style="background:${c === 'match' ? esc(jacket) : c}" aria-label="${k} ${i}">${c === 'match' ? '=' : ''}</button>`).join('')}</div>`;
 const chips = (k, list, cur) => `<div class="seg wrap">${list.map(([, n], i) => `<button data-act="look" data-k="${k}" data-v="${i}" class="${cur === i ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+// The fun items (#477): one row of pictures per slot, "None" first. Locked ones carry the Pass badge and open the pass offer.
+const CUST_TABS = [['rider', 'Rider'], ['outfit', 'Costumes'], ['topper', 'Hats'], ['eyes', 'Eyes'], ['back', 'Back']];
+const FUN_LISTS = { outfit: OUTFITS, topper: TOPPERS, eyes: EYES, back: BACKS };
+function funPanel(k, L, color) {
+  const open = funUnlocked(funAccess());
+  const note = open ? (S.group ? 'Everyone in your group sees your costume.' : 'With your pass, your costume shows everywhere.')
+    : 'Costumes show while you are in a group. With a pass you can wear them any time, also skiing on your own.';
+  const tiles = FUN_LISTS[k].map(([, n], i) => {
+    const lockedItem = !open && i > 0;
+    return `<button data-act="${lockedItem ? 'fun-locked' : 'look'}" data-k="${esc(k)}" data-v="${i}" class="${L[k] === i ? 'on' : ''}${lockedItem ? ' locked' : ''}">${riderPic(lookString({ ...L, [k]: i }), color, 72)}<span>${esc(n)}</span>${lockedItem ? `<i class="lock">${ICON.lock}</i>` : ''}</button>`;
+  }).join('');
+  return `<div class="card"><p class="sub" style="margin-top:0">${note}</p>${!open && hasFun(L) ? `<p class="sub">${t('Your costume is saved and comes back in a group.')}</p>` : ''}<div class="avatars chars fun">${tiles}</div></div>`;
+}
 function sheetCustomize() {
-  const p = S.profile, L = parseLook(p.avatar);
-  return ['Customize rider', `<div class="rider-stage big"><div id="av-preview" class="av-preview" title="Tap to wave"></div><p class="sub">Drag your rider to turn them round, tap to wave. Your group sees this look on the map.</p></div>
+  const p = S.profile, L = parseLook(p.avatar), tab = S.custTab || 'rider';
+  const tabs = `<div class="seg cust-tabs">${CUST_TABS.map(([k, n]) => `<button data-act="cust-tab" data-v="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+  const stage = `<div class="rider-stage big"><div id="av-preview" class="av-preview" title="Tap to wave"></div><p class="sub">Drag your rider to turn them round, tap to wave. Your group sees this look on the map.</p></div>`;
+  if (tab !== 'rider') return ['Customize rider', `${stage}${tabs}${funPanel(tab, L, p.color)}<button class="btn" data-act="tab" data-tab="group">Done</button>`];
+  return ['Customize rider', `${stage}${tabs}
     <div class="card"><h3>Ride</h3><div class="seg"><button data-act="look" data-k="ride" data-v="ski" class="${L.ride === 'ski' ? 'on' : ''}">Skier</button><button data-act="look" data-k="ride" data-v="board" class="${L.ride === 'board' ? 'on' : ''}">Snowboarder</button></div>
       ${L.ride === 'board' ? `<h3 style="margin-top:14px">Stance</h3><div class="seg"><button data-act="look" data-k="stance" data-v="0" class="${L.stance ? '' : 'on'}">Regular</button><button data-act="look" data-k="stance" data-v="1" class="${L.stance ? 'on' : ''}">Goofy</button></div><p class="sub">Regular: left foot forward. Goofy: right foot forward.</p>` : ''}
       <h3 style="margin-top:14px">Build</h3><div class="seg"><button data-act="look" data-k="who" data-v="boy" class="${L.who === 'boy' ? 'on' : ''}">Square jacket</button><button data-act="look" data-k="who" data-v="girl" class="${L.who === 'girl' ? 'on' : ''}">Fitted jacket</button></div>
@@ -2328,7 +2349,7 @@ function saveProfile(change) {
   Object.assign(S.profile, change);
   prefs.set('profile', S.profile);
   S.group?.client.updateProfile(S.profile);
-  if (S.me && S.map?.me) S.map.setMe({ ...S.map.me, avatar: S.profile.avatar, color: S.profile.color });
+  if (S.me && S.map?.me) S.map.setMe({ ...S.map.me, avatar: myAvatar(), color: S.profile.color });
   renderSheet();
 }
 
@@ -2573,6 +2594,7 @@ const UPSELL = {
   history: ['Unlock your saved ski days', 'Every ski day you track is kept on this phone. A pass opens all of them, with stats and replays, including days recorded before you bought it.'],
   forecast: ['The full ski forecast', 'See the full week, calendar and trip planner with a pass: scores for every mountain on your list, hour by hour.'],
   offline: ['Download mountains for offline', 'Save whole mountains on your phone ahead of time, so the map opens with no signal on any day.'],
+  costume: ['Costumes any time', 'In a group everyone can wear costumes. With a pass you wear yours any time, also skiing on your own.'],
 };
 const passBadge = () => (acct.hasPass() ? '' : ` <span class="pass-badge">${ICON.ticket}${t('Pass')}</span>`);
 function upsell(why) {
@@ -3228,7 +3250,7 @@ function playFrame(now) {
   const hd = Math.hypot(b[1] - a[1], b[2] - a[2]) > 0.5 ? Math.atan2(b[1] - a[1], b[2] - a[2]) : P.hd;
   P.hd = hd;
   // Same avatar and riding animation as live tracking: carving while skiing, still on lifts and stops.
-  S.map.setPlayhead(S.geo.inBounds(x, y) ? { x, y, heading: hd, avatar: S.profile.avatar, color: S.profile.color, moving: P.playing && b[4] === ST.SKI && sp > 1.2, lift: b[4] === ST.LIFT ? liftAt(x, y) : null, snap: P.seeking || P.jump } : null);
+  S.map.setPlayhead(S.geo.inBounds(x, y) ? { x, y, heading: hd, avatar: myAvatar(), color: S.profile.color, moving: P.playing && b[4] === ST.SKI && sp > 1.2, lift: b[4] === ST.LIFT ? liftAt(x, y) : null, snap: P.seeking || P.jump } : null);
   P.jump = false;
   if (!P.seeking) $('#pl-seek').value = String(Math.round(((P.t - t0) / (t1 - t0 || 1)) * 1000));
   const st = b[4];
@@ -3551,6 +3573,8 @@ async function onClick(e) {
     case 'avatar': saveProfile({ avatar: d.v }); break;                 // a character: starts from its own look
     case 'color': saveProfile({ color: d.v }); break;
     case 'look': setLook(d.k, d.v); break;
+    case 'cust-tab': S.custTab = d.v; renderSheet(); break;
+    case 'fun-locked': upsell('costume'); break;
     case 'signin-start': {
       const email = ($('#f-email').value || '').trim();
       b.disabled = true;

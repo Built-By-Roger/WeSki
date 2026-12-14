@@ -575,6 +575,14 @@ h1, h2, h3, h4, .sheet-head h2, .start-top h1, #start-panel h2, #resort-card h2,
 .avatars.chars button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px 6px; }
 .avatars.chars button span { font-size: 11.5px; line-height: 1.15; }
 .avatars.chars button.on { border-color: var(--teal); color: var(--teal); background: var(--teal-soft); }
+/* costumes (#477): one swipeable row per tab; locked items dimmed with a lock */
+.cust-tabs { margin: 4px 0 10px; }
+.cust-tabs button { flex: 1; padding-left: 4px; padding-right: 4px; }
+.avatars.chars.fun { display: grid; grid-auto-flow: column; grid-auto-columns: 92px; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 4px; }
+.avatars.chars.fun button { position: relative; scroll-snap-align: start; }
+.avatars.chars.fun button.locked img, .avatars.chars.fun button.locked svg { opacity: .55; }
+.avatars.chars.fun .lock { position: absolute; top: 5px; right: 6px; width: 16px; height: 16px; color: var(--muted); }
+.avatars.chars.fun .lock svg { width: 16px; height: 16px; margin: 0; }
 img.rider { width: 100%; max-width: 74px; aspect-ratio: 1; display: block; }
 .member .dot img.rider { width: 40px; height: 40px; }
 .dot img.rider { width: 46px; height: 46px; }
