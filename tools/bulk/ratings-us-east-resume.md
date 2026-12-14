@@ -152,3 +152,4 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 
 - hatley-pointe: 19 runs from the 2025/26 map (Flame Out, The Bowl double; Lower Viewfinder, Midway blue); Beginners area unrated. Next: porcupine-mountains.
 - porcupine-mountains-winter-sports-comple: skipped, the resort map is a cross-country trail map without the downhill runs.
+- mccauley-mountain: skipped, the listed maps are a bike map and a cross-country map.
