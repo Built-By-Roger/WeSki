@@ -455,6 +455,18 @@ describe('the app open in two windows, one of them on a slow connection (#445)',
     }
   });
 
+  it('a new name given there just after leaving does not bring the person back', async () => {
+    const a = await open(10), b = await open(10);
+    a.leave(); save('left', b);
+    await wait(500);
+    deaf = b;                                      // the group's answer is still on its way
+    b.updateProfile({ ...b.profile, name: 'Anna' });
+    await wait(100);
+    expect(me().name).toBe('Anna');
+    await wait(1000);
+    expect([me(), b.stopped]).toEqual([undefined, true]);
+  });
+
   it('left and back, and much later left again without a connection: the other window takes the person out', async () => {
     const a = await open(10), b = await open(10);
     a.leave(); save('left', b);

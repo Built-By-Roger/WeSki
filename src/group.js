@@ -148,6 +148,7 @@ export class GroupClient {
 
   updateProfile(profile) {
     this.profile = profile;
+    this.since = undefined;                       // after leaving in another window, this hello starts a new stay
     this.send(this.hello());
   }
 
