@@ -77,3 +77,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - sundown-mountain: 15 runs from the 2025 map (line colours). Unrated: Andrew's, Kids Park, North Slope, Racer's Edge, Show Devil (terrain-park orange lines). Next: bear-creek-mountain-slopes.
 
 - bear-creek-mountain-slopes: 19 runs from the 2024 map (line colours), 0 differences. Unrated: Discovery. Next: the-mountain-top-at-grand-geneva-spa.
+
+- grand-geneva: 15 runs from the 2024 map (small symbols). Left out: Timber (map double black vs my black reading), Top Notch (double), Weeping Willow, terrain park. Next: buena-vista.
