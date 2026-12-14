@@ -2,7 +2,7 @@
 // store on SQLite for the counts, and a stand-in group room.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { createRequire } from 'node:module';
-import { GROUP_MISSES_PER_HOUR, SAVE_MS, SEND_MS, IDLE_MS, HELLO_MS, MAX_SOCKETS, REPORTS_PER_DAY, HELD_MAX, HELD_LISTED, MSG_PER_WINDOW, MSG_WINDOW_MS, PINGS_KEEP_MS, PASS_CHECK_MS, OLD_GROUP_PASS_MS, EMPTY_MS, AWAY_MS, OPENING_MS } from '../worker/room.js';
+import { GROUP_MISSES_PER_HOUR, SAVE_MS, SEND_MS, IDLE_MS, HELLO_MS, MAX_SOCKETS, REPORTS_PER_DAY, HELD_MAX, HELD_LISTED, MSG_PER_WINDOW, MSG_WINDOW_MS, PINGS_KEEP_MS, PASS_CHECK_MS, OLD_GROUP_PASS_MS, EMPTY_MS, AWAY_MS, OPENING_MS, MAX_MEMBERS } from '../worker/room.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 // worker/static/manifest.js is written by the build (tools/embed.mjs) and is not in git; the Worker only needs it
@@ -11,7 +11,7 @@ vi.mock('./static/manifest.js', () => ({ FILES: {} }));
 
 const { default: worker, GroupRoom } = await import('../worker/index.js');
 const { ALPHABET, applyMessage, newRoom, publicState } = await import('../worker/room.js');
-const { GroupClient } = await import('../src/group.js');
+const { GroupClient, TELL_MS } = await import('../src/group.js');
 const { weatherResponse } = await import('../worker/capture.js');
 const { elevationResponse } = await import('../worker/elevation.js');
 const { sha256 } = await import('../worker/accounts.js');
@@ -366,6 +366,34 @@ describe('group room: connections and member keys', () => {
     expect(f.stored.has('room')).toBe(true);
   });
 
+  for (const how of ['leave', 'gone']) {
+    it(`someone who left gets no more group updates on another connection, until it says hello again (${how})`, async () => {
+      const f = fakeRoom(), room = f.wake(), id = 'member-0001';
+      await room.create('ABCDEF');
+      const friend = await f.join(room, 2), a = await f.join(room, 1), other = f.connect(room);
+      const { key } = a.got.find((m) => m.t === 'joined'), hello = { t: 'hello', id, name: 'Ann', key };
+      await other.say(hello);
+      const leave = async (since) => { const ws = how === 'gone' ? f.connect(room) : a; await ws.say({ t: how, id, key, since }); };
+      /** How many updates a friend's new position brings to the other connection. */
+      const updates = async () => {
+        await vi.advanceTimersByTimeAsync(2 * SEND_MS);
+        const n = states(other).length;
+        await friend.say({ t: 'pos', lat: 44, lon: -72 });
+        await vi.advanceTimersByTimeAsync(2 * SEND_MS);
+        return states(other).length - n;
+      };
+      const { joined } = room.room.members[id];
+      await leave(joined - 1);                                                     // meant an earlier stay
+      expect([await updates(), a.closed, other.closed]).toEqual([1, false, false]);
+      expect(states(friend).at(-1).members.find((m) => m.id === id).online).toBe(true);
+      await leave(joined);
+      expect(await updates()).toBe(0);
+      expect(states(friend).at(-1).members.map((m) => m.id)).toEqual(['member-0002']);
+      await other.say(hello);
+      expect(await updates()).toBe(1);
+    });
+  }
+
   it('a phone that comes back without sending a key is told to update, disconnected and shown nothing', async () => {
     const f = fakeRoom(), room = f.wake();
     await room.create('ABCDEF');
@@ -380,11 +408,12 @@ describe('group room: connections and member keys', () => {
 });
 
 describe('the app open in two windows, one of them on a slow connection (#445)', () => {
-  let f, room, friend, choice, wire, deaf;
+  let f, room, friend, choice, wire, deaf, kept, signal, opened;
   const ME = 'member-0001';
   beforeEach(async () => {
     vi.useFakeTimers(); vi.setSystemTime(1_000_000);
-    const kept = new Map(), page = { addEventListener() {}, removeEventListener() {} };
+    kept = new Map(); signal = true; opened = 0;
+    const page = { addEventListener() {}, removeEventListener() {} };
     vi.stubGlobal('localStorage', { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v) });
     vi.stubGlobal('document', page);
     vi.stubGlobal('window', page);
@@ -399,13 +428,18 @@ describe('the app open in two windows, one of them on a slow connection (#445)',
         const ws = f.connect(room), ms = wire;
         let due = 0;
         const later = (fn) => { due = Math.max(Date.now() + ms, due + 5); setTimeout(fn, due - Date.now()); };   // in order, 5 ms apart
+        opened++;
         this.readyState = 0;
         ws.send = (m) => { if (deaf?.ws !== this) this.onmessage({ data: m }); };
-        this.close = () => { this.readyState = 3; later(() => { ws.closed = true; }); };
+        this.close = () => { if (this.readyState !== 3) { this.readyState = 3; later(() => { ws.closed = true; this.onclose(); }); } };
         this.drop = () => { ws.closed = true; this.readyState = 3; this.onclose(); };
-        ws.close = () => { ws.closed = true; if (this.readyState === 1) { this.readyState = 3; this.onclose(); } };
-        this.send = (m) => later(() => { if (!ws.closed) room.webSocketMessage(ws, m); });
-        setTimeout(() => { this.readyState = 1; this.onopen(); });
+        ws.close = (code, reason) => { ws.closed = true; if (this.readyState === 1) { this.readyState = 3; this.onclose({ code, reason }); } };
+        this.send = (m) => { if (signal) later(() => { if (!ws.closed) room.webSocketMessage(ws, m); }); };
+        setTimeout(() => {
+          if (!signal) return this.drop();
+          this.readyState = 1; this.onopen();
+          if (!room.room) ws.send(JSON.stringify({ t: 'error', code: 'not_found' }));   // as GroupRoom.fetch
+        });
       }
     });
   });
@@ -517,6 +551,167 @@ describe('the app open in two windows, one of them on a slow connection (#445)',
     }
     expect(publicState(room.room, new Set(), 1).since).toBeUndefined();
     a.stop();
+  });
+
+  describe('a "leave" that had no signal (#450)', () => {
+    const entry = () => JSON.parse(kept.get('weski:groupkeys')).ABCDEF;
+    const lose = (g) => { signal = false; g.ws.drop(); };
+    /** Nothing is waiting to be told, and nothing more is tried. */
+    const quiet = async () => { const n = opened; await wait(120000); expect(opened).toBe(n); };
+
+    it('is told once there is signal again, without showing the person as back to the others', async () => {
+      const a = await open(10);
+      a.setSharing(true);
+      await wait(1100);
+      lose(a);
+      await wait(1100);
+      a.leave(); choice = 'left';
+      await wait(60000);
+      expect([!!me(), entry().gone > 0]).toEqual([true, true]);
+      signal = true; friend.got.length = 0;
+      await wait(20000);
+      expect(me()).toBeUndefined();
+      expect(states(friend).length).toBeGreaterThan(0);
+      for (const s of states(friend)) expect(s.members.find((m) => m.id === ME)?.online ?? false).toBe(false);
+      expect(entry()).toMatchObject({ id: ME, key: room.room.left[ME].key });
+      expect('gone' in entry()).toBe(false);
+      await quiet();
+    });
+
+    it('is told when the app was closed in between and is opened again', async () => {
+      const a = await open(10);
+      lose(a); a.leave();
+      const now = Date.now();
+      vi.clearAllTimers(); vi.setSystemTime(now);  // closed (clearing the timers also sets the clock back)
+      signal = true;
+      await wait(60000);
+      expect(me()).toBeDefined();
+      vi.resetModules();
+      await import('../src/group.js');
+      await wait(1000);
+      expect(me()).toBeUndefined();
+      await quiet();
+    });
+
+    it('is told again when the connection only looked open; one the group confirmed is not', async () => {
+      const a = await open(10);
+      signal = false;
+      a.leave();
+      await wait(1000);
+      signal = true;
+      expect(me()).toBeDefined();
+      await wait(20000);
+      expect(me()).toBeUndefined();
+      const b = await open(10);
+      b.leave();
+      await wait(100);
+      expect([me(), 'gone' in entry()]).toEqual([undefined, false]);
+      await quiet();
+    });
+
+    it('is kept too by a window that ends itself because the person left in another one', async () => {
+      const b = await open(10);
+      signal = false;
+      save('left', b);
+      await wait(1100);
+      expect([b.stopped, !!me()]).toEqual([true, true]);
+      signal = true;
+      await wait(20000);
+      expect(me()).toBeUndefined();
+    });
+
+    it('is dropped when the person comes back first', async () => {
+      const a = await open(10);
+      lose(a); a.leave();
+      signal = true;
+      const again = await open(10);
+      await wait(60000);
+      expect([!!me(), again.stopped, 'gone' in entry()]).toEqual([true, false, false]);
+      again.stop();
+    });
+
+    it('does not take out someone who came back while it was on its way, said later or stuck in the old connection', async () => {
+      for (const stuck of [false, true]) {
+        choice = true;
+        const a = await open(stuck ? 3000 : 10);
+        wire = 3000;
+        if (!stuck) lose(a);
+        a.leave();
+        if (!stuck) { signal = true; await wait(15100); }                          // told on a slow connection
+        const before = me().joined, again = await open(10);
+        expect(me().joined).toBeGreaterThan(before);
+        again.setSharing(true);
+        await wait(5000);
+        expect(me()).toMatchObject({ sharing: true });
+        again.leave();
+        await wait(20000);
+        expect(me()).toBeUndefined();
+      }
+    });
+
+    it('stops when the group no longer exists, and after the time in which the group stops showing the person', async () => {
+      const a = await open(10);
+      lose(a); a.leave();
+      await wait(AWAY_MS - 60000);
+      expect(entry().gone).toBeGreaterThan(0);
+      await wait(90000);
+      expect('gone' in entry()).toBe(false);
+      await quiet();
+      signal = true;
+      const b = await open(10);
+      lose(b); b.leave();
+      await room.wipe('expired');
+      signal = true;
+      await wait(20000);
+      expect(entry()).toBeUndefined();
+      await quiet();
+      expect(TELL_MS).toBe(AWAY_MS);
+    });
+
+    it('is tried once with a server that does not know the message yet, and changes nothing there', async () => {
+      const a = await open(10), real = room.webSocketMessage.bind(room);
+      room.webSocketMessage = (ws, m) => real(ws, m.replace('"t":"gone"', '"t":"unknown"'));
+      lose(a); a.leave();
+      signal = true;
+      await wait(20000);
+      expect([!!me(), 'gone' in entry()]).toEqual([true, false]);
+      await quiet();
+    });
+
+    it('with nothing kept on the phone, leaving works as it did', async () => {
+      vi.stubGlobal('localStorage', { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); } });
+      const a = await open(10);
+      a.leave();
+      await wait(100);
+      expect(me()).toBeUndefined();
+      const b = await open(10);
+      lose(b);
+      expect(() => b.leave()).not.toThrow();
+      await quiet();
+    });
+
+    it('only the member\'s own key counts, and every answer is the same', async () => {
+      const a = await open(10), { key } = me(), since = me().joined;
+      const before = structuredClone(room.room);
+      const say = async (msg) => { const ws = f.connect(room); await ws.say({ t: 'gone', ...msg }); return [ws.got, ws.code]; };
+      const answer = [[{ t: 'gone' }], 1000];
+      for (const msg of [{}, { id: ME, since }, { id: ME, key: 'guess', since }, { id: ME, key: room.room.members['member-0002'].key, since }, { id: ME, key },
+        { id: ME, key, since: since - 1 }, { id: 'nobody-0009', key, since }, { id: 'constructor', key, since }]) expect(await say(msg), JSON.stringify(msg)).toEqual(answer);
+      expect(room.room).toEqual(before);
+      await a.ws.send(JSON.stringify({ t: 'gone', id: 'member-0002', key: room.room.members['member-0002'].key, since: Date.now() }));
+      await wait(100);
+      expect(room.room.members['member-0002']).toBeDefined();                     // a joined connection is one member
+      expect(await say({ id: ME, key, since })).toEqual(answer);
+      expect(me()).toBeUndefined();
+      a.stop();
+    });
+
+    it('works in a full group and takes no place there', () => {
+      const r = newRoom('ABCDEF', 1);
+      const keys = Array.from({ length: MAX_MEMBERS }, (_, i) => applyMessage(r, null, { t: 'hello', id: `member-${1000 + i}`, name: 'P' }, 50).key);
+      expect(applyMessage(r, null, { t: 'gone', id: 'member-1005', key: keys[5], since: 50 }, 60)).toEqual({ changed: true, gone: true });
+      expect([Object.keys(r.members).length, r.owner]).toEqual([MAX_MEMBERS - 1, 'member-1000']);
+    });
   });
 });
 

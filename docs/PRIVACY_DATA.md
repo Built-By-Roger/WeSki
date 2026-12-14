@@ -305,6 +305,10 @@ The group code is the only key to a group (#223, 2026-11-30):
   within 10 seconds is closed, and a group holds at most 40 connections (when full, the oldest connection that has not
   joined is closed). Coming back as a member always takes its key: an app that sends no key can join a group,
   but is told to update when it reconnects. After updating it comes back as a new member, with a key.
+- Leaving without signal (2026-12-13, #450): beside the key, the phone keeps the time its member joined, and after leaving
+  the time it left until the group has confirmed it. Until then the app tells the group again every 15 seconds while it is
+  open (a message with the member number, key and time joined; it does not join). The time left is deleted once the group
+  has confirmed it, when the person comes back to the group, or after 3 hours; all of it goes when the group no longer exists.
 - Member reports: each member can report up to 20 people in a group. A group emails at most 20 reports a day one by
   one; later reports that day are kept in the group's room (the same content as the email, at most 200, then only a
   count) and emailed together at the next midnight UTC or when the group ends, whichever is first. They are deleted

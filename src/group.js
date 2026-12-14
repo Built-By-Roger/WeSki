@@ -14,18 +14,59 @@ function keys() {
   let all;
   try { all = JSON.parse(localStorage.getItem(KEYS)) || {}; } catch { return {}; }
   const now = Date.now(), old = Object.keys(all).filter((c) => !(now - all[c]?.at < KEEP_MS));
+  const late = Object.values(all).filter((k) => k?.gone && !(now - k.gone < TELL_MS));
   for (const c of old) delete all[c];
-  if (old.length) saveKeys(all);
+  for (const k of late) delete k.gone;
+  if (old.length || late.length) saveKeys(all);
   return all;
 }
+/** me: {id, key} of the member, `since` (the stay the group last told of) and `gone` (when they left, until the group
+ *  has confirmed it); what is not given stays as it was. null forgets the member. */
 function keepKey(code, me) {
   const all = keys();
-  if (me) all[code] = { ...me, at: Date.now() }; else delete all[code];
+  if (me) all[code] = { ...(all[code]?.id === me.id && all[code]), ...me, at: Date.now() }; else delete all[code];
   saveKeys(all);
 }
-// a key not used for a week goes when the app starts or comes back to the front, also when no group is opened
-keys();
-globalThis.document?.addEventListener('visibilitychange', keys);
+/** The group knows that they left, or they are back in it: nothing to tell any more. */
+function told(code) {
+  const k = keys()[code];
+  if (k?.gone) keepKey(code, { ...k, gone: undefined });
+}
+
+function connectTo(code) {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  return new WebSocket(`${proto}://${location.host}/api/groups/${code}/ws`);
+}
+
+export const TELL_MS = 3 * 60 * 60 * 1000; // as AWAY_MS in worker/room.js: after that the group no longer shows them anyway
+const AGAIN_MS = 15000;
+const telling = new Set();
+let tellTimer;
+/** Tell groups left without a connection that this person left, without joining them again. */
+function tellLeft() {
+  clearTimeout(tellTimer);
+  const left = Object.entries(keys()).filter(([, k]) => k.gone).map(([code]) => code);
+  if (left.length) tellTimer = setTimeout(tellLeft, AGAIN_MS);
+  for (const code of left) {
+    if (telling.has(code)) continue;
+    telling.add(code);
+    const ws = connectTo(code), giveUp = setTimeout(() => ws.close(), AGAIN_MS - 1000);
+    ws.onopen = () => {
+      const k = keys()[code];                     // back in the group meanwhile, here or in another window?
+      if (k?.gone) ws.send(JSON.stringify({ t: 'gone', id: k.id, key: k.key, since: k.since })); else ws.close();
+    };
+    ws.onmessage = (ev) => {
+      if (JSON.parse(ev.data).code === 'not_found') keepKey(code, null); else told(code);
+      ws.close();
+    };
+    ws.onclose = () => { clearTimeout(giveUp); telling.delete(code); };
+    ws.onerror = () => {};
+  }
+}
+// when the app starts or comes back to the front, also when no group is opened; a key not used for a week goes then too
+tellLeft();
+globalThis.document?.addEventListener('visibilitychange', tellLeft);
+globalThis.window?.addEventListener?.('online', tellLeft);
 
 export class GroupClient {
   /** handlers: {state(s), sharing(on), saved(), status('connecting'|'online'|'offline'), error(msg, code), ended(reason)}
@@ -42,7 +83,10 @@ export class GroupClient {
     this.sharing = false;
     this.agreed = false; // the group has shown our own choice back to us: a different one after that was made in another window
     this.lastPos = null;
-    this.me = keys()[this.code] || null;
+    const { id, key, gone } = keys()[this.code] || {};
+    this.me = id ? { id, key } : null;
+    this.back = !!gone;                           // coming back: a "leave" still on its way means the stay before this one
+    told(this.code);
     this.connect();
     this._vis = () => { if (document.visibilityState === 'visible' && !this.stopped && (!this.ws || this.ws.readyState > 1)) this.connect(); };
     document.addEventListener('visibilitychange', this._vis);
@@ -57,15 +101,13 @@ export class GroupClient {
 
   get id() { return this.me?.id || this.profile.id; }
 
-  hello() { return { t: 'hello', ...this.profile, id: this.id, key: this.me?.key || '' }; }
+  hello() { return { t: 'hello', ...this.profile, id: this.id, key: this.me?.key || '', ...(this.back && { back: true }) }; }
 
   connect() {
     clearTimeout(this.timer);
     if (this.stopped) return;
     this.h.status?.('connecting');
-    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-    const ws = new WebSocket(`${proto}://${location.host}/api/groups/${this.code}/ws`);
-    this.ws = ws;
+    const ws = this.ws = connectTo(this.code);
     ws.onopen = () => {
       this.retry = 0;
       this.kept = this.agreed = false;
@@ -86,8 +128,11 @@ export class GroupClient {
       let m;
       try { m = JSON.parse(ev.data); } catch { return; }
       if (m.t === 'state') {
-        if (this.me && !this.kept) { this.kept = true; keepKey(this.code, this.me); }
-        if (m.since) this.since = m.since;         // not in the group just now: the last stay we know of
+        if (this.me && (!this.kept || (m.since && m.since !== this.since))) {
+          this.kept = true;
+          keepKey(this.code, { ...this.me, ...(m.since && { since: m.since }) });
+        }
+        if (m.since) { this.since = m.since; this.back = false; } // not in the group just now: the last stay we know of
         this.skew = Date.now() - m.now; // compare server timestamps against this phone's clock
         const mine = m.members?.find((x) => x.id === this.id);
         if (mine?.sharing && this.h.saved?.() === false) {
@@ -105,7 +150,8 @@ export class GroupClient {
         else this.h.error?.(m.message, m.code);
       }
     };
-    ws.onclose = () => {
+    ws.onclose = (ev) => {
+      if (ev?.reason === 'left') told(this.code);
       clearInterval(this.ping);
       if (this.stopped || this.ws !== ws) return;
       this.h.status?.('offline');
@@ -127,7 +173,7 @@ export class GroupClient {
   heed() {
     const last = this.h.saved?.();
     // in case this window went back in before it knew; `since` is the stay it means, so a late one ends no newer stay
-    if (last === 'left') { this.send({ t: 'leave', since: this.since }); this.end('left'); }
+    if (last === 'left') { this.sayLeft(this.since); this.end('left'); }
     if (typeof last !== 'boolean') return;
     this.follow(last);
     this.setSharing(last);
@@ -156,8 +202,25 @@ export class GroupClient {
   /** build: the stamp of the map the numbers in the list belong to (resort.json `build`). */
   setClosures(list, build) { this.send({ t: 'closures', list, build }); }
 
+  /** The newest stay in the group this phone knows of: another window may have heard of a newer one. */
+  stay() {
+    const k = keys()[this.code];
+    return Math.max(this.since || 0, (k && k.id === this.id && k.since) || 0) || undefined;
+  }
+
+  /** Say "leave", and keep it until the group confirms it: an open connection may have lost its signal already. */
+  sayLeft(since) {
+    const stay = this.stay();
+    if (this.me && stay) {
+      keepKey(this.code, { ...this.me, since: stay, gone: Date.now() });
+      clearTimeout(tellTimer);
+      tellTimer = setTimeout(tellLeft, AGAIN_MS);
+    }
+    this.send({ t: 'leave', since });
+  }
+
   /** The phone keeps its key, so it can come back to the group as the same member. */
-  leave() { this.send({ t: 'leave' }); this.stop(); }
+  leave() { this.sayLeft(this.since && this.stay()); this.stop(); }
   close() { this.send({ t: 'close' }); }
   /** Creator only: take a member out of the group; they cannot rejoin it. */
   remove(id) { this.send({ t: 'remove', id }); }

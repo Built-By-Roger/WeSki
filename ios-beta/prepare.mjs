@@ -20,7 +20,7 @@ replace(main,"const store = await caches.open(MAP_CACHE);","// Native map reques
 replace(main,'await store.put(at, res);','// The bundled shell and local maps are already available offline.');
 replace(main,"const app = await (await fetch('/offline.json', { cache: 'no-store' })).json();","const app = [];");
 replace(main,"location.origin, S.group.code",`'https://${host}', S.group.code`);
-replace('src/group.js','new WebSocket(`${proto}://${location.host}/api/groups/${this.code}/ws`)','new WebSocket(`wss://' + host + '/api/groups/${this.code}/ws`)');
+replace('src/group.js','new WebSocket(`${proto}://${location.host}/api/groups/${code}/ws`)','new WebSocket(`wss://' + host + '/api/groups/${code}/ws`)');
 replace('src/account.js','export const setSimFree = (on) => { simFree = !!on; };','export const setSimFree = () => { simFree = false; };');
 // Inside the iPhone app passes are bought through Apple only (ios-beta/native.js): Paddle's checkout must never open.
 replace('src/account.js','const c = config();',android ? "throw new Error('Passes cannot be bought in the Android app yet.');" : "throw new Error('Passes are bought through the App Store in the iPhone app.');");

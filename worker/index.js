@@ -706,11 +706,11 @@ export class GroupRoom extends DurableObject {
 
   sendState() {
     const now = (this.sentAt = Date.now());
-    const online = new Set(this.ctx.getWebSockets().map((ws) => ws.deserializeAttachment()?.id).filter(Boolean));
+    // someone who left gets no more group updates, also on another connection of theirs, until it says hello again
+    const views = this.ctx.getWebSockets().map((ws) => [ws, ws.deserializeAttachment()?.id]).filter(([, id]) => id && Object.hasOwn(this.room.members, id));
+    const online = new Set(views.map(([, id]) => id));
     // each member gets their own view: people they blocked, or who blocked them, are left out
-    for (const ws of this.ctx.getWebSockets()) {
-      const viewer = ws.deserializeAttachment()?.id;
-      if (!viewer) continue;
+    for (const [ws, viewer] of views) {
       try { ws.send(JSON.stringify({ t: 'state', ...publicState(this.room, online, now, viewer) })); } catch { /* socket closing */ }
     }
   }
@@ -761,6 +761,7 @@ export class GroupRoom extends DurableObject {
       await (res.pos ? this.saveSoon() : this.save());
       this.broadcast();
     } else if (touchDue(room, this.savedHeard)) await this.save();   // keep the activity times
+    if (res.gone) { ws.send(JSON.stringify({ t: 'gone' })); ws.close(1000, 'left'); }
   }
 
   async webSocketClose(ws) {
