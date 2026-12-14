@@ -24205,6 +24205,27 @@
   ]
  },
  {
+  "id": "sorenberg",
+  "name": "S\u00f6renberg",
+  "region": "Obwalden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.78727,
+  "lon": 8.04448,
+  "baseLat": 46.82077,
+  "baseLon": 8.03394,
+  "top": 2284,
+  "base": 1159,
+  "trails": 11,
+  "lifts": 17,
+  "zones": false,
+  "bytes": 993663,
+  "checked": false,
+  "ext": [
+   5502,
+   5642
+  ]
+ },
+ {
   "id": "sorochany",
   "name": "\u0421\u043e\u0440\u043e\u0447\u0430\u043d\u044b (Sorochany)",
   "region": "Moscow Oblast, RU",
