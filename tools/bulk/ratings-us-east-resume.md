@@ -131,3 +131,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - camden-snow-bowl: 7 runs from the 2025 map. Left out: Mussel Ridge (OSM black vs my blue), all glades (diamond symbols small), Wave Pool, Windjammer. Foxy and Spinnaker resort blue vs OSM green (harder). Next: saskadena-six.
 
 - saskadena-six: 19 runs from the 2025 map (text colours). Left out: Mid Face (the map shows double diamonds), Back Scratcher, Pomfret Plunge, Bunny's Boulevard, The Glade (double). Next: labrador-mountain.
+
+- labrador-mountain: 21 runs from the 2023 map, 0 differences. Unrated: Badger Terrain Park, Green. Next: song-mountain.
