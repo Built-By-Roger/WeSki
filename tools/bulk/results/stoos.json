@@ -15,11 +15,9 @@
   "other": 100.0
  },
  "notes": [
-  "the resort's outline relation/5998395 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
-  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [8.6332, 46.9544, 8.6799, 46.9939] to [8.6266, 46.9495, 8.6921, 46.9974]",
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Luftseilbahn Morschach-Stoos (rides both ways)"
+  "the resort's outline relation/5998395 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)"
  ],
- "seconds": 110,
+ "seconds": 45,
  "failed": null,
  "built": "2026-12-13"
 }

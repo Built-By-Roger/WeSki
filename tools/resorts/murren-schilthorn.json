@@ -12,18 +12,13 @@
   150259405,
   150259832,
   150266054,
-  150268087,
   150268609,
   150268906,
   150270143,
   154475630,
   208096176,
   230567296,
-  230567297,
-  817161870,
-  817161871,
-  817161872,
-  817161873
+  230567297
  ],
  "osm_bbox": [
   7.8249,
@@ -38,7 +33,7 @@
   "id": "d9ac8983541d7960d801802ce64751267338b5e4",
   "cc": "CH",
   "runs": 56,
-  "lifts": 18,
+  "lifts": 14,
   "rated": 1.0,
   "skimap": "17208",
   "web": "https://schilthorn.ch/"
@@ -52,11 +47,55 @@
   "Stechelberg - Mürren",
   "Stechelberg – Gimmelwald"
  ],
- "isolated_lifts": [
-  "Mürrenbahn"
+ "isolated_lifts": [],
+ "isolated_notes": {},
+ "extra_lifts": [
+  {
+   "name": "Allmendhubelbahn",
+   "kind": "funicular",
+   "both": true,
+   "pts": [
+    [
+     7.8929467,
+     46.560509
+    ],
+    [
+     7.8890492,
+     46.5638747
+    ]
+   ],
+   "rail": true
+  },
+  {
+   "name": "Bergbahn Grütschalp - Mürren (BLM)",
+   "kind": "train",
+   "both": true,
+   "pts": [
+    [
+     7.8908,
+     46.5962
+    ],
+    [
+     7.8972,
+     46.564
+    ]
+   ],
+   "rail": true
+  }
  ],
- "isolated_notes": {
-  "Mürrenbahn": "rule: not joined to the rest of the lifts on the map"
- },
- "hold": "only 13 of the 18 lifts OpenSkiMap assigns are on the map; lifts not joined to the rest of the map (isolated by rule): Mürrenbahn"
+ "lifts_note": "OpenSkiMap counts the Allmendhubel funicular as several railway pieces and a Birg-Schilthorn cable car that is still under construction; the map has the funicular once (extra_lifts) and no unbuilt lift",
+ "links": [
+  [
+   "Bergbahn Grütschalp - Mürren (BLM) (base)",
+   "Mürrenbahn (top)"
+  ],
+  [
+   "Bergbahn Grütschalp - Mürren (BLM) (top)",
+   "Mürren - Birg (base)"
+  ]
+ ],
+ "links_notes": {
+  "Bergbahn Grütschalp - Mürren (BLM) (base) -> Mürrenbahn (top)": "the Lauterbrunnen cable car and the Mürren mountain railway meet at Grütschalp station (41 m apart on the map)",
+  "Bergbahn Grütschalp - Mürren (BLM) (top) -> Mürren - Birg (base)": "from Mürren railway station through the village to the Schilthorn cable car, about 800 m on foot"
+ }
 }

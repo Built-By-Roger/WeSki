@@ -69,7 +69,7 @@ group('radar coverage', () => {
   const at = (id) => coverage(INDEX.find((r) => r.id === id));
   it('shows the picture only where a radar sees the mountain', () => {
     expect(at('stowe').tier).toBe('good');
-    expect(at('alta').tier).toBe('good');
+    expect(at('alta-snowbird').tier).toBe('good');
     expect(at('steamboat').tier).toBe('poor');
     expect(at('zermatt')).toMatchObject({ tier: 'poor', src: 'eu' });          // the German radars are far away: forecast pictures only
     expect(coverage({ lat: 50.1, lon: -122.9, base: 650, region: 'British Columbia, Canada' }).tier).toBe('good');   // Whistler

@@ -51,15 +51,23 @@
  "terrain_shares": {
   "30m": 100.0
  },
- "isolated_lifts": [
-  "Magic carpet",
-  "Telecabina Benasque - Cerler",
-  "Telesilla Ampriu"
+ "isolated_lifts": [],
+ "isolated_notes": {},
+ "links": [
+  [
+   "trail:Ampriu (bottom)",
+   "Telesilla Ampriu (base)"
+  ],
+  [
+   "Telecabina Benasque - Cerler (top)",
+   "Telesilla El Molino (base)"
+  ]
  ],
- "isolated_notes": {
-  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
-  "Telecabina Benasque - Cerler": "rule: not joined to the rest of the lifts on the map",
-  "Telesilla Ampriu": "rule: not joined to the rest of the lifts on the map"
+ "links_notes": {
+  "trail:Ampriu (bottom) -> Telesilla Ampriu (base)": "the Ampriu run ends at the Batisielles base of the Ampriu area; the Ampriu chair starts about 300 m further on in the same car-park area and stands 7 m lower",
+  "Telecabina Benasque - Cerler (top) -> Telesilla El Molino (base)": "the Benasque gondola arrives in Cerler village about 190 m from the base of the El Molino chair; skiers walk between the two stations"
  },
- "hold": "lifts not joined to the rest of the map (isolated by rule): Telecabina Benasque - Cerler, Telesilla Ampriu"
+ "two_way_lifts": [
+  "Telecabina Benasque - Cerler"
+ ]
 }

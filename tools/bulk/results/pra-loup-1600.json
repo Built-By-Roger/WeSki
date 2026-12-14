@@ -1,10 +1,10 @@
 {
  "id": "pra-loup-1600",
  "reachable": [
-  260,
-  272
+  247,
+  259
  ],
- "auto_joins": 16,
+ "auto_joins": 17,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 1,
@@ -15,11 +15,9 @@
   "other": 100.0
  },
  "notes": [
-  "the resort's outline relation/19325185 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
-  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [6.5593, 44.3288, 6.6175, 44.3729] to [6.5378, 44.2939, 6.6237, 44.3774]",
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): TSF3 Agneliers"
+  "the resort's outline relation/19325185 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)"
  ],
- "seconds": 174,
+ "seconds": 47,
  "failed": null,
  "built": "2026-12-13"
 }
