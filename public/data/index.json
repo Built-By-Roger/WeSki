@@ -9713,6 +9713,28 @@
   ]
  },
  {
+  "id": "hochoetz-kuhtai",
+  "name": "Hochoetz-K\u00fchtai",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 47.23029,
+  "lon": 11.02762,
+  "baseLat": 47.19987,
+  "baseLon": 10.90307,
+  "top": 2506,
+  "base": 808,
+  "trails": 34,
+  "lifts": 26,
+  "zones": true,
+  "bytes": 1471081,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   11270,
+   4536
+  ]
+ },
+ {
   "id": "hochwang",
   "name": "Hochwang",
   "region": "Graubunden, Switzerland",
