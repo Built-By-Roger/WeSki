@@ -117,3 +117,9 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - jackson-creek-summit: 15 runs from the 2025 map (west/Voyageur side only; symbols small). Bear Creek and Black River sides, double-diamond and glade runs not read. Next: whaleback-mountain.
 
 - whaleback-mountain: 29 runs from the 2022 map, 0 differences. Unrated: Ishmael's Alley, Upper Spout (two labels on map). Next: blue-knob.
+
+- blue-knob: skipped. Only map is 722 px wide, symbols and names unreadable. Next: mont-ripley.
+
+- mont-ripley: skipped. Map is an aerial photo with tiny, unreadable markers. Next: christie-mountain.
+
+- christie-mountain: 24 runs from the 2021 map. Left out: Maple Grove and Porcupine (OSM double black vs resort black, kept harder), Timber Wolf (not on built map). Rusty's Revenge is terrain park. Next: caberfae-peaks.
