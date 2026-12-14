@@ -202,3 +202,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - appalachian-mountain: 9 runs from the 2025 map, 0 differences. Next: paul-bunyan.
 
 - paul-bunyan: 9 runs from the 2025 map, 0 differences. Next: crystal-ridge-rock-snowpark.
+
+- crystal-ridge-rock-snowpark: 6 runs from the 2024 map, 0 differences. Next: brantling-slopes.
