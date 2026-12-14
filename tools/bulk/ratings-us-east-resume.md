@@ -7,3 +7,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Alpine Valley (WI): done (21 runs, 2022 map skimap 22909; legend gives colours; 0 differences from the built map). Next: mt-holly-snowboard, brule, buck-hill.
 
 - Mt. Holly: done (14 runs, 2025 map skimap 37626, legend colours; 0 differences from the built map). Next: brule, buck-hill, pine-knob-snowboard.
+
+- Ski Brule: done (13 runs, skimap 13422, colours by line; Double Doodle double checked up close; 0 differences from the built map). The Rapids (night hatching, no symbol) left out. Next: buck-hill, pine-knob-snowboard, sunburst.
