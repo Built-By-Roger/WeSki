@@ -10,7 +10,7 @@ vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, e
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
 
 const { default: worker, GroupRoom } = await import('../worker/index.js');
-const { ALPHABET, applyMessage } = await import('../worker/room.js');
+const { ALPHABET, applyMessage, newRoom, publicState } = await import('../worker/room.js');
 const { GroupClient } = await import('../src/group.js');
 const { weatherResponse } = await import('../worker/capture.js');
 const { elevationResponse } = await import('../worker/elevation.js');
@@ -380,27 +380,29 @@ describe('group room: connections and member keys', () => {
 });
 
 describe('the app open in two windows, one of them on a slow connection (#445)', () => {
-  let f, room, friend, choice, wire;
+  let f, room, friend, choice, wire, deaf;
   const ME = 'member-0001';
   beforeEach(async () => {
     vi.useFakeTimers(); vi.setSystemTime(1_000_000);
     const kept = new Map(), page = { addEventListener() {}, removeEventListener() {} };
-    vi.stubGlobal('localStorage', { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v), removeItem: (k) => kept.delete(k) });
+    vi.stubGlobal('localStorage', { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v) });
     vi.stubGlobal('document', page);
     vi.stubGlobal('window', page);
     vi.stubGlobal('location', { protocol: 'https:', host: 'app.test' });
     f = fakeRoom(); room = f.wake();
     await room.create('ABCDEF');
     friend = await f.join(room, 2);
-    wire = 10;
+    choice = true;                                 // what this phone has saved: sharing, paused, or 'left'
+    deaf = null;                                   // a window that gets nothing from the group
     vi.stubGlobal('WebSocket', class {
       constructor() {
         const ws = f.connect(room), ms = wire;
         let due = 0;
         const later = (fn) => { due = Math.max(Date.now() + ms, due + 5); setTimeout(fn, due - Date.now()); };   // in order, 5 ms apart
         this.readyState = 0;
-        ws.send = (m) => this.onmessage({ data: m });
+        ws.send = (m) => { if (deaf?.ws !== this) this.onmessage({ data: m }); };
         this.close = () => { this.readyState = 3; later(() => { ws.closed = true; }); };
+        this.drop = () => { ws.closed = true; this.readyState = 3; this.onclose(); };
         ws.close = () => { ws.closed = true; if (this.readyState === 1) { this.readyState = 3; this.onclose(); } };
         this.send = (m) => later(() => { if (!ws.closed) room.webSocketMessage(ws, m); });
         setTimeout(() => { this.readyState = 1; this.onopen(); });
@@ -412,201 +414,96 @@ describe('the app open in two windows, one of them on a slow connection (#445)',
   const wait = (ms) => vi.advanceTimersByTimeAsync(ms);
   const me = () => room.room.members[ME];
   /** A window of the app whose messages take `ms` to reach the group. */
-  const open = async (ms, sharing = choice) => {
+  const open = async (ms) => {
     wire = ms;
-    const seen = { errors: [], ended: [], sharing: [] };
-    const g = new GroupClient('ABCDEF', { id: ME, name: 'Ann' }, {
-      saved: () => choice, error: (m) => seen.errors.push(m), ended: (r) => seen.ended.push(r), sharing: (on) => seen.sharing.push(on),
-    });
-    g.sharing = sharing;
-    await wait(2 * ms + 100);
-    return Object.assign(g, { seen });
+    const g = new GroupClient('ABCDEF', { id: ME, name: 'Ann' }, { saved: () => choice });
+    g.sharing = choice;
+    await wait(2 * ms + 2 * SEND_MS);
+    return g;
   };
   const save = (v, other) => { choice = v; other._saved({ key: 'weski:group' }); };
-  /** Left in one window and back in it, just before the other window's "leave" arrives. */
-  const lateLeave = async (back) => {
-    choice = true;
+
+  it('its late "leave" does not take out someone who has come back', async () => {
     const a = await open(10), b = await open(3000);
-    expect(me().sharing).toBe(true);
     a.leave(); save('left', b);
     await wait(1100);                              // b has sent its "leave"
-    expect(b.seen.ended).toEqual(['left']);
-    choice = back;
-    const again = await open(10);
-    expect(me().sharing).toBe(back);
-    friend.got.length = 0;
-    return again;
-  };
-
-  it('a "leave" that arrives after the person came back: their window goes in again and goes on sharing', async () => {
-    const a = await lateLeave(true);
-    await wait(3000 + 2 * SEND_MS);                // so the group sends its state between the new hello and the choice
-    expect(me()).toBeUndefined();
-    a.sendPos({ lat: 44, lon: -72 });
-    await wait(2 * SEND_MS);
-    expect(me()).toMatchObject({ sharing: true, pos: { lat: 44, lon: -72 } });
-    expect(Object.keys(room.room.members)).toHaveLength(2);
-    expect(states(friend).at(-1).members.find((m) => m.id === ME).pos.lat).toBe(44);
-    expect(a.seen).toEqual({ errors: [], ended: [], sharing: [] });      // nothing on screen changed
-    a.stop();
+    expect(b.stopped).toBe(true);
+    choice = true;
+    const again = await open(10), back = me().joined;
+    again.sendPos({ lat: 44, lon: -72 });
+    await wait(5000);
+    expect(me()).toMatchObject({ joined: back, sharing: true, pos: { lat: 44, lon: -72 } });
+    again.stop();
   });
 
-  it('paused stays paused when going in again, also when the pause was made in another window a moment ago', async () => {
-    for (const back of [false, true]) {
-      const a = await lateLeave(back);
-      await wait(3000);
+  it('a window that went back in before it knew takes the person out again, also before the group has answered it', async () => {
+    for (const answered of [true, false]) {
+      choice = true;
+      const a = await open(10), b = await open(10);
+      a.leave();
+      await wait(100);
       expect(me()).toBeUndefined();
-      choice = false;
-      a.sendPos({ lat: 44, lon: -72 });
-      await wait(26000);
-      expect(me()).toMatchObject({ sharing: false, pos: null });
-      expect([a.sharing, a.seen.errors]).toEqual([false, []]);
-      const shown = states(friend).flatMap((s) => s.members).filter((m) => m.id === ME && m.pos);
-      expect(shown).toEqual([]);
-      a.stop();
+      wire = 10;
+      b.ws.drop();
+      if (!answered) deaf = b;
+      await wait(1100);                            // b has not heard of the "leave" yet
+      expect(me()).toBeDefined();
+      save('left', b);
+      await wait(1100);
+      expect([me(), b.stopped]).toEqual([undefined, true]);
+      deaf = null;
     }
   });
 
-  it('left for good or removed by the creator: nothing brings the person back', async () => {
-    choice = true;
-    const a = await open(10), b = await open(10);
-    a.leave(); save('left', b);
-    await wait(50);
-    b.sendPos({ lat: 44, lon: -72 });              // before b leaves too
-    await wait(500);
-    expect([me(), b.seen.ended]).toEqual([undefined, []]);
-    await wait(30000);
-    expect([me(), b.seen.ended]).toEqual([undefined, ['left']]);
-
-    choice = true;
-    const c = await open(10);
-    expect(me().sharing).toBe(true);
-    applyMessage(room.room, 'member-0002', { t: 'remove', id: ME }, Date.now());   // c has not been told yet
-    c.sendPos({ lat: 44, lon: -72 });
-    await wait(30000);
-    expect(me()).toBeUndefined();
-    c.stop();
-  });
-
-  it('left and back at once: the second window shows no message', async () => {
-    choice = true;
+  it('left and back, and much later left again without a connection: the other window takes the person out', async () => {
     const a = await open(10), b = await open(10);
     a.leave(); save('left', b);
     await wait(500);
-    save(true, b);                                 // back, but that window's hello is still on its way
-    const again = await open(3000);
-    expect(b.seen).toEqual({ errors: [], ended: [], sharing: [] });
-    expect(me().sharing).toBe(true);
-    expect(Object.keys(room.room.members)).toHaveLength(2);
-    b.stop(); again.stop();
-  });
-
-  /** The window that is back, just after the late "leave" took the person out. */
-  const takenOut = async () => {
-    const a = await lateLeave(true);
-    await wait(3000 + 2 * SEND_MS);
-    expect(me()).toBeUndefined();
-    friend.got.length = 0;
-    return a;
-  };
-  const here = { lat: 44, lon: -72 };
-  const shownToFriend = () => states(friend).flatMap((s) => s.members).filter((m) => m.id === ME && (m.sharing || m.pos));
-
-  it('a pause that could not be saved stays a pause: going in again never switches sharing on', async () => {
-    const a = await takenOut();
-    a.setSharing(false);                           // choice, as saved, still says on
-    a.sendPos(here);
-    await wait(26000);
-    expect(me()).toMatchObject({ sharing: false, pos: null });
-    expect([a.sharing, shownToFriend()]).toEqual([false, []]);
-    a.stop();
-  });
-
-  it('left for good while nothing can be saved: the other window stays out and shows the message', async () => {
-    choice = true;
-    const a = await open(10), b = await open(10);
-    await wait(2 * SEND_MS);
-    localStorage.setItem = () => { throw new Error('full'); };
-    a.leave();                                     // not recorded: choice still says on
-    await wait(200);
-    friend.got.length = 0;
-    b.sendPos(here);
-    await wait(30000);
-    expect([me(), shownToFriend()]).toEqual([undefined, []]);
-    expect(b.seen.errors[0]).toBe('Join the group first');
-    b.stop();
-  });
-
-  it('taken out by a late "leave" while nothing can be saved: it stays out, as a newer choice may be missing', async () => {
-    const a = await takenOut();
-    localStorage.setItem = () => { throw new Error('full'); };
-    a.sendPos(here);
-    await wait(2 * SEND_MS);
-    expect([me(), a.seen.errors]).toEqual([undefined, ['Join the group first']]);
-    a.stop();
-  });
-
-  it('left for good, but that one choice could not be saved: the other window stays out', async () => {
-    choice = true;
-    const a = await open(10), b = await open(10);
-    await wait(2 * SEND_MS);
-    a.leave();                                     // choice still says on, and the phone saves again by now
-    await wait(200);
-    friend.got.length = 0;
-    b.sendPos(here);
-    await wait(30000);
-    expect([me(), shownToFriend()]).toEqual([undefined, []]);
-    b.stop();
-  });
-
-  it('back in and left again in another window, which could not save that: a window that hears of it late stays out', async () => {
-    choice = true;
-    const a = await open(10), b = await open(10);
-    a.leave(); save('left', b);
-    await wait(500);
-    choice = true;                                 // back in, and b has not heard of it yet
-    const again = await open(10);
-    again.leave();
-    await wait(200);
     save(true, b);
-    await wait(30000);
-    expect(me()).toBeUndefined();
-    b.stop();
+    const again = await open(10);
+    expect(b.stopped).toBe(false);
+    await wait(60000);
+    again.ws.drop();
+    again.leave(); save('left', b);
+    await wait(1100);
+    expect([me(), b.stopped]).toEqual([undefined, true]);
   });
 
-  it('a second "leave", refused because a late one had taken the person out, counts too', async () => {
-    const a = await takenOut(), b = await open(10);   // b brings the person back in
-    expect(me()).toBeDefined();
-    applyMessage(room.room, ME, { t: 'leave', at: 1 }, Date.now());
-    applyMessage(room.room, ME, { t: 'leave', at: Date.now() + 1 }, Date.now());
-    applyMessage(room.room, ME, { t: 'leave', at: 2 }, Date.now());   // pressed earlier, arrives last
-    a.sendPos(here); b.sendPos(here);
-    await wait(20000);
+  it("the person's own leave always works, also from a window that missed their coming back", async () => {
+    const a = await open(10), b = await open(10);
+    deaf = b;
+    a.leave();
+    await wait(100);
+    const again = await open(10);
+    expect(me().joined).toBeGreaterThan(b.since);
+    b.leave();
+    await wait(100);
     expect(me()).toBeUndefined();
-    a.stop(); b.stop();
+    again.stop();
   });
 
-  it('a block, report or meeting point that was refused is carried out after going in again', async () => {
-    for (const pingFirst of [false, true]) {
-      const a = await takenOut();
-      if (pingFirst) a.send({ t: 'ping' });
-      a.block('member-0002'); a.report('member-0002', 'tracking', 'note'); a.setMeet({ ...here, name: 'Lodge' });
-      await wait(2 * SEND_MS);
-      expect(room.room.blocks).toEqual({ [ME]: ['member-0002'] });
-      expect(room.room.reported).toEqual({ [ME]: ['member-0002'] });
-      expect(room.room.meet.byId).toBe(ME);
-      expect(a.seen.errors).toEqual([]);
-      a.stop(); await wait(200);
-      for (const k of ['blocks', 'reported', 'meet']) delete room.room[k];
+  it('a "leave" from an older app, or with something else than a time, ends the stay; one that means an earlier stay changes nothing', () => {
+    const joined = (since) => {
+      const r = newRoom('ABCDEF', 1);
+      applyMessage(r, null, { t: 'hello', id: ME, name: 'Ann' }, 50);
+      return [applyMessage(r, ME, { t: 'leave', since }, 60).left, !!r.members[ME]];
+    };
+    for (const since of [undefined, null, '1', {}, true, 50, 51]) expect([since, ...joined(since)]).toEqual([since, true, false]);
+    expect(joined(49)).toEqual([undefined, true]);
+  });
+
+  it('only the viewer gets the time they joined', async () => {
+    const a = await open(10);
+    const mine = me().joined, theirs = room.room.members['member-0002'].joined;
+    expect(a.since).toBe(mine);
+    expect(mine).not.toBe(theirs);
+    const all = states(friend).filter((s) => s.members.length === 2);
+    expect(all.length).toBeGreaterThan(0);
+    for (const s of all) {
+      expect(s.since).toBe(theirs);
+      expect(JSON.stringify({ ...s, now: 0 })).not.toContain(String(mine));
     }
-  });
-
-  it('sharing switched on just as the person was taken out: back in, sharing, and no message', async () => {
-    const a = await takenOut();
-    a.setSharing(true); a.sendPos(here);
-    await wait(2 * SEND_MS);
-    expect(me()).toMatchObject({ sharing: true, pos: here });
-    expect(a.seen.errors).toEqual([]);
+    expect(publicState(room.room, new Set(), 1).since).toBeUndefined();
     a.stop();
   });
 });

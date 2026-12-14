@@ -728,8 +728,7 @@ export class GroupRoom extends DurableObject {
     const att = ws.deserializeAttachment() || {};
     const res = applyMessage(room, att.id || null, msg, Date.now());
     if (res.error) {
-      // refused: the app may go back in and send it again (src/group.js)
-      ws.send(JSON.stringify({ t: 'error', code: res.error, message: res.message, ...(res.error === 'not_joined' && { refused: msg, left: res.left }) }));
+      ws.send(JSON.stringify({ t: 'error', code: res.error, message: res.message }));
       if (res.close) ws.close(4000 + (res.closeCode || 0), res.error);
       return;
     }

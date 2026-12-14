@@ -179,12 +179,7 @@ export function applyMessage(room, memberId, msg, now) {
     return { changed: true, join: id, ...(key && key !== existing?.key && { key }) };
   }
   const me = memberOf(room, memberId);
-  if (!me) {
-    const gone = leftOf(room, memberId), at = num(msg.at, 0, 1e14);
-    // the newest "leave" counts, in whatever order they come; one without a time (an older app) may be the newest
-    if (gone && msg.t === 'leave') gone.at = at && gone.at ? Math.max(at, gone.at) : undefined;
-    return { error: 'not_joined', message: 'Join the group first', left: gone?.at };
-  }
+  if (!me) return { error: 'not_joined', message: 'Join the group first' };
   me.seen = now;
   const was = me.sharing, res = act(room, memberId, me, msg, now);
   keep(room, now, !res.error && (msg.t === 'pos' ? was : msg.t === 'share' ? me.sharing !== was : DID.includes(msg.t)));
@@ -232,8 +227,8 @@ function act(room, memberId, me, msg, now) {
       return { changed: true };
     }
     case 'leave': {
+      if (num(msg.since, 0, Infinity) !== null && msg.since < me.joined) return { changed: false }; // meant an earlier stay: they are back
       depart(room, me);
-      room.left[memberId].at = num(msg.at, 0, 1e14) ?? undefined; // by their phone's clock, for a window that is still open
       if (room.removed) room.removed = room.removed.filter((id) => id !== memberId);
       if (room.owner === memberId) room.owner = (present(room, now)[0] || Object.values(room.members)[0])?.id || null;
       return { changed: true, left: true };
@@ -304,6 +299,7 @@ export function publicState(room, onlineIds, now, viewer = null) {
     owner: room.owner,
     resort: room.resort || null,
     now,
+    since: memberOf(room, viewer)?.joined, // the viewer's own, sent back with a "leave"
     max: MAX_MEMBERS,
     meet: room.meet && hidden(room.meet.byId) ? null : room.meet,
     blocked: viewer ? room.blocks?.[viewer] || [] : [],
