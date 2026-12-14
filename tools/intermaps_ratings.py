@@ -26,6 +26,11 @@ COLOUR = {
     "Skipiste (blau)": 1, "Pisten, leicht": 1, "Pisten, leicht, Talabfahrt": 1,
     "Skipiste (rot)": 2, "Pisten, mittel": 2, "Pisten, mittel, Talabfahrt": 2,
     "Skipiste (schwarz)": 3, "Pisten, schwer": 3, "Pisten, schwer, Talabfahrt": 3,
+    # Schladming-Dachstein labels carry the colour word itself
+    "Pisten, leicht, Blau": 1, "Pisten, leicht, Blau, Berghighlights": 1, "Pisten, leicht, Blau, Talabfahrt": 1,
+    "Pisten, mittel, Rot": 2, "Pisten, mittel, Rot, Talabfahrt": 2,
+    "Pisten, schwer, Schwarz": 3, "Pisten, schwer, Schwarz, Talabfahrt": 3,
+    "Skirouten, Orange": 4, "Skirouten, Orange, Talabfahrt": 4, "Skirouten, schwer, Schwarz": 4,
     "Skiroute": 4, "Skirouten": 4, "Skirouten, schwer": 4, "Skipiste (orange)": 4,
 }
 
@@ -55,6 +60,10 @@ def main():
             num, bare = m.group(1).replace(" ", ""), m.group(2).strip()
             runs[bare] = max(runs.get(bare, 0), COLOUR[lab])
             numbers[num] = max(numbers.get(num, 0), COLOUR[lab])
+    if unknown and "--skip-unknown" in sys.argv:
+        # runs with a label that is not certain are left out (they keep their OpenStreetMap rating)
+        print(f"left out, label not certain: {sorted(unknown)}")
+        unknown = set()
     if unknown:
         sys.exit(f"unknown colour labels {sorted(unknown)}: add them to COLOUR only if they are certain")
     lifts = sorted({(l["popup"].get("title") or "").strip() for l in data["lifts"] if (l["popup"].get("title") or "").strip()})
