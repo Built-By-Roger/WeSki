@@ -87,3 +87,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - mount-peter: 14 runs from the 2026-27 map, 0 differences. Unrated: Lower River Bottom, The Basin. Next: big-bear (check the id is the US east one), paoli-peaks.
 
 - big-bear: 14 runs from the 2024 map, 0 differences. Unrated: Bailout. Next: paoli-peaks.
+
+- paoli-peaks: 12 runs from the 2025 map, 0 differences. Unrated: Discovery Zone, Pioneer Park. Next: powder-ridge-minnesota, snow-creek, bryce.
