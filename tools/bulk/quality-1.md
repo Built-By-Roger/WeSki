@@ -1269,6 +1269,19 @@ Preview only, no map changed. Each needs a source the resort itself shows, or an
 - 28 Marmolada: Serrai di Sottoguda is a gorge route; the two loose lift ends are the Coston d'Antermoja lift ends, no resort list. Listed.
 - 29 Zillertal Arena: five doubled pairs between unnamed runs and numbered pistes (33, 31b, 33a); no source. Listed.
 
+### Items 30 to 48 (2026-12-14), listed, nothing fixed
+No resort source settles any of these; each was checked with `check_connections.py` and the cause noted.
+- 30 Anzere: five short unnamed runs (54 to 115 m) and Chemin de Probon end nowhere; two doubled pairs. Listed.
+- 31 Feldberg: Wolfsgruebleweg (626 m), Hinterwaldabfahrt (98 m) and Dr.-Fredy-Stober-Strasse (12 m, a road) are not reached. The 12 m road looks like a mapping leftover; needs the resort's piste plan. Listed.
+- 32 Kitzbuehel, 33 St. Anton, 34 La Molina, 35 Idre Fjaell: dead ends and climbing runs from the auto build; the whole-check column lists lifts joined on the ground but missing from the map. Adding lifts needs their positions from the resort. Listed.
+- 36 Keystone, 37 Pila, 39 Montgenevre, 40 Solitude: dead ends and the "99" family at Montgenevre (99 bis bassa, 99 tris) need the resort map read. Listed.
+- 38 Les Contamines: the Veleray lift (base and top) is cut off from the other lifts; the resort map is needed to see how it is reached. Listed.
+- 41 Arai Snow, 44 Kasprowy Wierch, 45 Utah Olympic Park, 46 Hochfelln: the loose lift ends are gondola, cable car or training-chair bases with no piste coming down (Kasprowy Cable Car middle station, Arai Gondola base, Nordic and Freestyle chairs, Poschleitnlift). Probably true to the resorts, not map faults. Listed.
+- 42 Mount Washington: Billabong and one 1,600 m unnamed run lead nowhere. Listed.
+- 43 Palisades Tahoe: Lower 40 Gully, Lower 40 Gully South and Outer Outer Outer are out-of-bounds style names; Palisades is rating-checked, so these need the resort map. Listed.
+- 47 Val Thorens: Le Lac de Lou, Boulevard Cumin and Bruyeres are long off-piste or valley routes. Listed.
+- 48 Le Grand Domaine: Combe de Beaudin and Combe du Beaudin are 83% on the same ground over 1.8 km (probably one run named twice); the resort's own name is needed before one is dropped. Listed.
+
 ## Resume note (2026-12-14)
 
 
