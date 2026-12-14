@@ -65,3 +65,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - whitecap-mountain: skipped. The only maps are drawn by skimap.org itself (not the resort's own), with tiny names. Next: holimont.
 
 - holimont: 35 runs from the 2025 winter map (colour of run names). Upper Goat Path resort blue vs map green (resort wins, harder). Unrated: Grasshopper, High Road, Loch Lomond, Low Road Glade, One More Time, Snow Bird. Next: canaan-valley-west-virginia-231b2f.
+
+- canaan-valley: 18 runs from the resort map (symbols beside names). Left out: Upper Spruce Run (name collides with built Upper Spruce, map blue), and all glades/meadows/minor runs. Next: snow-ridge.
