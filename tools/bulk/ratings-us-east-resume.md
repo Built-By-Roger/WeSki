@@ -97,3 +97,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - bryce: skipped. Newest skimap map is a summer overview with different run names; 2025-27 map not checked (names differ from built map).
 
 - black-mountain: 38 runs from the 2026 map. Left out: Valley View (map blue vs resort green on my reading), Galloping Goose (built Upper part is double black), most glades and unlisted runs (Black Beauty, White Knuckle, Bob-A-Link, T2, Maple Slalom etc.). East Bowl, Lower Jackson Standard: resort blue vs map green (resort harder). Next: tenney-mountain.
+
+- tenney-mountain: 37 runs from the 2026 map (new ratings). Roller Coaster resort blue vs OSM black (resort wins, one level). Unrated: glades, Hornet, parks. Next: mount-abram.
