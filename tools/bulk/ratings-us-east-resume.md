@@ -218,3 +218,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - sawmill-family: 9 runs from the 2025 map, 0 differences; Pete's runs unmarked. Next: mount-gull.
 
 - mount-gull: 10 runs from the 2026 map, 0 differences. Next: alpine-valley-ohio.
+
+- alpine-valley-ohio: 6 runs from the 2025 map, 0 differences; Expedition left out (parts differ). Next: spring-mountain.
