@@ -29,3 +29,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Alpine Valley (MI): done (14 runs, 2023 map skimap 25480, 0 differences). Built map has runs the resort map does not show (Bunny Bowl, Hidden Splendor, NASTAR Hill, Rendezvous, Secret Spot, Solitude, Teeple View): owner/rebuild decision. Resort map has Ridge Run, Sunrise, I-275 not on the built map. Next: mount-kato, bittersweet, greek-peak-mountain.
 
 - Mount Kato: skipped (the ski map shows numbers only, no name key; the other skimap map is art with no labels). Next: bittersweet, greek-peak-mountain, nub-s-nob.
+
+- Bittersweet: done (15 runs, 2023 map skimap 30454, 0 differences; built spellings kept: Cripeeng Myrtle, Babies Breath, Chickdry for the resort's Chickory). Poison Ivy is a terrain park on the resort map. Next: greek-peak-mountain, nub-s-nob, titus-mountain.
