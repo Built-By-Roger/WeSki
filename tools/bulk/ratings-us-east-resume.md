@@ -139,3 +139,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - steeplechase-snowboard: 19 runs from the 2025 map (aerial photo, upside down, coloured labels), 0 differences. Unrated: Dani's Diamond, Hard Left, Terrain Park. Next: lost-valley, then the rest of the list (re-sort by trails).
 
 - lost-valley: 20 runs from the 2024 map, 0 differences. Unrated: Cub Carpet, Skunk. Next: holiday-mountain-new-york.
+
+- holiday-mountain-new-york: 20 runs from the 2026-27 map; Turkey Trot left out (map harder). Next: black-river-basin.
