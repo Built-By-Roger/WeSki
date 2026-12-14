@@ -1295,7 +1295,11 @@ No resort source settles any of these; each was checked with `check_connections.
 - Wolf Creek: FIXED on `claude/quality-wolf-creek` (preview only). Hike links from Alberta Lift (top) to Horseshoe Bowl, Sleeping Beauty Glades and Camino Del Monte Sol, and from Treasure Stoke (top) to Alberta Peak, from the resort's 2025-26 map (marked hike-to gates inside the boundary). Runs no lift reaches 4 to 0. Walks are 1.0 to 1.6 km. The rebuild picked up fresh OpenStreetMap changes (185 to 191 runs), so do not push this map live as it is without a check.
 - Deer Valley: read the 2026-27 map (skimap 49250). Black Forest, Tycoon and the other dead-end runs are real runs off Bald Mountain, but the painting does not show which run each one's bottom meets, so no join can be set. Still listed.
 - Wildkogel: the resort map (skimap 41569) numbers its pistes and has no "Autobahn" label, so it cannot say whether Autobahn and Pfeifferkoepfl ("Autobahn") are one run. Still listed.
-- Still to read: Snowbasin, Tignes - Val d'Isere, Les Deux Alpes, Saint-Luc, Le Grand Domaine.
+- Snowbasin: skimap has no winter trail map for the last two years (only summer and bike maps), so there is nothing from the resort to read. Still listed.
+- Saint-Luc - Chandolin: the skimap area in the config (992) is the Grimentz-Zinal-Vercorin map; the summer bike leaflet and the Anniviers piste map do not show Saint-Luc's Prilett/Prilet. The config's skimap id looks wrong for Saint-Luc; a correct Saint-Luc piste map is needed. Still listed.
+- Les Deux Alpes: the 2026-27 sector maps exist (skimap 49448 and sectors) but the doubled pairs are unnamed runs, which a map cannot name. Still listed.
+- Le Grand Domaine: the 2026 map (skimap 43365) has no readable text layer; Beaudin spelling needs a full-size read. Still listed.
+- Tignes - Val d'Isere: the dead ends are Col Pers and the two Balme couloirs (freeride routes), not run joins. Still listed.
 
 ## Resume note (2026-12-14)
 
