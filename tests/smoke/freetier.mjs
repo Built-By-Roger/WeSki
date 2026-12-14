@@ -124,6 +124,15 @@ try {
   await page.locator('#sheet [data-act="fc-upsell"]').first().click();
   await expectUpsell('The full ski forecast', 'forecast-upsell');
 
+  // Customize: on your own without a pass the costumes show locked and open the pass offer (#477)
+  await page.locator('[data-act="tab"][data-tab="group"]:not(#group-pill)').click();
+  await page.locator('#sheet [data-act="open-sheet"][data-s="customize"]').click({ timeout: 15000 });
+  await page.locator('#sheet [data-act="cust-tab"][data-v="outfit"]').click({ timeout: 10000 });
+  await page.locator('#sheet [data-act="fun-locked"]').first().waitFor({ state: 'visible', timeout: 10000 });
+  await shot('customize-costumes');
+  await page.locator('#sheet [data-act="fun-locked"]').first().click();
+  await expectUpsell('Costumes any time', 'customize-upsell');
+
   // More: offline card, download needs the pass, weather stays free
   await page.locator('[data-act="tab"][data-tab="more"]').click();
   await page.locator('#sheet [data-act="download"]').waitFor({ state: 'visible', timeout: 10000 });
