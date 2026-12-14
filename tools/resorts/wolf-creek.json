@@ -39,5 +39,12 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "links": [
+  ["Alberta Lift (top)", "trail:Horseshoe Bowl", "hike"],
+  ["Alberta Lift (top)", "trail:Sleeping Beauty Glades", "hike"],
+  ["Alberta Lift (top)", "trail:Camino Del Monte Sol", "hike"],
+  ["Treasure Stoke Chairlift (top)", "trail:Alberta Peak", "hike"]
+ ],
+ "links_note": "Resort trail map (skimap 45863, 2025-26): Horseshoe Bowl, Sleeping Beauty Glades, Camino Del Monte Sol and Alberta Peak are inside the ski area boundary and are reached by marked hike-to gates along the ridge from the lift tops."
 }
