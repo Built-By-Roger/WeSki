@@ -89,3 +89,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - big-bear: 14 runs from the 2024 map, 0 differences. Unrated: Bailout. Next: paoli-peaks.
 
 - paoli-peaks: 12 runs from the 2025 map, 0 differences. Unrated: Discovery Zone, Pioneer Park. Next: powder-ridge-minnesota, snow-creek, bryce.
+
+- powder-ridge-minnesota: 13 runs from the 2023 map, all runs rated, 0 differences. Next: snow-creek, bryce.
