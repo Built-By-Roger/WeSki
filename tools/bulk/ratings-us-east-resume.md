@@ -93,3 +93,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - powder-ridge-minnesota: 13 runs from the 2023 map, all runs rated, 0 differences. Next: snow-creek, bryce.
 
 - snow-creek: 11 runs from the 2025 map, 0 differences. Unrated: Gunslinger Progression Park. Next: bryce.
+
+- bryce: skipped. Newest skimap map is a summer overview with different run names; 2025-27 map not checked (names differ from built map).
