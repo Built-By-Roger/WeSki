@@ -127,3 +127,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - caberfae-peaks: 25 runs from the 2025 map. Olympia resort blue vs OSM black (resort easier by one level; resort wins, not 'much easier'). Unrated: 1-75 (double black). Next: timberline-mountain.
 
 - timberline-mountain: 23 runs from the 2025-27 map, 0 differences. Unrated: Cherry Bowl, Upper Thunder Draft. Next: camden-snow-bowl.
+
+- camden-snow-bowl: 7 runs from the 2025 map. Left out: Mussel Ridge (OSM black vs my blue), all glades (diamond symbols small), Wave Pool, Windjammer. Foxy and Spinnaker resort blue vs OSM green (harder). Next: saskadena-six.
