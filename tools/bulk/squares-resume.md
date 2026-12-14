@@ -10,5 +10,14 @@ then `node tools/preview/maps.mjs <id>`. Squares are git-ignored map files; live
 - whistler-blackcomb: 91.5% of its area is only 30 m terrain (NRCan 1 m lidar covers 8.5%), too coarse for squares.
 - No other US or Canada map is large enough (grid spacing 15 m or more) to need squares.
 
+- zermatt: swisstopo covers only 66% of the map (the Italian side has none); build_tiles refuses (34% holes).
+- st-anton-st-christoph-stuben (tried with BEV 1 m): detail ground differs from the map's own 30 m Copernicus ground by
+  up to 16.5 m (95%), so towers, trees and buildings placed on the coarse ground would float. Squares removed again.
+- All 20 other large maps without squares (alta-badia, bad-kleinkirchheim, civetta, courmayeur, baqueira-beret,
+  grandvalira, hochzillertal, juwel, kaprun, kitzski, kronplatz, lagazuoi, mayrhofen, ponte-di-legno, serfaus-fiss-ladis,
+  ischgl-samnaun, dachstein-west, snow-space-salzburg, solden, val-gardena, zillertal-arena) are built from Copernicus
+  30 m terrain (a surface model): same mismatch. They need rebuilding on national lidar (BEV Austria works, 1 m, tiles
+  in the config like skiwelt's) first; then `build_tiles.py --dem` fits (the tool's check passes at about 1 m).
+
 ## Next
-zermatt (swiss), then Austrian maps if the BEV terrain can be read.
+Nothing left that squares fit as the maps are now. Finished until some of the maps above are rebuilt on lidar.
