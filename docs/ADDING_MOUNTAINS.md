@@ -288,7 +288,7 @@ joins, new runs and lifts, then rebuild, preview and publish. Their edits land i
 ## Map storage (Cloudflare R2)
 
 Since 2026-11-21 every mountain's map files live in Cloudflare R2 (bucket `skiwithme-maps`), except Jay Peak, which
-stays in git because the unit tests load it. 49 mountains used 46 MB (the free allowance is 10 GB storage,
+stays in git because the unit tests load it. No other map folder is in git (2026-12-14: 63 folders already in R2 were still tracked and 67 builds of held mountains had been committed by mistake; both removed, the held builds are in git history at `76b01cb803` and a rebuild makes them again). 49 mountains used 46 MB (the free allowance is 10 GB storage,
 1 million writes and 10 million reads a month).
 
 - `public/data/r2.json` lists the mountains kept in R2. The Worker (`worker/maps.js`) serves `/data/<id>/...` for
