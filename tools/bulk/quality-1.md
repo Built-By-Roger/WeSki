@@ -1247,4 +1247,5 @@ Clean (score 0): 104 mountains. Listed below: 1227.
 
 ## Resume note (2026-12-14)
 
-Items 1-12 are done or listed. Next: item 13 (bear-valley), then onwards. Skip auto-built dead-end lists with no source and list them instead. Rebuilt Whistler, Powder Mountain and Banff builds carry fresh-OSM drift: do not push them live as they are.
+
+Resume at item 20 (Snow Space Salzburg: 11 lifts missing, see whole-check column). Items 13-19 are listed above. Rebuilt Whistler, Powder Mountain and Banff builds carry fresh-OSM drift: do not push them live as they are.
