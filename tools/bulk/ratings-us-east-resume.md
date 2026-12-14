@@ -210,3 +210,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - ward: 8 runs from the 2023 map, 0 differences. Next: mulligan-s-hollow.
 
 - mulligan-s-hollow: 8 runs from the 2011 map (newest available), 0 differences. Next: swiss-valley-lodge.
+
+- swiss-valley-lodge: 10 runs from the 2026 map, 0 differences. Next: mcintyre.
