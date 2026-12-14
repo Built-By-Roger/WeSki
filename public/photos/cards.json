@@ -1509,6 +1509,11 @@
   "runs": 1,
   "lifts": 5
  },
+ "engelberg-titlis": {
+  "made": "2026-12-13",
+  "runs": 25,
+  "lifts": 23
+ },
  "engstingen": {
   "made": "2026-12-13",
   "runs": 9,
