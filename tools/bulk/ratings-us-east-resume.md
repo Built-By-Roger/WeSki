@@ -155,3 +155,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - mccauley-mountain: skipped, the listed maps are a bike map and a cross-country map.
 
 - mt-la-crosse: 12 runs from the 2025 map; Damnation (split upper/lower) and Aug's Access (resort easier) left out. Next: bousquet-mountain.
+
+- bousquet-mountain: 14 runs from the 2025 map (Harris Slope blue vs OSM green); Icicles, Louise's Folly, Roberto's Chute symbols unclear, left out. Next: woods-valley.
