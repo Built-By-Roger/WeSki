@@ -62,7 +62,7 @@ done <<< "$FEATURES"
 if [ "$MODE" = check ]; then
   [ -n "$FAILED" ] && say "Note: these features already clash with each other, not with this pull request:$FAILED"
   if git merge -q --no-edit -m "this pull request" "$ME" >/dev/null 2>&1; then
-    say "Combines cleanly with every feature on the test site."; exit 0
+    say "Combines cleanly with every feature on the test site (the checkout is now that combination: the next step builds it)."; exit 0
   fi
   FILES=$(git diff --name-only --diff-filter=U); git merge --abort
   WHO=$(while read -r N B T; do [ -z "${N:-}" ] || [ "$N" = "$SELF" ] && continue

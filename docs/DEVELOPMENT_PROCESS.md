@@ -199,11 +199,14 @@ there. A feature is on it while its pull request into `main` is open and has the
 needed. When one is merged it is part of `main`, and after the merge the others are built on top of the new `main`
 (`tools/preview/features.sh`). A feature is never taken off the test site because of a clash:
 
-1. **Before a merge.** The required check "Checks / lint" combines the pull request with every `test-site` feature. If
-   it clashes with one, the check fails and names it, and the pull request cannot be merged. Whoever merges (usually a
+1. **Before a merge.** The required check "Checks / lint" combines the pull request with every `test-site` feature and
+   builds the result: exactly what the test site will be after the merge. If it clashes with one, or does not build, the
+   check fails and names it, and the pull request cannot be merged. Map Studio pull requests run the same check. In the usual case (a feature already on the test site is merged) nothing can
+   clash, since the test site already held that combination. Whoever merges (usually a
    Claude session) first updates that feature's branch to work with the change (merge the pull request's branch into it,
    solve the clash, run the tests, push), then merges. The feature stays on the test site, updated.
-2. **If two features still clash after a merge** (both changed after their last check), the test site combines them
+2. **Safety nets, for a merge forced past the checks** (an owner's emergency override) **or two features changed after
+   their last check:** if two features still clash after a merge, the test site combines them
    anyway, keeping the feature's own version of the lines that clash, so every feature can still be tried. An issue
    "Test site: a clash between features needs a look" names the place; fix it properly and the issue closes itself.
 3. **If even that cannot be combined, or does not build,** the job "test-site-build" fails and the test site is not

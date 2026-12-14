@@ -162,7 +162,7 @@ describe('going live only with a release', () => {
     expect([...code.matchAll(/^import .* from '([^']+)'/gm)].map((m) => m[1]).filter((m) => !m.startsWith('node:'))).toEqual([]);
     expect(deploy.jobs['test-site']).toMatch(/tar -xf test-site\.tar[^]*deploy\.mjs --main --prebuilt/);
     // and every pull request must combine with the features on the test site before it can be merged
-    expect(readFileSync('.github/workflows/checks.yml', 'utf8')).toMatch(/\n {2}lint:\n[^]*run: npm run lint\n[^]*run: bash tools\/preview\/features\.sh check\n/);
+    expect(readFileSync('.github/workflows/checks.yml', 'utf8')).toMatch(/\n {2}lint:\n[^]*run: npm run lint\n[^]*run: bash tools\/preview\/features\.sh check\n[^]*run: npm run build:assets\n/);
   });
 
   it('the test-site script deploys the test-site Worker and nothing else', () => {

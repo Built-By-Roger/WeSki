@@ -106,8 +106,8 @@ jobs:
       - run: npm run build:assets
 
   # Looks through the code for likely bugs (a name that does not exist, a typo in a variable). No style rules (about 1 minute).
-  # Also: the pull request still combines with every feature being tried on the test site (#458), so that a clash is
-  # fixed before a merge instead of taking a feature off the test site after it (tools/preview/features.sh).
+  # Also: the pull request still combines with every feature being tried on the test site (#458), and that combination
+  # builds, so a clash is fixed before a merge, never after it (tools/preview/features.sh).
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -129,6 +129,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: bash tools/preview/features.sh check
+      # and that combination builds: what the test site will be after this merge is built once before the merge
+      - name: The test site after this merge builds
+        run: npm run build:assets
+        env:
+          VITE_TEST_TOOLS: '1'
 
   # Checks that the Python map tools have no syntax errors (about 30 seconds).
   python-syntax:
