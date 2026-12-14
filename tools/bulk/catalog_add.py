@@ -11,7 +11,10 @@ Rebuilding the whole catalog (tools/build_forecast_catalog.py) can drop ids peop
 """
 import json
 import math
+import os
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import catalog_json  # noqa: E402
 
 INDEX, CAT, DETAIL = "public/data/index.json", "public/forecast/catalog-index.json", "public/forecast/detail/{}.json"
 F_HAS_MAP = 8
@@ -75,9 +78,9 @@ def main():
         print("no catalog row within %d km (add by hand): %s" % (MAX_KM, " ".join(failed)))
     if check:
         return
-    json.dump(cat, open(CAT, "w"), ensure_ascii=False, separators=(",", ":"))
+    catalog_json.dump_index(cat, CAT)
     for cc, d in details.items():
-        json.dump(d, open(DETAIL.format(cc), "w"), ensure_ascii=False, separators=(",", ":"))
+        catalog_json.dump_detail(d, DETAIL.format(cc))
     sys.exit(1 if failed else 0)
 
 
