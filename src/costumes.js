@@ -954,11 +954,25 @@ const REPLACES = {
   stargoggles: ['goggles'], sunglasses: ['goggles'], spiral: ['goggles'], visor: ['goggles'], snorkel: ['goggles'],
   back: ['pack'],
 };
+// A costume with no head of its own: the rider's face shows (between the fries, over the mug). The mug keeps the helmet.
+const OPEN_FACE = { fries: ['hair', 'head', 'pack', 'torso'], cocoa: ['pack', 'torso'] };
+
+/** Does a costume have a head of its own (a piece over the middle of the rider's head)? Then the rider's head and neck
+ *  go, so nothing of them pokes through; only the goggles stay, on the costume's face. */
+export const ownHead = (key) => !!FUN_PARTS[key] && !OPEN_FACE[key];
+
+/** Back items tied to the regular backpack in the concept art: the pack stays on under them. */
+const PACK_MOUNT = new Set(['balloon', 'umbrella', 'kite']);
+export const packMounted = (key) => PACK_MOUNT.has(key);
+
 export function funHides(L, keys) {
   const out = new Set();
   const add = (list) => { for (const x of list || []) out.add(x); };
-  if (L.outfit > 0) add(REPLACES.outfit);
-  if (L.back > 0) add(REPLACES.back);
+  if (L.outfit > 0) {
+    add(OPEN_FACE[keys.outfit] || REPLACES.outfit);
+    if (ownHead(keys.outfit)) add(['face']);
+  }
+  if (L.back > 0 && !packMounted(keys.back)) add(REPLACES.back);
   for (const k of [keys.topper, keys.eyes]) add(REPLACES[k]);
   return out;
 }

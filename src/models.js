@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { parseLook, lookColors, OUTFITS, TOPPERS, EYES, BACKS } from './look.js';
-import { FUN_PARTS, funHides, pieceGeometry, mirrorColors } from './costumes.js';
+import { FUN_PARTS, funHides, packMounted, pieceGeometry, mirrorColors } from './costumes.js';
 
 const lambert = (color, extra = {}) => new THREE.MeshLambertMaterial({ color, flatShading: true, ...extra });
 
@@ -38,6 +38,8 @@ export function makeAvatar(avatar, color, pose = 'stand') {
   const glove = 0x1e232b, boot = 0x2a2f38, skin = C.skin, hair = C.hair;
   const fun = { outfit: OUTFITS[L.outfit]?.[0], topper: TOPPERS[L.topper]?.[0], eyes: EYES[L.eyes]?.[0], back: BACKS[L.back]?.[0] };
   const hides = funHides(L, fun);
+  // a balloon, umbrella or kite is tied to the backpack, so the pack stays on (and is put on) under one
+  const packOn = !sit && !hides.has('pack') && (!!L.pack || packMounted(fun.back));
   const parts = [];
   // boots and legs: standing with knees bent, or sitting (thighs level, shins hanging down)
   for (const x of [-0.14, 0.14]) {
@@ -69,9 +71,11 @@ export function makeAvatar(avatar, color, pose = 'stand') {
   }
   const headFrom = parts.length;
   // neck: collar or neck warmer
-  parts.push(part(new THREE.CylinderGeometry(0.13, 0.15, 0.12, 8), L.gaiter ? hat : jacket, 0, 1.43, 0.12));
-  // head
-  parts.push(part(new THREE.IcosahedronGeometry(0.19, 1), skin, 0, 1.6, 0.14));
+  // (a costume with a head of its own takes the place of both: nothing of them may poke through it)
+  if (!hides.has('face')) {
+    parts.push(part(new THREE.CylinderGeometry(0.13, 0.15, 0.12, 8), L.gaiter ? hat : jacket, 0, 1.43, 0.12));
+    parts.push(part(new THREE.IcosahedronGeometry(0.19, 1), skin, 0, 1.6, 0.14));
+  }
   // hair (under the hat)
   // Every style starts from a shell hugging the back of the head, so nothing floats.
   const hairOn = !hides.has('hair');
@@ -114,14 +118,21 @@ export function makeAvatar(avatar, color, pose = 'stand') {
     if (L.head === 2) parts.push(part(new THREE.IcosahedronGeometry(0.08, 1), trim, 0, 1.87, 0.12));
   }
   // goggles: dark frame, coloured lens, strap round the back
+  const gogglesAt = parts.length;
   if (!hides.has('goggles')) {
     parts.push(part(box(0.33, 0.13, 0.08), 0x15181f, 0, 1.63, 0.31));
     parts.push(part(box(0.29, 0.09, 0.03), C.lens, 0, 1.63, 0.355));
   }
-  parts.push(part(new THREE.CylinderGeometry(0.212, 0.212, 0.05, 12, 1, true), 0x15181f, 0, 1.63, 0.13));
+  if (!hides.has('face')) parts.push(part(new THREE.CylinderGeometry(0.212, 0.212, 0.05, 12, 1, true), 0x15181f, 0, 1.63, 0.13));
   if (sit) for (let i = headFrom; i < parts.length; i++) parts[i].translate(0, 0.02, -0.05);   // head over the upright back
-  const armFun = funPieces(fun, jacket, sit, parts);
-  if (L.pack && !sit && !hides.has('pack')) {
+  const { arm: armFun, suit } = funPieces(fun, jacket, sit, parts, girl, packOn);
+  // A costume's own face can sit further back than a rider's (the hot dog's sausage): the goggles go onto it instead
+  // of hanging in the air in front of it.
+  if (hides.has('face') && !hides.has('goggles')) {
+    const face = zEdge(suit, (x, y) => Math.abs(x) < 0.15 && Math.abs(y - 1.63) < 0.07, Math.max);
+    if (face != null && face < 0.27) for (const g of parts.slice(gogglesAt, gogglesAt + 2)) g.translate(0, 0, face - 0.28);
+  }
+  if (packOn) {
     parts.push(part(box(0.36, 0.42, 0.17), pants, 0, 1.12, -0.21, 0.22));
     parts.push(part(box(0.3, 0.1, 0.05), trim, 0, 1.0, -0.3, 0.22));
   }
@@ -180,11 +191,43 @@ const R_SHOULDER = new THREE.Matrix4().compose(new THREE.Vector3(-0.37, 1.32, 0.
 // Sitting, the left arm rests 0.35 rad further back than standing: its pieces turn with it about the shoulder.
 const L_SIT = new THREE.Matrix4().makeTranslation(0.37, 1.32, 0.06).multiply(new THREE.Matrix4().makeRotationX(0.35)).multiply(new THREE.Matrix4().makeTranslation(-0.37, -1.32, -0.06));
 
-/** Add the pieces of the rider's costume, hat, eyes and back item to `parts`; returns the right-arm pieces. */
-function funPieces(fun, jacket, sit, parts) {
-  const arm = [];
+/** The largest (`pick` Math.max) or smallest z of the vertices of `geos` for which test(x, y) holds; null if none. */
+function zEdge(geos, test, pick) {
+  let out = null;
+  for (const g of geos) {
+    const a = g.attributes.position.array;
+    for (let i = 0; i < a.length; i += 3) if (test(a[i], a[i + 1])) out = out == null ? a[i + 2] : pick(out, a[i + 2]);
+  }
+  return out;
+}
+
+/** The z where a ray along the middle (x 0) at height y meets `geo` first: from the front (dir 1, its front) or from
+ * behind (dir -1, its back); null if it misses. */
+const RAY = new THREE.Raycaster(), RAY_MAT = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+function rayZ(geo, y, dir) {
+  RAY.set(new THREE.Vector3(0, y, dir * 5), new THREE.Vector3(0, 0, -dir));
+  const hit = RAY.intersectObject(new THREE.Mesh(geo, RAY_MAT))[0];
+  return hit ? hit.point.z : null;
+}
+
+/** Where the back of the plain jacket is at height y (its body leans forward; the girl build is a tapered cylinder). */
+function jacketBack(y, girl, sit) {
+  const tl = sit ? 0.05 : 0.22, k = Math.min(1, Math.max(0, (y - 0.79) / 0.62));
+  const half = girl ? 0.3 + (0.22 - 0.3) * k : 0.16 / Math.cos(tl);
+  return 0.06 + (y - 1.1) * Math.tan(tl) - half;
+}
+
+/**
+ * Add the pieces of the rider's costume, hat, eyes and back item to `parts`. Returns the right-arm pieces (`arm`) and
+ * the costume's own body pieces (`suit`).
+ * A back item is moved forward or back until its first piece rests on the rider's back (the jacket, or the costume's
+ * back): the sheets hung them on a backpack that the app takes off, which left them floating. One tied to the backpack
+ * (onPack: the pack is shown) stays where the sheet put it, on the pack's back.
+ */
+function funPieces(fun, jacket, sit, parts, girl, onPack) {
+  const arm = [], suit = [];
   for (const key of [fun.outfit, fun.topper, fun.eyes, fun.back]) {
-    const onHead = key === fun.topper || key === fun.eyes;
+    const onHead = key === fun.topper || key === fun.eyes, item = [];
     for (const p of FUN_PARTS[key] || []) {
       const [shape, , c, , colour, side] = p;
       if (sit && c[2] < 40) continue;                    // toes: the feet hang forward on a lift
@@ -194,10 +237,34 @@ function funPieces(fun, jacket, sit, parts) {
       else if (sit && c[2] >= 140) g.translate(0, 0.02, -0.05);   // with the head over the upright back
       g = part(g, colour === 'J' ? jacket : colour === 'K' ? jacket.clone().multiplyScalar(0.62) : '#' + colour);
       if (shape === 'S') mirrorColors(g);
-      (side === 'R' ? arm : parts).push(g);
+      if (side === 'R') arm.push(g);
+      else item.push(g);
     }
+    if (key && key === fun.back && item.length && !(onPack && !suit.length)) {
+      // the item's first piece is the one that rests on the back. Along the middle of the back, at chest and back
+      // heights, find where it comes closest to the back (the costume's body: its pieces that run through the middle of the
+      // rider, not the tufts, spikes or tail standing off it), and move the item so that it just touches there.
+      let gap = null;
+      for (let y = 0.85; y <= 1.45; y += 0.05) {
+        const front = rayZ(item[0], y, 1);
+        if (front == null) continue;
+        let back = null;
+        for (const g of suit) {
+          g.computeBoundingBox();
+          const bb = g.boundingBox;
+          if (bb.min.y > y || bb.max.y < y || bb.min.x > 0 || bb.max.x < 0 || bb.min.z > 0 || bb.max.z < 0) continue;
+          const z = rayZ(g, y, -1);
+          if (z != null && (back == null || z < back)) back = z;
+        }
+        back ??= jacketBack(y, girl, sit);
+        if (gap == null || front - back > gap) gap = front - back;
+      }
+      if (gap != null) for (const g of item) g.translate(0, 0, 0.02 - gap);
+    }
+    if (key && key === fun.outfit) suit.push(...item);
+    parts.push(...item);
   }
-  return arm;
+  return { arm, suit };
 }
 
 /**
