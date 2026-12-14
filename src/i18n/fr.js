@@ -862,7 +862,7 @@ export default {
   1867: "Couronne",
   1868: "Cône de signalisation",
   1869: "Oreilles de lapin",
-  1870: "Pompon géant",
+  1870: "Boule disco",
   1871: "Masque",
   1872: "Yeux rigolos",
   1873: "Yeux de crabe",

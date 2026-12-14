@@ -862,7 +862,7 @@ export default {
   1867: "Corona",
   1868: "Cono de tráfico",
   1869: "Orejas de conejo",
-  1870: "Pompón gigante",
+  1870: "Bola de discoteca",
   1871: "Gafas",
   1872: "Ojos saltones",
   1873: "Ojos de cangrejo",

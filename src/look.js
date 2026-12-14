@@ -17,7 +17,7 @@ export const HAIRS = [['none', 'None'], ['short', 'Short'], ['pony', 'Ponytail']
 // Fun items (#477). Index 0 is "none" in every slot. New items go at the END of a list: the index is what travels
 // to the group, so reordering would change what friends see. An older app ignores these keys (a normal rider).
 export const OUTFITS = [['none', 'None'], ['banana', 'Banana'], ['penguin', 'Penguin'], ['dino', 'Dinosaur'], ['duck', 'Duck'], ['alien', 'Alien'], ['pizza', 'Pizza slice']];
-export const TOPPERS = [['none', 'None'], ['viking', 'Viking horns'], ['antlers', 'Reindeer antlers'], ['unicorn', 'Unicorn horn'], ['propeller', 'Propeller beanie'], ['crown', 'Crown'], ['cone', 'Traffic cone'], ['bunny', 'Bunny ears'], ['bigpom', 'Giant pom-pom']];
+export const TOPPERS = [['none', 'None'], ['viking', 'Viking horns'], ['antlers', 'Reindeer antlers'], ['unicorn', 'Unicorn horn'], ['propeller', 'Propeller beanie'], ['crown', 'Crown'], ['cone', 'Traffic cone'], ['bunny', 'Bunny ears'], ['disco', 'Disco ball']];
 export const EYES = [['none', 'Goggles'], ['googly', 'Googly eyes'], ['crab', 'Crab eyes'], ['heart', 'Heart goggles'], ['cyclops', 'Cyclops goggle']];
 export const BACKS = [['none', 'None'], ['cape', 'Cape'], ['jetpack', 'Jetpack'], ['wings', 'Wings']];
 const FUN = ['outfit', 'topper', 'eyes', 'back'];

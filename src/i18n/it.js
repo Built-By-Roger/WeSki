@@ -862,7 +862,7 @@ export default {
   1867: "Corona",
   1868: "Cono stradale",
   1869: "Orecchie da coniglio",
-  1870: "Pompon gigante",
+  1870: "Palla da discoteca",
   1871: "Maschera",
   1872: "Occhi ballerini",
   1873: "Occhi da granchio",

@@ -862,7 +862,7 @@ export default {
   1867: "Coroa",
   1868: "Cone de trânsito",
   1869: "Orelhas de coelho",
-  1870: "Pompom gigante",
+  1870: "Globo de discoteca",
   1871: "Óculos",
   1872: "Olhos esbugalhados",
   1873: "Olhos de caranguejo",

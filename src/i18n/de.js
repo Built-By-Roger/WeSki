@@ -862,7 +862,7 @@ export default {
   1867: "Krone",
   1868: "Verkehrshütchen",
   1869: "Hasenohren",
-  1870: "Riesenbommel",
+  1870: "Discokugel",
   1871: "Skibrille",
   1872: "Wackelaugen",
   1873: "Krabbenaugen",

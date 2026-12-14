@@ -1,7 +1,8 @@
 // Low-poly models: avatars, chairs, tram cabins, towers, stations, buildings, trees, markers.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { parseLook, lookColors } from './look.js';
+import { parseLook, lookColors, OUTFITS, TOPPERS, EYES, BACKS } from './look.js';
+import { FUN_PARTS, funHides, pieceGeometry, mirrorColors } from './costumes.js';
 
 const lambert = (color, extra = {}) => new THREE.MeshLambertMaterial({ color, flatShading: true, ...extra });
 
@@ -35,6 +36,8 @@ export function makeAvatar(avatar, color, pose = 'stand') {
   const hat = C.hat ? new THREE.Color(C.hat) : jacket.clone().lerp(new THREE.Color(0xffffff), 0.55);
   const trim = jacket.clone().lerp(new THREE.Color(0xffffff), 0.75);
   const glove = 0x1e232b, boot = 0x2a2f38, skin = C.skin, hair = C.hair;
+  const fun = { outfit: OUTFITS[L.outfit]?.[0], topper: TOPPERS[L.topper]?.[0], eyes: EYES[L.eyes]?.[0], back: BACKS[L.back]?.[0] };
+  const hides = funHides(L, fun);
   const parts = [];
   // boots and legs: standing with knees bent, or sitting (thighs level, shins hanging down)
   for (const x of [-0.14, 0.14]) {
@@ -51,9 +54,11 @@ export function makeAvatar(avatar, color, pose = 'stand') {
   // torso: jacket with a zip line and a contrasting hem; slimmer waist for the "girl" build.
   // Leaning forward when riding, upright when sitting.
   const tl = sit ? 0.05 : 0.22;
-  parts.push(part(girl ? new THREE.CylinderGeometry(0.22, 0.3, 0.62, 8) : box(0.54, 0.62, 0.32), jacket, 0, 1.1, 0.06, tl));
-  parts.push(part(box(girl ? 0.5 : 0.56, 0.08, girl ? 0.34 : 0.34), trim, 0, 0.82, sit ? 0.06 : 0.0, tl));
-  parts.push(part(box(0.025, 0.5, 0.02), 0x15181f, 0, 1.12, girl ? 0.27 : 0.25, tl));
+  if (!hides.has('torso')) {              // a costume has a body of its own
+    parts.push(part(girl ? new THREE.CylinderGeometry(0.22, 0.3, 0.62, 8) : box(0.54, 0.62, 0.32), jacket, 0, 1.1, 0.06, tl));
+    parts.push(part(box(girl ? 0.5 : 0.56, 0.08, girl ? 0.34 : 0.34), trim, 0, 0.82, sit ? 0.06 : 0.0, tl));
+    parts.push(part(box(0.025, 0.5, 0.02), 0x15181f, 0, 1.12, girl ? 0.27 : 0.25, tl));
+  }
   // left arm with glove (the right arm is separate, below)
   if (sit) {                             // hand resting on the thigh
     parts.push(part(box(0.14, 0.5, 0.15), jacket, 0.33, 1.1, 0.14, -0.35));
@@ -69,18 +74,19 @@ export function makeAvatar(avatar, color, pose = 'stand') {
   parts.push(part(new THREE.IcosahedronGeometry(0.19, 1), skin, 0, 1.6, 0.14));
   // hair (under the hat)
   // Every style starts from a shell hugging the back of the head, so nothing floats.
+  const hairOn = !hides.has('hair');
   const cap = (down) => part(new THREE.SphereGeometry(0.206, 12, 8, Math.PI, Math.PI, 0, Math.PI * down), hair, 0, 1.6, 0.14);
-  if (L.hair === 1) parts.push(cap(0.6));
-  if (L.hair === 2) {                    // ponytail tied at the back of the head
+  if (hairOn && L.hair === 1) parts.push(cap(0.6));
+  if (hairOn && L.hair === 2) {                    // ponytail tied at the back of the head
     parts.push(cap(0.62));
     parts.push(part(new THREE.CylinderGeometry(0.065, 0.03, 0.36, 7), hair, 0, 1.43, -0.1, 0.32));
     parts.push(part(new THREE.IcosahedronGeometry(0.05, 0), C.hat || trim, 0, 1.6, -0.06));
   }
-  if (L.hair === 3) {                    // two braids from behind the ears
+  if (hairOn && L.hair === 3) {                    // two braids from behind the ears
     parts.push(cap(0.66));
     for (const x of [-0.13, 0.13]) parts.push(part(new THREE.CylinderGeometry(0.05, 0.035, 0.42, 6), hair, x, 1.38, -0.04, 0.28));
   }
-  if (L.hair === 4) {                    // long: carries straight on from the head shell, down over the back
+  if (hairOn && L.hair === 4) {                    // long: carries straight on from the head shell, down over the back
     const k = 0.7, ry = 1.6 + 0.206 * Math.cos(Math.PI * k), rr = 0.206 * Math.sin(Math.PI * k);
     parts.push(cap(k));
     // round the back of the neck, as wide as the shell's rim, down to the shoulders
@@ -96,7 +102,7 @@ export function makeAvatar(avatar, color, pose = 'stand') {
       parts.push(part(new THREE.ConeGeometry(0.045, 0.1, 5), hair, x, ry - 0.3, -0.125 + Math.abs(x) * 0.15, Math.PI + 0.12));
   }
   // headwear
-  if (L.head === 0) {                    // helmet with a little peak
+  if (hides.has('head')) { /* a costume hood or a hat with its own cap */ } else if (L.head === 0) {                    // helmet with a little peak
     parts.push(part(new THREE.SphereGeometry(0.225, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.56), hat, 0, 1.63, 0.13));
     parts.push(part(box(0.26, 0.03, 0.1), hat, 0, 1.73, 0.33, -0.2));
   } else if (L.head === 3) {             // headband: hair shows on top
@@ -108,11 +114,14 @@ export function makeAvatar(avatar, color, pose = 'stand') {
     if (L.head === 2) parts.push(part(new THREE.IcosahedronGeometry(0.08, 1), trim, 0, 1.87, 0.12));
   }
   // goggles: dark frame, coloured lens, strap round the back
-  parts.push(part(box(0.33, 0.13, 0.08), 0x15181f, 0, 1.63, 0.31));
-  parts.push(part(box(0.29, 0.09, 0.03), C.lens, 0, 1.63, 0.355));
+  if (!hides.has('goggles')) {
+    parts.push(part(box(0.33, 0.13, 0.08), 0x15181f, 0, 1.63, 0.31));
+    parts.push(part(box(0.29, 0.09, 0.03), C.lens, 0, 1.63, 0.355));
+  }
   parts.push(part(new THREE.CylinderGeometry(0.212, 0.212, 0.05, 12, 1, true), 0x15181f, 0, 1.63, 0.13));
   if (sit) for (let i = headFrom; i < parts.length; i++) parts[i].translate(0, 0.02, -0.05);   // head over the upright back
-  if (L.pack && !sit) {
+  const armFun = funPieces(fun, jacket, sit, parts);
+  if (L.pack && !sit && !hides.has('pack')) {
     parts.push(part(box(0.36, 0.42, 0.17), pants, 0, 1.12, -0.21, 0.22));
     parts.push(part(box(0.3, 0.1, 0.05), trim, 0, 1.0, -0.3, 0.22));
   }
@@ -144,7 +153,7 @@ export function makeAvatar(avatar, color, pose = 'stand') {
   if (sit && !board) parts.push(part(box(0.03, 0.95, 0.03), 0x30343c, 0.42, 0.75, 0.3, 0.5));
   const body = new THREE.Mesh(mergeGeometries(parts), vcMat());
   // right arm: a separate piece pivoting at the shoulder, so it can wave
-  const armParts = [part(box(0.14, 0.5, 0.15), jacket, 0, -0.24, 0), part(box(0.15, 0.13, 0.16), glove, 0, -0.5, 0)];
+  const armParts = [part(box(0.14, 0.5, 0.15), jacket, 0, -0.24, 0), part(box(0.15, 0.13, 0.16), glove, 0, -0.5, 0), ...armFun];
   if (!board && !sit) armParts.push(part(box(0.03, 0.95, 0.03), 0x30343c, 0, -0.5, -0.33, 1.3));
   const arm = new THREE.Mesh(mergeGeometries(armParts), vcMat());
   const shoulder = new THREE.Group();
@@ -163,6 +172,32 @@ export function makeAvatar(avatar, color, pose = 'stand') {
   g.add(rig);
   g.userData = { rig, body, arm: shoulder, board, sit, stance, armRest: sit ? -0.35 : -0.7, phase: Math.random() * 6.28, amt: 0 };
   return g;
+}
+
+// The right shoulder as the costume sheets drew it (standing, arm forward): right-arm pieces are moved from there into
+// the arm's own space, so they wave with it.
+const R_SHOULDER = new THREE.Matrix4().compose(new THREE.Vector3(-0.37, 1.32, 0.06), new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.7, 0, 0)), new THREE.Vector3(1, 1, 1)).invert();
+// Sitting, the left arm rests 0.35 rad further back than standing: its pieces turn with it about the shoulder.
+const L_SIT = new THREE.Matrix4().makeTranslation(0.37, 1.32, 0.06).multiply(new THREE.Matrix4().makeRotationX(0.35)).multiply(new THREE.Matrix4().makeTranslation(-0.37, -1.32, -0.06));
+
+/** Add the pieces of the rider's costume, hat, eyes and back item to `parts`; returns the right-arm pieces. */
+function funPieces(fun, jacket, sit, parts) {
+  const arm = [];
+  for (const key of [fun.outfit, fun.topper, fun.eyes, fun.back]) {
+    const onHead = key === fun.topper || key === fun.eyes;
+    for (const p of FUN_PARTS[key] || []) {
+      const [shape, , c, , colour, side] = p;
+      if (sit && c[2] < 40) continue;                    // toes: the feet hang forward on a lift
+      let g = pieceGeometry(p, onHead);
+      if (side === 'R') g.applyMatrix4(R_SHOULDER);
+      else if (side === 'L' && sit) g.applyMatrix4(L_SIT);
+      else if (sit && c[2] >= 140) g.translate(0, 0.02, -0.05);   // with the head over the upright back
+      g = part(g, colour === 'J' ? jacket : colour === 'K' ? jacket.clone().multiplyScalar(0.62) : '#' + colour);
+      if (shape === 'S') mirrorColors(g);
+      (side === 'R' ? arm : parts).push(g);
+    }
+  }
+  return arm;
 }
 
 /**

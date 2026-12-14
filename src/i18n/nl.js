@@ -862,7 +862,7 @@ export default {
   1867: "Kroon",
   1868: "Verkeerskegel",
   1869: "Konijnenoren",
-  1870: "Reuzenpompon",
+  1870: "Discobal",
   1871: "Skibril",
   1872: "Wiebelogen",
   1873: "Krabbenogen",

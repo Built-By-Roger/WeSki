@@ -1369,7 +1369,7 @@ export default {
   1867: "Crown",
   1868: "Traffic cone",
   1869: "Bunny ears",
-  1870: "Giant pom-pom",
+  1870: "Disco ball",
   1871: "Goggles",
   1872: "Googly eyes",
   1873: "Crab eyes",
