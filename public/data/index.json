@@ -16557,6 +16557,27 @@
   ]
  },
  {
+  "id": "murren-schilthorn",
+  "name": "M\u00fcrren/Schilthorn",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.55736,
+  "lon": 7.83538,
+  "baseLat": 46.59877,
+  "baseLon": 7.9072,
+  "top": 2957,
+  "base": 802,
+  "trails": 26,
+  "lifts": 19,
+  "zones": true,
+  "bytes": 1346867,
+  "checked": false,
+  "ext": [
+   6384,
+   7126
+  ]
+ },
+ {
   "id": "myoko-suginohara",
   "name": "\u5999\u9ad8\u6749\u30ce\u539f\u30b9\u30ad\u30fc\u5834, Myoko Suginohara",
   "region": "Niigata Prefecture, Japan",
