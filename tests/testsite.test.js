@@ -52,7 +52,7 @@ describe('the test site\'s settings', () => {
     const pack = readFileSync('tools/preview/deploy.mjs', 'utf8');
     expect(pack).toContain("const out = 'tools/preview/.build';");
     expect(pack).toContain("files.filter((p) => /^(photos|forecast|icons)\\//.test(relative('dist', p)))");
-    expect(pack).toMatch(/for \(const p of big\) \{\n {2}const to = join\(out, 'site', relative\('dist', p\)\);\n.*\n {2}copyFileSync\(p, to\);/);
+    expect(pack).toMatch(/for \(const p of big\) \{\n +const to = join\(out, 'site', relative\('dist', p\)\);\n.*\n +copyFileSync\(p, to\);/);
   });
 
   it('a build to try on your own computer (--local) stops before anything is uploaded, removed or deployed', () => {
