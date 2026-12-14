@@ -39,3 +39,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Titus Mountain: done (44 runs, 2019-27 map skimap 21543, read from three zoomed crops). Resort double, map black: Bernardi's Party, mon Dieu!. Left out: Outer Limits (the map prints 'Outer, Outer', not matched), Wrap Around, Little Terrain Park, Meadow Mountain. Force Five and Meadow Run are not on the built map. Next: giants-ridge, trollhaugen, timber-ridge.
 
 - Giants Ridge: done (32 runs, 2024 map skimap 37132; Sochi resort green, map blue). Helsinki Race, Insbruck Race, St. Moritz not rated (race lines and a symbol I could not read). Next: trollhaugen, timber-ridge, wild-mountain.
+
+- Trollhaugen: done (27 runs, 2023-25 map skimap 24709, key counts 1 double black = Fall Line; 0 differences). Next: timber-ridge, wild-mountain, bradford.
