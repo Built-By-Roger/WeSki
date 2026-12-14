@@ -21298,6 +21298,28 @@
   ]
  },
  {
+  "id": "san-martino-di-castrozza-passo-rolle",
+  "name": "San Martino di Castrozza - Passo Rolle",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.26482,
+  "lon": 11.83294,
+  "baseLat": 46.25497,
+  "baseLon": 11.79882,
+  "top": 2615,
+  "base": 1406,
+  "trails": 36,
+  "lifts": 21,
+  "zones": true,
+  "bytes": 1636105,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7084,
+   8708
+  ]
+ },
+ {
   "id": "san-vigilio",
   "name": "San Vigilio",
   "region": "Bolzano/Bozen, Italy",

@@ -14,10 +14,8 @@
  "terrain_shares": {
   "30m": 100.0
  },
- "notes": [
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Cabinovia Colverde, Castellazzo, Cimon, Ferrari, Funivia Rosetta, Magic carpet, Paradiso, Prà Nasse, Rolle"
- ],
- "seconds": 95,
+ "notes": [],
+ "seconds": 100,
  "failed": null,
  "built": "2026-12-13"
 }
