@@ -99,3 +99,6 @@ Source: resort map 2025 (skimap 45480). Ridge shows blue and green, Kokanee gree
 
 ## Sommet Edelweiss: done (18 runs, 0 differences with OSM)
 Source: resort painted map 2025 (skimap 37157). Left out Top Notch and Transit Sommet (no clear symbol). Next: belle-neige.
+
+## Belle Neige: done (18 runs)
+Source: resort map 2025 (skimap 34867; found under area 105). Orignal, Dynamique (built as Dynamite) and Pic-Bois have the wide double-diamond icon. Left out Cocotte (resort green, OSM black: two levels apart, needs a check). Next: centre-vorlage.
