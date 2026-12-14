@@ -17,3 +17,8 @@ does not reach (a request to the owners would be needed). Many guessed names ans
 
 Done on `claude/ratings-eu-1`: nassfeld-mokrine, bad-kleinkirchheim. Skipped: gerlitzen-alpe (label "Pisten, sehr leicht"
 is not in the script's list; not guessed).
+
+Both maps rebuilt and uploaded to the preview. The gate HOLDS them: the resort's lift list (taken from Intermaps, ski
+school lifts, conveyors and some chairs) names lifts the map does not have (Nassfeld: Madritschenbahn, Moessernbahn,
+Sonnleitnbahn, Troeglbahn and others; Bad Kleinkirchheim: Bach-Foerderbaender, Skischullift I St. Oswald). The ratings
+match now; the missing lifts are a separate map job, so these two stay preview only until the lifts are settled.
