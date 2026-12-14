@@ -43,7 +43,7 @@ To close the door after a review, delete the two secrets. It never works for an 
 - **Apple subtitle (30 characters at most):** `3D ski maps, friends, routes`
 - **Google short description (80 at most):** `3D ski resort maps, live friend locations and run-by-run directions.`
 - **Apple keywords (100 at most):** `ski,snowboard,trail map,resort,piste,lift,gps,tracker,friends,group,snow,forecast,radar,directions`
-- **Apple promotional text (170 at most):** `Find your friends on the mountain, get directions that match your level, and see the snow coming on the radar. More than 200 resorts in 3D.`
+- **Apple promotional text (170 at most):** `Find your friends on the mountain, get directions that match your level, and see the snow coming on the radar. More than 1,300 resorts in 3D.`
 - **Category:** Apple: Sports, second category Navigation. Google: Sports.
 - **Support address:** `https://skiwithme.builtbyroger.app/about` · **Privacy policy:** `https://skiwithme.builtbyroger.app/legal/privacy`
 - **Contact email:** hello@builtbyroger.app · **Copyright (Apple):** `2026 Built By Roger LLC`
@@ -54,8 +54,8 @@ To close the door after a review, delete the two secrets. It never works for an 
 SkiWithMe puts the whole mountain in your pocket: a 3D map of the resort built from real terrain, your friends live on the map, and directions that know which runs you want to ski.
 
 THE MOUNTAIN IN 3D
-• More than 200 ski resorts in North America, the Alps and Japan
-• Every run and lift, with the resort's ratings
+• More than 1,300 ski resorts around the world
+• Every run and lift, rated green to black: checked against the resort's own trail map at hundreds of resorts, and marked where not yet checked
 • See where you are, which run you are on, and what is around you
 • Works on the mountain: download a resort for use without signal
 
@@ -63,6 +63,7 @@ SKI WITH YOUR CREW
 • Create a group and share a short code
 • See everyone live on the map
 • Set a meeting point and get directions to it, or to a friend, while the group's creator has a pass
+• Dress your rider: costumes, hats, goggles and colours your friends see on the map
 
 DIRECTIONS THAT FIT YOU
 • Run-by-run and lift-by-lift routes to any run, lift, lodge or friend
