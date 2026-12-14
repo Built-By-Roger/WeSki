@@ -189,3 +189,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - mount-pleasant-of-edinboro: 13 runs from the 2022 map, 0 differences; the two Glades unclear, left out. Next: cockaigne.
 
 - cockaigne: 8 runs from the 2019 map, 0 differences (letters are lifts). Next: northeast-slopes.
+
+- northeast-slopes: 14 runs from the 2018 map, 0 differences. Next: remaining candidates from east.json.
