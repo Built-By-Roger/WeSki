@@ -1,0 +1,25 @@
+{
+ "source": "Chestnut Mountain trail map 2024 (skimap 30519)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Acorn": 0,
+  "Apache": 1,
+  "Black Hawk": 1,
+  "Bobcat": 1,
+  "Buck": 1,
+  "Bunny": 0,
+  "Catwalk": 1,
+  "Chute": 1,
+  "Crazy Horse": 1,
+  "Eagle": 2,
+  "Fever": 1,
+  "Fox": 1,
+  "Geronimo": 1,
+  "Mine Shaft": 2,
+  "Moser": 1,
+  "Old Main": 0,
+  "Rookie's Ridge": 0,
+  "Warpath": 2
+ },
+ "blue_black": []
+}

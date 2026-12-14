@@ -1,23 +1,27 @@
 {
  "id": "beaver-creek-arrowhead-mountain",
  "reachable": [
-  286,
-  286
+  300,
+  300
  ],
- "auto_joins": 13,
+ "auto_joins": 11,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 2,
  "raised": 0,
- "official": null,
+ "official": [
+  150,
+  222,
+  0
+ ],
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
  },
  "notes": [],
  "failed": null,
- "built": "2026-11-24",
+ "built": "2026-12-14",
  "first_build_seconds": 150,
  "rebuild_seconds": 55,
- "seconds": 66
+ "seconds": 49
 }

@@ -1,16 +1,18 @@
 # Pebble Creek (pebble-creek)
 
-Built 2026-12-13 by tools/pipeline.py. Terrain: USGS ID_SouthernID_2018_D19 (gaps filled from 10 m national elevation model (1/3 arc-second)).
+Built 2026-12-14 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
 
-**60 runs (51 named, 25.5 km), 3 lifts. 1 things to look at.**
+**59 runs (51 named, 25.4 km), 3 lifts. 1 things to look at.**
 
-- **LOOK**: ratings NOT checked: not ready to go live  
-  make tools/official/<id>.json (a feed if there is one, else the trail map: see docs/ADDING_MOUNTAINS.md)
-- info: audit: flat black: 1
+- **LOOK**: 3 runs on the resort's list are not on the map  
+  Easy Street, Sun Dog, Wicked Wilma (draw them, or explain them in the official json: same_as / not_runs / elsewhere)
+- info: change from the previous build: runs 60 -> 59, km 25.5 -> 25.4
 - info: the resort's outline relation/4851664 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)
-- info: FOUND MORE: the resort reaches beyond its download box; the box was widened from [-112.1671, 42.7682, -112.1412, 42.7843] to [-112.1733, 42.7551, -112.1322, 42.7888]
+- pass: ratings checked against the resort's own list  
+  50 on the list, 70 matched, 0 corrected from OpenStreetMap
+- pass: lifts on the resort's list: 4 of 4 on the map
 - pass: 0 shown runs rated by guess
-- pass: reachable from the base: 60 of 60 run pieces
+- pass: reachable from the base: 59 of 59 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
 - pass: 0 runs climb more than 12 m
-- **LOOK**: no mountain card made (Node.js v22.23.5): run node tools/mountain_cards.mjs pebble-creek
+- pass: audit: nothing flagged

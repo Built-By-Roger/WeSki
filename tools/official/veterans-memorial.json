@@ -1,0 +1,26 @@
+{
+ "source": "Veterans Memorial trail map 2024",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Access Road": 1,
+  "Chute": 2,
+  "Cliff Hanger": 2,
+  "Drake's Drop": 2,
+  "Hidden Rock": 1,
+  "Ian's Folly": 2,
+  "J Trail": 1,
+  "Lower Colby's": 2,
+  "Lower Race": 1,
+  "Lower Wilderness": 0,
+  "Old Flaghole": 0,
+  "Porcupine": 1,
+  "RIP Trail": 0,
+  "Upper Colby's": 2,
+  "Upper Race": 1,
+  "Upper Wilderness": 0,
+  "Vets Trail": 0,
+  "Wilderness Extension": 0,
+  "Woodpecker Alley": 0
+ },
+ "blue_black": []
+}

@@ -1,0 +1,25 @@
+{
+ "source": "Centre Vorlage trail map 2025 (skimap 45544)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Arcade": 1,
+  "Birch Valley": 1,
+  "Carnaval": 2,
+  "Chien Chaud": 2,
+  "Cote des Neiges": 1,
+  "Cream Puff": 1,
+  "Easy Rider": 0,
+  "Golden Trail": 1,
+  "Headwall": 3,
+  "La Chute": 2,
+  "La Pente Douce": 0,
+  "Look-Out": 1,
+  "Maple Lane": 1,
+  "North Slope": 1,
+  "Radar": 2,
+  "Snow Dance": 1,
+  "Sun Dance": 0,
+  "Upper Sun Dance": 1
+ },
+ "blue_black": []
+}
