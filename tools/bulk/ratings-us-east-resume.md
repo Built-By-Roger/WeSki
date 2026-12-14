@@ -235,3 +235,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - dry-hill: skipped, the only map is 604 px (2008), too small to read.
 
 - coffee-mill: 11 runs from the 2026 map, 0 differences; dry-hill skipped (604 px map). Next: quechee.
+
+- quechee: 12 runs from the 2025 map, 0 differences. Next: spruce-mountain-slope.
