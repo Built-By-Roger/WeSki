@@ -20,8 +20,12 @@ Order: 1 preview keeps features, 2 squares off the preview, 3 rating/fix branche
 - Lesson: push a map to R2 only after (or with) the PR that updates its test fixture, or main goes red.
 
 ## Next
-- After #484: tell the owner 1.2.0 is ready to publish (owner publishes). Then: priority list for the full hand check
-  (checklist table = done; rest by size/use), Whistler and Sunshine fixes, then ratings for unchecked mountains.
+- v1.2.0 ready on main; the OWNER publishes it (not us).
+- Ratings batches on branch claude/ratings-r1 (not merged yet; maps already live): 402 checked. Method and queue in
+  tools/bulk/ratings-R1.md there. USAGE: owner asked to stop burning the limit: fresh short session, one reader
+  agent per batch of 4, one shell call per batch, at most 2 batches per 5-hour window. Merge claude/ratings-r1
+  (index + official files) into main after a few batches.
+- Held: whistler-blackcomb, banff-sunshine-village, wolf-creek (see the notes).
 - Item 7: Gulmarg (claude/fix-gulmarg; needs hand links, skimap 1117), Shahdag, Nassfeld/Bad Kleinkirchheim/Planai.
 - Item 8: lookout-pass ratings (skimap 482, map 37853), then Serfaus-Fiss-Ladis, Serre-Chevalier, Les Sybelles,
   Le Grand Massif, Sierra Nevada; then the quality list.
