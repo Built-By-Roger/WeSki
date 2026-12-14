@@ -81,3 +81,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - grand-geneva: 15 runs from the 2024 map (small symbols). Left out: Timber (map double black vs my black reading), Top Notch (double), Weeping Willow, terrain park. Next: buena-vista.
 
 - buena-vista: 16 runs from the 2025 front and back maps, 0 differences. Unrated: Bear Track (park), Bunny Hill (tow). Next: thunder-ridge.
+
+- thunder-ridge: 13 runs from the 2026 map, 0 differences. Unrated: Fawn Meadow, Sissy Schuss, The Road. Next: mount-peter.
