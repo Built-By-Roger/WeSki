@@ -32,10 +32,13 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | kelly-canyon | 39235 | live: no change; Stoney Mountain Ridge read easier, kept |
 | arctic-valley | 29886 | live: 1 harder (Champagne); T-bar runs read easier, kept |
 | huff-hills | 31889 | live: no change |
+| les-sybelles | 49820 | live (colour scheme): 2 harder; Combe du Coin, Coq, Techette, Vachers read easier, kept |
+| serfaus-fiss-ladis | 47888 | live (colour scheme): 25 harder (mostly ski routes); 5 read easier, kept; 8 unnamed segments hidden |
 
 | pomerelle-mountain, snowy-range, horseshoe-valley, diamond-peak, pine-creek, willamette-pass, white-pine, whitecap-mountain, blacktail-mountain, sky-tavern, showdown, mont-ripley, boreal-mountain, mt-baldy, blue-knob | see official json | live: 13 runs harder; runs read easier kept |
 
 Held:
+- Europe: skimap.py find now searches Europe/Asia/Oceania; ratings_finish.py takes --colour. espace-diamant (46133 is a summer bike map), arosa-lenzerheide (50239: pistes numbered only), le-grand-massif (matched the wrong area), grandvalira, baqueira-beret, pra-loup-1600 (no skimap area).
 - mccauley-mountain (24063: Nordic map), mount-kato (30524: numbered runs, no names): reader got no names; bald-mountain only a 2010 map; porcupine-mountains no skimap area.
 - wolf-creek (45863): painted map, 55 of ~185 names without a readable symbol.
 - whitecap-mountain (23071): reader used the overview only; read the tiles again.

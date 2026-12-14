@@ -2,11 +2,12 @@ import json, re, subprocess, sys
 BAD = re.compile(r"summer|bike|uphill|hik|plan|propos|base area|lodge|rv |snowmobile|nordic|cross|parking|village|community|course|scramble|replacement|alignment|access|master|construction|lift line|rental|clubhouse", re.I)
 for rid in sys.argv[1:]:
     c = json.load(open(f"tools/resorts/{rid}.json"))
-    st = c.get("region", "").split(",")[0].strip()
+    parts = [x.strip() for x in c.get("region", "").split(",")]
+    st = parts[0]
     nm = c["name"]
     words = nm.replace("(", " ").split()
     area = None
-    for q in (" ".join(words[:2]), words[0]):
+    for q, st in [(q, s) for s in dict.fromkeys([parts[0], parts[-1]]) for q in (" ".join(words[:2]), words[0])]:
         out = subprocess.run([sys.executable, "tools/skimap.py", "find", st, q], capture_output=True, text=True).stdout.strip().splitlines()
         if out and re.match(r"^\d+ ", out[0]):
             area = out[0]; break
