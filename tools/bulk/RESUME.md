@@ -9,10 +9,10 @@ Order: 1 preview keeps features, 2 squares off the preview, 3 rating/fix branche
   #466 fourteen held mountains, #467 Alta – Snowbird.
 - Live R2 pushes: 23 NA maps + park-city, 14 fixed mountains, alta-snowbird (twice: with its last runs),
   arapahoe-basin (rebuilt: hike-backs).
-- Also merged: #470 maps out of git (only Jay Peak stays), #473 Alta last runs, #474 Forecast list one row per line.
-- Open: #471 Arapahoe Basin (failed only the route-speed timing test, 145 ms on a slow runner; job re-run),
-  #476 no install card in the apps (in mergepr), #478 costumes (68 items; costumes replace the rider's body and
-  head, back items rest on the back; label test-site; needs Zach's review), #480 riders tilt with the slope (#479).
+- Also merged: #470 maps out of git (only Jay Peak stays), #473 Alta last runs, #474 Forecast list one row per line,
+  #476 no install card in the apps, #471 Arapahoe Basin (after a re-run of a flaky route-speed timing test).
+- Open: #478 costumes (68 items; costumes replace the rider's body and
+  head, arms and legs in the costume's colours, back items rest on the back; owner's fix list of 2026-12-14 done; label test-site; needs Zach's review), #480 riders tilt with the slope (#479).
 - Costumes: no batch 3 planned; both briefs are in docs/costumes/. Offer one only if the owner asks.
 - Lesson: push a map to R2 only after (or with) the PR that updates its test fixture, or main goes red.
 
