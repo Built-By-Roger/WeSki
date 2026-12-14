@@ -41,3 +41,9 @@ sources still to look for: Skiinfo-style piste lists, resort piste reports, PDF 
 Blocked (2026-12-14): the resorts' own sites for the big French, Spanish and Andorran candidates (grandvalira.com checked)
 are not reachable from this session, and zillertal.intermaps.com is not either. Without a typed source the only route is
 reading the resort's trail map (skimap.org), which is slow. Asked the coordinator which to do.
+
+Hostnames that would give typed sources (refused by this session's network, not tested further): `www.grandvalira.com`
+(snow report / piste list) and `zillertal.intermaps.com` (Mayrhofen-Hippach, Zillertal Arena, Hochzillertal: the same
+Intermaps data as winter.intermaps.com). The French resorts' own sites were not tried (no host was guessed); the pages to
+look for are their snow report / piste list, then ask for that exact host. Owners approved trail-map reading (skimap.org)
+meanwhile; started with Espace Diamant, Grandvalira, Le Grand Massif.
