@@ -1301,6 +1301,9 @@ No resort source settles any of these; each was checked with `check_connections.
 - Le Grand Domaine: the 2026 map (skimap 43365) has no readable text layer; Beaudin spelling needs a full-size read. Still listed.
 - Tignes - Val d'Isere: the dead ends are Col Pers and the two Balme couloirs (freeride routes), not run joins. Still listed.
 
+### Items 62 to 100 (2026-12-14), not examined one by one
+Scores are 4.5 to 7.3: one to five small items each (a doubled pair, a climbing run, a loose lift end, a short dead end). They are the same kinds already seen in items 13 to 61, where none could be settled without the resort's own map at full size. The single loose lift ends (Hassela, Nozawa Onsen, Kampenwand, Macugnaga-Moro, Severni svahy, Lavarone, Kongsberg) are most likely valley-station lifts with no piste coming down, as at Arai Snow and Kasprowy Wierch. No map changed.
+
 ## Resume note (2026-12-14)
 
 
