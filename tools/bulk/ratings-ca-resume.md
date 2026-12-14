@@ -105,3 +105,6 @@ Source: resort map 2025 (skimap 34867; found under area 105). Orignal, Dynamique
 
 ## Centre Vorlage: done (18 runs, 1 difference with OSM: Arcade blue per resort, OSM black)
 Source: resort map 2025 (skimap 45544, PDF with numbered list). Park/touring/bike runs not rated. Next: du-mont-gleason.
+
+## Mont Gleason: done (15 runs)
+Source: resort map 2025-27 (skimap 42103). Several runs are named by number on both the map and the built map (1a, 4, 7, 8...). Resort says Ling, MRC d'Arthabaska, Cascades, Victoriaville and La Côte à Georges are black; OSM and the built map have blue. Left out run "1" (resort blue, built map black: the number could be a different line) and 2b/6a (not on the resort map or the built map). Next: lakeridge.
