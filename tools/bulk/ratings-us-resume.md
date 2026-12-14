@@ -27,6 +27,7 @@ See the branches above. Loveland: 2022 map read for legibility, 2025 cross-check
 - beaver-creek-arrowhead-mountain: DONE (150 rated; Latigo-Upper read easier than OSM, left `?`; Stone Creek chutes unrated; left_untraced Gallagher Glade).
 
 ## Next
+PAUSED by owner decision (all builders paused, work moved to the coordinator). Lookout Pass was read and checked (0 disagreements with OSM) but dropped unpushed: redo it first, it takes one pass (skimap area 482, map 37853).
 SCOPE (coordinator): I keep the WEST (Rockies and west, plus Alaska); lane B has everything east of the Rockies, so skip eastern mountains (e.g. greek-peak-mountain, tenney-mountain, mount-abram, nub-s-nob).
 Queue now (WEST only, no official file yet, by run count): lookout-pass, kelly-canyon, powderhorn, beaver-mountain, apache, cherry-peak, sipapu-and-summer, hoodoo, antelope-butte, nordic-valley-wolf-mountain, teton-pass, bluewood, then smaller western ones. (deer-mountain-village SD = east of the Rockies, lane B.)
 The older line below is out of date.
