@@ -1,0 +1,31 @@
+{
+ "source": "Christie Mountain trail map 2021",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Bear Paw": 0,
+  "Beast": 2,
+  "Beastly": 3,
+  "Bobcat": 1,
+  "Bunny Express": 0,
+  "Cats Tail": 0,
+  "Chipmunk": 0,
+  "Cottontail": 0,
+  "Coyote": 0,
+  "Coyote's Tail": 0,
+  "Eagle's Ridge": 1,
+  "Grizzly": 2,
+  "Lil' Logger": 0,
+  "Logger's Run": 0,
+  "Lynx": 2,
+  "Porky's Cliffs": 3,
+  "Rusty's Run": 1,
+  "Snowsnake": 0,
+  "Sugarbush": 1,
+  "Summit": 0,
+  "The Edge": 2,
+  "Timber Pup": 1,
+  "Whitetail": 1,
+  "Wildcat": 2
+ },
+ "blue_black": []
+}
