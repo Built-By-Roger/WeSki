@@ -5,3 +5,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Blue Mountain (PA): done (29 runs, 2025 paper map photo, skimap 44658, read from close crops; key has a double diamond, three doubles named: Razor's Edge, Challenge, Falls). Falls read as double from a small crop: check at the next rebuild. Lower Sidewinder kept black (the resort labels only Sidewinder, blue). Crossover is not on the built map. Not on the resort map: Central Park, Easy Out, Midway, Scoliogeddon, Shot 720 (parks or unlabeled). Next: alpine-valley-wisconsin, mt-holly-snowboard, brule.
 
 - Alpine Valley (WI): done (21 runs, 2022 map skimap 22909; legend gives colours; 0 differences from the built map). Next: mt-holly-snowboard, brule, buck-hill.
+
+- Mt. Holly: done (14 runs, 2025 map skimap 37626, legend colours; 0 differences from the built map). Next: brule, buck-hill, pine-knob-snowboard.
