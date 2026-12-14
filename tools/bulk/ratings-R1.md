@@ -87,6 +87,8 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | zuoz | 48479 | live (colour scheme): 2 harder (Buera, Spih) |
 | bjorli-skisenter | 22134 | live (colour scheme): 1 harder (piste 4) |
 | fjatervalen | 15897 | live (colour scheme): 2 harder (Ripan, Ornen); Pingvinen read easier, kept |
+| grovelfjall | 22433 | live (colour scheme): 1 harder (Sparven); Vardshusslingan read easier, kept |
+| isaberg-hestra | 46828 | live (colour scheme): 2 harder (Slalombacken, Lassebacken) |
 | stoten-i-salen | 46845 | live (colour scheme, names matched the map text): 4 harder; Solvägen read easier, kept |
 | les-sybelles | 49820 | live (colour scheme): 2 harder; Combe du Coin, Coq, Techette, Vachers read easier, kept |
 | serfaus-fiss-ladis | 47888 | live (colour scheme): 25 harder (mostly ski routes); 5 read easier, kept; 8 unnamed segments hidden |
@@ -94,6 +96,7 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | pomerelle-mountain, snowy-range, horseshoe-valley, diamond-peak, pine-creek, willamette-pass, white-pine, whitecap-mountain, blacktail-mountain, sky-tavern, showdown, mont-ripley, boreal-mountain, mt-baldy, blue-knob | see official json | live: 13 runs harder; runs read easier kept |
 
 Held:
+- grusch-danusa (no legend, colours by convention only), macugnaga-belvedere (lettered markers, no names), niederau-wildschonau (same lines-only map as juwel), las-araucarias, los-puquios, little-hill, niederalpl (other scheme, tiny or no names): not applied.
 - vassfjellet-skisenter, glungezer (numbered pistes, no name list), verena-2000, betelberg (shares the Adelboden-Lenk map), badger-pass and divisadero (other scheme): not applied.
 - le-chazelet (no piste names on the map), unterberg (numbers only), groer-arber-velky-javor, maple-ridge, peuramaa (tiny maps): not applied.
 - la-fouly (painting, lift names only), malbun (numbered pistes), saint-leger-les-melezes (map of Ax 3 Domaines), bergbahnen-werfenweng (map of another resort): not applied.
