@@ -54,6 +54,7 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | hintertuxer-gletscher | 47643 | live (colour scheme): 26 harder (glacier ski routes Gletscherzunge, Sonnenhang, Unterm Eisbruch read as routes) |
 | greolieres-les-neiges | 41046 | live (colour scheme): 1 harder (Le Loup) |
 | zieleniec | 47279 | live (colour scheme): 3 harder (G1, G3, G4 Prawa); lift Jodla hidden (OpenStreetMap: private) |
+| boi-taull | 30831 | live (colour scheme): 2 harder (Marmotes, Bassada); 6 itinerary routes read black, kept as routes |
 | stoten-i-salen | 46845 | live (colour scheme, names matched the map text): 4 harder; Solvägen read easier, kept |
 | les-sybelles | 49820 | live (colour scheme): 2 harder; Combe du Coin, Coq, Techette, Vachers read easier, kept |
 | serfaus-fiss-ladis | 47888 | live (colour scheme): 25 harder (mostly ski routes); 5 read easier, kept; 8 unnamed segments hidden |
@@ -61,6 +62,7 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | pomerelle-mountain, snowy-range, horseshoe-valley, diamond-peak, pine-creek, willamette-pass, white-pine, whitecap-mountain, blacktail-mountain, sky-tavern, showdown, mont-ripley, boreal-mountain, mt-baldy, blue-knob | see official json | live: 13 runs harder; runs read easier kept |
 
 Held:
+- artesina (34394: map is the Mondole legend, runs numbered differently), zauchensee-flachauwinkl (30063: whole Ski amade panorama, no names). Low-res or old maps skipped: ponte-di-legno-passo-tonale, romme-alpin, schlick-2000, st-johann-in-tirol, le-collet-d-allevard, espace-cambre-d-aze.
 - lachtal (41601: numbered markers only), hundfjallet (40141: map is Tandadalen), hirmentaz-les-haberes (49871: summer brochure), sonnenkopf (47167: 800 px map).
 - obertauern, hochkar, hafjell (pistes numbered, no name list), bjorkliden (plain topo map): not applied.
 - orcieres-merlette (49440) and areches-beaufort (48686): the ratings hid 5 and 3 unnamed segments, which broke lift connections (tests failed); map left unrated. juwel-alpbachtal-wildschonau (41547): lines only, no names; scuol-motta-naluns (42773): summer map; kittelfjall (18044): 943 px map. Rule for next time: when only the hidden unnamed segments fail the tests, keep those segments instead of dropping the whole mountain.
