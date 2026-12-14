@@ -133,3 +133,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - saskadena-six: 19 runs from the 2025 map (text colours). Left out: Mid Face (the map shows double diamonds), Back Scratcher, Pomfret Plunge, Bunny's Boulevard, The Glade (double). Next: labrador-mountain.
 
 - labrador-mountain: 21 runs from the 2023 map, 0 differences. Unrated: Badger Terrain Park, Green. Next: song-mountain.
+
+- song-mountain: 23 runs from the 2025 numbered map, all runs rated, 0 differences. Next: steeplechase-snowboard.
