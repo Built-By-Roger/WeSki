@@ -751,18 +751,25 @@
    "country": "US",
    "checked": "2026-12-13"
   },
-  "alta": {
-   "country": "US",
-   "phone": "385-449-8633",
-   "tel": "+13854498633",
-   "label": "Alta Ski Patrol",
-   "hours": "Winter only, 8 am to 4:30 pm",
-   "source": "https://www.alta.com/contact",
-   "checked": "2026-11-23"
-  },
   "alta-badia": {
    "country": "IT",
    "checked": "2026-11-24"
+  },
+  "alta-snowbird": {
+   "country": "US",
+   "phone": "801-933-2137",
+   "tel": "+18019332137",
+   "label": "Snowbird on-mountain emergencies (Snowbird side)",
+   "source": "https://www.snowbird.com/contact/",
+   "checked": "2026-11-23",
+   "more": [
+    {
+     "phone": "385-449-8633",
+     "tel": "+13854498633",
+     "label": "Alta Ski Patrol (Alta side; winter only, 8 am to 4:30 pm)"
+    }
+   ],
+   "note": "Alta and Snowbird are one map here. Alta numbers: https://www.alta.com/contact, checked 2026-11-23."
   },
   "altay-alps": {
    "country": "KZ",
@@ -5405,14 +5412,6 @@
   },
   "snowbasin": {
    "country": "US",
-   "checked": "2026-11-23"
-  },
-  "snowbird": {
-   "country": "US",
-   "phone": "801-933-2137",
-   "tel": "+18019332137",
-   "label": "Snowbird on-mountain emergencies",
-   "source": "https://www.snowbird.com/contact/",
    "checked": "2026-11-23"
   },
   "snowcruse-onze": {

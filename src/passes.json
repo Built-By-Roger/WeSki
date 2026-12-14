@@ -73,8 +73,8 @@
   ],
   "ikon": [
    "alpental",
-   "alta",
    "alta-badia",
+   "alta-snowbird",
    "alyeska",
    "arapahoe-basin",
    "aspen-highlands",
@@ -123,7 +123,6 @@
    "snow-summit",
    "snow-valley-mountain",
    "snowbasin",
-   "snowbird",
    "snowshoe",
    "solitude",
    "steamboat",
@@ -182,7 +181,7 @@
    "wisp"
   ],
   "mc": [
-   "alta",
+   "alta-snowbird",
    "aspen-highlands",
    "aspen-mountain",
    "aspen-snowmass",
@@ -201,7 +200,6 @@
    "panorama-mountain",
    "revelstoke-mountain",
    "snowbasin",
-   "snowbird",
    "sugar-bowl",
    "sugarloaf",
    "sun-peaks",
