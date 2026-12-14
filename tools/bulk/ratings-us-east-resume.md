@@ -163,3 +163,4 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - veterans-memorial: 19 runs from the 2024 map, 0 differences. Next: tyrol-basin-and-snowboard.
 
 - tyrol-basin-and-snowboard: 18 runs from the 2024 map, 0 differences. Next: huff-hills.
+- huff-hills: skipped, the only map is an aerial photo with hand-drawn coloured lines and no legend.
