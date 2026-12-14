@@ -84,5 +84,8 @@
  ],
  "left_untraced": [
   "Ore Cart"
- ]
+ ],
+ "hide": {
+  "Hollywood": "Not on the resort's trail map; OpenStreetMap draws it over the same line as Macho Bowl, which the map does list"
+ }
 }
