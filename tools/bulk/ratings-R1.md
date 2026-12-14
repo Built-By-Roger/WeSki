@@ -80,6 +80,10 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | camurac | 49437 | live (colour scheme): no change |
 | confin-san-bernardino | 37166 | live (colour scheme, matched by number through the legend): no change |
 | feuerkogel | 41529 | live (colour scheme): no change |
+| gstaad-saanen-rougemont | 48760 | live (colour scheme): no change |
+| hochwang | 47390 | live (colour scheme): no change |
+| lemelette | 34535 | live (colour scheme): no change |
+| sorenberg | 50119 | live (colour scheme): no change |
 | stoten-i-salen | 46845 | live (colour scheme, names matched the map text): 4 harder; Solvägen read easier, kept |
 | les-sybelles | 49820 | live (colour scheme): 2 harder; Combe du Coin, Coq, Techette, Vachers read easier, kept |
 | serfaus-fiss-ladis | 47888 | live (colour scheme): 25 harder (mostly ski routes); 5 read easier, kept; 8 unnamed segments hidden |
@@ -87,6 +91,7 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | pomerelle-mountain, snowy-range, horseshoe-valley, diamond-peak, pine-creek, willamette-pass, white-pine, whitecap-mountain, blacktail-mountain, sky-tavern, showdown, mont-ripley, boreal-mountain, mt-baldy, blue-knob | see official json | live: 13 runs harder; runs read easier kept |
 
 Held:
+- le-chazelet (no piste names on the map), unterberg (numbers only), groer-arber-velky-javor, maple-ridge, peuramaa (tiny maps): not applied.
 - la-fouly (painting, lift names only), malbun (numbered pistes), saint-leger-les-melezes (map of Ax 3 Domaines), bergbahnen-werfenweng (map of another resort): not applied.
 - fanningberg, mont-orignal (numbered pistes, no name list), saariselka-laskuttelukeskus-sport-saaris (map of another resort), loup-loup-bowl (summer trail map), geilo-viken, hiihtokeskus-ukkohalla, sainte-anne-la-condamine, snowland (tiny maps): not applied.
 - svanstein (sheet names are bare numbers, no legend), weinebene (no names or legend), saint-bruno, tahko, agnasbacken, ascou (tiny maps): not applied.
