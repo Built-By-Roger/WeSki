@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
-import { FUN_PARTS, pieceGeometry, funHides, ownHead } from '../src/costumes.js';
+import { FUN_PARTS, pieceGeometry, funHides, ownHead, suitLimbs } from '../src/costumes.js';
 import { OUTFITS, TOPPERS, EYES, BACKS, parseLook, lookString, lookColors } from '../src/look.js';
 import { makeAvatar } from '../src/models.js';
 
@@ -54,5 +54,17 @@ describe('a costume is its own body (#477)', () => {
   });
   it('only the French fries and the cocoa mug show the rider’s face', () => {
     expect(OUTFITS.slice(1).map(([k]) => k).filter((k) => !ownHead(k))).toEqual(['fries', 'cocoa']);
+  });
+  it('a costume is a complete body: arms and legs in its colours, no jacket sleeves or trousers', () => {
+    const jacket = new THREE.Color('#0a84ff');
+    for (let i = 1; i < OUTFITS.length; i++) {
+      const key = OUTFITS[i][0];
+      expect(suitLimbs(key), key).toHaveLength(2);
+      // the right arm is only sleeve, glove, pole and the costume's own arm pieces: never the jacket colour
+      const av = makeAvatar('boy-ski~o' + i.toString(36), '#0a84ff');
+      expect(hasColour(av.userData.arm.children[0], jacket), key).toBe(false);
+    }
+    // the banana has nothing else in the jacket colour, so none of it may show anywhere
+    expect(hasColour(makeAvatar('boy-ski~o1', '#0a84ff').userData.body, jacket)).toBe(false);
   });
 });

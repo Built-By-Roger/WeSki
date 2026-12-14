@@ -24,6 +24,13 @@ export const FUN_PARTS = {
     ["o",[32,30,13,14],[0,13,179],[0,21,187],"f8cc18"],
     ["o",[13,14,10,11],[0,21,187],[0,29,195],"93a438"],
     ["o",[10,11,12,12],[0,29,195],[0,32,198],"704326"],
+    ["s",[31,26,18],[0,3,83],null,"efb51a"],
+    ["s",[53,41,29],[0,-6,101],null,"ffdb22"],
+    ["s",[56,44,31],[0,-5,126],null,"ffdb22"],
+    ["s",[49,46,32],[0,3,148],null,"ffdb22"],
+    ["s",[47,43,30],[0,7,165],null,"ffdb22"],
+    ["s",[32,30,21],[0,13,179],null,"ffdb22"],
+    ["s",[13,14,9],[0,21,187],null,"f8cc18"],
     ["b",[14,18,15],[-28,1,123],[-40],"J","R"],
     ["b",[14,17,43],[-37,14,110],[-40],"J","R"],
     ["b",[14,18,15],[28,1,117],[-40],"J","L"],
@@ -960,6 +967,21 @@ const OPEN_FACE = { fries: ['hair', 'head', 'pack', 'torso'], cocoa: ['pack', 't
 /** Does a costume have a head of its own (a piece over the middle of the rider's head)? Then the rider's head and neck
  *  go, so nothing of them pokes through; only the goggles stay, on the costume's face. */
 export const ownHead = (key) => !!FUN_PARTS[key] && !OPEN_FACE[key];
+
+/**
+ * A costume is a complete body: the rider's arms and legs (and the costume's own sleeves) take its colours, [arms, legs],
+ * instead of the jacket and trousers. Gloves and boots stay. Pieces in the jacket colour that are not sleeves (a scarf)
+ * keep it, so friends in the same costume can still tell each other apart.
+ */
+const LIMBS = {
+  banana: ['ffdb22', 'e9c01c'], penguin: ['202733', '202733'], dino: ['2cb469', '2cb469'], duck: ['ffdb22', 'ff9021'],
+  alien: ['94eb76', '94eb76'], pizza: ['e99730', 'e99730'], yeti: ['dfeaf4', 'dfeaf4'], polarbear: ['eff6ff', 'eff6ff'],
+  snowman: ['eff6ff', 'eff6ff'], fries: ['f04150', 'f04150'], gingerbread: ['be6e35', 'be6e35'], cocoa: ['c82d42', 'c82d42'],
+  shark: ['899db4', '899db4'], narwhal: ['a1d0e1', 'a1d0e1'], reindeer: ['96512d', '96512d'], hotdog: ['f4ae4f', 'f4ae4f'],
+  taco: ['ffd342', 'ffd342'], robot: ['899db4', 'adbed5'], astronaut: ['fafcff', 'fafcff'], bee: ['202733', '202733'],
+  octopus: ['9e55e7', '9e55e7'], pineapple: ['ffba1c', 'ffba1c'],
+};
+export const suitLimbs = (key) => LIMBS[key] || null;
 
 /** Back items tied to the regular backpack in the concept art: the pack stays on under them. */
 const PACK_MOUNT = new Set(['balloon', 'umbrella', 'kite']);
