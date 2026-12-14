@@ -58,3 +58,7 @@ Grandvalira (hand-read, preview only): skimap 46741 (English edition) has a text
 113 runs rated, 159 matched; Fis black, Isard, Pala Nova and Pardal red now follow the map. Jardi Grau Roig is a beginners
 area label, left unrated. Next: le-grand-massif (skimap 805: only summer bike maps listed, look for a winter one), les-sybelles,
 baqueira-beret, sierra-nevada, serfaus-fiss-ladis, serre-chevalier.
+
+Baqueira-Beret (hand-read, preview only): skimap 49637 (2026-27, a JPEG). 98 runs rated; Barlongueta (ski route), Dera Reina 2,
+Lebre (blue), Orqueta 1, Ta Argulls (red) now follow the map. Next: serfaus-fiss-ladis (skimap 4544), serre-chevalier (692),
+les-sybelles (765), le-grand-massif (805, only summer maps seen), sierra-nevada.
