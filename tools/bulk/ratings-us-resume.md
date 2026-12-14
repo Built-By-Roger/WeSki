@@ -13,10 +13,13 @@ See the branches above. Loveland: 2022 map read for legibility, 2025 cross-check
 - kirkwood-mountain: DONE (the skimap list's first map 43196 is the summer bike map; used winter map 38415).
 - three-summits (The Summit at Snoqualmie, skimap 194): DONE (West/Central/East maps only: Alpental is its own mountain with its own rating file, so its names stay out of three-summits' notes, otherwise the build widens the area; East Peak unrated; names without symbols unrated).
 - mount-rose-tahoe: DONE (low-resolution map: the 8 Chutes read single first, a zoom showed double; 14 names unrated; other single/double calls from this map were not individually zoomed).
+- mount-bohemia: DONE (no legends on its maps; read 1/2/3 diamonds by eye; agreed with OpenStreetMap on 138 of 143; 4 runs read easier than OSM left unrated; 24 rated names not on our map left_untraced).
 - wolf-creek: reader left 67 of 175 names without rating symbols (not counted as checked).
 - snowbasin: skimap lists only summer maps. big-bear: only 17 runs on our map. buttermilk: resort feed empty.
 
 ## Next
+Queue now (US, no official file yet, by run count, after the ones skipped above): lost-trail, white-pass, black-mountain (NH), cooper, montana-snowbowl, red-lodge-mountain, greek-peak-mountain, tenney-mountain, pebble-creek, sunrise-park, mount-abram, ... (182 left in all).
+The older line below is out of date.
 then the rest of the US list biggest first.
 
 ## Method
