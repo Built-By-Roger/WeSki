@@ -108,3 +108,6 @@ Source: resort map 2025 (skimap 45544, PDF with numbered list). Park/touring/bik
 
 ## Mont Gleason: done (15 runs)
 Source: resort map 2025-27 (skimap 42103). Several runs are named by number on both the map and the built map (1a, 4, 7, 8...). Resort says Ling, MRC d'Arthabaska, Cascades, Victoriaville and La Côte à Georges are black; OSM and the built map have blue. Left out run "1" (resort blue, built map black: the number could be a different line) and 2b/6a (not on the resort map or the built map). Next: lakeridge.
+
+## Lakeridge: done (17 runs, 1 difference with OSM: Upper Chute blue per resort, OSM black)
+Source: resort map 2025 (skimap 36853). Mogul Alley and Rieky's Run have the double-diamond icon. Park/tube runs not rated. Next: madawaska-mountain.
