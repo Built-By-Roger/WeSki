@@ -172,3 +172,5 @@ The resort maps on skimap (2023, 2025) mark runs with numbers only (1, 2, 3 ... 
 - Sir Sam's: done (9 runs, Oct 2022 map skimap 25467). Official file only. Differences from the built map: Birdwatcher (resort black, map blue), Cross Track and Lower's Lane (resort blue, map black). Left out: Dingle Ridge Run (label on the map is cut off), Overpass (not on the map). Next: sunridge, mont-rigaud, winsport, long-lake, de-du-mont-bellevue.
 
 - Sunridge: done (10 runs, 2026-27 map skimap 49219, legend lists colours; 0 differences from the built map). Official file only. Prairie Chicken and Whitetail are not on the resort map (existence question for the owner or next rebuild). Next: mont-rigaud, winsport-canada-olympic-park, long-lake, de-du-mont-bellevue.
+
+- Mont Rigaud: done (7 runs, winter 2026/27 map skimap 43628, numbered legend; 0 differences from the built map). Official file only. The resort also shows Nestlé, Siffleux, Écureuil, Urubu, Pic Bois and learning-zone runs that are not named in the built map. Next: winsport-canada-olympic-park, long-lake, de-du-mont-bellevue.
