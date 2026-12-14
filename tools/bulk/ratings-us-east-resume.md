@@ -149,3 +149,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - royal-mountain: 20 runs from the 2025 map (3 glades now double black); Merchant Glades unrated. Next: laurel-mountain.
 
 - laurel-mountain: 18 runs from the 2024 map, 0 differences. Next: hatley-pointe.
+
+- hatley-pointe: 19 runs from the 2025/26 map (Flame Out, The Bowl double; Lower Viewfinder, Midway blue); Beginners area unrated. Next: porcupine-mountains.
