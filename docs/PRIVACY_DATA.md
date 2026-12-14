@@ -301,10 +301,17 @@ The group code is the only key to a group (#223, 2026-11-30):
   wiped with the room): the right key comes back as the same member, any other phone gets a number of its own. The phone sends it back when it
   reconnects; a phone without the right key joins as a new member, and its old entry stays, offline, until it counts as
   away (3 hours). The creator's role stays with the creator's key: a creator whose phone lost it comes back as an
-  ordinary member, nobody else gets the role, and the group ends by itself as usual. A connection sees the group only after joining, one that does not join
+  ordinary member, nobody else gets the role, and the group ends by itself as usual. A creator who leaves passes the role
+  to another member and has it again on coming back with their key: the room keeps the creator's member number for that
+  (`creator`, since 2026-12-13, #451; never sent to phones, wiped with the room), and their number and key stay in `left`
+  however many leave after them. A connection sees the group only after joining, one that does not join
   within 10 seconds is closed, and a group holds at most 40 connections (when full, the oldest connection that has not
   joined is closed). Coming back as a member always takes its key: an app that sends no key can join a group,
   but is told to update when it reconnects. After updating it comes back as a new member, with a key.
+- Leaving without signal (2026-12-13, #450): beside the key, the phone keeps the time its member joined, and after leaving
+  the time it left until the group has confirmed it. Until then the app tells the group again every 15 seconds while it is
+  open (a message with the member number, key and time joined; it does not join). The time left is deleted once the group
+  has confirmed it, when the person comes back to the group, or after 3 hours; all of it goes when the group no longer exists.
 - Member reports: each member can report up to 20 people in a group. A group emails at most 20 reports a day one by
   one; later reports that day are kept in the group's room (the same content as the email, at most 200, then only a
   count) and emailed together at the next midnight UTC or when the group ends, whichever is first. They are deleted

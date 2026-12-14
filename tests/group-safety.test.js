@@ -245,6 +245,63 @@ describe('member numbers', () => {
   });
 });
 
+describe('a creator who comes back (#451)', () => {
+  const join = (room, id, key = '', now = 1) => applyMessage(room, null, { t: 'hello', id, name: 'Sam', key }, now);
+  const say = (room, id, t, now = 5, more = {}) => applyMessage(room, id, { t, ...more }, now);
+  /** A group whose creator left, so that member001 has the role. */
+  const left = (change = () => {}) => {
+    const room = newRoom('ABCDEF', 0), { key } = join(room, 'owner0001');
+    change(room);
+    join(room, 'member001'); join(room, 'member002');
+    say(room, 'owner0001', 'leave', 2);
+    expect(room.owner).toBe('member001');
+    return { room, key };
+  };
+
+  it('has the role again, and the member it had passed to does not', () => {
+    const { room, key } = left();
+    expect(join(room, 'owner0001', key, 3).join).toBe('owner0001');
+    expect(publicState(room, new Set(), 3, 'member001').owner).toBe('owner0001');
+    for (const t of ['close', 'remove']) expect(say(room, 'member001', t, 4, { id: 'member002' }).error, t).toBe('not_owner');
+    expect(say(room, 'owner0001', 'remove', 4, { id: 'member002' }).kick).toBe('member002');
+    say(room, 'owner0001', 'leave');                                               // and so every time
+    expect(room.owner).toBe('member001');
+    join(room, 'owner0001', key, 6);
+    expect(room.owner).toBe('owner0001');
+  });
+
+  it('is someone new without the right key, also after many others left', () => {
+    const { room, key } = left();
+    for (let i = 100; i < 205; i++) { join(room, `member${i}`); say(room, `member${i}`, 'leave'); }
+    const other = join(room, 'owner0001', 'guess', 6);
+    expect(other.join).not.toBe('owner0001');
+    join(room, other.join, other.key, 7);
+    join(room, 'member002', room.members.member002.key, 7);
+    expect(room.owner).toBe('member001');
+    expect(join(room, 'owner0001', key, 8).join).toBe('owner0001');
+    expect(room.owner).toBe('owner0001');
+  });
+
+  it('stays out when the member with the role took them out, and the role stays there', () => {
+    const { room } = left(), back = join(room, 'owner0001', '', 3);                // their key was lost: a number of their own
+    expect(say(room, 'member001', 'remove', 4, { id: back.join }).kick).toBe(back.join);
+    expect(join(room, back.join, back.key, 5).error).toBe('removed');
+    expect(room.owner).toBe('member001');
+  });
+
+  it('in a group from before this was recorded, the role stays with whom it passed to', () => {
+    const { room, key } = left((r) => { delete r.creator; });
+    join(room, 'owner0001', key, 3);
+    expect(room.owner).toBe('member001');
+    expect(say(room, 'member001', 'remove', 4, { id: 'owner0001' }).kick).toBe('owner0001');
+    expect(join(room, 'owner0001', key, 5).error).toBe('removed');
+    const { key: theirs } = room.members.member001;                                // nobody is taken for the creator instead
+    say(room, 'member001', 'leave', 6);
+    join(room, 'member001', theirs, 7);
+    expect(room.owner).toBe('member002');
+  });
+});
+
 describe('what counts as activity', () => {
   const LATE = PINGS_KEEP_MS + 1000;
   /** Is the group kept going by this message, long after the last thing someone did? */
