@@ -40,6 +40,7 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | lindvallen | 40139 | live (colour scheme): 2 harder; Funride read blue though its legend marker is green |
 | rauland-skisenter-2 | 48111 | live (colour scheme): 5 harder; Kattepina read easier, kept; 1 unnamed segment hidden |
 | oppdal-skisenter | 49630 | live (colour scheme): no change; Elvekanten read easier, kept |
+| auron | 49435 | live (colour scheme): 2 harder (Vallons, La Croix); Colombier read easier, kept |
 | stoten-i-salen | 46845 | live (colour scheme, names matched the map text): 4 harder; Solvägen read easier, kept |
 | les-sybelles | 49820 | live (colour scheme): 2 harder; Combe du Coin, Coq, Techette, Vachers read easier, kept |
 | serfaus-fiss-ladis | 47888 | live (colour scheme): 25 harder (mostly ski routes); 5 read easier, kept; 8 unnamed segments hidden |
@@ -47,6 +48,7 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | pomerelle-mountain, snowy-range, horseshoe-valley, diamond-peak, pine-creek, willamette-pass, white-pine, whitecap-mountain, blacktail-mountain, sky-tavern, showdown, mont-ripley, boreal-mountain, mt-baldy, blue-knob | see official json | live: 13 runs harder; runs read easier kept |
 
 Held:
+- wildkogel (41569) and bad-kleinkirchheim (28952): pistes numbered or uncoloured, nothing readable. turracher-hohe (47499): 1079 px map matched by numbers, too small to trust.
 - yllas-akaslompolo (48264): numbered runs, no name legend.
 - idre-fjall (49651): ratings applied hid 5 unnamed segments and broke lift links (Askeliften tops unreachable), tests failed; map restored to the unrated build and pushed back. Rating file kept out; retry with the unnamed segments kept.
 - kvitfjell (49829): numbered markers only.
