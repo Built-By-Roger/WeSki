@@ -14,7 +14,7 @@ vi.mock('../tools/preview/.build/manifest.js', () => ({ FILES: { '/index.html': 
 const preview = await import('../tools/preview/worker.js');
 const { markPage, ownRoute, testEnv } = await import('../tools/preview/testsite.js');
 
-const jsonc = (f) => JSON.parse(readFileSync(f, 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/,(\s*[}\]])/g, '$1'));
+const jsonc = (f) => JSON.parse(readFileSync(f, 'utf8').replace(/(^|\s)\/\/.*$/gm, '').replace(/,(\s*[}\]])/g, '$1'));
 const site = jsonc('tools/preview/wrangler.jsonc'), live = jsonc('wrangler.assets.jsonc');
 const ORIGIN = 'https://preview.test';
 
