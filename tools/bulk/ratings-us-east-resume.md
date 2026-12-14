@@ -141,3 +141,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - lost-valley: 20 runs from the 2024 map, 0 differences. Unrated: Cub Carpet, Skunk. Next: holiday-mountain-new-york.
 
 - holiday-mountain-new-york: 20 runs from the 2026-27 map; Turkey Trot left out (map harder). Next: black-river-basin.
+
+- black-river-basin: only 4 runs (Log Jam, Lower Spillway, River Drive, Whitesides Crossing); most built names differ from the resort map, Upper Spillway left out (map harder). Next: treetops-sylvan.
