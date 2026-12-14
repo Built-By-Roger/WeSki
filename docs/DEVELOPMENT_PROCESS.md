@@ -95,6 +95,11 @@ and Publish merges it. Changes to the Studio's own code still go through the nor
 Since 2026-12-13 (#426, #433) the live site changes only when an owner publishes a release. Either owner may do it, without
 waiting for the other. A session may prepare one, but publishes only when an owner asks for that release.
 
+The issue "Waiting for release" lists what is merged and not live yet, and mentions both owners at most once a week while
+something has waited over 7 days (#454, `tools/waiting_release.mjs`). It goes by the newest published release: it does not
+notice a failed Deploy or a return to an earlier release. An urgent fix released from its own branch leaves the list once
+its pull request is merged, so anything else added to that pull request after the release is not listed.
+
 **Before:** Actions → Deploy: the newest run on `main` is green. Then look at the test site: it shows what will go live.
 
 **On GitHub's website** (about 3 minutes):
