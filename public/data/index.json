@@ -20702,6 +20702,28 @@
   ]
  },
  {
+  "id": "roccaraso-rivisondoli",
+  "name": "Roccaraso - Rivisondoli",
+  "region": "L'Aquila, Italy",
+  "tz": "Europe/Rome",
+  "lat": 41.8179,
+  "lon": 14.01269,
+  "baseLat": 41.85322,
+  "baseLon": 14.02606,
+  "top": 2138,
+  "base": 1300,
+  "trails": 55,
+  "lifts": 30,
+  "zones": false,
+  "bytes": 920327,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5936,
+   5894
+  ]
+ },
+ {
   "id": "romme-alpin",
   "name": "Romme Alpin",
   "region": "Dalarna, Sweden",
