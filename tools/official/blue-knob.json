@@ -1,0 +1,50 @@
+{
+ "source": "Blue Knob trail map (skimap.org, the resort's own map)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Beginner's Area": 0,
+  "Burma": 1,
+  "D Trail": 3,
+  "Deer Run": 1,
+  "East Wall Glades": 3,
+  "East Wall Traverse": 2,
+  "Edgeset": 2,
+  "Extrovert": 3,
+  "Forever Glades": 1,
+  "Jack Rabbit": 1,
+  "Knee Bend": 0,
+  "Lower Expressway": 1,
+  "Lower Extrovert": 3,
+  "Lower High Hopes": 2,
+  "Lower Mambo Alley": 0,
+  "Lower Route 66": 3,
+  "Lower Shortway": 3,
+  "Ritchey's Run": 1,
+  "Road": 1,
+  "Run Out": 0,
+  "Short Cut": 3,
+  "Shortway": 1,
+  "Skyline Glades": 1,
+  "Snow Drop": 0,
+  "Stembogan": 2,
+  "Stembogan Bowl": 2,
+  "Stembogan Field": 2,
+  "Stembogan Trail": 2,
+  "The Ditch Glades": 2,
+  "Triple Glades": 1,
+  "Upper Expressway": 1,
+  "Upper Extrovert": 3,
+  "Upper High Hopes": 1,
+  "Upper Mambo Alley": 0,
+  "Upper Route 66": 1,
+  "Upper Shortway": 1
+ },
+ "blue_black": [
+  "Forever Glades",
+  "Skyline Glades",
+  "Triple Glades"
+ ],
+ "not_runs": {
+  "Terrain Park": "terrain park"
+ }
+}

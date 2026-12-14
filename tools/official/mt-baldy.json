@@ -1,0 +1,48 @@
+{
+ "source": "Mt. Baldy trail map (skimap.org, the resort's own map)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Andy's Alley": 2,
+  "Beginner's Gulch": 0,
+  "Bentley's Dream": 3,
+  "Bifurcate": 1,
+  "Bonanza": 1,
+  "Chappie's Chutes": 3,
+  "Easy Road": 0,
+  "Emile's Bowl": 2,
+  "Goldridge": 2,
+  "Herb's Hollow": 2,
+  "Holumac": 3,
+  "Morgan's Grove": 3,
+  "Mullin's Mile": 0,
+  "Nightmare": 3,
+  "Robin's Run": 1,
+  "Roller Coaster": 1,
+  "Rollercoaster": 1,
+  "Shortcut": 1,
+  "Snowball Point": 0,
+  "South Bowl": 3,
+  "South Bowl Chutes": 3,
+  "Southtrees": 3,
+  "Spring Ridge": 1,
+  "Sugarpine": 2,
+  "The Tube": 2,
+  "Toilet Bowl": 1,
+  "Tortilla Flats": 2,
+  "Turkey Shoot": 1,
+  "Windslab": 3
+ },
+ "blue_black": [
+  "Robin's Run",
+  "Shortcut"
+ ],
+ "not_runs": {
+  "Catalina Vista Park": "terrain park"
+ },
+ "lifts": [
+  "Chair 1",
+  "Chair 2",
+  "Chair 3",
+  "Chair 4"
+ ]
+}
