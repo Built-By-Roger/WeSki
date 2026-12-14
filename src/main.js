@@ -18,6 +18,7 @@ import { esc, hexColor, groupCode } from './safetext.js';
 import { avatarSvg } from './riderpic.js';
 import { stepColor, stepLevel, overWarning } from './routesteps.js';
 import { pocketOffered, removePocket } from './pocket.js';
+import { inPhoneApp } from './platform.js';
 import { ticksDue } from './ticks.js';
 import { closeDay } from './dayend.js';
 import { reopened } from './resume.js';
@@ -1877,6 +1878,7 @@ document.addEventListener('pointerdown', () => { if (S.voice) speaker.unlock(); 
  *  the phone awake so tracking, GPS and voice keep going in a pocket. Press and hold for 1.5 s to unlock. True on the
  *  website, false in the store apps, which keep tracking with the phone locked (so their screen-on notes are left out). */
 const POCKET = pocketOffered();
+const IN_APP = inPhoneApp(); // the phone apps are installed already: no install help (#475)
 function setPocket(on) {
   const el = $('#pocket');
   if (!el) return;
@@ -2543,7 +2545,7 @@ function sheetMore() {
     <div class="card"><button class="row-link" data-act="open-sheet" data-s="advanced">${ICON.gear}<div class="grow">Appearance &amp; advanced<small>${TEST_TOOLS ? 'Dark or light, units, frame rate, simulated location' : 'Dark or light, units, frame rate'}</small></div><span class="chev">›</span></button></div>
     <div class="card"><button class="row-link" data-act="open-sheet" data-s="privacy">${ICON.lock}<div class="grow">Privacy &amp; map help<small>${prefs.get('contrib', null) ? 'Helping improve the maps' : 'Help improve the maps, report a mistake'}</small></div><span class="chev">›</span></button></div>
     <button class="btn outline" data-act="change-resort">${ICON.mtn}Change mountain</button>
-    <div class="card"><h4>Install SkiWithMe</h4><div class="icon-row">${ICON.share}<div class="txt">In Safari tap Share → Add to Home Screen. Open SkiWithMe from the icon for full screen and offline use.</div></div></div>
+    ${IN_APP ? '' : `<div class="card"><h4>Install SkiWithMe</h4><div class="icon-row">${ICON.share}<div class="txt">In Safari tap Share → Add to Home Screen. Open SkiWithMe from the icon for full screen and offline use.</div></div></div>`}
     <div class="card"><h4>Map credits</h4><div class="icon-row">${ICON.layers}<div class="txt">Terrain: ${esc(src.terrain)}.<br>Trails, lifts, buildings, places: ${esc(src.map)}.${src.zones ? `<br>Zones: ${esc(src.zones)}.` : ''}<br><a href="/legal/credits" target="_blank" rel="noopener noreferrer">All credits and licences</a></div></div></div>
     <div class="card"><div class="icon-row">${ICON.shield}<div class="txt">Not an official ${esc(S.place.name)} product. Closures are user-marked, not a live resort feed. Follow mountain signs, ropes and ski patrol.</div></div></div>`];
 }
