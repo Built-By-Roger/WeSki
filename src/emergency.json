@@ -855,6 +855,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "aramon-cerler": {
+   "country": "ES",
+   "checked": "2026-12-13"
+  },
   "arapahoe-basin": {
    "country": "US",
    "checked": "2026-11-24"
@@ -1499,6 +1503,10 @@
    "country": "US",
    "checked": "2026-12-13"
   },
+  "campiglio-dolomiti-di-brenta": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "camurac": {
    "country": "FR",
    "checked": "2026-12-13"
@@ -1971,6 +1979,10 @@
   },
   "embergeralm": {
    "country": "AT",
+   "checked": "2026-12-13"
+  },
+  "engelberg-titlis": {
+   "country": "CH",
    "checked": "2026-12-13"
   },
   "engstingen": {
@@ -2586,7 +2598,7 @@
    "country": "DE",
    "checked": "2026-12-13"
   },
-  "hochoetz": {
+  "hochoetz-kuhtai": {
    "country": "AT",
    "checked": "2026-12-13"
   },
@@ -3993,6 +4005,10 @@
    "country": "RO",
    "checked": "2026-12-13"
   },
+  "murren-schilthorn": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "myoko-suginohara": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -4271,6 +4287,10 @@
    "source": "https://skimap.org/skimaps/view/45703",
    "checked": "2026-11-23"
   },
+  "pal-arinsal": {
+   "country": "AD",
+   "checked": "2026-12-13"
+  },
   "palcall-tsumagoi-hotel": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -4430,6 +4450,10 @@
    "country": "JP",
    "checked": "2026-12-13"
   },
+  "pitztaler-gletscher": {
+   "country": "AT",
+   "checked": "2026-12-13"
+  },
   "pizol": {
    "country": "CH",
    "note": "The resort asks guests to alert its slope rescue through the free EchoSOS app.",
@@ -4517,6 +4541,10 @@
   },
   "powderhorn": {
    "country": "US",
+   "checked": "2026-12-13"
+  },
+  "pra-loup-1600": {
+   "country": "FR",
    "checked": "2026-12-13"
   },
   "prali": {
@@ -4795,6 +4823,10 @@
    "country": "FR",
    "checked": "2026-12-13"
   },
+  "roccaraso-rivisondoli": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
   "romme-alpin": {
    "country": "SE",
    "checked": "2026-12-13"
@@ -4934,6 +4966,10 @@
   },
   "san-bernadino-pian-cales": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "san-martino-di-castrozza-passo-rolle": {
+   "country": "IT",
    "checked": "2026-12-13"
   },
   "san-vigilio": {
@@ -5481,6 +5517,10 @@
    "country": "AT",
    "checked": "2026-12-13"
   },
+  "sorenberg": {
+   "country": "CH",
+   "checked": "2026-12-13"
+  },
   "sorochany": {
    "country": "RU",
    "checked": "2026-12-13"
@@ -5569,6 +5609,10 @@
   "stevens-pass": {
    "country": "US",
    "checked": "2026-11-23"
+  },
+  "stoos": {
+   "country": "CH",
+   "checked": "2026-12-13"
   },
   "storklinten": {
    "country": "SE",
@@ -5849,6 +5893,10 @@
   "the-mountain-top-at-grand-geneva-spa": {
    "country": "US",
    "checked": "2026-12-13"
+  },
+  "the-remarkables": {
+   "country": "NZ",
+   "checked": "2026-12-14"
   },
   "thollon-les-memises": {
    "country": "FR",
@@ -6439,6 +6487,10 @@
   },
   "zuoz": {
    "country": "CH",
+   "checked": "2026-12-13"
+  },
+  "san-pellegrino-falcade": {
+   "country": "IT",
    "checked": "2026-12-13"
   }
  }

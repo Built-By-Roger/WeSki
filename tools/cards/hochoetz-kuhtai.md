@@ -13,7 +13,5 @@ Built 2026-12-13 by tools/pipeline.py. Terrain: copernicus.
 - info: 2 joins made automatically (look at the longest ones on the map)  
   Ochsengarten bottom ski 209 m; Sonnenlift (top) ski 114 m
 - info: audit: no rating: 1, stub: 4
-- info: lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Acherkogel Sektion II, Acherkogelbahn, Balbach, Balbach Wiesenlift, Brunnenkopf, Kühtaile, Mohrenkopf, Ochsengartenbahn, Weselelift, Wetterkreuzbahn, WidiLift, Zirbenlift, Ötzilift
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
 - pass: 0 runs climb more than 12 m
-- **LOOK**: no mountain card made (Node.js v22.23.5): run node tools/mountain_cards.mjs hochoetz-kuhtai

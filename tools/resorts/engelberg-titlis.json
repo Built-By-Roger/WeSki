@@ -20,21 +20,13 @@
   105068746,
   105068763,
   105068765,
-  255455136,
-  305675264,
   330855836,
-  333299932,
-  333299933,
   719574404,
   719574405,
   968150754,
   969609557,
-  969807654,
   1079129619,
-  1365215913,
   1387051174,
-  1507486394,
-  1507486395,
   1528211013
  ],
  "osm_bbox": [
@@ -50,7 +42,7 @@
   "id": "97e9df8fc8d999cf9e62628866e49af00598fba0",
   "cc": "CH",
   "runs": 96,
-  "lifts": 30,
+  "lifts": 22,
   "rated": 0.927,
   "skimap": "1005",
   "web": "https://www.engelberg.ch/"
@@ -64,12 +56,37 @@
   "Luftseilbahn Gerschnialp-Trübsee"
  ],
  "isolated_lifts": [
-  "Kinderskilift \"Snowtubing\"",
-  "Titlis Connect"
+  "Kinderskilift \"Snowtubing\""
  ],
  "isolated_notes": {
-  "Kinderskilift \"Snowtubing\"": "rule: tubing or sledding lift",
-  "Titlis Connect": "rule: not joined to the rest of the lifts on the map"
+  "Kinderskilift \"Snowtubing\"": "rule: tubing or sledding lift"
  },
- "hold": "lifts 22 of OpenSkiMap's 30; only 22 of the 30 lifts OpenSkiMap assigns are on the map; lifts not joined to the rest of the map (isolated by rule): Titlis Connect"
+ "extra_lifts": [
+  {
+   "name": "Standseilbahn Engelberg-Gerschnialp",
+   "kind": "funicular",
+   "both": true,
+   "pts": [
+    [
+     8.3956065,
+     46.8160291
+    ],
+    [
+     8.3924661,
+     46.8126593
+    ]
+   ],
+   "rail": true
+  }
+ ],
+ "lifts_note": "OpenSkiMap counts the Engelberg-Gerschnialp funicular as 8 ways and an abandoned t-bar; the map has the funicular once (extra_lifts) and no abandoned lift, so 22 lifts",
+ "links": [
+  [
+   "Titlis Connect (top)",
+   "Luftseilbahn Titlis-Rotair (top)"
+  ]
+ ],
+ "links_notes": {
+  "Titlis Connect (top) -> Luftseilbahn Titlis-Rotair (top)": "the two cable cars reach the Titlis summit station area about 96 m apart; skiers walk between the stations (Titlis Connect is a 2024 cable car that also carries guests while the Rotair is rebuilt)"
+ }
 }

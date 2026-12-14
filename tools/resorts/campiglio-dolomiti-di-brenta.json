@@ -1,6 +1,6 @@
 {
  "id": "campiglio-dolomiti-di-brenta",
- "name": "Campiglio Dolomiti di Brenta",
+ "name": "Madonna di Campiglio – Pinzolo",
  "region": "Trento, Italy",
  "tz": "Europe/Rome",
  "auto": true,
@@ -11,6 +11,9 @@
   27175778,
   27175791,
   27176128,
+  27242879,
+  27242892,
+  27242903,
   42447792,
   42690041,
   45791956,
@@ -22,15 +25,25 @@
   47405315,
   107120077,
   168515230,
+  168643336,
+  168643338,
+  168643340,
+  168643341,
   223679392,
+  223679396,
+  242496883,
+  243640141,
+  327012345,
+  327013528,
   327014460,
   327015417,
   327015525,
-  327016211
+  327016211,
+  1131524050
  ],
  "osm_bbox": [
-  10.7915,
-  46.2065,
+  10.7601,
+  46.1596,
   10.9077,
   46.2673
  ],
@@ -40,11 +53,15 @@
  "openskimap": {
   "id": "fd830ae87b04dcc7ab252d9b7f21cb21029dd61f",
   "cc": "IT",
-  "runs": 92,
-  "lifts": 21,
+  "runs": 127,
+  "lifts": 33,
   "rated": 0.967,
   "skimap": "2073",
-  "web": "https://www.funiviecampiglio.it/"
+  "web": "https://www.funiviecampiglio.it/",
+  "ids": [
+   "fd830ae87b04dcc7ab252d9b7f21cb21029dd61f",
+   "6bce0c5b4378d80172a8f1e44252244e65530be2"
+  ]
  },
  "area_name": "Campiglio Dolomiti di Brenta",
  "area_buffer": 300,
@@ -53,11 +70,15 @@
  "terrain_shares": {
   "30m": 100.0
  },
- "isolated_lifts": [
+ "combined_note": "One map for two OpenSkiMap areas, Campiglio Dolomiti di Brenta (Madonna di Campiglio) and Pinzolo. Built as two maps they cut each other off: the Pinzolo Campiglio express gondolas I and II are in the Pinzolo area and III in the Campiglio area, so neither map could reach the other half of the chain.",
+ "isolated_lifts": [],
+ "isolated_notes": {},
+ "two_way_lifts": [
+  "Pinzolo Campiglio express I",
+  "Pinzolo Campiglio express II",
   "Pinzolo Campiglio express III"
  ],
- "isolated_notes": {
-  "Pinzolo Campiglio express III": "rule: not joined to the rest of the lifts on the map"
- },
- "hold": "lifts not joined to the rest of the map (isolated by rule): Pinzolo Campiglio express III"
+ "drop_ways": {
+  "38939495": "8.1 km mountain road (highway=unclassified) from Pinzolo up to Prà Rodont, beside the Pinzolo - Prà Rodont gondola: not a walk a skier would take, and directions could send people on an hour-long walk"
+ }
 }

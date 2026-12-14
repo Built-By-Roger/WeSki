@@ -610,6 +610,8 @@ def main():
     for wid, nd, t in ways:
         if "piste:type" in t and t["piste:type"] != "connection":
             continue
+        if str(wid) in {str(k) for k in cfg.get("drop_ways", {})}:   # a road or path checked by hand and left out
+            continue
         hw = t.get("highway")
         if not (hw in WALK_HIGHWAYS or t.get("piste:type") == "connection"):
             continue
