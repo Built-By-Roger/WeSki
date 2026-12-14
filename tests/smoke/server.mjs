@@ -183,14 +183,19 @@ try {
   places.Ben = BEN_LATER;
   await sees(anna, 'Anna', 'Ben', BEN_LATER);
 
+  step = 'directions to a friend';                 // free in a group
+  await ben.locator('#sheet [data-act="nav-friend"]').click();
+  await until(ben, 'directions to Anna to show without a pass', () => /To Anna/.test(globalThis.document.querySelector('#navbar:not(.hidden)')?.textContent) && !!globalThis.window.skiwithme.nav?.route);
+
   step = 'leaving and closing the group';
+  await tab(ben, 'group');
   await ben.locator('#sheet [data-act="leave-group"]').click();
   await until(anna, "Ben to go from Anna's group when he leaves", () => globalThis.document.querySelectorAll('#sheet .member').length === 1);
   await join(ben, code);
   await sees(anna, 'Anna', 'Ben', BEN_LATER);
-  // directions to a friend are free in a group; with them this counts as a ski day, so the app says why it ended
-  await ben.locator('#sheet [data-act="nav-friend"]').click();
-  await until(ben, 'directions to Anna to show without a pass', () => /To Anna/.test(globalThis.document.querySelector('#navbar:not(.hidden)')?.textContent) && !!globalThis.window.skiwithme.nav?.route);
+  // someone who has only just joined has nothing to save, and is told all the same
+  await until(ben, "Ben's ski day to start", () => !!globalThis.window.skiwithme.session);
+  await ben.evaluate(() => { globalThis.window.skiwithme.session.points.length = 0; });
   await anna.locator('#sheet [data-act="close-group"]').click();
   await until(ben, 'Ben to be told that the group was closed', () => /The group was closed/.test(globalThis.document.querySelector('#toast').textContent) && !globalThis.window.skiwithme.group);
 } catch (e) {

@@ -1631,7 +1631,9 @@ async function joinGroup(code, sharing = false, silent = false, resume = false) 
       if (was) { S.group = null; S.sharing = false; S.map.setFriends([]); S.map.setMeet(null); }
       if (was && prefs.get('group', null)?.code === code) prefs.set('group', null);   // not a group joined since in another window
       if (was && S.nav && ['friend', 'meet'].includes(S.nav.target.type)) endNav();
-      if (reason === 'closed') endSession('The group was closed.', { quiet }); else if (reason === 'removed') endSession(t('The group creator removed you from this group.'), { quiet }); else if (reason !== 'left') toast(message || 'Could not join that group.');
+      const why = reason === 'closed' ? t('The group was closed.') : reason === 'removed' ? t('The group creator removed you from this group.') : '';
+      // said here too: endSession only speaks when there was something to save
+      if (why) { toast(why); endSession(why, { quiet }); } else if (reason !== 'left') toast(message || 'Could not join that group.');
       renderChrome();
       if (S.sheet === 'group') renderSheet();
     },

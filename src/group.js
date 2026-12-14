@@ -69,6 +69,7 @@ export class GroupClient {
     ws.onopen = () => {
       this.retry = 0;
       this.kept = this.agreed = false;
+      this.since = undefined;
       const last = this.h.saved?.();
       if (last === 'left') { this.end('left'); return; }
       if (typeof last === 'boolean') this.follow(last);   // changed in another window while we were away
@@ -86,6 +87,7 @@ export class GroupClient {
       try { m = JSON.parse(ev.data); } catch { return; }
       if (m.t === 'state') {
         if (this.me && !this.kept) { this.kept = true; keepKey(this.code, this.me); }
+        if (m.since) this.since = m.since;         // not in the group just now: the last stay we know of
         this.skew = Date.now() - m.now; // compare server timestamps against this phone's clock
         const mine = m.members?.find((x) => x.id === this.id);
         if (mine?.sharing && this.h.saved?.() === false) {
@@ -124,7 +126,8 @@ export class GroupClient {
    *  after the other window's. */
   heed() {
     const last = this.h.saved?.();
-    if (last === 'left') { this.send({ t: 'leave' }); this.end('left'); }   // in case this window went back in before it knew
+    // in case this window went back in before it knew; `since` is the stay it means, so a late one ends no newer stay
+    if (last === 'left') { this.send({ t: 'leave', since: this.since }); this.end('left'); }
     if (typeof last !== 'boolean') return;
     this.follow(last);
     this.setSharing(last);
@@ -145,6 +148,7 @@ export class GroupClient {
 
   updateProfile(profile) {
     this.profile = profile;
+    this.since = undefined;                       // after leaving in another window, this hello starts a new stay
     this.send(this.hello());
   }
 

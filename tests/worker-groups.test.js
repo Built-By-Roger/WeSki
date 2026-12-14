@@ -10,7 +10,8 @@ vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, e
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
 
 const { default: worker, GroupRoom } = await import('../worker/index.js');
-const { ALPHABET } = await import('../worker/room.js');
+const { ALPHABET, applyMessage, newRoom, publicState } = await import('../worker/room.js');
+const { GroupClient } = await import('../src/group.js');
 const { weatherResponse } = await import('../worker/capture.js');
 const { elevationResponse } = await import('../worker/elevation.js');
 const { sha256 } = await import('../worker/accounts.js');
@@ -375,6 +376,147 @@ describe('group room: connections and member keys', () => {
     expect(old.got).toEqual([{ t: 'error', code: 'bad_id', message: 'Update the app to come back to this group.' }]);
     expect(old.closed).toBe(true);
     expect(room.room.members['member-0001'].name).toBe('P1');
+  });
+});
+
+describe('the app open in two windows, one of them on a slow connection (#445)', () => {
+  let f, room, friend, choice, wire, deaf;
+  const ME = 'member-0001';
+  beforeEach(async () => {
+    vi.useFakeTimers(); vi.setSystemTime(1_000_000);
+    const kept = new Map(), page = { addEventListener() {}, removeEventListener() {} };
+    vi.stubGlobal('localStorage', { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v) });
+    vi.stubGlobal('document', page);
+    vi.stubGlobal('window', page);
+    vi.stubGlobal('location', { protocol: 'https:', host: 'app.test' });
+    f = fakeRoom(); room = f.wake();
+    await room.create('ABCDEF');
+    friend = await f.join(room, 2);
+    choice = true;                                 // what this phone has saved: sharing, paused, or 'left'
+    deaf = null;                                   // a window that gets nothing from the group
+    vi.stubGlobal('WebSocket', class {
+      constructor() {
+        const ws = f.connect(room), ms = wire;
+        let due = 0;
+        const later = (fn) => { due = Math.max(Date.now() + ms, due + 5); setTimeout(fn, due - Date.now()); };   // in order, 5 ms apart
+        this.readyState = 0;
+        ws.send = (m) => { if (deaf?.ws !== this) this.onmessage({ data: m }); };
+        this.close = () => { this.readyState = 3; later(() => { ws.closed = true; }); };
+        this.drop = () => { ws.closed = true; this.readyState = 3; this.onclose(); };
+        ws.close = () => { ws.closed = true; if (this.readyState === 1) { this.readyState = 3; this.onclose(); } };
+        this.send = (m) => later(() => { if (!ws.closed) room.webSocketMessage(ws, m); });
+        setTimeout(() => { this.readyState = 1; this.onopen(); });
+      }
+    });
+  });
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+  const wait = (ms) => vi.advanceTimersByTimeAsync(ms);
+  const me = () => room.room.members[ME];
+  /** A window of the app whose messages take `ms` to reach the group. */
+  const open = async (ms) => {
+    wire = ms;
+    const g = new GroupClient('ABCDEF', { id: ME, name: 'Ann' }, { saved: () => choice });
+    g.sharing = choice;
+    await wait(2 * ms + 2 * SEND_MS);
+    return g;
+  };
+  const save = (v, other) => { choice = v; other._saved({ key: 'weski:group' }); };
+
+  it('its late "leave" does not take out someone who has come back', async () => {
+    const a = await open(10), b = await open(3000);
+    a.leave(); save('left', b);
+    await wait(1100);                              // b has sent its "leave"
+    expect(b.stopped).toBe(true);
+    choice = true;
+    const again = await open(10), back = me().joined;
+    again.sendPos({ lat: 44, lon: -72 });
+    await wait(5000);
+    expect(me()).toMatchObject({ joined: back, sharing: true, pos: { lat: 44, lon: -72 } });
+    again.stop();
+  });
+
+  it('a window that went back in before it knew takes the person out again, also before the group has answered it', async () => {
+    for (const answered of [true, false]) {
+      choice = true;
+      const a = await open(10), b = await open(10);
+      a.leave();
+      await wait(100);
+      expect(me()).toBeUndefined();
+      wire = 10;
+      b.ws.drop();
+      if (!answered) deaf = b;
+      await wait(1100);                            // b has not heard of the "leave" yet
+      expect(me()).toBeDefined();
+      save('left', b);
+      await wait(1100);
+      expect([me(), b.stopped]).toEqual([undefined, true]);
+      deaf = null;
+    }
+  });
+
+  it('a new name given there just after leaving does not bring the person back', async () => {
+    const a = await open(10), b = await open(10);
+    a.leave(); save('left', b);
+    await wait(500);
+    deaf = b;                                      // the group's answer is still on its way
+    b.updateProfile({ ...b.profile, name: 'Anna' });
+    await wait(100);
+    expect(me().name).toBe('Anna');
+    await wait(1000);
+    expect([me(), b.stopped]).toEqual([undefined, true]);
+  });
+
+  it('left and back, and much later left again without a connection: the other window takes the person out', async () => {
+    const a = await open(10), b = await open(10);
+    a.leave(); save('left', b);
+    await wait(500);
+    save(true, b);
+    const again = await open(10);
+    expect(b.stopped).toBe(false);
+    await wait(60000);
+    again.ws.drop();
+    again.leave(); save('left', b);
+    await wait(1100);
+    expect([me(), b.stopped]).toEqual([undefined, true]);
+  });
+
+  it("the person's own leave always works, also from a window that missed their coming back", async () => {
+    const a = await open(10), b = await open(10);
+    deaf = b;
+    a.leave();
+    await wait(100);
+    const again = await open(10);
+    expect(me().joined).toBeGreaterThan(b.since);
+    b.leave();
+    await wait(100);
+    expect(me()).toBeUndefined();
+    again.stop();
+  });
+
+  it('a "leave" from an older app, or with something else than a time, ends the stay; one that means an earlier stay changes nothing', () => {
+    const joined = (since) => {
+      const r = newRoom('ABCDEF', 1);
+      applyMessage(r, null, { t: 'hello', id: ME, name: 'Ann' }, 50);
+      return [applyMessage(r, ME, { t: 'leave', since }, 60).left, !!r.members[ME]];
+    };
+    for (const since of [undefined, null, '1', {}, true, 50, 51]) expect([since, ...joined(since)]).toEqual([since, true, false]);
+    expect(joined(49)).toEqual([undefined, true]);
+  });
+
+  it('only the viewer gets the time they joined', async () => {
+    const a = await open(10);
+    const mine = me().joined, theirs = room.room.members['member-0002'].joined;
+    expect(a.since).toBe(mine);
+    expect(mine).not.toBe(theirs);
+    const all = states(friend).filter((s) => s.members.length === 2);
+    expect(all.length).toBeGreaterThan(0);
+    for (const s of all) {
+      expect(s.since).toBe(theirs);
+      expect(JSON.stringify({ ...s, now: 0 })).not.toContain(String(mine));
+    }
+    expect(publicState(room.room, new Set(), 1).since).toBeUndefined();
+    a.stop();
   });
 });
 
