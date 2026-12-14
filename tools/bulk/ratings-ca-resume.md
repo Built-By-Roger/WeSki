@@ -41,3 +41,5 @@ Notes: read the map's own spelling before renaming (a reader turned "Boutry's Bo
 - Crabbe Mountain: done (30 runs from the numbered trail guide, skimap 49839; legend zoom-checked). Runs shown with two levels in the key kept at the harder one: Dave's Dream (blue), The Glades (black), Elgee's Bumps (black), Harold's Fun Run (double). Slam Dunk double (OSM black). Snow Cross Course left out (resort black, OSM double: keeps the harder). Official file only. Next: Centre de ski Le Relais, Morin Heights, Mount Timothy.
 
 - Centre de ski Le Relais: skipped. The 2026 map (skimap 45252) only shows run numbers (1, 1A, 2B, 10B ...) with symbols and no names or key to the numbers (names are behind a QR code), so ratings cannot be matched to runs without guessing. Needs a map with names.
+
+- Morin Heights: done (32 runs, 2025 painted map skimap 35787; 0 differences from OpenStreetMap, first pass only). Official file only. Left out: the SNOPRK park trails, Sous-bois Baldy, "Skiwi" (a lift label), La Ruelle's upper duplicate. Next: Mount Timothy, Misery Mountain, De Mont Édouard.
