@@ -19,3 +19,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Big Powderhorn: done (34 runs, resort PDF map skimap 21907, colours by line and symbol). Left out: Buckshot (printed twice, black square and green), Katie's Catwalk and Louie's Chute (symbols overlap, maybe double), Powderkeg Park. Back Bowl East resort blue, map green; Upper Double Barrel (read as Double Barrel) black, map blue. Next: winterplace, shawnee-mountain, peek-n-peak.
 
 - Winterplace: done (24 runs, 2025 map skimap 45595, colour-coded labels; Ridge Runner resort green, map blue). Panorama Glades not rated (map prints Panorama and Glades separately). Next: shawnee-mountain, peek-n-peak, butternut.
+
+- Shawnee Mountain: done (24 runs, 2021-23 map skimap 23403, 0 differences from the built map; built spellings kept: Pennsylvannia, Tecumesh). Meadows is not on the resort map. Next: peek-n-peak, butternut, alpine-valley-michigan.
