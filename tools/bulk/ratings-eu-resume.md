@@ -47,3 +47,9 @@ Hostnames that would give typed sources (refused by this session's network, not 
 Intermaps data as winter.intermaps.com). The French resorts' own sites were not tried (no host was guessed); the pages to
 look for are their snow report / piste list, then ask for that exact host. Owners approved trail-map reading (skimap.org)
 meanwhile; started with Espace Diamant, Grandvalira, Le Grand Massif.
+
+Espace Diamant (hand-read, preview only, gate passes): skimap 39564 is the whole-area winter map (46132 is a Les Saisies village
+map without pistes, 46133 a summer bike map). 97 runs rated, 157 matched; the only change is Alpages blue to red. Runs read
+with doubt (both Chevreuil, Rhodos, Sapinette, Ecureuil, Ecureuils) are left unrated. 60 of the map's runs are unrated.
+Method that worked: map_read.py tiles at 400 dpi, one helper reads every tile against the sheet, a second helper re-reads
+only the runs where it disagreed with OpenStreetMap; keep only "sure" readings.
