@@ -21,10 +21,13 @@ function keys() {
   return all;
 }
 /** me: {id, key} of the member, `since` (the stay the group last told of) and `gone` (when they left, until the group
- *  has confirmed it); what is not given stays as it was. null forgets the member. */
+ *  has confirmed it); what is not given stays as it was. `gone` belongs to its own stay: the newest one counts, and a
+ *  newer one starts without it. null forgets the member. */
 function keepKey(code, me) {
-  const all = keys();
-  if (me) all[code] = { ...(all[code]?.id === me.id && all[code]), ...me, at: Date.now() }; else delete all[code];
+  const all = keys(), old = me && all[code]?.id === me.id ? all[code] : {};
+  if (me?.since > old.since) delete old.gone;
+  const later = me?.since < old.since && { since: old.since, gone: old.gone };
+  if (me) all[code] = { ...old, ...me, ...later, at: Date.now() }; else delete all[code];
   saveKeys(all);
 }
 /** The group knows that they left, or they are back in it: nothing to tell any more. */
@@ -128,10 +131,7 @@ export class GroupClient {
       let m;
       try { m = JSON.parse(ev.data); } catch { return; }
       if (m.t === 'state') {
-        if (this.me && (!this.kept || (m.since && m.since !== this.since))) {
-          this.kept = true;
-          keepKey(this.code, { ...this.me, ...(m.since && { since: m.since }) });
-        }
+        if (this.me && !this.kept) { this.kept = true; keepKey(this.code, { ...this.me, since: m.since }); }
         if (m.since) { this.since = m.since; this.back = false; } // not in the group just now: the last stay we know of
         this.skew = Date.now() - m.now; // compare server timestamps against this phone's clock
         const mine = m.members?.find((x) => x.id === this.id);
@@ -208,9 +208,9 @@ export class GroupClient {
     return Math.max(this.since || 0, (k && k.id === this.id && k.since) || 0) || undefined;
   }
 
-  /** Say "leave", and keep it until the group confirms it: an open connection may have lost its signal already. */
-  sayLeft(since) {
-    const stay = this.stay();
+  /** Say "leave", and keep it until the group confirms it: an open connection may have lost its signal already.
+   *  stay: the one that is kept as left. */
+  sayLeft(since, stay = since) {
     if (this.me && stay) {
       keepKey(this.code, { ...this.me, since: stay, gone: Date.now() });
       clearTimeout(tellTimer);
@@ -220,7 +220,7 @@ export class GroupClient {
   }
 
   /** The phone keeps its key, so it can come back to the group as the same member. */
-  leave() { this.sayLeft(this.since && this.stay()); this.stop(); }
+  leave() { this.sayLeft(this.since && this.stay(), this.stay()); this.stop(); }
   close() { this.send({ t: 'close' }); }
   /** Creator only: take a member out of the group; they cannot rejoin it. */
   remove(id) { this.send({ t: 'remove', id }); }

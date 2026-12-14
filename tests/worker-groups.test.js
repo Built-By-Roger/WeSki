@@ -436,6 +436,7 @@ describe('the app open in two windows, one of them on a slow connection (#445)',
         ws.close = (code, reason) => { ws.closed = true; if (this.readyState === 1) { this.readyState = 3; this.onclose({ code, reason }); } };
         this.send = (m) => { if (signal) later(() => { if (!ws.closed) room.webSocketMessage(ws, m); }); };
         setTimeout(() => {
+          if (signal === 'stuck') return;          // never opens, and does not fail either
           if (!signal) return this.drop();
           this.readyState = 1; this.onopen();
           if (!room.room) ws.send(JSON.stringify({ t: 'error', code: 'not_found' }));   // as GroupRoom.fetch
@@ -647,6 +648,78 @@ describe('the app open in two windows, one of them on a slow connection (#445)',
         await wait(20000);
         expect(me()).toBeUndefined();
       }
+    });
+
+    it('a window that still reads "left" when the person is coming back keeps no "leave" for the new stay', async () => {
+      for (const order of ['before the group has answered', 'after it']) {
+        choice = true;
+        const a = await open(10), b = await open(10);
+        deaf = b;                                  // it knows only of the stay before
+        b.h.saved = () => 'left';
+        a.leave();
+        if (order === 'after it') await open(10);
+        b._saved({ key: 'weski:group' });          // looks again in a second
+        if (order !== 'after it') {
+          await wait(990);
+          wire = 10;
+          new GroupClient('ABCDEF', { id: ME, name: 'Ann' }, { saved: () => choice });
+        }
+        await wait(1100);
+        expect([order, b.stopped, !!me()]).toEqual([order, true, true]);
+        await wait(40000);
+        expect([order, !!me(), 'gone' in entry()]).toEqual([order, true, false]);
+      }
+    });
+
+    it('is not replaced by that of a window that knows only an earlier stay', async () => {
+      const a = await open(10), b = await open(10);
+      deaf = b;
+      a.leave();
+      const again = await open(10);
+      lose(again); again.leave();
+      const { since } = entry();
+      save('left', b);
+      await wait(1100);
+      expect([b.stopped, entry().since]).toEqual([true, since]);
+      signal = true;
+      await wait(20000);
+      expect(me()).toBeUndefined();
+    });
+
+    describe('is told at once, over one connection', () => {
+      let on;
+      const fire = (k) => on[k].forEach((fn) => fn());
+      beforeEach(async () => {
+        on = {};
+        const page = { addEventListener: (k, fn) => (on[k] ||= []).push(fn), removeEventListener: (k, fn) => { on[k] = on[k].filter((g) => g !== fn); } };
+        vi.stubGlobal('document', page); vi.stubGlobal('window', page);
+        vi.resetModules();
+        const { GroupClient: Client } = await import('../src/group.js');
+        wire = 10;
+        const a = new Client('ABCDEF', { id: ME, name: 'Ann' }, { saved: () => true });
+        await wait(2100);
+        lose(a); a.leave();
+        signal = true; opened = 0;
+      });
+
+      for (const k of ['online', 'visibilitychange']) {
+        it(`on "${k}"`, async () => {
+          for (let i = 0; i < 3; i++) fire(k);
+          await wait(1000);
+          expect([me(), opened]).toEqual([undefined, 1]);
+        });
+      }
+
+      it('and again when that one never opens', async () => {
+        signal = 'stuck';
+        fire('online');
+        await wait(1000);
+        signal = true;
+        await wait(12000);
+        expect([!!me(), opened]).toEqual([true, 1]);
+        await wait(4000);
+        expect([me(), opened]).toEqual([undefined, 2]);
+      });
     });
 
     it('stops when the group no longer exists, and after the time in which the group stops showing the person', async () => {
