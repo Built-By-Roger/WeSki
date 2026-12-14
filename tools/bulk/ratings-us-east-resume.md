@@ -13,3 +13,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Buck Hill: done (11 runs, 2025 map skimap 44048, numbered key). Left out where the built map shows double black and the resort green or blue (two levels apart, may be the park line): Little Jibber (resort green), Redtail Ridge (resort blue); owner/rebuild check. Teacher's Pet: resort blue, map green. Next: pine-knob-snowboard, sunburst, big-powderhorn-mountain.
 
 - Pine Knob: done (13 runs, 2025 map skimap 37405, photo of the lodge board; The Wall double; Landslide resort blue, map green; Intrepid, Snowbird, Timberline, Pinery not on the built map). Next: sunburst, big-powderhorn-mountain, winterplace.
+
+- Sunburst: done (7 runs, 2025 map skimap 45590, legend with double diamond; The Other Way double; Freida's Run resort green, map blue). Ripper's Run, Tubing Area and the parks not rated (not shown as ski runs). Next: big-powderhorn-mountain, winterplace, shawnee-mountain.
