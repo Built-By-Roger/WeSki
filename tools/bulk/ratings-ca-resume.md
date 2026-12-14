@@ -123,3 +123,6 @@ Source: resort map 2023-26 (skimap 28237). Nosedive has the double-diamond mark.
 
 ## Mystery Mountain: done (15 runs, 0 differences with OSM)
 Source: resort map (skimap 36887, drawn 2015). Raven's Run shows both green and black marks: kept black. Polar Bear (built as one run, map has Polar Bear 1 blue and 2 black) left out; Halfpipe not on the built map. Next: phoenix-mountain.
+
+## Phoenix Mountain: done (16 runs, 0 differences with OSM)
+Source: resort map 2024 (skimap 37356; photo of the trail-map sign, numbered list read at 4x). "Gulch" is the resort's Don's Gultch. Not on the built map: Doumont Alley, Kim's Kitchen, Glenside Trail, Gold Drop. Next: eastlink-park.
