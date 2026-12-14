@@ -156,3 +156,6 @@ Source: resort map 2026-27 (skimap 49232, numbered key with double-diamond for L
 
 ## Mont Orignal: skipped
 The resort map on skimap (2023, id 30106) numbers every run (2, 4, 9, 16A...) and has no name key; built names are Abénaquis, Beauce, Chaudière... No safe match. Needs the resort's own trail list. Next: fairmont-hot-springs.
+
+## Fairmont Hot Springs: done (12 runs, 0 differences with OSM)
+Source: resort map 2024 (skimap 30090, PDF; colours only). Ski Out is a cat track not rated by colour. Next: poley-mountain.
