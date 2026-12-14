@@ -135,3 +135,6 @@ Source: resort map (skimap 6247, PDF with a numbered key; the colours of the num
 
 ## Glen Eden: done (15 runs, 0 differences with OSM)
 Source: resort map 2025/26 (skimap 45547). Quarry Run and Scimitar are terrain park (not rated). Next: harper-mountain.
+
+## Harper Mountain: done (14 runs, 0 differences with fresh OSM; built map has Pioneer blue but resort and OSM say double black)
+Source: resort map 2020 (skimap 20370). Cliffhanger and Pioneer have the double-diamond mark; Funpipe/Blowdown not on the built map (Blowdown is double on the resort map). Pioneer needs a rebuild to show correctly. Next: la-tuque.
