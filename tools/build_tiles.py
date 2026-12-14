@@ -84,7 +84,7 @@ if a.fetch:
     if not os.path.exists(out):
         if a.fetch == "ign":
             import fetch_dem
-            fetch_dem.ign(out, w, s, e, n, res=min(a.cell, 5.0))
+            fetch_dem.ign(out, w, s, e, n, res=min(a.cell, 5.0), chunk=1000)
         else:
             subprocess.run([sys.executable, f"{HERE}/fetch_dem.py", a.fetch, out, str(w), str(s), str(e), str(n)], check=True)
     dems.append(out)
