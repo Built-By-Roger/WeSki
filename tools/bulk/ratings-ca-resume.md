@@ -72,3 +72,6 @@ Source: Sommet Gabriel 2025 painted map (skimap 35013). Left out: plain "La Cari
 
 ## Pass Powderkeg: done (27 runs, 1 difference with OSM: Angel blue per resort, OSM green)
 Source: resort map 2023 (skimap 37727), numbered list with colours and double-diamond marks. Peak-A-Boo is not on the built map. Next: canyon-red-deer.
+
+## Canyon Red Deer: done (21 runs)
+Source: resort map 2021 (skimap 23102). Holiday, Waskasoo and Dog Leg show both a blue and a black symbol: kept black (harder). Left out: Deerfoot (resort black, OSM green: two levels apart, needs a check), Karl's Mistake (symbol unclear), Springbox (not on the resort map). Wineskin blue (OSM green). Next: mont-cascades.
