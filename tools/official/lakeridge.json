@@ -1,0 +1,24 @@
+{
+ "source": "Ski Lakeridge trail map 2025 (skimap 36853)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Bail Out": 2,
+  "Beginner's Area": 0,
+  "Bridge Trail": 1,
+  "Collector": 0,
+  "East Avenue": 1,
+  "Freeway": 2,
+  "Highway": 0,
+  "Little Rogers Pass": 0,
+  "Lower Chute": 2,
+  "Main Street": 1,
+  "Mogul Alley": 3,
+  "One Way": 0,
+  "Rieky's Run": 3,
+  "Short Cut": 1,
+  "Sunny Side": 2,
+  "Upper Chute": 1,
+  "Valley Road": 1
+ },
+ "blue_black": []
+}
