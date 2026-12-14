@@ -69,3 +69,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - canaan-valley: 18 runs from the resort map (symbols beside names). Left out: Upper Spruce Run (name collides with built Upper Spruce, map blue), and all glades/meadows/minor runs. Next: snow-ridge.
 
 - snow-ridge: 25 runs from the 2022 map (numbered symbols). Left out: Amazing Grace, Challenger, Lower Gulf Glade, One Way Out, Old T-Alley (double-black/unclear symbols, keep harder), North/South Park (terrain parks). Next: west-mountain.
+
+- west-mountain: 11 runs (small symbols on perspective map). Left out: Chute, Race Face, Turtle Back (map greens vs OSM blue, unsure of reading), The Cure (OSM double black). Next: montage-mountain.
