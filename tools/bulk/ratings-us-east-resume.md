@@ -159,3 +159,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - bousquet-mountain: 14 runs from the 2025 map (Harris Slope blue vs OSM green); Icicles, Louise's Folly, Roberto's Chute symbols unclear, left out. Next: woods-valley.
 
 - woods-valley: 17 runs from the 2025 map, 0 differences; Hemlocks, Snow Park unrated. Next: veterans-memorial.
+
+- veterans-memorial: 19 runs from the 2024 map, 0 differences. Next: tyrol-basin-and-snowboard.
