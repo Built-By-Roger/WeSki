@@ -18796,6 +18796,28 @@
   ]
  },
  {
+  "id": "pitztaler-gletscher",
+  "name": "Pitztaler Gletscher",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.91279,
+  "lon": 10.86247,
+  "baseLat": 46.92239,
+  "baseLon": 10.88979,
+  "top": 3384,
+  "base": 2685,
+  "trails": 4,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 299211,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3556,
+   3234
+  ]
+ },
+ {
   "id": "pizol",
   "name": "Pizol",
   "region": "St. Gallen, Switzerland",

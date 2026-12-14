@@ -37,5 +37,12 @@
  "terrain_shares": {
   "30m": 100.0
  },
- "hold": "4 dead-end runs"
+ "drop_ways": {
+  "23510278": "the Notweg: an emergency descent to the valley, groomed so unpractised skiers can get down if the lifts stop, but patrolled=no and not a ski route; not a run to show",
+  "617413828": "the Notweg: an emergency descent to the valley, groomed so unpractised skiers can get down if the lifts stop, but patrolled=no and not a ski route; not a run to show",
+  "1235253819": "the Notweg: an emergency descent to the valley, groomed so unpractised skiers can get down if the lifts stop, but patrolled=no and not a ski route; not a run to show",
+  "1235253820": "the Notweg: an emergency descent to the valley, groomed so unpractised skiers can get down if the lifts stop, but patrolled=no and not a ski route; not a run to show",
+  "1576713383": "the Notweg: an emergency descent to the valley, groomed so unpractised skiers can get down if the lifts stop, but patrolled=no and not a ski route; not a run to show",
+  "1552084808": "the upper part of the Notweg (emergency descent): it only joins the start of the Notweg, which is dropped"
+ }
 }
