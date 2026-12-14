@@ -9464,8 +9464,8 @@
   "trails": 20,
   "lifts": 19,
   "zones": false,
-  "bytes": 894911,
-  "checked": false,
+  "bytes": 895830,
+  "checked": true,
   "coarse": true,
   "ext": [
    3080,
@@ -11141,8 +11141,8 @@
   "trails": 22,
   "lifts": 22,
   "zones": true,
-  "bytes": 1726431,
-  "checked": false,
+  "bytes": 1728142,
+  "checked": true,
   "coarse": true,
   "ext": [
    7565,
@@ -12051,8 +12051,8 @@
   "trails": 50,
   "lifts": 27,
   "zones": true,
-  "bytes": 2462800,
-  "checked": false,
+  "bytes": 2464255,
+  "checked": true,
   "coarse": true,
   "ext": [
    9700,
@@ -17476,8 +17476,8 @@
   "trails": 32,
   "lifts": 26,
   "zones": true,
-  "bytes": 1398962,
-  "checked": false,
+  "bytes": 1401144,
+  "checked": true,
   "coarse": true,
   "ext": [
    6132,
@@ -21060,8 +21060,8 @@
   "trails": 35,
   "lifts": 26,
   "zones": true,
-  "bytes": 1390037,
-  "checked": false,
+  "bytes": 1391796,
+  "checked": true,
   "ext": [
    5026,
    8022
@@ -21448,6 +21448,28 @@
   "ext": [
    7084,
    8708
+  ]
+ },
+ {
+  "id": "san-pellegrino-falcade",
+  "name": "Ski Area San Pellegrino - Falcade",
+  "region": "Belluno, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.36711,
+  "lon": 11.79333,
+  "baseLat": 46.34937,
+  "baseLon": 11.85928,
+  "top": 2515,
+  "base": 1217,
+  "trails": 40,
+  "lifts": 17,
+  "zones": false,
+  "bytes": 1465896,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7126,
+   7910
   ]
  },
  {
