@@ -43,3 +43,5 @@ Notes: read the map's own spelling before renaming (a reader turned "Boutry's Bo
 - Centre de ski Le Relais: skipped. The 2026 map (skimap 45252) only shows run numbers (1, 1A, 2B, 10B ...) with symbols and no names or key to the numbers (names are behind a QR code), so ratings cannot be matched to runs without guessing. Needs a map with names.
 
 - Morin Heights: done (32 runs, 2025 painted map skimap 35787; 0 differences from OpenStreetMap, first pass only). Official file only. Left out: the SNOPRK park trails, Sous-bois Baldy, "Skiwi" (a lift label), La Ruelle's upper duplicate. Next: Mount Timothy, Misery Mountain, De Mont Édouard.
+
+- Mount Timothy: done (32 runs, 2023-26 map skimap 39115; the map has no legend, symbols read as green/blue/black, with the four top runs Gun Barrel, Rodeo Drive, Shotgun, Bull Rider marked with a doubled diamond, matching OpenStreetMap's double). Choker and Sluice Box show a single symbol (OSM double): left out so they keep the harder level. Official file only. Next: Misery Mountain, De Mont Édouard, Garceau.
