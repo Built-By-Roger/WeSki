@@ -106,17 +106,29 @@ jobs:
       - run: npm run build:assets
 
   # Looks through the code for likely bugs (a name that does not exist, a typo in a variable). No style rules (about 1 minute).
+  # Also: the pull request still combines with every feature being tried on the test site (#458), so that a clash is
+  # fixed before a merge instead of taking a feature off the test site after it (tools/preview/features.sh).
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - name: Combines with the features on the test site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: bash tools/preview/features.sh check
 
   # Checks that the Python map tools have no syntax errors (about 30 seconds).
   python-syntax:

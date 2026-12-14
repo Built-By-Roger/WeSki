@@ -120,9 +120,9 @@ jobs:
           key: r2-maps-v1-${{ hashFiles('public/data/*/r2.etags.json') }}
       - run: npm test
 
-  # main plus the preview features not merged yet (branch claude/preview-features, #458), built WITHOUT the deploy token:
-  # that branch can hold any pushed code, so its code runs only in this job. If it clashes with main, plain main is built
-  # and an issue names the feature to fix (tools/preview/features.sh).
+  # main plus every feature still being tried on the test site (open pull requests labelled "test-site", #458), built
+  # WITHOUT the deploy token: their code runs only in this job. The check on every pull request makes sure they combine
+  # (tools/preview/features.sh).
   test-site-build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -130,6 +130,7 @@ jobs:
     permissions:
       contents: read
       issues: write
+      pull-requests: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -138,10 +139,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Merge in the preview features
+      - name: Add the features being tried on the test site
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash tools/preview/features.sh
+        run: bash tools/preview/features.sh build
       - run: npm ci
       - run: node tools/preview/deploy.mjs --local
       # the built app, and the server code the preview Worker is bundled from (read by test-site, never run there)
@@ -172,7 +173,7 @@ jobs:
         with:
           name: test-site
       # only plain files, and only where the list above put them: nothing else of main's checkout is replaced
-      - name: Put in the build of main plus the preview features
+      - name: Put in the build of main plus the features being tried
         run: |
           tar -tvf test-site.tar | awk '$1 !~ /^[-d]/ { print "not a plain file: " $0; bad = 1 } END { exit bad }'
           tar -tf test-site.tar | grep -E '(^|/)\.\.(/|$)' && exit 1

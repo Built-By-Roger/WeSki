@@ -7,8 +7,8 @@
 //                                              npx wrangler dev -c tools/preview/wrangler.jsonc)
 //
 // The preview always holds the newest main (#142), which is newer than the live app until the next release (#433), plus
-// the preview features not merged yet (branch claude/preview-features, #458): after every merge the Deploy workflow
-// builds main with that branch merged in (tools/preview/features.sh, no deploy token), and puts it on the preview with
+// every feature still being tried there (open pull requests labelled test-site, #458): after every merge the Deploy
+// workflow builds main with them merged in (tools/preview/features.sh, no deploy token), and puts it on the preview with
 // main's own copy of this script and --main --prebuilt, which also clears every preview map copy older
 // than the live map (maps still waiting for approval stay). A mountain that is merged but not released stays visible: the
 // list of mountains is main's, and its map comes from the live map storage. A branch is only put on the preview once it
@@ -60,7 +60,7 @@ const BUCKET = JSON.parse(readFileSync('public/data/r2.json', 'utf8')).bucket;
 // the preview keeps the testing switches (simulated location, simulate free tier) that the live app leaves out
 const out = 'tools/preview/.build';
 if (!PREBUILT) {
-  // imported only here: with --prebuilt this script runs no file that the preview features may have changed
+  // imported only here: with --prebuilt this script runs no file that a feature being tried may have changed
   const { markPage } = await import('./testsite.js');
   execFileSync('npm', ['run', 'build:assets'], { stdio: 'inherit', env: { ...process.env, VITE_TEST_TOOLS: '1' } });
   const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',

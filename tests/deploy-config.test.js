@@ -156,11 +156,13 @@ describe('going live only with a release', () => {
     const build = deploy.jobs['test-site-build'];
     expect(runsFor(deploy, build)).toEqual(MAIN);
     expect(build).not.toMatch(/secrets|environment:/);
-    expect(build).toMatch(/run: bash tools\/preview\/features\.sh\n {6}- run: npm ci\n {6}- run: node tools\/preview\/deploy\.mjs --local\n/);
+    expect(build).toMatch(/run: bash tools\/preview\/features\.sh build\n {6}- run: npm ci\n {6}- run: node tools\/preview\/deploy\.mjs --local\n/);
     // what test-site runs with the token loads only Node's own modules before it sends the build
     const code = readFileSync('tools/preview/deploy.mjs', 'utf8');
     expect([...code.matchAll(/^import .* from '([^']+)'/gm)].map((m) => m[1]).filter((m) => !m.startsWith('node:'))).toEqual([]);
     expect(deploy.jobs['test-site']).toMatch(/tar -xf test-site\.tar[^]*deploy\.mjs --main --prebuilt/);
+    // and every pull request must combine with the features on the test site before it can be merged
+    expect(readFileSync('.github/workflows/checks.yml', 'utf8')).toMatch(/\n {2}lint:\n[^]*run: npm run lint\n[^]*run: bash tools\/preview\/features\.sh check\n/);
   });
 
   it('the test-site script deploys the test-site Worker and nothing else', () => {
