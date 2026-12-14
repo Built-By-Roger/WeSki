@@ -1,6 +1,6 @@
 # Resume note (single coordinator session, from 2026-12-14)
 
-Owner's way of working (2026-12-14): one session only, one task at a time, push after each, keep this note current.
+Owner's way of working (updated 2026-12-14 evening): this session is the CONTROLLER. It plans, then hands each task to its own fresh worker session (create_session, model sonnet unless the task needs more, own claude/... branch, standalone prompt, usage budget), which works to completion and reports once at the end. The controller stays quiet in between (every turn re-reads this long chat). Keep this note current.
 Order: 1 preview keeps features, 2 squares off the preview, 3 rating/fix branches into main, 4 Alta+Snowbird,
 5 names by language, 6 Park City, 7 gate holds, 8 ratings. Drift check: tools/bulk/drift.py (this branch).
 
