@@ -1,0 +1,21 @@
+{
+ "source": "Alpine Valley (MI) trail map 2023 (skimap 25480)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Ambush": 0,
+  "Avalanche": 2,
+  "Everest": 2,
+  "Glacier": 2,
+  "Hog's Back": 1,
+  "I-75": 1,
+  "Mineshaft": 2,
+  "Ridge Run": 2,
+  "Rumplestiltskin": 0,
+  "Sunrise": 1,
+  "Sunset Ridge": 1,
+  "The Mogul": 2,
+  "Triangle": 1,
+  "Yodelers Run": 0
+ },
+ "blue_black": []
+}

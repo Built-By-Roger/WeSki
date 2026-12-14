@@ -53,5 +53,11 @@
  },
  "two_way_lifts": [
   "Riverfront Express Gondola"
- ]
+ ],
+ "rename": {
+  "4 Get About It": "4 About It",
+  "Anderson Skiway": "Anderson Alley",
+  "Home Run": "Homerun",
+  "Larkspur Bowl": "Larkspur"
+ }
 }

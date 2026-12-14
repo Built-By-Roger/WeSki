@@ -1,0 +1,23 @@
+{
+ "source": "Granite Gorge trail map 2025",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Central Square": 1,
+  "Chips Park": 0,
+  "Crest Line": 1,
+  "Deer Run": 0,
+  "Drop Off": 2,
+  "Glider": 0,
+  "Lift Line": 3,
+  "Main Street": 2,
+  "Monadnock Park": 0,
+  "Paradise": 1,
+  "Park Avenue": 0,
+  "Pinnacle": 1,
+  "Sunset": 1,
+  "Venture Out": 3,
+  "Wazoli Glades": 2,
+  "Zig Zag": 0
+ },
+ "blue_black": []
+}
