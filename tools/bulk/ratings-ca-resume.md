@@ -150,3 +150,6 @@ Source: resort maps 2025 (skimap 37413 front, 37414 back). The Park is terrain p
 
 ## Hidden Valley Highlands: done (11 runs, 0 differences with OSM)
 Source: resort map 2026 (skimap 44912). Left out Dutchman's Glades (glade marker unclear), Chalet Chute and Pucker Up (not labelled on the map). Next: mont-grand-fonds-quebec-f5eaf0.
+
+## Mont Grand-Fonds: done (13 runs, 0 differences with OSM)
+Source: resort map 2026-27 (skimap 49232, numbered key with double-diamond for La Chouenneuse and Nagano). Left out "Tom-Pit-Chevaux" (the resort has Pit-Cheveaux blue and Tom green; the built name merges them). Next: mont-orignal.
