@@ -30,7 +30,8 @@
    "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0104.tiff",
    "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0105.tiff",
    "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0204.tiff",
-   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0205.tiff"
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0205.tiff",
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/otago_2016/dem_1m/2193/CC11_10000_0105.tiff"
   ]
  },
  "openskimap": {
@@ -44,10 +45,10 @@
  },
  "area_name": "The Remarkables Ski Area",
  "area_buffer": 300,
- "terrain_source": "LINZ New Zealand LiDAR 1 m DEM (CC BY 4.0)",
+ "terrain_source": "cog (other 100%)",
  "terrain_res": 30,
  "terrain_shares": {
-  "30m": 100.0
+  "other": 100.0
  },
  "hold": "2 dead-end runs; 2 runs climb more than 12 m"
 }
