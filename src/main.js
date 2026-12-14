@@ -37,7 +37,7 @@ import { loadWeather, describeCode, hourIndex, skiNotes } from './weather.js';
 import { COMING_SOON } from './resorts.js';
 import { Clouds } from './clouds.js';
 import { dragPanel, dragStops } from './drag.js';
-import { parseLook, lookString, shownLook, funUnlocked, hasFun, CHARACTERS, SKIN, HAIR_COLORS, LENS, HAT_COLORS, PANTS, GEAR, HEADS, HAIRS, OUTFITS, TOPPERS, EYES, BACKS } from './look.js';
+import { parseLook, lookString, shownLook, funUnlocked, hasFun, SKIN, HAIR_COLORS, LENS, HAT_COLORS, PANTS, GEAR, HEADS, HAIRS, OUTFITS, TOPPERS, EYES, BACKS } from './look.js';
 import { t, getLang, setLang, initialLang, watchPage, onLangChange, LANGS } from './i18n.js';
 import { localizePlaces } from './mountainnames.js';
 import { watchUpdates } from './update.js';
@@ -98,6 +98,7 @@ const STALE_S = 120;          // a friend's location older than this is "stale"
 const PALETTE = ['#ff3b30', '#ff9f0a', '#ffd60a', '#34c759', '#00c7be', '#0a84ff', '#5e5ce6', '#bf5af2', '#ff2d92', '#8e6e53'];
 
 const S = {
+  sheetBack: [], navFromSheet: false,   // the panels to go back through (the back arrow), and whether a tap came from a panel
   resort: null, geo: null, router: null, map: null, loc: null,
   profile: prefs.get('profile', null) || { id: randomId(), name: '', avatar: 'boy-ski', color: PALETTE[5] },
   units: prefs.get('units', 'imperial'),
@@ -2163,7 +2164,11 @@ function stepText(s, lower) {
 }
 
 // ---------- sheets
-function openSheet(name, arg) {
+/**
+ * Open a panel. A panel opened from inside another one (a button in its body) remembers it: the back arrow at the top
+ * left goes back there, as the panel's own Done or "Back to …" button does. `back` is that step back itself.
+ */
+function openSheet(name, arg, back = false) {
   if (isForecastSheet(name) && !fcUi) {
     // first Forecast of this visit: load its screens, then open (a file that will not load means a newer version is out)
     loadForecastUi().then(() => openSheet(name, arg), () => showUpdateBar());
@@ -2174,6 +2179,14 @@ function openSheet(name, arg) {
   // remember the button that opened the panel, to put the focus back there when it closes
   if (wasHidden) { const a = document.activeElement; S.sheetOpener = a && a !== document.body && !$('#sheet').contains(a) ? a : null; }
   if (isForecastSheet(S.sheet) && !isForecastSheet(name)) fcUi?.onClose();
+  if (!back) {
+    const top = S.sheetBack.at(-1);
+    if (wasHidden || isForecastSheet(name)) S.sheetBack = [];                // the Forecast has its own "‹" control
+    else if (name === S.sheet) { /* the same panel again */ }
+    else if (top?.name === name) S.sheetBack.pop();                          // its Done button: one step back
+    else if (S.navFromSheet) S.sheetBack.push({ name: S.sheet, arg: S.sheetArg });
+    else S.sheetBack = [];                                                   // a tab button: a fresh start
+  }
   S.sheet = name; S.sheetArg = arg;
   if (fresh) { S.sheetHtml = null; S.sheetTitle = null; $('#sheet-title').textContent = ''; $('#sheet-body').scrollTop = 0; }
   const tab = { group: 'group', customize: 'group', track: 'track', history: 'history', session: 'history', more: 'more', routeprefs: 'more', advanced: 'more', closures: 'more', pass: 'more', privacy: 'more', report: 'more', forecast: 'forecast', fcday: 'forecast', fcadd: 'forecast', fcedit: 'forecast', fcpin: 'forecast', fctrip: 'forecast' }[name];
@@ -2191,7 +2204,7 @@ function closeSheet() {
   if (isForecastSheet(S.sheet)) fcUi?.onClose();
   $('#sheet').classList.remove('over-start');
   S.buyAfter = null;
-  S.sheet = null; S.tab = 'map';
+  S.sheet = null; S.tab = 'map'; S.sheetBack = [];
   const a = document.activeElement, inside = !a || a === document.body || !a.isConnected || $('#sheet').contains(a);
   $('#sheet').classList.add('hidden');
   setBehindInert($('#app'), false);
@@ -2233,14 +2246,19 @@ function renderSheet() {
   $('#sheet-title').setAttribute('translate', S.sheet === 'place' ? 'no' : 'yes');   // place names stay as they are
   $('#sheet-title').textContent = title;
   $('#sheet-title').classList.toggle('long', title.length > 19);
+  $('#sheet-back').classList.toggle('hidden', !S.sheetBack.length);
+  $('#sheet').classList.toggle('has-back', !!S.sheetBack.length);
   // don't clobber a text field the person is typing in
   const a = document.activeElement;
   if (same && a && body.contains(a) && a.tagName === 'INPUT' && a.type !== 'checkbox') return;
   if (same && html === S.sheetHtml) return; // nothing changed: leave the DOM (and any tap in progress) alone
   S.sheetHtml = html;
+  // a sideways row of choices stays where it was slid to (the costume rows): picking one must not send it back to the start
+  const slid = same ? new Map([...body.querySelectorAll('[data-keep-x]')].map((el) => [el.dataset.keepX, el.scrollLeft])) : null;
   body.innerHTML = /* safe: each sheet builds its own HTML and is checked there */ html;
   addClearButtons(body);   // before anything focuses a field: wrapping a focused field would drop its focus
   if (same) body.scrollTop = keep;
+  if (slid) for (const el of body.querySelectorAll('[data-keep-x]')) if (slid.has(el.dataset.keepX)) el.scrollLeft = slid.get(el.dataset.keepX);
   if (isForecastSheet(S.sheet)) fcUi?.afterRender(S.sheet);
   if (S.sheet === 'weather') {
     paintRadar({ place: S.place, places: PLACES, imperial: imp(), coldIn: radarCold, clock: radarClock, force: S.radarForce });
@@ -2293,12 +2311,11 @@ const funAccess = () => ({ pass: acct.hasPass(), inGroup: !!S.group });
 const myAvatar = () => lookString(shownLook(parseLook(S.profile.avatar), funAccess()));
 
 function profileFields() {
-  const p = S.profile, L = parseLook(p.avatar), base = `${L.who}-${L.ride}`;
+  const p = S.profile;
   return `<label class="lbl">Display name</label><input class="field" id="f-name" maxlength="20" placeholder="Optional" value="${esc(p.name)}" autocomplete="off" />
     <label class="lbl">Your rider</label>
     <div class="rider-stage"><div id="av-preview" class="av-preview" title="Tap to wave"></div>
       <button class="btn outline sm" data-act="open-sheet" data-s="customize">Customize</button></div>
-    <label class="lbl">Characters</label><div class="avatars chars">${CHARACTERS.map(([k, n]) => `<button data-act="avatar" data-v="${k}" class="${base === k ? 'on' : ''}">${riderPic(base === k ? myAvatar() : k, p.color)}<span>${n}</span></button>`).join('')}</div>
     <label class="lbl">Jacket color</label><div class="swatches">${PALETTE.map((c) => `<button data-act="color" data-v="${c}" class="${p.color === c ? 'on' : ''}" style="background:${c}" aria-label="color"></button>`).join('')}</div>`;
 }
 
@@ -2315,17 +2332,18 @@ function funPanel(k, L, color) {
     const lockedItem = !open && i > 0;
     return `<button data-act="${lockedItem ? 'fun-locked' : 'look'}" data-k="${esc(k)}" data-v="${i}" class="${L[k] === i ? 'on' : ''}${lockedItem ? ' locked' : ''}">${riderPic(lookString({ ...L, [k]: i }), color, 72)}<span>${esc(n)}</span>${lockedItem ? `<i class="lock">${ICON.lock}</i>` : ''}</button>`;
   }).join('');
-  return `<div class="card"><p class="sub" style="margin-top:0">${note}</p>${!open && hasFun(L) ? `<p class="sub">${t('Your costume is saved and comes back in a group.')}</p>` : ''}<div class="avatars chars fun">${tiles}</div></div>`;
+  return `<div class="card"><p class="sub" style="margin-top:0">${note}</p>${!open && hasFun(L) ? `<p class="sub">${t('Your costume is saved and comes back in a group.')}</p>` : ''}<div class="avatars chars fun" data-keep-x="fun-${esc(k)}">${tiles}</div></div>`;
 }
 function sheetCustomize() {
   const p = S.profile, L = parseLook(p.avatar), tab = S.custTab || 'rider';
   const tabs = `<div class="seg cust-tabs">${CUST_TABS.map(([k, n]) => `<button data-act="cust-tab" data-v="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
   const stage = `<div class="rider-stage big"><div id="av-preview" class="av-preview" title="Tap to wave"></div><p class="sub">Drag your rider to turn them round, tap to wave. Your group sees this look on the map.</p></div>`;
-  if (tab !== 'rider') return ['Customize rider', `${stage}${tabs}${funPanel(tab, L, p.color)}<button class="btn" data-act="tab" data-tab="group">Done</button>`];
+  // the build (body shape) sits with the costumes: both change the rider's shape
+  const build = `<div class="card"><h3>Build</h3><div class="seg"><button data-act="look" data-k="who" data-v="boy" class="${L.who === 'boy' ? 'on' : ''}">Square jacket</button><button data-act="look" data-k="who" data-v="girl" class="${L.who === 'girl' ? 'on' : ''}">Fitted jacket</button></div></div>`;
+  if (tab !== 'rider') return ['Customize rider', `${stage}${tabs}${funPanel(tab, L, p.color)}${tab === 'outfit' ? build : ''}<button class="btn" data-act="tab" data-tab="group">Done</button>`];
   return ['Customize rider', `${stage}${tabs}
     <div class="card"><h3>Ride</h3><div class="seg"><button data-act="look" data-k="ride" data-v="ski" class="${L.ride === 'ski' ? 'on' : ''}">Skier</button><button data-act="look" data-k="ride" data-v="board" class="${L.ride === 'board' ? 'on' : ''}">Snowboarder</button></div>
       ${L.ride === 'board' ? `<h3 style="margin-top:14px">Stance</h3><div class="seg"><button data-act="look" data-k="stance" data-v="0" class="${L.stance ? '' : 'on'}">Regular</button><button data-act="look" data-k="stance" data-v="1" class="${L.stance ? 'on' : ''}">Goofy</button></div><p class="sub">Regular: left foot forward. Goofy: right foot forward.</p>` : ''}
-      <h3 style="margin-top:14px">Build</h3><div class="seg"><button data-act="look" data-k="who" data-v="boy" class="${L.who === 'boy' ? 'on' : ''}">Square jacket</button><button data-act="look" data-k="who" data-v="girl" class="${L.who === 'girl' ? 'on' : ''}">Fitted jacket</button></div>
       <h3 style="margin-top:14px">Skin tone</h3>${sw('skin', SKIN, L.skin)}</div>
     <div class="card"><h3>Headwear</h3>${chips('head', HEADS, L.head)}<h3 style="margin-top:14px">Hat or helmet color</h3>${sw('hat', HAT_COLORS, L.hat, p.color)}
       <h3 style="margin-top:14px">Goggle lens</h3>${sw('lens', LENS, L.lens)}</div>
@@ -3448,6 +3466,7 @@ async function onClick(e) {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const act = b.dataset.act, d = b.dataset;
+  S.navFromSheet = !!b.closest('#sheet-body');
   if (act.startsWith('fc-')) { fcUi?.onClick(b); return; }
   if ((AGE_GATED.has(act) || (act === 'maphelp' && d.v === '1')) && !ageOk(() => onClick({ target: b }))) return;
   switch (act) {
@@ -3459,6 +3478,11 @@ async function onClick(e) {
       else openSheet(d.tab);
       break;
     case 'close-sheet': closeSheet(); break;
+    case 'sheet-back': {
+      const prev = S.sheetBack.pop();
+      if (prev) { openSheet(prev.name, prev.arg, true); $('#sheet-body').scrollTop = 0; } else closeSheet();
+      break;
+    }
     case 'mode': S.map.setMode(S.map.mode === '3d' ? '2d' : '3d'); renderChrome(); break;
     case 'legend': openSheet('legend'); break;
     case 'sos': openSheet('sos'); break;
@@ -3570,7 +3594,6 @@ async function onClick(e) {
       renderChrome();
       break;
     case 'edit-profile': S.editProfile = true; renderSheet(); break;
-    case 'avatar': saveProfile({ avatar: d.v }); break;                 // a character: starts from its own look
     case 'color': saveProfile({ color: d.v }); break;
     case 'look': setLook(d.k, d.v); break;
     case 'cust-tab': S.custTab = d.v; renderSheet(); break;

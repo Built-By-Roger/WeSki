@@ -1193,3 +1193,9 @@ body:not(.flying) #fabs button { pointer-events: auto; }
 #topbar .elev { justify-self: start; }
 #topbar .pills { min-width: 0; }
 #topbar .pills .pill { white-space: normal; }
+
+/* back arrow at the top left of a panel opened from another one: the same step back as its Done button */
+.back-x { position: absolute; left: 14px; top: 16px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(40, 66, 92, .9); border: 1px solid var(--edge); z-index: 1; }
+.back-x::after { content: ''; position: absolute; inset: -6px; }
+:root[data-theme="light"] .back-x { color: var(--ink); background: #e7edf3; }
+#sheet.has-back .sheet-head h2 { padding-left: 50px; }

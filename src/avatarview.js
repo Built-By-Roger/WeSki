@@ -4,7 +4,10 @@ import * as THREE from 'three';
 import { makeAvatar, animateAvatar, waveAvatar, endWave } from './models.js';
 
 let R = null;
-let held = null;   // the angle the rider was last turned to by hand (kept while the page re-draws)
+// The gentle turn keeps its own clock, so a change of look (which re-draws the page and the preview) carries it on
+// instead of starting it again. A rider turned by hand stays put while held and for a moment after, then turns on.
+const SPIN_BACK = 3;   // seconds after letting go
+let spinT = 0, held = null, heldUntil = 0;
 function setup() {
   if (R) return R;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -72,19 +75,20 @@ export function mountPreview(el, avatar, color) {
   let alive = true, last = performance.now(), t = 0, wave = null;
   const live = { av, stop: () => { alive = false; if (r.live === live) r.live = null; } };
   r.live = live;
-  // drag to turn the rider; once turned by hand it stays where it is put
-  let yaw = held ?? 0, manual = held != null, drag = null;
+  // drag sideways to turn the rider (a finger scrolling the page up or down does not count)
+  let yaw = held ?? Math.sin(spinT * 0.5) * 0.7, drag = null;
   canvas.style.touchAction = 'pan-y';
-  canvas.onpointerdown = (e) => { drag = { x: e.clientX, y0: yaw, moved: false, id: e.pointerId }; canvas.setPointerCapture?.(e.pointerId); };
+  canvas.onpointerdown = (e) => { drag = { x: e.clientX, y: e.clientY, y0: yaw, moved: false, id: e.pointerId }; canvas.setPointerCapture?.(e.pointerId); };
   canvas.onpointermove = (e) => {
     if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x;
-    if (Math.abs(dx) > 6) drag.moved = true;
-    if (drag.moved) { manual = true; wave = null; endWave(av); yaw = drag.y0 + dx * 0.012; held = yaw; }
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) drag.moved = true;
+    if (drag.moved) { wave = null; endWave(av); yaw = drag.y0 + dx * 0.012; held = yaw; heldUntil = Infinity; }
   };
   canvas.onpointerup = canvas.onpointercancel = (e) => {
     if (!drag || e.pointerId !== drag.id) return;
     if (!drag.moved && e.type === 'pointerup') wave = 0;
+    if (drag.moved) heldUntil = performance.now() / 1000 + SPIN_BACK;
     drag = null;
   };
   const loop = () => {
@@ -94,7 +98,12 @@ export function mountPreview(el, avatar, color) {
     last = now; t += dt;
     const w = Math.max(1, el.clientWidth), h = Math.max(1, el.clientHeight);
     frame(w, h, false);
-    if (!manual) yaw = Math.sin(t * 0.5) * 0.7;              // turn gently from side to side until turned by hand
+    if (held != null && now / 1000 >= heldUntil) {
+      // let go a while ago: turn on from where the rider was left (the nearest point of the gentle turn)
+      spinT = Math.asin(Math.max(-1, Math.min(1, held / 0.7))) / 0.5;
+      held = null;
+    }
+    if (held == null) { spinT += dt; yaw = Math.sin(spinT * 0.5) * 0.7; }   // turn gently from side to side
     av.userData.baseYaw = yaw;
     if (wave != null) {
       wave += dt / 2.8;
