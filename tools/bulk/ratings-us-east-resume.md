@@ -135,3 +135,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - labrador-mountain: 21 runs from the 2023 map, 0 differences. Unrated: Badger Terrain Park, Green. Next: song-mountain.
 
 - song-mountain: 23 runs from the 2025 numbered map, all runs rated, 0 differences. Next: steeplechase-snowboard.
+
+- steeplechase-snowboard: 19 runs from the 2025 map (aerial photo, upside down, coloured labels), 0 differences. Unrated: Dani's Diamond, Hard Left, Terrain Park. Next: lost-valley, then the rest of the list (re-sort by trails).
