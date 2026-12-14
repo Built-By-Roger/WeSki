@@ -181,3 +181,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - tussey-mountain: 14 runs from the 2019 map, 0 differences; Be That Guy unrated. Next: hickory-center.
 
 - hickory-center: 11 runs from the 2024 map (Lodge Run blue vs OSM green); Peabody, Honey Run, Beatnik Glade left out (parts differ). Next: nordic-mountain.
+
+- nordic-mountain: 10 runs from the 2024 map (small image), 0 differences. Next: the-homestead.
