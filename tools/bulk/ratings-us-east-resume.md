@@ -9,3 +9,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Mt. Holly: done (14 runs, 2025 map skimap 37626, legend colours; 0 differences from the built map). Next: brule, buck-hill, pine-knob-snowboard.
 
 - Ski Brule: done (13 runs, skimap 13422, colours by line; Double Doodle double checked up close; 0 differences from the built map). The Rapids (night hatching, no symbol) left out. Next: buck-hill, pine-knob-snowboard, sunburst.
+
+- Buck Hill: done (11 runs, 2025 map skimap 44048, numbered key). Left out where the built map shows double black and the resort green or blue (two levels apart, may be the park line): Little Jibber (resort green), Redtail Ridge (resort blue); owner/rebuild check. Teacher's Pet: resort blue, map green. Next: pine-knob-snowboard, sunburst, big-powderhorn-mountain.
