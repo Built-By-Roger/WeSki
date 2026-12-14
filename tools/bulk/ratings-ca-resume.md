@@ -138,3 +138,6 @@ Source: resort map 2025/26 (skimap 45547). Quarry Run and Scimitar are terrain p
 
 ## Harper Mountain: done (14 runs, 0 differences with fresh OSM; built map has Pioneer blue but resort and OSM say double black)
 Source: resort map 2020 (skimap 20370). Cliffhanger and Pioneer have the double-diamond mark; Funpipe/Blowdown not on the built map (Blowdown is double on the resort map). Pioneer needs a rebuild to show correctly. Next: la-tuque.
+
+## La Tuque: done (14 runs, 1 difference with OSM: Latuquoise à bosses black per resort)
+Source: resort map 2025 (skimap 44357, PDF with numbered key). Left out Latuquoise (1A, resort blue, but the built map has it black and may be a different line). Promenade and Sapinière are green on the resort map (built map blue). Sous-bois Desjardins black. Next: saint-bruno.
