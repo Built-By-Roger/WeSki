@@ -141,3 +141,6 @@ Source: resort map 2020 (skimap 20370). Cliffhanger and Pioneer have the double-
 
 ## La Tuque: done (14 runs, 1 difference with OSM: Latuquoise à bosses black per resort)
 Source: resort map 2025 (skimap 44357, PDF with numbered key). Left out Latuquoise (1A, resort blue, but the built map has it black and may be a different line). Promenade and Sapinière are green on the resort map (built map blue). Sous-bois Desjardins black. Next: saint-bruno.
+
+## Saint-Bruno: skipped
+The resort's 2023-24 maps on skimap (north and south sides) mark runs with numbers (1, 4a, 9a, 15a...) and no name key, and the built map names runs differently (Bassin, La Couture...). No safe match. Needs the resort's own trail list. Next: chicopee.
