@@ -149,11 +149,6 @@
   "runs": 21,
   "lifts": 15
  },
- "alta": {
-  "made": "2026-11-25",
-  "runs": 143,
-  "lifts": 11
- },
  "alta-badia": {
   "made": "2026-11-25",
   "runs": 92,
@@ -5488,11 +5483,6 @@
   "made": "2026-11-25",
   "runs": 137,
   "lifts": 13
- },
- "snowbird": {
-  "made": "2026-11-25",
-  "runs": 211,
-  "lifts": 14
  },
  "snowcruse-onze": {
   "made": "2026-12-13",
