@@ -8,7 +8,7 @@ const OUT = 'smoke-output/acceptance';
 mkdirSync(OUT, { recursive: true });
 
 const FIRST = ['Jay Peak', 'Burke Mountain', 'Cannon Mountain'];
-const SECOND = ['Sundown Mountain','Zermatt', 'Mount Buller'];
+const SECOND = ['Sundown Mountain', 'Zermatt', 'Mount Buller'];
 const CONFIGS = [
   { name: '360-light', width: 360, height: 780, scheme: 'light', mobile: true },
   { name: '360-dark', width: 360, height: 780, scheme: 'dark', mobile: true },

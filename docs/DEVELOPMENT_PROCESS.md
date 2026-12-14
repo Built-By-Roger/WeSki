@@ -38,8 +38,8 @@ reaches the live site, the live site changes only when an owner publishes a rele
    records what was downloaded; on your own machine a map you built or changed is never overwritten). Pull-request jobs only see the read-only map token `CLOUDFLARE_R2_READ_TOKEN`, never the deploy
    token or the Android upload key. The "Deploy" workflow repeats the tests, the code check and the smoke test before it updates the test site or the live site. A separate weekly "Security audit" workflow warns about known problems in
    the app's libraries, and a weekly "Forecast acceptance" workflow opens the Forecast on the live site with the real
-   weather services and keeps the pictures (its "Run workflow" button can open the test site instead); neither blocks
-   pull requests.
+   weather services and keeps the pictures (its "Run workflow" button can open the test site instead). While its Monday
+   run fails, an issue "Forecast check on the live site failed" is open. Neither workflow blocks pull requests.
 7. **Review.** The other person reviews: Zach reviews Connor's pull requests and Connor reviews Zach's. A Claude review
    can help, but a person approves. Address comments by pushing more commits to the same branch.
 8. **Merge = test site.** Merging into `main` runs every test and then puts `main` on the test site ("Test site" below).

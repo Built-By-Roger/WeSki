@@ -1,7 +1,7 @@
 # Opens the Forecast on the live site once a week as a visitor would, with the real weather services behind it, and keeps
 # the pictures (tests/acceptance/acceptance.mjs, docs/FORECAST.md). "Run workflow" does the same for the test site.
-# This is a warning light, not a gate: it never blocks a pull request or a release. It reads the site like any visitor:
-# no secrets, no sign-in.
+# This is a warning light, not a gate: it never blocks a pull request or a release. When a Monday run fails it opens an
+# issue. It reads the site like any visitor: no secrets, no sign-in.
 name: Forecast acceptance
 
 on:
@@ -41,3 +41,30 @@ jobs:
           name: forecast-acceptance
           path: smoke-output/acceptance/
           if-no-files-found: ignore
+
+  # One open issue while the Monday check fails or runs out of time, closed by the next Monday that passes. A job of its
+  # own, so the one that installs packages cannot write to the repository.
+  report:
+    needs: forecast
+    if: ${{ always() && github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RESULT: ${{ needs.forecast.result }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TITLE: Forecast check on the live site failed
+    steps:
+      - run: |
+          set -euo pipefail
+          n=$(gh api "repos/$GH_REPO/issues?creator=github-actions%5Bbot%5D&state=open&per_page=100" --jq '[.[] | select(.title == env.TITLE)][0].number // empty')
+          if [ "$RESULT" = success ]; then
+            if [ -n "$n" ]; then gh issue close "$n" --comment "Passed again: $RUN"; fi
+          elif [ -n "$n" ]; then
+            gh issue comment "$n" --body "Failed again: $RUN"
+          else
+            gh issue create --title "$TITLE" --body "The weekly check of the Forecast on the live site did not pass. The run has the details, and any pictures under \"forecast-acceptance\": $RUN"
+          fi

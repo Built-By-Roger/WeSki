@@ -2,7 +2,8 @@
 // fresh empty store) with the pass needed, and checks in a browser what the other smoke tests cannot, as they have no
 // server: the "pass needed" answers, signing in with a code, directions and a group with a pass, two people in one group
 // seeing each other, and the weather figures. Needs `npm run build:assets` first, like the others.
-// Outside addresses are never reached: tests/smoke/server-worker.js answers for them, and the browser cannot look them up.
+// The Worker and the browser never reach outside addresses: tests/smoke/server-worker.js answers for them, and the browser
+// cannot look them up. (Wrangler itself may ask npm for its newest version; the test does not need the answer.)
 // Writes a screenshot of each person's screen to smoke-output/server/ if it fails.
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
@@ -26,7 +27,7 @@ mkdirSync(SHOT_DIR, { recursive: true });
 // the live Worker's own settings (which addresses the Worker answers, its stores), without its web address, map bucket
 // and payment account
 const dir = mkdtempSync(file(tmpdir(), 'skiwithme-server-'));
-const live = JSON.parse(readFileSync('wrangler.assets.jsonc', 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/,(\s*[}\]])/g, '$1'));
+const live = JSON.parse(readFileSync('wrangler.assets.jsonc', 'utf8').replace(/(^|\s)\/\/.*$/gm, '').replace(/,(\s*[}\]])/g, '$1'));
 const { compatibility_date, durable_objects, migrations, assets } = live;
 writeFileSync(file(dir, 'wrangler.json'), JSON.stringify({
   name: 'skiwithme-smoke', main: resolve('tests/smoke/server-worker.js'), compatibility_date, durable_objects, migrations,
@@ -46,7 +47,7 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => process.exit(1));
 
 async function waitForServer() {
   for (let i = 0; i < 120; i++) {
-    if (server.exitCode != null) break;
+    if (server.exitCode != null || server.signalCode) break;
     try { if ((await fetch(`${ORIGIN}/api/config`)).ok) return; } catch { /* not up yet */ }
     await new Promise((r) => setTimeout(r, 500));
   }
