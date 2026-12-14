@@ -56,6 +56,10 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | zieleniec | 47279 | live (colour scheme): 3 harder (G1, G3, G4 Prawa); lift Jodla hidden (OpenStreetMap: private) |
 | boi-taull | 30831 | live (colour scheme): 2 harder (Marmotes, Bassada); 6 itinerary routes read black, kept as routes |
 | chabanon | 41659 | live (colour scheme): 2 harder (Chabane vieille rouge, Le Jas du Sanglier); 1 unnamed segment hidden |
+| bergeralm | 47643 | live (colour scheme): no change |
+| elm | 41546 | live (colour scheme): several Piste Pleus / Brustplangge pieces harder (green to blue); 3 unnamed segments hidden |
+| myrkdalen | 41605 | live (colour scheme): 1 harder (Bygardsloypo); Fessarholeloypo, Myrkdalsloypo read easier, kept |
+| monte-pora | 41610 | live (colour scheme): 1 harder (Raccordo Cima Pora) |
 | stoten-i-salen | 46845 | live (colour scheme, names matched the map text): 4 harder; Solvägen read easier, kept |
 | les-sybelles | 49820 | live (colour scheme): 2 harder; Combe du Coin, Coq, Techette, Vachers read easier, kept |
 | serfaus-fiss-ladis | 47888 | live (colour scheme): 25 harder (mostly ski routes); 5 read easier, kept; 8 unnamed segments hidden |
@@ -63,6 +67,7 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | pomerelle-mountain, snowy-range, horseshoe-valley, diamond-peak, pine-creek, willamette-pass, white-pine, whitecap-mountain, blacktail-mountain, sky-tavern, showdown, mont-ripley, boreal-mountain, mt-baldy, blue-knob | see official json | live: 13 runs harder; runs read easier kept |
 
 Held:
+- sulden (regional panorama), jarvsobacken (numbers only), hochzeiger and krvavec (summer maps), du-col-de-rousset (cross-country): not applied.
 - espot, piancavallo, balderschwang-hochschelpen-riedberger-ho: reader skipped the tiles (read an overview only); redo with every tile. brentonico (summer bike map), gerardmer (cross-country map), sudelfeld-bayrischzell (different area), feldberg (numbers only): not applied.
 - artesina (34394: map is the Mondole legend, runs numbered differently), zauchensee-flachauwinkl (30063: whole Ski amade panorama, no names). Low-res or old maps skipped: ponte-di-legno-passo-tonale, romme-alpin, schlick-2000, st-johann-in-tirol, le-collet-d-allevard, espace-cambre-d-aze.
 - lachtal (41601: numbered markers only), hundfjallet (40141: map is Tandadalen), hirmentaz-les-haberes (49871: summer brochure), sonnenkopf (47167: 800 px map).
