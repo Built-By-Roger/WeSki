@@ -17,6 +17,10 @@ Order: 1 preview keeps features, 2 squares off the preview, 3 rating/fix branche
 - Lesson: push a map to R2 only after (or with) the PR that updates its test fixture, or main goes red.
 
 ## Next
+- Owner sent Google Play build 1012 to production (2026-12-14). Store notes still say not tried on a phone; next
+  release brings costumes, slope tilt, no install card. Listing text says 200+ resorts; index has 1,343.
+- #478 also has: back arrow on panels opened from another (S.sheetBack), Build under costumes, rows keep scroll,
+  steady spin. Test site rebuild started by hand 18:42.
 - Item 7: Gulmarg (claude/fix-gulmarg; needs hand links, skimap 1117), Shahdag, Nassfeld/Bad Kleinkirchheim/Planai.
 - Item 8: lookout-pass ratings (skimap 482, map 37853), then Serfaus-Fiss-Ladis, Serre-Chevalier, Les Sybelles,
   Le Grand Massif, Sierra Nevada; then the quality list.
