@@ -99,3 +99,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - black-mountain: 38 runs from the 2026 map. Left out: Valley View (map blue vs resort green on my reading), Galloping Goose (built Upper part is double black), most glades and unlisted runs (Black Beauty, White Knuckle, Bob-A-Link, T2, Maple Slalom etc.). East Bowl, Lower Jackson Standard: resort blue vs map green (resort harder). Next: tenney-mountain.
 
 - tenney-mountain: 37 runs from the 2026 map (new ratings). Roller Coaster resort blue vs OSM black (resort wins, one level). Unrated: glades, Hornet, parks. Next: mount-abram.
+
+- mount-abram: 27 runs from the 2025 map. Left out: Easy Rider (resort green, built Upper part blue; kept harder), glades, Lower Rocky's/Zephyr/Fairy Tales pieces. Lower Round-a-Bout resort blue vs OSM green (harder, wins). Next: deer-mountain-village, pleasant-mountain.
