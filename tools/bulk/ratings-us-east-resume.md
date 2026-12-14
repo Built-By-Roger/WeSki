@@ -57,3 +57,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Devil's Head: done (16 runs, 2021 map skimap 21205, 0 differences). Devil's Playground (green dot beside the label) and Dante's Inferno (squares not clearly linked to the label) left out. Next: snow-trails, hidden-valley-missouri; schuss-mountain still needs a skimap id.
 
 - Snow Trails: done (12 runs, 2026-27 map skimap 45674, 0 differences). Next: hidden-valley-missouri; schuss-mountain still needs a skimap id.
+
+- Hidden Valley (MO): done (7 runs, 2025 map skimap 36909; 0 differences). The built map has six runs the resort map does not show (Betty's Butte, Josh's Jaunt, Lauren's Lane, Missi's Wish, Skid Row, Slow Poke) and the resort map has runs not in the built map (Arch Way, 270, Ozark, Spirit Lane, Gateway, Meramec Valley, Red Bird Lane, T-Rav Way): owner/rebuild question. Next: continue down the list by lift count; schuss-mountain needs a skimap id.
