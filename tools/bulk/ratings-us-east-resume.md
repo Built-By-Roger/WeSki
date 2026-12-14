@@ -71,3 +71,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - snow-ridge: 25 runs from the 2022 map (numbered symbols). Left out: Amazing Grace, Challenger, Lower Gulf Glade, One Way Out, Old T-Alley (double-black/unclear symbols, keep harder), North/South Park (terrain parks). Next: west-mountain.
 
 - west-mountain: 11 runs (small symbols on perspective map). Left out: Chute, Race Face, Turtle Back (map greens vs OSM blue, unsure of reading), The Cure (OSM double black). Next: montage-mountain.
+
+- montage-mountain: 19 runs from the 2026 map's trail list. Connection and Snake: resort blue vs map green (resort harder, wins). Unrated: Glades, Runaround, Snake;Upper Runway. Next: sundown-mountain.
