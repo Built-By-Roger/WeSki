@@ -174,3 +174,5 @@ The resort maps on skimap (2023, 2025) mark runs with numbers only (1, 2, 3 ... 
 - Sunridge: done (10 runs, 2026-27 map skimap 49219, legend lists colours; 0 differences from the built map). Official file only. Prairie Chicken and Whitetail are not on the resort map (existence question for the owner or next rebuild). Next: mont-rigaud, winsport-canada-olympic-park, long-lake, de-du-mont-bellevue.
 
 - Mont Rigaud: done (7 runs, winter 2026/27 map skimap 43628, numbered legend; 0 differences from the built map). Official file only. The resort also shows Nestlé, Siffleux, Écureuil, Urubu, Pic Bois and learning-zone runs that are not named in the built map. Next: winsport-canada-olympic-park, long-lake, de-du-mont-bellevue.
+
+- WinSport Canada Olympic Park: done, small (2 runs: West Main green, East Main blue; 2025-26 map skimap 49220; 0 differences from the built map). Left out: Alpine Pitch and World Cup Mogul Pitch (black diamonds, but at map size I could not tell which line is which or single from double). Next: long-lake, de-du-mont-bellevue.
