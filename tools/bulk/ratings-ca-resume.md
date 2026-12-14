@@ -147,3 +147,6 @@ The resort's 2023-24 maps on skimap (north and south sides) mark runs with numbe
 
 ## Chicopee: done (13 runs, 0 differences with OSM)
 Source: resort maps 2025 (skimap 37413 front, 37414 back). The Park is terrain park (not rated). Next: hidden-valley-highlands.
+
+## Hidden Valley Highlands: done (11 runs, 0 differences with OSM)
+Source: resort map 2026 (skimap 44912). Left out Dutchman's Glades (glade marker unclear), Chalet Chute and Pucker Up (not labelled on the map). Next: mont-grand-fonds-quebec-f5eaf0.
