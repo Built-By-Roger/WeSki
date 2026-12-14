@@ -221,3 +221,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 
 - alpine-valley-ohio: 6 runs from the 2025 map, 0 differences; Expedition left out (parts differ). Next: spring-mountain.
 - spring-mountain: skipped, the map labels runs with letters and has no name key.
+
+- otis-ridge: 6 runs from the 2026 map; John's Cliff left out (symbol unclear, OSM harder); Ridge Run, Slalom names differ. Next: blue-hills.
