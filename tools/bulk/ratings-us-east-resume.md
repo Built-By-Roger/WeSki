@@ -227,3 +227,6 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - blue-hills: 12 runs from the 2026 map, 0 differences. Next: mount-zion.
 
 - mount-zion: 9 runs from the 2026 map, 0 differences. Next: maple-ridge.
+- maple-ridge: skipped, the only recent map is a 496 px image, too small to read.
+
+- yawgoo-valley: 9 runs from the 2025 map, 0 differences; Hubs Folly left out (parts differ); maple-ridge skipped (496 px map). Next: mont-du-lac.
