@@ -8,12 +8,12 @@ New batches continue on `claude/ratings-us-2` (or a later stacked branch).
 See the branches above. Loveland: 2022 map read for legibility, 2025 cross-checked; blue/green from label colour.
 
 ## Skipped, and why
+- stevens-pass: DONE (map is page 2 of skimap 30425; 28 names unrated: reference-only names, no symbol; Lower Terminal not found on the map, left unrated).
 - wolf-creek: reader left 67 of 175 names without rating symbols (not counted as checked).
 - snowbasin: skimap lists only summer maps. big-bear: only 17 runs on our map. buttermilk: resort feed empty.
 
 ## Next
-Stopped at the 5-hour limit (resets 04:50 UTC) while starting stevens-pass: map is skimap 30425 (2024 PDF, has a text layer); nothing of it is built yet. Start it again from `skimap.py get 30425`.
-stevens-pass (skimap 190), tamarack, kirkwood-mountain, three-summits, mount-rose-tahoe, then the rest of the US list biggest first.
+tamarack, kirkwood-mountain, three-summits, mount-rose-tahoe, then the rest of the US list biggest first.
 
 ## Method
 `tools/skimap.py find/maps/get` -> `map_read.py tiles/sheet` -> one sonnet reader -> `notes` -> `pipeline.py <id> --no-index --no-cards`
