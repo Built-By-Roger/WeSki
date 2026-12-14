@@ -1291,6 +1291,12 @@ No resort source settles any of these; each was checked with `check_connections.
 - 60 Bad Kleinkirchheim: Ski- und Rodelweg Woellaner Nock is a toboggan and ski track; FIS K70 is a ski-jump hill run. Listed.
 - 61 Cerro Catedral: La laguna (1,617 m) is a long route past its last join. Listed.
 
+### Map-reading pass (owners chose this, 2026-12-14), most-visited first
+- Wolf Creek: FIXED on `claude/quality-wolf-creek` (preview only). Hike links from Alberta Lift (top) to Horseshoe Bowl, Sleeping Beauty Glades and Camino Del Monte Sol, and from Treasure Stoke (top) to Alberta Peak, from the resort's 2025-26 map (marked hike-to gates inside the boundary). Runs no lift reaches 4 to 0. Walks are 1.0 to 1.6 km. The rebuild picked up fresh OpenStreetMap changes (185 to 191 runs), so do not push this map live as it is without a check.
+- Deer Valley: read the 2026-27 map (skimap 49250). Black Forest, Tycoon and the other dead-end runs are real runs off Bald Mountain, but the painting does not show which run each one's bottom meets, so no join can be set. Still listed.
+- Wildkogel: the resort map (skimap 41569) numbers its pistes and has no "Autobahn" label, so it cannot say whether Autobahn and Pfeifferkoepfl ("Autobahn") are one run. Still listed.
+- Still to read: Snowbasin, Tignes - Val d'Isere, Les Deux Alpes, Saint-Luc, Le Grand Domaine.
+
 ## Resume note (2026-12-14)
 
 
