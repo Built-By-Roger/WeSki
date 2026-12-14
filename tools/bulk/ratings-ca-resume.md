@@ -90,3 +90,6 @@ The built map names runs with number prefixes ("1. Début", "7. Compétition") a
 
 ## Calabogie Peaks: done (19 runs, 1 difference with OSM: O'Brien's black per resort map, OSM blue)
 Source: resort map 2025 (skimap 37877), colours only (green/blue/black, no double marks; the map image is small). Left out Dilon's Dip (shown in the snow-park colour). Next: dagmar.
+
+## Dagmar: done (14 runs, 0 differences with OSM)
+Source: resort map 2024 (skimap 30321). The six runs the resort lists as terrain park (Puppy Pound ... Compound) are left out. Next: mount-cain-alpine-park.
