@@ -157,3 +157,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - mt-la-crosse: 12 runs from the 2025 map; Damnation (split upper/lower) and Aug's Access (resort easier) left out. Next: bousquet-mountain.
 
 - bousquet-mountain: 14 runs from the 2025 map (Harris Slope blue vs OSM green); Icicles, Louise's Folly, Roberto's Chute symbols unclear, left out. Next: woods-valley.
+
+- woods-valley: 17 runs from the 2025 map, 0 differences; Hemlocks, Snow Park unrated. Next: veterans-memorial.
