@@ -1402,5 +1402,39 @@
   "ratings": "OpenStreetMap, not checked",
   "terrain_res": 30,
   "gate": "publish"
+ },
+ {
+  "id": "alta-snowbird",
+  "name": "Alta – Snowbird",
+  "region": "Utah, USA",
+  "seconds": null,
+  "hold": [],
+  "soft": [],
+  "osk_lifts": null,
+  "osk_runs": null,
+  "lifts": 25,
+  "runs": 369,
+  "named": 307,
+  "km": 179.5,
+  "osk_lift_ids_on_map": [
+   0,
+   0
+  ],
+  "reachable": [
+   0,
+   0
+  ],
+  "conn": {
+   "unreachable": 0,
+   "dead_end": 9,
+   "outside_core": 0,
+   "lift_end": 0,
+   "uphill": 0,
+   "doubled": 1
+  },
+  "guess_pct": 2,
+  "ratings": "resort feed (Alta: Alta Ski Area trail map (skimap.or)",
+  "terrain_res": null,
+  "gate": "publish"
  }
 ]

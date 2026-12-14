@@ -637,27 +637,6 @@
   ]
  },
  {
-  "id": "alta",
-  "name": "Alta",
-  "region": "Utah, USA",
-  "tz": "America/Denver",
-  "lat": 40.56777,
-  "lon": -111.63837,
-  "baseLat": 40.58796,
-  "baseLon": -111.63799,
-  "top": 3371,
-  "base": 2604,
-  "trails": 143,
-  "lifts": 11,
-  "zones": false,
-  "bytes": 1131841,
-  "checked": true,
-  "ext": [
-   5348,
-   4704
-  ]
- },
- {
   "id": "alta-badia",
   "name": "Alta Badia",
   "region": "Bolzano/Bozen, Italy",
@@ -677,6 +656,27 @@
   "ext": [
    13464,
    12000
+  ]
+ },
+ {
+  "id": "alta-snowbird",
+  "name": "Alta \u2013 Snowbird",
+  "region": "Utah, USA",
+  "tz": "America/Denver",
+  "lat": 40.55244,
+  "lon": -111.65656,
+  "baseLat": 40.57708,
+  "baseLon": -111.67394,
+  "top": 3463,
+  "base": 2365,
+  "trails": 307,
+  "lifts": 25,
+  "zones": false,
+  "bytes": 1820016,
+  "checked": true,
+  "ext": [
+   7336,
+   5502
   ]
  },
  {
@@ -23534,27 +23534,6 @@
   "ext": [
    4564,
    5250
-  ]
- },
- {
-  "id": "snowbird",
-  "name": "Snowbird",
-  "region": "Utah, USA",
-  "tz": "America/Denver",
-  "lat": 40.55244,
-  "lon": -111.65656,
-  "baseLat": 40.57708,
-  "baseLon": -111.67394,
-  "top": 3463,
-  "base": 2365,
-  "trails": 211,
-  "lifts": 14,
-  "zones": false,
-  "bytes": 1356891,
-  "checked": true,
-  "ext": [
-   5138,
-   5082
   ]
  },
  {
