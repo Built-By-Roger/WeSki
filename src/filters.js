@@ -1,5 +1,6 @@
 // The rules behind the filter chips in both searches: which mountains the start screen lists, and which runs, lifts
 // and places a mountain's own search lists. No page code here, so the rules can be tested on their own.
+import { allNames } from './mountainnames.js';
 
 /** "Massachusetts / New York, USA" -> [{state: 'Massachusetts', country: 'USA'}, {state: 'New York', country: 'USA'}].
  *  A piece with no country of its own takes the country of the piece after it. */
@@ -118,7 +119,7 @@ export const dropOf = (r) => (Number.isFinite(r.top) && Number.isFinite(r.base) 
  *  passes: { <pass key>: Set of mountain ids } (src/passes.json) }. */
 export function placeMatches(r, f, ctx = {}) {
   const q = (f.q || '').trim().toLowerCase();
-  if (q && !r.name.toLowerCase().includes(q) && !String(r.region || '').toLowerCase().includes(q)) return false;
+  if (q && !allNames(r).some((n) => n.toLowerCase().includes(q)) && !String(r.region || '').toLowerCase().includes(q)) return false;
   if (f.fav && !ctx.favs?.has(r.id)) return false;
   if (f.downloaded && !ctx.downloaded?.has(r.id)) return false;
   if (f.checked && !(r.available && r.checked)) return false;

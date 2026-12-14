@@ -39,6 +39,7 @@ import { Clouds } from './clouds.js';
 import { dragPanel, dragStops } from './drag.js';
 import { parseLook, lookString, CHARACTERS, SKIN, HAIR_COLORS, LENS, HAT_COLORS, PANTS, GEAR, HEADS, HAIRS } from './look.js';
 import { t, getLang, setLang, initialLang, watchPage, onLangChange, LANGS } from './i18n.js';
+import { localizePlaces } from './mountainnames.js';
 import { watchUpdates } from './update.js';
 import { placeTr } from './placenames.js';
 import { watchClearButtons, syncClear, scan as addClearButtons } from './clearfield.js';
@@ -184,6 +185,7 @@ async function loadPlaces() {
   // a coming-soon entry is left out once a built mountain has its id or sits within 15 km (built under another id)
   const near = (r) => built.some((b) => Math.hypot((b.lat - r.lat) * 111, (b.lon - r.lon) * 111 * Math.cos(r.lat * Math.PI / 180)) < 15);
   PLACES = [...built.map((r) => ({ ...r, available: true })), ...COMING_SOON.filter((r) => !have.has(r.id) && !near(r))];
+  localizePlaces(PLACES, getLang());
 }
 const placeById = (id) => PLACES.find((r) => r.id === id);
 /** Settings that belong to one mountain (closures, saved routes, tracks...) are stored per resort. */
@@ -694,7 +696,7 @@ function renderResortList(q) {
   if (S.listKey !== key) { S.listKey = key; S.listMax = LIST_FIRST; }
   const { rows, more } = pageRows(list, S.listMax);
   $('#resort-list').innerHTML = list.length
-    ? rows.map(({ r, d }) => `<button class="mrow ${r.id === last ? 'sel' : ''}" data-act="pick-resort" data-id="${esc(r.id)}">${thumbPic(r)}<span class="grow"><span class="nm"><b>${esc(r.name)}</b>${S.favs.has(r.id) ? '<span class="star">★</span>' : ''}${r.id === last ? '<span class="lastv">Last visited</span>' : ''}</span><small>${esc(r.region)}${near ? ` · ${away(d)}` : ''}</small>${r.available ? '' : '<em class="soon-tag">Map coming soon</em>'}</span><i>›</i></button>`).join('')
+    ? rows.map(({ r, d }) => `<button class="mrow ${r.id === last ? 'sel' : ''}" data-act="pick-resort" data-id="${esc(r.id)}">${thumbPic(r)}<span class="grow"><span class="nm"><b>${esc(r.name)}</b>${S.favs.has(r.id) ? '<span class="star">★</span>' : ''}${r.id === last ? '<span class="lastv">Last visited</span>' : ''}</span>${r.under ? `<small class="local" translate="no">${esc(r.under)}</small>` : ''}<small>${esc(r.region)}${near ? ` · ${away(d)}` : ''}</small>${r.available ? '' : '<em class="soon-tag">Map coming soon</em>'}</span><i>›</i></button>`).join('')
       + (more ? `<button class="list-more" data-act="list-more">${esc(t('Show {0} more', Math.min(more, LIST_STEP)))}</button>` : '')
     : `<p class="start-empty">${S.favOnly && !S.favs.size ? 'No favorites yet. Open a mountain and tap its star to add it here.' : S.mf.downloaded && !ctx.downloaded.size ? 'No mountains downloaded yet.' : filtered ? 'No mountain matches these filters.' : 'No mountain matches that search yet.'}</p>`;
   if (globe && !$('#start').classList.contains('focus') && !$('#start-panel').classList.contains('hidden')) requestAnimationFrame(() => layoutGlobe(true));
@@ -813,7 +815,7 @@ function resortCard(r) {
   const fav = S.favs.has(r.id);
   const photo = hasPic(r.id) ? `<div class="photo-big"><img src="/photos/${esc(r.id)}.jpg" width="768" height="360" alt="${esc(r.name)}" /><small>Made from our 3D map · © OpenStreetMap contributors</small></div>` : '';
   return `<button class="back" data-act="resort-back">‹ All mountains</button>${photo}
-    <div class="head">${photo ? '' : thumbSvg(r)}<div class="grow"><h2>${esc(r.name)}</h2><p class="region">${esc(r.region)}</p></div><button class="fav ${fav ? 'on' : ''}" data-act="fav" data-id="${esc(r.id)}">${STAR}${fav ? 'Favorite' : 'Favorite'}</button></div>
+    <div class="head">${photo ? '' : thumbSvg(r)}<div class="grow"><h2>${esc(r.name)}</h2>${r.under ? `<p class="local" translate="no">${esc(r.under)}</p>` : ''}<p class="region">${esc(r.region)}</p></div><button class="fav ${fav ? 'on' : ''}" data-act="fav" data-id="${esc(r.id)}">${STAR}${fav ? 'Favorite' : 'Favorite'}</button></div>
     ${r.available ? `<div class="facts"><div><b>${fmtVert(r.top)}</b><span>Summit</span></div><div><b>${fmtVert(r.top - r.base)}</b><span>Vertical</span></div><div><b>${esc(r.trails)}</b><span>Trails</span></div><div><b>${esc(r.lifts)}</b><span>Lifts</span></div></div>
       ${r.checked === false ? '<p class="note map-note">Trail ratings not yet checked against the resort’s own list: they come from OpenStreetMap. Signs on the mountain always win.</p>' : ''}
       ${r.coarse ? '<p class="note map-note">Lower-detail terrain for this mountain: the 3D slopes look smoother than they are.</p>' : ''}
@@ -1121,7 +1123,13 @@ watchPage();
 watchClearButtons();
 // A language file that will not load means the app on screen is older than the one on the server: offer the reload.
 setLang(initialLang(), false).catch(() => showUpdateBar());
-onLangChange(() => {
+onLangChange((lang) => {
+  localizePlaces(PLACES, lang);   // mountain names follow the language (src/mountainnames.js)
+  if (!$('#start').classList.contains('hidden')) {
+    renderResortList();
+    const card = $('#resort-card');
+    if (card && !card.classList.contains('hidden') && placeById(card.dataset.id)) card.innerHTML = resortCard(placeById(card.dataset.id));
+  }
   if (!$('#sheet').classList.contains('hidden')) renderSheet();
   if (S.map) { renderChrome(); S.map.overlayDirty = true; }
 });
