@@ -18,8 +18,10 @@ See the branches above. Loveland: 2022 map read for legibility, 2025 cross-check
 - wolf-creek: reader left 67 of 175 names without rating symbols (not counted as checked).
 - snowbasin: skimap lists only summer maps. big-bear: only 17 runs on our map. buttermilk: resort feed empty.
 
+- white-pass: DONE (44 rated, 0 disagree with OSM; 25 unrated incl. carpets/cat tracks; left_untraced Mahre Run, PCT, Rib Eye).
+
 ## Next
-Queue now (US, no official file yet, by run count, after the ones skipped above): white-pass, black-mountain (NH), cooper, montana-snowbowl, red-lodge-mountain, greek-peak-mountain, tenney-mountain, pebble-creek, sunrise-park, mount-abram, ... (182 left in all).
+Queue now (US, no official file yet, by run count, after the ones skipped above): black-mountain (NH), cooper, montana-snowbowl, red-lodge-mountain, greek-peak-mountain, tenney-mountain, pebble-creek, sunrise-park, mount-abram, ... (182 left in all).
 The older line below is out of date.
 then the rest of the US list biggest first.
 
