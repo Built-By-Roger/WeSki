@@ -42,7 +42,8 @@ reaches the live site, the live site changes only when an owner publishes a rele
    run fails, an issue "Forecast check on the live site failed" is open. Neither workflow blocks pull requests.
 7. **Review.** The other person reviews: Zach reviews Connor's pull requests and Connor reviews Zach's. A Claude review
    can help, but a person approves. Address comments by pushing more commits to the same branch.
-8. **Merge = test site.** Merging into `main` runs every test and then puts `main` on the test site ("Test site" below).
+8. **Merge = test site.** Merging into `main` runs every test and then puts `main`, plus the features still being tried
+   there, on the test site ("Test site" below).
    The live site and the phone apps do not change. Merge only when the checks pass and the review is approved. Use
    "Squash and merge" so each change is one commit with a plain-language message.
 9. **Release = live.** Either owner publishes a release when what is on the test site is ready for skiers: see
@@ -185,14 +186,42 @@ sends sign-in codes to the testers only, and that server code gets no access to 
 **Use it before merging** a change to `worker/`, `src/account.js`, the group screens or the pass screens:
 
 1. Bring the branch up to date with `main`, then run `node tools/preview/deploy.mjs`. The next merge to
-   `main` replaces it with `main`, and the job "test-site" of that Deploy run must be green.
+   `main` replaces it with `main` plus the features being tried there (below), and the job "test-site" of that Deploy run must be
+   green. To keep it there after merges, give its pull request the label `test-site` (below).
 2. Open the site. Someone not signed in counts as a tester with a pass (owner, 2026-12-13; "Simulate free tier" in
    Appearance & advanced shows the free app). To try real sign-in: pass screen → Sign out (this ends the tester pass on
    that phone), then sign in with a tester's address.
 3. Buy a Day Pass with the test card 4242 4242 4242 4242 (any future date, security code 100).
 4. Create a group, and join it from a second phone.
 
-It holds the newest `main`, so it is ahead of the live site until the next release: a mountain that is merged but not
+**Features on the test site (#458, owner 2026-12-14).** The test site is `main` plus every feature still being tried
+there. A feature is on it while its pull request into `main` is open and has the label **`test-site`**; nothing else is
+needed. When one is merged it is part of `main`, and after the merge the others are built on top of the new `main`
+(`tools/preview/features.sh`). A feature is never taken off the test site because of a clash:
+
+1. **Before a merge.** The required check "Checks / lint" combines the pull request with every `test-site` feature and
+   builds the result: exactly what the test site will be after the merge. If it clashes with one, or does not build, the
+   check fails and names it, and the pull request cannot be merged. Map Studio pull requests run the same check. In the usual case (a feature already on the test site is merged) nothing can
+   clash, since the test site already held that combination. Whoever merges (usually a
+   Claude session) first updates that feature's branch to work with the change (merge the pull request's branch into it,
+   solve the clash, run the tests, push), then merges. The feature stays on the test site, updated.
+2. **Safety nets, for a merge forced past the checks** (an owner's emergency override) **or two features changed after
+   their last check:** if two features still clash after a merge, the test site combines them
+   anyway, keeping the feature's own version of the lines that clash, so every feature can still be tried. An issue
+   "Test site: a clash between features needs a look" names the place; fix it properly and the issue closes itself.
+3. **If even that cannot be combined, or does not build,** the job "test-site-build" fails and the test site is not
+   changed: it keeps its previous version, with every feature on it, until the clash is fixed (then Actions → Deploy →
+   Run workflow on `main`).
+
+- **Add a feature:** open its pull request into `main` (a draft is fine) and add the label `test-site`. It shows from the
+  next merge to `main` (or Actions → Deploy → Run workflow on `main`).
+- **Take a feature off** without merging it: remove the label, or close the pull request.
+- The features' code is built in a job without the deploy token. The job "test-site" then sends that build with
+  `main`'s own `tools/preview/deploy.mjs` and Worker settings (`--main --prebuilt`), and runs none of the features' code,
+  so nothing on a feature branch can reach the live site. A feature that needs a new npm package fails the job
+  "test-site" until it is merged (the test site then keeps its previous version).
+
+It holds the newest `main` and the features being tried, so it is ahead of the live site until the next release: a mountain that is merged but not
 released shows there. Still passed on to the live site, read-only: weather, forecasts and resort status, so a change to that
 server code, and the resort status of a new mountain, only show after the release. Not available: the Map Studio, map help
 and reports, and App Store or Google Play purchases.

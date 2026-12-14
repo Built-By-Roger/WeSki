@@ -74,19 +74,19 @@
   "Ötzilift"
  ],
  "isolated_notes": {
-  "Acherkogel Sektion II": "rule: not joined to the rest of the lifts on the map",
-  "Acherkogelbahn": "rule: not joined to the rest of the lifts on the map",
-  "Balbach": "rule: not joined to the rest of the lifts on the map",
-  "Balbach Wiesenlift": "rule: not joined to the rest of the lifts on the map",
-  "Brunnenkopf": "rule: not joined to the rest of the lifts on the map",
-  "Kühtaile": "rule: not joined to the rest of the lifts on the map",
-  "Mohrenkopf": "rule: not joined to the rest of the lifts on the map",
-  "Ochsengartenbahn": "rule: not joined to the rest of the lifts on the map",
-  "Weselelift": "rule: not joined to the rest of the lifts on the map",
-  "Wetterkreuzbahn": "rule: not joined to the rest of the lifts on the map",
-  "WidiLift": "rule: not joined to the rest of the lifts on the map",
-  "Zirbenlift": "rule: not joined to the rest of the lifts on the map",
-  "Ötzilift": "rule: not joined to the rest of the lifts on the map"
+  "Acherkogel Sektion II": "Hochoetz sector: the western part of the ski area above Oetz, about 4 km of mountain from the Kühtai sector; no lift or run on the map joins the two, so each is its own set of lifts",
+  "Acherkogelbahn": "Hochoetz sector: the western part of the ski area above Oetz, about 4 km of mountain from the Kühtai sector; no lift or run on the map joins the two, so each is its own set of lifts",
+  "Balbach": "Hochoetz sector: the western part of the ski area above Oetz, about 4 km of mountain from the Kühtai sector; no lift or run on the map joins the two, so each is its own set of lifts",
+  "Balbach Wiesenlift": "Hochoetz sector: the western part of the ski area above Oetz, about 4 km of mountain from the Kühtai sector; no lift or run on the map joins the two, so each is its own set of lifts",
+  "Brunnenkopf": "Hochoetz sector: the western part of the ski area above Oetz, about 4 km of mountain from the Kühtai sector; no lift or run on the map joins the two, so each is its own set of lifts",
+  "Kühtaile": "Hochoetz sector: the western part of the ski area above Oetz, about 4 km of mountain from the Kühtai sector; no lift or run on the map joins the two, so each is its own set of lifts",
+  "Mohrenkopf": "Hochoetz sector: the western part of the ski area above Oetz, about 4 km of mountain from the Kühtai sector; no lift or run on the map joins the two, so each is its own set of lifts",
+  "Ochsengartenbahn": "Hochoetz sector: the western part of the ski area above Oetz, about 4 km of mountain from the Kühtai sector; no lift or run on the map joins the two, so each is its own set of lifts",
+  "Weselelift": "Hochoetz sector: the western part of the ski area above Oetz, about 4 km of mountain from the Kühtai sector; no lift or run on the map joins the two, so each is its own set of lifts",
+  "Wetterkreuzbahn": "Hochoetz sector: the western part of the ski area above Oetz, about 4 km of mountain from the Kühtai sector; no lift or run on the map joins the two, so each is its own set of lifts",
+  "WidiLift": "Hochoetz sector: the western part of the ski area above Oetz, about 4 km of mountain from the Kühtai sector; no lift or run on the map joins the two, so each is its own set of lifts",
+  "Zirbenlift": "Hochoetz sector: the western part of the ski area above Oetz, about 4 km of mountain from the Kühtai sector; no lift or run on the map joins the two, so each is its own set of lifts",
+  "Ötzilift": "Hochoetz sector: the western part of the ski area above Oetz, about 4 km of mountain from the Kühtai sector; no lift or run on the map joins the two, so each is its own set of lifts"
  },
- "hold": "lifts not joined to the rest of the map (isolated by rule): Acherkogelbahn, Brunnenkopf, Acherkogel Sektion II, Ochsengartenbahn, Kühtaile, Mohrenkopf, Balbach, Wetterkreuzbahn"
+ "combined_note": "One map for the Hochoetz-Kühtai ski area (the resort's own name): the Hochoetz sector near Oetz and the Kühtai sector, which are separate parts with no lift or run between them. The smaller Kühtai-only map is held as a duplicate."
 }

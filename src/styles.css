@@ -1154,6 +1154,10 @@ html.paying :is(iframe.paddle-frame-overlay, iframe.paddle-frame, iframe[name="p
 .modal-box.report-member textarea.field { width: 100%; margin: 8px 0 12px; }
 .modal-box.report-member .note { font-size: 13px; margin-top: 8px; }
 
+/* A mountain's local name (白樺2in1スキー場) under the name shown in the app's language (owner, 2026-12-13 and 12-14) */
+.mrow small.local { display: block; font-size: 13.5px; opacity: .65; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#resort-card .local { margin: 2px 0 0; color: #dce8f3; opacity: .75; font-size: 15px; }
+
 /* "Resume sharing" after the app was opened again (#323): beside the map buttons, above the mountain bar */
 #resume-bar { position: absolute; left: 12px; right: 76px; max-width: 320px; bottom: calc(var(--tabs) + 84px); z-index: 4; padding: 14px; border-radius: 18px;
   background: var(--panel); color: var(--ink); border: 1px solid var(--edge); box-shadow: 0 4px 16px rgba(0, 0, 0, .3); transition: opacity .45s; }

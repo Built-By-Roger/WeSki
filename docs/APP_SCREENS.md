@@ -65,6 +65,13 @@ screen" in `CLAUDE.md`; `tests/i18n.test.js` checks slots and gaps.
 Place names: `src/placenames.js` translates common words only (hut, top station, lake…) and shows the meaning in
 brackets under the real name on the map, in search and in the place card; proper names are left alone. Translations
 were written by Claude, not checked by native speakers.
+Mountain names (owner, 2026-12-14): in English the English or Latin-letter name comes first and the mountain's own
+name underneath (白樺2in1スキー場 under Shirakaba 2 in 1); in another language the name in that language (OpenStreetMap's
+`name:<lang>`) comes first, else the English one, with the mountain's own name underneath when different. The names are
+in `public/data/index.json` (`name`, `local`, `names`), made by `tools/place_names.py` from the resort's OpenStreetMap
+outline (`tools/fetch_names.py` → `tools/names_i18n.json`; run it again after adding mountains) and
+`tools/english_names.json` for mountains OpenStreetMap names only in their own script; the app picks them in
+`src/mountainnames.js`. Search finds a mountain by any of its names.
 
 ## Emergency button (2026-11-23, issue #92)
 

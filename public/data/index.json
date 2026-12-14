@@ -1,7 +1,7 @@
 [
  {
   "id": "191-yawata-highland-191",
-  "name": "\u3084\u308f\u305f\u30cf\u30a4\u30e9\u30f3\u30c9\uff11\uff19\uff11\u30ea\u30be\u30fc\u30c8, Yawata Highland 191",
+  "name": "Yawata Highland 191",
   "region": "Hiroshima Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 34.69355,
@@ -18,11 +18,12 @@
   "ext": [
    1666,
    1246
-  ]
+  ],
+  "local": "\u3084\u308f\u305f\u30cf\u30a4\u30e9\u30f3\u30c9\uff11\uff19\uff11\u30ea\u30be\u30fc\u30c8"
  },
  {
   "id": "2in1-shirakaba-2-in-1",
-  "name": "\u767d\u6a3a2in1\u30b9\u30ad\u30fc\u5834, Shirakaba 2 in 1",
+  "name": "Shirakaba 2 in 1",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.09119,
@@ -39,11 +40,12 @@
   "ext": [
    1932,
    1778
-  ]
+  ],
+  "local": "\u767d\u6a3a2in1\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "3-5-3-5-pigadia",
-  "name": "\u03a7\u03b9\u03bf\u03bd\u03bf\u03b4\u03c1\u03bf\u03bc\u03b9\u03ba\u03cc \u039a\u03ad\u03bd\u03c4\u03c1\u03bf 3-5 \u03a0\u03b7\u03b3\u03ac\u03b4\u03b9\u03b1, 3-5 Pigadia",
+  "name": "3-5 Pigadia",
   "region": "Central Macedonia, GR",
   "tz": "Europe/Athens",
   "lat": 40.62657,
@@ -61,11 +63,12 @@
   "ext": [
    1708,
    2856
-  ]
+  ],
+  "local": "\u03a7\u03b9\u03bf\u03bd\u03bf\u03b4\u03c1\u03bf\u03bc\u03b9\u03ba\u03cc \u039a\u03ad\u03bd\u03c4\u03c1\u03bf 3-5 \u03a0\u03b7\u03b3\u03ac\u03b4\u03b9\u03b1"
  },
  {
   "id": "365-imajo-365",
-  "name": "\u4eca\u5e84365\u30b9\u30ad\u30fc\u5834, Imajo 365",
+  "name": "Imajo 365",
   "region": "Fukui Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 35.72111,
@@ -82,7 +85,8 @@
   "ext": [
    2198,
    1806
-  ]
+  ],
+  "local": "\u4eca\u5e84365\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "4-vallees-verbier-la-tzoumaz-nendaz-veys",
@@ -107,7 +111,7 @@
  },
  {
   "id": "47-hakuba-47",
-  "name": "\u767d\u99ac47, Hakuba 47",
+  "name": "Hakuba 47",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.66055,
@@ -124,7 +128,11 @@
   "ext": [
    2814,
    3612
-  ]
+  ],
+  "local": "\u767d\u99ac47",
+  "names": {
+   "ja": "\u767d\u99ac47"
+  }
  },
  {
   "id": "49-north-mountain",
@@ -170,7 +178,7 @@
  },
  {
   "id": "adatara-kogen",
-  "name": "\u3042\u3060\u305f\u3089\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Adatara Kogen",
+  "name": "Adatara Kogen",
   "region": "Fukushima Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 37.62168,
@@ -187,7 +195,8 @@
   "ext": [
    1694,
    1260
-  ]
+  ],
+  "local": "\u3042\u3060\u305f\u3089\u9ad8\u539f\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "adelboden-lenk",
@@ -361,7 +370,7 @@
  },
  {
   "id": "aizu-kogen-daikura",
-  "name": "\u4f1a\u6d25\u9ad8\u539f\u3060\u3044\u304f\u3089\u30b9\u30ad\u30fc\u5834, Aizu Kogen Daikura",
+  "name": "Aizu Kogen Daikura",
   "region": "Fukushima Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 37.17619,
@@ -378,11 +387,12 @@
   "ext": [
    2324,
    1680
-  ]
+  ],
+  "local": "\u4f1a\u6d25\u9ad8\u539f\u3060\u3044\u304f\u3089\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "aizu-kogen-takahata",
-  "name": "\u4f1a\u6d25\u9ad8\u539f \u9ad8\u7551\u30b9\u30ad\u30fc\u5834, Aizu Kogen Takahata",
+  "name": "Aizu Kogen Takahata",
   "region": "Fukushima Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 37.08439,
@@ -399,11 +409,12 @@
   "ext": [
    2212,
    2772
-  ]
+  ],
+  "local": "\u4f1a\u6d25\u9ad8\u539f \u9ad8\u7551\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "aizukogen-nango",
-  "name": "\u5357\u90f7\u30b9\u30ad\u30fc\u5834, Aizukogen Nango",
+  "name": "Aizukogen Nango",
   "region": "Fukushima Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 37.25624,
@@ -420,7 +431,8 @@
   "ext": [
    3108,
    2296
-  ]
+  ],
+  "local": "\u5357\u90f7\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "al-skisenter",
@@ -745,7 +757,7 @@
  },
  {
   "id": "amihari-onsen",
-  "name": "\u7db2\u5f35\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Amihari Onsen",
+  "name": "Amihari Onsen",
   "region": "Iwate Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 39.83942,
@@ -762,7 +774,8 @@
   "ext": [
    1624,
    3598
-  ]
+  ],
+  "local": "\u7db2\u5f35\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "ancelle",
@@ -829,7 +842,7 @@
  },
  {
   "id": "ani-mt-moriyoshi",
-  "name": "\u68ee\u5409\u5c71\u963f\u4ec1\u30b9\u30ad\u30fc\u5834, Ani (Mt. Moriyoshi)",
+  "name": "Ani (Mt. Moriyoshi)",
   "region": "Akita Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 39.97644,
@@ -846,7 +859,8 @@
   "ext": [
    3528,
    3514
-  ]
+  ],
+  "local": "\u68ee\u5409\u5c71\u963f\u4ec1\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "anilio-metsovo",
@@ -980,7 +994,7 @@
  },
  {
   "id": "aomori-spring",
-  "name": "\u9752\u68ee\u30b9\u30d7\u30ea\u30f3\u30b0\u30fb\u30b9\u30ad\u30fc\u30ea\u30be\u30fc\u30c8, Aomori Spring",
+  "name": "Aomori Spring",
   "region": "Aomori Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 40.66918,
@@ -997,7 +1011,8 @@
   "ext": [
    2632,
    3878
-  ]
+  ],
+  "local": "\u9752\u68ee\u30b9\u30d7\u30ea\u30f3\u30b0\u30fb\u30b9\u30ad\u30fc\u30ea\u30be\u30fc\u30c8"
  },
  {
   "id": "apache",
@@ -1109,7 +1124,7 @@
  },
  {
   "id": "arai-snow",
-  "name": "\u30a2\u30e9\u30a4\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8, ARAI SNOW RESORT",
+  "name": "ARAI SNOW RESORT",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.99314,
@@ -1126,6 +1141,32 @@
   "ext": [
    4676,
    2632
+  ],
+  "local": "\u30a2\u30e9\u30a4\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8",
+  "names": {
+   "ja": "\u30a2\u30e9\u30a4\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8"
+  }
+ },
+ {
+  "id": "aramon-cerler",
+  "name": "Aram\u00f3n Cerler",
+  "region": "Huesca, Spain",
+  "tz": "Europe/Madrid",
+  "lat": 42.54403,
+  "lon": 0.55591,
+  "baseLat": 42.60295,
+  "baseLon": 0.52599,
+  "top": 2619,
+  "base": 1128,
+  "trails": 70,
+  "lifts": 21,
+  "zones": true,
+  "bytes": 1428628,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7364,
+   7630
   ]
  },
  {
@@ -1344,7 +1385,7 @@
  },
  {
   "id": "asarigawa-onsen",
-  "name": "\u671d\u91cc\u5ddd\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Asarigawa Onsen",
+  "name": "Asarigawa Onsen",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 43.1312,
@@ -1361,7 +1402,11 @@
   "ext": [
    2604,
    2478
-  ]
+  ],
+  "local": "\u671d\u91cc\u5ddd\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u671d\u91cc\u5ddd\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "ascou",
@@ -1836,7 +1881,7 @@
  },
  {
   "id": "base-chunkurchak",
-  "name": "\u0413\u043e\u0440\u043d\u043e\u043b\u044b\u0436\u043d\u0430\u044f \u0431\u0430\u0437\u0430 \u0427\u0443\u043d\u043a\u0443\u0440\u0447\u0430\u043a, Ski base Chunkurchak",
+  "name": "Ski base Chunkurchak",
   "region": "Chuy, KG",
   "tz": "Asia/Bishkek",
   "lat": 42.62265,
@@ -1854,7 +1899,8 @@
   "ext": [
    1722,
    2898
-  ]
+  ],
+  "local": "\u0413\u043e\u0440\u043d\u043e\u043b\u044b\u0436\u043d\u0430\u044f \u0431\u0430\u0437\u0430 \u0427\u0443\u043d\u043a\u0443\u0440\u0447\u0430\u043a"
  },
  {
   "id": "bear-creek-mountain-slopes",
@@ -2005,7 +2051,7 @@
  },
  {
   "id": "beidahu",
-  "name": "Beidahu Ski Resort, \u5317\u5927\u6e56\u6ed1\u96ea\u5ea6\u5047\u533a",
+  "name": "Beidahu Ski Resort",
   "region": "Jilin, China",
   "tz": "Asia/Shanghai",
   "lat": 43.41143,
@@ -2023,11 +2069,15 @@
   "ext": [
    6916,
    3654
-  ]
+  ],
+  "local": "\u5317\u5927\u6e56\u6ed1\u96ea\u5ea6\u5047\u533a",
+  "names": {
+   "zh": "\u5317\u5927\u6e56\u6ed1\u96ea\u5ea6\u5047\u533a"
+  }
  },
  {
   "id": "beijing-huaibei-international",
-  "name": "\u6000\u5317\u56fd\u9645\u6ed1\u96ea\u573a, Beijing Huaibei International",
+  "name": "Beijing Huaibei International",
   "region": "Beijing, China",
   "tz": "Asia/Shanghai",
   "lat": 40.44698,
@@ -2045,11 +2095,12 @@
   "ext": [
    1820,
    1512
-  ]
+  ],
+  "local": "\u6000\u5317\u56fd\u9645\u6ed1\u96ea\u573a"
  },
  {
   "id": "beijing-yuyang-international",
-  "name": "\u5317\u4eac\u6e14\u9633\u56fd\u9645\u6ed1\u96ea\u573a, Beijing Yuyang International",
+  "name": "Beijing Yuyang International",
   "region": "Beijing, China",
   "tz": "Asia/Shanghai",
   "lat": 40.06637,
@@ -2067,7 +2118,8 @@
   "ext": [
    1386,
    2142
-  ]
+  ],
+  "local": "\u5317\u4eac\u6e14\u9633\u56fd\u9645\u6ed1\u96ea\u573a"
  },
  {
   "id": "beitostlen-skisenter",
@@ -2495,7 +2547,10 @@
   "ext": [
    1722,
    2492
-  ]
+  ],
+  "names": {
+   "de": "Bila"
+  }
  },
  {
   "id": "bittersweet",
@@ -2520,7 +2575,7 @@
  },
  {
   "id": "biwako-valley",
-  "name": "\u3073\u308f\u6e56\u30d0\u30ec\u30a4 \u30b9\u30ad\u30fc\u5834, Biwako Valley",
+  "name": "Biwako Valley",
   "region": "Shiga Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 35.20985,
@@ -2537,7 +2592,8 @@
   "ext": [
    2968,
    2548
-  ]
+  ],
+  "local": "\u3073\u308f\u6e56\u30d0\u30ec\u30a4 \u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "bjorkliden",
@@ -2692,7 +2748,7 @@
  },
  {
   "id": "blanche-takayama",
-  "name": "\u30d6\u30e9\u30f3\u30b7\u30e5\u305f\u304b\u3084\u307e\u30b9\u30ad\u30fc\u5834, Blanche Takayama",
+  "name": "Blanche Takayama",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.12613,
@@ -2709,7 +2765,8 @@
   "ext": [
    2338,
    3402
-  ]
+  ],
+  "local": "\u30d6\u30e9\u30f3\u30b7\u30e5\u305f\u304b\u3084\u307e\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "blasjons-fjallanlaggning",
@@ -3391,7 +3448,10 @@
   "ext": [
    4228,
    5390
-  ]
+  ],
+  "names": {
+   "de": "Brigels-Waltenburg-Andiast"
+  }
  },
  {
   "id": "brighton",
@@ -3476,7 +3536,11 @@
   "ext": [
    6076,
    3556
-  ]
+  ],
+  "names": {
+   "de": "Brixen Plose",
+   "it": "Plose di Bressanone"
+  }
  },
  {
   "id": "bromley-mountain-bromley-mountain",
@@ -3843,7 +3907,7 @@
  },
  {
   "id": "bukowina",
-  "name": "\u0411\u0443\u043a\u043e\u0432\u0435\u043b\u044c, Bukowina",
+  "name": "Bukowina",
   "region": "Ivano-Frankivs'k, UA",
   "tz": "Europe/Kyiv",
   "lat": 48.36813,
@@ -3861,7 +3925,8 @@
   "ext": [
    5278,
    5306
-  ]
+  ],
+  "local": "\u0411\u0443\u043a\u043e\u0432\u0435\u043b\u044c"
  },
  {
   "id": "burchen-torbel",
@@ -4118,6 +4183,28 @@
   ]
  },
  {
+  "id": "campiglio-dolomiti-di-brenta",
+  "name": "Madonna di Campiglio \u2013 Pinzolo",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.21113,
+  "lon": 10.90211,
+  "baseLat": 46.16352,
+  "baseLon": 10.76571,
+  "top": 2509,
+  "base": 792,
+  "trails": 64,
+  "lifts": 34,
+  "zones": true,
+  "bytes": 2007978,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   11352,
+   12254
+  ]
+ },
+ {
   "id": "camurac",
   "name": "Camurac",
   "region": "Aude, France",
@@ -4353,7 +4440,7 @@
  },
  {
   "id": "centar-ravna-planina-pale-center-ravna-p",
-  "name": "Ski centar \"Ravna Planina\", Pale, Ski Center \"Ravna Planina\" Pale, \u0421\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u0420\u0430\u0432\u043d\u0430 \u041f\u043b\u0430\u043d\u0438\u043d\u0430, \u041f\u0430\u043b\u0435",
+  "name": "Ski centar \"Ravna Planina\"",
   "region": "Republic of Srpska, BA",
   "tz": "Europe/Sarajevo",
   "lat": 43.77907,
@@ -4371,7 +4458,8 @@
   "ext": [
    1722,
    2142
-  ]
+  ],
+  "local": "\u0421\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u0420\u0430\u0432\u043d\u0430 \u041f\u043b\u0430\u043d\u0438\u043d\u0430"
  },
  {
   "id": "center-brezovica",
@@ -4397,7 +4485,7 @@
  },
  {
   "id": "center-kopaonik",
-  "name": "\u0421\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u041a\u043e\u043f\u0430\u043e\u043d\u0438\u043a, Ski Center Kopaonik",
+  "name": "Ski Center Kopaonik",
   "region": "Mitrovica, RS",
   "tz": "Europe/Belgrade",
   "lat": 43.26961,
@@ -4415,7 +4503,8 @@
   "ext": [
    7392,
    6902
-  ]
+  ],
+  "local": "\u0421\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u041a\u043e\u043f\u0430\u043e\u043d\u0438\u043a"
  },
  {
   "id": "center-lavarone",
@@ -4766,7 +4855,7 @@
  },
  {
   "id": "changbaishan-international",
-  "name": "ChangBaiShan International (\u957f\u767d\u5c71)",
+  "name": "ChangBaiShan International",
   "region": "Jilin, China",
   "tz": "Asia/Shanghai",
   "lat": 42.0987,
@@ -4784,7 +4873,8 @@
   "ext": [
    2898,
    3178
-  ]
+  ],
+  "local": "\u957f\u767d\u5c71"
  },
  {
   "id": "chantecler",
@@ -4853,7 +4943,7 @@
  },
  {
   "id": "charmant-hiuchi-snow",
-  "name": "\u30b7\u30e3\u30eb\u30de\u30f3\u706b\u6253, Charmant Hiuchi Snow",
+  "name": "Charmant Hiuchi Snow",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.9915,
@@ -4870,7 +4960,8 @@
   "ext": [
    1904,
    2156
-  ]
+  ],
+  "local": "\u30b7\u30e3\u30eb\u30de\u30f3\u706b\u6253"
  },
  {
   "id": "charmey",
@@ -4895,7 +4986,7 @@
  },
  {
   "id": "chateraise-valley-koumi",
-  "name": "\u30b7\u30e3\u30c8\u30ec\u30fc\u30bc\u30b9\u30ad\u30fc\u30d0\u30ec\u30fc\u5c0f\u6d77, Chateraise Ski Valley Koumi",
+  "name": "Chateraise Ski Valley Koumi",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.05078,
@@ -4912,7 +5003,8 @@
   "ext": [
    2576,
    1848
-  ]
+  ],
+  "local": "\u30b7\u30e3\u30c8\u30ec\u30fc\u30bc\u30b9\u30ad\u30fc\u30d0\u30ec\u30fc\u5c0f\u6d77"
  },
  {
   "id": "cherry-peak",
@@ -5962,7 +6054,7 @@
  },
  {
   "id": "dombay",
-  "name": "\u0414\u043e\u043c\u0431\u0430\u0439, Dombay",
+  "name": "Dombay",
   "region": "Karachay-Cherkess, RU",
   "tz": "Europe/Moscow",
   "lat": 43.29016,
@@ -5980,7 +6072,8 @@
   "ext": [
    5460,
    2954
-  ]
+  ],
+  "local": "\u0414\u043e\u043c\u0431\u0430\u0439"
  },
  {
   "id": "domobianca",
@@ -6091,7 +6184,7 @@
  },
  {
   "id": "dynaland",
-  "name": "\u30c0\u30a4\u30ca\u30e9\u30f3\u30c9\u30b9\u30ad\u30fc\u5834, Dynaland",
+  "name": "Dynaland",
   "region": "Gifu Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 35.99546,
@@ -6108,7 +6201,8 @@
   "ext": [
    2520,
    2002
-  ]
+  ],
+  "local": "\u30c0\u30a4\u30ca\u30e9\u30f3\u30c9\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "eaglecrest",
@@ -6176,7 +6270,7 @@
  },
  {
   "id": "echo-valley-nagano-prefecture",
-  "name": "\u30a8\u30b3\u30fc\u30d0\u30ec\u30fc, Echo Valley",
+  "name": "Echo Valley",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.11646,
@@ -6193,7 +6287,8 @@
   "ext": [
    2702,
    1694
-  ]
+  ],
+  "local": "\u30a8\u30b3\u30fc\u30d0\u30ec\u30fc"
  },
  {
   "id": "echo-valley-washington",
@@ -6218,7 +6313,7 @@
  },
  {
   "id": "edelweis",
-  "name": "\u042d\u0434\u0435\u043b\u044c\u0432\u0435\u0439\u0441 (Edelweis)",
+  "name": "Edelweis",
   "region": "Kamchatka, RU",
   "tz": "Asia/Kamchatka",
   "lat": 53.01543,
@@ -6236,11 +6331,12 @@
   "ext": [
    1890,
    2114
-  ]
+  ],
+  "local": "\u042d\u0434\u0435\u043b\u044c\u0432\u0435\u0439\u0441"
  },
  {
   "id": "edelweiss",
-  "name": "\u30a8\u30fc\u30c7\u30eb\u30ef\u30a4\u30b9\u30b9\u30ad\u30fc\u30ea\u30be\u30fc\u30c8, Edelweiss",
+  "name": "Edelweiss",
   "region": "Tochigi Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.91298,
@@ -6257,7 +6353,8 @@
   "ext": [
    1722,
    2282
-  ]
+  ],
+  "local": "\u30a8\u30fc\u30c7\u30eb\u30ef\u30a4\u30b9\u30b9\u30ad\u30fc\u30ea\u30be\u30fc\u30c8"
  },
  {
   "id": "edsasdalen",
@@ -6411,7 +6508,7 @@
  },
  {
   "id": "elysian-gangchon",
-  "name": "\uc5d8\ub9ac\uc2dc\uc548 \uac15\ucd0c, Elysian Gangchon",
+  "name": "Elysian Gangchon",
   "region": "Kangwon-Do, South Korea",
   "tz": "Asia/Seoul",
   "lat": 37.81475,
@@ -6429,7 +6526,8 @@
   "ext": [
    1694,
    1680
-  ]
+  ],
+  "local": "\uc5d8\ub9ac\uc2dc\uc548 \uac15\ucd0c"
  },
  {
   "id": "embergeralm",
@@ -6451,6 +6549,27 @@
   "ext": [
    1778,
    2198
+  ]
+ },
+ {
+  "id": "engelberg-titlis",
+  "name": "Engelberg Titlis",
+  "region": "Nidwalden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.77085,
+  "lon": 8.42639,
+  "baseLat": 46.81622,
+  "baseLon": 8.39665,
+  "top": 3038,
+  "base": 997,
+  "trails": 25,
+  "lifts": 23,
+  "zones": true,
+  "bytes": 893664,
+  "checked": false,
+  "ext": [
+   6006,
+   5964
   ]
  },
  {
@@ -6870,7 +6989,7 @@
  },
  {
   "id": "fanpark-bobrovy-log",
-  "name": "\u0424\u0430\u043d\u043f\u0430\u0440\u043a \u0411\u043e\u0431\u0440\u043e\u0432\u044b\u0439 \u043b\u043e\u0433 (Fanpark Bobrovy Log)",
+  "name": "Fanpark Bobrovy Log",
   "region": "Krasnoyarsk, RU",
   "tz": "Asia/Krasnoyarsk",
   "lat": 55.95418,
@@ -6888,7 +7007,8 @@
   "ext": [
    3052,
    2394
-  ]
+  ],
+  "local": "\u0424\u0430\u043d\u043f\u0430\u0440\u043a \u0411\u043e\u0431\u0440\u043e\u0432\u044b\u0439 \u043b\u043e\u0433"
  },
  {
   "id": "feldberg",
@@ -7106,7 +7226,10 @@
   "ext": [
    9184,
    5796
-  ]
+  ],
+  "names": {
+   "it": "Area sciistica Folgaria"
+  }
  },
  {
   "id": "folgarida-marilleva",
@@ -7281,7 +7404,7 @@
  },
  {
   "id": "fu-s-snow",
-  "name": "\u30d5\u30c3\u30ba\u30b9\u30ce\u30fc\u30a8\u30ea\u30a2, Fu's snow area",
+  "name": "Fu's snow area",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 42.94618,
@@ -7298,11 +7421,15 @@
   "ext": [
    1372,
    1862
-  ]
+  ],
+  "local": "\u30d5\u30c3\u30ba\u30b9\u30ce\u30fc\u30a8\u30ea\u30a2",
+  "names": {
+   "ja": "\u30d5\u30c3\u30ba\u30b9\u30ce\u30fc\u30a8\u30ea\u30a2"
+  }
  },
  {
   "id": "fujimi-panorama",
-  "name": "\u5bcc\u58eb\u898b\u30d1\u30ce\u30e9\u30de\u30ea\u30be\u30fc\u30c8, Fujimi Panorama",
+  "name": "Fujimi Panorama",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 35.90523,
@@ -7319,11 +7446,12 @@
   "ext": [
    3206,
    1792
-  ]
+  ],
+  "local": "\u5bcc\u58eb\u898b\u30d1\u30ce\u30e9\u30de\u30ea\u30be\u30fc\u30c8"
  },
  {
   "id": "fukui-izumi",
-  "name": "\u798f\u4e95\u548c\u6cc9\u30b9\u30ad\u30fc\u5834, Fukui Izumi",
+  "name": "Fukui Izumi",
   "region": "Fukui Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 35.935,
@@ -7340,7 +7468,8 @@
   "ext": [
    2240,
    1540
-  ]
+  ],
+  "local": "\u798f\u4e95\u548c\u6cc9\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "fulufjellet-alpinsenter",
@@ -7388,7 +7517,7 @@
  },
  {
   "id": "furano",
-  "name": "\u5bcc\u826f\u91ce\u30b9\u30ad\u30fc\u5834, Furano ski resort, \u3075\u3089\u306e\u30b9\u30ad\u30fc\u5834",
+  "name": "Furano ski resort",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 43.32432,
@@ -7405,7 +7534,11 @@
   "ext": [
    4200,
    3416
-  ]
+  ],
+  "local": "\u5bcc\u826f\u91ce\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u5bcc\u826f\u91ce\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "fussener-jochle-gran",
@@ -7453,7 +7586,7 @@
  },
  {
   "id": "gala-yuzawa-snow",
-  "name": "\u30ac\u30fc\u30e9\u6e6f\u6ca2\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8, Gala Yuzawa Snow",
+  "name": "Gala Yuzawa Snow",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.94394,
@@ -7470,7 +7603,11 @@
   "ext": [
    3612,
    3402
-  ]
+  ],
+  "local": "\u30ac\u30fc\u30e9\u6e6f\u6ca2\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8",
+  "names": {
+   "ja": "\u30ac\u30fc\u30e9\u6e6f\u6ca2\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8"
+  }
  },
  {
   "id": "galibier-thabor",
@@ -7669,7 +7806,7 @@
  },
  {
   "id": "geihoku-kokusai",
-  "name": "\u82b8\u5317\u56fd\u969b\u30b9\u30ad\u30fc\u5834, Geihoku Kokusai",
+  "name": "Geihoku Kokusai",
   "region": "Hiroshima Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 34.71202,
@@ -7686,7 +7823,8 @@
   "ext": [
    3108,
    2002
-  ]
+  ],
+  "local": "\u82b8\u5317\u56fd\u969b\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "geikopf",
@@ -7971,7 +8109,7 @@
  },
  {
   "id": "gorny-vozdukh-mountain-air",
-  "name": "\u0413\u043e\u0440\u043d\u044b\u0439 \u0412\u043e\u0437\u0434\u0443\u0445 (Gorny Vozdukh Mountain Air)",
+  "name": "Gorny Vozdukh Mountain Air",
   "region": "Sakhalin, RU",
   "tz": "Asia/Sakhalin",
   "lat": 46.93444,
@@ -7989,7 +8127,8 @@
   "ext": [
    8414,
    5306
-  ]
+  ],
+  "local": "\u0413\u043e\u0440\u043d\u044b\u0439 \u0412\u043e\u0437\u0434\u0443\u0445"
  },
  {
   "id": "goulier-neige",
@@ -8035,7 +8174,7 @@
  },
  {
   "id": "grand-sunpia-inawashiro",
-  "name": "\u30b0\u30e9\u30f3\u30c9\u30b5\u30f3\u30d4\u30a2\u732a\u82d7\u4ee3\u30ea\u30be\u30fc\u30c8\u30b9\u30ad\u30fc\u5834, Grand Sunpia Inawashiro",
+  "name": "Grand Sunpia Inawashiro",
   "region": "Fukushima Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 37.59359,
@@ -8052,7 +8191,8 @@
   "ext": [
    1988,
    2632
-  ]
+  ],
+  "local": "\u30b0\u30e9\u30f3\u30c9\u30b5\u30f3\u30d4\u30a2\u732a\u82d7\u4ee3\u30ea\u30be\u30fc\u30c8\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "grand-targhee",
@@ -8077,7 +8217,7 @@
  },
  {
   "id": "grandeco-snow",
-  "name": "\u30b0\u30e9\u30f3\u30c7\u30b3\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8, Grandeco Snow",
+  "name": "Grandeco Snow",
   "region": "Fukushima Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 37.72356,
@@ -8094,7 +8234,8 @@
   "ext": [
    1918,
    4046
-  ]
+  ],
+  "local": "\u30b0\u30e9\u30f3\u30c7\u30b3\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8"
  },
  {
   "id": "grandvalira",
@@ -8162,7 +8303,7 @@
  },
  {
   "id": "gransnow-okuibuki",
-  "name": "\u30b0\u30e9\u30f3\u30b9\u30ce\u30fc\u5965\u4f0a\u5439, Gransnow Okuibuki",
+  "name": "Gransnow Okuibuki",
   "region": "Gifu Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 35.51365,
@@ -8179,7 +8320,8 @@
   "ext": [
    2296,
    2044
-  ]
+  ],
+  "local": "\u30b0\u30e9\u30f3\u30b9\u30ce\u30fc\u5965\u4f0a\u5439"
  },
  {
   "id": "grasgehren",
@@ -8269,7 +8411,7 @@
  },
  {
   "id": "greenpia-onuma",
-  "name": "\u30b0\u30ea\u30fc\u30f3\u30d4\u30a2\u5927\u6cbc, Greenpia Onuma",
+  "name": "Greenpia Onuma",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 42.01109,
@@ -8286,7 +8428,8 @@
   "ext": [
    1722,
    2100
-  ]
+  ],
+  "local": "\u30b0\u30ea\u30fc\u30f3\u30d4\u30a2\u5927\u6cbc"
  },
  {
   "id": "greolieres-les-neiges",
@@ -8550,7 +8693,7 @@
  },
  {
   "id": "gubaha",
-  "name": "\u0413\u0443\u0431\u0430\u0445\u0430 (Gubaha)",
+  "name": "Gubaha",
   "region": "Perm, RU",
   "tz": "Asia/Yekaterinburg",
   "lat": 58.85354,
@@ -8568,7 +8711,8 @@
   "ext": [
    2268,
    2226
-  ]
+  ],
+  "local": "\u0413\u0443\u0431\u0430\u0445\u0430"
  },
  {
   "id": "gunstock-recreation",
@@ -8614,7 +8758,7 @@
  },
  {
   "id": "hachikogen",
-  "name": "\u30cf\u30c1\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Hachikogen",
+  "name": "Hachikogen",
   "region": "Hyogo Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 35.39507,
@@ -8631,11 +8775,12 @@
   "ext": [
    2170,
    3220
-  ]
+  ],
+  "local": "\u30cf\u30c1\u9ad8\u539f\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "hachimantai-panorama-are",
-  "name": "\u516b\u5e61\u5e73\u30ea\u30be\u30fc\u30c8 \u30d1\u30ce\u30e9\u30de\u30b9\u30ad\u30fc\u5834, Hachimantai Resort Panorama Ski Are",
+  "name": "Hachimantai Resort Panorama Ski Are",
   "region": "Iwate Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 39.87383,
@@ -8652,11 +8797,12 @@
   "ext": [
    1554,
    3122
-  ]
+  ],
+  "local": "\u516b\u5e61\u5e73\u30ea\u30be\u30fc\u30c8 \u30d1\u30ce\u30e9\u30de\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "hachimantai-shimokura",
-  "name": "\u516b\u5e61\u5e73\u30ea\u30be\u30fc\u30c8, Hachimantai Resort Shimokura Ski area",
+  "name": "Hachimantai Resort Shimokura Ski area",
   "region": "Iwate Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 39.89353,
@@ -8673,7 +8819,8 @@
   "ext": [
    3052,
    1680
-  ]
+  ],
+  "local": "\u516b\u5e61\u5e73\u30ea\u30be\u30fc\u30c8"
  },
  {
   "id": "hafjell",
@@ -8743,7 +8890,7 @@
  },
  {
   "id": "hakodate-nanae-snowpark",
-  "name": "\u51fd\u9928\u4e03\u98ef\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, Hakodate Nanae Snowpark",
+  "name": "Hakodate Nanae Snowpark",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 41.95793,
@@ -8760,11 +8907,12 @@
   "ext": [
    2632,
    4130
-  ]
+  ],
+  "local": "\u51fd\u9928\u4e03\u98ef\u30b9\u30ce\u30fc\u30d1\u30fc\u30af"
  },
  {
   "id": "hakuba-cortina",
-  "name": "\u767d\u99ac\u30b3\u30eb\u30c1\u30ca, Hakuba Cortina, \u767d\u99ac\u5ca9\u5cb3\u30b3\u30eb\u30c1\u30ca",
+  "name": "Hakuba Cortina",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.78302,
@@ -8781,11 +8929,15 @@
   "ext": [
    2814,
    2954
-  ]
+  ],
+  "local": "\u767d\u99ac\u30b3\u30eb\u30c1\u30ca",
+  "names": {
+   "ja": "\u767d\u99ac\u5ca9\u5cb3\u30b3\u30eb\u30c1\u30ca"
+  }
  },
  {
   "id": "hakuba-happo-one",
-  "name": "\u767d\u99ac\u516b\u65b9\u5c3e\u6839, Hakuba Happo One",
+  "name": "Hakuba Happo One",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.69704,
@@ -8802,11 +8954,15 @@
   "ext": [
    4452,
    2898
-  ]
+  ],
+  "local": "\u767d\u99ac\u516b\u65b9\u5c3e\u6839",
+  "names": {
+   "ja": "\u767d\u99ac\u516b\u65b9\u5c3e\u6839"
+  }
  },
  {
   "id": "hakuba-iwatake",
-  "name": "\u767d\u99ac\u767d\u99ac\u5ca9\u5cb3, Hakuba Iwatake, \u767d\u99ac\u5ca9\u5cb3",
+  "name": "Hakuba Iwatake",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.72902,
@@ -8823,11 +8979,15 @@
   "ext": [
    3444,
    3150
-  ]
+  ],
+  "local": "\u767d\u99ac\u767d\u99ac\u5ca9\u5cb3",
+  "names": {
+   "ja": "\u767d\u99ac\u5ca9\u5cb3"
+  }
  },
  {
   "id": "hakuba-sanosaka-snow",
-  "name": "\u767d\u99ac\u3055\u306e\u3055\u304b, Hakuba Sanosaka Snow",
+  "name": "Hakuba Sanosaka Snow",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.61982,
@@ -8844,11 +9004,15 @@
   "ext": [
    1946,
    2156
-  ]
+  ],
+  "local": "\u767d\u99ac\u3055\u306e\u3055\u304b",
+  "names": {
+   "ja": "\u767d\u99ac\u3055\u306e\u3055\u304b"
+  }
  },
  {
   "id": "hakusan-senjo-onsen-seymour",
-  "name": "\u767d\u5c71\u30bb\u30a4\u30e2\u30a2\u30b9\u30ad\u30fc\u5834, Hakusan Senjo Onsen Seymour",
+  "name": "Hakusan Senjo Onsen Seymour",
   "region": "Ishikawa Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.33534,
@@ -8865,7 +9029,8 @@
   "ext": [
    2310,
    2282
-  ]
+  ],
+  "local": "\u767d\u5c71\u30bb\u30a4\u30e2\u30a2\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "haldenkopfle",
@@ -9196,7 +9361,7 @@
  },
  {
   "id": "hida-funayama-snow-arkopia",
-  "name": "\u3072\u3060\u821f\u5c71\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8\u30a2\u30eb\u30b3\u30d4\u30a2\u30b9\u30ad\u30fc\u5834\u304f\u308b\u307f, Hida Funayama Snow Resort Arkopia",
+  "name": "Hida Funayama Snow Resort Arkopia",
   "region": "Gifu Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.02838,
@@ -9213,11 +9378,12 @@
   "ext": [
    2254,
    2352
-  ]
+  ],
+  "local": "\u3072\u3060\u821f\u5c71\u30b9\u30ce\u30fc\u30ea\u30be\u30fc\u30c8\u30a2\u30eb\u30b3\u30d4\u30a2\u30b9\u30ad\u30fc\u5834\u304f\u308b\u307f"
  },
  {
   "id": "hida-nagareha",
-  "name": "\u30b9\u30bf\u30fc\u30b7\u30e5\u30d7\u30fc\u30eb\u98db\u9a28\u6d41\u8449\u30b9\u30ad\u30fc\u5834, Hida Nagareha",
+  "name": "Hida Nagareha",
   "region": "Gifu Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.32301,
@@ -9234,7 +9400,8 @@
   "ext": [
    2506,
    3010
-  ]
+  ],
+  "local": "\u30b9\u30bf\u30fc\u30b7\u30e5\u30d7\u30fc\u30eb\u98db\u9a28\u6d41\u8449\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "hidden-valley-highlands",
@@ -9452,7 +9619,7 @@
  },
  {
   "id": "hirugano-kogen",
-  "name": "\u3072\u308b\u304c\u306e\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Hirugano Kogen",
+  "name": "Hirugano Kogen",
   "region": "Gifu Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.00712,
@@ -9469,7 +9636,8 @@
   "ext": [
    1904,
    1386
-  ]
+  ],
+  "local": "\u3072\u308b\u304c\u306e\u9ad8\u539f\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "hoch-imst",
@@ -9626,25 +9794,25 @@
   ]
  },
  {
-  "id": "hochoetz",
-  "name": "Hochoetz",
+  "id": "hochoetz-kuhtai",
+  "name": "Hochoetz-K\u00fchtai",
   "region": "Tyrol, Austria",
   "tz": "Europe/Vienna",
-  "lat": 47.21127,
-  "lon": 10.94846,
+  "lat": 47.23029,
+  "lon": 11.02762,
   "baseLat": 47.19987,
   "baseLon": 10.90307,
-  "top": 2269,
+  "top": 2506,
   "base": 808,
-  "trails": 18,
-  "lifts": 13,
-  "zones": false,
-  "bytes": 841210,
+  "trails": 34,
+  "lifts": 26,
+  "zones": true,
+  "bytes": 1471081,
   "checked": false,
   "coarse": true,
   "ext": [
-   4648,
-   4172
+   11270,
+   4536
   ]
  },
  {
@@ -9735,7 +9903,7 @@
  },
  {
   "id": "hodaigi",
-  "name": "\u5b9d\u53f0\u6a39\u30b9\u30ad\u30fc\u5834, Hodaigi",
+  "name": "Hodaigi",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.82585,
@@ -9752,7 +9920,8 @@
   "ext": [
    3094,
    2394
-  ]
+  ],
+  "local": "\u5b9d\u53f0\u6a39\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "hohenbogen",
@@ -9883,7 +10052,7 @@
  },
  {
   "id": "honokidaira",
-  "name": "\u307b\u3046\u306e\u304d\u5e73\u30b9\u30ad\u30fc\u5834, Honokidaira",
+  "name": "Honokidaira",
   "region": "Gifu Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.16469,
@@ -9900,7 +10069,8 @@
   "ext": [
    1750,
    2086
-  ]
+  ],
+  "local": "\u307b\u3046\u306e\u304d\u5e73\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "hoodoo",
@@ -10228,7 +10398,7 @@
  },
  {
   "id": "iizuna-higashi-kogen",
-  "name": "\u3044\u3044\u3065\u306a\u30ea\u30be\u30fc\u30c8\u30b9\u30ad\u30fc\u5834, IIZUNA HIGASHI KOGEN RESORT",
+  "name": "IIZUNA HIGASHI KOGEN RESORT",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.74379,
@@ -10245,7 +10415,8 @@
   "ext": [
    3024,
    1778
-  ]
+  ],
+  "local": "\u3044\u3044\u3065\u306a\u30ea\u30be\u30fc\u30c8\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "immenstadt",
@@ -10271,7 +10442,7 @@
  },
  {
   "id": "iox-arosa",
-  "name": "\u30a4\u30aa\u30c3\u30af\u30b9\u30fb\u30a2\u30ed\u30fc\u30b6, IOX-AROSA",
+  "name": "IOX-AROSA",
   "region": "Toyama Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.5136,
@@ -10288,7 +10459,8 @@
   "ext": [
    2674,
    1470
-  ]
+  ],
+  "local": "\u30a4\u30aa\u30c3\u30af\u30b9\u30fb\u30a2\u30ed\u30fc\u30b6"
  },
  {
   "id": "isaberg-hestra",
@@ -10314,7 +10486,7 @@
  },
  {
   "id": "ishiuchi-maruyama",
-  "name": "\u77f3\u6253\u4e38\u5c71\u30b9\u30ad\u30fc\u5834, Ishiuchi Maruyama",
+  "name": "Ishiuchi Maruyama",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.96175,
@@ -10331,7 +10503,11 @@
   "ext": [
    2814,
    3122
-  ]
+  ],
+  "local": "\u77f3\u6253\u4e38\u5c71\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u77f3\u6253\u4e38\u5c71\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "iso-syote",
@@ -10378,7 +10554,7 @@
  },
  {
   "id": "itoigawa-seaside-valley",
-  "name": "\u7cf8\u9b5a\u5ddd\u30b7\u30fc\u30b5\u30a4\u30c9\u30d0\u30ec\u30fc\u30b9\u30ad\u30fc\u5834, Itoigawa Seaside Valley",
+  "name": "Itoigawa Seaside Valley",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.92252,
@@ -10395,11 +10571,15 @@
   "ext": [
    2352,
    2996
-  ]
+  ],
+  "local": "\u7cf8\u9b5a\u5ddd\u30b7\u30fc\u30b5\u30a4\u30c9\u30d0\u30ec\u30fc\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u7cf8\u9b5a\u5ddd\u30b7\u30fc\u30b5\u30a4\u30c9\u30d0\u30ec\u30fc\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "iwappara",
-  "name": "\u5ca9\u539f\u30b9\u30ad\u30fc\u5834, Iwappara",
+  "name": "Iwappara",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.9542,
@@ -10416,11 +10596,12 @@
   "ext": [
    1862,
    3388
-  ]
+  ],
+  "local": "\u5ca9\u539f\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "iwate-kogen-snow-park",
-  "name": "\u5ca9\u624b\u9ad8\u539f\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, Iwate Kogen Snow Park",
+  "name": "Iwate Kogen Snow Park",
   "region": "Iwate Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 39.83162,
@@ -10437,7 +10618,8 @@
   "ext": [
    1806,
    2884
-  ]
+  ],
+  "local": "\u5ca9\u624b\u9ad8\u539f\u30b9\u30ce\u30fc\u30d1\u30fc\u30af"
  },
  {
   "id": "jack-frost-mountain",
@@ -10741,7 +10923,7 @@
  },
  {
   "id": "jeunesse-kurikoma",
-  "name": "\u30b8\u30e5\u30cd\u30b9\u6817\u99d2\u30b9\u30ad\u30fc\u5834, Jeunesse Kurikoma",
+  "name": "Jeunesse Kurikoma",
   "region": "Akita Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 39.15558,
@@ -10758,11 +10940,12 @@
   "ext": [
    2632,
    2016
-  ]
+  ],
+  "local": "\u30b8\u30e5\u30cd\u30b9\u6817\u99d2\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "jiigatake-snow",
-  "name": "\u723a\u30ac\u5cb3\u30b9\u30ad\u30fc\u5834, Jiigatake Snow",
+  "name": "Jiigatake Snow",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.56282,
@@ -10779,7 +10962,8 @@
   "ext": [
    2058,
    1484
-  ]
+  ],
+  "local": "\u723a\u30ac\u5cb3\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "jiminy-peak",
@@ -10822,7 +11006,11 @@
   "ext": [
    2422,
    2492
-  ]
+  ],
+  "names": {
+   "de": "Jochgrimm",
+   "it": "Passo Oclini"
+  }
  },
  {
   "id": "june-mountain",
@@ -10957,7 +11145,7 @@
  },
  {
   "id": "kamui-links",
-  "name": "\u30ab\u30e0\u30a4\u30b9\u30ad\u30fc\u30ea\u30f3\u30af\u30b9, Kamui Ski Links",
+  "name": "Kamui Ski Links",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 43.69517,
@@ -10974,11 +11162,12 @@
   "ext": [
    3052,
    2772
-  ]
+  ],
+  "local": "\u30ab\u30e0\u30a4\u30b9\u30ad\u30fc\u30ea\u30f3\u30af\u30b9"
  },
  {
   "id": "kandatsu-kogen-kandatsu-kogen-suki-ba",
-  "name": "\u795e\u7acb\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Kandatsu Kogen Ski Resort, Kandatsu k\u014dgen suk\u012b-ba",
+  "name": "Kandatsu Kogen Ski Resort",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.89594,
@@ -10995,7 +11184,11 @@
   "ext": [
    2422,
    2576
-  ]
+  ],
+  "local": "\u795e\u7acb\u9ad8\u539f\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u795e\u7acb\u9ad8\u539f\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "kandersteg",
@@ -11130,7 +11323,7 @@
  },
  {
   "id": "kashimayari-snow",
-  "name": "\u9e7f\u5cf6\u69cd\u30b9\u30ad\u30fc\u5834, Kashimayari Snow",
+  "name": "Kashimayari Snow",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.59279,
@@ -11147,7 +11340,11 @@
   "ext": [
    2534,
    2464
-  ]
+  ],
+  "local": "\u9e7f\u5cf6\u69cd\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u9e7f\u5cf6\u69cd\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "kasprowy-wierch",
@@ -11173,7 +11370,7 @@
  },
  {
   "id": "katashina-kogen",
-  "name": "\u304b\u305f\u3057\u306a\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Katashina Kogen",
+  "name": "Katashina Kogen",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.81133,
@@ -11190,11 +11387,12 @@
   "ext": [
    2436,
    1568
-  ]
+  ],
+  "local": "\u304b\u305f\u3057\u306a\u9ad8\u539f\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "katashina-ogna-hotaka-snow",
-  "name": "\u6b66\u5c0a\u30b9\u30ad\u30fc\u5834, Katashina Ogna Hotaka Snow",
+  "name": "Katashina Ogna Hotaka Snow",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.80952,
@@ -11211,7 +11409,8 @@
   "ext": [
    1456,
    2436
-  ]
+  ],
+  "local": "\u6b66\u5c0a\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "katschberg-aineck",
@@ -11259,7 +11458,7 @@
  },
  {
   "id": "kawaba-kawaba-suki-ba",
-  "name": "\u5ddd\u5834\u30b9\u30ad\u30fc\u5834, Kawaba Ski Resort, Kawaba suk\u012b-ba",
+  "name": "Kawaba Ski Resort",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.78954,
@@ -11276,7 +11475,11 @@
   "ext": [
    2282,
    3094
-  ]
+  ],
+  "local": "\u5ddd\u5834\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u5ddd\u5834\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "kayseri-erciyes",
@@ -11472,7 +11675,7 @@
  },
  {
   "id": "kiroro",
-  "name": "\u30ad\u30ed\u30ed\u30ea\u30be\u30fc\u30c8, Kiroro",
+  "name": "Kiroro",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 43.05661,
@@ -11489,11 +11692,15 @@
   "ext": [
    4382,
    3542
-  ]
+  ],
+  "local": "\u30ad\u30ed\u30ed\u30ea\u30be\u30fc\u30c8",
+  "names": {
+   "ja": "\u30ad\u30ed\u30ed\u30ea\u30be\u30fc\u30c8"
+  }
  },
  {
   "id": "kirpichiki",
-  "name": "Kirpichiki (\u041a\u0438\u0440\u043f\u0438\u0447\u0438\u043a\u0438)",
+  "name": "Kirpichiki",
   "region": "Kamchatka, RU",
   "tz": "Asia/Kamchatka",
   "lat": 53.06756,
@@ -11511,7 +11718,8 @@
   "ext": [
    1722,
    1904
-  ]
+  ],
+  "local": "\u041a\u0438\u0440\u043f\u0438\u0447\u0438\u043a\u0438"
  },
  {
   "id": "kissing-bridge",
@@ -11536,7 +11744,7 @@
  },
  {
   "id": "kitashiga-komaruyama-kitashiga-komaruyam",
-  "name": "\u5317\u5fd7\u8cc0\u5c0f\u4e38\u5c71\u30b9\u30ad\u30fc\u5834, Kitashiga Komaruyama Ski Resort, Kitashiga Komaruyama suk\u012b-ba",
+  "name": "Kitashiga Komaruyama Ski Resort",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.79225,
@@ -11553,7 +11761,11 @@
   "ext": [
    2086,
    1344
-  ]
+  ],
+  "local": "\u5317\u5fd7\u8cc0\u5c0f\u4e38\u5c71\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u5317\u5fd7\u8cc0\u5c0f\u4e38\u5c71\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "kittelfjall",
@@ -11689,7 +11901,7 @@
  },
  {
   "id": "koide",
-  "name": "\u5c0f\u51fa\u30b9\u30ad\u30fc\u5834, Koide",
+  "name": "Koide",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 37.22715,
@@ -11706,11 +11918,12 @@
   "ext": [
    1666,
    1330
-  ]
+  ],
+  "local": "\u5c0f\u51fa\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "kolasin-1450-kolasin-1450-rezort-1450",
-  "name": "Kola\u0161in 1450 ski resort, Kola\u0161in 1450 ski rezort, \u041a\u043e\u043b\u0430\u0448\u0438\u043d 1450 \u0441\u043a\u0438 \u0440\u0435\u0437\u043e\u0440\u0442",
+  "name": "Kola\u0161in 1450 ski resort",
   "region": "Andrijevica, ME",
   "tz": "Europe/Podgorica",
   "lat": 42.81049,
@@ -11728,7 +11941,8 @@
   "ext": [
    3164,
    3136
-  ]
+  ],
+  "local": "\u041a\u043e\u043b\u0430\u0448\u0438\u043d 1450 \u0441\u043a\u0438 \u0440\u0435\u0437\u043e\u0440\u0442"
  },
  {
   "id": "kolasin-1600",
@@ -11864,7 +12078,7 @@
  },
  {
   "id": "krasnaya-glinka",
-  "name": "\u041a\u0440\u0430\u0441\u043d\u0430\u044f \u0413\u043b\u0438\u043d\u043a\u0430 (Krasnaya Glinka)",
+  "name": "Krasnaya Glinka",
   "region": "Samara, RU",
   "tz": "Europe/Samara",
   "lat": 53.38524,
@@ -11882,11 +12096,12 @@
   "ext": [
    2044,
    2072
-  ]
+  ],
+  "local": "\u041a\u0440\u0430\u0441\u043d\u0430\u044f \u0413\u043b\u0438\u043d\u043a\u0430"
  },
  {
   "id": "krasnoye-ozero",
-  "name": "\u041a\u0440\u0430\u0441\u043d\u043e\u0435 \u043e\u0437\u0435\u0440\u043e (Krasnoye Ozero)",
+  "name": "Krasnoye Ozero",
   "region": "Leningrad, RU",
   "tz": "Europe/Moscow",
   "lat": 60.53411,
@@ -11904,7 +12119,8 @@
   "ext": [
    1806,
    1582
-  ]
+  ],
+  "local": "\u041a\u0440\u0430\u0441\u043d\u043e\u0435 \u043e\u0437\u0435\u0440\u043e"
  },
  {
   "id": "kreischberg",
@@ -11970,7 +12186,11 @@
   "ext": [
    9700,
    12160
-  ]
+  ],
+  "names": {
+   "de": "Kronplatz",
+   "it": "Plan de Corones"
+  }
  },
  {
   "id": "krvavec",
@@ -12040,7 +12260,7 @@
  },
  {
   "id": "kusatsu-onsen",
-  "name": "\u8349\u6d25\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Kusatsu Onsen",
+  "name": "Kusatsu Onsen",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.63025,
@@ -12057,11 +12277,12 @@
   "ext": [
    3178,
    1778
-  ]
+  ],
+  "local": "\u8349\u6d25\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "kuzuryu",
-  "name": "\u4e5d\u982d\u7adc\u30b9\u30ad\u30fc\u5834, Kuzuryu",
+  "name": "Kuzuryu",
   "region": "Fukui Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 35.89249,
@@ -12078,7 +12299,8 @@
   "ext": [
    1652,
    1666
-  ]
+  ],
+  "local": "\u4e5d\u982d\u7adc\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "kvitfjell",
@@ -12104,7 +12326,7 @@
  },
  {
   "id": "kyowa-snow-park",
-  "name": "\u5927\u4ed9\u5e02\u55b6\u5354\u548c\u30b9\u30ad\u30fc\u5834, Kyowa Snow Park",
+  "name": "Kyowa Snow Park",
   "region": "Akita Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 39.6763,
@@ -12121,7 +12343,8 @@
   "ext": [
    2198,
    1666
-  ]
+  ],
+  "local": "\u5927\u4ed9\u5e02\u55b6\u5354\u548c\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "l-alpe-du-grand-serre",
@@ -14000,7 +14223,7 @@
  },
  {
   "id": "madarao-kogen-mountain",
-  "name": "\u6591\u5c3e\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Madarao Kogen Mountain",
+  "name": "Madarao Kogen Mountain",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.8413,
@@ -14017,7 +14240,8 @@
   "ext": [
    2660,
    2464
-  ]
+  ],
+  "local": "\u6591\u5c3e\u9ad8\u539f\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "madawaska-mountain",
@@ -14411,7 +14635,7 @@
  },
  {
   "id": "marunuma-kogen",
-  "name": "\u4e38\u6cbc\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Marunuma Kogen",
+  "name": "Marunuma Kogen",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.8068,
@@ -14428,7 +14652,8 @@
   "ext": [
    3150,
    2212
-  ]
+  ],
+  "local": "\u4e38\u6cbc\u9ad8\u539f\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "massanutten",
@@ -14561,7 +14786,7 @@
  },
  {
   "id": "megahiraonsen-megahira",
-  "name": "\u5973\u9e7f\u5e73\u6e29\u6cc9\u3081\u304c\u3072\u3089\u30b9\u30ad\u30fc\u5834, Megahiraonsen Megahira",
+  "name": "Megahiraonsen Megahira",
   "region": "Hiroshima Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 34.49772,
@@ -14578,11 +14803,12 @@
   "ext": [
    2492,
    1456
-  ]
+  ],
+  "local": "\u5973\u9e7f\u5e73\u6e29\u6cc9\u3081\u304c\u3072\u3089\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "meiho",
-  "name": "\u3081\u3044\u307b\u3046\u30b9\u30ad\u30fc\u5834, Meiho",
+  "name": "Meiho",
   "region": "Gifu Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 35.95289,
@@ -14599,7 +14825,8 @@
   "ext": [
    3234,
    2926
-  ]
+  ],
+  "local": "\u3081\u3044\u307b\u3046\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "meiringen-hasliberg",
@@ -14752,7 +14979,7 @@
  },
  {
   "id": "minakami-kogen",
-  "name": "\u6c34\u4e0a\u9ad8\u539f\u30b9\u30ad\u30fc\u30ea\u30be\u30fc\u30c8, Minakami Kogen",
+  "name": "Minakami Kogen",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.85818,
@@ -14769,11 +14996,12 @@
   "ext": [
    2380,
    2142
-  ]
+  ],
+  "local": "\u6c34\u4e0a\u9ad8\u539f\u30b9\u30ad\u30fc\u30ea\u30be\u30fc\u30c8"
  },
  {
   "id": "minami-furano",
-  "name": "\u56fd\u8a2d\u5357\u3075\u3089\u306e\u30b9\u30ad\u30fc\u5834, Minami Furano",
+  "name": "Minami Furano",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 43.15813,
@@ -14790,11 +15018,12 @@
   "ext": [
    1652,
    1176
-  ]
+  ],
+  "local": "\u56fd\u8a2d\u5357\u3075\u3089\u306e\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "minenohara-kogen",
-  "name": "\u5cf0\u306e\u539f\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Minenohara Kogen",
+  "name": "Minenohara Kogen",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.56332,
@@ -14811,11 +15040,15 @@
   "ext": [
    1876,
    2044
-  ]
+  ],
+  "local": "\u5cf0\u306e\u539f\u9ad8\u539f\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u5cf0\u306e\u539f\u9ad8\u539f\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "minowa",
-  "name": "\u7b95\u8f2a\u30b9\u30ad\u30fc\u5834, Minowa",
+  "name": "Minowa",
   "region": "Fukushima Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 37.64867,
@@ -14832,7 +15065,11 @@
   "ext": [
    2730,
    1554
-  ]
+  ],
+  "local": "\u7b95\u8f2a\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u7b95\u8f2a\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "misery-mountain-hill",
@@ -14900,7 +15137,7 @@
  },
  {
   "id": "miyagi-zao-shichikashuku",
-  "name": "\u307f\u3084\u304e\u8535\u738b\u4e03\u30f6\u5bbf\u30b9\u30ad\u30fc\u5834, Miyagi Zao Shichikashuku",
+  "name": "Miyagi Zao Shichikashuku",
   "region": "Miyagi Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 37.99415,
@@ -14917,11 +15154,12 @@
   "ext": [
    2254,
    1694
-  ]
+  ],
+  "local": "\u307f\u3084\u304e\u8535\u738b\u4e03\u30f6\u5bbf\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "miyagi-zao-shiroishi",
-  "name": "\u307f\u3084\u304e\u8535\u738b\u767d\u77f3\u30b9\u30ad\u30fc\u5834, Miyagi Zao Shiroishi",
+  "name": "Miyagi Zao Shiroishi",
   "region": "Miyagi Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 38.07195,
@@ -14938,11 +15176,12 @@
   "ext": [
    1988,
    1876
-  ]
+  ],
+  "local": "\u307f\u3084\u304e\u8535\u738b\u767d\u77f3\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "miyagi-zao-sumikawasu-snow-park",
-  "name": "\u307f\u3084\u304e\u8535\u738b\u30b9\u30ad\u30fc\u5834 \u3059\u307f\u304b\u308f\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, Miyagi Zao Sumikawasu Snow Park",
+  "name": "Miyagi Zao Sumikawasu Snow Park",
   "region": "Miyagi Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 38.12693,
@@ -14959,11 +15198,12 @@
   "ext": [
    2786,
    2184
-  ]
+  ],
+  "local": "\u307f\u3084\u304e\u8535\u738b\u30b9\u30ad\u30fc\u5834 \u3059\u307f\u304b\u308f\u30b9\u30ce\u30fc\u30d1\u30fc\u30af"
  },
  {
   "id": "mizuho-highland",
-  "name": "\u745e\u7a42\u30cf\u30a4\u30e9\u30f3\u30c9, Mizuho Highland",
+  "name": "Mizuho Highland",
   "region": "Hiroshima Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 34.79479,
@@ -14980,7 +15220,8 @@
   "ext": [
    2646,
    4788
-  ]
+  ],
+  "local": "\u745e\u7a42\u30cf\u30a4\u30e9\u30f3\u30c9"
  },
  {
   "id": "mlade-buky",
@@ -15402,7 +15643,10 @@
   "ext": [
    6034,
    4746
-  ]
+  ],
+  "names": {
+   "fr": "Station Mont Tremblant"
+  }
  },
  {
   "id": "montage-mountain",
@@ -15770,7 +16014,7 @@
  },
  {
   "id": "mount-hermon-centro-de-esqui-monte-hermo",
-  "name": "\u05d0\u05ea\u05e8 \u05e1\u05e7\u05d9 \u05d4\u05e8 \u05d4\u05d7\u05e8\u05de\u05d5\u05df, Mount Hermon ski resort, Centro de esqu\u00ed Monte Herm\u00f3n",
+  "name": "Mount Hermon ski resort",
   "region": "Northern, IL",
   "tz": "Asia/Jerusalem",
   "lat": 33.3077,
@@ -15788,7 +16032,11 @@
   "ext": [
    2352,
    3304
-  ]
+  ],
+  "local": "\u05d0\u05ea\u05e8 \u05e1\u05e7\u05d9 \u05d4\u05e8 \u05d4\u05d7\u05e8\u05de\u05d5\u05df",
+  "names": {
+   "es": "Centro de esqu\u00ed Monte Herm\u00f3n"
+  }
  },
  {
   "id": "mount-hotham",
@@ -15942,7 +16190,7 @@
  },
  {
   "id": "mount-racey",
-  "name": "\u30de\u30a6\u30f3\u30c8\u30ec\u30fc\u30b9\u30a4\u30b9\u30ad\u30fc\u5834, Mount Racey",
+  "name": "Mount Racey",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 43.04533,
@@ -15959,7 +16207,8 @@
   "ext": [
    2590,
    2296
-  ]
+  ],
+  "local": "\u30de\u30a6\u30f3\u30c8\u30ec\u30fc\u30b9\u30a4\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "mount-rose-tahoe",
@@ -16430,7 +16679,7 @@
  },
  {
   "id": "mt-t",
-  "name": "\u8c37\u5ddd\u5cb3\u5929\u795e\u5e73\u30b9\u30ad\u30fc\u5834, Mt. T",
+  "name": "Mt. T",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.81552,
@@ -16447,11 +16696,12 @@
   "ext": [
    2422,
    3318
-  ]
+  ],
+  "local": "\u8c37\u5ddd\u5cb3\u5929\u795e\u5e73\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "muikamachi-hakkaisan",
-  "name": "\u516b\u6d77\u5c71\u30b9\u30ad\u30fc\u5834, Muikamachi Hakkaisan",
+  "name": "Muikamachi Hakkaisan",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 37.12446,
@@ -16468,11 +16718,12 @@
   "ext": [
    2338,
    2786
-  ]
+  ],
+  "local": "\u516b\u6d77\u5c71\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "muju-deogyusan-muju-deogyusan",
-  "name": "\ubb34\uc8fc\ub355\uc720\uc0b0\ub9ac\uc870\ud2b8 (Muju Deogyusan Resort), Muju Deogyusan Resort, \ubb34\uc8fc\ub355\uc720\uc0b0\ub9ac\uc870\ud2b8",
+  "name": "Muju Deogyusan Resort",
   "region": "Jeollabuk-Do, South Korea",
   "tz": "Asia/Seoul",
   "lat": 35.8658,
@@ -16490,7 +16741,11 @@
   "ext": [
    3738,
    3934
-  ]
+  ],
+  "local": "\ubb34\uc8fc\ub355\uc720\uc0b0\ub9ac\uc870\ud2b8 (Muju Deogyusan Resort)",
+  "names": {
+   "ko": "\ubb34\uc8fc\ub355\uc720\uc0b0\ub9ac\uc870\ud2b8"
+  }
  },
  {
   "id": "mulligan-s-hollow",
@@ -16536,8 +16791,29 @@
   ]
  },
  {
+  "id": "murren-schilthorn",
+  "name": "M\u00fcrren/Schilthorn",
+  "region": "Bern, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.55736,
+  "lon": 7.83538,
+  "baseLat": 46.59877,
+  "baseLon": 7.9072,
+  "top": 2957,
+  "base": 802,
+  "trails": 26,
+  "lifts": 19,
+  "zones": true,
+  "bytes": 1346867,
+  "checked": false,
+  "ext": [
+   6384,
+   7126
+  ]
+ },
+ {
   "id": "myoko-suginohara",
-  "name": "\u5999\u9ad8\u6749\u30ce\u539f\u30b9\u30ad\u30fc\u5834, Myoko Suginohara",
+  "name": "Myoko Suginohara",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.87658,
@@ -16554,7 +16830,11 @@
   "ext": [
    5040,
    3962
-  ]
+  ],
+  "local": "\u5999\u9ad8\u6749\u30ce\u539f\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u5999\u9ad8\u6749\u30ce\u539f\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "myrkdalen",
@@ -16690,7 +16970,7 @@
  },
  {
   "id": "nanshan",
-  "name": "\u5357\u5c71\u6ed1\u96ea\u573a, Nanshan",
+  "name": "Nanshan",
   "region": "Beijing, China",
   "tz": "Asia/Shanghai",
   "lat": 40.3247,
@@ -16708,7 +16988,11 @@
   "ext": [
    1498,
    2044
-  ]
+  ],
+  "local": "\u5357\u5c71\u6ed1\u96ea\u573a",
+  "names": {
+   "zh": "\u5357\u5c71\u6ed1\u96ea\u573a"
+  }
  },
  {
   "id": "nara",
@@ -16798,7 +17082,7 @@
  },
  {
   "id": "naspa-garden-nasupa-suki-gaden",
-  "name": "\u30ca\u30b9\u30d1\u30b9\u30ad\u30fc\u30ac\u30fc\u30c7\u30f3, NASPA Ski Garden, Nasupa suk\u012b g\u0101den",
+  "name": "NASPA Ski Garden",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.92662,
@@ -16815,7 +17099,11 @@
   "ext": [
    1722,
    1778
-  ]
+  ],
+  "local": "\u30ca\u30b9\u30d1\u30b9\u30ad\u30fc\u30ac\u30fc\u30c7\u30f3",
+  "names": {
+   "ja": "\u30ca\u30b9\u30d1\u30b9\u30ad\u30fc\u30ac\u30fc\u30c7\u30f3"
+  }
  },
  {
   "id": "nassfeld-mokrine",
@@ -16862,7 +17150,7 @@
  },
  {
   "id": "nayoro-piyashiri",
-  "name": "\u30d4\u30e4\u30b7\u30ea\u30b9\u30ad\u30fc\u5834, Nayoro Piyashiri",
+  "name": "Nayoro Piyashiri",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 44.41535,
@@ -16879,7 +17167,8 @@
   "ext": [
    1904,
    2338
-  ]
+  ],
+  "local": "\u30d4\u30e4\u30b7\u30ea\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "nebelhorn",
@@ -16971,7 +17260,7 @@
  },
  {
   "id": "new-greenpia-tsunan",
-  "name": "\u30cb\u30e5\u30fc\u30fb\u30b0\u30ea\u30fc\u30f3\u30d4\u30a2, New Greenpia Tsunan",
+  "name": "New Greenpia Tsunan",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.94474,
@@ -16988,7 +17277,8 @@
   "ext": [
    1680,
    2856
-  ]
+  ],
+  "local": "\u30cb\u30e5\u30fc\u30fb\u30b0\u30ea\u30fc\u30f3\u30d4\u30a2"
  },
  {
   "id": "niederalpl",
@@ -17053,7 +17343,10 @@
   "ext": [
    5586,
    6216
-  ]
+  ],
+  "names": {
+   "ja": "\u30cb\u30bb\u30b3\u30e6\u30ca\u30a4\u30c6\u30c3\u30c9"
+  }
  },
  {
   "id": "nordic-mountain",
@@ -17121,7 +17414,7 @@
  },
  {
   "id": "norn-minakami",
-  "name": "\u30ce\u30eb\u30f3\u6c34\u4e0a, Norn Minakami",
+  "name": "Norn Minakami",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.74327,
@@ -17138,7 +17431,8 @@
   "ext": [
    2380,
    1568
-  ]
+  ],
+  "local": "\u30ce\u30eb\u30f3\u6c34\u4e0a"
  },
  {
   "id": "northeast-slopes",
@@ -17205,7 +17499,7 @@
  },
  {
   "id": "novinki",
-  "name": "\u041d\u043e\u0432\u0438\u043d\u043a\u0438 (Novinki)",
+  "name": "Novinki",
   "region": "Nizhny Novgorod, RU",
   "tz": "Europe/Moscow",
   "lat": 56.19651,
@@ -17223,7 +17517,8 @@
   "ext": [
    1470,
    1372
-  ]
+  ],
+  "local": "\u041d\u043e\u0432\u0438\u043d\u043a\u0438"
  },
  {
   "id": "novy-hrozenkov-vranca",
@@ -17271,7 +17566,7 @@
  },
  {
   "id": "nozawa-onsen",
-  "name": "\u91ce\u6ca2\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Nozawa Onsen",
+  "name": "Nozawa Onsen",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.89799,
@@ -17288,7 +17583,11 @@
   "ext": [
    5390,
    5138
-  ]
+  ],
+  "local": "\u91ce\u6ca2\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u91ce\u6ca2\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "nub-s-nob",
@@ -17313,7 +17612,7 @@
  },
  {
   "id": "numajiri",
-  "name": "\u6cbc\u5c3b\u30b9\u30ad\u30fc\u5834, Numajiri Ski",
+  "name": "Numajiri Ski",
   "region": "Fukushima Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 37.628,
@@ -17330,7 +17629,8 @@
   "ext": [
    2716,
    2128
-  ]
+  ],
+  "local": "\u6cbc\u5c3b\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "nybroberget",
@@ -17508,7 +17808,7 @@
  },
  {
   "id": "oguna-hotaka",
-  "name": "\u30aa\u30b0\u30ca\u307b\u305f\u304b\u30b9\u30ad\u30fc\u5834, Oguna Hotaka",
+  "name": "Oguna Hotaka",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.78779,
@@ -17525,7 +17825,8 @@
   "ext": [
    2968,
    2366
-  ]
+  ],
+  "local": "\u30aa\u30b0\u30ca\u307b\u305f\u304b\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "oi-qaragai",
@@ -17551,7 +17852,7 @@
  },
  {
   "id": "ojiro",
-  "name": "\u304a\u3058\u308d\u30b9\u30ad\u30fc\u5834, Ojiro",
+  "name": "Ojiro",
   "region": "Hyogo Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 35.46644,
@@ -17568,7 +17869,8 @@
   "ext": [
    3150,
    2590
-  ]
+  ],
+  "local": "\u304a\u3058\u308d\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "okemo",
@@ -17593,7 +17895,7 @@
  },
  {
   "id": "okunakayamakogen",
-  "name": "\u5965\u4e2d\u5c71\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Okunakayamakogen",
+  "name": "Okunakayamakogen",
   "region": "Iwate Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 40.08483,
@@ -17610,11 +17912,12 @@
   "ext": [
    2422,
    1890
-  ]
+  ],
+  "local": "\u5965\u4e2d\u5c71\u9ad8\u539f\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "okutadami-maruyama",
-  "name": "\u5965\u53ea\u898b\u4e38\u5c71\u30b9\u30ad\u30fc\u5834, Okutadami Maruyama",
+  "name": "Okutadami Maruyama",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 37.1553,
@@ -17631,7 +17934,8 @@
   "ext": [
    2576,
    1862
-  ]
+  ],
+  "local": "\u5965\u53ea\u898b\u4e38\u5c71\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "olos",
@@ -17744,7 +18048,7 @@
  },
  {
   "id": "osa",
-  "name": "\u82b8\u5317\u9ad8\u539f\u5927\u4f50\u30b9\u30ad\u30fc\u5834, Osa",
+  "name": "Osa",
   "region": "Hiroshima Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 34.74484,
@@ -17761,7 +18065,8 @@
   "ext": [
    2030,
    1386
-  ]
+  ],
+  "local": "\u82b8\u5317\u9ad8\u539f\u5927\u4f50\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "oslo-skisenter",
@@ -17787,7 +18092,7 @@
  },
  {
   "id": "osorakan-snow-park",
-  "name": "\u6050\u7f85\u6f22\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, Osorakan Snow Park",
+  "name": "Osorakan Snow Park",
   "region": "Hiroshima Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 34.59542,
@@ -17804,7 +18109,8 @@
   "ext": [
    2282,
    1890
-  ]
+  ],
+  "local": "\u6050\u7f85\u6f22\u30b9\u30ce\u30fc\u30d1\u30fc\u30af"
  },
  {
   "id": "otis-ridge",
@@ -17850,7 +18156,7 @@
  },
  {
   "id": "owani-onsen-international",
-  "name": "\u5927\u9c10\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834 \u56fd\u969b\u30a8\u30ea\u30a2, Owani Onsen Ski Resort International Area",
+  "name": "Owani Onsen Ski Resort International Area",
   "region": "Aomori Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 40.49595,
@@ -17867,7 +18173,8 @@
   "ext": [
    2044,
    2198
-  ]
+  ],
+  "local": "\u5927\u9c10\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834 \u56fd\u969b\u30a8\u30ea\u30a2"
  },
  {
   "id": "owl-s-head",
@@ -17910,7 +18217,10 @@
   "ext": [
    5390,
    5222
-  ]
+  ],
+  "names": {
+   "it": "Area sciistica Andalo Fai della Paganella"
+  }
  },
  {
   "id": "pajarito-mountain",
@@ -17934,8 +18244,30 @@
   ]
  },
  {
+  "id": "pal-arinsal",
+  "name": "Pal-Arinsal",
+  "region": "Massana, Andorra",
+  "tz": "Europe/Andorra",
+  "lat": 42.56396,
+  "lon": 1.45179,
+  "baseLat": 42.5473,
+  "baseLon": 1.51386,
+  "top": 2491,
+  "base": 1240,
+  "trails": 42,
+  "lifts": 31,
+  "zones": true,
+  "bytes": 1523470,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   6566,
+   6664
+  ]
+ },
+ {
   "id": "palcall-tsumagoi-hotel",
-  "name": "\u30d1\u30eb\u30b3\u30fc\u30eb\u5b2c\u604b\u30ea\u30be\u30fc\u30c8 \u30b9\u30ad\u30fc & \u30db\u30c6\u30eb, Palcall Tsumagoi Resort Ski & Hotel",
+  "name": "Palcall Tsumagoi Resort Ski & Hotel",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.56038,
@@ -17952,7 +18284,8 @@
   "ext": [
    4480,
    2408
-  ]
+  ],
+  "local": "\u30d1\u30eb\u30b3\u30fc\u30eb\u5b2c\u604b\u30ea\u30be\u30fc\u30c8 \u30b9\u30ad\u30fc & \u30db\u30c6\u30eb"
  },
  {
   "id": "palisades-tahoe",
@@ -18323,7 +18656,7 @@
  },
  {
   "id": "pelion-agriolefkes-centre",
-  "name": "\u03a7\u03b9\u03bf\u03bd\u03bf\u03b4\u03c1\u03bf\u03bc\u03b9\u03ba\u03cc \u039a\u03ad\u03bd\u03c4\u03c1\u03bf \u03a0\u03b7\u03bb\u03af\u03bf\u03c5 \u0391\u03b3\u03c1\u03b9\u03cc\u03bb\u03b5\u03c5\u03ba\u03b5\u03c2, Pelion Agriolefkes Ski Centre",
+  "name": "Pelion Agriolefkes Ski Centre",
   "region": "Thessaly, GR",
   "tz": "Europe/Athens",
   "lat": 39.38345,
@@ -18341,7 +18674,8 @@
   "ext": [
    1960,
    1792
-  ]
+  ],
+  "local": "\u03a7\u03b9\u03bf\u03bd\u03bf\u03b4\u03c1\u03bf\u03bc\u03b9\u03ba\u03cc \u039a\u03ad\u03bd\u03c4\u03c1\u03bf \u03a0\u03b7\u03bb\u03af\u03bf\u03c5 \u0391\u03b3\u03c1\u03b9\u03cc\u03bb\u03b5\u03c5\u03ba\u03b5\u03c2"
  },
  {
   "id": "pelvoux-vallouise",
@@ -18452,7 +18786,7 @@
  },
  {
   "id": "pheonix-park",
-  "name": "\ud718\ub2c9\uc2a4 \ud3c9\ucc3d, Pheonix Park",
+  "name": "Pheonix Park",
   "region": "Kangwon-Do, South Korea",
   "tz": "Asia/Seoul",
   "lat": 37.57429,
@@ -18470,7 +18804,8 @@
   "ext": [
    2758,
    2128
-  ]
+  ],
+  "local": "\ud718\ub2c9\uc2a4 \ud3c9\ucc3d"
  },
  {
   "id": "phoenix-mountain",
@@ -18646,7 +18981,7 @@
  },
  {
   "id": "pippu-slopes-pippu-sukijo",
-  "name": "\u3074\u3063\u3077\u30b9\u30ad\u30fc\u5834, Pippu Ski Slopes, \u3074\u3063\u3077\u3059\u304d\u30fc\u3058\u3087\u3046, Pippu Suk\u012aj\u014d",
+  "name": "Pippu Ski Slopes",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 43.93668,
@@ -18663,6 +18998,29 @@
   "ext": [
    1988,
    1750
+  ],
+  "local": "\u3074\u3063\u3077\u30b9\u30ad\u30fc\u5834"
+ },
+ {
+  "id": "pitztaler-gletscher",
+  "name": "Pitztaler Gletscher",
+  "region": "Tyrol, Austria",
+  "tz": "Europe/Vienna",
+  "lat": 46.91279,
+  "lon": 10.86247,
+  "baseLat": 46.92239,
+  "baseLon": 10.88979,
+  "top": 3384,
+  "base": 2685,
+  "trails": 4,
+  "lifts": 6,
+  "zones": true,
+  "bytes": 299211,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   3556,
+   3234
   ]
  },
  {
@@ -18817,7 +19175,7 @@
  },
  {
   "id": "polytech",
-  "name": "\u0413\u043e\u0440\u043d\u043e\u043b\u044b\u0436\u043d\u0430\u044f \u0431\u0430\u0437\u0430 \u041f\u043e\u043b\u0438\u0442\u0435\u0445, Polytech ski resort",
+  "name": "Polytech ski resort",
   "region": "Chuy, KG",
   "tz": "Asia/Bishkek",
   "lat": 42.63415,
@@ -18835,7 +19193,8 @@
   "ext": [
    1890,
    2296
-  ]
+  ],
+  "local": "\u0413\u043e\u0440\u043d\u043e\u043b\u044b\u0436\u043d\u0430\u044f \u0431\u0430\u0437\u0430 \u041f\u043e\u043b\u0438\u0442\u0435\u0445"
  },
  {
   "id": "pomerelle-mountain",
@@ -19096,6 +19455,27 @@
   ]
  },
  {
+  "id": "pra-loup-1600",
+  "name": "Pra-Loup 1600",
+  "region": "Alpes-de-Haute-Provence, France",
+  "tz": "Europe/Paris",
+  "lat": 44.34814,
+  "lon": 6.56514,
+  "baseLat": 44.3597,
+  "baseLon": 6.61369,
+  "top": 2496,
+  "base": 1495,
+  "trails": 121,
+  "lifts": 21,
+  "zones": true,
+  "bytes": 1883174,
+  "checked": false,
+  "ext": [
+   5950,
+   8722
+  ]
+ },
+ {
   "id": "prali",
   "name": "Prali",
   "region": "Turin, Italy",
@@ -19161,7 +19541,7 @@
  },
  {
   "id": "prince-hotels-and-resorts-karuizawa",
-  "name": "\u8efd\u4e95\u6ca2\u30d7\u30ea\u30f3\u30b9\u30db\u30c6\u30eb\u30b9\u30ad\u30fc\u5834, Prince Hotels and Resorts Karuizawa",
+  "name": "Prince Hotels and Resorts Karuizawa",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.33379,
@@ -19178,7 +19558,8 @@
   "ext": [
    2128,
    1918
-  ]
+  ],
+  "local": "\u8efd\u4e95\u6ca2\u30d7\u30ea\u30f3\u30b9\u30db\u30c6\u30eb\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "purgatory",
@@ -19649,7 +20030,11 @@
   "ext": [
    1568,
    1624
-  ]
+  ],
+  "names": {
+   "de": "Rein in Taufers",
+   "it": "Riva di Tures"
+  }
  },
  {
   "id": "reiteralm",
@@ -19675,7 +20060,7 @@
  },
  {
   "id": "resort-beijing-050860",
-  "name": "\u519b\u90fd\u5c71\u6ed1\u96ea\u573a, Jundushan Ski Resort",
+  "name": "Jundushan Ski Resort",
   "region": "Beijing, China",
   "tz": "Asia/Shanghai",
   "lat": 40.24224,
@@ -19693,11 +20078,12 @@
   "ext": [
    1274,
    1778
-  ]
+  ],
+  "local": "\u519b\u90fd\u5c71\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-beijing-343375",
-  "name": "\u897f\u5c71\u6ed1\u96ea\u573a, Beijing Xishan",
+  "name": "Beijing Xishan",
   "region": "Beijing, China",
   "tz": "Asia/Shanghai",
   "lat": 40.02839,
@@ -19715,11 +20101,12 @@
   "ext": [
    1428,
    1764
-  ]
+  ],
+  "local": "\u897f\u5c71\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-bogovinje-municipality",
-  "name": "\u0421\u043a\u0438\u0458\u0430\u0447\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u041f\u043e\u043f\u043e\u0432\u0430 \u0448\u0430\u043f\u043a\u0430, Popova Shapka Ski Center",
+  "name": "Popova Shapka",
   "region": "Bogovinje Municipality, MK",
   "tz": "Europe/Skopje",
   "lat": 42.01505,
@@ -19737,11 +20124,12 @@
   "ext": [
    3794,
    3038
-  ]
+  ],
+  "local": "\u0421\u043a\u0438\u0458\u0430\u0447\u043a\u0438 \u0446\u0435\u043d\u0442\u0430\u0440 \u041f\u043e\u043f\u043e\u0432\u0430 \u0448\u0430\u043f\u043a\u0430"
  },
  {
   "id": "resort-hebei-10ae86",
-  "name": "\u592a\u821e\u6ed1\u96ea\u573a",
+  "name": "Thaiwoo",
   "region": "Hebei, China",
   "tz": "Asia/Shanghai",
   "lat": 40.87536,
@@ -19759,11 +20147,12 @@
   "ext": [
    2730,
    3038
-  ]
+  ],
+  "local": "\u592a\u821e\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-hebei-504760",
-  "name": "\u96ea\u5982\u610f\u6ed1\u96ea\u573a",
+  "name": "Snow Ruyi",
   "region": "Hebei, China",
   "tz": "Asia/Shanghai",
   "lat": 40.93169,
@@ -19781,11 +20170,12 @@
   "ext": [
    3234,
    4102
-  ]
+  ],
+  "local": "\u96ea\u5982\u610f\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-hebei-958659",
-  "name": "\u5bcc\u9f99\u6ed1\u96ea\u573a",
+  "name": "Fulong",
   "region": "Hebei, China",
   "tz": "Asia/Shanghai",
   "lat": 40.9608,
@@ -19803,11 +20193,12 @@
   "ext": [
    2156,
    2716
-  ]
+  ],
+  "local": "\u5bcc\u9f99\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-hebei-aad9d1",
-  "name": "\u7fe0\u4e91\u5c71\u94f6\u6cb3\u6ed1\u96ea\u573a",
+  "name": "Cuiyunshan Galaxy",
   "region": "Hebei, China",
   "tz": "Asia/Shanghai",
   "lat": 40.99686,
@@ -19825,11 +20216,12 @@
   "ext": [
    2184,
    1568
-  ]
+  ],
+  "local": "\u7fe0\u4e91\u5c71\u94f6\u6cb3\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-hebei-b2201b",
-  "name": "\u6d9e\u6e90\u4e03\u5c71\u6ed1\u96ea\u573a",
+  "name": "Laiyuan Qishan Ski Resort",
   "region": "Hebei, China",
   "tz": "Asia/Shanghai",
   "lat": 39.32922,
@@ -19847,11 +20239,12 @@
   "ext": [
    2086,
    1834
-  ]
+  ],
+  "local": "\u6d9e\u6e90\u4e03\u5c71\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-hebei-c5960e",
-  "name": "\u91d1\u5c71\u5cad\u6ed1\u96ea\u573a",
+  "name": "Jinshanling",
   "region": "Hebei, China",
   "tz": "Asia/Shanghai",
   "lat": 40.78189,
@@ -19869,11 +20262,12 @@
   "ext": [
    2884,
    2366
-  ]
+  ],
+  "local": "\u91d1\u5c71\u5cad\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-hebei-d6b4a4",
-  "name": "\u591a\u4e50\u7f8e\u5730\u5ea6\u5047\u5c71\u5e84&\u6ed1\u96ea\u573a, Duolemeidi Ski Resort",
+  "name": "Duolemeidi Ski Resort",
   "region": "Hebei, China",
   "tz": "Asia/Shanghai",
   "lat": 40.82929,
@@ -19891,11 +20285,12 @@
   "ext": [
    2184,
    2254
-  ]
+  ],
+  "local": "\u591a\u4e50\u7f8e\u5730\u5ea6\u5047\u5c71\u5e84&\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-heilongjiang-c1de4b",
-  "name": "\u4e9a\u5e03\u529b\u9633\u5149\u6ed1\u96ea\u5ea6\u5047\u533a",
+  "name": "Yabuli Sun Mountain",
   "region": "Heilongjiang, China",
   "tz": "Asia/Shanghai",
   "lat": 44.7743,
@@ -19913,11 +20308,12 @@
   "ext": [
    3430,
    2324
-  ]
+  ],
+  "local": "\u4e9a\u5e03\u529b\u9633\u5149\u6ed1\u96ea\u5ea6\u5047\u533a"
  },
  {
   "id": "resort-henan",
-  "name": "\u5d69\u9876\u6ed1\u96ea\u573a",
+  "name": "Songding",
   "region": "Henan, China",
   "tz": "Asia/Shanghai",
   "lat": 34.5278,
@@ -19935,11 +20331,12 @@
   "ext": [
    1806,
    2072
-  ]
+  ],
+  "local": "\u5d69\u9876\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-inner-mongolia-07484f",
-  "name": "\u9a6c\u9b03\u5c71\u6ed1\u96ea\u573a",
+  "name": "Mazongshan",
   "region": "Inner Mongolia, China",
   "tz": "Asia/Shanghai",
   "lat": 40.87822,
@@ -19957,11 +20354,12 @@
   "ext": [
    2114,
    2240
-  ]
+  ],
+  "local": "\u9a6c\u9b03\u5c71\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-jilin-8ee1c9",
-  "name": "\u5929\u5b9a\u5c71\u6ed1\u96ea\u573a",
+  "name": "Tiandingshan",
   "region": "Jilin, China",
   "tz": "Asia/Shanghai",
   "lat": 43.88305,
@@ -19979,11 +20377,12 @@
   "ext": [
    1652,
    1806
-  ]
+  ],
+  "local": "\u5929\u5b9a\u5c71\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-khanty-mansi",
-  "name": "\u041a\u0430\u043c\u0435\u043d\u043d\u044b\u0439 \u043c\u044b\u0441",
+  "name": "Kamenny Mys",
   "region": "Khanty-Mansi, RU",
   "tz": "Asia/Yekaterinburg",
   "lat": 61.15701,
@@ -20001,11 +20400,12 @@
   "ext": [
    1484,
    1652
-  ]
+  ],
+  "local": "\u041a\u0430\u043c\u0435\u043d\u043d\u044b\u0439 \u043c\u044b\u0441"
  },
  {
   "id": "resort-leningrad",
-  "name": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430, Zolotaya Dolina",
+  "name": "Zolotaya Dolina",
   "region": "Leningrad, RU",
   "tz": "Europe/Moscow",
   "lat": 60.52416,
@@ -20023,11 +20423,12 @@
   "ext": [
    1736,
    1568
-  ]
+  ],
+  "local": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430"
  },
  {
   "id": "resort-liaoning-ab0f23",
-  "name": "\u4e1c\u5317\u4e9a\u6ed1\u96ea\u573a",
+  "name": "Northeast Asia (Dongbeiya)",
   "region": "Liaoning, China",
   "tz": "Asia/Shanghai",
   "lat": 42.03325,
@@ -20045,11 +20446,12 @@
   "ext": [
    1358,
    2086
-  ]
+  ],
+  "local": "\u4e1c\u5317\u4e9a\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-lviv",
-  "name": "\u0413\u0456\u0440\u0441\u044c\u043a\u043e\u043b\u0438\u0436\u043d\u0438\u0439 \u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0441 \"\u041f\u043b\u0430\u0439\"",
+  "name": "Plai",
   "region": "Lviv, UA",
   "tz": "Europe/Kyiv",
   "lat": 48.9006,
@@ -20067,11 +20469,12 @@
   "ext": [
    1820,
    1624
-  ]
+  ],
+  "local": "\u0413\u0456\u0440\u0441\u044c\u043a\u043e\u043b\u0438\u0436\u043d\u0438\u0439 \u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0441 \"\u041f\u043b\u0430\u0439\""
  },
  {
   "id": "resort-murmansk",
-  "name": "\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0412\u0443\u0434\u044a\u044f\u0432\u0440, Bolshoy Vudyavr",
+  "name": "Bolshoy Vudyavr",
   "region": "Murmansk, RU",
   "tz": "Europe/Moscow",
   "lat": 67.60822,
@@ -20089,11 +20492,12 @@
   "ext": [
    4326,
    4242
-  ]
+  ],
+  "local": "\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0412\u0443\u0434\u044a\u044f\u0432\u0440"
  },
  {
   "id": "resort-nizhny-novgorod",
-  "name": "\u0413\u043e\u0440\u043d\u043e\u043b\u044b\u0436\u043d\u044b\u0439 \u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0441 \"\u0425\u0430\u0431\u0430\u0440\u0441\u043a\u043e\u0435\"",
+  "name": "Khabarskoye",
   "region": "Nizhny Novgorod, RU",
   "tz": "Europe/Moscow",
   "lat": 56.18033,
@@ -20111,11 +20515,12 @@
   "ext": [
    1498,
    1708
-  ]
+  ],
+  "local": "\u0413\u043e\u0440\u043d\u043e\u043b\u044b\u0436\u043d\u044b\u0439 \u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0441 \"\u0425\u0430\u0431\u0430\u0440\u0441\u043a\u043e\u0435\""
  },
  {
   "id": "resort-north-ossetia-alania",
-  "name": "\u041c\u0430\u043c\u0438\u0441\u043e\u043d",
+  "name": "Mamison",
   "region": "North Ossetia-Alania, RU",
   "tz": "Europe/Moscow",
   "lat": 42.68937,
@@ -20133,11 +20538,12 @@
   "ext": [
    3864,
    4620
-  ]
+  ],
+  "local": "\u041c\u0430\u043c\u0438\u0441\u043e\u043d"
  },
  {
   "id": "resort-shanxi",
-  "name": "\u5927\u540c\u4e07\u9f99\u767d\u767b\u5c71\u56fd\u9645\u6ed1\u96ea\u573a",
+  "name": "Datong Wanlong Baidengshan",
   "region": "Shanxi, China",
   "tz": "Asia/Shanghai",
   "lat": 40.13491,
@@ -20155,11 +20561,12 @@
   "ext": [
    1820,
    2156
-  ]
+  ],
+  "local": "\u5927\u540c\u4e07\u9f99\u767d\u767b\u5c71\u56fd\u9645\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-sichuan-4bed4a",
-  "name": "\u7f8c\u4eba\u8c37\u6ed1\u96ea\u573a",
+  "name": "Qiangrengu Ski Resort",
   "region": "Sichuan, China",
   "tz": "Asia/Shanghai",
   "lat": 31.68297,
@@ -20177,11 +20584,12 @@
   "ext": [
    1582,
    2212
-  ]
+  ],
+  "local": "\u7f8c\u4eba\u8c37\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-sichuan-75041c",
-  "name": "\u897f\u5cad\u96ea\u5c71\u6ed1\u96ea\u573a",
+  "name": "Xiling Snow Mountain",
   "region": "Sichuan, China",
   "tz": "Asia/Shanghai",
   "lat": 30.69533,
@@ -20199,11 +20607,12 @@
   "ext": [
    3150,
    1834
-  ]
+  ],
+  "local": "\u897f\u5cad\u96ea\u5c71\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-udmurt",
-  "name": "\u0421\u0422\u0426 \u041d\u0435\u0447\u043a\u0438\u043d\u043e",
+  "name": "Nechkino Ski Resort",
   "region": "Udmurt, RU",
   "tz": "Europe/Samara",
   "lat": 56.66728,
@@ -20221,11 +20630,12 @@
   "ext": [
    1680,
    1610
-  ]
+  ],
+  "local": "\u0421\u0422\u0426 \u041d\u0435\u0447\u043a\u0438\u043d\u043e"
  },
  {
   "id": "resort-xinjiang-uyghur-1d4e49",
-  "name": "\u4e1d\u7ef8\u4e4b\u8def\u6ed1\u96ea\u573a",
+  "name": "Silk Road",
   "region": "Xinjiang Uyghur, China",
   "tz": "Asia/Urumqi",
   "lat": 43.42055,
@@ -20243,11 +20653,12 @@
   "ext": [
    2436,
    3556
-  ]
+  ],
+  "local": "\u4e1d\u7ef8\u4e4b\u8def\u6ed1\u96ea\u573a"
  },
  {
   "id": "resort-xinjiang-uyghur-6230ab",
-  "name": "\u79be\u6728\uff08\u5409\u514b\u666e\u6797\uff09\u56fd\u9645\u6ed1\u96ea\u5ea6\u5047\u533a, Hemu Jikepulin Ski Resort",
+  "name": "Hemu (Jikepulin)",
   "region": "Xinjiang Uyghur, China",
   "tz": "Asia/Urumqi",
   "lat": 48.62961,
@@ -20265,7 +20676,8 @@
   "ext": [
    4676,
    6132
-  ]
+  ],
+  "local": "\u79be\u6728\uff08\u5409\u514b\u666e\u6797\uff09\u56fd\u9645\u6ed1\u96ea\u5ea6\u5047\u533a"
  },
  {
   "id": "revelstoke-mountain",
@@ -20529,6 +20941,28 @@
   ]
  },
  {
+  "id": "roccaraso-rivisondoli",
+  "name": "Roccaraso - Rivisondoli",
+  "region": "L'Aquila, Italy",
+  "tz": "Europe/Rome",
+  "lat": 41.8179,
+  "lon": 14.01269,
+  "baseLat": 41.85322,
+  "baseLon": 14.02606,
+  "top": 2138,
+  "base": 1300,
+  "trails": 55,
+  "lifts": 30,
+  "zones": false,
+  "bytes": 920327,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5936,
+   5894
+  ]
+ },
+ {
   "id": "romme-alpin",
   "name": "Romme Alpin",
   "region": "Dalarna, Sweden",
@@ -20552,7 +20986,7 @@
  },
  {
   "id": "rosa-khutor",
-  "name": "\u0420\u043e\u0437\u0430 \u0425\u0443\u0442\u043e\u0440, Rosa Khutor",
+  "name": "Rosa Khutor",
   "region": "Krasnodar, RU",
   "tz": "Europe/Moscow",
   "lat": 43.61217,
@@ -20570,7 +21004,8 @@
   "ext": [
    4732,
    8652
-  ]
+  ],
+  "local": "\u0420\u043e\u0437\u0430 \u0425\u0443\u0442\u043e\u0440"
  },
  {
   "id": "rosskopf",
@@ -20960,7 +21395,7 @@
  },
  {
   "id": "sahoro",
-  "name": "\u5341\u52dd\u30b5\u30db\u30ed\u30ea\u30be\u30fc\u30c8, Sahoro",
+  "name": "Sahoro",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 43.17391,
@@ -20977,7 +21412,8 @@
   "ext": [
    3514,
    2940
-  ]
+  ],
+  "local": "\u5341\u52dd\u30b5\u30db\u30ed\u30ea\u30be\u30fc\u30c8"
  },
  {
   "id": "saint-bruno",
@@ -21193,7 +21629,7 @@
  },
  {
   "id": "sam-hakusan-ichirino",
-  "name": "\u767d\u5c71\u4e00\u91cc\u91ce\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, SAM Hakusan Ichirino",
+  "name": "SAM Hakusan Ichirino",
   "region": "Ishikawa Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.25649,
@@ -21210,7 +21646,8 @@
   "ext": [
    1918,
    2226
-  ]
+  ],
+  "local": "\u767d\u5c71\u4e00\u91cc\u91ce\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "san-bernadino-pian-cales",
@@ -21231,6 +21668,50 @@
   "ext": [
    1540,
    1442
+  ]
+ },
+ {
+  "id": "san-martino-di-castrozza-passo-rolle",
+  "name": "San Martino di Castrozza - Passo Rolle",
+  "region": "Trento, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.26482,
+  "lon": 11.83294,
+  "baseLat": 46.25497,
+  "baseLon": 11.79882,
+  "top": 2615,
+  "base": 1406,
+  "trails": 36,
+  "lifts": 21,
+  "zones": true,
+  "bytes": 1636105,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7084,
+   8708
+  ]
+ },
+ {
+  "id": "san-pellegrino-falcade",
+  "name": "Ski Area San Pellegrino - Falcade",
+  "region": "Belluno, Italy",
+  "tz": "Europe/Rome",
+  "lat": 46.36711,
+  "lon": 11.79333,
+  "baseLat": 46.34937,
+  "baseLon": 11.85928,
+  "top": 2515,
+  "base": 1217,
+  "trails": 40,
+  "lifts": 17,
+  "zones": false,
+  "bytes": 1465896,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   7126,
+   7910
   ]
  },
  {
@@ -21300,7 +21781,7 @@
  },
  {
   "id": "sanlaiva",
-  "name": "\u30b5\u30f3\u30e9\u30a4\u30d0\u30b9\u30ad\u30fc\u5834, Sanlaiva",
+  "name": "Sanlaiva",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 42.52236,
@@ -21317,7 +21798,11 @@
   "ext": [
    2072,
    1414
-  ]
+  ],
+  "local": "\u30b5\u30f3\u30e9\u30a4\u30d0\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u30b5\u30f3\u30e9\u30a4\u30d0\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "sansicario",
@@ -21364,7 +21849,7 @@
  },
  {
   "id": "sapporo-bankei",
-  "name": "\u3055\u3063\u307d\u308d\u3070\u3093\u3051\u3044\u30b9\u30ad\u30fc\u5834, Sapporo Bankei",
+  "name": "Sapporo Bankei",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 43.02413,
@@ -21381,11 +21866,15 @@
   "ext": [
    1778,
    1960
-  ]
+  ],
+  "local": "\u3055\u3063\u307d\u308d\u3070\u3093\u3051\u3044\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u3055\u3063\u307d\u308d\u3070\u3093\u3051\u3044\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "sapporo-kokusai-skiing",
-  "name": "\u672d\u5e4c\u56fd\u969b\u30b9\u30ad\u30fc\u5834, Sapporo Kokusai Skiing",
+  "name": "Sapporo Kokusai Skiing",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 43.069,
@@ -21402,11 +21891,15 @@
   "ext": [
    2912,
    2030
-  ]
+  ],
+  "local": "\u672d\u5e4c\u56fd\u969b\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u672d\u5e4c\u56fd\u969b\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "sapporo-teine",
-  "name": "\u30b5\u30c3\u30dd\u30ed\u30c6\u30a4\u30cd, Sapporo Teine",
+  "name": "Sapporo Teine",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 43.07391,
@@ -21423,7 +21916,8 @@
   "ext": [
    2114,
    4886
-  ]
+  ],
+  "local": "\u30b5\u30c3\u30dd\u30ed\u30c6\u30a4\u30cd"
  },
  {
   "id": "sarn-heinzenberg",
@@ -22095,7 +22589,7 @@
  },
  {
   "id": "shiga-kogen-ichinose-family",
-  "name": "\u5fd7\u8cc0\u9ad8\u539f \u4e00\u306e\u702c\u30d5\u30a1\u30df\u30ea\u30fc\u30b9\u30ad\u30fc\u5834, Shiga Kogen Ichinose Family",
+  "name": "Shiga Kogen Ichinose Family",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.73263,
@@ -22112,11 +22606,15 @@
   "ext": [
    2170,
    1736
-  ]
+  ],
+  "local": "\u5fd7\u8cc0\u9ad8\u539f \u4e00\u306e\u702c\u30d5\u30a1\u30df\u30ea\u30fc\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u5fd7\u8cc0\u9ad8\u539f \u4e00\u306e\u702c\u30d5\u30a1\u30df\u30ea\u30fc\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "shiga-kogen-kumanoyu",
-  "name": "\u5fd7\u8cc0\u9ad8\u539f \u718a\u306e\u6e6f\u30b9\u30ad\u30fc\u5834, Shiga Kogen Kumanoyu",
+  "name": "Shiga Kogen Kumanoyu",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.67551,
@@ -22133,11 +22631,15 @@
   "ext": [
    1582,
    1974
-  ]
+  ],
+  "local": "\u5fd7\u8cc0\u9ad8\u539f \u718a\u306e\u6e6f\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u5fd7\u8cc0\u9ad8\u539f \u718a\u306e\u6e6f\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "shiga-kogen-nishidateyama",
-  "name": "\u5fd7\u8cc0\u9ad8\u539f \u897f\u9928\u5c71\u30b9\u30ad\u30fc\u5834, Shiga Kogen Nishidateyama",
+  "name": "Shiga Kogen Nishidateyama",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.73212,
@@ -22154,11 +22656,15 @@
   "ext": [
    1806,
    2240
-  ]
+  ],
+  "local": "\u5fd7\u8cc0\u9ad8\u539f \u897f\u9928\u5c71\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u5fd7\u8cc0\u9ad8\u539f \u897f\u9928\u5c71\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "shiga-kogen-okushiga-kogen",
-  "name": "\u5965\u5fd7\u8cc0\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Shiga Kogen Okushiga Kogen",
+  "name": "Shiga Kogen Okushiga Kogen",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.76279,
@@ -22175,11 +22681,15 @@
   "ext": [
    3080,
    3010
-  ]
+  ],
+  "local": "\u5965\u5fd7\u8cc0\u9ad8\u539f\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u5965\u5fd7\u8cc0\u9ad8\u539f\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "shiga-kogen-terakoya",
-  "name": "\u5fd7\u8cc0\u9ad8\u539f \u5bfa\u5c0f\u5c4b\u30b9\u30ad\u30fc\u5834, Shiga Kogen Terakoya",
+  "name": "Shiga Kogen Terakoya",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.7259,
@@ -22196,11 +22706,15 @@
   "ext": [
    1862,
    1904
-  ]
+  ],
+  "local": "\u5fd7\u8cc0\u9ad8\u539f \u5bfa\u5c0f\u5c4b\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u5fd7\u8cc0\u9ad8\u539f \u5bfa\u5c0f\u5c4b\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "shiga-kogen-yokoteyama",
-  "name": "\u5fd7\u8cc0\u9ad8\u539f \u6a2a\u624b\u5c71\u30b9\u30ad\u30fc\u5834, Shiga Kogen Yokoteyama",
+  "name": "Shiga Kogen Yokoteyama",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.67041,
@@ -22217,11 +22731,15 @@
   "ext": [
    3388,
    3150
-  ]
+  ],
+  "local": "\u5fd7\u8cc0\u9ad8\u539f \u6a2a\u624b\u5c71\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u5fd7\u8cc0\u9ad8\u539f \u6a2a\u624b\u5c71\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "shijinglong",
-  "name": "\u4e07\u79d1\u77f3\u4eac\u9f99\u6ed1\u96ea\u573a, Shijinglong",
+  "name": "Shijinglong",
   "region": "Beijing, China",
   "tz": "Asia/Shanghai",
   "lat": 40.53077,
@@ -22239,11 +22757,12 @@
   "ext": [
    1456,
    1834
-  ]
+  ],
+  "local": "\u4e07\u79d1\u77f3\u4eac\u9f99\u6ed1\u96ea\u573a"
  },
  {
   "id": "shinshu-matsumoto-nomugitoge",
-  "name": "\u4fe1\u5dde\u677e\u672c \u91ce\u9ea6\u5ce0\u30b9\u30ad\u30fc\u5834, Shinshu-Matsumoto Nomugitoge",
+  "name": "Shinshu-Matsumoto Nomugitoge",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.04707,
@@ -22260,11 +22779,12 @@
   "ext": [
    3570,
    1652
-  ]
+  ],
+  "local": "\u4fe1\u5dde\u677e\u672c \u91ce\u9ea6\u5ce0\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "shirakaba-kogen-kokusai",
-  "name": "\u767d\u6a3a\u9ad8\u539f\u56fd\u969b\u30b9\u30ad\u30fc\u5834, Shirakaba Kogen Kokusai Ski, \u3057\u3089\u304b\u3070\u3053\u3046\u3052\u3093\u3053\u304f\u3055\u3044\u3059\u304d\u3044\u3058\u3087",
+  "name": "Shirakaba Kogen Kokusai Ski",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.12742,
@@ -22281,11 +22801,12 @@
   "ext": [
    2380,
    2352
-  ]
+  ],
+  "local": "\u767d\u6a3a\u9ad8\u539f\u56fd\u969b\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "shirakabako-royal-hill",
-  "name": "\u767d\u6a3a\u6e56\u30ed\u30a4\u30e4\u30eb\u30d2\u30eb\u30b9\u30ad\u30fc\u5834, Shirakabako Royal Hill",
+  "name": "Shirakabako Royal Hill",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.09263,
@@ -22302,7 +22823,8 @@
   "ext": [
    1848,
    2016
-  ]
+  ],
+  "local": "\u767d\u6a3a\u6e56\u30ed\u30a4\u30e4\u30eb\u30d2\u30eb\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "showdown",
@@ -22349,7 +22871,7 @@
  },
  {
   "id": "shymbulak",
-  "name": "\u0428\u044b\u043c\u0431\u04b1\u043b\u0430\u049b, Shymbulak, \u0428\u044b\u043c\u0431\u0443\u043b\u0430\u043a",
+  "name": "Shymbulak",
   "region": "Almaty, KZ",
   "tz": "Asia/Almaty",
   "lat": 43.11204,
@@ -22367,7 +22889,8 @@
   "ext": [
    6608,
    6524
-  ]
+  ],
+  "local": "\u0428\u044b\u043c\u0431\u04b1\u043b\u0430\u049b"
  },
  {
   "id": "siarena-vibe-park",
@@ -23242,7 +23765,7 @@
  },
  {
   "id": "skypark-kurumayama-kogen-skypark",
-  "name": "\u8eca\u5c71\u9ad8\u539fSKYPARK\u30b9\u30ad\u30fc\u5834, Kurumayama Kogen SKYPARK",
+  "name": "Kurumayama Kogen SKYPARK",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.10307,
@@ -23259,7 +23782,8 @@
   "ext": [
    2394,
    1540
-  ]
+  ],
+  "local": "\u8eca\u5c71\u9ad8\u539fSKYPARK\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "slavske-zahar-berkut",
@@ -23348,7 +23872,7 @@
  },
  {
   "id": "snow-park-oze-tokura",
-  "name": "\u30b9\u30ce\u30fc\u30d1\u30fc\u30af\u5c3e\u702c\u6238\u5009, Snow Park Oze Tokura",
+  "name": "Snow Park Oze Tokura",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.85387,
@@ -23365,7 +23889,8 @@
   "ext": [
    2156,
    1918
-  ]
+  ],
+  "local": "\u30b9\u30ce\u30fc\u30d1\u30fc\u30af\u5c3e\u702c\u6238\u5009"
  },
  {
   "id": "snow-ridge",
@@ -23559,7 +24084,7 @@
  },
  {
   "id": "snowcruse-onze",
-  "name": "\u30b9\u30ce\u30fc\u30af\u30eb\u30fc\u30ba\u30aa\u30fc\u30f3\u30ba, Snowcruse ONZE, \u3059\u306e\u30fc\u304f\u308b\u30fc\u305a\u304a\u30fc\u3093\u305a",
+  "name": "Snowcruse ONZE",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 43.1413,
@@ -23576,7 +24101,11 @@
   "ext": [
    1568,
    1526
-  ]
+  ],
+  "local": "\u30b9\u30ce\u30fc\u30af\u30eb\u30fc\u30ba\u30aa\u30fc\u30f3\u30ba",
+  "names": {
+   "ja": "\u30b9\u30ce\u30fc\u30af\u30eb\u30fc\u30ba\u30aa\u30fc\u30f3\u30ba"
+  }
  },
  {
   "id": "snowland",
@@ -23643,7 +24172,7 @@
  },
  {
   "id": "sobolinaya",
-  "name": "\u0413\u043e\u0440\u0430 \u0421\u043e\u0431\u043e\u043b\u0438\u043d\u0430\u044f (Sobolinaya)",
+  "name": "Sobolinaya",
   "region": "Irkutsk, RU",
   "tz": "Asia/Irkutsk",
   "lat": 51.49312,
@@ -23661,7 +24190,8 @@
   "ext": [
    2282,
    2646
-  ]
+  ],
+  "local": "\u0413\u043e\u0440\u0430 \u0421\u043e\u0431\u043e\u043b\u0438\u043d\u0430\u044f"
  },
  {
   "id": "soda-springs",
@@ -23817,7 +24347,7 @@
  },
  {
   "id": "solnechnaya-dolina-sunny-valley",
-  "name": "\u0421\u043e\u043b\u043d\u0435\u0447\u043d\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430 (Solnechnaya Dolina, Sunny Valley)",
+  "name": "Sunny Valley)",
   "region": "Chelyabinsk, RU",
   "tz": "Asia/Yekaterinburg",
   "lat": 55.05356,
@@ -23835,7 +24365,8 @@
   "ext": [
    2184,
    2618
-  ]
+  ],
+  "local": "\u0421\u043e\u043b\u043d\u0435\u0447\u043d\u0430\u044f \u0414\u043e\u043b\u0438\u043d\u0430 (Solnechnaya Dolina"
  },
  {
   "id": "sommet-edelweiss",
@@ -23923,7 +24454,7 @@
  },
  {
   "id": "songhua-lake",
-  "name": "\u677e\u82b1\u6e56\u6ed1\u96ea\u573a, Songhua Lake",
+  "name": "Songhua Lake",
   "region": "Jilin, China",
   "tz": "Asia/Shanghai",
   "lat": 43.66049,
@@ -23941,7 +24472,8 @@
   "ext": [
    4200,
    3710
-  ]
+  ],
+  "local": "\u677e\u82b1\u6e56\u6ed1\u96ea\u573a"
  },
  {
   "id": "sonnenbuhl",
@@ -24010,8 +24542,29 @@
   ]
  },
  {
+  "id": "sorenberg",
+  "name": "S\u00f6renberg",
+  "region": "Obwalden, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.78727,
+  "lon": 8.04448,
+  "baseLat": 46.82077,
+  "baseLon": 8.03394,
+  "top": 2284,
+  "base": 1159,
+  "trails": 11,
+  "lifts": 17,
+  "zones": false,
+  "bytes": 993663,
+  "checked": false,
+  "ext": [
+   5502,
+   5642
+  ]
+ },
+ {
   "id": "sorochany",
-  "name": "\u0421\u043e\u0440\u043e\u0447\u0430\u043d\u044b (Sorochany)",
+  "name": "Sorochany",
   "region": "Moscow Oblast, RU",
   "tz": "Europe/Moscow",
   "lat": 56.27563,
@@ -24029,7 +24582,8 @@
   "ext": [
    1666,
    2268
-  ]
+  ],
+  "local": "\u0421\u043e\u0440\u043e\u0447\u0430\u043d\u044b"
  },
  {
   "id": "soszow",
@@ -24443,6 +24997,27 @@
   ]
  },
  {
+  "id": "stoos",
+  "name": "Stoos",
+  "region": "Schwyz, Switzerland",
+  "tz": "Europe/Zurich",
+  "lat": 46.95707,
+  "lon": 8.67592,
+  "baseLat": 46.99124,
+  "baseLon": 8.67339,
+  "top": 1927,
+  "base": 562,
+  "trails": 7,
+  "lifts": 14,
+  "zones": false,
+  "bytes": 673492,
+  "checked": false,
+  "ext": [
+   4298,
+   4760
+  ]
+ },
+ {
   "id": "storklinten",
   "name": "Storklinten",
   "region": "Norrbotten, Sweden",
@@ -24662,7 +25237,7 @@
  },
  {
   "id": "sugadaira-kogen-davos-hill",
-  "name": "\u83c5\u5e73\u9ad8\u539f\u30c0\u30dc\u30b9\u306e\u5ca1\u30b9\u30ad\u30fc\u5834, Sugadaira Kogen Davos Hill",
+  "name": "Sugadaira Kogen Davos Hill",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.54934,
@@ -24679,11 +25254,12 @@
   "ext": [
    3052,
    2772
-  ]
+  ],
+  "local": "\u83c5\u5e73\u9ad8\u539f\u30c0\u30dc\u30b9\u306e\u5ca1\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "sugadaira-taro",
-  "name": "\u83c5\u5e73\u9ad8\u539f\u592a\u90ce\u30b9\u30ad\u30fc\u5834, Sugadaira Taro Area",
+  "name": "Sugadaira Taro Area",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.536,
@@ -24700,11 +25276,12 @@
   "ext": [
    1932,
    2114
-  ]
+  ],
+  "local": "\u83c5\u5e73\u9ad8\u539f\u592a\u90ce\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "sugadairakogen-pine-beak",
-  "name": "\u83c5\u5e73\u9ad8\u539f\u30d1\u30a4\u30f3\u30d3\u30fc\u30af\u30b9\u30ad\u30fc\u5834, Sugadairakogen Pine Beak",
+  "name": "Sugadairakogen Pine Beak",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.51381,
@@ -24721,7 +25298,8 @@
   "ext": [
    2926,
    2968
-  ]
+  ],
+  "local": "\u83c5\u5e73\u9ad8\u539f\u30d1\u30a4\u30f3\u30d3\u30fc\u30af\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "sugar-bowl",
@@ -25280,7 +25858,7 @@
  },
  {
   "id": "takamine-mountain-park",
-  "name": "\u9ad8\u5cf0\u30de\u30a6\u30f3\u30c6\u30f3\u30d1\u30fc\u30af\u30b9\u30ad\u30fc\u5834, Takamine Mountain Park",
+  "name": "Takamine Mountain Park",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.40498,
@@ -25297,11 +25875,12 @@
   "ext": [
    1890,
    1722
-  ]
+  ],
+  "local": "\u9ad8\u5cf0\u30de\u30a6\u30f3\u30c6\u30f3\u30d1\u30fc\u30af\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "takasu-snow-park",
-  "name": "\u9ad8\u9df2\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, Takasu Snow Park",
+  "name": "Takasu Snow Park",
   "region": "Gifu Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 35.99756,
@@ -25318,7 +25897,8 @@
   "ext": [
    3472,
    1974
-  ]
+  ],
+  "local": "\u9ad8\u9df2\u30b9\u30ce\u30fc\u30d1\u30fc\u30af"
  },
  {
   "id": "tamarack",
@@ -25343,7 +25923,7 @@
  },
  {
   "id": "tambara-park",
-  "name": "\u305f\u3093\u3070\u3089\u30b9\u30ad\u30fc\u30d0\u30fc\u30af, Tambara Ski Park",
+  "name": "Tambara Ski Park",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.79269,
@@ -25360,11 +25940,12 @@
   "ext": [
    2562,
    2478
-  ]
+  ],
+  "local": "\u305f\u3093\u3070\u3089\u30b9\u30ad\u30fc\u30d0\u30fc\u30af"
  },
  {
   "id": "tanay",
-  "name": "\u0422\u0430\u043d\u0430\u0439 (Tanay)",
+  "name": "Tanay",
   "region": "Kemerovo, RU",
   "tz": "Asia/Novokuznetsk",
   "lat": 54.70601,
@@ -25382,7 +25963,8 @@
   "ext": [
    2072,
    1946
-  ]
+  ],
+  "local": "\u0422\u0430\u043d\u0430\u0439"
  },
  {
   "id": "tandadalen",
@@ -25535,11 +26117,14 @@
   "ext": [
    5460,
    4326
-  ]
+  ],
+  "names": {
+   "de": "Tarvis"
+  }
  },
  {
   "id": "tateyama-sanroku",
-  "name": "\u7acb\u5c71\u5c71\u9e93\u30b9\u30ad\u30fc\u5834, Tateyama Sanroku",
+  "name": "Tateyama Sanroku",
   "region": "Toyama Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.56074,
@@ -25556,7 +26141,8 @@
   "ext": [
    2604,
    2730
-  ]
+  ],
+  "local": "\u7acb\u5c71\u5c71\u9e93\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "tegelbergbahn",
@@ -25625,7 +26211,7 @@
  },
  {
   "id": "tengendai-kogen",
-  "name": "\u5929\u5143\u53f0\u9ad8\u539f, Tengendai Kogen",
+  "name": "Tengendai Kogen",
   "region": "Yamagata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 37.7543,
@@ -25642,7 +26228,11 @@
   "ext": [
    2688,
    3556
-  ]
+  ],
+  "local": "\u5929\u5143\u53f0\u9ad8\u539f",
+  "names": {
+   "ja": "\u5929\u5143\u53f0\u9ad8\u539f"
+  }
  },
  {
   "id": "tenney-mountain",
@@ -25748,6 +26338,28 @@
   "ext": [
    1330,
    1260
+  ]
+ },
+ {
+  "id": "the-remarkables",
+  "name": "The Remarkables",
+  "region": "Otago Region, New Zealand",
+  "tz": "Pacific/Auckland",
+  "lat": -45.06046,
+  "lon": 168.80581,
+  "baseLat": -45.05334,
+  "baseLon": 168.81534,
+  "top": 2009,
+  "base": 1607,
+  "trails": 36,
+  "lifts": 7,
+  "zones": false,
+  "bytes": 274473,
+  "checked": true,
+  "coarse": true,
+  "ext": [
+   3164,
+   3080
   ]
  },
  {
@@ -26007,7 +26619,7 @@
  },
  {
   "id": "togakushi",
-  "name": "\u6238\u96a0\u30b9\u30ad\u30fc\u5834, Togakushi",
+  "name": "Togakushi",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.74652,
@@ -26024,11 +26636,12 @@
   "ext": [
    3640,
    2394
-  ]
+  ],
+  "local": "\u6238\u96a0\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "togari-onsen",
-  "name": "\u6238\u72e9\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Togari Onsen",
+  "name": "Togari Onsen",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.94262,
@@ -26045,11 +26658,12 @@
   "ext": [
    3066,
    2828
-  ]
+  ],
+  "local": "\u6238\u72e9\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "tomamu",
-  "name": "\u30c8\u30de\u30e0 \u30b9\u30ad\u30fc\u5834, Tomamu",
+  "name": "Tomamu",
   "region": "Hokkaido Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 43.07822,
@@ -26066,7 +26680,11 @@
   "ext": [
    4046,
    2632
-  ]
+  ],
+  "local": "\u30c8\u30de\u30e0 \u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u30c8\u30de\u30e0 \u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "torgnon",
@@ -26372,7 +26990,7 @@
  },
  {
   "id": "tuutari-park",
-  "name": "\u0422\u0443\u0443\u0442\u0430\u0440\u0438-\u041f\u0430\u0440\u043a (Tuutari-park)",
+  "name": "Tuutari-park",
   "region": "Leningrad, RU",
   "tz": "Europe/Moscow",
   "lat": 59.6948,
@@ -26390,7 +27008,8 @@
   "ext": [
    1330,
    1414
-  ]
+  ],
+  "local": "\u0422\u0443\u0443\u0442\u0430\u0440\u0438-\u041f\u0430\u0440\u043a"
  },
  {
   "id": "tyin-filefjell",
@@ -26627,7 +27246,10 @@
   "ext": [
    19572,
    11424
-  ]
+  ],
+  "names": {
+   "de": "Gr\u00f6den"
+  }
  },
  {
   "id": "val-thorens",
@@ -27105,7 +27727,7 @@
  },
  {
   "id": "vivaldi-park-skiworld",
-  "name": "\ube44\ubc1c\ub514\ud30c\ud06c, Vivaldi Park Skiworld",
+  "name": "Vivaldi Park Skiworld",
   "region": "Kangwon-Do, South Korea",
   "tz": "Asia/Seoul",
   "lat": 37.63752,
@@ -27123,7 +27745,8 @@
   "ext": [
    2142,
    1876
-  ]
+  ],
+  "local": "\ube44\ubc1c\ub514\ud30c\ud06c"
  },
  {
   "id": "volda-skisenter",
@@ -27236,7 +27859,7 @@
  },
  {
   "id": "wakasa-hyonosen-wakasa-hyonosen-suki-ba",
-  "name": "\u308f\u304b\u3055\u6c37\u30ce\u5c71\u30b9\u30ad\u30fc\u5834, Wakasa Hyonosen Ski Resort, Wakasa hy\u014dnosen suk\u012b-ba",
+  "name": "Wakasa Hyonosen Ski Resort",
   "region": "Tottori Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 35.34144,
@@ -27253,7 +27876,11 @@
   "ext": [
    1750,
    2240
-  ]
+  ],
+  "local": "\u308f\u304b\u3055\u6c37\u30ce\u5c71\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u308f\u304b\u3055\u6c37\u30ce\u5c71\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "ward",
@@ -27278,7 +27905,7 @@
  },
  {
   "id": "washigatake",
-  "name": "\u9df2\u30f6\u5cb3\u30b9\u30ad\u30fc\u5834, Washigatake",
+  "name": "Washigatake",
   "region": "Gifu Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 35.94732,
@@ -27295,7 +27922,8 @@
   "ext": [
    3024,
    1722
-  ]
+  ],
+  "local": "\u9df2\u30f6\u5cb3\u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "waterville-valley",
@@ -27513,7 +28141,7 @@
  },
  {
   "id": "white-world-oze-iwakura",
-  "name": "\u30db\u30ef\u30a4\u30c8\u30ef\u30fc\u30eb\u30c9\u5c3e\u702c\u5ca9\u978d, White World Oze Iwakura",
+  "name": "White World Oze Iwakura",
   "region": "Gunma Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.83041,
@@ -27530,7 +28158,8 @@
   "ext": [
    3080,
    2758
-  ]
+  ],
+  "local": "\u30db\u30ef\u30a4\u30c8\u30ef\u30fc\u30eb\u30c9\u5c3e\u702c\u5ca9\u978d"
  },
  {
   "id": "whitecap-mountain",
@@ -27809,7 +28438,7 @@
  },
  {
   "id": "winghills-shiratori",
-  "name": "\u30a6\u30a3\u30f3\u30b0\u30d2\u30eb\u30ba\u767d\u9ce5\u30ea\u30be\u30fc\u30c8, WINGHILLS Shiratori",
+  "name": "WINGHILLS Shiratori",
   "region": "Gifu Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 35.98094,
@@ -27826,7 +28455,8 @@
   "ext": [
    2352,
    2632
-  ]
+  ],
+  "local": "\u30a6\u30a3\u30f3\u30b0\u30d2\u30eb\u30ba\u767d\u9ce5\u30ea\u30be\u30fc\u30c8"
  },
  {
   "id": "winsport-canada-olympic-park",
@@ -28105,7 +28735,7 @@
  },
  {
   "id": "yabuhara-kogen",
-  "name": "\u3084\u3076\u306f\u3089\u9ad8\u539f \u30b9\u30ad\u30fc\u5834, Yabuhara Kogen",
+  "name": "Yabuhara Kogen",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 35.94932,
@@ -28122,11 +28752,12 @@
   "ext": [
    2660,
    2800
-  ]
+  ],
+  "local": "\u3084\u3076\u306f\u3089\u9ad8\u539f \u30b9\u30ad\u30fc\u5834"
  },
  {
   "id": "yamaboku-wild-snow-park",
-  "name": "\u30e4\u30de\u30dc\u30af\u30ef\u30a4\u30eb\u30c9\u30b9\u30ce\u30fc\u30d1\u30fc\u30af, YAMABOKU Wild Snow Park",
+  "name": "YAMABOKU Wild Snow Park",
   "region": "Nagano Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.67633,
@@ -28143,7 +28774,8 @@
   "ext": [
    2590,
    2212
-  ]
+  ],
+  "local": "\u30e4\u30de\u30dc\u30af\u30ef\u30a4\u30eb\u30c9\u30b9\u30ce\u30fc\u30d1\u30fc\u30af"
  },
  {
   "id": "yawgoo-valley",
@@ -28190,7 +28822,7 @@
  },
  {
   "id": "yongpyong",
-  "name": "\uc6a9\ud3c9\ub9ac\uc870\ud2b8, Yongpyong",
+  "name": "Yongpyong",
   "region": "Kangwon-Do, South Korea",
   "tz": "Asia/Seoul",
   "lat": 37.61191,
@@ -28208,11 +28840,15 @@
   "ext": [
    3486,
    4564
-  ]
+  ],
+  "local": "\uc6a9\ud3c9\ub9ac\uc870\ud2b8",
+  "names": {
+   "ko": "\uc6a9\ud3c9\ub9ac\uc870\ud2b8"
+  }
  },
  {
   "id": "yunding-secret-garden",
-  "name": "\u5bc6\u82d1\u4e91\u9876\u4e50\u56ed, Yunding Resort Secret Garden, \u4e91\u9876\u6ed1\u96ea\u516c\u56ed",
+  "name": "Yunding Resort Secret Garden",
   "region": "Hebei, China",
   "tz": "Asia/Shanghai",
   "lat": 40.95082,
@@ -28230,11 +28866,15 @@
   "ext": [
    3136,
    3794
-  ]
+  ],
+  "local": "\u5bc6\u82d1\u4e91\u9876\u4e50\u56ed",
+  "names": {
+   "zh": "\u4e91\u9876\u6ed1\u96ea\u516c\u56ed"
+  }
  },
  {
   "id": "yuzawa-kogen",
-  "name": "\u6e6f\u6ca2\u9ad8\u539f\u30b9\u30ad\u30fc\u5834, Yuzawa Kogen",
+  "name": "Yuzawa Kogen",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.92889,
@@ -28251,11 +28891,15 @@
   "ext": [
    3080,
    3052
-  ]
+  ],
+  "local": "\u6e6f\u6ca2\u9ad8\u539f\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u6e6f\u6ca2\u9ad8\u539f\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "yuzawa-nakazato",
-  "name": "\u6e6f\u6ca2\u4e2d\u91cc\u30b9\u30ad\u30fc\u30ea\u30be\u30fc\u30c8, Yuzawa Nakazato",
+  "name": "Yuzawa Nakazato",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.90677,
@@ -28272,11 +28916,12 @@
   "ext": [
    1876,
    2114
-  ]
+  ],
+  "local": "\u6e6f\u6ca2\u4e2d\u91cc\u30b9\u30ad\u30fc\u30ea\u30be\u30fc\u30c8"
  },
  {
   "id": "yuzawa-park-yuzawa-paku-suki-ba",
-  "name": "\u6e6f\u6ca2\u30d1\u30fc\u30af\u30b9\u30ad\u30fc\u5834, Yuzawa Park Ski Resort, Yuzawa p\u0101ku suk\u012b- ba",
+  "name": "Yuzawa Park Ski Resort",
   "region": "Niigata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 36.92199,
@@ -28293,7 +28938,11 @@
   "ext": [
    1974,
    1498
-  ]
+  ],
+  "local": "\u6e6f\u6ca2\u30d1\u30fc\u30af\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u6e6f\u6ca2\u30d1\u30fc\u30af\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "zacler-arrakis",
@@ -28341,7 +28990,7 @@
  },
  {
   "id": "zao-onsen",
-  "name": "\u8535\u738b\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834, Zao Onsen",
+  "name": "Zao Onsen",
   "region": "Yamagata Prefecture, Japan",
   "tz": "Asia/Tokyo",
   "lat": 38.15496,
@@ -28358,7 +29007,11 @@
   "ext": [
    5348,
    4606
-  ]
+  ],
+  "local": "\u8535\u738b\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834",
+  "names": {
+   "ja": "\u8535\u738b\u6e29\u6cc9\u30b9\u30ad\u30fc\u5834"
+  }
  },
  {
   "id": "zauchensee-flachauwinkl",

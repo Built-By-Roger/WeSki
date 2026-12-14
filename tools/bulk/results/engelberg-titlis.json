@@ -4,7 +4,7 @@
   95,
   95
  ],
- "auto_joins": 5,
+ "auto_joins": 4,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 1,
@@ -15,12 +15,9 @@
   "other": 100.0
  },
  "notes": [
-  "the resort's outline relation/9202820 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
-  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [8.3675, 46.768, 8.4374, 46.8189] to [8.3568, 46.7635, 8.444, 46.8236]",
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Luftseilbahn Gerschnialp-Trübsee (rides both ways)",
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Kinderskilift \"Snowtubing\", Titlis Connect"
+  "the resort's outline relation/9202820 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)"
  ],
- "seconds": 93,
+ "seconds": 31,
  "failed": null,
  "built": "2026-12-13"
 }
