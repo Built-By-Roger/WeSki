@@ -109,15 +109,16 @@ describe('going live only with a release', () => {
 
   it('the test site is updated only from main, and a failure there fails the run', () => {
     expect(runsFor(deploy, deploy.jobs['test-site'])).toEqual(MAIN);
-    expect(deploy.jobs['test-site']).toMatch(/node tools\/preview\/deploy\.mjs --main && exit 0\n[^]*\n {10}exit 1\n/);
+    expect(deploy.jobs['test-site']).toMatch(/node tools\/preview\/deploy\.mjs --main --prebuilt && exit 0\n[^]*\n {10}exit 1\n/);
     expect(deploy.text).not.toMatch(/continue-on-error|::warning/);
   });
 
   it('both wait for every test, and the tests run for each of them', () => {
-    const tests = Object.keys(deploy.jobs).filter((j) => !['live', 'test-site'].includes(j));
+    const tests = Object.keys(deploy.jobs).filter((j) => !['live', 'test-site', 'test-site-build'].includes(j));
     expect(tests).toEqual(['lint-and-smoke', 'ios-prepare', 'test']);
     for (const j of tests) for (const w of [...MAIN, ...LIVE]) expect(runsFor(deploy, deploy.jobs[j]), `${j}, ${w}`).toContain(w);
-    for (const j of ['live', 'test-site']) expect(field(deploy.jobs[j], 'needs'), j).toBe(`[${tests.join(', ')}]`);
+    expect(field(deploy.jobs.live, 'needs')).toBe(`[${tests.join(', ')}]`);
+    expect(field(deploy.jobs['test-site'], 'needs')).toBe(`[${tests.join(', ')}, test-site-build]`);
     // each step exactly so: nothing that lets it fail quietly, skips the maps or takes other code than the run's own
     expect(deploy.jobs['lint-and-smoke']).toMatch(/\n {6}- run: npm run lint\n {6}- [^]*\n {6}- run: npm run smoke\n {6}- /);
     expect(deploy.jobs['ios-prepare']).toMatch(/\n {6}- run: node ios-beta\/prepare\.mjs\n {6}- run: npm run build:assets\s*$/);
@@ -133,7 +134,7 @@ describe('going live only with a release', () => {
   it('no other job deploys either site', () => {
     for (const f of readdirSync('.github/workflows')) {
       for (const [name, job] of Object.entries(read(f).jobs)) {
-        const lines = job.replace(/\\\n\s*/g, '').split('\n').filter((l) => !l.includes('--dry-run'));
+        const lines = job.replace(/\\\n\s*/g, '').split('\n').filter((l) => !l.includes('--dry-run') && !(name === 'test-site-build' && /deploy\.mjs --local$/.test(l)));
         const deploys = lines.filter((l) => /wrangler\S*\s+(\S+\s+)*(deploy|rollback)\b|wrangler-action|npm run deploy/.test(l)).map((l) => l.trim());
         expect(deploys, `${f} ${name}: live`).toEqual(f === 'deploy.yml' && name === 'live' ? ['npx wrangler deploy -c wrangler.assets.jsonc && exit 0'] : []);
         expect(/preview\/deploy\.mjs/.test(lines.join('\n')), `${f} ${name}: test site`).toBe(f === 'deploy.yml' && name === 'test-site');
@@ -149,6 +150,17 @@ describe('going live only with a release', () => {
       for (const [name, job] of Object.entries(wf.jobs)) if (/secrets\W+CLOUDFLARE_API_TOKEN\b|\(\s*secrets\s*\)|secrets: *inherit/i.test(job)) withToken.push(`${f} ${name}`);
     }
     expect(withToken.sort()).toEqual(['deploy.yml live', 'deploy.yml test-site', 'studio.yml rebuild', 'usage.yml usage']);
+  });
+
+  it('the preview features are built without the deploy token, and sent with main\'s own code (#458)', () => {
+    const build = deploy.jobs['test-site-build'];
+    expect(runsFor(deploy, build)).toEqual(MAIN);
+    expect(build).not.toMatch(/secrets|environment:/);
+    expect(build).toMatch(/run: bash tools\/preview\/features\.sh\n {6}- run: npm ci\n {6}- run: node tools\/preview\/deploy\.mjs --local\n/);
+    // what test-site runs with the token loads only Node's own modules before it sends the build
+    const code = readFileSync('tools/preview/deploy.mjs', 'utf8');
+    expect([...code.matchAll(/^import .* from '([^']+)'/gm)].map((m) => m[1]).filter((m) => !m.startsWith('node:'))).toEqual([]);
+    expect(deploy.jobs['test-site']).toMatch(/tar -xf test-site\.tar[^]*deploy\.mjs --main --prebuilt/);
   });
 
   it('the test-site script deploys the test-site Worker and nothing else', () => {

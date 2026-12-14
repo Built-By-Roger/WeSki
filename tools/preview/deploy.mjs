@@ -1,12 +1,15 @@
 // Put the current branch on the preview site, without touching the live app:
 //
 //   node tools/preview/deploy.mjs [<resort id> ...]
-//   node tools/preview/deploy.mjs --main      (run by the Deploy workflow after every merge to main)
+//   node tools/preview/deploy.mjs --main      (run by the Deploy workflow after every merge to main; with --prebuilt it
+//                                              sends the app that --local built in the job "test-site-build")
 //   node tools/preview/deploy.mjs --local     (only builds it, with no token or upload; then open it on this computer with
 //                                              npx wrangler dev -c tools/preview/wrangler.jsonc)
 //
-// The preview always holds the newest main (#142), which is newer than the live app until the next release (#433): after
-// every merge the Deploy workflow puts main on the preview with --main, which also clears every preview map copy older
+// The preview always holds the newest main (#142), which is newer than the live app until the next release (#433), plus
+// the preview features not merged yet (branch claude/preview-features, #458): after every merge the Deploy workflow
+// builds main with that branch merged in (tools/preview/features.sh, no deploy token), and puts it on the preview with
+// main's own copy of this script and --main --prebuilt, which also clears every preview map copy older
 // than the live map (maps still waiting for approval stay). A mountain that is merged but not released stays visible: the
 // list of mountains is main's, and its map comes from the live map storage. A branch is only put on the preview once it
 // contains the latest main (merge main into it first).
@@ -25,12 +28,10 @@
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, extname } from 'node:path';
-import { packResort } from '../heights_pack.mjs';
-import { splitGraph } from '../graph_split.mjs';
-import { markPage } from './testsite.js';
 
-const MAIN = process.argv.includes('--main'), LOCAL = process.argv.includes('--local');
-const ids = process.argv.slice(2).filter((a) => a !== '--main' && a !== '--local');
+const MAIN = process.argv.includes('--main'), LOCAL = process.argv.includes('--local'), PREBUILT = process.argv.includes('--prebuilt');
+const ids = process.argv.slice(2).filter((a) => !['--main', '--local', '--prebuilt'].includes(a));
+if (PREBUILT && !MAIN) throw new Error('--prebuilt only goes with --main');
 if (LOCAL && (MAIN || ids.length)) throw new Error('--local only builds; it takes no --main and no resort ids');
 if (MAIN && ids.length) throw new Error('--main puts main on the preview; it takes no resort ids');
 // a branch must hold every change already on main, so what is tried on the preview is what will be released
@@ -57,38 +58,42 @@ const BUCKET = JSON.parse(readFileSync('public/data/r2.json', 'utf8')).bucket;
 
 // 1. the app
 // the preview keeps the testing switches (simulated location, simulate free tier) that the live app leaves out
-execFileSync('npm', ['run', 'build:assets'], { stdio: 'inherit', env: { ...process.env, VITE_TEST_TOOLS: '1' } });
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8', '.png': 'image/png',
-  '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.woff': 'font/woff', '.bin': 'application/octet-stream' };
 const out = 'tools/preview/.build';
-rmSync(out, { recursive: true, force: true });
-mkdirSync(out, { recursive: true });
-const files = [];
-const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else files.push(p); } };
-walk('dist');
-// map folders come from R2; photos, icons and Forecast data are static files: the Worker stays under the 3 MB limit
-const big = files.filter((p) => /^(photos|forecast|icons)\//.test(relative('dist', p)));
-for (const p of big) {
-  const to = join(out, 'site', relative('dist', p));
-  mkdirSync(dirname(to), { recursive: true });
-  copyFileSync(p, to);
-}
-const keep = files.filter((p) => { const u = '/' + relative('dist', p); return !big.includes(p) && !/^\/data\/[^/]+\//.test(u) && !u.startsWith('/_'); });
-let imp = '', ent = '';
-keep.sort().forEach((p, i) => {
-  let url = '/' + relative('dist', p).replace(/\\/g, '/');
-  copyFileSync(p, join(out, `f${i}.bin`));
-  // no offline caching in the preview: a tester always sees the latest deploy
-  if (url === '/sw.js') writeFileSync(join(out, `f${i}.bin`), 'self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",(e)=>e.waitUntil(caches.keys().then((k)=>Promise.all(k.map((n)=>caches.delete(n))))));');
-  if (url === '/offline.json') writeFileSync(join(out, `f${i}.bin`), '[]');
-  if (url === '/manifest.webmanifest') writeFileSync(join(out, `f${i}.bin`), readFileSync(p, 'utf8').replaceAll('"SkiWithMe"', '"TEST SkiWithMe"'));   // its name on the home screen
-  if (url.endsWith('.html')) writeFileSync(join(out, `f${i}.bin`), markPage(readFileSync(p, 'utf8')));
-  imp += `import f${i} from './f${i}.bin';\n`;
-  ent += `  ${JSON.stringify(url)}: [f${i}, ${JSON.stringify(TYPES[extname(p)] || 'application/octet-stream')}],\n`;
-});
-writeFileSync(join(out, 'manifest.js'), `${imp}export const FILES = {\n${ent}};\n`);
-console.log(`bundled ${keep.length} app files; ${big.length} photos, icons and Forecast files next to them`);
+if (!PREBUILT) {
+  // imported only here: with --prebuilt this script runs no file that the preview features may have changed
+  const { markPage } = await import('./testsite.js');
+  execFileSync('npm', ['run', 'build:assets'], { stdio: 'inherit', env: { ...process.env, VITE_TEST_TOOLS: '1' } });
+  const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8', '.png': 'image/png',
+    '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.woff': 'font/woff', '.bin': 'application/octet-stream' };
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  const files = [];
+  const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else files.push(p); } };
+  walk('dist');
+  // map folders come from R2; photos, icons and Forecast data are static files: the Worker stays under the 3 MB limit
+  const big = files.filter((p) => /^(photos|forecast|icons)\//.test(relative('dist', p)));
+  for (const p of big) {
+    const to = join(out, 'site', relative('dist', p));
+    mkdirSync(dirname(to), { recursive: true });
+    copyFileSync(p, to);
+  }
+  const keep = files.filter((p) => { const u = '/' + relative('dist', p); return !big.includes(p) && !/^\/data\/[^/]+\//.test(u) && !u.startsWith('/_'); });
+  let imp = '', ent = '';
+  keep.sort().forEach((p, i) => {
+    let url = '/' + relative('dist', p).replace(/\\/g, '/');
+    copyFileSync(p, join(out, `f${i}.bin`));
+    // no offline caching in the preview: a tester always sees the latest deploy
+    if (url === '/sw.js') writeFileSync(join(out, `f${i}.bin`), 'self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",(e)=>e.waitUntil(caches.keys().then((k)=>Promise.all(k.map((n)=>caches.delete(n))))));');
+    if (url === '/offline.json') writeFileSync(join(out, `f${i}.bin`), '[]');
+    if (url === '/manifest.webmanifest') writeFileSync(join(out, `f${i}.bin`), readFileSync(p, 'utf8').replaceAll('"SkiWithMe"', '"TEST SkiWithMe"'));   // its name on the home screen
+    if (url.endsWith('.html')) writeFileSync(join(out, `f${i}.bin`), markPage(readFileSync(p, 'utf8')));
+    imp += `import f${i} from './f${i}.bin';\n`;
+    ent += `  ${JSON.stringify(url)}: [f${i}, ${JSON.stringify(TYPES[extname(p)] || 'application/octet-stream')}],\n`;
+  });
+  writeFileSync(join(out, 'manifest.js'), `${imp}export const FILES = {\n${ent}};\n`);
+  console.log(`bundled ${keep.length} app files; ${big.length} photos, icons and Forecast files next to them`);
+} else if (!existsSync('tools/preview/.build/manifest.js')) throw new Error('--prebuilt: tools/preview/.build is missing (built by deploy.mjs --local)');
 if (LOCAL) process.exit(0);
 
 // 2. the rebuilt maps, under preview/
@@ -97,6 +102,9 @@ const put = (key, file, type) => {
     `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT}/r2/buckets/${BUCKET}/objects/${key}`]));
   if (!r.success) throw new Error(`${key}: ${JSON.stringify(r.errors)}`);
 };
+// imported only when maps are sent, so that --prebuilt runs none of the app's own code (src/)
+const { packResort } = ids.length ? await import('../heights_pack.mjs') : {};
+const { splitGraph } = ids.length ? await import('../graph_split.mjs') : {};
 for (const id of ids) {
   const dir = `public/data/${id}`, tmp = join(out, 'maps', id);
   if (!existsSync(`${dir}/resort.json`)) throw new Error(`${dir}/resort.json not found (node tools/maps_r2.mjs pull ${id})`);

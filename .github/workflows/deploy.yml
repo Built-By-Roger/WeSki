@@ -120,10 +120,43 @@ jobs:
           key: r2-maps-v1-${{ hashFiles('public/data/*/r2.etags.json') }}
       - run: npm test
 
-  # main on the test site (#142). Preview map copies that are older than the live map are cleared; maps still waiting for
-  # approval stay.
+  # main plus the preview features not merged yet (branch claude/preview-features, #458), built WITHOUT the deploy token:
+  # that branch can hold any pushed code, so its code runs only in this job. If it clashes with main, plain main is built
+  # and an issue names the feature to fix (tools/preview/features.sh).
+  test-site-build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Merge in the preview features
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/preview/features.sh
+      - run: npm ci
+      - run: node tools/preview/deploy.mjs --local
+      # the built app, and the server code the preview Worker is bundled from (read by test-site, never run there)
+      - run: tar -cf test-site.tar tools/preview/.build tools/preview/worker.js tools/preview/testsite.js worker src public/data/index.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: test-site
+          path: test-site.tar
+          retention-days: 3
+
+  # That build on the test site (#142), sent by main's own deploy script with main's Worker settings
+  # (tools/preview/wrangler.jsonc). Preview map copies that are older than the live map are cleared; maps still waiting
+  # for approval stay.
   test-site:
-    needs: [lint-and-smoke, ios-prepare, test]
+    needs: [lint-and-smoke, ios-prepare, test, test-site-build]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production   # its secrets are only given to runs on main and on v* tags (#324, #433)
@@ -135,6 +168,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - uses: actions/download-artifact@v7
+        with:
+          name: test-site
+      # only plain files, and only where the list above put them: nothing else of main's checkout is replaced
+      - name: Put in the build of main plus the preview features
+        run: |
+          tar -tvf test-site.tar | awk '$1 !~ /^[-d]/ { print "not a plain file: " $0; bad = 1 } END { exit bad }'
+          tar -tf test-site.tar | grep -E '(^|/)\.\.(/|$)' && exit 1
+          tar -tf test-site.tar | grep -Ev '^(tools/preview/\.build/|tools/preview/worker\.js$|tools/preview/testsite\.js$|worker/|src/|public/data/index\.json$)' && exit 1
+          tar -xf test-site.tar && rm test-site.tar
       - name: Put main on the test site
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -146,7 +189,7 @@ jobs:
             exit 1
           fi
           for i in 1 2 3 4; do
-            node tools/preview/deploy.mjs --main && exit 0
+            node tools/preview/deploy.mjs --main --prebuilt && exit 0
             echo "Test site attempt $i failed; waiting $((i * 60)) s before trying again"
             sleep $((i * 60))
           done

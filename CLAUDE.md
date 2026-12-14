@@ -52,9 +52,10 @@ document for that subject, and dated notes in the log. Where a note and the code
   live address. A map file (`/data/<id>/...`) proves nothing: it comes from R2 and changes with a map push.
 - **The preview is the test site.** Sign-in, groups and purchases run there with their own stores and Paddle's sandbox:
   try changes to those there first ("Test site" in `docs/DEVELOPMENT_PROCESS.md`). Every merge puts `main` on it
-  (`deploy.mjs --main`, clearing preview map copies older than the live map; newer ones stay). `deploy.mjs` refuses a
-  branch that lacks the latest main: `git fetch origin main && git merge origin/main` first. The next merge replaces a
-  branch there; put it back with `deploy.mjs` after merging main.
+  plus the unmerged preview features of branch `claude/preview-features` (owner, 2026-12-14; clearing preview map copies
+  older than the live map; newer ones stay). `deploy.mjs` refuses a branch that lacks the latest main:
+  `git fetch origin main && git merge origin/main` first. A branch put there alone is replaced by the next merge; to keep
+  a feature there, merge it into `claude/preview-features` ("Test site" in `docs/DEVELOPMENT_PROCESS.md`).
 - **Secrets that change the live site or sign the apps** are in the GitHub environment `production`, which only `main`
   and `v*` tags can use. `CLOUDFLARE_R2_READ_TOKEN` (reads maps) and `CLOUDFLARE_ACCOUNT_ID` are repository secrets.
 - **Commits:** plain-language subject, a short body saying what changed for the user. No model names in code or commits
