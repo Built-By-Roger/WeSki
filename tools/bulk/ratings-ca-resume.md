@@ -162,3 +162,6 @@ Source: resort map 2024 (skimap 30090, PDF; colours only). Ski Out is a cat trac
 
 ## Poley Mountain: done (13 runs, 0 differences with OSM)
 Source: resort map 2025-27 (skimap 49229, PDF with colour-coded lists). Glades listed in the resort's list (Big Bill's, L'Acadienne, Lloyd's, Star) are not rated here. Next: medicine-lodge.
+
+## Medicine Lodge: done (11 runs, 1 difference with OSM: Sidewinder blue per resort, OSM black)
+Source: resort map from skimap (id 23426; the scan is rotated sideways). Names use the built spelling (Truck & Go, Maskeptoon, Beddoes Bottom). Short & Sweet, Liftie's Way, Big Easy, Roller Coaster, Far Out are on the resort map but not on the built map. Next: mont-habitant.
