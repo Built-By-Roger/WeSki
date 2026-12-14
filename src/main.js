@@ -2328,7 +2328,10 @@ function funPanel(k, L, color) {
   const open = funUnlocked(funAccess());
   const note = open ? (S.group ? 'Everyone in your group sees your costume.' : 'With your pass, your costume shows everywhere.')
     : 'Costumes show while you are in a group. With a pass you can wear them any time, also skiing on your own.';
-  const tiles = FUN_LISTS[k].map(([, n], i) => {
+  // free items (No goggles) sit right after the first one; the saved number stays the same
+  const order = FUN_LISTS[k].map((_, i) => i).sort((a, b) => (a > 0 && !isBasic(k, a)) - (b > 0 && !isBasic(k, b)) || a - b);
+  const tiles = order.map(i => {
+    const n = FUN_LISTS[k][i][1];
     const lockedItem = !open && i > 0 && !isBasic(k, i);
     return `<button data-act="${lockedItem ? 'fun-locked' : 'look'}" data-k="${esc(k)}" data-v="${i}" class="${L[k] === i ? 'on' : ''}${lockedItem ? ' locked' : ''}">${riderPic(lookString({ ...L, [k]: i }), color, 72)}<span>${esc(n)}</span>${lockedItem ? `<i class="lock">${ICON.lock}</i>` : ''}</button>`;
   }).join('');
