@@ -31,7 +31,8 @@
    "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0105.tiff",
    "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0204.tiff",
    "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0205.tiff",
-   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/otago_2016/dem_1m/2193/CC11_10000_0105.tiff"
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/otago_2016/dem_1m/2193/CC11_10000_0105.tiff",
+   "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S46_00_E168_00_DEM/Copernicus_DSM_COG_10_S46_00_E168_00_DEM.tif"
   ]
  },
  "openskimap": {
