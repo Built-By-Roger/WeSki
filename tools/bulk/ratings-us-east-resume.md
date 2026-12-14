@@ -63,3 +63,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - lutsen-mountains: 43 runs rated from the 2025 maps (perspective images, small symbols). Left out: Adrenaline, Fall Line, Freefall, Lift Line, Split Rock (map double black vs my black reading), Valley Run (unclear); ~47 built runs unrated (glades and minor runs). Next: whitecap-mountain.
 
 - whitecap-mountain: skipped. The only maps are drawn by skimap.org itself (not the resort's own), with tiny names. Next: holimont.
+
+- holimont: 35 runs from the 2025 winter map (colour of run names). Upper Goat Path resort blue vs map green (resort wins, harder). Unrated: Grasshopper, High Road, Loch Lomond, Low Road Glade, One More Time, Snow Bird. Next: canaan-valley-west-virginia-231b2f.
