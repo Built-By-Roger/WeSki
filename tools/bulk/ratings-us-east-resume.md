@@ -225,3 +225,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - otis-ridge: 6 runs from the 2026 map; John's Cliff left out (symbol unclear, OSM harder); Ridge Run, Slalom names differ. Next: blue-hills.
 
 - blue-hills: 12 runs from the 2026 map, 0 differences. Next: mount-zion.
+
+- mount-zion: 9 runs from the 2026 map, 0 differences. Next: maple-ridge.
