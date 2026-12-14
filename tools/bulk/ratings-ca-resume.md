@@ -159,3 +159,6 @@ The resort map on skimap (2023, id 30106) numbers every run (2, 4, 9, 16A...) an
 
 ## Fairmont Hot Springs: done (12 runs, 0 differences with OSM)
 Source: resort map 2024 (skimap 30090, PDF; colours only). Ski Out is a cat track not rated by colour. Next: poley-mountain.
+
+## Poley Mountain: done (13 runs, 0 differences with OSM)
+Source: resort map 2025-27 (skimap 49229, PDF with colour-coded lists). Glades listed in the resort's list (Big Bill's, L'Acadienne, Lloyd's, Star) are not rated here. Next: medicine-lodge.
