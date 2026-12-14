@@ -51,3 +51,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Kissing Bridge: done (34 runs, rev 12-21 map skimap 38285; doubles looked at up close: Devils Funnel, Right On, World Of Your Own, Black Jack; the first three show black on the built map, so a rebuild raises them). Twister is a terrain park on the built map, not rated. Next: schuss-mountain (no skimap id), spirit-mountain, chestnut-mountain.
 
 - Spirit Mountain: done (19 runs, 2025 map skimap 37168, colours by label with a 3-symbol legend; Juggler Joe resort green, map blue; Skyhooker-2 left to OSM). Next: schuss-mountain (no skimap id), chestnut-mountain, devil-s-head.
+
+- Chestnut Mountain: done (18 runs, 2024 map skimap 30519, 0 differences; the resort's far-side map (30520) was not read). Next: devil-s-head, snow-trails, hidden-valley-missouri; schuss-mountain still needs a skimap id.
