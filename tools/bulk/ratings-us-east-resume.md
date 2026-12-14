@@ -161,3 +161,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - woods-valley: 17 runs from the 2025 map, 0 differences; Hemlocks, Snow Park unrated. Next: veterans-memorial.
 
 - veterans-memorial: 19 runs from the 2024 map, 0 differences. Next: tyrol-basin-and-snowboard.
+
+- tyrol-basin-and-snowboard: 18 runs from the 2024 map, 0 differences. Next: huff-hills.
