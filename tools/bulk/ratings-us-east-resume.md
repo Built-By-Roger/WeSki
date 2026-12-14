@@ -191,3 +191,6 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - cockaigne: 8 runs from the 2019 map, 0 differences (letters are lifts). Next: northeast-slopes.
 
 - northeast-slopes: 14 runs from the 2018 map, 0 differences. Next: remaining candidates from east.json.
+- hyland-hills: skipped, the listed maps are summer and Nordic only.
+
+- cannonsburg: 10 runs from the 2024 map, 0 differences; hyland-hills skipped (summer/Nordic maps only). Next: campgaw-mountain.
