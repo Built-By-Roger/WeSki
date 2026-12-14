@@ -194,3 +194,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - hyland-hills: skipped, the listed maps are summer and Nordic only.
 
 - cannonsburg: 10 runs from the 2024 map, 0 differences; hyland-hills skipped (summer/Nordic maps only). Next: campgaw-mountain.
+
+- campgaw-mountain: 4 runs only (small image, symbols unclear); Lower Oratam left out (resort easier). Next: bruce-mound-winter-sports.
