@@ -30,10 +30,13 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | nordic-valley-wolf-mountain | 44193 | live: 2 harder |
 | cherry-peak | 47640 | live: no change; Chimney left unrated (reader unsure, would have eased Upper Chimney); Upper Chimney, Yard Sale kept |
 | kelly-canyon | 39235 | live: no change; Stoney Mountain Ridge read easier, kept |
+| arctic-valley | 29886 | live: 1 harder (Champagne); T-bar runs read easier, kept |
+| huff-hills | 31889 | live: no change |
 
 | pomerelle-mountain, snowy-range, horseshoe-valley, diamond-peak, pine-creek, willamette-pass, white-pine, whitecap-mountain, blacktail-mountain, sky-tavern, showdown, mont-ripley, boreal-mountain, mt-baldy, blue-knob | see official json | live: 13 runs harder; runs read easier kept |
 
 Held:
+- mccauley-mountain (24063: Nordic map), mount-kato (30524: numbered runs, no names): reader got no names; bald-mountain only a 2010 map; porcupine-mountains no skimap area.
 - wolf-creek (45863): painted map, 55 of ~185 names without a readable symbol.
 - whitecap-mountain (23071): reader used the overview only; read the tiles again.
 - No winter map on skimap for the last two years: snowbasin, mont-sainte-anne (resort PDFs: North side over 10 MB),
