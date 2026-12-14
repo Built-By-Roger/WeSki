@@ -23,3 +23,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Shawnee Mountain: done (24 runs, 2021-23 map skimap 23403, 0 differences from the built map; built spellings kept: Pennsylvannia, Tecumesh). Meadows is not on the resort map. Next: peek-n-peak, butternut, alpine-valley-michigan.
 
 - Peek'n Peak: done (25 runs, 2023 numbered map skimap 26768; 0 differences from the built map). Next: butternut, alpine-valley-michigan, mount-kato.
+
+- Ski Butternut: done (19 runs, 2025 map skimap 37434, 0 differences from the built map). Next: alpine-valley-michigan, mount-kato, bittersweet.
