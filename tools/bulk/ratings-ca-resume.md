@@ -176,3 +176,7 @@ The resort maps on skimap (2023, 2025) mark runs with numbers only (1, 2, 3 ... 
 - Mont Rigaud: done (7 runs, winter 2026/27 map skimap 43628, numbered legend; 0 differences from the built map). Official file only. The resort also shows Nestlé, Siffleux, Écureuil, Urubu, Pic Bois and learning-zone runs that are not named in the built map. Next: winsport-canada-olympic-park, long-lake, de-du-mont-bellevue.
 
 - WinSport Canada Olympic Park: done, small (2 runs: West Main green, East Main blue; 2025-26 map skimap 49220; 0 differences from the built map). Left out: Alpine Pitch and World Cup Mogul Pitch (black diamonds, but at map size I could not tell which line is which or single from double). Next: long-lake, de-du-mont-bellevue.
+
+- Long Lake: skipped (built map's runs are named only Black, Blue, Green; the newest skimap map is from 2016). De du Mont Bellevue: skipped (one built run, "Piste 1"; nothing to match).
+
+End of the Canadian list: every live Canadian mountain with a built map now has an official file or a recorded reason for skipping (Mont-Sainte-Anne, Mont Blanc, Centre de le Relais, Horseshoe Valley, Brimacombe, Montcalm, Saint-Bruno, Mont Orignal, Mont Habitant, Long Lake, De du Mont Bellevue). Skipped ones need a map with names, or a rebuild with clean names.
