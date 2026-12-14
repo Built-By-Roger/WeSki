@@ -230,3 +230,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - maple-ridge: skipped, the only recent map is a 496 px image, too small to read.
 
 - yawgoo-valley: 9 runs from the 2025 map, 0 differences; Hubs Folly left out (parts differ); maple-ridge skipped (496 px map). Next: mont-du-lac.
+
+- mont-du-lac: 9 runs from the 2023 map, 0 differences. Next: dry-hill, coffee-mill, quechee, spruce-mountain-slope.
