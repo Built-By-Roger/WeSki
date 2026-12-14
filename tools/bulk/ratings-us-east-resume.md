@@ -179,3 +179,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - willard-mountain: 14 runs from the 2018 map (newest available); Large Learning Center green vs OSM blue; Shady Lane left out (resort easier, old map). Next: tussey-mountain.
 
 - tussey-mountain: 14 runs from the 2019 map, 0 differences; Be That Guy unrated. Next: hickory-center.
+
+- hickory-center: 11 runs from the 2024 map (Lodge Run blue vs OSM green); Peabody, Honey Run, Beatnik Glade left out (parts differ). Next: nordic-mountain.
