@@ -74,6 +74,12 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | les-monts-d-olmes | 30692 | live (colour scheme): no change; 2 unnamed segments hidden |
 | bernex | 42941 | live (colour scheme): no change |
 | domobianca | 49893 | live (colour scheme): no change; Slalom Bis read easier, kept |
+| dundret-gallivare | 33074 | live (colour scheme): 1 harder (Fjallbranten); Soldalen, Storslalombacken read easier, kept; 1 unnamed segment hidden |
+| pejo-3000 | 50019 | live (colour scheme): 1 harder (Scoiattolo); 1 unnamed segment hidden |
+| riihivuori | 23583 | live (colour scheme): no change |
+| camurac | 49437 | live (colour scheme): no change |
+| confin-san-bernardino | 37166 | live (colour scheme, matched by number through the legend): no change |
+| feuerkogel | 41529 | live (colour scheme): no change |
 | stoten-i-salen | 46845 | live (colour scheme, names matched the map text): 4 harder; Solvägen read easier, kept |
 | les-sybelles | 49820 | live (colour scheme): 2 harder; Combe du Coin, Coq, Techette, Vachers read easier, kept |
 | serfaus-fiss-ladis | 47888 | live (colour scheme): 25 harder (mostly ski routes); 5 read easier, kept; 8 unnamed segments hidden |
