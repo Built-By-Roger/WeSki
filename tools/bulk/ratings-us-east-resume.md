@@ -113,3 +113,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - big-rock-mountain: 16 runs from the 2026 map (the painted map has only line colours, no symbols). Left out: Upper Outer Orbit, Upper Uncle Bud's (OSM black vs my blue reading, kept harder), Aurora (not on built map). Next: plattekill-mountain.
 
 - plattekill-mountain: 31 runs from the 2024 map, 0 differences. Unrated: Horseshoe, Northface. Next: jackson-creek-summit, whaleback-mountain.
+
+- jackson-creek-summit: 15 runs from the 2025 map (west/Voyageur side only; symbols small). Bear Creek and Black River sides, double-diamond and glade runs not read. Next: whaleback-mountain.
