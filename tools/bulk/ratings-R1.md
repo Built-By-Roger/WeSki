@@ -1,9 +1,20 @@
 # Ratings batch R1: unchecked North American mountains, biggest first (from 2026-12-14)
 
-Method: `tools/skimap.py maps/get` -> `map_read.py tiles` + `sheet` -> one reader per map (smaller model) -> notes ->
-every run read EASIER than the current map is turned into `?` (kept at the map's rating) -> `map_read.py notes` ->
-`official_ratings.py check` -> `tools/bulk/apply_official.py` (build_zones + verify_exists, before/after summary) ->
-tests/resorts, connections, cards -> live R2 push (owner's standing approval, 2026-12-14) -> index.
+## How to run a batch cheaply (owner's request, 2026-12-14: do not burn the usage limit)
+
+Run this in a FRESH, short conversation, not a long one: every turn re-reads the whole conversation.
+1. Pick 4 mountains: `python3 tools/bulk/ratings_pick.py <ids>` (finds the skimap area and newest likely winter map;
+   check captions, it is wrong for some Quebec names). Write "<id> <map>" lines to a list file.
+2. `RATINGS_WORK=/tmp/weski-ratings tools/bulk/ratings_prep.sh < list` (no Claude usage).
+3. ONE reader agent (model sonnet) for the whole batch, reading the 4 maps one after another and replying with one
+   short line per mountain. Never one agent per map in parallel: that spent a quarter of a 5-hour limit at once.
+   Reader rules: legend first, open every tile, "Name | level" lines, `?` when unsure, no inline comments after the
+   level, "# not a winter trail map" and stop if it is a bike/summer map.
+4. One shell call: `python3 tools/bulk/ratings_finish.py <id> "<source>"` for each (runs read easier than the map
+   become `?`), `python3 tools/bulk/apply_official.py <root> <out> <ids>`, tests/resorts + connections + cards, then
+   the live push, `build_index.py public/data`, commit and push. Review only the summary lines (easier must be
+   empty; named runs or lifts hidden need a look).
+5. At most 2 batches per 5-hour window unless the owner says otherwise; one short report per batch.
 
 | Mountain | skimap map | Result |
 | --- | --- | --- |
@@ -20,6 +31,8 @@ tests/resorts, connections, cards -> live R2 push (owner's standing approval, 20
 | cherry-peak | 47640 | live: no change; Chimney left unrated (reader unsure, would have eased Upper Chimney); Upper Chimney, Yard Sale kept |
 | kelly-canyon | 39235 | live: no change; Stoney Mountain Ridge read easier, kept |
 
+| pomerelle-mountain, snowy-range, horseshoe-valley, diamond-peak, pine-creek, willamette-pass, white-pine, whitecap-mountain, blacktail-mountain, sky-tavern, showdown, mont-ripley, boreal-mountain, mt-baldy, blue-knob | see official json | live: 13 runs harder; runs read easier kept |
+
 Held:
 - wolf-creek (45863): painted map, 55 of ~185 names without a readable symbol.
 - whitecap-mountain (23071): reader used the overview only; read the tiles again.
@@ -27,4 +40,10 @@ Held:
   deer-mountain-village, eaglecrest; teton-pass only 2010. Try the resort's own site.
 - whistler-blackcomb, banff-sunshine-village: see ratings-apply-2026-12-14.md.
 
-Next in R1: mont-blanc (skimap area 98), then the 20-40 run list in ratings order (teton-pass .. down).
+- mont-blanc (98) and montcalm (2212): newest skimap maps are summer bike maps; pick an older winter map.
+- snow-king-mountain: map 29931 shows one area only; find the full map.
+- No skimap area found: schuss-mountain, mount-lemmon-valley, centre-de-le-relais, sun-valley-dollar-mountain
+  (matched the wrong area). teton-pass (2010) and brimacombe (2018) maps too old.
+
+Next: the North American mountains under 21 runs (porcupine-mountains... down), then extend tools/skimap.py to
+Europe (skimap region ids) for R2.
