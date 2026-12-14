@@ -62,3 +62,7 @@ baqueira-beret, sierra-nevada, serfaus-fiss-ladis, serre-chevalier.
 Baqueira-Beret (hand-read, preview only): skimap 49637 (2026-27, a JPEG). 98 runs rated; Barlongueta (ski route), Dera Reina 2,
 Lebre (blue), Orqueta 1, Ta Argulls (red) now follow the map. Next: serfaus-fiss-ladis (skimap 4544), serre-chevalier (692),
 les-sybelles (765), le-grand-massif (805, only summer maps seen), sierra-nevada.
+
+Usage limit hit (resets 14:50 UTC). Serfaus-Fiss-Ladis: skimap 47888 downloaded, tiles cut (scratchpad sf/), the reading helper
+was cut off before writing notes.txt; redo: `python3 tools/skimap.py get 47888 m.bin`, `map_read.py tiles ... --dpi 400`,
+`map_read.py sheet serfaus-fiss-ladis`, one helper reads, a second re-reads only disagreements, keep "sure" readings.
