@@ -1282,6 +1282,15 @@ No resort source settles any of these; each was checked with `check_connections.
 - 47 Val Thorens: Le Lac de Lou, Boulevard Cumin and Bruyeres are long off-piste or valley routes. Listed.
 - 48 Le Grand Domaine: Combe de Beaudin and Combe du Beaudin are 83% on the same ground over 1.8 km (probably one run named twice); the resort's own name is needed before one is dropped. Listed.
 
+### Items 49 to 61 (2026-12-14), listed, nothing fixed
+- 49 Areches Beaufort: Le Grand Rognoux, Perdrix and La Forclaz are not reached by a lift; need the resort map. Listed.
+- 50 Telluride, 52 Courchevel-Meribel, 53 Verbier-4 Vallees, 54 Arosa Lenzerheide, 55 Planai-Hochwurzen, 57 Sun Peaks, 58 Mammoth: a few dead ends, climbing runs and doubled pairs from the auto build; no source names a fix. Listed.
+- 51 Cardrona Alpine: WTC (366 m) and Mr. Anderson (563 m) are not reached. Needs the resort's map. Listed.
+- 56 Saint-Luc - Chandolin: Prilett (873 m) and Prilet (810 m) look like one run spelled two ways, and "34 - Bisses" is 7 m; the resort's own spelling is needed. Listed.
+- 59 Whitewater: False Signal (225 m) starts 151 m past its join. Listed.
+- 60 Bad Kleinkirchheim: Ski- und Rodelweg Woellaner Nock is a toboggan and ski track; FIS K70 is a ski-jump hill run. Listed.
+- 61 Cerro Catedral: La laguna (1,617 m) is a long route past its last join. Listed.
+
 ## Resume note (2026-12-14)
 
 
