@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apply each resort's own rating list (tools/official/<id>.json) to its built map without rebuilding it: fresh
 OpenStreetMap extract, build_zones.py, verify_exists.py. Writes a before/after summary per resort to OUT/<id>.json
-(ratings made harder or easier, runs and lifts hidden). usage: apply_official.py <repo root> <OUT> <id> ...
+(ratings made harder or easier, runs and lifts hidden). usage: apply_official.py <repo root> <OUT> <id> ..."""
 import json, math, os, subprocess, sys, time
 
 ROOT, ids, OUT = sys.argv[1], sys.argv[3:], sys.argv[2]
