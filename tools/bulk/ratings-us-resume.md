@@ -27,7 +27,7 @@ See the branches above. Loveland: 2022 map read for legibility, 2025 cross-check
 
 ## Next
 SCOPE (coordinator): I keep the WEST (Rockies and west, plus Alaska); lane B has everything east of the Rockies, so skip eastern mountains (e.g. greek-peak-mountain, tenney-mountain, mount-abram, nub-s-nob).
-Queue now (US, no official file yet, by run count, after the ones skipped above): black-mountain (NH), cooper, montana-snowbowl, red-lodge-mountain, greek-peak-mountain, tenney-mountain, pebble-creek, sunrise-park, mount-abram, ... (182 left in all).
+Queue now (WEST only, no official file yet, by run count): beaver-creek-arrowhead-mountain (163), lookout-pass, kelly-canyon, powderhorn, beaver-mountain, apache, cherry-peak, sipapu-and-summer, hoodoo, antelope-butte, nordic-valley-wolf-mountain, teton-pass, bluewood, then smaller western ones. (deer-mountain-village SD = east of the Rockies, lane B.)
 The older line below is out of date.
 then the rest of the US list biggest first.
 
