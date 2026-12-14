@@ -41,3 +41,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Giants Ridge: done (32 runs, 2024 map skimap 37132; Sochi resort green, map blue). Helsinki Race, Insbruck Race, St. Moritz not rated (race lines and a symbol I could not read). Next: trollhaugen, timber-ridge, wild-mountain.
 
 - Trollhaugen: done (27 runs, 2023-25 map skimap 24709, key counts 1 double black = Fall Line; 0 differences). Next: timber-ridge, wild-mountain, bradford.
+
+- Timber Ridge: done (20 runs, 2023 map skimap 26977; 0 differences). Next: wild-mountain, bradford, schuss-mountain.
