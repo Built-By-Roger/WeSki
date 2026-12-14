@@ -84,3 +84,6 @@ Both resort maps on skimap (2016, 2018) mark runs with numbers only; the key wit
 
 ## Vallée Bleue: done (23 runs)
 Source: resort map 2024 (skimap 34858). Left out La Débarque (icon looks wider than the others, OSM double: kept OSM). Forêt des Frimousses is listed twice (18A blue, 18B green): kept blue. Sous-Chaise is not on the built map. Next: montcalm.
+
+## Montcalm: skipped (needs a rebuild first)
+The built map names runs with number prefixes ("1. Début", "7. Compétition") and has no OSM ratings, so official names (Début, Compétition...) match none of the 22 runs. Read from the resort ski map 2024-26 (skimap 41677) before dropping: Début, Promenade, Perfection, La traverse, Bonbon Haut/Bas, Cantel, Le passage green; Détour, Olympic, Nancy Greene, Grande-Allée, Tout Croche, L'École, Cat, Sous-Bois XL, Zip-Zap, Mash-Up, Lucky's, Forêt enchantée blue; Short Cut, Mur, Pitch, Compétition, Cachette, Tornade black. Rebuild the map with clean names, then write the official file. Next: calabogie-peaks.
