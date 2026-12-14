@@ -117,3 +117,6 @@ Source: resort map from skimap (2015 version, id 10710; newest available). Deer 
 
 ## Snow Valley: done (17 runs, 0 differences with OSM)
 Source: resort map 2019-24 (skimap 28310). Family Hill/Front Hill/Recken Run are built as Family/Front/Reckon Run. Next: hockley-valley.
+
+## Hockley Valley: done (14 runs, 0 differences with OSM)
+Source: resort map 2023-26 (skimap 28237). Nosedive has the double-diamond mark. Magic Carpet/terrain park not rated. Next: mystery-mountain-winter-park.
