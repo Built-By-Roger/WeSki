@@ -1,0 +1,36 @@
+# Keeps the issue "Waiting for release" up to date: what is merged and not live yet, with a reminder to the owners when
+# something has waited over 7 days (tools/waiting_release.mjs, "Publishing a release" in docs/DEVELOPMENT_PROCESS.md).
+# It writes to that one issue only. It never publishes a release or starts a deploy.
+name: Waiting for release
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  schedule:
+    - cron: '41 13 * * *' # 13:41 UTC daily, morning for the owners
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read # finds the pull request of an urgent release
+
+# One at a time. Each run reads the state of that moment, so the last one to run is right.
+concurrency:
+  group: waiting-for-release
+  cancel-in-progress: false
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node tools/waiting_release.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
