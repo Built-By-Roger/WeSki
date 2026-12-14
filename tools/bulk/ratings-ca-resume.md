@@ -114,3 +114,6 @@ Source: resort map 2025 (skimap 36853). Mogul Alley and Rieky's Run have the dou
 
 ## Madawaska Mountain: done (17 runs, 0 differences with OSM)
 Source: resort map from skimap (2015 version, id 10710; newest available). Deer Alley (green) is not on the built map. Next: snow-valley.
+
+## Snow Valley: done (17 runs, 0 differences with OSM)
+Source: resort map 2019-24 (skimap 28310). Family Hill/Front Hill/Recken Run are built as Family/Front/Reckon Run. Next: hockley-valley.
