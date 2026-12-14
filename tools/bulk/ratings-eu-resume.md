@@ -22,3 +22,18 @@ Both maps rebuilt and uploaded to the preview. The gate HOLDS them: the resort's
 school lifts, conveyors and some chairs) names lifts the map does not have (Nassfeld: Madritschenbahn, Moessernbahn,
 Sonnleitnbahn, Troeglbahn and others; Bad Kleinkirchheim: Bach-Foerderbaender, Skischullift I St. Oswald). The ratings
 match now; the missing lifts are a separate map job, so these two stay preview only until the lifts are settled.
+
+## claude/ratings-eu-2 (2026-12-14), all preview only
+Intermaps maps used: andermatt_sedrun_disentis (skiarena-andermatt-sedrun and bergbahnen-disentis share it; its lift list is
+left out of both files so neither map grows over the other), schladming_dachstein (planai-hochwurzen; four areas, lift list
+left out; labels without a clear colour, such as "Pisten", "Pisten, sehr leicht" and "Skirouten, leicht/mittel", are left
+out with `--skip-unknown`, those runs keep their OpenStreetMap rating), katschberg (katschberg-aineck).
+Results: Andermatt-Sedrun 54 of 162 matched, 5 ratings changed (4 ski routes and Hinter Boerdli now black; Schijenstock
+Abfahrt still shows ski route against the resort's red); Disentis 35 matched, Acletta (alt) still ski route against black;
+Planai 73 matched; Katschberg 50 of 67 matched, Schwaigabfahrt blue to red. Gate: all pass except Planai-Hochwurzen,
+held for "3 runs drawn twice" (already in the quality list; not caused by the ratings).
+Intermaps maps that answered but are not used yet: heiligenblut (not in our index), gerlitzen (label "Pisten, sehr leicht"
+now skippable with `--skip-unknown`), kronplatz, kitzsteinhorn, silvretta_arena, soelden (all already have official files).
+Next candidates: espace-diamant, grandvalira, le-grand-massif, les-sybelles, baqueira-beret, sierra-nevada,
+serfaus-fiss-ladis, serre-chevalier (French, Spanish and Tyrol resorts: no Intermaps map found by guessing names; other typed
+sources still to look for: Skiinfo-style piste lists, resort piste reports, PDF text).
