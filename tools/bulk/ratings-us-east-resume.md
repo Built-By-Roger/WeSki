@@ -43,3 +43,5 @@ Branch `claude/ratings-us-east-<n>`. East of the Rockies, live mountains without
 - Trollhaugen: done (27 runs, 2023-25 map skimap 24709, key counts 1 double black = Fall Line; 0 differences). Next: timber-ridge, wild-mountain, bradford.
 
 - Timber Ridge: done (20 runs, 2023 map skimap 26977; 0 differences). Next: wild-mountain, bradford, schuss-mountain.
+
+- Wild Mountain: done (16 runs, 2025 map skimap 46036; The Wall double checked up close; 0 differences). Next: bradford, schuss-mountain, kissing-bridge.
