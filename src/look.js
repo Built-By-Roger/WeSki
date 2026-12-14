@@ -14,19 +14,27 @@ export const GEAR = ['#15181f', '#f2f5f8', '#e03131', '#ff9f0a', '#ffd60a', '#34
 export const HEADS = [['helmet', 'Helmet'], ['beanie', 'Beanie'], ['pompom', 'Pom-pom hat'], ['headband', 'Headband']];
 export const HAIRS = [['none', 'None'], ['short', 'Short'], ['pony', 'Ponytail'], ['braids', 'Braids'], ['long', 'Long']];
 
+// Fun items (#477). Index 0 is "none" in every slot. New items go at the END of a list: the index is what travels
+// to the group, so reordering would change what friends see. An older app ignores these keys (a normal rider).
+export const OUTFITS = [['none', 'None'], ['banana', 'Banana'], ['penguin', 'Penguin'], ['dino', 'Dinosaur'], ['duck', 'Duck'], ['alien', 'Alien'], ['pizza', 'Pizza slice']];
+export const TOPPERS = [['none', 'None'], ['viking', 'Viking horns'], ['antlers', 'Reindeer antlers'], ['unicorn', 'Unicorn horn'], ['propeller', 'Propeller beanie'], ['crown', 'Crown'], ['cone', 'Traffic cone'], ['bunny', 'Bunny ears'], ['bigpom', 'Giant pom-pom']];
+export const EYES = [['none', 'Goggles'], ['googly', 'Googly eyes'], ['crab', 'Crab eyes'], ['heart', 'Heart goggles'], ['cyclops', 'Cyclops goggle']];
+export const BACKS = [['none', 'None'], ['cape', 'Cape'], ['jetpack', 'Jetpack'], ['wings', 'Wings']];
+const FUN = ['outfit', 'topper', 'eyes', 'back'];
+
 // the four starting characters shown in the Group tab
 export const CHARACTERS = [
   ['boy-ski', 'Skier 1'], ['girl-ski', 'Skier 2'], ['boy-board', 'Snowboarder 1'], ['girl-board', 'Snowboarder 2'],
 ];
 
-const KEYS = ['k', 'h', 't', 'a', 'c', 'g', 'p', 'q', 'b', 'n', 's'];
-const NAMES = { k: 'skin', h: 'head', t: 'hat', a: 'hair', c: 'hairColor', g: 'lens', p: 'pants', q: 'gear', b: 'pack', n: 'gaiter', s: 'stance' };
-const SIZES = { k: SKIN.length, h: HEADS.length, t: HAT_COLORS.length, a: HAIRS.length, c: HAIR_COLORS.length, g: LENS.length, p: PANTS.length, q: GEAR.length, b: 2, n: 2, s: 2 };
+const KEYS = ['k', 'h', 't', 'a', 'c', 'g', 'p', 'q', 'b', 'n', 's', 'o', 'x', 'e', 'y'];
+const NAMES = { k: 'skin', h: 'head', t: 'hat', a: 'hair', c: 'hairColor', g: 'lens', p: 'pants', q: 'gear', b: 'pack', n: 'gaiter', s: 'stance', o: 'outfit', x: 'topper', e: 'eyes', y: 'back' };
+const SIZES = { k: SKIN.length, h: HEADS.length, t: HAT_COLORS.length, a: HAIRS.length, c: HAIR_COLORS.length, g: LENS.length, p: PANTS.length, q: GEAR.length, b: 2, n: 2, s: 2, o: OUTFITS.length, x: TOPPERS.length, e: EYES.length, y: BACKS.length };
 
 /** Default look for one of the four characters (and for anything older than customisation). */
 export function defaults(who, ride) {
   const girl = who === 'girl';
-  return { who, ride, skin: girl ? 0 : 1, head: 0, hat: 0, hair: girl ? 3 : 1, hairColor: girl ? 1 : 0, lens: girl ? 4 : 0, pants: 0, gear: 0, pack: girl ? 0 : 1, gaiter: 0, stance: 0 };
+  return { who, ride, skin: girl ? 0 : 1, head: 0, hat: 0, hair: girl ? 3 : 1, hairColor: girl ? 1 : 0, lens: girl ? 4 : 0, pants: 0, gear: 0, pack: girl ? 0 : 1, gaiter: 0, stance: 0, outfit: 0, topper: 0, eyes: 0, back: 0 };
 }
 
 /** avatar string -> look object (unknown or damaged parts fall back to the defaults). */
@@ -55,4 +63,21 @@ export function lookColors(L, jacket) {
     pants: PANTS[L.pants] === 'match' ? null : PANTS[L.pants],
     jacket,
   };
+}
+
+/** Whether a look wears any fun item (costume, headgear, eyes or back item). */
+export const hasFun = (L) => FUN.some((k) => L[k] > 0);
+
+/**
+ * Who may show fun items (#477, owner 2026-12-14): a pass holder always; without a pass only while in a group.
+ * Skiing alone without a pass shows the basic rider.
+ */
+export const funUnlocked = ({ pass = false, inGroup = false } = {}) => pass || inGroup;
+
+/** The look to draw and send to the group: fun items are left off while locked (the saved choice is kept). */
+export function shownLook(L, access) {
+  if (funUnlocked(access) || !hasFun(L)) return L;
+  const out = { ...L };
+  for (const k of FUN) out[k] = 0;
+  return out;
 }
