@@ -29,7 +29,7 @@ const ROCK = '#7d8794', SNOW = '#f6fbff';
 const MAX_PEAK = 0.075;
 // How solid the other mountains stay while one is picked (owner, 2026-12-13: "15 to 20% opacity"). The preview can try
 // another value with ?fade=0.3 in the address.
-const FOCUS_DIM = (() => { try { const v = +new URLSearchParams(location.search).get('fade'); return v > 0 && v <= 1 ? v : 0.18; } catch { return 0.18; } })(); // the tallest peak's height in globe radii at scale 1 (the old dots were 0.012 across)
+const FOCUS_DIM = (() => { try { const v = +new URLSearchParams(location.search).get('fade'); return v > 0 && v <= 1 ? v : 0.2; } catch { return 0.2; } })(); // the tallest peak's height in globe radii at scale 1 (the old dots were 0.012 across)
 
 /**
  * The shape of one mountain: a seven-sided cone with slightly uneven, faceted sides, 1 tall and 0.6 across,
