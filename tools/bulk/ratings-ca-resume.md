@@ -129,3 +129,6 @@ Source: resort map 2024 (skimap 37356; photo of the trail-map sign, numbered lis
 
 ## Eastlink Park: done (15 runs, 0 differences with OSM)
 Source: resort map 2020 (skimap 20040, PDF with numbered list). JAGway and Over The Edge (black on the resort map) are not named that way on the built map. Next: fairview-hill.
+
+## Fairview Hill: done (12 runs, 2 differences with OSM: Green Island and Scotswood Way black per resort, OSM blue)
+Source: resort map (skimap 6247, PDF with a numbered key; the colours of the numbered marks come from the photo map 14307). Golden Meadow and Hines Creek Highway are not on the built map; Bluesky is a terrain park (not rated). Next: glen-eden.
