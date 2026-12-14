@@ -53,3 +53,8 @@ map without pistes, 46133 a summer bike map). 97 runs rated, 157 matched; the on
 with doubt (both Chevreuil, Rhodos, Sapinette, Ecureuil, Ecureuils) are left unrated. 60 of the map's runs are unrated.
 Method that worked: map_read.py tiles at 400 dpi, one helper reads every tile against the sheet, a second helper re-reads
 only the runs where it disagreed with OpenStreetMap; keep only "sure" readings.
+
+Grandvalira (hand-read, preview only): skimap 46741 (English edition) has a text layer for summits and lifts but not for runs, so tiles were read.
+113 runs rated, 159 matched; Fis black, Isard, Pala Nova and Pardal red now follow the map. Jardi Grau Roig is a beginners
+area label, left unrated. Next: le-grand-massif (skimap 805: only summer bike maps listed, look for a winter one), les-sybelles,
+baqueira-beret, sierra-nevada, serfaus-fiss-ladis, serre-chevalier.
