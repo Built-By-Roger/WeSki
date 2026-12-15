@@ -12,9 +12,10 @@ lift-list check, the directions check to every lift top, place names..."). The r
 
 | Mountain | Full check | What was fixed |
 | --- | --- | --- |
-| Vail | 2026-12-15, tests pass; map not yet live | 'BC' lines hidden, lower Vail Village Catwalk named, an information board dropped |
-| Breckenridge | 2026-12-15, tests pass; aerial check still to do; map not yet live | Freeway park kept, two restaurant names spelled right, lift buildings dropped as places |
+| Vail | 2026-12-15, tests pass, live | 'BC' lines hidden, lower Vail Village Catwalk named, an information board dropped |
+| Breckenridge | 2026-12-15, tests pass, live; aerial check still to do | Freeway park kept, two restaurant names spelled right, lift buildings dropped as places |
 | Park City | 2026-12-15, tests pass | map unchanged; mountain card brought up to date |
+| Keystone | rebuilt, tests pass, live; aerial check and checklist row still to do | longer Mozart and a short 'To Diamond Back' connector from new OpenStreetMap lines |
 | Palisades Tahoe | 2026-12-15, tests pass; map not yet live | 20 lift-building and staff-only places dropped; no run changed (35 feed-only runs stay untraced, aerial check still to do) |
 | Mammoth Mountain | 2026-12-15, tests pass; map not yet live | Hemlock Bowl no longer climbs; one lift building dropped as a place (aerial check still to do) |
 | Heavenly | 2026-12-15, tests pass; map not yet live | two lift-house places dropped; Sky Chute (traced) climb noted (aerial check still to do) |
