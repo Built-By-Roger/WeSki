@@ -1,0 +1,14 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Buera": 3,
+  "Chastlatsch": 1,
+  "Fopps": 3,
+  "Muntatsch": 2,
+  "Spih": 3,
+  "Survih": 1,
+  "Traversa Albanas": 1
+ },
+ "scheme": "colour"
+}

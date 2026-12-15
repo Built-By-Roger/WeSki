@@ -1,0 +1,19 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "1-Rinne": 0,
+  "10-Rinne": 0,
+  "2-Rinne": 0,
+  "3A-Rinne": 2,
+  "3B-Rinne": 1,
+  "4A-Rinne": 2,
+  "4B-Rinne": 2,
+  "5-rinne": 2,
+  "6-Rinne": 3,
+  "7-Rinne": 3,
+  "8-rinne (lastenrinne)": 0,
+  "9-rinne": 0
+ },
+ "scheme": "colour"
+}

@@ -3,6 +3,17 @@
  "name": "Verbier – 4 Vallées",
  "region": "Valais, Switzerland",
  "tz": "Europe/Zurich",
+ "way_names": {
+  "1594517690": "La Meina",
+  "1594517692": "Les Chottes",
+  "1594519720": "Greppon Blanc 3"
+ },
+ "way_tags": {
+  "1594517690": {"piste:grooming": "classic"},
+  "1594517692": {"piste:grooming": "classic"},
+  "1594519720": {"piste:grooming": "classic"}
+ },
+ "way_names_note": "2026-12-15 (owner): OpenStreetMap renamed the lower pieces of La Meina and Les Chottes and the top of Greppon Blanc 3 '(abandonné)' and tagged them backcountry. The resort's own interactive winter map (infosnow.ch/~apgmontagne/?id=45&tab=map-wi, embedded on verbier4vallees.ch) still shows La Meina and Les Chottes (red) and Greppon Blanc 3 (black), closed today under the Les Chottes-La Meina-Greppon Blanc lift. Closed is not gone: they keep the resort's names, and way_tags draws them as groomed pistes, not freeride.",
  "auto": true,
  "area_osm": "way/660203241",
  "include_ways": [
@@ -277,5 +288,30 @@
    "len": 542,
    "why": "terrain: the drawn line climbs 20 m"
   }
- }
+ },
+ "skip_pois": [
+  "4vallees4saisons.com",
+  "Abattoirs",
+  "Chambre des vannes",
+  "Chambre des vannes Tracouet",
+  "Combustia",
+  "ELCO mécanique SA",
+  "Local du feu",
+  "Sécurité Novelli",
+  "Télécabine Siviez - Plan du Fou",
+  "Téléphérique Mont-Fort 2",
+  "Téléphérique du Plan du Fou",
+  "Télésiège Combatseline",
+  "Télésiège Novelli",
+  "Téléski Alpage",
+  "Téléski Dent",
+  "Téléski Greppon 1-2",
+  "Téléski Greppon 3",
+  "Téléski Jean-Pierre",
+  "Téléski La Tsa",
+  "Téléski Lac",
+  "Téléski Plan du Fou",
+  "Téléskii Les Chottes",
+  "Usine de Champsec"
+ ]
 }

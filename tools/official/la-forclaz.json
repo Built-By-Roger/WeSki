@@ -1,0 +1,11 @@
+{
+ "source": "Région d'Evolène piste report on infosnow.ch (infosnow.ch/~apgmontagne/?id=63&tab=map-wi&lang=fr): piste name and colour icon (13 blue, 14 red, 15 black)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "La Forclaz": 1,
+  "La Terraz": 1,
+  "Noire du Tsaté": 3,
+  "Rouge du Tsaté": 2
+ },
+ "scheme": "colour"
+}

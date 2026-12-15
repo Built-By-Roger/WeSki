@@ -1,0 +1,16 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "André Philip": 2,
+  "La Chapelle": 0,
+  "La Lisière": 1,
+  "La Loubatière": 3,
+  "La Prairie": 0,
+  "La piste en \"S\"": 3,
+  "Le Coupe-Feu": 3,
+  "Piste en \"V\"": 2,
+  "Vallon": 2
+ },
+ "scheme": "colour"
+}

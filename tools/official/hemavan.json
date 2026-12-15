@@ -1,0 +1,31 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Björkbacken": 1,
+  "Bäcken": 0,
+  "Carl Philip": 0,
+  "Centrumbacken": 2,
+  "Drottningen": 2,
+  "Familjebacken": 0,
+  "Fjällforsbacken": 1,
+  "Fjällämmeln": 1,
+  "Glidaren": 1,
+  "Gnagaren": 0,
+  "Hemresan": 1,
+  "Hotellbacken": 2,
+  "Jungfrurännan": 1,
+  "Lenny": 0,
+  "Mellanbacken": 2,
+  "Mortsen": 2,
+  "Mossan": 0,
+  "Norrstråket": 0,
+  "Orren": 1,
+  "Prinsen": 2,
+  "Rödingen": 2,
+  "Skistreeten": 0,
+  "Snobben": 3,
+  "Träningspasset": 2
+ },
+ "scheme": "colour"
+}

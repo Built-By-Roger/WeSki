@@ -46,5 +46,12 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "rename": {
+  "Aurinkolasku": "Auringonlasku"
+ },
+ "way_names": {
+  "572779073": "Länsiväylä",
+  "572779072": "Pollenpotku"
  }
 }

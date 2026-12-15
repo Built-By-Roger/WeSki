@@ -1,0 +1,38 @@
+{
+ "source": "Järvsöbacken's own piste map page (www.jarvsobacken.se/pistkarta/, dated 2026-12-12): 25 runs with number and name, grouped under green, blue, red and black headings",
+ "fetched": "2026-12-15",
+ "scheme": "colour",
+ "runs": {
+  "Himlabacken": 1,
+  "Solsvängen": 1,
+  "Vargen": 2,
+  "Dicks brant": 2,
+  "Vargpassagen": 1,
+  "Sydbacken": 3,
+  "Sydslingan": 1,
+  "Nisses ränna": 1,
+  "Östbacken": 1,
+  "Krogsvängen": 0,
+  "Skolbacken": 1,
+  "Älgpasset": 2,
+  "Norrbacken": 2,
+  "Järvstupet": 3,
+  "Järvsvängen": 2,
+  "Blixten": 2,
+  "Barnbacken": 0,
+  "Knattebacken": 0,
+  "Pulkabacken": 0,
+  "Hotellbacken": 0,
+  "Västbacken": 1,
+  "Mittbrännan": 1,
+  "Rödmyran": 1,
+  "Järvsö Snowpark": 1,
+  "Loastigen": 1
+ },
+ "blue_black": [],
+ "map_names": {
+  "Mittrännan": "Mittbrännan",
+  "Östbacken / Parken": "Östbacken"
+ },
+ "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand"
+}

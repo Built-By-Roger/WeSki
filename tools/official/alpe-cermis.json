@@ -1,0 +1,34 @@
+{
+ "source": "Val di Fiemme - Obereggen piste map 2024-27 by Cormar (skimap.org 44153): Alpe Cermis numbered list 72-88 and badges",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Busabella": 2,
+  "Campo Scuola Cermis": 1,
+  "Campo Scuola Doss dei Laresi": 1,
+  "Carlo Donei": 2,
+  "Collegamento Costabella - Prafiorì": 1,
+  "Collegamento Lagorai - Costabella": 1,
+  "Collegamento Prafiorì - Costabella": 1,
+  "Costabella": 2,
+  "Dei Cirmi": 1,
+  "Forcella Bombasel": 2,
+  "Lagorai": 1,
+  "Olimpia 1": 3,
+  "Olimpia 2": 3,
+  "Olimpia 3": 2,
+  "Olimpia III": 2,
+  "Prafiorì": 2,
+  "Salera": 2,
+  "Via del Bosco": 1
+ },
+ "scheme": "colour",
+ "lifts": [
+  "1 Cavalese - Fondovalle",
+  "1a Fondovalle - Doss dei Laresi",
+  "2 Doss dei Laresi - Cermis",
+  "3 Costabella",
+  "4 Lagorai",
+  "5 Prafiorì",
+  "6 Campo Scuola Cermis"
+ ]
+}

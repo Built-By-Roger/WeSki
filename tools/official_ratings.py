@@ -17,6 +17,10 @@
            "numbers": {"30": 0, "121a": 3, ...}: a map run whose OpenStreetMap ref is that number, or
            whose name is the number ("107", "40 Zwölferkogel", "Skiroute 208"), takes that rating.
 
+  fetch    official_ratings.py fetch intermaps <map> <id> [--oids=<first>-<last>]
+           Every slope of an Intermaps piste map (winter.intermaps.com/<map>/data: number, name, colour), the
+           data behind many Alpine resorts' own interactive maps. --oids keeps one resort of a regional map. Keeps same_as, not_runs, elsewhere, hide, map_names and not_same.
+
   check    official_ratings.py check <id>
            Compares public/data/<id>/resort.json with tools/official/<id>.json and lists every
            run whose rating differs, official runs missing from the map, and map runs the resort
@@ -29,7 +33,9 @@ import datetime
 import json
 import os
 import re
+import unicodedata
 import sys
+import unicodedata
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,6 +44,14 @@ NAMES = ["green", "blue", "black", "double black"]
 COLOURS = ["green", "blue", "red", "black", "ski route"]
 # colour class -> difficulty level used by directions (matches build_data.py DIFF and build_zones.py EU_CLASS)
 COLOUR_LEVEL = [0, 0, 1, 2, 3]
+# Letters kept when names are compared: Latin plus Greek, Cyrillic, Japanese kana and kanji, Hangul and half-width
+# kana. With Latin only, every Japanese or Russian name came out empty and matched every other one (2026-12-15).
+NOT_LETTER = r"[^a-z0-9\u0370-\u03ff\u0400-\u04ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uff66-\uff9f]"
+
+
+def fold(name):
+    """Full-width letters and digits (Ａ, １) as plain ones, lower case."""
+    return unicodedata.normalize("NFKC", name or "").lower()
 
 
 def unnumbered(name):
@@ -50,8 +64,10 @@ def unnumbered(name):
 
 def key(name):
     """Run names differ in small ways between sources: 'Arriba (Upper)' / 'Upper Arriba', & / and, apostrophes."""
-    s = unnumbered(name).lower().replace("&", " and ").replace("’", "'").replace("'", "")
-    return " ".join(sorted(t for t in re.split(r"[^a-z0-9]+", s) if t and t not in ("the", "trail", "run")))
+    s = unicodedata.normalize("NFKC", unnumbered(name)).lower().replace("&", " and ").replace("’", "'").replace("'", "")
+    # \w keeps Japanese, Cyrillic and accented letters: names written only in them used to collapse to an empty or
+    # one-letter key and share a rating with unrelated runs.
+    return " ".join(sorted(t for t in re.split(r"[\W_]+", s) if t and t not in ("the", "trail", "run")))
 
 
 LIFT_WORDS = {"express", "chair", "chairlift", "lift", "gondola", "quad", "triple", "double", "high", "speed", "six",
@@ -87,8 +103,8 @@ def missing_lifts(listed, on_map):
 
 def loose(name):
     """A looser form for a second try: no Upper / Lower / Middle, no spaces, no plural s."""
-    s = re.sub(r"\(.*?\)", " ", unnumbered(name).lower()).replace("&", "and").replace("’", "").replace("'", "")
-    toks = [t for t in re.split(r"[^a-z0-9]+", s) if t and t not in ("the", "trail", "run", "upper", "lower", "middle", "top", "bottom", "half")]
+    s = re.sub(r"\(.*?\)", " ", unicodedata.normalize("NFKC", unnumbered(name)).lower()).replace("&", "and").replace("’", "").replace("'", "")
+    toks = [t for t in re.split(r"[\W_]+", s) if t and t not in ("the", "trail", "run", "upper", "lower", "middle", "top", "bottom", "half")]
     return re.sub(r"s$", "", "".join(toks).replace("saint", "st"))
 
 
@@ -118,9 +134,15 @@ def lookup(off):
     # blue "Humbug" on the front side): never rated from the list.
     apart = {key(n) for n in off.get("not_same", [])}
 
+    # "map_names": {map run name: listed name} for runs OpenStreetMap spells differently ("Penken Tappenalm" for
+    # "14 Tappenalm"), each checked by hand; the map run takes the listed run's rating.
+    alias = {key(m): o for m, o in off.get("map_names", {}).items()}
+
     def f(name):
         if key(name) in apart:
             return None
+        if key(name) in alias:
+            name = alias[key(name)]
         if key(name) in exact:
             return exact[key(name)]
         g = groups.get(loose(name))
@@ -157,6 +179,83 @@ def by_number(off, name, ref=None):
 def load(rid):
     p = f"{HERE}/official/{rid}.json"
     return json.load(open(p)) if os.path.exists(p) else None
+
+
+def intermaps_colour(p):
+    """Colour class of an Intermaps slope popup: Swiss maps name the colour ('Skipiste (rot)'), Austrian ones the
+    difficulty ('Pisten, mittel' / difficulty 'medium'). None when the entry says neither (night-skiing lines)."""
+    s, d = (p.get("subtitle") or "").lower(), p.get("difficulty")
+    if "skiroute" in s or "orange" in s or "gelb" in s or "freeride" in s:
+        return 4                                   # ski routes; Swiss orange and yellow pistes are routes too
+    for word, c in (("grün", 0), ("blau", 1), ("rot", 2), ("schwarz", 3)):
+        if f"({word})" in s:
+            return c
+    return {"easy": 1, "medium": 2, "difficult": 3}.get(d)
+
+
+def fetch_intermaps(imap, rid, oids=None):
+    """Every slope of an Intermaps piste map (winter.intermaps.com/<map>/data, the data behind many Alpine resorts'
+    own interactive maps) with number, name and colour, saved as tools/official/<id>.json (scheme colour). Names the
+    resort gives to several numbered pieces of different colours ('2a Schaidberg' black, '2b Schaidberg' blue) are
+    matched by number only, so one piece's colour never goes on another; numbers whose pieces differ in colour are
+    matched by name only. Everything left out is said in the notes."""
+    url = f"https://winter.intermaps.com/{imap}/data?lang=de"
+    j = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "weski-build"}), timeout=60))
+    pieces, skipped = [], []
+    for s in j.get("slopes", []):
+        p = s["popup"]
+        if oids and not oids[0] <= int(p.get("oid") or 0) <= oids[1]:
+            continue        # a regional map (Innsbruck): only this resort's slopes, by their id range
+        title = re.sub(r"\s*\*+\s*$", "", (p.get("title") or "").strip())
+        title = re.sub(r"^\d+[a-z]?\.\d+\s+", "", title)  # '9.1 Leckerplanabfahrt (unterer Teil)': a part, named
+        c = intermaps_colour(p)
+        num = (p.get("number") or "").strip().lower()
+        m = re.match(r"^(\d+[a-z]?)(?:\s|$)", title.lower())
+        if not re.fullmatch(r"\d+[a-z]?", num):
+            num = m.group(1) if m else ""
+        if c is None or not title:
+            skipped.append(f"{title or num} ({p.get('subtitle')})")
+            continue
+        name = title if m or not num else f"{num} {title}"
+        pieces.append((name, num, c))
+    by_name, by_num = {}, {}
+    for name, num, c in pieces:
+        by_name.setdefault(key(name), set()).add((num, c))
+        if num:
+            by_num.setdefault(num, set()).add(c)
+    runs, numbers, name_only, num_only = {}, {}, set(), set()
+    for name, num, c in pieces:
+        cols = {cc for _, cc in by_name[key(name)]}
+        if len(cols) > 1 and num and all(n for n, _ in by_name[key(name)]) and key(name) != key(num):
+            num_only.add(unnumbered(name))         # shared name, different colours: by number only
+        else:
+            runs[name] = max(c, runs.get(name, c))
+        if num:
+            if len(by_num[num]) > 1:
+                name_only.add(num)
+            else:
+                numbers[num] = c
+    srt = lambda k: (int(re.match(r"\d+", k).group()), k)
+    out = {"source": f"Intermaps piste map data (winter.intermaps.com/{imap}/data?lang=de, the interactive map on the "
+                     "resort's website): every slope with number, name and colour (ski routes stored as ski route)",
+           "fetched": datetime.date.today().isoformat(), "scheme": "colour", "runs": dict(sorted(runs.items())),
+           "blue_black": [], "numbers": {k: numbers[k] for k in sorted(numbers, key=srt)}}
+    if num_only:
+        out["runs_note"] = ("Names the resort gives to numbered pieces of different colours are matched by number only: "
+                            + ", ".join(sorted(num_only)))
+    if name_only:
+        out["numbers_note"] = ("numbers whose pieces carry different colours are matched by name only: "
+                               + ", ".join(sorted(name_only, key=srt)))
+    if skipped:
+        out["skipped_note"] = "Entries with no colour, left out: " + "; ".join(skipped)
+    p = f"{HERE}/official/{rid}.json"
+    if os.path.exists(p):
+        old = json.load(open(p))
+        out.update({k: v for k, v in old.items() if k not in out or k in ("same_as", "not_runs", "elsewhere", "hide", "map_names", "not_same")})
+    json.dump(out, open(p, "w"), indent=1, ensure_ascii=False)
+    open(p, "a").write("\n")
+    print(f"{rid}: {len(runs)} runs, {len(numbers)} numbers; by number only: {len(num_only)}, by name only: "
+          f"{len(name_only)}, left out: {len(skipped)}")
 
 
 def fetch_mtnpowder(resort_id, rid):
@@ -219,6 +318,8 @@ def check(rid):
         if hit:
             seen.add(key(T["name"]))
             seen.add(loose(T["name"]))
+            if T["name"] in off.get("map_names", {}):
+                seen.add(key(off["map_names"][T["name"]]))
             n = number_of(T["name"], T.get("ref")) if off.get("numbers") and not find(T["name"]) else None
             for o in off["runs"] if n else ():     # matched by its number: the listed run of that number is on the map
                 if number_of(o) == n:
@@ -264,6 +365,9 @@ if __name__ == "__main__":
         fetch_mtnpowder(int(sys.argv[3]), sys.argv[4])
     elif sys.argv[1] == "lifts" and sys.argv[2] == "mtnpowder":
         fetch_mtnpowder_lifts(int(sys.argv[3]), sys.argv[4])
+    elif sys.argv[1] == "fetch" and sys.argv[2] == "intermaps":
+        r = next((a.split("=")[1] for a in sys.argv if a.startswith("--oids=")), None)
+        fetch_intermaps(sys.argv[3], sys.argv[4], tuple(map(int, r.split("-"))) if r else None)
     elif sys.argv[1] == "check":
         check(sys.argv[2])
     else:

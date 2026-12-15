@@ -1,0 +1,15 @@
+{
+ "source": "Blanche Takayama 2025 trail map (skimap.org map 39360), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
+ "fetched": "2026-12-15",
+ "runs": {
+  "エキスパートコース": 3,
+  "キッズファンコース": 0,
+  "ジャイアントコース": 2,
+  "スラロームコース": 3,
+  "パノラマコース": 3,
+  "ファンタジーコース": 2,
+  "モミの木樹氷コース": 0,
+  "ロマンチックコース": 2
+ },
+ "scheme": "colour"
+}

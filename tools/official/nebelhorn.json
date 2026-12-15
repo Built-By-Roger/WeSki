@@ -1,0 +1,15 @@
+{
+ "source": "OK Bergbahnen slope status page (ok-bergbahnen.com), leicht/mittel/schwer mapped to blue/red/black",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Gipfelmulde": 1,
+  "Lifttrasse": 2,
+  "Nebelhorn-Gipfelhang": 3,
+  "Nebelhorn-Gipfelskiweg": 2,
+  "Nebelhornclassic": 4,
+  "Pfannenhölzle": 2,
+  "Sonnengehren": 3,
+  "Talabfahrt": 2
+ },
+ "scheme": "colour"
+}

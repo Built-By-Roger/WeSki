@@ -1,0 +1,42 @@
+{
+ "source": "SkiStar piste map Björnrike 2026 (skimap.org map 49654)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Bamseland": 0,
+  "Dalbacken": 2,
+  "Hotellsvängen": 1,
+  "Kodiak": 2,
+  "Lillbacken": 2,
+  "Långsvängen": 0,
+  "Mittbacken": 1,
+  "Nallesvängen": 0,
+  "Nedre störtloppet": 1
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Bamse",
+  "Björn",
+  "Björnvallen",
+  "Grizzly Express",
+  "Gråhogna",
+  "Hotell",
+  "Mitt",
+  "Nalle",
+  "Panda",
+  "Rullband",
+  "Snigel",
+  "Sol",
+  "Torgliften"
+ ],
+ "confirm": {
+  "Solsvängen": "no. 1: red upper part, green lower part on the map, as OpenStreetMap rates its pieces",
+  "Gråhogna": "no. 2: red upper part, blue lower part, as OpenStreetMap rates its pieces",
+  "Storslalom": "no. 7: black upper part, red lower part, as OpenStreetMap rates its pieces",
+  "Snobben": "no. 8: black upper part, blue lower part, as OpenStreetMap rates its pieces",
+  "Björnstigen": "no. 10: blue, green at the bottom, as OpenStreetMap rates its pieces",
+  "Riket": "no. 15: black top, blue middle, green bottom, as OpenStreetMap rates its pieces",
+  "Övre Störtloppet": "no. 11: red, with a short blue top piece, as OpenStreetMap rates its pieces",
+  "Övre störtloppet": "no. 11, the short blue top piece",
+  "Snobben Skicross": "ski cross beside pistes 7 and 8"
+ }
+}

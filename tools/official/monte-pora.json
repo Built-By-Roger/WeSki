@@ -1,0 +1,27 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Baita Termen": 1,
+  "Boschetto": 1,
+  "Campo scuola Pian del Termen": 1,
+  "Canalone del Vareno": 2,
+  "Cima Pora destra": 2,
+  "Cima Pora e Coppa Europa": 2,
+  "Fausto Radici": 3,
+  "Magnolini": 1,
+  "Malga Alta": 2,
+  "Pian del Termen illuminata": 2,
+  "Pian dell'Asen destra": 2,
+  "Pian dell'Asen sinistra": 2,
+  "Raccordo Cima Pora": 2,
+  "Raccordo Cima Pora - Vareno": 1,
+  "Raccordo Magnolini": 2,
+  "Raccordo Pozza": 2,
+  "Stradina del Vareno": 1,
+  "Valzelli": 2,
+  "Variante Boschetto": 1,
+  "Variante Malga Alta": 2
+ },
+ "scheme": "colour"
+}

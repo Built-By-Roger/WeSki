@@ -1,0 +1,28 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "23": 1,
+  "A Punta": 1,
+  "ABC Sur": 1,
+  "Amancay": 3,
+  "Bajador": 1,
+  "Banana": 2,
+  "Barrilete": 3,
+  "Cascada": 1,
+  "Centro": 1,
+  "Copper Mountain": 2,
+  "Cóndor III": 2,
+  "Del Duende": 2,
+  "Del Mallin": 1,
+  "El Atajo": 2,
+  "FIS": 2,
+  "Frey": 1,
+  "Garganta": 2,
+  "Nubes": 2,
+  "Paralela": 2,
+  "Patrulla": 3,
+  "Tronador": 3
+ },
+ "scheme": "colour"
+}

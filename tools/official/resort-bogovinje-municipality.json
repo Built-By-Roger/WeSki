@@ -1,0 +1,32 @@
+{
+ "source": "Popova Shapka piste map 2023 (skimap.org 29186): numbered list, legend green/blue/red/black",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Ajducka Ramnina 1": 2,
+  "Ajducka Ramnina 2": 2,
+  "Babinovo": 3,
+  "Ceripashina - FIS": 3,
+  "Dol - Pristapen Pat": 0,
+  "Mal Jelak": 2,
+  "Mal Jelak 1": 2,
+  "Mal Jelak 2": 2,
+  "Nordik": 0,
+  "Pionersko Brdo": 1,
+  "Pola Ceripasina": 2,
+  "Potok 1": 1,
+  "Potok 2": 1,
+  "Srt Jelak": 2,
+  "Sveti Ilija": 1
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Ajducka Ramnina 1",
+  "Ajducka Ramnina 2",
+  "Babin Izvor",
+  "Potok 1",
+  "Potok 2",
+  "Shestosed Zhichara (six-seat chairlift)",
+  "Sin Vrv",
+  "Sveti Ilija"
+ ]
+}

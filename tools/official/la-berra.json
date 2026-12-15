@@ -1,0 +1,11 @@
+{
+ "source": "La Berra piste report on infosnow.ch (typed list xid=213 and panorama ?id=213&tab=map-wi, 2026-12-15): piste number, name and colour icon; six unnamed pieces placed on the panorama and named in the config",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Allières": 1,
+  "Espace débutant": 1,
+  "Gîte des Communs": 2,
+  "Piste course": 2
+ },
+ "scheme": "colour"
+}

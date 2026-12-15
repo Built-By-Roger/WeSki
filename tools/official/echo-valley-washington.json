@@ -1,0 +1,13 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Face": 2,
+  "Lower Bowl": 2,
+  "Ridge": 1,
+  "Sunnyside": 2,
+  "Upper Bowl": 2,
+  "Valley": 2
+ },
+ "blue_black": []
+}

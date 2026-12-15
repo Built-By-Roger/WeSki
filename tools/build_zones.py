@@ -43,6 +43,7 @@ for _, el in ET.iterparse(osm_path):
         el.clear()
     elif el.tag == "way":
         t = {x.get("k"): x.get("v") for x in el.iter("tag")}
+        t.update(cfg.get("way_tags", {}).get(el.get("id"), {}))   # the same tag fixes build_data.py applies
         if "piste:type" in t:
             ways.append((int(el.get("id")), [n.get("ref") for n in el.iter("nd")], t))
         el.clear()
@@ -164,14 +165,21 @@ for T in R["trails"]:
     T.pop("bb", None)
     T.pop("ok", None)
     T.pop("ref", None)
-    if official and official.get("numbers") and tags.get(T.get("osm"), {}).get("ref"):
-        T["ref"] = tags[T["osm"]]["ref"]            # the run's number on the map, so the checker sees it too
+    # the run's number on the map (Swiss maps often carry it as piste:ref only), so the checker sees it too
+    _ref = tags.get(T.get("osm"), {}).get("ref") or tags.get(T.get("osm"), {}).get("piste:ref")
+    if official and official.get("numbers") and _ref:
+        T["ref"] = _ref
+    # "ways": {osm way id: [piste numbers]}: runs matched to the resort's numbers by position, checked by hand
+    # (docs/TRAIL_RATINGS.md); the hardest of the numbers counts, like a ref
+    if official and str(T.get("osm")) in official.get("ways", {}):
+        nums = official["ways"][str(T["osm"])]
+        T["ref"] = max(nums, key=lambda n: (official_ratings.by_number(official, n) or (-1,))[0])
 if official:
     find = official_ratings.lookup(official)
     for T in R["trails"]:
         hit = find(T["name"]) if T["name"] else None
         if not hit:                                 # resorts that number their runs instead of naming them
-            hit = official_ratings.by_number(official, T["name"], tags.get(T.get("osm"), {}).get("ref"))
+            hit = official_ratings.by_number(official, T["name"], T.get("ref"))
             # A number in OpenStreetMap can be wrong, and a run matched only by number is not checked by name:
             # never let such a match make a run easier than the map rates it. Listed for a look by hand.
             if hit and official.get("scheme") == "colour" and official_ratings.COLOUR_LEVEL[hit[0]] < T["d"]:
@@ -202,6 +210,13 @@ if official:
                 if hit[1]:
                     T["bb"] = True
             T["ok"] = True
+    # "keep_live": {"<osm way id>": colour class}: a run whose rating the resort's list does not cover and that a fresh
+    # OpenStreetMap download made easier keeps the rating the live map has (the note is in the official json).
+    if official.get("scheme") == "colour":
+        for T in R["trails"]:
+            c = (official.get("keep_live") or {}).get(str(T.get("osm")))
+            if c is not None:
+                T["c"], T["d"], T["ok"] = int(c), official_ratings.COLOUR_LEVEL[int(c)], True
 
 count = {}
 # Steepness check (tools/steepness.py, issue #45): a rating from OpenStreetMap alone that is far easier than the

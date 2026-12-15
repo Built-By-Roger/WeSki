@@ -1,0 +1,10 @@
+{
+ "source": "Jeizinen - Feselalpe piste report on infosnow.ch (id 314, shown on sportbahnen-gampel-jeizinen-ag.ch): number, name and colour icon; placed with the resort's piste map",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Fäsilalpu Blau": 1,
+  "Fäsilalpu Rot": 2,
+  "Talabfahrt Jeizinen": 1
+ },
+ "scheme": "colour"
+}

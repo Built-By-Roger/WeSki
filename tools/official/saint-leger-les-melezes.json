@@ -1,0 +1,19 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "L'Aiglon": 1,
+  "La Boussonnière": 0,
+  "La Vernie Rouge": 2,
+  "La Vernie Verte": 0,
+  "Les Chamois": 0,
+  "Les Champets": 1,
+  "Les Marmottes": 0,
+  "Les Prés Jaunes": 2,
+  "Les Routes": 1,
+  "Les Réservoirs": 0,
+  "Montée du Libouze": 0,
+  "Noire de Tanchit": 3
+ },
+ "scheme": "colour"
+}

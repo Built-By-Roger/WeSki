@@ -1,0 +1,12 @@
+{
+ "source": "Charmey piste report on infosnow.ch (typed list xid=247 and panorama ?id=247&tab=map-wi, 2026-12-15): piste number, name and colour icon; five unnamed runs placed on the panorama and named in the config",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Banderettes": 1,
+  "Chalet Neuf": 2,
+  "Intermédiaire": 1,
+  "Nouvelle Bleue": 1,
+  "Village": 1
+ },
+ "scheme": "colour"
+}

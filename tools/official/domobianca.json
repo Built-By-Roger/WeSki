@@ -1,0 +1,16 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Baby": 1,
+  "Lavancale": 2,
+  "Muro Torcelli": 3,
+  "Piroia": 2,
+  "Prati": 2,
+  "Prel": 2,
+  "Selva Grande": 2,
+  "Slalom": 2,
+  "Training": 2
+ },
+ "scheme": "colour"
+}

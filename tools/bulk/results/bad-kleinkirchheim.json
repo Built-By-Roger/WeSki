@@ -1,23 +1,25 @@
 {
  "id": "bad-kleinkirchheim",
  "reachable": [
-  142,
-  144
+  140,
+  142
  ],
  "auto_joins": 1,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 1,
  "raised": 0,
- "official": null,
+ "official": [
+  68,
+  63,
+  0
+ ],
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
  },
- "notes": [
-  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [13.7286, 46.7799, 13.836, 46.8599] to [13.7227, 46.7687, 13.8425, 46.864]"
- ],
- "seconds": 155,
+ "notes": [],
+ "seconds": 78,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-15"
 }

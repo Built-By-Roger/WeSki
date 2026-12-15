@@ -1,0 +1,18 @@
+{
+ "source": "skimap.org trail map",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Kindvägen": 1,
+  "Längen": 3,
+  "Läppen": 1,
+  "Nyckelpigan": 2,
+  "Näsan": 2,
+  "Pannan": 2,
+  "Solbacken": 0,
+  "Storflåset": 2,
+  "Tungsvängen": 3,
+  "Ögonbrynet": 1,
+  "Örat": 3
+ },
+ "scheme": "colour"
+}

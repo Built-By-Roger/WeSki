@@ -1,0 +1,38 @@
+{
+ "source": "Intermaps piste map data (winter.intermaps.com/feldberg/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
+ "fetched": "2026-12-15",
+ "scheme": "colour",
+ "runs": {
+  "Ahornbühl": 3,
+  "FIS-Weltcup": 3,
+  "Fahler-Loch": 2,
+  "Fahler-Loch-Slalom": 3,
+  "Familienabfahrt": 1,
+  "Grafenmatt Familienabfahrt": 1,
+  "Leichte Umfahrung": 1,
+  "Seebuck Rennhang": 2,
+  "Seebuck Slalom": 2,
+  "Seebuckabfahrt": 2,
+  "Skiroute Klusenwald": 4,
+  "Skitour Hinterwaldabfahrt": 4,
+  "Wiesenquelle-Abfahrt": 1,
+  "Zeigerabfahrt": 1,
+  "Zeller I Riesenslalomabfahrt": 2,
+  "Zeller II Slalomabfahrt": 2
+ },
+ "blue_black": [],
+ "numbers": {},
+ "map_names": {
+  "Ahornbühl Abfahrt": "Ahornbühl",
+  "FIS Weltcup Strecke": "FIS-Weltcup",
+  "Klusenwald": "Skiroute Klusenwald",
+  "Zeller I": "Zeller I Riesenslalomabfahrt",
+  "Zeller II": "Zeller II Slalomabfahrt",
+  "Umfahrung FIS Weltcup Strecke": "Leichte Umfahrung",
+  "Grafenmatthang": "Grafenmatt Familienabfahrt",
+  "Familienabfahrt am Seebuck": "Familienabfahrt",
+  "Seebuck": "Seebuckabfahrt",
+  "Seebuck-Slalom": "Seebuck Slalom"
+ },
+ "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand. Fahler Loch I and II are left unmatched (the resort's Fahler-Loch is red, Fahler-Loch-Slalom black; which is which is not clear)"
+}

@@ -1,12 +1,14 @@
 # Bad Kleinkirchheim (bad-kleinkirchheim)
 
-Built 2026-12-13 by tools/pipeline.py. Terrain: copernicus.
+Built 2026-12-15 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**143 runs (48 named, 69.1 km), 27 lifts. 3 things to look at.**
+**141 runs (48 named, 69.0 km), 27 lifts. 4 things to look at.**
 
-- **LOOK**: ratings NOT checked: not ready to go live  
-  make tools/official/<id>.json (a feed if there is one, else the trail map: see docs/ADDING_MOUNTAINS.md)
-- **LOOK**: reachable from the base: 142 of 144 run pieces  
+- **LOOK**: 7 runs on the resort's list are not on the map  
+  16/a Priedröfabfahrt, Talabfahrt Kaiserburg *, Talabfahrt Sonnwiesen, Übungshang Bach, Übungshang Sonnleitn, Übungshang St. Oswald, Übungshang Star (draw them, or explain them in the official json: same_as / not_runs / elsewhere)
+- **LOOK**: no lift list from the resort: put the trail map's lift names in the official json as "lifts"  
+  without it a missing chair or area cannot be noticed (map_read.py notes: lines "Lift: <name>")
+- **LOOK**: reachable from the base: 140 of 142 run pieces  
   not reachable: ['Ski- und Rodelweg Wöllaner Nock']
 - **LOOK**: 1 runs climb more than 12 m  
   Priedröfabfahrt 13 m
@@ -14,8 +16,10 @@ Built 2026-12-13 by tools/pipeline.py. Terrain: copernicus.
   Priedröfabfahrt bottom walk 65 m
 - info: 1 run pieces hidden (not on the resort's list and not a link)  
   (no name) (754062570, 141 m): OpenStreetMap: backcountry, no name (not a resort run)
-- info: audit: dead end: 1, no rating: 1, run climbs: 3, run missing: 1, stub: 2
-- info: FOUND MORE: the resort reaches beyond its download box; the box was widened from [13.7286, 46.7799, 13.836, 46.8599] to [13.7227, 46.7687, 13.8425, 46.864]
+- info: 4 lifts flagged for review were already on the previous build (checked then)
+- info: audit: dead end: 1, flat black: 7, run climbs: 3, run missing: 1, stub: 2
+- info: change from the previous build: runs 143 -> 141, km 69.1 -> 69.0
+- pass: ratings checked against the resort's own list  
+  68 on the list, 63 matched, 0 corrected from OpenStreetMap
 - pass: 0 shown runs rated by guess
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
-- **LOOK**: no mountain card made (bad-kleinkirchheim: not made (page.waitForFunction: Timeout 120000ms exceeded.)): run node tools/mountain_cards.mjs bad-kleinkirchheim

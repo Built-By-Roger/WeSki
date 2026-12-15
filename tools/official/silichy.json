@@ -1,0 +1,13 @@
+{
+ "source": "Silichy's own piste map (silichy.by/karta-centra), legend read",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Вучэбная Траса": 0,
+  "Трампліны": 3,
+  "Траса №1": 1,
+  "Траса №2": 2,
+  "Траса №3": 1,
+  "Траса №4": 2
+ },
+ "scheme": "colour"
+}

@@ -27,6 +27,7 @@ import { withdrawBody } from './family.js';
 // local workerd (wrangler dev) refuses to start on an exported string.
 import { runDigest, DIGEST_INDEX, DIGEST_CRON, SITE, isKnownResort } from './digest.js';
 import { clientErrorResponse, CLIENT_ERRORS } from './clienterrors.js';
+import { cspReportResponse } from './cspreports.js';
 import mappedPlaces from '../public/data/index.json';
 export { Accounts, ResortLog, ForecastHistory } from './stores.js';
 
@@ -167,7 +168,8 @@ async function createGroup(request, env) {
 async function api(request, env, url, ctx) {
   const path = url.pathname, method = request.method;
   // state-changing requests must come from the app's own pages (cookies are SameSite=Lax as well)
-  if (method === 'POST' && path !== '/api/paddle/webhook' && path !== '/api/apple/notifications') {
+  // (browsers send security policy reports on their own, sometimes with no origin of the page)
+  if (method === 'POST' && path !== '/api/paddle/webhook' && path !== '/api/apple/notifications' && path !== '/api/csp-report') {
     const origin = request.headers.get('origin');
     if (origin && origin !== url.origin) return json({ error: 'Wrong origin' }, 403);
   }
@@ -188,6 +190,8 @@ async function api(request, env, url, ctx) {
   if (statusId) return statusResponse(statusId);
   // app error notes (#317, worker/clienterrors.js)
   if (path === '/api/client-error' && method === 'POST') return clientErrorResponse(request, resortLog(env, CLIENT_ERRORS), await ipKey(request, env), isKnownResort);
+  // what the security policy blocked (#323, worker/cspreports.js): directive and host only
+  if (path === '/api/csp-report' && method === 'POST') return cspReportResponse(request, resortLog(env, CLIENT_ERRORS), await ipKey(request, env));
   if (path === '/api/feedback' && method === 'POST') return feedbackResponse(await request.text(), env, await ipKey(request, env));
   const archiveId = method === 'GET' && /^\/api\/forecast-archive\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (archiveId) return archiveExportResponse(request, url, archiveId, env);
@@ -290,6 +294,16 @@ async function api(request, env, url, ctx) {
     for (const code of codes || []) await env.GROUPS.get(env.GROUPS.idFromName(code)).endFamily().catch(() => {});
     if (link) return smallPage(withdrawBody(codes ? 'done' : 'gone'), codes ? 200 : 410);
     return json({ ok: !!codes }, codes ? 200 : 404);
+  }
+  if (path === '/api/settings' && method === 'GET') {
+    // the settings that follow the account (#488): never cached, and only for the signed-in account
+    const r = await accounts(env).getSettings(session(request));
+    return r ? json(r) : json({ error: 'signed_out' }, 401);
+  }
+  if (path === '/api/settings' && method === 'POST') {
+    const b = await readJson(request, 3000);
+    const r = await accounts(env).putSettings(session(request), b);
+    return r ? json(r, r.error ? 400 : 200) : json({ error: 'signed_out' }, 401);
   }
   if (path === '/api/consent' && method === 'POST') {
     const b = await readJson(request, 500);

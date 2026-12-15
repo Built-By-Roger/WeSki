@@ -97,7 +97,6 @@ export default {
     const url = new URL(req.url), smallPage = out.headers.has('content-security-policy');
     if (smallPage || !url.pathname.startsWith('/api/')) {
       const referrer = out.headers.get('referrer-policy');   // a small page's own: its form needs it
-      out.headers.delete('content-security-policy-report-only');
       for (const [k, v] of Object.entries(testHeaders(url))) out.headers.set(k, v);
       if (referrer) out.headers.set('referrer-policy', referrer);
     }

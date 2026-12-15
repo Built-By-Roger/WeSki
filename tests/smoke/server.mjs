@@ -2,6 +2,10 @@
 // fresh empty store) with the pass needed, and checks in a browser what the other smoke tests cannot, as they have no
 // server: the "pass needed" answers, signing in with a code, directions and a group with a pass, two people in one group
 // seeing each other, and the weather figures. Needs `npm run build:assets` first, like the others.
+// Every page here is served with the live site's security headers (public/_headers, worker/headers.js), so the full
+// Content-Security-Policy is enforced: anything it blocks fails the run (#323), on the 3D map, the weather sheet and its
+// radar, the group connection and the pass screen loading Paddle's checkout script. Outside servers cannot be reached
+// here, but the policy is checked before a request goes out, so a host missing from it is still caught.
 // The Worker and the browser never reach outside addresses: tests/smoke/server-worker.js answers for them, and the browser
 // cannot look them up. (Wrangler itself may ask npm for its newest version; the test does not need the answer.)
 // Writes a screenshot of each person's screen to smoke-output/server/ if it fails.
@@ -13,6 +17,7 @@ import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join as file, resolve } from 'node:path';
 import { landed, until } from './wait.mjs';
+import { CSP } from '../../worker/headers.js';
 
 const freePort = () => new Promise((res) => { const s = createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => res(port)); }); });
 const PORT = await freePort(), INSPECTOR = await freePort();
@@ -32,7 +37,7 @@ const { compatibility_date, durable_objects, migrations, assets } = live;
 writeFileSync(file(dir, 'wrangler.json'), JSON.stringify({
   name: 'skiwithme-smoke', main: resolve('tests/smoke/server-worker.js'), compatibility_date, durable_objects, migrations,
   assets: { ...assets, directory: resolve('dist') },
-  vars: { PAYWALL: 'on', PADDLE_ENV: 'sandbox', PADDLE_CLIENT_TOKEN: '', PADDLE_PRICES: '{}', MAIL_FROM: 'Test <test@example.com>', RESEND_API_KEY: 'made-up', REVIEW_EMAIL: EMAIL, REVIEW_CODE: CODE },
+  vars: { PAYWALL: 'on', PADDLE_ENV: 'sandbox', PADDLE_CLIENT_TOKEN: 'test_smoke', PADDLE_PRICES: JSON.stringify(Object.fromEntries(['day', 'week', 'season', 'crew'].map((k) => [`pri_smoke_${k}`, k]))), MAIL_FROM: 'Test <test@example.com>', RESEND_API_KEY: 'made-up', REVIEW_EMAIL: EMAIL, REVIEW_CODE: CODE },
 }));
 const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', CLOUDFLARE_CF_FETCH_ENABLED: 'false', WRANGLER_LOG_PATH: file(dir, 'logs'), CI: 'true' };
 for (const k of Object.keys(env)) if (/^(CLOUDFLARE_(API|ACCOUNT|EMAIL)|CF_)/.test(k)) delete env[k];
@@ -55,7 +60,7 @@ async function waitForServer() {
 }
 
 let browser, step = 'starting the server';
-const people = {}, places = {};
+const people = {}, places = {}, requested = [];
 
 /** Someone with a phone of their own, standing at `at` in Jay Peak's map. */
 async function person(name, at) {
@@ -64,16 +69,30 @@ async function person(name, at) {
     const set = (k, v) => localStorage.setItem(`weski:${k}`, JSON.stringify(v));
     set('installSeen', true); set('ageGate', 'ok'); set('contribAsked', true); set('trackNoteOff', true);
   });
+  await context.exposeBinding('cspViolation', (src, v) => problems.push(`${name}: the security policy blocked ${v.directive}: ${v.blocked} (on ${v.page})`));
+  await context.addInitScript(() => {
+    globalThis.document.addEventListener('securitypolicyviolation', (e) => globalThis.cspViolation({ directive: e.effectiveDirective, blocked: e.blockedURI || e.sample, page: globalThis.location.pathname }));
+  });
   const page = people[name] = await context.newPage();
+  // inside a worker the page is not told: the worker reports it in the console
+  page.on('worker', (w) => w.evaluate(() => {
+    globalThis.addEventListener('securitypolicyviolation', (e) => console.error(`Content Security Policy blocked ${e.effectiveDirective} in a worker: ${e.blockedURI}`));
+  }).catch(() => { /* the ground worker is done and closed within moments */ }));
+  page.on('request', (r) => requested.push(r.url()));
   places[name] = at;
   // a phone reports its place every second; the app takes one that stops for a lost signal
   const gps = setInterval(() => context.setGeolocation({ ...places[name], accuracy: 5 }).catch(() => {}), 1000);
   context.on('close', () => clearInterval(gps));
   page.on('pageerror', (e) => problems.push(`${name}: page error: ${e.message}`));
   // an answer of 402 and an outside address that cannot be reached are expected here
-  page.on('console', (m) => { if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) problems.push(`${name}: console.error: ${m.text()}`); });
+  page.on('console', (m) => {
+    if (/content security policy/i.test(m.text())) problems.push(`${name}: ${m.text()}`);
+    else if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) problems.push(`${name}: console.error: ${m.text()}`);
+  });
   page.on('dialog', (d) => d.accept());
-  await page.goto(`${ORIGIN}/?skip=jay-peak`); // straight into the mountain: the start screen has its own test (start.mjs)
+  const first = await page.goto(`${ORIGIN}/?skip=jay-peak`);
+  // the run means something only if the page really has the policy
+  if (first.headers()['content-security-policy'] !== CSP) problems.push(`${name}: the app was served without the full security policy enforced`); // straight into the mountain: the start screen has its own test (start.mjs)
   await page.locator('#f-consent').check({ timeout: 30000 });
   await page.locator('#consent-ok').click();
   await page.locator('#map canvas').first().waitFor({ state: 'visible', timeout: 60000 });
@@ -123,7 +142,7 @@ async function join(page, code) {
 try {
   await waitForServer();
   step = 'opening Jay Peak';
-  browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] });
+  browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--no-proxy-server'] });
   const anna = await person('Anna', ANNA);
 
   step = 'without a pass';
@@ -148,6 +167,9 @@ try {
       return want.every((w) => text.includes(w.replace(/\s+/g, '')));
     }, figures);
   }
+  // the radar card asks the server for its pictures (they draw from blob: addresses the policy allows)
+  for (let i = 0; i < 60 && !requested.some((u) => u.includes('/api/radar')); i++) await anna.waitForTimeout(500);
+  if (!requested.some((u) => u.includes('/api/radar'))) throw new Error('the radar did not ask the server for its plan');
 
   step = 'signing in';
   await tab(anna, 'more');
@@ -161,6 +183,23 @@ try {
   await anna.locator('#sheet [data-act="signin-code"]').click();
   await inSheet(anna, EMAIL);
   await inSheet(anna, 'App review access');
+
+  step = 'settings follow the account';
+  // the name typed before signing in goes to the account on sign-in (#488), and the account answers only its owner
+  for (let i = 0; ; i++) {
+    const got = await anna.evaluate(async () => (await (await fetch('/api/settings')).json()).settings?.v?.profile?.name);
+    if (got === 'Anna') break;
+    if (i > 30) throw new Error(`waited for the account to hold the name Anna, which it did not (it holds ${JSON.stringify(got)})`);
+    await anna.waitForTimeout(500);
+  }
+
+  step = 'the pass screen opening checkout';
+  // Paddle's checkout script cannot load here (no outside servers), but the policy decides before that: a request that
+  // went out was allowed, a blocked one is reported above
+  requested.length = 0;
+  await anna.locator('#sheet [data-act="buy"]').first().click({ timeout: 15000 });
+  await until(anna, 'checkout to give up without Paddle', () => /checkout/i.test(globalThis.document.querySelector('#toast').textContent));
+  if (!requested.some((u) => u.startsWith('https://cdn.paddle.com/paddle/v2/'))) throw new Error("the pass screen did not ask for Paddle's checkout script");
 
   step = 'directions with a pass';
   await expectStatus(anna, 'directions data with a pass', 200, '/data/jay-peak/graph.json');
@@ -248,5 +287,5 @@ if (problems.length) {
   console.error(`\nThe server's last lines, without the plain successes:\n${serverLog().split('\n').filter((l) => !/ (200 OK|304 Not Modified) /.test(l)).slice(-25).join('\n')}`);
   process.exit(1);
 }
-console.log('Server smoke test passed: pass needed (402), sign-in with a code, directions and a group with a pass, two people seeing each other, leaving and closing, a family group with a child seen by the parent only, weather figures.');
+console.log('Server smoke test passed, under the enforced security policy: pass needed (402), sign-in with a code, settings kept with the account, checkout script asked for, directions and a group with a pass, two people seeing each other, leaving and closing, a family group with a child seen by the parent only, weather figures and radar.');
 process.exit(0);

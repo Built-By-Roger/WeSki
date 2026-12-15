@@ -47,6 +47,7 @@ import { watchUpdates } from './update.js';
 import { placeTr } from './placenames.js';
 import { watchClearButtons, syncClear, scan as addClearButtons } from './clearfield.js';
 import * as acct from './account.js';
+import { createSettingSync } from './settingsync.js';
 import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, tidyCache, localDay, planChoices, graphRequest } from './passrules.js';
 import { say, setBehindInert, escapeAction, pillState, openDialog } from './a11y.js';
 import { FC_SHEETS } from './forecast/sheets.js';
@@ -131,7 +132,36 @@ const S = {
   sf: { kind: 'all', cls: [], glade: false, groom: false, lit: false, lg: '' }, sfOpen: false,                      // filters of a mountain's own search
   player: null,
 };
-prefs.set('profile', S.profile);
+prefs.set('profile', S.profile, true);   // made by the app, not the skier's change (#488)
+
+// ---------- settings that follow the account (#488, src/settingsync.js): signed in, a change is sent to the account
+// and another phone takes it on sign-in or at start-up; newest wins. Signed out, nothing is sent.
+const settingSync = createSettingSync({
+  prefs, signedIn: () => acct.signedIn(), apply: settingsArrived,
+  api: { get: acct.getSettings, put: acct.putSettings },
+  ageOk: () => prefs.get('ageGate', null) === 'ok',   // opt-ins are switched on only where the age check passed
+});
+prefs.onChange = (k) => settingSync.changed(k);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') settingSync.flush(); });
+/** Values from the account arrived: show them (they are already in prefs). */
+function settingsArrived(keys) {
+  const has = (k) => keys.includes(k);
+  if (has('profile')) {
+    S.profile = prefs.get('profile', S.profile);
+    S.group?.client.updateProfile(S.profile);
+    if (S.me && S.map?.me) S.map.setMe({ ...S.map.me, avatar: myAvatar(), color: S.profile.color });
+  }
+  for (const [k, f] of [['units', 'units'], ['maxDiff', 'maxDiff'], ['uphill', 'uphill'], ['voice', 'voice'], ['unofficial', 'unofficial'], ['showFps', 'showFps'], ['fps120', 'fps120'], ['smoothEdges', 'smooth']]) {
+    if (has(k)) S[f] = prefs.get(k, S[f]);
+  }
+  if (has('units')) S.map?.setUnits(S.units);
+  if (has('fps120') && S.map) S.map.maxFps = S.fps120 ? 120 : 60;
+  if (has('showFps')) fpsReadout();
+  if (has('theme')) applyTheme(prefs.get('theme', 'dark'));
+  if (has('lang')) setLang(prefs.get('lang', 'en'), false).catch(() => showUpdateBar());
+  if (S.nav && ['maxDiff', 'uphill', 'unofficial', 'fitGroup'].some(has)) recalcNav(true);
+  renderChrome(); renderSheet();
+}
 
 // ---------- app error notes (#317, src/errornotes.js): a short private note to the owners when something breaks on a
 // phone. Never a position, email, account or group. Off in local development unless local storage "weski:errorNotes"
@@ -369,6 +399,7 @@ function setSimFree(on) {
 
 async function afterPassChange() {
   await acct.refreshMe();
+  settingSync.sync().catch(() => {});   // just signed in: take the account's settings, or give it this phone's
   if (S.simFree && acct.account()?.pass?.active) setSimFree(false);   // a pass just bought or redeemed is never hidden
   if (S.resort && (!S.router || !acct.hasPass())) { S.graphP = loadGraph(S.place.id); await S.graphP; }
   if (S.nav && !S.router) endNav();
@@ -442,7 +473,7 @@ async function boot() {
   if (!consentOk()) { hideSplash(); await showConsent(); }
   prefs.set('simFree', false);   // older versions kept the simulation on between launches
   acct.setSimFree(S.simFree);
-  const acctReady = acct.loadConfig().then(() => acct.refreshMe()).then(() => { acct.syncConsent(TERMS_V).catch(() => {}); tidyMaps(); watchPassEnd(); renderAcctChip(); if (S.sheet === 'more' || S.sheet === 'pass') renderSheet(); });
+  const acctReady = acct.loadConfig().then(() => acct.refreshMe()).then(() => { acct.syncConsent(TERMS_V).catch(() => {}); settingSync.sync().catch(() => {}); tidyMaps(); watchPassEnd(); renderAcctChip(); if (S.sheet === 'more' || S.sheet === 'pass') renderSheet(); });
   {
     const q = new URLSearchParams(location.search);
     if (q.has('signedin') || q.has('signin')) {
@@ -2790,10 +2821,11 @@ function sheetPass(why) {
     who = `<div class="card"><h4>Your account</h4><p class="sub" translate="no">${esc(me.email)}</p><p class="${me.pass?.active ? 'ok-text' : 'sub'}">${esc(passStatus(me))}</p>
       ${own ? `<label class="lbl">Your crew (up to 3 friends’ emails)</label>${[0, 1, 2].map((i) => `<input class="field" id="f-crew${i}" type="email" autocomplete="off" placeholder="friend@example.com" value="${esc(me.crew?.[i] || '')}" />`).join('')}<button class="btn alt" data-act="crew-save">Save crew</button><p class="note">Each friend signs in with that email to use the pass.</p>` : ''}
       ${deviceList(me.devices)}
+      <p class="note">Your rider look, name, language and other settings follow this account to your other devices. Saved ski days stay on each phone.</p>
       <button class="btn alt" data-act="signout">Sign out</button>
       <button class="btn alt" data-act="signout-all">Sign out of all devices</button>
       <button class="learn" data-act="acct-delete-ask">Delete my account</button>
-      ${S.askDelete ? '<p class="note">This deletes your account, sign-ins, crew list and pass on our server, and any pass ends. Cancel a renewing Season Pass first: from the link in your Paddle receipt, or for one bought in the iPhone app, in iPhone Settings → your name → Subscriptions. Paddle and Apple keep their payment records as the law requires. Ski days saved on this phone stay on this phone.</p>' + (acct.nativeStore()?.name === 'google' ? `<p class="note">${t('A Season Pass bought in the Android app is cancelled in Google Play → Payments & subscriptions → Subscriptions. Google keeps its payment records as the law requires.')}</p>` : '') + '<button class="btn danger" data-act="acct-delete">Delete my account</button>' : ''}</div>`;
+      ${S.askDelete ? '<p class="note">This deletes your account, sign-ins, saved settings, crew list and pass on our server, and any pass ends. Cancel a renewing Season Pass first: from the link in your Paddle receipt, or for one bought in the iPhone app, in iPhone Settings → your name → Subscriptions. Paddle and Apple keep their payment records as the law requires. Ski days saved on this phone stay on this phone.</p>' + (acct.nativeStore()?.name === 'google' ? `<p class="note">${t('A Season Pass bought in the Android app is cancelled in Google Play → Payments & subscriptions → Subscriptions. Google keeps its payment records as the law requires.')}</p>` : '') + '<button class="btn danger" data-act="acct-delete">Delete my account</button>' : ''}</div>`;
   } else if (!c.signIn) {
     who = '<div class="card"><h4>Sign in</h4><p class="sub">Accounts open with the paid launch. Until then everything is free.</p></div>';
   } else if (S.signin?.sent) {

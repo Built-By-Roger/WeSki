@@ -1,0 +1,17 @@
+{
+ "source": "Gransnow Okuibuki English trail map 2026 (skimap.org map 46713), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
+ "fetched": "2026-12-15",
+ "runs": {
+  "アルペンコース": 2,
+  "スカイビューコース": 2,
+  "ダイナミックコース": 2,
+  "チャレンジコース": 2,
+  "チャンピオンコース": 3,
+  "テクニカルコース": 2,
+  "バラエティーゲレンデ": 0,
+  "パラダイスゲレンデ": 0,
+  "ファミリーゲレンデ": 0,
+  "天狗岩コース": 3
+ },
+ "scheme": "colour"
+}

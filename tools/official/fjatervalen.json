@@ -1,0 +1,15 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Falken": 2,
+  "Höken": 3,
+  "Korpen": 3,
+  "Lavskrikan": 1,
+  "Orren": 0,
+  "Ripan": 3,
+  "Tjädern": 3,
+  "Örnen": 2
+ },
+ "scheme": "colour"
+}

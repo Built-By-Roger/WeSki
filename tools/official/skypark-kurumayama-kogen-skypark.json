@@ -1,0 +1,13 @@
+{
+ "source": "skypark-kurumayama-kogen-skypark trail map (skimap.org), symbols read by hand; Japanese scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "カメさんコース": 0,
+  "スポーツマンコース": 3,
+  "スラロームコース": 2,
+  "トレビアンコース": 2,
+  "ビーナスコース": 2,
+  "ファミリーコース": 0
+ },
+ "scheme": "colour"
+}

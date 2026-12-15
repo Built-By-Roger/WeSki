@@ -1,0 +1,14 @@
+{
+ "source": "Skilift Oberholz piste report on infosnow.ch (xid=197, 2026-12-15): piste number, name and colour; runs placed with the operator's piste map (skilift-oberholz.ch) and named in the config",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Farnerschuss": 1,
+  "Kinderland": 1,
+  "Schanzenhang": 2,
+  "Talabfahrt nach Wald": 1,
+  "Trainerhang": 1,
+  "Waldschneise": 2,
+  "Waldweg": 1
+ },
+ "scheme": "colour"
+}

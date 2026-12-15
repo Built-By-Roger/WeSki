@@ -69,6 +69,12 @@ jobs:
             public/data/*/*
             !public/data/jay-peak/*
           key: r2-maps-v1-${{ hashFiles('public/data/*/r2.etags.json') }}
+      # tools/line_checks.py (run by its tests) needs numpy. Installed after the map
+      # download, like npm ci, so no package has run before the R2 token is used.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.3
       - run: npm ci
       - run: npm test
       - run: node tools/maps_r2.mjs drop

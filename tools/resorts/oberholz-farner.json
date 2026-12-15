@@ -32,5 +32,16 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "666343991": "Farnerschuss",
+  "666343992": "Farnerschuss",
+  "666343997": "Waldschneise",
+  "666343998": "Schanzenhang",
+  "666343993": "Waldweg",
+  "666343994": "Trainerhang",
+  "666343995": "Trainerhang",
+  "666343989": "Kinderland",
+  "666343996": "Talabfahrt nach Wald"
  }
 }

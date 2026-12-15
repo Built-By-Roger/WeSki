@@ -1,0 +1,15 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Happy Valley": 2,
+  "Learner Area": 0,
+  "Meadow": 1,
+  "North Slope": 1,
+  "Shirt Front": 2,
+  "South Basin": 1,
+  "South Slope": 2,
+  "The Chute": 3
+ },
+ "blue_black": []
+}

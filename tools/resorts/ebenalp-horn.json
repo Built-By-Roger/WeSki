@@ -46,5 +46,18 @@
  "isolated_notes": {
   "Skilift Horn": "rule: not joined to the rest of the lifts on the map",
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "way_names": {
+  "1421617518": "10 Chlus",
+  "1421617523": "10 Chlus",
+  "1421617524": "10 Chlus",
+  "1421617519": "9 Gartenhüsli",
+  "1421617517": "6 Gartenwald",
+  "1421617520": "6 Gartenwald",
+  "1421617525": "7 Schneise",
+  "1421617526": "8 Ebenalp",
+  "1421617528": "5 Talabfahrt",
+  "1416949829": "3 Heidi & Gigi Piste",
+  "1416949833": "2 KB-Piste"
  }
 }

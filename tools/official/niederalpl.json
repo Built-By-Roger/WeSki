@@ -1,0 +1,18 @@
+{
+ "source": "resort trail map (skimap.org), printed run list with colours",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Almboden-Wiese": 1,
+  "Almbodenwiese": 1,
+  "Freeride": 2,
+  "Holzer-Abfahrt": 1,
+  "Kinderland-Wiese": 1,
+  "Murmeltier-Steig": 2,
+  "Rote Eins": 2,
+  "Sohlalm": 1,
+  "Tom Holzer-Abfahrt": 1,
+  "Waldabfahrt": 2,
+  "Wetterl-Piste": 2
+ },
+ "scheme": "colour"
+}

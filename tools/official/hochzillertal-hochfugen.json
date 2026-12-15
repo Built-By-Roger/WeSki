@@ -1,0 +1,36 @@
+{
+ "source": "Hochzillertal-Hochfügen-Spieljoch interactive map data (winter.intermaps.com/hochzillertal_spieljoch/data, from hochzillertal.com's piste panorama): piste number, name and difficulty; three numbered runs matched by position near lifts",
+ "fetched": "2026-12-15",
+ "runs": {
+  "6 KSB Holzalm Berg zu Tal": 2,
+  "6er Neuhütten": 2,
+  "6er Waidoffen Berg zu Tal": 1,
+  "8er Jet Berg zu Tal": 1,
+  "Krössbichl": 2,
+  "Krössbichl zur Talstation Schnee Express": 3,
+  "Mizunbahn leicht": 1,
+  "Mizunbahn schwer": 3,
+  "Neuhütte": 3,
+  "Neuhüttenbahn - leicht": 1,
+  "Obitraudi - Zillertal Shuttle Berg zu Tal": 3,
+  "Rennstrecke": 2,
+  "Schnee Express": 3,
+  "Skiroute 17 - Talabfahrt Aschau": 3,
+  "Skiroute Schneeexpress": 4,
+  "Sonnenjet zur Marendalm": 2,
+  "Sonnenjet über Neuhütten zur Zentralstation": 2,
+  "Stephan Eberharter Goldpiste": 3,
+  "Stephan Eberharter Olympiaabfahrt - 6er Neuhütten": 3,
+  "Topjet - Normal": 1,
+  "Topjet - Schwarz": 3,
+  "Wedelexpress - Schwarz": 3,
+  "Zentralstation": 1,
+  "Zirbenlift - leicht": 1
+ },
+ "scheme": "colour",
+ "numbers": {
+  "13": 1,
+  "15": 1,
+  "5": 2
+ }
+}

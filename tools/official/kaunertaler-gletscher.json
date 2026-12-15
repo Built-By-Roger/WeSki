@@ -1,0 +1,30 @@
+{
+ "source": "resort trail map (skimap.org 45972), colour scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "14": 1,
+  "15": 1,
+  "16 Karles-Expert": 2,
+  "18 Wiesejaggl": 2,
+  "Adlerpiste": 3,
+  "Black Ibex": 3,
+  "Eisschwung": 2,
+  "Express": 1,
+  "Ferner Ost": 1,
+  "Freier Fall": 3,
+  "Kanonenrohr": 2,
+  "Karles-Easy": 1,
+  "Karles-Expert": 2,
+  "Murmel": 1,
+  "Promenade": 1,
+  "Schmugglerin": 2,
+  "Südtiroler Weg": 1,
+  "Vronipiste": 2,
+  "Vronitunnel": 3,
+  "Wallfahrer": 3,
+  "Weissseeclasic": 1,
+  "Weissseegenuss": 2,
+  "Wiesejaggl": 2
+ },
+ "scheme": "colour"
+}

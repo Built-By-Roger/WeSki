@@ -1,0 +1,11 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Bogebacken": 2,
+  "Kulllabacken": 0,
+  "Soldagsbacken": 0,
+  "Ulricabacken": 1
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,23 @@
+{
+ "source": "Sapporo Bankei trail map 2025 (skimap.org map 41264): colours of the map's course table rows (teal beginner, pink intermediate, black advanced; two-coloured rows taken as the harder), read by hand",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Center A": 2,
+  "Center B": 2,
+  "Center C": 2,
+  "Donguri": 0,
+  "East A": 3,
+  "East B": 2,
+  "Green A": 2,
+  "Green Forest": 0,
+  "Kinoko": 0,
+  "Kurumi": 0,
+  "Mogul": 3,
+  "Orange": 2,
+  "Orange Connection": 0,
+  "Slalom": 3,
+  "West forest": 0,
+  "kinoko": 0
+ },
+ "scheme": "colour"
+}

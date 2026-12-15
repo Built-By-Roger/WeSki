@@ -1,6 +1,6 @@
-// The full Content-Security-Policy (worker/headers.js) against the app's screens (#323). The live site sends it as
-// report-only; here it is enforced on every page, and any violation the browser reports fails the run. Covers the start
-// screen and globe, Jay Peak's 3D map (its ground worker), More, the legal viewer (it frames the app's own pages), the
+// The full Content-Security-Policy (worker/headers.js) against the app's screens (#323). The live site enforces it; here
+// it is put on every page and script of a local build, and any violation the browser reports fails the run. Covers the
+// start screen and globe, Jay Peak's 3D map (its ground worker), More, the legal viewer (it frames the app's own pages), the
 // Forecast tab and its pin map (outside library, tiles and blob workers; the map must really draw), the legal pages on
 // their own and the Map Studio page. Not covered: Paddle's checkout (only the live account is set up; opening it would
 // leave a draft sale there).

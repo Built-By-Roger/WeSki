@@ -134,5 +134,18 @@
   "Imperial SuperChair (top) -> trail:Peak 7 Bowl (hike)": "2026-11-23: Peak 7 above-treeline terrain; no lift reaches its top on the map. From the top of the Imperial SuperChair along the ridge (about 750-830 m, the ground falls 60-80 m): drawn as a walk to be safe",
   "Imperial SuperChair (top) -> trail:The Dunes (hike)": "2026-11-23: Peak 7 above-treeline terrain; no lift reaches its top on the map. From the top of the Imperial SuperChair along the ridge (about 750-830 m, the ground falls 60-80 m): drawn as a walk to be safe",
   "Imperial SuperChair (top) -> trail:Whiskey River (hike)": "2026-11-23: Peak 7 above-treeline terrain; no lift reaches its top on the map. From the top of the Imperial SuperChair along the ridge (about 750-830 m, the ground falls 60-80 m): drawn as a walk to be safe"
- }
+ },
+ "as_runs": [
+  "127129007"
+ ],
+ "as_runs_notes": {
+  "127129007": "2026-12-15: OpenStreetMap retagged the Freeway Terrain Park & Pipe as piste:type=snow_park on 2026-12-04; it is on the resort's map and was a run on the live map, so it stays one"
+ },
+ "poi_names": {
+  "Vista House": "Vista Haus",
+  "Skill Hill Grill": "Ski Hill Grill"
+ },
+ "skip_pois": [
+  "Building 4"
+ ]
 }

@@ -1,0 +1,26 @@
+{
+ "source": "Poiana Brasov piste map (skimap.org 23519, 2022): numbered legend",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Bradul": 1,
+  "Drumul Roșu": 1,
+  "Kanzel": 3,
+  "Lupului": 3,
+  "Stadion": 1,
+  "Subteleferic": 3,
+  "Sulinar": 2
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Telecabina Capra Neagra",
+  "Telecabina Kanzel",
+  "Telegondola Postavarul",
+  "Telescaun Lupului",
+  "Telescaun Ruia",
+  "Teleschi Bradul",
+  "Teleschi Kanzel",
+  "Teleschi Ruia",
+  "Teleschi Stadion",
+  "Teleschi Subteleferic"
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "source": "resort trail map (skimap.org), numbered badges read by colour (red, blue, black)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "10 Stanglalm Umfahrung": 1,
+  "11 Müllneralm": 1,
+  "12 Penzing-Hochfeld": 1,
+  "1a Eichenhofabfahrt II": 2,
+  "1b Eichenhofabfahrt I": 1,
+  "2 Sportiv": 2,
+  "4 Harschbichl-Variante": 2,
+  "4b Schneiderberg": 2,
+  "4c Pointen": 1,
+  "6 Penzing": 1,
+  "6a Penzing-Griesbach": 1,
+  "8 Tauwiese": 1,
+  "9 Bauernalm-Verbindung": 1
+ },
+ "scheme": "colour"
+}

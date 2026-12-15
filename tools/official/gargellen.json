@@ -1,0 +1,29 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Birkenegg": 1,
+  "Direkte": 2,
+  "Einkehrschwung": 1,
+  "Forstweg": 1,
+  "Gandasee": 2,
+  "Gargellner Köpfe": 1,
+  "Kristallabfahrt": 3,
+  "Lange Seite": 3,
+  "Madrisa": 1,
+  "Rinderhütte": 4,
+  "Schlüachteck": 1,
+  "Schmuggi Luggi": 1,
+  "Schnapfenwald": 2,
+  "Schwefeltobel": 1,
+  "Standard": 4,
+  "Steehüsli": 1,
+  "Trainigsstrecke": 3,
+  "Täli": 1,
+  "Verbindung Schnapfelwald": 1,
+  "Verbindung Schnapfenwald": 1,
+  "Verbindung Schwefeltobel": 2,
+  "Verbindung Vergalden": 1
+ },
+ "scheme": "colour"
+}

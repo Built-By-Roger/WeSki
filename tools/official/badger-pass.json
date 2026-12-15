@@ -1,0 +1,16 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Badger": 2,
+  "Beaver": 2,
+  "Bruin": 0,
+  "Chipmunk": 1,
+  "Eagle": 1,
+  "Gray Owl": 1,
+  "Rabbit": 1,
+  "Red Fox": 2,
+  "Wildcat": 2
+ },
+ "blue_black": []
+}

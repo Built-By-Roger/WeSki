@@ -1,0 +1,29 @@
+{
+ "source": "resort map (skimap.org 45411)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Asari Course 1-A": 0,
+  "Asari Course 1-B": 0,
+  "Asari Course 2-A": 3,
+  "Asari Course 2-B": 3,
+  "Asari Course 2-C": 3,
+  "Asari Dynamic": 2,
+  "Asari Panorama": 2,
+  "Center A": 2,
+  "Center B": 2,
+  "Center Link": 3,
+  "Expert A": 3,
+  "Expert B": 3,
+  "Family Course": 0,
+  "Gateway Course": 0,
+  "Nagamine Course 1": 0,
+  "Nagamine Course 2-A": 2,
+  "Nagamine Course 2-B": 3,
+  "Nagamine Course 2-C": 2,
+  "Yoichi Course 1-A": 2,
+  "Yoichi Course 1-B": 2,
+  "Yoichi Course 2-A": 0,
+  "Yoichi Course 2-B": 3
+ },
+ "scheme": "colour"
+}

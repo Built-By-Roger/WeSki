@@ -196,6 +196,10 @@ describe('which server answers', () => {
     expect(JSON.stringify(f.mock.calls[0][1])).not.toContain('sw_session');
   });
 
+  it('settings that follow the account (#488): the test site\'s own accounts, never the live site', () => {
+    expect(ownRoute('/api/settings')).toBe(true);
+  });
+
   it('map help, reports, the Studio and store purchases: nothing is sent or stored', async () => {
     const s = setup(), f = outside();
     for (const path of ['/api/contrib', '/api/reports', '/api/waits/now', '/api/studio/publish', '/api/admin/usage/mail', '/api/apple/transaction', '/api/google/purchase']) {

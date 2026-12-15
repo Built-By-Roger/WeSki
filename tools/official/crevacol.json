@@ -1,0 +1,24 @@
+{
+ "source": "Crévacol piste map 2026-27 (skimap.org 50106): numbered list with colour badges",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Arpettaz": 2,
+  "Berio Blanc": 2,
+  "Combette": 1,
+  "Competizione": 2,
+  "Marmotte": 1,
+  "Merdeux": 3,
+  "Piccolo Alpino": 2,
+  "Rientro": 1,
+  "Testa Bassa 1": 2,
+  "Testa Bassa 2": 2,
+  "Toussac": 2
+ },
+ "scheme": "colour",
+ "lifts": [
+  "A Saint Rhémy",
+  "B Testa Bassa",
+  "C Baby La Rosière",
+  "D FunPark Flassin"
+ ]
+}

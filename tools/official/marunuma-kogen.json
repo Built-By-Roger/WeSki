@@ -1,0 +1,19 @@
+{
+ "source": "Marunuma Kogen trail map 2025-26 (skimap.org map 47364), line colours read by hand; Japanese scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "しらねAコース": 2,
+  "しらねBコース": 2,
+  "イエローAコース": 0,
+  "イエローCコース": 0,
+  "オレンジコース": 0,
+  "グリーンコース": 0,
+  "シルバーコース": 3,
+  "バイオレットAコース": 2,
+  "バイオレットBコース": 2,
+  "ブルーコース": 0,
+  "レッドコース": 0,
+  "ローズコース": 2
+ },
+ "scheme": "colour"
+}

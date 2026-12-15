@@ -1,0 +1,27 @@
+{
+ "source": "resort trail map (skimap.org 47443), colour scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "20 König Laurin": 3,
+  "20 König Laurin - 20 Re Laurino": 3,
+  "21 Laurin II": 3,
+  "22 Frommer": 2,
+  "23 Monte Coronelle": 2,
+  "24 Laurin I": 1,
+  "30 Tschein": 2,
+  "30A Verbindung Tschein": 1,
+  "40 Franzin": 1,
+  "43 Golf I": 1,
+  "43A Golf I": 1,
+  "44 Masarè": 3,
+  "44a Verbindung Masarè Hütte": 2,
+  "45 Paolina": 3,
+  "53 Hubertus": 1,
+  "54 Pra di Tori": 3,
+  "55 Latemarwiesen - 55 Prati di Latemar": 2,
+  "55 Prati di Latemar": 2,
+  "55a Variante Latemarwiesen - 55a Variante Prati di Latemar": 1,
+  "56 Le Pope": 1
+ },
+ "scheme": "colour"
+}

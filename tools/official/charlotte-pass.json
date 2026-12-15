@@ -1,0 +1,31 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Ash Alley": 1,
+  "Avalanche": 2,
+  "Big Dipper": 2,
+  "Charlotte's Web": 2,
+  "Easy Starter": 0,
+  "Exhibition": 1,
+  "Guthries Chutes": 2,
+  "Home Run": 0,
+  "Kosi Coaster": 1,
+  "Lenny's Leap": 2,
+  "Little Josh": 0,
+  "Lucy's Lane": 0,
+  "Main Street": 0,
+  "Over the Edge": 2,
+  "Peggy's Lane": 1,
+  "Pulpit Cornice": 1,
+  "Rex's Ridge": 0,
+  "Rocky Road": 1,
+  "Rollercoaster": 2,
+  "Sidewinder": 2,
+  "The Equaliser": 2,
+  "The Pass": 1,
+  "Top of the World": 0,
+  "Waterfall": 0
+ },
+ "blue_black": []
+}

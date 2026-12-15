@@ -1,0 +1,19 @@
+{
+ "source": "Meiho 2025 trail map (skimap.org map 41102), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
+ "fetched": "2026-12-15",
+ "runs": {
+  "α1100": 0,
+  "α1400": 0,
+  "α350": 0,
+  "α5000": 0,
+  "β1000": 2,
+  "β200": 2,
+  "β300": 2,
+  "β500": 2,
+  "β900": 2,
+  "γ200": 3,
+  "γ800": 3,
+  "γ900": 3
+ },
+ "scheme": "colour"
+}

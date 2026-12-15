@@ -13,10 +13,12 @@ import { flush } from './usage.js';
 import { addFeedbackCounts, FEEDBACK_PER_NETWORK_PER_DAY } from './calibration.js';
 import { CONFIDENCE, scoreProblems } from './confidence.js';
 import { addClientError, clientErrorsOn, NOTES_PER_NETWORK_PER_DAY, NEW_KINDS_PER_NETWORK_PER_DAY } from './clienterrors.js';
+import { addCspReport, cspReportsOn, REPORTS_PER_NETWORK_PER_DAY } from './cspreports.js';
 import { loadMap } from './digest.js';
 import { inR2 } from './maps.js';
 import { sendMail } from './mail.js';
 import { FAMILY_NOTICE_V, CONFIRM_RETRY_MS, CONFIRM_TRIES, confirmDelay, confirmMail, confirmEmail } from './family.js';
+import { cleanRecord } from '../src/settingsync.js';
 
 export const LIVE_BUILD_TTL_MS = 3600e3;
 export const LIVE_BUILD_RETRY_MS = 300e3;
@@ -73,6 +75,7 @@ export class Accounts extends DurableObject {
       CREATE TABLE IF NOT EXISTS revokes (hash TEXT PRIMARY KEY, account TEXT, expires INTEGER);
       CREATE TABLE IF NOT EXISTS google_unconfirmed (token TEXT PRIMARY KEY, plan TEXT, until INTEGER);
       CREATE TABLE IF NOT EXISTS made_groups (code TEXT PRIMARY KEY, account TEXT, at INTEGER);
+      CREATE TABLE IF NOT EXISTS settings (account TEXT PRIMARY KEY, at INTEGER, v TEXT);
     `);
     // A parent's consent to adding a child under 13 to their groups (#534): who (the account), when, the notice version,
     // when the confirmation email is due or went out, when it was withdrawn, the hash of the email's withdraw link, and
@@ -179,6 +182,35 @@ export class Accounts extends DurableObject {
   async alarm() {
     await this.sendFamilyConfirmations();
     await this.familyAlarm();
+  }
+
+  /** The settings that follow the account (#488, src/settingsync.js): {settings: {at, v} or null}, or null when
+   *  signed out. */
+  async getSettings(session) {
+    const id = await this.accountFor(session);
+    if (!id) return null;
+    const row = this.one('SELECT at, v FROM settings WHERE account = ?', id);
+    let v = {};
+    try { v = JSON.parse(row?.v || '{}'); } catch { /* never stored that way */ }
+    return { settings: row ? { at: row.at, v } : null };
+  }
+
+  /** Keep the phone's record when it is newer than the account's (newest wins). Only known keys with valid values are
+   *  kept (`cleanRecord`), and at most SETTINGS_MAX_BYTES. {ok}, {newer: record} when the account's is newer,
+   *  {error} for a record that is not valid, or null when signed out. */
+  async putSettings(session, rec) {
+    const id = await this.accountFor(session);
+    if (!id) return null;
+    const clean = cleanRecord(rec);
+    if (!clean) return { error: 'invalid' };
+    const row = this.one('SELECT at, v FROM settings WHERE account = ?', id);
+    if (row && row.at > clean.at) {
+      let v = {};
+      try { v = JSON.parse(row.v); } catch { /* never stored that way */ }
+      return { newer: { at: row.at, v } };
+    }
+    this.sql.exec('INSERT INTO settings VALUES (?, ?, ?) ON CONFLICT (account) DO UPDATE SET at = excluded.at, v = excluded.v', id, clean.at, JSON.stringify(clean.v));
+    return { ok: true, at: clean.at };
   }
 
   /** The Worker's own daily counts for the usage alerts (worker/usage.js): add a batch, kept for 60 days. */
@@ -640,7 +672,7 @@ export class Accounts extends DurableObject {
     const id = await this.accountFor(session);
     if (!id) return false;
     const acc = this.one('SELECT email FROM accounts WHERE id = ?', id);
-    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM made_groups WHERE account = ?', 'DELETE FROM family_consents WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
+    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM made_groups WHERE account = ?', 'DELETE FROM family_consents WHERE account = ?', 'DELETE FROM settings WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
     this.sql.exec('DELETE FROM crew WHERE email = ?', acc.email);
     this.sql.exec('DELETE FROM logins WHERE email = ?', acc.email);
     return true;
@@ -697,6 +729,17 @@ export class ResortLog extends DurableObject {
   }
 
   clientErrors(dayText) { return clientErrorsOn(this.sql, dayText); }
+
+  // ---- security policy reports (#323), on the same object (worker/cspreports.js)
+  cspReport(reports, ipKey, now = Date.now()) {
+    for (const r of reports) {
+      if (!this.allow('csp:' + ipKey, REPORTS_PER_NETWORK_PER_DAY, 86400e3)) return { error: 'too_many' };
+      addCspReport(this.sql, r, now);
+    }
+    return { ok: true };
+  }
+
+  cspReports(dayText) { return cspReportsOn(this.sql, dayText); }
 
   /** "How was it?" answers as counts per local date. No identity is stored; the network key only feeds the rate limit. */
   addFeedback(f, ipKey) {

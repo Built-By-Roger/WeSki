@@ -1,6 +1,6 @@
 # Park City (park-city)
 
-Built 2026-12-14 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-15 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
 
 **459 runs (350 named, 264.6 km), 42 lifts. 3 things to look at.**
 
