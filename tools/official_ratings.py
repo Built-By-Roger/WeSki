@@ -29,6 +29,7 @@ import datetime
 import json
 import os
 import re
+import unicodedata
 import sys
 import unicodedata
 import urllib.request
