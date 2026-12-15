@@ -1,0 +1,22 @@
+{
+ "source": "Madarao Kogen trail map 2025 (skimap.org map 41155), badge colours read by hand; Japanese scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Begginer:A": 0,
+  "Begginer:B": 0,
+  "Carving": 2,
+  "Champion": 2,
+  "Giant": 3,
+  "Ocean View": 2,
+  "Paradise": 2,
+  "Path to Heidi Restaurant": 0,
+  "Pole Slope A": 0,
+  "Powder Line": 3,
+  "Shirakaba": 0,
+  "Sky View": 0,
+  "Traverse": 0,
+  "Utopia": 0,
+  "World Cup": 3
+ },
+ "scheme": "colour"
+}
