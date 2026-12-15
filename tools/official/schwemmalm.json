@@ -1,0 +1,14 @@
+{
+ "source": "resort trail map (skimap.org 49887), colour scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Asmol": 2,
+  "Dreimandler": 2,
+  "Kircheler": 2,
+  "Muteggpiste - Pista Monte Muta": 3,
+  "Skiweg Schwemmalm - Breiteben": 1,
+  "Skiweg St.Moritz": 1,
+  "Ubungspiste": 1
+ },
+ "scheme": "colour"
+}
