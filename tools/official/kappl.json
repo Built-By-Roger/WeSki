@@ -1,0 +1,8 @@
+{
+ "source": "Kappl-See interactive map data (winter.intermaps.com/kappl_see/data), Kappl part: piste number, name and difficulty",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Oberhaus Hof": 4
+ },
+ "scheme": "colour"
+}

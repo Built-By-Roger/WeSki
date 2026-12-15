@@ -1,0 +1,11 @@
+{
+ "source": "Tannheimer Tal Bergbahnen live status page (tannheimertal.com/de/live/geoeffnete-anlagen, 2026/27): piste number, name and difficulty; our runs carry the numbers",
+ "fetched": "2026-12-15",
+ "runs": {},
+ "scheme": "colour",
+ "numbers": {
+  "16": 2,
+  "18": 2,
+  "19": 1
+ }
+}

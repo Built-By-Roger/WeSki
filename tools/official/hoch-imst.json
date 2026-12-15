@@ -1,0 +1,11 @@
+{
+ "source": "Hoch-Imst live piste status on imst.at (Imster Bergbahnen feed, 2026-12-15): piste name and difficulty (leicht blue, mittel red, schwer black)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Alpjochabfahrt": 2,
+  "Malchbachabfahrt": 1,
+  "Pratz Bäume-Abfahrt": 3,
+  "Talabfahrt Hochimst": 2
+ },
+ "scheme": "colour"
+}

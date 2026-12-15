@@ -58,3 +58,42 @@ Official lists committed and tests passed; the live maps still need `node tools/
 | visperterminen | infosnow xid=229 (current) + heidadorf.ch piste map | 5 harder (Mettilmatte, Giwstrasse = run 11, red on the current list; the 2017 drawing shows blue) |
 | adelboden-tschentenalp | infosnow xid=114 + panorama | no change; 3 unnamed pistes named from the list by position (config `way_names`); the two "Skiroute 96/97" lines are not on the resort's list or map |
 | jeizinen | infosnow (operator's site) + piste map | no change (3 rated); Fäsilalpu Schwarz not on the resort's map, unrated |
+| charmey | infosnow xid=247 + its panorama (map-wi) | no change; 5 unnamed runs placed on the panorama and named (`way_names`): Village, Intermédiaire, Banderettes, Nouvelle Bleue, Chalet Neuf |
+| la-berra | infosnow xid=213 + panorama | 1 harder (Gîte des Communs blue → red); 6 unnamed pieces named (Allières, Espace débutant, Gîte des Communs, Piste course) |
+| oberholz-farner | infosnow xid=197 + operator's piste map | 1 harder (Kinderland green → blue); 9 of 10 pieces named |
+| grachen | infosnow xid=52 + Intermaps piste paths + 2026/27 panorama | 5 harder (Stafel-Hannigalp, Furggen-Stafel blue → red; Paradiesli-Bärgji black → route, the current list's freeride run); all 11 pistes placed on 24 pieces and named; 2 unnamed links hidden |
+| skilift-oberiberg | infosnow xid=75 (Hoch-Ybrig) + Intermaps paths | no change (all blue); 7 pieces named Roggen, Schwändi, St. Johannesberg |
+| rothwald | resort piste map with legend | no change; 9 pieces named from the legend |
+| ebenalp-horn | ebenalp.ch winter map (each piste's number, name, colour and path) | no change; 11 pieces named |
+| saint-george | stgeorge.ch plan + status page | no change; Lally named; the other pistes carry no names |
+
+### Austria-1 (second list, given by the controller)
+
+All ready, tests passed, not pushed (see above). Sources are the resorts' own typed lists unless noted; readers matched names, numbers and positions.
+
+| Mountain | Source | Result once pushed |
+| --- | --- | --- |
+| hochoetz-kuhtai | Intermaps kuehtai_hochoetz | 26 harder (Ochsengarten, Brunnenkopf, Mittelstationsabfahrt → red; ski routes 3-5 → route; Gaiskogel, Wiesberg take black, Schwarzmoos red, as each name covers two colours); Wetterkreuz runs unrated |
+| gerlitzen-alpe | Intermaps gerlitzen | 15 harder (ski routes 29-33 → route; shared pieces take the piste's colour) |
+| kals-matrei | Intermaps kals_matrei | 17 harder (17, 17a, 20 listed in several colours → black; Skiroute 15, Skivariante 16 → route) |
+| hochzeiger | Intermaps hochzeiger | 7 harder (Skiroute B, C → route; Talabfahrt → red) |
+| obergurgl-hochgurgl | Intermaps obergurgl_hochgurgl | 7 harder (ski routes 1a, 2, 9; Plattach, Verwall → black; 35 → black) |
+| damuls-mellau | Intermaps damuels_mellau_faschina | 7 harder (ski routes Sünserjoch, Hasenbühel, Hohe Kante, Hohes Licht; Hochblanken → red); Ragazer Blanken, Mellau Talabfahrt left unrated |
+| hinterstoder | Intermaps hinterstoder | 6 harder (Carvingpiste, Talabfahrt → red; Weltcupabfahrt, Hösskogel → black) |
+| kaprun-kitzsteinhorn-maiskogel | Intermaps kitzsteinhorn | 6 harder (practice slopes green → blue, Langwiedpiste → red, 30 → black); Black Mamba read black, kept route |
+| lermoos-grubigstein | Intermaps zugspitz_arena | 5 harder (Skiroute 12, Wolfratshauserhütte → route; Hochmoostalabfahrt → red) |
+| fussener-jochle-gran | tannheimertal.com live status | 5 harder (Füssener Jöchle names a red and a black run → black) |
+| groarltal-dorfgastein | Intermaps ski_gastein | 2 harder (Fischbacherwiese → blue); Familien read blue, kept red |
+| galtur | Intermaps galtuer | 2 harder (Variante, Ballunspitze → route) |
+| kappl | Intermaps kappl_see | 2 harder (Oberhaus Hof → route) |
+| golm, kristberg-silbertal, monte-popolo-eben-im-pongau, hahnenkamm | Intermaps golm, kristberg, salzburger_sportwelt; Hahnenkamm 2026 map + folder legend | 1 harder each (Skiroute 23, Skiroute zur Talstation → route; Popolo → red; Muldenabfahrt → red) |
+| spieljoch-fugen, ehrwalder-alm, serlesbahnen, vent, embergeralm, hoch-imst, tannheim-neunerkopfle | Intermaps hochzillertal_spieljoch, zugspitz_arena, serlesbahnen, vent, emberger_alm; imst.at live list; tannheimertal.com | no change |
+| (also in the first table) see, hochzillertal-hochfugen, bergbahnen-werfenweng, galsterberg, shuttleberg-flachauwinkl-kleinarl, steinplatte-winklmoosalm, zillertal-arena | | |
+
+## Held (no list from the resort)
+
+- avers: infosnow lists six pistes by name and colour, but no map places them; colours match our map.
+- aeschiallmend: no piste names anywhere; the operator's map may show blue where our map has two black pieces (rough fit, not applied).
+- jaunpass: the 2026/27 leaflet rates by colour but names no runs; colours match our map.
+- rieseralm (Obdach): no winter map or list (skimap's only map is from 1980).
+- raggal, grollerkopf-ubersaxen, heutal, schuttannen: no source rates single runs.
