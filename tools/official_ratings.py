@@ -29,8 +29,8 @@ import datetime
 import json
 import os
 import re
-import sys
 import unicodedata
+import sys
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,14 +39,6 @@ NAMES = ["green", "blue", "black", "double black"]
 COLOURS = ["green", "blue", "red", "black", "ski route"]
 # colour class -> difficulty level used by directions (matches build_data.py DIFF and build_zones.py EU_CLASS)
 COLOUR_LEVEL = [0, 0, 1, 2, 3]
-# Letters kept when names are compared: Latin plus Greek, Cyrillic, Japanese kana and kanji, Hangul and half-width
-# kana. With Latin only, every Japanese or Russian name came out empty and matched every other one (2026-12-15).
-NOT_LETTER = r"[^a-z0-9\u0370-\u03ff\u0400-\u04ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uff66-\uff9f]"
-
-
-def fold(name):
-    """Full-width letters and digits (Ａ, １) as plain ones, lower case."""
-    return unicodedata.normalize("NFKC", name or "").lower()
 
 
 def unnumbered(name):
@@ -59,8 +51,10 @@ def unnumbered(name):
 
 def key(name):
     """Run names differ in small ways between sources: 'Arriba (Upper)' / 'Upper Arriba', & / and, apostrophes."""
-    s = fold(unnumbered(name)).replace("&", " and ").replace("’", "'").replace("'", "")
-    return " ".join(sorted(t for t in re.split(NOT_LETTER + "+", s) if t and t not in ("the", "trail", "run")))
+    s = unicodedata.normalize("NFKC", unnumbered(name)).lower().replace("&", " and ").replace("’", "'").replace("'", "")
+    # \w keeps Japanese, Cyrillic and accented letters: names written only in them used to collapse to an empty or
+    # one-letter key and share a rating with unrelated runs.
+    return " ".join(sorted(t for t in re.split(r"[\W_]+", s) if t and t not in ("the", "trail", "run")))
 
 
 LIFT_WORDS = {"express", "chair", "chairlift", "lift", "gondola", "quad", "triple", "double", "high", "speed", "six",
@@ -96,8 +90,8 @@ def missing_lifts(listed, on_map):
 
 def loose(name):
     """A looser form for a second try: no Upper / Lower / Middle, no spaces, no plural s."""
-    s = re.sub(r"\(.*?\)", " ", unnumbered(name).lower()).replace("&", "and").replace("’", "").replace("'", "")
-    toks = [t for t in re.split(NOT_LETTER + "+", s) if t and t not in ("the", "trail", "run", "upper", "lower", "middle", "top", "bottom", "half")]
+    s = re.sub(r"\(.*?\)", " ", unicodedata.normalize("NFKC", unnumbered(name)).lower()).replace("&", "and").replace("’", "").replace("'", "")
+    toks = [t for t in re.split(r"[\W_]+", s) if t and t not in ("the", "trail", "run", "upper", "lower", "middle", "top", "bottom", "half")]
     return re.sub(r"s$", "", "".join(toks).replace("saint", "st"))
 
 
