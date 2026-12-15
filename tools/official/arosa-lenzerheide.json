@@ -116,36 +116,19 @@
   "9b Carmenna Mitte-Emsla": 2,
   "9c PGS": 2,
   "Alpenblick - Hörnli-Express Tal": 2,
-  "Caracciola-Weg": 2,
   "Carmenna Berg": 3,
-  "Carmenna Berg-Carmenna Mitte": 4,
   "Carmenna Tal - Hörnli-Express Tal": 1,
-  "Cumascheals blau": 1,
   "Dieschen": 1,
   "Fastatsch": 1,
   "Grünbühl": 1,
-  "Heimfahrtpiste Robinson": 1,
-  "Herrenbächli - Hundschopf - Alpenblick": 2,
-  "Hintere Piste oberer Teil": 2,
   "Kulmwiese": 1,
   "LAW Mittelstation - Tomeli Tal": 1,
-  "LAW Mittelstation - Tomeli Tal - Vetter": 1,
-  "Leichte Maran Oberer Teil": 1,
   "Leichte Maran Unterer Teil": 1,
-  "Obersässpiste": 2,
-  "Originale": 1,
-  "Originale Lavoz Abschnitt 1": 1,
   "Pedra Grossa": 2,
-  "Pedra Grossa Abfahrt": 2,
   "Pradaschier": 2,
   "Skischul-Piste": 1,
-  "Strada Oberer Teil": 1,
   "Talabfahrt": 2,
-  "Traxloch-Kreuzung Hintere Hütte": 2,
-  "Verbindung Motta - Caracciolaweg": 4,
-  "Weltcup-Strecke Silvano Beltrametti": 3,
-  "Windegga": 3,
-  "Älpliweg / Schluocht": 1
+  "Windegga": 3
  },
  "blue_black": [],
  "numbers": {
@@ -265,9 +248,28 @@
   "84": 1
  },
  "runs_note": "Names the resort gives to numbered pieces of different colours are matched by number only: Crestas",
- "map_names_note": "OpenStreetMap spells these runs differently; the list's colour is also stored under the map's name: Heimfahrtpiste Robinson = 1h Heimfahrtspiste Robinson; LAW Mittelstation - Tomeli Tal - Vetter = LAW Mittelstation - Tomeli Tal; Obersässpiste = 7 Obersäss Piste; Pedra Grossa Abfahrt = Pedra Grossa; Weltcup-Strecke Silvano Beltrametti = 24 Piste Silvano Beltrametti; Cumascheals blau = 67 Chumscheals blau; Verbindung Motta - Caracciolaweg = 20c - Verbindung Motta - Carigolaweg; Caracciola-Weg = 21b Carigolaweg; Herrenbächli - Hundschopf - Alpenblick = 2b Herrenbächli-Hundschopf; Traxloch-Kreuzung Hintere Hütte = 10a Traxloch-Hintere Hütte-Ried Tal; Leichte Maran Oberer Teil = 11 Leichte Maran; Älpliweg / Schluocht = 28a Schluocht; Carmenna Berg-Carmenna Mitte = 9 Carmenna Berg-Carmenna Mitte-Nervenhügel; Hintere Piste oberer Teil = 1 Hintere Piste; Strada Oberer Teil = 5a Strada; Originale = 60a Originale 60a; Originale Lavoz Abschnitt 1 = 60a Originale 60a",
  "not_same": [
   "Crestas"
  ],
- "not_same_note": "Crestas is two numbered pieces (46 red, 47 blue), matched by number only; without this its name would be read as the blue 65 Cresta"
+ "not_same_note": "Crestas is two numbered pieces (46 red, 47 blue), matched by number only; without this its name would be read as the blue 65 Cresta",
+ "map_names": {
+  "Heimfahrtpiste Robinson": "1h Heimfahrtspiste Robinson",
+  "LAW Mittelstation - Tomeli Tal - Vetter": "LAW Mittelstation - Tomeli Tal",
+  "Obersässpiste": "7 Obersäss Piste",
+  "Pedra Grossa Abfahrt": "Pedra Grossa",
+  "Weltcup-Strecke Silvano Beltrametti": "24 Piste Silvano Beltrametti",
+  "Cumascheals blau": "67 Chumscheals blau",
+  "Verbindung Motta - Caracciolaweg": "20c - Verbindung Motta - Carigolaweg",
+  "Caracciola-Weg": "21b Carigolaweg",
+  "Herrenbächli - Hundschopf - Alpenblick": "2b Herrenbächli-Hundschopf",
+  "Traxloch-Kreuzung Hintere Hütte": "10a Traxloch-Hintere Hütte-Ried Tal",
+  "Leichte Maran Oberer Teil": "11 Leichte Maran",
+  "Älpliweg / Schluocht": "28a Schluocht",
+  "Carmenna Berg-Carmenna Mitte": "9 Carmenna Berg-Carmenna Mitte-Nervenhügel",
+  "Hintere Piste oberer Teil": "1 Hintere Piste",
+  "Strada Oberer Teil": "5a Strada",
+  "Originale": "60a Originale 60a",
+  "Originale Lavoz Abschnitt 1": "60a Originale 60a"
+ },
+ "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand"
 }

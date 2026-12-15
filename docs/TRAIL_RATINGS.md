@@ -33,6 +33,40 @@ When one map run covers an upper and a lower part with different official rating
 the official json names the whole run. Give the whole run the harder rating (see the note in `cannon-mountain.json`).
 Misspelled run names from OpenStreetMap are corrected with a `rename` entry in the resort config (see `saddleback.json`).
 
+## Numbered runs (resorts whose maps number their runs)
+
+Many Alpine trail maps print a number instead of a name, so reading the map gives nothing to match. In order:
+
+1. **The resort's own list first.** Most Austrian and Swiss resorts publish every piste with number, name and colour
+   in the data behind their interactive map: `python3 tools/official_ratings.py fetch intermaps <map> <id>` (find
+   `<map>` in the resort's map embed, or try `winter.intermaps.com/<name>/data?lang=de`; some redirect to a regional
+   host such as `zillertal.intermaps.com`). Swiss data names the colour ("Skipiste (rot)"; orange and yellow are ski
+   routes), Austrian data the difficulty (leicht blue, mittel red, schwer black). A name the resort gives to
+   several numbered pieces of different colours ("2a Schaidberg" black, "2b Schaidberg" blue) is matched by number
+   only; a number used for pieces of different colours is matched by name only. Both are written in the notes.
+2. **Then the names OpenStreetMap spells differently:** `official_ratings.py check <id>` and `map_read.py names
+   <id>` list them; each pair checked by hand goes under `"map_names": {"map name": "listed name"}` ("Penken
+   Tappenalm" for "14 Tappenalm", "Radentheiner Steif"). A map name that only looks like a listed run goes under
+   `not_same` with the reason (Arosa's red "Crestas" is not the blue "65 Cresta"; Hochkar's "Familienabfahrt" is two
+   pieces of different colours). Review every `[rating]` line of the check: a run made easier must be a clear match
+   (the same name, unique on both), never a loose one.
+3. **Then numbers by position, only when sure.** Where OpenStreetMap has no `ref`, a run can be tied to a number by
+   where it lies. `tools/position_match.py <id> <map>` pins the resort's drawn panorama (Intermaps `R.svg`, `L.svg`)
+   to the ground through the lifts, which are named on both, and lists the runs that lie on drawn pistes of one
+   colour with an agreeing name. Measured in December 2026, the drawings are too distorted for this to be sure:
+   median anchor error 87 m at Bad Kleinkirchheim, 180 m at Obertauern, 387 m at Mayrhofen, against the 60 m needed
+   where pieces share a slope (the Saalbach grid gave about 1 wrong in 5). The tool refuses to write matches when the
+   error is over 60 m; use it as a review list. A match confirmed by eye on the trail map (the run's start and end
+   lift and its order on the slope, with lifts as anchors) goes under `"ways": {"<osm way id>": ["2a"]}`;
+   `build_zones.py` treats it like an OpenStreetMap ref (the hardest number counts).
+4. **A match by number alone never makes a run easier** than OpenStreetMap rates it, whether the number came from
+   OpenStreetMap or from `ways`. Leave a run unmatched rather than guess.
+5. Apply with `tools/bulk/apply_official.py`; when only hidden unnamed pieces break the connection tests, keep the
+   piece with `"keep_ways": {"<osm way id>": "why"}` (`verify_exists.py`) instead of dropping the mountain.
+
+A resort where most numbers stay unmatched (Obertauern: 61 of 83 numbered pieces, OpenStreetMap names only the lift
+areas) is held rather than counted as checked.
+
 ## Reading a trail map
 
 How the trail-map route works: get the official map (curl, a web-fetch agent with its 10 MB limit, or the owner's

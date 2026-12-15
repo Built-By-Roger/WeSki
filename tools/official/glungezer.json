@@ -1,0 +1,34 @@
+{
+ "source": "Intermaps piste map data (winter.intermaps.com/glungezer/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
+ "fetched": "2026-12-15",
+ "scheme": "colour",
+ "runs": {
+  "1 Halsmarterabfahrt": 1,
+  "1a Familienabfahrt": 1,
+  "1b Trichterabfahrt": 2,
+  "2 FIS-Standardabfahrt": 2,
+  "3 Zum Tulfeinalmlift": 2,
+  "4 Tulfeinalm-Abfahrt": 2,
+  "4a Trainingsstrecke": 2,
+  "5 Schäferhüttenabfahrt": 2,
+  "6 Skiweg Schartenkogel": 2,
+  "7 Kanonenrohr und Verlängerung": 3
+ },
+ "blue_black": [],
+ "numbers": {
+  "1": 1,
+  "1a": 1,
+  "1b": 2,
+  "2": 2,
+  "3": 2,
+  "4": 2,
+  "4a": 2,
+  "5": 2,
+  "6": 2,
+  "7": 3
+ },
+ "map_names": {
+  "Kanonenrohr": "7 Kanonenrohr und Verlängerung"
+ },
+ "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand"
+}

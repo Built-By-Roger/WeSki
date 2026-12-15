@@ -19,7 +19,7 @@
 
   fetch    official_ratings.py fetch intermaps <map> <id>
            Every slope of an Intermaps piste map (winter.intermaps.com/<map>/data: number, name, colour), the
-           data behind many Alpine resorts' own interactive maps. Keeps same_as, not_runs, elsewhere and hide.
+           data behind many Alpine resorts' own interactive maps. Keeps same_as, not_runs, elsewhere, hide, map_names and not_same.
 
   check    official_ratings.py check <id>
            Compares public/data/<id>/resort.json with tools/official/<id>.json and lists every
@@ -122,9 +122,15 @@ def lookup(off):
     # blue "Humbug" on the front side): never rated from the list.
     apart = {key(n) for n in off.get("not_same", [])}
 
+    # "map_names": {map run name: listed name} for runs OpenStreetMap spells differently ("Penken Tappenalm" for
+    # "14 Tappenalm"), each checked by hand; the map run takes the listed run's rating.
+    alias = {key(m): o for m, o in off.get("map_names", {}).items()}
+
     def f(name):
         if key(name) in apart:
             return None
+        if key(name) in alias:
+            name = alias[key(name)]
         if key(name) in exact:
             return exact[key(name)]
         g = groups.get(loose(name))
@@ -187,6 +193,7 @@ def fetch_intermaps(imap, rid):
     for s in j.get("slopes", []):
         p = s["popup"]
         title = re.sub(r"\s*\*+\s*$", "", (p.get("title") or "").strip())
+        title = re.sub(r"^\d+[a-z]?\.\d+\s+", "", title)  # '9.1 Leckerplanabfahrt (unterer Teil)': a part, named
         c = intermaps_colour(p)
         num = (p.get("number") or "").strip().lower()
         m = re.match(r"^(\d+[a-z]?)(?:\s|$)", title.lower())
@@ -230,7 +237,7 @@ def fetch_intermaps(imap, rid):
     p = f"{HERE}/official/{rid}.json"
     if os.path.exists(p):
         old = json.load(open(p))
-        out.update({k: v for k, v in old.items() if k not in out or k in ("same_as", "not_runs", "elsewhere", "hide")})
+        out.update({k: v for k, v in old.items() if k not in out or k in ("same_as", "not_runs", "elsewhere", "hide", "map_names", "not_same")})
     json.dump(out, open(p, "w"), indent=1, ensure_ascii=False)
     open(p, "a").write("\n")
     print(f"{rid}: {len(runs)} runs, {len(numbers)} numbers; by number only: {len(num_only)}, by name only: "
@@ -297,6 +304,8 @@ def check(rid):
         if hit:
             seen.add(key(T["name"]))
             seen.add(loose(T["name"]))
+            if T["name"] in off.get("map_names", {}):
+                seen.add(key(off["map_names"][T["name"]]))
             n = number_of(T["name"], T.get("ref")) if off.get("numbers") and not find(T["name"]) else None
             for o in off["runs"] if n else ():     # matched by its number: the listed run of that number is on the map
                 if number_of(o) == n:

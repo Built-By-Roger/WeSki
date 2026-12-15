@@ -166,12 +166,17 @@ for T in R["trails"]:
     T.pop("ref", None)
     if official and official.get("numbers") and tags.get(T.get("osm"), {}).get("ref"):
         T["ref"] = tags[T["osm"]]["ref"]            # the run's number on the map, so the checker sees it too
+    # "ways": {osm way id: [piste numbers]}: runs matched to the resort's numbers by position, checked by hand
+    # (docs/TRAIL_RATINGS.md); the hardest of the numbers counts, like a ref
+    if official and str(T.get("osm")) in official.get("ways", {}):
+        nums = official["ways"][str(T["osm"])]
+        T["ref"] = max(nums, key=lambda n: (official_ratings.by_number(official, n) or (-1,))[0])
 if official:
     find = official_ratings.lookup(official)
     for T in R["trails"]:
         hit = find(T["name"]) if T["name"] else None
         if not hit:                                 # resorts that number their runs instead of naming them
-            hit = official_ratings.by_number(official, T["name"], tags.get(T.get("osm"), {}).get("ref"))
+            hit = official_ratings.by_number(official, T["name"], T.get("ref") or tags.get(T.get("osm"), {}).get("ref"))
             # A number in OpenStreetMap can be wrong, and a run matched only by number is not checked by name:
             # never let such a match make a run easier than the map rates it. Listed for a look by hand.
             if hit and official.get("scheme") == "colour" and official_ratings.COLOUR_LEVEL[hit[0]] < T["d"]:

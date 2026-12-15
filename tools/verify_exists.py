@@ -33,6 +33,9 @@ R = json.load(open(f"{out}/resort.json"))
 offp = os.path.join(HERE, "official", f"{rid}.json")
 O = json.load(open(offp)) if os.path.exists(offp) else {}
 CONFIRM, CONFIRM_LIFTS, HIDE = O.get("confirm", {}), O.get("confirm_lifts", {}), O.get("hide", {})
+# "keep_ways": {osm way id: why} keeps an unlisted, usually unnamed piece that is the only way onto a listed run
+# (hiding it broke a connection test); applied with the hand-made rules below.
+KEEP_WAYS = {str(k): v for k, v in O.get("keep_ways", {}).items()}
 # Map Studio (docs/MAP_STUDIO.md): an owner hides or shows one OpenStreetMap line by its way id, run or lift.
 # Applied last, so they win over every rule below.
 _cfgp = os.path.join(HERE, "resorts", f"{rid}.json")
@@ -136,7 +139,8 @@ shown_lifts = [l for l in L if not l.get("hide")]
 anchors = [(q, None) for q in LP] + [(pts(l), "lift") for l in shown_lifts]
 
 # 3. unlisted runs: keep the groups that link listed terrain at two or more places
-un = [] if NO_LIST else [t for t in T if not t.get("hide") and not (t.get("ok") or t["name"] in CONFIRM)]
+un = [] if NO_LIST else [t for t in T if not t.get("hide") and not (t.get("ok") or t["name"] in CONFIRM)
+                         and str(t.get("osm")) not in KEEP_WAYS]
 ends = {id(t): (pts(t)[0], pts(t)[-1]) for t in un}
 par = {id(t): id(t) for t in un}
 def find(x):
