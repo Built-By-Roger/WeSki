@@ -16,6 +16,7 @@ lift-list check, the directions check to every lift top, place names..."). The r
 | Breckenridge | 2026-12-15, tests pass; aerial check still to do; map not yet live | Freeway park kept, two restaurant names spelled right, lift buildings dropped as places |
 | Park City | 2026-12-15, tests pass | map unchanged; mountain card brought up to date |
 | Palisades Tahoe | 2026-12-15, tests pass; map not yet live | 20 lift-building and staff-only places dropped; no run changed (35 feed-only runs stay untraced, aerial check still to do) |
+| Mammoth Mountain | 2026-12-15, tests pass; map not yet live | Hemlock Bowl no longer climbs; one lift building dropped as a place (aerial check still to do) |
 
 ## How the order was chosen
 
