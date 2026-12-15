@@ -2473,10 +2473,10 @@
   "baseLon": -111.36752,
   "top": 3401,
   "base": 2077,
-  "trails": 340,
-  "lifts": 43,
+  "trails": 331,
+  "lifts": 40,
   "zones": false,
-  "bytes": 3528582,
+  "bytes": 3454062,
   "checked": true,
   "ext": [
    8840,
