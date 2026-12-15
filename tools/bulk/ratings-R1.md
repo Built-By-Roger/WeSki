@@ -98,6 +98,7 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | sogn-skisenter | 16275 | 1 rated; 8 read easier than map, left unrated |
 | sotwiny-arena | 50026 | 5 read, no change |
 | annaboda-storstenshojde | 15815 | 9 read, no change |
+| lackenhof-otscher | 32081 | 8 read, no change |
 | stoten-i-salen | 46845 | live (colour scheme, names matched the map text): 4 harder; Solvägen read easier, kept |
 | les-sybelles | 49820 | live (colour scheme): 2 harder; Combe du Coin, Coq, Techette, Vachers read easier, kept |
 | serfaus-fiss-ladis | 47888 | live (colour scheme): 25 harder (mostly ski routes); 5 read easier, kept; 8 unnamed segments hidden |
@@ -105,6 +106,8 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | pomerelle-mountain, snowy-range, horseshoe-valley, diamond-peak, pine-creek, willamette-pass, white-pine, whitecap-mountain, blacktail-mountain, sky-tavern, showdown, mont-ripley, boreal-mountain, mt-baldy, blue-knob | see official json | live: 13 runs harder; runs read easier kept |
 
 Held:
+(2026-12-15) vallasen-hallandsas, brusson, les-pleiades, nax-mont-noble (no run names or touring map), goulier-neige (low-resolution panorama), hiihtokeskus-himosvuori (no colour coding).
+
 - patscherkofel (numbered pistes), passo-stelvio-stilfserjoch and sveitsin-hiihtokeskus (tiny maps): not applied.
 - grusch-danusa (no legend, colours by convention only), macugnaga-belvedere (lettered markers, no names), niederau-wildschonau (same lines-only map as juwel), las-araucarias, los-puquios, little-hill, niederalpl (other scheme, tiny or no names): not applied.
 - vassfjellet-skisenter, glungezer (numbered pistes, no name list), verena-2000, betelberg (shares the Adelboden-Lenk map), badger-pass and divisadero (other scheme): not applied.
