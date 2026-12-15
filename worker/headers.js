@@ -36,6 +36,8 @@ export const CSP = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
+  // what it blocks is counted by the Worker, directive and host only (worker/cspreports.js), and listed in the daily email
+  'report-uri /api/csp-report',
 ].join('; ');
 
 /** Headers for every page and file of the app (lower-case names). */

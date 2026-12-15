@@ -13,6 +13,7 @@ import { flush } from './usage.js';
 import { addFeedbackCounts, FEEDBACK_PER_NETWORK_PER_DAY } from './calibration.js';
 import { CONFIDENCE, scoreProblems } from './confidence.js';
 import { addClientError, clientErrorsOn, NOTES_PER_NETWORK_PER_DAY, NEW_KINDS_PER_NETWORK_PER_DAY } from './clienterrors.js';
+import { addCspReport, cspReportsOn, REPORTS_PER_NETWORK_PER_DAY } from './cspreports.js';
 import { loadMap } from './digest.js';
 import { inR2 } from './maps.js';
 
@@ -617,6 +618,17 @@ export class ResortLog extends DurableObject {
   }
 
   clientErrors(dayText) { return clientErrorsOn(this.sql, dayText); }
+
+  // ---- security policy reports (#323), on the same object (worker/cspreports.js)
+  cspReport(reports, ipKey, now = Date.now()) {
+    for (const r of reports) {
+      if (!this.allow('csp:' + ipKey, REPORTS_PER_NETWORK_PER_DAY, 86400e3)) return { error: 'too_many' };
+      addCspReport(this.sql, r, now);
+    }
+    return { ok: true };
+  }
+
+  cspReports(dayText) { return cspReportsOn(this.sql, dayText); }
 
   /** "How was it?" answers as counts per local date. No identity is stored; the network key only feeds the rate limit. */
   addFeedback(f, ipKey) {

@@ -28,9 +28,21 @@ connection, because older iPhone Safari did not count that as the app itself. Wo
 pin map's library starts its workers that way). Frames: the app's own pages and Paddle's checkout.
 
 **Adding an outside host** (a new map source, a new payment page): add it to `worker/headers.js`, copy the line into
-`public/_headers`, and run `npx vitest run tests/headers.test.js` and `node tests/smoke/csp.mjs`. The first one reads the
-code and styles in `src/`, `index.html` and `studio/index.html` and fails on an outside host the policy does not name.
-Comments and links people tap do not count. It is a plain text search: an address put together from pieces is not seen.
+`public/_headers`, and run `npx vitest run tests/headers.test.js` and `node tests/smoke/csp.mjs`. A host only the Worker
+asks (from Cloudflare, where the browser's policy does not apply) or only linked to goes into `tests/csp-not-loaded.json`
+with its reason instead.
+
+## What stops a change from breaking a feature (#323)
+
+Three guards, each for a different way a host can go missing:
+
+| Guard | Catches | Cannot catch |
+| --- | --- | --- |
+| `tests/headers.test.js` (in `npm test`) | A new outside address in `src/`, `worker/`, `public/`, `index.html` or `studio/index.html` that is neither in the policy nor in `tests/csp-not-loaded.json`; an entry there that is gone from the code or is in the policy. | It is a plain text search: an address put together from pieces, or one an outside script loads by itself (Paddle's own files), is not seen. Comments and links people tap do not count. |
+| `tests/smoke/server.mjs` and `tests/smoke/csp.mjs` (in `npm run smoke`, the required "Checks" job `smoke-test`) | Anything the enforced policy blocks while the app runs in headless Chrome: start screen, globe, Jay Peak's 3D map and its worker, the weather sheet and its radar, a group with two people (the WebSocket), the pass screen opening Paddle's checkout script, the legal viewer, the Forecast pin map, the legal, About and Studio pages. `server.mjs` runs the real Worker with the live headers from `public/_headers`, and fails if a page comes without the policy. | Outside servers cannot be reached in that run, so what Paddle's script, or any outside script, would load next is not seen. Screens not opened there. Safari and phones. |
+| Reports from browsers (`report-uri /api/csp-report`, `worker/cspreports.js`), listed in the daily email ("Blocked by the security policy yesterday") | Anything blocked on a real visitor's page, including a third party changing its addresses without notice (Paddle moving its checkout to a new host). Seen within a day. | Only after the fact: until the fix is released, that feature stays broken for everyone. Browser add-ons also cause a few reports (their own files are left out; what they inject into the page is not). The phone apps send none (the headers do not reach them). |
+
+`node tools/preview/csp_site.mjs` (below) adds a hand check of the test site, where outside servers answer.
 
 **A new address for the app itself** (`routes` in `wrangler.assets.jsonc`): add it with `wss://` to `LIVE_SOCKETS` in
 `worker/headers.js` and to `public/_headers`; the same test checks this.
@@ -96,8 +108,7 @@ real service worker run) and try a real checkout with the console open. To go ba
 The iPhone and Android apps load the app from files inside the app (`capacitor://localhost`, `https://localhost`), not
 from the website, so these headers do not reach them. The sign-in pages the Worker makes are the same everywhere.
 
-Two Android settings from the same review: the build switches off Android's backups of the app's data
-(`android:allowBackup="false"` and backup rules that leave everything out, `ios-beta/configure_android.py`), so saved days
-and the signed-in email are not copied to Google's backups. `useLegacyBridge` in `ios-beta/capacitor.config.json` stays:
-the background location plugin needs it, or location updates stop after five minutes in the background (the plugin's
-README, "Android").
+Backups (owner, 2026-12-15): the apps' data is in the phone's own backup and moves to a new phone, except the sign-in
+(`docs/PRIVACY_DATA.md`, "Phone backups"; `ios-beta/configure_android.py`, `ios-beta/configure.py`). `useLegacyBridge`
+in `ios-beta/capacitor.config.json` stays: the background location plugin needs it, or location updates stop after five
+minutes in the background (the plugin's README, "Android").
