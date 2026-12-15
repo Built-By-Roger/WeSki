@@ -58,6 +58,19 @@ resort's map name is in its website's map embed.
 Other resorts of the same owner may work the same way: try `official_ratings.py fetch mtnpowder <resortId> <id>` with
 nearby ids before reading a map by hand.
 
+## Where ratings come from (owner's decision, 2026-12-15)
+
+The resort owns the mountain and sets its own trail ratings, so the resort's own published rating wins whenever accurate,
+relevant and recent data can be found. Sources, in order of preference for efficiency:
+
+1. A typed list or table from the resort: its website run list, a piste bulletin such as Lumiplan, or the data behind its
+   own interactive piste map (for example `winter.intermaps.com/<resort>`).
+2. The resort's interactive map, read by eye.
+3. The resort's printed or photographed trail map.
+
+Any place that shows the resort's own verified ratings is acceptable. Where a reading is unclear, never make a run easier.
+`tools/bulk/intermaps_ratings.py` (on branch `claude/ratings-switzerland-2`) reads the interactive-map data.
+
 ## Where the first 60 mountains' ratings came from (2026-11-21)
 
 Every later mountain's source is named in its `tools/official/<id>.json` and in `docs/MOUNTAIN_CHECKLIST.md`.

@@ -4,6 +4,10 @@
 then. Some of it has been replaced since. For what holds now read `CLAUDE.md` and the document for the job.
 Newest first. Day-to-day changes are in the git history and the merged pull requests.
 
+## 2026-12-15: resort ratings come first
+
+Owner decision: the resort sets its own trail ratings, so its published list, interactive piste map or trail map is the source, in that order of efficiency ("Where ratings come from" in `docs/TRAIL_RATINGS.md`).
+
 ## 2026-12-13: a release goes live, not a merge (#433)
 
 Until then every merge to `main` also updated the live site and uploaded an iPhone build to TestFlight. `CLAUDE.md` was split
