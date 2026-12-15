@@ -21,6 +21,7 @@ lift-list check, the directions check to every lift top, place names..."). The r
 | Killington | 2026-12-15, tests pass; map not yet live | one maintenance building dropped as a place; map otherwise unchanged (aerial check still to do) |
 | Steamboat | 2026-12-15, tests pass; map not yet live | numbered townhome buildings dropped as places; map otherwise unchanged (aerial check still to do) |
 | Winter Park | 2026-12-15, tests pass; map not yet live | Cirque Sled explained, Admin Building dropped; some lines re-drawn from OpenStreetMap (aerial check still to do) |
+| Beaver Creek (Arrowhead Mountain) | 2026-12-15, tests pass; map not yet live | Anderson Alley and Lamplighter no longer climb; 13 numbered building or sign places dropped; no run, lift or rating changed (aerial check still to do) |
 
 ## How the order was chosen
 
