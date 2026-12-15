@@ -58,7 +58,8 @@ async function curl(args, tries = 4) {
       const out = args.indexOf('-o');
       let saved = '';
       if (out >= 0) try { saved = readFileSync(args[out + 1], 'utf8').slice(0, 2000); } catch { /* no file */ }
-      const limited = RATE_LIMITED.test(`${e.stdout || ''} ${e.message || ''} ${saved}`);
+      // a 429 can come with an empty body: curl then only says exit code 22 (HTTP error) with nothing written
+      const limited = RATE_LIMITED.test(`${e.stdout || ''} ${e.message || ''} ${saved}`) || (e.code === 22 && !e.stdout && !saved.trim());
       if (k >= (limited ? Math.max(tries, 10) : tries)) throw new Error(`curl ${args.at(-1)}: ${e.stdout || saved || e.message}`.slice(0, 400), { cause: e });
       // rate limit: 20 s, 40 s, 60 s ... about 15 minutes in all (with jitter, so parallel downloads do not all retry together)
       await new Promise((r) => setTimeout(r, limited ? 20000 * k + Math.random() * 10000 : 3000 * k));
