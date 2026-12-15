@@ -1,0 +1,54 @@
+{
+ "id": "czarna-gora",
+ "name": "Czarna Góra",
+ "region": "dolnoslaskie, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "way/1587326310",
+ "include_ways": [
+  40550384,
+  80668378,
+  80670172,
+  82549099,
+  102619432,
+  102619439,
+  102619448,
+  102619450,
+  477257412,
+  613920505,
+  1022907911,
+  1022907912,
+  1022907913
+ ],
+ "osm_bbox": [
+  16.8025,
+  50.2417,
+  16.8326,
+  50.2628
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "273f3261dc22cd9b0265d9b3dd3bfa8f6ee6a845",
+  "cc": "PL",
+  "runs": 20,
+  "lifts": 13,
+  "rated": 1.0,
+  "skimap": "1866",
+  "web": "https://czarnagora.pl/"
+ },
+ "area_name": "Czarna Góra Resort",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Proca"
+ ],
+ "isolated_notes": {
+  "Proca": "rule: not joined to the rest of the lifts on the map"
+ }
+}

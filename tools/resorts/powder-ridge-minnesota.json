@@ -1,0 +1,38 @@
+{
+ "id": "powder-ridge-minnesota",
+ "name": "Powder Ridge",
+ "region": "Minnesota, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/859046254",
+ "include_ways": [
+  149840577,
+  149840578,
+  149840579,
+  256877116,
+  256877117,
+  256877118
+ ],
+ "osm_bbox": [
+  -94.3158,
+  45.3389,
+  -94.3,
+  45.3492
+ ],
+ "openskimap": {
+  "id": "9bc8daa5cc36d1e4282e4c2a5d037456d2cef475",
+  "cc": "US",
+  "runs": 13,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "385",
+  "web": "https://powderridge.com/"
+ },
+ "area_name": "Powder Ridge",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

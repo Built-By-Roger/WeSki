@@ -1,0 +1,43 @@
+{
+ "id": "riesneralm-donnersbachwald",
+ "name": "Riesneralm - Donnersbachwald",
+ "region": "Styria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/321514417",
+ "include_ways": [
+  51103776,
+  51103777,
+  100071732,
+  152057909,
+  152057914,
+  336971367,
+  336971368,
+  1561662296
+ ],
+ "osm_bbox": [
+  14.0848,
+  47.3619,
+  14.1268,
+  47.3895
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ee070941610cfcdbc6adb124393336ff279be690",
+  "cc": "AT",
+  "runs": 45,
+  "lifts": 8,
+  "rated": 0.956,
+  "skimap": "12769",
+  "web": "https://www.riesneralm.at/"
+ },
+ "area_name": "Riesneralm - Donnersbachwald",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

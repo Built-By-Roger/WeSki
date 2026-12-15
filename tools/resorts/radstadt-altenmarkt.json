@@ -1,0 +1,40 @@
+{
+ "id": "radstadt-altenmarkt",
+ "name": "Radstadt - Altenmarkt",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/3165864",
+ "include_ways": [
+  41046711,
+  41046712,
+  41046713,
+  52329360,
+  187376155,
+  449544275,
+  456994234
+ ],
+ "osm_bbox": [
+  13.423,
+  47.3495,
+  13.4713,
+  47.3752
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "6d993fe595f830217b5c7abac769ea432a6cc300",
+  "cc": "AT",
+  "runs": 18,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "610",
+  "web": "https://www.altenmarkt-zauchensee.at/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "hickory-hills",
+ "name": "Hickory Hills",
+ "region": "Michigan, USA",
+ "tz": "America/Detroit",
+ "auto": true,
+ "include_ways": [
+  127370977,
+  127370978,
+  127370981,
+  127370984,
+  127372180,
+  675562412,
+  675562414
+ ],
+ "osm_bbox": [
+  -85.6716,
+  44.7645,
+  -85.657,
+  44.7731
+ ],
+ "openskimap": {
+  "id": "87e2fec69de39589c547ea307bdbadfd188a5fcc",
+  "cc": "US",
+  "runs": 12,
+  "lifts": 7,
+  "rated": 0.5,
+  "skimap": "398",
+  "web": "https://www.traversecitymi.gov/government/city-departments/hickory-hills/hickory-hills.html"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "hold": "59% of the run length has no rating in OpenStreetMap"
+}

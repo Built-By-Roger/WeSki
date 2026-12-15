@@ -1,0 +1,52 @@
+{
+ "id": "szczyrk-mountain",
+ "name": "Szczyrk Mountain",
+ "region": "Silesian Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "way/329356369",
+ "include_ways": [
+  31912956,
+  135420825,
+  150492090,
+  333498168,
+  333498170,
+  626912080,
+  657912057,
+  1575926414,
+  1575941029,
+  1575941030,
+  1575993475
+ ],
+ "osm_bbox": [
+  18.9604,
+  49.6677,
+  19.0348,
+  49.6999
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "542b6410fa9c7dabb463c928c8a8f6b1b2087c9b",
+  "cc": "PL",
+  "runs": 22,
+  "lifts": 11,
+  "rated": 0.955,
+  "skimap": "1861",
+  "web": "https://www.szczyrkowski.pl/"
+ },
+ "area_name": "Szczyrk Mountain Resort",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Snowtubing"
+ ],
+ "isolated_notes": {
+  "Snowtubing": "rule: tubing or sledding lift"
+ }
+}

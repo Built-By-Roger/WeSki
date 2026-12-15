@@ -1,0 +1,35 @@
+{
+ "id": "arctic-valley",
+ "name": "Arctic Valley",
+ "region": "Alaska, USA",
+ "tz": "America/Anchorage",
+ "auto": true,
+ "area_osm": "relation/10517367",
+ "include_ways": [
+  257385601,
+  257385602,
+  257385603
+ ],
+ "osm_bbox": [
+  -149.5521,
+  61.2359,
+  -149.4909,
+  61.2641
+ ],
+ "openskimap": {
+  "id": "28f11df51cf3800a3fe86da47247893af7283859",
+  "cc": "US",
+  "runs": 21,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "555",
+  "web": "https://arcticvalley.org/"
+ },
+ "area_name": "Arctic Valley Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (10 m national model 100%)",
+ "terrain_res": 10,
+ "terrain_shares": {
+  "10m": 100.0
+ }
+}

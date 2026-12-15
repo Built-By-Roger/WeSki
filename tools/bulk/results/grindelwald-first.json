@@ -1,0 +1,27 @@
+{
+ "id": "grindelwald-first",
+ "reachable": [
+  54,
+  54
+ ],
+ "auto_joins": 3,
+ "rule_joins": [
+  "Pfingsteggbahn (bottom) ski 112 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/3412583 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [8.0379, 46.6223, 8.0855, 46.6772] to [8.0281, 46.6103, 8.1005, 46.6817]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Pfingsteggbahn, Surface lift"
+ ],
+ "seconds": 254,
+ "failed": null,
+ "built": "2026-12-13"
+}

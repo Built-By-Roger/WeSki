@@ -1,0 +1,39 @@
+{
+ "id": "center-stara-planina",
+ "name": "Ski Center Stara planina",
+ "region": "Pirotski upravni okrug, RS",
+ "tz": "Europe/Belgrade",
+ "auto": true,
+ "area_osm": "relation/10374103",
+ "include_ways": [
+  520844788,
+  520844859,
+  564840529,
+  564840530,
+  565023952,
+  1351616193
+ ],
+ "osm_bbox": [
+  22.58,
+  43.3581,
+  22.6275,
+  43.3843
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "004cfeaad6d9556d2da48cc7871ebd68b9029eba",
+  "cc": "RS",
+  "runs": 17,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1059",
+  "web": "https://www.skijalistasrbije.rs/en/lifts-and-slopes-stara-planina"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

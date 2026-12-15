@@ -1,0 +1,68 @@
+{
+ "id": "stoos",
+ "name": "Stoos",
+ "region": "Schwyz, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/5998395",
+ "include_ways": [
+  4766408,
+  4766409,
+  4766410,
+  48368944,
+  48368945,
+  246276363,
+  246279165,
+  399308519,
+  399308532,
+  399308533,
+  1484324385,
+  1484324386,
+  1484324387
+ ],
+ "osm_bbox": [
+  8.6266,
+  46.9495,
+  8.6921,
+  46.9974
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "bc0ee62d23f20f8e6f30661302cd2a2d3ee2a897",
+  "cc": "CH",
+  "runs": 31,
+  "lifts": 13,
+  "rated": 1.0,
+  "skimap": "3790",
+  "web": "http://www.morschach-stoos.ch"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Luftseilbahn Morschach-Stoos"
+ ],
+ "extra_lifts": [
+  {
+   "name": "Stoosbahn Schwyz-Stoos",
+   "kind": "funicular",
+   "both": true,
+   "pts": [
+    [
+     8.6733895,
+     46.9912364
+    ],
+    [
+     8.6677865,
+     46.9782216
+    ]
+   ],
+   "rail": true
+  }
+ ],
+ "lifts_note": "OpenSkiMap counts the Stoosbahn funicular (Schwyz-Stoos) as 18 separate ways and an abandoned t-bar; the map has the funicular once (extra_lifts) and no abandoned lift, so 13 lifts"
+}

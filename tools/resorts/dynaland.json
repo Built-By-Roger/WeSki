@@ -1,0 +1,40 @@
+{
+ "id": "dynaland",
+ "name": "ダイナランドスキー場, Dynaland",
+ "region": "Gifu Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1458947806",
+ "include_ways": [
+  365228906,
+  365228909,
+  365228910,
+  365228911,
+  365228915
+ ],
+ "osm_bbox": [
+  136.8499,
+  35.9832,
+  136.8749,
+  35.9993
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "37743c0eb90f720f91c5b52ca96a60ad4e6fa4f0",
+  "cc": "JP",
+  "runs": 20,
+  "lifts": 5,
+  "rated": 0.9,
+  "skimap": "1713",
+  "web": "https://www.takasu.gr.jp/"
+ },
+ "area_name": "ダイナランドスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

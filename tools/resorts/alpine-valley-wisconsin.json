@@ -1,0 +1,47 @@
+{
+ "id": "alpine-valley-wisconsin",
+ "name": "Alpine Valley",
+ "region": "Wisconsin, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/758644690",
+ "include_ways": [
+  256884216,
+  256884217,
+  256884218,
+  256884219,
+  256884220,
+  256884224,
+  256884225,
+  867162849,
+  867162850,
+  867162851,
+  867162858,
+  1340652560,
+  1455213804,
+  1455213805,
+  1455213806
+ ],
+ "osm_bbox": [
+  -88.4369,
+  42.7248,
+  -88.4168,
+  42.7395
+ ],
+ "openskimap": {
+  "id": "f6b70ac24c71686f5a587f132927dade51a21eb5",
+  "cc": "US",
+  "runs": 23,
+  "lifts": 15,
+  "rated": 1.0,
+  "skimap": "169",
+  "web": "https://www.alpinevalleyresort.com/"
+ },
+ "area_name": "Alpine Valley Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "seli",
+ "name": "Seli",
+ "region": "Central Macedonia, GR",
+ "tz": "Europe/Athens",
+ "auto": true,
+ "area_osm": "relation/3919332",
+ "include_ways": [
+  148326463,
+  148326480,
+  148326483,
+  148326484,
+  148326487,
+  575826877,
+  575826878,
+  575826879,
+  1016437327,
+  1016437328
+ ],
+ "osm_bbox": [
+  21.9895,
+  40.5132,
+  22.0234,
+  40.5504
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "10910febf541a61995670d5fad5890d7aad48b14",
+  "cc": "GR",
+  "runs": 16,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "2102",
+  "web": "https://seli-ski.gr/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

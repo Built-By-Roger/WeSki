@@ -1,0 +1,50 @@
+{
+ "id": "areal-kycerka",
+ "name": "Ski areál Kyčerka",
+ "region": "Zlín, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/13982938",
+ "include_ways": [
+  52170876,
+  52170887,
+  52170888,
+  52170889,
+  52170890,
+  52170900,
+  104946367,
+  462295021,
+  462295023
+ ],
+ "osm_bbox": [
+  18.2812,
+  49.346,
+  18.2976,
+  49.3585
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "24de113d30028bd1e5384c51a08d9bf7bdb376c8",
+  "cc": "CZ",
+  "runs": 10,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "14142",
+  "web": "https://www.resortkycerka.cz/ski-areal-kycerka/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Funpark",
+  "Kyčerka"
+ ],
+ "isolated_notes": {
+  "Funpark": "rule: not joined to the rest of the lifts on the map",
+  "Kyčerka": "rule: not joined to the rest of the lifts on the map"
+ }
+}

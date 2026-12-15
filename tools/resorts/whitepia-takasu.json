@@ -1,0 +1,40 @@
+{
+ "id": "whitepia-takasu",
+ "name": "ホワイトピアたかす, WhitePIA Takasu",
+ "region": "Gifu Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1221232599",
+ "include_ways": [
+  452719468,
+  452719469,
+  452719471,
+  452719472
+ ],
+ "osm_bbox": [
+  136.9271,
+  35.9447,
+  136.9516,
+  35.9585
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "ad3bc44d99f395ecf777763169d4926de3e0b76e",
+  "cc": "JP",
+  "runs": 20,
+  "lifts": 4,
+  "rated": 0.8,
+  "skimap": "1715",
+  "web": "https://www.whitepia.jp/"
+ },
+ "area_name": "ホワイトピアたかす",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "29% of the run length has no rating in OpenStreetMap"
+}

@@ -1,0 +1,83 @@
+{
+ "id": "parsenn",
+ "name": "Parsenn",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/5974629",
+ "include_ways": [
+  20011871,
+  20011872,
+  20011874,
+  20011876,
+  20011877,
+  20011878,
+  26178712,
+  27332718,
+  29256538,
+  29258922,
+  29258980,
+  29260988,
+  30283374,
+  30718127,
+  30718135,
+  37011370,
+  37011371,
+  51510598,
+  51686937,
+  117012116,
+  117012117,
+  255945092,
+  255945098,
+  255945121,
+  255948392,
+  255948393,
+  255948395,
+  255948399,
+  397690971,
+  397690975,
+  397690976,
+  518567850,
+  664905305,
+  664905306,
+  854901845,
+  854901848,
+  960761681,
+  960761682,
+  1446425306
+ ],
+ "osm_bbox": [
+  9.7629,
+  46.8013,
+  9.8954,
+  46.9202
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "403c8d67ddd348bfa3f7d02c6c21163479964926",
+  "cc": "CH",
+  "runs": 103,
+  "lifts": 39,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Mottalift",
+  "Parsennmäder",
+  "Wakeboard-Lift Davos"
+ ],
+ "isolated_notes": {
+  "Mottalift": "rule: not joined to the rest of the lifts on the map",
+  "Parsennmäder": "rule: not joined to the rest of the lifts on the map",
+  "Wakeboard-Lift Davos": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts 20 of OpenSkiMap's 39; only 19 of the 39 lifts OpenSkiMap assigns are on the map; 13 dead-end runs; lifts not joined to the rest of the map (isolated by rule): "
+}

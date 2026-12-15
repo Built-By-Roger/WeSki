@@ -1,0 +1,50 @@
+{
+ "source": "Antelope Butte trail map (skimap.org map 45575, the resort's own map)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Ashley's Alley": 1,
+  "Big Horn Trail": 2,
+  "Buckhorn Roll": 2,
+  "Cowboy Cannon": 2,
+  "Crazy Bones": 2,
+  "E1": 3,
+  "E2": 3,
+  "E3": 3,
+  "E4": 3,
+  "E5": 3,
+  "E6": 3,
+  "Entabeni": 0,
+  "Fast Eddie": 2,
+  "Gardner's Glory": 2,
+  "Happy Trails": 0,
+  "Heavens Door": 2,
+  "Ho Ha Ha": 0,
+  "Hot Dog": 2,
+  "J9": 2,
+  "Last Tango": 1,
+  "No Wahala": 1,
+  "Papa's Paradise": 2,
+  "Pilunge": 2,
+  "Reimer's Run": 2,
+  "Sadie's Way": 0,
+  "Scott's Bluff": 2,
+  "Shassetz Chute": 2,
+  "Shiney's Slope": 1,
+  "Speed Goat": 2,
+  "Suz' Moose": 1,
+  "W1": 3,
+  "W2": 3,
+  "W3": 3,
+  "W4": 3,
+  "W5": 3
+ },
+ "blue_black": [],
+ "not_runs": {
+  "W-Zero": "terrain park"
+ },
+ "lifts": [
+  "Park Lift",
+  "Pole'R Express Carpet Lift",
+  "Summit Lift"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "white-pine",
+ "name": "White Pine",
+ "region": "Wyoming, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "relation/5277176",
+ "include_ways": [
+  257373072,
+  257373073,
+  257373074
+ ],
+ "osm_bbox": [
+  -109.7616,
+  42.9651,
+  -109.7431,
+  42.98
+ ],
+ "openskimap": {
+  "id": "09b32bd37bdd1181ae2e1b4b9460352b593d798c",
+  "cc": "US",
+  "runs": 29,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "148",
+  "web": "https://www.whitepineresort.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

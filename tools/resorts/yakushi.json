@@ -1,0 +1,37 @@
+{
+ "id": "yakushi",
+ "name": "薬師スキー場, Yakushi",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201568241",
+ "include_ways": [
+  627200298
+ ],
+ "osm_bbox": [
+  138.9886,
+  37.2285,
+  138.9984,
+  37.2379
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "32a284e2866603025843037d5cabbcb7e52cb196",
+  "cc": "JP",
+  "runs": 5,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": "1544",
+  "web": "http://www.yu-park.com/"
+ },
+ "area_name": "薬師スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

@@ -1,0 +1,33 @@
+{
+ "id": "royal-mountain",
+ "name": "Royal Mountain",
+ "region": "New York, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "include_ways": [
+  256603579,
+  256603580,
+  256603581,
+  1496361443
+ ],
+ "osm_bbox": [
+  -74.5135,
+  43.0778,
+  -74.4984,
+  43.087
+ ],
+ "openskimap": {
+  "id": "7febf8c5794cbcb07b3ae029566c5d265eb6e1b9",
+  "cc": "US",
+  "runs": 15,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "291",
+  "web": "https://www.royalmountain.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

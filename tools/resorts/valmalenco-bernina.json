@@ -1,0 +1,55 @@
+{
+ "id": "valmalenco-bernina",
+ "name": "Valmalenco Bernina",
+ "region": "Sondrio, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/5563712",
+ "include_ways": [
+  245258987,
+  245258990,
+  245258993,
+  245258996,
+  245258998,
+  263475150,
+  266862822,
+  322930298,
+  892269866,
+  1244897667
+ ],
+ "osm_bbox": [
+  9.8371,
+  46.2707,
+  9.9033,
+  46.311
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "dbc0bc60b1e30a0037ee606b5cc5841e4239d35c",
+  "cc": "IT",
+  "runs": 49,
+  "lifts": 10,
+  "rated": 0.959,
+  "skimap": "4216",
+  "web": "https://www.sondrioevalmalenco.it/"
+ },
+ "area_name": "Valmalenco Bernina",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Snow Eagle"
+ ],
+ "isolated_lifts": [
+  "Bocchel del Torno"
+ ],
+ "isolated_notes": {
+  "Bocchel del Torno": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "6 runs drawn twice; 47% of the run length has no rating in OpenStreetMap; lifts not joined to the rest of the map (isolated by rule): Bocchel del Torno"
+}

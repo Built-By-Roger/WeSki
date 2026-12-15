@@ -1,0 +1,36 @@
+{
+ "id": "lagunillas",
+ "name": "Lagunillas",
+ "region": "Metropolitana, Chile",
+ "tz": "America/Santiago",
+ "auto": true,
+ "include_ways": [
+  258979679,
+  258979681,
+  258979882
+ ],
+ "osm_bbox": [
+  -70.3004,
+  -33.6239,
+  -70.2609,
+  -33.5918
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ac4dbd3317a009d61b2358fba6dc61ee6db6042c",
+  "cc": "CL",
+  "runs": 10,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1142",
+  "web": "https://www.skilagunillas.cl/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 9 of 14 run pieces reachable from a lift; 2 runs no lift reaches"
+}

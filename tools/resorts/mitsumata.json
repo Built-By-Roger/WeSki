@@ -1,0 +1,49 @@
+{
+ "id": "mitsumata",
+ "name": "みつまたエリア, Mitsumata Area",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/682257431",
+ "include_ways": [
+  92592820,
+  92592823,
+  92592847,
+  92592851,
+  92592855
+ ],
+ "osm_bbox": [
+  138.7507,
+  36.8837,
+  138.7784,
+  36.9013
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "7d458cc0942ef5cacbbfd10ad78043dc40258452",
+  "cc": "JP",
+  "runs": 8,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "みつまたエリア",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "mitsumata ropeway",
+  "みつまた第2高速リフト"
+ ],
+ "isolated_notes": {
+  "mitsumata ropeway": "rule: not joined to the rest of the lifts on the map",
+  "みつまた第2高速リフト": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 dead-end runs; lifts not joined to the rest of the map (isolated by rule): mitsumata ropeway, みつまた第2高速リフト"
+}

@@ -1,0 +1,48 @@
+{
+ "id": "reiteralm",
+ "name": "Reiteralm",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/341898617",
+ "include_ways": [
+  37600517,
+  37600588,
+  37600620,
+  37600634,
+  37600719,
+  38537124,
+  38537151,
+  90590135,
+  91254453,
+  91254456,
+  196987618,
+  310143457,
+  777171482
+ ],
+ "osm_bbox": [
+  13.5818,
+  47.3526,
+  13.6184,
+  47.3927
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "5f7de23fab06265e451f0b12f9336071f2f5fbec",
+  "cc": "AT",
+  "runs": 54,
+  "lifts": 13,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.reiteralm.at/"
+ },
+ "area_name": "Reiteralm",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

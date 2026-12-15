@@ -1,0 +1,64 @@
+{
+ "id": "janske-lazne-cerna-hora",
+ "name": "Janské Lázně - Černá hora",
+ "region": "Hradec Králové, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/17566465",
+ "include_ways": [
+  22932689,
+  32612289,
+  99006708,
+  199261986,
+  199261987,
+  326237658,
+  326237659,
+  326237660,
+  326571420,
+  326571425,
+  326571428,
+  377008004,
+  382701062,
+  476069399,
+  1116321301,
+  1116321303,
+  1280339937
+ ],
+ "osm_bbox": [
+  15.7298,
+  50.6287,
+  15.792,
+  50.6734
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "29f3c8064a8a521656127c68e52b3b7ec31e5f9a",
+  "cc": "CZ",
+  "runs": 39,
+  "lifts": 17,
+  "rated": 1.0,
+  "skimap": "14163",
+  "web": "https://skiresort.cz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Kolínská bouda",
+  "Lučiny",
+  "Sport 1",
+  "Sport 2",
+  "Černá bouda"
+ ],
+ "isolated_notes": {
+  "Kolínská bouda": "rule: not joined to the rest of the lifts on the map",
+  "Lučiny": "rule: not joined to the rest of the lifts on the map",
+  "Sport 1": "rule: not joined to the rest of the lifts on the map",
+  "Sport 2": "rule: not joined to the rest of the lifts on the map",
+  "Černá bouda": "rule: not joined to the rest of the lifts on the map"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "id": "yuzawa-nakazato",
+ "name": "湯沢中里スキーリゾート, Yuzawa Nakazato",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/680041845",
+ "include_ways": [
+  404918342,
+  404918343,
+  404918344,
+  404918345,
+  404918346,
+  404918347,
+  504313963,
+  948851187,
+  948851188,
+  948851190
+ ],
+ "osm_bbox": [
+  138.8451,
+  36.9033,
+  138.8642,
+  36.9201
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "6783f692191d824dcc9adb5731488f9bbeeeb11d",
+  "cc": "JP",
+  "runs": 16,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "1549",
+  "web": "https://www.yuzawa-nakazato.com/winter/"
+ },
+ "area_name": "湯沢中里スキーリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

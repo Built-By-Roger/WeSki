@@ -1,0 +1,39 @@
+{
+ "id": "ontake",
+ "name": "御嶽スキー場, Ontake",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1567821254",
+ "include_ways": [
+  305237661,
+  305237662,
+  305239066
+ ],
+ "osm_bbox": [
+  137.4968,
+  35.8556,
+  137.5471,
+  35.8763
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "ba0ac32dc84629a1753b37e7c479db6e23bc057e",
+  "cc": "JP",
+  "runs": 16,
+  "lifts": 3,
+  "rated": 0.938,
+  "skimap": "1638",
+  "web": "https://ontakeskijo.com/"
+ },
+ "area_name": "御嶽スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "3 dead-end runs"
+}

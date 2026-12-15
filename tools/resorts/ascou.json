@@ -1,0 +1,40 @@
+{
+ "id": "ascou",
+ "name": "Ascou",
+ "region": "Ariège, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/3958550",
+ "include_ways": [
+  265424093,
+  265424223,
+  265424224,
+  265424551,
+  265424694,
+  265424988,
+  297569434
+ ],
+ "osm_bbox": [
+  1.9433,
+  42.7151,
+  1.9949,
+  42.7402
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "deedc021e3c6f4862d261652d36b41e693d11561",
+  "cc": "FR",
+  "runs": 19,
+  "lifts": 7,
+  "rated": 0.842,
+  "skimap": "849",
+  "web": "https://www.ascou.ski/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "saint-luc-chandolin",
+ "name": "Saint-Luc - Chandolin",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/5976698",
+ "include_ways": [
+  50171951,
+  50171956,
+  50171959,
+  50171962,
+  50538652,
+  50538654,
+  50538660,
+  50538662,
+  50538663,
+  51106126,
+  334118002,
+  334118704,
+  470416613,
+  834714533,
+  1019461376,
+  1134062788,
+  1134062789,
+  1525559288
+ ],
+ "osm_bbox": [
+  7.5833,
+  46.2045,
+  7.6675,
+  46.2684
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "170c8c0d276b50ceeb50658829c7dcd487fcd18c",
+  "cc": "CH",
+  "runs": 95,
+  "lifts": 18,
+  "rated": 1.0,
+  "skimap": "992",
+  "web": "https://www.anniviers.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

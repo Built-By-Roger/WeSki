@@ -1,0 +1,76 @@
+{
+ "id": "osrodek-narciarski-kotelnica-biaczanska",
+ "name": "Ośrodek Narciarski Kotelnica Białczańska, Kotelnica Białczańska",
+ "region": "Lesser Poland Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "way/774658440",
+ "include_ways": [
+  22719171,
+  22719172,
+  22719173,
+  22719174,
+  97656305,
+  152192755,
+  152192756,
+  202130216,
+  202130217,
+  202130231,
+  262273890,
+  319553536,
+  319554403,
+  385037624,
+  550427730,
+  947916208,
+  1013058913,
+  1013058914,
+  1125244205,
+  1125244206,
+  1125244207,
+  1551086217
+ ],
+ "osm_bbox": [
+  20.072,
+  49.3599,
+  20.1124,
+  49.3944
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0f8835a2f4fdcb5d19a63c665a77e9e99f8aa42a",
+  "cc": "PL",
+  "runs": 38,
+  "lifts": 22,
+  "rated": 1.0,
+  "skimap": "1867",
+  "web": "https://bialkatatrzanska.pl"
+ },
+ "area_name": "Ośrodek Narciarski Kotelnica Białczańska",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Chair lift VII \"Kaniówka\"",
+  "Magic carpet 11",
+  "T-bar 10",
+  "T-bar 12",
+  "T-bar 13",
+  "T-bar 8",
+  "T-bar 9"
+ ],
+ "isolated_notes": {
+  "Chair lift VII \"Kaniówka\"": "rule: not joined to the rest of the lifts on the map",
+  "Magic carpet 11": "rule: not joined to the rest of the lifts on the map",
+  "T-bar 10": "rule: not joined to the rest of the lifts on the map",
+  "T-bar 12": "rule: not joined to the rest of the lifts on the map",
+  "T-bar 13": "rule: not joined to the rest of the lifts on the map",
+  "T-bar 8": "rule: not joined to the rest of the lifts on the map",
+  "T-bar 9": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "11 runs drawn twice"
+}

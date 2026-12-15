@@ -1,0 +1,51 @@
+{
+ "id": "skiareal-plesivec",
+ "name": "Skiareál Plešivec",
+ "region": "Karlovy Vary, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/8170683",
+ "include_ways": [
+  122029968,
+  299072881,
+  309793503,
+  309793504,
+  595342670,
+  595342671
+ ],
+ "osm_bbox": [
+  12.8143,
+  50.3441,
+  12.8472,
+  50.3691
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f4b4eeca4c3aa477f035376d92ac5eee8106efcb",
+  "cc": "CZ",
+  "runs": 16,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "14115",
+  "web": "https://www.plesivec.cz/"
+ },
+ "area_name": "Skiareál Plešivec",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Abertamy",
+  "Magic carpet",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Abertamy": "rule: not joined to the rest of the lifts on the map",
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

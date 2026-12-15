@@ -1,0 +1,37 @@
+{
+ "id": "tenei",
+ "name": "スキーリゾート天栄, Ski Resort Tenei",
+ "region": "Fukushima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/320005479",
+ "include_ways": [
+  310911937
+ ],
+ "osm_bbox": [
+  139.969,
+  37.2632,
+  139.9846,
+  37.2717
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "caac5cd116f6d5f8b38c4ef6029607dfac05ba1c",
+  "cc": "JP",
+  "runs": 6,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": "1427",
+  "web": null
+ },
+ "area_name": "スキーリゾート天栄",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

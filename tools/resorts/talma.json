@@ -1,0 +1,40 @@
+{
+ "id": "talma",
+ "name": "Talma",
+ "region": "Uusimaa, Finland",
+ "tz": "Europe/Helsinki",
+ "auto": true,
+ "include_ways": [
+  263254721,
+  263254750,
+  263254798,
+  263254799,
+  263254879,
+  263254880,
+  1118151316
+ ],
+ "osm_bbox": [
+  25.1699,
+  60.3943,
+  25.1897,
+  60.4008
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "244d8fe44c543f435432cb7578294206031f1355",
+  "cc": "FI",
+  "runs": 14,
+  "lifts": 7,
+  "rated": 0.643,
+  "skimap": "1836",
+  "web": "https://talmaski.fi/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "39% of the run length has no rating in OpenStreetMap"
+}

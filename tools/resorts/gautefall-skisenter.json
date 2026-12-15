@@ -1,0 +1,39 @@
+{
+ "id": "gautefall-skisenter",
+ "name": "Gautefall skisenter",
+ "region": "Vestfold og Telemark, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/7774928",
+ "include_ways": [
+  262250715,
+  262250720,
+  458569747,
+  1126006537
+ ],
+ "osm_bbox": [
+  8.704,
+  59.0487,
+  8.7425,
+  59.0673
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c71f970bc0bc19b2ceef40df1c151e8e22d0b3b4",
+  "cc": "NO",
+  "runs": 13,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "14332",
+  "web": "https://gautefall-skisenter.no/"
+ },
+ "area_name": "Gautefall skisenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

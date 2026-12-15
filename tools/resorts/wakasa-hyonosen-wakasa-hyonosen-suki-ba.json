@@ -1,0 +1,40 @@
+{
+ "id": "wakasa-hyonosen-wakasa-hyonosen-suki-ba",
+ "name": "わかさ氷ノ山スキー場, Wakasa Hyonosen Ski Resort, Wakasa hyōnosen sukī-ba",
+ "region": "Tottori Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/673656706",
+ "include_ways": [
+  452136023,
+  452136024,
+  452136026,
+  952145004,
+  952147393
+ ],
+ "osm_bbox": [
+  134.4845,
+  35.3385,
+  134.5012,
+  35.3562
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "5cd429fafd053bed25d19d724222d750192c0383",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 5,
+  "rated": 0.857,
+  "skimap": "1760",
+  "web": "https://www.hyounosen.co.jp/"
+ },
+ "area_name": "わかさ氷ノ山スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

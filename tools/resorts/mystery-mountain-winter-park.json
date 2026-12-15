@@ -1,0 +1,41 @@
+{
+ "id": "mystery-mountain-winter-park",
+ "name": "Mystery Mountain Winter Park",
+ "region": "Manitoba, Canada",
+ "tz": "America/Winnipeg",
+ "auto": true,
+ "area_osm": "way/1580822924",
+ "include_ways": [
+  944815979,
+  944815980,
+  944815981,
+  944815982,
+  944815983
+ ],
+ "osm_bbox": [
+  -97.7871,
+  55.8657,
+  -97.7663,
+  55.8772
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "96d25ace5369052c4a14c520f901aa7bcf797a8d",
+  "cc": "CA",
+  "runs": 29,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "64",
+  "web": "https://www.mysterymountain.ca/"
+ },
+ "area_name": "Mystery Mountain Winter Park",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 0.0,
+  "30m": 100.0
+ }
+}

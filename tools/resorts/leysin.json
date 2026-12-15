@@ -1,0 +1,54 @@
+{
+ "id": "leysin",
+ "name": "Leysin",
+ "region": "Vaud, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1138615003",
+ "include_ways": [
+  30286610,
+  30324175,
+  30324185,
+  47093378,
+  48740059,
+  48740063,
+  48740084,
+  48740091,
+  48740099,
+  98251661,
+  404548824,
+  437270489,
+  437273698
+ ],
+ "osm_bbox": [
+  6.9922,
+  46.3368,
+  7.0571,
+  46.3837
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "9d79e5920594df28c0b7622a17041a3c9bad89aa",
+  "cc": "CH",
+  "runs": 43,
+  "lifts": 13,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://leysin.ch/"
+ },
+ "area_name": "Leysin",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ }
+}

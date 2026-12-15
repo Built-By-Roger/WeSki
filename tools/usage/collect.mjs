@@ -151,7 +151,9 @@ export async function fromWorker({ today, app, secret, fetchFn = fetch }) {
     const y = days[addDays(today, -1)] || {};
     const selfCount = Object.entries(SELF_NAMES).filter(([k]) => y[k]).map(([k, name]) => [name, y[k]]);
     const failures = Object.entries(y).filter(([k, n]) => k.startsWith('err:') && n > 0);
-    if (!y['ok:digest'] && !y['err:digest'] && Object.values(days).some((c) => c['ok:digest'])) failures.push(['no:digest', 1]);
+    // only days before yesterday show the job used to finish: today's run (or the first day the count existed) proves nothing about yesterday
+    const before = addDays(today, -1);
+    if (!y['ok:digest'] && !y['err:digest'] && Object.entries(days).some(([d, c]) => d < before && c['ok:digest'])) failures.push(['no:digest', 1]);
     return { series: { resend_day: resend, resend_month: resend }, selfCount, failures };
   } catch (e) {
     return { error: `the Worker's count could not be read: ${e.message}` };

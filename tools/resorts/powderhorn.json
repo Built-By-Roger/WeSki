@@ -1,0 +1,35 @@
+{
+ "id": "powderhorn",
+ "name": "Powderhorn",
+ "region": "Colorado, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "relation/5617142",
+ "include_ways": [
+  258657820,
+  258657821,
+  258657822,
+  258658038,
+  1338156053
+ ],
+ "osm_bbox": [
+  -108.1728,
+  39.0502,
+  -108.1353,
+  39.0723
+ ],
+ "openskimap": {
+  "id": "ad4b81c2172308bc79a3d488e3908f5663a3059e",
+  "cc": "US",
+  "runs": 56,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "520",
+  "web": "https://www.powderhorn.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

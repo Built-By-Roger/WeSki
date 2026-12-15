@@ -1,0 +1,300 @@
+{
+ "id": "the-remarkables",
+ "name": "The Remarkables",
+ "region": "Otago Region, New Zealand",
+ "tz": "Pacific/Auckland",
+ "auto": true,
+ "area_osm": "way/482928468",
+ "include_ways": [
+  41874335,
+  41874337,
+  200252647,
+  297323779,
+  854436296,
+  1300630978,
+  1300631891
+ ],
+ "osm_bbox": [
+  168.7944,
+  -45.0685,
+  168.8358,
+  -45.0408
+ ],
+ "dem": {
+  "source": "cog",
+  "epsg": 32759,
+  "urls": [
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2021/dem_1m/2193/CC11_10000_0104.tiff",
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2021/dem_1m/2193/CC11_10000_0105.tiff",
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2021/dem_1m/2193/CC11_10000_0204.tiff",
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0104.tiff",
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0105.tiff",
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0204.tiff",
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/queenstown_2016/dem_1m/2193/CC11_10000_0205.tiff",
+   "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/otago/otago_2016/dem_1m/2193/CC11_10000_0105.tiff",
+   "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S46_00_E168_00_DEM/Copernicus_DSM_COG_10_S46_00_E168_00_DEM.tif"
+  ]
+ },
+ "openskimap": {
+  "id": "976d9a75995718d0e06985401b49091331695b48",
+  "cc": "NZ",
+  "runs": 38,
+  "lifts": 7,
+  "rated": 0.947,
+  "skimap": "1115",
+  "web": "https://www.theremarkables.co.nz/"
+ },
+ "area_name": "The Remarkables Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "cog (other 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "other": 100
+ },
+ "way_pts": {
+  "1507381418": {
+   "pts": [
+    [
+     168.80783,
+     -45.05934
+    ],
+    [
+     168.80801,
+     -45.05921
+    ],
+    [
+     168.80818,
+     -45.05907
+    ],
+    [
+     168.80836,
+     -45.05894
+    ],
+    [
+     168.80854,
+     -45.05882
+    ],
+    [
+     168.80869,
+     -45.05867
+    ],
+    [
+     168.80883,
+     -45.05852
+    ],
+    [
+     168.80894,
+     -45.05836
+    ],
+    [
+     168.80901,
+     -45.05819
+    ],
+    [
+     168.80906,
+     -45.05801
+    ],
+    [
+     168.8091,
+     -45.05783
+    ],
+    [
+     168.80909,
+     -45.05765
+    ],
+    [
+     168.80904,
+     -45.05748
+    ],
+    [
+     168.80899,
+     -45.0573
+    ],
+    [
+     168.809,
+     -45.05712
+    ],
+    [
+     168.80904,
+     -45.05694
+    ],
+    [
+     168.80913,
+     -45.05678
+    ],
+    [
+     168.80922,
+     -45.05661
+    ],
+    [
+     168.80932,
+     -45.05644
+    ],
+    [
+     168.8094,
+     -45.05627
+    ],
+    [
+     168.80941,
+     -45.05626
+    ]
+   ],
+   "len": 553,
+   "why": "terrain: the drawn line climbs 14 m"
+  },
+  "1507381419": {
+   "pts": [
+    [
+     168.80909,
+     -45.05883
+    ],
+    [
+     168.80928,
+     -45.05871
+    ],
+    [
+     168.80949,
+     -45.0586
+    ],
+    [
+     168.80971,
+     -45.05852
+    ],
+    [
+     168.80994,
+     -45.05845
+    ],
+    [
+     168.81019,
+     -45.05846
+    ],
+    [
+     168.81041,
+     -45.05854
+    ],
+    [
+     168.81057,
+     -45.05869
+    ],
+    [
+     168.81071,
+     -45.05884
+    ],
+    [
+     168.81083,
+     -45.059
+    ],
+    [
+     168.81094,
+     -45.05916
+    ],
+    [
+     168.81108,
+     -45.05931
+    ],
+    [
+     168.81125,
+     -45.05944
+    ],
+    [
+     168.81147,
+     -45.05954
+    ],
+    [
+     168.8117,
+     -45.05961
+    ],
+    [
+     168.81193,
+     -45.05967
+    ],
+    [
+     168.81217,
+     -45.05973
+    ],
+    [
+     168.81242,
+     -45.05978
+    ],
+    [
+     168.81267,
+     -45.0598
+    ],
+    [
+     168.81292,
+     -45.05979
+    ],
+    [
+     168.81317,
+     -45.05974
+    ],
+    [
+     168.81339,
+     -45.05966
+    ],
+    [
+     168.81361,
+     -45.05957
+    ],
+    [
+     168.81382,
+     -45.05946
+    ],
+    [
+     168.81402,
+     -45.05936
+    ],
+    [
+     168.81422,
+     -45.05924
+    ],
+    [
+     168.81438,
+     -45.0591
+    ],
+    [
+     168.81452,
+     -45.05895
+    ],
+    [
+     168.81462,
+     -45.05879
+    ],
+    [
+     168.81468,
+     -45.05861
+    ],
+    [
+     168.81473,
+     -45.05844
+    ],
+    [
+     168.81476,
+     -45.05826
+    ],
+    [
+     168.81479,
+     -45.05808
+    ],
+    [
+     168.81484,
+     -45.0579
+    ],
+    [
+     168.81489,
+     -45.05773
+    ],
+    [
+     168.81492,
+     -45.05763
+    ]
+   ],
+   "len": 646,
+   "why": "terrain: the drawn line climbs 22 m"
+  }
+ },
+ "dead_end_notes": {
+  "Homeward Bound Run": "ends at the car park P4 on the access road: skiers take the shuttle back (resort trail map)",
+  "Outward Bound Run": "ends at the car park P4 on the access road: skiers take the shuttle back (resort trail map)"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "big-powderhorn-mountain",
+ "name": "Big Powderhorn Mountain",
+ "region": "Michigan, USA",
+ "tz": "America/Menominee",
+ "auto": true,
+ "area_osm": "way/473859024",
+ "include_ways": [
+  181442863,
+  181442864,
+  181443823,
+  181443824,
+  181443825,
+  181443826,
+  181443827,
+  181444281,
+  181444282,
+  996490010
+ ],
+ "osm_bbox": [
+  -90.1075,
+  46.4992,
+  -90.0797,
+  46.5133
+ ],
+ "openskimap": {
+  "id": "8c33304ed70a4ebdf6fe537e495e8d48c83cb58b",
+  "cc": "US",
+  "runs": 48,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "420",
+  "web": "https://bigpowderhorn.net/"
+ },
+ "area_name": "Big Powderhorn Mountain Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

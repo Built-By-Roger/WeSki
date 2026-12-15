@@ -1,0 +1,51 @@
+{
+ "id": "hione",
+ "name": "하이원스키장, HiOne Ski",
+ "region": "Kangwon-Do, South Korea",
+ "tz": "Asia/Seoul",
+ "auto": true,
+ "area_osm": "way/32083800",
+ "include_ways": [
+  535760430,
+  535760431,
+  535760433,
+  535760435,
+  535760436,
+  535760437,
+  535760438,
+  535760439,
+  632081931
+ ],
+ "osm_bbox": [
+  128.8131,
+  37.1715,
+  128.8457,
+  37.2134
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "16ab0da9f1d8a9994e1c9fdb75aaa963b113b1c7",
+  "cc": "KR",
+  "runs": 18,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "2651",
+  "web": "https://www.high1.com/ski/index.do"
+ },
+ "area_name": "하이원스키장",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "High1 Gondola"
+ ],
+ "isolated_notes": {
+  "High1 Gondola": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): High1 Gondola"
+}

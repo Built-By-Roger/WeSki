@@ -1,0 +1,38 @@
+{
+ "id": "montmin-col-de-la-forclaz",
+ "name": "Montmin - Col de la Forclaz",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/923537390",
+ "include_ways": [
+  654448388,
+  672118497
+ ],
+ "osm_bbox": [
+  6.2414,
+  45.8011,
+  6.2565,
+  45.8107
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "bbb94d010880a6a6a19be5ed362d50aa55b98e91",
+  "cc": "FR",
+  "runs": 6,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "822",
+  "web": "https://www.talloires-lac-annecy.com/fr/bouger/station-de-ski/95-remontees-mecaniques-de-montmin"
+ },
+ "area_name": "Montmin - Col de la Forclaz",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

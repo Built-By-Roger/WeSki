@@ -1,0 +1,41 @@
+{
+ "id": "santa-present-park",
+ "name": "サンタプレゼントパーク, Santa present park",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/172593585",
+ "include_ways": [
+  172593583,
+  172593584,
+  172593587,
+  172593589,
+  172593590
+ ],
+ "osm_bbox": [
+  142.2914,
+  43.7521,
+  142.307,
+  43.7648
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "2a65ccec5d8bbd40814edd445ca4dac8fe247e2d",
+  "cc": "JP",
+  "runs": 9,
+  "lifts": 5,
+  "rated": 0.667,
+  "skimap": "1250",
+  "web": "https://www.asahikawasantapresentpark.com/"
+ },
+ "area_name": "サンタプレゼントパーク",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "34% of the run length has no rating in OpenStreetMap"
+}

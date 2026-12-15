@@ -1,0 +1,36 @@
+{
+ "id": "diamond-peak",
+ "name": "Diamond Peak",
+ "region": "Nevada, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "area_osm": "relation/4651545",
+ "include_ways": [
+  38782306,
+  38795686,
+  38795687,
+  38795689,
+  38795714,
+  257192329
+ ],
+ "osm_bbox": [
+  -119.93,
+  39.2451,
+  -119.8982,
+  39.2609
+ ],
+ "openskimap": {
+  "id": "3457f201618d26c97cf0ab0fdbd2a291d4a916c6",
+  "cc": "US",
+  "runs": 31,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "359",
+  "web": "https://www.diamondpeak.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

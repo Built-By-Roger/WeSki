@@ -1,0 +1,22 @@
+{
+ "id": "mont-grand-fonds-quebec-f5eaf0",
+ "reachable": [
+  14,
+  14
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 99.2,
+  "30m": 0.8
+ },
+ "notes": [],
+ "seconds": 72,
+ "failed": null,
+ "built": "2026-12-13"
+}

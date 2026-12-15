@@ -1,0 +1,41 @@
+{
+ "id": "kampenwand",
+ "name": "Kampenwand",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "relation/21972219",
+ "include_ways": [
+  8033948,
+  29381026,
+  29381028,
+  31617161,
+  229339705,
+  229339706
+ ],
+ "osm_bbox": [
+  12.3213,
+  47.7498,
+  12.3702,
+  47.7693
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fcd4d9275ab1a1cfe7ff97d37de5cd9531c53430",
+  "cc": "DE",
+  "runs": 20,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "4052",
+  "web": "https://www.kampenwand.de/winter"
+ },
+ "area_name": "Kampenwand",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

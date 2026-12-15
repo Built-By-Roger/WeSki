@@ -1,0 +1,81 @@
+{
+ "id": "damuls-mellau-faschina",
+ "name": "Skigebiet Damüls-Mellau-Faschina",
+ "region": "Vorarlberg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/6940815",
+ "include_ways": [
+  27122715,
+  27122726,
+  29312162,
+  29312234,
+  29312256,
+  29312265,
+  39000265,
+  39000266,
+  46733745,
+  49224212,
+  49224219,
+  92032508,
+  144830665,
+  144830931,
+  319150098,
+  319150099,
+  327496325,
+  328442897,
+  328442901,
+  332889030,
+  338418450,
+  470203908,
+  470203910,
+  470203911,
+  1330246222,
+  1415491997,
+  1430710655,
+  1430710656,
+  1453747784,
+  1453747785,
+  1453747786
+ ],
+ "osm_bbox": [
+  9.8363,
+  47.2405,
+  9.9247,
+  47.3546
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "da710e6cc602f54dfb5e724d4758c5fb5384c8d6",
+  "cc": "AT",
+  "runs": 202,
+  "lifts": 31,
+  "rated": 0.936,
+  "skimap": "2702",
+  "web": "https://www.damuels-mellau.at/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Glatthorn",
+  "Guggernülli",
+  "Magic carpet",
+  "Stafelalpe",
+  "Übungslift Faschina",
+  "Übungslift Sunnegg"
+ ],
+ "isolated_notes": {
+  "Glatthorn": "rule: not joined to the rest of the lifts on the map",
+  "Guggernülli": "rule: not joined to the rest of the lifts on the map",
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Stafelalpe": "rule: not joined to the rest of the lifts on the map",
+  "Übungslift Faschina": "rule: not joined to the rest of the lifts on the map",
+  "Übungslift Sunnegg": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Glatthorn, Stafelalpe"
+}

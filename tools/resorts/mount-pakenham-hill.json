@@ -1,0 +1,42 @@
+{
+ "id": "mount-pakenham-hill",
+ "name": "Mount Pakenham Ski Hill",
+ "region": "Ontario, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/70196063",
+ "include_ways": [
+  257834510,
+  257834512,
+  257834513,
+  321388116,
+  780624907,
+  885174211
+ ],
+ "osm_bbox": [
+  -76.3433,
+  45.3153,
+  -76.324,
+  45.3284
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "0d449f3cdbb9e3b90c55031f3c7698e78cb3d51a",
+  "cc": "CA",
+  "runs": 15,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "118",
+  "web": "https://mountpakenham.com/"
+ },
+ "area_name": "Mount Pakenham Ski Hill",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "hold": "26% of the run length has no rating in OpenStreetMap"
+}

@@ -1,0 +1,41 @@
+{
+ "id": "palcall-tsumagoi-hotel",
+ "name": "パルコール嬬恋リゾート スキー & ホテル, Palcall Tsumagoi Resort Ski & Hotel",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1188381817",
+ "include_ways": [
+  92183472,
+  92183473,
+  92183474,
+  92183475,
+  92183476,
+  92183478
+ ],
+ "osm_bbox": [
+  138.4239,
+  36.5472,
+  138.4715,
+  36.5662
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "e42b445d142573e50e0a6d90d696cfe7d9fa7f33",
+  "cc": "JP",
+  "runs": 16,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1460",
+  "web": "https://palcallresort.com/"
+ },
+ "area_name": "パルコール嬬恋リゾート スキー & ホテル",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

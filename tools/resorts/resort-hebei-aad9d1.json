@@ -1,0 +1,40 @@
+{
+ "id": "resort-hebei-aad9d1",
+ "name": "翠云山银河滑雪场",
+ "region": "Hebei, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/920010115",
+ "include_ways": [
+  772553723,
+  772553724,
+  869113068,
+  869113069,
+  869113070
+ ],
+ "osm_bbox": [
+  115.2898,
+  40.9904,
+  115.3211,
+  41.007
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "aad9d1aa3908c5f9cd9108e9ced7f4eb457a3d98",
+  "cc": "CN",
+  "runs": 11,
+  "lifts": 5,
+  "rated": 0.909,
+  "skimap": "17533",
+  "web": "https://www.hblvt.com/system/2023/09/14/030249838.shtml"
+ },
+ "area_name": "翠云山银河滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

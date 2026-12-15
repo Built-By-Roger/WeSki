@@ -1,0 +1,41 @@
+{
+ "id": "lauchernalp",
+ "name": "Lauchernalp",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/15310723",
+ "include_ways": [
+  2571657,
+  48477680,
+  48477693,
+  48477695,
+  504618611,
+  779895690,
+  1343419718
+ ],
+ "osm_bbox": [
+  7.7372,
+  46.3947,
+  7.8036,
+  46.4382
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "76fbc6ed10135d6683a91a5b89dbf01fa757b80b",
+  "cc": "CH",
+  "runs": 29,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "997",
+  "web": "https://www.loetschental.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

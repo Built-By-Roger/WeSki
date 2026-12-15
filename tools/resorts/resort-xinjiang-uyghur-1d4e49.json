@@ -1,0 +1,49 @@
+{
+ "id": "resort-xinjiang-uyghur-1d4e49",
+ "name": "丝绸之路滑雪场",
+ "region": "Xinjiang Uyghur, China",
+ "tz": "Asia/Urumqi",
+ "auto": true,
+ "area_osm": "way/1350547403",
+ "include_ways": [
+  1020111402,
+  1020111403,
+  1020111404,
+  1020111405,
+  1020111406,
+  1020111407,
+  1020111408,
+  1020146555
+ ],
+ "osm_bbox": [
+  87.3999,
+  43.4162,
+  87.4321,
+  43.4464
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "1d4e49eb234357dec0fe3d7bd079705cdd76107e",
+  "cc": "CN",
+  "runs": 12,
+  "lifts": 8,
+  "rated": 0.667,
+  "skimap": "13281",
+  "web": "http://www.silkroadresort.com/"
+ },
+ "area_name": "丝绸之路滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ }
+}

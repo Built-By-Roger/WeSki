@@ -1,0 +1,38 @@
+{
+ "id": "vallee-bleue",
+ "name": "Vallée Bleue",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/498378487",
+ "include_ways": [
+  443109655,
+  443109656,
+  785464017
+ ],
+ "osm_bbox": [
+  -74.227,
+  46.0182,
+  -74.2114,
+  46.0292
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "78688106352077e2f6ad2f2a55e1be73e5380f1e",
+  "cc": "CA",
+  "runs": 28,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "102",
+  "web": "https://www.valleebleue.com/"
+ },
+ "area_name": "Vallée Bleue",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

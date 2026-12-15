@@ -1,0 +1,39 @@
+{
+ "id": "2in1-shirakaba-2-in-1",
+ "name": "白樺2in1スキー場, Shirakaba 2 in 1",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/664637989",
+ "include_ways": [
+  305775799,
+  454290412,
+  454290413,
+  454290414
+ ],
+ "osm_bbox": [
+  138.2506,
+  36.0883,
+  138.269,
+  36.1019
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "111218a165db013357760f67d06359c964509a1a",
+  "cc": "JP",
+  "runs": 17,
+  "lifts": 4,
+  "rated": 0.941,
+  "skimap": "1667",
+  "web": "2in1.jp"
+ },
+ "area_name": "白樺2in1スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

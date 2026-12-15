@@ -1,0 +1,26 @@
+{
+ "id": "troll",
+ "reachable": [
+  35,
+  38
+ ],
+ "auto_joins": 4,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 0.0,
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/5535543 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [-121.9684, 53.0633, -121.929, 53.0901] to [-121.9759, 53.0588, -121.9111, 53.0951]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Black"
+ ],
+ "seconds": 45,
+ "failed": null,
+ "built": "2026-12-13"
+}

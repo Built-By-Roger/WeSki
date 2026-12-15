@@ -1,0 +1,49 @@
+{
+ "id": "thollon-les-memises",
+ "name": "Thollon-les-Mémises",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/5759134",
+ "include_ways": [
+  55015811,
+  55019400,
+  55019843,
+  164049415,
+  255406989,
+  255406995,
+  255406997,
+  255406998,
+  255407009,
+  255407014,
+  255407019,
+  255407034,
+  255407041,
+  255407052,
+  1341342454,
+  1421136910
+ ],
+ "osm_bbox": [
+  6.7133,
+  46.3691,
+  6.7657,
+  46.3931
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "d3c7b897d3dac0b590961eb352677d3070e52fe1",
+  "cc": "FR",
+  "runs": 52,
+  "lifts": 16,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

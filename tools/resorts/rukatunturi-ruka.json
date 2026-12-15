@@ -1,0 +1,65 @@
+{
+ "id": "rukatunturi-ruka",
+ "name": "Rukatunturi, Ruka",
+ "region": "Northern Ostrobothnia, Finland",
+ "tz": "Europe/Helsinki",
+ "auto": true,
+ "area_osm": "way/1236288758",
+ "include_ways": [
+  44331350,
+  44331351,
+  44331352,
+  44331355,
+  44331356,
+  55094648,
+  55094658,
+  55094664,
+  99857880,
+  99857881,
+  99999893,
+  99999896,
+  209830387,
+  263397190,
+  263397192,
+  263397194,
+  448857070,
+  448857071,
+  1146805656,
+  1146805659,
+  1146805663,
+  1146805667,
+  1146805669,
+  1146805671
+ ],
+ "osm_bbox": [
+  29.1294,
+  66.1552,
+  29.1817,
+  66.1824
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "9ebf3503311da1c2e8d04a89c04e678a0d347367",
+  "cc": "FI",
+  "runs": 103,
+  "lifts": 24,
+  "rated": 0.961,
+  "skimap": "1833",
+  "web": "https://www.ruka.fi"
+ },
+ "area_name": "Rukatunturi",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

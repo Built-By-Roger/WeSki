@@ -32,7 +32,7 @@ npm run worker:dev                  # the app plus the group, account and weathe
 npm test                            # about 40 seconds; the resort tests need the maps pulled
 ```
 
-Merging a pull request into `main` deploys to the live site (see [How we work](#how-we-work)).
+Merging a pull request into `main` updates the test site; publishing a release puts it live (see [How we work](#how-we-work)).
 
 ## How the maps are built
 
@@ -52,7 +52,8 @@ elsewhere), OpenStreetMap for runs, lifts and buildings, and the resort's own tr
 | [`docs/PRIVACY_DATA.md`](docs/PRIVACY_DATA.md) | What skier data is collected and how it is stored |
 | [`docs/FORECAST_PLAN.md`](docs/FORECAST_PLAN.md) | The Forecast section: plan, decisions and work items ([spec](docs/FORECAST_SPEC.md)) |
 | [`docs/DEVELOPMENT_PROCESS.md`](docs/DEVELOPMENT_PROCESS.md) | How changes are made: issues, branches, pull requests, review |
-| [`CLAUDE.md`](CLAUDE.md) | Working notes: decisions made, project status and what is next |
+| [`docs/PROJECT_LOG.md`](docs/PROJECT_LOG.md) | History: what was done, found and decided, by date |
+| [`CLAUDE.md`](CLAUDE.md) | The current rules, and which document to read for which job |
 
 ## How we work
 

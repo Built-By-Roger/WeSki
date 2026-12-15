@@ -1,0 +1,40 @@
+{
+ "id": "wispile-gstaad",
+ "name": "Wispile – Gstaad",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/665161895",
+ "include_ways": [
+  78342184,
+  95407341,
+  95407343,
+  95407378,
+  327171395
+ ],
+ "osm_bbox": [
+  7.2808,
+  46.4336,
+  7.3054,
+  46.4694
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "c822724e8cea27504e4e84768f0d33ad41cae877",
+  "cc": "CH",
+  "runs": 14,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1000",
+  "web": "https://www.gstaad.ch/bergbahnen/"
+ },
+ "area_name": "Wispile – Gstaad",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

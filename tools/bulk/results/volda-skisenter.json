@@ -1,0 +1,23 @@
+{
+ "id": "volda-skisenter",
+ "reachable": [
+  9,
+  9
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [6.1367, 62.1515, 6.1589, 62.166] to [6.1278, 62.1472, 6.1806, 62.174]"
+ ],
+ "seconds": 32,
+ "failed": null,
+ "built": "2026-12-13"
+}

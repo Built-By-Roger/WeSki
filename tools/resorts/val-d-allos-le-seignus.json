@@ -1,0 +1,39 @@
+{
+ "id": "val-d-allos-le-seignus",
+ "name": "Val d'Allos - Le Seignus",
+ "region": "Alpes-de-Haute-Provence, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/19437918",
+ "include_ways": [
+  123742602,
+  123742603,
+  123742604,
+  320254856,
+  320255455,
+  1034649028
+ ],
+ "osm_bbox": [
+  6.5795,
+  44.209,
+  6.6313,
+  44.2493
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "ab1f9a29185ea464553449ca060e40589115b16c",
+  "cc": "FR",
+  "runs": 34,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "669",
+  "web": "https://www.seignus-allos.fr/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

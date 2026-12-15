@@ -1,0 +1,57 @@
+{
+ "id": "arhyz",
+ "name": "Архыз, Arhyz",
+ "region": "Karachay-Cherkess, RU",
+ "tz": "Europe/Moscow",
+ "auto": true,
+ "area_osm": "relation/6930841",
+ "include_ways": [
+  269528111,
+  280903110,
+  323474777,
+  372468679,
+  668262258,
+  668262260,
+  758296474,
+  878778347,
+  878778348,
+  888076407,
+  916791975
+ ],
+ "osm_bbox": [
+  41.1225,
+  43.5149,
+  41.2105,
+  43.5823
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f09500d7cff4036c5241afa941f84b4e17187cea",
+  "cc": "RU",
+  "runs": 23,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": "13636",
+  "web": "https://resort-arkhyz.ru/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Аполлон",
+  "Орбита",
+  "Северное сияние",
+  "Союз"
+ ],
+ "isolated_notes": {
+  "Аполлон": "rule: not joined to the rest of the lifts on the map",
+  "Орбита": "rule: not joined to the rest of the lifts on the map",
+  "Северное сияние": "rule: not joined to the rest of the lifts on the map",
+  "Союз": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Аполлон, Северное сияние, Союз, Северное сияние, Орбита"
+}

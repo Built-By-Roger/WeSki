@@ -1,0 +1,49 @@
+{
+ "id": "shymbulak",
+ "name": "Шымбұлақ, Shymbulak, Шымбулак",
+ "region": "Almaty, KZ",
+ "tz": "Asia/Almaty",
+ "auto": true,
+ "area_osm": "way/1254871130",
+ "include_ways": [
+  167106523,
+  171467770,
+  173568370,
+  255904920,
+  523585965,
+  523585966,
+  536651222,
+  557835515,
+  1469487534,
+  1469487539,
+  1469487551
+ ],
+ "osm_bbox": [
+  77.0478,
+  43.1086,
+  77.1263,
+  43.1655
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4ee5be14d433df33ecfc99cb862bd21614c89c97",
+  "cc": "KZ",
+  "runs": 23,
+  "lifts": 11,
+  "rated": 0.957,
+  "skimap": "1206",
+  "web": "https://shymbulak.com/"
+ },
+ "area_name": "Шымбұлақ",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Медеу - Шымбұлақ аспалы жолы"
+ ]
+}

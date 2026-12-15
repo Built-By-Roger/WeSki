@@ -1,0 +1,38 @@
+{
+ "id": "the-mountain-top-at-grand-geneva-spa",
+ "name": "The Mountain Top at Grand Geneva Resort & Spa",
+ "region": "Wisconsin, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/601919996",
+ "include_ways": [
+  256886679,
+  256886680,
+  256886681,
+  256886682,
+  256886683,
+  1493493222
+ ],
+ "osm_bbox": [
+  -88.3946,
+  42.6064,
+  -88.3817,
+  42.6161
+ ],
+ "openskimap": {
+  "id": "b36c1d613d205f682e3f8ea9444266da600273c5",
+  "cc": "US",
+  "runs": 18,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "163",
+  "web": "https://www.grandgeneva.com/ski-snow-sports"
+ },
+ "area_name": "The Mountain Top at Grand Geneva Resort & Spa",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

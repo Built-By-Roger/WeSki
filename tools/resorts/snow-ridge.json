@@ -1,0 +1,41 @@
+{
+ "id": "snow-ridge",
+ "name": "Snow Ridge",
+ "region": "New York, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "include_ways": [
+  20100488,
+  20100496,
+  256605899,
+  256605901,
+  697713324,
+  1333776758
+ ],
+ "osm_bbox": [
+  -75.4325,
+  43.6325,
+  -75.4169,
+  43.6478
+ ],
+ "openskimap": {
+  "id": "f30d1166d286a1c7eb53ac281736bfb0f7695f45",
+  "cc": "US",
+  "runs": 20,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "312",
+  "web": "https://snowridge.com"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Snow Pocket"
+ ],
+ "isolated_notes": {
+  "Snow Pocket": "rule: not joined to the rest of the lifts on the map"
+ }
+}

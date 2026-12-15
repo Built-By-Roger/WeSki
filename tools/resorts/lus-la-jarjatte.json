@@ -1,0 +1,39 @@
+{
+ "id": "lus-la-jarjatte",
+ "name": "Lus la Jarjatte",
+ "region": "Drôme, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/1254210490",
+ "include_ways": [
+  213210776,
+  213210777,
+  213210778,
+  213210779
+ ],
+ "osm_bbox": [
+  5.7539,
+  44.666,
+  5.7874,
+  44.6779
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "a3da8ace6e5e1667e218e35dbae76955b27c34cb",
+  "cc": "FR",
+  "runs": 13,
+  "lifts": 4,
+  "rated": 0.846,
+  "skimap": "710",
+  "web": "https://www.lesstationsdeladrome.fr/stations/lus-la-jarjatte/"
+ },
+ "area_name": "Lus la Jarjatte",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

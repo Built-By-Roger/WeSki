@@ -1,0 +1,54 @@
+{
+ "id": "skilifte-ibergeregg",
+ "name": "Skilifte Ibergeregg",
+ "region": "Schwyz, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1456249367",
+ "include_ways": [
+  42608881,
+  42608904,
+  92927348,
+  92927760,
+  329767270,
+  1591403286
+ ],
+ "osm_bbox": [
+  8.7163,
+  46.9814,
+  8.7931,
+  47.0357
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "87d63457793538ebd00cd90bb5de3ec8076943bc",
+  "cc": "CH",
+  "runs": 21,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1008",
+  "web": "https://www.hoch-ybrig.ch"
+ },
+ "area_name": "Skilifte Ibergeregg",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Förderband",
+  "Luftseilbahn Illgau - St. Karl",
+  "Luftseilbahn Illgau-Ried",
+  "Überdachtes Förderband"
+ ],
+ "isolated_notes": {
+  "Förderband": "rule: not joined to the rest of the lifts on the map",
+  "Luftseilbahn Illgau - St. Karl": "rule: not joined to the rest of the lifts on the map",
+  "Luftseilbahn Illgau-Ried": "rule: not joined to the rest of the lifts on the map",
+  "Überdachtes Förderband": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 12 of 19 run pieces reachable from a lift; 2 runs no lift reaches; 1 dead-end runs; lifts not joined to the rest of the map (isolated by rule): Luftseilbahn Illgau-Ried, Luftseilbahn Illgau - St. Karl"
+}

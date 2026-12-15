@@ -13,7 +13,7 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 
 | | iPhone | Android |
 | --- | --- | --- |
-| App builds on every merge | yes, to TestFlight | yes, a test file; the Play Store file once the upload key exists |
+| App builds on every published release | yes, to TestFlight | yes, a test file; the Play Store file once the upload key exists |
 | Buying passes | Apple in-app purchases (not yet tried on a real iPhone) | Google Play billing, built 2026-12-01 (not yet tried on a real phone; needs step 7 below) |
 | Restore purchases, manage subscription | yes | yes |
 | Delete my account in the app | yes | yes (same screen) |
@@ -43,7 +43,7 @@ To close the door after a review, delete the two secrets. It never works for an 
 - **Apple subtitle (30 characters at most):** `3D ski maps, friends, routes`
 - **Google short description (80 at most):** `3D ski resort maps, live friend locations and run-by-run directions.`
 - **Apple keywords (100 at most):** `ski,snowboard,trail map,resort,piste,lift,gps,tracker,friends,group,snow,forecast,radar,directions`
-- **Apple promotional text (170 at most):** `Find your friends on the mountain, get directions that match your level, and see the snow coming on the radar. More than 200 resorts in 3D.`
+- **Apple promotional text (170 at most):** `Find your friends on the mountain, get directions that match your level, and see the snow coming on the radar. More than 1,300 resorts in 3D.`
 - **Category:** Apple: Sports, second category Navigation. Google: Sports.
 - **Support address:** `https://skiwithme.builtbyroger.app/about` · **Privacy policy:** `https://skiwithme.builtbyroger.app/legal/privacy`
 - **Contact email:** hello@builtbyroger.app · **Copyright (Apple):** `2026 Built By Roger LLC`
@@ -54,15 +54,16 @@ To close the door after a review, delete the two secrets. It never works for an 
 SkiWithMe puts the whole mountain in your pocket: a 3D map of the resort built from real terrain, your friends live on the map, and directions that know which runs you want to ski.
 
 THE MOUNTAIN IN 3D
-• More than 200 ski resorts in North America, the Alps and Japan
-• Every run and lift, with the resort's ratings
+• More than 1,300 ski resorts around the world
+• Every run and lift, rated green to black: checked against the resort's own trail map at hundreds of resorts, and marked where not yet checked
 • See where you are, which run you are on, and what is around you
 • Works on the mountain: download a resort for use without signal
 
 SKI WITH YOUR CREW
 • Create a group and share a short code
 • See everyone live on the map
-• Set a meeting point and get directions to it, or to a friend
+• Set a meeting point and get directions to it, or to a friend, while the group's creator has a pass
+• Dress your rider: costumes, hats, goggles and colours your friends see on the map
 
 DIRECTIONS THAT FIT YOU
 • Run-by-run and lift-by-lift routes to any run, lift, lodge or friend
@@ -83,7 +84,7 @@ SAFETY
 • SkiWithMe is a guide. Always follow the resort's signs, closures and ski patrol.
 
 FREE AND PASS
-The map, your position, groups you join, the weather and the emergency button are free. A SkiWithMe Pass adds directions, creating groups, the full forecast, offline downloads and your earlier ski days: Day, Week, Season or Crew Season (four people). Season and Crew Season renew every year until cancelled.
+The map, your position, groups you join, the weather and the emergency button are free, and so are directions to your group's meeting point and friends while the group's creator has a pass. A SkiWithMe Pass adds directions, creating groups, the full forecast, offline downloads and your earlier ski days: Day, Week, Season or Crew Season (four people). Season and Crew Season renew every year until cancelled.
 
 Terms: https://skiwithme.builtbyroger.app/legal/terms
 Privacy: https://skiwithme.builtbyroger.app/legal/privacy
@@ -139,18 +140,20 @@ To record here: who made the track, with what tool or service, and the licence t
 
 ## What both stores ask about data
 
-The same facts, in each store's words. Checked against the code of iPhone build 721 on 2026-12-11 (issue #329). Apple
-counts data as "linked" unless identifiers are stripped before it is collected, and treats anything that is personal data
+The same facts, in each store's words. Checked against the code of iPhone build 721 on 2026-12-11 (issue #329); the
+settings kept with the account were added on 2026-12-15 (#488): tick "Other Data" in App Store Connect and "Other actions"
+in the Play Console when that change is released. Apple counts data as "linked" unless identifiers are stripped before it is collected, and treats anything that is personal data
 under privacy laws as linked. Apple asks one answer per data type, so a type is "linked" when any part of it is.
 
 **Apple App Store Connect → App Privacy** ("Do you or your third-party partners collect data from this app?" Yes):
 
 | Data type | Linked | Purposes | Tracking | What it is |
 | --- | --- | --- | --- | --- |
-| Name | Yes | App Functionality | No | the optional group display name, held in the group's room with the member number |
+| Name | Yes | App Functionality | No | the optional group display name, held in the group's room with the member number, and with a signed-in account (#488) |
 | Email Address | Yes | App Functionality | No | the account; crew members' emails |
 | Precise Location | Yes | App Functionality, Analytics | No | group positions and meeting points (linked: held with the display name); map-mistake report spots; map help and lift waits (anonymous counts) |
-| Other User Content | Yes | App Functionality, Analytics | No | meeting-point names (held with the setter's display name), map-mistake notes, "How was it?" answers |
+| Other User Content | Yes | App Functionality, Analytics | No | meeting-point names (held with the setter's display name), map-mistake notes, "How was it?" answers, the rider look and colour kept with a signed-in account (#488) |
+| Other Data Types | Yes | App Functionality | No | the settings that follow a signed-in account (#488): language, units, display and route choices, the map-help and lift-wait switches |
 | User ID | Yes | App Functionality | No | account id, App Store account token, the group member number |
 | Device ID | No | App Functionality | No | the random install id sent with map-mistake reports, hashed per mountain |
 | Purchase History | Yes | App Functionality | No | passes, dates, Apple and Google ids |
@@ -162,9 +165,13 @@ and Advertising Data. The app has no analytics, crash, advertising or push SDK: 
 own code to our own server. `ios-beta/PrivacyInfo.xcprivacy` (the
 app's privacy manifest) says the same: change both together.
 
+Phone backups (`docs/PRIVACY_DATA.md`, "Phone backups") are the skier's own iCloud or Google backup and are not data we collect: no answer changes for them.
+
 **Google Play Data safety** uses the same facts: collected are Location → Precise location (App functionality, Analytics),
 Personal info → Name, Email address and User IDs, Financial info → Purchase history, App activity → Other user-generated
-content, Device or other IDs, and App info and performance → Crash logs (App functionality; the app error notes).
+content (also the rider look kept with an account), App activity → Other actions (the settings that follow a signed-in
+account, #488: language, units, display and route choices, data-sharing switches; App functionality, optional: only
+when signed in), Device or other IDs, and App info and performance → Crash logs (App functionality; the app error notes).
 Shared with third parties: none (a position shown to the group the skier chose to join
 is a transfer the user starts and expects, which Google does not count as sharing). Optional for the user: Name, Location
 (only with a group, a report or map help) and Other user-generated content. Crash logs are not optional (there is no
@@ -219,9 +226,9 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
 
 1. **Create app:** name SkiWithMe; English (United States); App; Free (passes are in-app purchases; a free app cannot be
    made paid later, which is fine); tick both declarations.
-2. **Upload key (once):** add a GitHub token that may write secrets as the secret `SECRETS_ADMIN_TOKEN` (GitHub →
-   Settings → Developer settings → Fine-grained tokens: this repository only, "Secrets: Read and write"), then Actions →
-   "Android upload key (one time)" → Run workflow. Afterwards the token can be deleted.
+2. **Upload key (once):** add a GitHub token that may write the `production` environment's secrets to that environment as
+   `SECRETS_ADMIN_TOKEN` (GitHub → Settings → Developer settings → Fine-grained tokens: this repository only,
+   "Environments: Read and write"), then Actions → "Android upload key (one time)" → Run workflow. Afterwards the token can be deleted.
 3. **Get the Play Store file:** Actions → "Android beta" → Run workflow → when it finishes, download "SkiWithMe-android"
    and unzip it: `SkiWithMe-play.aab` is the file for Google.
 4. **Internal testing:** Play Console → Testing → Internal testing → Create new release → let Google manage the app
@@ -253,9 +260,9 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
       purchase that our server could not check is refunded by Google by itself.
 8. **Automatic uploads (optional, after the first file is in Internal testing by hand).** Reuse the service account from
    step 7.3 and also give it "Release apps to testing tracks" for SkiWithMe in the Play Console. In the same Google Cloud
-   page add a second JSON key; in GitHub → Settings → Secrets and variables → Actions add a **secret** named
-   `PLAY_SERVICE_ACCOUNT_JSON` with the whole contents of that file, then delete the file. From then on every merge to
-   main (not pull requests, not hand runs) whose build also starts on the emulated phone sends the file to Internal
+   page add a second JSON key; in GitHub → Settings → Environments → `production` add an environment **secret** named
+   `PLAY_SERVICE_ACCOUNT_JSON` with the whole contents of that file, then delete the file. From then on every
+   published release (not pull requests, not hand runs) whose build also starts on the emulated phone sends the file to Internal
    testing by itself, as a draft release you press Roll out on. While the app is still a draft on Play, Google only
    accepts drafts. After Google's first review, add a repository variable (Settings → Secrets and variables → Actions →
    Variables) `PLAY_RELEASE_STATUS` = `completed` so releases go out without the extra tap. Remove the secret to stop.

@@ -1,0 +1,62 @@
+{
+ "id": "stoten-i-salen",
+ "name": "Stöten i Sälen",
+ "region": "Dalarna, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "way/1243554890",
+ "include_ways": [
+  49875877,
+  49875878,
+  49875879,
+  49875880,
+  49875882,
+  50004685,
+  50004686,
+  50263580,
+  51034391,
+  261331475,
+  261331521,
+  261331635,
+  261331636,
+  261331692,
+  261331814,
+  261331815,
+  261331924,
+  261331952,
+  807882810,
+  1348970068,
+  1498416432,
+  1498416439,
+  1498416443,
+  1498416445,
+  1498416448,
+  1589816886,
+  1589882487
+ ],
+ "osm_bbox": [
+  12.8561,
+  61.2464,
+  12.9268,
+  61.2882
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "18d590b320f36a3e232a430ebe97d8f4554d1c15",
+  "cc": "SE",
+  "runs": 67,
+  "lifts": 27,
+  "rated": 1.0,
+  "skimap": "2025",
+  "web": "https://www.stoten.se/"
+ },
+ "area_name": "Stöten i Sälen",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

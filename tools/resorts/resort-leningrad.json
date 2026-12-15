@@ -1,0 +1,48 @@
+{
+ "id": "resort-leningrad",
+ "name": "Золотая Долина",
+ "region": "Leningrad, RU",
+ "tz": "Europe/Moscow",
+ "auto": true,
+ "area_osm": "way/91223085",
+ "include_ways": [
+  270866796,
+  270866797,
+  270868983,
+  270868984,
+  328552871,
+  328552872,
+  328552873,
+  328552874,
+  399667680,
+  399667683,
+  399902731,
+  964903218,
+  1349101323
+ ],
+ "osm_bbox": [
+  29.7535,
+  60.5198,
+  29.7794,
+  60.5316
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "7f751dfebffc7eddaf3655f964dbe273d9c25835",
+  "cc": "RU",
+  "runs": 19,
+  "lifts": 13,
+  "rated": 0.842,
+  "skimap": "1950",
+  "web": "https://zoldol.ru/"
+ },
+ "area_name": "Золотая Долина",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

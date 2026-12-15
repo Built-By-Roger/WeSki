@@ -1,0 +1,23 @@
+{
+ "id": "hickory-center",
+ "reachable": [
+  15,
+  15
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [-73.8213, 43.4642, -73.8086, 43.4784] to [-73.8275, 43.4597, -73.7952, 43.4829]"
+ ],
+ "seconds": 88,
+ "failed": null,
+ "built": "2026-12-13"
+}

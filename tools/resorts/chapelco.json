@@ -1,0 +1,51 @@
+{
+ "id": "chapelco",
+ "name": "Chapelco",
+ "region": "Neuquen, Argentina",
+ "tz": "America/Argentina/Salta",
+ "auto": true,
+ "area_osm": "way/934098320",
+ "include_ways": [
+  87195001,
+  87195151,
+  88182216,
+  234301830,
+  247071885,
+  247071886,
+  259069130,
+  259069579,
+  259069580,
+  259069581,
+  259070912,
+  664653145,
+  665218401,
+  1310868521,
+  1360810864,
+  1568895051
+ ],
+ "osm_bbox": [
+  -71.3241,
+  -40.2252,
+  -71.2813,
+  -40.1933
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "1c02b65b3b12764c12c702b740d3e51f15105c55",
+  "cc": "AR",
+  "runs": 41,
+  "lifts": 16,
+  "rated": 1.0,
+  "skimap": "1126",
+  "web": "https://laspendientesski.com/"
+ },
+ "area_name": "Chapelco Ski Resort",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

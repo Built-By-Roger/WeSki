@@ -1,0 +1,6 @@
+{
+ "id": "torgon",
+ "seconds": 191,
+ "failed": "build_data.py failed:\nleft out 6 abandoned, closed or summer-only lifts and runs: 54, 56, way 1544692150, way 1544692151, way 1544692153, way 1544692152\nDEM has holes inside the resort bounds: 9166 cells (8.06%), E 995008..996982, N 6584998..6586496 (needed E 992971..998501, N 6582471..6586503)",
+ "built": "2026-12-13"
+}

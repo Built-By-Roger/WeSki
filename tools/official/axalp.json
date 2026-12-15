@@ -1,0 +1,14 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Chiemad": 1,
+  "Chrutmettli": 1,
+  "Dotzweg": 1,
+  "Hüttboden": 1,
+  "Stern": 2,
+  "Tschingel": 3,
+  "Wasserfall": 1
+ },
+ "scheme": "colour"
+}

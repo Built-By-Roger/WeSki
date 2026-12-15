@@ -1,0 +1,39 @@
+{
+ "id": "otaru-tenguyama",
+ "name": "小樽天狗山スキー場, Otaru Tenguyama",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1080161782",
+ "include_ways": [
+  260292982,
+  279654415,
+  967692895
+ ],
+ "osm_bbox": [
+  140.9623,
+  43.166,
+  140.9803,
+  43.1812
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "b5a54b98a3c7890b3068eb8b5691a6f1c354ee15",
+  "cc": "JP",
+  "runs": 6,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1320",
+  "web": "https://tenguyama.ckk.chuo-bus.co.jp/"
+ },
+ "area_name": "小樽天狗山スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

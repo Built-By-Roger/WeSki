@@ -1,0 +1,41 @@
+{
+ "id": "sugadaira-kogen-davos-hill",
+ "name": "菅平高原ダボスの岡スキー場, Sugadaira Kogen Davos Hill",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1475616294",
+ "include_ways": [
+  610873279,
+  610873280,
+  610873281,
+  610873282,
+  610873283,
+  610873284
+ ],
+ "osm_bbox": [
+  138.3366,
+  36.5293,
+  138.3684,
+  36.554
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "4a46b3a56bdf146a2e465407165fa2a9039c886b",
+  "cc": "JP",
+  "runs": 25,
+  "lifts": 6,
+  "rated": 0.92,
+  "skimap": "1672",
+  "web": "https://sugadaira-snowresort.com/"
+ },
+ "area_name": "菅平高原ダボスの岡スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

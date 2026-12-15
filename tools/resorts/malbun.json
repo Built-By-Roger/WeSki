@@ -1,0 +1,41 @@
+{
+ "id": "malbun",
+ "name": "Malbun",
+ "region": "Liechtenstein, Liechtenstein",
+ "tz": "Europe/Vaduz",
+ "auto": true,
+ "area_osm": "relation/10832574",
+ "include_ways": [
+  31129914,
+  31129915,
+  31129917,
+  31129918,
+  31129919,
+  263494384,
+  781378617,
+  781378621
+ ],
+ "osm_bbox": [
+  9.5954,
+  47.0887,
+  9.6235,
+  47.1121
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ab685762e7c70dbc382cd75919670442e27c48a5",
+  "cc": "LI",
+  "runs": 50,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "2294",
+  "web": "https://www.bergbahnen.li/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

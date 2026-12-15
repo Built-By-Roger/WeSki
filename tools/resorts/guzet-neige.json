@@ -1,0 +1,65 @@
+{
+ "id": "guzet-neige",
+ "name": "Guzet-Neige",
+ "region": "Ariège, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/2924760",
+ "include_ways": [
+  148844623,
+  148844624,
+  148844626,
+  148844627,
+  148844629,
+  148844630,
+  253698528,
+  253698530,
+  265142750,
+  265143025,
+  265143205,
+  265143206,
+  1038099480,
+  1038099486
+ ],
+ "osm_bbox": [
+  1.2841,
+  42.7418,
+  1.3272,
+  42.8027
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "c8f66e784133d6becb1aba654e27b446daa7af7b",
+  "cc": "FR",
+  "runs": 39,
+  "lifts": 14,
+  "rated": 0.923,
+  "skimap": "864",
+  "web": "https://www.guzet.ski/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Baby Prat 1",
+  "Baby Prat 2",
+  "Col de la Trappe",
+  "Souleillous 1",
+  "Souleillous 2",
+  "Vallon Blanc",
+  "Écureuil"
+ ],
+ "isolated_notes": {
+  "Baby Prat 1": "rule: not joined to the rest of the lifts on the map",
+  "Baby Prat 2": "rule: not joined to the rest of the lifts on the map",
+  "Col de la Trappe": "rule: not joined to the rest of the lifts on the map",
+  "Souleillous 1": "rule: not joined to the rest of the lifts on the map",
+  "Souleillous 2": "rule: not joined to the rest of the lifts on the map",
+  "Vallon Blanc": "rule: not joined to the rest of the lifts on the map",
+  "Écureuil": "rule: not joined to the rest of the lifts on the map"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "id": "gurtis",
+ "name": "Gurtis",
+ "region": "Vorarlberg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/10183583",
+ "include_ways": [
+  128279903,
+  128279906,
+  338648837
+ ],
+ "osm_bbox": [
+  9.6093,
+  47.1812,
+  9.6548,
+  47.2161
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "b4acfbd08acc8fb366ffb233e30ff36ac24e489e",
+  "cc": "AT",
+  "runs": 18,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Bazora",
+  "Pultlift"
+ ],
+ "isolated_notes": {
+  "Bazora": "rule: not joined to the rest of the lifts on the map",
+  "Pultlift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 dead-end runs"
+}

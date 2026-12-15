@@ -1,0 +1,38 @@
+{
+ "id": "minschuns",
+ "name": "Minschuns",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/8997512",
+ "include_ways": [
+  183476474,
+  183476475,
+  426883563,
+  674226286
+ ],
+ "osm_bbox": [
+  10.2982,
+  46.6198,
+  10.3492,
+  46.6669
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "70a981c18ff19b709d652842602c240b6fac6387",
+  "cc": "CH",
+  "runs": 24,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "3722",
+  "web": "https://minschuns.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "2 dead-end runs"
+}

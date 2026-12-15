@@ -1,0 +1,43 @@
+{
+ "id": "poiana-brasov",
+ "name": "Poiana Brașov",
+ "region": "Brasov, RO",
+ "tz": "Europe/Bucharest",
+ "auto": true,
+ "area_osm": "way/884881279",
+ "include_ways": [
+  39125781,
+  43797777,
+  151628760,
+  151628773,
+  151628796,
+  208567770,
+  238475461,
+  1280027867
+ ],
+ "osm_bbox": [
+  25.5383,
+  45.5621,
+  25.5705,
+  45.5945
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "e057dafbfd136ff8ff80097cc7fa1d9000c46d2a",
+  "cc": "RO",
+  "runs": 39,
+  "lifts": 8,
+  "rated": 0.872,
+  "skimap": "1887",
+  "web": "https://www.schipoianabrasov.ro/"
+ },
+ "area_name": "Poiana Brașov",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

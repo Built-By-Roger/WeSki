@@ -1,0 +1,41 @@
+{
+ "id": "iox-arosa",
+ "name": "イオックス・アローザ, IOX-AROSA",
+ "region": "Toyama Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1220493390",
+ "include_ways": [
+  279526176,
+  452862619,
+  452862620,
+  452862621,
+  452862622,
+  452862623
+ ],
+ "osm_bbox": [
+  136.7983,
+  36.5089,
+  136.8256,
+  36.5205
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "245c48e9217567b7490e5362dd82358cb93dc56b",
+  "cc": "JP",
+  "runs": 9,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1551",
+  "web": "https://www.iox-arosa.jp/"
+ },
+ "area_name": "イオックス・アローザ",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

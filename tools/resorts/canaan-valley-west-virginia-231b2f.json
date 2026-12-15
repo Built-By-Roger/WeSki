@@ -1,0 +1,44 @@
+{
+ "id": "canaan-valley-west-virginia-231b2f",
+ "name": "Canaan Valley",
+ "region": "West Virginia, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/908172888",
+ "include_ways": [
+  250807784,
+  250807785,
+  250807786,
+  1149328146,
+  1149328147,
+  1237430307
+ ],
+ "osm_bbox": [
+  -79.449,
+  38.9961,
+  -79.4242,
+  39.0162
+ ],
+ "openskimap": {
+  "id": "231b2f98395106bbc077717ef2b1a25d22383c4a",
+  "cc": "US",
+  "runs": 38,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "180",
+  "web": "https://www.canaanresort.com/"
+ },
+ "area_name": "Canaan Valley Ski Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ }
+}

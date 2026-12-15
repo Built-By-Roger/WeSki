@@ -12,6 +12,7 @@ const main = 'src/main.js';
 // the live address, from the deploy settings (one place to change it)
 const host = readFileSync('wrangler.assets.jsonc', 'utf8').match(/"routes":\s*\[\{\s*"pattern":\s*"([^"]+)"/)?.[1];
 if (!host || !/^[a-z0-9.-]+$/i.test(host)) throw Error('Review the live address in wrangler.assets.jsonc "routes": a bare host name is needed');
+replace('ios-beta/native.js',"export const server = 'written by prepare.mjs';",`export const server = 'https://${host}';`);
 replace(main,"import { Locator } from './location.js';","import { PhoneLocator as Locator } from '../ios-beta/native.js';");
 replace(main,'function renderChrome() {','function renderChrome() {\n  S.loc?.setBackground(Boolean(S.session || S.sharing || S.nav));');
 replace(main,'if (S.testMode) S.loc.setSim(true);','S.loc.onNotice = (m) => toast(m, 9000);\n    if (S.testMode) S.loc.setSim(true);');
@@ -19,7 +20,7 @@ replace(main,"const store = await caches.open(MAP_CACHE);","// Native map reques
 replace(main,'await store.put(at, res);','// The bundled shell and local maps are already available offline.');
 replace(main,"const app = await (await fetch('/offline.json', { cache: 'no-store' })).json();","const app = [];");
 replace(main,"location.origin, S.group.code",`'https://${host}', S.group.code`);
-replace('src/group.js','new WebSocket(`${proto}://${location.host}/api/groups/${this.code}/ws`)','new WebSocket(`wss://' + host + '/api/groups/${this.code}/ws`)');
+replace('src/group.js','new WebSocket(`${proto}://${location.host}/api/groups/${code}/ws`)','new WebSocket(`wss://' + host + '/api/groups/${code}/ws`)');
 replace('src/account.js','export const setSimFree = (on) => { simFree = !!on; };','export const setSimFree = () => { simFree = false; };');
 // Inside the iPhone app passes are bought through Apple only (ios-beta/native.js): Paddle's checkout must never open.
 replace('src/account.js','const c = config();',android ? "throw new Error('Passes cannot be bought in the Android app yet.');" : "throw new Error('Passes are bought through the App Store in the iPhone app.');");
@@ -29,7 +30,7 @@ if (android) {
   // The app's files are inside the app, so the website's service worker (updates, offline copies) must not run.
   replace(main, "'serviceWorker' in navigator && location.protocol === 'https:'", 'false');
 }
-// The testing switches (simulated location, simulate free tier) are left out by src/main.js itself outside the preview.
+// The testing switches (simulated location, simulate free tier) are left out by src/testtools.js outside the preview.
 replace(main, "v.querySelector('iframe').src = href;", "v.querySelector('iframe').src = href.replace(/^(\\/(?:legal\\/[a-z]+|about))(?=$|#)/, '$1.html');");
 const withHtml = text => text.replace(/href="(\/legal\/[a-z]+|\/about)(#[^"]*)?"/g, 'href="$1.html$2"');
 for (const file of [...readdirSync('public/legal').filter(name => name.endsWith('.html')).map(name => 'public/legal/' + name), 'public/about.html']) {

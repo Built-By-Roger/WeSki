@@ -1,0 +1,40 @@
+{
+ "id": "master-lesser-poland-voivodeship-eec299",
+ "name": "Master-Ski",
+ "region": "Lesser Poland Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "way/764656821",
+ "include_ways": [
+  424034578,
+  424034579,
+  424034582,
+  424034587,
+  1024248343
+ ],
+ "osm_bbox": [
+  21.0064,
+  49.3794,
+  21.041,
+  49.4006
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "eec2998c17e39ed31d916fb6aee12d2585b46ef8",
+  "cc": "PL",
+  "runs": 19,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "12594",
+  "web": "https://master-ski.pl/"
+ },
+ "area_name": "Master-Ski",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

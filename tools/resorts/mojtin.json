@@ -1,0 +1,35 @@
+{
+ "id": "mojtin",
+ "name": "Mojtín",
+ "region": "Trenciansky kraj, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "include_ways": [
+  148803350,
+  148803351
+ ],
+ "osm_bbox": [
+  18.4048,
+  48.9753,
+  18.4231,
+  48.9843
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f76d53e26c15233bd8a470ddb6e4357198a7e111",
+  "cc": "SK",
+  "runs": 7,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "19699",
+  "web": "https://www.skimojtin.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 1 runs on the map (OpenStreetMap is missing most of them)"
+}

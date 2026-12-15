@@ -1,0 +1,23 @@
+{
+ "id": "rainbow",
+ "reachable": [
+  11,
+  11
+ ],
+ "auto_joins": 1,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [172.8452, -41.8798, 172.8676, -41.864] to [172.8399, -41.8905, 172.8763, -41.8601]"
+ ],
+ "seconds": 29,
+ "failed": null,
+ "built": "2026-12-13"
+}

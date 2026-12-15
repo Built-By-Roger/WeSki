@@ -1,0 +1,41 @@
+{
+ "id": "elm",
+ "name": "Elm",
+ "region": "Glarus, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9051526",
+ "include_ways": [
+  48829572,
+  48830810,
+  150556119,
+  150556123,
+  294283214,
+  1035416184,
+  1035416185,
+  1035416186
+ ],
+ "osm_bbox": [
+  9.1194,
+  46.9008,
+  9.1729,
+  46.9407
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "9b2e119addfc0afa49b11fa80970374732521abb",
+  "cc": "CH",
+  "runs": 55,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "4392",
+  "web": "https://www.elm.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

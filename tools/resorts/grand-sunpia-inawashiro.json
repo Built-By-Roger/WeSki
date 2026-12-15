@@ -1,0 +1,39 @@
+{
+ "id": "grand-sunpia-inawashiro",
+ "name": "グランドサンピア猪苗代リゾートスキー場, Grand Sunpia Inawashiro",
+ "region": "Fukushima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/322310181",
+ "include_ways": [
+  253254406,
+  253254418,
+  253254419,
+  253254420
+ ],
+ "osm_bbox": [
+  140.049,
+  37.5741,
+  140.0686,
+  37.597
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "812dcf8bdd020f1ccbdf5e1b4345e6a83d181faf",
+  "cc": "JP",
+  "runs": 15,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1420",
+  "web": null
+ },
+ "area_name": "グランドサンピア猪苗代リゾートスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

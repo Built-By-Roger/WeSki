@@ -1,0 +1,38 @@
+{
+ "id": "macugnaga-moro",
+ "name": "Macugnaga - Moro",
+ "region": "Verbano-Cusio-Ossola, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/6888097",
+ "include_ways": [
+  38417253,
+  260500775,
+  260500776,
+  322597532,
+  463071049
+ ],
+ "osm_bbox": [
+  7.9611,
+  45.9672,
+  7.988,
+  45.9997
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "21499b36281842753284c0bf202176e0142fc9cf",
+  "cc": "IT",
+  "runs": 13,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "2072",
+  "web": "https://macugnagamonterosaski.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

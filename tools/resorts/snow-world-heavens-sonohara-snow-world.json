@@ -1,0 +1,48 @@
+{
+ "id": "snow-world-heavens-sonohara-snow-world",
+ "name": "ヘブンスそのはらSNOW WORLD, Heavens Sonohara Snow World",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1567821497",
+ "include_ways": [
+  113448945,
+  230112313,
+  230112316,
+  929101755,
+  929101756,
+  1562553137
+ ],
+ "osm_bbox": [
+  137.6285,
+  35.4449,
+  137.6721,
+  35.4591
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "28103bfcd2d2bc4efe724daadcb69cbf90562517",
+  "cc": "JP",
+  "runs": 6,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1606",
+  "web": "https://mt-heavens.com/"
+ },
+ "area_name": "ヘブンスそのはらSNOW WORLD",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Heavens Sonohara Gondola"
+ ],
+ "isolated_notes": {
+  "Heavens Sonohara Gondola": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them); 1 runs climb more than 12 m; lifts not joined to the rest of the map (isolated by rule): Heavens Sonohara Gondola"
+}

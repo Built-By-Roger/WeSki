@@ -1,0 +1,3752 @@
+{
+ "191-yawata-highland-191": {
+  "en": "Yawata Highland 191 Resort",
+  "name": "やわたハイランド１９１リゾート"
+ },
+ "2in1-shirakaba-2-in-1": {
+  "en": "Shirakaba 2 in 1",
+  "name": "白樺2in1スキー場"
+ },
+ "3-5-3-5-pigadia": {
+  "en": "3-5 Pigadia",
+  "name": "Χιονοδρομικό Κέντρο 3-5 Πηγάδια"
+ },
+ "365-imajo-365": {
+  "en": "Imajo 365",
+  "name": "今庄365スキー場"
+ },
+ "4-vallees-verbier-la-tzoumaz-nendaz-veys": {
+  "name": "4 Vallées – Verbier/La Tzoumaz/Nendaz/Veysonnaz/Thyon"
+ },
+ "47-hakuba-47": {
+  "en": "Hakuba 47",
+  "ja": "白馬47",
+  "name": "白馬47"
+ },
+ "49-north-mountain": {
+  "name": "49° North Mountain Resort"
+ },
+ "abondance": {
+  "name": "Abondance"
+ },
+ "adatara-kogen": {
+  "en": "Adatara Kogen Ski Resort",
+  "name": "あだたら高原スキー場"
+ },
+ "adelboden-lenk": {
+  "name": "Adelboden - Lenk"
+ },
+ "adelboden-tschentenalp": {
+  "name": "Adelboden - TschentenAlp"
+ },
+ "adneram-skitrekk": {
+  "name": "Ådneram Skitrekk"
+ },
+ "aeschiallmend": {
+  "name": "Aeschiallmend"
+ },
+ "afton-alps": {
+  "name": "Afton Alps"
+ },
+ "aillon-margeriaz": {
+  "name": "Aillon-Margériaz"
+ },
+ "airolo-pescium": {
+  "name": "Airolo Pesciüm"
+ },
+ "aizu-kogen-daikura": {
+  "en": "Aizu Kogen Daikura Ski Resort",
+  "name": "会津高原だいくらスキー場"
+ },
+ "aizu-kogen-takahata": {
+  "en": "Aizu Kogen Takahata",
+  "name": "会津高原 高畑スキー場"
+ },
+ "aizukogen-nango": {
+  "en": "Aizukogen Nango Ski Area",
+  "name": "南郷スキー場"
+ },
+ "al-skisenter": {
+  "name": "Ål skisenter"
+ },
+ "aletsch-arena": {
+  "name": "Aletsch Arena"
+ },
+ "alpe-cermis": {
+  "name": "Alpe Cermis"
+ },
+ "alpe-d-huez-grand-domaine": {
+  "name": "Alpe d'Huez Grand Domaine"
+ },
+ "alpe-devero": {
+  "name": "Alpe Devero"
+ },
+ "alpe-lusia": {
+  "name": "Ski Area Alpe Lusia"
+ },
+ "alpental": {
+  "name": "Alpental"
+ },
+ "alpine-valley-michigan": {
+  "name": "Alpine Valley Ski Area"
+ },
+ "alpine-valley-ohio": {
+  "name": "Alpine Valley"
+ },
+ "alpine-valley-wisconsin": {
+  "name": "Alpine Valley Resort"
+ },
+ "alta-badia": {
+  "name": "Alta Badia"
+ },
+ "altay-alps": {
+  "name": "Altay Alps"
+ },
+ "alyeska": {
+  "name": "Alyeska Resort"
+ },
+ "amden-arvenbuel": {
+  "name": "Amden Arvenbüel"
+ },
+ "amihari-onsen": {
+  "en": "Amihari Onsen Ski Resort",
+  "name": "網張温泉スキー場"
+ },
+ "ancelle": {
+  "name": "Ancelle"
+ },
+ "andes-tower-hills": {
+  "name": "Andes Tower Hills"
+ },
+ "angel-fire": {
+  "name": "Angel Fire Resort"
+ },
+ "ani-mt-moriyoshi": {
+  "en": "Ani Ski Resort (Mt. Moriyoshi)",
+  "name": "森吉山阿仁スキー場"
+ },
+ "ankogel-mallnitz": {
+  "name": "Ankogel Mallnitz"
+ },
+ "antagnod": {
+  "name": "Antagnod"
+ },
+ "antelope-butte": {
+  "name": "Antelope Butte"
+ },
+ "anzere": {
+  "name": "Anzère"
+ },
+ "aomori-spring": {
+  "en": "Aomori Spring Resort",
+  "name": "青森スプリング・スキーリゾート"
+ },
+ "apache": {
+  "name": "Ski Apache"
+ },
+ "apex-mountain": {
+  "name": "Apex Mountain Resort"
+ },
+ "appalachian-mountain": {
+  "name": "Appalachian Mountain Ski Area"
+ },
+ "aprica": {
+  "name": "Aprica"
+ },
+ "arabba": {
+  "name": "Arabba"
+ },
+ "arai-snow": {
+  "en": "ARAI SNOW RESORT",
+  "ja": "アライスノーリゾート",
+  "name": "アライスノーリゾート"
+ },
+ "arapahoe-basin": {
+  "name": "Arapahoe Basin"
+ },
+ "arctic-valley": {
+  "name": "Arctic Valley Ski Area"
+ },
+ "areal-kycerka": {
+  "name": "Ski areál Kyčerka"
+ },
+ "areal-premyslov": {
+  "name": "Ski areál Přemyslov"
+ },
+ "areches-beaufort": {
+  "name": "Arêches Beaufort"
+ },
+ "arena-platos": {
+  "name": "Arena Platoș"
+ },
+ "arizona-snowbowl": {
+  "name": "Arizona Snowbowl"
+ },
+ "arolla": {
+  "name": "Arolla"
+ },
+ "arosa-lenzerheide": {
+  "name": "Arosa Lenzerheide"
+ },
+ "artesina": {
+  "name": "Artesina"
+ },
+ "asarigawa-onsen": {
+  "en": "Asarigawa Onsen Ski Resort",
+  "ja": "朝里川温泉スキー場",
+  "name": "朝里川温泉スキー場"
+ },
+ "ascou": {
+  "name": "Ascou"
+ },
+ "aspen-highlands": {
+  "name": "Aspen Highlands"
+ },
+ "aspen-mountain": {
+  "name": "Aspen Mountain"
+ },
+ "aspen-snowmass": {
+  "name": "Aspen Snowmass"
+ },
+ "attitash-mountain": {
+  "name": "Attitash Mountain Resort"
+ },
+ "auron": {
+  "name": "Auron"
+ },
+ "auronzo": {
+  "name": "Auronzo"
+ },
+ "ausblick-hill": {
+  "name": "Ausblick Ski Hill"
+ },
+ "aussois": {
+  "name": "Aussois"
+ },
+ "avers": {
+  "name": "Avers"
+ },
+ "axalp": {
+  "name": "Axalp"
+ },
+ "bachledova-dolina": {
+  "name": "Bachledova dolina"
+ },
+ "bad-kleinkirchheim": {
+  "name": "Bad Kleinkirchheim"
+ },
+ "badger-pass": {
+  "name": "Badger Pass Ski Area"
+ },
+ "bald-mountain": {
+  "name": "Bald Mountain Ski Area"
+ },
+ "balderschwang-hochschelpen-riedberger-ho": {
+  "name": "Balderschwang – Hochschelpen/​Riedberger Horn"
+ },
+ "balme-vallorcine": {
+  "name": "Balme - Vallorcine"
+ },
+ "banff-sunshine-village": {
+  "name": "Banff Sunshine Village"
+ },
+ "bansko": {
+  "name": "Bansko"
+ },
+ "bardonecchia": {
+  "name": "Bardonecchia"
+ },
+ "bardonecchia-jafferau": {
+  "name": "Bardonecchia - Jafferau"
+ },
+ "base-chunkurchak": {
+  "en": "Ski base Chunkurchak",
+  "name": "Горнолыжная база Чункурчак"
+ },
+ "bear-creek-mountain-slopes": {
+  "name": "Bear Creek Mountain Resort Ski Slopes"
+ },
+ "bear-mountain": {
+  "name": "Bear Mountain"
+ },
+ "bear-valley": {
+  "name": "Bear Valley"
+ },
+ "beaver-mountain": {
+  "name": "Beaver Mountain"
+ },
+ "beaver-valley": {
+  "name": "Beaver Valley"
+ },
+ "beech-mountain": {
+  "name": "Beech Mountain Resort"
+ },
+ "beidahu": {
+  "zh": "北大湖滑雪度假区",
+  "name": "Beidahu Ski Resort"
+ },
+ "beijing-huaibei-international": {
+  "en": "Beijing Huaibei International Ski Resort",
+  "name": "怀北国际滑雪场"
+ },
+ "beijing-yuyang-international": {
+  "en": "Beijing Yuyang International Ski Resort",
+  "name": "北京渔阳国际滑雪场"
+ },
+ "beitostlen-skisenter": {
+  "name": "Beitostølen Skisenter"
+ },
+ "belle-neige": {
+  "name": "Belle Neige"
+ },
+ "belleayre-mountain-center": {
+  "name": "Belleayre Mountain Ski Center"
+ },
+ "bellwald": {
+  "name": "Bellwald"
+ },
+ "belvedere-col-rodella-passo-pordoi": {
+  "name": "Belvedere - Col Rodella - Passo Pordoi"
+ },
+ "bergbahnen-disentis": {
+  "name": "Bergbahnen Disentis"
+ },
+ "bergbahnen-werfenweng": {
+  "name": "Bergbahnen Werfenweng"
+ },
+ "bergeralm": {
+  "name": "Bergeralm"
+ },
+ "bernex": {
+  "name": "Bernex"
+ },
+ "betelberg": {
+  "name": "Betelberg"
+ },
+ "biberwier-marienberg": {
+  "name": "Biberwier - Marienberg"
+ },
+ "big-bear": {
+  "name": "Big Bear Ski Resort"
+ },
+ "big-boulder": {
+  "name": "Big Boulder Ski Resort Area"
+ },
+ "big-powderhorn-mountain": {
+  "name": "Big Powderhorn Mountain Resort"
+ },
+ "big-rock-mountain": {
+  "name": "Big Rock Mountain"
+ },
+ "big-white": {
+  "name": "Big White Ski Resort"
+ },
+ "bike-spicak": {
+  "name": "Ski&Bike Špičák"
+ },
+ "bila-bila": {
+  "de": "Bila",
+  "name": "Bílá"
+ },
+ "bittersweet": {
+  "name": "Bittersweet"
+ },
+ "biwako-valley": {
+  "en": "Biwako Valley",
+  "name": "びわ湖バレイ スキー場"
+ },
+ "bjorkliden": {
+  "name": "Björkliden"
+ },
+ "bjorli-skisenter": {
+  "name": "Bjorli Skisenter"
+ },
+ "bjornrike": {
+  "name": "Björnrike"
+ },
+ "black-mountain": {
+  "name": "Black Mountain"
+ },
+ "black-river-basin": {
+  "name": "Black River Basin"
+ },
+ "blacktail-mountain": {
+  "name": "Blacktail Mountain Ski Area"
+ },
+ "blanche-takayama": {
+  "en": "Blanche Takayama",
+  "name": "ブランシュたかやまスキー場"
+ },
+ "blasjons-fjallanlaggning": {
+  "name": "Blåsjöns Fjällanläggning"
+ },
+ "blue-knob": {
+  "name": "Blue Knob"
+ },
+ "blue-mountain-ontario": {
+  "name": "Blue Mountain Ski Resort"
+ },
+ "blue-mountain-pennsylvania": {
+  "name": "Blue Mountain Resort"
+ },
+ "bluewood": {
+  "name": "Bluewood"
+ },
+ "bogus-basin-mountain-recreation": {
+  "name": "Bogus Basin Mountain Recreation Area"
+ },
+ "boi-taull": {
+  "name": "Boí Taüll"
+ },
+ "bonneval-sur-arc": {
+  "name": "Bonneval-sur-Arc"
+ },
+ "boreal-mountain": {
+  "name": "Boreal Mountain Resort"
+ },
+ "borgafjallbackarna": {
+  "name": "Borgafjällbackarna"
+ },
+ "bormio": {
+  "name": "Bormio Ski"
+ },
+ "borovets": {
+  "name": "Borovets"
+ },
+ "bortelid-skisenter": {
+  "name": "Bortelid Skisenter"
+ },
+ "boston-mills": {
+  "name": "Boston Mills Ski Resort"
+ },
+ "bousquet-mountain": {
+  "name": "Bousquet Mountain"
+ },
+ "boyne-highlands": {
+  "name": "Boyne Highlands Resort"
+ },
+ "boyne-mountain": {
+  "name": "Boyne Mountain"
+ },
+ "bradford": {
+  "name": "Ski Bradford"
+ },
+ "branas": {
+  "name": "Branäs"
+ },
+ "brandnertal-brand-burserberg": {
+  "name": "Brandnertal – Brand/​Bürserberg"
+ },
+ "brandywine": {
+  "name": "Brandywine Ski Resort"
+ },
+ "brantling-slopes": {
+  "name": "Brantling Ski Slopes"
+ },
+ "brentonico": {
+  "name": "Brentonico"
+ },
+ "brevent-flegere-chamonix": {
+  "name": "Brévent/Flégère (Chamonix)"
+ },
+ "brian-head": {
+  "name": "Brian Head Resort"
+ },
+ "bridger-bowl": {
+  "name": "Bridger Bowl"
+ },
+ "brigels-waltensburg-andiast-brigels-walt": {
+  "de": "Brigels-Waltenburg-Andiast",
+  "name": "Brigels-Waltensburg-Andiast"
+ },
+ "brighton": {
+  "name": "Brighton Resort"
+ },
+ "brimacombe": {
+  "name": "Brimacombe"
+ },
+ "bristol-mountain": {
+  "name": "Bristol Mountain Ski Resort"
+ },
+ "brixen-plose-plose-di-bressanone-brixen": {
+  "de": "Brixen Plose",
+  "it": "Plose di Bressanone",
+  "name": "Brixen Plose - Plose di Bressanone"
+ },
+ "bromley-mountain-bromley-mountain": {
+  "name": "Bromley Mountain Ski Resort;Bromley Mountain"
+ },
+ "bromont-montagne-d-experience": {
+  "name": "Bromont Montagne d'Expérience"
+ },
+ "bruce-mound-winter-sports": {
+  "name": "Bruce Mound Winter Sports Area"
+ },
+ "brule": {
+  "name": "Ski Brule"
+ },
+ "brunnalm-st-jakob": {
+  "name": "Brunnalm / St. Jakob"
+ },
+ "brunni-haggenegg": {
+  "name": "Brunni-Haggenegg"
+ },
+ "brunni-holzegg-rotenflue": {
+  "name": "Brunni-Holzegg-Rotenflue"
+ },
+ "brusson": {
+  "name": "Brusson"
+ },
+ "bryce": {
+  "name": "Bryce Resort"
+ },
+ "buchensteinwand-pillersee": {
+  "name": "Buchensteinwand (Pillersee)"
+ },
+ "buck-hill": {
+  "name": "Buck Hill"
+ },
+ "budor-skitrekk": {
+  "name": "Budor skitrekk"
+ },
+ "buena-vista": {
+  "name": "Buena Vista Ski Area"
+ },
+ "buffaure-ciampac": {
+  "name": "Buffaure - Ciampac"
+ },
+ "bugnenets-savagnieres": {
+  "name": "Bugnenets-Savagnières"
+ },
+ "bukowina": {
+  "de": "Bukowina",
+  "name": "Буковель"
+ },
+ "burchen-torbel": {
+  "name": "Bürchen - Törbel"
+ },
+ "buron": {
+  "name": "Buron"
+ },
+ "buttermilk": {
+  "name": "Buttermilk"
+ },
+ "butternut": {
+  "name": "Ski Butternut"
+ },
+ "bydalsfjallen": {
+  "name": "Bydalsfjällen"
+ },
+ "caberfae-peaks": {
+  "name": "Caberfae Peaks"
+ },
+ "calabogie-peaks": {
+  "name": "Calabogie Peaks"
+ },
+ "camden-snow-bowl": {
+  "name": "Camden Snow Bowl"
+ },
+ "camelback-mountain": {
+  "name": "Camelback Mountain Resort"
+ },
+ "camp-fortune": {
+  "name": "Camp Fortune"
+ },
+ "campgaw-mountain": {
+  "name": "Campgaw Mountain Ski Area"
+ },
+ "camurac": {
+  "name": "Camurac"
+ },
+ "canaan-valley-west-virginia-231b2f": {
+  "name": "Canaan Valley Ski Resort"
+ },
+ "cannonsburg": {
+  "name": "Cannonsburg Ski Area"
+ },
+ "cardrona-alpine": {
+  "name": "Cardrona Alpine Resort"
+ },
+ "carezza": {
+  "de": "Carezza",
+  "it": "Carezza",
+  "name": "Carezza"
+ },
+ "cari": {
+  "name": "Cari"
+ },
+ "cascade-mountain": {
+  "name": "Cascade Mountain"
+ },
+ "castle-mountain": {
+  "name": "Castle Mountain Resort"
+ },
+ "centar-ravna-planina-pale-center-ravna-p": {
+  "en": "Ski Center \"Ravna Planina\" Pale",
+  "name": "Ski centar \"Ravna Planina\", Pale"
+ },
+ "center-brezovica": {
+  "name": "Ski Center Brezovica"
+ },
+ "center-kopaonik": {
+  "en": "Ski Center Kopaonik",
+  "name": "Ски центар Копаоник"
+ },
+ "center-lavarone": {
+  "name": "Ski Center Lavarone"
+ },
+ "center-stara-planina": {
+  "name": "Ski Center Stara planina"
+ },
+ "centre-de-le-relais": {
+  "name": "Centre de Ski Le Relais"
+ },
+ "centre-vorlage": {
+  "name": "Centre Vorlage"
+ },
+ "centrum-drozdovo": {
+  "name": "Ski centrum Drozdovo"
+ },
+ "centrum-kozinec": {
+  "name": "Ski centrum Kozinec"
+ },
+ "cerkno": {
+  "name": "Cerkno"
+ },
+ "cerro-bayo": {
+  "name": "Cerro Bayo"
+ },
+ "cerro-castor": {
+  "name": "Cerro Castor"
+ },
+ "cerro-catedral": {
+  "name": "Cerro Catedral"
+ },
+ "certov-javorniky": {
+  "name": "Ski Čertov Javorníky"
+ },
+ "chabanon": {
+  "name": "Chabanon"
+ },
+ "chaillol-chalhol": {
+  "name": "Chaillol"
+ },
+ "chamois": {
+  "name": "Chamois"
+ },
+ "champorcher": {
+  "name": "Champorcher"
+ },
+ "chamrousse-isere-13e89a": {
+  "name": "Chamrousse"
+ },
+ "chantecler": {
+  "name": "Ski Chantecler"
+ },
+ "chapelco": {
+  "name": "Chapelco Ski Resort"
+ },
+ "charlotte-pass": {
+  "name": "Charlotte Pass"
+ },
+ "charmant-hiuchi-snow": {
+  "en": "Charmant Hiuchi Snow Resort",
+  "name": "シャルマン火打"
+ },
+ "charmey": {
+  "name": "Charmey"
+ },
+ "chateraise-valley-koumi": {
+  "en": "Chateraise Ski Valley Koumi",
+  "name": "シャトレーゼスキーバレー小海"
+ },
+ "cherry-peak": {
+  "name": "Cherry Peak Ski Area"
+ },
+ "chestnut-mountain": {
+  "name": "Chestnut Mountain Resort"
+ },
+ "chicopee": {
+  "name": "Chicopee"
+ },
+ "china-peak-mountain": {
+  "name": "China Peak Mountain Resort"
+ },
+ "christmas-mountain": {
+  "name": "Christmas Mountain"
+ },
+ "cienkow": {
+  "name": "Cieńków"
+ },
+ "cima-piazzi-san-colombano": {
+  "name": "Cima Piazzi – San Colombano"
+ },
+ "civetta": {
+  "name": "Ski Civetta"
+ },
+ "col-de-marcieu": {
+  "name": "Col de Marcieu"
+ },
+ "colere": {
+  "name": "Colere"
+ },
+ "confin-san-bernardino": {
+  "name": "Confin / San Bernardino"
+ },
+ "cooper": {
+  "name": "Ski Cooper"
+ },
+ "coronet-peak": {
+  "name": "Coronet Peak"
+ },
+ "corralco": {
+  "name": "Corralco"
+ },
+ "corvatsch-furtschellas": {
+  "name": "Corvatsch-Furtschellas"
+ },
+ "courmayeur": {
+  "fr": "Courmayeur",
+  "name": "Courmayeur"
+ },
+ "crabbe-mountain": {
+  "name": "Crabbe Mountain"
+ },
+ "cranmore-mountain": {
+  "name": "Cranmore Mountain Resort"
+ },
+ "crested-butte-mountain": {
+  "name": "Crested Butte Mountain Resort"
+ },
+ "crevacol": {
+  "name": "Crévacol"
+ },
+ "crevoux": {
+  "name": "Crévoux"
+ },
+ "crotched-mountain-ride": {
+  "name": "Crotched Mountain Ski & Ride"
+ },
+ "crystal-mountain-michigan": {
+  "name": "Crystal Mountain"
+ },
+ "cypress-mountain": {
+  "name": "Cypress Mountain"
+ },
+ "czarna-gora": {
+  "name": "Czarna Góra Resort"
+ },
+ "dagmar": {
+  "name": "Dagmar"
+ },
+ "dalirnir-tveir": {
+  "name": "Dalirnir tveir"
+ },
+ "damuls-mellau": {
+  "name": "Skigebiet Damüls-Mellau"
+ },
+ "de-du-mont-bellevue": {
+  "name": "Station de ski du Mont-Bellevue"
+ },
+ "de-mont-edouard": {
+  "name": "Station de ski Mont-Édouard"
+ },
+ "degersheim": {
+  "name": "Degersheim"
+ },
+ "detroit-mountain": {
+  "name": "Detroit Mountain"
+ },
+ "devil-s-head": {
+  "name": "Devil's Head Ski Area"
+ },
+ "diamond-peak": {
+  "name": "Diamond Peak"
+ },
+ "didveli": {
+  "name": "Didveli"
+ },
+ "diedamskopf": {
+  "name": "Skigebiet Diedamskopf"
+ },
+ "dodge-ridge": {
+  "name": "Dodge Ridge Ski Area"
+ },
+ "dolni-morava-sport-relax": {
+  "name": "Dolní Morava sport & relax resort"
+ },
+ "dombay": {
+  "en": "Dombay",
+  "name": "Домбай"
+ },
+ "domobianca": {
+  "name": "Domobianca"
+ },
+ "dry-hill": {
+  "name": "Dry Hill Ski Area"
+ },
+ "du-col-de-rousset": {
+  "name": "Station du Col de Rousset"
+ },
+ "du-mont-gleason": {
+  "name": "Station du Mont Gleason"
+ },
+ "dynaland": {
+  "en": "Dynaland Ski Area",
+  "name": "ダイナランドスキー場"
+ },
+ "eaglecrest": {
+  "name": "Eaglecrest Ski Area"
+ },
+ "eastlink-park": {
+  "name": "Eastlink Park"
+ },
+ "ebenalp-horn": {
+  "name": "Ebenalp-Horn"
+ },
+ "echo-valley-nagano-prefecture": {
+  "en": "Echo Valley",
+  "name": "エコーバレー"
+ },
+ "echo-valley-washington": {
+  "name": "Echo Valley Ski Area"
+ },
+ "edelweiss": {
+  "en": "Edelweiss Ski Resort",
+  "name": "エーデルワイススキーリゾート"
+ },
+ "edsasdalen": {
+  "name": "Edsåsdalen"
+ },
+ "ehrwalder-alm": {
+  "name": "Ehrwalder Alm"
+ },
+ "elatohori": {
+  "name": "Elatohori"
+ },
+ "eldora": {
+  "name": "Eldora"
+ },
+ "elk-mountain": {
+  "name": "Elk Mountain Ski Resort"
+ },
+ "elm": {
+  "name": "Elm"
+ },
+ "elsigenalp": {
+  "name": "Elsigenalp"
+ },
+ "elysian-gangchon": {
+  "ko": "Elysian Gangchon Ski Resort",
+  "name": "엘리시안 강촌"
+ },
+ "embergeralm": {
+  "name": "Embergeralm"
+ },
+ "engstingen": {
+  "name": "Engstingen"
+ },
+ "espace-cambre-d-aze": {
+  "name": "Espace Cambre d'Aze"
+ },
+ "espace-diamant": {
+  "name": "Espace Diamant"
+ },
+ "espot": {
+  "name": "Espot"
+ },
+ "estacio-d-esqui-baqueira-beret": {
+  "name": "Estació d'Esquí Baqueira-Beret"
+ },
+ "estacio-d-esqui-de-port-aine": {
+  "name": "Estació d'esquí de Port-Ainé"
+ },
+ "estacio-d-esqui-i-muntanya-vallter-2000": {
+  "name": "Estació d'esquí i muntanya Vallter 2000"
+ },
+ "estacio-d-esqui-port-del-comte": {
+  "name": "Estació d'esquí Port del Comte"
+ },
+ "estacio-de-muntanya-vall-de-nuria": {
+  "name": "Estació de muntanya Vall de Núria"
+ },
+ "estacion-de-esqui-y-montana-de-sierra-ne": {
+  "name": "Estación de Esquí y Montaña de Sierra Nevada"
+ },
+ "estacion-esqui-antillanca": {
+  "name": "Estación Esquí Antillanca"
+ },
+ "fageralm": {
+  "name": "Fageralm"
+ },
+ "fairmont-hot-springs": {
+  "name": "Fairmont Hot Springs"
+ },
+ "fairview-hill": {
+  "name": "Fairview Ski Hill"
+ },
+ "fajtuv-kopec": {
+  "name": "Fajtův kopec"
+ },
+ "falls-creek": {
+  "name": "Falls Creek"
+ },
+ "familienparadies-kranzberg": {
+  "name": "Familienparadies Kranzberg"
+ },
+ "fanningberg": {
+  "name": "Fanningberg"
+ },
+ "feldberg": {
+  "name": "Feldberg"
+ },
+ "fellhorn-kanzelwand": {
+  "name": "Skigebiet Fellhorn/Kanzelwand"
+ },
+ "fendels": {
+  "name": "Fendels"
+ },
+ "fernie-alpine": {
+  "name": "Fernie Alpine Resort"
+ },
+ "feuerkogel": {
+  "name": "Feuerkogel"
+ },
+ "fideriser-heuberge": {
+  "name": "Fideriser Heuberge"
+ },
+ "figura-praded": {
+  "name": "Figura Praděd"
+ },
+ "filzmoos-neuberg": {
+  "name": "Filzmoos-Neuberg"
+ },
+ "folgaria-sciistica-folgaria": {
+  "it": "Area sciistica Folgaria",
+  "name": "Folgaria"
+ },
+ "folgarida-marilleva": {
+  "name": "Folgarida-Marilleva"
+ },
+ "font-d-urle-chaud-clapier": {
+  "name": "Font d'Urle Chaud Clapier"
+ },
+ "font-romeu-pyrenees-2000-font-romeu": {
+  "name": "Font-Romeu Pyrénées 2000"
+ },
+ "foret-blanche-vars-risoul": {
+  "name": "Forêt Blanche : Vars/Risoul"
+ },
+ "formigueres": {
+  "name": "Formiguères"
+ },
+ "forni-di-sopra": {
+  "name": "Forni di Sopra"
+ },
+ "fox-hill": {
+  "name": "Fox Hill Ski Area"
+ },
+ "fox-peak": {
+  "name": "Fox Peak Ski Area"
+ },
+ "fu-s-snow": {
+  "en": "Fu's snow area",
+  "ja": "フッズスノーエリア",
+  "name": "フッズスノーエリア"
+ },
+ "fujimi-panorama": {
+  "en": "Fujimi Panorama Resort",
+  "name": "富士見パノラマリゾート"
+ },
+ "fukui-izumi": {
+  "en": "Fukui Izumi Ski Resort",
+  "name": "福井和泉スキー場"
+ },
+ "fulufjellet-alpinsenter": {
+  "name": "Fulufjellet alpinsenter"
+ },
+ "furano": {
+  "en": "Furano ski resort",
+  "ja": "富良野スキー場",
+  "name": "富良野スキー場"
+ },
+ "fussener-jochle-gran": {
+  "name": "Füssener Jöchle-Grän"
+ },
+ "gala-alpinsenter": {
+  "name": "Gålå Alpinsenter"
+ },
+ "gala-yuzawa-snow": {
+  "en": "Gala Yuzawa Snow Resort",
+  "ja": "ガーラ湯沢スノーリゾート",
+  "name": "ガーラ湯沢スノーリゾート"
+ },
+ "galibier-thabor": {
+  "name": "Galibier-Thabor"
+ },
+ "galsterberg": {
+  "name": "Galsterberg"
+ },
+ "galtur": {
+  "name": "Galtür"
+ },
+ "gantrisch-gurnigel": {
+  "name": "Gantrisch - Gurnigel"
+ },
+ "garceau": {
+  "name": "Ski Garceau"
+ },
+ "gargellen": {
+  "name": "Gargellen"
+ },
+ "garmisch-classic": {
+  "name": "Skigebiet Garmisch-Classic"
+ },
+ "gausta-skisenter": {
+  "name": "Gausta skisenter"
+ },
+ "gautefall-skisenter": {
+  "name": "Gautefall skisenter"
+ },
+ "geihoku-kokusai": {
+  "en": "Geihoku Kokusai",
+  "name": "芸北国際スキー場"
+ },
+ "geikopf": {
+  "name": "Skigebiet Geißkopf"
+ },
+ "gerardmer": {
+  "name": "Gérardmer"
+ },
+ "gerlitzen-alpe": {
+  "name": "Gerlitzen Alpe"
+ },
+ "gerlosstein-hainzenberg": {
+  "name": "Gerlosstein / Hainzenberg"
+ },
+ "giants-ridge": {
+  "name": "Giants Ridge Resort"
+ },
+ "glen-eden": {
+  "name": "Glen Eden"
+ },
+ "glencoe-mountain": {
+  "name": "Glencoe Mountain Resort"
+ },
+ "glungezer": {
+  "name": "Glungezer"
+ },
+ "goldeck": {
+  "name": "Goldeck"
+ },
+ "golm": {
+  "name": "Golm"
+ },
+ "gore-mountain": {
+  "name": "Gore Mountain"
+ },
+ "goulier-neige": {
+  "name": "Goulier-Neige"
+ },
+ "grachen": {
+  "name": "Grächen"
+ },
+ "grand-sunpia-inawashiro": {
+  "en": "Grand Sunpia Inawashiro Resort",
+  "name": "グランドサンピア猪苗代リゾートスキー場"
+ },
+ "grand-targhee": {
+  "name": "Grand Targhee Resort"
+ },
+ "grandeco-snow": {
+  "en": "Grandeco Snow Resort",
+  "name": "グランデコスノーリゾート"
+ },
+ "grandvalira": {
+  "name": "GrandValira"
+ },
+ "granite-gorge": {
+  "name": "Granite Gorge Ski Area"
+ },
+ "granite-peak": {
+  "name": "Granite Peak Ski Area"
+ },
+ "gransnow-okuibuki": {
+  "en": "Gransnow Okuibuki",
+  "name": "グランスノー奥伊吹"
+ },
+ "grasgehren": {
+  "name": "Skigebiet Grasgehren"
+ },
+ "graukogel": {
+  "name": "Graukogel"
+ },
+ "great-divide": {
+  "name": "Great Divide Ski Area"
+ },
+ "greek-peak-mountain": {
+  "name": "Greek Peak Mountain Resort"
+ },
+ "greenpia-onuma": {
+  "en": "Greenpia Onuma",
+  "name": "グリーンピア大沼"
+ },
+ "greolieres-les-neiges": {
+  "name": "Gréolières-Les-Neiges"
+ },
+ "gressoney-saint-jean": {
+  "name": "Gressoney-Saint-Jean"
+ },
+ "grindelwald-first": {
+  "name": "Grindelwald First"
+ },
+ "groarltal-dorfgastein": {
+  "name": "Großarltal-Dorfgastein"
+ },
+ "groeck-speiereck": {
+  "name": "Großeck-Speiereck"
+ },
+ "groer-arber-velky-javor": {
+  "name": "Großer Arber"
+ },
+ "grollerkopf-ubersaxen": {
+  "name": "Gröllerkopf-Übersaxen"
+ },
+ "grong-skisenter": {
+  "name": "Grong skisenter"
+ },
+ "grouse-mountain": {
+  "name": "Grouse Mountain"
+ },
+ "grusch-danusa": {
+  "name": "Grüsch-Danusa"
+ },
+ "gstaad-saanen-rougemont": {
+  "name": "Gstaad - Saanen - Rougemont"
+ },
+ "gunstock-recreation": {
+  "name": "Gunstock Recreation Area"
+ },
+ "guzet-neige": {
+  "name": "Guzet-Neige"
+ },
+ "hachikogen": {
+  "en": "Hachikogen Ski Resort",
+  "name": "ハチ高原スキー場"
+ },
+ "hachimantai-panorama-are": {
+  "en": "Hachimantai Resort Panorama Ski Are",
+  "name": "八幡平リゾート パノラマスキー場"
+ },
+ "hachimantai-shimokura": {
+  "en": "Hachimantai Resort Shimokura Ski area",
+  "name": "八幡平リゾート"
+ },
+ "hafjell": {
+  "name": "Hafjell"
+ },
+ "hagenberg": {
+  "name": "Hagenberg"
+ },
+ "hahnenkamm": {
+  "name": "Hahnenkamm"
+ },
+ "hakodate-nanae-snowpark": {
+  "en": "Hakodate Nanae Snowpark",
+  "name": "函館七飯スノーパーク"
+ },
+ "hakuba-cortina": {
+  "en": "Hakuba Cortina",
+  "ja": "白馬岩岳コルチナ",
+  "name": "白馬コルチナ"
+ },
+ "hakuba-happo-one": {
+  "en": "Hakuba Happo One",
+  "ja": "白馬八方尾根",
+  "name": "白馬八方尾根"
+ },
+ "hakuba-iwatake": {
+  "en": "Hakuba Iwatake",
+  "ja": "白馬岩岳",
+  "name": "白馬白馬岩岳"
+ },
+ "hakuba-sanosaka-snow": {
+  "en": "Hakuba Sanosaka Snow Resort",
+  "ja": "白馬さのさか",
+  "name": "白馬さのさか"
+ },
+ "hakusan-senjo-onsen-seymour": {
+  "en": "Hakusan Senjo Onsen Seymour Ski Area",
+  "name": "白山セイモアスキー場"
+ },
+ "haldenkopfle": {
+  "name": "Haldenköpfle"
+ },
+ "hallingskarvet-skisenter": {
+  "name": "Hallingskarvet skisenter"
+ },
+ "harghita": {
+  "name": "Harghita Ski"
+ },
+ "harpefossen-skisenter": {
+  "name": "Harpefossen skisenter"
+ },
+ "harper-mountain": {
+  "name": "Harper Mountain"
+ },
+ "hatley-pointe": {
+  "name": "Hatley Pointe"
+ },
+ "hauser-kaibling": {
+  "name": "Hauser Kaibling"
+ },
+ "hemavan": {
+  "name": "Hemavan"
+ },
+ "hemsedal-skisenter": {
+  "name": "Hemsedal skisenter"
+ },
+ "heuberg-arena-walmendingerhorn": {
+  "name": "Skigebiet Heuberg Arena/Walmendingerhorn"
+ },
+ "heutal": {
+  "name": "Heutal"
+ },
+ "hida-funayama-snow-arkopia": {
+  "en": "Hida Funayama Snow Resort Arkopia",
+  "name": "ひだ舟山スノーリゾートアルコピアスキー場くるみ"
+ },
+ "hida-nagareha": {
+  "en": "Hida Nagareha Resort",
+  "name": "スターシュプール飛騨流葉スキー場"
+ },
+ "hidden-valley-highlands": {
+  "name": "Hidden Valley Highlands Ski Area"
+ },
+ "hidden-valley-missouri": {
+  "name": "Hidden Valley"
+ },
+ "hidden-valley-pennsylvania": {
+  "name": "Hidden Valley Resort"
+ },
+ "hiihtokeskus-himosvuori": {
+  "name": "Hiihtokeskus Himosvuori"
+ },
+ "hiihtokeskus-ukkohalla": {
+  "name": "Hiihtokeskus Ukkohalla"
+ },
+ "hillberg": {
+  "name": "Hillberg Ski Area"
+ },
+ "hilltop": {
+  "name": "Hilltop Ski Area"
+ },
+ "hinterstoder": {
+  "name": "Skigebiet Hinterstoder"
+ },
+ "hintertuxer-gletscher": {
+  "name": "Hintertuxer Gletscher"
+ },
+ "hirmentaz-les-haberes": {
+  "name": "Hirmentaz - Les Habères"
+ },
+ "hirugano-kogen": {
+  "en": "Hirugano Kogen Ski Resort",
+  "name": "ひるがの高原スキー場"
+ },
+ "hoch-imst": {
+  "name": "Hoch-Imst"
+ },
+ "hocheck-erlebnisberg-oberaudorf": {
+  "name": "Hocheck Erlebnisberg Oberaudorf"
+ },
+ "hochfelln": {
+  "name": "Hochfelln"
+ },
+ "hochficht-bohmerwald": {
+  "name": "Hochficht-Böhmerwald"
+ },
+ "hochkar": {
+  "name": "Hochkar"
+ },
+ "hochkossen-unterberghorn": {
+  "name": "Hochkössen - Unterberghorn"
+ },
+ "hochlitten-riefensberg": {
+  "name": "Hochlitten-Riefensberg"
+ },
+ "hochoetz": {
+  "name": "Hochoetz"
+ },
+ "hochwang": {
+  "name": "Hochwang"
+ },
+ "hochzeiger": {
+  "name": "Hochzeiger"
+ },
+ "hochzillertal-hochfugen": {
+  "name": "Hochzillertal-Hochfügen"
+ },
+ "hockley-valley": {
+  "name": "Hockley Valley Resort"
+ },
+ "hodaigi": {
+  "en": "Hodaigi Ski Resort",
+  "name": "宝台樹スキー場"
+ },
+ "hohenbogen": {
+  "name": "Hohenbogen"
+ },
+ "hohwald-beatenberg": {
+  "name": "Hohwald Beatenberg"
+ },
+ "holiday-valley": {
+  "name": "Holiday Valley"
+ },
+ "holimont": {
+  "name": "Holimont"
+ },
+ "homewood": {
+  "name": "Homewood Ski Area"
+ },
+ "honokidaira": {
+  "en": "Honokidaira Ski Area",
+  "name": "ほうのき平スキー場"
+ },
+ "hoodoo": {
+  "name": "Hoodoo Ski Area"
+ },
+ "hornerbahn-bolsterlang": {
+  "name": "Hörnerbahn Bolsterlang"
+ },
+ "hornindal-skisenter": {
+  "name": "Hornindal skisenter"
+ },
+ "horseshoe-valley": {
+  "name": "Horseshoe Valley Resort"
+ },
+ "hovden-alpinsenter": {
+  "name": "Hovden Alpinsenter"
+ },
+ "howelson-hill": {
+  "name": "Howelson Hill Ski Area"
+ },
+ "hudson-bay-mountain": {
+  "name": "Hudson Bay Mountain"
+ },
+ "huff-hills": {
+  "name": "Huff Hills Ski Resort"
+ },
+ "hundfjallet": {
+  "name": "Hundfjället"
+ },
+ "hundle-thalkirchdorf": {
+  "name": "Skigebiet Hündle-Thalkirchdorf"
+ },
+ "hyland-hills": {
+  "name": "Hyland Hills Ski Area"
+ },
+ "idre-fjall": {
+  "name": "Idre Fjäll"
+ },
+ "idre-himmelfjall": {
+  "name": "Idre Himmelfjäll"
+ },
+ "ifen": {
+  "name": "Skigebiet Ifen"
+ },
+ "iizuna-higashi-kogen": {
+  "en": "IIZUNA HIGASHI KOGEN RESORT",
+  "name": "いいづなリゾートスキー場"
+ },
+ "immenstadt": {
+  "name": "Immenstadt"
+ },
+ "iox-arosa": {
+  "en": "IOX-AROSA",
+  "name": "イオックス・アローザ"
+ },
+ "ishiuchi-maruyama": {
+  "en": "Ishiuchi Maruyama Ski Resort",
+  "ja": "石打丸山スキー場",
+  "name": "石打丸山スキー場"
+ },
+ "isola-2000": {
+  "name": "Isola 2000"
+ },
+ "itoigawa-seaside-valley": {
+  "en": "Itoigawa Seaside Valley Ski Resort",
+  "ja": "糸魚川シーサイドバレースキー場",
+  "name": "糸魚川シーサイドバレースキー場"
+ },
+ "iwappara": {
+  "en": "Iwappara",
+  "name": "岩原スキー場"
+ },
+ "iwate-kogen-snow-park": {
+  "en": "Iwate Kogen Snow Park",
+  "name": "岩手高原スノーパーク"
+ },
+ "jack-frost-mountain": {
+  "name": "Jack Frost Mountain Resort"
+ },
+ "jackson-creek-summit": {
+  "name": "Jackson Creek Summit"
+ },
+ "jakobshorn": {
+  "name": "Jakobshorn"
+ },
+ "janske-lazne-cerna-hora": {
+  "name": "Janské Lázně - Černá hora"
+ },
+ "jarvsobacken": {
+  "name": "Järvsöbacken"
+ },
+ "jasenska-dolina": {
+  "name": "Jasenská dolina"
+ },
+ "jasna-low-tatras": {
+  "name": "Jasna Low Tatras"
+ },
+ "jaun-gastlosen-bergbahnen": {
+  "name": "Jaun-Gastlosen Bergbahnen"
+ },
+ "jaunpass": {
+  "name": "Jaunpass"
+ },
+ "javorinka": {
+  "name": "Javorinka"
+ },
+ "javorovy-vrch": {
+  "name": "Javorový Vrch"
+ },
+ "jeizinen": {
+  "name": "Jeizinen"
+ },
+ "jeunesse-kurikoma": {
+  "en": "Jeunesse Kurikoma Ski Area",
+  "name": "ジュネス栗駒スキー場"
+ },
+ "jiigatake-snow": {
+  "en": "Jiigatake Snow Resort",
+  "name": "爺ガ岳スキー場"
+ },
+ "jiminy-peak": {
+  "name": "Jiminy Peak Resort"
+ },
+ "jochgrimm-passo-oclini": {
+  "de": "Jochgrimm",
+  "it": "Passo Oclini",
+  "name": "Jochgrimm"
+ },
+ "june-mountain": {
+  "name": "June Mountain"
+ },
+ "juwel-alpbachtal-wildschonau": {
+  "name": "Ski Juwel Alpbachtal-Wildschönau"
+ },
+ "juwel-reith-im-alpbachtal": {
+  "name": "Ski Juwel - Reith im Alpbachtal"
+ },
+ "kaimaktsalan": {
+  "name": "Kaimaktsalan"
+ },
+ "kals-matrei": {
+  "name": "Kals-Matrei"
+ },
+ "kampenwand": {
+  "name": "Kampenwand"
+ },
+ "kamui-links": {
+  "en": "Kamui Ski Links",
+  "name": "カムイスキーリンクス"
+ },
+ "kandatsu-kogen-kandatsu-kogen-suki-ba": {
+  "en": "Kandatsu Kogen Ski Resort",
+  "ja": "神立高原スキー場",
+  "name": "神立高原スキー場"
+ },
+ "kandersteg": {
+  "name": "Kandersteg"
+ },
+ "kappl": {
+  "name": "Kappl"
+ },
+ "kaprun-kitzsteinhorn-maiskogel": {
+  "name": "Kaprun - Kitzsteinhorn/Maiskogel"
+ },
+ "karpacz-arena": {
+  "name": "Karpacz Ski Arena"
+ },
+ "kartepe": {
+  "name": "Kartepe"
+ },
+ "kasberg-grunau-almtal": {
+  "name": "Kasberg Grünau - Almtal"
+ },
+ "kashimayari-snow": {
+  "en": "Kashimayari Snow Resort",
+  "ja": "鹿島槍スキー場",
+  "name": "鹿島槍スキー場"
+ },
+ "kasprowy-wierch": {
+  "name": "Kasprowy Wierch"
+ },
+ "katashina-kogen": {
+  "en": "Katashina Kogen Ski Resort",
+  "name": "かたしな高原スキー場"
+ },
+ "katashina-ogna-hotaka-snow": {
+  "en": "Katashina Ogna Hotaka Snow Resort",
+  "name": "武尊スキー場"
+ },
+ "katschberg-aineck": {
+  "name": "Katschberg-Aineck"
+ },
+ "kaunertaler-gletscher": {
+  "de": "Kaunertaler Gletscher",
+  "name": "Kaunertaler Gletscher"
+ },
+ "kawaba-kawaba-suki-ba": {
+  "en": "Kawaba Ski Resort",
+  "ja": "川場スキー場",
+  "name": "川場スキー場"
+ },
+ "kayseri-erciyes": {
+  "name": "Kayseri-Erciyes"
+ },
+ "kelly-canyon": {
+  "name": "Kelly Canyon Ski Resort"
+ },
+ "kicking-horse": {
+  "name": "Kicking Horse Resort"
+ },
+ "kiental": {
+  "name": "Kiental"
+ },
+ "kimberley-alpine": {
+  "name": "Kimberley Alpine Resort"
+ },
+ "king-pine": {
+  "name": "King Pine"
+ },
+ "kirkwood-mountain": {
+  "name": "Kirkwood Mountain Resort"
+ },
+ "kiroro": {
+  "en": "Kiroro Resort",
+  "ja": "キロロリゾート",
+  "name": "キロロリゾート"
+ },
+ "kissing-bridge": {
+  "name": "Kissing Bridge"
+ },
+ "kitashiga-komaruyama-kitashiga-komaruyam": {
+  "en": "Kitashiga Komaruyama Ski Resort",
+  "ja": "北志賀小丸山スキー場",
+  "name": "北志賀小丸山スキー場"
+ },
+ "kittelfjall": {
+  "name": "Kittelfjäll"
+ },
+ "kitzski": {
+  "name": "KitzSki"
+ },
+ "klappen": {
+  "name": "Kläppen"
+ },
+ "klimpfjallsbackarna": {
+  "name": "Klimpfjällsbackarna"
+ },
+ "klovsjo-storhogna": {
+  "name": "Klövsjö / Storhogna"
+ },
+ "koide": {
+  "en": "Koide Ski Area",
+  "name": "小出スキー場"
+ },
+ "kolasin-1450-kolasin-1450-rezort-1450": {
+  "name": "Kolašin 1450 ski resort"
+ },
+ "kolasin-1600": {
+  "name": "Kolašin 1600"
+ },
+ "kompleks-pilsko-jontek": {
+  "name": "Kompleks Pilsko-Jontek"
+ },
+ "kouty": {
+  "name": "Kouty"
+ },
+ "kralicak": {
+  "name": "Ski Králičák"
+ },
+ "kranjska-gora": {
+  "name": "Kranjska Gora"
+ },
+ "kreischberg": {
+  "name": "Kreischberg"
+ },
+ "kristberg-silbertal": {
+  "name": "Kristberg-Silbertal"
+ },
+ "kronplatz-plan-de-corones-kronplatz-plan": {
+  "de": "Kronplatz",
+  "it": "Plan de Corones",
+  "name": "Kronplatz - Plan de Corones"
+ },
+ "krvavec": {
+  "name": "Krvavec"
+ },
+ "kubinska-hola": {
+  "name": "Kubínská hola"
+ },
+ "kungsberget": {
+  "name": "Kungsberget"
+ },
+ "kusatsu-onsen": {
+  "en": "Kusatsu Onsen Ski Resort",
+  "name": "草津温泉スキー場"
+ },
+ "kuzuryu": {
+  "en": "Kuzuryu Ski Resort",
+  "name": "九頭竜スキー場"
+ },
+ "kvitfjell": {
+  "name": "Kvitfjell"
+ },
+ "kyowa-snow-park": {
+  "en": "Kyowa Snow Park",
+  "name": "大仙市営協和スキー場"
+ },
+ "l-alpe-du-grand-serre": {
+  "name": "L'Alpe du Grand Serre"
+ },
+ "l-audibergue": {
+  "name": "L'Audibergue"
+ },
+ "la-berra": {
+  "name": "La Berra"
+ },
+ "la-bresse-hohneck": {
+  "name": "La Bresse - Hohneck"
+ },
+ "la-bresse-lispach": {
+  "name": "La Bresse - Lispach"
+ },
+ "la-clusaz": {
+  "name": "La Clusaz"
+ },
+ "la-feclaz": {
+  "name": "La Féclaz"
+ },
+ "la-forclaz": {
+  "name": "La Forclaz"
+ },
+ "la-fouly": {
+  "name": "La Fouly"
+ },
+ "la-molina": {
+  "name": "La Molina"
+ },
+ "la-norma": {
+  "name": "La Norma"
+ },
+ "la-parva": {
+  "name": "La Parva"
+ },
+ "la-poya-chamonix": {
+  "name": "La Poya (Chamonix)"
+ },
+ "la-quillane": {
+  "name": "La Quillane"
+ },
+ "la-rosiere": {
+  "name": "La Rosière"
+ },
+ "la-thuile": {
+  "name": "La Thuile ski"
+ },
+ "la-tuque": {
+  "name": "Ski La Tuque"
+ },
+ "labrador-mountain": {
+  "name": "Labrador Mountain"
+ },
+ "lachtal": {
+  "name": "Lachtal"
+ },
+ "lackenhof-otscher": {
+  "name": "Lackenhof - Ötscher"
+ },
+ "lagazuoi-5-torri": {
+  "name": "Lagazuoi - 5 Torri"
+ },
+ "lagorai": {
+  "name": "Lagorai"
+ },
+ "lake-louise": {
+  "name": "Lake Louise Ski Area"
+ },
+ "lakeridge": {
+  "name": "Ski Lakeridge"
+ },
+ "las-lenas": {
+  "name": "Las Leñas"
+ },
+ "latemar-dolomites": {
+  "name": "Latemar Dolomites"
+ },
+ "laurel-mountain": {
+  "name": "Laurel Mountain Ski Resort"
+ },
+ "laye": {
+  "name": "Laye"
+ },
+ "le-chazelet": {
+  "name": "Le Chazelet"
+ },
+ "le-collet-d-allevard": {
+  "name": "Le Collet d'Allevard"
+ },
+ "le-grand-bornand": {
+  "name": "Le Grand-Bornand"
+ },
+ "le-grand-domaine": {
+  "name": "Le Grand Domaine"
+ },
+ "le-grand-massif": {
+  "name": "Le Grand Massif"
+ },
+ "le-granier": {
+  "name": "Le Granier"
+ },
+ "le-lioran": {
+  "name": "Le Lioran"
+ },
+ "le-massif": {
+  "name": "Le Massif"
+ },
+ "le-revard": {
+  "name": "Le Revard"
+ },
+ "le-sauze-1400-le-super-sauze-1700": {
+  "name": "Le Sauze 1400 / Le Super-Sauze 1700"
+ },
+ "le-semnoz": {
+  "name": "Le Semnoz"
+ },
+ "lecht-2090": {
+  "name": "Lecht 2090"
+ },
+ "lelex": {
+  "name": "Lélex"
+ },
+ "lemelette": {
+  "name": "leMelette"
+ },
+ "lermoos-grubigstein": {
+  "name": "Lermoos Grubigstein"
+ },
+ "les-7-laux": {
+  "name": "Les 7 Laux"
+ },
+ "les-angles-els-angles": {
+  "name": "Les Angles"
+ },
+ "les-deux-alpes": {
+  "name": "Les Deux Alpes"
+ },
+ "les-entremonts": {
+  "name": "Les Entremonts"
+ },
+ "les-grands-montets": {
+  "name": "Les Grands Montets"
+ },
+ "les-karellis": {
+  "name": "Les Karellis"
+ },
+ "les-marecottes": {
+  "name": "Les Marecottes"
+ },
+ "les-monts-d-olmes": {
+  "name": "Les Monts d'Olmes"
+ },
+ "les-orres": {
+  "name": "Les Orres"
+ },
+ "les-paccots": {
+  "name": "Les Paccots"
+ },
+ "les-pleiades": {
+  "name": "Les Pléiades"
+ },
+ "les-sybelles": {
+  "name": "Les Sybelles"
+ },
+ "leukerbad-torrent": {
+  "name": "Leukerbad (Torrent)"
+ },
+ "levin-hiihtokeskus-levi": {
+  "en": "Levi Ski Resort",
+  "name": "Levin hiihtokeskus"
+ },
+ "leysin": {
+  "name": "Leysin"
+ },
+ "liberty-mountain": {
+  "name": "Liberty Mountain Resort"
+ },
+ "liepkalnis-lipowka": {
+  "name": "Liepkalnis"
+ },
+ "liftanlagen-oberwilhams": {
+  "name": "Liftanlagen Oberwilhams"
+ },
+ "lindvallen": {
+  "name": "Lindvallen"
+ },
+ "liptovska-teplicka-smreciny": {
+  "name": "Liptovská Teplička - Smrečiny"
+ },
+ "litmanova": {
+  "name": "Litmanová"
+ },
+ "little-hill": {
+  "name": "Little Ski Hill"
+ },
+ "ljosland-skisenter": {
+  "name": "Ljosland skisenter"
+ },
+ "lofsdalen": {
+  "name": "Lofsdalen"
+ },
+ "lookout-pass": {
+  "name": "Lookout Pass"
+ },
+ "los-puquios": {
+  "name": "Los Puquios"
+ },
+ "lost-trail": {
+  "name": "Lost Trail"
+ },
+ "lost-valley": {
+  "name": "Lost Valley Ski Area"
+ },
+ "loup-loup-bowl": {
+  "name": "Loup Loup Ski Bowl"
+ },
+ "loveland-basin": {
+  "name": "Loveland Basin Ski Area"
+ },
+ "loveland-valley": {
+  "name": "Loveland Valley Ski Area"
+ },
+ "lus-la-jarjatte": {
+  "name": "Lus la Jarjatte"
+ },
+ "lutsen-mountains": {
+  "name": "Lutsen Mountains"
+ },
+ "macugnaga-belvedere": {
+  "name": "Macugnaga - Belvedere"
+ },
+ "macugnaga-moro": {
+  "name": "Macugnaga - Moro"
+ },
+ "mad-river-glen": {
+  "name": "Mad River Glen"
+ },
+ "mad-river-mountain": {
+  "name": "Mad River Mountain"
+ },
+ "madarao-kogen-mountain": {
+  "en": "Madarao Kogen Mountain Resort",
+  "name": "斑尾高原スキー場"
+ },
+ "madawaska-mountain": {
+  "name": "Madawaska Mountain"
+ },
+ "madrisa": {
+  "name": "Madrisa"
+ },
+ "makov": {
+  "name": "Ski Makov"
+ },
+ "makov-kasarne": {
+  "name": "Makov - Kasárne"
+ },
+ "malbun": {
+  "name": "Malbun"
+ },
+ "malenovice": {
+  "name": "Ski Malenovice"
+ },
+ "malino-brdo": {
+  "name": "Malinô Brdo"
+ },
+ "malyovitsa": {
+  "name": "Malyovitsa"
+ },
+ "manganui": {
+  "name": "Manganui"
+ },
+ "manning-park": {
+  "name": "Manning Park Resort"
+ },
+ "maple-ridge": {
+  "name": "Maple Ski Ridge"
+ },
+ "marbachegg": {
+  "name": "Marbachegg"
+ },
+ "marble-mountain": {
+  "name": "Marble Mountain"
+ },
+ "marmolada": {
+  "name": "Marmolada"
+ },
+ "marmot-basin": {
+  "name": "Marmot Basin"
+ },
+ "martinske-hole-zilina-065bb4": {
+  "name": "Martinské Hole"
+ },
+ "marunuma-kogen": {
+  "en": "Marunuma Kogen Ski Resort",
+  "name": "丸沼高原スキー場"
+ },
+ "massanutten": {
+  "name": "Massanutten Resort"
+ },
+ "master-lesser-poland-voivodeship-eec299": {
+  "name": "Master-Ski"
+ },
+ "mayrhofen-hippach": {
+  "name": "Mayrhofen Hippach"
+ },
+ "mccauley-mountain": {
+  "name": "McCauley Mountain Ski Area"
+ },
+ "mcintyre": {
+  "name": "McIntyre Ski Area"
+ },
+ "medicine-lodge": {
+  "name": "Medicine Lodge Ski Area"
+ },
+ "megahiraonsen-megahira": {
+  "en": "Megahiraonsen Megahira Ski Area",
+  "name": "女鹿平温泉めがひらスキー場"
+ },
+ "meiho": {
+  "en": "Meiho Ski Resort",
+  "name": "めいほうスキー場"
+ },
+ "meiringen-hasliberg": {
+  "name": "Meiringen - Hasliberg"
+ },
+ "melchsee-frutt": {
+  "name": "Melchsee-Frutt"
+ },
+ "meraker-alpinsenter": {
+  "name": "Meråker alpinsenter"
+ },
+ "metabief-mont-d-or": {
+  "name": "Metabief - Mont d'or"
+ },
+ "mijanes-donezan": {
+  "name": "Mijanès-Donezan"
+ },
+ "mijoux-la-faucille": {
+  "name": "Mijoux - La Faucille"
+ },
+ "milzkalns": {
+  "name": "Milzkalns"
+ },
+ "minakami-kogen": {
+  "en": "Minakami Kogen Ski Resort",
+  "name": "水上高原スキーリゾート"
+ },
+ "minami-furano": {
+  "en": "Minami Furano",
+  "name": "国設南ふらのスキー場"
+ },
+ "minenohara-kogen": {
+  "en": "Minenohara Kogen",
+  "ja": "峰の原高原スキー場",
+  "name": "峰の原高原スキー場"
+ },
+ "minowa": {
+  "en": "Minowa Ski Resort",
+  "ja": "箕輪スキー場",
+  "name": "箕輪スキー場"
+ },
+ "misery-mountain-hill": {
+  "name": "Misery Mountain Ski Hill"
+ },
+ "mission-ridge": {
+  "name": "Mission Ridge"
+ },
+ "mitterdorf": {
+  "name": "Mitterdorf"
+ },
+ "miyagi-zao-shichikashuku": {
+  "en": "Miyagi Zao Shichikashuku",
+  "name": "みやぎ蔵王七ヶ宿スキー場"
+ },
+ "miyagi-zao-shiroishi": {
+  "en": "Miyagi Zao Shiroishi Ski Resort",
+  "name": "みやぎ蔵王白石スキー場"
+ },
+ "miyagi-zao-sumikawasu-snow-park": {
+  "en": "Miyagi Zao Sumikawasu Snow Park",
+  "name": "みやぎ蔵王スキー場 すみかわスノーパーク"
+ },
+ "mizuho-highland": {
+  "en": "Mizuho Highland",
+  "name": "瑞穂ハイランド"
+ },
+ "mlade-buky": {
+  "name": "Mladé Buky"
+ },
+ "monarch-mountain": {
+  "name": "Monarch Mountain"
+ },
+ "monichkirchen-mariensee": {
+  "name": "Mönichkirchen - Mariensee"
+ },
+ "mont-blanc": {
+  "name": "Ski Mont Blanc"
+ },
+ "mont-cascades": {
+  "name": "Mont Cascades Ski"
+ },
+ "mont-du-lac": {
+  "name": "Mont du Lac"
+ },
+ "mont-gabriel": {
+  "name": "Ski Mont Gabriel"
+ },
+ "mont-grand-fonds-quebec-f5eaf0": {
+  "name": "Mont Grand-Fonds"
+ },
+ "mont-habitant": {
+  "name": "Mont Habitant"
+ },
+ "mont-orford": {
+  "name": "Mont Orford"
+ },
+ "mont-orignal": {
+  "name": "Mont Orignal"
+ },
+ "mont-rigaud": {
+  "name": "Mont Rigaud"
+ },
+ "mont-ripley": {
+  "name": "Mont Ripley Ski Area"
+ },
+ "mont-sainte-anne": {
+  "name": "Mont-Sainte-Anne"
+ },
+ "mont-saxonnex": {
+  "name": "Mont Saxonnex"
+ },
+ "mont-serein": {
+  "name": "Mont Serein"
+ },
+ "mont-ste-marie": {
+  "name": "Mont Ste. Marie"
+ },
+ "mont-tremblant-mont-tremblant": {
+  "fr": "Station Mont Tremblant",
+  "name": "Mont Tremblant Resort"
+ },
+ "montage-mountain": {
+  "name": "Montage Mountain Ski Area"
+ },
+ "montagnes-de-lans": {
+  "name": "Montagnes de Lans"
+ },
+ "montana-snowbowl": {
+  "name": "Montana Snowbowl"
+ },
+ "montcalm": {
+  "name": "Ski Montcalm"
+ },
+ "monte-bondone": {
+  "name": "Monte Bondone"
+ },
+ "monte-popolo-eben-im-pongau": {
+  "name": "Monte Popolo - Eben im Pongau"
+ },
+ "monte-pora": {
+  "name": "Monte Pora"
+ },
+ "montgenevre": {
+  "name": "Montgenèvre"
+ },
+ "morin-heights": {
+  "name": "Ski Morin Heights"
+ },
+ "mount-abram": {
+  "name": "Mount Abram"
+ },
+ "mount-ashland": {
+  "name": "Mount Ashland"
+ },
+ "mount-bohemia": {
+  "name": "Mount Bohemia"
+ },
+ "mount-buller": {
+  "name": "Mount Buller"
+ },
+ "mount-cain-alpine-park": {
+  "name": "Mount Cain Alpine Park"
+ },
+ "mount-cheeseman": {
+  "name": "Mount Cheeseman Ski Area"
+ },
+ "mount-dobson-field": {
+  "name": "Mount Dobson Ski Field"
+ },
+ "mount-gull": {
+  "name": "Mount Ski Gull"
+ },
+ "mount-hermon-centro-de-esqui-monte-hermo": {
+  "en": "Mount Hermon ski resort",
+  "es": "Centro de esquí Monte Hermón",
+  "name": "אתר סקי הר החרמון"
+ },
+ "mount-hotham": {
+  "name": "Mount Hotham"
+ },
+ "mount-hutt": {
+  "name": "Mount Hutt Ski Area"
+ },
+ "mount-kato": {
+  "name": "Mount Kato Ski Area"
+ },
+ "mount-lemmon-valley": {
+  "name": "Mount Lemmon Ski Valley"
+ },
+ "mount-lyford-alpine": {
+  "name": "Mount Lyford Alpine Resort"
+ },
+ "mount-peter": {
+  "name": "Mount Peter"
+ },
+ "mount-pleasant-of-edinboro": {
+  "name": "Mount Pleasant of Edinboro"
+ },
+ "mount-racey": {
+  "en": "Mount Racey",
+  "name": "マウントレースイスキー場"
+ },
+ "mount-rose-tahoe": {
+  "name": "Mount Rose Ski Tahoe"
+ },
+ "mount-sunapee": {
+  "name": "Mount Sunapee"
+ },
+ "mount-timothy": {
+  "name": "Mount Timothy"
+ },
+ "mount-washington-alpine": {
+  "name": "Mount Washington Alpine Resort"
+ },
+ "mount-zion": {
+  "name": "Mount Zion Ski Area"
+ },
+ "mountain-creek": {
+  "name": "Mountain Creek"
+ },
+ "mountain-high": {
+  "name": "Mountain High"
+ },
+ "mt-bachelor": {
+  "name": "Mt. Bachelor"
+ },
+ "mt-baker": {
+  "name": "Mt Baker"
+ },
+ "mt-baldy": {
+  "name": "Mt. Baldy"
+ },
+ "mt-brighton": {
+  "name": "Mt Brighton"
+ },
+ "mt-holly-snowboard": {
+  "name": "Mt. Holly Ski & Snowboard Resort"
+ },
+ "mt-hood-meadows": {
+  "name": "Mt. Hood Meadows Ski Resort"
+ },
+ "mt-hood-skibowl": {
+  "name": "Mt. Hood Skibowl"
+ },
+ "mt-la-crosse": {
+  "name": "Mt. La Crosse"
+ },
+ "mt-norquay": {
+  "name": "Mt Norquay"
+ },
+ "mt-seymour": {
+  "name": "Mt Seymour"
+ },
+ "mt-spokane": {
+  "name": "Mt. Spokane"
+ },
+ "mt-t": {
+  "en": "Mt. T",
+  "name": "谷川岳天神平スキー場"
+ },
+ "muikamachi-hakkaisan": {
+  "en": "Muikamachi Hakkaisan",
+  "name": "八海山スキー場"
+ },
+ "muju-deogyusan-muju-deogyusan": {
+  "en": "Muju Deogyusan Resort",
+  "ko": "무주덕유산리조트",
+  "name": "무주덕유산리조트 (Muju Deogyusan Resort)"
+ },
+ "mulligan-s-hollow": {
+  "name": "Mulligan's Hollow"
+ },
+ "muntele-mic": {
+  "name": "Muntele Mic"
+ },
+ "myoko-suginohara": {
+  "en": "Myoko Suginohara Ski Resort",
+  "ja": "妙高杉ノ原スキー場",
+  "name": "妙高杉ノ原スキー場"
+ },
+ "myrkdalen": {
+  "name": "Myrkdalen"
+ },
+ "mystery-mountain-winter-park": {
+  "name": "Mystery Mountain Winter Park"
+ },
+ "nad-nadrazim-belveder": {
+  "name": "Nad Nádražím - Belveder"
+ },
+ "nagyvillam-sipalya-visegrad": {
+  "name": "Nagyvillám Sípálya Visegrád"
+ },
+ "nakiska": {
+  "name": "Nakiska"
+ },
+ "nanshan": {
+  "en": "Nanshan Ski Resort",
+  "zh": "南山滑雪场",
+  "name": "南山滑雪场"
+ },
+ "nara": {
+  "name": "Nara"
+ },
+ "narvikfjellet": {
+  "name": "Narvikfjellet Ski Resort"
+ },
+ "nashoba-valley": {
+  "name": "Nashoba Valley Ski Area"
+ },
+ "naspa-garden-nasupa-suki-gaden": {
+  "en": "NASPA Ski Garden",
+  "ja": "ナスパスキーガーデン",
+  "name": "ナスパスキーガーデン"
+ },
+ "nassfeld-mokrine": {
+  "name": "Nassfeld"
+ },
+ "nax-mont-noble": {
+  "name": "Nax - Mont Noble"
+ },
+ "nayoro-piyashiri": {
+  "en": "Nayoro Piyashiri",
+  "name": "ピヤシリスキー場"
+ },
+ "nebelhorn": {
+  "name": "Skigebiet Nebelhorn"
+ },
+ "nesfjellet-alpinsenter": {
+  "name": "Nesfjellet Alpinsenter"
+ },
+ "nesselwang-alpspitzbahnen": {
+  "name": "Nesselwang - Alpspitzbahnen"
+ },
+ "nevis-range": {
+  "name": "Nevis Range"
+ },
+ "new-greenpia-tsunan": {
+  "en": "New Greenpia Tsunan",
+  "name": "ニュー・グリーンピア"
+ },
+ "niederalpl": {
+  "name": "Niederalpl"
+ },
+ "niederau-wildschonau": {
+  "name": "Niederau (Wildschönau)"
+ },
+ "niseko-united": {
+  "en": "Niseko United",
+  "ja": "ニセコユナイテッド",
+  "name": "ニセコユナイテッド"
+ },
+ "nordic-mountain": {
+  "name": "Nordic Mountain"
+ },
+ "norefjell": {
+  "name": "Norefjell"
+ },
+ "norn-minakami": {
+  "en": "Norn Minakami",
+  "name": "ノルン水上"
+ },
+ "northeast-slopes": {
+  "name": "Northeast Slopes"
+ },
+ "northstar-at-tahoe": {
+  "name": "Northstar at Tahoe Resort"
+ },
+ "norway-mountain": {
+  "name": "Norway Mountain Ski Resort"
+ },
+ "novy-hrozenkov-vranca": {
+  "name": "Nový Hrozenkov - Vranča"
+ },
+ "nowa-osada": {
+  "name": "Nowa Osada"
+ },
+ "nozawa-onsen": {
+  "en": "Nozawa Onsen",
+  "ja": "野沢温泉スキー場",
+  "name": "野沢温泉スキー場"
+ },
+ "nub-s-nob": {
+  "name": "Nub's Nob"
+ },
+ "numajiri": {
+  "en": "Numajiri Ski",
+  "name": "沼尻スキー場"
+ },
+ "nybroberget": {
+  "name": "Nybroberget"
+ },
+ "obergurgl-hochgurgl": {
+  "name": "Obergurgl-Hochgurgl"
+ },
+ "oberholz-farner": {
+  "name": "Oberholz - Farner"
+ },
+ "obersaxen": {
+  "name": "Obersaxen"
+ },
+ "obertauern": {
+  "name": "Obertauern"
+ },
+ "oberwiesenthal": {
+  "name": "Skigebiet Oberwiesenthal"
+ },
+ "oc-bjelasnica-zoi-84": {
+  "name": "OC Bjelašnica ZOI '84"
+ },
+ "ofterschwang-gunzesried": {
+  "name": "Ofterschwang/​Gunzesried"
+ },
+ "oguna-hotaka": {
+  "en": "Oguna Hotaka Ski Area",
+  "name": "オグナほたかスキー場"
+ },
+ "oi-qaragai": {
+  "name": "Oi-Qaragai"
+ },
+ "ojiro": {
+  "en": "Ojiro Ski Resort",
+  "name": "おじろスキー場"
+ },
+ "okunakayamakogen": {
+  "en": "Okunakayamakogen Ski Area",
+  "name": "奥中山高原スキー場"
+ },
+ "okutadami-maruyama": {
+  "en": "Okutadami Maruyama Ski Resort",
+  "name": "奥只見丸山スキー場"
+ },
+ "olos": {
+  "name": "Olos Ski Resort"
+ },
+ "oppdal-skisenter": {
+  "name": "Oppdal Skisenter"
+ },
+ "orava-snow": {
+  "name": "Orava Snow"
+ },
+ "orcieres-merlette": {
+  "name": "Orcières Merlette"
+ },
+ "ordino-arcalis": {
+  "name": "Ordino-Arcalis"
+ },
+ "osa": {
+  "en": "Osa Ski Resort",
+  "name": "芸北高原大佐スキー場"
+ },
+ "oslo-skisenter": {
+  "name": "Oslo Skisenter"
+ },
+ "osorakan-snow-park": {
+  "en": "Osorakan Snow Park",
+  "name": "恐羅漢スノーパーク"
+ },
+ "ovronnaz": {
+  "name": "Ovronnaz"
+ },
+ "owani-onsen-international": {
+  "en": "Owani Onsen Ski Resort International Area",
+  "name": "大鰐温泉スキー場 国際エリア"
+ },
+ "owl-s-head": {
+  "name": "Owl's Head"
+ },
+ "paganella-sciistica-andalo-fai-della-pag": {
+  "it": "Area sciistica Andalo Fai della Paganella",
+  "name": "Paganella"
+ },
+ "pajarito-mountain": {
+  "name": "Pajarito Mountain"
+ },
+ "palcall-tsumagoi-hotel": {
+  "en": "Palcall Tsumagoi Resort Ski & Hotel",
+  "name": "パルコール嬬恋リゾート スキー & ホテル"
+ },
+ "paljakan-matkailu-ja-hiihtokeskus": {
+  "name": "Paljakan matkailu- ja hiihtokeskus"
+ },
+ "pallas-hiihtokeskus-pallas": {
+  "en": "Pallas Ski Resort",
+  "name": "Pallas Ski Resort"
+ },
+ "pamporovo": {
+  "name": "Pamporovo"
+ },
+ "panorama-mountain": {
+  "name": "Panorama Mountain Resort"
+ },
+ "park-snow-donovaly": {
+  "name": "Park snow Donovaly"
+ },
+ "pass-powderkeg": {
+  "name": "Pass Powderkeg ski"
+ },
+ "passo-stelvio-stilfserjoch": {
+  "name": "Passo Stelvio - Stilfserjoch"
+ },
+ "patscherkofel": {
+  "name": "Patscherkofel Ski"
+ },
+ "pebble-creek": {
+  "name": "Pebble Creek"
+ },
+ "peek-n-peak": {
+  "name": "Peek'n Peak Ski Area"
+ },
+ "pejo-3000": {
+  "name": "Pejo 3000"
+ },
+ "pelion-agriolefkes-centre": {
+  "en": "Pelion Agriolefkes Ski Centre",
+  "name": "Χιονοδρομικό Κέντρο Πηλίου Αγριόλευκες"
+ },
+ "pelvoux-vallouise": {
+  "name": "Pelvoux-Vallouise"
+ },
+ "perfect-north-slopes": {
+  "name": "Perfect North Slopes"
+ },
+ "perisher": {
+  "name": "Perisher"
+ },
+ "peyragudes": {
+  "name": "Peyragudes"
+ },
+ "pheonix-park": {
+  "en": "Pheonix Park",
+  "name": "휘닉스 평창"
+ },
+ "phoenix-mountain": {
+  "name": "Phoenix Mountain"
+ },
+ "piancavallo": {
+  "name": "Piancavallo"
+ },
+ "piani-di-bobbio-valtorta-skiarea": {
+  "name": "Piani di Bobbio - Valtorta Skiarea"
+ },
+ "pico-mountain": {
+  "name": "Pico Mountain Resort"
+ },
+ "pila": {
+  "name": "Pila ski"
+ },
+ "pine-knob-snowboard": {
+  "name": "Pine Knob Ski & Snowboard Resort"
+ },
+ "pine-mountain-hill": {
+  "name": "Pine Mountain Ski Hill"
+ },
+ "pippu-slopes-pippu-sukijo": {
+  "en": "Pippu Ski Slopes",
+  "name": "ぴっぷスキー場"
+ },
+ "planai-hochwurzen": {
+  "name": "Planai & Hochwurzen"
+ },
+ "platak": {
+  "name": "Platak"
+ },
+ "plattekill-mountain": {
+  "name": "Plattekill Mountain Ski Area"
+ },
+ "pleasant-mountain": {
+  "name": "Pleasant Mountain"
+ },
+ "poiana-brasov": {
+  "name": "Poiana Brașov"
+ },
+ "poley-mountain": {
+  "name": "Poley Mountain Ski Area"
+ },
+ "polytech": {
+  "en": "Polytech ski resort",
+  "name": "Горнолыжная база Политех"
+ },
+ "pomerelle-mountain": {
+  "name": "Pomerelle Mountain Resort"
+ },
+ "ponte-di-legno-passo-tonale": {
+  "name": "Ponte di Legno - Passo Tonale"
+ },
+ "porcupine-mountains-winter-sports-comple": {
+  "name": "Porcupine Mountains Winter Sports Complex"
+ },
+ "porters": {
+  "name": "Porters Ski Area"
+ },
+ "portillo": {
+  "name": "Portillo"
+ },
+ "postalm": {
+  "name": "Postalm"
+ },
+ "powder-king-mountain": {
+  "name": "Powder King Mountain Resort"
+ },
+ "powder-mountain": {
+  "name": "Powder Mountain Ski Resort"
+ },
+ "powder-ridge-minnesota": {
+  "name": "Powder Ridge"
+ },
+ "powderhorn": {
+  "name": "Powderhorn"
+ },
+ "prali": {
+  "name": "Prali"
+ },
+ "pralognan-la-vanoise": {
+  "name": "Pralognan-la-Vanoise"
+ },
+ "praz-de-lys-sommand": {
+  "name": "Praz de Lys Sommand"
+ },
+ "prince-hotels-and-resorts-karuizawa": {
+  "en": "Prince Hotels and Resorts Karuizawa",
+  "name": "軽井沢プリンスホテルスキー場"
+ },
+ "purgatory": {
+  "name": "Purgatory Resort"
+ },
+ "puy-saint-vincent": {
+  "name": "Puy-Saint-Vincent"
+ },
+ "quechee": {
+  "name": "Ski Quechee"
+ },
+ "queyras-arvieux": {
+  "name": "Queyras - Arvieux"
+ },
+ "queyras-ceillac": {
+  "name": "Queyras - Ceillac"
+ },
+ "queyras-haut-guil-abries": {
+  "name": "Queyras - Haut-Guil (Abriès)"
+ },
+ "queyras-molines-saint-veran": {
+  "name": "Queyras - Molines/Saint-Véran"
+ },
+ "rabbit-hill-snow": {
+  "name": "Rabbit Hill Snow Resort"
+ },
+ "radstadt-altenmarkt": {
+  "name": "Radstadt - Altenmarkt"
+ },
+ "raggal": {
+  "name": "Raggal"
+ },
+ "ramundberget": {
+  "name": "Ramundberget"
+ },
+ "rangger-kopfl": {
+  "name": "Rangger Köpfl"
+ },
+ "rathvel": {
+  "name": "Rathvel"
+ },
+ "ratschings-jaufen": {
+  "name": "Ratschings-Jaufen"
+ },
+ "rauland-skisenter-2": {
+  "name": "Rauland skisenter"
+ },
+ "raurisertal": {
+  "name": "Raurisertal"
+ },
+ "reallon": {
+  "name": "Réallon"
+ },
+ "red-lodge-mountain": {
+  "name": "Red Lodge Mountain"
+ },
+ "red-mountain": {
+  "name": "Red Mountain Resort"
+ },
+ "rein-in-taufers-riva-di-tures-rein-in-ta": {
+  "de": "Rein in Taufers",
+  "it": "Riva di Tures",
+  "name": "Rein in Taufers - Riva di Tures"
+ },
+ "reiteralm": {
+  "name": "Reiteralm"
+ },
+ "resort-beijing-050860": {
+  "name": "军都山滑雪场"
+ },
+ "resort-beijing-343375": {
+  "name": "西山滑雪场"
+ },
+ "resort-bogovinje-municipality": {
+  "name": "Скијачки центар Попова шапка"
+ },
+ "resort-hebei-10ae86": {
+  "name": "太舞滑雪场"
+ },
+ "resort-hebei-504760": {
+  "name": "雪如意滑雪场"
+ },
+ "resort-hebei-958659": {
+  "name": "富龙滑雪场"
+ },
+ "resort-hebei-aad9d1": {
+  "name": "翠云山银河滑雪场"
+ },
+ "resort-hebei-b2201b": {
+  "name": "涞源七山滑雪场"
+ },
+ "resort-hebei-c5960e": {
+  "name": "金山岭滑雪场"
+ },
+ "resort-hebei-d6b4a4": {
+  "name": "多乐美地度假山庄&滑雪场"
+ },
+ "resort-heilongjiang-c1de4b": {
+  "name": "亚布力阳光滑雪度假区"
+ },
+ "resort-henan": {
+  "name": "嵩顶滑雪场"
+ },
+ "resort-inner-mongolia-07484f": {
+  "name": "马鬃山滑雪场"
+ },
+ "resort-jilin-8ee1c9": {
+  "name": "天定山滑雪场"
+ },
+ "resort-khanty-mansi": {
+  "name": "Каменный мыс"
+ },
+ "resort-leningrad": {
+  "name": "Золотая Долина"
+ },
+ "resort-liaoning-ab0f23": {
+  "name": "东北亚滑雪场"
+ },
+ "resort-lviv": {
+  "name": "Гірськолижний комплекс \"Плай\""
+ },
+ "resort-murmansk": {
+  "name": "Большой Вудъявр"
+ },
+ "resort-nizhny-novgorod": {
+  "name": "Горнолыжный комплекс \"Хабарское\""
+ },
+ "resort-north-ossetia-alania": {
+  "name": "Мамисон"
+ },
+ "resort-shanxi": {
+  "name": "大同万龙白登山国际滑雪场"
+ },
+ "resort-sichuan-4bed4a": {
+  "name": "羌人谷滑雪场"
+ },
+ "resort-sichuan-75041c": {
+  "name": "西岭雪山滑雪场"
+ },
+ "resort-udmurt": {
+  "name": "СТЦ Нечкино"
+ },
+ "resort-xinjiang-uyghur-1d4e49": {
+  "name": "丝绸之路滑雪场"
+ },
+ "resort-xinjiang-uyghur-6230ab": {
+  "name": "禾木（吉克普林）国际滑雪度假区"
+ },
+ "revelstoke-mountain": {
+  "name": "Revelstoke Mountain Resort"
+ },
+ "rieseralm": {
+  "name": "Rieseralm"
+ },
+ "riesneralm-donnersbachwald": {
+  "name": "Riesneralm - Donnersbachwald"
+ },
+ "rifflsee": {
+  "name": "Rifflsee"
+ },
+ "riihivuori": {
+  "name": "Riihivuori Resort"
+ },
+ "riksgransen": {
+  "name": "Riksgränsen"
+ },
+ "rinerhorn": {
+  "name": "Rinerhorn"
+ },
+ "riserva-bianca": {
+  "name": "Riserva Bianca"
+ },
+ "rittner-horn-corno-del-renon": {
+  "name": "Rittner Horn - Corno del Renon"
+ },
+ "rldal-skisenter": {
+  "name": "Røldal Skisenter"
+ },
+ "roc-d-enfer": {
+  "name": "Roc d'Enfer"
+ },
+ "romme-alpin": {
+  "name": "Romme Alpin"
+ },
+ "rosa-khutor": {
+  "en": "Rosa Khutor",
+  "name": "Роза Хутор"
+ },
+ "rosskopf": {
+  "name": "Rosskopf"
+ },
+ "rosswald": {
+  "name": "Rosswald"
+ },
+ "rotarun": {
+  "name": "Rotarun Ski Area"
+ },
+ "rothwald": {
+  "name": "Rothwald"
+ },
+ "roundhill-field": {
+  "name": "Roundhill Ski Field"
+ },
+ "roundtop-mountain": {
+  "name": "Roundtop Mountain Resort"
+ },
+ "rros-alpinsenter-hummelfjell": {
+  "name": "Røros Alpinsenter Hummelfjell"
+ },
+ "rucaski": {
+  "name": "Rucaski"
+ },
+ "rukatunturi-ruka": {
+  "name": "Rukatunturi"
+ },
+ "saariselka-laskuttelukeskus-sport-saaris": {
+  "name": "Ski Saariselkä"
+ },
+ "saas-almagell-furggstalden-heidbodme": {
+  "name": "Saas-Almagell - Furggstalden/Heidbodme"
+ },
+ "saas-fee": {
+  "name": "Saas Fee"
+ },
+ "saas-grund": {
+  "name": "Saas Grund"
+ },
+ "sachty": {
+  "name": "Ski Šachty"
+ },
+ "sahoro": {
+  "en": "Sahoro",
+  "name": "十勝サホロリゾート"
+ },
+ "saint-bruno": {
+  "name": "Ski Saint-Bruno"
+ },
+ "saint-cergue": {
+  "name": "Saint-Cergue"
+ },
+ "saint-george": {
+  "name": "Saint George"
+ },
+ "saint-gree-di-viola": {
+  "name": "Saint Grée di Viola"
+ },
+ "saint-hilaire-du-touvet": {
+  "name": "Saint-Hilaire-du-Touvet"
+ },
+ "saint-leger-les-melezes": {
+  "name": "Domaine Skiable Saint-Léger-Les-Mélèzes"
+ },
+ "saint-luc-chandolin": {
+  "name": "Saint-Luc - Chandolin"
+ },
+ "sainte-anne-la-condamine": {
+  "name": "Sainte-Anne la Condamine"
+ },
+ "sainte-foy-tarentaise": {
+  "name": "Sainte-Foy Tarentaise"
+ },
+ "salla": {
+  "name": "Salla Ski Resort"
+ },
+ "sam-hakusan-ichirino": {
+  "en": "SAM Hakusan Ichirino Ski Resort",
+  "name": "白山一里野温泉スキー場"
+ },
+ "san-bernadino-pian-cales": {
+  "name": "San Bernadino - Pian Cales"
+ },
+ "san-vigilio": {
+  "name": "San Vigilio"
+ },
+ "san-vito-di-cadore": {
+  "name": "San Vito di Cadore"
+ },
+ "sandia-peak": {
+  "name": "Sandia Peak Ski Area"
+ },
+ "sanlaiva": {
+  "en": "Sanlaiva",
+  "ja": "サンライバスキー場",
+  "name": "サンライバスキー場"
+ },
+ "sansicario": {
+  "name": "Sansicario"
+ },
+ "santa-fe-santa-fe-q38555": {
+  "name": "Ski Santa Fe"
+ },
+ "sapporo-bankei": {
+  "en": "Sapporo Bankei Ski Area",
+  "ja": "さっぽろばんけいスキー場",
+  "name": "さっぽろばんけいスキー場"
+ },
+ "sapporo-kokusai-skiing": {
+  "en": "Sapporo Kokusai Skiing Resort",
+  "ja": "札幌国際スキー場",
+  "name": "札幌国際スキー場"
+ },
+ "sapporo-teine": {
+  "en": "Sapporo Teine",
+  "name": "サッポロテイネ"
+ },
+ "sarn-heinzenberg": {
+  "name": "Sarn Heinzenberg"
+ },
+ "saskadena-six": {
+  "name": "Saskadena Six"
+ },
+ "sasquatch-mountain": {
+  "name": "Sasquatch Mountain Resort"
+ },
+ "sauda-skisenter": {
+  "name": "Sauda skisenter"
+ },
+ "savognin": {
+  "name": "Savognin"
+ },
+ "sawmill-family": {
+  "name": "Ski Sawmill Family Resort"
+ },
+ "schetteregg": {
+  "name": "Skigebiet Schetteregg"
+ },
+ "schlick-2000": {
+  "name": "Schlick 2000"
+ },
+ "schnalstal": {
+  "name": "Schnalstal"
+ },
+ "schonried-saanenmoser-zweisimmen-st-step": {
+  "name": "Schönried - Saanenmöser - Zweisimmen - St. Stephan"
+ },
+ "schuss-mountain": {
+  "name": "Schuss Mountain"
+ },
+ "schuttannen": {
+  "name": "Schuttannen"
+ },
+ "schwarzenlifte-eschach": {
+  "name": "Schwärzenlifte Eschach"
+ },
+ "schwarzsee": {
+  "name": "Schwarzsee"
+ },
+ "schweitzer-mountain": {
+  "name": "Schweitzer Mountain Resort"
+ },
+ "schwemmalm": {
+  "name": "Schwemmalm"
+ },
+ "sciistica-ventasso-laghi": {
+  "name": "Area Sciistica Ventasso Laghi"
+ },
+ "scistica-zum-zeri": {
+  "name": "Area Scistica Zum Zeri"
+ },
+ "scopello-alpe-di-mera": {
+  "name": "Scopello / Alpe di Mera"
+ },
+ "scuol-motta-naluns": {
+  "name": "Scuol Motta Naluns"
+ },
+ "see": {
+  "name": "See"
+ },
+ "selwyn-snow": {
+  "name": "Selwyn Snow Resort"
+ },
+ "serfaus-fiss-ladis": {
+  "name": "Serfaus Fiss Ladis"
+ },
+ "serlesbahnen": {
+  "name": "Serlesbahnen"
+ },
+ "serre-chevalier": {
+  "name": "Serre-Chevalier"
+ },
+ "serre-eyraud": {
+  "name": "Serre Eyraud"
+ },
+ "sestriere": {
+  "name": "Sestriere"
+ },
+ "seven-springs-mountain": {
+  "name": "Seven Springs Mountain Resort"
+ },
+ "severni-svahy": {
+  "name": "Severní svahy"
+ },
+ "shames-mountain": {
+  "name": "Shames Mountain"
+ },
+ "shawnee-mountain": {
+  "name": "Shawnee Mountain"
+ },
+ "shiga-kogen-ichinose-family": {
+  "en": "Shiga Kogen Ichinose Family Ski Area",
+  "ja": "志賀高原 一の瀬ファミリースキー場",
+  "name": "志賀高原 一の瀬ファミリースキー場"
+ },
+ "shiga-kogen-kumanoyu": {
+  "en": "Shiga Kogen Kumanoyu Ski Area",
+  "ja": "志賀高原 熊の湯スキー場",
+  "name": "志賀高原 熊の湯スキー場"
+ },
+ "shiga-kogen-nishidateyama": {
+  "en": "Shiga Kogen Nishidateyama Ski Area",
+  "ja": "志賀高原 西館山スキー場",
+  "name": "志賀高原 西館山スキー場"
+ },
+ "shiga-kogen-okushiga-kogen": {
+  "en": "Shiga Kogen Okushiga Kogen Ski Area",
+  "ja": "奥志賀高原スキー場",
+  "name": "奥志賀高原スキー場"
+ },
+ "shiga-kogen-terakoya": {
+  "en": "Shiga Kogen Terakoya Ski Area",
+  "ja": "志賀高原 寺小屋スキー場",
+  "name": "志賀高原 寺小屋スキー場"
+ },
+ "shiga-kogen-yokoteyama": {
+  "en": "Shiga Kogen Yokoteyama Ski Area",
+  "ja": "志賀高原 横手山スキー場",
+  "name": "志賀高原 横手山スキー場"
+ },
+ "shijinglong": {
+  "en": "Shijinglong Ski Resort",
+  "name": "万科石京龙滑雪场"
+ },
+ "shinshu-matsumoto-nomugitoge": {
+  "en": "Shinshu-Matsumoto Nomugitoge Ski Resort",
+  "name": "信州松本 野麦峠スキー場"
+ },
+ "shirakaba-kogen-kokusai": {
+  "en": "Shirakaba Kogen Kokusai Ski",
+  "name": "白樺高原国際スキー場"
+ },
+ "shirakabako-royal-hill": {
+  "en": "Shirakabako Royal Hill",
+  "name": "白樺湖ロイヤルヒルスキー場"
+ },
+ "showdown": {
+  "name": "Showdown"
+ },
+ "shuttleberg-flachauwinkl-kleinarl": {
+  "name": "Shuttleberg Flachauwinkl-Kleinarl"
+ },
+ "shymbulak": {
+  "en": "Shymbulak",
+  "name": "Шымбұлақ"
+ },
+ "siarena-vibe-park": {
+  "name": "Síaréna Vibe Park"
+ },
+ "sierra-at-tahoe": {
+  "name": "Sierra-at-Tahoe Ski Resort"
+ },
+ "sillian-hochpustertal": {
+  "name": "Sillian - Hochpustertal"
+ },
+ "silver-mountain": {
+  "name": "Silver Mountain Resort"
+ },
+ "silver-star-mountain": {
+  "name": "Silver Star Mountain Resort"
+ },
+ "silvretta-arena-ischgl-samnaun": {
+  "name": "Silvretta Arena Ischgl/Samnaun"
+ },
+ "sinaia": {
+  "name": "Sinaia"
+ },
+ "sipapu-and-summer": {
+  "name": "Sipapu Ski and Summer Resort"
+ },
+ "sir-sam-s": {
+  "name": "Sir Sam's"
+ },
+ "sirdal-skisenter": {
+  "name": "Sirdal Skisenter"
+ },
+ "sjusjen-skisenter": {
+  "name": "Sjusjøen Skisenter"
+ },
+ "skagahgdi-skisenter": {
+  "name": "Skagahøgdi skisenter"
+ },
+ "skalafell": {
+  "name": "Skálafell"
+ },
+ "skeikampen": {
+  "name": "Skeikampen"
+ },
+ "skiarea-san-domenico": {
+  "name": "Skiarea San Domenico"
+ },
+ "skiareal-benecko": {
+  "name": "Skiareál Benecko"
+ },
+ "skiareal-horni-domky-lysa-hora": {
+  "name": "Skiareál Horní Domky - Lysá Hora"
+ },
+ "skiareal-klinovec": {
+  "name": "Skiareál Klínovec"
+ },
+ "skiareal-kuncice": {
+  "name": "Skiareál Kunčice"
+ },
+ "skiareal-novako": {
+  "name": "Skiareál Novako"
+ },
+ "skiareal-olesnice-v-orlickych-horach": {
+  "name": "Skiareál Olešnice v Orlických horách"
+ },
+ "skiareal-plesivec": {
+  "name": "Skiareál Plešivec"
+ },
+ "skiareal-strazne": {
+  "name": "Skiareál Strážné"
+ },
+ "skiarena-andermatt-sedrun": {
+  "name": "Skiarena Andermatt-Sedrun"
+ },
+ "skiarena-fackovske-sedlo": {
+  "name": "Skiarena Fačkovské sedlo"
+ },
+ "skiarena-karlov": {
+  "name": "Skiarena Karlov"
+ },
+ "skiarena-steibis": {
+  "name": "Skiarena Steibis"
+ },
+ "skilift-altenberg": {
+  "name": "Skilift Altenberg"
+ },
+ "skilift-oberiberg": {
+  "name": "Skilift Oberiberg"
+ },
+ "skimore-oslo": {
+  "name": "Skimore Oslo"
+ },
+ "skiregion-dachstein-west": {
+  "name": "Skiregion Dachstein West"
+ },
+ "skiwelt-schoneck": {
+  "name": "Skiwelt Schöneck"
+ },
+ "skizentrum-pfronten": {
+  "name": "Skizentrum Pfronten"
+ },
+ "sky-tavern": {
+  "name": "Sky Tavern"
+ },
+ "skypark-kurumayama-kogen-skypark": {
+  "en": "Kurumayama Kogen SKYPARK",
+  "name": "車山高原SKYPARKスキー場"
+ },
+ "snow-creek": {
+  "name": "Snow Creek"
+ },
+ "snow-king-mountain": {
+  "name": "Snow King Mountain"
+ },
+ "snow-park-oze-tokura": {
+  "en": "Snow Park Oze Tokura",
+  "name": "スノーパーク尾瀬戸倉"
+ },
+ "snow-snake": {
+  "name": "Snow Snake Ski Resort"
+ },
+ "snow-space-salzburg": {
+  "name": "Snow Space Salzburg"
+ },
+ "snow-summit": {
+  "name": "Snow Summit"
+ },
+ "snow-valley": {
+  "name": "Snow Valley Ski Resort"
+ },
+ "snow-valley-mountain": {
+  "name": "Snow Valley Mountain Resort"
+ },
+ "snowbasin": {
+  "name": "Snowbasin Resort"
+ },
+ "snowcruse-onze": {
+  "en": "Snowcruse ONZE",
+  "ja": "スノークルーズオーンズ",
+  "name": "スノークルーズオーンズ"
+ },
+ "snowland": {
+  "name": "Snowland Resort"
+ },
+ "snowy-range": {
+  "name": "Snowy Range"
+ },
+ "soda-springs": {
+  "name": "Soda Springs"
+ },
+ "sogn-skisenter": {
+  "name": "Sogn skisenter"
+ },
+ "sogndal-skisenter": {
+  "name": "Sogndal skisenter"
+ },
+ "solden": {
+  "name": "Sölden"
+ },
+ "sollereck": {
+  "name": "Skigebiet Söllereck"
+ },
+ "sommet-edelweiss": {
+  "name": "Sommet Edelweiss"
+ },
+ "sommet-olympia": {
+  "name": "Sommet Olympia"
+ },
+ "sommet-saint-sauveur": {
+  "name": "Sommet Saint-Sauveur"
+ },
+ "song-mountain": {
+  "name": "Song Mountain Resort"
+ },
+ "songhua-lake": {
+  "en": "Songhua Lake Ski Resort",
+  "name": "松花湖滑雪场"
+ },
+ "sonnenbuhl": {
+  "name": "Sonnenbühl"
+ },
+ "sonnenkopf": {
+  "name": "Sonnenkopf"
+ },
+ "sonntag-stein": {
+  "name": "Sonntag Stein"
+ },
+ "soszow": {
+  "name": "Soszów"
+ },
+ "sotwiny-arena": {
+  "name": "Słotwiny Arena"
+ },
+ "spiazzi-di-gromo": {
+  "name": "Spiazzi di Gromo"
+ },
+ "spieljoch-fugen": {
+  "name": "Spieljoch - Fügen"
+ },
+ "spirit-mountain": {
+  "name": "Spirit Mountain"
+ },
+ "spitzingsee-tegernsee": {
+  "name": "Skigebiet Spitzingsee - Tegernsee"
+ },
+ "splugen-tambo": {
+  "name": "Splügen-Tambo"
+ },
+ "spring-mountain": {
+  "name": "Spring Mountain Ski Area"
+ },
+ "spruce-mountain-slope": {
+  "name": "Spruce Mountain Ski Slope"
+ },
+ "st-anton-st-christoph-stuben": {
+  "name": "St. Anton/St. Christoph/Stuben"
+ },
+ "st-johann-in-tirol": {
+  "name": "St Johann in Tirol"
+ },
+ "stacja-narciarska-laskowa-kamionna": {
+  "name": "Stacja Narciarska Laskowa-Kamionna"
+ },
+ "stacja-narciarska-mae-ciche": {
+  "name": "Stacja narciarska Małe Ciche"
+ },
+ "steinplatte-winklmoosalm": {
+  "name": "Skigebiet Steinplatte Winklmoosalm"
+ },
+ "stevens-pass": {
+  "name": "Stevens Pass"
+ },
+ "storklinten": {
+  "name": "Storklinten"
+ },
+ "storlien": {
+  "name": "Storlien"
+ },
+ "stoten-i-salen": {
+  "name": "Stöten i Sälen"
+ },
+ "straja": {
+  "name": "Straja"
+ },
+ "strandafjellet-skisenter": {
+  "name": "Strandafjellet skisenter"
+ },
+ "strbske-pleso": {
+  "name": "Štrbské Pleso"
+ },
+ "stryn-vinterski": {
+  "name": "Stryn Vinterski"
+ },
+ "sudelfeld-bayrischzell": {
+  "name": "Sudelfeld - Bayrischzell"
+ },
+ "sugadaira-kogen-davos-hill": {
+  "en": "Sugadaira Kogen Davos Hill Ski Area",
+  "name": "菅平高原ダボスの岡スキー場"
+ },
+ "sugadaira-taro": {
+  "en": "Sugadaira Taro Area",
+  "name": "菅平高原太郎スキー場"
+ },
+ "sugadairakogen-pine-beak": {
+  "en": "Sugadairakogen Pine Beak Ski Area",
+  "name": "菅平高原パインビークスキー場"
+ },
+ "sugar-bowl": {
+  "name": "Sugar Bowl Resort"
+ },
+ "sugar-mountain": {
+  "name": "Sugar Mountain Resort"
+ },
+ "sulden": {
+  "name": "Sulden"
+ },
+ "sun-peaks": {
+  "name": "Sun Peaks Resort"
+ },
+ "sun-valley-bald-mountain": {
+  "name": "Sun Valley - Bald Mountain"
+ },
+ "sun-valley-dollar-mountain": {
+  "name": "Sun Valley - Dollar Mountain"
+ },
+ "sunburst": {
+  "name": "Sunburst Ski Area"
+ },
+ "sundance": {
+  "name": "Sundance Resort"
+ },
+ "sundown-mountain": {
+  "name": "Sundown Mountain Resort"
+ },
+ "sunnmrsalpane-skiarena-fjellseter": {
+  "name": "Sunnmørsalpane Skiarena Fjellseter"
+ },
+ "sunridge": {
+  "name": "Sunridge Ski Area"
+ },
+ "sunrise-park": {
+  "name": "Sunrise Park Resort"
+ },
+ "super-besse": {
+  "name": "Super Besse"
+ },
+ "superbagneres": {
+  "name": "Superbagnères"
+ },
+ "sureanu": {
+  "name": "Șureanu"
+ },
+ "sveitsin-hiihtokeskus": {
+  "name": "Sveitsin Hiihtokeskus"
+ },
+ "szczyrk-mountain": {
+  "name": "Szczyrk Mountain Resort"
+ },
+ "tahko": {
+  "name": "Tahko"
+ },
+ "tahoe-donner-downhill": {
+  "name": "Tahoe Donner Downhill Ski Area"
+ },
+ "takamine-mountain-park": {
+  "en": "Takamine Mountain Park Ski Area",
+  "name": "高峰マウンテンパークスキー場"
+ },
+ "takasu-snow-park": {
+  "en": "Takasu Snow Park",
+  "name": "高鷲スノーパーク"
+ },
+ "tamarack": {
+  "name": "Tamarack Resort"
+ },
+ "tambara-park": {
+  "en": "Tambara Ski Park",
+  "name": "たんばらスキーバーク"
+ },
+ "tandadalen": {
+  "name": "Tandådalen"
+ },
+ "tanndalen": {
+  "name": "Tänndalen"
+ },
+ "tannheim-neunerkopfle": {
+  "name": "Tannheim - Neunerköpfle"
+ },
+ "tanvaldsky-spicak": {
+  "name": "Tanvaldský Špičák"
+ },
+ "taos-valley": {
+  "name": "Taos Ski Valley"
+ },
+ "tarmaby": {
+  "name": "Tärmaby"
+ },
+ "tarvisio-tarvis": {
+  "de": "Tarvis",
+  "name": "Tarvisio"
+ },
+ "tateyama-sanroku": {
+  "en": "Tateyama Sanroku Ski Area",
+  "name": "立山山麓スキー場"
+ },
+ "tegelbergbahn": {
+  "name": "Tegelbergbahn"
+ },
+ "telgart": {
+  "name": "Ski Telgárt"
+ },
+ "tengendai-kogen": {
+  "en": "Tengendai Kogen",
+  "ja": "天元台高原",
+  "name": "天元台高原"
+ },
+ "tenney-mountain": {
+  "name": "Tenney Mountain Resort"
+ },
+ "teton-pass": {
+  "name": "Teton Pass Ski Resort"
+ },
+ "thaler-hohe": {
+  "name": "Thaler Höhe"
+ },
+ "the-mountain-top-at-grand-geneva-spa": {
+  "name": "The Mountain Top at Grand Geneva Resort & Spa"
+ },
+ "thollon-les-memises": {
+  "name": "Thollon-les-Mémises"
+ },
+ "thredbo": {
+  "name": "Thredbo Resort"
+ },
+ "three-summits": {
+  "name": "Three Summits"
+ },
+ "tiffindell": {
+  "name": "Tiffindell"
+ },
+ "timberline-lodge": {
+  "name": "Timberline Lodge Ski Area"
+ },
+ "timberline-mountain": {
+  "name": "Timberline Mountain"
+ },
+ "titcomb-mountain": {
+  "name": "Titcomb Mountain"
+ },
+ "titus-mountain": {
+  "name": "Titus Mountain"
+ },
+ "todtnauberg": {
+  "name": "Todtnauberg"
+ },
+ "togakushi": {
+  "en": "Togakushi Ski Area",
+  "name": "戸隠スキー場"
+ },
+ "togari-onsen": {
+  "en": "Togari Onsen Ski Resort",
+  "name": "戸狩温泉スキー場"
+ },
+ "tomamu": {
+  "en": "Tomamu Ski Resort",
+  "ja": "トマム スキー場",
+  "name": "トマム スキー場"
+ },
+ "torgnon": {
+  "name": "Torgnon"
+ },
+ "tottis-vigla": {
+  "name": "Tottis Vigla"
+ },
+ "touristique-stoneham": {
+  "name": "Station touristique Stoneham"
+ },
+ "trafoi": {
+  "name": "Trafoi"
+ },
+ "trillevallen": {
+  "name": "Trillevallen"
+ },
+ "troms-alpinpark": {
+  "name": "Tromsø Alpinpark"
+ },
+ "trysil": {
+  "name": "Trysil"
+ },
+ "tschiertschen": {
+  "name": "Tschiertschen"
+ },
+ "turracher-hohe": {
+  "name": "Turracher Höhe"
+ },
+ "turufjell-skisenter": {
+  "name": "Turufjell Skisenter"
+ },
+ "tyin-filefjell": {
+  "name": "Tyin-Filefjell"
+ },
+ "tylicz": {
+  "name": "Tylicz-Ski"
+ },
+ "tyrol-basin-and-snowboard": {
+  "name": "Tyrol Basin Ski And Snowboard Area"
+ },
+ "unterberg": {
+  "name": "Unterberg"
+ },
+ "utah-olympic-park": {
+  "name": "Utah Olympic Park"
+ },
+ "val-cenis": {
+  "name": "Val Cenis"
+ },
+ "val-d-allos-le-seignus": {
+  "name": "Val d'Allos - Le Seignus"
+ },
+ "val-d-aveto": {
+  "name": "Val d'Aveto"
+ },
+ "val-gardena-groden-gherdeina": {
+  "de": "Gröden",
+  "it": "Val Gardena",
+  "name": "Val Gardena"
+ },
+ "valberg": {
+  "name": "Domaine skiable Valberg"
+ },
+ "valcianska-dolina": {
+  "name": "Valčianska dolina"
+ },
+ "valdelen": {
+  "name": "Valdelén"
+ },
+ "valdres-alpinsenter": {
+  "name": "Valdres Alpinsenter"
+ },
+ "valfjallet-skicenter": {
+  "name": "Valfjället Skicenter"
+ },
+ "valfrejus": {
+  "name": "Valfréjus"
+ },
+ "vallee-bleue": {
+  "name": "Vallée Bleue"
+ },
+ "vals": {
+  "name": "Vals"
+ },
+ "vassfjellet-skisenter": {
+  "name": "Vassfjellet skisenter"
+ },
+ "vemdalsskalet": {
+  "name": "Vemdalsskalet"
+ },
+ "vent": {
+  "name": "Vent"
+ },
+ "vercorin": {
+  "name": "Vercorin"
+ },
+ "verena-2000": {
+  "name": "Verena 2000"
+ },
+ "vernar-studnicky": {
+  "name": "Vernár - Studničky"
+ },
+ "veterans-memorial": {
+  "name": "Veterans Memorial Ski Area"
+ },
+ "vicheres-bavon": {
+  "name": "Vichères-Bavon"
+ },
+ "victor-constant": {
+  "name": "Victor Constant Ski Area"
+ },
+ "vigo-di-fassa-ciampedie": {
+  "name": "Vigo di Fassa - Ciampedie"
+ },
+ "visperterminen": {
+  "name": "Visperterminen"
+ },
+ "vivaldi-park-skiworld": {
+  "en": "Vivaldi Park Skiworld",
+  "name": "비발디파크"
+ },
+ "volda-skisenter": {
+  "name": "Volda skisenter"
+ },
+ "voss-fjellheisar": {
+  "name": "Voss Resort Fjellheisar"
+ },
+ "vradal-panorama": {
+  "name": "Vrådal Panorama"
+ },
+ "vuokatinrinteet": {
+  "name": "Vuokatinrinteet"
+ },
+ "wakasa-hyonosen-wakasa-hyonosen-suki-ba": {
+  "en": "Wakasa Hyonosen Ski Resort",
+  "ja": "わかさ氷ノ山スキー場",
+  "name": "わかさ氷ノ山スキー場"
+ },
+ "washigatake": {
+  "en": "Washigatake Ski Area",
+  "name": "鷲ヶ岳スキー場"
+ },
+ "weinebene": {
+  "name": "Weinebene"
+ },
+ "weisee-gletscherwelt": {
+  "name": "Weißsee Gletscherwelt"
+ },
+ "welch-village": {
+  "name": "Welch Village"
+ },
+ "west-mountain": {
+  "name": "West Mountain Ski Resort"
+ },
+ "whakapapa": {
+  "name": "Whakapapa"
+ },
+ "whaleback-mountain": {
+  "name": "Whaleback Mountain"
+ },
+ "whistler-blackcomb": {
+  "name": "Whistler Blackcomb"
+ },
+ "white-pass": {
+  "name": "White Pass Ski Area"
+ },
+ "white-pine": {
+  "name": "White Pine Resort"
+ },
+ "white-world-oze-iwakura": {
+  "en": "White World Oze Iwakura",
+  "name": "ホワイトワールド尾瀬岩鞍"
+ },
+ "whitecap-mountain": {
+  "name": "Whitecap Mountain"
+ },
+ "whitefish-mountain": {
+  "name": "Whitefish Mountain Resort"
+ },
+ "whitetail": {
+  "name": "Whitetail Resort"
+ },
+ "whitewater": {
+  "name": "Whitewater Ski Resort"
+ },
+ "wild-mountain": {
+  "name": "Wild Mountain"
+ },
+ "wildcat-mountain": {
+  "name": "Wildcat Mountain"
+ },
+ "wildhaus": {
+  "name": "Wildhaus"
+ },
+ "wildkogel": {
+  "name": "Wildkogel"
+ },
+ "willamette-pass": {
+  "name": "Willamette Pass"
+ },
+ "willard-mountain": {
+  "name": "Willard Mountain"
+ },
+ "wilmot-mountain": {
+  "name": "Wilmot Mountain"
+ },
+ "winghills-shiratori": {
+  "en": "WINGHILLS Shiratori Resort",
+  "name": "ウィングヒルズ白鳥リゾート"
+ },
+ "wintergreen": {
+  "name": "Wintergreen Ski Resort"
+ },
+ "winterplace": {
+  "name": "Winterplace Ski Resort"
+ },
+ "wintersport-arena-holzelfingen": {
+  "name": "Wintersport Arena Holzelfingen"
+ },
+ "winterwelt-rehefeld": {
+  "name": "Winterwelt Rehefeld"
+ },
+ "wiriehorn": {
+  "name": "Wiriehorn"
+ },
+ "wisp": {
+  "name": "Wisp Resort"
+ },
+ "wispile-gstaad": {
+  "name": "Wispile – Gstaad"
+ },
+ "wolf-creek": {
+  "name": "Wolf Creek Ski Area"
+ },
+ "wolzenalp": {
+  "name": "Wolzenalp"
+ },
+ "woods-valley": {
+  "name": "Woods Valley"
+ },
+ "woodward": {
+  "name": "Woodward"
+ },
+ "yabuhara-kogen": {
+  "en": "Yabuhara Kogen",
+  "name": "やぶはら高原 スキー場"
+ },
+ "yamaboku-wild-snow-park": {
+  "en": "YAMABOKU Wild Snow Park",
+  "name": "ヤマボクワイルドスノーパーク"
+ },
+ "yawgoo-valley": {
+  "name": "Yawgoo Valley Ski Area"
+ },
+ "yllas-akaslompolo": {
+  "name": "Ylläs Ski Resort, Äkäslompolo"
+ },
+ "yongpyong": {
+  "en": "Yongpyong Resort",
+  "ko": "용평리조트",
+  "name": "용평리조트"
+ },
+ "yunding-secret-garden": {
+  "en": "Yunding Resort Secret Garden",
+  "zh": "云顶滑雪公园",
+  "name": "密苑云顶乐园"
+ },
+ "yuzawa-kogen": {
+  "en": "Yuzawa Kogen Ski Resort",
+  "ja": "湯沢高原スキー場",
+  "name": "湯沢高原スキー場"
+ },
+ "yuzawa-nakazato": {
+  "en": "Yuzawa Nakazato Ski Resort",
+  "name": "湯沢中里スキーリゾート"
+ },
+ "yuzawa-park-yuzawa-paku-suki-ba": {
+  "en": "Yuzawa Park Ski Resort",
+  "ja": "湯沢パークスキー場",
+  "name": "湯沢パークスキー場"
+ },
+ "zao-onsen": {
+  "en": "Zao Onsen Ski Resort",
+  "ja": "蔵王温泉スキー場",
+  "name": "蔵王温泉スキー場"
+ },
+ "zauchensee-flachauwinkl": {
+  "name": "Zauchensee-Flachauwinkl"
+ },
+ "zavazna-poruba-opalisko": {
+  "name": "Závažná Poruba - Opalisko"
+ },
+ "zieleniec": {
+  "name": "Zieleniec"
+ },
+ "zillertal-arena": {
+  "name": "Zillertal Arena"
+ },
+ "zinkenlifte-durrnberg-hallein": {
+  "name": "Zinkenlifte – Dürrnberg (Hallein)"
+ },
+ "zoblen-schattwald": {
+  "name": "Zöblen-Schattwald"
+ },
+ "zoncolan-concolan": {
+  "name": "Zoncolan"
+ },
+ "zuoz": {
+  "name": "Zuoz"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "nax-mont-noble",
+ "reachable": [
+  26,
+  26
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/9195449 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [7.4584, 46.197, 7.4947, 46.228] to [7.4389, 46.1925, 7.505, 46.2326]"
+ ],
+ "seconds": 109,
+ "failed": null,
+ "built": "2026-12-13"
+}

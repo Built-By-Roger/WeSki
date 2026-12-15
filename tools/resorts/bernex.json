@@ -1,0 +1,43 @@
+{
+ "id": "bernex",
+ "name": "Bernex",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/5759124",
+ "include_ways": [
+  55029617,
+  55029625,
+  55029626,
+  55029627,
+  55029916,
+  55033106,
+  266708581,
+  266711299,
+  266712257,
+  266715812
+ ],
+ "osm_bbox": [
+  6.6814,
+  46.3355,
+  6.7198,
+  46.3588
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "19b6e308caa6766b21cb00e4fb40a82c4ee1f95b",
+  "cc": "FR",
+  "runs": 48,
+  "lifts": 10,
+  "rated": 0.938,
+  "skimap": "797",
+  "web": "https://www.bernexstation.fr/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

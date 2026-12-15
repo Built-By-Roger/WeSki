@@ -38,6 +38,7 @@ concurrency:
 jobs:
   rebuild:
     runs-on: ubuntu-latest
+    environment: production   # its secrets are only given to runs on main (and v* tags), where the Worker starts this (#324)
     permissions:
       contents: write
       pull-requests: write

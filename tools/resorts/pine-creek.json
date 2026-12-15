@@ -1,0 +1,31 @@
+{
+ "id": "pine-creek",
+ "name": "Pine Creek",
+ "region": "Wyoming, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "include_ways": [
+  257372987,
+  1340466818
+ ],
+ "osm_bbox": [
+  -110.8397,
+  42.0809,
+  -110.8067,
+  42.1108
+ ],
+ "openskimap": {
+  "id": "0cb939de762ae0e936108f5fe5cb560c97ed46d8",
+  "cc": "US",
+  "runs": 33,
+  "lifts": 2,
+  "rated": 0.879,
+  "skimap": "1038",
+  "web": "https://www.pinecreekskiresort.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

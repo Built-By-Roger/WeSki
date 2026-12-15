@@ -1,0 +1,41 @@
+{
+ "id": "the-cupid-of-romance",
+ "name": "スノーリゾート ロマンスの神様, The Cupid of Romance",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/955246841",
+ "include_ways": [
+  455827026,
+  455827029,
+  455827030,
+  455827031,
+  455827032
+ ],
+ "osm_bbox": [
+  138.3907,
+  36.7946,
+  138.4175,
+  36.8345
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "cb23e2679d722d6411b1d93cb7f64bd24b6ed669",
+  "cc": "JP",
+  "runs": 23,
+  "lifts": 5,
+  "rated": 0.522,
+  "skimap": "1631",
+  "web": "https://kijimadaira-ski.com/"
+ },
+ "area_name": "スノーリゾート ロマンスの神様",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 22 of 25 run pieces reachable from a lift; 2 runs no lift reaches"
+}

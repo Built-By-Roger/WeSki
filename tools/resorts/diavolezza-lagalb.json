@@ -1,0 +1,49 @@
+{
+ "id": "diavolezza-lagalb",
+ "name": "Diavolezza-Lagalb",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9061196",
+ "include_ways": [
+  29389746,
+  29389767,
+  30215222,
+  30215444,
+  158414908,
+  833890238,
+  931485605
+ ],
+ "osm_bbox": [
+  9.9607,
+  46.4079,
+  10.0258,
+  46.4443
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "b46b8286189d83f14e1d35e75381a2f4ac231f9b",
+  "cc": "CH",
+  "runs": 20,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "17105",
+  "web": "https://www.corvatsch-diavolezza.ch/berge/diavolezza"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lagalp",
+  "Zauberteppich Alp Bondo"
+ ],
+ "isolated_notes": {
+  "Lagalp": "rule: not joined to the rest of the lifts on the map",
+  "Zauberteppich Alp Bondo": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Lagalp"
+}

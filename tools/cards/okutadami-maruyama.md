@@ -1,0 +1,14 @@
+# 奥只見丸山スキー場, Okutadami Maruyama (okutadami-maruyama)
+
+Built 2026-12-13 by tools/pipeline.py. Terrain: gsi.
+
+**13 runs (3 named, 6.3 km), 5 lifts. 1 things to look at.**
+
+- **LOOK**: ratings NOT checked: not ready to go live  
+  make tools/official/<id>.json (a feed if there is one, else the trail map: see docs/ADDING_MOUNTAINS.md)
+- pass: 0 shown runs rated by guess
+- pass: reachable from the base: 13 of 13 run pieces
+- pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
+- pass: 0 runs climb more than 12 m
+- pass: audit: nothing flagged
+- **LOOK**: no mountain card made (okutadami-maruyama: not made (page.waitForFunction: Timeout 120000ms exceeded.)): run node tools/mountain_cards.mjs okutadami-maruyama

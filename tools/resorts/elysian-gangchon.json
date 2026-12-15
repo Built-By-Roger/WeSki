@@ -1,0 +1,41 @@
+{
+ "id": "elysian-gangchon",
+ "name": "엘리시안 강촌, Elysian Gangchon",
+ "region": "Kangwon-Do, South Korea",
+ "tz": "Asia/Seoul",
+ "auto": true,
+ "area_osm": "way/1469668996",
+ "include_ways": [
+  1047299734,
+  1047299735,
+  1047299736,
+  1047299737,
+  1047299738,
+  1466356818
+ ],
+ "osm_bbox": [
+  127.5781,
+  37.8105,
+  127.5976,
+  37.8245
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "b321bcdc7c7de5c109dd01087ca0aca84e86b3f9",
+  "cc": "KR",
+  "runs": 10,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1210",
+  "web": "https://www.elysian.co.kr/"
+ },
+ "area_name": "엘리시안 강촌",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

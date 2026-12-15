@@ -1,0 +1,53 @@
+{
+ "id": "engelberg-ristis-brunni",
+ "name": "Engelberg - Ristis-Brunni",
+ "region": "Obwalden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/14362067",
+ "include_ways": [
+  26736509,
+  26736544,
+  29179698,
+  106059231,
+  106059235,
+  152013905,
+  1047704908
+ ],
+ "osm_bbox": [
+  8.3842,
+  46.8116,
+  8.4279,
+  46.8514
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "60ae6a4bd373c7647711eb17afff52e8ade2ac05",
+  "cc": "CH",
+  "runs": 13,
+  "lifts": 7,
+  "rated": 0.923,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Luftseilbahn Engelberg-Ristis",
+  "Luftseilbahn Kilchbühl-Bord",
+  "Sessellift Ristis-Brunnihütte",
+  "Skilift Brunnihütte-Schonegg"
+ ],
+ "isolated_notes": {
+  "Luftseilbahn Engelberg-Ristis": "rule: not joined to the rest of the lifts on the map",
+  "Luftseilbahn Kilchbühl-Bord": "rule: not joined to the rest of the lifts on the map",
+  "Sessellift Ristis-Brunnihütte": "rule: not joined to the rest of the lifts on the map",
+  "Skilift Brunnihütte-Schonegg": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 dead-end runs; lifts not joined to the rest of the map (isolated by rule): Sessellift Ristis-Brunnihütte, Luftseilbahn Engelberg-Ristis, Luftseilbahn Kilchbühl-Bord"
+}

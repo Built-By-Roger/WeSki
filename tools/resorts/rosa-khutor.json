@@ -1,0 +1,63 @@
+{
+ "id": "rosa-khutor",
+ "name": "Роза Хутор, Rosa Khutor",
+ "region": "Krasnodar, RU",
+ "tz": "Europe/Moscow",
+ "auto": true,
+ "area_osm": "relation/6929820",
+ "include_ways": [
+  113004229,
+  113140824,
+  249781184,
+  249781185,
+  260509248,
+  260782283,
+  313713975,
+  329346703,
+  401232917,
+  404919877,
+  404919878,
+  404919879,
+  404919881,
+  451858278,
+  451913369,
+  451915155,
+  452286102,
+  452286120,
+  452458934,
+  452664552,
+  452710382,
+  452710383,
+  490758508,
+  781636085,
+  1021393395,
+  1021393402
+ ],
+ "osm_bbox": [
+  40.276,
+  43.5948,
+  40.3438,
+  43.679
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "246c066d501b55857937068a8ddc67866edd0aa8",
+  "cc": "RU",
+  "runs": 124,
+  "lifts": 26,
+  "rated": 0.992,
+  "skimap": "2678",
+  "web": "https://rosaski.com"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Olympia",
+  "Strela"
+ ]
+}

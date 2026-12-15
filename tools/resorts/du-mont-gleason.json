@@ -1,0 +1,40 @@
+{
+ "id": "du-mont-gleason",
+ "name": "Station du Mont Gleason",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/1580772420",
+ "include_ways": [
+  258775866,
+  258775868,
+  258775870,
+  258775873,
+  397636237
+ ],
+ "osm_bbox": [
+  -71.9673,
+  45.9205,
+  -71.9455,
+  45.9351
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "a38e8e299e5b9e127d677e5bd28cfa8b08fa95fd",
+  "cc": "CA",
+  "runs": 23,
+  "lifts": 5,
+  "rated": 0.957,
+  "skimap": "2210",
+  "web": "https://www.montgleason.ca/"
+ },
+ "area_name": "Station du Mont Gleason",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

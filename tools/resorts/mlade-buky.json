@@ -1,0 +1,41 @@
+{
+ "id": "mlade-buky",
+ "name": "Mladé Buky",
+ "region": "Hradec Králové, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "way/1020097719",
+ "include_ways": [
+  92128424,
+  92128831,
+  92129040,
+  92129464,
+  1020097718,
+  1473731054
+ ],
+ "osm_bbox": [
+  15.8375,
+  50.5937,
+  15.8534,
+  50.6041
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "740e90b5fa286df0e669e3b548dc98ab4633bc76",
+  "cc": "CZ",
+  "runs": 12,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "14185",
+  "web": "https://mladebuky.cz/"
+ },
+ "area_name": "Mladé Buky",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "de-du-mont-bellevue",
+ "name": "Station de ski du Mont-Bellevue",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/1580818288",
+ "include_ways": [
+  40875834,
+  40875838
+ ],
+ "osm_bbox": [
+  -71.918,
+  45.3773,
+  -71.905,
+  45.3878
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "4a45fbf1ba464c3d72773d83f05d234ca441fae9",
+  "cc": "CA",
+  "runs": 11,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "2216",
+  "web": "https://www.parcmontbellevue.com/"
+ },
+ "area_name": "Station de ski du Mont-Bellevue",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

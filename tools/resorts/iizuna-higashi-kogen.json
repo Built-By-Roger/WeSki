@@ -1,0 +1,38 @@
+{
+ "id": "iizuna-higashi-kogen",
+ "name": "いいづなリゾートスキー場, IIZUNA HIGASHI KOGEN RESORT",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/936983829",
+ "include_ways": [
+  455564551,
+  455564552,
+  455564553
+ ],
+ "osm_bbox": [
+  138.1435,
+  36.7345,
+  138.1753,
+  36.748
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "cec8ce8748af2ee2019d2048eb4570a7903ca2c3",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1611",
+  "web": "https://iizunaresort.com/"
+ },
+ "area_name": "いいづなリゾートスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

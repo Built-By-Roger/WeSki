@@ -1,0 +1,40 @@
+{
+ "id": "riihivuori",
+ "name": "Riihivuori",
+ "region": "Central Finland, Finland",
+ "tz": "Europe/Helsinki",
+ "auto": true,
+ "area_osm": "way/263283515",
+ "include_ways": [
+  81977657,
+  263283516,
+  371863286,
+  471126050,
+  1463976402
+ ],
+ "osm_bbox": [
+  25.6816,
+  62.1043,
+  25.7087,
+  62.1156
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "24094a1a4c129fd6b8e6785eadfe3171eab8f9d3",
+  "cc": "FI",
+  "runs": 13,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "14562",
+  "web": "https://www.riihivuori.fi/"
+ },
+ "area_name": "Riihivuori Resort",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

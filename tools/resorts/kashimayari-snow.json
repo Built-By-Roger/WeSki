@@ -1,0 +1,40 @@
+{
+ "id": "kashimayari-snow",
+ "name": "鹿島槍スキー場, Kashimayari Snow",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/936980547",
+ "include_ways": [
+  454518765,
+  454518767,
+  454518769,
+  454518770,
+  454518771
+ ],
+ "osm_bbox": [
+  137.816,
+  36.5898,
+  137.8424,
+  36.6119
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "351e73f443295e581a711c45d697a82006f24352",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1675",
+  "web": "https://www.kashimayari.net/"
+ },
+ "area_name": "鹿島槍スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "spirit-mountain",
+ "name": "Spirit Mountain",
+ "region": "Minnesota, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "relation/18019724",
+ "include_ways": [
+  146915068,
+  146915076,
+  146915080,
+  1016885260,
+  1470100229,
+  1470100230,
+  1470101407,
+  1494790145
+ ],
+ "osm_bbox": [
+  -92.2246,
+  46.7111,
+  -92.2025,
+  46.7231
+ ],
+ "openskimap": {
+  "id": "6127f6c6224f06894564d1487d3194cc02d6690b",
+  "cc": "US",
+  "runs": 23,
+  "lifts": 8,
+  "rated": 0.957,
+  "skimap": "383",
+  "web": "https://spiritmt.com/winter"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tubing Hill Handle Tow"
+ ],
+ "isolated_notes": {
+  "Tubing Hill Handle Tow": "rule: tubing or sledding lift"
+ }
+}

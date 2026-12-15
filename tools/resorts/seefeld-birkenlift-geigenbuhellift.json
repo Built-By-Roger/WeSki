@@ -1,0 +1,45 @@
+{
+ "id": "seefeld-birkenlift-geigenbuhellift",
+ "name": "Seefeld / Birkenlift & Geigenbühellift",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/665167529",
+ "include_ways": [
+  46929104,
+  46929117,
+  264798262,
+  869904585,
+  989688317,
+  989688318,
+  989688319,
+  989688320,
+  1223204987
+ ],
+ "osm_bbox": [
+  11.1741,
+  47.3292,
+  11.1917,
+  47.34
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "db530e4b63a86e8117ef4b2d658f0c0d2fdbce8d",
+  "cc": "AT",
+  "runs": 6,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "17773",
+  "web": "https://www.birkenlift.at/"
+ },
+ "area_name": "Seefeld / Birkenlift & Geigenbühellift",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "pippu-slopes-pippu-sukijo",
+ "name": "ぴっぷスキー場, Pippu Ski Slopes, ぴっぷすきーじょう, Pippu SukĪjō",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/478522135",
+ "include_ways": [
+  513092465,
+  513092467,
+  667842781,
+  667842783
+ ],
+ "osm_bbox": [
+  142.4906,
+  43.9272,
+  142.5123,
+  43.9408
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "fe23db84534ccedbe5862c2a6b96bfb659da061c",
+  "cc": "JP",
+  "runs": 29,
+  "lifts": 4,
+  "rated": 0.966,
+  "skimap": "1249",
+  "web": "https://www.town.pippu.hokkaido.jp/ski/top.html"
+ },
+ "area_name": "ぴっぷスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "schuss-mountain",
+ "name": "Schuss Mountain",
+ "region": "Michigan, USA",
+ "tz": "America/Detroit",
+ "auto": true,
+ "area_osm": "way/1114951741",
+ "include_ways": [
+  127363766,
+  127363768,
+  127363770,
+  127363771,
+  256973836,
+  256973837,
+  1113457106,
+  1113457107
+ ],
+ "osm_bbox": [
+  -85.1449,
+  44.9368,
+  -85.1276,
+  44.951
+ ],
+ "openskimap": {
+  "id": "76780a114df4eeaee0fb37d7f1e5a5f3bdfdb04d",
+  "cc": "US",
+  "runs": 40,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Schuss Mountain",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "sommet-edelweiss",
+ "name": "Sommet Edelweiss",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/330226984",
+ "include_ways": [
+  330225512,
+  330225513,
+  330225514,
+  330225515,
+  330225516,
+  1344543525
+ ],
+ "osm_bbox": [
+  -75.8596,
+  45.6326,
+  -75.8416,
+  45.6514
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "312924ceb645651355c1878cf67501d12fa91a1f",
+  "cc": "CA",
+  "runs": 26,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1046",
+  "web": "https://www.sommets.com/en/ski-mountains/sommet-edelweiss/"
+ },
+ "area_name": "Sommet Edelweiss",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

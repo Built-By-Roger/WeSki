@@ -1,0 +1,39 @@
+{
+ "id": "asarigawa-onsen",
+ "name": "朝里川温泉スキー場, Asarigawa Onsen",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1056695421",
+ "include_ways": [
+  279652344,
+  279652345,
+  279652346,
+  279652347
+ ],
+ "osm_bbox": [
+  141.0114,
+  43.1281,
+  141.0409,
+  43.1486
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "c8e18e39bd14c27f950ca0b55d6b275bd24520d9",
+  "cc": "JP",
+  "runs": 19,
+  "lifts": 4,
+  "rated": 0.842,
+  "skimap": "1309",
+  "web": "https://asari-ski.com/"
+ },
+ "area_name": "朝里川温泉スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

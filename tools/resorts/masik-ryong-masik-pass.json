@@ -1,0 +1,49 @@
+{
+ "id": "masik-ryong-masik-pass",
+ "name": "Masik Ryong (Masik Pass)",
+ "region": "Kangwŏn, KP",
+ "tz": "Asia/Pyongyang",
+ "auto": true,
+ "include_ways": [
+  437500535,
+  437500543,
+  781582711,
+  781582712,
+  781582717,
+  781582730,
+  781582731,
+  781584829
+ ],
+ "osm_bbox": [
+  127.2272,
+  39.0334,
+  127.2703,
+  39.0716
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c525ffa2c47dd1174371cbefdaf6476c007696bd",
+  "cc": "KP",
+  "runs": 20,
+  "lifts": 8,
+  "rated": 0.95,
+  "skimap": "4335",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "located in North Korea (KP): needs the owner's decision before it is shown in the app"
+}

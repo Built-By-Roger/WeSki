@@ -1,0 +1,58 @@
+{
+ "id": "latemar-dolomites",
+ "name": "Latemar Dolomites",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/542223677",
+ "include_ways": [
+  25626086,
+  25916964,
+  25916965,
+  29494582,
+  29494632,
+  29494792,
+  29494857,
+  29495115,
+  29496041,
+  29496167,
+  29496348,
+  51646822,
+  51646825,
+  145010637,
+  145214663,
+  203462695,
+  308133329,
+  325845618,
+  675500535,
+  741116579
+ ],
+ "osm_bbox": [
+  11.5162,
+  46.3213,
+  11.6065,
+  46.3897
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "748fee00e468b5d11016d8f9dab6e2e214ea78f5",
+  "cc": "IT",
+  "runs": 109,
+  "lifts": 20,
+  "rated": 1.0,
+  "skimap": "2094",
+  "web": "https://www.latemar.it/"
+ },
+ "area_name": "Latemar Dolomites",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Stalimen - Gardonè"
+ ]
+}

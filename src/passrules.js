@@ -36,9 +36,9 @@ export function forecastActionPaid(act, pass, { shown = 0, listed = 0 } = {}) {
   return false;
 }
 
-/** The one mountain a free taste shows: the one you are at, else the first on your list (or null). */
-export function tasteResort(here, list) {
-  return here || list?.[0] || null;
+/** The one mountain a free taste shows: the one chosen, else the one you are at, else the first on your list (or null). */
+export function tasteResort(here, list, pick = null) {
+  return pick || here || list?.[0] || null;
 }
 
 /** The dates a free taste shows: the first FREE_FORECAST_DAYS of the forecast's days from today on. */
@@ -68,6 +68,15 @@ export function historyView(days, pass, now = Date.now()) {
 
 /** May this saved day be opened (its stats, runs and replay)? */
 export const dayOpen = (s, pass, now = Date.now()) => pass || localDay(s.start) >= localDay(now);
+
+/**
+ * The request for a mountain's directions data. A group member without a pass gets it through the group, for meeting
+ * points: the group code and member id go in headers, never the address, so server logs do not hold them.
+ */
+export const graphRequest = (id, { pass, group, member }) => ({
+  url: `/data/${id}/graph.json`,
+  headers: group && !pass ? { 'x-group': group, 'x-member': member } : {},
+});
 
 // ---------- offline maps
 

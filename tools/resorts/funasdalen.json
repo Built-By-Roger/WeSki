@@ -1,0 +1,44 @@
+{
+ "id": "funasdalen",
+ "name": "Funäsdalen",
+ "region": "Jamtland, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "way/1248906213",
+ "include_ways": [
+  49013359,
+  49013427,
+  70961704,
+  70961940,
+  319982103
+ ],
+ "osm_bbox": [
+  12.5335,
+  62.543,
+  12.5664,
+  62.5588
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "b253b1283c1d06a015d07ec4f2d4211858ed3edb",
+  "cc": "SE",
+  "runs": 23,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "2008",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Parkliften"
+ ],
+ "isolated_notes": {
+  "Parkliften": "rule: not joined to the rest of the lifts on the map"
+ }
+}

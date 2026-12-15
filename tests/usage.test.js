@@ -235,6 +235,9 @@ describe('reading Cloudflare', () => {
     expect(neverRan.failures).toEqual([]);
     const crashed = await fromWorker({ today: TODAY, app: 'https://x', secret: 'k', fetchFn: answer({ [before]: { 'ok:digest': 1 }, [y]: { 'err:digest': 1 } }) });
     expect(crashed.failures).toEqual([['err:digest', 1]]);
+    // the count's first day (12 December 2026): only today's run has finished so far, which says nothing about yesterday
+    const firstDay = await fromWorker({ today: TODAY, app: 'https://x', secret: 'k', fetchFn: answer({ [TODAY]: { 'ok:digest': 1 }, [y]: { 'req:api': 1 } }) });
+    expect(firstDay.failures).toEqual([]);
   });
 });
 

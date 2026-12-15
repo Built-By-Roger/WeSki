@@ -1,0 +1,56 @@
+{
+ "id": "mala-upa",
+ "name": "Malá Úpa",
+ "region": "Hradec Králové, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/17574396",
+ "include_ways": [
+  81096775,
+  108094985,
+  108095001,
+  209049576,
+  856103687,
+  971170351,
+  1010220132,
+  1365323272
+ ],
+ "osm_bbox": [
+  15.8035,
+  50.7255,
+  15.8353,
+  50.7565
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "08d4ac312d1e23ecbec6df4238207d4fe15f4ce3",
+  "cc": "CZ",
+  "runs": 12,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "14180",
+  "web": "skimu.cz"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Eliščino údolí",
+  "Kolbenka",
+  "Lesní hřeben",
+  "Surface lift",
+  "Trautenberk"
+ ],
+ "isolated_notes": {
+  "Eliščino údolí": "rule: not joined to the rest of the lifts on the map",
+  "Kolbenka": "rule: not joined to the rest of the lifts on the map",
+  "Lesní hřeben": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map",
+  "Trautenberk": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 dead-end runs"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "powder-king-mountain",
+ "name": "Powder King Mountain",
+ "region": "British Columbia, Canada",
+ "tz": "America/Vancouver",
+ "auto": true,
+ "area_osm": "way/1358286520",
+ "include_ways": [
+  43315253,
+  80556463,
+  99813529
+ ],
+ "osm_bbox": [
+  -122.6493,
+  55.353,
+  -122.605,
+  55.3859
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "2590cb9009e40060615034cbff5ba91f68d79b1c",
+  "cc": "CA",
+  "runs": 40,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "45",
+  "web": "https://www.powderking.com/"
+ },
+ "area_name": "Powder King Mountain Resort",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 0.0,
+  "30m": 100.0
+ }
+}

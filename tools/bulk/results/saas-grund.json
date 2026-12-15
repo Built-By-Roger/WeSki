@@ -1,0 +1,24 @@
+{
+ "id": "saas-grund",
+ "reachable": [
+  45,
+  45
+ ],
+ "auto_joins": 2,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/9144020 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [7.9323, 46.1254, 7.9949, 46.1468] to [7.9204, 46.1209, 8.0057, 46.1542]"
+ ],
+ "seconds": 93,
+ "failed": null,
+ "built": "2026-12-13"
+}

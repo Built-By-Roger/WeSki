@@ -1,0 +1,39 @@
+{
+ "id": "brunni-haggenegg",
+ "name": "Brunni-Haggenegg",
+ "region": "Schwyz, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1456249420",
+ "include_ways": [
+  161957216,
+  161957217,
+  1472522754,
+  1472522755
+ ],
+ "osm_bbox": [
+  8.6778,
+  47.0395,
+  8.7104,
+  47.0592
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "816f70ff12dcc7c746d6b48235ca6ee9b193d1ad",
+  "cc": "CH",
+  "runs": 11,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1004",
+  "web": "https://www.mythenregion.ch/"
+ },
+ "area_name": "Brunni-Haggenegg",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

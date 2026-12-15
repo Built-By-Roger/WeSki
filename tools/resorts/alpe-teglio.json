@@ -1,0 +1,37 @@
+{
+ "id": "alpe-teglio",
+ "name": "Alpe Teglio",
+ "region": "Sondrio, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/601116096",
+ "include_ways": [
+  1125673333
+ ],
+ "osm_bbox": [
+  10.0314,
+  46.1855,
+  10.0602,
+  46.2189
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "9624970328614cc14e8e834a6870ee4ac6bc4586",
+  "cc": "IT",
+  "runs": 17,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": "4427",
+  "web": "https://alpeteglio.com/"
+ },
+ "area_name": "Alpe Teglio",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 8 of 34 run pieces reachable from a lift; 15 runs no lift reaches"
+}

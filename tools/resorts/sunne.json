@@ -1,0 +1,35 @@
+{
+ "id": "sunne",
+ "name": "Ski Sunne",
+ "region": "Varmland, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "include_ways": [
+  106943770,
+  183874377,
+  183874379
+ ],
+ "osm_bbox": [
+  12.9954,
+  59.7918,
+  13.0495,
+  59.8141
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "7dc8c11b0fc500e031f787834c7d262275b6b9d2",
+  "cc": "SE",
+  "runs": 12,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "14435",
+  "web": "https://sunneskibike.se/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "buena-vista",
+ "name": "Buena Vista",
+ "region": "Minnesota, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/561579818",
+ "include_ways": [
+  256869392,
+  256869393,
+  256869395,
+  256869396,
+  256869397,
+  1318025012
+ ],
+ "osm_bbox": [
+  -94.8847,
+  47.6533,
+  -94.8694,
+  47.6637
+ ],
+ "openskimap": {
+  "id": "7dd603deef8af45b4495ba981a15deacbb05af5e",
+  "cc": "US",
+  "runs": 19,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "384",
+  "web": "https://bvskiarea.com/"
+ },
+ "area_name": "Buena Vista Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

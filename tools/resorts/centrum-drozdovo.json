@@ -1,0 +1,38 @@
+{
+ "id": "centrum-drozdovo",
+ "name": "Ski centrum Drozdovo",
+ "region": "Banska Bystrica, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/192210649",
+ "include_ways": [
+  658256277,
+  658256278,
+  771126245
+ ],
+ "osm_bbox": [
+  18.5449,
+  48.4215,
+  18.5579,
+  48.4313
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "7921d65c435ee27ed4b448800b544d3a1e4b0e0e",
+  "cc": "SK",
+  "runs": 12,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "17803",
+  "web": "https://drozdovo.eu/ski-centrum"
+ },
+ "area_name": "Ski centrum Drozdovo",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

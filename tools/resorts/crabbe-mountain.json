@@ -1,0 +1,36 @@
+{
+ "id": "crabbe-mountain",
+ "name": "Crabbe Mountain",
+ "region": "New Brunswick, Canada",
+ "tz": "America/Moncton",
+ "auto": true,
+ "area_osm": "relation/4075272",
+ "include_ways": [
+  257026747,
+  257026748,
+  257026749
+ ],
+ "osm_bbox": [
+  -67.1264,
+  46.1115,
+  -67.0889,
+  46.1358
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "6d3108c0551f212c6c408aecae7d834707297d6b",
+  "cc": "CA",
+  "runs": 49,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "66",
+  "web": "https://www.crabbemountain.com/"
+ },
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

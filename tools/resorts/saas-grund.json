@@ -1,0 +1,39 @@
+{
+ "id": "saas-grund",
+ "name": "Saas Grund",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9144020",
+ "include_ways": [
+  33002191,
+  33041630,
+  235635447,
+  235635448,
+  235635452,
+  333691487
+ ],
+ "osm_bbox": [
+  7.9204,
+  46.1209,
+  8.0057,
+  46.1542
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "8556f7c962b73f8cca10ac4ef41b9e40a5d5ae23",
+  "cc": "CH",
+  "runs": 43,
+  "lifts": 6,
+  "rated": 0.884,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

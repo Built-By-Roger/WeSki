@@ -1,0 +1,45 @@
+{
+ "id": "madrisa",
+ "name": "Madrisa",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9326271",
+ "include_ways": [
+  30283370,
+  30283371,
+  30283377,
+  30283380,
+  51736898,
+  51874023,
+  335513803,
+  896927222,
+  1551598494,
+  1551598495,
+  1551598496,
+  1551598497
+ ],
+ "osm_bbox": [
+  9.8456,
+  46.877,
+  9.9097,
+  46.9376
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "c1ae8c3b7620eecf6bc1981c79ded91aaa1ae568",
+  "cc": "CH",
+  "runs": 25,
+  "lifts": 12,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

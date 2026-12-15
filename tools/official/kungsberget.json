@@ -1,0 +1,27 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Björnbuseland": 0,
+  "Busbacken": 0,
+  "Familjebacken": 1,
+  "Gammelbacken": 3,
+  "Gammelflacken": 0,
+  "Johans backe": 2,
+  "Kopparbacken": 3,
+  "Korridoren": 1,
+  "Kungens kurva": 2,
+  "Mittbacken": 2,
+  "Nintendo Land": 0,
+  "Norens": 3,
+  "Prinsbacken": 0,
+  "Restaurangbacken": 1,
+  "Rundturen": 0,
+  "Sara Hector-backen": 2,
+  "Skidskolebacken": 0,
+  "Solstinget": 1,
+  "Stefans backe": 1,
+  "Träningsbacken": 2
+ },
+ "scheme": "colour"
+}

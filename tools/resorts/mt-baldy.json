@@ -1,0 +1,34 @@
+{
+ "id": "mt-baldy",
+ "name": "Mt. Baldy",
+ "region": "California, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "area_osm": "relation/4642894",
+ "include_ways": [
+  7025990,
+  7165340,
+  128920521,
+  258007924
+ ],
+ "osm_bbox": [
+  -117.6305,
+  34.258,
+  -117.5935,
+  34.2893
+ ],
+ "openskimap": {
+  "id": "28801b4bb30ac1a06eeee73b0e8e632423fb34c2",
+  "cc": "US",
+  "runs": 29,
+  "lifts": 4,
+  "rated": 0.931,
+  "skimap": "541",
+  "web": "https://www.mtbaldyresort.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

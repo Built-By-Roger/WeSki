@@ -1,0 +1,23 @@
+{
+ "id": "le-valinouet",
+ "reachable": [
+  39,
+  39
+ ],
+ "auto_joins": 1,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [-70.9148, 48.6408, -70.881, 48.6582] to [-70.9218, 48.6347, -70.8699, 48.6629]"
+ ],
+ "seconds": 54,
+ "failed": null,
+ "built": "2026-12-13"
+}

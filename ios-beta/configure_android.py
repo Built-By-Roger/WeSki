@@ -40,11 +40,18 @@ manifest = app / "src/main/AndroidManifest.xml"
 text = manifest.read_text()
 assert text.count('android:name=".MainActivity"') == 1
 text = text.replace('android:name=".MainActivity"', 'android:name=".MainActivity"\n            android:screenOrientation="portrait"')
+# Backups (#323, owner 2026-12-15): Android's backup and phone-to-phone transfer keep the app's data (saved ski days,
+# rider look, settings), as iCloud does on the iPhone, but never the sign-in. The sign-in is a cookie: the app's server
+# calls go through CapacitorHttp, whose cookie handler (CapacitorCookies) keeps them in the WebView's cookie store, the
+# files below. After a restore the skier signs in again and the pass comes back from the account.
 assert text.count('android:allowBackup="true"') == 1, "allowBackup not found in AndroidManifest.xml"
 text = text.replace('android:allowBackup="true"',
-                    'android:allowBackup="false"\n        android:dataExtractionRules="@xml/data_extraction_rules"')
-rules = "".join(f'        <exclude domain="{d}" path="."/>\n' for d in ("root", "file", "database", "sharedpref", "external"))
+                    'android:allowBackup="true"\n        android:fullBackupContent="@xml/backup_rules"'
+                    '\n        android:dataExtractionRules="@xml/data_extraction_rules"')
+SIGN_IN = ("app_webview/Default/Cookies", "app_webview/Default/Cookies-journal", "app_webview/Cookies", "app_webview/Cookies-journal")
+rules = "".join(f'        <exclude domain="root" path="{p}"/>\n' for p in SIGN_IN)
 (res / "xml").mkdir(exist_ok=True)
+# Android 12 and later
 (res / "xml/data_extraction_rules.xml").write_text(f"""<?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup>
@@ -52,6 +59,11 @@ rules = "".join(f'        <exclude domain="{d}" path="."/>\n' for d in ("root", 
     <device-transfer>
 {rules}    </device-transfer>
 </data-extraction-rules>
+""")
+# Android 11 and older
+(res / "xml/backup_rules.xml").write_text(f"""<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+{rules.replace("        ", "    ")}</full-backup-content>
 """)
 NOTIFICATIONS = '<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>'
 if "android.permission.POST_NOTIFICATIONS" not in text:

@@ -1,0 +1,34 @@
+{
+ "id": "bluewood",
+ "name": "Bluewood",
+ "region": "Washington, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "area_osm": "relation/4780217",
+ "include_ways": [
+  186084313,
+  186084325,
+  338032558,
+  1254508476
+ ],
+ "osm_bbox": [
+  -117.8772,
+  46.0618,
+  -117.8324,
+  46.0903
+ ],
+ "openskimap": {
+  "id": "9de44d36058588b0bb8da99912b97a5c3f388191",
+  "cc": "US",
+  "runs": 30,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "185",
+  "web": "https://www.bluewood.com"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

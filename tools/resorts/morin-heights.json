@@ -1,0 +1,40 @@
+{
+ "id": "morin-heights",
+ "name": "Ski Morin Heights",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/397906936",
+ "include_ways": [
+  99366040,
+  99366042,
+  208507859,
+  208507860,
+  258794615
+ ],
+ "osm_bbox": [
+  -74.2839,
+  45.8917,
+  -74.2623,
+  45.9066
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "443dd2dabb95a0b9fa2ee43fd1d407d1fe9a4c4c",
+  "cc": "CA",
+  "runs": 43,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "77",
+  "web": "https://www.sommets.com/en/discover-les-sommets/sommet-morin-heights-winter/"
+ },
+ "area_name": "Ski Morin Heights",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Eksperten": 3,
+  "Familiebakken": 0,
+  "Konningen": 1,
+  "Ormen Lange": 2,
+  "Parken": 2,
+  "Slalomen": 3,
+  "Turisten": 0
+ },
+ "scheme": "colour"
+}

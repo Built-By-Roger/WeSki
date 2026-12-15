@@ -1,0 +1,1080 @@
+{
+ "id": "alta-snowbird",
+ "name": "Alta – Snowbird",
+ "region": "Utah, USA",
+ "tz": "America/Denver",
+ "area_name": "Alta Ski Area",
+ "area_names": [
+  "Snowbird"
+ ],
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP 1 m LiDAR DEM (public domain)",
+ "osm_bbox": [
+  -111.6899,
+  40.5408,
+  -111.5866,
+  40.6096
+ ],
+ "combined_note": "One map for Alta and Snowbird at the owner's request (2026-12-14): one connected skiable area (the Sugarloaf / Mineral Basin gate, Westward Ho to Who Dunnit) on one Alta-Bird ticket. Built as two maps each ended at the border, which showed as dead ends. Alta is for skiers only: snowboards are not allowed there.",
+ "links": [
+  [
+   "trail:EBT to Collins",
+   "trail:Baldy Chutes",
+   "hike"
+  ],
+  [
+   "trail:EBT to Collins",
+   "trail:Mount Baldy",
+   "hike"
+  ],
+  [
+   "trail:EBT to Collins",
+   "trail:Main Chute",
+   "hike"
+  ],
+  [
+   "trail:EBT to Collins",
+   "trail:Little Chute",
+   "hike"
+  ],
+  [
+   "trail:EBT to Collins",
+   "trail:Chamonix Chutes",
+   "hike"
+  ],
+  [
+   "trail:EBT to Collins",
+   "trail:Livin' the Dream",
+   "hike"
+  ],
+  [
+   "trail:EBT to Collins",
+   "trail:High Ridge 3",
+   "hike"
+  ],
+  [
+   "trail:EBT to Collins",
+   "trail:High Baldy Traverse",
+   "hike"
+  ],
+  [
+   "trail:Aggie's Alley",
+   "trail:Westward Ho"
+  ],
+  [
+   "trail:The Back Door (bottom)",
+   "trail:Who Dunnit"
+  ],
+  [
+   "trail:Blackjack Traverse (bottom)",
+   "trail:Chip's Run/Phone 3 Road"
+  ],
+  [
+   "trail:Ballroom (bottom)",
+   "trail:Main Street"
+  ],
+  [
+   "trail:Harold's (bottom)",
+   "trail:Main Street"
+  ],
+  [
+   "trail:Tombstone (bottom)",
+   "trail:Main Street"
+  ],
+  [
+   "trail:Keyhole Chute (bottom)",
+   "trail:Chip's Run/Phone 3 Road"
+  ],
+  [
+   "trail:Gun Towers (bottom)",
+   "trail:Chip's Run/Phone 3 Road"
+  ],
+  [
+   "trail:Who Dunnit (bottom)",
+   "trail:Chip's Run/Phone 3 Road"
+  ],
+  [
+   "trail:The Back Door (bottom)",
+   "trail:Chip's Run/Phone 3 Road"
+  ],
+  [
+   "trail:Phone 3 Shot (bottom)",
+   "trail:Chip's Run/Phone 3 Road"
+  ],
+  [
+   "trail:High Baldy Traverse",
+   "trail:Baldy Chutes",
+   "hike"
+  ],
+  [
+   "trail:High Baldy Traverse",
+   "trail:Mount Baldy",
+   "hike"
+  ],
+  [
+   "trail:High Baldy Traverse",
+   "trail:Main Chute",
+   "hike"
+  ],
+  [
+   "trail:High Baldy Traverse",
+   "trail:Little Chute",
+   "hike"
+  ],
+  [
+   "trail:High Baldy Traverse",
+   "trail:Livin' the Dream",
+   "hike"
+  ]
+ ],
+ "links_notes": {
+  "trail:EBT to Collins -> trail:Baldy Chutes (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
+  "trail:EBT to Collins -> trail:Mount Baldy (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
+  "trail:EBT to Collins -> trail:Main Chute (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
+  "trail:EBT to Collins -> trail:Little Chute (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
+  "trail:EBT to Collins -> trail:Chamonix Chutes (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
+  "trail:EBT to Collins -> trail:Livin' the Dream (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
+  "trail:EBT to Collins -> trail:High Ridge 3 (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
+  "trail:EBT to Collins -> trail:High Baldy Traverse (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 27-59 m from the East Baldy Traverse (EBT to Collins) to its top (the hike)",
+  "trail:The Back Door (bottom) -> trail:Who Dunnit": "2026-11-23: the run stops short; the terrain falls from its end to Who Dunnit (84 m, 0 m of climb) (tools/check_connections.py dead end)",
+  "trail:Blackjack Traverse (bottom) -> trail:Phone 3 Road": "2026-11-23: the run stops short; the terrain falls from its end to Phone 3 Road (278 m, 0 m of climb) (tools/check_connections.py dead end)",
+  "trail:Ballroom (bottom) -> trail:Main Street": "2026-11-23: the run stops short; the terrain falls from its end to Main Street (14 m, 0 m of climb) (tools/check_connections.py dead end)",
+  "trail:Harold's (bottom) -> trail:Main Street": "2026-11-23: the run stops short; the terrain falls from its end to Main Street (14 m, 0 m of climb) (tools/check_connections.py dead end)",
+  "trail:Tombstone (bottom) -> trail:Main Street": "2026-11-23: the run stops short; the terrain falls from its end to Main Street (14 m, 0 m of climb) (tools/check_connections.py dead end)",
+  "trail:Keyhole Chute (bottom) -> trail:Phone 3 Road": "2026-11-23: the run stops short; the terrain falls from its end to Phone 3 Road (194 m, 0 m of climb) (tools/check_connections.py dead end)",
+  "trail:Gun Towers (bottom) -> trail:Phone 3 Road": "2026-11-23: the run stops short; the terrain falls from its end to Phone 3 Road (232 m, 0 m of climb) (tools/check_connections.py dead end)",
+  "trail:Who Dunnit (bottom) -> trail:Phone 3 Road": "2026-11-23: the run stops short; the terrain falls from its end to Phone 3 Road (147 m, 1 m of climb) (tools/check_connections.py dead end)",
+  "trail:The Back Door (bottom) -> trail:Phone 3 Road": "2026-11-23: the run stops short; the terrain falls from its end to Phone 3 Road (73 m, 2 m of climb) (tools/check_connections.py dead end)",
+  "trail:Phone 3 Shot (bottom) -> trail:Phone 3 Road": "2026-11-23: the run stops short; the terrain falls from its end to Phone 3 Road (73 m, 1 m of climb) (tools/check_connections.py dead end)",
+  "trail:High Baldy Traverse -> trail:Baldy Chutes (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 23-48 m from the High Baldy Traverse to its top (the hike)",
+  "trail:High Baldy Traverse -> trail:Mount Baldy (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 23-48 m from the High Baldy Traverse to its top (the hike)",
+  "trail:High Baldy Traverse -> trail:Main Chute (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 23-48 m from the High Baldy Traverse to its top (the hike)",
+  "trail:High Baldy Traverse -> trail:Little Chute (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 23-48 m from the High Baldy Traverse to its top (the hike)",
+  "trail:High Baldy Traverse -> trail:Livin' the Dream (hike)": "2026-11-23: Mount Baldy hike-to terrain; the terrain climbs 23-48 m from the High Baldy Traverse to its top (the hike)"
+ },
+ "rename": {
+  "180° Bend": "180 Bend",
+  "Nina's Curve": "Nina's",
+  "Patsy Marley": "Patsey Marley",
+  "Pine Glade": "Piney Glade",
+  "East Baldy Traverse": "EBT to Collins",
+  "Almony Chutes": "Alimony Chutes",
+  "Luckey Boy": "Lucky Boy",
+  "Niagra": "Niagara",
+  "West 2nd South Long": "W. 2nd Long",
+  "West 2nd Short": "W. 2nd Short",
+  "West 2nd South On-Ramp": "2nd S. On-Ramp",
+  "Phone 3 Road": "Chip's Run/Phone 3 Road",
+  "Get Serious Chute #1": "Get Serious Chutes",
+  "Get Serious Chute #2": "Get Serious Chutes",
+  "Get Serious Chute #3": "Get Serious Chutes"
+ },
+ "extra_trails": [
+  {
+   "name": "Christmas Tree",
+   "pts": [
+    [
+     -111.6337,
+     40.58253
+    ],
+    [
+     -111.635,
+     40.5829
+    ],
+    [
+     -111.6363,
+     40.58325
+    ]
+   ],
+   "why": "Alta trail map (skimap.org 36318): short run starting below the West Rustler label and running beside Stone Crusher, between Jitterbug and Stone Crusher in the map's order; drawn midway between those two mapped runs (about 30 m from each). Approximate (about 50 m)"
+  },
+  {
+   "name": "Fred's Slot",
+   "pts": [
+    [
+     -111.63337,
+     40.57361
+    ],
+    [
+     -111.63348,
+     40.57377
+    ],
+    [
+     -111.63358,
+     40.57393
+    ],
+    [
+     -111.63369,
+     40.57409
+    ],
+    [
+     -111.6338,
+     40.57425
+    ],
+    [
+     -111.6339,
+     40.57441
+    ],
+    [
+     -111.63401,
+     40.57457
+    ],
+    [
+     -111.63412,
+     40.57473
+    ],
+    [
+     -111.63425,
+     40.57489
+    ],
+    [
+     -111.63438,
+     40.57503
+    ],
+    [
+     -111.63452,
+     40.57518
+    ],
+    [
+     -111.63465,
+     40.57533
+    ],
+    [
+     -111.63477,
+     40.57549
+    ],
+    [
+     -111.63488,
+     40.57565
+    ],
+    [
+     -111.63498,
+     40.57581
+    ],
+    [
+     -111.63509,
+     40.57597
+    ],
+    [
+     -111.63519,
+     40.57613
+    ],
+    [
+     -111.63526,
+     40.5763
+    ],
+    [
+     -111.63529,
+     40.57648
+    ],
+    [
+     -111.6353,
+     40.57666
+    ],
+    [
+     -111.63536,
+     40.57683
+    ],
+    [
+     -111.63543,
+     40.57701
+    ],
+    [
+     -111.63547,
+     40.57718
+    ],
+    [
+     -111.6355,
+     40.57736
+    ],
+    [
+     -111.63553,
+     40.57754
+    ],
+    [
+     -111.63554,
+     40.57772
+    ],
+    [
+     -111.63559,
+     40.5779
+    ],
+    [
+     -111.63564,
+     40.57807
+    ],
+    [
+     -111.63569,
+     40.57825
+    ],
+    [
+     -111.63572,
+     40.57843
+    ],
+    [
+     -111.63572,
+     40.57861
+    ],
+    [
+     -111.63576,
+     40.57878
+    ],
+    [
+     -111.63584,
+     40.57895
+    ],
+    [
+     -111.63595,
+     40.57911
+    ],
+    [
+     -111.63605,
+     40.57928
+    ],
+    [
+     -111.63616,
+     40.57944
+    ],
+    [
+     -111.6362,
+     40.5795
+    ]
+   ],
+   "why": "Alta trail map (skimap.org 36318): from Mambo down between the Collins lift side and Spring Valley, parallel to Spring Valley; placed by that order and the map's length, then moved onto the open strip in the 1 m canopy height map (Meta/WRI) not taken by another run: tree cover 4% (17% before), moved 18 m on average. Approximate (about 60 m)",
+   "fitted": "terrain: never climbs, moved 4 m on average"
+  },
+  {
+   "name": "Road to Provo",
+   "pts": [
+    [
+     -111.64611,
+     40.55896
+    ],
+    [
+     -111.64611,
+     40.55878
+    ],
+    [
+     -111.64613,
+     40.5586
+    ],
+    [
+     -111.6462,
+     40.55843
+    ],
+    [
+     -111.6463,
+     40.55826
+    ],
+    [
+     -111.64641,
+     40.5581
+    ],
+    [
+     -111.64652,
+     40.55794
+    ],
+    [
+     -111.64663,
+     40.55779
+    ],
+    [
+     -111.64673,
+     40.55762
+    ],
+    [
+     -111.64684,
+     40.55746
+    ],
+    [
+     -111.64694,
+     40.5573
+    ],
+    [
+     -111.64705,
+     40.55714
+    ],
+    [
+     -111.64716,
+     40.55698
+    ],
+    [
+     -111.64727,
+     40.55682
+    ],
+    [
+     -111.64738,
+     40.55666
+    ],
+    [
+     -111.64749,
+     40.5565
+    ],
+    [
+     -111.64759,
+     40.55634
+    ],
+    [
+     -111.64769,
+     40.55618
+    ],
+    [
+     -111.64781,
+     40.55602
+    ],
+    [
+     -111.64794,
+     40.55587
+    ],
+    [
+     -111.6481,
+     40.55574
+    ],
+    [
+     -111.64827,
+     40.55561
+    ],
+    [
+     -111.64843,
+     40.55548
+    ],
+    [
+     -111.6486,
+     40.55535
+    ],
+    [
+     -111.64876,
+     40.55522
+    ],
+    [
+     -111.64893,
+     40.5551
+    ],
+    [
+     -111.6491,
+     40.55497
+    ],
+    [
+     -111.64929,
+     40.55486
+    ],
+    [
+     -111.64948,
+     40.55476
+    ],
+    [
+     -111.64967,
+     40.55465
+    ],
+    [
+     -111.64984,
+     40.55453
+    ],
+    [
+     -111.65003,
+     40.55442
+    ],
+    [
+     -111.65024,
+     40.55435
+    ],
+    [
+     -111.65048,
+     40.55436
+    ],
+    [
+     -111.65071,
+     40.55438
+    ],
+    [
+     -111.65091,
+     40.55438
+    ]
+   ],
+   "why": "Snowbird 2026-27 trail map (skimap.org 45644): ridge traverse from the top of Little Cloud past the tops of Old Ladies and Shireen to the tops of Mark Malu Fork and Knucklehead Traverse; drawn through those mapped run tops (each within about 20 m), so the line follows the ridge. Good (about 30 m)",
+   "fitted": "terrain: never climbs, moved 8 m on average"
+  },
+  {
+   "name": "Old Same Place",
+   "pts": [
+    [
+     -111.6538,
+     40.5761
+    ],
+    [
+     -111.6545,
+     40.57624
+    ],
+    [
+     -111.65506,
+     40.57646
+    ],
+    [
+     -111.65545,
+     40.57678
+    ],
+    [
+     -111.65561,
+     40.57721
+    ],
+    [
+     -111.65587,
+     40.57759
+    ],
+    [
+     -111.65605,
+     40.57801
+    ],
+    [
+     -111.65685,
+     40.57928
+    ]
+   ],
+   "why": "Snowbird 2026-27 trail map (skimap.org 45644): between Route 4 Gully and Lower Mach Schnell down to Bass Highway; placed from 8 control points (median leave-one-out error 116 m), upper part moved onto the open strip in the 1 m canopy height map (Meta/WRI; tree cover 4% against 32%). Lower end approximate"
+  },
+  {
+   "name": "Old Hollywood",
+   "pts": [
+    [
+     -111.65856,
+     40.57554
+    ],
+    [
+     -111.65914,
+     40.57596
+    ],
+    [
+     -111.65981,
+     40.57632
+    ],
+    [
+     -111.66006,
+     40.57695
+    ],
+    [
+     -111.66061,
+     40.57741
+    ],
+    [
+     -111.66106,
+     40.57793
+    ],
+    [
+     -111.66152,
+     40.57844
+    ],
+    [
+     -111.66229,
+     40.57877
+    ],
+    [
+     -111.66357,
+     40.57891
+    ]
+   ],
+   "why": "Snowbird 2026-27 trail map (skimap.org 45644): from Wilbere Ridge down beside Harper's Ferry toward Creek Road; placed from 8 control points (median error 116 m), then moved onto the open strip in the 1 m canopy height map (Meta/WRI) not taken by another run: tree cover 3% (35% before), moved 27 m on average"
+  },
+  {
+   "name": "Creek Road",
+   "pts": [
+    [
+     -111.65723,
+     40.5802
+    ],
+    [
+     -111.65746,
+     40.58023
+    ],
+    [
+     -111.6577,
+     40.58024
+    ],
+    [
+     -111.65793,
+     40.58022
+    ],
+    [
+     -111.65815,
+     40.58015
+    ],
+    [
+     -111.65836,
+     40.58007
+    ],
+    [
+     -111.65857,
+     40.57999
+    ],
+    [
+     -111.65879,
+     40.57993
+    ],
+    [
+     -111.65903,
+     40.5799
+    ],
+    [
+     -111.65926,
+     40.57986
+    ],
+    [
+     -111.65949,
+     40.57983
+    ],
+    [
+     -111.65972,
+     40.57987
+    ],
+    [
+     -111.65994,
+     40.57992
+    ],
+    [
+     -111.66017,
+     40.57998
+    ],
+    [
+     -111.6604,
+     40.58
+    ],
+    [
+     -111.66064,
+     40.58
+    ],
+    [
+     -111.66087,
+     40.58
+    ],
+    [
+     -111.66111,
+     40.57997
+    ],
+    [
+     -111.66134,
+     40.57992
+    ],
+    [
+     -111.66156,
+     40.57988
+    ],
+    [
+     -111.66179,
+     40.57983
+    ],
+    [
+     -111.66203,
+     40.57981
+    ],
+    [
+     -111.66226,
+     40.57981
+    ],
+    [
+     -111.6625,
+     40.57978
+    ],
+    [
+     -111.66273,
+     40.57974
+    ],
+    [
+     -111.66296,
+     40.57972
+    ],
+    [
+     -111.66319,
+     40.57968
+    ],
+    [
+     -111.66341,
+     40.57961
+    ],
+    [
+     -111.66363,
+     40.57954
+    ],
+    [
+     -111.66385,
+     40.57947
+    ],
+    [
+     -111.66407,
+     40.57942
+    ],
+    [
+     -111.66429,
+     40.57935
+    ],
+    [
+     -111.6645,
+     40.57927
+    ],
+    [
+     -111.66472,
+     40.5792
+    ],
+    [
+     -111.66493,
+     40.57912
+    ],
+    [
+     -111.66515,
+     40.57905
+    ],
+    [
+     -111.66536,
+     40.57897
+    ],
+    [
+     -111.66557,
+     40.57889
+    ],
+    [
+     -111.66578,
+     40.5788
+    ],
+    [
+     -111.66599,
+     40.57872
+    ],
+    [
+     -111.6662,
+     40.57864
+    ],
+    [
+     -111.66641,
+     40.57856
+    ],
+    [
+     -111.66663,
+     40.57849
+    ],
+    [
+     -111.66684,
+     40.57841
+    ],
+    [
+     -111.6669,
+     40.57839
+    ]
+   ],
+   "why": "Snowbird 2026-27 trail map (skimap.org 45644): green road along the foot of the slopes from the Tram base toward the Wilbere and Gadzoom bases; placed from 8 control points (median error 116 m), then moved onto the open strip in the canopy height map (Meta/WRI): tree cover 0% (37% before), moved 23 m on average",
+   "fitted": "terrain: never climbs, moved 3 m on average"
+  },
+  {
+   "name": "Chickadee Chutes",
+   "pts": [
+    [
+     -111.65597,
+     40.58387
+    ],
+    [
+     -111.65619,
+     40.58359
+    ],
+    [
+     -111.65641,
+     40.58331
+    ],
+    [
+     -111.65666,
+     40.58301
+    ],
+    [
+     -111.65691,
+     40.58271
+    ]
+   ],
+   "why": "Snowbird 2026-27 trail map (skimap.org 45644): short green trail beside the Chickadee lift by the Snowbird Center; placed from 8 control points (median error 116 m); open ground in the canopy map along it. Approximate (about 50 m)"
+  },
+  {
+   "name": "Gad Gully",
+   "pts": [
+    [
+     -111.6638,
+     40.56833
+    ],
+    [
+     -111.66411,
+     40.56881
+    ],
+    [
+     -111.66431,
+     40.56932
+    ],
+    [
+     -111.66428,
+     40.56984
+    ],
+    [
+     -111.66433,
+     40.57035
+    ],
+    [
+     -111.66444,
+     40.57067
+    ]
+   ],
+   "why": "Snowbird 2026-27 trail map (skimap.org 45644): short gully on the east side of the Gad 2 lift's lower part ending at its base, above Carbonate; drawn from the bottom of Gadzooks to the Gad 2 base and kept on open ground in the canopy height map (moved 7 m). Approximate (about 60 m)"
+  },
+  {
+   "name": "High Race Course",
+   "pts": [
+    [
+     -111.63189,
+     40.57264
+    ],
+    [
+     -111.63184,
+     40.57272
+    ],
+    [
+     -111.63181,
+     40.57283
+    ],
+    [
+     -111.63177,
+     40.5733
+    ],
+    [
+     -111.63178,
+     40.57341
+    ],
+    [
+     -111.63185,
+     40.57353
+    ],
+    [
+     -111.63202,
+     40.57376
+    ],
+    [
+     -111.63204,
+     40.57388
+    ],
+    [
+     -111.63203,
+     40.574
+    ],
+    [
+     -111.63201,
+     40.5741
+    ],
+    [
+     -111.63197,
+     40.57417
+    ],
+    [
+     -111.63159,
+     40.57474
+    ],
+    [
+     -111.63136,
+     40.57492
+    ]
+   ],
+   "why": "Alta trail map (skimap.org 36318): the label sits on the ridge below the Sugarloaf lift top, above Race Course; OpenStreetMap's Race Course starts on the High Traverse, so this upper part is drawn along the ridge beside the traverse (12 m west) down to Race Course's top. Approximate (about 30 m)"
+  },
+  {
+   "name": "High Sunspot",
+   "pts": [
+    [
+     -111.6315,
+     40.57492
+    ],
+    [
+     -111.63147,
+     40.57501
+    ],
+    [
+     -111.63142,
+     40.57533
+    ],
+    [
+     -111.63138,
+     40.57557
+    ],
+    [
+     -111.63133,
+     40.57593
+    ],
+    [
+     -111.63136,
+     40.57621
+    ],
+    [
+     -111.63132,
+     40.57642
+    ],
+    [
+     -111.63129,
+     40.57668
+    ],
+    [
+     -111.63115,
+     40.57687
+    ]
+   ],
+   "why": "Alta trail map (skimap.org 36318): label on the ridge below High Race Course, above Sunspot; drawn along the ridge beside the High Traverse (12 m west) from Race Course's top down to Sunspot's top, where OpenStreetMap's Sunspot starts. Approximate (about 30 m)"
+  },
+  {
+   "name": "Baldy Shoulder",
+   "pts": [
+    [
+     -111.63925,
+     40.57315
+    ],
+    [
+     -111.63906,
+     40.57338
+    ],
+    [
+     -111.63885,
+     40.57359
+    ],
+    [
+     -111.63871,
+     40.57384
+    ],
+    [
+     -111.63859,
+     40.5741
+    ],
+    [
+     -111.6385,
+     40.57436
+    ],
+    [
+     -111.63844,
+     40.57462
+    ],
+    [
+     -111.6384,
+     40.57489
+    ],
+    [
+     -111.63837,
+     40.57516
+    ],
+    [
+     -111.63825,
+     40.57523
+    ]
+   ],
+   "why": "Alta trail map (skimap.org 36318): open face named below the Shoulder Traverse between Tombstone and the Keyhole, with no line of its own; drawn down the fall line of the 1 m terrain (USGS) from the middle of the Shoulder Traverse to Main Street. Approximate (about 50 m)"
+  },
+  {
+   "name": "Y'ser Gully",
+   "pts": [
+    [
+     -111.6415,
+     40.56262
+    ],
+    [
+     -111.64116,
+     40.56256
+    ],
+    [
+     -111.64083,
+     40.56246
+    ],
+    [
+     -111.6405,
+     40.56237
+    ],
+    [
+     -111.64016,
+     40.56227
+    ],
+    [
+     -111.63982,
+     40.5622
+    ],
+    [
+     -111.63948,
+     40.56214
+    ],
+    [
+     -111.63913,
+     40.56208
+    ],
+    [
+     -111.6388,
+     40.56199
+    ],
+    [
+     -111.63857,
+     40.562
+    ]
+   ],
+   "why": "Snowbird 2026-27 trail map (skimap.org 45644): Mineral Basin gully between Double Down and Split Rock Gully, starting at the Lupine Loop; drawn down the fall line of the 1 m terrain (USGS) from between those two runs' tops to the Mineral Basin road bench. Approximate (about 50 m)"
+  },
+  {
+   "name": "Roger's Run",
+   "pts": [
+    [
+     -111.65571,
+     40.56604
+    ],
+    [
+     -111.65617,
+     40.5664
+    ],
+    [
+     -111.65667,
+     40.56673
+    ],
+    [
+     -111.6572,
+     40.56704
+    ],
+    [
+     -111.65765,
+     40.5674
+    ],
+    [
+     -111.65802,
+     40.56781
+    ],
+    [
+     -111.65839,
+     40.56823
+    ],
+    [
+     -111.65885,
+     40.56859
+    ]
+   ],
+   "why": "Snowbird 2026-27 trail map (skimap.org 45644): intermediate run beside Regulator Gully, on its side away from the lift, from Fields Cut-Off down to The Nest; drawn 40 m from OpenStreetMap's Regulator Gully; its top joins the runs above by itself. Approximate (about 60 m)"
+  }
+ ],
+ "way_names": {
+  "1336352540": "Mozzarella Bowl"
+ },
+ "split_ways": {
+  "557341960": [
+   [
+    -111.66953,
+    40.56533
+   ],
+   "High Saddle",
+   "Thunder Bowl"
+  ]
+ },
+ "shared_runs": [
+  [
+   "Path To Paradise",
+   "Sunday Saddle Road"
+  ]
+ ],
+ "shared_runs_note": "Sunday Saddle Road (not on the resort's list) was drawn 8-9 m beside Path To Paradise for its whole 173 m: drawn once as Path To Paradise (2026-11-23).",
+ "skip_pois": [
+  "Unified Fire Authority Station 113",
+  "Snowbird / Alta Access",
+  "Mineral Basin Express",
+  "Alta Toll Booth"
+ ],
+ "way_pts": {
+
+ }
+}

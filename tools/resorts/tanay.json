@@ -1,0 +1,35 @@
+{
+ "id": "tanay",
+ "name": "Танай (Tanay)",
+ "region": "Kemerovo, RU",
+ "tz": "Asia/Novokuznetsk",
+ "auto": true,
+ "include_ways": [
+  94749155,
+  98995229,
+  98995231
+ ],
+ "osm_bbox": [
+  85.047,
+  54.7033,
+  85.0738,
+  54.7182
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "98c044c2a61fcf88e561be49c3618a5762de293c",
+  "cc": "RU",
+  "runs": 18,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "5852",
+  "web": "https://tanay42.ru/mountains"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

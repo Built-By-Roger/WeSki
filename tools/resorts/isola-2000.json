@@ -1,0 +1,53 @@
+{
+ "id": "isola-2000",
+ "name": "Isola 2000",
+ "region": "Alpes-Maritimes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/3545221",
+ "include_ways": [
+  23078834,
+  23079472,
+  23079473,
+  23079474,
+  23079475,
+  23079737,
+  23079738,
+  23079739,
+  23079740,
+  23079742,
+  23079743,
+  23082026,
+  23082053,
+  23082138,
+  23082199,
+  23084344,
+  31348917,
+  317901528,
+  1288861170,
+  1288861171
+ ],
+ "osm_bbox": [
+  7.1147,
+  44.169,
+  7.1803,
+  44.2058
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "6a9f3afdd5d590a14770fdb7a8e90c6285b18035",
+  "cc": "FR",
+  "runs": 65,
+  "lifts": 20,
+  "rated": 1.0,
+  "skimap": "698",
+  "web": "https://www.isola2000.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

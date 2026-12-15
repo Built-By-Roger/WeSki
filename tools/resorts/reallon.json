@@ -1,0 +1,39 @@
+{
+ "id": "reallon",
+ "name": "Réallon",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/3619015",
+ "include_ways": [
+  229302071,
+  229302076,
+  229302078,
+  229302080,
+  277069532,
+  319801686
+ ],
+ "osm_bbox": [
+  6.3364,
+  44.5723,
+  6.3655,
+  44.5907
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "c2d3d65ebe065fbf5a84ab6887168c8403d2fc28",
+  "cc": "FR",
+  "runs": 18,
+  "lifts": 6,
+  "rated": 0.889,
+  "skimap": "688",
+  "web": "https://www.reallon-ski.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "id": "cardrona-alpine",
+ "name": "Cardrona Alpine",
+ "region": "Otago Region, New Zealand",
+ "tz": "Pacific/Auckland",
+ "auto": true,
+ "area_osm": "way/482928467",
+ "include_ways": [
+  39089966,
+  184254125,
+  200252639,
+  200252642,
+  258915892,
+  258916348,
+  966063734,
+  1183011935,
+  1394839385,
+  1394843620
+ ],
+ "osm_bbox": [
+  168.9229,
+  -44.8821,
+  168.9685,
+  -44.8494
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "1209bcfb58cb3d991a96242f16753aae27d9aa1e",
+  "cc": "NZ",
+  "runs": 80,
+  "lifts": 10,
+  "rated": 0.975,
+  "skimap": "1112",
+  "web": "https://www.cardrona.com/"
+ },
+ "area_name": "Cardrona Alpine Resort",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

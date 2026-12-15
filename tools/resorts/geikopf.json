@@ -1,0 +1,43 @@
+{
+ "id": "geikopf",
+ "name": "Skigebiet Geißkopf",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "way/1577437485",
+ "include_ways": [
+  157313638,
+  157313639,
+  157313640,
+  157313645,
+  319152974,
+  329154620,
+  921350116,
+  1349025463
+ ],
+ "osm_bbox": [
+  13.0228,
+  48.921,
+  13.0494,
+  48.9373
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "2db885398ddc08a19b62599e844f80592e2abecf",
+  "cc": "DE",
+  "runs": 17,
+  "lifts": 8,
+  "rated": 0.882,
+  "skimap": "12345",
+  "web": "https://geisskopf.de/winter/schneebericht-und-pisteninfos/"
+ },
+ "area_name": "Skigebiet Geißkopf",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

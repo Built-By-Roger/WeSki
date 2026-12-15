@@ -1,0 +1,16 @@
+# Latemar Dolomites (latemar-dolomites)
+
+Built 2026-12-13 by tools/pipeline.py. Terrain: copernicus.
+
+**98 runs (53 named, 40.4 km), 20 lifts. 2 things to look at.**
+
+- **LOOK**: ratings NOT checked: not ready to go live  
+  make tools/official/<id>.json (a feed if there is one, else the trail map: see docs/ADDING_MOUNTAINS.md)
+- **LOOK**: 1 runs climb more than 12 m  
+  Toler 12 m
+- info: audit: run climbs: 1, run missing: 2, stub: 3
+- info: lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Stalimen - Gardonè (rides both ways)
+- pass: 0 shown runs rated by guess
+- pass: reachable from the base: 98 of 98 run pieces
+- pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
+- **LOOK**: no mountain card made (Node.js v22.23.5): run node tools/mountain_cards.mjs latemar-dolomites

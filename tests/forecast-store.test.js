@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { HistoryStore, forecastRows, pendingRows, settlePending, mergeRows, PENDING_HOURS, toOpenMeteo, ARCHIVE_KEEP_MS, ARCHIVE_MIN_GAP_MS, HISTORY_HOURS } from '../worker/history.js';
 import { claimTotals, observationRows, pickStation, siteObservations, STATION_MAX_KM } from '../worker/observations.js';
 import { weatherResponse as weatherRaw, historyResponse as historyRaw, samePlace } from '../worker/capture.js';
-import { keepSlice, keepResort } from '../worker/capture.js';
+import { keepSlice, keepResort, keepHistory } from '../worker/capture.js';
 import { forecast, hourGrid, resolutionKm } from '../worker/weather.js';
 import { scoreForecast, SCORING_VERSION } from '../src/forecast/score/index.js';
 
@@ -709,6 +709,20 @@ describe('the history keeper (scheduled recording of mapped mountains)', () => {
     const forecastFn = vi.fn(async () => result());
     expect(await keepResort(env, 'stowe', NOW + 10 * 60e3, { forecastFn, observe, resolve })).toMatchObject({ kept: false });
     expect(forecastFn).not.toHaveBeenCalled();
+  });
+
+  it('each mountain is kept by its own store, which records into itself without calling out', async () => {
+    const asked = [];
+    const env = { FORECASTHIST: { idFromName: (n) => n, get: (n) => { asked.push(n); return { keep: async (id) => ({ id, kept: true }) }; } } };
+    const ids = ['a', 'b', 'c', 'd', 'e'];
+    const out = await keepHistory(env, ids, 0);
+    expect(asked).toEqual(['a', 'b', 'c', 'd']);
+    expect(out.map((o) => o.id)).toEqual(['a', 'b', 'c', 'd']);
+    const { storage, store } = fakeEnv();
+    const here = { due: (now) => store.due(now), record: (snap, now) => store.record(snap, now) };
+    const nowhere = { FORECASTHIST: { idFromName: (n) => n, get: () => { throw new Error('no outside store call expected'); } } };
+    expect(await keepResort(nowhere, 'stowe', NOW, { forecastFn: async () => result(), observe: async () => ({ station: null, rows: [] }), resolve, here })).toMatchObject({ kept: true });
+    expect((await storage.get('hist')).pending.base.length).toBeGreaterThan(20);
   });
 
   it('skips an id that is not on the resort list, and a failed source breaks nothing', async () => {

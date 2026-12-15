@@ -1,0 +1,31 @@
+{
+ "id": "the-hideout",
+ "name": "The Hideout",
+ "region": "Pennsylvania, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1220415879",
+ "include_ways": [
+  1220415767,
+  1220415771,
+  1220415772
+ ],
+ "osm_bbox": [
+  -75.3631,
+  41.4268,
+  -75.3522,
+  41.4352
+ ],
+ "openskimap": {
+  "id": "9c6d5e7496d30ae94bf1807226ec7a3162bea82a",
+  "cc": "US",
+  "runs": 5,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "5264",
+  "web": "https://www.hideoutassoc.com/Amenities/Ski_Hill.aspx"
+ },
+ "area_name": "The Hideout",
+ "area_buffer": 300,
+ "hold": "build stopped: no map"
+}

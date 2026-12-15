@@ -1,0 +1,35 @@
+{
+ "id": "snowland",
+ "name": "Snowland",
+ "region": "Utah, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "way/1467296015",
+ "include_ways": [
+  1587141451,
+  1587141452,
+  1587141453
+ ],
+ "osm_bbox": [
+  -111.3319,
+  39.6663,
+  -111.3166,
+  39.6792
+ ],
+ "openskimap": {
+  "id": "bd801f41332f3e240c7ed04a58b3238972bde8ab",
+  "cc": "US",
+  "runs": 15,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://snowlandutah.weebly.com/"
+ },
+ "area_name": "Snowland Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

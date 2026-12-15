@@ -1,0 +1,36 @@
+{
+ "id": "huff-hills",
+ "name": "Huff Hills",
+ "region": "North Dakota, USA",
+ "tz": "America/North_Dakota/New_Salem",
+ "auto": true,
+ "area_osm": "way/846739537",
+ "include_ways": [
+  846739533,
+  846739534,
+  846739535,
+  846739536
+ ],
+ "osm_bbox": [
+  -100.7353,
+  46.6193,
+  -100.7171,
+  46.632
+ ],
+ "openskimap": {
+  "id": "42d033204c78068e53d11d5473da35e2f068c3fb",
+  "cc": "US",
+  "runs": 19,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "282",
+  "web": "https://www.huffhills.com/"
+ },
+ "area_name": "Huff Hills Ski Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

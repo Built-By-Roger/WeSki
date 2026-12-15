@@ -1,0 +1,57 @@
+{
+ "id": "mavrovo",
+ "name": "Mavrovo",
+ "region": "Mavrovo and Rostusa Municipality, MK",
+ "tz": "Europe/Skopje",
+ "auto": true,
+ "include_ways": [
+  43267616,
+  43267617,
+  43267618,
+  43267619,
+  43267620,
+  43267621,
+  43267622,
+  43267623,
+  43267624,
+  43267625,
+  43267626,
+  43267627,
+  43267628,
+  1446361112
+ ],
+ "osm_bbox": [
+  20.6954,
+  41.6232,
+  20.7406,
+  41.6517
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "06cb9ef9adb612dff70c48ef69264b86c993ce64",
+  "cc": "MK",
+  "runs": 23,
+  "lifts": 14,
+  "rated": 1.0,
+  "skimap": "1838",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "C11 Galicki 1",
+  "C12 Galicki 2",
+  "C13 Belicki"
+ ],
+ "isolated_notes": {
+  "C11 Galicki 1": "rule: not joined to the rest of the lifts on the map",
+  "C12 Galicki 2": "rule: not joined to the rest of the lifts on the map",
+  "C13 Belicki": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 runs climb more than 12 m; lifts not joined to the rest of the map (isolated by rule): "
+}

@@ -1,0 +1,58 @@
+{
+ "id": "les-7-laux",
+ "name": "Les 7 Laux",
+ "region": "Isère, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/294826110",
+ "include_ways": [
+  4776074,
+  4814127,
+  23020372,
+  23020373,
+  24896909,
+  31669317,
+  31669319,
+  31669324,
+  31670136,
+  31670142,
+  31670628,
+  48409588,
+  48435657,
+  48435958,
+  48714776,
+  48714781,
+  105895648,
+  155449277,
+  179748743,
+  294813813,
+  294813814,
+  294813815,
+  323777068
+ ],
+ "osm_bbox": [
+  5.9878,
+  45.2374,
+  6.06,
+  45.2829
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "c349bb235a74def4c527ddf3fdb200ce99c18fe2",
+  "cc": "FR",
+  "runs": 114,
+  "lifts": 23,
+  "rated": 0.982,
+  "skimap": "733",
+  "web": "http://www.les7laux.com/"
+ },
+ "area_name": "Les 7 Laux",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

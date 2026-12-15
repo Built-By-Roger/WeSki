@@ -1,0 +1,41 @@
+{
+ "id": "tangram-madarao-circus",
+ "name": "タングラムスキーサーカス, Tangram Madarao Ski Circus",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/997044731",
+ "include_ways": [
+  839802578,
+  997044728,
+  997044729,
+  997044730,
+  997073942
+ ],
+ "osm_bbox": [
+  138.2514,
+  36.8404,
+  138.2765,
+  36.8602
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "b40167efeebd592f37e43e04e3f823a650cfbc9c",
+  "cc": "JP",
+  "runs": 28,
+  "lifts": 5,
+  "rated": 0.821,
+  "skimap": "1676",
+  "web": "https://www.tangram.jp/"
+ },
+ "area_name": "タングラムスキーサーカス",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

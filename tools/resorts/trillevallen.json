@@ -1,0 +1,50 @@
+{
+ "id": "trillevallen",
+ "name": "Trillevallen",
+ "region": "Jamtland, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "way/1443058620",
+ "include_ways": [
+  126234899,
+  261158579,
+  261158767,
+  261158785,
+  261158790,
+  786584439,
+  1044772373,
+  1117990963,
+  1117990964
+ ],
+ "osm_bbox": [
+  13.0486,
+  63.2415,
+  13.197,
+  63.2846
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f52765090ac14fca03f29885f33d8a204a7ad633",
+  "cc": "SE",
+  "runs": 41,
+  "lifts": 9,
+  "rated": 0.976,
+  "skimap": "14379",
+  "web": null
+ },
+ "area_name": "Trillevallen",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

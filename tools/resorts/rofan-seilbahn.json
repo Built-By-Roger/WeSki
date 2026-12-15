@@ -1,0 +1,45 @@
+{
+ "id": "rofan-seilbahn",
+ "name": "Rofan Seilbahn",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/659166385",
+ "include_ways": [
+  48303670,
+  48303671,
+  127811659
+ ],
+ "osm_bbox": [
+  11.7468,
+  47.4216,
+  11.7743,
+  47.4487
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "79a3446aa18ba16b3f691badac19307485a71056",
+  "cc": "AT",
+  "runs": 6,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "13789",
+  "web": "https://www.rofanseilbahn.at/"
+ },
+ "area_name": "Rofan Seilbahn",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Rofanseilbahn"
+ ],
+ "isolated_notes": {
+  "Rofanseilbahn": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them); lifts not joined to the rest of the map (isolated by rule): Rofanseilbahn"
+}

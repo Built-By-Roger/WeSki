@@ -1,0 +1,40 @@
+{
+ "id": "les-egaux-st-hugues",
+ "name": "Les Egaux - St Hugues",
+ "region": "Isère, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/999474373",
+ "include_ways": [
+  204828805,
+  204828806,
+  204828807,
+  249216167
+ ],
+ "osm_bbox": [
+  5.7946,
+  45.3079,
+  5.8067,
+  45.3192
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "94e7e317e942365dac346268049b5313b49b9e61",
+  "cc": "FR",
+  "runs": 5,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.sainthugueslesegaux.com"
+ },
+ "area_name": "Les Egaux - St Hugues",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 4 runs on the map (OpenStreetMap is missing most of them)"
+}

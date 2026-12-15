@@ -1,0 +1,49 @@
+{
+ "id": "kvitfjell",
+ "name": "Kvitfjell",
+ "region": "Innlandet, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "way/1466199986",
+ "include_ways": [
+  50829147,
+  50829148,
+  50829149,
+  50829150,
+  50829151,
+  50842176,
+  50842177,
+  50842180,
+  261936244,
+  261936906,
+  641544164,
+  782785046,
+  1236272818,
+  1238154552
+ ],
+ "osm_bbox": [
+  10.0755,
+  61.4271,
+  10.1739,
+  61.4767
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "701abcf5a82c654d69e2984d3f65003e3aff6230",
+  "cc": "NO",
+  "runs": 82,
+  "lifts": 14,
+  "rated": 0.915,
+  "skimap": "1847",
+  "web": "https://www.alpinco.com/no/kvitfjell"
+ },
+ "area_name": "Kvitfjell",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "shirakaba-kogen-kokusai",
+ "name": "白樺高原国際スキー場, Shirakaba Kogen Kokusai Ski, しらかばこうげんこくさいすきいじょ",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/664954071",
+ "include_ways": [
+  290336185,
+  290336186,
+  290336187,
+  454317337
+ ],
+ "osm_bbox": [
+  138.2639,
+  36.1177,
+  138.298,
+  36.1449
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "f83d2841beb7a3aa4ebbb69ebf0f448637ebb3cc",
+  "cc": "JP",
+  "runs": 13,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1668",
+  "web": "https://shirakaba-ski.jp/"
+ },
+ "area_name": "白樺高原国際スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

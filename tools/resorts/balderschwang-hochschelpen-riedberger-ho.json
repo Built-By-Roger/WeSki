@@ -1,0 +1,46 @@
+{
+ "id": "balderschwang-hochschelpen-riedberger-ho",
+ "name": "Balderschwang – Hochschelpen/​Riedberger Horn",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/660211219",
+ "include_ways": [
+  23078766,
+  23078767,
+  23078768,
+  23078769,
+  23078770,
+  23078771,
+  26314733,
+  28277664,
+  48165047,
+  151662714,
+  202512567
+ ],
+ "osm_bbox": [
+  10.0859,
+  47.4378,
+  10.151,
+  47.4701
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "bb859b4269eb6f934c05064197bbc9b80c57185f",
+  "cc": "DE",
+  "runs": 58,
+  "lifts": 11,
+  "rated": 0.966,
+  "skimap": "2147",
+  "web": "https://www.skigebiet-balderschwang.de/"
+ },
+ "area_name": "Balderschwang – Hochschelpen/​Riedberger Horn",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "id": "ibergeregg-handgruobi",
+ "name": "Ibergeregg-Handgruobi",
+ "region": "Schwyz, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1456249421",
+ "include_ways": [
+  42602971,
+  42607025,
+  42608858,
+  1472520522,
+  1472520523
+ ],
+ "osm_bbox": [
+  8.7053,
+  46.9972,
+  8.7361,
+  47.0292
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "eca584f2dff15b85832e337cf8e9e93259bb060e",
+  "cc": "CH",
+  "runs": 21,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Ibergeregg-Handgruobi",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Handgruobi-Grossenboden"
+ ],
+ "isolated_notes": {
+  "Handgruobi-Grossenboden": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 15 of 17 run pieces reachable from a lift; 2 runs no lift reaches; 1 runs climb more than 12 m; lifts not joined to the rest of the map (isolated by rule): "
+}

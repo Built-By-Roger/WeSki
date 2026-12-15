@@ -1,0 +1,6 @@
+{
+ "id": "espace-haute-maurienne-vanoise",
+ "seconds": 2146,
+ "failed": "build_data.py failed:\nleft out 2 abandoned, closed or summer-only lifts and runs: Creux Noirs, Poucet\nDEM has holes inside the resort bounds: 4748 cells (1.62%), E 1012042..1019118, N 6454820..6463926 (needed E 984927..1019147, N 6454791..6483675)",
+ "built": "2026-12-13"
+}

@@ -1,0 +1,44 @@
+{
+ "id": "du-col-de-rousset",
+ "name": "Station du Col de Rousset",
+ "region": "Drôme, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/549042071",
+ "include_ways": [
+  86309975,
+  86309983,
+  86309987,
+  86309988,
+  86309990,
+  86309994,
+  86310520,
+  319636735,
+  1027511020
+ ],
+ "osm_bbox": [
+  5.3999,
+  44.8243,
+  5.4453,
+  44.846
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "e6a74235073fc0517ccdd08109a1f10e6ccc60d5",
+  "cc": "FR",
+  "runs": 35,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "706",
+  "web": "https://www.lesstationsdeladrome.fr/stations/col-du-rousset/"
+ },
+ "area_name": "Station du Col de Rousset",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "riserva-bianca",
+ "name": "Riserva Bianca",
+ "region": "Cuneo, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/3545224",
+ "include_ways": [
+  44639807,
+  44639808,
+  44639809,
+  44639810,
+  44639811,
+  44640093,
+  44640094,
+  44640095,
+  44640096,
+  44640097,
+  44643036,
+  44643037,
+  44643038,
+  44643486,
+  94525122,
+  306163299,
+  1119863476,
+  1119863477
+ ],
+ "osm_bbox": [
+  7.5483,
+  44.1494,
+  7.6072,
+  44.201
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c8df10ba59b2c80f2302566b5b0b9958292c8075",
+  "cc": "IT",
+  "runs": 63,
+  "lifts": 18,
+  "rated": 1.0,
+  "skimap": "4214",
+  "web": "https://www.riservabianca.it/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "numajiri",
+ "name": "沼尻スキー場, Numajiri Ski",
+ "region": "Fukushima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/320005481",
+ "include_ways": [
+  254093635,
+  254093651,
+  254093652,
+  254093653,
+  254093654,
+  254093655
+ ],
+ "osm_bbox": [
+  140.2226,
+  37.6137,
+  140.2526,
+  37.6321
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "8d5661424b80ecc2c621a53bc8dced4de08bd8ec",
+  "cc": "JP",
+  "runs": 18,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1425",
+  "web": "https://www.numajiri-ski.jp/"
+ },
+ "area_name": "沼尻スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

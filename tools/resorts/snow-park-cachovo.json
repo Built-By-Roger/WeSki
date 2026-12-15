@@ -1,0 +1,39 @@
+{
+ "id": "snow-park-cachovo",
+ "name": "Snow park Čachovo",
+ "region": "Banska Bystrica, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/1592075490",
+ "include_ways": [
+  117367430,
+  117367431,
+  357003258
+ ],
+ "osm_bbox": [
+  19.1759,
+  48.7818,
+  19.1936,
+  48.7904
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d287c3c6dba993f1ede40d2636c00f900da4e462",
+  "cc": "SK",
+  "runs": 5,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "16165",
+  "web": "https://www.selce-cachovo.sk/"
+ },
+ "area_name": "Snow park Čachovo",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "black-mountain",
+ "name": "Black Mountain",
+ "region": "New Hampshire, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1154306823",
+ "include_ways": [
+  242288236,
+  242288237,
+  242288238,
+  255552385,
+  1004347498
+ ],
+ "osm_bbox": [
+  -71.1745,
+  44.1627,
+  -71.1555,
+  44.1819
+ ],
+ "openskimap": {
+  "id": "79a1ebea9bb231f8530b4764afc74ab3ef061c24",
+  "cc": "US",
+  "runs": 65,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "348",
+  "web": "https://www.blackmt.com"
+ },
+ "area_name": "Black Mountain",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "rename": {
+  "Maple Slalom Chute": "Maple Chute"
+ }
+}

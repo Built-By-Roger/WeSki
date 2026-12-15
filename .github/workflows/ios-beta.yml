@@ -1,24 +1,21 @@
 name: iPhone beta
+# Builds the iPhone app and sends it to TestFlight: for every published release (#433), or by hand on main or a v* tag.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'index.html'
-      - 'ios-beta/**'
-      - 'package*.json'
-      - 'vite.config.js'
-      - 'tools/heights_pack.mjs'
-      - '.github/workflows/ios-beta.yml'
+  release:
+    types: [published]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-26
+    # not for a pre-release, nor for a release whose tag is not a version
+    if: github.event_name != 'release' || (startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease)
+    # Xcode 27 image (iOS 27 SDK) for Apple's ITMS-90725 rule from April 2027 (#453); its default Xcode is /Applications/Xcode.app.
+    runs-on: xcode-27
+    # The signing secrets are only given to runs on main and v* tags; a hand run on another branch builds without them (#324).
+    environment: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || '' }}
     timeout-minutes: 35
-    # One build and upload at a time. Only this job is serialised here, so a new merge's build does not wait behind
+    # One build and upload at a time. Only this job is serialised here, so a new release's build does not wait behind
     # the previous run's distribute job (which can poll Apple for up to 40 minutes); that job has its own group.
     concurrency:
       group: skiwithme-ios-beta
@@ -60,7 +57,9 @@ jobs:
       - name: Launch on iPhone Simulator
         working-directory: ios-beta
         run: |
-          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for ds in json.load(sys.stdin)["devices"].values() for d in ds if "iPhone" in d["name"]))')
+          xcodebuild -version
+          # the newest iOS runtime's iPhone; "Duo" (foldable) is skipped so the screenshot stays a normal phone
+          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; ds=json.load(sys.stdin)["devices"]; print(next(d["udid"] for rt in sorted((r for r in ds if "iOS" in r), reverse=True) for d in ds[rt] if "iPhone" in d["name"] and "Duo" not in d["name"]))')
           xcrun simctl boot "$device"
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination "id=$device" -derivedDataPath "$RUNNER_TEMP/sim" CODE_SIGNING_ALLOWED=NO build
           xcrun simctl bootstatus "$device" -b
@@ -75,7 +74,7 @@ jobs:
             ${{ runner.temp }}/SkiWithMe-unsigned.zip
             ${{ runner.temp }}/SkiWithMe-launch.png
       - name: Sign and upload to TestFlight
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         working-directory: ios-beta
         shell: bash
         env:
@@ -151,8 +150,9 @@ jobs:
           rm -f "$signing/AuthKey_$KEY_ID.p8"
   distribute:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    environment: production
     timeout-minutes: 50
     concurrency:
       group: skiwithme-ios-distribute
@@ -171,7 +171,7 @@ jobs:
           ASC_KEY_ID: P23JUVP933
           ASC_ISSUER_ID: 310f2b16-3524-41de-a797-be8b331d6f1f
           BUILD_NUMBER: ${{ needs.build.outputs.build_number }}
-          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          RELEASE_TITLE: ${{ github.event.release.name || github.event.release.tag_name }}
           TESTFLIGHT_GROUPS: dev
         run: |
           set -euo pipefail
@@ -182,6 +182,6 @@ jobs:
           printf '%s' "$API_KEY" | base64 -d > "$key"
           unset API_KEY
           export ASC_KEY_PATH="$key"
-          WHATS_NEW=$(printf '%s' "${COMMIT_MESSAGE:-}" | head -n 1)
+          WHATS_NEW=$(printf '%s' "${RELEASE_TITLE:-}" | head -n 1)
           export WHATS_NEW
           python3 testflight_distribute.py

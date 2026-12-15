@@ -1,0 +1,37 @@
+{
+ "id": "pass-powderkeg",
+ "name": "Pass Powderkeg ski",
+ "region": "Alberta, Canada",
+ "tz": "America/Edmonton",
+ "auto": true,
+ "area_osm": "relation/5450140",
+ "include_ways": [
+  366512006,
+  366512008,
+  1423785590
+ ],
+ "osm_bbox": [
+  -114.4699,
+  49.5888,
+  -114.4355,
+  49.6137
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "fc6a6f31424898eb563b75f685889f5fa00587af",
+  "cc": "CA",
+  "runs": 31,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "2177",
+  "web": "https://www.passpowderkeg.com/"
+ },
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 0.0,
+  "30m": 100.0
+ }
+}

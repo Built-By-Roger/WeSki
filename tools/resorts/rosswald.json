@@ -1,0 +1,41 @@
+{
+ "id": "rosswald",
+ "name": "Rosswald",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9144886",
+ "include_ways": [
+  29425131,
+  30056078,
+  30056079,
+  30483137,
+  333497370
+ ],
+ "osm_bbox": [
+  8.0217,
+  46.3008,
+  8.0702,
+  46.3212
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "0ea9d5ed4b60480e75ece5c35ec3086c8d502076",
+  "cc": "CH",
+  "runs": 7,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "2893",
+  "web": "https://www.rosswald-bahnen.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Gondelbahn Rosswald"
+ ]
+}

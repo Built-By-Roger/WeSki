@@ -1,0 +1,38 @@
+{
+ "id": "owani-onsen-international",
+ "name": "大鰐温泉スキー場 国際エリア, Owani Onsen Ski Resort International Area",
+ "region": "Aomori Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201574504",
+ "include_ways": [
+  505918483,
+  505918485,
+  505918486
+ ],
+ "osm_bbox": [
+  140.5608,
+  40.4931,
+  140.5819,
+  40.5104
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "1eb7c1161a0fbf82c3fe3c3cd00c5a74debc29c1",
+  "cc": "JP",
+  "runs": 13,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1344",
+  "web": "https://www.owani-ski.com/w/"
+ },
+ "area_name": "大鰐温泉スキー場 国際エリア",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

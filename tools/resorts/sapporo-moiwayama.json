@@ -1,0 +1,49 @@
+{
+ "id": "sapporo-moiwayama",
+ "name": "札幌藻岩山スキー場, Sapporo Moiwayama",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/430502608",
+ "include_ways": [
+  166668676,
+  166668834,
+  282843383,
+  282843406,
+  282843418,
+  282843489,
+  282843547
+ ],
+ "osm_bbox": [
+  141.3165,
+  43.0061,
+  141.3376,
+  43.0342
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "8aebc53591c49b518b612752220d91ee17a6cd50",
+  "cc": "JP",
+  "runs": 16,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "1306",
+  "web": "https://www.rinyu.co.jp/modules/pico02/"
+ },
+ "area_name": "札幌藻岩山スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Moiwayama Ropeway"
+ ],
+ "isolated_notes": {
+  "Moiwayama Ropeway": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Moiwayama Ropeway"
+}

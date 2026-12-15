@@ -1,0 +1,37 @@
+{
+ "id": "tyrol-basin-and-snowboard",
+ "name": "Tyrol Basin Ski And Snowboard Area",
+ "region": "Wisconsin, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/304469711",
+ "include_ways": [
+  256889930,
+  256889931,
+  256889932,
+  1013345197,
+  1013345198
+ ],
+ "osm_bbox": [
+  -89.7935,
+  43.0395,
+  -89.7752,
+  43.0527
+ ],
+ "openskimap": {
+  "id": "4ca587625d3329fde74b813a842bac400b05e5b2",
+  "cc": "US",
+  "runs": 18,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "162",
+  "web": "https://www.tyrolbasin.com"
+ },
+ "area_name": "Tyrol Basin Ski And Snowboard Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

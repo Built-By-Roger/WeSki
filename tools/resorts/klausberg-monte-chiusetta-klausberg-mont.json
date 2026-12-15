@@ -1,0 +1,45 @@
+{
+ "id": "klausberg-monte-chiusetta-klausberg-mont",
+ "name": "Klausberg - Monte Chiusetta, Klausberg, Monte Chiusetta",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/542210741",
+ "include_ways": [
+  27496067,
+  29202169,
+  29202173,
+  29202175,
+  50649703,
+  327138778,
+  327139062,
+  679241490,
+  1239878172
+ ],
+ "osm_bbox": [
+  11.9495,
+  46.9596,
+  12.0121,
+  46.9975
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d54a7899a76181e766fba54c7b3ef6d4c1b783e3",
+  "cc": "IT",
+  "runs": 41,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Klausberg - Monte Chiusetta",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "2 runs climb more than 12 m"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "furano",
+ "name": "富良野スキー場, Furano ski resort, ふらのスキー場",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/598421263",
+ "include_ways": [
+  303769182,
+  475418178,
+  475418179,
+  475431614,
+  475431615,
+  475619375,
+  507273148,
+  507273151,
+  507273152,
+  667042942
+ ],
+ "osm_bbox": [
+  142.3146,
+  43.3175,
+  142.3642,
+  43.3479
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "e197429644be3ecdfd0d5ef7fb5703a1b2754a22",
+  "cc": "JP",
+  "runs": 63,
+  "lifts": 10,
+  "rated": 0.984,
+  "skimap": "1240",
+  "web": "https://www.princehotels.com/en/ski/furano/"
+ },
+ "area_name": "富良野スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

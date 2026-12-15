@@ -1,0 +1,23 @@
+{
+ "id": "snow-park-yeti",
+ "reachable": [
+  4,
+  4
+ ],
+ "auto_joins": 0,
+ "rule_joins": [
+  "Moving Belt (bottom) ski 113 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [],
+ "seconds": 36,
+ "failed": null,
+ "built": "2026-12-13"
+}

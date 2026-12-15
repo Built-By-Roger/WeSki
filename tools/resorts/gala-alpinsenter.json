@@ -1,0 +1,49 @@
+{
+ "id": "gala-alpinsenter",
+ "name": "Gålå Alpinsenter",
+ "region": "Innlandet, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "way/474148028",
+ "include_ways": [
+  24477295,
+  156804156,
+  261737367,
+  261738400,
+  261739091,
+  1576189467
+ ],
+ "osm_bbox": [
+  9.7227,
+  61.4899,
+  9.7948,
+  61.5101
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "70b27a2563715e35b4dadf348f7b680c17d5f78f",
+  "cc": "NO",
+  "runs": 22,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "14390",
+  "web": "https://www.gala-alpin.no/"
+ },
+ "area_name": "Gålå Alpinsenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Gålågynten",
+  "Trollheisen"
+ ],
+ "isolated_notes": {
+  "Gålågynten": "rule: not joined to the rest of the lifts on the map",
+  "Trollheisen": "rule: not joined to the rest of the lifts on the map"
+ }
+}

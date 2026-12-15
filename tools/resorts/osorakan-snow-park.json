@@ -1,0 +1,43 @@
+{
+ "id": "osorakan-snow-park",
+ "name": "恐羅漢スノーパーク, Osorakan Snow Park",
+ "region": "Hiroshima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1188622733",
+ "include_ways": [
+  451793195,
+  451793198,
+  451793199,
+  451793200,
+  451793201,
+  451793202,
+  451793203,
+  451793207
+ ],
+ "osm_bbox": [
+  132.128,
+  34.59,
+  132.1499,
+  34.6046
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "86c915020e346e0cd019a894fdd31e24acd14427",
+  "cc": "JP",
+  "runs": 21,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "1776",
+  "web": "https://www.osorakan.co.jp/"
+ },
+ "area_name": "恐羅漢スノーパーク",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

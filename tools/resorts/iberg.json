@@ -1,0 +1,38 @@
+{
+ "id": "iberg",
+ "name": "Iberg",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "way/1227384837",
+ "include_ways": [
+  31728497,
+  31728990
+ ],
+ "osm_bbox": [
+  10.0365,
+  47.629,
+  10.0505,
+  47.6409
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "e3d82c78eb31af11eb30b983bfd60ae3c17a7808",
+  "cc": "DE",
+  "runs": 7,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "14486",
+  "web": "https://www.unser-iberg.de/"
+ },
+ "area_name": "Iberg",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

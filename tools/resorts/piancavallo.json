@@ -1,0 +1,47 @@
+{
+ "id": "piancavallo",
+ "name": "Piancavallo",
+ "region": "Pordenone, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/1272728413",
+ "include_ways": [
+  139964985,
+  139964989,
+  139964992,
+  139964995,
+  139967607,
+  139978505,
+  139979398,
+  139979399,
+  213530050,
+  694543724,
+  1357593796,
+  1357593802
+ ],
+ "osm_bbox": [
+  12.4852,
+  46.0928,
+  12.5227,
+  46.1179
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0deab147ab696b0b1ce9609c62c39e7e2d3ca11c",
+  "cc": "IT",
+  "runs": 60,
+  "lifts": 12,
+  "rated": 1.0,
+  "skimap": "3066",
+  "web": "https://www.turismofvg.it/en/mountain365/ski-area-piancavallo"
+ },
+ "area_name": "Piancavallo",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

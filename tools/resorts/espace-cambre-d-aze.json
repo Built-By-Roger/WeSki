@@ -1,0 +1,48 @@
+{
+ "id": "espace-cambre-d-aze",
+ "name": "Espace Cambre d'Aze",
+ "region": "Pyrénées-Orientales, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/4638704",
+ "include_ways": [
+  85518125,
+  85518130,
+  85518132,
+  85518137,
+  85518139,
+  85518141,
+  85518144,
+  85518145,
+  85518413,
+  170543306,
+  265439994,
+  553481561,
+  1037802625,
+  1037802626,
+  1037802627
+ ],
+ "osm_bbox": [
+  2.0961,
+  42.4584,
+  2.1264,
+  42.4879
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "7de1bcf43b60126cd7ec928effe87c5257cfca30",
+  "cc": "FR",
+  "runs": 53,
+  "lifts": 15,
+  "rated": 1.0,
+  "skimap": "857",
+  "web": "https://www.trio-pyrenees.com/cambre-aze/domaine-skiable/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

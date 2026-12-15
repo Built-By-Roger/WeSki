@@ -1,0 +1,38 @@
+{
+ "id": "mount-cheeseman",
+ "name": "Mount Cheeseman",
+ "region": "Canterbury Region, New Zealand",
+ "tz": "Pacific/Auckland",
+ "auto": true,
+ "area_osm": "way/274760684",
+ "include_ways": [
+  122080855,
+  200528849,
+  200528850
+ ],
+ "osm_bbox": [
+  171.6549,
+  -43.1622,
+  171.6734,
+  -43.1484
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "53bd3bddb64085dd8491bfdea3f493219e30b995",
+  "cc": "NZ",
+  "runs": 34,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1104",
+  "web": "https://www.mtcheeseman.co.nz/"
+ },
+ "area_name": "Mount Cheeseman Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

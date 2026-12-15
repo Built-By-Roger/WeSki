@@ -1,0 +1,36 @@
+{
+ "id": "hatley-pointe",
+ "name": "Hatley Pointe",
+ "region": "North Carolina, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1126110799",
+ "include_ways": [
+  48452716,
+  1247481301,
+  1318956391,
+  1452671871
+ ],
+ "osm_bbox": [
+  -82.5195,
+  35.9432,
+  -82.501,
+  35.9588
+ ],
+ "openskimap": {
+  "id": "a067d2fb98def060789478950c0589f624cbfc5d",
+  "cc": "US",
+  "runs": 22,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "289",
+  "web": "https://hatleypointe.com/"
+ },
+ "area_name": "Hatley Pointe",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

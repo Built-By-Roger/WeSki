@@ -1,0 +1,38 @@
+{
+ "id": "harghita",
+ "name": "Harghita Ski",
+ "region": "Harghita, RO",
+ "tz": "Europe/Bucharest",
+ "auto": true,
+ "area_osm": "way/1577846895",
+ "include_ways": [
+  50240325,
+  52086748,
+  901088596
+ ],
+ "osm_bbox": [
+  25.6367,
+  46.3793,
+  25.6603,
+  46.3918
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f447de6913470422c22742ad662581b6bd3f895a",
+  "cc": "RO",
+  "runs": 13,
+  "lifts": 3,
+  "rated": 0.923,
+  "skimap": "2616",
+  "web": "https://www.hargitafurdo.ro/"
+ },
+ "area_name": "Harghita Ski",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

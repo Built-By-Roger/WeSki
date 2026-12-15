@@ -1,0 +1,46 @@
+{
+ "id": "figura-praded",
+ "name": "Figura Praděd",
+ "region": "Moravian-Silesian, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "way/1010743368",
+ "include_ways": [
+  23655644,
+  23655645,
+  23655717,
+  28900551,
+  690660329
+ ],
+ "osm_bbox": [
+  17.2216,
+  50.063,
+  17.2469,
+  50.0828
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "44e58c0183d57cc27bddde5ede9b9cd816c0bdac",
+  "cc": "CZ",
+  "runs": 9,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "16085",
+  "web": "https://www.figura.cz/ski-areal-praded/sjezdove-lyzovani/"
+ },
+ "area_name": "Figura Praděd",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Velký Václavák"
+ ],
+ "isolated_notes": {
+  "Velký Václavák": "rule: not joined to the rest of the lifts on the map"
+ }
+}

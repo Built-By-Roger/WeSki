@@ -1,0 +1,52 @@
+{
+ "id": "nozawa-onsen",
+ "name": "野沢温泉スキー場, Nozawa Onsen",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/938550591",
+ "include_ways": [
+  91657924,
+  91657925,
+  91657926,
+  91658171,
+  91658172,
+  91658173,
+  309721885,
+  309721886,
+  309721887,
+  309721888,
+  309721889,
+  309721890,
+  309721891,
+  309721894,
+  309721895,
+  309721896,
+  895339572
+ ],
+ "osm_bbox": [
+  138.44,
+  36.8951,
+  138.4981,
+  36.9391
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "e2843e4c8328e5ff228093a634aebb72ff958a4c",
+  "cc": "JP",
+  "runs": 55,
+  "lifts": 17,
+  "rated": 1.0,
+  "skimap": "1635",
+  "web": "https://www.nozawaski.com/"
+ },
+ "area_name": "野沢温泉スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

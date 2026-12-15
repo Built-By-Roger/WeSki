@@ -1,0 +1,26 @@
+{
+ "id": "coronet-peak",
+ "reachable": [
+  47,
+  47
+ ],
+ "auto_joins": 0,
+ "rule_joins": [
+  "Kaiser Ski Conveyor (bottom) ski 135 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/6451819 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [168.7271, -44.9308, 168.7506, -44.9139] to [168.7167, -44.9354, 168.7597, -44.9092]"
+ ],
+ "seconds": 52,
+ "failed": null,
+ "built": "2026-12-13"
+}

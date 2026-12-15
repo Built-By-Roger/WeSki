@@ -1,0 +1,27 @@
+{
+ "id": "skicentrum-petr-udatny",
+ "reachable": [
+  2,
+  2
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [
+  "Hranice 1 (C2) (top): no way back",
+  "Centrum 1 (C4) (top): no way back"
+ ],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/13933831 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Centrum 1, Hranice 1, Hranice 2, Rokytka"
+ ],
+ "seconds": 52,
+ "failed": null,
+ "built": "2026-12-13"
+}

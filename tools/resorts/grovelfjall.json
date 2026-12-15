@@ -1,0 +1,38 @@
+{
+ "id": "grovelfjall",
+ "name": "Grovelfjall",
+ "region": "Dalarna, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "include_ways": [
+  32470643,
+  32470666,
+  32470675,
+  483523235,
+  483523375,
+  1042677259
+ ],
+ "osm_bbox": [
+  12.3155,
+  62.0805,
+  12.3432,
+  62.0897
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "59ff5ca54d3ae2e7341e0174fff95ff1e2e4ad90",
+  "cc": "SE",
+  "runs": 20,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "14382",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "miyagi-zao-shichikashuku",
+ "name": "みやぎ蔵王七ヶ宿スキー場, Miyagi Zao Shichikashuku",
+ "region": "Miyagi Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/481591203",
+ "include_ways": [
+  481591198,
+  481591199,
+  481591200,
+  481591202
+ ],
+ "osm_bbox": [
+  140.3612,
+  37.9897,
+  140.3863,
+  38.003
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "f82fc2272cf0d77f9a589101bfbdeb2ead1c7065",
+  "cc": "JP",
+  "runs": 10,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1369",
+  "web": "http://www015.upp.so-net.ne.jp/ski-ski/"
+ },
+ "area_name": "みやぎ蔵王七ヶ宿スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

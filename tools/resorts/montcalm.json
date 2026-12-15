@@ -1,0 +1,44 @@
+{
+ "id": "montcalm",
+ "name": "Ski Montcalm",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/119007926",
+ "include_ways": [
+  450664250,
+  785744420,
+  785744421,
+  785744422,
+  785744423,
+  785744424,
+  785744425,
+  785744426,
+  955864796
+ ],
+ "osm_bbox": [
+  -73.8407,
+  46.03,
+  -73.7936,
+  46.0509
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "e78367f7b4ea224123ad43adc096689d9199c5c7",
+  "cc": "CA",
+  "runs": 23,
+  "lifts": 9,
+  "rated": 0.913,
+  "skimap": "2212",
+  "web": "https://www.skimontcalm.com/"
+ },
+ "area_name": "Ski Montcalm",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

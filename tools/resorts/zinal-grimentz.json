@@ -1,0 +1,65 @@
+{
+ "id": "zinal-grimentz",
+ "name": "Zinal / Grimentz",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1138703077",
+ "include_ways": [
+  33205082,
+  33205083,
+  33205084,
+  33205085,
+  33205617,
+  33206800,
+  33206839,
+  33475820,
+  33475823,
+  33475831,
+  33475842,
+  33475850,
+  111295499,
+  111295500,
+  252889164,
+  332267129,
+  334243557,
+  334243722,
+  335886075,
+  772776390,
+  834713210,
+  1305667819,
+  1333245041
+ ],
+ "osm_bbox": [
+  7.512,
+  46.1198,
+  7.637,
+  46.2379
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "7fda1758b582daf60bb505e31bc3b7d5e4ce009b",
+  "cc": "CH",
+  "runs": 112,
+  "lifts": 23,
+  "rated": 0.973,
+  "skimap": null,
+  "web": "https://www.valdanniviers.ch/fr/grimentz-zinal-134.html"
+ },
+ "area_name": "Zinal / Grimentz",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Lift, Lift"
+}

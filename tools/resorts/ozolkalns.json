@@ -1,0 +1,49 @@
+{
+ "id": "ozolkalns",
+ "name": "Ozolkalns",
+ "region": "Amatas, LV",
+ "tz": "Europe/Riga",
+ "auto": true,
+ "include_ways": [
+  102020697,
+  102020698,
+  102020700,
+  102020703,
+  102020709,
+  154364784,
+  154364785,
+  319213154
+ ],
+ "osm_bbox": [
+  25.2088,
+  57.291,
+  25.2351,
+  57.3036
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "17cdba2625234de817e9fc4362f6d61a247bf686",
+  "cc": "LV",
+  "runs": 10,
+  "lifts": 8,
+  "rated": 0.5,
+  "skimap": "17506",
+  "web": "https://www.ozolkalns.lv/winter"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Lift",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "41% of the run length has no rating in OpenStreetMap"
+}

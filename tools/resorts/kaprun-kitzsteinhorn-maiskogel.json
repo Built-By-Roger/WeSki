@@ -1,0 +1,55 @@
+{
+ "id": "kaprun-kitzsteinhorn-maiskogel",
+ "name": "Kaprun - Kitzsteinhorn/Maiskogel",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/14346576",
+ "include_ways": [
+  14498552,
+  14498553,
+  14498555,
+  14498563,
+  14498567,
+  14804031,
+  14805170,
+  15503046,
+  23231644,
+  49438343,
+  49438345,
+  104907176,
+  382642033,
+  382642034,
+  431615939,
+  462979775,
+  463028520,
+  463028521,
+  463028522,
+  673539308,
+  673539309,
+  1558318229
+ ],
+ "osm_bbox": [
+  12.6685,
+  47.1864,
+  12.7606,
+  47.2765
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "bc0361849d0e6e33ef5d9cd035522200a3125df1",
+  "cc": "AT",
+  "runs": 79,
+  "lifts": 22,
+  "rated": 0.975,
+  "skimap": "614",
+  "web": "https://www.kitzsteinhorn.at/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

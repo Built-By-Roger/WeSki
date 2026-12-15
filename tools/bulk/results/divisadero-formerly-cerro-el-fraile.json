@@ -1,0 +1,23 @@
+{
+ "id": "divisadero-formerly-cerro-el-fraile",
+ "reachable": [
+  15,
+  15
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 1,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [-72.0154, -45.6378, -71.9946, -45.6256] to [-72.023, -45.6422, -71.9889, -45.6175]"
+ ],
+ "seconds": 28,
+ "failed": null,
+ "built": "2026-12-13"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "3-5-3-5-pigadia",
+ "name": "Χιονοδρομικό Κέντρο 3-5 Πηγάδια, 3-5 Pigadia",
+ "region": "Central Macedonia, GR",
+ "tz": "Europe/Athens",
+ "auto": true,
+ "area_osm": "relation/3908541",
+ "include_ways": [
+  136634099,
+  294186659,
+  294186660,
+  294186661,
+  1016432640,
+  1016432641
+ ],
+ "osm_bbox": [
+  21.9601,
+  40.6233,
+  21.9752,
+  40.6452
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "e7b48a2da073f01026eb5ac8ab16cf259090eebf",
+  "cc": "GR",
+  "runs": 15,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "2103",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

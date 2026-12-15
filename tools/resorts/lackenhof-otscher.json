@@ -1,0 +1,43 @@
+{
+ "id": "lackenhof-otscher",
+ "name": "Lackenhof - Ötscher",
+ "region": "Lower Austria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/335646415",
+ "include_ways": [
+  5083194,
+  27911194,
+  27911195,
+  27911234,
+  135038343,
+  135038361,
+  143300233,
+  143300234
+ ],
+ "osm_bbox": [
+  15.1364,
+  47.8471,
+  15.1852,
+  47.8733
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c0dec51b1498c75d43a55e894b5a7bd5f7e07fb2",
+  "cc": "AT",
+  "runs": 19,
+  "lifts": 8,
+  "rated": 0.842,
+  "skimap": "594",
+  "web": "https://www.lackenhof.at/skifahren"
+ },
+ "area_name": "Lackenhof - Ötscher",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

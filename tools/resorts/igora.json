@@ -1,0 +1,48 @@
+{
+ "id": "igora",
+ "name": "Игора (Igora)",
+ "region": "Leningrad, RU",
+ "tz": "Europe/Moscow",
+ "auto": true,
+ "include_ways": [
+  96462784,
+  96462791,
+  205442465,
+  205442466,
+  317870229,
+  679833362,
+  679833363
+ ],
+ "osm_bbox": [
+  30.2033,
+  60.5091,
+  30.2352,
+  60.5197
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "68c7ead53f0fe860ee9c43eca43aa3102a43377c",
+  "cc": "RU",
+  "runs": 16,
+  "lifts": 7,
+  "rated": 0.75,
+  "skimap": "1941",
+  "web": "https://igora.ru/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Lift",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them); 27% of the run length has no rating in OpenStreetMap; lifts not joined to the rest of the map (isolated by rule): Lift, Lift"
+}

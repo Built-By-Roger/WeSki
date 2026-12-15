@@ -121,15 +121,37 @@
  ],
  "split_ways": {
   "54255149": [
-   [
-    10.2218249,
-    47.1528181
-   ],
+   [10.2218249, 47.1528181],
    "",
    ""
   ]
  },
  "drop_ways": {
   "54255149": "top 324 m of OpenStreetMap's run 85 Valfagehrjoch, south up the ridge above where the run from the Schindlergratbahn top joins it: no lift or run reaches it (cut off with split_ways; the run below the junction is kept)"
- }
+ },
+ "skip_pois": [
+  "Arlberg-well.com",
+  "Arlberger Bergbahnen AG",
+  "Auf dem Jakobsweg durch Vorarlberg",
+  "Bauhof Rauz",
+  "Betriebsgebäude Schmittentunnel",
+  "Biomasseheizwerk St. Christoph",
+  "Loipe Stanzertal",
+  "Lüfterturm Albona",
+  "Lüfterturm Maienwasen",
+  "Mitarbeiterhaus Albona",
+  "Mitarbeiterhaus Arlberger Bergbahnen",
+  "Nahwärme St. Anton",
+  "Personalhaus Alber",
+  "Personalhaus Hotel Anton",
+  "Personalhaus Hotel Arlberg",
+  "Personalhaus Hotel Kaminstube",
+  "Personalhaus Schulerpark",
+  "Personalhaus Tandl",
+  "Personalhaus ÖBB",
+  "Pistenfahrzeuggarage Habri",
+  "Richtfunkstation Albonagrat",
+  "Richtfunkstation Ulmer Hütte",
+  "Umspannwerk Rauz"
+ ]
 }

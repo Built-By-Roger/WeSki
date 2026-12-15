@@ -1,0 +1,59 @@
+{
+ "id": "villard-de-lans-correncon",
+ "name": "Villard de Lans - Corrençon",
+ "region": "Isère, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "include_ways": [
+  29288360,
+  29288361,
+  29288388,
+  29288606,
+  29288608,
+  29330658,
+  29330762,
+  41311909,
+  41349719,
+  41397321,
+  48865712,
+  211279131,
+  211279145,
+  211279147,
+  211279189,
+  211279190,
+  211279191,
+  211279196,
+  211279197,
+  399063461,
+  568343734,
+  568343736,
+  1027208621,
+  1027208622,
+  1314443829
+ ],
+ "osm_bbox": [
+  5.5192,
+  44.9965,
+  5.5816,
+  45.0552
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "92676053fdc889afa65b91206f5158532b3fafcc",
+  "cc": "FR",
+  "runs": 97,
+  "lifts": 25,
+  "rated": 1.0,
+  "skimap": "741",
+  "web": "https://www.villarddelans-correnconenvercors.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "area_note": "The OpenStreetMap outline (way/1137880487) is broken (fewer than 4 points); built without it from the area lifts.",
+ "hold": "Build failed: a broken area outline in the OpenStreetMap data (a ring with fewer than 4 points) stops build_data.py; removing the resort outline did not help, so another polygon in the extract is the cause. Needs someone to find it."
+}

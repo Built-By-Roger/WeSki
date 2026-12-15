@@ -1,0 +1,61 @@
+{
+ "id": "glacier-3000",
+ "name": "Glacier 3000",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1252352411",
+ "include_ways": [
+  24244256,
+  24244300,
+  24244650,
+  24244651,
+  24244656,
+  24244895,
+  24244911,
+  24244917,
+  28756633,
+  207876773,
+  309455634,
+  309455638,
+  309456211,
+  309456212,
+  309456216,
+  309456217,
+  1449669667,
+  1591481054,
+  1591481055
+ ],
+ "osm_bbox": [
+  7.1967,
+  46.3058,
+  7.2563,
+  46.3704
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "de62da63231c90907f454ddbd3d8f4a280e219d4",
+  "cc": "CH",
+  "runs": 35,
+  "lifts": 19,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.glacier3000.ch/"
+ },
+ "area_name": "Glacier 3000",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "3 runs climb more than 12 m"
+}

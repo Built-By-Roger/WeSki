@@ -1,0 +1,48 @@
+{
+ "id": "ovronnaz",
+ "name": "Ovronnaz",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1226016225",
+ "include_ways": [
+  29553824,
+  29553825,
+  29553826,
+  29553827,
+  29560908,
+  30126672,
+  1137692400
+ ],
+ "osm_bbox": [
+  7.1048,
+  46.1936,
+  7.1694,
+  46.2121
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "a2b33899f2bfeab7e6f73d80520d0bfd5b27a514",
+  "cc": "CH",
+  "runs": 40,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "3781",
+  "web": "https://www.ovronnaz.ch/"
+ },
+ "area_name": "Ovronnaz",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Bébé Ovronnaz"
+ ],
+ "isolated_notes": {
+  "Bébé Ovronnaz": "rule: not joined to the rest of the lifts on the map"
+ }
+}

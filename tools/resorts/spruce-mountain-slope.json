@@ -1,0 +1,35 @@
+{
+ "id": "spruce-mountain-slope",
+ "name": "Spruce Mountain Ski Slope",
+ "region": "Maine, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1362708308",
+ "include_ways": [
+  11421059,
+  242229053,
+  242229054
+ ],
+ "osm_bbox": [
+  -70.2121,
+  44.4729,
+  -70.1982,
+  44.4817
+ ],
+ "openskimap": {
+  "id": "13782f55dc4ba0d92ee1076313f9f2b418d72c30",
+  "cc": "US",
+  "runs": 10,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "2252",
+  "web": "https://sprucemountain.org"
+ },
+ "area_name": "Spruce Mountain Ski Slope",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

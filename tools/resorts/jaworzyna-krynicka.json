@@ -1,0 +1,46 @@
+{
+ "id": "jaworzyna-krynicka",
+ "name": "Jaworzyna Krynicka",
+ "region": "Lesser Poland Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "area_osm": "way/514010835",
+ "include_ways": [
+  37415911,
+  204128726,
+  204128727,
+  204128728,
+  204128730,
+  204128733,
+  1128768026,
+  1130641659,
+  1212705391,
+  1421731180
+ ],
+ "osm_bbox": [
+  20.8839,
+  49.4057,
+  20.9313,
+  49.4296
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0db577978d2d6cad099d38cdd8e7f4a9da2c8dd3",
+  "cc": "PL",
+  "runs": 24,
+  "lifts": 10,
+  "rated": 0.917,
+  "skimap": "1870",
+  "web": "https://www.jaworzynakrynicka.pl/"
+ },
+ "area_name": "Jaworzyna Krynicka",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "13 runs drawn twice"
+}

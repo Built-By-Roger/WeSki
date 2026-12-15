@@ -1,0 +1,40 @@
+{
+ "id": "al-skisenter",
+ "name": "Ål skisenter",
+ "region": "Viken, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/4825669",
+ "include_ways": [
+  48151552,
+  262071397,
+  262072465,
+  262072466,
+  262072467
+ ],
+ "osm_bbox": [
+  8.5017,
+  60.6585,
+  8.5477,
+  60.6722
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "2b9e73a8db4a49d721aa13bbb7af97e04c5bc30c",
+  "cc": "NO",
+  "runs": 27,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "14439",
+  "web": "https://aalski.no/"
+ },
+ "area_name": "Ål skisenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

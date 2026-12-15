@@ -1,0 +1,38 @@
+{
+ "id": "whitecap-mountain",
+ "name": "Whitecap Mountain",
+ "region": "Wisconsin, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/1340416269",
+ "include_ways": [
+  256902679,
+  256907753,
+  256907756,
+  256908586,
+  1340407222,
+  1340407226
+ ],
+ "osm_bbox": [
+  -90.4179,
+  46.3955,
+  -90.3892,
+  46.4133
+ ],
+ "openskimap": {
+  "id": "b7094d426187b8c49a991c61e46248870ad31d1c",
+  "cc": "US",
+  "runs": 57,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "158",
+  "web": "https://whitecapresort.com/"
+ },
+ "area_name": "Whitecap Mountain",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

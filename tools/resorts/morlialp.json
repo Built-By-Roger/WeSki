@@ -1,0 +1,39 @@
+{
+ "id": "morlialp",
+ "name": "Mörlialp",
+ "region": "Obwalden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9206150",
+ "include_ways": [
+  109813954,
+  109814107,
+  109814271,
+  201081104,
+  331003764
+ ],
+ "osm_bbox": [
+  8.0932,
+  46.8141,
+  8.1131,
+  46.8281
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "3bb19df73ba6222a3b117dd6a20a92bfb851b5ab",
+  "cc": "CH",
+  "runs": 6,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "5456",
+  "web": "https://www.moerlialp.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them); only 5 of 6 run pieces reachable from a lift; 1 runs no lift reaches; 1 runs climb more than 12 m"
+}

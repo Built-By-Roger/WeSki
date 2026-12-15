@@ -1,0 +1,46 @@
+{
+ "id": "sirdal-skisenter",
+ "name": "Sirdal Skisenter",
+ "region": "Agder, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/12159133",
+ "include_ways": [
+  23317843,
+  23317844,
+  23317845,
+  23317846,
+  23317847,
+  23317848,
+  23317849,
+  48411163,
+  48411164,
+  48483675,
+  339253231
+ ],
+ "osm_bbox": [
+  6.8074,
+  58.9063,
+  6.8702,
+  58.927
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "1cf7acf015bc92534cbf95d94061f54bfbb9aa8c",
+  "cc": "NO",
+  "runs": 27,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": "1852",
+  "web": "https://sirdal-skisenter.no/"
+ },
+ "area_name": "Sirdal Skisenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

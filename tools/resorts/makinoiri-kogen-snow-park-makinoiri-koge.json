@@ -1,0 +1,51 @@
+{
+ "id": "makinoiri-kogen-snow-park-makinoiri-koge",
+ "name": "牧の入高原スノーパーク, Makinoiri Kogen Snow Park, Makinoiri kōgen sunō pāku",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/955280979",
+ "include_ways": [
+  455827028,
+  455830653,
+  455830654,
+  955280980,
+  955280981,
+  955280982,
+  955280983
+ ],
+ "osm_bbox": [
+  138.3889,
+  36.7987,
+  138.4181,
+  36.8218
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "0ebf81b058d47e730773ab8385529520bd35da87",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 7,
+  "rated": 0.286,
+  "skimap": "1631",
+  "web": "https://iiyama-makinoiri.snowpark.jp/"
+ },
+ "area_name": "牧の入高原スノーパーク",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift",
+  "パイオニアリフト"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map",
+  "パイオニアリフト": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 dead-end runs; 85% of the run length has no rating in OpenStreetMap; lifts not joined to the rest of the map (isolated by rule): Lift, パイオニアリフト, Lift, Lift"
+}

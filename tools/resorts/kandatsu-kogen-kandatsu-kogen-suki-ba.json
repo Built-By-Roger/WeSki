@@ -1,0 +1,41 @@
+{
+ "id": "kandatsu-kogen-kandatsu-kogen-suki-ba",
+ "name": "神立高原スキー場, Kandatsu Kogen Ski Resort, Kandatsu kōgen sukī-ba",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/948360186",
+ "include_ways": [
+  504309735,
+  504309736,
+  504309737,
+  504309738,
+  504309739,
+  1028658051
+ ],
+ "osm_bbox": [
+  138.7968,
+  36.8924,
+  138.8227,
+  36.9141
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "04c79ac88a7f8a3980dcffa7e5d1933dc2862e2f",
+  "cc": "JP",
+  "runs": 20,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1531",
+  "web": "https://www.kandatsu.com/"
+ },
+ "area_name": "神立高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

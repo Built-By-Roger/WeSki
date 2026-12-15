@@ -1,0 +1,38 @@
+{
+ "id": "black-river-basin",
+ "name": "Black River Basin",
+ "region": "Michigan, USA",
+ "tz": "America/Menominee",
+ "auto": true,
+ "area_osm": "way/473859023",
+ "include_ways": [
+  181603078,
+  181603079,
+  181603080,
+  181603081,
+  181603160
+ ],
+ "osm_bbox": [
+  -90.0175,
+  46.4955,
+  -89.9884,
+  46.5099
+ ],
+ "openskimap": {
+  "id": "459353fc5b6623087d5b8d3b7025fbbf270644f9",
+  "cc": "US",
+  "runs": 22,
+  "lifts": 5,
+  "rated": 0.909,
+  "skimap": "394",
+  "web": "https://www.snowriver.com/"
+ },
+ "area_name": "Black River Basin",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 88%, 10 m national model 12%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 88.0,
+  "10m": 12.0
+ }
+}

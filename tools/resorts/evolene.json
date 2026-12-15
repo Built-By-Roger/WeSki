@@ -1,0 +1,41 @@
+{
+ "id": "evolene",
+ "name": "Evolène",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1226461740",
+ "include_ways": [
+  26402822,
+  71599930,
+  208149174,
+  208149175,
+  911870714
+ ],
+ "osm_bbox": [
+  7.4261,
+  46.0981,
+  7.4936,
+  46.1306
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "da74e2b80c8a6a2a6ecfb6190149a23002b3868b",
+  "cc": "CH",
+  "runs": 33,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "3784",
+  "web": "https://www.evolene-region.ch/"
+ },
+ "area_name": "Evolène",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "2 runs no lift reaches; 4 dead-end runs; 1 runs climb more than 12 m"
+}

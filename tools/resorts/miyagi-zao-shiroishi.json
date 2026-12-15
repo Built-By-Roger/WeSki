@@ -1,0 +1,39 @@
+{
+ "id": "miyagi-zao-shiroishi",
+ "name": "みやぎ蔵王白石スキー場, Miyagi Zao Shiroishi",
+ "region": "Miyagi Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/481606044",
+ "include_ways": [
+  481606103,
+  481606106,
+  481606108,
+  481606111
+ ],
+ "osm_bbox": [
+  140.498,
+  38.0611,
+  140.5203,
+  38.076
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "30195936d751bfbb6af95c3164c0d490be2a36aa",
+  "cc": "JP",
+  "runs": 13,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1370",
+  "web": "https://www.nposki.com/"
+ },
+ "area_name": "みやぎ蔵王白石スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "siarena-vibe-park",
+ "name": "Síaréna Vibe Park",
+ "region": "Veszprém, HU",
+ "tz": "Europe/Budapest",
+ "auto": true,
+ "area_osm": "way/95132323",
+ "include_ways": [
+  97944638,
+  148462055,
+  260210008,
+  260210265,
+  260211269,
+  546360858,
+  560659933,
+  897471817
+ ],
+ "osm_bbox": [
+  17.9185,
+  47.2029,
+  17.9407,
+  47.2162
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "5c73fdd863c9758b7373a8c06bf21632290c75f4",
+  "cc": "HU",
+  "runs": 15,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "2555",
+  "web": "https://siarena.hu/"
+ },
+ "area_name": "Síaréna Vibe Park",
+ "area_buffer": 300,
+ "area_access": "customers",
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

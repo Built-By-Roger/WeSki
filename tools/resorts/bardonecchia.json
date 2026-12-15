@@ -1,0 +1,50 @@
+{
+ "id": "bardonecchia",
+ "name": "Bardonecchia",
+ "region": "Turin, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/45094811",
+ "include_ways": [
+  44404597,
+  44407481,
+  44407482,
+  44407483,
+  44407484,
+  44407485,
+  44407487,
+  44407488,
+  44407489,
+  49714694,
+  283941482,
+  284172217,
+  322145657,
+  322145658,
+  1389524548
+ ],
+ "osm_bbox": [
+  6.6761,
+  45.0305,
+  6.7192,
+  45.0739
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c2ef03c6a32c3c95862890abf492cd0f8c4ebfd2",
+  "cc": "IT",
+  "runs": 51,
+  "lifts": 15,
+  "rated": 1.0,
+  "skimap": "2055",
+  "web": "https://www.bardonecchiaski.com"
+ },
+ "area_name": "Bardonecchia",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

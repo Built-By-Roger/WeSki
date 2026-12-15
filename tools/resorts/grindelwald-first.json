@@ -1,0 +1,49 @@
+{
+ "id": "grindelwald-first",
+ "name": "Grindelwald First",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/3412583",
+ "include_ways": [
+  25076686,
+  25076692,
+  31342258,
+  31342261,
+  31342426,
+  254635051,
+  675817101,
+  1526161604
+ ],
+ "osm_bbox": [
+  8.0281,
+  46.6103,
+  8.1005,
+  46.6817
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "1871bd97633b45248e93e03d11f44d94caae83fc",
+  "cc": "CH",
+  "runs": 48,
+  "lifts": 8,
+  "rated": 0.979,
+  "skimap": "17207",
+  "web": "https://www.jungfrau.ch/de-ch/grindelwaldfirst/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Pfingsteggbahn",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Pfingsteggbahn": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

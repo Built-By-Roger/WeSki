@@ -1,0 +1,47 @@
+{
+ "id": "bellefontaine",
+ "name": "Bellefontaine",
+ "region": "Jura, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/758341438",
+ "include_ways": [
+  258356422,
+  258356424,
+  258356427,
+  732291850,
+  1038190007
+ ],
+ "osm_bbox": [
+  6.0624,
+  46.5466,
+  6.087,
+  46.5632
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "1947f55a238d3287908e5ab1a64dcb883e250432",
+  "cc": "FR",
+  "runs": 6,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "911",
+  "web": "http://www.bellefontaine-hautjura.fr/ski-haut-jura-alpin-fond/ski-alpin.html"
+ },
+ "area_name": "Bellefontaine",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Chalet"
+ ],
+ "isolated_notes": {
+  "Chalet": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

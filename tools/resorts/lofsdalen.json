@@ -1,0 +1,45 @@
+{
+ "id": "lofsdalen",
+ "name": "Lofsdalen",
+ "region": "Jamtland, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "way/1238045547",
+ "include_ways": [
+  50283227,
+  50283229,
+  50283397,
+  50283398,
+  50283399,
+  50283400,
+  102189890,
+  102189914,
+  1487277185,
+  1487303840
+ ],
+ "osm_bbox": [
+  13.2636,
+  62.1031,
+  13.3354,
+  62.1384
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "bd20a22098680c5ef7617fda5fe3a4c854f56a3c",
+  "cc": "SE",
+  "runs": 32,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "2019",
+  "web": "https://www.lofsdalen.com/de"
+ },
+ "area_name": "Lofsdalen",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

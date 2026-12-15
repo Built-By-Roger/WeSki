@@ -1,0 +1,38 @@
+{
+ "id": "big-bear",
+ "name": "Big Bear",
+ "region": "Pennsylvania, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/392376125",
+ "include_ways": [
+  198651561,
+  198651562,
+  198651563,
+  198651567,
+  198651568,
+  198651569
+ ],
+ "osm_bbox": [
+  -75.0311,
+  41.5178,
+  -75.0087,
+  41.5318
+ ],
+ "openskimap": {
+  "id": "7adf49bcc5e9f369b1749003582b14effa4010c0",
+  "cc": "US",
+  "runs": 17,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "237",
+  "web": "https://www.ski-bigbear.com/"
+ },
+ "area_name": "Big Bear Ski Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

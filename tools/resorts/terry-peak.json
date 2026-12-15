@@ -1,0 +1,44 @@
+{
+ "id": "terry-peak",
+ "name": "Terry Peak",
+ "region": "South Dakota, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "way/1214147821",
+ "include_ways": [
+  256858933,
+  256858935,
+  256858937,
+  256858939,
+  256858941
+ ],
+ "osm_bbox": [
+  -103.8451,
+  44.3232,
+  -103.8187,
+  44.3425
+ ],
+ "openskimap": {
+  "id": "64cba5151b6bd43dc67c6be33fdea3d63576b4ef",
+  "cc": "US",
+  "runs": 28,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "233",
+  "web": "https://terrypeak.com/"
+ },
+ "area_name": "Terry Peak Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Coeur Wharf Express"
+ ],
+ "isolated_notes": {
+  "Coeur Wharf Express": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Coeur Wharf Express"
+}

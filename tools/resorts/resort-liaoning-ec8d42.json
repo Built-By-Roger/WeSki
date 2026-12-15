@@ -1,0 +1,40 @@
+{
+ "id": "resort-liaoning-ec8d42",
+ "name": "龙岗山滑雪场（即将开业）",
+ "region": "Liaoning, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/1333162920",
+ "include_ways": [
+  1550969404,
+  1550969405,
+  1550969406,
+  1550969407
+ ],
+ "osm_bbox": [
+  125.3944,
+  41.6123,
+  125.4555,
+  41.637
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ec8d42baf80d5ab2611c241bcac844b164c149cf",
+  "cc": "CN",
+  "runs": 24,
+  "lifts": 4,
+  "rated": 0.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "龙岗山滑雪场（即将开业）",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "1 runs climb more than 12 m; 100% of the run length has no rating in OpenStreetMap"
+}

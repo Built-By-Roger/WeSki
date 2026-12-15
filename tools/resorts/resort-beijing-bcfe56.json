@@ -1,0 +1,40 @@
+{
+ "id": "resort-beijing-bcfe56",
+ "name": "八达岭滑雪场",
+ "region": "Beijing, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/1243966309",
+ "include_ways": [
+  1243966315,
+  1243966316,
+  1353554224,
+  1353554225
+ ],
+ "osm_bbox": [
+  115.9455,
+  40.3398,
+  115.9585,
+  40.3524
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "bcfe56552cde327d9a56975bce7d54ecba2fd6ad",
+  "cc": "CN",
+  "runs": 5,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "13814",
+  "web": null
+ },
+ "area_name": "八达岭滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 5 runs on the map (OpenStreetMap is missing most of them)"
+}

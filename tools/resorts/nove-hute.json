@@ -1,0 +1,39 @@
+{
+ "id": "nove-hute",
+ "name": "Nové Hutě",
+ "region": "South Bohemian, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "way/1532029814",
+ "include_ways": [
+  31952664,
+  31954437,
+  206175437,
+  392448410,
+  517256978
+ ],
+ "osm_bbox": [
+  13.6229,
+  49.0281,
+  13.65,
+  49.04
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fa3487639253d01c4e3dbce242f322d606dfb458",
+  "cc": "CZ",
+  "runs": 7,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "14189",
+  "web": "https://www.novehute.cz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

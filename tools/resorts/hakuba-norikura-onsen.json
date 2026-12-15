@@ -1,0 +1,51 @@
+{
+ "id": "hakuba-norikura-onsen",
+ "name": "白馬乗鞍スキー場, Hakuba Norikura Onsen Ski Resort, はくばのりくらスキーじょう",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/546849385",
+ "include_ways": [
+  454962195,
+  454962197,
+  454962198,
+  454962199,
+  454962207,
+  454962208,
+  454962210,
+  454962212,
+  1162746902
+ ],
+ "osm_bbox": [
+  137.8536,
+  36.7583,
+  137.8872,
+  36.7807
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "9e9a84ef97c366ed523b405845fa42051c9d578d",
+  "cc": "JP",
+  "runs": 17,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "1605",
+  "web": "https://www.hakubanorikura.jp/"
+ },
+ "area_name": "白馬乗鞍スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Mountain Sightseeing Lift Alps No.11 Pair Lift"
+ ],
+ "isolated_notes": {
+  "Mountain Sightseeing Lift Alps No.11 Pair Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Mountain Sightseeing Lift Alps No.11 Pair Lift"
+}

@@ -1,0 +1,18 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "La Combe": 1,
+  "La Languedocienne": 1,
+  "Le Lièvre": 2,
+  "Le Timbalh": 1,
+  "Les Canons": 1,
+  "Les Eychards": 3,
+  "Les Marmottes": 0,
+  "Les Myrtilles": 1,
+  "Les Perdreaux": 3,
+  "Les Rhodos": 2,
+  "Piste École": 0
+ },
+ "scheme": "colour"
+}

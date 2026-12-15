@@ -1,0 +1,54 @@
+{
+ "id": "bansko",
+ "name": "Bansko",
+ "region": "Blagoevgrad, BG",
+ "tz": "Europe/Sofia",
+ "auto": true,
+ "area_osm": "relation/6938879",
+ "include_ways": [
+  28006097,
+  28006098,
+  28006099,
+  28006100,
+  28006101,
+  28006103,
+  28007934,
+  207990828,
+  255964819,
+  255964821,
+  255964823,
+  255966686,
+  472694165,
+  482075639,
+  942992805,
+  942992806,
+  942992807,
+  942992808,
+  1518974603
+ ],
+ "osm_bbox": [
+  23.4312,
+  41.7552,
+  23.4809,
+  41.8297
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "bdd08a03378f40f323db3efc27d51bafea12c040",
+  "cc": "BG",
+  "runs": 41,
+  "lifts": 19,
+  "rated": 0.976,
+  "skimap": "1819",
+  "web": "http://www.banskoski.com"
+ },
+ "area_name": "Bansko",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

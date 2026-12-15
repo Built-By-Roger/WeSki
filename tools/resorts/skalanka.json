@@ -1,0 +1,39 @@
+{
+ "id": "skalanka",
+ "name": "Skalanka",
+ "region": "Silesian Voivodeship, Poland",
+ "tz": "Europe/Warsaw",
+ "auto": true,
+ "include_ways": [
+  176217760,
+  176217762,
+  176217763,
+  532479585,
+  808586280,
+  808894917,
+  808894918
+ ],
+ "osm_bbox": [
+  18.9615,
+  49.4858,
+  18.9882,
+  49.506
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4ee7b3e755f3308450199558c5f110a7313a48c5",
+  "cc": "PL",
+  "runs": 16,
+  "lifts": 7,
+  "rated": 0.938,
+  "skimap": "12645",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

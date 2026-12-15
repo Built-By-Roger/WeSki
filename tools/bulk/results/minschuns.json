@@ -1,0 +1,24 @@
+{
+ "id": "minschuns",
+ "reachable": [
+  29,
+  29
+ ],
+ "auto_joins": 3,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/8997512 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [10.31, 46.6348, 10.3424, 46.6624] to [10.2982, 46.6198, 10.3492, 46.6669]"
+ ],
+ "seconds": 95,
+ "failed": null,
+ "built": "2026-12-13"
+}

@@ -1,0 +1,37 @@
+{
+ "id": "kiental",
+ "name": "Kiental",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1227110384",
+ "include_ways": [
+  4809574,
+  332772155
+ ],
+ "osm_bbox": [
+  7.7002,
+  46.5727,
+  7.7283,
+  46.5931
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "8ba639921edb07a13271bc563475506a4e5e3d9f",
+  "cc": "CH",
+  "runs": 11,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "15543",
+  "web": "https://www.kiental-sesselbahn.ch/"
+ },
+ "area_name": "Kiental",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

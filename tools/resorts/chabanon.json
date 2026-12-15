@@ -1,0 +1,45 @@
+{
+ "id": "chabanon",
+ "name": "Chabanon",
+ "region": "Alpes-de-Haute-Provence, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/3923526",
+ "include_ways": [
+  135349833,
+  135349834,
+  135349835,
+  135349836,
+  135349838,
+  135349841,
+  229230040,
+  276580498,
+  276649826,
+  276649839,
+  276649844,
+  1462796840
+ ],
+ "osm_bbox": [
+  6.2702,
+  44.329,
+  6.311,
+  44.3527
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "22c54e1e92de27ad2b47090f9b33564d0cbe8edc",
+  "cc": "FR",
+  "runs": 43,
+  "lifts": 12,
+  "rated": 1.0,
+  "skimap": "661",
+  "web": "https://www.selonnetchabanon-tourisme.fr/article-chabanon-domaine-skiable.563543.40146.html"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}
