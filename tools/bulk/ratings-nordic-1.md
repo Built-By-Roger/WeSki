@@ -58,3 +58,4 @@ connections and cards pass) and are checked but NOT live. To make them live: `no
 | Mountain | Source | Result |
 | --- | --- | --- |
 | bukowina | bialkatatrzanska.pl (Kotelnica Białczańska) and skimap.org 1867, 1869 | HELD, no change: no run list with difficulty could be read (the site loads its run table from a private feed, not used); our names are codes (12C, 16A, ...). Bukovina Resort, Jurgów and Jaworki not checked |
+| fellhorn-kanzelwand | OK Bergbahnen slope status page (ok-bergbahnen.com; leicht, mittel, schwer mapped to blue, red, black, not read from a legend) | 6 pieces harder (Schwandlift-Piste x4: blue to red; Schlappold-Abfahrt: blue to red; Route Katzenkopf: black to ski route). Möserroute, Route Stieralp, Buckelpiste Haushang not matched; Zwerenalp-Piste kept blue. Spellings Damenabfahrt, Kanzelwand Talabfahrt matched. Tests pass; NOT live (push refused) |
