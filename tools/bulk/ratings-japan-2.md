@@ -15,3 +15,4 @@ Method notes:
 | Mountain | Map | Result |
 | --- | --- | --- |
 | togakushi | skimap 32324 (2022-26) | live: 18 runs checked, no change; 中社中央バーン (base area, no colour) left unrated |
+| zao-onsen | skimap 41344 (2025-26) | live: 4 harder, green to red (大森ジャイアント, ザンゲ坂・樹氷原, 黒姫スーパージャイアント, ハーネンカムC: upper parts red); 高鳥コース read green, kept red; チューブスライダー (sled run), 竜山ゲレンデ (two colours) unrated; one unnamed piece kept with the new `keep_ways` (hiding it cut lifts off) |
