@@ -1,0 +1,11 @@
+{
+ "source": "skimap.org trail map",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Finkenwirthang": 2,
+  "Hocheck-Talabfahrt": 2,
+  "Idealhang": 2,
+  "Südhang": 2
+ },
+ "scheme": "colour"
+}

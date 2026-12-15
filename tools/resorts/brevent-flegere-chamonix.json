@@ -52,5 +52,12 @@
  },
  "two_way_lifts": [
   "Liaison Brévent - Flégère"
+ ],
+ "skip_pois": [
+  "Ancienne gare télésiège de l'Index",
+  "Coupole observatoire astronomique",
+  "Entrée Piétons du Parking Saint-Michel",
+  "Sentier",
+  "Tour T2"
  ]
 }

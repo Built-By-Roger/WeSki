@@ -1,0 +1,10 @@
+{
+ "source": "Tschentenalp piste report on infosnow.ch (infosnow.ch/~apgmontagne/?type=ajax&tab=web-js&xid=114&saison=1, embedded on tschentenalp.ch): number, name and colour icon; the three pistes placed with the resort's panorama",
+ "fetched": "2026-12-15",
+ "runs": {
+  "72 Piste blau": 1,
+  "74 Skilift rot": 2,
+  "75 Weltcup (Trainingspiste)": 2
+ },
+ "scheme": "colour"
+}

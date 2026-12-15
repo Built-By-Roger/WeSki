@@ -1,0 +1,12 @@
+{
+ "source": "resort interactive piste map (winter.intermaps.com/weinebene), lift-named pistes matched to the map's names",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Babylift": 1,
+  "Göslerlift II": 1,
+  "Schneeloch I": 3,
+  "Schneeloch II": 3,
+  "Weinofen": 1
+ },
+ "scheme": "colour"
+}

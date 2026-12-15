@@ -1,0 +1,50 @@
+{
+ "source": "SkiStar piste map Vemdalsskalet 2025 (skimap.org map 40143)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Familjeparken": 1,
+  "Gamla Puckeln": 3,
+  "Hildings": 1,
+  "Hovde": 3,
+  "Lätta Blåbär": 0,
+  "Nedre Blåbär": 0,
+  "Nääs": 2,
+  "Nääsbranten": 3,
+  "Passet": 2,
+  "Pers": 1,
+  "Skals": 3,
+  "Slingan": 1,
+  "Smygaren": 1,
+  "Solgläntan": 1,
+  "Stugbranten": 3,
+  "Svåra Turisten": 2,
+  "Sörbacken": 2,
+  "Toppbranten": 3,
+  "Träningsbacken": 2,
+  "Turisten": 2,
+  "Övre Blåbär": 1
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Barnliften",
+  "Granliften",
+  "Hovde Express",
+  "Mellanliften",
+  "Mini",
+  "Pass Express",
+  "Rullband",
+  "Skalet Express",
+  "Sydliften",
+  "Toppliften",
+  "Väst Express",
+  "Västliften"
+ ],
+ "confirm": {
+  "Barnbackarna": "no. 1: the map lists a green and a blue part, as OpenStreetMap rates its pieces",
+  "Tunneln": "no. 3: the map lists a red and a green part, as OpenStreetMap rates its pieces",
+  "Tunneln/Mini Park": "no. 3, green part",
+  "Väst": "no. 12: red upper part, blue lower part on the map, as OpenStreetMap rates its pieces",
+  "Klockars": "no. 25: red upper part, blue lower part on the map, as OpenStreetMap rates its pieces",
+  "Fun Ride": "fun ride area drawn on the map, no colour of its own"
+ }
+}

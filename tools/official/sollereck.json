@@ -1,0 +1,20 @@
+{
+ "source": "OK Bergbahnen Pistenplan Söllereck 2026/27 with the status list's names, colours read",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Drückeberger": 1,
+  "Familienabfahrt": 1,
+  "Hexenschuss": 3,
+  "Himmelfahrt": 2,
+  "Höllenritt": 2,
+  "Ochsenhöfle": 1,
+  "Panoramahang": 2,
+  "Schrattenwang": 1,
+  "Slalomhang": 2,
+  "Söllis Home-Run": 1,
+  "Söllis Winterwelt": 1,
+  "Wannebene": 1,
+  "Zauberwald": 1
+ },
+ "scheme": "colour"
+}

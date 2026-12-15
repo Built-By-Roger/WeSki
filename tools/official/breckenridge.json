@@ -220,5 +220,8 @@
   "Trygve's Platter",
   "Zendo Chair"
  ],
- "lifts_source": "Breckenridge 2026-27 trail map (skimap.org map 47907, the resort's PDF): the printed Lift Stats table, plus the platters labelled on the map; learning-area carpets are not named on the map and are left out (the map counts 35 lifts in all)"
+ "lifts_source": "Breckenridge 2026-27 trail map (skimap.org map 47907, the resort's PDF): the printed Lift Stats table, plus the platters labelled on the map; learning-area carpets are not named on the map and are left out (the map counts 35 lifts in all)",
+ "confirm": {
+  "Freeway Terrain Park & Pipe": "Breckenridge 2026-27 trail map (Peak 8, Freeway park); OpenStreetMap retagged it snow_park on 2026-12-04"
+ }
 }

@@ -1,0 +1,26 @@
+{
+ "source": "Jaun piste report on infosnow.ch (infosnow.ch/~apgmontagne/?lang=de&id=215&tab=web-wi): piste name and colour icon",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Abfahrtsroute 1": 4,
+  "Abfahrtsroute 2": 4,
+  "Bühl": 2,
+  "Egg Pilarda": 2,
+  "Eggweidli": 1,
+  "Erika Hess": 2,
+  "Fussmatta": 1,
+  "Hess": 2,
+  "In den Schortritzen": 1,
+  "Musersbergli": 2,
+  "Märliweg": 1,
+  "Ober Moos": 2,
+  "Oberbach": 1,
+  "Pilarda": 1,
+  "Schattenhalb": 2,
+  "Schortritzen": 1,
+  "Schwarze Piste": 3,
+  "Steinweidli": 1,
+  "Trainingspiste": 2
+ },
+ "scheme": "colour"
+}

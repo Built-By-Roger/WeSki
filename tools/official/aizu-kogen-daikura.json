@@ -1,0 +1,20 @@
+{
+ "source": "resort map (skimap.org 32699)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Central": 2,
+  "Daikura": 3,
+  "Harukizawa Inner": 2,
+  "Komadome": 2,
+  "Komadome one": 2,
+  "Novice": 0,
+  "Shadow": 3,
+  "Shirakaba Inner": 2,
+  "Shirakaba Outer": 0,
+  "Swing": 3,
+  "central": 2,
+  "harukizawa outer": 2,
+  "shirakaba inner": 2
+ },
+ "scheme": "colour"
+}

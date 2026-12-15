@@ -1,0 +1,13 @@
+{
+ "source": "Miyagi Zao Shichikashuku map 2020 (skimap.org 22438): legend colours (green beginner, red intermediate, black advanced)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "中央コース": 3,
+  "侭の台ゲレンデ": 2,
+  "侭の台（ゲレンデ": 2,
+  "杉の森コース": 2,
+  "東チャレンジバーン": 3,
+  "松の森コース": 2
+ },
+ "scheme": "colour"
+}

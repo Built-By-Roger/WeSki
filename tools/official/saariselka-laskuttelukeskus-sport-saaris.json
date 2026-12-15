@@ -1,0 +1,19 @@
+{
+ "source": "skimap.org trail map",
+ "fetched": "2026-12-15",
+ "runs": {
+  "10 - 1200 m – helppo": 1,
+  "11 – 1600 m – helppo": 1,
+  "12 – 1000 m – vaativa": 3,
+  "13 – 900 m – FIS Kilparinne – keskivaikea": 2,
+  "14* – 950 m – IisakkiPark – keskivaikea": 2,
+  "15* – 1100 m – helppo": 1,
+  "20* – 100 m – erittäin helppo": 0,
+  "4 – 1200 m – helppo": 1,
+  "6 - 1100 m – KaamosPark – keskivaikea": 2,
+  "7 – 1500 m – helppo reitti alas": 1,
+  "8 - 1300 m – vaativa": 3,
+  "9 -1200 m - vaativa": 3
+ },
+ "scheme": "colour"
+}

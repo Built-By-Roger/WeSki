@@ -1,0 +1,29 @@
+{
+ "source": "Anzère piste report (infosnow.ch, the resort's status page): piste number, name and colour icon",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Audey": 3,
+  "Col de la Chaux noire": 3,
+  "Col de la Chaux rouge": 2,
+  "Combe d'Hérémence": 2,
+  "Cuvette": 1,
+  "Goulet des Pâtres": 2,
+  "La Combe": 2,
+  "La Cuvette": 1,
+  "La Cuvette Blue": 1,
+  "La Raphy": 4,
+  "Le Luché": 2,
+  "Les Chardons": 3,
+  "Les Grillesse rouge": 2,
+  "Les Luys": 2,
+  "Les Masques inférieur": 3,
+  "Les Masques supérieur": 3,
+  "Les Pâtres": 1,
+  "Les Rousses": 2,
+  "Liaison télécabine": 1,
+  "Route des Grillesses": 1,
+  "Route des Génisses": 2,
+  "Tsalan": 4
+ },
+ "scheme": "colour"
+}

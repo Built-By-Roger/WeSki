@@ -1,0 +1,29 @@
+{
+ "source": "Ishiuchi Maruyama official lift and course table (ishiuchi.or.jp/winter/ski/lift-course/, level colour per course; connecting courses unrated); Japanese scheme: green, red, black",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Angel Course": 2,
+  "Chuo Shakakko Course": 0,
+  "Cruiser Course": 2,
+  "Devil Down Course": 3,
+  "Dynamic A Course": 3,
+  "Dynamic B Course": 3,
+  "Giant Course": 3,
+  "Ginza Course": 2,
+  "Green Course": 0,
+  "Hatsukaishi Family Course": 0,
+  "Hoppichler Course": 2,
+  "Kita Maruyama Family Course": 0,
+  "Sailer Course": 2,
+  "Sunrise Line": 0,
+  "カモシカゲレンデ": 0,
+  "スポーツマンコース": 2,
+  "パラダイスコース": 0,
+  "メルヘンコース": 0,
+  "大丸山ゲレンデ": 2,
+  "尾根コース": 2,
+  "山頂ゲレンデ": 3,
+  "源五郎コース": 2
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,26 @@
+{
+ "source": "https://winter.intermaps.com/hinterstoder/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Ahornabfahrt": 2,
+  "Almabfahrt": 2,
+  "Carvingpiste": 2,
+  "Familienabfahrt": 1,
+  "Hirschkogelabfahrt": 2,
+  "Hösskogelabfahrt": 3,
+  "Inferno Piste": 3,
+  "Lärchenhangpiste": 1,
+  "Panoramapiste": 1,
+  "Piste Finale": 2,
+  "Route Riesenschneise": 4,
+  "Schulliftabfahrt": 1,
+  "Skiweg zur Weltcupabfahrt": 1,
+  "Sonnkogelabfahrt": 2,
+  "Standardabfahrt": 2,
+  "Talabfahrt": 2,
+  "Talabfahrt, Familienabfahrt": 2,
+  "Weltcupabfahrt Hannes Trinkl": 3,
+  "Wertungsabfahrt": 3
+ },
+ "scheme": "colour"
+}

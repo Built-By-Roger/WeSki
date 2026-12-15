@@ -1,0 +1,19 @@
+{
+ "source": "Hakkaisan ski resort trail map 2025 (skimap.org 41202): printed course list with levels (beginner, intermediate, advanced)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Challenge Trail": 2,
+  "Champion Trail": 3,
+  "Downhill Trail": 2,
+  "Expert Trail": 3,
+  "Maekura Trail": 2,
+  "Poplar-daira Trail": 0,
+  "Raku Raku Trail A": 0,
+  "Raku Raku Trail B": 0,
+  "Separate A Trail": 2,
+  "Separate B Trail": 3,
+  "Suisui Trail": 0,
+  "Usagi-daira Trail": 0
+ },
+ "scheme": "colour"
+}

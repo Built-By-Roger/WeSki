@@ -33,5 +33,12 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "522861224": "Village",
+  "315073341": "Intermédiaire",
+  "522861234": "Banderettes",
+  "315160092": "Nouvelle Bleue",
+  "522878446": "Chalet Neuf"
  }
 }

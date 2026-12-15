@@ -27,7 +27,8 @@
   "1564018110": "Lodgepole Gulch",
   "190613827": "Ledges - Upper",
   "190613830": "Ledges - Lower",
-  "1561881391": "Silk Road"
+  "1561881391": "Silk Road",
+  "17041385": "Vail Village Catwalk"
  },
  "split_ways": {
   "191569240": [
@@ -59,7 +60,8 @@
  "way_names_notes": {
   "190613827": "2026-11-23: OpenStreetMap renamed this way; kept as 'Ledges - Upper', the name the resort's list matches",
   "190613830": "2026-11-23: OpenStreetMap renamed this way; kept as 'Ledges - Lower', the name the resort's list matches",
-  "1561881391": "2026-11-23: OpenStreetMap renamed this way; kept as 'Silk Road', the name the resort's list matches"
+  "1561881391": "2026-11-23: OpenStreetMap renamed this way; kept as 'Silk Road', the name the resort's list matches",
+  "17041385": "2026-12-15: OpenStreetMap moved the skiers' name to piste:name ('Vail Village Catwalk') and named the way after the road (Mill Creek Road); the run is the lower Vail Village Catwalk on the resort's map"
  },
  "links": [
   [
@@ -69,5 +71,8 @@
  ],
  "links_notes": {
   "trail:China Bridge Access Road (bottom) -> trail:Cloud 9 - Middle": "2026-11-23: the run stops short; the terrain falls from its end to Cloud 9 - Middle (51 m, 1 m of climb) (tools/check_connections.py dead end)"
- }
+ },
+ "skip_pois": [
+  "Wetlands - No Net Loss!"
+ ]
 }

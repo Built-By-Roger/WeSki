@@ -1,8 +1,8 @@
 # Palisades Tahoe (palisades-tahoe)
 
-Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-15 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**358 runs (296 named, 138.6 km), 44 lifts. 2 things to look at.**
+**360 runs (296 named, 138.7 km), 44 lifts. 2 things to look at.**
 
 - **LOOK**: 35 runs on the resort's list are not on the map  
   Big Bend Keyhole, Billy's, Black Forest, CK Bench, Easy Return Road, Fatal Attraction, Garbage Chutes, Grouse Rock, Grouse Saddle, Hanging Gardens, Inside Ledge, Jake's, Jimmy Heuga Raceway, Joe's Garage, Juniper Ledge, Kima's Paw, Lakeview to Weasel, Little Rock Pile, Little Yosemite, Lost Lake Loop, Meadow Ledge, Medusa, Powerline Face, Punch Bowl, Rock Pile, Sam's Sun Runs, Sherwood Creek, Snag Ledge, Stump Farm, Swale, Teenage Wasteland, The Far Side, Voltage Ledge, White Pine Ledge, Wolverine Saddle (draw them, or explain them in the official json: same_as / not_runs / elsewhere)
@@ -14,11 +14,11 @@ Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
   (no name) (1579948256, 91 m): OpenStreetMap: backcountry, no name (not a resort run); (no name) (1579458384, 55 m): unnamed piece, not on the resort's list, leads nowhere on it
 - info: 3 lifts flagged for review were already on the previous build (checked then)
 - info: audit: dead end: 1, run climbs: 1
-- info: change from the previous build: runs 331 -> 358, named 264 -> 296, km 130.7 -> 138.6
+- info: same counts as the previous build
 - pass: ratings checked against the resort's own list  
   292 on the list, 425 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 39 of 39 on the map
 - pass: resort areas mostly missing from the map: 0
 - pass: 0 shown runs rated by guess
-- pass: reachable from the base: 360 of 360 run pieces
+- pass: reachable from the base: 362 of 362 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

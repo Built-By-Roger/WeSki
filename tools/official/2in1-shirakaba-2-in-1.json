@@ -1,0 +1,20 @@
+{
+ "source": "Shirakaba 2in1 trail map 2025 (skimap.org 32434): line colours green/red/black (no legend; numbered courses; Passion and Canyon drawn black above and another colour below: harder taken), read by hand",
+ "fetched": "2026-12-15",
+ "runs": {
+  "キャニオンコース": 3,
+  "スクールマスターコース": 0,
+  "タイムチャレンジコース": 2,
+  "パッションコース": 3,
+  "パラダイスコース": 2,
+  "ヒルトップコース": 2,
+  "ピクニックコース": 0,
+  "ファン・ファンコース": 2,
+  "プレジャーコース": 0,
+  "ヘブンリーコース": 2,
+  "ホリデーコース": 0,
+  "ラッツ・ラッツコース": 3,
+  "ラン・ラーンコース": 2
+ },
+ "scheme": "colour"
+}

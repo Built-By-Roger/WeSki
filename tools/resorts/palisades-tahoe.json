@@ -593,5 +593,7 @@
    ],
    "why": "2026-11-23, approximate (open slope or cliffs, no cut strip to check against): Palisades Tahoe 2025-26 Olympic Valley trail map (skimap.org 36307, rendered at 300 dpi): drawn midway between the 3rd and 5th lines, as the map lists 3rd, 4th and 5th side by side on the lower west face of KT-22. Checked against the NAIP aerial photo for open ground and against the other runs (no doubled line)."
   }
- ]
+ ],
+ "skip_pois": ["Employee Building", "Exhibition upper lifthouse", "Far East Express upper lifthouse", "First Venture upper lifthouse", "Gold Coast Express upper lifthouse", "Granite Chief upper lifthouse", "Headwall Express lower lifthouse", "KT22 Express lower lifthouse", "KT22 Express upper lifthouse", "Kangaroo upper lifthouse", "Maintenance Building", "Members Locker Room", "Olympic Lady upper lifthouse", "Pulse upper lifthouse", "Red Dog upper lifthouse", "Resort Chair upper lifthouse", "Sherwood Express lower lifthouse", "Siberia Express lower lifthouse", "Silverdado upper lifthouse", "Solitude upper lifthouse"],
+ "skip_pois_note": "2026-12-15 hand check (#487): lift buildings called 'lifthouse' and staff-only buildings (maintenance, employee, members locker room) are not places skiers go to"
 }

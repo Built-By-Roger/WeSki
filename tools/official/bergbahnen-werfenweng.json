@@ -1,0 +1,18 @@
+{
+ "source": "Bergbahnen Werfenweng piste panorama 2025/26 (werfenweng.eu, PDF of 2026-01-29), read by hand: numbered legend and line colours",
+ "fetched": "2026-12-15",
+ "runs": {
+  "IKARUS Skiweg": 1,
+  "IKIs Schlepplift": 1,
+  "IKIs Tellerlift": 1,
+  "Ladenberg - Strussing Skiverb.": 1,
+  "Ladenberg Abfahrt": 3,
+  "Ladenberg Carvingpiste": 2,
+  "Rosnerköpfl Talabfahrt": 2,
+  "Schlepplift Schöntal": 1,
+  "Schnapfenriedl - Ladenberg Skiverb.": 1,
+  "Schnapfenriedl Abfahrt": 2,
+  "Strussing Abfahrt": 2
+ },
+ "scheme": "colour"
+}

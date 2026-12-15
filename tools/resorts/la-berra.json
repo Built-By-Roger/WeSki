@@ -34,5 +34,13 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "522878451": "Allières",
+  "673729431": "Allières",
+  "1024510785": "Allières",
+  "783605090": "Espace débutant",
+  "522878449": "Gîte des Communs",
+  "522878450": "Piste course"
  }
 }

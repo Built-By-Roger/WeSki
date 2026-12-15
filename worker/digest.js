@@ -17,6 +17,7 @@ import { suggestFixes, photoSource } from './mapfixes.js';
 import { inR2 } from './maps.js';
 import { K_ANON, hasRunCounts } from './evidence.js';
 import { CLIENT_ERRORS, KEEP_DAYS as ERROR_KEEP_DAYS } from './clienterrors.js';
+import { KEEP_DAYS as CSP_KEEP_DAYS } from './cspreports.js';
 import places from '../public/data/index.json';
 
 export const DIGEST_INDEX = '_digest';
@@ -125,25 +126,44 @@ export function appErrorLines(errors, dayText, L) {
 }
 
 /**
+ * "Blocked by the security policy yesterday" (#323): what browsers reported the Content-Security-Policy blocked on the
+ * app's pages (worker/cspreports.js), as [{directive, host, n}], most first. Adds nothing when there was none.
+ */
+export function blockedLines(blocked, dayText, L) {
+  if (!blocked?.length) return;
+  L.push('');
+  L.push(`== Blocked by the security policy yesterday (${dayText}): ${plural(blocked.reduce((s, b) => s + b.n, 0), 'report')} ==`);
+  L.push('Something on the app\'s pages was stopped because worker/headers.js does not name its address. A new outside host');
+  L.push('(Paddle, map tiles) means a feature may be broken for everyone: add it to the policy (docs/SECURITY_HEADERS.md).');
+  L.push(`Browser add-ons and unusual browsers also cause a few. Only the kind and the host are kept (${CSP_KEEP_DAYS} days).`);
+  for (const b of blocked.slice(0, MAX_APP_ERRORS)) L.push(`- ${b.n}x ${b.directive}: ${oneLine(b.host)}`);
+  if (blocked.length > MAX_APP_ERRORS) L.push(`  ...and ${plural(blocked.length - MAX_APP_ERRORS, 'more')}`);
+}
+
+/**
  * The email for one day. `parts`: [{resort, reports: [new reports, oldest first], problems: [scored, see confidence.js],
  * days (map-help ski days at the mountain), mapHelp (mapHelpPart, optional)}]. Returns {subject, text}, or null when
  * there is nothing new. `failed`: mountains that could not be read today (named at the end; they are tried again tomorrow).
- * `appErrors`: yesterday's app error notes (appErrorLines), listed after the mountains.
+ * `appErrors`: yesterday's app error notes (appErrorLines), listed after the mountains; `blocked`: yesterday's security
+ * policy reports (blockedLines), after those.
  */
-export function buildDigest(parts, now = Date.now(), failed = [], appErrors = []) {
+export function buildDigest(parts, now = Date.now(), failed = [], appErrors = [], blocked = []) {
   const withNew = parts.filter((p) => p.reports?.length);
   const helpOnly = parts.filter((p) => !p.reports?.length && (p.mapHelp?.share?.yesterday || p.mapHelp?.places.length || p.mapHelp?.fixes.length));
   const errors = appErrors || [];
-  if (!withNew.length && !helpOnly.length && !errors.length) return null;
+  const stopped = blocked || [];
+  if (!withNew.length && !helpOnly.length && !errors.length && !stopped.length) return null;
   const total = withNew.reduce((s, p) => s + p.reports.length, 0);
   const subject = withNew.length
     ? `SkiWithMe map reports: ${plural(total, 'new report')} at ${plural(withNew.length, 'mountain')} (${day(now)})`
     : helpOnly.length ? `SkiWithMe map help: ${plural(helpOnly.length, 'mountain')} (${day(now)})`
-      : `SkiWithMe app errors: ${plural(errors.reduce((s, e) => s + e.n, 0), 'note')} (${day(now)})`;
+      : errors.length ? `SkiWithMe app errors: ${plural(errors.reduce((s, e) => s + e.n, 0), 'note')} (${day(now)})`
+        : `SkiWithMe security policy: ${plural(stopped.reduce((s, b) => s + b.n, 0), 'blocked item')} (${day(now)})`;
   const L = [];
   if (!withNew.length && !helpOnly.length) {
-    L.push('No new map-mistake reports or map help today; app errors below.');
+    L.push(errors.length ? 'No new map-mistake reports or map help today; app errors below.' : 'No new map-mistake reports, map help or app errors today; security policy reports below.');
     appErrorLines(errors, day(now - 86400e3), L);
+    blockedLines(stopped, day(now - 86400e3), L);
     return finish(L, subject, failed);
   }
   L.push(withNew.length ? `${plural(total, 'new map-mistake report')} since the last digest.` : 'No new map-mistake reports today; map help from skiers below.');
@@ -208,6 +228,7 @@ export function buildDigest(parts, now = Date.now(), failed = [], appErrors = []
     mapHelpLines(p, L);
   }
   appErrorLines(errors, day(now - 86400e3), L);
+  blockedLines(stopped, day(now - 86400e3), L);
   return finish(L, subject, failed);
 }
 
@@ -281,7 +302,13 @@ export async function runDigest(env, log, now = Date.now(), send = sendMail, get
     const store = log(env, CLIENT_ERRORS);
     if (store?.clientErrors) appErrors = (await store.clientErrors(day(now - 86400e3))) || [];
   } catch (e) { console.error('report digest: app errors skipped', e?.message || e); }
-  if (!known.length && !appErrors.length) { await index.digestRelease(); return { sent: false, why: 'nothing new' }; }
+  // and what the security policy blocked yesterday (#323)
+  let blocked = [];
+  try {
+    const store = log(env, CLIENT_ERRORS);
+    if (store?.cspReports) blocked = (await store.cspReports(day(now - 86400e3))) || [];
+  } catch (e) { console.error('report digest: security policy reports skipped', e?.message || e); }
+  if (!known.length && !appErrors.length && !blocked.length) { await index.digestRelease(); return { sent: false, why: 'nothing new' }; }
   const parts = [], failed = [];
   for (const id of known) {
     // one mountain that cannot be read (a store error, a bug in scoring) is skipped and stays due for tomorrow;
@@ -300,10 +327,10 @@ export async function runDigest(env, log, now = Date.now(), send = sendMail, get
     }
   }
   const done = known.filter((id) => !failed.includes(id));
-  const mail = buildDigest(parts, now, failed, appErrors);
+  const mail = buildDigest(parts, now, failed, appErrors, blocked);
   if (!mail) { if (done.length) await index.digestDone(done, null, now); await index.digestRelease(); return { sent: false, why: 'nothing new', failed }; }
   try { await send(env, cfg, mail, now); } catch (e) { await index.digestRelease(); throw e; }
   for (const p of parts) if (p.reports.length) await log(env, p.resort).digestSent(p.maxId);
   await index.digestDone(done, day(now), now);
-  return { sent: true, mountains: parts.filter((p) => p.reports.length).length, reports: parts.reduce((s, p) => s + p.reports.length, 0), mapHelp: parts.filter((p) => p.mapHelp).length, appErrors: appErrors.length, failed };
+  return { sent: true, mountains: parts.filter((p) => p.reports.length).length, reports: parts.reduce((s, p) => s + p.reports.length, 0), mapHelp: parts.filter((p) => p.mapHelp).length, appErrors: appErrors.length, blocked: blocked.length, failed };
 }

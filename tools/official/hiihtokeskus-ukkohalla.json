@@ -1,0 +1,24 @@
+{
+ "source": "Ukkohalla's own slope list (ukkohalla.fi/hiihtokeskus/rinteet), colour dots",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Jyrkkä": 2,
+  "Kuura": 3,
+  "Lastenmaa": 0,
+  "Lepposa": 1,
+  "Luppokaarre": 1,
+  "Lupsakka": 1,
+  "Lötkönpötkö": 1,
+  "Nallenmäki": 0,
+  "Napakka": 2,
+  "Perherinne": 1,
+  "Pikkumusta": 3,
+  "Putikka": 2,
+  "Revontuli": 1,
+  "Taikametsä": 2,
+  "Tykky": 2,
+  "Ukonkurvi": 2,
+  "Vauhti": 2
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,28 @@
+{
+ "source": "skimap.org trail map",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Björnbranten": 3,
+  "Björnsvängen": 2,
+  "Juniorbacken": 0,
+  "Järvbranten": 3,
+  "Järvlöpan": 2,
+  "Järvsvängen": 2,
+  "Kaninbacken": 1,
+  "Kvällssvängen": 2,
+  "Kärringsvängen": 2,
+  "Lillbranten": 2,
+  "Mullebacken": 1,
+  "Mullesvängen": 1,
+  "Ripbranten": 3,
+  "Ripsvängen": 2,
+  "Skogssvängen": 2,
+  "Snobbranten": 3,
+  "Teknikbacken": 0,
+  "Trickbacken": 2,
+  "Trickrännan": 3,
+  "Ulven": 2,
+  "Älgbranten": 2
+ },
+ "scheme": "colour"
+}

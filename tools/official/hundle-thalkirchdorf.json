@@ -1,0 +1,28 @@
+{
+ "source": "Hündle's own Pistenplan (huendle-imberg.de, Jan 2026 image), legend read",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Abfahrt 3er Hütte": 1,
+  "Familienabfahrt": 2,
+  "Gratlift Hauptabfahrt": 1,
+  "Gratliftabfahrt": 1,
+  "Hochsiedelabfahrt": 2,
+  "Hoher Teufel": 2,
+  "Naturhang": 2,
+  "Prodellift Hauptabfahrt": 1,
+  "Prodellift Westabfahrt": 2,
+  "Schwandeckabfahrt": 2,
+  "Schwandlift Hauptabfahrt": 2,
+  "Skiroute Gratlift": 4,
+  "Skiroute Hochsiedel": 4,
+  "Skiroute Waldvariante": 4,
+  "Steilhang": 3,
+  "Talabfahrt": 3,
+  "Tellerliftabfahrt": 1,
+  "Verbindung Gratlift - Hochsiedel": 1,
+  "Verbindung Hochsiedel - Thalkirchdorf": 1,
+  "Verbindung Hoher Teufel - Hochsiedel": 1,
+  "Verbindung Prodellift - Hoher Teufellift": 1
+ },
+ "scheme": "colour"
+}

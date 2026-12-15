@@ -1,0 +1,33 @@
+{
+ "source": "infosnow.ch (the resort's piste report: infosnow.ch/~apgmontagne/?id=42&tab=map-wi): piste number, name and colour icon (13 blue, 14 red, 15 black, 16 itinerary = ski route; half blue/red icons taken as red)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Alte Muntanella": 3,
+  "Arlas": 2,
+  "Chastelets": 2,
+  "Chastelets unten": 2,
+  "Chüderun": 2,
+  "Crap Nair": 2,
+  "Curtinella Run": 2,
+  "Curtinella unten": 2,
+  "Dürrenast": 2,
+  "Fuorcla": 2,
+  "Furtschellas": 1,
+  "Furtschellas unten": 1,
+  "Giand' Alva": 2,
+  "Grialetsch": 2,
+  "Hahnensee": 3,
+  "Lejins": 3,
+  "Mandra": 1,
+  "Muntanella": 2,
+  "Prasüra": 2,
+  "Rabgiusa": 2,
+  "Ravulaunas": 2,
+  "Roseg": 2,
+  "Standard": 2,
+  "Surlej": 2,
+  "Talabfahrt": 2,
+  "Valtellina": 2
+ },
+ "scheme": "colour"
+}
