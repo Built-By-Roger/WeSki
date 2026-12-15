@@ -33,6 +33,9 @@ R = json.load(open(f"{out}/resort.json"))
 offp = os.path.join(HERE, "official", f"{rid}.json")
 O = json.load(open(offp)) if os.path.exists(offp) else {}
 CONFIRM, CONFIRM_LIFTS, HIDE = O.get("confirm", {}), O.get("confirm_lifts", {}), O.get("hide", {})
+# keep_ways [osm way ids]: unnamed pieces kept as linking pieces although the geometry rule below would hide them
+# (a short join the tests show is the only way onto a listed run).
+KEEP_WAYS = {str(w) for w in O.get("keep_ways", [])}
 # Map Studio (docs/MAP_STUDIO.md): an owner hides or shows one OpenStreetMap line by its way id, run or lift.
 # Applied last, so they win over every rule below.
 _cfgp = os.path.join(HERE, "resorts", f"{rid}.json")
@@ -165,7 +168,7 @@ for g in groups.values():
     park = any(w in (t["name"] or "").lower() for t in g for w in ("park", "pipe", "terrain"))
     # the way to a lift: a piece ending at a shown lift's bottom station is how skiers reach that lift
     to_lift = any(math.dist(pts(t)[-1], pts(l)[0]) < 80 for t in g for l in shown_lifts)
-    keep = len(places) >= 2 or (places and (park or to_lift))
+    keep = len(places) >= 2 or (places and (park or to_lift)) or any(str(t.get("osm")) in KEEP_WAYS for t in g)
     for t in g:
         if keep:
             t["unl"] = 1; nkept += 1

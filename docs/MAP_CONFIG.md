@@ -120,6 +120,8 @@ map, out of search, labels, on-trail detection and directions (lift tracking sti
   lifts at two separate places, or ends at a shown lift's bottom station, or is a park joined at one place. The app's
   run card says "Connecting piece: not named on the resort's trail list". Everything else unlisted is hidden;
 - unnamed OSM runs tagged backcountry, and anything private or ski-touring, are hidden;
+- `keep_ways` [osm way ids] in the official json keeps unnamed pieces the rule above would hide, when the connection
+  test shows a listed run cannot be reached without them (Obersaxen's joins onto Stein - Triel);
 - `hide` {name: reason} in the official json hides by hand (Sunday River: Merrill Hill II, a real 2023 chair built
   for future terrain and homes, per liftblog.com; Brilliant);
 - lifts are never hidden by geometry: those that fail "a listed run starts at the top and listed terrain reaches the
