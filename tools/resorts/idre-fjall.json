@@ -32,10 +32,10 @@
   1383751631
  ],
  "osm_bbox": [
-  12.8088,
-  61.8728,
-  12.8829,
-  61.9022
+  12.8004,
+  61.8692,
+  12.8918,
+  61.9097
  ],
  "dem": {
   "source": "copernicus"
@@ -55,5 +55,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Askeliften 1",
+  "Askeliften 2",
+  "Nordtransporten"
+ ],
+ "isolated_notes": {
+  "Askeliften 1": "rule: not joined to the rest of the lifts on the map",
+  "Askeliften 2": "rule: not joined to the rest of the lifts on the map",
+  "Nordtransporten": "rule: not joined to the rest of the lifts on the map"
  }
 }
