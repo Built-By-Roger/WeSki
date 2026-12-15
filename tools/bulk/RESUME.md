@@ -36,3 +36,15 @@ membership, so only the owner can): 1. App IDs app.builtbyroger.skiwithme.watchk
 2. app group group.app.builtbyroger.skiwithme on both; 3. App Store profiles for each (same certificate), saved as
 secrets IOS_WATCH_PROFILE_BASE64 and IOS_WATCH_WIDGET_PROFILE_BASE64; 4. variable WATCH_IN_TESTFLIGHT=true.
 Then a worker does phase 0 (watch app builds and reaches TestFlight).
+
+## Accuracy push (2026-12-15, owner: run until told to stop or the first usage limit after 5:01 a.m. Pacific, 13:01 UTC)
+
+- Ratings: every unchecked mountain is on exactly one shard in `tools/bulk/ratings-shards.md` (branch
+  `claude/ratings-shards`), plus the numbered-runs and held-maps sessions. Austria-1/2 went to the Switzerland-1/2
+  sessions, Central-1/2 to Nordic-1/2, Americas-Oceania-1/2 to France-1/2 (the account runs about 20 sessions at once).
+- Hand check: `tools/bulk/hand-check-priority.md` on `claude/hand-check`. #1-40 belong to the hand-check session.
+  Blocks from #41 go to sessions that finish their ratings list, and only mountains whose ratings are already checked.
+  Blocks handed out:
+  (none yet)
+- An hourly controller check (scheduled task "Controller: keep the accuracy sessions busy") reassigns work. Disable it
+  at the stop time.
