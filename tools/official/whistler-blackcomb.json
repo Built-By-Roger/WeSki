@@ -230,5 +230,15 @@
   "Symphony Express",
   "T-Bar",
   "Whistler Village Gondola"
- ]
+ ],
+ "hide": {
+  "East Ridge": "not on the resort's 2026-27 map: inside the Whistler Bowl area it marks 'Closed for 2027' (Peak Express side)",
+  "Sneaky Pete": "not on the resort's 2026-27 map: inside the Whistler Bowl area it marks 'Closed for 2027' (Peak Express side)",
+  "The Coffin": "not on the resort's 2026-27 map: inside the Whistler Bowl area it marks 'Closed for 2027' (Peak Express side)",
+  "Whistler Bowl Access": "not on the resort's 2026-27 map: inside the Whistler Bowl area it marks 'Closed for 2027' (Peak Express side)",
+  "Whistler Bowl Shoulder": "not on the resort's 2026-27 map: inside the Whistler Bowl area it marks 'Closed for 2027' (Peak Express side)",
+  "Kadenwood Gondola": "private gondola for Kadenwood homes, not on the resort's map",
+  "East Ridge (CLOSED FOR 2027)": "not on the resort's 2026-27 map: inside the Whistler Bowl area it marks 'Closed for 2027' (Peak Express side)"
+ },
+ "hide_note": "Checked 2026-12-15 against the 2026-27 map (skimap 49838, page 2): the whole Whistler Bowl below Peak Lookout, with West Cirque, is hatched red and labelled 'Closed for 2027'; OpenStreetMap marks the same runs '(CLOSED FOR 2027)' with access=no. East Ridge, Sneaky Pete, The Coffin, Whistler Bowl Access and Whistler Bowl Shoulder are not named on the resort's map at all, so they stay hidden. Whistler Bowl and West Cirque are named on the map (inside the closed area) and are not hidden here: hiding them cuts off Shale Slope, Surprise, West Ridge, West Bowl and about 20 more open runs, because OpenStreetMap draws no other way to them. The Couloir, The Cirque, West Ridge, Doom and Shale Slope are labelled outside the closed area."
 }
