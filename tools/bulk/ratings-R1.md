@@ -110,6 +110,8 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | stoten-i-salen | 46845 | live (colour scheme, names matched the map text): 4 harder; Solvägen read easier, kept |
 | les-sybelles | 49820 | live (colour scheme): 2 harder; Combe du Coin, Coq, Techette, Vachers read easier, kept |
 | serfaus-fiss-ladis | 47888 | live (colour scheme): 25 harder (mostly ski routes); 5 read easier, kept; 8 unnamed segments hidden |
+| foret-blanche-vars-risoul | 49444 | R2 (colour scheme): 4 harder (Ecureuil, Ecureuils, Mélèzes, Les Cembros); Chemin des Cassettes, Pré du Bois, Gentiane read easier, kept; 2 unnamed segments hidden |
+| les-deux-alpes | 49448 | R2 (colour scheme): 6 harder (L'Y, Fée, Lavanche, Côte Borel: ski routes); Petites Crêtes read easier, kept; 1 unnamed segment hidden |
 
 | pomerelle-mountain, snowy-range, horseshoe-valley, diamond-peak, pine-creek, willamette-pass, white-pine, whitecap-mountain, blacktail-mountain, sky-tavern, showdown, mont-ripley, boreal-mountain, mt-baldy, blue-knob | see official json | live: 13 runs harder; runs read easier kept |
 
@@ -159,6 +161,8 @@ Held:
 - snow-king-mountain: map 29931 shows one area only; find the full map.
 - No skimap area found: schuss-mountain, mount-lemmon-valley, centre-de-le-relais, sun-valley-dollar-mountain
   (matched the wrong area). teton-pass (2010) and brimacombe (2018) maps too old.
+
+(R2, 2026-12-15) serre-chevalier (44511 is the bike park summer map; other maps 1024 px), galibier-thabor (48899: 1500 px panorama, names illegible).
 
 Next: the North American mountains under 21 runs (porcupine-mountains... down), then extend tools/skimap.py to
 Europe (skimap region ids) for R2.
