@@ -4,8 +4,8 @@
  "unreachable": {},
  "dead_end": {
   "Bossi Hang": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "(unnamed run 290)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Heimfahrtpiste Robinson": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Heimfahrtpiste Robinson": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "(unnamed run 289)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person (same 3066 m run as before the 2026-12-15 ratings rebuild, numbered 290 then; one hidden piece before it dropped out)"
  },
  "outside_core": {},
  "lift_end": {},

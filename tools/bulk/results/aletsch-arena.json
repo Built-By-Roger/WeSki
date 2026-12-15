@@ -1,24 +1,25 @@
 {
  "id": "aletsch-arena",
  "reachable": [
-  225,
-  225
+  224,
+  224
  ],
  "auto_joins": 2,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 2,
  "raised": 0,
- "official": null,
+ "official": [
+  74,
+  49,
+  0
+ ],
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
  },
- "notes": [
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Betten - Bettmeralp (rides both ways), Betten Dorf - Bettmeralp (rides both ways)",
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Mörel-Greich-Riederalp"
- ],
- "seconds": 252,
+ "notes": [],
+ "seconds": 85,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-15"
 }
