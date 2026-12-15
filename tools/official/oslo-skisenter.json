@@ -1,0 +1,12 @@
+{
+ "source": "skimap.org trail map",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Barnebakken": 0,
+  "Familiebakken": 2,
+  "Grefsenkleiva": 3,
+  "Tilbringerbakken": 0,
+  "Trollkleiva": 3
+ },
+ "scheme": "colour"
+}

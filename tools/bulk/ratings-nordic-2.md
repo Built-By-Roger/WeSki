@@ -19,8 +19,15 @@ whether the map is pushed.
 | laajavuori | 49608 (2026, same as 2023) | 10 rated; Banaani, Pikkuri read green (our map: blue guess), kept; 4 activity pieces confirmed; 1 unnamed piece hidden; no change | not yet |
 | agnasbacken | 15983 (2013) | 15 rated; Resturangränann renamed Restaurangrännan; no change | not yet |
 | hiihtokeskus-himosvuori | 43724 (2024; 2023 and 2026 maps the same colours) | 13 read, 6 matched our map; no change; Länsiväylä left unchecked (its top is in the western area no lift on our map reaches) | not yet |
+| trillevallen | 28751 (2015) | 21 rated by number; 3 harder (Björnbranten, Trickrännan, Ripbranten); Habbebacken, Stolsbranten, Skicross unrated | not yet |
+| saariselka-laskuttelukeskus-sport-saaris | 43688 | 12 rated from the Finnish class words; 1 harder (IisakkiPark); Naali unrated; 6 unnamed pieces hidden | not yet |
+| nasfjallet | 3534 (2008) | 11 rated; Örat, Tungsvängen drawn in two colours, harder taken; Näsan, Storflåset, Nyckelpigan harder | not yet |
+| fulufjellet-alpinsenter | 16139 (2017) | 9 rated; 1 harder (Jan Kampi) | not yet |
+| oslo-skisenter | 15936 (2015) | 5 rated; no change | not yet |
+| sjusjen-skisenter | 15361 (2018) | 7 rated, Skogshenget read easier, kept; no change; 1 unnamed piece hidden | not yet |
+| hornindal-skisenter | 48120 (2025) | 2 rated (no legend, colours as drawn); no change | not yet |
 
 Held:
 
-(Paused 2026-12-15 by the controller for usage.) Read but not applied yet: trillevallen (15894, all colours match OSM). Readers stopped: saariselka (43688), oslo-skisenter (15936), sjusjen-skisenter (15361). Not started: the rest of Nordic-2 and all of Central-2 (added to this session by the controller).
+(Paused 2026-12-15 by the controller for usage.) Held: geilo-viken-5acf20 (map 49827 numbers only, no names), sveitsin-hiihtokeskus (map 39821 photo without colours). Not started: the rest of Nordic-2 and all of Central-2 (added to this session by the controller).
 Held so far: kittelfjall (943 px map), storklinten (no map on skimap.org).
