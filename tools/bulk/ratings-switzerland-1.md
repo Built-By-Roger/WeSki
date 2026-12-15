@@ -15,3 +15,7 @@ red (taken as red), 18 half red/black (taken as black). Resort ids found by scan
 | Mountain | Source | Result |
 | --- | --- | --- |
 | saint-luc-chandolin | infosnow 176 (map-wi) | live: 10 pieces harder (Tignousa, La Forêt, Cohà, L'Illhorn half blue/red → red; L'Epaule red → black; Le Poyo, Roua itineraries → route); 5 listed runs not on the map; "34 - Bisses" (7 m bridge) left at its OSM rating (`not_same`), as the loose match left it unreachable; 3 unnamed pieces hidden |
+| corvatsch-furtschellas | infosnow 42 (map-wi) | live: no change (all 26 listed pistes already matched); 3 unnamed pieces hidden |
+| melchsee-frutt | infosnow 117 (map-wi) | live: no change (17 listed pistes); 2 unnamed pieces hidden |
+| scuol-motta-naluns | infosnow 178 (map-wi) | live: no change (31 listed pistes, held in R1 for a summer map) |
+| elsigenalp | infosnow 112 (map-wi) | live: 1 harder (116 Verbindungspiste Metsch-Elsigen blue → red); race courses carry no colour icon, left at OSM |

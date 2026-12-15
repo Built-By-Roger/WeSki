@@ -5404,8 +5404,8 @@
   "trails": 26,
   "lifts": 15,
   "zones": true,
-  "bytes": 1563836,
-  "checked": false,
+  "bytes": 1565121,
+  "checked": true,
   "ext": [
    6286,
    8652
@@ -6499,8 +6499,8 @@
   "trails": 20,
   "lifts": 11,
   "zones": false,
-  "bytes": 559375,
-  "checked": false,
+  "bytes": 559949,
+  "checked": true,
   "ext": [
    3850,
    3570
@@ -14863,8 +14863,8 @@
   "trails": 17,
   "lifts": 14,
   "zones": true,
-  "bytes": 857745,
-  "checked": false,
+  "bytes": 708656,
+  "checked": true,
   "ext": [
    3822,
    6398
@@ -22342,8 +22342,8 @@
   "trails": 29,
   "lifts": 13,
   "zones": true,
-  "bytes": 1671875,
-  "checked": false,
+  "bytes": 1672825,
+  "checked": true,
   "ext": [
    8274,
    6426
