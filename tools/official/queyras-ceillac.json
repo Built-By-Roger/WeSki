@@ -1,0 +1,21 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Bambouisson": 2,
+  "Chaurionde": 2,
+  "Coste Belle": 3,
+  "Le Crousas": 2,
+  "Le Rial": 2,
+  "Les Fontinets": 2,
+  "Les Garniers": 0,
+  "Les Gorges": 0,
+  "Les Tourres": 0,
+  "Pra Loupet": 2,
+  "Pré Girardin": 2,
+  "Retour Ceillac": 1,
+  "Saint-Claude": 0,
+  "Sainte-Anne": 1
+ },
+ "scheme": "colour"
+}
