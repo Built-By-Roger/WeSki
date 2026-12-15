@@ -29,6 +29,7 @@ import datetime
 import json
 import os
 import re
+import unicodedata
 import sys
 import urllib.request
 
@@ -50,8 +51,10 @@ def unnumbered(name):
 
 def key(name):
     """Run names differ in small ways between sources: 'Arriba (Upper)' / 'Upper Arriba', & / and, apostrophes."""
-    s = unnumbered(name).lower().replace("&", " and ").replace("’", "'").replace("'", "")
-    return " ".join(sorted(t for t in re.split(r"[^a-z0-9]+", s) if t and t not in ("the", "trail", "run")))
+    s = unicodedata.normalize("NFKC", unnumbered(name)).lower().replace("&", " and ").replace("’", "'").replace("'", "")
+    # \w keeps Japanese, Cyrillic and accented letters: names written only in them used to collapse to an empty or
+    # one-letter key and share a rating with unrelated runs.
+    return " ".join(sorted(t for t in re.split(r"[\W_]+", s) if t and t not in ("the", "trail", "run")))
 
 
 LIFT_WORDS = {"express", "chair", "chairlift", "lift", "gondola", "quad", "triple", "double", "high", "speed", "six",
@@ -87,8 +90,8 @@ def missing_lifts(listed, on_map):
 
 def loose(name):
     """A looser form for a second try: no Upper / Lower / Middle, no spaces, no plural s."""
-    s = re.sub(r"\(.*?\)", " ", unnumbered(name).lower()).replace("&", "and").replace("’", "").replace("'", "")
-    toks = [t for t in re.split(r"[^a-z0-9]+", s) if t and t not in ("the", "trail", "run", "upper", "lower", "middle", "top", "bottom", "half")]
+    s = re.sub(r"\(.*?\)", " ", unicodedata.normalize("NFKC", unnumbered(name)).lower()).replace("&", "and").replace("’", "").replace("'", "")
+    toks = [t for t in re.split(r"[\W_]+", s) if t and t not in ("the", "trail", "run", "upper", "lower", "middle", "top", "bottom", "half")]
     return re.sub(r"s$", "", "".join(toks).replace("saint", "st"))
 
 

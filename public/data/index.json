@@ -383,7 +383,7 @@
   "lifts": 6,
   "zones": false,
   "bytes": 227534,
-  "checked": false,
+  "checked": true,
   "ext": [
    2324,
    1680
@@ -2588,7 +2588,7 @@
   "lifts": 8,
   "zones": false,
   "bytes": 337382,
-  "checked": false,
+  "checked": true,
   "ext": [
    2968,
    2548
@@ -6197,7 +6197,7 @@
   "lifts": 5,
   "zones": true,
   "bytes": 269676,
-  "checked": false,
+  "checked": true,
   "ext": [
    2520,
    2002
@@ -7310,7 +7310,7 @@
   "lifts": 38,
   "zones": true,
   "bytes": 2455234,
-  "checked": false,
+  "checked": true,
   "ext": [
    8528,
    8304
@@ -7530,7 +7530,7 @@
   "lifts": 10,
   "zones": true,
   "bytes": 682110,
-  "checked": false,
+  "checked": true,
   "ext": [
    4200,
    3416
@@ -7599,7 +7599,7 @@
   "lifts": 11,
   "zones": false,
   "bytes": 582648,
-  "checked": false,
+  "checked": true,
   "ext": [
    3612,
    3402
@@ -8975,7 +8975,7 @@
   "lifts": 9,
   "zones": false,
   "bytes": 493727,
-  "checked": false,
+  "checked": true,
   "ext": [
    3444,
    3150
@@ -9000,7 +9000,7 @@
   "lifts": 4,
   "zones": false,
   "bytes": 236910,
-  "checked": false,
+  "checked": true,
   "ext": [
    1946,
    2156
@@ -9916,7 +9916,7 @@
   "lifts": 7,
   "zones": false,
   "bytes": 338644,
-  "checked": false,
+  "checked": true,
   "ext": [
    3094,
    2394
@@ -10065,7 +10065,7 @@
   "lifts": 5,
   "zones": false,
   "bytes": 218152,
-  "checked": false,
+  "checked": true,
   "ext": [
    1750,
    2086
@@ -10455,7 +10455,7 @@
   "lifts": 6,
   "zones": false,
   "bytes": 241619,
-  "checked": false,
+  "checked": true,
   "ext": [
    2674,
    1470
@@ -11688,7 +11688,7 @@
   "lifts": 10,
   "zones": false,
   "bytes": 688849,
-  "checked": false,
+  "checked": true,
   "ext": [
    4382,
    3542
@@ -13447,7 +13447,7 @@
   "lifts": 43,
   "zones": true,
   "bytes": 2341138,
-  "checked": false,
+  "checked": true,
   "ext": [
    11344,
    6064
@@ -14992,7 +14992,7 @@
   "lifts": 4,
   "zones": false,
   "bytes": 252461,
-  "checked": false,
+  "checked": true,
   "ext": [
    2380,
    2142
@@ -17579,7 +17579,7 @@
   "lifts": 17,
   "zones": false,
   "bytes": 1145102,
-  "checked": false,
+  "checked": true,
   "ext": [
    5390,
    5138
@@ -17865,7 +17865,7 @@
   "lifts": 4,
   "zones": false,
   "bytes": 376732,
-  "checked": false,
+  "checked": true,
   "ext": [
    3150,
    2590
@@ -25251,7 +25251,7 @@
   "lifts": 7,
   "zones": false,
   "bytes": 256344,
-  "checked": false,
+  "checked": true,
   "ext": [
    1932,
    2114
@@ -28133,7 +28133,7 @@
   "lifts": 11,
   "zones": false,
   "bytes": 365056,
-  "checked": false,
+  "checked": true,
   "ext": [
    3080,
    2758
@@ -28891,7 +28891,7 @@
   "lifts": 10,
   "zones": false,
   "bytes": 305065,
-  "checked": false,
+  "checked": true,
   "ext": [
    1876,
    2114
