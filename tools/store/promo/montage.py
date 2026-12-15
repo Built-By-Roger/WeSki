@@ -51,7 +51,18 @@ for i, c in enumerate(R['clips']):
         start = max(0, len(fs) - need)
     inputs += ['-framerate', str(cf * speed), '-start_number', str(start), '-i', os.path.join(c['src'], '%04d' + ext)]
     n = i
-    chains.append(f"[{n}:v]trim=end_frame={need},setpts=PTS-STARTPTS,fps={FPS},settb=1/{FPS},scale={SIZE},setsar=1{BLUR if c.get('blur') else ''}{DIM if c.get('dim') else ''},format=yuv420p[c{i}]")
+    base = f"[{n}:v]trim=end_frame={need},setpts=PTS-STARTPTS,fps={FPS},settb=1/{FPS},scale={SIZE},setsar=1{BLUR if c.get('blur') else ''}{DIM if c.get('dim') else ''}"
+    if c.get('soft'):
+        # soft focus at the top and bottom of the frame (a lens's depth of field, which the 3D map cannot draw): a
+        # blurred copy shows through a mask that is clear across the middle band and full at the edges
+        w, h = SIZE.split(':')
+        chains.append(f"{base},format=yuv420p,split[s{i}a][s{i}b]")
+        chains.append(f"[s{i}b]gblur=sigma={float(c['soft'])}[s{i}g]")
+        chains.append(f"color=black:s={w}x{h}:r={FPS}:d={secs + 1:.3f},format=gray,geq=lum='255*clip((abs(Y-H*0.5)/(H*0.5)-0.38)*2.4,0,1)'[s{i}m]")
+        chains.append(f"[s{i}g][s{i}m]alphamerge[s{i}k]")
+        chains.append(f"[s{i}a][s{i}k]overlay=0:0:shortest=1,format=yuv420p[c{i}]")
+    else:
+        chains.append(f"{base},format=yuv420p[c{i}]")
     if cur is None:
         cur, total = f"c{i}", secs
         continue

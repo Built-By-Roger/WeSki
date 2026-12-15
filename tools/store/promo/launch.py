@@ -223,6 +223,21 @@ elif o.video == 'V07':
     end = cuts[-1] - cuts[-2] + 0.3
     clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Bring *the crew.*', '--line', 'Crew Season Pass: you and three friends. Location sharing is optional.'), 'secs': end, 'xf': 0.3})
     build('SWM_V07_BringTheCrew_15s_9x16_v02.mp4', {'music': track80(7.75, 15.0), 'fade_in': 0.4, 'fade': 0.6, 'clips': clips, 'layers': layers})
+elif o.video == 'A1':
+    # Campaign A style test (15 s, Jay Peak, docs/promo-launch/campaigns.md): a low pass behind Maya down a run, a
+    # glide up beside the Flyer's chairs, the 3D phone with the crew on the map, a golden orbit, the end card.
+    # flyover-80s from its start: its first swell (6.13 s) brings in the phone. 60 fps; real speed throughout.
+    rows = [(0, crew('style-skim'), 12, 'Where’d everyone go?', 0.5), (3.0, crew('style-lift'), 0, 'Anyone at the top yet?', 0.4),
+            (6.13, f'{o.work}/A1/phone', 0, 'Found you.', 1.2), (10.2, clip('style-orbit'), 20, None, 0), (12.5, None, 0, None, 0)]
+    clips, layers = [], []
+    for k, (t0, src, frm, words, delay) in enumerate(rows[:-1]):
+        secs = rows[k + 1][0] - t0 + 0.5           # each shot runs half a second into the next one's cross-fade
+        clips.append({'src': src, 'from': frm, 'secs': secs, 'xf': 0.5 if k else 0, **({'soft': 7} if 'phone' not in src else {})})
+        if words:
+            layers.append({'src': text(f't{k}', secs - delay - 0.6, '--style', 'quiet', '--pos', '85%' if 'phone' in src else '68%', '--text', words), 'at': t0 + delay})
+    end = 15.0 - 12.5
+    clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Now on the *App Store* and *Google Play.*', '--line', GUIDE), 'secs': end, 'xf': 0.5})
+    build('SWM_A1_StyleTest_15s_9x16_60fps_v01.mp4', {'music': [{'src': TRACK, 'from': 0.0, 'secs': 15.0}], 'fade_in': 0.05, 'fade': 1.2, 'grade': True, 'clips': clips, 'layers': layers})
 elif o.video in ('V09', 'V10'):
     # Round 2, V09 App Store preview (886 x 1920, iPhone, Stowe) and V10 Google Play preview (1080 x 1920, Android,
     # Jay Peak), 30 s. Only the app: no end card, no badges, prices or phone frame; the list's short titles only.

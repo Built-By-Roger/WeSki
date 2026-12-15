@@ -140,6 +140,30 @@ const unCode = () => {
   const strip = () => { const t = document.getElementById('sheet-title'); if (t && /^Group [A-Z0-9]{6}$/.test(t.textContent.trim())) t.textContent = 'Group'; };
   new MutationObserver(strip).observe(document.body, { subtree: true, childList: true, characterData: true }); strip();
 };
+/**
+ * --light golden | morning: the light of fly.mjs's golden hour (warm low sun, peach haze, a dusk-blue sky) or a clear
+ * morning (cool bright sun from the east, pale blue haze). Only the scene's lights, haze and sky change.
+ */
+const LIGHT = opt('--light', 'day');
+function setLight(light) {
+  const m = window.__map, golden = light === 'golden';
+  const u = m.up2.clone(), Y = u.clone().set(0, 1, 0), right = u.clone().cross(Y).normalize();
+  m.scene.background = null; m.renderer.setClearColor(0x000000, 0);
+  m.scene.fog.color.set(golden ? '#f4c590' : '#cfe2f3');
+  for (const o of m.scene.children) {
+    if (o.isHemisphereLight) { o.color.set(golden ? '#dfe6ff' : '#eaf4ff'); o.groundColor.set(golden ? '#646f8e' : '#7c8aa0'); o.intensity = golden ? 0.92 : 1.0; }
+    if (o.isDirectionalLight) {
+      o.color.set(golden ? '#ffc890' : '#fff6e8'); o.intensity = golden ? 2.35 : 2.6;
+      const az = u.clone().multiplyScalar(-0.55).add(right.clone().multiplyScalar(-0.83));
+      o.position.copy(az.normalize().multiplyScalar(Math.cos(golden ? 0.3 : 0.55))).setY(Math.sin(golden ? 0.3 : 0.55));
+    }
+  }
+  const st = document.createElement('style');
+  st.textContent = golden ? '#map { background: linear-gradient(180deg, #1c3358 0%, #5d6f9c 30%, #d9a98a 62%, #f4c590 80%) !important; }'
+    : '#map { background: linear-gradient(180deg, #3f7fc4 0%, #8fbde6 45%, #cfe2f3 80%) !important; }';
+  document.head.append(st);
+  m.needsRender = true;
+}
 const HIDE_UI = `#app > *:not(#map) { visibility: hidden !important; } #toast, .toast { visibility: hidden !important; }`;
 
 let browser;
@@ -174,6 +198,7 @@ async function phone({ hm = '11:20', store = {}, url = `/?skip=${ID}`, back = 0 
   await page.waitForFunction(() => document.querySelector('[data-act="weather"]') && !document.querySelector('#app')?.classList.contains('hidden') && window.__map, null, { timeout: 240000 });
   await page.waitForTimeout(3000);
   if (CLEAN) { await page.addStyleTag({ content: CLEAN_CSS + (BARE ? BARE_CSS : '') }); await page.evaluate(unCode); }
+  if (LIGHT !== 'day') await page.evaluate(setLight, LIGHT);
   return { context, page, taps: [] };
 }
 const where = async (c, p) => { const [latitude, longitude] = M.latLon(p.x, p.y); await c.context.setGeolocation({ latitude, longitude, accuracy: 5 }); };
@@ -461,11 +486,11 @@ const SHOTS = {
     const me = alexAt(); await gpsOn(c, me);
     const code = await createGroup(c), fr = await join(code, Object.keys(plan0));
     for (let t = 0; t < 4; t++) { send(fr, plan0, 0, 0); await c.page.waitForTimeout(1000); }
-    await c.page.addStyleTag({ content: HIDE_UI });
+    if (!BARE) await c.page.addStyleTag({ content: HIDE_UI });
     const N = Math.round((SECS || 8) * FPS), T0 = +opt('--from', '20');   // seconds into the run the shot starts
     const at = (f) => plan0.maya.pos(T0 + (f / FPS) * SPEED);
     const cams = [];
-    for (let f = 0; f < N; f++) { const p = at(f), q = at(f + 45); cams.push([p.x, p.y, +opt('--dist', '420'), (Math.atan2(q.x - p.x, q.y - p.y) * 180) / Math.PI + 180 + 14, 30]); }
+    for (let f = 0; f < N; f++) { const p = at(f), q = at(f + 45); cams.push([p.x, p.y, +opt('--dist', '420'), (Math.atan2(q.x - p.x, q.y - p.y) * 180) / Math.PI + 180 + +opt('--side-deg', '14'), +opt('--pitch', '30')]); }
     for (let i = 1; i < cams.length; i++) cams[i][3] = cams[i - 1][3] + ((((cams[i][3] - cams[i - 1][3]) % 360) + 540) % 360) - 180;
     const avg = (arr, i, r) => { const w = arr.slice(Math.max(0, i - r), i + r + 1); return w.reduce((n, q) => n + q, 0) / w.length; };
     const heads = cams.map((q) => q[3]), sm = cams.map((q, i) => [q[0], q[1], q[2], avg(heads, i, 45), q[4]]);

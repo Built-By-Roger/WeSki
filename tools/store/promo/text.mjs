@@ -47,6 +47,8 @@ const scrim = POS === 'low' || STYLE === 'lower' ? '<div class="scrim b"></div>'
 
 let body = '';
 if (STYLE === 'punch') body = `<div class="blk" style="top:${top}"><h2>${words(TEXT, 0.05, 0.12)}</h2>${SUB ? `<p class="sub">${em(SUB)}</p>` : ''}</div>`;
+// quiet: one short line, the way a friend would say it: Montserrat, sentence case, a slow fade, no pop-in, low left
+else if (STYLE === 'quiet') body = `<div class="quiet" style="top:${top === '128px' ? '66%' : top}"><p>${em(TEXT)}</p>${SUB ? `<span>${em(SUB)}</span>` : ''}</div>`;
 else if (STYLE === 'kicker') body = `<div class="blk" style="top:${top}"><p class="kick">${KICK}</p><h2 class="slide">${em(TEXT)}</h2>${SUB ? `<p class="sub">${em(SUB)}</p>` : ''}</div>`;
 else if (STYLE === 'lower') body = `<div class="lower"><i></i><div><b>${em(TEXT)}</b><span>${SUB}</span></div></div>`;
 else if (STYLE === 'count') body = `<div class="blk" style="top:${top}"><p class="kick">${KICK}</p><h2 class="num" id="n">0</h2><p class="sub big">${em(TEXT)}</p></div>`;
@@ -81,6 +83,11 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: 'Montserrat'; src: url(${mont}) format('woff2'); font-weight: 100 900; }
 html, body { margin: 0; width: ${CSSW}px; height: 960px; overflow: hidden; background: transparent; }
 body { color: #fff; font-family: 'Montserrat', sans-serif; }
+.quiet { position: absolute; left: 44px; right: 60px; animation: qin .9s cubic-bezier(.25,.6,.2,1) both; }
+.quiet p { margin: 0; font: 600 34px/1.18 'Montserrat', sans-serif; letter-spacing: -.2px; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.4); }
+.quiet span { display: block; margin-top: 10px; font: 500 16px/1.3 'Montserrat', sans-serif; color: rgba(255,255,255,.86); text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+.quiet em { color: #fff; }
+@keyframes qin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .scrim { position: absolute; left: 0; right: 0; z-index: -2; animation: fade .5s ease both; }
 .scrim.t { top: 0; height: 36%; background: linear-gradient(180deg, rgba(3,11,22,.82), rgba(3,11,22,0)); }
 .scrim.b { bottom: 0; height: 40%; background: linear-gradient(0deg, rgba(3,11,22,.78), rgba(3,11,22,0)); }
