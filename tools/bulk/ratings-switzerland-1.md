@@ -41,3 +41,20 @@ Official lists committed and tests passed; the live maps still need `node tools/
 | steinplatte-winklmoosalm | snow report PDF + 2026/27 panorama | 2 harder (Scheiblberg → red, Talabfahrt → route); Nordhang-Abfahrt read black, kept route |
 | grusch-danusa | gruesch-danusa.ch piste report + 9/2026 map | no change (10 rated) |
 | shuttleberg-flachauwinkl-kleinarl | Intermaps salzburger_sportwelt | 1 harder (lower Absolut Piste → red); Powder Piste listed easy but drawn red: left red |
+| vals | SISControl report (siscontrol.ch/report/vals, rendered in headless Chromium) | no change (numbered runs 1-7 already match) |
+| nax-mont-noble | piste map 11/2026 (all pistes drawn red; older maps' legend red = moyen) | 4 pieces harder (Chemin des Ecureuils blue → red); Baby Dzorniva unrated |
+| vicheres-bavon | saint-bernard.ch status (Vichères-Liddes) + skimap 47125 panorama | no change (8 rated; Le Chameau, Route de Bavon placed by position) |
+| nara | resort map 2022-23, our runs 1-7 = resort numbers; infosnow xid=150 agrees | no change; run 7 Monti is red on the list but a ski route in OSM: kept at route (a number match may not ease a run, and as an unlisted run directions avoided it and cut off Leontica) |
+| gantrisch-gurnigel | operator's piste map + infosnow xid=311 | 2 harder (Läger → red; Langgrätli listed in a blue and a red part → red) |
+| engelberg-titlis | Intermaps engelberg | 7 harder (6 Kanonenrohr → red; 10, 10b, 9b, 3b, 4b → black); 11 and 9a read red, kept black; the valley-floor link from run 6 to the TITLIS Xpress base (two unnamed pieces) named as run 6 in the config so it is not hidden (hiding it cut off Untertrübsee) |
+| savognin | Intermaps savognin_bivio_albula | 12 harder: Traumpiste and Heidipiste each have a blue and a red numbered run under one name, so all their pieces take red; Somtgant;Naladas → red |
+| cari | Intermaps cari | 1 harder (Lago (Rosso) → black: Lago is listed red and black) |
+| san-bernadino-pian-cales | Intermaps san_bernardino | 3 pieces harder (San Bernardino = piste 4, red) |
+| jaun-gastlosen-bergbahnen | infosnow 215 (web-wi) | 9 harder (Musersbergli, Bühl, Schattenhalb/FIS → red; Oberbach green → blue); Moos read blue, kept red |
+| la-fouly | infosnow 83 (map-wi) | 1 harder (Le Chamois → black); Les Mélèzes listed black and route, kept route |
+| les-marecottes | infosnow web-js 80 | 1 harder (Eau Neuve → red); Le Vélard read blue, kept red |
+| bellwald | infosnow 184 (map-wi) | 2 harder (Chumelti → black) |
+| rosswald | infosnow 224 (map-wi) | no change (Stafel only); Sommerweg matched only loosely, left |
+| visperterminen | infosnow xid=229 (current) + heidadorf.ch piste map | 5 harder (Mettilmatte, Giwstrasse = run 11, red on the current list; the 2017 drawing shows blue) |
+| adelboden-tschentenalp | infosnow xid=114 + panorama | no change; 3 unnamed pistes named from the list by position (config `way_names`); the two "Skiroute 96/97" lines are not on the resort's list or map |
+| jeizinen | infosnow (operator's site) + piste map | no change (3 rated); Fäsilalpu Schwarz not on the resort's map, unrated |

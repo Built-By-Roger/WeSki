@@ -1,0 +1,24 @@
+{
+ "source": "San Bernardino interactive map data (winter.intermaps.com/san_bernardino/data): piste number, name and difficulty",
+ "fetched": "2026-12-15",
+ "runs": {
+  "1. Lares": 1,
+  "10. Gare": 1,
+  "11. Omenit": 2,
+  "12. Al Mur": 3,
+  "13. Mucia": 2,
+  "2. Tre Omen": 2,
+  "3. Pan de Zucher": 2,
+  "5. Fracch": 4,
+  "6. Stabi": 1,
+  "7. Motton": 2,
+  "8. Rotond": 1,
+  "9. Traversa": 2,
+  "B. Pian Cales - San Bernardino": 1,
+  "C. Pian Cales - Acubona": 1,
+  "D. Pian Cales - FIS Slalom": 2,
+  "E. Pian Cales - Wörel": 2,
+  "San Bernardino": 2
+ },
+ "scheme": "colour"
+}
