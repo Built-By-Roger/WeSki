@@ -94,6 +94,10 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | torgnon | 47128 | live (colour scheme): 1 harder (Larici); Chantorne-Mongnod read easier, kept; 1 unnamed segment hidden |
 | rabbit-hill-snow | 45430 | live: 2 harder (Bunny Hop, Easter Bowl) |
 | snow-snake | 23169 | live: no change |
+| axalp | 47335 | 7 read, no change |
+| sogn-skisenter | 16275 | 1 rated; 8 read easier than map, left unrated |
+| sotwiny-arena | 50026 | 5 read, no change |
+| annaboda-storstenshojde | 15815 | 9 read, no change |
 | stoten-i-salen | 46845 | live (colour scheme, names matched the map text): 4 harder; Solvägen read easier, kept |
 | les-sybelles | 49820 | live (colour scheme): 2 harder; Combe du Coin, Coq, Techette, Vachers read easier, kept |
 | serfaus-fiss-ladis | 47888 | live (colour scheme): 25 harder (mostly ski routes); 5 read easier, kept; 8 unnamed segments hidden |
