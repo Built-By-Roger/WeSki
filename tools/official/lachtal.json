@@ -26,7 +26,31 @@
   "8 Almrausch": 2,
   "8a Windkanal": 1,
   "9 Sonnenhang": 2,
-  "Kinder Lachtal": 1
+  "Kinder Lachtal": 1,
+  "Almrausch": 2,
+  "Grossa Abfahrt": 3,
+  "Haltersteig": 3,
+  "Hebert-Abfahrt": 2,
+  "Hebertweg": 1,
+  "Himmelreich": 2,
+  "Hirzmann": 2,
+  "Kamelbuckel": 2,
+  "Kanonenrohr": 2,
+  "Karli Haas Piste": 2,
+  "Kircherlhang": 1,
+  "Kleinlachtalweg": 1,
+  "Lärchenschuss": 3,
+  "Nici-Hang": 2,
+  "Panorama-Abfahrt": 2,
+  "Paulipiste": 1,
+  "Rennstrecke Schönberg": 2,
+  "Sepp‘n-Leit‘n": 2,
+  "Skiroute Großlachtal": 4,
+  "Skiweg Kleinhebert": 2,
+  "Skiweg Schönberg-Lachtal": 1,
+  "Sonnenhang": 2,
+  "Windkanal": 1,
+  "Hirzmannn": 2
  },
  "blue_black": [],
  "numbers": {
@@ -56,5 +80,12 @@
  "map_names": {
   "Hirzmannn": "13 Hirzmann"
  },
- "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand"
+ "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand",
+ "keep_live": {
+  "46910673": 3,
+  "267944521": 3,
+  "267944523": 3,
+  "267944524": 3
+ },
+ "keep_live_note": "kept at live rating: OSM-only change, not on the resort's list: Skiweg Lachtal, four pieces (black)"
 }
