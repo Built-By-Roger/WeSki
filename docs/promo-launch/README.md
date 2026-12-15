@@ -21,3 +21,17 @@ ChatGPT is the creative director; Claude records the real app and cuts the video
   the meeting-point videos (02, 08 and the film), not only directions.
 - Invitation codes on screen are made-up demo codes. Demo friends are never presented as real users.
 - The App Store and Google Play preview videos (only app footage, no prices, no people) are still to be planned.
+
+## Round 2 (15 December 2026): the shot lists to build from
+
+`chatgpt-round2.md` replaces round 1 for everything it covers. Corrections to it (these win):
+
+- `CREW.meet`: only the filmed phone's (Alex's) route draws; the friends' dots ski to the pin. Titles such as "routes
+  converge" mean that. Never draw friends' routes.
+- V03 `COUNTER`: "Over 1,300 mountains", not "1,343" (the live list is 1,331 today).
+- V03 needs Niseko and Jackson Hole maps: check both look good; if not, swap for Zermatt or another checked mountain
+  and say so.
+- V09 and V10 (store previews): held. Apple and Google want footage of the installed app. Decide with the owner
+  (screen recordings on the owner's phones following the shot list, or our capture of the same code) before making
+  them.
+- Order: V02, V08 and V08S, V03, V04, V05, V06, V07, V01S, then V01 (internal).
