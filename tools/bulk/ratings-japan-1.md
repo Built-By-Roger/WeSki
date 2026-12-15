@@ -16,3 +16,9 @@ Note (2026-12-15): `tools/official_ratings.py` key()/loose() used to drop non-La
 | white-world-oze-iwakura | skimap 49549 numbers + the resort's slope guide names | 14 runs; no change; みずなら, とちの木 not on our map; not live yet |
 | oguna-hotaka | skimap 22541 (2021 illustrated map) | HELD: map has no legend (colours by convention only, like grusch-danusa) and is from 2021; ほたかスカイウェイ may be a connector. Notes kept in the session only. |
 | aizu-kogen-daikura | skimap 32699 (2024 map with legend; lettered name list matched to our names by translation) | 13 runs; 4 harder (Shirakaba Inner, Komadome one, central, shirakaba inner); not live yet |
+| shiga-kogen-okushiga-kogen | skimap 49585 | HELD: regional panorama of all Shiga Kogen with numbered runs, no run names; none of our names appear |
+| biwako-valley | skimap 46708 (2025-26 map, legend) | 8 runs; no change; チャンピオンコース read easier, kept; not live yet |
+| yuzawa-nakazato | skimap 49563 (2026 map, legend; blue read as red) | 7 runs; no change; Angel, No. 5 left unrated; not live yet |
+| minowa | skimap 32696 | HELD: numbered courses only, sheet names do not match |
+| miyagi-zao-shiroishi | skimap 46448 | HELD: courses numbered 1-11 only, A-E names cannot be matched; no legend |
+| arai-snow | none | HELD: no skimap area (skimap's Arai is Lotte Arai); try the resort's own site |
