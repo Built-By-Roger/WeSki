@@ -1,0 +1,11 @@
+{
+ "source": "Shiga Kogen Central Area map 2026-27 (skimap.org 49586): legend line colours (green beginner, red intermediate, black advanced), Terakoya courses 26-29",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Connection Course": 0,
+  "Eternal Course": 2,
+  "LIPS Course": 2,
+  "Philosophy Course": 2
+ },
+ "scheme": "colour"
+}
