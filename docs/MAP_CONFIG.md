@@ -82,6 +82,9 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
 - Two runs, `["trail:A", "trail:B"]`: for a run whose top stops short of the run it leaves from (2026-11-18). A run's
   bottom: `["trail:A (bottom)", "trail:B" | "<lift> (base)"]`.
 - Config `links` that name a lift which no longer exists crash the build: remove the link.
+- An unnamed OpenStreetMap run is named in `links` by its way id: `"trail:#1479259464 (bottom)"`, `"trail:#1479259463"`
+  (2026-12-15, Gulmarg, whose in-bounds runs have no names). Give a name with `way_names` instead only when the resort's
+  own map gives one.
 - Outlined glades are drawn as a line from their highest to lowest point; loop trails get a longer reach (220 m) when
   joining the network.
 - `build_data.py` turns automatic ski joins that climb into short walks (≤20 m) or drops them, joins outline glades only to

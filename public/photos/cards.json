@@ -2014,6 +2014,11 @@
   "runs": 18,
   "lifts": 9
  },
+ "gulmarg": {
+  "made": "2026-12-15",
+  "runs": 3,
+  "lifts": 5
+ },
  "gunstock-recreation": {
   "made": "2026-11-25",
   "runs": 51,
@@ -4923,6 +4928,11 @@
   "made": "2026-12-13",
   "runs": 14,
   "lifts": 7
+ },
+ "sahdag-xizk-kompleksi-shahdag-mountain": {
+  "made": "2026-12-15",
+  "runs": 18,
+  "lifts": 13
  },
  "sahoro": {
   "made": "2026-12-13",
