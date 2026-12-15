@@ -1,10 +1,23 @@
 // Client for a private group room (WebSocket to the Cloudflare Durable Object).
 export async function createGroup() {
-  const res = await fetch('/api/groups', { method: 'POST' });
+  return (await startGroup(false)).code;
+}
+/** A family group (#534): only after the parent agreed to the notice. {code, pk}: pk makes this phone the parent. */
+export const createFamilyGroup = () => startGroup(true);
+async function startGroup(family) {
+  const res = await fetch('/api/groups', { method: 'POST', ...(family && { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ family: true }) }) });
   if (res.status === 402) { const e = new Error('Creating a group needs a pass. Joining a friend\'s group is free.'); e.pass = true; throw e; }
+  if (res.status === 403) { const e = new Error('Agree to the notice first, signed in with your own email.'); e.consent = true; throw e; }
   if (res.status === 409 || res.status === 429) throw new Error('You have made several groups already. Close one, or try again later.');
   if (!res.ok) throw new Error('Could not create a group. Check your connection.');
-  return (await res.json()).code;
+  return res.json();
+}
+
+/** A child code as typed or scanned: the group code and the one-time code from the parent's phone ("ABCDEF-GHJKMN"),
+ *  or null. */
+export function childCode(s) {
+  const m = /^([A-HJ-NP-Z2-9]{6})-?([A-HJ-NP-Z2-9]{6})$/.exec(String(s || '').toUpperCase().replace(/[^A-Z0-9-]/g, ''));
+  return m ? { code: m[1], invite: m[2] } : null;
 }
 
 const KEYS = 'weski:groupkeys';
@@ -75,7 +88,9 @@ export class GroupClient {
   /** handlers: {state(s), sharing(on), saved(), status('connecting'|'online'|'offline'), error(msg, code), ended(reason)}
    *  sharing(on): another window of the app changed it; saved(): the choice last saved on this device by any window,
    *  'left' when the person left the group in another one, null when nothing can be saved here */
-  constructor(code, profile, handlers, resort = null) {
+  /** join: {pk} for the parent starting a family group, {invite} for a child joining with the parent's code. */
+  constructor(code, profile, handlers, resort = null, join = {}) {
+    this.join = join;
     this.code = code.toUpperCase();
     this.resort = resort; // the mountain this phone is on, recorded by the server if the group has none yet
     this.profile = profile;
@@ -104,7 +119,11 @@ export class GroupClient {
 
   get id() { return this.me?.id || this.profile.id; }
 
-  hello() { return { t: 'hello', ...this.profile, id: this.id, key: this.me?.key || '', ...(this.back && { back: true }) }; }
+  hello() {
+    // the parent key and the child code count only for joining the first time: after that the member key does
+    const first = !this.me && { ...(this.join.pk && { pk: this.join.pk }), ...(this.join.invite && { invite: this.join.invite }) };
+    return { t: 'hello', ...this.profile, id: this.id, key: this.me?.key || '', ...(this.back && { back: true }), ...first };
+  }
 
   connect() {
     clearTimeout(this.timer);
@@ -145,8 +164,10 @@ export class GroupClient {
       } else if (m.t === 'closed') this.end('closed');
       else if (m.t === 'reported') this.h.reported?.(m.id);
       else if (m.t === 'joined') { this.me = { id: m.id, key: m.key }; keepKey(this.code, this.me); }
+      else if (m.t === 'invite') this.h.invite?.(m);
+
       else if (m.t === 'error') {
-        if (['not_found', 'full', 'bad_name', 'bad_id', 'removed'].includes(m.code)) this.end(m.code, m.message);
+        if (['not_found', 'full', 'bad_name', 'bad_id', 'removed', 'bad_invite', 'not_open'].includes(m.code)) this.end(m.code, m.message);
         else this.h.error?.(m.message, m.code);
       }
     };
@@ -222,6 +243,9 @@ export class GroupClient {
   close() { this.send({ t: 'close' }); }
   /** Creator only: take a member out of the group; they cannot rejoin it. */
   remove(id) { this.send({ t: 'remove', id }); }
+  /** Family groups, the parent only: ask for a child code (it arrives as handlers.invite), let someone waiting in. */
+  invite() { return this.send({ t: 'invite' }); }
+  approve(id) { this.send({ t: 'approve', id }); }
   /** Any member: from now on neither of the two sees the other in this group. */
   block(id) { this.send({ t: 'block', id }); }
   /** Any member: report another to us (emailed by the server). why: name | tracking | harassment | other. */

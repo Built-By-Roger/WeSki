@@ -15,6 +15,8 @@ import { CONFIDENCE, scoreProblems } from './confidence.js';
 import { addClientError, clientErrorsOn, NOTES_PER_NETWORK_PER_DAY, NEW_KINDS_PER_NETWORK_PER_DAY } from './clienterrors.js';
 import { loadMap } from './digest.js';
 import { inR2 } from './maps.js';
+import { sendMail } from './mail.js';
+import { FAMILY_NOTICE_V, CONFIRM_RETRY_MS, CONFIRM_TRIES, confirmDelay, confirmMail, confirmEmail } from './family.js';
 
 export const LIVE_BUILD_TTL_MS = 3600e3;
 export const LIVE_BUILD_RETRY_MS = 300e3;
@@ -72,6 +74,10 @@ export class Accounts extends DurableObject {
       CREATE TABLE IF NOT EXISTS google_unconfirmed (token TEXT PRIMARY KEY, plan TEXT, until INTEGER);
       CREATE TABLE IF NOT EXISTS made_groups (code TEXT PRIMARY KEY, account TEXT, at INTEGER);
     `);
+    // A parent's consent to adding a child under 13 to their groups (#534): who (the account), when, the notice version,
+    // when the confirmation email is due or went out, when it was withdrawn, the hash of the email's withdraw link, and
+    // the site the link goes to (the live or the test site). Nothing about the child is kept here.
+    this.sql.exec('CREATE TABLE IF NOT EXISTS family_consents (account TEXT, v TEXT, at INTEGER, mail_due INTEGER, mailed INTEGER, tries INTEGER DEFAULT 0, withdrawn INTEGER, link TEXT, site TEXT, PRIMARY KEY (account, at))');
     // each account's App Store token (a UUID the iPhone app attaches to purchases, so Apple's messages name the account)
     if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === 'apple_token')) this.sql.exec('ALTER TABLE accounts ADD COLUMN apple_token TEXT');
     // the account's Paddle customer id (ctm_...), from its purchases: Paddle Retain needs it at checkout (pwCustomer)
@@ -99,6 +105,80 @@ export class Accounts extends DurableObject {
     if (!id || !/^[0-9-]{10}$/.test(String(v))) return false;
     this.sql.exec('INSERT OR IGNORE INTO consents VALUES (?, ?, ?)', id, String(v), Date.now());
     return true;
+  }
+
+  /** The parent agrees to the family notice version v (src/familynotice.js) while signed in: recorded, and the
+   *  confirmation email is due confirmDelay later. Agreeing again to the same version changes nothing. */
+  async familyConsent(session, v, site) {
+    const id = await this.accountFor(session);
+    if (!id) return { error: 'signed_out' };
+    if (v !== FAMILY_NOTICE_V) return { error: 'old_notice' };
+    const had = this.familyOf(id);
+    if (had?.v === v) return { ok: true, consent: this.consentView(had) };
+    const at = Date.now(), due = at + confirmDelay(this.env);
+    this.sql.exec('INSERT OR REPLACE INTO family_consents (account, v, at, mail_due, site) VALUES (?, ?, ?, ?, ?)', id, v, at, due, /^https:\/\/[a-z0-9.-]+$/.test(site) ? site : null);
+    await this.familyAlarm();
+    return { ok: true, consent: this.consentView(this.familyOf(id)) };
+  }
+
+  /** The account's consent in force (not withdrawn), newest first, or null. */
+  familyOf(id) { return this.one('SELECT * FROM family_consents WHERE account = ? AND withdrawn IS NULL ORDER BY at DESC', id); }
+  consentView(r) { return r && { v: r.v, at: r.at, mailDue: r.mail_due, mailed: r.mailed || null }; }
+
+  /** May this account start a family group now: a consent to the current notice, not withdrawn. */
+  async familyOk(session) {
+    const id = await this.accountFor(session);
+    return !!id && this.familyOf(id)?.v === FAMILY_NOTICE_V;
+  }
+
+  async familyStatus(session) {
+    const id = await this.accountFor(session);
+    return id ? { signedIn: true, v: FAMILY_NOTICE_V, consent: this.consentView(this.familyOf(id)) } : { signedIn: false, v: FAMILY_NOTICE_V };
+  }
+
+  /** Withdraw: by the signed-in parent, or by the email's link. Returns the codes of the account's groups (the Worker
+   *  ends the family ones), or null when there was nothing to withdraw. The record keeps when it was withdrawn. */
+  async familyWithdraw({ session, link }) {
+    let id = null;
+    if (session) id = await this.accountFor(session);
+    else if (/^[0-9a-f]{64}$/.test(link || '')) id = this.one('SELECT account FROM family_consents WHERE link = ? AND withdrawn IS NULL', await sha256(link))?.account || null;
+    if (!id || !this.familyOf(id)) return null;
+    this.sql.exec('UPDATE family_consents SET withdrawn = ?, link = NULL, mail_due = NULL WHERE account = ? AND withdrawn IS NULL', Date.now(), id);
+    return this.rows('SELECT code FROM made_groups WHERE account = ?', id).map((r) => r.code);
+  }
+
+  /** Is the email's withdraw link still good (the page asks for a tap before withdrawing)? */
+  async familyLinkValid(link) {
+    return /^[0-9a-f]{64}$/.test(link || '') && !!this.one('SELECT 1 AS x FROM family_consents WHERE link = ? AND withdrawn IS NULL', await sha256(link));
+  }
+
+  /** Set the alarm for the next confirmation email that is due. */
+  async familyAlarm() {
+    const next = this.one('SELECT MIN(mail_due) AS t FROM family_consents WHERE mailed IS NULL AND withdrawn IS NULL AND mail_due IS NOT NULL')?.t;
+    const st = this.ctx?.storage;
+    if (!next || !st?.setAlarm) return;
+    const cur = await st.getAlarm?.();
+    if (!cur || cur > next) await st.setAlarm(next);
+  }
+
+  /** Send the confirmation emails that are due (the Durable Object's alarm). */
+  async sendFamilyConfirmations(now = Date.now()) {
+    const mail = confirmMail(this.env);
+    for (const r of this.rows('SELECT c.*, a.email FROM family_consents c JOIN accounts a ON a.id = c.account WHERE c.mailed IS NULL AND c.withdrawn IS NULL AND c.mail_due <= ?', now)) {
+      const link = randomToken(), site = r.site || 'https://skiwithme.builtbyroger.app';
+      const allowed = mail && (!mail.only || mail.only.includes(normEmail(r.email)));
+      const ok = allowed && await sendMail({ ...this.env, RESEND_API_KEY: mail.key, MAIL_FROM: mail.from }, r.email,
+        confirmEmail(r.at, r.v, `${site}/api/family/withdraw?t=${link}`), this.ctx).catch(() => false);
+      if (ok) this.sql.exec('UPDATE family_consents SET mailed = ?, link = ?, mail_due = NULL WHERE account = ? AND at = ?', now, await sha256(link), r.account, r.at);
+      // no mail settings (a test site without testers): nothing can go out, so the record says so and stops trying
+      else if (!allowed || r.tries + 1 >= CONFIRM_TRIES) this.sql.exec('UPDATE family_consents SET mail_due = NULL, tries = tries + 1 WHERE account = ? AND at = ?', r.account, r.at);
+      else this.sql.exec('UPDATE family_consents SET mail_due = ?, tries = tries + 1 WHERE account = ? AND at = ?', now + CONFIRM_RETRY_MS, r.account, r.at);
+    }
+  }
+
+  async alarm() {
+    await this.sendFamilyConfirmations();
+    await this.familyAlarm();
   }
 
   /** The Worker's own daily counts for the usage alerts (worker/usage.js): add a batch, kept for 60 days. */
@@ -560,7 +640,7 @@ export class Accounts extends DurableObject {
     const id = await this.accountFor(session);
     if (!id) return false;
     const acc = this.one('SELECT email FROM accounts WHERE id = ?', id);
-    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM made_groups WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
+    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM made_groups WHERE account = ?', 'DELETE FROM family_consents WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
     this.sql.exec('DELETE FROM crew WHERE email = ?', acc.email);
     this.sql.exec('DELETE FROM logins WHERE email = ?', acc.email);
     return true;

@@ -1,4 +1,6 @@
 // Pure group-room logic (no Cloudflare APIs) so it can be unit tested.
+import { MAX_CHILDREN } from '../src/familynotice.js';
+import { randomChars } from '../src/random.js';
 export const MAX_MEMBERS = 20;
 export const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O/1/I/L
 export const IDLE_MS = 12 * 60 * 60 * 1000; // rooms are wiped after 12 h without activity
@@ -40,6 +42,13 @@ export const HELD_MAX = 200;
 export const HELD_LISTED = 50;
 export const REPORTERS_MAX = 2 * MAX_MEMBERS;
 const DAY_MS = 24 * 60 * 60 * 1000;
+// Family groups (#534, docs/FAMILY_SHARING_PLAN.md): a parent adds a child under 13 with a one-time code shown as a QR
+// code on the parent's phone. The child is seen by the parent only; everyone else who joins waits for the parent's yes.
+export { MAX_CHILDREN };
+export const INVITE_MS = 10 * 60 * 1000;      // a child code works once, for this long
+export const INVITES_MAX = 3;                 // codes open at one time (a new one replaces the oldest)
+export const INVITE_TRIES = 10;               // wrong child codes before every open code is cancelled
+export const WAITING_MAX = 10;                // people waiting for the parent's yes at one time
 const token = () => crypto.randomUUID().replace(/-/g, '');
 const away = (m, now) => now - (m.seen ?? m.pos?.at ?? m.joined) >= AWAY_MS;
 /** The members who count: everyone heard from in the last AWAY_MS. */
@@ -146,6 +155,29 @@ export function applyMessage(room, memberId, msg, now) {
       from = id; id = token(); existing = undefined;
     }
     const key = same ? known.key : token();
+    // A family group: the parent (who started it, holding its parent key) comes first; a child joins only with a code
+    // from the parent's phone; anyone else waits until the parent lets them in. Someone who was let in before and left
+    // comes back without waiting (`same`: their own key); a child or a waiting person who left starts again.
+    const fam = room.family, fresh = !existing && !same;
+    let kid = !!existing?.kid, wait = !!existing?.wait;
+    if (fam && fresh) {
+      if (room.creator === null) {
+        if (typeof msg.pk !== 'string' || msg.pk !== fam.pk) return { error: 'not_open', message: 'This group is not open yet. Try again in a moment.', close: true };
+      } else if (typeof msg.invite === 'string' && msg.invite) {
+        const code = clean(msg.invite, 12).toUpperCase(), at = (fam.invites || []).findIndex((x) => x.tk === code && x.until > now);
+        if (at < 0) {
+          fam.tries = (fam.tries || 0) + 1;
+          if (fam.tries >= INVITE_TRIES) { fam.invites = []; fam.tries = 0; }
+          return { error: 'bad_invite', message: 'This child code has expired. Ask your parent to show a new one.', close: true, closeCode: 6 };
+        }
+        if (Object.values(room.members).filter((m) => m.kid).length >= MAX_CHILDREN) return { error: 'full', message: `A group can hold ${MAX_CHILDREN} children.`, close: true, closeCode: 3 };
+        fam.invites.splice(at, 1);
+        kid = true;
+      } else {
+        if (Object.values(room.members).filter((m) => m.wait).length >= WAITING_MAX) return { error: 'full', message: 'Too many people are waiting to join this group. Try again later.', close: true, closeCode: 3 };
+        wait = true;
+      }
+    }
     // A display name is optional: without one you are "Skier 1", "Skier 2"…
     let name = (rude(msg.name) ? '' : clean(msg.name, 20)) || (existing && /^Skier \d+$/.test(existing.name) ? existing.name : '');
     if (!name) {
@@ -171,23 +203,26 @@ export function applyMessage(room, memberId, msg, now) {
       seen: now,
       ...(key && { key }),
       ...(from && { from }), // the number the phone gave when the server gave it another one; never sent to phones
+      ...(kid && { kid: true }),                       // a child added by the parent: seen by the parent only
+      ...(wait && { wait: true }),                     // waiting for the parent's yes: sees and sends nothing
     };
     // Whoever made the group has the creator's role (`owner`) whenever they are in it. Groups from before 2026-12-13
     // have no `creator`: there the role stays with whom it passed to.
     if (room.creator === null) room.creator = id;
-    if (!room.owner || (same && room.creator === id)) room.owner = id;
+    if (!kid && !wait && (!room.owner || (same && room.creator === id))) room.owner = id;
     // The group's mountain: set by the first member to arrive (the creator), so a code alone tells a
     // new member's phone which map to open.
     if (!room.resort && typeof msg.resort === 'string' && /^[a-z0-9-]{2,40}$/.test(msg.resort)) room.resort = msg.resort;
     keep(room, now, !existing || away(existing, now));
-    return { changed: true, join: id, ...(key && key !== existing?.key && { key }) };
+    return { changed: true, join: id, ...(key && key !== existing?.key && { key }), ...(wait && { wait: true }) };
   }
   if (msg.t === 'gone' && !memberId) {
     // A "leave" that had no connection at the time, said later without joining. The answer is the same whatever the
     // number and key are; without `since` it could mean a newer stay, so nothing happens.
     const them = memberOf(room, clean(msg.id, 40));
     const mine = them?.key && msg.key === them.key && num(msg.since, 0, Infinity) !== null;
-    return { changed: !!mine && act(room, them.id, them, { t: 'leave', since: msg.since }, now).changed, gone: true };
+    const r = mine ? act(room, them.id, them, { t: 'leave', since: msg.since }, now) : {};
+    return { changed: !!r.changed, gone: true, ...(r.closed && { closed: true }) };
   }
   const me = memberOf(room, memberId);
   if (!me) return { error: 'not_joined', message: 'Join the group first' };
@@ -198,11 +233,18 @@ export function applyMessage(room, memberId, msg, now) {
 }
 
 /** Carry out a joined member's message (see applyMessage). */
+// What a child's phone and a phone waiting for the parent's yes may send.
+const KID_MAY = ['pos', 'share', 'ping', 'leave'], WAIT_MAY = ['share', 'ping', 'leave'];
+/** Is this member a child added by the parent? */
+const kidOf = (room, id) => !!memberOf(room, id)?.kid;
+
 function act(room, memberId, me, msg, now) {
+  if (me.wait && !WAIT_MAY.includes(msg.t)) return { error: 'waiting', message: 'Waiting for the group creator to let you in.' };
+  if (me.kid && !KID_MAY.includes(msg.t)) return { error: 'not_allowed', message: 'A child\'s phone cannot do this in a group.' };
   switch (msg.t) {
     case 'pos': {
-      // Only accepted while the member has opted in to sharing.
-      if (!me.sharing) return { changed: false };
+      // Only accepted while the member has opted in to sharing, and once they are in the group.
+      if (!me.sharing || me.wait) return { changed: false };
       const lat = num(msg.lat, -90, 90), lon = num(msg.lon, -180, 180);
       if (lat === null || lon === null) return { error: 'bad_pos', message: 'Bad position' };
       me.pos = {
@@ -239,6 +281,10 @@ function act(room, memberId, me, msg, now) {
     }
     case 'leave': {
       if (num(msg.since, 0, Infinity) !== null && msg.since < me.joined) return { changed: false }; // meant an earlier stay: they are back
+      // the parent leaving ends a family group, and with it everything about the children
+      if (room.family && memberId === room.creator) return { closed: true };
+      // a child or someone still waiting leaves nothing behind: coming back takes a new code, or a new yes
+      if (me.kid || me.wait) { delete room.members[memberId]; return { changed: true, left: true }; }
       depart(room, me);
       if (room.removed) room.removed = room.removed.filter((id) => id !== memberId);
       if (room.owner === memberId) room.owner = (present(room, now)[0] || Object.values(room.members)[0])?.id || null;
@@ -252,16 +298,18 @@ function act(room, memberId, me, msg, now) {
       const them = memberOf(room, who);
       if (!them || who === memberId) return { error: 'bad_member', message: 'No such member' };
       delete room.members[who];
+      // a child removed by the parent is simply gone, with their location: the parent can add them again with a new code
+      if (them.kid) return { changed: true, kick: who };
       // also the number their phone gave, unless a member with that number was active meanwhile or left: then it is someone else's
       const others = memberOf(room, them.from)?.seen > them.joined || leftOf(room, them.from), own = them.from && !others ? [them.from] : [];
       room.removed = [...(room.removed || []), who, ...own].slice(-100);
-      return { changed: true, kick: who };
+      return { changed: true, kick: who, ...(them.wait && { refused: true }) };
     }
     case 'block': {
       // any member blocks another (App Store guideline 1.2): from then on neither sees the other's position, name or
       // meeting point in this group (publicState). Kept with the room, so it is wiped with it.
       const who = clean(msg.id, 40);
-      if (!memberOf(room, who) || who === memberId) return { error: 'bad_member', message: 'No such member' };
+      if (!memberOf(room, who) || who === memberId || kidOf(room, who) || memberOf(room, who).wait) return { error: 'bad_member', message: 'No such member' };
       room.blocks = { ...(room.blocks || {}), [memberId]: [...new Set([...(room.blocks?.[memberId] || []), who])].slice(-50) };
       return { changed: true };
     }
@@ -270,7 +318,7 @@ function act(room, memberId, me, msg, now) {
       // (worker/index.js); one report per member about the same person, kept with the room and wiped with it
       const who = clean(msg.id, 40);
       const target = memberOf(room, who);
-      if (!target || who === memberId) return { error: 'bad_member', message: 'No such member' };
+      if (!target || who === memberId || target.kid || target.wait) return { error: 'bad_member', message: 'No such member' };
       const mine = room.reported?.[memberId] || [];
       if (mine.includes(who)) return { error: 'already_reported', message: 'You already reported this person' };
       const day = Math.floor(now / DAY_MS), today = room.reportDay?.day === day ? room.reportDay.n : 0;
@@ -286,6 +334,22 @@ function act(room, memberId, me, msg, now) {
       return { changed: true, mail: today < REPORTS_PER_DAY ? 'each' : today === REPORTS_PER_DAY ? 'notice' : 'held',
         report: { code: room.code, resort: room.resort, at: now, why, note: clean(msg.note, 500),
           target: { id: who, name: target.name }, by: { id: memberId, name: me.name } } };
+    }
+    case 'approve': {
+      // the parent lets someone waiting into a family group
+      if (!room.family || room.owner !== memberId) return { error: 'not_owner', message: 'Only the group creator can let people in' };
+      const them = memberOf(room, clean(msg.id, 40));
+      if (!them?.wait) return { error: 'bad_member', message: 'No such member' };
+      delete them.wait;
+      return { changed: true };
+    }
+    case 'invite': {
+      // the parent asks for a child code, shown on their phone as a QR code; only this phone is told it
+      if (!room.family || room.owner !== memberId) return { error: 'not_owner', message: 'Only the parent who started the group can add a child' };
+      let tk;
+      do tk = randomChars(ALPHABET, 6); while (room.family.invites?.some((x) => x.tk === tk));
+      room.family.invites = [...(room.family.invites || []).filter((x) => x.until > now), { tk, until: now + INVITE_MS }].slice(-INVITES_MAX);
+      return { changed: true, invite: { code: tk, until: now + INVITE_MS } };
     }
     case 'close': {
       if (room.owner !== memberId) return { error: 'not_owner', message: 'Only the group creator can close the group' };
@@ -304,6 +368,17 @@ export const blocked = (room, a, b) => !!(a && b && (room.blocks?.[a]?.includes(
 /** What a member (viewer) sees. Positions of members who paused are kept but flagged. Members blocked either way
  *  round are left out, and so is a meeting point one of them set. So are members not heard from for AWAY_MS. */
 export function publicState(room, onlineIds, now, viewer = null) {
+  const me = memberOf(room, viewer), fam = !!room.family, parent = fam ? room.creator : null;
+  // Someone waiting for the parent's yes sees nothing of the group, only that they are waiting.
+  if (me?.wait) {
+    return { code: room.code, owner: null, resort: room.resort || null, now, since: me.joined, max: MAX_MEMBERS, family: true, waiting: true,
+      meet: null, blocked: [], closures: [], closuresBuild: null,
+      members: [{ id: me.id, name: me.name, avatar: me.avatar, color: me.color, sharing: me.sharing, online: onlineIds.has(me.id), pos: null }] };
+  }
+  const isParent = fam && !!viewer && viewer === parent;
+  // A child is seen by the parent only (and by themselves); a child sees the parent only. People waiting are listed to
+  // the parent apart from the members.
+  const famHidden = (m) => fam && m.id !== viewer && (m.wait || (m.kid && !isParent) || (me?.kid && m.id !== parent));
   const hidden = (id) => viewer && blocked(room, viewer, id);
   return {
     code: room.code,
@@ -316,10 +391,13 @@ export function publicState(room, onlineIds, now, viewer = null) {
     blocked: viewer ? room.blocks?.[viewer] || [] : [],
     closures: room.closures,
     closuresBuild: room.closuresBuild || null,
-    members: present(room, now).filter((m) => !hidden(m.id)).map((m) => ({
+    members: present(room, now).filter((m) => !hidden(m.id) && !famHidden(m)).map((m) => ({
       id: m.id, name: m.name, avatar: m.avatar, color: m.color,
-      sharing: m.sharing, online: onlineIds.has(m.id), pos: m.pos,
+      sharing: m.sharing, online: onlineIds.has(m.id), pos: m.pos, ...(m.kid && { kid: true }),
     })),
+    ...(fam && { family: true }),
+    ...(me?.kid && { kid: true }),
+    ...(isParent && { waiting: Object.values(room.members).filter((m) => m.wait && !away(m, now)).map((m) => ({ id: m.id, name: m.name })) }),
   };
 }
 
@@ -328,7 +406,9 @@ export function publicState(room, onlineIds, now, viewer = null) {
  * position (until #223, older groups with no mountain recorded gave out the newest shared position here).
  */
 export function roomInfo(room, now) {
-  return { code: room.code, resort: room.resort || null, members: present(room, now).length };
+  // children and people waiting are not counted: a code alone must not tell that a group holds a child
+  const n = present(room, now).filter((m) => !m.kid && !m.wait).length;
+  return { code: room.code, resort: room.resort || null, members: n, ...(room.family && { family: true }) };
 }
 
 /**

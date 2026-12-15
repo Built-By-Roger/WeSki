@@ -10,11 +10,11 @@
 import { FILES } from './.build/manifest.js';
 import { radarResponse } from '../../worker/radar.js';
 import live, { GroupRoom as LiveGroupRoom, Accounts as LiveAccounts, ResortLog as LiveResortLog } from '../../worker/index.js';
-import { ownRoute, refuseSignIn, storeEnv, testEnv, testHeaders } from './testsite.js';
+import { accountsEnv, ownRoute, refuseSignIn, storeEnv, testEnv, testHeaders } from './testsite.js';
 import { sessionFromCookie } from '../../worker/accounts.js';
 
 export class GroupRoom extends LiveGroupRoom { constructor(ctx, env) { super(ctx, storeEnv(env)); } }
-export class Accounts extends LiveAccounts { constructor(ctx, env) { super(ctx, storeEnv(env)); } }
+export class Accounts extends LiveAccounts { constructor(ctx, env) { super(ctx, accountsEnv(env)); } }
 export class ResortLog extends LiveResortLog { constructor(ctx, env) { super(ctx, storeEnv(env)); } }
 
 const PREVIEW_TESTER = { signedIn: true, email: 'preview tester', pass: { active: true, comp: true }, trialUsed: true, purchases: [], terms: [], paywall: true };

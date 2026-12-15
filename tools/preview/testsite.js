@@ -8,7 +8,7 @@ import { CSP, SECURITY_HEADERS } from '../../worker/headers.js';
  *  usage pages, map help, App Store and Google Play purchases) stays off. */
 const OWN = [
   /^\/api\/(config|me|consent|trial|crew)$/, /^\/api\/auth\/[a-z-]+$/, /^\/api\/account\/delete$/, /^\/api\/pass\/upgrade$/,
-  /^\/api\/paddle\/webhook$/, /^\/api\/groups(\/|$)/,
+  /^\/api\/paddle\/webhook$/, /^\/api\/groups(\/|$)/, /^\/api\/family(\/|$)/,
 ];
 export const ownRoute = (path) => OWN.some((re) => re.test(path));
 
@@ -34,6 +34,14 @@ export function testEnv(env) {
 
 /** The same for the stores themselves, without email: a report about a group member would go to our real inbox. */
 export const storeEnv = (env) => ({ ...testEnv(env), RESEND_API_KEY: undefined, MAIL_FROM: undefined });
+
+/** The accounts store: as storeEnv, plus the family consent's confirmation email (#534), which goes to testers only
+ *  and five minutes after agreeing (a day on the live site), so a tester sees it in one sitting. */
+export function accountsEnv(env) {
+  const list = testers(env);
+  const mail = list.length && env.RESEND_API_KEY && env.MAIL_FROM ? { key: env.RESEND_API_KEY, from: env.MAIL_FROM, only: list } : undefined;
+  return { ...storeEnv(env), FAMILY_MAIL: mail, FAMILY_CONFIRM_MS: String(5 * 60 * 1000) };
+}
 
 /** A sign-in request for someone who is not a tester is answered here (no email goes out); null lets it through. */
 export async function refuseSignIn(request, env) {
