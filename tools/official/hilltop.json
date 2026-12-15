@@ -1,0 +1,16 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Bald Eagle": 2,
+  "Brown Bear": 0,
+  "Caribou": 2,
+  "Goat Trail": 2,
+  "King Salmon": 0,
+  "Lynx": 0,
+  "Moose": 2,
+  "Turkey Trench": 0,
+  "Wolverine": 1
+ },
+ "blue_black": []
+}
