@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node tools/maps_r2.mjs push:*)",
+      "Bash(node tools/maps_r2.mjs pull:*)",
+      "Bash(node tools/maps_r2.mjs status:*)",
+      "Bash(node tools/preview/maps.mjs:*)",
+      "Bash(node tools/preview/deploy.mjs:*)",
+      "Bash(python3 tools/build_index.py:*)",
+      "Bash(python3 tools/bulk/apply_official.py:*)",
+      "Bash(git push -u origin claude/:*)",
+      "Bash(git push origin claude/:*)",
+      "Bash(gh api repos/Built-By-Roger/WeSki/issues:*)",
+      "Bash(gh api repos/Built-By-Roger/WeSki/pulls:*)"
+    ]
+  }
+}
