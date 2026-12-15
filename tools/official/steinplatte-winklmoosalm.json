@@ -1,0 +1,13 @@
+{
+ "source": "Steinplatte snow report PDF (steinplatte.tirol/schneebericht.pdf, 2026-12-15): piste number, name and difficulty, placed with the 2026/27 panorama with legend",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Roßalmabfahrt": 1,
+  "Scheiblberg": 2,
+  "Skiroute Seegatterl": 4,
+  "Skiweg": 1,
+  "Talabfahrt": 4,
+  "Zigeunerberg": 1
+ },
+ "scheme": "colour"
+}

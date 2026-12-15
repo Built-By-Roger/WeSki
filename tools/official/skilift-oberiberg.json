@@ -1,0 +1,10 @@
+{
+ "source": "Hoch-Ybrig piste report on infosnow.ch (xid=75, 2026-12-15), Oberiberg pistes (all blue); runs placed with the Intermaps piste paths (hoch_ybrig) and the resort's winter panorama, and named in the config",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Roggen": 1,
+  "Schwändi": 1,
+  "St. Johannesberg": 1
+ },
+ "scheme": "colour"
+}

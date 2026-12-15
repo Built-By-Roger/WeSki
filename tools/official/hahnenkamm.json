@@ -1,0 +1,9 @@
+{
+ "source": "Bergwelt Hahnenkamm piste map 2026 (bergwelt-hahnenkamm.at) with the winter 2026/27 folder's numbered legend, read by hand",
+ "fetched": "2026-12-15",
+ "runs": {
+  "1 - Muldenabfahrt": 2,
+  "2- Talabfahrt": 2
+ },
+ "scheme": "colour"
+}
