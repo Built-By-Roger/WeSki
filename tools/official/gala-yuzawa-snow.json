@@ -1,0 +1,24 @@
+{
+ "source": "resort map (skimap.org 49582)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "$2,600,000": 3,
+  "Broadway": 2,
+  "Bronco A": 3,
+  "Edelweiss": 0,
+  "Elisa": 2,
+  "Entertainment": 2,
+  "Gigi": 2,
+  "Grenoble": 2,
+  "Joanna A": 2,
+  "Joanna B": 2,
+  "Melody": 0,
+  "Roman Holiday A": 0,
+  "Roman Holiday B": 0,
+  "Super Broadway": 2,
+  "Super Swan": 3,
+  "Swan": 0,
+  "下山コース ファルコン": 2
+ },
+ "scheme": "colour"
+}

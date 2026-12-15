@@ -11688,7 +11688,7 @@
   "lifts": 10,
   "zones": false,
   "bytes": 688849,
-  "checked": false,
+  "checked": true,
   "ext": [
    4382,
    3542
@@ -17579,7 +17579,7 @@
   "lifts": 17,
   "zones": false,
   "bytes": 1145102,
-  "checked": false,
+  "checked": true,
   "ext": [
    5390,
    5138
