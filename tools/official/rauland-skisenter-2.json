@@ -1,0 +1,24 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Akebakken": 1,
+  "Fjellrupa": 3,
+  "Fjelløypa": 3,
+  "Gromguten": 3,
+  "Holtarbakken": 2,
+  "Hotelbakken": 2,
+  "Kappleiken": 2,
+  "Kirkebakken": 1,
+  "Nordsia": 2,
+  "Orre": 1,
+  "Rugde": 1,
+  "Rupa": 2,
+  "Silkedalen": 2,
+  "Skiløypa": 1,
+  "Snarvegen": 2,
+  "Tilbringeren": 1,
+  "Tiur": 3
+ },
+ "scheme": "colour"
+}

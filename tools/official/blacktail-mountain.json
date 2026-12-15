@@ -1,0 +1,42 @@
+{
+ "source": "Blacktail Mountain trail map (skimap.org, the resort's own map)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Badrock": 2,
+  "Blacktail Run": 1,
+  "Brady's Ridge": 1,
+  "Buck Snort": 1,
+  "Cabinet View": 1,
+  "Clearcut": 1,
+  "Cold Camp": 0,
+  "Crossover": 1,
+  "Damnation": 2,
+  "Easy Out": 0,
+  "Emmons Ridge": 1,
+  "Independence Park": 1,
+  "Lakeside Run": 1,
+  "Little Salmon": 2,
+  "Longbranch": 0,
+  "Luna Bowl": 2,
+  "Meadow": 2,
+  "Never-ever Land": 0,
+  "Pochelon's Powder": 2,
+  "Radar": 1,
+  "Short Branch": 0,
+  "Snow Blower": 2,
+  "Snowslip": 1,
+  "Taildragger": 2,
+  "The Glades": 2,
+  "Toilet Bowl": 0,
+  "West Ridge": 2,
+  "White River": 2,
+  "Widowmaker": 0
+ },
+ "blue_black": [],
+ "lifts": [
+  "Crystal Double Chair",
+  "Magic Carpet",
+  "Olympic Triple Chair",
+  "Thunderhead Double Chair"
+ ]
+}

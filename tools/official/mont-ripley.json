@@ -1,0 +1,38 @@
+{
+ "source": "Mont Ripley trail map (skimap.org map 23168, the resort's own map)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Bonzai": 2,
+  "Buddha Bowl": 3,
+  "Bypass": 0,
+  "Cannonball": 2,
+  "Center Bowl": 1,
+  "Certified": 2,
+  "Copper Chute Glades": 2,
+  "Dail Learning Area": 0,
+  "Danny Boy": 1,
+  "Fred's Landing": 1,
+  "Husky Bowl": 2,
+  "Lookout": 1,
+  "Powderstash": 1,
+  "Powderstash Glades": 2,
+  "Racer's Ridge": 1,
+  "The Chute": 2,
+  "The Plunge": 2,
+  "The Ripley Triangle": 1,
+  "Toots Tumble": 0,
+  "Trestle": 3,
+  "Wipeout": 2
+ },
+ "blue_black": [],
+ "not_runs": {
+  "Rhythm Terrain Park": "terrain park",
+  "Tube Park": "tube park"
+ },
+ "lifts": [
+  "Copper Chairlift",
+  "Handletow",
+  "Husky Chairlift",
+  "T-Bar Lift"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Avaditsch": 2,
+  "Carschilijas": 2,
+  "FIS": 2,
+  "Los": 1,
+  "Läger": 2,
+  "Matroz": 1,
+  "Plongga": 2,
+  "Ried": 2,
+  "Rofina": 1,
+  "Rofnerhalden": 3
+ },
+ "scheme": "colour"
+}

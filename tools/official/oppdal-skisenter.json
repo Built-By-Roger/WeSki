@@ -1,0 +1,32 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Barneland": 0,
+  "Bjørndalsløypa": 3,
+  "Bualøypa": 1,
+  "Ekkerenget": 2,
+  "Fjellsia": 1,
+  "Gråbergløypa": 0,
+  "Henget": 3,
+  "Hovdensvingen": 0,
+  "Håkerløypa": 1,
+  "Håmmårløypa": 1,
+  "Høgerhenget": 3,
+  "Jonasløypa": 1,
+  "Midtløypa": 1,
+  "Ormhaugen": 0,
+  "Parallellen": 1,
+  "Pomaløypa": 1,
+  "Presten": 2,
+  "Slettbakken": 1,
+  "Slettvoldløypa": 2,
+  "Solheisløypa": 1,
+  "Solsvingen": 1,
+  "Transporten": 0,
+  "Utforløypa": 2,
+  "World Cup Løypa": 2,
+  "Ådalsløypa": 1
+ },
+ "scheme": "colour"
+}

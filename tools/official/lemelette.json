@@ -1,0 +1,17 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "1 Meletta di mezzo": 2,
+  "10 Ongara": 1,
+  "11 Meletta di dietro": 2,
+  "12 Lemerle - Bosco 3 pali": 2,
+  "15 Primi passi": 0,
+  "2 Meletta Davanti": 2,
+  "5 Valon": 2,
+  "7 Nera 3 Pali": 3,
+  "8 Slauper - Bosco 3 pali": 2,
+  "9 Variante Slauper - Bosco 3 Pali": 2
+ },
+ "scheme": "colour"
+}

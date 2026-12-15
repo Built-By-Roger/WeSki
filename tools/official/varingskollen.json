@@ -1,0 +1,10 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Hakkebakken": 1,
+  "Kariløypa": 2,
+  "Olaløypa": 3
+ },
+ "scheme": "colour"
+}

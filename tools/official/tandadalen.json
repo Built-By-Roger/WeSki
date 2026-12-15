@@ -1,0 +1,31 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Albacken": 1,
+  "Barnbacken": 0,
+  "Barnens fjäll": 0,
+  "Barnområde": 0,
+  "Blixten": 2,
+  "Familjebacken": 0,
+  "Femåbacken": 1,
+  "Flatfjällsbacken": 2,
+  "Gusjöbacken": 1,
+  "Hanget": 3,
+  "Kalvåsbacken": 2,
+  "Killybacken": 1,
+  "Kometen": 3,
+  "Kröken (Funslope)": 1,
+  "Myrbacken": 2,
+  "Puckeln": 3,
+  "Pulsen": 0,
+  "Skogsbacken": 1,
+  "Solbacken": 1,
+  "Specialen": 3,
+  "Stjärnfallet": 3,
+  "Stora backen": 3,
+  "Svansen": 3,
+  "Åsbacken": 2
+ },
+ "scheme": "colour"
+}

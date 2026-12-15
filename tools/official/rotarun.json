@@ -1,0 +1,13 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "East Ridge": 1,
+  "Larry's Lane": 2,
+  "Logan's Run": 2,
+  "Shadow Bowl": 2,
+  "Upper East Bowl": 2,
+  "Upper East Ridge": 2
+ },
+ "blue_black": []
+}

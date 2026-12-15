@@ -1,0 +1,12 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "2a": 1,
+  "2b": 1,
+  "5": 1,
+  "6": 1,
+  "7": 0
+ },
+ "scheme": "colour"
+}
