@@ -62,6 +62,7 @@ def main():
     for w in root.findall("way"):
         nd = [x.get("ref") for x in w.findall("nd")]
         tags = {t.get("k"): t.get("v") for t in w.findall("tag")}
+        tags.update(cfg.get("way_tags", {}).get(w.get("id"), {}))   # tag fixes for one way (see docs/MAP_CONFIG.md)
         if all(i in nodes for i in nd) and len(nd) >= 2:
             ways.append((w.get("id"), nd, tags))
     # "split_ways" cuts one OpenStreetMap way in two where a run changes name part way down (a traverse that

@@ -18,6 +18,6 @@
  "lift_end": {},
  "uphill": {},
  "doubled": {
-  "(unnamed run 277) ~ Stade Legettaz": "a connecting piece with no name, kept on purpose: other runs start or end on it, or the stretch it shares lies in its middle, so drawing that stretch once would cut the way apart (build_data keeps such pieces); the key holds run numbers, so it changes on a rebuild (2026-12-15)"
+  "(unnamed run 275) ~ Stade Legettaz": "a connecting piece with no name, kept on purpose: other runs start or end on it, or the stretch it shares lies in its middle, so drawing that stretch once would cut the way apart (build_data keeps such pieces); the key holds run numbers, so it changes on a rebuild (2026-12-15)"
  }
 }

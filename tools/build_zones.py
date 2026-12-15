@@ -43,6 +43,7 @@ for _, el in ET.iterparse(osm_path):
         el.clear()
     elif el.tag == "way":
         t = {x.get("k"): x.get("v") for x in el.iter("tag")}
+        t.update(cfg.get("way_tags", {}).get(el.get("id"), {}))   # the same tag fixes build_data.py applies
         if "piste:type" in t:
             ways.append((int(el.get("id")), [n.get("ref") for n in el.iter("nd")], t))
         el.clear()
