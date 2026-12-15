@@ -17,6 +17,10 @@
            "numbers": {"30": 0, "121a": 3, ...}: a map run whose OpenStreetMap ref is that number, or
            whose name is the number ("107", "40 Zwölferkogel", "Skiroute 208"), takes that rating.
 
+  fetch    official_ratings.py fetch intermaps <map> <id>
+           Every slope of an Intermaps piste map (winter.intermaps.com/<map>/data: number, name, colour), the
+           data behind many Alpine resorts' own interactive maps. Keeps same_as, not_runs, elsewhere and hide.
+
   check    official_ratings.py check <id>
            Compares public/data/<id>/resort.json with tools/official/<id>.json and lists every
            run whose rating differs, official runs missing from the map, and map runs the resort
@@ -159,6 +163,80 @@ def load(rid):
     return json.load(open(p)) if os.path.exists(p) else None
 
 
+def intermaps_colour(p):
+    """Colour class of an Intermaps slope popup: Swiss maps name the colour ('Skipiste (rot)'), Austrian ones the
+    difficulty ('Pisten, mittel' / difficulty 'medium'). None when the entry says neither (night-skiing lines)."""
+    s, d = (p.get("subtitle") or "").lower(), p.get("difficulty")
+    if "skiroute" in s or "orange" in s or "gelb" in s or "freeride" in s:
+        return 4                                   # ski routes; Swiss orange and yellow pistes are routes too
+    for word, c in (("grün", 0), ("blau", 1), ("rot", 2), ("schwarz", 3)):
+        if f"({word})" in s:
+            return c
+    return {"easy": 1, "medium": 2, "difficult": 3}.get(d)
+
+
+def fetch_intermaps(imap, rid):
+    """Every slope of an Intermaps piste map (winter.intermaps.com/<map>/data, the data behind many Alpine resorts'
+    own interactive maps) with number, name and colour, saved as tools/official/<id>.json (scheme colour). Names the
+    resort gives to several numbered pieces of different colours ('2a Schaidberg' black, '2b Schaidberg' blue) are
+    matched by number only, so one piece's colour never goes on another; numbers whose pieces differ in colour are
+    matched by name only. Everything left out is said in the notes."""
+    url = f"https://winter.intermaps.com/{imap}/data?lang=de"
+    j = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "weski-build"}), timeout=60))
+    pieces, skipped = [], []
+    for s in j.get("slopes", []):
+        p = s["popup"]
+        title = re.sub(r"\s*\*+\s*$", "", (p.get("title") or "").strip())
+        c = intermaps_colour(p)
+        num = (p.get("number") or "").strip().lower()
+        m = re.match(r"^(\d+[a-z]?)(?:\s|$)", title.lower())
+        if not re.fullmatch(r"\d+[a-z]?", num):
+            num = m.group(1) if m else ""
+        if c is None or not title:
+            skipped.append(f"{title or num} ({p.get('subtitle')})")
+            continue
+        name = title if m or not num else f"{num} {title}"
+        pieces.append((name, num, c))
+    by_name, by_num = {}, {}
+    for name, num, c in pieces:
+        by_name.setdefault(key(name), set()).add((num, c))
+        if num:
+            by_num.setdefault(num, set()).add(c)
+    runs, numbers, name_only, num_only = {}, {}, set(), set()
+    for name, num, c in pieces:
+        cols = {cc for _, cc in by_name[key(name)]}
+        if len(cols) > 1 and num and all(n for n, _ in by_name[key(name)]) and key(name) != key(num):
+            num_only.add(unnumbered(name))         # shared name, different colours: by number only
+        else:
+            runs[name] = max(c, runs.get(name, c))
+        if num:
+            if len(by_num[num]) > 1:
+                name_only.add(num)
+            else:
+                numbers[num] = c
+    srt = lambda k: (int(re.match(r"\d+", k).group()), k)
+    out = {"source": f"Intermaps piste map data (winter.intermaps.com/{imap}/data?lang=de, the interactive map on the "
+                     "resort's website): every slope with number, name and colour (ski routes stored as ski route)",
+           "fetched": datetime.date.today().isoformat(), "scheme": "colour", "runs": dict(sorted(runs.items())),
+           "blue_black": [], "numbers": {k: numbers[k] for k in sorted(numbers, key=srt)}}
+    if num_only:
+        out["runs_note"] = ("Names the resort gives to numbered pieces of different colours are matched by number only: "
+                            + ", ".join(sorted(num_only)))
+    if name_only:
+        out["numbers_note"] = ("numbers whose pieces carry different colours are matched by name only: "
+                               + ", ".join(sorted(name_only, key=srt)))
+    if skipped:
+        out["skipped_note"] = "Entries with no colour, left out: " + "; ".join(skipped)
+    p = f"{HERE}/official/{rid}.json"
+    if os.path.exists(p):
+        old = json.load(open(p))
+        out.update({k: v for k, v in old.items() if k not in out or k in ("same_as", "not_runs", "elsewhere", "hide")})
+    json.dump(out, open(p, "w"), indent=1, ensure_ascii=False)
+    open(p, "a").write("\n")
+    print(f"{rid}: {len(runs)} runs, {len(numbers)} numbers; by number only: {len(num_only)}, by name only: "
+          f"{len(name_only)}, left out: {len(skipped)}")
+
+
 def fetch_mtnpowder(resort_id, rid):
     url = f"https://mtnpowder.com/feed?resortId={resort_id}"
     j = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "weski-build"}), timeout=60))
@@ -264,6 +342,8 @@ if __name__ == "__main__":
         fetch_mtnpowder(int(sys.argv[3]), sys.argv[4])
     elif sys.argv[1] == "lifts" and sys.argv[2] == "mtnpowder":
         fetch_mtnpowder_lifts(int(sys.argv[3]), sys.argv[4])
+    elif sys.argv[1] == "fetch" and sys.argv[2] == "intermaps":
+        fetch_intermaps(sys.argv[3], sys.argv[4])
     elif sys.argv[1] == "check":
         check(sys.argv[2])
     else:
