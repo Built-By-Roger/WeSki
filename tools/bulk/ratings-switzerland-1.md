@@ -19,3 +19,6 @@ red (taken as red), 18 half red/black (taken as black). Resort ids found by scan
 | melchsee-frutt | infosnow 117 (map-wi) | live: no change (17 listed pistes); 2 unnamed pieces hidden |
 | scuol-motta-naluns | infosnow 178 (map-wi) | live: no change (31 listed pistes, held in R1 for a summer map) |
 | elsigenalp | infosnow 112 (map-wi) | live: 1 harder (116 Verbindungspiste Metsch-Elsigen blue → red); race courses carry no colour icon, left at OSM |
+| saas-fee | Intermaps saas_fee (behind saas-fee.ch) | live: 7 pieces harder (Allalin summer pistes, Längfluh, Ritzi blue → red); Spielboden read red, kept black; Galen listed in three parts (red, black, route) kept at the map's split; 2 unnamed pieces hidden |
+| skiarena-andermatt-sedrun | Intermaps andermatt_sedrun_disentis | live: 1 harder (Hinter Bördli blue → black); Grind, Zielegg, Vorder Felli, Harte Plangge read black, kept as routes; Gemsstock pistes (70-77) not named on our map, left unchecked; lift Militärbahn Oberalp hidden (OSM: private military cable car); 3 unnamed pieces hidden |
+| bergbahnen-disentis | same list | live: Cuolm da Vi blue → red (5 pieces); Acletta, Cungieri read black, kept as routes; 1 unnamed piece hidden |
