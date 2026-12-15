@@ -1,0 +1,15 @@
+{
+ "source": "interactive piste map of the resort (winter.intermaps.com/weinebene)",
+ "fetched": "2026-12-15",
+ "scheme": "colour",
+ "runs": {
+  "Piste Babylift": 1,
+  "Piste Brandrückenlift 1": 2,
+  "Piste Brandrückenlift 2": 2,
+  "Piste Göslerlift": 1,
+  "Piste Schneelochlift": 3,
+  "Piste Weinofenlift 1": 1,
+  "Piste Weinofenlift 2": 1
+ },
+ "blue_black": []
+}
