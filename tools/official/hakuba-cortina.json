@@ -1,0 +1,21 @@
+{
+ "source": "Hakuba Cortina official trail map 2022-26 (skimap.org map 23385), course colours read by hand; legend: green beginner, dotted green beginner/intermediate (taken as red), red intermediate, black advanced and expert; Giant Course keeps the map's double black",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Ikenota Slope": 0,
+  "Ipponmatsu Course": 2,
+  "Itadaira Course": 3,
+  "Itadaira Forest Course": 0,
+  "Itadaira Ridge Course": 3,
+  "Kamoshika Course": 2,
+  "Mt Hieda Forest Course": 2,
+  "Mt. Hieda Course 1": 2,
+  "Mt. Hieda Course 2": 3,
+  "Mt. Hieda Course 3": 3,
+  "Mt. Hieda Ridge Course": 3,
+  "Rabbit Course": 2,
+  "Snake Course": 2,
+  "Warabidaira Slope": 3
+ },
+ "scheme": "colour"
+}

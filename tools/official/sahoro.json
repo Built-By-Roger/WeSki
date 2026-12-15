@@ -1,0 +1,28 @@
+{
+ "source": "Sahoro Resort official course list (sahoro-resort.com/winter/ski/course-info, 21 courses with level); Japanese scheme: 初級者 green, 中級者 red, 上級者 black",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Center Bowl Way": 3,
+  "Central Avenue": 2,
+  "Central Road": 0,
+  "Central Street": 0,
+  "Central Way": 3,
+  "Challenge Course": 3,
+  "Downhill Course": 3,
+  "Dynamic Course": 3,
+  "Expert Course": 3,
+  "North Avenue": 2,
+  "North Road": 0,
+  "North Street": 0,
+  "North Way": 3,
+  "Romance Course": 3,
+  "Second Central Road": 0,
+  "Second Central Way": 3,
+  "Second North Avenue": 2,
+  "South Road": 0,
+  "South Street": 0,
+  "South Way": 3,
+  "The Skirts Road": 0
+ },
+ "scheme": "colour"
+}
