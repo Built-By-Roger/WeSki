@@ -29,3 +29,10 @@ Order: 1 preview keeps features, 2 squares off the preview, 3 rating/fix branche
 - Item 7: Gulmarg (claude/fix-gulmarg; needs hand links, skimap 1117), Shahdag, Nassfeld/Bad Kleinkirchheim/Planai.
 - Item 8: lookout-pass ratings (skimap 482, map 37853), then Serfaus-Fiss-Ladis, Serre-Chevalier, Les Sybelles,
   Le Grand Massif, Sierra Nevada; then the quality list.
+
+## Apple Watch: waiting on the owner (2026-12-15)
+Owner will say when to start. Plan: PR #313 (docs/WATCH_PLAN.md). Account-holder steps first (Apple Developer, individual
+membership, so only the owner can): 1. App IDs app.builtbyroger.skiwithme.watchkitapp and ...watchkitapp.widget;
+2. app group group.app.builtbyroger.skiwithme on both; 3. App Store profiles for each (same certificate), saved as
+secrets IOS_WATCH_PROFILE_BASE64 and IOS_WATCH_WIDGET_PROFILE_BASE64; 4. variable WATCH_IN_TESTFLIGHT=true.
+Then a worker does phase 0 (watch app builds and reaches TestFlight).
