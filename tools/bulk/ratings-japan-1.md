@@ -22,3 +22,7 @@ Note (2026-12-15): `tools/official_ratings.py` key()/loose() used to drop non-La
 | minowa | skimap 32696 | HELD: numbered courses only, sheet names do not match |
 | miyagi-zao-shiroishi | skimap 46448 | HELD: courses numbered 1-11 only, A-E names cannot be matched; no legend |
 | arai-snow | none | HELD: no skimap area (skimap's Arai is Lotte Arai); try the resort's own site |
+| minakami-kogen | skimap 46490 (legend; 2 names matched by number/position, spelled differently) | 8 runs; no change; not live yet |
+| hakuba-iwatake | skimap 41142 (legend; double-diamond read as black) | 5 runs; 2 harder (ViewD, ViewC); ホワイトリボン unrated; ノース read easier, kept; not live yet |
+| sugadaira-taro | skimap 32448 (legend; Taro and Pine Beak areas share names) | 3 runs only; no change; Family, Rabbit, 天狗 unrated (same names in two areas); not live yet |
+| sapporo-kokusai-skiing | skimap 50096 | HELD: no printed legend (colours by convention only); transparent PNG |
