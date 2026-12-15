@@ -28,7 +28,8 @@ this document and the practices below.
 | 8 | Group member reports | Both members' names and member numbers, reason, note | Only us (email) | Up to 12 months | The reporter chooses |
 
 Not processed: no sale of data, no targeted advertising, no profiling for decisions about people, no data brokers, no tracking
-SDKs. Saved ski days and their tracks never leave the phone.
+SDKs. Saved ski days and their tracks never leave the phone. The settings kept with a signed-in account (#488, 2026-12-15: rider look, name,
+language, units, display and route choices, data-sharing switches) carry no location.
 
 ## Benefits
 

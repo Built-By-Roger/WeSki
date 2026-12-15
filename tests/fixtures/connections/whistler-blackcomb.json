@@ -17,7 +17,9 @@
   "Poop Chutes": "2026-11-23 AI pass: not looked at in this pass (no trail-map reading yet for this mountain); left as the gate accepted it",
   "Husume": "2026-11-23 AI pass: not looked at in this pass (no trail-map reading yet for this mountain); left as the gate accepted it",
   "Corona Bowl": "2026-11-23 AI pass: not looked at in this pass (no trail-map reading yet for this mountain); left as the gate accepted it",
-  "Asian Pussy (AP)": "2026-11-23 AI pass: not looked at in this pass (no trail-map reading yet for this mountain); left as the gate accepted it"
+  "Asian Pussy (AP)": "2026-11-23 AI pass: not looked at in this pass (no trail-map reading yet for this mountain); left as the gate accepted it",
+  "Surprise": "2026-12-15 (#485): its top was joined only through Whistler Bowl, which the resort's 2026-27 map marks 'Closed for 2027' and OpenStreetMap tags access=no (the build leaves those lines out). The map draws Surprise beside the Peak Express below the closed area but no way to its top; not joined by hand until a trail map or OpenStreetMap shows the way in",
+  "North Face": "2026-12-15 (#485): its top was joined only through Whistler Bowl, which the resort's 2026-27 map marks 'Closed for 2027' and OpenStreetMap tags access=no (the build leaves those lines out). The map draws Surprise beside the Peak Express below the closed area but no way to its top; not joined by hand until a trail map or OpenStreetMap shows the way in"
  },
  "dead_end": {
   "The Bite": "2026-11-23 AI pass: not looked at in this pass (no trail-map reading yet for this mountain); left as the gate accepted it",

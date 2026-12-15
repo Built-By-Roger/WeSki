@@ -6,6 +6,9 @@ const PADDLE = 'https://*.paddle.com';                      // checkout: script 
 const PROFITWELL = 'https://public.profitwell.com';         // loaded by Paddle's script when Paddle Retain is on
 const MAPLIBRE = 'https://cdnjs.cloudflare.com';            // the Forecast pin map's library and style sheet (src/forecast/pinmap.js)
 const OPENFREEMAP = 'https://tiles.openfreemap.org';        // the pin map's style, tiles, sprites and letters
+// Cloudflare Web Analytics (visit counts, public/legal/privacy.html): Cloudflare adds its script to the live address's
+// pages itself, so it is in no file here; it reports to the site's own /cdn-cgi/rum
+const CF_ANALYTICS = 'https://static.cloudflareinsights.com';
 // the group connection's live addresses (wrangler.assets.jsonc): older iPhone Safari did not count wss: as part of 'self'
 const LIVE_SOCKETS = 'wss://skiwithme.builtbyroger.app wss://skiwithme.cjmcg10.workers.dev';
 const STUDIO_TILES = [                                      // Map Studio's aerial photos and shading (src/studio/layers.js)
@@ -14,10 +17,10 @@ const STUDIO_TILES = [                                      // Map Studio's aeri
   'https://tile.openstreetmap.org', 'https://tiles.opensnowmap.org',
 ];
 
-/** The full policy. Inline styles stay allowed: the screens set style="" on many elements. No inline scripts. */
+/** The full policy, enforced (#323; tried on the test site first). Inline styles stay allowed: the screens set style="" on many elements. No inline scripts. */
 export const CSP = [
   "default-src 'self'",
-  `script-src 'self' ${PADDLE} ${PROFITWELL} ${MAPLIBRE}`,
+  `script-src 'self' ${PADDLE} ${PROFITWELL} ${MAPLIBRE} ${CF_ANALYTICS}`,
   `style-src 'self' 'unsafe-inline' ${PADDLE} ${MAPLIBRE}`,
   `img-src 'self' data: blob: ${PADDLE} ${OPENFREEMAP} ${STUDIO_TILES.join(' ')}`,
   "font-src 'self' data:",
@@ -33,16 +36,13 @@ export const CSP = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
+  // what it blocks is counted by the Worker, directive and host only (worker/cspreports.js), and listed in the daily email
+  'report-uri /api/csp-report',
 ].join('; ');
-
-/** The part enforced today: no other site may show the app in a frame, no plugins, no base-address change. These can
- *  break nothing the app does. The full policy above is reported only until it has been tried with a real checkout. */
-export const CSP_ENFORCED = "frame-ancestors 'self'; object-src 'none'; base-uri 'self'";
 
 /** Headers for every page and file of the app (lower-case names). */
 export const SECURITY_HEADERS = {
-  'content-security-policy': CSP_ENFORCED,
-  'content-security-policy-report-only': CSP,
+  'content-security-policy': CSP,
   'x-frame-options': 'SAMEORIGIN',
   'strict-transport-security': 'max-age=31536000; includeSubDomains',
   'x-content-type-options': 'nosniff',
