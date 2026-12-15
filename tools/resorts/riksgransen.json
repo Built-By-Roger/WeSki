@@ -37,5 +37,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "rename": {
+  "Kannan": "Kanan",
+  "Smygaren": "Smygarn",
+  "Skimasten": "Skimastern"
  }
 }

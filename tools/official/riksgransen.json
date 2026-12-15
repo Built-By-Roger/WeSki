@@ -1,0 +1,48 @@
+{
+ "source": "Riksgränsen piste map 2021 (skimap.org map 22468; 2023 map 33022 the same)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Apelsinklyftan": 1,
+  "BH-löpan": 1,
+  "Björnfjellsbranten": 4,
+  "Blåbärsbacken": 1,
+  "Branten": 4,
+  "Fjällräven": 0,
+  "Gränsleden 1": 2,
+  "Gränsleden 2": 2,
+  "Gränsängarna": 4,
+  "Hamres": 4,
+  "Jokken": 4,
+  "Kanan": 2,
+  "Keps": 4,
+  "Klumpen": 4,
+  "Klunken": 0,
+  "Lingonstigen": 2,
+  "Lämmeln": 2,
+  "Mössan": 1,
+  "Rimfors": 4,
+  "Ripan": 0,
+  "Skidskolesvängen": 4,
+  "Skimastern": 3,
+  "Skrattvallen": 4,
+  "Smygarn": 0,
+  "Snobben": 4,
+  "Sommarstigen": 4,
+  "Tullhussvängen": 4,
+  "Uffes vägg": 4,
+  "Vargtassen": 2,
+  "Yankee": 1
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Katterjåkksliften",
+  "Nedre stolliften",
+  "Nordalsliften",
+  "Solliften",
+  "Vinkelliften",
+  "Övre stolliften"
+ ],
+ "confirm": {
+  "Transporten": "no. 17, drawn as a green dashed transport link"
+ }
+}

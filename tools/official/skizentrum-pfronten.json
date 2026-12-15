@@ -1,0 +1,12 @@
+{
+ "source": "skimap.org trail map",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Familienlift-Abfahrt": 2,
+  "Heurieselabfahrt": 2,
+  "Ideallift-Abfahrt": 2,
+  "Scheiberlift-Abfahrt": 1,
+  "Wedellift-Abfahrt": 1
+ },
+ "scheme": "colour"
+}

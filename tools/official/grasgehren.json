@@ -1,0 +1,28 @@
+{
+ "source": "skimap.org trail map",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Am Soam": 2,
+  "Familien Abfahrt": 1,
+  "Hahnenmoos": 2,
+  "Hörnle-Abfahrt": 2,
+  "Hörnleabfahrt": 2,
+  "Hüttenabfahrt": 2,
+  "Mulde": 1,
+  "Steinhaufen": 2,
+  "Uisar Piste": 2,
+  "Wald-Abfahrt": 2
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Anger-Lift",
+  "Bolgengratbahn",
+  "Förderband",
+  "Hörnle-Lifte",
+  "Kinderlift",
+  "Raubach-Lift",
+  "Riedbergerhornbahn",
+  "Schwabenhof-Lift",
+  "Uisar"
+ ]
+}
