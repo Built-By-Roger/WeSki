@@ -7,3 +7,6 @@ names and levels), otherwise its trail map.
 | Mountain | Source | Result |
 | --- | --- | --- |
 | tomamu | resort course list (snowtomamu.jp, 29 courses) | live: no change in ratings (all 29 already matched); 1 unnamed segment hidden |
+| kamui-links | resort course list (kamui-skilinks.com/courses/, 26 courses) | live: no change; the six expert-only courses (Deep Powder, Fresh Powder, Treerun, Bumps, Todomatsu, Royal Powder) keep the map's double black, which the colour scheme cannot express; 1 unnamed segment hidden |
+| sahoro | resort course list (sahoro-resort.com/winter/ski/course-info, 21 courses) | live: no change in ratings; names Centrar Avenue and Centrar Bowl Way corrected to Central Avenue and Center Bowl Way; 2 unnamed segments hidden |
+| ishiuchi-maruyama | resort course table (ishiuchi.or.jp/winter/ski/lift-course/, colour per course) | live: 1 harder (山頂ゲレンデ red piece to black); connecting courses (orange) left unrated |

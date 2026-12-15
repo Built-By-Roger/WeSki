@@ -40,5 +40,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "rename": {
+  "Centrar Bowl Way": "Center Bowl Way",
+  "Centrar Avenue": "Central Avenue"
  }
 }
