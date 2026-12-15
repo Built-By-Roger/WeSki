@@ -20,8 +20,8 @@
   "lifts": 4
  },
  "4-vallees-verbier-la-tzoumaz-nendaz-veys": {
-  "made": "2026-11-25",
-  "runs": 96,
+  "made": "2026-12-15",
+  "runs": 97,
   "lifts": 75
  },
  "47-hakuba-47": {
@@ -780,7 +780,7 @@
   "lifts": 9
  },
  "brevent-flegere-chamonix": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 36,
   "lifts": 18
  },
@@ -2715,7 +2715,7 @@
   "lifts": 5
  },
  "kitzski": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 97,
   "lifts": 62
  },
@@ -3105,7 +3105,7 @@
   "lifts": 3
  },
  "les-grands-montets": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 21,
   "lifts": 9
  },
@@ -5695,7 +5695,7 @@
   "lifts": 3
  },
  "st-anton-st-christoph-stuben": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 83,
   "lifts": 40
  },
@@ -6085,9 +6085,9 @@
   "lifts": 6
  },
  "tignes-val-disere": {
-  "made": "2026-11-25",
-  "runs": 182,
-  "lifts": 80
+  "made": "2026-12-15",
+  "runs": 180,
+  "lifts": 78
  },
  "timber-ridge": {
   "made": "2026-12-13",
