@@ -15,6 +15,9 @@ Colour scheme everywhere (green, blue, red, black, ski route). Sources: the reso
 | skimore-oslo | Skimore Oslo's own status list (skimore.no/oslo/status) | 6 pieces harder (Vestkleiva, Hyttlibakken, Murstadbakken: blue to red); 1 unnamed piece hidden; Heimdal and Revekneika spellings fixed |
 | tahko | Tahko's own slope feed behind its interactive map (panoraama.com/tahko: number, name, colour, label point) | 4 harder (Vauhtirinne, Tahko World Cup, Hallelujah: red to black; Hevonkorpi: blue to red). The feed's label points showed OSM's "Pollenpotku" line is Länsiväylä (blue, 7 m) and the unnamed black line beside it is Pollenpotku (4 m): `way_names` fixed. Lännen Kierros read red, kept black. Aurinkolasku renamed Auringonlasku |
 | vuokatinrinteet | the resort's own piste map PDF (vuokatti.fi rinnekartta.pdf, numbered slope list), read by hand | Alakatti harder (blue to red); 2 unnamed pieces hidden; parks and Maxin Lumimaailma unrated |
+| nybroberget | the resort's own piste map (borlangealpin.com Pistkarta2025), read directly | applied, NOT YET TESTED: Offpist made a ski route (was black); Arenan (probably Tävlingsbacken) left unrated |
+| troms-alpinpark | Tromsø Alpinpark's own status list (tromsoalpinpark.no/en/status) | applied, NOT YET TESTED: Bamseløypa green to blue; 1 unnamed 32 m piece hidden |
+| narvikfjellet | the piste map's printed slope list (reintzmap, skimap.org 38258) | applied, NOT YET TESTED: only Holstkleiva matched by name (one piece blue to black); most runs are unnamed in OSM and still need matching by position |
 
 Map pushes: the live push (`node tools/maps_r2.mjs push`) was refused by the session's permission check on 2026-12-15;
 the maps above are checked and tested but not yet live (see the end of this file).
