@@ -8,12 +8,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 D = os.path.join(os.environ.get("RATINGS_WORK", "/tmp/weski-ratings"), rid)
 LV = {"green": 0, "blue": 1, "red": 2, "black": 3, "route": 4} if COL else {"green": 0, "blue": 1, "bb": 1.5, "black": 2, "double": 3}
 R = json.load(open(f"{ROOT}/public/data/{rid}/resort.json"))
+<<<<<<< HEAD
 cur, curd = {}, {}
+=======
+cur = {}
+>>>>>>> origin/main
 for t in R["trails"]:
     if t.get("name") and isinstance(t.get("d"), (int, float)):
         k = t["name"].lower()
         v = t.get("c", 1) if COL else t["d"] + (0.5 if t.get("bb") else 0)
         cur[k] = max(cur.get(k, -1), v)
+<<<<<<< HEAD
         curd[k] = max(curd.get(k, -1), t["d"])
 # colour scheme: a run OpenStreetMap rates expert (level 3) is easier as a black (level 2) even though both are "black"
 DL = [0, 0, 1, 2, 3]
@@ -22,6 +27,12 @@ for line in [re.sub(r"\s+#.*$", "", l) if not l.lstrip().startswith("#") else l 
     m = re.match(r"^([^#|][^|]*?)\s*\|\s*(green|blue|bb|red|black|double|route)\s*$", line.strip(), re.I)
     if m and m.group(1).lower() in cur and (LV[m.group(2).lower()] < cur[m.group(1).lower()] or
                                             (COL and DL[LV[m.group(2).lower()]] < curd[m.group(1).lower()])):
+=======
+out, easier = [], []
+for line in [re.sub(r"\s+#.*$", "", l) if not l.lstrip().startswith("#") else l for l in open(f"{D}/notes.txt")]:
+    m = re.match(r"^([^#|][^|]*?)\s*\|\s*(green|blue|bb|red|black|double|route)\s*$", line.strip(), re.I)
+    if m and m.group(1).lower() in cur and LV[m.group(2).lower()] < cur[m.group(1).lower()]:
+>>>>>>> origin/main
         easier.append(f"{m.group(1)}: map {cur[m.group(1).lower()]} read {m.group(2)}")
         out.append(f"{m.group(1)} | ?\n# read {m.group(2)}, easier than the map: kept at the map's rating\n")
     else:
