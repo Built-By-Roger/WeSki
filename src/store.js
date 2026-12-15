@@ -53,9 +53,15 @@ export const prefs = {
       return v == null ? fallback : JSON.parse(v);
     } catch { return fallback; }
   },
-  set(key, value) {
+  /** `quiet`: a value the app writes by itself (not the skier's change), so it is not sent to the account. */
+  set(key, value, quiet = false) {
+    let before;
+    try { before = localStorage.getItem(LS + key); } catch { /* private mode */ }
     try { localStorage.setItem(LS + key, JSON.stringify(value)); } catch { /* private mode / full */ }
+    if (!quiet && prefs.onChange && before !== JSON.stringify(value)) prefs.onChange(key);
   },
+  /** Set by src/settingsync.js: told the key of every real change. */
+  onChange: null,
 };
 
 /** Ask iOS to keep our data when storage is tight. */

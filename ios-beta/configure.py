@@ -63,3 +63,32 @@ add_privacy_manifest("ios/App/App.xcodeproj/project.pbxproj", app)
 # Developer -> Identifiers -> app.builtbyroger.skiwithme -> Declared Age Range, then a new profile); without it the app
 # still builds and the year-of-birth question decides alone.
 (app / "App.entitlements").write_bytes(plistlib.dumps({"com.apple.developer.declared-age-range": True}))
+
+# Backups (#323, owner 2026-12-15): iCloud backup and a move to a new iPhone keep the app's data (saved ski days, rider
+# look, settings) but not the sign-in, as on Android (configure_android.py). The sign-in is a cookie: the app's server
+# calls go through CapacitorHttp (URLSession), whose cookies Capacitor keeps in HTTPCookieStorage and copies into the
+# web view, and both keep them in Library/Cookies. That folder is marked "not backed up" at every start (the mark stays
+# on the folder however its files are rewritten). After a restore the skier signs in again; the pass comes from the account.
+EXCLUDE_COOKIES = """
+        // keep the sign-in (cookies) out of iCloud backups (#323, ios-beta/configure.py)
+        if var cookies = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first?.appendingPathComponent("Cookies", isDirectory: true) {
+            try? FileManager.default.createDirectory(at: cookies, withIntermediateDirectories: true)
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            try? cookies.setResourceValues(values)
+        }
+"""
+
+
+def exclude_cookies_from_backup(delegate):
+    text = Path(delegate).read_text()
+    if "isExcludedFromBackup" in text:
+        return
+    text, n = re.subn(r"(func application\(_ application: UIApplication, didFinishLaunchingWithOptions[^{]*\{\n)",
+                      lambda m: m.group(1) + EXCLUDE_COOKIES.lstrip("\n"), text, count=1)
+    if n != 1:
+        raise SystemExit("Review the backup step: AppDelegate.swift no longer has didFinishLaunchingWithOptions")
+    Path(delegate).write_text(text)
+
+
+exclude_cookies_from_backup(app / "AppDelegate.swift")
