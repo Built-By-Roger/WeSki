@@ -552,7 +552,11 @@ def main():
     pois = []
     poi_zone = unary_union([T["_line"] for T in trails] + [L["_line"] for L in lift_out]).buffer(cfg["poi_range"]) if cfg.get("poi_range") else None
 
+    lift_names = {L["name"] for L in lift_out if L.get("name")}
+
     def add_poi(name, kind, p):
+        # "poi_names" {OpenStreetMap name: the resort's spelling} for places OpenStreetMap misspells
+        name = cfg.get("poi_names", {}).get(name, name)
         if name in cfg.get("skip_pois", []) and kind != "peak":
             return   # generic resort markers that duplicate the lodge/summit labels
         if poi_zone is not None and kind not in ("lift", "lifttop", "peak") and not poi_zone.contains(Point(p[0], p[1])):
@@ -578,6 +582,8 @@ def main():
     seen = set()
     for wid, nd, t in ways:
         if "building" in t and t.get("name"):
+            if t["name"] in lift_names and not poi_kind(t):
+                continue   # a lift's station building: its "(base)" and "(top)" places already name it
             k = "lodge" if "Lodge" in t["name"] else (poi_kind(t) or "service")
             c = Polygon([loc(i) for i in nd]).centroid
             add_poi(t["name"], k, (c.x, c.y))

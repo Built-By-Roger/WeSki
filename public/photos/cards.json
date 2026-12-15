@@ -765,8 +765,8 @@
   "lifts": 6
  },
  "breckenridge": {
-  "made": "2026-11-25",
-  "runs": 213,
+  "made": "2026-12-15",
+  "runs": 212,
   "lifts": 35
  },
  "brentonico": {
@@ -2655,8 +2655,8 @@
   "lifts": 4
  },
  "keystone": {
-  "made": "2026-11-25",
-  "runs": 154,
+  "made": "2026-12-15",
+  "runs": 155,
   "lifts": 20
  },
  "kicking-horse": {
@@ -4245,9 +4245,9 @@
   "lifts": 6
  },
  "park-city": {
-  "made": "2026-11-25",
-  "runs": 358,
-  "lifts": 41
+  "made": "2026-12-15",
+  "runs": 350,
+  "lifts": 42
  },
  "park-snow-donovaly": {
   "made": "2026-12-13",
@@ -6240,8 +6240,8 @@
   "lifts": 5
  },
  "vail": {
-  "made": "2026-11-25",
-  "runs": 212,
+  "made": "2026-12-15",
+  "runs": 211,
   "lifts": 32
  },
  "val-cenis": {
