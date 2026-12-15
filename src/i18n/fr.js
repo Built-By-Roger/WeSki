@@ -643,7 +643,7 @@ export default {
   1641: "Le paiement est débité sur ton compte Apple. Les forfaits saison et Crew Season se renouvellent chaque année au prix indiqué jusqu’à ce que tu les résilies. Résilie au moins 24 heures avant la date de renouvellement dans Gérer l’abonnement (ou Réglages de l’iPhone → ton nom → Abonnements). Les forfaits jour et semaine ne se renouvellent pas.",
   1642: "Les forfaits saison et Crew Season se renouvellent chaque année au prix indiqué jusqu’à ce que tu les résilies. Résilie quand tu veux via le lien de ton reçu Paddle ; le forfait reste valable jusqu’à la fin de l’année payée. Les forfaits jour et semaine ne se renouvellent pas.",
   1643: "Passer au Crew Season Pass ? Apple l’active tout de suite, rembourse la partie non utilisée de ton forfait saison, puis facture {0} par an. Ton forfait couvrira alors toi et 3 amis.",
-  1644: "Cela supprime ton compte, tes connexions, ta liste d’équipe et ton forfait sur notre serveur, et tout forfait prend fin. Résilie d’abord un forfait saison qui se renouvelle : via le lien de ton reçu Paddle ou, s’il a été acheté dans l’app iPhone, dans Réglages de l’iPhone → ton nom → Abonnements. Paddle et Apple conservent leurs données de paiement comme la loi l’exige. Les journées de ski enregistrées sur ce téléphone restent sur ce téléphone.",
+  1644: "Cela supprime ton compte, tes connexions, tes réglages enregistrés, ta liste d’équipe et ton forfait sur notre serveur, et tout forfait prend fin. Résilie d’abord un forfait saison qui se renouvelle : via le lien de ton reçu Paddle ou, s’il a été acheté dans l’app iPhone, dans Réglages de l’iPhone → ton nom → Abonnements. Paddle et Apple conservent leurs données de paiement comme la loi l’exige. Les journées de ski enregistrées sur ce téléphone restent sur ce téléphone.",
   1645: "Achat terminé. Ton forfait est sur ton compte.",
   1646: "Achat annulé.",
   1647: "Le paiement est en attente. Ton forfait apparaîtra dès qu’Apple l’aura confirmé.",
@@ -922,4 +922,5 @@ export default {
   1927: "Réinitialiser votre skieur ?",
   1928: "Tout revient à l’apparence de départ : costume, chapeau, couleurs et le reste.",
   1929: "Sans masque",
+  1930: "Ton look de rider, ton nom, la langue et les autres réglages te suivent avec ce compte sur tes autres appareils. Les journées de ski enregistrées restent sur chaque téléphone.",
 };

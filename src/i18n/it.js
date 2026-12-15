@@ -643,7 +643,7 @@ export default {
   1641: "Il pagamento viene addebitato sul tuo Account Apple. I pass Season e Crew Season si rinnovano ogni anno al prezzo indicato finché non li annulli. Annulla almeno 24 ore prima della data di rinnovo in Gestisci abbonamento (o in Impostazioni dell’iPhone → il tuo nome → Abbonamenti). I pass giornalieri e settimanali non si rinnovano.",
   1642: "I pass Season e Crew Season si rinnovano ogni anno al prezzo indicato finché non li annulli. Puoi annullare quando vuoi dal link nella ricevuta di Paddle; il pass resta valido fino alla fine dell’anno pagato. I pass giornalieri e settimanali non si rinnovano.",
   1643: "Passare al Crew Season Pass? Apple lo attiva subito, rimborsa la parte non usata del tuo Season Pass e poi addebita {0} all’anno. Il pass coprirà te e 3 amici.",
-  1644: "Così cancelli dal nostro server il tuo account, gli accessi, la lista crew e il pass, e ogni pass termina. Prima annulla un Season Pass che si rinnova: dal link nella ricevuta di Paddle oppure, se l’hai comprato nell’app per iPhone, in Impostazioni dell’iPhone → il tuo nome → Abbonamenti. Paddle e Apple conservano i dati di pagamento come richiede la legge. Le giornate di sci salvate su questo telefono restano su questo telefono.",
+  1644: "Così cancelli dal nostro server il tuo account, gli accessi, le impostazioni salvate, la lista crew e il pass, e ogni pass termina. Prima annulla un Season Pass che si rinnova: dal link nella ricevuta di Paddle oppure, se l’hai comprato nell’app per iPhone, in Impostazioni dell’iPhone → il tuo nome → Abbonamenti. Paddle e Apple conservano i dati di pagamento come richiede la legge. Le giornate di sci salvate su questo telefono restano su questo telefono.",
   1645: "Acquisto completato. Il pass è sul tuo account.",
   1646: "Acquisto annullato.",
   1647: "Il pagamento è in attesa. Il pass apparirà quando Apple lo conferma.",
@@ -922,4 +922,5 @@ export default {
   1927: "Ripristinare il tuo sciatore?",
   1928: "Tutto torna all’aspetto iniziale: costume, cappello, colori e tutto il resto.",
   1929: "Senza maschera",
+  1930: "Il tuo look da rider, il nome, la lingua e le altre impostazioni ti seguono con questo account sugli altri dispositivi. Le giornate di sci salvate restano su ogni telefono.",
 };
