@@ -33,7 +33,7 @@ can get easier; picture maps go through `ratings_finish.py`, which keeps the map
 | resort-bogovinje-municipality | Popova Šapka 2023 map (skimap 29186), numbered list | no change (15 runs confirmed) |
 | kolasin-1450-kolasin-1450-rezort-1450 | Kolašin 1450 2025 map (skimap 32626, 574 px) | 1 harder (run 1: blue to red); only the 3 readable badges used |
 | centar-ravna-planina-pale-center-ravna-p | Ravna Planina 2025 map (skimap 41397) | no change; only run 1 could be tied to our names |
-| sansicario | Vialattea 2026-27 map (skimap 45162, page 2), numbered badges in this sector | 15 entries; the 'alta'/'bassa'/'bis' parts left at the map rating (see below); no rating changed against the live map except plain numbers 21 and 76 (red to black) |
+| sansicario | Vialattea 2026-27 map (skimap 45162, page 2), numbered badges in this sector | 15 entries; the 'alta'/'bassa'/'bis' parts left at the map rating (see below); harder: 21 and 76 (red to black), Olimpica bassa (blue to red) |
 | sestriere | same map | Kandahar Agnelli, Standard, 62 (red to black), 4 (blue to black), 32, 3 (blue to red) harder; parts left at the map rating |
 
 Two matching problems in `tools/official_ratings.py` `key()` (reported to the parent session, not changed here):
