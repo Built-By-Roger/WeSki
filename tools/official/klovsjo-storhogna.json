@@ -1,0 +1,27 @@
+{
+ "source": "SkiStar's own Klövsjö slope list (skistar.com), categories mapped to colours",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Barnbacken": 0,
+  "Fjällbacken": 1,
+  "Flaket": 0,
+  "Kalles backe": 0,
+  "Katrina": 1,
+  "Lillbacken": 0,
+  "Lätta slingan": 1,
+  "Nyingen": 1,
+  "Rastdalen": 0,
+  "Ravinen": 2,
+  "Ripbranten": 2,
+  "Skistarbacken": 1,
+  "Sol": 0,
+  "Storhogna": 1,
+  "Storslalombacken": 3,
+  "Supersvängen": 3,
+  "Svartåshanget": 3,
+  "Söderbacken": 0,
+  "Tornvänstern": 0,
+  "Tunneln": 0
+ },
+ "scheme": "colour"
+}

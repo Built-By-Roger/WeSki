@@ -42,5 +42,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "rename": {
+  "Frida race areana": "Frida Race Arena",
+  "Odlingen": "Odingen",
+  "Bergstoppsvätten": "Bergstoppvätten"
  }
 }

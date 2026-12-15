@@ -1,0 +1,23 @@
+{
+ "source": "Skilifte Todtnauberg's own Pistenplan (skilifte-todtnauberg.de/pistenplan), legend read",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Bergerhöh-Skiroute": 4,
+  "Carvinghang": 2,
+  "Damen-Abfahrt": 2,
+  "FIS-Strecke": 2,
+  "Flutlicht-Abfahrt": 2,
+  "Free-Ride Hang": 2,
+  "Hauptabfahrt": 2,
+  "Kapellen-Abfahrt": 2,
+  "Kapellen-Skiroute": 4,
+  "Panorama-Abfahrt": 2,
+  "Parsen-Abfahrt": 1,
+  "Radschert-Skiroute": 4,
+  "Scheuermatt-Abfahrt": 2,
+  "Skischulhang": 2,
+  "Tiefschnee-Abfahrt": 4,
+  "Trainingshang": 2
+ },
+ "scheme": "colour"
+}

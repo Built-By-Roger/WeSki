@@ -1,0 +1,32 @@
+{
+ "source": "SkiStar's own slope list for Hundfjället (skistar.com, Sälen weather and slopes page), 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Barnbacken": 0,
+  "Branten": 3,
+  "Familjebacken": 1,
+  "Fjällfen": 2,
+  "Granbacken": 2,
+  "Göstabacken": 3,
+  "Källbacken": 2,
+  "Ljungbacken": 1,
+  "Lätta Nedfarten": 0,
+  "Långbacken 1": 2,
+  "Långbacken 2": 2,
+  "Långbacken 3": 2,
+  "Långbacken 4": 2,
+  "Myrstigen": 0,
+  "Näsbacken": 2,
+  "Ravinbacke 1": 1,
+  "Ravinbacke 2": 1,
+  "Sixtenbacken": 2,
+  "Skidskolebacken": 0,
+  "Trollskogen": 0,
+  "Vita Ringen": 0,
+  "Worldcupbacken": 3
+ },
+ "scheme": "colour",
+ "not_runs": {
+  "Fun Ride": "fun slope, no rating"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "source": "Alpenbahnen Spitzingsee Pistenplan 2026/27 (skimap.org 49479), legend read",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Dreitannenhang": 1,
+  "FIS Rennstrecke": 3,
+  "Grünsee-Abfahrt": 3,
+  "Kurvenlift-Talabfahrt": 2,
+  "Nordhang": 2,
+  "Osthang": 2,
+  "Roßkopf-Abfahrt": 3,
+  "Stümpfling-Talabfahrt": 2,
+  "Sutten-Talabfahrt": 2,
+  "Valepperalm-Übungshang": 1
+ },
+ "scheme": "colour"
+}
