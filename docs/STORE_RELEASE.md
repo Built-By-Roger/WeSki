@@ -140,18 +140,20 @@ To record here: who made the track, with what tool or service, and the licence t
 
 ## What both stores ask about data
 
-The same facts, in each store's words. Checked against the code of iPhone build 721 on 2026-12-11 (issue #329). Apple
-counts data as "linked" unless identifiers are stripped before it is collected, and treats anything that is personal data
+The same facts, in each store's words. Checked against the code of iPhone build 721 on 2026-12-11 (issue #329); the
+settings kept with the account were added on 2026-12-15 (#488): tick "Other Data" in App Store Connect and "Other actions"
+in the Play Console when that change is released. Apple counts data as "linked" unless identifiers are stripped before it is collected, and treats anything that is personal data
 under privacy laws as linked. Apple asks one answer per data type, so a type is "linked" when any part of it is.
 
 **Apple App Store Connect → App Privacy** ("Do you or your third-party partners collect data from this app?" Yes):
 
 | Data type | Linked | Purposes | Tracking | What it is |
 | --- | --- | --- | --- | --- |
-| Name | Yes | App Functionality | No | the optional group display name, held in the group's room with the member number |
+| Name | Yes | App Functionality | No | the optional group display name, held in the group's room with the member number, and with a signed-in account (#488) |
 | Email Address | Yes | App Functionality | No | the account; crew members' emails |
 | Precise Location | Yes | App Functionality, Analytics | No | group positions and meeting points (linked: held with the display name); map-mistake report spots; map help and lift waits (anonymous counts) |
-| Other User Content | Yes | App Functionality, Analytics | No | meeting-point names (held with the setter's display name), map-mistake notes, "How was it?" answers |
+| Other User Content | Yes | App Functionality, Analytics | No | meeting-point names (held with the setter's display name), map-mistake notes, "How was it?" answers, the rider look and colour kept with a signed-in account (#488) |
+| Other Data Types | Yes | App Functionality | No | the settings that follow a signed-in account (#488): language, units, display and route choices, the map-help and lift-wait switches |
 | User ID | Yes | App Functionality | No | account id, App Store account token, the group member number |
 | Device ID | No | App Functionality | No | the random install id sent with map-mistake reports, hashed per mountain |
 | Purchase History | Yes | App Functionality | No | passes, dates, Apple and Google ids |
@@ -165,7 +167,9 @@ app's privacy manifest) says the same: change both together.
 
 **Google Play Data safety** uses the same facts: collected are Location → Precise location (App functionality, Analytics),
 Personal info → Name, Email address and User IDs, Financial info → Purchase history, App activity → Other user-generated
-content, Device or other IDs, and App info and performance → Crash logs (App functionality; the app error notes).
+content (also the rider look kept with an account), App activity → Other actions (the settings that follow a signed-in
+account, #488: language, units, display and route choices, data-sharing switches; App functionality, optional: only
+when signed in), Device or other IDs, and App info and performance → Crash logs (App functionality; the app error notes).
 Shared with third parties: none (a position shown to the group the skier chose to join
 is a transfer the user starts and expects, which Google does not count as sharing). Optional for the user: Name, Location
 (only with a group, a report or map help) and Other user-generated content. Crash logs are not optional (there is no

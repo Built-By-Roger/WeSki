@@ -15,6 +15,7 @@ import { CONFIDENCE, scoreProblems } from './confidence.js';
 import { addClientError, clientErrorsOn, NOTES_PER_NETWORK_PER_DAY, NEW_KINDS_PER_NETWORK_PER_DAY } from './clienterrors.js';
 import { loadMap } from './digest.js';
 import { inR2 } from './maps.js';
+import { cleanRecord } from '../src/settingsync.js';
 
 export const LIVE_BUILD_TTL_MS = 3600e3;
 export const LIVE_BUILD_RETRY_MS = 300e3;
@@ -71,6 +72,7 @@ export class Accounts extends DurableObject {
       CREATE TABLE IF NOT EXISTS revokes (hash TEXT PRIMARY KEY, account TEXT, expires INTEGER);
       CREATE TABLE IF NOT EXISTS google_unconfirmed (token TEXT PRIMARY KEY, plan TEXT, until INTEGER);
       CREATE TABLE IF NOT EXISTS made_groups (code TEXT PRIMARY KEY, account TEXT, at INTEGER);
+      CREATE TABLE IF NOT EXISTS settings (account TEXT PRIMARY KEY, at INTEGER, v TEXT);
     `);
     // each account's App Store token (a UUID the iPhone app attaches to purchases, so Apple's messages name the account)
     if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === 'apple_token')) this.sql.exec('ALTER TABLE accounts ADD COLUMN apple_token TEXT');
@@ -99,6 +101,35 @@ export class Accounts extends DurableObject {
     if (!id || !/^[0-9-]{10}$/.test(String(v))) return false;
     this.sql.exec('INSERT OR IGNORE INTO consents VALUES (?, ?, ?)', id, String(v), Date.now());
     return true;
+  }
+
+  /** The settings that follow the account (#488, src/settingsync.js): {settings: {at, v} or null}, or null when
+   *  signed out. */
+  async getSettings(session) {
+    const id = await this.accountFor(session);
+    if (!id) return null;
+    const row = this.one('SELECT at, v FROM settings WHERE account = ?', id);
+    let v = {};
+    try { v = JSON.parse(row?.v || '{}'); } catch { /* never stored that way */ }
+    return { settings: row ? { at: row.at, v } : null };
+  }
+
+  /** Keep the phone's record when it is newer than the account's (newest wins). Only known keys with valid values are
+   *  kept (`cleanRecord`), and at most SETTINGS_MAX_BYTES. {ok}, {newer: record} when the account's is newer,
+   *  {error} for a record that is not valid, or null when signed out. */
+  async putSettings(session, rec) {
+    const id = await this.accountFor(session);
+    if (!id) return null;
+    const clean = cleanRecord(rec);
+    if (!clean) return { error: 'invalid' };
+    const row = this.one('SELECT at, v FROM settings WHERE account = ?', id);
+    if (row && row.at > clean.at) {
+      let v = {};
+      try { v = JSON.parse(row.v); } catch { /* never stored that way */ }
+      return { newer: { at: row.at, v } };
+    }
+    this.sql.exec('INSERT INTO settings VALUES (?, ?, ?) ON CONFLICT (account) DO UPDATE SET at = excluded.at, v = excluded.v', id, clean.at, JSON.stringify(clean.v));
+    return { ok: true, at: clean.at };
   }
 
   /** The Worker's own daily counts for the usage alerts (worker/usage.js): add a batch, kept for 60 days. */
@@ -560,7 +591,7 @@ export class Accounts extends DurableObject {
     const id = await this.accountFor(session);
     if (!id) return false;
     const acc = this.one('SELECT email FROM accounts WHERE id = ?', id);
-    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM made_groups WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
+    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM made_groups WHERE account = ?', 'DELETE FROM settings WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
     this.sql.exec('DELETE FROM crew WHERE email = ?', acc.email);
     this.sql.exec('DELETE FROM logins WHERE email = ?', acc.email);
     return true;
