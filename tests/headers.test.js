@@ -2,7 +2,7 @@
 // sites cannot show the app in a frame.
 import { describe, it, expect, vi } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
-import { CSP, CSP_ENFORCED, SECURITY_HEADERS } from '../worker/headers.js';
+import { CSP, SECURITY_HEADERS } from '../worker/headers.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 // the built app is not needed: one stand-in page. Both ids: the raw one when the build's manifest is missing, the path when it exists.
@@ -39,7 +39,8 @@ function outsideAddresses(text) {
 
 describe('the policy', () => {
   it('forbids framing by other sites but lets the app frame its own pages (the legal viewer)', () => {
-    expect(CSP_ENFORCED).toContain("frame-ancestors 'self'");
+    expect(SECURITY_HEADERS['content-security-policy']).toBe(CSP);   // enforced, not only reported
+    expect(SECURITY_HEADERS).not.toHaveProperty('content-security-policy-report-only');
     expect(CSP).toContain("frame-ancestors 'self'");
     expect(CSP).toMatch(/frame-src 'self'/);
     expect(SECURITY_HEADERS['x-frame-options']).toBe('SAMEORIGIN');
@@ -94,8 +95,8 @@ describe('where the headers are sent', () => {
   it('the app shell served by the Worker carries them', async () => {
     const res = await call({}, '/');
     expect(res.status).toBe(200);
-    expect(res.headers.get('content-security-policy')).toContain("frame-ancestors 'self'");
-    expect(res.headers.get('content-security-policy-report-only')).toBe(CSP);
+    expect(res.headers.get('content-security-policy')).toBe(CSP);
+    expect(res.headers.has('content-security-policy-report-only')).toBe(false);
     expect(res.headers.get('strict-transport-security')).toBeTruthy();
     expect(res.headers.get('referrer-policy')).toBe('no-referrer');
   });

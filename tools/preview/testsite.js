@@ -44,13 +44,10 @@ export async function refuseSignIn(request, env) {
     { status: 403, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 }
 
-const { 'content-security-policy-report-only': _, ...LIVE_HEADERS } = SECURITY_HEADERS;
-
-/** The live site's security headers, with the full policy enforced instead of only reported (#323), so a blocked script or
- *  picture shows up here before a release. The policy names the live site's group addresses; this site's own is added here
- *  (older iPhone Safari does not count it as 'self'). */
+/** The live site's security headers (#323), so a blocked script or picture shows up here before a release. The policy
+ *  names the live site's group addresses; this site's own is added here (older iPhone Safari does not count it as 'self'). */
 export const testHeaders = (url) => ({
-  ...LIVE_HEADERS,
+  ...SECURITY_HEADERS,
   'content-security-policy': CSP.replace("connect-src 'self'", `$& ${url.origin.replace(/^http/, 'ws')}`),
 });
 
