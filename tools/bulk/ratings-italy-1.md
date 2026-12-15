@@ -15,3 +15,7 @@ can get easier; picture maps go through `ratings_finish.py`, which keeps the map
 | aprica | Aprica 2022 winter map (skimap 40346, SITA), letter badges and key | 2 harder (C del Palabione: blue to black, half-black badge; K: blue/red badge, red); Valscesa Est read red where the map has a ski route, kept; 1 unnamed segment hidden; map is from 2022 (newest with a key) |
 | bardonecchia | Bardonecchia 2025-27 map (skimap 47732), read from the image | 9 harder (Olimpica, Guglia Rossa, Seba, Bosco, Bretella, Selletta, Bucaneve, Genzianella: blue to red); Roccette read red where the map has a ski route, kept; 1 unnamed segment hidden |
 | bardonecchia-jafferau | same map | no change in ratings; Plateau left off the list (listing it hid its unnamed continuation and made it a dead end); 2 unnamed segments hidden |
+| paganella-sciistica-andalo-fai-della-pag | Paganella 2026-27 map (skimap 49884), its printed piste list | no change; Gaggia read blue (easier), kept; Campo Scuola Rolly Marchi left unrated (no line of its own) |
+| borovets | Borovets 2026 map (skimap 46754), names printed on the lines | no change; Cherveno zname, Fonfon (ski routes on our map) read black, Suhar read green: kept; 1 unnamed segment hidden |
+| pamporovo | Pamporovo - Mechi Chal map (skimap 29648, 2016 edition), numbered badges and name legend | 3 harder (Delyovo Dere: green to red, the harder of 10 and 10a; Snezhanka: blue to black); 1 unnamed segment hidden |
+| malyovitsa | Malyovitsa 2026 map (skimap 49097) | no change; Rajdavitsa 1 and 3 left unrated (map names neither) |

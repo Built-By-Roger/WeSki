@@ -1,0 +1,40 @@
+{
+ "source": "Borovets piste map 2026 (skimap.org 46754), read from the image",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Haramia": 1,
+  "Iglika": 1,
+  "Markudjik 1": 1,
+  "Markudjik 2A": 3,
+  "Markudjik 2B": 2,
+  "Markudjik 3": 2,
+  "Martinovi baraki 1": 1,
+  "Martinovi baraki 2": 2,
+  "Martinovi baraki 3": 2,
+  "Martinovi baraki 4": 3,
+  "Popangelov": 2,
+  "Rila": 0,
+  "Rotata": 0,
+  "Sitnyakovo 1": 1,
+  "Sitnyakovo 2": 2,
+  "Sitnyakovo 3": 2,
+  "Sitnyakovo Royal Residence Ski Way": 0,
+  "Yastrebetz 1": 2,
+  "Yastrebetz 3": 2
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Gondola Yastrebets",
+  "Iglika",
+  "Markudjik 0",
+  "Markudjik 1",
+  "Markudjik 2",
+  "Markudjik 3",
+  "Martinovi Baraki (Martinovi Baraki Express)",
+  "Rila",
+  "Rotata",
+  "Sitnyakovo 1",
+  "Sitnyakovo Express",
+  "Yastrebets Express"
+ ]
+}
