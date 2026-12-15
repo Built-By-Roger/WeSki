@@ -1,0 +1,20 @@
+{
+ "source": "Myoko Suginohara trail map 2026-27 (skimap.org map 49560), legend symbols read by hand (blue square = intermediate, stored red); Japanese scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Bunanoki Trail R": 0,
+  "Downhill Trail": 2,
+  "Dynamic Trail A": 2,
+  "Dynamic Trail B": 2,
+  "Family R Trail": 0,
+  "Giant Trail": 2,
+  "Panorama Trail Lower Section": 0,
+  "Panorama Trail Top Section": 0,
+  "Shakunage Trail": 2,
+  "Shianoki Trail": 2,
+  "Shirakaba Trail": 0,
+  "Super Giant Trail": 3,
+  "Super Mogul Trail": 3
+ },
+ "scheme": "colour"
+}

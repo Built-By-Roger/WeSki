@@ -18,6 +18,8 @@ that serve only private homes, backcountry lines, uphill routes. The resort's ow
         ("confirm_lifts": {name: note}). Moving carpets and short surface lifts in beginner areas are kept.
   never shown: OpenStreetMap says backcountry grooming, ski touring, private or no access; the official json
         lists it under "hide" {name: reason}.
+  keep  "keep_ways" {way id: why} in the official json shows an unnamed piece the rules would hide, when hiding it
+        cuts lifts off from each other (the connection tests fail).
 
 Hidden runs and lifts stay in resort.json with "hide": reason; the app leaves them off the map, out of search
 and out of directions. Every decision is printed, and --list prints the hidden ones in full.
@@ -180,6 +182,13 @@ for g in groups.values():
         else:
             t["hide"] = "unnamed piece, not on the resort's list, leads nowhere on it" if places else "unnamed piece, not on the resort's list, not joined to it"
             nhid += 1
+
+# "keep_ways" {way id: why} in the official json: an unnamed piece the rules above would hide but the network needs
+# (hiding it cuts lifts off from each other). Shown as a linking piece, like the kept groups above.
+for t in T:
+    w = str(t.get("osm"))
+    if w in {str(k) for k in O.get("keep_ways", {})} and str(t.get("hide", "")).startswith("unnamed piece") and not t["name"]:
+        t.pop("hide"); t["unl"] = 1; nhid -= 1; nkept += 1
 
 # 4. the owners' own choices in the Map Studio win over the rules above
 for f in T + L:

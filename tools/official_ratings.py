@@ -29,8 +29,8 @@ import datetime
 import json
 import os
 import re
-import unicodedata
 import sys
+import unicodedata
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,6 +39,14 @@ NAMES = ["green", "blue", "black", "double black"]
 COLOURS = ["green", "blue", "red", "black", "ski route"]
 # colour class -> difficulty level used by directions (matches build_data.py DIFF and build_zones.py EU_CLASS)
 COLOUR_LEVEL = [0, 0, 1, 2, 3]
+# Letters kept when names are compared: Latin plus Greek, Cyrillic, Japanese kana and kanji, Hangul and half-width
+# kana. With Latin only, every Japanese or Russian name came out empty and matched every other one (2026-12-15).
+NOT_LETTER = r"[^a-z0-9\u0370-\u03ff\u0400-\u04ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uff66-\uff9f]"
+
+
+def fold(name):
+    """Full-width letters and digits (Ａ, １) as plain ones, lower case."""
+    return unicodedata.normalize("NFKC", name or "").lower()
 
 
 def unnumbered(name):

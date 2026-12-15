@@ -1,0 +1,12 @@
+{
+ "source": "washigatake trail map (skimap.org), labels read by hand; Japanese scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "イーグルコース": 0,
+  "パノラマコース": 0,
+  "パラダイスコース": 3,
+  "マジカルコース": 2,
+  "林間コース": 2
+ },
+ "scheme": "colour"
+}
