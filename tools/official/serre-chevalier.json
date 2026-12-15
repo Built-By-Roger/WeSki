@@ -93,5 +93,8 @@
   "Échaillon": 2,
   "Éduits": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "keep_ways": {
+  "660180518": "unnamed piece the lift network needs (hiding it failed the connection tests)"
+ }
 }

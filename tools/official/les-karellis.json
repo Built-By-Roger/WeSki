@@ -29,5 +29,8 @@
   "Vé": 2,
   "lac": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "keep_ways": {
+  "136124200": "unnamed piece the lift network needs (hiding it failed the connection tests)"
+ }
 }

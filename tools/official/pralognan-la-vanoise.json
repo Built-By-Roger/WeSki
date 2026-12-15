@@ -29,5 +29,8 @@
   "Torches": 2,
   "Épena": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "keep_ways": {
+  "1550319770": "unnamed piece the lift network needs (hiding it failed the connection tests)"
+ }
 }
