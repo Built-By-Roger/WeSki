@@ -52,3 +52,9 @@ connections and cards pass) and are checked but NOT live. To make them live: `no
 | stryn-vinterski | not read | HELD, no change: our map has almost no run names (15, none named), so a resort list cannot be matched by name; needs a position match against the resort's map first |
 | volda-skisenter | not read | HELD, no change: our map has almost no run names (9, none named), so a resort list cannot be matched by name; needs a position match against the resort's map first |
 | paljakan-matkailu-ja-hiihtokeskus | not read | HELD, no change: our map has almost no run names (9 pieces, 1 named), so a resort list cannot be matched by name; needs a position match against the resort's map first |
+
+## Central-1 (named-trail counts checked on the pulled maps first; maps with fewer than 7 named trails are held for that reason)
+
+| Mountain | Source | Result |
+| --- | --- | --- |
+| bukowina | bialkatatrzanska.pl (Kotelnica Białczańska) and skimap.org 1867, 1869 | HELD, no change: no run list with difficulty could be read (the site loads its run table from a private feed, not used); our names are codes (12C, 16A, ...). Bukovina Resort, Jurgów and Jaworki not checked |
