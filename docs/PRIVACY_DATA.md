@@ -229,6 +229,31 @@ are deleted from the phone's `weski-map` cache at the next start-up with a serve
 deleted for lack of a pass: earlier days are only shown locked (`historyView` in `src/passrules.js`).
 `public/legal/privacy.html` ("What stays only on your phone") says the same.
 
+## Phone backups (#323, owner 2026-12-15)
+
+In the iPhone and Android apps the phone's own backup and a move to a new phone keep the app's data, so saved ski days,
+the rider look, settings and kept maps come back; the sign-in does not. We never see these backups: they are the
+skier's own (iCloud; their Google account), so the store answers do not count them as data we collect.
+- **Backed up:** everything the app keeps in its web view (saved days and their tracks in IndexedDB, settings in
+  localStorage, downloaded maps). That includes `weski:me`, the last answer about the account (email and pass), shown
+  only until the server answers again: without the sign-in it then says "signed out".
+- **Not backed up, not moved:** the sign-in, a cookie. Android: the WebView's cookie files
+  (`app_webview/Default/Cookies`, older WebViews `app_webview/Cookies`) are excluded from cloud backup and from
+  device-to-device transfer (`dataExtractionRules`, and `fullBackupContent` for Android 11 and older). iPhone: the app
+  marks its `Library/Cookies` folder "not backed up" at every start (`ios-beta/configure.py`). Not tried on a real phone:
+  in particular, whether the iPhone's direct phone-to-phone transfer (Quick Start) honours the mark as iCloud does.
+- Android cloud backup holds 25 MB per app: with large downloaded maps the phone may skip the cloud backup of the app
+  altogether (Android's rule); a device-to-device transfer has no such limit.
+- After a restore: sign in again with the email code; the pass is the account's. The old phone's sign-in stays valid
+  until it signs out or "Sign out everywhere".
+
+## Security policy reports (#323)
+
+Browsers report what the app's Content-Security-Policy blocked to `POST /api/csp-report` (`worker/cspreports.js`). Kept:
+the directive and the blocked address cut to its scheme and host (or `inline`, `eval`, `data`, `blob`), as a count per
+day, 30 days. Thrown away: the page and its address, the referrer, script samples, and anything about the sender. The
+daily network key only feeds the rate limit (the `limits` table, a day). Listed in the daily email.
+
 ## Accounts and payments
 
 See `docs/PAID_TIER.md`. Email, hashed session keys, first 80 characters of the browser name per signed-in phone,
