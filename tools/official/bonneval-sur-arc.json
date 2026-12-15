@@ -1,0 +1,43 @@
+{
+ "source": "resort's own piste list (Lumiplan interactive map, public.lumiplay.link map bonneval-sur-arc), 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Accenteur": 1,
+  "Aigle": 3,
+  "Aiglon": 2,
+  "Alouette": 0,
+  "Bartavelle": 1,
+  "Bergeronnette": 1,
+  "Bouvreuil": 0,
+  "Chardonneret": 1,
+  "Choucas": 2,
+  "Chouette": 1,
+  "Circaète": 1,
+  "Coq": 1,
+  "Corneille": 0,
+  "Faucon": 2,
+  "Gypaète": 3,
+  "Mésange": 0,
+  "Niverolle": 2,
+  "Perdrix": 0,
+  "Polo Boniface": 1,
+  "Poussin": 0,
+  "Tichodrome": 3,
+  "Troglodyte": 1,
+  "Tétras-Lyre": 2,
+  "Épervier": 2
+ },
+ "scheme": "colour",
+ "lifts": [
+  "3000",
+  "Andagne",
+  "Barme",
+  "Chalençon",
+  "Lac 1",
+  "Lac 2",
+  "Moulinet",
+  "Pierre Fendue",
+  "Pré du Vas",
+  "Vallonnet"
+ ]
+}

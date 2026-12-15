@@ -1,0 +1,19 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "4": 1,
+  "Cornisa": 2,
+  "Cóndor": 2,
+  "Del Sargento": 2,
+  "Embudo": 2,
+  "Estadio": 2,
+  "Isaias": 2,
+  "Los Lagos": 3,
+  "Principal": 2,
+  "Pudú": 2,
+  "Silita": 2,
+  "Tren Fantasma": 2
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,25 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Champira": 2,
+  "Chemin de L'Alp": 1,
+  "Combe du Loup": 3,
+  "Crête": 2,
+  "Essart": 1,
+  "La Crête direct": 2,
+  "Le Bouisset": 3,
+  "Le Château d'eau": 0,
+  "Le Goîtreux": 1,
+  "Le Trappeur": 0,
+  "Les Ajourdines": 2,
+  "Les Anémones": 1,
+  "Les Clots": 1,
+  "Les Gentianes": 1,
+  "Les Mélèzes": 1,
+  "Mur de la Ruine": 1,
+  "Mur du Château d'eau": 1,
+  "Stade": 2
+ },
+ "scheme": "colour"
+}

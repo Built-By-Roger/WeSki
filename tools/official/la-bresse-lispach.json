@@ -1,0 +1,14 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Lac": 0,
+  "Lispach": 2,
+  "Mairiron": 1,
+  "Noire": 3,
+  "Promenade": 1,
+  "Saichy": 1,
+  "Traversée": 0
+ },
+ "scheme": "colour"
+}

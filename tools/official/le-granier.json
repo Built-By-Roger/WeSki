@@ -1,0 +1,12 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Baby": 1,
+  "Belette": 1,
+  "Ecureuil": 1,
+  "Marmotte": 1,
+  "Renard": 2
+ },
+ "scheme": "colour"
+}
