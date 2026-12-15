@@ -1,0 +1,20 @@
+{
+ "source": "Tromsø Alpinpark's own status list (tromsoalpinpark.no/en/status), 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Bamseløypa": 1,
+  "Lunheimløypa": 3,
+  "Slalåmløypa": 2,
+  "Trekanten": 0,
+  "Turløypa": 1,
+  "Utforløypa": 3
+ },
+ "scheme": "colour",
+ "not_runs": {
+  "Terrengparken": "park, sledding or play area",
+  "Skileik området": "park, sledding or play area",
+  "Akebakken": "park, sledding or play area",
+  "Paipen": "park, sledding or play area",
+  "Skicrossløypa": "park, sledding or play area"
+ }
+}

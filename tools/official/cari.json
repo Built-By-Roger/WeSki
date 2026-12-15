@@ -1,0 +1,17 @@
+{
+ "source": "Carì interactive map data (winter.intermaps.com/cari/data): piste name and colour",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Betulin": 3,
+  "Bosco": 2,
+  "Brüsada": 3,
+  "Canalone": 1,
+  "Collegamento": 1,
+  "Lago": 3,
+  "Pista Eva": 3,
+  "Pista FIS": 3,
+  "Stabbio": 1,
+  "Valletta": 2
+ },
+ "scheme": "colour"
+}

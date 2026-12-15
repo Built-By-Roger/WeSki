@@ -1,0 +1,19 @@
+{
+ "source": "Grächen piste report on infosnow.ch (xid=52, 2026-12-15): piste number, name and colour icon; runs placed with the Intermaps piste paths (winter.intermaps.com/graechen) and the 2026/27 panorama, and named in the config",
+ "fetched": "2026-12-15",
+ "runs": {
+  "1 Seetalhorn-Stafel": 2,
+  "11 Härdera": 1,
+  "12 Furggen-Stafel": 2,
+  "17 Seetalhorn-Durlochhorn-Plattja": 2,
+  "2 Stafel-Hannigalp": 2,
+  "3 Hannigalp-Grächen": 2,
+  "4 Hannigalp-Paradiesli": 2,
+  "5 Paradiesli-Bärgji": 4,
+  "6 Paradiesli": 1,
+  "7 kl. Furggen - Waldtola": 2,
+  "9 Furggen-Hannigalp": 2,
+  "Family Funslope": 1
+ },
+ "scheme": "colour"
+}

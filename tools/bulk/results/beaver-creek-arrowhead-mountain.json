@@ -4,10 +4,10 @@
   300,
   300
  ],
- "auto_joins": 11,
+ "auto_joins": 12,
  "rule_joins": [],
  "stuck_lift_ends": [],
- "climbing_runs": 2,
+ "climbing_runs": 0,
  "raised": 0,
  "official": [
   150,
@@ -16,12 +16,12 @@
  ],
  "terrain_res": 1,
  "terrain_shares": {
-  "1m": 100.0
+  "1m": 100
  },
  "notes": [],
  "failed": null,
- "built": "2026-12-14",
+ "built": "2026-12-15",
  "first_build_seconds": 150,
  "rebuild_seconds": 55,
- "seconds": 49
+ "seconds": 48
 }

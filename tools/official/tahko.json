@@ -1,0 +1,40 @@
+{
+ "source": "Tahko's own slope feed behind its interactive piste map (panoraama.com/tahko, number, name, colour), 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Auringonlasku": 1,
+  "Hallelujah": 3,
+  "Hevonkorpi": 2,
+  "Hornantuutti": 2,
+  "Hukkaputki": 2,
+  "Iso Tahko": 2,
+  "Itäväylä": 1,
+  "Jehun Jyrkkä": 3,
+  "Liukuri": 1,
+  "Lumilaakso": 1,
+  "Lännen Helppo": 1,
+  "Lännen Kuja": 1,
+  "Lännen Lyhyt": 1,
+  "Lännen Löysä": 1,
+  "Lännen Nopein": 1,
+  "Lännen Sirkus": 2,
+  "Länsiväylä": 1,
+  "Mini Mountain": 1,
+  "Panorama": 3,
+  "Pitkä Tahko": 3,
+  "Pollenpotku": 3,
+  "Syöksyrinne": 3,
+  "Tahko Special": 3,
+  "Tahko World Cup": 3,
+  "Taivaskanava": 2,
+  "Turistirinne": 1,
+  "Vauhtirinne": 3,
+  "Villilänsi": 1
+ },
+ "scheme": "colour",
+ "not_runs": {
+  "Tahko Fun Line": "park or unrated (5)",
+  "Tahko Freestyle Park": "park or unrated (15)",
+  "Tahko Kids Slopestyle": "park or unrated (25)"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "source": "Rothwald piste map (rothwald.ch/infos/rothwald_karte.jpg) with its colour legend, read by hand; runs placed by position and named in the config",
+ "fetched": "2026-12-15",
+ "runs": {
+  "1 Bärenfalle, Rosstola, Wasen, Rothwald": 1,
+  "1 Chastelegga": 2,
+  "1 Jochtwald": 3,
+  "2 Distelmatte": 2,
+  "2 Wässerbodu": 1,
+  "3 Lägni": 1,
+  "3 Seepiste": 2,
+  "Wasenalpstrasse": 1
+ },
+ "scheme": "colour"
+}

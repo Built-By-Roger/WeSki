@@ -229,5 +229,8 @@
  "lifts_source": "Vail 2026-27 trail maps, Front Side, Back Bowls and Blue Sky Basin (skimap.org maps 46353, 46354, 46355, the resort's PDFs), lift labels read by hand; the small numbered kids' lifts and carpets (15, 18, 25, 27, 28, 29, 35) carry no name on the maps and are left out",
  "lifts_explained": {
   "Gopher Hill Lift": "on the resort's 2026-27 map; OpenStreetMap still has the old Gopher Hill chair (way 191547029) but tags it abandoned, so the build leaves it out. Check whether it runs again (or was replaced) before forcing it back with keep_ways"
+ },
+ "hide": {
+  "BC": "two lines added to OpenStreetMap on 2026-12-12 between Hunky Dory and Meadows, named 'BC' and tagged blue; not on the resort's 2026-27 trail maps (2026-12-15 hand check)"
  }
 }

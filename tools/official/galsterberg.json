@@ -1,0 +1,15 @@
+{
+ "source": "Schladming-Dachstein interactive map data (winter.intermaps.com/schladming_dachstein/data, embedded by galsterberg.at), Galsterberg slopes: name and difficulty, checked against the resort's panorama",
+ "fetched": "2026-12-15",
+ "runs": {
+  "FIS-Vorderkar-Abfahrt": 3,
+  "Häuslrücken": 2,
+  "Maresihang": 2,
+  "Talabfahrt": 2,
+  "Talabfahrt (Mauthang)": 2,
+  "Talabfahrt unten": 1,
+  "Tellerlift": 2,
+  "Vorderkar": 2
+ },
+ "scheme": "colour"
+}

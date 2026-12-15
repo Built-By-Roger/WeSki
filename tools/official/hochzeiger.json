@@ -1,0 +1,23 @@
+{
+ "source": "Hochzeiger interactive map data (winter.intermaps.com/hochzeiger/data): piste number, name and difficulty, ski routes",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Benni Raich Abfahrt": 3,
+  "FIS Abfahrt": 2,
+  "Familienabfahrt": 1,
+  "Kalbenalm-Abfahrt": 2,
+  "Kanonenrohr": 3,
+  "Niederjöchl Abfahrt": 2,
+  "Panorama-Abfahrt": 2,
+  "Rotmoos Abfahrt": 3,
+  "Sechszeiger-Abfahrt": 2,
+  "Skiroute A": 4,
+  "Skiroute B": 4,
+  "Skiroute C": 4,
+  "Talabfahrt": 2,
+  "Zirben-Abfahrt": 2,
+  "Zirbenfall-Abfahrt": 3,
+  "Zollberg Abfahrt": 2
+ },
+ "scheme": "colour"
+}

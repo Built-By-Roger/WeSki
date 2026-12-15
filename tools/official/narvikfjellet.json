@@ -1,0 +1,28 @@
+{
+ "source": "Narvikfjellet's piste map with its printed slope list (reintzmap, skimap.org 38258, 2025), 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Bybakken": 2,
+  "Dronningløypa": 1,
+  "Dálvicrossen": 2,
+  "Familiebakken": 1,
+  "Fjellveien": 0,
+  "Holstkleiva": 3,
+  "Jibbeløypa": 2,
+  "Krysningssporet": 1,
+  "Linkenløypa": 2,
+  "Lofoten Loop": 4,
+  "Lofotveggen": 2,
+  "Luohkás": 0,
+  "Lyngen Flow": 4,
+  "Mikkelbakken": 0,
+  "Panoramaløypa": 0,
+  "Senja Drop": 2,
+  "Snaua": 1,
+  "Solbuen": 4,
+  "Svartisrenna": 4,
+  "Teknikern": 4,
+  "Utforløypa": 2
+ },
+ "scheme": "colour"
+}

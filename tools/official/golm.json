@@ -1,0 +1,12 @@
+{
+ "source": "Golm interactive map data (winter.intermaps.com/golm/data): piste number, name and difficulty, ski routes",
+ "fetched": "2026-12-15",
+ "runs": {
+  "02 Matschwitz-Latschau": 1,
+  "Diaboloabfahrt": 3,
+  "Latschau-Vandans": 2,
+  "Skiroute 21": 4,
+  "Skiroute 23 - Latschau-Tschagguns": 4
+ },
+ "scheme": "colour"
+}

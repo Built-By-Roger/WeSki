@@ -1,0 +1,24 @@
+{
+ "source": "Région d'Evolène piste report on infosnow.ch (infosnow.ch/~apgmontagne/?id=63&tab=map-wi&lang=fr): piste name and colour icon (13 blue, 14 red, 15 black, 16 itinerary = ski route)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Bleue de La Remointze": 1,
+  "Chemin des Marmottes": 1,
+  "Combe de la Bleue": 1,
+  "Fontanesse 1": 1,
+  "Fontanesses 1": 1,
+  "Fontanesses 2": 1,
+  "Fontanesses 3": 1,
+  "Guitza": 4,
+  "La Cassorte": 4,
+  "Les Chottes": 4,
+  "Mont-Dolin": 4,
+  "Noire du Col": 3,
+  "Piste des Hôtels": 1,
+  "Pra-Gra": 4,
+  "Rouge de La Remointze": 2,
+  "Rouge à René": 2,
+  "Torrent": 1
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,9 @@
+{
+ "source": "Visperterminen piste report on infosnow.ch (infosnow.ch/~apgmontagne/?type=ajax&tab=web-js&xid=229&saison=1, 2026-12-15): number, name and colour icon; runs placed with the resort's piste map (heidadorf.ch Pistenplan)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Giwstrasse": 2,
+  "Mettilmatte": 2
+ },
+ "scheme": "colour"
+}

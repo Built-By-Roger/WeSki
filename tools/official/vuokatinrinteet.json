@@ -1,0 +1,34 @@
+{
+ "source": "Vuokatinrinteet's own piste map PDF (vuokatti.fi rinnekartta.pdf, numbered slope list), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Alakatti": 2,
+  "Caravankatti": 1,
+  "Funline": 2,
+  "Himskatti": 2,
+  "Hupikukkula": 1,
+  "Länsirinteet": 1,
+  "Olympiakatti": 2,
+  "Perskatti": 1,
+  "Pirskatti": 2,
+  "Yläkatti": 2
+ },
+ "scheme": "colour",
+ "not_runs": {
+  "Freestyle Park": "terrain park (drawn black on the map)",
+  "Maxin Lumimaailma": "children's snow area (badges blue)",
+  "Kids Slope Style": "kids' terrain park (badge red)"
+ },
+ "lifts": [
+  "1 (chair lift)",
+  "10 (button lift)",
+  "2 (T-bar)",
+  "3 (chair lift)",
+  "4 (T-bar)",
+  "5 (T-bar)",
+  "6 (button lift)",
+  "7 (carpet lift)",
+  "8 (carpet lift)",
+  "9 (ski carousel)"
+ ]
+}

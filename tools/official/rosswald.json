@@ -1,0 +1,12 @@
+{
+ "source": "Rosswald piste report on infosnow.ch (infosnow.ch/~apgmontagne/?id=224&tab=map-wi): piste number, name and colour icon",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Freeride": 4,
+  "Kläna": 3,
+  "Stafel": 3,
+  "Talabfahrt": 4,
+  "Winterpiste": 2
+ },
+ "scheme": "colour"
+}

@@ -42,7 +42,8 @@ def load(osm):
         if t.get("public_transport") in ("platform", "station") or t.get("railway") == "platform" or t.get("building"):
             continue  # a station or platform drawn as a line or a building
         if t.get("piste:type") == "downhill" or (t.get("aerialway") and t["aerialway"] not in SKIP_LIFTS):
-            feats.append({"id": int(wid), "lift": "aerialway" in t, "pts": pts, "name": t.get("name") or t.get("piste:name")})
+            feats.append({"id": int(wid), "lift": "aerialway" in t, "pts": pts, "name": t.get("name") or t.get("piste:name"),
+                          "off_season": "aerialway" in t and (t.get("seasonal:winter") == "no" or t.get("aerialway") == "construction")})
     # named resort outlines: closed ways, and the outer rings of multipolygon relations
     areas = []
     for wid, t in tags_of.items():

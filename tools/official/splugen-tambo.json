@@ -1,0 +1,22 @@
+{
+ "source": "Splügen-Tambo lift and piste status page (spluegen.ch/bergbahnen/status): piste number, name and difficulty (leicht blue, mittel red, schwer black)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Alpetli": 2,
+  "Blachtaboda": 3,
+  "Bodmenstafel": 2,
+  "Bodmenstafel - Tal": 1,
+  "Funpiste": 3,
+  "Hüscherabach": 2,
+  "Kanonenrohr-Traverse": 1,
+  "Lattenstafel": 2,
+  "Sesselpiste": 1,
+  "Talpiste": 1,
+  "Tamboalp": 1,
+  "Tanatz": 1,
+  "Tanatz - Bodmenstafel": 2,
+  "Tanatz-Traverse": 1,
+  "Tröglipiste": 3
+ },
+ "scheme": "colour"
+}
