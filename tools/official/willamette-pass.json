@@ -1,0 +1,34 @@
+{
+ "source": "Willamette Pass trail map (skimap.org map 34863, the resort's own map)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Amber's Way": 1,
+  "By George": 1,
+  "Chaser": 0,
+  "Duck Soup": 0,
+  "Eagle's Flight": 2,
+  "Good Time Charlie": 2,
+  "High Lead": 2,
+  "Kaleidoscope": 1,
+  "Peakaboo": 0,
+  "Perserverance": 1,
+  "Rosary Run": 1,
+  "Rough Cut": 1,
+  "Sally's Way": 0,
+  "Sleepy Hollow": 0,
+  "Southbound": 1,
+  "Success": 2,
+  "Swoosh": 1,
+  "Timburr": 2,
+  "Timburr Glades": 1,
+  "West Rough Cut": 1
+ },
+ "blue_black": [],
+ "lifts": [
+  "Eagle Peak Accelerator",
+  "Magic Carpet",
+  "Midway",
+  "Sleepy Hollow",
+  "Twilight"
+ ]
+}

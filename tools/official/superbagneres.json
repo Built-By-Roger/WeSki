@@ -1,0 +1,31 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Balade du Lac": 1,
+  "Bois des Coqs": 3,
+  "Cabane": 1,
+  "Campistrous": 2,
+  "Chemin des Biches": 1,
+  "Esquiros": 3,
+  "Estives": 0,
+  "Faucon": 0,
+  "Gouron": 3,
+  "Hount Estrete": 2,
+  "Hount-Estrete": 2,
+  "La Record": 2,
+  "Lac": 1,
+  "Loutres": 0,
+  "Piste à Doudou": 1,
+  "Renards": 1,
+  "Sarnailles": 1,
+  "Sarrats": 3,
+  "Talweg": 2,
+  "Traversée des Marmottes": 1,
+  "Tremplin": 1,
+  "Téchous": 1,
+  "Tétras": 3,
+  "Violettes": 3
+ },
+ "scheme": "colour"
+}

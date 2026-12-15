@@ -1,0 +1,51 @@
+{
+ "source": "Snowy Range trail map (skimap.org, the resort's own map)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Arapahoe": 1,
+  "Autobahn": 0,
+  "Blackfoot": 0,
+  "Calamity Jane": 1,
+  "Centennial": 0,
+  "Cheyenne": 1,
+  "Crazy Horse": 2,
+  "Dakota": 2,
+  "Geronimo": 2,
+  "Great Escape": 1,
+  "Gun Barrel": 2,
+  "Gunslinger": 1,
+  "Laramie": 2,
+  "Little Buckaroo": 0,
+  "Lower Drifter": 0,
+  "Middle Drifter": 1,
+  "Odin": 1,
+  "Ogallala": 1,
+  "Old 30 Meter": 1,
+  "Opal": 1,
+  "Overland": 2,
+  "Pioneer": 0,
+  "Rattler": 2,
+  "Rawhide": 1,
+  "Round Up": 0,
+  "Rustler": 2,
+  "Seminole": 1,
+  "Shoshoni": 1,
+  "Sundance": 1,
+  "The Chute": 2,
+  "The Crow's Nest": 1,
+  "Upper Drifter": 0,
+  "Virginian": 1,
+  "Warpath": 0
+ },
+ "blue_black": [],
+ "not_runs": {
+  "Medicine Bow Terrain Park": "terrain park"
+ },
+ "lifts": [
+  "Chute Lift",
+  "Pioneer Lift",
+  "Sundance Lift",
+  "The Colt",
+  "Virginian Lift"
+ ]
+}

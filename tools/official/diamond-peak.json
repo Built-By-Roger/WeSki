@@ -1,0 +1,42 @@
+{
+ "source": "Diamond Peak trail map (skimap.org, the resort's own map)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Battleborn": 2,
+  "Chute": 2,
+  "Corkshrew": 2,
+  "Crystal Ridge": 1,
+  "Diamondback": 2,
+  "Dusty's": 1,
+  "F.I.S.": 2,
+  "Freeway": 0,
+  "G. S.": 2,
+  "Lakeview": 1,
+  "Lightning": 2,
+  "Lodgepole": 0,
+  "Lower Show Off": 1,
+  "Luggi's": 2,
+  "O. God": 2,
+  "Penguin": 1,
+  "Popular": 1,
+  "Powder": 2,
+  "Ridge Run": 1,
+  "School Yard": 0,
+  "Slalom Glade": 2,
+  "Spillway": 1,
+  "Sunnyside": 1,
+  "The Great Flume": 1,
+  "Thunder": 2,
+  "Upper Show Off": 2,
+  "Wiggle": 1
+ },
+ "blue_black": [],
+ "lifts": [
+  "Crystal Express High Speed Quad",
+  "Lakeview Quad",
+  "Lodgepole Quad",
+  "Red Fox",
+  "Ridge",
+  "School House"
+ ]
+}

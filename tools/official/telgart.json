@@ -1,0 +1,16 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "7": 1,
+  "Brusnicová": 2,
+  "Detská školka": 1,
+  "Javorinka": 1,
+  "K priepasti": 2,
+  "Kozovec": 1,
+  "Stodolisko": 1,
+  "Tresník": 3,
+  "Čeršla": 2
+ },
+ "scheme": "colour"
+}

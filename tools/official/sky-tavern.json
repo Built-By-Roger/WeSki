@@ -1,0 +1,34 @@
+{
+ "source": "Sky Tavern trail map (skimap.org, the resort's own map)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "10G": 1,
+  "Blackrock": 1,
+  "CB's": 2,
+  "Cascade": 1,
+  "Codding": 2,
+  "Herz Trail": 0,
+  "Hot Shot": 2,
+  "Keston": 1,
+  "Race Hill": 2,
+  "Rubicon": 0,
+  "SRT": 0,
+  "Saddle Road": 0,
+  "Schoolyard": 0,
+  "Sugar Pine": 1,
+  "Sunrise": 1,
+  "Washoe": 2,
+  "Why Not": 2
+ },
+ "blue_black": [],
+ "not_runs": {
+  "Beck's": "terrain park",
+  "High Rock Canyon": "terrain park"
+ },
+ "lifts": [
+  "America",
+  "Rocco",
+  "Sky Ridge",
+  "Webster"
+ ]
+}

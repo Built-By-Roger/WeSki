@@ -1,0 +1,32 @@
+{
+ "source": "Bluewood trail map (skimap.org map 40831, the resort's own map)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Baby Face": 1,
+  "Baby Sweet": 1,
+  "Country Road": 0,
+  "Daytona": 1,
+  "Ego": 2,
+  "Hogback": 2,
+  "Huck Finn": 2,
+  "Huckleberry": 1,
+  "Jackhammer": 2,
+  "Nickel Bowl": 0,
+  "Nickel Ridge": 0,
+  "Prime Time": 2,
+  "Scorpio": 2,
+  "Skyline": 2,
+  "Slalom": 1,
+  "Tamarack": 1,
+  "Tamarack Trail": 1,
+  "Two Cannon": 1,
+  "Wallas Wallas Sweets": 1,
+  "Waterworks": 0
+ },
+ "blue_black": [],
+ "lifts": [
+  "Easy Rider Platterpull",
+  "Skyline Express Triple Chair",
+  "Triple Nickel Triple Chair"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "B1 Ośla Łączka": 1,
+  "B2 Prawa": 1,
+  "D1 Lewa": 1,
+  "D3 Lewa": 1,
+  "D3 Prawa": 1,
+  "G1 Lewa": 2,
+  "G1 Prawa": 2,
+  "G3 Prawa": 2,
+  "G4 Prawa": 2,
+  "N3 Lewa": 1,
+  "N4 Prawa": 1,
+  "W3 Lewa": 1,
+  "W3 Prawa": 1,
+  "W4 Lewa": 1,
+  "W4 Prawa": 1,
+  "W5 Lewa": 2,
+  "W5 Prawa": 2,
+  "W6 Lewa": 2,
+  "W6 Prawa": 2
+ },
+ "scheme": "colour"
+}

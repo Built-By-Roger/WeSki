@@ -1,0 +1,30 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Bratthenget": 3,
+  "Breivelia": 2,
+  "Bukkencrossen": 2,
+  "Dyreparkløypa": 0,
+  "Familiecrossen": 1,
+  "Fjellrypa": 0,
+  "Gardsvegen": 1,
+  "Hovdelia": 0,
+  "Kalvedansen": 1,
+  "Kvennebekkløypa": 2,
+  "Lilletussen": 0,
+  "Lislenos": 2,
+  "Mor Åse": 2,
+  "Myrsnipa": 0,
+  "Nosløypa": 2,
+  "Nåløyet": 3,
+  "Setesdølen": 2,
+  "Simlene": 0,
+  "Traversen": 2,
+  "Tussebakken": 0,
+  "Vestbakken": 2,
+  "Vesthenget": 3,
+  "Ytre Simlene": 0
+ },
+ "scheme": "colour"
+}

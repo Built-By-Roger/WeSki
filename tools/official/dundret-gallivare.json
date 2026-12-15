@@ -1,0 +1,13 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Fjällbranten": 3,
+  "Främjarbacken": 2,
+  "Liikavaarabacken": 0,
+  "Soldalssvängen": 1,
+  "Stugbacken": 1,
+  "Störtloppsbacken": 3
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,13 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Hackspetten": 1,
+  "Huggormen": 3,
+  "Mats Olsson Backen": 2,
+  "Trollia": 0,
+  "Vita Älgen": 1,
+  "Älgstråket": 0
+ },
+ "scheme": "colour"
+}
