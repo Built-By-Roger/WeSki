@@ -97,7 +97,7 @@ body.framed .blk::before { display: none; }
 .kick { margin: 0 0 10px; font-size: 15px; font-weight: 800; letter-spacing: 3px; color: #3ee6c4; text-shadow: 0 2px 10px rgba(0,0,0,.7); animation: up .5s ease both; }
 .sub { margin: 16px 0 0; font-size: 21px; font-weight: 800; line-height: 1.3; color: #eef5fb; text-shadow: 0 2px 12px rgba(0,0,0,.8); animation: up .6s ease .45s both; }
 .sub.big { font-size: 26px; }
-.num { font-size: 132px; line-height: 1; color: #fff; }
+.num, .kick + h2.num { font-size: 132px; line-height: 1; color: #fff; }
 .lower { position: absolute; left: 26px; bottom: 245px; display: flex; gap: 12px; align-items: stretch; animation: slide .6s cubic-bezier(.2,.7,.2,1) both; }
 .lower i { width: 6px; border-radius: 3px; background: #3ee6c4; box-shadow: 0 0 14px #3ee6c4aa; }
 .lower b { display: block; font: 400 38px/1.05 'Bowlby One', sans-serif; text-shadow: 0 3px 0 rgba(2,12,24,.9), 0 5px 14px rgba(0,0,0,.6); }

@@ -34,7 +34,7 @@ const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); if (i < 0) return d; const v = args[i + 1]; args.splice(i, 2); return v; };
 const ORIGIN = process.env.SHOTS_ORIGIN || 'http://127.0.0.1:5311', GROUPS = process.env.SHOTS_GROUPS || 'http://127.0.0.1:8787';
 const LIVE = process.env.SHOTS_LIVE || 'https://skiwithme.cjmcg10.workers.dev';
-const FILL = args.includes('--fill'), CHROME = opt('--chrome', ''), SECS = +opt('--secs', '0'), SPEED = +opt('--speed', '1');
+const FILL = args.includes('--fill'), STEPS = +opt('--steps', '0'), CHROME = opt('--chrome', ''), SECS = +opt('--secs', '0'), SPEED = +opt('--speed', '1');
 const [ID, SHOT] = args.filter((a) => !a.startsWith('--'));
 const OUT = opt('--out', `design/store/.crew/${ID}-${SHOT}`);
 export const FPS = 30, W = 540, H = 960, SCALE = 2;
@@ -94,6 +94,19 @@ const SPOTS = {
     level: { from: 'K-1 Express Gondola (top)', to: 'K-1 Lodge' },
     warn: { from: 'Snowdon Six (top)', to: 'Cooper Lodge' },
   },
+  'jay-peak': {
+    alex: { poi: 'Tramside Base Lodge', dx: 25, dy: -20 },
+    lodge: 'Tramside Base Lodge',
+    lift: 'Flyer Express Quad',
+    friends: { maya: ['lift', 'Flyer Express Quad', 0.25], sam: ['trail', 'Interstate', 0.45], jo: ['lift', 'Bonaventure Quad', 0.3] },
+    // two pairs split: Maya and Sam on the tram, Jo on the Flyer, Alex at the base
+    groupFriends: { maya: ['lift', 'Aerial Tram', 0.4], sam: ['lift', 'Aerial Tram', 0.38], jo: ['lift', 'Flyer Express Quad', 0.45] },
+    meetAt: ['trail', 'Interstate', 1],
+    meetFriends: { maya: ['trail', 'Harmony Lane', 0.35], sam: ['trail', 'Full Moon', 0.3], jo: ['trail', 'Quarter Moon', 0.3] },
+    // the follow camera: Maya skis from the top of the Flyer down the app's blue route; Sam and Jo ski the same way
+    follow: { from: ['lift', 'Flyer Express Quad', 1] },
+    day: ['Flyer Express Quad', 'Bonaventure Quad', 'Flyer Express Quad', 'Aerial Tram', 'Flyer Express Quad', 'Jet Triple Chair'],
+  },
 };
 const S = SPOTS[ID] || {};
 const LIFT = opt('--lift', '') || S.lift || [...M.resort.lifts].filter((l) => !l.hide).sort((a, b) => b.len - a.len)[0].name;
@@ -131,7 +144,7 @@ async function phone({ hm = '11:20', store = {}, url = `/?skip=${ID}`, back = 0 
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date());
   const off = new Date(`${today}T12:00:00Z`).toLocaleString('en-US', { timeZone: tz, timeZoneName: 'shortOffset' }).match(/GMT([+-]?)(\d*)(?::(\d+))?/);
   const offs = off[2] ? `${off[1]}${off[2].padStart(2, '0')}:${off[3] || '00'}` : '+00:00';
-  await page.clock.install({ time: new Date(new Date(`${today}T${hm}:00${offs}`).getTime() - back * 1000) });
+  await page.clock.install({ time: hm === 'now' ? new Date(Date.now() - back * 1000) : new Date(new Date(`${today}T${hm}:00${offs}`).getTime() - back * 1000) });
   await page.route('**/api/weather**', live);
   await page.route('**/api/radar**', live);
   await page.route('**/api/elevation**', live);
@@ -322,7 +335,7 @@ const SHOTS = {
     }
     const N = Math.round((SECS || 5) * FPS), taps = opt('--taps', '').split(',').filter(Boolean).map((x) => { const [t, ...q] = x.split(':'); return [Math.round(+t * FPS), q.join(':')]; });
     const px = +opt('--scroll', '0'), s0 = +opt('--scroll-at', '1') * FPS, s1 = +opt('--scroll-for', '2') * FPS;
-    const scroller = opt('--scroller', '');
+    const scroller = opt('--scroller', ''), hx = +opt('--hscroll', '0');
     await record(c, N, async (f) => {
       if (S.alex && f % 10 === 0) await where(c, { ...alexAt(), x: alexAt().x + (f % 20 ? 0.4 : 0) });
       for (const [at, sel] of taps) if (f === at) await tapEl(c, f, sel);
@@ -330,6 +343,10 @@ const SHOTS = {
         const el = (sel && document.querySelector(sel)) || [...document.querySelectorAll('#sheet *, #app *')].find((e) => e.scrollHeight > e.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(e).overflowY));
         if (el) el.scrollTop = y;
       }, [px * ease((f - s0) / s1), scroller]);
+      if (hx && f >= s0) await c.page.evaluate((x) => {
+        const el = [...document.querySelectorAll('#sheet *, #app *')].find((e) => e.scrollWidth > e.clientWidth + 40 && /auto|scroll/.test(getComputedStyle(e).overflowX));
+        if (el) el.scrollLeft = x;
+      }, hx * ease((f - s0) / s1));
     });
     await done(c);
   },
@@ -371,7 +388,7 @@ const SHOTS = {
   async orbit() {
     const c = await phone({ hm: '10:05' });
     // with no spots for this mountain: the middle of its runs, and no location
-    const me = S.alex ? alexAt() : null; if (me) await gpsOn(c, me);
+    const me = S.alex && !args.includes('--nogps') ? alexAt() : null; if (me) await gpsOn(c, me);
     const pts = M.resort.trails.filter((t) => !t.hide).map((t) => ({ x: t.pts[0], y: t.pts[1] }));
     const mid = { x: pts.reduce((n, p) => n + p.x, 0) / pts.length, y: pts.reduce((n, p) => n + p.y, 0) / pts.length };
     const ang = await appAngle(c.page), N = Math.round((SECS || 5) * FPS), lodge = S.lodge ? M.poi(S.lodge) : mid, dist = +opt('--dist', '2600'), turn = +opt('--turn', '40');
@@ -406,10 +423,38 @@ const SHOTS = {
       await stand(c, me, f);
       if (f === 12) { const [sx, sy] = await screenOf(c.page, to.x, to.y, 6); await tap(c, f, sx, sy); }
       if (f === 40) await tapEl(c, f, '[data-act="nav-poi"]');
+      if (STEPS && f === Math.round(STEPS * FPS)) await tapEl(c, f, '[data-act="steps"]');
       await c.page.evaluate(() => { window.__map.camGo = null; });
       await view(c.page, cam(t));
     });
     await done(c);
+  },
+  // The camera follows Maya down from the top of a lift (the app's own route, blues at most); Sam and Jo ski a little
+  // behind her; Alex waits at the lodge (no interface).
+  async follow() {
+    const c = await phone({ hm: '11:30' });
+    const lodge = M.poi(S.lodge), from = startOf(S.follow.from);
+    const ski = (lead, v) => { const w = M.walker(from, lodge, { ski: v }); return { pos: (t) => w.pos(t + lead) }; };
+    const plan0 = { maya: ski(4, 10), sam: ski(0, 9.6), jo: ski(-1.5, 9.2) };
+    const me = alexAt(); await gpsOn(c, me);
+    const code = await createGroup(c), fr = await join(code, Object.keys(plan0));
+    for (let t = 0; t < 4; t++) { send(fr, plan0, 0, 0); await c.page.waitForTimeout(1000); }
+    await c.page.addStyleTag({ content: HIDE_UI });
+    const N = Math.round((SECS || 8) * FPS), T0 = +opt('--from', '20');   // seconds into the run the shot starts
+    const at = (f) => plan0.maya.pos(T0 + (f / FPS) * SPEED);
+    const cams = [];
+    for (let f = 0; f < N; f++) { const p = at(f), q = at(f + 45); cams.push([p.x, p.y, +opt('--dist', '420'), (Math.atan2(q.x - p.x, q.y - p.y) * 180) / Math.PI + 180 + 14, 30]); }
+    for (let i = 1; i < cams.length; i++) cams[i][3] = cams[i - 1][3] + ((((cams[i][3] - cams[i - 1][3]) % 360) + 540) % 360) - 180;
+    const avg = (arr, i, r) => { const w = arr.slice(Math.max(0, i - r), i + r + 1); return w.reduce((n, q) => n + q, 0) / w.length; };
+    const heads = cams.map((q) => q[3]), sm = cams.map((q, i) => [q[0], q[1], q[2], avg(heads, i, 45), q[4]]);
+    const ground = await c.page.evaluate((pts) => pts.map(([x, y]) => { const m = window.__map, t = m.world(x, y, 0); return m.groundY(t.x, t.z); }), sm.map((q) => [q[0], q[1]]));
+    await view(c.page, sm[0], avg(ground, 0, 30));
+    await record(c, N, async (f, t) => {
+      await stand(c, me, f);
+      if (f % 2 === 0) for (const k of Object.keys(fr)) fr[k].at(plan0[k].pos(T0 + t * SPEED));
+      await view(c.page, sm[f], avg(ground, f, 30));
+    });
+    await done(c, fr);
   },
   // The group split over two lifts, from high above, moving (no interface).
   async group() {

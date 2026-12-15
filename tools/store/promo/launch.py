@@ -15,7 +15,7 @@ BAR = 1.924
 GUIDE = 'SkiWithMe is a guide. Always follow the resort’s signs, closures and ski patrol.'
 here = os.path.dirname(os.path.abspath(__file__))
 a = argparse.ArgumentParser()
-a.add_argument('video'); a.add_argument('--clips', default='design/store/.promo-launch/clips')
+a.add_argument('video'); a.add_argument('files', nargs='*'); a.add_argument('--clips', default='design/store/.promo-launch/clips')
 a.add_argument('--crew', default='design/store/.crew'); a.add_argument('--out', default='design/store/.promo-launch/out')
 a.add_argument('--work', default='design/store/.promo-launch/work')
 o = a.parse_args()
@@ -48,9 +48,31 @@ def build(name, recipe):
     p = f'{o.work}/{o.video}/recipe.json'
     json.dump(recipe, open(p, 'w'), indent=1)
     subprocess.run(['python3', f'{here}/montage.py', p], check=True)
+    level(recipe['out'])
 
 
-if o.video == '02':
+def level(f, target=-14.0):
+    """A second loudness pass: measure the finished file and set its gain so it plays at -14 LUFS (one-pass loudnorm
+    lands anywhere from -13 to -15.5 on these short cuts), with a limiter at -1 dBTP; the picture is copied as it is."""
+    def measure(x):
+        r = subprocess.run(['ffmpeg', '-hide_banner', '-i', x, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        tail = r[r.rindex('Summary:'):]
+        return float(tail.split(' I:')[1].split('LUFS')[0])
+    i = measure(f)
+    if abs(i - target) < 0.3:
+        return
+    tmp = f + '.tmp.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-c:v', 'copy', '-af', f'volume={target - i:.2f}dB,alimiter=limit=0.89:level=false',
+                    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', tmp], check=True)
+    os.replace(tmp, f)
+    print(f'{f}: loudness {i:.1f} -> {measure(f):.1f} LUFS')
+
+
+if o.video == 'level':
+    # set the loudness of finished files again: launch.py level <file.mp4> ...
+    for f in o.files:
+        level(f)
+elif o.video == '02':
     # 02 Where Are You? (15 s, store-30s from its start: the end card lands on the drop at 11.62 s)
     B = BAR
     L = 15.0
@@ -107,7 +129,7 @@ elif o.video in ('V08', 'V08S'):
                  ('crew', 'park-city-meet', 14), ('crew', 'park-city-meet', 240), ('crew', 'park-city-forecast', 10),
                  ('crew', 'park-city-day-replay', 45), ('clip', 'park-city-rise', 40)]
         words = ['Four friends. *Three lifts.*', 'Free *3D maps.*', 'Friends choose *to share.*', 'Lunch *here?*',
-                 'See you *at noon.*', 'Tomorrow *too?*', 'Replay *with a pass.*', 'Now on the *App Store* and *Google Play.*']
+                 'See you *at noon.*', 'Tomorrow *too?*', 'Replay past days *with a pass.*', 'Now on the *App Store* and *Google Play.*']
     else:
         cuts = [0, g(-3), g(-1), g(0), g(1.5), g(2.5), 15.0]
         shots = [('crew', 'park-city-group', 0), ('crew', 'park-city-orbit', 0), ('crew', 'park-city-meet', 14),
@@ -124,6 +146,122 @@ elif o.video in ('V08', 'V08S'):
     build(f'SWM_{o.video}_MountainInYourPocket_{int(L)}s_9x16_v01.mp4', {
         'music': [{'src': 'design/promo/music/store-30s.m4a', 'from': 0 if full else 3.848, 'secs': L}], 'fade': 0.25 if full else 0.6,
         'clips': clips, 'layers': layers})
+elif o.video == 'V03':
+    # Round 2, V03 Explore the Mountain (15 s, store-30s from 3.848 s: the drop at 7.772 s). Jackson Hole, Zermatt,
+    # Niseko, then the app's own map of Niseko. The counter says "over 1,300" (the live list is 1,331 today).
+    drop = 7.772
+    g = lambda n: round(drop + n * BAR, 3)
+    cuts = [0, g(-2), g(0), g(2), g(2.5), 15.0]
+    layers = [
+        {'src': text('t1', cuts[1] - 0.1, '--style', 'punch', '--pos', 'top', '--text', 'This is a *ski map.*'), 'at': 0.04},
+        {'src': text('t2', cuts[2] - cuts[1] - 0.1, '--style', 'punch', '--pos', 'top', '--text', 'Built from *real terrain.*'), 'at': cuts[1] + 0.04},
+        {'src': text('t3', cuts[4] - cuts[2] - 0.05, '--style', 'count', '--pos', 'top', '--kick', 'OVER', '--to', '1300',
+                     '--count-secs', '1.2', '--text', 'mountains. *Free 3D maps.*'), 'at': cuts[2] + 0.04},
+    ]
+    end = cuts[5] - cuts[4] + 0.3
+    build('SWM_V03_ExploreTheMountain_15s_9x16_v01.mp4', {
+        'music': [{'src': 'design/promo/music/store-30s.m4a', 'from': 3.848, 'secs': 15.0}], 'fade': 0.6,
+        'clips': [
+            {'src': clip('jackson-hole-arc'), 'from': 60, 'secs': cuts[1]},
+            {'src': clip('zermatt-reveal'), 'from': 0, 'secs': cuts[2] - cuts[1]},
+            {'src': clip('niseko-united-rise'), 'from': 30, 'secs': cuts[3] - cuts[2]},
+            {'src': crew('niseko-united-orbit'), 'from': 20, 'secs': cuts[4] - cuts[3]},
+            {'src': card('card', end, '--kind', 'end', '--big', 'Find your *mountain.*', '--line', 'Free 3D maps of over 1,300 mountains.'), 'secs': end, 'xf': 0.3},
+        ],
+        'layers': layers})
+elif o.video == 'V04':
+    # Round 2, V04 Ski Your Level (20 s, store-30s from 0: the drop at 11.62 s lands on the route). Killington: Route
+    # preferences set to blue, Directions from the top of the K-1 gondola to K-1 Lodge. Every step of that route is
+    # blue (the app's Steps list says so), so "one blue route" is true; the caveat line stays editorial.
+    g = lambda n: round(11.62 + n * BAR, 3)
+    cuts = [0, g(-5), g(-3), g(0), g(2), g(3), 20.0]
+    shots = [('killington-orbit', 0), ('killington-level-prefs', 6), ('killington-level', 0), ('killington-level', 175), ('killington-level', 290)]
+    words = ['Blues *today?*', 'Choose *your level.*', 'A harder run may be *unavoidable.*', 'Here’s one *blue route.*', 'Pass *required.*']
+    clips, layers = [], []
+    for k, (name, frm) in enumerate(shots):
+        secs = cuts[k + 1] - cuts[k]
+        clips.append({'src': crew(name), 'from': frm, 'secs': secs})
+        pos = '60%' if name == 'killington-level' and frm < 290 else 'top'      # under the route, clear of the directions bar
+        layers.append({'src': text(f't{k}', secs - 0.1, '--style', 'punch', '--pos', pos, '--text', words[k]), 'at': cuts[k] + 0.04})
+    end = cuts[-1] - cuts[-2] + 0.3
+    clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Ski *your level.*', '--line', GUIDE), 'secs': end, 'xf': 0.3})
+    build('SWM_V04_SkiYourLevel_20s_9x16_v01.mp4', {
+        'music': [{'src': 'design/promo/music/store-30s.m4a', 'from': 0, 'secs': 20.0}], 'fade': 0.6, 'clips': clips, 'layers': layers})
+elif o.video in ('V05', 'V06'):
+    # Round 2, V05 Pick Your Powder Day and V06 Relive Your Day (15 s each, store-30s from 3.848 s: drop at 7.772 s).
+    drop = 7.772
+    g = lambda n: round(drop + n * BAR, 3)
+    if o.video == 'V05':
+        # Stowe, the real forecast of the recording day: the weekend columns, summit then base weather, the radar
+        # playing, a day's hourly view with its best window
+        cuts = [0, g(-2), g(0), g(1.5), g(2.5), 15.0]
+        shots = [('stowe-fc-weekend', 0), ('stowe-weather', 0), ('stowe-radar', 6), ('stowe-fc-day', 0)]
+        words = ['Saturday or *Sunday?*', 'Check *both elevations.*', 'See what’s *coming.*', 'Find the *best window.*']
+        big, line, name = 'Pick *your day.*', 'Full forecast requires a pass.', 'SWM_V05_PickYourPowderDay_15s_9x16_v01.mp4'
+    else:
+        # Jay Peak, one tracked demo day: the live Stats tab (held), then the same day replayed from History.
+        # Today's day and its replay are free; earlier days need a pass, hence "past days".
+        cuts = [0, g(-2), g(0), g(2.5), 15.0]
+        shots = [('jay-peak-day', 0), ('jay-peak-day', 62), ('jay-peak-day-replay', 45)]
+        words = ['How many *runs?*', 'Today’s stats *are free.*', 'Replay past days *with a pass.*']
+        big, line, name = 'Relive *your day.*', 'Today’s stats are free. A pass unlocks saved days and replays.', 'SWM_V06_ReliveYourDay_15s_9x16_v01.mp4'
+    clips, layers = [], []
+    for k, (nm, frm) in enumerate(shots):
+        secs = cuts[k + 1] - cuts[k]
+        clips.append({'src': crew(nm), 'from': frm, 'secs': secs})
+        layers.append({'src': text(f't{k}', secs - 0.1, '--style', 'punch', '--pos', '73%' if 'fc' in nm or 'weather' in nm or 'radar' in nm or nm == 'jay-peak-day' else 'top', '--text', words[k]), 'at': cuts[k] + 0.04})
+    end = cuts[-1] - cuts[-2] + 0.3
+    clips.append({'src': card('card', end, '--kind', 'end', '--big', big, '--line', line), 'secs': end, 'xf': 0.3})
+    build(name, {'music': [{'src': 'design/promo/music/store-30s.m4a', 'from': 3.848, 'secs': 15.0}], 'fade': 0.6, 'clips': clips, 'layers': layers})
+elif o.video == 'V07':
+    # Round 2, V07 Bring the Crew (15 s). find-your-friends from 0: measured accents at 5.5 and 7.75 s and its drop at
+    # 10.0 s (bars of about 2.25 s from 1.0 s); the price comes in at 7.75 and holds through the drop.
+    cuts = [0, 3.25, 5.5, 7.75, 12.25, 15.0]
+    shots = [('park-city-appear', 128), ('park-city-crewscreen', 20), ('park-city-group7', 0), ('park-city-group7', 68)]
+    words = ['Who’s in *for winter?*', 'You + *three friends.*', 'One *Crew Season Pass.*', '*$44.99*/year. Renews annually.']
+    clips, layers = [], []
+    for k, (nm, frm) in enumerate(shots):
+        secs = cuts[k + 1] - cuts[k]
+        clips.append({'src': crew(nm), 'from': frm, 'secs': secs})
+        extra = ['--sub', 'US price before tax.'] if k == 3 else []
+        layers.append({'src': text(f't{k}', secs - 0.1, '--style', 'punch', '--pos', 'top', '--text', words[k], *extra), 'at': cuts[k] + 0.04})
+    end = cuts[-1] - cuts[-2] + 0.3
+    clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Bring *the crew.*', '--line', 'Crew Season Pass: you and three friends. Location sharing is optional.'), 'secs': end, 'xf': 0.3})
+    build('SWM_V07_BringTheCrew_15s_9x16_v01.mp4', {'music': [{'src': 'design/promo/music/find-your-friends.m4a', 'from': 0, 'secs': 15.0}], 'fade': 0.6, 'clips': clips, 'layers': layers})
+elif o.video == 'V01S':
+    # Round 2, V01S Your Mountain. Your Crew. (60 s, social). flyover-80s fitted to 60 s with its own ending kept
+    # (fitmusic.py, the owner's rule for that track). The track has no steady beat to measure (it is a cinematic
+    # swell), so the cuts follow the list's times; its swells at about 6 s and 18 s carry the fourth friend's dot and
+    # the Zermatt reveal.
+    import sys
+    sys.path.insert(0, here)
+    from fitmusic import fit
+    os.makedirs(f'{o.work}/{o.video}', exist_ok=True)
+    wav = f'{o.work}/{o.video}/music-60.wav'
+    fit(60.0, wav)
+    rows = [  # (start, shot dir, first frame, speed, title)
+        (0, crew('jay-peak-group'), 0, 1, 'Where’s *everyone?*'),
+        (3, crew('jay-peak-appear'), 60, 1, 'There *you are.*'),
+        (7, clip('jay-peak-rise'), 0, 1, 'Meet *SkiWithMe.*'),
+        (11, crew('zermatt-globe'), 0, 0.83, 'Over *1,300* mountains.'),
+        (16, clip('zermatt-orbit'), 0, 1, 'Real terrain *in 3D.*'),
+        (21, crew('zermatt-orbit'), 0, 1, 'Free *to explore.*'),
+        (25, crew('jay-peak-crewscreen'), 0, 1, 'Create *with a pass.*'),
+        (29, crew('jay-peak-follow'), 30, 1, 'Friends choose *to share.*'),
+        (34, crew('jay-peak-meet'), 12, 1, 'Lunch *at one?*'),
+        (38, crew('jay-peak-meet'), 210, 1, 'See you *there.*'),
+        (43, crew('jay-peak-forecast'), 0, 1, 'Tomorrow *too?*'),
+        (48, crew('jay-peak-day'), 0, 1, 'Today’s *tally.*'),
+        (52, crew('jay-peak-day-replay'), 45, 1, 'Replay past days *with a pass.*'),
+        (57, None, 0, 1, None)]
+    clips, layers = [], []
+    for k, (t0, src, frm, sp, words) in enumerate(rows[:-1]):
+        secs = rows[k + 1][0] - t0
+        clips.append({'src': src, 'from': frm, 'secs': secs, 'speed': sp})
+        low = any(x in src for x in ('globe', 'forecast', 'jay-peak-day'))
+        layers.append({'src': text(f't{k}', secs - 0.1, '--style', 'punch', '--pos', '73%' if low else 'top', '--text', words), 'at': t0 + 0.04})
+    clips.append({'src': card('card', 3.3, '--kind', 'end', '--big', 'Join a group *free.*', '--line', GUIDE), 'secs': 3.3, 'xf': 0.3})
+    build('SWM_V01S_YourMountainYourCrew_60s_9x16_v01.mp4', {'music': wav, 'fade': 0.05, 'clips': clips, 'layers': layers})
 elif o.video == '03':
     # 03 Explore the Mountain (15 s, store-30s from its start: the end card on the drop). Zermatt from above, a lift
     # at Stowe close up, the app's own globe with every mountain, the dive into Stowe (its cloud fade left out).
