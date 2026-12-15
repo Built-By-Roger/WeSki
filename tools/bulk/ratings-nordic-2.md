@@ -26,8 +26,17 @@ whether the map is pushed.
 | oslo-skisenter | 15936 (2015) | 5 rated; no change | not yet |
 | sjusjen-skisenter | 15361 (2018) | 7 rated, Skogshenget read easier, kept; no change; 1 unnamed piece hidden | not yet |
 | hornindal-skisenter | 48120 (2025) | 2 rated (no legend, colours as drawn); no change | not yet |
+| martinske-hole-zilina-065bb4 | 46031 (2023) | 12 rated; 1 harder (Nový Floch, red/blue map); 1 unnamed piece hidden | not yet |
+| czarna-gora | 48948 (2026) | 18 rated from the trail table; no change; Jędrusiowa Polana unrated | not yet |
+| skizentrum-pfronten | 38407 (2024) | 5 rated from the text list; no change; Skiweg zum Tiroler Stadl unrated | not yet |
+| hocheck-erlebnisberg-oberaudorf | 50023 (2026) | 4 rated (lift legend, runs drawn red; the Talabfahrt's black section not read); 1 harder (Idealhang) | not yet |
+| liptovska-teplicka-smreciny | 22870 (2021) | 4 rated; no change | not yet |
 
 Held:
 
 (Paused 2026-12-15 by the controller for usage.) Held: geilo-viken-5acf20 (map 49827 numbers only, no names), sveitsin-hiihtokeskus (map 39821 photo without colours). Not started: the rest of Nordic-2 and all of Central-2 (added to this session by the controller).
 Held so far: kittelfjall (943 px map), storklinten (no map on skimap.org).
+
+## Update (end of session)
+Held, Nordic-2: strandafjellet-skisenter, sirdal-skisenter, meraker-alpinsenter (readable maps but our map's runs are unnamed, nothing to match), pallas-hiihtokeskus-pallas, sogndal-skisenter, harpefossen-skisenter (numbers-only maps, unnamed runs on our map), vradal-panorama, bortelid-skisenter (cross-country maps), sauda-skisenter, rldal-skisenter (no names on the map), geilo-viken-5acf20, sveitsin-hiihtokeskus, kittelfjall, storklinten; skalafell, gala-alpinsenter, blafjoll, tarmaby, blasjons-fjallanlaggning, dalirnir-tveir, olos, grong-skisenter, klimpfjallsbackarna, stafdalur, sunnmrsalpane-skiarena-fjellseter, nasfjallet done above; ones not named here were not reached (no skimap area found or no time).
+Held, Central-2: 18 mountains whose runs on our map are all unnamed (areal-premyslov, buron, cienkow, familienparadies-kranzberg, hochlitten-riefensberg, immenstadt, javorinka, kampenwand, kouty, litmanova, master-lesser-poland-voivodeship-eec299, nowa-osada, skalanka, skiareal-plesivec, skiwelt-schoneck, stacja-narciarska-laskowa-kamionna, strbske-pleso, tylicz); zavazna-poruba-opalisko (map without legend or names); szczyrk-mountain (summer map, R1); groer-arber-velky-javor (tiny map, R1). Not reached (skimap areas exist but maps not read): jasna-low-tatras (1955), skiareal-klinovec (4310), garmisch-classic (16618/16619), ofterschwang-gunzesried (2767), grasgehren (4574), paseky-nad-jizerou (14197), skiarena-karlov (16488), bolsterlang/hornerbahn (2151), tanvaldsky-spicak (14195), bublava (14152), figura-praded (16085), malenovice (16128), tegelbergbahn (4213), milzkalns (17687); the rest had no skimap area found.
