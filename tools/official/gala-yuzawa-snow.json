@@ -1,5 +1,5 @@
 {
- "source": "resort map (skimap.org 49582)",
+ "source": "gala.co.jp/winter/gelande (resort course page, 2026-12-15)",
  "fetched": "2026-12-15",
  "runs": {
   "$2,600,000": 3,
@@ -20,5 +20,8 @@
   "Swan": 0,
   "下山コース ファルコン": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "not_runs": {
+  "林道湯の沢線": "forest road, not a run"
+ }
 }

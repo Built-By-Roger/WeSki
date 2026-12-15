@@ -7530,7 +7530,7 @@
   "lifts": 10,
   "zones": true,
   "bytes": 682110,
-  "checked": false,
+  "checked": true,
   "ext": [
    4200,
    3416
@@ -7599,7 +7599,7 @@
   "lifts": 11,
   "zones": false,
   "bytes": 582648,
-  "checked": false,
+  "checked": true,
   "ext": [
    3612,
    3402
