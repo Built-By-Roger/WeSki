@@ -101,6 +101,9 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | lackenhof-otscher | 32081 | 8 read, no change |
 | sunne | - | 8 read, no change |
 | kongsberg | - | 7 read, Slalomen made harder; one unnamed piece hidden |
+| nesfjellet-alpinsenter | 21815 | 1 read, Natten made harder |
+| ulricehamn-skicenter | 15800 | 4 read, no change |
+| rotarun | 23166 | 6 read, no change |
 | stoten-i-salen | 46845 | live (colour scheme, names matched the map text): 4 harder; Solvägen read easier, kept |
 | les-sybelles | 49820 | live (colour scheme): 2 harder; Combe du Coin, Coq, Techette, Vachers read easier, kept |
 | serfaus-fiss-ladis | 47888 | live (colour scheme): 25 harder (mostly ski routes); 5 read easier, kept; 8 unnamed segments hidden |
@@ -108,6 +111,8 @@ Run this in a FRESH, short conversation, not a long one: every turn re-reads the
 | pomerelle-mountain, snowy-range, horseshoe-valley, diamond-peak, pine-creek, willamette-pass, white-pine, whitecap-mountain, blacktail-mountain, sky-tavern, showdown, mont-ripley, boreal-mountain, mt-baldy, blue-knob | see official json | live: 13 runs harder; runs read easier kept |
 
 Held:
+(2026-12-15) malino-brdo (summer bike map), prali (numbers only).
+
 (2026-12-15) rangger-kopfl, salla (numbered maps), la-forclaz, les-paccots (no run names).
 
 (2026-12-15) vallasen-hallandsas, brusson, les-pleiades, nax-mont-noble (no run names or touring map), goulier-neige (low-resolution panorama), hiihtokeskus-himosvuori (no colour coding).
