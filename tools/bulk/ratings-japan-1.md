@@ -4,7 +4,7 @@ Japanese maps: green, red, black (`--colour`). Live push of each map needs R2; w
 
 | Mountain | Source | Result |
 | --- | --- | --- |
-| kiroro | skimap 45411 (resort's own 2026/27 map, numbered table) | 22 runs; 2 harder (Yoichi Course 1-B, Asari Panorama); Powder Ride left unrated; Center C not on our map; 3 unnamed segments hidden; not live yet |
-| nozawa-onsen | skimap 49582 (resort's 2027 map, course list) | 38 runs; 1 harder (Mizunashi B); Skyline split red/black as the map shows; not live yet |
-| furano | skimap 47083 (resort's 2025-26 map; runs labelled by code, matched by position and lifts) | 25 runs; harder: Spies, Sailer, プリンス; Premium Zone, Challenge (map double black, read black), Ladies Downhill (inferred) left unrated; not live yet |
-| gala-yuzawa-snow | gala.co.jp course page (skimap maps have colour lines only) | 17 runs; harder: Entertainment (初中級 taken as red), 下山コース ファルコン; the forest road 林道湯の沢線 shows one level harder as an unrated guess; Bronco B not on our map; south area closed this season; 1 unnamed segment hidden; not live yet |
+| kiroro | skimap 45411 (resort's own 2026/27 map, numbered table) | 22 runs; 2 harder (Yoichi Course 1-B, Asari Panorama); Powder Ride left unrated; Center C not on our map; 3 unnamed segments hidden; live (pushed 2026-12-15) |
+| nozawa-onsen | skimap 49582 (resort's 2027 map, course list) | 38 runs; 1 harder (Mizunashi B); Skyline split red/black as the map shows; live (pushed 2026-12-15) |
+| furano | skimap 47083 (resort's 2025-26 map; runs labelled by code, matched by position and lifts) | 25 runs; harder: Spies, Sailer, プリンス; Premium Zone, Challenge (map double black, read black), Ladies Downhill (inferred) left unrated; live (pushed 2026-12-15) |
+| gala-yuzawa-snow | gala.co.jp course page (skimap maps have colour lines only) | 17 runs; harder: Entertainment (初中級 taken as red), 下山コース ファルコン; the forest road 林道湯の沢線 shows one level harder as an unrated guess; Bronco B not on our map; south area closed this season; 1 unnamed segment hidden; live (pushed 2026-12-15) |
