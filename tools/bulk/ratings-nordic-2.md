@@ -12,5 +12,8 @@ whether the map is pushed.
 | Mountain | skimap map | Result | Live |
 | --- | --- | --- | --- |
 | romme-alpin | 23208 (2022, 1280 px, numbered) | 31 runs rated by number, 6 two-colour runs confirmed; Prästslingan's green piece made blue; 1 unnamed piece hidden | not yet |
+| vemdalsskalet | 40143 (SkiStar 2025) | 21 rated, 6 two-colour runs confirmed; Sörbacken and Nääs: their green/blue pieces made red; Till Pers, Västbacken not on the map, kept as links | not yet |
+| bjornrike | 49654 (SkiStar 2026) | 9 rated, 8 runs that change colour confirmed (OpenStreetMap's pieces match); no change | not yet |
+| bjorkliden | 15893 (2015; the 2020 map is a plain topo map) | 22 rated; off-piste list as routes: Svarta Björn, Ängarna, Banvallen harder; Lilla Björn read red, OSM route kept; 3 unnamed pieces hidden | not yet |
 
 Held:
