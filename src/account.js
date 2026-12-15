@@ -64,6 +64,16 @@ export async function syncConsent(v) {
   const r = await post('/api/consent', { v });
   if (r.ok) me.terms = [...(me.terms || []), { v, at: Date.now() }];
 }
+/** The settings that follow the account (#488, src/settingsync.js): {at, v} or null when the account has none yet;
+ *  undefined when signed out. */
+export async function getSettings() {
+  const r = await fetch('/api/settings', { credentials: 'same-origin', cache: 'no-store' });
+  if (r.status === 401) return undefined;
+  if (!r.ok) throw new Error(String(r.status));
+  return (await r.json()).settings || null;
+}
+/** Save them: {ok} or, when the account already holds a newer record (another phone), {newer: record}. */
+export const putSettings = (rec) => post('/api/settings', rec);
 export const finishSignIn = async (email, code) => { const r = await post('/api/auth/code', { email, code }); if (r.ok) await refreshMe(); return r; };
 export const signOut = async () => { const r = await post('/api/auth/signout'); me = signedOutMe(); keep(KEEP_ME, null); return r; };
 /** Sign out every device of this account, this one included. */

@@ -1,0 +1,30 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Björksvängen": 2,
+  "Ernstbranten": 3,
+  "Experten": 2,
+  "Fjällfina": 0,
+  "Fjällängen": 1,
+  "Hedenhös": 0,
+  "Hotellöpan": 0,
+  "Kortsvängen": 3,
+  "Lillbranten": 0,
+  "Lillsvängen": 0,
+  "Långrakan": 3,
+  "Långsvängen": 3,
+  "Möllers Backe": 2,
+  "Möllers Östra": 2,
+  "Offpistområde": 4,
+  "Ravinen": 3,
+  "Skogsmulle": 0,
+  "Sladden": 2,
+  "Slalombacken": 2,
+  "Snabblöpan": 2,
+  "Snobbrännan": 2,
+  "Stugbysvängen": 0,
+  "Vargbäcken": 1
+ },
+ "scheme": "colour"
+}

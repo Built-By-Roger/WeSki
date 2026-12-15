@@ -1,0 +1,21 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "1 - Familienabfahrt": 2,
+  "1a - Variante": 2,
+  "2 - Nösslachjoch": 2,
+  "2 - Nößlachjochabfahrt": 2,
+  "2a - Verbindungsabfahrt": 2,
+  "3 - Waldabfahrt": 3,
+  "3a - Hohe Turm Abfahrt": 2,
+  "4 - Baerenhang": 1,
+  "5 - Gabi": 1,
+  "6 - Sonnboden": 1,
+  "6a - Hochmahd": 1,
+  "6b - Ehlers Stich": 1,
+  "Familienabfahrt": 2,
+  "Gabi": 1
+ },
+ "scheme": "colour"
+}

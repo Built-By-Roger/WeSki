@@ -1,0 +1,19 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Alpina-Parkplatz": 2,
+  "Freeride 1000": 4,
+  "Früehschloucht": 2,
+  "Furgglis": 1,
+  "Furgglis;Jochalp": 1,
+  "Gruoba": 1,
+  "Jakobi": 3,
+  "Joch": 2,
+  "Jochalp": 1,
+  "Spina": 2,
+  "Spinazman": 2,
+  "Spinazman;Spina": 2
+ },
+ "scheme": "colour"
+}

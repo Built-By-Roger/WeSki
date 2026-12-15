@@ -1,0 +1,26 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Andrébacken": 2,
+  "Badhusbacken": 0,
+  "Bäverbacken": 0,
+  "Bäverstigen": 0,
+  "Dalstigen": 0,
+  "Gaphalsen": 1,
+  "Genvägen": 0,
+  "Högåsbacken": 1,
+  "Luråshalsen": 2,
+  "Luråsknallen": 1,
+  "Långsvängen": 1,
+  "Nipåsbacken": 1,
+  "Smygstigen": 0,
+  "Stupet": 3,
+  "Störtloppsbacken": 2,
+  "Teknikbacken": 3,
+  "Toppbacken": 2,
+  "Tvärstigen": 0,
+  "Älvåsbacken": 2
+ },
+ "scheme": "colour"
+}

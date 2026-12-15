@@ -1,0 +1,24 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Bousquatiers": 3,
+  "Cimbros": 2,
+  "L'Ancolie": 1,
+  "L'Edelweiss": 2,
+  "La Centaurée": 2,
+  "La Méale": 1,
+  "La Veyre": 0,
+  "Le Clapier": 0,
+  "Le Cézier": 1,
+  "Les 7 Melezes": 2,
+  "Les Broues": 1,
+  "Les Crocus": 0,
+  "Les Gentianes": 1,
+  "Les Ramias": 1,
+  "Les Trolls": 1,
+  "Ratelle": 2,
+  "l'Ancolie": 1
+ },
+ "scheme": "colour"
+}

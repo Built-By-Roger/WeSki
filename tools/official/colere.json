@@ -1,0 +1,18 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Campo Scuola": 1,
+  "Canalino": 2,
+  "Corne Gemelle": 2,
+  "Diretta Capanno": 2,
+  "Diretta Carbonera": 3,
+  "Italia": 3,
+  "Pista Diretta Carbonera": 3,
+  "Polzone": 2,
+  "Presolana": 2,
+  "Snowboard Cross Park": 2,
+  "Vilminore": 3
+ },
+ "scheme": "colour"
+}

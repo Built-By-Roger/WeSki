@@ -247,8 +247,22 @@ time up to which the pass is known to run (`passUntil`). While a group runs, its
 account to that group's room, and so to who is in it. Counts of groups created, per account and per network (the
 daily-changing network key), are kept in the `limits` tables and expire after a day and an hour.
 `public/legal/privacy.html` ("Location shared with a group", "Account", "Abuse protection") says the same.
-The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass. Store answers and `ios-beta/PrivacyInfo.xcprivacy` stay
-as they are: email, name, location, user ID and other user content are already declared as linked.
+Settings with the account (#488, owner 2026-12-15): one record per account (`settings` table in `Accounts`: account id,
+time of the last change, and the values), so a signed-in skier's settings follow them to another phone or browser. Only
+the keys in `SETTINGS` in `src/settingsync.js`: the rider look (avatar string) and colour, the display name, language,
+units, theme, hardest trail, uphill tolerance, spoken directions, unofficial trails, fit the group, the track notice,
+the frame-rate and smoothing switches, and the data-sharing choices (map help and lift waits, with the time each was
+switched on, and whether the map-help question was answered). The server keeps only those keys with valid values, at most
+1500 bytes (`cleanRecord`); never the member number, email, tokens, saved ski days, tracks, positions, favourites, the
+breadcrumb switch or the group. Sent only while signed in, a moment after a change and when the app is hidden; read at
+sign-in and at start-up. Newest wins, by the time of the change (the server caps a time ahead of its own clock). A phone
+that has not passed the age check takes only "off" for map help and lift waits from the account, so an opt-in is never
+switched on there by another device; nothing is pre-ticked. Signed out, nothing is sent. Deleted with the account; signing
+out leaves the phone's own settings as they are. Store answers: "Other Data" (Apple) and "Other actions" (Google), linked,
+App functionality; Name and Other User Content cover the display name and the look (`docs/STORE_RELEASE.md`,
+`ios-beta/PrivacyInfo.xcprivacy`). `public/legal/privacy.html` ("Account") says the same.
+The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass. For groups, store answers and `ios-beta/PrivacyInfo.xcprivacy` stayed
+as they were: email, name, location, user ID and other user content were already declared as linked.
 
 ## Groups
 

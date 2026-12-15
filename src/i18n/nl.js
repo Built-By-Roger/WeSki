@@ -643,7 +643,7 @@ export default {
   1641: "De betaling wordt via je Apple Account afgeschreven. Season- en Crew Season-passen worden elk jaar verlengd tegen de getoonde prijs tot je opzegt. Zeg minstens 24 uur voor de verlengdatum op via Abonnement beheren (of iPhone-instellingen → je naam → Abonnementen). Dag- en weekpassen worden niet verlengd.",
   1642: "Season- en Crew Season-passen worden elk jaar verlengd tegen de getoonde prijs tot je opzegt. Opzeggen kan altijd via de link in je Paddle-bon; de pas loopt door tot het einde van het betaalde jaar. Dag- en weekpassen worden niet verlengd.",
   1643: "Upgraden naar de Crew Season Pass? Apple start hem nu, betaalt het ongebruikte deel van je Season Pass terug en rekent daarna {0} per jaar. Je pas geldt dan voor jou en 3 vrienden.",
-  1644: "Hiermee worden je account, aanmeldingen, crewlijst en pas op onze server verwijderd, en elke pas stopt. Zeg een Season Pass die verlengt eerst op: via de link in je Paddle-bon, of als je hem in de iPhone-app kocht, via iPhone-instellingen → je naam → Abonnementen. Paddle en Apple bewaren hun betaalgegevens zoals de wet vereist. Skidagen die op deze telefoon zijn opgeslagen, blijven op deze telefoon.",
+  1644: "Hiermee worden je account, aanmeldingen, opgeslagen instellingen, crewlijst en pas op onze server verwijderd, en elke pas stopt. Zeg een Season Pass die verlengt eerst op: via de link in je Paddle-bon, of als je hem in de iPhone-app kocht, via iPhone-instellingen → je naam → Abonnementen. Paddle en Apple bewaren hun betaalgegevens zoals de wet vereist. Skidagen die op deze telefoon zijn opgeslagen, blijven op deze telefoon.",
   1645: "Aankoop voltooid. Je pas staat op je account.",
   1646: "Aankoop geannuleerd.",
   1647: "De betaling is in behandeling. Je pas verschijnt zodra Apple die bevestigt.",
@@ -922,4 +922,5 @@ export default {
   1927: "Je rijder herstellen?",
   1928: "Alles gaat terug naar het begin: kostuum, muts, kleuren en de rest.",
   1929: "Geen skibril",
+  1930: "Je rider-look, naam, taal en andere instellingen gaan met dit account mee naar je andere apparaten. Opgeslagen skidagen blijven op elke telefoon.",
 };

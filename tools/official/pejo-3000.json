@@ -1,0 +1,18 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Beverina": 2,
+  "Campo Scuola Scoiattolo": 1,
+  "Doss dei Gembri": 2,
+  "Freeride delle Gole": 3,
+  "Mezoli": 1,
+  "Saroden": 2,
+  "Scoiattolo": 2,
+  "Tarlenta": 2,
+  "Val Scura": 2,
+  "Val della Mite": 2,
+  "Variante dei Monti": 2
+ },
+ "scheme": "colour"
+}
