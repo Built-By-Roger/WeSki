@@ -2,7 +2,7 @@
 
 Started 2026-12-15 (issue #487, branch `claude/hand-check`). The full hand check is sections 3 (ratings), 3b (does it
 exist?) and 4 (map accuracy) of `docs/MOUNTAIN_CHECKLIST.md`. A mountain is done when its row in "Where each mountain
-stands" there says "full check" with the date.
+stands" there says "full check" with the date. How to do it: `tools/bulk/hand-check-method.md`.
 
 ## Already passing the full check
 
@@ -12,6 +12,9 @@ lift-list check, the directions check to every lift top, place names..."). The r
 
 | Mountain | Full check | What was fixed |
 | --- | --- | --- |
+| Vail | 2026-12-15, tests pass; map not yet live | 'BC' lines hidden, lower Vail Village Catwalk named, an information board dropped |
+| Breckenridge | 2026-12-15, tests pass; map not yet live | Freeway park kept, two restaurant names spelled right, lift buildings dropped as places |
+| Park City | 2026-12-15, tests pass | map unchanged; mountain card brought up to date |
 
 ## How the order was chosen
 
