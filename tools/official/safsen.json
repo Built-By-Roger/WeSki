@@ -1,0 +1,28 @@
+{
+ "source": "Säfsen's own piste status list (safsen.se/vara-oppna-pister), 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Big Criss Cross": 0,
+  "Blixten": 1,
+  "Djävulsgapet": 3,
+  "Fallet": 2,
+  "Familjebacken": 0,
+  "Filuriusbacken (skidskoleområdet)": 0,
+  "Formel Filurius": 0,
+  "Gläntan": 0,
+  "Hälge": 1,
+  "Långsvängen": 0,
+  "Nisses": 1,
+  "Rödingen": 2,
+  "Skogsrundan": 1,
+  "Specialen": 3,
+  "Vargspåret": 0,
+  "Virvelvinden": 0,
+  "Älgkroken": 1
+ },
+ "scheme": "colour",
+ "not_runs": {
+  "Barnens Skidland": "park or children's area",
+  "Lilla parken": "park or children's area"
+ }
+}

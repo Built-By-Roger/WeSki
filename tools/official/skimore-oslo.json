@@ -1,0 +1,30 @@
+{
+ "source": "Skimore Oslo's own slope status list (skimore.no/oslo/status), 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Ekornbakken": 0,
+  "Elgløypa": 0,
+  "Eriksensvingen": 1,
+  "Heimdal": 2,
+  "Heiskneika": 1,
+  "Hyttlibakken": 2,
+  "Knøttesletta": 0,
+  "Murstadbakken": 2,
+  "Revekneika": 0,
+  "Skiveien": 0,
+  "Tryvannskleiva": 2,
+  "Tyr": 2,
+  "Tårnbakken": 0,
+  "Ull": 2,
+  "Vestkleiva": 2,
+  "Wyllerlinken": 0,
+  "Wyllerløypa": 3
+ },
+ "scheme": "colour",
+ "not_runs": {
+  "Rødparken": "terrain park",
+  "Blåparken": "terrain park",
+  "Halfpipe": "terrain park",
+  "Big Air Arena": "terrain park"
+ }
+}
