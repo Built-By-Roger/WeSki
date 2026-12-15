@@ -1,0 +1,15 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Dalbacken": 1,
+  "Familjebacken": 2,
+  "Gamla backen": 2,
+  "Lassebacken": 2,
+  "Lillbacken": 0,
+  "Mittlöpan": 2,
+  "Norrbacken": 2,
+  "Slalombacken": 3
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,22 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "7b Hirschtal": 1,
+  "Almrosen": 3,
+  "Buckelpiste": 3,
+  "Grubengrat": 3,
+  "Grubenkopf": 2,
+  "Hirschtal": 1,
+  "Hochalpine Skiabfahrt Grubenkar": 4,
+  "Hüttenabfahrt": 3,
+  "MuttenKopf": 2,
+  "Plodersee": 3,
+  "Rifflsee Talabfahrt": 2,
+  "Seekogel": 3,
+  "Steinbock": 3,
+  "Sunna Alm": 2,
+  "TalstationMuttenKopf": 1
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,15 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Distelpiste": 2,
+  "Eibenkoglabfahrt": 1,
+  "Familienabfahrt": 1,
+  "Fuchswald": 1,
+  "Grosser Ötscherabfahrt": 3,
+  "Kleiner Ötscherabfahrt": 3,
+  "Kälberhaltpiste": 1,
+  "Riffelabfahrt": 2
+ },
+ "scheme": "colour"
+}

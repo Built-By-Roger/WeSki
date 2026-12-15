@@ -1,0 +1,14 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Campo Scuola": 1,
+  "Cunalta": 1,
+  "Dei Cembri": 2,
+  "Doss Alt": 2,
+  "Fochin": 2,
+  "Masucco": 2,
+  "Palancana": 2
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,30 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "1 Schwarze Pfanne": 2,
+  "Eissattel": 1,
+  "Gefrorene Wand": 2,
+  "Gletscherzunge": 4,
+  "Haxenbrecher": 3,
+  "Höllscharte": 1,
+  "Kaserer": 2,
+  "Kaserereck": 2,
+  "Keesboden": 2,
+  "Mahlgrube": 1,
+  "Olperer": 1,
+  "Olperer 2": 1,
+  "Ramsmoos": 1,
+  "Riepensattel": 2,
+  "Schlegeis": 3,
+  "Schwarze Pfanne": 2,
+  "Slalomhang": 2,
+  "Sonnenhang": 4,
+  "Spannagelabfahrt": 2,
+  "Tuxer Fernerhaus": 2,
+  "Tuxerjoch": 3,
+  "Unterm Eisbruch": 4,
+  "Waldabfahrt (manchmal präpariert)": 4
+ },
+ "scheme": "colour"
+}

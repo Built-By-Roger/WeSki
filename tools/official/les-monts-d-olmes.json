@@ -1,0 +1,18 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Bisous": 2,
+  "Chalets": 0,
+  "Chamois": 2,
+  "Corniche": 2,
+  "Escapade": 2,
+  "Galinat": 2,
+  "Isards": 2,
+  "Myrtilles": 1,
+  "Perce neige": 0,
+  "Planas": 1,
+  "Vallons": 2
+ },
+ "scheme": "colour"
+}

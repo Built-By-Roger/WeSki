@@ -1,0 +1,23 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Badnabakken": 0,
+  "Botnaløypo": 2,
+  "Bygardsløypo": 3,
+  "Finnbuløypo": 2,
+  "Helgatunløypo": 1,
+  "Hyrtamyra": 1,
+  "Kari Traa-løypo": 2,
+  "Kråniløypo": 2,
+  "Landsbybakken": 1,
+  "Leinevegen": 3,
+  "Myrkdalscrossen": 2,
+  "Ondrahaugen": 3,
+  "Overland": 2,
+  "Skaret": 1,
+  "Storhaugen": 2,
+  "Strandaløypo": 2
+ },
+ "scheme": "colour"
+}

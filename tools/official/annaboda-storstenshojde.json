@@ -1,0 +1,16 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Björnen": 2,
+  "Bävern": 1,
+  "Illern": 0,
+  "Kråkan": 0,
+  "Orren": 1,
+  "Tjädern": 1,
+  "Ugglan": 0,
+  "Vargen": 3,
+  "Älgen": 2
+ },
+ "scheme": "colour"
+}

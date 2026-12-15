@@ -1,0 +1,43 @@
+{
+ "source": "Horseshoe Valley trail map (skimap.org, the resort's own map)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Bronco": 1,
+  "Bushwacker": 1,
+  "Canter": 0,
+  "Donkey Serenade": 0,
+  "Duster": 1,
+  "Flying Mare": 1,
+  "Gallop": 2,
+  "Horsefeathers": 2,
+  "Hungry Hollow": 0,
+  "Mule Train": 0,
+  "Nightmare Ride": 1,
+  "Pinto": 0,
+  "Pony Express": 0,
+  "Pony Tail": 1,
+  "Ponyback": 0,
+  "Race Hill": 2,
+  "Ramey's Return": 1,
+  "Roundup": 0,
+  "Shaggy Mane": 1,
+  "Stallion Slide": 1,
+  "Stampede": 1,
+  "Steeplechase": 1,
+  "The Wave": 1,
+  "The Zipper": 1
+ },
+ "blue_black": [],
+ "not_runs": {
+  "Horsefly Hop": "terrain park",
+  "Bullpen": "terrain park"
+ },
+ "lifts": [
+  "Copeland Express 6 Person Chair",
+  "Double Chair",
+  "High Rider Quad",
+  "Highland Express Quad",
+  "Kimbles Carpet",
+  "Snow School Express"
+ ]
+}

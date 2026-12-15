@@ -1,0 +1,27 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Chabane vieille rouge": 3,
+  "Chemin des Amoureux": 0,
+  "Font Froide": 2,
+  "La Croix": 1,
+  "La Crête des Mélèzes": 2,
+  "Le Cougneton": 1,
+  "Le Jas du Sanglier": 3,
+  "Le Lièvre Blanc": 2,
+  "Le Plateau": 0,
+  "Le Relais": 2,
+  "Le Réservoir": 1,
+  "Le Serre": 1,
+  "Les Clots": 0,
+  "Les Ganiayes Noires": 3,
+  "Les Ganiayes Rouges": 2,
+  "Les Marmottes": 2,
+  "Les Trois Loups": 3,
+  "Pra Long": 0,
+  "Pra Vert": 1,
+  "Tête Grosse": 2
+ },
+ "scheme": "colour"
+}

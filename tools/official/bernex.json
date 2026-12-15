@@ -1,0 +1,16 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "La Lèche": 0,
+  "La Mouille": 0,
+  "La Variante": 3,
+  "Le Mont Baron": 2,
+  "Le Petit Combet": 2,
+  "Le Talot": 1,
+  "Les Chalets Verts": 3,
+  "Les Pellys": 2,
+  "Les Plagnettes": 1
+ },
+ "scheme": "colour"
+}
