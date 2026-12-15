@@ -1,0 +1,15 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Akka": 1,
+  "Ekeby": 2,
+  "Hertigen": 1,
+  "Kavaljeren": 2,
+  "Patron": 2,
+  "Rävsvansen": 2,
+  "Sintram": 3,
+  "Ullas väg": 1
+ },
+ "scheme": "colour"
+}
