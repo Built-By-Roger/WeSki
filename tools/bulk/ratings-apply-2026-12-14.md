@@ -23,11 +23,16 @@ Held, live map unchanged:
 - **whistler-blackcomb**: the resort's 2026-27 map (skimap 49838, page 2) hatches the whole Whistler Bowl below Peak
   Lookout red and labels it "Closed for 2027"; OpenStreetMap marks the same runs "(CLOSED FOR 2027)". East Ridge, Sneaky
   Pete, The Coffin, Whistler Bowl Access and Whistler Bowl Shoulder are not named on the resort's map, so they stay hidden
-  (now by hand in `hide`, not only by OpenStreetMap's access tag), with the private Kadenwood Gondola. Whistler Bowl and
-  West Cirque, which the map names inside the closed area, are hidden for this season too, so directions never lead
-  there; show them again from the 2027-28 map. Encore Ridge (newly confirmed) was not joined to any lift either: a walk
-  from the top of the Symphony Express, the map's way into Flute Bowl, now joins it.
+  (now by hand in `hide`, not only by OpenStreetMap's access tag), with the private Kadenwood Gondola. The rebuild leaves
+  out the Whistler Bowl and West Cirque lines OpenStreetMap tags access=no; one untagged Whistler Bowl line is still shown,
+  because hiding it cut off Shale Slope, West Ridge, West Bowl and about 20 more open runs (OpenStreetMap draws no other
+  way to them). Owner's decision whether directions should avoid the closed bowl this season. Surprise and North Face
+  lost their only join through the bowl: listed in `tests/fixtures/connections/whistler-blackcomb.json`, not joined by
+  hand. Encore Ridge (newly confirmed) was not joined to any lift either: a walk from the top of the Symphony Express,
+  the map's way into Flute Bowl, now joins it.
 - **banff-sunshine-village**: a walk link from the top of the Great Divide (Lookout) chair to the top of Delirium Dive.
+  Fresh OpenStreetMap data names the ski-out road "Ski-Out" with access=private (for cars), which hid it: `way_names`
+  keeps it as Banff Avenue, the resort map's name.
 - **wolf-creek**: no better source. The resort's own site serves the same 2025-26 map as skimap 45863
   (`wolfcreekski.com/wp-content/uploads/2026/03/WolfCreekTrailMap_2026_small.pdf`), and the 2019 (21209) and 2023 (26969)
   maps draw the chutes the same way: names along Knife Ridge, in the Waterfall Area, Numbered Chutes and the like carry no
