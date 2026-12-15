@@ -1,0 +1,14 @@
+{
+ "source": "Čertov's own trail map legend (skicertov.sk/zjazdovky), dots read; two-colour runs take the harder",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Balúchovec": 3,
+  "Krivá 1": 1,
+  "Krivá 2": 1,
+  "Lamže": 2,
+  "Luljačka": 2,
+  "Preteková": 3,
+  "Zjazdovka": 2
+ },
+ "scheme": "colour"
+}
