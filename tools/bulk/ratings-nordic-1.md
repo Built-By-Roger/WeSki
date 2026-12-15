@@ -13,6 +13,8 @@ Colour scheme everywhere (green, blue, red, black, ski route). Sources: the reso
 | beitostlen-skisenter | the resort's own piste map (beito.com, nedfartskart 2022), read by hand | 3 harder (Bekkefaret, Stolheisbakken, Stikkløypa: green to red); Nordre Knauseløypa read green, kept. Olabakken, Interskibakken, Kulebakken not named on the map: unrated. Raudalen's runs (Direkten, Henget, Turisten) are not on our map |
 | safsen | Säfsen's own piste status list (safsen.se/vara-oppna-pister) | no change; 5 listed runs not on our map |
 | skimore-oslo | Skimore Oslo's own status list (skimore.no/oslo/status) | 6 pieces harder (Vestkleiva, Hyttlibakken, Murstadbakken: blue to red); 1 unnamed piece hidden; Heimdal and Revekneika spellings fixed |
+| tahko | Tahko's own slope feed behind its interactive map (panoraama.com/tahko: number, name, colour, label point) | 4 harder (Vauhtirinne, Tahko World Cup, Hallelujah: red to black; Hevonkorpi: blue to red). The feed's label points showed OSM's "Pollenpotku" line is Länsiväylä (blue, 7 m) and the unnamed black line beside it is Pollenpotku (4 m): `way_names` fixed. Lännen Kierros read red, kept black. Aurinkolasku renamed Auringonlasku |
+| vuokatinrinteet | the resort's own piste map PDF (vuokatti.fi rinnekartta.pdf, numbered slope list), read by hand | Alakatti harder (blue to red); 2 unnamed pieces hidden; parks and Maxin Lumimaailma unrated |
 
 Map pushes: the live push (`node tools/maps_r2.mjs push`) was refused by the session's permission check on 2026-12-15;
 the maps above are checked and tested but not yet live (see the end of this file).
