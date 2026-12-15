@@ -1,0 +1,19 @@
+{
+ "source": "Val di Fiemme - Obereggen piste map 2024-27 by Cormar (skimap.org 44153): Passo Lavazè - Oclini - Jochgrimm numbered list",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Collegamento bianconero": 1,
+  "Corno Bianco": 2,
+  "Fanti": 1,
+  "La Rocca": 2,
+  "Oclini": 2
+ },
+ "scheme": "colour",
+ "lifts": [
+  "10 Malga Varena",
+  "11 Corno Bianco",
+  "12 La Rocca",
+  "14 Corno Nero 1",
+  "14a Corno Nero 2"
+ ]
+}

@@ -277,5 +277,30 @@
    "len": 542,
    "why": "terrain: the drawn line climbs 20 m"
   }
- }
+ },
+ "skip_pois": [
+  "4vallees4saisons.com",
+  "Abattoirs",
+  "Chambre des vannes",
+  "Chambre des vannes Tracouet",
+  "Combustia",
+  "ELCO mécanique SA",
+  "Local du feu",
+  "Sécurité Novelli",
+  "Télécabine Siviez - Plan du Fou",
+  "Téléphérique Mont-Fort 2",
+  "Téléphérique du Plan du Fou",
+  "Télésiège Combatseline",
+  "Télésiège Novelli",
+  "Téléski Alpage",
+  "Téléski Dent",
+  "Téléski Greppon 1-2",
+  "Téléski Greppon 3",
+  "Téléski Jean-Pierre",
+  "Téléski La Tsa",
+  "Téléski Lac",
+  "Téléski Plan du Fou",
+  "Téléskii Les Chottes",
+  "Usine de Champsec"
+ ]
 }

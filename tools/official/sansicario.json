@@ -1,0 +1,34 @@
+{
+ "source": "Vialattea piste map 2026-27 (skimap.org 45162, page 2): numbered colour badges in this sector, read by eye; run parts named only 'alta'/'bassa'/'bis' left at the map rating",
+ "fetched": "2026-12-15",
+ "runs": {
+  "21": 3,
+  "21bis": 2,
+  "25": 3,
+  "76": 3,
+  "Baby": 1,
+  "Canale Colò": 3,
+  "La Ciclabile alta": 1,
+  "Olimpica alta": 2,
+  "Olimpica bassa": 2,
+  "Olimpica media": 2,
+  "Olympic Centre alta": 1,
+  "Olympic Centre bassa": 1,
+  "Puffi alta": 1,
+  "Puffi bassa": 1,
+  "Variante Baby": 1
+ },
+ "scheme": "colour",
+ "lifts": [
+  "13 SG2F Colò",
+  "14 SC Rio Nero",
+  "35 TC8 Sestriere - Fraiteve",
+  "36 TP Fraiteve",
+  "37/38 SC Fraiteve DX / SX",
+  "39 SG4A Roccia Rotonda",
+  "40 SG4A Ski Lodge - La Sellette",
+  "41 SG4F Baby Sansicario",
+  "42 TP Campo Scuola Sansicario",
+  "43 TC8 Cesana - Ski Lodge"
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "source": "Beitostølen's own piste map (beito.com, nedfartskart Skirama 2022), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Barnebakken": 0,
+  "Bekkefaret": 2,
+  "Carlheisbakken": 2,
+  "Direkten": 3,
+  "Frognerbakken": 0,
+  "Henget": 2,
+  "Kjelkebakken": 2,
+  "Knuteløypa": 0,
+  "Midtre Knauseløypa": 2,
+  "Parkløypa": 0,
+  "Stikkløypa": 2,
+  "Stolheisbakken": 2,
+  "Søndre Knauseløypa": 2,
+  "Turisten": 2,
+  "Tverrløypa": 2
+ },
+ "scheme": "colour",
+ "not_runs": {
+  "Fun Park": "terrain park",
+  "Ski Cross": "ski cross course",
+  "Barneland": "kids' area"
+ },
+ "lifts": [
+  "A Carlheisen",
+  "B Bitihorn Express",
+  "C Barneheisen",
+  "D Ola-Expressen",
+  "E Kjelkeheisen",
+  "F Knauseheisen",
+  "G Beitoheisen"
+ ]
+}

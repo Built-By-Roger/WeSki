@@ -1,0 +1,27 @@
+{
+ "source": "Straja piste map (skimap.org 32106, 2020): numbered legend",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Canal": 3,
+  "Constantinescu": 2,
+  "Lupului": 3,
+  "Mutu": 2,
+  "Platoul Soarelui": 1,
+  "The Plateau of the Sun Slope": 1,
+  "Vf. Straja": 2
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Bandă începători",
+  "Telegondola Straja",
+  "Telescaun & Teleski Constantinescu",
+  "Telescaun 2",
+  "Telescaun 4",
+  "Telescaun Vf. Straja",
+  "Teleschiul 1",
+  "Teleschiul 4",
+  "Teleschiul 5",
+  "Teleschiul 6",
+  "Teleschiul 7"
+ ]
+}

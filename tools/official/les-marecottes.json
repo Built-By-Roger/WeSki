@@ -1,0 +1,17 @@
+{
+ "source": "Les Marécottes piste report on infosnow.ch (infosnow.ch/~apgmontagne/?type=ajax&tab=web-js&id=80&saison=1, the report the resort's site embeds): piste number, name and colour icon",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Eau Neuve": 2,
+  "Eau Neuve (itinéraire non damé)": 2,
+  "Eau Neuve (piste damée)": 2,
+  "Jardin des neiges": 1,
+  "Jardin des neiges (enfants-débutants)": 1,
+  "Le 7": 2,
+  "Le Grand Reck": 3,
+  "Les Lettons": 2,
+  "Les Perrons": 1,
+  "Tsanté": 2
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,40 @@
+{
+ "source": "Pila 2025 piste map (skimap.org 46938): numbered colour badges read from the PDF, names from its printed piste list",
+ "fetched": "2026-12-15",
+ "runs": {
+  "16 Couis 2": 2,
+  "8 Tsa Creusia": 3,
+  "9a": 3,
+  "9b": 3,
+  "Alpage": 2,
+  "Baby Pila": 1,
+  "Bellevue": 3,
+  "Chamolé": 2,
+  "Couis 1": 2,
+  "Couis 2": 2,
+  "Du Bois (Renato Rosa)": 2,
+  "Du Lac (Luciano Poli)": 2,
+  "Gorraz": 2,
+  "Grimondet": 2,
+  "La Chatelaine": 1,
+  "La Châtelaine": 1,
+  "La Nouva": 2,
+  "Leissé": 2,
+  "Lo Goil": 2,
+  "Pista Gare Alto": 2,
+  "Pista Gare Basso": 2,
+  "Plan Perdu": 2,
+  "Plan Praz": 2,
+  "Platta de Grevon": 3,
+  "Prè Noir": 2,
+  "Resselin": 3,
+  "Rientro Villaggio": 1,
+  "Tsa Creuisa": 3,
+  "Variante Grimondet": 2,
+  "Variante Lo Goli": 2
+ },
+ "scheme": "colour",
+ "not_runs": {
+  "Snowpark": "terrain park"
+ }
+}

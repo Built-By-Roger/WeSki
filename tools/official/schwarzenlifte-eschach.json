@@ -1,0 +1,12 @@
+{
+ "source": "Eschach's panorama map legend (skimap.org 48110, 2026), colours read",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Abfahrt Kombiteppich": 1,
+  "Leichte Abfahrt": 1,
+  "Leichte Abfahrt Eschach": 1,
+  "Mittlere Abfahrt": 2,
+  "Panoramaabfahrt": 1
+ },
+ "scheme": "colour"
+}

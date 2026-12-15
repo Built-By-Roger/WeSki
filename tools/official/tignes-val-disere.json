@@ -49,7 +49,7 @@
   "Double M": 2,
   "Edelweiss": 1,
   "Envers de Campanules": 3,
-  "Epena": 2,
+  "Épena": 2,
   "Epilobes": 3,
   "Face": 2,
   "Face de Bellevarde": 3,
@@ -213,5 +213,9 @@
  "lifts_explained": {
   "Cema": "the map's Céma chair (the resort's map prints the name in capitals without the accent)",
   "Fontaine Froide": "the map's TS Fontaine (OpenStreetMap way 23140103, six-seat chair up to the top of Bellevarde beside the Olympique gondola)"
+ },
+ "hide": {
+  "Termignon": "Termignon's t-bars (Termignon 1 and 2) are drawn grey, not as lifts in service, on the resort's 2026-27 piste map, and OpenStreetMap now tags them abandoned or summer-only; the run beside each leads nowhere (2026-12-15 hand check)",
+  "way 23140080": "Termignon's t-bars (Termignon 1 and 2) are drawn grey, not as lifts in service, on the resort's 2026-27 piste map, and OpenStreetMap now tags them abandoned or summer-only; the run beside each leads nowhere (2026-12-15 hand check)"
  }
 }

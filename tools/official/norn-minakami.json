@@ -1,0 +1,14 @@
+{
+ "source": "Norn Minakami course map 2026 (skimap.org 46492): legend colours (green beginner, red intermediate, black advanced); C and E have a red upper and green lower part",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Aコース": 3,
+  "Bコース": 2,
+  "Cコース(中級)": 2,
+  "Cコース(初級)": 0,
+  "Dコース": 0,
+  "Eコース(中級)": 2,
+  "Eコース(初級)": 0
+ },
+ "scheme": "colour"
+}

@@ -31,5 +31,16 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "1149993410": "1 Bärenfalle, Rosstola, Wasen, Rothwald",
+  "657581461": "1 Bärenfalle, Rosstola, Wasen, Rothwald",
+  "913461707": "2 Wässerbodu",
+  "657581463": "3 Lägni",
+  "657581464": "1 Chastelegga",
+  "913137948": "2 Distelmatte",
+  "657581462": "2 Distelmatte",
+  "1148605076": "3 Seepiste",
+  "657581469": "1 Jochtwald"
  }
 }

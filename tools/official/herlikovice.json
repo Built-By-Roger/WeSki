@@ -1,0 +1,17 @@
+{
+ "source": "Herlíkovice's own slope table (herlikovice.cz/zima), colours read from its piste map",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Akademická": 2,
+  "Bubákov": 2,
+  "Dětská": 1,
+  "Lyžařská cesta": 1,
+  "Objezdová": 1,
+  "Panoramatická": 1,
+  "Pětistovka": 2,
+  "Rodinná": 2,
+  "Sportovní": 3,
+  "Školní": 1
+ },
+ "scheme": "colour"
+}

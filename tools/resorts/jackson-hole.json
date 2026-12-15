@@ -12,6 +12,29 @@
   -110.8067,
   43.6232
  ],
+ "skip_pois": [
+  "Apres Vous Condominiums",
+  "Eagles Rest Condominiums",
+  "Four Seasons I Condominiums",
+  "Four Seasons II Condominiums",
+  "Gondola Building",
+  "Gros Ventre Condos North Building",
+  "Gros Ventre Condos South Building",
+  "Jackson Hole Mountain Resort Operations Facility",
+  "La Choumine Condominiums",
+  "Nez Perce Condominiums",
+  "Rendezvous Condominiums",
+  "Sleeping Indian Condos East",
+  "Sleeping Indian Condos West",
+  "Snow Ridge Condominiums",
+  "Teewinot Condominiums",
+  "Tensleep Condos North Building",
+  "Tensleep Condos South Building",
+  "Teton Village Special Fire District",
+  "Timber Ridge Condominiums",
+  "White Ridge Condominiums",
+  "Wind River Condominiums"
+ ],
  "links": [
   [
    "trail:Expert Chutes (bottom)",
