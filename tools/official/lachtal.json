@@ -52,5 +52,12 @@
   "Windkanal": 1,
   "Hirzmannn": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "keep_live": {
+  "46910673": 3,
+  "267944521": 3,
+  "267944523": 3,
+  "267944524": 3
+ },
+ "keep_live_note": "kept at live rating: OSM-only change, not on the resort's list: Skiweg Lachtal, four pieces (black)"
 }

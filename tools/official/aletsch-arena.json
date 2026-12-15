@@ -78,5 +78,10 @@
   "Wartbiel": 1,
   "Wilerriebi": 3
  },
- "blue_black": []
+ "blue_black": [],
+ "keep_live": {
+  "1462727316": 4,
+  "473997348": 4
+ },
+ "keep_live_note": "kept at live rating: OSM-only change, not on the resort's list: Die Abfahrt 1148 m (ski route); also kept at live (ski route): 473997348 (OSM-only change, not on the resort's list)"
 }

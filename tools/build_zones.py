@@ -202,6 +202,13 @@ if official:
                 if hit[1]:
                     T["bb"] = True
             T["ok"] = True
+    # "keep_live": {"<osm way id>": colour class}: a run whose rating the resort's list does not cover and that a fresh
+    # OpenStreetMap download made easier keeps the rating the live map has (the note is in the official json).
+    if official.get("scheme") == "colour":
+        for T in R["trails"]:
+            c = (official.get("keep_live") or {}).get(str(T.get("osm")))
+            if c is not None:
+                T["c"], T["d"], T["ok"] = int(c), official_ratings.COLOUR_LEVEL[int(c)], True
 
 count = {}
 # Steepness check (tools/steepness.py, issue #45): a rating from OpenStreetMap alone that is far easier than the

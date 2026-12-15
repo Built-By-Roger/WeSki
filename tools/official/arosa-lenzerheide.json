@@ -128,5 +128,15 @@
   "Pedra Grossa Abfahrt": 2,
   "Strada Oberer Teil": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "keep_live": {
+  "574761203": 2,
+  "1372036991": 3,
+  "32796739": 4,
+  "32819569": 4,
+  "401267164": 4,
+  "31111515": 4,
+  "31111516": 4
+ },
+ "keep_live_note": "kept at live rating: OSM-only change, not on the resort's list: Diamond Slope (black) and one unnamed 266 m run (red); also kept at live (ski route): 32796739, 32819569, 401267164, 31111515, 31111516 (OSM-only change, not on the resort's list)"
 }

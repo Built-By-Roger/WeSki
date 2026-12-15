@@ -99,3 +99,9 @@ Stowe (2026-27 map uploaded by the owner): unlabelled upper Spruce Peak runs tak
 keep the OpenStreetMap rating because the map gives glades no rating (see the note in `tools/official/stowe.json`).
 Val Thorens's Orelle side was read from `les3vallees.com/media/download/plan-orelle.pdf` (web-fetch agent; curl is
 refused by the proxy for that host): every Orelle run already matched OpenStreetMap.
+
+## Keeping a run at its live rating (2026-12-15)
+
+`"keep_live": {"<OpenStreetMap way id>": colour class}` in `tools/official/<id>.json` (colour scheme only) keeps one
+run at the rating the live map has, for a run the resort's list does not cover that a fresh OpenStreetMap download
+would make easier. `build_zones.py` applies it after the list; put the reason in `keep_live_note`.

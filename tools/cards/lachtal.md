@@ -12,8 +12,8 @@ Built 2026-12-15 by tools/pipeline.py. Terrain: reused from the work folder.
   (no name)
 - info: 1 run pieces hidden (not on the resort's list and not a link)  
   (no name) (1234737378, 18 m): unnamed piece, not on the resort's list, leads nowhere on it
-- info: audit: no rating: 7, stub: 5
-- info: change from the previous build: runs 59 -> 58
+- info: audit: flat black: 1, no rating: 7, stub: 5
+- info: same counts as the previous build
 - pass: ratings checked against the resort's own list  
   48 on the list, 26 matched, 0 corrected from OpenStreetMap
 - pass: reachable from the base: 59 of 59 run pieces
