@@ -35,6 +35,20 @@ def card(name, secs, *x):
     return d
 
 
+# The owner's decision (15 December 2026): every video uses only flyover-80s, the shorts a section of it. It has no
+# steady beat; its hits (sharp rises, measured on the waveform) are at 6.13, 18.19, 34.19, 59.75 and 76.51 s, the
+# strongest at 6.13, 59.75 and 76.51. The 59.75 one is a swell that reaches full level at about 60.25 s: each video
+# starts the track where its own big moment lands on that crest.
+TRACK, HIT = 'design/promo/music/flyover-80s.m4a', 60.25
+
+
+def track80(target, length, hit=HIT):
+    """The section of flyover-80s that puts `hit` at `target` seconds into a video `length` long."""
+    start = round(hit - target, 3)
+    assert start >= 0 and start + length <= 80.0, (start, length)
+    return [{'src': TRACK, 'from': start, 'secs': length}]
+
+
 def crew(n): return f'{o.crew}/{n}'
 def clip(n): return f'{o.clips}/{n}'
 def frame(t): return round(t * 30)   # a frame of the 30 fps footage at t seconds
@@ -72,27 +86,8 @@ if o.video == 'level':
     # set the loudness of finished files again: launch.py level <file.mp4> ...
     for f in o.files:
         level(f)
-elif o.video == '02':
-    # 02 Where Are You? (15 s, store-30s from its start: the end card lands on the drop at 11.62 s)
-    B = BAR
-    L = 15.0
-    end = L - 6 * B + 0.3
-    layers = [
-        {'src': text('t1', B - 0.1, '--style', 'punch', '--pos', 'top', '--text', 'Where are *you?*'), 'at': 0.08},
-        {'src': text('t2', B - 0.1, '--style', 'punch', '--pos', 'top', '--text', 'Which *lift?!*'), 'at': B + 0.04},
-        {'src': text('t3', 2 * B - 0.1, '--style', 'punch', '--pos', 'top', '--text', 'Oh. *There you are.*'), 'at': 2 * B + 0.04},
-        {'src': text('t4', 2 * B - 0.1, '--style', 'punch', '--pos', 'top', '--text', 'Pick a spot. *Meet up.*',
-                     '--sub', 'Friends choose when to share.'), 'at': 4 * B + 0.04},
-    ]
-    build('SWM_02_WhereAreYou_15s_9x16_v01.mp4', {
-        'music': [{'src': 'design/promo/music/store-30s.m4a', 'from': 0, 'secs': L}], 'fade': 0.9,
-        'clips': [
-            {'src': crew('stowe-appear'), 'secs': 4 * B},
-            {'src': crew('stowe-meet'), 'from': 12, 'secs': B},
-            {'src': crew('stowe-meet'), 'from': 300, 'secs': B},
-            {'src': card('card', end, '--kind', 'end', '--big', 'Join a group *free.*', '--line', GUIDE), 'secs': end, 'xf': 0.3},
-        ],
-        'layers': layers})
+elif o.video in ('02', '03'):
+    raise SystemExit('the round-1 cuts 02 and 03 are replaced by V02 and V03 (flyover-80s only)')
 elif o.video == 'V02':
     # Round 2, V02 Where Are You? (15 s). find-your-friends: its bar measures about 2.25 s and its drop hits at 10.0 s
     # in the track; started at 1.0 s, the drop lands at 9.0 s, where the friends converge. Cuts on its bars.
@@ -106,8 +101,8 @@ elif o.video == 'V02':
         {'src': text('t4', F - 0.1, '--style', 'punch', '--pos', 'top', '--text', 'Meet *here.*'), 'at': 3 * F + 0.04},
         {'src': text('t5', 1.5 * F - 0.1, '--style', 'punch', '--pos', 'top', '--text', 'See you *there.*'), 'at': 4 * F + 0.04},
     ]
-    build('SWM_V02_WhereAreYou_15s_9x16_v02.mp4', {
-        'music': [{'src': 'design/promo/music/find-your-friends.m4a', 'from': 1.0, 'secs': L}], 'fade': 0.6,
+    build('SWM_V02_WhereAreYou_15s_9x16_v03.mp4', {
+        'music': track80(9.0, L), 'fade_in': 0.4, 'fade': 0.6,
         'clips': [
             {'src': crew('stowe-group'), 'secs': F},
             {'src': crew('stowe-friend'), 'from': 2, 'secs': F},
@@ -143,8 +138,8 @@ elif o.video in ('V08', 'V08S'):
     end = cuts[-1] - cuts[-2] + 0.3
     clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Join a group *free.*', '--line', GUIDE), 'secs': end, 'xf': 0.3})
     L = cuts[-1]
-    build(f'SWM_{o.video}_MountainInYourPocket_{int(L)}s_9x16_v01.mp4', {
-        'music': [{'src': 'design/promo/music/store-30s.m4a', 'from': 0 if full else 3.848, 'secs': L}], 'fade': 0.25 if full else 0.6,
+    build(f'SWM_{o.video}_MountainInYourPocket_{int(L)}s_9x16_v02.mp4', {
+        'music': track80(drop, L), 'fade_in': 0.4, 'fade': 0.6,
         'clips': clips, 'layers': layers})
 elif o.video == 'V03':
     # Round 2, V03 Explore the Mountain (15 s, store-30s from 3.848 s: the drop at 7.772 s). Jackson Hole, Zermatt,
@@ -159,8 +154,8 @@ elif o.video == 'V03':
                      '--count-secs', '1.2', '--text', 'mountains. *Free 3D maps.*'), 'at': cuts[2] + 0.04},
     ]
     end = cuts[5] - cuts[4] + 0.3
-    build('SWM_V03_ExploreTheMountain_15s_9x16_v01.mp4', {
-        'music': [{'src': 'design/promo/music/store-30s.m4a', 'from': 3.848, 'secs': 15.0}], 'fade': 0.6,
+    build('SWM_V03_ExploreTheMountain_15s_9x16_v02.mp4', {
+        'music': track80(drop, 15.0), 'fade_in': 0.4, 'fade': 0.6,
         'clips': [
             {'src': clip('jackson-hole-arc'), 'from': 60, 'secs': cuts[1]},
             {'src': clip('zermatt-reveal'), 'from': 0, 'secs': cuts[2] - cuts[1]},
@@ -185,8 +180,8 @@ elif o.video == 'V04':
         layers.append({'src': text(f't{k}', secs - 0.1, '--style', 'punch', '--pos', pos, '--text', words[k]), 'at': cuts[k] + 0.04})
     end = cuts[-1] - cuts[-2] + 0.3
     clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Ski *your level.*', '--line', GUIDE), 'secs': end, 'xf': 0.3})
-    build('SWM_V04_SkiYourLevel_20s_9x16_v01.mp4', {
-        'music': [{'src': 'design/promo/music/store-30s.m4a', 'from': 0, 'secs': 20.0}], 'fade': 0.6, 'clips': clips, 'layers': layers})
+    build('SWM_V04_SkiYourLevel_20s_9x16_v02.mp4', {
+        'music': track80(11.62, 20.0), 'fade_in': 0.4, 'fade': 0.6, 'clips': clips, 'layers': layers})
 elif o.video in ('V05', 'V06'):
     # Round 2, V05 Pick Your Powder Day and V06 Relive Your Day (15 s each, store-30s from 3.848 s: drop at 7.772 s).
     drop = 7.772
@@ -197,14 +192,14 @@ elif o.video in ('V05', 'V06'):
         cuts = [0, g(-2), g(0), g(1.5), g(2.5), 15.0]
         shots = [('stowe-fc-weekend', 0), ('stowe-weather', 0), ('stowe-radar', 6), ('stowe-fc-day', 0)]
         words = ['Saturday or *Sunday?*', 'Check *both elevations.*', 'See what’s *coming.*', 'Find the *best window.*']
-        big, line, name = 'Pick *your day.*', 'Full forecast requires a pass.', 'SWM_V05_PickYourPowderDay_15s_9x16_v01.mp4'
+        big, line, name = 'Pick *your day.*', 'Full forecast requires a pass.', 'SWM_V05_PickYourPowderDay_15s_9x16_v02.mp4'
     else:
         # Jay Peak, one tracked demo day: the live Stats tab (held), then the same day replayed from History.
         # Today's day and its replay are free; earlier days need a pass, hence "past days".
         cuts = [0, g(-2), g(0), g(2.5), 15.0]
         shots = [('jay-peak-day', 0), ('jay-peak-day', 62), ('jay-peak-day-replay', 45)]
         words = ['How many *runs?*', 'Today’s stats *are free.*', 'Replay past days *with a pass.*']
-        big, line, name = 'Relive *your day.*', 'Today’s stats are free. A pass unlocks saved days and replays.', 'SWM_V06_ReliveYourDay_15s_9x16_v01.mp4'
+        big, line, name = 'Relive *your day.*', 'Today’s stats are free. A pass unlocks saved days and replays.', 'SWM_V06_ReliveYourDay_15s_9x16_v02.mp4'
     clips, layers = [], []
     for k, (nm, frm) in enumerate(shots):
         secs = cuts[k + 1] - cuts[k]
@@ -212,7 +207,7 @@ elif o.video in ('V05', 'V06'):
         layers.append({'src': text(f't{k}', secs - 0.1, '--style', 'punch', '--pos', '73%' if 'fc' in nm or 'weather' in nm or 'radar' in nm or nm == 'jay-peak-day' else 'top', '--text', words[k]), 'at': cuts[k] + 0.04})
     end = cuts[-1] - cuts[-2] + 0.3
     clips.append({'src': card('card', end, '--kind', 'end', '--big', big, '--line', line), 'secs': end, 'xf': 0.3})
-    build(name, {'music': [{'src': 'design/promo/music/store-30s.m4a', 'from': 3.848, 'secs': 15.0}], 'fade': 0.6, 'clips': clips, 'layers': layers})
+    build(name, {'music': track80(drop, 15.0), 'fade_in': 0.4, 'fade': 0.6, 'clips': clips, 'layers': layers})
 elif o.video == 'V07':
     # Round 2, V07 Bring the Crew (15 s). find-your-friends from 0: measured accents at 5.5 and 7.75 s and its drop at
     # 10.0 s (bars of about 2.25 s from 1.0 s); the price comes in at 7.75 and holds through the drop.
@@ -227,7 +222,7 @@ elif o.video == 'V07':
         layers.append({'src': text(f't{k}', secs - 0.1, '--style', 'punch', '--pos', 'top', '--text', words[k], *extra), 'at': cuts[k] + 0.04})
     end = cuts[-1] - cuts[-2] + 0.3
     clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Bring *the crew.*', '--line', 'Crew Season Pass: you and three friends. Location sharing is optional.'), 'secs': end, 'xf': 0.3})
-    build('SWM_V07_BringTheCrew_15s_9x16_v01.mp4', {'music': [{'src': 'design/promo/music/find-your-friends.m4a', 'from': 0, 'secs': 15.0}], 'fade': 0.6, 'clips': clips, 'layers': layers})
+    build('SWM_V07_BringTheCrew_15s_9x16_v02.mp4', {'music': track80(7.75, 15.0), 'fade_in': 0.4, 'fade': 0.6, 'clips': clips, 'layers': layers})
 elif o.video == 'V01':
     # Round 2, V01 Your Mountain. Your Crew. (80 s, internal extended master). flyover-80s whole, from 0. No steady
     # beat to cut on (see V01S): the cuts follow the list's times.
@@ -260,7 +255,7 @@ elif o.video == 'V01':
             low = any(x in src for x in ('globe', 'forecast', 'radar', 'look')) or src.endswith('jay-peak-day')
             layers.append({'src': text(f't{k}', span - 0.1, '--style', 'punch', '--pos', '73%' if low else 'top', '--text', words), 'at': t0 + 0.04})
     clips.append({'src': card('card', 3.3, '--kind', 'end', '--big', 'Join a group *free.*', '--line', GUIDE), 'secs': 3.3, 'xf': 0.3})
-    build('SWM_V01_YourMountainYourCrew_80s_9x16_v01.mp4', {'music': [{'src': 'design/promo/music/flyover-80s.m4a', 'from': 0, 'secs': 80.0}], 'fade': 0.05, 'clips': clips, 'layers': layers})
+    build('SWM_V01_YourMountainYourCrew_80s_9x16_v02.mp4', {'music': [{'src': 'design/promo/music/flyover-80s.m4a', 'from': 0, 'secs': 80.0}], 'fade': 0.05, 'clips': clips, 'layers': layers})
 elif o.video == 'V01S':
     # Round 2, V01S Your Mountain. Your Crew. (60 s, social). flyover-80s fitted to 60 s with its own ending kept
     # (fitmusic.py, the owner's rule for that track). The track has no steady beat to measure (it is a cinematic
@@ -294,28 +289,6 @@ elif o.video == 'V01S':
         low = any(x in src for x in ('globe', 'forecast')) or src.endswith('jay-peak-day')
         layers.append({'src': text(f't{k}', secs - 0.1, '--style', 'punch', '--pos', '73%' if low else 'top', '--text', words), 'at': t0 + 0.04})
     clips.append({'src': card('card', 3.3, '--kind', 'end', '--big', 'Join a group *free.*', '--line', GUIDE), 'secs': 3.3, 'xf': 0.3})
-    build('SWM_V01S_YourMountainYourCrew_60s_9x16_v01.mp4', {'music': wav, 'fade': 0.05, 'clips': clips, 'layers': layers})
-elif o.video == '03':
-    # 03 Explore the Mountain (15 s, store-30s from its start: the end card on the drop). Zermatt from above, a lift
-    # at Stowe close up, the app's own globe with every mountain, the dive into Stowe (its cloud fade left out).
-    B = BAR
-    L = 15.0
-    end = L - 6 * B + 0.3
-    layers = [
-        {'src': text('t1', 2 * B - 0.1, '--style', 'punch', '--pos', 'top', '--text', 'This is a *ski map.*'), 'at': 0.08},
-        {'src': text('t2', B - 0.1, '--style', 'punch', '--pos', 'top', '--text', 'Built from real *terrain data.*'), 'at': 2 * B + 0.04},
-        {'src': text('t3', 2 * B - 0.1, '--style', 'punch', '--pos', '72%', '--text', 'Over *1,300* mountains.'), 'at': 3 * B + 0.04},
-        {'src': text('t4', B - 0.1, '--style', 'punch', '--pos', 'top', '--text', 'Free to explore *in 3D.*'), 'at': 5 * B + 0.04},
-    ]
-    build('SWM_03_ExploreTheMountain_15s_9x16_v01.mp4', {
-        'music': [{'src': 'design/promo/music/store-30s.m4a', 'from': 0, 'secs': L}], 'fade': 0.9,
-        'clips': [
-            {'src': clip('zermatt-reveal'), 'secs': 2 * B},
-            {'src': crew('stowe-lift'), 'from': 20, 'secs': B},
-            {'src': crew('stowe-globefill'), 'from': 22, 'secs': 2 * B, 'speed': 2},
-            {'src': crew('stowe-globe'), 'from': 186, 'secs': B + 0.4, 'xf': 0.4},
-            {'src': card('card', end, '--kind', 'end', '--big', 'Find your *mountain.*', '--line', 'Free 3D maps of over 1,300 mountains.'), 'secs': end, 'xf': 0.3},
-        ],
-        'layers': layers})
+    build('SWM_V01S_YourMountainYourCrew_60s_9x16_v02.mp4', {'music': wav, 'fade': 0.05, 'clips': clips, 'layers': layers})
 else:
     raise SystemExit(f'no recipe for video {o.video}')

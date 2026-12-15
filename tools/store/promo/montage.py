@@ -108,7 +108,7 @@ elif music.endswith('store-30s.m4a'):
 else:
     inputs += ['-ss', str(ms), '-i', music]
     src = f'[{an}:a]'
-chains.append(f"{src}atrim=0:{total:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.04,afade=t=out:st={max(0, total - fade):.3f}:d={fade},"
+chains.append(f"{src}atrim=0:{total:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={float(R.get("fade_in", 0.04))},afade=t=out:st={max(0, total - fade):.3f}:d={fade},"
               f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
 out = R['out']
 os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
