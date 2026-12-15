@@ -1,10 +1,10 @@
 {
  "id": "orcieres-merlette",
  "reachable": [
-  104,
-  104
+  102,
+  102
  ],
- "auto_joins": 3,
+ "auto_joins": 4,
  "rule_joins": [
   "Snowpark (bottom) ski 132 m",
   "Fontainon (top) ski 128 m"
@@ -12,15 +12,17 @@
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
- "official": null,
+ "official": [
+  37,
+  68,
+  0
+ ],
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
  },
- "notes": [
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Clot, ESF, Soleil, jardin des neiges"
- ],
- "seconds": 212,
+ "notes": [],
+ "seconds": 30,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-15"
 }
