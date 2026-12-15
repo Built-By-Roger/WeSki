@@ -12,3 +12,5 @@ Japanese maps: green, red, black (`--colour`). Live push of each map needs R2; w
 | hodaigi | skimap 49548 (resort map with numbered course names) | 15 runs; 2 harder (パノラマ, スラローム); not live yet |
 
 Note (2026-12-15): `tools/official_ratings.py` key()/loose() used to drop non-Latin characters, so Japanese-only names shared one key and a rating could land on unrelated runs. Fixed; furano and gala-yuzawa-snow were re-applied after the fix (their live maps from before the fix carry one wrong run each: プリンス on furano, 林道湯の沢線 on gala) and need a new push.
+| honokidaira | skimap 46665 (resort's course map, four levels; both black levels read as black) | 15 runs; no change; エアターンコース read easier, kept; ナラの木, チャンピオン not on our map; not live yet |
+| white-world-oze-iwakura | skimap 49549 numbers + the resort's slope guide names | 14 runs; no change; みずなら, とちの木 not on our map; not live yet |
