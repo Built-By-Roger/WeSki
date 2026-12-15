@@ -383,7 +383,7 @@
   "lifts": 6,
   "zones": false,
   "bytes": 227534,
-  "checked": false,
+  "checked": true,
   "ext": [
    2324,
    1680
