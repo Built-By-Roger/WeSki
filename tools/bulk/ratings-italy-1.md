@@ -35,6 +35,7 @@ can get easier; picture maps go through `ratings_finish.py`, which keeps the map
 | centar-ravna-planina-pale-center-ravna-p | Ravna Planina 2025 map (skimap 41397) | no change; only run 1 could be tied to our names |
 | sansicario | Vialattea 2026-27 map (skimap 45162, page 2), numbered badges in this sector | 15 entries; the 'alta'/'bassa'/'bis' parts left at the map rating (see below); harder: 21 and 76 (red to black), Olimpica bassa (blue to red) |
 | sestriere | same map | Kandahar Agnelli, Standard, 62 (red to black), 4 (blue to black), 32, 3 (blue to red) harder; parts left at the map rating |
+| sulden | Intermaps data behind seilbahnensulden.it's map, checked against the site's piste table | 3 harder (Rosim: red to black; 6 and 11 Marlet: black to ski route); Madritsch left out (a black piece under that name) |
 
 Two matching problems in `tools/official_ratings.py` `key()` (reported to the parent session, not changed here):
 - it keeps only a-z and 0-9, so Greek, Cyrillic and Japanese names all become "" and match each other. Pelion
@@ -53,7 +54,7 @@ Held:
   clients. Buffaure's own small map numbers runs 1a-15 with no name list.
 - lagazuoi-5-torri, san-vito-di-cadore, auronzo: Cortina map (skimap 30158) has numbered badges only; 4 runs could be
   placed by position only (Armentarola, Lagazuoi red; Donariè, Ansiei blue): not applied.
-- sulden: only a regional panorama (skimap 43842). champorcher, brusson: Monterosa maps print no run names.
+- champorcher, brusson: Monterosa maps print no run names.
   kranjska-gora: runs numbered 1-20, no names (our 3 names are not on it). passo-stelvio-stilfserjoch: only a corner of
   the Alta Valtellina panorama, no run names.
 - 3-5-3-5-pigadia, kartepe, scistica-zum-zeri, saint-gree-di-viola, rein-in-taufers-riva-di-tures-rein-in-ta: no named
