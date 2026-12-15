@@ -66,6 +66,8 @@ Many Alpine trail maps print a number instead of a name, so reading the map give
 
 A resort where most numbers stay unmatched (Obertauern: 61 of 83 numbered pieces, OpenStreetMap names only the lift
 areas) is held rather than counted as checked.
+A changed rating is logged in the official json (`changes`: source, date, method), and a rating read by eye needs a second
+independent read before it counts: `docs/LINE_ACCURACY.md`, "Automatic checks".
 
 ## Reading a trail map
 

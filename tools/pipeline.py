@@ -40,6 +40,7 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -499,6 +500,16 @@ def card(rid, cfg, logs, before, terrain_note, notes):
         add(False, "ratings NOT checked: not ready to go live",
             "make tools/official/<id>.json (a feed if there is one, else the trail map: see docs/ADDING_MOUNTAINS.md)")
 
+    # automatic checks for hand-check fixes (tools/line_checks.py, docs/LINE_ACCURACY.md)
+    try:
+        import line_checks
+        lc, gate = line_checks.card_items(rid, logs.get("live_map"), f"{os.path.dirname(logs['live_map'])}/{rid}.cut.json" if logs.get("live_map") else None)
+        for it in lc:
+            add(*it)
+        logs["height_gate_failed"] = gate
+    except Exception as e:   # a check that cannot run is a line on the card, never a stopped build
+        add(False, "line checks could not run", str(e)[:200])
+
     guess = [t["name"] or "(no name)" for t in shown if t.get("u") and t.get("len", 0) > 100]
     add(not guess, f"{len(guess)} shown runs rated by guess", ", ".join(sorted(set(guess)))[:500])
 
@@ -619,6 +630,10 @@ def one(rid, opt):
             os.remove(dem)  # the terrain must cover the larger area: download it again
         opt = {**opt, "terrain": True}
     before = snapshot(rid)
+    live = f"{w}/{rid}.live.resort.json"   # the previous live map, kept for tools/line_checks.py (height gate, moved lines, ratings)
+    if os.path.exists(f"{ROOT}/public/data/{rid}/resort.json") and not opt["checks_only"]:
+        shutil.copy(f"{ROOT}/public/data/{rid}/resort.json", live)
+    logs["live_map"] = live
     tnote = "not rebuilt (--checks-only)" if opt["checks_only"] else terrain(rid, cfg, bbox, dem, opt, log)
 
     off = f"{ROOT}/tools/official/{rid}.json"
@@ -678,6 +693,8 @@ def one(rid, opt):
     result = card(rid, cfg, logs, before, tnote, notes)
     if cfg.get("auto"):
         metrics(rid, cfg, logs, notes)
+    if opt["r2"] and not opt["checks_only"] and logs.get("height_gate_failed"):
+        raise StepFailed(f"{rid}: height gate failed (summit or base moved more than 25 m against the live map): not uploaded; see tools/cards/{rid}.md")
     if opt["r2"] and not opt["checks_only"]:  # never without --r2: R2 is what the live app serves
         run(["node", "tools/maps_r2.mjs", "push", rid], log)
     return result

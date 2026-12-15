@@ -83,15 +83,32 @@ def tag_reason(f):
 
 
 for f in R["trails"] + R["lifts"]:
-    f.pop("hide", None); f.pop("unl", None); f.pop("unof", None); f.pop("review", None)
+    f.pop("hide", None); f.pop("unl", None); f.pop("unof", None); f.pop("review", None); f.pop("hide_src", None)
+
+# A named run is hidden "by hand" (official json "hide") only when two sources agree that the resort does not show it
+# (resort list and trail map, interactive map data: owner's decision 2026-12-15, tools/line_checks.py). With one
+# source it stays drawn, faded and labelled "not on the resort's trail map", and is printed as "run kept". The old
+# plain-text form counts as one source written into the reason: it still hides, unless --strict-hide.
+sys.path.insert(0, HERE)
+from line_checks import hide_entry, second_source_ok  # noqa: E402
+STRICT_HIDE = "--strict-hide" in sys.argv or os.environ.get("WESKI_STRICT_HIDE") == "1"
 
 T, L = R["trails"], R["lifts"]
+KEPT = []
 # 1. runs that are never shown
 for t in T:
     r = HIDE.get(t["name"]) if t["name"] else None
+    by_name = r is not None
     # "way <osm id>": one piece of a name the resort uses elsewhere (Belleayre's second "Esopus" on the old Highmount slope)
     r = r or HIDE.get(f"way {t.get('osm')}")
-    r = r and f"hidden by hand: {r}"
+    entry = hide_entry(r) if r else None
+    if entry and t["name"] and by_name and not second_source_ok(entry, STRICT_HIDE):
+        t["unof"] = 1
+        KEPT.append((t, entry[0]))
+        r = None
+    elif entry:
+        r = f"hidden by hand: {entry[0]}"
+        t["hide_src"] = entry[1] or ["plain-text reason (one source)"]
     if not r and not t.get("ok") and t["name"] not in CONFIRM:
         r = tag_reason(t)
     if r:
@@ -109,7 +126,7 @@ SURFACE = ("carpet", "magic_carpet", "rope_tow", "platter", "t-bar", "drag", "j-
 cand = []
 for l in ([] if NO_LIST else L):
     if l["name"] in HIDE:
-        l["hide"] = f"hidden by hand: {HIDE[l['name']]}"; continue
+        l["hide"] = f"hidden by hand: {hide_entry(HIDE[l['name']])[0]}"; continue
     if l["name"] in CONFIRM_LIFTS:
         continue
     r = tag_reason(l)
@@ -221,6 +238,8 @@ if LIST:
         print(f"  lift hidden: {l['name']} ({l['osm']}): {l['hide']}")
     for l, why in rev_l:
         print(f"  lift to review: {l['name']} ({l['osm']}, {l.get('kind')}, {l.get('len')} m): {why}")
+    for t, why in KEPT:
+        print(f"  run kept: {t['name']} ({t['osm']}, {t['len']} m): only one source says it is not on the resort's list ({why[:120]})")
     for t in sorted(hid_t, key=lambda t: -t["len"]):
         k = (t["name"], t["hide"])
         print(f"  run hidden: {t['name'] or '(no name)'} ({t['osm']}, {t['len']} m): {t['hide']}")
