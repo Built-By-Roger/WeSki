@@ -412,5 +412,8 @@
    "White Rabbit",
    "White Rabbit Lower"
   ]
+ },
+ "lifts_explained": {
+  "Cirque Sled": "listed on the resort's feed; not in OpenStreetMap (checked 2026-12-15 hand check #487) and its place is unknown, so it is not drawn"
  }
 }
