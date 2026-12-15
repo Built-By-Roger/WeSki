@@ -1,31 +1,19 @@
 {
- "source": "Borgafjällbackarna's piste map with its printed run list (skimap.org 22424, 2020; same list on 16023, 2018); OpenStreetMap rated every run one level harder, the printed list is used as read, 2026-12-15",
+ "source": "Borgafjällbackarna's piste map with its printed run list (skimap.org 22424, 2020; same list on 16023, 2018), a third-party copy that may be out of date. Where it reads EASIER than OpenStreetMap the harder OSM rating is kept (not confirmed as the resort's own current list); only entries equal to or harder than the map are applied, 2026-12-15",
  "fetched": "2026-12-15",
  "runs": {
   "Alaska": 4,
-  "Barnbacke": 0,
   "Björnhotellet": 4,
-  "Björnryggen": 3,
   "Droppen": 4,
   "Familjespåret": 0,
-  "Harhoppet": 2,
   "Hippierännan": 4,
   "Järvspåret": 1,
   "Lilla Björn": 0,
-  "Logången": 1,
-  "Minkspåret": 0,
-  "Mårdsvängen": 3,
   "Narnia": 4,
   "Navet": 4,
-  "Renvägen": 0,
-  "Rävsmygen": 2,
   "Strålen": 4,
   "Trollskogen": 4,
-  "Vargstupet": 2,
-  "Vargungen": 0,
-  "Vinkeln": 4,
-  "Älgpasset": 1,
-  "Äventyrspist": 1
+  "Vinkeln": 4
  },
  "scheme": "colour",
  "not_runs": {
