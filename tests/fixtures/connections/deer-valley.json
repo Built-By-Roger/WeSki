@@ -1,21 +1,14 @@
 {
- "checked": "2026-11-23",
+ "checked": "2026-12-15",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
- "unreachable": {
-  "Georgeanna": "probably Deer Valley's new East Village (Expanded Excellence) terrain whose lifts are not in OpenStreetMap yet; the terrain from the run end climbs 5-17 m over 0.8-1.5 km to the nearest lift (2026-11-23)"
- },
- "dead_end": {
-  "Black Forest": "probably Deer Valley's new East Village (Expanded Excellence) terrain whose lifts are not in OpenStreetMap yet; the terrain from the run end climbs 5-17 m over 0.8-1.5 km to the nearest lift (2026-11-23)",
-  "Molly's": "probably Deer Valley's new East Village (Expanded Excellence) terrain whose lifts are not in OpenStreetMap yet; the terrain from the run end climbs 5-17 m over 0.8-1.5 km to the nearest lift (2026-11-23)",
-  "Tycoon": "probably Deer Valley's new East Village (Expanded Excellence) terrain whose lifts are not in OpenStreetMap yet; the terrain from the run end climbs 5-17 m over 0.8-1.5 km to the nearest lift (2026-11-23)",
-  "Georgeanna": "probably Deer Valley's new East Village (Expanded Excellence) terrain whose lifts are not in OpenStreetMap yet; the terrain from the run end climbs 5-17 m over 0.8-1.5 km to the nearest lift (2026-11-23)",
-  "Flat Iron": "probably Deer Valley's new East Village (Expanded Excellence) terrain whose lifts are not in OpenStreetMap yet; the terrain from the run end climbs 5-17 m over 0.8-1.5 km to the nearest lift (2026-11-23)"
- },
+ "unreachable": {},
+ "dead_end": {},
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
  "doubled": {
   "Daly Chute 1 ~ Daly Chute 2": "Daly Chutes 1, 2 and 3 are separate side-by-side chutes 10-15 m apart that meet at the bottom (aerial photo and OpenStreetMap agree); not drawn twice (2026-11-23)",
   "Daly Chute 2 ~ Daly Chute 3": "Daly Chutes 1, 2 and 3 are separate side-by-side chutes 10-15 m apart that meet at the bottom (aerial photo and OpenStreetMap agree); not drawn twice (2026-11-23)"
- }
+ },
+ "note_2026_12_15": "Hand check (#487): Georgeanna, Flat Iron, Molly's and the East Village stubs are no longer drawn (not on the 2026-27 resort list), so their entries are removed."
 }

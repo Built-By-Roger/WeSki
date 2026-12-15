@@ -1,0 +1,91 @@
+# Hand check: the method, one mountain at a time
+
+Written 2026-12-15 (issue #487) after Vail, Breckenridge, Park City and Keystone. A session with no other context can
+follow it. The order of mountains is `tools/bulk/hand-check-priority.md`. Read `CLAUDE.md` first; its rules apply.
+Leave Whistler Blackcomb, Banff Sunshine and Wolf Creek alone, and never touch `claude/ratings-r1`.
+
+## Setup, once per session
+
+```
+pip install rasterio pyproj scipy shapely   # the map tools need them; they are not on the machine
+npm ci                                      # tools/mountain_cards.mjs needs the local playwright
+export PW_CHROMIUM=/opt/pw-browsers/chromium
+```
+
+- Pull only the mountain you are on: `node tools/maps_r2.mjs pull <id>`. Never `pull --all`: many sessions share
+  one Cloudflare limit.
+- Before rebuilding, check there is no open Map Studio pull request for it: `git ls-remote origin 'refs/heads/studio/*'`.
+- Keep a copy of what skiers have now, to compare against:
+  `curl -s -A weski-build -o <scratch>/live/<id>/resort.json https://skiwithme.builtbyroger.app/data/<id>/resort.json`
+  (it has no routing graph; that file is pass-gated).
+
+## Per mountain
+
+1. **Rebuild with today's OpenStreetMap:** `python3 tools/pipeline.py <id> --no-index` (no `--r2`). Read the diff of
+   `tools/cards/<id>.md` and the log in `/tmp/weski-pipe/<id>.log`. If a step fails, it is usually OpenStreetMap
+   changing under us. For example, Breckenridge's Freeway park was retagged `snow_park`, so a `zones.park` name
+   vanished; it was fixed with `as_runs` plus a `confirm` entry in the official json.
+2. **Compare with the live map:** total length per run name, hidden pieces, places (pois) and lifts, new against live
+   (a 20-line python script). Explain every run that appears, disappears or changes by more than about 15 m:
+   - A new line that is not on the resort's map, such as Vail's "BC", goes under `hide` {name: reason with the
+     source and date} in `tools/official/<id>.json`. Never show what the resort does not show.
+   - A run OpenStreetMap renamed (for example, the skiers' name moved to `piste:name` and the way now carries a road
+     name) gets `way_names` {way id: name} plus a dated note in `way_names_notes`.
+   - Never make a rating easier on an unclear reading.
+3. **Section 3 and 3b:** the card must say "ratings checked against the resort's own list", "0 shown runs rated by
+   guess" (or only unlisted connecting pieces), and its hidden pieces must make sense.
+4. **Lifts:** compare the official json's `lifts` with `resort.json` lifts (names normalised; "Express" against
+   "Hi-Speed Six-Pack" is the same lift). Every listed lift must be on the map, or explained under
+   `lifts_explained`. Check the kinds: chair, gondola, surface (T-bar, platter) or carpet. Unlisted small lifts
+   (carpets, kids' chairs) may stay.
+5. **Whole resort:** `python3 tools/whole_check.py <id>` must print `<id>: ok`.
+6. **Joins and directions:** `python3 tools/check_connections.py <id>`. "unreach", "deadend", "liftend", "core",
+   "uphill" and "doubled" must be 0 or allow-listed with a reason in `tests/fixtures/connections/<id>.json`. Look at
+   the long joins: a walk with many points is a real OpenStreetMap path (fine); a straight made-up join over 300 m
+   needs a look. Directions to every lift top are tested by `tests/resorts.test.js`, which routes between every pair
+   of lift ends with the app's own router.
+7. **Places:** list `resort.json` pois other than lift ends. Fix spellings with `poi_names` {OSM name: resort
+   spelling} (Breckenridge: Vista Haus, Ski Hill Grill), and drop non-places (information boards, numbered buildings)
+   with `skip_pois`. Only fix names you are sure of. Since 2026-12-15, `build_data.py` leaves out buildings named
+   after a lift.
+8. **Runs that climb:** `node tools/check_downhill.mjs <id>`. For each one over 12 m:
+   `node tools/fit_terrain.mjs <id> <osm ids> --pic <dir>`, then look at the picture. Write it (`--write`) only when
+   the fitted line stays on the same run and moves 70 m or less. `way_pts` cannot move a run drawn from an area
+   outline: the build prints "way_pts: ... left as it is". Remove that entry and note the climb instead. Park City's
+   ridge runs stay as mapped (see `docs/LINE_ACCURACY.md`).
+9. **Aerial photos** (USA `naip`, Switzerland `swiss`, France `ign`, Austria `at`, Japan `gsi`):
+   - `python3 tools/align_trails.py <id> <src> --only all --shift`. `--shift` needs `--only all`, or it says "no
+     photos". Set `shift_m` only when the best shift is over 6 m and clearly better (Vail: 0.42 to 0.45 at 9 m,
+     not set).
+   - `python3 tools/align_trails.py <id> <src> --only all --json <f> --debug <dir>`.
+   - The USGS photo server often answers 504. Failed cells are retried on the next run (empty files in
+     `/tmp/align-cache`). A big mountain takes 30 to 60 minutes, so run it in the background and work on the next steps.
+   - Look at the debug pictures of runs off by more than 15 m with strong evidence. On open bowls and wide slopes,
+     the found strip is usually the neighbouring run: leave it. Move a line (`--write --osm`) only under the safety
+     rules in `docs/LINE_ACCURACY.md`. Say in the row how many runs had no photo.
+10. **Rebuild** after any config change (`pipeline.py <id> --no-index`), and run steps 2, 6 and 8 again.
+11. **Mountain card:** the pipeline makes it. If the card says "no mountain card", run
+    `node tools/mountain_cards.mjs <id>`. If the map did not change, revert the card diff, but keep a new card when
+    the old one showed other counts than the map (Park City).
+12. **Tests with only your maps on disk:** move the other map folders out of `public/data` (keep `jay-peak`), then
+    `npm test`. `tests/resorts.test.js` and `tests/connections.test.js` must pass for your mountain.
+13. **Row:** add "Full check <date> (#487), sections 3, 3b and 4: ..." to the mountain's row in "Where each mountain
+    stands" in `docs/MOUNTAIN_CHECKLIST.md`: what passed, what was fixed, what is left and why. Add it to the done
+    table in `tools/bulk/hand-check-priority.md`.
+14. **Commit and push** to your `claude/...` branch after every mountain. Plain subject, what changed for skiers,
+    no model names.
+15. **Live:** the owner approved pushing checked maps live once tests pass: `node tools/maps_r2.mjs push <id>`
+    (only if the map changed). A pushed map is live at once. If the push is refused, note it and move on.
+
+## When a mountain counts as "full check"
+
+All of these must hold:
+- Ratings checked (the official json exists, nothing rated by guess that the resort rates), and the existence check
+  is read.
+- Every listed lift is on the map or explained, with the right kind.
+- `whole_check.py` is clean, and connections have nothing new or unexplained.
+- Every lift top is reached in the tests.
+- The places are read.
+- No run climbs over 12 m without a written reason.
+- The aerial check has been run and its flagged runs looked at (or the row says how many had no photo).
+- Tests pass, and the row is written.
