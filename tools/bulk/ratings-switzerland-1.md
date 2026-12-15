@@ -24,12 +24,12 @@ red (taken as red), 18 half red/black (taken as black). Resort ids found by scan
 | bergbahnen-disentis | same list | live: Cuolm da Vi blue → red (5 pieces); Acletta, Cungieri read black, kept as routes; 1 unnamed piece hidden |
 | zillertal-arena | Intermaps zillertal.intermaps.com/zillertalarena | live: 30 pieces harder (numbered runs 11, 51-55, 53a; Krummbach, Hochalmkar, Isskogel ski route); Hochalmkar's blue entry held (map red); "Sportabfahrt" kept apart from "18 Sportabfahrt" (`not_same`); runs whose number sits in the wrong area (2, 10) left unrated; 3 unnamed pieces hidden |
 
-## Ready but not pushed live (auto mode blocked `maps_r2.mjs push`, 2026-12-15)
+## Pushed later (auto mode first blocked `maps_r2.mjs push`; the owner approved the push on 2026-12-15)
 
-Official lists committed and tests passed; the live maps still need `node tools/maps_r2.mjs push <id>`, and the index's
-"checked" flag for them is left false until then.
+Official lists committed and tests passed; live since the owner's go-ahead on 2026-12-15 (R2 already held 48 of them,
+pushed by another session from this branch; the other 11 were uploaded then).
 
-| Mountain | Source | Result once pushed |
+| Mountain | Source | Result |
 | --- | --- | --- |
 | see | Intermaps kappl_see (kappl-see.com) | 14 harder (ski routes 26, 34, 41, Adrenalin, Boden-, Hinterkopfroute; Rossmooswaldabfahrt → black; Zeinisabfahrt → red) |
 | splugen-tambo | spluegen.ch status page | 1 harder (Funpiste blue → black); Tröglipiste Freeride unrated |
@@ -69,9 +69,9 @@ Official lists committed and tests passed; the live maps still need `node tools/
 
 ### Austria-1 (second list, given by the controller)
 
-All ready, tests passed, not pushed (see above). Sources are the resorts' own typed lists unless noted; readers matched names, numbers and positions.
+All live (pushed with the list above). Sources are the resorts' own typed lists unless noted; readers matched names, numbers and positions.
 
-| Mountain | Source | Result once pushed |
+| Mountain | Source | Result |
 | --- | --- | --- |
 | hochoetz-kuhtai | Intermaps kuehtai_hochoetz | 26 harder (Ochsengarten, Brunnenkopf, Mittelstationsabfahrt → red; ski routes 3-5 → route; Gaiskogel, Wiesberg take black, Schwarzmoos red, as each name covers two colours); Wetterkreuz runs unrated |
 | gerlitzen-alpe | Intermaps gerlitzen | 15 harder (ski routes 29-33 → route; shared pieces take the piste's colour) |
