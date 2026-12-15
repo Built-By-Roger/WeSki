@@ -1,0 +1,11 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Fis-ka": 2,
+  "Preteková": 2,
+  "Tréningová": 2,
+  "Výuková": 1
+ },
+ "scheme": "colour"
+}
