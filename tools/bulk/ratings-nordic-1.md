@@ -23,3 +23,5 @@ Map pushes: the live push (`node tools/maps_r2.mjs push`) was refused by the ses
 (twice, also in the resume session). The earlier session's edited maps were lost with it, so the 13 maps above were
 pulled again, re-applied from the committed `tools/official/<id>.json` files (no run got easier, tests/resorts,
 connections and cards pass) and are checked but NOT live. To make them live: `node tools/maps_r2.mjs push <ids>`.
+
+| rukatunturi-ruka | Ruka's own slope list (ruka.fi/en/slopes; page shows levels, not colours: mapped Very easy green, Easy blue, Intermediate red, Challenging black; slope-map legend not checked) | 6 pieces harder (Pessari steep x2, Vuosseli x2, Masto II x2). Front Slope no. 2 listed red, map has a black piece: kept black. Treeride areas, parks and pipe left unrated. 11 unnamed pieces hidden. Tests pass; NOT live (push refused) |
