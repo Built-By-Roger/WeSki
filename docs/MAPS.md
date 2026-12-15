@@ -112,7 +112,9 @@ easier one, and a step above the limit is never dropped as too short.
 
 1. Write `tools/resorts/<id>.json`: `id`, `name`, `region`, `tz`, `area_name` (the name of the resort's
    `landuse=winter_sports` area in OpenStreetMap, used to keep neighbouring ski areas out), optional
-   `slow_zone_trails`, `parks`, `parks_between`, `two_way_lifts`, `skip_pois`, `zones_source`, `rename` (name
+   `slow_zone_trails`, `parks`, `parks_between`, `two_way_lifts`, `skip_pois`, `poi_names` ({OpenStreetMap name: the resort's spelling}
+   for misspelled places; since 2026-12-15 a named building that carries a lift's name is left out as a place: it is
+   the lift's station), `zones_source`, `rename` (name
    corrections), `base_link` (how far apart two lift bases may be and still be one base area), `isolated_lifts` (a
    village tow that really is not connected), `building_range`, `poi_range` (keep only places this close to the skiing,
    for resort towns), `dem_only` (drop what the elevation model does not cover), `extra_lifts` (railways and funiculars

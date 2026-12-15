@@ -1,6 +1,6 @@
 # Steamboat (steamboat)
 
-Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-15 by tools/pipeline.py. Terrain: reused from the work folder.
 
 **215 runs (195 named, 132.0 km), 23 lifts. 1 things to look at.**
 

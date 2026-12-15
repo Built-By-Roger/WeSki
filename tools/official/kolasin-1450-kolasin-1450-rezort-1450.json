@@ -1,0 +1,17 @@
+{
+ "source": "Kolasin 1450 piste map 2025 (skimap.org 32626, 574 px): only the readable badges",
+ "fetched": "2026-12-15",
+ "runs": {
+  "1": 2,
+  "2": 2,
+  "4": 3
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Catov Do",
+  "Cupovi",
+  "Jezerine",
+  "Kljuc",
+  "Vilina Voda"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "source": "Adelboden-Lenk region trail map (skimap.org 44969), Betelberg piste numbers and colours",
+ "fetched": "2026-12-15",
+ "runs": {
+  "1 - Leiterli Stoss": 1,
+  "10": 2,
+  "13 - Hasler-Wallegg": 1,
+  "17": 1,
+  "2": 1,
+  "4": 3
+ },
+ "scheme": "colour"
+}

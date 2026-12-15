@@ -1,0 +1,24 @@
+{
+ "source": "Airolo-Pesciüm winter trail map (skimap.org 49846), piste numbers and colours",
+ "fetched": "2026-12-15",
+ "runs": {
+  "(01) Ravina-Airolo": 2,
+  "(02) Cassinello": 2,
+  "(03) Cassinello": 2,
+  "(04) Pista La Doris": 3,
+  "(05) Varozzei": 3,
+  "(05a) Varozzei": 3,
+  "(06) Mottoni": 3,
+  "(06a) Mottoni": 3,
+  "(07) Catino": 3,
+  "(08) Sasso della Boggia - Ravina": 2,
+  "(09) Sasso della Boggia - Pesciüm": 3,
+  "(09a) Sasso della Boggia - Pesciüm": 3,
+  "(09b) Sasso della Boggia - Pesciüm": 3,
+  "(10) Pesciüm - Airolo": 3,
+  "(11) Comasnè": 2,
+  "(11a) Comasnè": 2,
+  "(11c) Comasnè": 3
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,30 @@
+{
+ "source": "https://winter.intermaps.com/zugspitz_arena/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
+ "fetched": "2026-12-15",
+ "runs": {
+  "1 - Talabfahrt": 1,
+  "10-Abzweiger unter Gaistallift": 1,
+  "10-Issental": 1,
+  "10a-Klawing": 1,
+  "11 - Hochfeldern": 1,
+  "11 - Umfahrung (Gaistalberg)": 1,
+  "11a - Bielers Hang": 2,
+  "12 - Gaistal": 1,
+  "13 - Böhmig": 2,
+  "2 - Ganghofer": 1,
+  "2a -Steilhang/Ganghofer": 2,
+  "2b - Bordercross/Ganghofer": 1,
+  "3 - Klämmli": 1,
+  "3 - Klämmli (Almplatz)": 1,
+  "3 - Klämmli (zum Issental)": 1,
+  "4 - Jägerhütte": 2,
+  "5 - Hochbrand": 2,
+  "7 - Rennstrecke": 2,
+  "8-Panorama": 3,
+  "9 - Illegale": 2,
+  "9 - Mitte": 2,
+  "9 - Steilhang": 2,
+  "Klämmli-Abfahrt": 1
+ },
+ "scheme": "colour"
+}

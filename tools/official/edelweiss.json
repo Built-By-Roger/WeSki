@@ -1,0 +1,11 @@
+{
+ "source": "Edelweiss ski resort map 2023 (skimap.org 30287): legend line markers (green beginner, red intermediate, black advanced), read by hand; Scramble A and Challenge left unrated",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Promenade": 2,
+  "Romance": 2,
+  "Smile": 0,
+  "テクニカル": 2
+ },
+ "scheme": "colour"
+}

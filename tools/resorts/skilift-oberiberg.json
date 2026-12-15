@@ -35,5 +35,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "46869244": "Roggen",
+  "46869247": "Roggen",
+  "46869248": "Schwändi",
+  "46869277": "Schwändi",
+  "46869280": "Schwändi",
+  "46869609": "St. Johannesberg",
+  "46869620": "St. Johannesberg"
  }
 }

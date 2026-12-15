@@ -1,0 +1,13 @@
+{
+ "source": "Skilifte Gantrisch-Gurnigel piste map (skiliftegantrischgurnigel.ch, Pistenplan), read by hand, and its infosnow report (xid=311): numbered legend 1-6 and line colours",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Chennel": 2,
+  "Kuhberg": 1,
+  "Langgrätli / Sonnenhang": 2,
+  "Läger": 2,
+  "Red Run": 2,
+  "Waldweg": 1
+ },
+ "scheme": "colour"
+}

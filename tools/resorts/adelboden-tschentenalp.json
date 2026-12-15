@@ -41,5 +41,10 @@
  ],
  "isolated_notes": {
   "Kleinskilift Norro": "rule: not joined to the rest of the lifts on the map"
+ },
+ "way_names": {
+  "557325017": "72 Piste blau",
+  "640158822": "74 Skilift rot",
+  "640158825": "75 Weltcup (Trainingspiste)"
  }
 }

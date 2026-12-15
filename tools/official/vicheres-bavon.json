@@ -1,0 +1,15 @@
+{
+ "source": "Pays du Saint-Bernard status page, Vichères-Liddes tab (saint-bernard.ch plan interactif, 2026-12-14): run names and colours; two runs placed with the official panorama (skimap.org 47125)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "La Chaux": 2,
+  "La Combette": 2,
+  "La Noire": 3,
+  "Le Chameau": 1,
+  "Route de Bavon": 1,
+  "Six niés": 2,
+  "Stade": 2,
+  "Tessure": 2
+ },
+ "scheme": "colour"
+}

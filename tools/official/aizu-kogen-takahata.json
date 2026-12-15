@@ -1,0 +1,17 @@
+{
+ "source": "Aizu Kogen Takahata trail map 2024 (skimap.org 32272): course colours with legend (green beginner, red intermediate, black advanced); Blue In and Blue Center drawn black above and red below: harder taken, read by hand",
+ "fetched": "2026-12-15",
+ "runs": {
+  "オレンジアウトコース": 2,
+  "オレンジインコース": 2,
+  "スーパーブラックコース": 3,
+  "セーフティウェイ": 0,
+  "ブラックコース": 0,
+  "ブルーアウトコース": 2,
+  "ブルーインコース": 3,
+  "ブルーセンターコース": 3,
+  "ブルーハイウェイコース": 0,
+  "レッドコース": 2
+ },
+ "scheme": "colour"
+}

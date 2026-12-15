@@ -1,0 +1,9 @@
+{
+ "source": "Salzburger Sportwelt interactive map data (winter.intermaps.com/salzburger_sportwelt/data), Monte Popolo entries: piste name and difficulty",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Popolo": 2,
+  "Topolino": 1
+ },
+ "scheme": "colour"
+}

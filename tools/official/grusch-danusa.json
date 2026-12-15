@@ -1,0 +1,17 @@
+{
+ "source": "Grüsch-Danusa piste report (gruesch-danusa.ch/pistenbericht, 2026/27): piste number, name and colour, checked against the resort's 9/2026 piste map",
+ "fetched": "2026-12-15",
+ "runs": {
+  "1 Danusapiste/Skicross": 1,
+  "10 Cavadura-Talabfahrt": 4,
+  "2 Danusapiste/Stützlipiste": 1,
+  "3 Fuchspiste": 3,
+  "4 Familienpiste": 2,
+  "5 FIS-Hang": 3,
+  "6 Schwendipiste/Geisterbahn": 2,
+  "7 Vaccapiste": 2,
+  "8 Herbstgaden": 2,
+  "9 Vacca-Talabfahrt": 2
+ },
+ "scheme": "colour"
+}

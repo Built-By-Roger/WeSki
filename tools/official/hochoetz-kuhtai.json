@@ -1,0 +1,33 @@
+{
+ "source": "Kühtai-Hochoetz interactive map data (winter.intermaps.com/kuehtai_hochoetz/data): piste number, name and difficulty; one name over runs of two colours takes the harder",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Alpenrosen": 2,
+  "Balbach-Ochsengarten": 3,
+  "Brunnenkopf": 2,
+  "Brunnenkopf Süd": 2,
+  "DreiSeen": 2,
+  "Gaiskogel": 3,
+  "Hoch Alter": 2,
+  "Hohe Mut": 3,
+  "Hohe Mut - Alpenrosen": 2,
+  "KühTeppich-Übungshang": 1,
+  "Mittelstationsabfhart": 2,
+  "Ochsengarten": 2,
+  "Schwarzmoos": 2,
+  "Skiroute 3": 4,
+  "Skiroute 4": 4,
+  "Skiroute 5": 4,
+  "Skiroute 6 Ochsengarten": 4,
+  "Skiweg Loisl's Schirm": 1,
+  "Skiweg Mohrenkopf": 1,
+  "Skiweg Morhenkopf": 1,
+  "Sonnenlift Skiweg": 1,
+  "Sonnenlift Übungshang": 1,
+  "StartBahn Skiweg": 1,
+  "StartBahn-Übungshang Ost": 1,
+  "StartBahn-Übungshang West": 1,
+  "Wiesberg": 3
+ },
+ "scheme": "colour"
+}

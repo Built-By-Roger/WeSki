@@ -1,0 +1,21 @@
+{
+ "source": "https://winter.intermaps.com/kals_matrei/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Skiroute 15": 4,
+  "Skivariante 16": 4,
+  "Talabfahrt Goldriedbahn": 2
+ },
+ "scheme": "colour",
+ "numbers": {
+  "1": 2,
+  "12a": 2,
+  "15a": 1,
+  "17": 3,
+  "17a": 3,
+  "18": 3,
+  "20": 3,
+  "21": 1,
+  "21a": 1
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "source": "https://winter.intermaps.com/zugspitz_arena/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Almabfahrt": 2,
+  "Familienabfahrt": 1,
+  "Familientalabfahrt": 1,
+  "Hochmoostalabfahrt": 2,
+  "Nordhangabfahrt - Buckelpiste": 3,
+  "Obere Sportabfahrt - Buckelpiste": 3,
+  "Panoramaabfahrt": 2,
+  "Plattensteig": 2,
+  "Skiroute 12": 4,
+  "Skiroute Wolfratshauserhütte": 4,
+  "Standardabfahrt": 2,
+  "Standardtalabfahrt": 2,
+  "Waldabfahrt": 1
+ },
+ "scheme": "colour",
+ "numbers": {
+  "11": 1
+ }
+}

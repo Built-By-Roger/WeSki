@@ -1,0 +1,15 @@
+{
+ "source": "resort trail map (skimap.org), colour lines and numbered badges",
+ "fetched": "2026-12-15",
+ "runs": {
+  "10 Adler-Abfahrt": 2,
+  "11 Fuchs-Piste": 3,
+  "4 Hasen-Piste": 1,
+  "6 Dachs-Piste": 1,
+  "7 Reh-Piste": 1,
+  "8 Bären-Hang": 2,
+  "8a": 2,
+  "9 Luchs-Piste": 2
+ },
+ "scheme": "colour"
+}

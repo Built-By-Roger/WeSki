@@ -1,0 +1,38 @@
+{
+ "source": "See piste list in the Kappl-See interactive map data (winter.intermaps.com/kappl_see/data, linked from kappl-see.com's open-slopes page): piste number, name and difficulty; numbered runs matched by number",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Adrenalin": 4,
+  "Almwiese": 1,
+  "Ascherhütteabfahrt": 2,
+  "Ascherhüttenabfahrt Zugang Versingbahn": 2,
+  "Bodenroute": 4,
+  "Brückenschuss": 3,
+  "Familien-Talabfahrt": 2,
+  "Familienabfahrt": 1,
+  "Furglerblick": 1,
+  "Hinterkopfroute": 4,
+  "Jägerabfahrt": 2,
+  "Kanonenrohr": 2,
+  "Medrigalmabfahrt": 2,
+  "Panoramaabfahrt": 3,
+  "Rossmoosabfahrt": 2,
+  "Rossmooswaldabfahrt": 3,
+  "Skiroute 26 Buckelpiste": 4,
+  "Skiroute 34": 4,
+  "Skiroute 41": 4,
+  "Skiroute 41 Steinbockroute": 4,
+  "Talabfahrt": 2,
+  "Versingabfahrt": 2,
+  "Zeinisabfahrt": 2,
+  "Zeiniseck": 2,
+  "Übungswiese": 1
+ },
+ "scheme": "colour",
+ "numbers": {
+  "12": 2,
+  "14": 1,
+  "20": 2,
+  "25": 3
+ }
+}

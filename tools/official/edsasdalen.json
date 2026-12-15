@@ -1,0 +1,20 @@
+{
+ "source": "Edsåsdalen's own piste status table (edsasdalen.se), grades mapped to colours",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Brädsvängen": 0,
+  "Dalbacken": 2,
+  "Dalvägen": 1,
+  "GA Slalombacken": 4,
+  "Hedungsbacken": 1,
+  "Hedungsvägen": 1,
+  "Kilan": 0,
+  "Köjabacken": 0,
+  "Ravinbanan": 1,
+  "Ravinvägen": 1,
+  "Renfjällsbacken": 2,
+  "Renlöpan": 4,
+  "Solgrytsbacken": 0
+ },
+ "scheme": "colour"
+}
