@@ -2,7 +2,7 @@
 
 For `tools/resorts/<id>.json` (the config), `tools/official/<id>.json` (the resort's own list) and the files the build
 writes. `docs/MAPS.md` ("Building a resort by hand") lists the older keys, `docs/ADDING_MOUNTAINS.md` the ones the pipeline
-adds, and `docs/LINE_ACCURACY.md` the ones that move a line (`shift_m`, `way_pts`).
+adds, and `docs/LINE_ACCURACY.md` the ones that move a line (`shift_m`, `way_pts`) and the checks on them (`run_order` in the config; `hide` with sources, `changes` and `totals` in the official json).
 
 ## Trail fields in `resort.json`
 

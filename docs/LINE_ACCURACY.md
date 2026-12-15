@@ -52,3 +52,63 @@ Photo cells are cached in `$ALIGN_CACHE`.
   and Fantasy Ridge (the photo shows them on their strips; ridge runs), Pine Cone Ridge (hike), Heavenly Sky Chute (no
   safe fit), Zermatt's small rises, SkiWelt 87a (its fit is the Almbahn line).
 - `tools/dev/fmt_config.py` rewrites configs with each [lon, lat] on one line; run it after any tool writes a config.
+
+## Automatic checks for hand-check fixes (owner's decision, 2026-12-15)
+
+`tools/line_checks.py` (tests: `tests/line-checks.test.js`) makes hand fixes to a map safer. A person still decides; the
+checks stop the changes that went wrong before (a line moved onto the next run, a summit that shifted, a run hidden on
+one document's word, a rating changed from a blurry picture). `python3 tools/line_checks.py all <id> --before <live
+resort.json> [--cut <scores>]` runs all five and exits 1 on a failure. `tools/pipeline.py` keeps the previous map
+(`<work>/<id>.live.resort.json`, from the R2 copy on disk: run `node tools/maps_r2.mjs pull <id>` first so it is the
+live one) and puts the results on the score card; a failed height gate also stops the push with `--r2`.
+
+1. **Height gate.** The rebuilt map's `summary.top` and `summary.base` against the previous live map of the same
+   mountain (both measured on the map's own LiDAR). More than 25 m apart fails, with both numbers and, when
+   `sources.terrain` changed, a note that the maps are not from the same LiDAR. The resort's advertised heights are never
+   compared: marketing numbers are not trusted over LiDAR. Usual causes: a different terrain survey, a box that now
+   takes in a higher or lower point, a lift or run that moved.
+2. **Two sources before a named run is hidden.** In `tools/official/<id>.json`, `hide` takes
+   `{"Run": {"reason": "...", "sources": ["resort run list 2026-27", "trail map PDF"], "kind": "not_on_list"}}`. A named
+   run is hidden for "not on the resort's list" only with two different sources (trail map, interactive map data such as
+   Intermaps, the resort's own list). With one, `verify_exists.py` keeps it drawn (faded, labelled "not on the resort's
+   trail map"), prints `run kept: ...` and the score card flags it. Each hidden run carries `hide_src` (its sources) in
+   resort.json. `kind` other than `not_on_list` (`private`, `closed`, `duplicate`) needs no second source. Entries
+   `"way <id>"` (one piece of a doubled line) are not named runs. The old plain-text form (`"Run": "reason"`) still hides,
+   as one source written into the reason, and the card lists those; `--strict-hide` (or `WESKI_STRICT_HIDE=1`) draws
+   them. Use the structured form for every new hide.
+3. **Moved-line review.** For every run whose line differs from the live map by 3 m or more:
+   `python3 tools/align_trails.py <id> <naip|swiss|ign|at|gsi> --review <live resort.json> --debug DIR --json cut.json`
+   scores the old and the new line on the aerial photo (the **photo-cut score**: share of the line, every 10 m, on a
+   visible cleared strip at least 4 m wide with forest within 160 m on both sides; open bowls score 0) and saves one
+   picture per run, old line left (red), new line right (cyan), same photo, open ground green, other runs yellow.
+   `line_checks.py moves <id> --before <live> --cut cut.json` keeps a move only if all of this holds, else the line goes
+   back: the score rises by at least 0.05; no point moved more than 70 m; no extra climb (more than 2 m more than the
+   old line, the check of `check_downhill.mjs`); the same joins (the other runs and lifts touching each end within 12 m);
+   and the fall-line score (how well the line follows the slope: cosine between travel and downslope direction on
+   stretches over 3 degrees) falls by no more than 0.10. Two signals must agree: the visible cut and the fall line.
+   A run with no photo has no score, so its move has no evidence and is sent back for a person. Measured limits: a run on a
+   wide slope scores on the slope, not its own strip, and a smoothed line found from the photo can score lower than a
+   good OpenStreetMap line (Stowe's Townhouse: 0.94 to 0.69), so a lower score means "look", not "the photo is right".
+4. **Tree runs (glades, narrow, overhung; no visible cut): never moved on photo evidence.** A run counts as a tree run
+   with `glade`, a name with glade, woods, trees, forest, wald, bois, gully or chute, or a place in a `run_order` list.
+   `moves` sends every photo-based move of one back ("no visible cut"). Use **neighbour order** instead. From the
+   resort's trail map (not to scale) write, in the resort config, one list per group of side by side runs:
+   `"run_order": [{"area": "Spruce Peak glades", "source": "2026-27 trail map", "runs": ["A", "B", "C"], "anchors": ["A", "C"],
+   "starts": {"B": "Sensation Quad"}, "ends": {"B": "Home Run"}}]`. `runs` are left to right as a skier looks downhill;
+   `anchors` are the runs and lifts with a clear cut that fix the order; `starts` and `ends` say which lift (top or bottom
+   station within 60 m) or run (line within 40 m) each begins and ends at. `line_checks.py order <id>` compares the runs
+   at five shared heights and reports `wrong order against X`, `does not start at X`, `does not end at X`, the gap
+   between the two neighbours, and a run missing from the map. A tree run may move only if it was in the wrong order or at the wrong
+   start or end, and only into the gap between its correct neighbours; then `moves` keeps it only when the new line is in order. Otherwise
+   keep the line and flag "no visible cut". By hand (not automated): reading the order and the start and end off the trail
+   map, choosing the gap's centre, and checking the line against the terrain (the fall line and the gully, not the trees).
+5. **Ratings.** A changed rating (live map against rebuilt) needs an entry in the official json `changes`:
+   `{"run": "X", "from": 1, "to": 2, "source": "resort piste report", "date": "2026-12-15", "method": "list|feed|pdf-text|intermaps|eye"}`.
+   One without source and date fails. A rating read by eye from a picture (`"method": "eye"`) counts only with a second
+   independent read, `"first_read_by": "...", "second_read": {"to": 2, "by": "...", "date": "..."}`: a second reviewer
+   subagent given only the picture crop (not the first reading) and asked for the symbol of each run; it must agree with
+   `to`, else the run keeps its old rating (never easier on an unclear reading). When the resort publishes colour totals
+   put them in the official json as `"totals": {"green": 20, "blue": 30, "black": 15, "double black": 3}` (`red` and
+   `black` for the colour scheme, with `"scheme": "colour"`): the card compares them with the map's named shown runs
+   and flags a colour off by more than 2 or 10%. Resorts count runs differently from OpenStreetMap's pieces, so a
+   mismatch means "look at the list", not "the map is wrong".
