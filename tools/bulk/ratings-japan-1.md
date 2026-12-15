@@ -8,3 +8,7 @@ Japanese maps: green, red, black (`--colour`). Live push of each map needs R2; w
 | nozawa-onsen | skimap 49582 (resort's 2027 map, course list) | 38 runs; 1 harder (Mizunashi B); Skyline split red/black as the map shows; live (pushed 2026-12-15) |
 | furano | skimap 47083 (resort's 2025-26 map; runs labelled by code, matched by position and lifts) | 25 runs; harder: Spies, Sailer, プリンス; Premium Zone, Challenge (map double black, read black), Ladies Downhill (inferred) left unrated; live (pushed 2026-12-15) |
 | gala-yuzawa-snow | gala.co.jp course page (skimap maps have colour lines only) | 17 runs; harder: Entertainment (初中級 taken as red), 下山コース ファルコン; the forest road 林道湯の沢線 shows one level harder as an unrated guess; Bronco B not on our map; south area closed this season; 1 unnamed segment hidden; live (pushed 2026-12-15) |
+| dynaland | skimap 36639 (resort's 2025-26 Takasu Mountains map) | 16 runs; 1 harder (スカイラインA); オトメツリーラン left unrated; not live yet |
+| hodaigi | skimap 49548 (resort map with numbered course names) | 15 runs; 2 harder (パノラマ, スラローム); not live yet |
+
+Note (2026-12-15): `tools/official_ratings.py` key()/loose() used to drop non-Latin characters, so Japanese-only names shared one key and a rating could land on unrelated runs. Fixed; furano and gala-yuzawa-snow were re-applied after the fix (their live maps from before the fix carry one wrong run each: プリンス on furano, 林道湯の沢線 on gala) and need a new push.
