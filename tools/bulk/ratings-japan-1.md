@@ -26,3 +26,8 @@ Note (2026-12-15): `tools/official_ratings.py` key()/loose() used to drop non-La
 | hakuba-iwatake | skimap 41142 (legend; double-diamond read as black) | 5 runs; 2 harder (ViewD, ViewC); ホワイトリボン unrated; ノース read easier, kept; not live yet |
 | sugadaira-taro | skimap 32448 (legend; Taro and Pine Beak areas share names) | 3 runs only; no change; Family, Rabbit, 天狗 unrated (same names in two areas); not live yet |
 | sapporo-kokusai-skiing | skimap 50096 | HELD: no printed legend (colours by convention only); transparent PNG |
+| hakuba-sanosaka-snow | skimap 48939 (bilingual legend) | 6 runs; no change; not live yet |
+| ojiro | skimap 47380 (legend with 5 levels) | 2 runs; 2 harder (小代コース, 大谷第1コース); 初中級/中上級 courses left unrated; not live yet |
+| iox-arosa | skimap 49564 (legend) | 3 runs; no change; アサギリ (初・中級) and ヨーデル unrated; not live yet |
+| 365-imajo-365 | skimap 46592 | HELD: no printed legend, numbered coloured labels only |
+| hakodate-nanae-snowpark | skimap 39702 | HELD: legend marks 上級 red and 中級 purple (not the usual scheme), 2 runs only |
