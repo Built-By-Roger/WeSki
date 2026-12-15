@@ -1,0 +1,11 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Goulet": 2,
+  "Napoléon": 1,
+  "Sapet": 2,
+  "Sapins": 1
+ },
+ "scheme": "colour"
+}
