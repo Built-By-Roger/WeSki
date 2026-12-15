@@ -1,0 +1,19 @@
+{
+ "source": "dolnimorava.cz slope table (colour dots read; numbers 1 and 4 matched to Ondráš and Slamník by the resort's own table)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "4": 2,
+  "Kamila": 2,
+  "Malý Slon": 1,
+  "Mamutíkův skipark": 1,
+  "Ondráš": 1,
+  "Slamník": 2,
+  "Sněžník A": 3,
+  "Sněžník B": 2,
+  "Velký Slon": 2,
+  "Vyhlídková 1": 1,
+  "Vyhlídková 2": 1,
+  "Vyhlídková 3": 1
+ },
+ "scheme": "colour"
+}
