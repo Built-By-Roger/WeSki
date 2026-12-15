@@ -1114,7 +1114,7 @@
   "trails": 32,
   "lifts": 17,
   "zones": true,
-  "bytes": 1478237,
+  "bytes": 1438403,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -1375,7 +1375,7 @@
   "trails": 28,
   "lifts": 13,
   "zones": true,
-  "bytes": 1070009,
+  "bytes": 962478,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -3530,7 +3530,7 @@
   "trails": 21,
   "lifts": 8,
   "zones": true,
-  "bytes": 891188,
+  "bytes": 810317,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -12698,8 +12698,8 @@
   "trails": 55,
   "lifts": 19,
   "zones": false,
-  "bytes": 1130965,
-  "checked": false,
+  "bytes": 1132381,
+  "checked": true,
   "coarse": true,
   "ext": [
    6300,
@@ -12959,7 +12959,7 @@
   "trails": 53,
   "lifts": 20,
   "zones": true,
-  "bytes": 1733402,
+  "bytes": 1498224,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -19231,7 +19231,7 @@
   "trails": 43,
   "lifts": 28,
   "zones": true,
-  "bytes": 1969791,
+  "bytes": 1744864,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -20889,7 +20889,7 @@
   "trails": 10,
   "lifts": 4,
   "zones": true,
-  "bytes": 498287,
+  "bytes": 423545,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -22276,7 +22276,7 @@
   "trails": 0,
   "lifts": 2,
   "zones": false,
-  "bytes": 210380,
+  "bytes": 173601,
   "checked": false,
   "coarse": true,
   "ext": [
@@ -25676,7 +25676,7 @@
   "trails": 15,
   "lifts": 4,
   "zones": false,
-  "bytes": 297090,
+  "bytes": 271000,
   "checked": false,
   "coarse": true,
   "ext": [
