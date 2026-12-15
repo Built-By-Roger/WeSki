@@ -165,6 +165,8 @@ and Advertising Data. The app has no analytics, crash, advertising or push SDK: 
 own code to our own server. `ios-beta/PrivacyInfo.xcprivacy` (the
 app's privacy manifest) says the same: change both together.
 
+Phone backups (`docs/PRIVACY_DATA.md`, "Phone backups") are the skier's own iCloud or Google backup and are not data we collect: no answer changes for them.
+
 **Google Play Data safety** uses the same facts: collected are Location → Precise location (App functionality, Analytics),
 Personal info → Name, Email address and User IDs, Financial info → Purchase history, App activity → Other user-generated
 content (also the rider look kept with an account), App activity → Other actions (the settings that follow a signed-in
