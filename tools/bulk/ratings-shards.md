@@ -97,3 +97,14 @@ mount-buller whakapapa cerro-catedral nevis-range las-lenas cerro-bayo glencoe-m
 
 thredbo la-parva coronet-peak corralco mount-hutt cerro-castor chapelco selwyn-snow porters hillberg detroit-mountain manganui howelson-hill snowland mount-lyford-alpine bryce mont-habitant maple-ridge divisadero-formerly-cerro-el-fraile little-hill dry-hill mount-dobson-field loveland-valley spring-mountain utah-olympic-park long-lake fox-hill valdelen
 
+
+## Before you resume (2026-12-15)
+
+- Names written in Japanese, Cyrillic, Hangul or Greek: `tools/official_ratings.py` used to drop every non-Latin
+  letter, so such names all matched one another, and every run took the hardest rating on the list. The fix is on
+  `claude/ratings-r2` (commit "Match run names written in Japanese, Cyrillic or with accents"). Merge or cherry-pick it
+  before applying any list with such names, then re-apply any map with such names that was already pushed.
+- Japanese PDFs need `apt-get install -y poppler-data`, or their labels come out blank. build_zones needs
+  `pip install shapely`.
+- Cloudflare's API allows 1,200 requests per 5 minutes, shared by every session and the GitHub checks. Pull only the
+  maps you work on.
