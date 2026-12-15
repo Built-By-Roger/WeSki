@@ -102,6 +102,7 @@ const SPOTS = {
     // two pairs split: Maya and Sam on the tram, Jo on the Flyer, Alex at the base
     groupFriends: { maya: ['lift', 'Aerial Tram', 0.4], sam: ['lift', 'Aerial Tram', 0.38], jo: ['lift', 'Flyer Express Quad', 0.45] },
     meetAt: ['trail', 'Interstate', 1],
+    level: { from: 'Flyer Express Quad (top)', to: 'Tramside Base Lodge' },
     meetFriends: { maya: ['trail', 'Harmony Lane', 0.35], sam: ['trail', 'Full Moon', 0.3], jo: ['trail', 'Quarter Moon', 0.3] },
     // the follow camera: Maya skis from the top of the Flyer down the app's blue route; Sam and Jo ski the same way
     follow: { from: ['lift', 'Flyer Express Quad', 1] },
@@ -453,6 +454,22 @@ const SHOTS = {
       await stand(c, me, f);
       if (f % 2 === 0) for (const k of Object.keys(fr)) fr[k].at(plan0[k].pos(T0 + t * SPEED));
       await view(c.page, sm[f], avg(ground, f, 30));
+    });
+    await done(c, fr);
+  },
+  // Customize rider, Costumes: in a group (costumes show there), two costumes tried on (--looks 3,7).
+  async look() {
+    const c = await phone({ hm: '09:10' });
+    const { me, plan, fr } = await crewReady(c, S.groupFriends || S.friends, M.poi(S.lodge));
+    await c.page.evaluate(() => document.querySelector('#tabs [data-tab="group"]').click()); await c.page.waitForTimeout(1500);
+    await c.page.evaluate(() => document.querySelector('[data-act="edit-profile"]')?.click()); await c.page.waitForTimeout(1200);
+    await c.page.evaluate(() => document.querySelector('[data-act="open-sheet"][data-s="customize"]').click()); await c.page.waitForTimeout(1500);
+    await c.page.click('[data-act="cust-tab"][data-v="outfit"]'); await c.page.waitForTimeout(2500);
+    const [a, b] = opt('--looks', '3,7').split(',');
+    await record(c, Math.round((SECS || 5) * FPS), async (f, t) => {
+      await stand(c, me, f); send(fr, plan, f, t);
+      if (f === 24) await tapEl(c, f, `[data-act="look"][data-k="outfit"][data-v="${a}"]`);
+      if (f === 90) await tapEl(c, f, `[data-act="look"][data-k="outfit"][data-v="${b}"]`);
     });
     await done(c, fr);
   },

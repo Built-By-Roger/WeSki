@@ -49,3 +49,21 @@ ChatGPT is the creative director; Claude records the real app and cuts the video
   Friends' movement in `meet` is sped up 6.5 times (their positions are simulated; the app shows them as they come).
 - 02 Where Are You? (15 s, store-30s, Stowe) and 03 Explore the Mountain (15 s, store-30s; Zermatt, Stowe, the globe)
   cut: `design/promo/launch/`. Not tried on a real phone.
+- 2026-12-15 (later): round 2 cut: V02 (v02), V03, V04, V05, V06, V07, V08, V08S, V01S, V01. Files under 15 MB are
+  in `design/promo/launch/`; V03 (21 MB), V08 (26 MB), V01S (37 MB) and V01 (47 MB) stay out of git, in
+  `design/store/.promo-launch/out/` of the session that made them (rebuild: record with `crewcam.mjs` and `fly.mjs`, then
+  `launch.py <video>`). Every cut gets a second loudness pass to -14 LUFS (`launch.py level <files>`).
+- More `crewcam.mjs` shots: `group`, `friend`, `crewscreen`, `orbit`, `follow`, `level` (Route preferences, then
+  Directions at a blue limit; `--warn` for the spot with no route within blue), `day` (the live Stats tab while a demo
+  day is tracked, then its replay from History), `look` (Customize rider, Costumes), `screen` (any screen:
+  `--do`, `--taps`, `--scroll`, `--hscroll`, `--watch` for the Forecast list). Spots per mountain in `SPOTS`: Stowe,
+  Park City, Killington, Jay Peak.
+- Never filmed: the saved day's page in History (it lists lift lines, a wait figure). Wording changed to match the
+  app: "Replay past days with a pass." (today's day and its replay are free), "Find the best window." (four days out
+  the forecast gives time blocks, not three hours). The Group screen's title shows the group code: always a made-up
+  code from the local test server. Forecast, weather and radar are the live data of 15 December 2026: recheck before
+  posting.
+- The music: store-30s cut on its bar grid from the drop (11.62 s); find-your-friends measured at about 2.25 s a bar
+  with its drop at 10.0 s; flyover-80s has no steady beat to measure, so V01 and V01S follow the list's times
+  (V01S fits the track to 60 s with its own ending, `fitmusic.py`). Not tried on a real phone.
+

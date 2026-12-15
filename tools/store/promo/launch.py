@@ -228,6 +228,39 @@ elif o.video == 'V07':
     end = cuts[-1] - cuts[-2] + 0.3
     clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Bring *the crew.*', '--line', 'Crew Season Pass: you and three friends. Location sharing is optional.'), 'secs': end, 'xf': 0.3})
     build('SWM_V07_BringTheCrew_15s_9x16_v01.mp4', {'music': [{'src': 'design/promo/music/find-your-friends.m4a', 'from': 0, 'secs': 15.0}], 'fade': 0.6, 'clips': clips, 'layers': layers})
+elif o.video == 'V01':
+    # Round 2, V01 Your Mountain. Your Crew. (80 s, internal extended master). flyover-80s whole, from 0. No steady
+    # beat to cut on (see V01S): the cuts follow the list's times.
+    rows = [
+        (0, crew('jay-peak-group'), 0, 1, 'Where’s *everyone?*'),
+        (3, crew('jay-peak-appear'), 60, 1, 'There *you are.*'),
+        (7, clip('jay-peak-rise'), 0, 1, 'Meet *SkiWithMe.*'),
+        (11, crew('zermatt-globe'), 0, 0.96, 'Over *1,300* mountains.'),
+        (16, clip('zermatt-orbit'), 0, 1, 'Real terrain *in 3D.*'),
+        (21, crew('zermatt-orbit'), 0, 1, 'Free *to explore.*'),
+        (25, crew('jay-peak-crewscreen'), 0, 1, 'Create *with a pass.*'),
+        (29, crew('jay-peak-follow'), 30, 1, 'Friends choose *to share.*'),
+        (34, crew('jay-peak-meet'), 12, 1, 'Lunch *at one?*'),
+        (38, crew('jay-peak-meet'), 210, 1, 'One spot *for everyone.*'),
+        (43, crew('jay-peak-level-prefs'), 26, 1, 'Pick *your level.*'),
+        (45, crew('jay-peak-level'), 40, 1, None),
+        (49, crew('jay-peak-forecast2'), 0, 1, 'Which day *looks better?*'),
+        (54, crew('jay-peak-radar'), 6, 1, 'Watch *the forecast.*'),
+        (58, crew('jay-peak-look'), 10, 1, 'Who wore it *best?*'),
+        (63, crew('jay-peak-day'), 0, 1, 'Count *the runs.*'),
+        (68, crew('jay-peak-day-replay'), 45, 1, 'Replay past days *with a pass.*'),
+        (73, clip('jay-peak-reveal-golden'), 60, 1, 'Same crew *tomorrow?*'),
+        (77, None, 0, 1, None)]
+    clips, layers = [], []
+    for k, (t0, src, frm, sp, words) in enumerate(rows[:-1]):
+        secs = rows[k + 1][0] - t0
+        clips.append({'src': src, 'from': frm, 'secs': secs, 'speed': sp})
+        if words:
+            span = rows[k + 2][0] - t0 if src.endswith('level-prefs') else secs      # the level title runs over both shots
+            low = any(x in src for x in ('globe', 'forecast', 'radar', 'look')) or src.endswith('jay-peak-day')
+            layers.append({'src': text(f't{k}', span - 0.1, '--style', 'punch', '--pos', '73%' if low else 'top', '--text', words), 'at': t0 + 0.04})
+    clips.append({'src': card('card', 3.3, '--kind', 'end', '--big', 'Join a group *free.*', '--line', GUIDE), 'secs': 3.3, 'xf': 0.3})
+    build('SWM_V01_YourMountainYourCrew_80s_9x16_v01.mp4', {'music': [{'src': 'design/promo/music/flyover-80s.m4a', 'from': 0, 'secs': 80.0}], 'fade': 0.05, 'clips': clips, 'layers': layers})
 elif o.video == 'V01S':
     # Round 2, V01S Your Mountain. Your Crew. (60 s, social). flyover-80s fitted to 60 s with its own ending kept
     # (fitmusic.py, the owner's rule for that track). The track has no steady beat to measure (it is a cinematic
@@ -243,7 +276,7 @@ elif o.video == 'V01S':
         (0, crew('jay-peak-group'), 0, 1, 'Where’s *everyone?*'),
         (3, crew('jay-peak-appear'), 60, 1, 'There *you are.*'),
         (7, clip('jay-peak-rise'), 0, 1, 'Meet *SkiWithMe.*'),
-        (11, crew('zermatt-globe'), 0, 0.83, 'Over *1,300* mountains.'),
+        (11, crew('zermatt-globe'), 0, 0.96, 'Over *1,300* mountains.'),
         (16, clip('zermatt-orbit'), 0, 1, 'Real terrain *in 3D.*'),
         (21, crew('zermatt-orbit'), 0, 1, 'Free *to explore.*'),
         (25, crew('jay-peak-crewscreen'), 0, 1, 'Create *with a pass.*'),
@@ -258,7 +291,7 @@ elif o.video == 'V01S':
     for k, (t0, src, frm, sp, words) in enumerate(rows[:-1]):
         secs = rows[k + 1][0] - t0
         clips.append({'src': src, 'from': frm, 'secs': secs, 'speed': sp})
-        low = any(x in src for x in ('globe', 'forecast', 'jay-peak-day'))
+        low = any(x in src for x in ('globe', 'forecast')) or src.endswith('jay-peak-day')
         layers.append({'src': text(f't{k}', secs - 0.1, '--style', 'punch', '--pos', '73%' if low else 'top', '--text', words), 'at': t0 + 0.04})
     clips.append({'src': card('card', 3.3, '--kind', 'end', '--big', 'Join a group *free.*', '--line', GUIDE), 'secs': 3.3, 'xf': 0.3})
     build('SWM_V01S_YourMountainYourCrew_60s_9x16_v01.mp4', {'music': wav, 'fade': 0.05, 'clips': clips, 'layers': layers})
