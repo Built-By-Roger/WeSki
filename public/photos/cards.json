@@ -155,7 +155,7 @@
   "lifts": 58
  },
  "alta-snowbird": {
-  "made": "2026-12-14",
+  "made": "2026-12-15",
   "runs": 310,
   "lifts": 25
  },
@@ -340,7 +340,7 @@
   "lifts": 6
  },
  "aspen-snowmass": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 129,
   "lifts": 18
  },
@@ -570,8 +570,8 @@
   "lifts": 4
  },
  "big-sky": {
-  "made": "2026-11-25",
-  "runs": 340,
+  "made": "2026-12-15",
+  "runs": 331,
   "lifts": 40
  },
  "big-white": {
@@ -1235,7 +1235,7 @@
   "lifts": 5
  },
  "copper-mountain": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 149,
   "lifts": 23
  },
@@ -1350,8 +1350,8 @@
   "lifts": 3
  },
  "deer-valley": {
-  "made": "2026-11-25",
-  "runs": 235,
+  "made": "2026-12-15",
+  "runs": 232,
   "lifts": 34
  },
  "degersheim": {
@@ -2460,7 +2460,7 @@
   "lifts": 6
  },
  "jackson-hole": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 143,
   "lifts": 17
  },

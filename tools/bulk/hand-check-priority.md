@@ -21,6 +21,12 @@ lift-list check, the directions check to every lift top, place names..."). The r
 | Killington | 2026-12-15, tests pass; map not yet live | one maintenance building dropped as a place; map otherwise unchanged (aerial check still to do) |
 | Steamboat | 2026-12-15, tests pass; map not yet live | numbered townhome buildings dropped as places; map otherwise unchanged (aerial check still to do) |
 | Winter Park | 2026-12-15, tests pass; map not yet live | Cirque Sled explained, Admin Building dropped; some lines re-drawn from OpenStreetMap (aerial check still to do) |
+| Copper Mountain | 2026-12-15, tests pass; map unchanged | five non-place buildings dropped; Indian Ridge name kept (OpenStreetMap rename would have dropped Spillway) |
+| Jackson Hole | 2026-12-15, tests pass; map not yet live | condo blocks and facility buildings dropped as places; runs unchanged |
+| Big Sky | 2026-12-15, tests pass; map not yet live | private Yellowstone Club runs and three lifts no longer drawn; four residences dropped |
+| Alta – Snowbird | 2026-12-15, tests pass; map unchanged | four non-place buildings dropped; Baldy Chutes and High Greeley climbs noted |
+| Deer Valley | 2026-12-15, tests pass; map not yet live | Georgeanna, Flat Iron, Molly's no longer drawn (not on the resort list; owner to look); Lady Morgan Bowl no longer climbs |
+| Aspen Snowmass | 2026-12-15, tests pass; map not yet live | Trestle no longer climbs; four non-place buildings dropped |
 | Beaver Creek (Arrowhead Mountain) | 2026-12-15, tests pass; map not yet live | Anderson Alley and Lamplighter no longer climb; 13 numbered building or sign places dropped; no run, lift or rating changed (aerial check still to do) |
 | Telluride | 2026-12-15, tests pass; map not yet live | Andy's Gold and See Forever no longer climb; Wildcat climb noted; a public-works building and a lift house dropped as places; no rating changed (aerial check still to do) |
 | Stowe | 2026-12-15, tests pass; map not yet live | map refreshed from OpenStreetMap: Stowe Derby Trail now continues to the base, Home Run shorter; no rating changed (aerial check still to do) |
