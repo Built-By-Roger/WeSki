@@ -23,6 +23,7 @@ lift-list check, the directions check to every lift top, place names..."). The r
 | Winter Park | 2026-12-15, tests pass; map not yet live | Cirque Sled explained, Admin Building dropped; some lines re-drawn from OpenStreetMap (aerial check still to do) |
 | Beaver Creek (Arrowhead Mountain) | 2026-12-15, tests pass; map not yet live | Anderson Alley and Lamplighter no longer climb; 13 numbered building or sign places dropped; no run, lift or rating changed (aerial check still to do) |
 | Telluride | 2026-12-15, tests pass; map not yet live | Andy's Gold and See Forever no longer climb; Wildcat climb noted; a public-works building and a lift house dropped as places; no rating changed (aerial check still to do) |
+| Stowe | 2026-12-15, tests pass; map not yet live | map refreshed from OpenStreetMap: Stowe Derby Trail now continues to the base, Home Run shorter; no rating changed (aerial check still to do) |
 
 ## How the order was chosen
 
