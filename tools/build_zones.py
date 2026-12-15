@@ -164,14 +164,16 @@ for T in R["trails"]:
     T.pop("bb", None)
     T.pop("ok", None)
     T.pop("ref", None)
-    if official and official.get("numbers") and tags.get(T.get("osm"), {}).get("ref"):
-        T["ref"] = tags[T["osm"]]["ref"]            # the run's number on the map, so the checker sees it too
+    # the run's number on the map (Swiss maps often carry it as piste:ref only), so the checker sees it too
+    _ref = tags.get(T.get("osm"), {}).get("ref") or tags.get(T.get("osm"), {}).get("piste:ref")
+    if official and official.get("numbers") and _ref:
+        T["ref"] = _ref
 if official:
     find = official_ratings.lookup(official)
     for T in R["trails"]:
         hit = find(T["name"]) if T["name"] else None
         if not hit:                                 # resorts that number their runs instead of naming them
-            hit = official_ratings.by_number(official, T["name"], tags.get(T.get("osm"), {}).get("ref"))
+            hit = official_ratings.by_number(official, T["name"], T.get("ref"))
             # A number in OpenStreetMap can be wrong, and a run matched only by number is not checked by name:
             # never let such a match make a run easier than the map rates it. Listed for a look by hand.
             if hit and official.get("scheme") == "colour" and official_ratings.COLOUR_LEVEL[hit[0]] < T["d"]:
