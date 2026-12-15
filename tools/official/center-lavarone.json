@@ -1,0 +1,25 @@
+{
+ "source": "resort trail map (skimap.org 49857), colour scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Avez del Prinzep": 3,
+  "Baby": 1,
+  "Bertoldi": 1,
+  "Fratelle": 1,
+  "Le Cogole": 1,
+  "Le Stock": 1,
+  "Prack": 1,
+  "Rivetta": 2,
+  "Skiweg Laghetto": 1,
+  "Skiweg Nannufaro": 1,
+  "Skiweg Ninfea": 1,
+  "Skiweg Vivaio": 1,
+  "Sonneck": 1,
+  "Tablat": 2,
+  "Torion": 1,
+  "Ust": 2,
+  "Vesan Primi Passi": 1,
+  "Vezzena": 1
+ },
+ "scheme": "colour"
+}

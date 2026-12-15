@@ -1,0 +1,16 @@
+{
+  "source": "resort trail map (skimap.org 49659), colour scheme",
+  "fetched": "2026-12-15",
+  "runs": {
+    "Bondolero 1": 3,
+    "Bondolero 2": 3,
+    "Bondolero 3": 2,
+    "Campo Scuola": 1,
+    "Campo scuola": 1,
+    "Salarioli": 1,
+    "Sella": 2,
+    "Valletta": 3,
+    "Bondolero 2 (muro)": 3
+  },
+  "scheme": "colour"
+}
