@@ -27,3 +27,16 @@ names and levels), otherwise its trail map.
 | norn-minakami | course map 2026 (skimap 46492): legend colours | 1 harder (Aコース red to black) |
 | snow-park-oze-tokura | map 2021-26 (skimap 22312): typed level on each numbered course | 2 harder (富士見コース green to red; ダイナミックコース red to black) |
 | yamaboku-wild-snow-park | no area on skimap.org | HELD: no trail map found |
+| edelweiss | map 2023 (skimap 30287): legend line markers | no change in ratings; Challenge (our double black) and Scramble A left unrated (the resort's black cannot say double black / marker unclear) |
+| miyagi-zao-shichikashuku | map 2020 (skimap 22438): legend colours | 6 harder (中央 and 東チャレンジバーン to black; 杉の森, 松の森, 侭の台 green to red) |
+| hida-nagareha | skimap 47657 | HELD: the three long courses are labelled only "中・上級" (intermediate to advanced), the others have no level |
+| minami-furano | the resort's own hand-painted course board (skimap 14862, about 2017): printed level per course | 1 harder (Downhill green to black); 2 unnamed segments hidden |
+| katashina-kogen | map 2025 (skimap 41299): level printed after each course name | no change in ratings |
+| shiga-kogen-terakoya | Shiga Kogen Central Area map 2026-27 (skimap 49586): legend line colours | 1 harder (LIPS Course green to red); 2 unnamed segments hidden |
+| ani-mt-moriyoshi | trail map 2024 (skimap 32260): legend colours | no change in ratings |
+| shirakaba-kogen-kokusai | skimap 41164 (2025) | HELD: the map's named courses (メイン, ラビット, サラブレット ...) are not on our map, which has only 夢の平線 |
+| 191-yawata-highland-191, amihari-onsen, fu-s-snow, greenpia-onuma, hakusan-senjo-onsen-seymour, itoigawa-seaside-valley, jeunesse-kurikoma, kyowa-snow-park, mizuho-highland, nayoro-piyashiri, osa, sam-hakusan-ichirino, snowcruse-onze, tateyama-sanroku, winghills-shiratori, yuzawa-park-yuzawa-paku-suki-ba | skimap areas found | HELD: no run on our map has a name, so a list cannot be matched by name (position matching was not attempted); needs the owner's decision or a name-from-position step |
+
+Tests: `npx vitest run tests/resorts tests/connections tests/cards` passed (4 files, 57 tests) with the maps worked on pulled and rated.
+
+Ready to upload (rated and applied, local copies in public/data, not pushed to R2): numajiri, 2in1-shirakaba-2-in-1, muikamachi-hakkaisan, kashimayari-snow, aizu-kogen-takahata, sugadairakogen-pine-beak, prince-hotels-and-resorts-karuizawa, fujimi-panorama, norn-minakami, snow-park-oze-tokura, miyagi-zao-shichikashuku, edelweiss, minami-furano, katashina-kogen, shiga-kogen-terakoya, ani-mt-moriyoshi.
