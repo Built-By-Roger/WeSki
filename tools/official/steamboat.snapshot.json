@@ -1,0 +1,1609 @@
+{
+ "id": "steamboat",
+ "taken": "2026-12-15",
+ "made_by": "tools/resort_snapshot.py",
+ "scheme": "na",
+ "ratings": "na: 0 green, 1 blue, 2 black, 3 double black; colour: 0 green, 1 blue, 2 red, 3 black, 4 ski route",
+ "note": "What the resort itself showed on the day. A closed run is still a run. Coordinates marked 'picture' are not to scale: order and joins only, never distances.",
+ "sources": [
+  {
+   "kind": "mtnpowder",
+   "arg": "6",
+   "what": "the feed behind the resort's own trail report (mtnpowder.com)",
+   "url": "https://mtnpowder.com/feed?resortId=6",
+   "robots": "allowed",
+   "coords": "none",
+   "scheme": "na",
+   "state": "read",
+   "runs": 198,
+   "lifts": 24
+  },
+  {
+   "kind": "list",
+   "arg": "",
+   "what": "the resort's list as stored: Steamboat trail report (resort feed, mtnpowder.com resortId 6)",
+   "url": "tools/official/steamboat.json",
+   "robots": "a file, nothing fetched",
+   "coords": "none",
+   "read_on": "2026-11-17",
+   "scheme": "na",
+   "state": "read",
+   "runs": 193,
+   "lifts": 24
+  }
+ ],
+ "runs": [
+  {
+   "name": "Alarm Clock",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Ambush",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Arc",
+   "rating": 0,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Baby Powder",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Bail Out",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Barrows' Bend",
+   "rating": 0,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Bashor",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "BC Lift Line",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "BC Ski Way",
+   "rating": 0,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Bear Claw",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Between",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Betwixt",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Big Foot",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Big Meadow",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Bird's Beak",
+   "rating": 3,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Biscuits",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Black Powder",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Blizzard",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Boulder Field",
+   "rating": 3,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Boulevard",
+   "rating": 0,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Broadway",
+   "rating": 0,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Buckshot",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Buddy's Run Lower",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Buddy's Run Upper",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Bugs' Run",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Cabin Fever",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Calf Roper",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Chaps",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Cheesy Grits",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Chisholm Trail",
+   "rating": null,
+   "status": "closed",
+   "area": "Snowshoe Trails",
+   "unrated": "Snowshoe",
+   "src": 0
+  },
+  {
+   "name": "Christmas Tree Bowl",
+   "rating": 3,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Chuckwagon",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Chute 1",
+   "rating": 3,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Chute 2",
+   "rating": 3,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Chute 3",
+   "rating": 3,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Closets",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Concentration",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Corridor",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Cowboy Coffee",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Crowtrack",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Cub",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Cyclone",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Dawn",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Daybreak",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Diamond Hitch",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Distraction",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Drop Out",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Dusk",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Duster",
+   "rating": null,
+   "status": "closed",
+   "area": "Snowshoe Trails",
+   "unrated": "Snowshoe",
+   "src": 0
+  },
+  {
+   "name": "Eagles Nest",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "East Face",
+   "rating": 3,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Eclipse",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Edge of the World",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Ego",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Endless Gully",
+   "rating": 3,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Fairway",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Fawn",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Fetcher Glade",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "First Chance",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Flatout",
+   "rating": 0,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Flintlock",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Flying Z",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Flying Z Gulch",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Fools Gold",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Four Points Lift Line",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Frying Pan",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Gate 1",
+   "rating": 3,
+   "status": "closed",
+   "area": "Boundary Access Gates",
+   "src": 0
+  },
+  {
+   "name": "Gate 2",
+   "rating": 3,
+   "status": "closed",
+   "area": "Boundary Access Gates",
+   "src": 0
+  },
+  {
+   "name": "Gate 3",
+   "rating": 3,
+   "status": "closed",
+   "area": "Boundary Access Gates",
+   "src": 0
+  },
+  {
+   "name": "Gate 4",
+   "rating": 3,
+   "status": "closed",
+   "area": "Boundary Access Gates",
+   "src": 0
+  },
+  {
+   "name": "Gate 5",
+   "rating": 3,
+   "status": "closed",
+   "area": "Boundary Access Gates",
+   "src": 0
+  },
+  {
+   "name": "Gate 6",
+   "rating": 3,
+   "status": "closed",
+   "area": "Boundary Access Gates",
+   "src": 0
+  },
+  {
+   "name": "Gate 7",
+   "rating": 3,
+   "status": "closed",
+   "area": "Boundary Access Gates",
+   "src": 0
+  },
+  {
+   "name": "Gate 8",
+   "rating": 3,
+   "status": "closed",
+   "area": "Boundary Access Gates",
+   "src": 0
+  },
+  {
+   "name": "Giggle Gulch",
+   "rating": 0,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Granola Bowl",
+   "rating": 3,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Gravy",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Half Hitch",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Headwall",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Heavenly Daze",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "High Noon",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Highline",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Hogan Park",
+   "rating": 3,
+   "status": "closed",
+   "area": "Boundary Access Gates",
+   "src": 0
+  },
+  {
+   "name": "Hot Cakes",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Huevos",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Huffman's",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Hurricane",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Jess' Cut-Off",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Jump Start",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Kit",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Kuus' Cruise",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Lariat",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Last Chance",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Legends Trees",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Lightning",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Lights Out",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Lil' Rodeo Park",
+   "rating": null,
+   "status": "open",
+   "area": "Terrain Parks",
+   "unrated": "Terrain Park",
+   "src": 0
+  },
+  {
+   "name": "Longhorn",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Lower Concentration",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Lower High Noon",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Lower Valley View",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Mahogany Ridge Lift Line",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Maverick's Half Pipe",
+   "rating": null,
+   "status": "closed",
+   "area": "Terrain Parks",
+   "unrated": "Terrain Park",
+   "src": 0
+  },
+  {
+   "name": "Meadow Lane",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Middle Rib",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Moonlight",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Morningside Liftline",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Mother Nature",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Nash Junction",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Nelson's Run",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "No Names",
+   "rating": 3,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "North St. Pats",
+   "rating": 3,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Norther",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Nostrils",
+   "rating": 3,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "One O'Clock",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Oops",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Outlaw",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Over Easy",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Park Lane",
+   "rating": 0,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Perry Park",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Pony Express Liftline",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Pressure Drop",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Pup",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Quickdraw",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Rabbit Ears Terrain Park",
+   "rating": null,
+   "status": "closed",
+   "area": "Terrain Parks",
+   "unrated": "Terrain Park",
+   "src": 0
+  },
+  {
+   "name": "Rainbow Lower",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Rainbow Upper",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Ramrod",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Rendezvous Way",
+   "rating": 0,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Right-O-Way",
+   "rating": 0,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Rolex",
+   "rating": 2,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Rooster",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Rough Rider",
+   "rating": 0,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Rowel",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Royal Flush",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Rudi's Run",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "See Me",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Shadows",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Short Cut",
+   "rating": 0,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Sideburn",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Sitz",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Sitzback",
+   "rating": 0,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Skeeter's Run",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Skidaddle",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Skyline",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Snooze Bar",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "So What",
+   "rating": 0,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "South Peak Flats",
+   "rating": 0,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Spike",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Spur Run",
+   "rating": 0,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Stampede",
+   "rating": 0,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Storm Peak Catwalk",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Storm Peak North",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Storm Peak South",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Sundial",
+   "rating": 0,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Sundown Liftline",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Sunnyside",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Sunset",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Sunshine Lift Line Lower",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Sunshine Lift Line Upper",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Surprise",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Swinger",
+   "rating": 0,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Ted's Ridge",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "The Gully",
+   "rating": 3,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "The Ridge",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Thick of It",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Three O'Clock",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Tomahawk",
+   "rating": 0,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Tomahawk Face",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Tornado",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Tornado Lane",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Tower",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Traverse",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Triangle 3",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Trick Roper",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Twilight",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Twister",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Two O'Clock",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Two Step",
+   "rating": 3,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Typhoon",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Ultimate Glades",
+   "rating": 3,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Vagabond Lower",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Vagabond Upper",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Valley View",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Velvet",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Vertigo",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Vogue",
+   "rating": 1,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Voo Doo",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Vortex",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Wake Up Call",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Wapiti",
+   "rating": 1,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "West Side",
+   "rating": 2,
+   "status": "open",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "White Out",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Why Not Lower",
+   "rating": 0,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Why Not Upper",
+   "rating": 0,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Wild Blue Way",
+   "rating": 0,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "WJW",
+   "rating": 2,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Yoo Hoo",
+   "rating": 0,
+   "status": "closed",
+   "area": "Steamboat",
+   "src": 0
+  }
+ ],
+ "lifts": [
+  {
+   "name": "Bar-UE",
+   "status": "closed",
+   "type": "Double",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Bashor",
+   "status": "closed",
+   "type": "Double",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Bonanza",
+   "status": "open",
+   "type": "Magic Carpet",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Buckaroo Carpet",
+   "status": "closed",
+   "type": "Magic Carpet",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Burgess Creek",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Christie Peak Express",
+   "status": "open",
+   "type": "High-Speed 6 Chair",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Easy Rider",
+   "status": "closed",
+   "type": "Magic Carpet",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Elkhead Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Four Points",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Greenhorn Ranch Express",
+   "status": "open",
+   "type": "High-Speed Quad",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Mahogany Ridge Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Morningside",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Pony Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "South Peak",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Steamboat Gondola",
+   "status": "closed",
+   "type": "Gondola",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Storm Peak Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Sundown Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Sunshine Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Thunderhead Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Two Whoops 1",
+   "status": "open",
+   "type": "Magic Carpet",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Two Whoops 2",
+   "status": "open",
+   "type": "Magic Carpet",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Wild Blue Gondola Lower",
+   "status": "closed",
+   "type": "Gondola",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Wild Blue Gondola Upper",
+   "status": "closed",
+   "type": "Gondola",
+   "area": "Steamboat",
+   "src": 0
+  },
+  {
+   "name": "Wrangler",
+   "status": "closed",
+   "type": "Magic Carpet",
+   "area": "Steamboat",
+   "src": 0
+  }
+ ]
+}

@@ -1,0 +1,4063 @@
+{
+ "id": "breckenridge",
+ "name": "Breckenridge",
+ "checked": "2026-12-15",
+ "snapshot_taken": "2026-12-15",
+ "sources": [
+  {
+   "kind": "list",
+   "arg": "",
+   "state": "read",
+   "coords": "none",
+   "robots": "a file, nothing fetched",
+   "read_on": "2026-11-17"
+  }
+ ],
+ "scheme": "na",
+ "position_evidence": {
+  "surveyed_runs": 0,
+  "feed_shift": null,
+  "picture_pairs": 0,
+  "picture_mirrored": null,
+  "order_lists": 0,
+  "terrain": true
+ },
+ "runs": 212,
+ "confidence": {
+  "high": 61,
+  "medium": 146,
+  "low": 5
+ },
+ "problems": [],
+ "missing": [],
+ "rows": [
+  {
+   "run": "9 Lives",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "A Chair Line",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Adios",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Alpine Alley",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.3
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Amen",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "American",
+   "confidence": "high",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Angels Rest",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Art's Bowl",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Barton's Breezeway",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.9
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Behold",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Beyond Bowl",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.1
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Blackhawk",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Bliss",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Blue Sky",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.2
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating green from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Bonanza",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Boneyard",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Boreas",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Boundary Chutes",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": true,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "tree run: no visible cut, OpenStreetMap line; its order among neighbours is not yet read from the resort's map"
+   ]
+  },
+  {
+   "run": "Breathless",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating double black from OpenStreetMap (the resort does not rate it)",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Briar Rose",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Brill's Thrill",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Bronc",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "C.J.'s",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Callie's Alley",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Cashier",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Centennial",
+   "confidence": "high",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Chi",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Cimarron",
+   "confidence": "high",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "CJ's Cabin",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating blue from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Claimjumper",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Columbia",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.09,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position (photo found 9% of it)"
+   ]
+  },
+  {
+   "run": "Columbine",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.91,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.8
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (91% of its length)"
+   ]
+  },
+  {
+   "run": "Contact",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Contest Bowl",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Corsair",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Country Boy",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Crazy Ivan 1",
+   "confidence": "low",
+   "rating": "double black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "drawn faded as 'not on the resort's trail map' (one source says so; a second is needed to hide it)",
+    "rating double black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Crazy Ivan 2",
+   "confidence": "low",
+   "rating": "double black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 6.9
+   },
+   "reasons": [
+    "drawn faded as 'not on the resort's trail map' (one source says so; a second is needed to hide it)",
+    "rating double black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Crescendo",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.51,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position (photo found 51% of it)"
+   ]
+  },
+  {
+   "run": "Crosscut",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.41,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position (photo found 40% of it)"
+   ]
+  },
+  {
+   "run": "Crystal",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Cucumber #1",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Cucumber #2",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Cucumber Bowl",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Dark Rider",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Daydream",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Debbie's Alley",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Delirium",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Devils Crotch",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Double Barrel",
+   "confidence": "high",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Doublejack",
+   "confidence": "high",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Duke's Run",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Dwarves",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating double black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Dyersville",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Déjà Vu",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "E Lift Line",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "E.S.P.",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Eagles Nest",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "East Snowbird",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Easy Street",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Echo",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Elan",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Eldorado",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Elysian Fields",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Epiphany",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Euphoria",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.1
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Felicity",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Flapjack",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 1.1
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Forget Me Not",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 1.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Fort Mary B",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Freeway Terrain Park & Pipe",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "kept by hand (official json `confirm`): Breckenridge 2026-27 trail map (Peak 8, Freeway park); OpenStreetMap retagged it",
+    "rating blue from OpenStreetMap (the resort does not rate it)",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Frontier",
+   "confidence": "high",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Frosty's Freeway",
+   "confidence": "high",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "George's Thumb",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Gold King",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Gondola Ski Back",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.2
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Goodbye Girl",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Grits",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Hades",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "High Anxiety",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Hombre",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Horseshoe Bowl",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Horseshoe Bowl North Exit",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.3
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Horseshoe Bowl South Exit",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Horseshoe Bowl Traverse",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Humbug",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Imperial Bowl",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Imperial Ridge",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating double black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Inferno",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Intuition",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 1.6
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Irie",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Joker",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "King",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "King's Way",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "lake chutes",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": true,
+    "climb_m": 1.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "tree run: no visible cut, OpenStreetMap line; its order among neighbours is not yet read from the resort's map"
+   ]
+  },
+  {
+   "run": "Lincoln Meadows",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Little Burn",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.75,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (74% of its length)"
+   ]
+  },
+  {
+   "run": "Little Johnny",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Lobo",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Lost Horizon",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Lower 4 O'Clock",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.49,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.1
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position (photo found 49% of it)"
+   ]
+  },
+  {
+   "run": "Lower American",
+   "confidence": "high",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Lower Bonanza",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Lower Boneyard",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Lower Cashier",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Lower Duke's Run",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Lower Forget-Me-Not",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Lower Lehman",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.9
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Lower Peerless",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Lower Psychopath",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Lower Sawmill",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.39,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.5
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position (photo found 38% of it)"
+   ]
+  },
+  {
+   "run": "Lower Sundown",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Lowest 4 O'Clock",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Lulu",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Mach 1",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Magic Carpet",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.9
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Middle 4 O'Clock",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Middle Snowbird",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Mine Shaft",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Monte Cristo",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Mule",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Mustang",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Needles Eye",
+   "confidence": "low",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 12.7
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "climbs 13 m on the LiDAR: part of the line is not where the run is"
+   ]
+  },
+  {
+   "run": "Nirvana",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating blue from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "No Name",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "North Bowl Traverse",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.9
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Northstar",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Old 2A Lift Line",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Ore Bucket",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.3
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Outlaw",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Park Lane",
+   "confidence": "high",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.1
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Pat's Wonderland",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating double black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Pathfinder",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.4
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Peak 6 Parkway",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.67,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (67% of its length)"
+   ]
+  },
+  {
+   "run": "Peak 7 Bowl",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 7.1
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Peak 8 Transfer",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.1
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Peerless",
+   "confidence": "high",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Pika",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Pioneer",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Porcupine Alley",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating green from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Power line",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Psychopath",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Ptarmigan",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Purgatory",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Quandary",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Queen",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Quiver",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Rapture",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Red Rover",
+   "confidence": "high",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.87,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "found on its cut strip in the aerial photo (87% of its length)"
+   ]
+  },
+  {
+   "run": "Rendezvous",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Respite",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Reverie",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Rip's Ravine",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating blue from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Ripperoo's Forest",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": true,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating green from OpenStreetMap (the resort does not rate it)",
+    "tree run: no visible cut, OpenStreetMap line; its order among neighbours is not yet read from the resort's map"
+   ]
+  },
+  {
+   "run": "Rounder's",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Rustler",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Sanctuary",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Savor",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Sawmill",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.13,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position (photo found 13% of it)"
+   ]
+  },
+  {
+   "run": "Serenity Bowl",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Shock",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Silverthorne",
+   "confidence": "high",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.94,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.5
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "found on its cut strip in the aerial photo (93% of its length)"
+   ]
+  },
+  {
+   "run": "Six Senses",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Sizzler",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Snow White",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Snowflake",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.8
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Solitude",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "South col.",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.3
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Southern Cross",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Spitfire",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Springmeier",
+   "confidence": "high",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.9,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "found on its cut strip in the aerial photo (90% of its length)"
+   ]
+  },
+  {
+   "run": "Spruce",
+   "confidence": "high",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Stampede",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Sublime",
+   "confidence": "high",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Sundown",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Sundown Access",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Swan City",
+   "confidence": "high",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Swinger",
+   "confidence": "high",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "The Back 9",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "The Burn",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": true,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "tree run: no visible cut, OpenStreetMap line; its order among neighbours is not yet read from the resort's map"
+   ]
+  },
+  {
+   "run": "The Dunes",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Tiger",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Tom's Mom",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Toms Baby",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Too Much",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Trinity",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Trygve's",
+   "confidence": "high",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Tunnel",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Twin Chutes",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": true,
+    "climb_m": 0.1
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "tree run: no visible cut, OpenStreetMap line; its order among neighbours is not yet read from the resort's map"
+   ]
+  },
+  {
+   "run": "Twister",
+   "confidence": "medium",
+   "rating": "green",
+   "resort_rating": "green",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.1
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating green as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Union",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 3.2
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating blue from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Upper 4 O'Clock",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Upper Lehman",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Vertical Cornice",
+   "confidence": "low",
+   "rating": "double black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.5
+   },
+   "reasons": [
+    "drawn faded as 'not on the resort's trail map' (one source says so; a second is needed to hide it)",
+    "rating double black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Vertigo",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Volunteer",
+   "confidence": "high",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "found on its cut strip in the aerial photo (100% of its length)"
+   ]
+  },
+  {
+   "run": "Wacky's Chute",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": true,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "tree run: no visible cut, OpenStreetMap line; its order among neighbours is not yet read from the resort's map"
+   ]
+  },
+  {
+   "run": "Wanderlust",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.1
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Way Out",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "West Snowbird",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Whale's Tail",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Whiff",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Whiskey River",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 9.9
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "White Crown",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Windows",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Wirepatch",
+   "confidence": "medium",
+   "rating": "blue",
+   "resort_rating": "blue",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating blue as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Wonderland",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "connecting piece: not named on the resort's list",
+    "rating double black from OpenStreetMap (the resort does not rate it)",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Xanadu",
+   "confidence": "medium",
+   "rating": "black",
+   "resort_rating": "black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 1.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "y chute",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.7,
+    "hand_drawn_share": 0.0,
+    "tree_run": true,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "tree run: no visible cut, OpenStreetMap line; its order among neighbours is not yet read from the resort's map"
+   ]
+  },
+  {
+   "run": "Yugen",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": false,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "OpenStreetMap line that runs downhill; no independent check of its position"
+   ]
+  },
+  {
+   "run": "Zero Chute",
+   "confidence": "low",
+   "rating": "double black",
+   "resort_rating": null,
+   "status": "unknown",
+   "listed": false,
+   "position": {
+    "photo_share": 0.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": true,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "drawn faded as 'not on the resort's trail map' (one source says so; a second is needed to hide it)",
+    "rating double black from OpenStreetMap (the resort does not rate it)",
+    "tree run: no visible cut, OpenStreetMap line; its order among neighbours is not yet read from the resort's map"
+   ]
+  },
+  {
+   "run": "Zoot Chute",
+   "confidence": "medium",
+   "rating": "double black",
+   "resort_rating": "double black",
+   "status": "unknown",
+   "listed": true,
+   "position": {
+    "photo_share": 1.0,
+    "hand_drawn_share": 0.0,
+    "tree_run": true,
+    "climb_m": 0.0
+   },
+   "reasons": [
+    "the resort shows it",
+    "rating double black as the resort's",
+    "tree run: no visible cut, OpenStreetMap line; its order among neighbours is not yet read from the resort's map"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "_note": "Live sources for tools/resort_snapshot.py, per mountain: kind:argument (the kinds are explained at the top of that file). The stored list (tools/official/<id>.json) is always added last. Only sources whose robots.txt lets an automated client read them are listed; the Epic resorts' sites and winter.intermaps.com close those paths, so mountains rated from them have no live source here.",
+ "courchevel-meribel": ["les3vallees:Courchevel+Méribel"],
+ "val-thorens": ["les3vallees:Val Thorens+Orelle"],
+ "palisades-tahoe": ["mtnpowder:61+62"],
+ "mammoth": ["mtnpowder:60"],
+ "steamboat": ["mtnpowder:6"],
+ "winter-park": ["mtnpowder:5"],
+ "deer-valley": ["mtnpowder:49"]
+}

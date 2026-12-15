@@ -204,6 +204,20 @@ if official:
                 if hit[1]:
                     T["bb"] = True
             T["ok"] = True
+    # Two runs of one name with different ratings (Palisades Tahoe's Rock Garden: blue at Alpine Meadows, double
+    # black off KT-22). The list holds one rating per name, so "way_ratings" {OpenStreetMap way id: level, or colour
+    # class on a colour map} in the official json rates one way on its own. Each entry needs its source in
+    # "way_ratings_note".
+    for T in R["trails"]:
+        v = (official.get("way_ratings") or {}).get(str(T.get("osm")))
+        if v is None:
+            continue
+        if official.get("scheme") == "colour":
+            T["c"], T["d"] = int(v), official_ratings.COLOUR_LEVEL[int(v)]
+        else:
+            T["d"] = int(v)
+            T.pop("bb", None)
+        T["ok"] = True
 
 count = {}
 # Steepness check (tools/steepness.py, issue #45): a rating from OpenStreetMap alone that is far easier than the

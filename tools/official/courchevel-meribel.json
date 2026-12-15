@@ -147,7 +147,7 @@
   "Roc Mugnier": 2,
   "Roc de Fer": 1,
   "Rochers": 2,
-  "Roches Grises": 2,
+  "Roches Grises": 3,
   "Rossignol": 1,
   "Saint-Bon": 2,
   "Sanglier": 3,
@@ -182,12 +182,33 @@
   "Snowpark - Turn & Run": "terrain park, racing stadium or slalom zone: not a separate run to draw",
   "Stade Corbey": "terrain park, racing stadium or slalom zone: not a separate run to draw",
   "Stade de Slalom": "terrain park, racing stadium or slalom zone: not a separate run to draw",
-  "Yéti Park": "children's play area (same place as Little Himalaya)"
+  "Yéti Park": "children's play area (same place as Little Himalaya)",
+  "Zen Ferme": "beginner or play zone on the live list (2026-12-15), not a run to draw",
+  "Zen Mickey": "beginner or play zone on the live list (2026-12-15), not a run to draw",
+  "Zen Practice": "beginner or play zone on the live list (2026-12-15), not a run to draw",
+  "Zen Pralong": "beginner or play zone on the live list (2026-12-15), not a run to draw",
+  "Zen Praz": "beginner or play zone on the live list (2026-12-15), not a run to draw",
+  "Zen Tania G2": "beginner or play zone on the live list (2026-12-15), not a run to draw",
+  "Kodiak Area": "beginner or play zone on the live list (2026-12-15), not a run to draw",
+  "Village des Enfants": "beginner or play zone on the live list (2026-12-15), not a run to draw",
+  "Jardin d'enfants Tania": "beginner or play zone on the live list (2026-12-15), not a run to draw",
+  "Moriond - Western Ski Park": "beginner or play zone on the live list (2026-12-15), not a run to draw",
+  "Moriond - Natural Canyon": "beginner or play zone on the live list (2026-12-15), not a run to draw",
+  "Mission Black Forest": "beginner or play zone on the live list (2026-12-15), not a run to draw",
+  "Slalom Park": "racing stadium, slalom zone or sledge run on the live list (2026-12-15), not a separate run to draw",
+  "Stade Croisette": "racing stadium, slalom zone or sledge run on the live list (2026-12-15), not a separate run to draw",
+  "Stade Emile Allais": "racing stadium, slalom zone or sledge run on the live list (2026-12-15), not a separate run to draw",
+  "Stade Moriond": "racing stadium, slalom zone or sledge run on the live list (2026-12-15), not a separate run to draw",
+  "Stade Tania": "racing stadium, slalom zone or sledge run on the live list (2026-12-15), not a separate run to draw",
+  "Stade Village": "racing stadium, slalom zone or sledge run on the live list (2026-12-15), not a separate run to draw",
+  "Moriond - Courchevel Moriond Racing": "racing stadium, slalom zone or sledge run on the live list (2026-12-15), not a separate run to draw",
+  "Piste luge - Courchevel 1850 à Courchevel Village": "racing stadium, slalom zone or sledge run on the live list (2026-12-15), not a separate run to draw"
  },
  "confirm": {
   "Stade": "Courchevel 1650 and Village racing stadiums, drawn grey on the Courchevel map (reserved racing area): shown, OpenStreetMap's rating kept",
   "Grandes Combes": "beside the Grandes Combes lift at Courchevel 1850 (map label belongs to the lift); OpenStreetMap's rating kept",
-  "Ariondaz": "beside the Ariondaz gondola at Courchevel 1650; the map label belongs to the lift and sledge run; OpenStreetMap's rating kept"
+  "Ariondaz": "beside the Ariondaz gondola at Courchevel 1650; the map label belongs to the lift and sledge run; OpenStreetMap's rating kept",
+  "Freeride Lab": "shown since 2026-12-15: the resort shows it (3 Vallées live list: Freeride Lab, open; the piste map draws the Freeride Lab zone below Creux Noirs with an orange dotted access path from Saulire). OpenStreetMap's rating (black) is kept: the live list gives Freeride Lab a red dot and the map draws a red line beside the black Roches Grises, but which of the two lines OpenStreetMap's Freeride Lab way is cannot be told from a map that is not to scale, and a rating is never made easier on an unclear reading"
  },
  "lifts": [
   "Adret",
@@ -279,8 +300,33 @@
   "Loupiot": "beginner lift on the resort's list, not mapped in OpenStreetMap (none found within 6 km)",
   "Ourson": "beginner carpet on the resort's list, not mapped in OpenStreetMap near the resort; the 'Ourson' and 'Oursons' carpets the 6 km search found are at other resorts (45.51 N, and Val Thorens/Orelle side), so they are not added"
  },
- "hide": {
-  "Roches Grises": "served by the Creux Noirs chair, demolished in 2019 and not on the map (OpenStreetMap tags it removed; its note says the pistes are still marked, labelled Freeride Lab since 2022); no lift or mapped hike reaches its top, so directions could not use it",
-  "Freeride Lab": "served by the Creux Noirs chair, demolished in 2019 and not on the map (OpenStreetMap tags it removed; its note says the pistes are still marked, labelled Freeride Lab since 2022); no lift or mapped hike reaches its top, so directions could not use it"
+ "changes": [
+  {
+   "run": "Roches Grises",
+   "from": 2,
+   "to": 3,
+   "source": "Courchevel piste map 2026-27 (les3vallees.com/media/download/plan-courchevel.pdf): in the orange Freeride Lab zone below Creux Noirs the label Roches Grises is written along a black line (a script had matched the label to the red line beside it)",
+   "date": "2026-12-15",
+   "method": "eye",
+   "first_read_by": "session accuracy-snapshots",
+   "second_read": {
+    "to": 3,
+    "by": "second reader given only the map crop",
+    "date": "2026-12-15"
+   }
+  }
+ ],
+ "restored_note": "2026-12-15: Roches Grises and Freeride Lab were hidden by hand on 2026-12-13 because the Creux Noirs chair was removed in 2019. The resort still shows both (piste map 2026-27 and live list), so they are drawn again: closed or hard to reach is not gone. The config joins the top of Roches Grises to the Saulire top (Pas du Lac 2) as a walk, as the map's dotted path does.",
+ "same_as": {
+  "Boulevard Loze": "Boulevard de la Loze",
+  "Bouvreuil Bleue": "Bouvreuil bleu",
+  "Bumpy Run - Bump'N'Jump": "Bumpy Run",
+  "Chardonneret Bleue": "Chardonneret",
+  "Combe Saulire": "Combe de la Saulire",
+  "Combe Tougnète": "Combe de Tougnète",
+  "Couloir Tournier Vertical Xperience": "Couloir Tournier",
+  "Eclipse": "L'Éclipse",
+  "Snowpark - Boardercross": "Boardercross",
+  "Speedy Run - Bump'N'Jump": "Speedy Run"
  }
 }
