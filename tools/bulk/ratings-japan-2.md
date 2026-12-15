@@ -23,3 +23,26 @@ Method notes:
 | hachikogen | skimap 41283, 46719 (2025, 2026) | live: no change; 高丸中間コース read green, kept black |
 | blanche-takayama | skimap 39360 (2025) | live: no change; ファミリーコース not on the map (a green フェアリーコース may be it), left unrated |
 | takasu-snow-park | skimap 31010, 36639 (2024, 2025; the newer 46658 and 41105 are guide maps without levels) | live: 1 harder (ダイナミック green to red: red at the top); バンブー (unclear), パノラマパーク (park) unrated |
+| madarao-kogen-mountain | skimap 41155 (2025, numbered table with badge colours) | 3 harder (Giant, Champion, World Cup); 11 runs read easier or equal (mostly black tree runs: SAWA 1-3, Powder Wave 2, ...), kept at the map's rating; Bear/Kamoshika/Rabbit family trails, Path to No.5 Lift unrated. Reader did not open the zoomed tiles |
+| hakuba-happo-one | skimap 49577 (2026-27) | 1 harder (セントラルコース blue to red); only 8 of 28 names carry a colour on the map (the rest are areas, parks, lifts or unlabelled); リーゼンスラローム read red, moderately sure |
+| aomori-spring | skimap 50021 (2026) | no change; 14 runs checked; 4 connectors, Kids Slope, Panorama Course (two colours) unrated. Reader used the whole map, not the tiles |
+| marunuma-kogen | skimap 47364 (2025-26) | no change; 12 checked; オレンジ上部, シルバー上部 and two connector paths unrated |
+| kandatsu-kogen-kandatsu-kogen-suki-ba | skimap 22368 (2020, low resolution) | no change; 15 checked. The map is six seasons old |
+| myoko-suginohara | skimap 49560 (2026-27) | 1 harder (Shianoki Trail green to red; blue square = intermediate stored red); Park Connection and Suginohara Trail (connectors) unrated |
+| sapporo-teine | skimap 41260 (2025) | no change; 14 checked |
+| miyagi-zao-sumikawasu-snow-park | skimap 22290 (2021) | 3 harder (あとみA, あとみシャドー green to red, あとみB red to black). Map is five seasons old: recheck when a newer one appears |
+| asarigawa-onsen | skimap 46425 (2026) | 3 harder (Green A, Red B red to black, Green B green to red: two colours drawn, harder taken); Purple (colour not in legend) and Yellow A (probably a lift) unrated |
+| kuzuryu | skimap 28801 (2023) | no change; 6 checked |
+| skypark-kurumayama-kogen-skypark | skimap 46625 (2025) | 1 harder (スポーツマン red to black); トレビアン, ビーナス drawn beginner+intermediate, rated red |
+| kitashiga-komaruyama-kitashiga-komaruyam | skimap 46621 (2020) | no change; 5 checked from the Japanese text labels (no symbol legend); 講習バーン unrated |
+| washigatake | skimap 49593 (2026) | no change; 5 checked |
+| jiigatake-snow | skimap 49579 (2026-27) | 2 harder (かもしか, 林間(ドッグラン) green to red: drawn as green dashed, "beginner/intermediate", harder taken); エコーゲレンデ unrated |
+| mount-racey | skimap 41257 (2025) | no change; only 2 runs named on our map |
+
+Held, with the reason:
+- adatara-kogen: the only skimap map is a summer hiking map; no winter source found.
+- tengendai-kogen: map has no difficulty colours, only photos and route lines.
+- aizukogen-nango, echo-valley-nagano-prefecture, geihoku-kokusai, hachimantai-shimokura, iwate-kogen-snow-park, koide, okunakayamakogen, shirakabako-royal-hill, wakasa-hyonosen-wakasa-hyonosen-suki-ba, yuzawa-kogen: the built map has no named runs, so a list cannot be matched by name.
+- sanlaiva, shiga-kogen-nishidateyama, okutadami-maruyama, sugadaira-kogen-davos-hill, minenohara-kogen, naspa-garden-nasupa-suki-gaden, tambara-park: no skimap area found under these names (not searched by a resort website, left for a later pass).
+- iizuna-higashi-kogen, palcall-tsumagoi-hotel: skimap has Iizuna Kogen / Palcall Tsumagoi, but it is not certain they are the same ski area; not matched.
+- madarao-kogen-mountain, hakuba-happo-one, aomori-spring, marunuma-kogen, kandatsu, myoko-suginohara, sapporo-teine and all later "checked" rows: the live R2 push was refused by the permission check in this session, so these maps are NOT live yet; the owner or a later session must run `node tools/maps_r2.mjs push <ids>`.
