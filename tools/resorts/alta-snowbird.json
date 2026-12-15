@@ -1067,5 +1067,14 @@
    "Sunday Saddle Road"
   ]
  ],
- "shared_runs_note": "Sunday Saddle Road (not on the resort's list) was drawn 8-9 m beside Path To Paradise for its whole 173 m: drawn once as Path To Paradise (2026-11-23)."
+ "shared_runs_note": "Sunday Saddle Road (not on the resort's list) was drawn 8-9 m beside Path To Paradise for its whole 173 m: drawn once as Path To Paradise (2026-11-23).",
+ "skip_pois": [
+  "Unified Fire Authority Station 113",
+  "Snowbird / Alta Access",
+  "Mineral Basin Express",
+  "Alta Toll Booth"
+ ],
+ "way_pts": {
+
+ }
 }

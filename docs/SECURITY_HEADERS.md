@@ -8,27 +8,41 @@ the sign-in and sign-out pages). `tests/headers.test.js` fails when the two diff
 
 | Header | Value, in short | What it does |
 | --- | --- | --- |
-| `Content-Security-Policy` | `frame-ancestors 'self'; object-src 'none'; base-uri 'self'` | Enforced. No other website may show the app inside a frame. The app's own legal viewer still can. |
-| `Content-Security-Policy-Report-Only` | the full list below | Not enforced yet: the browser only writes a warning in its console when something would be blocked. |
+| `Content-Security-Policy` | the full list below | Enforced: the browser blocks anything the list does not allow. No other website may show the app inside a frame; the app's own legal viewer still can. |
 | `X-Frame-Options` | `SAMEORIGIN` | The same framing rule for older browsers. |
 | `Strict-Transport-Security` | one year, with sub-addresses | Browsers only ever use https for the site. |
 | `X-Content-Type-Options`, `Permissions-Policy` | as before | Unchanged. |
 | `Referrer-Policy` | `no-referrer` | Other sites are not told which page the visitor came from. The sign-in and sign-out pages use `same-origin`, which their form needs. |
 
-## The full policy (report-only)
+## The full policy
 
 Scripts only from the app itself, Paddle (`*.paddle.com`, plus `public.profitwell.com` which Paddle's script loads when
-Paddle Retain is on) and cdnjs (the Forecast pin map's library). No inline scripts anywhere (the credits page's small
-script moved to `public/legal/credits.js` for this). Inline styles are allowed (the screens use `style=""`). Pictures
+Paddle Retain is on), cdnjs (the Forecast pin map's library) and `static.cloudflareinsights.com` (Cloudflare Web
+Analytics, the visit counts in the privacy policy: Cloudflare adds that script to the live address's pages itself, so it is
+in no file here and the test site, on `workers.dev`, does not get it; it reports to the site's own `/cdn-cgi/rum`).
+No inline scripts anywhere (the credits page's small script moved to `public/legal/credits.js` for this). Inline styles are allowed
+(the screens use `style=""`). Pictures
 from the app, Paddle, OpenFreeMap (pin map) and the Map Studio's photo and shading hosts. Connections to the app,
 Paddle (and ProfitWell) and OpenFreeMap; the app's two live addresses are also named with `wss://`, for the group
 connection, because older iPhone Safari did not count that as the app itself. Workers from the app and `blob:` (the
 pin map's library starts its workers that way). Frames: the app's own pages and Paddle's checkout.
 
 **Adding an outside host** (a new map source, a new payment page): add it to `worker/headers.js`, copy the line into
-`public/_headers`, and run `npx vitest run tests/headers.test.js` and `node tests/smoke/csp.mjs`. The first one reads the
-code and styles in `src/`, `index.html` and `studio/index.html` and fails on an outside host the policy does not name.
-Comments and links people tap do not count. It is a plain text search: an address put together from pieces is not seen.
+`public/_headers`, and run `npx vitest run tests/headers.test.js` and `node tests/smoke/csp.mjs`. A host only the Worker
+asks (from Cloudflare, where the browser's policy does not apply) or only linked to goes into `tests/csp-not-loaded.json`
+with its reason instead.
+
+## What stops a change from breaking a feature (#323)
+
+Three guards, each for a different way a host can go missing:
+
+| Guard | Catches | Cannot catch |
+| --- | --- | --- |
+| `tests/headers.test.js` (in `npm test`) | A new outside address in `src/`, `worker/`, `public/`, `index.html` or `studio/index.html` that is neither in the policy nor in `tests/csp-not-loaded.json`; an entry there that is gone from the code or is in the policy. | It is a plain text search: an address put together from pieces, or one an outside script loads by itself (Paddle's own files), is not seen. Comments and links people tap do not count. |
+| `tests/smoke/server.mjs` and `tests/smoke/csp.mjs` (in `npm run smoke`, the required "Checks" job `smoke-test`) | Anything the enforced policy blocks while the app runs in headless Chrome: start screen, globe, Jay Peak's 3D map and its worker, the weather sheet and its radar, a group with two people (the WebSocket), the pass screen opening Paddle's checkout script, the legal viewer, the Forecast pin map, the legal, About and Studio pages. `server.mjs` runs the real Worker with the live headers from `public/_headers`, and fails if a page comes without the policy. | Outside servers cannot be reached in that run, so what Paddle's script, or any outside script, would load next is not seen. Screens not opened there. Safari and phones. |
+| Reports from browsers (`report-uri /api/csp-report`, `worker/cspreports.js`), listed in the daily email ("Blocked by the security policy yesterday") | Anything blocked on a real visitor's page, including a third party changing its addresses without notice (Paddle moving its checkout to a new host). Seen within a day. | Only after the fact: until the fix is released, that feature stays broken for everyone. Browser add-ons also cause a few reports (their own files are left out; what they inject into the page is not). The phone apps send none (the headers do not reach them). |
+
+`node tools/preview/csp_site.mjs` (below) adds a hand check of the test site, where outside servers answer.
 
 **A new address for the app itself** (`routes` in `wrangler.assets.jsonc`): add it with `wss://` to `LIVE_SOCKETS` in
 `worker/headers.js` and to `public/_headers`; the same test checks this.
@@ -36,21 +50,21 @@ Comments and links people tap do not count. It is a plain text search: an addres
 **Waiting for the checkout trial:** scripts are allowed from all of `*.paddle.com`. Once a real checkout has shown that
 only `cdn.paddle.com` is needed, narrow `script-src` to that host.
 
-## The test site enforces it
+## The test site
 
 The test site (https://skiwithme-preview.cjmcg10.workers.dev, "Test site" in `docs/DEVELOPMENT_PROCESS.md`) sends the same
-headers on its pages and files, made from `worker/headers.js` by `testHeaders` in `tools/preview/testsite.js`, with the
-full policy **enforced**. Every merge reaches it before a release does, so a script or picture the policy blocks is missing
-there first, with a "Content Security Policy" line in the browser's console. Four differences from the live site:
+headers on its pages and files, made from `worker/headers.js` by `testHeaders` in `tools/preview/testsite.js`. Every merge
+reaches it before a release does, so a script or picture the policy blocks is missing there first, with a "Content
+Security Policy" line in the browser's console. Four differences from the live site:
 
-- There is no report-only header: the same policy twice would only write every warning twice.
+- No Cloudflare Web Analytics script (see above).
 - Its own address is added to the connections with `wss://` (the policy itself names only the two live ones), so groups
   also connect in an older iPhone Safari. The live policy is not widened for it.
 - Map files from R2 carry the headers here; on the live site they do not.
 - Its `sw.js` is a stand-in that keeps nothing for offline use, so the app's real service worker runs under the enforced
   policy only on the live site.
 
-`tests/testsite.test.js` fails when the test site drops a header, stops enforcing, or differs from the live policy in
+`tests/testsite.test.js` fails when the test site drops a header, sends a report-only one, or differs from the live policy in
 anything else. To try it on your own computer with no Cloudflare account: `node tools/preview/deploy.mjs --local`, then
 `npx wrangler dev -c tools/preview/wrangler.jsonc` (the map storage is empty there, so mountains open only after their files
 are put in it with `npx wrangler r2 object put ... --local -c tools/preview/wrangler.jsonc`).
@@ -67,30 +81,34 @@ map was not checked, so an outage elsewhere does not hold up a merge or a deploy
 checkout (only the live Paddle account is set up, and opening its checkout would leave a draft sale there), join a group
 (there is no group server in this test) or show the Studio's photo layers (they need an owner sign-in).
 
-## Turning the full policy on
+## Checking a deployed site
 
-Check these by hand first, with the browser's console open. Nothing that mentions "Content Security Policy" or "Report
-Only" may appear. "Test site" means the check can be done there, where a blocked thing is really missing; "live" means
-https://skiwithme.builtbyroger.app. Checks 2, 3 and 5 need a pass or an account, so they can only be done on the test site
-once testers can sign in there (the owner's one-time setup in `docs/DEVELOPMENT_PROCESS.md`; not done yet on 2026-12-13).
+`node tools/preview/csp_site.mjs [address]` (test site by default; Chromium: `PW_CHROMIUM=/opt/pw-browsers/chromium` in a
+cloud session) opens the site in headless Chrome with the headers it really sends and fails on anything the policy
+blocks: start screen and globe, Jay Peak's 3D map and its map files, the weather sheet's radar, More and the legal viewer,
+the group connection (a WebSocket to a code that does not exist), Paddle's checkout opened up to its form (the sandbox on
+the test site; skipped on the live site unless `--checkout` is given, as it leaves a draft sale there), the Forecast pin
+map when the screen offers it, and the legal and About pages. `--this-policy` puts the policy in `worker/headers.js` on the
+site's pages instead, to try a change on the live site before its release. A report-only policy is checked too: the browser
+reports what it would block.
 
-| | Check | Where |
-| --- | --- | --- |
-| 1 | The start screen and a mountain's 3D map. | Test site, now |
-| 2 | Joining a group, with the other person showing up on the map. | Test site once testers can sign in (creating a group needs a pass); until then live, after the next release (it brings the group addresses into the live policy) |
-| 3 | Forecast, "Add by map pin": the map draws, also after zooming in. | Test site once testers can sign in (without a pass there is no pin button); until then live |
-| 4 | A legal page, inside the app and on its own. | Test site, now |
-| 5 | A real checkout, opened up to the payment form (this also settles the `cdn.paddle.com` question above). | Live. The test site's checkout uses Paddle's test account: a useful first try once testers can sign in, but the live account can load other things (Paddle Retain) |
-| 6 | The Map Studio's photo and shading layers, signed in as an owner, at a mountain in each of the USA, Switzerland, France, Austria and Japan. | Live only: the Studio is off on the test site |
-| 7 | Checks 1 to 5 again in Safari, and check 2 on the oldest iPhone at hand. | Each where it is done above; the oldest iPhone also on live after the next release, because the group addresses in the policy differ |
+## Turning on the full policy (#323)
 
-Finish with a quick look at check 1 on the live site, opened twice: its files are sent by Cloudflare's asset store, not by
-the Worker, and only there does the real service worker run (from the second opening it answers for the app's files).
-
-Then move the full policy from `content-security-policy-report-only` to `content-security-policy` in `worker/headers.js`
-and `public/_headers`, and update the test in `tests/headers.test.js` that expects the report-only header.
+Up to release 1.2.0 the live site sends the full policy as report-only, with only `frame-ancestors`, `object-src` and `base-uri`
+enforced. The test site has enforced it since #438 without anything breaking. On 2026-12-15 `csp_site.mjs` passed on the
+test site (checkout in Paddle's sandbox up to its form) and on the live site with `--this-policy`; the live run found the
+Web Analytics script, which the policy then lacked and now names. Not tried: a real live checkout (`cdn.paddle.com` question
+above), the Map Studio's photo layers signed in as an owner, Safari, and a real phone. After the release that carries it,
+run `node tools/preview/csp_site.mjs https://skiwithme.builtbyroger.app`, open the live site twice (only there does the
+real service worker run) and try a real checkout with the console open. To go back, a release with the full policy under
+`content-security-policy-report-only` again and `frame-ancestors 'self'; object-src 'none'; base-uri 'self'` enforced.
 
 ## The phone apps
 
 The iPhone and Android apps load the app from files inside the app (`capacitor://localhost`, `https://localhost`), not
 from the website, so these headers do not reach them. The sign-in pages the Worker makes are the same everywhere.
+
+Backups (owner, 2026-12-15): the apps' data is in the phone's own backup and moves to a new phone, except the sign-in
+(`docs/PRIVACY_DATA.md`, "Phone backups"; `ios-beta/configure_android.py`, `ios-beta/configure.py`). `useLegacyBridge`
+in `ios-beta/capacitor.config.json` stays: the background location plugin needs it, or location updates stop after five
+minutes in the background (the plugin's README, "Android").

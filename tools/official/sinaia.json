@@ -1,0 +1,43 @@
+{
+ "source": "Sinaia piste map 2023-24 (skimap.org 31813): numbered legend",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Carp": 3,
+  "Cocora": 2,
+  "Călugărul 1": 2,
+  "Călugărul 2": 2,
+  "Călugărul 3": 2,
+  "Drumul de Vară": 2,
+  "Floare de Colț": 2,
+  "Furnica": 2,
+  "Genune": 2,
+  "Lacului": 2,
+  "Lăptici 1": 2,
+  "Lăptici 2": 2,
+  "Panoramic": 2,
+  "Papagal": 3,
+  "Pârtia Nouă": 4,
+  "Târle": 3,
+  "Valea Dorului 1": 2,
+  "Valea Dorului 2": 2,
+  "Valea Soarelui 1": 2,
+  "Valea Soarelui 2": 1,
+  "Variantă": 2,
+  "Vâlcel": 2
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Bandă începători Furnica",
+  "Telecabina Cota 1400",
+  "Telecabina Cota 2000",
+  "Telegondola Carp 2000",
+  "Telegondola Cota 1400",
+  "Telescaun 1400",
+  "Telescaun Dorului",
+  "Telescaun Valea Dorului",
+  "Telescaun Valea Soarelui",
+  "Teleschi Călugărul",
+  "Teleschi Gondola",
+  "Teleschi Valea Soarelui"
+ ]
+}

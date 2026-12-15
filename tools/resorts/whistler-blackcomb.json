@@ -68,5 +68,13 @@
  "terrain_shares": {
   "1m": 8.0,
   "30m": 92.0
- }
+ },
+ "links": [
+  [
+   "Symphony Express (top)",
+   "trail:Encore Ridge",
+   "hike"
+  ]
+ ],
+ "links_note": "Encore Ridge starts below Flute Bowl, which is reached on foot from the top of the Symphony Express through the Flute Bowl gate (resort map 2026-27, Symphony Amphitheatre inset)."
 }

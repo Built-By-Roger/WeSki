@@ -229,6 +229,31 @@ are deleted from the phone's `weski-map` cache at the next start-up with a serve
 deleted for lack of a pass: earlier days are only shown locked (`historyView` in `src/passrules.js`).
 `public/legal/privacy.html` ("What stays only on your phone") says the same.
 
+## Phone backups (#323, owner 2026-12-15)
+
+In the iPhone and Android apps the phone's own backup and a move to a new phone keep the app's data, so saved ski days,
+the rider look, settings and kept maps come back; the sign-in does not. We never see these backups: they are the
+skier's own (iCloud; their Google account), so the store answers do not count them as data we collect.
+- **Backed up:** everything the app keeps in its web view (saved days and their tracks in IndexedDB, settings in
+  localStorage, downloaded maps). That includes `weski:me`, the last answer about the account (email and pass), shown
+  only until the server answers again: without the sign-in it then says "signed out".
+- **Not backed up, not moved:** the sign-in, a cookie. Android: the WebView's cookie files
+  (`app_webview/Default/Cookies`, older WebViews `app_webview/Cookies`) are excluded from cloud backup and from
+  device-to-device transfer (`dataExtractionRules`, and `fullBackupContent` for Android 11 and older). iPhone: the app
+  marks its `Library/Cookies` folder "not backed up" at every start (`ios-beta/configure.py`). Not tried on a real phone:
+  in particular, whether the iPhone's direct phone-to-phone transfer (Quick Start) honours the mark as iCloud does.
+- Android cloud backup holds 25 MB per app: with large downloaded maps the phone may skip the cloud backup of the app
+  altogether (Android's rule); a device-to-device transfer has no such limit.
+- After a restore: sign in again with the email code; the pass is the account's. The old phone's sign-in stays valid
+  until it signs out or "Sign out everywhere".
+
+## Security policy reports (#323)
+
+Browsers report what the app's Content-Security-Policy blocked to `POST /api/csp-report` (`worker/cspreports.js`). Kept:
+the directive and the blocked address cut to its scheme and host (or `inline`, `eval`, `data`, `blob`), as a count per
+day, 30 days. Thrown away: the page and its address, the referrer, script samples, and anything about the sender. The
+daily network key only feeds the rate limit (the `limits` table, a day). Listed in the daily email.
+
 ## Accounts and payments
 
 See `docs/PAID_TIER.md`. Email, hashed session keys, first 80 characters of the browser name per signed-in phone,
@@ -247,8 +272,22 @@ time up to which the pass is known to run (`passUntil`). While a group runs, its
 account to that group's room, and so to who is in it. Counts of groups created, per account and per network (the
 daily-changing network key), are kept in the `limits` tables and expire after a day and an hour.
 `public/legal/privacy.html` ("Location shared with a group", "Account", "Abuse protection") says the same.
-The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass. Store answers and `ios-beta/PrivacyInfo.xcprivacy` stay
-as they are: email, name, location, user ID and other user content are already declared as linked.
+Settings with the account (#488, owner 2026-12-15): one record per account (`settings` table in `Accounts`: account id,
+time of the last change, and the values), so a signed-in skier's settings follow them to another phone or browser. Only
+the keys in `SETTINGS` in `src/settingsync.js`: the rider look (avatar string) and colour, the display name, language,
+units, theme, hardest trail, uphill tolerance, spoken directions, unofficial trails, fit the group, the track notice,
+the frame-rate and smoothing switches, and the data-sharing choices (map help and lift waits, with the time each was
+switched on, and whether the map-help question was answered). The server keeps only those keys with valid values, at most
+1500 bytes (`cleanRecord`); never the member number, email, tokens, saved ski days, tracks, positions, favourites, the
+breadcrumb switch or the group. Sent only while signed in, a moment after a change and when the app is hidden; read at
+sign-in and at start-up. Newest wins, by the time of the change (the server caps a time ahead of its own clock). A phone
+that has not passed the age check takes only "off" for map help and lift waits from the account, so an opt-in is never
+switched on there by another device; nothing is pre-ticked. Signed out, nothing is sent. Deleted with the account; signing
+out leaves the phone's own settings as they are. Store answers: "Other Data" (Apple) and "Other actions" (Google), linked,
+App functionality; Name and Other User Content cover the display name and the look (`docs/STORE_RELEASE.md`,
+`ios-beta/PrivacyInfo.xcprivacy`). `public/legal/privacy.html` ("Account") says the same.
+The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass. For groups, store answers and `ios-beta/PrivacyInfo.xcprivacy` stayed
+as they were: email, name, location, user ID and other user content were already declared as linked.
 
 ## Groups
 
