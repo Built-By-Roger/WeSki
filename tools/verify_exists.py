@@ -16,8 +16,12 @@ that serve only private homes, backcountry lines, uphill routes. The resort's ow
         Kept unlisted pieces are marked "unl" (the app says "not on the resort's trail list").
   lift  shown when a listed run starts at its top (or passes it), or when the official json confirms it
         ("confirm_lifts": {name: note}). Moving carpets and short surface lifts in beginner areas are kept.
+        An unnamed piece whose hiding would cut lifts off from each other is kept with "keep_ways" {way id: why}
+        in the official json (the ratings shards, 2026-12-15).
   never shown: OpenStreetMap says backcountry grooming, ski touring, private or no access; the official json
         lists it under "hide" {name: reason}.
+  keep  "keep_ways" {way id: why} in the official json shows an unnamed piece the rules would hide, when hiding it
+        cuts lifts off from each other (the connection tests fail).
 
 Hidden runs and lifts stay in resort.json with "hide": reason; the app leaves them off the map, out of search
 and out of directions. Every decision is printed, and --list prints the hidden ones in full.
@@ -33,9 +37,10 @@ R = json.load(open(f"{out}/resort.json"))
 offp = os.path.join(HERE, "official", f"{rid}.json")
 O = json.load(open(offp)) if os.path.exists(offp) else {}
 CONFIRM, CONFIRM_LIFTS, HIDE = O.get("confirm", {}), O.get("confirm_lifts", {}), O.get("hide", {})
-# keep_ways [osm way ids]: unnamed pieces kept as linking pieces although the geometry rule below would hide them
-# (a short join the tests show is the only way onto a listed run).
-KEEP_WAYS = {str(w) for w in O.get("keep_ways", [])}
+# keep_ways: unnamed pieces kept as linking pieces although the geometry rule below would hide them (a short join the
+# connection tests show is the only way onto a listed run). A list of osm way ids, or {way id: why}.
+_kw = O.get("keep_ways", [])
+KEEP_WAYS = {str(k) for k in _kw}
 # Map Studio (docs/MAP_STUDIO.md): an owner hides or shows one OpenStreetMap line by its way id, run or lift.
 # Applied last, so they win over every rule below.
 _cfgp = os.path.join(HERE, "resorts", f"{rid}.json")
@@ -47,6 +52,7 @@ tags = {}
 for ev, el in ET.iterparse(osm_path):
     if el.tag == "way":
         t = {x.get("k"): x.get("v") for x in el.findall("tag")}
+        t.update(_cfg.get("way_tags", {}).get(el.get("id"), {}))   # the same tag fixes build_data.py applies
         if t:
             tags[int(el.get("id"))] = t
     if el.tag in ("way", "relation"):
@@ -78,15 +84,32 @@ def tag_reason(f):
 
 
 for f in R["trails"] + R["lifts"]:
-    f.pop("hide", None); f.pop("unl", None); f.pop("unof", None); f.pop("review", None)
+    f.pop("hide", None); f.pop("unl", None); f.pop("unof", None); f.pop("review", None); f.pop("hide_src", None)
+
+# A named run is hidden "by hand" (official json "hide") only when two sources agree that the resort does not show it
+# (resort list and trail map, interactive map data: owner's decision 2026-12-15, tools/line_checks.py). With one
+# source it stays drawn, faded and labelled "not on the resort's trail map", and is printed as "run kept". The old
+# plain-text form counts as one source written into the reason: it still hides, unless --strict-hide.
+sys.path.insert(0, HERE)
+from line_checks import hide_entry, second_source_ok  # noqa: E402
+STRICT_HIDE = "--strict-hide" in sys.argv or os.environ.get("WESKI_STRICT_HIDE") == "1"
 
 T, L = R["trails"], R["lifts"]
+KEPT = []
 # 1. runs that are never shown
 for t in T:
     r = HIDE.get(t["name"]) if t["name"] else None
+    by_name = r is not None
     # "way <osm id>": one piece of a name the resort uses elsewhere (Belleayre's second "Esopus" on the old Highmount slope)
     r = r or HIDE.get(f"way {t.get('osm')}")
-    r = r and f"hidden by hand: {r}"
+    entry = hide_entry(r) if r else None
+    if entry and t["name"] and by_name and not second_source_ok(entry, STRICT_HIDE):
+        t["unof"] = 1
+        KEPT.append((t, entry[0]))
+        r = None
+    elif entry:
+        r = f"hidden by hand: {entry[0]}"
+        t["hide_src"] = entry[1] or ["plain-text reason (one source)"]
     if not r and not t.get("ok") and t["name"] not in CONFIRM:
         r = tag_reason(t)
     if r:
@@ -104,7 +127,7 @@ SURFACE = ("carpet", "magic_carpet", "rope_tow", "platter", "t-bar", "drag", "j-
 cand = []
 for l in ([] if NO_LIST else L):
     if l["name"] in HIDE:
-        l["hide"] = f"hidden by hand: {HIDE[l['name']]}"; continue
+        l["hide"] = f"hidden by hand: {hide_entry(HIDE[l['name']])[0]}"; continue
     if l["name"] in CONFIRM_LIFTS:
         continue
     r = tag_reason(l)
@@ -139,7 +162,8 @@ shown_lifts = [l for l in L if not l.get("hide")]
 anchors = [(q, None) for q in LP] + [(pts(l), "lift") for l in shown_lifts]
 
 # 3. unlisted runs: keep the groups that link listed terrain at two or more places
-un = [] if NO_LIST else [t for t in T if not t.get("hide") and not (t.get("ok") or t["name"] in CONFIRM)]
+un = [] if NO_LIST else [t for t in T if not t.get("hide") and not (t.get("ok") or t["name"] in CONFIRM)
+                         and str(t.get("osm")) not in KEEP_WAYS]
 ends = {id(t): (pts(t)[0], pts(t)[-1]) for t in un}
 par = {id(t): id(t) for t in un}
 def find(x):
@@ -181,6 +205,13 @@ for g in groups.values():
             t["hide"] = "unnamed piece, not on the resort's list, leads nowhere on it" if places else "unnamed piece, not on the resort's list, not joined to it"
             nhid += 1
 
+# "keep_ways" {way id: why} in the official json: an unnamed piece the rules above would hide but the network needs
+# (hiding it cuts lifts off from each other). Shown as a linking piece, like the kept groups above.
+for t in T:
+    w = str(t.get("osm"))
+    if w in {str(k) for k in O.get("keep_ways", {})} and str(t.get("hide", "")).startswith("unnamed piece") and not t["name"]:
+        t.pop("hide"); t["unl"] = 1; nhid -= 1; nkept += 1
+
 # 4. the owners' own choices in the Map Studio win over the rules above
 for f in T + L:
     w = str(f.get("osm"))
@@ -189,6 +220,8 @@ for f in T + L:
         f["hide"] = f"hidden in the Map Studio: {STUDIO_HIDE[w]}"
     elif w in STUDIO_SHOW:
         f.pop("hide", None); f.pop("unof", None); f.pop("review", None)
+    elif w in KEEP_WAYS and not f.get("name") and str(f.get("hide", "")).startswith("unnamed piece"):
+        f.pop("hide", None); f["unl"] = 1
 
 hid_t = [t for t in T if t.get("hide")]
 hid_l = [l for l in L if l.get("hide")]
@@ -206,6 +239,8 @@ if LIST:
         print(f"  lift hidden: {l['name']} ({l['osm']}): {l['hide']}")
     for l, why in rev_l:
         print(f"  lift to review: {l['name']} ({l['osm']}, {l.get('kind')}, {l.get('len')} m): {why}")
+    for t, why in KEPT:
+        print(f"  run kept: {t['name']} ({t['osm']}, {t['len']} m): only one source says it is not on the resort's list ({why[:120]})")
     for t in sorted(hid_t, key=lambda t: -t["len"]):
         k = (t["name"], t["hide"])
         print(f"  run hidden: {t['name'] or '(no name)'} ({t['osm']}, {t['len']} m): {t['hide']}")

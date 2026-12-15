@@ -1,0 +1,29 @@
+{
+ "source": "resort trail map (skimap.org)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Accés Camí del Llop": 1,
+  "Accés Cota 2000": 1,
+  "Bruseres": 1,
+  "Camí del Llop": 1,
+  "Clots de la Bassa": 1,
+  "Debutants": 0,
+  "Estadi": 2,
+  "La Dos": 3,
+  "La Pista": 1,
+  "La Quatre": 2,
+  "La Roca": 2,
+  "La Tres": 3,
+  "La U": 3,
+  "Mushing": 0,
+  "Orri": 1,
+  "Pala d'Eixe": 2,
+  "Pletillo": 2,
+  "Tub de la Pala": 3,
+  "l'Obaga": 1,
+  "la Font": 1,
+  "la Rampa": 2,
+  "la Solana": 1
+ },
+ "scheme": "colour"
+}

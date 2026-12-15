@@ -1,0 +1,22 @@
+{
+ "source": "Kandatsu Kogen trail map 2020 (skimap.org map 22368), line colours read by hand; Japanese scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Andromeda": 0,
+  "Castor": 2,
+  "Hercules": 3,
+  "Milky Way": 3,
+  "Orion": 3,
+  "Pegasus": 2,
+  "Perseus": 3,
+  "Pollux": 0,
+  "Procyon": 0,
+  "Regulus": 2,
+  "Sirius": 2,
+  "Subaru": 2,
+  "Super Antares": 3,
+  "Vega": 0,
+  "ポラリス": 0
+ },
+ "scheme": "colour"
+}

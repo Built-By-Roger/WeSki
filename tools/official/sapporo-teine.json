@@ -1,0 +1,21 @@
+{
+ "source": "Sapporo Teine trail map 2025 (skimap.org map 41260), symbols read by hand; Japanese scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "City View Cruise": 2,
+  "City View Panarama": 2,
+  "Natural": 0,
+  "North Face": 3,
+  "Paradise": 0,
+  "Rainbow": 0,
+  "Sapporo Olympic Course） Women’s Giants Slalom": 3,
+  "Seikadai Ocean Cruise": 2,
+  "Seikadai Ocean Daive": 3,
+  "Seikadai Ocean Stream": 0,
+  "Shirakaba Sun Dance": 0,
+  "Shirakaba Sun Rise": 2,
+  "Shirakaba Sun Shine": 0,
+  "Shirakaba Sun Trap": 0
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,16 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "La Croix du Lauzet": 2,
+  "La Recula": 2,
+  "La Tetras": 3,
+  "Le Baby": 0,
+  "Le Chamois": 3,
+  "Les 3 soleils": 1,
+  "Les Bois": 1,
+  "Les Champs Longs": 2,
+  "Tranquilité": 0
+ },
+ "scheme": "colour"
+}

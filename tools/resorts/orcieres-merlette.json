@@ -69,5 +69,9 @@
   "ESF": "rule: not joined to the rest of the lifts on the map",
   "Soleil": "rule: not joined to the rest of the lifts on the map",
   "jardin des neiges": "rule: not joined to the rest of the lifts on the map"
+ },
+ "way_names": {
+  "245417770": "Les Provençaux",
+  "1157443165": "Les Provençaux"
  }
 }

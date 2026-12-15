@@ -1,0 +1,28 @@
+{
+ "source": "resort trail map (skimap.org)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Busa Grande": 2,
+  "Campo Scuola Daini": 1,
+  "Caprioli 1": 2,
+  "Caprioli 2": 1,
+  "Caprioli 3": 1,
+  "Casere": 2,
+  "Casere 2": 2,
+  "Casere 3 (Skicross)": 1,
+  "Casere 4": 1,
+  "Genzianella": 1,
+  "Nazionale Alta": 2,
+  "Nazionale Bassa": 2,
+  "Salomon Alta": 2,
+  "Salomon Bassa": 2,
+  "Sauc 2": 2,
+  "Sauc Alto": 3,
+  "Sauc Basso": 2,
+  "Sole": 2,
+  "Tublat": 2,
+  "Variante Salomon": 2,
+  "Variante Sole": 2
+ },
+ "scheme": "colour"
+}

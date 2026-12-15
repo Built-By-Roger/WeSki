@@ -1,0 +1,13 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Conección al Rudy": 0,
+  "El Filo": 2,
+  "Juanete": 1,
+  "Rumbo al este": 0,
+  "Slalom alto": 1,
+  "Slalom medio": 1
+ },
+ "scheme": "colour"
+}

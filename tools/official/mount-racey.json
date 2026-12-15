@@ -1,0 +1,9 @@
+{
+ "source": "mount-racey trail map (skimap.org), labels read by hand; Japanese scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Swinging Line A": 2,
+  "Winding Road": 0
+ },
+ "scheme": "colour"
+}

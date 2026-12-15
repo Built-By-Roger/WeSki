@@ -216,6 +216,7 @@
  },
  "hide": {
   "Termignon": "Termignon's t-bars (Termignon 1 and 2) are drawn grey, not as lifts in service, on the resort's 2026-27 piste map, and OpenStreetMap now tags them abandoned or summer-only; the run beside each leads nowhere (2026-12-15 hand check)",
-  "way 23140080": "Termignon's t-bars (Termignon 1 and 2) are drawn grey, not as lifts in service, on the resort's 2026-27 piste map, and OpenStreetMap now tags them abandoned or summer-only; the run beside each leads nowhere (2026-12-15 hand check)"
+  "way 23140080": "Termignon's t-bars (Termignon 1 and 2) are drawn grey, not as lifts in service, on the resort's 2026-27 piste map, and OpenStreetMap now tags them abandoned or summer-only; the run beside each leads nowhere (2026-12-15 hand check)",
+  "Kadjar": "OpenStreetMap draws an outline called Kadjar mostly over Anemone; no run of that name is on the resort's interactive map (Lumiplay, Val-d-isere-Tignes, 249 runs read 2026-12-15) or its 2026-27 piste list, so none of it is shown (owner, 2026-12-15)"
  }
 }

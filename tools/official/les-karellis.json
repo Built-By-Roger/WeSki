@@ -1,0 +1,36 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Achères": 2,
+  "Arpons": 1,
+  "Bachaches": 3,
+  "Combe de la Rama": 2,
+  "Combe des Chamois": 2,
+  "Copies": 0,
+  "Crêtes": 3,
+  "Côte des Agneaux": 3,
+  "Embrunes": 2,
+  "Enfers": 3,
+  "Fontagnoux": 2,
+  "Gentianes": 2,
+  "Guetton": 1,
+  "Lac": 0,
+  "Mottes": 2,
+  "Ponsonnière": 0,
+  "Pramol": 2,
+  "Rama": 2,
+  "Somma": 1,
+  "Stade Slalom": 2,
+  "Talière": 1,
+  "Vinouve": 1,
+  "Vordaches": 2,
+  "Vordaches Bis": 2,
+  "Vé": 2,
+  "lac": 0
+ },
+ "scheme": "colour",
+ "keep_ways": {
+  "136124200": "unnamed piece the lift network needs (hiding it failed the connection tests)"
+ }
+}

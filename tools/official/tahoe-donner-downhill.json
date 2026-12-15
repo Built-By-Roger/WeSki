@@ -1,0 +1,24 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Backslide": 2,
+  "Christie Bowl": 1,
+  "Dart": 1,
+  "Donner Face": 2,
+  "Drop-In": 1,
+  "Firebreak": 2,
+  "Gully": 1,
+  "Hans Down": 1,
+  "Leary's Laugh": 1,
+  "Mile Run": 0,
+  "Race Course": 1,
+  "Rocky Road": 1,
+  "Scarlets": 1,
+  "Skip's Plunge": 2,
+  "Snowbird": 0,
+  "Vista": 1,
+  "Walt's": 1
+ },
+ "blue_black": []
+}

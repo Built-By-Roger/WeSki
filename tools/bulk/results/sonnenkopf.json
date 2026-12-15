@@ -1,24 +1,25 @@
 {
  "id": "sonnenkopf",
  "reachable": [
-  59,
-  59
+  55,
+  55
  ],
  "auto_joins": 2,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 1,
  "raised": 0,
- "official": null,
+ "official": [
+  45,
+  42,
+  0
+ ],
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
  },
- "notes": [
-  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [10.0361, 47.0978, 10.094, 47.1339] to [10.0303, 47.094, 10.1265, 47.1375]",
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Fuchslochlift"
- ],
- "seconds": 105,
+ "notes": [],
+ "seconds": 30,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-15"
 }
