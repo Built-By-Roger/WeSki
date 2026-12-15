@@ -66,4 +66,14 @@ ChatGPT is the creative director; Claude records the real app and cuts the video
 - The music: store-30s cut on its bar grid from the drop (11.62 s); find-your-friends measured at about 2.25 s a bar
   with its drop at 10.0 s; flyover-80s has no steady beat to measure, so V01 and V01S follow the list's times
   (V01S fits the track to 60 s with its own ending, `fitmusic.py`). Not tried on a real phone.
+- 2026-12-15 (night): recuts stopped on the owner's word (the style looked AI-made). Lifts "running backwards": the
+  app is right (`tools/store/promo/liftcheck.mjs`: carriers climb from the bottom station at Stowe, Jay Peak and 38 of
+  42 Park City lifts; the other four are flat or sag in the sample); the close lift shot's camera moved about 18 times
+  faster than the chairs, so they slid downhill on screen. Fixed: it now moves at half the chairs' speed. Speeded-up
+  shots also move a rider's own chair faster than its neighbours: keep riders on lifts at real speed in ads.
+- Clean ad capture: `crewcam.mjs ... --clean` (no group code anywhere, no status pills, toasts, elevation chip, or
+  Block / Remove / Report on a friend's card), `--bare` (also no map buttons, info bar, tab bar), `--fps 60`.
+- `phone3d.mjs`: a modelled 3D phone (titanium body, glass with reflections and a moving sheen, camera island, side
+  buttons, soft shadow) playing an app recording on its screen, turning slowly over a blurred flyover. Test clip:
+  `design/promo/launch/tests/SWM_TEST_Phone3D_6s_9x16_60fps_v01.mp4` (Jay Peak meeting point, clean, 60 fps).
 

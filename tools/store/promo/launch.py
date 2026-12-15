@@ -223,6 +223,23 @@ elif o.video == 'V07':
     end = cuts[-1] - cuts[-2] + 0.3
     clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Bring *the crew.*', '--line', 'Crew Season Pass: you and three friends. Location sharing is optional.'), 'secs': end, 'xf': 0.3})
     build('SWM_V07_BringTheCrew_15s_9x16_v02.mp4', {'music': track80(7.75, 15.0), 'fade_in': 0.4, 'fade': 0.6, 'clips': clips, 'layers': layers})
+elif o.video in ('V09', 'V10'):
+    # Round 2, V09 App Store preview (886 x 1920, iPhone, Stowe) and V10 Google Play preview (1080 x 1920, Android,
+    # Jay Peak), 30 s. Only the app: no end card, no badges, prices or phone frame; the list's short titles only.
+    # Captured by crewcam.mjs --device iphone|android. flyover-80s with its crest on the dots at 11.6 s.
+    tag = o.video.lower()
+    rows = [(0, 'globe', 0, 'Explore *in 3D.*'), (3.9, 'tilt', 0, 'See *the terrain.*'), (7.8, 'crew', 0, 'Sharing *is optional.*'),
+            (11.6, 'dots', 0, 'Friends *on the map.*'), (15.5, 'friend', 0, 'Demo *group.*'), (19.3, 'weather', 0, 'Mountain *weather.*'),
+            (23.2, 'stats', 0, 'Today’s runs *and vertical.*'), (27.0, 'end', 0, None), (30.0, None, 0, None)]
+    clips, layers = [], []
+    for k, (t0, nm, frm, words) in enumerate(rows[:-1]):
+        secs = rows[k + 1][0] - t0
+        clips.append({'src': crew(f'{tag}-{nm}'), 'from': frm, 'secs': secs})
+        if words:
+            low = nm in ('globe', 'crew', 'friend', 'weather', 'stats')
+            layers.append({'src': text(f't{k}', secs - 0.1, '--style', 'punch', '--pos', '76%' if low else 'top', '--text', words), 'at': t0 + 0.04})
+    name = 'SWM_V09_AppStorePreview_30s_886x1920_v01.mp4' if o.video == 'V09' else 'SWM_V10_GooglePlayPreview_30s_9x16_v01.mp4'
+    build(name, {'music': track80(11.6, 30.0), 'fade_in': 0.4, 'fade': 1.0, 'clips': clips, 'layers': layers})
 elif o.video == 'V01':
     # Round 2, V01 Your Mountain. Your Crew. (80 s, internal extended master). flyover-80s whole, from 0. No steady
     # beat to cut on (see V01S): the cuts follow the list's times.

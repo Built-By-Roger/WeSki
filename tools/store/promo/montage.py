@@ -14,7 +14,8 @@ seconds; its loudness is set for social apps (-14 LUFS). A light grade adds a li
 import json, os, subprocess, sys
 
 R = json.load(open(sys.argv[1]))
-FPS = int(os.environ.get('PROMO_FPS', 60))   # the finished video: 60 fps, so titles and the phone move smoothly
+FPS = int(os.environ.get('PROMO_FPS', 60))
+SIZE = os.environ.get('PROMO_SIZE', '1080x1920').replace('x', ':')   # 886x1920 for an App Store preview   # the finished video: 60 fps, so titles and the phone move smoothly
 
 
 def src_fps(d):
@@ -50,7 +51,7 @@ for i, c in enumerate(R['clips']):
         start = max(0, len(fs) - need)
     inputs += ['-framerate', str(cf * speed), '-start_number', str(start), '-i', os.path.join(c['src'], '%04d' + ext)]
     n = i
-    chains.append(f"[{n}:v]trim=end_frame={need},setpts=PTS-STARTPTS,fps={FPS},settb=1/{FPS},scale=1080:1920,setsar=1{BLUR if c.get('blur') else ''}{DIM if c.get('dim') else ''},format=yuv420p[c{i}]")
+    chains.append(f"[{n}:v]trim=end_frame={need},setpts=PTS-STARTPTS,fps={FPS},settb=1/{FPS},scale={SIZE},setsar=1{BLUR if c.get('blur') else ''}{DIM if c.get('dim') else ''},format=yuv420p[c{i}]")
     if cur is None:
         cur, total = f"c{i}", secs
         continue
@@ -75,7 +76,7 @@ for k, t in enumerate((R.get('texts', []) + R.get('layers', []))):
     lf = src_fps(t['src'])
     inputs += ['-framerate', str(lf), '-i', os.path.join(t['src'], '%04d.png')]
     n = nclips + k
-    chains.append(f"[{n}:v]format=rgba,fps={FPS},settb=1/{FPS},setpts=PTS-STARTPTS+{round(float(t['at']) * FPS)}[t{k}]")
+    chains.append(f"[{n}:v]format=rgba,scale={SIZE},fps={FPS},settb=1/{FPS},setpts=PTS-STARTPTS+{round(float(t['at']) * FPS)}[t{k}]")
     chains.append(f"[{cur}][t{k}]overlay=0:0:eof_action=pass:format=auto[o{k}]")
     cur = f"o{k}"
 # phones read video as BT.709: convert from the BT.601 used while mixing, and say so in the file (else colours dull)

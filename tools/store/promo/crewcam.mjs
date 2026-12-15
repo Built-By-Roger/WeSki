@@ -37,7 +37,12 @@ const LIVE = process.env.SHOTS_LIVE || 'https://skiwithme.cjmcg10.workers.dev';
 const FILL = args.includes('--fill'), STEPS = +opt('--steps', '0'), CHROME = opt('--chrome', ''), SECS = +opt('--secs', '0'), SPEED = +opt('--speed', '1');
 const [ID, SHOT] = args.filter((a) => !a.startsWith('--'));
 const OUT = opt('--out', `design/store/.crew/${ID}-${SHOT}`);
-export const FPS = 30, W = 540, H = 960, SCALE = 2;
+// --device: promo (1080 x 1920, a phone's status and home bars), iphone (886 x 1920, Apple's preview size, iPhone
+// insets), android (1080 x 1920, Android insets)
+const DEV = { promo: [540, 960, 44, 26], iphone: [443, 960, 62, 34], android: [540, 960, 36, 20] }[opt('--device', 'promo')];
+export const FPS = +opt('--fps', '30'), W = DEV[0], H = DEV[1], SCALE = 2;
+/** A frame number written for 30 fps, at this recording's frame rate (taps keep their time at --fps 60). */
+const FR = (k) => Math.round((k * FPS) / 30);
 const M = mountain(ID);
 const ease = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));
 const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
@@ -121,6 +126,20 @@ const live = (r) => {
     r.fulfill({ status: 200, contentType: body[0] === 0x7b || body[0] === 0x5b ? 'application/json' : body[0] === 0xff ? 'image/jpeg' : 'image/png', body });
   } catch { r.abort(); }
 };
+/**
+ * --clean, for ads: nothing a viewer should not see. No group code (the pill, the big code, the Group sheet's title),
+ * no status pills (GPS, tracking, sharing), no toasts, no Block / Remove / Report on a friend's card, no elevation
+ * chip (it says "GPS off" or "Finding"). --bare also hides the map's buttons, the info bar and the tab bar.
+ */
+const CLEAN_CSS = `#group-pill, #gps-pill, #free-pill, #toast, #elev, .bigcode, [data-act="share-code"],
+  [data-act="block-member"], [data-act="remove-member"], [data-act="report-member"], [data-act="report-open"], [data-act="report-member"] ~ .note { display: none !important; }`;
+const BARE_CSS = `#fabs, #infobar, #tabs, #topbar, #searchbtn { visibility: hidden !important; }`;
+const CLEAN = args.includes('--clean') || args.includes('--bare'), BARE = args.includes('--bare');
+/** Keeps the group's code out of the Group sheet's title ("Group ABC123" reads "Group"). */
+const unCode = () => {
+  const strip = () => { const t = document.getElementById('sheet-title'); if (t && /^Group [A-Z0-9]{6}$/.test(t.textContent.trim())) t.textContent = 'Group'; };
+  new MutationObserver(strip).observe(document.body, { subtree: true, childList: true, characterData: true }); strip();
+};
 const HIDE_UI = `#app > *:not(#map) { visibility: hidden !important; } #toast, .toast { visibility: hidden !important; }`;
 
 let browser;
@@ -128,7 +147,7 @@ async function phone({ hm = '11:20', store = {}, url = `/?skip=${ID}`, back = 0 
   const [la, lo] = M.latLon(0, 0);
   const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE, isMobile: true, hasTouch: true,
     timezoneId: tz, locale: 'en-US', permissions: ['geolocation'], geolocation: { latitude: la, longitude: lo } });
-  await context.addInitScript(([v, me, extra]) => {
+  await context.addInitScript(([v, me, extra, dev]) => {
     const put = (k, x) => localStorage.setItem('weski:' + k, JSON.stringify(x));
     put('installSeen', true); put('consent', { v, at: Date.now() }); put('trackNoteOff', true); put('profile', me); put('maxDiff', 1);
     put('ageGate', 'ok'); put('contribAsked', true);
@@ -136,10 +155,10 @@ async function phone({ hm = '11:20', store = {}, url = `/?skip=${ID}`, back = 0 
     window.Capacitor = { isNativePlatform: () => true };          // as the store apps behave: no pocket mode
     document.addEventListener('DOMContentLoaded', () => {
       const s = document.createElement('style');
-      s.textContent = ':root{--sat:44px!important;--sab:26px!important}';   // a phone's status bar and home bar
+      s.textContent = `:root{--sat:${dev[2]}px!important;--sab:${dev[3]}px!important}`;   // a phone's status bar and home bar
       document.head.append(s);
     });
-  }, [termsV, CREW.you, store]);
+  }, [termsV, CREW.you, store, DEV]);
   const page = await context.newPage();
   page.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date());
@@ -154,12 +173,13 @@ async function phone({ hm = '11:20', store = {}, url = `/?skip=${ID}`, back = 0 
   if (url === '/') return { context, page, taps: [] };
   await page.waitForFunction(() => document.querySelector('[data-act="weather"]') && !document.querySelector('#app')?.classList.contains('hidden') && window.__map, null, { timeout: 240000 });
   await page.waitForTimeout(3000);
+  if (CLEAN) { await page.addStyleTag({ content: CLEAN_CSS + (BARE ? BARE_CSS : '') }); await page.evaluate(unCode); }
   return { context, page, taps: [] };
 }
 const where = async (c, p) => { const [latitude, longitude] = M.latLon(p.x, p.y); await c.context.setGeolocation({ latitude, longitude, accuracy: 5 }); };
 async function gpsOn(c, p) {
   await where(c, p);
-  await c.page.click('#elev'); await c.page.waitForTimeout(2500);
+  await c.page.evaluate(() => document.querySelector('#elev').click()); await c.page.waitForTimeout(2500);   // works when --clean hides it
   await c.page.click('[data-act="maphelp"]:has-text("No thanks")').catch(() => {});
   await c.page.waitForFunction(() => !/Finding/.test(document.querySelector('#elev')?.textContent || ''), null, { timeout: 20000 }).catch(() => {});
   await c.page.waitForTimeout(800);
@@ -222,9 +242,9 @@ async function screenOf(page, x, y, lift = 3) {
 async function tap(c, f, sx, sy) { c.taps.push({ f, x: sx, y: sy }); await ripple(c.page, sx, sy); await c.page.touchscreen.tap(sx, sy); }
 async function tapEl(c, f, sel) { const b = await c.page.locator(sel).first().boundingBox(); await tap(c, f, b.x + b.width / 2, b.y + b.height / 2); }
 async function createGroup(c) {
-  await c.page.click('#tabs [data-tab="group"]');
+  await c.page.evaluate(() => document.querySelector('#tabs [data-tab="group"]').click()); await c.page.waitForTimeout(800);
   await c.page.click('[data-act="create-group"]');
-  await c.page.waitForSelector('.bigcode', { timeout: 20000 }).catch(async (e) => { await c.page.screenshot({ path: OUT + '-fail.png' }); throw e; });
+  await c.page.waitForSelector('.bigcode', { timeout: 20000, state: 'attached' }).catch(async (e) => { await c.page.screenshot({ path: OUT + '-fail.png' }); throw e; });
   const code = (await c.page.textContent('.bigcode')).trim();
   await c.page.click('[data-act="close-sheet"]'); await c.page.waitForTimeout(600);
   return code;
@@ -393,7 +413,8 @@ const SHOTS = {
     const pts = M.resort.trails.filter((t) => !t.hide).map((t) => ({ x: t.pts[0], y: t.pts[1] }));
     const mid = { x: pts.reduce((n, p) => n + p.x, 0) / pts.length, y: pts.reduce((n, p) => n + p.y, 0) / pts.length };
     const ang = await appAngle(c.page), N = Math.round((SECS || 5) * FPS), lodge = S.lodge ? M.poi(S.lodge) : mid, dist = +opt('--dist', '2600'), turn = +opt('--turn', '40');
-    const at = (k) => [lodge.x, lodge.y, dist * (1 - 0.1 * k), ang - turn / 2 + turn * k, 30 + 4 * k];
+    const [p0, p1] = opt('--pitch', '30,34').split(',').map(Number);
+    const at = (k) => [lodge.x, lodge.y, dist * (1 - 0.1 * k), ang - turn / 2 + turn * k, p0 + (p1 - p0) * k];
     await view(c.page, at(0));
     await record(c, N, async (f) => { if (me) await stand(c, me, f); await view(c.page, at(ease(f / (N - 1)) * 0.4 + (f / (N - 1)) * 0.6)); });
     await done(c);
@@ -409,7 +430,7 @@ const SHOTS = {
     const [ox, oy] = (opt('--at', '0,0')).split(',').map(Number), me = { x: from.x + ox, y: from.y + oy }; await gpsOn(c, me);
     await c.page.evaluate(() => document.querySelector('#tabs [data-tab="more"]').click()); await c.page.waitForTimeout(1200);
     await c.page.click('[data-act="open-sheet"][data-s="routeprefs"]'); await c.page.waitForTimeout(1500);
-    await record(c, Math.round(+(opt('--prefs', '4')) * FPS), async (f) => { await stand(c, me, f); if (f === 36) await tapEl(c, f, '[data-act="max-diff"][data-v="1"]'); }, OUT + '-prefs');
+    await record(c, Math.round(+(opt('--prefs', '4')) * FPS), async (f) => { await stand(c, me, f); if (f === FR(36)) await tapEl(c, f, '[data-act="max-diff"][data-v="1"]'); }, OUT + '-prefs');
     await c.page.evaluate(() => document.querySelector('[data-act="close-sheet"]')?.click()); await c.page.waitForTimeout(1000);
     const res = M.router.route({ x: me.x, y: me.y }, { x: to.x, y: to.y }, { maxDiff: 1 });
     console.log(`${ID}: ${L.from} to ${L.to}: ${Math.round(res.dist)} m, above blue: ${res.over.map((q) => q.name).join(', ') || 'none'}`);
@@ -422,8 +443,8 @@ const SHOTS = {
     await view(c.page, cam(0));
     await record(c, N, async (f, t) => {
       await stand(c, me, f);
-      if (f === 12) { const [sx, sy] = await screenOf(c.page, to.x, to.y, 6); await tap(c, f, sx, sy); }
-      if (f === 40) await tapEl(c, f, '[data-act="nav-poi"]');
+      if (f === FR(12)) { const [sx, sy] = await screenOf(c.page, to.x, to.y, 6); await tap(c, f, sx, sy); }
+      if (f === FR(40)) await tapEl(c, f, '[data-act="nav-poi"]');
       if (STEPS && f === Math.round(STEPS * FPS)) await tapEl(c, f, '[data-act="steps"]');
       await c.page.evaluate(() => { window.__map.camGo = null; });
       await view(c.page, cam(t));
@@ -468,8 +489,8 @@ const SHOTS = {
     const [a, b] = opt('--looks', '3,7').split(',');
     await record(c, Math.round((SECS || 5) * FPS), async (f, t) => {
       await stand(c, me, f); send(fr, plan, f, t);
-      if (f === 24) await tapEl(c, f, `[data-act="look"][data-k="outfit"][data-v="${a}"]`);
-      if (f === 90) await tapEl(c, f, `[data-act="look"][data-k="outfit"][data-v="${b}"]`);
+      if (f === FR(24)) await tapEl(c, f, `[data-act="look"][data-k="outfit"][data-v="${a}"]`);
+      if (f === FR(90)) await tapEl(c, f, `[data-act="look"][data-k="outfit"][data-v="${b}"]`);
     });
     await done(c, fr);
   },
@@ -477,14 +498,14 @@ const SHOTS = {
   async group() {
     const c = await phone({ hm: '10:15' });
     const { me, plan, fr } = await crewReady(c, S.groupFriends || S.friends, M.poi(S.lodge));
-    await c.page.addStyleTag({ content: HIDE_UI });
+    if (CHROME !== 'app') await c.page.addStyleTag({ content: HIDE_UI });
     const ang = await appAngle(c.page), N = Math.round((SECS || 4) * FPS);
     const a = await fitView(c.page, [...Object.keys(plan).map((k) => plan[k].pos(0)), me], ang - 6, 44, [-0.7, -0.6, 0.7, 0.45]);
     const b = await fitView(c.page, [...Object.keys(plan).map((k) => plan[k].pos((N / FPS) * SPEED)), me], ang + 4, 42, [-0.7, -0.6, 0.7, 0.45]);
     const cam = keys([[0, a], [N / FPS, [b[0], b[1], b[2] * 0.94, b[3], b[4]]]]);
     await view(c.page, cam(0));
     await record(c, N, async (f, t) => {
-      if (f % 10 === 0) await where(c, { x: me.x + (f % 20 ? 0.4 : 0), y: me.y });
+      if (f % FR(10) === 0) await where(c, { x: me.x + (f % 20 ? 0.4 : 0), y: me.y });
       send(fr, plan, f, t); await view(c.page, cam(t));
     });
     await done(c, fr);
@@ -498,10 +519,10 @@ const SHOTS = {
     const cam = await fitView(c.page, [p0, me], ang, 38, [-0.6, 0.0, 0.6, 0.3]);
     await view(c.page, cam);
     await record(c, N, async (f, t) => {
-      if (f % 10 === 0) await where(c, { x: me.x + (f % 20 ? 0.4 : 0), y: me.y });
+      if (f % FR(10) === 0) await where(c, { x: me.x + (f % 20 ? 0.4 : 0), y: me.y });
       send(fr, plan, f, t);
       await view(c.page, [cam[0], cam[1], cam[2] * (1 - 0.04 * t), cam[3] + t, cam[4]]);
-      if (f === 12) { const p = plan[who].pos(t * SPEED), [sx, sy] = await screenOf(c.page, p.x, p.y, 6); await tap(c, f, sx, sy); }
+      if (f === FR(12)) { const p = plan[who].pos(t * SPEED), [sx, sy] = await screenOf(c.page, p.x, p.y, 6); await tap(c, f, sx, sy); }
     });
     await done(c, fr);
   },
@@ -518,8 +539,8 @@ const SHOTS = {
       // where the globe sits on the start screen, then (list slid away) where its middle is
       const g1 = opt('--tap1', '270,280').split(',').map(Number), t2 = opt('--tap2', ''), g2 = t2 && t2.split(',').map(Number);
       await record(c, N, async (f) => {
-        if (f === 8) await tap(c, f, g1[0], g1[1]);
-        if (g2 && f === 80) await tap(c, f, g2[0], g2[1]);
+        if (f === FR(8)) await tap(c, f, g1[0], g1[1]);
+        if (g2 && f === FR(80)) await tap(c, f, g2[0], g2[1]);
       });
       await done(c);
       return;
@@ -535,8 +556,13 @@ const SHOTS = {
     const c = await phone({ hm: '11:00' });
     await c.page.addStyleTag({ content: HIDE_UI });
     const l = M.path('lift', LIFT), N = Math.round((SECS || 6) * FPS), side = +(opt('--side', '1'));
+    // The camera glides up the line at half the chairs' own speed, so they visibly climb past it. (It used to cover
+    // 30% of the line in the shot, about 90 m/s at Stowe's FourRunner against the chairs' 5 m/s: on screen the
+    // chairs then slid downhill, which looked like the lift running backwards.)
+    const info = M.resort.lifts.find((q) => q.name === LIFT && !q.hide), v = info?.dur ? info.len / info.dur : 4;
+    const travel = Math.min(l.len * 0.3, 0.5 * v * (N / FPS));
     const camAt = (k) => {
-      const d = l.len * (0.12 + 0.3 * k), p = l.at(d), hd = (p.heading * 180) / Math.PI;
+      const d = l.len * 0.15 + travel * k, p = l.at(d), hd = (p.heading * 180) / Math.PI;
       return [p.x, p.y, Math.min(520, 200 + l.len * 0.12), hd + 180 + side * (62 - 14 * k), 21 + 4 * k];
     };
     const cams = []; for (let f = 0; f < N; f++) cams.push(camAt(ease(f / (N - 1)) * 0.25 + (f / (N - 1)) * 0.75));
@@ -568,7 +594,7 @@ const SHOTS = {
     const fr = {};
     await view(c.page, cam(0));
     await record(c, N, async (f, t) => {
-      if (f % 10 === 0) await where(c, { x: me.x + (f % 20 ? 0.4 : 0), y: me.y });
+      if (f % FR(10) === 0) await where(c, { x: me.x + (f % 20 ? 0.4 : 0), y: me.y });
       for (const [n, at] of Object.entries(joinAt)) if (!fr[n] && t >= at) { Object.assign(fr, await join(code, [n])); fr[n].at(plan[n].pos(t * SPEED)); }
       send(fr, plan, f, t);
       await view(c.page, cam(t));
@@ -594,9 +620,9 @@ const SHOTS = {
     const cam = keys(ks);
     await view(c.page, cam(0));
     await record(c, N, async (f, t) => {
-      if (f % 10 === 0) await where(c, { x: me.x + (f % 20 ? 0.4 : 0), y: me.y });
-      if (f === 18) { const [sx, sy] = await screenOf(c.page, spot.x, spot.y, 0); await tap(c, f, sx, sy); }
-      if (f === 54) await tapEl(c, f, '[data-act="meet-here"]');
+      if (f % FR(10) === 0) await where(c, { x: me.x + (f % 20 ? 0.4 : 0), y: me.y });
+      if (f === FR(18)) { const [sx, sy] = await screenOf(c.page, spot.x, spot.y, 0); await tap(c, f, sx, sy); }
+      if (f === FR(54)) await tapEl(c, f, '[data-act="meet-here"]');
       // the friends set off once the point is shared
       const tt = Math.max(0, t - go) * SPEED;
       if (f % 2 === 0) for (const k of Object.keys(fr)) fr[k].at(plan[k].pos(tt));

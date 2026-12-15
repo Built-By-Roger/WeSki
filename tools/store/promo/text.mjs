@@ -22,6 +22,7 @@ const CHIPS = opt('--chips', ''), TEXT = opt('--text', ''), SUB = opt('--sub', '
 if (!OUT) { console.error('usage: text.mjs --out <dir> --style punch|kicker|lower|count|stamp|badges --text "..."'); process.exit(1); }
 const FPS = +(process.env.PROMO_FPS || 60), FRAMES = Math.round(SECS * FPS);  // 60 fps: smooth motion (the flyovers are 30 and are shown twice each)
 const here = dirname(new URL(import.meta.url).pathname);
+const CSSW = +(process.env.PROMO_CSSW || 540);   // 443 for an App Store preview (886 x 1920)
 const b64 = (f) => readFileSync(f).toString('base64');
 const font = `data:font/woff2;base64,${b64('public/fonts/bowlby-one.woff2')}`;
 // the app's own Montserrat, as in the flyovers (without it the small lines fell back to a plain system font)
@@ -78,7 +79,7 @@ else if (STYLE === 'badges') body = `<div class="blk" style="top:${top}">${TEXT 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: 'Bowlby One'; src: url(${font}) format('woff2'); }
 @font-face { font-family: 'Montserrat'; src: url(${mont}) format('woff2'); font-weight: 100 900; }
-html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; background: transparent; }
+html, body { margin: 0; width: ${CSSW}px; height: 960px; overflow: hidden; background: transparent; }
 body { color: #fff; font-family: 'Montserrat', sans-serif; }
 .scrim { position: absolute; left: 0; right: 0; z-index: -2; animation: fade .5s ease both; }
 .scrim.t { top: 0; height: 36%; background: linear-gradient(180deg, rgba(3,11,22,.82), rgba(3,11,22,0)); }
@@ -134,7 +135,7 @@ body.framed .blk::before { display: none; }
 
 const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
 try {
-  const page = await browser.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: CSSW, height: 960 }, deviceScaleFactor: 2 });
   await page.setContent(html);
   await page.evaluate(() => document.fonts.ready);
   rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true }); writeFileSync(join(OUT, 'fps.txt'), String(FPS));
