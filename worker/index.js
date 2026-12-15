@@ -283,6 +283,16 @@ async function api(request, env, url, ctx) {
     if (ok) headers['set-cookie'] = sessionCookie('', 0);
     return new Response(JSON.stringify({ ok }), { status: ok ? 200 : 401, headers });
   }
+  if (path === '/api/settings' && method === 'GET') {
+    // the settings that follow the account (#488): never cached, and only for the signed-in account
+    const r = await accounts(env).getSettings(session(request));
+    return r ? json(r) : json({ error: 'signed_out' }, 401);
+  }
+  if (path === '/api/settings' && method === 'POST') {
+    const b = await readJson(request, 3000);
+    const r = await accounts(env).putSettings(session(request), b);
+    return r ? json(r, r.error ? 400 : 200) : json({ error: 'signed_out' }, 401);
+  }
   if (path === '/api/consent' && method === 'POST') {
     const b = await readJson(request, 500);
     const ok = await accounts(env).recordConsent(session(request), b?.v);

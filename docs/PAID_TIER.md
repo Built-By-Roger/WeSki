@@ -175,6 +175,11 @@ Sign in button; only the button's POST uses up the link and signs in (#228, 2026
 the link no longer burns it, and nobody is signed in to another person's account by a link they were sent without
 seeing whose account it is.
 
+Settings follow the account (#488, owner 2026-12-15): while signed in, the rider look, display name, language, units,
+the other on-screen settings and the data-sharing choices are saved with the account (`GET`/`POST /api/settings`, the
+`settings` table in `Accounts`, `src/settingsync.js`) and taken on sign-in on another device; newest wins. Saved ski days
+and location stay on the phone. What is kept and why: "Accounts and payments" in `docs/PRIVACY_DATA.md`.
+
 Account sharing (owner, 2026-11-24, issue #134). Sign-in stays an emailed code, not a password: a password can be
 passed on once and works for ever, while every new sign-in with a code needs the owner to forward a fresh code.
 - **2 devices per account** (`MAX_SESSIONS` in `worker/accounts.js`). Signing in on a third signs out the device used
@@ -194,8 +199,8 @@ Deleting an account (More → SkiWithMe Pass → Delete my account, `POST /api/a
   is cancelled first through Paddle's API, at once (`cancelPaddleSub` in `worker/paddleapi.js`, needs
   `PADDLE_API_KEY`). One Paddle already cancelled counts as done. If Paddle cannot be reached, or the key is missing,
   the account is not deleted and stays signed in; the phone says it could not delete, and the person can try again.
-- Then the account, its sessions, "sign out everywhere" links, purchases, crew, consents and pending sign-in codes are
-  deleted. A Paddle message that arrives later for the deleted account (for example the cancellation itself) is ignored.
+- Then the account, its sessions, "sign out everywhere" links, purchases, crew, consents, saved settings (#488) and
+  pending sign-in codes are deleted. A Paddle message that arrives later for the deleted account (for example the cancellation itself) is ignored.
 - An App Store subscription cannot be cancelled by our server: only the person can, in the iPhone's settings
   (Settings → Apple Account → Subscriptions).
 

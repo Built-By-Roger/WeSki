@@ -182,6 +182,15 @@ try {
   await inSheet(anna, EMAIL);
   await inSheet(anna, 'App review access');
 
+  step = 'settings follow the account';
+  // the name typed before signing in goes to the account on sign-in (#488), and the account answers only its owner
+  for (let i = 0; ; i++) {
+    const got = await anna.evaluate(async () => (await (await fetch('/api/settings')).json()).settings?.v?.profile?.name);
+    if (got === 'Anna') break;
+    if (i > 30) throw new Error(`waited for the account to hold the name Anna, which it did not (it holds ${JSON.stringify(got)})`);
+    await anna.waitForTimeout(500);
+  }
+
   step = 'the pass screen opening checkout';
   // Paddle's checkout script cannot load here (no outside servers), but the policy decides before that: a request that
   // went out was allowed, a blocked one is reported above
@@ -241,5 +250,5 @@ if (problems.length) {
   console.error(`\nThe server's last lines, without the plain successes:\n${serverLog().split('\n').filter((l) => !/ (200 OK|304 Not Modified) /.test(l)).slice(-25).join('\n')}`);
   process.exit(1);
 }
-console.log('Server smoke test passed, under the enforced security policy: pass needed (402), sign-in with a code, checkout script asked for, directions and a group with a pass, two people seeing each other, leaving and closing, weather figures and radar.');
+console.log('Server smoke test passed, under the enforced security policy: pass needed (402), sign-in with a code, settings kept with the account, checkout script asked for, directions and a group with a pass, two people seeing each other, leaving and closing, weather figures and radar.');
 process.exit(0);

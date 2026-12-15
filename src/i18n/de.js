@@ -643,7 +643,7 @@ export default {
   1641: "Die Zahlung wird über deinen Apple Account abgerechnet. Saison- und Crew-Saisonpässe verlängern sich jedes Jahr zum angezeigten Preis, bis du kündigst. Kündige mindestens 24 Stunden vor dem Verlängerungsdatum unter „Abo verwalten“ (oder in den iPhone-Einstellungen → dein Name → Abonnements). Tages- und Wochenpässe verlängern sich nicht.",
   1642: "Saison- und Crew-Saisonpässe verlängern sich jedes Jahr zum angezeigten Preis, bis du kündigst. Du kannst jederzeit über den Link in deiner Paddle-Quittung kündigen; der Pass gilt bis zum Ende des bezahlten Jahres. Tages- und Wochenpässe verlängern sich nicht.",
   1643: "Upgrade auf den Crew-Saisonpass? Apple startet ihn sofort, erstattet den ungenutzten Teil deines Saisonpasses und berechnet danach {0} im Jahr. Dein Pass gilt dann für dich und 3 Freunde.",
-  1644: "Damit werden dein Konto, deine Anmeldungen, deine Crew-Liste und dein Pass auf unserem Server gelöscht, und jeder Pass endet. Kündige einen sich verlängernden Saisonpass vorher: über den Link in deiner Paddle-Quittung oder, wenn du ihn in der iPhone-App gekauft hast, in den iPhone-Einstellungen → dein Name → Abonnements. Paddle und Apple bewahren ihre Zahlungsdaten auf, wie es das Gesetz verlangt. Auf diesem Telefon gespeicherte Skitage bleiben auf diesem Telefon.",
+  1644: "Damit werden dein Konto, deine Anmeldungen, deine gespeicherten Einstellungen, deine Crew-Liste und dein Pass auf unserem Server gelöscht, und jeder Pass endet. Kündige einen sich verlängernden Saisonpass vorher: über den Link in deiner Paddle-Quittung oder, wenn du ihn in der iPhone-App gekauft hast, in den iPhone-Einstellungen → dein Name → Abonnements. Paddle und Apple bewahren ihre Zahlungsdaten auf, wie es das Gesetz verlangt. Auf diesem Telefon gespeicherte Skitage bleiben auf diesem Telefon.",
   1645: "Kauf abgeschlossen. Dein Pass ist auf deinem Konto.",
   1646: "Kauf abgebrochen.",
   1647: "Die Zahlung steht noch aus. Dein Pass erscheint, sobald Apple sie bestätigt.",
@@ -922,4 +922,5 @@ export default {
   1927: "Fahrer zurücksetzen?",
   1928: "Alles kehrt zum Startaussehen zurück: Kostüm, Hut, Farben und alles andere.",
   1929: "Keine Skibrille",
+  1930: "Dein Fahrer-Look, dein Name, die Sprache und die anderen Einstellungen folgen diesem Konto auf deine anderen Geräte. Gespeicherte Skitage bleiben auf dem jeweiligen Telefon.",
 };

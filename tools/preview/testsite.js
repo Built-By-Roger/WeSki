@@ -7,7 +7,7 @@ import { CSP, SECURITY_HEADERS } from '../../worker/headers.js';
 /** Requests the live server's code answers here, with the preview's own stores. Everything else (the Map Studio, the
  *  usage pages, map help, App Store and Google Play purchases) stays off. */
 const OWN = [
-  /^\/api\/(config|me|consent|trial|crew)$/, /^\/api\/auth\/[a-z-]+$/, /^\/api\/account\/delete$/, /^\/api\/pass\/upgrade$/,
+  /^\/api\/(config|me|consent|trial|crew|settings)$/, /^\/api\/auth\/[a-z-]+$/, /^\/api\/account\/delete$/, /^\/api\/pass\/upgrade$/,
   /^\/api\/paddle\/webhook$/, /^\/api\/groups(\/|$)/,
 ];
 export const ownRoute = (path) => OWN.some((re) => re.test(path));
