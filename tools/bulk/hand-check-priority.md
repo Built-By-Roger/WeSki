@@ -13,7 +13,7 @@ lift-list check, the directions check to every lift top, place names..."). The r
 | Mountain | Full check | What was fixed |
 | --- | --- | --- |
 | Vail | 2026-12-15, tests pass; map not yet live | 'BC' lines hidden, lower Vail Village Catwalk named, an information board dropped |
-| Breckenridge | 2026-12-15, tests pass; map not yet live | Freeway park kept, two restaurant names spelled right, lift buildings dropped as places |
+| Breckenridge | 2026-12-15, tests pass; aerial check still to do; map not yet live | Freeway park kept, two restaurant names spelled right, lift buildings dropped as places |
 | Park City | 2026-12-15, tests pass | map unchanged; mountain card brought up to date |
 
 ## How the order was chosen
