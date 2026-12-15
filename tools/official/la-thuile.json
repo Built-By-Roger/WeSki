@@ -41,5 +41,12 @@
   "Tre alta ( World Cup start)": 3,
   "Variante San Carlo": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "confirm": {
+  "Maison Blanche": "on the resort's list, rated easier there than on the map: kept at the map's rating",
+  "Fourclaz": "on the resort's list, rated easier there than on the map: kept at the map's rating",
+  "San Bernardo": "on the resort's list, rated easier there than on the map: kept at the map's rating",
+  "Canalino": "on the resort's list, rated easier there than on the map: kept at the map's rating",
+  "Argillien": "on the resort's list, rated easier there than on the map: kept at the map's rating"
+ }
 }

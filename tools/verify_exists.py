@@ -16,6 +16,8 @@ that serve only private homes, backcountry lines, uphill routes. The resort's ow
         Kept unlisted pieces are marked "unl" (the app says "not on the resort's trail list").
   lift  shown when a listed run starts at its top (or passes it), or when the official json confirms it
         ("confirm_lifts": {name: note}). Moving carpets and short surface lifts in beginner areas are kept.
+        An unnamed piece whose hiding would cut lifts off from each other is kept with "keep_ways" {way id: why}
+        in the official json (the ratings shards, 2026-12-15).
   never shown: OpenStreetMap says backcountry grooming, ski touring, private or no access; the official json
         lists it under "hide" {name: reason}.
 
@@ -33,6 +35,7 @@ R = json.load(open(f"{out}/resort.json"))
 offp = os.path.join(HERE, "official", f"{rid}.json")
 O = json.load(open(offp)) if os.path.exists(offp) else {}
 CONFIRM, CONFIRM_LIFTS, HIDE = O.get("confirm", {}), O.get("confirm_lifts", {}), O.get("hide", {})
+KEEP_WAYS = {str(k): v for k, v in O.get("keep_ways", {}).items()}
 # Map Studio (docs/MAP_STUDIO.md): an owner hides or shows one OpenStreetMap line by its way id, run or lift.
 # Applied last, so they win over every rule below.
 _cfgp = os.path.join(HERE, "resorts", f"{rid}.json")
@@ -186,6 +189,8 @@ for f in T + L:
         f["hide"] = f"hidden in the Map Studio: {STUDIO_HIDE[w]}"
     elif w in STUDIO_SHOW:
         f.pop("hide", None); f.pop("unof", None); f.pop("review", None)
+    elif w in KEEP_WAYS and not f.get("name") and str(f.get("hide", "")).startswith("unnamed piece"):
+        f.pop("hide", None); f["unl"] = 1
 
 hid_t = [t for t in T if t.get("hide")]
 hid_l = [l for l in L if l.get("hide")]
