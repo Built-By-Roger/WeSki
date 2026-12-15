@@ -52,6 +52,7 @@ tags = {}
 for ev, el in ET.iterparse(osm_path):
     if el.tag == "way":
         t = {x.get("k"): x.get("v") for x in el.findall("tag")}
+        t.update(_cfg.get("way_tags", {}).get(el.get("id"), {}))   # the same tag fixes build_data.py applies
         if t:
             tags[int(el.get("id"))] = t
     if el.tag in ("way", "relation"):

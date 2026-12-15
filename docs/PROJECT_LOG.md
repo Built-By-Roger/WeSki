@@ -4,6 +4,14 @@
 then. Some of it has been replaced since. For what holds now read `CLAUDE.md` and the document for the job.
 Newest first. Day-to-day changes are in the git history and the merged pull requests.
 
+## 2026-12-15: audit of runs hidden in the hand checks
+
+The owner opened Verbier's interactive map and found La Meina and Les Chottes, hidden that day as "(abandonné)", drawn
+there as closed red runs. Every run the 2026-12-15 hand checks hid or cut back was then looked up in the resort's own
+interactive map data (infosnow for Verbier, Lumiplay for Tignes – Val d'Isère, Courchevel and Méribel, itinemap for
+Les 3 Vallées) or its list. La Meina, Les Chottes and Greppon Blanc 3 were drawn again (config `way_tags`); Kadjar at
+Tignes, on no resort source, was hidden in full; the rest stayed as they were. Rule recorded in `docs/MAP_CONFIG.md`.
+
 ## 2026-12-15: resort ratings come first
 
 Owner decision: the resort sets its own trail ratings, so its published list, interactive piste map or trail map is the source, in that order of efficiency ("Where ratings come from" in `docs/TRAIL_RATINGS.md`).
