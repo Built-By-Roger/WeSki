@@ -1,0 +1,23 @@
+{
+ "source": "Funäsdalsberget's own 2026 piste map PDF (funasfjallen.s3.amazonaws.com), legend read by hand",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Brännan": 3,
+  "Byslingan": 0,
+  "Crossen": 2,
+  "Funäsparken": 2,
+  "Gamla backen": 2,
+  "Gärdet": 1,
+  "Knölpisten": 3,
+  "Lillparken": 1,
+  "Lolandet": 0,
+  "Lospåret": 0,
+  "Lundinsmotet": 1,
+  "Nol i Egga": 3,
+  "Smebacken": 2,
+  "Tuffingen": 2,
+  "Tvären": 1,
+  "Wallstamsbacken": 2
+ },
+ "scheme": "colour"
+}
