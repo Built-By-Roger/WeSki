@@ -18,5 +18,5 @@ Method notes:
 | zao-onsen | skimap 41344 (2025-26) | live: 4 harder, green to red (大森ジャイアント, ザンゲ坂・樹氷原, 黒姫スーパージャイアント, ハーネンカムC: upper parts red); 高鳥コース read green, kept red; チューブスライダー (sled run), 竜山ゲレンデ (two colours) unrated; one unnamed piece kept with the new `keep_ways` (hiding it cut lifts off) |
 | meiho | skimap 41102 (2025) | live: 12 runs checked (α green, β red, γ black), no change |
 | gransnow-okuibuki | skimap 46713 (2026, English edition; the Japanese 49611 is a base-area inset) | live: 2 harder (スカイビュー green to red, 天狗岩 red to black: upper part black); Heavenly46° left unrated (map black, OpenStreetMap expert, kept expert) |
-| grandeco-snow | skimap 49546 (2026) | not yet: the 2026 map renamed every run in English and has no legend; try the 2024 map |
+| grandeco-snow | skimap 22394 (2021-22 brochure, printed course list with levels; the 2026 map renamed runs in English with no legend, the 2024 map is a bare painting) | live: 7 runs harder (メリッサ, ミントA, ラベンダーA, センター33 black; ミントB, ミントC, バジル, センター red); アカデコC, モーグルC, 迂回路C not on the list, unrated and still shown. The list is five seasons old: recheck when a newer map with levels appears |
 | takasu-snow-park | skimap 46658, 41105 | not yet: both are area guide maps with every run in one colour; try older maps |
