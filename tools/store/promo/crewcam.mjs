@@ -67,10 +67,32 @@ const SPOTS = {
     lodge: 'Mansfield Base Lodge',
     lift: 'FourRunner Quad',
     friends: { maya: ['lift', 'FourRunner Quad', 0.22], sam: ['trail', 'Lower Liftline', 0.3], jo: ['lift', 'Lookout Double', 0.3] },
+    // the split group: Maya and Sam riding the gondola, Jo on another lift, Alex at a third lift's bottom
+    groupFriends: { maya: ['lift', 'Gondola Skyride', 0.32], sam: ['lift', 'Gondola Skyride', 0.3], jo: ['lift', 'FourRunner Quad', 0.4] },
     // the meeting point: everyone on a run that ends near the lodge
     meetAt: ['trail', 'Lower Lookout', 1],
+    day: ['FourRunner Quad', 'FourRunner Quad', 'Gondola Skyride', 'Gondola Skyride', 'Sunny Spruce Quad', 'FourRunner Quad'],
     meetFriends: { maya: ['trail', 'Lower Lookout', 0.3], sam: ['trail', 'Lower Liftline', 0.25], jo: ['trail', 'Lower North Slope', 0.3] },
     follow: { name: 'maya', from: 'Gondola Skyride (top)', to: 'Mansfield Base Lodge' },
+  },
+  'park-city': {
+    alex: { poi: 'Legacy Lodge', dx: 25, dy: -25 },
+    lodge: 'Legacy Lodge',
+    lift: 'Payday Hi-Speed Six-Pack',
+    friends: { maya: ['lift', 'Payday Hi-Speed Six-Pack', 0.22], sam: ['trail', "King's Crown", 0.3], jo: ['lift', 'Crescent Hi-Speed Quad', 0.25] },
+    // four friends, three lifts: Alex at the lodge, the others on three different lifts
+    groupFriends: { maya: ['lift', 'Payday Hi-Speed Six-Pack', 0.35], sam: ['lift', 'Crescent Hi-Speed Quad', 0.4], jo: ['lift', 'Eagle Lift', 0.45] },
+    meetAt: ['trail', 'PayDay', 1],
+    day: ['Payday Hi-Speed Six-Pack', 'Crescent Hi-Speed Quad', 'Payday Hi-Speed Six-Pack', 'Bonanza Hi-Speed Six-Pack', 'Payday Hi-Speed Six-Pack'],
+    meetFriends: { maya: ['trail', 'PayDay', 0.8], sam: ['trail', "King's Crown", 0.55], jo: ['trail', 'First Time', 0.3] },
+  },
+  killington: {
+    alex: { poi: 'K-1 Express Gondola (top)', dx: 15, dy: -20 },
+    lodge: 'K-1 Lodge',
+    // directions at a blue limit: from the top of the gondola to K-1 Lodge (all within blue); and a real warning,
+    // from the top of the Snowdon Six to Cooper Lodge (the only way includes Ridge Run, above a blue limit)
+    level: { from: 'K-1 Express Gondola (top)', to: 'K-1 Lodge' },
+    warn: { from: 'Snowdon Six (top)', to: 'Cooper Lodge' },
   },
 };
 const S = SPOTS[ID] || {};
@@ -88,7 +110,7 @@ const live = (r) => {
 const HIDE_UI = `#app > *:not(#map) { visibility: hidden !important; } #toast, .toast { visibility: hidden !important; }`;
 
 let browser;
-async function phone({ hm = '11:20', store = {}, url = `/?skip=${ID}` } = {}) {
+async function phone({ hm = '11:20', store = {}, url = `/?skip=${ID}`, back = 0 } = {}) {
   const [la, lo] = M.latLon(0, 0);
   const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE, isMobile: true, hasTouch: true,
     timezoneId: tz, locale: 'en-US', permissions: ['geolocation'], geolocation: { latitude: la, longitude: lo } });
@@ -109,9 +131,11 @@ async function phone({ hm = '11:20', store = {}, url = `/?skip=${ID}` } = {}) {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date());
   const off = new Date(`${today}T12:00:00Z`).toLocaleString('en-US', { timeZone: tz, timeZoneName: 'shortOffset' }).match(/GMT([+-]?)(\d*)(?::(\d+))?/);
   const offs = off[2] ? `${off[1]}${off[2].padStart(2, '0')}:${off[3] || '00'}` : '+00:00';
-  await page.clock.install({ time: new Date(`${today}T${hm}:00${offs}`) });
+  await page.clock.install({ time: new Date(new Date(`${today}T${hm}:00${offs}`).getTime() - back * 1000) });
   await page.route('**/api/weather**', live);
   await page.route('**/api/radar**', live);
+  await page.route('**/api/elevation**', live);
+  await page.route('**/api/resort-status**', live);
   await page.goto(ORIGIN + url);
   if (url === '/') return { context, page, taps: [] };
   await page.waitForFunction(() => document.querySelector('[data-act="weather"]') && !document.querySelector('#app')?.classList.contains('hidden') && window.__map, null, { timeout: 240000 });
@@ -211,19 +235,20 @@ function onwards(spec, to, opts = {}) {
 }
 
 /** The frames: the clock paused, and for each frame the step (positions, camera, taps), the clock moved on, a picture. */
-async function record(c, n, step) {
-  rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
+async function record(c, n, step, dir = OUT) {
+  rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
   const now = await c.page.evaluate(() => Date.now());
   await c.page.clock.pauseAt(now + 1500);
   const started = Date.now();
   for (let f = 0; f < n; f++) {
     await step(f, f / FPS);
     await c.page.clock.runFor(1000 / FPS);
-    await c.page.screenshot({ path: path.join(OUT, `${String(f).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 93 });
+    await c.page.screenshot({ path: path.join(dir, `${String(f).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 93 });
     if (f % 90 === 0) console.log(`${ID} ${SHOT}: frame ${f}/${n} (${Math.round((Date.now() - started) / 1000)} s)`);
   }
-  writeFileSync(path.join(OUT, 'shot.json'), JSON.stringify({ id: ID, shot: SHOT, frames: n, fps: FPS, taps: c.taps }));
-  console.log(`${ID} ${SHOT}: ${n} frames in ${OUT} (${Math.round((Date.now() - started) / 1000)} s)`);
+  writeFileSync(path.join(dir, 'shot.json'), JSON.stringify({ id: ID, shot: SHOT, frames: n, fps: FPS, taps: c.taps }));
+  c.taps = [];
+  console.log(`${ID} ${SHOT}: ${n} frames in ${dir} (${Math.round((Date.now() - started) / 1000)} s)`);
 }
 const done = async (c, fr = {}) => { for (const f of Object.values(fr)) f.close(); await c.context.close(); };
 const alexAt = () => { const p = M.poi(S.alex.poi); return { x: p.x + (S.alex.dx || 0), y: p.y + (S.alex.dy || 0) }; };
@@ -235,7 +260,189 @@ const spread = (pts) => {
   return { cx, cy, r: Math.max(...pts.map((p) => Math.hypot(p.x - cx, p.y - cy))) };
 };
 
+/** Alex, the group made and everyone in it (positions sent for a few seconds first, so the riders sit on their lifts). */
+async function crewReady(c, specs, to) {
+  const me = alexAt(); await gpsOn(c, me);
+  const code = await createGroup(c), plan = {};
+  for (const [n, spec] of Object.entries(specs)) plan[n] = onwards(spec, to);
+  const fr = await join(code, Object.keys(specs));
+  for (let t = 0; t < 6; t++) { send(fr, plan, 0, t); await c.page.waitForTimeout(1000); }
+  return { me, plan, fr };
+}
+
+/** Hand GPS fixes straight to the app (as crew.mjs does for the store pictures): a whole day in a moment. */
+const tapFixes = (page) => page.evaluate(() => {
+  const g = navigator.geolocation, watch = g.watchPosition.bind(g);
+  g.watchPosition = (onFix, ...rest) => { window.__onFix = onFix; return watch(onFix, ...rest); };
+});
+async function replayFixes(page, pts, stepMs = 4000) {
+  const end = await page.evaluate(([fixes, stepMs]) => {
+    const now = Date.now; let t = now(); Date.now = () => t;
+    try { for (const [latitude, longitude] of fixes) { t += stepMs; window.__onFix({ coords: { latitude, longitude, accuracy: 5, altitude: null, heading: null, speed: null }, timestamp: t }); } } finally { Date.now = now; }
+    return t;
+  }, [pts.map((p) => M.latLon(p.x, p.y)), stepMs]);
+  await page.clock.setSystemTime(end);
+  return end;
+}
+/** A ski day tracked by the app: the day's laps fed in at their real times (tracking left running). */
+async function trackedDay(c, day) {
+  await tapFixes(c.page);
+  await gpsOn(c, day[0]);
+  await c.page.click('#tabs [data-tab="track"]'); await c.page.waitForTimeout(800);
+  await c.page.click('[data-act="start-track"]'); await c.page.waitForTimeout(800);
+  await c.page.click('[data-act="modal-cancel"]').catch(() => {});
+  await replayFixes(c.page, day);
+  for (let i = 0; i < 6; i++) { await where(c, { ...day.at(-1), x: day.at(-1).x + (i % 2) * 0.5 }); await c.page.waitForTimeout(800); }
+}
+const stand = (c, p, f) => (f % 10 === 0 ? where(c, { ...p, x: p.x + (f % 20 ? 0.4 : 0) }) : null);
+
+/** This mountain (and any others named) as Forecast watchlist entries, from the app's own index. */
+function watch(ids) {
+  const idx = JSON.parse(readFileSync('public/data/index.json', 'utf8')), list = idx.resorts || idx;
+  return ids.map((id) => {
+    const r = list.find((x) => x.id === id), [region, country] = (r.region || '').split(',').map((x) => x.trim());
+    return { id, name: r.name, region, country: country === 'USA' ? 'United States' : country, tz: r.tz, lat: r.lat, lon: r.lon, baseLat: r.baseLat, baseLon: r.baseLon, top: r.top, base: r.base, missing: [] };
+  });
+}
+
 const SHOTS = {
+  /**
+   * Any app screen, filmed: --do "click:<sel>;wait:<ms>;..." opens it before the frames start; --taps "<s>:<sel>,..."
+   * taps during them (seconds); --scroll <px> scrolls the open sheet that far from --scroll-at s over --scroll-for s.
+   * --watch id,id puts mountains on the Forecast list.
+   */
+  async screen() {
+    const fc = opt('--watch', '');
+    const c = await phone({ hm: opt('--hm', '10:30'), store: fc ? { fcList: watch(fc.split(',')) } : {} });
+    if (S.alex) await gpsOn(c, alexAt());
+    for (const st of opt('--do', '').split(';').filter(Boolean)) {
+      const [k, ...v] = st.split(':'), arg = v.join(':');
+      if (k === 'click') await c.page.click(arg); else if (k === 'wait') await c.page.waitForTimeout(+arg);
+      else if (k === 'eval') await c.page.evaluate(arg);
+    }
+    const N = Math.round((SECS || 5) * FPS), taps = opt('--taps', '').split(',').filter(Boolean).map((x) => { const [t, ...q] = x.split(':'); return [Math.round(+t * FPS), q.join(':')]; });
+    const px = +opt('--scroll', '0'), s0 = +opt('--scroll-at', '1') * FPS, s1 = +opt('--scroll-for', '2') * FPS;
+    const scroller = opt('--scroller', '');
+    await record(c, N, async (f) => {
+      if (S.alex && f % 10 === 0) await where(c, { ...alexAt(), x: alexAt().x + (f % 20 ? 0.4 : 0) });
+      for (const [at, sel] of taps) if (f === at) await tapEl(c, f, sel);
+      if (px && f >= s0) await c.page.evaluate(([y, sel]) => {
+        const el = (sel && document.querySelector(sel)) || [...document.querySelectorAll('#sheet *, #app *')].find((e) => e.scrollHeight > e.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(e).overflowY));
+        if (el) el.scrollTop = y;
+      }, [px * ease((f - s0) / s1), scroller]);
+    });
+    await done(c);
+  },
+  // A ski day: the Stats tab while it is tracked, then its replay on the map from History (<out>-replay).
+  async day() {
+    const fixes = M.skiDay(S.day), last = fixes.at(-1);
+    console.log(`${ID}: a day of ${S.day.length} laps, ${fixes.length} fixes (${Math.round(fixes.length * 4 / 60)} min)`);
+    const c = await phone({ hm: opt('--hm', '15:40'), back: fixes.length * 4 + 120 });
+    await trackedDay(c, fixes);
+    // the Stats tab while the day is still being tracked (the saved day's page also lists lift lines: never shown)
+    if (!(await c.page.$('#live-stats'))) await c.page.evaluate(() => document.querySelector('#tabs [data-tab="track"]').click());
+    await c.page.waitForTimeout(1500);
+    await record(c, Math.round((SECS || 5) * FPS), async (f) => stand(c, last, f));
+    // End & save, then History: the day, Replay on map (tapped before filming starts, so its page never shows)
+    c.page.once('dialog', (d) => d.accept());
+    await c.page.evaluate(() => document.querySelector('[data-act="end-track"]').click()); await c.page.waitForTimeout(4000);
+    await c.page.click('button:has-text("Skip")').catch(() => {}); await c.page.waitForTimeout(2000);
+    await c.page.click('[data-act="close-sheet"]').catch(() => {});
+    await c.page.click('#tabs [data-tab="history"]'); await c.page.waitForTimeout(1500);
+    await c.page.click('[data-act="open-session"]'); await c.page.waitForTimeout(1500);
+    await c.page.click('[data-act="replay"]'); await c.page.waitForTimeout(1500);
+    const rate = opt('--rate', '180'), clicks = { 5: 3, 20: 0, 60: 1, 180: 2 }[rate] ?? 1;
+    for (let k = 0; k < clicks; k++) await c.page.click('[data-act="play-rate"]');
+    await record(c, Math.round(+(opt('--replay', '10')) * FPS), async (f) => stand(c, last, f), OUT + '-replay');
+    await done(c);
+  },
+  // The Group screen with the demo crew in it (scrolled down to the members: --scroll px).
+  async crewscreen() {
+    const c = await phone({ hm: '10:20' });
+    const { me, plan, fr } = await crewReady(c, S.groupFriends || S.friends, M.poi(S.lodge));
+    await c.page.evaluate(() => document.querySelector('#tabs [data-tab="group"]').click()); await c.page.waitForTimeout(2000);
+    const px = +opt('--scroll', '0'), N = Math.round((SECS || 4) * FPS);
+    const scrollTo = (y) => c.page.evaluate((y) => { const el = [...document.querySelectorAll('#sheet *')].find((e) => e.scrollHeight > e.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(e).overflowY)); if (el) el.scrollTop = y; }, y);
+    await scrollTo(px * 0.6);
+    await record(c, N, async (f, t) => { await stand(c, me, f); send(fr, plan, f, t); await scrollTo(px * (0.6 + 0.4 * ease(f / N))); });
+    await done(c, fr);
+  },
+  // The 3D map with its buttons, turning slowly around the base (--dist m, --turn degrees).
+  async orbit() {
+    const c = await phone({ hm: '10:05' });
+    // with no spots for this mountain: the middle of its runs, and no location
+    const me = S.alex ? alexAt() : null; if (me) await gpsOn(c, me);
+    const pts = M.resort.trails.filter((t) => !t.hide).map((t) => ({ x: t.pts[0], y: t.pts[1] }));
+    const mid = { x: pts.reduce((n, p) => n + p.x, 0) / pts.length, y: pts.reduce((n, p) => n + p.y, 0) / pts.length };
+    const ang = await appAngle(c.page), N = Math.round((SECS || 5) * FPS), lodge = S.lodge ? M.poi(S.lodge) : mid, dist = +opt('--dist', '2600'), turn = +opt('--turn', '40');
+    const at = (k) => [lodge.x, lodge.y, dist * (1 - 0.1 * k), ang - turn / 2 + turn * k, 30 + 4 * k];
+    await view(c.page, at(0));
+    await record(c, N, async (f) => { if (me) await stand(c, me, f); await view(c.page, at(ease(f / (N - 1)) * 0.4 + (f / (N - 1)) * 0.6)); });
+    await done(c);
+  },
+  /**
+   * Route preferences: blue as the most difficult (tapped on camera, <out>-prefs), then Directions from where Alex
+   * stands to a lodge: the route the app finds within that limit draws on the map (<out>). --warn uses the spot where
+   * no route within blue exists, so the app's own warning shows.
+   */
+  async level() {
+    const L = args.includes('--warn') ? S.warn : S.level, from = M.poi(L.from), to = M.poi(L.to);
+    const c = await phone({ hm: '10:50', store: { maxDiff: 3 } });
+    const [ox, oy] = (opt('--at', '0,0')).split(',').map(Number), me = { x: from.x + ox, y: from.y + oy }; await gpsOn(c, me);
+    await c.page.evaluate(() => document.querySelector('#tabs [data-tab="more"]').click()); await c.page.waitForTimeout(1200);
+    await c.page.click('[data-act="open-sheet"][data-s="routeprefs"]'); await c.page.waitForTimeout(1500);
+    await record(c, Math.round(+(opt('--prefs', '4')) * FPS), async (f) => { await stand(c, me, f); if (f === 36) await tapEl(c, f, '[data-act="max-diff"][data-v="1"]'); }, OUT + '-prefs');
+    await c.page.evaluate(() => document.querySelector('[data-act="close-sheet"]')?.click()); await c.page.waitForTimeout(1000);
+    const res = M.router.route({ x: me.x, y: me.y }, { x: to.x, y: to.y }, { maxDiff: 1 });
+    console.log(`${ID}: ${L.from} to ${L.to}: ${Math.round(res.dist)} m, above blue: ${res.over.map((q) => q.name).join(', ') || 'none'}`);
+    const pts = []; for (let k = 0; k < res.pts.length; k += 6) pts.push({ x: res.pts[k], y: res.pts[k + 1] });
+    const ang = await appAngle(c.page);
+    const wide = await fitView(c.page, [...pts, me, to], ang, 40, [-0.7, -0.05, 0.62, 0.6]);
+    const near = await fitView(c.page, [me, to], ang, 38, [-0.6, -0.05, 0.6, 0.6]);
+    const N = Math.round((SECS || 9) * FPS);
+    const cam = keys([[0, near], [1.6, near], [4.2, wide], [N / FPS, [wide[0], wide[1], wide[2] * 0.95, wide[3] + 3, wide[4]]]]);
+    await view(c.page, cam(0));
+    await record(c, N, async (f, t) => {
+      await stand(c, me, f);
+      if (f === 12) { const [sx, sy] = await screenOf(c.page, to.x, to.y, 6); await tap(c, f, sx, sy); }
+      if (f === 40) await tapEl(c, f, '[data-act="nav-poi"]');
+      await c.page.evaluate(() => { window.__map.camGo = null; });
+      await view(c.page, cam(t));
+    });
+    await done(c);
+  },
+  // The group split over two lifts, from high above, moving (no interface).
+  async group() {
+    const c = await phone({ hm: '10:15' });
+    const { me, plan, fr } = await crewReady(c, S.groupFriends || S.friends, M.poi(S.lodge));
+    await c.page.addStyleTag({ content: HIDE_UI });
+    const ang = await appAngle(c.page), N = Math.round((SECS || 4) * FPS);
+    const a = await fitView(c.page, [...Object.keys(plan).map((k) => plan[k].pos(0)), me], ang - 6, 44, [-0.7, -0.6, 0.7, 0.45]);
+    const b = await fitView(c.page, [...Object.keys(plan).map((k) => plan[k].pos((N / FPS) * SPEED)), me], ang + 4, 42, [-0.7, -0.6, 0.7, 0.45]);
+    const cam = keys([[0, a], [N / FPS, [b[0], b[1], b[2] * 0.94, b[3], b[4]]]]);
+    await view(c.page, cam(0));
+    await record(c, N, async (f, t) => {
+      if (f % 10 === 0) await where(c, { x: me.x + (f % 20 ? 0.4 : 0), y: me.y });
+      send(fr, plan, f, t); await view(c.page, cam(t));
+    });
+    await done(c, fr);
+  },
+  // The real app: Alex taps Maya's rider on the map and her card opens (where she is, live).
+  async friend() {
+    const c = await phone({ hm: '10:16' });
+    const { me, plan, fr } = await crewReady(c, S.groupFriends || S.friends, M.poi(S.lodge));
+    const ang = await appAngle(c.page), N = Math.round((SECS || 3) * FPS), who = opt('--who', 'maya');
+    const p0 = plan[who].pos(0);
+    const cam = await fitView(c.page, [p0, me], ang, 38, [-0.6, 0.0, 0.6, 0.3]);
+    await view(c.page, cam);
+    await record(c, N, async (f, t) => {
+      if (f % 10 === 0) await where(c, { x: me.x + (f % 20 ? 0.4 : 0), y: me.y });
+      send(fr, plan, f, t);
+      await view(c.page, [cam[0], cam[1], cam[2] * (1 - 0.04 * t), cam[3] + t, cam[4]]);
+      if (f === 12) { const p = plan[who].pos(t * SPEED), [sx, sy] = await screenOf(c.page, p.x, p.y, 6); await tap(c, f, sx, sy); }
+    });
+    await done(c, fr);
+  },
   // The start screen: the globe turns, this mountain is picked from the list, Ski Here, and the app flies down into it.
   async globe() {
     const c = await phone({ hm: '08:30', url: '/', store: { lastResort: ID } });

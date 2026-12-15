@@ -81,7 +81,26 @@ export function mountain(id) {
       },
     };
   };
-  return { id, resort, geo, router, latLon, poi, line, path, walker };
+  /**
+   * A ski day as a phone would record it: GPS fixes every `step` seconds (with a metre or two of jitter), lap after
+   * lap: a short wait at the bottom of each lift, the ride up at the lift's speed, then the app's own route (blues at
+   * most) down to the bottom of the next lift, skied at 8 to 12 m/s.
+   */
+  const skiDay = (lifts, { step = 4, maxDiff = 1 } = {}) => {
+    const out = [], bot = (n) => path('lift', n).at(0), top = (n) => { const p = path('lift', n); return p.at(p.len); };
+    let seed = 0x9e3779b9;
+    const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const put = (p, j = 1.5) => out.push({ x: p.x + (rnd() - 0.5) * j, y: p.y + (rnd() - 0.5) * j });
+    lifts.forEach((name, k) => {
+      const l = path('lift', name), info = resort.lifts.find((q) => q.name === name && !q.hide), v = info?.dur ? info.len / info.dur : 4;
+      for (let w = 0; w < 30; w += step) put(l.at(0), 2.5);                 // in line at the bottom
+      for (let d = 0; d < l.len; d += v * step) put(l.at(d));
+      const next = lifts[k + 1] || lifts[0], down = walker(top(name), bot(next), { maxDiff, ski: 8 + (k % 3) * 1.6 });
+      for (let t = 0; t < down.secs; t += step) put(down.pos(t));
+    });
+    return out;
+  };
+  return { id, resort, geo, router, latLon, poi, line, path, walker, skiDay };
 }
 
 /** One demo friend's "phone": joins the group by code and sends positions. */
