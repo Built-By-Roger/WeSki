@@ -24,6 +24,7 @@ lift-list check, the directions check to every lift top, place names..."). The r
 | Beaver Creek (Arrowhead Mountain) | 2026-12-15, tests pass; map not yet live | Anderson Alley and Lamplighter no longer climb; 13 numbered building or sign places dropped; no run, lift or rating changed (aerial check still to do) |
 | Telluride | 2026-12-15, tests pass; map not yet live | Andy's Gold and See Forever no longer climb; Wildcat climb noted; a public-works building and a lift house dropped as places; no rating changed (aerial check still to do) |
 | Stowe | 2026-12-15, tests pass; map not yet live | map refreshed from OpenStreetMap: Stowe Derby Trail now continues to the base, Home Run shorter; no rating changed (aerial check still to do) |
+| Zermatt – Cervinia | 2026-12-15, tests pass; map not yet live | Sunnegga funicular named as in OpenStreetMap; 5 climbing runs re-fitted; 13 numbered and information-board places dropped; no rating changed (aerial check still to do) |
 
 ## How the order was chosen
 
