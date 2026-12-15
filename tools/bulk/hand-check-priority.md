@@ -15,6 +15,7 @@ lift-list check, the directions check to every lift top, place names..."). The r
 | Vail | 2026-12-15, tests pass; map not yet live | 'BC' lines hidden, lower Vail Village Catwalk named, an information board dropped |
 | Breckenridge | 2026-12-15, tests pass; aerial check still to do; map not yet live | Freeway park kept, two restaurant names spelled right, lift buildings dropped as places |
 | Park City | 2026-12-15, tests pass | map unchanged; mountain card brought up to date |
+| Palisades Tahoe | 2026-12-15, tests pass; map not yet live | 20 lift-building and staff-only places dropped; no run changed (35 feed-only runs stay untraced, aerial check still to do) |
 
 ## How the order was chosen
 
