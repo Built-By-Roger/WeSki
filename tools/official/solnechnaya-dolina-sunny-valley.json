@@ -1,0 +1,11 @@
+{
+ "source": "skimap 45235 (resort's 2026 map, colour legend)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Детская": 0,
+  "Ильмен-Тау": 3,
+  "Новая": 2,
+  "Тургояк": 1
+ },
+ "scheme": "colour"
+}
