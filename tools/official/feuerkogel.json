@@ -1,0 +1,15 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Edeltal Ost": 2,
+  "Edeltal West": 1,
+  "Gruber Familie": 1,
+  "Gruber Spezial": 3,
+  "Heumahdgupf Ost": 2,
+  "Heumahdgupf Piste West": 2,
+  "Steinkogel hinten": 1,
+  "Steinkogel vorne": 3
+ },
+ "scheme": "colour"
+}

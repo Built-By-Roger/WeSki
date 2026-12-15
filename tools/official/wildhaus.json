@@ -1,0 +1,20 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Alpenrose": 4,
+  "Chessler": 2,
+  "Freienalp": 2,
+  "Galferroute": 4,
+  "Gamsalp-Freienalp": 2,
+  "Gamserrugg": 2,
+  "Gamserrugg Ostabfahrt": 3,
+  "Hägis": 2,
+  "Munggepfiff": 2,
+  "Oberdorf-Wildhaus": 2,
+  "Schwendi": 1,
+  "Warmtobel": 3,
+  "Yeti": 2
+ },
+ "scheme": "colour"
+}

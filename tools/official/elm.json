@@ -1,0 +1,23 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Brustplangge": 2,
+  "Mättlistutz": 2,
+  "Piste Bischof": 1,
+  "Piste Blistock": 2,
+  "Piste Blistock;Piste Pleus": 2,
+  "Piste Lachen": 1,
+  "Piste Pleus": 2,
+  "Piste Pleus;Piste Rietboden": 2,
+  "Piste Rietboden": 1,
+  "Piste Schabell": 2,
+  "Talabfahrt Stalden": 2,
+  "Talabfahrt Steinibach": 3,
+  "Talabfahrt Steinibach;Talabfahrt Berg": 3,
+  "Trainings- und Rennpiste Bischof": 2,
+  "Verbindungspiste": 1,
+  "Vreni Schneider Piste": 2
+ },
+ "scheme": "colour"
+}

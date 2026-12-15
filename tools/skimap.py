@@ -5,7 +5,7 @@ usage: python3 tools/skimap.py find "<State or country>" "<part of the resort na
        python3 tools/skimap.py maps <ski area id>            the last two years' maps with captions (pick the winter trail map)
        python3 tools/skimap.py get <map id> <out file>        download one map (pdf or image)
 
-skimap.org pages: regions/view/<id> list areas (United States is 187, Canada 36, then states and
+skimap.org pages: regions/view/<id> list areas (United States is 187, Canada 36, Europe 2 with its countries, then states and
 provinces), skiareas/view/<id> list the maps by year, skimaps/view/<id> returns the file itself.
 """
 import re
@@ -25,12 +25,16 @@ def regions(rid):
 
 
 def find(region, name):
-    top = {n.lower(): i for i, n in regions(187) + regions(36) + regions(1)}
+    top = {n.lower(): i for i, n in regions(187) + regions(36) + regions(1) + regions(2) + regions(3) + regions(4)}
     rid = top.get(region.lower())
     if not rid:
         raise SystemExit(f"region {region!r} not found; known: {', '.join(sorted(top))}")
-    hits = [(i, n) for i, n in re.findall(r'skiareas/view/(\d+)">([^<]+)<', page(f"/regions/view/{rid}"))
-            if name.lower() in n.lower()]
+    html = page(f"/regions/view/{rid}")
+    hits = [(i, n) for i, n in re.findall(r'skiareas/view/(\d+)">([^<]+)<', html) if name.lower() in n.lower()]
+    for sub, _ in regions(rid):  # countries list their areas under regions (Austria: Tyrol, ...)
+        if not hits and sub != rid:
+            hits = [(i, n) for i, n in re.findall(r'skiareas/view/(\d+)">([^<]+)<', page(f"/regions/view/{sub}"))
+                    if name.lower() in n.lower()]
     for i, n in hits:
         print(i, n)
     return hits

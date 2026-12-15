@@ -1,0 +1,15 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Bučina 1": 1,
+  "Kohútik 1": 2,
+  "Kohútik 2": 2,
+  "Lehotská 1": 1,
+  "Lehotská 2": 1,
+  "Lehotská 3": 1,
+  "Lehotská 3a": 2,
+  "Lehotská 3b": 1
+ },
+ "scheme": "colour"
+}
