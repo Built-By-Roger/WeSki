@@ -31,3 +31,11 @@ Note (2026-12-15): `tools/official_ratings.py` key()/loose() used to drop non-La
 | iox-arosa | skimap 49564 (legend) | 3 runs; no change; アサギリ (初・中級) and ヨーデル unrated; not live yet |
 | 365-imajo-365 | skimap 46592 | HELD: no printed legend, numbered coloured labels only |
 | hakodate-nanae-snowpark | skimap 39702 | HELD: legend marks 上級 red and 中級 purple (not the usual scheme), 2 runs only |
+| shiga-kogen-yokoteyama, shiga-kogen-ichinose-family | skimap 49585/49586 | HELD: Shiga Kogen map is a regional panorama with numbered runs, no run names |
+| kusatsu-onsen | skimap 1448 | HELD: only the Shakunage runs have names on our map |
+| grand-sunpia-inawashiro | skimap 14257 (2016) | HELD: only a 2016 map exists |
+| charmant-hiuchi-snow | skimap 22536 (2021) | HELD: our map has one named run; 2021 map |
+| 47-hakuba-47, chateraise-valley-koumi, fukui-izumi, hachimantai-panorama-are, hida-funayama-snow-arkopia, iwappara, katashina-ogna-hotaka-snow, megahiraonsen-megahira, mt-t, new-greenpia-tsunan, owani-onsen-international, shinshu-matsumoto-nomugitoge, takamine-mountain-park, togari-onsen, yabuhara-kogen | various | HELD: no named runs on our map (OpenStreetMap has no names), so a map's ratings cannot be matched by name; would need matching by position and lifts |
+
+## Status (2026-12-15)
+Live maps pushed: kiroro, nozawa-onsen, furano and gala-yuzawa-snow (furano and gala were pushed before the Japanese-name fix and need a new push). Ratings committed but not yet pushed live (R2 push needs approval): furano and gala (redo), dynaland, hodaigi, honokidaira, white-world-oze-iwakura, aizu-kogen-daikura, biwako-valley, yuzawa-nakazato, minakami-kogen, hakuba-iwatake, sugadaira-taro, hakuba-sanosaka-snow, ojiro, iox-arosa, and (R2 shard) foret-blanche-vars-risoul, les-deux-alpes. Push with `node tools/maps_r2.mjs push <ids>` after `git fetch` of this branch; the maps on disk must be the ones this branch's apply_official.py produced (rerun apply_official.py on a fresh pull first).
