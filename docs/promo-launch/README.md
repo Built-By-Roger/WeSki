@@ -21,3 +21,17 @@ ChatGPT is the creative director; Claude records the real app and cuts the video
   the meeting-point videos (02, 08 and the film), not only directions.
 - Invitation codes on screen are made-up demo codes. Demo friends are never presented as real users.
 - The App Store and Google Play preview videos (only app footage, no prices, no people) are still to be planned.
+
+## Work log (Claude, recording and cutting)
+
+- 2026-12-15: capability check sent to the overseer. Main merged in (the branch only had 211 mountains). The store
+  recorders (`tools/store/video.mjs`, `shots.mjs`) now answer the app's year-of-birth question before groups.
+- New tools in `tools/store/promo/`: `crewlib.mjs` (the demo crew at any mountain; friends move along the app's own
+  routes over real runs and lifts) and `crewcam.mjs` (the real app filmed frame by frame: `appear`, `meet`, `lift`,
+  `globe`, `globe --fill`); `launch.py` cuts the launch videos on the music's bars; `montage.py` takes `PROMO_CRF`.
+- How the app shapes the crew shots: Alex (the filmed phone) always stands still, because the app covers its screen
+  while its owner skis fast ("Eyes on the snow"), and the videos never show a phone used while skiing. A meeting
+  point draws only your own route on your phone: the friends are shown skiing to it, not with their routes drawn.
+  Friends' movement in `meet` is sped up 6.5 times (their positions are simulated; the app shows them as they come).
+- 02 Where Are You? (15 s, store-30s, Stowe) and 03 Explore the Mountain (15 s, store-30s; Zermatt, Stowe, the globe)
+  cut: `design/promo/launch/`. Not tried on a real phone.

@@ -113,7 +113,7 @@ chains.append(f"{src}atrim=0:{total:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.04,
 out = R['out']
 os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
 cmd = ['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(chains), '-map', '[v]', '-map', '[a]',
-       '-t', f'{total:.3f}', '-r', str(FPS), '-c:v', 'libx264', '-profile:v', 'high', '-crf', '18', '-preset', 'slow',
+       '-t', f'{total:.3f}', '-r', str(FPS), '-c:v', 'libx264', '-profile:v', 'high', '-crf', os.environ.get('PROMO_CRF', '18'), '-preset', 'slow',
        '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '192k', '-ac', '2', '-movflags', '+faststart', out]
 subprocess.run(cmd, check=True)
 print(f'{out}: {total:.2f} s')

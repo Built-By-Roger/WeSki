@@ -87,7 +87,7 @@ async function phone(dev, scene, url, { store = {}, time = null } = {}) {
     timezoneId: 'America/New_York', locale: 'en-US', permissions: ['geolocation'], geolocation: { latitude: 44.53, longitude: -72.78 } });
   await context.addInitScript(([v, me, extra, ins]) => {
     const put = (k, x) => localStorage.setItem('weski:' + k, JSON.stringify(x));
-    put('installSeen', true); put('consent', { v, at: Date.now() }); put('trackNoteOff', true); put('profile', me); put('maxDiff', 1);
+    put('installSeen', true); put('consent', { v, at: Date.now() }); put('trackNoteOff', true); put('profile', me); put('maxDiff', 1); put('ageGate', 'ok');
     for (const k of Object.keys(extra)) put(k, extra[k]);
     window.Capacitor = { isNativePlatform: () => true };          // what the store apps report: no pocket mode
     document.addEventListener('DOMContentLoaded', () => {
