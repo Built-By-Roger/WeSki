@@ -1,0 +1,21 @@
+{
+ "source": "Davos Klosters Mountains piste map 2026/27 (davos.ch), piste list with colours",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Bräma (rot)": 2,
+  "Bräma (schwarz/rot)": 3,
+  "Bräma Abfahrt": 4,
+  "Clavadeler Piste": 1,
+  "Davos Vertical": 3,
+  "Gämpen - Davos": 1,
+  "Jakobshorn Nord": 3,
+  "Jakobshorn Standard": 1,
+  "Jatz Abfahrt": 4,
+  "Jatzpiste": 2,
+  "Müli": 4,
+  "Teufi": 4,
+  "Traverse": 1,
+  "Waldabfahrt": 1
+ },
+ "scheme": "colour"
+}
