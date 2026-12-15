@@ -15,7 +15,7 @@ See the branches above. Loveland: 2022 map read for legibility, 2025 cross-check
 - mount-rose-tahoe: DONE (low-resolution map: the 8 Chutes read single first, a zoom showed double; 14 names unrated; other single/double calls from this map were not individually zoomed).
 - mount-bohemia: DONE (no legends on its maps; read 1/2/3 diamonds by eye; agreed with OpenStreetMap on 138 of 143; 4 runs read easier than OSM left unrated; 24 rated names not on our map left_untraced).
 - lost-trail: DONE (2022 map, low resolution; 26 names unrated; Outlaw and Elk Basin read easier than OSM, left unrated).
-- wolf-creek: reader left 67 of 175 names without rating symbols (not counted as checked).
+- wolf-creek: reader left 67 of 175 names without rating symbols (not counted as checked). No better source (2026-12-15, see `ratings-apply-2026-12-14.md`): the chutes have only their area's EX mark on every map.
 - snowbasin: skimap lists only summer maps. big-bear: only 17 runs on our map. buttermilk: resort feed empty.
 
 - white-pass: DONE (44 rated, 0 disagree with OSM; 25 unrated incl. carpets/cat tracks; left_untraced Mahre Run, PCT, Rib Eye).
