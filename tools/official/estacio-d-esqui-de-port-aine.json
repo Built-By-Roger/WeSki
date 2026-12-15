@@ -1,0 +1,30 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Baixant de Port-Ainé": 2,
+  "Baixant del Bosc": 3,
+  "Barranc de Comalforn": 3,
+  "Carrerada I": 2,
+  "Carrerada II": 2,
+  "Enllaç Estadi I": 2,
+  "Enllaç Estadi II": 2,
+  "Enllaç Obaga des d'Estadi": 2,
+  "Enllaç de Clots": 0,
+  "Enllaç de l'Olla": 2,
+  "Estadi": 2,
+  "Gall Fer": 2,
+  "La Carena": 2,
+  "La Rabasta": 1,
+  "Mesegué Utgé": 3,
+  "Passeig Port Ainé": 0,
+  "Pic de l'Orri - Bellavista": 0,
+  "Pic de l'Orri - L'Olla": 1,
+  "Prat dels Clots": 0,
+  "Prats dels Clots": 0,
+  "Variant - Enllaç de l'Olla": 2,
+  "Variant Pic de l'Orri - l'Olla": 1,
+  "Variant de la Rabasta": 1
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,33 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Arcelin": 0,
+  "Arolles": 2,
+  "Barioz": 0,
+  "Bochor": 2,
+  "Bosses": 2,
+  "Combe": 1,
+  "Combe des Bieux": 2,
+  "Couloir de l'eau": 3,
+  "Crocus": 0,
+  "Crêtes": 1,
+  "Derotchu": 0,
+  "Flottes": 0,
+  "Fontanettes": 2,
+  "Glières": 3,
+  "Isertan": 3,
+  "Lanches": 2,
+  "Marmottes": 1,
+  "Monchus": 0,
+  "Moriond": 4,
+  "Parlettes": 3,
+  "Poucet": 0,
+  "Retour centre": 0,
+  "Rosset": 4,
+  "Stade de Slalom": 2,
+  "Torches": 2,
+  "Épena": 3
+ },
+ "scheme": "colour"
+}
