@@ -18,6 +18,7 @@ lift-list check, the directions check to every lift top, place names..."). The r
 | Palisades Tahoe | 2026-12-15, tests pass; map not yet live | 20 lift-building and staff-only places dropped; no run changed (35 feed-only runs stay untraced, aerial check still to do) |
 | Mammoth Mountain | 2026-12-15, tests pass; map not yet live | Hemlock Bowl no longer climbs; one lift building dropped as a place (aerial check still to do) |
 | Heavenly | 2026-12-15, tests pass; map not yet live | two lift-house places dropped; Sky Chute (traced) climb noted (aerial check still to do) |
+| Killington | 2026-12-15, tests pass; map not yet live | one maintenance building dropped as a place; map otherwise unchanged (aerial check still to do) |
 
 ## How the order was chosen
 
