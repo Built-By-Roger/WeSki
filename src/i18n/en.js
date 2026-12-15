@@ -1149,7 +1149,7 @@ export default {
   1641: "Payment is charged to your Apple Account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel at least 24 hours before the renewal date in Manage subscription (or iPhone Settings → your name → Subscriptions). Day and Week passes do not renew.",
   1642: "Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time from the link in your Paddle receipt; the pass runs to the end of the year you paid for. Day and Week passes do not renew.",
   1643: "Upgrade to the Crew Season Pass? Apple starts it now and refunds the unused part of your Season Pass, then charges {0} a year. Your pass then covers you and 3 friends.",
-  1644: "This deletes your account, sign-ins, crew list and pass on our server, and any pass ends. Cancel a renewing Season Pass first: from the link in your Paddle receipt, or for one bought in the iPhone app, in iPhone Settings → your name → Subscriptions. Paddle and Apple keep their payment records as the law requires. Ski days saved on this phone stay on this phone.",
+  1644: "This deletes your account, sign-ins, saved settings, crew list and pass on our server, and any pass ends. Cancel a renewing Season Pass first: from the link in your Paddle receipt, or for one bought in the iPhone app, in iPhone Settings → your name → Subscriptions. Paddle and Apple keep their payment records as the law requires. Ski days saved on this phone stay on this phone.",
   1645: "Purchase complete. Your pass is on your account.",
   1646: "Purchase cancelled.",
   1647: "Payment is pending. Your pass appears once Apple confirms it.",
@@ -1429,4 +1429,5 @@ export default {
   1927: "Reset your rider?",
   1928: "Everything goes back to the starting look: costume, hat, colors and all.",
   1929: "No goggles",
+  1930: "Your rider look, name, language and other settings follow this account to your other devices. Saved ski days stay on each phone.",
 };

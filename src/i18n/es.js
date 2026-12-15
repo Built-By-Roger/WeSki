@@ -643,7 +643,7 @@ export default {
   1641: "El pago se carga a tu cuenta de Apple. Los pases de temporada y Crew Season se renuevan cada año al precio indicado hasta que los canceles. Cancela al menos 24 horas antes de la fecha de renovación en Gestionar suscripción (o en Ajustes del iPhone → tu nombre → Suscripciones). Los pases de día y de semana no se renuevan.",
   1642: "Los pases de temporada y Crew Season se renuevan cada año al precio indicado hasta que los canceles. Cancela cuando quieras desde el enlace de tu recibo de Paddle; el pase dura hasta el final del año que pagaste. Los pases de día y de semana no se renuevan.",
   1643: "¿Pasar al Crew Season Pass? Apple lo activa ahora, te devuelve la parte no usada de tu pase de temporada y después cobra {0} al año. Tu pase cubrirá a ti y a 3 amigos.",
-  1644: "Esto borra tu cuenta, tus inicios de sesión, tu lista de grupo y tu pase de nuestro servidor, y cualquier pase termina. Cancela antes un pase de temporada que se renueva: desde el enlace de tu recibo de Paddle o, si lo compraste en la app de iPhone, en Ajustes del iPhone → tu nombre → Suscripciones. Paddle y Apple guardan sus registros de pago como exige la ley. Los días de esquí guardados en este teléfono se quedan en este teléfono.",
+  1644: "Esto borra tu cuenta, tus inicios de sesión, tus ajustes guardados, tu lista de grupo y tu pase de nuestro servidor, y cualquier pase termina. Cancela antes un pase de temporada que se renueva: desde el enlace de tu recibo de Paddle o, si lo compraste en la app de iPhone, en Ajustes del iPhone → tu nombre → Suscripciones. Paddle y Apple guardan sus registros de pago como exige la ley. Los días de esquí guardados en este teléfono se quedan en este teléfono.",
   1645: "Compra completada. Tu pase está en tu cuenta.",
   1646: "Compra cancelada.",
   1647: "El pago está pendiente. Tu pase aparecerá cuando Apple lo confirme.",
@@ -922,4 +922,5 @@ export default {
   1927: "¿Restablecer tu esquiador?",
   1928: "Todo vuelve al aspecto inicial: disfraz, gorro, colores y todo lo demás.",
   1929: "Sin gafas",
+  1930: "Tu aspecto de rider, tu nombre, el idioma y los demás ajustes te siguen con esta cuenta a tus otros dispositivos. Los días de esquí guardados se quedan en cada teléfono.",
 };
