@@ -168,6 +168,11 @@ for T in R["trails"]:
     _ref = tags.get(T.get("osm"), {}).get("ref") or tags.get(T.get("osm"), {}).get("piste:ref")
     if official and official.get("numbers") and _ref:
         T["ref"] = _ref
+    # "ways": {osm way id: [piste numbers]}: runs matched to the resort's numbers by position, checked by hand
+    # (docs/TRAIL_RATINGS.md); the hardest of the numbers counts, like a ref
+    if official and str(T.get("osm")) in official.get("ways", {}):
+        nums = official["ways"][str(T["osm"])]
+        T["ref"] = max(nums, key=lambda n: (official_ratings.by_number(official, n) or (-1,))[0])
 if official:
     find = official_ratings.lookup(official)
     for T in R["trails"]:

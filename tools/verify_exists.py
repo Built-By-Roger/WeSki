@@ -144,7 +144,8 @@ shown_lifts = [l for l in L if not l.get("hide")]
 anchors = [(q, None) for q in LP] + [(pts(l), "lift") for l in shown_lifts]
 
 # 3. unlisted runs: keep the groups that link listed terrain at two or more places
-un = [] if NO_LIST else [t for t in T if not t.get("hide") and not (t.get("ok") or t["name"] in CONFIRM)]
+un = [] if NO_LIST else [t for t in T if not t.get("hide") and not (t.get("ok") or t["name"] in CONFIRM)
+                         and str(t.get("osm")) not in KEEP_WAYS]
 ends = {id(t): (pts(t)[0], pts(t)[-1]) for t in un}
 par = {id(t): id(t) for t in un}
 def find(x):

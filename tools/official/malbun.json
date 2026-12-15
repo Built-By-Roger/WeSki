@@ -1,0 +1,22 @@
+{
+ "source": "Intermaps piste map data (winter.intermaps.com/malbun/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
+ "fetched": "2026-12-15",
+ "scheme": "colour",
+ "runs": {
+  "Büela": 2,
+  "Haita": 1,
+  "Hochegg": 3,
+  "Mittleres Egg": 2,
+  "Mulde": 2,
+  "Mulde 2": 2,
+  "Rennpiste": 3,
+  "Schneeflucht": 1,
+  "Stafel": 2,
+  "Trainingspiste": 2,
+  "Turna": 2,
+  "Täli": 1,
+  "Windegga": 2
+ },
+ "blue_black": [],
+ "numbers": {}
+}
