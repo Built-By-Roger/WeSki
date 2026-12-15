@@ -118,6 +118,11 @@ jobs:
             public/data/*/*
             !public/data/jay-peak/*
           key: r2-maps-v1-${{ hashFiles('public/data/*/r2.etags.json') }}
+      # tools/line_checks.py (run by its tests) needs numpy; the same step is in checks.yml.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.3
       - run: npm test
 
   # main plus every feature still being tried on the test site (open pull requests labelled "test-site", #458), built
