@@ -1,0 +1,15 @@
+{
+ "source": "Ebenalp winter map (ebenalp.ch/winter/winterkarte): each piste's number, name, colour and drawn path; runs placed by position and named in the config",
+ "fetched": "2026-12-15",
+ "runs": {
+  "10 Chlus": 2,
+  "2 KB-Piste": 2,
+  "3 Heidi & Gigi Piste": 2,
+  "5 Talabfahrt": 2,
+  "6 Gartenwald": 2,
+  "7 Schneise": 3,
+  "8 Ebenalp": 4,
+  "9 Gartenhüsli": 2
+ },
+ "scheme": "colour"
+}

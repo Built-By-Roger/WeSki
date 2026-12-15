@@ -1,0 +1,24 @@
+{
+ "source": "infosnow.ch (the resort's piste report: infosnow.ch/~apgmontagne/?id=117&tab=map-wi): piste number, name and colour icon (13 blue, 14 red, 15 black, 16 itinerary = ski route; half blue/red icons taken as red)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Aahang": 3,
+  "Balmeregg": 2,
+  "Balmeregg Steilhang": 3,
+  "Bonistock - Melchsee-Frutt": 1,
+  "Cheselenfirst - Stöckalp": 1,
+  "Cheselenhang": 2,
+  "Chrummegg": 3,
+  "Droslestuidähang": 2,
+  "Dämpfelsmatt": 2,
+  "Erzegg - Distelboden": 1,
+  "Erzegg Rennpiste": 2,
+  "Erzegg Trainingspiste": 2,
+  "Jäst": 3,
+  "Melchsee-Frutt - Cheselenfirst": 1,
+  "Paradiesli": 3,
+  "Täli": 2,
+  "Vogelbüel": 1
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,18 @@
+{
+ "source": "Monterosa Ski winter map 2013-14 (skimap.org 7632, old): W1-W7 numbered list",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Baby Ronken": 1,
+  "Larici": 1,
+  "Leonardo David": 2,
+  "Leonardo David S.G.": 2,
+  "Leonardo David S.L.": 3,
+  "Welde": 2
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Baby Snow Park Weissmatten (29)",
+  "Ronken (28, ski lift)",
+  "Weissmatten (27, chairlift)"
+ ]
+}

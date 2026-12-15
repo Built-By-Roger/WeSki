@@ -1,0 +1,9 @@
+{
+ "source": "Tannheimer Tal Bergbahnen live status page (tannheimertal.com/de/live/geoeffnete-anlagen, 2026/27): piste number, name and difficulty; Füssener Jöchle names a red (11) and a black (11a) run, harder taken",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Füssener Jöchle": 3,
+  "Jochalpe": 2
+ },
+ "scheme": "colour"
+}

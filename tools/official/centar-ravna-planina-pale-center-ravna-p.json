@@ -1,0 +1,12 @@
+{
+ "source": "Ravna Planina piste map 2025 (skimap.org 41397)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "1": 2
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Gondola (G1 polazna - G2 izlazna)",
+  "Ski lift (L1 polazna - L2 izlazna)"
+ ]
+}

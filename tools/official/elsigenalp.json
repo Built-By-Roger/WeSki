@@ -1,0 +1,25 @@
+{
+ "source": "infosnow.ch (the resort's piste report: infosnow.ch/~apgmontagne/?id=112&tab=map-wi): piste number, name and colour icon (13 blue, 14 red, 15 black, 16 itinerary = ski route; half blue/red icons taken as red)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "109 Trainingspiste": 2,
+  "110 Carvingpiste": 2,
+  "111 Mittelpiste": 2,
+  "112 Parsennpiste": 1,
+  "113 Steilhangpiste": 3,
+  "114 Panoramapiste": 2,
+  "116 Verbindungspiste Metsch-Elsigen": 2,
+  "117 Verbindungspiste Elsigen-Metsch": 2,
+  "118 Hohmatti": 2,
+  "120 Weisse Perle": 1,
+  "126 Talabfahrt Elsigbach": 1,
+  "Aeglere": 3,
+  "Chrinde": 3,
+  "Elsighorn": 2,
+  "Hohmatti": 2,
+  "Kinderpiste": 1,
+  "Metschegge": 1,
+  "Senggi": 2
+ },
+ "scheme": "colour"
+}

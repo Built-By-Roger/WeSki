@@ -35,7 +35,8 @@ Until then, a person reviews each weekly pull request.
   problems, most certain first, with the reasons, then the mountain's map help (below). The app link opens the
   mountain (`?skip=<id>`); the app cannot yet open on a given spot. Mountains with new map-help days but no new reports
   get a short map-help part of their own. Since #317 (2026-12-10) the email ends with "App errors yesterday": the
-  error notes phones sent the day before (`worker/clienterrors.js`, see "App error notes" in `docs/PRIVACY_DATA.md`).
+  error notes phones sent the day before (`worker/clienterrors.js`, see "App error notes" in `docs/PRIVACY_DATA.md`),
+  then "Blocked by the security policy yesterday" (#323, `worker/cspreports.js`, `docs/SECURITY_HEADERS.md`).
   Nothing is sent on days with nothing new.
 - **Confidence scores.** `GET /api/reports/<id>/problems` returns each mountain's problems with a score, a level
   (low, medium, high) and the reasons. The same list is in the email.

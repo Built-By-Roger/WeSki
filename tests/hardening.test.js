@@ -57,11 +57,21 @@ describe('links that open a new window (#323)', () => {
   });
 });
 
-describe('Android backups (#323)', () => {
-  it('the Android build turns off cloud backup and phone-to-phone transfer', () => {
+describe('phone backups (#323, owner 2026-12-15)', () => {
+  it('Android backs up and moves the app\'s data, but never the sign-in cookies', () => {
     const py = readFileSync('ios-beta/configure_android.py', 'utf8');
-    expect(py).toContain('android:allowBackup="false"');
+    expect(py).toContain('android:allowBackup="true"\\n');
+    expect(py).not.toContain('android:allowBackup="false"');
     expect(py).toContain('android:dataExtractionRules="@xml/data_extraction_rules"');
+    expect(py).toContain('android:fullBackupContent="@xml/backup_rules"');
     expect(py).toMatch(/<cloud-backup>[\s\S]*<device-transfer>/);
+    for (const f of ['app_webview/Default/Cookies', 'app_webview/Cookies']) expect(py).toContain(f);
+    expect(py).not.toMatch(/exclude domain="(file|database|sharedpref|external)"/);
+  });
+
+  it('the iPhone keeps its cookie folder out of backups at every start', () => {
+    const py = readFileSync('ios-beta/configure.py', 'utf8');
+    expect(py).toMatch(/appendingPathComponent\("Cookies", isDirectory: true\)[\s\S]*isExcludedFromBackup = true/);
+    expect(py).toMatch(/\nexclude_cookies_from_backup\(app \/ "AppDelegate.swift"\)/);
   });
 });
