@@ -13,5 +13,6 @@
       "Bash(gh api repos/Built-By-Roger/WeSki/issues:*)",
       "Bash(gh api repos/Built-By-Roger/WeSki/pulls:*)"
     ]
-  }
+  },
+  "autoCompactWindow": 400000
 }
