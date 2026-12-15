@@ -90,5 +90,9 @@
   "9 - Hüttenexpress": 2,
   "Adrenalin": 4
  },
- "blue_black": []
+ "blue_black": [],
+ "keep_live": {
+  "144787702": 2
+ },
+ "keep_live_note": "kept at live rating: OSM-only change, not on the resort's list: one unnamed 260 m run (red)"
 }

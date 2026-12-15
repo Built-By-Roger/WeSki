@@ -14,7 +14,7 @@ Built 2026-12-15 by tools/pipeline.py. Terrain: reused from the work folder.
   (no name) (1362674623, 58 m): unnamed piece, not on the resort's list, leads nowhere on it
 - info: 1 lifts flagged for review were already on the previous build (checked then)
 - info: audit: no rating: 2, run missing: 1, stub: 3
-- info: change from the previous build: runs 61 -> 59, km 33.7 -> 33.6
+- info: same counts as the previous build
 - pass: ratings checked against the resort's own list  
   86 on the list, 43 matched, 0 corrected from OpenStreetMap
 - pass: 0 shown runs rated by guess
