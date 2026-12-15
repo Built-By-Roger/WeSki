@@ -63,6 +63,21 @@ the score card in `tools/cards/<id>.md` says which items still need a person. Se
       `shift_m` when the best shift is over 6 m and clearly better), and `node tools/check_downhill.mjs <id>` (no run
       may climb; fix with `node tools/fit_terrain.mjs`).
 
+### 4b. Hand fixes and rebuilds (added 2026-12-15; `docs/LINE_ACCURACY.md`, "Automatic checks")
+For a mountain already live, pull its live map first (`node tools/maps_r2.mjs pull <id>`), keep a copy of its
+`resort.json`, rebuild, then:
+- [ ] `python3 tools/line_checks.py all <id> --before <live resort.json> --cut <scores>` passes (the pipeline's score card
+      shows the same lines).
+- [ ] Height gate: summit and base within 25 m of the live map (never compared with the resort's advertised heights).
+- [ ] Every run whose line a fix moved has a before/after picture (`align_trails.py --review ... --debug`) and was kept only
+      with a rising photo-cut score, at most 70 m, no added uphill, the same joins and a fall line that agrees. Tree
+      runs were not moved on photo evidence.
+- [ ] Tree runs in `run_order` lists (from the resort's trail map) are in order and start and end where the map says.
+- [ ] A named run hidden "not on the resort's list" has two sources under `hide` in the official json; one-source runs
+      stay drawn and are flagged.
+- [ ] Every changed rating is in the official json `changes` with source and date; eye reads have a second independent
+      read; colour totals agree with the resort's `totals` where it publishes them.
+
 ### 5. Looks and content
 - [ ] The mountain card (the app's picture of the mountain, made from its 3D map; no photos since
       2026-11-24): `public/photos/<id>.jpg` (768 x 360) and `<id>-s.jpg` (208 x 112), listed in

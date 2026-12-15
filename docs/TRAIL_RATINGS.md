@@ -33,6 +33,9 @@ When one map run covers an upper and a lower part with different official rating
 the official json names the whole run. Give the whole run the harder rating (see the note in `cannon-mountain.json`).
 Misspelled run names from OpenStreetMap are corrected with a `rename` entry in the resort config (see `saddleback.json`).
 
+A changed rating is logged in the official json (`changes`: source, date, method), and a rating read by eye needs a second
+independent read before it counts: `docs/LINE_ACCURACY.md`, "Automatic checks".
+
 ## Reading a trail map
 
 How the trail-map route works: get the official map (curl, a web-fetch agent with its 10 MB limit, or the owner's
