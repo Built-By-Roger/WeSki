@@ -20,8 +20,8 @@
   "lifts": 4
  },
  "4-vallees-verbier-la-tzoumaz-nendaz-veys": {
-  "made": "2026-11-25",
-  "runs": 96,
+  "made": "2026-12-15",
+  "runs": 97,
   "lifts": 75
  },
  "47-hakuba-47": {
@@ -155,7 +155,7 @@
   "lifts": 58
  },
  "alta-snowbird": {
-  "made": "2026-12-14",
+  "made": "2026-12-15",
   "runs": 310,
   "lifts": 25
  },
@@ -340,7 +340,7 @@
   "lifts": 6
  },
  "aspen-snowmass": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 129,
   "lifts": 18
  },
@@ -410,8 +410,8 @@
   "lifts": 9
  },
  "banff-sunshine-village": {
-  "made": "2026-11-25",
-  "runs": 160,
+  "made": "2026-12-15",
+  "runs": 161,
   "lifts": 14
  },
  "bankut-siklub": {
@@ -455,7 +455,7 @@
   "lifts": 9
  },
  "beaver-creek-arrowhead-mountain": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 163,
   "lifts": 25
  },
@@ -570,8 +570,8 @@
   "lifts": 4
  },
  "big-sky": {
-  "made": "2026-11-25",
-  "runs": 340,
+  "made": "2026-12-15",
+  "runs": 331,
   "lifts": 40
  },
  "big-white": {
@@ -765,8 +765,8 @@
   "lifts": 6
  },
  "breckenridge": {
-  "made": "2026-11-25",
-  "runs": 213,
+  "made": "2026-12-15",
+  "runs": 212,
   "lifts": 35
  },
  "brentonico": {
@@ -780,7 +780,7 @@
   "lifts": 9
  },
  "brevent-flegere-chamonix": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 36,
   "lifts": 18
  },
@@ -1235,7 +1235,7 @@
   "lifts": 5
  },
  "copper-mountain": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 149,
   "lifts": 23
  },
@@ -1255,8 +1255,8 @@
   "lifts": 15
  },
  "courchevel-meribel": {
-  "made": "2026-11-25",
-  "runs": 200,
+  "made": "2026-12-15",
+  "runs": 202,
   "lifts": 102
  },
  "courmayeur": {
@@ -1350,8 +1350,8 @@
   "lifts": 3
  },
  "deer-valley": {
-  "made": "2026-11-25",
-  "runs": 235,
+  "made": "2026-12-15",
+  "runs": 232,
   "lifts": 34
  },
  "degersheim": {
@@ -2125,7 +2125,7 @@
   "lifts": 11
  },
  "heavenly": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 132,
   "lifts": 24
  },
@@ -2460,7 +2460,7 @@
   "lifts": 6
  },
  "jackson-hole": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 143,
   "lifts": 17
  },
@@ -2655,8 +2655,8 @@
   "lifts": 4
  },
  "keystone": {
-  "made": "2026-11-25",
-  "runs": 154,
+  "made": "2026-12-15",
+  "runs": 155,
   "lifts": 20
  },
  "kicking-horse": {
@@ -2670,7 +2670,7 @@
   "lifts": 2
  },
  "killington": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 152,
   "lifts": 22
  },
@@ -2715,7 +2715,7 @@
   "lifts": 5
  },
  "kitzski": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 97,
   "lifts": 62
  },
@@ -3105,7 +3105,7 @@
   "lifts": 3
  },
  "les-grands-montets": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 21,
   "lifts": 9
  },
@@ -3330,7 +3330,7 @@
   "lifts": 5
  },
  "mammoth": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 170,
   "lifts": 28
  },
@@ -4215,7 +4215,7 @@
   "lifts": 6
  },
  "palisades-tahoe": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 296,
   "lifts": 44
  },
@@ -4245,9 +4245,9 @@
   "lifts": 6
  },
  "park-city": {
-  "made": "2026-11-25",
-  "runs": 358,
-  "lifts": 41
+  "made": "2026-12-15",
+  "runs": 350,
+  "lifts": 42
  },
  "park-snow-donovaly": {
   "made": "2026-12-13",
@@ -5695,7 +5695,7 @@
   "lifts": 3
  },
  "st-anton-st-christoph-stuben": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 83,
   "lifts": 40
  },
@@ -5725,7 +5725,7 @@
   "lifts": 4
  },
  "steamboat": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 195,
   "lifts": 23
  },
@@ -5765,7 +5765,7 @@
   "lifts": 27
  },
  "stowe": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 129,
   "lifts": 12
  },
@@ -6020,7 +6020,7 @@
   "lifts": 7
  },
  "telluride": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 139,
   "lifts": 19
  },
@@ -6085,9 +6085,9 @@
   "lifts": 6
  },
  "tignes-val-disere": {
-  "made": "2026-11-25",
-  "runs": 182,
-  "lifts": 80
+  "made": "2026-12-15",
+  "runs": 180,
+  "lifts": 78
  },
  "timber-ridge": {
   "made": "2026-12-13",
@@ -6240,8 +6240,8 @@
   "lifts": 5
  },
  "vail": {
-  "made": "2026-11-25",
-  "runs": 212,
+  "made": "2026-12-15",
+  "runs": 211,
   "lifts": 32
  },
  "val-cenis": {
@@ -6265,9 +6265,9 @@
   "lifts": 84
  },
  "val-thorens": {
-  "made": "2026-11-25",
-  "runs": 103,
-  "lifts": 33
+  "made": "2026-12-15",
+  "runs": 100,
+  "lifts": 32
  },
  "valberg": {
   "made": "2026-12-13",
@@ -6455,9 +6455,9 @@
   "lifts": 5
  },
  "whistler-blackcomb": {
-  "made": "2026-11-25",
-  "runs": 529,
-  "lifts": 36
+  "made": "2026-12-15",
+  "runs": 524,
+  "lifts": 35
  },
  "white-pass": {
   "made": "2026-12-13",
@@ -6550,7 +6550,7 @@
   "lifts": 7
  },
  "winter-park": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 185,
   "lifts": 25
  },
@@ -6680,7 +6680,7 @@
   "lifts": 5
  },
  "zermatt": {
-  "made": "2026-11-25",
+  "made": "2026-12-15",
   "runs": 149,
   "lifts": 66
  },

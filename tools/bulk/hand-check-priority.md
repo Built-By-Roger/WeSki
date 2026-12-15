@@ -1,0 +1,180 @@
+# Hand check: which mountains first
+
+Started 2026-12-15 (issue #487, branch `claude/hand-check`). The full hand check is sections 3 (ratings), 3b (does it
+exist?) and 4 (map accuracy) of `docs/MOUNTAIN_CHECKLIST.md`. A mountain is done when its row in "Where each mountain
+stands" there says "full check" with the date. How to do it: `tools/bulk/hand-check-method.md`.
+
+## Already passing the full check
+
+None yet. About 375 mountains have the resort's own ratings (section 3) and the existence check (3b), but section 4 has
+never been done mountain by mountain: the checklist says so under its table ("Not yet tracked per mountain: the
+lift-list check, the directions check to every lift top, place names..."). The rows below move to "done" as they pass.
+
+| Mountain | Full check | What was fixed |
+| --- | --- | --- |
+| Vail | 2026-12-15, tests pass; map not yet live | 'BC' lines hidden, lower Vail Village Catwalk named, an information board dropped |
+| Breckenridge | 2026-12-15, tests pass; aerial check still to do; map not yet live | Freeway park kept, two restaurant names spelled right, lift buildings dropped as places |
+| Park City | 2026-12-15, tests pass | map unchanged; mountain card brought up to date |
+| Palisades Tahoe | 2026-12-15, tests pass; map not yet live | 20 lift-building and staff-only places dropped; no run changed (35 feed-only runs stay untraced, aerial check still to do) |
+| Mammoth Mountain | 2026-12-15, tests pass; map not yet live | Hemlock Bowl no longer climbs; one lift building dropped as a place (aerial check still to do) |
+| Heavenly | 2026-12-15, tests pass; map not yet live | two lift-house places dropped; Sky Chute (traced) climb noted (aerial check still to do) |
+| Killington | 2026-12-15, tests pass; map not yet live | one maintenance building dropped as a place; map otherwise unchanged (aerial check still to do) |
+| Steamboat | 2026-12-15, tests pass; map not yet live | numbered townhome buildings dropped as places; map otherwise unchanged (aerial check still to do) |
+| Winter Park | 2026-12-15, tests pass; map not yet live | Cirque Sled explained, Admin Building dropped; some lines re-drawn from OpenStreetMap (aerial check still to do) |
+| Copper Mountain | 2026-12-15, tests pass; map unchanged | five non-place buildings dropped; Indian Ridge name kept (OpenStreetMap rename would have dropped Spillway) |
+| Jackson Hole | 2026-12-15, tests pass; map not yet live | condo blocks and facility buildings dropped as places; runs unchanged |
+| Big Sky | 2026-12-15, tests pass; map not yet live | private Yellowstone Club runs and three lifts no longer drawn; four residences dropped |
+| Alta – Snowbird | 2026-12-15, tests pass; map unchanged | four non-place buildings dropped; Baldy Chutes and High Greeley climbs noted |
+| Deer Valley | 2026-12-15, tests pass; map not yet live | Georgeanna, Flat Iron, Molly's no longer drawn (not on the resort list; owner to look); Lady Morgan Bowl no longer climbs |
+| Aspen Snowmass | 2026-12-15, tests pass; map not yet live | Trestle no longer climbs; four non-place buildings dropped |
+| Beaver Creek (Arrowhead Mountain) | 2026-12-15, tests pass; map not yet live | Anderson Alley and Lamplighter no longer climb; 13 numbered building or sign places dropped; no run, lift or rating changed (aerial check still to do) |
+| Telluride | 2026-12-15, tests pass; map not yet live | Andy's Gold and See Forever no longer climb; Wildcat climb noted; a public-works building and a lift house dropped as places; no rating changed (aerial check still to do) |
+| Stowe | 2026-12-15, tests pass; map not yet live | map refreshed from OpenStreetMap: Stowe Derby Trail now continues to the base, Home Run shorter; no rating changed (aerial check still to do) |
+| Zermatt – Cervinia | 2026-12-15, tests pass; map not yet live | Sunnegga funicular named as in OpenStreetMap; 5 climbing runs re-fitted; 13 numbered and information-board places dropped; no rating changed (aerial check still to do) |
+| Courchevel – Méribel | 2026-12-15, tests pass; map not yet live | 35 run pieces that OpenStreetMap's new Châtelet lift tag had cut off kept on the map; four technical buildings dropped as places; no rating changed (aerial check still to do) |
+| Val Thorens | 2026-12-15, tests pass; map not yet live | Boulevard Cumin kept in full after an OpenStreetMap lift change; Peyron rated as the resort's list says; Caron-Lac du Lou no longer climbs; 22 building and technical places dropped (aerial check still to do) |
+| Tignes – Val d'Isère | 2026-12-15, tests pass; map not yet live | Termignon summer-only lifts and runs hidden; four closed runs gone; Épena spelled as OpenStreetMap does; Kadjar and Coupe du Monde cut back where they lie on other runs; 17 board and station places dropped; no listed run changed; 3 runs still climb (aerial check done, nothing moved) |
+| St. Anton am Arlberg | 2026-12-15, tests pass; map not yet live | map unchanged; 23 staff-housing, plant and sign places dropped; Lech-Zürs-Warth side not on this map by design (aerial check done, nothing moved) |
+| Verbier – 4 Vallées | 2026-12-15, tests pass; map not yet live | three '(abandonné)' pieces and an old speed-ski course hidden; 23 lift-house and plant places dropped; no rating changed (aerial check done, nothing moved; Fontanet a candidate) |
+| Chamonix: Brévent-Flégère | 2026-12-15, tests pass; map not yet live | map unchanged; five non-places dropped (aerial check done, nothing moved) |
+| Chamonix: Grands Montets | 2026-12-15, tests pass; map not yet live | map unchanged; two private crèche places dropped; whole_check no longer flags the lift under construction (aerial check done, nothing moved) |
+| Kitzbühel (KitzSki) | 2026-12-15, tests pass; map not yet live | map unchanged; 12 technical and sign places dropped; 14 listed runs still not in OpenStreetMap (aerial check not finished: photo server too slow, still to do) |
+
+## How the order was chosen
+
+We wanted to start with the mountains skiers open most. The server keeps a few anonymous totals per mountain (how many
+ski days helped the map, how many map mistakes were reported, lift-wait counts), never anything about a person. On
+2026-12-15 all three were zero for every mountain on the live site (map help is opt-in and the paid launch is still ahead). So
+the order falls back to fame and size: first the best-known destination resorts, North American ones first because the
+app launches there (roughly by how many skier visits each gets a year), then well-known regional and Alpine resorts,
+then everything else from biggest to smallest (number of runs plus three times the number of lifts). Whistler
+Blackcomb, Banff Sunshine and Wolf Creek are left out here because another session is fixing them. Once the app has
+real use, the totals from `/api/heat/<id>` and `/api/reports/<id>` should reorder what is left.
+
+## The order (first 120 of 1,340)
+
+The rest follow by size: sort `public/data/index.json` by runs + 3 x lifts. "famous" and "well known" are a hand-made
+list; "size" is the fallback.
+
+| # | Mountain | Why here | Runs | Lifts | Ratings checked |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Vail (`vail`) | famous | 212 | 32 | yes |
+| 2 | Breckenridge (`breckenridge`) | famous | 213 | 35 | yes |
+| 3 | Park City (`park-city`) | famous | 350 | 42 | yes |
+| 4 | Keystone (`keystone`) | famous | 154 | 20 | yes |
+| 5 | Palisades Tahoe (`palisades-tahoe`) | famous | 296 | 44 | yes |
+| 6 | Mammoth Mountain (`mammoth`) | famous | 170 | 28 | yes |
+| 7 | Heavenly (`heavenly`) | famous | 132 | 24 | yes |
+| 8 | Killington (`killington`) | famous | 161 | 22 | yes |
+| 9 | Steamboat (`steamboat`) | famous | 195 | 23 | yes |
+| 10 | Winter Park (`winter-park`) | famous | 185 | 25 | yes |
+| 11 | Copper Mountain (`copper-mountain`) | famous | 149 | 23 | yes |
+| 12 | Jackson Hole (`jackson-hole`) | famous | 143 | 17 | yes |
+| 13 | Big Sky (`big-sky`) | famous | 340 | 43 | yes |
+| 14 | Alta – Snowbird (`alta-snowbird`) | famous | 310 | 25 | yes |
+| 15 | Deer Valley (`deer-valley`) | famous | 236 | 34 | yes |
+| 16 | Aspen Snowmass (`aspen-snowmass`) | famous | 129 | 18 | yes |
+| 17 | Beaver Creek (Arrowhead Mountain) (`beaver-creek-arrowhead-mountain`) | famous | 163 | 25 | yes |
+| 18 | Telluride (`telluride`) | famous | 139 | 19 | yes |
+| 19 | Stowe (`stowe`) | famous | 129 | 12 | yes |
+| 20 | Zermatt – Cervinia (`zermatt`) | famous | 149 | 66 | yes |
+| 21 | Courchevel – Méribel (`courchevel-meribel`) | famous | 202 | 102 | yes |
+| 22 | Val Thorens (`val-thorens`) | famous | 103 | 34 | yes |
+| 23 | Tignes – Val d'Isère (`tignes-val-disere`) | famous | 182 | 80 | yes |
+| 24 | St. Anton am Arlberg (`st-anton-st-christoph-stuben`) | famous | 112 | 40 | yes |
+| 25 | Verbier – 4 Vallées (`4-vallees-verbier-la-tzoumaz-nendaz-veys`) | famous | 96 | 75 | yes |
+| 26 | Chamonix: Brévent-Flégère (`brevent-flegere-chamonix`) | famous | 36 | 18 | yes |
+| 27 | Chamonix: Grands Montets (`les-grands-montets`) | famous | 26 | 9 | yes |
+| 28 | Kitzbühel (KitzSki) (`kitzski`) | famous | 97 | 63 | yes |
+| 29 | Ischgl – Samnaun (Silvretta Arena) (`silvretta-arena-ischgl-samnaun`) | famous | 85 | 47 | yes |
+| 30 | Niseko United (`niseko-united`) | famous | 79 | 29 | yes |
+| 31 | Sunday River (`sunday-river`) | well known | 137 | 20 | yes |
+| 32 | Sugarloaf (`sugarloaf`) | well known | 154 | 15 | yes |
+| 33 | Okemo (`okemo`) | well known | 125 | 21 | yes |
+| 34 | Sugarbush (`sugarbush`) | well known | 132 | 18 | yes |
+| 35 | Stratton (`stratton`) | well known | 117 | 17 | yes |
+| 36 | Mount Snow (`mount-snow`) | well known | 89 | 19 | yes |
+| 37 | Loon Mountain (`loon`) | well known | 76 | 12 | yes |
+| 38 | Arapahoe Basin (`arapahoe-basin`) | well known | 169 | 9 | yes |
+| 39 | Crested Butte Mountain (`crested-butte-mountain`) | well known | 243 | 15 | yes |
+| 40 | Sun Valley - Bald Mountain (`sun-valley-bald-mountain`) | well known | 101 | 12 | yes |
+| 41 | Snowbasin (`snowbasin`) | well known | 137 | 13 | no |
+| 42 | Solitude (`solitude`) | well known | 87 | 9 | yes |
+| 43 | Brighton (`brighton`) | well known | 63 | 8 | yes |
+| 44 | Crystal Mountain (`crystal-mountain`) | well known | 139 | 11 | yes |
+| 45 | Mt. Bachelor (`mt-bachelor`) | well known | 106 | 15 | yes |
+| 46 | Taos Ski Valley (`taos-valley`) | well known | 111 | 14 | yes |
+| 47 | Mont Tremblant (`mont-tremblant-mont-tremblant`) | well known | 114 | 16 | yes |
+| 48 | Lake Louise (`lake-louise`) | well known | 161 | 13 | yes |
+| 49 | Revelstoke Mountain (`revelstoke-mountain`) | well known | 71 | 7 | yes |
+| 50 | Big White (`big-white`) | well known | 106 | 16 | yes |
+| 51 | Sun Peaks (`sun-peaks`) | well known | 174 | 13 | yes |
+| 52 | Kicking Horse (`kicking-horse`) | well known | 58 | 5 | yes |
+| 53 | Fernie Alpine (`fernie-alpine`) | well known | 133 | 10 | yes |
+| 54 | Northstar at Tahoe (`northstar-at-tahoe`) | well known | 92 | 20 | yes |
+| 55 | Kirkwood Mountain (`kirkwood-mountain`) | well known | 74 | 13 | yes |
+| 56 | Sugar Bowl (`sugar-bowl`) | well known | 114 | 13 | yes |
+| 57 | Whiteface (`whiteface`) | well known | 100 | 11 | yes |
+| 58 | Gore Mountain (`gore-mountain`) | well known | 111 | 14 | yes |
+| 59 | Hunter Mountain (`hunter-mountain`) | well known | 65 | 11 | yes |
+| 60 | Windham Mountain (`windham-mountain`) | well known | 56 | 10 | yes |
+| 61 | Aspen Mountain (`aspen-mountain`) | well known | 143 | 6 | yes |
+| 62 | Aspen Highlands (`aspen-highlands`) | well known | 111 | 6 | yes |
+| 63 | Saalbach Hinterglemm (`saalbach`) | well known | 100 | 82 | yes |
+| 64 | SkiWelt (`skiwelt`) | well known | 169 | 80 | yes |
+| 65 | La Plagne (`la-plagne`) | well known | 158 | 87 | yes |
+| 66 | Les Arcs (`les-arcs`) | well known | 128 | 78 | yes |
+| 67 | Alpe d'Huez (`alpe-d-huez-grand-domaine`) | well known | 135 | 80 | yes |
+| 68 | Val Gardena (`val-gardena-groden-gherdeina`) | well known | 169 | 84 | yes |
+| 69 | Alta Badia (`alta-badia`) | well known | 92 | 58 | yes |
+| 70 | Sölden (`solden`) | well known | 61 | 37 | yes |
+| 71 | Mt. Hood Meadows (`mt-hood-meadows`) | well known | 126 | 11 | yes |
+| 72 | Whitefish Mountain (`whitefish-mountain`) | well known | 113 | 16 | yes |
+| 73 | Powder Mountain (`powder-mountain`) | well known | 205 | 14 | yes |
+| 74 | Bretton Woods (`bretton-woods`) | well known | 105 | 9 | yes |
+| 75 | Cannon Mountain (`cannon-mountain`) | well known | 101 | 9 | yes |
+| 76 | Jay Peak (`jay-peak`) | well known | 91 | 9 | yes |
+| 77 | Smugglers' Notch (`smugglers-notch`) | well known | 83 | 9 | yes |
+| 78 | Waterville Valley (`waterville-valley`) | well known | 67 | 10 | yes |
+| 79 | Espace Diamant (`espace-diamant`) | size | 156 | 85 | no |
+| 80 | GrandValira (`grandvalira`) | size | 137 | 73 | no |
+| 81 | Les Sybelles (`les-sybelles`) | size | 132 | 73 | no |
+| 82 | Le Grand Massif (`le-grand-massif`) | size | 136 | 69 | no |
+| 83 | Serre-Chevalier (`serre-chevalier`) | size | 113 | 70 | no |
+| 84 | Arosa Lenzerheide (`arosa-lenzerheide`) | size | 146 | 48 | no |
+| 85 | Le Grand Domaine (`le-grand-domaine`) | size | 111 | 56 | no |
+| 86 | Serfaus Fiss Ladis (`serfaus-fiss-ladis`) | size | 124 | 48 | no |
+| 87 | Zillertal Arena (`zillertal-arena`) | size | 82 | 55 | no |
+| 88 | Perisher (`perisher`) | size | 106 | 45 | no |
+| 89 | Estació d'Esquí Baqueira-Beret (`estacio-d-esqui-baqueira-beret`) | size | 130 | 36 | no |
+| 90 | La Clusaz (`la-clusaz`) | size | 78 | 51 | no |
+| 91 | Mayrhofen Hippach (`mayrhofen-hippach`) | size | 64 | 54 | no |
+| 92 | Snow Space Salzburg (`snow-space-salzburg`) | size | 76 | 49 | no |
+| 93 | Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | size | 102 | 38 | no |
+| 94 | Les Deux Alpes (`les-deux-alpes`) | size | 84 | 43 | no |
+| 95 | Lindvallen (`lindvallen`) | size | 45 | 54 | no |
+| 96 | Estación de Esquí y Montaña de Sierra Nevada (`estacion-de-esqui-y-montana-de-sierra-ne`) | size | 130 | 25 | no |
+| 97 | Trysil (`trysil`) | size | 80 | 39 | no |
+| 98 | Aletsch Arena (`aletsch-arena`) | size | 74 | 40 | no |
+| 99 | Galibier-Thabor (`galibier-thabor`) | size | 90 | 34 | no |
+| 100 | Pra-Loup 1600 (`pra-loup-1600`) | size | 121 | 21 | no |
+| 101 | Silver Star Mountain (`silver-star-mountain`) | size | 148 | 11 | yes |
+| 102 | Super Besse (`super-besse`) | size | 67 | 37 | no |
+| 103 | Castle Mountain (`castle-mountain`) | size | 151 | 7 | yes |
+| 104 | Madonna di Campiglio – Pinzolo (`campiglio-dolomiti-di-brenta`) | size | 64 | 34 | no |
+| 105 | Panorama Mountain (`panorama-mountain`) | size | 132 | 10 | yes |
+| 106 | Val Cenis (`val-cenis`) | size | 63 | 32 | no |
+| 107 | Cerro Catedral (`cerro-catedral`) | size | 53 | 33 | no |
+| 108 | Mount Buller (`mount-buller`) | size | 89 | 21 | no |
+| 109 | Bukowina (`bukowina`) | size | 69 | 27 | no |
+| 110 | Mount Hotham (`mount-hotham`) | size | 105 | 14 | no |
+| 111 | Branäs (`branas`) | size | 46 | 33 | no |
+| 112 | Roccaraso - Rivisondoli (`roccaraso-rivisondoli`) | size | 55 | 30 | no |
+| 113 | Bromont Montagne d'Expérience (`bromont-montagne-d-experience`) | size | 110 | 11 | yes |
+| 114 | Great Divide (`great-divide`) | size | 125 | 6 | yes |
+| 115 | Bogus Basin Mountain Recreation Area (`bogus-basin-mountain-recreation`) | size | 106 | 11 | yes |
+| 116 | Purgatory (`purgatory`) | size | 103 | 12 | yes |
+| 117 | Stöten i Sälen (`stoten-i-salen`) | size | 55 | 27 | no |
+| 118 | Ski Civetta (`civetta`) | size | 51 | 28 | no |
+| 119 | Folgaria, Area sciistica Folgaria (`folgaria-sciistica-folgaria`) | size | 39 | 32 | no |
+| 120 | La Rosière (`la-rosiere`) | size | 48 | 29 | no |

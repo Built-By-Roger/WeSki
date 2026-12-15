@@ -1,14 +1,17 @@
 {
- "checked": "2026-11-23",
+ "checked": "2026-12-15",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {
-  "Le Lac de Lou par la Masse": "Les Menuires or Orelle side at the map's edge: it leads to lifts not on this map (2026-11-23)"
+  "Le Lac de Lou par la Masse": "Les Menuires or Orelle side at the map's edge: it leads to lifts not on this map (2026-11-23)",
+  "Mont de la Chambre": "a 3 km piece on the Les Menuires / Méribel side, not on the resort's list, kept as a connecting piece as on the live map; no lift on this map reaches it since OpenStreetMap's Bruyères 2 lift left the map (2026-12-15)"
  },
  "dead_end": {
   "Boulevard Cumin": "Les Menuires or Orelle side at the map's edge: it leads to lifts not on this map (2026-11-23)",
   "Bruyères": "Les Menuires or Orelle side at the map's edge: it leads to lifts not on this map (2026-11-23)",
   "Boulevard de la Lance": "Les Menuires or Orelle side at the map's edge: it leads to lifts not on this map (2026-11-23)",
-  "Lac de la Chambre": "Les Menuires or Orelle side at the map's edge: it leads to lifts not on this map (2026-11-23)"
+  "Lac de la Chambre": "Les Menuires or Orelle side at the map's edge: it leads to lifts not on this map (2026-11-23)",
+  "Alpage": "Les Menuires or Orelle side at the map's edge: it leads to lifts not on this map (2026-11-23; Alpage and Boulevard des Echauds re-listed 2026-12-15 after the Bruyères 2 lift left the map)",
+  "Boulevard des Echauds": "Les Menuires or Orelle side at the map's edge: it leads to lifts not on this map (2026-11-23; Alpage and Boulevard des Echauds re-listed 2026-12-15 after the Bruyères 2 lift left the map)"
  },
  "outside_core": {},
  "lift_end": {},
