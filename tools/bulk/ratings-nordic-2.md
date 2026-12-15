@@ -1,0 +1,16 @@
+# Ratings shard Nordic-2 (2026-12-15, issue #502)
+
+Method: `tools/bulk/ratings-shards.md` and `tools/bulk/ratings-R1.md`. The resorts' own websites cannot be reached from
+the cloud session (DNS fails, also for the web-fetch agent), so the maps come from skimap.org. Numbered maps are matched
+through the OpenStreetMap `ref` tags. A run whose number the map draws in two colours (upper and lower part) is put under
+`confirm`: OpenStreetMap's piece-by-piece ratings already match the map there, and one rating for the whole name would
+paint the easy part as hard.
+
+Live push: `node tools/maps_r2.mjs push <id>` was refused by the session's permission check; the "live" column says
+whether the map is pushed.
+
+| Mountain | skimap map | Result | Live |
+| --- | --- | --- | --- |
+| romme-alpin | 23208 (2022, 1280 px, numbered) | 31 runs rated by number, 6 two-colour runs confirmed; Prästslingan's green piece made blue; 1 unnamed piece hidden | not yet |
+
+Held:
