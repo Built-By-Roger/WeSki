@@ -19,4 +19,7 @@ Method notes:
 | meiho | skimap 41102 (2025) | live: 12 runs checked (α green, β red, γ black), no change |
 | gransnow-okuibuki | skimap 46713 (2026, English edition; the Japanese 49611 is a base-area inset) | live: 2 harder (スカイビュー green to red, 天狗岩 red to black: upper part black); Heavenly46° left unrated (map black, OpenStreetMap expert, kept expert) |
 | grandeco-snow | skimap 22394 (2021-22 brochure, printed course list with levels; the 2026 map renamed runs in English with no legend, the 2024 map is a bare painting) | live: 7 runs harder (メリッサ, ミントA, ラベンダーA, センター33 black; ミントB, ミントC, バジル, センター red); アカデコC, モーグルC, 迂回路C not on the list, unrated and still shown. The list is five seasons old: recheck when a newer map with levels appears |
-| takasu-snow-park | skimap 46658, 41105 | not yet: both are area guide maps with every run in one colour; try older maps |
+| pippu-slopes-pippu-sukijo | skimap 41271 (2024, course table) | live: 1 harder (Diamond green to red); Strawberry A/B rated red (red band after a green link); 2 short unnamed spurs hidden |
+| hachikogen | skimap 41283, 46719 (2025, 2026) | live: no change; 高丸中間コース read green, kept black |
+| blanche-takayama | skimap 39360 (2025) | live: no change; ファミリーコース not on the map (a green フェアリーコース may be it), left unrated |
+| takasu-snow-park | skimap 31010, 36639 (2024, 2025; the newer 46658 and 41105 are guide maps without levels) | live: 1 harder (ダイナミック green to red: red at the top); バンブー (unclear), パノラマパーク (park) unrated |
