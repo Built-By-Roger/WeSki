@@ -76,6 +76,9 @@ const SPOTS = {
     groupFriends: { maya: ['lift', 'Gondola Skyride', 0.32], sam: ['lift', 'Gondola Skyride', 0.3], jo: ['lift', 'FourRunner Quad', 0.4] },
     // the meeting point: everyone on a run that ends near the lodge
     meetAt: ['trail', 'Lower Lookout', 1],
+    // the v04 story: four friends spread far apart high on Mansfield, Alex waiting at the FourRunner Quad (Stowe's main
+    // lift, beside Mansfield Base Lodge) makes its bottom the meeting point, and everyone skis there to arrive together
+    story: { lift: 'FourRunner Quad', starts: { maya: ['lift', 'Gondola Skyride', 1], sam: ['lift', 'FourRunner Quad', 1], jo: ['lift', 'Lookout Double', 1], ben: ['lift', 'FourRunner Quad', 0.8] } },
     day: ['FourRunner Quad', 'FourRunner Quad', 'Gondola Skyride', 'Gondola Skyride', 'Sunny Spruce Quad', 'FourRunner Quad'],
     meetFriends: { maya: ['trail', 'Lower Lookout', 0.3], sam: ['trail', 'Lower Liftline', 0.25], jo: ['trail', 'Lower North Slope', 0.3] },
     follow: { name: 'maya', from: 'Gondola Skyride (top)', to: 'Mansfield Base Lodge' },
@@ -566,6 +569,60 @@ const SHOTS = {
       if (f % FR(2) === 0) for (const k of Object.keys(fr)) fr[k].at(plan[k].pos(AT + t));
       if (tapAt && f === tapAt) { const p = plan.maya.pos(AT + t), [sx, sy] = await screenOf(c.page, p.x, p.y, 4); await tap(c, f, sx, sy); }
       if (closeAt && f === closeAt) await c.page.evaluate(() => document.querySelector('[data-act="close-sheet"]')?.click());
+      await c.page.evaluate(() => { window.__map.camGo = null; });
+      await view(c.page, camF(t));
+    });
+    await done(c, fr);
+  },
+  /**
+   * The v04 story at Stowe, one part per run (--part): pin (the app: everyone far up the mountain, Alex taps the ground
+   * by the lift and makes it the group meeting point), ski (a low drift beside Maya, --side), wave (close on Maya:
+   * tapped, her rider waves), arrive (low at the meeting point as everyone arrives). --T s is the story's clock: all
+   * four arrive together at the end of the slowest route; the others wait at their starts until their routes begin.
+   */
+  async story() {
+    const P = S.story, part = opt('--part', 'pin'), T0 = +opt('--T', '260');
+    const base = M.path('lift', P.lift).at(0), spot = { x: base.x - 22, y: base.y + 34 }, me = { x: base.x + 34, y: base.y - 22 };
+    const by = { maya: [-9, 7], sam: [8, 10], jo: [3, -8], ben: [-12, -6] };
+    const routes = Object.fromEntries(Object.entries(P.starts).map(([n, sp]) => [n, M.walker(startOf(sp), { x: spot.x + by[n][0], y: spot.y + by[n][1] }, { ski: 9 })]));
+    const END = Math.max(...Object.values(routes).map((w) => w.secs));
+    const plan = Object.fromEntries(Object.entries(routes).map(([n, w]) => [n, { pos: (t) => w.pos(t - (END - w.secs)) }]));
+    console.log(`story: everyone arrives at ${Math.round(END)} s on the story clock`);
+    const c = await phone({ hm: '11:50' });
+    await gpsOn(c, me);
+    const code = await createGroup(c), fr = await join(code, Object.keys(plan));
+    for (let t = 0; t < 4; t++) { for (const k of Object.keys(fr)) fr[k].at(plan[k].pos(T0 - 4 + t)); await c.page.waitForTimeout(1000); }
+    if (part !== 'pin') { fr.maya.meet(spot.x, spot.y, 'Meeting point'); await c.page.waitForTimeout(1500); }
+    if (!BARE && !CLEAN) await c.page.addStyleTag({ content: HIDE_UI });
+    const N = Math.round((SECS || 4) * FPS), T = N / FPS, ang = await appAngle(c.page);
+    const at = (t) => Object.keys(plan).map((k) => plan[k].pos(T0 + t));
+    let camF, step = async () => {};
+    if (part === 'pin') {
+      // everyone, high on the mountain; then in toward the lift, where Alex drops the pin and makes it the meeting point
+      const a = await fitView(c.page, [...at(0), me, base], ang, 40, [-0.72, -0.05, 0.62, 0.55]);
+      const b = await fitView(c.page, [spot, me, base, { x: base.x, y: base.y + 120 }], ang - 4, 38, [-0.5, 0.05, 0.5, 0.5]);
+      camF = (t) => mix(a, b, ease(Math.min(1, t / 1.4)));
+      step = async (f) => {
+        if (f === Math.round(1.7 * FPS)) { const [sx, sy] = await screenOf(c.page, spot.x, spot.y, 0); await tap(c, f, sx, sy); }
+        if (f === Math.round(2.7 * FPS)) await tapEl(c, f, '[data-act="meet-here"]');
+      };
+    } else if (part === 'ski') {
+      const side = +opt('--side', '1'), d = +opt('--dist', '140');
+      camF = (t) => { const m = plan.maya.pos(T0 + t), q = plan.maya.pos(T0 + t + 3), h = (Math.atan2(q.x - m.x, q.y - m.y) * 180) / Math.PI;
+        return [m.x, m.y, d * (1 - 0.15 * ease(t / T)), h + 180 + side * (64 - 10 * (t / T)), 10 + 4 * (t / T)]; };
+    } else if (part === 'wave') {
+      camF = (t) => { const m = plan.maya.pos(T0 + t), q = plan.maya.pos(T0 + t + 3), h = (Math.atan2(q.x - m.x, q.y - m.y) * 180) / Math.PI;
+        return [m.x, m.y, 46 - 6 * ease(t / T), h + 140, 18]; };
+      step = async (f, t) => { if (f === Math.round(0.5 * FPS)) { const p = plan.maya.pos(T0 + t), [sx, sy] = await screenOf(c.page, p.x, p.y, 1.2); await tap(c, f, sx, sy); } };
+    } else {
+      // arrive: low at the meeting point, looking up the slope they come down; a slow drift round
+      camF = (t) => [spot.x, spot.y, 150 - 35 * ease(t / T), ang - 18 + 22 * ease(t / T), 11 + 3 * (t / T)];
+    }
+    await view(c.page, camF(0));
+    await record(c, N, async (f, t) => {
+      await stand(c, me, f);
+      if (f % FR(2) === 0) for (const k of Object.keys(fr)) fr[k].at(plan[k].pos(T0 + t));
+      await step(f, t);
       await c.page.evaluate(() => { window.__map.camGo = null; });
       await view(c.page, camF(t));
     });

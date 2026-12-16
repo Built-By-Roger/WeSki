@@ -133,7 +133,8 @@ window.frame = async ({ k, screenSrc, bgSrc, t0, t1, zoom }) => {
   // the move in at the end: the phone turns to face us and the camera comes close, so its screen fills the frame
   const z = zoom * zoom * (3 - 2 * zoom);
   if (z > 0) { phone.rotation.y *= 1 - z; phone.rotation.x *= 1 - z; phone.rotation.z *= 1 - z; phone.position.y *= 1 - z; }
-  camera.position.set(0, 0, 5.3 - (5.3 - 2.75) * z); camera.lookAt(0, 0.0, 0);
+  const CZ = ${+opt('--cam-z', '5.3')}, LY = ${+opt('--look-y', '0')};
+  camera.position.set(0, LY * (1 - z), CZ - (CZ - 2.75) * z); camera.lookAt(0, LY * (1 - z), 0);
   renderer.render(scene, camera);
   return true;
 };
