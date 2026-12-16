@@ -231,7 +231,7 @@ elif o.video == 'A5':
     # replies come in as notification banners at the top (our own neutral design) and each friend sets off as they
     # reply. 5: ahead to the end: the three ski in, stop side by side at the pin and wave at Alex (the app's own wave).
     # 6: the end card. Real speed throughout (the story's clock jumps once, between 4 and 5). flyover-80s from its
-    # start. Footage: chatstory.mjs a5-chat (its first 20.9 s); crewcam.mjs story a5-pin, a5-arrive.
+    # start. Footage: chatstory.mjs a5-chat (its first 16.5 s; v06: the shorter "I'm at the bottom by the lift", which fits the field); crewcam.mjs story a5-pin, a5-arrive.
     W_ = f'{o.work}/A5'
     os.makedirs(W_, exist_ok=True)
     def phone3d(out, screen, secs, *x):
@@ -239,21 +239,21 @@ elif o.video == 'A5':
             return
         subprocess.run(['node', f'{here}/phone3d.mjs', '--screen', screen, '--bg', clip('stowe-drift-day'), '--bg-bright', '0.95',
                         '--vignette', '0.28', '--out', out, '--secs', str(secs), *x], check=True, stdout=subprocess.DEVNULL)
-    phone3d(f'{W_}/chat1', crew('a5-chat') + '@0:20.9', 20.9, '--cam-z', '3.55', '--look-y', '-0.2', '--turn', '-0.12,0.08', '--bg-speed', '0.18')
+    phone3d(f'{W_}/chat1', crew('a5-chat') + '@0:16.5', 16.5, '--cam-z', '3.55', '--look-y', '-0.2', '--turn', '-0.12,0.08', '--bg-speed', '0.23')
     phone3d(f'{W_}/pin', crew('a5-pin'), 11.4, '--cam-z', '4.1', '--turn', '-0.16,0.06', '--bg-speed', '0.35')
     rows = [  # (start, source, first frame, cross-fade into it)
         (0.0, f'{W_}/chat1', 0, 0),
-        (20.6, f'{W_}/pin', 0, 0.3),
-        (31.9, crew('a5-arrive'), 60, 0.4),
-        (41.7, None, 0, 0.4)]
+        (16.2, f'{W_}/pin', 0, 0.3),
+        (27.5, crew('a5-arrive'), 60, 0.4),
+        (37.3, None, 0, 0.4)]
     clips = []
     for k, (t0, src_, frm, xf) in enumerate(rows[:-1]):
         secs = rows[k + 1][0] - t0 + rows[k + 1][3]
         clips.append({'src': src_, 'from': frm, 'secs': secs, 'xf': xf, **({'soft': 6} if src_.endswith('-arrive') else {})})
-    L = 44.4
+    L = 41.0   # the end card holds 3.7 s (owner: a second longer, to read the name and the store badges)
     end = L - rows[-1][0]
     clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Now on the *App Store* and *Google Play.*', '--line', 'Free to download.', '--badge-h', '62', '--guide', GUIDE), 'secs': end, 'xf': 0.4})
-    build('SWM_A1_StyleTest_44s_9x16_60fps_v05.mp4', {'music': [{'src': TRACK, 'from': 0.0, 'secs': L}], 'fade_in': 0.05, 'fade': 1.4, 'clips': clips, 'layers': []})
+    build('SWM_A1_StyleTest_41s_9x16_60fps_v06.mp4', {'music': [{'src': TRACK, 'from': 0.0, 'secs': L}], 'fade_in': 0.05, 'fade': 1.4, 'clips': clips, 'layers': []})
 elif o.video == 'A4':
     # Style test v04 (the owner's story, 16 December), Stowe: the chat (reply typed and deleted); Alex opens SkiWithMe:
     # everyone far up Mansfield, he drops a pin at the bottom of the FourRunner Quad and makes it the meeting point; the
