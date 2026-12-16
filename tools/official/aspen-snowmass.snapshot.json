@@ -1,0 +1,807 @@
+{
+ "id": "aspen-snowmass",
+ "taken": "2026-12-15",
+ "made_by": "tools/resort_snapshot.py",
+ "scheme": "na",
+ "ratings": "na: 0 green, 1 blue, 2 black, 3 double black; colour: 0 green, 1 blue, 2 red, 3 black, 4 ski route",
+ "note": "What the resort itself showed on the day. A closed run is still a run. Coordinates marked 'picture' are not to scale: order and joins only, never distances.",
+ "sources": [
+  {
+   "kind": "list",
+   "arg": "",
+   "what": "the resort's list as stored: Snowmass 2026-27 trail map (skimap.org/skimaps/view/49176), read by hand from 400 dpi tiles",
+   "url": "tools/official/aspen-snowmass.json",
+   "robots": "a file, nothing fetched",
+   "coords": "none",
+   "read_on": "2026-11-23",
+   "scheme": "na",
+   "state": "read",
+   "runs": 114,
+   "lifts": 16
+  }
+ ],
+ "runs": [
+  {
+   "name": "A-Line",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Adams' Avenue",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "AMF",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Assay Hill",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Baby Ruth",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Banzai Ridge",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bear Bottom",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bearclaw",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Blue Grouse",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bottoms Up",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Buckskin",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Buckskin Cliffs",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bull Run",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Burn Cliffs",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cabin",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Camp 3",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Campground",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cascade",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cassidy's",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cirque Cornice",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cirque Dikes",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cirque Headwall",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Coffee Pot",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Coney Glade",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cookies",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Coyote Hollow",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Creekside",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Dallas Freeway",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Dawdler",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Drumstick",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "East Wall",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Eastbranch",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Eddy Out",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Fanny Hill",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Fast Draw",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Free Fall",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Free Fall Glades",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Frog Pond Glades",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Funnel",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Funnel Bypass",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Galavant",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Garrett Gulch",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Glissade",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Gowdy's",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Granite",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Green Cabin",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Grey Wolf",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Grinder",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Gunner's View",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hal's Hollow",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hang On Halvin's",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hanging Valley Glades",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Headwall",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "High Pass",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Howler",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Jack of Hearts",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "KT Gully",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Little Headwall",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lodgepole",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Log Deck",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Long Shot",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Banzai",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Ladder",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lunchline",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lunkerville",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Max Park",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Mick's Gully",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Monkshood",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Moonshine",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Naked Lady",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "No Name",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Norway",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Pipeline",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Possible",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Powderhorn",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Powerline Glades",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Promenade",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ptarmigan",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Reidar's",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Rio",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Roberto's",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Rock Band Chute",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Rock Island",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Rocky Mtn High",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sandy Park",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Scooper",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sheer Bliss",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Showcase",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Slider",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Slot",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sneaky's",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sneaky's Glades",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Split Tree",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sunkiss",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sunnyside",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Edge",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Timberline",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Tom's Trace",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Trestle",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Turkey Trot",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Green Cabin",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ute Chute",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Valley Valley",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Velvet Falls",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Wall One",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Wall Two",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "West Face",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "West Fork",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "West Garrett",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Whispering Jesse",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Wildcat",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Willy's",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Wineskin",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Zugspitze",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  }
+ ],
+ "lifts": [
+  {
+   "name": "Alpine Springs",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Assay Hill",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Big Burn",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Campground",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Cirque T-Bar",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Coney Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Elk Camp",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Elk Camp Gondola",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "High Alpine",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Meadows",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Sam's Knob",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Scooper",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Sheer Bliss",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Sky Cab",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Two Creeks",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Village Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  }
+ ]
+}

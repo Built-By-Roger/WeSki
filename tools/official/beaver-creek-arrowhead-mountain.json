@@ -191,5 +191,11 @@
   ],
   "left_untraced": [
     "Gallagher Glade"
-  ]
+  ],
+  "keep_ways": [
+    1327093413,
+    1327093414,
+    1327093415
+  ],
+  "keep_ways_note": "2026-12-15: three unnamed green pieces off Intertwine (63, 53 and 16 m). The live map drew them as connecting pieces; after Lamplighter's line was re-fitted to the terrain (way_pts) their group no longer touched a listed run at two places and the existence check hid them. Nothing about them changed, so they stay drawn."
 }

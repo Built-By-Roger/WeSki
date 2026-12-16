@@ -296,11 +296,23 @@
   "Yellow Trail": 1
  },
  "blue_black": [],
+ "way_ratings": {
+  "248622082": 3
+ },
+ "way_ratings_note": "2026-12-15: the resort's trail report (mtnpowder feed 61) lists two runs called Rock Garden: one in the area KT Peak, double black, and one in the area Summit Peak, blue. The list above holds the blue one (the Alpine Meadows run by Roundhouse and Alpine Bowl). Way 248622082 is the one between Headwall and KT-22 (OpenStreetMap: advanced), which the live map showed as blue: it takes the resort's double black.",
+ "changes": [
+  {
+   "run": "Rock Garden",
+   "from": 1,
+   "to": 3,
+   "source": "Palisades Tahoe trail report (mtnpowder feed 61): Rock Garden in the area KT Peak is double black; only way 248622082 changes (way_ratings), the Rock Garden at Alpine Meadows stays blue",
+   "date": "2026-12-15",
+   "method": "feed"
+  }
+ ],
  "same_as": {
   "Mid Meadow": "Meadow",
-  "Upper Meadow": "Meadow",
-  "The Keyhole": "Keyhole 1",
-  "Palisades": "West Palisades"
+  "Upper Meadow": "Meadow"
  },
  "lifts": [
   "Aerial Tram",

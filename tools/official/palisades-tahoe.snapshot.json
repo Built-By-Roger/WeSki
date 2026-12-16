@@ -1,0 +1,2436 @@
+{
+ "id": "palisades-tahoe",
+ "taken": "2026-12-15",
+ "made_by": "tools/resort_snapshot.py",
+ "scheme": "na",
+ "ratings": "na: 0 green, 1 blue, 2 black, 3 double black; colour: 0 green, 1 blue, 2 red, 3 black, 4 ski route",
+ "note": "What the resort itself showed on the day. A closed run is still a run. Coordinates marked 'picture' are not to scale: order and joins only, never distances.",
+ "sources": [
+  {
+   "kind": "mtnpowder",
+   "arg": "61+62",
+   "what": "the feed behind the resort's own trail report (mtnpowder.com)",
+   "url": "https://mtnpowder.com/feed?resortId=61 https://mtnpowder.com/feed?resortId=62",
+   "robots": "allowed",
+   "coords": "none",
+   "scheme": "na",
+   "state": "read",
+   "runs": 301,
+   "lifts": 39
+  },
+  {
+   "kind": "list",
+   "arg": "",
+   "what": "the resort's list as stored: Palisades Tahoe trail report (resort feed, mtnpowder.com resortId 61)",
+   "url": "tools/official/palisades-tahoe.json",
+   "robots": "a file, nothing fetched",
+   "coords": "none",
+   "read_on": "2026-11-21",
+   "scheme": "na",
+   "state": "read",
+   "runs": 292,
+   "lifts": 39
+  }
+ ],
+ "runs": [
+  {
+   "name": "2nd West Face",
+   "rating": 3,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "3rd",
+   "rating": 3,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "4th",
+   "rating": 3,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "5th",
+   "rating": 3,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Akja Cache Pockets",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Alpine Bowl",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Alt 75",
+   "rating": 3,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "American River Traverse",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Arete",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Arnie's",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Art's Knob",
+   "rating": 2,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Atkinson's - 3rd Tree",
+   "rating": 1,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Attic",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Backside",
+   "rating": 2,
+   "status": "closed",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Backside Exit",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Bailey's Cirque",
+   "rating": 3,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Banana Chute",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Beaver Bowl",
+   "rating": 3,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Belmont Park",
+   "rating": null,
+   "status": "open",
+   "area": "Terrain Parks",
+   "unrated": "SmallPark",
+   "src": 0
+  },
+  {
+   "name": "Bernie's Bowl",
+   "rating": 3,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Big Bend Bowl",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Big Bend Keyhole",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Bill's Boardwalk",
+   "rating": 1,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Billy's",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Black Forest",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Bobby's Run",
+   "rating": 1,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Boomerang",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Bottleneck Gully",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Break It Out",
+   "rating": 2,
+   "status": "closed",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Broken Arrow",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Bullet",
+   "rating": 2,
+   "status": "closed",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Burkhart's",
+   "rating": 1,
+   "status": "open",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Carnell's",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "CB Chute",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Champs Elysees",
+   "rating": 1,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Charity",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Chicken Bowl",
+   "rating": 2,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Chimney",
+   "rating": 3,
+   "status": "closed",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Christmas Tree",
+   "rating": 2,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Chute 75",
+   "rating": 3,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Chute That Seldom Slides",
+   "rating": 2,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "CII Ridge",
+   "rating": 2,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "CK Bench",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Classic",
+   "rating": 3,
+   "status": "closed",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Corkscrew",
+   "rating": 3,
+   "status": "closed",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Cornice Bowl",
+   "rating": 2,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Costello's",
+   "rating": 2,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Counterweight Gully",
+   "rating": 3,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Crooks' Gulch",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Cushman's",
+   "rating": 2,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "D5",
+   "rating": 2,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "D6",
+   "rating": 2,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "D7",
+   "rating": 2,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "D8",
+   "rating": 2,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Dance Floor",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Dead Tree",
+   "rating": 3,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Downhill Cliffs",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "East Creek",
+   "rating": 1,
+   "status": "open",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "East Face Cliffs",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "East Face Gully",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "East Gully",
+   "rating": 2,
+   "status": "closed",
+   "area": "Sherwood Bowl",
+   "src": 0
+  },
+  {
+   "name": "East Runout",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Easy Return Road",
+   "rating": 1,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Easy Street",
+   "rating": 1,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Emigrant Face",
+   "rating": 1,
+   "status": "closed",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Emigrant Gully",
+   "rating": 1,
+   "status": "open",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Enchanted Forest",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Estelle Bowl",
+   "rating": 3,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Expert Shortcut",
+   "rating": 2,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Extra",
+   "rating": 3,
+   "status": "closed",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Fall Line",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Fatal Attraction",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Fingers",
+   "rating": 3,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Freeway",
+   "rating": 1,
+   "status": "closed",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Funnel",
+   "rating": 3,
+   "status": "closed",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Garbage Chutes",
+   "rating": 2,
+   "status": "closed",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Gate 1",
+   "rating": 3,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Gate 2",
+   "rating": 3,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Gate 3",
+   "rating": 3,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Gate 4",
+   "rating": 3,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Gate 5",
+   "rating": 3,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Gate 6",
+   "rating": 3,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Gate 7",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Gate 8",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Gentian Gully",
+   "rating": 2,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Gold Coast",
+   "rating": 1,
+   "status": "open",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Gold Coast Face",
+   "rating": 1,
+   "status": "open",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Gold Coast Park",
+   "rating": null,
+   "status": "closed",
+   "area": "Terrain Parks",
+   "unrated": "SmallPark",
+   "src": 0
+  },
+  {
+   "name": "Granite Chief Peak",
+   "rating": 3,
+   "status": "closed",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Groove Tube",
+   "rating": 1,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Grouse Rock",
+   "rating": 3,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Grouse Saddle",
+   "rating": 3,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "GS Bowl",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "GS Cliffs",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Gunner's Knob",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Hanging Gardens",
+   "rating": 3,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Headwall Face",
+   "rating": 2,
+   "status": "closed",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Heidi's",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Heidi's Glades",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Hidden Bowl",
+   "rating": 2,
+   "status": "closed",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Hidden Knolls",
+   "rating": 2,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "High Camp Start Park",
+   "rating": null,
+   "status": "closed",
+   "area": "Terrain Parks",
+   "unrated": "SmallPark",
+   "src": 0
+  },
+  {
+   "name": "High Traverse",
+   "rating": 2,
+   "status": "closed",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "High Traverse",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "High Voltage",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "High Yellow Face",
+   "rating": 3,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "High Yellow Gully",
+   "rating": 3,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Hill's - 2nd Tree",
+   "rating": 1,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Hogsback",
+   "rating": 2,
+   "status": "closed",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Home Run",
+   "rating": 1,
+   "status": "open",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Horse Trails",
+   "rating": 2,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Hot Wheels Gully",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Hourglass",
+   "rating": 3,
+   "status": "closed",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Idiot's Delight",
+   "rating": 3,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Inside Ledge",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Jagged Edge",
+   "rating": 2,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Jake's",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Jimmy Heuga Raceway",
+   "rating": 0,
+   "status": "open",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Joe's Garage",
+   "rating": 1,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Julia's Gold",
+   "rating": 1,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Juniper Ledge",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Kangaroo Main Run",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Kangaroo Ridge",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Kathmandu",
+   "rating": 3,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Keyhole Slopes",
+   "rating": 3,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Killy's",
+   "rating": 1,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Kima's Paw",
+   "rating": 3,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Kitchen Wall",
+   "rating": 3,
+   "status": "closed",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Knob Hill",
+   "rating": 1,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Ladies' Slalom",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Lake View",
+   "rating": 1,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Lakeview to Weasel",
+   "rating": 1,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Land Bridge",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Larkspur",
+   "rating": 0,
+   "status": "open",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Leisure Lane",
+   "rating": 1,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Light Towers",
+   "rating": 3,
+   "status": "closed",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Little Rock Pile",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Little Yosemite",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Loop Road",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Lost Lake Loop",
+   "rating": 1,
+   "status": "open",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Lower 40 Face",
+   "rating": 2,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Lower 40 Gully",
+   "rating": 2,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Lower Beaver Entrance",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Lower Champs Elysees",
+   "rating": 2,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Lower Dog Leg",
+   "rating": 2,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Lower Saddle",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Lower Yellow",
+   "rating": 0,
+   "status": "open",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Lupine",
+   "rating": 0,
+   "status": "open",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Magoos",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Maid Marian",
+   "rating": 1,
+   "status": "closed",
+   "area": "Sherwood Bowl",
+   "src": 0
+  },
+  {
+   "name": "Main",
+   "rating": 3,
+   "status": "closed",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Main Backside",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Mainline Pocket",
+   "rating": 3,
+   "status": "closed",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Marillac's - 5th Tree",
+   "rating": 1,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "McConkey's",
+   "rating": 3,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Meadow",
+   "rating": 2,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Meadow Beginner Area",
+   "rating": 0,
+   "status": "open",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Meadow Ledge",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Medusa",
+   "rating": 3,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Mid Meadow",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Monkey Flower",
+   "rating": 0,
+   "status": "open",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Montezuma's",
+   "rating": 2,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Monument Ridge",
+   "rating": 1,
+   "status": "closed",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Moseley's",
+   "rating": 3,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Mountain Run",
+   "rating": 1,
+   "status": "open",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Mountain View",
+   "rating": 1,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Mules Ear",
+   "rating": 0,
+   "status": "open",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Mystery",
+   "rating": 1,
+   "status": "open",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "National",
+   "rating": 3,
+   "status": "closed",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Newport",
+   "rating": 1,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Nick's Run",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Norm's",
+   "rating": 2,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "North Bowl",
+   "rating": 3,
+   "status": "closed",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "North Peril",
+   "rating": 2,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Nose",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Nose Chutes",
+   "rating": 3,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Nottingham's Notch",
+   "rating": 1,
+   "status": "closed",
+   "area": "Sherwood Bowl",
+   "src": 0
+  },
+  {
+   "name": "Olympic High",
+   "rating": 1,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Oregon Trail",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Our Father",
+   "rating": 3,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Outer Limits",
+   "rating": 1,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Packers",
+   "rating": 1,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Palisades",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Paradise Alley",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Paris Glades",
+   "rating": 2,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Peril Ridge",
+   "rating": 2,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Pete's Peril",
+   "rating": 3,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Pioneer",
+   "rating": 0,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Poma Rocks",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Pond Slope",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Poppy",
+   "rating": 0,
+   "status": "open",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Poulsen's Gully",
+   "rating": 3,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Powder Horn",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Powerline Face",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Promised Land",
+   "rating": 2,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Punch Bowl",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Racers",
+   "rating": 1,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Rainbow Bowl",
+   "rating": 1,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Ramp Run",
+   "rating": 0,
+   "status": "open",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Ray's Rut",
+   "rating": 1,
+   "status": "closed",
+   "area": "Sherwood Bowl",
+   "src": 0
+  },
+  {
+   "name": "Red Dog Face",
+   "rating": 2,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Red Dog Glades",
+   "rating": 2,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Red Dog Ridge",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Red Trail",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Reily's Run",
+   "rating": 1,
+   "status": "closed",
+   "area": "Sherwood Bowl",
+   "src": 0
+  },
+  {
+   "name": "Return Road",
+   "rating": 1,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Reuter's - 6th Tree",
+   "rating": 1,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Ridge Run",
+   "rating": 1,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Riviera",
+   "rating": 0,
+   "status": "open",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Riviera Boardercross",
+   "rating": null,
+   "status": "closed",
+   "area": "Terrain Parks",
+   "unrated": "SmallPark",
+   "src": 0
+  },
+  {
+   "name": "Robin Hood",
+   "rating": 1,
+   "status": "closed",
+   "area": "Sherwood Bowl",
+   "src": 0
+  },
+  {
+   "name": "Rock Garden",
+   "rating": 3,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0,
+   "other_ratings": [
+    {
+     "src": 1,
+     "rating": 1
+    }
+   ]
+  },
+  {
+   "name": "Rock Garden",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Rock Pile",
+   "rating": 2,
+   "status": "closed",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "S.P. Bowl",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Saddle",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Saddle Face",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Sam's Sun Runs",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Sandy's Corner",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Schimmelpfennig Bowl",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Scott Chute",
+   "rating": 3,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Scott Meadow",
+   "rating": 1,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Scott Ridge",
+   "rating": 1,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Scotty's Beam",
+   "rating": 1,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Secret Garden",
+   "rating": 2,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Sherwood Cliffs",
+   "rating": 3,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Sherwood Creek",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Sherwood Face",
+   "rating": 2,
+   "status": "closed",
+   "area": "Sherwood Bowl",
+   "src": 0
+  },
+  {
+   "name": "Sherwood Run",
+   "rating": 1,
+   "status": "closed",
+   "area": "Sherwood Bowl",
+   "src": 0
+  },
+  {
+   "name": "Shirley Bowl",
+   "rating": 1,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Shooting Star",
+   "rating": 0,
+   "status": "open",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Siberia Bowl",
+   "rating": 2,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Siberia Lift Line",
+   "rating": 2,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Siberia Ridge",
+   "rating": 2,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Skateboard Alley",
+   "rating": 1,
+   "status": "open",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Slot",
+   "rating": 3,
+   "status": "closed",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Snag Ledge",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "SnoVentures Start Park",
+   "rating": null,
+   "status": "closed",
+   "area": "Terrain Parks",
+   "unrated": "SmallPark",
+   "src": 0
+  },
+  {
+   "name": "Snow Flower",
+   "rating": 0,
+   "status": "open",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "South Beaver",
+   "rating": 3,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "South Face",
+   "rating": 2,
+   "status": "closed",
+   "area": "Sherwood Bowl",
+   "src": 0
+  },
+  {
+   "name": "South Face Access",
+   "rating": 2,
+   "status": "closed",
+   "area": "Sherwood Bowl",
+   "src": 0
+  },
+  {
+   "name": "Spring Bowl",
+   "rating": 1,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Standard Run",
+   "rating": 1,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Standteiner's - 4th Tree",
+   "rating": 1,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Start Me Up",
+   "rating": 0,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Strainer",
+   "rating": 2,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Strawberry Fields",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Stump Farm",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Subway Beginner Area",
+   "rating": 0,
+   "status": "open",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Subway Cirque",
+   "rating": 2,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Summer Road",
+   "rating": 1,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Summer Road",
+   "rating": 1,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Summer Road Pockets",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Sun Bowl",
+   "rating": 2,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Sun Bowl",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Sunnyside",
+   "rating": 1,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Sunspot",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Swale",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Sympathy Face",
+   "rating": 2,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Tamara's",
+   "rating": 3,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Teenage Wasteland",
+   "rating": 1,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Terry's Return",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "The Buttress",
+   "rating": 3,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "The Face",
+   "rating": 2,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "The Face Cliffs",
+   "rating": 2,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "The Far Side",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "The Keyhole",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "The Mora",
+   "rating": 0,
+   "status": "open",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Three Sisters",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Tiegel",
+   "rating": 1,
+   "status": "open",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "To Lakeview",
+   "rating": 1,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "To Mountain Run",
+   "rating": 1,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "To Solitude",
+   "rating": 1,
+   "status": "closed",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Tom's Tumble",
+   "rating": 3,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Tomlinson's - 1st Tree",
+   "rating": 1,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Top Alpine Bowl",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Tower 12 Cliffs",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Tower 16",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Trail 90",
+   "rating": 2,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Tram Bowl",
+   "rating": 3,
+   "status": "closed",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Twilight Zone",
+   "rating": 1,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Upper Dog Leg",
+   "rating": 2,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Upper Meadow",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Upper Saddle",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Upper Weasel One",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Valley View",
+   "rating": 1,
+   "status": "closed",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Voltage Ledge",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Waterfall",
+   "rating": 2,
+   "status": "closed",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Waterfall Gully",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Weasel Run",
+   "rating": 1,
+   "status": "open",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Werner's Schuss",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "West Gully",
+   "rating": 2,
+   "status": "closed",
+   "area": "Sherwood Bowl",
+   "src": 0
+  },
+  {
+   "name": "West Runout",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "White Pine Ledge",
+   "rating": 2,
+   "status": "open",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Winter Road",
+   "rating": 1,
+   "status": "closed",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Wolverine",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Wolverine Bowl",
+   "rating": 2,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Wolverine Saddle",
+   "rating": 2,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Women's Downhill",
+   "rating": 2,
+   "status": "closed",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Yellow Trail",
+   "rating": 1,
+   "status": "open",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Yellow Trail",
+   "rating": 1,
+   "status": "open",
+   "area": "Summit Peak",
+   "src": 0
+  }
+ ],
+ "lifts": [
+  {
+   "name": "Aerial Tram",
+   "status": "open",
+   "type": "Tram",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Ahsoka",
+   "status": "closed",
+   "type": "Magic Carpet",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Alpine Bowl Chair",
+   "status": "closed",
+   "type": "Double",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Bailey's Beach",
+   "status": "open",
+   "type": "Triple Chair",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Base to Base Gondola to Alpine",
+   "status": "open",
+   "type": "Gondola",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Base to Base Gondola to Palisades",
+   "status": "open",
+   "type": "Gondola",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Belmont",
+   "status": "open",
+   "type": "Double",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Big Blue Express",
+   "status": "open",
+   "type": "High-Speed 6 Chair",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Big Carpet",
+   "status": "open",
+   "type": "Magic Carpet",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Broken Arrow",
+   "status": "closed",
+   "type": "Double",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Emigrant",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Exhibition",
+   "status": "closed",
+   "type": "Quad Chair",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Far East Express",
+   "status": "closed",
+   "type": "High-Speed 6 Chair",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "First Venture",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Funitel",
+   "status": "open",
+   "type": "Funitel",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Gold Coast Express",
+   "status": "open",
+   "type": "High-Speed 6 Chair",
+   "area": "Emigrant Peak",
+   "src": 0
+  },
+  {
+   "name": "Granite Chief",
+   "status": "open",
+   "type": "Triple Chair",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Headwall Express",
+   "status": "closed",
+   "type": "High-Speed 6 Chair",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "High Camp Carpet",
+   "status": "open",
+   "type": "Magic Carpet",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Kangaroo",
+   "status": "closed",
+   "type": "Double",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "KT-22 Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Lakeview",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Meadow",
+   "status": "open",
+   "type": "Double",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Mountain Meadow",
+   "status": "open",
+   "type": "Triple Chair",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Olympic Lady",
+   "status": "closed",
+   "type": "Double",
+   "area": "KT Peak",
+   "src": 0
+  },
+  {
+   "name": "Red Dog",
+   "status": "closed",
+   "type": "High-Speed 6 Chair",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Resort Chair",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Snow King Peak",
+   "src": 0
+  },
+  {
+   "name": "Roundhouse",
+   "status": "open",
+   "type": "High-Speed Quad",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Scott",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Sherwood Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Sherwood Bowl",
+   "src": 0
+  },
+  {
+   "name": "Shirley Lake Express",
+   "status": "open",
+   "type": "High-Speed 6 Chair",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Siberia Express",
+   "status": "open",
+   "type": "High-Speed 6 Chair",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Silverado",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "High Camp",
+   "src": 0
+  },
+  {
+   "name": "Solitude",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Granite Peak",
+   "src": 0
+  },
+  {
+   "name": "Subway",
+   "status": "open",
+   "type": "Double",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Summit Express",
+   "status": "open",
+   "type": "High-Speed 6 Chair",
+   "area": "Summit Peak",
+   "src": 0
+  },
+  {
+   "name": "Treeline Cirque",
+   "status": "open",
+   "type": "High-Speed Quad",
+   "area": "Scott/Lakeview Peak",
+   "src": 0
+  },
+  {
+   "name": "Wa She Shu",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Palisades Peak",
+   "src": 0
+  },
+  {
+   "name": "Yellow",
+   "status": "closed",
+   "type": "Double",
+   "area": "Summit Peak",
+   "src": 0
+  }
+ ]
+}

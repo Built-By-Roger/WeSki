@@ -1,0 +1,1329 @@
+{
+ "id": "vail",
+ "taken": "2026-12-15",
+ "made_by": "tools/resort_snapshot.py",
+ "scheme": "na",
+ "ratings": "na: 0 green, 1 blue, 2 black, 3 double black; colour: 0 green, 1 blue, 2 red, 3 black, 4 ski route",
+ "note": "What the resort itself showed on the day. A closed run is still a run. Coordinates marked 'picture' are not to scale: order and joins only, never distances.",
+ "sources": [
+  {
+   "kind": "list",
+   "arg": "",
+   "what": "the resort's list as stored: Vail official trail maps winter 2026-27: Front Side, Back Bowls, Blue Sky Basin (vail.com, images from scene7.vailresorts.com), read by hand",
+   "url": "tools/official/vail.json",
+   "robots": "a file, nothing fetched",
+   "coords": "none",
+   "read_on": "2026-11-18",
+   "scheme": "na",
+   "state": "read",
+   "runs": 192,
+   "lifts": 25
+  }
+ ],
+ "runs": [
+  {
+   "name": "Apres Vous",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Avanti",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Baccarat",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bear Tree",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ben's Face",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Berries",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Big Rock Park",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Big Rock Park - East",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Big Rock Park - West",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Blue Ox",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bolshoi Ballroom",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Boomer",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Born Free",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Brisk Walk",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bwana",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bwana Loop",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cady's Cafe",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Campbell's",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cappuccino",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cascade Way",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Challenge",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Champagne Glade",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Chaos Canyon",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cheetah",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Chicken Yard",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "China Spur",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Choker Cut Off",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Christmas",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "CJ's Glade",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cloud 9",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Club Walk",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cold Feet",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Columbine",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Compromise",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cookshack",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cow's Face",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Coyote Crossing",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cub's Way",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Dealer's Choice",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Deuces Wild",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Dragon's Teeth",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Eagle's Nest Ridge",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Emperor's Choice",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Encore",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Fall Line",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Faro",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "First Step",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Flap Jack",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Forever",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Frontside Chutes",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Game Trail",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Gandy Dancer",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Genghis Khan",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Giant Steps",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Gillett's Dream",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Gitalong Road",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Golden Peak Race",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Gopher Hill",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Gorky Park",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Grand Review",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "GS Alley",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hairbag Alley",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Head First",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Headwall",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Headwall Ridge",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Heavy Metal",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Highline",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hornsilver",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hunky Dory",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "In The Wuides",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Inner Mongolia Bowl",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Iron Mask",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Jade Glade",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Kangaroo Cornice",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Kelly's Toll Road",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Klickity Klack",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lindsey's",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lionshead Catwalk",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Little Ollie",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lodgepole",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lodgepole Gulch",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Log Chute",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Look Ma",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lost Boy",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lover's Leap",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Ledges",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Lion's Way",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Minnie's",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Prima",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Riva Ridge",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Marmot Valley",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Mid-Vail Express",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Middle Prima",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Middle Riva Ridge",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Mill Creek Road",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Milt's Face",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Minnie Ha Ha",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Morning Side Ridge",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Morning Thunder",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Mudslide",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Never",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "North Rim",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Northface Catwalk",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Northstar",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Northwoods",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "O.S.",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Old 9 Line",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Orient Express",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Outer Mongolia Bowl",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ouzo",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ouzo Glade",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Over Yonder",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Overeasy",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Pepi's Face",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Pickeroon",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Pika",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Pony Express",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Poppyfields",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Poppyfields East",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Poppyfields West",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Post Road",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Powerline Glade",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Practice Parkway",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Pride",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Prima",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Prima Cornice",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Pronto",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ptarmigan Ridge",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ramshorn",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Rasputin's Revenge",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Red Square",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Red Zinger",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Resolution",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ricky's Ridge",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Riva Catwalk",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Riva Glade",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Riva Ridge",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Roger's Run",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ruder's Run",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Safari",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Seldom",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Shangri-La",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Shangri-La Glade",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Showboat",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Silk Road",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Silk Road - East",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Simba",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Skree Field",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sleepytime Road",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Slifer Express",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Snag Park",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sourdough",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "South Look Ma",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "South Rim",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Spruce Face",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Steep And Deep",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Straight Shot",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sun Down Catwalk",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sun Up Catwalk",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sweet N Sour",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Swingsville",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Tea Cup Glades",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Divide",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Meadows",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Preserve",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Pump House",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Skipper",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Slot",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Star",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Woods",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Timberline Catwalk",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Tin Pants",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Tourist Trap",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Trans Montane",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Ledges",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Lion's Way",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Minnie's",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Riva Ridge",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Vail Village Catwalk",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "WFO",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Whippersnapper",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Whiskey Jack",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Whistle Pig",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Widge's",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Wildcard",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Windisch Way",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Windows",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Windows Road",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Wow",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Yonder",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Yonder Gully",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Zot",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  }
+ ],
+ "lifts": [
+  {
+   "name": "Avanti Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Born Free Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Cascade Village Lift",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Eagle Bahn Gondola",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Earl's Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Game Creek Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Golden Peak T-Bar",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Gondola One",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Gopher Hill Lift",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "High Noon Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Highline Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Mongolia",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Mountaintop Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Northwoods Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Orient Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Pete's Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Pride Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Riva Bahn Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Skyline Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Sourdough Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Sun Down Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Sun Up Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Tea Cup Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Wapiti",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Wildwood Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  }
+ ]
+}

@@ -117,3 +117,24 @@ in the last 5 s); short rises during a run keep it locked; unlocks by itself aft
 or 20 s without a position. The SOS button on it opens the emergency panel above it. A passenger ticks "I'm a
 passenger" and drags the slider all the way across: off for 10 minutes. Always on, no setting (owner, 2026-12-07);
 the terms say so. Pocket mode (website only) stays on top of it. Not tried on a real phone.
+
+## Store rating pop-up (2026-12-15, issue #537)
+
+The iPhone and Android apps ask for a store rating with Apple's and Google's own pop-ups (StoreKit's review request,
+Google Play In-App Review), through the plugin `@capawesome/capacitor-app-review` (MIT) in `ios-beta/native.js`. There
+is no screen of our own in front of it, no reward and no "rate us 5 stars" text, so no new words on screen. The web app
+never asks (no store): `window.SkiWithMeReview` exists only in the phone apps.
+
+When (`src/rateprompt.js`, tests in `tests/rateprompt.test.js`):
+
+- Only about 4 seconds after a ski day is saved: "End tracking" in the Track tab, or the day saved when leaving a
+  mountain. The day must be finished and real (not the simulated location): a group day from its first run, a solo day
+  from 3 runs.
+- Never on the first app start (app starts are counted), never while a day is recording or directions are running,
+  never over the pass screen (checkout, sign-in), the emergency sheet, a dialog or the terms screen. A day that could not
+  be saved asks nothing.
+- At most once per app version (the build's commit, which every release changes) and at most 3 times in 365 days. The
+  record is stored on the phone under `weski:ratePrompt`; it is written before the pop-up shows, so it never repeats.
+- The store then decides whether the pop-up actually appears (Apple at most 3 times a year, Google its own quota).
+  Apple shows nothing in a TestFlight build (its rule): on iPhone it appears only in the App Store version. Google
+  shows it for an app installed from Google Play, a test track included, within its quota. Not tried on a real phone.

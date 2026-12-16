@@ -207,5 +207,13 @@
   "Garage télécabine",
   "Les Florineiges, batiment annexe (COSOG CDC)",
   "local carton (PRO)"
- ]
+ ],
+ "links": [
+  [
+   "Pas du Lac 2 (top)",
+   "trail:Roches Grises",
+   "hike"
+  ]
+ ],
+ "links_note": "2026-12-15: Roches Grises (Freeride Lab zone) has had no lift since the Creux Noirs chair went in 2019; the resort's 2026-27 piste map draws an orange dotted access path from Saulire to its top, so it is joined to the Saulire top (Pas du Lac 2) as a walk of about 1 km. The walk's line is straight, not the path's real line (OpenStreetMap has no path there)."
 }

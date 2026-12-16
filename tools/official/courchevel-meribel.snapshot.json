@@ -1,0 +1,2422 @@
+{
+ "id": "courchevel-meribel",
+ "taken": "2026-12-15",
+ "made_by": "tools/resort_snapshot.py",
+ "scheme": "colour",
+ "ratings": "na: 0 green, 1 blue, 2 black, 3 double black; colour: 0 green, 1 blue, 2 red, 3 black, 4 ski route",
+ "note": "What the resort itself showed on the day. A closed run is still a run. Coordinates marked 'picture' are not to scale: order and joins only, never distances.",
+ "sources": [
+  {
+   "kind": "les3vallees",
+   "arg": "Courchevel+Méribel",
+   "what": "the 3 Vallées live piste list (typed list, one coloured dot per run)",
+   "url": "https://www.les3vallees.com/fr/live/ouverture-des-pistes-et-remontees",
+   "robots": "allowed",
+   "coords": "none",
+   "scheme": "colour",
+   "state": "read",
+   "runs": 221,
+   "lifts": 98
+  },
+  {
+   "kind": "list",
+   "arg": "",
+   "what": "the resort's list as stored: Méribel valley and the Saint-Martin runs Cherferie, Jérusalem and Verdet: the 3 Vallées live piste status page (les3vallees.com/fr/live/ouverture-des-pistes-et-remontees), a typed list with a coloured dot per run (#32A071 green, #00A0FF blue, #D71B0D red, #000 black). Courchevel valley (no typed lis",
+   "url": "tools/official/courchevel-meribel.json",
+   "robots": "a file, nothing fetched",
+   "coords": "none",
+   "read_on": "2026-11-24",
+   "scheme": "colour",
+   "state": "read",
+   "runs": 166,
+   "lifts": 83
+  }
+ ],
+ "runs": [
+  {
+   "name": "Aigle",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Alouette",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Altiport",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Altipôle",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Amoureux",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Américain",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Anémones",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Ariondaz",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Arolles",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Bartavelle",
+   "rating": 3,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Bel Air",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Bellecôte",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Bellecôte-Pralong",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Belvédère",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Belvédère-Granges",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Biche",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Biollay",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Biollay M",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Biollay-Verdons",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Blaireau",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Blanchot",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Boardercross",
+   "rating": 1,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Boix Vives",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Bosses",
+   "rating": 3,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Bosses",
+   "rating": 3,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Bouc Blanc",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Boulevard de la Loze",
+   "rating": 1,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Boulevard des Amoureux",
+   "rating": 2,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Boulevard Loze",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Bourbon",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Bouvreuil bleu",
+   "rating": 1,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Bouvreuil Bleue",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Bouvreuil Rouge",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Brigues",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Bumpy Run",
+   "rating": 0,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Bumpy Run - Bump'N'Jump",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Bumpy Run - Bump'N'Jump",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Buse",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Campagnol",
+   "rating": 3,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Cave des Creux",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Chabichou",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Chamois",
+   "rating": 2,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Chamois - 1",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Chamois - 2",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Chanrossa",
+   "rating": 3,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Chapelets",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Chardonneret",
+   "rating": 1,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Chardonneret Bleue",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Chardonneret Rouge",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Chatelet",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Chenus",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Cherferie",
+   "rating": 2,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Choucas",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Col de la Loze",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Combe de la Saulire",
+   "rating": 2,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Combe de Tougnète",
+   "rating": 2,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Combe des Pylônes",
+   "rating": 3,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Combe du laitelet",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Combe du Vallon",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Combe Saulire",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Combe Tougnète",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Coq",
+   "rating": 2,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Coqs",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Coqs",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Cospillot",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Couloir Tournier",
+   "rating": 3,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Couloir Tournier Vertical Xperience",
+   "rating": 3,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Couloir Tournier Vertical Xperience",
+   "rating": 3,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Creux",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Crêtes",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Cèpes",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Daguet",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Dahu",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Doron",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Doron.",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Dou des Lanches",
+   "rating": 3,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Dou du Midi",
+   "rating": 2,
+   "status": "open",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Déviation 1550",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Easy Way",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Eclipse",
+   "rating": 3,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Ecureuil",
+   "rating": 3,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Escargot",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Eterlou",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Face",
+   "rating": 3,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Family Park",
+   "rating": null,
+   "unrated": "dot #fff",
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Faon",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Folyères",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Forêt",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Fouine",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Freeride Lab",
+   "rating": 2,
+   "status": "open",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Funny Run - Bump'N'Jump",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Funny Run - Bump'N'Jump",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Geai",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Gelinotte",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Gentianes",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Grand Couloir",
+   "rating": 3,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Grande Rosière",
+   "rating": 3,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Grandes Bosses",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Grandes Combes",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Granges",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Gravelles",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Grive",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Gypaète",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Hulotte",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Ibex",
+   "rating": 3,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Indiens",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Jantzen",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Jardin Alpin",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Jardin d'enfants Tania",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Jean Blanc",
+   "rating": 3,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Jean Pachod",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Jn'Bee",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Julie",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Jérusalem",
+   "rating": 1,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Kodiak Area",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "L'Éclipse",
+   "rating": 3,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Lac Ariondaz",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Lac Bleu",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Lac de la Chambre Bleue",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Lac de la Chambre Rouge",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Lac des Creux",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Lanches",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Lapin",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Little Himalaya",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Little Himalaya (Yeti Park)",
+   "rating": 0,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Lièvre",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Loze",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Loze Est",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "M",
+   "rating": 3,
+   "status": "open",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Marcassin",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Marmotte",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Marmottes",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Marquetty",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Marquis",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Martre",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Mauduit",
+   "rating": 2,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Mauduit - 1",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Mauduit - 2",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Mauduit - 3",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Mission Black Forest",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Montagnes Russes",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Moretta Blanche",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Moriond",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Moriond - Courchevel Moriond Racing",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Moriond - Natural Canyon",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Moriond - Natural Canyon",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Moriond - Western Ski Park",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Moriond - Western Ski Park",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Mouflon",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Mousserons",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Mur",
+   "rating": 3,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Murette",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Murettes",
+   "rating": 2,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Mûres Rouges",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Niverolle",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Ours",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Ourson",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Park City",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Perdrix",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Petit Dou",
+   "rating": 2,
+   "status": "open",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Petit Lac",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Petit Moriond",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Petite Bosse",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Petites Bosses",
+   "rating": 0,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Pic Bleu",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Piste Des Animaux",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Piste Des Animaux",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Piste Des Inuits",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Piste Des Inuits",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Piste luge - Courchevel 1850 à Courchevel Village",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Piste M",
+   "rating": 3,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Plan du Lac",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Plan du Vah",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Plan Fontaine",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Plan Mugnier",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Plantrey",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Pouillard",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Praline",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Pralinette",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Pralong",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Pralong-Suisses",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Praméruel",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Provères",
+   "rating": 1,
+   "status": "open",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Pyramides",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Raffort",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Rama",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Renard",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Renardeau",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Renards",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Rhodos",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Roc De Fer",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Roc Merlet",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Roc Mugnier",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Rochers",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Roches Grises",
+   "rating": 3,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Rossignol",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Saint Bon",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Sanglier",
+   "rating": 3,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Sapins",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Signal",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Sittelle",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Slalom Park",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Slalom World Champion",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Slalom World Champion",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Snowpark - Boardercross",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Snowpark - Half Pipe",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Snowpark - Parcours bleu",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Snowpark - Parcours noir",
+   "rating": 3,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Snowpark - Parcours rouge",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Snowpark - Turn & Run",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Sources",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Speedy Run",
+   "rating": 2,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Speedy Run - Bump'N'Jump",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Stade Corbey",
+   "rating": 3,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Stade Croisette",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Stade de Slalom",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Stade Emile Allais",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Stade Moriond",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Stade Tania",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Stade Village",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Suisses",
+   "rating": 3,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Super Pralong",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Tara",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Tetras",
+   "rating": 3,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Tovets",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Traversée",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Truite",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Téléphone",
+   "rating": 3,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Venturon",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Verdet",
+   "rating": 1,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Verdons",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Village des Enfants",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Villages",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Vizelle-Combe",
+   "rating": 2,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Vizelle-Creux",
+   "rating": 1,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Yéti Park",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Yéti Park",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Zen Ferme",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Zen Mickey",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Zen Practice",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Zen Pralong",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Zen Praz",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Zen Tania G2",
+   "rating": 0,
+   "status": "expected",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  }
+ ],
+ "lifts": [
+  {
+   "name": "Adret",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Aigle",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Aiguille du Fruit",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Altiport",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Ariondaz",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Arolles",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Arpasson",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Balou",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Bellecôte",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Belvédère",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Biollay",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Bouc Blanc",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Bouquetin",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Caves",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Chalets",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Chanrossa",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Chapelets",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Chatelet",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Chenus",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Cherferie",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Combes 1",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Combes 2",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Cospillot",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Cote Brune",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Côtes",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Dent Burgin",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Doron",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Dou des Lanches",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Epicéa",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Etoiles",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Ferme",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Fontany",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Forêt",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Golf",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Golf 1850 n°1",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Golf 1850 n°2",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Grandes Combes",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Granges",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Grangettes",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Grizzly",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Gros Murger",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Inuits",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Jardin Alpin",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "La Tania",
+   "status": "unknown",
+   "type": "",
+   "src": 1
+  },
+  {
+   "name": "Legends",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Loupiot",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Loze",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Loze A",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Loze B",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Marmottes",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Mickey",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Mine",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Mon Tania",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Mont Vallon",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Morel",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Mûres Rouges",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Némo",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Olaf",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Olympe 1",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Olympe 2",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Olympic",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Ours Brun",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Ourson",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Pas du Lac 1",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Pas du Lac 2",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Petit Moriond",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Petite Bosse",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Plan des Mains",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Plantrey",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Plattières",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Pralong",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Praz",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Pyramides 1",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Pyramides 2",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Rhodos",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Rhodos 1",
+   "status": "unknown",
+   "type": "",
+   "src": 1
+  },
+  {
+   "name": "Rhodos 2",
+   "status": "unknown",
+   "type": "",
+   "src": 1
+  },
+  {
+   "name": "Roc de Tougne",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Roc Merlet",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Roc Mugnier",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Rocher de l'Ombre",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Roys",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Saulire",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Saulire 1",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Saulire 2",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Sheriff",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Signal",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Sources",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Stade",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Stade Tania",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Suisses",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Table Verte",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Tania",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Tapis du Praz",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "TKD Gros Murger",
+   "status": "unknown",
+   "type": "",
+   "src": 1
+  },
+  {
+   "name": "Tougnète 1",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Tougnète 2",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Méribel",
+   "src": 0
+  },
+  {
+   "name": "Tovets",
+   "status": "closed",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Télécorde du Lac Bleu",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Verdons",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  },
+  {
+   "name": "Vizelle",
+   "status": "expected",
+   "type": "",
+   "area": "Vallée de Courchevel",
+   "src": 0
+  }
+ ]
+}
