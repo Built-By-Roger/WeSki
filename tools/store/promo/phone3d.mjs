@@ -21,7 +21,8 @@ const SECS = +opt('--secs', '6'), FPS = +opt('--fps', '60'), FRAMES = Math.round
 const [T0, T1] = opt('--turn', '-0.38,0.26').split(',').map(Number);
 const rate = (d) => { try { return +readFileSync(join(d, 'fps.txt'), 'utf8'); } catch { /* none */ } try { return JSON.parse(readFileSync(join(d, 'shot.json'), 'utf8')).fps || 30; } catch { return 30; } };
 const list = (d) => readdirSync(d).filter((f) => /^\d{4}\.(jpg|png)$/.test(f)).sort();
-const bFrames = list(BG), bRate = rate(BG), bFrom = +opt('--bg-from', '0');
+// --bg-speed k: the background clip played at k times its speed (a slower drift, so a short clip fills a long shot)
+const bFrames = list(BG), bRate = rate(BG) * +opt('--bg-speed', '1'), bFrom = +opt('--bg-from', '0');
 const pick = (frames, r, from, f) => frames[Math.min(frames.length - 1, from + Math.floor((f / FPS) * r))];
 // --screen dir, or pieces one after another: "dirA@first frame:seconds,dirB@first frame:seconds"
 const PIECES = SCREEN.split(',').map((p) => { const [d, rest = ''] = p.split('@'), [fr = '0', sec = '1e9'] = rest.split(':'); return { d, from: +fr, secs: +sec, frames: list(d), r: rate(d) }; });
