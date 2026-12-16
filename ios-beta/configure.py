@@ -102,6 +102,8 @@ exclude_cookies_from_backup(app / "AppDelegate.swift")
 UNDER_STATUS_BAR = """
 // The page runs up under the status bar (#543, ios-beta/configure.py).
 final class SkiWithMeBridgeViewController: CAPBridgeViewController {
+    private var obscuredInsetsSet = false
+
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         drawUnderStatusBar()
@@ -117,9 +119,13 @@ final class SkiWithMeBridgeViewController: CAPBridgeViewController {
         let scroll = webView.scrollView
         if scroll.contentInsetAdjustmentBehavior != .never { scroll.contentInsetAdjustmentBehavior = .never }
         if scroll.contentInset != .zero { scroll.contentInset = .zero }
+        // set only what differs: setting a value again can ask for another layout, which calls this again
         if #available(iOS 26.0, *) {
-            webView.obscuredContentInsets = .zero
-            scroll.topEdgeEffect.isHidden = true
+            if !obscuredInsetsSet {
+                obscuredInsetsSet = true
+                webView.obscuredContentInsets = .zero
+            }
+            if !scroll.topEdgeEffect.isHidden { scroll.topEdgeEffect.isHidden = true }
         }
         if let window = view.window, window.backgroundColor != webView.backgroundColor {
             window.backgroundColor = webView.backgroundColor
