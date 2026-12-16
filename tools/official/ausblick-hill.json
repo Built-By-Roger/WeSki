@@ -1,0 +1,13 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Big Dipper": 1,
+  "Bunny's Run": 0,
+  "Devils Delight": 2,
+  "Hesitation": 1,
+  "Long Chute": 1,
+  "Racers Ruin": 2
+ },
+ "blue_black": []
+}

@@ -43,6 +43,7 @@ for _, el in ET.iterparse(osm_path):
         el.clear()
     elif el.tag == "way":
         t = {x.get("k"): x.get("v") for x in el.iter("tag")}
+        t.update(cfg.get("way_tags", {}).get(el.get("id"), {}))   # the same tag fixes build_data.py applies
         if "piste:type" in t:
             ways.append((int(el.get("id")), [n.get("ref") for n in el.iter("nd")], t))
         el.clear()
@@ -168,6 +169,11 @@ for T in R["trails"]:
     _ref = tags.get(T.get("osm"), {}).get("ref") or tags.get(T.get("osm"), {}).get("piste:ref")
     if official and official.get("numbers") and _ref:
         T["ref"] = _ref
+    # "ways": {osm way id: [piste numbers]}: runs matched to the resort's numbers by position, checked by hand
+    # (docs/TRAIL_RATINGS.md); the hardest of the numbers counts, like a ref
+    if official and str(T.get("osm")) in official.get("ways", {}):
+        nums = official["ways"][str(T["osm"])]
+        T["ref"] = max(nums, key=lambda n: (official_ratings.by_number(official, n) or (-1,))[0])
 if official:
     find = official_ratings.lookup(official)
     for T in R["trails"]:
@@ -218,6 +224,13 @@ if official:
             T["d"] = int(v)
             T.pop("bb", None)
         T["ok"] = True
+    # "keep_live": {"<osm way id>": colour class}: a run whose rating the resort's list does not cover and that a fresh
+    # OpenStreetMap download made easier keeps the rating the live map has (the note is in the official json).
+    if official.get("scheme") == "colour":
+        for T in R["trails"]:
+            c = (official.get("keep_live") or {}).get(str(T.get("osm")))
+            if c is not None:
+                T["c"], T["d"], T["ok"] = int(c), official_ratings.COLOUR_LEVEL[int(c)], True
 
 count = {}
 # Steepness check (tools/steepness.py, issue #45): a rating from OpenStreetMap alone that is far easier than the

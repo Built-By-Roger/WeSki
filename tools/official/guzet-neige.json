@@ -1,0 +1,29 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Arrech Noire": 3,
+  "Arrech Rouge": 2,
+  "Cabanes": 2,
+  "Coqs": 2,
+  "Cristaux": 2,
+  "Dôme": 3,
+  "Ecureuil": 0,
+  "Hetres": 2,
+  "Isard": 3,
+  "La Trappe": 2,
+  "Liaison Guzet": 0,
+  "Liaison Prat": 1,
+  "Mirtilles": 2,
+  "Perdrix Rouge": 2,
+  "Renard": 1,
+  "Rhododendrons": 3,
+  "Roc": 2,
+  "Souleillous 1": 1,
+  "Souleillous 2": 1,
+  "Tobogan": 1,
+  "Vallon Blanc": 2,
+  "Zig": 1
+ },
+ "scheme": "colour"
+}

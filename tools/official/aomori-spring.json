@@ -1,0 +1,21 @@
+{
+ "source": "Aomori Spring trail map 2026 (skimap.org map 50021), symbols read by hand; Japanese scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Aspen Course": 2,
+  "Diamond Course": 3,
+  "Dream Walker": 2,
+  "Family Course": 0,
+  "Lower Wave": 2,
+  "Main Line": 0,
+  "Paradise Course": 2,
+  "Pipe Dream": 0,
+  "Skate Away": 0,
+  "Skyline": 0,
+  "Slender Line": 0,
+  "The Corkscrew": 3,
+  "The Link": 0,
+  "Twister Course": 2
+ },
+ "scheme": "colour"
+}

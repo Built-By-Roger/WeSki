@@ -1,0 +1,28 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Berger": 0,
+  "Bergerie": 0,
+  "Biche": 0,
+  "Bouquetin": 3,
+  "Cabri": 2,
+  "Cerf": 0,
+  "Chamois": 2,
+  "Chemin de Beure": 1,
+  "Econdus": 2,
+  "Faon": 0,
+  "Fontoune": 0,
+  "La Forêt": 1,
+  "La Noire": 3,
+  "Le Boulevard": 1,
+  "Marcel Algoud": 2,
+  "Marmotte": 0,
+  "Mouflon": 0,
+  "Parking": 0,
+  "Vallon": 1,
+  "Échelette": 0,
+  "Éterlou": 1
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,19 @@
+{
+ "source": "resort trail map (skimap.org 47296), colour scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "01 Trametsch": 3,
+  "Bärenloch": 3,
+  "Familienabfahrt": 1,
+  "Palmschoss": 2,
+  "Palmschoss - Plancios": 2,
+  "Pfannspitz - Monte Fana": 2,
+  "Plose 2": 2,
+  "Plose 3": 1,
+  "Plose Ost - Plose Est": 2,
+  "Querfahrt - Attraversamento": 1,
+  "Rossalm": 2,
+  "Trainingspiste": 1
+ },
+ "scheme": "colour"
+}

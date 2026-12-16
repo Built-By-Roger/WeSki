@@ -1,0 +1,21 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Brunissard": 0,
+  "La Berny": 0,
+  "La Chalp": 2,
+  "La Gaillarde": 3,
+  "La Goudine": 0,
+  "La Muande": 1,
+  "La Route": 0,
+  "Le Chamois": 2,
+  "Le Colet": 2,
+  "Le Serre": 0,
+  "Les Chevreuils": 2,
+  "Les Granges": 0,
+  "Les Grangettes": 0,
+  "Les Pylônes": 2
+ },
+ "scheme": "colour"
+}

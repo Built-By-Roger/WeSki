@@ -1,0 +1,25 @@
+{
+ "source": "resort trail map (skimap.org)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "1 FIS Standardstrecke": 3,
+  "10 Waldabfahrt": 2,
+  "11 Schwarzenbergabfahrt": 2,
+  "12 Moosabfahrt": 2,
+  "13 Autobahn": 2,
+  "14 Skiroute": 4,
+  "2 Alte Standard-Rennstrecke": 3,
+  "2a Alte Standard-Rennstrecke": 3,
+  "3 Köpfleabfahrt": 2,
+  "5 Familienabfahrt": 1,
+  "5a Familienabfahrt": 1,
+  "5c Familienabfahrt": 1,
+  "5d Familienabfahrt": 1,
+  "6 Alpabfahrt": 1,
+  "7 Fuchshang-Rennstrecke": 2,
+  "8 Wellenabfahrt": 2,
+  "9 Sommwiesabfahrt": 1,
+  "Lappbach-Abfahrt": 1
+ },
+ "scheme": "colour"
+}

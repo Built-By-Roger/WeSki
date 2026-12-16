@@ -1,0 +1,13 @@
+{
+ "source": "asarigawa-onsen trail map (skimap.org), symbols read by hand; Japanese scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Green A": 3,
+  "Green B": 2,
+  "Orange": 3,
+  "RED A": 2,
+  "Red B": 3,
+  "Yellow B": 0
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,26 @@
+{
+ "source": "resort trail map (skimap.org 47428), colour scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Alfa Fischer": 2,
+  "Campo Scuola Valbona": 1,
+  "Canalone Tomba": 3,
+  "Castelir": 1,
+  "Ciafuli": 1,
+  "Direttissima Le Cune": 3,
+  "Dolomitica": 1,
+  "Fiamme Oro I": 3,
+  "Fiamme Oro II": 2,
+  "Fraine": 1,
+  "Lasté": 2,
+  "Le Fassane": 1,
+  "Mediolanum": 2,
+  "Piavac": 3,
+  "Skiweg Campo - Fassane": 1,
+  "Skiweg Pozil": 1,
+  "Variante Viezzena": 1,
+  "Zirmes": 2,
+  "skiweg Moena": 1
+ },
+ "scheme": "colour"
+}

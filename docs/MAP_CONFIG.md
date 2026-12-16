@@ -25,7 +25,11 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   printed ("joined automatically", "cut-off runs joined") for review. A run counts as reachable only if its top is.
 - More config keys (2026-11-19): `split_ways` {way id: [[lon, lat], "first part name", "rest name"]} cuts one OSM way
   where its name changes (empty name keeps the way's own); `as_runs` [way ids] draws an untagged track or path as a run;
-  `way_names` also fixes a run OSM names wrongly (Zermatt's no. 3 "Riedweg" is Howette). In the official json,
+  `way_names` also fixes a run OSM names wrongly (Zermatt's no. 3 "Riedweg" is Howette). `way_tags` {way id: {tag:
+  value}} corrects one way's OpenStreetMap tags before `build_data.py`, `build_zones.py` and `verify_exists.py` read
+  them (Verbier, 2026-12-15: three pieces of La Meina, Les Chottes and Greppon Blanc 3 that OSM calls "(abandonné)"
+  and backcountry are closed resort pistes, so they get their names back and `piste:grooming` classic; closed is not
+  gone, see "Only what the resort itself shows"). In the official json,
   `not_runs` is a dict of name → explanation (lift numbers misread as runs, area names such as Heavenly's Killebrew
   Canyon, play areas, backcountry gates).
 
@@ -125,8 +129,14 @@ map, out of search, labels, on-trail detection and directions (lift tracking sti
 - `way_ratings` {osm way id: level, or colour class on a colour map} in the official json rates one way on its own,
   for two runs of one name with different ratings (Palisades Tahoe's Rock Garden off KT-22, double black; the one at
   Alpine Meadows is blue). Needs `way_ratings_note` with the source, and a `changes` entry;
+- `keep_ways` {way id: why} in the official json keeps an unnamed piece shown (as a linking piece) when hiding it
+  would cut lifts off from each other and fail the connection tests (Zao Onsen, 2026-12-15);
 - `hide` {name: reason} in the official json hides by hand (Sunday River: Merrill Hill II, a real 2023 chair built
   for future terrain and homes, per liftblog.com; Brilliant);
+- before hiding by hand, look the run up in the resort's own interactive map data (preferred) or current trail map
+  (owner, 2026-12-15). A run the resort shows is drawn, closed or not: being closed today, called abandoned in
+  OpenStreetMap, or lying near another run is never on its own a reason to hide. Two runs side by side are merged
+  only as the resort draws them: two runs (`separate_runs`), one run with two names (one stretch, both names), or one;
 - lifts are never hidden by geometry: those that fail "a listed run starts at the top and listed terrain reaches the
   bottom" are printed as "lift to review". All 122 flagged on 2026-11-20 were checked by hand and are real public lifts
   (gondolas from town, glacier and beginner lifts, Saalbach's lifts whose runs match by number only).
