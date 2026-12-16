@@ -223,13 +223,15 @@ elif o.video == 'V07':
     end = cuts[-1] - cuts[-2] + 0.3
     clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Bring *the crew.*', '--line', 'Crew Season Pass: you and three friends. Location sharing is optional.'), 'secs': end, 'xf': 0.3})
     build('SWM_V07_BringTheCrew_15s_9x16_v02.mp4', {'music': track80(7.75, 15.0), 'fade_in': 0.4, 'fade': 0.6, 'clips': clips, 'layers': layers})
-elif o.video == 'A4':
+elif o.video in ('A4', 'A5'):
     # Style test v04 (the owner's story, 16 December), Stowe: the chat (reply typed and deleted); Alex opens SkiWithMe:
     # everyone far up Mansfield, he drops a pin at the bottom of the FourRunner Quad and makes it the meeting point; the
     # chat again ("see you there", "omw"); a low drift beside Maya skiing down; close on Maya: tapped, her rider waves;
     # low at the meeting point as all four arrive together; the end card. Real speed throughout (the story's clock
     # jumps between shots; within a shot nothing is sped up). flyover-80s from its start.
-    W_ = f'{o.work}/A4'
+    v5 = o.video == 'A5'
+    W_ = f'{o.work}/{o.video}'
+    src = 'a5' if v5 else 'a4'
     os.makedirs(W_, exist_ok=True)
     def phone3d(out, screen, secs, *x):
         if os.path.exists(f'{out}/0000.jpg') and not os.environ.get('REDO_PHONE'):
@@ -237,24 +239,24 @@ elif o.video == 'A4':
         subprocess.run(['node', f'{here}/phone3d.mjs', '--screen', screen, '--bg', clip('stowe-drift-day'), '--bg-bright', '0.95',
                         '--vignette', '0.28', '--out', out, '--secs', str(secs), *x], check=True, stdout=subprocess.DEVNULL)
     phone3d(f'{W_}/chat1', crew('a4-chat1'), 4.2, '--cam-z', '3.55', '--look-y', '-0.2', '--turn', '-0.1,0.05')
-    phone3d(f'{W_}/pin', crew('a4-pin'), 3.8, '--cam-z', '4.1', '--turn', '-0.16,0.06', '--bg-from', '90')
+    phone3d(f'{W_}/pin', crew(f'{src}-pin'), 4.0, '--cam-z', '4.1', '--turn', '-0.16,0.06', '--bg-from', '90')
     phone3d(f'{W_}/chat2', crew('a4-chat2'), 2.5, '--cam-z', '3.55', '--look-y', '-0.24', '--turn', '0.08,-0.04', '--bg-from', '150')
     rows = [  # (start, source, first frame, words, delay, cross-fade into it)
         (0.0, f'{W_}/chat1', 0, None, 0, 0),
         (3.9, f'{W_}/pin', 0, None, 0, 0.3),
-        (7.3, f'{W_}/chat2', 0, None, 0, 0.3),
-        (9.3, crew('a4-ski'), 20, None, 0, 0.4),
-        (12.6, crew('a4-wave'), 0, None, 0, 0.3),
-        (14.8, crew('a4-arrive'), 40, None, 0, 0.4),
-        (18.6, None, 0, None, 0, 0.4)]
+        (7.5 if v5 else 7.3, f'{W_}/chat2', 0, None, 0, 0.3),
+        (9.4 if v5 else 9.3, crew(f'{src}-ski'), 20, None, 0, 0.4),
+        (12.4 if v5 else 12.6, crew(f'{src}-wave'), 0, None, 0, 0.3),
+        (14.6 if v5 else 14.8, crew(f'{src}-arrive'), 216 if v5 else 40, None, 0, 0.4),
+        (19.2 if v5 else 18.6, None, 0, None, 0, 0.4)]
     clips, layers = [], []
-    for k, (t0, src, frm, words, delay, xf) in enumerate(rows[:-1]):
+    for k, (t0, src_, frm, words, delay, xf) in enumerate(rows[:-1]):
         secs = rows[k + 1][0] - t0 + rows[k + 1][5]
-        clips.append({'src': src, 'from': frm, 'secs': secs, 'xf': xf, **({'soft': 6} if src.endswith(('a4-ski', 'a4-arrive')) else {})})
-    L = 21.0
+        clips.append({'src': src_, 'from': frm, 'secs': secs, 'xf': xf, **({'soft': 6} if src_.endswith(('-ski', '-arrive')) else {})})
+    L = 21.6 if v5 else 21.0
     end = L - rows[-1][0]
     clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Now on the *App Store* and *Google Play.*', '--line', 'Free to download.', '--badge-h', '62', '--guide', GUIDE), 'secs': end, 'xf': 0.4})
-    build('SWM_A1_StyleTest_21s_9x16_60fps_v04.mp4', {'music': [{'src': TRACK, 'from': 0.0, 'secs': L}], 'fade_in': 0.05, 'fade': 1.4, 'clips': clips, 'layers': layers})
+    build('SWM_A1_StyleTest_22s_9x16_60fps_v05.mp4' if v5 else 'SWM_A1_StyleTest_21s_9x16_60fps_v04.mp4', {'music': [{'src': TRACK, 'from': 0.0, 'secs': L}], 'fade_in': 0.05, 'fade': 1.4, 'clips': clips, 'layers': layers})
 elif o.video == 'A1c':
     # Style test v3 (controller, 16 December): as A1b, plus the push-in on the friends' name pills after the app opens,
     # the low pass from the other side (less of Jay Peak's yellow slow-zone fill) and a brighter, daylit background

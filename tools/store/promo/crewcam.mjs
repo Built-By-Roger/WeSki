@@ -78,7 +78,8 @@ const SPOTS = {
     meetAt: ['trail', 'Lower Lookout', 1],
     // the v04 story: four friends spread far apart high on Mansfield, Alex waiting at the FourRunner Quad (Stowe's main
     // lift, beside Mansfield Base Lodge) makes its bottom the meeting point, and everyone skis there to arrive together
-    story: { lift: 'FourRunner Quad', starts: { maya: ['lift', 'Gondola Skyride', 1], sam: ['lift', 'FourRunner Quad', 1], jo: ['lift', 'Lookout Double', 1], ben: ['lift', 'FourRunner Quad', 0.8] } },
+    // starts on runs high on Mansfield whose blue routes to the lift are runs only (no walking links)
+    story: { lift: 'FourRunner Quad', starts: { maya: ['trail', 'Ridgeview', 0.05], sam: ['trail', 'Upper Toll Road', 0.2], jo: ['trail', 'Sunrise', 0.05], ben: ['trail', "Jake's Ride", 0.05] } },
     day: ['FourRunner Quad', 'FourRunner Quad', 'Gondola Skyride', 'Gondola Skyride', 'Sunny Spruce Quad', 'FourRunner Quad'],
     meetFriends: { maya: ['trail', 'Lower Lookout', 0.3], sam: ['trail', 'Lower Liftline', 0.25], jo: ['trail', 'Lower North Slope', 0.3] },
     follow: { name: 'maya', from: 'Gondola Skyride (top)', to: 'Mansfield Base Lodge' },
@@ -582,11 +583,26 @@ const SHOTS = {
    */
   async story() {
     const P = S.story, part = opt('--part', 'pin'), T0 = +opt('--T', '260');
-    const base = M.path('lift', P.lift).at(0), spot = { x: base.x - 22, y: base.y + 34 }, me = { x: base.x + 34, y: base.y - 22 };
-    const by = { maya: [-9, 7], sam: [8, 10], jo: [3, -8], ben: [-12, -6] };
-    const routes = Object.fromEntries(Object.entries(P.starts).map(([n, sp]) => [n, M.walker(startOf(sp), { x: spot.x + by[n][0], y: spot.y + by[n][1] }, { ski: 9 })]));
+    // the meeting point: beside the lift's bottom station, off the lift line (18 m to the side, 8 m behind)
+    const L = M.path('lift', P.lift), base = L.at(0), up = L.at(30), ux = (up.x - base.x) / 30, uy = (up.y - base.y) / 30;
+    const spot = { x: base.x + uy * 18 - ux * 8, y: base.y - ux * 18 - uy * 8 }, me = { x: spot.x + uy * 9, y: spot.y - ux * 9 };
+    // a loose cluster round the pin, a couple of metres apart
+    const by = { maya: [-3.4, 2.3], sam: [2.9, 3.4], jo: [3.9, -2.1], ben: [-1.8, -3.9] };
+    const speeds = { maya: 9.4, sam: 8.8, jo: 9.0, ben: 8.6 };
+    // each routes to the pin itself (so the route stays on the runs) and eases into its own place in the cluster over
+    // its last 2.5 s, while slowing to a stop
+    const routes = Object.fromEntries(Object.entries(P.starts).map(([n, sp], i) => [n, M.skier(startOf(sp), spot, { ski: speeds[n], phase: i * 17 })]));
     const END = Math.max(...Object.values(routes).map((w) => w.secs));
-    const plan = Object.fromEntries(Object.entries(routes).map(([n, w]) => [n, { pos: (t) => w.pos(t - (END - w.secs)) }]));
+    const plan = Object.fromEntries(Object.entries(routes).map(([n, w]) => [n, { pos: (t) => {
+      // the route ends where the runs meet the lift's bottom station; over its last 3.5 s each glides off it to its own
+      // place in the cluster round the pin, beside the station
+      const tt = t - (END - w.secs), p = w.pos(tt), e = w.pos(w.secs), k = ease(Math.max(0, Math.min(1, 1 - (w.secs - tt) / 3.5)));
+      return { ...p, x: p.x + (spot.x + by[n][0] - e.x) * k, y: p.y + (spot.y + by[n][1] - e.y) * k };
+    } }]));
+    for (const [n, w] of Object.entries(routes)) {
+      const bad = M.clash((t) => plan[n].pos(t + END - w.secs), 0, w.secs, 0.1), walk = w.legs.filter((l) => l.kind !== 'ski').reduce((x, l) => x + l.len, 0);
+      console.log(`  ${n}: ${Math.round(w.secs)} s, ${Math.round(w.total)} m, on foot ${Math.round(walk)} m, ${bad.length ? 'CLASHES ' + JSON.stringify(bad.slice(0, 4)) : 'clear of towers and buildings'}`);
+    }
     console.log(`story: everyone arrives at ${Math.round(END)} s on the story clock`);
     const c = await phone({ hm: '11:50' });
     await gpsOn(c, me);
@@ -611,9 +627,10 @@ const SHOTS = {
       camF = (t) => { const m = plan.maya.pos(T0 + t), q = plan.maya.pos(T0 + t + 3), h = (Math.atan2(q.x - m.x, q.y - m.y) * 180) / Math.PI;
         return [m.x, m.y, d * (1 - 0.15 * ease(t / T)), h + 180 + side * (64 - 10 * (t / T)), 10 + 4 * (t / T)]; };
     } else if (part === 'wave') {
-      camF = (t) => { const m = plan.maya.pos(T0 + t), q = plan.maya.pos(T0 + t + 3), h = (Math.atan2(q.x - m.x, q.y - m.y) * 180) / Math.PI;
-        return [m.x, m.y, 46 - 6 * ease(t / T), h + 140, 18]; };
-      step = async (f, t) => { if (f === Math.round(0.5 * FPS)) { const p = plan.maya.pos(T0 + t), [sx, sy] = await screenOf(c.page, p.x, p.y, 1.2); await tap(c, f, sx, sy); } };
+      // the heading is fixed at the start (her turns would swing the view), drifting a little
+      const m0 = plan.maya.pos(T0), q0 = plan.maya.pos(T0 + 3), h0 = (Math.atan2(q0.x - m0.x, q0.y - m0.y) * 180) / Math.PI;
+      camF = (t) => { const m = plan.maya.pos(T0 + t); return [m.x, m.y, 46 - 6 * ease(t / T), h0 + 140 + 6 * (t / T), 18]; };
+      step = async (f, t) => { if (f === Math.round(0.5 * FPS)) { const p = plan.maya.pos(T0 + t), [sx, sy] = await screenOf(c.page, p.x, p.y, 6); await tap(c, f, sx, sy); } };
     } else {
       // arrive: low at the meeting point, looking up the slope they come down; a slow drift round
       camF = (t) => [spot.x, spot.y, 150 - 35 * ease(t / T), ang - 18 + 22 * ease(t / T), 11 + 3 * (t / T)];

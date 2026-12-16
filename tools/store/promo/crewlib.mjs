@@ -101,7 +101,66 @@ export function mountain(id) {
     });
     return out;
   };
-  return { id, resort, geo, router, latLon, poi, line, path, walker, skiDay };
+  // lift towers and buildings, so skiers keep clear of them
+  const towers = resort.lifts.filter((l) => !l.hide).flatMap((l) => pairs(l.towers || []).map(([x, y]) => ({ x, y, name: l.name })));
+  const blds = (resort.buildings || []).map((b) => pairs(b.pts));
+  /**
+   * A skier who moves like one: the app's own route (runs at the given level only), pushing off from standing over
+   * about 3 s, skiing at `ski` m/s with gentle S-turns across the run (± `amp` m, a turn every `turn` m, none within
+   * 15 m of a junction), and slowing to a stop over the last 30 m. Positions on a 0.1 s table; pos(t) before the start
+   * stands at the start, after the end stands at the end. `heading` follows the turns.
+   */
+  const skier = (a, b, { maxDiff = 1, ski = 9, amp = 2.5, turn = 55, phase = 0 } = {}) => {
+    const w = walker(a, b, { maxDiff, ski: 1 });
+    const legs = w.legs, total = legs.reduce((n, l) => n + l.len, 0);
+    // the distance along the route at each 0.1 s
+    const D = [0]; let d = 0, v = 0;
+    while (d < total - 0.05 && D.length < 100000) {
+      const left = total - d, leg = (() => { let x = d; for (const l of legs) { if (x <= l.len) return l; x -= l.len; } return legs[legs.length - 1]; })();
+      const top = leg.kind === 'lift' ? leg.v : leg.kind === 'ski' ? ski : 1.2;
+      const want = Math.min(top, left < 30 ? Math.max(0.8, top * Math.sqrt(left / 30)) : top);
+      v += Math.max(-3, Math.min(3.2, (want - v) / 0.1)) * 0.1;        // gentle: about 3 m/s² either way
+      d = Math.min(total, d + Math.max(0.15, v) * 0.1); D.push(d);
+    }
+    // a skier passes a lift tower at 7 m at least: a run drawn right past one is nudged aside there
+    const clear = (p) => { for (const q of towers) { const dx = p.x - q.x, dy = p.y - q.y, r = Math.hypot(dx, dy); if (r < 7) { const k = r > 0.01 ? 7 / r : 0; return { ...p, x: q.x + (r > 0.01 ? dx * k : 7), y: q.y + dy * k }; } } return p; };
+    const at = (dd) => clear(rawAt(dd));
+    const rawAt = (dd) => {
+      let x = dd;
+      for (const l of legs) {
+        if (x <= l.len || l === legs[legs.length - 1]) {
+          const p = along(l.seg, Math.min(x, l.len));
+          if (l.kind !== 'ski' || l.len < 40) return { ...p, lift: l.kind === 'lift' };
+          const edge = Math.min(1, Math.min(x, l.len - x) / 15), off = amp * edge * Math.sin((2 * Math.PI * (dd + phase)) / turn);
+          return { x: p.x + off * Math.cos(p.heading), y: p.y - off * Math.sin(p.heading), heading: p.heading, lift: false };
+        }
+        x -= l.len;
+      }
+    };
+    const secs = (D.length - 1) / 10;
+    return {
+      secs, legs, total,
+      pos(t) {
+        const k = Math.max(0, Math.min(D.length - 1, t * 10)), i = Math.floor(k), f = k - i, dd = D[i] + ((D[Math.min(D.length - 1, i + 1)] ?? D[i]) - D[i]) * f;
+        const p = at(dd), q = at(Math.min(total, dd + 1.5)), sp = i + 1 < D.length ? (D[i + 1] - D[i]) * 10 : 0;
+        return { ...p, heading: Math.hypot(q.x - p.x, q.y - p.y) > 0.2 ? Math.atan2(q.x - p.x, q.y - p.y) : p.heading, speed: t >= secs ? 0 : sp };
+      },
+    };
+  };
+  const inPoly = (pt, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > pt.y) !== (yj > pt.y) && pt.x < ((xj - xi) * (pt.y - yi)) / (yj - yi) + xi) c = !c; } return c; };
+  const nearEdge = (pt, poly, r) => poly.some(([x0, y0], i) => { const [x1, y1] = poly[(i + 1) % poly.length], dx = x1 - x0, dy = y1 - y0, L2 = dx * dx + dy * dy || 1, f = Math.max(0, Math.min(1, ((pt.x - x0) * dx + (pt.y - y0) * dy) / L2)); return Math.hypot(x0 + dx * f - pt.x, y0 + dy * f - pt.y) < r; });
+  /** Where a path comes too close to a lift tower (5 m) or goes into a building (2 m round it): [{ t, what }]. */
+  const clash = (pos, t0, t1, step = 0.1) => {
+    const out = [];
+    for (let t = t0; t <= t1; t += step) {
+      const p = pos(t);
+      const tw = towers.find((q) => Math.hypot(q.x - p.x, q.y - p.y) < 5);
+      if (tw) { out.push({ t: +t.toFixed(1), what: `tower of ${tw.name}` }); continue; }
+      if (blds.some((b) => inPoly(p, b) || nearEdge(p, b, 2))) out.push({ t: +t.toFixed(1), what: 'building' });
+    }
+    return out;
+  };
+  return { id, resort, geo, router, latLon, poi, line, path, walker, skier, clash, skiDay };
 }
 
 /** One demo friend's "phone": joins the group by code and sends positions. */
