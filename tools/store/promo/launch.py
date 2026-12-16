@@ -223,6 +223,28 @@ elif o.video == 'V07':
     end = cuts[-1] - cuts[-2] + 0.3
     clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Bring *the crew.*', '--line', 'Crew Season Pass: you and three friends. Location sharing is optional.'), 'secs': end, 'xf': 0.3})
     build('SWM_V07_BringTheCrew_15s_9x16_v02.mp4', {'music': track80(7.75, 15.0), 'fade_in': 0.4, 'fade': 0.6, 'clips': clips, 'layers': layers})
+elif o.video == 'A1c':
+    # Style test v3 (controller, 16 December): as A1b, plus the push-in on the friends' name pills after the app opens,
+    # the low pass from the other side (less of Jay Peak's yellow slow-zone fill) and a brighter, daylit background
+    # behind the phone.
+    W_ = f'{o.work}/A1c'
+    os.makedirs(W_, exist_ok=True)
+    phone3d = lambda out, screen, secs, *x: subprocess.run(['node', f'{here}/phone3d.mjs', '--screen', screen, '--bg', clip('jay-peak-rise'),
+                                                            '--bg-bright', '0.95', '--vignette', '0.28', '--out', out, '--secs', str(secs), *x], check=True, stdout=subprocess.DEVNULL)
+    if not os.path.exists(f'{W_}/phoneB/0000.jpg') or os.environ.get('REDO_PHONE'):
+        phone3d(f'{W_}/phoneA', f"{crew('a1-chat')}@0:3.9,{crew('a1-watch')}@0:1.6", 5.1, '--turn', '-0.16,0.08', '--zoom-in', '0.7')
+        phone3d(f'{W_}/phoneB', f"{crew('a1-watch')}@192:1.6,{crew('a1-watch')}@440:1.6", 3.0, '--turn', '0.22,-0.12', '--bg-from', '90')
+    rows = [(0, f'{W_}/phoneA', 0, None, 0, 0), (5.1, crew('a1-push'), 0, None, 0, 0),
+            (7.3, crew('a1-drift2'), 60, 'we’re on the other run', 0.4, 0), (10.4, f'{W_}/phoneB', 0, None, 0, 0.4), (13.0, None, 0, None, 0, 0)]
+    clips, layers = [], []
+    for k, (t0, src, frm, words, delay, xf) in enumerate(rows[:-1]):
+        secs = rows[k + 1][0] - t0 + rows[k + 1][5]
+        clips.append({'src': src, 'from': frm, 'secs': secs, 'xf': xf, **({'soft': 6} if 'drift' in src else {})})
+        if words:
+            layers.append({'src': text(f't{k}', secs - delay - 0.8, '--style', 'quiet', '--pos', '70%', '--text', words), 'at': t0 + delay})
+    end = 15.0 - 13.0 + 0.4
+    clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Now on the *App Store* and *Google Play.*', '--line', 'Free to download.', '--badge-h', '62', '--guide', GUIDE), 'secs': end, 'xf': 0.4})
+    build('SWM_A1_StyleTest_15s_9x16_60fps_v03.mp4', {'music': [{'src': TRACK, 'from': 0.0, 'secs': 15.0}], 'fade_in': 0.05, 'fade': 1.2, 'clips': clips, 'layers': layers})
 elif o.video == 'A1b':
     # Campaign A style test, second version (the owner's brief of 16 December): the group chat on the phone (their
     # messages come in; the viewer types a reply and deletes it), the phone opens SkiWithMe straight onto the map and

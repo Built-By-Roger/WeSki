@@ -550,6 +550,11 @@ const SHOTS = {
       const hi = await fitView(c.page, [...at(T), me], ang, 34, [-0.75, -0.55, 0.62, 0.5]);
       const rise = +opt('--rise', '0.55') * T;
       camF = (t) => (t < rise ? lowAt(t) : mix(lowAt(t), hi, ease((t - rise) / (T - rise))));
+    } else if (cam === 'push') {
+      // from all four and You to close on Maya and Sam, their name pills large
+      const a = await fitView(c.page, [...at(0), me], ang, 38, [-0.7, -0.45, 0.62, 0.5]);
+      const b = await fitView(c.page, [plan.maya.pos(AT + T), plan.sam.pos(AT + T)], ang - 8, 30, [-0.35, -0.2, 0.35, 0.25]);
+      camF = (t) => mix(a, b, ease(t / T));
     } else {
       const a = await fitView(c.page, [...at(0), ...at(T), me], ang, 36, [-0.7, -0.4, 0.62, 0.5]);
       camF = (t) => [a[0], a[1], a[2] * (1 - 0.12 * ease(t / T)), a[3] + 3 * (t / T), a[4]];

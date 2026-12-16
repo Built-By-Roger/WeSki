@@ -37,10 +37,10 @@ const FILES = {
 };
 
 const PAGE = `<!doctype html><html><head><meta charset="utf-8"><style>
-html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; background: #020c1b; }
+html, body { margin: 0; width: 540px; height: 960px; overflow: hidden; background: #020c1b; --bg-bright: ${+opt('--bg-bright', '0.62')}; }
 #bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover;
-  filter: blur(16px) saturate(1.1) brightness(0.62); transform: scale(1.06); }
-#tint { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 45%, rgba(4,18,34,0) 0%, rgba(2,10,22,.55) 100%); }
+  filter: blur(16px) saturate(1.12) brightness(var(--bg-bright, 0.62)); transform: scale(1.06); }
+#tint { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 45%, rgba(4,18,34,0) 0%, rgba(2,10,22,${+opt('--vignette', '0.55')}) 100%); }
 canvas { position: absolute; inset: 0; }
 </style>
 <script type="importmap">{ "imports": { "three": "/three.module.js", "three/addons/": "/" } }</script></head>
