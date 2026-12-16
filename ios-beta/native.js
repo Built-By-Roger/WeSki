@@ -1,6 +1,7 @@
 import { Capacitor, CapacitorHttp, registerPlugin } from '@capacitor/core';
 import { NativePurchases } from '@capgo/native-purchases';
 import { AgeSignals } from '@capawesome/capacitor-age-signals';
+import { AppReview } from '@capawesome/capacitor-app-review';
 import { AGE_GATES, ageFromRange } from '../src/agesignal.js';
 import { Locator } from '../src/location.js';
 
@@ -272,4 +273,12 @@ window.SkiWithMeAge = {
     const result = await AgeSignals.requestAgeRange(ANDROID ? undefined : {ageGates: AGE_GATES}).catch(() => null);
     return ageFromRange(result);
   },
+};
+
+// Store rating (#537): Apple's StoreKit review request or Google Play's In-App Review, never a screen of our own. When
+// to ask is decided in src/rateprompt.js; the store then decides whether its pop-up actually shows (Apple at most 3 times
+// a year, Google its own limit). Apple shows nothing in TestFlight; Google needs an app installed from Play. On iPhone
+// the plugin's promise may not settle when no window is active, so it is given up after a few seconds.
+window.SkiWithMeReview = {
+  request: () => Promise.race([AppReview.requestReview(), new Promise((_, no) => setTimeout(() => no(new Error('review timeout')), 8000))]),
 };

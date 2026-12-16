@@ -21,6 +21,7 @@ import { pocketOffered, removePocket } from './pocket.js';
 import { inPhoneApp } from './platform.js';
 import { ticksDue } from './ticks.js';
 import { closeDay } from './dayend.js';
+import { goodDay, markAsked, noteLaunch, readRate, shouldAsk, writeRate } from './rateprompt.js';
 import { reopened } from './resume.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 // The 3D map (three.js) loads when the first mountain opens, not with the start screen.
@@ -469,6 +470,7 @@ function showConsent() {
 async function boot() {
   try { await loadPlaces(); } catch (e) { bootFailed(e); return; }
   if (!consentOk()) { hideSplash(); await showConsent(); }
+  if (inPhoneApp()) noteLaunch();   // the first app start never asks for a rating (src/rateprompt.js)
   prefs.set('simFree', false);   // older versions kept the simulation on between launches
   acct.setSimFree(S.simFree);
   const acctReady = acct.loadConfig().then(() => acct.refreshMe()).then(() => { acct.syncConsent(TERMS_V).catch(() => {}); settingSync.sync().catch(() => {}); tidyMaps(); watchPassEnd(); renderAcctChip(); if (S.sheet === 'more' || S.sheet === 'pass') renderSheet(); });
@@ -1052,7 +1054,7 @@ async function leaveResort(save) {
     S.map.setFriends([]); S.map.setMeet(null);
   }
   await closeDay(S, save, {
-    end: () => endSession('Ski day saved.', { leaving: true }),
+    end: async () => { const s = await endSession('Ski day saved.', { leaving: true }); askRatingLater(s); return s; },
     discard: async () => {
       const id = S.session.id;
       S.session = null; S.tracker = null;
@@ -1530,6 +1532,22 @@ async function endSession(reason, { quiet = false, leaving = false } = {}) {
   if (worth) toast(`${reason} ${s.stats.runCount === 1 ? t('Saved 1 run to History.') : t('Saved {0} runs to History.', s.stats.runCount)}`);
   renderChrome();
   return worth ? s : null;
+}
+
+/** After a ski day is saved, maybe show the App Store's or Google Play's own rating pop-up (#537, src/rateprompt.js).
+ *  Phone apps only: window.SkiWithMeReview comes from ios-beta/native.js. Waits a moment so the day's summary shows
+ *  first, then checks again that nothing else is going on. */
+function askRatingLater(day) {
+  const review = globalThis.SkiWithMeReview;
+  if (!review || !goodDay(day)) return;
+  setTimeout(() => {
+    const rec = readRate(), version = import.meta.env.VITE_APP_BUILD;
+    const app = { recording: !!S.session, navigating: !!S.nav, sheet: isHidden('#sheet') ? null : S.sheet,
+      modal: !isHidden('#modal') || !!$('#consent') || !!$('#docview:not(.hidden)') };
+    if (!shouldAsk({ day, rec, version, app })) return;
+    writeRate(markAsked(rec, version));
+    review.request().catch(() => { /* the store decides; nothing to tell the skier */ });
+  }, 4000);
 }
 
 function stripStats(st) {
@@ -3812,7 +3830,7 @@ async function onClick(e) {
     case 'sim-here': S.loc.simTeleport(S.pin.x, S.pin.y); S.pin = null; S.map.setPin(null); closeSheet(); toast('Test location set.'); break;
     case 'sim-go': if (S.nav?.route) { S.loc.simFollow(S.nav.route.pts, 9); toast('Simulating movement along the route…'); } break;
     case 'start-track': startSession('solo'); if (!S.me) toast(S.testMode ? 'Tracking started (test mode).' : 'Tracking started — finding GPS…'); renderSheet(); renderChrome(); trackNotice(); break;
-    case 'end-track': if (confirm(t('End tracking and save this session?'))) { const s = await endSession('Tracking ended.'); S.historyLoaded = false; if (s) { await loadHistory(); openSheet('session', s.id); } else { toast('Nothing recorded yet, so nothing was saved.'); renderSheet(); } } break;
+    case 'end-track': if (confirm(t('End tracking and save this session?'))) { const s = await endSession('Tracking ended.'); S.historyLoaded = false; if (s) { await loadHistory(); openSheet('session', s.id); askRatingLater(s); } else { toast('Nothing recorded yet, so nothing was saved.'); renderSheet(); } } break;
     case 'open-session': openSheet('session', d.id); break;
     case 'fb-rate': if (S.fb) { S.fb.rating = +d.v; renderSheet(); } break;
     case 'fb-tag': if (S.fb) { S.fb.tags = S.fb.tags.includes(d.v) ? S.fb.tags.filter((k) => k !== d.v) : [...S.fb.tags, d.v]; renderSheet(); } break;
