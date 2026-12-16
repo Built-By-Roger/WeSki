@@ -648,7 +648,7 @@ const SHOTS = {
       camF = (t) => { const k = ease(Math.max(0, Math.min(1, (t - z0) / (z1 - z0)))), m = mix(b, a, k);
         return t <= z1 ? m : [a[0], a[1], a[2] * (1 - 0.02 * (t - z1)), a[3] + 0.5 * (t - z1), a[4]]; };
       const notes = [['Sam', 'on my way', off.sam - 0.5], ['Jo', 'omw 👍', off.jo - 0.5], ['Maya', 'coming down', off.maya - 0.5]];
-      await c.page.addStyleTag({ content: `#promo-note { position: fixed; z-index: 99999; left: 9px; right: 9px; top: 50px; border-radius: 20px; padding: 11px 14px;
+      await c.page.addStyleTag({ content: `#promo-note { position: fixed; z-index: 99999; left: 9px; right: 9px; top: 68px; border-radius: 20px; padding: 11px 14px;
         background: rgba(246,248,251,.94); box-shadow: 0 6px 24px rgba(0,0,0,.28); display: flex; gap: 11px; align-items: center; font-family: var(--font-body); word-spacing: normal; letter-spacing: normal;
         color: #14202e; transform: translateY(-140%); pointer-events: none; }
         #promo-note .ic { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(160deg, #18a08a, #0f7a6a); flex: none; display: grid; place-items: center; }
