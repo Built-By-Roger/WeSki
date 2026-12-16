@@ -7,6 +7,7 @@ import { cleanSettings, cleanRecord, decide, createSettingSync, SETTING_KEYS, SE
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
+vi.mock('../worker/static/manifest.js', () => ({ FILES: {} }));   // the same file once a build has written it
 const { Accounts } = await import('../worker/stores.js');
 const worker = (await import('../worker/index.js')).default;
 const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite');

@@ -8,6 +8,7 @@ import { CSP, SECURITY_HEADERS } from '../worker/headers.js';
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 // both manifests are written by the builds and are not in git (named both ways: they may or may not be on disk)
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
+vi.mock('../worker/static/manifest.js', () => ({ FILES: {} }));   // the same file once a build has written it
 vi.mock('./.build/manifest.js', () => ({ FILES: { '/index.html': ['<p>app</p>', 'text/html'] } }));
 vi.mock('../tools/preview/.build/manifest.js', () => ({ FILES: { '/index.html': ['<p>app</p>', 'text/html'] } }));
 
