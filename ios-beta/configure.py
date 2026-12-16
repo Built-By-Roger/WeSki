@@ -92,3 +92,52 @@ def exclude_cookies_from_backup(delegate):
 
 
 exclude_cookies_from_backup(app / "AppDelegate.swift")
+
+# The page runs up under the status bar (#543): the start screen's picture fills the strip behind the clock, as the
+# page's viewport-fit=cover asks. On a real iPhone with iOS 27.2, the build made with Xcode 27 showed a black strip
+# there instead: iOS laid the page out below the status bar. The web view is told that nothing of the app covers its
+# content (obscuredContentInsets, iOS 26), and its scroll view adds no inset and no blur at the top. The page keeps
+# clear of the clock itself with env(safe-area-inset-top). Should a strip still be left, the window behind it is the
+# start screen's navy (capacitor.config.json's backgroundColor), not black.
+UNDER_STATUS_BAR = """
+// The page runs up under the status bar (#543, ios-beta/configure.py).
+final class SkiWithMeBridgeViewController: CAPBridgeViewController {
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        drawUnderStatusBar()
+    }
+
+    override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        drawUnderStatusBar()
+    }
+
+    private func drawUnderStatusBar() {
+        guard let webView = webView else { return }
+        let scroll = webView.scrollView
+        if scroll.contentInsetAdjustmentBehavior != .never { scroll.contentInsetAdjustmentBehavior = .never }
+        if scroll.contentInset != .zero { scroll.contentInset = .zero }
+        if #available(iOS 26.0, *) {
+            webView.obscuredContentInsets = .zero
+            scroll.topEdgeEffect.isHidden = true
+        }
+        if let window = view.window, window.backgroundColor != webView.backgroundColor {
+            window.backgroundColor = webView.backgroundColor
+        }
+    }
+}
+"""
+
+
+def draw_under_status_bar(view):
+    text = Path(view).read_text()
+    if "SkiWithMeBridgeViewController" in text:
+        return
+    text, n = re.subn(r"(func makeUIViewController\(context: Context\) -> CAPBridgeViewController \{\s*)CAPBridgeViewController\(\)",
+                      r"\g<1>SkiWithMeBridgeViewController()", text, count=1)
+    if n != 1:
+        raise SystemExit("Review the status bar step: CapacitorView.swift no longer makes a CAPBridgeViewController")
+    Path(view).write_text(text.rstrip("\n") + "\n" + UNDER_STATUS_BAR)
+
+
+draw_under_status_bar(app / "CapacitorView.swift")

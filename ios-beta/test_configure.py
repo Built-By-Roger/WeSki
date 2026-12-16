@@ -55,5 +55,46 @@ class BackupStep(unittest.TestCase):
         self.assertNotRegex(text, r'exclude domain="(file|database|sharedpref|external)"')
 
 
+VIEW_STEP = SOURCE[SOURCE.index("UNDER_STATUS_BAR = "):SOURCE.index("\ndraw_under_status_bar(app")]
+VIEW_TEMPLATE = '''import SwiftUI
+import Capacitor
+
+public struct CapacitorView: UIViewControllerRepresentable {
+    public func makeUIViewController(context: Context) -> CAPBridgeViewController {
+        CAPBridgeViewController()
+    }
+
+    public func updateUIViewController(_ vc: CAPBridgeViewController, context: Context) {}
+}
+'''
+
+
+def views():
+    yield "kept copy", VIEW_TEMPLATE
+    assets = HERE / "node_modules/@capacitor/cli/assets"
+    for name in ("ios-spm-template.tar.gz", "ios-pods-template.tar.gz"):
+        if (assets / name).exists():
+            with tarfile.open(assets / name) as t:
+                member = next(m for m in t.getmembers() if m.name.endswith("CapacitorView.swift"))
+                yield name, t.extractfile(member).read().decode()
+
+
+class StatusBarStep(unittest.TestCase):
+    def test_the_app_uses_the_view_controller_that_draws_under_the_status_bar(self):
+        scope = {"re": re, "Path": Path}
+        exec(VIEW_STEP, scope)
+        for name, text in views():
+            with self.subTest(name), tempfile.TemporaryDirectory() as d:
+                f = Path(d) / "CapacitorView.swift"
+                f.write_text(text)
+                scope["draw_under_status_bar"](f)
+                scope["draw_under_status_bar"](f)   # a second run changes nothing
+                out = f.read_text()
+                self.assertEqual(out.count("final class SkiWithMeBridgeViewController: CAPBridgeViewController"), 1)
+                made = out[out.index("func makeUIViewController"):]
+                self.assertLess(made.index("SkiWithMeBridgeViewController()"), made.index("}"))
+                self.assertIn("obscuredContentInsets = .zero", out)
+
+
 if __name__ == "__main__":
     unittest.main()

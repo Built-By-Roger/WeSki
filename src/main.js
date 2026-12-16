@@ -68,7 +68,9 @@ applyTheme((() => { try { return JSON.parse(localStorage.getItem('weski:theme'))
 /**
  * Use the whole screen. An iPhone home-screen app with a see-through status bar reports a
  * viewport that is one status bar shorter than the screen, which left an unused strip at
- * the bottom; in that mode the real height is the screen's.
+ * the bottom; in that mode the real height is the screen's. Only while the page runs up under
+ * the status bar (a notch height above 0): newer iOS can keep the page below it, and the
+ * screen's height then pushed the bottom of the app off the screen (#543).
  */
 // On a computer the app is shown as a phone-sized column (see "Phone shape" in styles.css). A tablet held upright
 // (a touch screen 600 px or more across, no mouse) fills its screen instead, with panels kept to a readable width
@@ -86,7 +88,7 @@ function fitScreen() {
   const portrait = window.innerHeight >= window.innerWidth;
   document.documentElement.classList.toggle('tablet', tablet);
   const h = column() ? Math.min(window.innerHeight - 32, 932)
-    : navigator.standalone === true && portrait ? Math.max(window.innerHeight, screen.height) : window.innerHeight;
+    : navigator.standalone === true && portrait && notchHeight() > 0 ? Math.max(window.innerHeight, screen.height) : window.innerHeight;
   document.documentElement.style.setProperty('--app-h', h + 'px');
 }
 COLUMN.addEventListener?.('change', fitScreen);

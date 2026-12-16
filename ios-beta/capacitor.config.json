@@ -2,6 +2,7 @@
   "appId": "app.builtbyroger.skiwithme",
   "appName": "SkiWithMe",
   "webDir": "www",
+  "backgroundColor": "#001530",
   "ios": {
     "contentInset": "never"
   },
@@ -10,5 +11,10 @@
   },
   "android": {
     "useLegacyBridge": true
+  },
+  "plugins": {
+    "SystemBars": {
+      "initialViewportFitValueHint": "cover"
+    }
   }
 }
