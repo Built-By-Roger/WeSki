@@ -84,7 +84,7 @@ const SPOTS = {
     // the v04 story: four friends spread far apart high on Mansfield, Alex waiting at the FourRunner Quad (Stowe's main
     // lift, beside Mansfield Base Lodge) makes its bottom the meeting point, and everyone skis there to arrive together
     // starts on runs high on Mansfield whose blue routes to the lift are runs only (no walking links)
-    story: { lift: 'FourRunner Quad', lodge: 'Mansfield Base Lodge', starts: { maya: ['trail', 'Ridgeview', 0.05], sam: ['trail', 'Ridgeview', 0.05], jo: ['trail', "Jake's Ride", 0.05] } },
+    story: { lift: 'FourRunner Quad', lodge: 'Mansfield Base Lodge', starts: { maya: ['trail', 'Ridgeview', 0.7], sam: ['trail', 'Ridgeview', 0.02], jo: ['trail', "Jake's Ride", 0.05] } },
     day: ['FourRunner Quad', 'FourRunner Quad', 'Gondola Skyride', 'Gondola Skyride', 'Sunny Spruce Quad', 'FourRunner Quad'],
     meetFriends: { maya: ['trail', 'Lower Lookout', 0.3], sam: ['trail', 'Lower Liftline', 0.25], jo: ['trail', 'Lower North Slope', 0.3] },
     follow: { name: 'maya', from: 'Gondola Skyride (top)', to: 'Mansfield Base Lodge' },
@@ -591,7 +591,7 @@ const SHOTS = {
    * story's clock; Maya reaches the pin at END, Jo 2 s before her, Sam 1.2 s after.
    */
   async story() {
-    const P = S.story, part = opt('--part', 'pin'), T0 = +opt('--T', '60');
+    const P = S.story, part = opt('--part', 'pin'), T0 = +opt('--T', '0');
     // the pin: beside the lift's bottom station, off the lift line (18 m to the side, 8 m behind); Alex 30% of the way
     // from it to the lodge
     const L = M.path('lift', P.lift), base = L.at(0), up = L.at(30), ux = (up.x - base.x) / 30, uy = (up.y - base.y) / 30;
@@ -604,20 +604,28 @@ const SHOTS = {
     const fl = Math.hypot(spot.x - me.x, spot.y - me.y), fx = (spot.x - me.x) / fl, fy = (spot.y - me.y) / fl;
     const rel = { jo: [-4.4, 0.6], maya: [0, 1.6], sam: [4.2, -0.2] };
     const by = Object.fromEntries(Object.entries(rel).map(([n, [a, d]]) => [n, [fy * a + fx * d, -fx * a + fy * d]]));
-    const speeds = { maya: 9.4, sam: 9.9, jo: 7.0 }, arr = { jo: -2, maya: 0, sam: 1.2 }, phase = { maya: 0, sam: 23, jo: 41 };
-    const routes = Object.fromEntries(Object.entries(P.starts).map(([n, sp]) => [n, M.skier(startOf(sp), s0, { ski: speeds[n], phase: phase[n] })]));
-    const END = Math.max(...Object.entries(routes).map(([n, w]) => w.secs - arr[n]));
+    // each friend sets off as their reply comes in (story clock: the pin shot starts at 0); speeds are solved so Jo
+    // arrives 2 s before Maya and Sam 1.2 s after her
+    const off = { sam: 5.3, jo: 7.5, maya: 9.7 }, arr = { jo: -2, maya: 0, sam: 1.2 }, phase = { maya: 0, sam: 23, jo: 41 };
+    const route = (n, v) => M.skier(startOf(P.starts[n]), s0, { ski: v, phase: phase[n] });
+    const routes = { maya: route('maya', +opt('--maya-v', '9.0')) };
+    const END = off.maya + routes.maya.secs;
+    for (const n of ['sam', 'jo']) {
+      let v = 9, w = route(n, v);
+      for (let i = 0; i < 4; i++) { v *= w.secs / (END + arr[n] - off[n]); w = route(n, v); }
+      routes[n] = w; console.log(`  ${n}: ${v.toFixed(1)} m/s`);
+    }
     // each routes to the pin itself (so the route stays on the runs: it ends where they meet the lift's bottom station),
     // and over its last 7 s (--glide) bears off it to its own place in the cluster while slowing to a stop, so no one
     // skis past the station building
-    const GLIDE = +opt('--glide', '7'), JOG = +opt('--jog', '2.2');   // Jo comes in past the station's far side: bears off sooner
+    const GLIDE = +opt('--glide', '7'), GL = { jo: 2.2, maya: 1.5, sam: 1.3 };   // those passing nearer the station bear off sooner
     const plan = Object.fromEntries(Object.entries(routes).map(([n, w]) => [n, { pos: (t) => {
-      const tt = t - (END + arr[n] - w.secs), p = w.pos(tt), e = w.pos(w.secs), g = GLIDE * (n === 'jo' ? JOG : 1), k = ease(Math.max(0, Math.min(1, 1 - (w.secs - tt) / g)));
+      const tt = t - off[n], p = w.pos(tt), e = w.pos(w.secs), g = GLIDE * (GL[n] || 1), k = ease(Math.max(0, Math.min(1, 1 - (w.secs - tt) / g)));
       return { ...p, x: p.x + (spot.x + by[n][0] - e.x) * k, y: p.y + (spot.y + by[n][1] - e.y) * k };
     } }]));
     for (const [n, w] of Object.entries(routes)) {
-      const t0 = END + arr[n] - w.secs, bad = M.clash((t) => plan[n].pos(t + t0), 0, w.secs, 0.1), walk = w.legs.filter((l) => l.kind !== 'ski').reduce((x, l) => x + l.len, 0);
-      let near = 1e9; for (let t = END + arr[n] - 20; t <= END + arr[n]; t += 0.1) { const q = plan[n].pos(t); near = Math.min(near, Math.hypot(q.x - base.x, q.y - base.y)); }
+      const t0 = off[n], bad = M.clash((t) => plan[n].pos(t + t0), 0, w.secs, 0.1), walk = w.legs.filter((l) => l.kind !== 'ski').reduce((x, l) => x + l.len, 0);
+      let near = 1e9; for (let t = off[n] + w.secs - 20; t <= off[n] + w.secs; t += 0.1) { const q = plan[n].pos(t); near = Math.min(near, Math.hypot(q.x - base.x, q.y - base.y)); }
       console.log(`  ${n}: closest to the lift's bottom station ${near.toFixed(1)} m`);
       console.log(`  ${n}: sets off at ${Math.round(t0)} s, ${Math.round(w.secs)} s, ${Math.round(w.total)} m, on foot ${Math.round(walk)} m, ${bad.length ? 'CLASHES ' + JSON.stringify(bad.slice(0, 4)) : 'clear of towers and buildings'}`);
     }
@@ -632,22 +640,41 @@ const SHOTS = {
     const at = (t) => Object.keys(plan).map((k) => plan[k].pos(T0 + t));
     let camF, step = async () => {};
     if (part === 'pin') {
-      // everyone at once, high on the mountain (held, drifting); then in to Alex and the lift, where he drops the pin
-      // and makes it the meeting point
-      const hold = +opt('--hold', '1.6'), push = 1.6, tapAt = hold + push + 0.5;
-      const a = await fitView(c.page, [...at(0), ...at(hold), me, base], ang, 40, [-0.72, -0.05, 0.62, 0.55]);
+      // close on Alex: he drops the pin at the lift's base and makes it the meeting point; then out to everyone high on
+      // the mountain, where the replies come in as notifications at the top of the screen and each friend sets off
       const b = await fitView(c.page, [spot, me, base], ang - 4, 40, [-0.42, -0.1, 0.42, 0.4]);
-      camF = (t) => { const k = ease(Math.max(0, Math.min(1, (t - hold) / push))); const m = mix(a, b, k); return k ? m : [a[0], a[1], a[2] * (1 - 0.03 * t / hold), a[3] + 1.5 * t / hold, a[4]]; };
-      step = async (f) => {
-        if (f === Math.round(tapAt * FPS)) { const [sx, sy] = await screenOf(c.page, spot.x, spot.y, 0); await tap(c, f, sx, sy); }
-        if (f === Math.round((tapAt + 1.0) * FPS)) await tapEl(c, f, '[data-act="meet-here"]');
+      const a = await fitView(c.page, [...Object.keys(plan).map((k) => plan[k].pos(0)), me, base], ang, 40, [-0.72, -0.05, 0.62, 0.5]);
+      const z0 = 2.6, z1 = 4.4;
+      camF = (t) => { const k = ease(Math.max(0, Math.min(1, (t - z0) / (z1 - z0)))), m = mix(b, a, k);
+        return t <= z1 ? m : [a[0], a[1], a[2] * (1 - 0.02 * (t - z1)), a[3] + 0.5 * (t - z1), a[4]]; };
+      const notes = [['Sam', 'on my way', off.sam - 0.5], ['Jo', 'omw 👍', off.jo - 0.5], ['Maya', 'coming down', off.maya - 0.5]];
+      await c.page.addStyleTag({ content: `#promo-note { position: fixed; z-index: 99999; left: 9px; right: 9px; top: 10px; border-radius: 20px; padding: 11px 14px;
+        background: rgba(246,248,251,.94); box-shadow: 0 6px 24px rgba(0,0,0,.28); display: flex; gap: 11px; align-items: center; font-family: var(--font-body); word-spacing: normal; letter-spacing: normal;
+        color: #14202e; transform: translateY(-140%); pointer-events: none; }
+        #promo-note .ic { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(160deg, #18a08a, #0f7a6a); flex: none; display: grid; place-items: center; }
+        #promo-note .ic i { width: 18px; height: 14px; border-radius: 7px 7px 7px 2px; background: #fff; display: block; }
+        #promo-note .hd { font-size: 11.5px; color: #6b7a8a; font-weight: 600; display: flex; justify-content: space-between; }
+        #promo-note .tx { font-size: 15px; font-weight: 600; margin-top: 2px; } #promo-note .tx b { font-weight: 800; }
+        #promo-note .bd { flex: 1; }` });
+      await c.page.evaluate(() => { const d = document.createElement('div'); d.id = 'promo-note';
+        d.innerHTML = '<div class="ic"><i></i></div><div class="bd"><div class="hd"><span>Saturday crew</span><span>now</span></div><div class="tx"></div></div>'; document.body.appendChild(d); });
+      let shown = -1;
+      step = async (f, t) => {
+        if (f === Math.round(0.6 * FPS)) { const [sx, sy] = await screenOf(c.page, spot.x, spot.y, 0); await tap(c, f, sx, sy); }
+        if (f === Math.round(1.6 * FPS)) await tapEl(c, f, '[data-act="meet-here"]');
+        // one banner at a time: slides down, stays, slides back up
+        const i = notes.findIndex(([, , at]) => t >= at && t < at + 2.3), n = notes[i];
+        const y = n ? (() => { const u = t - n[2], k = Math.min(1, u / 0.35, (2.3 - u) / 0.35); return -140 * (1 - ease(Math.max(0, k))); })() : -140;
+        await c.page.evaluate(([y, who, text, set]) => { const d = document.getElementById('promo-note'); d.style.transform = `translateY(${y}%)`;
+          if (set) d.querySelector('.tx').innerHTML = `<b>${who}:</b> ${text}`; }, [y, n?.[0], n?.[1], !!n && shown !== i]);
+        if (n) shown = i;
       };
     } else {
       // arrive: low behind Alex, looking past him at the pin and the lift; each friend waves once all three have stopped
       const h = (Math.atan2(spot.x - me.x, spot.y - me.y) * 180) / Math.PI, mid = { x: me.x + (spot.x - me.x) * 0.82, y: me.y + (spot.y - me.y) * 0.82 };
       const az = +opt('--az', '180'), d0 = +opt('--dist', '44'), pitch = +opt('--pitch', '12');
       camF = (t) => [mid.x, mid.y, d0 - 12 * ease(t / T), h + az + 8 - 10 * ease(t / T), pitch + 2 * (t / T)];
-      const waves = { jo: 2.0, maya: 2.35, sam: 2.7 };
+      const waves = { jo: 2.0, maya: 2.35, sam: 2.7 };   // after Sam, the last, stops at END + 1.2
       step = async (f, t) => {
         for (const [n, dt] of Object.entries(waves)) if (f === Math.round((END - T0 + dt) * FPS)) await c.page.evaluate((id) => window.__map.wave(id), fr[n].p.id);
       };
