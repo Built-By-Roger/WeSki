@@ -650,7 +650,7 @@ const SHOTS = {
       const notes = [['Sam', 'on my way', off.sam - 0.5], ['Jo', 'omw 👍', off.jo - 0.5], ['Maya', 'coming down', off.maya - 0.5]];
       await c.page.addStyleTag({ content: `#promo-note { position: fixed; z-index: 99999; left: 9px; right: 9px; top: 68px; border-radius: 20px; padding: 11px 14px;
         background: rgba(246,248,251,.94); box-shadow: 0 6px 24px rgba(0,0,0,.28); display: flex; gap: 11px; align-items: center; font-family: var(--font-body); word-spacing: normal; letter-spacing: normal;
-        color: #14202e; transform: translateY(-140%); pointer-events: none; }
+        color: #14202e; transform: translateY(-200px); visibility: hidden; pointer-events: none; }
         #promo-note .ic { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(160deg, #18a08a, #0f7a6a); flex: none; display: grid; place-items: center; }
         #promo-note .ic i { width: 18px; height: 14px; border-radius: 7px 7px 7px 2px; background: #fff; display: block; }
         #promo-note .hd { font-size: 11.5px; color: #6b7a8a; font-weight: 600; display: flex; justify-content: space-between; }
@@ -664,8 +664,9 @@ const SHOTS = {
         if (f === Math.round(1.6 * FPS)) await tapEl(c, f, '[data-act="meet-here"]');
         // one banner at a time: slides down, stays, slides back up
         const i = notes.findIndex(([, , at]) => t >= at && t < at + 2.3), n = notes[i];
-        const y = n ? (() => { const u = t - n[2], k = Math.min(1, u / 0.35, (2.3 - u) / 0.35); return -140 * (1 - ease(Math.max(0, k))); })() : -140;
-        await c.page.evaluate(([y, who, text, set]) => { const d = document.getElementById('promo-note'); d.style.transform = `translateY(${y}%)`;
+        // hidden (fully off the top, out of sight) until it drops in
+        const y = n ? (() => { const u = t - n[2], k = Math.min(1, u / 0.35, (2.3 - u) / 0.35); return -200 * (1 - ease(Math.max(0, k))); })() : -200;
+        await c.page.evaluate(([y, who, text, set]) => { const d = document.getElementById('promo-note'); d.style.transform = `translateY(${y}px)`; d.style.visibility = y <= -199 ? 'hidden' : 'visible';
           if (set) d.querySelector('.tx').innerHTML = `<b>${who}:</b> ${text}`; }, [y, n?.[0], n?.[1], !!n && shown !== i]);
         if (n) shown = i;
       };
@@ -674,9 +675,18 @@ const SHOTS = {
       const h = (Math.atan2(spot.x - me.x, spot.y - me.y) * 180) / Math.PI, mid = { x: me.x + (spot.x - me.x) * 0.82, y: me.y + (spot.y - me.y) * 0.82 };
       const az = +opt('--az', '180'), d0 = +opt('--dist', '44'), pitch = +opt('--pitch', '12');
       camF = (t) => [mid.x, mid.y, d0 - 12 * ease(t / T), h + az + 8 - 10 * ease(t / T), pitch + 2 * (t / T)];
-      const waves = { jo: 2.0, maya: 2.35, sam: 2.7 };   // after Sam, the last, stops at END + 1.2
-      step = async (f, t) => {
-        for (const [n, dt] of Object.entries(waves)) if (f === Math.round((END - T0 + dt) * FPS)) await c.page.evaluate((id) => window.__map.wave(id), fr[n].p.id);
+      // the three wave together just after Sam, the last, stops (END + 1.2); Alex waves back at them a moment later.
+      // The app's wave turns a rider to face the camera; Alex's is turned toward his friends at the pin instead.
+      const waves = { jo: 1.5, maya: 1.6, sam: 1.7, me: 1.85 };
+      await c.page.evaluate(([x, y]) => {
+        const m = window.__map, orig = m.waveStep.bind(m); m.__faceAt = m.world(x, y, 0);
+        m.waveStep = (obj, stop) => {
+          if (obj !== m.meObj) return orig(obj, stop);
+          const cam = m.camera.position, keep = cam.clone(); cam.copy(m.__faceAt); try { orig(obj, stop); } finally { cam.copy(keep); }
+        };
+      }, [spot.x, spot.y]);
+      step = async (f) => {
+        for (const [n, dt] of Object.entries(waves)) if (f === Math.round((END - T0 + dt) * FPS)) await c.page.evaluate((id) => window.__map.wave(id), n === 'me' ? 'me' : fr[n].p.id);
       };
     }
     await view(c.page, camF(0));
