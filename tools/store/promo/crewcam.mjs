@@ -108,6 +108,9 @@ const SPOTS = {
     groupFriends: { maya: ['lift', 'Aerial Tram', 0.4], sam: ['lift', 'Aerial Tram', 0.38], jo: ['lift', 'Flyer Express Quad', 0.45] },
     meetAt: ['trail', 'Interstate', 1],
     level: { from: 'Flyer Express Quad (top)', to: 'Tramside Base Lodge' },
+    // two pairs on two neighbouring runs (Interstate and Harmony Lane run side by side, 40 to 160 m apart) skiing to
+    // the bottom of the Flyer, where Alex waits
+    pairs: { wait: 'Flyer Express Quad (base)', a: ['trail', 'Interstate'], b: ['trail', 'Harmony Lane'] },
     meetFriends: { maya: ['trail', 'Harmony Lane', 0.35], sam: ['trail', 'Full Moon', 0.3], jo: ['trail', 'Quarter Moon', 0.3] },
     // the follow camera: Maya skis from the top of the Flyer down the app's blue route; Sam and Jo ski the same way
     follow: { from: ['lift', 'Flyer Express Quad', 1] },
@@ -516,6 +519,50 @@ const SHOTS = {
       await stand(c, me, f); send(fr, plan, f, t);
       if (f === FR(24)) await tapEl(c, f, `[data-act="look"][data-k="outfit"][data-v="${a}"]`);
       if (f === FR(90)) await tapEl(c, f, `[data-act="look"][data-k="outfit"][data-v="${b}"]`);
+    });
+    await done(c, fr);
+  },
+  /**
+   * Two pairs on neighbouring runs: Maya and Sam down one, Jo and Ben down the other, at real speed, to the bottom of
+   * a lift where Alex (the filmed phone) waits. --at s: how far into their runs the shot starts. --cam drift (low,
+   * alongside, then a slow rise that shows both pairs; use with --bare) or --cam watch (the app on the phone: a gentle
+   * push-in on all four dots and You; --tap s taps Maya, whose rider waves and whose card opens; --close s closes it).
+   */
+  async pairs() {
+    const P = S.pairs, wait = M.poi(P.wait), c = await phone({ hm: '13:05' });
+    const me = { x: wait.x + 14, y: wait.y - 10 };
+    const AT = +opt('--at', '20'), cam = opt('--cam', 'drift');
+    const run = (spec, share, lead, dx, end) => { const r = M.path(...spec), w = M.walker(r.at(r.len * share), { x: wait.x + end[0], y: wait.y + end[1] }, { ski: 8.6 });
+      return { pos: (t) => { const p = w.pos(t + lead); return { ...p, x: p.x + dx * Math.cos(p.heading || 0), y: p.y - dx * Math.sin(p.heading || 0) }; } }; };
+    const plan = { maya: run(P.a, 0.15, 1.2, 4, [-12, 8]), sam: run(P.a, 0.15, 0, -5, [-4, 12]), jo: run(P.b, 0.12, 0.8, 4, [6, 10]), ben: run(P.b, 0.12, -0.6, -5, [12, 4]) };
+    await gpsOn(c, me);
+    const code = await createGroup(c), fr = await join(code, Object.keys(plan));
+    for (let t = 0; t < 5; t++) { for (const k of Object.keys(fr)) fr[k].at(plan[k].pos(AT - 5 + t)); await c.page.waitForTimeout(1000); }
+    if (!BARE && cam === 'drift') await c.page.addStyleTag({ content: HIDE_UI });
+    const N = Math.round((SECS || 6) * FPS), T = N / FPS, ang = await appAngle(c.page);
+    const at = (t) => Object.keys(plan).map((k) => plan[k].pos(AT + t));
+    let camF;
+    if (cam === 'drift') {
+      // low beside Maya and Sam, looking across at both runs, drifting down with them; then rising to show all four
+      const side = +opt('--side', '1');
+      const lowAt = (t) => { const m = plan.maya.pos(AT + t), q = plan.maya.pos(AT + t + 3), h = (Math.atan2(q.x - m.x, q.y - m.y) * 180) / Math.PI;
+        return [m.x, m.y, 150, h + 180 + side * 70, 9]; };
+      const hi = await fitView(c.page, [...at(T), me], ang, 34, [-0.75, -0.55, 0.62, 0.5]);
+      const rise = +opt('--rise', '0.55') * T;
+      camF = (t) => (t < rise ? lowAt(t) : mix(lowAt(t), hi, ease((t - rise) / (T - rise))));
+    } else {
+      const a = await fitView(c.page, [...at(0), ...at(T), me], ang, 36, [-0.7, -0.4, 0.62, 0.5]);
+      camF = (t) => [a[0], a[1], a[2] * (1 - 0.12 * ease(t / T)), a[3] + 3 * (t / T), a[4]];
+    }
+    const tapAt = Math.round(+opt('--tap', '0') * FPS), closeAt = Math.round(+opt('--close', '0') * FPS);
+    await view(c.page, camF(0));
+    await record(c, N, async (f, t) => {
+      await stand(c, me, f);
+      if (f % FR(2) === 0) for (const k of Object.keys(fr)) fr[k].at(plan[k].pos(AT + t));
+      if (tapAt && f === tapAt) { const p = plan.maya.pos(AT + t), [sx, sy] = await screenOf(c.page, p.x, p.y, 4); await tap(c, f, sx, sy); }
+      if (closeAt && f === closeAt) await c.page.evaluate(() => document.querySelector('[data-act="close-sheet"]')?.click());
+      await c.page.evaluate(() => { window.__map.camGo = null; });
+      await view(c.page, camF(t));
     });
     await done(c, fr);
   },

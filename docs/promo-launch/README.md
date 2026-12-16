@@ -76,4 +76,10 @@ ChatGPT is the creative director; Claude records the real app and cuts the video
 - `phone3d.mjs`: a modelled 3D phone (titanium body, glass with reflections and a moving sheen, camera island, side
   buttons, soft shadow) playing an app recording on its screen, turning slowly over a blurred flyover. Test clip:
   `design/promo/launch/tests/SWM_TEST_Phone3D_6s_9x16_60fps_v01.mp4` (Jay Peak meeting point, clean, 60 fps).
+- 2026-12-16: start over (cinematic, two campaigns, `campaigns.md`). New: `chat.mjs` (a neutral group-chat screen,
+  messages in, a reply typed and deleted), `crewcam.mjs pairs` (two pairs on neighbouring runs to a lift, real speed;
+  `--cam drift` low beside them then rising, `--cam watch` the app on the phone with a tap on Maya), `--light
+  morning|golden`, Ben as a fifth demo friend, `phone3d.mjs` with the body's corners following the screen's (an
+  extruded rounded rectangle; the rounded box had squashed them), even bezel, screen pieces one after another and a
+  closing move-in, `card.mjs --badge-h --guide`, `text.mjs --style quiet`, `montage.py` soft-focus edges.
 

@@ -223,6 +223,32 @@ elif o.video == 'V07':
     end = cuts[-1] - cuts[-2] + 0.3
     clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Bring *the crew.*', '--line', 'Crew Season Pass: you and three friends. Location sharing is optional.'), 'secs': end, 'xf': 0.3})
     build('SWM_V07_BringTheCrew_15s_9x16_v02.mp4', {'music': track80(7.75, 15.0), 'fade_in': 0.4, 'fade': 0.6, 'clips': clips, 'layers': layers})
+elif o.video == 'A1b':
+    # Campaign A style test, second version (the owner's brief of 16 December): the group chat on the phone (their
+    # messages come in; the viewer types a reply and deletes it), the phone opens SkiWithMe straight onto the map and
+    # moves in to it; a low pass beside two of the friends rising to show both pairs on their neighbouring runs; the
+    # phone again: Maya tapped (her rider waves, her card opens), then the pairs arriving at the lift; the end card.
+    # Jay Peak, real speed, flyover-80s from its start. Footage: chat.mjs a1-chat; crewcam.mjs pairs a1-drift, a1-watch.
+    W_ = f'{o.work}/A1b'
+    os.makedirs(W_, exist_ok=True)
+    phone3d = lambda out, screen, secs, *x: subprocess.run(['node', f'{here}/phone3d.mjs', '--screen', screen, '--bg', clip('style-orbit'),
+                                                            '--out', out, '--secs', str(secs), *x], check=True, stdout=subprocess.DEVNULL)
+    if not os.path.exists(f'{W_}/phoneA/0000.jpg') or os.environ.get('REDO_PHONE'):
+        phone3d(f'{W_}/phoneA', f"{crew('a1-chat')}@0:3.9,{crew('a1-watch')}@0:2.0", 5.6, '--turn', '-0.16,0.08', '--zoom-in', '0.75')
+        phone3d(f'{W_}/phoneB', f"{crew('a1-watch')}@192:1.7,{crew('a1-watch')}@440:1.8", 3.5, '--turn', '0.22,-0.12', '--bg-from', '60')
+    rows = [(0, f'{W_}/phoneA', 0, None, 0), (5.6, crew('a1-drift'), 50, 'we’re on the other run', 0.4),
+            (9.6, f'{W_}/phoneB', 0, None, 0), (12.6, None, 0, None, 0)]
+    clips, layers = [], []
+    for k, (t0, src, frm, words, delay) in enumerate(rows[:-1]):
+        nxt = rows[k + 1][0]
+        xf = 0 if k == 1 else 0.4                           # into the map: a cut on the move-in; elsewhere cross-fades
+        secs = nxt - t0 + (0.4 if k != 0 else 0)
+        clips.append({'src': src, 'from': frm, 'secs': secs, 'xf': (0.4 if k > 1 else 0), **({'soft': 6} if 'drift' in src else {})})
+        if words:
+            layers.append({'src': text(f't{k}', secs - delay - 0.8, '--style', 'quiet', '--pos', '70%', '--text', words), 'at': t0 + delay})
+    end = 15.0 - 12.6
+    clips.append({'src': card('card', end, '--kind', 'end', '--big', 'Now on the *App Store* and *Google Play.*', '--line', 'Free to download.', '--badge-h', '62', '--guide', GUIDE), 'secs': end, 'xf': 0.4})
+    build('SWM_A1_StyleTest_15s_9x16_60fps_v02.mp4', {'music': [{'src': TRACK, 'from': 0.0, 'secs': 15.0}], 'fade_in': 0.05, 'fade': 1.2, 'clips': clips, 'layers': layers})
 elif o.video == 'A1':
     # Campaign A style test (15 s, Jay Peak, docs/promo-launch/campaigns.md): a low pass behind Maya down a run, a
     # glide up beside the Flyer's chairs, the 3D phone with the crew on the map, a golden orbit, the end card.

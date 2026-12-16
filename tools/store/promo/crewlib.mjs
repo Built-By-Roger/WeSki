@@ -12,6 +12,7 @@ export const CREW = {
   maya: { id: 'p2bbbbbbbb', name: 'Maya', avatar: 'girl-ski', color: '#ff2d92' },
   sam: { id: 'p3cccccccc', name: 'Sam', avatar: 'boy-board', color: '#ff9f0a' },
   jo: { id: 'p4dddddddd', name: 'Jo', avatar: 'girl-board', color: '#34c759' },
+  ben: { id: 'p5eeeeeeee', name: 'Ben', avatar: 'boy-ski', color: '#af52de' },
 };
 
 const pairs = (a) => { const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; };
