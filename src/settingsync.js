@@ -1,12 +1,16 @@
 // Settings that follow the account (#488, owner 2026-12-15). Only light preferences: the rider look and display name,
-// language, units and the other on-screen settings, and the data-sharing choices. Saved ski days, tracks, positions,
+// language, units and the other on-screen settings, the data-sharing choices, and the start screen's filters (#544). Saved ski days, tracks, positions,
 // favourites, the breadcrumb switch (it starts location) and everything else stay on the phone. The server
 // (worker/stores.js `Accounts`) keeps one small record per account, cleaned with `cleanSettings` below, so it never holds a key or a value this list does not allow.
 // Newest wins: each record carries the time of its last change (`at`), on the phone (`prefs settingsAt`) and on the server.
 
+import { cleanStartFilters } from './filters.js';
+
 export const LANGS = ['en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'ja', 'ko', 'zh'];
 /** The stored record never exceeds this many bytes of JSON (the request body is limited a little above it). */
 export const SETTINGS_MAX_BYTES = 1500;
+/** The most of the start screen's region choices that follow the account, in bytes of JSON. */
+export const START_REGION_BYTES = 500;
 
 const bool = (v) => (typeof v === 'boolean' ? v : undefined);
 const oneOf = (list) => (v) => (list.includes(v) ? v : undefined);
@@ -45,6 +49,14 @@ export const SETTINGS = {
   contrib: stamp(null),
   contribW: stamp(false),
   contribAsked: stamp(null),
+  // the "Find your mountain" filters and order (src/filters.js); a long list of regions stays on the phone, so the
+  // record keeps within its size
+  startFilters: (v) => {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return undefined;
+    const f = cleanStartFilters(v);
+    if (JSON.stringify(f.region).length > START_REGION_BYTES) f.region = [];
+    return f;
+  },
 };
 export const SETTING_KEYS = Object.keys(SETTINGS);
 /** The opt-ins: a phone that has not passed the age check takes only "off" for these from the account. */
