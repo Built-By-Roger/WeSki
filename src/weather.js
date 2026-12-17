@@ -24,7 +24,10 @@ export function describeCode(c) {
  * summit/base is the raw Open-Meteo object (metric units: °C, cm snowfall, m/s wind, m depth).
  */
 export async function loadWeather(place, force = false, { allowStale = false } = {}) {
-  const key = 'weather2:' + place.id;
+  // keyed by the points asked for too: the map screen asks for its map's points, the Forecast tab for the forecast list's
+  // (a few metres apart). The server adds the second models and the snow estimate only for the listed points, so one
+  // shared copy let the map screen's answer hide them in the Forecast tab for 20 minutes.
+  const key = `weather2:${place.id}:${place.lat},${place.lon},${place.baseLat ?? place.lat},${place.baseLon ?? place.lon}`;
   const hit = prefs.get(key, null);
   if (hit && !force && Date.now() - hit.at < CACHE_MS) return { ...hit, cached: true };
   const url = `/api/weather?lat=${place.lat}&lon=${place.lon}&blat=${place.baseLat ?? place.lat}&blon=${place.baseLon ?? place.lon}`

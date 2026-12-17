@@ -156,4 +156,18 @@ describe('second models reach the engine in the app', () => {
     expect(saved.models.map((m) => m.id)).toEqual(['gfs']);
     expect(saved.snowpack.baseCm).toBe(40);
   });
+
+  // the map screen asks for its map's points (public/data/index.json, 5 decimals); the server answers those without models
+  // or the snow analysis, which it gives only for the forecast list's points. That answer must not stand in for the
+  // Forecast tab's (seen on the test site after #563: Park City's Forecast tab had neither for 20 minutes).
+  it("the map screen's saved weather is not reused by the Forecast tab", async () => {
+    serve({ source: 'nws', family: 'nws', ...main() });
+    const map = await loadWeather({ ...resort, lat: 44.53763, lon: -72.81421, baseLat: 44.51074, baseLon: -72.76738 });
+    expect(map.models).toBeUndefined();
+    serve({ source: 'nws', family: 'nws', ...main(), snowpack: { source: 'snodas', date: '2026-01-10', baseCm: 40, summitCm: 95, series: [] }, models: [stormy('gfs')] });
+    const tab = await loadWeather(forecastPoints(resort));
+    expect(tab.cached).toBeUndefined();
+    expect(tab.models.map((m) => m.id)).toEqual(['gfs']);
+    expect(tab.snowpack.baseCm).toBe(40);
+  });
 });
