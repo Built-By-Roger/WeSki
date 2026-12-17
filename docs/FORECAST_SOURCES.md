@@ -293,13 +293,18 @@ dry measured hour keeps only a code without precipitation, otherwise it becomes 
 | Switzerland | SLF IMIS (mountain stations: temperature, wind, depth; **never precipitation**, see below), then MeteoSwiss SwissMetNet | IMIS, else SwissMetNet | IMIS CC BY 4.0, "WSL Institute for Snow and Avalanche Research SLF". MeteoSwiss CC BY 4.0, "Source: MeteoSwiss" | IMIS 1, SMN 2 (30 min to 1 h) |
 | Canada | ECCC SWOB, ECCC's own (MSC) stations only | SWOB | ECCC Data Services End-use Licence, "Data Source: Environment and Climate Change Canada" | 1 (30 min) |
 | Japan | JMA AMeDAS: only the 3 newest blocks, so 7 to 9 hours; no gusts (JMA's is the day's highest) | AMeDAS | Public Data License 1.0, "Source: Japan Meteorological Agency website", plus an "edited" note (we correct temperatures) | 3 (10 min newest, 6 h older) |
-| France | Météo-France DPObs, 24 h per département (**off until the owner adds `METEOFRANCE_API_KEY`**) | none yet | Licence Ouverte Etalab 2.0, "Source : Météo-France" | 1 |
+| France | Météo-France Package Observations (DPPaquetObs), 24 h per département (**off until the owner adds `METEOFRANCE_API_KEY`**) | none yet | Licence Ouverte Etalab 2.0, "Source : Météo-France" | 1 |
 | Norway | MET Norway Frost (**off until the owner adds `FROST_CLIENT_ID`**) | Frost | NLOD 2.0 / CC BY 4.0, "Based on data from MET Norway" | 1 to 2 |
 | Elsewhere | none | GHCN-Daily where a station is near (about 21,000 worldwide) | as above | 1 (6 h) |
 
 **Two sign-ups wait for the owner.** Both adapters are built and tested on recorded answers.
-- `METEOFRANCE_API_KEY`: a free account on portail-api.meteofrance.fr, then the "DPObs" API.
+- `METEOFRANCE_API_KEY`: a free account on portail-api.meteofrance.fr; subscribe the application to the API
+  "Package Observations" (DonneesPubliquesPaquetObservation), not "Observations" (DPObs), then make the API key (make a
+  new one if the key is older than the subscription). Without that subscription the portal answers 403 and the source
+  stays empty.
 - `FROST_CLIENT_ID`: a free client ID from frost.met.no/auth/requestCredentials.html.
+  Frost's station list needs the ID too: until `tools/build_obs_stations.mjs` is rerun with it, the table
+  (`worker/obs-stations.js`) has no Norwegian station and Frost is never asked.
 
 Each goes into the Worker's secrets (Cloudflare dashboard → the Worker → Settings → Variables and secrets), never into
 chat or the repository. Without the secret the source is skipped, and its stations stay in the table.
