@@ -923,4 +923,5 @@ export default {
   1928: "Tout revient à l’apparence de départ : costume, chapeau, couleurs et le reste.",
   1929: "Sans masque",
   1930: "Ton look de rider, ton nom, la langue et les autres réglages te suivent avec ce compte sur tes autres appareils. Les journées de ski enregistrées restent sur chaque téléphone.",
+  2481: "Les 3 premières heures sont une prévision immédiate radar, puis la prévision du modèle.",
 };

@@ -8,6 +8,7 @@
 import NEXRAD from './nexrad.json';
 import SITES from './radarsites.json';
 import VIEW from './radar_coverage.json';
+import { alpsRegion } from './radar_alps.js';
 
 export const HALF_KM = 130;      // the picture reaches this far from the mountain in every direction
 export const SIZE = 260;         // pixels across: one per kilometre, the radar's own detail
@@ -91,7 +92,9 @@ export function coverage(place, view = VIEW) {
   const v = src === 'us' && place.id && view[place.id];
   if (v) return { tier: tierOf(v[2]), site: v[0], km: v[1], above: v[2], tilt: v[3], ridges: v[3] > 0.5 || !!v[4], src };
   let best = null;
-  for (const [site, lat, lon, elev] of SOURCES[src].sites) {
+  // the Swiss and Austrian mountains: MeteoSwiss's radars count too (their composite is the live picture there, #561)
+  const sites = src === 'eu' && alpsRegion(place) ? [...SOURCES.eu.sites, ...SITES.ch] : SOURCES[src].sites;
+  for (const [site, lat, lon, elev] of sites) {
     const d = km(place.lat, place.lon, lat, lon) * 1000;
     if (d > (SOURCES[src].reach ?? Infinity) * 1000) continue;
     const beam = elev + 30 + d * Math.sin(0.5 * D2R) + (d * d) / (2 * (4 / 3) * 6371000);

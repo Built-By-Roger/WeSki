@@ -1430,4 +1430,5 @@ export default {
   1928: "Everything goes back to the starting look: costume, hat, colors and all.",
   1929: "No goggles",
   1930: "Your rider look, name, language and other settings follow this account to your other devices. Saved ski days stay on each phone.",
+  2481: "The first 3 hours are a radar nowcast, then the model forecast.",
 };

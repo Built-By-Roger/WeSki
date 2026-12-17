@@ -5,6 +5,7 @@
 // sheetWeather() puts radarCard()'s HTML on the page; paintRadar() then draws into it and keeps it up to date.
 import { esc } from './safetext.js';
 import { t } from './i18n.js';
+import { alpsPick, dbzOfAlps, cropped } from './radar_alps.js';
 import { box, project, coverage, toGrid, rainSnowGrid, tilesFor, cellColour, describe, trend, outlook, dbzOf, dbzOfForecast, dbzOfCaModel, dbzOfJp, dbzOfDe, dbzOfEuModel, SIZE, HALF_KM, MIN_DBZ, SOURCES, onThirdHour } from './radar.js';
 
 const FRESH_MS = 2 * 60e3, REFRESH_MS = 10 * 60e3, FRAME_MS = 650, FAST_MS = 230, HOLD_MS = 1600;   // time per picture while playing: live radar, forecast, and the wait at the end
@@ -31,7 +32,7 @@ export function radarCard(place) {
     <p class="radar-now sub" id="radar-now"></p>
     <div class="radar-key">${key(1)}${key(0)}</div>
     <div class="radar-marks"><span><i class="rm-me"></i>${t('This mountain')}</span><span><i class="rm-dot"></i>${t('Other mountains')}</span></div>
-    <p class="radar-note">${hours ? t('Model forecast: timing and places are approximate.') : ''}${note ? ' ' + note : ''} <a href="/legal/credits#wx-radar" target="_blank" rel="noopener noreferrer">${t('Credits')}</a></p>
+    <p class="radar-note">${hours ? t('Model forecast: timing and places are approximate.') : ''}<span id="radar-tier">${note ? ' ' + esc(note) : ''}</span><span id="radar-alps"></span> <a href="/legal/credits#wx-radar" target="_blank" rel="noopener noreferrer">${t('Credits')}</a></p>
   </div>`;
 }
 
@@ -174,18 +175,21 @@ async function load(place, data) {
     if (!mine.ground) loadGround(mine, at);
     // live radar only where a radar sees the mountain (Alaska, with no forecast, always shows it): the newest picture
     // and those about 20 and 40 minutes before it
-    const past = cov.tier === 'poor' && SOURCES[src].hours ? [] : plan.live || [];
-    const next = plan.future || [];
+    let past = cov.tier === 'poor' && SOURCES[src].hours ? [] : plan.live || [];
+    let next = plan.future || [];
+    // the Swiss and Austrian mountains: MeteoSwiss's live radar and Austria's nowcast where they reach (#561, src/radar_alps.js)
+    let nowcast = false;
+    if (src === 'eu') ({ past, next, nowcast } = alpsPick(plan.alps, place, cov, past, next));
     // one fetch per picture, however many frames share it (snow or rain changes little in 40 minutes: the newest type
     // picture serves every live frame)
-    const got = new Map(), pic = (q) => {
+    const got = new Map(), pic = (q, f) => {
       if (!q) return null;
-      if (!got.has(q)) got.set(q, (plan.tiles ? tiled(`/api/radar/tile?src=${src}&${q}`, bx) : bitmap(`/api/radar/img?src=${src}&${at}&${q}`)).catch(() => null));
+      if (!got.has(q)) got.set(q, (f?.bb ? cropped(`/api/radar/img?src=${src}&${q}`, f.bb, bx, SIZE) : plan.tiles ? tiled(`/api/radar/tile?src=${src}&${q}`, bx) : bitmap(`/api/radar/img?src=${src}&${at}&${q}`)).catch(() => null));
       return got.get(q);
     };
     const [live, fut] = await Promise.all([
-      Promise.all(past.map(async (f) => [await pic(f.q), await pic(f.qt), await pic(f.qs)])),
-      Promise.all(next.map((f) => pic(f.q))),
+      Promise.all(past.map(async (f) => [await pic(f.q, f), await pic(f.qt), await pic(f.qs)])),
+      Promise.all(next.map((f) => pic(f.q, f))),
     ]);
     if (st !== mine) return;
     const keep = mine.picked ? timeAt(mine) : null;   // the time the slider is at now (it may have played on meanwhile)
@@ -199,22 +203,22 @@ async function load(place, data) {
         const [ref, type, snow] = live[k], now = k === past.length - 1;
         if (!ref && !snow) return null;
         if (src === 'ca') return frame(f.time, rainSnowGrid(ref, snow, SIZE), { now });
-        const cold = coldAt(f.time), grid = toGrid(ref, type, SIZE, cold, LIVE[src]);
+        const cold = coldAt(f.time), grid = toGrid(ref, type, SIZE, cold, f.bb ? dbzOfAlps : LIVE[src]);
         grid.cold = cold;
         return frame(f.time, grid, { now, bytemp: !f.qt });
       }),
       ...next.map((f, k) => {
         if (!fut[k]) return null;
-        const cold = coldAt(f.time), grid = toGrid(fut[k], null, SIZE, cold, FUT[src]);
+        const cold = coldAt(f.time), grid = toGrid(fut[k], null, SIZE, cold, f.bb ? dbzOfAlps : FUT[src]);
         grid.cold = cold;
-        return frame(f.time, grid, { future: true, soft: f.soft || false, bytemp: true });
+        return frame(f.time, grid, { future: true, soft: f.soft || false, bytemp: true, alps: !!f.bb });
       }),
     ].filter(Boolean);
     if (!frames.length) throw new Error('no pictures');
     // stay at the time the skier chose (or the nearest picture after it); otherwise show now
     let i = keep ? frames.findIndex((f) => Date.parse(f.time) >= keep) : -1;
     if (i < 0) i = Math.max(0, frames.findIndex((f) => f.now));
-    Object.assign(mine, { frames, i, loading: false, error: false, init: next.length ? plan.made || null : null, sig: sigOf(plan) });
+    Object.assign(mine, { frames, i, nowcast: nowcast && frames.some((f) => f.future && f.alps), loading: false, error: false, init: next.length ? plan.made || null : null, sig: sigOf(plan) });
   } catch {
     if (st !== mine) return;
     Object.assign(mine, { loading: false, error: true });
@@ -224,7 +228,7 @@ async function load(place, data) {
 }
 
 /** What a /api/radar answer is made of: a refresh redraws only when the live pictures or the model run changed. */
-const sigOf = (a) => `${(a?.live || []).at(-1)?.time || ''}|${a?.made || ''}|${(a?.future || []).at(-1)?.q || ''}`;
+const sigOf = (a) => `${(a?.live || []).at(-1)?.time || ''}|${a?.made || ''}|${(a?.future || []).at(-1)?.q || ''}|${a?.alps?.sig || ''}`;
 
 /**
  * Keep an open card up to date: every 10 minutes, and on coming back to the page, ask which pictures there are and
@@ -325,6 +329,9 @@ function draw() {
   if (time) { time.textContent = f ? `${f.future ? t('Forecast') : f.now ? t('Now') : t('Radar')} · ${ctx.clock(new Date(Math.round(timeAt(st) / 300e3) * 300e3).toISOString())}` : ''; time.classList.toggle('future', !!f?.future); }
   slider();
   const put = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
+  // the Alps (#561): the nowcast's hours are said; with no live picture at all the card says forecast only, as before
+  put(document.getElementById('radar-alps'), st.nowcast ? ' ' + t('The first 3 hours are a radar nowcast, then the model forecast.') : '');
+  if (st.cov?.src === 'eu' && st.frames.length && !st.frames.some((x) => !x.future)) put(document.getElementById('radar-tier'), ' ' + t('Forecast only: no weather radar sees this mountain well.'));
   put(document.getElementById('radar-made'), st.init && st.frames.some((x) => x.future) ? t(['ca', 'eu'].includes(st.cov?.src) ? 'Forecast made {0}' : 'Forecast made {0} · updated hourly', ctx.clock(st.init)) : '');
   const next = st.frames.length ? nextSentence() : '', live = st.frames.length ? nowSentence() : '';
   put(say, st.frames.length ? next || live : st.loading ? t('Loading the radar…') : t('The radar picture is not available right now.'));

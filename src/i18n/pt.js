@@ -923,4 +923,5 @@ export default {
   1928: "Tudo volta ao visual inicial: fantasia, chapéu, cores e o resto.",
   1929: "Sem óculos",
   1930: "O seu visual de rider, o nome, o idioma e as outras definições acompanham esta conta nos seus outros dispositivos. Os dias de ski guardados ficam em cada telefone.",
+  2481: "As 3 primeiras horas são uma previsão imediata por radar; depois, a previsão do modelo.",
 };

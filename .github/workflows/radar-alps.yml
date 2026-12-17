@@ -1,0 +1,57 @@
+# Radar pictures for the Swiss and Austrian mountains (issue #561, docs/RADAR.md "Live radar and nowcast in the Alps"):
+# MeteoSwiss's radar composite (every 5 minutes) and GeoSphere Austria's INCA nowcast (every 15 minutes, 3 hours ahead),
+# both CC BY 4.0, cut into one small picture per time (about 5 KB each) and kept in R2 for the Worker. Each run fetches
+# only what R2 does not have yet (about 2 MeteoSwiss files of 32 KB and, every 15 minutes, one 0.8 MB nowcast file:
+# about 10 of GeoSphere's 240 calls an hour for each copy) and deletes what is older than 3 hours.
+#
+# Where it uploads: the test site's copy (preview/radar/alps/) always; the live copy (radar/alps/) only when the owner
+# sets the repository variable RADAR_ALPS to "live" (Settings > Secrets and variables > Actions > Variables). Needs
+# CLOUDFLARE_API_TOKEN (production environment, so only main can run it) and CLOUDFLARE_ACCOUNT_ID.
+name: Radar Alps
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: radar-alps
+  cancel-in-progress: false
+
+jobs:
+  pictures:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production   # its secrets are only given to runs on main and on v* tags (#324)
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install the HDF5 reader
+        run: python -m pip install --quiet h5py==3.16.0 numpy==2.5.5 pillow==13.0.0
+      - name: Make the new pictures and upload them
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TARGET: ${{ vars.RADAR_ALPS }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN under Settings > Environments > production, and CLOUDFLARE_ACCOUNT_ID under Settings > Secrets and variables > Actions"
+            exit 1
+          fi
+          for where in preview live; do
+            if [ "$where" = "live" ] && [ "$TARGET" != "live" ]; then continue; fi
+            out="$RUNNER_TEMP/alps-$where"
+            node tools/radar_jobs/upload.mjs have "$RUNNER_TEMP/have-$where.json" --$where
+            python -I tools/radar_jobs/alps.py --out "$out" --have "$RUNNER_TEMP/have-$where.json"
+            node tools/radar_jobs/upload.mjs "$out" --$where | tee -a "$GITHUB_STEP_SUMMARY"
+            rm -rf "$out"
+          done

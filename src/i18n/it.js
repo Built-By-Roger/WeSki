@@ -923,4 +923,5 @@ export default {
   1928: "Tutto torna all’aspetto iniziale: costume, cappello, colori e tutto il resto.",
   1929: "Senza maschera",
   1930: "Il tuo look da rider, il nome, la lingua e le altre impostazioni ti seguono con questo account sugli altri dispositivi. Le giornate di sci salvate restano su ogni telefono.",
+  2481: "Le prime 3 ore sono una previsione a brevissimo termine dal radar, poi la previsione del modello.",
 };
