@@ -4,6 +4,7 @@ import { applyModels } from './models.js';
 import { SCORING_VERSION } from './version.js';
 import { addRanges, mergeEnsemble, firstDateOf } from './ensemble.js';
 import { snowpackByDate } from './snowpack.js';
+import { snowmakingHoursByDate } from './snowmaking.js';
 
 export { SCORING_VERSION } from './version.js';
 export { roundHalfUp, ASSUMED_HOURS, DAY_WEIGHTS, WINDOW_HOURS, MIN_HOURS_WITH_DATA, detailLevel, DETAIL_MAX_DAYS_AHEAD } from './day.js';
@@ -63,6 +64,7 @@ function scoreCore(resort, weather, opts) {
   const today = opts.today ?? dates[0];
   const closures = opts.closures ?? {};
   const source = sourceInputs(resort, weather, opts);
+  const snowmaking = snowmakingHoursByDate(weather, dates);
   const days = dates.map((date) =>
     scoreDay({
       date,
@@ -77,6 +79,7 @@ function scoreCore(resort, weather, opts) {
       groomed: rows.some((r) => r.date === date && groomedAt.has(r.time)),
       history,
       snowpack: packs.get(date) ?? null,
+      snowmakingHours: snowmaking.get(date) ?? 0,
       ...source,
     }));
   const inputs = { ...source, historyHours: history.hours, observedHours: history.observed };

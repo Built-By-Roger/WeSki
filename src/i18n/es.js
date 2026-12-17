@@ -526,6 +526,7 @@ export default {
   2554: "Base escasa: {0}",
   2603: "Capa de nieve fina, unos {0} en la base: espera poco terreno abierto. No cuenta en la puntuación, para comparar con justicia las montañas sin medición de espesor.",
   2604: "estimación del modelo meteorológico",
+  2605: "Tiempo para innivación por la noche: frío y seco lo bastante para los cañones de nieve durante unas {0} horas. Si esta estación fabrica nieve, las pistas pisadas pueden tener nieve artificial nueva.",
   1402: 'Guardar en mi lista',
   1450: 'Fechas de temporada desconocidas. Esta puntuación supone que los remontes funcionan.',
   1451: 'Se desconocen las fechas de temporada de algunas montañas: sus puntuaciones suponen que los remontes funcionan.',
