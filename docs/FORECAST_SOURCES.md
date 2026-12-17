@@ -246,7 +246,7 @@ stored by us. The code is in `worker/obs/`, one file per source. The shared shap
 **Station choice.** This is done offline, not on every call. `tools/build_obs_stations.mjs` asks each source for its
 station list. For the summit and the base of every catalog resort, it keeps the best station inside that source's window
 (distance plus 1 km per 50 m of height gap, as in `worker/observations.js`), one for hourly values and one for snow depth.
-It writes the result to `worker/obs-stations.js` (482 KB, 157 KB gzipped; 2,661 of 4,501 resorts have at least one
+It writes the result to `worker/obs-stations.js` (526 KB; 2,664 of 4,501 resorts have at least one
 station). Rerun it after the catalog changes, and now and then:
 
     NODE_USE_ENV_PROXY=1 node --import ./tools/dev/json-loader.mjs tools/build_obs_stations.mjs [--only snotel,imis]
@@ -263,6 +263,12 @@ The `--import` lets Node load the Worker's modules the way Vite does. `NODE_USE_
   the base is never used for depth, even when it is the nearest: a valley station's 0 cm says nothing of the slopes.
   When no station qualifies, no measured depth is shown. The depth is never adjusted for the height difference (that
   would be an invented number). An analysis labelled as one (SNOWGRID) stays allowed. Hourly history is not affected.
+- **Among the stations above the base, one at or above mid-mountain first** (halfway between base and summit; the
+  controller's call for the owner, 2026-12-17). The station table has a third depth list per resort, `m`: per source the
+  best station at or above mid-mountain inside that source's own distance and height window (821 resorts have one).
+  Only when none answers is the best station above the base used. Example: Verbier (base 820 m at Le Châble, summit
+  3,299 m, mid 2,060 m) asks IMIS Combatzeline (2,203 m, 8.9 km) first, then SwissMetNet Montagnier (839 m); Sion
+  (482 m) never. The card shows the chosen station's name, distance and height; the number is never adjusted.
 - A budget of 34 subrequests per call caps the outside sources (`HISTORY_BUDGET`, `worker/obs/index.js`). See
   "Subrequests per call" below.
 
