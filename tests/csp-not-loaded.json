@@ -16,7 +16,6 @@
     "https://mesonet.agron.iastate.edu": "US radar and forecast radar (worker/radar.js)",
     "https://opengeo.ncep.noaa.gov": "US radar (worker/radar.js)",
     "https://www.jma.go.jp": "Japanese radar (worker/radar.js)",
-    "https://public-api.meteofrance.fr": "Météo-France's PIAF radar nowcast for the radar card (worker/radar_mf.js)",
     "https://data.geo.admin.ch": "Swiss weather (worker/meteoswiss.js)",
     "https://mtnpowder.com": "lift and trail status feeds (worker/resort-status.js)",
     "https://s3.amazonaws.com": "terrain heights and radar files (worker/elevation.js, worker/radar.js)",
@@ -24,7 +23,7 @@
     "https://www.ncei.noaa.gov": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
     "https://measurement-api.slf.ch": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
     "https://dataset.api.hub.geosphere.at": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
-    "https://public-api.meteofrance.fr": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
+    "https://public-api.meteofrance.fr": "Météo-France's PIAF radar nowcast for the radar card (worker/radar_mf.js), and measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
     "https://www.data.gouv.fr": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
     "https://wcc.sc.egov.usda.gov": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only."
   },
