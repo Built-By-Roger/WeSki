@@ -1,0 +1,31 @@
+{
+ "source": "Kawaba Ski Resort official course table (kawaba.co.jp/snow/gelande/, 12 courses A to L with level, length and gradient). Japanese scheme: beginner green, intermediate red, advanced black.",
+ "fetched": "2026-12-17",
+ "runs": {
+  "クリスタルコース": 0,
+  "シャミンダウンヒル": 2,
+  "シャミンビギナー": 0,
+  "ファーストステップゲレンデ": 0,
+  "桜川コース": 0,
+  "無名峰ダウンヒル": 3,
+  "無名峰トライアル": 3,
+  "白鳥スカイライン": 2,
+  "白鳥ダウンヒル": 2,
+  "西峰ダウンヒル": 3,
+  "高手スカイライン": 3,
+  "高手ダウンヒル": 2
+ },
+ "scheme": "colour",
+ "map_names": {
+  "Shamin downhill": "シャミンダウンヒル",
+  "Takate skyline": "高手スカイライン",
+  "Sakuragawa course": "桜川コース",
+  "Mumeihou trial": "無名峰トライアル",
+  "Mumeihou downhill": "無名峰ダウンヒル",
+  "Shiratori downhill": "白鳥ダウンヒル",
+  "Crystal course": "クリスタルコース",
+  "Nishimine downhill": "西峰ダウンヒル",
+  "Takate downhill": "高手ダウンヒル"
+ },
+ "notes": "Our map carries the names in Latin letters; each was paired by hand with the resort's Japanese name (高手 Takate, 白鳥 Shiratori, 無名峰 Mumeihou, 西峰 Nishimine, 桜川 Sakuragawa)."
+}

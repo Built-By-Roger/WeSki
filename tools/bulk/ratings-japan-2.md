@@ -40,9 +40,24 @@ Method notes:
 | mount-racey | skimap 41257 (2025) | no change; only 2 runs named on our map |
 
 Held, with the reason:
-- adatara-kogen: the only skimap map is a summer hiking map; no winter source found.
-- tengendai-kogen: map has no difficulty colours, only photos and route lines.
+- tengendai-kogen: map has no difficulty colours, only photos and route lines. The resort's own page (winter.tengendai.jp, ゲレンデ) describes its four slopes without a level per course; only スラロームバーン is called intermediate to advanced (our map: red). Too little to count as checked.
 - aizukogen-nango, echo-valley-nagano-prefecture, geihoku-kokusai, hachimantai-shimokura, iwate-kogen-snow-park, koide, okunakayamakogen, shirakabako-royal-hill, wakasa-hyonosen-wakasa-hyonosen-suki-ba, yuzawa-kogen: the built map has no named runs, so a list cannot be matched by name.
-- sanlaiva, shiga-kogen-nishidateyama, okutadami-maruyama, sugadaira-kogen-davos-hill, minenohara-kogen, naspa-garden-nasupa-suki-gaden, tambara-park: no skimap area found under these names (not searched by a resort website, left for a later pass).
+- okutadami-maruyama: the resort's website (okutadami.co.jp/ski/) answered "service unavailable" on 2026-12-17 and no other source with levels was found; our map has only Course A, C and D.
+- sugadaira-kogen-davos-hill: our map has one named run (ダボスイーストコース); no course list with levels found.
+- minenohara-kogen, naspa-garden-nasupa-suki-gaden, tambara-park: the built map has no named runs, so a list cannot be matched by name.
 - iizuna-higashi-kogen, palcall-tsumagoi-hotel: skimap has Iizuna Kogen / Palcall Tsumagoi, but it is not certain they are the same ski area; not matched.
 - madarao-kogen-mountain, hakuba-happo-one, aomori-spring, marunuma-kogen, kandatsu, myoko-suginohara, sapporo-teine and all later "checked" rows: the live R2 push was refused by the permission check in this session, so these maps are NOT live yet; the owner or a later session must run `node tools/maps_r2.mjs push <ids>`.
+
+## Second pass from the resorts' own websites (2026-12-17, branch `claude/ratings-japan-finish`)
+
+The held mountains were tried again from each resort's own website (typed course lists).
+
+| Mountain | Source | Result |
+| --- | --- | --- |
+| sanlaiva | resort course guide (sanlaiva.com/gerende, 7 courses) | 2 harder (Champion Course, Family Course green to red: listed intermediate and beginner, harder taken); Dynamic course and Panorama course are listed as closed with no level and keep the map's rating. Our Latin names paired by hand with the Japanese ones |
+| adatara-kogen | resort course table (adatara-resort.com/ski/guide/, 5 courses) | 3 harder (アンドロメダ green to red; ジェミニ green to red: listed beginner to intermediate; アルタイル green to black: listed beginner to advanced, a mogul zone at the top, so the whole run takes the harder level); ペガサス stays green; 赤植大回転コース not on the list; ベガ (black) is not on our map |
+| shiga-kogen-nishidateyama | Shiga Kogen lift association course data (the navigator on shigakogen-ski.or.jp, 7 courses with level) | no change in ratings; Nishitateyama Gelende (red on our map) lies on the association's green 西館山高天ヶ原側ゲレンデ: read easier, kept red |
+
+Waiting for the owner's approval to go live (on the preview, R2 `preview/data/<id>/`, not pushed live): sanlaiva, adatara-kogen, shiga-kogen-nishidateyama.
+
+Tests: `npx vitest run tests/resorts.test.js tests/connections.test.js tests/cards.test.js` passed with these maps on disk.

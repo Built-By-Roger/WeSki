@@ -1,0 +1,23 @@
+{
+ "source": "Osorakan Snow Park official course page (osorakan.co.jp/winter/course/, level per course under each lift). Japanese scheme: beginner green, intermediate red, advanced black.",
+ "fetched": "2026-12-17",
+ "runs": {
+  "エコロジーコース": 0,
+  "ヒエ畑第1コース": 2,
+  "ヒエ畑第2コース": 3,
+  "ブナ坂第1コース": 2,
+  "ブナ坂第2コース": 3,
+  "二軒小屋コース": 0,
+  "古屋敷コース": 0,
+  "堀割コース": 2,
+  "夏焼コース": 3,
+  "林間コース": 2,
+  "牛小屋コース": 0,
+  "砥石郷コース": 3,
+  "立山尾根コース": 3,
+  "立山平コース": 2,
+  "立山谷コース": 3
+ },
+ "scheme": "colour",
+ "notes": "ブナ坂第1コース and ヒエ畑第1コース are listed for beginners and intermediates: the harder level is taken. 連絡道 is not on the list."
+}
