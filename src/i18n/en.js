@@ -1030,6 +1030,8 @@ export default {
   2552: "Thin snow cover, about {0} at the base: expect limited terrain and thin spots.",
   2553: "No new snow in {0} days",
   2554: "Thin base: {0}",
+  2603: "Thin snow cover, about {0} at the base: expect limited terrain. Not counted in the score, so mountains without a depth reading compare fairly.",
+  2604: "weather model estimate",
   1402: 'Keep on my list',
   1450: 'Season dates unknown. This score assumes the lifts are running.',
   1451: 'Season dates are unknown for some mountains: their scores assume the lifts are running.',

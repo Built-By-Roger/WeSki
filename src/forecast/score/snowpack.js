@@ -1,5 +1,6 @@
 // Score 2.0 (docs/FORECAST_SCORING.md, "Snow on the ground (2.0.0)"): how old the snow is and how much lies at the base,
-// from measured or analysed snow depth only. Without either, nothing here changes a score.
+// from measured or analysed snow depth; 2.1 ("Snow age for every mountain (2.1.0)") dates the snow for every mountain from
+// the GFS model's own past snowfall, which the local data corrects. Without any of them, nothing here changes a score.
 import { curve } from './components.js';
 
 /** A day with this much snowfall (cm, the larger of the two sites) resets the snow age. */
@@ -17,11 +18,25 @@ export const THIN_SHARE = curve([[15, 1], [50, 0]]);
  */
 export const THIN_MAX = { resort: 16, station: 11, analysis: 7 };
 /**
+ * 2.1.0 (Comparable everywhere): the thin cover no longer changes any score, because a worldwide estimate of the base that
+ * is fair to every mountain does not exist (the model's own depth read 1 to 3 cm at Mammoth and Palisades against 91 and
+ * 51 cm reported). A known base of this depth (cm) or less is shown as the day note `NT_THIN_BASE` instead.
+ */
+export const THIN_IN_SCORE = false;
+export const THIN_NOTE_CM = 30;
+/**
  * The analysis' series dates snowfalls only where it holds a real snowpack: below this depth (cm, the deeper of its two
  * cells on its newest day) its day-to-day changes are within its noise and a resort skis on machine-made snow it cannot
  * age, so the series then gives no age (Stowe, 2026-12-16: 0 cm in the analysis while a station measured 15 cm).
  */
 export const ANALYSIS_AGE_MIN_CM = 10;
+/**
+ * A model snowfall day (2.1.0): this much (cm) at a site on the date, or over the date and the day before. A 25 km model
+ * spreads mountain snow thin over several days, so one day alone missed real snowfalls (Deer Valley, 2026-12-17).
+ */
+export const MODEL_SNOW_CM = 5;
+/** Of a two-day snowfall, at least this much (cm) must fall on the date itself, so the dry day after a snowfall is not one. */
+export const MODEL_SNOW_DATE_CM = 1;
 /** The resort's new-snow windows (field, days back the window reaches on the report's date). */
 const RESORT_WINDOWS = [['new48hCm', 1], ['new72hCm', 2], ['new7dCm', 6]];
 /** Settled base gained per cm of forecast snowfall at the base, for later days. */
@@ -68,6 +83,40 @@ function readResort(r) {
   return out.baseCm != null || RESORT_WINDOWS.some(([k]) => out[k] != null) || out.new24hCm != null ? out : null;
 }
 
+/** The GFS model's past snowfall (`modelSnow`, 2.1.0) as `[{ date, summitCm, baseCm }]` oldest first, or null. */
+export function readModelSnow(m) {
+  if (!m || typeof m !== 'object' || !Array.isArray(m.days)) return null;
+  const cm = (x) => (Number.isFinite(x) && x >= 0 ? x : null);
+  const days = m.days.filter((d) => d && isDate(d.date)).map((d) => ({ date: d.date, summitCm: cm(d.summitCm), baseCm: cm(d.baseCm) }))
+    .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  return days.length ? days : null;
+}
+
+/** The model's snowfall days up to `today`: 5 cm at a site on the date, or over it and the day before (1 cm on the date). */
+function modelSnowDays(days, today) {
+  const out = [];
+  days.forEach((d, i) => {
+    if (d.date > today) return;
+    const prev = i > 0 && daysFrom(days[i - 1].date, d.date) === 1 ? days[i - 1] : null;
+    // two days together count only when the snow went on into this date (1 cm or more of it on the date)
+    const counts = (k) => (d[k] ?? 0) >= MODEL_SNOW_CM || ((d[k] ?? 0) >= MODEL_SNOW_DATE_CM && (d[k] ?? 0) + (prev?.[k] ?? 0) >= MODEL_SNOW_CM);
+    if (counts('summitCm') || counts('baseCm')) out.push(d.date);
+  });
+  return out;
+}
+
+/** Dates the resort's report says had under 5 cm (its 24 h, 48 h, 72 h or 7 day window): the model's days there are dropped. */
+function resortDryDates(resort) {
+  const out = new Set();
+  if (!resort) return out;
+  const windows = [['new24hCm', 0], ...RESORT_WINDOWS];
+  for (const [k, back] of windows) {
+    if (resort[k] == null || resort[k] >= SNOWFALL_DAY_CM) continue;
+    for (let n = 0; n <= back; n++) out.add(new Date(dayMs(resort.date) - n * 864e5).toISOString().slice(0, 10));
+  }
+  return out;
+}
+
 /** Snowfall (cm) per local date and site from hourly blocks, the history first, then the forecast. */
 function snowByDate(history, weather, firstTime) {
   const out = new Map();
@@ -92,13 +141,15 @@ function snowByDate(history, weather, firstTime) {
 
 /**
  * What the day's surface knows about the snow on the ground, per date: `{ age, ageExact, depthCm, depthSource, ageShift,
- * thinShift }`, or null for every date when no measured depth and no analysis is given (the score stays 1.10.0).
+ * thinShift, ageSource }`; an empty map when no measured depth, no analysis, no resort report and no model snowfall is
+ * given (the score stays 1.10.0).
  */
-export function snowpackByDate({ weather, history, snowpack, snowDepth, resortSnow, today, dates }) {
+export function snowpackByDate({ weather, history, snowpack, snowDepth, resortSnow, modelSnow, today, dates }) {
   const analysis = readAnalysis(snowpack);
   const measured = readDepth(snowDepth);
   const resort = readResort(resortSnow);
-  if (!analysis && !measured && !resort) return new Map();
+  const model = readModelSnow(modelSnow);
+  if (!analysis && !measured && !resort && !model) return new Map();
   const firstTime = (weather?.summit?.hourly?.time ?? weather?.base?.hourly?.time)?.[0];
   const snow = snowByDate(history, weather, firstTime);
 
@@ -113,8 +164,12 @@ export function snowpackByDate({ weather, history, snowpack, snowDepth, resortSn
   }
   if (measured && measured.change24h >= DEPTH_RISE_CM && daysFrom(measured.date, today) <= 1) snowDays.add(measured.date);
   if (resort && resort.new24hCm >= SNOWFALL_DAY_CM) snowDays.add(resort.date);
+  // the model's snowfall days (2.1.0); then the resort's own report replaces every estimate inside its windows: a date it
+  // says had under 5 cm is no snowfall day, whichever estimate (history hours, analysis, station, model) said so
+  if (model) for (const d of modelSnowDays(model, today)) snowDays.add(d);
+  for (const d of resortDryDates(resort)) if (!(resort.new24hCm >= SNOWFALL_DAY_CM && d === resort.date)) snowDays.delete(d);
   // with no snowfall day found, the age is at least the days the data covers (the resort's 7 days without 5 cm included)
-  const earliest = [...snow.keys(), ...series.map((p) => p.date)].filter((d) => d <= today).sort()[0] ?? today;
+  const earliest = [...snow.keys(), ...series.map((p) => p.date), ...(model ?? []).map((p) => p.date)].filter((d) => d <= today).sort()[0] ?? today;
   // (only from a report of today or yesterday: the hours since it are in the history, so a snowfall since would be seen)
   const dryWeek = resort?.new7dCm != null && resort.new7dCm < SNOWFALL_DAY_CM && daysFrom(resort.date, today) >= 0 && daysFrom(resort.date, today) <= 1;
   const covered = Math.max(daysFrom(earliest, today), dryWeek ? 7 + daysFrom(resort.date, today) : 0);
@@ -130,6 +185,8 @@ export function snowpackByDate({ weather, history, snowpack, snowDepth, resortSn
   else if (analysis && Number.isFinite(analysis.baseCm) && fresh(analysis.date)) [depthCm, depthSource] = [analysis.baseCm, 'analysis'];
   else if (measured && fresh(measured.date)) [depthCm, depthSource] = [measured.cm, 'analysis'];
 
+  // the screens mark the age as a model estimate when nothing but the model's snowfall was given
+  const ageSource = analysis || measured || resort ? 'data' : 'model';
   const out = new Map();
   let lastSnow = [...snowDays].filter((d) => d <= today).sort().at(-1) ?? null;
   let addedCm = 0;
@@ -140,8 +197,8 @@ export function snowpackByDate({ weather, history, snowpack, snowDepth, resortSn
     const age = Math.min(lastSnow ? daysFrom(lastSnow, date) : covered + daysFrom(today, date), capAt(date));
     const depth = depthCm == null ? null : depthCm + SETTLED_SHARE * addedCm;
     const ageShift = AGE_SHIFT(age);
-    const thinShift = depth == null ? 0 : THIN_MAX[depthSource] * THIN_SHARE(depth);
-    out.set(date, { age, ageExact: !!lastSnow, depthCm: depth, depthSource, ageShift, thinShift });
+    const thinShift = depth == null || !THIN_IN_SCORE ? 0 : THIN_MAX[depthSource] * THIN_SHARE(depth);
+    out.set(date, { age, ageExact: !!lastSnow, ageSource, depthCm: depth, depthSource, ageShift, thinShift });
     // snow forecast for this day builds the base for the days after it (settled to SETTLED_SHARE)
     if (day) addedCm += day.base || day.upper;
   }

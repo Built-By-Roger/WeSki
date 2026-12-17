@@ -11,7 +11,7 @@
 // site's (LAPSE). Rain or snow is decided at the site as for the NWS (docs/FORECAST_SCORING.md, "Weather inputs"):
 // snow at 0 °C or colder, rain above 2 °C, the model's own snow part in between; snow is 1 cm per mm of water.
 
-import { LAPSE, codeFrom, windChill } from '../weather-util.js';
+import { LAPSE, codeFrom, hourLabel, windChill } from '../weather-util.js';
 
 export const SHARDS = 64;
 const HOUR = 3600e3;
@@ -48,14 +48,25 @@ export async function r2Text(env, key, ttl) {
   const now = Date.now();
   const hit = memory.get(key);
   if (hit && now - hit.at < ttl * 1000) return hit.text;
-  const obj = await env.MAPS?.get(key);
-  if (!obj) return null;
-  const text = key.endsWith('.gz') ? await gunzipText(obj.body) : await obj.text();
-  memory.delete(key);
-  memory.set(key, { at: now, text });
-  while (memory.size > MEMORY_MAX) memory.delete(memory.keys().next().value);
-  return text;
+  // two readers of the same object in one call (the second models and the model snowfall) share one R2 read
+  if (reading.has(key)) return reading.get(key);
+  const p = (async () => {
+    const obj = await env.MAPS?.get(key);
+    if (!obj) return null;
+    const text = key.endsWith('.gz') ? await gunzipText(obj.body) : await obj.text();
+    memory.delete(key);
+    memory.set(key, { at: now, text });
+    while (memory.size > MEMORY_MAX) memory.delete(memory.keys().next().value);
+    return text;
+  })();
+  reading.set(key, p);
+  try {
+    return await p;
+  } finally {
+    reading.delete(key);
+  }
 }
+const reading = new Map();
 /** For tests: forget the objects kept in memory. */
 export const forgetModels = () => memory.clear();
 
@@ -74,7 +85,42 @@ export async function readModel(env, model, id, now = Date.now(), read = r2Text)
   const shard = JSON.parse(text);
   const pair = shard.resorts?.[id];
   if (!pair) return null;
-  return { model, family: shard.family, label: shard.label, km: shard.km, run: shard.run, runMs, steps: shard.steps, summit: shard.cells[pair[0]], base: shard.cells[pair[1]] };
+  const snow = shard.snow?.[id];
+  return {
+    model, family: shard.family, label: shard.label, km: shard.km, run: shard.run, runMs, steps: shard.steps, summit: shard.cells[pair[0]], base: shard.cells[pair[1]],
+    ...(Array.isArray(snow) && typeof shard.snowStart === 'string' ? { snow: { start: Date.parse(shard.snowStart.replace(/Z$/, ':00Z')), step: shard.snowStep ?? 6, summit: snow[0], base: snow[1] } } : {}),
+  };
+}
+
+/**
+ * The `modelSnow` field of `/api/weather` (score 2.1.0, issue #582): GFS's snowfall of the last 14 days at the resort's
+ * summit and base, `{ source: 'gfs', label, km, run, days: [{ date, summitCm, baseCm }] }`, local dates oldest first.
+ * Each 6-hour block goes on the local date of its middle hour; a date is null at a site when one of its blocks is unknown
+ * (a run missing from the archive). Null when R2 has no recent GFS run with snow for the resort. Reads the same shard as
+ * the second models, so it costs no extra read.
+ */
+export async function modelSnowFor(env, id, tz, now = Date.now(), read = r2Text) {
+  try {
+    const m = await readModel(env, 'gfs', id, now, read);
+    const snow = m?.snow;
+    if (!snow || !Number.isFinite(snow.start) || !(snow.step > 0) || !Array.isArray(snow.summit) || !Array.isArray(snow.base)) return null;
+    const byDate = new Map();
+    const n = Math.max(snow.summit.length, snow.base.length);
+    for (let i = 0; i < n; i++) {
+      const date = hourLabel(snow.start + (i + 0.5) * snow.step * HOUR, tz).slice(0, 10);
+      const d = byDate.get(date) ?? { date, summitCm: 0, baseCm: 0 };
+      for (const [k, arr] of [['summitCm', snow.summit], ['baseCm', snow.base]]) {
+        const v = arr[i];
+        d[k] = d[k] == null || !Number.isFinite(v) || v < 0 ? null : d[k] + v / 10;
+      }
+      byDate.set(date, d);
+    }
+    const days = [...byDate.values()].map((d) => ({ date: d.date, summitCm: round(d.summitCm, 1), baseCm: round(d.baseCm, 1) }));
+    return days.length ? { source: 'gfs', label: m.label, km: m.km, run: m.run, days } : null;
+  } catch (e) {
+    console.error('model snow read failed', { id, message: e.message });
+    return null;
+  }
 }
 
 const val = (a, k, scale) => (a?.[k] == null ? null : a[k] / scale);

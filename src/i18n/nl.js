@@ -524,6 +524,8 @@ export default {
   2552: "Dunne sneeuwlaag, ongeveer {0} bij het dal: weinig open terrein en dunne plekken.",
   2553: "{0} dagen geen verse sneeuw",
   2554: "Dunne basis: {0}",
+  2603: "Dun sneeuwdek, ongeveer {0} bij het dalstation: verwacht weinig open terrein. Telt niet mee in de score, zodat bergen zonder sneeuwhoogtemeting eerlijk vergelijkbaar blijven.",
+  2604: "schatting van het weermodel",
   1402: 'Bewaren in mijn lijst',
   1450: 'Seizoensdata onbekend. Deze score gaat ervan uit dat de liften draaien.',
   1451: 'Voor sommige bergen zijn de seizoensdata onbekend: hun scores gaan ervan uit dat de liften draaien.',

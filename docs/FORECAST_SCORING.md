@@ -1,6 +1,6 @@
-# Forecast scoring engine (version 2.0.0)
+# Forecast scoring engine (version 2.1.0)
 
-Issue #2, part of #1. Version 1.3.0 is issue #5 (snow history, confidence, detail levels); the server side is in `docs/FORECAST_HISTORY.md`. Version 1.4.0 is issue #9 (the upper-hold cap, see Calibration round 1). Version 1.5.0 is issue #8 (weather alerts as day notes; no ensemble source was feasible, see `docs/FORECAST_SOURCES.md`). Version 1.6.0 is issue #12 (a new explanation code, `EX_RAIN_AT_BASE_DRY`, found in the acceptance test). Version 1.7.0 is issue #51 (a `NT_VERY_COLD` day note; no weight or curve changed). Version 1.8.0 is issue #57 (ranges for days 6 to 8 from MeteoSwiss ensembles for Swiss resorts: new day fields `range` and a real `uncertainty`, see Ranges; no weight or curve changed). Version 1.9.0 is issue #551 (fixes from the accuracy check: hours of today that the source does not cover are taken from the recorded history instead of being invented, and the server-side input fixes in "Weather inputs (1.9.0)"; no weight or curve changed). Version 1.10.0 is issue #555 (second forecast models: independent models that agree on a day can lift its confidence, models that disagree lower it, see Second models; measured history from outside sources; no weight or curve changed). Version 2.0.0 is issue #564 (Score 2.0: the snow surface knows how old the snow is and how thin the base is, from measured or analysed snow on the ground only; it can only lower a day, by at most 15 points, and changes nothing where no such data exists, see Snow on the ground). Rules settled in #15. The engine is a pure ES module in `src/forecast/score/`: no network, no DOM, no clock. It turns the summit and base weather objects from `loadWeather()` into hourly and daily ski scores. This page is the contract for phase 2 (the calendar and day view). Change the shape here first, bump `SCORING_VERSION`, then change the code.
+Issue #2, part of #1. Version 1.3.0 is issue #5 (snow history, confidence, detail levels); the server side is in `docs/FORECAST_HISTORY.md`. Version 1.4.0 is issue #9 (the upper-hold cap, see Calibration round 1). Version 1.5.0 is issue #8 (weather alerts as day notes; no ensemble source was feasible, see `docs/FORECAST_SOURCES.md`). Version 1.6.0 is issue #12 (a new explanation code, `EX_RAIN_AT_BASE_DRY`, found in the acceptance test). Version 1.7.0 is issue #51 (a `NT_VERY_COLD` day note; no weight or curve changed). Version 1.8.0 is issue #57 (ranges for days 6 to 8 from MeteoSwiss ensembles for Swiss resorts: new day fields `range` and a real `uncertainty`, see Ranges; no weight or curve changed). Version 1.9.0 is issue #551 (fixes from the accuracy check: hours of today that the source does not cover are taken from the recorded history instead of being invented, and the server-side input fixes in "Weather inputs (1.9.0)"; no weight or curve changed). Version 1.10.0 is issue #555 (second forecast models: independent models that agree on a day can lift its confidence, models that disagree lower it, see Second models; measured history from outside sources; no weight or curve changed). Version 2.0.0 is issue #564 (Score 2.0: the snow surface knows how old the snow is and how thin the base is, from measured or analysed snow on the ground only; it can only lower a day, by at most 15 points, and changes nothing where no such data exists, see Snow on the ground). Version 2.1.0 is issue #582 (comparable everywhere: the snow age for every mountain from one worldwide model, GFS, refined by local data in either direction; the thin base is no longer scored for anyone, only noted, because no fair worldwide estimate exists; see Snow age for every mountain (2.1.0)). Rules settled in #15. The engine is a pure ES module in `src/forecast/score/`: no network, no DOM, no clock. It turns the summit and base weather objects from `loadWeather()` into hourly and daily ski scores. This page is the contract for phase 2 (the calendar and day view). Change the shape here first, bump `SCORING_VERSION`, then change the code.
 
 ## Files
 
@@ -13,7 +13,7 @@ Issue #2, part of #1. Version 1.3.0 is issue #5 (snow history, confidence, detai
 | `day.js` | Ski window, best window, day score, status, `roundHalfUp` |
 | `codes.js` | Every code the engine can emit (`CODES`, `ALL_CODES`) |
 | `ensemble.js` | Ranges for days 6 to 8 from the MeteoSwiss ensemble (1.8.0) |
-| `snowpack.js` | Snow age and thin cover from measured or analysed snow on the ground (2.0.0) |
+| `snowpack.js` | Snow age and thin cover from measured or analysed snow on the ground (2.0.0), and the snow age from the GFS model's past snowfall for every mountain (2.1.0) |
 | `index.js` | The entry point `scoreForecast` and the public exports |
 
 ## Calling it
@@ -47,6 +47,7 @@ const out = scoreForecast(resort, weather, opts);
 | `elevationMismatchM` | Largest gap in metres between the model grid's ground height and the resort's summit or base. Default: worked out from `weather.gridElevation` and `resort.top`/`resort.base`; null when the source does not say |
 | `snowDepth` | (2.0.0) The measured snow depth `{ cm, at, analysis, change24h }` as `/api/history` sends it (`docs/FORECAST_SOURCES.md`, "Measured history and snow depth"). Default: `history.snowDepth` |
 | `snowpack` | (2.0.0) The US snow analysis (SNODAS, issue #562): `{ source, date, baseCm, summitCm, series: [{ date, baseCm, summitCm }] }`, up to 14 days oldest first, cm at the resort's base and summit cells. Default: `weather.snowpack` (as `/api/weather` sends it) |
+| `modelSnow` | (2.1.0) The GFS model's own snowfall of the last 14 days: `{ source: 'gfs', label, km, run, days: [{ date, summitCm, baseCm }] }`, local dates oldest first, cm of snow fallen on that date at the summit and the base (null where a model run was missing). Default: `weather.modelSnow` (as `/api/weather` sends it). See Snow age for every mountain (2.1.0) |
 | `resortSnow` | (2.0.0) The resort's own snow report `{ date, baseCm, summitCm, new24hCm, new48hCm, new72hCm, new7dCm }` (cm or null) from the resort status (`statusToScoreOpts`, mtnpowder resorts only) |
 
 A caller that passes the `/api/weather` response as `weather` only needs to add `history`: the source fields above ride along in that response.
@@ -93,11 +94,11 @@ Day (one per local date in the weather):
 | `closureSource` | The `{ code, params }` the caller passed, or `null`, present only when `closed` |
 | `flags` | Strings: `snow_history_limited` (when the history before the forecast covers under 48 valid hours), `stale_source`, `assumed_hours`, `single_estimate`, `partial_sites`, `window_under_3h`, `lift_hold_confirmed`, `grooming_reported` |
 | `liftHolds` | `[{ lift, status, from, to }]` the confirmed holds for this date (`from` and `to` are `null` when the resort gave no times), always an array |
-| `notes` | `[{ code, params }]` facts shown beside the day: `EX_LIFT_HOLD_CONFIRMED` [number of holds], `NT_OUT_OF_SEASON`, `NT_WEATHER_ALERT` [event name], one note per distinct alert event on that date, and `NT_VERY_COLD` [coldest °C]. Always an array. Not part of `explain` and never changes `score` or `status` |
+| `notes` | `[{ code, params }]` facts shown beside the day: `EX_LIFT_HOLD_CONFIRMED` [number of holds], `NT_OUT_OF_SEASON`, `NT_WEATHER_ALERT` [event name], one note per distinct alert event on that date, `NT_VERY_COLD` [coldest °C] and `NT_THIN_BASE` [base cm] (2.1.0). Always an array. Not part of `explain` and never changes `score` or `status` |
 | `daysAhead` | Whole days from `today` |
 | `range` | `{ low, high }` unrounded day scores (1.8.0): the lowest and highest score of the seven ensemble versions of the day (see Ranges), with `low <= score <= high`. `null` on every day the ensemble does not cover, and on a day that is not `ok` in every version |
 | `uncertainty` | Half the range, `(high - low) / 2`, on a day with a `range`; otherwise `null`. A Close call can only be shown where it is a number |
-| `snowpack` | (2.0.0) Present only when snow-on-the-ground data was given: `{ age, ageExact, depthCm, depthSource, ageShift, thinShift }`, see Snow on the ground. Absent otherwise, so the output is exactly 1.10.0's |
+| `snowpack` | (2.0.0) Present only when snow-on-the-ground data or the model's snowfall (2.1.0) was given: `{ age, ageExact, ageSource, depthCm, depthSource, ageShift, thinShift }`, see Snow on the ground. `ageSource` (2.1.0) is `'model'` when the only input was the model's snowfall (no resort report, no measured depth, no analysis), else `'data'`; the screens then mark the snow age as a model estimate. Absent otherwise, so the output is exactly 1.10.0's |
 
 Hour:
 
@@ -225,9 +226,9 @@ The thresholds (8 and 15 points) are first guesses, about the width of one score
 
 Issue #564. Until 1.10.0 the snow surface started every day from 78 ("firm groomed") and knew only the last 72 hours, so after a week without snow or on a thin early-season base a cold, calm, clear day still scored 93 to 97 (East Coast, December 2026, with little terrain open). Score 2.0 adds what the snow on the ground says. It is deliberately conservative:
 
-- **Switched on only by measured or analysed snow on the ground:** the resort's own snow report (`resortSnow`), a measured depth (`snowDepth`, a station at or above the base or SNOWGRID) or the SNODAS analysis (`snowpack`). With none of them every output field is exactly 1.10.0's (every 1.10.0 test passes unchanged, and the recorded 2026-12-17 days are compared field by field). The 72 hours of history alone never switch it on: they are mostly forecast hours.
+- **Switched on only by measured or analysed snow on the ground** (2.1.0: the snow age is also switched on by the model's snowfall, for every mountain; see Snow age for every mountain)**:** the resort's own snow report (`resortSnow`), a measured depth (`snowDepth`, a station at or above the base or SNOWGRID) or the SNODAS analysis (`snowpack`). With none of them every output field is exactly 1.10.0's (every 1.10.0 test passes unchanged, and the recorded 2026-12-17 days are compared field by field). The 72 hours of history alone never switch it on: they are mostly forecast hours.
 - **Only lowers.** It takes points off the surface component, never adds any. The hour, the predicted-hold cap, the best window and the day score all only fall when the surface falls, so no hour and no day can score higher than in 1.10.0 (tested).
-- **Bounded.** The surface loses at most 12 (age) + 16 (thin cover, resort-reported) = 28 points, capped at `SHIFT_MAX` 30, so a day loses at most 0.45 × 30 = 13.5 points (under the 15 asked for).
+- **Bounded.** The surface loses at most 12 (age) + 16 (thin cover, resort-reported) = 28 points, capped at `SHIFT_MAX` 30, so a day loses at most 0.45 × 30 = 13.5 points (under the 15 asked for). (2.1.0: the thin cover is no longer scored, so at most 12 surface points, 5.4 day points.)
 - **Smooth and deterministic.** Both curves are smoothsteps, with no step; the engine still reads no clock.
 
 ### Snow age
@@ -306,6 +307,90 @@ Every mtnpowder feed asked for (ids 1, 2, 3, 4, 5, 6, 49, 57, 58, 59, 60, 61, 65
 - Resort-reported depths are the resort's own numbers and are not checked; a resort that reports generously only gets a milder thin-cover penalty.
 - Melt and rain on the base are not subtracted from the depth on later days.
 
+## Snow age for every mountain (2.1.0)
+
+Issue #582.
+
+### Comparable everywhere
+
+**The principle (owner, 2026-12-17).** The score exists to compare mountains, so a mountain must never look better or worse only because it has, or lacks, local data. Therefore:
+
+1. **One curve and one cap for every source.** The source of an input (the resort, a station, an analysis, the model) changes only the *estimate* that goes into the curve, never how hard the curve counts it. How unsure an estimate is belongs in confidence, not in a smaller penalty.
+2. **A worldwide estimate is the baseline for every mountain**, and better local data *replaces* that estimate in either direction: local data saying the snow is fresher than the model thought raises the day against the model-only score, local data saying it is older lowers it.
+3. **An input with no estimate that is fair everywhere is not scored for anyone.** It may be shown as a note.
+4. The total effect stays bounded (at most 12 surface points, 5.4 day points, from the age) and smooth.
+
+What this means in 2.1:
+
+- **Snow age: in the score, for every mountain.** The estimate is the GFS model's own past snowfall (below), the same for every mountain. The resort's report, station and analysis depth rises, and the history's hours refine the date of the last snowfall, in either direction. The curve (`AGE_SHIFT`, 0 up to 3 days, 12 by 10 days) is 2.0's and is the same whatever dated the snow.
+- **Thin base: no longer in any score** (`THIN_IN_SCORE` false). The only worldwide estimate, the model's own snow depth, is far from the truth in the mountains and cannot be corrected with the data we have (check below: under half of the reported base at 8 of 12 resorts, 1 to 3 cm at Mammoth and Palisades against 91 and 51 cm, ratios from 0.02 to 1.0 with no stable factor, and it never sees snowmaking). In 2.0 the thin cover lowered only the mountains that had a depth, by up to 7.2 day points, so it was the part that made measured mountains look worse than unmeasured ones. A known base of 30 cm or less (`THIN_NOTE_CM`) from the resort, a station or an analysis is now the day note `NT_THIN_BASE` [cm] ("Thin snow cover, about 25 cm at the base: expect limited terrain. Not counted in the score, so mountains without a depth reading compare fairly."). `depthCm` and `depthSource` stay in the output; `thinShift` is always 0, and `F_THIN_BASE` and `EX_THIN_BASE` are no longer emitted. The 2.0 rules for the depth (Thin cover, above) still choose which depth is shown.
+- **Confidence: unchanged.** A model-only age could be a reason for lower confidence, but the check found it right on 12 of 13, so confidence is left as it was.
+- **"Only lowers" is no longer the rule** for local data: against the model-only score, a resort's report can raise a day (it saw snow the model missed) as well as lower it. Against 1.10.0 the age still only lowers, because the age penalty is never negative.
+
+### The model's past snowfall
+
+The source is **the GFS model's own past snowfall** (`modelSnow`). NOAA's GFS 0.25° is already cut to the summit and base cell of every catalog resort four times a day by the forecast models job (`docs/FORECAST_SOURCES.md`, "Second forecast models"); the same job now also keeps the first 6 hours of each of the last 56 runs (14 days), which together are the model's own record of what fell. One model everywhere means every mountain is aged the same way. It is public domain, costs nothing, and rides in the shard the Worker already reads, so it adds no download per call. Why not the forecast's own source: the NWS grid and MET Norway keep no past, and Open-Meteo's `past_days` is not allowed for a paid app without its paid plan (`docs/FORECAST_SOURCES.md`).
+
+- Each 6-hour block's precipitation becomes snow at the site's height as the second models do it (temperature corrected from the cell's ground height, snow at 0 °C or colder, rain above 2 °C, the model's own snow part between; 1 cm per mm of water), and is put on the local date of the block's middle hour.
+- **A model snowfall day** (`MODEL_SNOW_CM` 5) is a date with 5 cm or more at a site, or with 5 cm or more at a site over that date and the day before, at least 1 cm of it on that date (`MODEL_SNOW_DATE_CM`, so the dry day after a snowfall is not one). The two-day rule is there because a 25 km model spreads mountain snow thin over several days: with a one-day rule Winter Park, Deer Valley and Arapahoe Basin read 8 to 12 days old on 2026-12-17 while their reports said 1 to 2 (check below). Only the dates are used, never the amounts (the model under-reads them).
+- The model's dates count in the age as the history's do: its snowfall days are snowfall days, and with none found the age is at least the days it covers (up to 15 dates).
+- **The resort's report replaces the estimates inside its windows.** A report saying under 5 cm in its 24 hours, 48 hours, 72 hours or 7 days removes every snowfall day inside that window, whichever estimate found it (the model, the history's hours, an analysis or station rise): the resort saw its own snow. A report of 5 cm or more in a window caps the age as in 2.0.
+- **Switches the age on for every mountain** that has the model's snowfall. Without `modelSnow` and without 2.0's data, every output field is still exactly 1.10.0's.
+- **Second models are scored with the same snow data** (`snowpack` and `modelSnow`, also when they came on `weather`). Before 2.1 a SNODAS `snowpack` sent on `weather` did not reach them, so a model day could look better than the main day only because it lacked the snow age, and confidence could fall for that alone.
+- **`ageSource` is `'model'`** when the model's snowfall was the only input. The day view then adds "weather model estimate" to the old-snow line, so a reader can tell a model's age from a resort's.
+
+### Check against the resorts' reports (2026-12-17)
+
+GFS runs 2026-12-03 00Z to 2026-12-16 18Z from NOAA's archive (`noaa-gfs-bdp-pds`), the 16 resorts of the 2.0 check, day 0 2026-12-17. "Report" is what the 2.0 check had (resort report of 2026-12-15 or 16, a station, or the history); "Model age" is from the model alone, as for a mountain without data. Depths in cm at the base cell, at 00Z on 12-17. An age difference only matters above 3 days, where the penalty starts.
+
+| Resort | Report: age (days), 7-day snow, base | Model age, one-day rule | Model age, 2.1 rule | Model 7-day snow | Model depth vs reported base |
+| --- | --- | --- | --- | --- | --- |
+| Stratton | 0, 3 cm, 25 | 1 | 1 | 15 cm | 10 vs 25 |
+| Snowshoe | no data | 6 | 1 | 14 cm | 6 vs not given |
+| Blue Mountain PA | no data | 14 | 14 | 0 | 0 vs not given |
+| Tremblant | station only | 3 | 3 | 10 cm | 0 vs 0 (station) |
+| Winter Park | 1, 41 cm, 56 | 8 | 1 | 18 cm | 38 vs 56 |
+| Steamboat | 0, 84 cm, 58 | 2 | 1 | 32 cm | 31 vs 58 |
+| Deer Valley | 1, 36 cm, 74 | 12 | 2 | 13 cm | 12 vs 74 |
+| Bear Mountain | 8+, none, 30 (made) | 14 | 14 | 0 | 0 vs 30 |
+| Snow Summit | 8+, none, 30 (made) | 14 | 14 | 0 | 0 vs 30 |
+| June Mountain | 8+, none, not given | 14 | 14 | 0 | 3 vs not given |
+| Mammoth | 8+, none, 91 | 14 | 14 | 0 | 3 vs 91 |
+| Palisades Tahoe | 5 (history), none in 7 days, 51 | 14 | 13 | 0 | 1 vs 51 |
+| Solitude | 2, station 99 | 2 | 2 | 23 cm | 18 vs 99 |
+| Sugarbush | 8+, none in 7 days, 46 | 1 | 1 | 21 cm | 10 vs 46 |
+| Crystal Mountain | 0 (rain), 48 | 1 | 1 | 88 cm | 38 vs 48 |
+| Arapahoe Basin | 2 (station), 46 | 12 | 1 | 13 cm | 47 vs 46 (station) |
+
+**Verdict.**
+- **Snow age: good enough to use for every mountain.** With the two-day rule the model alone agrees with the reports on 12 of the 13 resorts that have one (on the side of 3 days that matters). Palisades agrees with its report ("none in 7 days"). The miss is Sugarbush: the model has 15 cm on 12-16 while the resort's report, a day or two older, said none in 7 days; Stratton's own data also had snow that day, so the report may simply predate it. With the report given, its 7-day window removes that model day. The one-day rule would have been wrong at three resorts (5 day points too low each), which is why it is not used.
+- **Snow depth: not good enough, and not correctable.** Of the 12 with a base above 0, the model reads under half of the report at 8, and 1 to 3 cm at Mammoth and Palisades. The ratio of model to report runs from 0.02 (Palisades) to 1.0 (Arapahoe Basin) with no stable factor by region or height, so no calibration from the 16 feeds would make it unbiased; two of the 8 (Bear Mountain, Snow Summit) are snowmaking the model cannot see, the other six are natural snow it misses. So the thin base is dropped from every score (Comparable everywhere).
+
+### Fairness test (2026-12-17)
+
+For each of the 16 resorts: the change in its day score when its local data is removed (the resort's report, station, SNODAS), so that it is scored like a mountain without data. A fair score moves by no more than the estimate's own error and with no systematic sign. The 2.0 column is the Day 1.10 → 2.0 change in the 2.0 check above (2.0 without data is 1.10.0). The 2.1 column is worked out from the ages in the table above: the age part with and without the local data, in day points (0.45 × the surface points); that is an upper bound, since the age part fades on crusty or wet days. The thin base is 0 in 2.1.
+
+| Resort | 2.0: with data minus without | 2.1: with data minus without | Why 2.1 moves |
+| --- | --- | --- | --- |
+| Stratton | −5.8 | 0 | ages 0 and 1, both under 3 days |
+| Snowshoe, Blue Mountain PA | 0 | 0 | no usable data |
+| Tremblant | −4.9 | 0 | station depth only (now a note) |
+| Winter Park, Steamboat, Deer Valley, Solitude, Crystal, Arapahoe Basin | 0, 0, 0, 0, −0.1, −0.2 | 0 each | ages 0 to 2 either way |
+| Bear Mountain, Snow Summit | −4.3, −4.0 | 0 each | 14 days either way; their 30 cm base is now a note |
+| June Mountain, Mammoth | 0, −1.0 | 0 each | 14 days either way |
+| Palisades Tahoe | 0 | 0 | the report's dry week removes the history's day, so 14 days either way |
+| Sugarbush | −4.3 | −5.4 at most | the report removes the model's snowfall of 12-16 (14 days against 1) |
+| **Mean over 16** | **−1.54** (7 lower, 0 higher) | **−0.34** (1 lower, 0 higher) | |
+
+**Verdict.** In 2.0, having data could only cost a mountain points (mean −1.5, never a gain): exactly the unfairness the owner pointed out. In 2.1 the mean shift is −0.3 day points, made of a single resort where the model's age was wrong; that equals the model age's own average error over these 13 (one miss of 5.4 points), and there is no sign pattern to it: a resort reporting snow the model missed would move up by the same amount. One early-season day is too little to show that the signs balance over a season; the archive will (What is not checked).
+
+### What is not checked (2.1.0)
+
+- The day scores of the 16 were not recomputed: the 2.0 check's recorded `/api/weather` answers were not kept (only Stratton's and Steamboat's are fixtures). The comparison and the fairness test are of the age and depth inputs, which is where 2.1 differs, and the 2.1 fairness numbers are upper bounds.
+- Outside the USA no resort report was compared; the model is the same everywhere, but its snow at 25 km may be worse in the narrow valleys of the Alps or Japan.
+- The scheduled job's new part runs only from `main`; it was tried by hand on run 2026-12-17 00Z for the first 300 catalog resorts (all 56 past runs found in the archive), not on the whole catalog. The test site's model copy is older than the 30 hours the Worker accepts, so the test site shows no `modelSnow` until the job runs or the copy is filled by hand.
+- Not tried on a real phone.
+
 ## Detail levels
 
 `day.detail` says the finest detail the screens may show, counted in days from `today` (day 0). The engine still computes the hourly rows for every day it is given, so the screens, not the engine, hide what a day's level does not allow. The engine invents no hourly precision, ranges or percentages.
@@ -359,7 +444,7 @@ The engine returns `{ code, params }` and never a sentence. A parameter is a raw
 - `EX_WARM_SOFT` (new in 1.1: comfort driven by warmth)
 - `EX_RAIN_WHOLE_MOUNTAIN` (new in 1.1: rain at every site used, or the only site, or rain at the upper site in any hour)
 - `EX_OLD_SNOW` [days without 5 cm of new snow] (new in 2.0.0: the day's top driver is the snow age)
-- `EX_THIN_BASE` [base depth in cm; the screens show it in the viewer's units] (new in 2.0.0: the day's top driver is the thin cover)
+- `EX_THIN_BASE` [base depth in cm; the screens show it in the viewer's units] (new in 2.0.0: the day's top driver is the thin cover; not emitted since 2.1.0, the thin cover is a note)
 
 `confReason` and `windowReason` and `insufficientReason`:
 
@@ -401,6 +486,7 @@ Which factor is chosen: each component's weighted distance from its reference (s
 - `EX_LIFT_HOLD_CONFIRMED` [number of confirmed holds that date] (new, needs ten translations in phase 2)
 - `NT_OUT_OF_SEASON` (new, needs ten translations in phase 2)
 - `NT_WEATHER_ALERT` [event name, a string: the alert's own English name such as `Winter Storm Warning`] (new in 1.5.0, issue #8). A winter storm, snow, ice, wind chill, extreme cold, high wind or gale alert from the NWS, Environment Canada or MET Norway that covers the date. It is a fact shown beside the day, like a lift hold: it does not move the wind or any component, the score, the status or the confidence. English text `Weather alert: {0}.` is in `src/forecast/text.js` and `src/i18n/en.js` (id 1350) with the other nine languages; the alert name itself is the provider's and is not translated
+- `NT_THIN_BASE` [base depth in cm; the screens show it in the viewer's units] (new in 2.1.0, issue #582): a base of 30 cm or less known from the resort, a station or an analysis. A fact beside the day, never a score change (see Comparable everywhere)
 - `NT_VERY_COLD` [the coldest temperature in °C, rounded] (new in 1.7.0, issue #51). Added when, in any ski hour with a score, a site that is used feels like −20 °C or colder; the temperature is the colder of the feels-like and the air temperature. On a two-site mountain that is in practice the summit; on a one-site mountain it is that site. −20 °C was chosen because the comfort curve is about half there (51 of 100) and falls to 25 at −25 °C, while `F_COLD` (−10 °C) is too common to call out. Like the alert note it never changes a component, the score, the status or the confidence: the issue found Zermatt at −25 °C scoring 93 Epic, and the weights are not changed without calibration evidence (see Calibration round 1). The screens show the temperature in the viewer's units. English text `Very cold on the lifts: it feels like {0} in the coldest ski hour.` is in `src/forecast/text.js` and `src/i18n/en.js` (id 1430) with the other nine languages
 
 `closureSource`: supplied by the caller with the closure, passed through unchanged (for example `closed.ops_report` with the mountain name). The engine invents none, so none is listed.

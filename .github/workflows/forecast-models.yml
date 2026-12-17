@@ -1,6 +1,7 @@
 # Second forecast models (issue #555): NOAA GFS and ECMWF IFS open data, cut to the summit and base of every catalog
 # resort and put in R2 for the Worker (docs/FORECAST_SOURCES.md, "Second forecast models"). Each run fetches only the
-# fields and steps needed (byte ranges from the .idx/.index files, about 310 MB for GFS and 190 MB for ECMWF), keeps the
+# fields and steps needed (byte ranges from the .idx/.index files, about 430 MB for GFS with its 14 days of past snowfall
+# and 190 MB for ECMWF), keeps the
 # grid cells of our resorts (about 1.5 MB gzipped per model run) and throws the downloads away. R2 keeps two runs.
 #
 # Where it uploads: the test site's copy (preview/forecast/models/) always; the live copy (forecast/models/) only when
