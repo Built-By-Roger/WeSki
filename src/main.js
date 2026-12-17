@@ -55,6 +55,7 @@ import { debounce, pageRows, LIST_FIRST, LIST_STEP } from './listpage.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from './emergency.js';
 import { FEEDBACK_TAGS, FEEDBACK_LABELS, FEEDBACK_MAX_AGE_DAYS, feedbackAsked, answerFeedback, flushFeedback } from './feedback.js';
 import { createErrorNotes, appKind } from './errornotes.js';
+import { RidePose, POSE, sharedSpeed } from './ridepose.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -118,6 +119,7 @@ const S = {
   fps120: prefs.get('fps120', false),
   smooth: prefs.get('smoothEdges', null),   // antialiasing: null = the default (on)
   me: null,                 // {x, y, lat, lon, heading, acc, t}
+  pose: new RidePose(),     // skiing or standing, for the rider's figure (src/ridepose.js)
   gpsMsg: '',
   group: null,              // {code, client, state, status}
   joining: null,            // {code, sharing, resume} while flying to the group's mountain
@@ -329,7 +331,7 @@ function initMap(id) {
     S.router = null; S.graphLocked = false;
     S.graphP = loadGraph(id, pre || undefined);
     S.closures = new Set(prefs.get(pkey('closures'), id === 'jay-peak' ? prefs.get('closures', []) : []));
-    S.me = null; S.pin = null; S.nav = null; S.wx = null; S.history = null; S.historyLoaded = false; S.crumbRec = null;
+    S.me = null; S.pose.reset(); S.pin = null; S.nav = null; S.wx = null; S.history = null; S.historyLoaded = false; S.crumbRec = null;
     S.hasCanopy = !!canopy; S.hasLandcover = !!landcover;
     S.map = map;
     if (import.meta.env.DEV) window.__map = S.map;   // for local browser checks only
@@ -1082,7 +1084,7 @@ async function leaveResort(save) {
     },
   });
   S.loc.stop();
-  S.me = null; S.map.setMe(null);
+  S.me = null; S.pose.reset(); S.map.setMe(null);
   S.pin = null; S.map.setPin(null);
   renderChrome();
   // A new version arrived while on the mountain: everything is wrapped up, so start the new version on the globe
@@ -1391,10 +1393,8 @@ function onFix(fix) {
     const d = Math.hypot(x - S.me.x, y - S.me.y);
     heading = d > 3 ? Math.atan2(x - S.me.x, y - S.me.y) : S.me.heading;
   }
-  // speed from consecutive fixes (lightly smoothed) drives the riding animation
-  let speed = S.me?.speed || 0;
-  if (S.me && fix.t > S.me.t) speed = speed * 0.4 + (Math.hypot(x - S.me.x, y - S.me.y) / ((fix.t - S.me.t) / 1000)) * 0.6;
-  if (speed > 45) speed = 0;
+  // skiing or standing (#548, src/ridepose.js): the phone's own speed when it gives one, else distance beyond the fix's accuracy
+  const { speed, riding: moving } = S.pose.update({ t: fix.t, x, y, acc: fix.acc, speed: fix.speed });
   S.me = { x, y, lat: fix.lat, lon: fix.lon, alt: fix.alt, heading, acc: fix.acc, t: fix.t, inBounds: S.geo.inBounds(x, y), speed };
   S.gpsMsg = '';
   if (S.tracker) S.tracker.add(fix); else if (S.crumbRec) S.crumbRec.add(fix);
@@ -1406,14 +1406,18 @@ function onFix(fix) {
   // motion lock (#307): pause the screen while skiing or riding fast, never on a lift
   if (S.mlock.update({ t: fix.t, x, y, z: S.geo.elev(x, y), speed: fix.speed, acc: fix.acc, inBounds: S.me.inBounds, onLift: !!S.lift })) setMotionLock(S.mlock.locked);
   else if (S.mlock.locked) mlockSpeed();
-  const riding = speed > 1.2 && !S.lift;
-  S.map.setMe(S.me.inBounds ? { x, y, heading, avatar: myAvatar(), color: S.profile.color, moving: riding, lift: S.lift } : null);
+  const riding = moving && !S.lift;
+  const me = S.me.inBounds ? { x, y, heading, avatar: myAvatar(), color: S.profile.color, moving: riding, lift: S.lift } : null;
+  S.map.setMe(me);
+  // The phone apps send a fix only after 2 m of movement: with none for a while, the rider stands.
+  clearTimeout(S.poseTimer);
+  if (riding && me) S.poseTimer = setTimeout(() => { S.pose.still(); if (S.me?.t === fix.t) { S.me.speed = 0; S.map.setMe({ ...me, moving: false }); } }, POSE.QUIET_MS);
   if (S.group && S.sharing) {
     const now = Date.now(), last = S.lastSent;
     const moved = last ? Math.hypot(x - last.x, y - last.y) : Infinity;
     if (!last || now - last.t > (moved > 4 ? 4000 : 20000)) {
       S.lastSent = { x, y, t: now };
-      S.group.client.sendPos({ lat: fix.lat, lon: fix.lon, acc: fix.acc, spd: Math.min(60, speed), hdg: heading == null ? null : (heading * 180) / Math.PI, st: S.lift ? 'lift' : S.tracker ? ['idle', 'ski', 'lift'][S.tracker.state] : speed > 2.5 ? 'ski' : 'idle' });
+      S.group.client.sendPos({ lat: fix.lat, lon: fix.lon, acc: fix.acc, spd: sharedSpeed(speed, riding), hdg: heading == null ? null : (heading * 180) / Math.PI, st: S.lift ? 'lift' : S.tracker ? ['idle', 'ski', 'lift'][S.tracker.state] : speed > 2.5 ? 'ski' : 'idle' });
     }
   }
   if (S.followMe && S.me.inBounds) { S.map.focus(x, y, 700); S.followMe = false; }
@@ -3516,7 +3520,7 @@ function onInput(e) {
   } else if (t.id === 'f-test' && e.type === 'change') {
     S.testMode = t.checked; prefs.set('testMode', S.testMode);
     S.loc.setSim(S.testMode);
-    if (!S.testMode) { S.me = null; S.map.setMe(null); if (S.tracker || S.sharing) S.loc.start(); }
+    if (!S.testMode) { S.me = null; S.pose.reset(); S.map.setMe(null); if (S.tracker || S.sharing) S.loc.start(); }
     toast(S.testMode ? 'Simulated location on: tap the map, then “Put me here”.' : 'Simulated location off: using real GPS.');
     renderChrome(); renderSheet();
   } else if (t.id === 'f-closure-q') {

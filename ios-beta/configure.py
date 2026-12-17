@@ -15,7 +15,7 @@ info.update({
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Keep recording runs and updating your group during an active ski session while your screen is locked.",
     "UIBackgroundModes": ["location"],
     "ITSAppUsesNonExemptEncryption": False,
-    "CFBundleShortVersionString": "1.2.0",
+    "CFBundleShortVersionString": "1.2.1",
     "CFBundleVersion": str(int(os.environ.get("GITHUB_RUN_NUMBER", "1")) * 10 + int(os.environ.get("GITHUB_RUN_ATTEMPT", "1"))),
     "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
     # iPads also stay upright (the template allows all four ways); full screen, as iPads only allow a fixed

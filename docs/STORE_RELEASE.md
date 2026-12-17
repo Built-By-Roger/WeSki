@@ -14,11 +14,19 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 | | iPhone | Android |
 | --- | --- | --- |
 | App builds on every published release | yes, to TestFlight | yes, a test file; the Play Store file once the upload key exists |
+| Version people see in the store | 1.2.1 (`CFBundleShortVersionString` in `ios-beta/configure.py`) | 1.2.1 (`VERSION_NAME` in `ios-beta/configure_android.py`) |
 | Buying passes | Apple in-app purchases (not yet tried on a real iPhone) | Google Play billing, built 2026-12-01 (not yet tried on a real phone; needs step 7 below) |
 | Restore purchases, manage subscription | yes | yes |
 | Delete my account in the app | yes | yes (same screen) |
 | Sign-in for store reviewers | yes (below) | yes (same server) |
 | Tried on a real phone | no | no |
+
+## Version numbers
+
+Both stores show the same version, 1.2.1 since 2026-12-17 (#548). Raise it in both files together, in a pull request,
+before the release that should carry it: `CFBundleShortVersionString` in `ios-beta/configure.py` and `VERSION_NAME` in
+`ios-beta/configure_android.py`. The build number underneath (`CFBundleVersion`, Android's `versionCode`) is set by
+the workflow from the run number and rises on every build by itself. The release tags (`v1.2.0` and so on) are numbered separately.
 
 ## The reviewers' sign-in (both stores)
 
