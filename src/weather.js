@@ -39,6 +39,8 @@ export async function loadWeather(place, force = false, { allowStale = false } =
       at: Date.now(), source: data.source, fillSource: data.fillSource ?? null, summit: data.summit, base: data.base,
       model: data.model, issuedAt: data.issuedAt, ageHours: data.ageHours, stale: data.stale, resolutionKm: data.resolutionKm, gridElevation: data.gridElevation, alerts: data.alerts ?? [],
       ...(data.ensemble ? { ensemble: data.ensemble } : {}),
+      // the US snow analysis (SNODAS), read by Score 2.0 only (src/forecast/score/snowpack.js checks its shape)
+      ...(data.snowpack && typeof data.snowpack === 'object' ? { snowpack: data.snowpack } : {}),
     };
     if (!data.stale) prefs.set(key, out);
     return out;
@@ -82,7 +84,7 @@ export async function loadHistory(place, force = false, now = Date.now()) {
     const body = await res.json();
     if (!res.ok || body.error || !hasHours(body.summit) || !hasHours(body.base)) throw new Error('History service error');
     // snowDepth: the nearest measured snow depth, or null (issue #555); shown only when a station or analysis gave one
-    const data = { summit: body.summit, base: body.base, snowDepth: validDepth(body.snowDepth) };
+    const data = { summit: body.summit, base: body.base, snowDepth: validDepth(body.snowDepth), ...(body.snowEstimate && typeof body.snowEstimate === 'object' ? { snowEstimate: body.snowEstimate } : {}) };
     prefs.set(historyKey(id), { at: now, data });
     return data;
   } catch {

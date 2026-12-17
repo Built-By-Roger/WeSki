@@ -82,6 +82,10 @@ const fmtTemp = (c) => (c == null ? '–' : `${Math.round(imperial() ? c * 1.8 +
 const fmtSpeed = (ms) => (ms == null ? '–' : `${Math.round(imperial() ? ms * 2.23694 : ms * 3.6)} ${imperial() ? 'mph' : 'km/h'}`);
 // The very-cold note carries °C from the engine; show it in the viewer's units.
 const noteShown = (n) => (n.code === 'NT_VERY_COLD' ? { ...n, params: [fmtTemp(n.params?.[0])] } : n);
+// Score 2.0's thin-base codes carry the depth in cm: shown in the viewer's units
+const DEPTH_CODES = new Set(['EX_THIN_BASE', 'F_THIN_BASE']);
+const fmtDepthCm = (cm) => (imperial() ? `${Math.round(cm / 2.54)} in` : `${Math.round(cm)} cm`);
+const depthShown = (c) => (c && DEPTH_CODES.has(c.code) && Number.isFinite(c.params?.[0]) ? { ...c, params: [fmtDepthCm(c.params[0])] } : c);
 const fmtVis = (m) => (m == null ? '–' : imperial() ? `${(m / 1609.34).toFixed(m < 1609 ? 1 : 0)} mi` : `${(m / 1000).toFixed(m < 1000 ? 1 : 0)} km`);
 
 // ---------- loading
@@ -387,7 +391,7 @@ function hourList(day) {
     if (h.score == null) return `<li><b>${esc(fmtHour(h.hour))}</b><span>${t('No data')}</span></li>`;
     const { shown, label } = bandOf(h.score);
     const tags = [day.window && h.hour >= day.window.start && h.hour < day.window.end ? tag('Best window') : '', day.peakHour?.hour === h.hour ? tag('Peak hour') : ''].join('');
-    return `<li><b>${esc(fmtHour(h.hour))}</b><span>${shown} ${t(label)}</span><span class="sub">${esc(codeText(h.factor, 'Not in forecast'))}</span>${tags}</li>`;
+    return `<li><b>${esc(fmtHour(h.hour))}</b><span>${shown} ${t(label)}</span><span class="sub">${esc(codeText(depthShown(h.factor), 'Not in forecast'))}</span>${tags}</li>`;
   }).join('')}</ol>`;
 }
 
@@ -439,7 +443,7 @@ function dayBody(resort, forecast, day) {
   const noSeason = seasonUnknown(forecast);
   return `
     <div class="fc-hero b${band}"><div class="score"><b>${shown}</b><span>${t(label)}</span></div><div class="meta"><span>${t('Score out of 100')}</span>${day.range ? `<span>${t('Likely range: {0}–{1}', roundHalfUp(day.range.low), roundHalfUp(day.range.high))}</span>` : ''}<span>${esc(t('Confidence: {0}', t(day.confidence.level)))} ${bars(CONF_LEVEL[day.confidence.level])}</span></div></div>
-    <p class="fc-why">${esc(codeText(day.explain))}</p>
+    <p class="fc-why">${esc(codeText(depthShown(day.explain)))}</p>
     <p class="fc-note">${esc(codeText(day.confidence.reason))}</p>
     ${day.range ? `<p class="fc-note">${t('The range shows how the score moves if the temperature, snow or wind ends up at the low or high end of the MeteoSwiss ensemble forecast.')}</p>` : ''}
     ${(day.notes ?? []).map((n) => `<p class="fc-notice">${esc(codeText(noteShown(n)))}</p>`).join('')}

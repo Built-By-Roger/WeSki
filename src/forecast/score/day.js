@@ -66,7 +66,7 @@ export const outOfSeason = (season, date) =>
 export const alertEventsOn = (alerts, date) =>
   [...new Set(alerts.filter((a) => a.from.slice(0, 10) <= date && a.to.slice(0, 10) >= date).map((a) => a.event))];
 
-export function scoreDay({ date, rows, window, single, closure, daysAhead, ageHours, fetchAgeHours = null, season, liftHolds = [], alerts = [], groomed = false, history = { hours: 0, observed: 0 }, stale = false, resolutionKm = null, elevationMismatchM = null }) {
+export function scoreDay({ date, rows, window, single, closure, daysAhead, ageHours, fetchAgeHours = null, season, liftHolds = [], alerts = [], groomed = false, history = { hours: 0, observed: 0 }, stale = false, resolutionKm = null, elevationMismatchM = null, snowpack = null }) {
   const { from, to, assumed } = window;
   const expected = to - from;
   const holds = liftHolds.filter((h) => h.date === date).map(({ lift, status, from: heldFrom, to: heldTo }) => ({ lift, status, from: heldFrom ?? null, to: heldTo ?? null }));
@@ -78,6 +78,7 @@ export function scoreDay({ date, rows, window, single, closure, daysAhead, ageHo
   if (cold) notes.push(cold);
   const detail = detailLevel(daysAhead);
   const base = { date, uncertainty: null, range: null, detail, skiHours: { from, to, assumed, expected }, daysAhead, liftHolds: holds, notes };
+  if (snowpack) base.snowpack = { ...snowpack };
   if (closure) {
     return { ...base, status: 'closed', score: null, mean: null, window: null, peakHour: null, hours: [], factors: [], explain: null, confidence: null, windowConfidence: null, closureSource: closure === true ? null : closure, flags: [] };
   }

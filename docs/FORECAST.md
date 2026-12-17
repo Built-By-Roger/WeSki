@@ -17,7 +17,7 @@ The whole section was free (owner decision, 2026-11-21). Since 2026-11-23 (#115)
 
 ## How a score is made
 
-Full rules: `docs/FORECAST_SCORING.md` (engine version 1.9.0) and `docs/FORECAST_SPEC.md` (Connor's spec).
+Full rules: `docs/FORECAST_SCORING.md` (engine version 2.0.0) and `docs/FORECAST_SPEC.md` (Connor's spec).
 
 1. Each hour is scored from 0 to 100 at the base and at the upper mountain from four parts: expected snow surface 45% (carried hour by hour from the last 48 to 72 hours: new snow, rain then refreeze, daytime softening, grooming), visibility 25%, wind 20%, temperature and precipitation comfort 10%.
 2. The hour score is the average of base and upper. If the source cannot tell them apart, one estimate is used and confidence drops. Summit wind and visibility are never invented.
@@ -55,7 +55,7 @@ Full detail: `docs/FORECAST_HISTORY.md` (server) and `docs/PRIVACY_DATA.md`.
 
 | Area | Files |
 | --- | --- |
-| Scoring engine (pure, no network) | `src/forecast/score/` (`index.js`, `hour.js`, `day.js`, `components.js`, `explain.js`, `codes.js`, `version.js`) |
+| Scoring engine (pure, no network) | `src/forecast/score/` (`index.js`, `hour.js`, `day.js`, `components.js`, `explain.js`, `snowpack.js`, `codes.js`, `version.js`) |
 | Screens | `src/forecast/ui.js` (calendar, day, add, edit), `pinscreen.js` and `pinmap.js` (pins), `tripscreen.js` (trip), `text.js` (wording and formats), styles in `src/styles.css` ("fc-" classes) |
 | Phone data | `src/forecast/data.js` (load, score, offline), `watchlist.js`, `catalog.js` and `resorts.js` (search), `status.js`, `trip.js`, `pin.js`; `src/weather.js` (`loadWeather`, `loadHistory`), `src/feedback.js` |
 | Worker (server) | `worker/meteoswiss.js` and `worker/meteoswiss-points.js` (ensemble job, built by `tools/build_meteoswiss_points.mjs`), `worker/weather.js` and `worker/sources/` (weather and alert adapters), `worker/history.js` and `worker/observations.js` (history store), `worker/resort-status.js` and `resort-status-feeds.js`, `worker/catalog.js`, `worker/elevation.js`, `worker/calibration.js`, `worker/index.js` (routes) |

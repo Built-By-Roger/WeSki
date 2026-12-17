@@ -32,7 +32,7 @@ describe('second models (1.10.0)', () => {
     const plain = scoreForecast(RESORT, main(), { history });
     const withModels = scoreForecast(RESORT, main({ models: [stormy('gfs')] }), { history });
     expect(withModels.days.map((d) => d.score)).toEqual(plain.days.map((d) => d.score));
-    expect(SCORING_VERSION).toBe('1.10.0');
+    expect(SCORING_VERSION).toBe('2.0.0');
   });
 
   it('lowers a day one step when a model differs by 15 points or more, and says by how much', () => {

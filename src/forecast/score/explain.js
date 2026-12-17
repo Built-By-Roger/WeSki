@@ -1,4 +1,4 @@
-import { COMPONENTS, SURFACE_BASELINE, WEIGHTS } from './components.js';
+import { COMPONENTS, SURFACE_BASELINE, WEIGHTS, weatherSurface } from './components.js';
 
 const REFERENCE = { surface: SURFACE_BASELINE, visibility: 100, wind: 100, comfort: 100 };
 const MIN_POINTS = 1.5;
@@ -27,15 +27,29 @@ export function factorCode(component, points, d) {
   return d.feels >= WARM_FEELS ? 'F_TOO_WARM' : 'F_COMFORTABLE';
 }
 
+/** A site's component score as the weather alone gives it: the surface without the snow-on-the-ground part (2.0.0). */
+const weatherPart = (site, c) => (c === 'surface' ? weatherSurface(site) : site.components[c]);
+
+/** The snow-on-the-ground factors (2.0.0): `F_OLD_SNOW` [days without snow], `F_THIN_BASE` [base depth, cm], with their points. */
+function packFactors(pack) {
+  if (!pack) return [];
+  return [
+    { component: 'surface', code: 'F_OLD_SNOW', params: [pack.age], points: -WEIGHTS.surface * pack.lossAge },
+    { component: 'surface', code: 'F_THIN_BASE', params: [pack.depthCm], points: -WEIGHTS.surface * pack.lossThin },
+  ];
+}
+
 export function siteFactor(site) {
   let best = null;
   for (const c of COMPONENTS) {
-    const points = pointsFor(c, site.components[c]) - (c === 'wind' ? site.holdLoss : 0);
+    const points = pointsFor(c, weatherPart(site, c)) - (c === 'wind' ? site.holdLoss : 0);
     if (!best || Math.abs(points) > Math.abs(best.points)) best = { component: c, points };
   }
+  for (const f of packFactors(site.pack)) if (Math.abs(f.points) > Math.abs(best.points)) best = f;
   if (Math.abs(best.points) < 1) {
     return { code: site.components.visibility >= 95 ? 'F_GOOD_VISIBILITY' : 'F_FIRM_SURFACE', component: null, params: [], points: 0 };
   }
+  if (best.code) return best;
   return { code: factorCode(best.component, best.points, site.detail), component: best.component, params: [], points: best.points };
 }
 
@@ -48,19 +62,36 @@ const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const meanComponent = (rows, c) => mean(rows.map((r) => r.components[c]));
 const siteList = (rows) => rows.flatMap((r) => [r.base, r.upper].filter(Boolean));
 
+// the day's snow-on-the-ground drivers (2.0.0): mean points over the ski hours, each hour's sites averaged as its score is
+function packDrivers(rows) {
+  const packed = rows.map((r) => [r.base, r.upper].filter((s) => s?.pack));
+  if (!packed.some((p) => p.length)) return [];
+  const hourMean = (sites, key) => (sites.length ? mean(sites.map((s) => s.pack[key])) : 0);
+  const first = packed.find((p) => p.length)[0].pack;
+  return packFactors({ ...first, lossAge: mean(packed.map((p) => hourMean(p, 'lossAge'))), lossThin: mean(packed.map((p) => hourMean(p, 'lossThin'))) })
+    .filter((f) => Math.abs(f.points) >= MIN_POINTS);
+}
+
+// a row's surface as the weather alone gives it: its sites' weatherSurface averaged as the row's components are
+const rowWeatherSurface = (r) => {
+  const used = [r.base, r.upper].filter(Boolean);
+  return used.some((s) => s.pack) ? mean(used.map(weatherSurface)) : r.components.surface;
+};
+
 export function dayDrivers(rows) {
   const sites = siteList(rows);
   const out = [];
   for (const c of COMPONENTS) {
     const holdLoss = c === 'wind' ? mean(rows.map((r) => r.holdLoss)) : 0;
-    const points = pointsFor(c, meanComponent(rows, c)) - holdLoss;
+    const points = pointsFor(c, c === 'surface' ? mean(rows.map(rowWeatherSurface)) : meanComponent(rows, c)) - holdLoss;
     if (Math.abs(points) < MIN_POINTS) continue;
-    const driving = sites.filter((s) => s.components[c] < REFERENCE[c]);
+    const driving = sites.filter((s) => weatherPart(s, c) < REFERENCE[c]);
     const pool = driving.length ? driving : sites;
-    const worst = pool.reduce((a, b) => (b.components[c] < a.components[c] ? b : a));
+    const worst = pool.reduce((a, b) => (weatherPart(b, c) < weatherPart(a, c) ? b : a));
     const d = { ...worst.detail, crust: Math.max(...pool.map((s) => s.detail.crust)), wet: Math.max(...pool.map((s) => s.detail.wet)), rain: Math.max(...pool.map((s) => s.detail.rain)) };
     out.push({ component: c, code: factorCode(c, points, d), params: [], points });
   }
+  out.push(...packDrivers(rows));
   return out.sort((a, b) => Math.abs(b.points) - Math.abs(a.points)).slice(0, 3);
 }
 
@@ -99,6 +130,8 @@ export function dayExplanation(rows, drivers) {
     const clear = !lowVisibility && meanComponent(rows, 'wind') >= 75;
     return { code: clear ? 'EX_GROOMED_FIRM_FAST' : 'EX_MIXED', params: [] };
   }
+  if (top.code === 'F_OLD_SNOW') return { code: 'EX_OLD_SNOW', params: top.params };
+  if (top.code === 'F_THIN_BASE') return { code: 'EX_THIN_BASE', params: top.params };
   if (top.component === 'surface' && top.points > 0) {
     const gusty = rows[0].components.wind < 70;
     const eased = gusty ? rows.find((r) => r.components.wind >= 80) : null;

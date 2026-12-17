@@ -52,7 +52,8 @@ export function normalizeHour(raw) {
   };
 }
 
-export const surfaceScore = (s) => clamp(SURFACE_BASELINE + 22 * (1 - Math.exp(-s.fresh / 6)) - 55 * s.crust - 60 * s.wet);
+/** `shift` (2.0.0) is the surface points the snow on the ground takes off (snowpack.js); 0 without snowpack data. */
+export const surfaceScore = (s, shift = 0) => clamp(SURFACE_BASELINE + 22 * (1 - Math.exp(-s.fresh / 6)) - 55 * s.crust - 60 * s.wet - shift);
 
 export function visibilityScore(x) {
   const byDistance = x.vis == null ? 100 : visibilityByDistance(x.vis);
@@ -132,12 +133,14 @@ export function precipCode(x) {
   return 'precip.none';
 }
 
-export function scoreSite(x, state) {
-  const components = { surface: surfaceScore(state), visibility: visibilityScore(x), wind: windScore(x), comfort: comfortScore(x) };
+/** `pack` (2.0.0): `{ day, shift: { age, thin } }` from snowpack.js, or null (the score is then exactly 1.10.0's). */
+export function scoreSite(x, state, pack = null) {
+  const surface = pack ? surfaceScore(state, pack.shift.age + pack.shift.thin) : surfaceScore(state);
+  const components = { surface, visibility: visibilityScore(x), wind: windScore(x), comfort: comfortScore(x) };
   const raw = COMPONENTS.reduce((sum, k) => sum + WEIGHTS[k] * components[k], 0);
   const hold = holdRisk(x);
   const holdLoss = hold * Math.max(0, raw - HOLD.cap);
-  return {
+  const site = {
     score: raw - holdLoss,
     hold,
     holdLoss,
@@ -146,4 +149,16 @@ export function scoreSite(x, state) {
     surface: { code: surfaceCode(state, x), params: [] },
     detail: { ...state, rain: x.rain, snow: x.snow, fog: x.fog, vis: x.vis, feels: x.feels, wind: x.wind, gust: x.gust, t: x.t },
   };
+  if (pack) site.pack = packLoss(pack, surfaceScore(state) - surface);
+  return site;
 }
+
+/** The surface points the snow on the ground really took off (after the 0 to 100 limit), split between age and thin cover. */
+function packLoss({ day, shift }, loss) {
+  const asked = shift.age + shift.thin;
+  const lossAge = asked > 0 ? (loss * shift.age) / asked : 0;
+  return { age: day.age, ageExact: day.ageExact, depthCm: day.depthCm, lossAge, lossThin: loss - lossAge };
+}
+
+/** A site's surface score as 1.10.0 had it (without the snow-on-the-ground part), for the factors and explanations. */
+export const weatherSurface = (site) => site.components.surface + (site.pack ? site.pack.lossAge + site.pack.lossThin : 0);
