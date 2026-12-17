@@ -35,3 +35,25 @@ hilltop (Caribou); catedral/las-lenas/cerro-bayo: kept entries are equal or hard
 - glencoe-mountain, mount-cheeseman, loup-loup-bowl: summer or bike maps; roundhill-field: slope-angle map; saint-bruno: numbered runs only.
 - las-araucarias-formerly-llaima: 3 readings all easier than the map, unclear matches; portillo: no legend, uncertain colours.
 - porcupine-mountains-winter-sports-comple, woodward, hyland-hills (nordic/summer map only), tiffindell, de-du-mont-bellevue (only 1980 maps), lecht-2090 (2015 KMZ only): no usable map found.
+
+## Finishing pass (2026-12-17, branch claude/ratings-france-finish)
+
+Typed lists from the resorts themselves, matched with `tools/bulk/lumiplan_notes.py` (our map's spelling, hand-checked
+pairs where the two spell a run differently, harder colour where one map name covers an upper and a lower part).
+A run listed easier than our map stays at the map's rating. Tests (resorts, connections, cards) pass.
+
+| Mountain | Source | Result |
+| --- | --- | --- |
+| aramon-cerler | aramon.com/cerler/partes/parteNieve | 1 harder (BoarderCross); Abedules, Bosque Encantado, Funny Track listed easier, kept; itineraries left as they are; 4 unnamed pieces hidden |
+| pal-arinsal | palarinsal.com/es/estacion/parte-nieve | 3 harder (Coll de la Botella, Tossa, la Serra: upper part red); 2 unnamed pieces hidden |
+| aussois | Lumiplan bulletin `aussois` | no change; Les Côtes, Paerot listed easier, kept; 1 unnamed piece hidden |
+| lelex | Lumiplan bulletin `monts-jura`, sector Lélex - Crozet | no change |
+
+### Waiting for the owner's approval to go live
+On the preview (`node tools/preview/maps.mjs`), not pushed to live R2: aramon-cerler pal-arinsal aussois lelex.
+After approval: `node tools/preview/maps.mjs fetch <ids>` then `node tools/maps_r2.mjs push <ids>`. Push them before the
+next release, because `public/data/index.json` already marks them as checked.
+
+### Still held
+- estacion-de-esqui-y-montana-de-sierra-ne, la-molina: the resort's snow page loads its piste list by script; no typed list reached. Needs a trail-map read.
+- roc-d-enfer, l-audibergue, gerardmer (Lumiplan bulletin `gerardmer` exists but lists no pistes), la-feclaz, reallon, le-chazelet, chaillol-chalhol, laye, les-entremonts: no typed list found; reasons of the first pass stand.

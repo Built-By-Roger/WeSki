@@ -1,0 +1,33 @@
+{
+ "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station monts-jura, sectors La Faucille and Mijoux), 2026-12-17",
+ "fetched": "2026-12-17",
+ "runs": {
+  "Coucou": 3,
+  "Egravines": 1,
+  "Gelinottes": 1,
+  "Grand Tetras": 1,
+  "Grand Tétras": 1,
+  "La Mainaz": 1,
+  "Le Coucou": 3,
+  "Le Mainaz": 1,
+  "Les Mélèzes": 1,
+  "Liaison Mijoux": 1,
+  "Mainaz": 1,
+  "Martre": 0,
+  "Melezes": 1,
+  "Myrtilles": 0,
+  "Stade": 2,
+  "Stade de Slalom": 2,
+  "Tia Tia": 2,
+  "Tia-Tia": 2,
+  "Tiercelet": 2
+ },
+ "scheme": "colour",
+ "lifts": [
+  "TK Gelinottes",
+  "TK Gentianes",
+  "TK Melezes",
+  "TK Myrtilles",
+  "TS Val Mijoux"
+ ]
+}
