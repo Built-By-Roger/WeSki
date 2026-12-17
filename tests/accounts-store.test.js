@@ -7,6 +7,7 @@ import { deviceName, newSignInEmail, sendRenewalReminders, renewalEmail, purchas
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
+vi.mock('../worker/static/manifest.js', () => ({ FILES: {} }));   // the same file once a build has written it
 const { Accounts, SIGN_IN_MAILS } = await import('../worker/stores.js');
 const worker = (await import('../worker/index.js')).default;
 

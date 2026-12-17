@@ -426,6 +426,7 @@ describe('limits on one mountain\'s map-help store (#224)', () => {
 describe('GET /api/heat/<id> is shared through the cache (#224)', () => {
   it('asks the store once, then answers from the cache', async () => {
     vi.doMock('./static/manifest.js', () => ({ FILES: {} }));
+    vi.doMock('../worker/static/manifest.js', () => ({ FILES: {} }));
     const worker = (await import('../worker/index.js')).default;
     const saved = new Map(), real = globalThis.caches;
     globalThis.caches = { default: { match: async (r) => saved.get(r.url)?.clone(), put: async (r, res) => { saved.set(r.url, res); } } };

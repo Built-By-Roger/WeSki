@@ -5,6 +5,7 @@ vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, e
 // worker/static/manifest.js is written by the build (tools/embed.mjs) and is not in git; the Worker only needs it
 // for static files, which these tests do not ask for. The raw id is what the import resolves to when the file is missing.
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
+vi.mock('../worker/static/manifest.js', () => ({ FILES: {} }));   // the same file once a build has written it
 
 const worker = (await import('../worker/index.js')).default;
 

@@ -5,6 +5,7 @@ import { createHmac } from 'node:crypto';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
+vi.mock('../worker/static/manifest.js', () => ({ FILES: {} }));   // the same file once a build has written it
 vi.mock('../worker/paddleips.js', () => ({ paddleIps: vi.fn(async () => ['paddle']), ipAllowed: (ip) => ip === '1.2.3.4' }));
 vi.mock('../worker/google.js', async (orig) => ({ ...(await orig()), lookUp: vi.fn(), confirm: vi.fn() }));
 vi.mock('../worker/digest.js', async (orig) => ({ ...(await orig()), runDigest: vi.fn(async () => ({ sent: 0 })) }));
