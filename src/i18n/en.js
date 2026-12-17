@@ -1305,6 +1305,9 @@ export default {
   1803: 'Forecast made {0} · updated hourly',
   1804: 'Ridges block the lowest radar beams here: light snow from low clouds may not show on the live radar.',
   1805: 'Forecast made {0}',
+  2401: "Nowcast",
+  2402: "Nowcast: the latest radar moved on along its own track for the next 2 hours, blended into the model forecast after the first hour.",
+  2403: "Nowcast: Météo-France's radar nowcast for the next 3 hours, then blended into the model forecast.",
   1806: 'Notifications are off for SkiWithMe, so Android shows nothing while it records in the background. Tracking still works. To see it, open Settings → Apps → SkiWithMe → Notifications.',
   1807: "Eyes on the snow",
   1808: "SkiWithMe is paused while you're moving. It unlocks by itself when you stop.",
@@ -1430,7 +1433,4 @@ export default {
   1928: "Everything goes back to the starting look: costume, hat, colors and all.",
   1929: "No goggles",
   1930: "Your rider look, name, language and other settings follow this account to your other devices. Saved ski days stay on each phone.",
-  2401: "Nowcast",
-  2402: "Nowcast: the latest radar moved on along its own track for the next 2 hours, blended into the model forecast after the first hour.",
-  2403: "Nowcast: Météo-France's radar nowcast for the next 3 hours, then blended into the model forecast.",
 };

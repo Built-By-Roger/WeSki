@@ -798,6 +798,9 @@ export default {
   1803: 'Previsão feita às {0} · atualizada de hora a hora',
   1804: 'Aqui as cristas bloqueiam os feixes de radar mais baixos: a neve fraca de nuvens baixas pode não aparecer no radar ao vivo.',
   1805: 'Previsão feita às {0}',
+  2401: "Previsão imediata",
+  2402: "Previsão imediata: o radar mais recente deslocado segundo o seu próprio movimento nas próximas 2 horas, fundido com a previsão do modelo após a primeira hora.",
+  2403: "Previsão imediata: a previsão radar da Météo-France para as próximas 3 horas, depois fundida com a previsão do modelo.",
   1806: 'As notificações do SkiWithMe estão desativadas, então o Android não mostra nada enquanto grava em segundo plano. O rastreamento continua funcionando. Para ver, abra Configurações → Apps → SkiWithMe → Notificações.',
   1807: "Olhos na neve",
   1808: "O SkiWithMe fica em pausa enquanto você se move. Ele desbloqueia sozinho quando você para.",
@@ -923,7 +926,4 @@ export default {
   1928: "Tudo volta ao visual inicial: fantasia, chapéu, cores e o resto.",
   1929: "Sem óculos",
   1930: "O seu visual de rider, o nome, o idioma e as outras definições acompanham esta conta nos seus outros dispositivos. Os dias de ski guardados ficam em cada telefone.",
-  2401: "Previsão imediata",
-  2402: "Previsão imediata: o radar mais recente deslocado segundo o seu próprio movimento nas próximas 2 horas, fundido com a previsão do modelo após a primeira hora.",
-  2403: "Previsão imediata: a previsão radar da Météo-France para as próximas 3 horas, depois fundida com a previsão do modelo.",
 };

@@ -798,6 +798,9 @@ export default {
   1803: 'Previsione delle {0} · aggiornata ogni ora',
   1804: 'Qui le creste bloccano i fasci radar più bassi: la neve leggera da nubi basse potrebbe non comparire sul radar in diretta.',
   1805: 'Previsione delle {0}',
+  2401: "Nowcast",
+  2402: "Nowcast: l'ultimo radar spostato lungo il suo stesso movimento per le prossime 2 ore, sfumato nella previsione del modello dopo la prima ora.",
+  2403: "Nowcast: la previsione a brevissimo termine radar di Météo-France per le prossime 3 ore, poi sfumata nella previsione del modello.",
   1806: 'Le notifiche di SkiWithMe sono disattivate, quindi Android non mostra nulla mentre registra in background. Il tracciamento funziona comunque. Per vederla, apri Impostazioni → App → SkiWithMe → Notifiche.',
   1807: "Occhi sulla neve",
   1808: "SkiWithMe è in pausa mentre ti muovi. Si sblocca da solo quando ti fermi.",
@@ -923,7 +926,4 @@ export default {
   1928: "Tutto torna all’aspetto iniziale: costume, cappello, colori e tutto il resto.",
   1929: "Senza maschera",
   1930: "Il tuo look da rider, il nome, la lingua e le altre impostazioni ti seguono con questo account sugli altri dispositivi. Le giornate di sci salvate restano su ogni telefono.",
-  2401: "Nowcast",
-  2402: "Nowcast: l'ultimo radar spostato lungo il suo stesso movimento per le prossime 2 ore, sfumato nella previsione del modello dopo la prima ora.",
-  2403: "Nowcast: la previsione a brevissimo termine radar di Météo-France per le prossime 3 ore, poi sfumata nella previsione del modello.",
 };
