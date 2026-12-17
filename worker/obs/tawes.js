@@ -43,6 +43,7 @@ export const tawes = {
   // the stations stand in Austria (46.44-48.97 °N, 9.6-17.07 °E); the box leaves room for the 20 km window
   covers: (lat, lon) => lat > 46.2 && lat < 49.2 && lon > 9.3 && lon < 17.4,
   provides: { hourly: true, depth: true },
+  maxUrls: { hourly: 1, depth: 1 }, // addresses one call may ask for at most (the request budget, worker/obs/index.js)
   window: { maxKm: 20, maxGapM: 400 },
   gridded: false,
   needsSecret: null,

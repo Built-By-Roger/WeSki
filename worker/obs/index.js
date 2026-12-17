@@ -14,6 +14,7 @@ export const nwsObs = {
   label: 'US National Weather Service stations',
   covers: (lat, lon) => inUS(lat, lon),
   provides: { hourly: true, depth: false },
+  maxUrls: { hourly: 3, depth: 0 }, // the point, its station list, the observations (worker/observations.js)
   gridded: true,
   needsSecret: null,
   async hourly(site, _s, now, io) {
@@ -128,38 +129,106 @@ async function attempt(label, fn) {
 }
 
 /**
- * What the outside sources measured for a listed resort: per site the combined hourly rows of the last 96 hours, and the
- * snow depth of the best station (the summit's first, else the base's). Requests stay within `budget` (each source
- * call counts what its adapter may make, 3 at most; NWS stations 3).
+ * Subrequests one address can cost on the free plan: on a cold cache a cachedJson/cachedText call is cache.match, the
+ * fetch and cache.put, and Cloudflare counts all three. A warm call costs one; the budget always assumes the cold case.
  */
-export async function measuredFor(env, listed, now = Date.now(), { io = { json: cachedJson, text: cachedText, env }, budget = 24 } = {}) {
-  let spent = 0;
-  const take = (n) => (spent + n <= budget ? ((spent += n), true) : false);
+export const COST_PER_URL = 3;
+/** What /api/history may spend on outside sources. With the resort lookup (3), the store (1) and the usage counter's
+ * occasional write (1) a cold call stays at 39 of the free plan's 50 subrequests. */
+export const HISTORY_BUDGET = 34;
+
+/**
+ * The io the adapters get, metered: every address counts COST_PER_URL against the call's budget, the same address asked
+ * twice in one call (hourly, then depth, of the same station) is asked once and counts once, and an address past the
+ * budget is refused (the adapter fails, which is "not measured", never a guess). `reserve(n)` sets aside n addresses
+ * before a source is asked, so a source with several addresses (AMeDAS: three blocks) either fits whole or is skipped;
+ * `release()` gives back what it did not use. A depth call is not strict: it gets what is left, because its addresses are
+ * mostly the ones its station's hourly call already asked (free), and an address that does not fit fails it cleanly.
+ */
+export function meteredIo(io, budget) {
+  const memo = new Map();
+  let spent = 0, held = 0;
+  const ask = (kind, lane) => (url, ttl, headers, opts) => {
+    const key = `${kind} ${url} ${JSON.stringify(headers ?? {})}`;
+    if (memo.has(key)) return memo.get(key);
+    if (lane) {
+      if (lane.left < COST_PER_URL) return Promise.reject(new Error('request budget spent'));
+      lane.left -= COST_PER_URL;
+      held -= COST_PER_URL;
+    } else if (spent + held + COST_PER_URL > budget) return Promise.reject(new Error('request budget spent'));
+    spent += COST_PER_URL;
+    const p = io[kind](url, ttl, headers, opts);
+    memo.set(key, p);
+    return p;
+  };
+  return {
+    get spent() { return spent; },
+    /** A lane of n addresses for one source call, or null when they do not fit. */
+    reserve(n, { strict = true } = {}) {
+      const free = budget - spent - held;
+      const cost = strict ? n * COST_PER_URL : Math.min(n * COST_PER_URL, Math.max(0, free - (free % COST_PER_URL)));
+      if (cost > free) return null;
+      held += cost;
+      const lane = { left: cost };
+      return {
+        io: { json: ask('json', lane), text: ask('text', lane), env: io.env },
+        release() { held -= lane.left; lane.left = 0; },
+      };
+    },
+  };
+}
+
+/**
+ * What the outside sources measured for a listed resort: per site the combined hourly rows of the last 96 hours, and the
+ * snow depth of the best station (the summit's first, else the base's). Requests stay within `budget` subrequests: each
+ * source is asked only when all the addresses it may need (its `maxUrls`) still fit, at COST_PER_URL each.
+ */
+export async function measuredFor(env, listed, now = Date.now(), { io = { json: cachedJson, text: cachedText, env }, budget = HISTORY_BUDGET } = {}) {
+  const meter = meteredIo(io, budget);
+  const call = async (adapter, kind, run) => {
+    const lane = meter.reserve(adapter.maxUrls?.[kind] ?? 1, { strict: kind === 'hourly' });
+    if (!lane) return { skipped: true };
+    try {
+      return { value: await attempt(adapter.id, () => run(lane.io)) };
+    } finally {
+      lane.release();
+    }
+  };
   const { from, to } = historyWindow(now);
   const used = new Set();
   const out = { summit: [], base: [], depth: null, sources: [] };
-  await Promise.all(SITES.map(async (site) => {
-    const picked = plan(listed, site, env, 'hourly').slice(0, MAX_HOURLY).filter(() => take(3));
-    const got = await Promise.all(picked.map(({ adapter: a, station, site: at }) => attempt(a.id, () => a.hourly(station, at, now, io))));
-    const rows = got.map((g) => (g ?? []).filter((r) => r.ms >= from && r.ms <= to));
-    picked.forEach((p, i) => { if (rows[i].length) used.add(p.adapter.id); });
+  // the best source of each site is reserved before any site's second one, so a tight budget drops a second opinion first
+  const picked = SITES.map((site) => plan(listed, site, env, 'hourly').slice(0, MAX_HOURLY));
+  const pending = SITES.map(() => []);
+  for (let rank = 0; rank < MAX_HOURLY; rank++) {
+    SITES.forEach((_, i) => {
+      const p = picked[i][rank];
+      if (p) pending[i].push(call(p.adapter, 'hourly', (lane) => p.adapter.hourly(p.station, p.site, now, lane)).then((g) => ({ p, g })));
+    });
+  }
+  await Promise.all(SITES.map(async (site, i) => {
+    const got = await Promise.all(pending[i]);
+    const rows = got.map(({ g }) => (g.value ?? []).filter((r) => r.ms >= from && r.ms <= to));
+    got.forEach(({ p }, k) => { if (rows[k].length) used.add(p.adapter.id); });
     out[site] = combine(rows);
   }));
   // a station's reading at the summit or the base before any analysis (SNOWGRID answers for every point but is a model)
   const depthPlan = SITES.flatMap((siteName) => plan(listed, siteName, env, 'depth').map((p) => ({ ...p, siteName })));
   for (const p of [...depthPlan.filter((x) => !x.adapter.gridded), ...depthPlan.filter((x) => x.adapter.gridded)]) {
-    if (out.depth || !take(3)) break;
-    const d = await attempt(p.adapter.id, () => p.adapter.depth(p.station, now, io));
+    if (out.depth) break;
+    const got = await call(p.adapter, 'depth', (lane) => p.adapter.depth(p.station, now, lane));
+    if (got.skipped) continue; // a source with fewer addresses may still fit
+    const d = got.value;
     if (!d || !Number.isFinite(d.cm)) continue;
     out.depth = {
-      cm: Math.round(d.cm), at: d.at, change24h: d.change24h ?? null, newSnow24h: d.newSnow24h ?? null, analysis: !!d.analysis,
+      cm: Math.round(d.cm), at: d.at, daily: !!p.adapter.daily, change24h: d.change24h ?? null, newSnow24h: d.newSnow24h ?? null, analysis: !!d.analysis,
       source: p.adapter.id, label: p.adapter.label, station: p.adapter.gridded ? null : p.station.name ?? null,
       km: p.adapter.gridded ? null : p.station.km ?? null, alt: Number.isFinite(p.station.alt) ? Math.round(p.station.alt) : null, site: p.siteName,
     };
     used.add(p.adapter.id);
   }
   out.sources = [...used];
-  out.requests = spent;
+  out.requests = meter.spent;
   return out;
 }
 

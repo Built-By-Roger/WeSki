@@ -4,8 +4,7 @@
 // Source: the SLF Measurement API, https://measurement-api.slf.ch (OpenAPI at /openapi.json, read 2026-12-17).
 //   /public/api/imis/stations                                   every active station, WGS84 lat/lon and elevation (m)
 //   /public/api/imis/station/<code>/measurements?period_in_days=7          30-minute values
-//   /public/api/imis/station/<code>/measurements-precipitation?period_in_days=7   10-minute precipitation; only the
-//       stations with a gauge (94 of 207 on 2026-12-17) have it, the others answer 404 NO_DATA
+//   (/public/api/imis/station/<code>/measurements-precipitation has the unheated rain gauges: not used, see snow below)
 // period_in_days takes only 1, 3 or 7, so 7 is the shortest that covers the 96 hours of history (about 115 KB a station).
 // Licence: CC BY 4.0, credit "WSL Institute for Snow and Avalanche Research SLF" with a link to www.slf.ch
 // (https://www.slf.ch/en/services-and-products/slf-data-service, read 2026-12-17). The same page asks that the services
@@ -22,18 +21,18 @@
 // - wind: the mean of VW_30MIN_MEAN (vectorial 30-minute means) present in the hour; gust: the largest VW_30MIN_MAX
 //   (5-second peak) in the hour. m/s as served.
 // - depth: HS (cm) of the hour's last 30-minute value.
-// - snow, rain: only at a station with a precipitation gauge, and only when all six 10-minute sums of RR_10MIN_SUM in the
-//   hour are present: their sum (mm) is split by splitPrecip at the hour's mean station temperature (10:1 at 0 °C or
-//   colder). The API gives no hourly new snow (HN_1D in /imis/daily-snow is a daily value of the snowpack model), and
-//   snow is never derived from the depth, which settles and drifts: without a gauge, snow and rain are null.
+// - snow, rain: null, always. Most stations have a rain gauge, but SLF says the solar-powered stations "preclude the use
+//   of the heated and ventilated sensors" (description-of-automated-stations, read 2026-12-17), and that new snow "cannot
+//   be measured directly by automated stations". An unheated gauge misses snow in wind and when it ices, so its hours must
+//   not count as measured snowfall (snowMeasured), which is what lets confidence reach High. The gauge is not asked.
+//   Snow is never derived from the depth either, which settles and drifts.
 // - vis, code: null (not measured).
-import { measuredRow, splitPrecip, historyWindow, HOUR } from './common.js';
+import { measuredRow, historyWindow, HOUR } from './common.js';
 
 export const IMIS_BASE = 'https://measurement-api.slf.ch/public/api/imis';
 const TTL = 1800; // seconds; the data are 30-minute values, and SLF asks not to overload the service
 
 const measurementsUrl = (code) => `${IMIS_BASE}/station/${encodeURIComponent(code)}/measurements?period_in_days=7`;
-const precipitationUrl = (code) => `${IMIS_BASE}/station/${encodeURIComponent(code)}/measurements-precipitation?period_in_days=7`;
 const num = (x) => (typeof x === 'number' && Number.isFinite(x) ? x : null);
 
 /** The hour start a value stamped at `at` (end of its interval) belongs to. */
@@ -60,35 +59,12 @@ function hoursOf(measurements) {
   return out;
 }
 
-/** 10-minute precipitation sums into hourly mm: only hours with all six values present. Map(hour start -> mm). */
-export function hourlyPrecip(rows) {
-  const parts = new Map();
-  for (const r of Array.isArray(rows) ? rows : []) {
-    const at = Date.parse(r?.measure_date), mm = num(r?.RR_10MIN_SUM);
-    if (!Number.isFinite(at) || mm == null) continue;
-    const ms = hourEnding(at);
-    if (!parts.has(ms)) parts.set(ms, new Map());
-    parts.get(ms).set(at, mm);
-  }
-  const out = new Map();
-  for (const [ms, vals] of parts) if (vals.size === 6) out.set(ms, [...vals.values()].reduce((a, b) => a + b, 0));
-  return out;
-}
-
-async function precipitation(station, io) {
-  if (station.rr === false) return null; // the station list says it has no gauge: not asked
-  try {
-    return await io.json(precipitationUrl(station.id), TTL);
-  } catch {
-    return null; // 404 NO_DATA for a station without a gauge, or the service is down: snow and rain stay null
-  }
-}
-
 export const imis = {
   id: 'imis',
   label: 'WSL Institute for Snow and Avalanche Research SLF',
   covers: (lat, lon) => lat > 45.75 && lat < 47.9 && lon > 5.9 && lon < 10.6,
   provides: { hourly: true, depth: true },
+  maxUrls: { hourly: 1, depth: 1 }, // addresses one call may ask for at most (the request budget, worker/obs/index.js)
   window: { maxKm: 15, maxGapM: 400 },
   gridded: false,
   needsSecret: null,
@@ -96,7 +72,7 @@ export const imis = {
   /**
    * Every active IMIS station (Node, for the offline station builder). Three requests: the list, and the last 24 hours
    * of all stations' measurements and precipitation, to see which stations really report snow depth and precipitation.
-   * `rr` says whether the station has a precipitation gauge (so `hourly` does not ask the others).
+   * `rr` says whether the station has a rain gauge (kept for the record; the gauge is not used, see snow above).
    */
   async listStations(io) {
     const getJson = typeof io === 'function' ? async (url) => JSON.parse(await io(url)) : (url) => io.json(url, 86400);
@@ -115,25 +91,20 @@ export const imis = {
       }));
   },
 
-  /** The measured hours of historyWindow(now), oldest first. Two requests (one at a station without a gauge). */
+  /** The measured hours of historyWindow(now), oldest first: temperature, wind and depth, never precipitation. One request. */
   async hourly(station, site, now, io) {
-    const [measurements, rain] = await Promise.all([io.json(measurementsUrl(station.id), TTL), precipitation(station, io)]);
-    const hours = hoursOf(measurements);
-    const precip = hourlyPrecip(rain);
+    const hours = hoursOf(await io.json(measurementsUrl(station.id), TTL));
     const { from, to } = historyWindow(now);
     const rows = [];
     for (let ms = from; ms <= to; ms += HOUR) {
       const h = hours.get(ms);
-      const mm = precip.get(ms) ?? null;
-      if (!h && mm == null) continue;
-      const t = h ? mean(h.ta) : null;
-      const { snow, rain: rainMm } = splitPrecip(mm, t);
+      if (!h) continue;
       const row = measuredRow({
-        ms, t, snow, rain: rainMm,
-        wind: h ? mean(h.vw) : null,
-        gust: h?.gust.length ? Math.max(...h.gust) : null,
-        depth: h?.hs?.cm ?? null,
-        issued: h?.last ?? (mm != null ? ms + HOUR : null),
+        ms, t: mean(h.ta), snow: null, rain: null,
+        wind: mean(h.vw),
+        gust: h.gust.length ? Math.max(...h.gust) : null,
+        depth: h.hs?.cm ?? null,
+        issued: h.last,
       }, 'imis', station, site);
       if (row) rows.push(row);
     }

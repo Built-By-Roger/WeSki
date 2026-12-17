@@ -30,6 +30,7 @@ export const snowgrid = {
     return x >= GRID.xMin && x <= GRID.xMax && y >= GRID.yMin && y <= GRID.yMax;
   },
   provides: { hourly: false, depth: true },
+  maxUrls: { hourly: 0, depth: 1 }, // addresses one call may ask for at most (the request budget, worker/obs/index.js)
   window: { maxKm: 0, maxGapM: 0 }, // gridded: not used
   gridded: true,
   needsSecret: null,

@@ -77,6 +77,7 @@ export const smn = {
   label: 'MeteoSwiss',
   covers: (lat, lon) => lat > 45.75 && lat < 47.9 && lon > 5.9 && lon < 10.6,
   provides: { hourly: true, depth: true },
+  maxUrls: { hourly: 2, depth: 2 }, // addresses one call may ask for at most (the request budget, worker/obs/index.js)
   window: { maxKm: 15, maxGapM: 400 },
   gridded: false,
   needsSecret: null,

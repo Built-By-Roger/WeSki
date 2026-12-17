@@ -110,6 +110,7 @@ export const meteofrance = {
   label: 'Météo-France',
   covers: (lat, lon) => lat >= 41.3 && lat <= 51.2 && lon >= -5.2 && lon <= 9.6,
   provides: { hourly: true, depth: true },
+  maxUrls: { hourly: 1, depth: 1 }, // addresses one call may ask for at most (the request budget, worker/obs/index.js)
   window: { maxKm: 25, maxGapM: 400 },
   gridded: false,
   needsSecret: SECRET,

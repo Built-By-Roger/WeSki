@@ -37,18 +37,27 @@ async function gunzipText(stream) {
   return new Response(stream.pipeThrough(new DecompressionStream('gzip'))).text();
 }
 
-/** An R2 object as text through Cloudflare's cache (the key carries the run, so a new run is a new key). */
+/**
+ * An R2 object as text, kept in this Worker's memory for `ttl` seconds (the key carries the run, so a new run is a new
+ * key). Not through Cloudflare's cache: there a miss costs three subrequests (match, R2 get, put) and a hit one, the same
+ * as the R2 get itself, so the cache saved nothing of the free plan's 50 per call (overseer review of #557).
+ */
+const MEMORY_MAX = 24;
+const memory = new Map();
 export async function r2Text(env, key, ttl) {
-  const cache = typeof caches !== 'undefined' ? caches.default : null;
-  const req = new Request(`https://models.invalid/${key}`);
-  const hit = cache && (await cache.match(req));
-  if (hit) return hit.text();
+  const now = Date.now();
+  const hit = memory.get(key);
+  if (hit && now - hit.at < ttl * 1000) return hit.text;
   const obj = await env.MAPS?.get(key);
   if (!obj) return null;
   const text = key.endsWith('.gz') ? await gunzipText(obj.body) : await obj.text();
-  if (cache) await cache.put(req, new Response(text, { headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${ttl}` } }));
+  memory.delete(key);
+  memory.set(key, { at: now, text });
+  while (memory.size > MEMORY_MAX) memory.delete(memory.keys().next().value);
   return text;
 }
+/** For tests: forget the objects kept in memory. */
+export const forgetModels = () => memory.clear();
 
 const runKey = (iso) => iso.replace(/[-:TZ]/g, '');
 

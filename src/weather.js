@@ -56,7 +56,7 @@ const num = (x) => (Number.isFinite(x) ? x : null);
 /** The server's snow depth if it is a real measurement: a number of centimetres and where it was measured. */
 export function validDepth(d) {
   if (!d || !Number.isFinite(d.cm) || d.cm < 0 || typeof d.at !== 'number') return null;
-  return { cm: d.cm, at: d.at, change24h: num(d.change24h), newSnow24h: num(d.newSnow24h), analysis: d.analysis === true, source: String(d.source ?? ''), label: String(d.label ?? ''), station: String(d.station ?? ''), km: num(d.km), alt: num(d.alt) };
+  return { cm: d.cm, at: d.at, change24h: num(d.change24h), newSnow24h: num(d.newSnow24h), analysis: d.analysis === true, daily: d.daily === true, source: String(d.source ?? ''), label: String(d.label ?? ''), station: String(d.station ?? ''), km: num(d.km), alt: num(d.alt) };
 }
 const historyId = (place) => (/^[a-z0-9-]{2,40}$/.test(place.id || '') && !place.id.startsWith('pin-') ? place.id : null);
 

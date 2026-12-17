@@ -71,6 +71,7 @@ export const inca = {
     return x >= INCA_GRID.xMin && x <= INCA_GRID.xMax && y >= INCA_GRID.yMin && y <= INCA_GRID.yMax;
   },
   provides: { hourly: true, depth: false },
+  maxUrls: { hourly: 1, depth: 0 }, // addresses one call may ask for at most (the request budget, worker/obs/index.js)
   window: { maxKm: 0, maxGapM: 0 }, // gridded: not used
   gridded: true,
   needsSecret: null,

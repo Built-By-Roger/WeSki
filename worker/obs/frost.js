@@ -122,6 +122,7 @@ export const frost = {
   label: 'MET Norway (Frost)',
   covers: (lat, lon) => (lat >= 57.8 && lat <= 71.4 && lon >= 4.3 && lon <= 31.3) || (lat >= 74 && lat <= 81 && lon >= 10 && lon <= 34),
   provides: { hourly: true, depth: true },
+  maxUrls: { hourly: 1, depth: 1 }, // addresses one call may ask for at most (the request budget, worker/obs/index.js)
   window: { maxKm: 30, maxGapM: 400 },
   gridded: false,
   needsSecret: SECRET,

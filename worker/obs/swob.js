@@ -85,6 +85,7 @@ export const swob = {
   label: 'Environment and Climate Change Canada',
   covers: (lat, lon) => inCanada(lat, lon),
   provides: { hourly: true, depth: true },
+  maxUrls: { hourly: 3, depth: 3 }, // addresses one call may ask for at most (the request budget, worker/obs/index.js)
   window: { maxKm: 20, maxGapM: 400 },
   gridded: false,
   needsSecret: null,

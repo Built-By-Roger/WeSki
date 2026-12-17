@@ -92,6 +92,7 @@ export const amedas = {
   label: 'Japan Meteorological Agency (AMeDAS)',
   covers: (lat, lon) => lat > 24 && lat < 46 && lon > 122 && lon < 149,
   provides: { hourly: true, depth: true },
+  maxUrls: { hourly: 3, depth: 3 }, // addresses one call may ask for at most (the request budget, worker/obs/index.js)
   window: { maxKm: 15, maxGapM: 400 },
   gridded: false,
   needsSecret: null,

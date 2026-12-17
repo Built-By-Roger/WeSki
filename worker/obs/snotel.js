@@ -112,6 +112,7 @@ export const snotel = {
   label: 'USDA NRCS SNOTEL',
   covers: (lat, lon) => inUS(lat, lon),
   provides: { hourly: true, depth: true },
+  maxUrls: { hourly: 2, depth: 2 }, // addresses one call may ask for at most (the request budget, worker/obs/index.js)
   window: { maxKm: 30, maxGapM: 500 },
   gridded: false,
   needsSecret: null,

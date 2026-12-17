@@ -29,6 +29,17 @@ describe('snow depth card', () => {
     expect(html).not.toContain('away');
   });
 
+  it('a daily source (GHCN-Daily) shows only the UTC date it was measured, never an hour', () => {
+    const at = Date.UTC(2026, 11, 16); // the end of 15 December, UTC
+    const html = snowDepthCard({ ...STATION, at, daily: true }, today);
+    const day = new Date(at - 1).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+    expect(html).toContain(day);
+    expect(html).toContain('15');
+    expect(html).not.toMatch(/\d:\d\d/);
+    expect(validDepth({ cm: 50, at, daily: true }).daily).toBe(true);
+    expect(validDepth({ cm: 50, at, daily: 'yes' }).daily).toBe(false);
+  });
+
   it('shows nothing without a reading, or on another day', () => {
     expect(snowDepthCard(null, today)).toBe('');
     expect(snowDepthCard(STATION, tomorrow)).toBe('');

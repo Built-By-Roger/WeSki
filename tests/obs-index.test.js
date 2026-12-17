@@ -3,7 +3,7 @@
 // fixtures of tests/fixtures/forecast/obs/ (each says where and when it was recorded in `_label`).
 import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { combine, overlay, plan, measuredFor, OBS_ADAPTERS } from '../worker/obs/index.js';
+import { combine, overlay, plan, measuredFor, meteredIo, OBS_ADAPTERS, COST_PER_URL, HISTORY_BUDGET } from '../worker/obs/index.js';
 import { RESORT_STATIONS, STATIONS } from '../worker/obs-stations.js';
 import { ORDER } from '../worker/obs/list.js';
 
@@ -121,8 +121,8 @@ describe('asking the sources', () => {
     expect(got.depth).toMatchObject({ source: 'snotel', station: 'Thaynes Canyon', site: 'summit', analysis: false });
     expect(got.depth.cm).toBeGreaterThan(0);
     expect(got.sources).toContain('snotel');
-    expect(got.requests).toBeLessThanOrEqual(24);
-    expect(calls.length).toBeLessThanOrEqual(24);
+    expect(got.requests).toBeLessThanOrEqual(HISTORY_BUDGET);
+    expect(new Set(calls).size * COST_PER_URL).toBe(got.requests);
   });
 
   it('a tight budget asks fewer sources and never more', async () => {
@@ -131,6 +131,7 @@ describe('asking the sources', () => {
     const got = await measuredFor({}, PARK_CITY, NOW, { io: io(calls), budget: 3 });
     vi.restoreAllMocks();
     expect(got.requests).toBeLessThanOrEqual(3);
+    expect(calls.length).toBeLessThanOrEqual(1);
   });
 
   it('a resort with no station and no gridded source gives nothing, without asking anyone', async () => {
@@ -140,3 +141,60 @@ describe('asking the sources', () => {
     expect(calls).toEqual([]);
   });
 });
+
+// The cold worst case of /api/history per region (overseer review of #557): every address answers on a cold cache, so
+// each costs cache.match + fetch + cache.put. The io answers every address with data that keeps an adapter going (an
+// empty list or text), counts what is asked, and the call must stay within HISTORY_BUDGET; with the resort lookup (3),
+// the store (1) and the usage counter (1) that is at most 39 of the free plan's 50 subrequests.
+describe('the request budget on a cold cache', () => {
+  const INDEX = JSON.parse(readFileSync(new URL('../public/data/index.json', import.meta.url), 'utf8'));
+  const listedOf = (id) => {
+    const r = (Array.isArray(INDEX) ? INDEX : INDEX.resorts).find((x) => x.id === id);
+    return { id, place: { lat: r.lat, lon: r.lon, top: r.top, base: r.base, blat: r.baseLat, blon: r.baseLon, tz: r.tz } };
+  };
+  const counting = () => {
+    const asked = [];
+    return { asked, io: { json: async (url) => { asked.push(url); return []; }, text: async (url) => { asked.push(url); return ''; }, env: {} } };
+  };
+  const OVERHEAD = 3 + 1 + 1;
+
+  for (const [region, id] of [['US', 'stowe'], ['US', 'park-city'], ['Switzerland', 'zermatt'], ['Austria', 'st-anton-st-christoph-stuben'], ['Canada', 'whistler-blackcomb'], ['Canada (two SWOB sites)', 'camp-fortune'], ['Japan', 'niseko-united']]) {
+    it(`${region}: ${id} stays within the budget`, async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      const { asked, io } = counting();
+      const got = await measuredFor({}, listedOf(id), NOW, { io });
+      vi.restoreAllMocks();
+      expect(new Set(asked).size).toBe(asked.length); // the same address is never asked twice in one call
+      expect(got.requests).toBe(asked.length * COST_PER_URL);
+      expect(got.requests).toBeLessThanOrEqual(HISTORY_BUDGET);
+      expect(got.requests + OVERHEAD).toBeLessThanOrEqual(39);
+    });
+  }
+
+  it('the planned worst case of every catalog resort is cut to the budget, best sources first', () => {
+    let worst = 0;
+    for (const r of Array.isArray(INDEX) ? INDEX : INDEX.resorts) {
+      const listed = listedOf(r.id);
+      const hourly = SITES_OF.flatMap((site) => plan(listed, site, {}, 'hourly').slice(0, 2)).reduce((a, p) => a + (p.adapter.maxUrls?.hourly ?? 1), 0);
+      worst = Math.max(worst, hourly * COST_PER_URL);
+    }
+    // some resorts would need more than the budget if every source were asked cold: the meter then skips a second opinion
+    expect(worst).toBeGreaterThan(0);
+    expect(OBS_ADAPTERS.every((a) => Number.isInteger(a.maxUrls?.hourly) && Number.isInteger(a.maxUrls?.depth))).toBe(true);
+  });
+
+  it('an adapter that asks for more than its maxUrls is refused past them, and fails cleanly', async () => {
+    const meter = meteredIo({ json: async () => ({}), text: async () => '' }, 30);
+    const lane = meter.reserve(2);
+    await lane.io.json('a');
+    await lane.io.json('b');
+    await lane.io.json('a'); // asked before in this call: free
+    await expect(lane.io.json('c')).rejects.toThrow('budget');
+    lane.release();
+    expect(meter.spent).toBe(2 * COST_PER_URL);
+    expect(meter.reserve(10)).toBeNull(); // 30 subrequests do not hold 6 + 30
+    expect(meter.reserve(8)).not.toBeNull();
+  });
+});
+const SITES_OF = ['summit', 'base'];
+

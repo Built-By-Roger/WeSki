@@ -1,7 +1,8 @@
 // SLF IMIS stations (worker/obs/imis.js, issue #555), read from recorded answers (tests/fixtures/forecast/obs/imis-*.json).
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { imis, hourlyPrecip } from '../worker/obs/imis.js';
+import { imis } from '../worker/obs/imis.js';
+import { combine } from '../worker/obs/index.js';
 import { pickStation, historyWindow, HOUR } from '../worker/obs/common.js';
 
 const fx = (name) => JSON.parse(readFileSync(new URL(`./fixtures/forecast/obs/imis-${name}.json`, import.meta.url), 'utf8')).body;
@@ -62,44 +63,25 @@ describe('IMIS hourly', () => {
     expect(r.feels).toBeLessThanOrEqual(r.t);
   });
 
-  it('takes precipitation only from whole hours of the gauge, and splits it by the station temperature', async () => {
-    const { io } = stubIo();
-    const rows = await imis.hourly(ZER2, { lat: 46.04, lon: 7.73, alt: 2752 }, NOW, io);
-    // 0.2 mm in the 10 minutes to 01:30 on 14 December, at a station below freezing: 0.2 cm of snow in the hour from 01:00
-    const wet = rows.find((x) => x.ms === Date.UTC(2026, 11, 14, 1));
-    expect(wet.t).toBeLessThan(0);
-    expect(wet).toMatchObject({ snow: 0.2, rain: 0 });
-    // a dry hour with all six values is measured as dry: 0, not null
-    expect(rows.find((x) => x.ms === Date.UTC(2026, 11, 16, 10))).toMatchObject({ snow: 0, rain: 0 });
-    // the last hour (02:00 to 03:00) has only four of its six 10-minute values recorded: not measured, so null
-    const last = rows.find((x) => x.ms === Date.UTC(2026, 11, 17, 2));
-    expect(last.t).not.toBeNull();
-    expect(last.snow).toBeNull();
-    expect(last.rain).toBeNull();
-    expect(hourlyPrecip([{ measure_date: '2026-12-17T02:10:00Z', RR_10MIN_SUM: 1 }]).size).toBe(0);
-  });
-
-  it('keeps snow, rain and depth null at a wind station without a gauge or a depth sensor, and asks once', async () => {
+  it('never takes snow or rain from the unheated gauge, so no hour counts as measured snowfall', async () => {
     const { io, calls } = stubIo();
-    const rows = await imis.hourly(ZER1, { lat: 46.05, lon: 7.74, alt: 3345 }, NOW, io);
-    expect(calls).toHaveLength(1); // rr: false, so the precipitation is not asked for
-    expect(rows.length).toBeGreaterThan(90);
-    for (const r of rows) {
-      expect([r.snow, r.rain, r.depth]).toEqual([null, null, null]);
-      expect(r.t).not.toBeNull();
+    for (const station of [ZER2, ZER1, { ...ZER1, rr: undefined }]) {
+      const rows = await imis.hourly(station, { lat: 46.05, lon: 7.74, alt: 3000 }, NOW, io);
+      expect(rows.length).toBeGreaterThan(90);
+      for (const r of rows) {
+        expect([r.snow, r.rain]).toEqual([null, null]);
+        expect(r.t).not.toBeNull();
+      }
+      expect(combine([rows]).some((r) => r.snowMeasured)).toBe(false);
     }
-    // without the station list's rr the gauge is asked for, and its 404 leaves snow null
-    const second = stubIo();
-    const again = await imis.hourly({ ...ZER1, rr: undefined }, { lat: 46.05, lon: 7.74, alt: 3345 }, NOW, second.io);
-    expect(second.calls).toHaveLength(2);
-    expect(again.every((r) => r.snow === null)).toBe(true);
-    expect(fx('zer1-precipitation')).toMatchObject({ code: 'NO_DATA', status: 404 });
+    expect(calls.some((c) => c.url.includes('precipitation'))).toBe(false);
+    expect(fx('zer2-precipitation').some((r) => r.RR_10MIN_SUM > 0)).toBe(true); // the gauge did report
   });
 
-  it('uses at most two requests, cached for 30 minutes', async () => {
+  it('uses one request, cached for 30 minutes', async () => {
     const { io, calls } = stubIo();
     await imis.hourly(ZER2, { lat: 46.04, lon: 7.73, alt: 2752 }, NOW, io);
-    expect(calls).toHaveLength(2);
+    expect(calls).toHaveLength(imis.maxUrls.hourly);
     expect(calls.every((c) => c.ttl === 1800)).toBe(true);
   });
 });

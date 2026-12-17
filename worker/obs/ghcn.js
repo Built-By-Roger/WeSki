@@ -61,6 +61,8 @@ export const ghcn = {
   label: 'NOAA NCEI GHCN-Daily',
   covers: () => true,
   provides: { hourly: false, depth: true },
+  daily: true, // one value per UTC day: the app shows its date, not a time
+  maxUrls: { hourly: 0, depth: 1 }, // addresses one call may ask for at most (the request budget, worker/obs/index.js)
   window: { maxKm: 20, maxGapM: 400 },
   gridded: false,
   needsSecret: null,
