@@ -923,4 +923,7 @@ export default {
   1928: "Alles gaat terug naar het begin: kostuum, muts, kleuren en de rest.",
   1929: "Geen skibril",
   1930: "Je rider-look, naam, taal en andere instellingen gaan met dit account mee naar je andere apparaten. Opgeslagen skidagen blijven op elke telefoon.",
+  2401: "Nowcast",
+  2402: "Nowcast: het nieuwste radarbeeld verder geschoven langs zijn eigen baan voor de komende 2 uur, na het eerste uur overgevloeid in de modelverwachting.",
+  2403: "Nowcast: de radar-nowcast van Météo-France voor de komende 3 uur, daarna overgevloeid in de modelverwachting.",
 };

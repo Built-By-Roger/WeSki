@@ -923,4 +923,7 @@ export default {
   1928: "Todo vuelve al aspecto inicial: disfraz, gorro, colores y todo lo demás.",
   1929: "Sin gafas",
   1930: "Tu aspecto de rider, tu nombre, el idioma y los demás ajustes te siguen con esta cuenta a tus otros dispositivos. Los días de esquí guardados se quedan en cada teléfono.",
+  2401: "Predicción inmediata",
+  2402: "Predicción inmediata: el último radar desplazado según su propio movimiento durante las próximas 2 horas, fundido con la previsión del modelo después de la primera hora.",
+  2403: "Predicción inmediata: la predicción radar de Météo-France para las próximas 3 horas, luego fundida con la previsión del modelo.",
 };

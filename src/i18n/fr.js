@@ -923,4 +923,7 @@ export default {
   1928: "Tout revient à l’apparence de départ : costume, chapeau, couleurs et le reste.",
   1929: "Sans masque",
   1930: "Ton look de rider, ton nom, la langue et les autres réglages te suivent avec ce compte sur tes autres appareils. Les journées de ski enregistrées restent sur chaque téléphone.",
+  2401: "Prévision immédiate",
+  2402: "Prévision immédiate : le dernier radar prolongé selon son propre déplacement pour les 2 prochaines heures, fondu dans la prévision du modèle après la première heure.",
+  2403: "Prévision immédiate : la prévision immédiate radar de Météo-France pour les 3 prochaines heures, puis fondue dans la prévision du modèle.",
 };

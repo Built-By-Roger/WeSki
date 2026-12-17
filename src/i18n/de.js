@@ -923,4 +923,7 @@ export default {
   1928: "Alles kehrt zum Startaussehen zurück: Kostüm, Hut, Farben und alles andere.",
   1929: "Keine Skibrille",
   1930: "Dein Fahrer-Look, dein Name, die Sprache und die anderen Einstellungen folgen diesem Konto auf deine anderen Geräte. Gespeicherte Skitage bleiben auf dem jeweiligen Telefon.",
+  2401: "Nowcast",
+  2402: "Nowcast: das neueste Radarbild entlang seiner eigenen Zugbahn für die nächsten 2 Stunden weitergeführt, nach der ersten Stunde in die Modellvorhersage überblendet.",
+  2403: "Nowcast: die Radar-Kurzfristvorhersage von Météo-France für die nächsten 3 Stunden, danach in die Modellvorhersage überblendet.",
 };

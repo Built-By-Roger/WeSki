@@ -1430,4 +1430,7 @@ export default {
   1928: "Everything goes back to the starting look: costume, hat, colors and all.",
   1929: "No goggles",
   1930: "Your rider look, name, language and other settings follow this account to your other devices. Saved ski days stay on each phone.",
+  2401: "Nowcast",
+  2402: "Nowcast: the latest radar moved on along its own track for the next 2 hours, blended into the model forecast after the first hour.",
+  2403: "Nowcast: Météo-France's radar nowcast for the next 3 hours, then blended into the model forecast.",
 };

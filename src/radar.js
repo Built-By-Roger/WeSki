@@ -25,8 +25,16 @@ export const inJapan = (lat, lon) => lat > 24 && lat < 46 && lon > 122 && lon < 
 export const inEurope = (lat, lon) => lat > 42 && lat < 50 && lon > 4 && lon < 17.5;
 
 /**
+ * Mountains that Météo-France's radar nowcast (PIAF) can serve: France, and western Switzerland where no German radar
+ * reaches (Valais, Vaud, Fribourg, the Bernese Oberland west of 8 E). They are 'fr': exactly as 'eu' (German radar
+ * where it reaches, ICON-EU) until the server has a Météo-France key, then Météo-France's live radar picture and nowcast.
+ */
+export const meteoFrance = (reg, lat, lon) => /France$/.test(reg) || (/Switzerland/.test(reg) && lon < 8 && !dwdReaches(lat, lon));
+const dwdReaches = (lat, lon) => SITES.eu.some(([, a, b]) => km(lat, lon, a, b) <= 140);
+
+/**
  * Which radar serves a mountain: 'us' (lower 48), 'ak' (Alaska: live radar only), 'ca' (Canada), 'jp' (Japan), 'eu' (the
- * Alps and their neighbours), or null (none). By its region where the index gives one (a Canadian mountain near the
+ * Alps and their neighbours), 'fr' (France and western Switzerland: see meteoFrance), or null (none). By its region where the index gives one (a Canadian mountain near the
  * border is Canada's).
  */
 export function sourceOf(place) {
@@ -34,7 +42,7 @@ export function sourceOf(place) {
   const { lat, lon } = place, reg = place.region || '';
   if (/Canada$/.test(reg)) return inCanada(lat, lon) ? 'ca' : null;
   if (/Japan$/.test(reg)) return inJapan(lat, lon) ? 'jp' : null;
-  if (/(France|Switzerland|Austria|Italy|Germany)$/.test(reg)) return inEurope(lat, lon) ? 'eu' : null;
+  if (/(France|Switzerland|Austria|Italy|Germany)$/.test(reg)) return !inEurope(lat, lon) ? null : meteoFrance(reg, lat, lon) ? 'fr' : 'eu';
   if (reg && !/USA$/.test(reg)) return null;
   return inMosaic(lat, lon) ? 'us' : inAlaska(lat, lon) ? 'ak' : !reg && inCanada(lat, lon) ? 'ca' : !reg && inJapan(lat, lon) ? 'jp' : !reg && inEurope(lat, lon) ? 'eu' : null;
 }
@@ -51,6 +59,7 @@ export const SOURCES = {
   ca: { hours: 12, sites: [...SITES.ca, ...NEXRAD] },
   jp: { hours: 15, sites: SITES.jp },
   eu: { hours: 60, sites: SITES.eu, reach: 140 },
+  fr: { hours: 60, sites: SITES.eu, reach: 140 },
 };
 
 const mercX = (lon) => R_EARTH * lon * D2R;
@@ -100,7 +109,7 @@ export function coverage(place, view = VIEW) {
   if (!best) return { tier: 'poor', site: null, km: null, above: null, tilt: 0.5, ridges: false, src };
   const above = Math.round(best.beam - (place.base ?? 0));
   const tier = tierOf(above);
-  return { tier: src === 'eu' && tier === 'good' ? 'limited' : tier, site: best.site, km: best.km, above, tilt: 0.5, ridges: false, src };
+  return { tier: (src === 'eu' || src === 'fr') && tier === 'good' ? 'limited' : tier, site: best.site, km: best.km, above, tilt: 0.5, ridges: false, src };
 }
 
 /**
@@ -118,6 +127,8 @@ export function frameTimes(latestIso, n = FRAMES, stepMin = STEP_MIN) {
 // The service's reflectivity colours, one per dBZ from -27 to 72 (read off its own colour key).
 const PAL_HEX = '8e837c90867392896a948c619590589995589e9b61a4a26baaa875b0af7fb5b588bcbc92c2c39cc9caa6cfd1afcfd1b4c8cbb4c1c5b4babfb4b4b9b4adb3b4a8aeb5a2a9b59da3b5979eb58f98b48590b17c89af7281ac687aaa6074a75a6fa6536aa44d66a24660a04666a44b76ae5186b75695c15ca5cb5db1cb5bbac258c2b956cab053d2a74cd6943ed67730d65b22d63f15d6230ece140dbf130daf120ca0110b90100b840f0a7b0d0a730c0a6b0b09620a226b0853860784a005b5bb03e7d501fdde05f9d40ef5cb17f0c120ecb82aecb329f1b321f5b217f9b20efdb105f60202e30505d10809be0b0cac0f10a40e0fa70c0caa0809ad0505b00202fdf1fff7d5fef1bafeeb9efde682fde674fcec75fdf175fef775fefc75ffa400f89300ef8300e77200df6200d6';
 const PAL = Array.from({ length: PAL_HEX.length / 6 }, (_, i) => [0, 2, 4].map((o) => parseInt(PAL_HEX.slice(i * 6 + o, i * 6 + o + 2), 16)));
+/** The colour the US live radar draws a strength in (the server draws Météo-France's pictures in it, read back with dbzOf). */
+export const colourOfDbz = (dbz) => PAL[Math.max(0, Math.min(PAL.length - 1, Math.round(dbz) + 27))];
 const dbzMemo = new Map();
 /** Radar strength (dBZ) of one pixel of the reflectivity picture, from its colour. */
 export function dbzOf(r, g, b) {

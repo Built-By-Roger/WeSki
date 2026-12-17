@@ -923,4 +923,7 @@ export default {
   1928: "Tutto torna all’aspetto iniziale: costume, cappello, colori e tutto il resto.",
   1929: "Senza maschera",
   1930: "Il tuo look da rider, il nome, la lingua e le altre impostazioni ti seguono con questo account sugli altri dispositivi. Le giornate di sci salvate restano su ogni telefono.",
+  2401: "Nowcast",
+  2402: "Nowcast: l'ultimo radar spostato lungo il suo stesso movimento per le prossime 2 ore, sfumato nella previsione del modello dopo la prima ora.",
+  2403: "Nowcast: la previsione a brevissimo termine radar di Météo-France per le prossime 3 ore, poi sfumata nella previsione del modello.",
 };
