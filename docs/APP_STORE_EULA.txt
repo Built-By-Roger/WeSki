@@ -4,7 +4,7 @@ This is the licence agreement for the SkiWithMe app. It is the same text as our 
 at https://skiwithme.builtbyroger.app/legal/terms, which you also accept in the app before first use.
 
 Terms of Use and End-User Licence Agreement
-Last updated 15 December 2026
+Last updated 17 December 2026
 Please read the safety section (section 3). SkiWithMe is a recreational guide, not a safety device. Skiing and snowboarding are dangerous. Maps, ratings, closures, directions, positions, forecasts and lift waits in the app can be wrong or out of date. Resort signs, ropes, closures, staff and ski patrol always come first, and you are responsible for where and how you ski.
 
 YOUR USE OF THIS REAL TIME ROUTE GUIDANCE APPLICATION IS AT YOUR SOLE RISK. LOCATION DATA MAY NOT BE ACCURATE.
