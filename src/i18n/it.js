@@ -526,6 +526,7 @@ export default {
   2554: "Fondo sottile: {0}",
   2603: "Manto nevoso sottile, circa {0} alla base: aspettati poche piste aperte. Non conta nel punteggio, così le montagne senza misura dell'altezza neve si confrontano in modo equo.",
   2604: "stima del modello meteo",
+  2605: "Tempo da innevamento nella notte: abbastanza freddo e secco per i cannoni da neve per circa {0} ore. Se questa località produce neve, le piste battute possono avere neve programmata fresca.",
   1402: 'Tieni nella mia lista',
   1450: 'Date della stagione sconosciute. Questo punteggio presuppone che gli impianti siano aperti.',
   1451: 'Le date della stagione di alcune montagne sono sconosciute: i loro punteggi presuppongono che gli impianti siano aperti.',

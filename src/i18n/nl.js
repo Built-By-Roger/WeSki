@@ -526,6 +526,7 @@ export default {
   2554: "Dunne basis: {0}",
   2603: "Dun sneeuwdek, ongeveer {0} bij het dalstation: verwacht weinig open terrein. Telt niet mee in de score, zodat bergen zonder sneeuwhoogtemeting eerlijk vergelijkbaar blijven.",
   2604: "schatting van het weermodel",
+  2605: "Sneeuwkanonweer vannacht: ongeveer {0} uur koud en droog genoeg voor sneeuwkanonnen. Als dit skigebied sneeuw maakt, kunnen geprepareerde pistes verse kunstsneeuw hebben.",
   1402: 'Bewaren in mijn lijst',
   1450: 'Seizoensdata onbekend. Deze score gaat ervan uit dat de liften draaien.',
   1451: 'Voor sommige bergen zijn de seizoensdata onbekend: hun scores gaan ervan uit dat de liften draaien.',

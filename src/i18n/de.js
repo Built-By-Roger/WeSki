@@ -526,6 +526,7 @@ export default {
   2554: "Dünne Unterlage: {0}",
   2603: "Dünne Schneedecke, etwa {0} an der Talstation: Rechne mit wenig offenem Gelände. Nicht in der Bewertung enthalten, damit Berge ohne Schneehöhenmessung fair vergleichbar bleiben.",
   2604: "Schätzung des Wettermodells",
+  2605: "Beschneiungswetter in der Nacht: etwa {0} Stunden kalt und trocken genug für Schneekanonen. Wenn dieses Skigebiet beschneit, können präparierte Pisten frischen Kunstschnee haben.",
   1402: 'In meiner Liste behalten',
   1450: 'Saisondaten unbekannt. Diese Bewertung geht davon aus, dass die Lifte fahren.',
   1451: 'Für einige Berge sind die Saisondaten unbekannt: Ihre Bewertungen gehen davon aus, dass die Lifte fahren.',

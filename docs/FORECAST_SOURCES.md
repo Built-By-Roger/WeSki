@@ -303,8 +303,10 @@ dry measured hour keeps only a code without precipitation, otherwise it becomes 
   new one if the key is older than the subscription). Without that subscription the portal answers 403 and the source
   stays empty.
 - `FROST_CLIENT_ID`: a free client ID from frost.met.no/auth/requestCredentials.html.
-  Frost's station list needs the ID too: until `tools/build_obs_stations.mjs` is rerun with it, the table
-  (`worker/obs-stations.js`) has no Norwegian station and Frost is never asked.
+  Frost's station list needs the ID too. The table (`worker/obs-stations.js`) has had Frost stations since #586
+  (`--only frost` run of `tools/build_obs_stations.mjs`: 1,576 stations listed, 310 chosen for 199 resorts in Norway
+  and along the Swedish border, 383 hourly and 449 snow depth choices); the Worker asks Frost only once
+  `FROST_CLIENT_ID` is in its secrets.
 
 Each goes into the Worker's secrets (Cloudflare dashboard → the Worker → Settings → Variables and secrets), never into
 chat or the repository. Without the secret the source is skipped, and its stations stay in the table.

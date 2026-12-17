@@ -526,6 +526,7 @@ export default {
   2554: "Base fina: {0}",
   2603: "Cobertura de neve fina, cerca de {0} na base: espere pouco terreno aberto. Não entra na pontuação, para comparar de forma justa as montanhas sem medição de neve.",
   2604: "estimativa do modelo meteorológico",
+  2605: "Tempo para produção de neve durante a noite: frio e seco o suficiente para canhões de neve durante cerca de {0} horas. Se esta estância produz neve, as pistas preparadas podem ter neve artificial fresca.",
   1402: 'Manter na minha lista',
   1450: 'Datas da temporada desconhecidas. Esta pontuação pressupõe que os teleféricos estão a funcionar.',
   1451: 'As datas da temporada de algumas montanhas são desconhecidas: as pontuações pressupõem que os teleféricos estão a funcionar.',

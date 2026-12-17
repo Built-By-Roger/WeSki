@@ -74,6 +74,8 @@ async function fetchPoint(lat, lon, alt, tz, grid) {
   const snowIntervals = new Array(grid.length).fill(null);
   const snow = nwsSeries(g.snowfallAmount, grid, true, snowIntervals).map((mm) => (mm == null ? null : mm / 10));
   const vis = nwsSeries(g.visibility, grid);
+  // % at the grid cell's height, not corrected to the site (issue #587, the snowmaking note); null past its horizon
+  const rh = nwsSeries(g.relativeHumidity, grid);
   const snowLevel = nwsSeries(g.snowLevel, grid);
   const flags = nwsWeatherFlags(g.weather, grid);
   // Past the service's horizon a field is null (unknown), never 0: `snow`, `rain` and `code` when the amounts have ended,
@@ -84,7 +86,7 @@ async function fetchPoint(lat, lon, alt, tz, grid) {
     const { snow: s, rain } = known ? phaseAtSite(cell, qpf[i], temp[i], alt, snowLevel[i], flags[i]) : cell;
     return {
       t: temp[i], feels: feels[i] ?? (temp[i] == null || wind[i] == null ? null : windChill(temp[i], wind[i])), wind: wind[i], gust: gust[i], dir: dir[i] ?? 0, cloud: cloud[i],
-      pop: pop[i], snow: s, rain, vis: vis[i], frz: snowLevel[i], acc: snowIntervals[i] ?? 1, filled: !tempCovered[i] || snowIntervals[i] == null,
+      pop: pop[i], snow: s, rain, vis: vis[i], frz: snowLevel[i], rh: rh[i] ?? null, acc: snowIntervals[i] ?? 1, filled: !tempCovered[i] || snowIntervals[i] == null,
       code: known ? codeFrom({ snowCm: s, rainMm: rain, cloud: cloud[i] ?? 0, ...flags[i] }) : null,
     };
   });
@@ -98,7 +100,7 @@ export const nws = {
   model: 'nws_ndfd',
   family: () => 'ncep_blend',
   covers: (lat, lon) => inUS(lat, lon),
-  variables: ['temperature', 'feels', 'wind', 'gust', 'snow', 'rain', 'precipitation_probability', 'visibility', 'freezing_level', 'weather_code'],
+  variables: ['temperature', 'feels', 'wind', 'gust', 'snow', 'rain', 'precipitation_probability', 'visibility', 'freezing_level', 'relative_humidity', 'weather_code'],
   horizonHours: 168,
   nominalKm: () => 2.5,
   fetchPoint,

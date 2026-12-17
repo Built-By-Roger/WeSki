@@ -50,7 +50,7 @@ export function shape(hours, grid, tz, lat, lon, now = Date.now()) {
   const c = hours[ci];
   return {
     current: { time: time[ci], temperature_2m: c.t, apparent_temperature: c.feels, weather_code: c.code, wind_speed_10m: c.wind, wind_gusts_10m: c.gust, wind_direction_10m: c.dir, cloud_cover: c.cloud == null ? null : Math.round(c.cloud), snow_depth: null, snowfall: c.snow },
-    hourly: { time, temperature_2m: H('t'), apparent_temperature: H('feels'), snowfall: H('snow'), precipitation_probability: H('pop'), wind_speed_10m: H('wind'), wind_gusts_10m: H('gust'), weather_code: H('code'), visibility: H('vis'), freezing_level_height: H('frz') },
+    hourly: { time, temperature_2m: H('t'), apparent_temperature: H('feels'), snowfall: H('snow'), precipitation_probability: H('pop'), wind_speed_10m: H('wind'), wind_gusts_10m: H('gust'), weather_code: H('code'), visibility: H('vis'), freezing_level_height: H('frz'), relative_humidity_2m: hours.map((h) => h.rh ?? null) },
     daily,
   };
 }

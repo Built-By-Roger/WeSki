@@ -1032,6 +1032,7 @@ export default {
   2554: "Thin base: {0}",
   2603: "Thin snow cover, about {0} at the base: expect limited terrain. Not counted in the score, so mountains without a depth reading compare fairly.",
   2604: "weather model estimate",
+  2605: "Snowmaking weather overnight: cold and dry enough for snow guns for about {0} hours. If this resort makes snow, groomed runs may have fresh machine snow.",
   1402: 'Keep on my list',
   1450: 'Season dates unknown. This score assumes the lifts are running.',
   1451: 'Season dates are unknown for some mountains: their scores assume the lifts are running.',
