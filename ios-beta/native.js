@@ -29,7 +29,7 @@ function askNotifications(notice) {
     .catch(console.warn);
   return notificationsAsked;
 }
-export const server = 'https://skiwithme.builtbyroger.app';
+export const server = 'written by prepare.mjs';
 const bundledFetch = window.fetch.bind(window);
 const remoteMaps = bundledFetch('/data/r2.json').then(r => r.json()).then(data => new Set(data.ids));
 let mapDB;
