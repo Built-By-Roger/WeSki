@@ -990,4 +990,7 @@ export default {
   1928: "Tudo volta ao visual inicial: fantasia, chapéu, cores e o resto.",
   1929: "Sem óculos",
   1930: "O seu visual de rider, o nome, o idioma e as outras definições acompanham esta conta nos seus outros dispositivos. Os dias de ski guardados ficam em cada telefone.",
+  // phone sensors on by default (owner, 2026-12-17)
+  2601: "Os sensores do telemóvel (movimento, bússola, barómetro e bateria) estão ligados desde o início para tornar o teu registo mais preciso. As leituras ficam neste telemóvel; o teu grupo só vê um aviso de «bateria fraca». Podes desligar qualquer um em Mais → Aparência e avançado.",
+  2602: "Todos ligados desde o início, para tornar o teu registo mais preciso. As leituras ficam neste telemóvel e o teu grupo só vê «bateria fraca». Desliga os que não quiseres.",
 };

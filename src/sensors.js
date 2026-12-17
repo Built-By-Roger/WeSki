@@ -1,9 +1,21 @@
 // The phone's other sensors (#552), started and stopped as the app needs them: the barometer and motion activity (phone
-// apps only, once the skier allowed motion sensors), the compass (while the map is open) and the battery. In the phone
+// apps only, once the phone allowed motion access), the compass (while the map is open) and the battery. In the phone
 // apps they come from our own small plugin through window.SkiWithMeSensors (ios-beta/native.js); on the website the
 // compass is DeviceOrientation and the battery navigator.getBattery (Chrome only; Safari has neither a battery reading
 // nor a barometer or activity for web pages). Readings go to the callbacks; nothing here is sent anywhere.
 import { headingFromOrientation } from './compass.js';
+
+// Every sensor switch is on by default (owner, 2026-12-17), and each can be turned off in More. What a stored value
+// means (the `prefs` keys compass, motion, saver, batWarn): nothing stored = never touched, so on, also for a skier who
+// had the earlier version, where these started off (it never stored an "off" by itself); false = the skier turned it off,
+// or said no to the phone's or browser's question, which stays respected; true or a time = on.
+/** Is a sensor switch on, from its stored value? */
+export const sensorOn = (v) => v !== false;
+/**
+ * Motion sensors in the phone apps, from the stored `motion` value: 'ask' (on, but the phone's Motion & Fitness or
+ * Physical activity question not asked yet: asked by itself the first time the map tracks the skier), 'on' or 'off'.
+ */
+export const motionState = (v) => (v === false ? 'off' : v == null ? 'ask' : 'on');
 
 /**
  * on: {baro({t, rel}), activity({t, kind, conf}), heading({t, deg, acc}), battery({level, charging, lowPower})}.
@@ -53,10 +65,10 @@ export function createSensors(on, g = globalThis) {
     },
     /** A browser with a permission step (iPhone Safari; newer Chrome answers at once) must ask, and only from a tap. */
     compassNeedsAsk: () => !native && typeof g.DeviceOrientationEvent?.requestPermission === 'function',
-    /** Call from a tap. Resolves true when the compass may be used. */
+    /** Call from a tap. Resolves true when the compass may be used, false when refused, null when it could not ask. */
     async askCompass() {
       if (native || typeof g.DeviceOrientationEvent?.requestPermission !== 'function') return true;
-      try { return (await g.DeviceOrientationEvent.requestPermission()) === 'granted'; } catch { return false; }
+      try { return (await g.DeviceOrientationEvent.requestPermission()) === 'granted'; } catch { return null; }
     },
     /** Phone apps: asks for motion access (iPhone Motion & Fitness, Android physical activity). Resolves {granted, baro}. */
     askMotion: () => (native ? native.askMotion().catch(() => ({ granted: false })) : Promise.resolve({ granted: false })),

@@ -294,8 +294,8 @@ window.SkiWithMeReview = {
 
 // Phone sensors (#552): the barometer, motion activity, the phone's heading and the battery, from our own small plugin
 // (ios-beta/PhoneSensorsPlugin.swift and .java, added by configure.py and configure_android.py). src/sensors.js starts
-// and stops them; nothing is sent anywhere. Motion activity needs the skier's yes (askMotion: iPhone Motion & Fitness,
-// Android physical activity), asked only when they switch motion sensors on. The heading and battery need no permission.
+// and stops them; nothing is sent anywhere. Motion activity needs the phone's permission (askMotion: iPhone Motion & Fitness,
+// Android physical activity), asked by itself the first time the map tracks the skier (motion sensors are on by default). The heading and battery need no permission.
 const phoneSensors = registerPlugin('PhoneSensors');
 const SENSOR_METHOD = { baro: 'Baro', activity: 'Activity', heading: 'Heading', battery: 'Battery' };
 window.SkiWithMeSensors = {

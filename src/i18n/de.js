@@ -990,4 +990,7 @@ export default {
   1928: "Alles kehrt zum Startaussehen zurück: Kostüm, Hut, Farben und alles andere.",
   1929: "Keine Skibrille",
   1930: "Dein Fahrer-Look, dein Name, die Sprache und die anderen Einstellungen folgen diesem Konto auf deine anderen Geräte. Gespeicherte Skitage bleiben auf dem jeweiligen Telefon.",
+  // phone sensors on by default (owner, 2026-12-17)
+  2601: "Die Sensoren des Handys (Bewegung, Kompass, Barometer und Akku) sind von Anfang an eingeschaltet, damit dein Tracking genauer wird. Ihre Messwerte bleiben auf diesem Handy; deine Gruppe sieht nur die Warnung „Akku schwach“. Du kannst jeden davon unter Mehr → Darstellung & Erweitert ausschalten.",
+  2602: "Alle sind von Anfang an eingeschaltet, damit dein Tracking genauer wird. Die Messwerte bleiben auf diesem Handy, und deine Gruppe sieht nur „Akku schwach“. Schalte aus, was du nicht möchtest.",
 };

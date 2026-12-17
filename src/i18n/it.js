@@ -990,4 +990,7 @@ export default {
   1928: "Tutto torna all’aspetto iniziale: costume, cappello, colori e tutto il resto.",
   1929: "Senza maschera",
   1930: "Il tuo look da rider, il nome, la lingua e le altre impostazioni ti seguono con questo account sugli altri dispositivi. Le giornate di sci salvate restano su ogni telefono.",
+  // phone sensors on by default (owner, 2026-12-17)
+  2601: "I sensori del telefono (movimento, bussola, barometro e batteria) sono attivi fin dall’inizio per rendere più preciso il tuo tracciamento. Le loro letture restano su questo telefono; il tuo gruppo vede solo l’avviso «batteria scarica». Puoi disattivarli in Altro → Aspetto e avanzate.",
+  2602: "Tutti attivi fin dall’inizio, per rendere più preciso il tuo tracciamento. Le letture restano su questo telefono e il tuo gruppo vede solo «batteria scarica». Disattiva quelli che non vuoi.",
 };

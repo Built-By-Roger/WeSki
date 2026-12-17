@@ -9,7 +9,7 @@ import Capacitor
 /// on the phone only. ios-beta/configure.py adds this file to the Xcode project and its name to capacitor.config.json's packageClassList,
 /// where Capacitor finds the plugins it registers.
 /// Motion activity and the altimeter need the skier's yes to "Motion & Fitness" (NSMotionUsageDescription), asked by
-/// askMotion only when they switch motion sensors on.
+/// askMotion the first time the map tracks the skier (motion sensors are on by default; the switch in More turns them off).
 @objc(PhoneSensorsPlugin)
 public class PhoneSensorsPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
     public let identifier = "PhoneSensorsPlugin"

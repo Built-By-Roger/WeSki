@@ -990,4 +990,7 @@ export default {
   1928: "Todo vuelve al aspecto inicial: disfraz, gorro, colores y todo lo demás.",
   1929: "Sin gafas",
   1930: "Tu aspecto de rider, tu nombre, el idioma y los demás ajustes te siguen con esta cuenta a tus otros dispositivos. Los días de esquí guardados se quedan en cada teléfono.",
+  // phone sensors on by default (owner, 2026-12-17)
+  2601: "Los sensores del teléfono (movimiento, brújula, barómetro y batería) están activados desde el principio para que tu seguimiento sea más preciso. Sus lecturas se quedan en este teléfono; tu grupo solo ve un aviso de «batería baja». Puedes desactivar cualquiera en Más → Apariencia y avanzado.",
+  2602: "Todos activados desde el principio, para que tu seguimiento sea más preciso. Las lecturas se quedan en este teléfono y tu grupo solo ve «batería baja». Desactiva los que no quieras.",
 };

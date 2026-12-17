@@ -149,20 +149,27 @@ When (`src/rateprompt.js`, tests in `tests/rateprompt.test.js`):
 
 ## Phone sensors and battery (2026-12-17, issue #552)
 
-More → Appearance & advanced has a "Phone sensors" card; the Group screen has the battery warning. Privacy notes:
-"Phone sensors and the battery flag" in `docs/PRIVACY_DATA.md`. Not tried on a real phone.
+More → Appearance & advanced has a "Phone sensors" card (compass, motion sensors, battery saver, the battery warning);
+the Group screen has the battery warning too. **Every switch is on by default** (owner, 2026-12-17) and stays
+switchable off; a never-touched switch counts as on, an "off" the skier chose is kept (`sensorOn`, `motionState` in
+`src/sensors.js`; the rule in "Phone sensors and the battery flag" in `docs/PRIVACY_DATA.md`, with the privacy notes).
+The first-start terms screen has a line saying so. GPS height has no switch: it is part of every position. Not tried on
+a real phone.
 
 - **Compass** (`src/compass.js`, switch `prefs compass`): while the skier stands, the "You" figure turns the way the phone
   faces; while moving it follows the direction of travel as before. Runs only while the map is open and on screen
   (`syncSensors` in `src/main.js`). Website: DeviceOrientation (`deviceorientationabsolute` in Chrome, the iPhone's
   `webkitCompassHeading`). Where the browser has a permission step (`DeviceOrientationEvent.requestPermission`: iPhone
-  Safari, and newer Chrome, which answers without a question) the switch starts off and turning it on asks; a later
-  visit asks again at the skier's next tap. Headless Chrome was checked with made-up orientation events: the standing
+  Safari, and newer Chrome, which answers without a question) the browser asks only from a tap: the "Ski Here" tap that
+  opens a mountain, or the first tap on the map once it is open (a mountain that opens by itself at start); a later
+  visit asks again the same way. A no turns the switch off. Headless Chrome was checked with made-up orientation events: the standing
   figure turned to face east. Phone apps: the phone's own heading
   (true north on the iPhone when location is allowed; Android adds the magnetic declination for the mountain). Readings
   less accurate than 45° are dropped; turns under 4° are not drawn.
-- **Motion sensors** (phone apps only, `prefs motion`, off until the skier says yes): asked once with two buttons the first
-  time a ski day is recorded (`askMotionSensors`, after the map-help question if both come together), and a switch.
+- **Motion sensors** (phone apps only, `prefs motion`, on by default): the phone's own Motion & Fitness or Physical
+  activity question comes by itself the first time the map tracks the skier, once the first position arrived
+  (`askMotionSensors`, called from `syncSensors`; no question of the app's own). A no there turns the switch off and the
+  app works without them; the switch in More turns them off or, turned on again, asks again.
   - Barometer: `src/height.js` combines the map's ground height, the GPS height (its offset from the ground, such as
     Android's ellipsoid heights, is learned on the snow) and the barometer's height changes (their offset follows the
     other two over about 40 s, so weather drift does not build up; glitches are ignored). Steadier vertical metres, the
@@ -177,8 +184,8 @@ More → Appearance & advanced has a "Phone sensors" card; the Group screen has 
   second (`setSaver` in `src/map.js`), and in the phone apps the tracking plugin sends a position every 8 m instead of
   2 m. A web page cannot ask for fewer GPS updates, so on the website only the map gets lighter, and only where the
   browser tells the level (Chrome; Safari does not). A toast says so once each time it starts.
-- **Warn my group when my battery is low** (Group screen, `prefs batWarn`, off by default, shown once the phone has told
-  a battery reading): the shared position carries `lowBat` at 20% or less, not charging; friends' cards add
+- **Warn my group when my battery is low** (Group screen and More, `prefs batWarn`, on by default, shown once the phone
+  has told a battery reading): the shared position carries `lowBat` at 20% or less, not charging; friends' cards add
   "battery low". Sent again at once when it changes.
 - Native side: our own plugin `PhoneSensors` (`ios-beta/PhoneSensorsPlugin.swift`, `.java`), added to the Xcode project
   by `ios-beta/configure.py` and to the Android app by `ios-beta/configure_android.py` (with Google Play services

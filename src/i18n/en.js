@@ -1497,4 +1497,7 @@ export default {
   1928: "Everything goes back to the starting look: costume, hat, colors and all.",
   1929: "No goggles",
   1930: "Your rider look, name, language and other settings follow this account to your other devices. Saved ski days stay on each phone.",
+  // phone sensors on by default (owner, 2026-12-17)
+  2601: "Phone sensors (motion, compass, barometer and battery) are on from the start to make your tracking more accurate. Their readings stay on this phone; your group sees only a “battery low” warning. Turn any of them off in More → Appearance & advanced.",
+  2602: "All on from the start, to make your tracking more accurate. The readings stay on this phone, and your group sees only “battery low”. Turn off any you do not want.",
 };

@@ -161,7 +161,7 @@ under privacy laws as linked. Apple asks one answer per data type, so a type is 
 | Email Address | Yes | App Functionality | No | the account; crew members' emails |
 | Precise Location | Yes | App Functionality, Analytics | No | group positions and meeting points (linked: held with the display name); map-mistake report spots; map help and lift waits (anonymous counts) |
 | Other User Content | Yes | App Functionality, Analytics | No | meeting-point names (held with the setter's display name), map-mistake notes, "How was it?" answers, the rider look and colour kept with a signed-in account (#488) |
-| Other Data Types | Yes | App Functionality | No | the settings that follow a signed-in account (#488): language, units, display and route choices, the map-help and lift-wait switches; the opt-in "battery low" flag shown to the group (#552, held with the position) |
+| Other Data Types | Yes | App Functionality | No | the settings that follow a signed-in account (#488): language, units, display and route choices, the map-help and lift-wait switches; the "battery low" flag shown to the group (#552, held with the position; on by default, switchable off) |
 | User ID | Yes | App Functionality | No | account id, App Store account token, the group member number |
 | Device ID | No | App Functionality | No | the random install id sent with map-mistake reports, hashed per mountain |
 | Purchase History | Yes | App Functionality | No | passes, dates, Apple and Google ids |
@@ -182,7 +182,8 @@ content (also the rider look kept with an account), App activity → Other actio
 account, #488: language, units, display and route choices, data-sharing switches; App functionality, optional: only
 when signed in), Device or other IDs, App info and performance → Crash logs (App functionality; the app error notes), and
 App info and performance → Diagnostics (#552: the "battery low" flag shown to the group; App functionality, optional:
-only with "Warn my group when my battery is low"). Not collected: Health and fitness → Physical activity (motion activity
+on by default since 2026-12-17, but the skier can turn off "Warn my group when my battery is low", and it is sent only
+while sharing with a group). Not collected: Health and fitness → Physical activity (motion activity
 and the barometer stay on the phone; Google counts only data that leaves the phone).
 Shared with third parties: none (a position shown to the group the skier chose to join
 is a transfer the user starts and expects, which Google does not count as sharing). Optional for the user: Name, Location
@@ -198,9 +199,9 @@ switch for the error notes).
   with the screen locked).
 
 **Permissions the apps ask for (#552, from the release after it is merged).** iPhone: Motion & Fitness
-(`NSMotionUsageDescription` in `ios-beta/configure.py`: the barometer and motion activity), asked only when the skier says
-yes to motion sensors. Android: Physical activity (`ACTIVITY_RECOGNITION`, `ios-beta/configure_android.py`), asked the
-same way. Neither store needs a declaration form for these (Google's sensitive-permission forms cover background location,
+(`NSMotionUsageDescription` in `ios-beta/configure.py`: the barometer and motion activity), asked by the app the first
+time it tracks the skier on the map (motion sensors are on by default since 2026-12-17; a no there leaves them off).
+Android: Physical activity (`ACTIVITY_RECOGNITION`, `ios-beta/configure_android.py`), asked the same way. Neither store needs a declaration form for these (Google's sensitive-permission forms cover background location,
 SMS and the like, not physical activity), but the App Privacy and Data safety answers above must say the readings stay
 on the phone. Compass and battery need no permission in the apps.
 

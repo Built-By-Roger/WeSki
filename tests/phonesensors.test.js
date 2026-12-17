@@ -5,7 +5,7 @@ import { HeightFusion, HEIGHT } from '../src/height.js';
 import { ActivityGate, activityFor, nearSkiing, ACT } from '../src/activity.js';
 import { BatteryWatch, gpsStep, shareLowBattery } from '../src/battery.js';
 import { headingFromOrientation, CompassSmoother, COMPASS } from '../src/compass.js';
-import { createSensors } from '../src/sensors.js';
+import { createSensors, sensorOn, motionState } from '../src/sensors.js';
 import { RidePose } from '../src/ridepose.js';
 import { Tracker, ST } from '../src/tracker.js';
 import { newRoom, applyMessage, publicState } from '../worker/room.js';
@@ -285,6 +285,34 @@ describe('compass', () => {
     expect(c.turned()).toBe(false);
     expect(c.radAt(300 + COMPASS.FRESH_MS + 1)).toBe(null);
     expect(c.radAt(400)).toBeCloseTo((c.deg * Math.PI) / 180);
+  });
+});
+
+describe('sensor switches: on by default (owner, 2026-12-17)', () => {
+  it('a switch never touched is on, also for a skier who had the version where they started off', () => {
+    // the earlier version never stored an "off" by itself: nothing stored means never touched
+    expect(sensorOn(null)).toBe(true);
+    expect(sensorOn(undefined)).toBe(true);
+    expect(sensorOn(true)).toBe(true);
+    expect(sensorOn(1765900000000)).toBe(true);      // motion: the time it was allowed
+  });
+
+  it('a switch the skier turned off stays off', () => {
+    expect(sensorOn(false)).toBe(false);
+  });
+
+  it('motion sensors: on, the phone asked first; a no from the skier or the phone is kept', () => {
+    expect(motionState(null)).toBe('ask');             // new skier, or never answered the old question
+    expect(motionState(undefined)).toBe('ask');
+    expect(motionState(1765900000000)).toBe('on');     // allowed (now or with the old two-button question)
+    expect(motionState(false)).toBe('off');            // turned off, "No thanks", or the phone said no
+  });
+
+  it('on the website the compass question is answered, refused, or could not be asked', async () => {
+    const ask = (requestPermission) => createSensors({}, { DeviceOrientationEvent: { requestPermission }, navigator: {} }).askCompass();
+    expect(await ask(async () => 'granted')).toBe(true);
+    expect(await ask(async () => 'denied')).toBe(false);
+    expect(await ask(async () => { throw new Error('needs a tap'); })).toBe(null);
   });
 });
 

@@ -31,8 +31,8 @@ import com.google.android.gms.location.DetectedActivity;
  * SkiWithMe's phone sensors (#552), for ios-beta/native.js: the pressure sensor (height changes), Google's Activity
  * Recognition (standing still, walking, in a car), the compass heading and the battery. Readings go to the app's own
  * code on the phone only. ios-beta/configure_android.py copies this file into the app and registers it. Activity
- * Recognition needs the "Physical activity" permission from Android 10, asked by askMotion only when the skier switches
- * motion sensors on.
+ * Recognition needs the "Physical activity" permission from Android 10, asked by askMotion the first time the map tracks
+ * the skier (motion sensors are on by default; the switch in More turns them off).
  */
 @CapacitorPlugin(name = "PhoneSensors", permissions = {
     @Permission(alias = "activity", strings = { Manifest.permission.ACTIVITY_RECOGNITION })

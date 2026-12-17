@@ -4,6 +4,15 @@
 then. Some of it has been replaced since. For what holds now read `CLAUDE.md` and the document for the job.
 Newest first. Day-to-day changes are in the git history and the merged pull requests.
 
+## 2026-12-17: phone sensors on by default
+
+Owner decision (Connor): every phone sensor of #552 (compass, barometer and motion activity, battery saver, the "battery
+low" warning to the group) is on from the start, each switchable off in More, so skiers get the accuracy without
+hunting for a setting. The two-button motion question went: the phone's own permission question comes by itself the
+first time the map tracks the skier. The first-start terms screen, the terms and the privacy policy say so. Rule for
+skiers who had the earlier default: "Phone sensors and the battery flag" in `docs/PRIVACY_DATA.md`. Not tried on a real
+phone.
+
 ## 2026-12-15: audit of runs hidden in the hand checks
 
 The owner opened Verbier's interactive map and found La Meina and Les Chottes, hidden that day as "(abandonné)", drawn
