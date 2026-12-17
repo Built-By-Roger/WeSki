@@ -24,7 +24,7 @@ const fc = {
   list: [], data: new Map(), started: false, view: { sortDate: null }, updating: false, footer: '',
   scrollLeft: 0, scrollTop: 0, bodyScroll: 0, focusSel: null,
   catalog: null, catalogError: false, q: '', added: [], saveFailed: null, editRows: [], listSaveFailed: false,
-  flash: null, tod: null, pinDraft: null, pinView: null, dayFrom: null, fold: false,
+  flash: null, tod: null, pinDraft: null, pinView: null, dayFrom: null, fold: true,
   pick: null,   // without a pass: the mountain chosen with "Change mountain" (shown before the one you are at)
 };
 
@@ -421,7 +421,7 @@ function siteCard(resort, forecast, day) {
   return `<div class="card"><h3>${t('Base and summit')}</h3>${switcher}<p class="sub">${esc(fmtHour(rep.hour))}</p><div class="fc-sites${single ? ' one' : ''}">${cols}</div></div>`;
 }
 
-// ---------- the day view's parts (issue #547): score ring, key-stat tiles, best time, why, details folded away
+// ---------- the day view's parts (issue #547): score ring, key-stat tiles, best time, why, hour-by-hour detail (open by default, can be folded)
 const RING_R = 42, RING_C = 2 * Math.PI * RING_R;
 
 function ringHtml(shown, band) {
@@ -467,11 +467,13 @@ function whyPoints(day) {
   return items.length ? `<h3 class="fc-subhead">${t('Why')}</h3><ul class="fc-whylist">${items.slice(0, 3).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
 }
 
-function dayBody(resort, forecast, day) {
+// `depth` is the Snow depth card (src/forecast/snowdepth.js), '' on any day but today: it goes under the "why" points,
+// above the hour-by-hour detail, so it is seen without scrolling past every hour
+function dayBody(resort, forecast, day, depth = '') {
   const f = forecast;
   if (!day) return `<div class="card"><p class="sub">${t('No forecast for this date.')}</p></div>`;
-  if (day.status === 'closed') return `<div class="card"><h3>${t('Closed on this day')}</h3>${day.closureSource && CODE_TEXT[day.closureSource.code] ? `<p class="sub">${esc(codeText(day.closureSource))}</p>` : ''}</div>`;
-  if (day.status === 'insufficient') return `<div class="card fc-insuff"><h3>${t('Insufficient data')}</h3><p>${esc(codeText(day.insufficientReason, 'No explanation is available for this day.'))}</p></div>`;
+  if (day.status === 'closed') return `<div class="card"><h3>${t('Closed on this day')}</h3>${day.closureSource && CODE_TEXT[day.closureSource.code] ? `<p class="sub">${esc(codeText(day.closureSource))}</p>` : ''}</div>${/* safe: card HTML, escaped in snowdepth.js */ depth}`;
+  if (day.status === 'insufficient') return `<div class="card fc-insuff"><h3>${t('Insufficient data')}</h3><p>${esc(codeText(day.insufficientReason, 'No explanation is available for this day.'))}</p></div>${/* safe: card HTML, escaped in snowdepth.js */ depth}`;
   const { shown, band, label } = bandOf(day.score);
   const w = windowSummary(day);
   const { from, to, assumed } = day.skiHours;
@@ -504,6 +506,7 @@ function dayBody(resort, forecast, day) {
     ${statTiles(f, day)}
     ${best}
     ${whyPoints(day)}
+    ${/* safe: card HTML, escaped in snowdepth.js */ depth}
     ${fold}`;
 }
 
@@ -528,7 +531,8 @@ export function sheetDay(arg) {
   else if (locked(arg.date)) body = `<div class="card fc-lock"><p>${t('See the full week, calendar and trip planner with a pass')}</p><button class="btn" data-act="fc-upsell">${t('See the full forecast')} <span class="pass-badge">${t('Pass')}</span></button></div>`;
   else {
     const day = dayOf(forecast, arg.date);
-    body = dayBody(resort, forecast, day) + /* safe: the card escapes every value (src/forecast/snowdepth.js) */ snowDepthCard(forecast.history?.snowDepth, day, imperial(), forecast.weather?.snowpack);
+    // safe: the card escapes every value (src/forecast/snowdepth.js)
+    body = dayBody(resort, forecast, day, snowDepthCard(forecast.history?.snowDepth, day, imperial(), forecast.weather?.snowpack));
   }
   const hours = forecast ? ageHoursOf(forecast.at) : 0;
   const foot = forecast ? `<div class="wx-foot fc-foot"><div class="grow"><b>${ageLine(forecast)}</b>${isStale(hours) || forecast.serverStale ? `<br>${t('Some forecasts are older than usual.')}` : ''}</div><button class="btn" data-act="fc-refresh">${esc(fc.updating ? t('Updating…') : online() ? t('Refresh') : t('Refresh when online'))}</button></div>${credits([forecast])}` : '';
@@ -819,7 +823,7 @@ export function onClick(b) {
       fc.bodyScroll = document.querySelector('#sheet-body')?.scrollTop ?? 0;
       fc.returnSel = `[data-act="fc-day"][data-r="${d.r}"][data-d="${d.d}"]`;
       fc.tod = null;
-      fc.fold = false;
+      fc.fold = true;   // the hour-by-hour detail opens with the day (owner, 2026-12-17); its button still folds it
       fc.dayFrom = null;
       host.open('fcday', { id: d.r, date: d.d });
       break;
