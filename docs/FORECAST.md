@@ -8,9 +8,10 @@ The **Forecast** tab (and the Forecast button on the start screen) lets anyone b
 
 - **Add a mountain.** Search any of the 4,792 downhill resorts in the worldwide catalog (the 60 mapped resorts are in it too). A mountain that is not listed can be added as a **pin**: drop one pin at the base, optionally a second at the top, or type coordinates. A pin is labelled "Pinned" and "Terrain unverified" everywhere.
 - **Calendar.** Mountains are rows, the next seven days are columns. Each cell shows the score out of 100, a word (Poor, Fair, Good, Great, Epic), the best 3 hour window and confidence as bars plus a word. Tap a date to sort the rows by it. Reorder, remove (with Undo) and add under "Edit list".
-- **Day view.** Tap a cell: score, confidence and why, best window and peak hour, an hourly chart (time blocks beyond two days), base and summit numbers, snow surface, and the weather source and age. On today's view, a "Snow depth" card when a station or a snow analysis near the mountain measured one: the depth, the change over 24 hours, and where it was measured (station, distance, height; an analysis says so). Sources: `docs/FORECAST_SOURCES.md`, "Measured history and snow depth" (#555).
+- **Day view.** Tap a cell: score, confidence and why, best window and peak hour, an hourly chart (time blocks beyond two days), base and summit numbers, snow surface, and the weather source and age.
 - **Plan a trip.** Pick days, or a range, and the mountains are ranked by their average over the days they all forecast, with the strongest and weakest day each, and "too close to call" when the gap is smaller than the forecast can tell apart.
 - **Offline.** The list, the last forecasts and the catalog are kept on the phone; the screens say how old a forecast is.
+- **Snow depth.** Today's day view ends with a "Snow depth" card when a station or a snow analysis near the mountain measured one: the depth, the change over 24 hours, and where it was measured (station, distance, height; an analysis says so). Sources: `docs/FORECAST_SOURCES.md`, "Measured history and snow depth" (#555).
 
 The whole section was free (owner decision, 2026-11-21). Since 2026-11-23 (#115) it needs a pass, apart from a free taste: today's and tomorrow's score for one mountain (see `docs/PAID_TIER.md`). The map, groups and tracking are unchanged.
 

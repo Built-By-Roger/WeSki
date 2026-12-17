@@ -11,8 +11,9 @@
 import { FILES } from './.build/manifest.js';
 import { radarResponse } from '../../worker/radar.js';
 import live, { GroupRoom as LiveGroupRoom, Accounts as LiveAccounts, ResortLog as LiveResortLog } from '../../worker/index.js';
-import { ownRoute, refuseSignIn, storeEnv, testEnv, testHeaders, weatherEnv, weatherRoute } from './testsite.js';
+import { ownRoute, refuseSignIn, storeEnv, testEnv, testHeaders } from './testsite.js';
 import { sessionFromCookie } from '../../worker/accounts.js';
+import { weatherEnv, weatherRoute } from './testsite.js'; // #555
 
 export class GroupRoom extends LiveGroupRoom { constructor(ctx, env) { super(ctx, storeEnv(env)); } }
 export class Accounts extends LiveAccounts { constructor(ctx, env) { super(ctx, storeEnv(env)); } }
