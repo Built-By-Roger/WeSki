@@ -121,10 +121,12 @@ HRRR_GRID = make_grid(-127.0, 23.0, -64.5, 51.5, 4000)
 
 
 def hrrr_newest(now):
-    """The newest run (YYYYMMDDHH) whose last needed file is published."""
+    """The newest run (YYYYMMDDHH) whose files 1 to 15 are all published."""
     t = now.replace(minute=0, second=0, microsecond=0)
     for _ in range(6):
-        if exists(HRRR.format(d=t.strftime('%Y%m%d'), h=t.strftime('%H'), f=HRRR_HOURS) + '.idx'):
+        url = lambda f: HRRR.format(d=t.strftime('%Y%m%d'), h=t.strftime('%H'), f=f) + '.idx'
+        # NOAA does not publish the files in order (2026-12-17: the 04Z run's file 15 came before its file 13)
+        if exists(url(HRRR_HOURS)) and all(exists(url(f)) for f in range(1, HRRR_HOURS)):
             return t.strftime('%Y%m%d%H')
         t -= timedelta(hours=1)
     raise RuntimeError('hrrr: no run with 15 hours of sub-hourly files in the last 6 hours')
