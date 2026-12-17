@@ -34,7 +34,7 @@ const SCENES = {
   crew: { caption: 'Ski *together*, even when you’re apart', sub: 'Your whole crew, live on a 3D map', at: '10:24' },
   meet: { caption: 'Lunch at the lodge? *Everyone* knows where', sub: 'Set a meeting point for the group', at: '12:06' },
   friend: { caption: 'Catch up with Maya on runs *you like*', sub: 'Directions that match your level', at: '13:41' },
-  mountains: { caption: 'More than *200* mountains', sub: 'USA, Canada, the Alps and Japan', at: '08:12' },
+  mountains: { caption: 'More than *1,300* mountains', sub: 'North America, Europe, Japan and more', at: '08:12' },
   stats: { caption: 'Every run, every foot of *vertical*', sub: 'Your ski day, tracked', at: '15:52' },
   map: { caption: 'Know every run *before* you drop in', sub: 'Real terrain and every run’s rating', at: '11:08' },
   weather: { caption: 'Fresh snow overnight? *You’ll know first*', sub: 'Summit and base weather, live radar', at: '10:30' },   // daytime at Stowe on the day of the run; the weather stays live
