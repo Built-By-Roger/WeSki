@@ -182,3 +182,26 @@ export function bridge({ last, mo = null, model = [], own = null, fade = NC_FADE
   }
   return out;
 }
+
+/**
+ * Is this forecast picture a source's own radar nowcast? Japan's JMA nowcast (k=n) and Austria's INCA (the Alps'
+ * whole-area pictures, k=gs, #561). These are real nowcasts: the card shows them as "Nowcast" and the phone's own
+ * nowcast is not made over them (Météo-France's comes separately, as `nowcast` in the radar answer).
+ */
+export const sourceNowcast = (f) => /(^|&)k=(n|gs)(&|$)/.test(f?.q || '');
+
+/**
+ * What the phone's nowcast is made from (src/radarview.js): the newest live picture, the motion of the last live
+ * pictures, a source's own nowcast delivered apart (`own`, Météo-France), and the model frames it fades into. Null when
+ * the card already has a source's nowcast among its frames (JMA, INCA: `srcNc`), for Japan, or when the motion cannot be
+ * measured: the card then shows its frames as they are.
+ */
+export function nowcastParts(src, frames, own = [], measure = motion) {
+  if (src === 'jp' || frames.some((f) => f.srcNc)) return null;
+  const live = frames.filter((f) => !f.future), model = frames.filter((f) => f.future);
+  const last = live[live.length - 1];
+  if (!last) return null;
+  if (own.length) return { last, own, model, fade: [120, 180], bytemp: last.bytemp };
+  const mo = measure(live);
+  return mo ? { last, mo, model, fade: NC_FADE, bytemp: last.bytemp } : null;
+}

@@ -147,6 +147,14 @@ tested in `tests/radarnowcast.test.js`):
   nowcast and gets none from here. Snow or rain: where the live radar has its own type picture (US, Alaska, Canada) the
   type is carried on with the weather; where it is coloured by temperature (the Alps, France) the nowcast is too, by the
   hour's temperature, and Summit / Base redoes it.
+- **A source's own nowcast comes first** (v1.2.1): where the card already has one, the JMA's (Japan, `k=n`) or
+  Austria's INCA (the Alps, `k=gs`, below), those pictures are the nowcast: labelled "Nowcast" on the slider and the time
+  label, never replaced by the phone's, and recoloured by Summit / Base like the forecast. Météo-France's comes apart
+  (`nowcast` in the answer) and is used instead of the phone's as before. The phone's own nowcast is made only where
+  none of these exists (`nowcastParts`, `sourceNowcast` in `src/radarnowcast.js`). Where INCA and Météo-France both
+  reach (Zermatt, Verbier), INCA's pictures are used.
+- **Slider labels:** an hour label closer than 9% of the slider to "Now" or to the label before it is left out
+  (`fitTicks` in `src/radar.js`): with hourly model frames right after "Now" (Zermatt), "12 PM" sat on top of "Now".
 - Checked in a headless browser on 2026-12-17 (Alpine Valley, Wisconsin, with snow around it): the picture at "now" +5
   minutes continues from the last radar picture, the band moves east through the nowcast, and fades into the HRRR
   pictures (which held less snow than the radar) by "now" +2 hours. Not tried on a real phone.

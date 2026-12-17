@@ -1,5 +1,5 @@
 import { describe as group, it, expect, vi, afterEach } from 'vitest';
-import { box, project, coverage, frameTimes, dbzOf, isSnowColour, toGrid, cellColour, describe, trend, inMosaic, SIZE, HALF_KM, MIN_DBZ, dbzOfForecast, futureFrames, outlook, FUTURE_HOURS, sourceOf, onThirdHour, dbzOfRain, dbzOfCaRain, dbzOfCaSnow, dbzOfCaModel, dbzOfJp, dbzOfDe, dbzOfEuModel, inEurope, rainSnowGrid, tilesFor, liveTimes } from '../src/radar.js';
+import { box, project, coverage, frameTimes, dbzOf, isSnowColour, toGrid, cellColour, describe, trend, inMosaic, SIZE, HALF_KM, MIN_DBZ, dbzOfForecast, futureFrames, outlook, FUTURE_HOURS, sourceOf, onThirdHour, dbzOfRain, dbzOfCaRain, dbzOfCaSnow, dbzOfCaModel, dbzOfJp, dbzOfDe, dbzOfEuModel, inEurope, rainSnowGrid, tilesFor, liveTimes, fitTicks } from '../src/radar.js';
 import { imageUrl, latestTime, allTimes, tileUrl, canadaPlan, japanPlan, europePlan, radarResponse, pickRun } from '../worker/radar.js';
 import VIEW from '../src/radar_coverage.json';
 import INDEX from '../public/data/index.json';
@@ -366,6 +366,16 @@ group('radar outside the lower 48 states', () => {
     expect(onThirdHour('2026-12-02T15:00:00Z', 'UTC', 12)).toBe(false);
     expect(onThirdHour('2026-12-02T12:00:00Z', 'UTC', 12)).toBe(true);
     expect(onThirdHour('2026-12-02T11:00:00Z', 'Europe/Zurich', 12)).toBe(true);   // noon in Zurich
+  });
+  it('leaves out an hour label that would sit on "Now" (Zermatt: hourly frames right after it)', () => {
+    const now = { pos: 4.3, label: 'Now', now: true };
+    expect(fitTicks([now, { pos: 8.7, label: '12 PM' }, { pos: 21.7, label: '3 PM' }, { pos: 34.8, label: '6 PM' }]).map((k) => k.label)).toEqual(['Now', '3 PM', '6 PM']);
+    // labels apart keep their places, every third hour of a long card included
+    const spread = [{ pos: 10, label: 'Now', now: true }, { pos: 30, label: '12 PM' }, { pos: 41.5, label: '3 PM' }, { pos: 53, label: '6 PM' }];
+    expect(fitTicks(spread)).toEqual(spread);
+    // two hour labels on top of each other: the first stays
+    expect(fitTicks([now, { pos: 40, label: '12 PM' }, { pos: 44, label: '3 PM' }, { pos: 60, label: '6 PM' }]).map((k) => k.label)).toEqual(['Now', '12 PM', '6 PM']);
+    expect(fitTicks([])).toEqual([]);
   });
   it('answers 400 to a place with no radar', async () => {
     expect((await radarResponse(new URL('https://x/api/radar?src=zz'))).status).toBe(400);

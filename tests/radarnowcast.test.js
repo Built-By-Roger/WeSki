@@ -1,5 +1,5 @@
 import { describe as group, it, expect } from 'vitest';
-import { coarsen, matchShift, motion, motionAt, advect, blend, modelAt, fadeAt, bridge } from '../src/radarnowcast.js';
+import { coarsen, matchShift, motion, motionAt, advect, blend, modelAt, fadeAt, bridge, sourceNowcast, nowcastParts } from '../src/radarnowcast.js';
 import { describe, outlook } from '../src/radar.js';
 
 const N = 260;
@@ -129,5 +129,33 @@ group('nowcast: the bridge from radar to forecast', () => {
     expect(o.kind).toBe('starts');
     expect(o.what).toBe('snow');
     expect(Date.parse(o.time) - Date.parse(at(0))).toBeLessThanOrEqual(45 * 60e3);
+  });
+});
+
+group('a source\'s own nowcast is not replaced by the phone\'s', () => {
+  const g = grid([[130, 130, 30]]);
+  const live = ['2026-12-17T10:00:00Z', '2026-12-17T10:20:00Z', '2026-12-17T10:40:00Z'].map((time, k) => ({ time, grid: g, now: k === 2, bytemp: true }));
+  const model = { time: '2026-12-17T12:00:00Z', grid: g, future: true, bytemp: true };
+  const moved = () => ({ u: 1, v: 0, field: [] });
+  it('knows the JMA and INCA nowcast pictures, and nothing else', () => {
+    expect(sourceNowcast({ q: 'k=n&b=20261217100000&v=20261217110000' })).toBe(true);    // JMA nowcast
+    expect(sourceNowcast({ q: 'l=a&k=gs&r=202612171000&t=2026-12-17T11:00:00Z&bb=1,2,3,4' })).toBe(true);   // Austria's INCA
+    expect(sourceNowcast({ q: 'l=a&k=ms&t=2026-12-17T10:40:00Z' })).toBe(false);          // MeteoSwiss's live radar
+    expect(sourceNowcast({ q: 'k=i&b=1&v=2' })).toBe(false);                               // JMA's model hours
+    expect(sourceNowcast({ q: 'l=m&t=2026-12-17T12:00:00Z' })).toBe(false);
+    expect(sourceNowcast({})).toBe(false);
+  });
+  it('makes no phone nowcast over INCA or JMA frames, and one where there is none', () => {
+    const inca = { time: '2026-12-17T11:00:00Z', grid: g, future: true, bytemp: true, nowcast: true, srcNc: true };
+    expect(nowcastParts('eu', [...live, inca, model], [], moved)).toBe(null);
+    expect(nowcastParts('fr', [...live, inca, model], [{ time: '2026-12-17T11:00:00Z', grid: g }], moved)).toBe(null);
+    expect(nowcastParts('jp', [...live, model], [], moved)).toBe(null);
+    const phone = nowcastParts('eu', [...live, model], [], moved);
+    expect(phone.mo).toBeTruthy();
+    expect(phone.model).toEqual([model]);
+    // and with Météo-France's nowcast (delivered apart, `own`), that one is used, not the phone's
+    const mf = nowcastParts('fr', [...live, model], [{ time: '2026-12-17T11:00:00Z', grid: g }], moved);
+    expect(mf.own).toHaveLength(1);
+    expect(mf.mo).toBeUndefined();
   });
 });

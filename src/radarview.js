@@ -7,8 +7,8 @@
 // carried on along its own motion, blended into the model between one and two hours (France: Météo-France's own).
 import { esc } from './safetext.js';
 import { t } from './i18n.js';
-import { motion, bridge, NC_FADE } from './radarnowcast.js';
-import { box, project, coverage, toGrid, rainSnowGrid, tilesFor, cellColour, describe, trend, outlook, dbzOf, dbzOfForecast, dbzOfCaModel, dbzOfJp, dbzOfDe, dbzOfEuModel, SIZE, HALF_KM, MIN_DBZ, SOURCES, onThirdHour } from './radar.js';
+import { bridge, sourceNowcast, nowcastParts } from './radarnowcast.js';
+import { box, project, coverage, toGrid, rainSnowGrid, tilesFor, cellColour, describe, trend, outlook, dbzOf, dbzOfForecast, dbzOfCaModel, dbzOfJp, dbzOfDe, dbzOfEuModel, SIZE, HALF_KM, MIN_DBZ, SOURCES, onThirdHour, fitTicks } from './radar.js';
 import { alpsCoverage, alpsApply, alpsBitmap, wholeBox, paintAlpsNote } from './radar_alps.js';   // the Swiss and Austrian mountains' own radar (#561)
 
 const FRESH_MS = 2 * 60e3, REFRESH_MS = 10 * 60e3, FRAME_MS = 650, FAST_MS = 230, HOLD_MS = 1600;   // time per picture while playing: live radar, forecast, and the wait at the end
@@ -223,7 +223,8 @@ async function load(place, data) {
         if (!fut[k]) return null;
         const cold = coldAt(f.time), grid = toGrid(fut[k], null, SIZE, cold, FUT[src]);
         grid.cold = cold;
-        return frame(f.time, grid, { future: true, soft: f.soft || false, bytemp: true });
+        // a source's own nowcast (JMA, Austria's INCA) is shown as the nowcast; the phone makes none over it
+        return frame(f.time, grid, { future: true, soft: f.soft || false, bytemp: true, ...(sourceNowcast(f) ? { nowcast: true, srcNc: true } : {}) });
       }),
     ].filter(Boolean);
     if (!frames.length) throw new Error('no pictures');
@@ -246,20 +247,6 @@ async function load(place, data) {
   }
   draw();
   loadLines(bx);
-}
-
-/**
- * What the nowcast is made from: the newest live picture, the motion of the last live pictures (null when it cannot be
- * measured: the card is then as before #558), a source's own nowcast (Météo-France), and the model frames it fades into.
- * Japan's card already starts with the JMA's own nowcast, so it gets none here.
- */
-function nowcastParts(src, frames, own) {
-  const live = frames.filter((f) => !f.future), model = frames.filter((f) => f.future);
-  const last = live[live.length - 1];
-  if (!last || src === 'jp') return null;
-  if (own.length) return { last, own, model, fade: [120, 180], bytemp: last.bytemp };
-  const mo = motion(live);
-  return mo ? { last, mo, model, fade: NC_FADE, bytemp: last.bytemp } : null;
 }
 
 /** The frames with the nowcast between the live radar and the forecast (the model's own frames in that time give way). */
@@ -388,7 +375,7 @@ function draw() {
   }
   slider();
   const put = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
-  const nc = st.frames.some((x) => x.nowcast);
+  const nc = st.frames.some((x) => x.nowcast && !x.srcNc);   // the phone's or Météo-France's (INCA has its own line, src/radar_alps.js)
   put(document.getElementById('radar-nc'), nc ? ' ' + t(st.ncOwn ? 'Nowcast: Météo-France\'s radar nowcast for the next 3 hours, then blended into the model forecast.' : 'Nowcast: the latest radar moved on along its own track for the next 2 hours, blended into the model forecast after the first hour.') : '');
   // France with Météo-France's live picture: the German radar's "forecast only" note no longer applies
   if (st.mf && st.cov?.tier === 'poor') put(document.getElementById('radar-tier'), ' ' + t('Light snow from low clouds may not show on the live radar here.'));
@@ -423,10 +410,12 @@ function slider() {
     // labels above: Radar from the start, Forecast from the join (or just after the word Radar: the live part is short)
     const ncPart = ncEnd > join ? `<span class="rp-nc" style="min-width:${(ncEnd - Math.max(0, join)).toFixed(2)}%">${t('Nowcast')}</span>` : '';
     if (parts) parts.innerHTML = join < 0 ? '' : `${join > 0 ? `<span class="rp-live" style="min-width:${join}%">${t('Radar')}</span>${liveOnly ? '' : `<i class="rp-join" style="left:${join}%"></i>`}` : ''}${ncPart}${liveOnly || (ncPart && lastNc === last) ? '' : `<span class="rp-fut">${t('Forecast')}</span>`}`;
-    ticks.innerHTML = n < 2 ? '' : st.frames.map((x, i) => {
+    const marks = n < 2 ? [] : st.frames.map((x, i) => {
       const ms = Date.parse(x.time), label = x.now ? t('Now') : x.future && onThirdHour(x.time, ctx.place.tz, every) && ms - nowAt > 75 * 60e3 && end - ms > 40 * 60e3 ? ctx.clock(x.time).replace(':00', '') : '';
-      return label ? `<span style="left:${(i / last) * 100}%"${x.now ? ' class="now"' : ''}>${esc(label)}</span>` : '';
-    }).join('');
+      return label ? { pos: (i / last) * 100, label, now: !!x.now } : null;
+    }).filter(Boolean);
+    // an hour label that would sit on "Now" or on the hour before it is left out (fitTicks)
+    ticks.innerHTML = fitTicks(marks).map((k) => `<span style="left:${/* safe: a number */ k.pos}%"${k.now ? ' class="now"' : ''}>${esc(k.label)}</span>`).join('');
   }
 }
 
@@ -472,7 +461,7 @@ function recolour() {
   let changed = false;
   // the model frames the nowcast replaced are still blended into it: recoloured too
   for (const f of new Set([...st.frames, ...(st.parts?.model || [])])) {
-    if (!f.bytemp || !f.grid || f.nowcast) continue;
+    if (!f.bytemp || !f.grid || (f.nowcast && !f.srcNc)) continue;   // the phone's nowcast is made again below
     const cold = !!ctx.coldIn(Math.max(0, (Date.parse(f.time) - Date.now()) / 3600e3));
     if (cold === f.cold) continue;
     f.cold = f.grid.cold = cold;

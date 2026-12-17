@@ -345,3 +345,23 @@ export function onThirdHour(time, tz, every = 3) {
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(time)).map((p) => [p.type, +p.value]));
   return parts.minute === 0 && parts.hour % every === 0;
 }
+
+export const TICK_GAP = 9;   // % of the slider: centred labels this close touch ("12 PM" is about 32 px of a 340 px card)
+/**
+ * The slider's labels that fit: [{ pos (0..100), label, now }] in slider order. "Now" always stays; an hour label
+ * closer than `gap` to "Now" or to the label kept before it is left out (hourly model frames right after "Now", as at
+ * Zermatt, put "12 PM" on top of it).
+ */
+export function fitTicks(ticks, gap = TICK_GAP) {
+  const nowPos = ticks.find((k) => k.now)?.pos;
+  const out = [];
+  for (const k of ticks) {
+    if (!k.now) {
+      if (nowPos != null && Math.abs(k.pos - nowPos) < gap) continue;
+      const prev = out.findLast((o) => !o.now);
+      if (prev && k.pos - prev.pos < gap) continue;
+    }
+    out.push(k);
+  }
+  return out;
+}
