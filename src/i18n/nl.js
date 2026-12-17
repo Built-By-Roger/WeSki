@@ -985,12 +985,12 @@ export default {
   2217: "Toegang tot beweging en stand is niet toegestaan, dus het kompas staat uit.",
   2218: "Fysieke activiteit is niet toegestaan, dus lopen en autorijden worden niet herkend. De barometer helpt nog steeds.",
   2219: "Toegang tot beweging staat uit voor SkiWithMe. Open om het te gebruiken iPhone-instellingen → SkiWithMe → Beweging en fitness.",
+  // phone sensors on by default (owner, 2026-12-17)
+  2601: "De sensoren van de telefoon (beweging, kompas, barometer en batterij) staan vanaf het begin aan, zodat je tracking nauwkeuriger wordt. Hun metingen blijven op deze telefoon; je groep ziet alleen de waarschuwing ‘batterij bijna leeg’. Zet ze uit in Meer → Weergave en geavanceerd.",
+  2602: "Alles staat vanaf het begin aan, zodat je tracking nauwkeuriger wordt. De metingen blijven op deze telefoon en je groep ziet alleen ‘batterij bijna leeg’. Zet uit wat je niet wilt.",
   1926: "Herstellen",
   1927: "Je rijder herstellen?",
   1928: "Alles gaat terug naar het begin: kostuum, muts, kleuren en de rest.",
   1929: "Geen skibril",
   1930: "Je rider-look, naam, taal en andere instellingen gaan met dit account mee naar je andere apparaten. Opgeslagen skidagen blijven op elke telefoon.",
-  // phone sensors on by default (owner, 2026-12-17)
-  2601: "De sensoren van de telefoon (beweging, kompas, barometer en batterij) staan vanaf het begin aan, zodat je tracking nauwkeuriger wordt. Hun metingen blijven op deze telefoon; je groep ziet alleen de waarschuwing ‘batterij bijna leeg’. Zet ze uit in Meer → Weergave en geavanceerd.",
-  2602: "Alles staat vanaf het begin aan, zodat je tracking nauwkeuriger wordt. De metingen blijven op deze telefoon en je groep ziet alleen ‘batterij bijna leeg’. Zet uit wat je niet wilt.",
 };

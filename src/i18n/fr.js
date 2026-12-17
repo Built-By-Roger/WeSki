@@ -985,12 +985,12 @@ export default {
   2217: "L’accès au mouvement et à l’orientation n’a pas été autorisé, la boussole est donc désactivée.",
   2218: "L’activité physique n’a pas été autorisée : la marche et la voiture ne sont pas reconnues. Le baromètre aide quand même.",
   2219: "L’accès au mouvement est désactivé pour SkiWithMe. Pour l’utiliser, ouvre Réglages de l’iPhone → SkiWithMe → Mouvements et forme.",
+  // phone sensors on by default (owner, 2026-12-17)
+  2601: "Les capteurs du téléphone (mouvement, boussole, baromètre et batterie) sont activés dès le départ pour rendre ton suivi plus précis. Leurs mesures restent sur ce téléphone ; ton groupe ne voit qu’un avertissement « batterie faible ». Tu peux désactiver chacun d’eux dans Plus → Apparence et avancé.",
+  2602: "Tous activés dès le départ, pour rendre ton suivi plus précis. Les mesures restent sur ce téléphone, et ton groupe ne voit que « batterie faible ». Désactive ceux que tu ne veux pas.",
   1926: "Réinitialiser",
   1927: "Réinitialiser votre skieur ?",
   1928: "Tout revient à l’apparence de départ : costume, chapeau, couleurs et le reste.",
   1929: "Sans masque",
   1930: "Ton look de rider, ton nom, la langue et les autres réglages te suivent avec ce compte sur tes autres appareils. Les journées de ski enregistrées restent sur chaque téléphone.",
-  // phone sensors on by default (owner, 2026-12-17)
-  2601: "Les capteurs du téléphone (mouvement, boussole, baromètre et batterie) sont activés dès le départ pour rendre ton suivi plus précis. Leurs mesures restent sur ce téléphone ; ton groupe ne voit qu’un avertissement « batterie faible ». Tu peux désactiver chacun d’eux dans Plus → Apparence et avancé.",
-  2602: "Tous activés dès le départ, pour rendre ton suivi plus précis. Les mesures restent sur ce téléphone, et ton groupe ne voit que « batterie faible ». Désactive ceux que tu ne veux pas.",
 };
