@@ -10,8 +10,11 @@
 //   jp  the Japan Meteorological Agency's radar nowcast and rain forecast map tiles (credit the JMA)
 //   eu  the German weather service's (DWD) WMS, CC BY 4.0: its radar composite (Germany, Austria and the eastern Swiss
 //       Alps, every 5 minutes) and its ICON-EU model's hourly precipitation (the whole Alps, 78 hours of the newest run)
+//   fr  France and western Switzerland: as eu, plus, when the Worker has a Météo-France key, Météo-France's PIAF nowcast
+//       (its live radar picture and the next 3 hours, Licence Ouverte 2.0) instead of the German radar: worker/radar_mf.js
 //   GET /api/radar                -> the US, as before: { times: [7 picture times, newest last], future: { init, frames: [{ m, time }] } | null }
-//   GET /api/radar?src=us|ak|ca|jp -> { src, live: [{ time, q, qt?, qs? }], future: [{ time, q, soft? }], tiles: bool, made: forecast run (ISO) | null }
+//   GET /api/radar?src=us|ak|ca|jp|eu|fr -> { src, live: [{ time, q, qt?, qs? }], future: [{ time, q, soft? }], tiles: bool, made: forecast run (ISO) | null,
+//        nowcast?: [{ time, q }] (a source's own nowcast: Météo-France), mf?: true (Météo-France's pictures are on) }
 //        q (and qt, the snow-or-rain picture; qs, Canada's snow picture) go after /api/radar/img?src=..&lat=&lon=& (or,
 //        with tiles, after /api/radar/tile?src=..&z=&x=&y=&)
 //   GET /api/radar/img?l=b|t&lat=&lon=&t=<time>   (src=us or none) -> a 260 px PNG: reflectivity (b) or precipitation type (t)
@@ -20,8 +23,11 @@
 //   GET /api/radar/img?src=ak&l=b|t&...           -> Alaska, as the US
 //   GET /api/radar/img?src=ca&l=b|s&t=<time>      -> Canada's rain (b) or snow (s) picture; l=f&t=&init= its forecast
 //   GET /api/radar/img?src=eu&l=b|f&t=<time>      -> the German radar composite (b) or ICON-EU's hour of rain (f, with &init=<run>)
+//   GET /api/radar/img?src=fr&l=p&c=<coverage>&r=<run>&t=<time> -> Météo-France's PIAF for that time, drawn in the US radar's colours
+//   GET /api/radar/img?src=fr&l=b|f&...           -> as src=eu
 //   GET /api/radar/tile?src=jp&k=n|i|x&b=&v=&z=&x=&y= -> one JMA tile; src=dem&z=&x=&y= -> one terrain tile
 // Kept free of the other server files so the preview site (tools/preview/worker.js) can serve it too.
+import { mfKey, piafPlan, piafUrl, readTiff, piafPixels, png, MF } from './radar_mf.js';
 import { box, inMosaic, inAlaska, inCanada, inJapan, inEurope, frameTimes, futureFrames, liveTimes, SIZE, SOURCES, FUTURE_MAX_MIN, FUTURE_STEP_MIN, FUTURE_HOURS } from '../src/radar.js';
 
 const NOAA = 'https://opengeo.ncep.noaa.gov/geoserver';
@@ -89,7 +95,7 @@ const wms = (base, layer, style, bx, extra) => `${base}?service=WMS&version=1.1.
 export function imageUrl(q, now = Date.now()) {
   const src = q.src || 'us';
   if (src === 'ca') return canadaUrl(q, now);
-  if (src === 'eu') return europeUrl(q, now);
+  if (src === 'eu' || (src === 'fr' && q.l !== 'p')) return europeUrl(q, now);
   if (!MRMS[src]) return null;
   if (src === 'us' && q.l === 'f') return forecastUrl(q, now);
   if (src === 'us' && q.l === 'g') return groundUrl(q);
@@ -261,7 +267,15 @@ export async function europePlan(radarCaps, modelCaps, now = Date.now(), hasPict
   return { live, future: [], made: null };
 }
 
-async function plan(src, count, now = Date.now()) {
+async function plan(src, count, now = Date.now(), key = '') {
+  if (src === 'fr') {
+    // exactly the Alps' plan; with a Météo-France key, its live picture and nowcast instead of the German radar
+    const eu = await plan('eu', count, now);
+    if (!key) return eu;
+    const mf = await cached(`${MF}/GetCapabilities?service=WCS&version=2.0.1&language=eng`, 120, 'xml', count, null, null, { apikey: key })
+      .then((r) => r.text()).then((x) => piafPlan(x, now)).catch(() => null);
+    return mf && mf.live.length ? { ...eu, live: mf.live, nowcast: mf.nowcast, mf: true } : eu;
+  }
   if (src === 'us' || src === 'ak') {
     const { ws, b } = MRMS[src];
     const [latest, fut] = await Promise.all([
@@ -296,7 +310,7 @@ async function plan(src, count, now = Date.now()) {
   return { ...japanPlan(n1, n2, rasrf, now), tiles: true };
 }
 
-async function cached(url, ttl, type, count, guard, allow) {
+async function cached(url, ttl, type, count, guard, allow, headers = {}) {
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   const key = new Request(url);
   const hit = cache && (await cache.match(key));
@@ -304,7 +318,7 @@ async function cached(url, ttl, type, count, guard, allow) {
   if (allow && !(await allow())) throw Object.assign(new Error('radar budget used up'), { status: 429 });
   if (guard && !(await guard())) throw new Error('radar picture belongs to another model run');
   count?.('out:radar');
-  const res = await fetch(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(10000) });
+  const res = await fetch(url, { headers: { 'user-agent': UA, ...headers }, signal: AbortSignal.timeout(10000) });
   // the services report a mistake as an XML page with status 200: only keep what they were asked for
   if (!res.ok || !(res.headers.get('content-type') || '').includes(type)) throw Object.assign(new Error(`radar source ${res.status}`), { status: res.status });
   const out = new Response(await res.arrayBuffer(), { headers: { 'content-type': res.headers.get('content-type'), 'cache-control': `public, max-age=${ttl}` } });
@@ -312,15 +326,34 @@ async function cached(url, ttl, type, count, guard, allow) {
   return out;
 }
 
-export async function radarResponse(url, { count, allow } = {}) {
+/**
+ * Météo-France's picture for one mountain and time: the coverage (a small GeoTIFF) read and drawn here, the PNG kept in
+ * Cloudflare's cache for an hour under the coverage's address, so a mountain costs Météo-France one request per picture.
+ */
+async function piafImage(q, key, count, allow) {
+  const target = piafUrl(q);
+  if (!target) return null;
+  const cache = typeof caches !== 'undefined' ? caches.default : null, ckey = new Request(`${target}&as=png260`);
+  const hit = cache && (await cache.match(ckey));
+  if (hit) return hit;
+  const tif = await cached(target, 60, 'tif', count, null, allow, { apikey: key });
+  const lat = Math.round(+q.lat * 100) / 100, lon = Math.round(+q.lon * 100) / 100;
+  const bytes = await png(piafPixels(await readTiff(await tif.arrayBuffer()), q.c, lat, lon), SIZE, SIZE);
+  const out = new Response(bytes, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=3600' } });
+  if (cache) await cache.put(ckey, out.clone());
+  return out;
+}
+
+export async function radarResponse(url, { count, allow, env } = {}) {
+  const key = mfKey(env);
   try {
     const q = Object.fromEntries(url.searchParams);
     if (url.pathname === '/api/radar') {
       if (q.src) {
         if (!Object.hasOwn(SOURCES, q.src)) return json({ error: 'No radar for that place' }, 400);
-        const out = await plan(q.src, count);
+        const out = await plan(q.src, count, Date.now(), key);
         if (!out.live.length && !out.future.length) return json({ error: 'The radar services gave no picture times' }, 502);
-        return json({ src: q.src, tiles: !!out.tiles, live: out.live, future: out.future, made: out.made || null }, 200, 60);
+        return json({ src: q.src, tiles: !!out.tiles, live: out.live, future: out.future, made: out.made || null, ...(out.mf ? { nowcast: out.nowcast, mf: true } : {}) }, 200, 60);
       }
       const [latest, fut] = await Promise.all([
         caps(`${WMS}/${LAYERS.b}/ows?service=WMS&version=1.1.1&request=GetCapabilities`, count).then(latestTime).catch(() => null),
@@ -328,6 +361,11 @@ export async function radarResponse(url, { count, allow } = {}) {
       ]);
       if (!latest && !fut) return json({ error: 'The radar services gave no picture times' }, 502);
       return json({ latest, times: latest ? frameTimes(latest) : [], future: fut }, 200, 60);
+    }
+    if (url.pathname === '/api/radar/img' && q.src === 'fr' && q.l === 'p') {
+      const img = key ? await piafImage(q, key, count, allow) : null;
+      if (!img) return json({ error: 'Not a radar picture this app shows' }, 400);
+      return new Response(img.body, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=3600' } });
     }
     const tile = url.pathname === '/api/radar/tile';
     const target = tile ? tileUrl(q) : imageUrl(q);

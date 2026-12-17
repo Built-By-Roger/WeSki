@@ -16,6 +16,7 @@
     "https://mesonet.agron.iastate.edu": "US radar and forecast radar (worker/radar.js)",
     "https://opengeo.ncep.noaa.gov": "US radar (worker/radar.js)",
     "https://www.jma.go.jp": "Japanese radar (worker/radar.js)",
+    "https://public-api.meteofrance.fr": "Météo-France's PIAF radar nowcast for the radar card (worker/radar_mf.js)",
     "https://data.geo.admin.ch": "Swiss weather (worker/meteoswiss.js)",
     "https://mtnpowder.com": "lift and trail status feeds (worker/resort-status.js)",
     "https://s3.amazonaws.com": "terrain heights and radar files (worker/elevation.js, worker/radar.js)",

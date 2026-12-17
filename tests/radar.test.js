@@ -71,7 +71,7 @@ group('radar coverage', () => {
     expect(at('stowe').tier).toBe('good');
     expect(at('alta-snowbird').tier).toBe('good');
     expect(at('steamboat').tier).toBe('poor');
-    expect(at('zermatt')).toMatchObject({ tier: 'poor', src: 'eu' });          // the German radars are far away: forecast pictures only
+    expect(at('zermatt')).toMatchObject({ tier: 'poor', src: 'fr' });          // the German radars are far away: forecast pictures only
     expect(coverage({ lat: 50.1, lon: -122.9, base: 650, region: 'British Columbia, Canada' }).tier).toBe('good');   // Whistler
     expect(at('whistler-blackcomb')).toMatchObject({ tier: 'good', src: 'ca' });
     expect(at('alyeska').src).toBe('ak');
@@ -81,8 +81,10 @@ group('radar coverage', () => {
   it('sees the Alps by the German radars only as far as their composite reaches, never above limited', () => {
     for (const id of ['kitzski', 'saalbach', 'solden', 'st-anton-st-christoph-stuben', 'silvretta-arena-ischgl-samnaun']) expect(at(id)).toMatchObject({ tier: 'limited', src: 'eu' });
     expect(at('pizol')).toMatchObject({ tier: 'limited', site: 'Memmingen' });
-    for (const id of ['alta-badia', 'val-gardena-groden-gherdeina', 'val-thorens', 'les-contamines', 'brevent-flegere-chamonix']) expect(at(id)).toMatchObject({ tier: 'poor', src: 'eu', site: null });
-    expect(INDEX.filter((r) => coverage(r).src === 'eu').length).toBeGreaterThanOrEqual(21);
+    for (const id of ['alta-badia', 'val-gardena-groden-gherdeina']) expect(at(id)).toMatchObject({ tier: 'poor', src: 'eu', site: null });
+    // France and western Switzerland: the same German-radar tier ('fr' is 'eu' until Météo-France's pictures are on, #558)
+    for (const id of ['val-thorens', 'les-contamines', 'brevent-flegere-chamonix', 'zermatt']) expect(at(id)).toMatchObject({ tier: 'poor', src: 'fr', site: null });
+    expect(INDEX.filter((r) => ['eu', 'fr'].includes(coverage(r).src)).length).toBeGreaterThanOrEqual(21);
   });
   it('gives every built mountain a tier', () => {
     const tiers = { good: 0, limited: 0, poor: 0, none: 0 };
@@ -160,8 +162,13 @@ group('radar outside the lower 48 states', () => {
     expect(sourceOf({ lat: 46.21, lon: -74.58, region: 'Quebec, Canada' })).toBe('ca');      // inside the US mosaic's box, but Canada's
     expect(sourceOf({ lat: 60.96, lon: -149.06, region: 'Alaska, USA' })).toBe('ak');
     expect(sourceOf({ lat: 42.87, lon: 140.66, region: 'Hokkaido Prefecture, Japan' })).toBe('jp');
-    expect(sourceOf({ lat: 45.92, lon: 7.73, region: 'Valais, Switzerland' })).toBe('eu');
-    expect(sourceOf({ lat: 45.92, lon: 7.73, region: 'Valais, Switzerland / Aosta Valley, Italy' })).toBe('eu');
+    // France and western Switzerland beyond the German radars: Météo-France's when the server has its key (#558)
+    expect(sourceOf({ lat: 45.92, lon: 7.73, region: 'Valais, Switzerland' })).toBe('fr');
+    expect(sourceOf({ lat: 45.92, lon: 7.73, region: 'Valais, Switzerland / Aosta Valley, Italy' })).toBe('fr');
+    expect(sourceOf({ lat: 45.25, lon: 6.6, region: 'Savoie, France' })).toBe('fr');
+    expect(sourceOf({ lat: 46.98, lon: 9.43, region: 'St. Gallen, Switzerland' })).toBe('eu');    // Pizol: the German radar reaches it
+    expect(sourceOf({ lat: 46.5, lon: 11.8, region: 'Bolzano/Bozen, Italy' })).toBe('eu');
+    expect(sourceOf({ lat: 42.76, lon: 0.46, region: 'Haute-Garonne, France' })).toBe(null);   // the Pyrenees: no card, as before
     expect(sourceOf({ lat: 47.3, lon: 12.3, region: 'Tyrol, Austria' })).toBe('eu');
     expect(sourceOf({ lat: 47.6, lon: 11.2, region: 'Bavaria, Germany' })).toBe('eu');
     expect(sourceOf({ lat: 45.9, lon: 6.9 })).toBe('eu');
