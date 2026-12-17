@@ -29,6 +29,7 @@
   },
   "link": {
     "https://skiwithme.builtbyroger.app": "links in the daily email (worker/digest.js); the app itself is 'self'",
-    "https://www.openstreetmap.org": "links to the map in the daily email (worker/digest.js, worker/mapgaps.js)"
+    "https://www.openstreetmap.org": "links to the map in the daily email (worker/digest.js, worker/mapgaps.js)",
+    "https://doi.org": "the data citation of the SNODAS snow analysis on the credits page (public/legal/credits.html, issue #562), a link someone taps"
   }
 }
