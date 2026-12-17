@@ -21,6 +21,8 @@ const resorts = cat.rows.filter((r) => r[at.top] != null && r[at.base] != null).
   id: r[at.id],
   summit: { lat: r[at.lat], lon: r[at.lon], alt: r[at.top] },
   base: { lat: r[at.baseLat], lon: r[at.baseLon], alt: r[at.base] },
+  // halfway between base and summit, for snow depth only: the Worker prefers a depth station at or above this height
+  mid: { lat: (r[at.lat] + r[at.baseLat]) / 2, lon: (r[at.lon] + r[at.baseLon]) / 2, alt: Math.round((r[at.top] + r[at.base]) / 2), upper: true },
 }));
 
 let previous = { STATIONS: {}, RESORT_STATIONS: {} };
@@ -40,7 +42,7 @@ const io = {
 const STATIONS = {};
 const RESORT_STATIONS = {};
 const report = [];
-const SITE = { summit: 's', base: 'b' };
+const SITE = { summit: 's', base: 'b', mid: 'm' };
 // What an adapter adds to its stations beyond the common fields (SNOTEL's tz, IMIS's rr), kept as a fifth element.
 const COMMON = new Set(['id', 'name', 'lat', 'lon', 'alt', 'km', 'gap', 'hourly', 'depth', 'score', 'cost']);
 function extrasOf(s) {
@@ -71,12 +73,13 @@ for (const a of STATION_ADAPTERS) {
   }
   let hourly = 0, depth = 0;
   for (const r of resorts) {
-    for (const site of ['summit', 'base']) {
+    for (const site of ['summit', 'base', 'mid']) {
       const p = r[site];
       if (!a.covers(p.lat, p.lon)) continue;
       for (const [kind, want] of [['h', 'hourly'], ['d', 'depth']]) {
-        if (!a.provides[want]) continue;
-        const s = pickStation(list, p, { ...a.window, want });
+        if (!a.provides[want] || (p.upper && kind === 'h')) continue;
+        // mid-mountain: only stations at or above its height, inside the source's own distance and height window
+        const s = pickStation(p.upper ? list.filter((x) => Number.isFinite(x.alt) && x.alt >= p.alt) : list, p, { ...a.window, want });
         if (!s) continue;
         const key = `${a.id}:${s.id}`;
         const extra = extrasOf(s);
@@ -95,7 +98,7 @@ for (const r of Object.values(RESORT_STATIONS)) for (const kinds of Object.value
 
 const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : 1)));
 writeFileSync(OUT, `// Made by tools/build_obs_stations.mjs on ${new Date().toISOString().slice(0, 10)} (issue #555). Do not edit by hand.
-// STATIONS: "<source>:<station id>": [lat, lon, height m, name]. RESORT_STATIONS: resort id → { s (summit), b (base) }
+// STATIONS: "<source>:<station id>": [lat, lon, height m, name]. RESORT_STATIONS: resort id → { s (summit), b (base), m (mid-mountain, depth only, stations at or above it) }
 // → { h (hourly), d (snow depth) } → [["<source>:<station id>", km, height gap m (+ above the site)], ...] best first.
 export const STATIONS = ${JSON.stringify(sorted(STATIONS))};
 export const RESORT_STATIONS = ${JSON.stringify(sorted(RESORT_STATIONS))};

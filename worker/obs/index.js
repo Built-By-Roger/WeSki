@@ -31,7 +31,8 @@ export const nwsObs = {
 export const OBS_ADAPTERS = ORDER.map((id) => [nwsObs, ...Object.values(GRIDDED_ADAPTERS), ...STATION_ADAPTERS].find((a) => a.id === id));
 export const MAX_HOURLY = 2;
 export const SITES = ['summit', 'base'];
-const SITE_KEY = { summit: 's', base: 'b' };
+const SITE_KEY = { summit: 's', base: 'b', mid: 'm' };
+const DEPTH_SITES = ['summit', 'mid', 'base'];
 
 const enabled = (a, env) => !a.needsSecret || Boolean(env?.[a.needsSecret]);
 
@@ -44,10 +45,15 @@ function stationOf(ref) {
   return { ...extra, id: key.slice(key.indexOf(':') + 1), name, lat, lon, alt, km, gap, hourly: true, depth: true };
 }
 
+/** Halfway between base and summit (m). */
+export const midHeight = (place) => Math.round((place.top + place.base) / 2);
+
 /** Which sources a site asks, best first: the table's stations, then the gridded sources that cover the place. */
 export function plan(listed, site, env, kind = 'hourly') {
   const { place } = listed;
-  const at = site === 'summit' ? { lat: place.lat, lon: place.lon, alt: place.top } : { lat: place.blat, lon: place.blon, alt: place.base };
+  const at = site === 'summit' ? { lat: place.lat, lon: place.lon, alt: place.top }
+    : site === 'mid' ? { lat: (place.lat + place.blat) / 2, lon: (place.lon + place.blon) / 2, alt: midHeight(place) }
+      : { lat: place.blat, lon: place.blon, alt: place.base };
   const table = RESORT_STATIONS[listed.id]?.[SITE_KEY[site]]?.[kind === 'hourly' ? 'h' : 'd'] ?? [];
   const out = [];
   for (const a of OBS_ADAPTERS) {
@@ -178,6 +184,29 @@ export function meteredIo(io, budget) {
   };
 }
 
+  /**
+/**
+ * Which sources may give the snow depth, in the order they are asked (owner and controller, 2026-12-17):
+ * - only a station at or above the resort's base height, never one below it (a valley station's 0 cm says nothing of
+ *   the slopes), and its number is never adjusted for height;
+ * - among those, one at or above mid-mountain (halfway between base and summit) first, else the best one above the
+ *   base, in the order of the table (summit, mid-mountain, base; sources in ORDER);
+ * - an analysis labelled as one (SNOWGRID, at the summit or the base) only when no station gave a depth.
+ */
+export function depthChoices(listed, env) {
+  const baseAlt = listed.place?.base;
+  const mid = Number.isFinite(listed.place?.top) && Number.isFinite(baseAlt) ? midHeight(listed.place) : null;
+  const highEnough = (p) => Number.isFinite(p.station?.alt) && Number.isFinite(baseAlt) && p.station.alt >= baseAlt;
+  const all = DEPTH_SITES.flatMap((siteName) => plan(listed, siteName, env, 'depth').map((p) => ({ ...p, siteName })));
+  const seen = new Set();
+  const stations = all.filter((p) => !p.adapter.gridded && highEnough(p)).filter((p) => {
+    const key = `${p.adapter.id}:${p.station.id}`;
+    return seen.has(key) ? false : (seen.add(key), true);
+  });
+  const upper = (p) => mid != null && p.station.alt >= mid;
+  return [...stations.filter(upper), ...stations.filter((p) => !upper(p)), ...all.filter((p) => p.adapter.gridded && p.siteName !== 'mid')];
+}
+
 /**
  * What the outside sources measured for a listed resort: per site the combined hourly rows of the last 96 hours, and the
  * snow depth of the best station (the summit's first, else the base's). Requests stay within `budget` subrequests: each
@@ -212,13 +241,8 @@ export async function measuredFor(env, listed, now = Date.now(), { io = { json: 
     got.forEach(({ p }, k) => { if (rows[k].length) used.add(p.adapter.id); });
     out[site] = combine(rows);
   }));
-  // a station's reading at the summit or the base before any analysis (SNOWGRID answers for every point but is a model)
-  // owner's rule (2026-12-17): a depth only from a station at or above the resort's base height, never one below it (a
-  // valley station's 0 cm says nothing of the slopes) and never adjusted for height; an analysis (SNOWGRID) stays allowed
-  const baseAlt = listed.place?.base;
-  const highEnough = (p) => p.adapter.gridded || (Number.isFinite(p.station?.alt) && Number.isFinite(baseAlt) && p.station.alt >= baseAlt);
-  const depthPlan = SITES.flatMap((siteName) => plan(listed, siteName, env, 'depth').map((p) => ({ ...p, siteName }))).filter(highEnough);
-  for (const p of [...depthPlan.filter((x) => !x.adapter.gridded), ...depthPlan.filter((x) => x.adapter.gridded)]) {
+  const depthPlan = depthChoices(listed, env);
+  for (const p of depthPlan) {
     if (out.depth) break;
     const got = await call(p.adapter, 'depth', (lane) => p.adapter.depth(p.station, now, lane));
     if (got.skipped) continue; // a source with fewer addresses may still fit
