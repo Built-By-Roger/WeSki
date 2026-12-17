@@ -146,51 +146,9 @@ query that fetches it; the old `/api/radar` without `src` still answers as befor
   through `/api/radar/tile?src=dem`, shaded on the phone, light from the north-west. The server only
   relays tiles whose middle lies in the Canada, Alaska or Japan areas; a tile it refuses or cannot get is drawn empty.
 
-## The Alps and neighbouring Europe (2026-12-02, issue #286)
-
-All 21 European mountains in the index get the card (France 10, Austria 6, Switzerland 3, Italy 2). One source, the
-German weather service (DWD), through its WMS at `maps.dwd.de/geoserver/dwd` (no key; the server refuses custom styles,
-so the pictures use DWD's own colour scales).
-
-- **Licence:** DWD's legal notice says all its open spatial data and spatial data services may be re-used under
-  CC BY 4.0 with the source acknowledged (commercial use is allowed by the licence). Credit: "Deutscher Wetterdienst",
-  on the credits page (`/legal/credits#wx-radar`). DWD gives no uptime promise for the service; when it does not answer
-  the card shows what it has, or says the picture is not available.
-- **Live radar:** the RV composite's analysis pictures (mm/h, 1 km). The newest analysis time is the layer's default
-  `REFERENCE_TIME`; the card shows it and the two pictures 20 and 40 minutes before it. The composite also carries a
-  2-hour nowcast: **not used** (it exists only where the composite does, and ICON-EU already gives the hours after).
-  Its reach is the German radars' range, about 150 km: the Austrian and eastern Swiss mountains are inside it
-  (Kitzbuehel, Saalbach, SkiWelt, Soelden, Ischgl, St. Anton, Pizol); the French Alps, western Switzerland (Zermatt,
-  Verbier, Chamonix) and the Dolomites are **outside it**, and the app knows it (`reach: 140` km in `SOURCES.eu`, five DWD
-  radars in `src/radarsites.json`): those mountains get **forecast pictures only**, with the note "Forecast only: no
-  weather radar sees this mountain well." (poor tier, as Steamboat). The tier is the smooth-earth estimate, as for
-  Canada and Japan: the ridge check (`tools/radar_coverage.py`) is for the US only and needs numpy and PIL; the Alps'
-  ridges are not modelled and the radar positions are approximate, so `coverage()` caps `eu` at `limited` (never
-  `good`) until the ridge check has been run for the Alps.
-- **Forecast pictures:** ICON-EU's 1-hour precipitation, drawn in DWD's LAWA scale: 0.1 to 2 mm is one step, so light
-  and moderate snow look alike (a coarser scale than the US and Canada). The run is fixed per answer
-  (`dim_reference_time=<run>`; the plain `REFERENCE_TIME` parameter is ignored by the service and would mix runs); the
-  server refuses a run that is not at 00, 06, 12 or 18 UTC, is in the future or over 36 hours old, and a time outside
-  the run's 78 hours. The plan uses the newest listed run only when a probe picture for the card's last hour already
-  exists (DWD lists a run before it has finished publishing it); otherwise it uses the run before, and never offers a
-  picture the picture route would refuse (36 hour run age, 3 hour live age). The run is 4 to 10 hours old when shown; the card says "Forecast made ..." without "updated hourly", because it updates every 6 hours.
-  The card says 60 hours so it is always whole; DWD's ICON-D2 (2.2 km) would be sharper but is published only as
-  compressed GRIB files, which need a scheduled job and a decoder: not done.
-- **Requests per card:** about 63 picture requests on first load (3 live, 60 forecast) plus 2 small caps lists and one
-  probe picture for the run's last hour, each cached for everyone for an hour (a mountain's pictures are shared); plus about 16 terrain tiles, kept a month. Counted as `out:radar`.
-- **Ground:** the Terrarium terrain tiles through `/api/radar/tile?src=dem`, now also for the Europe box
-  (42 to 50 N, 4 to 17.5 E: `inEurope`).
-- **Not used, and why:** MeteoSwiss's ICON-CH and GeoSphere Austria's AROME (both CC BY 4.0) are published as grids
-  only; their radar products are used since #561, see "Live radar and nowcast in the Alps" below. Meteo-France's radar mosaic and AROME (Licence Ouverte 2.0) need a free API key from its portal.
-  EUMETNET OPERA is CC BY 4.0 in its documents, but EUMETNET's own page asks commercial third parties for a separate
-  licence and access rules differ by source: not used. Italy's DPC radar mosaic: no WMS address answered (one was tried), and its licence was not read.
-- **Still needs a person to confirm:** the DWD licence reading above (a lawyer's glance is cheap). The way to a real
-  live radar for France and western Switzerland is a free Meteo-France API key (the owner would register at the portal
-  and put the key in as a Worker secret) plus a small converter from its mosaic.
-
 ## Live radar and nowcast in the Alps (2026-12-17, issue #561)
 
-The Swiss and Austrian mountains get two more open sources. Both publish grids, not pictures, so a scheduled GitHub job
+Adds to "The Alps and neighbouring Europe" below: the Swiss and Austrian mountains get two more open sources. Both publish grids, not pictures, so a scheduled GitHub job
 cuts them into pictures and keeps them in R2; the Worker serves them and the phone cuts out its mountain's square.
 
 | | MeteoSwiss (`ms`) | GeoSphere Austria (`gs`) |
@@ -239,14 +197,59 @@ cuts them into pictures and keeps them in R2; the Worker serves them and the pho
   per copy (the free plan has 1 million); one list a run, about 4,300 a month; storage under 1 MB. R2 reads: one index a
   minute per Worker, one per picture per Cloudflare data centre an hour. GitHub Actions minutes: free for a public
   repository (about 1 minute a run, 144 runs a day).
+- **Files:** `tools/radar_jobs/` and `.github/workflows/radar-alps.yml` (the job), `worker/radar_alps.js` (serves the
+  pictures), `src/radar_alps.js` (picks and cuts them), `tests/radar_alps.test.js`. Wording: number 2481. The "Not used"
+  line below about MeteoSwiss's radar and GeoSphere's INCA nowcast is out of date since #561; their ICON-CH and AROME are still not used.
+
+## The Alps and neighbouring Europe (2026-12-02, issue #286)
+
+All 21 European mountains in the index get the card (France 10, Austria 6, Switzerland 3, Italy 2). One source, the
+German weather service (DWD), through its WMS at `maps.dwd.de/geoserver/dwd` (no key; the server refuses custom styles,
+so the pictures use DWD's own colour scales).
+
+- **Licence:** DWD's legal notice says all its open spatial data and spatial data services may be re-used under
+  CC BY 4.0 with the source acknowledged (commercial use is allowed by the licence). Credit: "Deutscher Wetterdienst",
+  on the credits page (`/legal/credits#wx-radar`). DWD gives no uptime promise for the service; when it does not answer
+  the card shows what it has, or says the picture is not available.
+- **Live radar:** the RV composite's analysis pictures (mm/h, 1 km). The newest analysis time is the layer's default
+  `REFERENCE_TIME`; the card shows it and the two pictures 20 and 40 minutes before it. The composite also carries a
+  2-hour nowcast: **not used** (it exists only where the composite does, and ICON-EU already gives the hours after).
+  Its reach is the German radars' range, about 150 km: the Austrian and eastern Swiss mountains are inside it
+  (Kitzbuehel, Saalbach, SkiWelt, Soelden, Ischgl, St. Anton, Pizol); the French Alps, western Switzerland (Zermatt,
+  Verbier, Chamonix) and the Dolomites are **outside it**, and the app knows it (`reach: 140` km in `SOURCES.eu`, five DWD
+  radars in `src/radarsites.json`): those mountains get **forecast pictures only**, with the note "Forecast only: no
+  weather radar sees this mountain well." (poor tier, as Steamboat). The tier is the smooth-earth estimate, as for
+  Canada and Japan: the ridge check (`tools/radar_coverage.py`) is for the US only and needs numpy and PIL; the Alps'
+  ridges are not modelled and the radar positions are approximate, so `coverage()` caps `eu` at `limited` (never
+  `good`) until the ridge check has been run for the Alps.
+- **Forecast pictures:** ICON-EU's 1-hour precipitation, drawn in DWD's LAWA scale: 0.1 to 2 mm is one step, so light
+  and moderate snow look alike (a coarser scale than the US and Canada). The run is fixed per answer
+  (`dim_reference_time=<run>`; the plain `REFERENCE_TIME` parameter is ignored by the service and would mix runs); the
+  server refuses a run that is not at 00, 06, 12 or 18 UTC, is in the future or over 36 hours old, and a time outside
+  the run's 78 hours. The plan uses the newest listed run only when a probe picture for the card's last hour already
+  exists (DWD lists a run before it has finished publishing it); otherwise it uses the run before, and never offers a
+  picture the picture route would refuse (36 hour run age, 3 hour live age). The run is 4 to 10 hours old when shown; the card says "Forecast made ..." without "updated hourly", because it updates every 6 hours.
+  The card says 60 hours so it is always whole; DWD's ICON-D2 (2.2 km) would be sharper but is published only as
+  compressed GRIB files, which need a scheduled job and a decoder: not done.
+- **Requests per card:** about 63 picture requests on first load (3 live, 60 forecast) plus 2 small caps lists and one
+  probe picture for the run's last hour, each cached for everyone for an hour (a mountain's pictures are shared); plus about 16 terrain tiles, kept a month. Counted as `out:radar`.
+- **Ground:** the Terrarium terrain tiles through `/api/radar/tile?src=dem`, now also for the Europe box
+  (42 to 50 N, 4 to 17.5 E: `inEurope`).
+- **Not used, and why:** MeteoSwiss open data (CC BY 4.0, radar and ICON-CH) and GeoSphere Austria (CC BY 4.0, INCA
+  nowcast and AROME) publish grids (HDF5, NetCDF, GeoJSON), not pictures: they need a scheduled job to cut
+  per-mountain pictures. Meteo-France's radar mosaic and AROME (Licence Ouverte 2.0) need a free API key from its portal.
+  EUMETNET OPERA is CC BY 4.0 in its documents, but EUMETNET's own page asks commercial third parties for a separate
+  licence and access rules differ by source: not used. Italy's DPC radar mosaic: no WMS address answered (one was tried), and its licence was not read.
+- **Still needs a person to confirm:** the DWD licence reading above (a lawyer's glance is cheap). The way to a real
+  live radar for France and western Switzerland is a free Meteo-France API key (the owner would register at the portal
+  and put the key in as a Worker secret) plus a small converter from its mosaic.
 
 ## Files
 
 - `src/radar.js`: the picture's box, colours to strength, the coverage estimate, the sentence's facts. Pure, tested in `tests/radar.test.js`.
 - `src/radarview.js`: the card (`radarCard`), drawing and the loop (`paintRadar`, `toggleRadar`). Border lines come from the globe's data: country borders, coasts, state lines and the Great Lakes shores (`shores` in `globe.json`, made by `tools/build_globe.py`), so every state has its whole outline.
 - `src/radarsites.json`: radar sites outside the lower 48, for coverage.
+- `src/radar_alps.js`, `worker/radar_alps.js`, `tools/radar_jobs/`: the Swiss and Austrian mountains' own radar (#561, above).
 - `worker/radar.js`: the server routes (`/api/radar`, `/api/radar/img`, `/api/radar/tile`). The preview site serves them itself (`tools/preview/worker.js`).
 - `tools/radar_coverage.py` → `src/radar_coverage.json`: which radar sees each US mountain, allowing for ridges.
-- `tools/radar_jobs/` and `.github/workflows/radar-alps.yml` → R2 `radar/alps/`: the Alps' own pictures (#561);
-  `worker/radar_alps.js` serves them, `src/radar_alps.js` picks and cuts them. Tests: `tests/radar_alps.test.js`.
-- Wording: numbers 1751 to 1774 and 1803 to 1805 in the language files (the Alps added none; #561 added 2481).
+- Wording: numbers 1751 to 1774 and 1803 to 1805 in the language files (the Alps added none).
