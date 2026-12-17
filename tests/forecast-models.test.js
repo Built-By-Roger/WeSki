@@ -7,6 +7,7 @@ import { loadWeather } from '../src/weather.js';
 import { scoreForecast, ALL_CODES, SCORING_VERSION } from '../src/forecast/score/index.js';
 import { CODE_TEXT } from '../src/forecast/text.js';
 import EN from '../src/i18n/en.js';
+import { snowDepthCard } from '../src/forecast/snowdepth.js';
 
 const RESORT = { id: 'test', top: 1116, base: 399 };
 const pad = (n) => String(n).padStart(2, '0');
@@ -137,5 +138,22 @@ describe('second models reach the engine in the app', () => {
     const saved = await loadWeather(forecastPoints(resort));
     expect(saved.cached).toBe(true);
     expect(saved.models.map((m) => m.id)).toEqual(['gfs']);
+  });
+
+  // #566 (SNODAS `snowpack`) and #557 (`models`) both add a field in loadWeather and loadForecast: both must get through
+  it('keeps both models and the snow analysis, to the engine and the Snow depth card', async () => {
+    const snowpack = { source: 'snodas', date: '2026-01-10', baseCm: 40, summitCm: 95, series: [] };
+    serve({ source: 'nws', family: 'nws', ...main(), snowpack, models: [{ ...stormy('gfs'), label: 'NOAA GFS', family: 'gfs' }] });
+    const out = await load();
+    expect(out.weather.models.map((m) => m.id)).toEqual(['gfs']);
+    expect(out.weather.snowpack).toMatchObject({ source: 'snodas', baseCm: 40, summitCm: 95 });
+    const day = out.scored.days[0];
+    expect(day.agreement.n).toBe(1);
+    expect(day.snowpack).toMatchObject({ depthCm: 40, depthSource: 'analysis' });
+    expect(snowDepthCard(null, { daysAhead: 0 }, false, out.weather.snowpack, now)).toContain('Snow depth');
+    // and both stay in the saved copy the app opens with next time
+    const saved = await loadWeather(forecastPoints(resort));
+    expect(saved.models.map((m) => m.id)).toEqual(['gfs']);
+    expect(saved.snowpack.baseCm).toBe(40);
   });
 });
