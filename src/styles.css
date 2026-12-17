@@ -779,6 +779,9 @@ textarea.field { resize: vertical; font: inherit; }
 .fc-depth-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
 .fc-depth-row b { font-size: 28px; }
 .fc-depth-row span { font-size: 14px; color: var(--muted); }
+.fc-depth-est { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line2); }
+.fc-depth-est b { font-size: 16px; }
+.fc-depth-est span { font-size: 14px; color: var(--muted); }
 .fc-chart { width: 100%; height: auto; display: block; }
 .fc-bar { fill: var(--cap); } .fc-bar.best { fill: var(--teal); }
 .fc-t { fill: var(--ink); font-size: 10px; font-weight: 700; } .fc-t.small { font-size: 9px; font-weight: 500; fill: var(--muted); }

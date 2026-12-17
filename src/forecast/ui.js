@@ -472,7 +472,7 @@ export function sheetDay(arg) {
   else if (locked(arg.date)) body = `<div class="card fc-lock"><p>${t('See the full week, calendar and trip planner with a pass')}</p><button class="btn" data-act="fc-upsell">${t('See the full forecast')} <span class="pass-badge">${t('Pass')}</span></button></div>`;
   else {
     const day = dayOf(forecast, arg.date);
-    body = dayBody(resort, forecast, day) + /* safe: the card escapes every value (src/forecast/snowdepth.js) */ snowDepthCard(forecast.history?.snowDepth, day, imperial());
+    body = dayBody(resort, forecast, day) + /* safe: the card escapes every value (src/forecast/snowdepth.js) */ snowDepthCard(forecast.history?.snowDepth, day, imperial(), forecast.weather?.snowpack);
   }
   const hours = forecast ? ageHoursOf(forecast.at) : 0;
   const foot = forecast ? `<div class="wx-foot fc-foot"><div class="grow"><b>${ageLine(forecast)}</b>${isStale(hours) || forecast.serverStale ? `<br>${t('Some forecasts are older than usual.')}` : ''}</div><button class="btn" data-act="fc-refresh">${esc(fc.updating ? t('Updating…') : online() ? t('Refresh') : t('Refresh when online'))}</button></div>${credits([forecast])}` : '';

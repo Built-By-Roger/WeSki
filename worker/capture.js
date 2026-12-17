@@ -3,6 +3,7 @@ import { SITES, forecastRows, historyAnswer, pendingRows } from './history.js';
 import { measuredFor, overlay } from './obs/index.js';
 import { geosphereModel, meteoswissSecond, modelsFor } from './sources/models.js';
 import { geosphereNwp } from './sources/geosphere-nwp.js';
+import { snowpackFor } from './sources/snodas.js';
 import { inca } from './obs/inca.js';
 import { resortPlace } from './catalog.js';
 import { siteObservations } from './observations.js';
@@ -192,9 +193,10 @@ export async function weatherResponse(url, env, ctx, { forecastFn = forecast, ob
   if (id && env.FORECASTHIST) ctx.waitUntil(capture(env, id, url, result, now, observe, resolve));
   const out = { ...result };
   delete out.hours;
-  const [ensemble, models] = id ? await Promise.all([hasEnsemble(id) && env.FORECASTHIST ? ensembleFor(env, id, url, now, resolve) : null, secondModels(env, id, url, result, now, resolve)]) : [null, []];
+  const [ensemble, models, snowpack] = id ? await Promise.all([hasEnsemble(id) && env.FORECASTHIST ? ensembleFor(env, id, url, now, resolve) : null, secondModels(env, id, url, result, now, resolve), snowpackOf(env, id, url, now, resolve)]) : [null, [], null];
   if (ensemble) out.ensemble = ensemble;
   if (models.length) out.models = models;
+  out.snowpack = snowpack;
   return respond(out, 200, FRESH_CACHE);
 }
 
@@ -216,6 +218,20 @@ async function secondModels(env, id, url, result, now, resolve) {
   } catch (e) {
     console.error('second models failed', { id, message: e.message });
     return [];
+  }
+}
+
+/**
+ * Estimated snow on the ground from the SNODAS analysis (issue #562, US resorts only), for a resort on the list asked for
+ * its own listed place; null otherwise or on any failure. An estimate: never the measured depth of /api/history.
+ */
+async function snowpackOf(env, id, url, now, resolve) {
+  try {
+    const listed = await resolve(env, id, now);
+    return listed && samePlace(listed.place, placeFrom(url)) ? await snowpackFor(env, listed.id, now) : null;
+  } catch (e) {
+    console.error('snowpack failed', { id, message: e.message });
+    return null;
   }
 }
 

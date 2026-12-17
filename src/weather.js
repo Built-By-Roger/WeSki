@@ -39,6 +39,8 @@ export async function loadWeather(place, force = false, { allowStale = false } =
       at: Date.now(), source: data.source, fillSource: data.fillSource ?? null, summit: data.summit, base: data.base,
       model: data.model, issuedAt: data.issuedAt, ageHours: data.ageHours, stale: data.stale, resolutionKm: data.resolutionKm, gridElevation: data.gridElevation, alerts: data.alerts ?? [],
       ...(data.ensemble ? { ensemble: data.ensemble } : {}),
+      // estimated snow on the ground from the SNODAS analysis (US, issue #562); checked where it is read (src/forecast/snowpack.js)
+      ...(data.snowpack ? { snowpack: data.snowpack } : {}),
     };
     if (!data.stale) prefs.set(key, out);
     return out;
