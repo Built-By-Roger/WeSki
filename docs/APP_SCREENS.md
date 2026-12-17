@@ -43,6 +43,14 @@ to zoom first in crowded areas); two fingers pinch-zoom; a wheel zooms on a comp
 The viewer's own position shows on the globe as a blue dot with a pulsing halo (`globe.setMe`, `showMeOnGlobe` in
 `src/main.js`) when location is already allowed for the site, or once "Use my location" is used; it never asks by itself.
 "Use my location" sorts purely by distance; the "Last visited" mountain keeps its tag but is only put first otherwise.
+The list is A to Z by the name it shows by default, the first time too (owner, 2026-12-16, #544; `sortPlaces` in
+`src/filters.js`, compared with the app language's `Intl.Collator`, so accents and capitals sort as people read them);
+the last mountain visited still comes first under A to Z and Suggested. The Filters choices (show only, region, ski
+pass, minimum vertical, sort) and the Favorites chip are kept on the phone as `startFilters` and come back at the next
+start (`restoreStartFilters` in `src/main.js`); the search text and "Use my location" are not kept. A saved pass or
+region that no longer exists is dropped (`cleanStartFilters`). Signed in, they follow the account with the other light
+settings (`src/settingsync.js`; a region list over 500 bytes stays on the phone). "Clear filters" goes back to A to Z
+with nothing chosen.
 Join Group from the start screen asks for the code, looks up the group's mountain (`GET /api/groups/<code>`, served by
 `roomInfo` in `worker/room.js`) and flies straight there, then joins. A group records its mountain from the first
 member's hello (the creator); a group without one says it "has not picked a mountain yet" (#223). Joining from inside a mountain when

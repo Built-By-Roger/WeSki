@@ -43,6 +43,12 @@ describe('what may follow the account', () => {
     });
     expect(cleanSettings({ lang: 'xx', units: 'furlongs', maxDiff: 9, voice: 'yes', contrib: true, contribW: 5, profile: { avatar: '<script>', color: 'red' } })).toEqual({});
     expect(cleanSettings(null)).toEqual({});
+    // the start screen's filters follow the account, cleaned; a long region list stays on the phone (#544)
+    const sf = { fav: false, downloaded: true, checked: false, region: ['c:USA'], pass: 'ikon', vmin: 500, sort: 'runs' };
+    expect(cleanSettings({ startFilters: { ...sf, q: 'stowe', extra: 1 } })).toEqual({ startFilters: sf });
+    expect(cleanSettings({ startFilters: 'x' })).toEqual({});
+    const many = Array.from({ length: 30 }, (_, i) => `s:State number ${i}|Country`);
+    expect(cleanSettings({ startFilters: { ...sf, region: many } }).startFilters.region).toEqual([]);
     expect(cleanSettings([1, 2])).toEqual({});
     expect(cleanSettings({ profile: { name: 'x'.repeat(50) } }).profile.name).toHaveLength(20);
   });
@@ -65,7 +71,9 @@ describe('what may follow the account', () => {
     expect(cleanRecord({ v: { lang: 'de' } }, T)).toBeNull();
     expect(cleanRecord('x', T)).toBeNull();
     // the largest valid record still fits
-    const big = cleanRecord({ at: T, v: Object.fromEntries(SETTING_KEYS.map((k) => [k, k === 'profile' ? { name: 'x'.repeat(20), avatar: 'girl-board~' + 'k1'.repeat(24), color: '#ffffff' } : undefined])) }, T);
+    const big = cleanRecord({ at: T, v: Object.fromEntries(SETTING_KEYS.map((k) => [k, k === 'profile' ? { name: 'x'.repeat(20), avatar: 'girl-board~' + 'k1'.repeat(24), color: '#ffffff' }
+      : k === 'startFilters' ? { fav: true, downloaded: true, checked: true, region: Array.from({ length: 13 }, (_, i) => `s:State ${i}|USA`), pass: 'mountain-collective', vmin: 1219.2, sort: 'suggested' }
+        : undefined])) }, T);
     expect(JSON.stringify(big.v).length).toBeLessThan(SETTINGS_MAX_BYTES);
   });
 

@@ -30,7 +30,7 @@ const mapCode = () => (mapCodeP ||= import('./map.js'));
 import { Locator } from './location.js';
 import { mergeAge } from './agesignal.js';
 import { scheme, cls, runColor, runSym, runCss, runName, levelName, classesUsed } from './rating.js';
-import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMatches, panelCount, sortPlaces, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
+import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMatches, panelCount, sortPlaces, START_FILTERS, cleanStartFilters, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
 import PASSES from './passes.json';
 import { radarCard, paintRadar, toggleRadar } from './radarview.js';
 import { GroupClient, createGroup } from './group.js';
@@ -127,7 +127,7 @@ const S = {
   pin: null,
   tab: 'map', sheet: null,
   favs: new Set(prefs.get('favorites', [])), favOnly: false, nearMe: null,
-  mf: { downloaded: false, checked: false, region: [], pass: '', vmin: 0, sort: '' }, mfOpen: false, mfReg: false, mfCtry: new Set(),   // start-screen filters
+  mf: { downloaded: false, checked: false, region: [], pass: '', vmin: 0, sort: START_FILTERS.sort }, mfReady: false, mfOpen: false, mfReg: false, mfCtry: new Set(),   // start-screen filters
   sf: { kind: 'all', cls: [], glade: false, groom: false, lit: false, lg: '' }, sfOpen: false,                      // filters of a mountain's own search
   player: null,
 };
@@ -158,6 +158,7 @@ function settingsArrived(keys) {
   if (has('showFps')) fpsReadout();
   if (has('theme')) applyTheme(prefs.get('theme', 'dark'));
   if (has('lang')) setLang(prefs.get('lang', 'en'), false).catch(() => showUpdateBar());
+  if (has('startFilters') && S.mfReady) { restoreStartFilters(); if (!$('#start').classList.contains('hidden')) renderResortList(); }
   if (S.nav && ['maxDiff', 'uphill', 'unofficial', 'fitGroup'].some(has)) recalcNav(true);
   renderChrome(); renderSheet();
 }
@@ -219,6 +220,22 @@ async function loadPlaces() {
   const near = (r) => built.some((b) => Math.hypot((b.lat - r.lat) * 111, (b.lon - r.lon) * 111 * Math.cos(r.lat * Math.PI / 180)) < 15);
   PLACES = [...built.map((r) => ({ ...r, available: true })), ...COMING_SOON.filter((r) => !have.has(r.id) && !near(r))];
   localizePlaces(PLACES, getLang());
+  restoreStartFilters();
+}
+
+/** The start screen's filters and order come back as the skier left them (#544; search text is not kept). A pass or
+ *  region that no longer exists is dropped (src/filters.js cleanStartFilters). Needs PLACES for the regions. */
+function restoreStartFilters() {
+  const { fav, ...mf } = cleanStartFilters(prefs.get('startFilters', null), { passes: PASSES.passes.map((p) => p.key), regions: regionChoices(PLACES) });
+  S.favOnly = fav;
+  Object.assign(S.mf, mf);
+  S.mfReady = true;
+}
+/** Keep the filters for next time; only once they were restored, so an early drawing cannot overwrite them. */
+function saveStartFilters() {
+  if (!S.mfReady) return;
+  const v = { fav: !!S.favOnly, ...S.mf };
+  if (JSON.stringify(prefs.get('startFilters', null)) !== JSON.stringify(v)) prefs.set('startFilters', v);
 }
 const placeById = (id) => PLACES.find((r) => r.id === id);
 /** Settings that belong to one mountain (closures, saved routes, tracks...) are stored per resort. */
@@ -717,10 +734,11 @@ function renderResortList(q) {
   const near = S.nearMe;
   const dist = (r) => (near ? kmBetween(near.lat, near.lon, r.lat, r.lon) : 0);
   const last = prefs.get('lastResort', null);
-  // The order chosen under Filters wins. Otherwise "Near me" lists purely nearest first (the last mountain visited
-  // keeps its tag but takes its place by distance), and without either the last mountain visited comes first, then
-  // favourites, then ready maps, in the usual order.
-  list = sortPlaces(list.map((r, i) => ({ r, i, d: dist(r) })), S.mf.sort || (near ? 'near' : ''), { last, favs: S.favs });
+  // "Near me" lists purely nearest first (the last mountain visited keeps its tag but takes its place by distance);
+  // picking another order under Filters switches it off. Otherwise the order chosen under Filters, A to Z by name
+  // unless the skier picked another; under A to Z and Suggested the last mountain visited comes first.
+  list = sortPlaces(list.map((r, i) => ({ r, i, d: dist(r) })), near ? 'near' : S.mf.sort, { last, favs: S.favs, lang: getLang() });
+  saveStartFilters();
   const filtered = S.favOnly || S.mf.downloaded || S.mf.checked || S.mf.region.length || S.mf.pass || S.mf.vmin > 0;
   renderStartFilters(filtered ? list.length : null);
   const away = (km) => (imp() ? `${Math.round(km / 1.609).toLocaleString()} mi` : `${Math.round(km).toLocaleString()} km`);
@@ -763,7 +781,7 @@ function renderStartFilters(count) {
       <div class="frow"><span class="flab">${t('Region')}</span><button class="fsel freg${R.length ? ' on' : ''}" data-act="mf-reg" aria-expanded="${!!S.mfReg}"><span>${sum || t('Anywhere')}</span><i class="chev">${S.mfReg ? '▴' : '▾'}</i></button>${regions}</div>
       <div class="frow"><span class="flab">${t('Ski pass')}</span><div class="fchips">${PASSES.passes.map((p) => `<button class="fchip${S.mf.pass === p.key ? ' on' : ''}" data-act="mf-set" data-k="pass" data-v="${p.key}" translate="no">${esc(p.name)}</button>`).join('')}</div>${S.mf.pass ? `<p class="fnote">${t('Mountains with days on the pass for the {0} season. Check with the pass before you go.', PASSES.season)}</p>` : ''}</div>
       <div class="frow"><span class="flab">${t('Minimum vertical drop')} <b id="f-vmin-v"></b></span><input id="f-vmin" class="fslide" type="range" min="0" max="${vs.max}" step="${vs.step}" aria-label="${t('Minimum vertical drop')}"></div>
-      <div class="frow"><span class="flab">${t('Sort by')}</span><div class="fchips">${chip('sort', '', t('Suggested'), !S.mf.sort && !S.nearMe)}${chip('sort', 'near', t('Nearest'), !S.mf.sort && !!S.nearMe)}${chip('sort', 'name', t('Name'))}${chip('sort', 'runs', t('Most runs'))}${chip('sort', 'vert', t('Biggest vertical'))}</div></div>`;
+      <div class="frow"><span class="flab">${t('Sort by')}</span><div class="fchips">${chip('sort', 'name', t('Name'), S.mf.sort === 'name' && !S.nearMe)}${chip('sort', 'near', t('Nearest'), !!S.nearMe)}${chip('sort', 'suggested', t('Suggested'), S.mf.sort === 'suggested' && !S.nearMe)}${chip('sort', 'runs', t('Most runs'), S.mf.sort === 'runs' && !S.nearMe)}${chip('sort', 'vert', t('Biggest vertical'), S.mf.sort === 'vert' && !S.nearMe)}</div></div>`;
     if (more.dataset.h !== html) { const y = more.scrollTop; more.dataset.h = html; more.innerHTML = html; more.scrollTop = y; }
     // the slider's place and its reading are set apart from the drawing, so the panel is not redrawn under the finger
     const sl = $('#f-vmin'), val = String(Math.min(vs.max, Math.round(S.mf.vmin / vs.unit / vs.step) * vs.step));
@@ -3572,16 +3590,17 @@ async function onClick(e) {
       if (S.mfOpen && startState() !== 'full') goStart('full');      // the choices need the room
       renderResortList(); break;
     case 'mf-set':
-      if (d.k === 'sort' && d.v === 'near') { S.mf.sort = ''; if (!S.nearMe) nearMe(); else renderResortList(); break; }
-      // any other order switches "Near me" off: the two would disagree about what the list shows
+      if (d.k === 'sort' && d.v === 'near') { if (!S.nearMe) nearMe(); else renderResortList(); break; }
       if (d.k === 'pass') { S.mf.pass = S.mf.pass === d.v ? '' : d.v; renderResortList(); break; }
-      S.mf.sort = d.k === 'sort' && S.mf.sort !== d.v ? d.v : ''; S.nearMe = null; renderResortList(); break;
-    case 'mf-clear': S.favOnly = false; Object.assign(S.mf, { downloaded: false, checked: false, region: [], pass: '', vmin: 0, sort: '' }); renderResortList(); break;
+      // any other order switches "Near me" off: the two would disagree about what the list shows
+      if (d.k === 'sort') { S.mf.sort = d.v; S.nearMe = null; renderResortList(); }
+      break;
+    case 'mf-clear': { const { fav, ...mf } = START_FILTERS; S.favOnly = fav; Object.assign(S.mf, mf, { region: [] }); renderResortList(); break; }
     case 'mf-reg': S.mfReg = !S.mfReg; renderResortList(); break;
     case 'mf-ctry': if (!S.mfCtry.delete(d.c)) S.mfCtry.add(d.c); renderResortList(); break;
     case 'mf-region': { const c = regionChoices(PLACES).find((x) => d.v.endsWith('|' + x.country) || d.v === 'c:' + x.country); if (c) S.mf.region = toggleRegion(S.mf.region, d.v, c); renderResortList(); break; }
     case 'list-more': S.listMax += LIST_STEP; renderResortList(); break;
-    case 'near-me': S.histOnly = false; S.mf.sort = ''; nearMe(); break;
+    case 'near-me': S.histOnly = false; nearMe(); break;
     case 'start-hist': S.histOnly = !S.histOnly; if (S.histOnly) { S.favOnly = false; S.nearMe = null; S.allDays = null; S.mfOpen = false; } renderResortList(); break;
     case 'start-day': openDay(d.r, d.id); break;
     case 'start-join': startJoinAsk(); break;
