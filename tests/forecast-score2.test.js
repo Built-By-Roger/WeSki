@@ -40,7 +40,7 @@ const station = (cm, extra = {}) => ({ cm, at: Date.UTC(2026, 0, 10, 6), analysi
 const withoutVersion = (out) => JSON.parse(JSON.stringify({ ...out, version: null }));
 
 describe('Score 2.0 (snow on the ground)', () => {
-  it('is version 2.1.0', () => expect(SCORING_VERSION).toBe('2.1.0'));
+  it('is version 2.2.0', () => expect(SCORING_VERSION).toBe('2.2.0'));
 
   it('without a measured depth or an analysis gives exactly the 1.10.0 output', () => {
     // every recorded fixture, scored with its history but without its snow depth, is unchanged in every field

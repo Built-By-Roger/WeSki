@@ -32,6 +32,7 @@ export const CODE_TEXT = {
   NT_WEATHER_ALERT: 'Weather alert: {0}.',
   NT_VERY_COLD: 'Very cold on the lifts: it feels like {0} in the coldest ski hour.',
   NT_THIN_BASE: 'Thin snow cover, about {0} at the base: expect limited terrain. Not counted in the score, so mountains without a depth reading compare fairly.',
+  NT_SNOWMAKING: 'Snowmaking weather overnight: cold and dry enough for snow guns for about {0} hours. If this resort makes snow, groomed runs may have fresh machine snow.',
   CR_ONE_ESTIMATE: 'The weather service can’t tell the base and summit apart here.',
   CR_PARTIAL_SITES: 'Part of the day has a forecast for only the base or the summit.',
   CR_STALE: 'This forecast is {0} hours old, so conditions may have changed.',

@@ -278,6 +278,6 @@ describe('alerts in the scoring engine', () => {
 
   it('opts.alerts wins over the weather response', () => {
     const out = scoreForecast(RESORT, { ...weather, alerts: [alert('Wind Advisory', '2026-11-23', '2026-11-23')] }, { today: '2026-11-22', alerts: [] });
-    expect(out.days.every((d) => d.notes.length === 0)).toBe(true);
+    expect(out.days.every((d) => d.notes.every((n) => n.code !== 'NT_WEATHER_ALERT'))).toBe(true);
   });
 });

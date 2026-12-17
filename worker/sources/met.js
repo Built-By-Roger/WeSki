@@ -13,7 +13,7 @@ const MET_CODE = (s, t, mm, rainMm) => {
 };
 
 const unknownHour = () => ({
-  t: null, feels: null, wind: null, gust: null, dir: null, cloud: null, pop: null, snow: null, rain: null, vis: null, frz: null, acc: 1, filled: true, code: null,
+  t: null, feels: null, wind: null, gust: null, dir: null, cloud: null, pop: null, snow: null, rain: null, vis: null, frz: null, rh: null, acc: 1, filled: true, code: null,
 });
 
 async function fetchPoint(lat, lon, alt, tz, grid) {
@@ -43,6 +43,7 @@ async function fetchPoint(lat, lon, alt, tz, grid) {
       t, feels: windChill(t, wind), wind,
       gust: d.wind_speed_of_gust ?? wind * 1.5, dir: d.wind_from_direction ?? 0, cloud: d.cloud_area_fraction ?? 0,
       pop: pop ?? null, snow, rain, vis: fog == null ? null : fog >= 50 ? 500 : fog >= 20 ? 3000 : 20000, frz: null,
+      rh: Number.isFinite(d.relative_humidity) ? d.relative_humidity : null, // % (issue #587, the snowmaking note)
       acc: one ? 1 : e.next_6_hours ? 6 : e.next_12_hours ? 12 : 1, filled: false,
       code: codeFrom({ cloud: d.cloud_area_fraction ?? 0, fog: fog >= 50, rainMm: rain, ...c, snowCm: snow > 0.05 ? snow : (c.snowCm ?? 0) }),
     };
@@ -55,7 +56,7 @@ export const met = {
   model: 'met_locationforecast',
   family: (lat, lon) => (inNordics(lat, lon) ? 'meps' : 'ecmwf_ifs'),
   covers: () => true,
-  variables: ['temperature', 'feels', 'wind', 'gust', 'snow', 'rain', 'precipitation_probability', 'visibility', 'weather_code'],
+  variables: ['temperature', 'feels', 'wind', 'gust', 'snow', 'rain', 'precipitation_probability', 'visibility', 'relative_humidity', 'weather_code'],
   horizonHours: 168,
   nominalKm: (lat, lon) => (inNordics(lat, lon) ? 2.5 : 9),
   fetchPoint,

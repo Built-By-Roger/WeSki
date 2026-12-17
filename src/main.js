@@ -27,7 +27,7 @@ import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 // The 3D map (three.js) loads when the first mountain opens, not with the start screen.
 let mapCodeP = null;
 const mapCode = () => (mapCodeP ||= import('./map.js'));
-import { Locator } from './location.js';
+import { PhoneLocator as Locator } from '../ios-beta/native.js';
 import { mergeAge } from './agesignal.js';
 import { scheme, cls, runColor, runSym, runCss, runName, levelName, classesUsed } from './rating.js';
 import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMatches, panelCount, sortPlaces, START_FILTERS, cleanStartFilters, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
@@ -354,6 +354,7 @@ function initMap(id) {
     S.sense = new LiftSense(resort.lifts, S.geo); S.lift = null; S.hereRun = null;
     S.mlock = new MotionLock(resort.lifts); setMotionLock(false);
     S.loc = new Locator(S.geo, onFix, (m) => { S.gpsMsg = m; renderChrome(); if (m.startsWith('Location is blocked')) toast(m, 7000); });
+    S.loc.onNotice = (m) => toast(m, 9000);
     if (S.testMode) S.loc.setSim(true);
     prefs.set('lastResort', id);
     markOpened(id);
@@ -1267,7 +1268,7 @@ function openDoc(href) {
   v.querySelector('.doc-title').textContent = '';
   v.setAttribute('aria-label', t('Terms, privacy and About pages'));
   v.querySelector('iframe').title = t('Terms, privacy and About pages');
-  v.querySelector('iframe').src = href;
+  v.querySelector('iframe').src = href.replace(/^(\/(?:legal\/[a-z]+|about))(?=$|#)/, '$1.html');
   v.classList.remove('hidden');
   docDlg ||= openDialog(v, { focus: v.querySelector('.doc-back'), escape: closeDoc });
 }
@@ -2269,6 +2270,7 @@ function announcePills(pills) {
   if (said.length) say($('#sr-status'), said.join('. '));
 }
 function renderChrome() {
+  S.loc?.setBackground(Boolean(S.session || S.sharing || S.nav));
   syncSensors();
   const sosOverLock = S.sheet === 'sos' && !isHidden('#mlock') && !isHidden('#sheet');
   $('#sheet').classList.toggle('over-lock', sosOverLock);
@@ -3560,10 +3562,10 @@ async function downloadMountain(id, box) {
   const pl = placeById(id);
   const say = (html) => { if (box()) box().innerHTML = html; };
   try {
-    const app = await (await fetch('/offline.json', { cache: 'no-store' })).json();
+    const app = [];
     const files = mountainFiles(id, { z16: typeof DecompressionStream !== 'undefined', pass: acct.hasPass(), graphInline: !!(S.place?.id === id && S.resort?.graph) });
     const required = new Set([...app, ...files.required]), list = [...required, ...files.optional];
-    const store = await caches.open(MAP_CACHE);
+    // Native map requests are saved to IndexedDB as each file arrives.
     let done = 0, bytes = 0;
     say(`<p class="sub">${t('Downloading…')} <span class="dl-n">0</span>/${list.length}</p><progress class="dl-p" max="${list.length}" value="0"></progress>`);
     for (const url of list) {
@@ -3572,7 +3574,7 @@ async function downloadMountain(id, box) {
       if (res?.ok) {
         const blob = await res.clone().blob();
         bytes += blob.size;
-        await store.put(at, res);
+        // The bundled shell and local maps are already available offline.
       } else if (required.has(url)) throw new Error(url);   // canopy, the outer terrain and graph.json (402 without a pass) may be missing
       done++;
       const n = box()?.querySelector('.dl-n'), pr = box()?.querySelector('.dl-p');
@@ -3936,7 +3938,7 @@ async function onClick(e) {
       break;
     }
     case 'share-code': {
-      const text = t('Join my SkiWithMe group at {0}. Open {1} and enter code {2}', S.place.name, location.origin, S.group.code);
+      const text = t('Join my SkiWithMe group at {0}. Open {1} and enter code {2}', S.place.name, 'https://skiwithme.builtbyroger.app', S.group.code);
       if (navigator.share) navigator.share({ text }).catch(() => {});
       else { try { await navigator.clipboard.writeText(text); toast('Invite copied.'); } catch { toast(`Code: ${S.group.code}`); } }
       break;
