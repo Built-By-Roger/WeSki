@@ -95,8 +95,9 @@ export async function loadForecast(resort, force = false, loader = loadWeather, 
   const quick = saved ? Promise.race([statusP, wait(STATUS_GRACE_MS).then(() => saved.status)]) : statusP;
   const [w, status] = await Promise.all([loader(place, force, { allowStale: true }), quick]);
   const serverStale = !!w.stale && !w.error;
-  const weather = { summit: w.summit, base: w.base, ageHours: w.ageHours ?? null, stale: serverStale, resolutionKm: w.resolutionKm ?? null, gridElevation: w.gridElevation, alerts: w.alerts ?? [], ...(w.ensemble ? { ensemble: w.ensemble } : {}), ...(w.snowpack ? { snowpack: w.snowpack } : {}), ...(w.models?.length ? { models: w.models } : {}) };
+  const weather = { summit: w.summit, base: w.base, ageHours: w.ageHours ?? null, stale: serverStale, resolutionKm: w.resolutionKm ?? null, gridElevation: w.gridElevation, alerts: w.alerts ?? [], ...(w.ensemble ? { ensemble: w.ensemble } : {}), ...(w.snowpack ? { snowpack: w.snowpack } : {}) };
   const history = peekHistory(place, now)?.data ?? undefined;
+  if (w.models?.length) weather.models = w.models; // second forecast models (issue #555): confidence only
   return { resort: place, at: w.at, source: w.source, fillSource: w.fillSource ?? null, stale: !!w.stale, serverStale, weather, status, history, scored: scoreResort(place, weather, { now, at: w.at, status, history }) };
 }
 
