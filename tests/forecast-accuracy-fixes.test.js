@@ -3,6 +3,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { forecast, hourGrid, hourLabel, cachedJson } from '../worker/weather.js';
+import { forgetShared } from '../worker/weather-util.js';
 import { phaseAtSite } from '../worker/sources/nws.js';
 import { observationRows } from '../worker/observations.js';
 import { HistoryStore, toOpenMeteo } from '../worker/history.js';
@@ -219,13 +220,14 @@ describe('the smaller ones (bug 7)', () => {
 
   it('the US service\'s 404 outside the USA is kept for a day, so a Canadian mountain asks only once', async () => {
     const cache = new Map();
+    forgetShared();
     vi.stubGlobal('caches', { default: { match: async (r) => cache.get(r.url)?.clone(), put: async (r, res) => { cache.set(r.url, res); } } });
     const seen = answer([['api.weather.gov/points', new Response('{}', { status: 404 })], ['locationforecast', zermatt]]);
     const tremblant = place(46.21, -74.58, 875, 265, 'America/Toronto');
     const first = await forecast(tremblant, Date.parse(zermatt.capturedAt));
     expect(first.source).toBe('met');
     const asked = seen.filter((u) => u.includes('api.weather.gov/points')).length;
-    expect(asked).toBe(2); // summit and base
+    expect(asked).toBe(1); // summit and base are the same point here, and one Worker asks one address once (#557)
     await forecast(tremblant, Date.parse(zermatt.capturedAt));
     expect(seen.filter((u) => u.includes('api.weather.gov/points')).length).toBe(asked);
     await expect(cachedJson('https://api.weather.gov/points/46.2100,-74.5800', 86400, {}, { notFoundTtl: 86400 })).rejects.toThrow('404');

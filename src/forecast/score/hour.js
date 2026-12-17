@@ -27,8 +27,11 @@ export function replayHistory(block, firstTime) {
   const usable = [];
   h.time.forEach((time, i) => {
     if (firstTime && time >= firstTime) return;
-    const x = normalizeHour(rawAt(h, i));
-    if (x) usable.push({ time, x, observed: !!h.observed?.[i] });
+    const observed = !!h.observed?.[i];
+    const raw = rawAt(h, i);
+    // a measured hour from a station with no wind sensor still steps the surface, with no wind effect (1.10.0)
+    const x = normalizeHour(observed && raw.wind == null ? { ...raw, wind: 0, gust: raw.gust ?? 0 } : raw);
+    if (x) usable.push({ time, x, observed });
   });
   for (const { time, x, observed } of usable.slice(-HISTORY_HOURS)) {
     past.state = stepSurface(past.state ?? initialSurface(x), x, hourOf(time));

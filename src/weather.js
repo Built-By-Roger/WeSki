@@ -52,6 +52,12 @@ export async function loadWeather(place, force = false, { allowStale = false } =
 const historyKey = (id) => `history1:${id}`;
 const NONE_MS = 2 * 60 * 1000;
 const hasHours = (site) => Array.isArray(site?.hourly?.time);
+const num = (x) => (Number.isFinite(x) ? x : null);
+/** The server's snow depth if it is a real measurement: a number of centimetres and where it was measured. */
+export function validDepth(d) {
+  if (!d || !Number.isFinite(d.cm) || d.cm < 0 || typeof d.at !== 'number') return null;
+  return { cm: d.cm, at: d.at, change24h: num(d.change24h), newSnow24h: num(d.newSnow24h), analysis: d.analysis === true, daily: d.daily === true, source: String(d.source ?? ''), label: String(d.label ?? ''), station: String(d.station ?? ''), km: num(d.km), alt: num(d.alt) };
+}
 const historyId = (place) => (/^[a-z0-9-]{2,40}$/.test(place.id || '') && !place.id.startsWith('pin-') ? place.id : null);
 
 /** The history kept on the phone for a place if it is under 20 minutes old: `{ at, data }`, where `data` is null when the server has none yet. */
@@ -75,7 +81,8 @@ export async function loadHistory(place, force = false, now = Date.now()) {
     }
     const body = await res.json();
     if (!res.ok || body.error || !hasHours(body.summit) || !hasHours(body.base)) throw new Error('History service error');
-    const data = { summit: body.summit, base: body.base };
+    // snowDepth: the nearest measured snow depth, or null (issue #555); shown only when a station or analysis gave one
+    const data = { summit: body.summit, base: body.base, snowDepth: validDepth(body.snowDepth) };
     prefs.set(historyKey(id), { at: now, data });
     return data;
   } catch {

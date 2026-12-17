@@ -44,7 +44,7 @@ const URL_STOWE = (extra = '') => new URL(`https://skiwithme.test/api/weather?la
 
 function fakeEnv(storage = new MemoryStorage()) {
   const store = new HistoryStore(storage);
-  const stub = { due: (now) => store.due(now), record: (s, now) => store.record(s, now), history: (now) => store.history(now), lastGood: (now) => store.lastGood(now), archive: (s, l) => store.archive(s, l) };
+  const stub = { due: (now) => store.due(now), record: (s, now) => store.record(s, now), history: (now) => store.history(now), historyRows: (now) => store.historyRows(now), lastGood: (now) => store.lastGood(now), archive: (s, l) => store.archive(s, l) };
   return { storage, store, env: { FORECASTHIST: { idFromName: (n) => n, get: () => stub } } };
 }
 const context = () => { const pending = []; return { pending, waitUntil: (p) => pending.push(p) }; };
@@ -52,7 +52,9 @@ const body = async (res) => JSON.parse(await res.text());
 const LISTED_PLACE = { lat: 44.53, lon: -72.78, top: 1116, base: 399, blat: 44.5, blon: -72.78, tz: TZ };
 const resolve = async (_env, id) => (['stowe', 'alps'].includes(id) ? { id, place: LISTED_PLACE } : null);
 const weatherResponse = (url, env, ctx, opts) => weatherRaw(url, env, ctx, { resolve, ...opts });
-const historyResponse = (id, env, now) => historyRaw(id, env, now, resolve);
+// measured history (worker/obs/) is left out here: it is tested with recorded answers in tests/obs-index.test.js
+const NOTHING_MEASURED = { measure: async () => ({ summit: [], base: [], depth: null, sources: [] }) };
+const historyResponse = (id, env, now, _resolve, opts = NOTHING_MEASURED) => historyRaw(id, env, now, resolve, opts);
 const later = (n) => NOW + n * 31 * 60e3;
 
 describe('overlapping forecasts and snowfall totals', () => {
@@ -462,18 +464,20 @@ describe('the weather endpoint with history and the stale fallback', () => {
   it('GET /api/history/<id> gives 404 before anything is recorded and the weather shape after', async () => {
     const { env } = fakeEnv();
     const ctx = context();
-    expect((await historyResponse('stowe', env, NOW)).status).toBe(404);
+    const none = { measure: async () => ({ summit: [], base: [], depth: null, sources: [] }) };
+    expect((await historyResponse('stowe', env, NOW, undefined, none)).status).toBe(404);
     await weatherResponse(URL_STOWE('&id=stowe'), env, ctx, { forecastFn: async () => result(), observe: async () => ({ station: null, rows: [] }), now: NOW });
     await Promise.all(ctx.pending);
-    const res = await historyResponse('stowe', env, NOW);
+    const res = await historyResponse('stowe', env, NOW, undefined, none);
     expect(res.status).toBe(200);
     expect(res.headers.get('cache-control')).toBe('public, max-age=300');
     const h = await body(res);
     expect(h).toMatchObject({ id: 'stowe', tz: TZ, sources: ['nws'] });
-    expect(Object.keys(h.base.hourly)).toEqual(['time', 'temperature_2m', 'apparent_temperature', 'snowfall', 'wind_speed_10m', 'wind_gusts_10m', 'visibility', 'weather_code', 'observed']);
-    const failing = { FORECASTHIST: { idFromName: () => 'x', get: () => ({ history: async () => { throw new Error('storage down'); } }) } };
+    expect(Object.keys(h.base.hourly)).toEqual(['time', 'temperature_2m', 'apparent_temperature', 'snowfall', 'wind_speed_10m', 'wind_gusts_10m', 'visibility', 'weather_code', 'observed', 'source']);
+    expect(h).toMatchObject({ snowDepth: null, measuredSources: [] });
+    const failing = { FORECASTHIST: { idFromName: () => 'x', get: () => ({ historyRows: async () => { throw new Error('storage down'); } }) } };
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    expect((await historyResponse('stowe', failing, NOW)).status).toBe(502);
+    expect((await historyResponse('stowe', failing, NOW, undefined, none)).status).toBe(502);
     vi.restoreAllMocks();
   });
 });

@@ -1,9 +1,13 @@
 import { RESORT_RE } from './evidence.js';
-import { forecastRows, pendingRows } from './history.js';
+import { SITES, forecastRows, historyAnswer, pendingRows } from './history.js';
+import { measuredFor, overlay } from './obs/index.js';
+import { geosphereModel, meteoswissSecond, modelsFor } from './sources/models.js';
+import { geosphereNwp } from './sources/geosphere-nwp.js';
+import { inca } from './obs/inca.js';
 import { resortPlace } from './catalog.js';
 import { siteObservations } from './observations.js';
 import { forecast, placeFrom } from './weather.js';
-import { ensembleForResponse, hasEnsemble } from './meteoswiss.js';
+import { ensembleForResponse, hasEnsemble, meteoswissModel } from './meteoswiss.js';
 
 const RECORD_GATE_S = 1800;
 const FRESH_CACHE = 'public, max-age=900';
@@ -185,12 +189,34 @@ export async function weatherResponse(url, env, ctx, { forecastFn = forecast, ob
   }
   if (result.error) return respond({ error: result.error }, result.status);
   if (allow) ctx.waitUntil(markWarm(url).catch(() => {}));
-  if (id) ctx.waitUntil(capture(env, id, url, result, now, observe, resolve));
+  if (id && env.FORECASTHIST) ctx.waitUntil(capture(env, id, url, result, now, observe, resolve));
   const out = { ...result };
   delete out.hours;
-  const ensemble = id && hasEnsemble(id) ? await ensembleFor(env, id, url, now, resolve) : null;
+  const [ensemble, models] = id ? await Promise.all([hasEnsemble(id) && env.FORECASTHIST ? ensembleFor(env, id, url, now, resolve) : null, secondModels(env, id, url, result, now, resolve)]) : [null, []];
   if (ensemble) out.ensemble = ensemble;
+  if (models.length) out.models = models;
   return respond(out, 200, FRESH_CACHE);
+}
+
+/** Second forecast models (issue #555) for a resort on the list, asked for its own listed place; [] on any failure. */
+async function secondModels(env, id, url, result, now, resolve) {
+  try {
+    const listed = await resolve(env, id, now);
+    if (!listed || !samePlace(listed.place, placeFrom(url)) || !result.hours?.grid) return [];
+    const { grid } = result.hours;
+    const labels = result.summit.hourly.time;
+    const [global, at, ch] = await Promise.all([
+      modelsFor(env, listed, result.family, grid, labels, now),
+      geosphereModel(listed, result.family, grid, labels, geosphereNwp, inca.covers).catch(() => null),
+      env.FORECASTHIST && hasEnsemble(listed.id) && result.family !== 'icon_ch'
+        ? store(env, ENSEMBLE_STORE).ensembleFor(listed.id, now).then((r) => meteoswissSecond(r, grid, labels, meteoswissModel), () => null)
+        : null,
+    ]);
+    return [...global, at, ch].filter(Boolean);
+  } catch (e) {
+    console.error('second models failed', { id, message: e.message });
+    return [];
+  }
 }
 
 /** MeteoSwiss ranges for days 6 to 8 (issue #57): only for a Swiss resort on the list, asked for its own listed place. */
@@ -212,15 +238,38 @@ async function staleFor(env, id, url, now, resolve) {
   return listed && !asked.error && samePlace(listed.place, asked) ? lastGood(env, listed.id, now) : null;
 }
 
-/** GET /api/history/<id>: the last 72 hours kept for a listed resort, in `/api/weather`'s shape. */
-export async function historyResponse(id, env, now = Date.now(), resolve = resortPlace) {
-  const listed = await resolve(env, id, now);
-  if (!listed) return respond({ error: 'No history for this resort yet.' }, 404);
+async function storedRows(env, id, now) {
   try {
-    const history = await store(env, listed.id).history(now);
-    return history ? respond({ id: listed.id, ...history }, 200, HISTORY_CACHE) : respond({ error: 'No history for this resort yet.' }, 404);
+    return env.FORECASTHIST ? await store(env, id).historyRows(now) : null;
   } catch (e) {
     console.error('history read failed', { id, message: e.message });
-    return respond({ error: 'The history service did not answer.' }, 502);
+    return { failed: true };
   }
+}
+
+async function measured(env, listed, now, measure) {
+  try {
+    return await measure(env, listed, now);
+  } catch (e) {
+    console.error('measured history failed', { id: listed.id, message: e.message });
+    return null;
+  }
+}
+
+/**
+ * GET /api/history/<id>: the last 96 hours of a listed resort, in `/api/weather`'s shape. The hours outside sources
+ * measured (issue #555, worker/obs/) are laid over the rows the resort's store kept, so a resort nobody recorded still has
+ * a measured history, and `snowDepth` is the nearest suitable station's snow depth (null when none is measured nearby).
+ */
+export async function historyResponse(id, env, now = Date.now(), resolve = resortPlace, { measure = measuredFor } = {}) {
+  const listed = await resolve(env, id, now);
+  if (!listed) return respond({ error: 'No history for this resort yet.' }, 404);
+  const [stored, got] = await Promise.all([storedRows(env, listed.id, now), measured(env, listed, now, measure)]);
+  const hasMeasured = got && SITES.some((s) => got[s]?.length);
+  if (stored?.failed && !hasMeasured && !got?.depth) return respond({ error: 'History is not available right now.' }, 502);
+  const hasStored = stored && !stored.failed && SITES.some((x) => stored[x]?.length);
+  if (!hasStored && !hasMeasured && !got?.depth) return respond({ error: 'No history for this resort yet.' }, 404);
+  const bySite = Object.fromEntries(SITES.map((s) => [s, overlay((hasStored && stored[s]) || [], got?.[s] ?? []).filter((r) => r.ms <= now)]));
+  const body = historyAnswer(bySite, stored?.tz ?? listed.place.tz, now);
+  return respond({ id: listed.id, ...body, snowDepth: got?.depth ?? null, measuredSources: got?.sources ?? [] }, 200, HISTORY_CACHE);
 }

@@ -99,6 +99,38 @@ score. Other resorts use labelled assumed hours.</p>
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We change it to fit the app: we pick the forecast point nearest each
 mountain's summit and base, adjust temperatures to their real heights, work out snowfall from precipitation and temperature, and turn the
 10% and 90% ensemble values into a range of ski scores.</p>
+<p id="wx-measured">Measured weather and snow depth for the recent past, asked when a forecast is opened and kept only in Cloudflare's
+short-term cache (never stored by us). We pick the nearest station within a set distance and height of each summit and base, correct
+temperatures to the real height, and split measured precipitation into snow or rain by the station's own temperature; a value a station
+does not measure is left out, never filled in.
+USA: snow depth, temperature and precipitation from SNOTEL and SCAN, USDA Natural Resources Conservation Service (Air and Water Database,
+public domain); daily snow depth and new snow from NOAA NCEI, Global Historical Climatology Network - Daily (Menne, M.J., I. Durre,
+B. Korzeniewski, S. McNeill, K. Thomas, X. Yin, S. Anthony, R. Ray, R.S. Vose, B.E. Gleason and T.G. Houston, 2012: GHCN-Daily, Version 3,
+NOAA National Climatic Data Center, doi:10.7289/V5D21VHZ; public domain); and the NWS station measurements above.
+Austria: Datenquelle: GeoSphere Austria - <a href="https://data.hub.geosphere.at">data.hub.geosphere.at</a> (station data, the INCA
+analysis, the SNOWGRID snow analysis and the C-LAEF/AROME 1 km forecast model), licensed under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+Switzerland: <a href="https://www.slf.ch">WSL Institute for Snow and Avalanche Research SLF</a> (IMIS stations), licensed under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; Source: <a href="https://www.meteoswiss.admin.ch/services-and-publications/service/open-data.html">MeteoSwiss</a>
+(SwissMetNet stations and the central ICON-CH forecast), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+Canada: Data Source: <a href="https://weather.gc.ca/">Environment and Climate Change Canada</a> (surface weather observations, SWOB), under the
+<a href="https://eccc-msc.github.io/open-data/licence/readme_en/">Data Services End-use Licence</a>.
+Japan: Source: <a href="https://www.jma.go.jp/bosai/amedas/">Japan Meteorological Agency website</a> (AMeDAS observations), under the
+Public Data License (version 1.0). Created by SkiWithMe based on AMeDAS observations (Japan Meteorological Agency): we correct
+temperatures to the mountain's height and split precipitation into snow or rain.
+France (switched on only once a key exists): Source : <a href="https://meteo.data.gouv.fr">Météo-France</a>, under the
+<a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte Etalab 2.0</a>, with the date of each reading.
+Norway (switched on only once a key exists): Based on data from <a href="https://frost.met.no">MET Norway</a> (Frost), licensed under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p id="wx-models">Second forecast models, used only to rate how sure a forecast is (they never change a score or a shown number):
+NOAA's <a href="https://www.nco.ncep.noaa.gov/pmb/products/gfs/">GFS</a> (Global Forecast System, public domain), and
+<a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF open data</a> (IFS): Copyright © 2026 European Centre for
+Medium-Range Weather Forecasts (ECMWF). Source: <a href="https://www.ecmwf.int">www.ecmwf.int</a>. This data is published under a Creative
+Commons Attribution 4.0 International (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). ECMWF does not accept any
+liability whatsoever for any error or omission in the data, their availability, or for any loss or damage arising from their use.
+We changed the data: four times a day we take only the grid points nearest each mountain's summit and base, correct temperatures to
+their real heights and spread precipitation over hours (the same for GFS). In Austria GeoSphere Austria's 1 km
+model and in Switzerland the MeteoSwiss central forecast (both credited above) are used the same way.</p>
 <p id="wx-radar">Radar on the Mountain weather screen (USA, lower 48 states and Alaska): live radar from the
 <a href="https://www.weather.gov/">US National Weather Service</a> (MRMS, public domain). Forecast pictures: NOAA's HRRR weather model
 (public domain), drawn by the <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a> of Iowa State University.

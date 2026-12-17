@@ -5,6 +5,7 @@ import { SNOW_HISTORY_MIN_HOURS } from './score/explain.js';
 import { loadCatalog, searchResorts, sameName, resortFor, canForecast, hasHeights } from './resorts.js';
 import { VIEW_KEY, loadList, saveList, syncList, add, insertAt, sortRows, topPickId, closeCallIds } from './watchlist.js';
 import { loadHistory } from '../weather.js';
+import { snowDepthCard } from './snowdepth.js';
 import { createPinScreen } from './pinscreen.js';
 import { setupGrid } from './gridkeys.js';
 import { createTripScreen } from './tripscreen.js';
@@ -525,7 +526,10 @@ export function sheetDay(arg) {
   else if (e.state === 'loading' && !forecast) body = `<div class="card"><span class="sk big"></span><span class="sk"></span><p class="sub">${t('Loading forecasts…')}</p></div>`;
   else if (!forecast) body = `<div class="card"><p class="sub">${online() ? t('Couldn’t load this day. Check your connection and try again.') : t('This day isn’t saved on this device. It will load when you’re back online.')}</p><button class="btn alt" data-act="fc-retry" data-r="${esc(resort.id)}">${t('Try again')}</button></div>`;
   else if (locked(arg.date)) body = `<div class="card fc-lock"><p>${t('See the full week, calendar and trip planner with a pass')}</p><button class="btn" data-act="fc-upsell">${t('See the full forecast')} <span class="pass-badge">${t('Pass')}</span></button></div>`;
-  else body = dayBody(resort, forecast, dayOf(forecast, arg.date));
+  else {
+    const day = dayOf(forecast, arg.date);
+    body = dayBody(resort, forecast, day) + /* safe: the card escapes every value (src/forecast/snowdepth.js) */ snowDepthCard(forecast.history?.snowDepth, day, imperial());
+  }
   const hours = forecast ? ageHoursOf(forecast.at) : 0;
   const foot = forecast ? `<div class="wx-foot fc-foot"><div class="grow"><b>${ageLine(forecast)}</b>${isStale(hours) || forecast.serverStale ? `<br>${t('Some forecasts are older than usual.')}` : ''}</div><button class="btn" data-act="fc-refresh">${esc(fc.updating ? t('Updating…') : online() ? t('Refresh') : t('Refresh when online'))}</button></div>${credits([forecast])}` : '';
   return [resort.name, `${fc.dayFrom === 'trip' ? back('fc-trip-back', 'Plan a trip') : back('fc-home', 'Forecast')}${offlineBanner()}

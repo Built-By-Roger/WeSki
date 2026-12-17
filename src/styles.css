@@ -827,6 +827,9 @@ textarea.field { resize: vertical; font: inherit; }
 .fc-fold:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 #fc-folded[hidden] { display: none; }
 .fc-note { font-size: 14px; color: var(--muted); margin: 4px 0; }
+.fc-depth-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.fc-depth-row b { font-size: 28px; }
+.fc-depth-row span { font-size: 14px; color: var(--muted); }
 .fc-chart { width: 100%; height: auto; display: block; }
 .fc-bar { fill: var(--cap); } .fc-bar.best { fill: var(--teal); }
 .fc-t { fill: var(--ink); font-size: 10px; font-weight: 700; } .fc-t.small { font-size: 9px; font-weight: 500; fill: var(--muted); }

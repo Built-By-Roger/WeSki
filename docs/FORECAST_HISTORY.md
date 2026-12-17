@@ -35,6 +35,38 @@ Cost on the free plan, per day, at 13 a run (estimates from the documented limit
 
 For each of the summit and the base, the Worker reads `points/<lat>,<lon>` (already cached for the forecast), the grid's station list (24 hour cache), picks the nearest station within **25 km** whose height is within **300 m** of that site (distance plus 1 km per 50 m of height gap decides between candidates), and reads its last 72 hours of observations (`start` rounded to the hour, 15 minute cache, 500 at most). Requests use the User-Agent `weski-build` and go through the same Cloudflare cache as the forecast, so a busy resort costs the NWS at most one request per cache window. Most summits have no station that close in height, so usually only the base has measured hours. Since #551 a station's temperature is corrected to the site's height (0.65 °C per 100 m of the gap, up to about 2 °C at 300 m) and its feels-like worked out again from it, so a station below the summit no longer moves the 0 °C rain and melt line. A failed observation fetch is logged and skipped; the forecast and the recording carry on.
 
+## Measured history from outside sources (issue #555)
+
+`/api/history/<id>` now lays the hours that outside sources measured (`worker/obs/`, table in `docs/FORECAST_SOURCES.md`,
+"Measured history and snow depth") over the rows the resort's store kept. They are asked per call and kept only in
+Cloudflare's cache, so a resort that nobody recorded still gets a measured history, and nothing new is stored. Each hour's
+`source` column says where it came from (for example `snotel+met`: measured fields from SNOTEL over MET Norway's
+forecast). The answer adds `snowDepth` (the nearest suitable reading, with source, station, km and height, or null) and
+`measuredSources`. A station with no wind sensor still counts (`docs/FORECAST_SCORING.md`, 1.10.0).
+
+**Retiring the history keeper.** The store (`ForecastHistory`, binding `FORECASTHIST`) stays until outside sources cover a
+region. A region is covered when, for most of its resorts, both the summit and the base have measured temperature and
+snowfall for 48 or more of the last 72 hours. Until then the store's forecast hours fill the gaps.
+
+| Region | Covered now? | What still needs the store |
+| --- | --- | --- |
+| USA (west) | Mostly: SNOTEL at or near most summits and bases | resorts with no SNOTEL station inside 30 km and 500 m |
+| USA (east) | Partly: SCAN at Mount Mansfield (no hourly precipitation), NWS stations at bases | summits; precipitation |
+| Austria | Yes: TAWES stations plus the INCA analysis at every point | nothing measured is missing; the store can go once this has run for a few weeks without gaps |
+| Switzerland | Partly: IMIS and SwissMetNet near many resorts, precipitation at fewer | Zermatt and other high summits; resorts near the border |
+| Canada | Bases with an ECCC station; no summits | summits |
+| Japan | 7 to 9 hours only | everything beyond 9 hours |
+| France, Norway | Not until the owner's two sign-ups | everything |
+| Elsewhere | No | everything |
+
+Steps, once a region is covered:
+1. Stop recording its resorts (skip `record` in `worker/capture.js` for those places).
+2. After 28 days (the archive's lifetime) delete their stores.
+3. When every region is covered, remove the binding.
+
+The archive (scoring checks, phase 8) also lives in the store; it needs its own home first, for example R2 written by a
+scheduled job. Nothing has been deleted yet.
+
 ## Endpoints
 
 - `GET /api/weather?...&id=<resort id>`: unchanged shape, with new top-level fields: `model`, `issuedAt`, `fetchedAt`, `ageHours` (hours since the source issued it), `stale` (false), `resolutionKm` (nominal model grid: 2.5 for the US grid and MET Norway's Nordic model, 9 for MET Norway's global model elsewhere), `gridElevation` (`{ summit, base }` in metres from the NWS grid cell; null for MET Norway), `family` (the model family behind the answering source) and `alerts` (winter storm, snow, high wind and wind chill alerts in force or announced, see `docs/FORECAST_SOURCES.md`). The `id` also switches on recording.

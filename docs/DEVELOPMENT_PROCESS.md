@@ -222,8 +222,10 @@ needed. When one is merged it is part of `main`, and after the merge the others 
   "test-site" until it is merged (the test site then keeps its previous version).
 
 It holds the newest `main` and the features being tried, so it is ahead of the live site until the next release: a mountain that is merged but not
-released shows there. Still passed on to the live site, read-only: weather, forecasts and resort status, so a change to that
-server code, and the resort status of a new mountain, only show after the release. Not available: the Map Studio, map help
+released shows there. Weather (`/api/weather`) and history (`/api/history/<id>`) run the test site's own code since #555,
+with no stores (so no recording, and no MeteoSwiss ranges there) and the second models from R2 `preview/forecast/models/`.
+Still passed on to the live site, read-only: forecasts and resort status, so a change to that server code, and the resort
+status of a new mountain, only show after the release. Not available: the Map Studio, map help
 and reports, and App Store or Google Play purchases.
 
 **Good to know:**

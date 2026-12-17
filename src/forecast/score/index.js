@@ -1,5 +1,6 @@
 import { ASSUMED_HOURS, daysBetween, scoreDay } from './day.js';
 import { scoreHours } from './hour.js';
+import { applyModels } from './models.js';
 import { SCORING_VERSION } from './version.js';
 import { addRanges, mergeEnsemble, firstDateOf } from './ensemble.js';
 
@@ -75,7 +76,9 @@ function scoreCore(resort, weather, opts) {
 export function scoreForecast(resort, weather, opts = {}) {
   const today = opts.today ?? firstDateOf(weather);
   const merged = weather?.ensemble ? mergeEnsemble(weather, today) : null;
-  if (!merged) return scoreCore(resort, weather, opts);
-  const out = scoreCore(resort, merged.weather, opts);
-  return addRanges(out, weather, today, (w) => scoreCore(resort, w, opts));
+  const out = merged ? addRanges(scoreCore(resort, merged.weather, opts), weather, today, (w) => scoreCore(resort, w, opts)) : scoreCore(resort, weather, opts);
+  if (!weather?.models?.length) return out;
+  // Each second model is scored with the same options; its days only move confidence (docs/FORECAST_SCORING.md, "Second models").
+  const modelOpts = { ...opts, today, resolutionKm: undefined, elevationMismatchM: undefined };
+  return applyModels(out, weather.models, (w) => scoreCore(resort, w, modelOpts));
 }

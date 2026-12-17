@@ -236,3 +236,156 @@ Alerts, checked against what was in force at the time: Hurricane Ridge, Washingt
 ### Tests
 
 `tests/weather-sources.test.js`, on recorded responses in `tests/fixtures/forecast/`: `nws-gridpoints-stowe.json` (NWS point and grid), `met-locationforecast-zermatt.json` and `met-locationforecast-hemsedal.json` (MET Norway global and Nordic), `nws-alerts-olympics.json`, `eccc-alerts-kapuskasing.json`, `eccc-alerts-toronto-ended.json` (an ended alert is dropped) and `met-alerts-troms.json`. Each file says in `_label` what it is and when it was recorded. They cover the adapters, the fallback and the all-sources-fail error, routing by place, height, variable and lead time, model families counted once, the alert hand-over from the NWS to Environment Canada, a failing alert service, and the engine's `NT_WEATHER_ALERT` notes.
+
+## Measured history and snow depth (#555)
+
+Measured weather for the last 96 hours and the nearest measured snow depth come from free public sources. The Worker
+asks for them when `/api/history/<id>` is called and keeps the answers only in Cloudflare's cache: nothing downloaded is
+stored by us. The code is in `worker/obs/`, one file per source. The shared shape is described in `worker/obs/common.js`.
+
+**Station choice.** This is done offline, not on every call. `tools/build_obs_stations.mjs` asks each source for its
+station list. For the summit and the base of every catalog resort, it keeps the best station inside that source's window
+(distance plus 1 km per 50 m of height gap, as in `worker/observations.js`), one for hourly values and one for snow depth.
+It writes the result to `worker/obs-stations.js` (482 KB, 157 KB gzipped; 2,661 of 4,501 resorts have at least one
+station). Rerun it after the catalog changes, and now and then:
+
+    NODE_USE_ENV_PROXY=1 node --import ./tools/dev/json-loader.mjs tools/build_obs_stations.mjs [--only snotel,imis]
+
+The `--import` lets Node load the Worker's modules the way Vite does. `NODE_USE_ENV_PROXY=1` is needed only in a cloud session.
+
+**Per call.**
+- Each site asks at most 2 hourly sources, best first (`ORDER` in `worker/obs/list.js`: mountain snow networks before
+  valley stations, daily networks last).
+- Each field of an hour comes from the best source that measured it.
+- Snow depth is asked from one source: a station at the summit or the base first, an analysis (SNOWGRID) only when no
+  station gave one.
+- A budget of 34 subrequests per call caps the outside sources (`HISTORY_BUDGET`, `worker/obs/index.js`). See
+  "Subrequests per call" below.
+
+**Laid over the history.** Measured fields replace the forecast's in the resort's stored history, and the measured hours
+come first; a field nobody measured keeps the forecast's value. The weather code follows the measured precipitation: a
+dry measured hour keeps only a code without precipitation, otherwise it becomes unknown.
+- Precipitation is split into snow or rain by the station's own temperature: 0 °C or colder is snow, at 10:1.
+- Temperatures are corrected to the site's height (0.65 °C per 100 m).
+- A value a station does not measure stays null.
+- An hour counts as measured for confidence only when its snowfall was measured.
+- A daily source (GHCN-Daily) gives one depth per UTC date. Its time is the end of that date, so the app shows only the
+  date ("Last reading: Tue, Dec 15"), never an hour (`daily: true` on the adapter).
+
+| Region | Hourly history | Snow depth | Licence and credit | Requests per call (cache) |
+| --- | --- | --- | --- | --- |
+| USA | SNOTEL and SCAN (USDA NRCS AWDB: temperature, precipitation, depth; no wind), then NWS stations (`worker/observations.js`) | SNOTEL/SCAN, else GHCN-Daily (NOAA NCEI, daily) | US federal data, public domain. The NRCS site refuses automated clients, so the licence page itself was not read. GHCN cited as NCEI asks | SNOTEL 1 (30 min), NWS 3 per site (15 min), GHCN 1 (6 h) |
+| Austria | TAWES stations, dataset `klima-v2-1h` (temperature, wind, gusts, precipitation, depth), then the INCA 1 km analysis (`inca-v2-1h-1km`) | TAWES, else SNOWGRID 1 km analysis (marked as an analysis) | CC BY 4.0, "Datenquelle: GeoSphere Austria - https://data.hub.geosphere.at" | 1 each (30 min; SNOWGRID 6 h). GeoSphere allows 240 requests an hour in all |
+| Switzerland | SLF IMIS (mountain stations: temperature, wind, depth; **never precipitation**, see below), then MeteoSwiss SwissMetNet | IMIS, else SwissMetNet | IMIS CC BY 4.0, "WSL Institute for Snow and Avalanche Research SLF". MeteoSwiss CC BY 4.0, "Source: MeteoSwiss" | IMIS 1, SMN 2 (30 min to 1 h) |
+| Canada | ECCC SWOB, ECCC's own (MSC) stations only | SWOB | ECCC Data Services End-use Licence, "Data Source: Environment and Climate Change Canada" | 1 (30 min) |
+| Japan | JMA AMeDAS: only the 3 newest blocks, so 7 to 9 hours; no gusts (JMA's is the day's highest) | AMeDAS | Public Data License 1.0, "Source: Japan Meteorological Agency website", plus an "edited" note (we correct temperatures) | 3 (10 min newest, 6 h older) |
+| France | Météo-France DPObs, 24 h per département (**off until the owner adds `METEOFRANCE_API_KEY`**) | none yet | Licence Ouverte Etalab 2.0, "Source : Météo-France" | 1 |
+| Norway | MET Norway Frost (**off until the owner adds `FROST_CLIENT_ID`**) | Frost | NLOD 2.0 / CC BY 4.0, "Based on data from MET Norway" | 1 to 2 |
+| Elsewhere | none | GHCN-Daily where a station is near (about 21,000 worldwide) | as above | 1 (6 h) |
+
+**Two sign-ups wait for the owner.** Both adapters are built and tested on recorded answers.
+- `METEOFRANCE_API_KEY`: a free account on portail-api.meteofrance.fr, then the "DPObs" API.
+- `FROST_CLIENT_ID`: a free client ID from frost.met.no/auth/requestCredentials.html.
+
+Each goes into the Worker's secrets (Cloudflare dashboard → the Worker → Settings → Variables and secrets), never into
+chat or the repository. Without the secret the source is skipped, and its stations stay in the table.
+
+**Known gaps** (nothing is filled in for them):
+- **Summits without a station.** No station is close enough in height at many summits: Zermatt (3,883 m), Whistler,
+  Niseko, Stowe's summit for precipitation. The window is 400 to 500 m.
+- **GHCN-Daily delay.** GHCN-Daily currently ends 5 to 6 days back (NCEI's "delayed data archival"), so with its 3-day limit it gives nothing today.
+- **Canadian partner stations.** NAV CANADA and the partners (BC, BC Hydro, Parks Canada) mark their data "All rights
+  reserved", so they are left out; using them is the owner's decision.
+- **IMIS precipitation is not used.** Most IMIS stations have a rain gauge, but SLF writes that the solar-powered
+  stations "preclude the use of the heated and ventilated sensors that are specified in conventional meteorological
+  standards", that they ice up in winter, and that new snow "cannot be measured directly by automated stations"
+  (slf.ch, "Description of automated stations" and "Information about snow measurement", read 2026-12-17). An unheated
+  gauge misses snow in wind and when iced, so its hours would wrongly count as measured snowfall, which is what lets
+  confidence reach High. IMIS hours keep snow and rain null; SwissMetNet's heated gauges are used where a station is near.
+- **SLF.** SLF asks that its interfaces not be used to serve customers' systems directly. The 30-minute cache keeps it to
+  about two requests per station an hour per Cloudflare location. The owner may want to write to data@slf.ch, as SLF
+  suggests.
+- **JMA forecasting licence.** JMA's page notes that providing *forecasts* in Japan needs a licence under the
+  Meteorological Service Act, Article 17. That concerns the Forecast tab in Japan as a whole, not these measurements:
+  the owner's decision.
+
+Tests: `tests/obs-*.test.js`, on recorded answers in `tests/fixtures/forecast/obs/`. Each `_label` says when and where it
+was recorded; constructed answers say so.
+
+### Subrequests per call
+
+The free plan allows 50 subrequests per Worker call. On a cold cache one `cachedJson`/`cachedText` address costs three
+(cache.match, the fetch, cache.put); Durable Object calls and R2 reads cost one each.
+
+- **`/api/history/<id>`:** the outside sources are metered (`meteredIo`): every address counts 3, a source is asked only
+  when all the addresses it may need (`maxUrls` on the adapter) still fit, and the best source of each site is reserved
+  before any second one. The cap is 34, plus the resort lookup (3), the store (1) and the usage counter (1): **at most 39**.
+  The same address asked twice in a call (a station's hours, then its depth) is asked once. Tested per region in
+  `tests/obs-index.test.js`. Counted on a cold cache over the whole catalog with empty answers: 0 to 30 (the highest,
+  Corvatsch); with real answers: Stowe 4, Park City 7, St. Anton 13, Niseko 13, Whistler 4, Corvatsch 25, Zermatt 1 (404).
+- **`/api/weather?id=…`** (main forecast, the history capture in `waitUntil`, which shares the same limit, the two model
+  files of GFS and ECMWF, GeoSphere in Austria, the MeteoSwiss store): counted on a cold cache with the real sources on
+  2026-12-17: **Stowe 37** (the highest: NWS, MET Norway fill and NWS stations for the capture), Park City 31,
+  Camp Fortune 22, Corvatsch 18, St. Anton 17, Whistler 14, Zermatt 13, Niseko 11. Two changes keep it there:
+  - the same address asked twice within a minute in one Worker (the NWS point: by the forecast, then by the capture) is
+    asked once (`share` in `worker/weather-util.js`);
+  - the model files are read straight from R2 and kept in the Worker's memory, not through Cloudflare's cache, where a
+    miss cost three and a hit one, the same as the R2 read.
+
+## Second forecast models (#555)
+
+These are used only to rate confidence (`docs/FORECAST_SCORING.md`, "Second models"). They never change a score or a shown number.
+
+| Model | Family | Where | How it reaches the Worker |
+| --- | --- | --- | --- |
+| NOAA GFS 0.25° | `gfs` | everywhere | scheduled job → R2 |
+| ECMWF IFS open data 0.25° | `ecmwf_ifs` | everywhere, except where MET Norway's global model (also ECMWF) is the main source; so in practice only the USA | scheduled job → R2 |
+| GeoSphere C-LAEF/AROME 1 km, dataset `nwp-v2-1h-1km` | `arome_at` | Austria only (its 240-an-hour limit) | asked per call, 2 requests, 1 h cache |
+| MeteoSwiss ICON-CH central forecast, days 0 to 5 | `icon_ch` | Swiss resorts with an ensemble record | read from the existing MeteoSwiss store, no extra download |
+
+**ECMWF credit** (their open data terms, apps.ecmwf.int/datasets/licences/general, read 2026-12-17), as on
+`public/legal/credits.html`: "Copyright © 2026 European Centre for Medium-Range Weather Forecasts (ECMWF)". "Source:
+www.ecmwf.int". "This data is published under a Creative Commons Attribution 4.0 International (CC BY 4.0)", with the
+licence link. "ECMWF does not accept any liability whatsoever for any error or omission in the data, their
+availability, or for any loss or damage arising from their use." Changes: we keep only the grid points nearest each
+mountain's summit and base, correct temperatures to their real heights, and spread the precipitation over hours.
+
+ECMWF counts as the same family as MET Norway outside the Nordics, so it is never sent as a second opinion there. GFS is
+the independent one. In the USA the NWS grid starts from the National Blend, which draws on GFS and ECMWF, so there both
+are sent with `independent: false`: they can lower confidence, never raise it.
+
+**The job** (`.github/workflows/forecast-models.yml`, `tools/models/`):
+- It runs four times a day, 41 minutes past 04, 10, 16 and 22 UTC, from `main` only, and skips a run R2 already holds.
+- `tools/models/extract.py` fetches only the needed fields and steps by byte range (`.idx` / `.index` files). That is
+  about 310 MB for GFS and 190 MB for ECMWF.
+  - Fields: temperature, wind, gust, precipitation, snow share, cloud, visibility (GFS) and ground height.
+  - Steps: every 3 h to 168 h; ECMWF every 3 h to 144 h, then every 6 h.
+- It keeps the grid cells of every catalog resort's summit and base: 4,501 resorts, 2,723 cells. It writes 64 gzipped
+  shards (about 1.5 to 1.7 MB in all per model) and then deletes the downloads.
+- `tools/models/upload.mjs` uploads the shards first and `latest.json` last, then deletes runs older than the one before.
+- **Live upload.** It always uploads to the test site's prefix `preview/forecast/models/`. It uploads to the live prefix
+  `forecast/models/` only when the repository variable `FORECAST_MODELS` is `live`. That is the owner's approval, and it is
+  not set.
+- The test site was filled by hand once (GFS run 2026-12-16 18Z, ECMWF 12Z). A run is used for up to 30 hours, so the test
+  site's copy goes stale until the job runs from `main`.
+
+**R2 cost.**
+- Writes: 66 objects per model run, so about 530 a day (free: 1 million a month).
+- Storage: under 10 MB.
+- Reads: one `latest.json` (10 min) and one shard (6 h) per model, kept in each Worker's memory, so some thousands a day
+  at most (free: 10 million a month).
+
+**Reading.** `worker/sources/models.js` turns the 3-hourly values into the forecast's hours:
+- Temperature, wind and cloud are interpolated.
+- Precipitation is spread evenly over its interval.
+- The first interval of a run is unknown.
+- Temperature is corrected from the cell's ground height.
+- Snow or rain is decided as for the NWS.
+- Visibility is left out: GFS reads near 0 m in most snow.
+
+**ECMWF ENS (deferred): what a small slice would cost.** Open data has the 51-member ensemble at 0.25°. The full members
+for 2 m temperature, precipitation and the two wind components every 6 h to 360 h would be about 51 × 4 × 61 fields at
+roughly 0.45 MB each, so 5 to 6 GB downloaded per run. That is too much for four runs a day, though the job could take
+one run a day. The cheap slice is ECMWF's own ensemble mean and spread products (`em`/`es`): the same 4 fields, about
+2 × 4 × 61 fields per run, so about 220 MB, similar to the IFS job above. The output would be about 3 MB per run in R2.
+The engine would then get ranges past day 6 outside Switzerland, the way the MeteoSwiss ranges work (1.8.0).
