@@ -38,14 +38,29 @@ export function replayHistory(block, firstTime) {
   return past;
 }
 
-export function siteSeries(block, site, groomedAt = new Set(), past = null) {
+/** A history block's hours by label occurrence (`time#n`), for standing in for the hours a source leaves unknown. */
+function historyByKey(block) {
+  const h = block?.hourly;
+  if (!h?.time) return new Map();
+  return new Map(occurrenceKeys(h.time).map((key, i) => [key, i]));
+}
+
+/**
+ * The hours of a site, stepped through the snow surface and scored. Hours the source leaves unknown before its first known
+ * hour (MET Norway starts at the current hour) take the history's row for the same label, when there is a valid one
+ * (1.9.0): a forecast recorded while the hour was ahead, or a measurement, never an invented value.
+ */
+export function siteSeries(block, site, groomedAt = new Set(), past = null, history = null) {
   const h = block?.hourly;
   const bySlot = new Map();
   if (!h?.time) return bySlot;
   const keys = occurrenceKeys(h.time);
+  const firstKnown = h.time.findIndex((_, i) => normalizeHour(rawAt(h, i)));
+  const recorded = firstKnown > 0 ? historyByKey(history) : new Map();
   let state = past?.state ?? null;
   h.time.forEach((time, i) => {
-    const x = normalizeHour(rawAt(h, i));
+    let x = normalizeHour(rawAt(h, i));
+    if (!x && i < firstKnown && recorded.has(keys[i])) x = normalizeHour(rawAt(history.hourly, recorded.get(keys[i])));
     if (!x) return;
     state = state ?? initialSurface(x);
     if (groomedAt.has(time)) state = groomSurface(state);
@@ -87,8 +102,8 @@ export function scoreHours(resort, weather, groomedAt = new Set(), history = nul
   const times = block.hourly.time;
   const keys = occurrenceKeys(times);
   const past = { summit: replayHistory(history?.summit, times[0]), base: replayHistory(history?.base, times[0]) };
-  const upper = siteSeries(weather.summit, 'upper', groomedAt, past.summit);
-  const base = siteSeries(weather.base, 'base', groomedAt, past.base);
+  const upper = siteSeries(weather.summit, 'upper', groomedAt, past.summit, history?.summit);
+  const base = siteSeries(weather.base, 'base', groomedAt, past.base, history?.base);
   const sites = chooseSites(resort, weather, upper, base);
   const used = sites.mode === 'single' ? [sites.use === 'base' ? 'base' : 'summit'] : [['summit', upper], ['base', base]].filter(([, s]) => s.size).map(([k]) => k);
   const covered = { hours: used.length ? Math.min(...used.map((k) => past[k].hours)) : 0, observed: Math.max(0, ...used.map((k) => past[k].observed)) };

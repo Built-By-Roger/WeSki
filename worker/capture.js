@@ -101,12 +101,21 @@ async function capture(env, id, url, result, now, observe, resolve) {
 
 // ---- the history keeper (issue #186): records the mapped mountains on a schedule, whether or not anyone is looking
 
-/** Mountains recorded per run of the 5 minute scheduled job. 4 a run takes every mapped mountain about every 4.5 hours. */
-export const KEEP_PER_RUN = 4;
 const KEEP_EVERY_MS = 5 * 60e3;
+/** Every mapped mountain is recorded at least this often: 9 hours is 108 runs of the 5 minute job (issue #551). */
+export const KEEP_ROUND_HOURS = 9;
+export const KEEP_MIN_PER_RUN = 4;
+/**
+ * At most this many a run: each is a Durable Object call from the scheduled run, which also reads MeteoSwiss, inside the
+ * free plan's 50 outside requests per invocation; 24 a run is about 6,900 recordings a day (docs/FORECAST_HISTORY.md).
+ */
+export const KEEP_MAX_PER_RUN = 24;
 
-/** Which ids a run takes: the list is walked in order, KEEP_PER_RUN at a time, by the run's 5 minute slot. */
-export function keepSlice(ids, now, per = KEEP_PER_RUN) {
+/** Mountains recorded per run, following the length of the list: 1,343 mapped mountains take 13 a run (a round of 8.6 h). */
+export const keepPerRun = (n) => Math.min(KEEP_MAX_PER_RUN, Math.max(KEEP_MIN_PER_RUN, Math.ceil(n / ((KEEP_ROUND_HOURS * 3600e3) / KEEP_EVERY_MS))));
+
+/** Which ids a run takes: the list is walked in order, `per` at a time, by the run's 5 minute slot. */
+export function keepSlice(ids, now, per = keepPerRun(ids.length)) {
   if (!ids.length) return [];
   const start = (Math.floor(now / KEEP_EVERY_MS) * per) % ids.length;
   return [...new Set(Array.from({ length: Math.min(per, ids.length) }, (_, k) => ids[(start + k) % ids.length]))];
