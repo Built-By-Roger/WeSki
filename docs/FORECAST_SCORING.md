@@ -109,6 +109,8 @@ Site: `{ score, hold, holdLoss, components, precip: { code, params }, surface: {
 
 Values are never rounded in the output. Use `roundHalfUp(x)` for display only. Sorting, comparing and any Close call use the unrounded values.
 
+**Score words (display only, #547, owner 2026-12-16).** The screens put a word on the rounded score: Epic 90 and over, Great 80 to 89, Good 65 to 79, Fair 50 to 64, Poor under 50 (`BANDS` in `src/forecast/data.js`; before #547 they were 85, 70, 55 and 40). Only Epic gets the green outline. The words are not part of the engine: changing them changes no score and needs no new `SCORING_VERSION`.
+
 ## The four components
 
 Each is 0 to 100 at a site and hour. Curves go through the listed points and ease smoothly between them (a smoothstep on each segment), so there are no hard cutoffs.
@@ -327,7 +329,7 @@ Done for #9. It is a first pass on past weather. Real calibration needs a season
 
 **Data.** Hourly airport observations from NOAA NCEI "global-hourly" (public domain, no key, User-Agent `weski-build`), turned into the engine's weather shape by `tools/forecast_backtest.mjs`: temperature, wind, gust and visibility are measured; snowfall is estimated from the intensity in the METAR present-weather code (light 0.4, moderate 1, heavy 2 cm an hour); feels-like is wind chill. Open-Meteo is not used. Recordings are in `tests/fixtures/forecast/backtest/` (Mammoth Lakes, a Stowe-area airport, Mount Washington summit with a valley airport). These are airports, not ski slopes: they show how the engine orders days, not how many points a slope earned.
 
-**Memorable days, before (1.3.1) and after (1.4.0).**
+**Memorable days, before (1.3.1) and after (1.4.0).** The words are those of the scale at the time (Epic from 85, Great from 70, Good from 55, Fair from 40).
 
 | Day | What happened | Before | After |
 | --- | --- | --- | --- |
