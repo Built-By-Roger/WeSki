@@ -125,6 +125,26 @@ describe('asking the sources', () => {
     expect(new Set(calls).size * COST_PER_URL).toBe(got.requests);
   });
 
+  it('snow depth only from a station at or above the base (owner, 2026-12-17): none below, never adjusted', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    // Thaynes Canyon is at 2,822 m: with a base of 2,900 m every depth station of Park City is below it
+    const high = { ...PARK_CITY, place: { ...PARK_CITY.place, base: 2900 } };
+    const calls = [];
+    const got = await measuredFor({}, high, NOW, { io: io(calls) });
+    expect(got.depth).toBeNull();
+    expect(got.summit.length).toBeGreaterThan(48); // the hourly history is not affected
+    // at the real base (2,080 m) Thaynes Canyon qualifies, and its depth is the station's own number
+    const real = await measuredFor({}, PARK_CITY, NOW, { io: io([]) });
+    vi.restoreAllMocks();
+    expect(real.depth).toMatchObject({ station: 'Thaynes Canyon', alt: 2822 });
+    expect(real.depth.alt).toBeGreaterThanOrEqual(PARK_CITY.place.base);
+  });
+
+  it('an analysis (SNOWGRID) is still allowed for depth, whatever its height', () => {
+    const austria = { id: 'nowhere-at', place: { lat: 47.13, lon: 10.27, top: 2800, base: 1300, blat: 47.13, blon: 10.27, tz: 'Europe/Vienna' } };
+    expect(plan(austria, 'base', {}, 'depth').map((p) => p.adapter.id)).toContain('snowgrid');
+  });
+
   it('a tight budget asks fewer sources and never more', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     const calls = [];
