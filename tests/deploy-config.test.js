@@ -165,7 +165,8 @@ describe('going live only with a release', () => {
     const build = deploy.jobs['test-site-build'];
     expect(runsFor(deploy, build)).toEqual(MAIN);
     expect(build).not.toMatch(/secrets|environment:/);
-    expect(build).toMatch(/run: bash tools\/preview\/features\.sh build\n {6}- run: npm ci\n {6}- run: node tools\/preview\/deploy\.mjs --local\n/);
+    // and a combination that leaves a name undefined is never sent (the radar card's missing import, 2026-12-17)
+    expect(build).toMatch(/run: bash tools\/preview\/features\.sh build\n {6}- run: npm ci\n(?: {6}#.*\n)* {6}- name: [^\n]+\n {8}run: npx eslint --quiet \.\n {6}- run: node tools\/preview\/deploy\.mjs --local\n/);
     // what test-site runs with the token loads only Node's own modules before it sends the build
     const code = readFileSync('tools/preview/deploy.mjs', 'utf8');
     expect([...code.matchAll(/^import .* from '([^']+)'/gm)].map((m) => m[1]).filter((m) => !m.startsWith('node:'))).toEqual([]);

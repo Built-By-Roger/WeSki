@@ -149,6 +149,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash tools/preview/features.sh build
       - run: npm ci
+      # a clash solved by keeping a feature's version can leave out lines main needs (an import, once: the radar card
+      # showed no pictures). Errors only: a name used but never defined stops the build, and the test site keeps its
+      # previous version
+      - name: Stop if the combination left a name undefined
+        run: npx eslint --quiet .
       - run: node tools/preview/deploy.mjs --local
       # the built app, and the server code the preview Worker is bundled from (read by test-site, never run there)
       - run: tar -cf test-site.tar tools/preview/.build tools/preview/worker.js tools/preview/testsite.js worker src public/data/index.json
