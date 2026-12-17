@@ -12,6 +12,8 @@
 import { liveTimes } from '../src/radar.js';
 
 export const ALPS_PREFIX = 'radar/alps';
+/** Where this Worker reads the pictures: the test site sets RADAR_ALPS_PREFIX (tools/preview/wrangler.jsonc). */
+export const prefixOf = (env) => env?.RADAR_ALPS_PREFIX || ALPS_PREFIX;
 const PREFIX_RE = /^(preview\/)?radar\/alps$/;
 const T_RE = /^\d{4}-\d\d-\d\dT\d\d:\d[05]:00Z$/;     // MeteoSwiss: every 5 minutes
 const Q_RE = /^\d{4}-\d\d-\d\dT\d\d:(00|15|30|45):00Z$/;   // the nowcast: every quarter hour
@@ -93,4 +95,29 @@ export async function alpsImage(q, env, prefix = ALPS_PREFIX, allow) {
   const out = new Response(await obj.arrayBuffer(), { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=3600' } });
   if (cache) await cache.put(ckey, out.clone());
   return out;
+}
+
+const INNER = new WeakSet();
+/** Is this the inner call withAlps makes (the Alps' answer without `alps`)? */
+export const isAlpsInner = (url) => INNER.has(url);
+const json = (data, status, maxAge) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': maxAge ? `public, max-age=${maxAge}` : 'no-store' } });
+
+/**
+ * The Alps' /api/radar answer with `alps` added: `inner(url)` gives the answer as before (DWD's pictures). When DWD gave
+ * nothing but R2 has pictures, the answer is these alone; when R2 has none, the answer is exactly as before.
+ */
+export async function withAlps(url, env, inner) {
+  const u = new URL(url);
+  INNER.add(u);
+  const [res, alps] = await Promise.all([inner(u), alpsIndex(env, prefixOf(env)).then((i) => alpsPlan(i)).catch(() => null)]);
+  if (!alps) return res;
+  let body;
+  try { body = res.ok ? await res.clone().json() : null; } catch { body = null; }
+  return json({ ...(body || { src: u.searchParams.get('src'), tiles: false, live: [], future: [], made: null }), alps }, 200, 60);
+}
+
+/** GET /api/radar/img?src=eu&l=a&...: one picture from R2, or 404 (gone, or never made). */
+export async function alpsImageResponse(q, env, allow) {
+  const img = await alpsImage(q, env, prefixOf(env), allow);
+  return img ? new Response(img.body, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=3600' } }) : json({ error: 'No picture here' }, 404, 60);
 }

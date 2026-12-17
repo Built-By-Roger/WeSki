@@ -1,9 +1,11 @@
 // The Swiss and Austrian mountains' own radar (#561): worker/radar_alps.js, src/radar_alps.js and their hooks.
 import { describe as group, it, expect, vi, afterEach } from 'vitest';
 import { alpsPlan, alpsKey, alpsIndex, forgetAlps } from '../worker/radar_alps.js';
-import { alpsPick, dbzOfAlps, swissSees, germanSees, insideArea } from '../src/radar_alps.js';
+import { alpsPick, alpsApply, alpsCoverage, dbzOfAlps, swissSees, germanSees, insideArea, wholeBox } from '../src/radar_alps.js';
 import { radarResponse } from '../worker/radar.js';
-import { coverage, toGrid } from '../src/radar.js';
+import { toGrid, dbzOfDe, dbzOfEuModel } from '../src/radar.js';
+
+const coverage = (p) => alpsCoverage(p);
 import INDEX from '../public/data/index.json';
 
 const NOW = Date.parse('2026-12-17T05:02:00Z');
@@ -57,7 +59,7 @@ group('the Alps\' radar through /api/radar', () => {
     vi.useFakeTimers({ now: NOW, toFake: ['Date'] });
     dwd();
     const env = { MAPS: bucket({ 'preview/radar/alps/index.json': JSON.stringify(INDEXFILE) }) };
-    const a = await (await radarResponse(new URL('https://x/api/radar?src=eu'), { env, alpsPrefix: 'preview/radar/alps' })).json();
+    const a = await (await radarResponse(new URL('https://x/api/radar?src=eu'), { env: { ...env, RADAR_ALPS_PREFIX: 'preview/radar/alps' } })).json();
     expect(a.alps.ms.live.length).toBe(3);
     expect(a.alps.gs.frames.length).toBe(12);
     forgetAlps();
@@ -96,6 +98,32 @@ group('the Alps\' radar through /api/radar', () => {
   });
 });
 
+group('how well a radar sees the Swiss and Austrian mountains', () => {
+  it('counts MeteoSwiss\'s radars there: the lower beam wins, never above limited', () => {
+    expect(alpsCoverage(place('zermatt'))).toMatchObject({ tier: 'limited', site: 'Monte Lema', swissOnly: true });
+    expect(alpsCoverage(place('4-vallees-verbier-la-tzoumaz-nendaz-veys'))).toMatchObject({ tier: 'limited', swissOnly: true });
+    expect(alpsCoverage(place('pizol'))).toMatchObject({ tier: 'limited', site: 'Albis', swissOnly: false });
+    expect(alpsCoverage(place('st-anton-st-christoph-stuben'))).toMatchObject({ tier: 'limited', site: 'Memmingen', swissOnly: false });
+    expect(alpsCoverage(place('hochkar')).tier).toBe('poor');                       // eastern Austria: no radar within reach
+    expect(alpsCoverage(place('brevent-flegere-chamonix')).tier).toBe('poor');      // France: as before
+    expect(alpsCoverage(place('brevent-flegere-chamonix')).swissOnly).toBeUndefined();
+    for (const r of INDEX) if (/Switzerland|Austria/.test(r.region || '')) expect(['limited', 'poor']).toContain(alpsCoverage(r).tier);
+  });
+  it('tells the Alps\' own pixels from the German radar\'s and ICON-EU\'s colours', () => {
+    expect(dbzOfDe(40, 0, 0)).toBe(40);
+    expect(dbzOfEuModel(40, 0, 0)).toBe(40);
+    expect(dbzOfDe(0xfe, 0, 0)).toBeGreaterThan(40);         // DWD's own 30 to 45 mm/h red, read as before
+    expect(dbzOfEuModel(0xa0, 0, 0)).toBeGreaterThan(40);
+    expect(dbzOfDe(0x33, 0xff, 0xff)).toBeLessThan(15);      // its lightest step
+  });
+  it('reads a picture\'s box only from an Alps picture address', () => {
+    expect(wholeBox('/api/radar/img?src=eu&l=a&k=ms&t=x&bb=1,2,3,4')).toEqual([1, 2, 3, 4]);
+    expect(wholeBox('/api/radar/img?src=eu&l=b&t=x&bb=1,2,3,4')).toBe(null);
+    expect(wholeBox('/api/radar/img?src=eu&l=a&k=ms&t=x&bb=3,2,1,4')).toBe(null);
+    expect(wholeBox('/api/radar/img?src=eu&l=a&k=ms&t=x')).toBe(null);
+  });
+});
+
 group('which pictures a mountain shows (src/radar_alps.js)', () => {
   const alps = alpsPlan(INDEXFILE, NOW);
   const dwdLive = [{ time: '2026-12-17T04:55:00Z', q: 'l=b&t=2026-12-17T04:55:00Z' }];
@@ -104,7 +132,8 @@ group('which pictures a mountain shows (src/radar_alps.js)', () => {
     const p = place('st-anton-st-christoph-stuben'), cov = coverage(p);
     expect(swissSees(p) && germanSees(p)).toBe(true);
     const r = alpsPick(alps, p, cov, dwdLive, icon, NOW);
-    expect(r.past.map((f) => f.q)).toEqual(alps.ms.live.map((f) => f.q));
+    expect(r.past.map((f) => f.q)).toEqual(alps.ms.live.map((f) => `${f.q}&bb=${MS.bb.join(',')}`));
+    expect(wholeBox(`/api/radar/img?src=eu&lat=47.16&lon=10.21&${r.past[0].q}`)).toEqual(MS.bb);
     expect(r.past[0].bb).toEqual(MS.bb);
     expect(r.nowcast).toBe(true);
     // 05:15 to 07:45: the 05:00 picture would repeat the newest live one's time
@@ -144,6 +173,14 @@ group('which pictures a mountain shows (src/radar_alps.js)', () => {
     const late = { ...alps, ms: { ...alps.ms, live: [{ time: '2026-12-17T05:20:00Z', q: 'x' }] } };
     const r = alpsPick(late, p, coverage(p), [], icon, NOW);
     expect(Date.parse(r.next[0].time)).toBeGreaterThan(Date.parse('2026-12-17T05:20:00Z'));
+  });
+  it('puts them into the answer the card reads, and keeps what the answer was for the refresh', () => {
+    const p = place('zermatt'), plan = { src: 'eu', live: [{ time: '2026-12-17T04:55:00Z', q: 'l=b&t=2026-12-17T04:55:00Z' }], future: icon, made: '2026-12-17T00:00:00Z', alps };
+    const sig = `2026-12-17T04:55:00Z|2026-12-17T00:00:00Z|${icon.at(-1).q}|${alps.sig}`;
+    expect(alpsApply(plan, p, coverage(p), NOW)).toEqual({ nowcast: false });
+    expect(plan.live.every((f) => f.bb === MS.bb)).toBe(true);
+    expect(plan.alpsSig).toBe(sig);
+    expect(alpsApply({ live: [], future: [] }, place('brevent-flegere-chamonix'), alpsCoverage(place('brevent-flegere-chamonix')), NOW)).toBe(null);
   });
   it('reads a picture\'s strength from its red value', () => {
     expect(dbzOfAlps(30, 0, 0)).toBe(30);

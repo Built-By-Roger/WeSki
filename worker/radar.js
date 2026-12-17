@@ -20,12 +20,10 @@
 //   GET /api/radar/img?src=ak&l=b|t&...           -> Alaska, as the US
 //   GET /api/radar/img?src=ca&l=b|s&t=<time>      -> Canada's rain (b) or snow (s) picture; l=f&t=&init= its forecast
 //   GET /api/radar/img?src=eu&l=b|f&t=<time>      -> the German radar composite (b) or ICON-EU's hour of rain (f, with &init=<run>)
-//   GET /api/radar/img?src=eu&l=a&k=ms|gs&t=&r=   -> MeteoSwiss's radar or GeoSphere Austria's nowcast for the whole area,
-//        from R2 (#561, worker/radar_alps.js); the Alps' answer then also has `alps` (see alpsPlan)
 //   GET /api/radar/tile?src=jp&k=n|i|x&b=&v=&z=&x=&y= -> one JMA tile; src=dem&z=&x=&y= -> one terrain tile
 // Kept free of the other server files so the preview site (tools/preview/worker.js) can serve it too.
-import { alpsIndex, alpsPlan, alpsImage, ALPS_PREFIX } from './radar_alps.js';
 import { box, inMosaic, inAlaska, inCanada, inJapan, inEurope, frameTimes, futureFrames, liveTimes, SIZE, SOURCES, FUTURE_MAX_MIN, FUTURE_STEP_MIN, FUTURE_HOURS } from '../src/radar.js';
+import { withAlps, alpsImageResponse, isAlpsInner } from './radar_alps.js';
 
 const NOAA = 'https://opengeo.ncep.noaa.gov/geoserver';
 const MRMS = {
@@ -315,16 +313,21 @@ async function cached(url, ttl, type, count, guard, allow) {
   return out;
 }
 
-// alpsPrefix: where the Alps' pictures are in R2 (the test site reads its own copy, preview/radar/alps)
-export async function radarResponse(url, { count, allow, env, alpsPrefix = ALPS_PREFIX } = {}) {
+export async function radarResponse(url, { count, allow } = {}) {
   try {
     const q = Object.fromEntries(url.searchParams);
+    // the Swiss and Austrian mountains' own radar from R2 (#561, worker/radar_alps.js): GET /api/radar?src=eu also answers
+    // `alps`; GET /api/radar/img?src=eu&l=a&k=ms|gs&t=&r= is one of its pictures (MeteoSwiss's radar, Austria's nowcast)
+    const alpsEnv = arguments[1]?.env;   // the Worker's bindings (R2), from the options
+    if (/^(eu|fr)$/.test(q.src || '') && url.pathname === '/api/radar' && !isAlpsInner(url)) return await withAlps(url, alpsEnv, (u) => radarResponse(u, arguments[1]));
+    if (/^(eu|fr)$/.test(q.src || '') && url.pathname === '/api/radar/img' && q.l === 'a') return await alpsImageResponse(q, alpsEnv, allow);
+
     if (url.pathname === '/api/radar') {
       if (q.src) {
         if (!Object.hasOwn(SOURCES, q.src)) return json({ error: 'No radar for that place' }, 400);
-        const [out, alps] = await Promise.all([plan(q.src, count), q.src === 'eu' ? alpsIndex(env, alpsPrefix).then((i) => alpsPlan(i)) : null]);
-        if (!out.live.length && !out.future.length && !alps) return json({ error: 'The radar services gave no picture times' }, 502);
-        return json({ src: q.src, tiles: !!out.tiles, live: out.live, future: out.future, made: out.made || null, ...(alps ? { alps } : {}) }, 200, 60);
+        const out = await plan(q.src, count);
+        if (!out.live.length && !out.future.length) return json({ error: 'The radar services gave no picture times' }, 502);
+        return json({ src: q.src, tiles: !!out.tiles, live: out.live, future: out.future, made: out.made || null }, 200, 60);
       }
       const [latest, fut] = await Promise.all([
         caps(`${WMS}/${LAYERS.b}/ows?service=WMS&version=1.1.1&request=GetCapabilities`, count).then(latestTime).catch(() => null),
@@ -332,10 +335,6 @@ export async function radarResponse(url, { count, allow, env, alpsPrefix = ALPS_
       ]);
       if (!latest && !fut) return json({ error: 'The radar services gave no picture times' }, 502);
       return json({ latest, times: latest ? frameTimes(latest) : [], future: fut }, 200, 60);
-    }
-    if (url.pathname === '/api/radar/img' && q.src === 'eu' && q.l === 'a') {
-      const img = await alpsImage(q, env, alpsPrefix, allow);
-      return img ? new Response(img.body, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=3600' } }) : json({ error: 'No picture here' }, 404, 60);
     }
     const tile = url.pathname === '/api/radar/tile';
     const target = tile ? tileUrl(q) : imageUrl(q);

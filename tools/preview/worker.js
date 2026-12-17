@@ -31,7 +31,7 @@ const allowed = { fetch: () => new Response(null, { status: 204 }) };
 async function answer(req, env, ctx) {
   const url = new URL(req.url);
   // the radar is served here, so a branch that changes it can be tried before the live site has it
-  if (req.method === 'GET' && /^\/api\/radar(\/img|\/tile)?$/.test(url.pathname)) return radarResponse(url, { env, alpsPrefix: 'preview/radar/alps' });
+  if (req.method === 'GET' && /^\/api\/radar(\/img|\/tile)?$/.test(url.pathname)) return radarResponse(url, { env });
   // Owner's choice (2026-12-13): someone not signed in on the preview counts as a tester with a pass, so the paid
   // features can be tried at once; "Simulate free tier" (Appearance & advanced) shows the free app. "Sign out" on the
   // pass screen ends that on the phone, and then a tester's email signs in with the preview's own accounts and Paddle's

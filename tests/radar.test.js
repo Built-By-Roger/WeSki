@@ -71,16 +71,16 @@ group('radar coverage', () => {
     expect(at('stowe').tier).toBe('good');
     expect(at('alta-snowbird').tier).toBe('good');
     expect(at('steamboat').tier).toBe('poor');
-    expect(at('zermatt')).toMatchObject({ tier: 'limited', src: 'eu', site: 'Monte Lema' });   // MeteoSwiss's radars (#561); the German ones are far away
+    expect(at('zermatt')).toMatchObject({ tier: 'poor', src: 'eu' });          // the German radars are far away: forecast pictures only
     expect(coverage({ lat: 50.1, lon: -122.9, base: 650, region: 'British Columbia, Canada' }).tier).toBe('good');   // Whistler
     expect(at('whistler-blackcomb')).toMatchObject({ tier: 'good', src: 'ca' });
     expect(at('alyeska').src).toBe('ak');
     expect(at('niseko-united')).toMatchObject({ tier: 'good', src: 'jp' });
     expect(coverage(null).tier).toBe('none');
   });
-  it('sees the Alps by the German radars (and, at the Swiss and Austrian mountains, MeteoSwiss\'s) only as far as they reach, never above limited', () => {
+  it('sees the Alps by the German radars only as far as their composite reaches, never above limited', () => {
     for (const id of ['kitzski', 'saalbach', 'solden', 'st-anton-st-christoph-stuben', 'silvretta-arena-ischgl-samnaun']) expect(at(id)).toMatchObject({ tier: 'limited', src: 'eu' });
-    expect(at('pizol')).toMatchObject({ tier: 'limited', site: 'Albis' });   // a MeteoSwiss radar (#561)
+    expect(at('pizol')).toMatchObject({ tier: 'limited', site: 'Memmingen' });
     for (const id of ['alta-badia', 'val-gardena-groden-gherdeina', 'val-thorens', 'les-contamines', 'brevent-flegere-chamonix']) expect(at(id)).toMatchObject({ tier: 'poor', src: 'eu', site: null });
     expect(INDEX.filter((r) => coverage(r).src === 'eu').length).toBeGreaterThanOrEqual(21);
   });
