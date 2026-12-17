@@ -2,7 +2,7 @@
 import { pointAlong, lineLength } from './geo.js';
 
 export class Locator {
-  /** onFix({lat, lon, acc, alt, heading, speed, t, sim}), onError(message) */
+  /** onFix({lat, lon, acc, alt, altAcc, heading, speed, t, sim}), onError(message) */
   constructor(geo, onFix, onError) {
     this.geo = geo;
     this.onFix = onFix;
@@ -22,7 +22,7 @@ export class Locator {
       (p) => {
         if (this.sim) return;
         const c = p.coords;
-        this.onFix({ lat: c.latitude, lon: c.longitude, acc: c.accuracy, alt: c.altitude ?? NaN, heading: Number.isFinite(c.heading) && c.speed > 1 ? (c.heading * Math.PI) / 180 : null, speed: c.speed, t: Date.now() });
+        this.onFix({ lat: c.latitude, lon: c.longitude, acc: c.accuracy, alt: c.altitude ?? NaN, altAcc: c.altitudeAccuracy ?? null, heading: Number.isFinite(c.heading) && c.speed > 1 ? (c.heading * Math.PI) / 180 : null, speed: c.speed, t: Date.now() });
       },
       (e) => {
         this.onError(e.code === 1
@@ -43,6 +43,10 @@ export class Locator {
       go();
     } catch { /* cannot tell: wait for a tap */ }
   }
+
+  /** Battery saver (#552): a web page cannot ask the browser for fewer GPS updates, so nothing changes here; the phone
+   *  apps' locator (ios-beta/native.js) sends fewer. */
+  setSaver() {}
 
   stop() {
     if (this.watch != null) navigator.geolocation.clearWatch(this.watch);

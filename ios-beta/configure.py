@@ -13,6 +13,8 @@ info = plistlib.loads(plist.read_bytes())
 info.update({
     "NSLocationWhenInUseUsageDescription": "Show your position on the ski map, and record your runs and lift lines when you start tracking.",
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Keep recording runs and updating your group during an active ski session while your screen is locked.",
+    # motion sensors (#552, ios-beta/PhoneSensorsPlugin.swift): the barometric altimeter and motion activity
+    "NSMotionUsageDescription": "Use the barometer and your motion (standing, walking, driving) for steadier vertical, quicker lift and run detection, and to leave walking and driving out of your ski stats. It stays on your phone.",
     "UIBackgroundModes": ["location"],
     "ITSAppUsesNonExemptEncryption": False,
     "CFBundleShortVersionString": "1.2.1",
@@ -92,3 +94,41 @@ def exclude_cookies_from_backup(delegate):
 
 
 exclude_cookies_from_backup(app / "AppDelegate.swift")
+
+
+# Phone sensors (#552): our own small plugin (ios-beta/PhoneSensorsPlugin.swift) for the barometer, motion activity, the
+# heading and the battery. The file is added to the app target's sources, after the template's CapacitorView.swift, and
+# CapacitorView.swift makes our web view controller (defined in that file), which registers the plugin.
+def add_swift_source(project, app_dir, source="PhoneSensorsPlugin.swift"):
+    name = Path(source).name
+    shutil.copyfile(source, Path(app_dir) / name)
+    text = Path(project).read_text()
+    if name in text:
+        return
+    file_id, build_id = "5A1F00000000000000000003", "5A1F00000000000000000004"
+    edits = [
+        (r"(\n(\t+)\w+ /\* CapacitorView\.swift in Sources \*/ = \{isa = PBXBuildFile;[^\n]*)",
+         r"\g<1>\n\g<2>" + build_id + " /* " + name + " in Sources */ = {isa = PBXBuildFile; fileRef = " + file_id + " /* " + name + " */; };"),
+        (r"(\n(\t+)\w+ /\* CapacitorView\.swift \*/ = \{isa = PBXFileReference;[^\n]*)",
+         r"\g<1>\n\g<2>" + file_id + " /* " + name + " */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = " + name + '; sourceTree = "<group>"; };'),
+        (r"(\n(\t+)\w+ /\* CapacitorView\.swift \*/,)", r"\g<1>\n\g<2>" + file_id + " /* " + name + " */,"),
+        (r"(\n(\t+)\w+ /\* CapacitorView\.swift in Sources \*/,)", r"\g<1>\n\g<2>" + build_id + " /* " + name + " in Sources */,"),
+    ]
+    for pattern, replacement in edits:
+        text, n = re.subn(pattern, replacement, text, count=1)
+        if n != 1:
+            raise SystemExit("Review the phone sensors step: the Xcode project no longer matches " + pattern)
+    Path(project).write_text(text)
+
+
+def use_bridge_controller(view):
+    text = Path(view).read_text()
+    if "SkiWithMeBridgeViewController()" in text:
+        return
+    if text.count("        CAPBridgeViewController()\n") != 1:
+        raise SystemExit("Review the phone sensors step: CapacitorView.swift no longer makes CAPBridgeViewController()")
+    Path(view).write_text(text.replace("        CAPBridgeViewController()\n", "        SkiWithMeBridgeViewController()\n"))
+
+
+add_swift_source("ios/App/App.xcodeproj/project.pbxproj", app)
+use_bridge_controller(app / "CapacitorView.swift")

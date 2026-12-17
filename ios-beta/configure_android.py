@@ -3,6 +3,7 @@ version numbers, portrait only, the tracking notification's name, launcher icons
 and release signing when a keystore is given (ANDROID_KEYSTORE and friends)."""
 import os
 import re
+import shutil
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -70,9 +71,14 @@ rules = "".join(f'        <exclude domain="root" path="{p}"/>\n' for p in SIGN_I
 {rules.replace("        ", "    ")}</full-backup-content>
 """)
 NOTIFICATIONS = '<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>'
-if "android.permission.POST_NOTIFICATIONS" not in text:
-    assert text.count("</manifest>") == 1
-    text = text.replace("</manifest>", "    " + NOTIFICATIONS + "\n</manifest>")
+# Motion activity (#552, ios-beta/PhoneSensorsPlugin.java): "Physical activity" is asked at run time from Android 10,
+# only when the skier switches motion sensors on; older Android versions use Google's own permission, granted at install.
+PERMISSIONS = [NOTIFICATIONS, '<uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>',
+               '<uses-permission android:name="com.google.android.gms.permission.ACTIVITY_RECOGNITION"/>']
+assert text.count("</manifest>") == 1
+for line in PERMISSIONS:
+    if '"' + line.split('"')[1] + '"' not in text:
+        text = text.replace("</manifest>", "    " + line + "\n</manifest>")
 manifest.write_text(text)
 
 strings = res / "values/strings.xml"
@@ -89,7 +95,7 @@ text = activity.read_text()
 if text.count("super.onCreate(savedInstanceState);") == 1:
     # Capacitor 9's template already has onCreate (it turns on edge-to-edge): register our plugin before it runs.
     activity.write_text(text.replace("super.onCreate(savedInstanceState);",
-                                     "registerPlugin(TrackingNoticePlugin.class);\n        super.onCreate(savedInstanceState);"))
+                                     "registerPlugin(TrackingNoticePlugin.class);\n        registerPlugin(PhoneSensorsPlugin.class);\n        super.onCreate(savedInstanceState);"))
 else:
     assert text.count("public class MainActivity extends BridgeActivity {}") == 1, "MainActivity has changed shape"
     activity.write_text(text.replace("import com.getcapacitor.BridgeActivity;", "import android.os.Bundle;\nimport com.getcapacitor.BridgeActivity;").replace(
@@ -97,6 +103,7 @@ else:
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(TrackingNoticePlugin.class);
+        registerPlugin(PhoneSensorsPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }"""))
@@ -140,6 +147,16 @@ public class TrackingNoticePlugin extends Plugin {
     }
 }
 """)
+
+# Phone sensors (#552): our own plugin for the barometer, motion activity, the heading and the battery. Motion activity
+# is Google's Activity Recognition, in the same Play services library the tracking plugin already uses for location.
+shutil.copyfile("PhoneSensorsPlugin.java", java / "PhoneSensorsPlugin.java")
+text = gradle.read_text()
+DEPENDENCY = 'implementation "com.google.android.gms:play-services-location:21.4.0"'
+if DEPENDENCY not in text:
+    assert text.count("dependencies {\n") == 1, "dependencies block not found in app/build.gradle"
+    text = text.replace("dependencies {\n", "dependencies {\n    " + DEPENDENCY + "\n")
+    gradle.write_text(text)
 
 background = res / "values/ic_launcher_background.xml"
 text, n = re.subn(r"#[0-9A-Fa-f]{6,8}", NAVY, background.read_text())

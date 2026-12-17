@@ -1903,10 +1903,10 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     const busy = now - (this.lastInput || 0) < 900 || now - (this.lastCameraMove || 0) < 150 || !!this.flight;
     // Not touched: ~30 fps while someone on the map is moving, ~20 fps otherwise (chairs creeping
     // along their cables look just as smooth, and most frames are then skipped entirely anyway).
-    if (!busy && now - (this.lastFrame || 0) < (this.peopleMoving ? 31 : 48)) { this.wasBusy = false; return; }
+    if (!busy && now - (this.lastFrame || 0) < (this.saver ? 2 : 1) * (this.peopleMoving ? 31 : 48)) { this.wasBusy = false; return; }
     // While touched, draw at most maxFps times a second (60 unless the user asked for more):
     // a 120 Hz screen otherwise doubles the work, and the heat that makes iOS slow the app down.
-    if (busy && now - (this.lastFrame || 0) < 1000 / (this.maxFps || 60) - 3) return;
+    if (busy && now - (this.lastFrame || 0) < 1000 / (this.saver ? 30 : this.maxFps || 60) - 3) return;
     if (busy && this.wasBusy && !this.flight) this.measure(now - this.lastFrame, now);
     this.wasBusy = busy;
     this.lastFrame = now;
@@ -1968,7 +1968,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     const q = this.q || 0;
     if (this.limited && avg < 24) this.limited = false;
     this.perf = { fps: Math.round(1000 / avg), q, limited: !!this.limited };
-    if (this.autoQuality === false || this.limited) return;
+    if (this.autoQuality === false || this.limited || this.saver) return;
     // Did the last step down buy anything? If frames are no faster, the phone itself is holding
     // the app back (heat, battery saving): lower quality cannot help, so give the quality back
     // and leave it alone until the frame rate recovers.
@@ -1993,7 +1993,19 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     }
   }
 
+  /**
+   * Battery saver (#552, src/battery.js): the lightest quality step, at most 30 frames a second while touched and fewer
+   * while not, until the battery recovers. The automatic quality takes over again afterwards, from the step it had.
+   */
+  setSaver(on) {
+    on = !!on;
+    if (this.saver === on) return;
+    this.saver = on;
+    if (on) { this.qSaved = this.q || 0; this.setQuality(QUALITY.length - 1); } else this.setQuality(this.qSaved ?? 0);
+  }
+
   setQuality(q) {
+    if (this.saver) q = QUALITY.length - 1;
     this.q = Math.max(0, Math.min(QUALITY.length - 1, q));
     this.needsRender = true;
     if (this.perf) this.perf.q = this.q;
