@@ -203,7 +203,7 @@ describe('which server answers', () => {
     expect(weatherRoute('POST', '/api/weather')).toBe(false);
     expect(weatherRoute('GET', '/api/resort-status')).toBe(false);
     expect((await setup().call('/api/weather?lat=1')).status).toBe(400);
-    expect(asked(f).some((u) => u.startsWith('https://skiwithme.builtbyroger.app'))).toBe(false);
+    expect(asked(f).some((u) => new URL(u).hostname === 'skiwithme.builtbyroger.app')).toBe(false);
     const env = weatherEnv({ MAPS: 1, ASSETS: 2, RESORTLOG: 3, IP_SALT: 'x', FORECASTHIST: 4, ACCOUNTS: 5 });
     expect(env).toEqual({ MAPS: 1, ASSETS: 2, RESORTLOG: 3, IP_SALT: 'x', MODELS_PREFIX: 'preview/forecast/models' });
   });
