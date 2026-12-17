@@ -1,0 +1,57 @@
+# Estimated snow depth at the base and summit of every US catalog resort (issue #562), from NOAA NOHRSC's SNODAS 1 km
+# daily snow analysis (public domain, archived by NSIDC with no login; docs/FORECAST_SOURCES.md, "Estimated snow depth").
+# Each day it downloads the newest day (about 17 MB), reads the snow depth grid once, keeps the cells of our resorts and
+# updates one small file in R2 (about 15 KB) that holds the last 14 days. The first run fills all 14 from the archive.
+#
+# Where it uploads: the test site's copy (preview/forecast/snow/) always; the live copy (forecast/snow/) only when the
+# repository variable FORECAST_MODELS is "live", the same approval switch as the "Forecast models" job. Needs
+# CLOUDFLARE_API_TOKEN (production environment, so only main can run it) and CLOUDFLARE_ACCOUNT_ID.
+name: Snow analysis
+
+on:
+  schedule:
+    - cron: '23 15,21 * * *' # NSIDC posts the day at about 14:00 UTC; the second run catches a late day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: snow-analysis
+  cancel-in-progress: false
+
+jobs:
+  snodas:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production   # its secrets are only given to runs on main and on v* tags (#324)
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet numpy==2.5.5
+      - name: Add the newest day and upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TARGET: ${{ vars.FORECAST_MODELS }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN under Settings > Environments > production, and CLOUDFLARE_ACCOUNT_ID under Settings > Secrets and variables > Actions"
+            exit 1
+          fi
+          out="$RUNNER_TEMP/snow"
+          mkdir -p "$out"
+          have=$(node tools/snow/upload.mjs get "$out/previous.json.gz" --preview)
+          python -I tools/snow/snodas.py --out "$out" --previous "$out/previous.json.gz" > newest.txt
+          newest=$(cat newest.txt)
+          if [ "$newest" = "$have" ] && [ "$TARGET" != "live" ]; then echo "SNODAS $newest is already uploaded"; exit 0; fi
+          node tools/snow/upload.mjs put "$out/snodas.json.gz" --preview
+          if [ "$TARGET" = "live" ]; then node tools/snow/upload.mjs put "$out/snodas.json.gz" --live; fi
+          echo "SNODAS $newest: $(cat "$out/manifest.json")" >> "$GITHUB_STEP_SUMMARY"
+          rm -rf "$out"

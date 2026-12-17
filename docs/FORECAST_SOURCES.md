@@ -399,3 +399,46 @@ roughly 0.45 MB each, so 5 to 6 GB downloaded per run. That is too much for four
 one run a day. The cheap slice is ECMWF's own ensemble mean and spread products (`em`/`es`): the same 4 fields, about
 2 × 4 × 61 fields per run, so about 220 MB, similar to the IFS job above. The output would be about 3 MB per run in R2.
 The engine would then get ranges past day 6 outside Switzerland, the way the MeteoSwiss ranges work (1.8.0).
+
+## Estimated snow depth: NOAA SNODAS (#562)
+
+For US resorts the Snow depth card also shows an **estimate** at the resort's own base and summit, with its 7-day change.
+It comes from SNODAS (Snow Data Assimilation System), NOAA NOHRSC's daily 1 km snow analysis of the contiguous USA: a snow
+model run with weather model input and corrected with satellite, airborne and station data. It is an analysis, not a
+measurement, and the app says so every time. It never takes the measured depth's place (the big number on the card
+stays a station's, or nothing) and changes no score (scores unchanged in this release).
+
+| | |
+| --- | --- |
+| Source | NSIDC data set G02158, masked (contiguous USA), `https://noaadata.apps.nsidc.org/NOAA/G02158/masked/<year>/<MM_Mon>/SNODAS_<YYYYMMDD>.tar`. Plain HTTPS, no login, reachable from the cloud session. NOHRSC's own site (nohrsc.noaa.gov/archived_data) points to NSIDC for the archive |
+| Field | Product 1036, "Modeled snow layer thickness, total of snow layers": millimetres, 16-bit big-endian, 6,935 x 3,351 cells of 30 arc seconds, snapshot at 06:00 UTC. The header's "Benchmark" coordinates are the centre of the top-left cell |
+| When | NSIDC posts each day at about 14:00 UTC |
+| Licence | NWS information is "in the public domain ... may be used without charge for any lawful purpose", not to be presented as official when changed (weather.gov/disclaimer, read 2026-12-17). NSIDC asks for its citation "as a condition of using these data" (nsidc.org/data/g02158, read 2026-12-17): on `public/legal/credits.html`, `#wx-snow-analysis` |
+| Known limits | The 1 km cell's value is for its average terrain, not the exact spot. In a few high places SNODAS cannot melt snow and grows without limit (NSIDC user guide 1.9.1): values over 1,000 cm, and the 32,767 mm ceiling, are dropped. Alaska and Hawaii are outside the grid |
+
+**The job** (`.github/workflows/snow-analysis.yml`, `tools/snow/`), from `main` only, at 15:23 and 21:23 UTC:
+- `tools/snow/upload.mjs get` fetches the file R2 holds now; `tools/snow/snodas.py` (run with `python -I`) keeps its days and
+  downloads only the missing ones (about 17 MB each; the first run fills all 14 from the archive), reads the depth grid in
+  memory and takes the cell under the base and the summit of every US catalog resort (the catalog's `baseLat`/`baseLon`
+  and `lat`/`lon`: the bottom and top lifts for a mapped resort). Tar members are read by name only, never unpacked.
+- One file, overwritten: `preview/forecast/snow/snodas.json.gz` always, `forecast/snow/snodas.json.gz` only when the
+  repository variable `FORECAST_MODELS` is `live` (the same approval switch as the model job).
+- Shape: `{ v: 1, source, label, km, unit: "cm", days: [14 dates, oldest first], newest, at, resorts: { id: [[base cm x 14],
+  [summit cm x 14]] } }`, null where the analysis has none. 549 resorts, **about 14 KB gzipped** (54 KB unpacked).
+- The test site's copy was filled by hand once (2026-12-03 to 2026-12-16).
+
+**R2 cost.** Writes: one or two a day (two with the live copy), so about 60 a month. Reads: one per Worker instance an hour
+(kept in memory), some thousands a month at most. Storage: 2 x 14 KB. All far inside the free tier.
+
+**The Worker** (`worker/sources/snodas.js`) adds `snowpack` to `/api/weather` for a listed resort asked for its own place
+(one R2 read, kept in memory for an hour; one subrequest at most, so Stowe's cold call goes from 37 to 38 of 50):
+
+    { source: 'snodas', date: 'YYYY-MM-DD', baseCm, summitCm, series: [{ date, baseCm, summitCm }] }   (oldest first, up to 14)
+
+It is null outside the USA, when the file is missing, or when the newest day is more than 48 hours past its 06:00 UTC
+snapshot (a missed day). The app checks it again (`src/forecast/snowpack.js`: `validSnowpack`, `snowpackChange`,
+`daysSinceSnow`, pure helpers the forecast engine can import) and shows nothing when it is older than 2 days.
+
+**Checked on 2026-12-16's analysis:** Park City summit 67 cm against the Thaynes Canyon SNOTEL station (2,822 m) 71 cm;
+Stowe 0 cm at base and summit against Mount Mansfield SCAN 0 in at 06:00 UTC (it then rose to 5 in by the evening).
+
