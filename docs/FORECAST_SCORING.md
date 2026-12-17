@@ -248,7 +248,7 @@ The base depth on day 0 (`snowpack.depthCm`, `depthSource`), first that is known
 | Source | `depthSource` | Largest penalty (`THIN_MAX`) | Why |
 | --- | --- | --- | --- |
 | The resort's own base depth (`resortSnow.baseCm`; 0 counts as not given: Tremblant reported 0 cm with 5 runs open) | `resort` | 16 | Its runs, snowmaking included |
-| A measured station at or above the base (#557; it may be the summit station, which only overstates the base) | `station` | 16 | Measured, but natural snow only |
+| A measured station at or above the base (#557 prefers one at or above mid-mountain; a station higher than the base can only overstate it) | `station` | 16 | Measured, but natural snow only |
 | SNODAS base cell, or a depth marked as an analysis (SNOWGRID) | `analysis` | 7 | An analysis does not see snowmaking, so it can under-read groomed runs |
 
 Effect: `THIN_MAX × THIN_SHARE(depth)`, where `THIN_SHARE` is 1 at 15 cm or less and smooths to 0 at 50 cm (25 cm: 0.80; 30 cm: 0.61; 40 cm: 0.20). For later days the depth grows by 0.4 × the forecast snowfall at the base (`SETTLED_SHARE`: new snow settles to about 40% within days); melt is not subtracted, which can only make the penalty smaller. The thin-cover part does not fade with fresh snow: rocks stay under a few cm of new snow.
