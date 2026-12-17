@@ -43,7 +43,7 @@ export const signedIn = () => !!me?.signedIn;
 /** Does this phone have the pass right now? (Only for what to show; the server checks again.) */
 let simFree = false;
 /** "Simulate free tier" in Appearance & advanced: this phone acts as if it had no pass (testing only). */
-export const setSimFree = () => { simFree = false; };
+export const setSimFree = (on) => { simFree = !!on; };
 export const simulatingFree = () => simFree;
 export function hasPass() {
   if (simFree) return false;
@@ -93,7 +93,7 @@ export async function upgradeToCrew() {
 let paddleP = null;
 /** Load Paddle's checkout (only when someone opens it) and open it for one plan. */
 export async function checkout(plan, onDone) {
-  throw new Error('Passes are bought through the App Store in the iPhone app.');
+  const c = config();
   const price = c.paddle?.prices?.[plan];
   if (!c.paddle || !price) throw new Error('Payments are not open yet.');
   if (!me?.signedIn) throw new Error('Sign in first, so the pass is saved to your account.');

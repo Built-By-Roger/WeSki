@@ -38,7 +38,7 @@ function told(code) {
 
 function connectTo(code) {
   const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-  return new WebSocket(`wss://skiwithme.builtbyroger.app/api/groups/${code}/ws`);
+  return new WebSocket(`${proto}://${location.host}/api/groups/${code}/ws`);
 }
 
 export const TELL_MS = 3 * 60 * 60 * 1000; // as AWAY_MS in worker/room.js: after that the group no longer shows them anyway
