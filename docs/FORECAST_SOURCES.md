@@ -259,6 +259,10 @@ The `--import` lets Node load the Worker's modules the way Vite does. `NODE_USE_
 - Each field of an hour comes from the best source that measured it.
 - Snow depth is asked from one source: a station at the summit or the base first, an analysis (SNOWGRID) only when no
   station gave one.
+- **Snow depth only from a station at or above the resort's base height** (owner's decision, 2026-12-17). A station below
+  the base is never used for depth, even when it is the nearest: a valley station's 0 cm says nothing of the slopes.
+  When no station qualifies, no measured depth is shown. The depth is never adjusted for the height difference (that
+  would be an invented number). An analysis labelled as one (SNOWGRID) stays allowed. Hourly history is not affected.
 - A budget of 34 subrequests per call caps the outside sources (`HISTORY_BUDGET`, `worker/obs/index.js`). See
   "Subrequests per call" below.
 

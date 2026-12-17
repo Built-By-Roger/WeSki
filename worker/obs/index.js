@@ -213,7 +213,11 @@ export async function measuredFor(env, listed, now = Date.now(), { io = { json: 
     out[site] = combine(rows);
   }));
   // a station's reading at the summit or the base before any analysis (SNOWGRID answers for every point but is a model)
-  const depthPlan = SITES.flatMap((siteName) => plan(listed, siteName, env, 'depth').map((p) => ({ ...p, siteName })));
+  // owner's rule (2026-12-17): a depth only from a station at or above the resort's base height, never one below it (a
+  // valley station's 0 cm says nothing of the slopes) and never adjusted for height; an analysis (SNOWGRID) stays allowed
+  const baseAlt = listed.place?.base;
+  const highEnough = (p) => p.adapter.gridded || (Number.isFinite(p.station?.alt) && Number.isFinite(baseAlt) && p.station.alt >= baseAlt);
+  const depthPlan = SITES.flatMap((siteName) => plan(listed, siteName, env, 'depth').map((p) => ({ ...p, siteName }))).filter(highEnough);
   for (const p of [...depthPlan.filter((x) => !x.adapter.gridded), ...depthPlan.filter((x) => x.adapter.gridded)]) {
     if (out.depth) break;
     const got = await call(p.adapter, 'depth', (lane) => p.adapter.depth(p.station, now, lane));
