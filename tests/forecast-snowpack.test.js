@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { scoreForecast, ALL_CODES, SCORING_VERSION } from '../src/forecast/score/index.js';
 import { AGE_SHIFT, THIN_SHARE, THIN_MAX, SHIFT_MAX, snowpackByDate, surfaceShift, readAnalysis } from '../src/forecast/score/snowpack.js';
 import { WEIGHTS } from '../src/forecast/score/components.js';
-import { CODE_TEXT } from '../src/forecast/text.js';
+import { CODE_TEXT, codeText, fmtDepthCm } from '../src/forecast/text.js';
 import en from '../src/i18n/en.js';
 import { snowReport } from '../worker/resort-status.js';
 import { statusToScoreOpts, assumedStatus } from '../src/forecast/status.js';
@@ -200,6 +200,13 @@ describe('Score 2.0 (snow on the ground)', () => {
     expect(readAnalysis(null)).toBeNull();
     expect(readAnalysis({ series: 'x' })).toBeNull();
     expect(readAnalysis({ date: '2026-01-09', baseCm: 'deep', series: [{ date: 'bad' }] })).toEqual({ source: 'analysis', date: '2026-01-09', baseCm: null, summitCm: null, series: [] });
+  });
+
+  it('shows the thin-base depth in the viewer\'s units', () => {
+    expect(fmtDepthCm(25, false)).toBe('25 cm');
+    expect(fmtDepthCm(25, true)).toBe('10 in');
+    expect(codeText({ code: 'F_OLD_SNOW', params: [8] })).toBe('No new snow in 8 days');
+    expect(codeText({ code: 'F_THIN_BASE', params: [25.4] })).toMatch(/^Thin base: (25 cm|10 in)$/);
   });
 
   it('every new code has English text and is listed', () => {

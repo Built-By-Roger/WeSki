@@ -1,4 +1,5 @@
 import { t, getLang } from '../i18n.js';
+import { prefs } from '../store.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -86,6 +87,9 @@ export const CODE_TEXT = {
 };
 
 const HOUR_PARAM = new Set(['EX_FRESH_SNOW_WIND_EASES', 'EX_SOFTENING_SUN']);
+// Score 2.0's thin-base codes carry the base depth in cm: shown in the viewer's units (the app's `units` setting)
+const DEPTH_PARAM = new Set(['EX_THIN_BASE', 'F_THIN_BASE']);
+export const fmtDepthCm = (cm, imperial = prefs.get('units', 'imperial') === 'imperial') => (imperial ? `${Math.round(cm / 2.54)} in` : `${Math.round(cm)} cm`);
 
 export function fmtHour(hour) {
   return new Date(2000, 0, 2, hour % 24).toLocaleTimeString(locale(), { hour: 'numeric' });
@@ -96,7 +100,7 @@ export const fmtHourRange = (from, to) => `${fmtHour(from)}–${fmtHour(to)}`;
 export function codeText(item, fallback = 'No explanation is available for this day.') {
   const en = item && CODE_TEXT[item.code];
   if (!en) return t(fallback);
-  const params = (item.params ?? []).map((p) => (HOUR_PARAM.has(item.code) ? fmtHour(p) : typeof p === 'number' ? Math.round(p) : (p ?? '')));
+  const params = (item.params ?? []).map((p) => (HOUR_PARAM.has(item.code) ? fmtHour(p) : DEPTH_PARAM.has(item.code) && typeof p === 'number' ? fmtDepthCm(p) : typeof p === 'number' ? Math.round(p) : (p ?? '')));
   return t(en, ...params);
 }
 
