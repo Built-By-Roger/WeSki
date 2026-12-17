@@ -1,0 +1,43 @@
+{
+ "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station queyras, sector Abriès), 2026-12-17",
+ "fetched": "2026-12-17",
+ "runs": {
+  "Brune": 3,
+  "Colette": 2,
+  "Draye": 2,
+  "Drayette": 1,
+  "La Brune": 3,
+  "La Colette": 2,
+  "La Draye": 2,
+  "La Drayette": 1,
+  "La Lauze": 1,
+  "La Rousine": 2,
+  "La Viso": 1,
+  "La jonction de l'étang": 1,
+  "Lauze": 1,
+  "Le Raccord Haut": 2,
+  "Le Ruibon": 2,
+  "Le Stade": 2,
+  "Le Vallon": 2,
+  "Raccord bas": 2,
+  "Raccord haut": 2,
+  "Rogger Miegge": 1,
+  "Rousine": 2,
+  "Ruibon": 2,
+  "Stade": 2,
+  "Tempanel 1": 0,
+  "Tempanel 2": 0,
+  "Vallon": 2,
+  "Valpreveyre": 2,
+  "Viso": 1
+ },
+ "scheme": "colour",
+ "lifts": [
+  "TK Aiguiller",
+  "TK Colette",
+  "TK La Brune",
+  "TK Ruibon",
+  "TSD Gilly",
+  "Tk Tempanel"
+ ]
+}
