@@ -798,6 +798,7 @@ export default {
   1803: 'Pronóstico de las {0} · se actualiza cada hora',
   1804: 'Las crestas bloquean los haces de radar más bajos aquí: puede que la nieve ligera de nubes bajas no aparezca en el radar en directo.',
   1805: 'Pronóstico de las {0}',
+  2481: "Las 3 primeras horas son una predicción inmediata por radar; después, la previsión del modelo.",
   1806: 'Las notificaciones de SkiWithMe están desactivadas, así que Android no muestra nada mientras graba en segundo plano. El seguimiento sigue funcionando. Para verla, abre Ajustes → Aplicaciones → SkiWithMe → Notificaciones.',
   1807: "Ojos en la nieve",
   1808: "SkiWithMe está en pausa mientras te mueves. Se desbloquea solo cuando te detienes.",
@@ -923,5 +924,4 @@ export default {
   1928: "Todo vuelve al aspecto inicial: disfraz, gorro, colores y todo lo demás.",
   1929: "Sin gafas",
   1930: "Tu aspecto de rider, tu nombre, el idioma y los demás ajustes te siguen con esta cuenta a tus otros dispositivos. Los días de esquí guardados se quedan en cada teléfono.",
-  2481: "Las 3 primeras horas son una predicción inmediata por radar; después, la previsión del modelo.",
 };

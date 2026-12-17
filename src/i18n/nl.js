@@ -798,6 +798,7 @@ export default {
   1803: 'Verwachting van {0} · elk uur bijgewerkt',
   1804: 'Bergkammen blokkeren hier de laagste radarbundels: lichte sneeuw uit lage wolken is mogelijk niet te zien op de live radar.',
   1805: 'Verwachting van {0}',
+  2481: "De eerste 3 uur zijn een radar-nowcast, daarna de modelverwachting.",
   1806: 'Meldingen staan uit voor SkiWithMe, dus Android toont niets terwijl de app op de achtergrond opneemt. Het volgen werkt wel. Zet ze aan via Instellingen → Apps → SkiWithMe → Meldingen.',
   1807: "Ogen op de sneeuw",
   1808: "SkiWithMe is gepauzeerd terwijl je beweegt. Het ontgrendelt vanzelf zodra je stilstaat.",
@@ -923,5 +924,4 @@ export default {
   1928: "Alles gaat terug naar het begin: kostuum, muts, kleuren en de rest.",
   1929: "Geen skibril",
   1930: "Je rider-look, naam, taal en andere instellingen gaan met dit account mee naar je andere apparaten. Opgeslagen skidagen blijven op elke telefoon.",
-  2481: "De eerste 3 uur zijn een radar-nowcast, daarna de modelverwachting.",
 };

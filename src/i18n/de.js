@@ -798,6 +798,7 @@ export default {
   1803: 'Vorhersage von {0} · stündlich aktualisiert',
   1804: 'Bergkämme verdecken hier die untersten Radarstrahlen: Leichter Schnee aus tiefen Wolken ist im Live-Radar eventuell nicht zu sehen.',
   1805: 'Vorhersage von {0}',
+  2481: "Die ersten 3 Stunden sind eine Radar-Kurzfristvorhersage, danach die Modellvorhersage.",
   1806: 'Mitteilungen sind für SkiWithMe ausgeschaltet, daher zeigt Android nichts an, während im Hintergrund aufgezeichnet wird. Die Aufzeichnung funktioniert trotzdem. Zum Einschalten: Einstellungen → Apps → SkiWithMe → Benachrichtigungen.',
   1807: "Augen auf die Piste",
   1808: "SkiWithMe ist pausiert, solange du dich bewegst. Es entsperrt sich von selbst, sobald du anhältst.",
@@ -923,5 +924,4 @@ export default {
   1928: "Alles kehrt zum Startaussehen zurück: Kostüm, Hut, Farben und alles andere.",
   1929: "Keine Skibrille",
   1930: "Dein Fahrer-Look, dein Name, die Sprache und die anderen Einstellungen folgen diesem Konto auf deine anderen Geräte. Gespeicherte Skitage bleiben auf dem jeweiligen Telefon.",
-  2481: "Die ersten 3 Stunden sind eine Radar-Kurzfristvorhersage, danach die Modellvorhersage.",
 };
