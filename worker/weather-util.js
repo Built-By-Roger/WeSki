@@ -10,14 +10,26 @@ export const inCanada = (lat, lon) => lat > 41.5 && lat < 84 && lon > -141 && lo
 export const inNordics = (lat, lon) => lat > 54 && lat < 72 && lon > 3 && lon < 32;
 export const inNorway = (lat, lon) => lat > 57.5 && lat < 72 && lon > 4 && lon < 31.5;
 
-/** Fetch JSON through Cloudflare's cache for ttl seconds (the upstream's own expiry when it is longer, unless `exactTtl`). */
-export async function cachedJson(url, ttl, headers = {}, { timeoutMs = FETCH_TIMEOUT_MS, exactTtl = false } = {}) {
+const NOT_FOUND = '{"_notFound":true}';
+
+/**
+ * Fetch JSON through Cloudflare's cache for ttl seconds (the upstream's own expiry when it is longer, unless `exactTtl`).
+ * With `notFoundTtl` a 404 is kept that long too, so a place a source does not cover is not asked again on every request.
+ */
+export async function cachedJson(url, ttl, headers = {}, { timeoutMs = FETCH_TIMEOUT_MS, exactTtl = false, notFoundTtl = 0 } = {}) {
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   const key = new Request(url);
   const hit = cache && (await cache.match(key));
-  if (hit) return hit.json();
+  if (hit) {
+    const data = await hit.json();
+    if (data?._notFound === true) throw new Error('weather source 404');
+    return data;
+  }
   count('out:weather');
   const res = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/geo+json, application/json', ...headers }, signal: AbortSignal.timeout(timeoutMs) });
+  if (res.status === 404 && notFoundTtl > 0 && cache) {
+    await cache.put(key, new Response(NOT_FOUND, { headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${notFoundTtl}` } }));
+  }
   if (!res.ok) throw new Error(`weather source ${res.status}`);
   const body = await res.text();
   const data = JSON.parse(body); // a malformed answer throws here, before it is cached (issue #221)
@@ -43,7 +55,11 @@ export function hourGrid(tz, now = Date.now()) {
   for (let i = 0; i < 30 && localParts(t - 3600e3, tz).date === today; i++) t -= 3600e3;
   return Array.from({ length: HOURS }, (_, i) => t + i * 3600e3);
 }
-export const hourLabel = (ms, tz) => { const p = localParts(ms, tz); return `${p.date}T${String(p.hour).padStart(2, '0')}:00`; };
+/**
+ * Local label of the hour that holds `ms`. Hours start on the UTC hour, so in a half-hour time zone (Tehran, Kolkata,
+ * St John's) the label carries the real local minutes ("08:30"), never a whole hour that is 30 minutes off (issue #551).
+ */
+export const hourLabel = (ms, tz) => { const p = localParts(Math.floor(ms / 3600e3) * 3600e3, tz); return `${p.date}T${String(p.hour).padStart(2, '0')}:${p.min}`; };
 
 /** Sunrise and sunset (NOAA's simple formula, about a minute's accuracy) as local "YYYY-MM-DDTHH:MM". */
 export function sunTimes(dateStr, lat, lon, tz) {

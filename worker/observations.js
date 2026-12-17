@@ -1,4 +1,5 @@
 import { cachedJson, codeFrom, windChill } from './weather.js';
+import { LAPSE } from './weather-util.js';
 
 const OBSERVATION_HEADERS = { 'user-agent': 'weski-build' };
 const HOUR = 3600e3;
@@ -26,7 +27,7 @@ export function pickStation(stations, site) {
     const km = distanceKm(site, { lat, lon }), heightGap = Math.abs(elevation - site.alt);
     if (km > STATION_MAX_KM || heightGap > STATION_MAX_ELEVATION_M) continue;
     const cost = km + heightGap / HEIGHT_COST_M_PER_KM;
-    if (!best || cost < best.cost) best = { id, km, heightGap, cost };
+    if (!best || cost < best.cost) best = { id, km, heightGap, cost, elevation };
   }
   return best;
 }
@@ -59,8 +60,11 @@ export function claimTotals(totals) {
 
 const weatherTypes = (p) => (p.presentWeather ?? []).map((w) => w.weather).filter(Boolean);
 
-/** NWS observations into hourly history rows. `snow` is null for an hour where the station reported no precipitation total. */
-export function observationRows(features, station) {
+/**
+ * NWS observations into hourly history rows. `snow` is null for an hour where the station reported no precipitation total.
+ * `dz` is the station's height minus the site's (m): the temperature is corrected to the site at LAPSE (issue #551).
+ */
+export function observationRows(features, station, dz = 0) {
   const latest = new Map();
   const totals = [];
   for (const { properties: p } of features ?? []) {
@@ -76,8 +80,9 @@ export function observationRows(features, station) {
   const liquid = claimTotals(totals);
   const rows = [];
   for (const [ms, { at, p }] of [...latest].sort((a, b) => a[0] - b[0])) {
-    const t = p.temperature?.value, wind = speedMs(p.windSpeed);
-    if (t == null || wind == null) continue;
+    const measured = p.temperature?.value, wind = speedMs(p.windSpeed);
+    if (measured == null || wind == null) continue;
+    const t = Math.round((measured + dz * LAPSE) * 100) / 100;
     const types = weatherTypes(p);
     const snowing = types.some((x) => /snow|ice_pellets/.test(x));
     const raining = types.some((x) => /rain|drizzle/.test(x));
@@ -102,5 +107,5 @@ export async function siteObservations(site, now = Date.now(), fetchJson = cache
   if (!station) return { station: null, rows: [] };
   const start = new Date(Math.floor((now - LOOKBACK_HOURS * HOUR) / HOUR) * HOUR).toISOString();
   const observations = await fetchJson(`https://api.weather.gov/stations/${station.id}/observations?start=${start}&limit=500`, 900, OBSERVATION_HEADERS);
-  return { station, rows: observationRows(observations.features, station.id).filter((r) => r.ms <= now) };
+  return { station, rows: observationRows(observations.features, station.id, station.elevation - site.alt).filter((r) => r.ms <= now) };
 }

@@ -16,7 +16,7 @@ The whole section was free (owner decision, 2026-11-21). Since 2026-11-23 (#115)
 
 ## How a score is made
 
-Full rules: `docs/FORECAST_SCORING.md` (engine version 1.8.0) and `docs/FORECAST_SPEC.md` (Connor's spec).
+Full rules: `docs/FORECAST_SCORING.md` (engine version 1.9.0) and `docs/FORECAST_SPEC.md` (Connor's spec).
 
 1. Each hour is scored from 0 to 100 at the base and at the upper mountain from four parts: expected snow surface 45% (carried hour by hour from the last 48 to 72 hours: new snow, rain then refreeze, daytime softening, grooming), visibility 25%, wind 20%, temperature and precipitation comfort 10%.
 2. The hour score is the average of base and upper. If the source cannot tell them apart, one estimate is used and confidence drops. Summit wind and visibility are never invented.

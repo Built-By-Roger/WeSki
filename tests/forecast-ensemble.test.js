@@ -256,7 +256,7 @@ describe('engine ranges (1.8.0)', () => {
   const out = scoreForecast(RESORT, weather, { today: TODAY });
 
   it('uses the ensemble for days 6, 7 and 8 and adds two days to the forecast', () => {
-    expect(SCORING_VERSION).toBe('1.8.0');
+    expect(SCORING_VERSION).toBe('1.9.0');
     expect(ensembleDates(weather, TODAY)).toEqual(['2026-11-29', '2026-11-30', '2026-12-01']);
     expect(out.days.map((d) => d.date).slice(-3)).toEqual(['2026-11-29', '2026-11-30', '2026-12-01']);
     expect(out.ensemble).toEqual({ source: 'meteoswiss', model: 'meteoswiss_local', run: '2026-11-23T15:00:00.000Z', dates: ['2026-11-29', '2026-11-30', '2026-12-01'] });

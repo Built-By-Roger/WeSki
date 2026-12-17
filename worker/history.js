@@ -2,7 +2,8 @@ import { SCORING_VERSION, scoreForecast } from '../src/forecast/score/index.js';
 import { hourLabel } from './weather.js';
 
 const HOUR = 3600e3;
-export const HISTORY_HOURS = 72;
+// 96, not 72: the engine replays the 72 hours before local midnight, so late in the day it needs up to 72 + 24 (issue #551)
+export const HISTORY_HOURS = 96;
 export const ARCHIVE_MIN_GAP_MS = 6 * HOUR;
 export const ARCHIVE_KEEP_MS = 28 * 24 * HOUR;
 export const LAST_GOOD_MAX_AGE_MS = 48 * HOUR;
@@ -61,16 +62,22 @@ export function mergeRows(existing, incoming, now) {
   const byHour = new Map(existing.map((r) => [r.ms, r]));
   for (const row of incoming) {
     const old = byHour.get(row.ms);
-    if (old && isPromoted(row) && !isPromoted(old)) continue;
+    if (old && isPromoted(row) && !isPromoted(old)) {
+      // a station hour with no precipitation total takes the forecast's snowfall, still marked estimated
+      if (isObserved(old) && old.snowEstimated && old.snow == null && row.snow != null) byHour.set(row.ms, { ...old, snow: row.snow, snowIssued: row.issued });
+      continue;
+    }
     if (old && isPromoted(old) && !isPromoted(row)) {
-      byHour.set(row.ms, isObserved(row) && row.snow == null ? { ...row, snow: old.snow, snowEstimated: true } : row);
+      byHour.set(row.ms, isObserved(row) && row.snow == null ? { ...row, snow: old.snow, snowEstimated: true, snowIssued: old.issued } : row);
     } else if (!old) {
-      byHour.set(row.ms, row.snow == null ? { ...row, snow: 0, snowEstimated: true } : row);
+      // unknown snowfall stays unknown (null), never 0, so the hour is not snow history (issue #551)
+      byHour.set(row.ms, row.snow == null ? { ...row, snow: null, snowEstimated: true } : row);
     } else if (isObserved(row)) {
       if (row.snow != null) byHour.set(row.ms, row);
-      else if (!isObserved(old) || old.snowEstimated) byHour.set(row.ms, { ...row, snow: old.snow, snowEstimated: true });
+      else if (!isObserved(old) || old.snowEstimated) byHour.set(row.ms, { ...row, snow: old.snow, snowEstimated: true, snowIssued: isObserved(old) ? old.snowIssued : old.issued });
     } else if (isObserved(old)) {
-      if (old.snowEstimated) byHour.set(row.ms, { ...old, snow: row.snow, snowEstimated: false });
+      // the snowfall is still a forecast's: the newest issue gives it, and the hour stays estimated, never measured (issue #551)
+      if (old.snowEstimated && row.snow != null && !(row.issued < old.snowIssued)) byHour.set(row.ms, { ...old, snow: row.snow, snowEstimated: true, snowIssued: row.issued });
     } else if (row.issued >= old.issued) {
       byHour.set(row.ms, row);
     }
@@ -112,9 +119,17 @@ export function archiveEntry(snap, scored) {
   };
 }
 
+const knownSnow = (row) => row.snow != null;
+
 function coverage(rows) {
   const newest = rows.reduce((m, r) => Math.max(m, r.issued), 0);
-  return { hours: rows.length, observedHours: rows.filter(isMeasured).length, newestIssued: newest || null, sources: [...new Set(rows.map((r) => r.src))] };
+  return { hours: rows.filter(knownSnow).length, observedHours: rows.filter(isMeasured).length, newestIssued: newest || null, sources: [...new Set(rows.map((r) => r.src))] };
+}
+
+/** A site's history rows as of `now`: the stored rows plus the pending forecast hours that have passed since (issue #551). */
+export function rowsAsOf(hist, site, now) {
+  const { done } = settlePending(hist.pending?.[site] ?? [], [], now);
+  return mergeRows(hist[site] ?? [], done, now).filter((r) => r.ms <= now);
 }
 
 /** Per-resort history, last good forecast and forecast archive on top of a Durable Object style key-value storage. */
@@ -172,15 +187,14 @@ export class HistoryStore {
     const meta = await this.storage.get('meta');
     const hist = await this.storage.get('hist');
     if (!meta || !hist) return null;
-    const rows = SITES.flatMap((s) => hist[s] ?? []);
-    const cover = coverage(rows);
-    const shaped = Object.fromEntries(SITES.map((s) => [s, toOpenMeteo((hist[s] ?? []).filter((r) => r.ms <= now), meta.place.tz)]));
+    const bySite = Object.fromEntries(SITES.map((s) => [s, rowsAsOf(hist, s, now)]));
+    const cover = coverage(SITES.flatMap((s) => bySite[s]));
     return {
-      ...shaped,
+      ...Object.fromEntries(SITES.map((s) => [s, toOpenMeteo(bySite[s], meta.place.tz)])),
       tz: meta.place.tz,
       sources: cover.sources,
       ageHours: cover.newestIssued == null ? null : round(Math.max(0, now - cover.newestIssued) / HOUR, 1),
-      coverage: Object.fromEntries(SITES.map((s) => [s, { hours: (hist[s] ?? []).length, observedHours: (hist[s] ?? []).filter(isMeasured).length }])),
+      coverage: Object.fromEntries(SITES.map((s) => [s, { hours: bySite[s].filter(knownSnow).length, observedHours: bySite[s].filter(isMeasured).length }])),
     };
   }
 
