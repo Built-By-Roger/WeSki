@@ -2,7 +2,7 @@ export const CODES = {
   explain: [
     'EX_FRESH_SNOW_FIRM_BASE', 'EX_FRESH_SNOW_WIND_EASES', 'EX_GROOMED_FIRM_FAST', 'EX_SOFTENING_SUN', 'EX_THAW_REFREEZE',
     'EX_FLAT_LIGHT_GUSTS_PM', 'EX_RAIN_AT_BASE', 'EX_SUMMIT_WIND', 'EX_COLD', 'EX_MIXED', 'EX_LOW_VISIBILITY', 'EX_WARM_WET',
-    'EX_WARM_SOFT', 'EX_RAIN_WHOLE_MOUNTAIN', 'EX_RAIN_AT_BASE_DRY',
+    'EX_WARM_SOFT', 'EX_RAIN_WHOLE_MOUNTAIN', 'EX_RAIN_AT_BASE_DRY', 'EX_OLD_SNOW', 'EX_THIN_BASE',
   ],
   note: ['EX_LIFT_HOLD_CONFIRMED', 'NT_OUT_OF_SEASON', 'NT_WEATHER_ALERT', 'NT_VERY_COLD'],
   confReason: [
@@ -14,6 +14,7 @@ export const CODES = {
   factor: [
     'F_FRESH_SNOW', 'F_FIRM_SURFACE', 'F_ICY_REFROZEN', 'F_SOFT_SNOW', 'F_WET_SNOW', 'F_GOOD_VISIBILITY', 'F_FLAT_LIGHT',
     'F_SUMMIT_FOG', 'F_HEAVY_SNOWFALL', 'F_STRONG_GUSTS', 'F_COLD', 'F_RAIN', 'F_COMFORTABLE', 'F_TOO_WARM', 'F_FOG',
+    'F_OLD_SNOW', 'F_THIN_BASE',
   ],
   precip: [
     'precip.none', 'precip.light_snow', 'precip.snow', 'precip.heavy_snow', 'precip.drizzle', 'precip.rain',

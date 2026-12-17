@@ -52,6 +52,21 @@ function seasonOf(lifts, closedToday) {
   return closedToday ? { open: null, close: null, state: 'not_open' } : null;
 }
 
+const cmOf = (v) => (/^\d+(\.\d+)?$/.test(String(v ?? '').trim()) ? +v : null);
+
+/**
+ * The resort's own snow report (Score 2.0, docs/FORECAST_SCORING.md "Snow on the ground"): base and summit depth and new
+ * snow in cm, with the report's local date, or null. "--" and missing values stay null. A base of 0 is kept as reported;
+ * the engine treats it as not given, because a resort with runs open never has 0 cm on them.
+ */
+export function snowReport(report) {
+  const b = report?.BaseArea, top = report?.SummitArea;
+  const date = /^\d{4}-\d\d-\d\d/.test(String(report?.LastUpdate ?? '')) ? localDate(report.LastUpdate) : null;
+  if (!date || !b) return null;
+  const out = { date, baseCm: cmOf(b.BaseCm), summitCm: cmOf(top?.BaseCm), new24hCm: cmOf(b.Last24HoursCm), new48hCm: cmOf(b.Last48HoursCm), new72hCm: cmOf(b.Last72HoursCm), new7dCm: cmOf(b.Last7DaysCm) };
+  return Object.entries(out).some(([k, v]) => k !== 'date' && v != null) ? out : null;
+}
+
 /** A mtnpowder.com resort feed, as the resort's own app reads it, into the status shape the forecast reads. */
 export function normaliseMtnpowder(id, feed, now = Date.now()) {
   const generated = toMs(feed?.LastUpdate);
@@ -82,6 +97,7 @@ export function normaliseMtnpowder(id, feed, now = Date.now()) {
     grooming: trails
       .filter((t) => t.Grooming === 'Yes' && t.StatusEnglish === 'open' && generated - toMs(t.UpdateDate) <= GROOMED_WITHIN_MS && toMs(t.UpdateDate) <= generated)
       .map((t) => ({ trail: t.Name, at: String(t.UpdateDate).slice(0, 16) })),
+    ...(snowReport(feed.SnowReport) ? { snow: snowReport(feed.SnowReport) } : {}),
     assumed: false,
   };
 }

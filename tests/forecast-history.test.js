@@ -190,7 +190,7 @@ describe('detail levels', () => {
 });
 
 describe('version', () => {
-  it('is 1.10.0', () => {
-    expect(SCORING_VERSION).toBe('1.10.0');
+  it('is 2.0.0', () => {
+    expect(SCORING_VERSION).toBe('2.0.0');
   });
 });

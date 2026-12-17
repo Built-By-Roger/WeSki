@@ -1,5 +1,6 @@
 import { COMPONENTS, UPPER_HOLD_CAP, groomSurface, initialSurface, normalizeHour, scoreSite, stepSurface } from './components.js';
 import { hourFactor } from './explain.js';
+import { surfaceShift } from './snowpack.js';
 
 export const MIN_VERTICAL_M = 100;
 
@@ -53,7 +54,7 @@ function historyByKey(block) {
  * hour (MET Norway starts at the current hour) take the history's row for the same label, when there is a valid one
  * (1.9.0): a forecast recorded while the hour was ahead, or a measurement, never an invented value.
  */
-export function siteSeries(block, site, groomedAt = new Set(), past = null, history = null) {
+export function siteSeries(block, site, groomedAt = new Set(), past = null, history = null, packs = new Map()) {
   const h = block?.hourly;
   const bySlot = new Map();
   if (!h?.time) return bySlot;
@@ -68,7 +69,8 @@ export function siteSeries(block, site, groomedAt = new Set(), past = null, hist
     state = state ?? initialSurface(x);
     if (groomedAt.has(time)) state = groomSurface(state);
     state = stepSurface(state, x, hourOf(time));
-    const scored = scoreSite(x, state);
+    const day = packs.get(time.slice(0, 10));
+    const scored = scoreSite(x, state, day ? { day, shift: surfaceShift(day, state) } : null);
     scored.detail.site = site;
     bySlot.set(keys[i], scored);
   });
@@ -99,14 +101,14 @@ export function chooseSites(resort, weather, upper, base) {
 
 const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
-export function scoreHours(resort, weather, groomedAt = new Set(), history = null) {
+export function scoreHours(resort, weather, groomedAt = new Set(), history = null, packs = new Map()) {
   const block = weather.summit?.hourly?.time ? weather.summit : weather.base;
   if (!block?.hourly?.time) return { rows: [], sites: { mode: 'both', reason: null }, history: { hours: 0, observed: 0 } };
   const times = block.hourly.time;
   const keys = occurrenceKeys(times);
   const past = { summit: replayHistory(history?.summit, times[0]), base: replayHistory(history?.base, times[0]) };
-  const upper = siteSeries(weather.summit, 'upper', groomedAt, past.summit, history?.summit);
-  const base = siteSeries(weather.base, 'base', groomedAt, past.base, history?.base);
+  const upper = siteSeries(weather.summit, 'upper', groomedAt, past.summit, history?.summit, packs);
+  const base = siteSeries(weather.base, 'base', groomedAt, past.base, history?.base, packs);
   const sites = chooseSites(resort, weather, upper, base);
   const used = sites.mode === 'single' ? [sites.use === 'base' ? 'base' : 'summit'] : [['summit', upper], ['base', base]].filter(([, s]) => s.size).map(([k]) => k);
   const covered = { hours: used.length ? Math.min(...used.map((k) => past[k].hours)) : 0, observed: Math.max(0, ...used.map((k) => past[k].observed)) };

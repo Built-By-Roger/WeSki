@@ -21,7 +21,7 @@ Rule: a source is **live** when the Worker calls it (`LIVE_SOURCES` in `worker/r
 | Provider | Alterra Mountain Company's snow-report service, the same data its resorts' own apps and sites show |
 | Endpoint | `https://mtnpowder.com/feed?resortId=<n>`, JSON, no key. Sent with User-Agent `weski-build` only |
 | Coverage | 10 of our resorts: Stratton 1, Snowshoe 2, Winter Park 5, Steamboat 6, Deer Valley 49, Mammoth 60, Palisades Tahoe 61, Solitude 65, Sugarbush 70, Crystal Mountain 80 (mapping in `worker/resort-status-feeds.js`). The feed also answers for Blue 3, Tremblant 4, Bear 57 and June 59, which are not in the app yet. Alta 63, Snowbird 64, Jackson Hole 67, Big Sky 68 and Taos 78 return weather only, with no lift or trail data |
-| Fields we use | `LastUpdate` (resort local time with offset), `OperatingStatus`, per lift: `StatusEnglish` (`open`, `delayed`, `open_to_mid_station_only`, `closed`, `closed_for_season`), `Hours` (open and close for each weekday), `UpdateDate`; per trail: `Grooming` (`Yes`, `Nightly`, `No`), `StatusEnglish`, `UpdateDate` |
+| Fields we use | `LastUpdate` (resort local time with offset), `OperatingStatus`, per lift: `StatusEnglish` (`open`, `delayed`, `open_to_mid_station_only`, `closed`, `closed_for_season`), `Hours` (open and close for each weekday), `UpdateDate`; per trail: `Grooming` (`Yes`, `Nightly`, `No`), `StatusEnglish`, `UpdateDate`; the snow report (Score 2.0, issue #564): `SnowReport.LastUpdate`, `BaseArea.BaseCm`, `SummitArea.BaseCm`, `BaseArea.Last24HoursCm`, `Last48HoursCm`, `Last72HoursCm`, `Last7DaysCm` |
 | Fields it does not have | Season open and close dates. A hold reason (wind or otherwise). The time a hold lasts. A real grooming time: `UpdateDate` is when the resort last edited the trail record |
 | Licence and terms | **Unclear.** The site's only terms page (`/terms-of-use`) covers the text-alert sign-up and ends "All Rights Reserved". Nothing is published about the JSON feed, an API, automated access or commercial reuse. `robots.txt` blocks only some summer pages and does not mention `/feed` |
 | Limits | None stated. The server sends `cache-control: max-age=180` |
@@ -35,6 +35,7 @@ How the feed is read (`worker/resort-status.js`):
 - Closure: only when the headline status is Closed and the state is `not_open`, for the feed's local date only. A resort whose headline says Closed while lifts run (Palisades Tahoe on 2026-11-22) is not closed. Closed for season is a season state, never a closure.
 - Lift holds: lifts that are `delayed` (`delayed`) or `open_to_mid_station_only` (`partial`) whose own `UpdateDate` is today (resort local time), dated from that `UpdateDate`. A plain `closed` lift is not a hold, because the feed cannot tell a hold from a lift that is simply not scheduled. The reason is unknown, so a hold is never labelled as wind.
 - Grooming: trails marked `Grooming: Yes` and open, updated within 24 hours before the feed's generation time. The engine counts a report from the 24 hours before the first weather hour as that hour.
+- Snow report (Score 2.0, issue #564): the resort's own base and summit depth and new snow over 24 h, 48 h, 72 h and 7 days, in cm, with the report's local date (`snow` in the status, `snowReport` in `worker/resort-status.js`). `--` stays unknown. The engine uses it for snow age and thin cover only (`docs/FORECAST_SCORING.md`, "Snow on the ground"); it is not shown on screen. It is the resort's number for its runs, snowmaking included, which a station or an analysis cannot see. Resorts tend to report generously, which only makes the thin-cover rule milder. A base of 0 is treated as not given (Tremblant reported 0 cm with 5 runs open on 2026-12-16).
 - Staleness: `LastUpdate` is when the feed was generated, not when the resort last reported. A feed whose newest lift `UpdateDate` is more than 36 hours old is treated as no data (assumed), except when every lift is `closed_for_season`, which is a settled state. A resort whose lifts really do not change for a day and a half therefore falls back to assumed; this has not been seen in the data.
 
 ### OpenStreetMap `opening_hours`
@@ -66,6 +67,7 @@ No free, commercially licensed source of season open and close dates or of lift 
   closures: { 'YYYY-MM-DD': { code, params, source } },
   liftHolds: [{ lift, status: 'delayed' | 'partial', date, at }],
   grooming: [{ trail, at }],
+  snow?: { date, baseCm, summitCm, new24hCm, new48hCm, new72hCm, new7dCm },   // cm or null each; absent when the feed has no report
   assumed: boolean }
 ```
 
