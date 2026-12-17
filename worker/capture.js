@@ -1,7 +1,7 @@
 import { RESORT_RE } from './evidence.js';
 import { SITES, forecastRows, historyAnswer, pendingRows } from './history.js';
 import { measuredFor, overlay } from './obs/index.js';
-import { geosphereModel, meteoswissSecond, modelsFor } from './sources/models.js';
+import { geosphereModel, meteoswissSecond, modelSnowFor, modelsFor } from './sources/models.js';
 import { geosphereNwp } from './sources/geosphere-nwp.js';
 import { snowpackFor } from './sources/snodas.js';
 import { inca } from './obs/inca.js';
@@ -193,10 +193,11 @@ export async function weatherResponse(url, env, ctx, { forecastFn = forecast, ob
   if (id && env.FORECASTHIST) ctx.waitUntil(capture(env, id, url, result, now, observe, resolve));
   const out = { ...result };
   delete out.hours;
-  const [ensemble, models, snowpack] = id ? await Promise.all([hasEnsemble(id) && env.FORECASTHIST ? ensembleFor(env, id, url, now, resolve) : null, secondModels(env, id, url, result, now, resolve), snowpackOf(env, id, url, now, resolve)]) : [null, [], null];
+  const [ensemble, models, snowpack, modelSnow] = id ? await Promise.all([hasEnsemble(id) && env.FORECASTHIST ? ensembleFor(env, id, url, now, resolve) : null, secondModels(env, id, url, result, now, resolve), snowpackOf(env, id, url, now, resolve), modelSnowOf(env, id, url, now, resolve)]) : [null, [], null, null];
   if (ensemble) out.ensemble = ensemble;
   if (models.length) out.models = models;
   out.snowpack = snowpack;
+  out.modelSnow = modelSnow;
   return respond(out, 200, FRESH_CACHE);
 }
 
@@ -231,6 +232,20 @@ async function snowpackOf(env, id, url, now, resolve) {
     return listed && samePlace(listed.place, placeFrom(url)) ? await snowpackFor(env, listed.id, now) : null;
   } catch (e) {
     console.error('snowpack failed', { id, message: e.message });
+    return null;
+  }
+}
+
+/**
+ * GFS's snowfall of the last 14 days (score 2.1.0, issue #582) for a resort on the list asked for its own listed place;
+ * null otherwise or on any failure. It dates the snow age for every mountain; it is never shown as a number.
+ */
+async function modelSnowOf(env, id, url, now, resolve) {
+  try {
+    const listed = await resolve(env, id, now);
+    return listed && samePlace(listed.place, placeFrom(url)) ? await modelSnowFor(env, listed.id, listed.place.tz, now) : null;
+  } catch (e) {
+    console.error('model snow failed', { id, message: e.message });
     return null;
   }
 }

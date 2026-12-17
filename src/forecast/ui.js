@@ -463,7 +463,9 @@ function bestStrip(day) {
 /** Up to three reasons: the day's sentence, then the factors that moved it most. */
 function whyPoints(day) {
   const seen = new Set();
-  const items = [day.explain, ...(day.factors ?? [])].filter((x) => x && CODE_TEXT[x.code]).map((x) => codeText(x)).filter((x) => !seen.has(x) && seen.add(x));
+  // the snow age of a mountain with no snow data of its own is the weather model's estimate (score 2.1.0): say so
+  const est = day.snowpack?.ageSource === 'model' ? ` (${t('weather model estimate')})` : '';
+  const items = [day.explain, ...(day.factors ?? [])].filter((x) => x && CODE_TEXT[x.code]).map((x) => codeText(x) + (/^(EX|F)_OLD_SNOW$/.test(x.code) ? est : '')).filter((x) => !seen.has(x) && seen.add(x));
   return items.length ? `<h3 class="fc-subhead">${t('Why')}</h3><ul class="fc-whylist">${items.slice(0, 3).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
 }
 

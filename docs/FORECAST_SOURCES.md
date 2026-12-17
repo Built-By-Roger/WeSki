@@ -353,7 +353,7 @@ The free plan allows 50 subrequests per Worker call. On a cold cache one `cached
 
 ## Second forecast models (#555)
 
-These are used only to rate confidence (`docs/FORECAST_SCORING.md`, "Second models"). They never change a score or a shown number.
+These are used only to rate confidence (`docs/FORECAST_SCORING.md`, "Second models"). They never change a score or a shown number, with one exception: GFS's past snowfall dates the snow age (below).
 
 | Model | Family | Where | How it reaches the Worker |
 | --- | --- | --- | --- |
@@ -401,6 +401,28 @@ are sent with `independent: false`: they can lower confidence, never raise it.
 - Temperature is corrected from the cell's ground height.
 - Snow or rain is decided as for the NWS.
 - Visibility is left out: GFS reads near 0 m in most snow.
+
+**GFS past snowfall for the snow age (#582, score 2.1.0).** The GFS job also keeps, for every catalog resort, the
+snow that fell at the summit and the base in the first 6 hours of each of the last 56 runs (14 days): the model's own
+record of the past, used by the engine to date the last snowfall (`docs/FORECAST_SCORING.md`, "Snow age for every
+mountain"). It is the same model everywhere, so every mountain is aged the same way.
+- Fields: the 0 to 6 hour precipitation and average snow category, the 2 m temperature and the ground height of each
+  run's 6 hour file (`f006`), four messages per run by byte range, about 2 MB per run. The job fetches them for all 56
+  runs again each time (stateless, about 120 MB more per GFS run; NOAA's AWS archive keeps every run). A run missing
+  from the archive leaves its block unknown.
+- Snow at the site as for the hours above (temperature corrected from the cell's height; snow at 0 °C or colder, rain
+  above 2 °C, the model's snow category between; 1 cm per mm).
+- Stored in the same 64 shards as the run: `snowStart` (the first block's start, UTC), `snowStep` (6) and
+  `snow: { <resort id>: [[summit], [base]] }`, tenths of cm per block, null for a missing run. About 1 MB more per run
+  in all (300 resorts made 0.16 MB of shards with it; not yet run on the whole catalog), so the Worker reads nothing extra: the shard it reads for the second models also carries this.
+- The Worker (`modelSnowFor` in `worker/sources/models.js`) adds `modelSnow` to `/api/weather` for a listed resort asked
+  for its own place: `{ source: 'gfs', label, km, run, days: [{ date, summitCm, baseCm }] }`, the blocks summed by the
+  local date of each block's middle hour, a day null at a site when any of its blocks is unknown. Same age limit as the
+  run (30 hours).
+- Not used: GFS's own snow depth (`SNOD`). Checked against 16 resorts' reports on 2026-12-17, it read 1 to 3 cm at
+  Mammoth and Palisades Tahoe against 91 and 51 cm reported (`docs/FORECAST_SCORING.md`).
+- Licence: public domain (NOAA), already credited on `/legal/credits` (`#wx-models`). Open-Meteo's `past_days` would
+  give the same, but its free tier does not allow a paid app (rejected above).
 
 **ECMWF ENS (deferred): what a small slice would cost.** Open data has the 51-member ensemble at 0.25°. The full members
 for 2 m temperature, precipitation and the two wind components every 6 h to 360 h would be about 51 × 4 × 61 fields at

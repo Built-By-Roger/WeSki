@@ -524,6 +524,8 @@ export default {
   2552: "Innevamento scarso, circa {0} alla base: aspettati poche piste aperte e tratti con poca neve.",
   2553: "Nessuna neve fresca da {0} giorni",
   2554: "Fondo sottile: {0}",
+  2603: "Manto nevoso sottile, circa {0} alla base: aspettati poche piste aperte. Non conta nel punteggio, così le montagne senza misura dell'altezza neve si confrontano in modo equo.",
+  2604: "stima del modello meteo",
   1402: 'Tieni nella mia lista',
   1450: 'Date della stagione sconosciute. Questo punteggio presuppone che gli impianti siano aperti.',
   1451: 'Le date della stagione di alcune montagne sono sconosciute: i loro punteggi presuppongono che gli impianti siano aperti.',

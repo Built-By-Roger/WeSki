@@ -2,7 +2,7 @@
 // from real shards made by tools/models/extract.py (their `_label` names the run).
 import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { readModel, cellHours, modelsFor, shardOf, fnv1a, hourlyOf, meteoswissSecond } from '../worker/sources/models.js';
+import { readModel, cellHours, modelsFor, modelSnowFor, shardOf, fnv1a, hourlyOf, meteoswissSecond } from '../worker/sources/models.js';
 
 const recorded = (model) => JSON.parse(readFileSync(new URL(`./fixtures/forecast/models/${model}-six-resorts.json`, import.meta.url), 'utf8')).body;
 const H = 3600e3;
@@ -113,5 +113,27 @@ describe('which models a resort gets', () => {
     const none = () => ({ summit: { hours: [{ filled: true }] }, base: { hours: [{ filled: true }] }, issued: null });
     expect(meteoswissSecond({}, grid, labels, none)).toBeNull();
     expect(meteoswissSecond(null, grid, labels, none)).toBeNull();
+  });
+});
+
+describe('model snowfall (score 2.1.0)', () => {
+  it('sums the 6-hour blocks by the local date of their middle hour; a missing block leaves that date unknown', async () => {
+    const { run, shards } = recorded('gfs');
+    const n = shardOf('stowe');
+    const sh = { ...shards[n], snowStart: '2026-12-15T00:00Z', snowStep: 6, snow: { stowe: [[0, 10, 20, 30, 40, 0, 0, 0], [0, 0, null, 0, 5, 5, 0, 0]] } };
+    const files = new Map([['forecast/models/gfs/latest.json', JSON.stringify({ run })], [`forecast/models/gfs/${run.replace(/[-:TZ]/g, '')}/${n}.json.gz`, JSON.stringify(sh)]]);
+    const read = async (_env, key) => files.get(key) ?? null;
+    const out = await modelSnowFor({}, 'stowe', 'America/New_York', runMsOf(run) + 6 * H, read);
+    // blocks centred 03, 09, 15, 21 UTC: 03 UTC is the evening before in New York
+    expect(out).toMatchObject({ source: 'gfs', km: 25, run });
+    expect(out.days).toEqual([
+      { date: '2026-12-14', summitCm: 0, baseCm: 0 },
+      { date: '2026-12-15', summitCm: 10, baseCm: null },
+      { date: '2026-12-16', summitCm: 0, baseCm: 0.5 },
+    ]);
+    expect(await modelSnowFor({}, 'not-a-resort', 'UTC', runMsOf(run) + 6 * H, read)).toBeNull();
+    // a shard made before 2.1 has no snow
+    files.set(`forecast/models/gfs/${run.replace(/[-:TZ]/g, '')}/${n}.json.gz`, JSON.stringify(shards[n]));
+    expect(await modelSnowFor({}, 'stowe', 'UTC', runMsOf(run) + 6 * H, read)).toBeNull();
   });
 });

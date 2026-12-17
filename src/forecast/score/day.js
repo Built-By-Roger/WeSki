@@ -1,3 +1,4 @@
+import { THIN_NOTE_CM } from './snowpack.js';
 import { SNOW_HISTORY_MIN_HOURS, dayConfidence, dayDrivers, dayExplanation, veryColdNote, windowConfidence } from './explain.js';
 
 export const DAY_WEIGHTS = { mean: 0.6, window: 0.4 };
@@ -76,6 +77,8 @@ export function scoreDay({ date, rows, window, single, closure, daysAhead, ageHo
   for (const event of alertEventsOn(alerts, date)) notes.push({ code: 'NT_WEATHER_ALERT', params: [event] });
   const cold = veryColdNote([...skiRowsOf(rows, from, to).values()]);
   if (cold) notes.push(cold);
+  // 2.1.0: a thin base known from the resort, a station or an analysis is a fact beside the day, never a score change
+  if (snowpack?.depthSource && snowpack.depthCm != null && snowpack.depthCm <= THIN_NOTE_CM) notes.push({ code: 'NT_THIN_BASE', params: [Math.round(snowpack.depthCm)] });
   const detail = detailLevel(daysAhead);
   const base = { date, uncertainty: null, range: null, detail, skiHours: { from, to, assumed, expected }, daysAhead, liftHolds: holds, notes };
   if (snowpack) base.snowpack = { ...snowpack };
