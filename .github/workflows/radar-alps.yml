@@ -5,7 +5,7 @@
 # about 10 of GeoSphere's 240 calls an hour for each copy) and deletes what is older than 3 hours.
 #
 # Where it uploads: the test site's copy (preview/radar/alps/) always; the live copy (radar/alps/) only when the owner
-# sets the repository variable RADAR_ALPS to "live" (Settings > Secrets and variables > Actions > Variables). Needs
+# sets the repository variable RADAR_GRIDS to "live" (one switch for both radar jobs, #559) (Settings > Secrets and variables > Actions > Variables). Needs
 # CLOUDFLARE_API_TOKEN (production environment, so only main can run it) and CLOUDFLARE_ACCOUNT_ID.
 name: Radar Alps
 
@@ -41,7 +41,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          TARGET: ${{ vars.RADAR_ALPS }}
+          TARGET: ${{ vars.RADAR_GRIDS }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "::error::Add CLOUDFLARE_API_TOKEN under Settings > Environments > production, and CLOUDFLARE_ACCOUNT_ID under Settings > Secrets and variables > Actions"

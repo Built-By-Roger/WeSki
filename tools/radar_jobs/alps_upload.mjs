@@ -2,7 +2,7 @@
 //
 //   node tools/radar_jobs/alps_upload.mjs <folder> --preview   the test site's copy: preview/radar/alps/...
 //   node tools/radar_jobs/alps_upload.mjs <folder> --live      the live copy: radar/alps/... (the scheduled job on main only,
-//                                                         when the owner has set RADAR_ALPS=live; never by hand without
+//                                                         when the owner has set RADAR_GRIDS=live; never by hand without
 //                                                         the owner's approval)
 //   node tools/radar_jobs/alps_upload.mjs have <file> --preview|--live   saves the index R2 holds now to <file> ({} when none)
 //
