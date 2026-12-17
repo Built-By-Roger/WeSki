@@ -3,7 +3,7 @@
 // fixtures of tests/fixtures/forecast/obs/ (each says where and when it was recorded in `_label`).
 import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { combine, overlay, plan, measuredFor, meteredIo, OBS_ADAPTERS, COST_PER_URL, HISTORY_BUDGET } from '../worker/obs/index.js';
+import { combine, overlay, plan, measuredFor, meteredIo, depthChoices, midHeight, OBS_ADAPTERS, COST_PER_URL, HISTORY_BUDGET } from '../worker/obs/index.js';
 import { RESORT_STATIONS, STATIONS } from '../worker/obs-stations.js';
 import { ORDER } from '../worker/obs/list.js';
 
@@ -138,6 +138,24 @@ describe('asking the sources', () => {
     vi.restoreAllMocks();
     expect(real.depth).toMatchObject({ station: 'Thaynes Canyon', alt: 2822 });
     expect(real.depth.alt).toBeGreaterThanOrEqual(PARK_CITY.place.base);
+  });
+
+  it('prefers a depth station at or above mid-mountain: Verbier asks Combatzeline (IMIS, 2,203 m) before Montagnier (839 m)', async () => {
+    const verbier = { id: '4-vallees-verbier-la-tzoumaz-nendaz-veys', place: { lat: 46.0801, lon: 7.31846, top: 3299, base: 820, blat: 46.07852, blon: 7.21454, tz: 'Europe/Zurich' } };
+    expect(midHeight(verbier.place)).toBe(2060);
+    const order = depthChoices(verbier, {}).map((p) => [p.adapter.id, p.station.name, p.station.alt]);
+    expect(order[0]).toEqual(['imis', 'Combatzeline', 2203]);
+    expect(order[1]).toEqual(['smn', 'Montagnier, Bagnes', 839]); // above the 820 m base: the fallback
+    expect(order.some(([, , alt]) => alt < verbier.place.base)).toBe(false); // Sion (482 m) never
+    // what Combatzeline measured is shown as measured: the station's own number, name and height
+    const depthOf = (cm) => ({ json: async (url) => (url.includes('/station/NEN3/') ? [{ measure_date: new Date(NOW - H).toISOString(), HS: cm }] : (() => { throw new Error('none'); })()), text: async () => { throw new Error('none'); }, env: {} });
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const got = await measuredFor({}, verbier, NOW, { io: depthOf(84) });
+    expect(got.depth).toMatchObject({ cm: 84, source: 'imis', station: 'Combatzeline', alt: 2203 });
+    // Combatzeline silent: Montagnier is asked next (its answer here is none, so no depth at all, never a guess)
+    const none = await measuredFor({}, verbier, NOW, { io: depthOf(null) });
+    vi.restoreAllMocks();
+    expect(none.depth).toBeNull();
   });
 
   it('an analysis (SNOWGRID) is still allowed for depth, whatever its height', () => {
