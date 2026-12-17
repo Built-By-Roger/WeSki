@@ -40,3 +40,24 @@ names and levels), otherwise its trail map.
 Tests: `npx vitest run tests/resorts tests/connections tests/cards` passed (4 files, 57 tests) with the maps worked on pulled and rated.
 
 Ready to upload (rated and applied, local copies in public/data, not pushed to R2): numajiri, 2in1-shirakaba-2-in-1, muikamachi-hakkaisan, kashimayari-snow, aizu-kogen-takahata, sugadairakogen-pine-beak, prince-hotels-and-resorts-karuizawa, fujimi-panorama, norn-minakami, snow-park-oze-tokura, miyagi-zao-shichikashuku, edelweiss, minami-furano, katashina-kogen, shiga-kogen-terakoya, ani-mt-moriyoshi.
+
+## Second pass from the resorts' own websites (2026-12-17, branch `claude/ratings-japan-finish`)
+
+The held mountains with named runs were tried again from each resort's own website (typed course lists).
+
+| Mountain | Source | Result |
+| --- | --- | --- |
+| osorakan-snow-park | resort course page (osorakan.co.jp/winter/course/, level per course under each lift) | 2 harder (ブナ坂第1コース, ヒエ畑第1コース green to red: listed for beginners and intermediates, harder taken); 12 others agree; 連絡道 not on the list |
+| shiga-kogen-kumanoyu | Shiga Kogen lift association course data (the navigator on shigakogen-ski.or.jp: 16 courses with level, and the association's own drawn course lines) | 2 harder (the red piece of 第2Aコース to black, by name; 第2馬の背コース red to black: it follows the association's line of the black 熊の湯馬の背コース, median 24 m apart); 第3林間コース not paired, stays red |
+| kawaba-kawaba-suki-ba | resort course table (kawaba.co.jp/snow/gelande/, 12 courses A to L) | no change in ratings; our Latin names paired by hand with the Japanese ones (高手 Takate, 白鳥 Shiratori, 無名峰 Mumeihou, 西峰 Nishimine) |
+| hirugano-kogen | resort course table (hiruganokogen.com/about/, 7 courses) | no change in ratings; バンク・ウェーブ has no level; 1 unnamed segment hidden |
+| hida-nagareha | resort course page (hida-nagareha.com/ski-area/) | 2 harder (ジャイアントコース red to black: listed intermediate to advanced, up to 35 degrees; 第1ゲレンデ green to red: listed beginner to intermediate; harder taken both times); 山頂ゲレンデ (listed beginner to advanced for the whole area) keeps the map's ratings |
+
+Still held after this pass:
+- yamaboku-wild-snow-park: the resort's course page (yamaboku.co.jp/course/) gives a level for only 3 of its 19 courses, and its course map draws four line colours with no legend.
+- shirakaba-kogen-kokusai: our map still has none of the resort's named courses.
+- The 16 mountains with no named run on our map: unchanged.
+
+Waiting for the owner's approval to go live (on the preview, R2 `preview/data/<id>/`, not pushed live): osorakan-snow-park, shiga-kogen-kumanoyu, kawaba-kawaba-suki-ba, hirugano-kogen, hida-nagareha.
+
+Tests: `npx vitest run tests/resorts.test.js tests/connections.test.js tests/cards.test.js` passed with these maps on disk.
