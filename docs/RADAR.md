@@ -146,6 +146,54 @@ query that fetches it; the old `/api/radar` without `src` still answers as befor
   through `/api/radar/tile?src=dem`, shaded on the phone, light from the north-west. The server only
   relays tiles whose middle lies in the Canada, Alaska or Japan areas; a tile it refuses or cannot get is drawn empty.
 
+## Fresher US forecast pictures (2026-12-17, issue #559)
+
+The Mesonet draws a run about two hours after it starts. NOAA publishes the same run's 15-minute simulated radar on its
+open data bucket on AWS 70 to 90 minutes after the start (checked 2026-12-17: the 03Z run's `wrfsubhf12` at 04:25, `f15`
+about 04:26, `f18` at 04:27; the 02Z run's `f12` at 03:11). A scheduled job now takes it from there, so the card's
+forecast is usually 30 to 60 minutes fresher. The Mesonet stays as the fallback.
+
+- **Source:** `noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.<day>/conus/hrrr.t<HH>z.wrfsubhf<FF>.grib2`, files 01 to 15, field
+  `REFD` at `1000 m above ground` (the same "simulated radar" the Mesonet draws), four pictures per file. Only those
+  messages are downloaded (byte ranges from each file's `.idx`): about 200 KB a picture, 12 MB a run. Licence: NOAA data
+  on the Open Data Dissemination program "are open to the public and can be used as desired" (`registry.opendata.aws/noaa-hrrr-pds`);
+  credited on the credits page with the Mesonet.
+- **The job** (`.github/workflows/radar-grids.yml`, every 10 minutes, from `main` only): `tools/radar_jobs/grids.py`
+  finds the newest run whose file 15 is published, skips it when R2 already has it, else decodes the 60 pictures
+  (minutes 15 to 900) with ecCodes and draws them on one Web Mercator grid of the lower 48 plus a 130 km margin
+  (`HRRR_GRID`: 1740 x 1020 cells of 4 km, about 2.6 to 3.6 km on the ground, the model's own 3 km), nearest cell, from
+  the model's own Lambert grid keys (checked against ecCodes' own coordinates). One byte a cell: 0 below 5 dBZ, else
+  the index in the Mesonet's N0Q colour table. Each picture is cut in bands of 64 rows, each band gzipped on its own:
+  `run.bin` (about 4.4 MB a run) and `manifest.json` (times and byte offsets). 10 seconds on the cloud machine.
+- **Storage** (`tools/radar_jobs/upload.mjs`): R2 `preview/radar/grids/hrrr/<run>.bin|.json` and `latest.json` (the test
+  site) always; `radar/grids/hrrr/...` (the live site) only when the owner sets the repository variable
+  `RADAR_GRIDS` to `live`. `latest.json` is written last; runs older than 6 hours are deleted (the newest two always
+  stay), so each copy holds about 7 runs, about 30 MB.
+- **The Worker** (`worker/radar_grids.js`): `/api/radar?src=us` reads `latest.json` (kept a minute in memory) and offers
+  its pictures (`l=h&g=hrrr&run=<YYYYMMDDHHMM>&k=<picture>`) when its run is newer than the Mesonet's and it holds all
+  48 quarter hours of the card; when the Mesonet has nothing, whatever it holds. Otherwise the Mesonet as before. One
+  run per answer. `/api/radar/img?src=us&lat=&lon=&l=h&...` reads the one or two bands the mountain's square needs
+  (one ranged R2 read; the run's index is kept in memory for an hour), cuts the same 260 px square as every other
+  picture and sends a palette PNG in the N0Q colours, so the phone reads it with `dbzOfForecast` exactly as the
+  Mesonet's (the phone needed no change). Each picture is kept in Cloudflare's cache for an hour. About 3 to 4 ms of
+  CPU a picture (measured in Node). The test site reads `preview/radar/grids/` (`tools/preview/worker.js`).
+- **Where the two differ:** in one comparison (2026-12-17, near Seattle, the same run and minute) the Mesonet's
+  picture sat about 10 km north of ours. Ours follows the model's own grid definition; the Mesonet reprojects
+  through its own pictures. So snow can move by a few kilometres on the card when it switches source.
+- **Cost against Cloudflare's free tier** (per copy; the live copy doubles the job's numbers):
+  - storage about 30 MB of 10 GB;
+  - Class A (writes and listings): 4 a new run, about 100 a day, about 3,000 a month, of 1 million;
+  - Class B (reads) by the job: one `latest.json` check every 10 minutes, about 4,300 a month;
+  - Class B by the Worker: one read per picture not yet in that Cloudflare location's cache, so 48 for the first card
+    of a mountain in an hour there, then nothing for everyone else; plus `latest.json` about once a minute per running
+    Worker instance. 2,000 such first opens a day would be about 3 million a month, of 10 million (then $0.36 a
+    million). Until then the Mesonet's same pictures cost no R2 read but an outside request each.
+- **Files:** `worker/radar_grids.js` (pictures from the grids), `tools/radar_jobs/grids.py` and `upload.mjs` (the job),
+  `.github/workflows/radar-grids.yml`, `tests/radar-grids.test.js`. Another grid source (a nowcast elsewhere, say) adds a
+  function to `SOURCES` in `grids.py` and an entry to `GRIDS` in `radar_grids.js`.
+- **Not tried:** the scheduled job on GitHub (it can only run from `main`; it was run by hand from the cloud session
+  for the test site), and the card on a real phone.
+
 ## The Alps and neighbouring Europe (2026-12-02, issue #286)
 
 All 21 European mountains in the index get the card (France 10, Austria 6, Switzerland 3, Italy 2). One source, the

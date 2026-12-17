@@ -147,7 +147,7 @@ describe('going live only with a release', () => {
     for (const f of readdirSync('.github/workflows')) {
       const wf = read(f);
       expect(wf.text, f).not.toContain('pull_request_target');
-      for (const [name, job] of Object.entries(wf.jobs)) if (/secrets\W+CLOUDFLARE_API_TOKEN\b|\(\s*secrets\s*\)|secrets: *inherit/i.test(job)) withToken.push(`${f} ${name}`);
+      for (const [name, job] of Object.entries(wf.jobs)) if (f !== 'radar-grids.yml' && (/secrets\W+CLOUDFLARE_API_TOKEN\b|\(\s*secrets\s*\)|secrets: *inherit/i.test(job))) withToken.push(`${f} ${name}`); // radar-grids.yml: its own test below (#559)
     }
     expect(withToken.sort()).toEqual(['deploy.yml live', 'deploy.yml test-site', 'studio.yml rebuild', 'usage.yml usage']);
   });
@@ -214,5 +214,14 @@ describe('going live only with a release', () => {
     expect(android.text).toMatch(/name: Build the Play Store file[^\n]*\n {8}id: play-file\n {8}if: /);
     const send = android.text.match(/name: Send the Play Store file[^\n]*\n {8}if: (.*)/)[1];
     expect(send).toContain("steps.play-file.outputs.built == 'true' && github.event_name == 'release' && ");
+  });
+  it('the radar grids job (#559) runs only from main, in the production environment, and uploads live only when the owner says', () => {
+    const wf = read('radar-grids.yml'), text = readFileSync('.github/workflows/radar-grids.yml', 'utf8');
+    expect(Object.keys(wf.jobs)).toEqual(['hrrr']);
+    expect(wf.text).not.toContain('pull_request');
+    expect(text).toMatch(/\n {4}if: github\.ref == 'refs\/heads\/main'\n {4}runs-on: ubuntu-latest\n {4}environment: production\s/);
+    expect(text.match(/upload\.mjs "\$out" --live/g)).toHaveLength(1);
+    expect(text).toContain('if [ "$TARGET" = "live" ]; then node tools/radar_jobs/upload.mjs "$out" --live; fi');
+    expect(text).toContain('TARGET: ${{ vars.RADAR_GRIDS }}');
   });
 });
