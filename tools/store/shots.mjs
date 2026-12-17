@@ -135,6 +135,9 @@ async function view(page, [tx, ty], dist, [ax, ay], pitch) {
     m.camGo = null; c.target.copy(t); m.cam3.position.set(t.x + (dx / L) * r, t.y + h, t.z + (dz / L) * r); c.update(); m.needsRender = true;
   }, [tx, ty, dist, ax, ay, pitch]);
 }
+/** The middle of some people's positions, as [x, y] map metres: scenes aim the camera there, so a rebuilt map (whose
+ *  map metres can move) still has everyone in the picture. */
+const middle = (...ps) => [ps.reduce((n, p) => n + p.x, 0) / ps.length, ps.reduce((n, p) => n + p.y, 0) / ps.length];
 /** Tap the map where a map point shows on screen. */
 async function tapMap(page, x, y, lift = 3) {
   const [sx, sy] = await page.evaluate(([x, y, lift]) => {
@@ -191,7 +194,8 @@ const SCENE_RUN = {
     await gpsOn(c, plan.you.pos(0));
     const fr = await crew(c, ['maya', 'sam', 'jo']);
     await play(c, fr, plan, T);
-    await view(c.page, [2990, 3620], dev.startsWith('tablet') ? 760 : 650, [250, -450], 14);
+    const crewAt = middle(plan.you.pos(T), plan.maya.pos(T + 2), plan.sam.pos(T + 2));
+    await view(c.page, crewAt, dev.startsWith('tablet') ? 760 : 650, [250, -450], 14);
     await play(c, fr, { ...plan, you: { ...plan.you, pos: () => plan.you.pos(T) } }, 4);
     await take(c, 'crew'); await done(c, fr);
   },
@@ -232,14 +236,18 @@ const SCENE_RUN = {
     await c.page.waitForTimeout(4000);
     await c.page.click('[data-act="close-sheet"]').catch(() => {});
     await play(c, fr, plan, 8);
-    await view(c.page, [3125, 3880], dev.startsWith('tablet') ? 1050 : 900, [-300, 600], 30);
+    await view(c.page, middle(plan.you.pos(0), plan.maya.pos(0)), dev.startsWith('tablet') ? 1050 : 900, [-300, 600], 30);
     await play(c, fr, plan, 4);
     await take(c, 'friend'); await done(c, fr);
   },
   // 4. The start screen: the globe and "Find your mountain".
   async mountains(dev) {
     const c = await phone(dev, 'mountains', '/');
-    await c.page.waitForTimeout(14000);
+    await c.page.waitForTimeout(8000);
+    // "Near me" at Stowe, the day's mountain: the list opens on Stowe and its Vermont neighbours (A to Z it starts
+    // with names such as "3-5 Pigadia", which tell a store visitor nothing)
+    await c.page.click('[data-act="near-me"]');
+    await c.page.waitForTimeout(6000);
     await take(c, 'mountains'); await done(c);
   },
   // 5. The end of the day: a day of laps tracked by the app (fed in at real speeds on the fake clock), then saved.
@@ -266,9 +274,11 @@ const SCENE_RUN = {
   // 6. All of Stowe in 3D, you on it, a run's card open.
   async map(dev) {
     const c = await phone(dev, 'map', '/?skip=stowe'); await mapReady(c.page);
-    await gpsOn(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));
-    const [mx, my, md, max, may, mp] = (process.env.MAPVIEW || '1500,2750,3300,1000,-350,32').split(',').map(Number);
-    const whole = () => view(c.page, [mx, my], dev.startsWith('tablet') ? md * 1.15 : md, [max, may], mp);
+    const you = route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0);
+    await gpsOn(c, you);
+    // MAPVIEW: the point looked at, in metres from you (so a rebuilt map keeps the same view), distance, direction, pitch
+    const [mx, my, md, max, may, mp] = (process.env.MAPVIEW || '285,-640,3300,1000,-350,32').split(',').map(Number);
+    const whole = () => view(c.page, [you.x + mx, you.y + my], dev.startsWith('tablet') ? md * 1.15 : md, [max, may], mp);
     await whole();
     await c.page.waitForTimeout(8000);
     await fixed(c, route('trail', 'Gondolier', { from: 300, speed: 0 }).pos(0));

@@ -237,7 +237,10 @@ const SCENE_RUN = {
     await gpsOn(c, plan.you.pos(-WARM));
     const fr = await crew(c, ['maya', 'sam', 'jo']);
     await play(c, fr, plan, WARM);
-    const a = [2990, 3590, 880, 160, 19], b = [2995, 3615, 740, 138, 16];
+    // aimed at the middle of the crew halfway through the scene (not fixed map metres, which move when the map is rebuilt)
+    const half = (SCENES.crew.frames + EXTRA) / FPS / 2, ps = [plan.you, plan.maya, plan.sam].map((q) => q.pos(half));
+    const cx = ps.reduce((n, p) => n + p.x, 0) / ps.length, cy = ps.reduce((n, p) => n + p.y, 0) / ps.length;
+    const a = [cx, cy - 25, 880, 160, 19], b = [cx + 5, cy, 740, 138, 16];
     await view(c.page, camAt(a));
     await record(c, fr, plan, async (f) => view(c.page, camAt(mix(a, b, ease(f / (SCENES.crew.frames + EXTRA))))));
     await done(c, fr);
