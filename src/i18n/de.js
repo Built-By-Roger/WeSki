@@ -810,6 +810,7 @@ export default {
   1772: 'Südwesten',
   1773: 'Westen',
   1774: 'Nordwesten',
+  2481: "Die ersten 3 Stunden sind eine Radar-Kurzfristvorhersage, danach die Modellvorhersage.",
   1775: 'Radar · nächste {0} Stunden',
   1776: 'Radar abspielen',
   1777: 'Die Vorhersagebilder stammen aus einem Wettermodell: Zeiten und Orte sind ungefähr.',

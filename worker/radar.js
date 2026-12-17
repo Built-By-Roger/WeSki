@@ -30,6 +30,7 @@
 import { mfKey, piafPlan, piafUrl, readTiff, piafPixels, png, MF } from './radar_mf.js';
 import { box, inMosaic, inAlaska, inCanada, inJapan, inEurope, frameTimes, futureFrames, liveTimes, SIZE, SOURCES, FUTURE_MAX_MIN, FUTURE_STEP_MIN, FUTURE_HOURS } from '../src/radar.js';
 import { hrrrFuture, gridResponse, gridsEnv } from './radar_grids.js'; // #559: HRRR grids from NOAA's open data, made by a scheduled job
+import { withAlps, alpsImageResponse, isAlpsInner } from './radar_alps.js';
 
 const NOAA = 'https://opengeo.ncep.noaa.gov/geoserver';
 const MRMS = {
@@ -353,6 +354,12 @@ export async function radarResponse(url, { count, allow, env } = {}) {
   try {
     const q = Object.fromEntries(url.searchParams);
     gridsEnv(arguments[1]?.env ?? null); // #559: the bucket the HRRR grids are read from ({ env } beside count and allow)
+    // the Swiss and Austrian mountains' own radar from R2 (#561, worker/radar_alps.js): GET /api/radar?src=eu also answers
+    // `alps`; GET /api/radar/img?src=eu&l=a&k=ms|gs&t=&r= is one of its pictures (MeteoSwiss's radar, Austria's nowcast)
+    const alpsEnv = arguments[1]?.env;   // the Worker's bindings (R2), from the options
+    if (/^(eu|fr)$/.test(q.src || '') && url.pathname === '/api/radar' && !isAlpsInner(url)) return await withAlps(url, alpsEnv, (u) => radarResponse(u, arguments[1]));
+    if (/^(eu|fr)$/.test(q.src || '') && url.pathname === '/api/radar/img' && q.l === 'a') return await alpsImageResponse(q, alpsEnv, allow);
+
     if (url.pathname === '/api/radar') {
       if (q.src) {
         if (!Object.hasOwn(SOURCES, q.src)) return json({ error: 'No radar for that place' }, 400);

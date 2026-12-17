@@ -810,6 +810,7 @@ export default {
   1772: 'sud-ovest',
   1773: 'ovest',
   1774: 'nord-ovest',
+  2481: "Le prime 3 ore sono una previsione a brevissimo termine dal radar, poi la previsione del modello.",
   1775: 'Radar · prossime {0} ore',
   1776: 'Riproduci il radar',
   1777: 'Le immagini di previsione provengono da un modello meteo: orari e luoghi sono approssimativi.',

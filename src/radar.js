@@ -289,9 +289,12 @@ export const dbzOfCaRain = steps(CA_COLOURS, [0.1, 1, 2, 4, 8, 12, 16, 24, 32, 5
 export const dbzOfCaSnow = steps(CA_COLOURS, [0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 7.5, 10, 20], dbzOfSnow);
 // its HRDPS weather model's precipitation rate, style PRECIPPRTMMH (mm of water an hour)
 export const dbzOfCaModel = steps(['00007f', '0000e8', '007efe', '19fde5', '99fe65', 'fee500', 'fe6500', 'e70000', '7f0000'], [0.01, 0.05, 0.1, 0.5, 1, 5, 10, 20, 50], dbzOfRain, 30);
+// The Swiss and Austrian mountains' own pictures (#561, src/radar_alps.js) are read first: a pure red of 5 to 127 is their
+// dBZ. The German radar's and ICON-EU's colours have no such pixel (their pure reds are 160 and 254).
+const alpsFirst = (read) => (r, g, b) => (g === 0 && b === 0 && r >= 5 && r <= 127 ? r : read(r, g, b));
 // the German weather service's radar composite (RV: mm/h, its default style) and its ICON-EU model's hourly precipitation (LAWA scale, mm in the hour)
-export const dbzOfDe = steps(['33ffff', '1acc9a', '019934', '4db31b', '99cc01', 'cce601', 'ffff01', 'ffc401', 'ff8901', 'ff4501', 'fe0000', 'e5004c', 'cc0098', '6600cb', '0000fe'], [0.1, 0.2, 0.4, 1, 2, 3, 5, 7.5, 10, 15, 30, 45, 75, 100, 150], dbzOfRain);
-export const dbzOfEuModel = steps(['c0c0c0', 'fefec0', 'fefe5b', 'cff200', 'a0d625', '36c969', '00d7d7', '00a6dd', '0000fe', '9730c2', 'd926c7', 'fe0000', 'a00000', '606060'], [0.1, 2, 5, 10, 15, 20, 25, 30, 40, 60, 80, 100, 130, 160], dbzOfRain);
+export const dbzOfDe = alpsFirst(steps(['33ffff', '1acc9a', '019934', '4db31b', '99cc01', 'cce601', 'ffff01', 'ffc401', 'ff8901', 'ff4501', 'fe0000', 'e5004c', 'cc0098', '6600cb', '0000fe'], [0.1, 0.2, 0.4, 1, 2, 3, 5, 7.5, 10, 15, 30, 45, 75, 100, 150], dbzOfRain));
+export const dbzOfEuModel = alpsFirst(steps(['c0c0c0', 'fefec0', 'fefe5b', 'cff200', 'a0d625', '36c969', '00d7d7', '00a6dd', '0000fe', '9730c2', 'd926c7', 'fe0000', 'a00000', '606060'], [0.1, 2, 5, 10, 15, 20, 25, 30, 40, 60, 80, 100, 130, 160], dbzOfRain));
 // the Japan Meteorological Agency's radar and rain forecast tiles (mm/h)
 export const dbzOfJp = steps(['f2f2ff', 'a0d2ff', '218cff', '0041ff', 'faf500', 'ff9900', 'ff2800', 'b40068'], [0.3, 1, 5, 10, 20, 30, 50, 80], dbzOfRain);
 

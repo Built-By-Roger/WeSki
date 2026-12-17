@@ -1317,6 +1317,7 @@ export default {
   1772: 'southwest',
   1773: 'west',
   1774: 'northwest',
+  2481: "The first 3 hours are a radar nowcast, then the model forecast.",
   1775: 'Radar · next {0} hours',
   1776: 'Play the radar',
   1777: 'Forecast pictures come from a weather model: timing and places are approximate.',

@@ -810,6 +810,7 @@ export default {
   1772: 'zuidwesten',
   1773: 'westen',
   1774: 'noordwesten',
+  2481: "De eerste 3 uur zijn een radar-nowcast, daarna de modelverwachting.",
   1775: 'Radar · komende {0} uur',
   1776: 'Radar afspelen',
   1777: 'De verwachtingsbeelden komen uit een weermodel: tijden en plaatsen zijn bij benadering.',
