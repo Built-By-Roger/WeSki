@@ -1,4 +1,5 @@
 import { t, getLang } from '../i18n.js';
+import { prefs } from '../store.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -24,6 +25,8 @@ export const CODE_TEXT = {
   EX_WARM_SOFT: 'Warm weather softens the snow.',
   EX_RAIN_AT_BASE_DRY: 'Rain is likely at the base; drier higher up.',
   EX_RAIN_WHOLE_MOUNTAIN: 'Rain is likely across the whole mountain.',
+  EX_OLD_SNOW: 'No new snow in the last {0} days, so the snow is firmer and skied off.',
+  EX_THIN_BASE: 'Thin snow cover, about {0} at the base: expect limited terrain and thin spots.',
   EX_LIFT_HOLD_CONFIRMED: 'The resort has confirmed {0} lift hold(s) for this day.',
   NT_OUT_OF_SEASON: 'This day is outside the resort’s published season.',
   NT_WEATHER_ALERT: 'Weather alert: {0}.',
@@ -33,6 +36,8 @@ export const CODE_TEXT = {
   CR_STALE: 'This forecast is {0} hours old, so conditions may have changed.',
   CR_HISTORY_COVERED: 'Recent snow history is measured and complete.',
   CR_NO_OBSERVATIONS: 'Recent snow history comes from the weather model, not measurements, so confidence stays at Medium.',
+  CR_MODELS_AGREE: 'Independent weather models agree on this day, so the coarse grid matters less ({0} compared).',
+  CR_MODELS_DISAGREE: 'Weather models disagree on this day: scores differ by up to {0} points across {1} models.',
   CR_COARSE_GRID: 'The weather model is coarse here (about {0} km), so mountain detail is rough.',
   CR_ELEVATION_MISMATCH: 'The weather model’s ground height is about {0} m from the resort, so temperatures may be off.',
   CR_FAR_AHEAD: 'This day is {0} days away, so details can still change.',
@@ -60,6 +65,8 @@ export const CODE_TEXT = {
   F_COMFORTABLE: 'Comfortable temperature',
   F_TOO_WARM: 'Too warm',
   F_FOG: 'Fog',
+  F_OLD_SNOW: 'No new snow in {0} days',
+  F_THIN_BASE: 'Thin base: {0}',
   'precip.none': 'No precipitation',
   'precip.light_snow': 'Light snow',
   'precip.snow': 'Snow',
@@ -80,6 +87,9 @@ export const CODE_TEXT = {
 };
 
 const HOUR_PARAM = new Set(['EX_FRESH_SNOW_WIND_EASES', 'EX_SOFTENING_SUN']);
+// Score 2.0's thin-base codes carry the base depth in cm: shown in the viewer's units (the app's `units` setting)
+const DEPTH_PARAM = new Set(['EX_THIN_BASE', 'F_THIN_BASE']);
+export const fmtDepthCm = (cm, imperial = prefs.get('units', 'imperial') === 'imperial') => (imperial ? `${Math.round(cm / 2.54)} in` : `${Math.round(cm)} cm`);
 
 export function fmtHour(hour) {
   return new Date(2000, 0, 2, hour % 24).toLocaleTimeString(locale(), { hour: 'numeric' });
@@ -90,7 +100,7 @@ export const fmtHourRange = (from, to) => `${fmtHour(from)}–${fmtHour(to)}`;
 export function codeText(item, fallback = 'No explanation is available for this day.') {
   const en = item && CODE_TEXT[item.code];
   if (!en) return t(fallback);
-  const params = (item.params ?? []).map((p) => (HOUR_PARAM.has(item.code) ? fmtHour(p) : typeof p === 'number' ? Math.round(p) : (p ?? '')));
+  const params = (item.params ?? []).map((p) => (HOUR_PARAM.has(item.code) ? fmtHour(p) : DEPTH_PARAM.has(item.code) && typeof p === 'number' ? fmtDepthCm(p) : typeof p === 'number' ? Math.round(p) : (p ?? '')));
   return t(en, ...params);
 }
 

@@ -1,0 +1,74 @@
+# Fresher US forecast radar (issue #559): NOAA's HRRR "simulated radar" taken straight from NOAA's open data on AWS
+# (noaa-hrrr-bdp-pds, the 15-minute wrfsubhf files) as soon as a run's first 15 hours are published, about 70 to 90
+# minutes after the run starts; the Iowa Mesonet's pictures of the same run come about two hours after it. Only the one
+# field is downloaded (byte ranges from the .idx files, about 12 MB a run), drawn on one grid of the lower 48 (about
+# 4.4 MB a run) and put in R2 for the Worker (worker/radar_grids.js, docs/RADAR.md "Fresher US forecast pictures").
+# R2 keeps about six hours of runs. A run already in R2 is not fetched again, so most of these runs stop after a few
+# small requests.
+#
+# Where it uploads: the test site's copy (preview/radar/grids/) always; the live copy (radar/grids/) only when the owner
+# sets the repository variable RADAR_GRIDS to "live" (Settings > Secrets and variables > Actions > Variables). Needs
+# CLOUDFLARE_API_TOKEN (production environment, so only main can run it) and CLOUDFLARE_ACCOUNT_ID.
+name: Radar grids
+
+on:
+  schedule:
+    - cron: '4-59/10 * * * *' # every 10 minutes: a new HRRR run is ready about 70 to 90 minutes after each full hour
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: radar-grids
+  cancel-in-progress: false
+
+jobs:
+  hrrr:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production   # its secrets are only given to runs on main and on v* tags (#324)
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            tools/radar_jobs
+            public/data/r2.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Is there a newer run?
+        id: run
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN under Settings > Environments > production, and CLOUDFLARE_ACCOUNT_ID under Settings > Secrets and variables > Actions"
+            exit 1
+          fi
+          python -m pip install --quiet numpy==2.5.5
+          run=$(python -I tools/radar_jobs/grids.py --source hrrr --out "$RUNNER_TEMP/hrrr" --runonly)
+          have=$(node tools/radar_jobs/upload.mjs latest hrrr --preview)
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          if [ "$run" = "$have" ]; then echo "hrrr $run is already uploaded"; else echo "new=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Cut the run to the lower 48 and upload it
+        if: steps.run.outputs.new == '1'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TARGET: ${{ vars.RADAR_GRIDS }}
+          RUN: ${{ steps.run.outputs.run }}
+        run: |
+          python -m pip install --quiet eccodes==2.50.1 eccodeslib==2.50.2.38 numpy==2.5.5
+          out="$RUNNER_TEMP/hrrr"
+          python -I tools/radar_jobs/grids.py --source hrrr --out "$out" --run "$RUN"
+          node tools/radar_jobs/upload.mjs "$out" --preview
+          if [ "$TARGET" = "live" ]; then node tools/radar_jobs/upload.mjs "$out" --live; fi
+          rm -rf "$out"
+          echo "hrrr run $RUN uploaded$([ "$TARGET" = "live" ] && echo ' (test site and live)' || echo ' (test site)')" >> "$GITHUB_STEP_SUMMARY"

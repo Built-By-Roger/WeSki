@@ -1,7 +1,9 @@
 import { ASSUMED_HOURS, daysBetween, scoreDay } from './day.js';
 import { scoreHours } from './hour.js';
+import { applyModels } from './models.js';
 import { SCORING_VERSION } from './version.js';
 import { addRanges, mergeEnsemble, firstDateOf } from './ensemble.js';
+import { snowpackByDate } from './snowpack.js';
 
 export { SCORING_VERSION } from './version.js';
 export { roundHalfUp, ASSUMED_HOURS, DAY_WEIGHTS, WINDOW_HOURS, MIN_HOURS_WITH_DATA, detailLevel, DETAIL_MAX_DAYS_AHEAD } from './day.js';
@@ -41,10 +43,21 @@ function sourceInputs(resort, weather, opts) {
   };
 }
 
+/** The dates of a weather answer's hours, in order. */
+const datesOf = (weather) => [...new Set((weather?.summit?.hourly?.time ?? weather?.base?.hourly?.time ?? []).map((t) => t.slice(0, 10)))];
+
+/** Score 2.0's snow on the ground per date (snowpack.js): empty, so every score is 1.10.0's, without a measured depth or an analysis. */
+function snowpackOf(weather, opts, today) {
+  const snowpack = opts.snowpack ?? weather?.snowpack ?? null;
+  const snowDepth = opts.snowDepth ?? opts.history?.snowDepth ?? null;
+  return snowpackByDate({ weather, history: opts.history, snowpack, snowDepth, resortSnow: opts.resortSnow, today, dates: datesOf(weather) });
+}
+
 function scoreCore(resort, weather, opts) {
   const window = opts.hours ? { from: opts.hours.from, to: opts.hours.to, assumed: !!opts.hours.assumed } : { ...ASSUMED_HOURS, assumed: true };
   const groomedAt = groomedHours(opts.grooming, weather);
-  const { rows, sites, history } = scoreHours(resort, weather ?? {}, groomedAt, opts.history);
+  const packs = snowpackOf(weather, opts, opts.today ?? datesOf(weather)[0]);
+  const { rows, sites, history } = scoreHours(resort, weather ?? {}, groomedAt, opts.history, packs);
   const dates = [...new Set(rows.map((r) => r.date))];
   const today = opts.today ?? dates[0];
   const closures = opts.closures ?? {};
@@ -62,9 +75,12 @@ function scoreCore(resort, weather, opts) {
       alerts: opts.alerts ?? weather?.alerts ?? [],
       groomed: rows.some((r) => r.date === date && groomedAt.has(r.time)),
       history,
+      snowpack: packs.get(date) ?? null,
       ...source,
     }));
   const inputs = { ...source, historyHours: history.hours, observedHours: history.observed };
+  const day0 = packs.get(today);
+  if (day0) inputs.snowpack = { age: day0.age, ageExact: day0.ageExact, depthCm: day0.depthCm, depthSource: day0.depthSource };
   return { version: SCORING_VERSION, resortId: resort.id, siteMode: sites.mode, siteReason: sites.reason, ageHours: source.ageHours, hours: window, inputs, days };
 }
 
@@ -75,7 +91,9 @@ function scoreCore(resort, weather, opts) {
 export function scoreForecast(resort, weather, opts = {}) {
   const today = opts.today ?? firstDateOf(weather);
   const merged = weather?.ensemble ? mergeEnsemble(weather, today) : null;
-  if (!merged) return scoreCore(resort, weather, opts);
-  const out = scoreCore(resort, merged.weather, opts);
-  return addRanges(out, weather, today, (w) => scoreCore(resort, w, opts));
+  const out = merged ? addRanges(scoreCore(resort, merged.weather, opts), weather, today, (w) => scoreCore(resort, w, opts)) : scoreCore(resort, weather, opts);
+  if (!weather?.models?.length) return out;
+  // Each second model is scored with the same options; its days only move confidence (docs/FORECAST_SCORING.md, "Second models").
+  const modelOpts = { ...opts, today, resolutionKm: undefined, elevationMismatchM: undefined };
+  return applyModels(out, weather.models, (w) => scoreCore(resort, w, modelOpts));
 }

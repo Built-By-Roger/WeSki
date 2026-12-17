@@ -4,6 +4,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
+vi.mock('../worker/static/manifest.js', () => ({ FILES: {} }));   // the same file once a build has written it
 vi.mock('../worker/apple.js', async (orig) => ({
   ...(await orig()),
   verifyAppleJws: vi.fn(async (jws) => SIGNED[jws] || null),

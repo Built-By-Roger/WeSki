@@ -4,7 +4,8 @@
 //   data/<id>/<file>, so every mountain opens and the ones rebuilt for the branch show the new data.
 // - Sign-in, groups and purchases run the branch's own server code (worker/) with the preview's own stores, Paddle's
 //   test account and email to testers only: tools/preview/testsite.js (#426).
-// - Other GET /api/* (weather, forecast, resort status) is passed to the live site, without the visitor's sign-in; other
+// - GET /api/weather and /api/history/<id> run this branch's code with no stores and the test site's model files (#555).
+// - Other GET /api/* (forecast, resort status) is passed to the live site, without the visitor's sign-in; other
 //   changes (map help, reports, the Map Studio) answer with an empty reply.
 // - Pages and files carry the live site's security headers, with the full content policy enforced (docs/SECURITY_HEADERS.md).
 import { FILES } from './.build/manifest.js';
@@ -12,6 +13,7 @@ import { radarResponse } from '../../worker/radar.js';
 import live, { GroupRoom as LiveGroupRoom, Accounts as LiveAccounts, ResortLog as LiveResortLog } from '../../worker/index.js';
 import { ownRoute, refuseSignIn, storeEnv, testEnv, testHeaders } from './testsite.js';
 import { sessionFromCookie } from '../../worker/accounts.js';
+import { weatherEnv, weatherRoute } from './testsite.js'; // #555
 
 export class GroupRoom extends LiveGroupRoom { constructor(ctx, env) { super(ctx, storeEnv(env)); } }
 export class Accounts extends LiveAccounts { constructor(ctx, env) { super(ctx, storeEnv(env)); } }
@@ -31,7 +33,7 @@ const allowed = { fetch: () => new Response(null, { status: 204 }) };
 async function answer(req, env, ctx) {
   const url = new URL(req.url);
   // the radar is served here, so a branch that changes it can be tried before the live site has it
-  if (req.method === 'GET' && /^\/api\/radar(\/img|\/tile)?$/.test(url.pathname)) return radarResponse(url);
+  if (req.method === 'GET' && /^\/api\/radar(\/img|\/tile)?$/.test(url.pathname)) return radarResponse(url, { env });
   // Owner's choice (2026-12-13): someone not signed in on the preview counts as a tester with a pass, so the paid
   // features can be tried at once; "Simulate free tier" (Appearance & advanced) shows the free app. "Sign out" on the
   // pass screen ends that on the phone, and then a tester's email signs in with the preview's own accounts and Paddle's
@@ -50,6 +52,7 @@ async function answer(req, env, ctx) {
     }
     return res;
   }
+  if (weatherRoute(req.method, url.pathname)) return live.fetch(req, weatherEnv(env), ctx);
   if (url.pathname.startsWith('/api/')) {
     if (req.method === 'GET') {
       const r = await fetch(LIVE + url.pathname + url.search, { headers: { 'user-agent': 'skiwithme-preview' } });

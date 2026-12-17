@@ -14,8 +14,14 @@
 // requests; a point-first file whole), then finds the rows of the Swiss resorts' points with a search on the sorted
 // file instead of reading every line. When all twelve parameters of a run are in, the next
 // call cuts them into one small record per resort, which `/api/weather` attaches as `ensemble`.
+//
+// The record also keeps the central values (t, p, w, g) of every hour from the run's first hour to the end of the file
+// (`central`, about 3.5 KB per resort as tenths in two Int16Arrays), which `meteoswissModel` turns into a second model
+// for days 0 to 5 in the forecast-adapter hour shape (issue #555). For those four parameters the whole file is read: the
+// temperature file is hour-first, so it is fetched from its first byte (about 20 MB more per run than the day-6 slice);
+// the other three are point-first and were read whole already.
 import { MS_POINTS, MS_RESORTS } from './meteoswiss-points.js';
-import { LAPSE, hourLabel } from './weather-util.js';
+import { LAPSE, hourLabel, windChill } from './weather-util.js';
 
 export const MS_BASE = 'https://data.geo.admin.ch/ch.meteoschweiz.ogd-local-forecasting';
 const UA = { 'user-agent': 'weski-build' };
@@ -27,6 +33,8 @@ export const MS_FIELDS = {
   fu3010h1: 'g', fu3q10h1: 'g10', fu3q90h1: 'g90',
 };
 export const MS_PARAMS = Object.keys(MS_FIELDS);
+/** The central parameters kept from the run's first hour, in the order of a `central` array. */
+export const MS_CENTRAL = ['tre200h0', 'rre150h0', 'fu3010h0', 'fu3010h1'];
 
 const HOUR = 3600e3;
 const FIRST_DAY = 6; // the first local day (counted from the run's date) the series starts on
@@ -36,6 +44,10 @@ const REFRESH_MS = 12 * HOUR; // start a new run once the stored one is this old
 const ABANDON_MS = 3 * HOUR; // a run still incomplete after this long is replaced by a newer one
 export const MAX_AGE_MS = 18 * HOUR; // a stored run older than this is not served
 const MISSING = -32768;
+// The files start before the run's own hour (the 2026-12-17 03:00 run: temperature from the Date 2026-12-16 21:00, the
+// others from 22:00), so the central series starts 7 hours before the run (the hour the 21:00 value covers).
+const CENTRAL_LEAD_HOURS = 7;
+const CHUNK_HOURS = 96; // the hours before day 6 are stored in pieces of this many hours (each under 128 KB)
 const ZONE = 'Europe/Zurich';
 
 // ---------- times
@@ -307,7 +319,7 @@ export function unpack({ n, v }, count) {
 const round1 = (x) => (x == null ? null : Math.round(x * 10) / 10);
 
 /** One record per resort out of the twelve parameter arrays: its summit and base series, temperatures corrected for height. */
-export function resortRecords(params, run, ms0, n, points = MS_POINTS, resorts = MS_RESORTS) {
+export function resortRecords(params, run, ms0, n, points = MS_POINTS, resorts = MS_RESORTS, central = null) {
   // hours at the end that no point has (beyond the file) are dropped
   let last = -1;
   for (const vals of Object.values(params)) for (const row of vals) for (let h = n - 1; h > last; h--) if (row[h] != null) { last = h; break; }
@@ -325,8 +337,23 @@ export function resortRecords(params, run, ms0, n, points = MS_POINTS, resorts =
       return s;
     };
     out[id] = { run, ms0, n: len, summit: site(si, dzs), base: site(bi, dzb) };
+    if (central) out[id].central = centralOf(central, params, si, bi, dzs, dzb);
   }
   return out;
+}
+
+/**
+ * The central t, p, w, g of a resort from the run's first hour: the stored hours before day 6 followed by the day-6
+ * series, trailing hours with no value dropped. `{ ms0, n, summit, base }`, each site an Int16Array of tenths laid out
+ * as n temperatures (°C, corrected for height), then n precipitation sums (mm), n mean winds and n gust peaks (km/h).
+ */
+function centralOf({ c0, nc, lead }, params, si, bi, dzs, dzb) {
+  const series = (i) => MS_CENTRAL.map((p) => [...(lead[p]?.[i] ?? new Array(nc).fill(null)), ...(params[p]?.[i] ?? [])]);
+  const sum = series(si), bas = series(bi);
+  let len = 0;
+  for (const rows of [sum, bas]) for (const row of rows) for (let h = row.length - 1; h >= len; h--) if (row[h] != null) { len = h + 1; break; }
+  const packSite = (rows, dz) => pack(rows.map((row, k) => row.slice(0, len).map((x) => (x == null || k ? x : round1(x - LAPSE * dz))).concat(new Array(Math.max(0, len - row.length)).fill(null)))).v;
+  return { ms0: c0, n: len, summit: packSite(sum, dzs), base: packSite(bas, dzb) };
 }
 
 // ---------- the scheduled job, run inside a Durable Object (`storage` is its key-value storage)
@@ -354,7 +381,8 @@ export async function ensembleStep(storage, fetchFn, now = Date.now(), { points 
     const newer = run != null && !(state && run <= state.run);
     if (newer) {
       const ms0 = zurichMidnight(run, FIRST_DAY);
-      state = { run, ms0, n: MAX_HOURS, done: {}, startedAt: now, complete: false };
+      const c0 = run - CENTRAL_LEAD_HOURS * HOUR;
+      state = { run, ms0, n: MAX_HOURS, c0, nc: (ms0 - c0) / HOUR, done: {}, startedAt: now, complete: false };
       await storage.put('ms:state', state);
     } else if (!state || state.complete) {
       return { action: 'none', reason: run == null ? 'no run published' : 'no newer run' };
@@ -364,10 +392,17 @@ export async function ensembleStep(storage, fetchFn, now = Date.now(), { points 
   if (state.complete) return { action: 'none', reason: 'up to date' };
   const param = MS_PARAMS.find((p) => !state.done[p]);
   if (param) {
-    const bytes = await fetchFrom(fetchFn, fileUrl(state.run, param), stampOf(state.ms0));
-    const { values, found } = extract(bytes, points, state.ms0, state.n);
+    const central = MS_CENTRAL.includes(param) && state.c0 != null; // a state from before issue #555 has no c0
+    const bytes = await fetchFrom(fetchFn, fileUrl(state.run, param), stampOf(central ? state.c0 : state.ms0));
+    const lead = central ? state.nc : 0;
+    const { values: all, found } = extract(bytes, points, central ? state.c0 : state.ms0, lead + state.n);
     if (!found) throw new Error(`MeteoSwiss ${param}: no rows for our points`);
-    await storage.put(`ms:p:${param}`, { run: state.run, ...pack(values) });
+    const values = lead ? all.map((row) => row.slice(lead)) : all;
+    const puts = { [`ms:p:${param}`]: { run: state.run, ...pack(values) } };
+    for (let i = 0; i * CHUNK_HOURS < lead; i++) {
+      puts[`ms:c:${param}:${i}`] = { run: state.run, ...pack(all.map((row) => row.slice(i * CHUNK_HOURS, Math.min(lead, (i + 1) * CHUNK_HOURS)))) };
+    }
+    await storage.put(puts);
     state = { ...state, done: { ...state.done, [param]: true } };
     await storage.put('ms:state', state);
     return { action: 'param', param, found, run: state.run };
@@ -381,7 +416,23 @@ export async function ensembleStep(storage, fetchFn, now = Date.now(), { points 
     }
     params[p] = unpack(stored, points.length);
   }
-  const records = resortRecords(params, state.run, state.ms0, state.n, points, resorts);
+  let central = null;
+  if (state.c0 != null) {
+    const lead = {};
+    for (const p of MS_CENTRAL) {
+      lead[p] = points.map(() => []);
+      for (let i = 0; i * CHUNK_HOURS < state.nc; i++) {
+        const stored = await storage.get(`ms:c:${p}:${i}`);
+        if (!stored || stored.run !== state.run) {
+          await storage.put('ms:state', { ...state, done: { ...state.done, [p]: false } });
+          return { action: 'redo', param: p };
+        }
+        unpack(stored, points.length).forEach((row, k) => lead[p][k].push(...row));
+      }
+    }
+    central = { c0: state.c0, nc: state.nc, lead };
+  }
+  const records = resortRecords(params, state.run, state.ms0, state.n, points, resorts, central);
   const entries = Object.entries(records).map(([id, r]) => [`ms:r:${id}`, r]);
   for (let i = 0; i < entries.length; i += 128) await storage.put(Object.fromEntries(entries.slice(i, i + 128)));
   await storage.put('ms:latest', { run: state.run, ms0: state.ms0, at: now });
@@ -416,3 +467,49 @@ export function ensembleForResponse(r, tz) {
 }
 
 export const hasEnsemble = (id) => Object.hasOwn(MS_RESORTS, id);
+
+// ---------- the central forecast as a second model for days 0 to 5 (issue #555)
+const SNOW_BELOW_C = 0; // as the engine's ensemble hours (src/forecast/score/ensemble.js, docs/FORECAST_SCORING.md "Ranges")
+const SLEET_BELOW_C = 1.5;
+
+function weatherCode(snow, rain, sleet) {
+  if (sleet) return 68;
+  if (snow > 0.05) return snow >= 1.5 ? 75 : snow >= 0.3 ? 73 : 71;
+  if (rain > 0.1) return rain >= 2.5 ? 63 : 61;
+  return 2; // no cloud amount in the data
+}
+
+const unknownHour = () => ({
+  t: null, feels: null, wind: null, gust: null, dir: null, cloud: null, pop: null, snow: null, rain: null, vis: null, frz: null, acc: 1, filled: true, code: null,
+});
+
+/**
+ * The stored record's central forecast in the hour shape of the forecast adapters (worker/sources/met.js), for the
+ * hours of `grid` (UTC hour starts). An hour is used only when temperature, precipitation and wind are all there; any
+ * other hour (before the run's first hour, after the file's end, or missing) is every field null with `filled: true`.
+ * Snow (cm) equals the precipitation (mm) at 0 °C or colder, half of it between 0 and 1.5 °C when more than 0.1 mm falls
+ * (sleet, code 68), none above (rain); wind and gust in m/s, gust never below the wind; feels-like from the wind chill.
+ * MeteoSwiss gives no direction, cloud, probability, visibility or freezing level here, so those are null. `tz` is not
+ * needed (the grid is in UTC) and is taken for the same call shape as the other models.
+ */
+export function meteoswissModel(record, tz, grid) {
+  const c = record?.central;
+  const site = (v) => grid.map((ms) => {
+    const i = c ? (ms - c.ms0) / HOUR : -1;
+    if (!c || !v || !Number.isInteger(i) || i < 0 || i >= c.n) return unknownHour();
+    const at = (k) => { const x = v[k * c.n + i]; return x === MISSING || x == null ? null : x / 10; };
+    const t = at(0), mm = at(1), wKmh = at(2), gKmh = at(3);
+    if (t == null || mm == null || wKmh == null) return unknownHour();
+    const wind = Math.round(wKmh * KMH * 10) / 10;
+    const gust = Math.max(gKmh == null ? wind : Math.round(gKmh * KMH * 10) / 10, wind);
+    const p = Math.max(0, mm);
+    const sleet = p > 0.1 && t > SNOW_BELOW_C && t < SLEET_BELOW_C;
+    const snow = Math.round((t <= SNOW_BELOW_C ? p : sleet ? p / 2 : 0) * 100) / 100;
+    const rain = Math.round((p - snow) * 100) / 100;
+    return {
+      t, feels: Math.round(windChill(t, wind) * 10) / 10, wind, gust, dir: null, cloud: null, pop: null,
+      snow, rain, vis: null, frz: null, acc: 1, filled: false, code: weatherCode(snow, rain, sleet),
+    };
+  });
+  return { summit: { hours: site(c?.summit) }, base: { hours: site(c?.base) }, issued: record?.run ?? null };
+}

@@ -13,9 +13,11 @@ info = plistlib.loads(plist.read_bytes())
 info.update({
     "NSLocationWhenInUseUsageDescription": "Show your position on the ski map, and record your runs and lift lines when you start tracking.",
     "NSLocationAlwaysAndWhenInUseUsageDescription": "Keep recording runs and updating your group during an active ski session while your screen is locked.",
+    # motion sensors (#552, ios-beta/PhoneSensorsPlugin.swift): the barometric altimeter and motion activity
+    "NSMotionUsageDescription": "Use the barometer and your motion (standing, walking, driving) for steadier vertical, quicker lift and run detection, and to leave walking and driving out of your ski stats. It stays on your phone.",
     "UIBackgroundModes": ["location"],
     "ITSAppUsesNonExemptEncryption": False,
-    "CFBundleShortVersionString": "1.2.0",
+    "CFBundleShortVersionString": "1.2.1",
     "CFBundleVersion": str(int(os.environ.get("GITHUB_RUN_NUMBER", "1")) * 10 + int(os.environ.get("GITHUB_RUN_ATTEMPT", "1"))),
     "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
     # iPads also stay upright (the template allows all four ways); full screen, as iPads only allow a fixed
@@ -57,6 +59,43 @@ def add_privacy_manifest(project, app_dir, manifest="PrivacyInfo.xcprivacy"):
 
 
 add_privacy_manifest("ios/App/App.xcodeproj/project.pbxproj", app)
+
+# Phone sensors (#552): our own small plugin (ios-beta/PhoneSensorsPlugin.swift) for the barometer, motion activity, the
+# heading and the battery. The file is added to the app target's sources, after the template's CapacitorView.swift, and
+# its class name to capacitor.config.json's packageClassList (written by `cap add ios` above), where Capacitor looks for
+# the plugins it registers at start. The web view controller stays the template's, or the status bar step's.
+def add_swift_source(project, app_dir, source="PhoneSensorsPlugin.swift"):
+    name = Path(source).name
+    shutil.copyfile(source, Path(app_dir) / name)
+    text = Path(project).read_text()
+    if name in text:
+        return
+    file_id, build_id = "5A1F00000000000000000003", "5A1F00000000000000000004"
+    edits = [
+        (r"(\n(\t+)\w+ /\* CapacitorView\.swift in Sources \*/ = \{isa = PBXBuildFile;[^\n]*)",
+         r"\g<1>\n\g<2>" + build_id + " /* " + name + " in Sources */ = {isa = PBXBuildFile; fileRef = " + file_id + " /* " + name + " */; };"),
+        (r"(\n(\t+)\w+ /\* CapacitorView\.swift \*/ = \{isa = PBXFileReference;[^\n]*)",
+         r"\g<1>\n\g<2>" + file_id + " /* " + name + " */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = " + name + '; sourceTree = "<group>"; };'),
+        (r"(\n(\t+)\w+ /\* CapacitorView\.swift \*/,)", r"\g<1>\n\g<2>" + file_id + " /* " + name + " */,"),
+        (r"(\n(\t+)\w+ /\* CapacitorView\.swift in Sources \*/,)", r"\g<1>\n\g<2>" + build_id + " /* " + name + " in Sources */,"),
+    ]
+    for pattern, replacement in edits:
+        text, n = re.subn(pattern, replacement, text, count=1)
+        if n != 1:
+            raise SystemExit("Review the phone sensors step: the Xcode project no longer matches " + pattern)
+    Path(project).write_text(text)
+
+
+def register_plugin(config, name="PhoneSensorsPlugin"):
+    data = json.loads(Path(config).read_text())
+    plugins = data.setdefault("packageClassList", [])
+    if name not in plugins:
+        plugins.append(name)
+        Path(config).write_text(json.dumps(data, indent="\t") + "\n")
+
+
+add_swift_source("ios/App/App.xcodeproj/project.pbxproj", app)
+register_plugin(app / "capacitor.config.json")
 
 # Age signals (Texas SB 2420; src/agesignal.js): Apple's Declared Age Range needs this entitlement. The signing step in
 # .github/workflows/ios-beta.yml uses the file only when the provisioning profile carries the capability (Apple

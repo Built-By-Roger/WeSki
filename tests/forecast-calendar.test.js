@@ -310,10 +310,13 @@ describe('scoring a watched mountain', () => {
     expect(ageText(50)).toBe('Updated 2 d ago');
   });
 
-  it('maps scores to the five labels and keeps the 40 boundary in Fair', () => {
-    expect(['Epic', 'Great', 'Good', 'Fair', 'Poor']).toEqual([84.5, 69.5, 54.5, 39.5, 0].map((s, i) => bandOf(s + (i < 4 ? 0.01 : 0)).label));
-    expect(bandOf(39.49).label).toBe('Poor');
-    expect(bandOf(39.5).label).toBe('Fair');
+  it('maps scores to the five labels (Epic 90+, Great 80, Good 65, Fair 50) and keeps the 50 boundary in Fair', () => {
+    expect(['Epic', 'Great', 'Good', 'Fair', 'Poor']).toEqual([89.5, 79.5, 64.5, 49.5, 0].map((s, i) => bandOf(s + (i < 4 ? 0.01 : 0)).label));
+    expect(bandOf(49.49).label).toBe('Poor');
+    expect(bandOf(49.5).label).toBe('Fair');
+    expect(bandOf(89.49)).toEqual({ shown: 89, band: 4, label: 'Great' });
+    expect(bandOf(90).band).toBe(5);
+    expect([79, 64].map((s) => bandOf(s).label)).toEqual(['Good', 'Fair']);
     expect(bandOf(100).shown).toBe(100);
   });
 

@@ -22,6 +22,8 @@
   // TEST_EMAILS (who may sign in), RESEND_API_KEY, PADDLE_WEBHOOK_SECRET and PADDLE_API_KEY of the test account.
   // The token and price ids below are the test account's; they are not secret.
   "vars": {
+    "RADAR_ALPS_PREFIX": "preview/radar/alps",
+    "RADAR_GRIDS_PREFIX": "preview/radar/grids", // the test site's copy of the radar grids (#559, docs/RADAR.md)
     "MAIL_FROM": "SkiWithMe test site <signin@builtbyroger.app>",
     "PADDLE_ENV": "sandbox",
     "PADDLE_CLIENT_TOKEN": "test_03c17e15405c60d04760a656641",

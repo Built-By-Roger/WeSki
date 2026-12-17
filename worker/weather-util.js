@@ -10,21 +10,81 @@ export const inCanada = (lat, lon) => lat > 41.5 && lat < 84 && lon > -141 && lo
 export const inNordics = (lat, lon) => lat > 54 && lat < 72 && lon > 3 && lon < 32;
 export const inNorway = (lat, lon) => lat > 57.5 && lat < 72 && lon > 4 && lon < 31.5;
 
-/** Fetch JSON through Cloudflare's cache for ttl seconds (the upstream's own expiry when it is longer, unless `exactTtl`). */
-export async function cachedJson(url, ttl, headers = {}, { timeoutMs = FETCH_TIMEOUT_MS, exactTtl = false } = {}) {
+const NOT_FOUND = '{"_notFound":true}';
+
+/**
+ * Answers this Worker fetched in the last SHARE_MS, by address. One weather call asks the same address more than once
+ * (the NWS point of a site: by the forecast, then by the history capture), and every ask on a cold cache costs three
+ * subrequests (cache.match, fetch, cache.put) of the free plan's 50. Within SHARE_MS the same address is asked once and
+ * its text shared; each caller parses its own copy. Failures are not kept. Only in a Worker (where `caches` exists).
+ * Keyed by the address alone, like the Cache API itself, so the extra headers of a caller do not split it.
+ */
+const SHARE_MS = 60e3;
+const shared = new Map();
+function share(key, load) {
+  if (typeof caches === 'undefined') return load(); // not in a Worker (tests, the offline tools): nothing to save
+  const now = Date.now();
+  const hit = shared.get(key);
+  if (hit && now - hit.at < SHARE_MS) return hit.text;
+  if (shared.size > 200) for (const [k, v] of shared) if (now - v.at >= SHARE_MS) shared.delete(k);
+  const text = load();
+  shared.set(key, { at: now, text });
+  text.catch(() => { if (shared.get(key)?.text === text) shared.delete(key); });
+  return text;
+}
+/** For tests: forget what was shared. */
+export const forgetShared = () => shared.clear();
+
+/**
+ * Fetch JSON through Cloudflare's cache for ttl seconds (the upstream's own expiry when it is longer, unless `exactTtl`).
+ * With `notFoundTtl` a 404 is kept that long too, so a place a source does not cover is not asked again on every request.
+ */
+export async function cachedJson(url, ttl, headers = {}, opts = {}) {
+  const body = await share(`json ${url}`, () => cachedJsonText(url, ttl, headers, opts));
+  if (body === NOT_FOUND) throw new Error('weather source 404');
+  return JSON.parse(body);
+}
+
+async function cachedJsonText(url, ttl, headers, { timeoutMs = FETCH_TIMEOUT_MS, exactTtl = false, notFoundTtl = 0 } = {}) {
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   const key = new Request(url);
   const hit = cache && (await cache.match(key));
-  if (hit) return hit.json();
+  if (hit) {
+    return hit.text();
+  }
   count('out:weather');
   const res = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/geo+json, application/json', ...headers }, signal: AbortSignal.timeout(timeoutMs) });
+  if (res.status === 404 && notFoundTtl > 0 && cache) {
+    await cache.put(key, new Response(NOT_FOUND, { headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${notFoundTtl}` } }));
+  }
   if (!res.ok) throw new Error(`weather source ${res.status}`);
   const body = await res.text();
-  const data = JSON.parse(body); // a malformed answer throws here, before it is cached (issue #221)
+  JSON.parse(body); // a malformed answer throws here, before it is cached (issue #221)
   const exp = Date.parse(res.headers.get('expires') || '') || 0;
   const age = exactTtl ? ttl : Math.max(ttl, Math.round((exp - Date.now()) / 1000));
   if (cache) await cache.put(key, new Response(body, { headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${age}` } }));
-  return data;
+  return body;
+}
+
+/**
+ * Fetch text (CSV, plain text) through Cloudflare's cache for ttl seconds, like cachedJson. A failure throws; nothing
+ * that failed is cached. Used by the measured-history adapters (worker/obs/) whose sources answer in CSV.
+ */
+export function cachedText(url, ttl, headers = {}, opts = {}) {
+  return share(`text ${url}`, () => cachedTextRaw(url, ttl, headers, opts));
+}
+
+async function cachedTextRaw(url, ttl, headers, { timeoutMs = FETCH_TIMEOUT_MS } = {}) {
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const key = new Request(url);
+  const hit = cache && (await cache.match(key));
+  if (hit) return hit.text();
+  count('out:weather');
+  const res = await fetch(url, { headers: { 'user-agent': UA, ...headers }, signal: AbortSignal.timeout(timeoutMs) });
+  if (!res.ok) throw new Error(`weather source ${res.status}`);
+  const body = await res.text();
+  if (cache) await cache.put(key, new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': `public, max-age=${ttl}` } }));
+  return body;
 }
 
 // ---------- local time helpers
@@ -43,7 +103,11 @@ export function hourGrid(tz, now = Date.now()) {
   for (let i = 0; i < 30 && localParts(t - 3600e3, tz).date === today; i++) t -= 3600e3;
   return Array.from({ length: HOURS }, (_, i) => t + i * 3600e3);
 }
-export const hourLabel = (ms, tz) => { const p = localParts(ms, tz); return `${p.date}T${String(p.hour).padStart(2, '0')}:00`; };
+/**
+ * Local label of the hour that holds `ms`. Hours start on the UTC hour, so in a half-hour time zone (Tehran, Kolkata,
+ * St John's) the label carries the real local minutes ("08:30"), never a whole hour that is 30 minutes off (issue #551).
+ */
+export const hourLabel = (ms, tz) => { const p = localParts(Math.floor(ms / 3600e3) * 3600e3, tz); return `${p.date}T${String(p.hour).padStart(2, '0')}:${p.min}`; };
 
 /** Sunrise and sunset (NOAA's simple formula, about a minute's accuracy) as local "YYYY-MM-DDTHH:MM". */
 export function sunTimes(dateStr, lat, lon, tz) {

@@ -22,6 +22,11 @@ export async function loadResortStatus(resort, fetchImpl = globalThis.fetch) {
 const validHours = (h) => h && Number.isInteger(h.from) && Number.isInteger(h.to) && h.from >= 0 && h.to <= 24 && h.to - h.from >= 1;
 const validHold = (h) => h && typeof h.lift === 'string' && typeof h.status === 'string' && typeof h.date === 'string';
 const validGrooming = (g) => g && typeof g.at === 'string' && LOCAL_TIME.test(g.at);
+const SNOW_FIELDS = ['baseCm', 'summitCm', 'new24hCm', 'new48hCm', 'new72hCm', 'new7dCm'];
+/** The resort's own snow report (Score 2.0), every field a number of cm or null, or undefined when malformed. */
+const validSnow = (r) => (r && typeof r.date === 'string' && /^\d{4}-\d\d-\d\d$/.test(r.date)
+  ? { date: r.date, ...Object.fromEntries(SNOW_FIELDS.map((k) => [k, Number.isFinite(r[k]) && r[k] >= 0 ? r[k] : null])) }
+  : undefined);
 
 /** The options `scoreForecast` takes, dropping anything malformed. A missing `hours` leaves the engine's labelled assumed window in place. */
 export function statusToScoreOpts(status) {
@@ -32,5 +37,6 @@ export function statusToScoreOpts(status) {
     liftHolds: Array.isArray(s.liftHolds) ? s.liftHolds.filter(validHold) : [],
     season: s.season && typeof s.season === 'object' ? s.season : undefined,
     grooming: Array.isArray(s.grooming) ? s.grooming.filter(validGrooming) : [],
+    resortSnow: validSnow(s.snow),
   };
 }

@@ -30,7 +30,7 @@ const mapCode = () => (mapCodeP ||= import('./map.js'));
 import { Locator } from './location.js';
 import { mergeAge } from './agesignal.js';
 import { scheme, cls, runColor, runSym, runCss, runName, levelName, classesUsed } from './rating.js';
-import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMatches, panelCount, sortPlaces, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
+import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMatches, panelCount, sortPlaces, START_FILTERS, cleanStartFilters, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
 import PASSES from './passes.json';
 import { radarCard, paintRadar, toggleRadar } from './radarview.js';
 import { GroupClient, createGroup } from './group.js';
@@ -55,6 +55,12 @@ import { debounce, pageRows, LIST_FIRST, LIST_STEP } from './listpage.js';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from './emergency.js';
 import { FEEDBACK_TAGS, FEEDBACK_LABELS, FEEDBACK_MAX_AGE_DAYS, feedbackAsked, answerFeedback, flushFeedback } from './feedback.js';
 import { createErrorNotes, appKind } from './errornotes.js';
+import { RidePose, POSE, sharedSpeed } from './ridepose.js';
+import { HeightFusion } from './height.js';
+import { ActivityGate, activityFor, nearSkiing } from './activity.js';
+import { BatteryWatch, shareLowBattery } from './battery.js';
+import { CompassSmoother } from './compass.js';
+import { createSensors } from './sensors.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -118,6 +124,11 @@ const S = {
   fps120: prefs.get('fps120', false),
   smooth: prefs.get('smoothEdges', null),   // antialiasing: null = the default (on)
   me: null,                 // {x, y, lat, lon, heading, acc, t}
+  pose: new RidePose(),     // skiing or standing, for the rider's figure (src/ridepose.js)
+  height: new HeightFusion(),      // ground, GPS and barometer heights in one (#552, src/height.js)
+  act: new ActivityGate(),         // the phone's motion activity (#552, src/activity.js)
+  battery: new BatteryWatch(),     // low battery and power saving (#552, src/battery.js)
+  compass: new CompassSmoother(),  // which way the skier faces (#552, src/compass.js)
   gpsMsg: '',
   group: null,              // {code, client, state, status}
   joining: null,            // {code, sharing, resume} while flying to the group's mountain
@@ -127,7 +138,7 @@ const S = {
   pin: null,
   tab: 'map', sheet: null,
   favs: new Set(prefs.get('favorites', [])), favOnly: false, nearMe: null,
-  mf: { downloaded: false, checked: false, region: [], pass: '', vmin: 0, sort: '' }, mfOpen: false, mfReg: false, mfCtry: new Set(),   // start-screen filters
+  mf: { downloaded: false, checked: false, region: [], pass: '', vmin: 0, sort: START_FILTERS.sort }, mfReady: false, mfOpen: false, mfReg: false, mfCtry: new Set(),   // start-screen filters
   sf: { kind: 'all', cls: [], glade: false, groom: false, lit: false, lg: '' }, sfOpen: false,                      // filters of a mountain's own search
   player: null,
 };
@@ -158,6 +169,7 @@ function settingsArrived(keys) {
   if (has('showFps')) fpsReadout();
   if (has('theme')) applyTheme(prefs.get('theme', 'dark'));
   if (has('lang')) setLang(prefs.get('lang', 'en'), false).catch(() => showUpdateBar());
+  if (has('startFilters') && S.mfReady) { restoreStartFilters(); if (!$('#start').classList.contains('hidden')) renderResortList(); }
   if (S.nav && ['maxDiff', 'uphill', 'unofficial', 'fitGroup'].some(has)) recalcNav(true);
   renderChrome(); renderSheet();
 }
@@ -219,6 +231,22 @@ async function loadPlaces() {
   const near = (r) => built.some((b) => Math.hypot((b.lat - r.lat) * 111, (b.lon - r.lon) * 111 * Math.cos(r.lat * Math.PI / 180)) < 15);
   PLACES = [...built.map((r) => ({ ...r, available: true })), ...COMING_SOON.filter((r) => !have.has(r.id) && !near(r))];
   localizePlaces(PLACES, getLang());
+  restoreStartFilters();
+}
+
+/** The start screen's filters and order come back as the skier left them (#544; search text is not kept). A pass or
+ *  region that no longer exists is dropped (src/filters.js cleanStartFilters). Needs PLACES for the regions. */
+function restoreStartFilters() {
+  const { fav, ...mf } = cleanStartFilters(prefs.get('startFilters', null), { passes: PASSES.passes.map((p) => p.key), regions: regionChoices(PLACES) });
+  S.favOnly = fav;
+  Object.assign(S.mf, mf);
+  S.mfReady = true;
+}
+/** Keep the filters for next time; only once they were restored, so an early drawing cannot overwrite them. */
+function saveStartFilters() {
+  if (!S.mfReady) return;
+  const v = { fav: !!S.favOnly, ...S.mf };
+  if (JSON.stringify(prefs.get('startFilters', null)) !== JSON.stringify(v)) prefs.set('startFilters', v);
 }
 const placeById = (id) => PLACES.find((r) => r.id === id);
 /** Settings that belong to one mountain (closures, saved routes, tracks...) are stored per resort. */
@@ -312,7 +340,7 @@ function initMap(id) {
     S.router = null; S.graphLocked = false;
     S.graphP = loadGraph(id, pre || undefined);
     S.closures = new Set(prefs.get(pkey('closures'), id === 'jay-peak' ? prefs.get('closures', []) : []));
-    S.me = null; S.pin = null; S.nav = null; S.wx = null; S.history = null; S.historyLoaded = false; S.crumbRec = null;
+    S.me = null; S.pose.reset(); S.height.reset(); S.pin = null; S.nav = null; S.wx = null; S.history = null; S.historyLoaded = false; S.crumbRec = null;
     S.hasCanopy = !!canopy; S.hasLandcover = !!landcover;
     S.map = map;
     if (import.meta.env.DEV) window.__map = S.map;   // for local browser checks only
@@ -321,6 +349,7 @@ function initMap(id) {
     fpsReadout();
     S.map.setUnits(S.units);
     S.map.setClosures(S.closures);
+    S.map.setSaver(saverOn());
     S.map.onTap(onMapTap);
     S.sense = new LiftSense(resort.lifts, S.geo); S.lift = null; S.hereRun = null;
     S.mlock = new MotionLock(resort.lifts); setMotionLock(false);
@@ -333,6 +362,7 @@ function initMap(id) {
     S.wx = null; refreshWeather(false).catch(() => {});
     await recoverSession();
     if (S.crumbsOn) { startCrumbs(resumeOffered()); loadHistory(); }
+    applySaver();
     if (!ticking) { ticking = true; setInterval(tick, 1000); }
     window.skiwithme = S; // handy for debugging from the Safari console
     flushContrib().catch(() => {});
@@ -435,7 +465,7 @@ function hideSplash() {
 // ---------- terms and safety agreement
 // Shown before anything else until agreed. Asked again when the terms change (TERMS_V, the date on the legal pages),
 // after a year, or whenever this phone has no record of it (cleared data, new phone, a browser that dropped it).
-const TERMS_V = '2026-12-13', CONSENT_MAX_MS = 365 * 864e5;
+const TERMS_V = '2026-12-17', CONSENT_MAX_MS = 365 * 864e5;
 function consentOk() {
   const c = prefs.get('consent', null);
   return !!c && c.v === TERMS_V && Date.now() - c.at < CONSENT_MAX_MS;
@@ -717,10 +747,11 @@ function renderResortList(q) {
   const near = S.nearMe;
   const dist = (r) => (near ? kmBetween(near.lat, near.lon, r.lat, r.lon) : 0);
   const last = prefs.get('lastResort', null);
-  // The order chosen under Filters wins. Otherwise "Near me" lists purely nearest first (the last mountain visited
-  // keeps its tag but takes its place by distance), and without either the last mountain visited comes first, then
-  // favourites, then ready maps, in the usual order.
-  list = sortPlaces(list.map((r, i) => ({ r, i, d: dist(r) })), S.mf.sort || (near ? 'near' : ''), { last, favs: S.favs });
+  // "Near me" lists purely nearest first (the last mountain visited keeps its tag but takes its place by distance);
+  // picking another order under Filters switches it off. Otherwise the order chosen under Filters, A to Z by name
+  // unless the skier picked another; under A to Z and Suggested the last mountain visited comes first.
+  list = sortPlaces(list.map((r, i) => ({ r, i, d: dist(r) })), near ? 'near' : S.mf.sort, { last, favs: S.favs, lang: getLang() });
+  saveStartFilters();
   const filtered = S.favOnly || S.mf.downloaded || S.mf.checked || S.mf.region.length || S.mf.pass || S.mf.vmin > 0;
   renderStartFilters(filtered ? list.length : null);
   const away = (km) => (imp() ? `${Math.round(km / 1.609).toLocaleString()} mi` : `${Math.round(km).toLocaleString()} km`);
@@ -763,7 +794,7 @@ function renderStartFilters(count) {
       <div class="frow"><span class="flab">${t('Region')}</span><button class="fsel freg${R.length ? ' on' : ''}" data-act="mf-reg" aria-expanded="${!!S.mfReg}"><span>${sum || t('Anywhere')}</span><i class="chev">${S.mfReg ? '▴' : '▾'}</i></button>${regions}</div>
       <div class="frow"><span class="flab">${t('Ski pass')}</span><div class="fchips">${PASSES.passes.map((p) => `<button class="fchip${S.mf.pass === p.key ? ' on' : ''}" data-act="mf-set" data-k="pass" data-v="${p.key}" translate="no">${esc(p.name)}</button>`).join('')}</div>${S.mf.pass ? `<p class="fnote">${t('Mountains with days on the pass for the {0} season. Check with the pass before you go.', PASSES.season)}</p>` : ''}</div>
       <div class="frow"><span class="flab">${t('Minimum vertical drop')} <b id="f-vmin-v"></b></span><input id="f-vmin" class="fslide" type="range" min="0" max="${vs.max}" step="${vs.step}" aria-label="${t('Minimum vertical drop')}"></div>
-      <div class="frow"><span class="flab">${t('Sort by')}</span><div class="fchips">${chip('sort', '', t('Suggested'), !S.mf.sort && !S.nearMe)}${chip('sort', 'near', t('Nearest'), !S.mf.sort && !!S.nearMe)}${chip('sort', 'name', t('Name'))}${chip('sort', 'runs', t('Most runs'))}${chip('sort', 'vert', t('Biggest vertical'))}</div></div>`;
+      <div class="frow"><span class="flab">${t('Sort by')}</span><div class="fchips">${chip('sort', 'name', t('Name'), S.mf.sort === 'name' && !S.nearMe)}${chip('sort', 'near', t('Nearest'), !!S.nearMe)}${chip('sort', 'suggested', t('Suggested'), S.mf.sort === 'suggested' && !S.nearMe)}${chip('sort', 'runs', t('Most runs'), S.mf.sort === 'runs' && !S.nearMe)}${chip('sort', 'vert', t('Biggest vertical'), S.mf.sort === 'vert' && !S.nearMe)}</div></div>`;
     if (more.dataset.h !== html) { const y = more.scrollTop; more.dataset.h = html; more.innerHTML = html; more.scrollTop = y; }
     // the slider's place and its reading are set apart from the drawing, so the panel is not redrawn under the finger
     const sl = $('#f-vmin'), val = String(Math.min(vs.max, Math.round(S.mf.vmin / vs.unit / vs.step) * vs.step));
@@ -1064,7 +1095,7 @@ async function leaveResort(save) {
     },
   });
   S.loc.stop();
-  S.me = null; S.map.setMe(null);
+  S.me = null; S.pose.reset(); S.map.setMe(null);
   S.pin = null; S.map.setPin(null);
   renderChrome();
   // A new version arrived while on the mountain: everything is wrapped up, so start the new version on the globe
@@ -1347,8 +1378,96 @@ new ResizeObserver(() => requestAnimationFrame(() => layoutGlobe(false))).observ
 document.fonts?.ready.then(() => requestAnimationFrame(() => layoutGlobe(false)));
 document.addEventListener('input', onInput);
 document.addEventListener('change', onInput);
-document.addEventListener('visibilitychange', () => { if (!S.map) return; if (document.visibilityState === 'visible') { wakeLock(); S.mlock?.resume(); if (needsLocation()) ensureLocation(true); } else autosave(); });
+document.addEventListener('visibilitychange', () => { syncSensors(); if (!S.map) return; if (document.visibilityState === 'visible') { wakeLock(); S.mlock?.resume(); if (needsLocation()) ensureLocation(true); } else autosave(); });
 window.addEventListener('pagehide', () => { autosave(); if (S.crumbRec) saveTracks(true); });
+// ---------- phone sensors (#552, src/sensors.js): the barometer and motion activity (phone apps, once allowed), the
+// compass (while the map is open) and the battery. Readings stay on the phone; only an opted-in "battery low" flag goes
+// to the group with the position.
+const sensors = createSensors({
+  baro: (r) => S.height.baro(r.t, r.rel),
+  activity: (r) => S.act.update(r),
+  heading: onHeading,
+  battery: onBattery,
+});
+const motionOn = () => sensors.native && !!prefs.get('motion', null);
+const compassOn = () => prefs.get('compass', null) ?? !sensors.compassNeedsAsk();   // a browser that asks: off until switched on
+const saverPref = () => prefs.get('saver', true);
+const saverOn = () => saverPref() && S.battery.saver;
+const batWarnOn = () => !!prefs.get('batWarn', false);
+/** Start or stop each sensor for what the app is doing now (called with every redraw of the map's buttons). */
+function syncSensors() {
+  const mapOpen = !!S.map && !!S.place && !S.map.paused && document.visibilityState === 'visible';
+  const at = S.me || S.place;
+  sensors.want({ motion: motionOn() && !!S.map && (!!S.loc?.active || needsLocation()), compass: compassOn() && mapOpen,
+    battery: true, place: at ? { lat: at.lat, lon: at.lon } : null });
+}
+function onHeading(r) {
+  if (S.compass.update(r.t, r.deg, r.acc) == null) return;
+  const me = S.map?.me, now = performance.now();
+  if (!me || me.moving || me.lift || now - (S.headingAt || 0) < 120 || !S.compass.turned()) return;
+  S.headingAt = now;
+  const heading = S.compass.radAt(Date.now());
+  if (S.me) S.me.heading = heading;
+  S.map.setMe({ ...me, heading });
+}
+function onBattery(r) {
+  const known = S.battery.known;
+  if (!S.battery.update(r).changed && known) return;
+  applySaver();
+  tellGroupBattery();
+  if (S.sheet === 'group' || S.sheet === 'advanced') renderSheet();
+}
+/** The group hears about a change of the "battery low" flag at once, not only with the next position. */
+function tellGroupBattery() {
+  const pos = S.group?.client.lastPos, lowBat = shareLowBattery(S.battery.low, batWarnOn());
+  if (!pos || !S.sharing || !!pos.lowBat === lowBat) return;
+  const next = { ...pos };
+  delete next.lowBat;
+  if (lowBat) next.lowBat = true;
+  S.group.client.sendPos(next);
+  if (S.lastSent) S.lastSent.lowBat = lowBat;
+}
+/** Battery saver: a lighter map and, in the phone apps, fewer position updates while the battery is low. */
+function applySaver() {
+  const on = saverOn();
+  S.map?.setSaver(on);
+  S.loc?.setSaver(on);
+  if (on && !S.saverTold) { S.saverTold = true; toast(t('Battery low: the map is drawn lighter to save battery.')); }
+  if (!on) S.saverTold = false;
+}
+async function setCompass(on) {
+  // the iPhone's question must come from the tap itself, so it is asked first
+  if (on && !(await sensors.askCompass())) {
+    prefs.set('compass', false);
+    toast(t('Motion and orientation access was not allowed, so the compass is off.'));
+  } else prefs.set('compass', on);
+  syncSensors(); renderSheet();
+}
+/** Phone apps: ask once, the first time a ski day is recorded (an active choice, never pre-ticked). */
+async function askMotionSensors() {
+  if (!sensors.native || S.testMode || prefs.get('motion', null) != null) return;
+  if (!isHidden('#modal')) { S.motionAfterAsk = true; return; }
+  const a = await sensors.available();
+  if ((!a.baro && !a.activity) || !isHidden('#modal')) return;
+  showModal(`<div class="modal-box motionask">
+    <h2>${t('Use motion sensors for better stats?')}</h2>
+    <p>${t('The barometer measures height changes steadily, and the phone can tell standing, walking and driving apart. SkiWithMe uses them for steadier vertical, quicker lift and run detection, and to leave walking in the village and driving home out of your stats. They stay on this phone and are never sent.')}</p>
+    <button class="btn" data-act="motion" data-v="1">${t('Yes, use motion sensors')}</button>
+    <button class="btn alt" data-act="motion" data-v="0">No thanks</button>
+    <p class="note" style="text-align:center">${t('Change it any time in More → Appearance & advanced.')}</p></div>`);
+}
+async function setMotion(on) {
+  if (!on) { prefs.set('motion', false); syncSensors(); renderSheet(); return; }
+  const r = await sensors.askMotion();
+  // Android: the barometer needs no permission, so it still helps when physical activity was not allowed
+  const ok = !!r.granted || r.baro === true;
+  prefs.set('motion', ok ? Date.now() : false);
+  if (!r.granted) toast(r.baro === true ? t('Physical activity was not allowed, so walking and driving are not recognised. The barometer still helps.') : t('Motion access is off for SkiWithMe. To use it, open iPhone Settings → SkiWithMe → Motion & Fitness.'), 9000);
+  syncSensors(); renderSheet();
+}
+// The iPhone website forgets the compass permission between visits: the skier's next tap asks again (they chose it).
+document.addEventListener('click', () => { if (!S.compassAsked && prefs.get('compass', null) && sensors.compassNeedsAsk()) { S.compassAsked = true; sensors.askCompass(); } }, true);
+
 boot();
 
 /** Shown when tracking starts on the website (unless switched off): the screen has to stay on, pocket mode helps. */
@@ -1373,29 +1492,42 @@ function onFix(fix) {
     const d = Math.hypot(x - S.me.x, y - S.me.y);
     heading = d > 3 ? Math.atan2(x - S.me.x, y - S.me.y) : S.me.heading;
   }
-  // speed from consecutive fixes (lightly smoothed) drives the riding animation
-  let speed = S.me?.speed || 0;
-  if (S.me && fix.t > S.me.t) speed = speed * 0.4 + (Math.hypot(x - S.me.x, y - S.me.y) / ((fix.t - S.me.t) / 1000)) * 0.6;
-  if (speed > 45) speed = 0;
-  S.me = { x, y, lat: fix.lat, lon: fix.lon, alt: fix.alt, heading, acc: fix.acc, t: fix.t, inBounds: S.geo.inBounds(x, y), speed };
+  const inBounds = S.geo.inBounds(x, y);
+  // the phone's motion activity (#552, src/activity.js): standing still, walking or driving, with careful rules
+  const kind = S.act.kindAt(fix.t);
+  const act = activityFor(kind, { inBounds, onLift: !!S.lift, speed: Number.isFinite(fix.speed) ? fix.speed : 0,
+    nearSki: kind === 'car' && inBounds ? nearSkiing(S.resort, x, y) : true });
+  // skiing or standing (#548, src/ridepose.js): the phone's own speed when it gives one, else distance beyond the fix's accuracy
+  const { speed, riding: moving } = S.pose.update({ t: fix.t, x, y, acc: fix.acc, speed: fix.speed, still: act === 'still' });
+  // standing: the compass shows which way the skier faces (#552)
+  if (!moving) heading = S.compass.radAt(Date.now()) ?? heading;
+  // one height from the map's ground, the GPS height and the barometer (#552, src/height.js)
+  const z = S.height.fix({ t: fix.t, alt: fix.alt, altAcc: fix.altAcc, ground: inBounds ? S.geo.elev(x, y) : NaN, onLift: !!S.lift });
+  S.me = { x, y, lat: fix.lat, lon: fix.lon, alt: fix.alt, z, heading, acc: fix.acc, t: fix.t, inBounds, speed };
   S.gpsMsg = '';
-  if (S.tracker) S.tracker.add(fix); else if (S.crumbRec) S.crumbRec.add(fix);
+  const tfix = { ...fix, z, steady: S.height.steadyAt(fix.t), act };
+  if (S.tracker) S.tracker.add(tfix); else if (S.crumbRec) S.crumbRec.add(tfix);
   // Lift riding is worked out from every fix, whether or not stats or directions are on.
   const was = S.lift?.id;
   S.lift = S.me.inBounds && !(fix.acc > 60) ? S.sense.update(x, y, fix.t) : null;
   if (S.lift?.id !== was && S.nav) S.nav.lastCalc = 0;   // getting on or off a lift changes the route at once
   if (S.lift && S.lift.id !== was) sendLiveWait(S.lift);
   // motion lock (#307): pause the screen while skiing or riding fast, never on a lift
-  if (S.mlock.update({ t: fix.t, x, y, z: S.geo.elev(x, y), speed: fix.speed, acc: fix.acc, inBounds: S.me.inBounds, onLift: !!S.lift })) setMotionLock(S.mlock.locked);
+  if (S.mlock.update({ t: fix.t, x, y, z: Number.isFinite(z) ? z : S.geo.elev(x, y), speed: fix.speed, acc: fix.acc, inBounds: S.me.inBounds, onLift: !!S.lift })) setMotionLock(S.mlock.locked);
   else if (S.mlock.locked) mlockSpeed();
-  const riding = speed > 1.2 && !S.lift;
-  S.map.setMe(S.me.inBounds ? { x, y, heading, avatar: myAvatar(), color: S.profile.color, moving: riding, lift: S.lift } : null);
+  const riding = moving && !S.lift;
+  const me = S.me.inBounds ? { x, y, heading, avatar: myAvatar(), color: S.profile.color, moving: riding, lift: S.lift } : null;
+  S.map.setMe(me);
+  // The phone apps send a fix only after 2 m of movement: with none for a while, the rider stands.
+  clearTimeout(S.poseTimer);
+  if (riding && me) S.poseTimer = setTimeout(() => { S.pose.still(); if (S.me?.t === fix.t) { S.me.speed = 0; S.map.setMe({ ...me, moving: false }); } }, POSE.QUIET_MS);
   if (S.group && S.sharing) {
     const now = Date.now(), last = S.lastSent;
     const moved = last ? Math.hypot(x - last.x, y - last.y) : Infinity;
-    if (!last || now - last.t > (moved > 4 ? 4000 : 20000)) {
-      S.lastSent = { x, y, t: now };
-      S.group.client.sendPos({ lat: fix.lat, lon: fix.lon, acc: fix.acc, spd: Math.min(60, speed), hdg: heading == null ? null : (heading * 180) / Math.PI, st: S.lift ? 'lift' : S.tracker ? ['idle', 'ski', 'lift'][S.tracker.state] : speed > 2.5 ? 'ski' : 'idle' });
+    const lowBat = shareLowBattery(S.battery.low, batWarnOn());
+    if (!last || now - last.t > (moved > 4 ? 4000 : 20000) || last.lowBat !== lowBat) {
+      S.lastSent = { x, y, t: now, lowBat };
+      S.group.client.sendPos({ lat: fix.lat, lon: fix.lon, acc: fix.acc, spd: sharedSpeed(speed, riding), hdg: heading == null ? null : (heading * 180) / Math.PI, st: S.lift ? 'lift' : S.tracker ? ['idle', 'ski', 'lift'][S.tracker.state] : speed > 2.5 ? 'ski' : 'idle', ...(lowBat ? { lowBat: true } : {}) });
     }
   }
   if (S.followMe && S.me.inBounds) { S.map.focus(x, y, 700); S.followMe = false; }
@@ -1506,6 +1638,7 @@ function startSession(kind) {
   S.session = { id: 's' + Date.now(), resort: S.place.id, kind, group: kind === 'group' ? S.group?.code : null, start: Date.now(), sim: S.testMode, end: null, active: true, routes: [], points: S.tracker.points, stats: null };
   ensureLocation(kind === 'group' && resumeOffered());
   wakeLock();
+  askMotionSensors();
 }
 
 async function autosave() {
@@ -2119,6 +2252,7 @@ function announcePills(pills) {
   if (said.length) say($('#sr-status'), said.join('. '));
 }
 function renderChrome() {
+  syncSensors();
   const sosOverLock = S.sheet === 'sos' && !isHidden('#mlock') && !isHidden('#sheet');
   $('#sheet').classList.toggle('over-lock', sosOverLock);
   if (sosOverLock && !S.sosDlg) S.sosDlg = openDialog($('#sheet'), { keep: ['mlock', 'pocket'], opener: null });
@@ -2451,7 +2585,8 @@ function sheetGroup() {
   return [`Group ${g.code}`, `
     <div class="card"><div class="bigcode">${esc(g.code)}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${+st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p><button class="btn alt" data-act="share-code">Share invite</button></div>
     <div class="card"><div class="rowf"><div class="grow"><b>Share my GPS location</b><div class="sub">${S.sharing ? (S.me ? 'On — your group sees you live. Turn off to pause.' : 'Waiting for your location…') : 'Off — your group cannot see you.'}</div></div><label class="switch"><input type="checkbox" id="f-share" ${S.sharing ? 'checked' : ''} /><i></i></label></div>
-      ${POCKET ? '<p class="note">Keep SkiWithMe open with the screen on while sharing: iPhone pauses web-app GPS when the screen locks. Your last location then shows as stale with its time.</p>' : ''}</div>
+      ${POCKET ? '<p class="note">Keep SkiWithMe open with the screen on while sharing: iPhone pauses web-app GPS when the screen locks. Your last location then shows as stale with its time.</p>' : ''}
+      ${S.battery.known ? `<div class="divide"></div><div class="rowf"><div class="grow"><b>${t('Warn my group when my battery is low')}</b><div class="sub">${t('Your group sees “battery low” on your card when your battery is at 20% or less. Only that flag is shared, never the level.')}</div></div><label class="switch"><input type="checkbox" id="f-batwarn" ${batWarnOn() ? 'checked' : ''} /><i></i></label></div>` : ''}</div>
     <div class="card"><h3>Members</h3>${rows || '<p class="sub">Connecting…</p>'}</div>
     <div class="card"><h3>Riding lifts together</h3><div class="rowf"><div class="grow"><b>Prefer lifts that fit the whole group</b><div class="sub">${esc(t('Directions favour chairs and gondolas with a seat for all {0} of you, and say when a lift would split you up. A smaller lift is still used when it is much quicker.', st?.members.length || 1))}</div></div><label class="switch"><input type="checkbox" id="f-fitgroup" ${fitGroupOn() ? 'checked' : ''} /><i></i></label></div>
       <p class="note">Seat counts come from the map and are missing for some lifts; those are treated as fitting.</p></div>
@@ -2470,6 +2605,7 @@ function memberStatus(m) {
   else if (!m.sharing) { status = `Paused · last updated ${fmtAge(m.age)}`; cls = 'stale'; }
   else if (m.stale) { status = `Stale · last updated ${fmtAge(m.age)}`; cls = 'stale'; }
   else status = `Live · updated ${fmtAge(m.age)}${m.pos.st === 'lift' ? ' · on a lift' : m.pos.st === 'ski' ? ' · skiing' : ''}`;
+  if (m.has && m.sharing && !m.stale && m.pos?.lowBat) status += ' · ' + t('battery low');
   if (!m.online) status += ' · app closed';
   if (m.has && !m.inBounds) status += ` · away from ${S.place.name}`;
   return [status, cls];
@@ -2996,6 +3132,12 @@ function sheetAdvanced() {
   return ['Appearance & advanced', `
     <div class="card"><h3>Appearance</h3><div class="seg"><button data-act="theme" data-v="dark" class="${light ? '' : 'on'}">Dark</button><button data-act="theme" data-v="light" class="${light ? 'on' : ''}">Light</button></div></div>
     <div class="card"><h3>Units</h3><div class="seg"><button data-act="units" data-v="imperial" class="${imp() ? 'on' : ''}">mph · ft</button><button data-act="units" data-v="metric" class="${imp() ? '' : 'on'}">km/h · m</button></div></div>
+    <div class="card"><h3>${t('Phone sensors')}</h3>
+      <div class="rowf"><div class="grow"><h4>${t('Compass')}</h4><div class="sub">${t('While you stand, your figure on the map faces the way you face. Only while the map is open.')}</div></div><label class="switch"><input type="checkbox" id="f-compass" ${compassOn() ? 'checked' : ''} /><i></i></label></div>
+      ${sensors.native ? `<div class="divide"></div>
+      <div class="rowf"><div class="grow"><h4>${t('Motion sensors')}</h4><div class="sub">${t('The barometer and the phone’s motion activity give steadier vertical, quicker lift and run detection, and leave walking and driving out of your stats. They stay on this phone.')}</div></div><label class="switch"><input type="checkbox" id="f-motion" ${motionOn() ? 'checked' : ''} /><i></i></label></div>` : ''}
+      <div class="divide"></div>
+      <div class="rowf"><div class="grow"><h4>${t('Save battery when it is low')}</h4><div class="sub">${sensors.native ? t('When the battery is low or Low Power Mode is on, the map is drawn lighter and the app asks for fewer position updates.') : t('When the battery is low, the map is drawn lighter. Only some browsers tell the app the battery level.')}</div></div><label class="switch"><input type="checkbox" id="f-saver" ${saverPref() ? 'checked' : ''} /><i></i></label></div></div>
     <div class="card"><h3>Advanced</h3>
       <div class="rowf"><div class="grow"><h4>Show frame rate</h4><div class="sub">Show frames per second while you move the map.</div></div><label class="switch"><input type="checkbox" id="f-fps" ${S.showFps ? 'checked' : ''} /><i></i></label></div>
       ${L('fps', 'A small readout on the map: frames per second while you move it, and the automatic quality step (Q0 best to Q3 lightest). The app lowers quality by itself when the phone can’t keep up. “Slowed by phone” means the phone is holding the app back (usually heat), which lower quality cannot fix.')}
@@ -3490,6 +3632,10 @@ function onInput(e) {
   }
   else if (t.id === 'f-unofficial' && e.type === 'change') { S.unofficial = t.checked; prefs.set('unofficial', S.unofficial); if (S.nav) recalcNav(true); }
   else if (t.id === 'f-fps' && e.type === 'change') { S.showFps = t.checked; prefs.set('showFps', S.showFps); fpsReadout(); }
+  else if (t.id === 'f-compass' && e.type === 'change') setCompass(t.checked);
+  else if (t.id === 'f-motion' && e.type === 'change') setMotion(t.checked);
+  else if (t.id === 'f-saver' && e.type === 'change') { prefs.set('saver', t.checked); applySaver(); }
+  else if (t.id === 'f-batwarn' && e.type === 'change') { prefs.set('batWarn', t.checked); tellGroupBattery(); }
   else if (t.id === 'f-smooth' && e.type === 'change') { S.smooth = t.checked; prefs.set('smoothEdges', S.smooth); toast('Applies the next time you open a mountain.'); }
   else if (t.id === 'f-fps120' && e.type === 'change') { S.fps120 = t.checked; prefs.set('fps120', S.fps120); if (S.map) S.map.maxFps = S.fps120 ? 120 : 60; }
   else if (t.id === 'f-simfree' && e.type === 'change') {
@@ -3498,7 +3644,7 @@ function onInput(e) {
   } else if (t.id === 'f-test' && e.type === 'change') {
     S.testMode = t.checked; prefs.set('testMode', S.testMode);
     S.loc.setSim(S.testMode);
-    if (!S.testMode) { S.me = null; S.map.setMe(null); if (S.tracker || S.sharing) S.loc.start(); }
+    if (!S.testMode) { S.me = null; S.pose.reset(); S.map.setMe(null); if (S.tracker || S.sharing) S.loc.start(); }
     toast(S.testMode ? 'Simulated location on: tap the map, then “Put me here”.' : 'Simulated location off: using real GPS.');
     renderChrome(); renderSheet();
   } else if (t.id === 'f-closure-q') {
@@ -3572,16 +3718,17 @@ async function onClick(e) {
       if (S.mfOpen && startState() !== 'full') goStart('full');      // the choices need the room
       renderResortList(); break;
     case 'mf-set':
-      if (d.k === 'sort' && d.v === 'near') { S.mf.sort = ''; if (!S.nearMe) nearMe(); else renderResortList(); break; }
-      // any other order switches "Near me" off: the two would disagree about what the list shows
+      if (d.k === 'sort' && d.v === 'near') { if (!S.nearMe) nearMe(); else renderResortList(); break; }
       if (d.k === 'pass') { S.mf.pass = S.mf.pass === d.v ? '' : d.v; renderResortList(); break; }
-      S.mf.sort = d.k === 'sort' && S.mf.sort !== d.v ? d.v : ''; S.nearMe = null; renderResortList(); break;
-    case 'mf-clear': S.favOnly = false; Object.assign(S.mf, { downloaded: false, checked: false, region: [], pass: '', vmin: 0, sort: '' }); renderResortList(); break;
+      // any other order switches "Near me" off: the two would disagree about what the list shows
+      if (d.k === 'sort') { S.mf.sort = d.v; S.nearMe = null; renderResortList(); }
+      break;
+    case 'mf-clear': { const { fav, ...mf } = START_FILTERS; S.favOnly = fav; Object.assign(S.mf, mf, { region: [] }); renderResortList(); break; }
     case 'mf-reg': S.mfReg = !S.mfReg; renderResortList(); break;
     case 'mf-ctry': if (!S.mfCtry.delete(d.c)) S.mfCtry.add(d.c); renderResortList(); break;
     case 'mf-region': { const c = regionChoices(PLACES).find((x) => d.v.endsWith('|' + x.country) || d.v === 'c:' + x.country); if (c) S.mf.region = toggleRegion(S.mf.region, d.v, c); renderResortList(); break; }
     case 'list-more': S.listMax += LIST_STEP; renderResortList(); break;
-    case 'near-me': S.histOnly = false; S.mf.sort = ''; nearMe(); break;
+    case 'near-me': S.histOnly = false; nearMe(); break;
     case 'start-hist': S.histOnly = !S.histOnly; if (S.histOnly) { S.favOnly = false; S.nearMe = null; S.allDays = null; S.mfOpen = false; } renderResortList(); break;
     case 'start-day': openDay(d.r, d.id); break;
     case 'start-join': startJoinAsk(); break;
@@ -3626,9 +3773,11 @@ async function onClick(e) {
       if (yes) toast('Thank you. Your next ski days will help improve the maps.');
       S.loc.start();
       if (S.noteAfterAsk) { S.noteAfterAsk = false; trackNotice(); }
+      if (S.motionAfterAsk) { S.motionAfterAsk = false; askMotionSensors(); }
       if (S.sheet === 'privacy') renderSheet();
       break;
     }
+    case 'motion': hideModal(); await setMotion(d.v === '1'); break;
     case 'liftwaits': {
       prefs.set('contribW', d.v === '1' ? Date.now() : false);
       hideModal();

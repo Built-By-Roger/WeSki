@@ -14,11 +14,19 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 | | iPhone | Android |
 | --- | --- | --- |
 | App builds on every published release | yes, to TestFlight | yes, a test file; the Play Store file once the upload key exists |
+| Version people see in the store | 1.2.1 (`CFBundleShortVersionString` in `ios-beta/configure.py`) | 1.2.1 (`VERSION_NAME` in `ios-beta/configure_android.py`) |
 | Buying passes | Apple in-app purchases (not yet tried on a real iPhone) | Google Play billing, built 2026-12-01 (not yet tried on a real phone; needs step 7 below) |
 | Restore purchases, manage subscription | yes | yes |
 | Delete my account in the app | yes | yes (same screen) |
 | Sign-in for store reviewers | yes (below) | yes (same server) |
 | Tried on a real phone | no | no |
+
+## Version numbers
+
+Both stores show the same version, 1.2.1 since 2026-12-17 (#548). Raise it in both files together, in a pull request,
+before the release that should carry it: `CFBundleShortVersionString` in `ios-beta/configure.py` and `VERSION_NAME` in
+`ios-beta/configure_android.py`. The build number underneath (`CFBundleVersion`, Android's `versionCode`) is set by
+the workflow from the run number and rises on every build by itself. The release tags (`v1.2.0` and so on) are numbered separately.
 
 ## The reviewers' sign-in (both stores)
 
@@ -153,13 +161,14 @@ under privacy laws as linked. Apple asks one answer per data type, so a type is 
 | Email Address | Yes | App Functionality | No | the account; crew members' emails |
 | Precise Location | Yes | App Functionality, Analytics | No | group positions and meeting points (linked: held with the display name); map-mistake report spots; map help and lift waits (anonymous counts) |
 | Other User Content | Yes | App Functionality, Analytics | No | meeting-point names (held with the setter's display name), map-mistake notes, "How was it?" answers, the rider look and colour kept with a signed-in account (#488) |
-| Other Data Types | Yes | App Functionality | No | the settings that follow a signed-in account (#488): language, units, display and route choices, the map-help and lift-wait switches |
+| Other Data Types | Yes | App Functionality | No | the settings that follow a signed-in account (#488): language, units, display and route choices, the map-help and lift-wait switches; the opt-in "battery low" flag shown to the group (#552, held with the position) |
 | User ID | Yes | App Functionality | No | account id, App Store account token, the group member number |
 | Device ID | No | App Functionality | No | the random install id sent with map-mistake reports, hashed per mountain |
 | Purchase History | Yes | App Functionality | No | passes, dates, Apple and Google ids |
 | Crash Data | No | App Functionality | No | app error notes (#317): the error text and top stack lines, screen, app version and mountain, scrubbed, kept as counts for 30 days |
 
-Not collected (leave unticked): everything else, including Fitness (ski stats stay on the phone), Search History (search
+Not collected (leave unticked): everything else, including Fitness (ski stats stay on the phone; the barometer and motion
+activity readings of #552 are used on the phone only and never sent), Search History (search
 stays on the phone), Coarse Location, Contacts, Product Interaction, Performance Data, Other Diagnostic Data
 and Advertising Data. The app has no analytics, crash, advertising or push SDK: the error notes are sent by the app's
 own code to our own server. `ios-beta/PrivacyInfo.xcprivacy` (the
@@ -171,7 +180,10 @@ Phone backups (`docs/PRIVACY_DATA.md`, "Phone backups") are the skier's own iClo
 Personal info → Name, Email address and User IDs, Financial info → Purchase history, App activity → Other user-generated
 content (also the rider look kept with an account), App activity → Other actions (the settings that follow a signed-in
 account, #488: language, units, display and route choices, data-sharing switches; App functionality, optional: only
-when signed in), Device or other IDs, and App info and performance → Crash logs (App functionality; the app error notes).
+when signed in), Device or other IDs, App info and performance → Crash logs (App functionality; the app error notes), and
+App info and performance → Diagnostics (#552: the "battery low" flag shown to the group; App functionality, optional:
+only with "Warn my group when my battery is low"). Not collected: Health and fitness → Physical activity (motion activity
+and the barometer stay on the phone; Google counts only data that leaves the phone).
 Shared with third parties: none (a position shown to the group the skier chose to join
 is a transfer the user starts and expects, which Google does not count as sharing). Optional for the user: Name, Location
 (only with a group, a report or map help) and Other user-generated content. Crash logs are not optional (there is no
@@ -184,6 +196,13 @@ switch for the error notes).
   address until a dedicated page exists.
 - Location is used in the background only during a ski session the skier started (recording runs, updating the group
   with the screen locked).
+
+**Permissions the apps ask for (#552, from the release after it is merged).** iPhone: Motion & Fitness
+(`NSMotionUsageDescription` in `ios-beta/configure.py`: the barometer and motion activity), asked only when the skier says
+yes to motion sensors. Android: Physical activity (`ACTIVITY_RECOGNITION`, `ios-beta/configure_android.py`), asked the
+same way. Neither store needs a declaration form for these (Google's sensitive-permission forms cover background location,
+SMS and the like, not physical activity), but the App Privacy and Data safety answers above must say the readings stay
+on the phone. Compass and battery need no permission in the apps.
 
 ## Age rating and content
 

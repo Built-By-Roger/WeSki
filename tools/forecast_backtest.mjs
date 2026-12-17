@@ -120,7 +120,7 @@ export function scoreRecorded(recorded, profile) {
   return scoreForecast(resort, { summit: recorded.summit.weather, base: recorded.base.weather });
 }
 
-export const bandOf = (score) => [[85, 'Epic'], [70, 'Great'], [55, 'Good'], [40, 'Fair'], [0, 'Poor']].find(([min]) => score >= min)[1];
+export const bandOf = (score) => [[90, 'Epic'], [80, 'Great'], [65, 'Good'], [50, 'Fair'], [0, 'Poor']].find(([min]) => score >= min)[1];
 
 /** The picked days scored by the current engine. */
 export function scorePicks() {

@@ -1,1 +1,1 @@
-export const SCORING_VERSION = '1.8.0';
+export const SCORING_VERSION = '2.0.0';

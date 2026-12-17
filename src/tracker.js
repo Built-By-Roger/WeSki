@@ -9,6 +9,11 @@ const GAP_S = 30;          // a pause in fixes longer than this is not counted a
 const WINDOW_S = 14;       // classification window
 const CONFIRM_S = 6;       // a new state must persist this long before it is applied
 const MIN_RUN_VERT = 15, MIN_RUN_DIST = 100, MIN_LIFT_VERT = 8;
+// With barometer heights (#552, src/height.js) the climb of a lift and the drop of a run show within seconds, so the
+// window and the confirmation are shorter: lifts and runs start and end sooner.
+const STEADY_WINDOW_S = 8, STEADY_CONFIRM_S = 3, STEADY_MIN_S = 3;
+// The phone's motion activity (#552, src/activity.js): walking this slowly is not skiing; standing still this slowly is idle.
+const WALK_MAX = 3, STILL_MAX = 1.5;
 
 /**
  * Works out whether someone is riding a lift, from positions alone, so it runs all the
@@ -81,11 +86,15 @@ export class Tracker {
     this.riding = null;    // {id, frac, down} while on a lift
   }
 
-  /** Add a fix {lat, lon, acc, alt, t}. Returns {ok, reason}. */
+  /**
+   * Add a fix {lat, lon, acc, alt, t}, with optionally z (the fused height, src/height.js), steady (that height comes
+   * from the barometer) and act (the phone's motion activity: 'still' | 'walk' | 'car' | null, src/activity.js).
+   * Returns {ok, reason}.
+   */
   add(fix) {
     if (!(fix.acc <= MAX_ACC)) { this.rejected++; return { ok: false, reason: 'accuracy' }; }
     const [x, y] = this.geo.toLocal(fix.lat, fix.lon);
-    const z = this.geo.inBounds(x, y) ? this.geo.elev(x, y) : (Number.isFinite(fix.alt) ? fix.alt : 0);
+    const z = Number.isFinite(fix.z) ? fix.z : this.geo.inBounds(x, y) ? this.geo.elev(x, y) : (Number.isFinite(fix.alt) ? fix.alt : 0);
     const P = this.points, last = P[P.length - 1];
     let gap = 0;
     if (last) {
@@ -101,6 +110,8 @@ export class Tracker {
       if (spike || dt > GAP_S) gap = 1;
     }
     this.spikeRun = 0;
+    this.steady = !!fix.steady;
+    this.act = fix.act || null;
     this.riding = this.sense.update(x, y, fix.t);
     P.push([fix.t, x, y, z, this.state, gap]);
     this._classify();
@@ -115,13 +126,14 @@ export class Tracker {
 
   _classify() {
     const P = this.points, n = P.length, now = P[n - 1];
+    const win = this.steady ? STEADY_WINDOW_S : WINDOW_S, confirm = this.steady ? STEADY_CONFIRM_S : CONFIRM_S;
     let j = n - 1, path = 0;
-    while (j > 0 && now[0] - P[j - 1][0] <= WINDOW_S * 1000 && !P[j][5]) {
+    while (j > 0 && now[0] - P[j - 1][0] <= win * 1000 && !P[j][5]) {
       path += Math.hypot(P[j][1] - P[j - 1][1], P[j][2] - P[j - 1][2]);
       j--;
     }
     const dt = (now[0] - P[j][0]) / 1000;
-    if (dt < 5) return;
+    if (dt < (this.steady ? STEADY_MIN_S : 5)) return;
     const hs = path / dt, vz = (now[3] - P[j][3]) / dt;
     let c;
     if (this.riding) c = ST.LIFT;            // includes a lift that has stopped with you on it
@@ -129,10 +141,16 @@ export class Tracker {
     else if (vz > 0.25 || this._ridingLift(P[j], now, path)) c = ST.LIFT;
     else if ((vz < -0.15 && hs > 1.2) || hs > 2.5) c = ST.SKI;
     else c = this.state === ST.SKI && hs > 1.2 ? ST.SKI : ST.IDLE;
+    // the phone's motion activity: driving, walking slowly and standing still are not skiing (never on a lift)
+    if (!this.riding && this.act) {
+      if (this.act === 'car') c = ST.IDLE;
+      else if (this.act === 'walk' && c === ST.SKI && hs < WALK_MAX) c = ST.IDLE;
+      else if (this.act === 'still' && hs < STILL_MAX) c = ST.IDLE;
+    }
 
     if (c === this.state) { this.cand = null; return; }
     if (!this.cand || this.cand.state !== c) this.cand = { state: c, since: now[0], idx: j };
-    if (now[0] - this.cand.since >= CONFIRM_S * 1000) {
+    if (now[0] - this.cand.since >= confirm * 1000) {
       // Apply retroactively from where the new behaviour began.
       for (let k = Math.max(this.cand.idx + 1, 0); k < n; k++) P[k][4] = c;
       this.state = c;

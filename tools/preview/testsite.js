@@ -32,6 +32,15 @@ export function testEnv(env) {
   return { ACCOUNTS: env.ACCOUNTS, GROUPS: env.GROUPS, RESORTLOG: env.RESORTLOG, IP_SALT: env.IP_SALT, PAYWALL: 'on', ...mail, ...sandboxPaddle(env) };
 }
 
+/**
+ * Weather and history on the test site (#555) run this branch's own code: the resort list from the site's own files,
+ * the second forecast models and the snow analysis from the test site's copies in R2 (preview/forecast/models/ and
+ * preview/forecast/snow/, read only) and no history stores (nothing is recorded here; the history is what outside
+ * sources measured).
+ */
+export const weatherEnv = (env) => ({ RESORTLOG: env.RESORTLOG, IP_SALT: env.IP_SALT, ASSETS: env.ASSETS, MAPS: env.MAPS, MODELS_PREFIX: 'preview/forecast/models', SNOW_PREFIX: 'preview/forecast/snow' });
+export const weatherRoute = (method, path) => method === 'GET' && (path === '/api/weather' || /^\/api\/history\/[a-z0-9-]{1,40}$/.test(path));
+
 /** The same for the stores themselves, without email: a report about a group member would go to our real inbox. */
 export const storeEnv = (env) => ({ ...testEnv(env), RESEND_API_KEY: undefined, MAIL_FROM: undefined });
 
