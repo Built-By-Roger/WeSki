@@ -4,13 +4,14 @@
 //   data/<id>/<file>, so every mountain opens and the ones rebuilt for the branch show the new data.
 // - Sign-in, groups and purchases run the branch's own server code (worker/) with the preview's own stores, Paddle's
 //   test account and email to testers only: tools/preview/testsite.js (#426).
-// - Other GET /api/* (weather, forecast, resort status) is passed to the live site, without the visitor's sign-in; other
+// - GET /api/weather and /api/history/<id> run this branch's code with no stores and the test site's model files (#555).
+// - Other GET /api/* (forecast, resort status) is passed to the live site, without the visitor's sign-in; other
 //   changes (map help, reports, the Map Studio) answer with an empty reply.
 // - Pages and files carry the live site's security headers, with the full content policy enforced (docs/SECURITY_HEADERS.md).
 import { FILES } from './.build/manifest.js';
 import { radarResponse } from '../../worker/radar.js';
 import live, { GroupRoom as LiveGroupRoom, Accounts as LiveAccounts, ResortLog as LiveResortLog } from '../../worker/index.js';
-import { ownRoute, refuseSignIn, storeEnv, testEnv, testHeaders } from './testsite.js';
+import { ownRoute, refuseSignIn, storeEnv, testEnv, testHeaders, weatherEnv, weatherRoute } from './testsite.js';
 import { sessionFromCookie } from '../../worker/accounts.js';
 
 export class GroupRoom extends LiveGroupRoom { constructor(ctx, env) { super(ctx, storeEnv(env)); } }
@@ -50,6 +51,7 @@ async function answer(req, env, ctx) {
     }
     return res;
   }
+  if (weatherRoute(req.method, url.pathname)) return live.fetch(req, weatherEnv(env), ctx);
   if (url.pathname.startsWith('/api/')) {
     if (req.method === 'GET') {
       const r = await fetch(LIVE + url.pathname + url.search, { headers: { 'user-agent': 'skiwithme-preview' } });

@@ -5,6 +5,7 @@ import { SNOW_HISTORY_MIN_HOURS } from './score/explain.js';
 import { loadCatalog, searchResorts, sameName, resortFor, canForecast, hasHeights } from './resorts.js';
 import { VIEW_KEY, loadList, saveList, syncList, add, insertAt, sortRows, topPickId, closeCallIds } from './watchlist.js';
 import { loadHistory } from '../weather.js';
+import { snowDepthCard } from './snowdepth.js';
 import { createPinScreen } from './pinscreen.js';
 import { setupGrid } from './gridkeys.js';
 import { createTripScreen } from './tripscreen.js';
@@ -446,6 +447,7 @@ function dayBody(resort, forecast, day) {
     ${noSeason ? `<p class="fc-note">${t('Season dates unknown. This score assumes the lifts are running.')}</p>` : ''}
     <div class="boxes b3 fc-facts">${boxes}</div>
     ${hidden ? '' : `<p class="fc-note">${esc(t('Window timing confidence: {0}.', t(day.windowConfidence.level)))} ${esc(codeText(day.windowConfidence.reason))}</p>`}
+    ${/* safe: snowDepthCard escapes every value (src/forecast/snowdepth.js) */ snowDepthCard(f.history?.snowDepth, day, imperial())}
     ${detail}
     ${day.detail === 'hourly' || day.detail === 'windows' ? siteCard(resort, f, day) : ''}`;
 }

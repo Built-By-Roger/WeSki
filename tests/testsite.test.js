@@ -12,7 +12,7 @@ vi.mock('./.build/manifest.js', () => ({ FILES: { '/index.html': ['<p>app</p>', 
 vi.mock('../tools/preview/.build/manifest.js', () => ({ FILES: { '/index.html': ['<p>app</p>', 'text/html'] } }));
 
 const preview = await import('../tools/preview/worker.js');
-const { markPage, ownRoute, testEnv } = await import('../tools/preview/testsite.js');
+const { markPage, ownRoute, testEnv, weatherEnv, weatherRoute } = await import('../tools/preview/testsite.js');
 
 const jsonc = (f) => JSON.parse(readFileSync(f, 'utf8').replace(/(^|\s)\/\/.*$/gm, '').replace(/,(\s*[}\]])/g, '$1'));
 const site = jsonc('tools/preview/wrangler.jsonc'), live = jsonc('wrangler.assets.jsonc');
@@ -189,11 +189,23 @@ describe('which server answers', () => {
     expect((await setup({}, { hasPass: false }).post('/api/groups', {})).status).toBe(402);
   });
 
-  it('weather and the like: the live site, without the visitor\'s sign-in', async () => {
+  it('other reads: the live site, without the visitor\'s sign-in', async () => {
     const f = outside();
-    expect(await (await setup().call('/api/weather?lat=1', { headers: { cookie: 'sw_session=x' } })).json()).toEqual({ live: 1 });
-    expect(asked(f)).toEqual(['https://skiwithme.builtbyroger.app/api/weather?lat=1']);
+    expect(await (await setup().call('/api/resort-status?id=x', { headers: { cookie: 'sw_session=x' } })).json()).toEqual({ live: 1 });
+    expect(asked(f)).toEqual(['https://skiwithme.builtbyroger.app/api/resort-status?id=x']);
     expect(JSON.stringify(f.mock.calls[0][1])).not.toContain('sw_session');
+  });
+
+  it('weather and history (#555): the branch\'s own code, with the preview models and no stores', async () => {
+    const f = outside();
+    expect(weatherRoute('GET', '/api/weather')).toBe(true);
+    expect(weatherRoute('GET', '/api/history/stowe')).toBe(true);
+    expect(weatherRoute('POST', '/api/weather')).toBe(false);
+    expect(weatherRoute('GET', '/api/resort-status')).toBe(false);
+    expect((await setup().call('/api/weather?lat=1')).status).toBe(400);
+    expect(asked(f).some((u) => u.startsWith('https://skiwithme.builtbyroger.app'))).toBe(false);
+    const env = weatherEnv({ MAPS: 1, ASSETS: 2, RESORTLOG: 3, IP_SALT: 'x', FORECASTHIST: 4, ACCOUNTS: 5 });
+    expect(env).toEqual({ MAPS: 1, ASSETS: 2, RESORTLOG: 3, IP_SALT: 'x', MODELS_PREFIX: 'preview/forecast/models' });
   });
 
   it('settings that follow the account (#488): the test site\'s own accounts, never the live site', () => {

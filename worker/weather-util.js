@@ -39,6 +39,23 @@ export async function cachedJson(url, ttl, headers = {}, { timeoutMs = FETCH_TIM
   return data;
 }
 
+/**
+ * Fetch text (CSV, plain text) through Cloudflare's cache for ttl seconds, like cachedJson. A failure throws; nothing
+ * that failed is cached. Used by the measured-history adapters (worker/obs/) whose sources answer in CSV.
+ */
+export async function cachedText(url, ttl, headers = {}, { timeoutMs = FETCH_TIMEOUT_MS } = {}) {
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const key = new Request(url);
+  const hit = cache && (await cache.match(key));
+  if (hit) return hit.text();
+  count('out:weather');
+  const res = await fetch(url, { headers: { 'user-agent': UA, ...headers }, signal: AbortSignal.timeout(timeoutMs) });
+  if (!res.ok) throw new Error(`weather source ${res.status}`);
+  const body = await res.text();
+  if (cache) await cache.put(key, new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': `public, max-age=${ttl}` } }));
+  return body;
+}
+
 // ---------- local time helpers
 export function localParts(ms, tz) {
   const f = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });

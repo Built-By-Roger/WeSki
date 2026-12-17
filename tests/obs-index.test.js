@@ -1,0 +1,142 @@
+// The measured history of a resort from several outside sources (issue #555): which sources a site asks, how their
+// hours combine, how they lie over the forecast's history, and the request budget. Station answers are the recorded
+// fixtures of tests/fixtures/forecast/obs/ (each says where and when it was recorded in `_label`).
+import { describe, it, expect, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { combine, overlay, plan, measuredFor, OBS_ADAPTERS } from '../worker/obs/index.js';
+import { RESORT_STATIONS, STATIONS } from '../worker/obs-stations.js';
+import { ORDER } from '../worker/obs/list.js';
+
+const fixture = (name) => JSON.parse(readFileSync(new URL(`./fixtures/forecast/obs/${name}.json`, import.meta.url), 'utf8')).body;
+const NOW = 1797478432181; // 2026-12-17T03:33:52Z, when the SNOTEL fixtures were recorded
+const H = 3600e3;
+const PARK_CITY = { id: 'park-city', place: { lat: 40.651, lon: -111.508, top: 3049, base: 2080, blat: 40.651, blon: -111.508, tz: 'America/Denver' } };
+const ZURICH = { id: 'nowhere', place: { lat: 47.37, lon: 8.54, top: 900, base: 400, blat: 47.37, blon: 8.54, tz: 'Europe/Zurich' } };
+
+describe('which sources a site asks', () => {
+  it('keeps every source in one order, each once', () => {
+    expect(OBS_ADAPTERS.map((a) => a.id)).toEqual(ORDER);
+    expect(OBS_ADAPTERS.every(Boolean)).toBe(true);
+  });
+
+  it('Park City: SNOTEL stations from the table first, then the NWS stations', () => {
+    const summit = plan(PARK_CITY, 'summit', {}).map((p) => p.adapter.id);
+    expect(summit[0]).toBe('snotel');
+    expect(summit).toContain('nws-obs');
+    expect(plan(PARK_CITY, 'summit', {}, 'depth').map((p) => p.adapter.id)).toEqual(['snotel', 'ghcn']);
+    const station = plan(PARK_CITY, 'summit', {})[0].station;
+    expect(station).toMatchObject({ id: '814:UT:SNTL', name: 'Thaynes Canyon' });
+    expect(station.tz).toBe(-8); // the adapter's own extra, kept by the table
+  });
+
+  it('leaves out a source that needs a key nobody gave, and asks it once the key exists', () => {
+    const where = { id: 'x', place: { ...ZURICH.place } };
+    const old = RESORT_STATIONS.x;
+    RESORT_STATIONS.x = { s: { h: [['frost:SN1', 2, 10]] } };
+    STATIONS['frost:SN1'] = [47.37, 8.54, 900, 'test'];
+    try {
+      expect(plan(where, 'summit', {}).some((p) => p.adapter.id === 'frost')).toBe(false);
+      expect(plan(where, 'summit', { FROST_CLIENT_ID: 'set' }).some((p) => p.adapter.id === 'frost')).toBe(true);
+    } finally {
+      delete RESORT_STATIONS.x; delete STATIONS['frost:SN1'];
+      if (old) RESORT_STATIONS.x = old;
+    }
+  });
+
+  it('the table names only stations it lists, each with a sane height', () => {
+    for (const [id, sites] of Object.entries(RESORT_STATIONS)) {
+      for (const kinds of Object.values(sites)) for (const refs of Object.values(kinds)) for (const [key, km] of refs) {
+        expect(STATIONS[key], `${id} ${key}`).toBeDefined();
+        expect(km).toBeLessThanOrEqual(40);
+      }
+    }
+    for (const [key, [lat, lon, alt]] of Object.entries(STATIONS)) {
+      expect(Math.abs(lat) <= 90 && Math.abs(lon) <= 180, key).toBe(true);
+      expect(alt > -100 && alt < 5000, key).toBe(true);
+    }
+  });
+});
+
+describe('combining sources', () => {
+  const a = (ms, x) => ({ ms, src: 'snotel', model: 'obs:snotel', issued: ms, ...x });
+  const b = (ms, x) => ({ ms, src: 'nws-obs', model: 'obs:nws', issued: ms, ...x });
+
+  it('takes each field from the best source that measured it, and says which', () => {
+    const out = combine([[a(0, { t: -5, snow: 1, wind: null, depth: 80 })], [b(0, { t: -3, snow: 0, wind: 6, gust: 9 })]]);
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({ t: -5, snow: 1, wind: 6, gust: 9, depth: 80, snowMeasured: true, src: 'snotel+nws-obs' });
+    expect(out[0].fieldSrc).toEqual({ t: 'snotel', snow: 'snotel', wind: 'nws-obs', gust: 'nws-obs' });
+  });
+
+  it('never makes up a value: an hour with no snowfall measured is not counted as measured', () => {
+    const out = combine([[a(0, { t: -5, snow: null })]]);
+    expect(out[0].snow).toBeUndefined();
+    expect(out[0].snowMeasured).toBe(false);
+  });
+});
+
+describe('measured hours over the forecast history', () => {
+  const forecastRow = (ms, x = {}) => ({ ms, t: 1, feels: -2, snow: 0.5, wind: 5, gust: 8, vis: 9000, code: 71, issued: 1, src: 'met', model: 'met_nordic', ...x });
+
+  it('replaces only what was measured and keeps the rest of the forecast hour', () => {
+    const [r] = overlay([forecastRow(0)], combine([[{ ms: 0, t: -4, snow: 0, src: 'snotel', model: 'obs:snotel' }]]));
+    expect(r).toMatchObject({ t: -4, snow: 0, wind: 5, gust: 8, vis: 9000, snowMeasured: true, src: 'snotel+met' });
+    // dry measured hour: the forecast's snow code is no longer true and the sky was not measured
+    expect(r.code).toBeNull();
+    expect(r.measured).toEqual({ t: 'snotel', snow: 'snotel' });
+  });
+
+  it('a dry measured hour keeps a forecast code without precipitation; a wet one gets the code of what fell', () => {
+    expect(overlay([forecastRow(0, { code: 3 })], combine([[{ ms: 0, t: -4, snow: 0, src: 'snotel' }]]))[0].code).toBe(3);
+    expect(overlay([forecastRow(0, { code: 0 })], combine([[{ ms: 0, t: -4, snow: 2, src: 'snotel' }]]))[0].code).toBeGreaterThanOrEqual(71);
+  });
+
+  it('adds measured hours the store never had, with nothing filled in', () => {
+    const out = overlay([], combine([[{ ms: H, t: -2, snow: 0, src: 'imis' }]]));
+    expect(out).toEqual([expect.objectContaining({ ms: H, t: -2, snow: 0, wind: null, gust: null, vis: null, snowMeasured: true })]);
+  });
+});
+
+describe('asking the sources', () => {
+  // Park City's stations answer from the recorded Thaynes Canyon data; every other source fails (as when it is down)
+  const io = (calls) => ({
+    env: {},
+    json: async (url) => {
+      calls.push(url);
+      if (url.includes('awdbRestApi') && url.includes('/data?') && url.includes('814%3AUT%3ASNTL')) return fixture('snotel-thaynes');
+      if (url.includes('awdbRestApi') && url.includes('/stations?')) return fixture('snotel-stations').filter((s) => url.includes(encodeURIComponent(s.stationTriplet)));
+      throw new Error('not recorded');
+    },
+    text: async (url) => { calls.push(url); throw new Error('not recorded'); },
+  });
+
+  it('measures Park City\'s summit at Thaynes Canyon with its snow depth, and keeps to the budget', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const calls = [];
+    const got = await measuredFor({}, PARK_CITY, NOW, { io: io(calls) });
+    vi.restoreAllMocks();
+    expect(got.summit.length).toBeGreaterThan(48);
+    expect(got.summit.every((r) => r.ms < NOW && r.ms >= NOW - 97 * H)).toBe(true);
+    expect(got.summit.some((r) => r.snowMeasured)).toBe(true);
+    expect(got.depth).toMatchObject({ source: 'snotel', station: 'Thaynes Canyon', site: 'summit', analysis: false });
+    expect(got.depth.cm).toBeGreaterThan(0);
+    expect(got.sources).toContain('snotel');
+    expect(got.requests).toBeLessThanOrEqual(24);
+    expect(calls.length).toBeLessThanOrEqual(24);
+  });
+
+  it('a tight budget asks fewer sources and never more', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const calls = [];
+    const got = await measuredFor({}, PARK_CITY, NOW, { io: io(calls), budget: 3 });
+    vi.restoreAllMocks();
+    expect(got.requests).toBeLessThanOrEqual(3);
+  });
+
+  it('a resort with no station and no gridded source gives nothing, without asking anyone', async () => {
+    const calls = [];
+    const got = await measuredFor({}, { id: 'none', place: { lat: -45, lon: 170, top: 2000, base: 1000, blat: -45, blon: 170, tz: 'Pacific/Auckland' } }, NOW, { io: io(calls) });
+    expect(got).toMatchObject({ summit: [], base: [], depth: null, sources: [], requests: 0 });
+    expect(calls).toEqual([]);
+  });
+});

@@ -33,6 +33,8 @@ export const CODE_TEXT = {
   CR_STALE: 'This forecast is {0} hours old, so conditions may have changed.',
   CR_HISTORY_COVERED: 'Recent snow history is measured and complete.',
   CR_NO_OBSERVATIONS: 'Recent snow history comes from the weather model, not measurements, so confidence stays at Medium.',
+  CR_MODELS_AGREE: 'Independent weather models agree on this day, so the coarse grid matters less ({0} compared).',
+  CR_MODELS_DISAGREE: 'Weather models disagree on this day: scores differ by up to {0} points across {1} models.',
   CR_COARSE_GRID: 'The weather model is coarse here (about {0} km), so mountain detail is rough.',
   CR_ELEVATION_MISMATCH: 'The weather model’s ground height is about {0} m from the resort, so temperatures may be off.',
   CR_FAR_AHEAD: 'This day is {0} days away, so details can still change.',

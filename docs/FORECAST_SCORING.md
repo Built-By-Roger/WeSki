@@ -1,6 +1,6 @@
-# Forecast scoring engine (version 1.9.0)
+# Forecast scoring engine (version 1.10.0)
 
-Issue #2, part of #1. Version 1.3.0 is issue #5 (snow history, confidence, detail levels); the server side is in `docs/FORECAST_HISTORY.md`. Version 1.4.0 is issue #9 (the upper-hold cap, see Calibration round 1). Version 1.5.0 is issue #8 (weather alerts as day notes; no ensemble source was feasible, see `docs/FORECAST_SOURCES.md`). Version 1.6.0 is issue #12 (a new explanation code, `EX_RAIN_AT_BASE_DRY`, found in the acceptance test). Version 1.7.0 is issue #51 (a `NT_VERY_COLD` day note; no weight or curve changed). Version 1.8.0 is issue #57 (ranges for days 6 to 8 from MeteoSwiss ensembles for Swiss resorts: new day fields `range` and a real `uncertainty`, see Ranges; no weight or curve changed). Version 1.9.0 is issue #551 (fixes from the accuracy check: hours of today that the source does not cover are taken from the recorded history instead of being invented, and the server-side input fixes in "Weather inputs (1.9.0)"; no weight or curve changed). Rules settled in #15. The engine is a pure ES module in `src/forecast/score/`: no network, no DOM, no clock. It turns the summit and base weather objects from `loadWeather()` into hourly and daily ski scores. This page is the contract for phase 2 (the calendar and day view). Change the shape here first, bump `SCORING_VERSION`, then change the code.
+Issue #2, part of #1. Version 1.3.0 is issue #5 (snow history, confidence, detail levels); the server side is in `docs/FORECAST_HISTORY.md`. Version 1.4.0 is issue #9 (the upper-hold cap, see Calibration round 1). Version 1.5.0 is issue #8 (weather alerts as day notes; no ensemble source was feasible, see `docs/FORECAST_SOURCES.md`). Version 1.6.0 is issue #12 (a new explanation code, `EX_RAIN_AT_BASE_DRY`, found in the acceptance test). Version 1.7.0 is issue #51 (a `NT_VERY_COLD` day note; no weight or curve changed). Version 1.8.0 is issue #57 (ranges for days 6 to 8 from MeteoSwiss ensembles for Swiss resorts: new day fields `range` and a real `uncertainty`, see Ranges; no weight or curve changed). Version 1.9.0 is issue #551 (fixes from the accuracy check: hours of today that the source does not cover are taken from the recorded history instead of being invented, and the server-side input fixes in "Weather inputs (1.9.0)"; no weight or curve changed). Version 1.10.0 is issue #555 (second forecast models: independent models that agree on a day can lift its confidence, models that disagree lower it, see Second models; measured history from outside sources; no weight or curve changed). Rules settled in #15. The engine is a pure ES module in `src/forecast/score/`: no network, no DOM, no clock. It turns the summit and base weather objects from `loadWeather()` into hourly and daily ski scores. This page is the contract for phase 2 (the calendar and day view). Change the shape here first, bump `SCORING_VERSION`, then change the code.
 
 ## Files
 
@@ -46,6 +46,8 @@ const out = scoreForecast(resort, weather, opts);
 | `elevationMismatchM` | Largest gap in metres between the model grid's ground height and the resort's summit or base. Default: worked out from `weather.gridElevation` and `resort.top`/`resort.base`; null when the source does not say |
 
 A caller that passes the `/api/weather` response as `weather` only needs to add `history`: the source fields above ride along in that response.
+
+`weather.models` (1.10.0, optional): `[{ id, label, family, run, resolutionKm, independent, summit, base }]` as `/api/weather` sends it (`docs/FORECAST_SOURCES.md`, "Second forecast models"). `summit` and `base` are `{ hourly }` in the weather's shape on the same hour labels; hours a model does not cover are null. They change confidence only, never a score or a number on screen. See Second models.
 
 `weather.ensemble` (1.8.0, optional, Swiss resorts only): `{ source: 'meteoswiss', model, run, time, summit, base }` as `/api/weather` sends it (see `docs/FORECAST_SOURCES.md`). `time` is local hour labels (hour starts) for whole local days from day 6 after the run's date; `summit` and `base` each hold `t`, `t10`, `t90` (°C, corrected to the site's height), `p`, `p10`, `p90` (mm in the hour), `w`, `w10`, `w90` (mean wind, m/s) and `g`, `g10`, `g90` (gust peak, m/s), one value per label, null where missing. See Ranges.
 
@@ -174,7 +176,7 @@ The engine only reads the numbers it is given, but these server rules (issue #55
 
 ## Confidence
 
-Rated separately for the day and for the timing of its best window. Every threshold is a first guess, uncalibrated, to be tuned in phase 8. There is still no second forecast to compare, so agreement between models is not a factor yet (phase 7).
+Rated separately for the day and for the timing of its best window. Every threshold is a first guess, uncalibrated, to be tuned in phase 8. Since 1.10.0 a second forecast model can move the day's level one step after the table below (see Second models).
 
 | Condition (first that applies) | Day level | Day reason |
 | --- | --- | --- |
@@ -191,10 +193,26 @@ Rated separately for the day and for the timing of its best window. Every thresh
 | Under 24 history hours measured by a station, snowfall included (an hour whose station gave no precipitation total does not count) | Medium | `CR_NO_OBSERVATIONS` |
 | Otherwise (0 to 2 days ahead, 48 or more history hours, 24 or more of them measured with snowfall, a fine grid, a model height within 500 m of the resort) | High | `CR_HISTORY_COVERED` |
 
-High needs measured snowfall, not only forecast hours or a station's temperature and wind standing in for history, so outside the USA (no observation source) it is not reached; phase 7 found no free second source with measured snowfall. An unknown model height (MET Norway does not report one) never lowers the level by itself.
+High needs measured snowfall, not only forecast hours or a station's temperature and wind standing in for history. Since issue #555 the history's measured hours come from outside sources in several countries (`docs/FORECAST_SOURCES.md`, "Measured history"), so High is reachable where a station near the resort measures precipitation or new snow. An unknown model height (MET Norway does not report one) never lowers the level by itself.
 A provisional mountain from a map pin (#6) with one point is passed to the engine with the same height for top and base, so it takes the one-estimate row above: Low, `CR_ONE_ESTIMATE`, and no separate summit value is ever shown. With two pins it is scored like any mountain with those two heights.
 
 Window timing: no window → Low, `WR_NO_WINDOW`; 3 or more days ahead → Low, `WR_TOO_FAR_AHEAD`; `stale`, `fetchAgeHours` of 6 or more or `ageHours` of 30 or more → Low, `WR_STALE` `[hours]`; `ageHours` of 18 or more → Medium, `WR_STALE` `[hours]`; assumed hours → Medium, `WR_HOURS_ASSUMED`; otherwise High, `WR_STABLE`, when the day is High and it is today or tomorrow, else Medium, `WR_STABLE`.
+
+## Second models (1.10.0)
+
+Issue #555. `weather.models` holds other forecast models for the same resort and hours (NOAA GFS and ECMWF IFS everywhere, GeoSphere's AROME in Austria, MeteoSwiss' local forecast in Switzerland; which ones and why in `docs/FORECAST_SOURCES.md`). The server leaves out a model of the main source's own family: MET Norway's global forecast is ECMWF IFS, so outside the Nordics ECMWF is not a second opinion and is not sent.
+
+1. **Scoring.** Each model is scored like the main forecast, with the same options (history, ski hours, grooming, closures), but no ensemble and no other models. A model hour the model does not cover is unknown; the 1.9.0 rule lets the history stand in for unknown hours of today before the first known one, as for the main source.
+2. **Which days.** A day is compared when the main day is `ok`, it is 0 to 6 days ahead, and at least one model's day is `ok` too. `day.models` lists `{ id, score, independent }` for those models (the unrounded score), and `day.agreement` is `{ n, spread }`: how many were compared and the largest gap in points between the main score and a model's.
+3. **Disagreement (spread of 15 points or more).** The level drops one step (High to Medium, Medium to Low; Low stays Low) with the reason `CR_MODELS_DISAGREE` `[spread, n]`. A day already Low keeps its own reason.
+4. **Agreement (every model within 8 points, at least one of them `independent`).** Only a day held at Medium by `CR_COARSE_GRID` can rise: the day is rated again as if the grid were fine, and if that gives High the day becomes High with `CR_MODELS_AGREE` `[n]`. Nothing else rises: two models agreeing does not make a far day near, an old forecast fresh or a missing measurement measured.
+5. **Between 8 and 15 points** nothing changes.
+6. **Independence.** `independent` is false where the main source already blends the model: the NWS grid starts from the National Blend of Models, which draws on GFS and ECMWF among others, so in the USA the models can lower confidence but never raise it. GFS, GeoSphere's AROME and MeteoSwiss' blend are independent of MET Norway's ECMWF.
+7. **Window confidence** follows the adjusted day level (High needs a High day, as before).
+
+**Measured history without wind (1.10.0).** The measured history (issue #555, `docs/FORECAST_HISTORY.md`) comes from stations that often measure no wind: SNOTEL, the Swiss and Japanese snow stations, many valley stations. A history hour that is measured (its `observed` flag is set) and has temperature and snowfall but no wind is still replayed through the snow surface, with no wind effect: the wind only ages fresh snow there (above 10 m/s), and an unknown wind is not taken as a strong one. Such an hour counts in `historyHours` and `observedHours` as any other. A forecast hour still needs its wind, and a history hour standing in for an unknown forecast hour (1.9.0) still needs its wind, because wind is scored there.
+
+The thresholds (8 and 15 points) are first guesses, about the width of one score band and of two; they are to be checked against the archive once it holds days with models. A model never changes a score, a window or anything else shown, only the confidence level and its reason.
 
 ## Detail levels
 
@@ -253,6 +271,7 @@ The engine returns `{ code, params }` and never a sentence. A parameter is a raw
 
 - `CR_ONE_ESTIMATE`, `CR_PARTIAL_SITES` (new), `CR_STALE` [hours], `CR_FAR_AHEAD` [days], `CR_SNOW_HISTORY_LIMITED` (new)
 - New in 1.3.0 (need ten translations in the screens' pull request): `CR_HISTORY_COVERED` (High: a measured, complete recent history), `CR_NO_OBSERVATIONS` (history is model hours only), `CR_COARSE_GRID` [km], `CR_ELEVATION_MISMATCH` [metres]
+- New in 1.10.0: `CR_MODELS_AGREE` [models compared] (High: independent models agree on a coarse-grid day), `CR_MODELS_DISAGREE` [largest gap in points, models compared]
 - `WR_HOURS_ASSUMED`, `WR_STABLE`, `WR_TOO_FAR_AHEAD`, `WR_NO_WINDOW` (new), `WR_STALE` [hours] (new in 1.3.0)
 - `IR_TOO_FEW_HOURS` [hours with data], `IR_SUMMIT_MISSING`, `IR_SERVICE_UNAVAILABLE`
 

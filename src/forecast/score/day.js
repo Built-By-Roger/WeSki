@@ -107,9 +107,10 @@ export function scoreDay({ date, rows, window, single, closure, daysAhead, ageHo
   if (!window_) flags.push('window_under_3h');
   const score = window_ ? DAY_WEIGHTS.mean * dayMean + DAY_WEIGHTS.window * window_.mean : dayMean;
   const drivers = dayDrivers(ski);
-  const confidence = dayConfidence({ single, partial, daysAhead, ageHours, fetchAgeHours, stale, history, resolutionKm, elevationMismatchM });
+  const confInputs = { single, partial, daysAhead, ageHours, fetchAgeHours, stale, history, resolutionKm, elevationMismatchM };
+  const confidence = dayConfidence(confInputs);
   const scoreByHour = new Map([...byHour].map(([h, r]) => [h, r.score]));
-  return {
+  return withConfInputs({
     ...base,
     skiHours,
     status: 'ok',
@@ -124,5 +125,10 @@ export function scoreDay({ date, rows, window, single, closure, daysAhead, ageHo
     confidence,
     windowConfidence: windowConfidence({ window: window_, assumed, daysAhead, stale, ageHours, fetchAgeHours, dayLevel: confidence.level }),
     flags,
-  };
+  }, confInputs);
+}
+
+// What dayConfidence read, kept out of the output (not enumerable) so second models can re-rate the day (models.js).
+function withConfInputs(day, inputs) {
+  return Object.defineProperty(day, 'confInputs', { value: inputs, enumerable: false });
 }

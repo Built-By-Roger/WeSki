@@ -9,13 +9,14 @@ export const ARCHIVE_KEEP_MS = 28 * 24 * HOUR;
 export const LAST_GOOD_MAX_AGE_MS = 48 * HOUR;
 export const RECORD_MIN_GAP_MS = 30 * 60e3;
 export const PENDING_HOURS = 48;
-const SITES = ['summit', 'base'];
+export const SITES = ['summit', 'base'];
 const DELETE_BATCH = 128;
 
 const round = (x, digits) => (x == null ? x : Math.round(x * 10 ** digits) / 10 ** digits);
 const pad = (ms) => String(ms).padStart(13, '0');
 const isObserved = (row) => row.src === 'nws-obs';
-const isMeasured = (row) => isObserved(row) && !row.snowEstimated;
+// measured: a station hour with its own precipitation total, or an hour whose snowfall an outside source measured (#555)
+const isMeasured = (row) => row.snowMeasured === true || (isObserved(row) && !row.snowEstimated && row.snowMeasured !== false);
 const isPromoted = (row) => row.observed === false;
 const hashOf = (value) => {
   let h = 0x811c9dc5;
@@ -93,6 +94,7 @@ export function toOpenMeteo(rows, tz) {
     hourly: {
       time: rows.map((r) => hourLabel(r.ms, tz)), temperature_2m: col('t'), apparent_temperature: col('feels'), snowfall: col('snow'),
       wind_speed_10m: col('wind'), wind_gusts_10m: col('gust'), visibility: col('vis'), weather_code: col('code'), observed: rows.map(isMeasured),
+      source: rows.map((r) => r.src ?? null),
     },
   };
 }
@@ -124,6 +126,18 @@ const knownSnow = (row) => row.snow != null;
 function coverage(rows) {
   const newest = rows.reduce((m, r) => Math.max(m, r.issued), 0);
   return { hours: rows.filter(knownSnow).length, observedHours: rows.filter(isMeasured).length, newestIssued: newest || null, sources: [...new Set(rows.map((r) => r.src))] };
+}
+
+/** `/api/history`'s body (without the id) from per-site rows: hours, where each came from, how old the newest is. */
+export function historyAnswer(bySite, tz, now) {
+  const cover = coverage(SITES.flatMap((s) => bySite[s] ?? []));
+  return {
+    ...Object.fromEntries(SITES.map((s) => [s, toOpenMeteo(bySite[s] ?? [], tz)])),
+    tz,
+    sources: cover.sources,
+    ageHours: cover.newestIssued == null ? null : round(Math.max(0, now - cover.newestIssued) / HOUR, 1),
+    coverage: Object.fromEntries(SITES.map((s) => [s, { hours: (bySite[s] ?? []).filter(knownSnow).length, observedHours: (bySite[s] ?? []).filter(isMeasured).length }])),
+  };
 }
 
 /** A site's history rows as of `now`: the stored rows plus the pending forecast hours that have passed since (issue #551). */
@@ -182,20 +196,18 @@ export class HistoryStore {
     return old.length;
   }
 
-  /** The last 72 hours in `/api/weather`'s shape, with where they came from and how old that is. */
-  async history(now = Date.now()) {
+  /** The stored rows per site as of `now`, and the time zone, or null before the first recording (issue #555 lays measurements over them). */
+  async historyRows(now = Date.now()) {
     const meta = await this.storage.get('meta');
     const hist = await this.storage.get('hist');
     if (!meta || !hist) return null;
-    const bySite = Object.fromEntries(SITES.map((s) => [s, rowsAsOf(hist, s, now)]));
-    const cover = coverage(SITES.flatMap((s) => bySite[s]));
-    return {
-      ...Object.fromEntries(SITES.map((s) => [s, toOpenMeteo(bySite[s], meta.place.tz)])),
-      tz: meta.place.tz,
-      sources: cover.sources,
-      ageHours: cover.newestIssued == null ? null : round(Math.max(0, now - cover.newestIssued) / HOUR, 1),
-      coverage: Object.fromEntries(SITES.map((s) => [s, { hours: bySite[s].filter(knownSnow).length, observedHours: bySite[s].filter(isMeasured).length }])),
-    };
+    return { tz: meta.place.tz, ...Object.fromEntries(SITES.map((s) => [s, rowsAsOf(hist, s, now)])) };
+  }
+
+  /** The last 96 hours in `/api/weather`'s shape, with where they came from and how old that is. */
+  async history(now = Date.now()) {
+    const stored = await this.historyRows(now);
+    return stored && historyAnswer(stored, stored.tz, now);
   }
 
   /** The last forecast that was fetched successfully, labelled stale, or null once it is older than LAST_GOOD_MAX_AGE_MS. */

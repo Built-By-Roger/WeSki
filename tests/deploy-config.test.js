@@ -149,7 +149,7 @@ describe('going live only with a release', () => {
       expect(wf.text, f).not.toContain('pull_request_target');
       for (const [name, job] of Object.entries(wf.jobs)) if (/secrets\W+CLOUDFLARE_API_TOKEN\b|\(\s*secrets\s*\)|secrets: *inherit/i.test(job)) withToken.push(`${f} ${name}`);
     }
-    expect(withToken.sort()).toEqual(['deploy.yml live', 'deploy.yml test-site', 'studio.yml rebuild', 'usage.yml usage']);
+    expect(withToken.sort()).toEqual(['deploy.yml live', 'deploy.yml test-site', 'forecast-models.yml models', 'studio.yml rebuild', 'usage.yml usage']);
   });
 
   it('the preview features are built without the deploy token, and sent with main\'s own code (#458)', () => {
