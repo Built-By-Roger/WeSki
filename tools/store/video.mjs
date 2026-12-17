@@ -194,6 +194,8 @@ const SCENE_RUN = {
     await where(c, route('trail', 'Lower West Run', { from: 150, speed: 0 }).pos(0));
     await c.page.waitForSelector('[data-act="pick-resort"][data-id="stowe"]', { timeout: 60000 });
     await c.page.waitForTimeout(12000);
+    // "Near me" on, as in the pictures (owner, 2026-12-13): A to Z the list starts with names like "3-5 Pigadia"
+    await c.page.click('[data-act="near-me"]'); await c.page.waitForTimeout(4000);
     let gps = false;
     await record(c, {}, {}, async (f) => {
       // a moment on the start screen, Stowe; the globe turns to it, then Ski Here
