@@ -17,7 +17,7 @@ info.update({
     "NSMotionUsageDescription": "Use the barometer and your motion (standing, walking, driving) for steadier vertical, quicker lift and run detection, and to leave walking and driving out of your ski stats. It stays on your phone.",
     "UIBackgroundModes": ["location"],
     "ITSAppUsesNonExemptEncryption": False,
-    "CFBundleShortVersionString": "1.2.1",
+    "CFBundleShortVersionString": "1.2.2",
     "CFBundleVersion": str(int(os.environ.get("GITHUB_RUN_NUMBER", "1")) * 10 + int(os.environ.get("GITHUB_RUN_ATTEMPT", "1"))),
     "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
     # iPads also stay upright (the template allows all four ways); full screen, as iPads only allow a fixed
