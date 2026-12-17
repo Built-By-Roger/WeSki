@@ -139,6 +139,8 @@ How it works (`worker/weather.js`, `worker/sources/`):
 - **`/api/weather` response.** Unchanged, plus two additive fields: `family` and `alerts: [{ event, level: 'watch' | 'advisory' | 'warning', from, to, source }]` (`from` and `to` are the resort's local `YYYY-MM-DDTHH:00`; `[]` when there are none). The scoring engine turns them into the day note `NT_WEATHER_ALERT` (see `docs/FORECAST_SCORING.md`); an alert never changes a score.
 - **What the Worker works out itself.** The answer uses Open-Meteo's field names (the source before 2026-11-21, no longer used), so `src/main.js` reads it unchanged. NWS temperatures are corrected from the grid cell's height to the summit and base. MET Norway's snowfall comes from precipitation and temperature, and its gusts are wind x 1.5 where it gives none. The freezing level comes from the summit and base temperatures where the NWS gives no snow level. Snow depth is not shown: neither source has it.
 
+The radar card's sources (live radar and forecast pictures, including NOAA's HRRR straight from its open data on AWS since #559) are listed in `docs/RADAR.md`.
+
 ### Live sources
 
 Every row here is called by the Worker today. Each can be removed on its own by taking it out of its list (`FORECAST_ADAPTERS` or `ALERT_ADAPTERS`).

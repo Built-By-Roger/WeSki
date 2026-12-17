@@ -29,6 +29,7 @@
 // Kept free of the other server files so the preview site (tools/preview/worker.js) can serve it too.
 import { mfKey, piafPlan, piafUrl, readTiff, piafPixels, png, MF } from './radar_mf.js';
 import { box, inMosaic, inAlaska, inCanada, inJapan, inEurope, frameTimes, futureFrames, liveTimes, SIZE, SOURCES, FUTURE_MAX_MIN, FUTURE_STEP_MIN, FUTURE_HOURS } from '../src/radar.js';
+import { hrrrFuture, gridResponse, gridsEnv } from './radar_grids.js'; // #559: HRRR grids from NOAA's open data, made by a scheduled job
 
 const NOAA = 'https://opengeo.ncep.noaa.gov/geoserver';
 const MRMS = {
@@ -283,10 +284,13 @@ async function plan(src, count, now = Date.now(), key = '') {
       src === 'us' ? future(count, now) : null,
     ]);
     const times = latest ? frameTimes(latest).filter((_, k, a) => (a.length - 1 - k) % 2 === 0).slice(-3) : [];
+    // #559: the same model straight from NOAA when that run is newer than the Mesonet's (worker/radar_grids.js)
+    const own = src === 'us' ? await hrrrFuture(gridsEnv(), fut?.frames?.length ? fut.init : null, now) : null;
     return {
       live: times.map((time) => ({ time, q: `l=b&t=${time}`, qt: `l=t&t=${times[times.length - 1]}` })),
-      future: (fut?.frames || []).map((f) => ({ time: f.time, q: `l=f&m=${f.m}&init=${fut.init}`, soft: true })),
-      made: fut?.frames?.length ? fut.init : null,
+      future: own ? own.frames.map((f) => ({ time: f.time, q: f.q, soft: true }))
+        : (fut?.frames || []).map((f) => ({ time: f.time, q: `l=f&m=${f.m}&init=${fut.init}`, soft: true })),
+      made: own ? own.init : fut?.frames?.length ? fut.init : null,
     };
   }
   if (src === 'ca') {
@@ -348,6 +352,7 @@ export async function radarResponse(url, { count, allow, env } = {}) {
   const key = mfKey(env);
   try {
     const q = Object.fromEntries(url.searchParams);
+    gridsEnv(arguments[1]?.env ?? null); // #559: the bucket the HRRR grids are read from ({ env } beside count and allow)
     if (url.pathname === '/api/radar') {
       if (q.src) {
         if (!Object.hasOwn(SOURCES, q.src)) return json({ error: 'No radar for that place' }, 400);
@@ -368,6 +373,10 @@ export async function radarResponse(url, { count, allow, env } = {}) {
       return new Response(img.body, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=3600' } });
     }
     const tile = url.pathname === '/api/radar/tile';
+    if (!tile && q.l === 'h' && (!q.src || q.src === 'us')) {   // #559: a picture cut from a grid in R2
+      const res = await gridResponse(gridsEnv(), q);
+      return res ? new Response(res.body, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=3600' } }) : json({ error: 'Not a radar picture this app shows' }, 400);
+    }
     const target = tile ? tileUrl(q) : imageUrl(q);
     if (!target) return json({ error: 'Not a radar picture this app shows' }, 400);
     // the ground does not change: a month; a weather picture for one time never changes either, but is soon unused
