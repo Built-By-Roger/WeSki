@@ -918,11 +918,6 @@ export default {
   1923: "Paraplu",
   1924: "Schatkist",
   1925: "Sneeuwvlokvlieger",
-  1926: "Herstellen",
-  1927: "Je rijder herstellen?",
-  1928: "Alles gaat terug naar het begin: kostuum, muts, kleuren en de rest.",
-  1929: "Geen skibril",
-  1930: "Je rider-look, naam, taal en andere instellingen gaan met dit account mee naar je andere apparaten. Opgeslagen skidagen blijven op elke telefoon.",
   // phone sensors and battery (#552)
   2201: "Sensoren van de telefoon",
   2202: "Kompas",
@@ -943,4 +938,9 @@ export default {
   2217: "Toegang tot beweging en stand is niet toegestaan, dus het kompas staat uit.",
   2218: "Fysieke activiteit is niet toegestaan, dus lopen en autorijden worden niet herkend. De barometer helpt nog steeds.",
   2219: "Toegang tot beweging staat uit voor SkiWithMe. Open om het te gebruiken iPhone-instellingen → SkiWithMe → Beweging en fitness.",
+  1926: "Herstellen",
+  1927: "Je rijder herstellen?",
+  1928: "Alles gaat terug naar het begin: kostuum, muts, kleuren en de rest.",
+  1929: "Geen skibril",
+  1930: "Je rider-look, naam, taal en andere instellingen gaan met dit account mee naar je andere apparaten. Opgeslagen skidagen blijven op elke telefoon.",
 };

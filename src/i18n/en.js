@@ -1425,11 +1425,6 @@ export default {
   1923: "Umbrella",
   1924: "Treasure chest",
   1925: "Snowflake kite",
-  1926: "Reset",
-  1927: "Reset your rider?",
-  1928: "Everything goes back to the starting look: costume, hat, colors and all.",
-  1929: "No goggles",
-  1930: "Your rider look, name, language and other settings follow this account to your other devices. Saved ski days stay on each phone.",
   // phone sensors and battery (#552)
   2201: "Phone sensors",
   2202: "Compass",
@@ -1450,4 +1445,9 @@ export default {
   2217: "Motion and orientation access was not allowed, so the compass is off.",
   2218: "Physical activity was not allowed, so walking and driving are not recognised. The barometer still helps.",
   2219: "Motion access is off for SkiWithMe. To use it, open iPhone Settings → SkiWithMe → Motion & Fitness.",
+  1926: "Reset",
+  1927: "Reset your rider?",
+  1928: "Everything goes back to the starting look: costume, hat, colors and all.",
+  1929: "No goggles",
+  1930: "Your rider look, name, language and other settings follow this account to your other devices. Saved ski days stay on each phone.",
 };

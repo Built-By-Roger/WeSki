@@ -918,11 +918,6 @@ export default {
   1923: "Guarda-chuva",
   1924: "Baú do tesouro",
   1925: "Pipa de floco de neve",
-  1926: "Repor",
-  1927: "Repor o seu esquiador?",
-  1928: "Tudo volta ao visual inicial: fantasia, chapéu, cores e o resto.",
-  1929: "Sem óculos",
-  1930: "O seu visual de rider, o nome, o idioma e as outras definições acompanham esta conta nos seus outros dispositivos. Os dias de ski guardados ficam em cada telefone.",
   // phone sensors and battery (#552)
   2201: "Sensores do telemóvel",
   2202: "Bússola",
@@ -943,4 +938,9 @@ export default {
   2217: "O acesso ao movimento e à orientação não foi permitido, por isso a bússola está desligada.",
   2218: "A atividade física não foi permitida, por isso caminhar e conduzir não são reconhecidos. O barómetro continua a ajudar.",
   2219: "O acesso ao movimento está desligado para a SkiWithMe. Para o usar, abre Definições do iPhone → SkiWithMe → Movimento e fitness.",
+  1926: "Repor",
+  1927: "Repor o seu esquiador?",
+  1928: "Tudo volta ao visual inicial: fantasia, chapéu, cores e o resto.",
+  1929: "Sem óculos",
+  1930: "O seu visual de rider, o nome, o idioma e as outras definições acompanham esta conta nos seus outros dispositivos. Os dias de ski guardados ficam em cada telefone.",
 };

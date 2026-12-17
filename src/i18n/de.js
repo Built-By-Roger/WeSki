@@ -918,11 +918,6 @@ export default {
   1923: "Regenschirm",
   1924: "Schatztruhe",
   1925: "Schneeflocken-Drachen",
-  1926: "Zurücksetzen",
-  1927: "Fahrer zurücksetzen?",
-  1928: "Alles kehrt zum Startaussehen zurück: Kostüm, Hut, Farben und alles andere.",
-  1929: "Keine Skibrille",
-  1930: "Dein Fahrer-Look, dein Name, die Sprache und die anderen Einstellungen folgen diesem Konto auf deine anderen Geräte. Gespeicherte Skitage bleiben auf dem jeweiligen Telefon.",
   // phone sensors and battery (#552)
   2201: "Sensoren des Handys",
   2202: "Kompass",
@@ -943,4 +938,9 @@ export default {
   2217: "Der Zugriff auf Bewegung und Ausrichtung wurde nicht erlaubt, deshalb ist der Kompass aus.",
   2218: "Körperliche Aktivität wurde nicht erlaubt, daher werden Gehen und Autofahren nicht erkannt. Das Barometer hilft trotzdem.",
   2219: "Der Zugriff auf Bewegungsdaten ist für SkiWithMe aus. Zum Nutzen öffne iPhone-Einstellungen → SkiWithMe → Bewegung & Fitness.",
+  1926: "Zurücksetzen",
+  1927: "Fahrer zurücksetzen?",
+  1928: "Alles kehrt zum Startaussehen zurück: Kostüm, Hut, Farben und alles andere.",
+  1929: "Keine Skibrille",
+  1930: "Dein Fahrer-Look, dein Name, die Sprache und die anderen Einstellungen folgen diesem Konto auf deine anderen Geräte. Gespeicherte Skitage bleiben auf dem jeweiligen Telefon.",
 };

@@ -6,7 +6,8 @@ import Capacitor
 
 /// SkiWithMe's phone sensors (#552), for ios-beta/native.js: the barometric altimeter (height changes), Core Motion
 /// activity (standing still, walking, in a car), the compass heading and the battery. Readings go to the app's own code
-/// on the phone only. ios-beta/configure.py adds this file to the Xcode project and registers the plugin below.
+/// on the phone only. ios-beta/configure.py adds this file to the Xcode project and its name to capacitor.config.json's packageClassList,
+/// where Capacitor finds the plugins it registers.
 /// Motion activity and the altimeter need the skier's yes to "Motion & Fitness" (NSMotionUsageDescription), asked by
 /// askMotion only when they switch motion sensors on.
 @objc(PhoneSensorsPlugin)
@@ -165,12 +166,5 @@ public class PhoneSensorsPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerD
             if device.batteryLevel >= 0 { data["level"] = Double(device.batteryLevel) }
             self.notifyListeners("battery", data: data)
         }
-    }
-}
-
-/// The app's web view, with the plugin above registered (ios-beta/configure.py points CapacitorView.swift here).
-class SkiWithMeBridgeViewController: CAPBridgeViewController {
-    override func capacitorDidLoad() {
-        bridge?.registerPluginInstance(PhoneSensorsPlugin())
     }
 }

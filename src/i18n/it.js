@@ -918,11 +918,6 @@ export default {
   1923: "Ombrello",
   1924: "Forziere",
   1925: "Aquilone a fiocco di neve",
-  1926: "Ripristina",
-  1927: "Ripristinare il tuo sciatore?",
-  1928: "Tutto torna all’aspetto iniziale: costume, cappello, colori e tutto il resto.",
-  1929: "Senza maschera",
-  1930: "Il tuo look da rider, il nome, la lingua e le altre impostazioni ti seguono con questo account sugli altri dispositivi. Le giornate di sci salvate restano su ogni telefono.",
   // phone sensors and battery (#552)
   2201: "Sensori del telefono",
   2202: "Bussola",
@@ -943,4 +938,9 @@ export default {
   2217: "L’accesso a movimento e orientamento non è stato concesso, quindi la bussola è spenta.",
   2218: "L’attività fisica non è stata consentita, quindi camminate e auto non vengono riconosciute. Il barometro aiuta comunque.",
   2219: "L’accesso al movimento è disattivato per SkiWithMe. Per usarlo, apri Impostazioni dell’iPhone → SkiWithMe → Movimento e fitness.",
+  1926: "Ripristina",
+  1927: "Ripristinare il tuo sciatore?",
+  1928: "Tutto torna all’aspetto iniziale: costume, cappello, colori e tutto il resto.",
+  1929: "Senza maschera",
+  1930: "Il tuo look da rider, il nome, la lingua e le altre impostazioni ti seguono con questo account sugli altri dispositivi. Le giornate di sci salvate restano su ogni telefono.",
 };

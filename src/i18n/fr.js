@@ -918,11 +918,6 @@ export default {
   1923: "Parapluie",
   1924: "Coffre au trésor",
   1925: "Cerf-volant flocon",
-  1926: "Réinitialiser",
-  1927: "Réinitialiser votre skieur ?",
-  1928: "Tout revient à l’apparence de départ : costume, chapeau, couleurs et le reste.",
-  1929: "Sans masque",
-  1930: "Ton look de rider, ton nom, la langue et les autres réglages te suivent avec ce compte sur tes autres appareils. Les journées de ski enregistrées restent sur chaque téléphone.",
   // phone sensors and battery (#552)
   2201: "Capteurs du téléphone",
   2202: "Boussole",
@@ -943,4 +938,9 @@ export default {
   2217: "L’accès au mouvement et à l’orientation n’a pas été autorisé, la boussole est donc désactivée.",
   2218: "L’activité physique n’a pas été autorisée : la marche et la voiture ne sont pas reconnues. Le baromètre aide quand même.",
   2219: "L’accès au mouvement est désactivé pour SkiWithMe. Pour l’utiliser, ouvre Réglages de l’iPhone → SkiWithMe → Mouvements et forme.",
+  1926: "Réinitialiser",
+  1927: "Réinitialiser votre skieur ?",
+  1928: "Tout revient à l’apparence de départ : costume, chapeau, couleurs et le reste.",
+  1929: "Sans masque",
+  1930: "Ton look de rider, ton nom, la langue et les autres réglages te suivent avec ce compte sur tes autres appareils. Les journées de ski enregistrées restent sur chaque téléphone.",
 };

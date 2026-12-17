@@ -918,11 +918,6 @@ export default {
   1923: "Paraguas",
   1924: "Cofre del tesoro",
   1925: "Cometa de copo de nieve",
-  1926: "Restablecer",
-  1927: "¿Restablecer tu esquiador?",
-  1928: "Todo vuelve al aspecto inicial: disfraz, gorro, colores y todo lo demás.",
-  1929: "Sin gafas",
-  1930: "Tu aspecto de rider, tu nombre, el idioma y los demás ajustes te siguen con esta cuenta a tus otros dispositivos. Los días de esquí guardados se quedan en cada teléfono.",
   // phone sensors and battery (#552)
   2201: "Sensores del teléfono",
   2202: "Brújula",
@@ -943,4 +938,9 @@ export default {
   2217: "No se permitió el acceso al movimiento y la orientación, así que la brújula está apagada.",
   2218: "No se permitió la actividad física, así que no se reconoce caminar ni conducir. El barómetro sigue ayudando.",
   2219: "El acceso al movimiento está desactivado para SkiWithMe. Para usarlo, abre Ajustes del iPhone → SkiWithMe → Movimiento y forma física.",
+  1926: "Restablecer",
+  1927: "¿Restablecer tu esquiador?",
+  1928: "Todo vuelve al aspecto inicial: disfraz, gorro, colores y todo lo demás.",
+  1929: "Sin gafas",
+  1930: "Tu aspecto de rider, tu nombre, el idioma y los demás ajustes te siguen con esta cuenta a tus otros dispositivos. Los días de esquí guardados se quedan en cada teléfono.",
 };

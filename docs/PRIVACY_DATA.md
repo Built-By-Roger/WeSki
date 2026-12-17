@@ -229,6 +229,33 @@ are deleted from the phone's `weski-map` cache at the next start-up with a serve
 deleted for lack of a pass: earlier days are only shown locked (`historyView` in `src/passrules.js`).
 `public/legal/privacy.html` ("What stays only on your phone") says the same.
 
+## Phone sensors and the battery flag (#552, 2026-12-17)
+
+What the phone reads, all used on the phone only (`src/sensors.js`, `ios-beta/native.js`, `ios-beta/PhoneSensorsPlugin.*`):
+- **Barometer and motion activity** (phone apps only): the air-pressure height change (iPhone `CMAltimeter`, Android
+  pressure sensor) and the phone's own guess "standing still / walking / in a car" (iPhone Core Motion activity, Android
+  Activity Recognition). Off until the skier says yes: asked once, the first time a ski day is recorded (`askMotionSensors`
+  in `src/main.js`, two buttons, never pre-ticked), and a switch in More → Appearance & advanced (`prefs motion`). Yes
+  brings up iOS's Motion & Fitness question (`NSMotionUsageDescription`) or Android's Physical activity question
+  (`ACTIVITY_RECOGNITION`). On Android the barometer needs no permission, so it still works when Physical activity is
+  refused. They change only the heights and states of the ski day on the phone (`src/height.js`, `src/activity.js`,
+  `src/tracker.js`) and the rider's pose; nothing about them is stored or sent.
+- **GPS height** and its accuracy: already part of every position, now used in the same height (`src/height.js`).
+- **Compass** (website: DeviceOrientation, the iPhone asks for motion and orientation access when the switch is turned
+  on; phone apps: the phone's heading, no permission): only while the map is open. It turns the rider figure while
+  standing, so the heading already sent to the group with a shared position (`hdg`) can now be the compass direction.
+- **Battery** (phone apps; on the website only browsers with `navigator.getBattery`, Chrome): level, charging and Low
+  Power Mode / Battery Saver, for the battery saver (`src/battery.js`: a lighter map, and in the phone apps a position
+  only every 8 m instead of 2 m). Not stored, not sent.
+
+What is sent: **only the "battery low" flag**, and only with "Warn my group when my battery is low" switched on (Group
+screen, `prefs batWarn`, off by default, kept on the phone and not with the account). Then each shared position carries
+`lowBat: true` while the battery is at 20% or less and not charging (`shareLowBattery`), and the room keeps it with the
+position (`worker/room.js` accepts only `true`) and shows it to the group; it goes with the position (12 hours after the
+group's last activity at most). Never the level, and no history: a later position without the flag replaces it.
+The new switches are not among the settings that follow an account (`src/settingsync.js`): a phone permission belongs to
+that phone.
+
 ## Phone backups (#323, owner 2026-12-15)
 
 In the iPhone and Android apps the phone's own backup and a move to a new phone keep the app's data, so saved ski days,
@@ -357,33 +384,6 @@ The group code is the only key to a group (#223, 2026-11-30):
   once that email has gone; if it fails, they are kept (also after the group ends) and the email is tried again every
   hour. The room also keeps a count of today's reports, and who reported whom for at most 40 people.
 - Not done: codes are still 6 characters.
-
-## Phone sensors and the battery flag (#552, 2026-12-17)
-
-What the phone reads, all used on the phone only (`src/sensors.js`, `ios-beta/native.js`, `ios-beta/PhoneSensorsPlugin.*`):
-- **Barometer and motion activity** (phone apps only): the air-pressure height change (iPhone `CMAltimeter`, Android
-  pressure sensor) and the phone's own guess "standing still / walking / in a car" (iPhone Core Motion activity, Android
-  Activity Recognition). Off until the skier says yes: asked once, the first time a ski day is recorded (`askMotionSensors`
-  in `src/main.js`, two buttons, never pre-ticked), and a switch in More → Appearance & advanced (`prefs motion`). Yes
-  brings up iOS's Motion & Fitness question (`NSMotionUsageDescription`) or Android's Physical activity question
-  (`ACTIVITY_RECOGNITION`). On Android the barometer needs no permission, so it still works when Physical activity is
-  refused. They change only the heights and states of the ski day on the phone (`src/height.js`, `src/activity.js`,
-  `src/tracker.js`) and the rider's pose; nothing about them is stored or sent.
-- **GPS height** and its accuracy: already part of every position, now used in the same height (`src/height.js`).
-- **Compass** (website: DeviceOrientation, the iPhone asks for motion and orientation access when the switch is turned
-  on; phone apps: the phone's heading, no permission): only while the map is open. It turns the rider figure while
-  standing, so the heading already sent to the group with a shared position (`hdg`) can now be the compass direction.
-- **Battery** (phone apps; on the website only browsers with `navigator.getBattery`, Chrome): level, charging and Low
-  Power Mode / Battery Saver, for the battery saver (`src/battery.js`: a lighter map, and in the phone apps a position
-  only every 8 m instead of 2 m). Not stored, not sent.
-
-What is sent: **only the "battery low" flag**, and only with "Warn my group when my battery is low" switched on (Group
-screen, `prefs batWarn`, off by default, kept on the phone and not with the account). Then each shared position carries
-`lowBat: true` while the battery is at 20% or less and not charging (`shareLowBattery`), and the room keeps it with the
-position (`worker/room.js` accepts only `true`) and shows it to the group; it goes with the position (12 hours after the
-group's last activity at most). Never the level, and no history: a later position without the flag replaces it.
-The new switches are not among the settings that follow an account (`src/settingsync.js`): a phone permission belongs to
-that phone.
 
 ## App Store labels, privacy manifest and licence text (2026-12-11, #329)
 
