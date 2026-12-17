@@ -9,6 +9,8 @@ Reads https://bulletinv3.lumiplan.pro/bulletin.php?station=<station>&lang=fr, wh
 Each piste is written under the spelling our map uses (matching ignores accents, case, punctuation and a leading
 "le/la/les/l'/piste") and under the bulletin's own spelling. --alias gives pairs checked by hand where the two spell a
 run differently (one map name may take several bulletin names: the harder colour counts). A name listed with two colours keeps the harder one.
+"--from <file>" in place of the station reads "name | colour" lines taken from another typed list of the resort
+(its website's piste status page), so the same matching is used.
 Writes $RATINGS_WORK/<id>/notes.txt; then run ratings_finish.py <id> "<source>" --colour."""
 import html, json, os, re, subprocess, sys, unicodedata
 
@@ -44,7 +46,12 @@ def main():
     a = sys.argv[1:]
     rid, stations = a[0], a[1].split(",")
     sect = re.compile(a[a.index("--sector") + 1], re.I) if "--sector" in a else None
-    rows = [r for s in stations for r in read(s)]
+    if stations == ["--from"]:
+        stations = [a[2]]
+        rows = [("", "DOWNHILL_SKIING_" + c.strip().upper(), n.strip()) for n, c in
+                (l.rsplit("|", 1) for l in open(a[2], encoding="utf-8") if "|" in l)]
+    else:
+        rows = [r for s in stations for r in read(s)]
     if "--list" in a:
         seen = {}
         for s, t, n in rows:
@@ -68,7 +75,7 @@ def main():
                 pistes[k] = (n, c)
         elif t in LIFT and n:
             lifts.append(n)
-    lines, hit = [f"# Lumiplan bulletin, station {', '.join(stations)}" + (f", sectors /{sect.pattern}/" if sect else "")], 0
+    lines, hit = [f"# typed list, {', '.join(stations)}" + (f", sectors /{sect.pattern}/" if sect else "")], 0
     for k, (n, c) in sorted(pistes.items()):
         names = set(ours.get(k, ())) | {n}
         hit += k in ours
