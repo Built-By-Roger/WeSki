@@ -39,7 +39,7 @@ export function radarCard(place) {
 
 const bitmap = async (url) => {
   const whole = wholeBox(url);   // a picture of a whole area (the Alps' own radar): this mountain's square is cut out of it
-  if (whole) return alpsBitmap(url, whole, box(...['lat', 'lon'].map((k) => +new URL(url, 'https://x').searchParams.get(k))), SIZE);
+  if (whole) return alpsBitmap(url, whole, box(...['lat', 'lon'].map((k) => +new URLSearchParams(url.split('?')[1]).get(k))), SIZE);
   const r = await fetch(url);
   if (!r.ok) throw new Error(`radar ${r.status}`);
   const bmp = await createImageBitmap(await r.blob());
