@@ -174,6 +174,7 @@ export function createTripScreen(ctx) {
         fc.returnSel = `[data-act="fc-trip-day"][data-r="${d.r}"][data-d="${d.d}"]`;
         fc.dayFrom = 'trip';
         fc.tod = null;
+        fc.fold = false;
         H().open('fcday', { id: d.r, date: d.d });
         return true;
       case 'fc-trip-notyet': {

@@ -55,7 +55,7 @@ describe('round 1 backtest on the recorded days', () => {
     expect(score('mammoth:2023-03-18')).toBeGreaterThan(score('mammoth:2023-03-14') + 20);
   });
 
-  it('keeps a summit gale day out of the Great band and at Fair or below at full hold', () => {
+  it('keeps a summit gale day under 70 and at 50 or below at full hold', () => {
     expect(picks['washington:2023-02-03'].hold).toBe(1);
     expect(picks['washington:2023-02-03'].score).toBeLessThanOrEqual(50.0001);
     expect(picks['washington:2023-01-31'].score).toBeLessThan(70);

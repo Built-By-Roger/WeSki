@@ -107,7 +107,9 @@ export function columnDates(forecasts, count = 9) {
   return [...dates].sort().slice(0, count);
 }
 
-const BANDS = [[85, 5, 'Epic'], [70, 4, 'Great'], [55, 3, 'Good'], [40, 2, 'Fair'], [0, 1, 'Poor']];
+// The words for a score (issue #547, owner 2026-12-16): Epic 90+, Great 80-89, Good 65-79, Fair 50-64, Poor under 50.
+// The shown (rounded) score decides, so 89.5 is Epic. Only Epic gets the green outline.
+export const BANDS = [[90, 5, 'Epic'], [80, 4, 'Great'], [65, 3, 'Good'], [50, 2, 'Fair'], [0, 1, 'Poor']];
 
 export function bandOf(score) {
   const shown = roundHalfUp(score);
