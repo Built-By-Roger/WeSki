@@ -1,6 +1,9 @@
 // Second forecast models move a day's confidence, never its score (1.10.0, issue #555; docs/FORECAST_SCORING.md,
 // "Second models"). Built forecasts, not recordings: the rule is about scores agreeing, whatever the weather.
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { loadForecast } from '../src/forecast/data.js';
+import { forecastPoints } from '../src/forecast/catalog.js';
+import { loadWeather } from '../src/weather.js';
 import { scoreForecast, ALL_CODES, SCORING_VERSION } from '../src/forecast/score/index.js';
 import { CODE_TEXT } from '../src/forecast/text.js';
 import EN from '../src/i18n/en.js';
@@ -97,5 +100,42 @@ describe('measured history without wind (1.10.0)', () => {
     expect(level(measured.days[0])).toEqual(['High', 'CR_HISTORY_COVERED']);
     const guessed = scoreForecast(RESORT, main(), { history: { summit: block(false), base: block(false) } });
     expect(guessed.inputs).toMatchObject({ historyHours: 0, observedHours: 0 });
+  });
+});
+
+// From the server's answer to the engine (bug found in #557: the app dropped `models`, so confidence on the phone never
+// saw them). A /api/weather-shaped body goes through loadWeather and loadForecast into scoreForecast.
+describe('second models reach the engine in the app', () => {
+  const resort = { id: 'stowe', name: 'Stowe', tz: 'America/New_York', lat: 44.5376, lon: -72.8142, baseLat: 44.5107, baseLon: -72.7674, top: 1116, base: 399 };
+  const now = Date.UTC(2026, 0, 10, 13);
+  let mem;
+  beforeEach(() => { mem = new Map(); vi.stubGlobal('localStorage', { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v), removeItem: (k) => mem.delete(k) }); });
+  afterEach(() => vi.unstubAllGlobals());
+
+  const serve = (body) => vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(body), { status: 200 })));
+  const load = () => loadForecast(resort, true, loadWeather, () => Promise.resolve(null), now, () => ({ data: history }));
+
+  it('a model in /api/weather lowers the day it disagrees on, as the engine alone does', async () => {
+    serve({ source: 'nws', family: 'nws', ...main(), models: [{ ...stormy('gfs'), label: 'NOAA GFS', family: 'gfs', run: '2026-01-10T06:00Z', resolutionKm: 25 }, { id: 'broken', summit: {}, base: null }] });
+    const out = await load();
+    expect(out.weather.models.map((m) => m.id)).toEqual(['gfs']); // the malformed one is dropped
+    const day = out.scored.days[0];
+    expect(day.models).toEqual([expect.objectContaining({ id: 'gfs', independent: true })]);
+    expect(day.agreement.n).toBe(1);
+    expect(day.confidence.reason.code).toBe('CR_MODELS_DISAGREE');
+    const engine = scoreForecast(RESORT, main({ models: [stormy('gfs')] }), { history, today: day.date });
+    expect(day.confidence.level).toBe(engine.days.find((d) => d.date === day.date).confidence.level);
+  });
+
+  it('without models nothing changes, and a saved forecast keeps its models', async () => {
+    serve({ source: 'nws', family: 'nws', ...main() });
+    const plain = await load();
+    expect(plain.weather.models).toBeUndefined();
+    expect(plain.scored.days[0].agreement).toBeUndefined();
+    serve({ source: 'nws', family: 'nws', ...main(), models: [stormy('gfs')] });
+    await load();
+    const saved = await loadWeather(forecastPoints(resort));
+    expect(saved.cached).toBe(true);
+    expect(saved.models.map((m) => m.id)).toEqual(['gfs']);
   });
 });

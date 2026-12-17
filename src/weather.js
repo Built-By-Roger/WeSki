@@ -23,6 +23,17 @@ export function describeCode(c) {
  * place: {lat, lon, top (m), base (m), tz}. Returns {at, cached, summit, base} where each of
  * summit/base is the raw Open-Meteo object (metric units: °C, cm snowfall, m/s wind, m depth).
  */
+/**
+ * The server's second forecast models (issue #555), kept only when each has hourly summit and base values: the engine
+ * uses them for confidence alone (docs/FORECAST_SCORING.md, "Second models"). Anything else is dropped, never guessed.
+ */
+export function validModels(models) {
+  const hourly = (site) => Array.isArray(site?.hourly?.time) && site.hourly.time.length > 0;
+  return (Array.isArray(models) ? models : [])
+    .filter((m) => m && typeof m.id === 'string' && hourly(m.summit) && hourly(m.base))
+    .map((m) => ({ id: m.id, label: String(m.label ?? m.id), family: String(m.family ?? ''), run: m.run ?? null, resolutionKm: Number.isFinite(m.resolutionKm) ? m.resolutionKm : null, independent: m.independent === true, summit: m.summit, base: m.base }));
+}
+
 export async function loadWeather(place, force = false, { allowStale = false } = {}) {
   const key = 'weather2:' + place.id;
   const hit = prefs.get(key, null);
@@ -41,6 +52,7 @@ export async function loadWeather(place, force = false, { allowStale = false } =
       ...(data.ensemble ? { ensemble: data.ensemble } : {}),
       // estimated snow on the ground from the SNODAS analysis (US, issue #562); checked where it is read (src/forecast/snowpack.js)
       ...(data.snowpack ? { snowpack: data.snowpack } : {}),
+      ...(validModels(data.models).length ? { models: validModels(data.models) } : {}),
     };
     if (!data.stale) prefs.set(key, out);
     return out;
