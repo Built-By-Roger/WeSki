@@ -1,10 +1,10 @@
 // Send the Alps radar pictures made by tools/radar_jobs/alps.py to the R2 bucket the Worker reads (issue #561).
 //
-//   node tools/radar_jobs/upload.mjs <folder> --preview   the test site's copy: preview/radar/alps/...
-//   node tools/radar_jobs/upload.mjs <folder> --live      the live copy: radar/alps/... (the scheduled job on main only,
+//   node tools/radar_jobs/alps_upload.mjs <folder> --preview   the test site's copy: preview/radar/alps/...
+//   node tools/radar_jobs/alps_upload.mjs <folder> --live      the live copy: radar/alps/... (the scheduled job on main only,
 //                                                         when the owner has set RADAR_ALPS=live; never by hand without
 //                                                         the owner's approval)
-//   node tools/radar_jobs/upload.mjs have <file> --preview|--live   saves the index R2 holds now to <file> ({} when none)
+//   node tools/radar_jobs/alps_upload.mjs have <file> --preview|--live   saves the index R2 holds now to <file> ({} when none)
 //
 // Uploads the new pictures, then index.json (written last, so the Worker never lists a picture that is not there yet),
 // then deletes every picture the new index no longer lists: R2 keeps about 3 hours of MeteoSwiss pictures and one
@@ -19,7 +19,7 @@ const run = promisify(execFile);
 const args = process.argv.slice(2);
 const where = args.find((a) => a.startsWith('--'));
 const [dir, haveFile] = args[0] === 'have' ? [null, args[1]] : [args[0], null];
-if ((!dir && !haveFile) || !['--preview', '--live'].includes(where)) throw new Error('usage: node tools/radar_jobs/upload.mjs <folder>|have <file> --preview|--live');
+if ((!dir && !haveFile) || !['--preview', '--live'].includes(where)) throw new Error('usage: node tools/radar_jobs/alps_upload.mjs <folder>|have <file> --preview|--live');
 const PREFIX = where === '--live' ? 'radar/alps' : 'preview/radar/alps';
 const BUCKET = JSON.parse(readFileSync('public/data/r2.json', 'utf8')).bucket;
 const TOKEN = process.env.CLOUDFLARE_API_TOKEN || 'placeholder-the-proxy-adds-the-real-token';

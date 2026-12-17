@@ -15,7 +15,7 @@ are 0. The colours on screen are the phone's own.
     python3 -I tools/radar_jobs/alps.py --out DIR [--have index.json]
 
 writes DIR/ms/<YYYYMMDDHHMM>.png, DIR/gs/<run YYYYMMDDHHMM>/<YYYYMMDDHHMM>.png for pictures not yet in R2 (`--have`:
-the index R2 holds now) and DIR/index.json, the new index (tools/radar_jobs/upload.mjs uploads them and deletes what the
+the index R2 holds now) and DIR/index.json, the new index (tools/radar_jobs/alps_upload.mjs uploads them and deletes what the
 index no longer lists). Keeps 3 hours of MeteoSwiss pictures and the newest nowcast run. Downloads are untrusted: run with
 python3 -I; only numbers are read from them.
 """

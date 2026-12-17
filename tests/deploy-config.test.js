@@ -158,7 +158,7 @@ describe('going live only with a release', () => {
     expect(Object.keys(wf.jobs)).toEqual(['pictures']);
     expect(wf.jobs.pictures).toMatch(/\n {4}if: github\.ref == 'refs\/heads\/main'\n {4}runs-on: ubuntu-latest\n {4}environment: production\b/);
     expect(wf.text).not.toMatch(/pull_request|wrangler|deploy\.mjs|maps_r2/);
-    expect([...wf.text.matchAll(/node (tools\/\S+)/g)].map((m) => m[1])).toEqual(['tools/radar_jobs/upload.mjs', 'tools/radar_jobs/upload.mjs']);
+    expect([...wf.text.matchAll(/node (tools\/\S+)/g)].map((m) => m[1])).toEqual(['tools/radar_jobs/alps_upload.mjs', 'tools/radar_jobs/alps_upload.mjs']);
   });
 
   it('the preview features are built without the deploy token, and sent with main\'s own code (#458)', () => {

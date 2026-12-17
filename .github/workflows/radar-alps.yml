@@ -50,8 +50,8 @@ jobs:
           for where in preview live; do
             if [ "$where" = "live" ] && [ "$TARGET" != "live" ]; then continue; fi
             out="$RUNNER_TEMP/alps-$where"
-            node tools/radar_jobs/upload.mjs have "$RUNNER_TEMP/have-$where.json" --$where
+            node tools/radar_jobs/alps_upload.mjs have "$RUNNER_TEMP/have-$where.json" --$where
             python -I tools/radar_jobs/alps.py --out "$out" --have "$RUNNER_TEMP/have-$where.json"
-            node tools/radar_jobs/upload.mjs "$out" --$where | tee -a "$GITHUB_STEP_SUMMARY"
+            node tools/radar_jobs/alps_upload.mjs "$out" --$where | tee -a "$GITHUB_STEP_SUMMARY"
             rm -rf "$out"
           done

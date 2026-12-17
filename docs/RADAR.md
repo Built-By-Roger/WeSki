@@ -159,7 +159,7 @@ cuts them into pictures and keeps them in R2; the Worker serves them and the pho
 | Keys and limits | none | no key; 5 calls a second, 240 an hour (per address). The job makes 1 call every 10 minutes and 1 more for each new run: about 10 an hour per copy |
 | Shown as | the live radar (the last 40 minutes: newest, -20, -40 minutes) | forecast pictures for the next 3 hours, every 15 minutes, then ICON-EU's hours |
 
-- **Job:** `tools/radar_jobs/alps.py` (Python with h5py, numpy, Pillow; run with `python3 -I`) and `tools/radar_jobs/upload.mjs`,
+- **Job:** `tools/radar_jobs/alps.py` (Python with h5py, numpy, Pillow; run with `python3 -I`) and `tools/radar_jobs/alps_upload.mjs`,
   run by `.github/workflows/radar-alps.yml` every 10 minutes on `main` (GitHub may start scheduled runs late). It fetches
   only what R2 lacks (at most the last hour after a gap), writes one PNG per time covering the source's whole area in Web
   Mercator (1,400 m a pixel, about 1 km on the ground; MeteoSwiss's Swiss LV95 grid is read with swisstopo's approximate
