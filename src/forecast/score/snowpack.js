@@ -12,9 +12,16 @@ export const AGE_SHIFT = curve([[3, 0], [10, 12]]);
 export const THIN_SHARE = curve([[15, 1], [50, 0]]);
 /**
  * Largest thin-cover penalty in surface points, by where the depth comes from: the resort's own report (its runs, snowmaking
- * included), a measured station, or only an analysis (which does not see snowmaking, so it can under-read groomed runs).
+ * included); a measured station (natural snow at one point: thin there means little natural terrain, but the groomed runs
+ * may have a machine-made base it cannot see); or only an analysis (natural snow, modelled, and it can under-read more).
  */
-export const THIN_MAX = { resort: 16, station: 16, analysis: 7 };
+export const THIN_MAX = { resort: 16, station: 11, analysis: 7 };
+/**
+ * The analysis' series dates snowfalls only where it holds a real snowpack: below this depth (cm, the deeper of its two
+ * cells on its newest day) its day-to-day changes are within its noise and a resort skis on machine-made snow it cannot
+ * age, so the series then gives no age (Stowe, 2026-12-16: 0 cm in the analysis while a station measured 15 cm).
+ */
+export const ANALYSIS_AGE_MIN_CM = 10;
 /** The resort's new-snow windows (field, days back the window reaches on the report's date). */
 const RESORT_WINDOWS = [['new48hCm', 1], ['new72hCm', 2], ['new7dCm', 6]];
 /** Settled base gained per cm of forecast snowfall at the base, for later days. */
@@ -97,7 +104,7 @@ export function snowpackByDate({ weather, history, snowpack, snowDepth, resortSn
 
   // snowfall days known before day 0: hours of the history (and of today), then rises of the analysed depth
   const snowDays = new Set([...snow].filter(([, v]) => Math.max(v.upper, v.base) >= SNOWFALL_DAY_CM).map(([d]) => d));
-  const series = analysis?.series ?? [];
+  const series = analysis && Math.max(analysis.baseCm ?? 0, analysis.summitCm ?? 0) >= ANALYSIS_AGE_MIN_CM ? analysis.series : [];
   for (let i = 1; i < series.length; i++) {
     const a = series[i - 1], b = series[i];
     if (daysFrom(a.date, b.date) !== 1) continue;

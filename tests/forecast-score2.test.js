@@ -110,6 +110,11 @@ describe('Score 2.0 (snow on the ground)', () => {
     expect(out.days.every((d) => d.snowpack.ageExact)).toBe(true);
   });
 
+  it('an analysis with almost no snow on the ground gives no age', () => {
+    const days = snowpackByDate({ weather: forecastOf(1), history: historyOf(3), snowpack: flatAnalysis(0, 4), today: TODAY, dates: [TODAY] });
+    expect(days.get(TODAY)).toMatchObject({ age: 3, ageExact: false, depthCm: 0, depthSource: 'analysis' });
+  });
+
   it('a rise of the analysed depth counts as a snowfall day', () => {
     const pack = flatAnalysis(100);
     pack.series[10] = { ...pack.series[10], summitCm: pack.series[10].summitCm + 4 };
@@ -127,7 +132,11 @@ describe('Score 2.0 (snow on the ground)', () => {
     expect(measured.snowpack).toMatchObject({ depthCm: 10, depthSource: 'station', age: 1 });
     expect(base - measured.score).toBeCloseTo(WEIGHTS.surface * THIN_MAX.station, 6);
     expect(base - analysed.score).toBeCloseTo(WEIGHTS.surface * THIN_MAX.analysis, 6);
-    expect(measured.explain).toEqual({ code: 'EX_THIN_BASE', params: [10] });
+    expect(measured.factors.map((f) => f.code)).toContain('F_THIN_BASE');
+    // the resort's own 10 cm base weighs most (its runs, snowmaking included) and leads the explanation
+    const reported = scoreForecast(RESORT, weather, { today: TODAY, history, snowDepth: station(60), resortSnow: { date: TODAY, baseCm: 10 } }).days[0];
+    expect(base - reported.score).toBeCloseTo(WEIGHTS.surface * THIN_MAX.resort, 6);
+    expect(reported.explain).toEqual({ code: 'EX_THIN_BASE', params: [10] });
     // a station is preferred over the analysis; a SNOWGRID-type analysis reading counts as an analysis
     const both = scoreForecast(RESORT, weather, { today: TODAY, history, snowDepth: station(60), snowpack: flatAnalysis(5) }).days[0];
     expect(both.snowpack).toMatchObject({ depthCm: 60, depthSource: 'station', thinShift: 0 });
@@ -179,8 +188,8 @@ describe('Score 2.0 (snow on the ground)', () => {
     const resort = { id: 'stratton', top: 1183, base: 607 };
     const s0 = (history) => scoreForecast(resort, stratton.weather, { today: '2026-12-17', history }).days.find((d) => d.date === '2026-12-17');
     const plain = { summit: stratton.history.summit, base: stratton.history.base };
-    expect(s0(plain).score - s0(stratton.history).score).toBeGreaterThan(5);
-    expect(s0(stratton.history).explain.code).toBe('EX_THIN_BASE');
+    expect(s0(plain).score - s0(stratton.history).score).toBeGreaterThan(4);
+    expect(s0(stratton.history).factors[0].code).toBe('F_THIN_BASE');
     const boat = fixture('real-steamboat-2026-12-17.json');
     const b = { id: 'steamboat', top: 3219, base: 2105 };
     const bPlain = { summit: boat.history.summit, base: boat.history.base };

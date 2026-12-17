@@ -225,14 +225,14 @@ Issue #564. Until 1.10.0 the snow surface started every day from 78 ("firm groom
 
 - **Switched on only by measured or analysed snow on the ground:** the resort's own snow report (`resortSnow`), a measured depth (`snowDepth`, a station at or above the base or SNOWGRID) or the SNODAS analysis (`snowpack`). With none of them every output field is exactly 1.10.0's (every 1.10.0 test passes unchanged, and the recorded 2026-12-17 days are compared field by field). The 72 hours of history alone never switch it on: they are mostly forecast hours.
 - **Only lowers.** It takes points off the surface component, never adds any. The hour, the predicted-hold cap, the best window and the day score all only fall when the surface falls, so no hour and no day can score higher than in 1.10.0 (tested).
-- **Bounded.** The surface loses at most 12 (age) + 16 (thin cover) = 28 points, capped at `SHIFT_MAX` 30, so a day loses at most 0.45 × 30 = 13.5 points (under the 15 asked for).
+- **Bounded.** The surface loses at most 12 (age) + 16 (thin cover, resort-reported) = 28 points, capped at `SHIFT_MAX` 30, so a day loses at most 0.45 × 30 = 13.5 points (under the 15 asked for).
 - **Smooth and deterministic.** Both curves are smoothsteps, with no step; the engine still reads no clock.
 
 ### Snow age
 
 Days since the last snowfall day, per forecast date (`snowpack.age`; `ageExact` is false when no snowfall day was found and the age is only a lower bound).
 
-1. A **snowfall day** is a local date with 5 cm or more (`SNOWFALL_DAY_CM`) at either site, summed over the history hours before the forecast and the forecast's own hours; or a day the SNODAS depth rose by 3 cm or more (`DEPTH_RISE_CM`) at the base or the summit cell from the day before (3 cm of settled depth is about 5 cm of new snow); or the measured depth rising 3 cm in 24 hours (dated today or yesterday); or the resort reporting 5 cm or more in the last 24 hours.
+1. A **snowfall day** is a local date with 5 cm or more (`SNOWFALL_DAY_CM`) at either site, summed over the history hours before the forecast and the forecast's own hours; or a day the SNODAS depth rose by 3 cm or more (`DEPTH_RISE_CM`) at the base or the summit cell from the day before (3 cm of settled depth is about 5 cm of new snow), only while the analysis holds 10 cm or more at one of its cells on its newest day (`ANALYSIS_AGE_MIN_CM`: below that its day-to-day changes are within its noise and the resort skis on machine-made snow it cannot age; then its series gives no age at all, Stowe 2026-12-16 read 0 cm there while a station measured 15 cm); or the measured depth rising 3 cm in 24 hours (dated today or yesterday); or the resort reporting 5 cm or more in the last 24 hours.
 2. Each later date counts one more day; a forecast date with 5 cm or more resets the age to 0 on that date.
 3. **No snowfall day found:** the age is at least the days the data covers (the history's first date, or the SNODAS series' first date, up to 14 days), or 7 days plus the report's age when the resort reports under 5 cm in 7 days (a report from today or yesterday only: the history covers the hours since, so a snowfall since would be seen).
 4. **The resort's windows cap it:** when the resort reports 5 cm or more in the last 48 hours, 72 hours or 7 days, the age on the report's date is at most 1, 2 or 6 days, whatever the hours say.
@@ -248,7 +248,7 @@ The base depth on day 0 (`snowpack.depthCm`, `depthSource`), first that is known
 | Source | `depthSource` | Largest penalty (`THIN_MAX`) | Why |
 | --- | --- | --- | --- |
 | The resort's own base depth (`resortSnow.baseCm`; 0 counts as not given: Tremblant reported 0 cm with 5 runs open) | `resort` | 16 | Its runs, snowmaking included |
-| A measured station at or above the base (#557 prefers one at or above mid-mountain; a station higher than the base can only overstate it) | `station` | 16 | Measured, but natural snow only |
+| A measured station at or above the base (#557 prefers one at or above mid-mountain; a station higher than the base can only overstate it) | `station` | 11 | Measured, but natural snow at one point: thin there means little natural terrain, while groomed runs may stand on a machine-made base it cannot see |
 | SNODAS base cell, or a depth marked as an analysis (SNOWGRID) | `analysis` | 7 | An analysis does not see snowmaking, so it can under-read groomed runs |
 
 Effect: `THIN_MAX × THIN_SHARE(depth)`, where `THIN_SHARE` is 1 at 15 cm or less and smooths to 0 at 50 cm (25 cm: 0.80; 30 cm: 0.61; 40 cm: 0.20). For later days the depth grows by 0.4 × the forecast snowfall at the base (`SETTLED_SHARE`: new snow settles to about 40% within days); melt is not subtracted, which can only make the penalty smaller. The thin-cover part does not fade with fresh snow: rocks stay under a few cm of new snow.
@@ -266,10 +266,11 @@ Effect: `THIN_MAX × THIN_SHARE(depth)`, where `THIN_SHARE` is 1 at 15 cm or les
 | --- | --- | --- | --- | --- |
 | Utah powder: Solitude, 2026-12-17 (real recorded weather) | measured 99 cm (Snowbird SNOTEL), snowfall 2 days before | 94.1 | 94.1 | none (age under 3 days, base over 50 cm) |
 | Utah, new snow: Deer Valley, 2026-12-17 (real) | resort 74 cm, 13 cm in 24 h | 92.4 | 92.4 | none |
-| Stowe after a 7-day dry spell, 30 cm base (`scenario-clear-groomer.json`, cold, calm, clear; SNODAS series with its last rise 7 days earlier) | station 30 cm, age 7 | 89.7 Epic | 82.1 Great | −7.6 (age −3.3, thin −4.4); explanation `EX_THIN_BASE` |
+| Stowe after a 7-day dry spell, 30 cm base (`scenario-clear-groomer.json`, cold, calm, clear; SNODAS series with its last rise 7 days earlier) | station 30 cm, age 7 | 89.7 Epic | 83.5 Great | −6.2 (age −3.3, thin −3.0); explanation `EX_OLD_SNOW` |
 | The same with only the SNODAS analysis (30 cm) | analysis 30 cm, age 7 | 89.7 | 84.6 | −5.1 (the gentle analysis penalty) |
-| Thin early season: Stratton, 2026-12-17 (real; resort says "coverage is very thin", closed that day) | resort 25 cm (station 18 cm), snow that day | 90.0 Epic | 84.2 Great | −5.8 (thin only; −7.1 with the station's 18 cm alone) |
-| Thin early season: Tremblant, 2026-12-17 (real; 5 of 130 runs open) | station 0 cm at the base | 72.2 | 65.0 | −7.2 (thin, at its largest) |
+| Thin early season: Stratton, 2026-12-17 (real; resort says "coverage is very thin", closed that day) | resort 25 cm (station 18 cm), snow that day | 90.0 Epic | 84.2 Great | −5.8 (thin only; −4.9 with the station's 18 cm alone) |
+| Thin early season: Tremblant, 2026-12-17 (real; 5 of 130 runs open) | station 0 cm at the base | 72.2 | 67.3 | −4.9 (a station's thin cover at its largest) |
+| Stowe, 2026-12-17 (real weather, history and SNODAS file of #566) | SNODAS 0 cm at both cells (so no age from it) | 82.8 | 79.7 | −3.1 (the gentle analysis penalty); with the Mount Mansfield station's 15 cm as well: 77.9 (−4.9) |
 
 ### Check against the resorts' own reports (2026-12-17)
 
@@ -280,7 +281,7 @@ Every mtnpowder feed asked for (ids 1, 2, 3, 4, 5, 6, 49, 57, 58, 59, 60, 61, 65
 | Stratton (1) | Machine Groomed Variable, base 25 cm, 3 cm in 7 days, very thin, closed 12-17 | resort 25 cm, age 0 | 78.6 → 65.8 | 90.0 → 84.2 | Yes |
 | Snowshoe (2) | Machine Groomed, base 0, closed | report 2 days old, base 0 (not given), no history | 77.7 → 77.7 | 88.4 → 88.4 | Same (no usable data) |
 | Blue Mountain PA (3) | "--", base 0, no runs open | base 0 (not given), report 2 days old | 23.1 → 23.1 | 66.0 → 66.0 | Same |
-| Tremblant (4) | Variable, 5 of 130 runs | station 0 cm | 38.4 → 22.4 | 72.2 → 65.0 | Yes |
+| Tremblant (4) | Variable, 5 of 130 runs | station 0 cm | 38.4 → 27.4 | 72.2 → 67.3 | Yes |
 | Winter Park (5) | Packed Powder, 41 cm in 7 days | resort 56 cm, age 1 | 89.4 → 89.4 | 90.3 → 90.3 | Yes (unchanged, rightly) |
 | Steamboat (6) | Powder, 84 cm in 7 days | resort 58 cm, age 0 | 96.2 → 96.2 | 95.0 → 95.0 | Yes (unchanged) |
 | Deer Valley (49) | New natural snow, 36 cm in 7 days | resort 74 cm, age 1 | 85.3 → 85.3 | 92.4 → 92.4 | Yes (unchanged) |
@@ -292,14 +293,14 @@ Every mtnpowder feed asked for (ids 1, 2, 3, 4, 5, 6, 49, 57, 58, 59, 60, 61, 65
 | Solitude (65) | Packed Powder | station 99 cm, age 2 | 93.0 → 93.0 | 94.1 → 94.1 | Yes (unchanged) |
 | Sugarbush (70) | Frozen Granular, base 46 cm, none in 7 days, 5 of 142 runs | resort 46 cm, age 8 or more | 79.3 → 69.6 | 89.8 → 85.5 | Yes, but not enough: still Epic |
 | Crystal Mountain (80) | Obstacles Exist, rain, closed | resort 48 cm, snow that day | 37.3 → 37.2 | 57.9 → 57.8 | Same (rain already scores it low) |
-| Arapahoe Basin (93) | Variable, 9 of 155 runs, closed | station 46 cm, age 2 | 93.8 → 93.3 | 94.3 → 94.0 | Same; both disagree with the report |
+| Arapahoe Basin (93) | Variable, 9 of 155 runs, closed | station 46 cm, age 2 | 93.8 → 93.4 | 94.3 → 94.1 | Same; both disagree with the report |
 
-**Verdict.** Score 2.0 agrees better with what the resorts report on 6 of the 16 (Stratton, Tremblant, Bear Mountain, Snow Summit, Sugarbush, and slightly Mammoth), leaves the 4 good-snow resorts (Winter Park, Steamboat, Deer Valley, Solitude) unchanged as it should, changes nothing that matters on the other 6 (no usable data, or rain or softening already scores the day), and is worse on none. It is still too generous where the trouble is limited terrain rather than the snow itself: Sugarbush (5 of 142 runs open on a 46 cm base) stays Epic at 85.5 and Arapahoe Basin (9 of 155 runs) at 94.0, because the base depth there is not thin and the engine does not know how many runs are open. That is left out on purpose (runs open is an operations fact, not a forecast); a later version could use it from the same feeds. This is one day of reports in early season, so it shows the direction, not a calibration.
+**Verdict.** Score 2.0 agrees better with what the resorts report on 6 of the 16 (Stratton, Tremblant, Bear Mountain, Snow Summit, Sugarbush, and slightly Mammoth), leaves the 4 good-snow resorts (Winter Park, Steamboat, Deer Valley, Solitude) unchanged as it should, changes nothing that matters on the other 6 (no usable data, or rain or softening already scores the day), and is worse on none. It is still too generous where the trouble is limited terrain rather than the snow itself: Sugarbush (5 of 142 runs open on a 46 cm base) stays Epic at 85.5 and Arapahoe Basin (9 of 155 runs) at 94.1, because the base depth there is not thin and the engine does not know how many runs are open. That is left out on purpose (runs open is an operations fact, not a forecast); a later version could use it from the same feeds. This is one day of reports in early season, so it shows the direction, not a calibration.
 
 ### What is not checked
 
-- No skier on a mountain has compared these scores with the snow (the owner cannot test at a mountain now); the numbers (12, 16, 7, 3 and 10 days, 15 and 50 cm) are first guesses chosen to be modest, to be checked against the archive and skier feedback (Calibration round 1's tools) once a season of 2.0 days exists.
-- The SNODAS input is coded against the agreed shape and tested with made-up series only; the real feed (#562) was not available when this was written.
+- No skier on a mountain has compared these scores with the snow (the owner cannot test at a mountain now); the numbers (12, 16, 11, 7, 3 and 10 days, 15 and 50 cm) are first guesses chosen to be modest, to be checked against the archive and skier feedback (Calibration round 1's tools) once a season of 2.0 days exists.
+- The SNODAS input is coded against the shape #566 sends and was tried on its recorded file for Stowe only (above); the tests use made-up series.
 - Resort-reported depths are the resort's own numbers and are not checked; a resort that reports generously only gets a milder thin-cover penalty.
 - Melt and rain on the base are not subtracted from the depth on later days.
 
