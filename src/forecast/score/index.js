@@ -48,7 +48,7 @@ const datesOf = (weather) => [...new Set((weather?.summit?.hourly?.time ?? weath
 
 /** Score 2.0's snow on the ground per date (snowpack.js): empty, so every score is 1.10.0's, without a measured depth or an analysis. */
 function snowpackOf(weather, opts, today) {
-  const snowpack = opts.snowpack ?? weather?.snowpack ?? opts.history?.snowEstimate ?? null;
+  const snowpack = opts.snowpack ?? weather?.snowpack ?? null;
   const snowDepth = opts.snowDepth ?? opts.history?.snowDepth ?? null;
   return snowpackByDate({ weather, history: opts.history, snowpack, snowDepth, resortSnow: opts.resortSnow, today, dates: datesOf(weather) });
 }

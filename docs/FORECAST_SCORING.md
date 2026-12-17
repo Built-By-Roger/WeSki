@@ -46,7 +46,7 @@ const out = scoreForecast(resort, weather, opts);
 | `resolutionKm` | Nominal grid spacing of the weather model. Default: `weather.resolutionKm` |
 | `elevationMismatchM` | Largest gap in metres between the model grid's ground height and the resort's summit or base. Default: worked out from `weather.gridElevation` and `resort.top`/`resort.base`; null when the source does not say |
 | `snowDepth` | (2.0.0) The measured snow depth `{ cm, at, analysis, change24h }` as `/api/history` sends it (`docs/FORECAST_SOURCES.md`, "Measured history and snow depth"). Default: `history.snowDepth` |
-| `snowpack` | (2.0.0) The US snow analysis (SNODAS, issue #562): `{ source, date, baseCm, summitCm, series: [{ date, baseCm, summitCm }] }`, up to 14 days oldest first, cm at the resort's base and summit cells. Default: `weather.snowpack`, else `history.snowEstimate` |
+| `snowpack` | (2.0.0) The US snow analysis (SNODAS, issue #562): `{ source, date, baseCm, summitCm, series: [{ date, baseCm, summitCm }] }`, up to 14 days oldest first, cm at the resort's base and summit cells. Default: `weather.snowpack` (as `/api/weather` sends it) |
 | `resortSnow` | (2.0.0) The resort's own snow report `{ date, baseCm, summitCm, new24hCm, new48hCm, new72hCm, new7dCm }` (cm or null) from the resort status (`statusToScoreOpts`, mtnpowder resorts only) |
 
 A caller that passes the `/api/weather` response as `weather` only needs to add `history`: the source fields above ride along in that response.
@@ -442,7 +442,7 @@ Ensemble ranges outside Switzerland, model agreement in confidence and day 9 (1.
 
 `tests/forecast-ensemble.test.js` covers the ranges (1.8.0): the MeteoSwiss file reading, storage and serving on the server and the merge, the seven versions, `range`, `uncertainty` and Close call in the engine and calendar, on a trimmed real MeteoSwiss run (`tests/fixtures/forecast/meteoswiss-*.json`).
 
-`tests/forecast-snowpack.test.js` covers Score 2.0 (2.0.0): the curves, the bounds (never higher, at most 15 points lower), exactly 1.10.0 without snow data, the age and depth sources, the resort's snow report, and the real Stratton and Steamboat days of 2026-12-17 (`real-stratton-2026-12-17.json`, `real-steamboat-2026-12-17.json`: test-site answers, trimmed).
+`tests/forecast-score2.test.js` covers Score 2.0 (2.0.0): the curves, the bounds (never higher, at most 15 points lower), exactly 1.10.0 without snow data, the age and depth sources, the resort's snow report, and the real Stratton and Steamboat days of 2026-12-17 (`real-stratton-2026-12-17.json`, `real-steamboat-2026-12-17.json`: test-site answers, trimmed).
 
 `tests/forecast-history.test.js` covers the engine's history, confidence and detail levels (version 1.3.0); `tests/forecast-store.test.js` covers the server side (history store, observations, archive, stale fallback) with recorded NWS stations and observations (`nws-stations-stowe.json`, `nws-obs-kmvl.json`, real responses trimmed to the fields the app reads).
 
