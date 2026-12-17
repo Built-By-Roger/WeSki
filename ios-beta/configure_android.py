@@ -72,7 +72,7 @@ rules = "".join(f'        <exclude domain="root" path="{p}"/>\n' for p in SIGN_I
 """)
 NOTIFICATIONS = '<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>'
 # Motion activity (#552, ios-beta/PhoneSensorsPlugin.java): "Physical activity" is asked at run time from Android 10,
-# only when the skier switches motion sensors on; older Android versions use Google's own permission, granted at install.
+# the first time the map tracks the skier (on by default); older Android versions use Google's own permission, granted at install.
 PERMISSIONS = [NOTIFICATIONS, '<uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>',
                '<uses-permission android:name="com.google.android.gms.permission.ACTIVITY_RECOGNITION"/>']
 assert text.count("</manifest>") == 1

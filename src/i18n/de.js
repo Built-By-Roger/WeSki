@@ -985,6 +985,9 @@ export default {
   2217: "Der Zugriff auf Bewegung und Ausrichtung wurde nicht erlaubt, deshalb ist der Kompass aus.",
   2218: "Körperliche Aktivität wurde nicht erlaubt, daher werden Gehen und Autofahren nicht erkannt. Das Barometer hilft trotzdem.",
   2219: "Der Zugriff auf Bewegungsdaten ist für SkiWithMe aus. Zum Nutzen öffne iPhone-Einstellungen → SkiWithMe → Bewegung & Fitness.",
+  // phone sensors on by default (owner, 2026-12-17)
+  2601: "Die Sensoren des Handys (Bewegung, Kompass, Barometer und Akku) sind von Anfang an eingeschaltet, damit dein Tracking genauer wird. Ihre Messwerte bleiben auf diesem Handy; deine Gruppe sieht nur die Warnung „Akku schwach“. Du kannst jeden davon unter Mehr → Darstellung & Erweitert ausschalten.",
+  2602: "Alle sind von Anfang an eingeschaltet, damit dein Tracking genauer wird. Die Messwerte bleiben auf diesem Handy, und deine Gruppe sieht nur „Akku schwach“. Schalte aus, was du nicht möchtest.",
   1926: "Zurücksetzen",
   1927: "Fahrer zurücksetzen?",
   1928: "Alles kehrt zum Startaussehen zurück: Kostüm, Hut, Farben und alles andere.",

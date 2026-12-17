@@ -60,7 +60,7 @@ import { HeightFusion } from './height.js';
 import { ActivityGate, activityFor, nearSkiing } from './activity.js';
 import { BatteryWatch, shareLowBattery } from './battery.js';
 import { CompassSmoother } from './compass.js';
-import { createSensors } from './sensors.js';
+import { createSensors, sensorOn, motionState } from './sensors.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -479,6 +479,7 @@ function showConsent() {
       <h2 id="consent-h">Before you ski</h2>
       <p>SkiWithMe is a guide, not a safety device. Maps, ratings, closures and directions can be wrong or out of date, and GPS can be off by tens of metres.</p>
       <ul class="ticks"><li>Resort signs, ropes, closures and ski patrol always come first.</li><li>Ski only terrain within your ability. A route can include runs harder than you chose when there is no other way.</li><li>Do not look at your phone while moving. Use spoken directions and stop in a safe place to check the map.</li><li>Your battery and signal can fail: know how to get down without the app.</li></ul>
+      <p>Phone sensors (motion, compass, barometer and battery) are on from the start to make your tracking more accurate. Their readings stay on this phone; your group sees only a “battery low” warning. Turn any of them off in More → Appearance &amp; advanced.</p>
       <p class="consent-links"><a href="/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a> · <a href="/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a> · <a href="/legal/refunds" target="_blank" rel="noopener noreferrer">Refunds</a> · <a href="/about" target="_blank" rel="noopener noreferrer">About</a> · <a href="mailto:hello@builtbyroger.app" translate="no">hello@builtbyroger.app</a></p>
       <label class="consent-tick"><input type="checkbox" id="f-consent" /><span>I have read and agree to the Terms of Use and the Privacy Policy, including the assumption of risk.</span></label>
       <button class="btn" id="consent-ok" disabled>I understand and agree</button></div>`;
@@ -1380,25 +1381,30 @@ document.addEventListener('input', onInput);
 document.addEventListener('change', onInput);
 document.addEventListener('visibilitychange', () => { syncSensors(); if (!S.map) return; if (document.visibilityState === 'visible') { wakeLock(); S.mlock?.resume(); if (needsLocation()) ensureLocation(true); } else autosave(); });
 window.addEventListener('pagehide', () => { autosave(); if (S.crumbRec) saveTracks(true); });
-// ---------- phone sensors (#552, src/sensors.js): the barometer and motion activity (phone apps, once allowed), the
-// compass (while the map is open) and the battery. Readings stay on the phone; only an opted-in "battery low" flag goes
-// to the group with the position.
+// ---------- phone sensors (#552, src/sensors.js): the barometer and motion activity (phone apps, once the phone allowed
+// them), the compass (while the map is open) and the battery. All on by default, each can be turned off in More
+// (meaning of the stored values: sensorOn and motionState in src/sensors.js). Readings stay on the phone; only the
+// "battery low" flag goes to the group with the position.
 const sensors = createSensors({
   baro: (r) => S.height.baro(r.t, r.rel),
   activity: (r) => S.act.update(r),
   heading: onHeading,
   battery: onBattery,
 });
-const motionOn = () => sensors.native && !!prefs.get('motion', null);
-const compassOn = () => prefs.get('compass', null) ?? !sensors.compassNeedsAsk();   // a browser that asks: off until switched on
-const saverPref = () => prefs.get('saver', true);
+/** The motion switch shows on until turned off; the sensors run once the phone allowed them (motionState 'on'). */
+const motionOn = () => sensors.native && motionState(prefs.get('motion', null)) !== 'off';
+const motionLive = () => sensors.native && motionState(prefs.get('motion', null)) === 'on';
+const compassOn = () => sensorOn(prefs.get('compass', null));
+const saverPref = () => sensorOn(prefs.get('saver', null));
 const saverOn = () => saverPref() && S.battery.saver;
-const batWarnOn = () => !!prefs.get('batWarn', false);
+const batWarnOn = () => sensorOn(prefs.get('batWarn', null));
 /** Start or stop each sensor for what the app is doing now (called with every redraw of the map's buttons). */
 function syncSensors() {
   const mapOpen = !!S.map && !!S.place && !S.map.paused && document.visibilityState === 'visible';
   const at = S.me || S.place;
-  sensors.want({ motion: motionOn() && !!S.map && (!!S.loc?.active || needsLocation()), compass: compassOn() && mapOpen,
+  const tracking = !!S.map && (!!S.loc?.active || needsLocation());
+  if (tracking && S.me) askMotionSensors();   // after the location question, so the two never meet
+  sensors.want({ motion: motionLive() && tracking, compass: compassOn() && mapOpen,
     battery: true, place: at ? { lat: at.lat, lon: at.lon } : null });
 }
 function onHeading(r) {
@@ -1437,24 +1443,26 @@ function applySaver() {
 }
 async function setCompass(on) {
   // the iPhone's question must come from the tap itself, so it is asked first
+  if (on) S.compassAsked = true;
   if (on && !(await sensors.askCompass())) {
     prefs.set('compass', false);
     toast(t('Motion and orientation access was not allowed, so the compass is off.'));
   } else prefs.set('compass', on);
   syncSensors(); renderSheet();
 }
-/** Phone apps: ask once, the first time a ski day is recorded (an active choice, never pre-ticked). */
+/** Phone apps: motion sensors are on by default, so the phone's own question (iPhone Motion & Fitness, Android Physical
+ *  activity) comes by itself the first time the map tracks the skier: a ski day, the trail or a shared position. A no
+ *  from the phone turns the switch off and the app works without them; the switch in More asks again. */
 async function askMotionSensors() {
-  if (!sensors.native || S.testMode || prefs.get('motion', null) != null) return;
-  if (!isHidden('#modal')) { S.motionAfterAsk = true; return; }
+  if (!sensors.native || S.testMode || S.motionAsked || motionState(prefs.get('motion', null)) !== 'ask') return;
+  S.motionAsked = true;                            // once per start of the app
   const a = await sensors.available();
-  if ((!a.baro && !a.activity) || !isHidden('#modal')) return;
-  showModal(`<div class="modal-box motionask">
-    <h2>${t('Use motion sensors for better stats?')}</h2>
-    <p>${t('The barometer measures height changes steadily, and the phone can tell standing, walking and driving apart. SkiWithMe uses them for steadier vertical, quicker lift and run detection, and to leave walking in the village and driving home out of your stats. They stay on this phone and are never sent.')}</p>
-    <button class="btn" data-act="motion" data-v="1">${t('Yes, use motion sensors')}</button>
-    <button class="btn alt" data-act="motion" data-v="0">No thanks</button>
-    <p class="note" style="text-align:center">${t('Change it any time in More → Appearance & advanced.')}</p></div>`);
+  if (!a.baro && !a.activity) return;              // nothing to ask for: stays "on", unused
+  const r = await sensors.askMotion();
+  if (motionState(prefs.get('motion', null)) !== 'ask') return;   // the skier used the switch meanwhile
+  // Android: the barometer needs no permission, so it still helps when physical activity was not allowed
+  prefs.set('motion', r.granted || r.baro === true ? Date.now() : false, true);
+  syncSensors(); if (S.sheet === 'advanced') renderSheet();
 }
 async function setMotion(on) {
   if (!on) { prefs.set('motion', false); syncSensors(); renderSheet(); return; }
@@ -1465,8 +1473,18 @@ async function setMotion(on) {
   if (!r.granted) toast(r.baro === true ? t('Physical activity was not allowed, so walking and driving are not recognised. The barometer still helps.') : t('Motion access is off for SkiWithMe. To use it, open iPhone Settings → SkiWithMe → Motion & Fitness.'), 9000);
   syncSensors(); renderSheet();
 }
-// The iPhone website forgets the compass permission between visits: the skier's next tap asks again (they chose it).
-document.addEventListener('click', () => { if (!S.compassAsked && prefs.get('compass', null) && sensors.compassNeedsAsk()) { S.compassAsked = true; sensors.askCompass(); } }, true);
+// A browser with a compass permission step (iPhone Safari, newer Chrome) asks only from a tap: the tap that opens a
+// mountain ("Ski Here"), or the first tap on the map once it is open (it also forgets the answer between visits, so this
+// comes again on the next visit). A no turns the switch off; a tap that could not ask changes nothing.
+document.addEventListener('click', (e) => {
+  if (S.compassAsked || !compassOn() || !sensors.compassNeedsAsk()) return;
+  if (!e.target?.closest?.('[data-act="ski-here"]') && !(S.map && !globe)) return;
+  S.compassAsked = true;
+  sensors.askCompass().then((ok) => {
+    if (ok === false && compassOn()) { prefs.set('compass', false, true); syncSensors(); if (S.sheet === 'advanced') renderSheet(); }
+    else if (ok === null) S.compassAsked = false;
+  });
+}, true);
 
 boot();
 
@@ -1638,7 +1656,6 @@ function startSession(kind) {
   S.session = { id: 's' + Date.now(), resort: S.place.id, kind, group: kind === 'group' ? S.group?.code : null, start: Date.now(), sim: S.testMode, end: null, active: true, routes: [], points: S.tracker.points, stats: null };
   ensureLocation(kind === 'group' && resumeOffered());
   wakeLock();
-  askMotionSensors();
 }
 
 async function autosave() {
@@ -3137,7 +3154,10 @@ function sheetAdvanced() {
       ${sensors.native ? `<div class="divide"></div>
       <div class="rowf"><div class="grow"><h4>${t('Motion sensors')}</h4><div class="sub">${t('The barometer and the phone’s motion activity give steadier vertical, quicker lift and run detection, and leave walking and driving out of your stats. They stay on this phone.')}</div></div><label class="switch"><input type="checkbox" id="f-motion" ${motionOn() ? 'checked' : ''} /><i></i></label></div>` : ''}
       <div class="divide"></div>
-      <div class="rowf"><div class="grow"><h4>${t('Save battery when it is low')}</h4><div class="sub">${sensors.native ? t('When the battery is low or Low Power Mode is on, the map is drawn lighter and the app asks for fewer position updates.') : t('When the battery is low, the map is drawn lighter. Only some browsers tell the app the battery level.')}</div></div><label class="switch"><input type="checkbox" id="f-saver" ${saverPref() ? 'checked' : ''} /><i></i></label></div></div>
+      <div class="rowf"><div class="grow"><h4>${t('Save battery when it is low')}</h4><div class="sub">${sensors.native ? t('When the battery is low or Low Power Mode is on, the map is drawn lighter and the app asks for fewer position updates.') : t('When the battery is low, the map is drawn lighter. Only some browsers tell the app the battery level.')}</div></div><label class="switch"><input type="checkbox" id="f-saver" ${saverPref() ? 'checked' : ''} /><i></i></label></div>
+      ${S.battery.known ? `<div class="divide"></div>
+      <div class="rowf"><div class="grow"><h4>${t('Warn my group when my battery is low')}</h4><div class="sub">${t('Your group sees “battery low” on your card when your battery is at 20% or less. Only that flag is shared, never the level.')}</div></div><label class="switch"><input type="checkbox" id="f-batwarn" ${batWarnOn() ? 'checked' : ''} /><i></i></label></div>` : ''}
+      <p class="note">${t('All on from the start, to make your tracking more accurate. The readings stay on this phone, and your group sees only “battery low”. Turn off any you do not want.')}</p></div>
     <div class="card"><h3>Advanced</h3>
       <div class="rowf"><div class="grow"><h4>Show frame rate</h4><div class="sub">Show frames per second while you move the map.</div></div><label class="switch"><input type="checkbox" id="f-fps" ${S.showFps ? 'checked' : ''} /><i></i></label></div>
       ${L('fps', 'A small readout on the map: frames per second while you move it, and the automatic quality step (Q0 best to Q3 lightest). The app lowers quality by itself when the phone can’t keep up. “Slowed by phone” means the phone is holding the app back (usually heat), which lower quality cannot fix.')}
@@ -3773,11 +3793,9 @@ async function onClick(e) {
       if (yes) toast('Thank you. Your next ski days will help improve the maps.');
       S.loc.start();
       if (S.noteAfterAsk) { S.noteAfterAsk = false; trackNotice(); }
-      if (S.motionAfterAsk) { S.motionAfterAsk = false; askMotionSensors(); }
       if (S.sheet === 'privacy') renderSheet();
       break;
     }
-    case 'motion': hideModal(); await setMotion(d.v === '1'); break;
     case 'liftwaits': {
       prefs.set('contribW', d.v === '1' ? Date.now() : false);
       hideModal();

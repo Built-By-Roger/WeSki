@@ -985,6 +985,9 @@ export default {
   2217: "O acesso ao movimento e à orientação não foi permitido, por isso a bússola está desligada.",
   2218: "A atividade física não foi permitida, por isso caminhar e conduzir não são reconhecidos. O barómetro continua a ajudar.",
   2219: "O acesso ao movimento está desligado para a SkiWithMe. Para o usar, abre Definições do iPhone → SkiWithMe → Movimento e fitness.",
+  // phone sensors on by default (owner, 2026-12-17)
+  2601: "Os sensores do telemóvel (movimento, bússola, barómetro e bateria) estão ligados desde o início para tornar o teu registo mais preciso. As leituras ficam neste telemóvel; o teu grupo só vê um aviso de «bateria fraca». Podes desligar qualquer um em Mais → Aparência e avançado.",
+  2602: "Todos ligados desde o início, para tornar o teu registo mais preciso. As leituras ficam neste telemóvel e o teu grupo só vê «bateria fraca». Desliga os que não quiseres.",
   1926: "Repor",
   1927: "Repor o seu esquiador?",
   1928: "Tudo volta ao visual inicial: fantasia, chapéu, cores e o resto.",

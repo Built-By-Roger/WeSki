@@ -985,6 +985,9 @@ export default {
   2217: "No se permitió el acceso al movimiento y la orientación, así que la brújula está apagada.",
   2218: "No se permitió la actividad física, así que no se reconoce caminar ni conducir. El barómetro sigue ayudando.",
   2219: "El acceso al movimiento está desactivado para SkiWithMe. Para usarlo, abre Ajustes del iPhone → SkiWithMe → Movimiento y forma física.",
+  // phone sensors on by default (owner, 2026-12-17)
+  2601: "Los sensores del teléfono (movimiento, brújula, barómetro y batería) están activados desde el principio para que tu seguimiento sea más preciso. Sus lecturas se quedan en este teléfono; tu grupo solo ve un aviso de «batería baja». Puedes desactivar cualquiera en Más → Apariencia y avanzado.",
+  2602: "Todos activados desde el principio, para que tu seguimiento sea más preciso. Las lecturas se quedan en este teléfono y tu grupo solo ve «batería baja». Desactiva los que no quieras.",
   1926: "Restablecer",
   1927: "¿Restablecer tu esquiador?",
   1928: "Todo vuelve al aspecto inicial: disfraz, gorro, colores y todo lo demás.",

@@ -1492,6 +1492,9 @@ export default {
   2217: "Motion and orientation access was not allowed, so the compass is off.",
   2218: "Physical activity was not allowed, so walking and driving are not recognised. The barometer still helps.",
   2219: "Motion access is off for SkiWithMe. To use it, open iPhone Settings → SkiWithMe → Motion & Fitness.",
+  // phone sensors on by default (owner, 2026-12-17)
+  2601: "Phone sensors (motion, compass, barometer and battery) are on from the start to make your tracking more accurate. Their readings stay on this phone; your group sees only a “battery low” warning. Turn any of them off in More → Appearance & advanced.",
+  2602: "All on from the start, to make your tracking more accurate. The readings stay on this phone, and your group sees only “battery low”. Turn off any you do not want.",
   1926: "Reset",
   1927: "Reset your rider?",
   1928: "Everything goes back to the starting look: costume, hat, colors and all.",
