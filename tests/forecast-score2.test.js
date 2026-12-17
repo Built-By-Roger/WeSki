@@ -40,7 +40,7 @@ const station = (cm, extra = {}) => ({ cm, at: Date.UTC(2026, 0, 10, 6), analysi
 const withoutVersion = (out) => JSON.parse(JSON.stringify({ ...out, version: null }));
 
 describe('Score 2.0 (snow on the ground)', () => {
-  it('is version 2.0.0', () => expect(SCORING_VERSION).toBe('2.0.0'));
+  it('is version 2.1.0', () => expect(SCORING_VERSION).toBe('2.1.0'));
 
   it('without a measured depth or an analysis gives exactly the 1.10.0 output', () => {
     // every recorded fixture, scored with its history but without its snow depth, is unchanged in every field
@@ -123,23 +123,24 @@ describe('Score 2.0 (snow on the ground)', () => {
     expect(days.get(dateAfter(TODAY, 1)).age).toBe(5);
   });
 
-  it('a thin measured base lowers the day; the same depth from an analysis only gently', () => {
+  it('a thin base is a note beside the day, never a score change (2.1.0, comparable everywhere)', () => {
     const weather = forecastOf(3);
     const history = historyOf(4, (_, t) => (t.startsWith(dateAfter(TODAY, -1)) && +t.slice(11, 13) < 8 ? { snow: 1 } : {}));
     const base = scoreForecast(RESORT, weather, { today: TODAY, history }).days[0].score;
     const measured = scoreForecast(RESORT, weather, { today: TODAY, history, snowDepth: station(10) }).days[0];
     const analysed = scoreForecast(RESORT, weather, { today: TODAY, history, snowpack: { ...flatAnalysis(10), series: [] } }).days[0];
-    expect(measured.snowpack).toMatchObject({ depthCm: 10, depthSource: 'station', age: 1 });
-    expect(base - measured.score).toBeCloseTo(WEIGHTS.surface * THIN_MAX.station, 6);
-    expect(base - analysed.score).toBeCloseTo(WEIGHTS.surface * THIN_MAX.analysis, 6);
-    expect(measured.factors.map((f) => f.code)).toContain('F_THIN_BASE');
-    // the resort's own 10 cm base weighs most (its runs, snowmaking included) and leads the explanation
+    expect(measured.snowpack).toMatchObject({ depthCm: 10, depthSource: 'station', age: 1, thinShift: 0 });
+    expect(measured.score).toBeCloseTo(base, 9);
+    expect(analysed.score).toBeCloseTo(base, 9);
+    expect(measured.notes).toContainEqual({ code: 'NT_THIN_BASE', params: [10] });
+    expect(measured.factors.map((f) => f.code)).not.toContain('F_THIN_BASE');
     const reported = scoreForecast(RESORT, weather, { today: TODAY, history, snowDepth: station(60), resortSnow: { date: TODAY, baseCm: 10 } }).days[0];
-    expect(base - reported.score).toBeCloseTo(WEIGHTS.surface * THIN_MAX.resort, 6);
-    expect(reported.explain).toEqual({ code: 'EX_THIN_BASE', params: [10] });
+    expect(reported.snowpack.depthSource).toBe('resort');
+    expect(reported.notes).toContainEqual({ code: 'NT_THIN_BASE', params: [10] });
     // a station is preferred over the analysis; a SNOWGRID-type analysis reading counts as an analysis
     const both = scoreForecast(RESORT, weather, { today: TODAY, history, snowDepth: station(60), snowpack: flatAnalysis(5) }).days[0];
     expect(both.snowpack).toMatchObject({ depthCm: 60, depthSource: 'station', thinShift: 0 });
+    expect(both.notes.map((n) => n.code)).not.toContain('NT_THIN_BASE');
     const grid = scoreForecast(RESORT, weather, { today: TODAY, history, snowDepth: station(10, { analysis: true }) }).days[0];
     expect(grid.snowpack.depthSource).toBe('analysis');
     // a reading older than 3 days is not used for the depth
@@ -183,13 +184,14 @@ describe('Score 2.0 (snow on the ground)', () => {
     expect(a).toEqual(b);
   });
 
-  it('real Stratton (18 cm measured, coverage reported very thin) is lowered; real Steamboat (powder, 109 cm) is not', () => {
+  it('real Stratton (18 cm measured, coverage reported very thin) gets the thin-base note; real Steamboat (powder, 109 cm) is unchanged', () => {
     const stratton = fixture('real-stratton-2026-12-17.json');
     const resort = { id: 'stratton', top: 1183, base: 607 };
     const s0 = (history) => scoreForecast(resort, stratton.weather, { today: '2026-12-17', history }).days.find((d) => d.date === '2026-12-17');
     const plain = { summit: stratton.history.summit, base: stratton.history.base };
-    expect(s0(plain).score - s0(stratton.history).score).toBeGreaterThan(4);
-    expect(s0(stratton.history).factors[0].code).toBe('F_THIN_BASE');
+    // 2.1.0: the thin base is a note, not a score change; Stratton had snow that day, so no age either
+    expect(s0(stratton.history).score).toBeCloseTo(s0(plain).score, 9);
+    expect(s0(stratton.history).notes.map((n) => n.code)).toContain('NT_THIN_BASE');
     const boat = fixture('real-steamboat-2026-12-17.json');
     const b = { id: 'steamboat', top: 3219, base: 2105 };
     const bPlain = { summit: boat.history.summit, base: boat.history.base };

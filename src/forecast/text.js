@@ -31,6 +31,7 @@ export const CODE_TEXT = {
   NT_OUT_OF_SEASON: 'This day is outside the resort’s published season.',
   NT_WEATHER_ALERT: 'Weather alert: {0}.',
   NT_VERY_COLD: 'Very cold on the lifts: it feels like {0} in the coldest ski hour.',
+  NT_THIN_BASE: 'Thin snow cover, about {0} at the base: expect limited terrain. Not counted in the score, so mountains without a depth reading compare fairly.',
   CR_ONE_ESTIMATE: 'The weather service can’t tell the base and summit apart here.',
   CR_PARTIAL_SITES: 'Part of the day has a forecast for only the base or the summit.',
   CR_STALE: 'This forecast is {0} hours old, so conditions may have changed.',
@@ -88,7 +89,7 @@ export const CODE_TEXT = {
 
 const HOUR_PARAM = new Set(['EX_FRESH_SNOW_WIND_EASES', 'EX_SOFTENING_SUN']);
 // Score 2.0's thin-base codes carry the base depth in cm: shown in the viewer's units (the app's `units` setting)
-const DEPTH_PARAM = new Set(['EX_THIN_BASE', 'F_THIN_BASE']);
+const DEPTH_PARAM = new Set(['EX_THIN_BASE', 'F_THIN_BASE', 'NT_THIN_BASE']);
 export const fmtDepthCm = (cm, imperial = prefs.get('units', 'imperial') === 'imperial') => (imperial ? `${Math.round(cm / 2.54)} in` : `${Math.round(cm)} cm`);
 
 export function fmtHour(hour) {

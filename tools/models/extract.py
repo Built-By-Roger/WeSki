@@ -18,6 +18,9 @@ Shard format (docs/FORECAST_SOURCES.md, "Second forecast models"):
      fell as snow according to the model, tenths (0 to 10). w: 10 m wind at the step, tenths of m/s. g: gust, tenths of
      m/s (ECMWF: the strongest in the interval; GFS: at the step). c: total cloud, percent. v: visibility, hundreds of m
      (GFS only). A value the run does not have is null.
+  GFS shards also carry the model's snowfall of the last 14 days (score 2.1.0, issue #582): snowStart (the first block's
+  start, UTC), snowStep (6) and snow: { "<resort id>": [[summit], [base]] }, tenths of cm per 6-hour block, null for a
+  run missing from the archive. Each block is the first 6 hours of one of the last 56 runs (the run itself included).
 The shard of a resort is fnv1a32(id) % 64, the same function as worker/sources/models.js.
 """
 import argparse
@@ -133,6 +136,81 @@ def ecmwf_ranges(index_text, first):
     return out
 
 
+# ---- GFS's past snowfall (score 2.1.0, issue #582): the 0-6 h block of each of the last SNOW_RUNS runs
+
+SNOW_RUNS = 56   # 14 days of 6-hourly runs
+LAPSE = 0.0065   # degC per metre, as worker/weather-util.js
+cells_flat = None
+cell_index = {}
+alt_by_resort = {}
+
+
+def gfs_snow_ranges(idx_text):
+    lines = [l.split(':') for l in idx_text.strip().split('\n')]
+    out = {}
+    for n, p in enumerate(lines):
+        start = int(p[1])
+        end = int(lines[n + 1][1]) - 1 if n + 1 < len(lines) else None
+        var, lev, fc = p[3], p[4], p[5]
+        key = None
+        if var == 'APCP' and lev == 'surface' and fc == '0-6 hour acc fcst': key = 'p'
+        elif var == 'CSNOW' and lev == 'surface' and fc == '0-6 hour ave fcst': key = 'f'
+        elif var == 'TMP' and lev == '2 m above ground': key = 't'
+        elif var == 'HGT' and lev == 'surface': key = 'z'
+        if key and key not in out:
+            out[key] = (start, end)
+    return out
+
+
+def site_snow(p, f, t, zc, alt):
+    """cm of snow at a site from a block's water (mm), snow category average, cell temperature (degC) and ground height."""
+    if any(x is None or math.isnan(x) for x in (p, f, t, zc)):
+        return None
+    ts = t - LAPSE * (alt - zc)
+    part = 1.0 if ts <= 0 else 0.0 if ts > 2 else f
+    return max(0.0, p) * part   # 1 cm of snow per mm of water
+
+
+def snow_history(run, workers=8):
+    """Per resort [[summit], [base]] tenths of cm per block for the last SNOW_RUNS runs, and the first block's start."""
+    m = MODELS['gfs']
+    t_run = datetime.strptime(run, '%Y%m%d%H')
+    runs = [t_run - timedelta(hours=6 * k) for k in range(SNOW_RUNS - 1, -1, -1)]
+
+    def one(t):
+        url = m['base'].format(d=t.strftime('%Y%m%d'), h=t.strftime('%H'), s=6)
+        try:
+            ranges = gfs_snow_ranges(get(url + '.idx').decode())
+            if set(ranges) != {'p', 'f', 't', 'z'}:
+                return t, None
+            out = {}
+            for key, rng in ranges.items():
+                gid, vals = decode(get(url, rng if rng[1] is not None else (rng[0], rng[0] + 4_000_000)))
+                eccodes.codes_release(gid)
+                out[key] = vals[cells_flat]
+            return t, out
+        except Exception as e:  # a run missing from the archive leaves its block unknown
+            print(f'snow history: {url}: {e}', file=sys.stderr)
+            return t, None
+
+    with cf.ThreadPoolExecutor(workers) as pool:
+        got = dict(pool.map(one, runs))
+    snow = {}
+    for rid, pair in keys_by_resort.items():
+        rows = []
+        for k, alt in zip(pair, alt_by_resort[rid]):
+            ci = cell_index[k]
+            row = []
+            for t in runs:
+                b = got.get(t)
+                v = None if b is None else site_snow(float(b['p'][ci]), float(b['f'][ci]), float(b['t'][ci]) - 273.15, float(b['z'][ci]), alt)
+                row.append(None if v is None else int(round(v * 10)))
+            rows.append(row)
+        snow[rid] = rows
+    print(f'snow history: {sum(1 for v in got.values() if v is not None)}/{len(runs)} runs', file=sys.stderr)
+    return runs[0].replace(tzinfo=timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), snow
+
+
 class Grid:
     """Nearest-cell lookup for a regular lat/lon grid, read from the first decoded message."""
 
@@ -173,6 +251,7 @@ def load_resorts(path):
         if top is None or base is None:
             continue
         out.append((r[at['id']], r[at['lat']], r[at['lon']], r[at['baseLat']], r[at['baseLon']]))
+        alt_by_resort[r[at['id']]] = (top, base)
     return out
 
 
@@ -230,6 +309,9 @@ def run_model(model, run, resorts, outdir, workers=8):
                             pair.append(k)
                         keys_by_resort[rid] = pair
                     cells = np.array(flat)
+                    global cells_flat
+                    cells_flat = cells
+                    cell_index.update({k: n for n, (k, _, _) in enumerate(keys)})
                 eccodes.codes_release(gid)
                 row[key] = vals[cells]
             results[n] = row
@@ -289,9 +371,15 @@ def run_model(model, run, resorts, outdir, workers=8):
     run_iso = datetime.strptime(run, '%Y%m%d%H').replace(tzinfo=timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
     shards = [{'v': 1, 'model': model, 'family': m['family'], 'label': m['label'], 'km': m['km'], 'run': run_iso,
                'steps': steps, 'cells': {}, 'resorts': {}} for _ in range(SHARDS)]
+    if model == 'gfs':
+        snow_start, snow = snow_history(run)
+        for sh in shards:
+            sh.update({'snowStart': snow_start, 'snowStep': 6, 'snow': {}})
     for rid, pair in keys_by_resort.items():
         sh = shards[fnv1a(rid) % SHARDS]
         sh['resorts'][rid] = pair
+        if model == 'gfs':
+            sh['snow'][rid] = snow[rid]
         for k in pair:
             sh['cells'][k] = cell_json[k]
     os.makedirs(outdir, exist_ok=True)

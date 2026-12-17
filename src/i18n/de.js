@@ -524,6 +524,8 @@ export default {
   2552: "Dünne Schneedecke, etwa {0} im Tal: Rechne mit wenig offenem Gelände und dünnen Stellen.",
   2553: "Seit {0} Tagen kein Neuschnee",
   2554: "Dünne Unterlage: {0}",
+  2603: "Dünne Schneedecke, etwa {0} an der Talstation: Rechne mit wenig offenem Gelände. Nicht in der Bewertung enthalten, damit Berge ohne Schneehöhenmessung fair vergleichbar bleiben.",
+  2604: "Schätzung des Wettermodells",
   1402: 'In meiner Liste behalten',
   1450: 'Saisondaten unbekannt. Diese Bewertung geht davon aus, dass die Lifte fahren.',
   1451: 'Für einige Berge sind die Saisondaten unbekannt: Ihre Bewertungen gehen davon aus, dass die Lifte fahren.',

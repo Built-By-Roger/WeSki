@@ -1,0 +1,15 @@
+{
+ "source": "Hirugano Kogen official course table (hiruganokogen.com/about/, 7 courses with level, length and gradient). Japanese scheme: beginner green, intermediate red, advanced black.",
+ "fetched": "2026-12-17",
+ "runs": {
+  "キングスロープ": 2,
+  "クイーンスロープ": 2,
+  "クローバースロープ": 0,
+  "スペードスロープ": 0,
+  "ダイヤスロープ": 0,
+  "ハートスロープ": 0,
+  "林間コース": 0
+ },
+ "scheme": "colour",
+ "notes": "バンク・ウェーブ (a park feature) has no level on the list."
+}

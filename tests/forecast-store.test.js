@@ -6,6 +6,9 @@ import { weatherResponse as weatherRaw, historyResponse as historyRaw, samePlace
 import { keepSlice, keepResort, keepHistory, keepPerRun, KEEP_MAX_PER_RUN } from '../worker/capture.js';
 import { forecast, hourGrid, resolutionKm } from '../worker/weather.js';
 import { scoreForecast, SCORING_VERSION } from '../src/forecast/score/index.js';
+import { ForecastHistory } from '../worker/stores.js';
+
+vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 
 const fixture = (name) => JSON.parse(readFileSync(new URL(`./fixtures/forecast/${name}.json`, import.meta.url), 'utf8'));
 const stowe = fixture('real-stowe-2026-11-22');
@@ -43,9 +46,9 @@ function result(issuedMs = NOW - 40 * 60e3, extra = {}) {
 const URL_STOWE = (extra = '') => new URL(`https://skiwithme.test/api/weather?lat=44.53&lon=-72.78&blat=44.5&blon=-72.78&top=1116&base=399&tz=${TZ}${extra}`);
 
 function fakeEnv(storage = new MemoryStorage()) {
-  const store = new HistoryStore(storage);
-  const stub = { due: (now) => store.due(now), record: (s, now) => store.record(s, now), history: (now) => store.history(now), historyRows: (now) => store.historyRows(now), lastGood: (now) => store.lastGood(now), archive: (s, l) => store.archive(s, l) };
-  return { storage, store, env: { FORECASTHIST: { idFromName: (n) => n, get: () => stub } } };
+  // the real Durable Object class, so a method the Worker calls on it that the class does not pass on fails here (#579)
+  const object = new ForecastHistory({ storage }, {});
+  return { storage, store: object.store, env: { FORECASTHIST: { idFromName: (n) => n, get: () => object } } };
 }
 const context = () => { const pending = []; return { pending, waitUntil: (p) => pending.push(p) }; };
 const body = async (res) => JSON.parse(await res.text());
@@ -479,6 +482,15 @@ describe('the weather endpoint with history and the stale fallback', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     expect((await historyResponse('stowe', failing, NOW, undefined, none)).status).toBe(502);
     vi.restoreAllMocks();
+  });
+});
+
+describe('the store object', () => {
+  it('has every method the Worker calls on a resort store', () => {
+    const src = readFileSync(new URL('../worker/capture.js', import.meta.url), 'utf8');
+    const called = [...new Set([...src.matchAll(/store\(env, [^)]*\)\.(\w+)\(/g)].map((m) => m[1]))];
+    expect(called).toContain('historyRows');
+    for (const name of called) expect(typeof ForecastHistory.prototype[name], name).toBe('function');
   });
 });
 

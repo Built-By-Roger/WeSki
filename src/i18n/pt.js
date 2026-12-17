@@ -524,6 +524,8 @@ export default {
   2552: "Pouca neve, cerca de {0} na base: espere terreno limitado e trechos com pouca neve.",
   2553: "Sem neve nova há {0} dias",
   2554: "Base fina: {0}",
+  2603: "Cobertura de neve fina, cerca de {0} na base: espere pouco terreno aberto. Não entra na pontuação, para comparar de forma justa as montanhas sem medição de neve.",
+  2604: "estimativa do modelo meteorológico",
   1402: 'Manter na minha lista',
   1450: 'Datas da temporada desconhecidas. Esta pontuação pressupõe que os teleféricos estão a funcionar.',
   1451: 'As datas da temporada de algumas montanhas são desconhecidas: as pontuações pressupõem que os teleféricos estão a funcionar.',

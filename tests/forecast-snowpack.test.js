@@ -114,7 +114,7 @@ describe('/api/weather carries the snowpack', () => {
     const url = (top, q) => new URL(`https://x.test/api/weather?lat=40.6096&lon=-111.5521&blat=40.6879&blon=-111.5472&top=${top}&base=2050&tz=America/Denver${q}`);
     const ask = async (u) => (await weatherResponse(u, env, { waitUntil() {} }, { forecastFn, resolve, now: NOW })).json();
     expect((await ask(url(3046, '&id=park-city'))).snowpack).toMatchObject({ source: 'snodas', date: '2026-12-16', baseCm: 23, summitCm: 67 });
-    expect(keys).toEqual(['preview/forecast/snow/snodas.json.gz']);
+    expect(keys).toContain('preview/forecast/snow/snodas.json.gz');
     expect((await ask(url(2000, '&id=park-city'))).snowpack).toBeNull();
     expect((await ask(url(3046, ''))).snowpack).toBeNull();
     forgetModels();

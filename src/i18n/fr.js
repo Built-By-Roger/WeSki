@@ -524,6 +524,8 @@ export default {
   2552: "Enneigement faible, environ {0} en bas des pistes : domaine limité et passages peu enneigés.",
   2553: "Pas de neige fraîche depuis {0} jours",
   2554: "Sous-couche faible : {0}",
+  2603: "Enneigement faible, environ {0} en bas des pistes : attendez-vous à peu de domaine ouvert. Non compté dans la note, pour comparer équitablement les stations sans mesure de hauteur de neige.",
+  2604: "estimation du modèle météo",
   1402: 'Garder dans ma liste',
   1450: 'Dates de saison inconnues. Cette note suppose que les remontées fonctionnent.',
   1451: 'Les dates de saison de certaines montagnes sont inconnues : leurs notes supposent que les remontées fonctionnent.',

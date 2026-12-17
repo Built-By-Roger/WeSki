@@ -1,0 +1,13 @@
+{
+ "source": "Adatara Kogen official course table (adatara-resort.com/ski/guide/, 5 courses with level, length and gradient). Japanese scheme: beginner green, intermediate red, advanced black.",
+ "fetched": "2026-12-17",
+ "runs": {
+  "アルタイル": 3,
+  "アンドロメダ": 2,
+  "ジェミニ": 2,
+  "ベガ": 3,
+  "ペガサス": 0
+ },
+ "scheme": "colour",
+ "notes": "アルタイル is listed beginner to advanced (a mogul zone at the top, a gentle forest run below) and ジェミニ beginner to intermediate: the whole run takes the harder level. 赤植大回転コース is not on the list."
+}

@@ -46,11 +46,12 @@ function sourceInputs(resort, weather, opts) {
 /** The dates of a weather answer's hours, in order. */
 const datesOf = (weather) => [...new Set((weather?.summit?.hourly?.time ?? weather?.base?.hourly?.time ?? []).map((t) => t.slice(0, 10)))];
 
-/** Score 2.0's snow on the ground per date (snowpack.js): empty, so every score is 1.10.0's, without a measured depth or an analysis. */
+/** Score 2.0's snow on the ground per date (snowpack.js): empty, so every score is 1.10.0's, without snow data or model snowfall. */
 function snowpackOf(weather, opts, today) {
   const snowpack = opts.snowpack ?? weather?.snowpack ?? null;
   const snowDepth = opts.snowDepth ?? opts.history?.snowDepth ?? null;
-  return snowpackByDate({ weather, history: opts.history, snowpack, snowDepth, resortSnow: opts.resortSnow, today, dates: datesOf(weather) });
+  const modelSnow = opts.modelSnow ?? weather?.modelSnow ?? null;
+  return snowpackByDate({ weather, history: opts.history, snowpack, snowDepth, resortSnow: opts.resortSnow, modelSnow, today, dates: datesOf(weather) });
 }
 
 function scoreCore(resort, weather, opts) {
@@ -80,7 +81,7 @@ function scoreCore(resort, weather, opts) {
     }));
   const inputs = { ...source, historyHours: history.hours, observedHours: history.observed };
   const day0 = packs.get(today);
-  if (day0) inputs.snowpack = { age: day0.age, ageExact: day0.ageExact, depthCm: day0.depthCm, depthSource: day0.depthSource };
+  if (day0) inputs.snowpack = { age: day0.age, ageExact: day0.ageExact, ageSource: day0.ageSource, depthCm: day0.depthCm, depthSource: day0.depthSource };
   return { version: SCORING_VERSION, resortId: resort.id, siteMode: sites.mode, siteReason: sites.reason, ageHours: source.ageHours, hours: window, inputs, days };
 }
 
@@ -94,6 +95,7 @@ export function scoreForecast(resort, weather, opts = {}) {
   const out = merged ? addRanges(scoreCore(resort, merged.weather, opts), weather, today, (w) => scoreCore(resort, w, opts)) : scoreCore(resort, weather, opts);
   if (!weather?.models?.length) return out;
   // Each second model is scored with the same options; its days only move confidence (docs/FORECAST_SCORING.md, "Second models").
-  const modelOpts = { ...opts, today, resolutionKm: undefined, elevationMismatchM: undefined };
+  // the snow on the ground is the mountain's, not the model's: each model is scored with the same snow data (2.1.0)
+  const modelOpts = { ...opts, today, resolutionKm: undefined, elevationMismatchM: undefined, snowpack: opts.snowpack ?? weather.snowpack, modelSnow: opts.modelSnow ?? weather.modelSnow };
   return applyModels(out, weather.models, (w) => scoreCore(resort, w, modelOpts));
 }

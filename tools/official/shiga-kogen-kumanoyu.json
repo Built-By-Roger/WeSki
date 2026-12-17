@@ -1,0 +1,37 @@
+{
+ "source": "Shiga Kogen lift association course data (the Shiga Kogen Navigator on shigakogen-ski.or.jp/lift/kumanoyu/, skg.jcld.jp/api/system.shigakogen/lift.json: 16 courses with level 1 to 3). Japanese scheme: beginner green, intermediate red, advanced black.",
+ "fetched": "2026-12-17",
+ "runs": {
+  "熊の湯2馬コース": 2,
+  "熊の湯3馬コース": 2,
+  "熊の湯イベントコース": 3,
+  "熊の湯・横手山連絡コース": 0,
+  "熊の湯斜カリコース": 2,
+  "熊の湯第1Aコース": 3,
+  "熊の湯第1モーグルバーン": 3,
+  "熊の湯第1白樺コース": 0,
+  "熊の湯第2Aコース": 3,
+  "熊の湯第2初級コース": 0,
+  "熊の湯第3Aコース": 3,
+  "熊の湯第3初級コース": 0,
+  "熊の湯第4Aコース": 3,
+  "熊の湯第4初級コース": 0,
+  "熊の湯馬の背コース": 3,
+  "第4リフト連絡コース": 2
+ },
+ "scheme": "colour",
+ "map_names": {
+  "第4Aコース": "熊の湯第4Aコース",
+  "第2Aコース": "熊の湯第2Aコース",
+  "第4イベントコース": "熊の湯イベントコース",
+  "第3初級コース": "熊の湯第3初級コース",
+  "第4初級コース": "熊の湯第4初級コース",
+  "第2初級コース": "熊の湯第2初級コース",
+  "第1Aコース": "熊の湯第1Aコース",
+  "第1モーグルバーン": "熊の湯第1モーグルバーン",
+  "第1白樺コース": "熊の湯第1白樺コース",
+  "第3Aコース": "熊の湯第3Aコース",
+  "第2馬の背コース": "熊の湯馬の背コース"
+ },
+ "notes": "The list puts 熊の湯 before each name; pairs made by hand. 第2馬の背コース on our map follows the association's own drawn line of the black 熊の湯馬の背コース (skg.jcld.jp/data/route/prd/map.geojson, median 24 m apart; its top is on the red 熊の湯2馬コース), so the whole run takes black. 第3林間コース (red on our map, on the red 熊の湯斜カリコース line) is not paired. The red piece of 第2Aコース takes the listed black by name, though it lies nearer the red 第4リフト連絡コース line."
+}
