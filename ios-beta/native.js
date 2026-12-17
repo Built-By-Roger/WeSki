@@ -4,6 +4,7 @@ import { AgeSignals } from '@capawesome/capacitor-age-signals';
 import { AppReview } from '@capawesome/capacitor-app-review';
 import { AGE_GATES, ageFromRange } from '../src/agesignal.js';
 import { Locator } from '../src/location.js';
+import { gpsStep } from '../src/battery.js';
 
 const background = registerPlugin('BackgroundGeolocation');
 /** The same file runs in the iPhone app and the Android app (ios-beta/prepare.mjs --android). */
@@ -122,11 +123,19 @@ window.fetch = async function(input, options = {}) {
 
 export class PhoneLocator extends Locator {
   backgroundEnabled = false;
+  /** Battery saver (#552, src/battery.js): a position only after this many metres of movement. */
+  step = gpsStep(false);
   /** A one-off message for the skier (src/main.js shows it as a toast; set in ios-beta/prepare.mjs). */
   onNotice = () => {};
   setBackground(enabled) {
     if (this.backgroundEnabled === enabled) return;
     this.backgroundEnabled = enabled;
+    if (this.watch != null && !this.sim) { const {ask} = this.watch; this.stop(); this.start(ask); }
+  }
+  setSaver(on) {
+    const step = gpsStep(on);
+    if (this.step === step) return;
+    this.step = step;
     if (this.watch != null && !this.sim) { const {ask} = this.watch; this.stop(); this.start(ask); }
   }
   /** A start that asked nothing counts only once a position arrives, so the skier's next tap can still ask. */
@@ -147,13 +156,13 @@ export class PhoneLocator extends Locator {
     const ready = ANDROID && ask && this.backgroundEnabled ?
       Promise.race([askNotifications(m => this.onNotice(m)), new Promise(resolve => setTimeout(resolve, notificationsAskTimeout))]) : Promise.resolve();
     token.promise = ready.then(() => this.watch !== token ? null : background.addWatcher({
-      requestPermissions:ask, stale:false, distanceFilter:2,
+      requestPermissions:ask, stale:false, distanceFilter:this.step,
       ...(this.backgroundEnabled ? {backgroundMessage:'Recording your ski session'} : {})
     }, (fix, error) => {
       if (error) { fail(error); return; }
       if (!fix || this.watch !== token) return;
       token.ask = true;
-      this.onFix({lat:fix.latitude, lon:fix.longitude, acc:fix.accuracy, alt:fix.altitude ?? NaN,
+      this.onFix({lat:fix.latitude, lon:fix.longitude, acc:fix.accuracy, alt:fix.altitude ?? NaN, altAcc:fix.altitudeAccuracy ?? null,
         heading:fix.bearing != null && fix.speed > 1 ? fix.bearing * Math.PI / 180 : null,
         speed:fix.speed, t:fix.time ?? Date.now()});
     })).catch(error => { fail(error); if (this.watch === token) this.watch = null; });
@@ -281,4 +290,24 @@ window.SkiWithMeAge = {
 // the plugin's promise may not settle when no window is active, so it is given up after a few seconds.
 window.SkiWithMeReview = {
   request: () => Promise.race([AppReview.requestReview(), new Promise((_, no) => setTimeout(() => no(new Error('review timeout')), 8000))]),
+};
+
+// Phone sensors (#552): the barometer, motion activity, the phone's heading and the battery, from our own small plugin
+// (ios-beta/PhoneSensorsPlugin.swift and .java, added by configure.py and configure_android.py). src/sensors.js starts
+// and stops them; nothing is sent anywhere. Motion activity needs the skier's yes (askMotion: iPhone Motion & Fitness,
+// Android physical activity), asked only when they switch motion sensors on. The heading and battery need no permission.
+const phoneSensors = registerPlugin('PhoneSensors');
+const SENSOR_METHOD = { baro: 'Baro', activity: 'Activity', heading: 'Heading', battery: 'Battery' };
+window.SkiWithMeSensors = {
+  /** {baro, activity, heading, battery}: which this phone has. */
+  available: () => phoneSensors.available(),
+  /** Resolves {granted}: motion activity allowed (iPhone: the barometer too). */
+  askMotion: () => phoneSensors.askMotion(),
+  /** Starts one kind; each reading goes to cb. Resolves a function that stops it. */
+  async start(kind, options, cb) {
+    const name = SENSOR_METHOD[kind];
+    const handle = await phoneSensors.addListener(kind, cb);
+    try { await phoneSensors['start' + name](options || {}); } catch (error) { handle.remove(); throw error; }
+    return () => { handle.remove(); return phoneSensors['stop' + name]().catch(console.warn); };
+  },
 };

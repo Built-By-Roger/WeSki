@@ -229,6 +229,33 @@ are deleted from the phone's `weski-map` cache at the next start-up with a serve
 deleted for lack of a pass: earlier days are only shown locked (`historyView` in `src/passrules.js`).
 `public/legal/privacy.html` ("What stays only on your phone") says the same.
 
+## Phone sensors and the battery flag (#552, 2026-12-17)
+
+What the phone reads, all used on the phone only (`src/sensors.js`, `ios-beta/native.js`, `ios-beta/PhoneSensorsPlugin.*`):
+- **Barometer and motion activity** (phone apps only): the air-pressure height change (iPhone `CMAltimeter`, Android
+  pressure sensor) and the phone's own guess "standing still / walking / in a car" (iPhone Core Motion activity, Android
+  Activity Recognition). Off until the skier says yes: asked once, the first time a ski day is recorded (`askMotionSensors`
+  in `src/main.js`, two buttons, never pre-ticked), and a switch in More → Appearance & advanced (`prefs motion`). Yes
+  brings up iOS's Motion & Fitness question (`NSMotionUsageDescription`) or Android's Physical activity question
+  (`ACTIVITY_RECOGNITION`). On Android the barometer needs no permission, so it still works when Physical activity is
+  refused. They change only the heights and states of the ski day on the phone (`src/height.js`, `src/activity.js`,
+  `src/tracker.js`) and the rider's pose; nothing about them is stored or sent.
+- **GPS height** and its accuracy: already part of every position, now used in the same height (`src/height.js`).
+- **Compass** (website: DeviceOrientation, the iPhone asks for motion and orientation access when the switch is turned
+  on; phone apps: the phone's heading, no permission): only while the map is open. It turns the rider figure while
+  standing, so the heading already sent to the group with a shared position (`hdg`) can now be the compass direction.
+- **Battery** (phone apps; on the website only browsers with `navigator.getBattery`, Chrome): level, charging and Low
+  Power Mode / Battery Saver, for the battery saver (`src/battery.js`: a lighter map, and in the phone apps a position
+  only every 8 m instead of 2 m). Not stored, not sent.
+
+What is sent: **only the "battery low" flag**, and only with "Warn my group when my battery is low" switched on (Group
+screen, `prefs batWarn`, off by default, kept on the phone and not with the account). Then each shared position carries
+`lowBat: true` while the battery is at 20% or less and not charging (`shareLowBattery`), and the room keeps it with the
+position (`worker/room.js` accepts only `true`) and shows it to the group; it goes with the position (12 hours after the
+group's last activity at most). Never the level, and no history: a later position without the flag replaces it.
+The new switches are not among the settings that follow an account (`src/settingsync.js`): a phone permission belongs to
+that phone.
+
 ## Phone backups (#323, owner 2026-12-15)
 
 In the iPhone and Android apps the phone's own backup and a move to a new phone keep the app's data, so saved ski days,
@@ -366,7 +393,9 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
 - **Linked:** Name, Precise Location and Other User Content count as linked, because a group's room keeps positions and
   meeting points with the display name and the member number (`S.profile.id`, made once on the phone and reused in every
   group). Map help, lift waits, feedback and reports stay anonymous, but Apple takes one answer per data type.
-- **Not collected:** ski stats and tracks, searches, favourites and the forecast watchlist stay on the phone. No push,
+- **Not collected:** ski stats and tracks, searches, favourites and the forecast watchlist stay on the phone, and so do
+  the barometer, motion-activity, compass and battery readings (#552). The opt-in "battery low" flag shared with a group
+  is collected (held in the group's room with the position): "Other Data Types", linked, App Functionality. No push,
   crash, analytics or advertising SDK; no IDFA or IDFV.
 - **Crash Data, not linked:** the app error notes (#317, above) are sent by the app's own code and carry no identifier.
 - **Third parties seen by the phone directly:** the Forecast pin map loads MapLibre from cdnjs.cloudflare.com and map data

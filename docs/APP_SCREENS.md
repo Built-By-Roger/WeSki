@@ -146,3 +146,41 @@ When (`src/rateprompt.js`, tests in `tests/rateprompt.test.js`):
 - The store then decides whether the pop-up actually appears (Apple at most 3 times a year, Google its own quota).
   Apple shows nothing in a TestFlight build (its rule): on iPhone it appears only in the App Store version. Google
   shows it for an app installed from Google Play, a test track included, within its quota. Not tried on a real phone.
+
+## Phone sensors and battery (2026-12-17, issue #552)
+
+More → Appearance & advanced has a "Phone sensors" card; the Group screen has the battery warning. Privacy notes:
+"Phone sensors and the battery flag" in `docs/PRIVACY_DATA.md`. Not tried on a real phone.
+
+- **Compass** (`src/compass.js`, switch `prefs compass`): while the skier stands, the "You" figure turns the way the phone
+  faces; while moving it follows the direction of travel as before. Runs only while the map is open and on screen
+  (`syncSensors` in `src/main.js`). Website: DeviceOrientation (`deviceorientationabsolute` in Chrome, the iPhone's
+  `webkitCompassHeading`). Where the browser has a permission step (`DeviceOrientationEvent.requestPermission`: iPhone
+  Safari, and newer Chrome, which answers without a question) the switch starts off and turning it on asks; a later
+  visit asks again at the skier's next tap. Headless Chrome was checked with made-up orientation events: the standing
+  figure turned to face east. Phone apps: the phone's own heading
+  (true north on the iPhone when location is allowed; Android adds the magnetic declination for the mountain). Readings
+  less accurate than 45° are dropped; turns under 4° are not drawn.
+- **Motion sensors** (phone apps only, `prefs motion`, off until the skier says yes): asked once with two buttons the first
+  time a ski day is recorded (`askMotionSensors`, after the map-help question if both come together), and a switch.
+  - Barometer: `src/height.js` combines the map's ground height, the GPS height (its offset from the ground, such as
+    Android's ellipsoid heights, is learned on the snow) and the barometer's height changes (their offset follows the
+    other two over about 40 s, so weather drift does not build up; glitches are ignored). Steadier vertical metres, the
+    chair's real height on a lift, and with barometer heights the tracker decides lift, run and stop over 8 s and 3 s
+    instead of 14 s and 6 s (`src/tracker.js`). Without a barometer, and on the website, the height is the ground height on
+    the map as before (the GPS height counts by its accuracy), and the smoothed GPS height off it.
+  - Motion activity (`src/activity.js`): standing still stands the rider (unless the phone's speed is 2 m/s or more) and
+    is idle in the stats below 1.5 m/s; walking below 3 m/s is not skiing; "in a car" counts only off the map or more
+    than 80 m from every run and lift (a chairlift or a fast run often looks like a car to the phone). Never on a lift.
+- **Save battery when it is low** (`prefs saver`, on by default; `src/battery.js`): at 20% or less (back above 25% or
+  when charging), or in Low Power Mode / Battery Saver, the map takes its lightest quality step and at most 30 frames a
+  second (`setSaver` in `src/map.js`), and in the phone apps the tracking plugin sends a position every 8 m instead of
+  2 m. A web page cannot ask for fewer GPS updates, so on the website only the map gets lighter, and only where the
+  browser tells the level (Chrome; Safari does not). A toast says so once each time it starts.
+- **Warn my group when my battery is low** (Group screen, `prefs batWarn`, off by default, shown once the phone has told
+  a battery reading): the shared position carries `lowBat` at 20% or less, not charging; friends' cards add
+  "battery low". Sent again at once when it changes.
+- Native side: our own plugin `PhoneSensors` (`ios-beta/PhoneSensorsPlugin.swift`, `.java`), added to the Xcode project
+  by `ios-beta/configure.py` and to the Android app by `ios-beta/configure_android.py` (with Google Play services
+  location for Activity Recognition, the library the tracking plugin already uses). `ios-beta/test_configure.py` checks
+  the Xcode step against Capacitor's templates.

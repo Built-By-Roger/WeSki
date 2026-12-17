@@ -5,6 +5,8 @@
 //  - Without it, movement within 1.5 times the fix's accuracy counts as standing: GPS drift of a few metres between fixes
 //    is not skiing. The distance is the net distance over the last 10 s, so drift cancels out and slow skiing adds up.
 //  - Hysteresis: the pose starts at START m/s and ends only below STOP m/s, so it does not flicker around one number.
+//  - In the phone apps, the phone's own "standing still" (motion activity, #552, src/activity.js) stands the rider too,
+//    unless the phone's speed says otherwise.
 
 export const POSE = {
   START: 1.4,      // m/s: at or above this the rider starts skiing
@@ -15,6 +17,7 @@ export const POSE = {
   MAX_R: 40,       // m: largest drift circle (a worse fix is still compared against 40 m)
   WINDOW_MS: 10000, // without the phone's speed: distance covered over this long
   QUIET_MS: 6000,  // no fix for this long: the rider stands (the phone apps send fixes only after 2 m of movement)
+  STILL_MAX: 2,    // m/s: the phone's "standing still" counts unless its own speed is at least this
 };
 
 export class RidePose {
@@ -26,12 +29,14 @@ export class RidePose {
     this.riding = false;
   }
 
-  /** One fix: {t ms, x, y (m, local), acc (m), speed (m/s from the phone, or null)}. Returns {speed, riding}. */
+  /** One fix: {t ms, x, y (m, local), acc (m), speed (m/s from the phone, or null), still (the phone's motion activity
+   *  says standing still)}. Returns {speed, riding}. */
   update(f) {
     const buf = this.buf, last = buf[buf.length - 1];
     if (last && f.t <= last[0]) return this.state();
     let v;
-    if (Number.isFinite(f.speed) && f.speed >= 0) v = f.speed;
+    if (f.still && !(f.speed >= POSE.STILL_MAX)) v = 0;
+    else if (Number.isFinite(f.speed) && f.speed >= 0) v = f.speed;
     else if (!last) v = 0;
     else {
       // the oldest fix in the window (or the last one, after a gap): a net distance, so drift back and forth cancels

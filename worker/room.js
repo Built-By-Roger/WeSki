@@ -213,6 +213,8 @@ function act(room, memberId, me, msg, now) {
         st: ['ski', 'lift', 'idle'].includes(msg.st) ? msg.st : 'idle',
         at: now, // server time, so "last updated" is comparable across phones
       };
+      // "Warn my group when my battery is low" (#552): only the flag, never the level; kept with the position
+      if (msg.lowBat === true) me.pos.lowBat = true;
       return { changed: true, pos: true };
     }
     case 'share': {
