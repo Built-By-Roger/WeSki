@@ -23,17 +23,6 @@ export function describeCode(c) {
  * place: {lat, lon, top (m), base (m), tz}. Returns {at, cached, summit, base} where each of
  * summit/base is the raw Open-Meteo object (metric units: °C, cm snowfall, m/s wind, m depth).
  */
-/**
- * The server's second forecast models (issue #555), kept only when each has hourly summit and base values: the engine
- * uses them for confidence alone (docs/FORECAST_SCORING.md, "Second models"). Anything else is dropped, never guessed.
- */
-export function validModels(models) {
-  const hourly = (site) => Array.isArray(site?.hourly?.time) && site.hourly.time.length > 0;
-  return (Array.isArray(models) ? models : [])
-    .filter((m) => m && typeof m.id === 'string' && hourly(m.summit) && hourly(m.base))
-    .map((m) => ({ id: m.id, label: String(m.label ?? m.id), family: String(m.family ?? ''), run: m.run ?? null, resolutionKm: Number.isFinite(m.resolutionKm) ? m.resolutionKm : null, independent: m.independent === true, summit: m.summit, base: m.base }));
-}
-
 export async function loadWeather(place, force = false, { allowStale = false } = {}) {
   const key = 'weather2:' + place.id;
   const hit = prefs.get(key, null);
@@ -50,8 +39,9 @@ export async function loadWeather(place, force = false, { allowStale = false } =
       at: Date.now(), source: data.source, fillSource: data.fillSource ?? null, summit: data.summit, base: data.base,
       model: data.model, issuedAt: data.issuedAt, ageHours: data.ageHours, stale: data.stale, resolutionKm: data.resolutionKm, gridElevation: data.gridElevation, alerts: data.alerts ?? [],
       ...(data.ensemble ? { ensemble: data.ensemble } : {}),
-      ...(validModels(data.models).length ? { models: validModels(data.models) } : {}),
     };
+    const models = validModels(data.models); // second forecast models (issue #555): confidence only
+    if (models.length) out.models = models;
     if (!data.stale) prefs.set(key, out);
     return out;
   } catch (e) {
@@ -126,4 +116,15 @@ export function skiNotes(day, cur, fmtSnow = (cm) => `${Math.round(cm)} cm`) {
   if (unknown) notes.push(['warn', 'Part of this day\'s forecast is missing.']);
   if (!notes.length) notes.push(['good', 'No weather concerns for skiing.']);
   return notes;
+}
+
+/**
+ * The server's second forecast models (issue #555), kept only when each has hourly summit and base values: the engine
+ * uses them for confidence alone (docs/FORECAST_SCORING.md, "Second models"). Anything else is dropped, never guessed.
+ */
+export function validModels(models) {
+  const hourly = (site) => Array.isArray(site?.hourly?.time) && site.hourly.time.length > 0;
+  return (Array.isArray(models) ? models : [])
+    .filter((m) => m && typeof m.id === 'string' && hourly(m.summit) && hourly(m.base))
+    .map((m) => ({ id: m.id, label: String(m.label ?? m.id), family: String(m.family ?? ''), run: m.run ?? null, resolutionKm: Number.isFinite(m.resolutionKm) ? m.resolutionKm : null, independent: m.independent === true, summit: m.summit, base: m.base }));
 }
