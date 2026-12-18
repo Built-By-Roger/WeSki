@@ -309,6 +309,8 @@ SkiWithMe shows a 3D map of a ski resort, the skier's position, friends in a gro
 
 Location in the background: when the skier taps Start tracking, the app keeps recording runs and updating their group while the phone is locked in a pocket. It stops when they stop tracking.
 
+Motion & Fitness: the phone asks once, the first time the map tracks the skier. The barometer and motion activity make the ski stats more accurate; the readings stay on the phone. If the skier says no, the app works without them.
+
 Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-App Purchase. Tap a button marked "Pass" to see the plans. Restore purchases and Manage subscription are on the same screen. Accounts can be deleted in the app: account screen → Delete my account.
 ```
 
