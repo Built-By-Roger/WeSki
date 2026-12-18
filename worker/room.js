@@ -348,6 +348,10 @@ function act(room, memberId, me, msg, now) {
       if (!room.family || room.owner !== memberId) return { error: 'not_owner', message: 'Only the group creator can let people in' };
       const them = memberOf(room, clean(msg.id, 40));
       if (!them?.wait) return { error: 'bad_member', message: 'No such member' };
+      const nonWait = Object.values(room.members).filter((m) => !m.wait);
+      if (nonWait.filter((m) => !away(m, now)).length >= MAX_MEMBERS) return { error: 'full', message: `This group is full (${MAX_MEMBERS} people)` };
+      const gone = nonWait.length >= MAX_MEMBERS && (nonWait.find((m) => away(m, now) && m.id !== room.owner && !m.kid) || nonWait.find((m) => away(m, now) && m.id !== room.owner));
+      if (gone) depart(room, gone);
       delete them.wait;
       return { changed: true };
     }

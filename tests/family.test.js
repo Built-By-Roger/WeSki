@@ -83,6 +83,17 @@ describe('who sees a child', () => {
     expect(everyText(publicState(room, new Set(), later, 'adult-0001'))).not.toContain('Mia');
   });
 
+  it('approving a waiting member respects MAX_MEMBERS', () => {
+    const room = withChild();
+    for (let i = 1; i <= MAX_MEMBERS - 2; i++) {
+      const id = `full-${String(i).padStart(4, '0')}`;
+      hello(room, id);
+      applyMessage(room, 'parent-0001', { t: 'approve', id }, T);
+    }
+    expect(hello(room, 'extra-0001').wait).toBe(true);
+    expect(applyMessage(room, 'parent-0001', { t: 'approve', id: 'extra-0001' }, T).error).toBe('full');
+  });
+
   it('a bad child invite sets save:true so try counters and lockout persist across hibernation', () => {
     const room = withChild();
     const r = hello(room, 'bad-0000001', { invite: 'ZZZZZZ' });

@@ -1031,7 +1031,8 @@ async function childJoinGo(btn) {
   S.kidJoin = null;
   if (!globe && r.id !== S.place?.id) await leaveResort(true);
   if (globe) await travelToGroup(kid.code, r, true, false, join);
-  else { await joinGroup(kid.code, true, false, false, join); openSheet('group'); }
+  else if (r.id === S.place?.id) { await joinGroup(kid.code, true, false, false, join); openSheet('group'); }
+  else toast(t('Could not reach the group. Try again in a moment.'));
 }
 
 /** From the globe: fly to the group's mountain and join it there. */

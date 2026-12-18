@@ -187,11 +187,10 @@ export class Accounts extends DurableObject {
   async sendFamilyConfirmations(now = Date.now()) {
     const mail = confirmMail(this.env);
     const due = this.rows('SELECT c.*, a.email FROM family_consents c JOIN accounts a ON a.id = c.account WHERE c.mailed IS NULL AND c.withdrawn IS NULL AND c.mail_due <= ? ORDER BY c.mail_due LIMIT 20', now);
+    const pause = this.env?.FAMILY_CONFIRM_PAUSE_MS == null ? 300 : Number(this.env.FAMILY_CONFIRM_PAUSE_MS);
     for (let i = 0; i < due.length; i++) {
       const r = due[i];
-      if (i > 0 && mail && this.env?.FAMILY_CONFIRM_PAUSE_MS !== 0) {
-        await new Promise((ok) => setTimeout(ok, Number(this.env?.FAMILY_CONFIRM_PAUSE_MS) || 300));
-      }
+      if (i > 0 && mail && pause > 0) await new Promise((ok) => setTimeout(ok, pause));
       const link = randomToken(), site = r.site || 'https://skiwithme.builtbyroger.app';
       const allowed = mail && (!mail.only || mail.only.includes(normEmail(r.email)));
       const ok = allowed && await sendMail({ ...this.env, RESEND_API_KEY: mail.key, MAIL_FROM: mail.from }, r.email,
