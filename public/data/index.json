@@ -8715,6 +8715,29 @@
   "local": "\u0413\u0443\u0431\u0430\u0445\u0430"
  },
  {
+  "id": "gulmarg",
+  "name": "Gulmarg",
+  "region": "Jammu and Kashmir, India",
+  "tz": "Asia/Kolkata",
+  "lat": 34.0201,
+  "lon": 74.34348,
+  "baseLat": 34.04564,
+  "baseLon": 74.38463,
+  "top": 3979,
+  "base": 2671,
+  "trails": 3,
+  "lifts": 5,
+  "zones": false,
+  "bytes": 667407,
+  "checked": false,
+  "coarse": true,
+  "ext": [
+   5348,
+   4578
+  ],
+  "local": "\u06af\u0644\u0645\u0631\u06af"
+ },
+ {
   "id": "gunstock-recreation",
   "name": "Gunstock Recreation Area",
   "region": "New Hampshire, USA",
@@ -21392,6 +21415,29 @@
    1652,
    1848
   ]
+ },
+ {
+  "id": "sahdag-xizk-kompleksi-shahdag-mountain",
+  "name": "Shahdag Mountain Resort",
+  "region": "Qusar, AZ",
+  "tz": "Asia/Baku",
+  "lat": 41.2802,
+  "lon": 48.14972,
+  "baseLat": 41.32084,
+  "baseLon": 48.14937,
+  "top": 2550,
+  "base": 1436,
+  "trails": 18,
+  "lifts": 13,
+  "zones": false,
+  "bytes": 591161,
+  "checked": true,
+  "coarse": true,
+  "ext": [
+   4984,
+   6132
+  ],
+  "local": "\u015eahda\u011f Xiz\u0259k Kompleksi"
  },
  {
   "id": "sahoro",
