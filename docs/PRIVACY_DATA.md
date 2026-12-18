@@ -309,7 +309,11 @@ Free day (#227): when someone starts their free day, a 16-character hash of thei
 64 bits of an IPv6 address, plus `IP_SALT`, or the server instance's own random value when it is unset; no date in it) is kept for 30 days in the `limits` table of
 `Accounts`, so one network starts at most one free day in 30 days. It is not linked to the account and is deleted when
 its time has passed. The account also stores the normalised address its free day counted against (`trial_key`);
-deleted with the account.
+deleted with the account. When an account that used its free day is deleted (#599), only a one-way code of that
+normalised address (HMAC-SHA256 with `IP_SALT`; never the address) and the day are kept in `trial_gone`, so the same
+address cannot start a second free day. Deleted after 2 years (`TRIAL_GONE_DAYS`: the season it was used in and the
+next), checked whenever a free day starts. Accounts that never used the free day leave nothing. Changing `IP_SALT`
+makes the kept codes stop matching (a second free day becomes possible again for those addresses, nothing else).
 Groups (#328): the codes of the groups an account created and when (`made_groups` in `Accounts`), so it can have at most
 3 going and a group's directions follow its creator's pass. A code is removed when its group ends (if that message
 fails, the group's room sends it again every hour) and with the account. The group's room does not store the account, only a
