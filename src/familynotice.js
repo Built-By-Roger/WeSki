@@ -11,8 +11,7 @@ export const FAMILY_CONFIRM_MS = 24 * 60 * 60 * 1000;
 /** Children one parent can add to one group. */
 export const MAX_CHILDREN = 4;
 
-/** The notice, as a title and plain sentences ({0} is filled in by the app or the email). The app translates them
- *  (src/i18n/*.js); the email is in English. */
+/** The notice, as a title and plain sentences. The app translates them (src/i18n/*.js); the email is in English. */
 export const FAMILY_NOTICE = {
   title: 'Adding a child under 13',
   points: [

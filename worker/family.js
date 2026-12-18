@@ -47,8 +47,9 @@ export function confirmEmail(at, v, link) {
 
 /** The small pages behind the email's link (a tap first, so an email scanner opening the link withdraws nothing). */
 export function withdrawBody(state, token = '') {
+  const safeToken = /^[0-9a-f]{64}$/.test(token) ? token : '';
   return {
-    ask: `<h1>Withdraw your consent?</h1><p>Your child will no longer be able to join your SkiWithMe groups. Any family group you started ends now, and your child's nickname and location are deleted.</p><form method="post" action="/api/family/withdraw"><input type="hidden" name="t" value="${token}"><button>Withdraw my consent</button></form><p><a href="/">Not now</a></p>`,
+    ask: `<h1>Withdraw your consent?</h1><p>Your child will no longer be able to join your SkiWithMe groups. Any family group you started ends now, and your child's nickname and location are deleted.</p><form method="post" action="/api/family/withdraw"><input type="hidden" name="t" value="${safeToken}"><button>Withdraw my consent</button></form><p><a href="/">Not now</a></p>`,
     done: '<h1>Consent withdrawn</h1><p>Your family groups have ended and everything about your child has been deleted. To add a child again later, start a new group in the app and agree to the notice again.</p><p><a href="/">Open SkiWithMe</a></p>',
     gone: '<h1>Nothing to withdraw</h1><p>This consent was already withdrawn, or the account was deleted. Nothing about your child is kept. Questions: hello@builtbyroger.app</p><p><a href="/">Open SkiWithMe</a></p>',
   }[state];

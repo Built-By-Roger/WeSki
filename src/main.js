@@ -160,7 +160,7 @@ function settingsArrived(keys) {
   const has = (k) => keys.includes(k);
   if (has('profile')) {
     S.profile = prefs.get('profile', S.profile);
-    S.group?.client.updateProfile(S.profile);
+    S.group?.client.updateProfile(S.group.state?.kid && S.group.client.profile?.name ? { ...S.profile, name: S.group.client.profile.name } : S.profile);
     if (S.me && S.map?.me) S.map.setMe({ ...S.map.me, avatar: myAvatar(), color: S.profile.color });
   }
   for (const [k, f] of [['units', 'units'], ['maxDiff', 'maxDiff'], ['uphill', 'uphill'], ['voice', 'voice'], ['unofficial', 'unofficial'], ['showFps', 'showFps'], ['fps120', 'fps120'], ['smoothEdges', 'smooth']]) {
@@ -522,12 +522,12 @@ async function boot() {
   // Straight to the map when rejoining a group (you're mid-ski-day) or when asked to skip.
   const q = new URLSearchParams(location.search), back = takeReopen(), saved = reopened(prefs.get('group', null), !!back);
   if (saved) prefs.set('group', saved);
-  if (saved || back || q.has('skip')) {
+  if (!kidLink && (saved || back || q.has('skip'))) {
     const want = (saved && saved.resort) || back?.resort || q.get('skip') || 'jay-peak';
     try {
       await initMap(placeById(want)?.available ? want : 'jay-peak');
       hideSplash();
-      if (saved) ageChecked.then(() => { if (prefs.get('group', null)) joinGroup(saved.code, saved.sharing, true, saved.resume); });
+      if (saved) ageChecked.then(() => { const cur = prefs.get('group', null); if (cur) joinGroup(saved.code, saved.sharing, true, saved.resume, saved.nick ? { nick: saved.nick } : null); });
       if (back?.resort === want) restoreAfterReload(back, acctReady);
     } catch (e) { bootFailed(e); }
     return;
@@ -537,7 +537,7 @@ async function boot() {
     console.warn('start screen unavailable', e);
     $('#start').classList.add('hidden');
     const last = prefs.get('lastResort', 'jay-peak');
-    try { await initMap(placeById(last)?.available ? last : 'jay-peak'); hideSplash(); } catch (err) { bootFailed(err); }
+    try { await initMap(placeById(last)?.available ? last : 'jay-peak'); hideSplash(); if (kidLink) childJoin(kidLink); } catch (err) { bootFailed(err); }
   }
 }
 
@@ -1006,7 +1006,7 @@ function childJoin(kid) {
   S.kidJoin = kid;
   showModal(`<div class="modal-box"><h2>${t('Join your parent\'s group')}</h2>
     <p>${t('Pick a nickname. Only your parent will see it, and where you are.')}</p>
-    <input class="field" id="f-nick" maxlength="20" placeholder="${t('Nickname')}" autocomplete="off" />
+    <input class="field" id="f-nick" maxlength="20" placeholder="${t('Nickname')}" aria-label="${t('Nickname')}" autocomplete="off" />
     <p class="err" id="join-err"></p>
     <button class="btn" data-act="kid-go">${t('Join')}</button><button class="btn alt" data-act="modal-cancel">${t('Cancel')}</button></div>`);
   setTimeout(() => $('#f-nick')?.focus(), 50);
@@ -1029,6 +1029,7 @@ async function childJoinGo(btn) {
   hideModal();
   const join = { invite: kid.invite, nick };
   S.kidJoin = null;
+  if (!globe && r.id !== S.place?.id) await leaveResort(true);
   if (globe) await travelToGroup(kid.code, r, true, false, join);
   else { await joinGroup(kid.code, true, false, false, join); openSheet('group'); }
 }
@@ -1153,7 +1154,7 @@ function showModal(html) {
   prev?.close(false);
   m.innerHTML = html;
   m.classList.remove('hidden');
-  modalDlg = openDialog(m, { opener: prev?.opener, escape: () => m.querySelector('[data-act="modal-cancel"]')?.click() });
+  modalDlg = openDialog(m, { opener: prev?.opener, escape: () => m.querySelector('[data-act="modal-cancel"], [data-act="family-cancel"]')?.click() });
 }
 function hideModal() {
   modalLater = null;
@@ -1612,7 +1613,9 @@ function ensureLocation(quiet = false) {
   if (S.loc.active) return;
   if (quiet) { const { loc } = S; loc.startIfAllowed(() => S.loc === loc && needsLocation()); return; }
   // The first time location is turned on, ask once (an active choice, never pre-ticked) whether to help the maps.
-  if (!S.testMode && prefs.get('contribAsked', null) == null) { askMapHelp(); return; }
+  // Never ask on a child's phone (no age-gated map-help prompt should block sharing with a parent).
+  const isChildOrUnder = !!(prefs.get('group', null)?.kid || S.group?.state?.kid || prefs.get('ageGate', null) === 'under');
+  if (!S.testMode && !isChildOrUnder && prefs.get('contribAsked', null) == null) { askMapHelp(); return; }
   S.loc.start();
 }
 
@@ -1898,8 +1901,10 @@ async function joinGroup(code, sharing = false, silent = false, resume = false, 
     if (on) { ensureLocation(true); wakeLock(); } else releaseWake();
     renderChrome(); refreshGroupSheet();
   };
-  const kid = !!family?.invite || (prefs.get('group', null)?.code === groupCode(code) && !!prefs.get('group', null)?.kid);
-  g.client = new GroupClient(code, family?.nick ? { ...S.profile, name: family.nick } : S.profile, {
+  const savedGrp = prefs.get('group', null);
+  const kid = !!family?.invite || (savedGrp?.code === code && !!savedGrp?.kid);
+  const kidNick = family?.nick || (kid && savedGrp?.code === code ? savedGrp.nick || '' : '');
+  g.client = new GroupClient(code, kidNick ? { ...S.profile, name: kidNick } : S.profile, {
     status: (st) => { g.status = st; renderChrome(); refreshGroupSheet(); },
     sharing: follow,
     saved: () => { if (!g.stored) return null; const s = prefs.get('group', null); return s?.code === code ? !!s.sharing : 'left'; },
@@ -1909,7 +1914,7 @@ async function joinGroup(code, sharing = false, silent = false, resume = false, 
       if (first && st.resort && st.resort !== S.place.id && placeById(st.resort)?.available) offerGroupMountain(g.code, placeById(st.resort));
       if (first) {
         startSession('group');
-        if (S.closures.size && !st.closures.length) g.client.setClosures(...sharedClosures(S.closures, S.resort));
+        if (S.closures.size && !st.closures.length && !st.kid && !st.waiting) g.client.setClosures(...sharedClosures(S.closures, S.resort));
         if (!silent) toast(`Joined group ${code}`);
       }
       // shared closures are run numbers: taken only when they were marked on this phone's build of the map
@@ -1929,13 +1934,13 @@ async function joinGroup(code, sharing = false, silent = false, resume = false, 
       if (was && S.nav && ['friend', 'meet'].includes(S.nav.target.type)) endNav();
       const why = reason === 'closed' ? t('The group was closed.') : reason === 'removed' ? t(message || 'The group creator removed you from this group.') : '';
       // said here too: endSession only speaks when there was something to save
-      if (why) { toast(why); endSession(why, { quiet }); } else if (reason !== 'left') toast(message || 'Could not join that group.');
+      if (why) { toast(why); endSession(why, { quiet }); } else if (reason !== 'left') toast(t(message || 'Could not join that group.'));
       renderChrome();
       if (S.sheet === 'group') renderSheet();
     },
   }, S.place.id, family || {});
   g.client.sharing = sharing;
-  prefs.set('group', { code, sharing, resort: S.place.id, resume, ...(kid && { kid: true }) });
+  prefs.set('group', { code, sharing, resort: S.place.id, resume, ...(kid && { kid: true, ...(kidNick && { nick: kidNick }) }) });
   g.stored = !!prefs.get('group', null);          // false in a private window that keeps nothing
   if (sharing) { ensureLocation(); wakeLock(); }
   renderChrome();
@@ -1957,7 +1962,8 @@ async function leaveGroup(closeForAll) {
 function setSharing(on) {
   S.sharing = on;
   S.group?.client.setSharing(on);
-  prefs.set('group', { code: S.group.code, sharing: on, resort: S.place.id, ...(prefs.get('group', null)?.kid && { kid: true }) });
+  const cur = prefs.get('group', null);
+  prefs.set('group', { code: S.group.code, sharing: on, resort: S.place.id, ...(cur?.kid && { kid: true, ...(cur.nick && { nick: cur.nick }) }) });
   S.group.stored = prefs.get('group', null)?.sharing === on;   // with storage full the old choice is still there
   if (on) { ensureLocation(); wakeLock(); S.lastSent = null; if (S.me) onFix({ lat: S.me.lat, lon: S.me.lon, acc: S.me.acc, heading: S.me.heading, t: Date.now() }); }
   else releaseWake();
@@ -2658,7 +2664,7 @@ function setLook(k, v) {
 function saveProfile(change) {
   Object.assign(S.profile, change);
   prefs.set('profile', S.profile);
-  S.group?.client.updateProfile(S.profile);
+  S.group?.client.updateProfile(S.group.state?.kid && !change.name && S.group.client.profile?.name ? { ...S.profile, name: S.group.client.profile.name } : S.profile);
   if (S.me && S.map?.me) S.map.setMe({ ...S.map.me, avatar: myAvatar(), color: S.profile.color });
   renderSheet();
 }
@@ -2672,7 +2678,7 @@ function sheetGroup() {
   if (!g) {
     return ['Group', `<p class="note" style="text-align:center">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
       <div class="card"><h4>Create a private group</h4><p class="sub">Up to 20 people. Share the code with friends; everyone in the group sees where the others are.</p>
-        <div class="rowf" style="margin:4px 0 10px"><div class="grow"><b>${t('This group includes a child under 13')}</b><div class="sub">${t('Only you will see your child. You let in everyone else who joins.')}</div></div><label class="switch"><input type="checkbox" id="f-family" ${S.familyOn ? 'checked' : ''} /><i></i></label></div>
+        <div class="rowf" style="margin:4px 0 10px"><div class="grow"><b>${t('This group includes a child under 13')}</b><div class="sub">${t('Only you will see your child. You let in everyone else who joins.')}</div></div><label class="switch"><input type="checkbox" id="f-family" aria-label="${t('This group includes a child under 13')}" ${S.familyOn ? 'checked' : ''} /><i></i></label></div>
         <button class="btn" data-act="create-group">Create Group${passBadge()}</button></div>
       <div class="card"><h4>Join with a code</h4><input class="field code" id="f-code" maxlength="13" placeholder="CODE" autocapitalize="characters" autocomplete="off" /><button class="btn outline" data-act="join-group" style="margin-bottom:2px">Join Group</button></div>
       <div class="plain"><div class="sec-title">Profile <small>(optional)</small></div>${profileFields()}</div>`];
@@ -2713,7 +2719,7 @@ function sheetGroup() {
     <div class="card"><h3>Members</h3>${rows || '<p class="sub">Connecting…</p>'}</div>
     <div class="card"><h3>Riding lifts together</h3><div class="rowf"><div class="grow"><b>Prefer lifts that fit the whole group</b><div class="sub">${esc(t('Directions favour chairs and gondolas with a seat for all {0} of you, and say when a lift would split you up. A smaller lift is still used when it is much quicker.', st?.members.length || 1))}</div></div><label class="switch"><input type="checkbox" id="f-fitgroup" ${fitGroupOn() ? 'checked' : ''} /><i></i></label></div>
       <p class="note">Seat counts come from the map and are missing for some lifts; those are treated as fitting.</p></div>
-    ${meet ? `<div class="card"><h3>Meeting point</h3><div class="rowf"><div class="grow"><b>${esc(meet.name)}</b><div class="sub">Set by ${esc(meet.by)} at ${fmtClock(meet.at + (g.skew || 0))}</div></div><button class="btn sm go" data-act="nav-meet">Directions</button></div><button class="btn alt" data-act="clear-meet">Clear meeting point</button></div>` : ''}
+    ${meet ? `<div class="card"><h3>Meeting point</h3><div class="rowf"><div class="grow"><b>${esc(meet.name)}</b><div class="sub">Set by ${esc(meet.by)} at ${fmtClock(meet.at + (g.skew || 0))}</div></div><button class="btn sm go" data-act="nav-meet">Directions</button></div>${isKid ? '' : '<button class="btn alt" data-act="clear-meet">Clear meeting point</button>'}</div>` : ''}
     ${S.editProfile ? profileForm() : '<button class="btn alt" data-act="edit-profile">Edit my name, avatar and color</button>'}
     <button class="btn danger" data-act="leave-group">Leave group &amp; save my runs</button>
     ${owner ? '<button class="btn danger" data-act="close-group">Close group for everyone</button>' : ''}
@@ -3438,14 +3444,15 @@ function sheetPlace(ev) {
     return [f.name, `<div class="rowf"><div class="dot" style="width:48px;height:48px;border-radius:50%;background:${hexColor(f.color)}22;display:grid;place-items:center">${riderPic(f.avatar, f.color)}</div><div class="grow"><div class="sub ${f.stale ? 'warn-ink' : ''}">${!f.sharing ? 'Sharing paused' : f.stale ? 'Location is stale' : 'Live'} · last updated ${fmtAge(f.age)}</div><div class="sub">${describeSpot(f.x, f.y, f.acc)}</div></div></div><button class="btn go" data-act="nav-friend" data-id="${esc(f.id)}">Directions to ${esc(f.name)}</button>${memberSafety(f)}`, true];
   }
   if (ev.type === 'meet') {
-    const m = S.map.meet;
-    return [m?.name || t('Meeting point'), `<p class="sub">Shared meeting point${S.group?.state?.meet ? ` set by ${esc(S.group.state.meet.by)}` : ''}</p><button class="btn go" data-act="nav-meet">Directions</button>${S.group ? '<button class="btn alt" data-act="clear-meet">Clear meeting point</button>' : ''}`, true];
+    const m = S.map.meet, canMeet = S.group && !S.group.state?.kid && !S.group.state?.waiting;
+    return [m?.name || t('Meeting point'), `<p class="sub">Shared meeting point${S.group?.state?.meet ? ` set by ${esc(S.group.state.meet.by)}` : ''}</p><button class="btn go" data-act="nav-meet">Directions</button>${canMeet ? '<button class="btn alt" data-act="clear-meet">Clear meeting point</button>' : ''}`, true];
   }
   const p = S.pin;
   const where = p.kind === 'trail' ? `Top of the run · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}` : p.kind === 'lift' ? `Bottom of the lift · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}` : describeSpot(p.x, p.y);
   const pm = p.name && placeTr(p.name);
+  const canMeet = S.group && !S.group.state?.kid && !S.group.state?.waiting;
   return [p.name || t('Dropped pin'), `${pm ? `<p class="means" translate="no">(${esc(pm)})</p>` : ''}<p class="sub">${where}</p><button class="btn go" data-act="nav-pin">Directions${passBadge()}</button>
-    ${S.group ? '<button class="btn alt" data-act="meet-here">Make this the group meeting point</button>' : ''}
+    ${canMeet ? '<button class="btn alt" data-act="meet-here">Make this the group meeting point</button>' : ''}
     ${S.testMode ? '<button class="btn alt" data-act="sim-here">Put me here (test mode)</button>' : ''}
     <button class="btn alt" data-act="remove-pin">Remove pin</button>
     ${knownProblemCard(p)}
@@ -3455,7 +3462,8 @@ function sheetPlace(ev) {
 /** Report and, for the group's creator, remove (App Store guideline 1.2): under a group member's card. */
 function memberSafety(f) {
   const st = S.group?.state;
-  if (!st) return '';
+  if (!st || st.kid) return '';
+  if (f.kid) return st.owner === myId() ? `<button class="btn danger" data-act="kid-remove" data-id="${esc(f.id)}">${t('Remove and delete')}</button>` : '';
   return `<button class="btn alt" data-act="block-member" data-id="${esc(f.id)}">${t('Block this person')}</button>
     ${st.owner === myId() ? `<button class="btn alt" data-act="remove-member" data-id="${esc(f.id)}">${t('Remove from the group')}</button>` : ''}
     <button class="learn" data-act="report-member" data-id="${esc(f.id)}">${t('Report this person')}</button>
@@ -4050,7 +4058,7 @@ async function onClick(e) {
     case 'wait-no': S.group?.client.remove(d.id); break;
     case 'family-withdraw': {
       if (!confirm(t('Withdraw your consent? Your family groups end now and everything about your child is deleted.'))) break;
-      const r = await acct.familyWithdraw();
+      const r = await acct.familyWithdraw().catch(() => ({ ok: false }));
       toast(r.ok ? t('Consent withdrawn. Your family groups have ended.') : t('Could not withdraw. Check your connection, or use the link in our email.'));
       break;
     }

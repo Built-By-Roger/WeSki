@@ -81,7 +81,12 @@ export class Accounts extends DurableObject {
     // A parent's consent to adding a child under 13 to their groups (#534): who (the account), when, the notice version,
     // when the confirmation email is due or went out, when it was withdrawn, the hash of the email's withdraw link, and
     // the site the link goes to (the live or the test site). Nothing about the child is kept here.
-    this.sql.exec('CREATE TABLE IF NOT EXISTS family_consents (account TEXT, v TEXT, at INTEGER, mail_due INTEGER, mailed INTEGER, tries INTEGER DEFAULT 0, withdrawn INTEGER, link TEXT, site TEXT, PRIMARY KEY (account, at))');
+    this.sql.exec(`
+      CREATE TABLE IF NOT EXISTS family_consents (account TEXT, v TEXT, at INTEGER, mail_due INTEGER, mailed INTEGER, tries INTEGER DEFAULT 0, withdrawn INTEGER, link TEXT, site TEXT, PRIMARY KEY (account, at));
+      CREATE INDEX IF NOT EXISTS idx_family_consents_link ON family_consents(link) WHERE link IS NOT NULL AND withdrawn IS NULL;
+      CREATE INDEX IF NOT EXISTS idx_family_consents_due ON family_consents(mail_due) WHERE mailed IS NULL AND withdrawn IS NULL AND mail_due IS NOT NULL;
+      CREATE TABLE IF NOT EXISTS pending_family_ends (code TEXT PRIMARY KEY, tries INTEGER DEFAULT 0, next_at INTEGER);
+    `);
     // each account's App Store token (a UUID the iPhone app attaches to purchases, so Apple's messages name the account)
     if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === 'apple_token')) this.sql.exec('ALTER TABLE accounts ADD COLUMN apple_token TEXT');
     // the account's Paddle customer id (ctm_...), from its purchases: Paddle Retain needs it at checkout (pwCustomer)
@@ -135,9 +140,20 @@ export class Accounts extends DurableObject {
     return !!id && this.familyOf(id)?.v === FAMILY_NOTICE_V;
   }
 
-  async familyStatus(session) {
+  /** Group codes created by this signed-in account (used when deleting the account to end active family rooms). */
+  async accountGroups(session) {
     const id = await this.accountFor(session);
-    return id ? { signedIn: true, v: FAMILY_NOTICE_V, consent: this.consentView(this.familyOf(id)) } : { signedIn: false, v: FAMILY_NOTICE_V };
+    if (!id) return [];
+    return this.rows('SELECT code FROM made_groups WHERE account = ?', id).map((r) => r.code);
+  }
+
+  /** Record group codes whose endFamily() RPC failed so Accounts.alarm() retries them. */
+  async queueFamilyEnd(codes) {
+    const now = Date.now();
+    for (const code of codes || []) {
+      if (typeof code === 'string' && code) this.sql.exec('INSERT OR IGNORE INTO pending_family_ends (code, tries, next_at) VALUES (?, 0, ?)', code, now + 60e3);
+    }
+    await this.familyAlarm();
   }
 
   /** Withdraw: by the signed-in parent, or by the email's link. Returns the codes of the account's groups (the Worker
@@ -156,19 +172,26 @@ export class Accounts extends DurableObject {
     return /^[0-9a-f]{64}$/.test(link || '') && !!this.one('SELECT 1 AS x FROM family_consents WHERE link = ? AND withdrawn IS NULL', await sha256(link));
   }
 
-  /** Set the alarm for the next confirmation email that is due. */
+  /** Set the alarm for the next confirmation email or pending family-room shutdown that is due. */
   async familyAlarm() {
-    const next = this.one('SELECT MIN(mail_due) AS t FROM family_consents WHERE mailed IS NULL AND withdrawn IS NULL AND mail_due IS NOT NULL')?.t;
+    const nextMail = this.one('SELECT MIN(mail_due) AS t FROM family_consents WHERE mailed IS NULL AND withdrawn IS NULL AND mail_due IS NOT NULL')?.t;
+    const nextEnd = this.one('SELECT MIN(next_at) AS t FROM pending_family_ends')?.t;
+    const next = nextMail && nextEnd ? Math.min(nextMail, nextEnd) : (nextMail || nextEnd);
     const st = this.ctx?.storage;
     if (!next || !st?.setAlarm) return;
     const cur = await st.getAlarm?.();
     if (!cur || cur > next) await st.setAlarm(next);
   }
 
-  /** Send the confirmation emails that are due (the Durable Object's alarm). */
+  /** Send the confirmation emails that are due (the Durable Object's alarm), capped and paced per alarm run. */
   async sendFamilyConfirmations(now = Date.now()) {
     const mail = confirmMail(this.env);
-    for (const r of this.rows('SELECT c.*, a.email FROM family_consents c JOIN accounts a ON a.id = c.account WHERE c.mailed IS NULL AND c.withdrawn IS NULL AND c.mail_due <= ?', now)) {
+    const due = this.rows('SELECT c.*, a.email FROM family_consents c JOIN accounts a ON a.id = c.account WHERE c.mailed IS NULL AND c.withdrawn IS NULL AND c.mail_due <= ? ORDER BY c.mail_due LIMIT 20', now);
+    for (let i = 0; i < due.length; i++) {
+      const r = due[i];
+      if (i > 0 && mail && this.env?.FAMILY_CONFIRM_PAUSE_MS !== 0) {
+        await new Promise((ok) => setTimeout(ok, Number(this.env?.FAMILY_CONFIRM_PAUSE_MS) || 300));
+      }
       const link = randomToken(), site = r.site || 'https://skiwithme.builtbyroger.app';
       const allowed = mail && (!mail.only || mail.only.includes(normEmail(r.email)));
       const ok = allowed && await sendMail({ ...this.env, RESEND_API_KEY: mail.key, MAIL_FROM: mail.from }, r.email,
@@ -180,8 +203,23 @@ export class Accounts extends DurableObject {
     }
   }
 
+  /** Retry any family-group shutdowns whose endFamily() RPC failed transiently. */
+  async retryFamilyEnds(now = Date.now()) {
+    if (!this.env?.GROUPS) return;
+    for (const r of this.rows('SELECT code, tries FROM pending_family_ends WHERE next_at <= ? ORDER BY next_at LIMIT 20', now)) {
+      try {
+        await this.env.GROUPS.get(this.env.GROUPS.idFromName(r.code)).endFamily();
+        this.sql.exec('DELETE FROM pending_family_ends WHERE code = ?', r.code);
+      } catch {
+        if (r.tries + 1 >= CONFIRM_TRIES) this.sql.exec('DELETE FROM pending_family_ends WHERE code = ?', r.code);
+        else this.sql.exec('UPDATE pending_family_ends SET tries = tries + 1, next_at = ? WHERE code = ?', now + 5 * 60e3, r.code);
+      }
+    }
+  }
+
   async alarm() {
     await this.sendFamilyConfirmations();
+    await this.retryFamilyEnds();
     await this.familyAlarm();
   }
 

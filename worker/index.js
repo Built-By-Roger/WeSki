@@ -267,13 +267,21 @@ async function api(request, env, url, ctx) {
     for (const sub of subs || []) {
       if (!(await cancelPaddleSub(env, sub))) return json({ ok: false, error: 'paddle' }, 502);
     }
+    const codes = await accounts(env).accountGroups?.(session(request));
     const ok = await accounts(env).deleteAccount(session(request));
+    if (ok && codes?.length) {
+      const res = await Promise.allSettled(codes.map((code) => env.GROUPS.get(env.GROUPS.idFromName(code)).endFamily()));
+      const failed = codes.filter((_, i) => res[i].status === 'rejected');
+      if (failed.length) {
+        console.error('account delete endFamily failed', failed);
+        await accounts(env).queueFamilyEnd?.(failed).catch(() => {});
+      }
+    }
     const headers = { 'content-type': 'application/json', 'cache-control': 'no-store' };
     if (ok) headers['set-cookie'] = sessionCookie('', 0);
     return new Response(JSON.stringify({ ok }), { status: ok ? 200 : 401, headers });
   }
   // the parent's consent for a child under 13 (#534, worker/family.js)
-  if (path === '/api/family' && method === 'GET') return json(await accounts(env).familyStatus(session(request)));
   if (path === '/api/family/consent' && method === 'POST') {
     const b = await readJson(request, 500);
     const r = await accounts(env).familyConsent(session(request), b?.v, url.origin);
@@ -291,7 +299,14 @@ async function api(request, env, url, ctx) {
       try { link = String((await request.formData()).get('t') || ''); } catch { /* not a form */ }
     }
     const codes = await accounts(env).familyWithdraw(link ? { link } : { session: session(request) });
-    for (const code of codes || []) await env.GROUPS.get(env.GROUPS.idFromName(code)).endFamily().catch(() => {});
+    if (codes?.length) {
+      const res = await Promise.allSettled(codes.map((code) => env.GROUPS.get(env.GROUPS.idFromName(code)).endFamily()));
+      const failed = codes.filter((_, i) => res[i].status === 'rejected');
+      if (failed.length) {
+        console.error('family withdraw endFamily failed', failed);
+        await accounts(env).queueFamilyEnd?.(failed).catch(() => {});
+      }
+    }
     if (link) return smallPage(withdrawBody(codes ? 'done' : 'gone'), codes ? 200 : 410);
     return json({ ok: !!codes }, codes ? 200 : 404);
   }
@@ -763,6 +778,7 @@ export class GroupRoom extends DurableObject {
     const att = ws.deserializeAttachment() || {};
     const res = applyMessage(room, att.id || null, msg, Date.now());
     if (res.error) {
+      if (res.save) await this.save();
       ws.send(JSON.stringify({ t: 'error', code: res.error, message: res.message }));
       if (res.close) ws.close(4000 + (res.closeCode || 0), res.error);
       return;

@@ -56,9 +56,12 @@ export const present = (room, now) => Object.values(room.members).filter((m) => 
 /** The member with this number, if there is one. */
 const memberOf = (room, id) => (id && Object.hasOwn(room.members, id) ? room.members[id] : undefined);
 const leftOf = (room, id) => (id && room.left && Object.hasOwn(room.left, id) ? room.left[id] : undefined);
-/** Take a member out, keeping their number and key: only their own phone can come back under that number. */
-function depart(room, { id, key, from }) {
-  delete room.members[id];
+/** Take a member out, keeping their number and key: only their own phone can come back under that number.
+ *  Children and people waiting are deleted outright, never placed in room.left (so a reconnect never drops kid/wait). */
+function depart(room, m) {
+  delete room.members[m.id];
+  if (m.kid || m.wait) return;
+  const { id, key, from } = m;
   const left = [...Object.entries(room.left || {}).filter(([k]) => k !== id), [id, { key, from }]];
   room.left = Object.fromEntries(left.filter(([k], i) => i >= left.length - 100 || k === room.creator)); // the creator's number stays theirs
 }
@@ -159,7 +162,7 @@ export function applyMessage(room, memberId, msg, now) {
     // from the parent's phone; anyone else waits until the parent lets them in. Someone who was let in before and left
     // comes back without waiting (`same`: their own key); a child or a waiting person who left starts again.
     const fam = room.family, fresh = !existing && !same;
-    let kid = !!existing?.kid, wait = !!existing?.wait;
+    let kid = !!existing?.kid, wait = !!existing?.wait, inviteAt = -1;
     if (fam && fresh) {
       if (room.creator === null) {
         if (typeof msg.pk !== 'string' || msg.pk !== fam.pk) return { error: 'not_open', message: 'This group is not open yet. Try again in a moment.', close: true };
@@ -168,10 +171,10 @@ export function applyMessage(room, memberId, msg, now) {
         if (at < 0) {
           fam.tries = (fam.tries || 0) + 1;
           if (fam.tries >= INVITE_TRIES) { fam.invites = []; fam.tries = 0; }
-          return { error: 'bad_invite', message: 'This child code has expired. Ask your parent to show a new one.', close: true, closeCode: 6 };
+          return { error: 'bad_invite', message: 'This child code has expired. Ask your parent to show a new one.', close: true, closeCode: 6, save: true };
         }
         if (Object.values(room.members).filter((m) => m.kid).length >= MAX_CHILDREN) return { error: 'full', message: `A group can hold ${MAX_CHILDREN} children.`, close: true, closeCode: 3 };
-        fam.invites.splice(at, 1);
+        inviteAt = at;
         kid = true;
       } else {
         if (Object.values(room.members).filter((m) => m.wait).length >= WAITING_MAX) return { error: 'full', message: 'Too many people are waiting to join this group. Try again later.', close: true, closeCode: 3 };
@@ -185,10 +188,13 @@ export function applyMessage(room, memberId, msg, now) {
       for (let n = 1; !name; n++) if (!taken.has(`Skier ${n}`)) name = `Skier ${n}`;
     }
     if (!existing) {
-      if (present(room, now).length >= MAX_MEMBERS) return { error: 'full', message: `This group is full (${MAX_MEMBERS} people)`, close: true, closeCode: 3 };
-      // the stored list stays short: someone long gone (never the creator) gives up their place to the newcomer
-      const gone = Object.keys(room.members).length >= MAX_MEMBERS && Object.values(room.members).find((m) => away(m, now) && m.id !== room.owner);
+      // waiting strangers are capped by WAITING_MAX and must not lock out approved members or children
+      if (!wait && present(room, now).filter((m) => !m.wait).length >= MAX_MEMBERS) return { error: 'full', message: `This group is full (${MAX_MEMBERS} people)`, close: true, closeCode: 3 };
+      // the stored list stays short: someone long gone (never the creator; non-children first) gives up their place
+      const nonWait = Object.values(room.members).filter((m) => !m.wait);
+      const gone = !wait && nonWait.length >= MAX_MEMBERS && (nonWait.find((m) => away(m, now) && m.id !== room.owner && !m.kid) || nonWait.find((m) => away(m, now) && m.id !== room.owner));
       if (gone) depart(room, gone);
+      if (inviteAt >= 0) fam.invites.splice(inviteAt, 1);
       if (same) delete room.left[id];
     }
     room.members[id] = {
@@ -389,7 +395,7 @@ export function publicState(room, onlineIds, now, viewer = null) {
     now,
     since: memberOf(room, viewer)?.joined, // the viewer's own, sent back with a "leave"
     max: MAX_MEMBERS,
-    meet: room.meet && hidden(room.meet.byId) ? null : room.meet,
+    meet: room.meet && (hidden(room.meet.byId) || (me?.kid && room.meet.byId !== parent)) ? null : room.meet,
     blocked: viewer ? room.blocks?.[viewer] || [] : [],
     closures: room.closures,
     closuresBuild: room.closuresBuild || null,
@@ -410,7 +416,7 @@ export function publicState(room, onlineIds, now, viewer = null) {
 export function roomInfo(room, now) {
   // children and people waiting are not counted: a code alone must not tell that a group holds a child
   const n = present(room, now).filter((m) => !m.kid && !m.wait).length;
-  return { code: room.code, resort: room.resort || null, members: n, ...(room.family && { family: true }) };
+  return { code: room.code, resort: room.resort || null, members: n };
 }
 
 /**

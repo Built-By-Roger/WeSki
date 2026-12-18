@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
 
-const { applyMessage, newRoom, publicState, roomInfo, INVITE_MS, INVITE_TRIES, MAX_CHILDREN } = await import('../worker/room.js');
+const { applyMessage, newRoom, publicState, roomInfo, INVITE_MS, INVITE_TRIES, MAX_CHILDREN, MAX_MEMBERS, AWAY_MS } = await import('../worker/room.js');
 const { Accounts } = await import('../worker/stores.js');
 const { default: worker, GroupRoom } = await import('../worker/index.js');
 const { FAMILY_NOTICE_V, FAMILY_CONFIRM_MS } = await import('../src/familynotice.js');
@@ -50,7 +50,44 @@ describe('who sees a child', () => {
       expect(text).not.toContain('Mia');
       expect(text).not.toContain('"lat":45');
     }
-    expect(roomInfo(room, T)).toEqual({ code: 'FAMILY', resort: null, members: 2, family: true });   // not counted either
+    expect(roomInfo(room, T)).toEqual({ code: 'FAMILY', resort: null, members: 2 });   // not counted, and code alone does not reveal family status
+  });
+
+  it('a non-parent adult\'s meeting point is hidden from a child; the parent\'s meeting point is shown', () => {
+    const room = withChild();
+    hello(room, 'friend-0001');
+    applyMessage(room, 'parent-0001', { t: 'approve', id: 'friend-0001' }, T);
+    applyMessage(room, 'friend-0001', { t: 'meet', point: { lat: 45.1, lon: 7.1, name: 'Pub' } }, T);
+    expect(publicState(room, new Set(), T, 'child-00001').meet).toBeNull();
+    expect(publicState(room, new Set(), T, 'parent-0001').meet?.name).toBe('Pub');
+    applyMessage(room, 'parent-0001', { t: 'meet', point: { lat: 45.2, lon: 7.2, name: 'Lodge' } }, T);
+    expect(publicState(room, new Set(), T, 'child-00001').meet?.name).toBe('Lodge');
+  });
+
+  it('evicting an away child or waiting member at MAX_MEMBERS never puts them in room.left or promotes them to an adult', () => {
+    const room = withChild();
+    const kidKey = room.members['child-00001'].key;
+    for (let i = 1; i <= MAX_MEMBERS - 2; i++) {
+      const id = `adult-${String(i).padStart(4, '0')}`;
+      hello(room, id, {}, T + AWAY_MS + 1000);
+      applyMessage(room, 'parent-0001', { t: 'approve', id }, T + AWAY_MS + 1000);
+    }
+    const later = T + AWAY_MS + 2000;
+    room.members['parent-0001'].seen = later;
+    const inv2 = applyMessage(room, 'parent-0001', { t: 'invite' }, later);
+    hello(room, 'child-00002', { invite: inv2.invite.code, name: 'Leo' }, later);
+    expect(room.left?.['child-00001']).toBeUndefined();
+    const back = hello(room, 'child-00001', { key: kidKey, name: 'Mia' }, later);
+    expect(back.wait).toBe(true);
+    expect(room.members['child-00001']?.kid).toBeUndefined();
+    expect(everyText(publicState(room, new Set(), later, 'adult-0001'))).not.toContain('Mia');
+  });
+
+  it('a bad child invite sets save:true so try counters and lockout persist across hibernation', () => {
+    const room = withChild();
+    const r = hello(room, 'bad-0000001', { invite: 'ZZZZZZ' });
+    expect(r.error).toBe('bad_invite');
+    expect(r.save).toBe(true);
   });
 
   it('a child sees only the parent; another member cannot block, report or remove the child', () => {
@@ -351,5 +388,26 @@ describe('the Worker', () => {
     expect(await good.text()).toContain('method="post"');
     const bad = await worker.fetch(new Request('https://app.test/api/family/withdraw?t=zz'), env, { waitUntil() {} });
     expect(bad.status).toBe(410);
+  });
+
+  it('deleting a parent account calls endFamily on its active groups', async () => {
+    const ended = [];
+    const env = {
+      ACCOUNTS: {
+        idFromName: () => 'main',
+        get: () => ({
+          paddleSubs: async () => [],
+          accountGroups: async () => ['FAM001'],
+          deleteAccount: async () => true,
+        }),
+      },
+      GROUPS: {
+        idFromName: (code) => code,
+        get: (code) => ({ endFamily: async () => { ended.push(code); } }),
+      },
+    };
+    const res = await worker.fetch(new Request('https://app.test/api/account/delete', { method: 'POST', headers: { cookie: 'weski_s=tok' } }), env, { waitUntil() {} });
+    expect(res.status).toBe(200);
+    expect(ended).toEqual(['FAM001']);
   });
 });

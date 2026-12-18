@@ -79,8 +79,7 @@ export const signOut = async () => { const r = await post('/api/auth/signout'); 
 /** Sign out every device of this account, this one included. */
 export const signOutAll = async () => { const r = await post('/api/auth/signout-all'); me = signedOutMe(); keep(KEEP_ME, null); return r; };
 export const deleteAccount = async () => { const r = await post('/api/account/delete'); if (r.ok) { me = signedOutMe(); keep(KEEP_ME, null); } return r; };
-// A parent's consent to adding a child under 13 (#534): status, agree to notice version v, withdraw.
-export const familyStatus = () => get('/api/family').catch(() => null);
+// A parent's consent to adding a child under 13 (#534): agree to notice version v, withdraw.
 export const familyConsent = (v) => post('/api/family/consent', { v });
 export const familyWithdraw = () => post('/api/family/withdraw');
 export const startTrial = async () => { const r = await post('/api/trial'); await refreshMe(); return r; };

@@ -101,7 +101,8 @@ export class GroupClient {
     this.sharing = false;
     this.agreed = false; // the group has shown our own choice back to us: a different one after that was made in another window
     this.lastPos = null;
-    const { id, key, gone } = keys()[this.code] || {};
+    const freshJoin = !!(join.pk || join.invite);
+    const { id, key, gone } = freshJoin ? {} : (keys()[this.code] || {});
     this.me = id ? { id, key } : null;
     this.back = !!gone;                           // coming back: a "leave" still on its way means the stay before this one
     told(this.code);
@@ -163,7 +164,7 @@ export class GroupClient {
         this.h.state?.(m);
       } else if (m.t === 'closed') this.end('closed');
       else if (m.t === 'reported') this.h.reported?.(m.id);
-      else if (m.t === 'joined') { this.me = { id: m.id, key: m.key }; keepKey(this.code, this.me); }
+      else if (m.t === 'joined') { this.me = { id: m.id, key: m.key }; this.join = {}; keepKey(this.code, this.me); }
       else if (m.t === 'invite') this.h.invite?.(m);
 
       else if (m.t === 'error') {

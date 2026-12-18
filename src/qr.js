@@ -1,7 +1,7 @@
 // A small QR code maker (byte mode, error correction level M, versions 1 to 10: up to 213 bytes), for the child code a
 // parent's phone shows (family groups, #534). Written here because the test site cannot take a new npm package. It
-// follows the QR code standard (ISO/IEC 18004) the way Project Nayuki's public-domain-style reference does; checked
-// against a real QR reader in tests/qr.test.js.
+// follows the QR code standard (ISO/IEC 18004) the way Project Nayuki's public-domain-style reference does; round-trip
+// tested with a custom decoder in tests/qr.test.js (not yet tried with a real phone camera).
 
 // error correction level M, per version 1..10: codewords per block, and blocks
 const ECC_PER_BLOCK = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
@@ -197,5 +197,5 @@ export function qrSvg(text, size = 220) {
   const n = g.length + 8;
   let d = '';
   g.forEach((row, y) => row.forEach((dark, x) => { if (dark) d += `M${x + 4} ${y + 4}h1v1h-1z`; }));
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" width="${/* safe: a number */ px}" height="${/* safe: a number */ px}" shape-rendering="crispEdges" role="img"><rect width="${n}" height="${n}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" width="${/* safe: a number */ px}" height="${/* safe: a number */ px}" shape-rendering="crispEdges" aria-hidden="true"><rect width="${n}" height="${n}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
 }
