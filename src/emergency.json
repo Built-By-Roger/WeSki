@@ -2394,6 +2394,10 @@
    "country": "RU",
    "checked": "2026-12-13"
   },
+  "gulmarg": {
+   "country": "IN",
+   "checked": "2026-12-15"
+  },
   "gunstock-recreation": {
    "country": "US",
    "checked": "2026-11-24"
@@ -4916,6 +4920,15 @@
    "country": "SE",
    "checked": "2026-12-13"
   },
+  "sahdag-xizk-kompleksi-shahdag-mountain": {
+   "country": "AZ",
+   "phone": "+994 77 277 32 24",
+   "tel": "+994772773224",
+   "label": "Shahdag mountain rescue hotline",
+   "source": "https://skimap.org/skimaps/view/38590",
+   "note": "Printed as 'Xilasetme Qaynar Xetti / Mountain Rescue Hotline' on the resort's 2026 trail map (skimap.org map 38590).",
+   "checked": "2026-12-15"
+  },
   "sahoro": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -4969,6 +4982,10 @@
    "checked": "2026-12-13"
   },
   "san-martino-di-castrozza-passo-rolle": {
+   "country": "IT",
+   "checked": "2026-12-13"
+  },
+  "san-pellegrino-falcade": {
    "country": "IT",
    "checked": "2026-12-13"
   },
@@ -6487,10 +6504,6 @@
   },
   "zuoz": {
    "country": "CH",
-   "checked": "2026-12-13"
-  },
-  "san-pellegrino-falcade": {
-   "country": "IT",
    "checked": "2026-12-13"
   }
  }
