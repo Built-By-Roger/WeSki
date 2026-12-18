@@ -28,6 +28,61 @@ before the release that should carry it: `CFBundleShortVersionString` in `ios-be
 `ios-beta/configure_android.py`. The build number underneath (`CFBundleVersion`, Android's `versionCode`) is set by
 the workflow from the run number and rises on every build by itself. The release tags (`v1.2.0` and so on) are numbered separately.
 
+## What's New text (both stores)
+
+**Rule (owner, 2026-12-18):** "What's New" (Apple) and the release notes (Google) list everything new since the version
+the stores last showed to the public, not since the last tag. The first store version was 1.0, Apple build 781
+(iPhone beta run 78, commit 516f882, 2026-12-11); 1.2.2 is the first update after it, so its notes cover 516f882 to
+v1.2.2. After each store release, write here which build went out, and start the next notes from it. Apple allows 4,000
+characters; Google allows 500 per language, so Google gets a shorter list.
+
+Apple, version 1.2.2:
+
+```
+Everything new since the first App Store version:
+
+MORE MOUNTAINS
+• More than 1,300 ski resorts, up from about 200: North America, Europe, Japan and beyond
+• Trail ratings checked against the resort's own trail map at more than 750 resorts
+• Alta and Snowbird together on one map
+• Mountain names in your app's language
+• Emergency numbers for more countries
+
+SKI WITH YOUR CREW
+• Dress your rider: 68 costumes, hats, eyes and back items your friends see on the map
+• Riders on the map lean with the slope
+• Your settings and rider look follow your account to your other devices
+• An account can have up to three groups
+• After reopening the app, your group waits for a tap before sharing your location again
+• Leaving a group without signal now goes through once you are back online
+
+FORECAST AND SNOW
+• Fairer ski-day scores that count the recent snowfall at every mountain
+• New notes for a thin base and for snowmaking weather
+• Snow depths from Norwegian weather stations; snow-depth history fixed in France
+• The second weather models and the snow estimate stay visible after opening the map
+
+TRACKING
+• Compass, motion sensors and battery saver on from the start for more accurate tracking (each can be turned off in More)
+
+FIXES
+• The SOS button can always be tapped on small screens
+• Many map fixes: runs and lifts that were missing, misplaced or joined in the wrong place
+```
+
+Google, version 1.2.2 (478 characters):
+
+```
+Everything new since our first release:
+• 1,300+ ski resorts (up from about 200), ratings checked against the resort's trail map at 750+
+• Dress your rider: 68 costumes, hats and more
+• Settings and rider look follow your account
+• Up to three groups per account
+• Fairer ski-day scores, thin-base and snowmaking notes, Norwegian snow stations
+• More accurate tracking: compass and motion sensors on from the start
+• SOS button always tappable, and many map fixes
+```
+
 ## The reviewers' sign-in (both stores)
 
 Sign-in is by a code sent by email, which a store reviewer cannot receive. One account, named in two Cloudflare secrets,
@@ -253,6 +308,8 @@ Sign in: tap Sign in, enter the email above, tap "Email me a code", then type th
 SkiWithMe shows a 3D map of a ski resort, the skier's position, friends in a group, and directions on the mountain. Away from a resort the map, search, weather, forecast and directions between two places on the map all work: open any mountain from the list, tap a run or lift, then Directions.
 
 Location in the background: when the skier taps Start tracking, the app keeps recording runs and updating their group while the phone is locked in a pocket. It stops when they stop tracking.
+
+Motion & Fitness: the phone asks once, the first time the map tracks the skier. The barometer and motion activity make the ski stats more accurate; the readings stay on the phone. If the skier says no, the app works without them.
 
 Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-App Purchase. Tap a button marked "Pass" to see the plans. Restore purchases and Manage subscription are on the same screen. Accounts can be deleted in the app: account screen → Delete my account.
 ```
