@@ -149,14 +149,14 @@ describe('sign-in routes (#322)', () => {
     expect(f.calls.length).toBe(before);
   });
 
-  for (const [answer, status] of [[{ ok: true }, 200], [{ error: 'signed_out' }, 401], [{ error: 'used' }, 409], [{ error: 'network' }, 409]]) {
+  for (const [answer, status] of [[{ ok: true }, 200], [{ error: 'signed_out' }, 401], [{ error: 'used' }, 409]]) {
     it(`the free day: the store's ${JSON.stringify(answer)} is answered ${status}`, async () => {
       const f = fakeEnv({ startTrial: answer });
       const res = await call(f, '/api/trial', post('', { cookie: COOKIE, 'cf-connecting-ip': '203.0.113.7' }));
       expect(res.status).toBe(status);
       expect(f.calls[0][0]).toBe('startTrial');
       expect(f.calls[0][1]).toBe(SESSION);
-      expect(f.calls[0][2]).toMatch(/^[0-9a-f]{16}$/);
+      expect(f.calls[0]).toHaveLength(2);  // no network key (owner, 2026-12-18)
     });
   }
 });

@@ -55,8 +55,6 @@ const session = (request) => sessionFromCookie(request.headers.get('cookie'));
 let localSalt = '';
 const ipSalt = (env) => env.IP_SALT || (localSalt ||= randomChars(ALPHABET, 32));
 const ipKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + ipSalt(env) + new Date().toISOString().slice(0, 10))).slice(0, 16);
-// the same network's key for the free day (#227), kept 30 days, so it does not change with the date
-const trialNetKey = async (request, env) => (await sha256(networkOf(request.headers.get('cf-connecting-ip') || '') + ipSalt(env) + ':free-day')).slice(0, 16);
 const PUBLIC_GATE = '_public';
 const warned = new Set();
 const warnOnce = (key, message, detail) => {
@@ -326,8 +324,9 @@ async function api(request, env, url, ctx) {
     return json({ ok }, ok ? 200 : 401);
   }
   if (path === '/api/trial' && method === 'POST') {
+    // IP_SALT also keys the one-way code a deleted account's free day leaves behind (#599)
     if (!env.IP_SALT) warnOnce('ip-salt', 'config failed', { reason: 'IP_SALT missing' });
-    const r = await accounts(env).startTrial(session(request), await trialNetKey(request, env));
+    const r = await accounts(env).startTrial(session(request));
     return json(r, r.ok ? 200 : r.error === 'signed_out' ? 401 : 409);
   }
   if (path === '/api/crew' && method === 'POST') {
