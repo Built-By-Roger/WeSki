@@ -103,7 +103,7 @@ of the pictures keeps the chosen time.
 - **The join at "now" (#268):** live radar and forecast are different sources (real radar, then a model's simulated
   radar), so the picture can jump at the join. The slider shows it: the live part is solid and light up to a "Now"
   mark, labelled Radar; the forecast part is dashed, labelled Forecast in teal (the time label on the picture has a teal
-  ring for forecast pictures).
+  ring for forecast pictures). Since #558 a nowcast bridges the join: see "Nowcast" below.
 - **Refresh while open (#268):** every 10 minutes while the card is on screen, and on coming back to the page after 2
   minutes or more, the phone asks `/api/radar` again and reloads the pictures only when the newest live radar time or
   the model run changed. The slider position and play state are kept. Nothing happens while the page or the card is
@@ -114,6 +114,99 @@ of the pictures keeps the chosen time.
   (each cached for everyone for an hour): watch the request count in the usage report if the radar gets popular.
   One Japan card opens about 200 to 350 tile requests (each picture is stitched from several map tiles), so Japan
   weighs far more on the count than a US card.
+
+## Nowcast: from the live radar into the forecast (2026-12-17, issue #558)
+
+The owner saw the loop jump at "now": the forecast pictures are a model's simulated radar from a run 2 to 3 hours old
+(HRRR, HRDPS, ICON-EU), so the weather is not where the last radar picture put it. Japan, which starts with the JMA's own
+nowcast, looked smooth. Now every card with live radar (US, Alaska, Canada, the Alps where the German radar reaches,
+and France with Météo-France's key, below) puts a nowcast between the two, on the phone (`src/radarnowcast.js`, pure,
+tested in `tests/radarnowcast.test.js`):
+
+- **Motion:** from the three live pictures the card already loads (20 minutes apart; Canada 18), no new requests. Each
+  picture is averaged into 4 km squares; the shift that best matches one picture onto the next (least squared
+  difference, searched up to 150 km/h, with a sub-square fit) is the overall motion. The two picture pairs must agree
+  (within a third of the speed plus about 12 km/h), the best shift must be clearly better than the average one (under
+  three quarters of the mean difference), and both pictures need at least 12 wet squares. Then the picture is split 3 x 3
+  and each part with enough precipitation is matched again within 8 km of the overall shift (kept only when within half
+  the overall speed of it); the parts' motions are blended smoothly between their centres. Measuring takes about 20 ms
+  on a laptop (not tried on a real phone).
+- **Carrying on:** every 15 minutes after the last radar picture (the first on the next quarter hour), each pixel takes
+  the value from where its air was that long before; strength and snow-or-rain are kept as they are (no growth or decay),
+  and what would come from outside the picture is left dry.
+- **Into the forecast:** from 60 to 120 minutes after the last radar picture the nowcast fades out as the model fades in
+  (strength mixed in proportion; the model between two of its pictures is blended by time, so the hourly Canada and Alps
+  models work too). From 120 minutes the model's own pictures. The model's pictures inside those two hours give way to
+  the nowcast. Alaska has no model: its nowcast stops at 60 minutes.
+- **Honest labels:** the slider has three parts, Radar (solid, light), **Nowcast** (solid, lavender) and Forecast (dashed,
+  teal); the picture's time label says "Nowcast · 11:30 PM" with a lavender ring; the note under the card adds one
+  sentence saying what the nowcast is. The sentences about the mountain ("Snow is expected over the mountain from about
+  ...") read the nowcast pictures like the forecast ones.
+- **Falls back** to the card as before (live radar, then the model) when the motion cannot be measured: too little
+  precipitation, an unclear match, pairs that disagree, too fast, or fewer than two live pictures. Japan keeps its own
+  nowcast and gets none from here. Snow or rain: where the live radar has its own type picture (US, Alaska, Canada) the
+  type is carried on with the weather; where it is coloured by temperature (the Alps, France) the nowcast is too, by the
+  hour's temperature, and Summit / Base redoes it.
+- **A source's own nowcast comes first** (v1.2.1): where the card already has one, the JMA's (Japan, `k=n`) or
+  Austria's INCA (the Alps, `k=gs`, below), those pictures are the nowcast: labelled "Nowcast" on the slider and the time
+  label, never replaced by the phone's, and recoloured by Summit / Base like the forecast. Météo-France's comes apart
+  (`nowcast` in the answer) and is used instead of the phone's as before. The phone's own nowcast is made only where
+  none of these exists (`nowcastParts`, `sourceNowcast` in `src/radarnowcast.js`). Where INCA and Météo-France both
+  reach (Zermatt, Verbier), INCA's pictures are used.
+- **Slider labels:** an hour label closer than 9% of the slider to "Now" or to the label before it is left out
+  (`fitTicks` in `src/radar.js`): with hourly model frames right after "Now" (Zermatt), "12 PM" sat on top of "Now".
+- Checked in a headless browser on 2026-12-17 (Alpine Valley, Wisconsin, with snow around it): the picture at "now" +5
+  minutes continues from the last radar picture, the band moves east through the nowcast, and fades into the HRRR
+  pictures (which held less snow than the radar) by "now" +2 hours. Not tried on a real phone.
+
+## Météo-France: live picture and nowcast for France and western Switzerland (2026-12-17, issue #558)
+
+**Not yet tried against the real service.** Built from Météo-France's published API description (the portal's swagger
+files, read on 2026-12-17 from `portail-api.meteofrance.fr/api/am/devportal/v3/apis/<id>/swagger`, which needs no
+sign-in) and the usual shape of its WCS services. It is off until the key is set, and every step falls back to the card
+as before when an answer is not what is expected.
+
+- **Which mountains:** `sourceOf()` gives `fr` to French mountains in the Alps' box and to Swiss mountains west of 8 E
+  that no German radar reaches (Valais, Vaud, Fribourg, the western Bernese Oberland, Zermatt). The Pyrenees and other
+  French mountains outside the box still have no card. Without the key, `/api/radar?src=fr` is exactly the Alps' plan
+  (German radar where it reaches, ICON-EU), and the card exactly as before, "forecast only" note included
+  (`tests/radar_mf.test.js` checks that Météo-France is then never asked). A phone on a server without `fr` asks for `eu`.
+- **Key:** a Worker secret, never in code: `METEOFRANCE_RADAR_KEY`, else `METEOFRANCE_API_KEY` (Cloudflare → Workers &
+  Pages → `skiwithme` → Settings → Variables and secrets; the test site `skiwithme-preview` needs its own copy to show
+  it). Sent as the header `apikey` (the portal's gateway names `apikey` among the headers it accepts, checked
+  2026-12-17 from its "Missing Credentials" answer), with the User-Agent `weski-build`. The key must be subscribed to
+  the API "PrevisionImmediatePrecipitations" (PIAF; free tier, 50 requests a minute).
+- **Source:** PIAF (Prévision Immédiate Agrégée Fusionnée), Météo-France's 5-minute precipitation nowcast for the next
+  3 hours, which starts from its radar mosaic and merges AROME-PI. Its WCS:
+  `public-api.meteofrance.fr/pro/piaf/1.0/wcs/MF-NWP-HIGHRES-PIAF-001-FRANCE-WCS/GetCapabilities` (cached 2 minutes) and
+  `.../GetCoverage?coverageid=<NAME>___<run, dots for colons>&subset=time(...)&subset=lat(s,n)&subset=long(w,e)&format=image/tiff`,
+  one small GeoTIFF per mountain and time (the picture's square plus 0.05°).
+- **The card:** live = the starts of the newest run on a quarter hour and of the runs 20 and 40 minutes before it
+  (labelled Radar: each run starts from the radar mosaic; an assumption, see below); nowcast = that run every 15 minutes
+  to 3 hours (labelled Nowcast), fading into ICON-EU between 2 and 3 hours; then ICON-EU. The "forecast only" note is
+  replaced by the limited-tier note once Météo-France's pictures are in. Runs on a quarter hour only, so a mountain's
+  pictures change at most four times an hour.
+- **Converting:** `worker/radar_mf.js` reads the GeoTIFF (one band, strips or tiles, no compression, Deflate or LZW,
+  integers or floats, the no-data tag; refuses anything else), takes the nearest cell for each pixel of the 260 px
+  Mercator square, turns mm/h into radar strength (Z = 200 R^1.6) and draws it in the US radar's colours as a PNG
+  (written there, zlib from `CompressionStream`), which the phone reads with `dbzOf`. A square more than half without
+  data (outside PIAF's area) is refused, so a missing picture is never shown as dry. The PNG is kept in Cloudflare's
+  cache for an hour per mountain and time. Counted as `out:radar`; about 15 Météo-France requests per French mountain
+  each quarter hour it is looked at (3 live, 12 nowcast) plus the shared capabilities.
+- **Assumptions to check with the real key** (the first look at `/api/radar?src=fr` on the test site settles most):
+  coverage ids `NAME___YYYY-MM-DDTHH.MM.SSZ` and the `lat` / `long` / `time` subset names (as Météo-France's AROME
+  WCS); the coverage chosen is the first whose name has PRECIP and RATE (else TOTAL); a rate is taken as kg m-2 s-1
+  (x 3600 for mm/h) unless its values already look like mm/h (any over 0.5), any other precipitation coverage as the
+  water of 5 minutes (x 12); runs every 5 minutes with time steps of 5 minutes to 3 hours and a step at the run's own
+  start; the GeoTIFF in degrees (EPSG:4326, the only CRS the service lists) with its tie point and pixel scale; whether
+  PIAF covers the Swiss mountains (MeteoSwiss radars in the mosaic). Where any of these is wrong the card stays as
+  before for those mountains; fix the shape in `worker/radar_mf.js` and its tests.
+- **Not used:** the radar mosaic API itself (`DPRadar`, `public/DPRadar/v1/mosaiques/METROPOLE/observations/...`): it
+  serves only its newest picture (no times to ask for, so a loop needs a scheduled job keeping pictures) and only as
+  HDF5 (500 m) or zipped BUFR (1 km), too heavy to decode in a Worker. AROME-PI alone (same WCS shape) is not needed:
+  PIAF already merges it.
+- **Licence:** Licence Ouverte / Etalab 2.0 (commercial use allowed, credit the source): "Source : Météo-France" on the
+  credits page.
 
 ## Outside the lower 48 states (2026-12-02, issue #286)
 
@@ -145,6 +238,109 @@ query that fetches it; the old `/api/radar` without `src` still answers as befor
 - Ground outside the lower 48 (the USGS relief stops at the border): the Terrarium terrain tiles (zoom 8, about 400 m)
   through `/api/radar/tile?src=dem`, shaded on the phone, light from the north-west. The server only
   relays tiles whose middle lies in the Canada, Alaska or Japan areas; a tile it refuses or cannot get is drawn empty.
+
+## Fresher US forecast pictures (2026-12-17, issue #559)
+
+The Mesonet draws a run about two hours after it starts. NOAA publishes the same run's 15-minute simulated radar on its
+open data bucket on AWS 70 to 90 minutes after the start (checked 2026-12-17: the 03Z run's `wrfsubhf12` at 04:25, `f15`
+about 04:26, `f18` at 04:27; the 02Z run's `f12` at 03:11). A scheduled job now takes it from there, so the card's
+forecast is usually 30 to 60 minutes fresher. The Mesonet stays as the fallback.
+
+- **Source:** `noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.<day>/conus/hrrr.t<HH>z.wrfsubhf<FF>.grib2`, files 01 to 15, field
+  `REFD` at `1000 m above ground` (the same "simulated radar" the Mesonet draws), four pictures per file. Only those
+  messages are downloaded (byte ranges from each file's `.idx`): about 200 KB a picture, 12 MB a run. Licence: NOAA data
+  on the Open Data Dissemination program "are open to the public and can be used as desired" (`registry.opendata.aws/noaa-hrrr-pds`);
+  credited on the credits page with the Mesonet.
+- **The job** (`.github/workflows/radar-grids.yml`, every 10 minutes, from `main` only): `tools/radar_jobs/grids.py`
+  finds the newest run whose file 15 is published, skips it when R2 already has it, else decodes the 60 pictures
+  (minutes 15 to 900) with ecCodes and draws them on one Web Mercator grid of the lower 48 plus a 130 km margin
+  (`HRRR_GRID`: 1740 x 1020 cells of 4 km, about 2.6 to 3.6 km on the ground, the model's own 3 km), nearest cell, from
+  the model's own Lambert grid keys (checked against ecCodes' own coordinates). One byte a cell: 0 below 5 dBZ, else
+  the index in the Mesonet's N0Q colour table. Each picture is cut in bands of 64 rows, each band gzipped on its own:
+  `run.bin` (about 4.4 MB a run) and `manifest.json` (times and byte offsets). 10 seconds on the cloud machine.
+- **Storage** (`tools/radar_jobs/upload.mjs`): R2 `preview/radar/grids/hrrr/<run>.bin|.json` and `latest.json` (the test
+  site) always; `radar/grids/hrrr/...` (the live site) only when the owner sets the repository variable
+  `RADAR_GRIDS` to `live`. `latest.json` is written last; runs older than 6 hours are deleted (the newest two always
+  stay), so each copy holds about 7 runs, about 30 MB.
+- **The Worker** (`worker/radar_grids.js`): `/api/radar?src=us` reads `latest.json` (kept a minute in memory) and offers
+  its pictures (`l=h&g=hrrr&run=<YYYYMMDDHHMM>&k=<picture>`) when its run is newer than the Mesonet's and it holds all
+  48 quarter hours of the card; when the Mesonet has nothing, whatever it holds. Otherwise the Mesonet as before. One
+  run per answer. `/api/radar/img?src=us&lat=&lon=&l=h&...` reads the one or two bands the mountain's square needs
+  (one ranged R2 read; the run's index is kept in memory for an hour), cuts the same 260 px square as every other
+  picture and sends a palette PNG in the N0Q colours, so the phone reads it with `dbzOfForecast` exactly as the
+  Mesonet's (the phone needed no change). Each picture is kept in Cloudflare's cache for an hour. About 3 to 4 ms of
+  CPU a picture (measured in Node). The test site reads `preview/radar/grids/` (`tools/preview/worker.js`).
+- **Where the two differ:** in one comparison (2026-12-17, near Seattle, the same run and minute) the Mesonet's
+  picture sat about 10 km north of ours. Ours follows the model's own grid definition; the Mesonet reprojects
+  through its own pictures. So snow can move by a few kilometres on the card when it switches source.
+- **Cost against Cloudflare's free tier** (per copy; the live copy doubles the job's numbers):
+  - storage about 30 MB of 10 GB;
+  - Class A (writes and listings): 4 a new run, about 100 a day, about 3,000 a month, of 1 million;
+  - Class B (reads) by the job: one `latest.json` check every 10 minutes, about 4,300 a month;
+  - Class B by the Worker: one read per picture not yet in that Cloudflare location's cache, so 48 for the first card
+    of a mountain in an hour there, then nothing for everyone else; plus `latest.json` about once a minute per running
+    Worker instance. 2,000 such first opens a day would be about 3 million a month, of 10 million (then $0.36 a
+    million). Until then the Mesonet's same pictures cost no R2 read but an outside request each.
+- **Files:** `worker/radar_grids.js` (pictures from the grids), `tools/radar_jobs/grids.py` and `upload.mjs` (the job),
+  `.github/workflows/radar-grids.yml`, `tests/radar-grids.test.js`. Another grid source (a nowcast elsewhere, say) adds a
+  function to `SOURCES` in `grids.py` and an entry to `GRIDS` in `radar_grids.js`.
+- **Not tried:** the scheduled job on GitHub (it can only run from `main`; it was run by hand from the cloud session
+  for the test site), and the card on a real phone.
+
+## Live radar and nowcast in the Alps (2026-12-17, issue #561)
+
+Adds to "The Alps and neighbouring Europe" below: the Swiss and Austrian mountains get two more open sources. Both publish grids, not pictures, so a scheduled GitHub job
+cuts them into pictures and keeps them in R2; the Worker serves them and the phone cuts out its mountain's square.
+
+| | MeteoSwiss (`ms`) | GeoSphere Austria (`gs`) |
+| --- | --- | --- |
+| Product | radar precipitation composite RZC (mm/h, 1 km, 5 Swiss radars), STAC collection `ch.meteoschweiz.ogd-radar-precip` on `data.geo.admin.ch`, one HDF5 file (32 KB) every 5 minutes, about a minute after its time | INCA nowcast, `dataset.api.hub.geosphere.at/v1/grid/forecast/nowcast-v1-15min-1km`, parameter `rr` (mm in each 15 minutes), 12 steps = 3 hours, a new run every 15 minutes; one NetCDF for the whole area (0.8 MB, about 10 s) |
+| Area | the composite's rectangle, 43.6 to 49.4 N, 3.2 to 12 E | 45.5 to 49.5 N, 8.1 to 17.7 E (Austria and its neighbours; not western Switzerland) |
+| Licence (read on the sources' own pages, 2026-12-17) | MeteoSwiss's terms of use: open data under CC BY 4.0, "even commercially", source to be cited ("Source: MeteoSwiss"), no suggestion that MeteoSwiss supports us | the data hub's documentation: "All data that is publicly accessible without authentication is licensed under Creative Commons Attribution 4.0" |
+| Keys and limits | none | no key; 5 calls a second, 240 an hour (per address). The job makes 1 call every 10 minutes and 1 more for each new run: about 10 an hour per copy |
+| Shown as | the live radar (the last 40 minutes: newest, -20, -40 minutes) | forecast pictures for the next 3 hours, every 15 minutes, then ICON-EU's hours |
+
+- **Job:** `tools/radar_jobs/alps.py` (Python with h5py, numpy, Pillow; run with `python3 -I`) and `tools/radar_jobs/alps_upload.mjs`,
+  run by `.github/workflows/radar-alps.yml` every 10 minutes on `main` (GitHub may start scheduled runs late). It fetches
+  only what R2 lacks (at most the last hour after a gap), writes one PNG per time covering the source's whole area in Web
+  Mercator (1,400 m a pixel, about 1 km on the ground; MeteoSwiss's Swiss LV95 grid is read with swisstopo's approximate
+  formulas, the INCA grid by a cubic fit to the latitude and longitude it gives for every cell, under 0.003 cell),
+  uploads the new pictures, then `index.json`, then deletes what the index no longer lists (MeteoSwiss older than 3 hours,
+  older nowcast runs). A pixel is transparent where under 0.1 mm/h falls; elsewhere its red value is the strength in dBZ
+  (rain Z = 200 R^1.6, as for Canada and Japan), green and blue 0. Each picture is about 2 to 6 KB.
+- **Where in R2:** `preview/radar/alps/` (the test site; the preview Worker's `RADAR_ALPS_PREFIX`) always; `radar/alps/` (the
+  live site) only when the owner sets the repository variable `RADAR_GRIDS` to `live` (the same switch as the US grids, #559). Until then the live site finds no
+  index and its card is as before. Uses `CLOUDFLARE_API_TOKEN` (production environment: only `main`).
+- **Worker** (`worker/radar_alps.js`, two lines in `radarResponse`): `GET /api/radar?src=eu` (or `src=fr`) gets `alps: { ms: { bb, area,
+  live: [{ time, q }] }, gs: { bb, area, run, frames: [{ time, q }] }, sig }` (from `index.json`, read at most once a minute
+  per Worker; a part is left out when missing, and the nowcast when its run is over 90 minutes old). Pictures:
+  `GET /api/radar/img?src=eu&l=a&k=ms&t=<time>` and `&k=gs&r=<run>&t=<time>`, from R2, kept in Cloudflare's cache for an
+  hour; anything else is refused, a missing picture is 404. Older app builds ignore `alps`.
+- **Phone** (`src/radar_alps.js`, hooks in `src/radarview.js`): at a Swiss or Austrian mountain (`alpsRegion`), the live
+  picture is MeteoSwiss's where one of its radars is within 140 km (`swissSees`), else the German composite's as before; the
+  nowcast is used when the mountain is at least 0.3 degrees inside its area, from after the newest live picture, and
+  ICON-EU's hours after its end. The card notes "The first 3 hours are a radar nowcast, then the model forecast." Snow or
+  rain is decided by the temperature at the mountain, as for the other Alps pictures.
+- **Coverage** (`alpsCoverage`): MeteoSwiss's five radars (`ch` in `src/radarsites.json`, approximate positions) count at
+  the Swiss and Austrian mountains with the same smooth-earth estimate, capped at limited. Of the 199 Swiss and Austrian
+  mountains in the index on 2026-12-17: 136 are reached by a Swiss radar (limited; 66 of them by no German radar; Zermatt by Monte Lema, Verbier by La
+  Dole, Saas-Fee by Monte Lema: they were forecast only), 32 by a German radar only (limited, live as before: Kitzbuehel,
+  Saalbach, SkiWelt ...), 31 by neither (eastern Austria: Schladming, Hochkar ...: still "forecast only", now with the
+  nowcast). A mountain only a Swiss radar reaches (`swissOnly`) gets its note after loading: "forecast only" when there is
+  no MeteoSwiss picture after all.
+- **Falls back:** no `alps` in the answer (old server, job down, live copy off), a source missing in the index, an old run,
+  a picture that fails: the card shows what it has, as before #561.
+- **Not checked:** the RZC grid's placement was checked against the composite's own corners (LV95 within 10 m) and its
+  no-data edge (circles around the five radars); a side-by-side check with another radar in heavy precipitation has not
+  been done. INCA's nowcast outside Austria rests on fewer radars. MeteoSwiss's own nowcast (INCA-CH, NowPrecip) is not
+  in its open data (checked 2026-12-17), so western Switzerland gets live radar, then ICON-EU.
+- **Costs** (estimates): R2 writes about 12 MeteoSwiss + 48 nowcast pictures + 6 indexes an hour, about 50,000 a month
+  per copy (the free plan has 1 million); one list a run, about 4,300 a month; storage under 1 MB. R2 reads: one index a
+  minute per Worker, one per picture per Cloudflare data centre an hour. GitHub Actions minutes: free for a public
+  repository (about 1 minute a run, 144 runs a day).
+- **Files:** `tools/radar_jobs/` and `.github/workflows/radar-alps.yml` (the job), `worker/radar_alps.js` (serves the
+  pictures), `src/radar_alps.js` (picks and cuts them), `tests/radar_alps.test.js`. Wording: number 2481. The "Not used"
+  line below about MeteoSwiss's radar and GeoSphere's INCA nowcast is out of date since #561; their ICON-CH and AROME are still not used.
 
 ## The Alps and neighbouring Europe (2026-12-02, issue #286)
 
@@ -183,17 +379,20 @@ so the pictures use DWD's own colour scales).
 - **Not used, and why:** MeteoSwiss open data (CC BY 4.0, radar and ICON-CH) and GeoSphere Austria (CC BY 4.0, INCA
   nowcast and AROME) publish grids (HDF5, NetCDF, GeoJSON), not pictures: they need a scheduled job to cut
   per-mountain pictures. Meteo-France's radar mosaic and AROME (Licence Ouverte 2.0) need a free API key from its portal.
+  (Since #558: used for France and western Switzerland, see "Météo-France" above.)
   EUMETNET OPERA is CC BY 4.0 in its documents, but EUMETNET's own page asks commercial third parties for a separate
   licence and access rules differ by source: not used. Italy's DPC radar mosaic: no WMS address answered (one was tried), and its licence was not read.
-- **Still needs a person to confirm:** the DWD licence reading above (a lawyer's glance is cheap). The way to a real
-  live radar for France and western Switzerland is a free Meteo-France API key (the owner would register at the portal
-  and put the key in as a Worker secret) plus a small converter from its mosaic.
+- **Still needs a person to confirm:** the DWD licence reading above (a lawyer's glance is cheap). France and western
+  Switzerland: Météo-France's PIAF (#558, above), once its key is a Worker secret.
 
 ## Files
 
 - `src/radar.js`: the picture's box, colours to strength, the coverage estimate, the sentence's facts. Pure, tested in `tests/radar.test.js`.
+- `src/radarnowcast.js`: the nowcast (motion, carrying on, the fade into the model). Pure, tested in `tests/radarnowcast.test.js`.
+- `worker/radar_mf.js`: Météo-France's PIAF (plan, GeoTIFF reader, PNG writer), tested in `tests/radar_mf.test.js`.
 - `src/radarview.js`: the card (`radarCard`), drawing and the loop (`paintRadar`, `toggleRadar`). Border lines come from the globe's data: country borders, coasts, state lines and the Great Lakes shores (`shores` in `globe.json`, made by `tools/build_globe.py`), so every state has its whole outline.
 - `src/radarsites.json`: radar sites outside the lower 48, for coverage.
+- `src/radar_alps.js`, `worker/radar_alps.js`, `tools/radar_jobs/`: the Swiss and Austrian mountains' own radar (#561, above).
 - `worker/radar.js`: the server routes (`/api/radar`, `/api/radar/img`, `/api/radar/tile`). The preview site serves them itself (`tools/preview/worker.js`).
 - `tools/radar_coverage.py` → `src/radar_coverage.json`: which radar sees each US mountain, allowing for ridges.
-- Wording: numbers 1751 to 1774 and 1803 to 1805 in the language files (the Alps added none).
+- Wording: numbers 1751 to 1774 and 1803 to 1805 in the language files (the Alps added none); the nowcast 2401 to 2403.

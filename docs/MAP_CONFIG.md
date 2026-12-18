@@ -126,6 +126,9 @@ map, out of search, labels, on-trail detection and directions (lift tracking sti
 - unnamed OSM runs tagged backcountry, and anything private or ski-touring, are hidden;
 - `keep_ways` [osm way ids] in the official json keeps unnamed pieces the rule above would hide, when the connection
   test shows a listed run cannot be reached without them (Obersaxen's joins onto Stein - Triel);
+- `way_ratings` {osm way id: level, or colour class on a colour map} in the official json rates one way on its own,
+  for two runs of one name with different ratings (Palisades Tahoe's Rock Garden off KT-22, double black; the one at
+  Alpine Meadows is blue). Needs `way_ratings_note` with the source, and a `changes` entry;
 - `keep_ways` {way id: why} in the official json keeps an unnamed piece shown (as a linking piece) when hiding it
   would cut lifts off from each other and fail the connection tests (Zao Onsen, 2026-12-15);
 - `hide` {name: reason} in the official json hides by hand (Sunday River: Merrill Hill II, a real 2023 chair built

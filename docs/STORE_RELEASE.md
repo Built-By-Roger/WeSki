@@ -14,11 +14,74 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 | | iPhone | Android |
 | --- | --- | --- |
 | App builds on every published release | yes, to TestFlight | yes, a test file; the Play Store file once the upload key exists |
+| Version people see in the store | 1.2.1 (`CFBundleShortVersionString` in `ios-beta/configure.py`) | 1.2.1 (`VERSION_NAME` in `ios-beta/configure_android.py`) |
 | Buying passes | Apple in-app purchases (not yet tried on a real iPhone) | Google Play billing, built 2026-12-01 (not yet tried on a real phone; needs step 7 below) |
 | Restore purchases, manage subscription | yes | yes |
 | Delete my account in the app | yes | yes (same screen) |
 | Sign-in for store reviewers | yes (below) | yes (same server) |
 | Tried on a real phone | no | no |
+
+## Version numbers
+
+Both stores show the same version, 1.2.1 since 2026-12-17 (#548). Raise it in both files together, in a pull request,
+before the release that should carry it: `CFBundleShortVersionString` in `ios-beta/configure.py` and `VERSION_NAME` in
+`ios-beta/configure_android.py`. The build number underneath (`CFBundleVersion`, Android's `versionCode`) is set by
+the workflow from the run number and rises on every build by itself. The release tags (`v1.2.0` and so on) are numbered separately.
+
+## What's New text (both stores)
+
+**Rule (owner, 2026-12-18):** "What's New" (Apple) and the release notes (Google) list everything new since the version
+the stores last showed to the public, not since the last tag. The first store version was 1.0, Apple build 781
+(iPhone beta run 78, commit 516f882, 2026-12-11); 1.2.2 is the first update after it, so its notes cover 516f882 to
+v1.2.2. After each store release, write here which build went out, and start the next notes from it. Apple allows 4,000
+characters; Google allows 500 per language, so Google gets a shorter list.
+
+Apple, version 1.2.2:
+
+```
+Everything new since the first App Store version:
+
+MORE MOUNTAINS
+• More than 1,300 ski resorts, up from about 200: North America, Europe, Japan and beyond
+• Trail ratings checked against the resort's own trail map at more than 750 resorts
+• Alta and Snowbird together on one map
+• Mountain names in your app's language
+• Emergency numbers for more countries
+
+SKI WITH YOUR CREW
+• Dress your rider: 68 costumes, hats, eyes and back items your friends see on the map
+• Riders on the map lean with the slope
+• Your settings and rider look follow your account to your other devices
+• An account can have up to three groups
+• After reopening the app, your group waits for a tap before sharing your location again
+• Leaving a group without signal now goes through once you are back online
+
+FORECAST AND SNOW
+• Fairer ski-day scores that count the recent snowfall at every mountain
+• New notes for a thin base and for snowmaking weather
+• Snow depths from Norwegian weather stations; snow-depth history fixed in France
+• The second weather models and the snow estimate stay visible after opening the map
+
+TRACKING
+• Compass, motion sensors and battery saver on from the start for more accurate tracking (each can be turned off in More)
+
+FIXES
+• The SOS button can always be tapped on small screens
+• Many map fixes: runs and lifts that were missing, misplaced or joined in the wrong place
+```
+
+Google, version 1.2.2 (478 characters):
+
+```
+Everything new since our first release:
+• 1,300+ ski resorts (up from about 200), ratings checked against the resort's trail map at 750+
+• Dress your rider: 68 costumes, hats and more
+• Settings and rider look follow your account
+• Up to three groups per account
+• Fairer ski-day scores, thin-base and snowmaking notes, Norwegian snow stations
+• More accurate tracking: compass and motion sensors on from the start
+• SOS button always tappable, and many map fixes
+```
 
 ## The reviewers' sign-in (both stores)
 
@@ -41,9 +104,10 @@ To close the door after a review, delete the two secrets. It never works for an 
 
 - **Name:** SkiWithMe
 - **Apple subtitle (30 characters at most):** `3D ski maps, friends, routes`
-- **Google short description (80 at most):** `3D ski resort maps, live friend locations and run-by-run directions.`
-- **Apple keywords (100 at most):** `ski,snowboard,trail map,resort,piste,lift,gps,tracker,friends,group,snow,forecast,radar,directions`
-- **Apple promotional text (170 at most):** `Find your friends on the mountain, get directions that match your level, and see the snow coming on the radar. More than 1,300 resorts in 3D.`
+- **Google short description (80 at most):** `3D maps of 1,300+ ski resorts, live friend locations and run-by-run directions.`
+- **Apple keywords (100 at most):** `snowboard,trail map,resort,piste,lift,gps,tracker,group,snow,forecast,radar,directions,slope,skiing`
+  (Apple already searches the name and subtitle, so "ski" and "friends" are left out here to make room.)
+- **Apple promotional text (170 at most):** `Find your friends on the mountain, get directions that match your level, and see the snow coming on the radar. More than 1,300 ski resorts in 3D.`
 - **Category:** Apple: Sports, second category Navigation. Google: Sports.
 - **Support address:** `https://skiwithme.builtbyroger.app/about` · **Privacy policy:** `https://skiwithme.builtbyroger.app/legal/privacy`
 - **Contact email:** hello@builtbyroger.app · **Copyright (Apple):** `2026 Built By Roger LLC`
@@ -97,8 +161,12 @@ Check the feature list against the app before pasting; change the mountain count
 in the order to upload them: `1-crew`, `2-meet`, `3-friend`, `4-mountains`, `5-stats`, `6-map`, `7-weather`,
 `8-forecast`.
 
-- `design/store/iphone/`: the eight iPhone screenshots, 1320 × 2868 (App Store Connect → the 6.9" iPhone slot; Apple
-  scales them for the other sizes).
+- `design/store/iphone/`: the eight iPhone screenshots, 1320 × 2868. App Store Connect → iPhone tab: the REQUIRED slot
+  is "iPhone with Dynamic Island (medium display)" (6.1"/6.3"), which takes 1206 × 2622 or 1179 × 2556, so upload these
+  resized to 1206 × 2622 there; the 1320 × 2868 originals go in the optional "iPhone with Dynamic Island (large
+  display)" slot. Leave every other iPhone slot empty (Apple scales). The App Store preview video (886 × 1920, 15-30 s)
+  goes in both Dynamic Island slots.
+- `design/store/ipad/`: 2064 × 2752 for the iPad tab's "iPad 13-inch display" slot (required: the app installs on iPads).
 - `design/store/google/`: the same eight at 1242 × 2208 for Play's phone screenshots (`1-crew.jpg` to `8-forecast.jpg`),
   the 7-inch tablet set at 1200 × 1920 (`tablet7-1-crew.jpg` to `tablet7-8-forecast.jpg`), the 10-inch tablet set at
   1600 × 2560 (`tablet10-1-crew.jpg` to `tablet10-8-forecast.jpg`), `feature-graphic.png` (1024 × 500) and
@@ -110,6 +178,18 @@ They are the app's own screens at Stowe with a caption above each. The skiers in
 Jo) are made up; the weather and forecast are the real ones from the day the pictures were taken. They were taken from
 the app running in a desktop browser at phone size, not on a phone. Retake them when the look of the app changes (the
 commands are at the top of `tools/store/shots.mjs`).
+
+Rules learned from the owner's review (2026-12-13):
+- Always retake every picture on the current `main` (with the newest index), never re-frame old raw screens: the
+  globe in `4-mountains` showed fewer mountains than the app had. Raise the caption's mountain count with the app.
+- `4-mountains` shows the list with "Near me" on (Stowe, Smugglers' Notch, Bolton), not the default order, which can
+  start with foreign-script names.
+- `6-map` ("Know every run before you drop in") must show the whole mountain face with its green, blue and black runs,
+  from an appealing angle, never a close-up, and with the trails in the middle of the picture, not the empty valley
+  between Mansfield and Spruce Peak (owner, 2026-12-13; repeated 2026-12-17 after a retake came out zoomed in: check
+  it on every retake, before anything is handed over). The default `MAPVIEW` in `shots.mjs` (looking west up
+  Mansfield from the east, summit ridge at the top, the base lodges below) does this.
+- Look at every picture before handing them over; a pack built from older copies once carried a stale close-up.
 
 **Video** (made 2026-12-02 by `tools/store/video.mjs` and `tools/store/video_compose.mjs`; the files are not in git,
 make them again with the commands at the top of `video.mjs`):
@@ -153,13 +233,14 @@ under privacy laws as linked. Apple asks one answer per data type, so a type is 
 | Email Address | Yes | App Functionality | No | the account; crew members' emails |
 | Precise Location | Yes | App Functionality, Analytics | No | group positions and meeting points (linked: held with the display name); map-mistake report spots; map help and lift waits (anonymous counts) |
 | Other User Content | Yes | App Functionality, Analytics | No | meeting-point names (held with the setter's display name), map-mistake notes, "How was it?" answers, the rider look and colour kept with a signed-in account (#488) |
-| Other Data Types | Yes | App Functionality | No | the settings that follow a signed-in account (#488): language, units, display and route choices, the map-help and lift-wait switches |
+| Other Data Types | Yes | App Functionality | No | the settings that follow a signed-in account (#488): language, units, display and route choices, the map-help and lift-wait switches; the "battery low" flag shown to the group (#552, held with the position; on by default, switchable off) |
 | User ID | Yes | App Functionality | No | account id, App Store account token, the group member number |
 | Device ID | No | App Functionality | No | the random install id sent with map-mistake reports, hashed per mountain |
 | Purchase History | Yes | App Functionality | No | passes, dates, Apple and Google ids |
 | Crash Data | No | App Functionality | No | app error notes (#317): the error text and top stack lines, screen, app version and mountain, scrubbed, kept as counts for 30 days |
 
-Not collected (leave unticked): everything else, including Fitness (ski stats stay on the phone), Search History (search
+Not collected (leave unticked): everything else, including Fitness (ski stats stay on the phone; the barometer and motion
+activity readings of #552 are used on the phone only and never sent), Search History (search
 stays on the phone), Coarse Location, Contacts, Product Interaction, Performance Data, Other Diagnostic Data
 and Advertising Data. The app has no analytics, crash, advertising or push SDK: the error notes are sent by the app's
 own code to our own server. `ios-beta/PrivacyInfo.xcprivacy` (the
@@ -171,7 +252,11 @@ Phone backups (`docs/PRIVACY_DATA.md`, "Phone backups") are the skier's own iClo
 Personal info → Name, Email address and User IDs, Financial info → Purchase history, App activity → Other user-generated
 content (also the rider look kept with an account), App activity → Other actions (the settings that follow a signed-in
 account, #488: language, units, display and route choices, data-sharing switches; App functionality, optional: only
-when signed in), Device or other IDs, and App info and performance → Crash logs (App functionality; the app error notes).
+when signed in), Device or other IDs, App info and performance → Crash logs (App functionality; the app error notes), and
+App info and performance → Diagnostics (#552: the "battery low" flag shown to the group; App functionality, optional:
+on by default since 2026-12-17, but the skier can turn off "Warn my group when my battery is low", and it is sent only
+while sharing with a group). Not collected: Health and fitness → Physical activity (motion activity
+and the barometer stay on the phone; Google counts only data that leaves the phone).
 Shared with third parties: none (a position shown to the group the skier chose to join
 is a transfer the user starts and expects, which Google does not count as sharing). Optional for the user: Name, Location
 (only with a group, a report or map help) and Other user-generated content. Crash logs are not optional (there is no
@@ -184,6 +269,13 @@ switch for the error notes).
   address until a dedicated page exists.
 - Location is used in the background only during a ski session the skier started (recording runs, updating the group
   with the screen locked).
+
+**Permissions the apps ask for (#552, from the release after it is merged).** iPhone: Motion & Fitness
+(`NSMotionUsageDescription` in `ios-beta/configure.py`: the barometer and motion activity), asked by the app the first
+time it tracks the skier on the map (motion sensors are on by default since 2026-12-17; a no there leaves them off).
+Android: Physical activity (`ACTIVITY_RECOGNITION`, `ios-beta/configure_android.py`), asked the same way. Neither store needs a declaration form for these (Google's sensitive-permission forms cover background location,
+SMS and the like, not physical activity), but the App Privacy and Data safety answers above must say the readings stay
+on the phone. Compass and battery need no permission in the apps.
 
 ## Age rating and content
 
@@ -216,6 +308,8 @@ Sign in: tap Sign in, enter the email above, tap "Email me a code", then type th
 SkiWithMe shows a 3D map of a ski resort, the skier's position, friends in a group, and directions on the mountain. Away from a resort the map, search, weather, forecast and directions between two places on the map all work: open any mountain from the list, tap a run or lift, then Directions.
 
 Location in the background: when the skier taps Start tracking, the app keeps recording runs and updating their group while the phone is locked in a pocket. It stops when they stop tracking.
+
+Motion & Fitness: the phone asks once, the first time the map tracks the skier. The barometer and motion activity make the ski stats more accurate; the readings stay on the phone. If the skier says no, the app works without them.
 
 Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-App Purchase. Tap a button marked "Pass" to see the plans. Restore purchases and Manage subscription are on the same screen. Accounts can be deleted in the app: account screen → Delete my account.
 ```

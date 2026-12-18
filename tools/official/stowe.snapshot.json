@@ -1,0 +1,801 @@
+{
+ "id": "stowe",
+ "taken": "2026-12-15",
+ "made_by": "tools/resort_snapshot.py",
+ "scheme": "na",
+ "ratings": "na: 0 green, 1 blue, 2 black, 3 double black; colour: 0 green, 1 blue, 2 red, 3 black, 4 ski route",
+ "note": "What the resort itself showed on the day. A closed run is still a run. Coordinates marked 'picture' are not to scale: order and joins only, never distances.",
+ "sources": [
+  {
+   "kind": "list",
+   "arg": "",
+   "what": "the resort's list as stored: Stowe Mountain Resort Winter Trail Map 2026-2027 (PDF uploaded by the owner), symbols read by hand from enlarged tiles",
+   "url": "tools/official/stowe.json",
+   "robots": "a file, nothing fetched",
+   "coords": "none",
+   "read_on": "2026-11-18",
+   "scheme": "na",
+   "state": "read",
+   "runs": 117,
+   "lifts": 12
+  }
+ ],
+ "runs": [
+  {
+   "name": "#1 Cut Across",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "#2 Cut Across",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Armando's Alley",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Base Camp Road",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bypass",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Catwalk",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Centerline",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Chapel Lane",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Chin Clip",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Chin Clip Runout",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Christiana",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cliff Trail",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Competition Hill",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Crossover",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Dalton",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Duck Walk",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "East Run",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Easy Mile",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Easy Street",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Football Fields",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Freddie's Chute",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Glades Return",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Goat",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Gondolier",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Gulch",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hackett's Highway",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Haychute",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hayride",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hayride Loop",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "High Road",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Home Run",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Houghton's",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Inspiration",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Jake's Ride",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Jug Handle",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Last Exit",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Liftline",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lookout",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lookout Loop",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lord",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lord Loop",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Cliff Trail",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Goat",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Gondolier",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Hayride",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Liftline",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Lookout",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Lord",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Main Street",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower National",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower North Slope",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Nosedive",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Perry Merrill",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Ridgeview",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Rimrock",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Smugglers",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Starr",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Sterling",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Switchback",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower T-Line",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Toll Road",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Tyro",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower West Run",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Maiden Lane",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Main Street",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Main Street Headwall",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Main Street Race",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Meadows",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Midway",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Mountain Glen",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "National",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "National Drop-In",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "North Slope",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Nosedive",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Perry Merrill",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Phil's Zuggy",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ridge Run",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ridgeview",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Rimrock",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ryan's Folly",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "S-53",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sepp's Run",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Shftr's Shot",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Side Street",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Slalom Hill",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Smugglers",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Spruce Line",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Standard",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Starr",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sterling",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Stowe Derby Trail",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sunrise",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Switchback",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "T-Line",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Toll Road",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Tyro",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Goat",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Gondolier",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Hayride",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Liftline",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Lookout",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Lord",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Main Street",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Meadows",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper National",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Nosedive",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Perry Merrill",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Smugglers",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Starr",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Sterling",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper T-Line",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Toll Road",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Waterfall",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "West Run",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "West Slope",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "West Smugglers",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Whirlaway",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  }
+ ],
+ "lifts": [
+  {
+   "name": "Adventure Carpet",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Adventure Triple",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "FourRunner Quad",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Gondola",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Lookout Double",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Meadows Carpet",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Meadows Quad",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Over Easy Gondola",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Sensation Quad",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Sunny Spruce Quad",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Sunrise Six",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Toll House Double",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  }
+ ]
+}

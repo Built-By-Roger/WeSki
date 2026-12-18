@@ -86,7 +86,11 @@ live one) and puts the results on the score card; a failed height gate also stop
    old line, the check of `check_downhill.mjs`); the same joins (the other runs and lifts touching each end within 12 m);
    and the fall-line score (how well the line follows the slope: cosine between travel and downslope direction on
    stretches over 3 degrees) falls by no more than 0.10. Two signals must agree: the visible cut and the fall line.
-   A run with no photo has no score, so its move has no evidence and is sent back for a person. Measured limits: a run on a
+   A run with no photo has no score, so its move has no evidence and is sent back for a person. A **split** is not a
+   move: when the new line is only part of the old one and the rest of the old line is still drawn by other runs
+   (`split_ways`, where a run changes name part way down), it is kept and the card names the runs that now carry
+   the rest, with a note when that part is now rated easier (the resort's trail map must show it). A run cut short
+   with nothing left on the rest of its old line is still checked as a move. Measured limits: a run on a
    wide slope scores on the slope, not its own strip, and a smoothed line found from the photo can score lower than a
    good OpenStreetMap line (Stowe's Townhouse: 0.94 to 0.69), so a lower score means "look", not "the photo is right".
 4. **Tree runs (glades, narrow, overhung; no visible cut): never moved on photo evidence.** A run counts as a tree run
@@ -112,3 +116,56 @@ live one) and puts the results on the score card; a failed height gate also stop
    `black` for the colour scheme, with `"scheme": "colour"`): the card compares them with the map's named shown runs
    and flags a colour off by more than 2 or 10%. Resorts count runs differently from OpenStreetMap's pieces, so a
    mismatch means "look at the list", not "the map is wrong".
+
+## Checking a map against the resort's own data (2026-12-15, #487)
+
+Three steps, each a tool, tests in `tests/line-compare.test.js`. The resort's own published data wins over
+OpenStreetMap; the tools only report, they never hide, move or re-rate anything.
+
+**1. Snapshot: `python3 tools/resort_snapshot.py take <id>`** saves what the resort publishes today to
+`tools/official/<id>.snapshot.json`: every run with name, rating, open or closed, area, and coordinates where the
+source gives them; and for each source its address, the date, whether it was read, and why not if not. Sources per
+mountain are in `tools/official/snapshot_sources.json` (`--source kind:arg` for a one-off); the stored rating list
+(`tools/official/<id>.json`) is always added last, so a mountain with no live source still gets a snapshot.
+- `mtnpowder:<id>[+<id>]`: the resort's trail report feed (Alterra resorts). Trail lists today: 61+62 Palisades,
+  60 Mammoth, 6 Steamboat, 5 Winter Park, 49 Deer Valley. Weather only: 67, 68, 51, 55, 69, 63, 64.
+- `les3vallees:<valley>[+<valley>]`: the live piste list on les3vallees.com (Courchevel, Méribel, Val Thorens, Orelle).
+- `geojson:<file>`: lines someone was given or drew (`accuracy_m` per file; `"picture": true` for positions read off
+  a drawn trail map, which are then used for order only).
+- `intermaps:<map>`: written, but not used. See the rule below.
+- **The rule for reading a site: its robots.txt decides**, read first, with the User-Agent `weski-build`. A path it
+  closes is not fetched and the source is recorded as skipped with the reason; so is any 401, 403 or 429. Never a
+  browser User-Agent. Found 2026-12-15: `winter.intermaps.com` closes `/*/` (its `/<map>/data` and grid files), and
+  `courchevel.com` closes `/api/` (its Lumiplan data), so neither is read; `mtnpowder.com/feed` and the les3vallees.com
+  pages and PDFs are open. `--permission "who, when"` records a written permission from the site's owner and is the
+  only way past a closed path. **No source that may be read gives run coordinates today.**
+- Closed is not gone: a closed run is saved as closed and compared like any other.
+
+**2. Comparison: `python3 tools/line_compare.py run <id>`** grades each named run's rating and position and writes
+`tools/bulk/results/confidence/<id>.json`. What a position is compared with depends on what the resort's data is:
+- **Surveyed coordinates** (a feed or file with real coordinates, accuracy 30 m or better): metres. The drawn line is
+  sampled every 20 m; it agrees when it stays within max(15 m, 1.5 x the source's accuracy) of the resort's line. First
+  the whole feed is tested for one common shift (a feed in another datum moves every run the same way: that is the
+  feed, not our lines, and is reported once). A line that lies on the resort's line for a different run is reported as
+  that ("on the line of X").
+- **A picture trail map** (or coordinates worse than 30 m): never distances. Trail maps are drawn in perspective and
+  not to scale. Only order: for each run and each neighbour within 300 m, which side the neighbour is on going
+  downhill. That relation survives any smooth stretching of the picture; a mirrored picture flips every pair, which
+  is detected and undone. One neighbour on the wrong side flags the run.
+- **Tree and glade runs** have no visible cut and often no reliable feed line: judged by neighbours' order (the
+  `run_order` lists above) and the resort map's shape, never moved onto a photo strip.
+- **No resort positions** (every mountain today): the map's own evidence. Aerial-photo width found on 60% or more of
+  the run, or a hand trace with its source, and no climb over 12 m, is good evidence; no photo evidence is "not
+  checked", not "wrong".
+- Problems it lists (`problems`, also printed): a run shown that the resort does not list; a rating easier than the
+  resort's; a run the resort shows that the map hides or lacks; a resort run that is only a second name on another
+  line; a line off the resort's, or on another run's. Closeness is never listed as a reason to merge, move or hide.
+- Two runs of one name with different ratings (Palisades Tahoe has two Rock Gardens, blue and double black): the
+  comparison says so and asks for a look. To rate one of them on its own, `way_ratings` {OpenStreetMap way id: level}
+  with `way_ratings_note` in the official json.
+
+**3. Confidence per run.** High: the resort lists it, the rating is the resort's (stored list and today's snapshot
+agree), and the position has good evidence. Low: not on the resort's list, drawn faded (`unof`), a rating that is a
+guess or easier than the resort's, or a position that disagrees. Medium: everything else, with the reason written out
+(usually "no photo evidence"). The table for the 20 most-skied mountains: `tools/bulk/results/confidence/README.md`
+(`python3 tools/line_compare.py table`).

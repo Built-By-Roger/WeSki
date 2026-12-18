@@ -283,8 +283,9 @@ without the entitlement (the workflow prints a warning) and only the year-of-bir
    and accounts); Unrestricted Web Access No; User-Generated Content No; Social Media No; Messaging and Chat No; Shared Location
    **Yes**; Advertising No; every Mature Themes, Medical, Sexuality, Violence and Chance question **None**; Age Rating Override:
    **None**. Result 4+. Do not pick 13+: a parent can still let a child use the map, and the features that need 13 are age-checked.
-6. App Privacy: the table in `docs/STORE_RELEASE.md` (seven types; Name, Precise Location and Other User Content linked; no
-   tracking).
+6. App Privacy: the table in `docs/STORE_RELEASE.md` (Name, Precise Location and Other User Content linked; no tracking;
+   since #552 "Other Data Types" also covers the "battery low" flag (on by default since 2026-12-17, switchable off), and motion and barometer readings stay
+   uncollected because they never leave the phone).
 7. Subscriptions → SkiWithMe Pass group: drag Crew Season Pass to **level 1** and Season Pass to **level 2** (level 1 is the
    highest). This is what makes Season to Crew an immediate upgrade with Apple's prorated refund, as the terms say.
 8. App Information: Privacy Policy URL `https://skiwithme.builtbyroger.app/legal/privacy`; description ends with
@@ -329,6 +330,13 @@ the group; the Group screen says so before the buttons, and sharing can be pause
 
 Motion lock: while the skier moves fast on the mountain the screen is covered ("Eyes on the snow"). A passenger can
 unlock it for 10 minutes. The SOS button stays available on it.
+
+Motion & Fitness: on by default (the terms screen at first start says so); the system's Motion & Fitness question comes
+the first time the app tracks the skier on the map, and only if they allow it there does the app read the barometer and
+motion activity, for steadier ski-day stats (vertical, lift and run detection, leaving walking and driving out). A switch
+in More → Appearance & advanced turns it off. The readings stay on the phone and are never sent. Battery: when the
+battery is low the app draws the map lighter and asks for fewer positions; while sharing with their group, the group
+sees a "battery low" flag (never the level), on by default and switchable off on the Group screen and in More.
 
 Groups: private, joined only with a code from a friend. Display names and meeting-point names are filtered for offensive
 words; any member can block another (neither then sees the other); the creator can remove a member, who cannot rejoin;

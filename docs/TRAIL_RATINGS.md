@@ -91,6 +91,11 @@ and Snoqualmie return weather only. Weather only, no trail list: Killington 69, 
 Sugarloaf 72, Sunday River 73, Copper 55. Intermaps (`winter.intermaps.com`) serves many Alpine resorts' maps; a
 resort's map name is in its website's map embed.
 
+**2026-12-15:** `winter.intermaps.com/robots.txt` closes `/*/`, which covers these data addresses, and
+`courchevel.com/robots.txt` closes `/api/`. `tools/resort_snapshot.py` therefore does not read them. Whether the rating
+files already made from Intermaps data stay as they are, or the owner asks Intermaps for permission, is an open
+question for the owner.
+
 Other resorts of the same owner may work the same way: try `official_ratings.py fetch mtnpowder <resortId> <id>` with
 nearby ids before reading a map by hand.
 

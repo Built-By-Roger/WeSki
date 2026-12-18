@@ -43,6 +43,14 @@ to zoom first in crowded areas); two fingers pinch-zoom; a wheel zooms on a comp
 The viewer's own position shows on the globe as a blue dot with a pulsing halo (`globe.setMe`, `showMeOnGlobe` in
 `src/main.js`) when location is already allowed for the site, or once "Use my location" is used; it never asks by itself.
 "Use my location" sorts purely by distance; the "Last visited" mountain keeps its tag but is only put first otherwise.
+The list is A to Z by the name it shows by default, the first time too (owner, 2026-12-16, #544; `sortPlaces` in
+`src/filters.js`, compared with the app language's `Intl.Collator`, so accents and capitals sort as people read them);
+the last mountain visited still comes first under A to Z and Suggested. The Filters choices (show only, region, ski
+pass, minimum vertical, sort) and the Favorites chip are kept on the phone as `startFilters` and come back at the next
+start (`restoreStartFilters` in `src/main.js`); the search text and "Use my location" are not kept. A saved pass or
+region that no longer exists is dropped (`cleanStartFilters`). Signed in, they follow the account with the other light
+settings (`src/settingsync.js`; a region list over 500 bytes stays on the phone). "Clear filters" goes back to A to Z
+with nothing chosen.
 Join Group from the start screen asks for the code, looks up the group's mountain (`GET /api/groups/<code>`, served by
 `roomInfo` in `worker/room.js`) and flies straight there, then joins. A group records its mountain from the first
 member's hello (the creator); a group without one says it "has not picked a mountain yet" (#223). Joining from inside a mountain when
@@ -117,3 +125,69 @@ in the last 5 s); short rises during a run keep it locked; unlocks by itself aft
 or 20 s without a position. The SOS button on it opens the emergency panel above it. A passenger ticks "I'm a
 passenger" and drags the slider all the way across: off for 10 minutes. Always on, no setting (owner, 2026-12-07);
 the terms say so. Pocket mode (website only) stays on top of it. Not tried on a real phone.
+
+## Store rating pop-up (2026-12-15, issue #537)
+
+The iPhone and Android apps ask for a store rating with Apple's and Google's own pop-ups (StoreKit's review request,
+Google Play In-App Review), through the plugin `@capawesome/capacitor-app-review` (MIT) in `ios-beta/native.js`. There
+is no screen of our own in front of it, no reward and no "rate us 5 stars" text, so no new words on screen. The web app
+never asks (no store): `window.SkiWithMeReview` exists only in the phone apps.
+
+When (`src/rateprompt.js`, tests in `tests/rateprompt.test.js`):
+
+- Only about 4 seconds after a ski day is saved: "End tracking" in the Track tab, or the day saved when leaving a
+  mountain. The day must be finished and real (not the simulated location): a group day from its first run, a solo day
+  from 3 runs.
+- Never on the first app start (app starts are counted), never while a day is recording or directions are running,
+  never over the pass screen (checkout, sign-in), the emergency sheet, a dialog or the terms screen. A day that could not
+  be saved asks nothing.
+- At most once per app version (the build's commit, which every release changes) and at most 3 times in 365 days. The
+  record is stored on the phone under `weski:ratePrompt`; it is written before the pop-up shows, so it never repeats.
+- The store then decides whether the pop-up actually appears (Apple at most 3 times a year, Google its own quota).
+  Apple shows nothing in a TestFlight build (its rule): on iPhone it appears only in the App Store version. Google
+  shows it for an app installed from Google Play, a test track included, within its quota. Not tried on a real phone.
+
+## Phone sensors and battery (2026-12-17, issue #552)
+
+More → Appearance & advanced has a "Phone sensors" card (compass, motion sensors, battery saver, the battery warning);
+the Group screen has the battery warning too. **Every switch is on by default** (owner, 2026-12-17) and stays
+switchable off; a never-touched switch counts as on, an "off" the skier chose is kept (`sensorOn`, `motionState` in
+`src/sensors.js`; the rule in "Phone sensors and the battery flag" in `docs/PRIVACY_DATA.md`, with the privacy notes).
+The first-start terms screen has a line saying so. GPS height has no switch: it is part of every position. Not tried on
+a real phone.
+
+- **Compass** (`src/compass.js`, switch `prefs compass`): while the skier stands, the "You" figure turns the way the phone
+  faces; while moving it follows the direction of travel as before. Runs only while the map is open and on screen
+  (`syncSensors` in `src/main.js`). Website: DeviceOrientation (`deviceorientationabsolute` in Chrome, the iPhone's
+  `webkitCompassHeading`). Where the browser has a permission step (`DeviceOrientationEvent.requestPermission`: iPhone
+  Safari, and newer Chrome, which answers without a question) the browser asks only from a tap: the "Ski Here" tap that
+  opens a mountain, or the first tap on the map once it is open (a mountain that opens by itself at start); a later
+  visit asks again the same way. A no turns the switch off. Headless Chrome was checked with made-up orientation events: the standing
+  figure turned to face east. Phone apps: the phone's own heading
+  (true north on the iPhone when location is allowed; Android adds the magnetic declination for the mountain). Readings
+  less accurate than 45° are dropped; turns under 4° are not drawn.
+- **Motion sensors** (phone apps only, `prefs motion`, on by default): the phone's own Motion & Fitness or Physical
+  activity question comes by itself the first time the map tracks the skier, once the first position arrived
+  (`askMotionSensors`, called from `syncSensors`; no question of the app's own). A no there turns the switch off and the
+  app works without them; the switch in More turns them off or, turned on again, asks again.
+  - Barometer: `src/height.js` combines the map's ground height, the GPS height (its offset from the ground, such as
+    Android's ellipsoid heights, is learned on the snow) and the barometer's height changes (their offset follows the
+    other two over about 40 s, so weather drift does not build up; glitches are ignored). Steadier vertical metres, the
+    chair's real height on a lift, and with barometer heights the tracker decides lift, run and stop over 8 s and 3 s
+    instead of 14 s and 6 s (`src/tracker.js`). Without a barometer, and on the website, the height is the ground height on
+    the map as before (the GPS height counts by its accuracy), and the smoothed GPS height off it.
+  - Motion activity (`src/activity.js`): standing still stands the rider (unless the phone's speed is 2 m/s or more) and
+    is idle in the stats below 1.5 m/s; walking below 3 m/s is not skiing; "in a car" counts only off the map or more
+    than 80 m from every run and lift (a chairlift or a fast run often looks like a car to the phone). Never on a lift.
+- **Save battery when it is low** (`prefs saver`, on by default; `src/battery.js`): at 20% or less (back above 25% or
+  when charging), or in Low Power Mode / Battery Saver, the map takes its lightest quality step and at most 30 frames a
+  second (`setSaver` in `src/map.js`), and in the phone apps the tracking plugin sends a position every 8 m instead of
+  2 m. A web page cannot ask for fewer GPS updates, so on the website only the map gets lighter, and only where the
+  browser tells the level (Chrome; Safari does not). A toast says so once each time it starts.
+- **Warn my group when my battery is low** (Group screen and More, `prefs batWarn`, on by default, shown once the phone
+  has told a battery reading): the shared position carries `lowBat` at 20% or less, not charging; friends' cards add
+  "battery low". Sent again at once when it changes.
+- Native side: our own plugin `PhoneSensors` (`ios-beta/PhoneSensorsPlugin.swift`, `.java`), added to the Xcode project
+  by `ios-beta/configure.py` and to the Android app by `ios-beta/configure_android.py` (with Google Play services
+  location for Activity Recognition, the library the tracking plugin already uses). `ios-beta/test_configure.py` checks
+  the Xcode step against Capacitor's templates.

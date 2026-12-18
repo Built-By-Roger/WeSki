@@ -1,0 +1,1 @@
+{"_label":"SLF IMIS ZER1 (a wind station without a gauge) from https://measurement-api.slf.ch/public/api/imis/station/ZER1/measurements-precipitation?period_in_days=7, recorded 2026-12-17 03:27 UTC: HTTP 404 with this body","body":{"code":"NO_DATA","title":"Not found","status":404}}

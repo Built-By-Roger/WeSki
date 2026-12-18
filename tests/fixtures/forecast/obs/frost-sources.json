@@ -1,0 +1,140 @@
+{
+ "_label": "Frost sources (three answers: all SensorSystem in NO; those with air_temperature; those with surface_snow_thickness), constructed from the documented format at https://frost.met.no/api.html#!/sources/getSources (swagger.json Source, Point) and https://frost.met.no/concepts2.html#geometryspecification, not a recorded response; the numbers are test values, not measurements (made 2026-12-17 UTC). SN18700 OSLO - BLINDERN with masl 94 at 10.72 E 59.9423 N is the documented example; TEST HEIGHTS and TEST VALLEY are made up",
+ "body": {
+  "all": {
+   "@context": "https://frost.met.no/schema",
+   "@type": "SourceResponse",
+   "apiVersion": "v0",
+   "license": "https://creativecommons.org/licenses/by/3.0/no/",
+   "createdAt": "2026-12-17T12:20:00Z",
+   "queryTime": 0.1,
+   "currentItemCount": 4,
+   "itemsPerPage": 4,
+   "offset": 0,
+   "totalItemCount": 4,
+   "currentLink": "https://frost.met.no/sources/v0.jsonld",
+   "data": [
+    {
+     "@type": "SensorSystem",
+     "id": "SN18700",
+     "name": "OSLO - BLINDERN",
+     "shortName": "OSLO - BLINDERN",
+     "country": "Norge",
+     "countryCode": "NO",
+     "geometry": {
+      "@type": "Point",
+      "coordinates": [
+       10.72,
+       59.9423
+      ],
+      "nearest": false
+     },
+     "masl": 94,
+     "validFrom": "1937-01-01T00:00:00.000Z",
+     "county": "OSLO",
+     "municipality": "OSLO",
+     "stationHolders": [
+      "MET.NO"
+     ]
+    },
+    {
+     "@type": "SensorSystem",
+     "id": "SN99001",
+     "name": "TEST HEIGHTS",
+     "shortName": "TEST HEIGHTS",
+     "country": "Norge",
+     "countryCode": "NO",
+     "geometry": {
+      "@type": "Point",
+      "coordinates": [
+       8.3,
+       60.85
+      ],
+      "nearest": false
+     },
+     "masl": 1100,
+     "validFrom": "1937-01-01T00:00:00.000Z",
+     "county": "OSLO",
+     "municipality": "OSLO",
+     "stationHolders": [
+      "MET.NO"
+     ]
+    },
+    {
+     "@type": "SensorSystem",
+     "id": "SN99002",
+     "name": "TEST VALLEY",
+     "shortName": "TEST VALLEY",
+     "country": "Norge",
+     "countryCode": "NO",
+     "geometry": {
+      "@type": "Point",
+      "coordinates": [
+       8.4,
+       60.8
+      ],
+      "nearest": false
+     },
+     "masl": 600,
+     "validFrom": "1937-01-01T00:00:00.000Z",
+     "county": "OSLO",
+     "municipality": "OSLO",
+     "stationHolders": [
+      "MET.NO"
+     ]
+    },
+    {
+     "@type": "SensorSystem",
+     "id": "SN99003",
+     "name": "NO POSITION"
+    }
+   ]
+  },
+  "airTemperature": {
+   "@context": "https://frost.met.no/schema",
+   "@type": "SourceResponse",
+   "apiVersion": "v0",
+   "license": "https://creativecommons.org/licenses/by/3.0/no/",
+   "createdAt": "2026-12-17T12:20:00Z",
+   "queryTime": 0.1,
+   "currentItemCount": 2,
+   "itemsPerPage": 2,
+   "offset": 0,
+   "totalItemCount": 2,
+   "currentLink": "https://frost.met.no/sources/v0.jsonld",
+   "data": [
+    {
+     "@type": "SensorSystem",
+     "id": "SN18700"
+    },
+    {
+     "@type": "SensorSystem",
+     "id": "SN99002"
+    }
+   ]
+  },
+  "snowDepth": {
+   "@context": "https://frost.met.no/schema",
+   "@type": "SourceResponse",
+   "apiVersion": "v0",
+   "license": "https://creativecommons.org/licenses/by/3.0/no/",
+   "createdAt": "2026-12-17T12:20:00Z",
+   "queryTime": 0.1,
+   "currentItemCount": 2,
+   "itemsPerPage": 2,
+   "offset": 0,
+   "totalItemCount": 2,
+   "currentLink": "https://frost.met.no/sources/v0.jsonld",
+   "data": [
+    {
+     "@type": "SensorSystem",
+     "id": "SN18700"
+    },
+    {
+     "@type": "SensorSystem",
+     "id": "SN99001"
+    }
+   ]
+  }
+ }
+}

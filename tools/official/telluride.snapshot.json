@@ -1,0 +1,759 @@
+{
+ "id": "telluride",
+ "taken": "2026-12-15",
+ "made_by": "tools/resort_snapshot.py",
+ "scheme": "na",
+ "ratings": "na: 0 green, 1 blue, 2 black, 3 double black; colour: 0 green, 1 blue, 2 red, 3 black, 4 ski route",
+ "note": "What the resort itself showed on the day. A closed run is still a run. Coordinates marked 'picture' are not to scale: order and joins only, never distances.",
+ "sources": [
+  {
+   "kind": "list",
+   "arg": "",
+   "what": "the resort's list as stored: Telluride 2024-25 winter trail map (skimap.org map 45884), read from tiles",
+   "url": "tools/official/telluride.json",
+   "robots": "a file, nothing fetched",
+   "coords": "none",
+   "read_on": "2026-11-21",
+   "scheme": "na",
+   "state": "read",
+   "runs": 107,
+   "lifts": 15
+  }
+ ],
+ "runs": [
+  {
+   "name": "Allais Alley",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Alta",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Andy's Gold",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Apex",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Audrey",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bail Out (black, Oak Street side)",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bail Out (blue)",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Boomerang",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bridges",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bushwacker",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Butterfly",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Buzz's Glade",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cake Walk",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Captain Jack's",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cats Paw",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Chongos",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cimarron",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Confidence",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Crystal",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Dew Drop",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Dew Drop Drain",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Double Cabin",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Dynamo",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "East Drain",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Easy Out",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Electra",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Enchanted Forest",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Galloping Goose",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Genevieve",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Giant Steps",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Gold Hill 1",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Gold Hill 2",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Gold Hill Chutes 6-10",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Gold Rush",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Grouse Glade",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Happy Thought",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Henry's North",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Henry's South",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Heritage Trail",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hermit",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Holy Cow",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Humboldt Draw",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Jackpot",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Jaws",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Joint Point",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Kant-Mak-M",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Kid's Hill",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "La Rosa",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Last Chance",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Little Maude",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Little Rose",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Log Pile",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lookout",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Boomerang",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Galloping Goose",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Lookout",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Plunge",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Village Bypass",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Woozley's Way",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Madison",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Magnolia",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Mammoth",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Marmot",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "May Girl",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Meadows",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Milk Run",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Millions",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Mine Shaft",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Misty Maiden",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Nastar",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "North Chute",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "O'Reilly's",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ophir Loop",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Pandora",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Peek-A-Boo",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Pick'n Gad",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Plunge",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Polar Queen",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Power Line",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Prospect Creek",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Prospect Woods",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Rock & Roll",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Rockslide",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Runaway Train",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sandia",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Satisfaction",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "See Forever",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sheridan Headwall",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Silver Glade",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Silver Tip",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Smuggler",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Spiral Stairs",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Stella",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Stormin' Norman",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Stumper",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sully's",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sundance (lower, green)",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sundance (upper, blue)",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Teddy's Way",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Telluride Trail",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Peaks",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Roll",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Village Bypass",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "West Drain",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Wildcat",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Woozley's Way",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Zulu Queen",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  }
+ ],
+ "lifts": [
+  {
+   "name": "1 Chondola",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "10 Sunshine Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "11 Ute Park",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "12 Prospect Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "13 Linx",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "14 Gold Hill Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "15 Revelation Lift",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "2 Comp Hill Lift",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "4 Village Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "5 Polar Queen Express",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "6 Apex Lift",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "9 Plunge Lift",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "G1 Free Gondola",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "G2 Free Gondola",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "G3 Free Gondola",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  }
+ ]
+}

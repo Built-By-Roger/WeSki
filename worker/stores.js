@@ -40,6 +40,7 @@ export class ForecastHistory extends DurableObject {
   due(now) { return this.store.due(now); }
   record(snapshot, now) { return this.store.record(snapshot, now); }
   history(now) { return this.store.history(now); }
+  historyRows(now) { return this.store.historyRows(now); } // /api/history (worker/capture.js)
   lastGood(now) { return this.store.lastGood(now); }
   archive(sinceMs, limit) { return this.store.archive(sinceMs, limit); }
   // MeteoSwiss ensemble ranges (issue #57) live in one extra instance of this class, named '_meteoswiss' (no resort id

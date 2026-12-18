@@ -1,0 +1,1488 @@
+{
+ "id": "winter-park",
+ "taken": "2026-12-15",
+ "made_by": "tools/resort_snapshot.py",
+ "scheme": "na",
+ "ratings": "na: 0 green, 1 blue, 2 black, 3 double black; colour: 0 green, 1 blue, 2 red, 3 black, 4 ski route",
+ "note": "What the resort itself showed on the day. A closed run is still a run. Coordinates marked 'picture' are not to scale: order and joins only, never distances.",
+ "sources": [
+  {
+   "kind": "mtnpowder",
+   "arg": "5",
+   "what": "the feed behind the resort's own trail report (mtnpowder.com)",
+   "url": "https://mtnpowder.com/feed?resortId=5",
+   "robots": "allowed",
+   "coords": "none",
+   "scheme": "na",
+   "state": "read",
+   "runs": 172,
+   "lifts": 26
+  },
+  {
+   "kind": "list",
+   "arg": "",
+   "what": "the resort's list as stored: Winter Park trail report (resort feed, mtnpowder.com resortId 5)",
+   "url": "tools/official/winter-park.json",
+   "robots": "a file, nothing fetched",
+   "coords": "none",
+   "read_on": "2026-11-17",
+   "scheme": "na",
+   "state": "read",
+   "runs": 164,
+   "lifts": 26
+  }
+ ],
+ "runs": [
+  {
+   "name": "100s",
+   "rating": 3,
+   "status": "closed",
+   "area": "The Cirque",
+   "src": 0
+  },
+  {
+   "name": "Aces & Eights",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vasquez Ridge",
+   "src": 0
+  },
+  {
+   "name": "Allan Phipps",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Alphabet Chutes",
+   "rating": 3,
+   "status": "closed",
+   "area": "The Cirque",
+   "src": 0
+  },
+  {
+   "name": "Ambush",
+   "rating": null,
+   "status": "closed",
+   "area": "Winter Park",
+   "unrated": "Expert",
+   "src": 0
+  },
+  {
+   "name": "Arrowhead Loop Lower",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Arrowhead Loop Upper",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Ashcat",
+   "rating": null,
+   "status": "closed",
+   "area": "Terrain Park",
+   "unrated": "Expert",
+   "src": 0
+  },
+  {
+   "name": "Awe Chute",
+   "rating": 3,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Balch",
+   "rating": 2,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Baldys Chute",
+   "rating": 3,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Belle Fourche",
+   "rating": 2,
+   "status": "closed",
+   "area": "Eagle Wind",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Bellmar Bowl",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Better Not",
+   "rating": 3,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Big Valley",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vasquez Ridge",
+   "src": 0
+  },
+  {
+   "name": "Bill Wilsons Way",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Black Coal",
+   "rating": 2,
+   "status": "closed",
+   "area": "Eagle Wind",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Bluebell",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Bobcat",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Boiler",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Bouncer",
+   "rating": null,
+   "status": "closed",
+   "area": "Terrain Park",
+   "unrated": "Expert",
+   "src": 0
+  },
+  {
+   "name": "Bradleys Bash",
+   "rating": 1,
+   "status": "closed",
+   "area": "Winter Park",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Brakeman",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Branch Line",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Brians Run",
+   "rating": 2,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Buckaroo",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vasquez Ridge",
+   "src": 0
+  },
+  {
+   "name": "Butchs Breezeway",
+   "rating": 1,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Calypso",
+   "rating": 1,
+   "status": "closed",
+   "area": "Parsenn Bowl",
+   "bb": true,
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Cannonball",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Cheshire Cat",
+   "rating": 1,
+   "status": "closed",
+   "area": "Winter Park",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Chuck Wagon",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vasquez Ridge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Columbine Lower",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Columbine Upper",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Corona Way",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Corridor Mary Jane to Winter Park",
+   "rating": 0,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Coupler",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Cranmer",
+   "rating": 1,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Derailer",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Dilly Dally Alley",
+   "rating": 1,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Dormouse",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Drunken Frenchman",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Eagle Wind",
+   "rating": 2,
+   "status": "closed",
+   "area": "Eagle Wind",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Easy Way",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Edelweiss",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Eldorado",
+   "rating": 3,
+   "status": "closed",
+   "area": "The Cirque",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Engeldive",
+   "rating": 2,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Fireberry Glade",
+   "rating": 1,
+   "status": "closed",
+   "area": "Parsenn Bowl",
+   "bb": true,
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Forever Eva",
+   "rating": 1,
+   "status": "closed",
+   "area": "Parsenn Bowl",
+   "src": 0
+  },
+  {
+   "name": "Forget-Me-Not",
+   "rating": 1,
+   "status": "closed",
+   "area": "Parsenn Bowl",
+   "src": 0
+  },
+  {
+   "name": "Freeriders",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Gambler",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vasquez Ridge",
+   "src": 0
+  },
+  {
+   "name": "Gandy Dancer",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Gangway",
+   "rating": null,
+   "status": "closed",
+   "area": "Terrain Park",
+   "unrated": "Expert",
+   "src": 0
+  },
+  {
+   "name": "Golden Spike",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Gunbarrel",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vasquez Ridge",
+   "src": 0
+  },
+  {
+   "name": "High Lonesome Trail",
+   "rating": 0,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Hobo Alley",
+   "rating": 0,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Hole in the Wall",
+   "rating": 3,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Hook Up",
+   "rating": 0,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Hughes",
+   "rating": 1,
+   "status": "closed",
+   "area": "Winter Park",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Iron Horse Trail",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Jabberwocky",
+   "rating": 1,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Jack Kendrick",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Jeffs Chute",
+   "rating": 3,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Jelly Roll",
+   "rating": 3,
+   "status": "closed",
+   "area": "The Cirque",
+   "src": 0
+  },
+  {
+   "name": "Jelly Roll Glades",
+   "rating": 2,
+   "status": "closed",
+   "area": "The Cirque",
+   "src": 0
+  },
+  {
+   "name": "Johnstones Junction",
+   "rating": 1,
+   "status": "closed",
+   "area": "Parsenn Bowl",
+   "bb": true,
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Juniper",
+   "rating": 1,
+   "status": "closed",
+   "area": "Parsenn Bowl",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Key Hole",
+   "rating": 3,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Kinnikinnic",
+   "rating": 1,
+   "status": "closed",
+   "area": "Parsenn Bowl",
+   "bb": true,
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Larkspur",
+   "rating": 1,
+   "status": "closed",
+   "area": "Parsenn Bowl",
+   "bb": true,
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Larry Sale",
+   "rating": 1,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Left Hand",
+   "rating": 2,
+   "status": "closed",
+   "area": "Eagle Wind",
+   "src": 0
+  },
+  {
+   "name": "Little Pierre",
+   "rating": 1,
+   "status": "closed",
+   "area": "Winter Park",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Little Raven",
+   "rating": 2,
+   "status": "closed",
+   "area": "Eagle Wind",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Little Ten",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Lonesome Whistle Lower",
+   "rating": 1,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Lonesome Whistle Upper",
+   "rating": 0,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Long Haul",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Lower Egress",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vasquez Ridge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Lower Hughes",
+   "rating": 1,
+   "status": "open",
+   "area": "Winter Park",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Lower Parkway",
+   "rating": 1,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Lower Railyard",
+   "rating": null,
+   "status": "closed",
+   "area": "Terrain Park",
+   "unrated": "Expert",
+   "src": 0
+  },
+  {
+   "name": "Lupin",
+   "rating": 1,
+   "status": "closed",
+   "area": "Parsenn Bowl",
+   "bb": true,
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Mad Tea Party",
+   "rating": 0,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "March Hare",
+   "rating": 1,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "March Hare Upper",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Marmot Flats",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Mary Jane",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Mary Jane Upper",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Medicine Man",
+   "rating": 2,
+   "status": "closed",
+   "area": "Eagle Wind",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Mock Turtle",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Mulligans Mile",
+   "rating": 2,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Narrow Gauge",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Needles Eye",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Norwegian",
+   "rating": 2,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Olympia Spur",
+   "rating": 0,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Outhouse",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Outrigger Trail",
+   "rating": 2,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Over n Underwood",
+   "rating": 1,
+   "status": "closed",
+   "area": "Winter Park",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Paintbrush",
+   "rating": 1,
+   "status": "closed",
+   "area": "Parsenn Bowl",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Parkway",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Parrys Peek",
+   "rating": 1,
+   "status": "closed",
+   "area": "Parsenn Bowl",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Phantom Bridge",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Pine Cliffs",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Pony Express Trail",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Porcupine",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Primrose",
+   "rating": 1,
+   "status": "closed",
+   "area": "Parsenn Bowl",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Quick Getaway",
+   "rating": 1,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Quickdraw",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vasquez Ridge",
+   "src": 0
+  },
+  {
+   "name": "Rail Yard®, including Halfpipe",
+   "rating": null,
+   "status": "closed",
+   "area": "Terrain Park",
+   "unrated": "Expert",
+   "src": 0
+  },
+  {
+   "name": "Railbender",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Rainbow Cut",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Re-railer",
+   "rating": null,
+   "status": "open",
+   "area": "Terrain Park",
+   "unrated": "Expert",
+   "src": 0
+  },
+  {
+   "name": "Rendezvous",
+   "rating": 1,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Rettas Run",
+   "rating": 2,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Riflesight Notch",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Rollins Ridge",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Rollover",
+   "rating": 3,
+   "status": "closed",
+   "area": "The Cirque",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Roundhouse",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Roundhouse Face",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Roundhouse Upper",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Runaway",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Shadow Chute",
+   "rating": 3,
+   "status": "closed",
+   "area": "The Cirque",
+   "src": 0
+  },
+  {
+   "name": "Sharpnose",
+   "rating": 2,
+   "status": "closed",
+   "area": "Eagle Wind",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Shoo Fly",
+   "rating": 0,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Shootout",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vasquez Ridge",
+   "src": 0
+  },
+  {
+   "name": "Short Haul",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Sidetrack",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Ski Papa",
+   "rating": 0,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Sky Pilot",
+   "rating": 1,
+   "status": "closed",
+   "area": "Parsenn Bowl",
+   "bb": true,
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Sleeper",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Sleepy Hollow",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Sluice Box",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Sober Englishman",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Sorensen Park",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "South Basin",
+   "rating": 2,
+   "status": "closed",
+   "area": "The Cirque",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "South Headwall",
+   "rating": 3,
+   "status": "closed",
+   "area": "The Cirque",
+   "src": 0
+  },
+  {
+   "name": "Stagecoach",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vasquez Ridge",
+   "src": 0
+  },
+  {
+   "name": "Starter Park",
+   "rating": null,
+   "status": "closed",
+   "area": "Terrain Park",
+   "unrated": "Expert",
+   "src": 0
+  },
+  {
+   "name": "Sterling Way",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Sundance",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vasquez Ridge",
+   "src": 0
+  },
+  {
+   "name": "Super Gauge Trail",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Switchyard",
+   "rating": 0,
+   "status": "closed",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Thunderbird",
+   "rating": 2,
+   "status": "closed",
+   "area": "Eagle Wind",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Thunderbird Traverse",
+   "rating": 2,
+   "status": "closed",
+   "area": "Eagle Wind",
+   "src": 0
+  },
+  {
+   "name": "Tie Siding",
+   "rating": 0,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Tinhorn",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vasquez Ridge",
+   "src": 0
+  },
+  {
+   "name": "Trestle",
+   "rating": 2,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Turnpike",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Turnpike - Parkway Bypass",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Tweedle Dee",
+   "rating": 1,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Tweedle Dum",
+   "rating": 1,
+   "status": "closed",
+   "area": "Winter Park",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Upper Egress",
+   "rating": 1,
+   "status": "closed",
+   "area": "The Cirque",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Village Way - Bowl",
+   "rating": 1,
+   "status": "closed",
+   "area": "Parsenn Bowl",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Village Way - Mountain Road",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Village Way - Parkway Bypass",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Village Way - Switchyard",
+   "rating": 0,
+   "status": "closed",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Village Way - Switchyard to Mountain Road",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Village Way - Tunnel to Parkway",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Vista Dome",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Vista Dome Cutoff",
+   "rating": 1,
+   "status": "open",
+   "area": "Winter Park",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Wagon Train",
+   "rating": 0,
+   "status": "closed",
+   "area": "Vasquez Ridge",
+   "src": 0
+  },
+  {
+   "name": "Waterfall",
+   "rating": 2,
+   "status": "closed",
+   "area": "The Cirque",
+   "src": 0
+  },
+  {
+   "name": "West Headwall",
+   "rating": 3,
+   "status": "closed",
+   "area": "The Cirque",
+   "src": 0
+  },
+  {
+   "name": "Whistlestop",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "White Rabbit",
+   "rating": 1,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "White Rabbit Lower",
+   "rating": 0,
+   "status": "open",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Wild Spur Trail Lower",
+   "rating": 1,
+   "status": "closed",
+   "area": "Vasquez Ridge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Wild Spur Trail Upper",
+   "rating": 2,
+   "status": "closed",
+   "area": "Vasquez Ridge",
+   "src": 0
+  },
+  {
+   "name": "Wildwood Glade",
+   "rating": 1,
+   "status": "closed",
+   "area": "Mary Jane",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Willets Way",
+   "rating": 1,
+   "status": "closed",
+   "area": "Parsenn Bowl",
+   "bb": true,
+   "glade": true,
+   "src": 0
+  }
+ ],
+ "lifts": [
+  {
+   "name": "Arrow",
+   "status": "open",
+   "type": "Triple Chair",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Cabriolet",
+   "status": "open",
+   "type": "Cabriolet",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Challenger",
+   "status": "closed",
+   "type": "Double",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Cirque Sled",
+   "status": "closed",
+   "type": "Sled",
+   "area": "The Cirque",
+   "src": 0
+  },
+  {
+   "name": "Comet",
+   "status": "closed",
+   "type": "Magic Carpet",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Discovery",
+   "status": "open",
+   "type": "Double",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Eagle Wind",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Eagle Wind",
+   "src": 0
+  },
+  {
+   "name": "Endeavour",
+   "status": "open",
+   "type": "Triple Chair",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Explorer Express",
+   "status": "open",
+   "type": "Quad Chair",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Galloping Goose",
+   "status": "closed",
+   "type": "Double",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Gemini Express",
+   "status": "open",
+   "type": "Quad Chair",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Gondola",
+   "status": "open",
+   "type": "Gondola",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Hi-Lonesome Express",
+   "status": "closed",
+   "type": "Quad Chair",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Iron Horse",
+   "status": "closed",
+   "type": "Double",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Lariat",
+   "status": "open",
+   "type": "Rope Tow",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Looking Glass",
+   "status": "open",
+   "type": "Double",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Meteor",
+   "status": "open",
+   "type": "Magic Carpet",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Olympia Express",
+   "status": "open",
+   "type": "Quad Chair",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Panoramic Express",
+   "status": "closed",
+   "type": "6 Chair",
+   "area": "Parsenn Bowl",
+   "src": 0
+  },
+  {
+   "name": "Pony Express",
+   "status": "closed",
+   "type": "Double",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Prospector Express",
+   "status": "open",
+   "type": "Quad Chair",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Spirit",
+   "status": "open",
+   "type": "Magic Carpet",
+   "area": "Winter Park",
+   "src": 0
+  },
+  {
+   "name": "Sunnyside Express",
+   "status": "closed",
+   "type": "6 Chair",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Super Gauge Express",
+   "status": "closed",
+   "type": "6 Chair",
+   "area": "Mary Jane",
+   "src": 0
+  },
+  {
+   "name": "Wild Spur Express",
+   "status": "closed",
+   "type": "High-Speed 6 Chair",
+   "area": "Vasquez Ridge",
+   "src": 0
+  },
+  {
+   "name": "Wild Spur Express Mid-Way Station",
+   "status": "closed",
+   "type": "High-Speed 6 Chair",
+   "area": "Vasquez Ridge",
+   "src": 0
+  }
+ ]
+}

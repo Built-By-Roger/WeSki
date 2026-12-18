@@ -167,6 +167,18 @@ describe('moved lines', () => {
     const r = go(A(line(300, 400, 300, 330, 300, 320), {}), A(across), cut(0.1, 0.9));
     expect(r.out.problems[0]).toMatch(/fall-line score/);
   });
+  it('keeps a split: the run ends part way down its old line and the rest is drawn under another name', () => {
+    const lower = run(2, 'Lower', straight(300, 300, 150), { d: 0 });
+    const r = check('moves', { before: resort([A(straight(300)), base]), after: resort([A(straight(300, 500, 300)), lower, base]), cut: [] });
+    expect(r.out.ok).toBe(true);
+    expect(r.out.rows[0].split).toEqual([['Lower', 0]]);
+    expect(r.out.rows[0].reasons[0]).toMatch(/split, not moved.*Lower \(green\) \(was blue: the resort's trail map must show it\)/);
+  });
+  it('still sends back a run cut short with nothing drawn on the rest of its old line', () => {
+    const r = check('moves', { before: resort([A(straight(300)), base]), after: resort([A(straight(300, 500, 300)), base]), cut: [] });
+    expect(r.out.ok).toBe(false);
+    expect(r.out.rows[0].split).toBeUndefined();
+  });
   it('never moves a tree run on photo evidence', () => {
     const r = go(A(straight(300), { glade: true }), A(straight(308), { glade: true }), cut(0.1, 0.9));
     expect(r.out.rows[0].tree).toBe('no visible cut');

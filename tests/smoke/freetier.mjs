@@ -81,6 +81,9 @@ try {
 
   // Start screen: History lists the earlier days locked
   await page.locator('#hist-btn').click();
+  await page.locator('.mrow.day').first().waitFor({ state: 'visible', timeout: 10000 });
+  // "Simulate free tier" is only in a build with the testing switches (src/testtools.js); without them every day is open
+  if (!(await page.locator('.mrow.day.locked').count())) throw new Error('every saved day shows open: "Simulate free tier" is not in this build. Build with the testing switches first: VITE_TEST_TOOLS=1 npm run build:assets');
   await page.locator('.mrow.day.locked').first().waitFor({ state: 'visible', timeout: 10000 });
   if ((await page.locator('.mrow.day.locked').count()) !== 2) throw new Error('start-screen history should lock exactly the two earlier days');
   await shot('start-history');

@@ -5,6 +5,8 @@
 //     window.visualViewport, which is what the app listens to.
 //  2. Picking a mountain does not build its 3D map while the globe is still turning toward it (that froze the turn),
 //     and Ski Here still opens the mountain.
+//  4. The list opens A to Z the first time, and the Filters choices come back when the app opens again; the search
+//     text does not; "Clear filters" goes back to A to Z (#544).
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -70,6 +72,14 @@ try {
   await page.goto(ORIGIN);
   await page.locator('#start-panel').waitFor({ state: 'visible', timeout: 30000 });
   await page.locator('#resort-list .mrow').first().waitFor({ state: 'visible', timeout: 15000 });
+  // ---- 4a. the first time, A to Z by the name shown
+  const shownNames = (pg) => pg.evaluate(() => [...document.querySelectorAll('#resort-list .mrow .nm b')].map((b) => b.textContent));
+  {
+    const names = await shownNames(page), col = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
+    if (names.length < 5) fail(`the first list shows only ${names.length} mountains`);
+    const sorted = [...names].sort(col.compare);
+    if (names.join('|') !== sorted.join('|')) fail(`the first list is not A to Z: ${names.slice(0, 6).join(', ')}`);
+  }
   // The list rests: no finger on it, no slide running or still to be tidied up, and it takes taps (for half a second
   // after a tap or drag on its bar it swallows them, src/drag.js; the click tried here reaches only the list itself).
   const listSettled = () => until(page, 'the mountain list to come to rest', () => {
@@ -283,6 +293,35 @@ try {
   if (back[0] !== 'normal' || back[2]) fail(`after leaving a mountain the list is ${back[0]}, not in its normal half-way place`);
   if (back[1] < 150) fail(`after leaving a mountain the list covers the globe (top ${back[1]})`);
 
+  // ---- 4b. filters are kept for next time, the search text is not, and Clear filters still resets them
+  {
+    const tap = (pg, sel) => pg.evaluate((sel) => document.querySelector(sel).click(), sel);
+    const pg = await context.newPage();
+    pg.on('pageerror', (e) => fail(`page error: ${e.message}`));
+    await pg.goto(ORIGIN);
+    await pg.locator('#resort-list .mrow').first().waitFor({ state: 'visible', timeout: 30000 });
+    await tap(pg, '#filt-btn');
+    await pg.locator('[data-act="mf-set"][data-k="pass"][data-v="ikon"]').waitFor({ state: 'attached', timeout: 5000 });
+    await tap(pg, '[data-act="mf-set"][data-k="pass"][data-v="ikon"]');
+    await tap(pg, '[data-act="mf-set"][data-k="sort"][data-v="runs"]');
+    await pg.evaluate(() => { const f = document.querySelector('#f-resort'); f.value = 'zzz'; f.dispatchEvent(new Event('input', { bubbles: true })); });
+    const saved = await pg.evaluate(() => JSON.parse(localStorage.getItem('weski:startFilters') || 'null'));
+    if (saved?.pass !== 'ikon' || saved?.sort !== 'runs' || 'q' in (saved || {})) fail(`the filters were not saved as chosen: ${JSON.stringify(saved)}`);
+    await pg.close();
+    const again = await context.newPage();
+    again.on('pageerror', (e) => fail(`page error: ${e.message}`));
+    await again.goto(ORIGIN);
+    await again.locator('#resort-list .mrow').first().waitFor({ state: 'visible', timeout: 30000 });
+    const back4 = await again.evaluate(() => ({ n: document.querySelector('#filt-n').textContent, q: document.querySelector('#f-resort').value, rows: document.querySelectorAll('#resort-list .mrow').length }));
+    if (back4.n !== '2') fail(`after opening again the Filters button shows "${back4.n}", not 2 (pass and sort)`);
+    if (back4.q) fail(`the search text came back ("${back4.q}")`);
+    if (!back4.rows) fail('after opening again the list is empty');
+    await tap(again, '[data-act="mf-clear"]');
+    const cleared = await again.evaluate(() => JSON.parse(localStorage.getItem('weski:startFilters') || 'null'));
+    if (cleared?.pass !== '' || cleared?.sort !== 'name') fail(`Clear filters did not go back to A to Z with nothing chosen: ${JSON.stringify(cleared)}`);
+    await again.close();
+  }
+
 } catch (e) {
   fail(`start screen test stopped: ${e.stack || e.message}`);
 }
@@ -298,5 +337,5 @@ if (problems.length) {
   console.error('Start screen test FAILED:\n' + problems.map((p) => ' - ' + p).join('\n'));
   process.exit(1);
 }
-console.log('Start screen test passed: search pulls the list to the top and no further, keyboard handled, map built after the globe turn.');
+console.log('Start screen test passed: search pulls the list to the top and no further, keyboard handled, map built after the globe turn, A to Z first, filters kept.');
 process.exit(0);

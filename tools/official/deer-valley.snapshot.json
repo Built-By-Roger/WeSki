@@ -1,0 +1,2044 @@
+{
+ "id": "deer-valley",
+ "taken": "2026-12-15",
+ "made_by": "tools/resort_snapshot.py",
+ "scheme": "na",
+ "ratings": "na: 0 green, 1 blue, 2 black, 3 double black; colour: 0 green, 1 blue, 2 red, 3 black, 4 ski route",
+ "note": "What the resort itself showed on the day. A closed run is still a run. Coordinates marked 'picture' are not to scale: order and joins only, never distances.",
+ "sources": [
+  {
+   "kind": "mtnpowder",
+   "arg": "49",
+   "what": "the feed behind the resort's own trail report (mtnpowder.com)",
+   "url": "https://mtnpowder.com/feed?resortId=49",
+   "robots": "allowed",
+   "coords": "none",
+   "scheme": "na",
+   "state": "read",
+   "runs": 234,
+   "lifts": 33
+  },
+  {
+   "kind": "list",
+   "arg": "",
+   "what": "the resort's list as stored: Deer Valley trail report (resort feed, mtnpowder.com resortId 49)",
+   "url": "tools/official/deer-valley.json",
+   "robots": "a file, nothing fetched",
+   "coords": "none",
+   "read_on": "2026-11-21",
+   "scheme": "na",
+   "state": "read",
+   "runs": 243,
+   "lifts": 33
+  }
+ ],
+ "runs": [
+  {
+   "name": "Age of Reason",
+   "rating": 1,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Age of Reason (Lower)",
+   "rating": 1,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Age of Reason (Mid)",
+   "rating": 1,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Age of Reason (Upper)",
+   "rating": 1,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "All Right",
+   "rating": 1,
+   "status": "closed",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Ampheon",
+   "rating": 1,
+   "status": "closed",
+   "area": "Pioche Point",
+   "src": 0
+  },
+  {
+   "name": "Anchor Trees",
+   "rating": 2,
+   "status": "closed",
+   "area": "Empire",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Argus",
+   "rating": 2,
+   "status": "closed",
+   "area": "Lady Morgan",
+   "src": 0
+  },
+  {
+   "name": "Bandana",
+   "rating": 0,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Banner",
+   "rating": 0,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Bet Your Boots",
+   "rating": 2,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Big Stick",
+   "rating": 1,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Big Stick (Lower)",
+   "rating": null,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "unrated": "Advanced Intermediate",
+   "src": 0
+  },
+  {
+   "name": "Big Stick (Upper)",
+   "rating": 1,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Birdseye",
+   "rating": 1,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Black Forest",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Blue Ledge",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Bluebell",
+   "rating": 1,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Boulder Bumps",
+   "rating": 1,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Buckeye",
+   "rating": 2,
+   "status": "closed",
+   "area": "Empire",
+   "src": 0
+  },
+  {
+   "name": "Caledonia",
+   "rating": 1,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Carbenite",
+   "rating": 1,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Carbenite (Lower)",
+   "rating": 1,
+   "status": "open",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Carbenite (Upper)",
+   "rating": 1,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Cascade",
+   "rating": 2,
+   "status": "closed",
+   "area": "Little Baldy Peak",
+   "src": 0
+  },
+  {
+   "name": "Cataract",
+   "rating": 2,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Catch All",
+   "rating": 2,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Catch All (Lower)",
+   "rating": 2,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Catch All (Upper)",
+   "rating": 2,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Centennial",
+   "rating": 2,
+   "status": "closed",
+   "area": "Lady Morgan",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Champion",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Clipper",
+   "rating": 0,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Clipper (Lower)",
+   "rating": 0,
+   "status": "open",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Clipper (Upper)",
+   "rating": 0,
+   "status": "open",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Conflict",
+   "rating": 2,
+   "status": "closed",
+   "area": "Hail Peak",
+   "src": 0
+  },
+  {
+   "name": "Conviction",
+   "rating": 2,
+   "status": "closed",
+   "area": "Empire",
+   "src": 0
+  },
+  {
+   "name": "Corner Stone",
+   "rating": 1,
+   "status": "closed",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Crescent",
+   "rating": 2,
+   "status": "closed",
+   "area": "Little Baldy Peak",
+   "src": 0
+  },
+  {
+   "name": "Crown Prince",
+   "rating": 0,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Custer",
+   "rating": 0,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Dakota",
+   "rating": 1,
+   "status": "closed",
+   "area": "Lady Morgan",
+   "src": 0
+  },
+  {
+   "name": "Daly Bowl",
+   "rating": 3,
+   "status": "closed",
+   "area": "Empire",
+   "src": 0
+  },
+  {
+   "name": "Daly Chutes",
+   "rating": 3,
+   "status": "closed",
+   "area": "Empire",
+   "src": 0
+  },
+  {
+   "name": "Dart",
+   "rating": 0,
+   "status": "closed",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Daylight",
+   "rating": 0,
+   "status": "open",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Deep Enuf",
+   "rating": 2,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Deer Hollow",
+   "rating": 0,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Deer Hollow (Lower)",
+   "rating": 0,
+   "status": "closed",
+   "area": "Little Baldy Peak",
+   "src": 0
+  },
+  {
+   "name": "Deer Hollow (Upper)",
+   "rating": 0,
+   "status": "closed",
+   "area": "Little Baldy Peak",
+   "src": 0
+  },
+  {
+   "name": "Deertrail",
+   "rating": 0,
+   "status": "closed",
+   "area": "Little Baldy Peak",
+   "src": 0
+  },
+  {
+   "name": "Dew Drop",
+   "rating": 1,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Dispute",
+   "rating": 2,
+   "status": "closed",
+   "area": "Pioche Point",
+   "src": 0
+  },
+  {
+   "name": "Divide",
+   "rating": 1,
+   "status": "closed",
+   "area": "Pioche Point",
+   "src": 0
+  },
+  {
+   "name": "Domingo",
+   "rating": 2,
+   "status": "closed",
+   "area": "Empire",
+   "src": 0
+  },
+  {
+   "name": "Dream",
+   "rating": 0,
+   "status": "open",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Dream Meadow",
+   "rating": 0,
+   "status": "open",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "DT's Trees",
+   "rating": 2,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Dynamic",
+   "rating": 2,
+   "status": "closed",
+   "area": "Little Baldy Peak",
+   "src": 0
+  },
+  {
+   "name": "Eclipse",
+   "rating": 1,
+   "status": "closed",
+   "area": "Hail Peak",
+   "src": 0
+  },
+  {
+   "name": "Edgar's Alley",
+   "rating": 1,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Emerald",
+   "rating": 2,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Empire Bowl",
+   "rating": 2,
+   "status": "closed",
+   "area": "Empire",
+   "src": 0
+  },
+  {
+   "name": "Euclid",
+   "rating": 1,
+   "status": "closed",
+   "area": "Hail Peak",
+   "src": 0
+  },
+  {
+   "name": "Evening Star",
+   "rating": 1,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Evergreen",
+   "rating": 2,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Exchange",
+   "rating": 0,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Fairview",
+   "rating": 1,
+   "status": "closed",
+   "area": "Little Baldy Peak",
+   "src": 0
+  },
+  {
+   "name": "Fallon",
+   "rating": 1,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Finis",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Fortune Teller",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Four Ply",
+   "rating": 2,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Free Thinker",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Free Will",
+   "rating": null,
+   "status": "closed",
+   "area": "Park Peak",
+   "unrated": "Advanced Intermediate",
+   "src": 0
+  },
+  {
+   "name": "Gemini",
+   "rating": 1,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Gilt Edge",
+   "rating": 0,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Glencoe",
+   "rating": 2,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Gnat's Eye",
+   "rating": 0,
+   "status": "closed",
+   "area": "Little Baldy Peak",
+   "src": 0
+  },
+  {
+   "name": "Golden Age",
+   "rating": 0,
+   "status": "open",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Good Luck",
+   "rating": 1,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Green Monster",
+   "rating": 0,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Green Monster (Lower)",
+   "rating": 0,
+   "status": "open",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Green Monster (Mid)",
+   "rating": 0,
+   "status": "open",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Green Monster (Upper)",
+   "rating": 0,
+   "status": "open",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Grizzly",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Guardsman Glade",
+   "rating": 2,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Gumby Glade",
+   "rating": 2,
+   "status": "open",
+   "area": "Flagstaff Mountain",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Hawkeye",
+   "rating": 1,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Hellcat",
+   "rating": 2,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Hidden Treasure",
+   "rating": 1,
+   "status": "open",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Hill Yeah",
+   "rating": 0,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Hill Yeah (Lower)",
+   "rating": 0,
+   "status": "closed",
+   "area": "Hail Peak",
+   "src": 0
+  },
+  {
+   "name": "Hill Yeah (Upper)",
+   "rating": 0,
+   "status": "closed",
+   "area": "Hail Peak",
+   "src": 0
+  },
+  {
+   "name": "Hillside",
+   "rating": 2,
+   "status": "closed",
+   "area": "Lady Morgan",
+   "src": 0
+  },
+  {
+   "name": "Homeward Bound",
+   "rating": 0,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Homeward Bound (Lower)",
+   "rating": 0,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Homeward Bound (Mid)",
+   "rating": 0,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Homeward Bound (Upper)",
+   "rating": 0,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Humbug",
+   "rating": 1,
+   "status": "open",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Joker",
+   "rating": 1,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Jordanelle",
+   "rating": null,
+   "status": "closed",
+   "area": "Little Baldy Peak",
+   "unrated": "Advanced Intermediate",
+   "src": 0
+  },
+  {
+   "name": "June Bug",
+   "rating": 0,
+   "status": "open",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Kebob",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Keno",
+   "rating": 1,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Kimberly",
+   "rating": 1,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Klondyke",
+   "rating": 1,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Know You Don't",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Lady Morgan Bowl",
+   "rating": 2,
+   "status": "closed",
+   "area": "Empire",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Lady of the Lake",
+   "rating": 1,
+   "status": "closed",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Lake Shore",
+   "rating": 1,
+   "status": "closed",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Last Chance",
+   "rating": 1,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Legal Tender",
+   "rating": 1,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Lily",
+   "rating": 0,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Lily (Lower)",
+   "rating": 0,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Lily (Upper)",
+   "rating": 0,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Little Bell",
+   "rating": 0,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Little Giant",
+   "rating": 0,
+   "status": "closed",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Little Kate",
+   "rating": 1,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Little Reb",
+   "rating": 1,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Little Stick",
+   "rating": 1,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Little Stick (Lower)",
+   "rating": 1,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Little Stick (Mid)",
+   "rating": 1,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Little Stick (Upper)",
+   "rating": 1,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Lone Tree",
+   "rating": 1,
+   "status": "closed",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Lost Boulder",
+   "rating": 1,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Lucky Bill",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Lucky Bud",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Lucky Find",
+   "rating": 0,
+   "status": "closed",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Lucky Jack",
+   "rating": 0,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Lucky Star",
+   "rating": 1,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Magnet",
+   "rating": 2,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Magnet (Lower)",
+   "rating": 2,
+   "status": "closed",
+   "area": "Lady Morgan",
+   "src": 0
+  },
+  {
+   "name": "Magnet (Upper)",
+   "rating": 2,
+   "status": "closed",
+   "area": "Lady Morgan",
+   "src": 0
+  },
+  {
+   "name": "Magnolia",
+   "rating": 0,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Margus",
+   "rating": 2,
+   "status": "closed",
+   "area": "Lady Morgan",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Matchless",
+   "rating": 1,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Mayflower Bowl",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Mayflower Chutes",
+   "rating": 3,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Mayflower Link",
+   "rating": 0,
+   "status": "closed",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "McHenry",
+   "rating": 0,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "McHenry (Lower)",
+   "rating": 0,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "McHenry (Mid)",
+   "rating": 0,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "McHenry (Upper)",
+   "rating": 0,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Miners Delight",
+   "rating": 1,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Minnow",
+   "rating": 0,
+   "status": "closed",
+   "area": "Pioche Point",
+   "src": 0
+  },
+  {
+   "name": "Morning Star",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Mountain Daisy",
+   "rating": 0,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Mountain Monarch",
+   "rating": 1,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Mountaineer",
+   "rating": 1,
+   "status": "closed",
+   "area": "Little Baldy Peak",
+   "src": 0
+  },
+  {
+   "name": "Nabob",
+   "rating": 1,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Narrow Gauge",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Navigator",
+   "rating": 0,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Nemesis",
+   "rating": 2,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Nettie",
+   "rating": 0,
+   "status": "closed",
+   "area": "Pioche Point",
+   "src": 0
+  },
+  {
+   "name": "Niagara",
+   "rating": 1,
+   "status": "closed",
+   "area": "Pioche Point",
+   "src": 0
+  },
+  {
+   "name": "Nondescript",
+   "rating": 2,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "North Star",
+   "rating": 1,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Northern Light",
+   "rating": 0,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Northern Light (Lower)",
+   "rating": 0,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Northern Light (Upper)",
+   "rating": 0,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Nugget",
+   "rating": 1,
+   "status": "closed",
+   "area": "Empire",
+   "src": 0
+  },
+  {
+   "name": "Olive Branch",
+   "rating": 0,
+   "status": "closed",
+   "area": "Pioche Point",
+   "src": 0
+  },
+  {
+   "name": "Olympia",
+   "rating": 2,
+   "status": "closed",
+   "area": "Hail Peak",
+   "src": 0
+  },
+  {
+   "name": "Ontario",
+   "rating": 0,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Ontario (Lower)",
+   "rating": 0,
+   "status": "open",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Ontario (Upper)",
+   "rating": 0,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Ontario Bowl",
+   "rating": 2,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Ophelia",
+   "rating": 2,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Ore Cart",
+   "rating": 1,
+   "status": "closed",
+   "area": "Empire",
+   "src": 0
+  },
+  {
+   "name": "Orient Express",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Orion",
+   "rating": null,
+   "status": "closed",
+   "area": "Empire",
+   "unrated": "Advanced Intermediate",
+   "src": 0
+  },
+  {
+   "name": "Ottobahn",
+   "rating": 1,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Overlooked",
+   "rating": 1,
+   "status": "closed",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Papa Joe",
+   "rating": 2,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Paradise",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Pay Rock",
+   "rating": 1,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Pearl",
+   "rating": 0,
+   "status": "closed",
+   "area": "Lady Morgan",
+   "src": 0
+  },
+  {
+   "name": "Peeler",
+   "rating": null,
+   "status": "open",
+   "area": "Flagstaff Mountain",
+   "unrated": "Advanced Intermediate",
+   "src": 0
+  },
+  {
+   "name": "Peerless",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Perseverance",
+   "rating": null,
+   "status": "open",
+   "area": "Bald Mountain",
+   "unrated": "Advanced Intermediate",
+   "src": 0
+  },
+  {
+   "name": "Perseverance Bowl",
+   "rating": 2,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Persistance",
+   "rating": 1,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Pinafore",
+   "rating": 1,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Pinto",
+   "rating": 1,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Pioche Access",
+   "rating": 1,
+   "status": "closed",
+   "area": "Pioche Point",
+   "src": 0
+  },
+  {
+   "name": "Primrose",
+   "rating": 1,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Prospect",
+   "rating": 0,
+   "status": "closed",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Quincy Knoll",
+   "rating": 2,
+   "status": "closed",
+   "area": "Empire",
+   "src": 0
+  },
+  {
+   "name": "Rattler",
+   "rating": 2,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Rebellion",
+   "rating": 2,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Redemption",
+   "rating": null,
+   "status": "closed",
+   "area": "Park Peak",
+   "unrated": "Advanced Intermediate",
+   "src": 0
+  },
+  {
+   "name": "Reliance",
+   "rating": 1,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Reward",
+   "rating": 2,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Rising Star",
+   "rating": 1,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Road to Sultan",
+   "rating": 0,
+   "status": "open",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Roamer",
+   "rating": 1,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Roaring Lion",
+   "rating": 1,
+   "status": "closed",
+   "area": "Hail Peak",
+   "src": 0
+  },
+  {
+   "name": "Rosebud",
+   "rating": 0,
+   "status": "open",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Ruins Of Pompeii",
+   "rating": 2,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Seldom Seen",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Short Line",
+   "rating": 1,
+   "status": "closed",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Sidewinder",
+   "rating": 1,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Silver Buck",
+   "rating": 1,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Silver Buck (Lower)",
+   "rating": 1,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Silver Buck (Upper)",
+   "rating": 1,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Silver Dollar",
+   "rating": 0,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Silver Hill",
+   "rating": 1,
+   "status": "closed",
+   "area": "Little Baldy Peak",
+   "src": 0
+  },
+  {
+   "name": "Silver Link",
+   "rating": 1,
+   "status": "open",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Solace",
+   "rating": 1,
+   "status": "closed",
+   "area": "Empire",
+   "src": 0
+  },
+  {
+   "name": "Solid Muldoon",
+   "rating": 1,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Son of Rattler",
+   "rating": 2,
+   "status": "open",
+   "area": "Bald Mountain",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Spitfire",
+   "rating": 2,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Square Deal",
+   "rating": 2,
+   "status": "open",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Star",
+   "rating": 1,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Star Gazer",
+   "rating": 1,
+   "status": "open",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Stein's Way",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Straddle Bug",
+   "rating": 1,
+   "status": "open",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Success",
+   "rating": 0,
+   "status": "open",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Sultan Connection",
+   "rating": 0,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Sunrise",
+   "rating": 1,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Sunset",
+   "rating": 1,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Sunset Glade",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Supreme",
+   "rating": 1,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Supreme (Lower)",
+   "rating": 1,
+   "status": "closed",
+   "area": "Empire",
+   "src": 0
+  },
+  {
+   "name": "Supreme (Upper)",
+   "rating": 1,
+   "status": "closed",
+   "area": "Empire",
+   "src": 0
+  },
+  {
+   "name": "Sure Thing",
+   "rating": 1,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Three Ply",
+   "rating": 2,
+   "status": "open",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Thunderer",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "To the Max",
+   "rating": 1,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Torpedo",
+   "rating": 1,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Trainer",
+   "rating": 0,
+   "status": "open",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Triangle Trees",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Mountain",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Trilby",
+   "rating": 1,
+   "status": "closed",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Trump",
+   "rating": 0,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Tug of War",
+   "rating": 0,
+   "status": "unknown",
+   "src": 1
+  },
+  {
+   "name": "Tug of War (Lower)",
+   "rating": 0,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Tug of War (Upper)",
+   "rating": 0,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Tycoon",
+   "rating": null,
+   "status": "open",
+   "area": "Bald Mountain",
+   "unrated": "Advanced Intermediate",
+   "src": 0
+  },
+  {
+   "name": "U Bet",
+   "rating": 0,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "Uno",
+   "rating": 0,
+   "status": "closed",
+   "area": "Pioche Point",
+   "src": 0
+  },
+  {
+   "name": "Viola",
+   "rating": 0,
+   "status": "closed",
+   "area": "Pioche Point",
+   "src": 0
+  },
+  {
+   "name": "Walker",
+   "rating": 0,
+   "status": "closed",
+   "area": "Lady Morgan",
+   "src": 0
+  },
+  {
+   "name": "Waterloo",
+   "rating": 1,
+   "status": "closed",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Webster",
+   "rating": 0,
+   "status": "closed",
+   "area": "Lady Morgan",
+   "src": 0
+  },
+  {
+   "name": "Welcome Stranger",
+   "rating": 2,
+   "status": "closed",
+   "area": "Big Dutch Peak",
+   "src": 0
+  },
+  {
+   "name": "White Owl",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Wide West",
+   "rating": 0,
+   "status": "open",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Wizard",
+   "rating": null,
+   "status": "open",
+   "area": "Bald Mountain",
+   "unrated": "Advanced Intermediate",
+   "src": 0
+  },
+  {
+   "name": "Woodside",
+   "rating": 0,
+   "status": "closed",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "X-Files",
+   "rating": 2,
+   "status": "closed",
+   "area": "Empire",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Yaup",
+   "rating": 1,
+   "status": "closed",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Yes You Do",
+   "rating": 2,
+   "status": "closed",
+   "area": "Bald Eagle Mountain",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Zebra Trees",
+   "rating": 2,
+   "status": "closed",
+   "area": "Empire",
+   "glade": true,
+   "src": 0
+  }
+ ],
+ "lifts": [
+  {
+   "name": "Aurora",
+   "status": "open",
+   "type": "Quad Chair",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Burns Express",
+   "status": "closed",
+   "type": "Quad Chair",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Carpenter Express",
+   "status": "open",
+   "type": "High-Speed Quad",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Crown Point",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "East Village Gondola",
+   "status": "open",
+   "type": "Gondola",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "East Village Gondola Mid Station",
+   "status": "closed",
+   "type": "Gondola",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Empire Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Empire",
+   "src": 0
+  },
+  {
+   "name": "Galena Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Hail Peak Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Hail Peak",
+   "src": 0
+  },
+  {
+   "name": "Homestake Express",
+   "status": "open",
+   "type": "High-Speed Quad",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Hoodoo Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Jordanelle Express Gondola",
+   "status": "closed",
+   "type": "Gondola",
+   "area": "Little Baldy Peak",
+   "src": 0
+  },
+  {
+   "name": "Judge",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Keetley Express",
+   "status": "closed",
+   "type": "High-Speed 6 Chair",
+   "area": "Keetley Point",
+   "src": 0
+  },
+  {
+   "name": "Lady Morgan Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Lady Morgan",
+   "src": 0
+  },
+  {
+   "name": "Mayflower",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Mountaineer Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Little Baldy Peak",
+   "src": 0
+  },
+  {
+   "name": "Neptune Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Pioche Point",
+   "src": 0
+  },
+  {
+   "name": "Northside Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Pinyon Express",
+   "status": "open",
+   "type": "High-Speed 6 Chair",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Pioche Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Pioche Point",
+   "src": 0
+  },
+  {
+   "name": "Quincy Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Red Cloud",
+   "status": "open",
+   "type": "Triple Chair",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Revelator Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Ruby Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Silver Lake Express",
+   "status": "open",
+   "type": "High-Speed Quad",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Silver Strike Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Snowflake",
+   "status": "open",
+   "type": "Double",
+   "area": "Bald Eagle Mountain",
+   "src": 0
+  },
+  {
+   "name": "Sterling Express",
+   "status": "open",
+   "type": "High-Speed Quad",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Sultan Express",
+   "status": "open",
+   "type": "High-Speed Quad",
+   "area": "Bald Mountain",
+   "src": 0
+  },
+  {
+   "name": "Viking",
+   "status": "open",
+   "type": "Triple Chair",
+   "area": "Flagstaff Mountain",
+   "src": 0
+  },
+  {
+   "name": "Vulcan Express",
+   "status": "closed",
+   "type": "High-Speed Quad",
+   "area": "Park Peak",
+   "src": 0
+  },
+  {
+   "name": "Wasatch Express",
+   "status": "open",
+   "type": "High-Speed Quad",
+   "area": "Bald Mountain",
+   "src": 0
+  }
+ ]
+}

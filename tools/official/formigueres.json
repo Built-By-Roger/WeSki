@@ -1,0 +1,37 @@
+{
+ "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station formigueres), 2026-12-17",
+ "fetched": "2026-12-17",
+ "runs": {
+  "Couillade Bas": 2,
+  "Couillade Haut": 1,
+  "Entraînement": 2,
+  "Espace débutant tapis": 0,
+  "L'Aigle": 2,
+  "L'Ours": 2,
+  "La Couillade Bas": 2,
+  "La Couillade Haut": 1,
+  "La Jasse": 0,
+  "La Serre de Maury": 1,
+  "Le Bac": 2,
+  "Le Berger": 1,
+  "Le Faon": 1,
+  "Le Grand Tétras": 2,
+  "Le Lièvre": 3,
+  "Le Plateau": 0,
+  "Le Renard": 2,
+  "Les Crêtes": 2,
+  "Les Lacs": 2,
+  "Les Marmottes": 1,
+  "Les Papillons": 1,
+  "Piste d'Entraînement": 2,
+  "Serre de Maury": 1
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Perche Blanche 1",
+  "Perche Blanche 2",
+  "TK Chapelle",
+  "TS Serre de Maury",
+  "Tapis Axurit"
+ ]
+}

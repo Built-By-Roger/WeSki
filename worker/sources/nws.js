@@ -41,8 +41,25 @@ function nwsWeatherFlags(prop, grid) {
   return out;
 }
 
+const SNOW_AT_C = 0; // at or below this corrected temperature the site gets snow
+const RAIN_AT_C = 2; // above this, rain; in between the cell's own type is kept
+
+/**
+ * Rain or snow at the site's real height (issue #551, docs/FORECAST_SCORING.md "Weather inputs"). The grid's amounts are
+ * for the cell's smoothed height; the hour's liquid amount (QPF) is split again with the office's snow level when it gives
+ * one, else with the temperature already corrected to the site. Rain becoming snow counts 10:1 (1 mm is 1 cm).
+ */
+export function phaseAtSite(cell, liquid, t, alt, snowLevel, flags = {}) {
+  if (!(liquid > 0) || flags.freezing || flags.sleet) return cell;
+  const cellSnow = cell.snow > 0.05;
+  const siteSnow = Number.isFinite(snowLevel) ? alt >= snowLevel : t == null ? cellSnow : t <= SNOW_AT_C ? true : t > RAIN_AT_C ? false : cellSnow;
+  if (siteSnow === cellSnow) return cell;
+  return siteSnow ? { snow: liquid, rain: 0 } : { snow: 0, rain: liquid };
+}
+
 async function fetchPoint(lat, lon, alt, tz, grid) {
-  const pt = await cachedJson(`https://api.weather.gov/points/${lat.toFixed(4)},${lon.toFixed(4)}`, 86400);
+  // outside the USA (the US box covers southern Canada) the service answers 404: that is kept for a day (issue #551)
+  const pt = await cachedJson(`https://api.weather.gov/points/${lat.toFixed(4)},${lon.toFixed(4)}`, 86400, {}, { notFoundTtl: 86400 });
   const g = (await cachedJson(pt.properties.forecastGridData, 3600)).properties;
   const dT = ((g.elevation?.value ?? alt) - alt) * LAPSE; // the grid cell's height is smoothed; correct to the real height
   const tempCovered = new Array(grid.length).fill(false);
@@ -57,21 +74,25 @@ async function fetchPoint(lat, lon, alt, tz, grid) {
   const snowIntervals = new Array(grid.length).fill(null);
   const snow = nwsSeries(g.snowfallAmount, grid, true, snowIntervals).map((mm) => (mm == null ? null : mm / 10));
   const vis = nwsSeries(g.visibility, grid);
+  // % at the grid cell's height, not corrected to the site (issue #587, the snowmaking note); null past its horizon
+  const rh = nwsSeries(g.relativeHumidity, grid);
   const snowLevel = nwsSeries(g.snowLevel, grid);
   const flags = nwsWeatherFlags(g.weather, grid);
   // Past the service's horizon a field is null (unknown), never 0: `snow`, `rain` and `code` when the amounts have ended,
   // `cloud` past the sky cover, `t`, `wind` and `gust` past the temperature and wind (issue #205).
   const hours = grid.map((_, i) => {
     const known = snow[i] != null; // the snowfall and precipitation amounts end together
-    const rain = !known ? null : snow[i] > 0.05 ? 0 : (qpf[i] ?? 0);
+    const cell = { snow: !known ? null : snow[i], rain: !known ? null : snow[i] > 0.05 ? 0 : (qpf[i] ?? 0) };
+    const { snow: s, rain } = known ? phaseAtSite(cell, qpf[i], temp[i], alt, snowLevel[i], flags[i]) : cell;
     return {
       t: temp[i], feels: feels[i] ?? (temp[i] == null || wind[i] == null ? null : windChill(temp[i], wind[i])), wind: wind[i], gust: gust[i], dir: dir[i] ?? 0, cloud: cloud[i],
-      pop: pop[i], snow: known ? snow[i] : null, rain, vis: vis[i], frz: snowLevel[i], acc: snowIntervals[i] ?? 1, filled: !tempCovered[i] || snowIntervals[i] == null,
-      code: known ? codeFrom({ snowCm: snow[i], rainMm: rain, cloud: cloud[i] ?? 0, ...flags[i] }) : null,
+      pop: pop[i], snow: s, rain, vis: vis[i], frz: snowLevel[i], rh: rh[i] ?? null, acc: snowIntervals[i] ?? 1, filled: !tempCovered[i] || snowIntervals[i] == null,
+      code: known ? codeFrom({ snowCm: s, rainMm: rain, cloud: cloud[i] ?? 0, ...flags[i] }) : null,
     };
   });
-  const stamps = [g.updateTime, g.generatedAt].map((x) => Date.parse(x || '')).filter(Number.isFinite);
-  return { hours, issued: stamps.length ? Math.max(...stamps) : NaN, gridElevation: g.elevation?.value ?? null };
+  // the age is from when forecasters last changed the grid; generatedAt is renewed about hourly (issue #551)
+  const issued = Date.parse(g.updateTime || '');
+  return { hours, issued: Number.isFinite(issued) ? issued : Date.parse(g.generatedAt || ''), gridElevation: g.elevation?.value ?? null };
 }
 
 export const nws = {
@@ -79,7 +100,7 @@ export const nws = {
   model: 'nws_ndfd',
   family: () => 'ncep_blend',
   covers: (lat, lon) => inUS(lat, lon),
-  variables: ['temperature', 'feels', 'wind', 'gust', 'snow', 'rain', 'precipitation_probability', 'visibility', 'freezing_level', 'weather_code'],
+  variables: ['temperature', 'feels', 'wind', 'gust', 'snow', 'rain', 'precipitation_probability', 'visibility', 'freezing_level', 'relative_humidity', 'weather_code'],
   horizonHours: 168,
   nominalKm: () => 2.5,
   fetchPoint,
