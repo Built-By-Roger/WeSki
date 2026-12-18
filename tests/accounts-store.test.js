@@ -3,7 +3,7 @@
 // "Sign out of all devices", and one purchase belonging to one account.
 import { describe, it, expect, vi } from 'vitest';
 import { createRequire } from 'node:module';
-import { deviceName, newSignInEmail, sendRenewalReminders, renewalEmail, purchaseFromEvent, PLANS, GRACE_MS, MAX_SESSIONS, REVOKE_TTL_MS, TRIAL_NETWORK_DAYS, TRIAL_GONE_DAYS } from '../worker/accounts.js';
+import { deviceName, newSignInEmail, sendRenewalReminders, renewalEmail, purchaseFromEvent, PLANS, GRACE_MS, MAX_SESSIONS, REVOKE_TTL_MS, TRIAL_GONE_DAYS } from '../worker/accounts.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
@@ -418,22 +418,12 @@ describe('the free day (#227)', () => {
     expect(await a.startTrial(other.session, 'net9')).toEqual({ ok: true });
   });
 
-  it('is once per network for 30 days, and a refused try does not use up the account\'s free day', async () => {
+  it('has no limit per network: people sharing a Wi-Fi each get their own free day', async () => {
     const a = store();
-    const one = await a.openSession('one@example.com', UA.iphone);
-    const two = await a.openSession('two@example.org', UA.iphone);
-    expect(await a.startTrial(one.session, 'netA')).toEqual({ ok: true });
-    expect(await a.startTrial(two.session, 'netA')).toEqual({ error: 'network' });
-    expect((await a.me(two.session)).trialUsed).toBe(false);
-    expect(await a.startTrial(two.session, 'netB')).toEqual({ ok: true });  // from another network it works
-    // the network may start another after 30 days
-    expect(TRIAL_NETWORK_DAYS).toBe(30);
-    const three = await a.openSession('three@example.net', UA.iphone);
-    const real = Date.now;
-    try {
-      Date.now = () => real() + 31 * 864e5;
-      expect(await a.startTrial(three.session, 'netA')).toEqual({ ok: true });
-    } finally { Date.now = real; }
+    for (const e of ['one@example.com', 'two@example.org', 'three@example.net']) {
+      const s = await a.openSession(e, UA.iphone);
+      expect(await a.startTrial(s.session)).toEqual({ ok: true });
+    }
   });
 });
 

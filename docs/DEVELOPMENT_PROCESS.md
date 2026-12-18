@@ -247,8 +247,8 @@ put one in a chat or an issue.
    destination `https://skiwithme-preview.cjmcg10.workers.dev/api/paddle/webhook` with the events listed in
    `docs/PAID_TIER.md`, and copy its secret key. If an older destination there still points at the live site, delete it:
    the live site refuses test purchases and counts them as errors.
-4. `IP_SALT` (optional): any long random text. Without it the limits per network and "one free day per network" are
-   looser than on the live site.
+4. `IP_SALT` (optional): any long random text. Without it the limits per network are looser than on the live site,
+   and the free-day codes kept after an account is deleted use a fixed stand-in key.
 5. `PADDLE_API_KEY` (optional): a sandbox API key, to try moving a Season Pass to Crew and deleting an account that has
    a subscription.
 

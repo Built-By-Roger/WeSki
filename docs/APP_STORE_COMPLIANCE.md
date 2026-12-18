@@ -120,7 +120,7 @@ What changed, and the source each change rests on:
 - **Release (section 17)** now covers only the inherent risks of skiing and says it does not cover our negligence; the earlier
   release of claims "from your use of information in the app" could reach our own negligence, which Connecticut will not enforce.
 - **Subscriptions** checked against the code: plans and lengths (`PLANS`), Day and Week queued behind a running one
-  (`applyPurchase`), free day per account and per network every 30 days, Apple upgrade Season to Crew (immediate, prorated refund
+  (`applyPurchase`), one free day per email address, Apple upgrade Season to Crew (immediate, prorated refund
   by Apple, as long as Crew is the higher level in the "SkiWithMe Pass" subscription group: `docs/PAYMENTS_SETUP.md` step D),
   website upgrade through Paddle, reminder emails only for website passes. One gap fixed: the terms now say the Android app has
   no Season to Crew upgrade (cancel in Google Play, then buy Crew), matching `docs/PAID_TIER.md`.
@@ -312,7 +312,7 @@ without the entitlement (the workflow prints a warning) and only the year-of-bir
 ## Consistency check (done 2026-12-11)
 
 Terms, privacy policy, refund policy, EULA text, in-app text, store answers and privacy manifest were compared with the code:
-device limit 2 (`MAX_SESSIONS`), 180-day sign-out, one free day per account and per network in 30 days, plans and seats
+device limit 2 (`MAX_SESSIONS`), 180-day sign-out, one free day per email address, plans and seats
 (`PLANS`), renewal reminders only for website passes, Paddle never in the apps, Restore purchases and Manage subscription,
 deletion scope (`deleteAccount`), group sharing on create/join with pause and leave, 12-hour group retention, member number,
 meeting point with setter's name, report place and time, local-only ski days and searches, third-party hosts and logs.
