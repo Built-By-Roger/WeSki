@@ -1,7 +1,7 @@
 // Durable Objects for accounts (one instance, SQLite) and for each resort's map evidence (one per resort).
 import { DurableObject } from 'cloudflare:workers';
 import {
-  sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, TRIAL_PER_NETWORK, TRIAL_NETWORK_DAYS, GRACE_MS, REMINDER_DAYS, trialEmail, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
+  sha256, randomToken, entitlement, PLANS, ONE_OFF, TRIAL_HOURS, TRIAL_PER_NETWORK, TRIAL_NETWORK_DAYS, TRIAL_GONE_DAYS, hmacHex, GRACE_MS, REMINDER_DAYS, trialEmail, MAX_SESSIONS, LOGIN_TTL_MS, SESSION_TTL_MS, REVOKE_TTL_MS, normEmail, deviceName,
 } from './accounts.js';
 import { addSummary, publicTotals, publicLiftWaits, cellBand, MAX_NET_CELLS_PER_DAY, publicReport, publicProblem, buildOf, K_ANON } from './evidence.js';
 import { liveNow, LIVE_WINDOW_S, LIVE_KEEP_S } from '../src/waits.js';
@@ -75,6 +75,7 @@ export class Accounts extends DurableObject {
       CREATE TABLE IF NOT EXISTS google_unconfirmed (token TEXT PRIMARY KEY, plan TEXT, until INTEGER);
       CREATE TABLE IF NOT EXISTS made_groups (code TEXT PRIMARY KEY, account TEXT, at INTEGER);
       CREATE TABLE IF NOT EXISTS settings (account TEXT PRIMARY KEY, at INTEGER, v TEXT);
+      CREATE TABLE IF NOT EXISTS trial_gone (code TEXT PRIMARY KEY, at INTEGER);
     `);
     // each account's App Store token (a UUID the iPhone app attaches to purchases, so Apple's messages name the account)
     if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === 'apple_token')) this.sql.exec('ALTER TABLE accounts ADD COLUMN apple_token TEXT');
@@ -372,10 +373,16 @@ export class Accounts extends DurableObject {
     if (acc.trial_used) return { error: 'used' };
     const key = trialEmail(acc.email);
     if (this.one('SELECT id FROM accounts WHERE trial_key = ? AND trial_used = 1', key)) return { error: 'used' };
+    this.sql.exec('DELETE FROM trial_gone WHERE at < ?', Date.now() - TRIAL_GONE_DAYS * 864e5);
+    if (this.one('SELECT code FROM trial_gone WHERE code = ?', await this.trialCode(key))) return { error: 'used' };
     if (!this.allow('trialnet:' + netKey, TRIAL_PER_NETWORK, TRIAL_NETWORK_DAYS * 864e5)) return { error: 'network' };
     this.sql.exec('UPDATE accounts SET trial_used = 1, trial_until = ?, trial_key = ? WHERE id = ?', Date.now() + TRIAL_HOURS * 3600e3, key, id);
     return { ok: true };
   }
+
+  /** The one-way code kept for a deleted account's free day (#599): HMAC-SHA256 of its trialEmail with the Worker
+   *  secret IP_SALT, so the stored code cannot be turned back into the address without the secret. */
+  trialCode(key) { return hmacHex(this.env?.IP_SALT || 'no-salt', 'free-day:' + key); }
 
   /** A verified payment event (each applied once). A purchase belongs to the account it was first recorded for:
    *  a later event naming another account for the same purchase is ignored, so one purchase never unlocks two.
@@ -587,12 +594,18 @@ export class Accounts extends DurableObject {
       .map((r) => r.sub);
   }
 
-  /** Delete the account and everything stored about it (purchase records are kept by Paddle, the seller). Its website
+  /** Delete the account and everything stored about it (purchase records are kept by Paddle, the seller), except, when
+   *  its free day was used, a one-way code of the address and the day (trial_gone, #599). Its website
    *  subscriptions are cancelled first (worker/index.js); later Paddle messages for it are ignored (applyPurchase). */
   async deleteAccount(session) {
     const id = await this.accountFor(session);
     if (!id) return false;
-    const acc = this.one('SELECT email FROM accounts WHERE id = ?', id);
+    const acc = this.one('SELECT email, trial_used, trial_key FROM accounts WHERE id = ?', id);
+    // only a used free day leaves a trace: a one-way code of the address and the day, deleted after TRIAL_GONE_DAYS
+    if (acc.trial_used) {
+      const day = Date.parse(new Date().toISOString().slice(0, 10));
+      this.sql.exec('INSERT OR REPLACE INTO trial_gone VALUES (?, ?)', await this.trialCode(acc.trial_key || trialEmail(acc.email)), day);
+    }
     for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM made_groups WHERE account = ?', 'DELETE FROM settings WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
     this.sql.exec('DELETE FROM crew WHERE email = ?', acc.email);
     this.sql.exec('DELETE FROM logins WHERE email = ?', acc.email);

@@ -80,7 +80,8 @@ language, units, display and route choices, data-sharing switches) carry no loca
   and hello@ is read daily during the season.
 - **Rights.**
   - Access, correction, deletion and appeal by email to hello@builtbyroger.app, answered within 30 days (appeals 60).
-  - Account deletion in the app.
+  - Account deletion in the app. It removes everything about the account except, when the free day was used, a one-way
+    code of the email address and the date (no location), kept 2 years only to refuse a second free day (#599).
   - The privacy policy lists every item above.
 
 ## Minors (Connecticut 42-529a, 42-529b)

@@ -27,6 +27,10 @@ export const TRIAL_HOURS = 24;               // one free day per account
 // half of an IPv6 address) in TRIAL_NETWORK_DAYS, so new email addresses do not give endless free days.
 export const TRIAL_PER_NETWORK = 1;
 export const TRIAL_NETWORK_DAYS = 30;
+// ...and per address after the account is deleted (#599): deleting an account that used its free day keeps a one-way
+// keyed code of its address (never the address) for TRIAL_GONE_DAYS, so signing up again does not give another.
+// Two years covers the season it was used in and the next one.
+export const TRIAL_GONE_DAYS = 730;
 export const MAX_SESSIONS = 2;               // signed-in devices per account; signing in on another signs out the one used longest ago
 export const REVOKE_TTL_MS = 7 * 24 * 3600 * 1000; // the "sign out everywhere" link in a new-sign-in email works for 7 days, once
 export const LOGIN_TTL_MS = 15 * 60 * 1000;  // a sign-in link works for 15 minutes, once
