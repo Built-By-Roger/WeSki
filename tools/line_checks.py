@@ -321,6 +321,27 @@ def _meets(name, p, lifts, byname):
     return False
 
 
+LEVEL = {0: "green", 1: "blue", 2: "black", 3: "double black"}
+
+
+def split_rest(tb, ta, A):
+    """When the new line of a run is only part of its old line and the rest of the old line is still drawn by other
+    shown runs (a split where a run changes name): [(name, level)] of those runs. Else None."""
+    old, new = xy(tb["pts"]), xy(ta["pts"])
+    if max(dist_to_line(s, old) for s in resample(ta["pts"])) >= MOVED_MIN:
+        return None
+    others = [t for t in A["trails"] if t is not ta and not t.get("hide") and len(t["pts"]) >= 4]
+    rest = {}
+    for s in resample(tb["pts"]):
+        if dist_to_line(s, new) < MOVED_MIN:
+            continue
+        o = min(others, key=lambda t: dist_to_line(s, xy(t["pts"])), default=None)
+        if o is None or dist_to_line(s, xy(o["pts"])) >= MOVED_MIN:
+            return None
+        rest[o.get("name") or f"#{o.get('osm')}"] = o.get("d")
+    return sorted(rest.items()) or None
+
+
 def moves(B, A, cfg, elev, cut=None):
     """Review every run whose line moved. cut: {osm or name: {cut_before, cut_after, photo}} from align_trails --review."""
     cut = cut or {}
@@ -332,6 +353,17 @@ def moves(B, A, cfg, elev, cut=None):
         r = {"run": ta.get("name") or f"#{ta.get('osm')}", "osm": ta.get("osm"), "moved_mean": round(mean, 1), "moved_max": round(mx, 1),
              "reasons": [], "keep": True}
         why = r["reasons"]
+        rest = split_rest(tb, ta, A)
+        if rest is not None:
+            # not moved: the run now ends (or starts) part way along its old line, and the rest of that line is still
+            # drawn, under another name (config split_ways). Nothing moved and every join is still there.
+            r["split"] = rest
+            why.append("split, not moved: the line is where it was; its other part is now drawn as "
+                       + ", ".join(f"{n} ({LEVEL.get(d, d)})" for n, d in rest)
+                       + (f" (was {LEVEL.get(tb.get('d'), tb.get('d'))}: the resort's trail map must show it)"
+                          if any(d is not None and tb.get("d") is not None and d < tb["d"] for _, d in rest) else ""))
+            rows.append(r)
+            continue
         if is_tree_run(ta, cfg):
             name = ta.get("name")
             if name in oa and ob.get(name, {}).get("status") == "wrong" and oa[name]["status"] == "ok":

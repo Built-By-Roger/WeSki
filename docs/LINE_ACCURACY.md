@@ -86,7 +86,11 @@ live one) and puts the results on the score card; a failed height gate also stop
    old line, the check of `check_downhill.mjs`); the same joins (the other runs and lifts touching each end within 12 m);
    and the fall-line score (how well the line follows the slope: cosine between travel and downslope direction on
    stretches over 3 degrees) falls by no more than 0.10. Two signals must agree: the visible cut and the fall line.
-   A run with no photo has no score, so its move has no evidence and is sent back for a person. Measured limits: a run on a
+   A run with no photo has no score, so its move has no evidence and is sent back for a person. A **split** is not a
+   move: when the new line is only part of the old one and the rest of the old line is still drawn by other runs
+   (`split_ways`, where a run changes name part way down), it is kept and the card names the runs that now carry
+   the rest, with a note when that part is now rated easier (the resort's trail map must show it). A run cut short
+   with nothing left on the rest of its old line is still checked as a move. Measured limits: a run on a
    wide slope scores on the slope, not its own strip, and a smoothed line found from the photo can score lower than a
    good OpenStreetMap line (Stowe's Townhouse: 0.94 to 0.69), so a lower score means "look", not "the photo is right".
 4. **Tree runs (glades, narrow, overhung; no visible cut): never moved on photo evidence.** A run counts as a tree run
