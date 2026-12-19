@@ -32,8 +32,8 @@ const ORIGIN = process.env.SHOTS_ORIGIN || 'http://localhost:5311';
 const LIVE = process.env.SHOTS_LIVE || 'https://skiwithme.cjmcg10.workers.dev';   // the live app (on the cloud environment's allowed hosts)
 export const FPS = 30, W = 540, H = 960, SCALE = 2;                              // 1080 x 1920
 /** Seconds: the flyover, then the end card. A story reveal is shorter. */
-export const LENGTHS = { weather: [11, 4], guess: [12, 4], reveal: [7, 4], flyover: [6.5, 4] };
-const FADE = 22;          // frames before the flyover's end: its words fade out, then the end card comes in, whole from the flyover's end
+export const LENGTHS = { weather: [14.4, 4], guess: [12, 4], reveal: [7, 4], flyover: [6.5, 4] };
+const FADE = 40;          // frames before the flyover's end: its words fade out (20 frames), then the end card comes in softly over 1 s, whole at the flyover's end
 
 import { loadForecast, bandOf } from '../../src/forecast/data.js';
 
@@ -387,13 +387,13 @@ async function recordJob(browser, job, dir, stills) {
   const now = await page.evaluate(() => Date.now());
   await page.clock.pauseAt(now + 1000);
   rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
-  const pick = stills ? (job.kind === 'flyover' ? [0, 15, Math.round(fly / 2), fly - 12, fly - 1, total - 1] : job.kind === 'weather' ? [0, 15, 120, 200, 210, 270, fly - 1, total - 1] : [0, 40, Math.round(fly / 2), fly - 1, total - 1]) : null;
+  const pick = stills ? (job.kind === 'flyover' ? [0, 15, Math.round(fly / 2), fly - 12, fly - 1, total - 1] : job.kind === 'weather' ? [0, 15, 120, 200, 210, 300, fly - 41, fly - 15, fly - 1, total - 1] : [0, 40, Math.round(fly / 2), fly - 1, total - 1]) : null;
   const started = Date.now();
   for (let f = 0; f < total; f++) {
     // over the flyover's last frames its words fade out, then the end card fades in; the camera keeps drifting behind it
     // the short flyover holds its words almost to the cut: a quick 0.3 s change to the card
     // the flyover cuts straight to its solid card; the others fade their words out and the card in
-    const cut = job.kind === 'flyover', out = cut ? (f >= fly ? 1 : 0) : ease((f - (fly - FADE)) / 8), end = cut ? (f >= fly ? 1 : 0) : ease((f - (fly - 16)) / 10);
+    const cut = job.kind === 'flyover', out = cut ? (f >= fly ? 1 : 0) : ease((f - (fly - FADE)) / 20), end = cut ? (f >= fly ? 1 : 0) : ease(ease((f - (fly - 30)) / 30));
     await page.evaluate(([k, f, out, end, endF]) => {
       window.__mkCam(k);
       for (const el of document.querySelectorAll('#mk [data-in]')) {
@@ -403,8 +403,8 @@ async function recordJob(browser, job, dir, stills) {
       }
       const E = document.getElementById('mk-end'); E.style.opacity = String(end);
       window.__endAnim(document, endF + 4); window.__wxAnim(document, f, out);
-      document.querySelector('#map canvas').style.filter = end > 0 && end < 1 ? `blur(${(end * 14).toFixed(2)}px) saturate(${1 - 0.3 * end})` : '';
-    }, [cut ? Math.min(1, f / (fly - 1)) : f / (total - 1), f, out, end, cut ? f - fly - 4 : f - (fly - 12)]);
+      document.querySelector('#map canvas').style.filter = end > 0 && end < 1 ? `blur(${(end * 10).toFixed(2)}px) saturate(${1 - 0.3 * end})` : '';
+    }, [cut ? Math.min(1, f / (fly - 1)) : f / (total - 1), f, out, end, cut ? f - fly - 4 : f - (fly - 8)]);
     await page.clock.runFor(1000 / FPS);
     if (pick && !pick.includes(f)) continue;
     await page.screenshot({ path: path.join(dir, `${String(f).padStart(4, '0')}.${stills ? 'png' : 'jpg'}`), type: stills ? 'png' : 'jpeg', ...(stills ? {} : { quality: 95 }) });
@@ -498,8 +498,20 @@ export function camSetup({ kind, seed }) {
     const w = Math.sign(ux * nz - uz * nx) || 1;                                             // which way a turn moves the camera along the mountain
     P = { cx, cz, ux, uz, nx, nz, a, e, mid: (q(ts, 0.1) + q(ts, 0.9)) / 2, azN: Math.atan2(nx, nz), turn: Math.sign(a - e) * w };
     dist = Math.max(0.5 * L, 1.1 * D) / 2 / Math.tan(hf);
-    P.at = (g) => { const sv = P.a + (P.e - P.a) * g; T.set(P.cx + P.ux * sv + P.nx * P.mid, 0, P.cz + P.uz * sv + P.nz * P.mid); T.y = m.groundY(T.x, T.z); };
-    P.go = (g) => { P.at(g); place(P.azN + 0.38 * (1 - 2 * g) * P.turn, ((26 - 6 * g) * Math.PI) / 180, dist * (1 - 0.06 * g), 0); };
+    P.hy = q(keep.map((v) => v.y), 0.5);
+    P.at = (g) => { const sv = P.a + (P.e - P.a) * (0.15 + 0.7 * g); T.set(P.cx + P.ux * sv + P.nx * P.mid, P.hy, P.cz + P.uz * sv + P.nz * P.mid); };
+    P.go = (g) => {
+      P.at(g);
+      const az = P.azN + 0.5 * (1 - 2 * g) * P.turn, pitch = ((40 - 4 * g) * Math.PI) / 180, r = dist * (1 - 0.05 * g);
+      cam.position.set(T.x + Math.sin(az) * Math.cos(pitch) * r, T.y + Math.sin(pitch) * r, T.z + Math.cos(az) * Math.cos(pitch) * r);
+      cam.lookAt(T); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+      // the app keeps its orbit target on the ground (a fifth of the way each drawing): put it on the ground along the
+      // same line of sight, so the view is exactly this smooth one and the pull has nothing to do
+      const dx = T.x - cam.position.x, dy = T.y - cam.position.y, dz = T.z - cam.position.z;
+      let lo = 0, hi = 3;
+      for (let i = 0; i < 40; i++) { const s = (lo + hi) / 2, x = cam.position.x + dx * s, z = cam.position.z + dz * s; if (cam.position.y + dy * s > m.groundY(x, z)) lo = s; else hi = s; }
+      c.target.set(cam.position.x + dx * lo, cam.position.y + dy * lo, cam.position.z + dz * lo); c.target.y = m.groundY(c.target.x, c.target.z);
+    };
     // the runs at the middle of the band below the title
     cam.clearViewOffset(); cam.updateProjectionMatrix(); P.go(0.5);
     const pt = T.clone().project(cam);

@@ -10,7 +10,7 @@ take as they are.
 
 | Video | Length | What it shows |
 | --- | --- | --- |
-| `weather-<id>-<date>.mp4` | 15 s | A flyover of the mountain moving the whole time behind two see-through panels, under its name and the date. Panel 1, "Today" (or "Tomorrow"), 6.5 s: summit and base temperature, summit wind, new snow in the last 3 days, snow in the next 3 days. A swipe to panel 2, "Next 5 days", 4.5 s: each day's summit high and low, snow, and the app's own ski-day score chip in the Forecast tab colours, the best day highlighted, and "Full 7-day forecast with a SkiWithMe Pass" underneath. Then the end card (4 s). |
+| `weather-<id>-<date>.mp4` | 18.4 s | A flyover of the mountain moving the whole time behind two see-through panels, under its name and the date. Panel 1, "Today" (or "Tomorrow"), 6 s: summit and base temperature, summit wind, new snow in the last 3 days, snow in the next 3 days. A swipe to panel 2, "Next 5 days", also 6 s (owner, 2026-12-19: both panels the same time): each day's summit high and low, snow, and the app's own ski-day score chip in the Forecast tab colours, the best day highlighted, and "Full 7-day forecast with a SkiWithMe Pass" underneath. Then a soft 1 s fade into the end card (4 s). |
 | `guess-<id>.mp4` | 16 s | A flyover with no name anywhere: "Guess the mountain", "Is it… A / B", "Comment your answer below. The reveal is on our story." (12 s). Then the end card (4 s). The order of A and B is random unless `:a` or `:b` is given. |
 | `guess-<id>-story.mp4` | 11 s | The story reveal: "The answer" and the mountain's name over a flyover from the other side, held 7 s, then the end card (4 s). |
 | `flyover-<id>.mp4` | 10.5 s | Cut like the owner's Killington reference video: "Every run. Every lift. In 3D.", the name and the state at the top, a Runs / Lifts / Vertical card at the bottom, over a 6.5 s flight that starts low at one end of the mountain and pans along its length to the other end (so a mountain with two peaks, like Sugarbush, shows both and not the empty middle). Then a hard cut to the solid end card (4 s). `--flyover <ids>`. |
@@ -29,8 +29,8 @@ take as they are.
 
 The end card: the logo pops in, then the name, the slogan, "Download free on" and, a moment later, the badges side by
 side at the same height (`design/store/badges/`, unaltered; Google's clear space trimmed as in `add_store_badges.py`).
-After a flyover it is solid navy with a mountain range along the bottom; after the other videos it fades in over the
-blurred picture. `feature.mjs` still has the older 3 s card. Its small print names the trademarks and says SkiWithMe is
+After a flyover it is solid navy with a mountain range along the bottom, after a hard cut; after the other videos the
+words fade out and the card fades in softly over 1 s over the blurred picture. `feature.mjs` still has the older 3 s card. Its small print names the trademarks and says SkiWithMe is
 not affiliated with the resorts shown.
 
 `captions.txt` in the same folder has a caption to paste with each video, and the answer of each guess.
@@ -110,8 +110,11 @@ only (no app change). Found while making the first samples (2026-12-19):
   direction (which faces the runs), far enough that every run fits between the title and the card at every point of a
   26° arc, with a slow, steady glide and a slight push-in.
 - The camera, for flyovers and the weather background: it finds the mountain's long axis from where its runs and lifts
-  are (a principal-axis fit), then flies along it from one end (16% along) to the other (84%), facing the runs, turning
-  slightly and dropping from 26° to 20° as it goes.
+  are (a principal-axis fit). It looks at a point that glides along that axis at one fixed height (the runs' middle
+  height), never following the ground, and swings round it on a smooth arc from one end of the mountain to the other,
+  looking down at 40° to 36°. The app keeps its orbit target on the ground, so the tool puts that target where the line of
+  sight meets the ground: the view is exactly the smooth one and nothing bumps (owner, 2026-12-19: it was too flat and
+  bumpy when the target followed the terrain).
 - Encoded with x264 `-preset slow -crf 15` (about 15 Mb/s): TikTok and Instagram compress again, and a clean source
   keeps their copy sharp.
 
