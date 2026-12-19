@@ -18,11 +18,21 @@ export function count(key, n = 1) {
   pending += n;
 }
 
+/** Different marketing sources (worker/links.js) waiting in memory at most; taps for more count as `get:other`. */
+export const MAX_LINK_KEYS = 40;
+
+/** One tap on a marketing link: the counter `get:<source>`. */
+export function countLink(source) {
+  const key = `get:${source}`;
+  if (!counts.has(key) && [...counts.keys()].filter((k) => k.startsWith('get:')).length >= MAX_LINK_KEYS) return count('get:other');
+  count(key);
+}
+
 /** Which counter an incoming request belongs to (null: not counted). */
 export function routeKey(path, method) {
   if (/^\/data\/[a-z0-9-]+\/graph\.json$/.test(path)) return 'req:graph';
   if (path.startsWith('/data/')) return 'req:map';
-  if (path.startsWith('/api/admin/')) return null;
+  if (path.startsWith('/api/admin/') || path.startsWith('/get/')) return null;
   if (path === '/api/weather') return 'req:weather';
   if (path.startsWith('/api/resort-status/')) return 'req:status';
   if (path === '/api/groups' && method === 'POST') return 'req:group-create';

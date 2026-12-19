@@ -21,6 +21,7 @@ import { statusResponse } from './resort-status.js';
 import { feedbackResponse, archiveExportResponse, networkOf } from './calibration.js';
 import { elevationResponse } from './elevation.js';
 import { count, flush, routeKey, usageResponse, mailResponse, reportError } from './usage.js';
+import { linkResponse } from './links.js';
 // DIGEST_CRON lives in digest.js: a Worker module's named exports must be functions, classes or handlers, and
 // local workerd (wrangler dev) refuses to start on an exported string.
 import { runDigest, DIGEST_INDEX, DIGEST_CRON, SITE, isKnownResort } from './digest.js';
@@ -505,6 +506,12 @@ export default {
     // a rough count for the usage alerts (docs/USAGE_ALERTS.md); written out at most once a minute
     count(routeKey(url.pathname, request.method));
     flush(env, ctx);
+    // marketing source links (docs/MARKETING_LINKS.md): a tap counted per source and day, then on to the right store
+    if (url.pathname.startsWith('/get/')) {
+      const res = linkResponse(request, url, env);
+      flush(env, ctx);
+      return res;
+    }
     // directions data is part of the paid tier: served only with a pass when the paywall is on
     const graph = url.pathname.match(/^\/data\/([a-z0-9-]{2,40})\/graph\.json$/);
     // Members of a group get it too, for meeting points and friends, while the group's creator has a pass.

@@ -136,8 +136,27 @@ export const SELF_NAMES = {
 };
 
 /**
+ * Taps on the marketing links (`get:<source>`, worker/links.js, docs/MARKETING_LINKS.md) over the last 7 full days:
+ * [[source, yesterday, 7 days]], most taps first.
+ */
+export function linkTaps(days, today) {
+  const y = addDays(today, -1), from = addDays(today, -7), out = new Map();
+  for (const [date, c] of Object.entries(days || {})) {
+    if (date < from || date > y) continue;
+    for (const [k, n] of Object.entries(c)) {
+      if (!k.startsWith('get:')) continue;
+      const row = out.get(k.slice(4)) || [k.slice(4), 0, 0];
+      if (date === y) row[1] += n;
+      row[2] += n;
+      out.set(row[0], row);
+    }
+  }
+  return [...out.values()].sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0]));
+}
+
+/**
  * The Worker's own daily counts from GET <app>/api/admin/usage (needs the USAGE_SECRET the owner set). Returns
- * {series: {resend_day, resend_month}, selfCount: [[name, n]] for yesterday, failures: [[counter, n]]} or {error}.
+ * {series: {resend_day, resend_month}, selfCount: [[name, n]] for yesterday, failures: [[counter, n]], links} or {error}.
  * failures: yesterday's `err:*` counts, and `no:digest` when the daily map-report job finished on an earlier day but
  * not yesterday (its last run is then over 36 hours before the 07:17 check).
  */
@@ -154,7 +173,7 @@ export async function fromWorker({ today, app, secret, fetchFn = fetch }) {
     // only days before yesterday show the job used to finish: today's run (or the first day the count existed) proves nothing about yesterday
     const before = addDays(today, -1);
     if (!y['ok:digest'] && !y['err:digest'] && Object.entries(days).some(([d, c]) => d < before && c['ok:digest'])) failures.push(['no:digest', 1]);
-    return { series: { resend_day: resend, resend_month: resend }, selfCount, failures };
+    return { series: { resend_day: resend, resend_month: resend }, selfCount, failures, links: linkTaps(days, today) };
   } catch (e) {
     return { error: `the Worker's count could not be read: ${e.message}` };
   }

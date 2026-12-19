@@ -14,8 +14,8 @@
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     // "/data/*": map files of resorts kept in R2 (public/data/r2.json) are served by the Worker from MAPS;
-    // the rest pass straight through to the static files
-    "run_worker_first": ["/api/*", "/data/*"]
+    // "/get/*": the marketing source links (docs/MARKETING_LINKS.md); the rest pass straight through to the static files
+    "run_worker_first": ["/api/*", "/data/*", "/get/*"]
   },
   // Resort map files (docs/ADDING_MOUNTAINS.md, "Map storage"). Free allowance: 10 GB, 1M writes, 10M reads a month.
   "r2_buckets": [{ "binding": "MAPS", "bucket_name": "skiwithme-maps" }],
@@ -38,7 +38,10 @@
   // See docs/PAID_TIER.md.
   // APPLE_ALLOW_SANDBOX "on" gives App Store test purchases (TestFlight, App Review) their full length; "off" (normal)
   // gives them one hour, so a free test purchase is never a real pass (#225, "Apple in-app purchases" in docs/PAID_TIER.md).
+  // APPLE_PROVIDER_TOKEN: the "pt" number of Apple's campaign links for /get/<source> (not a secret: it is in every
+  // campaign link). Empty until the owner reads it in App Store Connect (docs/MARKETING_LINKS.md).
   "vars": {
+    "APPLE_PROVIDER_TOKEN": "",
     "APPLE_ALLOW_SANDBOX": "off",
     "PAYWALL": "on",
     "MAIL_FROM": "SkiWithMe <signin@builtbyroger.app>",
