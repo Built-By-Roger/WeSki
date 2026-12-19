@@ -17,7 +17,7 @@ independent of those checks. It records whether the published map has a resort r
 | Park City | 2026-12-15, tests pass | map unchanged; mountain card brought up to date |
 | Palisades Tahoe | 2026-12-15, tests pass; map not yet live | 20 lift-building and staff-only places dropped; no run changed (35 feed-only runs stay untraced, aerial check still to do) |
 | Mammoth Mountain | 2026-12-15, tests pass; live (checked 2026-12-19) | Hemlock Bowl no longer climbs; one lift building dropped as a place (aerial check done 2026-12-19, nothing moved) |
-| Heavenly | 2026-12-15, tests pass; map not yet live | two lift-house places dropped; Sky Chute (traced) climb noted (aerial check still to do) |
+| Heavenly | 2026-12-15, tests pass; live (checked 2026-12-19); aerial check 2026-12-19, tests pass, on the preview, not yet live | two lift-house places dropped; Sky Chute (traced) climb noted; Poma Trail moved onto its cut (aerial photo) |
 | Killington | 2026-12-15, tests pass; live (checked 2026-12-19) | one maintenance building dropped as a place; map otherwise unchanged (aerial check done 2026-12-19, nothing moved) |
 | Steamboat | 2026-12-15, tests pass; map not yet live | numbered townhome buildings dropped as places; map otherwise unchanged (aerial check still to do) |
 | Winter Park | 2026-12-15, tests pass; map not yet live | Cirque Sled explained, Admin Building dropped; some lines re-drawn from OpenStreetMap (aerial check still to do) |

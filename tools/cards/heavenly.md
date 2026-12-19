@@ -1,6 +1,6 @@
 # Heavenly (heavenly)
 
-Built 2026-12-15 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-19 by tools/pipeline.py. Terrain: reused from the work folder.
 
 **167 runs (132 named, 96.8 km), 24 lifts. 1 things to look at.**
 
@@ -15,6 +15,8 @@ Built 2026-12-15 by tools/pipeline.py. Terrain: reused from the work folder.
 - pass: ratings checked against the resort's own list  
   116 on the list, 184 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 25 of 25 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
+- pass: 1 runs have a moved line against the live map; 0 must go back
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 167 of 167 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
