@@ -1,0 +1,4 @@
+{
+  "about": "Mountains the Marketing videos workflow makes a weather video of every morning (docs/MARKETING_VIDEOS.md). Ids as in public/data/index.json.",
+  "weather": ["stowe", "killington", "sugarbush", "okemo", "catamount"]
+}

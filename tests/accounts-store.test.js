@@ -481,6 +481,60 @@ describe('the free day after the account is deleted (#599)', () => {
   });
 });
 
+describe('the free day after the account is deleted (#599)', () => {
+  const salted = () => new Accounts({ storage: { sql: fakeSql() } }, { IP_SALT: 'test-salt' });
+
+  it('is not given again to the same address, however it is written, and only a one-way code is kept', async () => {
+    const a = salted();
+    const s = await a.openSession('joe@gmail.com', UA.iphone);
+    expect(await a.startTrial(s.session, 'net1')).toEqual({ ok: true });
+    expect(await a.deleteAccount(s.session)).toBe(true);
+    expect(a.rows('SELECT * FROM accounts')).toEqual([]);
+    const kept = a.rows('SELECT * FROM trial_gone');
+    expect(kept).toHaveLength(1);
+    expect(kept[0].code).toMatch(/^[0-9a-f]{64}$/);
+    expect(JSON.stringify(kept)).not.toMatch(/joe|gmail/);
+    expect(kept[0].at % 864e5).toBe(0);                      // the day only
+    for (const [i, e] of ['joe@gmail.com', 'J.oe+ski@googlemail.com'].entries()) {
+      const again = await a.openSession(e, UA.iphone);
+      expect(await a.startTrial(again.session, 'fresh' + i)).toEqual({ error: 'used' });
+      expect((await a.me(again.session)).trialUsed).toBe(false);
+    }
+    // someone else is not affected
+    const ann = await a.openSession('ann@gmail.com', UA.iphone);
+    expect(await a.startTrial(ann.session, 'net9')).toEqual({ ok: true });
+  });
+
+  it('an account that never used its free day leaves nothing behind', async () => {
+    const a = salted();
+    const s = await a.openSession('ski@example.com', UA.iphone);
+    await a.deleteAccount(s.session);
+    expect(a.rows('SELECT * FROM trial_gone')).toEqual([]);
+    const again = await a.openSession('ski@example.com', UA.iphone);
+    expect(await a.startTrial(again.session, 'net1')).toEqual({ ok: true });
+  });
+
+  it('the code depends on the server secret, and is deleted after two years', async () => {
+    const a = salted();
+    const s = await a.openSession('ski@example.com', UA.iphone);
+    await a.startTrial(s.session, 'net1');
+    await a.deleteAccount(s.session);
+    const other = new Accounts({ storage: { sql: fakeSql() } }, { IP_SALT: 'another' });
+    expect(await other.trialCode('ski@example.com')).not.toBe(a.rows('SELECT code FROM trial_gone')[0].code);
+    expect(TRIAL_GONE_DAYS).toBe(730);
+    const real = Date.now;
+    try {
+      Date.now = () => real() + (TRIAL_GONE_DAYS - 2) * 864e5;
+      const soon = await a.openSession('ski@example.com', UA.iphone);
+      expect(await a.startTrial(soon.session, 'soon')).toEqual({ error: 'used' });
+      Date.now = () => real() + (TRIAL_GONE_DAYS + 2) * 864e5;
+      const again = await a.openSession('ski@example.com', UA.mac);
+      expect(await a.startTrial(again.session, 'later')).toEqual({ ok: true });
+      expect(a.rows('SELECT * FROM trial_gone')).toEqual([]);
+    } finally { Date.now = real; }
+  });
+});
+
 describe("store reviewers' sign-in (#265)", () => {
   const withEnv = (env) => new Accounts({ storage: { sql: fakeSql() } }, env);
   it('a low draw still makes a 6-digit code, with its leading zeros, and that code signs in', async () => {

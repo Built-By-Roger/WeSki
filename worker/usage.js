@@ -10,7 +10,7 @@ export const FLUSH_MS = 60e3;
 export const FLUSH_N = 500;
 const ADMIN_HEADER = 'x-admin-key';
 const counts = new Map();
-let pending = 0, last = Date.now();
+let pending = 0, linkKeys = 0, last = Date.now();
 
 export function count(key, n = 1) {
   if (!key) return;
@@ -18,11 +18,25 @@ export function count(key, n = 1) {
   pending += n;
 }
 
+/** Different marketing sources (worker/links.js) waiting in memory at most; taps for more count as `get:other`. */
+export const MAX_LINK_KEYS = 40;
+
+/** One tap on a marketing link: the counter `get:<source>`. */
+export function countLink(source, n = 1) {
+  const key = `get:${source}`;
+  if (key === 'get:other') return count('get:other', n);
+  if (!counts.has(key)) {
+    if (linkKeys >= MAX_LINK_KEYS) return count('get:other', n);
+    linkKeys++;
+  }
+  count(key, n);
+}
+
 /** Which counter an incoming request belongs to (null: not counted). */
 export function routeKey(path, method) {
   if (/^\/data\/[a-z0-9-]+\/graph\.json$/.test(path)) return 'req:graph';
   if (path.startsWith('/data/')) return 'req:map';
-  if (path.startsWith('/api/admin/')) return null;
+  if (path.startsWith('/api/admin/') || path.startsWith('/get/')) return null;
   if (path === '/api/weather') return 'req:weather';
   if (path.startsWith('/api/resort-status/')) return 'req:status';
   if (path === '/api/groups' && method === 'POST') return 'req:group-create';
@@ -38,10 +52,16 @@ export function flush(env, ctx, { now = Date.now(), force = false } = {}) {
   const batch = Object.fromEntries(counts);
   counts.clear();
   pending = 0;
+  linkKeys = 0;
   last = now;
   const day = new Date(now).toISOString().slice(0, 10);
   // a save that worked but whose reply was lost is put back and counted twice: an over-count beats a lost count
-  const p = env.ACCOUNTS.get(env.ACCOUNTS.idFromName('main')).addUsage(day, batch).catch(() => { for (const [key, n] of Object.entries(batch)) count(key, n); });
+  const p = env.ACCOUNTS.get(env.ACCOUNTS.idFromName('main')).addUsage(day, batch).catch(() => {
+    for (const [key, n] of Object.entries(batch)) {
+      if (key.startsWith('get:')) countLink(key.slice(4), n);
+      else count(key, n);
+    }
+  });
   ctx?.waitUntil?.(p);
   return batch;
 }
