@@ -100,6 +100,8 @@ async function person(name, at) {
   return page;
 }
 const tab = (page, name) => page.locator(`[data-act="tab"][data-tab="${name}"]:not(.pill)`).click();
+/** The Group panel open, whether or not it already was (tapping its tab again closes it). */
+const groupOpen = async (page) => { if (!(await page.locator('#sheet:not(.hidden) #f-family, #sheet:not(.hidden) [data-act="leave-group"], #sheet:not(.hidden) #f-code').count())) await tab(page, 'group'); };
 const inSheet = (page, text) => until(page, `the panel to show "${text}"`, (text) => globalThis.document.querySelector('#sheet:not(.hidden)')?.innerText.includes(text), text);
 const closeSheet = (page) => page.locator('#sheet [data-act="close-sheet"]').click();
 async function expectUpsell(page, title) {
@@ -211,12 +213,20 @@ try {
   await anna.locator('#sheet [data-act="create-group"]').click();
   const code = (await anna.locator('#sheet .bigcode').innerText({ timeout: 15000 })).trim();
   if (!/^[A-Z0-9]{6}$/.test(code)) throw new Error(`the group code reads "${code}"`);
+  // "Invite your crew" (#606): right after creating, the screen says the group is ready; the button shares or copies
+  await anna.locator('#sheet', { hasText: 'Your group is ready.' }).waitFor({ timeout: 5000 });
+  await anna.locator('#sheet [data-act="share-code"]').click();
+  await until(anna, 'the invite to be copied or its code shown', () => /Invite copied\.|Code: [A-Z0-9]{6}/.test(globalThis.document.body.textContent));
+  if (await anna.locator('#toast', { hasText: 'Invite copied.' }).count()) {
+    await until(anna, 'the ready prompt to clear after copying', () => !/Your group is ready\./.test(globalThis.document.querySelector('#sheet')?.textContent || ''));
+  }
 
   step = 'two people in one group';
   const ben = await person('Ben', BEN); // never signs in: joining is free
   await tab(ben, 'group');
   await ben.locator('#f-name').fill('Ben');
   await join(ben, code);
+  if (/Your group is ready\./.test(await ben.locator('#sheet').innerText())) throw new Error('joiner saw the creator ready prompt');
   await sees(anna, 'Anna', 'Ben', BEN);
   await sees(ben, 'Ben', 'Anna', ANNA);
   places.Ben = BEN_LATER;
@@ -231,12 +241,48 @@ try {
   await ben.locator('#sheet [data-act="leave-group"]').click();
   await until(anna, "Ben to go from Anna's group when he leaves", () => globalThis.document.querySelectorAll('#sheet .member').length === 1);
   await join(ben, code);
+  if (/Your group is ready\./.test(await ben.locator('#sheet').innerText())) throw new Error('joiner saw the creator ready prompt');
   await sees(anna, 'Anna', 'Ben', BEN_LATER);
   // someone who has only just joined has nothing to save, and is told all the same
   await until(ben, "Ben's ski day to start", () => !!globalThis.window.skiwithme.session);
   await ben.evaluate(() => { globalThis.window.skiwithme.session.points.length = 0; });
   await anna.locator('#sheet [data-act="close-group"]').click();
   await until(ben, 'Ben to be told that the group was closed', () => /The group was closed/.test(globalThis.document.querySelector('#toast').textContent) && !globalThis.window.skiwithme.group);
+
+  step = 'a family group (#534)';
+  // Anna starts a group with her child in it: the notice, her consent, then a one-time child code
+  await groupOpen(anna);
+  await anna.locator('label.switch:has(#f-family)').click(); // opens the notice
+  await anna.locator('#f-family-ok').check({ timeout: 15000 });
+  await anna.locator('#modal [data-act="family-agree"]').click();
+  const famCode = (await anna.locator('#sheet .bigcode').innerText({ timeout: 15000 })).trim();
+  await anna.locator('#sheet [data-act="kid-add"]').click();
+  const childCode = (await anna.locator('#modal .bigcode').innerText({ timeout: 15000 })).trim();
+  if (!new RegExp(`^${famCode}-[A-Z0-9]{6}$`).test(childCode)) throw new Error(`the child code reads "${childCode}"`);
+  if (!(await anna.locator('#modal svg').count())) throw new Error('the child code has no QR code');
+  await anna.locator('#modal [data-act="modal-cancel"]').first().click();
+  // the child's phone types the code and picks a nickname: no account, no name
+  const kid = await person('Kid', BEN);
+  await tab(kid, 'group');
+  await join(kid, childCode);
+  await kid.locator('#f-nick').fill('Sparrow', { timeout: 15000 });
+  await kid.locator('#modal [data-act="kid-go"]').click();
+  await inSheet(kid, 'Nobody else in the group can see you.');
+  await sees(anna, 'Anna', 'Sparrow', BEN);
+  // Ben joins with the group code and waits until Anna lets him in; he never sees the child
+  await groupOpen(ben);
+  await join(ben, famCode);
+  await inSheet(ben, 'lets in everyone who joins');
+  await until(anna, 'Ben to wait for Anna', () => !!globalThis.document.querySelector('#sheet [data-act="wait-yes"]'));
+  await anna.locator('#sheet [data-act="wait-yes"]').click();
+  await sees(ben, 'Ben', 'Anna', ANNA);
+  await sees(anna, 'Anna', 'Ben', BEN_LATER);
+  const benSees = await ben.evaluate(() => globalThis.window.skiwithme.group?.state?.members.map((m) => m.name));
+  if (benSees.includes('Sparrow') || (await ben.locator('#sheet').innerText()).includes('Sparrow')) throw new Error(`Ben can see the child (${benSees.join(', ')})`);
+  // Anna removes the child, which deletes it at once
+  await anna.locator('#sheet [data-act="kid-remove"]').click();
+  await until(kid, 'the child to be out of the group', () => !globalThis.window.skiwithme.group);
+  await until(anna, 'the child to be gone from Anna\'s group', () => !globalThis.window.skiwithme.group?.state?.members.some((m) => m.name === 'Sparrow'));
 } catch (e) {
   problems.push(`stopped at "${step}": ${e.message}`);
   for (const [name, page] of Object.entries(people)) await page.screenshot({ path: `${SHOT_DIR}/failure-${name}.png` }).catch(() => {});
@@ -250,5 +296,5 @@ if (problems.length) {
   console.error(`\nThe server's last lines, without the plain successes:\n${serverLog().split('\n').filter((l) => !/ (200 OK|304 Not Modified) /.test(l)).slice(-25).join('\n')}`);
   process.exit(1);
 }
-console.log('Server smoke test passed, under the enforced security policy: pass needed (402), sign-in with a code, settings kept with the account, checkout script asked for, directions and a group with a pass, two people seeing each other, leaving and closing, weather figures and radar.');
+console.log('Server smoke test passed, under the enforced security policy: pass needed (402), sign-in with a code, settings kept with the account, checkout script asked for, directions and a group with a pass, two people seeing each other, leaving and closing, a family group with a child seen by the parent only, weather figures and radar.');
 process.exit(0);
