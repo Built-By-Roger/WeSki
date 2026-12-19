@@ -145,6 +145,7 @@ document for that subject, and dated notes in the log. Where a note and the code
 | The pass, sign-in, accounts, checkout, terms screen | `docs/PAID_TIER.md`, `docs/PAYMENTS_SETUP.md` |
 | What is stored about skiers, privacy labels | `docs/PRIVACY_DATA.md`, `docs/DATA_PROTECTION_ASSESSMENT.md` |
 | App Store and Google Play | `docs/STORE_RELEASE.md`, `docs/APP_STORE_COMPLIANCE.md`, `docs/APP_STORE_EULA.txt` |
+| Social videos for TikTok and Instagram (weather flyovers, guess the mountain) | `docs/MARKETING_VIDEOS.md` |
 | Forecast tab | `docs/FORECAST.md` first; it links the other `docs/FORECAST_*.md` pages |
 | Weather sources | `docs/FORECAST_SOURCES.md` |
 | Radar (rerun `tools/radar_coverage.py` after adding US mountains) | `docs/RADAR.md` |
