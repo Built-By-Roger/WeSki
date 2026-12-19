@@ -21,6 +21,8 @@ import { statusResponse } from './resort-status.js';
 import { feedbackResponse, archiveExportResponse, networkOf } from './calibration.js';
 import { elevationResponse } from './elevation.js';
 import { count, flush, routeKey, usageResponse, mailResponse, reportError } from './usage.js';
+import { sendMail } from './mail.js';
+import { withdrawBody } from './family.js';
 // DIGEST_CRON lives in digest.js: a Worker module's named exports must be functions, classes or handlers, and
 // local workerd (wrangler dev) refuses to start on an exported string.
 import { runDigest, DIGEST_INDEX, DIGEST_CRON, SITE, isKnownResort } from './digest.js';
@@ -79,24 +81,6 @@ const priceMap = (env) => { try { return JSON.parse(env.PADDLE_PRICES || '{}'); 
 /** Where members' reports about each other are emailed (the address the terms and privacy policy give). */
 const REPORTS_TO = 'hello@builtbyroger.app';
 
-/** Send one email through Resend (the sign-in mail account). Returns true when Resend accepted it. */
-async function sendMail(env, to, mail, ctx, force = false) {
-  let res;
-  try {
-    res = await fetch('https://api.resend.com/emails', {
-      method: 'POST', headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject: mail.subject, text: mail.text, html: mail.html }),
-    });
-  } catch (e) {
-    reportError(env, ctx, 'resend', 'unreachable', { message: e?.message }, { force });
-    return false;
-  }
-  if (res.ok) { count('out:resend'); return true; }
-  const why = await res.json().catch(() => null);
-  reportError(env, ctx, 'resend', 'refused', { status: res.status, code: why?.name || null, message: why?.message || null }, { force: force || res.status !== 429 });
-  return false;
-}
-
 /** After a sign-in to an account that already existed: email its owner which device signed in, with a link that signs
  *  out every device. Sent in the background; a failed email never blocks the sign-in. */
 function noticeSignIn(out, env, url, ctx) {
@@ -154,6 +138,11 @@ const tooManyGroups = (status) => json({ error: 'too_many_groups', message: 'You
 
 async function createGroup(request, env) {
   if (!(await passOk(request, env))) return json({ error: 'pass_required', message: 'Creating a group needs a pass. Joining a friend\'s group is free.' }, 402);
+  // a family group (#534): only for a signed-in parent who agreed to the current notice; the parent's phone gets the
+  // group's parent key, which it must show first to become the group's parent
+  const family = (await readJson(request, 500))?.family === true;
+  if (family && !(await accounts(env).familyOk(session(request)))) return json({ error: 'family_consent', message: 'Agree to the notice first, signed in with your own email.' }, 403);
+  const pk = family ? randomChars(ALPHABET, 24) : null;
   if (!(await netAllow(request, env, 'groups'))) return tooManyGroups(429);
   const store = accounts(env), room = (code) => env.GROUPS.get(env.GROUPS.idFromName(code));
   for (let attempt = 0; attempt < 5; attempt++) {
@@ -169,7 +158,7 @@ async function createGroup(request, env) {
       continue;
     }
     if (place.taken) continue;
-    if (await room(code).create(code, place.at, paywallOn(env) ? place.until : undefined)) return json({ code });
+    if (await room(code).create(code, place.at, paywallOn(env) ? place.until : undefined, pk)) return json({ code, ...(pk && { pk }) });
     await store.groupEnded(code, place.at);
   }
   return json({ error: 'Could not create a group, try again' }, 503);
@@ -277,10 +266,48 @@ async function api(request, env, url, ctx) {
     for (const sub of subs || []) {
       if (!(await cancelPaddleSub(env, sub))) return json({ ok: false, error: 'paddle' }, 502);
     }
+    const codes = await accounts(env).accountGroups?.(session(request));
     const ok = await accounts(env).deleteAccount(session(request));
+    if (ok && codes?.length) {
+      const res = await Promise.allSettled(codes.map((code) => env.GROUPS.get(env.GROUPS.idFromName(code)).endFamily()));
+      const failed = codes.filter((_, i) => res[i].status === 'rejected');
+      if (failed.length) {
+        console.error('account delete endFamily failed', failed);
+        await accounts(env).queueFamilyEnd?.(failed).catch(() => {});
+      }
+    }
     const headers = { 'content-type': 'application/json', 'cache-control': 'no-store' };
     if (ok) headers['set-cookie'] = sessionCookie('', 0);
     return new Response(JSON.stringify({ ok }), { status: ok ? 200 : 401, headers });
+  }
+  // the parent's consent for a child under 13 (#534, worker/family.js)
+  if (path === '/api/family/consent' && method === 'POST') {
+    const b = await readJson(request, 500);
+    const r = await accounts(env).familyConsent(session(request), b?.v, url.origin);
+    return json(r, r.ok ? 200 : r.error === 'signed_out' ? 401 : 409);
+  }
+  if (path === '/api/family/withdraw' && method === 'GET') {
+    const t = url.searchParams.get('t') || '';
+    const ok = await accounts(env).familyLinkValid(t);
+    return smallPage(withdrawBody(ok ? 'ask' : 'gone', ok ? t : ''), ok ? 200 : 410);
+  }
+  if (path === '/api/family/withdraw' && method === 'POST') {
+    // from the app (signed in, JSON) or from the email's page (a form with the link's token)
+    let link = '';
+    if (!/json/.test(request.headers.get('content-type') || '')) {
+      try { link = String((await request.formData()).get('t') || ''); } catch { /* not a form */ }
+    }
+    const codes = await accounts(env).familyWithdraw(link ? { link } : { session: session(request) });
+    if (codes?.length) {
+      const res = await Promise.allSettled(codes.map((code) => env.GROUPS.get(env.GROUPS.idFromName(code)).endFamily()));
+      const failed = codes.filter((_, i) => res[i].status === 'rejected');
+      if (failed.length) {
+        console.error('family withdraw endFamily failed', failed);
+        await accounts(env).queueFamilyEnd?.(failed).catch(() => {});
+      }
+    }
+    if (link) return smallPage(withdrawBody(codes ? 'done' : 'gone'), codes ? 200 : 410);
+    return json({ ok: !!codes }, codes ? 200 : 404);
   }
   if (path === '/api/settings' && method === 'GET') {
     // the settings that follow the account (#488): never cached, and only for the signed-in account
@@ -647,10 +674,12 @@ export class GroupRoom extends DurableObject {
     if (env?.RESEND_API_KEY && env?.MAIL_FROM) this.ctx.waitUntil(sendMail(env, REPORTS_TO, msg, this.ctx).catch(() => false));
   }
 
-  /** Create the room; false if the code is already in use. passUntil: the end of its creator's pass. */
-  async create(code, at = Date.now(), passUntil = undefined) {
+  /** Create the room; false if the code is already in use. passUntil: the end of its creator's pass. pk: a family
+   *  group's parent key (#534), which the parent's phone must show to become the group's parent. */
+  async create(code, at = Date.now(), passUntil = undefined, pk = null) {
     if (await this.load()) return false;
     this.room = newRoom(code, at);
+    if (pk) this.room.family = { pk, invites: [] };
     if (passUntil !== undefined) this.room.passUntil = Math.min(passUntil, at + PASS_CHECK_MS);
     await this.save();
     return true;
@@ -659,7 +688,7 @@ export class GroupRoom extends DurableObject {
   /** May this member have the mountain's directions data: in the group, on this mountain, and its creator has a pass? */
   async isMember(member, resort) {
     const room = await this.load(), now = Date.now();
-    if (!room || room.resort !== resort || !Object.hasOwn(room.members, member)) return false;
+    if (!room || room.resort !== resort || !Object.hasOwn(room.members, member) || room.members[member].wait) return false;
     if (room.passUntil > now) return true;
     const until = room.passUntil === undefined ? now + OLD_GROUP_PASS_MS
       : Math.min(await accounts(this.env).groupPass(room.code), now + PASS_CHECK_MS);
@@ -677,6 +706,13 @@ export class GroupRoom extends DurableObject {
     if (present(room, Date.now()).length || Date.now() - room.touched < EMPTY_MS) return false;
     await this.wipe('empty');
     return true;
+  }
+
+  /** The parent withdrew their consent: a family group ends at once, with everything about the children. */
+  async endFamily() {
+    const room = await this.load();
+    if (room?.family) await this.wipe('withdrawn');
+    return !!room?.family;
   }
 
   /** The mountain this group is on (see roomInfo), or null when there is no such group. */
@@ -748,12 +784,15 @@ export class GroupRoom extends DurableObject {
     const att = ws.deserializeAttachment() || {};
     const res = applyMessage(room, att.id || null, msg, Date.now());
     if (res.error) {
+      if (res.save) await this.save();
       ws.send(JSON.stringify({ t: 'error', code: res.error, message: res.message }));
       if (res.close) ws.close(4000 + (res.closeCode || 0), res.error);
       return;
     }
     if (res.join) ws.serializeAttachment({ id: res.join });
     if (res.key) ws.send(JSON.stringify({ t: 'joined', id: res.join, key: res.key }));
+    // a child code goes to the parent's phone alone (shown there as a QR code), never to the group
+    if (res.invite) ws.send(JSON.stringify({ t: 'invite', ...res.invite }));
     if (res.closed) {
       await this.wipe('closed');
       return;
@@ -771,7 +810,8 @@ export class GroupRoom extends DurableObject {
     if (res.left) ws.close(1000, 'left');
     if (res.kick) {
       // the removed member's phone is told and disconnected
-      const out = JSON.stringify({ t: 'error', code: 'removed', message: 'The group creator removed you from this group.' });
+      const out = JSON.stringify(res.refused ? { t: 'error', code: 'removed', message: 'The group creator did not let you in.' }
+        : { t: 'error', code: 'removed', message: 'The group creator removed you from this group.' });
       for (const s of this.ctx.getWebSockets()) {
         if (s.deserializeAttachment()?.id !== res.kick) continue;
         try { s.send(out); s.close(4005, 'removed'); } catch { /* closing */ }

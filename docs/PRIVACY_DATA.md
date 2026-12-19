@@ -412,6 +412,26 @@ The group code is the only key to a group (#223, 2026-11-30):
   hour. The room also keeps a count of today's reports, and who reported whom for at most 40 people.
 - Not done: codes are still 6 characters.
 
+## Family groups: a child under 13 (2026-12-15, #534)
+
+Plan, law and lawyer questions: `docs/FAMILY_SHARING_PLAN.md`; store forms: `docs/FAMILY_STORE_STEPS.md`. What is stored:
+
+| What | Where | Kept |
+| --- | --- | --- |
+| The parent's consent: account, time (`at`), notice version (`v`, `FAMILY_NOTICE_V` in `src/familynotice.js`), the site used, when the confirmation email is due and when it went, retries, the sha256 of the withdraw link, the time withdrawn | Accounts store, table `family_consents` | Until the account is deleted (deleted with it) |
+| The family room's parent key (`room.family.pk`, a random 24 characters made by `createGroup`) and the child codes (6 characters, 10 minutes, one use, at most 3) | The group room | Until the group ends |
+| A child's nickname, newest position, member number, key and `kid` flag | The group room | Until the group ends (closed, the parent leaves, 12 h without activity, consent withdrawn), or at once when the parent removes the child |
+| People waiting for the parent's yes (`wait`): the same as any member, but no position is accepted | The group room | Until let in, refused (then on `removed`) or the group ends |
+
+- The server sends a child's entry only to the parent's phone and to the child's own (`publicState`); the group's info
+  and member count leave children and waiting people out. Nothing about a child goes into a report, an email or the logs.
+- The child's phone keeps on the phone only what any member's phone keeps (the group code and its key), plus a `kid`
+  flag in `weski:group` so the store age check does not take it out of the group.
+- The confirmation email goes to the parent's account email 24 hours after consent (5 minutes on the test site, and only
+  to the testers' addresses there). It is sent through Resend, as the sign-in codes are.
+- Backups: Cloudflare's point-in-time recovery keeps about 30 days of each SQLite store, so a deleted row can exist in
+  that copy for that time. Nobody reads it unless we restore a store.
+
 ## App Store labels, privacy manifest and licence text (2026-12-11, #329)
 
 An audit of iPhone build 721 checked every data flow against Apple's definitions. The answers are in
@@ -441,8 +461,11 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
   Oregon, Texas): we collect it only with the user's choice, for the stated purpose, never sell or share it for
   advertising. Revisit if any feature ever sends raw tracks to the server.
 - Under 13: the map only, with a parent; the year-of-birth check (`ageOk` in `src/main.js`) keeps accounts, groups and
-  anything sent to us closed (COPPA). Location sharing for under-13s needs verified parental consent first: plan in
-  issue #331 / draft PR #332. Terms section 1 and the privacy policy's "Children" say so; change them with the feature.
+  anything sent to us closed (COPPA). The one exception is a family group (#534, above): a signed-in parent agrees to the
+  notice, the consent is recorded and confirmed by email a day later ("email plus"), and the child's location goes to
+  that parent only. Email plus is allowed only because nothing about the child is disclosed to anyone else: never send a
+  child's data to other members, a report, an email or a third party without a stronger consent method first. Any change
+  to what a child's phone sends needs a new `FAMILY_NOTICE_V`, the privacy policy's "Children" and terms section 1.
 - Group member reports (`report` in `worker/room.js`): emailed to hello@ at once with both members' display names and
   member numbers, reason, note and group code; the room keeps only who reported whom (wiped with the room).
 - Store age signals (Texas SB 2420, `src/agesignal.js`, `ios-beta/native.js`): read only where the store says the law
