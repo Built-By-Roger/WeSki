@@ -148,6 +148,7 @@ document for that subject, and dated notes in the log. Where a note and the code
 | What is stored about skiers, privacy labels | `docs/PRIVACY_DATA.md`, `docs/DATA_PROTECTION_ASSESSMENT.md` |
 | A child under 13 in a parent's group (family groups), its store forms | `docs/FAMILY_SHARING_PLAN.md`, `docs/FAMILY_STORE_STEPS.md` |
 | App Store and Google Play | `docs/STORE_RELEASE.md`, `docs/APP_STORE_COMPLIANCE.md`, `docs/APP_STORE_EULA.txt` |
+| Social videos for TikTok and Instagram (weather flyovers, guess the mountain) | `docs/MARKETING_VIDEOS.md` |
 | Forecast tab | `docs/FORECAST.md` first; it links the other `docs/FORECAST_*.md` pages |
 | Weather sources | `docs/FORECAST_SOURCES.md` |
 | Radar (rerun `tools/radar_coverage.py` after adding US mountains) | `docs/RADAR.md` |
