@@ -43,6 +43,7 @@ independent of those checks. It records whether the published map has a resort r
 | Mount Snow | 2026-12-19, tests pass; map on the preview, not yet live | Pat's Pitch drawn on its own again (an earlier photo fix had laid it on Upper Exhibition, which is now blue all the way, as the resort lists it); 13 lift-hut and staff buildings dropped as places (aerial check done, nothing moved) |
 | Loon Mountain | 2026-12-19, tests pass; map on the preview, not yet live | map unchanged apart from OpenStreetMap splitting Flying Fox; no rating, lift or place changed (aerial check done, nothing moved) |
 | Jay Peak | 2026-12-19, tests pass; map in git (changes with the merge) | map refreshed from OpenStreetMap, no run, rating or lift changed; a utility building dropped as a place (aerial check done, nothing moved) |
+| Bromley Mountain | 2026-12-19, tests pass; map unchanged for skiers | nothing changed; Finish Line still not on the map (left for the owner) (aerial check done, nothing moved) |
 
 ## How the order was chosen
 
