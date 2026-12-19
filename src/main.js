@@ -3939,7 +3939,7 @@ async function onClick(e) {
     }
     case 'share-code': {
       // "Invite your crew" (#606, src/invite.js): the share sheet, else copied, else the code to read out
-      const code = S.group.code, how = await shareInvite(inviteMessage(code, location.origin));
+      const code = S.group.code, how = await shareInvite(inviteMessage(location.origin, S.group.code));
       if (how === 'copied') toast('Invite copied.');
       else if (how === 'failed') toast(`Code: ${code}`, 8000);
       if (how !== 'cancelled' && how !== 'failed' && S.groupFresh) { S.groupFresh = null; if (S.sheet === 'group') renderSheet(); }

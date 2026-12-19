@@ -527,6 +527,11 @@ export default {
   2603: "Dun sneeuwdek, ongeveer {0} bij het dalstation: verwacht weinig open terrein. Telt niet mee in de score, zodat bergen zonder sneeuwhoogtemeting eerlijk vergelijkbaar blijven.",
   2604: "schatting van het weermodel",
   2605: "Sneeuwkanonweer vannacht: ongeveer {0} uur koud en droog genoeg voor sneeuwkanonnen. Als dit skigebied sneeuw maakt, kunnen geprepareerde pistes verse kunstsneeuw hebben.",
+  // Invite your crew (#606)
+  2620: "Nodig je crew uit",
+  2621: "Je groep is klaar.",
+  2622: "Nodig je crew uit, dan kunnen ze meedoen en zien jullie elkaar op de kaart.",
+  2623: "Ski met me op SkiWithMe — doe mee met mijn groep met code {0}: {1}",
   1402: 'Bewaren in mijn lijst',
   1450: 'Seizoensdata onbekend. Deze score gaat ervan uit dat de liften draaien.',
   1451: 'Voor sommige bergen zijn de seizoensdata onbekend: hun scores gaan ervan uit dat de liften draaien.',
@@ -996,9 +1001,4 @@ export default {
   1928: "Alles gaat terug naar het begin: kostuum, muts, kleuren en de rest.",
   1929: "Geen skibril",
   1930: "Je rider-look, naam, taal en andere instellingen gaan met dit account mee naar je andere apparaten. Opgeslagen skidagen blijven op elke telefoon.",
-  // Invite your crew (#606)
-  2620: "Nodig je crew uit",
-  2621: "Je groep is klaar.",
-  2622: "Nodig je crew uit, dan kunnen ze meedoen en zien jullie elkaar op de kaart.",
-  2623: "Ski met me op SkiWithMe — doe mee met mijn groep met code {0}: {1}",
 };

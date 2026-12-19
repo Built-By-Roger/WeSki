@@ -5,7 +5,8 @@
 import { t } from './i18n.js';
 
 /** "Ski with me on SkiWithMe — join my group with code ABC123: https://…" in the chosen language. */
-export const inviteMessage = (code, site) => t('Ski with me on SkiWithMe — join my group with code {0}: {1}', code, site);
+// (site first: ios-beta/prepare.mjs puts the live address in place of "location.origin, S.group.code" in the phone apps)
+export const inviteMessage = (site, code) => t('Ski with me on SkiWithMe — join my group with code {0}: {1}', code, site);
 
 /**
  * Share `text`: 'shared', 'cancelled' (the person closed the share sheet), 'copied', or 'failed' (nothing worked).

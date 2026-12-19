@@ -14,7 +14,7 @@ const nav = ({ share, copy } = {}) => {
 
 describe('the invite message', () => {
   it('names the code and the link', () => {
-    expect(inviteMessage('K7M2QX', 'https://skiwithme.builtbyroger.app'))
+    expect(inviteMessage('https://skiwithme.builtbyroger.app', 'K7M2QX'))
       .toBe('Ski with me on SkiWithMe — join my group with code K7M2QX: https://skiwithme.builtbyroger.app');
   });
   it('every language keeps the code and the link', async () => {
@@ -25,8 +25,8 @@ describe('the invite message', () => {
     }
   });
   it('the phone apps put the site address in, not the app\'s own (ios-beta/prepare.mjs)', () => {
-    expect(readFileSync('src/main.js', 'utf8')).toContain('inviteMessage(code, location.origin)');
-    expect(readFileSync('ios-beta/prepare.mjs', 'utf8')).toContain('replace(main,"inviteMessage(code, location.origin)"');
+    expect(readFileSync('src/main.js', 'utf8')).toContain('inviteMessage(location.origin, S.group.code)');
+    expect(readFileSync('ios-beta/prepare.mjs', 'utf8')).toContain('replace(main,"location.origin, S.group.code"');
   });
 });
 

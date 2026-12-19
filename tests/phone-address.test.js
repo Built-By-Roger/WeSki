@@ -25,7 +25,7 @@ describe.each([['iPhone', []], ['Android', ['--android']]])("the %s app's live a
       expect(run.stderr).toBe('');
       const read = (f) => readFileSync(join(dir, f), 'utf8');
       expect(read('ios-beta/native.js')).toContain(`export const server = 'https://${moved}';`);
-      expect(read('src/main.js')).toContain(`inviteMessage(code, 'https://${moved}')`);
+      expect(read('src/main.js')).toContain(`'https://${moved}', S.group.code`);
       expect(read('src/group.js')).toContain(`wss://${moved}/api/groups/`);
       const naming = ['src', 'ios-beta'].flatMap((d) => readdirSync(join(dir, d), { recursive: true, withFileTypes: true }))
         .filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name)).filter((f) => named.test(readFileSync(f, 'utf8')));

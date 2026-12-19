@@ -1033,6 +1033,11 @@ export default {
   2603: "Thin snow cover, about {0} at the base: expect limited terrain. Not counted in the score, so mountains without a depth reading compare fairly.",
   2604: "weather model estimate",
   2605: "Snowmaking weather overnight: cold and dry enough for snow guns for about {0} hours. If this resort makes snow, groomed runs may have fresh machine snow.",
+  // Invite your crew (#606)
+  2620: "Invite your crew",
+  2621: "Your group is ready.",
+  2622: "Invite your crew so they can join and see each other on the map.",
+  2623: "Ski with me on SkiWithMe — join my group with code {0}: {1}",
   1402: 'Keep on my list',
   1450: 'Season dates unknown. This score assumes the lifts are running.',
   1451: 'Season dates are unknown for some mountains: their scores assume the lifts are running.',
@@ -1503,9 +1508,4 @@ export default {
   1928: "Everything goes back to the starting look: costume, hat, colors and all.",
   1929: "No goggles",
   1930: "Your rider look, name, language and other settings follow this account to your other devices. Saved ski days stay on each phone.",
-  // Invite your crew (#606)
-  2620: "Invite your crew",
-  2621: "Your group is ready.",
-  2622: "Invite your crew so they can join and see each other on the map.",
-  2623: "Ski with me on SkiWithMe — join my group with code {0}: {1}",
 };
