@@ -1,0 +1,39 @@
+{
+ "id": "shames-mountain",
+ "name": "Shames Mountain",
+ "region": "British Columbia, Canada",
+ "tz": "America/Vancouver",
+ "auto": true,
+ "area_osm": "way/1363000015",
+ "include_ways": [
+  101303221,
+  101303266,
+  101303270
+ ],
+ "osm_bbox": [
+  -128.9813,
+  54.4819,
+  -128.9472,
+  54.5042
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "ea6d832bbf3fd251ce0f1666eb52dd44d673f014",
+  "cc": "CA",
+  "runs": 29,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "55",
+  "web": "https://mymountaincoop.ca/"
+ },
+ "area_name": "Shames Mountain",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 0.0,
+  "30m": 100.0
+ }
+}

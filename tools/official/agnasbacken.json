@@ -1,0 +1,27 @@
+{
+ "source": "Agnäsbacken piste map 2013 (skimap.org map 15983)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Barnbacken / Familjeområde": 0,
+  "Jansbranten": 2,
+  "Jonerssvängen": 0,
+  "Kjällådern": 1,
+  "Kullerbacken": 4,
+  "Lilla Transporten": 0,
+  "Mellan Transporten": 0,
+  "Mårtensbacken": 2,
+  "Puckelpisten": 4,
+  "Restaurangrännan": 1,
+  "Stora Puckelpisten": 4,
+  "Stora Transporten": 0,
+  "Storabacken": 2,
+  "Tjärdalskroken": 1,
+  "Överfarten": 1
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Barnliften",
+  "Långliften",
+  "Torpliften"
+ ]
+}

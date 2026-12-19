@@ -1,0 +1,16 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Barnbacken": 0,
+  "Berguven": 2,
+  "Domherren": 1,
+  "Falken": 3,
+  "Fjällripan": 0,
+  "Korpen": 2,
+  "Lavskrikan": 1,
+  "Sparven": 2,
+  "Örnen": 2
+ },
+ "scheme": "colour"
+}

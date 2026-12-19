@@ -4,8 +4,9 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
   extract, layoutOf, fetchFrom, pack, unpack, ensembleStep, ensembleRecord, ensembleForResponse, resortRecords, zurichMidnight,
-  stampOf, msOfStamp, fileUrl, dataRegion, MS_PARAMS, MAX_AGE_MS, hasEnsemble,
+  stampOf, msOfStamp, fileUrl, dataRegion, MS_PARAMS, MAX_AGE_MS, hasEnsemble, meteoswissModel,
 } from '../worker/meteoswiss.js';
+import { hourGrid } from '../worker/weather-util.js';
 import { MS_POINTS, MS_RESORTS } from '../worker/meteoswiss-points.js';
 import { weatherResponse } from '../worker/capture.js';
 import { scoreForecast, roundHalfUp, ensembleDates, mergeEnsemble, SCORING_VERSION } from '../src/forecast/score/index.js';
@@ -256,7 +257,7 @@ describe('engine ranges (1.8.0)', () => {
   const out = scoreForecast(RESORT, weather, { today: TODAY });
 
   it('uses the ensemble for days 6, 7 and 8 and adds two days to the forecast', () => {
-    expect(SCORING_VERSION).toBe('1.8.0');
+    expect(SCORING_VERSION).toBe('2.2.0');
     expect(ensembleDates(weather, TODAY)).toEqual(['2026-11-29', '2026-11-30', '2026-12-01']);
     expect(out.days.map((d) => d.date).slice(-3)).toEqual(['2026-11-29', '2026-11-30', '2026-12-01']);
     expect(out.ensemble).toEqual({ source: 'meteoswiss', model: 'meteoswiss_local', run: '2026-11-23T15:00:00.000Z', dates: ['2026-11-29', '2026-11-30', '2026-12-01'] });
@@ -332,5 +333,136 @@ describe('Close call', () => {
     const rows = [{ resort: { id: 'zermatt' }, forecast: { scored: { days: [d] } } }, { resort: { id: 'twin' }, forecast: { scored: { days: [near] } } }];
     expect(closeCallIds(rows, d.date)).toEqual(['zermatt', 'twin']);
     expect(roundHalfUp(d.range.low)).toBeLessThanOrEqual(roundHalfUp(d.score));
+  });
+});
+
+// ---------- the central forecast from the run's first hour as a second model for days 0 to 5 (issue #555)
+describe('MeteoSwiss central forecast for days 0 to 5', () => {
+  const cRun = fixture('meteoswiss-central-zermatt-2026-12-17T03');
+  const C_RUN = Date.parse(cRun.run);
+  const C_NOW = Date.UTC(2026, 11, 17, 3, 20);
+  const C_POINTS = cRun.points;
+  const C_RESORTS = { zermatt: [1, 0, ...MS_RESORTS.zermatt.slice(2)] }; // summit 1103/3, base 41/1, as in the real list
+
+  function centralServer() {
+    const calls = [];
+    const fetchFn = async (url, init = {}) => {
+      calls.push({ url, range: init.headers?.range ?? null });
+      const param = url.split('.').slice(-2, -1)[0];
+      if (!url.includes('vnut12.lssw.202612170300.') || !cRun.files[param]) return new Response('missing', { status: 404 });
+      if (init.method === 'HEAD') return new Response(null, { status: 200 });
+      const all = enc(cRun.files[param]);
+      const m = /bytes=(\d*)-(\d*)/.exec(init.headers?.range ?? '');
+      if (!m) return new Response(all, { status: 200 });
+      let a, b;
+      if (m[1] === '') { a = Math.max(0, all.length - Number(m[2])); b = all.length - 1; } else { a = Number(m[1]); b = m[2] === '' ? all.length - 1 : Math.min(Number(m[2]), all.length - 1); }
+      return new Response(all.slice(a, b + 1), { status: 206, headers: { 'content-range': `bytes ${a}-${b}/${all.length}` } });
+    };
+    return { fetchFn, calls };
+  }
+
+  async function record() {
+    const storage = new MemoryStorage();
+    const server = centralServer();
+    const steps = [];
+    for (let i = 0; i < 20; i++) {
+      const out = await ensembleStep(storage, server.fetchFn, C_NOW + i * 300e3, { points: C_POINTS, resorts: C_RESORTS });
+      steps.push(out);
+      if (out.action === 'assembled') break;
+    }
+    return { storage, server, steps, rec: await ensembleRecord(storage, 'zermatt', C_NOW + HOUR) };
+  }
+
+  /** The value of a parameter for a point at a file Date, read line by line from the fixture. */
+  const raw = (param, point, stamp) => {
+    const line = cRun.files[param].split('\n').find((l) => l.startsWith(`${point};${stamp};`));
+    return line == null ? null : Number(line.split(';')[3]);
+  };
+
+  it('keeps t, p, w and g from the run\'s first hour, the same as the run read with every point', async () => {
+    const { rec, steps } = await record();
+    expect(steps.at(-1).action).toBe('assembled');
+    expect(new Date(rec.central.ms0).toISOString()).toBe('2026-12-16T20:00:00.000Z'); // 7 hours before the 03:00 run
+    expect(rec.central.n).toBe(220); // to the Date 2026-12-26 00:00
+    expect({ ms0: rec.central.ms0, n: rec.central.n, summit: Array.from(rec.central.summit), base: Array.from(rec.central.base) }).toEqual(cRun.expected.central);
+    // small: two Int16Arrays of 4 x 220 tenths
+    expect(rec.central.summit.byteLength + rec.central.base.byteLength).toBe(2 * 4 * 220 * 2);
+  });
+
+  it('leaves the day-6 ensemble as it was: its central hours are the same values', async () => {
+    const { rec } = await record();
+    const out = ensembleForResponse(rec, 'Europe/Zurich');
+    expect(Object.keys(out)).toEqual(['source', 'model', 'run', 'time', 'summit', 'base']);
+    expect(out.time[0]).toBe('2026-12-23T00:00');
+    const off = (rec.ms0 - rec.central.ms0) / HOUR;
+    const n = rec.central.n;
+    rec.summit.t.forEach((x, h) => expect(rec.central.summit[off + h] / 10, `t ${h}`).toBeCloseTo(x, 5));
+    rec.base.p.forEach((x, h) => expect(rec.central.base[n + off + h] / 10, `p ${h}`).toBeCloseTo(x, 5));
+  });
+
+  it('gives the forecast-adapter hours: real values, height-corrected temperature, m/s, snow by the Ranges rule', async () => {
+    const { rec } = await record();
+    const grid = hourGrid('Europe/Zurich', C_NOW);
+    const m = meteoswissModel(rec, 'Europe/Zurich', grid);
+    expect(m.issued).toBe(C_RUN);
+    expect(m.summit.hours).toHaveLength(168);
+    expect(new Date(grid[0]).toISOString()).toBe('2026-12-16T23:00:00.000Z'); // local midnight of 17 December
+    const keys = ['t', 'feels', 'wind', 'gust', 'dir', 'cloud', 'pop', 'snow', 'rain', 'vis', 'frz', 'acc', 'filled', 'code'];
+    grid.forEach((ms, h) => {
+      const stamp = stampOf(ms + HOUR); // the file's Date marks the end of the hour
+      for (const [site, point, dz] of [['summit', '1103;3', MS_RESORTS.zermatt[2]], ['base', '41;1', MS_RESORTS.zermatt[3]]]) {
+        const x = m[site].hours[h];
+        expect(Object.keys(x)).toEqual(keys);
+        const t = raw('tre200h0', point, stamp), p = raw('rre150h0', point, stamp), w = raw('fu3010h0', point, stamp), g = raw('fu3010h1', point, stamp);
+        expect(x.filled, `${site} ${stamp}`).toBe(false);
+        expect(x.t).toBeCloseTo(Math.round((t - 0.0065 * dz) * 10) / 10, 5);
+        expect(x.wind).toBe(Math.round(w / 3.6 * 10 + 1e-9) / 10);
+        expect(x.gust).toBe(Math.max(Math.round(g / 3.6 * 10 + 1e-9) / 10, x.wind));
+        const snow = x.t <= 0 ? p : p > 0.1 && x.t < 1.5 ? p / 2 : 0;
+        expect(x.snow).toBeCloseTo(snow, 2);
+        expect(x.rain).toBeCloseTo(p - snow, 2);
+        expect([x.dir, x.cloud, x.pop, x.vis, x.frz]).toEqual([null, null, null, null, null]);
+        expect(x.acc).toBe(1);
+        if (x.snow > 0.05 && !(x.t > 0 && x.t < 1.5)) expect([71, 73, 75]).toContain(x.code);
+        if (p === 0) expect(x.code).toBe(2);
+      }
+    });
+    // the summit at 3,883 m gets this run's snow on 17 December: real numbers from the file
+    expect(m.summit.hours.some((x) => x.snow > 0.3)).toBe(true);
+  });
+
+  it('leaves hours before the run, after the file and in a record without central values unknown', async () => {
+    const { rec } = await record();
+    const unknown = { t: null, feels: null, wind: null, gust: null, dir: null, cloud: null, pop: null, snow: null, rain: null, vis: null, frz: null, acc: 1, filled: true, code: null };
+    const before = rec.central.ms0 - HOUR, after = rec.central.ms0 + rec.central.n * HOUR;
+    const m = meteoswissModel(rec, 'Europe/Zurich', [before, rec.central.ms0, after]);
+    expect(m.summit.hours[0]).toEqual(unknown);
+    expect(m.summit.hours[2]).toEqual(unknown);
+    // the first hour has temperature (Date 21:00) but no precipitation or wind yet (they start at 22:00): unknown too
+    expect(m.base.hours[1]).toEqual(unknown);
+    const old = meteoswissModel({ ...rec, central: undefined }, 'Europe/Zurich', [rec.central.ms0]);
+    expect(old.summit.hours[0]).toEqual(unknown);
+    expect(meteoswissModel(null, 'Europe/Zurich', [0]).base.hours[0]).toEqual(unknown);
+  });
+
+  it('reads the temperature file whole (from its first byte) and the others as before', async () => {
+    const { server } = await record();
+    const t = server.calls.filter((c) => c.url.endsWith('.tre200h0.csv') && c.range);
+    expect(t.map((c) => c.range)).toEqual(['bytes=0-4095', 'bytes=-4096', 'bytes=0-']);
+  });
+
+  it('finishes a run begun before the change (no c0 in the state) without central values', async () => {
+    const storage = new MemoryStorage();
+    const server = centralServer();
+    await storage.put('ms:state', { run: C_RUN, ms0: zurichMidnight(C_RUN, 6), n: 96, done: {}, startedAt: C_NOW, complete: false });
+    let out;
+    for (let i = 0; i < 20; i++) {
+      out = await ensembleStep(storage, server.fetchFn, C_NOW + i * 300e3, { points: C_POINTS, resorts: C_RESORTS });
+      if (out.action === 'assembled') break;
+    }
+    expect(out.action).toBe('assembled');
+    const rec = await ensembleRecord(storage, 'zermatt', C_NOW + HOUR);
+    expect(rec.central).toBeUndefined();
+    expect(rec.summit.t.length).toBeGreaterThan(70);
   });
 });

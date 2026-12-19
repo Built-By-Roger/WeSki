@@ -1,0 +1,67 @@
+{
+ "id": "klappen",
+ "name": "Kläppen",
+ "region": "Dalarna, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "way/1486141433",
+ "include_ways": [
+  222539731,
+  222539732,
+  222539736,
+  222539738,
+  222539739,
+  222539740,
+  222539742,
+  222617262,
+  261316132,
+  261317538,
+  261317900,
+  261318499,
+  261318500,
+  261318501,
+  261318502,
+  608159273,
+  608159274,
+  842853789,
+  848541609,
+  848541610,
+  1395995406,
+  1395995408,
+  1528604230
+ ],
+ "osm_bbox": [
+  13.3194,
+  60.9813,
+  13.4141,
+  61.0492
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "90a81e4553e20103cd6b13c9a152bbc97f90f9ec",
+  "cc": "SE",
+  "runs": 67,
+  "lifts": 23,
+  "rated": 1.0,
+  "skimap": "2017",
+  "web": "https://www.klappen.se/"
+ },
+ "area_name": "Kläppen",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Örnen"
+ ],
+ "isolated_notes": {
+  "Örnen": "rule: not joined to the rest of the lifts on the map"
+ },
+ "rename": {
+  "Ålgstråket": "Älgstråket"
+ }
+}

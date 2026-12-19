@@ -1,0 +1,23 @@
+{
+ "id": "cerro-catedral",
+ "reachable": [
+  102,
+  103
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 1,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [-71.4904, -41.181, -71.4389, -41.1523] to [-71.4962, -41.1918, -71.4331, -41.148]"
+ ],
+ "seconds": 75,
+ "failed": null,
+ "built": "2026-12-13"
+}

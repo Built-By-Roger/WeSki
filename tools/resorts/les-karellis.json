@@ -1,0 +1,47 @@
+{
+ "id": "les-karellis",
+ "name": "Les Karellis",
+ "region": "Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/4661006",
+ "include_ways": [
+  51447435,
+  51447436,
+  51447437,
+  51447438,
+  51447439,
+  51447440,
+  242820848,
+  242820863,
+  242835521,
+  259378573,
+  320439098,
+  1028773226,
+  1028773227,
+  1443444024
+ ],
+ "osm_bbox": [
+  6.3797,
+  45.1964,
+  6.4229,
+  45.232
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "a3f181286a5893208aa7d7b7d1704bb923673003",
+  "cc": "FR",
+  "runs": 55,
+  "lifts": 14,
+  "rated": 1.0,
+  "skimap": "769",
+  "web": "https://www.karellis.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

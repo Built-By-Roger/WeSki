@@ -1,5 +1,6 @@
 // The rules behind the filter chips in both searches: which mountains the start screen lists, and which runs, lifts
 // and places a mountain's own search lists. No page code here, so the rules can be tested on their own.
+import { allNames } from './mountainnames.js';
 
 /** "Massachusetts / New York, USA" -> [{state: 'Massachusetts', country: 'USA'}, {state: 'New York', country: 'USA'}].
  *  A piece with no country of its own takes the country of the piece after it. */
@@ -118,7 +119,7 @@ export const dropOf = (r) => (Number.isFinite(r.top) && Number.isFinite(r.base) 
  *  passes: { <pass key>: Set of mountain ids } (src/passes.json) }. */
 export function placeMatches(r, f, ctx = {}) {
   const q = (f.q || '').trim().toLowerCase();
-  if (q && !r.name.toLowerCase().includes(q) && !String(r.region || '').toLowerCase().includes(q)) return false;
+  if (q && !allNames(r).some((n) => n.toLowerCase().includes(q)) && !String(r.region || '').toLowerCase().includes(q)) return false;
   if (f.fav && !ctx.favs?.has(r.id)) return false;
   if (f.downloaded && !ctx.downloaded?.has(r.id)) return false;
   if (f.checked && !(r.available && r.checked)) return false;
@@ -128,20 +129,63 @@ export function placeMatches(r, f, ctx = {}) {
   return true;
 }
 
-/** How many of the Filters panel's choices are set (the number on the Filters button). */
-export const panelCount = (f) => (f.downloaded ? 1 : 0) + (f.checked ? 1 : 0) + (f.region?.length ? 1 : 0) + (f.pass ? 1 : 0) + (f.vmin > 0 ? 1 : 0) + (f.sort ? 1 : 0);
+/** The list's order when the skier has not picked one: A to Z by name (owner, 2026-12-16, #544). */
+export const DEFAULT_SORT = 'name';
+/** The orders under Filters, "Sort by" ("Nearest" is not one: it needs the position, which is not kept). */
+export const SORTS = ['suggested', 'name', 'runs', 'vert'];
+/** The start screen's filters with nothing chosen (what "Clear filters" goes back to). fav: the Favorites chip. */
+export const START_FILTERS = Object.freeze({ fav: false, downloaded: false, checked: false, region: [], pass: '', vmin: 0, sort: DEFAULT_SORT });
+
+/** How many of the Filters panel's choices are set (the number on the Filters button). The usual A to Z order is not
+ *  counted: it is what the list shows with nothing chosen. */
+export const panelCount = (f) => (f.downloaded ? 1 : 0) + (f.checked ? 1 : 0) + (f.region?.length ? 1 : 0) + (f.pass ? 1 : 0) + (f.vmin > 0 ? 1 : 0) + (f.sort && f.sort !== DEFAULT_SORT ? 1 : 0);
+
+const collators = new Map();
+/** Compares names the way the app's language sorts them, so "Élan" sits with the E's and case does not matter. */
+export function nameCompare(lang = 'en') {
+  if (!collators.has(lang)) {
+    let c;
+    try { c = new Intl.Collator(lang, { sensitivity: 'base', numeric: true }); } catch { c = new Intl.Collator('en', { sensitivity: 'base', numeric: true }); }
+    collators.set(lang, c);
+  }
+  return collators.get(lang).compare;
+}
 
 /** Order for the mountain list. rows: [{ r, i, d }] (i: usual position, d: km away or 0).
- *  sort: '' (last visited, favourites, ready maps, usual order), 'near', 'name', 'runs', 'vert'. */
-export function sortPlaces(rows, sort, { last = null, favs = new Set() } = {}) {
+ *  sort: 'name' (A to Z by the name shown, the usual order), 'suggested' or '' (favourites, then ready maps, in the
+ *  usual order), 'near', 'runs', 'vert'. The last mountain visited comes first under 'name' and 'suggested'.
+ *  lang: the app's language, for comparing names. */
+export function sortPlaces(rows, sort, { last = null, favs = new Set(), lang = 'en' } = {}) {
   const num = (v) => (Number.isFinite(v) ? v : -1);
+  const byName = nameCompare(lang);
+  const lastFirst = (a, b) => (b.r.id === last) - (a.r.id === last);
   const cmp = {
     near: (a, b) => a.d - b.d,
-    name: (a, b) => a.r.name.localeCompare(b.r.name),
+    name: (a, b) => lastFirst(a, b) || byName(a.r.name, b.r.name),
     runs: (a, b) => num(b.r.trails) - num(a.r.trails),
     vert: (a, b) => num(b.r.top - b.r.base) - num(a.r.top - a.r.base),
-  }[sort] || ((a, b) => ((b.r.id === last) - (a.r.id === last)) || (favs.has(b.r.id) - favs.has(a.r.id)) || ((b.r.available ? 1 : 0) - (a.r.available ? 1 : 0)));
+  }[sort] || ((a, b) => lastFirst(a, b) || (favs.has(b.r.id) - favs.has(a.r.id)) || ((b.r.available ? 1 : 0) - (a.r.available ? 1 : 0)));
   return [...rows].sort((a, b) => cmp(a, b) || a.i - b.i);
+}
+
+/** Saved start-screen filters (prefs `startFilters`, and the account's copy) back to a safe value: every key of
+ *  START_FILTERS, with anything missing, unknown or of the wrong kind at its default. The search text is never part
+ *  of it. known (on the phone, once the mountains are loaded): { passes: [pass keys], regions: regionChoices(...) };
+ *  a pass or region that no longer exists is then dropped, so it cannot hide every mountain. */
+export function cleanStartFilters(v, known = null) {
+  const out = { ...START_FILTERS, region: [] };
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+  for (const k of ['fav', 'downloaded', 'checked']) if (typeof v[k] === 'boolean') out[k] = v[k];
+  if (typeof v.pass === 'string' && /^[a-z0-9-]{1,24}$/.test(v.pass)) out.pass = v.pass;
+  if (Number.isFinite(v.vmin) && v.vmin > 0 && v.vmin <= 3000) out.vmin = v.vmin;
+  if (SORTS.includes(v.sort)) out.sort = v.sort;
+  if (Array.isArray(v.region)) out.region = [...new Set(v.region.filter((x) => typeof x === 'string' && x.length <= 60 && /^(c:[^|]+|s:[^|]+\|[^|]+)$/.test(x)))].slice(0, 100);
+  if (known) {
+    if (out.pass && !known.passes?.includes(out.pass)) out.pass = '';
+    const has = (x) => (known.regions || []).some((c) => (x.startsWith('c:') ? x === 'c:' + c.country : c.states.some((st) => x === `s:${st.name}|${c.country}`)));
+    out.region = out.region.filter(has);
+  }
+  return out;
 }
 
 // ---------- inside a mountain

@@ -41,6 +41,7 @@ ap.add_argument("--mpp", type=float, default=1.0, help="photo metres per pixel")
 ap.add_argument("--json", default=None, help="write per-run results here")
 ap.add_argument("--shift", action="store_true", help="test whether the whole map is shifted against the photo, then stop")
 ap.add_argument("--widths", action="store_true", help="save the measured widths to tools/widths/<id>.json (used by build_zones.py)")
+ap.add_argument("--review", default=None, help="the previous (live) map's resort.json: look only at runs whose line differs from it, score the old and new line on the photo (share lying on a visible cleared run) and, with --debug, save a before/after picture; --json writes the scores (tools/line_checks.py moves reads them)")
 ap.add_argument("--debug", default=None, help="save a picture per run in this folder (photo, drawn line red, found line cyan)")
 A = ap.parse_args()
 RANGE = A.range
@@ -290,7 +291,13 @@ def picture(t, r):
         a = np.array(u["pts"], dtype=float).reshape(-1, 2)
         if a[:, 0].max() < x0 or a[:, 0].min() > x1 or a[:, 1].max() < y0 or a[:, 1].min() > y1: continue
         d.line(f(a), fill=(255, 220, 0), width=1)
-    d.line(f(r["base"]), fill=(255, 0, 0), width=3); d.line(f(r["xy"]), fill=(0, 255, 255), width=3)
+    if r.get("labels"):      # --review: the old line on the left, the new one on the right, same photo
+        a, b = im.copy(), im.copy()
+        for pic, line, col, text in ((a, r["base"], (255, 0, 0), r["labels"][0]), (b, r["xy"], (0, 255, 255), r["labels"][1])):
+            dd = ImageDraw.Draw(pic); dd.line(f(line), fill=col, width=3); dd.rectangle((0, 0, 8 * len(text) + 8, 16), fill=(0, 0, 0)); dd.text((4, 2), text, fill=col)
+        im = Image.new("RGB", (a.width * 2 + 6, a.height)); im.paste(a, (0, 0)); im.paste(b, (a.width + 6, 0))
+    else:
+        d.line(f(r["base"]), fill=(255, 0, 0), width=3); d.line(f(r["xy"]), fill=(0, 255, 255), width=3)
     im.save(f"{A.debug}/{(t['name'] or str(t['osm'])).replace('/', '_')}_{t['osm']}.jpg", quality=85)
 
 
@@ -315,13 +322,23 @@ def near(ua, p, d):
 
 # ---------------------------------------------------------------- which runs
 trails = R["trails"]
-if A.only == "traced": sel = [t for t in trails if t.get("traced")]
+if A.review:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import line_checks
+    moved = line_checks.moved_runs(json.load(open(A.review)), R)
+    before_of = {id(ta): (tb, mean, mx) for tb, ta, mean, mx in moved}
+    sel = [ta for _, ta, _, _ in moved]
+elif A.only == "traced": sel = [t for t in trails if t.get("traced")]
 elif A.only == "all": sel = [t for t in trails if not t.get("glade") and t["len"] >= 150]
 elif A.only.startswith("osm:"):
     ids = set(A.only[4:].split(",")); sel = [t for t in trails if str(t["osm"]) in ids]
 else:
     names = set(A.only.split(",")); sel = [t for t in trails if t["name"] in names]
 
+if A.review and not sel:
+    print("0 moved runs")
+    if A.json: json.dump([], open(A.json, "w"))
+    raise SystemExit
 # threshold from the photo cells under the selected runs
 samp = []
 for t in sel:
@@ -335,6 +352,37 @@ samp = np.array(samp)
 if not len(samp): raise SystemExit("no photos for this area")
 THR = (otsu(samp[:, 0]), otsu(samp[:, 1]))
 print(f"{A.rid}: {len(sel)} runs, {len(cells)} photo cells, brightness threshold {THR[0]:.0f}, texture threshold {THR[1]:.1f}")
+
+def cut_score(pts):
+    """Share of the line lying on a visible cleared run: the photo shows an open strip at least 4 m wide under the
+    line, with forest on both sides within RANGE (open bowls and treeless ground do not count). None without photo."""
+    xy_, _ = resample(pts, STEP)
+    if len(xy_) < 4: return None
+    O, _ = sections(xy_)
+    have = ~np.isnan(O).all(axis=1)
+    if have.mean() < 0.7: return None
+    z = int(np.argmin(np.abs(OFFS)))
+    C = centredness(O)
+    bounded = np.array([(O[i, :z] < 0.5).any() and (O[i, z + 1:] < 0.5).any() for i in range(len(O))])
+    return round(float(((C[:, z] >= 4) & bounded)[have].mean()), 3)
+
+
+if A.review:
+    rows = []
+    for t in sel:
+        tb, mean, mx = before_of[id(t)]
+        cb, ca = cut_score(tb["pts"]), cut_score(t["pts"])
+        tree = bool(t.get("glade")) or any(w in (t["name"] or "").lower() for w in ("glade", "woods", "trees", "forest", "wald"))
+        rows.append({"name": t["name"], "osm": t["osm"], "len": t["len"], "moved_mean": round(mean, 1), "moved_max": round(mx, 1),
+                     "cut_before": cb, "cut_after": ca, "tree": tree})
+        print(f"  {t['name'] or '#' + str(t['osm'])}: moved {mean:.0f} m on average, {mx:.0f} m at most; photo-cut score {cb} -> {ca}"
+              + ("  (tree run: never moved on photo evidence)" if tree else "") + ("" if cb is not None and ca is not None else "  (no photo)"))
+        if A.debug and cb is not None:
+            picture(t, {"base": resample(tb["pts"], STEP)[0], "xy": resample(t["pts"], STEP)[0],
+                        "labels": (f"before {cb:.2f}", f"after {ca:.2f}")})
+    print(f"{len(rows)} moved runs")
+    if A.json: json.dump(rows, open(A.json, "w"), indent=1)
+    raise SystemExit
 
 if A.shift:
     # Sample every run every 20 m; for each whole-map shift, the share of samples on open ground. A map traced

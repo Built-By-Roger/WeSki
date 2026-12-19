@@ -45,7 +45,7 @@ function setLayers(region) {
   map.eachLayer((l) => { if (l instanceof L.TileLayer || l instanceof L.GridLayer) map.removeLayer(l); });
   const all = [...publicLayers(region), ...ownLayers(S.R, S.heights, S.canopy)];
   const bases = {}, overs = {};
-  for (const x of all) (x.kind === 'base' ? bases : overs)[x.note ? `${x.name} <small>(${x.note})</small>` : x.name] = x.layer;
+  for (const x of all) (x.kind === 'base' ? bases : overs)[x.note ? `${esc(x.name)} <small>(${esc(x.note)})</small>` : esc(x.name)] = x.layer;
   baseOn = all.find((x) => x.kind === 'base');
   baseOn.layer.addTo(map);
   layerControl = L.control.layers(bases, overs, { collapsed: true, position: 'topright' }).addTo(map);
@@ -275,9 +275,9 @@ function renderSel() {
   const osm = !traced && item.osm ? item.osm : null;
   const facts = [];
   if (item.isNew) facts.push(lift ? esc(item.kind) : levelText(item), 'new, not saved yet');
-  else if (lift) facts.push(`${esc(item.kind)}`, `${item.len} m long`, `${item.bot} → ${item.top} m`);
-  else facts.push(levelText(item), `${item.len} m long`, `${item.top} → ${item.bot} m`);
-  if (osm) facts.push(`<a href="https://www.openstreetmap.org/way/${osm}" target="_blank" rel="noopener">OpenStreetMap way ${osm}</a>`);
+  else if (lift) facts.push(`${esc(item.kind)}`, `${esc(item.len)} m long`, `${esc(item.bot)} → ${esc(item.top)} m`);
+  else facts.push(levelText(item), `${esc(item.len)} m long`, `${esc(item.top)} → ${esc(item.bot)} m`);
+  if (osm) facts.push(`<a href="https://www.openstreetmap.org/way/${esc(osm)}" target="_blank" rel="noopener">OpenStreetMap way ${esc(osm)}</a>`);
   if (traced) facts.push('drawn by hand');
   const flags = [];
   if (hidden) flags.push(`<div class="flag grey">Hidden from the app: ${esc(hidden)}</div>`);
@@ -626,7 +626,7 @@ function renderProblems() {
     html += '<h3>Reports from skiers</h3><ul class="probs">';
     for (const [i, p] of S.probs.entries()) {
       n++;
-      html += `<li data-r="${i}"><b>${esc(p.level?.toUpperCase() || '')}</b> ${esc(p.kind)}${p.name ? `: ${esc(p.name)}` : ''}${p.should?.name ? ` → should be ${esc(p.should.name)}` : ''}<div class="small muted">${esc((p.why || [])[0] || '')}</div></li>`;
+      html += `<li data-r="${esc(i)}"><b>${esc(p.level?.toUpperCase() || '')}</b> ${esc(p.kind)}${p.name ? `: ${esc(p.name)}` : ''}${p.should?.name ? ` → should be ${esc(p.should.name)}` : ''}<div class="small muted">${esc((p.why || [])[0] || '')}</div></li>`;
     }
     html += '</ul>';
   }

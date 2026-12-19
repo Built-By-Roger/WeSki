@@ -32,8 +32,8 @@ Not built yet: phase 3, Live Activity, and a watch-side unit test target.
    widget reads the watch app's last snapshot through it). The iPhone app's own App ID does not need it.
 3. Make an App Store distribution profile for each of the two, and add them as repository secrets
    `IOS_WATCH_PROFILE_BASE64` and `IOS_WATCH_WIDGET_PROFILE_BASE64` (base64, like `IOS_PROFILE_BASE64`).
-4. Set the repository variable `WATCH_IN_TESTFLIGHT` to `true`. The next merge to `main` then signs all three targets
-   and uploads them in one build. To take the watch out again, set it to anything else.
+4. Set the repository variable `WATCH_IN_TESTFLIGHT` to `true`. The next published release or manual iPhone beta run
+   on `main` then signs all three targets and uploads them in one build. To take the watch out again, set it to anything else.
 
 ## The idea in one paragraph
 

@@ -1,0 +1,38 @@
+{
+ "id": "charmant-hiuchi-snow",
+ "name": "シャルマン火打, Charmant Hiuchi Snow",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/349679854",
+ "include_ways": [
+  455174786,
+  455174787,
+  455174788
+ ],
+ "osm_bbox": [
+  138.059,
+  36.988,
+  138.0798,
+  37.0085
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "7d5f3e2697876f3830b845b28ee60f20aed569a7",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1475",
+  "web": "https://charmant-hiuchi.jp/"
+ },
+ "area_name": "シャルマン火打",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

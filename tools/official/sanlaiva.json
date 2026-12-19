@@ -1,0 +1,22 @@
+{
+ "source": "Sanlaiva official course guide (sanlaiva.com/gerende, 7 courses with level and length). Japanese scheme: beginner green, intermediate red, advanced black.",
+ "fetched": "2026-12-17",
+ "runs": {
+  "セントラルコース": 2,
+  "チャンピオンコース": 2,
+  "ファミリーコース": 2,
+  "ホワイトコースA": 0,
+  "ホワイトコースB": 0,
+  "ユートピアコース": 2
+ },
+ "scheme": "colour",
+ "map_names": {
+  "White Course A": "ホワイトコースA",
+  "White Course B": "ホワイトコースB",
+  "Champion Course": "チャンピオンコース",
+  "Central Course": "セントラルコース",
+  "Family Course": "ファミリーコース",
+  "Utopia Course": "ユートピアコース"
+ },
+ "notes": "チャンピオンコース and ファミリーコース are listed as intermediate and beginner: the harder level is taken. ダイナミックコース and パノラマコース are listed as closed with no level, so they keep the map's rating."
+}

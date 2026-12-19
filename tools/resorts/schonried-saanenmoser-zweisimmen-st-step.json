@@ -1,0 +1,51 @@
+{
+ "id": "schonried-saanenmoser-zweisimmen-st-step",
+ "name": "Schönried - Saanenmöser - Zweisimmen - St. Stephan",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/665163885",
+ "include_ways": [
+  31738566,
+  31758289,
+  31758290,
+  31758291,
+  31758292,
+  31758294,
+  31763085,
+  31763321,
+  31763375,
+  32031672,
+  34560069,
+  34560089,
+  49685031,
+  86249808,
+  95409407,
+  327170711
+ ],
+ "osm_bbox": [
+  7.2877,
+  46.4822,
+  7.3937,
+  46.5552
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "7512fc8f0f012bbc88e7e68cb48fdf60b8053429",
+  "cc": "CH",
+  "runs": 74,
+  "lifts": 16,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.gstaad.ch/"
+ },
+ "area_name": "Schönried - Saanenmöser - Zweisimmen - St. Stephan",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

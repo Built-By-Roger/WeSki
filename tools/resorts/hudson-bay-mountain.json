@@ -1,0 +1,40 @@
+{
+ "id": "hudson-bay-mountain",
+ "name": "Hudson Bay Mountain",
+ "region": "British Columbia, Canada",
+ "tz": "America/Vancouver",
+ "auto": true,
+ "area_osm": "way/1135215380",
+ "include_ways": [
+  101303228,
+  101303247,
+  101303259,
+  101303268
+ ],
+ "osm_bbox": [
+  -127.2883,
+  54.7576,
+  -127.1946,
+  54.7957
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "3bb5825af05cc8cbb080ac4209e4d37b3e4c0452",
+  "cc": "CA",
+  "runs": 45,
+  "lifts": 4,
+  "rated": 0.978,
+  "skimap": "38",
+  "web": "https://hudsonbaymountain.ca/"
+ },
+ "area_name": "Hudson Bay Mountain",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 61%, 30 m 39%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 60.6,
+  "30m": 39.4
+ }
+}

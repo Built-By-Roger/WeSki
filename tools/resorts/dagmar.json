@@ -1,0 +1,39 @@
+{
+ "id": "dagmar",
+ "name": "Dagmar",
+ "region": "Ontario, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "relation/5428744",
+ "include_ways": [
+  257947944,
+  257947945,
+  257947946,
+  257947947,
+  257947948,
+  257947949
+ ],
+ "osm_bbox": [
+  -79.0646,
+  44.0059,
+  -79.0526,
+  44.0147
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "86dc14be714c84a67b3fb3593028410155d83a82",
+  "cc": "CA",
+  "runs": 18,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "139",
+  "web": "https://www.skidagmar.com/"
+ },
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

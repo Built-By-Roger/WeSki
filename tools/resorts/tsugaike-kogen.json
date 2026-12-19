@@ -1,0 +1,57 @@
+{
+ "id": "tsugaike-kogen",
+ "name": "栂池高原, Tsugaike Kogen",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/773558920",
+ "include_ways": [
+  206496285,
+  206506544,
+  206628176,
+  206628177,
+  206628848,
+  309732711,
+  309732712,
+  309732713,
+  309732714,
+  309732715,
+  309732716,
+  309732717,
+  309732718,
+  309732719,
+  375409888
+ ],
+ "osm_bbox": [
+  137.8185,
+  36.7396,
+  137.8748,
+  36.776
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "0cbcc6a3e3481cdc6750911f4cfe7c412563905f",
+  "cc": "JP",
+  "runs": 36,
+  "lifts": 15,
+  "rated": 0.861,
+  "skimap": "1680",
+  "web": "https://www.tsugaike.gr.jp/"
+ },
+ "area_name": "栂池高原",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Tsugaike Ropeway"
+ ],
+ "isolated_notes": {
+  "Tsugaike Ropeway": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Tsugaike Ropeway"
+}

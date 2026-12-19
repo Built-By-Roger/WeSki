@@ -1,0 +1,96 @@
+{
+ "id": "engelberg-titlis",
+ "name": "Engelberg Titlis",
+ "region": "Nidwalden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9202820",
+ "include_ways": [
+  14968159,
+  14968163,
+  14968166,
+  14968168,
+  14968171,
+  14968174,
+  23345217,
+  26691873,
+  31869548,
+  40399282,
+  52315350,
+  105068746,
+  105068763,
+  105068765,
+  330855836,
+  719574404,
+  719574405,
+  968150754,
+  969609557,
+  1079129619,
+  1387051174,
+  1528211013
+ ],
+ "osm_bbox": [
+  8.3568,
+  46.7635,
+  8.444,
+  46.8236
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "97e9df8fc8d999cf9e62628866e49af00598fba0",
+  "cc": "CH",
+  "runs": 96,
+  "lifts": 22,
+  "rated": 0.927,
+  "skimap": "1005",
+  "web": "https://www.engelberg.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Luftseilbahn Gerschnialp-Trübsee"
+ ],
+ "isolated_lifts": [
+  "Kinderskilift \"Snowtubing\""
+ ],
+ "isolated_notes": {
+  "Kinderskilift \"Snowtubing\"": "rule: tubing or sledding lift"
+ },
+ "extra_lifts": [
+  {
+   "name": "Standseilbahn Engelberg-Gerschnialp",
+   "kind": "funicular",
+   "both": true,
+   "pts": [
+    [
+     8.3956065,
+     46.8160291
+    ],
+    [
+     8.3924661,
+     46.8126593
+    ]
+   ],
+   "rail": true
+  }
+ ],
+ "lifts_note": "OpenSkiMap counts the Engelberg-Gerschnialp funicular as 8 ways and an abandoned t-bar; the map has the funicular once (extra_lifts) and no abandoned lift, so 22 lifts",
+ "links": [
+  [
+   "Titlis Connect (top)",
+   "Luftseilbahn Titlis-Rotair (top)"
+  ]
+ ],
+ "links_notes": {
+  "Titlis Connect (top) -> Luftseilbahn Titlis-Rotair (top)": "the two cable cars reach the Titlis summit station area about 96 m apart; skiers walk between the stations (Titlis Connect is a 2024 cable car that also carries guests while the Rotair is rebuilt)"
+ },
+ "way_names": {
+  "111531307": "6 Talabfahrt Kanonenrohr Trübsee - Engelberg",
+  "1503608541": "6 Talabfahrt Kanonenrohr Trübsee - Engelberg"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "oak-mountain-center",
+ "name": "Oak Mountain Ski Center",
+ "region": "New York, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "include_ways": [
+  232204354,
+  232205983,
+  232243381,
+  232243386
+ ],
+ "osm_bbox": [
+  -74.3776,
+  43.5057,
+  -74.3464,
+  43.5328
+ ],
+ "openskimap": {
+  "id": "1b1e559c38116f042c97bb4298811de00600afdd",
+  "cc": "US",
+  "runs": 21,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "294",
+  "web": "https://oakmountainski.com/oak/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tube Tow"
+ ],
+ "isolated_notes": {
+  "Tube Tow": "rule: tubing or sledding lift"
+ },
+ "hold": "1 runs climb more than 12 m"
+}

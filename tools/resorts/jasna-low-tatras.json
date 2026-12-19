@@ -1,0 +1,67 @@
+{
+ "id": "jasna-low-tatras",
+ "name": "Jasna Low Tatras",
+ "region": "Banska Bystrica, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/1134776178",
+ "include_ways": [
+  9916414,
+  22823461,
+  22823462,
+  22823464,
+  22823465,
+  22823628,
+  30605796,
+  30605800,
+  52290746,
+  98750096,
+  156925228,
+  183775630,
+  183775649,
+  202740570,
+  202740622,
+  265929027,
+  474405051,
+  521017956,
+  775826322,
+  775826323,
+  775826324,
+  1094554556,
+  1150576242,
+  1421151375,
+  1432716233,
+  1432716908
+ ],
+ "osm_bbox": [
+  19.5387,
+  48.9178,
+  19.6188,
+  48.983
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "cd6cd576ac1a8785d423d174200b9a4a920df1e1",
+  "cc": "SK",
+  "runs": 185,
+  "lifts": 26,
+  "rated": 1.0,
+  "skimap": "1955",
+  "web": "https://www.jasna.sk/"
+ },
+ "area_name": "Jasna Low Tatras",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Pošta Connecting and Sledding Lift"
+ ],
+ "isolated_notes": {
+  "Pošta Connecting and Sledding Lift": "rule: tubing or sledding lift"
+ }
+}

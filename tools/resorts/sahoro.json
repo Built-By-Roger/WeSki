@@ -1,0 +1,48 @@
+{
+ "id": "sahoro",
+ "name": "十勝サホロリゾート, Sahoro",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/934055659",
+ "include_ways": [
+  327561018,
+  327562187,
+  327562191,
+  327565009,
+  327565018,
+  327566833,
+  327566841,
+  786502735,
+  967692900
+ ],
+ "osm_bbox": [
+  142.7758,
+  43.1637,
+  142.8157,
+  43.1885
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "a73e229e5df646f6a8ee9cfb70d853d4dee17def",
+  "cc": "JP",
+  "runs": 43,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "1280",
+  "web": "https://www.sahoro.co.jp/"
+ },
+ "area_name": "十勝サホロリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "rename": {
+  "Centrar Bowl Way": "Center Bowl Way",
+  "Centrar Avenue": "Central Avenue"
+ }
+}

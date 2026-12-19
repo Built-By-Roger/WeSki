@@ -1,0 +1,39 @@
+{
+ "id": "shinshu-matsumoto-nomugitoge",
+ "name": "信州松本 野麦峠スキー場, Shinshu-Matsumoto Nomugitoge",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201230619",
+ "include_ways": [
+  453532978,
+  453532979,
+  453532980,
+  453532981
+ ],
+ "osm_bbox": [
+  137.7046,
+  36.0408,
+  137.741,
+  36.0529
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "20368184c46adce31437237ec16fcc18b9f42acf",
+  "cc": "JP",
+  "runs": 11,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1666",
+  "web": "http://www.gakutoresort.jp/"
+ },
+ "area_name": "信州松本 野麦峠スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

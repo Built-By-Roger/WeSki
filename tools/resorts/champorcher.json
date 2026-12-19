@@ -1,0 +1,42 @@
+{
+ "id": "champorcher",
+ "name": "Champorcher",
+ "region": "Valle D'Aosta, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/1227290820",
+ "include_ways": [
+  59108625,
+  59109225,
+  59170805,
+  59171547,
+  298433879,
+  298433880,
+  298433886
+ ],
+ "osm_bbox": [
+  7.5485,
+  45.5976,
+  7.611,
+  45.6245
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4c50c0aa6c2c2dbdbb9c8c2f2fecbe5814cecc06",
+  "cc": "IT",
+  "runs": 34,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "4196",
+  "web": "http://www.monterosa-ski.com/"
+ },
+ "area_name": "Champorcher",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

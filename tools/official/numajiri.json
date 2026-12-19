@@ -1,0 +1,13 @@
+{
+ "source": "Numajiri 2026-27 gelande map (skimap.org 46478): legend colours (light blue beginner, red intermediate, dark blue advanced), read by hand",
+ "fetched": "2026-12-15",
+ "runs": {
+  "しゃくなげコース": 2,
+  "しらかばコース": 3,
+  "チャレンジコース": 2,
+  "ファミリーコース": 0,
+  "ポニーコース": 0,
+  "ポプラコース": 2
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "kuzuryu",
+ "name": "九頭竜スキー場, Kuzuryu",
+ "region": "Fukui Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1189287861",
+ "include_ways": [
+  452687635,
+  452687636,
+  452687637,
+  452687638
+ ],
+ "osm_bbox": [
+  136.6497,
+  35.8887,
+  136.6647,
+  35.9019
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "8ec971f1a1de35b227b1c5af70fde1d010451318",
+  "cc": "JP",
+  "runs": 8,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1579",
+  "web": "https://www.kuzuryu-skiland.com/"
+ },
+ "area_name": "九頭竜スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

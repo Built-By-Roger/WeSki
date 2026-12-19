@@ -1,10 +1,32 @@
-// The preview site for a branch (tools/preview/deploy.mjs). Separate from the live app: its own Worker, no groups,
-// accounts or payments; it only reads the map bucket.
+// The preview site for a branch (tools/preview/deploy.mjs). Separate from the live app: its own Worker with its own
+// accounts, groups and limits, Paddle's test account (the sandbox), and no scheduled jobs. It only reads the map bucket.
 {
   "name": "skiwithme-preview",
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "preview_urls": false,
-  "r2_buckets": [{ "binding": "MAPS", "bucket_name": "skiwithme-maps" }]
+  // photos, app icons and Forecast data of the same code (deploy.mjs puts them there); the Worker answers every request
+  "assets": { "directory": ".build/site", "binding": "ASSETS", "run_worker_first": true },
+  "r2_buckets": [{ "binding": "MAPS", "bucket_name": "skiwithme-maps" }],
+  // A store belongs to the Worker that declares it. Never add "script_name" here: that would open the live app's stores.
+  "durable_objects": {
+    "bindings": [
+      { "name": "GROUPS", "class_name": "GroupRoom" },
+      { "name": "ACCOUNTS", "class_name": "Accounts" },
+      { "name": "RESORTLOG", "class_name": "ResortLog" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GroupRoom", "Accounts", "ResortLog"] }],
+  // Secrets, set by the owner on this Worker in the Cloudflare dashboard ("Test site" in docs/DEVELOPMENT_PROCESS.md):
+  // TEST_EMAILS (who may sign in), RESEND_API_KEY, PADDLE_WEBHOOK_SECRET and PADDLE_API_KEY of the test account.
+  // The token and price ids below are the test account's; they are not secret.
+  "vars": {
+    "RADAR_ALPS_PREFIX": "preview/radar/alps",
+    "RADAR_GRIDS_PREFIX": "preview/radar/grids", // the test site's copy of the radar grids (#559, docs/RADAR.md)
+    "MAIL_FROM": "SkiWithMe test site <signin@builtbyroger.app>",
+    "PADDLE_ENV": "sandbox",
+    "PADDLE_CLIENT_TOKEN": "test_03c17e15405c60d04760a656641",
+    "PADDLE_PRICES": "{\"pri_01m7xyhm3habdpnghh36ah1etv\":\"day\",\"pri_01m7xyk6z28t41kfe9d1n0qmqt\":\"week\",\"pri_01m7xyme122wvrre3pq6b8nawf\":\"season\",\"pri_01m7xyn989mnvsga49aqcd5729\":\"crew\"}"
+  }
 }

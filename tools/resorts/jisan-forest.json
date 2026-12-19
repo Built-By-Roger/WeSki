@@ -1,0 +1,47 @@
+{
+ "id": "jisan-forest",
+ "name": "지산포레스트리조트, Jisan Forest",
+ "region": "Kyeongki-Do, South Korea",
+ "tz": "Asia/Seoul",
+ "auto": true,
+ "area_osm": "way/471307387",
+ "include_ways": [
+  535718867,
+  535718868,
+  535718869,
+  535718870,
+  535718871
+ ],
+ "osm_bbox": [
+  127.3348,
+  37.2067,
+  127.3513,
+  37.2209
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "7d119ab78a14af317f68baa4a5ac0fe113f815bd",
+  "cc": "KR",
+  "runs": 9,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1212",
+  "web": "https://www.jisanresort.co.kr/"
+ },
+ "area_name": "지산포레스트리조트",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift, Lift, Lift"
+}

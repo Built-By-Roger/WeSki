@@ -1,0 +1,78 @@
+{
+ "id": "san-martino-di-castrozza-passo-rolle",
+ "name": "San Martino di Castrozza - Passo Rolle",
+ "region": "Trento, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/7752047",
+ "include_ways": [
+  23450262,
+  23450264,
+  39275726,
+  39275727,
+  58178097,
+  58178103,
+  58178110,
+  58178122,
+  58230679,
+  58230680,
+  58230683,
+  60638450,
+  97089628,
+  103537053,
+  103537071,
+  103537079,
+  159499260,
+  325843978,
+  325845143,
+  767910846,
+  1219838097
+ ],
+ "osm_bbox": [
+  11.7474,
+  46.2303,
+  11.8375,
+  46.3076
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "11b4273361f22eb084db41a3270d66fe1db2e7c1",
+  "cc": "IT",
+  "runs": 64,
+  "lifts": 21,
+  "rated": 0.984,
+  "skimap": "2082",
+  "web": "https://www.sanmartino.com/"
+ },
+ "area_name": "San Martino di Castrozza - Passo Rolle",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Cabinovia Colverde",
+  "Castellazzo",
+  "Cimon",
+  "Ferrari",
+  "Funivia Rosetta",
+  "Magic carpet",
+  "Paradiso",
+  "Prà Nasse",
+  "Rolle"
+ ],
+ "isolated_notes": {
+  "Paradiso": "Passo Rolle sector: a separate part of the ski area a few kilometres up the road from San Martino, reached by road and the resort's ski bus, not by lifts or runs",
+  "Ferrari": "Passo Rolle sector: a separate part of the ski area a few kilometres up the road from San Martino, reached by road and the resort's ski bus, not by lifts or runs",
+  "Cimon": "Passo Rolle sector: a separate part of the ski area a few kilometres up the road from San Martino, reached by road and the resort's ski bus, not by lifts or runs",
+  "Castellazzo": "Passo Rolle sector: a separate part of the ski area a few kilometres up the road from San Martino, reached by road and the resort's ski bus, not by lifts or runs",
+  "Rolle": "Passo Rolle sector: a separate part of the ski area a few kilometres up the road from San Martino, reached by road and the resort's ski bus, not by lifts or runs",
+  "Magic carpet": "Passo Rolle sector: a separate part of the ski area a few kilometres up the road from San Martino, reached by road and the resort's ski bus, not by lifts or runs",
+  "Cabinovia Colverde": "valley cable car up to the Rosetta plateau; no run on this map starts at its top (the plateau is for walkers and ski tourers)",
+  "Funivia Rosetta": "valley cable car up to the Rosetta plateau; no run on this map starts at its top (the plateau is for walkers and ski tourers)",
+  "Prà Nasse": "children's tows beside the village station of the Colverde cable car; no run on this map joins them"
+ }
+}

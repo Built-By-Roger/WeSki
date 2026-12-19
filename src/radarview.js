@@ -3,8 +3,13 @@
 // sees the mountain well enough (Alaska: live radar only). Pictures come from /api/radar (worker/radar.js); the maths
 // is in src/radar.js, which also says which source serves a mountain (USA, Alaska, Canada, Japan, the Alps).
 // sheetWeather() puts radarCard()'s HTML on the page; paintRadar() then draws into it and keeps it up to date.
+// Since #558 the first two hours after the live radar are a nowcast (src/radarnowcast.js): the newest radar picture
+// carried on along its own motion, blended into the model between one and two hours (France: Météo-France's own).
+import { esc } from './safetext.js';
 import { t } from './i18n.js';
-import { box, project, coverage, toGrid, rainSnowGrid, tilesFor, cellColour, describe, trend, outlook, dbzOf, dbzOfForecast, dbzOfCaModel, dbzOfJp, dbzOfDe, dbzOfEuModel, SIZE, HALF_KM, MIN_DBZ, SOURCES, onThirdHour } from './radar.js';
+import { bridge, sourceNowcast, nowcastParts } from './radarnowcast.js';
+import { box, project, coverage, toGrid, rainSnowGrid, tilesFor, cellColour, describe, trend, outlook, dbzOf, dbzOfForecast, dbzOfCaModel, dbzOfJp, dbzOfDe, dbzOfEuModel, SIZE, HALF_KM, MIN_DBZ, SOURCES, onThirdHour, fitTicks } from './radar.js';
+import { alpsCoverage, alpsApply, alpsBitmap, wholeBox, paintAlpsNote } from './radar_alps.js';   // the Swiss and Austrian mountains' own radar (#561)
 
 const FRESH_MS = 2 * 60e3, REFRESH_MS = 10 * 60e3, FRAME_MS = 650, FAST_MS = 230, HOLD_MS = 1600;   // time per picture while playing: live radar, forecast, and the wait at the end
 let st = null;      // { id, cov, bx, frames: [{ time, layer (canvas), say, now | future }], i, playing, picked, init, sig, at, error, loading }
@@ -13,15 +18,16 @@ let ctx = null;     // the newest options from paintRadar
 
 /** The card's HTML for a mountain, or '' where there are no pictures to show (no source for it). */
 export function radarCard(place) {
-  const cov = coverage(place);
+  const cov = alpsCoverage(place, coverage(place));
   if (cov.tier === 'none') return '';
   const bar = (snow) => `<i class="rk" style="background:linear-gradient(90deg,${[0, 0.34, 0.67, 1].map((k) => { const c = cellColour(MIN_DBZ + k * (snow ? 28 : 45), snow); return `rgb(${c[0]},${c[1]},${c[2]})`; }).join(',')})"></i>`;
   const key = (snow) => `<div class="rk-col"><b>${t(snow ? 'Snow' : 'Rain')}</b>${bar(snow)}<div class="rk-steps"><span>${t('Light')}</span><span>${t('Moderate')}</span><span>${t('Heavy')}</span></div></div>`;
   const hours = SOURCES[cov.src].hours;
   const limited = t(cov.ridges ? 'Ridges block the lowest radar beams here: light snow from low clouds may not show on the live radar.' : 'Light snow from low clouds may not show on the live radar here.');
   // Alaska has live radar only: there a poor view is still shown, with its warning
-  const note = cov.tier === 'poor' ? (hours ? t('Forecast only: no weather radar sees this mountain well.') : limited) : cov.tier === 'limited' ? limited : '';
-  return `<div class="card radar" id="radar-card"><h3>${hours ? t('Radar · next {0} hours', hours) : t('Radar')}</h3>
+  // (a mountain only a Swiss radar reaches gets its note once the pictures are in: paintAlpsNote)
+  const note = cov.tier === 'poor' ? (hours ? t('Forecast only: no weather radar sees this mountain well.') : limited) : cov.tier === 'limited' && !cov.swissOnly ? limited : '';
+  return `<div class="card radar" id="radar-card"><h3>${hours ? t('Radar · next {0} hours', +hours) : t('Radar')}</h3>
     <div class="radar-map"><canvas id="radar-cv" role="img" aria-label="${t('Radar')}"></canvas><span class="radar-time" id="radar-time"></span></div>
     <div class="radar-bar"><button class="radar-play" data-act="radar-play" aria-label="${t('Play the radar')}">▶</button>
       <div class="radar-track"><div class="radar-parts" id="radar-parts"></div><input type="range" id="radar-slide" min="0" max="0" step="0.01" value="0" aria-label="${t('Time')}"><div class="radar-ticks" id="radar-ticks"></div></div></div>
@@ -30,11 +36,13 @@ export function radarCard(place) {
     <p class="radar-now sub" id="radar-now"></p>
     <div class="radar-key">${key(1)}${key(0)}</div>
     <div class="radar-marks"><span><i class="rm-me"></i>${t('This mountain')}</span><span><i class="rm-dot"></i>${t('Other mountains')}</span></div>
-    <p class="radar-note">${hours ? t('Model forecast: timing and places are approximate.') : ''}${note ? ' ' + note : ''} <a href="/legal/credits#wx-radar" target="_blank" rel="noopener noreferrer">${t('Credits')}</a></p>
+    <p class="radar-note">${hours ? t('Model forecast: timing and places are approximate.') : ''}<span id="radar-tier">${note ? ' ' + esc(note) : ''}</span><span id="radar-nc"></span> <a href="/legal/credits#wx-radar" target="_blank" rel="noopener noreferrer">${t('Credits')}</a></p>
   </div>`;
 }
 
 const bitmap = async (url) => {
+  const whole = wholeBox(url);   // a picture of a whole area (the Alps' own radar): this mountain's square is cut out of it
+  if (whole) return alpsBitmap(url, whole, box(...['lat', 'lon'].map((k) => +new URLSearchParams(url.split('?')[1]).get(k))), SIZE);
   const r = await fetch(url);
   if (!r.ok) throw new Error(`radar ${r.status}`);
   const bmp = await createImageBitmap(await r.blob());
@@ -161,44 +169,53 @@ async function loadLines(bx) {
 }
 
 async function load(place, data) {
-  const cov = coverage(place), bx = box(place.lat, place.lon), st0 = st, same = st0?.id === place.id;
+  const cov = alpsCoverage(place, coverage(place)), bx = box(place.lat, place.lon), st0 = st, same = st0?.id === place.id;
   // a refresh of the same mountain keeps what is on screen, the slider and a playing loop until the new pictures are in
   const mine = (st = { id: place.id, cov, bx, frames: same ? st0.frames : [], ground: same ? st0.ground : null, ext: place.ext, i: same ? st0.i : 0,
     playing: same && !!st0.playing, picked: same && !!st0.picked, last: same ? st0.last : null, held: same ? st0.held : 0,
     init: same ? st0.init : null, sig: same ? st0.sig : null, loading: true, at: Date.now() });
   if (!mine.frames.length) lines = null;
   try {
-    const src = cov.src, plan = data || (await fetch(`/api/radar?src=${src}`).then((r) => (r.ok ? r.json() : Promise.reject(new Error('radar')))));
+    const src = cov.src, plan = data || (await askPlan(src).then((a) => a || Promise.reject(new Error('radar'))));
+    // the pictures come from the source that answered (France falls back to the Alps' on a server without 'fr')
+    const via = plan.src || src;
     const at = `lat=${place.lat.toFixed(2)}&lon=${place.lon.toFixed(2)}`;
     if (!mine.ground) loadGround(mine, at);
+    mine.alpsNowcast = !!alpsApply(plan, place, cov)?.nowcast;   // MeteoSwiss's live radar and Austria's nowcast where they reach
     // live radar only where a radar sees the mountain (Alaska, with no forecast, always shows it): the newest picture
     // and those about 20 and 40 minutes before it
-    const past = cov.tier === 'poor' && SOURCES[src].hours ? [] : plan.live || [];
+    // France with Météo-France's pictures on (plan.mf): its live picture is shown whatever the German radar's reach
+    const past = cov.tier === 'poor' && SOURCES[src].hours && !plan.mf ? [] : plan.live || [];
+    const own = plan.mf ? plan.nowcast || [] : [];
     const next = plan.future || [];
     // one fetch per picture, however many frames share it (snow or rain changes little in 40 minutes: the newest type
     // picture serves every live frame)
     const got = new Map(), pic = (q) => {
       if (!q) return null;
-      if (!got.has(q)) got.set(q, (plan.tiles ? tiled(`/api/radar/tile?src=${src}&${q}`, bx) : bitmap(`/api/radar/img?src=${src}&${at}&${q}`)).catch(() => null));
+      if (!got.has(q)) got.set(q, (plan.tiles ? tiled(`/api/radar/tile?src=${src}&${q}`, bx) : bitmap(`/api/radar/img?src=${via}&${at}&${q}`)).catch(() => null));
       return got.get(q);
     };
-    const [live, fut] = await Promise.all([
+    const [live, fut, ownPics] = await Promise.all([
       Promise.all(past.map(async (f) => [await pic(f.q), await pic(f.qt), await pic(f.qs)])),
       Promise.all(next.map((f) => pic(f.q))),
+      Promise.all(own.map((f) => pic(f.q))),
     ]);
     if (st !== mine) return;
     const keep = mine.picked ? timeAt(mine) : null;   // the time the slider is at now (it may have played on meanwhile)
     // a frame coloured snow or rain by the temperature keeps its grid, so Summit / Base can recolour it (recolour());
     // forecast pictures have no snow-or-rain of their own, nor have Japan's live pictures
     const coldAt = (time) => !!ctx.coldIn(Math.max(0, (Date.parse(time) - Date.now()) / 3600e3));
-    const frame = (time, grid, extra) => ({ time, layer: layerOf(grid, extra.soft), say: describe(grid), ...extra, ...(extra.bytemp ? { grid, cold: !!grid.cold } : {}) });
-    const LIVE = { us: dbzOf, ak: dbzOf, jp: dbzOfJp, eu: dbzOfDe }, FUT = { us: dbzOfForecast, ca: dbzOfCaModel, jp: dbzOfJp, eu: dbzOfEuModel };
+    // every frame keeps its grid: the nowcast is made from them (and Summit / Base recolours those coloured by temperature)
+    const frame = (time, grid, extra) => ({ time, layer: layerOf(grid, extra.soft), say: describe(grid), ...extra, grid, cold: !!grid.cold });
+    // Météo-France's pictures (q l=p) are drawn by our server in the US radar's colours
+    const LIVE = { us: dbzOf, ak: dbzOf, jp: dbzOfJp, eu: dbzOfDe, fr: dbzOfDe }, FUT = { us: dbzOfForecast, ca: dbzOfCaModel, jp: dbzOfJp, eu: dbzOfEuModel, fr: dbzOfEuModel };
+    const reader = (f) => (/^l=p&/.test(f.q || '') ? dbzOf : LIVE[src]);
     const frames = [
       ...past.map((f, k) => {
         const [ref, type, snow] = live[k], now = k === past.length - 1;
         if (!ref && !snow) return null;
         if (src === 'ca') return frame(f.time, rainSnowGrid(ref, snow, SIZE), { now });
-        const cold = coldAt(f.time), grid = toGrid(ref, type, SIZE, cold, LIVE[src]);
+        const cold = coldAt(f.time), grid = toGrid(ref, type, SIZE, cold, reader(f));
         grid.cold = cold;
         return frame(f.time, grid, { now, bytemp: !f.qt });
       }),
@@ -206,14 +223,24 @@ async function load(place, data) {
         if (!fut[k]) return null;
         const cold = coldAt(f.time), grid = toGrid(fut[k], null, SIZE, cold, FUT[src]);
         grid.cold = cold;
-        return frame(f.time, grid, { future: true, soft: f.soft || false, bytemp: true });
+        // a source's own nowcast (JMA, Austria's INCA) is shown as the nowcast; the phone makes none over it
+        return frame(f.time, grid, { future: true, soft: f.soft || false, bytemp: true, ...(sourceNowcast(f) ? { nowcast: true, srcNc: true } : {}) });
       }),
     ].filter(Boolean);
     if (!frames.length) throw new Error('no pictures');
+    const ownGrids = own.map((f, k) => {
+      if (!ownPics[k]) return null;
+      const cold = coldAt(f.time), grid = toGrid(ownPics[k], null, SIZE, cold, reader(f));
+      grid.cold = cold;
+      return { time: f.time, grid };
+    }).filter(Boolean);
+    mine.parts = nowcastParts(src, frames, ownGrids);
+    const all = withNowcast(mine.parts, frames);
     // stay at the time the skier chose (or the nearest picture after it); otherwise show now
-    let i = keep ? frames.findIndex((f) => Date.parse(f.time) >= keep) : -1;
-    if (i < 0) i = Math.max(0, frames.findIndex((f) => f.now));
-    Object.assign(mine, { frames, i, loading: false, error: false, init: next.length ? plan.made || null : null, sig: sigOf(plan) });
+    let i = keep ? all.findIndex((f) => Date.parse(f.time) >= keep) : -1;
+    if (i < 0) i = Math.max(0, all.findIndex((f) => f.now));
+    // mf: Météo-France's live pictures are on the card (its "forecast only" note no longer applies)
+    Object.assign(mine, { frames: all, mf: !!plan.mf && frames.some((f) => !f.future), ncOwn: !!mine.parts?.own, ncKey: ncKey({ parts: mine.parts, frames: all }), i, loading: false, error: false, init: next.length ? plan.made || null : null, sig: sigOf(plan) });
   } catch {
     if (st !== mine) return;
     Object.assign(mine, { loading: false, error: true });
@@ -222,8 +249,28 @@ async function load(place, data) {
   loadLines(bx);
 }
 
+/** The frames with the nowcast between the live radar and the forecast (the model's own frames in that time give way). */
+function withNowcast(parts, frames) {
+  if (!parts) return frames;
+  const nc = bridge(parts);
+  if (!nc.length) return frames;
+  const end = Date.parse(nc[nc.length - 1].time);
+  const made = nc.map((b) => {
+    // coloured by temperature where the live radar was (the Alps, Météo-France): snow or rain by the hour's temperature, as the forecast
+    if (parts.bytemp) { const cold = !!ctx.coldIn(Math.max(0, (Date.parse(b.time) - Date.now()) / 3600e3)); for (let i = 0; i < b.grid.dbz.length; i++) if (b.grid.dbz[i]) b.grid.snow[i] = +cold; }
+    return { time: b.time, layer: layerOf(b.grid, b.w > 0.5), say: describe(b.grid), grid: b.grid, future: true, nowcast: true, w: b.w };
+  });
+  return [...frames.filter((f) => !f.future), ...made, ...frames.filter((f) => f.future && Date.parse(f.time) > end)];
+}
+
+/** The server's list of pictures, or null. France ('fr', #558) asks for the Alps' list when the server does not know 'fr' yet. */
+async function askPlan(src) {
+  const ask = (s) => fetch(`/api/radar?src=${s}`).then((r) => (r.ok ? r.json() : r.status === 400 && s === 'fr' ? ask('eu') : null));
+  return ask(src).catch(() => null);
+}
+
 /** What a /api/radar answer is made of: a refresh redraws only when the live pictures or the model run changed. */
-const sigOf = (a) => `${(a?.live || []).at(-1)?.time || ''}|${a?.made || ''}|${(a?.future || []).at(-1)?.q || ''}`;
+const sigOf = (a) => a?.alpsSig || `${(a?.live || []).at(-1)?.time || ''}|${a?.made || ''}|${(a?.future || []).at(-1)?.q || ''}|${a?.alps?.sig || ''}`;
 
 /**
  * Keep an open card up to date: every 10 minutes, and on coming back to the page, ask which pictures there are and
@@ -237,7 +284,7 @@ async function refresh(minAge) {
   const mine = st;
   try {
     mine.checked = Date.now();
-    const answer = await fetch(`/api/radar?src=${mine.cov.src}`).then((r) => (r.ok ? r.json() : null));
+    const answer = await askPlan(mine.cov.src);
     if (answer && st === mine && cardShown() && sigOf(answer) !== mine.sig) await load(ctx.place, answer);
   } catch { /* try again next time */ } finally { checking = false; }
 }
@@ -278,6 +325,7 @@ function nextSentence() {
 function draw() {
   const cv = document.getElementById('radar-cv');
   if (!cv || !st || !ctx) return;
+  paintAlpsNote(st);
   const say = document.getElementById('radar-say'), nowEl = document.getElementById('radar-now'), time = document.getElementById('radar-time'), btn = document.querySelector('.radar-play');
   const css = Math.round(cv.clientWidth) || 320, px = Math.round(css * Math.min(3, window.devicePixelRatio || 1));
   if (cv.width !== px) cv.width = cv.height = px;
@@ -321,10 +369,17 @@ function draw() {
   g.beginPath(); g.moveTo(c, c - 5 * k); g.lineTo(c + 4.6 * k, c + 3.4 * k); g.lineTo(c - 4.6 * k, c + 3.4 * k); g.closePath(); g.stroke(); g.fill();
 
   if (btn) { btn.textContent = st.playing ? '❚❚' : '▶'; btn.disabled = st.frames.length < 2; }
-  if (time) { time.textContent = f ? `${f.future ? t('Forecast') : f.now ? t('Now') : t('Radar')} · ${ctx.clock(new Date(Math.round(timeAt(st) / 300e3) * 300e3).toISOString())}` : ''; time.classList.toggle('future', !!f?.future); }
+  if (time) {
+    time.textContent = f ? `${f.nowcast ? t('Nowcast') : f.future ? t('Forecast') : f.now ? t('Now') : t('Radar')} · ${ctx.clock(new Date(Math.round(timeAt(st) / 300e3) * 300e3).toISOString())}` : '';
+    time.classList.toggle('future', !!f?.future && !f?.nowcast); time.classList.toggle('nowcast', !!f?.nowcast);
+  }
   slider();
   const put = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
-  put(document.getElementById('radar-made'), st.init && st.frames.some((x) => x.future) ? t(['ca', 'eu'].includes(st.cov?.src) ? 'Forecast made {0}' : 'Forecast made {0} · updated hourly', ctx.clock(st.init)) : '');
+  const nc = st.frames.some((x) => x.nowcast && !x.srcNc);   // the phone's or Météo-France's (INCA has its own line, src/radar_alps.js)
+  put(document.getElementById('radar-nc'), nc ? ' ' + t(st.ncOwn ? 'Nowcast: Météo-France\'s radar nowcast for the next 3 hours, then blended into the model forecast.' : 'Nowcast: the latest radar moved on along its own track for the next 2 hours, blended into the model forecast after the first hour.') : '');
+  // France with Météo-France's live picture: the German radar's "forecast only" note no longer applies
+  if (st.mf && st.cov?.tier === 'poor') put(document.getElementById('radar-tier'), ' ' + t('Light snow from low clouds may not show on the live radar here.'));
+  put(document.getElementById('radar-made'), st.init && st.frames.some((x) => x.future) ? t(['ca', 'eu', 'fr'].includes(st.cov?.src) ? 'Forecast made {0}' : 'Forecast made {0} · updated hourly', ctx.clock(st.init)) : '');
   const next = st.frames.length ? nextSentence() : '', live = st.frames.length ? nowSentence() : '';
   put(say, st.frames.length ? next || live : st.loading ? t('Loading the radar…') : t('The radar picture is not available right now.'));
   put(nowEl, next ? live : '');
@@ -345,16 +400,22 @@ function slider() {
     const last = n - 1, nowAt = n ? Date.parse((st.frames.find((x) => x.now) || st.frames[0]).time) : 0, end = n ? Date.parse(st.frames[last].time) : 0;
     // labels every third hour (every twelfth over a day and a half), not crowding "Now" or the end (pictures come every 15 minutes or every hour)
     const firstFut = st.frames.findIndex((x) => x.future), every = end - nowAt > 30 * 3600e3 ? 12 : 3;
+    // the nowcast: from "Now" to its last picture
+    const lastNc = st.frames.findLastIndex((x) => x.nowcast), ncEnd = lastNc > 0 ? (lastNc / last) * 100 : -1;
     // where live radar ends and the forecast begins: the "Now" picture, or the start when there is no live radar
     const liveOnly = firstFut < 0, join = n < 2 ? -1 : liveOnly ? 100 : (Math.max(0, firstFut - 1) / last) * 100, parts = document.getElementById('radar-parts');
     el.style.setProperty('--now', `${Math.max(0, join)}%`);
+    el.style.setProperty('--nc', `${Math.max(0, ncEnd)}%`);
     el.classList.toggle('has-live', join > 0);
     // labels above: Radar from the start, Forecast from the join (or just after the word Radar: the live part is short)
-    if (parts) parts.innerHTML = join < 0 ? '' : `${join > 0 ? `<span class="rp-live" style="min-width:${join}%">${t('Radar')}</span>${liveOnly ? '' : `<i class="rp-join" style="left:${join}%"></i>`}` : ''}${liveOnly ? '' : `<span class="rp-fut">${t('Forecast')}</span>`}`;
-    ticks.innerHTML = n < 2 ? '' : st.frames.map((x, i) => {
+    const ncPart = ncEnd > join ? `<span class="rp-nc" style="min-width:${(ncEnd - Math.max(0, join)).toFixed(2)}%">${t('Nowcast')}</span>` : '';
+    if (parts) parts.innerHTML = join < 0 ? '' : `${join > 0 ? `<span class="rp-live" style="min-width:${join}%">${t('Radar')}</span>${liveOnly ? '' : `<i class="rp-join" style="left:${join}%"></i>`}` : ''}${ncPart}${liveOnly || (ncPart && lastNc === last) ? '' : `<span class="rp-fut">${t('Forecast')}</span>`}`;
+    const marks = n < 2 ? [] : st.frames.map((x, i) => {
       const ms = Date.parse(x.time), label = x.now ? t('Now') : x.future && onThirdHour(x.time, ctx.place.tz, every) && ms - nowAt > 75 * 60e3 && end - ms > 40 * 60e3 ? ctx.clock(x.time).replace(':00', '') : '';
-      return label ? `<span style="left:${(i / last) * 100}%"${x.now ? ' class="now"' : ''}>${label}</span>` : '';
-    }).join('');
+      return label ? { pos: (i / last) * 100, label, now: !!x.now } : null;
+    }).filter(Boolean);
+    // an hour label that would sit on "Now" or on the hour before it is left out (fitTicks)
+    ticks.innerHTML = fitTicks(marks).map((k) => `<span style="left:${/* safe: a number */ k.pos}%"${k.now ? ' class="now"' : ''}>${esc(k.label)}</span>`).join('');
   }
 }
 
@@ -396,16 +457,29 @@ export function toggleRadar() {
 
 /** Snow or rain in the forecast pictures (and Japan's live ones) follows the temperature at the level the weather screen shows: redo those that changed. */
 function recolour() {
-  for (const f of st?.frames || []) {
-    if (!f.bytemp || !f.grid) continue;
+  if (!st) return;
+  let changed = false;
+  // the model frames the nowcast replaced are still blended into it: recoloured too
+  for (const f of new Set([...st.frames, ...(st.parts?.model || [])])) {
+    if (!f.bytemp || !f.grid || (f.nowcast && !f.srcNc)) continue;   // the phone's nowcast is made again below
     const cold = !!ctx.coldIn(Math.max(0, (Date.parse(f.time) - Date.now()) / 3600e3));
     if (cold === f.cold) continue;
     f.cold = f.grid.cold = cold;
     for (let i = 0; i < f.grid.dbz.length; i++) if (f.grid.dbz[i]) f.grid.snow[i] = +cold;
     f.layer = layerOf(f.grid, f.soft);
     f.say = describe(f.grid);
+    changed = true;
+  }
+  // the nowcast blends the recoloured model frames: made again (the same times, so the slider stays where it is)
+  const key = ncKey(st);
+  if ((changed || key !== st.ncKey) && st.parts) {
+    const again = withNowcast(st.parts, [...st.frames.filter((f) => !f.future), ...st.parts.model]);
+    if (again.length === st.frames.length) st.frames = again;
+    st.ncKey = ncKey(st);
   }
 }
+/** Snow or rain at each nowcast picture's time, by the temperature at the level shown: the nowcast is redone when it changes. */
+const ncKey = (s) => (s?.parts?.bytemp ? s.frames.filter((f) => f.nowcast).map((f) => +!!ctx.coldIn(Math.max(0, (Date.parse(f.time) - Date.now()) / 3600e3))).join('') : '');
 
 /**
  * Draw the card that is on the page (call after every render of the weather screen). Fetches the pictures the first

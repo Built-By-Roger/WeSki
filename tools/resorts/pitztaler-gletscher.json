@@ -1,0 +1,48 @@
+{
+ "id": "pitztaler-gletscher",
+ "name": "Pitztaler Gletscher",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "relation/5682591",
+ "include_ways": [
+  23510277,
+  23511343,
+  23511345,
+  23511348,
+  29006128,
+  47422475,
+  95648828
+ ],
+ "osm_bbox": [
+  10.8446,
+  46.8994,
+  10.9126,
+  46.9667
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f1ae030e9b17ac258bb0eb30a0f769106518dfcd",
+  "cc": "AT",
+  "runs": 34,
+  "lifts": 7,
+  "rated": 0.971,
+  "skimap": "2568",
+  "web": "https://www.pitztaler-gletscher.at/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "drop_ways": {
+  "23510278": "the Notweg: an emergency descent to the valley, groomed so unpractised skiers can get down if the lifts stop, but patrolled=no and not a ski route; not a run to show",
+  "617413828": "the Notweg: an emergency descent to the valley, groomed so unpractised skiers can get down if the lifts stop, but patrolled=no and not a ski route; not a run to show",
+  "1235253819": "the Notweg: an emergency descent to the valley, groomed so unpractised skiers can get down if the lifts stop, but patrolled=no and not a ski route; not a run to show",
+  "1235253820": "the Notweg: an emergency descent to the valley, groomed so unpractised skiers can get down if the lifts stop, but patrolled=no and not a ski route; not a run to show",
+  "1576713383": "the Notweg: an emergency descent to the valley, groomed so unpractised skiers can get down if the lifts stop, but patrolled=no and not a ski route; not a run to show",
+  "1552084808": "the upper part of the Notweg (emergency descent): it only joins the start of the Notweg, which is dropped"
+ }
+}

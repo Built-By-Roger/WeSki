@@ -1,0 +1,16 @@
+{
+ "source": "Nara piste map 2022-23 (nara.ch, aperture impianti page), read by hand: our runs 1-7 are the resort's piste numbers; cross-checked with the resort's second map",
+ "fetched": "2026-12-15",
+ "runs": {},
+ "scheme": "colour",
+ "numbers": {
+  "1": 2,
+  "2": 2,
+  "3": 2,
+  "4": 2,
+  "5": 2,
+  "6": 1,
+  "7": 4
+ },
+ "note": "Run 7 (Monti, Cancorì to Leontica) is drawn red on the resort's maps but is a ski route in OpenStreetMap: kept at the harder ski-route level, since a number match may not make a run easier."
+}

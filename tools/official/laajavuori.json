@@ -1,0 +1,31 @@
+{
+ "source": "Laajavuori piste map 2026 (skimap.org map 49608)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Auris": 1,
+  "Eturi": 2,
+  "Killeri": 3,
+  "Kilpari": 3,
+  "Koukkari I": 1,
+  "Koukkari II": 1,
+  "Länkkäri": 2,
+  "Pateri": 1,
+  "Takari": 2,
+  "Wild West": 2
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Ankkuri I",
+  "Ankkuri II",
+  "Kilparin Hissi",
+  "Mattohissi",
+  "Sompahissi",
+  "Takarin Hissi"
+ ],
+ "confirm": {
+  "Auris/Pateri": "shared lower part of slopes 2 and 3, both blue",
+  "Auriksen Ränni": "activity B on the map",
+  "FIS-kumpareet": "activity D, mogul strip beside slope 6",
+  "Junnuparkki": "activity G, junior snow park"
+ }
+}

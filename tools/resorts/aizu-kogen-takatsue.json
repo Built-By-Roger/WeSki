@@ -1,0 +1,46 @@
+{
+ "id": "aizu-kogen-takatsue",
+ "name": "会津高原たかつえスキー場, Aizu Kogen Takatsue",
+ "region": "Fukushima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/319842653",
+ "include_ways": [
+  319842650,
+  319842651,
+  319842652,
+  319842669,
+  319842670,
+  319842671,
+  319842672,
+  319842673,
+  319869246,
+  319869248
+ ],
+ "osm_bbox": [
+  139.6117,
+  37.1042,
+  139.6526,
+  37.127
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "9e366605fe69a81d08563f9938422ec9cc9a8580",
+  "cc": "JP",
+  "runs": 15,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "1411",
+  "web": "https://www.takatsue.jp/"
+ },
+ "area_name": "会津高原たかつえスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

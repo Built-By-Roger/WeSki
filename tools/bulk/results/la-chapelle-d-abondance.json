@@ -1,0 +1,6 @@
+{
+ "id": "la-chapelle-d-abondance",
+ "seconds": 228,
+ "failed": "build_data.py failed:\nleft out 6 abandoned, closed or summer-only lifts and runs: 54, 56, way 1544692150, way 1544692151, way 1544692153, way 1544692152\nDEM has holes inside the resort bounds: 7420 cells (3.77%), E 995008..996632, N 6585152..6586496 (needed E 989191..996639, N 6581323..6586503)",
+ "built": "2026-12-13"
+}

@@ -1,0 +1,2007 @@
+{
+ "id": "big-sky",
+ "taken": "2026-12-15",
+ "made_by": "tools/resort_snapshot.py",
+ "scheme": "na",
+ "ratings": "na: 0 green, 1 blue, 2 black, 3 double black; colour: 0 green, 1 blue, 2 red, 3 black, 4 ski route",
+ "note": "What the resort itself showed on the day. A closed run is still a run. Coordinates marked 'picture' are not to scale: order and joins only, never distances.",
+ "sources": [
+  {
+   "kind": "list",
+   "arg": "",
+   "what": "the resort's list as stored: Big Sky Resort 2026-27 trail maps by James Niehues (main, South Face and Bowl inset; skimap.org maps 48804, 48844, 48809), read from tiles",
+   "url": "tools/official/big-sky.json",
+   "robots": "a file, nothing fetched",
+   "coords": "none",
+   "read_on": "2026-11-21",
+   "scheme": "na",
+   "state": "read",
+   "runs": 284,
+   "lifts": 39
+  }
+ ],
+ "runs": [
+  {
+   "name": "0-3 Cache Trees",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "1-3 Little Gullies",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "17 Green",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "A-Z Chutes",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ace",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Africa",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Alder Gulch",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ambush",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Ambush Glades",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ambush Meadows",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Aspen Meadows",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bacon Rind",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bad Dog",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Badlands",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bavarian Forest",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bear Back",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bear's Lair",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bearcat Gully",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Big Couloir",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Big Horn",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Big Rock Tongue",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Big Tree Cutoff",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Bitteroot",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Black & Blue",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Blackfoot",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Blackrock Gully",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Blue Moon",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Blue Room",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bobcat",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bolivia",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bone Crusher",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bonecrusher Hiking Area",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Bozeman Trail",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Broken Arrow",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Broken Heart",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Broken Promise",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Buckaroo",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Buffalo Jump",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Calamity Jane",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Cardio Trio",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Castro's",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Chet's Knob",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Chicken Head Bowl",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Chuck's Run",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Chuckles",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Cinnabar",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Clark's",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Class 4",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Class 5",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Class 6",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cold Spring",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Colter's Hell",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Comet",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Community Matters",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Congo",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Congo Line",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Coulee",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Country Club",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cow Flats",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Crazy Horse",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Crazy Raven",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cron's",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cupajo",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Cutbank",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Dakota Gully",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Dakota Road",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Daku's Dip",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Dead Top",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Deep South",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Deepwater Bowl",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Dictator Chutes",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Dirtbag Wall",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Double Direct",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Double Jack",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "DTM",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Duck Walk",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Dude Park",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "El Dorado",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Elk Park Meadows",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Elk Park Ridge",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Elkhorn",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Erika's Glade",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Everett's Anger",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Exit Chute",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Fast Lane",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Final Final",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Firehole",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Flyrock Gully",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Forbidden Forest",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Freemont's Forest",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Giddy Up",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Glacier Way",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Great Falls",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Great Falls Gully",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Grizzly",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Grizzly Meadows",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Gullies Traverse",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Gun Mount",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Half Moon",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hangman's",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Harbor's Natural Halfpipe",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Headwaters Bowl",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hell's Half Acre",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hellroaring",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Highline",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Highway",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hippy Highway",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hollywood",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Hook 'Em Home",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Horseshoe",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Horseshoe Bowl",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Horseshoe Cutoff",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Huntley Hollow",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ice House",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Iron Horse",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Iron Maiden",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Jack Creek",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Jack Rabbit",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Jaws",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Jay Walk",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "K1 Return",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Kastle Rock (A-Z)",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "King",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lady Yaya",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Larkspur",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Launcher Road",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lazy Jack",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Legend",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lenin",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Liberty Bowl",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Little Calf",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Little Dogie",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Little Ewe",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Little Tree",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lizette",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lobo",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lobo Meadows",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Lois Lane",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lone Creek",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lone Creek Gully",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lone Moose",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lone Moose Access",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lone Tree Face",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lone Wolf",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lookout Ridge",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Lost Frontier",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Low Dog",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Pinnacles",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lower Trapline",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "LRT Traverse",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Lupine",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Mad Wolf",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Madagascar",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Madison Avenue",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Magic Meadows",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Marlboro Country",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Marmot Meadows",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Marshal",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Marx",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Meriwether",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Meriwether Cutoff",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Midnight",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Mine Shaft",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Moonlight",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Moonshine",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Moose Drop",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Morningstar",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Mr. Ed",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Mr. K",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Mule Skinner",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Natawista",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Nebraska",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Never Sweat",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "North Summit Snowfield",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Obsidian",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Old Cow Flats",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Old Faithful",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Old Tippy's",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Orbit",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ore Cart",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Otter Slide",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Oxbow",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Pacifier",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Pack Saddle",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Parachute (A-Z)",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Paradise",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Park Avenue",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Patrol Trees",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "PB&J Way",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Peru",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Pine Marten",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "PK Ridge",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Pomp",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Ponderosa",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Pony Express",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Powder River",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Rams Glade",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Rice Bowl",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Riffle",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Rips",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Robbie's Runout",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Rock Creek",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Rock Pocket",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Rock Valley",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Rockville Bowl",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Runaway",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sa Road",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sacajawea",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Safari",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Screaming Left",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Secret Meadow",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Shady Chute",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Shaftway",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Short Stack",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Silver Fox Gully",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Silver Knife",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Single Jack",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ski Time",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Skittles Road",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Snake Pit",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Snakebite",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Soul Hole",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "South Wall",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Spotted Elk",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Springville",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "St. Alphonse Trees",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Stage Fright",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Steep & Deep",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sticks & Stones",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Stillwater Bowl",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Stillwater Traverse",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Stump Farm",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Summit Direct",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Sunlight",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Take A Bough",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Take-A-Bough",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Taylor's Trees",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Tears",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Bowl",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Gullies 1",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Gullies 2",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Gullies 3",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Gullies 4",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Gullies 5",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Gullies 6",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "The Nile",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "The Wave",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Three Forks 1",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Three Forks 2",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Three Forks 3",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Three Moons",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Timber Wolf",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Tippy's Tumble",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Tohelluride",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Trapline",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Trembler",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Trident",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Turkey Traverse",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Ulery's Trace",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper A-Z Chutes",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Africa",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Pinnacles",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Upper Sunlight",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Vuarnet Cliffs",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Wagon Train",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Wapiti",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "War Dance",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Whiskey",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "White Bark",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "White Magic",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "White Pine",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "White Wing",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "White Witch",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Whitetail",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Wild Bill",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Wolf's Den",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Wolverine",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Woodward",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Yaak",
+   "rating": 1,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Yellow Brick Road",
+   "rating": 0,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Yellow Mule",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Yeti Traverse",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Yogi's",
+   "rating": 2,
+   "status": "unknown",
+   "src": 0
+  },
+  {
+   "name": "Zucchini Patch",
+   "rating": 3,
+   "status": "unknown",
+   "src": 0
+  }
+ ],
+ "lifts": [
+  {
+   "name": "Bear Back",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Cabin 3",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Cascade 3",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Challenger 3",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Dakota 3",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Derringer 4",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Explorer Gondola - High Speed",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Headwaters 2",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Highlands 3",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Homer Poma",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Iron Horse 4",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Jayhawk 3",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Lewis & Clark 4 - High Speed",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Little Thunder 2",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Lone Moose 3",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Lone Peak Tram",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Lone Tree 4",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Madison 8 - High Speed",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "One&Only Gondola",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Pony Express 3",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Powder Seeker 6 - High Speed",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Pull-Up Tow",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Ramcharger 8 - High Speed",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "S1",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "S2",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "S3",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "S4",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "S5",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "S6",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "S7",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "S8",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Sacajawea 3",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Shedhorn 4 - High Speed",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Southern Comfort 4 - High Speed",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Stagecoach 2",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Swift Current 6 - High Speed",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Thunder Wolf 4 - High Speed",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "Tweener Poma",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  },
+  {
+   "name": "White Otter 2",
+   "status": "unknown",
+   "type": "",
+   "src": 0
+  }
+ ]
+}

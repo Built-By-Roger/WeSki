@@ -1,0 +1,22 @@
+{
+ "source": "Malyovitsa piste map 2026 (skimap.org 49097), read from the image",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Mecha polyana": 0,
+  "Rajdavitsa 2": 1,
+  "Rajdavitsa Ski Way": 1,
+  "Stenata": 2,
+  "Uleya": 3
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Котвата (Ръждавица)",
+  "Лента Меча поляна",
+  "Лента към писта за шейни",
+  "Меча поляна - Ръждавица",
+  "Меча поляна 1",
+  "Меча поляна 2",
+  "Ръждавица",
+  "Четириседалков лифт (new chairlift)"
+ ]
+}

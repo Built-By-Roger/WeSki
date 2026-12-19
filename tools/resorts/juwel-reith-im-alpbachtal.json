@@ -1,0 +1,40 @@
+{
+ "id": "juwel-reith-im-alpbachtal",
+ "name": "Ski Juwel - Reith im Alpbachtal",
+ "region": "Tyrol, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/642535055",
+ "include_ways": [
+  36014829,
+  36186160,
+  38611168,
+  50197079,
+  1462650033
+ ],
+ "osm_bbox": [
+  11.8675,
+  47.3933,
+  11.8865,
+  47.4173
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "dd9946229ea34a0ace6370ed077cc0bb343187b0",
+  "cc": "AT",
+  "runs": 10,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "17172",
+  "web": "https://www.skijuwel.com/"
+ },
+ "area_name": "Ski Juwel - Reith im Alpbachtal",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

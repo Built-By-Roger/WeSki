@@ -1,0 +1,36 @@
+{
+ "id": "mt-baldy-family",
+ "name": "Mt. Baldy Family",
+ "region": "British Columbia, Canada",
+ "tz": "America/Vancouver",
+ "auto": true,
+ "include_ways": [
+  101303263,
+  101303274,
+  773552692
+ ],
+ "osm_bbox": [
+  -119.2715,
+  49.1426,
+  -119.214,
+  49.1748
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "eb636736e58ffb00dd988a59ea0a428e541fc6b2",
+  "cc": "CA",
+  "runs": 38,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "37",
+  "web": "https://baldyresort.com/"
+ },
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 56%, 30 m 44%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 56.0,
+  "30m": 44.0
+ }
+}

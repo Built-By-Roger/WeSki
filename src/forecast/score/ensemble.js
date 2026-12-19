@@ -66,7 +66,7 @@ export function ensembleDates(weather, today) {
   return out;
 }
 
-const FIELDS = ['time', 'temperature_2m', 'apparent_temperature', 'snowfall', 'wind_speed_10m', 'wind_gusts_10m', 'visibility', 'weather_code'];
+const FIELDS = ['time', 'temperature_2m', 'apparent_temperature', 'snowfall', 'wind_speed_10m', 'wind_gusts_10m', 'visibility', 'weather_code', 'relative_humidity_2m'];
 
 function mergeSite(main, ens, site, dates, pick) {
   const first = dates[0];
@@ -85,6 +85,7 @@ function mergeSite(main, ens, site, dates, pick) {
     out.wind_gusts_10m.push(x.gust);
     out.visibility.push(null);
     out.weather_code.push(x.code);
+    out.relative_humidity_2m.push(null); // the ensemble has no humidity
   });
   return { ...main, hourly: out };
 }

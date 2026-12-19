@@ -1,0 +1,38 @@
+{
+ "id": "trafoi",
+ "name": "Trafoi",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/542234274",
+ "include_ways": [
+  131324637,
+  131324638,
+  256879997
+ ],
+ "osm_bbox": [
+  10.4909,
+  46.5493,
+  10.516,
+  46.5782
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fb56774aae3775f4ffa143e1456fa08d867e9535",
+  "cc": "IT",
+  "runs": 5,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "4423",
+  "web": "https://www.ortlerskiarena.com/de/skigebiete/vinschgau/trafoi-am-ortler.html"
+ },
+ "area_name": "Trafoi",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

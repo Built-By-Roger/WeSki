@@ -1,0 +1,21 @@
+{
+ "source": "Zao Onsen 2025-26 trail map (skimap.org map 41344), course arrows read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Sailor Course": 3,
+  "ザンゲ坂・樹氷原コース": 2,
+  "ハーネンカムCコース": 2,
+  "パラダイス迂回コース": 0,
+  "大森ジャイアントコース": 2,
+  "太平コース": 0,
+  "横倉の壁38°": 3,
+  "見返りコース": 0,
+  "連絡コース": 0,
+  "黒姫コネクションコース": 0,
+  "黒姫スーパージャイアントコース": 2
+ },
+ "scheme": "colour",
+ "keep_ways": {
+  "888270038": "unnamed piece the lift network needs (hiding it failed the connection tests)"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "resort-murmansk",
+ "name": "Большой Вудъявр",
+ "region": "Murmansk, RU",
+ "tz": "Europe/Moscow",
+ "auto": true,
+ "area_osm": "way/1460691770",
+ "include_ways": [
+  24457414,
+  58550341,
+  58550355,
+  287308946,
+  287309422,
+  334686469,
+  412720539,
+  1055404832,
+  1339914509,
+  1339917333,
+  1371242676
+ ],
+ "osm_bbox": [
+  33.6873,
+  67.5847,
+  33.7825,
+  67.6204
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "efcb8ce39fdff9fbf1d8918742699b95077bbca0",
+  "cc": "RU",
+  "runs": 36,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": "3081",
+  "web": "https://bigwood.ru/"
+ },
+ "area_name": "Большой Вудъявр",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "scistica-zum-zeri",
+ "name": "Area Scistica Zum Zeri",
+ "region": "Massa-Carrara, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/334551085",
+ "include_ways": [
+  49049395,
+  49049396,
+  325060822
+ ],
+ "osm_bbox": [
+  9.7391,
+  44.3792,
+  9.7576,
+  44.392
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "762b89da8079d90c4380d4485562dd313605bc5a",
+  "cc": "IT",
+  "runs": 10,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "4450",
+  "web": "https://www.zumzeri.net/"
+ },
+ "area_name": "Area Scistica Zum Zeri",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "bugnenets-savagnieres",
+ "name": "Bugnenets-Savagnières",
+ "region": "Neuchatel, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9387991",
+ "include_ways": [
+  151534490,
+  151535449,
+  151536181,
+  151536182,
+  151536651,
+  151537305,
+  893937972,
+  893939215,
+  896184322,
+  896185738
+ ],
+ "osm_bbox": [
+  6.9929,
+  47.1066,
+  7.0416,
+  47.1425
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "06b6a1bf1760e0705bf964f0a5d4e410de20f279",
+  "cc": "CH",
+  "runs": 17,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "5412",
+  "web": "https://www.chasseral-snow.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Petit-Marmet",
+  "Plan-Marmet"
+ ],
+ "isolated_notes": {
+  "Petit-Marmet": "rule: not joined to the rest of the lifts on the map",
+  "Plan-Marmet": "rule: not joined to the rest of the lifts on the map"
+ }
+}

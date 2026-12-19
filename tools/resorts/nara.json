@@ -1,0 +1,40 @@
+{
+ "id": "nara",
+ "name": "Nara",
+ "region": "Ticino, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9145891",
+ "include_ways": [
+  62874378,
+  93928063,
+  330295794,
+  330295861,
+  330296062,
+  553338312,
+  553338314
+ ],
+ "osm_bbox": [
+  8.8646,
+  46.4538,
+  8.9244,
+  46.4784
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "dbf72bafe6c5e03414df9ef1c4d842592dda11da",
+  "cc": "CH",
+  "runs": 19,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "3713",
+  "web": "https://www.nara.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

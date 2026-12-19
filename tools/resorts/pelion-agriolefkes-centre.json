@@ -1,0 +1,40 @@
+{
+ "id": "pelion-agriolefkes-centre",
+ "name": "Χιονοδρομικό Κέντρο Πηλίου Αγριόλευκες, Pelion Agriolefkes Ski Centre",
+ "region": "Thessaly, GR",
+ "tz": "Europe/Athens",
+ "auto": true,
+ "area_osm": "way/172044512",
+ "include_ways": [
+  294940574,
+  294940576,
+  294940577,
+  294940579,
+  1016442221
+ ],
+ "osm_bbox": [
+  23.0687,
+  39.38,
+  23.1052,
+  39.3991
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "447a04745da86f79a480a9a3bd0cb1a956382a05",
+  "cc": "GR",
+  "runs": 10,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "2104",
+  "web": "https://pelionskicentre.gr/"
+ },
+ "area_name": "Χιονοδρομικό Κέντρο Πηλίου Αγριόλευκες",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

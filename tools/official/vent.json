@@ -1,0 +1,11 @@
+{
+ "source": "https://winter.intermaps.com/vent/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
+ "fetched": "2026-12-15",
+ "runs": {},
+ "scheme": "colour",
+ "numbers": {
+  "4": 1,
+  "5a": 1,
+  "5b": 1
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "id": "areches-beaufort",
+ "name": "Arêches Beaufort",
+ "region": "Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/51071766",
+ "include_ways": [
+  23555959,
+  23555962,
+  23556142,
+  23556143,
+  48440103,
+  48440104,
+  48440641,
+  48440643,
+  48441587,
+  48495140,
+  275467855,
+  275467866,
+  814532263,
+  1029082292,
+  1319632361
+ ],
+ "osm_bbox": [
+  6.5206,
+  45.6355,
+  6.5751,
+  45.6905
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "6d73101c0c82f1695199dfb0d9f3a2aa16b8b133",
+  "cc": "FR",
+  "runs": 74,
+  "lifts": 15,
+  "rated": 0.973,
+  "skimap": "744",
+  "web": "https://www.areches-beaufort.com"
+ },
+ "area_name": "Arêches Beaufort",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "drop_ways": {
+  "48440643": "OpenStreetMap draws the Forclaz drag lift as a closed loop (up and back to its base), so its top came out at the bottom; redrawn under extra_lifts"
+ },
+ "extra_lifts": [
+  {
+   "name": "TKE - Forclaz",
+   "kind": "platter",
+   "seats": 0,
+   "pts": [
+    [
+     6.5603872,
+     45.6465809
+    ],
+    [
+     6.5598091,
+     45.6461942
+    ],
+    [
+     6.5588032,
+     45.6455215
+    ],
+    [
+     6.5576635,
+     45.6447593
+    ],
+    [
+     6.5567348,
+     45.6441679
+    ],
+    [
+     6.5560056,
+     45.6436765
+    ],
+    [
+     6.5556587,
+     45.6434261
+    ],
+    [
+     6.5550509,
+     45.6430186
+    ],
+    [
+     6.554412,
+     45.6425903
+    ],
+    [
+     6.5535308,
+     45.6419996
+    ],
+    [
+     6.5529788,
+     45.6416481
+    ],
+    [
+     6.5522162,
+     45.6411185
+    ],
+    [
+     6.5511399,
+     45.6403967
+    ],
+    [
+     6.5509718,
+     45.6402832
+    ],
+    [
+     6.5508296,
+     45.6398262
+    ],
+    [
+     6.5507202,
+     45.6394971
+    ],
+    [
+     6.5506007,
+     45.6391379
+    ]
+   ],
+   "why": "upward half of OpenStreetMap way 48440643 (drawn as a loop): base to La Forclaz 2320 m, where the resort's trail map starts Grand Rognoux, Forclaz and Perdrix"
+  }
+ ]
+}

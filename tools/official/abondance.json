@@ -1,0 +1,40 @@
+{
+ "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station abondance), 2026-12-17",
+ "fetched": "2026-12-17",
+ "runs": {
+  "BRION": 0,
+  "CORNE BLEUE": 1,
+  "CORNE NOIRE": 3,
+  "CORNE ROUGE": 2,
+  "Corne Bleue": 1,
+  "Corne Noire": 3,
+  "Corne Rouge": 2,
+  "GRAND FREMOUX": 1,
+  "Grand Frémoux": 1,
+  "L'ECUELLE": 1,
+  "L'Ecuelle": 1,
+  "LA CHAUX": 1,
+  "LA VARIANTE": 1,
+  "LE LAC": 1,
+  "LES FOLLYS": 1,
+  "Le Lac": 1,
+  "OFFAZ": 0,
+  "PETIT COVAGNY": 0,
+  "PETIT FREMOUX": 0,
+  "Petit Covagny": 0,
+  "Petit Frémoux": 0,
+  "RETOUR VILLAGE B": 1
+ },
+ "scheme": "colour",
+ "lifts": [
+  "TAPIS DES LUTINS",
+  "TC DE L'ESSERT",
+  "TK DE COVAGNY",
+  "TK FOLLYS",
+  "TK GRAND FREMOUX",
+  "TK LA CORNE 2",
+  "TK LE LAC",
+  "TK PETIT FREMOUX",
+  "TK a corde du BRION"
+ ]
+}

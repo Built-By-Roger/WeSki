@@ -1,0 +1,41 @@
+{
+ "id": "kamui-links",
+ "name": "カムイスキーリンクス, Kamui Ski Links",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/479915906",
+ "include_ways": [
+  173009696,
+  173009701,
+  207549628,
+  507098681,
+  507098682,
+  507098683
+ ],
+ "osm_bbox": [
+  142.1809,
+  43.6895,
+  142.2171,
+  43.7123
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "0e314e146549ce5cb2ba2514fa6b0630757aa0f6",
+  "cc": "JP",
+  "runs": 51,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1243",
+  "web": "https://www.kamui-skilinks.com/"
+ },
+ "area_name": "カムイスキーリンクス",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

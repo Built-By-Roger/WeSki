@@ -16,7 +16,11 @@ const SEVERITY = (c) => (c >= 95 ? 9 : c === 75 ? 8 : c === 73 ? 7 : c === 66 ||
 /** Turn hourly points into the Open-Meteo shape the app reads. */
 export function shape(hours, grid, tz, lat, lon, now = Date.now()) {
   const time = grid.map((ms) => hourLabel(ms, tz));
-  const ci = Math.max(0, Math.min(hours.length - 1, Math.floor((now - grid[0]) / 3600e3)));
+  // the hours before a source's first entry are unknown (MET Norway starts at the current hour, issue #551): they are left
+  // out of the day's totals, and "current" is the first known hour from now
+  const lead = Math.max(0, hours.findIndex((h) => h.t != null));
+  const ci0 = Math.max(0, Math.min(hours.length - 1, Math.floor((now - grid[0]) / 3600e3)));
+  const ci = hours[ci0]?.t == null && lead > ci0 ? lead : ci0;
   const H = (k) => hours.map((h) => h[k]);
   const dates = [...new Set(time.map((x) => x.slice(0, 10)))].slice(0, 7);
   const daily = { time: dates, weather_code: [], temperature_2m_max: [], temperature_2m_min: [], apparent_temperature_min: [], snowfall_sum: [], rain_sum: [], precipitation_probability_max: [], wind_speed_10m_max: [], wind_gusts_10m_max: [], sunrise: [], sunset: [] };
@@ -30,7 +34,8 @@ export function shape(hours, grid, tz, lat, lon, now = Date.now()) {
     const codes = (skiHours.length ? skiHours : hs).filter((h) => h.code != null);
     daily.weather_code.push(codes.length ? codes.reduce((b, h) => (SEVERITY(h.code) > SEVERITY(b) ? h.code : b), 0) : null);
     const max = (a) => (a.length ? Math.max(...a) : null), min = (a) => (a.length ? Math.min(...a) : null);
-    const sum = (k) => (hs.some((h) => h[k] == null) ? null : hs.reduce((n, h) => n + h[k], 0));
+    const known = idx.filter((i) => i >= lead).map((i) => hours[i]);
+    const sum = (k) => (!known.length || known.some((h) => h[k] == null) ? null : known.reduce((n, h) => n + h[k], 0));
     daily.temperature_2m_max.push(max(num(hs.map((h) => h.t))));
     daily.temperature_2m_min.push(min(num(hs.map((h) => h.t))));
     daily.apparent_temperature_min.push(min(num(hs.map((h) => h.feels))));
@@ -45,7 +50,7 @@ export function shape(hours, grid, tz, lat, lon, now = Date.now()) {
   const c = hours[ci];
   return {
     current: { time: time[ci], temperature_2m: c.t, apparent_temperature: c.feels, weather_code: c.code, wind_speed_10m: c.wind, wind_gusts_10m: c.gust, wind_direction_10m: c.dir, cloud_cover: c.cloud == null ? null : Math.round(c.cloud), snow_depth: null, snowfall: c.snow },
-    hourly: { time, temperature_2m: H('t'), apparent_temperature: H('feels'), snowfall: H('snow'), precipitation_probability: H('pop'), wind_speed_10m: H('wind'), wind_gusts_10m: H('gust'), weather_code: H('code'), visibility: H('vis'), freezing_level_height: H('frz') },
+    hourly: { time, temperature_2m: H('t'), apparent_temperature: H('feels'), snowfall: H('snow'), precipitation_probability: H('pop'), wind_speed_10m: H('wind'), wind_gusts_10m: H('gust'), weather_code: H('code'), visibility: H('vis'), freezing_level_height: H('frz'), relative_humidity_2m: hours.map((h) => h.rh ?? null) },
     daily,
   };
 }

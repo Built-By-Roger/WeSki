@@ -1,0 +1,44 @@
+{
+ "id": "chaillol-chalhol",
+ "name": "Chaillol, Chalhòl",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/539977729",
+ "include_ways": [
+  139995090,
+  139995091,
+  141048615,
+  141048617,
+  141048618,
+  251561786,
+  256296773,
+  1033647291,
+  1033647296
+ ],
+ "osm_bbox": [
+  6.1455,
+  44.6801,
+  6.1745,
+  44.7019
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "63e66bf524950d5f4cfa76d22d15b209004520bb",
+  "cc": "FR",
+  "runs": 23,
+  "lifts": 9,
+  "rated": 0.957,
+  "skimap": "675",
+  "web": "https://www.champsaur-valgaudemar.com/decouvrir/les-stations/chaillol/"
+ },
+ "area_name": "Chaillol",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

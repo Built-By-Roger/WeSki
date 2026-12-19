@@ -1,0 +1,41 @@
+{
+ "id": "resort-hebei-a9ea6f",
+ "name": "长城岭滑雪场",
+ "region": "Hebei, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/920010506",
+ "include_ways": [
+  484005097,
+  484005098,
+  772554614,
+  772554617,
+  881432517
+ ],
+ "osm_bbox": [
+  115.4426,
+  40.998,
+  115.4642,
+  41.0133
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "a9ea6fa11bc958180ecd383239ac090bdab4f887",
+  "cc": "CN",
+  "runs": 7,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "12407",
+  "web": "https://www.cclski.cn/Index.asp"
+ },
+ "area_name": "长城岭滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

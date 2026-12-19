@@ -1,0 +1,47 @@
+{
+ "id": "manza-onsen",
+ "name": "万座温泉スキー場, Manza Onsen",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1158882270",
+ "include_ways": [
+  89173865,
+  89173866,
+  89173867,
+  89173868,
+  89173877
+ ],
+ "osm_bbox": [
+  138.493,
+  36.6307,
+  138.5107,
+  36.6495
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "cdc71ede2561b70c4cc81cd3e3f2210bb3c18161",
+  "cc": "JP",
+  "runs": 17,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1451",
+  "web": "https://www.princehotels.co.jp/ski/manza/"
+ },
+ "area_name": "万座温泉スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "万座山リフト"
+ ],
+ "isolated_notes": {
+  "万座山リフト": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 13 of 17 run pieces reachable from a lift; 2 runs no lift reaches"
+}

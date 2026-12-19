@@ -1,0 +1,40 @@
+{
+ "id": "poley-mountain",
+ "name": "Poley Mountain",
+ "region": "New Brunswick, Canada",
+ "tz": "America/Moncton",
+ "auto": true,
+ "area_osm": "way/400693105",
+ "include_ways": [
+  257027285,
+  257027286,
+  257027287,
+  321221891,
+  321222349
+ ],
+ "osm_bbox": [
+  -65.3889,
+  45.6701,
+  -65.3681,
+  45.6848
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "61df0d3c316f7e8c3ebfb6f6eb83cc880366cf11",
+  "cc": "CA",
+  "runs": 41,
+  "lifts": 5,
+  "rated": 0.976,
+  "skimap": "65",
+  "web": "https://www.poleymountain.com"
+ },
+ "area_name": "Poley Mountain Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

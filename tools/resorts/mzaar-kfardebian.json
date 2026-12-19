@@ -1,0 +1,65 @@
+{
+ "id": "mzaar-kfardebian",
+ "name": "منطقة للتزلج مزار كفردبيان, Mzaar Kfardebian",
+ "region": "Mount Lebanon, LB",
+ "tz": "Asia/Beirut",
+ "auto": true,
+ "area_osm": "way/543650275",
+ "include_ways": [
+  162048067,
+  162048068,
+  162048070,
+  162934023,
+  162934024,
+  162934025,
+  162934026,
+  162934028,
+  162934029,
+  162934030,
+  162934031,
+  162934032,
+  163050581,
+  163050584,
+  163050588,
+  293558888,
+  293574192,
+  912891540,
+  912891543,
+  1028096824
+ ],
+ "osm_bbox": [
+  35.833,
+  33.9603,
+  35.8831,
+  34.0068
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "36edde1c236fe01a01056f48b2acb515be104002",
+  "cc": "LB",
+  "runs": 28,
+  "lifts": 20,
+  "rated": 1.0,
+  "skimap": "1218",
+  "web": null
+ },
+ "area_name": "منطقة للتزلج مزار كفردبيان",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Nabil",
+  "École"
+ ],
+ "isolated_notes": {
+  "Nabil": "rule: not joined to the rest of the lifts on the map",
+  "École": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold_by_hand": "no general emergency numbers for LB (Lebanon); needs a source for them",
+ "hold": "no general emergency numbers for LB (Lebanon); needs a source for them"
+}

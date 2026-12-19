@@ -1,0 +1,52 @@
+{
+ "id": "broken-river",
+ "name": "Broken River",
+ "region": "Canterbury Region, New Zealand",
+ "tz": "Pacific/Auckland",
+ "auto": true,
+ "area_osm": "way/274760685",
+ "include_ways": [
+  130743129,
+  130743143,
+  200528848,
+  200528852,
+  200528853,
+  243247200,
+  274761001,
+  1450022381,
+  1450022382,
+  1450022383
+ ],
+ "osm_bbox": [
+  171.6713,
+  -43.1337,
+  171.6952,
+  -43.1118
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f59d3a11828781d7a5599f6c9fe0fa07b93f0fda",
+  "cc": "NZ",
+  "runs": 22,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "1103",
+  "web": "https://www.brokenriver.co.nz/"
+ },
+ "area_name": "Broken River Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Ridge Tow"
+ ],
+ "isolated_notes": {
+  "Ridge Tow": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts 6 of OpenSkiMap's 10; only 6 of the 10 lifts OpenSkiMap assigns are on the map; only 22 of 29 run pieces reachable from a lift; 7 runs no lift reaches; 6 dead-end runs"
+}

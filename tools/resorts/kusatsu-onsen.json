@@ -1,0 +1,42 @@
+{
+ "id": "kusatsu-onsen",
+ "name": "草津温泉スキー場, Kusatsu Onsen",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1202443039",
+ "include_ways": [
+  31151591,
+  31151592,
+  31151597,
+  31151599,
+  31151601,
+  486943489,
+  1212547331
+ ],
+ "osm_bbox": [
+  138.5586,
+  36.6242,
+  138.591,
+  36.6378
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "3c0111a3f1d1b1c200c86170cc64ae463677eb14",
+  "cc": "JP",
+  "runs": 13,
+  "lifts": 7,
+  "rated": 0.769,
+  "skimap": "1448",
+  "web": "https://www.932-onsen.com/winter/"
+ },
+ "area_name": "草津温泉スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

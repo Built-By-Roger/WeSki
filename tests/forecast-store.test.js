@@ -3,9 +3,12 @@ import { readFileSync } from 'node:fs';
 import { HistoryStore, forecastRows, pendingRows, settlePending, mergeRows, PENDING_HOURS, toOpenMeteo, ARCHIVE_KEEP_MS, ARCHIVE_MIN_GAP_MS, HISTORY_HOURS } from '../worker/history.js';
 import { claimTotals, observationRows, pickStation, siteObservations, STATION_MAX_KM } from '../worker/observations.js';
 import { weatherResponse as weatherRaw, historyResponse as historyRaw, samePlace } from '../worker/capture.js';
-import { keepSlice, keepResort, keepHistory } from '../worker/capture.js';
+import { keepSlice, keepResort, keepHistory, keepPerRun, KEEP_MAX_PER_RUN } from '../worker/capture.js';
 import { forecast, hourGrid, resolutionKm } from '../worker/weather.js';
 import { scoreForecast, SCORING_VERSION } from '../src/forecast/score/index.js';
+import { ForecastHistory } from '../worker/stores.js';
+
+vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 
 const fixture = (name) => JSON.parse(readFileSync(new URL(`./fixtures/forecast/${name}.json`, import.meta.url), 'utf8'));
 const stowe = fixture('real-stowe-2026-11-22');
@@ -43,16 +46,18 @@ function result(issuedMs = NOW - 40 * 60e3, extra = {}) {
 const URL_STOWE = (extra = '') => new URL(`https://skiwithme.test/api/weather?lat=44.53&lon=-72.78&blat=44.5&blon=-72.78&top=1116&base=399&tz=${TZ}${extra}`);
 
 function fakeEnv(storage = new MemoryStorage()) {
-  const store = new HistoryStore(storage);
-  const stub = { due: (now) => store.due(now), record: (s, now) => store.record(s, now), history: (now) => store.history(now), lastGood: (now) => store.lastGood(now), archive: (s, l) => store.archive(s, l) };
-  return { storage, store, env: { FORECASTHIST: { idFromName: (n) => n, get: () => stub } } };
+  // the real Durable Object class, so a method the Worker calls on it that the class does not pass on fails here (#579)
+  const object = new ForecastHistory({ storage }, {});
+  return { storage, store: object.store, env: { FORECASTHIST: { idFromName: (n) => n, get: () => object } } };
 }
 const context = () => { const pending = []; return { pending, waitUntil: (p) => pending.push(p) }; };
 const body = async (res) => JSON.parse(await res.text());
 const LISTED_PLACE = { lat: 44.53, lon: -72.78, top: 1116, base: 399, blat: 44.5, blon: -72.78, tz: TZ };
 const resolve = async (_env, id) => (['stowe', 'alps'].includes(id) ? { id, place: LISTED_PLACE } : null);
 const weatherResponse = (url, env, ctx, opts) => weatherRaw(url, env, ctx, { resolve, ...opts });
-const historyResponse = (id, env, now) => historyRaw(id, env, now, resolve);
+// measured history (worker/obs/) is left out here: it is tested with recorded answers in tests/obs-index.test.js
+const NOTHING_MEASURED = { measure: async () => ({ summit: [], base: [], depth: null, sources: [] }) };
+const historyResponse = (id, env, now, _resolve, opts = NOTHING_MEASURED) => historyRaw(id, env, now, resolve, opts);
 const later = (n) => NOW + n * 31 * 60e3;
 
 describe('overlapping forecasts and snowfall totals', () => {
@@ -91,11 +96,15 @@ describe('overlapping forecasts and snowfall totals', () => {
     const merged = mergeRows([row(h, { snow: 0.8, issued: 50 })], [observed], NOW);
     expect(merged[0]).toMatchObject({ src: 'nws-obs', t: -1, snow: 0.8, snowEstimated: true });
     const later = mergeRows(merged, [row(h, { snow: 1.1, issued: 300, t: 5 })], NOW);
-    expect(later[0]).toMatchObject({ src: 'nws-obs', t: -1, snow: 1.1, snowEstimated: false });
-    expect(mergeRows(later, [row(h, { snow: 9, issued: 400 })], NOW)[0].snow).toBe(1.1);
+    // still the forecast's snowfall: estimated, never counted as measured (issue #551)
+    expect(later[0]).toMatchObject({ src: 'nws-obs', t: -1, snow: 1.1, snowEstimated: true });
+    // a newer forecast gives the newer estimate, an older one arriving late does not (issue #551)
+    expect(mergeRows(later, [row(h, { snow: 9, issued: 400 })], NOW)[0]).toMatchObject({ snow: 9, snowEstimated: true });
+    expect(mergeRows(later, [row(h, { snow: 7, issued: 100 })], NOW)[0].snow).toBe(1.1);
     const measured = mergeRows([], [row(h, { src: 'nws-obs', snow: 0.4 })], NOW);
     expect(mergeRows(measured, [row(h, { src: 'nws-obs', snow: null })], NOW)[0].snow).toBe(0.4);
-    expect(mergeRows([], [row(h, { src: 'nws-obs', snow: null })], NOW)[0]).toMatchObject({ snow: 0, snowEstimated: true });
+    // a station hour with no total and no forecast keeps its snowfall unknown, never 0 (issue #551)
+    expect(mergeRows([], [row(h, { src: 'nws-obs', snow: null })], NOW)[0]).toMatchObject({ snow: null, snowEstimated: true });
   });
 
   it('keeps 72 hours and drops older rows', () => {
@@ -356,7 +365,10 @@ describe('the weather endpoint with history and the stale fallback', () => {
     expect(payload.hours).toBeUndefined();
     expect(payload).toMatchObject({ source: 'nws', model: 'nws_ndfd', stale: false, resolutionKm: 2.5, gridElevation: { summit: 800, base: 450 } });
     expect(observe).toHaveBeenCalledTimes(2);
-    expect((await store.history(NOW)).coverage.base.hours).toBeGreaterThan(10);
+    const served = await store.history(NOW);
+    expect(served.base.hourly.time.length).toBeGreaterThan(10);
+    // coverage counts only hours with a known snowfall (issue #551): station hours without a total are not snow history
+    expect(served.coverage.base.hours).toBe(served.base.hourly.snowfall.filter((x) => x != null).length);
   });
 
   it('asks for observations only when the 30 minute gate is open', async () => {
@@ -455,19 +467,30 @@ describe('the weather endpoint with history and the stale fallback', () => {
   it('GET /api/history/<id> gives 404 before anything is recorded and the weather shape after', async () => {
     const { env } = fakeEnv();
     const ctx = context();
-    expect((await historyResponse('stowe', env, NOW)).status).toBe(404);
+    const none = { measure: async () => ({ summit: [], base: [], depth: null, sources: [] }) };
+    expect((await historyResponse('stowe', env, NOW, undefined, none)).status).toBe(404);
     await weatherResponse(URL_STOWE('&id=stowe'), env, ctx, { forecastFn: async () => result(), observe: async () => ({ station: null, rows: [] }), now: NOW });
     await Promise.all(ctx.pending);
-    const res = await historyResponse('stowe', env, NOW);
+    const res = await historyResponse('stowe', env, NOW, undefined, none);
     expect(res.status).toBe(200);
     expect(res.headers.get('cache-control')).toBe('public, max-age=300');
     const h = await body(res);
     expect(h).toMatchObject({ id: 'stowe', tz: TZ, sources: ['nws'] });
-    expect(Object.keys(h.base.hourly)).toEqual(['time', 'temperature_2m', 'apparent_temperature', 'snowfall', 'wind_speed_10m', 'wind_gusts_10m', 'visibility', 'weather_code', 'observed']);
-    const failing = { FORECASTHIST: { idFromName: () => 'x', get: () => ({ history: async () => { throw new Error('storage down'); } }) } };
+    expect(Object.keys(h.base.hourly)).toEqual(['time', 'temperature_2m', 'apparent_temperature', 'snowfall', 'wind_speed_10m', 'wind_gusts_10m', 'visibility', 'weather_code', 'observed', 'source']);
+    expect(h).toMatchObject({ snowDepth: null, measuredSources: [] });
+    const failing = { FORECASTHIST: { idFromName: () => 'x', get: () => ({ historyRows: async () => { throw new Error('storage down'); } }) } };
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    expect((await historyResponse('stowe', failing, NOW)).status).toBe(502);
+    expect((await historyResponse('stowe', failing, NOW, undefined, none)).status).toBe(502);
     vi.restoreAllMocks();
+  });
+});
+
+describe('the store object', () => {
+  it('has every method the Worker calls on a resort store', () => {
+    const src = readFileSync(new URL('../worker/capture.js', import.meta.url), 'utf8');
+    const called = [...new Set([...src.matchAll(/store\(env, [^)]*\)\.(\w+)\(/g)].map((m) => m[1]))];
+    expect(called).toContain('historyRows');
+    for (const name of called) expect(typeof ForecastHistory.prototype[name], name).toBe('function');
   });
 });
 
@@ -563,7 +586,7 @@ describe('hours a source did not cover are never recorded', () => {
   });
   const rowsOf = (points, grid) => forecastRows(points, grid, { issuedMs: NOW, source: 'x', model: 'm', now: NOW });
 
-  it('MET starting mid-day: the hours before its first entry are marked filled and skipped', async () => {
+  it('MET starting mid-day: the hours before its first entry are unknown, marked filled and skipped (issue #551)', async () => {
     const start = Date.UTC(2026, 10, 22, 12);
     const entry = (i) => ({ time: new Date(start + i * HOUR).toISOString(), data: { instant: { details: { air_temperature: -3, wind_speed: 2 } }, next_1_hours: { summary: { symbol_code: 'snow' }, details: { precipitation_amount: 1 } }, next_6_hours: { summary: { symbol_code: 'snow' }, details: { precipitation_amount: 6 } } } });
     answer({ metalerts: { features: [] }, 'api.met.no': { properties: { meta: { updated_at: new Date(NOW - HOUR).toISOString() }, timeseries: Array.from({ length: 170 }, (_, i) => entry(i)) } } });
@@ -573,7 +596,8 @@ describe('hours a source did not cover are never recorded', () => {
     const grid = res.hours.grid;
     const filledCount = res.hours.base.filter((h) => h.filled).length;
     expect(filledCount).toBe((start - grid[0]) / HOUR);
-    expect(res.hours.base[filledCount - 1].snow).toBeGreaterThan(0);
+    // never a copy of the first entry or a share of its 6 hour amount (issue #551)
+    expect(res.hours.base.slice(0, filledCount).every((h) => h.t === null && h.snow === null && h.rain === null && h.code === null)).toBe(true);
     const rows = rowsOf(res.hours.base, grid);
     expect(rows.map((r) => r.ms)).toEqual([start, start + HOUR, start + 2 * HOUR]);
     expect(rows.every((r) => r.snow === 1)).toBe(true);
@@ -589,7 +613,8 @@ describe('hours a source did not cover are never recorded', () => {
     });
     const res = await forecast(URL_STOWE(), NOW);
     vi.unstubAllGlobals();
-    expect(res.issuedAt).toBe('2026-11-22T12:00:00.000Z');
+    // the age is from updateTime (forecasters' last change), not generatedAt, renewed about hourly (issue #551)
+    expect(res.issuedAt).toBe('2026-11-22T06:00:00.000Z');
     const grid = res.hours.grid;
     const firstReal = (start - grid[0]) / HOUR;
     expect(res.hours.base.slice(0, firstReal).every((h) => h.filled && h.snow === 0)).toBe(true);
@@ -648,6 +673,25 @@ describe('forecast hours kept until they have passed (MET Norway)', () => {
     expect(h.sources).toEqual(['met']);
   });
 
+  it('serves the pending hours that have passed since the last recording, without writing (issue #551)', async () => {
+    const storage = new MemoryStorage();
+    const store = new HistoryStore(storage);
+    await store.record(snapAt(at(9), 1), at(9));
+    const writes = storage.writes;
+    // read 20 hours later with no recording in between: 09:00 to 04:00 the next day are served as forecast hours
+    const h = await store.history(at(9) + 20 * HOUR);
+    expect(h.base.hourly.time).toHaveLength(20);
+    expect(h.base.hourly.snowfall.every((x) => x === 1)).toBe(true);
+    expect(h.base.hourly.observed.every((o) => o === false)).toBe(true);
+    expect(h.coverage.base).toEqual({ hours: 20, observedHours: 0 });
+    expect(storage.writes).toBe(writes);
+    // before the fix a read before the next recording served none of them
+    expect((await storage.get('hist')).base).toEqual([]);
+    // the next recording promotes the same hours
+    await store.record(snapAt(at(9) + 20 * HOUR, 2), at(9) + 20 * HOUR);
+    expect((await store.history(at(9) + 20 * HOUR)).base.hourly.snowfall.slice(0, 20).every((x) => x === 1)).toBe(true);
+  });
+
   it('never promotes hours the source did not cover, and drops pending hours beyond the bound', () => {
     const grid = Array.from({ length: 100 }, (_, i) => at(0, 0) + i * HOUR);
     const pts = grid.map((ms) => ({ t: 0, wind: 1, snow: 1, filled: ms < at(3, 0) }));
@@ -684,6 +728,21 @@ describe('model resolution', () => {
 });
 
 describe('the history keeper (scheduled recording of mapped mountains)', () => {
+  it('takes enough a run that every mapped mountain is recorded at least every 9 hours, within the cap (issue #551)', () => {
+    const index = JSON.parse(readFileSync(new URL('../public/data/index.json', import.meta.url), 'utf8'));
+    const runsPerRound = (n) => Math.ceil(n / keepPerRun(n));
+    expect(keepPerRun(10)).toBe(4);
+    expect(keepPerRun(1343)).toBe(13);
+    expect(runsPerRound(1343) * 5 / 60).toBeLessThanOrEqual(9);
+    expect(runsPerRound(index.length) * 5 / 60).toBeLessThanOrEqual(index.length <= KEEP_MAX_PER_RUN * 108 ? 9 : Infinity);
+    expect(keepPerRun(100000)).toBe(KEEP_MAX_PER_RUN);
+    const ids = Array.from({ length: 1343 }, (_, i) => `m${i}`);
+    expect(keepSlice(ids, 0)).toHaveLength(13);
+    const seen = new Set();
+    for (let k = 0; k < 108; k++) keepSlice(ids, k * 5 * 60e3).forEach((id) => seen.add(id));
+    expect(seen.size).toBe(1343);
+  });
+
   it('walks the list a few at a time and comes round again', () => {
     const ids = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'], slot = 5 * 60e3;
     expect(keepSlice(ids, 0)).toEqual(['a', 'b', 'c', 'd']);

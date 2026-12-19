@@ -1,0 +1,42 @@
+{
+ "id": "ojiro",
+ "name": "おじろスキー場, Ojiro",
+ "region": "Hyogo Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1220422088",
+ "include_ways": [
+  271988719,
+  271989033,
+  271989703,
+  271989977
+ ],
+ "osm_bbox": [
+  134.503,
+  35.4492,
+  134.5347,
+  35.4707
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "04533708c7a25d88fb89b823a846d2e36ebe4f94",
+  "cc": "JP",
+  "runs": 8,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "3855",
+  "web": "https://www.ojiro.or.jp/"
+ },
+ "area_name": "おじろスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "おじろスキー場　ゴンドラリフト"
+ ]
+}

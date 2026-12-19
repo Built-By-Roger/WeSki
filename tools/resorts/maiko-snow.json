@@ -1,0 +1,62 @@
+{
+ "id": "maiko-snow",
+ "name": "舞子スノーリゾート, Maiko Snow",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/679253285",
+ "include_ways": [
+  459860498,
+  459860499,
+  459860500,
+  459860501,
+  459860502,
+  459860503,
+  459860504,
+  459860505,
+  459860506,
+  459860507
+ ],
+ "osm_bbox": [
+  138.8173,
+  36.9566,
+  138.8542,
+  36.9922
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "0758851e7566cebfd9801159688e5c39562cb46e",
+  "cc": "JP",
+  "runs": 32,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "1474",
+  "web": "https://www.maiko-resort.com/winter/"
+ },
+ "area_name": "舞子スノーリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift",
+  "Nagamine No1 Quad",
+  "Nagamine No2 Quad",
+  "Okusoechi Pair",
+  "Okusoechi Quad",
+  "Shuttle Pair"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map",
+  "Nagamine No1 Quad": "rule: not joined to the rest of the lifts on the map",
+  "Nagamine No2 Quad": "rule: not joined to the rest of the lifts on the map",
+  "Okusoechi Pair": "rule: not joined to the rest of the lifts on the map",
+  "Okusoechi Quad": "rule: not joined to the rest of the lifts on the map",
+  "Shuttle Pair": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Shuttle Pair, Lift, Nagamine No1 Quad, Nagamine No2 Quad, Okusoechi Quad, Okusoechi Pair"
+}

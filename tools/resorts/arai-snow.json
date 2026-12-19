@@ -1,0 +1,40 @@
+{
+ "id": "arai-snow",
+ "name": "アライスノーリゾート, ARAI SNOW RESORT",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937101624",
+ "include_ways": [
+  554316907,
+  554316910,
+  554316913,
+  554316915,
+  554316919
+ ],
+ "osm_bbox": [
+  138.1288,
+  36.9791,
+  138.1853,
+  36.9999
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "9d8adf255be42c6d09ad8dcb5c19ff34fa0f5908",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1471",
+  "web": "https://www.lottehotel.com/arai-resort/en.html"
+ },
+ "area_name": "アライスノーリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

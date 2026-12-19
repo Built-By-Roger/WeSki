@@ -1,0 +1,40 @@
+{
+ "id": "washigatake",
+ "name": "鷲ヶ岳スキー場, Washigatake",
+ "region": "Gifu Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1221231986",
+ "include_ways": [
+  452719470,
+  452722844,
+  452722846,
+  452722847,
+  452722848
+ ],
+ "osm_bbox": [
+  136.9162,
+  35.9374,
+  136.9467,
+  35.9502
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "323af836e78ff3f811fa43a5de343e67c998f576",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 5,
+  "rated": 0.786,
+  "skimap": "1714",
+  "web": "https://ski.washigatake.jp/"
+ },
+ "area_name": "鷲ヶ岳スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

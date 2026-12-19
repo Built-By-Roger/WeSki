@@ -1,0 +1,48 @@
+{
+ "id": "shizukuishi",
+ "name": "雫石スキー場, Shizukuishi",
+ "region": "Iwate Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201572090",
+ "include_ways": [
+  737877713,
+  737877714,
+  737877715,
+  737877716,
+  737877718,
+  737877727
+ ],
+ "osm_bbox": [
+  140.8936,
+  39.7668,
+  140.942,
+  39.802
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "31b4287d915348f556fc2dcf363fdc4cae1e77ca",
+  "cc": "JP",
+  "runs": 23,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1365",
+  "web": "https://www.princehotels.com/en/ski/shizukuishi/"
+ },
+ "area_name": "雫石スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift, Lift, Lift, Lift"
+}

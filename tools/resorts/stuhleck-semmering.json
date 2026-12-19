@@ -1,0 +1,48 @@
+{
+ "id": "stuhleck-semmering",
+ "name": "Stuhleck - Semmering",
+ "region": "Styria, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/335626149",
+ "include_ways": [
+  28939200,
+  28939202,
+  28939676,
+  28939779,
+  29293112,
+  52924583,
+  84303666,
+  84303669,
+  241722562,
+  917092409,
+  1361020822,
+  1361022333
+ ],
+ "osm_bbox": [
+  15.7471,
+  47.5657,
+  15.7961,
+  47.6175
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "1f9b6a3906948d322f4c3334ce7ff06574eff479",
+  "cc": "AT",
+  "runs": 33,
+  "lifts": 12,
+  "rated": 0.97,
+  "skimap": "624",
+  "web": "https://www.stuhleck.at/"
+ },
+ "area_name": "Stuhleck - Semmering",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

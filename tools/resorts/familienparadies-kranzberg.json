@@ -1,0 +1,42 @@
+{
+ "id": "familienparadies-kranzberg",
+ "name": "Familienparadies Kranzberg",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "way/1577460958",
+ "include_ways": [
+  27285844,
+  29901021,
+  29901114,
+  29901116,
+  29901119,
+  29901121,
+  552908954
+ ],
+ "osm_bbox": [
+  11.2264,
+  47.442,
+  11.2609,
+  47.4588
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "65a29adcb26edbc41f73ed1c8db6be24cf2ca41c",
+  "cc": "DE",
+  "runs": 18,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "13540",
+  "web": "https://www.familienparadies-kranzberg.de"
+ },
+ "area_name": "Familienparadies Kranzberg",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

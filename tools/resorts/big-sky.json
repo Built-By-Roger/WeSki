@@ -197,6 +197,12 @@
  "links_notes": {
   "Tears / Summit Direct (bottom)": "the trail map ends both north summit chutes on the open slope of Deepwater Bowl, which leads to Horseshoe and the Lone Tree lift (traced 2026-11-23)"
  },
+ "skip_pois": [
+  "Employee Housing",
+  "Alpenglow Home",
+  "Gateway Condos",
+  "Lone Moose Meadows"
+ ],
  "links": [
   [
    "trail:Tears (bottom)",

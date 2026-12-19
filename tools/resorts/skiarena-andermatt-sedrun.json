@@ -1,0 +1,53 @@
+{
+ "id": "skiarena-andermatt-sedrun",
+ "name": "Skiarena Andermatt-Sedrun",
+ "region": "Uri, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/601136048",
+ "include_ways": [
+  30987064,
+  30987066,
+  30987067,
+  49997113,
+  459237756,
+  549622063,
+  554703515,
+  554703540,
+  554703541,
+  565775608,
+  565775621,
+  671148223,
+  974432436,
+  1154077315,
+  1154077316,
+  1281088063,
+  1281088064,
+  1513982703
+ ],
+ "osm_bbox": [
+  8.5914,
+  46.6324,
+  8.7504,
+  46.6793
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "41a3d206c05cc02a76b6de6325ca161b1762cb2d",
+  "cc": "CH",
+  "runs": 118,
+  "lifts": 18,
+  "rated": 1.0,
+  "skimap": "1014",
+  "web": "https://andermatt-sedrun-disentis.ch"
+ },
+ "area_name": "Skiarena Andermatt-Sedrun",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

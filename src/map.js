@@ -21,6 +21,7 @@ import { simplifyRun, simplifyPath3 } from './simplify.js';
 import { borderLoop, borderOffsets, borderPlace, coarseAt, holeBox, surroundZ, seamStrip, smoothstep, FEATHER } from './seam.js';
 import { clearance, nextSeen, fade, stale, HIDE_DEPTH } from './sightline.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
+import { slopeTilt, tiltReach } from './slope.js';
 // the app's other screens take these from ./mapstyle.js, so they need not load this file (and three.js) to start
 export { COLORS, ZONES, fmtAge };
 
@@ -1502,8 +1503,24 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
       u.yawNow += d * (1 - Math.exp(-dt * 6));
       obj.rotation.y = u.yawNow;
     }
+    this.tiltToSlope(obj, dt);
     if (u.avatar && !u.avatar.userData.ride) M.animateAvatar(u.avatar, this.t, dt, u.moving);
     if (u.wave) this.waveStep(obj);
+  }
+
+  /** On the snow, lean a person with the ground along the way they face: nose down going downhill, up going uphill
+   *  (src/slope.js). Upright on a lift, in a car and in the flat 2D map. */
+  tiltToSlope(obj, dt) {
+    const u = obj.userData;
+    let want = 0;
+    if (this.mode === '3d' && u.avatar && !u.avatar.userData.ride && u.yawNow != null) {
+      const r = tiltReach(obj.scale.x), fx = Math.sin(u.yawNow) * r, fz = Math.cos(u.yawNow) * r, p = obj.position;
+      want = slopeTilt(this.groundY(p.x + fx, p.z + fz), this.groundY(p.x - fx, p.z - fz), 2 * r);
+    }
+    u.tilt = want;
+    u.tiltNow = (u.tiltNow ?? want) + (want - (u.tiltNow ?? want)) * (1 - Math.exp(-dt * 6));
+    obj.rotation.order = 'YXZ';
+    obj.rotation.x = u.tiltNow;
   }
 
   /** Does this person still need smooth redraws: moving, gliding into place, turning or waving? */
@@ -1512,6 +1529,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     if (!u.target) return false;
     if (u.wave || u.moving || (u.avatar?.userData.amt || 0) > 0.002) return true;
     if (obj.position.distanceToSquared(u.target) > 0.0025) return true;      // more than 5 cm from where they are going
+    if (Math.abs((u.tilt ?? 0) - (u.tiltNow ?? 0)) > 0.005) return true;   // still leaning into a new slope
     return u.yaw != null && Math.abs(Math.atan2(Math.sin(u.yaw - u.yawNow), Math.cos(u.yaw - u.yawNow))) > 0.005;
   }
 
@@ -1885,10 +1903,10 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     const busy = now - (this.lastInput || 0) < 900 || now - (this.lastCameraMove || 0) < 150 || !!this.flight;
     // Not touched: ~30 fps while someone on the map is moving, ~20 fps otherwise (chairs creeping
     // along their cables look just as smooth, and most frames are then skipped entirely anyway).
-    if (!busy && now - (this.lastFrame || 0) < (this.peopleMoving ? 31 : 48)) { this.wasBusy = false; return; }
+    if (!busy && now - (this.lastFrame || 0) < (this.saver ? 2 : 1) * (this.peopleMoving ? 31 : 48)) { this.wasBusy = false; return; }
     // While touched, draw at most maxFps times a second (60 unless the user asked for more):
     // a 120 Hz screen otherwise doubles the work, and the heat that makes iOS slow the app down.
-    if (busy && now - (this.lastFrame || 0) < 1000 / (this.maxFps || 60) - 3) return;
+    if (busy && now - (this.lastFrame || 0) < 1000 / (this.saver ? 30 : this.maxFps || 60) - 3) return;
     if (busy && this.wasBusy && !this.flight) this.measure(now - this.lastFrame, now);
     this.wasBusy = busy;
     this.lastFrame = now;
@@ -1950,7 +1968,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     const q = this.q || 0;
     if (this.limited && avg < 24) this.limited = false;
     this.perf = { fps: Math.round(1000 / avg), q, limited: !!this.limited };
-    if (this.autoQuality === false || this.limited) return;
+    if (this.autoQuality === false || this.limited || this.saver) return;
     // Did the last step down buy anything? If frames are no faster, the phone itself is holding
     // the app back (heat, battery saving): lower quality cannot help, so give the quality back
     // and leave it alone until the frame rate recovers.
@@ -1975,7 +1993,19 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     }
   }
 
+  /**
+   * Battery saver (#552, src/battery.js): the lightest quality step, at most 30 frames a second while touched and fewer
+   * while not, until the battery recovers. The automatic quality takes over again afterwards, from the step it had.
+   */
+  setSaver(on) {
+    on = !!on;
+    if (this.saver === on) return;
+    this.saver = on;
+    if (on) { this.qSaved = this.q || 0; this.setQuality(QUALITY.length - 1); } else this.setQuality(this.qSaved ?? 0);
+  }
+
   setQuality(q) {
+    if (this.saver) q = QUALITY.length - 1;
     this.q = Math.max(0, Math.min(QUALITY.length - 1, q));
     this.needsRender = true;
     if (this.perf) this.perf.q = this.q;

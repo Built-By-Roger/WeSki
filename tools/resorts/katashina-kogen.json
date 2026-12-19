@@ -1,0 +1,40 @@
+{
+ "id": "katashina-kogen",
+ "name": "かたしな高原スキー場, Katashina Kogen",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/547179360",
+ "include_ways": [
+  503130261,
+  503130262,
+  503130263,
+  503130264,
+  503130265
+ ],
+ "osm_bbox": [
+  139.2083,
+  36.8041,
+  139.235,
+  36.8162
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "ada291742ab77001fb27fe9bc58c4b19669cb6ab",
+  "cc": "JP",
+  "runs": 12,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1445",
+  "web": "https://katashinakogen.co.jp/"
+ },
+ "area_name": "かたしな高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

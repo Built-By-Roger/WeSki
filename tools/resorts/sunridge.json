@@ -1,0 +1,40 @@
+{
+ "id": "sunridge",
+ "name": "Sunridge",
+ "region": "Alberta, Canada",
+ "tz": "America/Edmonton",
+ "auto": true,
+ "area_osm": "way/1137084435",
+ "include_ways": [
+  257979305,
+  257979306,
+  257979307,
+  257979308,
+  257979309
+ ],
+ "osm_bbox": [
+  -113.3808,
+  53.5603,
+  -113.3647,
+  53.5718
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "6e98b6692ff78fa7c18736079c5bdd6c5d6fca42",
+  "cc": "CA",
+  "runs": 16,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "12",
+  "web": "https://www.sunridgeskiarea.com/"
+ },
+ "area_name": "Sunridge Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

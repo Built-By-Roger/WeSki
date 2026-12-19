@@ -1,0 +1,24 @@
+{
+ "id": "tschappina-heinzenberg",
+ "reachable": [
+  15,
+  15
+ ],
+ "auto_joins": 1,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/8906622 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [9.3423, 46.6858, 9.3895, 46.7043] to [9.3356, 46.6811, 9.4236, 46.7089]"
+ ],
+ "seconds": 126,
+ "failed": null,
+ "built": "2026-12-13"
+}

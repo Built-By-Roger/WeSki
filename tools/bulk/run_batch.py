@@ -76,7 +76,14 @@ def main():
     with ThreadPoolExecutor(workers) as ex:
         list(ex.map(build, ids))
     print(f"batch of {len(ids)} built in {(time.time() - t) / 60:.1f} min")
+    batch = set(ids)
     for small, big, n in overlaps():
+        # only ever hold a map built in this batch: an older map is left as it is (holding it once took
+        # live mountains such as Rauland and Master-Ski out of the next merge)
+        if small not in batch:
+            if big not in batch:
+                continue
+            small, big = big, small
         p = f"{ROOT}/tools/resorts/{small}.json"
         cfg = json.load(open(p))
         if cfg.get("auto"):

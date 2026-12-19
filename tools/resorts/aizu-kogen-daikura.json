@@ -1,0 +1,41 @@
+{
+ "id": "aizu-kogen-daikura",
+ "name": "会津高原だいくらスキー場, Aizu Kogen Daikura",
+ "region": "Fukushima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/322328449",
+ "include_ways": [
+  302807151,
+  302807152,
+  302807159,
+  303144091,
+  303144094,
+  1464028752
+ ],
+ "osm_bbox": [
+  139.6185,
+  37.1718,
+  139.6428,
+  37.1857
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "d3406c7fc29eba632ce142102b7f01a6f68f262b",
+  "cc": "JP",
+  "runs": 18,
+  "lifts": 6,
+  "rated": 0.833,
+  "skimap": "1408",
+  "web": "https://daikura.net/"
+ },
+ "area_name": "会津高原だいくらスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

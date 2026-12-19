@@ -1,0 +1,67 @@
+{
+ "id": "valmorel",
+ "name": "Valmorel",
+ "region": "Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/20046699",
+ "include_ways": [
+  47484646,
+  47493440,
+  47496207,
+  47497790,
+  47511050,
+  95498015,
+  95505253,
+  106767504,
+  106767510,
+  106767520,
+  106767528,
+  202619389,
+  202619390,
+  202619392,
+  202619393,
+  202619394,
+  202619395,
+  202619396,
+  202619397,
+  204022067,
+  244713477,
+  245208934,
+  245607833,
+  320462889,
+  662888676,
+  662888677,
+  662888681,
+  1014341939,
+  1017810809,
+  1024930927,
+  1024930928,
+  1030236387,
+  1179751717
+ ],
+ "osm_bbox": [
+  6.3369,
+  45.396,
+  6.4675,
+  45.5063
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "c321766df512ba35d713dac3f9517527c067bb4a",
+  "cc": "FR",
+  "runs": 144,
+  "lifts": 33,
+  "rated": 0.931,
+  "skimap": "793",
+  "web": "https://www.valmorel.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "duplicate: Valmorel is part of Le Grand Domaine (le-grand-domaine), which is already on the map with the same summit"
+}

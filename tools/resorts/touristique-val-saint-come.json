@@ -1,0 +1,39 @@
+{
+ "id": "touristique-val-saint-come",
+ "name": "Station touristique Val Saint-Côme",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/464663503",
+ "include_ways": [
+  360611668,
+  360611669,
+  360611670
+ ],
+ "osm_bbox": [
+  -73.8946,
+  46.2634,
+  -73.8564,
+  46.2913
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "dcd0e25e4e6f8e48c1db18efaa6f6332b164aede",
+  "cc": "CA",
+  "runs": 41,
+  "lifts": 3,
+  "rated": 0.537,
+  "skimap": "94",
+  "web": "https://www.valsaintcome.com/"
+ },
+ "area_name": "Station touristique Val Saint-Côme",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "hold": "25% of the run length has no rating in OpenStreetMap"
+}

@@ -222,6 +222,13 @@ describe('the committed catalog', () => {
     expect(c.search('jay peak')[0].id).toBe('jay-peak');
   });
 
+  it('keeps one mountain per line, so two changes adding mountains do not clash (#468)', () => {
+    const raw = readFileSync(new URL('../public/forecast/catalog-index.json', import.meta.url), 'utf8');
+    expect(raw.split('\n').filter((l) => l.startsWith('["')).length).toBe(full.rows.length);
+    const us = readFileSync(new URL('../public/forecast/detail/US.json', import.meta.url), 'utf8');
+    expect(us.split('\n').length).toBeGreaterThan(Object.keys(JSON.parse(us)).length);
+  });
+
   it('points every id alias at a resort in the catalog', () => {
     const known = new Set(full.rows.map((r) => r[0]));
     for (const [old, now] of Object.entries(full.idAliases)) {

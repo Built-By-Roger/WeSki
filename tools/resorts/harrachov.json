@@ -1,0 +1,49 @@
+{
+ "id": "harrachov",
+ "name": "Harrachov",
+ "region": "Liberec, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/17570864",
+ "include_ways": [
+  4877256,
+  4877257,
+  51315640,
+  92652247,
+  143261678,
+  1120840902,
+  1280008265
+ ],
+ "osm_bbox": [
+  15.4193,
+  50.7533,
+  15.4529,
+  50.7753
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fa60f5cf50efef29e1a4d3f11a3eb147a2cb208f",
+  "cc": "CZ",
+  "runs": 13,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "1829",
+  "web": "https://skiareal.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Doplík",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Doplík": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "3 dead-end runs"
+}

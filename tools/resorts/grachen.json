@@ -1,0 +1,74 @@
+{
+ "id": "grachen",
+ "name": "Grächen",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9142702",
+ "include_ways": [
+  50759244,
+  50759245,
+  50759246,
+  50759247,
+  50759248,
+  50759250,
+  50847710,
+  100615556,
+  334110029,
+  658485131,
+  791858678,
+  791858679,
+  941403276,
+  1018458207,
+  1018458208
+ ],
+ "osm_bbox": [
+  7.8376,
+  46.1688,
+  7.8774,
+  46.2174
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "9ea685d2404d5268c6cb02acbda87feb44cb0db4",
+  "cc": "CH",
+  "runs": 32,
+  "lifts": 15,
+  "rated": 1.0,
+  "skimap": "3723",
+  "web": "https://www.graechen.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "way_names": {
+  "1019954135": "Seetalhorn-Stafel",
+  "302965151": "Seetalhorn-Stafel",
+  "1019954141": "Seetalhorn-Stafel",
+  "1019954142": "Seetalhorn-Stafel",
+  "116235270": "Seetalhorn-Stafel",
+  "482094350": "Seetalhorn-Stafel",
+  "482094351": "Seetalhorn-Stafel",
+  "1019954136": "Seetalhorn-Durlochhorn-Plattja",
+  "1448241005": "Seetalhorn-Durlochhorn-Plattja",
+  "1448241004": "Seetalhorn-Durlochhorn-Plattja",
+  "1019954138": "Seetalhorn-Durlochhorn-Plattja",
+  "1019954137": "Seetalhorn-Durlochhorn-Plattja",
+  "302965163": "Stafel-Hannigalp",
+  "482094354": "Stafel-Hannigalp",
+  "482094357": "Furggen-Stafel",
+  "302965134": "Furggen-Stafel",
+  "255403576": "Hannigalp-Grächen",
+  "482094359": "Hannigalp-Paradiesli",
+  "482094358": "Paradiesli-Bärgji",
+  "482094362": "Paradiesli",
+  "482094363": "Paradiesli",
+  "482094355": "kl. Furggen - Waldtola",
+  "482094353": "Furggen-Hannigalp",
+  "482094347": "Härdera"
+ }
+}

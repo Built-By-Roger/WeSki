@@ -1,0 +1,37 @@
+{
+ "id": "norway-mountain",
+ "name": "Norway Mountain",
+ "region": "Michigan, USA",
+ "tz": "America/Menominee",
+ "auto": true,
+ "area_osm": "way/1057550035",
+ "include_ways": [
+  256986647,
+  256986648,
+  256986785,
+  256986786,
+  1057550045
+ ],
+ "osm_bbox": [
+  -87.8761,
+  45.7852,
+  -87.859,
+  45.7975
+ ],
+ "openskimap": {
+  "id": "7b6ee646dc06c70700f9953eb0a2bc32d6fe54df",
+  "cc": "US",
+  "runs": 24,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "410",
+  "web": "https://www.norwaymountain.com/"
+ },
+ "area_name": "Norway Mountain Ski Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

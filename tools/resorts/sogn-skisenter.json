@@ -1,0 +1,39 @@
+{
+ "id": "sogn-skisenter",
+ "name": "Sogn skisenter",
+ "region": "Vestland, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/5875473",
+ "include_ways": [
+  262473860,
+  1120033185,
+  1120033186,
+  1120033187
+ ],
+ "osm_bbox": [
+  7.1673,
+  61.3203,
+  7.2393,
+  61.3577
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8118b5b472add1794370316ac8ad434653ba6322",
+  "cc": "NO",
+  "runs": 14,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "14574",
+  "web": "https://www.sognskisenter.no/"
+ },
+ "area_name": "Sogn skisenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

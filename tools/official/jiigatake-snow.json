@@ -1,0 +1,11 @@
+{
+ "source": "jiigatake-snow trail map (skimap.org), labels read by hand; Japanese scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "かもしかコース": 2,
+  "ラビットコース": 2,
+  "林間(ドッグラン)コース": 2,
+  "雷鳥コース": 2
+ },
+ "scheme": "colour"
+}

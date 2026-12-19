@@ -1,0 +1,51 @@
+{
+ "id": "wanlong-paradise",
+ "name": "Wanlong Paradise Resort, 万龙度假天堂",
+ "region": "Hebei, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/533578599",
+ "include_ways": [
+  259556839,
+  260231717,
+  483990521,
+  582002977,
+  639931083,
+  846769091,
+  1368988312,
+  1368988315,
+  1564657050
+ ],
+ "osm_bbox": [
+  115.3643,
+  40.9435,
+  115.4134,
+  40.9749
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "328e480e30beb0cedb77ff214d91fd7ffeab73e8",
+  "cc": "CN",
+  "runs": 35,
+  "lifts": 9,
+  "rated": 0.971,
+  "skimap": "1181",
+  "web": "https://www.wlski.com/"
+ },
+ "area_name": "Wanlong Paradise Resort",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Lift"
+}

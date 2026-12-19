@@ -152,7 +152,7 @@ against the trail map and photos, fix, then mark it done (status column).
 
 Added 2026-11-24 for the confidence scores (#112), kept on the server and never in the public list:
 - **Install id.** The phone makes a random 128-bit id the first time it sends a report (`installId` in local storage,
-  `reportExtras` in `src/main.js`) and sends it with each report. It is not tied to an account, a sign-in, the map-help
+  `extrasContext` in `src/main.js`) and sends it with each report. It is not tied to an account, a sign-in, the map-help
   summaries or anything else, and it is gone when the app is removed or its data cleared. The server stores only the
   first 16 characters of SHA-256(mountain id + ":" + id), so the same phone cannot be followed from one mountain to
   another, and the id itself is never stored. It is used only to count separate phones per problem.
@@ -229,28 +229,126 @@ are deleted from the phone's `weski-map` cache at the next start-up with a serve
 deleted for lack of a pass: earlier days are only shown locked (`historyView` in `src/passrules.js`).
 `public/legal/privacy.html` ("What stays only on your phone") says the same.
 
+## Phone sensors and the battery flag (#552, 2026-12-17)
+
+**All on by default** (owner, 2026-12-17: skiers get the accuracy without hunting for a setting), each switchable off in
+More → Appearance & advanced ("Phone sensors" card), the battery warning also on the Group screen. The terms screen
+shown at first start says so in one line ("Phone sensors (motion, compass, barometer and battery) are on from the
+start…", `showConsent` in `src/main.js`), and so do the privacy policy and the terms (`public/legal/`). This default is
+for the sensors only: map help and lift waits stay opt-in, never pre-ticked (above).
+
+What a stored switch means (`sensorOn` and `motionState` in `src/sensors.js`, keys `prefs compass`, `motion`, `saver`,
+`batWarn`): nothing stored is a switch never touched, so on; `false` is a switch the skier turned off, or a no to the
+phone's or browser's question, and stays off; `true` or a time is on. Skiers who had the version where compass (on a
+browser that asks), motion and the battery warning started off: that version never stored an "off" by itself, only when
+the skier turned a switch off, said "No thanks" to the old motion question or refused the phone's question, so their
+never-touched switches are now on and every "off" they chose is kept (tests in `tests/phonesensors.test.js`).
+
+What the phone reads, all used on the phone only (`src/sensors.js`, `ios-beta/native.js`, `ios-beta/PhoneSensorsPlugin.*`):
+- **Barometer and motion activity** (phone apps only): the air-pressure height change (iPhone `CMAltimeter`, Android
+  pressure sensor) and the phone's own guess "standing still / walking / in a car" (iPhone Core Motion activity, Android
+  Activity Recognition). On by default: the first time the map tracks the skier (a ski day, the trail or a shared
+  position, once the first position arrived so it never meets the location question), the app asks the phone by itself,
+  with no question of its own (`askMotionSensors` in `src/main.js`): iOS's Motion & Fitness question
+  (`NSMotionUsageDescription`) or Android's Physical activity question (`ACTIVITY_RECOGNITION`). A no there stores
+  `false` (the switch shows off and the app works as before, without them); turning the switch on again asks again. The
+  switch in More → Appearance & advanced (`prefs motion`) turns them off. On Android the barometer needs no permission,
+  so it still works when Physical activity is refused. They change only the heights and states of the ski day on the phone (`src/height.js`, `src/activity.js`,
+  `src/tracker.js`) and the rider's pose; nothing about them is stored or sent.
+- **GPS height** and its accuracy: already part of every position, now used in the same height (`src/height.js`).
+- **Compass** (on by default; phone apps: the phone's heading, no permission; website: DeviceOrientation, and where the
+  browser has a permission step, iPhone Safari and newer Chrome, it is asked from the "Ski Here" tap that opens a
+  mountain or the first tap on an open map, as a browser asks only from a tap; a no turns the switch off): only while
+  the map is open. It turns the rider figure while
+  standing, so the heading already sent to the group with a shared position (`hdg`) can now be the compass direction.
+- **Battery** (phone apps; on the website only browsers with `navigator.getBattery`, Chrome): level, charging and Low
+  Power Mode / Battery Saver, for the battery saver (`src/battery.js`: a lighter map, and in the phone apps a position
+  only every 8 m instead of 2 m). Not stored, not sent.
+
+What is sent: **only the "battery low" flag**, and only while "Warn my group when my battery is low" is on (on by
+default; switch on the Group screen and in More → Appearance & advanced, `prefs batWarn`, kept on the phone and not with
+the account) and the skier shares their position with a group they joined. Then each shared position carries
+`lowBat: true` while the battery is at 20% or less and not charging (`shareLowBattery`), and the room keeps it with the
+position (`worker/room.js` accepts only `true`) and shows it to the group; it goes with the position (12 hours after the
+group's last activity at most). Never the level, and no history: a later position without the flag replaces it.
+The new switches are not among the settings that follow an account (`src/settingsync.js`): a phone permission belongs to
+that phone.
+
+## Phone backups (#323, owner 2026-12-15)
+
+In the iPhone and Android apps the phone's own backup and a move to a new phone keep the app's data, so saved ski days,
+the rider look, settings and kept maps come back; the sign-in does not. We never see these backups: they are the
+skier's own (iCloud; their Google account), so the store answers do not count them as data we collect.
+- **Backed up:** everything the app keeps in its web view (saved days and their tracks in IndexedDB, settings in
+  localStorage, downloaded maps). That includes `weski:me`, the last answer about the account (email and pass), shown
+  only until the server answers again: without the sign-in it then says "signed out".
+- **Not backed up, not moved:** the sign-in, a cookie. Android: the WebView's cookie files
+  (`app_webview/Default/Cookies`, older WebViews `app_webview/Cookies`) are excluded from cloud backup and from
+  device-to-device transfer (`dataExtractionRules`, and `fullBackupContent` for Android 11 and older). iPhone: the app
+  marks its `Library/Cookies` folder "not backed up" at every start (`ios-beta/configure.py`). Not tried on a real phone:
+  in particular, whether the iPhone's direct phone-to-phone transfer (Quick Start) honours the mark as iCloud does.
+- Android cloud backup holds 25 MB per app: with large downloaded maps the phone may skip the cloud backup of the app
+  altogether (Android's rule); a device-to-device transfer has no such limit.
+- After a restore: sign in again with the email code; the pass is the account's. The old phone's sign-in stays valid
+  until it signs out or "Sign out everywhere".
+
+## Security policy reports (#323)
+
+Browsers report what the app's Content-Security-Policy blocked to `POST /api/csp-report` (`worker/cspreports.js`). Kept:
+the directive and the blocked address cut to its scheme and host (or `inline`, `eval`, `data`, `blob`), as a count per
+day, 30 days. Thrown away: the page and its address, the referrer, script samples, and anything about the sender. The
+daily network key only feeds the rate limit (the `limits` table, a day). Listed in the daily email.
+
 ## Accounts and payments
 
 See `docs/PAID_TIER.md`. Email, hashed session keys, first 80 characters of the browser name per signed-in phone,
 purchases (plan, dates, Paddle, Apple or Google ids; for a Google Play subscription also its purchase token, needed to
 ask Google about renewals; a Google Play purchase Google has not yet accepted as delivered keeps its token, plan and
 deadline, with no account, until confirmed or for at most three days, #316), which renewal date got a reminder email, crew emails. Deleted with the account. Paddle, Apple and Google hold card data, not us.
-Free day (#227): when someone starts their free day, a 16-character hash of their network (IPv4 address, or the first
-64 bits of an IPv6 address, plus `IP_SALT`, or the server instance's own random value when it is unset; no date in it) is kept for 30 days in the `limits` table of
-`Accounts`, so one network starts at most one free day in 30 days. It is not linked to the account and is deleted when
-its time has passed. The account also stores the normalised address its free day counted against (`trial_key`);
-deleted with the account.
+Free day (#227): nothing about the network is kept (the limit per network was removed on 2026-12-18). The account also stores the normalised address its free day counted against (`trial_key`);
+deleted with the account. When an account that used its free day is deleted (#599), only a one-way code of that
+normalised address (HMAC-SHA256 with `IP_SALT`; never the address) and the day are kept in `trial_gone`, so the same
+address cannot start a second free day. Deleted after 2 years (`TRIAL_GONE_DAYS`: the season it was used in and the
+next), checked whenever a free day starts. Accounts that never used the free day leave nothing. Changing `IP_SALT`
+makes the kept codes stop matching (a second free day becomes possible again for those addresses, nothing else).
+Groups (#328): the codes of the groups an account created and when (`made_groups` in `Accounts`), so it can have at most
+3 going and a group's directions follow its creator's pass. A code is removed when its group ends (if that message
+fails, the group's room sends it again every hour) and with the account. The group's room does not store the account, only a
+time up to which the pass is known to run (`passUntil`). While a group runs, its code in `Accounts` does connect the
+account to that group's room, and so to who is in it. Counts of groups created, per account and per network (the
+daily-changing network key), are kept in the `limits` tables and expire after a day and an hour.
+`public/legal/privacy.html` ("Location shared with a group", "Account", "Abuse protection") says the same.
+Settings with the account (#488, owner 2026-12-15): one record per account (`settings` table in `Accounts`: account id,
+time of the last change, and the values), so a signed-in skier's settings follow them to another phone or browser. Only
+the keys in `SETTINGS` in `src/settingsync.js`: the rider look (avatar string) and colour, the display name, language,
+units, theme, hardest trail, uphill tolerance, spoken directions, unofficial trails, fit the group, the track notice,
+the frame-rate and smoothing switches, and the data-sharing choices (map help and lift waits, with the time each was
+switched on, and whether the map-help question was answered). The server keeps only those keys with valid values, at most
+1500 bytes (`cleanRecord`); never the member number, email, tokens, saved ski days, tracks, positions, favourites, the
+breadcrumb switch or the group. Sent only while signed in, a moment after a change and when the app is hidden; read at
+sign-in and at start-up. Newest wins, by the time of the change (the server caps a time ahead of its own clock). A phone
+that has not passed the age check takes only "off" for map help and lift waits from the account, so an opt-in is never
+switched on there by another device; nothing is pre-ticked. Signed out, nothing is sent. Deleted with the account; signing
+out leaves the phone's own settings as they are. Store answers: "Other Data" (Apple) and "Other actions" (Google), linked,
+App functionality; Name and Other User Content cover the display name and the look (`docs/STORE_RELEASE.md`,
+`ios-beta/PrivacyInfo.xcprivacy`). `public/legal/privacy.html` ("Account") says the same.
+The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass. For groups, store answers and `ios-beta/PrivacyInfo.xcprivacy` stayed
+as they were: email, name, location, user ID and other user content were already declared as linked.
 
 ## Groups
 
-Unchanged: positions relay through the group's Durable Object while sharing is on; the room is wiped when the group
+Positions relay through the group's Durable Object while sharing is on; the room is wiped when the group
 ends or 12 hours after its last activity.
+
+A group cannot live on its phones' pings alone (#328): they count as activity for 24 hours after the last thing
+someone did (a position while sharing, joining, a meeting point, closures, switching sharing, leaving, removing, blocking,
+reporting, or a phone coming back after 3 hours away; `PINGS_KEEP_MS` in `worker/room.js`), and the room is wiped 12 hours
+after that. The room stores the time of that last thing (`active`) and of the last message (`heard`).
 
 Since 2026-12-11 (#318) the room keeps positions in memory and writes them to storage at most once a minute (joining,
 leaving, the meeting point, closures and every other change are still written at once), and sends phones the group at
 most once a second. If Cloudflare restarts the room, the newest positions (under a minute) are lost until the phones
-send again. The 12 hours are still counted from the last real activity: the room's alarm checks the time of the last
-message, stored or not. A member whose phone has sent nothing for 3 hours (`AWAY_MS` in `worker/room.js`) is no longer
+send again. The 12 hours are still counted from the last activity: the room's alarm checks its time, stored or not. A member whose phone has sent nothing for 3 hours (`AWAY_MS` in `worker/room.js`) is no longer
 shown or counted (group size, the 20-person limit) until their phone reconnects; their last position stays in the room
 until the room is wiped, as before, or a newcomer takes their place: when the room already holds 20 members, a new
 member joining deletes one away member (never the group's creator) with their position and details. Shared closures carry the stamp of the map build they were marked on, and a phone
@@ -259,12 +357,16 @@ holding another build of the map ignores them (run numbers differ between builds
 Since 2026-11-25 (owner's request) sharing switches on when a skier creates or joins a group: the Group screen says
 so above the Create and Join cards (moved there on 2026-12-11), and the start screen's Join a group box says it too, so
 pressing them is the informed choice. The location explanation shown before iOS asks names group sharing as well. The switch on the group screen
-pauses it, and leaving the group stops it. A group restored after a restart keeps the skier's last choice.
+pauses it, and leaving the group stops it. Opening the app again while the group is still there rejoins it with sharing
+off; if sharing was on, the map offers "Resume sharing", and location is not asked for before that is tapped (#323,
+`src/resume.js`). Only tapping Reload inside the app carries on as it was.
 
 Group safety (2026-12-11, App Review 1.2): display names and meeting-point names with an offensive word (`rude` in
 `worker/room.js`) are replaced by "Skier N" / "Meeting point"; map-report notes have such words replaced by
 "[removed]". The creator can remove a member (`remove`): their entry and position are deleted at once and their member
-number goes on the room's `removed` list (at most 50, wiped with the room) so that phone cannot rejoin. "Report this
+number goes on the room's `removed` list (at most 100, wiped with the room) so that phone cannot rejoin. When the
+server gave the phone another number than it asked for, the member's entry keeps the asked one too (`from`, never sent to phones);
+it goes on the list as well, unless a member with that number was active meanwhile or has left. "Report this
 person" on a member's card opens an email to hello@ with the group code and the name shown; nothing else is sent.
 
 The group code is the only key to a group (#223, 2026-11-30):
@@ -278,12 +380,23 @@ The group code is the only key to a group (#223, 2026-11-30):
 - One connection can be only one member, and one connection may send at most 20 messages in 10 seconds (the app sends
   a position at most every 4 seconds); more are dropped.
 - Member keys (2026-12-11): on joining, the server gives each member a random key, kept in the group's room (wiped with
-  it) and on the phone (`weski:groupkeys` in the browser's storage). The phone drops it when it leaves or the group
-  ends, and two days after it last joined that group with it. The phone sends it back when it reconnects; a phone
-  without the right key joins as a new member. A connection sees the group only after joining, one that does not join
+  it) and on the phone (`weski:groupkeys` in the browser's storage). The phone drops it when the group
+  ends or it is removed, and a week after it last used it. When a member leaves, or gives up their place in a full
+  room, their position and details are deleted and the room keeps only their number and key (`left`, the last 100,
+  wiped with the room): the right key comes back as the same member, any other phone gets a number of its own. The phone sends it back when it
+  reconnects; a phone without the right key joins as a new member, and its old entry stays, offline, until it counts as
+  away (3 hours). The creator's role stays with the creator's key: a creator whose phone lost it comes back as an
+  ordinary member, nobody else gets the role, and the group ends by itself as usual. A creator who leaves passes the role
+  to another member and has it again on coming back with their key: the room keeps the creator's member number for that
+  (`creator`, since 2026-12-13, #451; never sent to phones, wiped with the room), and their number and key stay in `left`
+  however many leave after them. A connection sees the group only after joining, one that does not join
   within 10 seconds is closed, and a group holds at most 40 connections (when full, the oldest connection that has not
-  joined is closed). Phones on older app versions have no key and keep today's way of joining until they update; after
-  updating, a phone already in a group comes back into it as a new member, with a key.
+  joined is closed). Coming back as a member always takes its key: an app that sends no key can join a group,
+  but is told to update when it reconnects. After updating it comes back as a new member, with a key.
+- Leaving without signal (2026-12-13, #450): beside the key, the phone keeps the time its member joined, and after leaving
+  the time it left until the group has confirmed it. Until then the app tells the group again every 15 seconds while it is
+  open (a message with the member number, key and time joined; it does not join). The time left is deleted once the group
+  has confirmed it, when the person comes back to the group, or after 3 hours; all of it goes when the group no longer exists.
 - Member reports: each member can report up to 20 people in a group. A group emails at most 20 reports a day one by
   one; later reports that day are kept in the group's room (the same content as the email, at most 200, then only a
   count) and emailed together at the next midnight UTC or when the group ends, whichever is first. They are deleted
@@ -299,7 +412,9 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
 - **Linked:** Name, Precise Location and Other User Content count as linked, because a group's room keeps positions and
   meeting points with the display name and the member number (`S.profile.id`, made once on the phone and reused in every
   group). Map help, lift waits, feedback and reports stay anonymous, but Apple takes one answer per data type.
-- **Not collected:** ski stats and tracks, searches, favourites and the forecast watchlist stay on the phone. No push,
+- **Not collected:** ski stats and tracks, searches, favourites and the forecast watchlist stay on the phone, and so do
+  the barometer, motion-activity, compass and battery readings (#552). The "battery low" flag shared with a group (on by default, switchable off)
+  is collected (held in the group's room with the position): "Other Data Types", linked, App Functionality. No push,
   crash, analytics or advertising SDK; no IDFA or IDFV.
 - **Crash Data, not linked:** the app error notes (#317, above) are sent by the app's own code and carry no identifier.
 - **Third parties seen by the phone directly:** the Forecast pin map loads MapLibre from cdnjs.cloudflare.com and map data

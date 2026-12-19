@@ -1,0 +1,37 @@
+{
+ "id": "wiriehorn",
+ "name": "Wiriehorn",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9362719",
+ "include_ways": [
+  220862536,
+  220862537,
+  220862545,
+  332752204
+ ],
+ "osm_bbox": [
+  7.5279,
+  46.5866,
+  7.548,
+  46.6147
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "143bc287b54d322b788c8099bfb0b664cfa2678a",
+  "cc": "CH",
+  "runs": 19,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "3785",
+  "web": "https://www.wiriehorn.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "source": "White Pine trail map (skimap.org map 37104, the resort's own map)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Bonneville": 1,
+  "Bonnville": 1,
+  "Coyote": 0,
+  "Lander Cutoff": 1,
+  "Lost Eagle": 2,
+  "Lower Freemont": 1,
+  "Lower Pipestone": 1,
+  "Lower Skypilot": 1,
+  "Lynx": 0,
+  "Pipestone": 2,
+  "Porcupine": 0,
+  "Quail": 0,
+  "Roaring Fork": 2,
+  "Sky Pilot": 2,
+  "Steve's": 2,
+  "Sunny's Run": 1,
+  "Sweetwater Gap": 1,
+  "Temple": 2,
+  "Upper Freemont": 1,
+  "Upper Pipestone": 2,
+  "Warbonnet": 2,
+  "Washakie": 2,
+  "Wesley's Way": 2,
+  "White Rock": 2,
+  "Wind River": 1,
+  "Wind River Return": 0
+ },
+ "blue_black": [],
+ "lifts": [
+  "Great Spirit Lift",
+  "Little Spirit Lift"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "shiga-kogen-nishidateyama",
+ "name": "志賀高原 西館山スキー場, Shiga Kogen Nishidateyama",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937384811",
+ "include_ways": [
+  255524077,
+  255524078,
+  255524079
+ ],
+ "osm_bbox": [
+  138.4933,
+  36.7187,
+  138.5106,
+  36.7363
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "9bb5e653c4902a84ee6d9050fdf22a806f0c4547",
+  "cc": "JP",
+  "runs": 11,
+  "lifts": 3,
+  "rated": 0.818,
+  "skimap": "1654",
+  "web": "https://www.shigakogen.co.jp/highlight/nishitateyama"
+ },
+ "area_name": "志賀高原 西館山スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "id": "le-lioran",
+ "name": "Le Lioran",
+ "region": "Cantal, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/758151764",
+ "include_ways": [
+  82603337,
+  82603344,
+  82757616,
+  82757624,
+  82767854,
+  83832206,
+  83847121,
+  83852604,
+  83856081,
+  88119027,
+  88119029,
+  88280021,
+  88280112,
+  88280120,
+  88280126,
+  366092393,
+  366092404,
+  562196751,
+  1038760875
+ ],
+ "osm_bbox": [
+  2.7133,
+  45.0443,
+  2.8006,
+  45.0941
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "38b6ee8843fc22a5b81e90354754e0a7f8312db9",
+  "cc": "FR",
+  "runs": 99,
+  "lifts": 19,
+  "rated": 0.96,
+  "skimap": "973",
+  "web": "https://skipass.lelioran.com"
+ },
+ "area_name": "Le Lioran",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "hiruzen-bear-valley",
+ "name": "ひるぜんベアバレースキー場, Hiruzen Bear Valley",
+ "region": "Okayama Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1345106617",
+ "include_ways": [
+  451950397,
+  1458427889,
+  1458427890
+ ],
+ "osm_bbox": [
+  133.5921,
+  35.2539,
+  133.6036,
+  35.2652
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "faf2135fc04f308f990ad1b9f2cb4d6690429f75",
+  "cc": "JP",
+  "runs": 7,
+  "lifts": 3,
+  "rated": 0.286,
+  "skimap": "1767",
+  "web": "https://bear-ski.amebaownd.com/"
+ },
+ "area_name": "ひるぜんベアバレースキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "94% of the run length has no rating in OpenStreetMap"
+}

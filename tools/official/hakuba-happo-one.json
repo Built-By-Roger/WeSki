@@ -1,0 +1,15 @@
+{
+ "source": "Hakuba Happo-one trail map 2026-27 (skimap.org map 49577), line colours read by hand; Japanese scheme",
+ "fetched": "2026-12-15",
+ "runs": {
+  "オリンピックコースI": 3,
+  "オリンピックコースII": 3,
+  "スカイラインコース": 2,
+  "セントラルコース": 3,
+  "パブリックコース": 2,
+  "リーゼングラートコース": 3,
+  "リーゼンスラロームコース": 2,
+  "北尾根コース": 3
+ },
+ "scheme": "colour"
+}

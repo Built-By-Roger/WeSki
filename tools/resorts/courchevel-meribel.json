@@ -121,7 +121,42 @@
   1437086012,
   1468545130,
   1469595888,
-  1512540587
+  1512540587,
+  23454760,
+  29422054,
+  29422055,
+  30117805,
+  33445805,
+  44421167,
+  73405328,
+  73408793,
+  92273902,
+  93487548,
+  105208868,
+  105208870,
+  105225868,
+  105230967,
+  198636918,
+  354076848,
+  388893063,
+  397808190,
+  397808191,
+  398814578,
+  398814579,
+  1352502540,
+  1352502541,
+  1434857718,
+  1434857720,
+  1435092771,
+  1435092775,
+  1435092776,
+  1470056671,
+  1470056672,
+  1470056673,
+  1470056674,
+  1470056675,
+  1470056678,
+  1544604485
  ],
  "osm_bbox": [
   6.5168,
@@ -164,7 +199,21 @@
   "23454947": "Lac de la Chambre Bleue",
   "561378567": "Lac de la Chambre Rouge"
  },
- "link_note": "2026-11-24: the Méribel runs from the tops of Roc de Tougne, Tougnète 2, Bouquetin and Côte Brune (Bartavelle, Dahu, Combe de Tougnète, Mouflon, Alouette, Venturon, Lac de la Chambre) are tagged in OpenStreetMap but were outside the OpenSkiMap area, so those chairs had no runs; their way ids are added to include_ways. Lac de la Chambre is two OSM ways, the resort's blue and red variants (way_names). The upper parts of Crêtes, Jérusalem, Blaireau and Faon from the Tougnète ridge (ways 92449426, 1387750589, 24896388, 1028752061, 105214518) are on the resort's list but sit beside the Saint Martin Express (a Les Menuires lift), so the search skipped them; added too.",
+ "link_note": "2026-11-24: the Méribel runs from the tops of Roc de Tougne, Tougnète 2, Bouquetin and Côte Brune (Bartavelle, Dahu, Combe de Tougnète, Mouflon, Alouette, Venturon, Lac de la Chambre) are tagged in OpenStreetMap but were outside the OpenSkiMap area, so those chairs had no runs; their way ids are added to include_ways. Lac de la Chambre is two OSM ways, the resort's blue and red variants (way_names). The upper parts of Crêtes, Jérusalem, Blaireau and Faon from the Tougnète ridge (ways 92449426, 1387750589, 24896388, 1028752061, 105214518) are on the resort's list but sit beside the Saint Martin Express (a Les Menuires lift), so the search skipped them; added too. 2026-12-15 (hand check, #487): OpenStreetMap now tags the Châtelet chair (way 29422053) as a lift that is not in include_ways, so the search stopped there and dropped 35 pieces of the Mottaret and Saint-Martin side that are on the live map (Sittelle, Martre, Rossignol, Coqs, Ibex, Châtelet, Boardercross, Jn'bee and others, all on the resort's list). Their way ids were added to include_ways so they stay.",
  "_lifts": [],
- "_lifts_note": "2026-11-24: the whole-resort search (tools/extent.py) is told not to use the official lift list. Every lift of this map is already in include_ways by OpenStreetMap id. With the list, loose name matches (Doron, Granges, Stade, Biollay~Biolley, Roc Merlet~Roc 1) made 64% of the Les 3 Vallées outline's lifts count as ours, so the search took the outline as this resort's and pulled in Les Menuires and Saint-Martin (40 more lifts). Remove this once extent.py matches lift names exactly."
+ "_lifts_note": "2026-11-24: the whole-resort search (tools/extent.py) is told not to use the official lift list. Every lift of this map is already in include_ways by OpenStreetMap id. With the list, loose name matches (Doron, Granges, Stade, Biollay~Biolley, Roc Merlet~Roc 1) made 64% of the Les 3 Vallées outline's lifts count as ours, so the search took the outline as this resort's and pulled in Les Menuires and Saint-Martin (40 more lifts). Remove this once extent.py matches lift names exactly.",
+ "skip_pois": [
+  "Bâtiment technique",
+  "Garage télécabine",
+  "Les Florineiges, batiment annexe (COSOG CDC)",
+  "local carton (PRO)"
+ ],
+ "links": [
+  [
+   "Pas du Lac 2 (top)",
+   "trail:Roches Grises",
+   "hike"
+  ]
+ ],
+ "links_note": "2026-12-15: Roches Grises (Freeride Lab zone) has had no lift since the Creux Noirs chair went in 2019; the resort's 2026-27 piste map draws an orange dotted access path from Saulire to its top, so it is joined to the Saulire top (Pas du Lac 2) as a walk of about 1 km. The walk's line is straight, not the path's real line (OpenStreetMap has no path there)."
 }

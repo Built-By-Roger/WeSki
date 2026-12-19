@@ -1,0 +1,48 @@
+{
+ "id": "skilift-oberiberg",
+ "name": "Skilift Oberiberg",
+ "region": "Schwyz, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/660172768",
+ "include_ways": [
+  29148706,
+  29148771,
+  329767055,
+  1346383296
+ ],
+ "osm_bbox": [
+  8.7756,
+  47.029,
+  8.7957,
+  47.0419
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "1aa091a3b95c9c32386a4ffc3f0f7330d8f8578f",
+  "cc": "CH",
+  "runs": 10,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Skilift Oberiberg",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "way_names": {
+  "46869244": "Roggen",
+  "46869247": "Roggen",
+  "46869248": "Schwändi",
+  "46869277": "Schwändi",
+  "46869280": "Schwändi",
+  "46869609": "St. Johannesberg",
+  "46869620": "St. Johannesberg"
+ }
+}

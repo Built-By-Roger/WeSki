@@ -1,0 +1,44 @@
+{
+ "id": "eagle-point",
+ "name": "Eagle Point",
+ "region": "Utah, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "relation/5671444",
+ "include_ways": [
+  380773998,
+  380773999,
+  380785605,
+  380785622,
+  1111195872
+ ],
+ "osm_bbox": [
+  -112.401,
+  38.3012,
+  -112.3566,
+  38.3442
+ ],
+ "openskimap": {
+  "id": "72510c18b4eb758d0daab8290bda044c27c5405f",
+  "cc": "US",
+  "runs": 45,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "231",
+  "web": "https://www.eaglepointresort.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Monarch",
+  "Skyline"
+ ],
+ "isolated_notes": {
+  "Monarch": "rule: not joined to the rest of the lifts on the map",
+  "Skyline": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Skyline, Monarch"
+}

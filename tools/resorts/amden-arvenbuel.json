@@ -1,0 +1,36 @@
+{
+ "id": "amden-arvenbuel",
+ "name": "Amden Arvenbüel",
+ "region": "Saint Gallen, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9053172",
+ "include_ways": [
+  85416384,
+  129371681,
+  318961276
+ ],
+ "osm_bbox": [
+  9.1624,
+  47.1414,
+  9.1945,
+  47.1548
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "766a9546cbf8003f6293803277f6b9940490a50c",
+  "cc": "CH",
+  "runs": 10,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.amden-weesen.ch/winter/skigebiet-amden"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

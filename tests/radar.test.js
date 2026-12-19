@@ -1,5 +1,5 @@
 import { describe as group, it, expect, vi, afterEach } from 'vitest';
-import { box, project, coverage, frameTimes, dbzOf, isSnowColour, toGrid, cellColour, describe, trend, inMosaic, SIZE, HALF_KM, MIN_DBZ, dbzOfForecast, futureFrames, outlook, FUTURE_HOURS, sourceOf, onThirdHour, dbzOfRain, dbzOfCaRain, dbzOfCaSnow, dbzOfCaModel, dbzOfJp, dbzOfDe, dbzOfEuModel, inEurope, rainSnowGrid, tilesFor, liveTimes } from '../src/radar.js';
+import { box, project, coverage, frameTimes, dbzOf, isSnowColour, toGrid, cellColour, describe, trend, inMosaic, SIZE, HALF_KM, MIN_DBZ, dbzOfForecast, futureFrames, outlook, FUTURE_HOURS, sourceOf, onThirdHour, dbzOfRain, dbzOfCaRain, dbzOfCaSnow, dbzOfCaModel, dbzOfJp, dbzOfDe, dbzOfEuModel, inEurope, rainSnowGrid, tilesFor, liveTimes, fitTicks } from '../src/radar.js';
 import { imageUrl, latestTime, allTimes, tileUrl, canadaPlan, japanPlan, europePlan, radarResponse, pickRun } from '../worker/radar.js';
 import VIEW from '../src/radar_coverage.json';
 import INDEX from '../public/data/index.json';
@@ -69,9 +69,9 @@ group('radar coverage', () => {
   const at = (id) => coverage(INDEX.find((r) => r.id === id));
   it('shows the picture only where a radar sees the mountain', () => {
     expect(at('stowe').tier).toBe('good');
-    expect(at('alta').tier).toBe('good');
+    expect(at('alta-snowbird').tier).toBe('good');
     expect(at('steamboat').tier).toBe('poor');
-    expect(at('zermatt')).toMatchObject({ tier: 'poor', src: 'eu' });          // the German radars are far away: forecast pictures only
+    expect(at('zermatt')).toMatchObject({ tier: 'poor', src: 'fr' });          // the German radars are far away: forecast pictures only
     expect(coverage({ lat: 50.1, lon: -122.9, base: 650, region: 'British Columbia, Canada' }).tier).toBe('good');   // Whistler
     expect(at('whistler-blackcomb')).toMatchObject({ tier: 'good', src: 'ca' });
     expect(at('alyeska').src).toBe('ak');
@@ -81,8 +81,10 @@ group('radar coverage', () => {
   it('sees the Alps by the German radars only as far as their composite reaches, never above limited', () => {
     for (const id of ['kitzski', 'saalbach', 'solden', 'st-anton-st-christoph-stuben', 'silvretta-arena-ischgl-samnaun']) expect(at(id)).toMatchObject({ tier: 'limited', src: 'eu' });
     expect(at('pizol')).toMatchObject({ tier: 'limited', site: 'Memmingen' });
-    for (const id of ['alta-badia', 'val-gardena-groden-gherdeina', 'val-thorens', 'les-contamines', 'brevent-flegere-chamonix']) expect(at(id)).toMatchObject({ tier: 'poor', src: 'eu', site: null });
-    expect(INDEX.filter((r) => coverage(r).src === 'eu').length).toBeGreaterThanOrEqual(21);
+    for (const id of ['alta-badia', 'val-gardena-groden-gherdeina']) expect(at(id)).toMatchObject({ tier: 'poor', src: 'eu', site: null });
+    // France and western Switzerland: the same German-radar tier ('fr' is 'eu' until Météo-France's pictures are on, #558)
+    for (const id of ['val-thorens', 'les-contamines', 'brevent-flegere-chamonix', 'zermatt']) expect(at(id)).toMatchObject({ tier: 'poor', src: 'fr', site: null });
+    expect(INDEX.filter((r) => ['eu', 'fr'].includes(coverage(r).src)).length).toBeGreaterThanOrEqual(21);
   });
   it('gives every built mountain a tier', () => {
     const tiers = { good: 0, limited: 0, poor: 0, none: 0 };
@@ -160,8 +162,13 @@ group('radar outside the lower 48 states', () => {
     expect(sourceOf({ lat: 46.21, lon: -74.58, region: 'Quebec, Canada' })).toBe('ca');      // inside the US mosaic's box, but Canada's
     expect(sourceOf({ lat: 60.96, lon: -149.06, region: 'Alaska, USA' })).toBe('ak');
     expect(sourceOf({ lat: 42.87, lon: 140.66, region: 'Hokkaido Prefecture, Japan' })).toBe('jp');
-    expect(sourceOf({ lat: 45.92, lon: 7.73, region: 'Valais, Switzerland' })).toBe('eu');
-    expect(sourceOf({ lat: 45.92, lon: 7.73, region: 'Valais, Switzerland / Aosta Valley, Italy' })).toBe('eu');
+    // France and western Switzerland beyond the German radars: Météo-France's when the server has its key (#558)
+    expect(sourceOf({ lat: 45.92, lon: 7.73, region: 'Valais, Switzerland' })).toBe('fr');
+    expect(sourceOf({ lat: 45.92, lon: 7.73, region: 'Valais, Switzerland / Aosta Valley, Italy' })).toBe('fr');
+    expect(sourceOf({ lat: 45.25, lon: 6.6, region: 'Savoie, France' })).toBe('fr');
+    expect(sourceOf({ lat: 46.98, lon: 9.43, region: 'St. Gallen, Switzerland' })).toBe('eu');    // Pizol: the German radar reaches it
+    expect(sourceOf({ lat: 46.5, lon: 11.8, region: 'Bolzano/Bozen, Italy' })).toBe('eu');
+    expect(sourceOf({ lat: 42.76, lon: 0.46, region: 'Haute-Garonne, France' })).toBe(null);   // the Pyrenees: no card, as before
     expect(sourceOf({ lat: 47.3, lon: 12.3, region: 'Tyrol, Austria' })).toBe('eu');
     expect(sourceOf({ lat: 47.6, lon: 11.2, region: 'Bavaria, Germany' })).toBe('eu');
     expect(sourceOf({ lat: 45.9, lon: 6.9 })).toBe('eu');
@@ -359,6 +366,16 @@ group('radar outside the lower 48 states', () => {
     expect(onThirdHour('2026-12-02T15:00:00Z', 'UTC', 12)).toBe(false);
     expect(onThirdHour('2026-12-02T12:00:00Z', 'UTC', 12)).toBe(true);
     expect(onThirdHour('2026-12-02T11:00:00Z', 'Europe/Zurich', 12)).toBe(true);   // noon in Zurich
+  });
+  it('leaves out an hour label that would sit on "Now" (Zermatt: hourly frames right after it)', () => {
+    const now = { pos: 4.3, label: 'Now', now: true };
+    expect(fitTicks([now, { pos: 8.7, label: '12 PM' }, { pos: 21.7, label: '3 PM' }, { pos: 34.8, label: '6 PM' }]).map((k) => k.label)).toEqual(['Now', '3 PM', '6 PM']);
+    // labels apart keep their places, every third hour of a long card included
+    const spread = [{ pos: 10, label: 'Now', now: true }, { pos: 30, label: '12 PM' }, { pos: 41.5, label: '3 PM' }, { pos: 53, label: '6 PM' }];
+    expect(fitTicks(spread)).toEqual(spread);
+    // two hour labels on top of each other: the first stays
+    expect(fitTicks([now, { pos: 40, label: '12 PM' }, { pos: 44, label: '3 PM' }, { pos: 60, label: '6 PM' }]).map((k) => k.label)).toEqual(['Now', '12 PM', '6 PM']);
+    expect(fitTicks([])).toEqual([]);
   });
   it('answers 400 to a place with no radar', async () => {
     expect((await radarResponse(new URL('https://x/api/radar?src=zz'))).status).toBe(400);

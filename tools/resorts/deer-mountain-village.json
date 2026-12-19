@@ -1,0 +1,32 @@
+{
+ "id": "deer-mountain-village",
+ "name": "Deer Mountain Village",
+ "region": "South Dakota, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "include_ways": [
+  1214112225,
+  1214112226,
+  1214112227
+ ],
+ "osm_bbox": [
+  -103.8406,
+  44.2992,
+  -103.8147,
+  44.3115
+ ],
+ "openskimap": {
+  "id": "c4642801dc47f1a08a99a528a45e1d960ad8cde2",
+  "cc": "US",
+  "runs": 52,
+  "lifts": 3,
+  "rated": 0.981,
+  "skimap": "235",
+  "web": "https://deermountainvillage.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "snow-creek",
+ "name": "Snow Creek",
+ "region": "Missouri, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/442940109",
+ "include_ways": [
+  256856824,
+  256856825,
+  256856826,
+  256856827,
+  442940093,
+  442940100
+ ],
+ "osm_bbox": [
+  -94.9755,
+  39.4606,
+  -94.9625,
+  39.4703
+ ],
+ "openskimap": {
+  "id": "88471079dc1586673396596c0f03e3c66ad128ba",
+  "cc": "US",
+  "runs": 16,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "376",
+  "web": "https://skisnowcreek.com/"
+ },
+ "area_name": "Snow Creek",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Twister"
+ ],
+ "isolated_notes": {
+  "Twister": "rule: not joined to the rest of the lifts on the map"
+ }
+}

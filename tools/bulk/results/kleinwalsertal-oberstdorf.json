@@ -1,0 +1,25 @@
+{
+ "id": "kleinwalsertal-oberstdorf",
+ "reachable": [
+  109,
+  228
+ ],
+ "auto_joins": 5,
+ "rule_joins": [
+  "Surface lift (bottom) ski 116 m"
+ ],
+ "stuck_lift_ends": [],
+ "climbing_runs": 2,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Fellhorn-Gipfelbahn, Fellhornbahn I, Fellhornbahn II Lower, Fellhornbahn II Upper, Höllwieslift, Ideallift, Jedermannlift, Kanzelwandbahn, Kesslerlift, Koblatbahn, Magic carpet, Möserbahn, NTC Förderband, Nebelhornbahn Sektion I, Nebelhornbahn Sektion II, Nebelhornbahn Sektion III, Ochsenhöflelift, Schrattenwangbahn, Schwandlift, See-Eckbahn, Seealplift, Sonngehrenbahn, Surface lift, Söllereckbahn I, Söllereckbahn II, Wannenköpflelift, Wildentallift, Zweiländerbahn, Zwerenalpbahn"
+ ],
+ "seconds": 345,
+ "failed": null,
+ "built": "2026-12-13"
+}

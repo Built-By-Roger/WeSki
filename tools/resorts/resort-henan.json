@@ -1,0 +1,39 @@
+{
+ "id": "resort-henan",
+ "name": "嵩顶滑雪场",
+ "region": "Henan, China",
+ "tz": "Asia/Shanghai",
+ "auto": true,
+ "area_osm": "way/1358520412",
+ "include_ways": [
+  1358520413,
+  1358520425,
+  1358520426,
+  1358520427
+ ],
+ "osm_bbox": [
+  112.9901,
+  34.5247,
+  113.0085,
+  34.5416
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "dc6852ca994bb9d178954cf51760a9d5d3531c4f",
+  "cc": "CN",
+  "runs": 11,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "13992",
+  "web": null
+ },
+ "area_name": "嵩顶滑雪场",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

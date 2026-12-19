@@ -1,0 +1,23 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Combe": 2,
+  "Dolomie": 2,
+  "Forêt": 1,
+  "Gélinotte": 2,
+  "Lapiaz": 0,
+  "Le loup": 1,
+  "Les mouflons": 1,
+  "Liévre blanc": 2,
+  "Marmotte": 1,
+  "Ouvala": 1,
+  "chaud clapier": 0,
+  "liaison forêt": 0,
+  "lutins": 0,
+  "parking": 0,
+  "renardeau": 0,
+  "retour caisse": 0
+ },
+ "scheme": "colour"
+}

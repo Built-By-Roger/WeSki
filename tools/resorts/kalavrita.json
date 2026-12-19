@@ -1,0 +1,43 @@
+{
+ "id": "kalavrita",
+ "name": "Χιονοδρομικό Κέντρο Καλαβρύτων, Kalavrita",
+ "region": "Western Greece, GR",
+ "tz": "Europe/Athens",
+ "auto": true,
+ "area_osm": "way/664667875",
+ "include_ways": [
+  257266774,
+  257266824,
+  257266825,
+  257266840,
+  257267154,
+  257267484,
+  1016446926
+ ],
+ "osm_bbox": [
+  22.1787,
+  37.9816,
+  22.2045,
+  38.0118
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "5a058d2077ba71a805a496eca8a375c154ed3863",
+  "cc": "GR",
+  "runs": 14,
+  "lifts": 7,
+  "rated": 0.929,
+  "skimap": "2101",
+  "web": "https://www.kalavrita-ski.gr/"
+ },
+ "area_name": "Χιονοδρομικό Κέντρο Καλαβρύτων",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

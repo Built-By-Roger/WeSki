@@ -1,0 +1,45 @@
+{
+ "id": "puy-saint-vincent",
+ "name": "Puy-Saint-Vincent",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/3207144",
+ "include_ways": [
+  97465634,
+  97465636,
+  97465638,
+  97465640,
+  97465642,
+  97465677,
+  97465682,
+  237950993,
+  237951006,
+  320328225,
+  624082272,
+  1034006902
+ ],
+ "osm_bbox": [
+  6.4455,
+  44.7949,
+  6.5084,
+  44.8457
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "abd8fc58a269e575731226a78d77a13b2e38a673",
+  "cc": "FR",
+  "runs": 74,
+  "lifts": 12,
+  "rated": 0.986,
+  "skimap": "687",
+  "web": "https://www.puysaintvincent.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

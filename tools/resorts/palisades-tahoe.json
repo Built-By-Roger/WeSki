@@ -73,20 +73,8 @@
    "trail:SP Bowl"
   ],
   [
-   "trail:West Palisades (bottom)",
+   "trail:Palisades (bottom)",
    "trail:Tower 19"
-  ],
-  [
-   "trail:East Palisades (bottom)",
-   "trail:Howard's Hollow"
-  ],
-  [
-   "trail:Keyhole 1 (bottom)",
-   "trail:Howard's Hollow"
-  ],
-  [
-   "trail:Keyhole 2 (bottom)",
-   "trail:Howard's Hollow"
   ],
   [
    "trail:Keyhole Slopes (bottom)",
@@ -99,10 +87,6 @@
   [
    "trail:Marenka (bottom)",
    "trail:Lower Saddle"
-  ],
-  [
-   "trail:Ashcroft Gully (bottom)",
-   "trail:Robin Hood"
   ],
   [
    "trail:Friar's Tuck (bottom)",
@@ -141,32 +125,32 @@
    "trail:Counterweight Gully"
   ],
   [
+   "trail:Sherwood Cliffs (bottom)",
+   "trail:Hidden Knolls"
+  ],
+  [
+   "trail:Counterweight Gully (bottom)",
+   "trail:Hidden Knolls"
+  ],
+  [
    "trail:High Yellow Gully (bottom)",
-   "trail:Deer Camp"
+   "trail:Hidden Knolls"
   ],
   [
    "trail:High Yellow Face (bottom)",
-   "trail:Deer Camp"
+   "trail:High Yellow Gully"
   ],
   [
-   "trail:Treeline Cirque Left (bottom)",
-   "trail:Hidden Knolls"
-  ],
-  [
-   "trail:Treeline Cirque Right (bottom)",
-   "trail:Hidden Knolls"
+   "trail:The Keyhole (bottom)",
+   "trail:Howard's Hollow"
   ]
  ],
- "links_note": "Alpine Meadows: Beaver Bowl, Estelle Bowl and Idiot's Delight are reached along the ridge from the Summit Six top; OpenStreetMap has no traverse, so they are joined as walks (approximate).",
+ "links_note": "Alpine Meadows: Beaver Bowl, Estelle Bowl and Idiot's Delight are reached along the ridge from the Summit Six top; OpenStreetMap has no traverse, so they are joined as walks (approximate). 2026-12-15: joins for runs OpenStreetMap removed that day and the resort does not list (Ashcroft Gully and others) were taken out with them.",
  "links_notes": {
-  "trail:West Palisades (bottom) -> trail:Tower 19": "2026-11-23: the run stops short; the terrain falls from its end to Tower 19 (70 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:East Palisades (bottom) -> trail:Howard's Hollow": "2026-11-23: the run stops short; the terrain falls from its end to Howard's Hollow (56 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Keyhole 1 (bottom) -> trail:Howard's Hollow": "2026-11-23: the run stops short; the terrain falls from its end to Howard's Hollow (84 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Keyhole 2 (bottom) -> trail:Howard's Hollow": "2026-11-23: the run stops short; the terrain falls from its end to Howard's Hollow (112 m, 0 m of climb) (tools/check_connections.py dead end)",
+  "trail:Palisades (bottom) -> trail:Tower 19": "2026-12-15: OpenStreetMap now names this run Palisades, as the resort's list does (it was West Palisades; East Palisades was removed from OpenStreetMap the same day and is not on the resort's list, so it is no longer drawn). 2026-11-23: the run stops short; the terrain falls from its end to Tower 19 (70 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:Keyhole Slopes (bottom) -> trail:Howard's Hollow": "2026-11-23: the run stops short; the terrain falls from its end to Howard's Hollow (110 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:NC (bottom) -> trail:Lower Saddle": "2026-11-23: the run stops short; the terrain falls from its end to Lower Saddle (107 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:Marenka (bottom) -> trail:Lower Saddle": "2026-11-23: the run stops short; the terrain falls from its end to Lower Saddle (87 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Ashcroft Gully (bottom) -> trail:Robin Hood": "2026-11-23: the run stops short; the terrain falls from its end to Robin Hood (82 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:Friar's Tuck (bottom) -> trail:Robin Hood": "2026-11-23: the run stops short; the terrain falls from its end to Robin Hood (119 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:Sherwood Face (bottom) -> trail:Robin Hood": "2026-11-23: the run stops short; the terrain falls from its end to Robin Hood (143 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:Lower 40 Face (bottom) -> trail:Gentian Gully": "2026-11-23: the run stops short; the terrain falls from its end to Gentian Gully (98 m, 0 m of climb) (tools/check_connections.py dead end)",
@@ -175,11 +159,12 @@
   "trail:East Gully (bottom) -> trail:Sherwood Face": "2026-11-23: the run stops short; the terrain falls from its end to Sherwood Face (247 m, 2 m of climb) (tools/check_connections.py dead end)",
   "trail:Sun Bowl (bottom) -> trail:West Gully": "2026-11-23: bowl stops short; the terrain falls to West Gully (481 m, no climb)",
   "trail:Big Bend Bowl (bottom) -> trail:West Gully": "2026-11-23: bowl stops short; the terrain falls to West Gully (562 m, 2 m of climb)",
+  "trail:Sherwood Cliffs (bottom) -> trail:Hidden Knolls": "2026-12-15: OpenStreetMap no longer has Deer Camp and Snags, which these runs used to reach; the terrain falls from the run's end to Hidden Knolls (121 m, under 4 m of climb on the 1 m terrain). To be looked at with the Sherwood bowl on the resort's map",
+  "trail:Counterweight Gully (bottom) -> trail:Hidden Knolls": "2026-12-15: OpenStreetMap no longer has Deer Camp and Snags, which these runs used to reach; the terrain falls from the run's end to Hidden Knolls (217 m, under 4 m of climb on the 1 m terrain). To be looked at with the Sherwood bowl on the resort's map",
+  "trail:High Yellow Gully (bottom) -> trail:Hidden Knolls": "2026-12-15: OpenStreetMap no longer has Deer Camp and Snags, which these runs used to reach; the terrain falls from the run's end to Hidden Knolls (246 m, under 4 m of climb on the 1 m terrain). To be looked at with the Sherwood bowl on the resort's map",
+  "trail:High Yellow Face (bottom) -> trail:High Yellow Gully": "2026-12-15: OpenStreetMap no longer has Deer Camp and Snags, which these runs used to reach; the terrain falls from the run's end to High Yellow Gully (32 m, under 4 m of climb on the 1 m terrain). To be looked at with the Sherwood bowl on the resort's map",
   "trail:Our Father (bottom) -> trail:Counterweight Gully": "2026-11-23: the run stops short; the terrain falls from its end to Counterweight Gully (107 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:High Yellow Gully (bottom) -> trail:Deer Camp": "2026-11-23: the run stops short; the terrain falls from its end to Deer Camp (163 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:High Yellow Face (bottom) -> trail:Deer Camp": "2026-11-23: the run stops short; the terrain falls from its end to Deer Camp (175 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Treeline Cirque Left (bottom) -> trail:Hidden Knolls": "2026-11-23: the run stops short; the terrain falls from its end to Hidden Knolls (79 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Treeline Cirque Right (bottom) -> trail:Hidden Knolls": "2026-11-23: the run stops short; the terrain falls from its end to Hidden Knolls (59 m, 0 m of climb) (tools/check_connections.py dead end)"
+  "trail:The Keyhole (bottom) -> trail:Howard's Hollow": "2026-12-15: the same join the line had as Keyhole 1 (2026-11-23: the run stops short; the terrain falls from its end to Howard's Hollow)"
  },
  "way_names": {
   "452731648": "Subway Beginner Area",
@@ -190,9 +175,10 @@
   "452731655": "Scott Meadow",
   "553033661": "To Mountain Run",
   "249143578": "The Mora",
-  "906424379": "Costello's"
+  "906424379": "Costello's",
+  "452731582": "Keyhole Slopes"
  },
- "way_names_note": "2026-11-23, from the 2025-26 trail maps: Subway and the green pieces from the Meadow chair top are the beginner areas; the unnamed blue track from the Treeline Cirque mid-station to the Lakeview chair is To Lakeview, its last piece through Scott Meadow (OpenStreetMap wetland) is Scott Meadow; the second Sunnyside way from the Wa She Shu top to the Siberia base is the map's 'to Mountain Run'; the green track OpenStreetMap calls Bailey's, from the Gold Coast Express top east, is The Mora; Adam's Rib, between Montezuma's and Strainer under Snow King, is the map's Costello's (moderate confidence).",
+ "way_names_note": "2026-11-23, from the 2025-26 trail maps: Subway and the green pieces from the Meadow chair top are the beginner areas; the unnamed blue track from the Treeline Cirque mid-station to the Lakeview chair is To Lakeview, its last piece through Scott Meadow (OpenStreetMap wetland) is Scott Meadow; the second Sunnyside way from the Wa She Shu top to the Siberia base is the map's 'to Mountain Run'; the green track OpenStreetMap calls Bailey's, from the Gold Coast Express top east, is The Mora; Adam's Rib, between Montezuma's and Strainer under Snow King, is the map's Costello's (moderate confidence). 2026-12-15: way 452731582 was renamed from Keyhole Slopes to Keyhole in OpenStreetMap; the resort's list has both Keyhole Slopes (double black, this line, still tagged expert) and The Keyhole (black, the line beside it that OpenStreetMap removed the same day), so this way keeps the name Keyhole Slopes and The Keyhole is kept in extra_trails.",
  "split_ways": {
   "452735632": [
    [-120.239869, 39.161617],
@@ -592,6 +578,120 @@
     [-120.243458, 39.189679]
    ],
    "why": "2026-11-23, approximate (open slope or cliffs, no cut strip to check against): Palisades Tahoe 2025-26 Olympic Valley trail map (skimap.org 36307, rendered at 300 dpi): drawn midway between the 3rd and 5th lines, as the map lists 3rd, 4th and 5th side by side on the lower west face of KT-22. Checked against the NAIP aerial photo for open ground and against the other runs (no doubled line)."
+  },
+  {
+   "name": "Fall Line",
+   "pts": [
+    [-120.238801, 39.155543],
+    [-120.238754, 39.155593],
+    [-120.238708, 39.155644],
+    [-120.238662, 39.155694],
+    [-120.238591, 39.155754],
+    [-120.238521, 39.155814],
+    [-120.23845, 39.155873],
+    [-120.238384, 39.155937],
+    [-120.238318, 39.155999],
+    [-120.238252, 39.156062],
+    [-120.238203, 39.156134],
+    [-120.238154, 39.156206],
+    [-120.238105, 39.156278],
+    [-120.23807, 39.156355],
+    [-120.238037, 39.156433],
+    [-120.238004, 39.156511],
+    [-120.237973, 39.156586],
+    [-120.237943, 39.156661],
+    [-120.237912, 39.156737],
+    [-120.237842, 39.156781],
+    [-120.237771, 39.156825]
+   ],
+   "why": "2026-12-15: on the resort's own trail report (mtnpowder feed, blue, open) but removed from OpenStreetMap that day (changeset 193338861, one mapper, hours old). A named run the resort shows is not dropped on one source: the line is the one OpenStreetMap had until then (way 909851390), kept by hand until the edit is reviewed."
+  },
+  {
+   "name": "North Peril",
+   "pts": [
+    [-120.245726, 39.153676],
+    [-120.245772, 39.153736],
+    [-120.245788, 39.15379],
+    [-120.245804, 39.153845],
+    [-120.245805, 39.153931],
+    [-120.245807, 39.154017],
+    [-120.245792, 39.154079],
+    [-120.245777, 39.154142],
+    [-120.245764, 39.154203],
+    [-120.245743, 39.154266],
+    [-120.245723, 39.154329],
+    [-120.245702, 39.154391],
+    [-120.245668, 39.154448],
+    [-120.245634, 39.154506],
+    [-120.245599, 39.154563],
+    [-120.24555, 39.154615],
+    [-120.2455, 39.154667],
+    [-120.245451, 39.15472],
+    [-120.245392, 39.154772],
+    [-120.245334, 39.154823],
+    [-120.245277, 39.154874],
+    [-120.245217, 39.154923],
+    [-120.245156, 39.154973],
+    [-120.245096, 39.155022],
+    [-120.245041, 39.155073],
+    [-120.244985, 39.155123],
+    [-120.24493, 39.155174],
+    [-120.244886, 39.155227],
+    [-120.244843, 39.15528],
+    [-120.2448, 39.155333],
+    [-120.24476, 39.155385],
+    [-120.24472, 39.155438],
+    [-120.24468, 39.155491],
+    [-120.244627, 39.155569],
+    [-120.244574, 39.155648],
+    [-120.244527, 39.155716],
+    [-120.244479, 39.155783],
+    [-120.244428, 39.155847]
+   ],
+   "why": "2026-12-15: on the resort's own trail report (mtnpowder feed, black, open) but removed from OpenStreetMap that day (changeset 193338861, one mapper, hours old). A named run the resort shows is not dropped on one source: the line is the one OpenStreetMap had until then (way 909851412), kept by hand until the edit is reviewed."
+  },
+  {
+   "name": "The Keyhole",
+   "pts": [
+    [-120.243471, 39.148675],
+    [-120.243477, 39.148757],
+    [-120.243484, 39.14884],
+    [-120.24349, 39.148922],
+    [-120.243497, 39.149004],
+    [-120.2435, 39.149076],
+    [-120.243504, 39.149148],
+    [-120.243507, 39.14922],
+    [-120.243502, 39.1493],
+    [-120.243498, 39.149381],
+    [-120.243492, 39.149461],
+    [-120.243479, 39.149521],
+    [-120.243467, 39.149581],
+    [-120.243454, 39.149641]
+   ],
+   "why": "2026-12-15: on the resort's own trail report (mtnpowder feed, black) but removed from OpenStreetMap that day (changeset 193338861, one mapper, hours old). A named run the resort shows is not dropped on one source: the line is the one OpenStreetMap had until then (way 452731580), kept by hand until the edit is reviewed."
   }
- ]
+ ],
+ "skip_pois": [
+  "Employee Building",
+  "Exhibition upper lifthouse",
+  "Far East Express upper lifthouse",
+  "First Venture upper lifthouse",
+  "Gold Coast Express upper lifthouse",
+  "Granite Chief upper lifthouse",
+  "Headwall Express lower lifthouse",
+  "KT22 Express lower lifthouse",
+  "KT22 Express upper lifthouse",
+  "Kangaroo upper lifthouse",
+  "Maintenance Building",
+  "Members Locker Room",
+  "Olympic Lady upper lifthouse",
+  "Pulse upper lifthouse",
+  "Red Dog upper lifthouse",
+  "Resort Chair upper lifthouse",
+  "Sherwood Express lower lifthouse",
+  "Siberia Express lower lifthouse",
+  "Silverdado upper lifthouse",
+  "Solitude upper lifthouse"
+ ],
+ "skip_pois_note": "2026-12-15 hand check (#487): lift buildings called 'lifthouse' and staff-only buildings (maintenance, employee, members locker room) are not places skiers go to"
 }

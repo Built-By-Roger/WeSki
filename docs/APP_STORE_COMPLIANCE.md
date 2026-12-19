@@ -120,7 +120,7 @@ What changed, and the source each change rests on:
 - **Release (section 17)** now covers only the inherent risks of skiing and says it does not cover our negligence; the earlier
   release of claims "from your use of information in the app" could reach our own negligence, which Connecticut will not enforce.
 - **Subscriptions** checked against the code: plans and lengths (`PLANS`), Day and Week queued behind a running one
-  (`applyPurchase`), free day per account and per network every 30 days, Apple upgrade Season to Crew (immediate, prorated refund
+  (`applyPurchase`), one free day per email address, Apple upgrade Season to Crew (immediate, prorated refund
   by Apple, as long as Crew is the higher level in the "SkiWithMe Pass" subscription group: `docs/PAYMENTS_SETUP.md` step D),
   website upgrade through Paddle, reminder emails only for website passes. One gap fixed: the terms now say the Android app has
   no Season to Crew upgrade (cancel in Google Play, then buy Crew), matching `docs/PAID_TIER.md`.
@@ -263,7 +263,7 @@ without the entitlement (the workflow prints a warning) and only the year-of-bir
    conversion finished). The licence and terms name the LLC; under the individual account the seller would not match.
 2. **Shared Location: Yes** in the age-rating questionnaire (required for every submission since 16 November 2026).
 3. **The merged build.** The block, remove, report, word filter and age check exist only in this pull request. Build 721 and the
-   live server do not have them. Merge, let the deploy and the new TestFlight build finish, try them on a real phone, then submit.
+   live server do not have them. Merge, publish a release, let the deploy and the new TestFlight build finish, try them on a real phone, then submit.
 4. Call +1 (959) 800-6492 once to check it rings through to you: it is published in the licence and Apple's contact details.
 5. **Texas age signals** (fourth pass): built in the same PR. Before the iPhone build that is submitted, add the
    Declared Age Range capability and a new signing profile (steps above), or the iPhone app ships without it.
@@ -283,13 +283,14 @@ without the entitlement (the workflow prints a warning) and only the year-of-bir
    and accounts); Unrestricted Web Access No; User-Generated Content No; Social Media No; Messaging and Chat No; Shared Location
    **Yes**; Advertising No; every Mature Themes, Medical, Sexuality, Violence and Chance question **None**; Age Rating Override:
    **None**. Result 4+. Do not pick 13+: a parent can still let a child use the map, and the features that need 13 are age-checked.
-6. App Privacy: the table in `docs/STORE_RELEASE.md` (seven types; Name, Precise Location and Other User Content linked; no
-   tracking).
+6. App Privacy: the table in `docs/STORE_RELEASE.md` (Name, Precise Location and Other User Content linked; no tracking;
+   since #552 "Other Data Types" also covers the "battery low" flag (on by default since 2026-12-17, switchable off), and motion and barometer readings stay
+   uncollected because they never leave the phone).
 7. Subscriptions → SkiWithMe Pass group: drag Crew Season Pass to **level 1** and Season Pass to **level 2** (level 1 is the
    highest). This is what makes Season to Crew an immediate upgrade with Apple's prorated refund, as the terms say.
 8. App Information: Privacy Policy URL `https://skiwithme.builtbyroger.app/legal/privacy`; description ends with
    "Terms of Use (EULA): https://skiwithme.builtbyroger.app/legal/terms".
-9. The version: choose the new build made after this pull request is merged; App Review Information: the review account, contact
+9. The version: choose the new build made by the first release after this pull request is merged; App Review Information: the review account, contact
    phone +1 (959) 800-6492, and the notes below.
 
 **Google Play Console**
@@ -304,14 +305,14 @@ without the entitlement (the workflow prints a warning) and only the year-of-bir
 ## Builds and deployment
 
 - **iPhone and Android: new builds needed** (bundled pages, group and age screens, ten language files).
-- **Website and server: a deploy is needed**, which merging does (block, remove and the word filter run on the server). Phones
+- **Website and server: a deploy is needed**, which the next published release does (block, remove and the word filter run on the server). Phones
   with build 721 keep working against the new server.
 - Nothing is merged, deployed or submitted by this pull request.
 
 ## Consistency check (done 2026-12-11)
 
 Terms, privacy policy, refund policy, EULA text, in-app text, store answers and privacy manifest were compared with the code:
-device limit 2 (`MAX_SESSIONS`), 180-day sign-out, one free day per account and per network in 30 days, plans and seats
+device limit 2 (`MAX_SESSIONS`), 180-day sign-out, one free day per email address, plans and seats
 (`PLANS`), renewal reminders only for website passes, Paddle never in the apps, Restore purchases and Manage subscription,
 deletion scope (`deleteAccount`), group sharing on create/join with pause and leave, 12-hour group retention, member number,
 meeting point with setter's name, report place and time, local-only ski days and searches, third-party hosts and logs.
@@ -329,6 +330,13 @@ the group; the Group screen says so before the buttons, and sharing can be pause
 
 Motion lock: while the skier moves fast on the mountain the screen is covered ("Eyes on the snow"). A passenger can
 unlock it for 10 minutes. The SOS button stays available on it.
+
+Motion & Fitness: on by default (the terms screen at first start says so); the system's Motion & Fitness question comes
+the first time the app tracks the skier on the map, and only if they allow it there does the app read the barometer and
+motion activity, for steadier ski-day stats (vertical, lift and run detection, leaving walking and driving out). A switch
+in More → Appearance & advanced turns it off. The readings stay on the phone and are never sent. Battery: when the
+battery is low the app draws the map lighter and asks for fewer positions; while sharing with their group, the group
+sees a "battery low" flag (never the level), on by default and switchable off on the Group screen and in More.
 
 Groups: private, joined only with a code from a friend. Display names and meeting-point names are filtered for offensive
 words; any member can block another (neither then sees the other); the creator can remove a member, who cannot rejoin;

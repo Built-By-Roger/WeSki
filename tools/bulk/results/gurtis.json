@@ -1,0 +1,25 @@
+{
+ "id": "gurtis",
+ "reachable": [
+  18,
+  18
+ ],
+ "auto_joins": 3,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/10183583 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [9.6168, 47.1857, 9.6449, 47.2001] to [9.6093, 47.1812, 9.6548, 47.2161]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Bazora, Pultlift"
+ ],
+ "seconds": 67,
+ "failed": null,
+ "built": "2026-12-13"
+}

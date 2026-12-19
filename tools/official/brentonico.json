@@ -1,0 +1,28 @@
+{
+ "source": "Brentonico Ski piste map 2022-25 (skimap.org 34153): numbered list with names in run colours",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Bellavista": 1,
+  "Collegamento Momo - Polsa": 1,
+  "Collegamento Polsa - Rosa del Sole": 1,
+  "Collegamento San Valentino Polsa": 1,
+  "Diretta Postemon": 2,
+  "Intermedia": 2,
+  "Malga Susine": 2,
+  "Panoramica": 2,
+  "Polsa 1": 2,
+  "Rosa del sole": 3,
+  "San Valentino Nord": 2,
+  "Variante Rosa del sole": 2
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Bucaneve (seggiovia 4p)",
+  "CS-6 Tapis Roulant Polsa",
+  "CS-7 Tapis Roulant S.Valentino",
+  "CS-8 Tapis Roulant Passo",
+  "Momo (skilift)",
+  "Montagnola (seggiovia 4p)",
+  "Rosa del sole (seggiovia 4p)"
+ ]
+}

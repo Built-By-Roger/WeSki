@@ -1,0 +1,33 @@
+{
+ "source": "OK Bergbahnen slope status page (ok-bergbahnen.com), leicht/mittel/schwer mapped to blue/red/black",
+ "fetched": "2026-12-15",
+ "runs": {
+  "2-Länder-Piste": 2,
+  "Bierenwangpiste": 1,
+  "Branntwein-Piste": 3,
+  "Buckelpiste Haushang": 3,
+  "Buckelpiste Zweiländerbahn": 3,
+  "Damenabfahrt": 2,
+  "Faistenoy-Abfahrt": 2,
+  "Familienabfahrt": 1,
+  "Fellhorn-Steilhang": 3,
+  "Heubichl-Piste": 2,
+  "Ideallift-Abfahrt": 1,
+  "Kanzelwand Talabfahrt": 2,
+  "Katzenkopf-Piste": 2,
+  "Kessler-Hang": 1,
+  "Lifttrasse": 2,
+  "Möser-Piste": 2,
+  "Möserroute": 4,
+  "Obere Geren-Piste": 1,
+  "Route Katzenkopf": 4,
+  "Route Stieralp": 4,
+  "Schlappold-Abfahrt": 2,
+  "Schwandlift-Piste": 2,
+  "Standard-Piste": 2,
+  "Stieralp-Piste": 2,
+  "Walsergund-Piste": 1,
+  "Zwerenalp-Piste": 1
+ },
+ "scheme": "colour"
+}

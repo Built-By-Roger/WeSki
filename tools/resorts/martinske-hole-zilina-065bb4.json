@@ -1,0 +1,45 @@
+{
+ "id": "martinske-hole-zilina-065bb4",
+ "name": "Martinské Hole",
+ "region": "Zilina, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "relation/4815164",
+ "include_ways": [
+  285941501,
+  285941502,
+  339573954,
+  339573955,
+  339573957,
+  1576164981
+ ],
+ "osm_bbox": [
+  18.8112,
+  49.0874,
+  18.8457,
+  49.1013
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "065bb40622ae5eb644e1fa624fc7752e63ead06c",
+  "cc": "SK",
+  "runs": 15,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "14245",
+  "web": "https://www.martinky.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Céčko"
+ ],
+ "isolated_notes": {
+  "Céčko": "rule: not joined to the rest of the lifts on the map"
+ }
+}

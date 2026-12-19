@@ -1,0 +1,26 @@
+{
+ "source": "Montage Mountain trail map 2026",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Boomer": 3,
+  "Cannonball": 2,
+  "Connection": 1,
+  "Easy Street": 0,
+  "Highball": 0,
+  "Limited": 0,
+  "Lower Fast Track": 2,
+  "Lower Runaway": 2,
+  "Mainline": 0,
+  "Rattler": 2,
+  "Sidewinder": 1,
+  "Smoke": 3,
+  "Snake": 1,
+  "Spike": 1,
+  "Switch": 1,
+  "Upper Fast Track": 1,
+  "Upper Runaway": 1,
+  "Whistler": 1,
+  "White Lightning": 3
+ },
+ "blue_black": []
+}

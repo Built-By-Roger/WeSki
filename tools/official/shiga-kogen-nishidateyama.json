@@ -1,0 +1,19 @@
+{
+ "source": "Shiga Kogen lift association course data (the Shiga Kogen Navigator on shigakogen-ski.or.jp/lift/nishitateyma/, skg.jcld.jp/api/system.shigakogen/lift.json: 7 courses with level 1 to 3). Japanese scheme: beginner green, intermediate red, advanced black.",
+ "fetched": "2026-12-17",
+ "runs": {
+  "ワールドカップ上部コース": 2,
+  "ワールドカップ下部コース": 2,
+  "西館山中級上部コース": 2,
+  "西館山中級下部コース": 2,
+  "西館山初級上部コース": 0,
+  "西館山初級下部コース": 0,
+  "西館山高天ヶ原側ゲレンデ": 0
+ },
+ "scheme": "colour",
+ "map_names": {
+  "ワールドカップコース(上部)": "ワールドカップ上部コース",
+  "西館山初級コース(上部)": "西館山初級上部コース"
+ },
+ "notes": "Nishitateyama Gelende on our map (red) may be the green 西館山高天ヶ原側ゲレンデ: not paired, so it keeps the map's rating."
+}

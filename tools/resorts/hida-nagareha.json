@@ -1,0 +1,41 @@
+{
+ "id": "hida-nagareha",
+ "name": "スターシュプール飛騨流葉スキー場, Hida Nagareha",
+ "region": "Gifu Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/103280609",
+ "include_ways": [
+  102916471,
+  102916472,
+  102916474,
+  102916478,
+  102916479,
+  102916485
+ ],
+ "osm_bbox": [
+  137.2241,
+  36.3034,
+  137.2495,
+  36.3287
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "abc7e3574b5a1f70f8a534f903ba36541da669fe",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1712",
+  "web": "https://hida-nagareha.com/"
+ },
+ "area_name": "スターシュプール飛騨流葉スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

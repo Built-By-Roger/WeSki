@@ -1,0 +1,55 @@
+{
+ "id": "san-pellegrino-falcade",
+ "name": "Ski Area San Pellegrino - Falcade",
+ "region": "Belluno, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/542227211",
+ "include_ways": [
+  25916955,
+  106303641,
+  106303775,
+  106305159,
+  109471543,
+  145005770,
+  145005774,
+  145005775,
+  145005777,
+  145005778,
+  145005779,
+  160039474,
+  160039475,
+  160042350,
+  160043791,
+  325827334,
+  325827335
+ ],
+ "osm_bbox": [
+  11.774,
+  46.3325,
+  11.8641,
+  46.4027
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "26affab63c6efa3eb88812bf68e50db4ff988dbe",
+  "cc": "IT",
+  "runs": 83,
+  "lifts": 18,
+  "rated": 1.0,
+  "skimap": "4222",
+  "web": "https://www.skiareasanpellegrino.it/"
+ },
+ "area_name": "Ski Area San Pellegrino - Falcade",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "drop_ways": {
+  "1061407840": "Funivia ENEL Lago Cavia: the power company's private cable car to its dam, which skiers cannot ride (owner's decision, 2026-12-13)"
+ }
+}

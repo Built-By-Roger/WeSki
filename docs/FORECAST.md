@@ -6,17 +6,18 @@ Built and accepted on 2026-11-22 (issues #1 to #12). This page is the starting p
 
 The **Forecast** tab (and the Forecast button on the start screen) lets anyone build a watchlist of ski resorts and compare them.
 
-- **Add a mountain.** Search any of the 4,792 downhill resorts in the worldwide catalog (the 60 mapped resorts are in it too). A mountain that is not listed can be added as a **pin**: drop one pin at the base, optionally a second at the top, or type coordinates. A pin is labelled "Pinned" and "Terrain unverified" everywhere.
-- **Calendar.** Mountains are rows, the next seven days are columns. Each cell shows the score out of 100, a word (Poor, Fair, Good, Great, Epic), the best 3 hour window and confidence as bars plus a word. Tap a date to sort the rows by it. Reorder, remove (with Undo) and add under "Edit list".
-- **Day view.** Tap a cell: score, confidence and why, best window and peak hour, an hourly chart (time blocks beyond two days), base and summit numbers, snow surface, and the weather source and age.
+- **Add a mountain.** Search any of the 4,792 downhill resorts in the worldwide catalog (the 60 mapped resorts are in it too). A mountain that is not listed can be added as a **pin**: drop one pin at the base, optionally a second at the top, or type coordinates. A pin is labelled "Pinned" and "Terrain unverified" everywhere. After adding, the search screen stays open for the next search; "‹ Forecast" goes back to the calendar at the first mountain added (the floating "Show on calendar" button was removed in #547 because it covered the results).
+- **Calendar.** Mountains are rows, the next seven days are columns. Each cell is a compact chip with the score out of 100 and its word (Epic 90 and over, Great 80 to 89, Good 65 to 79, Fair 50 to 64, Poor under 50; only Epic has the green outline), and under it a dot for confidence (green High, yellow Medium, orange Low; the word is in the cell's spoken label and the legend). The best window and the confidence reason are in the day view (#547). Tap a date to sort the rows by it. Reorder, remove (with Undo) and add under "Edit list".
+- **Day view.** Tap a cell: a score ring out of 100 with the word, the confidence and its reason; tiles with the day's key figures, each shown only when the forecast has it (new snow in the 24 hours before the lifts open, snow surface, summit and base feels-like in the coldest ski hour, summit gusts with the predicted wind-hold risk, lowest visibility, hours of sun); "Best time", the ski hours coloured by score with the best window outlined (time blocks beyond two days); up to three reasons; then base and summit hour by hour, folded behind a tap; then the weather source's age and credits (#547).
 - **Plan a trip.** Pick days, or a range, and the mountains are ranked by their average over the days they all forecast, with the strongest and weakest day each, and "too close to call" when the gap is smaller than the forecast can tell apart.
 - **Offline.** The list, the last forecasts and the catalog are kept on the phone; the screens say how old a forecast is.
+- **Snow depth.** Today's day view ends with a "Snow depth" card when a station or a snow analysis near the mountain measured one: the depth, the change over 24 hours, and where it was measured (station, distance, height; an analysis says so). Sources: `docs/FORECAST_SOURCES.md`, "Measured history and snow depth" (#555). For US resorts the card also shows the SNODAS estimate at the resort's own base and summit and its 7-day change, labelled as an estimate with its date, and alone when no station measured (`docs/FORECAST_SOURCES.md`, "Estimated snow depth", #562).
 
 The whole section was free (owner decision, 2026-11-21). Since 2026-11-23 (#115) it needs a pass, apart from a free taste: today's and tomorrow's score for one mountain (see `docs/PAID_TIER.md`). The map, groups and tracking are unchanged.
 
 ## How a score is made
 
-Full rules: `docs/FORECAST_SCORING.md` (engine version 1.8.0) and `docs/FORECAST_SPEC.md` (Connor's spec).
+Full rules: `docs/FORECAST_SCORING.md` (engine version 2.2.0) and `docs/FORECAST_SPEC.md` (Connor's spec).
 
 1. Each hour is scored from 0 to 100 at the base and at the upper mountain from four parts: expected snow surface 45% (carried hour by hour from the last 48 to 72 hours: new snow, rain then refreeze, daytime softening, grooming), visibility 25%, wind 20%, temperature and precipitation comfort 10%.
 2. The hour score is the average of base and upper. If the source cannot tell them apart, one estimate is used and confidence drops. Summit wind and visibility are never invented.
@@ -54,7 +55,7 @@ Full detail: `docs/FORECAST_HISTORY.md` (server) and `docs/PRIVACY_DATA.md`.
 
 | Area | Files |
 | --- | --- |
-| Scoring engine (pure, no network) | `src/forecast/score/` (`index.js`, `hour.js`, `day.js`, `components.js`, `explain.js`, `codes.js`, `version.js`) |
+| Scoring engine (pure, no network) | `src/forecast/score/` (`index.js`, `hour.js`, `day.js`, `components.js`, `explain.js`, `snowpack.js`, `codes.js`, `version.js`) |
 | Screens | `src/forecast/ui.js` (calendar, day, add, edit), `pinscreen.js` and `pinmap.js` (pins), `tripscreen.js` (trip), `text.js` (wording and formats), styles in `src/styles.css` ("fc-" classes) |
 | Phone data | `src/forecast/data.js` (load, score, offline), `watchlist.js`, `catalog.js` and `resorts.js` (search), `status.js`, `trip.js`, `pin.js`; `src/weather.js` (`loadWeather`, `loadHistory`), `src/feedback.js` |
 | Worker (server) | `worker/meteoswiss.js` and `worker/meteoswiss-points.js` (ensemble job, built by `tools/build_meteoswiss_points.mjs`), `worker/weather.js` and `worker/sources/` (weather and alert adapters), `worker/history.js` and `worker/observations.js` (history store), `worker/resort-status.js` and `resort-status-feeds.js`, `worker/catalog.js`, `worker/elevation.js`, `worker/calibration.js`, `worker/index.js` (routes) |
@@ -62,7 +63,7 @@ Full detail: `docs/FORECAST_HISTORY.md` (server) and `docs/PRIVACY_DATA.md`.
 | Calibration | `tools/forecast_backtest.mjs`, `tools/forecast_calibrate.mjs` |
 | Tests | `tests/forecast-*.test.js`, `tests/weather-sources.test.js`, `tests/worker-catalog.test.js`, `tests/worker-elevation.test.js`; recorded data in `tests/fixtures/forecast/` (each file says in `_label` what it is and when it was recorded) |
 | Docs | `FORECAST_PLAN.md`, `FORECAST_SPEC.md`, `FORECAST_SCORING.md`, `FORECAST_HISTORY.md`, `FORECAST_SOURCES.md`, design in `design/forecast/approved-design.md` |
-| iPhone beta | `ios-beta/`, `.github/workflows/ios-beta.yml`: every merge to `main` also uploads a TestFlight build |
+| iPhone beta | `ios-beta/`, `.github/workflows/ios-beta.yml`: every published release also uploads a TestFlight build |
 
 ## Checking it again
 
@@ -76,7 +77,11 @@ node tests/acceptance/acceptance.mjs [site address]
 
 The expected local failure of `npm test` is the Sunday River map test, because the other maps live in R2 (`node tools/maps_r2.mjs pull --all` fixes it).
 
-`tests/acceptance/acceptance.mjs` drives the live site (default `https://skiwithme.builtbyroger.app`) with Playwright in four set-ups (360 px and 1280 px, light and dark): empty list, add Jay Peak, Burke and Cannon through search, sort, open a day and come back to the same place, remove all three, add Sundown Mountain Resort (a small Iowa hill), Zermatt and Mount Buller (Southern Hemisphere), reorder, reload, open each, plan a trip, add a pin by coordinates. It writes `smoke-output/acceptance/report.json` (every cell's text, the day views, console errors, horizontal-scroll checks) and a set of screenshots (calendar, day, add, trip, pin) beside it; the folder is git-ignored. It exits with an error when a page error, a failed request or a horizontal scroll appears, and also when one of three checks fails: the "Where should you ski?" prompt must show after every mountain is removed in Edit list, Back from a day view must return to the same place (same scroll position, same sort and the same cell focused), and the row order set in Edit list must be kept through a reload. Change the three mountain names at the top of the script to try others. The live API can be checked with curl (User-Agent `weski-build`): `/api/weather?...&id=<id>`, `/api/history/<id>`, `/api/resort-status/<id>`.
+`tests/acceptance/acceptance.mjs` drives a running site (default `https://skiwithme.builtbyroger.app`) with Playwright in four set-ups (360 px and 1280 px, light and dark). The "Forecast acceptance" workflow runs it against the live site every Monday and, with "Run workflow", against the live or the test site; its pictures and report are the artifact `forecast-acceptance`.
+
+Where the site asks for a pass (the live and test sites, since 2026-11-23) it checks what a visitor without one gets: choose Jay Peak, today and tomorrow show, open a day, the day after tomorrow and the full forecast bring up the pass pop-up, change to Zermatt, and Zermatt is still there after a reload. The full list below is checked only on a site that asks for no pass. To run that, start one on your own machine with the real weather services: `npm run build:assets`, then `npx wrangler dev -c wrangler.assets.jsonc --var PAYWALL:off --port 8788` in one window and `node tests/acceptance/acceptance.mjs http://localhost:8788` in another.
+
+The full list: empty list, add Jay Peak, Burke and Cannon through search, sort, open a day and come back to the same place, remove all three, add Sundown Mountain (a small Iowa hill), Zermatt and Mount Buller (Southern Hemisphere), reorder, reload, open each, plan a trip, add a pin by coordinates. It writes `smoke-output/acceptance/report.json` (every cell's text, the day views, console errors, horizontal-scroll checks) and a set of screenshots (calendar, day, add, trip, pin) beside it; the folder is git-ignored. It exits with an error when a page error, a failed request or a horizontal scroll appears, and also when one of three checks fails: the "Where should you ski?" prompt must show after every mountain is removed in Edit list, Back from a day view must return to the same place (same scroll position, same sort and the same cell focused), and the row order set in Edit list must be kept through a reload. Change the three mountain names at the top of the script to try others. The live API can be checked with curl (User-Agent `weski-build`): `/api/weather?...&id=<id>`, `/api/history/<id>`, `/api/resort-status/<id>`.
 
 ### What the 2026-11-22 acceptance run showed
 

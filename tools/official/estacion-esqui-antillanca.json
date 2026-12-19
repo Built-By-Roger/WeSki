@@ -1,0 +1,16 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "El Coipo": 3,
+  "El Cóndor": 2,
+  "El Lobo": 4,
+  "El Peuco": 1,
+  "El Puma": 2,
+  "El Zorro": 1,
+  "La Güiña": 2,
+  "La Loma": 1,
+  "Variante La Loma": 2
+ },
+ "scheme": "colour"
+}

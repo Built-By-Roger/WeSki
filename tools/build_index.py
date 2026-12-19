@@ -13,6 +13,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import place_names  # noqa: E402
+
 out = sys.argv[1]
 with_held = "--with-held" in sys.argv
 cfgdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "resorts")
@@ -41,6 +44,8 @@ r2 = json.load(open(f"{out}/r2.json"))["ids"] if os.path.exists(f"{out}/r2.json"
 have = {r["id"] for r in index}
 old = json.load(open(f"{out}/index.json")) if os.path.exists(f"{out}/index.json") else []
 index += [r for r in old if r["id"] in r2 and r["id"] not in have]
+for r in index:
+    place_names.apply(r)  # English name first, the local one underneath, other languages (tools/place_names.py)
 index.sort(key=lambda r: r["id"])
 json.dump(index, open(f"{out}/index.json", "w"), indent=1)
 print([(r["id"], r["trails"], r["lifts"], r["bytes"]) for r in index])

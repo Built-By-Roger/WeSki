@@ -1,0 +1,21 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Boardercross Monte Bondone": 2,
+  "Canalon": 2,
+  "Canalon - Gran Pista": 4,
+  "Canalon Variante Gare": 2,
+  "Cordela": 1,
+  "Diagonale Montesel": 1,
+  "Free Ride Gran Pista": 4,
+  "Free Ride Palon Direttissima": 4,
+  "Gran Pista": 2,
+  "Lavaman": 2,
+  "Lavaman variante gare": 2,
+  "Palon": 2,
+  "Pinot": 2,
+  "Topolino": 3
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "venet",
+ "reachable": [
+  14,
+  17
+ ],
+ "auto_joins": 0,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/4040646 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [10.5818, 47.1429, 10.6318, 47.1669] to [10.5752, 47.1221, 10.6431, 47.1715]",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Riefenlift, Venetbahn"
+ ],
+ "seconds": 110,
+ "failed": null,
+ "built": "2026-12-13"
+}

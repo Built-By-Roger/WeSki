@@ -1,0 +1,42 @@
+{
+ "source": "Pine Creek trail map (skimap.org map 21880, the resort's own map)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Aspen": 1,
+  "Backdoor": 0,
+  "Big Red": 2,
+  "Bronco": 0,
+  "Bump n' Grind": 2,
+  "Bump n'Grind": 1,
+  "Chainsaw": 2,
+  "Chimney": 2,
+  "Cougar": 2,
+  "D-7": 2,
+  "Denny's": 0,
+  "Face": 1,
+  "Floating Feather": 0,
+  "Goose": 2,
+  "High 5": 2,
+  "Ice Man": 0,
+  "Jays": 2,
+  "Levi": 1,
+  "Lower Backdoor": 0,
+  "Maverick": 1,
+  "Mojo": 0,
+  "Ol' Timer": 2,
+  "Rays": 1,
+  "Ridge": 1,
+  "Riley's": 1,
+  "Rios Ravine": 0,
+  "Spring Run": 1,
+  "Timberline": 2,
+  "Tumblin' Dice": 2,
+  "Twin Cats": 2,
+  "Whisper": 1,
+  "Wrangler": 2
+ },
+ "blue_black": [],
+ "lifts": [
+  "red line (name not printed)"
+ ]
+}

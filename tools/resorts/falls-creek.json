@@ -1,0 +1,55 @@
+{
+ "id": "falls-creek",
+ "name": "Falls Creek",
+ "region": "Victoria, Australia",
+ "tz": "Australia/Melbourne",
+ "auto": true,
+ "area_osm": "way/1210011762",
+ "include_ways": [
+  25452139,
+  25452142,
+  25452143,
+  25452146,
+  25452150,
+  25452159,
+  25466267,
+  25479357,
+  25486554,
+  25500166,
+  25500180,
+  25500185,
+  25500196,
+  258833914
+ ],
+ "osm_bbox": [
+  147.2577,
+  -36.8833,
+  147.2926,
+  -36.8536
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "a280690db943a1192a5e92c81707f6ab19b037ec",
+  "cc": "AU",
+  "runs": 79,
+  "lifts": 14,
+  "rated": 0.949,
+  "skimap": "1164",
+  "web": "https://www.skifalls.com.au/"
+ },
+ "area_name": "Falls Creek",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "The Tube"
+ ],
+ "isolated_notes": {
+  "The Tube": "rule: tubing or sledding lift"
+ }
+}

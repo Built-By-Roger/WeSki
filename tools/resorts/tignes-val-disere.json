@@ -466,5 +466,30 @@
  "dem": {
   "source": "ign"
  },
- "area_note": "2026-11-23: area_name and osm_bbox added (the built map's extent). Without them the whole-resort search followed joined ground into Les Arcs and Courchevel and kept widening the download."
+ "area_note": "2026-11-23: area_name and osm_bbox added (the built map's extent). Without them the whole-resort search followed joined ground into Les Arcs and Courchevel and kept widening the download.",
+ "shared_runs": [
+  [
+   "Diebold",
+   "Coupe du Monde"
+  ]
+ ],
+ "skip_pois": [
+  "G TPH de Solaise",
+  "GSPM du Lac de l'Ouillette",
+  "STVI Col de Iseran",
+  "Prise d'eau",
+  "bus stop",
+  "Pique-nique",
+  "Les Pistes",
+  "Risques d'avalanche",
+  "Randonnées au sommet",
+  "Sommets emblémtique et géologie",
+  "Les plantes alpines",
+  "Les sentiers de l'été",
+  "Le long parcours de l'eau",
+  "Vers le col du Palet",
+  "Le glacier de la Grande-Motte",
+  "L'écosystème du glacier",
+  "La flore"
+ ]
 }

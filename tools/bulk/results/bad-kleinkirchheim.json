@@ -1,0 +1,25 @@
+{
+ "id": "bad-kleinkirchheim",
+ "reachable": [
+  140,
+  142
+ ],
+ "auto_joins": 1,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": [
+  68,
+  63,
+  0
+ ],
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [],
+ "seconds": 78,
+ "failed": null,
+ "built": "2026-12-15"
+}

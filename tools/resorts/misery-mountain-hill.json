@@ -1,0 +1,38 @@
+{
+ "id": "misery-mountain-hill",
+ "name": "Misery Mountain Ski Hill",
+ "region": "Alberta, Canada",
+ "tz": "America/Edmonton",
+ "auto": true,
+ "area_osm": "way/780024394",
+ "include_ways": [
+  780024354,
+  780024356,
+  780024357
+ ],
+ "osm_bbox": [
+  -117.3227,
+  56.2158,
+  -117.2964,
+  56.235
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "3dad964a795f59e697a487357314009f51b48fa2",
+  "cc": "CA",
+  "runs": 32,
+  "lifts": 3,
+  "rated": 0.906,
+  "skimap": "2048",
+  "web": "https://www.miserymountain.com/"
+ },
+ "area_name": "Misery Mountain Ski Hill",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

@@ -14,7 +14,9 @@
  },
  "outside_core": {},
  "lift_end": {
-  "Cabriolet (base)": "village cabriolet from the Canyons parking: its bottom is at the car park, with no run down to it (2026-11-23)"
+  "Cabriolet (base)": "village cabriolet from the Canyons parking: its bottom is at the car park, with no run down to it (2026-11-23)",
+  "Canyons Village Skyway (top)": "Canyons Village Skyway is a village-link gondola between Canyons Village and the Frostwood side: no run starts at or ends at either station by design (2026-12-14)",
+  "Canyons Village Skyway (base)": "Canyons Village Skyway is a village-link gondola between Canyons Village and the Frostwood side: no run starts at or ends at either station by design (2026-12-14)"
  },
  "uphill": {},
  "doubled": {}

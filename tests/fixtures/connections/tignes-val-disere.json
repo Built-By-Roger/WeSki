@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-23",
+ "checked": "2026-12-15",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {
   "couloir de grande balme": "off-piste couloir drawn in OpenStreetMap, reached on foot; no lift-served way on the map (2026-11-23)",
@@ -9,13 +9,15 @@
   "Leisse": "not resolved in the 2026-11-23 rebuild: no trail-map or terrain evidence found for a join; left for a later look",
   "couloir de grande balme": "off-piste couloir drawn in OpenStreetMap, reached on foot; no lift-served way on the map (2026-11-23)",
   "Couloir de petite balme": "off-piste couloir drawn in OpenStreetMap, reached on foot; no lift-served way on the map (2026-11-23)",
-  "Col Pers": "route over the Col des Pers into the Maurienne side, off the lifts (2026-11-23)"
+  "Col Pers": "route over the Col des Pers into the Maurienne side, off the lifts (2026-11-23)",
+  "(unnamed run 20)": "unnamed piece of OpenStreetMap on the Grande Motte glacier, not on the resort's list; kept as a link but its bottom ends 150 to 250 m from the Glacier run with no ski way to it; not searchable (no name); the key is a run number and changes on a rebuild (2026-12-15 hand check)",
+  "(unnamed run 21)": "unnamed piece of OpenStreetMap on the Grande Motte glacier, not on the resort's list; kept as a link but its bottom ends 150 to 250 m from the Glacier run with no ski way to it; not searchable (no name); the key is a run number and changes on a rebuild (2026-12-15 hand check)",
+  "(unnamed run 28)": "unnamed piece of OpenStreetMap on the Grande Motte glacier, not on the resort's list; kept as a link but its bottom ends 150 to 250 m from the Glacier run with no ski way to it; not searchable (no name); the key is a run number and changes on a rebuild (2026-12-15 hand check)"
  },
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
  "doubled": {
-  "Anemone ~ Kadjar": "PENDING (Tignes is being traced on another branch): Kadjar (not on the resort's list) runs 5-12 m beside Anemone for about 70% of its 1.7 km. Proposed: config shared_runs [[\"Anemone\", \"Kadjar\"]] after a look at the piste map (2026-11-23)",
-  "(unnamed run 269) ~ Stade Legettaz": "a connecting piece with no name, kept on purpose: other runs start or end on it, or the stretch it shares lies in its middle, so drawing that stretch once would cut the way apart (build_data keeps such pieces); the key holds run numbers, so it changes on a rebuild (2026-11-23)"
+  "(unnamed run 275) ~ Stade Legettaz": "a connecting piece with no name, kept on purpose: other runs start or end on it, or the stretch it shares lies in its middle, so drawing that stretch once would cut the way apart (build_data keeps such pieces); the key holds run numbers, so it changes on a rebuild (2026-12-15)"
  }
 }

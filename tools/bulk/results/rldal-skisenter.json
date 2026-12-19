@@ -1,0 +1,23 @@
+{
+ "id": "rldal-skisenter",
+ "reachable": [
+  25,
+  25
+ ],
+ "auto_joins": 3,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [6.7079, 59.8159, 6.7515, 59.8364] to [6.7, 59.8112, 6.7671, 59.8418]"
+ ],
+ "seconds": 41,
+ "failed": null,
+ "built": "2026-12-13"
+}

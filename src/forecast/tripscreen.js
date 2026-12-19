@@ -33,10 +33,10 @@ export function createTripScreen(ctx) {
 
   function dayButton(card, day, name) {
     const vis = shortDay(day.date);
-    const open = `data-r="${esc(card.resort.id)}" data-d="${day.date}"`;
+    const open = `data-r="${esc(card.resort.id)}" data-d="${esc(day.date)}"`;
     if (day.kind === 'scored') {
       const { band, label } = bandOf(day.score);
-      return `<button class="fc-cell fc-tripday b${band}" data-act="fc-trip-day" ${open} aria-label="${esc(t('{0}: ski score {1}, {2}. {3}.', vis, day.shown, t(label), name))}"><span class="win">${esc(vis)}</span><b>${day.shown} ${t(label)}</b></button>`;
+      return `<button class="fc-cell fc-tripday b${band}" data-act="fc-trip-day" ${open} aria-label="${esc(t('{0}: ski score {1}, {2}. {3}.', vis, day.shown, t(label), name))}"><span class="win">${esc(vis)}</span><b>${+day.shown} ${t(label)}</b></button>`;
     }
     if (day.kind === 'notyet') return `<button class="fc-cell fc-tripday none" data-act="fc-trip-notyet" ${open} aria-label="${esc(t('{0}: {1}. {2}.', fmtShortDate(day.date), t('Not yet'), name))}"><span class="win">${esc(fmtShortDate(day.date))}</span><b>${t('Not yet')}</b></button>`;
     if (day.kind === 'past') return `<div class="fc-cell fc-tripday none" role="group" aria-label="${esc(t('{0}: {1}. {2}.', fmtShortDate(day.date), t('Past forecast'), name))}"><span class="win">${esc(fmtShortDate(day.date))}</span><b>${t('Past forecast')}</b></div>`;
@@ -64,7 +64,7 @@ export function createTripScreen(ctx) {
 
   function cardHtml(card, byId) {
     const name = ctx.nameOf(card.resort);
-    const head = `<h4 tabindex="-1" data-row="${esc(card.resort.id)}"><span translate="no">${card.rank ? `${card.rank}. ` : ''}${esc(card.resort.name)}</span></h4>${ctx.pinTags(card.resort)}`;
+    const head = `<h4 tabindex="-1" data-row="${esc(card.resort.id)}"><span translate="no">${card.rank ? `${+card.rank}. ` : ''}${esc(card.resort.name)}</span></h4>${ctx.pinTags(card.resort)}`;
     if (card.failed) {
       const loading = card.entry.state === 'loading';
       const nodata = card.entry.state === 'nodata';
@@ -126,15 +126,15 @@ export function createTripScreen(ctx) {
     const { columns, picked } = view();
     const s = state();
     const min = columns[0] ?? '';
-    const chips = columns.map((d) => `<button class="btn sm alt fc-chip${picked.includes(d) ? ' on' : ''}" data-act="fc-trip-pick" data-d="${d}" aria-pressed="${picked.includes(d)}" aria-label="${esc(`${shortDay(d)}, ${fmtLongDate(d)}`)}"><span aria-hidden="true">${picked.includes(d) ? '✓ ' : ''}</span>${esc(shortDay(d))}</button>`).join('');
+    const chips = columns.map((d) => `<button class="btn sm alt fc-chip${picked.includes(d) ? ' on' : ''}" data-act="fc-trip-pick" data-d="${esc(d)}" aria-pressed="${picked.includes(d)}" aria-label="${esc(`${shortDay(d)}, ${fmtLongDate(d)}`)}"><span aria-hidden="true">${picked.includes(d) ? '✓ ' : ''}</span>${esc(shortDay(d))}</button>`).join('');
     return [t('Plan a trip'), `${ctx.back('fc-home', 'Forecast')}${ctx.offlineBanner()}
       <h3 id="fc-trip-days">${t('Which days will you ski?')}</h3>
       <div id="fc-trip-chips" class="fc-chips" role="group" aria-labelledby="fc-trip-days">${chips}</div>
       <p id="fc-trip-cap" class="fc-legend">${esc(t('Later dates show up to {0} days.', MAX_RANGE_DAYS))}</p>
-      <button class="btn sm alt" data-act="fc-trip-later" aria-expanded="${ui.later}" aria-controls="fc-later">${t('Later dates')}</button>
+      <button class="btn sm alt" data-act="fc-trip-later" aria-expanded="${!!ui.later}" aria-controls="fc-later">${t('Later dates')}</button>
       <div id="fc-later" class="fc-later"${ui.later ? '' : ' hidden'}>
-        <label class="lbl" for="fc-from">${t('From')}</label><input class="field" type="date" id="fc-from" min="${min}" value="${esc(ui.draft?.from ?? s.from)}" />
-        <label class="lbl" for="fc-to">${t('To')}</label><input class="field" type="date" id="fc-to" min="${min}" value="${esc(ui.draft?.to ?? s.to)}" aria-describedby="fc-to-err fc-trip-cap" aria-invalid="${!!ui.error}" />
+        <label class="lbl" for="fc-from">${t('From')}</label><input class="field" type="date" id="fc-from" min="${esc(min)}" value="${esc(ui.draft?.from ?? s.from)}" />
+        <label class="lbl" for="fc-to">${t('To')}</label><input class="field" type="date" id="fc-to" min="${esc(min)}" value="${esc(ui.draft?.to ?? s.to)}" aria-describedby="fc-to-err fc-trip-cap" aria-invalid="${!!ui.error}" />
         <p id="fc-to-err" class="fc-error" role="alert">${esc(ui.error)}</p>
         <button class="btn sm alt" data-act="fc-trip-clear">${t('Clear dates')}</button>
       </div>
@@ -174,6 +174,7 @@ export function createTripScreen(ctx) {
         fc.returnSel = `[data-act="fc-trip-day"][data-r="${d.r}"][data-d="${d.d}"]`;
         fc.dayFrom = 'trip';
         fc.tod = null;
+        fc.fold = false;
         H().open('fcday', { id: d.r, date: d.d });
         return true;
       case 'fc-trip-notyet': {

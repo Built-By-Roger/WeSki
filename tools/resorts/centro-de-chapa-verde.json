@@ -1,0 +1,42 @@
+{
+ "id": "centro-de-chapa-verde",
+ "name": "Centro de Ski Chapa Verde",
+ "region": "Del Libertador B Ohiggins, Chile",
+ "tz": "America/Santiago",
+ "auto": true,
+ "area_osm": "way/934287875",
+ "include_ways": [
+  223645262,
+  223645265,
+  258969953,
+  258969954,
+  1189011657,
+  1189011739
+ ],
+ "osm_bbox": [
+  -70.4395,
+  -34.0582,
+  -70.3809,
+  -34.0362
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "759ddd7c7c2ec22d705dc122612c9714900f36df",
+  "cc": "CL",
+  "runs": 27,
+  "lifts": 6,
+  "rated": 0.926,
+  "skimap": "1140",
+  "web": "https://www.instagram.com/chapaverdeski/?hl=es"
+ },
+ "area_name": "Centro de Ski Chapa Verde",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

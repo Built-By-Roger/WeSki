@@ -1,0 +1,39 @@
+{
+ "id": "cerkno",
+ "name": "Cerkno",
+ "region": "Upper Carniola, Slovenia",
+ "tz": "Europe/Ljubljana",
+ "auto": true,
+ "area_osm": "relation/4675004",
+ "include_ways": [
+  332907531,
+  332907535,
+  332907536,
+  348174306,
+  348174307,
+  477315109
+ ],
+ "osm_bbox": [
+  14.0434,
+  46.1529,
+  14.0694,
+  46.1773
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "ff2da4e8c1dbf2fab47a88e780a431d7f6965108",
+  "cc": "SI",
+  "runs": 21,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1963",
+  "web": "https://www.hotel-cerkno.com/sl/smucisce"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

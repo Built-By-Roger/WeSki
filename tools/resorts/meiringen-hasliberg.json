@@ -1,0 +1,52 @@
+{
+ "id": "meiringen-hasliberg",
+ "name": "Meiringen - Hasliberg",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/3578623",
+ "include_ways": [
+  27869867,
+  27869869,
+  30323849,
+  30323850,
+  30323851,
+  30323852,
+  30323853,
+  30323854,
+  30323855,
+  30323856,
+  30323877,
+  31971889,
+  49861749,
+  103965404,
+  393875597,
+  554676919
+ ],
+ "osm_bbox": [
+  8.1638,
+  46.7212,
+  8.2734,
+  46.7739
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "73a929fdb6f99344480b7fc4e7f2e457e444b217",
+  "cc": "CH",
+  "runs": 60,
+  "lifts": 16,
+  "rated": 1.0,
+  "skimap": "1003",
+  "web": "https://www.meiringen-hasliberg.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "Luftseilbahn Meiringen-Reuti"
+ ]
+}

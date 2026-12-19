@@ -1,0 +1,38 @@
+{
+ "id": "la-forclaz",
+ "name": "La Forclaz",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1227110982",
+ "include_ways": [
+  208617634,
+  334259463,
+  911870712
+ ],
+ "osm_bbox": [
+  7.5124,
+  46.0824,
+  7.5382,
+  46.0973
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "7764bdb01f8f2597020eabfe93298922a87544f1",
+  "cc": "CH",
+  "runs": 25,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "15247",
+  "web": "https://www.valdherens.ch/fr/espace-dent-blanche-secteur-la-forclaz-fp42184"
+ },
+ "area_name": "La Forclaz",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

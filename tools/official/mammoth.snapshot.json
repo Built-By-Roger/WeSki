@@ -1,0 +1,1648 @@
+{
+ "id": "mammoth",
+ "taken": "2026-12-15",
+ "made_by": "tools/resort_snapshot.py",
+ "scheme": "na",
+ "ratings": "na: 0 green, 1 blue, 2 black, 3 double black; colour: 0 green, 1 blue, 2 red, 3 black, 4 ski route",
+ "note": "What the resort itself showed on the day. A closed run is still a run. Coordinates marked 'picture' are not to scale: order and joins only, never distances.",
+ "sources": [
+  {
+   "kind": "mtnpowder",
+   "arg": "60",
+   "what": "the feed behind the resort's own trail report (mtnpowder.com)",
+   "url": "https://mtnpowder.com/feed?resortId=60",
+   "robots": "allowed",
+   "coords": "none",
+   "scheme": "na",
+   "state": "read",
+   "runs": 192,
+   "lifts": 25
+  },
+  {
+   "kind": "list",
+   "arg": "",
+   "what": "the resort's list as stored: Mammoth Mountain trail report (resort feed, mtnpowder.com resortId 60)",
+   "url": "tools/official/mammoth.json",
+   "robots": "a file, nothing fetched",
+   "coords": "none",
+   "read_on": "2026-11-17",
+   "scheme": "na",
+   "state": "read",
+   "runs": 172,
+   "lifts": 25
+  }
+ ],
+ "runs": [
+  {
+   "name": "Agee's Run",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Andy's Double Gold",
+   "rating": 2,
+   "status": "closed",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Antin Alley / Chickadee",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Apple Pie",
+   "rating": 0,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Arriba (Lower)",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Arriba (Upper)",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Avalanche",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Avalanche Chutes",
+   "rating": 3,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Back for More",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 1
+  },
+  {
+   "name": "Back for More (Lower)",
+   "rating": 0,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Back for More (Upper)",
+   "rating": 1,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Big Bird",
+   "rating": 0,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Big Bird Uphill Route",
+   "rating": null,
+   "status": "closed",
+   "area": "Canyon Lodge",
+   "unrated": "Uphill Access",
+   "src": 0
+  },
+  {
+   "name": "Blue Ox",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Bluejay",
+   "rating": 2,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Bridges",
+   "rating": 1,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Bristlecone",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Broadway",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Canyon Connector",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Canyon Lodge Uphill Route",
+   "rating": null,
+   "status": "closed",
+   "area": "Canyon Lodge",
+   "unrated": "Uphill Access",
+   "src": 0
+  },
+  {
+   "name": "Carousel",
+   "rating": null,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "unrated": "Freestyle Terrain",
+   "src": 0
+  },
+  {
+   "name": "Center Bowl",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "China Bowl",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Christmas Bowl",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Christmas Tree",
+   "rating": 1,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Climax",
+   "rating": 3,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Cloverleaf",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Comeback Trail",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Comin' Thru",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Cornice Bowl",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Coyote",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Critters",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Crosswalk",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Dave's Glades",
+   "rating": 2,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Dave's Run",
+   "rating": 2,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Disco Playground",
+   "rating": null,
+   "status": "open",
+   "area": "Main Lodge",
+   "unrated": "Freestyle Terrain",
+   "src": 0
+  },
+  {
+   "name": "Downhill",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 1
+  },
+  {
+   "name": "Downhill (Lower)",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Downhill (Upper)",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Dragon Alley",
+   "rating": 1,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Dragon's Back",
+   "rating": 3,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Dragon's Pass",
+   "rating": 3,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Dragon's Tail",
+   "rating": 3,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Drop 18",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Dropout Chutes",
+   "rating": 3,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Dry Creek",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Dry Creek (Lower)",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Dry Creek (Upper)",
+   "rating": 3,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Eagle Lodge Uphill Route",
+   "rating": null,
+   "status": "closed",
+   "area": "Eagle Lodge",
+   "unrated": "Uphill Access",
+   "src": 0
+  },
+  {
+   "name": "Eagle Playground",
+   "rating": null,
+   "status": "closed",
+   "area": "Eagle Lodge",
+   "unrated": "Freestyle Terrain",
+   "src": 0
+  },
+  {
+   "name": "Easy Rider",
+   "rating": 0,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Encore",
+   "rating": 2,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Europa Cup",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Exhibition",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Face of Five (Lower)",
+   "rating": 2,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Face of Five (Upper)",
+   "rating": 2,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Follow Me",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Forest Trail",
+   "rating": null,
+   "status": "open",
+   "area": "Main Lodge",
+   "unrated": "Freestyle Terrain",
+   "src": 0
+  },
+  {
+   "name": "Ginger Bread",
+   "rating": 0,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Glades",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Goldhill (Lower)",
+   "rating": 1,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Goldhill (Upper)",
+   "rating": 1,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Goldie's Flight",
+   "rating": null,
+   "status": "closed",
+   "area": "Eagle Lodge",
+   "unrated": "Adventure Zone",
+   "src": 0
+  },
+  {
+   "name": "Gravy Chute",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Gremlins Gulch",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Grizzly (Upper)",
+   "rating": 3,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Grizzly Lower",
+   "rating": 2,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Hangman's Hollow",
+   "rating": 3,
+   "status": "closed",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Hansel",
+   "rating": 0,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Haven't the Foggiest",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Head Chutes",
+   "rating": 3,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Holiday",
+   "rating": 0,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Huck's Drop",
+   "rating": null,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "unrated": "Adventure Zone",
+   "src": 0
+  },
+  {
+   "name": "Huevos Grande",
+   "rating": 3,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Hully Gully",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Jibs & More",
+   "rating": null,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "unrated": "Freestyle Terrain",
+   "src": 0
+  },
+  {
+   "name": "Jibs & More (Trail)",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Jill's Pipe",
+   "rating": null,
+   "status": "open",
+   "area": "Main Lodge",
+   "unrated": "Halfpipe",
+   "src": 0
+  },
+  {
+   "name": "Jill's Run",
+   "rating": 0,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Jill's Run Uphill Route",
+   "rating": null,
+   "status": "closed",
+   "area": "Main Lodge",
+   "unrated": "Uphill Access",
+   "src": 0
+  },
+  {
+   "name": "Juniper",
+   "rating": 1,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Kiwi Flats",
+   "rating": 3,
+   "status": "closed",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Knee Deep",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Little Bird",
+   "rating": 0,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Lodgepole",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Lost in the Woods",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Lost in the Woods (Lower) Uphill Route",
+   "rating": null,
+   "status": "closed",
+   "area": "Main Lodge",
+   "unrated": "Uphill Access",
+   "src": 0
+  },
+  {
+   "name": "Lost in the Woods (Upper) Uphill Route",
+   "rating": null,
+   "status": "closed",
+   "area": "Main Lodge",
+   "unrated": "Uphill Access",
+   "src": 0
+  },
+  {
+   "name": "Lupin",
+   "rating": 0,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Main Park",
+   "rating": null,
+   "status": "open",
+   "area": "Main Lodge",
+   "unrated": "Freestyle Terrain",
+   "src": 0
+  },
+  {
+   "name": "Main Pipe",
+   "rating": null,
+   "status": "closed",
+   "area": "Main Lodge",
+   "unrated": "Halfpipe",
+   "src": 0
+  },
+  {
+   "name": "Main Traverse",
+   "rating": 1,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Mambo (Lower)",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Mambo (Upper)",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Manzanita",
+   "rating": 1,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Milk Run",
+   "rating": 0,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "MJB's",
+   "rating": 3,
+   "status": "closed",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Monument",
+   "rating": 3,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "New Critters",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Old 10 Breakover",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Old Comeback",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Oops",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Outpost Glades",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Over Easy",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Paranoid Chutes",
+   "rating": 3,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Paranoid Flats",
+   "rating": 3,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Patrolmen's",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Phantom's Escape",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Philippe's",
+   "rating": 3,
+   "status": "closed",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Ponderosa",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Pumpkin",
+   "rating": 0,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Quicksilver",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Ralphie's",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Reds Lake Run",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Redtail",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Redwing",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Relief",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Repeat 22",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Ricardo Bluffs",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Ricochet (Lower)",
+   "rating": 1,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Ricochet (Upper)",
+   "rating": 2,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Rigley's Bowl",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Road Runner (Middle)",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Road Runner (Upper)",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Road Runner Lower (Bottom Half)",
+   "rating": 0,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Road Runner Lower (Top Half)",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Rogers' Ridge",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Roller Coaster",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 1
+  },
+  {
+   "name": "Roller Coaster (Lower)",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Roller Coaster (Upper)",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Roma's Glades",
+   "rating": 2,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Roma's Road",
+   "rating": 1,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Rooster Tail",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Round About",
+   "rating": 0,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Round Robin",
+   "rating": 0,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Rusty's",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Saddle Bowl",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Sanctuary",
+   "rating": 2,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Santiago",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Santiago Bowl",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "School Yard",
+   "rating": 0,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Scotty's",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Secret Spot",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Sesame Street",
+   "rating": 0,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Shaft",
+   "rating": 3,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Side Show",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Silver Tip",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Skiback Trail Uphill Route",
+   "rating": null,
+   "status": "closed",
+   "area": "Canyon Lodge",
+   "unrated": "Uphill Access",
+   "src": 0
+  },
+  {
+   "name": "Skyline",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Sleepy Hollow",
+   "rating": 0,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Sliver",
+   "rating": 2,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Slot",
+   "rating": 1,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Snake Run",
+   "rating": null,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "unrated": "Freestyle Terrain",
+   "src": 0
+  },
+  {
+   "name": "Solitude",
+   "rating": 1,
+   "status": "unknown",
+   "bb": true,
+   "src": 1
+  },
+  {
+   "name": "Solitude (Lower)",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Solitude (Upper)",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "South Park",
+   "rating": null,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "unrated": "Freestyle Terrain",
+   "src": 0
+  },
+  {
+   "name": "Spring Canyon",
+   "rating": 0,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "St. Anton",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "St. Anton (Lower)",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "St. Anton (Upper)",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "St. Moritz",
+   "rating": 0,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Starr Chutes",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Stump Alley",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Sunset",
+   "rating": 2,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Sunshine Glades",
+   "rating": 2,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "glade": true,
+   "src": 0
+  },
+  {
+   "name": "Surprise",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Swell",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Terry's Run",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "The Acts",
+   "rating": 2,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "The Bear",
+   "rating": 3,
+   "status": "closed",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "The Hemlocks",
+   "rating": 3,
+   "status": "closed",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "The Hemlocks (Terrain Features)",
+   "rating": null,
+   "status": "closed",
+   "area": "Main Lodge",
+   "unrated": "Freestyle Terrain",
+   "src": 0
+  },
+  {
+   "name": "The Snowflakes / Fascination",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Top of the World",
+   "rating": 3,
+   "status": "closed",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Training Wheels",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Triangle",
+   "rating": 2,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Twilight Zone",
+   "rating": null,
+   "status": "open",
+   "area": "Main Lodge",
+   "unrated": "Adventure Zone",
+   "src": 0
+  },
+  {
+   "name": "Village Ski Back Trail",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Viva (Lower)",
+   "rating": 2,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Viva (Upper)",
+   "rating": 3,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Wall",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Wall Street",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "bb": true,
+   "src": 0
+  },
+  {
+   "name": "Walter's",
+   "rating": 3,
+   "status": "closed",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Watertank",
+   "rating": 1,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Way Home",
+   "rating": 1,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Wazoo",
+   "rating": 3,
+   "status": "open",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "West Bowl",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "West Summit Uphill Route",
+   "rating": null,
+   "status": "closed",
+   "area": "Main Lodge",
+   "unrated": "Uphill Access",
+   "src": 0
+  },
+  {
+   "name": "Whitebark Bowl (Lower)",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Whitebark Bowl (Upper)",
+   "rating": 2,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Whitebark Ridge",
+   "rating": 1,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Wipeout Chutes",
+   "rating": 3,
+   "status": "open",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Wonderland Playground",
+   "rating": null,
+   "status": "open",
+   "area": "Canyon Lodge",
+   "unrated": "Freestyle Terrain",
+   "src": 0
+  },
+  {
+   "name": "Woolly's Woods",
+   "rating": null,
+   "status": "closed",
+   "area": "Main Lodge",
+   "unrated": "Adventure Zone",
+   "src": 0
+  },
+  {
+   "name": "World Cup",
+   "rating": 1,
+   "status": "closed",
+   "area": "Main Lodge",
+   "src": 0
+  }
+ ],
+ "lifts": [
+  {
+   "name": "Broadway Express 1",
+   "status": "open",
+   "type": "High-Speed 6 Chair",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Canyon Express 16",
+   "status": "open",
+   "type": "High-Speed 6 Chair",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Chair 12",
+   "status": "open",
+   "type": "Double",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Chair 13",
+   "status": "open",
+   "type": "Double",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Chair 14",
+   "status": "open",
+   "type": "Double",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Chair 20",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Chair 21",
+   "status": "open",
+   "type": "Triple Chair",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Chair 22",
+   "status": "open",
+   "type": "Triple Chair",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Chair 23",
+   "status": "open",
+   "type": "Triple Chair",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Chair 25",
+   "status": "closed",
+   "type": "Quad Chair",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Chair 7",
+   "status": "closed",
+   "type": "Triple Chair",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Chair 8",
+   "status": "open",
+   "type": "Triple Chair",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Cloud Nine Express 9",
+   "status": "open",
+   "type": "High-Speed 6 Chair",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Discovery Express 11",
+   "status": "open",
+   "type": "Quad Chair",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Eagle Express 15",
+   "status": "open",
+   "type": "High-Speed 6 Chair",
+   "area": "Eagle Lodge",
+   "src": 0
+  },
+  {
+   "name": "Face Lift Express 3",
+   "status": "open",
+   "type": "Quad Chair",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Gold Rush Express 10",
+   "status": "open",
+   "type": "Quad Chair",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "High 5 Express",
+   "status": "open",
+   "type": "Quad Chair",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Panorama Lower",
+   "status": "open",
+   "type": "Gondola",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Panorama Upper",
+   "status": "open",
+   "type": "Gondola",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Roller Coaster Express 4",
+   "status": "open",
+   "type": "Quad Chair",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Schoolyard Express 17",
+   "status": "open",
+   "type": "Quad Chair",
+   "area": "Canyon Lodge",
+   "src": 0
+  },
+  {
+   "name": "Stump Alley Express 2",
+   "status": "open",
+   "type": "Quad Chair",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Unbound Express 6",
+   "status": "open",
+   "type": "Quad Chair",
+   "area": "Main Lodge",
+   "src": 0
+  },
+  {
+   "name": "Village Gondola",
+   "status": "open",
+   "type": "Gondola",
+   "area": "Canyon Lodge",
+   "src": 0
+  }
+ ]
+}

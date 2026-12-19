@@ -1,0 +1,36 @@
+{
+ "id": "fjatervalen",
+ "name": "Fjätervålen",
+ "region": "Dalarna, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "include_ways": [
+  29714290,
+  29714293,
+  93238923,
+  260354677
+ ],
+ "osm_bbox": [
+  12.948,
+  61.9232,
+  13.006,
+  61.9477
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d8abf1ac14b2440a40ae14d3fc822e30f658bcb9",
+  "cc": "SE",
+  "runs": 28,
+  "lifts": 4,
+  "rated": 0.893,
+  "skimap": "2006",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

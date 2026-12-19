@@ -1,7 +1,8 @@
 # SkiWithMe Pass: the paid tier
 
-Written 2026-11-20. The switch `PAYWALL` in both wrangler configs is `"off"` until launch: everything is free and the
-pass screen says so. Turning it `"on"` (after the owner's accounts are set up) enforces everything below.
+Written 2026-11-20. The switch `PAYWALL` is `"on"` in both wrangler configs since the Paddle go-live switch (#165), with
+`PADDLE_ENV` "production" in `wrangler.assets.jsonc`, so everything below is enforced. With it `"off"`, everything is free
+and the pass screen says "free during the preview".
 
 ## Free and paid
 
@@ -14,7 +15,7 @@ Changed by the owner on 2026-11-23 (issue #115): the Forecast, saved days and of
 | Search, legend, mountain weather (the weather sheet: now, today and 7 days) | All saved ski days, stats and replays, including days recorded before buying |
 | Ski forecast: today's and tomorrow's score for one mountain | The full Forecast: every listed mountain, the whole week, calendar, sorting by day, trip planner |
 | Joining a group and sharing locations | "Download for offline": whole mountains stored ahead of time, list with sizes, delete |
-| Group meeting points; directions to a meeting point or to a friend in the group (owner, 2026-11-21) | |
+| Group meeting points; directions to a meeting point or to a friend in the group while the group's creator has a pass | |
 | Tracking and saving every ski day (automatic), today's stats and today's saved days | |
 | Emergency (SOS) sheet, offline | |
 | Report a map mistake, map help | |
@@ -57,18 +58,16 @@ How each gate behaves without a pass (rules in `src/passrules.js`, tested in `te
 | Week Pass | $5.99 | 7 days from purchase* | one-time, the ski-trip pass |
 | Season Pass | $24.99 / year | one year, renews | the main plan |
 | Crew Season Pass | $44.99 / year | one year, renews | buyer plus 3 friends' emails |
-| Free day | $0 | 24 hours | once per account, per address and per network (below) |
+| Free day | $0 | 24 hours | once per email address (below) |
 
 Free day limits (#227, `startTrial` in `worker/stores.js`): one per account; one per email address however it is
 written (`trialEmail` in `worker/accounts.js`: `name+anything@x` counts as `name@x`, and Gmail addresses ignore dots,
-`googlemail.com` = `gmail.com`); and at most `TRIAL_PER_NETWORK` (1) started from one network (IPv4 address, or the
-first half of an IPv6 address) in `TRIAL_NETWORK_DAYS` (30). The network is kept only as a 16-character hash (with
-`IP_SALT`; when it is missing, the server instance's own random value, which makes the network rule weaker, and an error is logged) in the `limits` table for those 30 days. A refused try answers 409 `network` and does not use up
-the account's free day; the phone shows "The free day could not start." Known costs: people who share one address
-(a lodge's Wi-Fi, some mobile carriers that put many phones behind one address) share one free day a month; the first
-one there gets it. Raising `TRIAL_PER_NETWORK` is a one-line change if that proves too strict. Throwaway email domains
-are not blocked (an owner decision, not made). Deleting the account forgets its address, so the network limit is
-what stops delete-and-sign-up-again within 30 days.
+`googlemail.com` = `gmail.com`), also after the account is deleted (#599: a one-way code of the address is kept for
+`TRIAL_GONE_DAYS`, 2 years). There is no limit per network (owner, 2026-12-18): people sharing a lodge's Wi-Fi or a
+home connection each get their own free day. Someone making new email addresses can get more free days, each on a new
+account without the others' ski history; the owner accepted that. Throwaway email domains are not blocked. The terms
+(section 5) still say "one network can start one free day every 30 days"; that sentence goes at the next change of the
+terms (it promises nothing to skiers, and removing it now would ask everyone to agree to the terms again).
 
 \* Passes add up (owner, 2026-11-24): a Day or Week Pass bought while one of the account's Day or Week Passes runs starts
 when that one ends (`applyPurchase` in `worker/stores.js`), and the pass sheet says when. While a yearly pass is on (own
@@ -123,11 +122,20 @@ when the terms change), after 365 days, or when the record is missing. Signed-in
   - Directions data. The build moves each resort's routing graph out of `resort.json` into `graph.json`
     (`vite.config.js`). The Worker returns 402 for `/data/<id>/graph.json` unless the request carries a session cookie
     of an account with an active pass. Without the graph the phone cannot compute routes.
-  - Creating groups (`POST /api/groups` returns 402).
+  - Creating groups (`POST /api/groups` returns 402). An account can have 3 groups going that it created
+    (`GROUPS_PER_ACCOUNT`; a 4th gets 409) and create 10 a day (`GROUPS_PER_DAY`; 429); one network can create 60 an hour
+    (429). A group that ends gives its place back by a message to `Accounts`; before refusing a 4th, the server also
+    asks the three groups themselves, so a lost message never keeps a place (the room also sends it again every hour). A group with nobody in it for 10 minutes
+    (members away for 3 hours do not count) is ended then. The app says "You have made several groups already" for both.
   - Exception: `graph.json` with the headers `x-group: <group code>` and `x-member: <member id>` (since #228; before,
     `?g=<code>&m=<id>` in the address, which logs can record and which is still read for phones not yet updated) is served when that member id is in that group and the group
-    is on that mountain (`GroupRoom.isMember`), so free members get meeting points and directions to friends. Every
-    group was created by someone with a pass. The phone allows only those routes (`needRouter('group')`); directions
+    is on that mountain (`GroupRoom.isMember`), so free members get directions to meeting points and friends while the
+    group's creator has a pass. The group stores when
+    the pass ends and asks `Accounts` again then, and at least once a day (`PASS_CHECK_MS`), so a renewal, an upgrade,
+    a refund or a deleted account counts. Once the creator has no pass, members get the same 402 as outside a group, and the
+    pass pop-up says why; the group, positions and meeting points go on, and directions return if the pass is renewed. Owner
+    accounts have no end; a free day counts as a pass. A group with no record of its creator's pass has directions for 7 days from its
+    first request (`OLD_GROUP_PASS_MS`). The phone allows only those routes (`needRouter('group')`); directions
     to places and pins with that copy are a phone-only gate, and leaving the group drops the copy.
   - The pass itself: only Paddle's signed webhook (`/api/paddle/webhook`, HMAC-SHA256 over `ts:body`, 5-minute replay
     window, each event applied once) creates purchases. The phone never tells the server it has paid.
@@ -150,6 +158,10 @@ when the terms change), after 365 days, or when the record is missing. Signed-in
   made by hand). OpenStreetMap's licence (ODbL) also means the derived map database must be offered on request
   (`/legal/credits.html` says so). The paid value is the working, checked, up-to-date service, not secret data.
 
+The phone side is `src/account.js` and the `pass` sheet in `src/main.js`. `public/sw.js` fetches `graph.json` from the
+network first and drops its copy on a 402. Accounts live in the Durable Object `Accounts` (one, SQLite); reports and map-help counts in
+`ResortLog` (one per resort), both in `worker/stores.js` (migration tag v2).
+
 Sign-in: email with a 6-digit code (also a link, for browsers). The code is needed because on iPhone a link in an
 email opens Safari, which does not share sign-ins with the app added to the home screen. Limits: 3 emails per address
 per hour, 6 per address and network per day and 30 per address per day, 90 for owner addresses (`SIGN_IN_MAILS`), 20 per network per hour, 5 wrong codes end a code, 10 wrong codes per address per day, 30 code
@@ -160,6 +172,11 @@ The emailed link (`/api/auth/finish?t=`) opens a page naming the account ("You w
 Sign in button; only the button's POST uses up the link and signs in (#228, 2026-11-30). So an email scanner opening
 the link no longer burns it, and nobody is signed in to another person's account by a link they were sent without
 seeing whose account it is.
+
+Settings follow the account (#488, owner 2026-12-15): while signed in, the rider look, display name, language, units,
+the other on-screen settings and the data-sharing choices are saved with the account (`GET`/`POST /api/settings`, the
+`settings` table in `Accounts`, `src/settingsync.js`) and taken on sign-in on another device; newest wins. Saved ski days
+and location stay on the phone. What is kept and why: "Accounts and payments" in `docs/PRIVACY_DATA.md`.
 
 Account sharing (owner, 2026-11-24, issue #134). Sign-in stays an emailed code, not a password: a password can be
 passed on once and works for ever, while every new sign-in with a code needs the owner to forward a fresh code.
@@ -180,8 +197,8 @@ Deleting an account (More → SkiWithMe Pass → Delete my account, `POST /api/a
   is cancelled first through Paddle's API, at once (`cancelPaddleSub` in `worker/paddleapi.js`, needs
   `PADDLE_API_KEY`). One Paddle already cancelled counts as done. If Paddle cannot be reached, or the key is missing,
   the account is not deleted and stays signed in; the phone says it could not delete, and the person can try again.
-- Then the account, its sessions, "sign out everywhere" links, purchases, crew, consents and pending sign-in codes are
-  deleted. A Paddle message that arrives later for the deleted account (for example the cancellation itself) is ignored.
+- Then the account, its sessions, "sign out everywhere" links, purchases, crew, consents, saved settings (#488) and
+  pending sign-in codes are deleted. A Paddle message that arrives later for the deleted account (for example the cancellation itself) is ignored.
 - An App Store subscription cannot be cancelled by our server: only the person can, in the iPhone's settings
   (Settings → Apple Account → Subscriptions).
 
@@ -288,7 +305,8 @@ app launch together).
    (Season and Crew as yearly subscriptions). Create a notification destination for
    `https://<domain>/api/paddle/webhook` with the events `transaction.completed`, `subscription.created`,
    `subscription.updated`, `subscription.canceled`, `adjustment.created`, `adjustment.updated`. Put its secret in Cloudflare as `PADDLE_WEBHOOK_SECRET`. Send
-   Claude the client-side token and the four price ids (these are not secret). Test in Paddle's sandbox first.
+   Claude the client-side token and the four price ids (these are not secret). Test in Paddle's sandbox first: the test site
+   uses it ("Test site" in `docs/DEVELOPMENT_PROCESS.md`).
 5. Have a lawyer read the terms and privacy policy once (optional but recommended; Claude drafted them; they are
    not legal advice). Decide the governing-law state.
 6. The daily email of map-mistake reports needs nothing to set up: it uses the sign-in mail account (Resend, step 3)
@@ -310,3 +328,20 @@ owner). The first upgrade to expect is the Workers Paid plan, $5 a month for the
 `COMP_EMAILS` (Cloudflare secret, comma-separated emails) gives those accounts every paid feature with no end date
 (`Accounts.isComp` in `worker/stores.js`; `/api/me` shows `pass.comp`). They can also add up to 3 crew emails, who
 get the pass too. The emails stay out of the code and the repository.
+
+## How it looks in the app
+
+- Paid buttons stay visible to free users with a small "Pass" badge (`passBadge`); tapping one opens a short pop-up
+  (`upsell(why)` in `src/main.js`: free day, See plans, Not now). Nothing would show if `PAYWALL` were switched off.
+- Start screen: a "Sign in" button (account initial once signed in, teal ring with a pass) at the top right of the
+  "Find your mountain" panel opens the pass sheet above the start screen (`renderAcctChip`, `#sheet.over-start`).
+  Appearance & advanced has "Simulate free tier" (`acct.setSimFree`): the phone acts as if it had no pass, to try the
+  badges and pop-up. The Paddle sandbox is used by the test site (prices and test token in `tools/preview/wrangler.jsonc`).
+- Buy buttons show to everyone once Paddle is connected; without an account, Buy highlights the sign-in card
+  ("Create your account or sign in") and opens checkout for that plan right after the code (`buyPlan`, `S.buyAfter`).
+- Links to `/legal/*` and `/about` inside the app open in a viewer over the app (`openDoc`, `#docview`, big Back
+  button), so the map, group and panel stay as they were. The pages load `/legal/back.js`: inside the viewer they hide
+  their own "Back to the app" bar and a link to the app closes the viewer; opened on their own they show the bar.
+- The public website for Paddle's review is `public/about.html` (served at `/about`): features, free vs pass, prices,
+  install steps, contact, company. Link legal pages without `.html` (`/legal/terms`); the server redirects `.html`, and
+  `public/sw.js` leaves page loads of `/legal/` and `/about` to the network (answering them broke on that redirect).

@@ -1,0 +1,39 @@
+{
+ "id": "takasu-snow-park",
+ "name": "高鷲スノーパーク, Takasu Snow Park",
+ "region": "Gifu Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1189278314",
+ "include_ways": [
+  365228908,
+  365228912,
+  365228913,
+  365228914
+ ],
+ "osm_bbox": [
+  136.8448,
+  35.993,
+  136.8816,
+  36.0081
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "4ee3f352a5b853868ea8270abd9c5f9643f15b5a",
+  "cc": "JP",
+  "runs": 20,
+  "lifts": 4,
+  "rated": 0.85,
+  "skimap": "1713",
+  "web": "https://www.takasu.gr.jp/"
+ },
+ "area_name": "高鷲スノーパーク",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

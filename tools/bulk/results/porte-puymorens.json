@@ -1,0 +1,24 @@
+{
+ "id": "porte-puymorens",
+ "reachable": [
+  26,
+  26
+ ],
+ "auto_joins": 1,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 1,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/2935724 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [1.765, 42.5385, 1.8282, 42.5587] to [1.7586, 42.5322, 1.8345, 42.567]"
+ ],
+ "seconds": 55,
+ "failed": null,
+ "built": "2026-12-13"
+}

@@ -1,0 +1,33 @@
+{
+ "id": "tufandag-mountain",
+ "name": "Tufandag Mountain",
+ "region": "Qabala, AZ",
+ "tz": "Asia/Baku",
+ "auto": true,
+ "include_ways": [
+  1518802875,
+  1518802876,
+  1518802877,
+  1518802878,
+  1518802887
+ ],
+ "osm_bbox": [
+  47.8611,
+  40.9991,
+  47.8964,
+  41.0545
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "76e5db0a55e75e1f58a92d40cb42e34c7ed596d9",
+  "cc": "AZ",
+  "runs": 10,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "14027",
+  "web": "https://www.tufandag.com/"
+ },
+ "hold": "Build failed: the terrain download came back empty (fetch_dem.py); the area may lie outside the terrain source."
+}

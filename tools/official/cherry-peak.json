@@ -1,0 +1,42 @@
+{
+ "source": "Cherry Peak trail map (skimap.org map 47640, the resort's own map)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Bentley Bypass": 0,
+  "Black Hole": 2,
+  "Blue Moon": 2,
+  "Cheeky": 0,
+  "Doubtfull": 1,
+  "Downfall": 2,
+  "Eazy Cheezy": 0,
+  "Edge": 1,
+  "Exito": 0,
+  "Gutsy": 1,
+  "Long Mozy": 0,
+  "Narrows": 1,
+  "Nightmare Alley": 2,
+  "Reconsider": 2,
+  "Risky Business": 2,
+  "Side Step": 1,
+  "Sunscream": 0,
+  "The Beaz": 2,
+  "The Glade": 1,
+  "Think Twice": 1,
+  "To Vista": 0,
+  "True Blue": 1,
+  "Velocity": 2,
+  "Wild Bill": 1
+ },
+ "blue_black": [],
+ "not_runs": {
+  "Think Young Bunny Hill": "magic carpet lift, not a run",
+  "Chitoh TP": "terrain park",
+  "Beginner Terrain Park": "terrain park"
+ },
+ "lifts": [
+  "Gateway Lift",
+  "Stout Heart",
+  "Summit Lift",
+  "Vista Lift"
+ ]
+}

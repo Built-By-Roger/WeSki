@@ -1,0 +1,68 @@
+{
+ "id": "bukowina",
+ "name": "Буковель, Bukowina",
+ "region": "Ivano-Frankivs'k, UA",
+ "tz": "Europe/Kyiv",
+ "auto": true,
+ "area_osm": "way/418063764",
+ "include_ways": [
+  26116397,
+  47808732,
+  47809114,
+  47809205,
+  47811731,
+  49800672,
+  49800673,
+  49800674,
+  49800675,
+  49800676,
+  100010093,
+  145051309,
+  145051350,
+  145051354,
+  145051366,
+  145051367,
+  413997564,
+  413997565,
+  417108065,
+  905036555,
+  1029388129,
+  1029388134,
+  1029388135,
+  1033239570,
+  1177219641,
+  1177219642,
+  1392233965
+ ],
+ "osm_bbox": [
+  24.3604,
+  48.3377,
+  24.4314,
+  48.3846
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "218fbd02e2f62294262958d800bb9638ddb4ceaf",
+  "cc": "UA",
+  "runs": 109,
+  "lifts": 27,
+  "rated": 0.991,
+  "skimap": "2040",
+  "web": "https://bukovel.com/"
+ },
+ "area_name": "Буковель",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

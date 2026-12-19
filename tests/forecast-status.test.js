@@ -220,9 +220,9 @@ describe('engine with resort status', () => {
     const plain = run('scenario-wind-hold-afternoon').days[0];
     const held = run('scenario-wind-hold-afternoon', { liftHolds: [{ lift: 'Summit Express', status: 'delayed', date }, { lift: 'Other', status: 'partial', date: '2000-01-01' }] }).days[0];
     expect(held.liftHolds).toEqual([{ lift: 'Summit Express', status: 'delayed', from: null, to: null }]);
-    expect(held.notes).toEqual([{ code: 'EX_LIFT_HOLD_CONFIRMED', params: [1] }]);
+    expect(held.notes.filter((n) => n.code !== 'NT_SNOWMAKING')).toEqual([{ code: 'EX_LIFT_HOLD_CONFIRMED', params: [1] }]);
     expect(held.flags).toContain('lift_hold_confirmed');
-    expect(plain.notes).toEqual([]);
+    expect(plain.notes.filter((n) => n.code !== 'NT_SNOWMAKING')).toEqual([]); // the fixture's nights are cold (issue #587)
     expect(plain.liftHolds).toEqual([]);
     expect(held.score).toBe(plain.score);
     expect(held.hours.map((h) => h.components.wind)).toEqual(plain.hours.map((h) => h.components.wind));
@@ -235,14 +235,14 @@ describe('engine with resort status', () => {
     const closedSeason = run('real-stowe-2026-11-22', { season: { open: null, close: null, state: 'closed_for_season' } });
     for (const d of closedSeason.days) {
       expect(d.status).toBe('ok');
-      expect(d.notes).toEqual([{ code: 'NT_OUT_OF_SEASON', params: [] }]);
+      expect(d.notes.filter((n) => n.code !== 'NT_SNOWMAKING')).toEqual([{ code: 'NT_OUT_OF_SEASON', params: [] }]);
     }
     const dates = closedSeason.days.map((d) => d.date);
     const opening = run('real-stowe-2026-11-22', { season: { open: dates[3], close: null, state: 'open' } });
-    expect(opening.days.map((d) => d.notes.length)).toEqual([1, 1, 1, 0, 0, 0, 0]);
+    expect(opening.days.map((d) => d.notes.filter((n) => n.code === 'NT_OUT_OF_SEASON').length)).toEqual([1, 1, 1, 0, 0, 0, 0]);
     expect(opening.days.every((d) => d.status === 'ok')).toBe(true);
     const ending = run('real-stowe-2026-11-22', { season: { open: null, close: dates[5], state: 'open' } });
-    expect(ending.days.map((d) => d.notes.length)).toEqual([0, 0, 0, 0, 0, 0, 1]);
+    expect(ending.days.map((d) => d.notes.filter((n) => n.code === 'NT_OUT_OF_SEASON').length)).toEqual([0, 0, 0, 0, 0, 0, 1]);
   });
 
   it('applies a grooming report as a hook on the snow surface and flags the day', () => {

@@ -1,0 +1,40 @@
+{
+ "id": "kisofukushima",
+ "name": "木曽福島スキー場, Kisofukushima Ski Resort, きそふくしますきーじょう",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/103278112",
+ "include_ways": [
+  102902131,
+  102902132,
+  102902133,
+  102902134
+ ],
+ "osm_bbox": [
+  137.6622,
+  35.9378,
+  137.6903,
+  35.9584
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "5df622817230548e15e98f63311efa9aa42cd4fa",
+  "cc": "JP",
+  "runs": 13,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "1619",
+  "web": "https://www.kisofukushima-ski.com/"
+ },
+ "area_name": "木曽福島スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "1 runs no lift reaches"
+}

@@ -1,0 +1,44 @@
+{
+ "id": "spitzingsee-tegernsee",
+ "name": "Skigebiet Spitzingsee - Tegernsee",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "relation/5974684",
+ "include_ways": [
+  25189348,
+  27516937,
+  48272351,
+  48272353,
+  48272354,
+  48272355,
+  48953340,
+  48953347,
+  60309008,
+  86701934,
+  779280767
+ ],
+ "osm_bbox": [
+  11.8284,
+  47.6514,
+  11.9004,
+  47.6698
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d98cdd6d5eb28552b22f3a087019c5786531e069",
+  "cc": "DE",
+  "runs": 35,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": "984",
+  "web": "https://www.alpenbahnen-spitzingsee.de/de/skifahren-snowboarden.html"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

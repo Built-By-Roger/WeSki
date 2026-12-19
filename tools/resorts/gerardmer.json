@@ -1,0 +1,53 @@
+{
+ "id": "gerardmer",
+ "name": "Gérardmer",
+ "region": "Vosges, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/225815861",
+ "include_ways": [
+  48627654,
+  48627655,
+  48627657,
+  48627660,
+  48627661,
+  48627665,
+  48627671,
+  48627674,
+  48627679,
+  140643313,
+  140643433,
+  140644965,
+  140725828,
+  140726502,
+  140727074,
+  140728281,
+  665326511,
+  1135297626
+ ],
+ "osm_bbox": [
+  6.8832,
+  48.0386,
+  6.9219,
+  48.0644
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "8c539daa0a83c5ef53217c99a3754c6a951ee7cc",
+  "cc": "FR",
+  "runs": 64,
+  "lifts": 18,
+  "rated": 0.656,
+  "skimap": "889",
+  "web": "https://www.gerardmer-ski.com/"
+ },
+ "area_name": "Gérardmer",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

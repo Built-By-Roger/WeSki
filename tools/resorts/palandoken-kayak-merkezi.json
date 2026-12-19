@@ -1,0 +1,58 @@
+{
+ "id": "palandoken-kayak-merkezi",
+ "name": "Palandöken Kayak Merkezi",
+ "region": "Erzurum, TR",
+ "tz": "Europe/Istanbul",
+ "auto": true,
+ "area_osm": "relation/3913778",
+ "include_ways": [
+  209573978,
+  209573980,
+  209573981,
+  209573983,
+  209573992,
+  240354801,
+  294053416,
+  294053417,
+  294053418,
+  294088772,
+  1353240334,
+  1353240336,
+  1525895175,
+  1525895176
+ ],
+ "osm_bbox": [
+  41.2706,
+  39.8247,
+  41.3045,
+  39.8705
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "81e46b4e77e5ad2de0a64e7fe71e5a2390f8bc5e",
+  "cc": "TR",
+  "runs": 29,
+  "lifts": 14,
+  "rated": 1.0,
+  "skimap": "2036",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Lift",
+  "Polat 2",
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map",
+  "Polat 2": "rule: not joined to the rest of the lifts on the map",
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 runs climb more than 12 m; lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift, Lift, Lift, Lift, Polat 2, Lift, Lift"
+}

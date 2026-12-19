@@ -1,0 +1,48 @@
+{
+ "id": "corvatsch-furtschellas",
+ "name": "Corvatsch-Furtschellas",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9056262",
+ "include_ways": [
+  29174917,
+  29174919,
+  29174922,
+  29174928,
+  29183922,
+  29183929,
+  29212018,
+  29212021,
+  29212027,
+  29212028,
+  29212031,
+  29212033,
+  29212045,
+  29212062,
+  118282687
+ ],
+ "osm_bbox": [
+  9.7595,
+  46.4045,
+  9.8504,
+  46.4879
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "13756027a3c85c2f3e1b8742865baa4f2469a277",
+  "cc": "CH",
+  "runs": 69,
+  "lifts": 15,
+  "rated": 1.0,
+  "skimap": "17103",
+  "web": "https://www.engadin.ch/de/langlauf"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

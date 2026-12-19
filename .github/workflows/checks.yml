@@ -69,6 +69,12 @@ jobs:
             public/data/*/*
             !public/data/jay-peak/*
           key: r2-maps-v1-${{ hashFiles('public/data/*/r2.etags.json') }}
+      # tools/line_checks.py and tools/line_compare.py (run by their tests) need numpy. Installed after the map
+      # download, like npm ci, so no package has run before the R2 token is used.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.3
       - run: npm ci
       - run: npm test
       - run: node tools/maps_r2.mjs drop
@@ -106,17 +112,34 @@ jobs:
       - run: npm run build:assets
 
   # Looks through the code for likely bugs (a name that does not exist, a typo in a variable). No style rules (about 1 minute).
+  # Also: the pull request still combines with every feature being tried on the test site (#458), and that combination
+  # builds, so a clash is fixed before a merge, never after it (tools/preview/features.sh).
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - name: Combines with the features on the test site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: bash tools/preview/features.sh check
+      # and that combination builds: what the test site will be after this merge is built once before the merge
+      - name: The test site after this merge builds
+        run: npm run build:assets
+        env:
+          VITE_TEST_TOOLS: '1'
 
   # Checks that the Python map tools have no syntax errors (about 30 seconds).
   python-syntax:
@@ -154,10 +177,11 @@ jobs:
   # Opens the built app in a real (headless) Chrome at phone size: accepts the first-run agreement, opens Jay Peak
   # and waits for the 3D map to draw; then tests/smoke/start.mjs checks the start screen's search field (with an
   # imitated keyboard) and that picking a mountain does not build its map while the globe turns. Fails on any error
-  # in the page (about 3 minutes).
+  # in the page. Last, tests/smoke/server.mjs does what needs the server, with the Worker running on the runner itself
+  # (pass needed, sign-in, groups, weather figures). About 9 minutes.
   smoke-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

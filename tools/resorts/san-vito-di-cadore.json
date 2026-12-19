@@ -1,0 +1,36 @@
+{
+ "id": "san-vito-di-cadore",
+ "name": "San Vito di Cadore",
+ "region": "Belluno, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/5562974",
+ "include_ways": [
+  39117341,
+  325622783,
+  325623781
+ ],
+ "osm_bbox": [
+  12.2034,
+  46.4567,
+  12.2401,
+  46.4744
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8d9983abeada3414e095d0824162d5291a9b04a4",
+  "cc": "IT",
+  "runs": 9,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "4406",
+  "web": "https://www.skiareasanvito.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

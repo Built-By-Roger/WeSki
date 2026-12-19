@@ -1,0 +1,69 @@
+{
+ "id": "joetsu-international-joetsu-kokusai",
+ "name": "上越国際, Joetsu International, Jōetsu kokusai",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/949500907",
+ "include_ways": [
+  504561406,
+  504561407,
+  504561408,
+  504561412,
+  504561413,
+  504561415,
+  504561416,
+  566123213,
+  566123214,
+  566123216,
+  566123217,
+  566123218,
+  566123220,
+  566123221,
+  566123222,
+  566123224,
+  566123225,
+  566123228,
+  566123230
+ ],
+ "osm_bbox": [
+  138.759,
+  37.0147,
+  138.8313,
+  37.0475
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "97d7791e163e6a3c3b6972fbacde91467e2ffaf8",
+  "cc": "JP",
+  "runs": 41,
+  "lifts": 19,
+  "rated": 1.0,
+  "skimap": "1489",
+  "web": "https://www.jkokusai.co.jp/"
+ },
+ "area_name": "上越国際",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Touma No. 1 Romance Lift",
+  "Touma No. 3 Romance Lift",
+  "Touma No. 4 Quad Lift",
+  "Touma No. 5 Romance Lift",
+  "当間第2ロマンスリフト"
+ ],
+ "isolated_notes": {
+  "Touma No. 1 Romance Lift": "rule: not joined to the rest of the lifts on the map",
+  "Touma No. 3 Romance Lift": "rule: not joined to the rest of the lifts on the map",
+  "Touma No. 4 Quad Lift": "rule: not joined to the rest of the lifts on the map",
+  "Touma No. 5 Romance Lift": "rule: not joined to the rest of the lifts on the map",
+  "当間第2ロマンスリフト": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Touma No. 4 Quad Lift, Touma No. 3 Romance Lift, 当間第2ロマンスリフト, Touma No. 1 Romance Lift, Touma No. 5 Romance Lift"
+}

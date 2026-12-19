@@ -1,0 +1,36 @@
+{
+ "id": "tsaghkadzor",
+ "name": "Ծաղկաձոր լեռնադահուկային առողջարան, Tsaghkadzor Ski resort",
+ "region": "Kotayk', AM",
+ "tz": "Asia/Yerevan",
+ "auto": true,
+ "area_osm": "way/664735488",
+ "include_ways": [
+  118029897,
+  187396213,
+  187396214,
+  193116233,
+  193116235
+ ],
+ "osm_bbox": [
+  44.6429,
+  40.5212,
+  44.7049,
+  40.5414
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "fcd953f477b9b444439b177eda3e3c8a0aafda65",
+  "cc": "AM",
+  "runs": 17,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "1185",
+  "web": "https://ropeway.am/online/"
+ },
+ "area_name": "Ծաղկաձոր լեռնադահուկային առողջարան",
+ "area_buffer": 300,
+ "hold": "Build failed: the terrain download came back empty (fetch_dem.py: zero-size array); the area may lie outside the terrain source."
+}

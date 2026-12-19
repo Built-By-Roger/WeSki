@@ -1,0 +1,20 @@
+{
+ "source": "Himos piste map 2024 (skimap.org map 43724)",
+ "fetched": "2026-12-15",
+ "runs": {
+  "ABC-Rinne": 3,
+  "Banaani-rinne": 0,
+  "Bonus-rinne": 3,
+  "Edwardin rinne": 2,
+  "Himmin rinne": 2,
+  "Hiskin rinne": 3,
+  "Keskimaa": 3,
+  "Luoteisväylä": 2,
+  "MC-rinne Mukkeli": 3,
+  "Murrin rinne": 1,
+  "Mökön rinne": 1,
+  "Torvinokan rinne": 3,
+  "West Park": 1
+ },
+ "scheme": "colour"
+}

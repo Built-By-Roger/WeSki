@@ -1,0 +1,55 @@
+{
+ "id": "skiarena-steibis",
+ "name": "Skiarena Steibis",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "relation/14359225",
+ "include_ways": [
+  18831565,
+  18831568,
+  18831569,
+  18831570,
+  18831571,
+  19029437,
+  19029584,
+  47669091,
+  47669092,
+  92403546,
+  556336988,
+  556336989,
+  899927761,
+  899927763
+ ],
+ "osm_bbox": [
+  9.9962,
+  47.5016,
+  10.029,
+  47.5308
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "71adb82590d35e6b256c14d2cb266024f2723c27",
+  "cc": "DE",
+  "runs": 36,
+  "lifts": 14,
+  "rated": 1.0,
+  "skimap": "4211",
+  "web": "https://www.huendle-imberg.de/winter/imberg/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Dreistarlift",
+  "Schindelberglift"
+ ],
+ "isolated_notes": {
+  "Dreistarlift": "rule: not joined to the rest of the lifts on the map",
+  "Schindelberglift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

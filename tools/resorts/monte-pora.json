@@ -1,0 +1,48 @@
+{
+ "id": "monte-pora",
+ "name": "Monte Pora",
+ "region": "Bergamo, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/1360310702",
+ "include_ways": [
+  128811863,
+  128811864,
+  128811865,
+  128811866,
+  301589237,
+  301589249,
+  885984542
+ ],
+ "osm_bbox": [
+  10.0748,
+  45.8731,
+  10.1159,
+  45.9051
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "820953ac48627bbe78de964924e399c43fe4d754",
+  "cc": "IT",
+  "runs": 37,
+  "lifts": 7,
+  "rated": 0.973,
+  "skimap": "4430",
+  "web": "https://www.montepora.com/"
+ },
+ "area_name": "Monte Pora",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "1 Campo Scuola Vareno"
+ ],
+ "isolated_notes": {
+  "1 Campo Scuola Vareno": "rule: not joined to the rest of the lifts on the map"
+ }
+}

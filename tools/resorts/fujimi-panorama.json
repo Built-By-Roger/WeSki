@@ -1,0 +1,42 @@
+{
+ "id": "fujimi-panorama",
+ "name": "富士見パノラマリゾート, Fujimi Panorama",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/953872291",
+ "include_ways": [
+  92623916,
+  92623917,
+  92623919,
+  92623920,
+  92623922,
+  92623929,
+  92623930
+ ],
+ "osm_bbox": [
+  138.177,
+  35.902,
+  138.2141,
+  35.9164
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "e351e0e7a94605f202a3c045635256416ac69da8",
+  "cc": "JP",
+  "runs": 8,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "1597",
+  "web": "https://www.fujimipanorama.com/"
+ },
+ "area_name": "富士見パノラマリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

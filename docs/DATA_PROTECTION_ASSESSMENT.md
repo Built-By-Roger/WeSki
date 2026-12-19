@@ -28,7 +28,8 @@ this document and the practices below.
 | 8 | Group member reports | Both members' names and member numbers, reason, note | Only us (email) | Up to 12 months | The reporter chooses |
 
 Not processed: no sale of data, no targeted advertising, no profiling for decisions about people, no data brokers, no tracking
-SDKs. Saved ski days and their tracks never leave the phone.
+SDKs. Saved ski days and their tracks never leave the phone. The settings kept with a signed-in account (#488, 2026-12-15: rider look, name,
+language, units, display and route choices, data-sharing switches) carry no location.
 
 ## Benefits
 
@@ -56,7 +57,8 @@ SDKs. Saved ski days and their tracks never leave the phone.
   - Sharing starts only on create or join, after a notice. It can be paused at any time, or the group left.
   - Any member can block another; the creator can remove someone, who cannot rejoin.
   - In-app "Report this person" reaches us at once.
-  - Positions are wiped 12 hours after the group's last activity. Member numbers are random and not tied to accounts.
+  - Positions are wiped 12 hours after the group's last activity. Member numbers are random
+    and not stored with accounts; the creator's account lists the group's code while the group runs.
 - **Risk 2.**
   - A neutral year-of-birth check comes before groups, sign-in, map help, lift waits, reports and feedback. Under 13 closes
     them, and the answer is remembered.
@@ -78,7 +80,8 @@ SDKs. Saved ski days and their tracks never leave the phone.
   and hello@ is read daily during the season.
 - **Rights.**
   - Access, correction, deletion and appeal by email to hello@builtbyroger.app, answered within 30 days (appeals 60).
-  - Account deletion in the app.
+  - Account deletion in the app. It removes everything about the account except, when the free day was used, a one-way
+    code of the email address and the date (no location), kept 2 years only to refuse a second free day (#599).
   - The privacy policy lists every item above.
 
 ## Minors (Connecticut 42-529a, 42-529b)

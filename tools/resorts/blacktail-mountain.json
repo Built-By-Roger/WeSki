@@ -1,0 +1,36 @@
+{
+ "id": "blacktail-mountain",
+ "name": "Blacktail Mountain",
+ "region": "Montana, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "way/1335354188",
+ "include_ways": [
+  146579710,
+  146579711,
+  146579712,
+  146579713
+ ],
+ "osm_bbox": [
+  -114.3927,
+  48.0096,
+  -114.3562,
+  48.0362
+ ],
+ "openskimap": {
+  "id": "09a69f4760c28437f6df8cb4d69eb6dea8452fc4",
+  "cc": "US",
+  "runs": 23,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "363",
+  "web": "https://blacktailmountain.com/"
+ },
+ "area_name": "Blacktail Mountain Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

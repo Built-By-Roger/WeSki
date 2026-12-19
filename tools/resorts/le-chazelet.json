@@ -1,0 +1,42 @@
+{
+ "id": "le-chazelet",
+ "name": "Le Chazelet",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/1254208731",
+ "include_ways": [
+  116804888,
+  116807099,
+  320332693,
+  320332694,
+  793932325,
+  793932335,
+  1026455313
+ ],
+ "osm_bbox": [
+  6.264,
+  45.0467,
+  6.2999,
+  45.0665
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "d586a3a5c1452154378cb9835175fa3f35ce4727",
+  "cc": "FR",
+  "runs": 27,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "682",
+  "web": "https://www.chazelet.com/"
+ },
+ "area_name": "Le Chazelet",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

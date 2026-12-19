@@ -1,0 +1,41 @@
+{
+ "id": "lysa",
+ "name": "Ski Lysá",
+ "region": "Presov, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "way/957531431",
+ "include_ways": [
+  136316235,
+  136316236,
+  136316239,
+  206987328,
+  1016747060
+ ],
+ "osm_bbox": [
+  21.1174,
+  49.1493,
+  21.1554,
+  49.1718
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "d5c3e4c741c115e23486469898b9325a51289e1b",
+  "cc": "SK",
+  "runs": 38,
+  "lifts": 5,
+  "rated": 0.974,
+  "skimap": "1961",
+  "web": "https://www.skilysa.sk/"
+ },
+ "area_name": "Ski Lysá",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "8 dead-end runs"
+}

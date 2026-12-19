@@ -1,20 +1,8 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-14",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
- "dead_end": {
-  "Lightning Trees": "no exit back to a lift is mapped in OpenStreetMap below this run (expert terrain), so directions never use it; the run itself is shown. Exits to be drawn: #360 (2026-12-13)",
-  "Crags": "no exit back to a lift is mapped in OpenStreetMap below this run (expert terrain), so directions never use it; the run itself is shown. Exits to be drawn: #360 (2026-12-13)",
-  "Janitors Only": "no exit back to a lift is mapped in OpenStreetMap below this run (expert terrain), so directions never use it; the run itself is shown. Exits to be drawn: #360 (2026-12-13)",
-  "The Cellar": "no exit back to a lift is mapped in OpenStreetMap below this run (expert terrain), so directions never use it; the run itself is shown. Exits to be drawn: #360 (2026-12-13)",
-  "Steep Gully 1": "no exit back to a lift is mapped in OpenStreetMap below this run (expert terrain), so directions never use it; the run itself is shown. Exits to be drawn: #360 (2026-12-13)",
-  "Steep Gully 2": "no exit back to a lift is mapped in OpenStreetMap below this run (expert terrain), so directions never use it; the run itself is shown. Exits to be drawn: #360 (2026-12-13)",
-  "Steep Gully 3": "no exit back to a lift is mapped in OpenStreetMap below this run (expert terrain), so directions never use it; the run itself is shown. Exits to be drawn: #360 (2026-12-13)",
-  "Steep Gully 4": "no exit back to a lift is mapped in OpenStreetMap below this run (expert terrain), so directions never use it; the run itself is shown. Exits to be drawn: #360 (2026-12-13)",
-  "Steep Gully 5": "no exit back to a lift is mapped in OpenStreetMap below this run (expert terrain), so directions never use it; the run itself is shown. Exits to be drawn: #360 (2026-12-13)",
-  "Bald Spot": "no exit back to a lift is mapped in OpenStreetMap below this run (expert terrain), so directions never use it; the run itself is shown. Exits to be drawn: #360 (2026-12-13)",
-  "Grand Portage": "no exit back to a lift is mapped in OpenStreetMap below this run (expert terrain), so directions never use it; the run itself is shown. Exits to be drawn: #360 (2026-12-13)"
- },
+ "dead_end": {},
  "outside_core": {},
  "lift_end": {},
  "uphill": {},

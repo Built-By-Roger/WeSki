@@ -1,0 +1,20 @@
+{
+ "source": "Bellwald piste report on infosnow.ch (infosnow.ch/~apgmontagne/?id=184&tab=map-wi): piste number, name and colour icon",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Beich": 2,
+  "Chumelti": 3,
+  "Fleschenpiste": 3,
+  "Hang": 3,
+  "Matten 1": 1,
+  "Matten 2": 1,
+  "Rapito": 3,
+  "Rennpiste": 2,
+  "Schwarzepiste": 3,
+  "Schäferchriitz": 2,
+  "Sektion Fleschen-Gassen": 2,
+  "Sektion Furggulti-Fleschen": 2,
+  "Strasse": 1
+ },
+ "scheme": "colour"
+}

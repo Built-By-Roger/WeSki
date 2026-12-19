@@ -188,5 +188,8 @@
   "Les Creux - Savoleyres": "Savoleyres lift: on the resort's lift report (infosnow), but no lift of this name is in OpenStreetMap, although the download covers the area",
   "Tapis du lac": "beginner carpet: on the resort's lift report (infosnow), but no lift of this name is in OpenStreetMap, although the download covers the area",
   "Thyon 2000": "beginner carpet at Thyon 2000: on the resort's lift report (infosnow), but no lift of this name is in OpenStreetMap, although the download covers the area"
+ },
+ "hide": {
+  "Course Ancienne Speedski": "an 'old' (ancienne) speed-skiing course added to OpenStreetMap, tagged backcountry; not a run on the resort's list (2026-12-15 hand check)"
  }
 }

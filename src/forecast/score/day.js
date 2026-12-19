@@ -1,3 +1,5 @@
+import { THIN_NOTE_CM } from './snowpack.js';
+import { snowmakingNote } from './snowmaking.js';
 import { SNOW_HISTORY_MIN_HOURS, dayConfidence, dayDrivers, dayExplanation, veryColdNote, windowConfidence } from './explain.js';
 
 export const DAY_WEIGHTS = { mean: 0.6, window: 0.4 };
@@ -66,7 +68,7 @@ export const outOfSeason = (season, date) =>
 export const alertEventsOn = (alerts, date) =>
   [...new Set(alerts.filter((a) => a.from.slice(0, 10) <= date && a.to.slice(0, 10) >= date).map((a) => a.event))];
 
-export function scoreDay({ date, rows, window, single, closure, daysAhead, ageHours, fetchAgeHours = null, season, liftHolds = [], alerts = [], groomed = false, history = { hours: 0, observed: 0 }, stale = false, resolutionKm = null, elevationMismatchM = null }) {
+export function scoreDay({ date, rows, window, single, closure, daysAhead, ageHours, fetchAgeHours = null, season, liftHolds = [], alerts = [], groomed = false, history = { hours: 0, observed: 0 }, stale = false, resolutionKm = null, elevationMismatchM = null, snowpack = null, snowmakingHours = 0 }) {
   const { from, to, assumed } = window;
   const expected = to - from;
   const holds = liftHolds.filter((h) => h.date === date).map(({ lift, status, from: heldFrom, to: heldTo }) => ({ lift, status, from: heldFrom ?? null, to: heldTo ?? null }));
@@ -76,8 +78,14 @@ export function scoreDay({ date, rows, window, single, closure, daysAhead, ageHo
   for (const event of alertEventsOn(alerts, date)) notes.push({ code: 'NT_WEATHER_ALERT', params: [event] });
   const cold = veryColdNote([...skiRowsOf(rows, from, to).values()]);
   if (cold) notes.push(cold);
+  // 2.1.0: a thin base known from the resort, a station or an analysis is a fact beside the day, never a score change
+  if (snowpack?.depthSource && snowpack.depthCm != null && snowpack.depthCm <= THIN_NOTE_CM) notes.push({ code: 'NT_THIN_BASE', params: [Math.round(snowpack.depthCm)] });
+  // 2.2.0: snowmaking weather overnight, the same rule at every mountain, never a score change
+  const snowmaking = snowmakingNote(snowmakingHours);
+  if (snowmaking) notes.push(snowmaking);
   const detail = detailLevel(daysAhead);
   const base = { date, uncertainty: null, range: null, detail, skiHours: { from, to, assumed, expected }, daysAhead, liftHolds: holds, notes };
+  if (snowpack) base.snowpack = { ...snowpack };
   if (closure) {
     return { ...base, status: 'closed', score: null, mean: null, window: null, peakHour: null, hours: [], factors: [], explain: null, confidence: null, windowConfidence: null, closureSource: closure === true ? null : closure, flags: [] };
   }
@@ -107,9 +115,10 @@ export function scoreDay({ date, rows, window, single, closure, daysAhead, ageHo
   if (!window_) flags.push('window_under_3h');
   const score = window_ ? DAY_WEIGHTS.mean * dayMean + DAY_WEIGHTS.window * window_.mean : dayMean;
   const drivers = dayDrivers(ski);
-  const confidence = dayConfidence({ single, partial, daysAhead, ageHours, fetchAgeHours, stale, history, resolutionKm, elevationMismatchM });
+  const confInputs = { single, partial, daysAhead, ageHours, fetchAgeHours, stale, history, resolutionKm, elevationMismatchM };
+  const confidence = dayConfidence(confInputs);
   const scoreByHour = new Map([...byHour].map(([h, r]) => [h, r.score]));
-  return {
+  return withConfInputs({
     ...base,
     skiHours,
     status: 'ok',
@@ -124,5 +133,10 @@ export function scoreDay({ date, rows, window, single, closure, daysAhead, ageHo
     confidence,
     windowConfidence: windowConfidence({ window: window_, assumed, daysAhead, stale, ageHours, fetchAgeHours, dayLevel: confidence.level }),
     flags,
-  };
+  }, confInputs);
+}
+
+// What dayConfidence read, kept out of the output (not enumerable) so second models can re-rate the day (models.js).
+function withConfInputs(day, inputs) {
+  return Object.defineProperty(day, 'confInputs', { value: inputs, enumerable: false });
 }

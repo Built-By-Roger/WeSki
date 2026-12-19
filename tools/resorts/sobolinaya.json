@@ -1,0 +1,39 @@
+{
+ "id": "sobolinaya",
+ "name": "Гора Соболиная (Sobolinaya)",
+ "region": "Irkutsk, RU",
+ "tz": "Asia/Irkutsk",
+ "auto": true,
+ "include_ways": [
+  146493421,
+  146493422,
+  146493423,
+  146493424,
+  146493425,
+  752101804,
+  752101806
+ ],
+ "osm_bbox": [
+  104.1042,
+  51.4904,
+  104.1323,
+  51.5122
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "4350507db443268608a64164f59fe67ae6542e1e",
+  "cc": "RU",
+  "runs": 15,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "5844",
+  "web": "https://baikalski.net/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "rein-in-taufers-riva-di-tures-rein-in-ta",
+ "name": "Rein in Taufers - Riva di Tures, Rein in Taufers, Riva di Tures",
+ "region": "Bolzano/Bozen, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/542210742",
+ "include_ways": [
+  51046043,
+  51046051
+ ],
+ "osm_bbox": [
+  12.0527,
+  46.944,
+  12.0718,
+  46.958
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "105851a0c81df3002dc883895dd1f4d49c2c4e24",
+  "cc": "IT",
+  "runs": 10,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.ahrntal.com/de/winterurlaub-im-ahrntal/skigebiete/skigebiet-rein-in-taufers.html"
+ },
+ "area_name": "Rein in Taufers - Riva di Tures",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

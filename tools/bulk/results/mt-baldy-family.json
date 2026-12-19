@@ -1,0 +1,24 @@
+{
+ "id": "mt-baldy-family",
+ "reachable": [
+  48,
+  48
+ ],
+ "auto_joins": 4,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "1m": 56.0,
+  "30m": 44.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [-119.2528, 49.1503, -119.2219, 49.1652] to [-119.2715, 49.1426, -119.214, 49.1748]"
+ ],
+ "seconds": 78,
+ "failed": null,
+ "built": "2026-12-13"
+}

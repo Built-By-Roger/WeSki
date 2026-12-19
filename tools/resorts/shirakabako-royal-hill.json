@@ -1,0 +1,38 @@
+{
+ "id": "shirakabako-royal-hill",
+ "name": "白樺湖ロイヤルヒルスキー場, Shirakabako Royal Hill",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/664637993",
+ "include_ways": [
+  454293301,
+  454293302,
+  454293303
+ ],
+ "osm_bbox": [
+  138.2297,
+  36.0885,
+  138.2488,
+  36.1049
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "aa58d65414b50d2a99fade24ecec2d9aac2bfbc9",
+  "cc": "JP",
+  "runs": 9,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1670",
+  "web": "https://royalhill.co.jp/"
+ },
+ "area_name": "白樺湖ロイヤルヒルスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

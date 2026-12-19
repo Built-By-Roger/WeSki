@@ -1,0 +1,39 @@
+{
+ "id": "ohau-snow-fields",
+ "name": "Ōhau Snow Fields",
+ "region": "Canterbury Region, New Zealand",
+ "tz": "Pacific/Auckland",
+ "auto": true,
+ "area_osm": "way/991056806",
+ "include_ways": [
+  258902113,
+  258902114,
+  258902115
+ ],
+ "osm_bbox": [
+  169.7623,
+  -44.2291,
+  169.786,
+  -44.2116
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "3a7db04792c0e7d7329286993d29198e888193d6",
+  "cc": "NZ",
+  "runs": 18,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "2631",
+  "web": "https://ohau.co.nz/ohau-snow-fields/snow"
+ },
+ "area_name": "Ōhau Snow Fields",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

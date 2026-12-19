@@ -1,0 +1,47 @@
+{
+ "id": "melchsee-frutt",
+ "name": "Melchsee-Frutt",
+ "region": "Bern, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9202821",
+ "include_ways": [
+  23154725,
+  23154726,
+  23154727,
+  23154730,
+  23154731,
+  23154737,
+  26974485,
+  43658338,
+  52395263,
+  331002904,
+  1493264655,
+  1493264656,
+  1493264657,
+  1493264658
+ ],
+ "osm_bbox": [
+  8.2473,
+  46.7458,
+  8.3066,
+  46.8095
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "f04f5c36668c9ba4e5256ccbd611698f3df75688",
+  "cc": "CH",
+  "runs": 72,
+  "lifts": 14,
+  "rated": 1.0,
+  "skimap": "3789",
+  "web": "https://frutt.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

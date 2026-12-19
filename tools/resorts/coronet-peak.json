@@ -1,0 +1,41 @@
+{
+ "id": "coronet-peak",
+ "name": "Coronet Peak",
+ "region": "Otago Region, New Zealand",
+ "tz": "Pacific/Auckland",
+ "auto": true,
+ "area_osm": "relation/6451819",
+ "include_ways": [
+  30787200,
+  30787202,
+  200252640,
+  200252641,
+  258917166,
+  258918248,
+  258918249,
+  1301049185
+ ],
+ "osm_bbox": [
+  168.7167,
+  -44.9354,
+  168.7597,
+  -44.9092
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8d51d2e1d9edbc3ea557af7bf0ebaba02c7f7ef8",
+  "cc": "NZ",
+  "runs": 48,
+  "lifts": 8,
+  "rated": 0.979,
+  "skimap": "1116",
+  "web": "https://www.coronetpeak.co.nz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "solnechnaya-dolina-sunny-valley",
+ "name": "Солнечная Долина (Solnechnaya Dolina, Sunny Valley)",
+ "region": "Chelyabinsk, RU",
+ "tz": "Asia/Yekaterinburg",
+ "auto": true,
+ "include_ways": [
+  139831235,
+  139831236,
+  144790072,
+  304966016,
+  304966018,
+  353817397,
+  1355359814,
+  1355359816,
+  1355359818,
+  1355359822
+ ],
+ "osm_bbox": [
+  59.9514,
+  55.04,
+  59.9791,
+  55.0607
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8c7c9ec7c84b51179f4f0b5803b88a636ee82ae3",
+  "cc": "RU",
+  "runs": 22,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "3048",
+  "web": "https://www.dolina.su/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

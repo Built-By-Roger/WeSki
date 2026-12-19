@@ -1,0 +1,44 @@
+{
+ "id": "gemsstockandermatt",
+ "name": "Gemsstock–Andermatt",
+ "region": "Uri, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/601136179",
+ "include_ways": [
+  28157448,
+  28157458,
+  30919931,
+  47998115,
+  47998118,
+  47998127,
+  1161169382,
+  1161169383
+ ],
+ "osm_bbox": [
+  8.5561,
+  46.5752,
+  8.6696,
+  46.6413
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "989d5aae8c00edda3ff072decccdba8c17251be0",
+  "cc": "CH",
+  "runs": 37,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.andermatt-sedrun-disentis.ch"
+ },
+ "area_name": "Gemsstock–Andermatt",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "3 dead-end runs"
+}

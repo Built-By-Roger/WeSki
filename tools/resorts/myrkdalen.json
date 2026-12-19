@@ -1,0 +1,44 @@
+{
+ "id": "myrkdalen",
+ "name": "Myrkdalen",
+ "region": "Vestland, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "way/1252351535",
+ "include_ways": [
+  200810450,
+  200810452,
+  205021696,
+  205021697,
+  323007721,
+  323007736,
+  323012944,
+  323012945,
+  678235516
+ ],
+ "osm_bbox": [
+  6.4365,
+  60.8443,
+  6.5042,
+  60.8812
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "3c7aff30ecd34ecc068d5816808660fac8e2331e",
+  "cc": "NO",
+  "runs": 29,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "2295",
+  "web": "https://www.norwaysbest.com/no/myrkdalen"
+ },
+ "area_name": "Myrkdalen",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

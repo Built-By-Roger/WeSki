@@ -1,0 +1,43 @@
+{
+ "id": "sawmill-family",
+ "name": "Ski Sawmill Family",
+ "region": "Pennsylvania, USA",
+ "tz": "America/New_York",
+ "auto": true,
+ "area_osm": "way/1235201198",
+ "include_ways": [
+  256718285,
+  256719185,
+  256719186,
+  256719187,
+  1222877294
+ ],
+ "osm_bbox": [
+  -77.301,
+  41.5106,
+  -77.2838,
+  41.5242
+ ],
+ "openskimap": {
+  "id": "b444752fcee1a3ce5745eb664c06e157ac98f52b",
+  "cc": "US",
+  "runs": 17,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "262",
+  "web": "https://skisawmill.com/"
+ },
+ "area_name": "Ski Sawmill Family Resort",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tall Tale Tubing Park"
+ ],
+ "isolated_notes": {
+  "Tall Tale Tubing Park": "rule: tubing or sledding lift"
+ }
+}

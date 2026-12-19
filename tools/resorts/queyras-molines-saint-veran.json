@@ -1,0 +1,46 @@
+{
+ "id": "queyras-molines-saint-veran",
+ "name": "Queyras - Molines/Saint-Véran",
+ "region": "Hautes-Alpes, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/6345907",
+ "include_ways": [
+  234542435,
+  234542436,
+  234542437,
+  234542438,
+  234542439,
+  234542440,
+  234542441,
+  243802156,
+  243802157,
+  243803214,
+  243806077,
+  243809835,
+  1032873956
+ ],
+ "osm_bbox": [
+  6.8376,
+  44.6916,
+  6.9093,
+  44.7311
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "4243519f890596507243ce624d660bfddd378b16",
+  "cc": "FR",
+  "runs": 44,
+  "lifts": 13,
+  "rated": 1.0,
+  "skimap": "691",
+  "web": "https://www.queyras.ski/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

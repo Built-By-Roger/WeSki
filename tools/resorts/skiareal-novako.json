@@ -1,0 +1,43 @@
+{
+ "id": "skiareal-novako",
+ "name": "Skiareál Novako",
+ "region": "Karlovy Vary, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "relation/7784559",
+ "include_ways": [
+  93131395,
+  93131400,
+  93131403,
+  136491244
+ ],
+ "osm_bbox": [
+  12.8991,
+  50.3582,
+  12.9135,
+  50.3743
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "6f7c7fb1fb0e3c02d57795a67a781a9346a63dc7",
+  "cc": "CZ",
+  "runs": 14,
+  "lifts": 4,
+  "rated": 0.929,
+  "skimap": "14129",
+  "web": "http://skiarealnaprava.cz/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

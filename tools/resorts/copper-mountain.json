@@ -107,6 +107,19 @@
    ]
   }
  ],
+ "skip_pois": [
+  "Snowmaking Control Building 2",
+  "Snowmaking Primary Pump House",
+  "Control Building 1",
+  "T11",
+  "Saw Mill Falts"
+ ],
+ "way_names": {
+  "126245109": "Indian Ridge"
+ },
+ "way_names_notes": {
+  "126245109": "OpenStreetMap renamed this way from Indian Ridge to Spillway on 2026-12-09, but the resort's Spillway is the hand-drawn extra below; the old name is kept until checked (hand check 2026-12-15)"
+ },
  "extra_note": "Kokomo Glade, Spillway and Guthrie's Chute are missing from OpenStreetMap and were drawn from the 2026-27 trail map and its Tucker / Copper Bowl inset, placed between their neighbouring runs on aerial photos: approximate. Boulderado, Western Slope and Summit Stash were drawn the same way until OpenStreetMap mapped them; the hand-drawn copies were removed on 2026-11-23 (they drew each run twice).",
  "way_pts": {
   "464848346": {

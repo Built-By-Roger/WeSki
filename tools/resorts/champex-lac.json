@@ -1,0 +1,46 @@
+{
+ "id": "champex-lac",
+ "name": "Champex-Lac",
+ "region": "Valais, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "way/1449656646",
+ "include_ways": [
+  27386624,
+  67477508,
+  135427669,
+  146719515
+ ],
+ "osm_bbox": [
+  7.0691,
+  46.0134,
+  7.1231,
+  46.0386
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "a73915aea3f13e82e57ea7fdd357654697af7ded",
+  "cc": "CH",
+  "runs": 22,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "2387",
+  "web": "https://www.saint-bernard.ch/fr/destination/champex-lac-26/"
+ },
+ "area_name": "Champex-Lac",
+ "area_buffer": 300,
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lac"
+ ],
+ "isolated_notes": {
+  "Lac": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 1 of 18 run pieces reachable from a lift; 2 runs no lift reaches"
+}

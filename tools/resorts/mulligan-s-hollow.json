@@ -1,0 +1,37 @@
+{
+ "id": "mulligan-s-hollow",
+ "name": "Mulligan's Hollow",
+ "region": "Michigan, USA",
+ "tz": "America/Detroit",
+ "auto": true,
+ "area_osm": "relation/18581535",
+ "include_ways": [
+  1352937545,
+  1352937548,
+  1352937550,
+  1352937552,
+  1478904503,
+  1478904505
+ ],
+ "osm_bbox": [
+  -86.244,
+  43.0523,
+  -86.234,
+  43.0603
+ ],
+ "openskimap": {
+  "id": "24dc7eb916eef79381f17019f2dec494273fd7c4",
+  "cc": "US",
+  "runs": 8,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "395",
+  "web": "https://www.mulliganshollow.org"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 84%, 10 m national model 16%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 84.3,
+  "10m": 15.7
+ }
+}

@@ -25,8 +25,16 @@ export const inJapan = (lat, lon) => lat > 24 && lat < 46 && lon > 122 && lon < 
 export const inEurope = (lat, lon) => lat > 42 && lat < 50 && lon > 4 && lon < 17.5;
 
 /**
+ * Mountains that Météo-France's radar nowcast (PIAF) can serve: France, and western Switzerland where no German radar
+ * reaches (Valais, Vaud, Fribourg, the Bernese Oberland west of 8 E). They are 'fr': exactly as 'eu' (German radar
+ * where it reaches, ICON-EU) until the server has a Météo-France key, then Météo-France's live radar picture and nowcast.
+ */
+export const meteoFrance = (reg, lat, lon) => /France$/.test(reg) || (/Switzerland/.test(reg) && lon < 8 && !dwdReaches(lat, lon));
+const dwdReaches = (lat, lon) => SITES.eu.some(([, a, b]) => km(lat, lon, a, b) <= 140);
+
+/**
  * Which radar serves a mountain: 'us' (lower 48), 'ak' (Alaska: live radar only), 'ca' (Canada), 'jp' (Japan), 'eu' (the
- * Alps and their neighbours), or null (none). By its region where the index gives one (a Canadian mountain near the
+ * Alps and their neighbours), 'fr' (France and western Switzerland: see meteoFrance), or null (none). By its region where the index gives one (a Canadian mountain near the
  * border is Canada's).
  */
 export function sourceOf(place) {
@@ -34,7 +42,7 @@ export function sourceOf(place) {
   const { lat, lon } = place, reg = place.region || '';
   if (/Canada$/.test(reg)) return inCanada(lat, lon) ? 'ca' : null;
   if (/Japan$/.test(reg)) return inJapan(lat, lon) ? 'jp' : null;
-  if (/(France|Switzerland|Austria|Italy|Germany)$/.test(reg)) return inEurope(lat, lon) ? 'eu' : null;
+  if (/(France|Switzerland|Austria|Italy|Germany)$/.test(reg)) return !inEurope(lat, lon) ? null : meteoFrance(reg, lat, lon) ? 'fr' : 'eu';
   if (reg && !/USA$/.test(reg)) return null;
   return inMosaic(lat, lon) ? 'us' : inAlaska(lat, lon) ? 'ak' : !reg && inCanada(lat, lon) ? 'ca' : !reg && inJapan(lat, lon) ? 'jp' : !reg && inEurope(lat, lon) ? 'eu' : null;
 }
@@ -51,6 +59,7 @@ export const SOURCES = {
   ca: { hours: 12, sites: [...SITES.ca, ...NEXRAD] },
   jp: { hours: 15, sites: SITES.jp },
   eu: { hours: 60, sites: SITES.eu, reach: 140 },
+  fr: { hours: 60, sites: SITES.eu, reach: 140 },
 };
 
 const mercX = (lon) => R_EARTH * lon * D2R;
@@ -100,7 +109,7 @@ export function coverage(place, view = VIEW) {
   if (!best) return { tier: 'poor', site: null, km: null, above: null, tilt: 0.5, ridges: false, src };
   const above = Math.round(best.beam - (place.base ?? 0));
   const tier = tierOf(above);
-  return { tier: src === 'eu' && tier === 'good' ? 'limited' : tier, site: best.site, km: best.km, above, tilt: 0.5, ridges: false, src };
+  return { tier: (src === 'eu' || src === 'fr') && tier === 'good' ? 'limited' : tier, site: best.site, km: best.km, above, tilt: 0.5, ridges: false, src };
 }
 
 /**
@@ -118,6 +127,8 @@ export function frameTimes(latestIso, n = FRAMES, stepMin = STEP_MIN) {
 // The service's reflectivity colours, one per dBZ from -27 to 72 (read off its own colour key).
 const PAL_HEX = '8e837c90867392896a948c619590589995589e9b61a4a26baaa875b0af7fb5b588bcbc92c2c39cc9caa6cfd1afcfd1b4c8cbb4c1c5b4babfb4b4b9b4adb3b4a8aeb5a2a9b59da3b5979eb58f98b48590b17c89af7281ac687aaa6074a75a6fa6536aa44d66a24660a04666a44b76ae5186b75695c15ca5cb5db1cb5bbac258c2b956cab053d2a74cd6943ed67730d65b22d63f15d6230ece140dbf130daf120ca0110b90100b840f0a7b0d0a730c0a6b0b09620a226b0853860784a005b5bb03e7d501fdde05f9d40ef5cb17f0c120ecb82aecb329f1b321f5b217f9b20efdb105f60202e30505d10809be0b0cac0f10a40e0fa70c0caa0809ad0505b00202fdf1fff7d5fef1bafeeb9efde682fde674fcec75fdf175fef775fefc75ffa400f89300ef8300e77200df6200d6';
 const PAL = Array.from({ length: PAL_HEX.length / 6 }, (_, i) => [0, 2, 4].map((o) => parseInt(PAL_HEX.slice(i * 6 + o, i * 6 + o + 2), 16)));
+/** The colour the US live radar draws a strength in (the server draws Météo-France's pictures in it, read back with dbzOf). */
+export const colourOfDbz = (dbz) => PAL[Math.max(0, Math.min(PAL.length - 1, Math.round(dbz) + 27))];
 const dbzMemo = new Map();
 /** Radar strength (dBZ) of one pixel of the reflectivity picture, from its colour. */
 export function dbzOf(r, g, b) {
@@ -132,8 +143,10 @@ export function dbzOf(r, g, b) {
 }
 // The forecast pictures' colours (Iowa Environmental Mesonet's N0Q table): entry i is -32 + (i - 1) / 2 dBZ, 0 is "nothing".
 const PAL_F = new Map();
+// exported for the server's own forecast pictures (worker/radar_grids.js), drawn in the same colours
+export const N0Q_HEX = '00000085718f85728f86738d87758b87768b887789897987897a878a7b858b7d848b7e848c7f828d81808d82808e837e8f847c8f857c90877b918879918979928b77938d759691539894579b975b9d9a60a09d64a3a068a5a36da8a671aaa976adac7ab0af7eb2b283b7b88cbabb90bdbe94bfc199c2c49dc4c7a2c7caa6cacdaaccd0afd2d4b4cfd2b4c9ccb4c6c9b4c3c7b4c0c4b4bdc1b4b9beb4b6bbb4b3b9b4b0b6b4adb3b4aab0b4a4abb4a0a8b49da5b49aa2b497a0b4949db4919ab4949bb59098b48c95b38892b2808cb07c89af7886ae7483ac7080ab6c7daa6779a96376a85f73a75b70a6576da44f67a24b64a14761a0435e9f415b9e4361a24568a6486faa4a76ae4d7db24f84b6518bbb5699c3599fc75ba6cb5eadcf60b4d462bbd865c2dc67c9e06ad0e46fd6e868d6d759d6b352d6a24bd69043d67e3cd66d35d65b11d51811d11710cd1710c81610c4160fbc150fb7140eb3140eaf130eab130da6120da2120d9e110c99110c95100c91100b880f0b840e0a800e0a7c0d0a770d09730c096f0c096b0b08660b08620a095e09327308467d085b88076f9207849d0698a806adb205c1bd05d6c704ead204ffe200ffd800ffd300ffce00ffc900ffc400ffc000ffbb00ffb600ffb100ffac00ffa700ffa200ff9900ff9400ff8f00ff8a00ff8500ff8000ff0000f80000f10000ea0000e30000d50000cd0000c60000bf0000b80000b10000aa0000a300009b00009400008d00007f0000780000710000fffffffff5ffffeaffffdfffffd4ffffc9ffffbeffffb3ffff9dffff92ffff75fffc6bfdf960faf656f7f34bf4f040f1ed36efea2bece720e9e10be3b200ffac00fca400f79b00f49300ef8800ea8300e87900e27200dd6900db05ecf005ebf005eaf005dde005dce005dbe005cdd005ccd004bdc004bcc004bbc004aeb004adb0049ea0049da0049ca0038e90038d90038c90037e80037d80036f70036e70036d70025f60025e60024f50024e50024d50023f40023e40023d40013030012f30012020011f20011e203a67b53a66b53a65b53a64b53a63b53a62b5';
 {
-  const hex = '00000085718f85728f86738d87758b87768b887789897987897a878a7b858b7d848b7e848c7f828d81808d82808e837e8f847c8f857c90877b918879918979928b77938d759691539894579b975b9d9a60a09d64a3a068a5a36da8a671aaa976adac7ab0af7eb2b283b7b88cbabb90bdbe94bfc199c2c49dc4c7a2c7caa6cacdaaccd0afd2d4b4cfd2b4c9ccb4c6c9b4c3c7b4c0c4b4bdc1b4b9beb4b6bbb4b3b9b4b0b6b4adb3b4aab0b4a4abb4a0a8b49da5b49aa2b497a0b4949db4919ab4949bb59098b48c95b38892b2808cb07c89af7886ae7483ac7080ab6c7daa6779a96376a85f73a75b70a6576da44f67a24b64a14761a0435e9f415b9e4361a24568a6486faa4a76ae4d7db24f84b6518bbb5699c3599fc75ba6cb5eadcf60b4d462bbd865c2dc67c9e06ad0e46fd6e868d6d759d6b352d6a24bd69043d67e3cd66d35d65b11d51811d11710cd1710c81610c4160fbc150fb7140eb3140eaf130eab130da6120da2120d9e110c99110c95100c91100b880f0b840e0a800e0a7c0d0a770d09730c096f0c096b0b08660b08620a095e09327308467d085b88076f9207849d0698a806adb205c1bd05d6c704ead204ffe200ffd800ffd300ffce00ffc900ffc400ffc000ffbb00ffb600ffb100ffac00ffa700ffa200ff9900ff9400ff8f00ff8a00ff8500ff8000ff0000f80000f10000ea0000e30000d50000cd0000c60000bf0000b80000b10000aa0000a300009b00009400008d00007f0000780000710000fffffffff5ffffeaffffdfffffd4ffffc9ffffbeffffb3ffff9dffff92ffff75fffc6bfdf960faf656f7f34bf4f040f1ed36efea2bece720e9e10be3b200ffac00fca400f79b00f49300ef8800ea8300e87900e27200dd6900db05ecf005ebf005eaf005dde005dce005dbe005cdd005ccd004bdc004bcc004bbc004aeb004adb0049ea0049da0049ca0038e90038d90038c90037e80037d80036f70036e70036d70025f60025e60024f50024e50024d50023f40023e40023d40013030012f30012020011f20011e203a67b53a66b53a65b53a64b53a63b53a62b5';
+  const hex = N0Q_HEX;
   for (let i = 1; i < hex.length / 6; i++) { const k = parseInt(hex.slice(i * 6, i * 6 + 6), 16); if (!PAL_F.has(k)) PAL_F.set(k, -32 + (i - 1) / 2); }
 }
 /** Radar strength (dBZ) of one pixel of a forecast picture; nothing (-99) for a colour that is not in its table. */
@@ -276,9 +289,12 @@ export const dbzOfCaRain = steps(CA_COLOURS, [0.1, 1, 2, 4, 8, 12, 16, 24, 32, 5
 export const dbzOfCaSnow = steps(CA_COLOURS, [0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 7.5, 10, 20], dbzOfSnow);
 // its HRDPS weather model's precipitation rate, style PRECIPPRTMMH (mm of water an hour)
 export const dbzOfCaModel = steps(['00007f', '0000e8', '007efe', '19fde5', '99fe65', 'fee500', 'fe6500', 'e70000', '7f0000'], [0.01, 0.05, 0.1, 0.5, 1, 5, 10, 20, 50], dbzOfRain, 30);
+// The Swiss and Austrian mountains' own pictures (#561, src/radar_alps.js) are read first: a pure red of 5 to 127 is their
+// dBZ. The German radar's and ICON-EU's colours have no such pixel (their pure reds are 160 and 254).
+const alpsFirst = (read) => (r, g, b) => (g === 0 && b === 0 && r >= 5 && r <= 127 ? r : read(r, g, b));
 // the German weather service's radar composite (RV: mm/h, its default style) and its ICON-EU model's hourly precipitation (LAWA scale, mm in the hour)
-export const dbzOfDe = steps(['33ffff', '1acc9a', '019934', '4db31b', '99cc01', 'cce601', 'ffff01', 'ffc401', 'ff8901', 'ff4501', 'fe0000', 'e5004c', 'cc0098', '6600cb', '0000fe'], [0.1, 0.2, 0.4, 1, 2, 3, 5, 7.5, 10, 15, 30, 45, 75, 100, 150], dbzOfRain);
-export const dbzOfEuModel = steps(['c0c0c0', 'fefec0', 'fefe5b', 'cff200', 'a0d625', '36c969', '00d7d7', '00a6dd', '0000fe', '9730c2', 'd926c7', 'fe0000', 'a00000', '606060'], [0.1, 2, 5, 10, 15, 20, 25, 30, 40, 60, 80, 100, 130, 160], dbzOfRain);
+export const dbzOfDe = alpsFirst(steps(['33ffff', '1acc9a', '019934', '4db31b', '99cc01', 'cce601', 'ffff01', 'ffc401', 'ff8901', 'ff4501', 'fe0000', 'e5004c', 'cc0098', '6600cb', '0000fe'], [0.1, 0.2, 0.4, 1, 2, 3, 5, 7.5, 10, 15, 30, 45, 75, 100, 150], dbzOfRain));
+export const dbzOfEuModel = alpsFirst(steps(['c0c0c0', 'fefec0', 'fefe5b', 'cff200', 'a0d625', '36c969', '00d7d7', '00a6dd', '0000fe', '9730c2', 'd926c7', 'fe0000', 'a00000', '606060'], [0.1, 2, 5, 10, 15, 20, 25, 30, 40, 60, 80, 100, 130, 160], dbzOfRain));
 // the Japan Meteorological Agency's radar and rain forecast tiles (mm/h)
 export const dbzOfJp = steps(['f2f2ff', 'a0d2ff', '218cff', '0041ff', 'faf500', 'ff9900', 'ff2800', 'b40068'], [0.3, 1, 5, 10, 20, 30, 50, 80], dbzOfRain);
 
@@ -328,4 +344,24 @@ export function liveTimes(all, gapMin = 20) {
 export function onThirdHour(time, tz, every = 3) {
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(time)).map((p) => [p.type, +p.value]));
   return parts.minute === 0 && parts.hour % every === 0;
+}
+
+export const TICK_GAP = 9;   // % of the slider: centred labels this close touch ("12 PM" is about 32 px of a 340 px card)
+/**
+ * The slider's labels that fit: [{ pos (0..100), label, now }] in slider order. "Now" always stays; an hour label
+ * closer than `gap` to "Now" or to the label kept before it is left out (hourly model frames right after "Now", as at
+ * Zermatt, put "12 PM" on top of it).
+ */
+export function fitTicks(ticks, gap = TICK_GAP) {
+  const nowPos = ticks.find((k) => k.now)?.pos;
+  const out = [];
+  for (const k of ticks) {
+    if (!k.now) {
+      if (nowPos != null && Math.abs(k.pos - nowPos) < gap) continue;
+      const prev = out.findLast((o) => !o.now);
+      if (prev && k.pos - prev.pos < gap) continue;
+    }
+    out.push(k);
+  }
+  return out;
 }

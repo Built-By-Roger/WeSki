@@ -1,0 +1,41 @@
+{
+ "id": "shiga-kogen-okushiga-kogen",
+ "name": "奥志賀高原スキー場, Shiga Kogen Okushiga Kogen",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937384804",
+ "include_ways": [
+  92190497,
+  92190498,
+  92190502,
+  92190503,
+  92190504,
+  309503825
+ ],
+ "osm_bbox": [
+  138.5068,
+  36.758,
+  138.5388,
+  36.7837
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "302846b0be3ec72b7c818f64720065e8adb00ef6",
+  "cc": "JP",
+  "runs": 28,
+  "lifts": 6,
+  "rated": 0.714,
+  "skimap": "1658",
+  "web": "https://www.shigakogen.gr.jp/"
+ },
+ "area_name": "奥志賀高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

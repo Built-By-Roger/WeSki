@@ -1,0 +1,41 @@
+{
+ "id": "sonntag-stein",
+ "name": "Sonntag Stein",
+ "region": "Vorarlberg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/539419290",
+ "include_ways": [
+  41727693,
+  41727697,
+  206377522
+ ],
+ "osm_bbox": [
+  9.8994,
+  47.2181,
+  9.9457,
+  47.243
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "8daf0e5018eb6f5f7ec12d7840b755df72d69b7b",
+  "cc": "AT",
+  "runs": 21,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "2729",
+  "web": "https://www.seilbahnen-sonntag.at/"
+ },
+ "area_name": "Sonntag Stein",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "two_way_lifts": [
+  "Pendelbahn Sonntag-Stein"
+ ]
+}

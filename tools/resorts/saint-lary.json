@@ -1,0 +1,67 @@
+{
+ "id": "saint-lary",
+ "name": "Saint-Lary",
+ "region": "Hautes-Pyrénées, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/2926613",
+ "include_ways": [
+  49600322,
+  49600323,
+  49600324,
+  49600325,
+  49728248,
+  49728252,
+  49728253,
+  49836178,
+  51030743,
+  51030744,
+  51030745,
+  51030747,
+  51030758,
+  51107636,
+  51107999,
+  96286387,
+  260374528,
+  325807577,
+  325807578,
+  1029057249,
+  1037770851,
+  1037770852,
+  1080517730,
+  1080517734,
+  1138090599,
+  1138090600,
+  1236270955
+ ],
+ "osm_bbox": [
+  0.2035,
+  42.8084,
+  0.3237,
+  42.8533
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "1a132aee8f40c3ea1e676d4c270d212e1f991dc4",
+  "cc": "FR",
+  "runs": 120,
+  "lifts": 27,
+  "rated": 0.942,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Pic Lumière"
+ ],
+ "isolated_notes": {
+  "Pic Lumière": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Pic Lumière"
+}

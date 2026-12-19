@@ -1,0 +1,42 @@
+{
+ "id": "camp-fortune",
+ "name": "Camp Fortune",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/387976209",
+ "include_ways": [
+  51127077,
+  51127078,
+  51143229,
+  51148534,
+  51148539,
+  51207741,
+  1366065713
+ ],
+ "osm_bbox": [
+  -75.8649,
+  45.5007,
+  -75.8307,
+  45.521
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "99d183d639efdd0bbec46e0d9acf125ad46d6bdb",
+  "cc": "CA",
+  "runs": 28,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "109",
+  "web": "https://campfortune.com/"
+ },
+ "area_name": "Camp Fortune",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

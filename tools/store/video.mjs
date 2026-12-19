@@ -73,7 +73,7 @@ async function phone(scene, url, { store = {}, time = null } = {}) {
     timezoneId: 'America/New_York', locale: 'en-US', permissions: ['geolocation'], geolocation: { latitude: 44.53, longitude: -72.78 } });
   await context.addInitScript(([v, me, extra, ins]) => {
     const put = (k, x) => localStorage.setItem('weski:' + k, JSON.stringify(x));
-    put('installSeen', true); put('consent', { v, at: Date.now() }); put('trackNoteOff', true); put('profile', me); put('maxDiff', 1);
+    put('installSeen', true); put('ageGate', 'ok'); put('consent', { v, at: Date.now() }); put('trackNoteOff', true); put('profile', me); put('maxDiff', 1);
     for (const k of Object.keys(extra)) put(k, extra[k]);
     window.Capacitor = { isNativePlatform: () => true };
     document.addEventListener('DOMContentLoaded', () => {
@@ -194,6 +194,8 @@ const SCENE_RUN = {
     await where(c, route('trail', 'Lower West Run', { from: 150, speed: 0 }).pos(0));
     await c.page.waitForSelector('[data-act="pick-resort"][data-id="stowe"]', { timeout: 60000 });
     await c.page.waitForTimeout(12000);
+    // "Near me" on, as in the pictures (owner, 2026-12-13): A to Z the list starts with names like "3-5 Pigadia"
+    await c.page.click('[data-act="near-me"]'); await c.page.waitForTimeout(4000);
     let gps = false;
     await record(c, {}, {}, async (f) => {
       // a moment on the start screen, Stowe; the globe turns to it, then Ski Here
@@ -229,7 +231,8 @@ const SCENE_RUN = {
   async crew() {
     const c = await phone('crew', '/?skip=stowe'); await mapReady(c.page);
     const plan = {
-      you: route('trail', 'Lower West Run', { from: 200, speed: 6 }),
+      // you cruise slowly (under the motion lock's 3 m/s, src/motionlock.js), so the screen stays as the app shows it
+      you: route('trail', 'Lower West Run', { from: 200, speed: 2.5 }),
       maya: route('trail', 'Lower Smugglers', { from: 270, speed: 7 }),
       sam: route('lift', 'Sunny Spruce Quad', { from: 410, speed: 2.4 }),
       jo: route('lift', 'Sunny Spruce Quad', { from: 410, speed: 2.4, offset: [1, 0] }),
@@ -237,7 +240,10 @@ const SCENE_RUN = {
     await gpsOn(c, plan.you.pos(-WARM));
     const fr = await crew(c, ['maya', 'sam', 'jo']);
     await play(c, fr, plan, WARM);
-    const a = [2990, 3590, 880, 160, 19], b = [2995, 3615, 740, 138, 16];
+    // aimed at the middle of the crew halfway through the scene (not fixed map metres, which move when the map is rebuilt)
+    const half = (SCENES.crew.frames + EXTRA) / FPS / 2, ps = [plan.you, plan.maya, plan.sam].map((q) => q.pos(half));
+    const cx = ps.reduce((n, p) => n + p.x, 0) / ps.length, cy = ps.reduce((n, p) => n + p.y, 0) / ps.length;
+    const a = [cx, cy - 25, 880, 160, 19], b = [cx + 5, cy, 740, 138, 16];
     await view(c.page, camAt(a));
     await record(c, fr, plan, async (f) => view(c.page, camAt(mix(a, b, ease(f / (SCENES.crew.frames + EXTRA))))));
     await done(c, fr);
@@ -251,7 +257,8 @@ const SCENE_RUN = {
     const res = new Router(resort).route({ x: start.x, y: start.y }, { x: mayaAt.x, y: mayaAt.y }, { maxDiff: 1 });
     const way = []; for (let k = 0; k < res.pts.length; k += 2) way.push([res.pts[k], res.pts[k + 1]]);
     // you stand at the top while asking, then ski off at real speed (building to about 12 m/s); the scene ends on the way
-    const go = 76, dist = (t) => { const T = Math.max(0, t - go / FPS); return T < 2 ? 3 * T * T : 12 + 12 * (T - 2); };
+    // pushing off late enough that the scene ends before 3 s at 3 m/s or faster, when the app's motion lock would start
+    const go = 110, dist = (t) => { const T = Math.max(0, t - go / FPS); return T < 2 ? 3 * T * T : 12 + 12 * (T - 2); };
     const youAt = (t) => alongLine(way, dist(t));
     const plan = {
       you: { kind: 'trail', speed: 0, pos: youAt, facing: true },
@@ -290,7 +297,8 @@ const SCENE_RUN = {
     const res = new Router(resort).route({ x: top.x, y: top.y }, { x: base.x, y: base.y }, { maxDiff: 1 });
     const way = []; for (let k = 0; k < res.pts.length; k += 2) way.push([res.pts[k], res.pts[k + 1]]);
     // real speed: standing for a moment, pushing off and building to about 27 mph (12 m/s) over two seconds
-    const youAt = (t) => { const T = Math.max(0, t - 0.4); return alongLine(way, 60 + (T < 2 ? 3 * T * T : 12 + 12 * (T - 2))); };
+    // (the push-off comes late enough that the scene ends before the motion lock's 3 s at 3 m/s, src/motionlock.js)
+    const GO = 1.75, youAt = (t) => { const T = Math.max(0, t - GO); return alongLine(way, 60 + (T < 2 ? 3 * T * T : 12 + 12 * (T - 2))); };
     await tapFixes(c.page);
     await gpsOn(c, morning[0]);
     await c.page.click('#tabs [data-tab="track"]'); await c.page.waitForTimeout(800);
@@ -301,7 +309,7 @@ const SCENE_RUN = {
     await c.page.waitForTimeout(1500);
     const plan = { you: { kind: 'trail', speed: 12, pos: youAt, facing: true } };
     // the camera follows from behind: its direction looks along the next 40 m of the run (not the skier's every turn)
-    const camOf = (f) => { const p = youAt(f / FPS), d = alongLine(way, 60 + 12 * Math.max(0, f / FPS - 0.4) + 40), h = (Math.atan2(d.x - p.x, d.y - p.y) * 180) / Math.PI;
+    const camOf = (f) => { const p = youAt(f / FPS), d = alongLine(way, 60 + 12 * Math.max(0, f / FPS - GO) + 40), h = (Math.atan2(d.x - p.x, d.y - p.y) * 180) / Math.PI;
       return [p.x, p.y, 430, h + 180 + 12, 30]; };
     const cams = []; for (let f = 0; f < SCENES.stats.frames + EXTRA; f++) cams.push(camOf(f));
     for (let i = 1; i < cams.length; i++) cams[i][3] = cams[i - 1][3] + ((((cams[i][3] - cams[i - 1][3]) % 360) + 540) % 360) - 180;   // no jumps at ±180°

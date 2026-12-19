@@ -1,0 +1,24 @@
+{
+ "id": "schlick-2000",
+ "reachable": [
+  96,
+  96
+ ],
+ "auto_joins": 1,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "the resort's outline relation/5974835 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [11.2881, 47.1348, 11.3475, 47.1623] to [11.2762, 47.1301, 11.3546, 47.1677]"
+ ],
+ "seconds": 66,
+ "failed": null,
+ "built": "2026-12-13"
+}

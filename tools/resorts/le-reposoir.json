@@ -1,0 +1,39 @@
+{
+ "id": "le-reposoir",
+ "name": "Le Reposoir",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/1227322457",
+ "include_ways": [
+  243288001,
+  1032051484,
+  1032051485
+ ],
+ "osm_bbox": [
+  6.5269,
+  46.0041,
+  6.5412,
+  46.0128
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "90b1df4a3b468cc6c646570ec3bc49b64425349e",
+  "cc": "FR",
+  "runs": 11,
+  "lifts": 3,
+  "rated": 0.636,
+  "skimap": "5140",
+  "web": "https://www.lereposoir.fr/"
+ },
+ "area_name": "Le Reposoir",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "15% of the run length has no rating in OpenStreetMap"
+}

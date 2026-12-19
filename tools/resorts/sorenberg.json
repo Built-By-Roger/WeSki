@@ -1,0 +1,61 @@
+{
+ "id": "sorenberg",
+ "name": "Sörenberg",
+ "region": "Obwalden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/5637888",
+ "include_ways": [
+  46736925,
+  48554861,
+  48554862,
+  48554864,
+  48554865,
+  48768735,
+  48923363,
+  49023742,
+  49023743,
+  49023748,
+  80185902,
+  263229297,
+  263229299,
+  263229303,
+  784508730,
+  1051411901,
+  1312841694
+ ],
+ "osm_bbox": [
+  7.9966,
+  46.7801,
+  8.0828,
+  46.8372
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "6fc2b7bd9404c7cf68e49ca9fd83600e3de149d4",
+  "cc": "CH",
+  "runs": 48,
+  "lifts": 17,
+  "rated": 1.0,
+  "skimap": "1007",
+  "web": "https://www.soerenberg.ch"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [],
+ "isolated_notes": {},
+ "links": [
+  [
+   "Luftseilbahn Sörenberg-Brienzer Rothorn (top)",
+   "Eisee - Brienzer Rothorn (top)"
+  ]
+ ],
+ "links_notes": {
+  "Luftseilbahn Sörenberg-Brienzer Rothorn (top) -> Eisee - Brienzer Rothorn (top)": "the cable car's top station on the Brienzer Rothorn ridge is about 350 m along the ridge from the top of the Eisee chair; skiers walk between them (2284 m and 2258 m)"
+ }
+}

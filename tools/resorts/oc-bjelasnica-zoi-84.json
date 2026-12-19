@@ -1,0 +1,42 @@
+{
+ "id": "oc-bjelasnica-zoi-84",
+ "name": "OC Bjelašnica ZOI '84",
+ "region": "Sarajevo, BA",
+ "tz": "Europe/Sarajevo",
+ "auto": true,
+ "area_osm": "relation/3908636",
+ "include_ways": [
+  294195293,
+  294195294,
+  294195300,
+  294195305,
+  402474043,
+  571670952,
+  1107071878,
+  1107073422,
+  1137616958
+ ],
+ "osm_bbox": [
+  18.2522,
+  43.7018,
+  18.2885,
+  43.7185
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "a485de04d1b518ac50b60887ac630a742927ed06",
+  "cc": "BA",
+  "runs": 29,
+  "lifts": 9,
+  "rated": 0.897,
+  "skimap": "1814",
+  "web": "https://ocbjelasnica.com/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

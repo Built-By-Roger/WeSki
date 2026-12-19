@@ -1,5 +1,6 @@
 import { COMPONENTS, UPPER_HOLD_CAP, groomSurface, initialSurface, normalizeHour, scoreSite, stepSurface } from './components.js';
 import { hourFactor } from './explain.js';
+import { surfaceShift } from './snowpack.js';
 
 export const MIN_VERTICAL_M = 100;
 
@@ -27,8 +28,11 @@ export function replayHistory(block, firstTime) {
   const usable = [];
   h.time.forEach((time, i) => {
     if (firstTime && time >= firstTime) return;
-    const x = normalizeHour(rawAt(h, i));
-    if (x) usable.push({ time, x, observed: !!h.observed?.[i] });
+    const observed = !!h.observed?.[i];
+    const raw = rawAt(h, i);
+    // a measured hour from a station with no wind sensor still steps the surface, with no wind effect (1.10.0)
+    const x = normalizeHour(observed && raw.wind == null ? { ...raw, wind: 0, gust: raw.gust ?? 0 } : raw);
+    if (x) usable.push({ time, x, observed });
   });
   for (const { time, x, observed } of usable.slice(-HISTORY_HOURS)) {
     past.state = stepSurface(past.state ?? initialSurface(x), x, hourOf(time));
@@ -38,19 +42,35 @@ export function replayHistory(block, firstTime) {
   return past;
 }
 
-export function siteSeries(block, site, groomedAt = new Set(), past = null) {
+/** A history block's hours by label occurrence (`time#n`), for standing in for the hours a source leaves unknown. */
+function historyByKey(block) {
+  const h = block?.hourly;
+  if (!h?.time) return new Map();
+  return new Map(occurrenceKeys(h.time).map((key, i) => [key, i]));
+}
+
+/**
+ * The hours of a site, stepped through the snow surface and scored. Hours the source leaves unknown before its first known
+ * hour (MET Norway starts at the current hour) take the history's row for the same label, when there is a valid one
+ * (1.9.0): a forecast recorded while the hour was ahead, or a measurement, never an invented value.
+ */
+export function siteSeries(block, site, groomedAt = new Set(), past = null, history = null, packs = new Map()) {
   const h = block?.hourly;
   const bySlot = new Map();
   if (!h?.time) return bySlot;
   const keys = occurrenceKeys(h.time);
+  const firstKnown = h.time.findIndex((_, i) => normalizeHour(rawAt(h, i)));
+  const recorded = firstKnown > 0 ? historyByKey(history) : new Map();
   let state = past?.state ?? null;
   h.time.forEach((time, i) => {
-    const x = normalizeHour(rawAt(h, i));
+    let x = normalizeHour(rawAt(h, i));
+    if (!x && i < firstKnown && recorded.has(keys[i])) x = normalizeHour(rawAt(history.hourly, recorded.get(keys[i])));
     if (!x) return;
     state = state ?? initialSurface(x);
     if (groomedAt.has(time)) state = groomSurface(state);
     state = stepSurface(state, x, hourOf(time));
-    const scored = scoreSite(x, state);
+    const day = packs.get(time.slice(0, 10));
+    const scored = scoreSite(x, state, day ? { day, shift: surfaceShift(day, state) } : null);
     scored.detail.site = site;
     bySlot.set(keys[i], scored);
   });
@@ -81,14 +101,14 @@ export function chooseSites(resort, weather, upper, base) {
 
 const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
-export function scoreHours(resort, weather, groomedAt = new Set(), history = null) {
+export function scoreHours(resort, weather, groomedAt = new Set(), history = null, packs = new Map()) {
   const block = weather.summit?.hourly?.time ? weather.summit : weather.base;
   if (!block?.hourly?.time) return { rows: [], sites: { mode: 'both', reason: null }, history: { hours: 0, observed: 0 } };
   const times = block.hourly.time;
   const keys = occurrenceKeys(times);
   const past = { summit: replayHistory(history?.summit, times[0]), base: replayHistory(history?.base, times[0]) };
-  const upper = siteSeries(weather.summit, 'upper', groomedAt, past.summit);
-  const base = siteSeries(weather.base, 'base', groomedAt, past.base);
+  const upper = siteSeries(weather.summit, 'upper', groomedAt, past.summit, history?.summit, packs);
+  const base = siteSeries(weather.base, 'base', groomedAt, past.base, history?.base, packs);
   const sites = chooseSites(resort, weather, upper, base);
   const used = sites.mode === 'single' ? [sites.use === 'base' ? 'base' : 'summit'] : [['summit', upper], ['base', base]].filter(([, s]) => s.size).map(([k]) => k);
   const covered = { hours: used.length ? Math.min(...used.map((k) => past[k].hours)) : 0, observed: Math.max(0, ...used.map((k) => past[k].observed)) };

@@ -95,8 +95,9 @@ export async function loadForecast(resort, force = false, loader = loadWeather, 
   const quick = saved ? Promise.race([statusP, wait(STATUS_GRACE_MS).then(() => saved.status)]) : statusP;
   const [w, status] = await Promise.all([loader(place, force, { allowStale: true }), quick]);
   const serverStale = !!w.stale && !w.error;
-  const weather = { summit: w.summit, base: w.base, ageHours: w.ageHours ?? null, stale: serverStale, resolutionKm: w.resolutionKm ?? null, gridElevation: w.gridElevation, alerts: w.alerts ?? [], ...(w.ensemble ? { ensemble: w.ensemble } : {}) };
+  const weather = { summit: w.summit, base: w.base, ageHours: w.ageHours ?? null, stale: serverStale, resolutionKm: w.resolutionKm ?? null, gridElevation: w.gridElevation, alerts: w.alerts ?? [], ...(w.ensemble ? { ensemble: w.ensemble } : {}), ...(w.snowpack ? { snowpack: w.snowpack } : {}), ...(w.modelSnow ? { modelSnow: w.modelSnow } : {}) };
   const history = peekHistory(place, now)?.data ?? undefined;
+  if (w.models?.length) weather.models = w.models; // second forecast models (issue #555): confidence only
   return { resort: place, at: w.at, source: w.source, fillSource: w.fillSource ?? null, stale: !!w.stale, serverStale, weather, status, history, scored: scoreResort(place, weather, { now, at: w.at, status, history }) };
 }
 
@@ -107,7 +108,9 @@ export function columnDates(forecasts, count = 9) {
   return [...dates].sort().slice(0, count);
 }
 
-const BANDS = [[85, 5, 'Epic'], [70, 4, 'Great'], [55, 3, 'Good'], [40, 2, 'Fair'], [0, 1, 'Poor']];
+// The words for a score (issue #547, owner 2026-12-16): Epic 90+, Great 80-89, Good 65-79, Fair 50-64, Poor under 50.
+// The shown (rounded) score decides, so 89.5 is Epic. Only Epic gets the green outline.
+export const BANDS = [[90, 5, 'Epic'], [80, 4, 'Great'], [65, 3, 'Good'], [50, 2, 'Fair'], [0, 1, 'Poor']];
 
 export function bandOf(score) {
   const shown = roundHalfUp(score);

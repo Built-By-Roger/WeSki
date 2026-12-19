@@ -1,0 +1,62 @@
+{
+ "id": "levin-hiihtokeskus-levi",
+ "name": "Levin hiihtokeskus, Levi",
+ "region": "Lapland, Finland",
+ "tz": "Europe/Helsinki",
+ "auto": true,
+ "area_osm": "way/1107815765",
+ "include_ways": [
+  23480526,
+  23480527,
+  23480529,
+  23480531,
+  23480532,
+  23480533,
+  23480534,
+  23480535,
+  23480536,
+  23480537,
+  23480539,
+  23483657,
+  23490329,
+  50918631,
+  103325511,
+  378960321,
+  385994180,
+  462345846,
+  779425284,
+  854361953,
+  854933525,
+  854933529,
+  1101784316,
+  1378406779,
+  1378406780,
+  1378406781,
+  1574240098
+ ],
+ "osm_bbox": [
+  24.8001,
+  67.7635,
+  24.9117,
+  67.8074
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "6ff3d800655f463f2ea8d24980630b01000c8c49",
+  "cc": "FI",
+  "runs": 145,
+  "lifts": 27,
+  "rated": 1.0,
+  "skimap": null,
+  "web": "https://www.levi.fi/"
+ },
+ "area_name": "Levin hiihtokeskus",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

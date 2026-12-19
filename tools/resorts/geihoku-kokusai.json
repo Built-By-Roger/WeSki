@@ -1,0 +1,41 @@
+{
+ "id": "geihoku-kokusai",
+ "name": "芸北国際スキー場, Geihoku Kokusai",
+ "region": "Hiroshima Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201621425",
+ "include_ways": [
+  278011064,
+  278011065,
+  278011067,
+  278011070,
+  278011071,
+  278011073
+ ],
+ "osm_bbox": [
+  132.21,
+  34.7005,
+  132.2413,
+  34.7159
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "03e8edd3f2d0fd594a85fa9aef7188ca61f8f7e1",
+  "cc": "JP",
+  "runs": 15,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1777",
+  "web": "https://geihokukokusai.jp/"
+ },
+ "area_name": "芸北国際スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

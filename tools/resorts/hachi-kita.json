@@ -1,0 +1,51 @@
+{
+ "id": "hachi-kita",
+ "name": "ハチ北高原スキー場, Hachi Kita",
+ "region": "Hyogo Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/449158039",
+ "include_ways": [
+  449142587,
+  449142596,
+  449142599,
+  449142602,
+  449142605,
+  449142608,
+  449142611,
+  449142613,
+  449142615
+ ],
+ "osm_bbox": [
+  134.5305,
+  35.3924,
+  134.5638,
+  35.4136
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "83b57c5a3dd0b8106ee823e96dc5645378580d2d",
+  "cc": "JP",
+  "runs": 14,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "1734",
+  "web": "https://www.hachi-hachikita.co.jp/"
+ },
+ "area_name": "ハチ北高原スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "旅館街シングルリフト"
+ ],
+ "isolated_notes": {
+  "旅館街シングルリフト": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "1 runs climb more than 12 m"
+}

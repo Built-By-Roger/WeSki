@@ -1,0 +1,39 @@
+{
+ "id": "mijoux-la-faucille",
+ "name": "Mijoux - La Faucille",
+ "region": "Ain, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/8075214",
+ "include_ways": [
+  30730622,
+  30731278,
+  111358417,
+  111358418,
+  266634912,
+  1020111670
+ ],
+ "osm_bbox": [
+  5.99,
+  46.3531,
+  6.0212,
+  46.3697
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "870ba2799629a9b757d90966aa64908a3ce22f70",
+  "cc": "FR",
+  "runs": 53,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

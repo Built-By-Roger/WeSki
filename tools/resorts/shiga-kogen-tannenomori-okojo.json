@@ -1,0 +1,37 @@
+{
+ "id": "shiga-kogen-tannenomori-okojo",
+ "name": "志賀高原 タンネの森 オコジョスキー場, Shiga Kogen Tannenomori Okojo",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937384809",
+ "include_ways": [
+  92190496
+ ],
+ "osm_bbox": [
+  138.5081,
+  36.7278,
+  138.5225,
+  36.7383
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "8e31aee75b110393623f8eadd647738177f144fe",
+  "cc": "JP",
+  "runs": 5,
+  "lifts": 1,
+  "rated": 1.0,
+  "skimap": "1656",
+  "web": "https://www.shigakogen.gr.jp/"
+ },
+ "area_name": "志賀高原 タンネの森 オコジョスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

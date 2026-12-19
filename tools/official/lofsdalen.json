@@ -1,0 +1,31 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Bergshanget": 3,
+  "Bergssvängen": 2,
+  "Björnrännet": 2,
+  "Familjebacken": 1,
+  "Genvägen": 2,
+  "Granen": 1,
+  "Hemvägen": 1,
+  "Loffe": 1,
+  "Lången": 0,
+  "Melis": 1,
+  "Puckelpisten": 3,
+  "Rännan": 3,
+  "Sadelsvängen": 2,
+  "Skicross": 1,
+  "Snutten": 0,
+  "Snölandet": 0,
+  "Stora Stugsvängen": 0,
+  "Toppen": 3,
+  "Toppvägen": 2,
+  "Torgetleden": 2,
+  "Tvären": 2,
+  "Tvärvägen": 1,
+  "Västbranten": 2,
+  "Äventyret": 1
+ },
+ "scheme": "colour"
+}

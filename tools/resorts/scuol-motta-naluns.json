@@ -1,0 +1,52 @@
+{
+ "id": "scuol-motta-naluns",
+ "name": "Scuol Motta Naluns",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/3498298",
+ "include_ways": [
+  19749948,
+  19749949,
+  19749950,
+  20107978,
+  20108021,
+  48557521,
+  48557525,
+  50006027,
+  52829691,
+  96181551,
+  96181556,
+  396752194,
+  1024353591
+ ],
+ "osm_bbox": [
+  10.2299,
+  46.7878,
+  10.3489,
+  46.8515
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "c9f7bd1feef91e49dbdae4831ed347243b5dfa33",
+  "cc": "CH",
+  "runs": 56,
+  "lifts": 13,
+  "rated": 1.0,
+  "skimap": "1016",
+  "web": "https://www.bergbahnen-scuol.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Tapet magic Sent"
+ ],
+ "isolated_notes": {
+  "Tapet magic Sent": "rule: not joined to the rest of the lifts on the map"
+ }
+}

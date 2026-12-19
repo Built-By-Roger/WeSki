@@ -1,0 +1,37 @@
+{
+ "source": "Idre Himmelfjäll's own piste list (idrehimmelfjall.se/liftar-backar-pistkarta), 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Backrået": 0,
+  "Bergstoppvätten": 0,
+  "Bergvättebacken": 1,
+  "Bäckrakan": 0,
+  "Carlbacken": 1,
+  "Derningssaga": 0,
+  "Fjällfallet": 3,
+  "Fjällfaran": 1,
+  "Fjällglimten": 0,
+  "Fjälljätten": 0,
+  "Frida Race Arena": 3,
+  "Fridabranten": 2,
+  "Himmelsbacken": 0,
+  "Horisonten": 1,
+  "Långstigen": 1,
+  "Långstigen nedre": 0,
+  "Långstigen övre": 0,
+  "Mossas skogsslinga": 1,
+  "Odingen": 2,
+  "Rundturen": 0,
+  "Skogsgläntan": 0,
+  "Skogsälvans slinga": 1,
+  "Snöflingan": 0,
+  "Solbranten": 2,
+  "Torsfallet": 2,
+  "Trolltrillet": 0,
+  "Vägvisarn": 0
+ },
+ "scheme": "colour",
+ "not_runs": {
+  "Flingas barnland": "children's area, no rating"
+ }
+}

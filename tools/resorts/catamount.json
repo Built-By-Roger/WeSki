@@ -21,6 +21,19 @@
   "Ridge Run Extension": "Ridge Run Ext",
   "Race Slope": "Toni Matt"
  },
+ "split_ways": {
+  "185246929": [
+   [-73.4814159, 42.1649204],
+   "",
+   "On Stage"
+  ],
+  "185246917": [
+   [-73.4844809, 42.1653402],
+   "",
+   "Chute"
+  ]
+ },
+ "split_note": "Hand check against the 2025-26 trail map (skimap.org 45695) and NAIP photos, 2026-12-18: Catapult ends where Catamount starts, beside the top of the Catamount Quad; the strip below it, east of the Ridge Quad, is the top of On Stage (OpenStreetMap ran Catapult down to the Chute). Upper Alley Cat ends where Upper Sidewinder joins it; the traverse from there east is the top of Chute.",
  "extra_trails": [
   {
    "name": "Spencer's Way",

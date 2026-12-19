@@ -1,0 +1,35 @@
+{
+ "id": "ferguson-ridge",
+ "name": "Ferguson Ridge",
+ "region": "Oregon, USA",
+ "tz": "America/Los_Angeles",
+ "auto": true,
+ "area_osm": "way/871519195",
+ "include_ways": [
+  202475911,
+  257531100
+ ],
+ "osm_bbox": [
+  -117.1255,
+  45.272,
+  -117.1021,
+  45.2853
+ ],
+ "openskimap": {
+  "id": "d5a9fbafd533c7397530ca9951dedad7fee33d46",
+  "cc": "US",
+  "runs": 17,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "265",
+  "web": "https://www.skifergi.com/"
+ },
+ "area_name": "Ferguson Ridge Ski Area",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "hold": "1 runs climb more than 12 m"
+}

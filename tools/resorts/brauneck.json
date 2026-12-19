@@ -1,0 +1,54 @@
+{
+ "id": "brauneck",
+ "name": "Brauneck",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "way/1282431162",
+ "include_ways": [
+  10900185,
+  29359103,
+  29389484,
+  29909723,
+  29909725,
+  31310797,
+  32438772,
+  32523904,
+  32523905,
+  47823255,
+  101553606,
+  128651505,
+  203626859,
+  203626860,
+  203626865,
+  315291109,
+  740955172,
+  778340734
+ ],
+ "osm_bbox": [
+  11.4967,
+  47.6513,
+  11.5703,
+  47.6806
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "2a7a0bf0fc7192137a2b2ffabd5f73a63618006c",
+  "cc": "DE",
+  "runs": 57,
+  "lifts": 18,
+  "rated": 1.0,
+  "skimap": "19102",
+  "web": "https://www.brauneck-bergbahn.de/"
+ },
+ "area_name": "Brauneck",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "26 runs drawn twice"
+}

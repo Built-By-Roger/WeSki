@@ -1,0 +1,38 @@
+{
+ "id": "yamaboku-wild-snow-park",
+ "name": "ヤマボクワイルドスノーパーク, YAMABOKU Wild Snow Park",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1202443815",
+ "include_ways": [
+  456260712,
+  456260713,
+  456260714
+ ],
+ "osm_bbox": [
+  138.4513,
+  36.6631,
+  138.4772,
+  36.6823
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "ae9c008171fec4b40204f6aeded80319f1e52769",
+  "cc": "JP",
+  "runs": 21,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "1683",
+  "web": "https://yamaboku.co.jp/"
+ },
+ "area_name": "ヤマボクワイルドスノーパーク",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

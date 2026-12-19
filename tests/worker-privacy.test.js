@@ -3,11 +3,13 @@
 import { describe, it, expect, vi } from 'vitest';
 import { createRequire } from 'node:module';
 import { publicReport, publicProblem } from '../worker/evidence.js';
+import { graphRequest } from '../src/passrules.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 // worker/static/manifest.js is written by the build (tools/embed.mjs) and is not in git; the Worker only needs it
 // for static files, which these tests do not ask for. The raw id is what the import resolves to when the file is missing.
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
+vi.mock('../worker/static/manifest.js', () => ({ FILES: {} }));   // the same file once a build has written it
 
 const worker = (await import('../worker/index.js')).default;
 const { ResortLog } = await import('../worker/stores.js');
@@ -113,10 +115,12 @@ describe('group directions data: code and member id in headers', () => {
   it('older phones that still put them in the address keep working', async () => {
     expect((await call(env(), '/data/stowe/graph.json?g=ABCDEF&m=member-0001')).status).toBe(200);
   });
-  it('the app sends headers, not the address', async () => {
-    const { readFileSync } = await import('node:fs');
-    const src = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
-    expect(src).toContain("'x-group': S.group.code, 'x-member': myId()");
-    expect(src).not.toMatch(/graph\.json\$\{g\}|\?g=\$\{/);
+  it('the app sends headers, not the address, and only without a pass', async () => {
+    const me = { group: 'ABCDEF', member: 'member-0001' };
+    const { url, headers } = graphRequest('stowe', { pass: false, ...me });
+    expect(url).toBe('/data/stowe/graph.json');
+    expect((await call(env(), url, { headers })).status).toBe(200);
+    expect(graphRequest('stowe', { pass: true, ...me }).headers).toEqual({});
+    expect(graphRequest('stowe', { pass: false, group: undefined, member: 'member-0001' }).headers).toEqual({});
   });
 });

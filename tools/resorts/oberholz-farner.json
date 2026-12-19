@@ -1,0 +1,47 @@
+{
+ "id": "oberholz-farner",
+ "name": "Oberholz - Farner",
+ "region": "Saint Gallen, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9259602",
+ "include_ways": [
+  49579754,
+  49579777,
+  666343990
+ ],
+ "osm_bbox": [
+  8.9386,
+  47.281,
+  8.9595,
+  47.2917
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "6ce6185416b720f27cfb02fbd9cf7eedb92d3419",
+  "cc": "CH",
+  "runs": 10,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "17935",
+  "web": "https://www.skilift-oberholz.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "way_names": {
+  "666343991": "Farnerschuss",
+  "666343992": "Farnerschuss",
+  "666343997": "Waldschneise",
+  "666343998": "Schanzenhang",
+  "666343993": "Waldweg",
+  "666343994": "Trainerhang",
+  "666343995": "Trainerhang",
+  "666343989": "Kinderland",
+  "666343996": "Talabfahrt nach Wald"
+ }
+}

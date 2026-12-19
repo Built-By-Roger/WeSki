@@ -1,0 +1,38 @@
+{
+ "id": "saint-george",
+ "name": "Saint George",
+ "region": "Vaud, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9231583",
+ "include_ways": [
+  327518948,
+  327518949
+ ],
+ "osm_bbox": [
+  6.2464,
+  46.5128,
+  6.2669,
+  46.5255
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "c12308296fd2652bcc77c1e958fa474a49b137a9",
+  "cc": "CH",
+  "runs": 7,
+  "lifts": 2,
+  "rated": 0.857,
+  "skimap": "3711",
+  "web": "https://www.stgeorge.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "way_names": {
+  "664405086": "Lally"
+ }
+}

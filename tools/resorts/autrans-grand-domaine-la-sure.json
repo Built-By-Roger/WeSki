@@ -1,0 +1,42 @@
+{
+ "id": "autrans-grand-domaine-la-sure",
+ "name": "Autrans - Grand domaine la Sure",
+ "region": "Isère, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/331209851",
+ "include_ways": [
+  31053752,
+  31056579,
+  88664789,
+  92217878,
+  331209853,
+  1027049799
+ ],
+ "osm_bbox": [
+  5.5753,
+  45.2144,
+  5.5987,
+  45.242
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "248c5c7186038ee9f23d8d8d34c602a14694a337",
+  "cc": "FR",
+  "runs": 28,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "715",
+  "web": "https://station.autrans-meaudre.fr/"
+ },
+ "area_name": "Autrans - Grand domaine la Sure",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "2 runs no lift reaches; 2 dead-end runs"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "slavske-trostyan",
+ "name": "Slavske - Trostyan",
+ "region": "Lviv, UA",
+ "tz": "Europe/Kyiv",
+ "auto": true,
+ "include_ways": [
+  171229631,
+  187785547,
+  190913986,
+  193280686,
+  194251586,
+  320527556,
+  762115295
+ ],
+ "osm_bbox": [
+  23.3773,
+  48.847,
+  23.4255,
+  48.8763
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "0783af52f1658bffe65f8ed3e83904dce27c73ee",
+  "cc": "UA",
+  "runs": 15,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "2044",
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "2 dead-end runs"
+}

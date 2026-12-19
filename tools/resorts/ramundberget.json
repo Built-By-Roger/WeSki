@@ -1,0 +1,45 @@
+{
+ "id": "ramundberget",
+ "name": "Ramundberget",
+ "region": "Jamtland, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "way/1210007674",
+ "include_ways": [
+  49158561,
+  49158921,
+  49159075,
+  49159162,
+  149013002,
+  260520855,
+  261152498,
+  261152516,
+  1017797282,
+  1018893108
+ ],
+ "osm_bbox": [
+  12.3616,
+  62.6775,
+  12.4054,
+  62.7092
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "5dcee0c0b66eae79ea6831cfbdb704610a7db221",
+  "cc": "SE",
+  "runs": 47,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "4127",
+  "web": "https://www.ramundberget.se/"
+ },
+ "area_name": "Ramundberget",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

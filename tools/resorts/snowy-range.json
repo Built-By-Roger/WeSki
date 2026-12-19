@@ -1,0 +1,35 @@
+{
+ "id": "snowy-range",
+ "name": "Snowy Range",
+ "region": "Wyoming, USA",
+ "tz": "America/Denver",
+ "auto": true,
+ "area_osm": "relation/5273049",
+ "include_ways": [
+  257372555,
+  257372557,
+  257372559,
+  257372561,
+  257372563
+ ],
+ "osm_bbox": [
+  -106.1936,
+  41.3326,
+  -106.1623,
+  41.3437
+ ],
+ "openskimap": {
+  "id": "a02a76c30b32706348f0d6c0853c124abd4c8baa",
+  "cc": "US",
+  "runs": 36,
+  "lifts": 5,
+  "rated": 0.972,
+  "skimap": "155",
+  "web": "https://snowyrangeski.com/"
+ },
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

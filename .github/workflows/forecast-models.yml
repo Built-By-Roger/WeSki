@@ -1,0 +1,64 @@
+# Second forecast models (issue #555): NOAA GFS and ECMWF IFS open data, cut to the summit and base of every catalog
+# resort and put in R2 for the Worker (docs/FORECAST_SOURCES.md, "Second forecast models"). Each run fetches only the
+# fields and steps needed (byte ranges from the .idx/.index files, about 430 MB for GFS with its 14 days of past snowfall
+# and 190 MB for ECMWF), keeps the
+# grid cells of our resorts (about 1.5 MB gzipped per model run) and throws the downloads away. R2 keeps two runs.
+#
+# Where it uploads: the test site's copy (preview/forecast/models/) always; the live copy (forecast/models/) only when
+# the owner sets the repository variable FORECAST_MODELS to "live" (Settings > Secrets and variables > Actions >
+# Variables). Needs CLOUDFLARE_API_TOKEN (production environment, so only main can run it) and CLOUDFLARE_ACCOUNT_ID.
+name: Forecast models
+
+on:
+  schedule:
+    - cron: '41 4,10,16,22 * * *' # about 4 h 40 after each GFS run; ECMWF 00 and 12 UTC are taken when they appear
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forecast-models
+  cancel-in-progress: false
+
+jobs:
+  models:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production   # its secrets are only given to runs on main and on v* tags (#324)
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [gfs, ecmwf]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install the GRIB decoder
+        run: python -m pip install --quiet eccodes==2.50.1 eccodeslib==2.50.2.38 numpy==2.5.5
+      - name: Cut the newest run to our resorts and upload it
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TARGET: ${{ vars.FORECAST_MODELS }}
+          MODEL: ${{ matrix.model }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN under Settings > Environments > production, and CLOUDFLARE_ACCOUNT_ID under Settings > Secrets and variables > Actions"
+            exit 1
+          fi
+          out="$RUNNER_TEMP/$MODEL"
+          python -I tools/models/extract.py --model "$MODEL" --out "$out" --runonly > run.txt
+          run=$(cat run.txt)
+          have=$(node tools/models/upload.mjs latest "$MODEL" --preview)
+          if [ "$run" = "$have" ]; then echo "$MODEL $run is already uploaded"; exit 0; fi
+          python -I tools/models/extract.py --model "$MODEL" --out "$out" --run "${run//[-:TZ]/}"
+          node tools/models/upload.mjs "$out" --preview
+          if [ "$TARGET" = "live" ]; then node tools/models/upload.mjs "$out" --live; fi
+          rm -rf "$out"
+          echo "$MODEL run $run: $(cat run.txt)" >> "$GITHUB_STEP_SUMMARY"

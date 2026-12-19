@@ -1,0 +1,20 @@
+{
+ "source": "Hochficht's official Pistenplan (skisport.com/hochficht), line colours read; numbers matched to our names",
+ "fetched": "2026-12-15",
+ "runs": {
+  "1 Stierwiesenabfahrt (Familienabfahrt)": 1,
+  "1a Stierwiesenabfahrt": 2,
+  "2 Standardabfahrt": 2,
+  "2a Schönbergabfahrt": 2,
+  "3 Hochwaldabfahrt": 1,
+  "4 Reischlbergabfahrt": 2,
+  "5 Wenzelwiese": 1,
+  "6 Rehbergabfahrt": 1,
+  "7 Zwieselbergabfahrt FIS": 2,
+  "7a Zwieselbergabfahrt FIS": 3,
+  "7b Zwieselweg": 2,
+  "8 Zwieselbergabfahrt (Familienabfahrt)": 2,
+  "9 Schwarzenbergabfahrt": 1
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,24 @@
+{
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Caris - Minerva": 1,
+  "Caris I": 2,
+  "Ceñidor": 3,
+  "Eros II - Minerva": 1,
+  "Itinerario Luna": 4,
+  "Itinerario Paraiso - Cascada": 4,
+  "Minerva - Eros": 1,
+  "Minerva III": 2,
+  "Minerva III - Vulcanito": 2,
+  "Plutón": 3,
+  "Talía": 2,
+  "Urano - Vesta": 1,
+  "Var Jupiter II": 2,
+  "Vesta - Minerva": 1,
+  "Vulcanito": 2,
+  "Vulcano": 2,
+  "Vulcano -Minerva": 1
+ },
+ "scheme": "colour"
+}

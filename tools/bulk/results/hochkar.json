@@ -1,0 +1,25 @@
+{
+ "id": "hochkar",
+ "reachable": [
+  54,
+  54
+ ],
+ "auto_joins": 1,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": [
+  50,
+  33,
+  0
+ ],
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [],
+ "seconds": 19,
+ "failed": null,
+ "built": "2026-12-15"
+}

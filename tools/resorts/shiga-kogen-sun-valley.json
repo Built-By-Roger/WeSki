@@ -1,0 +1,37 @@
+{
+ "id": "shiga-kogen-sun-valley",
+ "name": "志賀高原 サンバレースキー場, Shiga Kogen Sun Valley",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/937398568",
+ "include_ways": [
+  309503830
+ ],
+ "osm_bbox": [
+  138.4701,
+  36.7057,
+  138.4994,
+  36.725
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "bf9a13164e4fbfd165bf8e040bce0cdd1d1d3c48",
+  "cc": "JP",
+  "runs": 6,
+  "lifts": 1,
+  "rated": 0.833,
+  "skimap": "1648",
+  "web": "https://www.shigakogen.gr.jp/"
+ },
+ "area_name": "志賀高原 サンバレースキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them); only 6 of 7 run pieces reachable from a lift; 1 runs no lift reaches"
+}

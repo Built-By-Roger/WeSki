@@ -1,0 +1,50 @@
+{
+ "id": "skimore-oslo",
+ "name": "Skimore Oslo",
+ "region": "Oslo, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/2259942",
+ "include_ways": [
+  30790451,
+  30790457,
+  30790468,
+  45866762,
+  45897795,
+  129559192,
+  129560981,
+  129560983,
+  165531940,
+  169748911,
+  179849182
+ ],
+ "osm_bbox": [
+  10.6259,
+  59.9834,
+  10.676,
+  59.9996
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "27734a8d7bb2d216d2ba5525acc5e5bdef949c8e",
+  "cc": "NO",
+  "runs": 36,
+  "lifts": 11,
+  "rated": 0.972,
+  "skimap": "1856",
+  "web": "http://www.tryvann.no/"
+ },
+ "area_name": "Skimore Oslo",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "rename": {
+  "Heimdall": "Heimdal",
+  "Revenkneika": "Revekneika"
+ }
+}

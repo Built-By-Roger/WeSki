@@ -1,0 +1,36 @@
+{
+ "id": "elatohori",
+ "name": "Elatohori",
+ "region": "Central Macedonia, GR",
+ "tz": "Europe/Athens",
+ "auto": true,
+ "area_osm": "relation/3919192",
+ "include_ways": [
+  294877651,
+  294877652,
+  294877653
+ ],
+ "osm_bbox": [
+  22.1905,
+  40.288,
+  22.2266,
+  40.3247
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "27096ab0aa63cbd4dded2c32a6fb70a593d21d0e",
+  "cc": "GR",
+  "runs": 12,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "2114",
+  "web": "http://www.elatohori-ski.gr/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

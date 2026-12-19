@@ -1,0 +1,46 @@
+{
+ "id": "sauris",
+ "name": "Sauris",
+ "region": "Udine, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "relation/9458658",
+ "include_ways": [
+  254019770,
+  254164818,
+  268426059,
+  1328124103
+ ],
+ "osm_bbox": [
+  12.6716,
+  46.4595,
+  12.7158,
+  46.4744
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "bc121868801b1bf35c89bb33cceb92e915664994",
+  "cc": "IT",
+  "runs": 7,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Sciovia Sauris di Sotto",
+  "Tappeto Sauris di Sotto"
+ ],
+ "isolated_notes": {
+  "Sciovia Sauris di Sotto": "rule: not joined to the rest of the lifts on the map",
+  "Tappeto Sauris di Sotto": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

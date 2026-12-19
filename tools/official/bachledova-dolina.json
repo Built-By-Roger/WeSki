@@ -1,0 +1,15 @@
+{
+ "source": "skimap.org trail map",
+ "fetched": "2026-12-15",
+ "runs": {
+  "7 - TC Krajňačka (len pre tréningové účely)": 3,
+  "Bachledka I": 1,
+  "Bachledka II": 1,
+  "Furmanec I": 2,
+  "Furmanec II": 2,
+  "Hrebeň": 1,
+  "Majstrák": 2,
+  "Slalomák": 3
+ },
+ "scheme": "colour"
+}

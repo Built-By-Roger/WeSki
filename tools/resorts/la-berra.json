@@ -1,0 +1,46 @@
+{
+ "id": "la-berra",
+ "name": "La Berra",
+ "region": "Fribourg, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9363437",
+ "include_ways": [
+  32651979,
+  327889131,
+  327889524,
+  327889756,
+  327890093
+ ],
+ "osm_bbox": [
+  7.1511,
+  46.6675,
+  7.1826,
+  46.6896
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "06d3de5fdf75d4c67dc8555d73c2238ea97d4a5a",
+  "cc": "CH",
+  "runs": 9,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "4184",
+  "web": "https://www.laberra.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "way_names": {
+  "522878451": "Allières",
+  "673729431": "Allières",
+  "1024510785": "Allières",
+  "783605090": "Espace débutant",
+  "522878449": "Gîte des Communs",
+  "522878450": "Piste course"
+ }
+}

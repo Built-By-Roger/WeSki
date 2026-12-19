@@ -1,0 +1,41 @@
+{
+ "id": "sapporo-bankei",
+ "name": "さっぽろばんけいスキー場, Sapporo Bankei",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1080141945",
+ "include_ways": [
+  264880746,
+  264880747,
+  264880748,
+  264880749,
+  264880750,
+  264880751
+ ],
+ "osm_bbox": [
+  141.2683,
+  43.0197,
+  141.2867,
+  43.035
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "593e76508c64080f24d01657a10f596cf986833d",
+  "cc": "JP",
+  "runs": 30,
+  "lifts": 6,
+  "rated": 0.833,
+  "skimap": "1303",
+  "web": "https://www.bankei.co.jp/"
+ },
+ "area_name": "さっぽろばんけいスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

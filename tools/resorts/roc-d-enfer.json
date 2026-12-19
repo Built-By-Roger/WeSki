@@ -1,0 +1,49 @@
+{
+ "id": "roc-d-enfer",
+ "name": "Roc d'Enfer",
+ "region": "Haute-Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/5757156",
+ "include_ways": [
+  23275859,
+  288892180,
+  288893232,
+  297428605,
+  297428606,
+  315824148,
+  315824149,
+  317020631,
+  317021227,
+  317021290,
+  317021298,
+  317021976,
+  378209423,
+  383430774,
+  776556045,
+  904857550
+ ],
+ "osm_bbox": [
+  6.5653,
+  46.1962,
+  6.6452,
+  46.2288
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "8f52a4cffc57a788e69b889d7b5c12197a606047",
+  "cc": "FR",
+  "runs": 55,
+  "lifts": 16,
+  "rated": 1.0,
+  "skimap": "4756",
+  "web": "https://www.rocdenfer.com/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

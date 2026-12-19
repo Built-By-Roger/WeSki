@@ -1,0 +1,40 @@
+{
+ "id": "rinerhorn",
+ "name": "Rinerhorn",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9062014",
+ "include_ways": [
+  37088200,
+  51564631,
+  51564632,
+  51564634,
+  51564635,
+  51564638,
+  51779909
+ ],
+ "osm_bbox": [
+  9.7766,
+  46.7258,
+  9.8203,
+  46.7565
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "f6bd4222e297e614f61284c0b8bed442dd7bad3b",
+  "cc": "CH",
+  "runs": 44,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

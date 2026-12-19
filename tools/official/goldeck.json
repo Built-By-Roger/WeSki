@@ -1,0 +1,22 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "11 Green Run": 0,
+  "11a Green Run Goldeckbahn": 0,
+  "11b Green Run Wald": 0,
+  "2a Ochsenalmpiste": 2,
+  "3b Zubringer Gipfelbahn": 1,
+  "5a Glocknerblick": 3,
+  "5b Glocknerblick": 2,
+  "7 Seeblickpiste": 1,
+  "7a Skiweg Goldeckbahn": 1,
+  "7b Skiweg Bärnbiss": 1,
+  "8": 1,
+  "9": 1,
+  "S1 Kälberriegel": 3,
+  "S1 Talabfahrt": 3,
+  "Skiroute": 4
+ },
+ "scheme": "colour"
+}

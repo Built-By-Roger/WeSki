@@ -1,0 +1,69 @@
+{
+ "id": "idre-fjall",
+ "name": "Idre Fjäll",
+ "region": "Dalarna, Sweden",
+ "tz": "Europe/Stockholm",
+ "auto": true,
+ "area_osm": "way/1241932808",
+ "include_ways": [
+  5047435,
+  22791419,
+  29352054,
+  29352055,
+  29352057,
+  29355942,
+  29384448,
+  29384451,
+  29384452,
+  29385491,
+  29385493,
+  29385604,
+  29405441,
+  29452508,
+  32071528,
+  32071529,
+  142691322,
+  159056300,
+  261333128,
+  261333279,
+  261333280,
+  1148144605,
+  1380739091,
+  1383751631
+ ],
+ "osm_bbox": [
+  12.8004,
+  61.8692,
+  12.8918,
+  61.9097
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "473f6943d73d61b3d611a49b3004279be7cf4a8b",
+  "cc": "SE",
+  "runs": 56,
+  "lifts": 24,
+  "rated": 0.964,
+  "skimap": "2015",
+  "web": "https://www.idrefjall.se/en/skiing/"
+ },
+ "area_name": "Idre Fjäll",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Askeliften 1",
+  "Askeliften 2",
+  "Nordtransporten"
+ ],
+ "isolated_notes": {
+  "Askeliften 1": "rule: not joined to the rest of the lifts on the map",
+  "Askeliften 2": "rule: not joined to the rest of the lifts on the map",
+  "Nordtransporten": "rule: not joined to the rest of the lifts on the map"
+ }
+}

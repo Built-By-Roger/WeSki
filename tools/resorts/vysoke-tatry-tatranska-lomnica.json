@@ -1,0 +1,50 @@
+{
+ "id": "vysoke-tatry-tatranska-lomnica",
+ "name": "Vysoké Tatry - Tatranská Lomnica",
+ "region": "Presov, Slovakia",
+ "tz": "Europe/Bratislava",
+ "auto": true,
+ "area_osm": "relation/17245367",
+ "include_ways": [
+  18896356,
+  18896434,
+  19617550,
+  97716991,
+  97717064,
+  199994367,
+  322729724,
+  893931787,
+  893931788,
+  893931794
+ ],
+ "osm_bbox": [
+  20.2093,
+  49.1623,
+  20.275,
+  49.1978
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "590814dd5c1d0c57144f91838ab5b8ebcc71b42e",
+  "cc": "SK",
+  "runs": 22,
+  "lifts": 10,
+  "rated": 1.0,
+  "skimap": "1958",
+  "web": "https://www.vt.sk/en/resort/resort-info"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Skalnaté pleso - Lomnický štít"
+ ],
+ "isolated_notes": {
+  "Skalnaté pleso - Lomnický štít": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "22 runs drawn twice; lifts not joined to the rest of the map (isolated by rule): Skalnaté pleso - Lomnický štít"
+}

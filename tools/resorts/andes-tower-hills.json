@@ -1,0 +1,43 @@
+{
+ "id": "andes-tower-hills",
+ "name": "Andes Tower Hills",
+ "region": "Minnesota, USA",
+ "tz": "America/Chicago",
+ "auto": true,
+ "area_osm": "way/313781036",
+ "include_ways": [
+  256867846,
+  256867848,
+  313009493,
+  313017574,
+  313017575
+ ],
+ "osm_bbox": [
+  -95.6433,
+  45.8406,
+  -95.598,
+  45.8604
+ ],
+ "openskimap": {
+  "id": "39c5dcf5f3908d22a1547f155a27dee9bde0a1f7",
+  "cc": "US",
+  "runs": 19,
+  "lifts": 5,
+  "rated": 0.947,
+  "skimap": "391",
+  "web": "https://www.andestowerhills.com/"
+ },
+ "area_name": "Andes Tower Hills",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "Tube Lifts"
+ ],
+ "isolated_notes": {
+  "Tube Lifts": "rule: tubing or sledding lift"
+ }
+}

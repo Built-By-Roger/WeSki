@@ -1,0 +1,6 @@
+{
+ "id": "jizni-svahy",
+ "seconds": 11,
+ "failed": "build_data.py failed:\n    main()\n    ~~~~^^\n  File \"/home/user/WeSki/tools/build_data.py\", line 994, in main\n    top_el = max(max(T[\"top\"] for T in trails), hi[\"top\"])\n                 ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: max() iterable argument is empty",
+ "built": "2026-12-13"
+}

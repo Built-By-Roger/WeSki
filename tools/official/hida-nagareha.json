@@ -1,0 +1,13 @@
+{
+ "source": "Hida Nagareha official course page (hida-nagareha.com/ski-area/, level and gradient range per course). Japanese scheme: beginner green, intermediate red, advanced black.",
+ "fetched": "2026-12-17",
+ "runs": {
+  "ジャイアントコース": 3,
+  "テクニカルコース": 3,
+  "パノラマコース": 3,
+  "第1ゲレンデ": 2,
+  "第2ゲレンデ": 0
+ },
+ "scheme": "colour",
+ "notes": "The three long courses are listed intermediate to advanced (up to 35 degrees) and 第1ゲレンデ beginner to intermediate: the harder level is taken. 山頂ゲレンデ is listed beginner to advanced for the whole area and keeps the map's ratings."
+}

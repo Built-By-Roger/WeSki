@@ -1,0 +1,292 @@
+{
+ "_label": "Frost observations for SN18700, constructed from the documented format at https://frost.met.no/api.html#!/observations/observations (swagger.json ObservationResponse) and https://frost.met.no/concepts2.html, not a recorded response; the numbers are test values, not measurements (made 2026-12-17 UTC)",
+ "body": {
+  "@context": "https://frost.met.no/schema",
+  "@type": "ObservationResponse",
+  "apiVersion": "v0",
+  "license": "https://creativecommons.org/licenses/by/3.0/no/",
+  "createdAt": "2026-12-17T12:20:00Z",
+  "queryTime": 0.1,
+  "currentItemCount": 7,
+  "itemsPerPage": 7,
+  "offset": 0,
+  "totalItemCount": 7,
+  "currentLink": "https://frost.met.no/observations/v0.jsonld",
+  "data": [
+   {
+    "sourceId": "SN18700:0",
+    "referenceTime": "2026-12-13T12:00:00.000Z",
+    "observations": [
+     {
+      "elementId": "air_temperature",
+      "value": 1.5,
+      "unit": "degC",
+      "level": {
+       "levelType": "height_above_ground",
+       "unit": "m",
+       "value": 2
+      },
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     }
+    ]
+   },
+   {
+    "sourceId": "SN18700:0",
+    "referenceTime": "2026-12-16T00:00:00.000Z",
+    "observations": [
+     {
+      "elementId": "surface_snow_thickness",
+      "value": 40,
+      "unit": "cm",
+      "timeOffset": "PT6H",
+      "timeResolution": "P1D",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     }
+    ]
+   },
+   {
+    "sourceId": "SN18700:0",
+    "referenceTime": "2026-12-16T12:00:00.000Z",
+    "observations": [
+     {
+      "elementId": "surface_snow_thickness",
+      "value": 42,
+      "unit": "cm",
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     }
+    ]
+   },
+   {
+    "sourceId": "SN18700:0",
+    "referenceTime": "2026-12-17T09:00:00.000Z",
+    "observations": [
+     {
+      "elementId": "air_temperature",
+      "value": -4.2,
+      "unit": "degC",
+      "level": {
+       "levelType": "height_above_ground",
+       "unit": "m",
+       "value": 2
+      },
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     },
+     {
+      "elementId": "sum(precipitation_amount PT1H)",
+      "value": 0.8,
+      "unit": "mm",
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     },
+     {
+      "elementId": "wind_speed",
+      "value": 3.1,
+      "unit": "m/s",
+      "level": {
+       "levelType": "height_above_ground",
+       "unit": "m",
+       "value": 10
+      },
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     },
+     {
+      "elementId": "max(wind_speed_of_gust PT1H)",
+      "value": 7.4,
+      "unit": "m/s",
+      "level": {
+       "levelType": "height_above_ground",
+       "unit": "m",
+       "value": 10
+      },
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     },
+     {
+      "elementId": "surface_snow_thickness",
+      "value": 44,
+      "unit": "cm",
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     }
+    ]
+   },
+   {
+    "sourceId": "SN18700:0",
+    "referenceTime": "2026-12-17T10:00:00.000Z",
+    "observations": [
+     {
+      "elementId": "air_temperature",
+      "value": -3.6,
+      "unit": "degC",
+      "level": {
+       "levelType": "height_above_ground",
+       "unit": "m",
+       "value": 2
+      },
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     },
+     {
+      "elementId": "wind_speed",
+      "value": 4,
+      "unit": "m/s",
+      "level": {
+       "levelType": "height_above_ground",
+       "unit": "m",
+       "value": 10
+      },
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     },
+     {
+      "elementId": "max(wind_speed_of_gust PT1H)",
+      "value": 9,
+      "unit": "m/s",
+      "level": {
+       "levelType": "height_above_ground",
+       "unit": "m",
+       "value": 10
+      },
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 6
+     }
+    ]
+   },
+   {
+    "sourceId": "SN18700:0",
+    "referenceTime": "2026-12-17T11:00:00.000Z",
+    "observations": [
+     {
+      "elementId": "air_temperature",
+      "value": 0.4,
+      "unit": "degC",
+      "level": {
+       "levelType": "height_above_ground",
+       "unit": "m",
+       "value": 2
+      },
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     },
+     {
+      "elementId": "sum(precipitation_amount PT1H)",
+      "value": 1.2,
+      "unit": "mm",
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     },
+     {
+      "elementId": "surface_snow_thickness",
+      "value": -3,
+      "unit": "cm",
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     }
+    ]
+   },
+   {
+    "sourceId": "SN18700:0",
+    "referenceTime": "2026-12-17T12:00:00.000Z",
+    "observations": [
+     {
+      "elementId": "air_temperature",
+      "value": 0.9,
+      "unit": "degC",
+      "level": {
+       "levelType": "height_above_ground",
+       "unit": "m",
+       "value": 2
+      },
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     },
+     {
+      "elementId": "sum(precipitation_amount PT1H)",
+      "value": 0,
+      "unit": "mm",
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     },
+     {
+      "elementId": "surface_snow_thickness",
+      "value": 45,
+      "unit": "cm",
+      "timeOffset": "PT0H",
+      "timeResolution": "PT1H",
+      "timeSeriesId": 0,
+      "performanceCategory": "C",
+      "exposureCategory": "2",
+      "qualityCode": 2
+     }
+    ]
+   }
+  ]
+ }
+}

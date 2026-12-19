@@ -1,0 +1,54 @@
+{
+ "id": "blue-norikura",
+ "name": "ブルーリゾート乗鞍, Blue Resort Norikura",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201232967",
+ "include_ways": [
+  453417694,
+  453417695,
+  453417696,
+  453417697,
+  453417698,
+  453417699,
+  453417700,
+  453417701
+ ],
+ "osm_bbox": [
+  137.5873,
+  36.1072,
+  137.6224,
+  36.1263
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "26dfaee687cec19fe935af05752abe898c2482f2",
+  "cc": "JP",
+  "runs": 20,
+  "lifts": 8,
+  "rated": 1.0,
+  "skimap": "1634",
+  "web": "https://www.norikura.co.jp/"
+ },
+ "area_name": "ブルーリゾート乗鞍",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "かもしかリフト",
+  "休暇村第1ペアリフト",
+  "休暇村第2ペアリフト"
+ ],
+ "isolated_notes": {
+  "かもしかリフト": "rule: not joined to the rest of the lifts on the map",
+  "休暇村第1ペアリフト": "rule: not joined to the rest of the lifts on the map",
+  "休暇村第2ペアリフト": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): 休暇村第2ペアリフト, かもしかリフト, 休暇村第1ペアリフト"
+}

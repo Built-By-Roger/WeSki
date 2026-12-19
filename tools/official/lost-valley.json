@@ -1,0 +1,27 @@
+{
+ "source": "Lost Valley trail map 2024",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Bear": 1,
+  "Beaver": 1,
+  "Big Buck": 1,
+  "Bobcat": 1,
+  "Bull Moose": 2,
+  "Chipmunk": 0,
+  "Coyote": 2,
+  "Coyote Crosscut": 2,
+  "Deer Run": 0,
+  "Fisher": 2,
+  "Foxhole": 0,
+  "Logging Trail": 1,
+  "Lower Foxhole": 0,
+  "Lynx": 2,
+  "Otter Slide": 1,
+  "Pine Grove": 1,
+  "Porcupine": 1,
+  "Rabbit Run": 0,
+  "Raccoon": 2,
+  "Squirrel Run": 0
+ },
+ "blue_black": []
+}

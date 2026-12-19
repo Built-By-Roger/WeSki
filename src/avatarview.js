@@ -4,7 +4,12 @@ import * as THREE from 'three';
 import { makeAvatar, animateAvatar, waveAvatar, endWave } from './models.js';
 
 let R = null;
-let held = null;   // the angle the rider was last turned to by hand (kept while the page re-draws)
+// The rider turns slowly all the way round. The angle is kept here, so a change of look (which re-draws the page and
+// the preview) carries the turn on instead of starting it again. Turned by hand, the rider stays put while held and for
+// a moment after, then turns on from there.
+const SPIN = 0.5;       // radians a second: once round in about 12.5 seconds
+const SPIN_BACK = 3;    // seconds after letting go
+let spinYaw = 0, heldUntil = 0;
 function setup() {
   if (R) return R;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -72,19 +77,20 @@ export function mountPreview(el, avatar, color) {
   let alive = true, last = performance.now(), t = 0, wave = null;
   const live = { av, stop: () => { alive = false; if (r.live === live) r.live = null; } };
   r.live = live;
-  // drag to turn the rider; once turned by hand it stays where it is put
-  let yaw = held ?? 0, manual = held != null, drag = null;
+  // drag sideways to turn the rider (a finger scrolling the page up or down does not count)
+  let drag = null;
   canvas.style.touchAction = 'pan-y';
-  canvas.onpointerdown = (e) => { drag = { x: e.clientX, y0: yaw, moved: false, id: e.pointerId }; canvas.setPointerCapture?.(e.pointerId); };
+  canvas.onpointerdown = (e) => { drag = { x: e.clientX, y: e.clientY, y0: spinYaw, moved: false, id: e.pointerId }; canvas.setPointerCapture?.(e.pointerId); };
   canvas.onpointermove = (e) => {
     if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x;
-    if (Math.abs(dx) > 6) drag.moved = true;
-    if (drag.moved) { manual = true; wave = null; endWave(av); yaw = drag.y0 + dx * 0.012; held = yaw; }
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) drag.moved = true;
+    if (drag.moved) { wave = null; endWave(av); spinYaw = drag.y0 + dx * 0.012; heldUntil = Infinity; }
   };
   canvas.onpointerup = canvas.onpointercancel = (e) => {
     if (!drag || e.pointerId !== drag.id) return;
     if (!drag.moved && e.type === 'pointerup') wave = 0;
+    if (drag.moved) heldUntil = performance.now() / 1000 + SPIN_BACK;
     drag = null;
   };
   const loop = () => {
@@ -94,8 +100,8 @@ export function mountPreview(el, avatar, color) {
     last = now; t += dt;
     const w = Math.max(1, el.clientWidth), h = Math.max(1, el.clientHeight);
     frame(w, h, false);
-    if (!manual) yaw = Math.sin(t * 0.5) * 0.7;              // turn gently from side to side until turned by hand
-    av.userData.baseYaw = yaw;
+    if (now / 1000 >= heldUntil) spinYaw = (spinYaw + dt * SPIN) % (Math.PI * 2);   // turn on from where it is
+    av.userData.baseYaw = spinYaw;
     if (wave != null) {
       wave += dt / 2.8;
       if (wave >= 1) { wave = null; endWave(av); } else waveAvatar(av, wave, 0);

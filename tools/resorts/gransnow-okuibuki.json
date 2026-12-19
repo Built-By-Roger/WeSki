@@ -1,0 +1,52 @@
+{
+ "id": "gransnow-okuibuki",
+ "name": "グランスノー奥伊吹, Gransnow Okuibuki",
+ "region": "Gifu Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1201643329",
+ "include_ways": [
+  452328499,
+  452328503,
+  452328504,
+  452328506,
+  452328507,
+  452328508,
+  452328510,
+  452328511,
+  452328513,
+  867914248,
+  875658915
+ ],
+ "osm_bbox": [
+  136.3811,
+  35.5104,
+  136.4043,
+  35.5269
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "ca59c4a4206b7748b4ec9f7ecce911fcc15dddb7",
+  "cc": "JP",
+  "runs": 18,
+  "lifts": 11,
+  "rated": 1.0,
+  "skimap": "1727",
+  "web": "https://www.okuibuki.co.jp/"
+ },
+ "area_name": "グランスノー奥伊吹",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "スカイビューペア"
+ ],
+ "isolated_notes": {
+  "スカイビューペア": "rule: not joined to the rest of the lifts on the map"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "id": "rochers-de-naye",
+ "name": "Rochers-de-Naye",
+ "region": "Vaud, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9364492",
+ "include_ways": [
+  228251803,
+  228251804,
+  228268853,
+  356779895,
+  1435333642
+ ],
+ "osm_bbox": [
+  6.9636,
+  46.429,
+  6.989,
+  46.4537
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "abe78a3dbf0434ee19dc6857b1ad64c114652010",
+  "cc": "CH",
+  "runs": 8,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "3718",
+  "web": "https://www.mob.ch/en/stories/rochers-de-naye"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Surface lift",
+  "Téléski de Jaman",
+  "Téléski de Naye"
+ ],
+ "isolated_notes": {
+  "Surface lift": "rule: not joined to the rest of the lifts on the map",
+  "Téléski de Jaman": "rule: not joined to the rest of the lifts on the map",
+  "Téléski de Naye": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 1 runs on the map (OpenStreetMap is missing most of them); lifts not joined to the rest of the map (isolated by rule): "
+}

@@ -1,0 +1,52 @@
+{
+ "id": "obersaxen",
+ "name": "Obersaxen",
+ "region": "Graubunden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9050227",
+ "include_ways": [
+  30705354,
+  30705357,
+  30705358,
+  30705359,
+  30705360,
+  30705361,
+  30705363,
+  30705364,
+  30705365,
+  30705366,
+  30903677,
+  30904241,
+  334780938,
+  484353996,
+  573296593,
+  684097864,
+  684097870,
+  684097871,
+  1036105090
+ ],
+ "osm_bbox": [
+  9.0772,
+  46.6775,
+  9.2088,
+  46.7738
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "df4c0541e78ace196a344e169cb23e9464c26224",
+  "cc": "CH",
+  "runs": 134,
+  "lifts": 19,
+  "rated": 0.993,
+  "skimap": "3721",
+  "web": "https://www.obersaxen-mundaun.ch"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

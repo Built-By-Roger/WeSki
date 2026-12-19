@@ -1,0 +1,42 @@
+{
+ "id": "pheonix-park",
+ "name": "휘닉스 평창, Pheonix Park",
+ "region": "Kangwon-Do, South Korea",
+ "tz": "Asia/Seoul",
+ "auto": true,
+ "area_osm": "way/556756203",
+ "include_ways": [
+  535362938,
+  535362939,
+  535362940,
+  535362941,
+  535362943,
+  535363647,
+  535363648
+ ],
+ "osm_bbox": [
+  128.2993,
+  37.5683,
+  128.3363,
+  37.5882
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "debb6bcac491e1347c2d01b46391a58020d01b4c",
+  "cc": "KR",
+  "runs": 23,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "1214",
+  "web": "https://phoenixhnr.co.kr/page/main/pyeongchang"
+ },
+ "area_name": "휘닉스 평창",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

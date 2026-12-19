@@ -1,0 +1,47 @@
+{
+ "id": "oberwiesenthal",
+ "name": "Skigebiet Oberwiesenthal",
+ "region": "Saxony, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "way/53183839",
+ "include_ways": [
+  31101727,
+  31101728,
+  31101942,
+  52612050,
+  52612052,
+  283858426,
+  283858427,
+  283858428,
+  304336761,
+  776339101,
+  776339106,
+  1253522164
+ ],
+ "osm_bbox": [
+  12.9453,
+  50.4144,
+  12.9744,
+  50.4391
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "6d58238a76b2a28a28d118662d07a86af9233e69",
+  "cc": "DE",
+  "runs": 29,
+  "lifts": 12,
+  "rated": 0.966,
+  "skimap": "3059",
+  "web": "https://www.fichtelberg-ski.de/"
+ },
+ "area_name": "Skigebiet Oberwiesenthal",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

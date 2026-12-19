@@ -1,0 +1,45 @@
+{
+ "id": "caberfae-peaks",
+ "name": "Caberfae Peaks",
+ "region": "Michigan, USA",
+ "tz": "America/Detroit",
+ "auto": true,
+ "area_osm": "way/1241940633",
+ "include_ways": [
+  95985030,
+  95985031,
+  95985032,
+  256964997,
+  761116243
+ ],
+ "osm_bbox": [
+  -85.7268,
+  44.2347,
+  -85.7083,
+  44.2496
+ ],
+ "openskimap": {
+  "id": "be947d2fd75d6b470d4425f7e30387c11447c0e4",
+  "cc": "US",
+  "runs": 26,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "404",
+  "web": "https://caberfaepeaks.com"
+ },
+ "area_name": "Caberfae Peaks",
+ "area_buffer": 300,
+ "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ },
+ "isolated_lifts": [
+  "East Peak Triple Chair",
+  "Taxi Surface Lift"
+ ],
+ "isolated_notes": {
+  "East Peak Triple Chair": "rule: not joined to the rest of the lifts on the map",
+  "Taxi Surface Lift": "rule: not joined to the rest of the lifts on the map"
+ }
+}

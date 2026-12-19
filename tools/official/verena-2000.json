@@ -1,0 +1,25 @@
+{
+ "source": "Verena 2000 piste map (skimap.org 17759, 2012-13, old): names in boxes coloured like their runs",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Albi Caprioli": 3,
+  "Baby": 1,
+  "Canalon": 3,
+  "Carbonara": 3,
+  "Civello": 1,
+  "Crinal dei Caprioli": 1,
+  "Dente del Diavolo": 3,
+  "Direttissima Centrale Vipera": 3,
+  "La Chiesetta": 3,
+  "Panoramica": 2
+ },
+ "scheme": "colour",
+ "lifts": [
+  "Sciovia Buco della Neve (Verena)",
+  "Seggiovia Bosco degli Urogalli",
+  "Seggiovia Civello (Cima Aquila)",
+  "Seggiovia Verenetta (Monte Verena) / Seggiovia Mittelwald / Seggiovia Rowan",
+  "Skilift Verenetta Baby",
+  "Tapis Roulant"
+ ]
+}

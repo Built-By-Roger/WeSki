@@ -1,4 +1,4 @@
-{"_": "Radar sites outside the lower 48 states for coverage() in src/radar.js: [site, lat, lon, ground height m]. Canada: ECCC's network (Wikipedia list, heights from the Terrarium terrain tiles); Alaska: NEXRAD; Japan: the JMA radars near the app's mountains (approximate positions); eu: the German weather service's five radars nearest the Alps (approximate positions; only these are counted for coverage).", 
+{"_": "Radar sites outside the lower 48 states for coverage() in src/radar.js: [site, lat, lon, ground height m]. Canada: ECCC's network (Wikipedia list, heights from the Terrarium terrain tiles); Alaska: NEXRAD; Japan: the JMA radars near the app's mountains (approximate positions); eu: the German weather service's five radars nearest the Alps (approximate positions; only these are counted for the German composite's reach); ch: MeteoSwiss's five radars (approximate positions; they count for the Swiss and Austrian mountains, whose live picture is MeteoSwiss's composite where one is within reach, #561).", 
  "ca": [
   ["CASAG", 49.017, -122.487, 96],
   ["CASBE", 50.571, -105.183, 580],
@@ -48,4 +48,10 @@
   ["Memmingen", 48.042, 10.219, 724],
   ["Tuerkheim", 48.585, 9.783, 767],
   ["Hohenpeissenberg", 47.801, 11.01, 1006],
-  ["Isen", 48.175, 12.102, 678]]}
+  ["Isen", 48.175, 12.102, 678]],
+ "ch": [
+  ["Albis", 47.284, 8.512, 938],
+  ["La Dole", 46.425, 6.099, 1682],
+  ["Monte Lema", 46.042, 8.833, 1626],
+  ["Plaine Morte", 46.371, 7.487, 2937],
+  ["Weissfluhgipfel", 46.835, 9.794, 2850]]}

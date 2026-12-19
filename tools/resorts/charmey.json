@@ -1,0 +1,44 @@
+{
+ "id": "charmey",
+ "name": "Charmey",
+ "region": "Fribourg, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9363438",
+ "include_ways": [
+  28156424,
+  28156625,
+  28156626,
+  315073200
+ ],
+ "osm_bbox": [
+  7.1584,
+  46.6106,
+  7.2343,
+  46.6467
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "a10f881088e5a0f7f638228f6be67fcfa2eec94a",
+  "cc": "CH",
+  "runs": 8,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "4185",
+  "web": "https://www.charmey.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "way_names": {
+  "522861224": "Village",
+  "315073341": "Intermédiaire",
+  "522861234": "Banderettes",
+  "315160092": "Nouvelle Bleue",
+  "522878446": "Chalet Neuf"
+ }
+}

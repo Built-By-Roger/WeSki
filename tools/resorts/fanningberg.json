@@ -1,0 +1,40 @@
+{
+ "id": "fanningberg",
+ "name": "Fanningberg",
+ "region": "Salzburg, Austria",
+ "tz": "Europe/Vienna",
+ "auto": true,
+ "area_osm": "way/335648146",
+ "include_ways": [
+  33174066,
+  33197854,
+  33197855,
+  150504180,
+  198220443
+ ],
+ "osm_bbox": [
+  13.6549,
+  47.1463,
+  13.6999,
+  47.1795
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "e76c1a9500f5a340efbbf72368114f1d13939676",
+  "cc": "AT",
+  "runs": 36,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "13533",
+  "web": "https://www.fanningberg.info/"
+ },
+ "area_name": "Fanningberg",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

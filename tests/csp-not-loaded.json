@@ -1,0 +1,35 @@
+{
+  "about": "Outside hosts named in src/, worker/ or public/ that no page of the app loads or connects to, so the Content-Security-Policy (worker/headers.js) need not name them. tests/headers.test.js fails on any other host missing from the policy, and on an entry here that is no longer found or that the policy names. 'server': only the Worker asks it, from Cloudflare, where the browser's policy does not apply. 'link': an address put in an email or a page as a link someone taps. Hosts ending in .invalid are made-up stand-ins and need no entry. docs/SECURITY_HEADERS.md.",
+  "server": {
+    "https://androidpublisher.googleapis.com": "Google Play purchase checks (worker/google.js)",
+    "https://oauth2.googleapis.com": "Google Play sign-in for those checks (worker/google.js)",
+    "https://www.googleapis.com": "Google Play purchase checks (worker/google.js)",
+    "https://api.github.com": "Map Studio opens pull requests (worker/studio.js)",
+    "https://api.met.no": "weather and alerts (worker/sources/)",
+    "https://api.paddle.com": "Paddle's server API (worker/paddleapi.js)",
+    "https://sandbox-api.paddle.com": "Paddle's sandbox server API (worker/paddleapi.js)",
+    "https://api.resend.com": "sends sign-in codes and the daily email",
+    "https://api.weather.gc.ca": "weather alerts in Canada (worker/sources/alerts.js)",
+    "https://api.weather.gov": "US weather and alerts (worker/sources/, worker/observations.js)",
+    "https://geo.weather.gc.ca": "Canadian radar (worker/radar.js)",
+    "https://maps.dwd.de": "German radar (worker/radar.js)",
+    "https://mesonet.agron.iastate.edu": "US radar and forecast radar (worker/radar.js)",
+    "https://opengeo.ncep.noaa.gov": "US radar (worker/radar.js)",
+    "https://www.jma.go.jp": "Japanese radar (worker/radar.js)",
+    "https://data.geo.admin.ch": "Swiss weather (worker/meteoswiss.js)",
+    "https://mtnpowder.com": "lift and trail status feeds (worker/resort-status.js)",
+    "https://s3.amazonaws.com": "terrain heights and radar files (worker/elevation.js, worker/radar.js)",
+    "https://frost.met.no": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
+    "https://www.ncei.noaa.gov": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
+    "https://measurement-api.slf.ch": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
+    "https://dataset.api.hub.geosphere.at": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
+    "https://public-api.meteofrance.fr": "Météo-France's PIAF radar nowcast for the radar card (worker/radar_mf.js), and measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
+    "https://www.data.gouv.fr": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
+    "https://wcc.sc.egov.usda.gov": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only."
+  },
+  "link": {
+    "https://skiwithme.builtbyroger.app": "links in the daily email (worker/digest.js); the app itself is 'self'",
+    "https://www.openstreetmap.org": "links to the map in the daily email (worker/digest.js, worker/mapgaps.js)",
+    "https://doi.org": "the data citation of the SNODAS snow analysis on the credits page (public/legal/credits.html, issue #562), a link someone taps"
+  }
+}

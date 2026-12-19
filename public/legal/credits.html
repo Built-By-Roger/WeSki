@@ -39,7 +39,9 @@ listed under Terrain below.</p>
 <h2>Ratings</h2>
 <p>Run ratings are checked against each resort’s own published trail list or trail map, except at mountains marked “Trail ratings
 not yet checked against the resort’s own list”, where they come from OpenStreetMap. Trail names and ratings are facts published
-by the resorts; resort names belong to their owners. SkiWithMe is not affiliated with or endorsed by any resort.</p>
+by the resorts; resort names belong to their owners. SkiWithMe is not affiliated with or endorsed by any resort.
+Ratings come from each resort’s own published trail maps, piste reports and interactive piste maps (for example via Intermaps
+and Lumiplan) and remain the resorts’ own information.</p>
 
 <h2>Terrain</h2>
 <ul>
@@ -80,19 +82,67 @@ orthophotos, basemap.at and GSI, used to check positions; the photos are not sho
 </ul>
 
 <h2>Weather</h2>
-<p id="wx">Weather in the USA: the <a href="https://www.weather.gov/">US National Weather Service</a> (public domain).
+<p id="wx">Weather in the USA: the <a href="https://www.weather.gov/">US National Weather Service</a> (public domain), and NWS
+station measurements for the recent past. The US service's snow and rain amounts end after about 3 days, so in the USA days 4 to 7
+of the Forecast come from MET Norway (below), and the screens say so.
 Weather elsewhere: data from <a href="https://api.met.no/">MET Norway</a> (the Norwegian Meteorological Institute), licensed under
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We change it to fit the app: snowfall outside the USA is worked out
 from precipitation and temperature, wind gusts are estimated where MET Norway gives none, and summit and base values are adjusted
 to their real heights.</p>
+<p id="resort-status">Opening hours, closures, lift holds and grooming reports for 10 Alterra Mountain Company resorts (Stratton,
+Snowshoe, Steamboat, Winter Park, Deer Valley, Mammoth, Palisades Tahoe, Solitude, Sugarbush and Crystal Mountain): the resorts' own
+public feeds at <a href="https://mtnpowder.com/">mtnpowder.com</a>. We read only what each resort publishes there: its hours set the ski hours that are scored, a day it
+says is closed is shown as closed, grooming reports make a small change to the snow surface, and lift holds are shown beside the
+score. Other resorts use labelled assumed hours.</p>
 <p id="wx-meteoswiss">Forecast ranges for days 6 to 8 at Swiss mountains: Source: <a href="https://www.meteoswiss.admin.ch/services-and-publications/service/open-data.html">MeteoSwiss</a>
 (Federal Office of Meteorology and Climatology MeteoSwiss), open data, local forecasting point data, licensed under
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We change it to fit the app: we pick the forecast point nearest each
 mountain's summit and base, adjust temperatures to their real heights, work out snowfall from precipitation and temperature, and turn the
 10% and 90% ensemble values into a range of ski scores.</p>
+<p id="wx-measured">Measured weather and snow depth for the recent past, asked when a forecast is opened and kept only in Cloudflare's
+short-term cache (never stored by us). We pick the nearest station within a set distance and height of each summit and base, correct
+temperatures to the real height, and split measured precipitation into snow or rain by the station's own temperature; a value a station
+does not measure is left out, never filled in.
+USA: snow depth, temperature and precipitation from SNOTEL and SCAN, USDA Natural Resources Conservation Service (Air and Water Database,
+public domain); daily snow depth and new snow from NOAA NCEI, Global Historical Climatology Network - Daily (Menne, M.J., I. Durre,
+B. Korzeniewski, S. McNeill, K. Thomas, X. Yin, S. Anthony, R. Ray, R.S. Vose, B.E. Gleason and T.G. Houston, 2012: GHCN-Daily, Version 3,
+NOAA National Climatic Data Center, doi:10.7289/V5D21VHZ; public domain); and the NWS station measurements above.
+Austria: Datenquelle: GeoSphere Austria - <a href="https://data.hub.geosphere.at">data.hub.geosphere.at</a> (station data, the INCA
+analysis, the SNOWGRID snow analysis and the C-LAEF/AROME 1 km forecast model), licensed under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+Switzerland: <a href="https://www.slf.ch">WSL Institute for Snow and Avalanche Research SLF</a> (IMIS stations), licensed under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; Source: <a href="https://www.meteoswiss.admin.ch/services-and-publications/service/open-data.html">MeteoSwiss</a>
+(SwissMetNet stations and the central ICON-CH forecast), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+Canada: Data Source: <a href="https://weather.gc.ca/">Environment and Climate Change Canada</a> (surface weather observations, SWOB), under the
+<a href="https://eccc-msc.github.io/open-data/licence/readme_en/">Data Services End-use Licence</a>.
+Japan: Source: <a href="https://www.jma.go.jp/bosai/amedas/">Japan Meteorological Agency website</a> (AMeDAS observations), under the
+Public Data License (version 1.0). Created by SkiWithMe based on AMeDAS observations (Japan Meteorological Agency): we correct
+temperatures to the mountain's height and split precipitation into snow or rain.
+France (switched on only once a key exists): Source : <a href="https://meteo.data.gouv.fr">Météo-France</a>, under the
+<a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte Etalab 2.0</a>, with the date of each reading.
+Norway (switched on only once a key exists): Based on data from <a href="https://frost.met.no">MET Norway</a> (Frost), licensed under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p id="wx-models">Second forecast models, used to rate how sure a forecast is (they never change a shown number), and GFS's snowfall of the last 14 days to tell how old the snow is:
+NOAA's <a href="https://www.nco.ncep.noaa.gov/pmb/products/gfs/">GFS</a> (Global Forecast System, public domain), and
+<a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF open data</a> (IFS): Copyright © 2026 European Centre for
+Medium-Range Weather Forecasts (ECMWF). Source: <a href="https://www.ecmwf.int">www.ecmwf.int</a>. This data is published under a Creative
+Commons Attribution 4.0 International (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). ECMWF does not accept any
+liability whatsoever for any error or omission in the data, their availability, or for any loss or damage arising from their use.
+We changed the data: four times a day we take only the grid points nearest each mountain's summit and base, correct temperatures to
+their real heights and spread precipitation over hours (the same for GFS). In Austria GeoSphere Austria's 1 km
+model and in Switzerland the MeteoSwiss central forecast (both credited above) are used the same way.</p>
+<p id="wx-snow-analysis">Estimated snow depth at the base and summit of US resorts (an estimate, never shown as a measurement):
+National Operational Hydrologic Remote Sensing Center. 2004. Snow Data Assimilation System (SNODAS) Data Products at NSIDC, Version 1.
+Snow depth, contiguous USA, daily. Boulder, Colorado USA. NSIDC: National Snow and Ice Data Center.
+<a href="https://doi.org/10.7265/N5TB14TC">https://doi.org/10.7265/N5TB14TC</a>. Accessed daily since 2026-12-17. SNODAS is made by
+NOAA's National Weather Service (NOHRSC) and is public domain. We changed the data: once a day we take only the 1 km grid cells
+under each resort's base and summit, round the depth to whole centimetres, leave out values the analysis cannot have, and keep the last
+14 days. It is not official National Weather Service information.</p>
 <p id="wx-radar">Radar on the Mountain weather screen (USA, lower 48 states and Alaska): live radar from the
 <a href="https://www.weather.gov/">US National Weather Service</a> (MRMS, public domain). Forecast pictures: NOAA's HRRR weather model
-(public domain), drawn by the <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a> of Iowa State University.
+(public domain), drawn by the <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a> of Iowa State University,
+or, when its run is newer, drawn by us from NOAA's own files on the <a href="https://registry.opendata.aws/noaa-hrrr-pds/">NOAA Open Data Dissemination
+program</a> (Amazon Web Services; NOAA data there "are open to the public and can be used as desired").
 Shaded terrain under the weather: <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">US Geological Survey</a>,
 The National Map (public domain). We recolour the pictures, decide snow or rain in forecast pictures from the forecast temperature,
 and blend between pictures when the time slider rests between two of them.</p>
@@ -101,8 +151,18 @@ and the HRDPS weather model), under the <a href="https://eccc-msc.github.io/open
 Radar in the Alps and neighbouring Europe: <a href="https://www.dwd.de/">Deutscher Wetterdienst</a> (radar composite and the ICON-EU weather model,
 via its map service), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Based on data from Deutscher Wetterdienst, gridded
 data reproduced graphically; we recolour the pictures and decide snow or rain from the forecast temperature at the mountain.
+Radar in France and western Switzerland, when shown: Source : <a href="https://meteofrance.com/">Météo-France</a> (PIAF precipitation nowcast,
+via its <a href="https://portail-api.meteofrance.fr/">API portal</a>), under the <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte / Open Licence 2.0 (Etalab)</a>;
+we redraw its precipitation in our colours on our own map square and blend it into the ICON-EU forecast.
+The nowcast on the radar card (the first two hours after the live radar) is our own: the latest radar pictures from the sources above,
+moved along their recent motion and blended into the forecast.
 Radar in Japan: <a href="https://www.jma.go.jp/">Japan Meteorological Agency</a> (radar nowcast and precipitation forecast),
 under the Government of Japan Standard Terms of Use (version 2.0); we turn its rain steps into our colours.
+Live radar at the Swiss and Austrian mountains: Source: <a href="https://www.meteoswiss.admin.ch/services-and-publications/service/open-data.html">MeteoSwiss</a>
+(radar precipitation composite, open data), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+Radar nowcast for the next 3 hours at the Austrian and eastern Swiss mountains: <a href="https://data.hub.geosphere.at/">GeoSphere Austria</a>
+(INCA nowcast, via its data hub), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We cut both into
+pictures, recolour them and decide snow or rain from the temperature at the mountain.
 Shaded terrain under the weather outside the lower 48 states: Mapzen / AWS Terrain Tiles (see the terrain credits above).</p>
 <p id="wx-alerts">Weather alerts (winter storm, snow, ice, high wind and wind chill) in the USA: <a href="https://www.weather.gov/">US National Weather Service</a> (public domain).
 In Canada: Data Source: <a href="https://weather.gc.ca/">Environment and Climate Change Canada</a>, under the

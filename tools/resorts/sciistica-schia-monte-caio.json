@@ -1,0 +1,46 @@
+{
+ "id": "sciistica-schia-monte-caio",
+ "name": "Area Sciistica Schia Monte Caio",
+ "region": "Parma, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/333042991",
+ "include_ways": [
+  88011755,
+  217009693,
+  227066820,
+  325086705
+ ],
+ "osm_bbox": [
+  10.151,
+  44.4611,
+  10.1831,
+  44.4794
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "2e0fc1ee48df0f0fa5e9b814e1820cf679c04f34",
+  "cc": "IT",
+  "runs": 14,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "4464",
+  "web": "https://www.schiamontecaio.it"
+ },
+ "area_name": "Area Sciistica Schia Monte Caio",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Prato Grosso"
+ ],
+ "isolated_notes": {
+  "Prato Grosso": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): "
+}

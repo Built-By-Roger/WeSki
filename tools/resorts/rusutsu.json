@@ -1,0 +1,63 @@
+{
+ "id": "rusutsu",
+ "name": "ルスツリゾートスキー場, Rusutsu Resort",
+ "region": "Hokkaido Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1081650975",
+ "include_ways": [
+  207179784,
+  207179785,
+  207179786,
+  207179787,
+  207179788,
+  207179789,
+  207179790,
+  207464651,
+  207464652,
+  207464653,
+  282842056,
+  282842135,
+  282842138,
+  282842265,
+  282842309,
+  282842342,
+  282842431,
+  282842880
+ ],
+ "osm_bbox": [
+  140.8818,
+  42.7002,
+  140.9486,
+  42.762
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "24ee51415a84a991406320a88bd1bd2e7aa81030",
+  "cc": "JP",
+  "runs": 38,
+  "lifts": 18,
+  "rated": 1.0,
+  "skimap": "1322",
+  "web": "https://rusutsu.com/"
+ },
+ "area_name": "ルスツリゾートスキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "two_way_lifts": [
+  "East Gondola No.1"
+ ],
+ "isolated_lifts": [
+  "Tower Pair Lift"
+ ],
+ "isolated_notes": {
+  "Tower Pair Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Tower Pair Lift"
+}

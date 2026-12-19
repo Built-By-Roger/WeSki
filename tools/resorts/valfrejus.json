@@ -1,0 +1,42 @@
+{
+ "id": "valfrejus",
+ "name": "Valfréjus",
+ "region": "Savoie, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/4664752",
+ "include_ways": [
+  102856039,
+  102859441,
+  102859442,
+  159556785,
+  222128785,
+  222175557,
+  222175559,
+  222183687,
+  253458860
+ ],
+ "osm_bbox": [
+  6.6227,
+  45.1293,
+  6.6869,
+  45.1827
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "3150d08706183824af7f70226eaa2222400b8a64",
+  "cc": "FR",
+  "runs": 41,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "789",
+  "web": "https://www.valfrejus.ski/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "source": "Salzburger Sportwelt interactive map data (winter.intermaps.com/salzburger_sportwelt/data, 2026-12-14): Shuttleberg pistes with name and difficulty, checked against shuttleberg.com's piste map",
+ "fetched": "2026-12-15",
+ "runs": {
+  "Absolut Panoramapiste": 1,
+  "Absolut Piste": 2,
+  "Absolut Piste am Park": 2,
+  "Beginner Area Flachauwinkl": 1,
+  "Beginner Area Kleinarl": 1,
+  "Bubble Piste": 2,
+  "Champion Piste": 3,
+  "Family Piste": 1,
+  "Family Piste Steilhang": 2,
+  "Family Run Absolut - Family": 1,
+  "Family Run Kleinarl": 1,
+  "Family Run Powder": 1,
+  "Family Run Sunshine": 1,
+  "Sunshine Piste": 2
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,47 @@
+{
+ "id": "snow-park-oze-tokura",
+ "name": "スノーパーク尾瀬戸倉, Snow Park Oze Tokura",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/911521626",
+ "include_ways": [
+  503228251,
+  503228252,
+  503228256,
+  503228257,
+  503228258,
+  911521625
+ ],
+ "osm_bbox": [
+  139.2326,
+  36.8442,
+  139.2566,
+  36.8598
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "dde3c5d0f5b311f6006de64cc3d1259b953432a0",
+  "cc": "JP",
+  "runs": 9,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1464",
+  "web": "https://ozetokura.co.jp/snowpark/"
+ },
+ "area_name": "スノーパーク尾瀬戸倉",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "第4ペアリフト"
+ ],
+ "isolated_notes": {
+  "第4ペアリフト": "rule: not joined to the rest of the lifts on the map"
+ }
+}

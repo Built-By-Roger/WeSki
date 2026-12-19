@@ -21,6 +21,6 @@ about: A piece of work to build or fix, written so anyone (or a fresh Claude ses
 
 ## Releasable when
 
-<!-- What must be true before this is merged to the deploy branch (merging deploys to the live site). -->
+<!-- What must be true before this is merged to main: it then goes live with the next release, whoever publishes it. -->
 
 Depends on:

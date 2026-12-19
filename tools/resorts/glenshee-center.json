@@ -1,0 +1,58 @@
+{
+ "id": "glenshee-center",
+ "name": "Glenshee Ski Center",
+ "region": "Aberdeenshire, GB",
+ "tz": "Europe/London",
+ "auto": true,
+ "area_osm": "way/1266093483",
+ "include_ways": [
+  94231697,
+  94569397,
+  94569400,
+  94569404,
+  94569859,
+  94635658,
+  94639012,
+  94816797,
+  94816808,
+  94818010,
+  94818013,
+  94818014,
+  94818015,
+  94818016,
+  94818754,
+  94818876,
+  112261535,
+  112261536,
+  112318252,
+  259219180,
+  259219660,
+  1547698359
+ ],
+ "osm_bbox": [
+  -3.4422,
+  56.8729,
+  -3.3604,
+  56.8993
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "92ec4cdfb514f61000d0f4c9344fc1484d452901",
+  "cc": "GB",
+  "runs": 40,
+  "lifts": 22,
+  "rated": 1.0,
+  "skimap": "1051",
+  "web": "https://www.ski-glenshee.co.uk/"
+ },
+ "area_name": "Glenshee Ski Center",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "7 runs drawn twice"
+}

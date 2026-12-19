@@ -1,0 +1,38 @@
+{
+ "id": "hakkai-sanroku",
+ "name": "八海山山麓スキー場, Hakkai Sanroku",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/1039248004",
+ "include_ways": [
+  627191081,
+  627191082
+ ],
+ "osm_bbox": [
+  138.9687,
+  37.1519,
+  138.983,
+  37.1648
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "cdd4f8e29bba74182daebaf65873deb00bf213c6",
+  "cc": "JP",
+  "runs": 6,
+  "lifts": 2,
+  "rated": 1.0,
+  "skimap": "1482",
+  "web": "https://hakkai36.com/"
+ },
+ "area_name": "八海山山麓スキー場",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "hold": "only 6 runs on the map (OpenStreetMap is missing most of them)"
+}

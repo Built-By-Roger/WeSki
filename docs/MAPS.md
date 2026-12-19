@@ -48,7 +48,8 @@ a piste colour. Each resort has a treeline, above which open ground is drawn as 
 
 Ratings are checked against each resort's own published list: `python3 tools/official_ratings.py check <id>` compares
 the map with `tools/official/<id>.json`, and the zones step applies that file on every build, so the resort's rating
-wins over the map data. Every built resort has been checked; `CLAUDE.md` lists the source used for each.
+wins over the map data. Where no list has been read yet, the app says the ratings are not
+checked; `docs/TRAIL_RATINGS.md` has the rules and the sources used.
 
 ## Checking accuracy
 
@@ -111,14 +112,16 @@ easier one, and a step above the limit is never dropped as too short.
 
 1. Write `tools/resorts/<id>.json`: `id`, `name`, `region`, `tz`, `area_name` (the name of the resort's
    `landuse=winter_sports` area in OpenStreetMap, used to keep neighbouring ski areas out), optional
-   `slow_zone_trails`, `parks`, `parks_between`, `two_way_lifts`, `skip_pois`, `zones_source`, `rename` (name
+   `slow_zone_trails`, `parks`, `parks_between`, `two_way_lifts`, `skip_pois`, `poi_names` ({OpenStreetMap name: the resort's spelling}
+   for misspelled places; since 2026-12-15 a named building that carries a lift's name is left out as a place: it is
+   the lift's station), `zones_source`, `rename` (name
    corrections), `base_link` (how far apart two lift bases may be and still be one base area), `isolated_lifts` (a
    village tow that really is not connected), `building_range`, `poi_range` (keep only places this close to the skiing,
    for resort towns), `dem_only` (drop what the elevation model does not cover), `extra_lifts` (railways and funiculars
    used as lifts: station `[lon, lat]` points, `kind` train/funicular and `rail: true` to follow the mapped track),
    `links` (hand-made joins: a summit tunnel between stations, a lift top to a trail, or `"trail:Name"` first for a run
    that stops short of a lift base), `cell` (terrain grid spacing; chosen automatically for very large resorts).
-   `CLAUDE.md` lists the newer keys (`extra_trails`, `way_names`, `split_ways`, `shift_m` and others).
+   `docs/MAP_CONFIG.md` lists the newer keys (`extra_trails`, `way_names`, `split_ways`, `shift_m` and others).
 2. Download an OSM extract covering it (`tools/dev/osmget.py`) and an elevation model: USGS 1 m DEM tiles (The National
    Map) in the USA, `tools/fetch_dem.py` for Switzerland, France, Austria and Japan. Any GeoTIFF in a metric projection
    works.
@@ -146,13 +149,14 @@ tests/            unit tests (routing, tracker, group rules, resort data, transl
 
 ## Hosting and deploys
 
-`.github/workflows/deploy.yml` runs the tests, builds, and deploys on every push to `main`. It uses
+`.github/workflows/deploy.yml` runs the tests, then puts a merge to `main` on the test site and a published release on
+the live site ("Publishing a release" in [`DEVELOPMENT_PROCESS.md`](DEVELOPMENT_PROCESS.md)). The live deploy uses
 `wrangler.assets.jsonc`, which uploads the app and map data as Cloudflare static assets (so resort data is not bound by
-the 3 MB Worker limit; the resorts are tens of MB) and leaves the Worker to serve `/api/*` only. It needs two repository
-secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+the 3 MB Worker limit; the resorts are tens of MB) and leaves the Worker to serve `/api/*` only. It needs two
+secrets: `CLOUDFLARE_API_TOKEN` (in the `production` environment, #324) and `CLOUDFLARE_ACCOUNT_ID`.
 
 `npm run deploy` embeds the files in the Worker instead and only fits while the data stays under 3 MB compressed, which
-it no longer does: deploy by merging a pull request.
+it no longer does: go live by publishing a release.
 
 Everything runs on Cloudflare's free tier. A group's shared locations are deleted when its creator closes it or after
 12 hours without activity.

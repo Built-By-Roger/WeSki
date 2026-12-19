@@ -1,0 +1,46 @@
+{
+ "id": "montecampione",
+ "name": "Montecampione",
+ "region": "Brescia, Italy",
+ "tz": "Europe/Rome",
+ "auto": true,
+ "area_osm": "way/1577873296",
+ "include_ways": [
+  165611154,
+  165611156,
+  165611157,
+  165611158
+ ],
+ "osm_bbox": [
+  10.1785,
+  45.8055,
+  10.2537,
+  45.8453
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "852f8d826e6b2c457f3b07d100f5498895925878",
+  "cc": "IT",
+  "runs": 33,
+  "lifts": 4,
+  "rated": 0.879,
+  "skimap": "2077",
+  "web": "https://www.consorziomontecampione.it/"
+ },
+ "area_name": "Montecampione",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "Gardena"
+ ],
+ "isolated_notes": {
+  "Gardena": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "only 2 of 46 run pieces reachable from a lift; 25 runs no lift reaches; 18 dead-end runs"
+}

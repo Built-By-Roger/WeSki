@@ -13,6 +13,7 @@ export const LAYOUTS = {
   google: { W: 1242, H: 2208, phone: 'android' },
   tablet7: { W: 1200, H: 1920, phone: 'tablet' },
   tablet10: { W: 1600, H: 2560, phone: 'tablet' },
+  ipad: { W: 2064, H: 2752, phone: 'tablet' },
 };
 
 const peaks = (W, H) => {

@@ -1,0 +1,23 @@
+{
+ "id": "galsterberg",
+ "reachable": [
+  31,
+  31
+ ],
+ "auto_joins": 2,
+ "rule_joins": [],
+ "stuck_lift_ends": [],
+ "climbing_runs": 0,
+ "raised": 0,
+ "official": null,
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "notes": [
+  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [13.8552, 47.3726, 13.8787, 47.4087] to [13.8498, 47.3688, 13.8826, 47.4282]"
+ ],
+ "seconds": 67,
+ "failed": null,
+ "built": "2026-12-13"
+}

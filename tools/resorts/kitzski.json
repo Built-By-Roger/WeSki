@@ -102,6 +102,7 @@
   "Bichlalmlift",
   "Gaisberg",
   "Schatzerlift",
+  "Silberstube",
   "Sun Cord Reith",
   "Sun Kid Aschau",
   "Übungslift Aschau",
@@ -114,7 +115,8 @@
   "Sun Kid Aschau": "looked at 2026-11-24: a moving carpet in the Aschau village practice area; no run leads from it back to the other lifts (ski bus)",
   "Schatzerlift": "looked at 2026-11-24: a small valley drag lift (resort's list: E2/E7 Schatzerlift, Reith side); no run leads from it back to the other lifts",
   "Übungslift Reith": "looked at 2026-11-24: a practice lift in the village of Reith, not joined to the ski area by any run; skiers come by road",
-  "Sun Cord Reith": "looked at 2026-11-24: a moving carpet in the Reith village practice area, not joined to the ski area by any run"
+  "Sun Cord Reith": "looked at 2026-11-24: a moving carpet in the Reith village practice area, not joined to the ski area by any run",
+  "Silberstube": "rule: tubing or sledding lift"
  },
  "rename": {
   "Larchenhang": "Lärchenhang",
@@ -136,5 +138,19 @@
   ]
  ],
  "links_note": "Ski route 52 Stuckkogel starts on the Stuckkogel summit, about 1.1 km and 280 m above the Bichlalm lift's top: skiers walk up from the lift (hike link).",
- "include_ways_note": "307618278 removed: OpenSkiMap assigns this 'Panoramabahn' chair (near St. Johann in Tirol, 12.57 E 47.48 N, 15 km away) to KitzSki, but it is not a KitzSki lift"
+ "include_ways_note": "307618278 removed: OpenSkiMap assigns this 'Panoramabahn' chair (near St. Johann in Tirol, 12.57 E 47.48 N, 15 km away) to KitzSki, but it is not a KitzSki lift",
+ "skip_pois": [
+  "Aufbahrungshalle",
+  "Bienenlehrpfad",
+  "Der Karstweg",
+  "ESTW Kitzbühel",
+  "Pausenhof Volkschule",
+  "Schneezentrale",
+  "Sender Kitzbüheler Horn",
+  "Spielplatz in der Kneippanlage",
+  "UST Kirchberg Unterm Rain",
+  "Wählamt Jochberg",
+  "Wählamt Kitzbühel",
+  "ehem. Bergstation Fleckalmbahn"
+ ]
 }

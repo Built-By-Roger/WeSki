@@ -1,0 +1,48 @@
+{
+ "id": "muica-snow",
+ "name": "ムイカスノーリゾート, Muica Snow",
+ "region": "Niigata Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/626857453",
+ "include_ways": [
+  626857465,
+  626857466,
+  626857467,
+  626857468,
+  626857469,
+  626857470
+ ],
+ "osm_bbox": [
+  138.826,
+  37.0651,
+  138.851,
+  37.0811
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "fb7f7f629b5cd983c02e33537523f4623809a6a8",
+  "cc": "JP",
+  "runs": 8,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1507",
+  "web": "https://www.muikamachi.com/ski/"
+ },
+ "area_name": "ムイカスノーリゾート",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Lift"
+ ],
+ "isolated_notes": {
+  "Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "hold": "lifts not joined to the rest of the map (isolated by rule): Lift, Lift, Lift, Lift, Lift"
+}

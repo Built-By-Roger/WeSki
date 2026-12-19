@@ -1,0 +1,39 @@
+{
+ "id": "bjorli-skisenter",
+ "name": "Bjorli Skisenter",
+ "region": "Innlandet, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/7909071",
+ "include_ways": [
+  231250721,
+  542405772,
+  542406712,
+  542478251,
+  542478252,
+  542479633
+ ],
+ "osm_bbox": [
+  8.1968,
+  62.2576,
+  8.2488,
+  62.2951
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "f0f1464ccf3931c0f102675ad57d66599b2391af",
+  "cc": "NO",
+  "runs": 13,
+  "lifts": 6,
+  "rated": 0.923,
+  "skimap": "4064",
+  "web": "https://www.bjorliskisenter.no/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "saint-hilaire-du-touvet",
+ "name": "Saint-Hilaire-du-Touvet",
+ "region": "Isère, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "way/549191825",
+ "include_ways": [
+  211913619,
+  211913621,
+  211913623,
+  211913624,
+  211913626
+ ],
+ "osm_bbox": [
+  5.868,
+  45.3087,
+  5.8898,
+  45.3191
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "a61939dffc59f43583d40ef883df7b537f16f0f5",
+  "cc": "FR",
+  "runs": 13,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "4522",
+  "web": "https://www.station-ski-saint-hilaire.fr"
+ },
+ "area_name": "Saint-Hilaire-du-Touvet",
+ "area_buffer": 300,
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

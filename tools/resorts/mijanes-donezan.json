@@ -1,0 +1,44 @@
+{
+ "id": "mijanes-donezan",
+ "name": "Mijanès-Donezan",
+ "region": "Ariège, France",
+ "tz": "Europe/Paris",
+ "auto": true,
+ "area_osm": "relation/3958409",
+ "include_ways": [
+  265425803,
+  265426324,
+  265426325,
+  265426326,
+  265426327
+ ],
+ "osm_bbox": [
+  1.9976,
+  42.7139,
+  2.0205,
+  42.7316
+ ],
+ "dem": {
+  "source": "ign"
+ },
+ "openskimap": {
+  "id": "80d2fcf669a623c95125a81ccaa82ebe067846a5",
+  "cc": "FR",
+  "runs": 18,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "871",
+  "web": "https://www.ski-mijanes.fr/"
+ },
+ "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Luges"
+ ],
+ "isolated_notes": {
+  "Luges": "rule: tubing or sledding lift"
+ }
+}

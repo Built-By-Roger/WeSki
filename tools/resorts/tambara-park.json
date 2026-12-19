@@ -1,0 +1,41 @@
+{
+ "id": "tambara-park",
+ "name": "たんばらスキーバーク, Tambara Ski Park",
+ "region": "Gunma Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/911279404",
+ "include_ways": [
+  293704317,
+  293704330,
+  293704345,
+  293704346,
+  293704347,
+  293704349
+ ],
+ "osm_bbox": [
+  139.0639,
+  36.7691,
+  139.095,
+  36.7962
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "35dec505c53414e3c54b6e45c522e85047ab855c",
+  "cc": "JP",
+  "runs": 8,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "1465",
+  "web": "https://www.tambara.co.jp/lavenderpark/"
+ },
+ "area_name": "たんばらスキーバーク",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

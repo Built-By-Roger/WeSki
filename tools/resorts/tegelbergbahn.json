@@ -1,0 +1,40 @@
+{
+ "id": "tegelbergbahn",
+ "name": "Tegelbergbahn",
+ "region": "Bavaria, Germany",
+ "tz": "Europe/Berlin",
+ "auto": true,
+ "area_osm": "relation/19420827",
+ "include_ways": [
+  24555306,
+  30159694,
+  122951201,
+  122951350,
+  262898270,
+  262898272,
+  1551193376
+ ],
+ "osm_bbox": [
+  10.7453,
+  47.552,
+  10.7939,
+  47.5795
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "9a10ccf06281008007b4cf64ad6d41dd2cde7423",
+  "cc": "DE",
+  "runs": 8,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "4213",
+  "web": "https://www.tegelbergbahn.de"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

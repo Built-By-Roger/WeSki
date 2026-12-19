@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { regionParts, regionChoices, inRegion, groupsOf, toggleRegion, regionSummary, stateOn, dropOf, placeMatches, panelCount, sortPlaces, liftGroup, isGroomed, itemMatches, orderItems } from '../src/filters.js';
+import { regionParts, regionChoices, inRegion, groupsOf, toggleRegion, regionSummary, stateOn, dropOf, placeMatches, panelCount, sortPlaces, START_FILTERS, DEFAULT_SORT, cleanStartFilters, liftGroup, isGroomed, itemMatches, orderItems } from '../src/filters.js';
 
 const P = [
   { id: 'stowe', name: 'Stowe', region: 'Vermont, USA', trails: 116, top: 1339, base: 390, available: true, checked: true },
@@ -62,6 +62,7 @@ describe('mountain filters', () => {
     expect(order('', { last: 'auto', favs: new Set(['cat']) })).toEqual(['auto', 'cat', 'stowe', 'zer', 'soon']);
     expect(order('near')).toEqual(['cat', 'auto', 'stowe', 'soon', 'zer']);
     expect(order('name')).toEqual(['auto', 'cat', 'soon', 'stowe', 'zer']);
+    expect(order('suggested', { last: 'auto', favs: new Set(['cat']) })).toEqual(['auto', 'cat', 'stowe', 'zer', 'soon']);
     expect(order('runs')).toEqual(['zer', 'stowe', 'auto', 'cat', 'soon']);
     expect(order('vert')[0]).toBe('zer');
     expect(order('vert').at(-1)).toBe('soon');
@@ -159,5 +160,48 @@ describe('region tick boxes', () => {
   it('counts as one filter on the button', () => {
     expect(panelCount({ region: [] })).toBe(0);
     expect(panelCount({ region: ['c:USA', 'c:Canada'] })).toBe(1);
+  });
+});
+
+describe('mountain list order and saved filters (#544)', () => {
+  const rows = (names) => names.map((name, i) => ({ r: { id: 'm' + i, name }, i, d: 0 }));
+  const names = (list, sort, o) => sortPlaces(rows(list), sort, o).map((x) => x.r.name);
+  it('lists A to Z by name with nothing chosen, the first time too', () => {
+    expect(DEFAULT_SORT).toBe('name');
+    expect(START_FILTERS.sort).toBe('name');
+    expect(cleanStartFilters(null).sort).toBe('name');
+    expect(names(['Stowe', 'Alta', 'Mad River Glen', 'Big Sky'], START_FILTERS.sort)).toEqual(['Alta', 'Big Sky', 'Mad River Glen', 'Stowe']);
+    // the A to Z order is not a choice the Filters badge counts
+    expect(panelCount(START_FILTERS)).toBe(0);
+    expect(panelCount({ sort: 'suggested' })).toBe(1);
+  });
+  it('sorts accents and capitals the way people read them', () => {
+    expect(names(['Zinal', 'Élan', 'alta', 'Engelberg', 'Avoriaz', 'Ëtte'], 'name', { lang: 'fr' })).toEqual(['alta', 'Avoriaz', 'Élan', 'Engelberg', 'Ëtte', 'Zinal']);
+    expect(names(['Les 2 Alpes', 'Les 10 Pics', 'Les Arcs'], 'name')).toEqual(['Les 2 Alpes', 'Les 10 Pics', 'Les Arcs']);
+    expect(names(['B', 'A'], 'name', { lang: 'not a language' })).toEqual(['A', 'B']);
+  });
+  it('puts the last mountain visited first under A to Z, but not under Nearest or another order', () => {
+    const list = rows(['Stowe', 'Alta', 'Jay Peak']);
+    const ids = (sort) => sortPlaces(list, sort, { last: 'm0' }).map((x) => x.r.name);
+    expect(ids('name')).toEqual(['Stowe', 'Alta', 'Jay Peak']);
+    expect(ids('near')[0]).toBe('Stowe');   // all at 0 km here: the usual order decides
+    expect(sortPlaces(list.map((x, i) => ({ ...x, d: [9, 1, 5][i] })), 'near', { last: 'm0' }).map((x) => x.r.name)).toEqual(['Alta', 'Jay Peak', 'Stowe']);
+  });
+  it('restores saved filters, and drops what no longer exists or is not valid', () => {
+    const known = { passes: ['epic', 'ikon'], regions: regionChoices(P) };
+    const saved = { fav: true, downloaded: false, checked: true, region: ['c:USA', 's:Valais|Switzerland'], pass: 'ikon', vmin: 300, sort: 'vert', q: 'stowe' };
+    const f = cleanStartFilters(saved, known);
+    expect(f).toEqual({ fav: true, downloaded: false, checked: true, region: ['c:USA', 's:Valais|Switzerland'], pass: 'ikon', vmin: 300, sort: 'vert' });
+    expect(f).not.toHaveProperty('q');   // search text is never kept
+    // a pass that was removed, a region with no mountains left: ignored, so they cannot hide every mountain
+    expect(cleanStartFilters({ ...saved, pass: 'gone', region: ['c:Narnia', 's:Vermont|USA', 's:Atlantis|USA'] }, known)).toMatchObject({ pass: '', region: ['s:Vermont|USA'] });
+    // wrong kinds back to the defaults
+    expect(cleanStartFilters({ fav: 'yes', checked: 1, region: 'c:USA', pass: '<b>', vmin: -5, sort: 'near' })).toEqual({ ...START_FILTERS });
+    expect(cleanStartFilters({ vmin: 1e9, sort: 'runs', region: [5, 'c:USA', 'c:USA', 'x'.repeat(99)] })).toMatchObject({ vmin: 0, sort: 'runs', region: ['c:USA'] });
+    expect(cleanStartFilters('junk')).toEqual({ ...START_FILTERS });
+    expect(cleanStartFilters([1])).toEqual({ ...START_FILTERS });
+    // what is restored passes the same filter rules
+    const ctx = { favs: new Set(['stowe']), downloaded: new Set(), passes: { ikon: new Set(['stowe', 'zer']) } };
+    expect(P.filter((r) => placeMatches(r, { ...f, checked: false }, ctx)).map((r) => r.id)).toEqual(['stowe']);
   });
 });

@@ -1,0 +1,32 @@
+{
+ "source": "resort map (skimap.org)",
+ "fetched": "2026-12-14",
+ "runs": {
+  "Aigle": 2,
+  "Airelles": 2,
+  "Bambi": 0,
+  "Belette": 1,
+  "Bergerie": 2,
+  "Caïrn": 2,
+  "Chamois": 2,
+  "Deux Etoiles": 0,
+  "Dolines Hautes": 1,
+  "Le Lièvre": 2,
+  "Le Loup": 2,
+  "Le Tétras": 2,
+  "Le Vallon": 3,
+  "Les Combes": 1,
+  "Les Dolines": 1,
+  "Les Pins": 2,
+  "Marmottes": 2,
+  "Marmottons": 2,
+  "Mur": 3,
+  "P'tit Loup": 0,
+  "Perdrix": 2,
+  "Promenade": 1,
+  "Retour Station": 1,
+  "Stade": 2,
+  "Écureuils": 0
+ },
+ "scheme": "colour"
+}

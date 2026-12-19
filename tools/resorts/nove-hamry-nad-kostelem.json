@@ -1,0 +1,39 @@
+{
+ "id": "nove-hamry-nad-kostelem",
+ "name": "Nové Hamry - Nad kostelem",
+ "region": "Karlovy Vary, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "way/1280694278",
+ "include_ways": [
+  206520761,
+  206520762,
+  206520764
+ ],
+ "osm_bbox": [
+  12.7133,
+  50.3601,
+  12.7271,
+  50.369
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "01dc2f84f652a0073c6dfd106d0c1f2c415d4425",
+  "cc": "CZ",
+  "runs": 7,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": null,
+  "web": null
+ },
+ "area_name": "Nové Hamry - Nad kostelem",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "only 7 runs on the map (OpenStreetMap is missing most of them)"
+}

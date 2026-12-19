@@ -1,0 +1,25 @@
+{
+ "source": "Togakushi Gelaende Map 2022-26 (skimap.org map 32324), course colours read by hand; Japanese scheme: blue and green beginner, red intermediate, black advanced",
+ "fetched": "2026-12-15",
+ "runs": {
+  "お仙水コース": 0,
+  "しらかばコース": 2,
+  "とがっきーAコース": 2,
+  "とがっきーBコース": 2,
+  "とがっきーCコース": 0,
+  "アドベンチャーコース": 3,
+  "グランドコース": 3,
+  "シルバーコース": 3,
+  "スイートコース": 2,
+  "チャレンジコース": 3,
+  "チャンピオンコース": 3,
+  "ドリームコース": 0,
+  "パノラマコース": 2,
+  "パラダイスコース": 3,
+  "フレッシュコース": 3,
+  "メノウコース": 2,
+  "岩戸コース": 2,
+  "高妻コース": 2
+ },
+ "scheme": "colour"
+}

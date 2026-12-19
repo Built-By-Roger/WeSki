@@ -1,0 +1,39 @@
+{
+ "id": "sisorarfiit-skiliften",
+ "name": "Sisorarfiit Skiliften",
+ "region": "Kommuneqarfik Sermersooq, GL",
+ "tz": "America/Nuuk",
+ "auto": true,
+ "area_osm": "way/1495625011",
+ "include_ways": [
+  1134078940,
+  1134078948,
+  1134685610
+ ],
+ "osm_bbox": [
+  -51.6778,
+  64.185,
+  -51.6351,
+  64.1946
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "c8839b9b25b7eceb3c8d8ed1e545c31efcc8b046",
+  "cc": "GL",
+  "runs": 13,
+  "lifts": 3,
+  "rated": 0.846,
+  "skimap": "3292",
+  "web": "https://www.skilift.gl/"
+ },
+ "area_name": "Sisorarfiit Skiliften",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "hold": "17% of the run length has no rating in OpenStreetMap"
+}

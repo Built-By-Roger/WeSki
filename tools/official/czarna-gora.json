@@ -1,0 +1,25 @@
+{
+ "source": "skimap.org trail map",
+ "fetched": "2026-12-15",
+ "runs": {
+  "A": 3,
+  "B FIS": 2,
+  "Bartusiowa Polana": 1,
+  "C FIS": 2,
+  "Czarodziejska Polana": 1,
+  "D FIS": 2,
+  "E": 2,
+  "F FIS": 2,
+  "G": 1,
+  "H": 1,
+  "I": 1,
+  "J": 1,
+  "K": 1,
+  "L": 1,
+  "M": 1,
+  "Misiowa Polana": 1,
+  "N": 1,
+  "Saneczkowa Polana": 1
+ },
+ "scheme": "colour"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "valdres-alpinsenter",
+ "name": "Valdres Alpinsenter",
+ "region": "Innlandet, Norway",
+ "tz": "Europe/Oslo",
+ "auto": true,
+ "area_osm": "relation/3860805",
+ "include_ways": [
+  40530471,
+  40530478,
+  40530479,
+  261802901,
+  665147909
+ ],
+ "osm_bbox": [
+  9.4117,
+  60.929,
+  9.4522,
+  60.9439
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "073d7ad023fd775e6fcde2d37cd1eb68b3a7a4ee",
+  "cc": "NO",
+  "runs": 13,
+  "lifts": 5,
+  "rated": 0.846,
+  "skimap": "14577",
+  "web": "https://aurdal.no/skisenter/"
+ },
+ "area_name": "Valdres Alpinsenter",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

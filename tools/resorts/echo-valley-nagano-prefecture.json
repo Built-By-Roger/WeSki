@@ -1,0 +1,42 @@
+{
+ "id": "echo-valley-nagano-prefecture",
+ "name": "エコーバレー, Echo Valley",
+ "region": "Nagano Prefecture, Japan",
+ "tz": "Asia/Tokyo",
+ "auto": true,
+ "area_osm": "way/664629852",
+ "include_ways": [
+  454331160,
+  454331162,
+  454331163,
+  454331164,
+  454331165,
+  454331169,
+  454331170
+ ],
+ "osm_bbox": [
+  138.1866,
+  36.11,
+  138.2148,
+  36.1258
+ ],
+ "dem": {
+  "source": "gsi"
+ },
+ "openskimap": {
+  "id": "b44d3a44811e3f08c6b638ee14e66648ba7ee1d3",
+  "cc": "JP",
+  "runs": 16,
+  "lifts": 7,
+  "rated": 1.0,
+  "skimap": "1595",
+  "web": "https://www.echovalley.co.jp/"
+ },
+ "area_name": "エコーバレー",
+ "area_buffer": 300,
+ "terrain_source": "GSI Japan 5 m DEM (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ }
+}

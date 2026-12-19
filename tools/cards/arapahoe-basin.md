@@ -1,6 +1,6 @@
 # Arapahoe Basin (arapahoe-basin)
 
-Built 2026-11-24 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-14 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
 
 **170 runs (164 named, 69.8 km), 9 lifts. 3 things to look at.**
 
@@ -15,7 +15,7 @@ Built 2026-11-24 by tools/pipeline.py. Terrain: reused from the work folder.
 - info: 5 run pieces hidden (not on the resort's list and not a link)  
   TJ's Cornice (1221229107, 395 m): hidden by hand: East Wall line named in OpenStreetMap only; not on the resort trail report (mtnpowder feed, East Wall area lists Land of the Giants, North Pole, Corner Chute, the Y chutes, Tree Chutes, Snorkel Nose, Willy's Wide, Below the Traverse); its top is reached by nothing on the map; Hershey Highway (1221229108, 391 m): hidden by hand: East Wall line named in OpenStreetMap only; not on the resort trail report (mtnpowder feed, East Wall area lists Land of
 - info: audit: flat black: 1, run climbs: 1
-- info: same counts as the previous build
+- info: change from the previous build: runs 169 -> 170, km 69.7 -> 69.8
 - pass: ratings checked against the resort's own list  
   168 on the list, 245 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 9 of 9 on the map

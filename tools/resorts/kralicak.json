@@ -1,0 +1,41 @@
+{
+ "id": "kralicak",
+ "name": "Ski Králičák",
+ "region": "Olomouc, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "area_osm": "way/1034921821",
+ "include_ways": [
+  206970845,
+  206970849,
+  206970850,
+  1092590194,
+  1092590195,
+  1247661424
+ ],
+ "osm_bbox": [
+  16.8823,
+  50.1569,
+  16.9137,
+  50.1809
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "b695e8603a53d163e3a1b7b1575dd5cdfc260e6f",
+  "cc": "CZ",
+  "runs": 17,
+  "lifts": 6,
+  "rated": 1.0,
+  "skimap": "14237",
+  "web": "https://www.mujkralicak.cz/"
+ },
+ "area_name": "Ski Králičák",
+ "area_buffer": 300,
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ }
+}

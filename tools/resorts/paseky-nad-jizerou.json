@@ -1,0 +1,45 @@
+{
+ "id": "paseky-nad-jizerou",
+ "name": "Paseky nad Jizerou",
+ "region": "Liberec, Czechia",
+ "tz": "Europe/Prague",
+ "auto": true,
+ "include_ways": [
+  31912758,
+  45272632,
+  45272640,
+  311095095,
+  311095097
+ ],
+ "osm_bbox": [
+  15.3745,
+  50.719,
+  15.3974,
+  50.7334
+ ],
+ "dem": {
+  "source": "copernicus"
+ },
+ "openskimap": {
+  "id": "7c2c8e81da96a6c707e4cacc6bc5ca9348b5645b",
+  "cc": "CZ",
+  "runs": 10,
+  "lifts": 5,
+  "rated": 1.0,
+  "skimap": "14197",
+  "web": "https://www.skipaseky.cz/en/"
+ },
+ "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
+ "terrain_res": 30,
+ "terrain_shares": {
+  "30m": 100.0
+ },
+ "isolated_lifts": [
+  "MLV 75",
+  "Pizár"
+ ],
+ "isolated_notes": {
+  "MLV 75": "rule: not joined to the rest of the lifts on the map",
+  "Pizár": "rule: not joined to the rest of the lifts on the map"
+ }
+}

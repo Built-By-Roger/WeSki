@@ -1,0 +1,39 @@
+{
+ "id": "hockley-valley",
+ "name": "Hockley Valley",
+ "region": "Ontario, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "way/1254864403",
+ "include_ways": [
+  207368854,
+  207368855,
+  207368856,
+  207368857
+ ],
+ "osm_bbox": [
+  -80.0552,
+  43.9703,
+  -80.0406,
+  43.9804
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "c734de639710750e1b338f9d173779f6224e56a2",
+  "cc": "CA",
+  "runs": 17,
+  "lifts": 4,
+  "rated": 1.0,
+  "skimap": "123",
+  "web": "https://www.hockley.com/"
+ },
+ "area_name": "Hockley Valley Resort",
+ "area_buffer": 300,
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

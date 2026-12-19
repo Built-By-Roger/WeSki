@@ -1,0 +1,36 @@
+{
+ "id": "la-tuque",
+ "name": "Ski La Tuque",
+ "region": "Quebec, Canada",
+ "tz": "America/Toronto",
+ "auto": true,
+ "area_osm": "relation/5301048",
+ "include_ways": [
+  354951123,
+  354951125,
+  354951130
+ ],
+ "osm_bbox": [
+  -72.7802,
+  47.4271,
+  -72.7658,
+  47.4378
+ ],
+ "dem": {
+  "source": "canada"
+ },
+ "openskimap": {
+  "id": "84c596d8f923fb8981e46034320bed205e76190c",
+  "cc": "CA",
+  "runs": 19,
+  "lifts": 3,
+  "rated": 0.895,
+  "skimap": "2225",
+  "web": "https://www.ville.latuque.qc.ca/fr/loisirs-et-culture/ski-la-tuque/informations-generales"
+ },
+ "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "1m": 100.0
+ }
+}

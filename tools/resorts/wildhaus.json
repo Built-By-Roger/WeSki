@@ -1,0 +1,48 @@
+{
+ "id": "wildhaus",
+ "name": "Wildhaus",
+ "region": "Saint Gallen, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/12018854",
+ "include_ways": [
+  4960952,
+  4960991,
+  4961014,
+  4961021,
+  852784007,
+  884870427,
+  1151617680,
+  1557959979,
+  1557959980
+ ],
+ "osm_bbox": [
+  9.3178,
+  47.1518,
+  9.445,
+  47.2076
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "a044deedf9fb7f84d9cd7c15b0d503403da71c2e",
+  "cc": "CH",
+  "runs": 35,
+  "lifts": 9,
+  "rated": 1.0,
+  "skimap": "1021",
+  "web": "https://www.wildhaus.ch/"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Magic carpet"
+ ],
+ "isolated_notes": {
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ }
+}

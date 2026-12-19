@@ -1,0 +1,42 @@
+{
+ "id": "degersheim",
+ "name": "Degersheim",
+ "region": "Appenzell Ausserrhoden, Switzerland",
+ "tz": "Europe/Zurich",
+ "auto": true,
+ "area_osm": "relation/9268239",
+ "include_ways": [
+  329360247,
+  329360248,
+  1416997665
+ ],
+ "osm_bbox": [
+  9.1916,
+  47.3546,
+  9.206,
+  47.3722
+ ],
+ "dem": {
+  "source": "swiss"
+ },
+ "openskimap": {
+  "id": "d5eb86638cb6f906a2958190e3eb29ca215d8695",
+  "cc": "CH",
+  "runs": 10,
+  "lifts": 3,
+  "rated": 1.0,
+  "skimap": "17947",
+  "web": "https://www.skilift-degersheim.ch"
+ },
+ "terrain_source": "swisstopo swissALTI3D 2 m (other 100%)",
+ "terrain_res": 1,
+ "terrain_shares": {
+  "other": 100.0
+ },
+ "isolated_lifts": [
+  "Fuchsacker 2"
+ ],
+ "isolated_notes": {
+  "Fuchsacker 2": "rule: not joined to the rest of the lifts on the map"
+ }
+}
