@@ -27,6 +27,7 @@ export const MAP_HELP_PER_NETWORK_PER_DAY = K_ANON - 1;
 export const SIGN_IN_MAILS = { hour: 3, day: 6, dayAll: 30 };
 export const GROUPS_PER_ACCOUNT = 3;
 export const GROUPS_PER_DAY = 10;
+export const MAX_LINK_SOURCES = 200;   // different marketing sources stored a day (worker/links.js); more count as get:other
 
 /** One per watched resort: 72 hours of weather history, the last good forecast and the forecast archive (see docs/FORECAST_HISTORY.md). */
 export class ForecastHistory extends DurableObject {
@@ -135,13 +136,16 @@ export class Accounts extends DurableObject {
     return { ok: true, at: clean.at };
   }
 
-  /** The Worker's own daily counts for the usage alerts (worker/usage.js): add a batch, kept for 60 days. */
+  /** The Worker's own daily counts for the usage alerts (worker/usage.js) and the marketing links' taps per source
+   *  (`get:<source>`, worker/links.js): add a batch, kept for 60 days. At most MAX_LINK_SOURCES different sources a
+   *  day are stored; taps for more go to `get:other`, so made-up link names cannot fill the store. */
   addUsage(day, batch) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
-    for (const [k, n] of Object.entries(batch || {}).slice(0, 50)) {
-      if (/^[a-z:-]{3,30}$/.test(k) && Number.isFinite(n) && n > 0) {
-        this.sql.exec('INSERT INTO usage VALUES (?, ?, ?) ON CONFLICT (day, k) DO UPDATE SET n = n + excluded.n', day, k, Math.round(n));
-      }
+    for (let [k, n] of Object.entries(batch || {}).slice(0, 100)) {
+      if (!(/^[a-z:-]{3,30}$/.test(k) || /^get:[a-z0-9-]{1,32}$/.test(k)) || !Number.isFinite(n) || n <= 0) continue;
+      if (k.startsWith('get:') && k !== 'get:other' && !this.one('SELECT 1 FROM usage WHERE day = ? AND k = ?', day, k)
+        && this.one("SELECT COUNT(*) AS c FROM usage WHERE day = ? AND k LIKE 'get:%'", day).c >= MAX_LINK_SOURCES) k = 'get:other';
+      this.sql.exec('INSERT INTO usage VALUES (?, ?, ?) ON CONFLICT (day, k) DO UPDATE SET n = n + excluded.n', day, k, Math.round(n));
     }
     this.sql.exec('DELETE FROM usage WHERE day < ?', new Date(Date.now() - 60 * 86400e3).toISOString().slice(0, 10));
   }

@@ -150,5 +150,6 @@ document for that subject, and dated notes in the log. Where a note and the code
 | Radar (rerun `tools/radar_coverage.py` after adding US mountains) | `docs/RADAR.md` |
 | Security headers | `docs/SECURITY_HEADERS.md` |
 | Cloudflare usage alerts | `docs/USAGE_ALERTS.md` |
+| Marketing source links (`/get/<source>`) and their counts | `docs/MARKETING_LINKS.md` |
 | Name, trademark, logo | `docs/NAME_AND_LOGO.md` |
 | Why something was done, older results, earlier plans | `docs/PROJECT_LOG.md` |
