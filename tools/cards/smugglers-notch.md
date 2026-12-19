@@ -1,19 +1,20 @@
 # Smugglers' Notch (smugglers-notch)
 
-Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-19 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**110 runs (83 named, 48.8 km), 9 lifts. Ready.**
+**111 runs (83 named, 48.8 km), 9 lifts. Ready.**
 
 - info: 2 joins made automatically (look at the longest ones on the map)  
   None bottom ski 223 m; Sir Henry's Learning Hill ski 47 m
-- info: 3 run pieces hidden (not on the resort's list and not a link)  
-  (no name) (84505595, 531 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (84505730, 53 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (84505580, 43 m): unnamed piece, not on the resort's list, leads nowhere on it
+- info: 5 run pieces hidden (not on the resort's list and not a link)  
+  (no name) (84505595, 531 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (84505730, 53 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (84505580, 43 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (910657145, 35 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (152582845, 26 m): unnamed piece, not on the resort's list, leads nowhere on it
 - info: audit: run missing: 1
-- info: same counts as the previous build
+- info: change from the previous build: runs 110 -> 111
 - pass: ratings checked against the resort's own list  
   77 on the list, 125 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 8 of 8 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
-- pass: reachable from the base: 113 of 113 run pieces
+- pass: reachable from the base: 116 of 116 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
 - pass: 0 runs climb more than 12 m
