@@ -118,8 +118,130 @@ only (no app change). Found while making the first samples (2026-12-19):
 - Encoded with x264 `-preset slow -crf 15` (about 15 Mb/s): TikTok and Instagram compress again, and a clean source
   keeps their copy sharp.
 
+## Posting automation (issue #616)
+
+The "Social posts" workflow (`.github/workflows/social-posts.yml`, code in `tools/marketing/post.mjs`, schedule in
+`tools/marketing/schedule.json`) makes the videos and posts them to Instagram as Reels (also on the feed), and the guess
+reveals as Stories. **Nothing is ever posted without Connor's Approve.** It is free: GitHub's machines and Instagram's
+own API, nothing of Meta's inside the app. TikTok stays manual for now (below).
+
+### The schedule (US Eastern)
+
+| When | Post | Made |
+| --- | --- | --- |
+| Every day, 7:30 pm | Weather: "Tomorrow" at the day's mountain | that day at 2:33 pm |
+| Mon 12:30 pm | Guess the mountain (Reel) | Sunday 2:17 pm, with the rest of the week |
+| Tue 12:30 pm | The answer to Monday's guess (Story) and a flyover (Reel) | Sunday |
+| Wed 12:30 pm | Flyover | Sunday |
+| Thu 12:30 pm | Guess the mountain | Sunday |
+| Fri 12:30 pm | The answer (Story) and a flyover of a big weekend mountain | Sunday |
+
+Mountains take turns from `rotation` in the schedule file: Killington, Stowe, Sunday River, Sugarbush, Jay Peak, Okemo,
+Sugarloaf, Loon, Mount Snow, Stratton, Whiteface, Smugglers' Notch. Tuesday and Wednesday flyovers go through the six
+smaller ones in turn (3 weeks apart), Friday's through `weekendFlyover` (the six biggest, 6 weeks apart). A guess avoids
+the mountains of that week's flyovers. The weather goes through all twelve in turn. The tests check this
+(`tests/social-schedule.test.js`).
+
+### Approving a post (Connor, on the phone)
+
+1. Around 8 am (for the 12:30 posts) and 3 pm (for the 7:30 pm weather) GitHub sends a notification: "Social posts" is
+   waiting for review. In the GitHub app: open it, or Actions → Social posts → the newest run.
+2. Look before approving: the run's page lists **Poster** (one frame of each video), **Video 1** and **Video 2** (they
+   play straight away), and each caption under "Caption of …".
+3. Press **Review deployments** → tick `social` → **Approve and deploy**. The run waits until the post time and posts
+   then; the run's page shows each post's media id and link afterwards.
+
+- **Not approved by the post time = not posted.** Approved more than 10 minutes after the post time, the run says "Not
+  posted" and stops. A run still waiting the next day is cancelled.
+- **To skip a post:** press Reject, or do nothing. To skip one in advance, add `"skip": true` to it in the schedule file.
+- **On Sunday afternoon** a run makes the whole week's flyovers and guesses so they can be looked at early (the link "All of
+  this week's videos"); there is nothing to approve on Sunday. Each weekday morning's run reuses those videos.
+- Scheduled runs on GitHub can start 15 to 30 minutes late (and very rarely not at all). That only delays the making
+  and the approval request; the post itself waits for its exact time inside the approved run. If exact timing ever
+  matters more, a Cloudflare Worker cron could start the run instead.
+- Stories posted through the API have no stickers: if you want a link sticker on a reveal, post that story by hand
+  from the TikTok kit's video instead and Reject the run.
+- A post is never posted twice: before posting, the run looks at the account's last Reels for the same caption and at
+  today's Stories. A run that is retried and cannot check, posts nothing.
+
+### Changing the schedule
+
+Edit `tools/marketing/schedule.json` (a pull request like any change). Each post is one line:
+`{ "date": "2026-12-22", "time": "12:30", "type": "flyover", "mountains": [ "jay-peak" ] }`.
+
+- `type`: `weather`, `guess` (two mountains: the answer, then the other choice), `guess-reveal`, `flyover`. (`feature` videos
+  are on hold, so the job refuses them for now.)
+- `"caption": "…"` uses your own words instead of the template; the credits line is always added at the end.
+- `"skip": true` drops a post.
+- Days after the file's last post are filled in from the rotation by themselves, so posting never stops. To see and
+  change them ahead: `node tools/marketing/schedule.mjs --weeks 3` writes three weeks into the file (and drops posts over
+  5 weeks old); `node tools/marketing/schedule.mjs --show 2026-12-22` lists one day.
+- The times of the posts are `times`, and of the making runs `jobs`; if you change `jobs`, change the crons in the
+  workflow to match (each job has a winter and a summer cron, because GitHub runs in UTC).
+
+### Trying it out (dry run)
+
+Actions → Social posts → **Run workflow**: pick `midday` or `evening`, a date, and leave **Dry run** ticked. It does
+everything (the videos, the approval, and with a token also the upload to Instagram and its processing) except the final
+publish call. Without a token it stops before any call to Instagram. A dry run does not wait for the post time.
+
+On a machine: `node tools/marketing/post.mjs plan --task midday --date 2026-12-22`, then `post.mjs render` (with the
+maps and the app running, as for `social.mjs`), then `post.mjs publish --dry-run`.
+
+### Connor's one-time setup
+
+Nothing here goes in the chat or in git: the keys go only into GitHub's secrets.
+
+1. **Instagram:** in the Instagram app, Settings → Account type and tools → Switch to professional account → **Business**.
+2. **A Meta developer app:** at developers.facebook.com, log in with Facebook, My Apps → **Create app**. Choose the use
+   case for managing content on Instagram (it is called something like "Manage messaging & content on Instagram"), and
+   give it a name such as "SkiWithMe posting". It stays in development mode: it only posts to your own account, so it
+   needs no App Review.
+3. **Instagram Login:** in the app, open **API setup with Instagram login** (Instagram product). Under "Generate access
+   tokens" press **Add account** and log in with the SkiWithMe Instagram account, allowing posting
+   (`instagram_business_basic`, `instagram_business_content_publish`). Then **Generate token** and copy it: this is a
+   long-lived token (60 days). The page also shows the account's **ID** (a long number) next to it.
+4. **GitHub environment:** repository → Settings → Environments → **New environment** `social`. Tick **Required
+   reviewers** and add yourself; leave "Prevent self-review" off. Under "Deployment branches and tags" choose **Selected
+   branches and tags** and add `main`. Save.
+5. **Secrets in that environment** (same page, "Environment secrets" → Add secret):
+   - `IG_USER_ID`: the account ID from step 3.
+   - `IG_ACCESS_TOKEN`: the token from step 3.
+   - `IG_TOKEN_KEY`: a long random password you make up (a password manager can make one; 30 characters or more). It
+     locks the refreshed token (below). You never need to type it again.
+6. **Switch it on:** Settings → Secrets and variables → Actions → **Variables** → New repository variable
+   `SOCIAL_POSTING` = `on`. To pause all posting later, change it to `off`.
+7. Try a dry run (above) and approve it: the run's page should end with "uploaded and processed …, not published (dry
+   run)". Then the schedule takes over.
+
+**The token lasts 60 days.** Each approved run refreshes it once a week and keeps the new one encrypted with
+`IG_TOKEN_KEY` (a workflow artifact named `ig-token`, unreadable without the key; GitHub gives a workflow no way to
+rewrite its own secret without a key that could change every secret of the repository). The run's page says how long
+the token is good for. It runs out when nothing is approved for 60 days (the summer): then make a new one as in step 3
+and replace `IG_ACCESS_TOKEN` (the stored copy is dropped by itself when the secret changes). Without `IG_TOKEN_KEY`
+nothing is refreshed and a new token is needed every 60 days.
+
+**If posting fails with "no upload address" or the upload is refused:** Meta documents the resumable upload (sending
+the video straight from GitHub's machine, with no public web address) for apps using Facebook Login for Business; for
+Instagram Login it is not documented, and only the first dry run with the real token will show whether Instagram accepts
+it. If not, the way out is either a Facebook Page linked to the account and the app switched to Facebook Login for
+Business (the code takes `IG_API_HOST=graph.facebook.com`; its tokens are made differently), or putting each video at a
+temporary public web address for Instagram to fetch. That decision is the owners'.
+
+**If a run stops with "the environment \"social\" has no required reviewer":** either step 4 is not done, or GitHub
+did not let the workflow read the environment's settings. The job checks them on purpose, so that a missing reviewer can
+never mean posts going out unapproved; a session can look into it.
+
+### TikTok
+
+TikTok's posting API keeps posts from apps it has not audited private (only the poster can see them), so TikTok stays
+manual for now: every run keeps a **TikTok kit** (each video and its caption, ready to download from the run's page) for
+TikTok Studio's own scheduler. A TikTok publisher can be added beside Instagram's once the app passes the audit: it is
+an object with `ready()`, `already(post)` and `publish(post, { dryRun })`, as `instagram()` in
+`tools/marketing/instagram.mjs`.
+
 ## Not built yet
 
 - Higher-production videos (people skiing, app features in close-up, the "snow finally arrives" comedy ad): these need
   filmed or generated footage; see the marketing plan.
-- Posting automatically to TikTok or Instagram (their posting APIs need an approved business app).
+- Posting automatically to TikTok: see "Posting automation" (TikTok kit, until the app passes TikTok's audit).

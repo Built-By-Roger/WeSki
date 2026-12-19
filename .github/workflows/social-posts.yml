@@ -1,0 +1,236 @@
+name: Social posts
+# Posts the social videos to Instagram on the schedule in tools/marketing/schedule.json, each run only after Connor
+# approves it (environment "social"). docs/MARKETING_VIDEOS.md, "Posting automation"; issue #616.
+#   Sundays 2:17 pm ET   makes the week's flyover and guess videos, to look at ahead (nothing is posted)
+#   weekdays 8:07 am ET  the 12:30 pm posts: video from Sunday's run (or made now), then approval, then posted at 12:30
+#   daily 2:33 pm ET     tomorrow's weather video, then approval, then posted at 7:30 pm
+# GitHub runs schedules in UTC: each job has a winter and a summer cron, and the plan step stops the one that does not
+# match US Eastern time that day. Scheduled runs can start 15 to 30 minutes late; the post itself waits for its time.
+# Nothing runs by itself until the repository variable SOCIAL_POSTING is "on".
+on:
+  schedule:
+    - cron: '17 19 * * 0'       # weekly, winter (EST)
+    - cron: '17 18 * * 0'       # weekly, summer (EDT)
+    - cron: '7 13 * * 1-5'      # midday, winter
+    - cron: '7 12 * * 1-5'      # midday, summer
+    - cron: '33 19 * * *'       # evening, winter
+    - cron: '33 18 * * *'       # evening, summer
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'weekly (the week ahead, no posting), midday (12:30 pm posts) or evening (7:30 pm weather)'
+        type: choice
+        options: [midday, evening, weekly]
+        default: midday
+      date:
+        description: 'Date of the posts, YYYY-MM-DD (empty: today in US Eastern time)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Dry run: everything but the final publish call'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+# No concurrency group: a run waiting for an approval would hold up the next day's. The winter/summer twins never both
+# go, and a post already on Instagram is never posted again.
+jobs:
+  prepare:
+    if: github.event_name == 'workflow_dispatch' || vars.SOCIAL_POSTING == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: write            # read Sunday's videos; cancel runs still waiting for an approval that came too late
+    outputs:
+      go: ${{ steps.plan.outputs.go }}
+      task: ${{ steps.plan.outputs.task }}
+    env:
+      SHOTS_ORIGIN: http://localhost:5311
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Which posts
+        id: plan
+        env:
+          CRON: ${{ github.event.schedule }}
+          TASK: ${{ inputs.task }}
+          DATE: ${{ inputs.date }}
+        run: |
+          if ! [[ "$DATE" =~ ^([0-9]{4}-[0-9]{2}-[0-9]{2})?$ ]]; then echo "date is YYYY-MM-DD"; exit 1; fi
+          if [ -n "$CRON" ]; then node tools/marketing/post.mjs plan --cron "$CRON"
+          else node tools/marketing/post.mjs plan --task "$TASK" --date "$DATE"; fi
+      - name: Cancel runs whose approval never came
+        if: steps.plan.outputs.go == 'true'
+        run: |
+          cutoff=$(date -u -d '14 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/social-posts.yml/runs?status=waiting&per_page=50" \
+            --jq ".workflow_runs[] | select(.created_at < \"$cutoff\") | .id" | while read -r id; do
+            echo "cancelling run $id (its post time has passed)"; gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/cancel" || true
+          done
+      - name: Sunday's videos
+        if: steps.plan.outputs.go == 'true' && steps.plan.outputs.task == 'midday'
+        env:
+          WEEK: ${{ steps.plan.outputs.week }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=social-week-$WEEK&per_page=20" \
+            --jq "[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == \"main\" and .workflow_run.head_repository_id == $(gh api repos/$GITHUB_REPOSITORY --jq .id))][0].id // empty")
+          if [ -z "$id" ]; then echo "no videos from Sunday's run: they are made now"; exit 0; fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/week.zip"
+          mkdir -p marketing-videos && unzip -o -q "$RUNNER_TEMP/week.zip" -d marketing-videos && ls marketing-videos
+      - run: npm ci
+        if: steps.plan.outputs.go == 'true'
+      - name: Browser and video tools
+        if: steps.plan.outputs.go == 'true'
+        run: |
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Download the maps from R2
+        if: steps.plan.outputs.go == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_R2_READ_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          IDS: ${{ steps.plan.outputs.ids }}
+        run: |
+          for try in 1 2 3 4 5; do
+            node tools/maps_r2.mjs pull $IDS && exit 0
+            echo "pull failed, retrying (try $((try + 1)) after a wait)"
+            sleep 90
+          done
+          exit 1
+      - name: Start the app
+        if: steps.plan.outputs.go == 'true'
+        run: |
+          nohup npx vite --port 5311 --strictPort > "$RUNNER_TEMP/vite.log" 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sf -o /dev/null http://localhost:5311/; then echo "up"; exit 0; fi
+            sleep 2
+          done
+          tail -n 40 "$RUNNER_TEMP/vite.log"
+          exit 1
+      - name: Make the videos
+        id: render
+        if: steps.plan.outputs.go == 'true'
+        run: node tools/marketing/post.mjs render
+      # each video and the poster on its own (not zipped), so they open straight from the run's page on a phone
+      - name: Poster
+        id: poster
+        if: steps.render.outputs.poster != ''
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.render.outputs.poster }}
+          archive: false
+          retention-days: 7
+      - name: Video 1
+        id: v1
+        if: steps.render.outputs.video1 != '' && steps.plan.outputs.task != 'weekly'
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.render.outputs.video1 }}
+          archive: false
+          retention-days: 7
+      - name: Video 2
+        id: v2
+        if: steps.render.outputs.video2 != '' && steps.plan.outputs.task != 'weekly'
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.render.outputs.video2 }}
+          archive: false
+          retention-days: 7
+      - name: The posts, for the publish job
+        if: steps.render.outcome == 'success' && steps.plan.outputs.task != 'weekly'
+        uses: actions/upload-artifact@v7
+        with:
+          name: posts
+          retention-days: 3
+          path: |
+            posts/*.mp4
+            posts/manifest.json
+      - name: TikTok kit
+        id: kit
+        if: steps.render.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: tiktok-kit-${{ steps.plan.outputs.date }}-${{ steps.plan.outputs.task }}
+          retention-days: 7
+          path: posts/kit/
+      - name: The week's videos, for the weekday runs
+        id: week
+        if: steps.render.outcome == 'success' && steps.plan.outputs.task == 'weekly'
+        uses: actions/upload-artifact@v7
+        with:
+          name: social-week-${{ steps.plan.outputs.week }}
+          retention-days: 10
+          path: |
+            marketing-videos/*.mp4
+            marketing-videos/captions.json
+      - name: Links
+        if: steps.render.outcome == 'success'
+        env:
+          POSTER: ${{ steps.poster.outputs.artifact-url }}
+          V1: ${{ steps.v1.outputs.artifact-url }}
+          V2: ${{ steps.v2.outputs.artifact-url }}
+          KIT: ${{ steps.kit.outputs.artifact-url }}
+          WEEK: ${{ steps.week.outputs.artifact-url }}
+        run: |
+          {
+            echo; echo "### To look at before approving"; echo
+            [ -n "$POSTER" ] && echo "- [Poster: one frame of each video]($POSTER)"
+            [ -n "$V1" ] && echo "- [Video 1]($V1)"
+            [ -n "$V2" ] && echo "- [Video 2]($V2)"
+            [ -n "$WEEK" ] && echo "- [All of this week's videos (zip)]($WEEK): looked at now, approved each weekday morning"
+            [ -n "$KIT" ] && echo "- [TikTok kit: the videos and their captions (zip)]($KIT), for TikTok Studio's scheduler"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Server log
+        if: failure()
+        run: tail -n 60 "$RUNNER_TEMP/vite.log" || true
+
+  publish:
+    needs: prepare
+    if: needs.prepare.outputs.go == 'true' && needs.prepare.outputs.task != 'weekly'
+    runs-on: ubuntu-latest
+    environment: social           # waits here for Connor's Approve; the Instagram secrets are only given after it
+    timeout-minutes: 360          # it may wait up to about 5 hours for the post time
+    permissions:
+      contents: read
+      actions: read               # read the stored token and check that the environment asks for approval
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v8
+        with:
+          name: posts
+          path: posts
+      - name: The refreshed token from the last run (encrypted)
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ig-token&per_page=20" \
+            --jq "[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == \"main\" and .workflow_run.head_repository_id == $(gh api repos/$GITHUB_REPOSITORY --jq .id))][0].id // empty")
+          if [ -z "$id" ]; then echo "none stored yet: the secret IG_ACCESS_TOKEN is used"; exit 0; fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/t.zip"
+          mkdir -p ig-token && unzip -o -q "$RUNNER_TEMP/t.zip" -d ig-token
+      - name: Post
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_TOKEN_KEY: ${{ secrets.IG_TOKEN_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then node tools/marketing/post.mjs publish --dry-run
+          else node tools/marketing/post.mjs publish; fi
+      - name: Keep the refreshed token (encrypted)
+        if: always() && hashFiles('ig-token-new/ig-token.txt') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: ig-token
+          retention-days: 90
+          path: ig-token-new/ig-token.txt

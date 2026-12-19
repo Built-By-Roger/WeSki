@@ -87,9 +87,9 @@ export async function fiveDays(r, wx, hist, status, from) {
 }
 
 /** The card for one mountain: the day shown (today, or tomorrow once it is 3 pm there), its highs and lows. */
-export function weatherCard(r, wx, hist) {
+export function weatherCard(r, wx, hist, { day: forceDay } = {}) {
   const s = wx.summit, b = wx.base, now = s.current.time;                         // local time at the mountain, "YYYY-MM-DDTHH:00"
-  const day = Number(now.slice(11, 13)) >= 15 ? 1 : 0, date = s.daily.time[day];
+  const day = forceDay ?? (Number(now.slice(11, 13)) >= 15 ? 1 : 0), date = s.daily.time[day];
   const hi = Math.max(0, s.hourly.time.findIndex((t) => t.slice(0, 13) === now.slice(0, 13)));
   const sum = (a, from, n) => a.slice(from, from + n).reduce((x, v) => x + (v || 0), 0);
   // new snow: the last 72 recorded hours before now (the app's history: measured where a station has it); without a
@@ -550,7 +550,7 @@ export function encode(dir, frames, out, music, { fadeAt, db = 0 } = {}) {
 // ---------- the command
 
 function args(argv) {
-  const o = { weather: [], guess: [], flyover: [], out: 'marketing-videos', music: existsSync('design/store/music.m4a') ? 'design/store/music.m4a' : null, stills: false };
+  const o = { weather: [], guess: [], flyover: [], out: 'marketing-videos', music: existsSync('design/store/music.m4a') ? 'design/store/music.m4a' : null, stills: false, tomorrow: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i], v = () => argv[++i];
     if (a === '--weather') o.weather.push(...v().split(',').filter(Boolean));
@@ -560,6 +560,7 @@ function args(argv) {
     else if (a === '--music') o.music = v();
     else if (a === '--no-music') o.music = null;
     else if (a === '--stills') o.stills = true;
+    else if (a === '--tomorrow') o.tomorrow = true;          // weather cards for tomorrow, whatever the time (the evening post)
     else throw new Error(`unknown option ${a}`);
   }
   return o;
@@ -614,13 +615,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     j.wx = live(weatherUrl(j.resort));
     try { j.hist = live(`/api/history/${j.resort.id}`); } catch { j.hist = null; }
     try { j.status = live(`/api/resort-status/${j.resort.id}`); } catch { j.status = null; }
-    j.card = weatherCard(j.resort, j.wx, j.hist);
+    j.card = weatherCard(j.resort, j.wx, j.hist, o.tomorrow ? { day: 1 } : {});
     j.days = await fiveDays(j.resort, j.wx, j.hist, j.status, j.card.date);
     j.name = `weather-${j.resort.id}-${j.card.date}`;
     console.log(j.name, JSON.stringify(j.days));
   }
   const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const notes = [];
+  const notes = [], made = [];
   for (const j of jobs) {
     const dir = path.join(raw, j.name);
     const frames = await recordJob(browser, j, dir, o.stills);
@@ -629,8 +630,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     encode(dir, frames, file, o.music, j.kind === 'flyover' ? { fadeAt: frames / FPS - 1.4, db: -4 } : {});
     rmSync(dir, { recursive: true, force: true });
     notes.push(`== ${j.name}.mp4\n${caption(j)}\n`);
+    made.push({ file: `${j.name}.mp4`, kind: j.kind, id: j.resort.id, caption: caption(j) });
     console.log('saved', file);
   }
   await browser.close();
   if (notes.length) writeFileSync(path.join(out, 'captions.txt'), notes.join('\n'));
+  // the same captions as data, for the posting job (tools/marketing/post.mjs); earlier videos in the folder are kept
+  const cj = path.join(out, 'captions.json'), old = existsSync(cj) ? JSON.parse(readFileSync(cj, 'utf8')) : [];
+  if (made.length) writeFileSync(cj, JSON.stringify([...old.filter((x) => !made.some((m) => m.file === x.file)), ...made], null, 1));
 }
