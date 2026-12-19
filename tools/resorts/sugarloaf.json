@@ -14,7 +14,9 @@
  ],
  "skip_pois": [
   "Sugarloaf",
-  "Sugarloaf Mountain"
+  "Sugarloaf Mountain",
+  "Double Runner",
+  "Sugarloaf Golf Club"
  ],
  "area_bbox": [
   -70.3365,
@@ -87,5 +89,12 @@
    "hike"
   ]
  ],
- "links_note": "Burnt Mountain is reached along the Eastern Territory and a hike up the mountain; directions show those parts as a walk."
+ "links_note": "Burnt Mountain is reached along the Eastern Territory and a hike up the mountain; directions show those parts as a walk.",
+ "include_ways": [
+  1510195788
+ ],
+ "include_ways_note": "2026-12-19 (#487): Snubber Egress (way 1510195788) lies mostly inside OpenStreetMap's 'Sugarloaf Outdoor Center' outline, which the build treats as another resort's; it is kept so Eastern Territory still leads to a lift, as on the live map. Both are backcountry, not on the resort's list, and drawn faded; whether to hide them is the owner's call (PR for #487).",
+ "rename": {
+  "Doubble Runner West": "Double Runner West"
+ }
 }
