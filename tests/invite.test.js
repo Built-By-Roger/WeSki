@@ -1,6 +1,8 @@
 // "Invite your crew" (#606, src/invite.js): the message and how it is shared, with stand-ins for the browser.
 import { describe, it, expect } from 'vitest';
 import { inviteMessage, shareInvite } from '../src/invite.js';
+import { useTable } from '../src/i18n.js';
+import fr from '../src/i18n/fr.js';
 import { readFileSync } from 'node:fs';
 
 const nav = ({ share, copy } = {}) => {
@@ -24,6 +26,13 @@ describe('the invite message', () => {
       expect(text, lang).toContain('{1}');
     }
   });
+  it('translates the message through the language table', () => {
+    useTable('fr', fr);
+    try {
+      expect(inviteMessage('https://skiwithme.builtbyroger.app', 'K7M2QX'))
+        .toBe(fr[2623].replace('{0}', 'K7M2QX').replace('{1}', 'https://skiwithme.builtbyroger.app'));
+    } finally { useTable('en', null); }
+  });
   it('the phone apps put the site address in, not the app\'s own (ios-beta/prepare.mjs)', () => {
     expect(readFileSync('src/main.js', 'utf8')).toContain('inviteMessage(location.origin, S.group.code)');
     expect(readFileSync('ios-beta/prepare.mjs', 'utf8')).toContain('replace(main,"location.origin, S.group.code"');
@@ -36,19 +45,24 @@ describe('sharing it', () => {
     expect(await shareInvite('hi', n)).toBe('shared');
     expect(n.sent).toEqual([['share', { text: 'hi' }]]);
   });
-  it('does nothing more when the person closes the share sheet', async () => {
-    const n = nav({ share: 'AbortError' });
-    expect(await shareInvite('hi', n)).toBe('cancelled');
-    expect(n.sent).toHaveLength(1);
+  it('does nothing more when the person closes or already opened the share sheet', async () => {
+    for (const err of ['AbortError', 'InvalidStateError']) {
+      const n = nav({ share: err });
+      expect(await shareInvite('hi', n), err).toBe('cancelled');
+      expect(n.sent, err).toHaveLength(1);
+    }
   });
   it('copies when the share sheet refuses or is missing', async () => {
     const refused = nav({ share: 'NotAllowedError' });
     expect(await shareInvite('hi', refused)).toBe('copied');
     expect(refused.sent.at(-1)).toEqual(['copy', 'hi']);
-    expect(await shareInvite('hi', nav())).toBe('copied');
+    const missing = nav();
+    expect(await shareInvite('hi', missing)).toBe('copied');
+    expect(missing.sent).toEqual([['copy', 'hi']]);
   });
   it('says so when nothing works, so the code can be shown instead', async () => {
     expect(await shareInvite('hi', nav({ copy: false }))).toBe('failed');
     expect(await shareInvite('hi', {})).toBe('failed');
+    expect(await shareInvite('hi', null)).toBe('failed');
   });
 });

@@ -14,7 +14,7 @@ export const inviteMessage = (site, code) => t('Ski with me on SkiWithMe — joi
  */
 export async function shareInvite(text, nav = globalThis.navigator) {
   if (typeof nav?.share === 'function') {
-    try { await nav.share({ text }); return 'shared'; } catch (e) { if (e?.name === 'AbortError') return 'cancelled'; }
+    try { await nav.share({ text }); return 'shared'; } catch (e) { if (e?.name === 'AbortError' || e?.name === 'InvalidStateError') return 'cancelled'; }
   }
   try { await nav.clipboard.writeText(text); return 'copied'; } catch { return 'failed'; }
 }

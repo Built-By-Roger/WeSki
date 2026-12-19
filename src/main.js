@@ -1126,7 +1126,7 @@ async function leaveResort(save) {
   await stopCrumbs();
   if (S.group) {
     S.group.client.leave();
-    S.group = null; S.sharing = false; prefs.set('group', null);
+    S.group = null; S.groupFresh = null; S.sharing = false; prefs.set('group', null);
     S.map.setFriends([]); S.map.setMeet(null);
   }
   await closeDay(S, save, {
@@ -1932,7 +1932,7 @@ async function joinGroup(code, sharing = false, silent = false, resume = false, 
     invite: (m) => showChildCode(code, m),
     ended: (reason, message) => {
       const was = S.group === g, quiet = resumeOffered();
-      if (was) { S.group = null; S.sharing = false; S.map.setFriends([]); S.map.setMeet(null); }
+      if (was) { S.group = null; S.groupFresh = null; S.sharing = false; S.map.setFriends([]); S.map.setMeet(null); }
       if (was && prefs.get('group', null)?.code === code) prefs.set('group', null);   // not a group joined since in another window
       if (was && S.nav && ['friend', 'meet'].includes(S.nav.target.type)) endNav();
       const why = reason === 'closed' ? t('The group was closed.') : reason === 'removed' ? t(message || 'The group creator removed you from this group.') : '';
@@ -1954,7 +1954,7 @@ async function leaveGroup(closeForAll) {
   if (!g) return;
   if (closeForAll) { g.client.close(); return; } // server confirms with "closed" -> ended('closed')
   g.client.leave();
-  S.group = null; S.sharing = false; prefs.set('group', null);
+  S.group = null; S.groupFresh = null; S.sharing = false; prefs.set('group', null);
   if (!acct.hasPass()) { if (S.nav) endNav(); S.router = null; S.graphLocked = false; S.graphP = Promise.resolve(); }
   S.map.setFriends([]); S.map.setMeet(null);
   if (S.nav && ['friend', 'meet'].includes(S.nav.target.type)) endNav();
@@ -2714,7 +2714,7 @@ function sheetGroup() {
       ${(st.waiting || []).length ? `<h3 style="margin-top:14px">${t('Waiting to join')}</h3>${st.waiting.map((w) => `<div class="rowf" style="margin:6px 0"><div class="grow"><b>${esc(w.name)}</b></div><button class="btn sm go" data-act="wait-yes" data-id="${esc(w.id)}">${t('Let in')}</button> <button class="btn sm danger" data-act="wait-no" data-id="${esc(w.id)}">${t('Refuse')}</button></div>`).join('')}` : ''}
       <button class="btn alt" data-act="family-withdraw">${t('Withdraw my consent')}</button></div>` : '';
   return [`Group ${g.code}`, `
-    <div class="card">${S.groupFresh === g.code ? `<p class="sub" style="text-align:center;margin:0 0 6px"><b>${t('Your group is ready.')}</b> ${t('Invite your crew so they can join and see each other on the map.')}</p>` : ''}<div class="bigcode">${esc(g.code)}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${+st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p>${isKid ? '' : `<button class="btn" data-act="share-code">${t('Invite your crew')}</button>`}</div>
+    <div class="card">${S.groupFresh === g.code && (st?.members.length || 1) <= 1 ? `<p class="sub" style="text-align:center;margin:0 0 6px"><b>${t('Your group is ready.')}</b> ${t('Invite your crew so they can join and see each other on the map.')}</p>` : ''}<div class="bigcode">${esc(g.code)}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${+st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p>${isKid ? '' : `<button class="btn" data-act="share-code">${t('Invite your crew')}</button>`}</div>
     ${famCard}
     <div class="card"><div class="rowf"><div class="grow"><b>Share my GPS location</b><div class="sub">${S.sharing ? (S.me ? 'On — your group sees you live. Turn off to pause.' : 'Waiting for your location…') : 'Off — your group cannot see you.'}</div></div><label class="switch"><input type="checkbox" id="f-share" ${S.sharing ? 'checked' : ''} /><i></i></label></div>
       ${POCKET ? '<p class="note">Keep SkiWithMe open with the screen on while sharing: iPhone pauses web-app GPS when the screen locks. Your last location then shows as stale with its time.</p>' : ''}
@@ -4075,10 +4075,20 @@ async function onClick(e) {
     }
     case 'share-code': {
       // "Invite your crew" (#606, src/invite.js): the share sheet, else copied, else the code to read out
-      const code = S.group.code, how = await shareInvite(inviteMessage(location.origin, S.group.code));
+      if (!S.group || b.disabled) break;
+      b.disabled = true;
+      const code = S.group.code, keepFocus = document.activeElement === b;
+      let how;
+      try { how = await shareInvite(inviteMessage(location.origin, S.group.code)); } finally { b.disabled = false; }
       if (how === 'copied') toast('Invite copied.');
       else if (how === 'failed') toast(`Code: ${code}`, 8000);
-      if (how !== 'cancelled' && how !== 'failed' && S.groupFresh) { S.groupFresh = null; if (S.sheet === 'group') renderSheet(); }
+      if (how !== 'cancelled' && how !== 'failed' && S.groupFresh === code) {
+        S.groupFresh = null;
+        if (S.sheet === 'group') {
+          renderSheet();
+          if (keepFocus) $('#sheet-body [data-act="share-code"]')?.focus({ preventScroll: true });
+        }
+      }
       break;
     }
     case 'leave-group': {
