@@ -26,6 +26,7 @@ import { count, flush, routeKey, usageResponse, mailResponse, reportError } from
 import { runDigest, DIGEST_INDEX, DIGEST_CRON, SITE, isKnownResort } from './digest.js';
 import { clientErrorResponse, CLIENT_ERRORS } from './clienterrors.js';
 import { cspReportResponse } from './cspreports.js';
+import { linkResponse } from './links.js';
 import mappedPlaces from '../public/data/index.json';
 export { Accounts, ResortLog, ForecastHistory } from './stores.js';
 
@@ -502,6 +503,12 @@ export default {
 
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // marketing source links (docs/MARKETING_LINKS.md): a tap counted per source and day, then on to the right store
+    if (url.pathname.startsWith('/get/')) {
+      const res = linkResponse(request, url, env);
+      flush(env, ctx);
+      return res;
+    }
     // a rough count for the usage alerts (docs/USAGE_ALERTS.md); written out at most once a minute
     count(routeKey(url.pathname, request.method));
     flush(env, ctx);
