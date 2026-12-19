@@ -15,7 +15,7 @@ take as they are.
 | `guess-<id>-story.mp4` | 7 s | The story reveal: "The answer" and the mountain's name over a flyover from the other side (5 s), then the end card (2 s). |
 
 The end card: the SkiWithMe icon and name, "Your mountain. Your crew.", "Free on the App Store and Google Play" with the
-stores' official badges (`design/store/badges/`, unaltered), and a "Link in bio" button. Its small print credits
+stores' official badges (`design/store/badges/`, with Google Play's outer clear padding trimmed to match the App Store badge height), and a "Link in bio" button. Its small print credits
 OpenStreetMap, names the trademarks and says SkiWithMe is not affiliated with the resorts shown.
 
 `captions.txt` in the same folder has a caption to paste with each video, and the answer of each guess.
@@ -28,8 +28,9 @@ station has it); snow to come is the summit's next 72 forecast hours. No ski-day
 
 **Credits on screen** (as `public/legal/credits.html` and the licences ask): the weather sources of that mountain by name
 (for example "US National Weather Service · MET Norway (CC BY 4.0) · USDA NRCS SNOTEL · NWS stations, adjusted to summit
-and base heights"), and "Map © OpenStreetMap contributors · terrain USGS 3DEP". A mountain outside the USA gets its own
-sources' credits (MeteoSwiss, GeoSphere Austria and so on); check one frame of a new country by eye.
+and base heights"), and "Map © OpenStreetMap contributors" plus that country's terrain source (for example USGS 3DEP in
+the USA, swissALTI3D © swisstopo in Switzerland, IGN RGE ALTI in France, Copernicus GLO-30 elsewhere). Check one frame
+of a new country by eye.
 
 **Nothing gives the guess away:** the app's whole screen is hidden (top bar with the name, buttons, tabs, the label layer
 with run, lift and lodge names); only the 3D picture is left. The region is not shown either.
