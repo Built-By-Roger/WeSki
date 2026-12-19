@@ -221,4 +221,11 @@ describe('service worker: a saved mountain is checked, not downloaded again (#31
     expect(await body(await sw.get(FILE))).toBe('terrain a');
     expect(sw.calls.length).toBe(before + 1);
   });
+
+  it('passes /get/<source> marketing links straight to the server', async () => {
+    const store = new Map([['weski-app-v2', new Map([['/', new Response('cached shell')]])], ['weski-map', new Map()]]);
+    const sw = worker({ version: 'v2', files: ['/'], store, net: {} });
+    expect(await sw.get('/get/tiktok', 'navigate')).toBeUndefined();
+    expect(await sw.get('/get/instagram')).toBeUndefined();
+  });
 });

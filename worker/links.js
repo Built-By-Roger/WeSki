@@ -5,11 +5,14 @@
 import { countLink } from './usage.js';
 import { APP_APPLE_ID } from './apple.js';
 import { PACKAGE } from './google.js';
+import { SECURITY_HEADERS } from './headers.js';
 
 /** A source name: lowercase letters, digits and dashes, 1 to 32 long, not starting or ending with a dash. */
 export const SOURCE_RE = /^[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?$/;
-// link previews (the app that shows the post fetches the link once to draw its card) are not taps
-const PREVIEW_RE = /bot|crawl|spider|preview|facebookexternalhit|meta-externalagent|slack|discord|whatsapp|telegram|pinterest|embedly|skype/i;
+// link previews (the app that shows the post fetches the link once to draw its card) are not taps; avoid bare app
+// names (Pinterest, Slack, etc.) that also appear in real human in-app browsers
+const PREVIEW_RE = /bot|crawl|spider|preview|facebookexternalhit|meta-externalagent|slack-imgproxy|whatsapp\/\d|embedly/i;
+const PREFETCH_RE = /prefetch|preview|prerender/i;
 
 /** Which store the visitor's device uses: 'apple', 'google' or 'web' (a computer, or a device we cannot tell). */
 export function storeFor(ua = '') {
@@ -19,12 +22,14 @@ export function storeFor(ua = '') {
 }
 
 /** Where /get/<source> sends a device of that store. `source` is a valid name or null (then no campaign fields). */
-export function linkTarget(store, source, { origin, providerToken } = {}) {
+export function linkTarget(store, source, { origin = '', providerToken } = {}) {
   if (store === 'apple') {
     const q = new URLSearchParams();
-    // Apple counts a campaign only with the provider token (pt); until the owner sets it, ct and mt alone do no harm
-    if (/^\d{1,12}$/.test(providerToken || '')) q.set('pt', providerToken);
-    if (source) { q.set('ct', source); q.set('mt', '8'); }
+    if (source) {
+      // Apple counts a campaign only with the provider token (pt); until the owner sets it, ct and mt alone do no harm
+      if (/^\d{1,12}$/.test(providerToken || '')) q.set('pt', providerToken);
+      q.set('ct', source); q.set('mt', '8');
+    }
     return `https://apps.apple.com/app/apple-store/id${APP_APPLE_ID}${q.size ? `?${q}` : ''}`;
   }
   if (store === 'google') {
@@ -34,12 +39,25 @@ export function linkTarget(store, source, { origin, providerToken } = {}) {
   return `${origin}/about.html#get`;
 }
 
-/** GET /get/<source>: count the tap and redirect. A name that is not valid is not counted but still redirects. */
+/** GET/HEAD /get/<source>: count the tap and redirect. A name that is not valid is not counted but still redirects. */
 export function linkResponse(request, url, env) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response(null, { status: 405, headers: { allow: 'GET, HEAD', 'cache-control': 'no-store' } });
+  }
   const raw = (url.pathname.match(/^\/get\/([^/]*)\/?$/)?.[1] || '').toLowerCase();
   const source = SOURCE_RE.test(raw) ? raw : null;
   const ua = request.headers.get('user-agent') || '';
-  if (source && request.method === 'GET' && !PREVIEW_RE.test(ua)) countLink(source);
+  const purpose = request.headers.get('sec-purpose') || request.headers.get('purpose') || request.headers.get('x-purpose') || '';
+  if (source && request.method === 'GET' && !PREVIEW_RE.test(ua) && !PREFETCH_RE.test(purpose)) countLink(source);
   const location = linkTarget(storeFor(ua), source, { origin: url.origin, providerToken: env.APPLE_PROVIDER_TOKEN });
-  return new Response(null, { status: 302, headers: { location, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
+  return new Response(null, {
+    status: 302,
+    headers: {
+      location,
+      'cache-control': 'no-store',
+      'referrer-policy': 'no-referrer',
+      'strict-transport-security': SECURITY_HEADERS['strict-transport-security'],
+      'x-content-type-options': SECURITY_HEADERS['x-content-type-options'],
+    },
+  });
 }

@@ -98,7 +98,7 @@ export const PLANS = {
 
 /** Things that need no alert, listed in every report so the owner knows they were considered. */
 export const NOT_LIMITED = [
-  ['Static files (the app itself)', 'Requests for the app\'s own files are served without running the Worker and are free and unlimited. Only /api/* and /data/* run the Worker and count as Worker requests.'],
+  ['Static files (the app itself)', 'Requests for the app\'s own files are served without running the Worker and are free and unlimited. Only /api/*, /data/* and /get/* run the Worker and count as Worker requests.'],
   ['Outside requests (weather, resort status)', 'Not billed. The free plan allows 50 outside requests per incoming request; the app makes one or two. The self-count shows how many are made a day.'],
   ['GitHub Actions minutes', 'The repository is public, so GitHub-hosted runners (Linux and macOS) cost nothing.'],
   ['Paddle', 'No plan limits: Paddle takes 5% + 50 cents per sale.'],

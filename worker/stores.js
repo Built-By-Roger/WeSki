@@ -17,6 +17,7 @@ import { addCspReport, cspReportsOn, REPORTS_PER_NETWORK_PER_DAY } from './cspre
 import { loadMap } from './digest.js';
 import { inR2 } from './maps.js';
 import { cleanRecord } from '../src/settingsync.js';
+import { SOURCE_RE } from './links.js';
 
 export const LIVE_BUILD_TTL_MS = 3600e3;
 export const LIVE_BUILD_RETRY_MS = 300e3;
@@ -141,12 +142,21 @@ export class Accounts extends DurableObject {
    *  day are stored; taps for more go to `get:other`, so made-up link names cannot fill the store. */
   addUsage(day, batch) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
-    for (let [k, n] of Object.entries(batch || {}).slice(0, 100)) {
-      if (!(/^[a-z:-]{3,30}$/.test(k) || /^get:[a-z0-9-]{1,32}$/.test(k)) || !Number.isFinite(n) || n <= 0) continue;
-      if (k.startsWith('get:') && k !== 'get:other' && !this.one('SELECT 1 FROM usage WHERE day = ? AND k = ?', day, k)
-        && this.one("SELECT COUNT(*) AS c FROM usage WHERE day = ? AND k LIKE 'get:%'", day).c >= MAX_LINK_SOURCES) k = 'get:other';
-      this.sql.exec('INSERT INTO usage VALUES (?, ?, ?) ON CONFLICT (day, k) DO UPDATE SET n = n + excluded.n', day, k, Math.round(n));
+    let linkCount = null, otherDelta = 0;
+    for (const [k, n] of Object.entries(batch || {}).slice(0, 100)) {
+      const isLink = k.startsWith('get:');
+      const ok = isLink ? SOURCE_RE.test(k.slice(4)) : /^[a-z:-]{3,30}$/.test(k);
+      if (!ok || !Number.isFinite(n) || n <= 0) continue;
+      const delta = Math.round(n);
+      if (isLink && k === 'get:other') { otherDelta += delta; continue; }
+      if (isLink && !this.one('SELECT 1 FROM usage WHERE day = ? AND k = ?', day, k)) {
+        if (linkCount === null) linkCount = this.one("SELECT COUNT(*) AS c FROM usage WHERE day = ? AND k >= 'get:' AND k < 'get;' AND k != 'get:other'", day).c;
+        if (linkCount >= MAX_LINK_SOURCES) { otherDelta += delta; continue; }
+        linkCount++;
+      }
+      this.sql.exec('INSERT INTO usage VALUES (?, ?, ?) ON CONFLICT (day, k) DO UPDATE SET n = n + excluded.n', day, k, delta);
     }
+    if (otherDelta > 0) this.sql.exec("INSERT INTO usage VALUES (?, 'get:other', ?) ON CONFLICT (day, k) DO UPDATE SET n = n + excluded.n", day, otherDelta);
     this.sql.exec('DELETE FROM usage WHERE day < ?', new Date(Date.now() - 60 * 86400e3).toISOString().slice(0, 10));
   }
 
