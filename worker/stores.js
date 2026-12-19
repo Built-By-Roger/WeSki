@@ -17,6 +17,7 @@ import { addCspReport, cspReportsOn, REPORTS_PER_NETWORK_PER_DAY } from './cspre
 import { loadMap } from './digest.js';
 import { inR2 } from './maps.js';
 import { cleanRecord } from '../src/settingsync.js';
+import { SOURCE_RE } from './links.js';
 
 export const LIVE_BUILD_TTL_MS = 3600e3;
 export const LIVE_BUILD_RETRY_MS = 300e3;
@@ -27,6 +28,7 @@ export const MAP_HELP_PER_NETWORK_PER_DAY = K_ANON - 1;
 export const SIGN_IN_MAILS = { hour: 3, day: 6, dayAll: 30 };
 export const GROUPS_PER_ACCOUNT = 3;
 export const GROUPS_PER_DAY = 10;
+export const MAX_LINK_SOURCES = 200;   // different marketing sources stored a day (worker/links.js); more count as get:other
 
 /** One per watched resort: 72 hours of weather history, the last good forecast and the forecast archive (see docs/FORECAST_HISTORY.md). */
 export class ForecastHistory extends DurableObject {
@@ -135,14 +137,26 @@ export class Accounts extends DurableObject {
     return { ok: true, at: clean.at };
   }
 
-  /** The Worker's own daily counts for the usage alerts (worker/usage.js): add a batch, kept for 60 days. */
+  /** The Worker's own daily counts for the usage alerts (worker/usage.js) and the marketing links' taps per source
+   *  (`get:<source>`, worker/links.js): add a batch, kept for 60 days. At most MAX_LINK_SOURCES different sources a
+   *  day are stored; taps for more go to `get:other`, so made-up link names cannot fill the store. */
   addUsage(day, batch) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
-    for (const [k, n] of Object.entries(batch || {}).slice(0, 50)) {
-      if (/^[a-z:-]{3,30}$/.test(k) && Number.isFinite(n) && n > 0) {
-        this.sql.exec('INSERT INTO usage VALUES (?, ?, ?) ON CONFLICT (day, k) DO UPDATE SET n = n + excluded.n', day, k, Math.round(n));
+    let linkCount = null, otherDelta = 0;
+    for (const [k, n] of Object.entries(batch || {}).slice(0, 100)) {
+      const isLink = k.startsWith('get:');
+      const ok = isLink ? SOURCE_RE.test(k.slice(4)) : /^[a-z:-]{3,30}$/.test(k);
+      if (!ok || !Number.isFinite(n) || n <= 0) continue;
+      const delta = Math.round(n);
+      if (isLink && k === 'get:other') { otherDelta += delta; continue; }
+      if (isLink && !this.one('SELECT 1 FROM usage WHERE day = ? AND k = ?', day, k)) {
+        if (linkCount === null) linkCount = this.one("SELECT COUNT(*) AS c FROM usage WHERE day = ? AND k >= 'get:' AND k < 'get;' AND k != 'get:other'", day).c;
+        if (linkCount >= MAX_LINK_SOURCES) { otherDelta += delta; continue; }
+        linkCount++;
       }
+      this.sql.exec('INSERT INTO usage VALUES (?, ?, ?) ON CONFLICT (day, k) DO UPDATE SET n = n + excluded.n', day, k, delta);
     }
+    if (otherDelta > 0) this.sql.exec("INSERT INTO usage VALUES (?, 'get:other', ?) ON CONFLICT (day, k) DO UPDATE SET n = n + excluded.n", day, otherDelta);
     this.sql.exec('DELETE FROM usage WHERE day < ?', new Date(Date.now() - 60 * 86400e3).toISOString().slice(0, 10));
   }
 
