@@ -166,7 +166,6 @@ async function publish(a) {
   const storeFile = opt(a, '--token-in', 'ig-token/ig-token.txt');
   const stored = secret && pass && existsSync(storeFile) ? open(readFileSync(storeFile, 'utf8'), pass) : null;
   const { token } = pickToken(secret, stored);
-  if (token && token !== secret) console.log(`::add-mask::${token}`);
 
   const ig = instagram({ userId, token, log: console.log });
   if (!ig.ready()) {
@@ -195,7 +194,6 @@ async function publish(a) {
     try {
       const next = await refresh(secret, token, stored);
       if (next) {
-        console.log(`::add-mask::${next.token}`);
         mkdirSync(path.dirname(opt(a, '--token-out', 'ig-token-new/ig-token.txt')), { recursive: true });
         writeFileSync(opt(a, '--token-out', 'ig-token-new/ig-token.txt'), seal(next, pass));
         say(`\nToken refreshed: good until ${next.expiresAt.slice(0, 10)}.`);

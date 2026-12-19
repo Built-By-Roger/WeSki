@@ -5,7 +5,8 @@
 // is given. TikTok can be added the same way once its app passes TikTok's audit (until then its API keeps posts private).
 //
 // The video goes up with the resumable upload protocol, straight from the runner: no public file hosting.
-// The token is never printed: it is sent in a header (or a form body), and a refreshed one is masked in the log.
+// The token is never printed: it goes in a header, and only the refresh call has it in its address, whose errors are
+// replaced by a plain message.
 
 import { readFileSync, statSync } from 'node:fs';
 import { createCipheriv, createDecipheriv, createHash, randomBytes, scryptSync } from 'node:crypto';
@@ -22,7 +23,8 @@ async function graph(token, method, path, form) {
     body: form ? new URLSearchParams(form) : undefined,
   });
   const body = await res.json().catch(() => ({}));
-  if (!res.ok || body.error) throw new Error(`Instagram ${method} ${path.split('?')[0]}: ${res.status} ${body.error?.message || ''}`.trim());
+  // the account id (the start of the path) stays out of the message: run logs of a public repository are public
+  if (!res.ok || body.error) throw new Error(`Instagram ${method} ${path.split('?')[0].replace(/^\d+/, '<account>')}: ${res.status} ${body.error?.message || ''}`.trim());
   return body;
 }
 
@@ -112,7 +114,9 @@ export function pickToken(secret, stored, now = Date.now()) {
 /** Refresh when the last refresh is over 7 days old (or never happened). Returns the new store, or null. */
 export async function refresh(secret, current, stored, now = Date.now()) {
   if (stored && now - Date.parse(stored.refreshedAt) < 7 * 864e5) return null;
-  const res = await fetch(`https://${HOST}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(current)}`, { headers: { 'User-Agent': 'weski-build' } });
+  let res;
+  try { res = await fetch(`https://${HOST}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(current)}`, { headers: { 'User-Agent': 'weski-build' } }); }
+  catch { throw new Error('token refresh: no answer from Instagram'); }      // never the error itself: it could hold the address
   const b = await res.json().catch(() => ({}));
   if (!res.ok || !b.access_token) throw new Error(`token refresh refused: ${res.status} ${b.error?.message || ''}`);
   return { token: b.access_token, seed: seedOf(secret), refreshedAt: new Date(now).toISOString(), expiresAt: new Date(now + (b.expires_in || 5184000) * 1000).toISOString() };
