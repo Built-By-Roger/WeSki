@@ -12,7 +12,9 @@ take as they are.
 | --- | --- | --- |
 | `weather-<id>.mp4` | 15 s | A slow 3D flyover past the mountain's face (12 s), its name, and a weather card: summit and base high and low (°F, °C small), wind and gusts, new snow in the last 24 hours, snow expected over the next 3 days. Then the end card (3 s). |
 | `guess-<id>.mp4` | 15 s | The same kind of flyover with no name anywhere: "Guess the mountain", "Is it… A / B", "Comment your answer below. The reveal is on our story." Then the end card (3 s). The order of A and B is random. |
-| `guess-<id>-story.mp4` | 7 s | The story reveal: "The answer" and the mountain's name over a flyover from the other side (5 s), then the end card (2 s). |
+| `guess-<id>-story.mp4` | 8 s | The story reveal: "The answer" and the mountain's name over a flyover from the other side (5 s), then the end card (3 s). |
+| `flyover-<id>.mp4` | 48 s | A slow 80° flight round the whole mountain (45 s): its name, then a card with summit, vertical, runs and lifts and the runs by rating (20 s), then a push-in with a small legend of the run colours. Then the end card (3 s). `--flyover <ids>`. |
+| `feature-<id>.mp4` | 28 s | `tools/marketing/feature.mjs`: the real app on screen: the 3D map turning (8.5 s), the weather sheet with a scroll to the radar, the Forecast tab, the end card (3 s). Live weather, so it dates. No GPS position or friends: those would need made-up positions. |
 
 The end card: the SkiWithMe icon and name, "Your mountain. Your crew.", "Free on the App Store and Google Play" with the
 stores' official badges (`design/store/badges/`, unaltered), and a "Link in bio" button. Its small print credits
@@ -48,7 +50,10 @@ PW_CHROMIUM=/opt/pw-browsers/chromium node tools/marketing/social.mjs \
 ```
 
 - `--weather <ids>`: one weather video per mountain (ids as in `public/data/index.json`).
-- `--guess <real>:<other>`: a guess video and its story reveal; `<real>` is the mountain flown over and the answer.
+- `--flyover <ids>`: one mountain flyover per mountain. Its numbers are the map as the app draws it: each named run that
+  is not hidden counted once, at the rating of most of its length (so Killington shows 152 runs, where the app's mountain
+  card, which counts hidden runs too, says 161).
+- `--guess <real>:<other>[:a|:b]`: (`:a` or `:b` puts the answer first or second; random without it) a guess video and its story reveal; `<real>` is the mountain flown over and the answer.
   Leave out `:<other>` and a believable other answer is picked: a mountain of similar size nearby in the same country.
   Several: `--guess stowe:jay-peak,okemo`.
 - `--out <folder>`: where the videos go (default `marketing-videos/`, which git ignores).
@@ -64,6 +69,12 @@ Each video takes about 4 minutes on a cloud session (software 3D drawing).
 keeps them as a download for 7 days: Actions → Marketing videos → the latest run → Artifacts → `SkiWithMe-marketing-videos`.
 "Run workflow" makes them at once, and can take other mountains or a guess pair. It deploys nothing and uses only the
 read-only map token.
+
+**The store video re-cut:** `tools/store/video_social.mjs design/store/music.m4a <folder>` after `video.mjs` and
+`video_compose.mjs`: the store video's scenes with this end card, in 9:16 (1080 x 1920, the sides filled with the picture
+blurred) and 16:9. Not for the App Store itself: Apple allows no other platform (Google Play) in an app preview, so the
+store keeps `app-preview.mp4` and its own logo card. The store video used to flash the app's motion lock ("Eyes on the
+slope") under its logo in the last frames; `video_compose.mjs` now holds one frame earlier.
 
 ## How it stays smooth and sharp
 

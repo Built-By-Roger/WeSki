@@ -32,7 +32,7 @@ const ORIGIN = process.env.SHOTS_ORIGIN || 'http://localhost:5311';
 const LIVE = process.env.SHOTS_LIVE || 'https://skiwithme.cjmcg10.workers.dev';   // the live app (on the cloud environment's allowed hosts)
 export const FPS = 30, W = 540, H = 960, SCALE = 2;                              // 1080 x 1920
 /** Seconds: the flyover, then the end card. A story reveal is shorter. */
-export const LENGTHS = { weather: [12, 3], guess: [12, 3], reveal: [5, 2] };
+export const LENGTHS = { weather: [12, 3], guess: [12, 3], reveal: [5, 3], flyover: [45, 3] };
 const FADE = 22;          // frames before the flyover's end: its words fade out, then the end card comes in, whole from the flyover's end
 
 const index = JSON.parse(readFileSync('public/data/index.json', 'utf8'));
@@ -90,6 +90,21 @@ export function weatherCard(r, wx, hist) {
   };
 }
 
+// ---------- the flyover's numbers (the map as the app draws it)
+
+/** Summit, vertical, lifts, and the runs on the map by rating: each named run once, at the rating of most of its length. */
+export function mountainStats(r, R) {
+  const by = new Map();
+  for (const t of R.trails) {
+    if (!t.name || t.hide) continue;
+    const m = by.get(t.name) || {}; m[t.d] = (m[t.d] || 0) + t.len; by.set(t.name, m);
+  }
+  const runs = [0, 0, 0, 0];
+  for (const m of by.values()) runs[Number(Object.entries(m).sort((a, b) => b[1] - a[1])[0][0])]++;
+  const ft = (m) => Math.round(m * 3.28084).toLocaleString('en-US');
+  return { name: r.name, region: r.region.replace(/, USA$/, ''), summit: ft(R.summary.top), vert: ft(R.summary.top - R.summary.base), runs, total: by.size, lifts: R.lifts.length };
+}
+
 // ---------- picking the other mountain for "guess the mountain"
 
 const km = (a, b) => { const R = 6371, d = Math.PI / 180, x = (b.lon - a.lon) * d * Math.cos(((a.lat + b.lat) / 2) * d), y = (b.lat - a.lat) * d; return R * Math.hypot(x, y); };
@@ -110,7 +125,7 @@ const google = 'data:image/png;base64,' + readFileSync('design/store/badges/goog
 const apple = readFileSync('design/store/badges/app-store-black.svg', 'utf8').replace(/<\?xml[^>]*>/, '').replace(/width="119.66407" height="40"/, 'class="apple"');
 const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-const CSS = `
+export const CSS = `
   body > :not(#app):not(#mk), #app > :not(#map) { display: none !important; }
   #map .map-overlay { display: none !important; }
   #mk { position: fixed; inset: 0; z-index: 99999; pointer-events: none; font-family: "Nunito Sans Variable", system-ui, sans-serif; color: #fff; }
@@ -153,6 +168,23 @@ const CSS = `
   #mk .story i { width: 24px; height: 24px; border-radius: 50%; background: conic-gradient(#ffd34e, #ff5f6d, #c13584, #ffd34e); position: relative; }
   #mk .story i::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #0b2440; }
   #mk .ans h1 { font-size: 60px; }
+  #mk .fly h1 { font-size: 56px; }
+  #mk .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  #mk .facts .tile { padding: 10px 6px 9px; text-align: center; }
+  #mk .facts .tile .v { font-size: 27px; letter-spacing: -.5px; }
+  #mk .facts .tile .v small { font-size: 14px; }
+  #mk .facts .tile .l { font-size: 10.5px; letter-spacing: 1.4px; }
+  #mk .rates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  #mk .rate { border-radius: 16px; background: #ffffff0d; border: 1px solid #ffffff14; padding: 9px 4px 8px; text-align: center; }
+  #mk .sym { display: inline-flex; align-items: center; justify-content: center; gap: 1px; background: #f4f8fc; border-radius: 7px; padding: 2px 6px; line-height: 1; font-size: 17px; height: 26px; min-width: 30px; box-shadow: 0 1px 4px #0006; }
+  #mk .sym.sm { font-size: 11px; height: 18px; min-width: 20px; padding: 1px 4px; border-radius: 5px; }
+  #mk .legend b.lift { width: 18px; height: 4px; border-radius: 2px; background: #e03131; box-shadow: 0 0 0 1px #fff8; }
+  #mk .rate .n { margin-top: 4px; font-weight: 900; font-size: 30px; line-height: 1; }
+  #mk .rate .t { margin-top: 3px; font-weight: 800; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #c4d6ea; white-space: nowrap; }
+  #mk .legend { display: flex; justify-content: center; gap: 12px; padding: 10px 16px; border-radius: 999px; margin: 0 auto; width: max-content;
+    background: #061a33d8; border: 1px solid #ffffff22; font-weight: 800; font-size: 14px; }
+  #mk .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  #mk .sym i { font-style: normal; }
   #mk .endc { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0;
     background: radial-gradient(ellipse at 50% 36%, #0e3a66d0 0%, #06223fe0 45%, #010c1bf2 85%); }
   #mk .endc .in { display: flex; flex-direction: column; align-items: center; margin-top: -90px; }
@@ -171,7 +203,7 @@ const CSS = `
   #mk .endc .fine { position: absolute; bottom: 30px; left: 30px; right: 30px; text-align: center; font-size: 10px; font-weight: 600; color: #ffffff80; }
 `;
 
-const endCard = (small) => `<div class="endc" id="mk-end"><div class="in" id="mk-endin">
+export const endCard = (small) => `<div class="endc" id="mk-end"><div class="in" id="mk-endin">
   <img class="logo" src="${icon}"><h2>SkiWithMe</h2><div class="slo">Your mountain. Your crew.</div>
   <div class="free">Free on the App Store and Google Play</div>
   <div class="badges">${apple}<div class="gp"><img src="${google}"></div></div>
@@ -208,8 +240,29 @@ function overlay(job) {
         <div class="story" data-in="132"><i></i>Answer on our story today</div>
         <div class="cred" data-in="40">${mapCredit}</div></div>${endCard()}`;
   }
+  if (job.kind === 'flyover') {
+    const s = job.stats;
+    // the app's own symbols and colours (src/rating.js); black gets a light edge to read on the dark card
+    const SYM = [['●', '#1fa750'], ['■', '#2b7de9'], ['◆', '#16181d'], ['◆◆', '#16181d']], NAMES = ['Green', 'Blue', 'Black', 'Double black'];
+    const sym = (d, small) => `<span class="sym${small ? ' sm' : ''}">${[...SYM[d][0]].map((c) => `<i style="color:${SYM[d][1]}">${c}</i>`).join('')}</span>`;
+    const out = job.cardOut;
+    return `<div class="shade-t" data-in="-12"></div><div class="shade-b" data-in="40" data-out="${out}"></div>
+      <div class="head fly"><div class="kick" data-in="-12">Mountain flyover</div><h1 data-in="-12">${escH(s.name)}</h1>
+        <div class="sub" data-in="-12">${escH(s.region)}</div></div>
+      <div class="bot"><div class="card" data-in="60" data-out="${out}">
+        <div class="facts">
+          <div class="tile"><div class="l">Summit</div><div class="v">${s.summit}<small>ft</small></div></div>
+          <div class="tile"><div class="l">Vertical</div><div class="v">${s.vert}<small>ft</small></div></div>
+          <div class="tile"><div class="l">Runs</div><div class="v">${s.total}</div></div>
+          <div class="tile"><div class="l">Lifts</div><div class="v">${s.lifts}</div></div></div>
+        <div class="rates">${s.runs.map((n, d) => `<div class="rate" data-in="${100 + d * 12}" data-out="${out}">${sym(d)}<div class="n">${n}</div><div class="t">${NAMES[d]}</div></div>`).join('')}</div>
+      </div>
+      <div class="cred" data-in="70" data-out="${out}">Map © OpenStreetMap contributors · terrain USGS 3DEP · runs as drawn in the app</div></div>
+      <div class="bot" style="bottom:${168 + 6}px"><div class="legend" data-in="${out + 20}">${NAMES.map((n, d) => `<span>${sym(d, true)}${n}</span>`).join('')}<span><b class="lift"></b>Lifts</span></div>
+        <div class="cred" data-in="${out + 20}">Map © OpenStreetMap contributors · terrain USGS 3DEP</div></div>${endCard()}`;
+  }
   const a = job.answer;
-  return `<div class="shade-t" data-in="0"></div><div class="shade-b" data-in="0"></div>
+  return `<div class="shade-t" data-in="-12"></div><div class="shade-b" data-in="-12"></div>
     <div class="head ans"><div class="kick" data-in="4">The answer</div><h1 data-in="12">${escH(a.name)}</h1><div class="sub" data-in="20">${escH(a.region.replace(/, USA$/, ''))}</div></div>
     <div class="bot" style="text-align:center"><div class="cta" data-in="30">Did you get it right?<br><em>Tell us in the comments.</em></div>
     <div class="cred" data-in="30">${mapCredit}</div></div>${endCard(true)}`;
@@ -251,7 +304,7 @@ async function recordJob(browser, job, dir, stills) {
   const now = await page.evaluate(() => Date.now());
   await page.clock.pauseAt(now + 1000);
   rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
-  const pick = stills ? [0, 40, Math.round(fly / 2), fly - 1, total - 1] : null;
+  const pick = stills ? (job.kind === 'flyover' ? [0, 150, 540, 700, Math.round(fly / 2), fly - 30, fly - 1, total - 1] : [0, 40, Math.round(fly / 2), fly - 1, total - 1]) : null;
   const started = Date.now();
   for (let f = 0; f < total; f++) {
     // over the flyover's last frames its words fade out, then the end card fades in; the camera keeps drifting behind it
@@ -260,7 +313,8 @@ async function recordJob(browser, job, dir, stills) {
       window.__mkCam(k);
       for (const el of document.querySelectorAll('#mk [data-in]')) {
         const a = Math.max(0, Math.min(1, (f - Number(el.dataset.in)) / 12)), e = a * a * (3 - 2 * a);
-        el.style.opacity = String(e * (1 - out)); el.style.transform = `translateY(${(1 - e) * 16}px)`;
+        const o = el.dataset.out ? Math.max(0, Math.min(1, (f - Number(el.dataset.out)) / 18)) : 0;
+        el.style.opacity = String(e * (1 - out) * (1 - o * o * (3 - 2 * o))); el.style.transform = `translateY(${(1 - e) * 16}px)`;
       }
       const E = document.getElementById('mk-end'); E.style.opacity = String(end);
       const I = document.getElementById('mk-endin'), ei = ease(endF / 12);
@@ -282,7 +336,7 @@ async function recordJob(browser, job, dir, stills) {
  * in the picture between the title and the card) and its direction (the app's own opening view, which faces the
  * runs); window.__mkCam(k) then puts the camera at k (0 to 1) along a slow arc past the mountain face.
  */
-function camSetup({ kind, seed }) {
+export function camSetup({ kind, seed }) {
   const m = window.__map, c = m.controls, cam = m.cam3;
   // full quality for the recording: the best step, full sharpness while moving, no haze over the mountain
   m.autoQuality = false; m.setQuality(0);
@@ -301,11 +355,14 @@ function camSetup({ kind, seed }) {
   // every frame it draws, which made the picture jump whenever a video frame got one drawing more than the others
   const T = cam.position.clone().set((q(xs, 0.03) + q(xs, 0.97)) / 2, 0, (q(zs, 0.03) + q(zs, 0.97)) / 2);
   T.y = m.groundY(T.x, T.z);
+  const glide = (k) => 0.35 * k + 0.65 * (k * k * (3 - 2 * k));     // steady speed with a soft start and stop
   const d0 = cam.position.clone().sub(c.target); d0.y = 0; d0.normalize();
   const az0 = Math.atan2(d0.x, d0.z);
   // the arc: weather and guess sweep 26° past the face; the reveal comes in from the other side
-  const swing = (26 * Math.PI) / 180, dir = seed % 2 ? 1 : -1;
-  const pitchOf = (k) => ((kind === 'reveal' ? 26 : 25) - 4 * k) * Math.PI / 180;
+  // the flyover: a slow 80° arc, starting a little higher and settling lower
+  const swing = ((kind === 'flyover' ? 80 : 26) * Math.PI) / 180, dir = seed % 2 ? 1 : -1;
+  // the flyover looks down more once its card has gone (p 0 to 1), so the runs fill the taller space
+  const pitchOf = (k, p = 0) => (kind === 'flyover' ? 31 - 9 * k + p * (16 - 4 * k) : (kind === 'reveal' ? 26 : 25) - 4 * k) * Math.PI / 180;
   const azOf = (k) => az0 + dir * swing * (kind === 'reveal' ? 0.6 - k : k - 0.5);
   const place = (az, pitch, dist, lift) => {
     const t = T.clone(); t.y += lift;
@@ -320,10 +377,10 @@ function camSetup({ kind, seed }) {
     return { x0, x1, y0, y1 };
   };
   // the band the mountain should fill: below the title, above the weather card or question
-  const band = kind === 'reveal' ? [0.27, 0.64] : kind === 'guess' ? [0.25, 0.53] : [0.235, 0.52], bw = 0.9;
+  const band = kind === 'reveal' ? [0.27, 0.64] : kind === 'guess' ? [0.25, 0.53] : kind === 'flyover' ? [0.235, 0.56] : [0.235, 0.52], bw = 0.9;
   // distance and height so the whole area fits the band at every point of the arc
   let dist = 3000, lift = 0;
-  for (const k of [0, 0.5, 1]) {
+  for (const k of kind === 'flyover' ? [0, 0.2, 0.4, 0.6, 0.8, 1] : [0, 0.5, 1]) {
     for (let i = 0; i < 40; i++) {
       place(azOf(k), pitchOf(k), dist, lift);
       const b = box();
@@ -334,22 +391,44 @@ function camSetup({ kind, seed }) {
   place(azOf(0.5), pitchOf(0.5), dist, lift);
   const b = box(), shift = ((b.y0 + b.y1) / 2 - (band[0] + band[1]) / 2) * m.h, side = ((b.x0 + b.x1) / 2 - 0.5) * m.w;
   cam.setViewOffset(m.w, m.h, side, shift, m.w, m.h); cam.updateProjectionMatrix();
+  let dist2 = dist, shift2 = shift, side2 = side;
+  if (kind === 'flyover') {
+    // once the stats card has gone, the mountain fills a bigger band: below the title, above the small legend
+    const band2 = [0.215, 0.71], bw2 = 0.95;
+    cam.clearViewOffset(); cam.updateProjectionMatrix();
+    dist2 = dist * 0.6;
+    for (const k of [0.5, 0.6, 0.7, 0.8, 0.9, 1]) {
+      for (let i = 0; i < 40; i++) {
+        place(azOf(glide(k)), pitchOf(glide(k), 1), dist2 * (1.03 - 0.08 * glide(k)), lift);
+        const b2 = box();
+        if (b2.x1 - b2.x0 > bw2 || b2.y1 - b2.y0 > band2[1] - band2[0]) dist2 *= 1.03; else break;
+      }
+    }
+    dist2 = Math.min(dist2, dist);
+    place(azOf(glide(0.75)), pitchOf(glide(0.75), 1), dist2 * (1.03 - 0.08 * glide(0.75)), lift);
+    const b2 = box();
+    shift2 = ((b2.y0 + b2.y1) / 2 - (band2[0] + band2[1]) / 2) * m.h; side2 = ((b2.x0 + b2.x1) / 2 - 0.5) * m.w;
+    place(azOf(0.5), pitchOf(0.5), dist, lift);
+  }
+  cam.setViewOffset(m.w, m.h, side, shift, m.w, m.h); cam.updateProjectionMatrix();
   const fog = m.scene.fog; fog.near = dist * 1.05; fog.far = dist * 3.2;
-  const glide = (k) => 0.35 * k + 0.65 * (k * k * (3 - 2 * k));     // steady speed with a soft start and stop
   window.__mkCam = (k) => {
     const g = glide(k);
-    place(azOf(g), pitchOf(g), dist * (1.04 - 0.1 * g), lift);
+    // the flyover's push-in after its card: k 0.42 to 0.6 (frames about 600 to 860)
+    const p = kind === 'flyover' ? (() => { const x = Math.max(0, Math.min(1, (k - 0.42) / 0.18)); return x * x * (3 - 2 * x); })() : 0;
+    place(azOf(g), pitchOf(g, p), (dist + (dist2 - dist) * p) * (kind === 'flyover' ? 1.03 - 0.08 * g : 1.04 - 0.1 * g), lift);
+    if (kind === 'flyover') { cam.setViewOffset(m.w, m.h, side + (side2 - side) * p, shift + (shift2 - shift) * p, m.w, m.h); cam.updateProjectionMatrix(); }
     c.update(); m.camGo = null; m.needsRender = true; m.overlayDirty = true;
     // counted as a touch: the app then draws every animation frame; untouched it draws only every 48 ms, which on the
     // video's 33 ms frames leaves some frames showing the camera's previous place (a stutter every eighth frame)
     m.lastInput = performance.now();
   };
   window.__mkCam(0);
-  return { dist, shift, T: T.toArray().map(Math.round), b, n: keep.length, az0 };
+  return { dist, dist2, shift, shift2, T: T.toArray().map(Math.round), b, n: keep.length, az0 };
 }
 
 /** Frames to a finished video: H.264 high profile, a high bit rate (the apps compress again), the music faded out. */
-function encode(dir, frames, out, music) {
+export function encode(dir, frames, out, music) {
   const len = (frames / FPS).toFixed(3);
   const audio = music ? ['-i', music] : ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'];
   let gain = 0;
@@ -367,10 +446,11 @@ function encode(dir, frames, out, music) {
 // ---------- the command
 
 function args(argv) {
-  const o = { weather: [], guess: [], out: 'marketing-videos', music: existsSync('design/store/music.m4a') ? 'design/store/music.m4a' : null, stills: false };
+  const o = { weather: [], guess: [], flyover: [], out: 'marketing-videos', music: existsSync('design/store/music.m4a') ? 'design/store/music.m4a' : null, stills: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i], v = () => argv[++i];
     if (a === '--weather') o.weather.push(...v().split(',').filter(Boolean));
+    else if (a === '--flyover') o.flyover.push(...v().split(',').filter(Boolean));
     else if (a === '--guess') o.guess.push(...v().split(',').filter(Boolean));
     else if (a === '--out') o.out = v();
     else if (a === '--music') o.music = v();
@@ -385,10 +465,16 @@ function plan(o) {
   const need = (id) => { const r = byId[id]; if (!r) throw new Error(`no mountain "${id}" in public/data/index.json`); if (!existsSync(`public/data/${id}/resort.json`)) throw new Error(`map of ${id} not downloaded: node tools/maps_r2.mjs pull ${id}`); return r; };
   const jobs = [];
   for (const id of o.weather) jobs.push({ kind: 'weather', name: `weather-${id}`, resort: need(id), seed: jobs.length });
+  for (const id of o.flyover) {
+    const r = need(id), stats = mountainStats(r, JSON.parse(readFileSync(`public/data/${id}/resort.json`, 'utf8')));
+    jobs.push({ kind: 'flyover', name: `flyover-${id}`, resort: r, stats, cardOut: 20 * FPS, seed: jobs.length });
+  }
   for (const g of o.guess) {
-    const [a, b] = g.split(':'), real = need(a), other = b ? byId[b] : similar(real);
+    // <real>:<other>:a or :b puts the answer first or second (random without it)
+    const [a, b, at] = g.split(':'), real = need(a), other = b ? byId[b] : similar(real);
     if (!other) throw new Error(`no mountain "${b}" in public/data/index.json`);
-    const options = Math.random() < 0.5 ? [real, other] : [other, real];
+    const first = at === 'a' ? true : at === 'b' ? false : Math.random() < 0.5;
+    const options = first ? [real, other] : [other, real];
     jobs.push({ kind: 'guess', name: `guess-${a}`, resort: real, options, seed: jobs.length });
     jobs.push({ kind: 'reveal', name: `guess-${a}-story`, resort: real, answer: real, seed: jobs.length });
   }
@@ -401,6 +487,11 @@ function caption(job) {
     const w = job.card;
     return `${w.name} ${w.today ? 'today' : 'tomorrow'}: ${w.summit.hiF}°F at the summit, ${w.past.in}" of new snow in the last 24 h and ${w.next.in}" on the way over the next 3 days. `
       + `Plan your ski day with the free SkiWithMe app, link in bio.\n#skiing #snowboarding #skiforecast #${w.name.replace(/[^A-Za-z]/g, '').toLowerCase()} #powderday\n\n${w.credit}`;
+  }
+  if (job.kind === 'flyover') {
+    const s = job.stats;
+    return `${s.name} from the air: ${s.total} runs, ${s.lifts} lifts and ${s.vert} ft of vertical, every run coloured by its rating. `
+      + `See it in 3D in the free SkiWithMe app, link in bio.\n#skiing #snowboarding #${s.name.replace(/[^A-Za-z]/g, '').toLowerCase()} #skitok #${s.region.replace(/[^A-Za-z]/g, '').toLowerCase()}skiing`;
   }
   if (job.kind === 'guess') return `Guess the mountain: is it ${job.options[0].name} or ${job.options[1].name}? Comment your answer, the reveal is on our story. 🏔️\n#skiing #guessthemountain #skitok #snowboarding\n\nANSWER (for the story): ${job.resort.name}`;
   return `Story: the answer is ${job.resort.name}. Add a link sticker to the app.`;

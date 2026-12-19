@@ -123,10 +123,12 @@ async function gpsOn(c, p) {
 async function view(page, [tx, ty, dist, ax, ay, pitch], height = null) {
   await page.evaluate(([tx, ty, dist, ax, ay, pitch, height]) => {
     const m = window.__map, c = m.controls, t = m.world(tx, ty, 0);
-    t.y = height ?? m.groundY(t.x, t.z);
+    // the orbit target on the ground (the app pulls a target off the ground towards it on every drawing, which jolts
+    // a frame that gets one drawing more than its neighbours); a given height only sets where the camera sits
+    t.y = m.groundY(t.x, t.z);
     const a = m.world(tx + ax, ty + ay, 0), dx = a.x - t.x, dz = a.z - t.z, L = Math.hypot(dx, dz);
     const r = Math.cos((pitch * Math.PI) / 180) * dist, h = Math.sin((pitch * Math.PI) / 180) * dist;
-    c.target.copy(t); m.cam3.position.set(t.x + (dx / L) * r, t.y + h, t.z + (dz / L) * r); c.update(); m.needsRender = true;
+    c.target.copy(t); m.cam3.position.set(t.x + (dx / L) * r, (height ?? t.y) + h, t.z + (dz / L) * r); c.update(); m.needsRender = true;
   }, [tx, ty, dist, ax, ay, pitch, height]);
 }
 /** A camera move: [target x, y, distance, compass angle of the camera from the target (degrees), pitch]. */
@@ -175,6 +177,8 @@ async function record(c, fr, plan, step = async () => {}) {
     if (plan.you && f % (SCENES[c.scene].gps || 3) === 0) await (plan.you.facing ? fixAt(c, plan.you.pos, t) : where(c, plan.you.pos(t)));
     if (f % 2 === 0) for (const k of Object.keys(fr)) if (plan[k]) fr[k].at(plan[k].pos(t), { speed: plan[k].speed, lift: plan[k].kind === 'lift' });
     await step(f, t);
+    // counted as a touch, so the app draws every frame (untouched it skips some, and a frame shows the last place)
+    await c.page.evaluate(() => { if (window.__map) window.__map.lastInput = performance.now(); });
     await c.page.clock.runFor(1000 / FPS);
     await c.page.screenshot({ path: path.join(dir, `${String(f).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 94 });
   }

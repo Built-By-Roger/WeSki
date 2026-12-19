@@ -109,7 +109,9 @@ async function render(land) {
     await page.evaluate(() => document.fonts.ready);
     for (let g = 0; g < total; g++) {
       const ending = g >= endAt;     // the end card fades in over the last scene's last picture
-      const k = ending ? last : order.findLast((s) => starts[s] <= g), f = g - starts[k], ki = order.indexOf(k), prev = ki > 0 ? order[ki - 1] : null;
+      // under the end card the last scene plays on, then holds one frame short of its last: by the last frame taken the
+      // skier has moved fast for 3 s and the app's motion lock covers the screen (it flashed in under the logo)
+      const k = ending ? last : order.findLast((s) => starts[s] <= g), f = ending ? Math.min(g - starts[k], meta[k].frames - 2) : g - starts[k], ki = order.indexOf(k), prev = ki > 0 ? order[ki - 1] : null;
       const fade = prev && !SCENES[k].cut && f < XF ? 1 - ease((f + 1) / (XF + 1)) : 0;      // how much of the previous scene still shows
       const punch = SCENES[k].cut && f < 10 ? 1 + 0.045 * (1 - ease(f / 10)) : 1;          // a small push-in on the hard cut
       const ef = g - endAt, endV = ending ? ease((ef + 1) / 14) : 0, endS = ending ? 0.9 + 0.1 * ease(ef / 26) : 0.9;
