@@ -60,6 +60,7 @@ import { HeightFusion } from './height.js';
 import { ActivityGate, activityFor, nearSkiing } from './activity.js';
 import { BatteryWatch, shareLowBattery } from './battery.js';
 import { CompassSmoother } from './compass.js';
+import { inviteMessage, shareInvite } from './invite.js';
 import { createSensors, sensorOn, motionState } from './sensors.js';
 
 const $ = (s) => document.querySelector(s);
@@ -131,6 +132,7 @@ const S = {
   compass: new CompassSmoother(),  // which way the skier faces (#552, src/compass.js)
   gpsMsg: '',
   group: null,              // {code, client, state, status}
+  groupFresh: null,         // the code of a group just created here: its screen says "Your group is ready" until shared (#606)
   joining: null,            // {code, sharing, resume} while flying to the group's mountain
   sharing: false,
   tracker: null, session: null,
@@ -2600,7 +2602,7 @@ function sheetGroup() {
   }).join('');
   const meet = st?.meet;
   return [`Group ${g.code}`, `
-    <div class="card"><div class="bigcode">${esc(g.code)}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${+st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p><button class="btn alt" data-act="share-code">Share invite</button></div>
+    <div class="card">${S.groupFresh === g.code ? `<p class="sub" style="text-align:center;margin:0 0 6px"><b>${t('Your group is ready.')}</b> ${t('Invite your crew so they can join and see each other on the map.')}</p>` : ''}<div class="bigcode">${esc(g.code)}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${+st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p><button class="btn" data-act="share-code">${t('Invite your crew')}</button></div>
     <div class="card"><div class="rowf"><div class="grow"><b>Share my GPS location</b><div class="sub">${S.sharing ? (S.me ? 'On — your group sees you live. Turn off to pause.' : 'Waiting for your location…') : 'Off — your group cannot see you.'}</div></div><label class="switch"><input type="checkbox" id="f-share" ${S.sharing ? 'checked' : ''} /><i></i></label></div>
       ${POCKET ? '<p class="note">Keep SkiWithMe open with the screen on while sharing: iPhone pauses web-app GPS when the screen locks. Your last location then shows as stale with its time.</p>' : ''}
       ${S.battery.known ? `<div class="divide"></div><div class="rowf"><div class="grow"><b>${t('Warn my group when my battery is low')}</b><div class="sub">${t('Your group sees “battery low” on your card when your battery is at 20% or less. Only that flag is shared, never the level.')}</div></div><label class="switch"><input type="checkbox" id="f-batwarn" ${batWarnOn() ? 'checked' : ''} /><i></i></label></div>` : ''}</div>
@@ -3927,7 +3929,7 @@ async function onClick(e) {
     case 'create-group':
       if (!acct.hasPass()) { upsell('group'); break; }
       b.disabled = true;
-      try { await joinGroup(await createGroup(), true); openSheet('group'); } catch (err) { b.disabled = false; if (err.pass) upsell('group'); else toast(err.message); }
+      try { const code = await createGroup(); S.groupFresh = code; await joinGroup(code, true); openSheet('group'); } catch (err) { b.disabled = false; if (err.pass) upsell('group'); else toast(err.message); }
       break;
     case 'join-group': {
       const code = ($('#f-code').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -3936,9 +3938,11 @@ async function onClick(e) {
       break;
     }
     case 'share-code': {
-      const text = t('Join my SkiWithMe group at {0}. Open {1} and enter code {2}', S.place.name, location.origin, S.group.code);
-      if (navigator.share) navigator.share({ text }).catch(() => {});
-      else { try { await navigator.clipboard.writeText(text); toast('Invite copied.'); } catch { toast(`Code: ${S.group.code}`); } }
+      // "Invite your crew" (#606, src/invite.js): the share sheet, else copied, else the code to read out
+      const code = S.group.code, how = await shareInvite(inviteMessage(location.origin, S.group.code));
+      if (how === 'copied') toast('Invite copied.');
+      else if (how === 'failed') toast(`Code: ${code}`, 8000);
+      if (how !== 'cancelled' && how !== 'failed' && S.groupFresh) { S.groupFresh = null; if (S.sheet === 'group') renderSheet(); }
       break;
     }
     case 'leave-group': if (confirm(t('Leave this group? Your runs, routes and stats will be saved on this phone.'))) leaveGroup(false); break;

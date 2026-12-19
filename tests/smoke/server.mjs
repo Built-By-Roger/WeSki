@@ -211,6 +211,11 @@ try {
   await anna.locator('#sheet [data-act="create-group"]').click();
   const code = (await anna.locator('#sheet .bigcode').innerText({ timeout: 15000 })).trim();
   if (!/^[A-Z0-9]{6}$/.test(code)) throw new Error(`the group code reads "${code}"`);
+  // "Invite your crew" (#606): right after creating, the screen says the group is ready; the button shares or copies
+  await anna.locator('#sheet', { hasText: 'Your group is ready.' }).waitFor({ timeout: 5000 });
+  if (process.env.SMOKE_SHOT_INVITE) await anna.screenshot({ path: process.env.SMOKE_SHOT_INVITE });
+  await anna.locator('#sheet [data-act="share-code"]').click();
+  await until(anna, 'the invite to be copied or its code shown', () => /Invite copied\.|Code: [A-Z0-9]{6}/.test(globalThis.document.body.textContent));
 
   step = 'two people in one group';
   const ben = await person('Ben', BEN); // never signs in: joining is free
