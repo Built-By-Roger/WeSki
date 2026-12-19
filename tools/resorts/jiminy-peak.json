@@ -39,7 +39,8 @@
  },
  "rename": {
   "Racoon's Den": "Raccoon's Den",
-  "Upper Liftline": "Upper Lift Line"
+  "Upper Liftline": "Upper Lift Line",
+  "Widows White's Quad": "Widow White's Quad"
  },
  "extra_trails": [
   {
@@ -56,5 +57,8 @@
    ],
    "note": "not in OpenStreetMap; the trail map (2026) draws it beside the Cricket Triple (lift E), on its east side: drawn as the lift line moved 35 m east (approximate)"
   }
+ ],
+ "skip_pois": [
+  "Jiminy Peak Mountain Resort"
  ]
 }
