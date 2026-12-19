@@ -33,5 +33,10 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "rename": {
+  "Sunnyside Double": "Sunnyside Chair",
+  "Birdland Double": "Birdland Chair",
+  "Practice Slope Double": "Practice Slope Chair"
  }
 }
