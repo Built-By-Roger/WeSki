@@ -527,6 +527,11 @@ export default {
   2603: "Enneigement faible, environ {0} en bas des pistes : attendez-vous à peu de domaine ouvert. Non compté dans la note, pour comparer équitablement les stations sans mesure de hauteur de neige.",
   2604: "estimation du modèle météo",
   2605: "Temps propice à la neige de culture cette nuit : assez froid et sec pour les canons à neige pendant environ {0} heures. Si cette station produit de la neige, les pistes damées peuvent avoir de la neige de culture fraîche.",
+  // Invite your crew (#606)
+  2620: "Invite ta bande",
+  2621: "Ton groupe est prêt.",
+  2622: "Invite ta bande pour qu’elle rejoigne le groupe et que vous vous voyiez sur la carte.",
+  2623: "Viens skier avec moi sur SkiWithMe — rejoins mon groupe avec le code {0} : {1}",
   1402: 'Garder dans ma liste',
   1450: 'Dates de saison inconnues. Cette note suppose que les remontées fonctionnent.',
   1451: 'Les dates de saison de certaines montagnes sont inconnues : leurs notes supposent que les remontées fonctionnent.',

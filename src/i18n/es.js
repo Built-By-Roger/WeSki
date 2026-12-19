@@ -527,6 +527,11 @@ export default {
   2603: "Capa de nieve fina, unos {0} en la base: espera poco terreno abierto. No cuenta en la puntuación, para comparar con justicia las montañas sin medición de espesor.",
   2604: "estimación del modelo meteorológico",
   2605: "Tiempo para innivación por la noche: frío y seco lo bastante para los cañones de nieve durante unas {0} horas. Si esta estación fabrica nieve, las pistas pisadas pueden tener nieve artificial nueva.",
+  // Invite your crew (#606)
+  2620: "Invita a tu crew",
+  2621: "Tu grupo está listo.",
+  2622: "Invita a tu crew para que se una y os veáis en el mapa.",
+  2623: "Esquía conmigo en SkiWithMe — únete a mi grupo con el código {0}: {1}",
   1402: 'Guardar en mi lista',
   1450: 'Fechas de temporada desconocidas. Esta puntuación supone que los remontes funcionan.',
   1451: 'Se desconocen las fechas de temporada de algunas montañas: sus puntuaciones suponen que los remontes funcionan.',
