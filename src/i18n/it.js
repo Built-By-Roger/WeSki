@@ -527,6 +527,11 @@ export default {
   2603: "Manto nevoso sottile, circa {0} alla base: aspettati poche piste aperte. Non conta nel punteggio, così le montagne senza misura dell'altezza neve si confrontano in modo equo.",
   2604: "stima del modello meteo",
   2605: "Tempo da innevamento nella notte: abbastanza freddo e secco per i cannoni da neve per circa {0} ore. Se questa località produce neve, le piste battute possono avere neve programmata fresca.",
+  // Invite your crew (#606)
+  2620: "Invita la tua crew",
+  2621: "Il tuo gruppo è pronto.",
+  2622: "Invita la tua crew così può entrare e vi vedete sulla mappa.",
+  2623: "Scia con me su SkiWithMe — entra nel mio gruppo con il codice {0}: {1}",
   1402: 'Tieni nella mia lista',
   1450: 'Date della stagione sconosciute. Questo punteggio presuppone che gli impianti siano aperti.',
   1451: 'Le date della stagione di alcune montagne sono sconosciute: i loro punteggi presuppongono che gli impianti siano aperti.',

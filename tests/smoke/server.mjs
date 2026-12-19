@@ -211,12 +211,20 @@ try {
   await anna.locator('#sheet [data-act="create-group"]').click();
   const code = (await anna.locator('#sheet .bigcode').innerText({ timeout: 15000 })).trim();
   if (!/^[A-Z0-9]{6}$/.test(code)) throw new Error(`the group code reads "${code}"`);
+  // "Invite your crew" (#606): right after creating, the screen says the group is ready; the button shares or copies
+  await anna.locator('#sheet', { hasText: 'Your group is ready.' }).waitFor({ timeout: 5000 });
+  await anna.locator('#sheet [data-act="share-code"]').click();
+  await until(anna, 'the invite to be copied or its code shown', () => /Invite copied\.|Code: [A-Z0-9]{6}/.test(globalThis.document.body.textContent));
+  if (await anna.locator('#toast', { hasText: 'Invite copied.' }).count()) {
+    await until(anna, 'the ready prompt to clear after copying', () => !/Your group is ready\./.test(globalThis.document.querySelector('#sheet')?.textContent || ''));
+  }
 
   step = 'two people in one group';
   const ben = await person('Ben', BEN); // never signs in: joining is free
   await tab(ben, 'group');
   await ben.locator('#f-name').fill('Ben');
   await join(ben, code);
+  if (/Your group is ready\./.test(await ben.locator('#sheet').innerText())) throw new Error('joiner saw the creator ready prompt');
   await sees(anna, 'Anna', 'Ben', BEN);
   await sees(ben, 'Ben', 'Anna', ANNA);
   places.Ben = BEN_LATER;
@@ -231,6 +239,7 @@ try {
   await ben.locator('#sheet [data-act="leave-group"]').click();
   await until(anna, "Ben to go from Anna's group when he leaves", () => globalThis.document.querySelectorAll('#sheet .member').length === 1);
   await join(ben, code);
+  if (/Your group is ready\./.test(await ben.locator('#sheet').innerText())) throw new Error('joiner saw the creator ready prompt');
   await sees(anna, 'Anna', 'Ben', BEN_LATER);
   // someone who has only just joined has nothing to save, and is told all the same
   await until(ben, "Ben's ski day to start", () => !!globalThis.window.skiwithme.session);

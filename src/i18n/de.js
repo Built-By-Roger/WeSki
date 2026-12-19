@@ -527,6 +527,11 @@ export default {
   2603: "Dünne Schneedecke, etwa {0} an der Talstation: Rechne mit wenig offenem Gelände. Nicht in der Bewertung enthalten, damit Berge ohne Schneehöhenmessung fair vergleichbar bleiben.",
   2604: "Schätzung des Wettermodells",
   2605: "Beschneiungswetter in der Nacht: etwa {0} Stunden kalt und trocken genug für Schneekanonen. Wenn dieses Skigebiet beschneit, können präparierte Pisten frischen Kunstschnee haben.",
+  // Invite your crew (#606)
+  2620: "Lade deine Crew ein",
+  2621: "Deine Gruppe ist bereit.",
+  2622: "Lade deine Crew ein, damit sie beitreten und sich gegenseitig auf der Karte sehen.",
+  2623: "Fahr mit mir auf SkiWithMe — komm in meine Gruppe mit dem Code {0}: {1}",
   1402: 'In meiner Liste behalten',
   1450: 'Saisondaten unbekannt. Diese Bewertung geht davon aus, dass die Lifte fahren.',
   1451: 'Für einige Berge sind die Saisondaten unbekannt: Ihre Bewertungen gehen davon aus, dass die Lifte fahren.',
