@@ -1,24 +1,24 @@
 // The store video re-cut for TikTok, Reels and YouTube: the scenes video_compose.mjs made (its pictures in
 // design/store/.video/_app-preview and _youtube), then the social videos' end card (tools/marketing/social.mjs: logo,
-// "Free on the App Store and Google Play" with the stores' badges, "Link in bio"), 3 s.
+// "Download free on" with the stores' official badges), 4 s.
 //   social-9x16.mp4   1080 x 1920: the 886-wide app preview in the middle, the sides filled with its own picture, blurred
 //   social-16x9.mp4   1920 x 1080: the YouTube version's scenes, the end card laid out across
 // Not for the App Store itself: Apple does not allow other platforms (Google Play) in an app preview, so the store keeps
 // app-preview.mp4 with its own logo card.
 //   PW_CHROMIUM=/opt/pw-browsers/chromium node tools/store/video_social.mjs design/store/music.m4a [out folder]
-/* global document */
+/* global window, document */
 import { createRequire } from 'node:module';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, rmSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { SCENES, FPS } from './video.mjs';
-import { CSS, endCard } from '../marketing/social.mjs';
+import { CSS, endCard, endAnim } from '../marketing/social.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const music = process.argv[2], OUT = path.resolve(process.argv[3] || 'design/store/video');
 const RAW = path.resolve('design/store/.video');
-const BODY = Object.values(SCENES).reduce((n, s) => n + s.frames, 0), END = 3 * FPS, total = BODY + END;
+const BODY = Object.values(SCENES).reduce((n, s) => n + s.frames, 0), END = 4 * FPS, total = BODY + END;
 const ease = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));
 const font = 'data:font/woff2;base64,' + readFileSync('public/fonts/bowlby-one.woff2').toString('base64');
 const nunito = existsFont('node_modules/@fontsource-variable/nunito-sans/files/nunito-sans-latin-wght-normal.woff2');
@@ -36,14 +36,13 @@ async function version(land) {
   const last = 'data:image/jpeg;base64,' + readFileSync(path.join(tmp, `${String(BODY).padStart(4, '0')}.jpg`)).toString('base64');
   const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
   const page = await browser.newPage({ viewport: { width: VW / 2, height: VH / 2 }, deviceScaleFactor: 2 });
+  // across, the logo on the left and the words and badges on the right
   const landCss = land ? `
-    #mk .endc .in { flex-direction: row; gap: 44px; margin-top: -20px; }
-    #mk .endc .txt { display: flex; flex-direction: column; align-items: flex-start; }
-    #mk .endc img.logo { width: 210px; height: 210px; }
-    #mk .endc h2 { margin-top: 0; font-size: 62px; } #mk .endc .free { margin-top: 26px; } #mk .endc .bio { margin-top: 22px; }
-    #mk .endc .fine { bottom: 18px; }` : '';
-  let card = endCard();
-  if (land) card = card.replace(/(<img class="logo"[^>]*>)([\s\S]*?)(<\/div><div class="fine">)/, '$1<div class="txt">$2</div>$3');
+    #mk .endc .in { left: 150px; right: auto; top: 130px; width: 300px; }
+    #mk .endc img.logo { width: 180px; height: 180px; } #mk .endc h2 { font-size: 44px; margin-top: 20px; } #mk .endc .slo { font-size: 12px; justify-content: center; white-space: nowrap; letter-spacing: 1.4px; gap: 8px; }
+    #mk .endc .dlt { left: 450px; top: 190px; } #mk .endc .dlb { left: 450px; top: 245px; }
+    #mk .endc .fine { bottom: 16px; }` : '';
+  const card = endCard();
   await page.setContent(`<!doctype html><meta charset="utf-8"><style>
     @font-face { font-family: "Bowlby One"; src: url(${font}); }
     ${nunito ? `@font-face { font-family: "Nunito Sans Variable"; src: url(${nunito}); font-weight: 200 1000; }` : ''}
@@ -52,12 +51,13 @@ async function version(land) {
     ${CSS.replace(/^\s*body > :not\(#app\).*$/m, '').replace(/^\s*#map \.map-overlay.*$/m, '')}${landCss}
   </style><img id="bg" src="${last}"><div id="mk">${card}</div>`);
   await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(`window.__endAnim = ${endAnim.toString()}`);
   for (let e = 0; e < END; e++) {
-    await page.evaluate(([end, ei, es]) => {
+    await page.evaluate(([end, e]) => {
       document.getElementById('mk-end').style.opacity = String(end);
-      const I = document.getElementById('mk-endin'); I.style.opacity = String(ei); I.style.transform = `translateY(${(1 - ei) * 22}px) scale(${0.95 + 0.05 * es})`;
+      window.__endAnim(document, e);
       document.getElementById('bg').style.filter = `blur(${(end * 14).toFixed(2)}px) saturate(${1 - 0.3 * end})`;
-    }, [ease((e + 1) / 10), ease((e - 4) / 12), ease((e - 4) / 24)]);
+    }, [ease((e + 1) / 10), e]);
     await page.screenshot({ path: path.join(tmp, `${String(BODY + 1 + e).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 95 });
   }
   await browser.close();

@@ -10,25 +10,40 @@ take as they are.
 
 | Video | Length | What it shows |
 | --- | --- | --- |
-| `weather-<id>.mp4` | 15 s | A slow 3D flyover past the mountain's face (12 s), its name, and a weather card: summit and base high and low (°F, °C small), wind and gusts, new snow in the last 24 hours, snow expected over the next 3 days. Then the end card (3 s). |
-| `guess-<id>.mp4` | 15 s | The same kind of flyover with no name anywhere: "Guess the mountain", "Is it… A / B", "Comment your answer below. The reveal is on our story." Then the end card (3 s). The order of A and B is random. |
-| `guess-<id>-story.mp4` | 8 s | The story reveal: "The answer" and the mountain's name over a flyover from the other side (5 s), then the end card (3 s). |
-| `flyover-<id>.mp4` | 48 s | A slow 80° flight round the whole mountain (45 s): its name, then a card with summit, vertical, runs and lifts and the runs by rating (20 s), then a push-in with a small legend of the run colours. Then the end card (3 s). `--flyover <ids>`. |
-| `feature-<id>.mp4` | 28 s | `tools/marketing/feature.mjs`: the real app on screen: the 3D map turning (8.5 s), the weather sheet with a scroll to the radar, the Forecast tab, the end card (3 s). Live weather, so it dates. No GPS position or friends: those would need made-up positions. |
+| `weather-<id>-<date>.mp4` | 15 s | A flyover of the mountain moving the whole time behind two see-through panels, under its name and the date. Panel 1, "Today" (or "Tomorrow"), 6.5 s: summit and base temperature, summit wind, new snow in the last 3 days, snow in the next 3 days. A swipe to panel 2, "Next 5 days", 4.5 s: each day's summit high and low, snow, and the app's own ski-day score chip in the Forecast tab colours, the best day highlighted, and "Full 7-day forecast with a SkiWithMe Pass" underneath. Then the end card (4 s). |
+| `guess-<id>.mp4` | 16 s | A flyover with no name anywhere: "Guess the mountain", "Is it… A / B", "Comment your answer below. The reveal is on our story." (12 s). Then the end card (4 s). The order of A and B is random unless `:a` or `:b` is given. |
+| `guess-<id>-story.mp4` | 11 s | The story reveal: "The answer" and the mountain's name over a flyover from the other side, held 7 s, then the end card (4 s). |
+| `flyover-<id>.mp4` | 10.5 s | Cut like the owner's Killington reference video: "Every run. Every lift. In 3D.", the name and the state at the top, a Runs / Lifts / Vertical card at the bottom, over a 6.5 s flight that starts low at one end of the mountain and pans along its length to the other end (so a mountain with two peaks, like Sugarbush, shows both and not the empty middle). Then a hard cut to the solid end card (4 s). `--flyover <ids>`. |
+| `feature-<id>.mp4` | 28 s | `tools/marketing/feature.mjs`: the real app on screen: the 3D map turning (8.5 s), the weather sheet with a scroll to the radar, the Forecast tab, the older end card (3 s). On hold until its content is agreed. Live weather, so it dates. No GPS position or friends: those would need made-up positions. |
 
-The end card: the SkiWithMe icon and name, "Your mountain. Your crew.", "Free on the App Store and Google Play" with the
-stores' official badges (`design/store/badges/`, unaltered), and a "Link in bio" button. Its small print credits
-OpenStreetMap, names the trademarks and says SkiWithMe is not affiliated with the resorts shown.
+## Standing rules (owner, 2026-12-19)
+
+- **Every video ends on the 4 s end card:** the SkiWithMe icon, the name, "YOUR MOUNTAIN. YOUR CREW.", then "Download
+  free on" and the stores' official badges. No web address. Guess posts and reveals add a small "Link in bio".
+- **No source lines on screen**, in any video: the scenes show only the numbers.
+- **Credits go at the end of every caption** in `captions.txt` (see below).
+- **Music:** the owner's Flyover track (`design/promo/music/flyover-80s.m4a` on the `claude/promo-videos` branch; not
+  copied anywhere else in git), given with `--music`. Flyovers play it at -4 dB and fade it out over the last 1.4 s.
+- **Weather videos are made on the day they are posted:** the forecast dates, so the date is in the file name.
+- **Run counts** come from `trails` in `public/data/index.json`, the same number as the app's mountain card.
+
+The end card: the logo pops in, then the name, the slogan, "Download free on" and, a moment later, the badges side by
+side at the same height (`design/store/badges/`, unaltered; Google's clear space trimmed as in `add_store_badges.py`).
+After a flyover it is solid navy with a mountain range along the bottom; after the other videos it fades in over the
+blurred picture. `feature.mjs` still has the older 3 s card. Its small print names the trademarks and says SkiWithMe is
+not affiliated with the resorts shown.
 
 `captions.txt` in the same folder has a caption to paste with each video, and the answer of each guess.
 
-**What the weather card shows.** It comes from the app's own weather (`/api/weather` and `/api/history/<id>` of the live
-site), fetched when the video is made. The day shown is today at the mountain, or tomorrow once it is 3 pm there (the
-heading says "Today" or "Tomorrow" and the date). Temperatures are that day's high and low at the summit and the base
-heights; wind is the day's strongest at the summit. New snow is the summit's last 24 recorded hours (measured where a
-station has it); snow to come is the summit's next 72 forecast hours. No ski-day score for now (owner, 2026-12-19).
+**What the weather panels show.** They come from the app's own weather (`/api/weather`, `/api/history/<id>` and
+`/api/resort-status/<id>` of the live site), fetched when the video is made. The day shown is today at the mountain, or
+tomorrow once it is 3 pm there (the panel says "Today" or "Tomorrow"). Temperatures are that day's high and low at the
+summit and the base heights; wind is the day's strongest at the summit. New snow is the summit's last 72 recorded hours
+(measured where a station has it); snow to come is the summit's next 72 forecast hours. The five days' scores come from
+the app's own engine (`loadForecast` and `bandOf` in `src/forecast/data.js`), so they match the Forecast tab. The app
+itself shows more than today's and tomorrow's score only with a pass, hence the line under panel 2.
 
-**Credits on screen** (as `public/legal/credits.html` and the licences ask): the weather sources of that mountain by name
+**Credits in the post's text, not on screen.** Each caption in `captions.txt` ends with them, as `public/legal/credits.html` and the licences ask: the weather sources of that mountain by name
 (for example "US National Weather Service · MET Norway (CC BY 4.0) · USDA NRCS SNOTEL · NWS stations, adjusted to summit
 and base heights"), and "Map © OpenStreetMap contributors · terrain USGS 3DEP". A mountain outside the USA gets its own
 sources' credits (MeteoSwiss, GeoSphere Austria and so on); check one frame of a new country by eye.
@@ -50,9 +65,8 @@ PW_CHROMIUM=/opt/pw-browsers/chromium node tools/marketing/social.mjs \
 ```
 
 - `--weather <ids>`: one weather video per mountain (ids as in `public/data/index.json`).
-- `--flyover <ids>`: one mountain flyover per mountain. Its numbers are the map as the app draws it: each named run that
-  is not hidden counted once, at the rating of most of its length (so Killington shows 152 runs, where the app's mountain
-  card, which counts hidden runs too, says 161).
+- `--flyover <ids>`: one mountain flyover per mountain. Its run count matches the app's mountain card (`trails` in
+  `index.json`): each named run counted once, hidden ones included (Sunday River 137, Sugarbush 132).
 - `--guess <real>:<other>[:a|:b]`: (`:a` or `:b` puts the answer first or second; random without it) a guess video and its story reveal; `<real>` is the mountain flown over and the answer.
   Leave out `:<other>` and a believable other answer is picked: a mountain of similar size nearby in the same country.
   Several: `--guess stowe:jay-peak,okemo`.
@@ -92,9 +106,12 @@ only (no app change). Found while making the first samples (2026-12-19):
 - The app softens the 3D picture while the camera moves and lowers its quality step when frames are slow. The tool
   keeps the best quality step and full sharpness throughout.
 - The haze starts 7 km out in the app; the tool moves it beyond the mountain, so the whole face is crisp.
-- The camera: aimed at the middle of the mountain's runs and lifts, from the app's own opening direction (which faces the
-  runs), far enough that every run fits between the title and the card at every point of a 26° arc, with a slow,
-  steady glide and a slight push-in.
+- The camera, for guess posts: aimed at the middle of the mountain's runs and lifts, from the app's own opening
+  direction (which faces the runs), far enough that every run fits between the title and the card at every point of a
+  26° arc, with a slow, steady glide and a slight push-in.
+- The camera, for flyovers and the weather background: it finds the mountain's long axis from where its runs and lifts
+  are (a principal-axis fit), then flies along it from one end (16% along) to the other (84%), facing the runs, turning
+  slightly and dropping from 26° to 20° as it goes.
 - Encoded with x264 `-preset slow -crf 15` (about 15 Mb/s): TikTok and Instagram compress again, and a clean source
   keeps their copy sharp.
 
@@ -102,5 +119,4 @@ only (no app change). Found while making the first samples (2026-12-19):
 
 - Higher-production videos (people skiing, app features in close-up, the "snow finally arrives" comedy ad): these need
   filmed or generated footage; see the marketing plan.
-- A ski-day score on the weather card (left out on purpose for now).
 - Posting automatically to TikTok or Instagram (their posting APIs need an approved business app).
