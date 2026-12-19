@@ -1,5 +1,11 @@
 # Ratings for mountains whose trail maps number their runs (issue #492, from 2026-12-15)
 
+**Live check, 2026-12-19.** 14 of 14 maps in numbered have a published ratings source matching the
+resort file in `tools/official`. Earlier upload notes below are historical.
+
+This count covers the 14 rows in the table, including jarvsobacken. For later checks of mountains in
+the held list, see `ratings-R1.md` (Trysil) and `ratings-held-2.md` (Obertauern).
+
 Method: "Numbered runs" in `docs/TRAIL_RATINGS.md`. Source first: the resort's own piste list (Intermaps data behind
 its interactive map, `official_ratings.py fetch intermaps`, or its website); then names OpenStreetMap spells
 differently (`map_names`, each checked by hand); numbers by position only when sure (`ways`).

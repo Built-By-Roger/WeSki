@@ -15,6 +15,10 @@ describe('every built resort', () => {
     const configs = readdirSync('tools/resorts').filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(`tools/resorts/${f}`, 'utf8')));
     expect([...ids].sort()).toEqual(configs.filter((c) => !c.hold).map((c) => c.id).sort());
   });
+  it('only advertises checked ratings when the resort list is in the repository', () => {
+    const missing = index.filter((r) => r.checked && !existsSync(`tools/official/${r.id}.json`));
+    expect(missing.map((r) => r.id)).toEqual([]);
+  });
   // resorts kept in R2 are only checked where they have been downloaded (node tools/maps_r2.mjs pull --all)
   const onDisk = index.filter((e) => existsSync(`public/data/${e.id}/resort.json`));
   // listed, but its map is only on the preview: the owners approve it, push it (tools/maps_r2.mjs push), then remove it here
@@ -49,6 +53,8 @@ describe('every built resort', () => {
     it(`${entry.name}: data is sane and every lift end can be reached from every other`, { timeout: 60000 }, () => {
       const { resort, geo } = loadResort(entry.id);
       expect(resort.id).toBe(entry.id);
+      // The picker and the downloaded map must agree, even after several ratings batches merge.
+      expect(entry.checked, `${entry.id}: rebuild the resort index`).toBe(Boolean(resort.sources.ratings));
       // a small hill whose own complete list has 7 runs or fewer shows them all (tools/bulk/gate.py small_hill_runs)
       const off = existsSync(`tools/official/${entry.id}.json`) ? JSON.parse(readFileSync(`tools/official/${entry.id}.json`, 'utf8')) : {};
       const listed = new Set([...Object.keys(off.runs || {}), ...Object.keys(off.confirm || {})]);

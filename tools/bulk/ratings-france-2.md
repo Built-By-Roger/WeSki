@@ -1,5 +1,8 @@
 # Ratings shard France-2 (2026-12-15)
 
+**Live check, 2026-12-19.** 22 of 46 maps in France-2 have a published ratings source matching the
+resort file in `tools/official`. The other 24 remain unchecked. Earlier upload notes below are historical.
+
 Source: the resort's own piste bulletin from Lumiplan (`bulletinv3.lumiplan.pro/bulletin.php?station=<code>&lang=fr`),
 which lists every piste with its colour (image type DOWNHILL_SKIING_GREEN/BLUE/RED/BLACK). The map's spelling was used
 for each name (matching that ignores accents, case and "Le/La/Les"). A piste the list rates easier than every piece on
