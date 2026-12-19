@@ -14,7 +14,7 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 | | iPhone | Android |
 | --- | --- | --- |
 | App builds on every published release | yes, to TestFlight | yes, a test file; the Play Store file once the upload key exists |
-| Version people see in the store | 1.2.1 (`CFBundleShortVersionString` in `ios-beta/configure.py`) | 1.2.1 (`VERSION_NAME` in `ios-beta/configure_android.py`) |
+| Version for the next build | 1.2.3 (`CFBundleShortVersionString` in `ios-beta/configure.py`) | 1.2.3 (`VERSION_NAME` in `ios-beta/configure_android.py`) |
 | Buying passes | Apple in-app purchases (not yet tried on a real iPhone) | Google Play billing, built 2026-12-01 (not yet tried on a real phone; needs step 7 below) |
 | Restore purchases, manage subscription | yes | yes |
 | Delete my account in the app | yes | yes (same screen) |
@@ -23,10 +23,13 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 
 ## Version numbers
 
-Both stores show the same version, 1.2.1 since 2026-12-17 (#548). Raise it in both files together, in a pull request,
-before the release that should carry it: `CFBundleShortVersionString` in `ios-beta/configure.py` and `VERSION_NAME` in
-`ios-beta/configure_android.py`. The build number underneath (`CFBundleVersion`, Android's `versionCode`) is set by
-the workflow from the run number and rises on every build by itself. The release tags (`v1.2.0` and so on) are numbered separately.
+Both apps are set to 1.2.3. Before publishing a release, check whether Apple has approved the current version.
+Once Apple closes that version, even a new build number cannot get another upload into TestFlight. This happened
+on [the v1.2.3 run](https://github.com/Built-By-Roger/WeSki/actions/runs/50413490323), which still packaged 1.2.2.
+
+Raise `CFBundleShortVersionString` in `ios-beta/configure.py` and `VERSION_NAME` in `ios-beta/configure_android.py`
+together in a pull request. After merging, run **iPhone beta** on `main` for a fresh TestFlight build. Rerunning the
+failed job uses the old version. The workflows increase the build numbers automatically. Release tags are separate.
 
 ## What's New text (both stores)
 
