@@ -92,6 +92,15 @@ describe('weatherCard', () => {
     expect(card.sky).toBe('Mountain weather');
     expect(card.past).toEqual({ in: '—', cm: '—' });
     expect(card.next).toEqual({ in: '—', cm: '—' });
+    expect(caption({ kind: 'weather', resort: STOWE, card })).not.toContain('—°F');
+  });
+
+  it('sums all past forecast hours when history is missing and hi is 12..23', () => {
+    const hourlySnow = Array(96).fill(0);
+    for (let i = 0; i < 15; i++) hourlySnow[i] = 0.5; // 15 hours * 0.5 cm = 7.5 cm (3 in)
+    const card = weatherCard(STOWE, makeWx({ now: '2026-12-19T15:00', hourlySnow }), null);
+    expect(card.past.cm).toBe('8');
+    expect(card.past.in).toBe('3');
   });
 });
 

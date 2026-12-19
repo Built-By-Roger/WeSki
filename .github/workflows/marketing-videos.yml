@@ -77,8 +77,10 @@ jobs:
           read -r -a id_list <<< "$IDS"
           for try in 1 2 3 4 5; do
             node tools/maps_r2.mjs pull "${id_list[@]}" && exit 0
-            echo "pull failed, retrying (try $((try + 1)) after a wait)"
-            sleep 90
+            if [ "$try" -lt 5 ]; then
+              echo "pull failed, retrying (try $((try + 1)) after a wait)"
+              sleep 90
+            fi
           done
           exit 1
       - run: npm ci

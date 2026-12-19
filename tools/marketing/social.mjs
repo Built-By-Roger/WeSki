@@ -149,7 +149,8 @@ export function weatherCard(r, wx, hist) {
   }
   // without recent 24h history, only fall back to forecast hours when at least 12 past hours are present
   if (past == null && hi >= 12) {
-    const fb = sumVals(s.hourly.snowfall || [], hi - 24, Math.min(24, hi));
+    const start = Math.max(0, hi - 24);
+    const fb = sumVals(s.hourly.snowfall || [], start, hi - start);
     if (fb.seen >= 12) past = fb.total;
   }
   const nextRes = sumVals(s.hourly.snowfall || [], hi, 72);
@@ -521,7 +522,7 @@ export function plan(o, { byId = loadIndex().byId, list = loadIndex().index, has
   for (const id of o.weather) push({ kind: 'weather', name: `weather-${id}`, resort: need(id), seed: jobs.length });
   for (const g of o.guess) {
     const parts = g.split(':');
-    if (parts.length > 2 || !parts[0]) throw new Error(`invalid guess pair "${g}"`);
+    if (parts.length > 2 || !parts[0] || (parts.length === 2 && !parts[1])) throw new Error(`invalid guess pair "${g}"`);
     const [a, b] = parts, real = need(a), other = b ? byId[b] : similar(real, list);
     if (!other) throw new Error(b ? `no mountain "${b}" in public/data/index.json` : `could not find a similar mountain for "${a}" — pass ${a}:<other>`);
     if (other.id === real.id) throw new Error(`guess pair must use two different mountains: "${g}"`);
@@ -537,9 +538,10 @@ export function caption(job) {
   if (job.kind === 'weather') {
     const w = job.card;
     const tag = w.name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+    const tempTxt = w.summit.hiF === '—' ? '' : `${w.summit.hiF}°F at the summit, `;
     const pastTxt = w.past.in === '—' ? 'fresh conditions' : `${w.past.in}" of new snow in the last 24 h`;
     const nextTxt = w.next.in === '—' ? '' : ` and ${w.next.in}" on the way over the next 3 days`;
-    return `${w.name} ${w.today ? 'today' : 'tomorrow'}: ${w.summit.hiF}°F at the summit, ${pastTxt}${nextTxt}. `
+    return `${w.name} ${w.today ? 'today' : 'tomorrow'}: ${tempTxt}${pastTxt}${nextTxt}. `
       + `Plan your ski day with the free SkiWithMe app, link in bio.\n#skiing #snowboarding #skiforecast #${tag} #powderday\n\n${w.credit}`;
   }
   if (job.kind === 'guess') return `Guess the mountain: is it ${job.options[0].name} or ${job.options[1].name}? Comment your answer, the reveal is on our story. 🏔️\n#skiing #guessthemountain #skitok #snowboarding\n\nANSWER (for the story): ${job.resort.name}`;
