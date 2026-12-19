@@ -143,7 +143,7 @@ export function assessAll(data, { plan = 'free', today }) {
   if (blind.length) level = worse(level, 'notice');
   const failures = (data.failures || []).map(failureOf);
   if (failures.length) level = worse(level, 'warning');
-  return { plan, today, level, rows, unmeasured, blind: blind.length, notes: data.notes || [], selfCount: data.selfCount || null, failures };
+  return { plan, today, level, rows, unmeasured, blind: blind.length, notes: data.notes || [], selfCount: data.selfCount || null, failures, links: data.links || [] };
 }
 
 export const LEVELS_TEXT = { ok: 'OK', notice: 'Notice', warning: 'Warning', urgent: 'URGENT' };
@@ -185,6 +185,17 @@ export function report(r, { title = 'Usage against plan limits' } = {}) {
   if (r.selfCount?.length) {
     L.push('### The app\'s own count (yesterday, UTC)', '', '| What | Count |', '| --- | --- |');
     for (const [k, n] of r.selfCount) L.push(`| ${k} | ${n.toLocaleString('en-US')} |`);
+    L.push('');
+  }
+  if (r.links?.length) {
+    const MAX_LINK_ROWS = 30;
+    const shown = r.links.slice(0, MAX_LINK_ROWS), rest = r.links.slice(MAX_LINK_ROWS);
+    L.push('### Marketing links: taps per source (UTC, docs/MARKETING_LINKS.md)', '', '| Source | Yesterday | Last 7 days |', '| --- | --- | --- |');
+    for (const [k, y, w] of shown) L.push(`| ${k} | ${y.toLocaleString('en-US')} | ${w.toLocaleString('en-US')} |`);
+    if (rest.length) {
+      const ry = rest.reduce((s, [, y]) => s + y, 0), rw = rest.reduce((s, [, , w]) => s + w, 0);
+      L.push(`| other (${rest.length} more) | ${ry.toLocaleString('en-US')} | ${rw.toLocaleString('en-US')} |`);
+    }
     L.push('');
   }
   L.push('### Not limited', '');
