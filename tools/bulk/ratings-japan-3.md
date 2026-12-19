@@ -1,5 +1,8 @@
 # Ratings shard Japan-3 (from 2026-12-15, issue #500)
 
+**Live check, 2026-12-19.** 27 of 45 maps in Japan-3 have a published ratings source matching the
+resort file in `tools/official`. The other 18 remain unchecked. Earlier upload notes below are historical.
+
 Instructions: "Instructions for every shard" in `tools/bulk/ratings-shards.md`. Japanese scheme: beginner green (0),
 intermediate red (2), advanced black (3). Sources: the resort's own course list on its website where it has one (typed
 names and levels), otherwise its trail map.
