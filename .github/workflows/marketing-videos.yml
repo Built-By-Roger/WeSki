@@ -1,0 +1,97 @@
+name: Marketing videos
+# The day's short social videos (docs/MARKETING_VIDEOS.md, issue #603): a weather flyover of each mountain in
+# tools/marketing/daily.json, made from the app itself, kept as a download for 7 days (Artifacts on the run's page).
+# It deploys nothing and uses only the read-only map token.
+on:
+  schedule:
+    - cron: '17 10 * * *'      # 10:17 UTC: early morning in North America, so the weather card shows that day
+  workflow_dispatch:
+    inputs:
+      weather:
+        description: 'Mountains for weather videos, comma separated (empty: the list in tools/marketing/daily.json)'
+        required: false
+        default: ''
+      guess:
+        description: 'Guess-the-mountain pairs, real:other, comma separated (for example stowe:jay-peak); empty for none'
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: skiwithme-marketing-videos
+  cancel-in-progress: false
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SHOTS_ORIGIN: http://localhost:5311
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Browser and video tools
+        run: |
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Which mountains
+        id: list
+        env:
+          WEATHER: ${{ inputs.weather }}
+          GUESS: ${{ inputs.guess }}
+        run: |
+          weather="${WEATHER:-$(node -p "require('./tools/marketing/daily.json').weather.join(',')")}"
+          for x in "$weather" "$GUESS"; do
+            if ! [[ "$x" =~ ^[a-z0-9:,-]*$ ]]; then echo "mountain ids are lowercase letters, digits, - : and ,"; exit 1; fi
+          done
+          ids="$(echo "$weather,$GUESS" | tr ',:' '\n\n' | grep -v '^$' | sort -u | tr '\n' ' ')"
+          echo "weather=$weather" >> "$GITHUB_OUTPUT"
+          echo "guess=$GUESS" >> "$GITHUB_OUTPUT"
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+      - name: Download the maps from R2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_R2_READ_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          IDS: ${{ steps.list.outputs.ids }}
+        run: |
+          for try in 1 2 3 4 5; do
+            node tools/maps_r2.mjs pull $IDS && exit 0
+            echo "pull failed, retrying (try $((try + 1)) after a wait)"
+            sleep 90
+          done
+          exit 1
+      - name: Start the app
+        run: |
+          nohup npx vite --port 5311 --strictPort > "$RUNNER_TEMP/vite.log" 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sf -o /dev/null http://localhost:5311/; then echo "up"; exit 0; fi
+            sleep 2
+          done
+          tail -n 40 "$RUNNER_TEMP/vite.log"
+          exit 1
+      - name: Make the videos
+        env:
+          WEATHER: ${{ steps.list.outputs.weather }}
+          GUESS: ${{ steps.list.outputs.guess }}
+        run: |
+          args=()
+          if [ -n "$WEATHER" ]; then args+=(--weather "$WEATHER"); fi
+          if [ -n "$GUESS" ]; then args+=(--guess "$GUESS"); fi
+          node tools/marketing/social.mjs "${args[@]}" --out marketing-videos
+          for f in marketing-videos/*.mp4; do ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact "$f"; done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: SkiWithMe-marketing-videos
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            marketing-videos/*.mp4
+            marketing-videos/captions.txt
+      - name: Server log
+        if: failure()
+        run: tail -n 60 "$RUNNER_TEMP/vite.log" || true
