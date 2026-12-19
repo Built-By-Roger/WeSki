@@ -1,5 +1,8 @@
 # Ratings France-1 and Americas-Oceania-1 (2026-12-15)
 
+**Live check, 2026-12-19.** 35 of 46 maps in France-1 have a published ratings source matching the
+resort file in `tools/official`. The other 11 remain unchecked. Earlier upload notes below are historical.
+
 Method: winter map from skimap.org, one reader agent per few maps, `ratings_finish.py`, `apply_official.py`, tests.
 Runs read easier than the map were left alone ("?"). Rebuilt maps are local only (not pushed to R2).
 

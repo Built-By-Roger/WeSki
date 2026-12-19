@@ -1,5 +1,8 @@
 # Ratings shard Italy-2 (from 2026-12-15)
 
+**Live check, 2026-12-19.** 14 of 51 maps in Italy-2 have a published ratings source matching the
+resort file in `tools/official`. The other 37 remain unchecked. Earlier upload notes below are historical.
+
 Instructions: `tools/bulk/ratings-shards.md` ("Instructions for every shard"). Issue #499. Colour scheme throughout
 (blue, red, black; ski routes as routes). "Ready" means the rated map passed the tests; the upload to R2 (`maps_r2.mjs push`) was refused by the session's
 permission check, so the ready maps are pushed together once the owner allows it.
