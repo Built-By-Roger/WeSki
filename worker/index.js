@@ -21,12 +21,12 @@ import { statusResponse } from './resort-status.js';
 import { feedbackResponse, archiveExportResponse, networkOf } from './calibration.js';
 import { elevationResponse } from './elevation.js';
 import { count, flush, routeKey, usageResponse, mailResponse, reportError } from './usage.js';
-import { linkResponse } from './links.js';
 // DIGEST_CRON lives in digest.js: a Worker module's named exports must be functions, classes or handlers, and
 // local workerd (wrangler dev) refuses to start on an exported string.
 import { runDigest, DIGEST_INDEX, DIGEST_CRON, SITE, isKnownResort } from './digest.js';
 import { clientErrorResponse, CLIENT_ERRORS } from './clienterrors.js';
 import { cspReportResponse } from './cspreports.js';
+import { linkResponse } from './links.js';
 import mappedPlaces from '../public/data/index.json';
 export { Accounts, ResortLog, ForecastHistory } from './stores.js';
 
