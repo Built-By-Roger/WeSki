@@ -996,4 +996,9 @@ export default {
   1928: "Alles kehrt zum Startaussehen zurück: Kostüm, Hut, Farben und alles andere.",
   1929: "Keine Skibrille",
   1930: "Dein Fahrer-Look, dein Name, die Sprache und die anderen Einstellungen folgen diesem Konto auf deine anderen Geräte. Gespeicherte Skitage bleiben auf dem jeweiligen Telefon.",
+  // Invite your crew (#606)
+  2620: "Lade deine Crew ein",
+  2621: "Deine Gruppe ist bereit.",
+  2622: "Lade deine Crew ein, damit sie beitreten und sich gegenseitig auf der Karte sehen.",
+  2623: "Fahr mit mir auf SkiWithMe — komm in meine Gruppe mit dem Code {0}: {1}",
 };

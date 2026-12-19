@@ -996,4 +996,9 @@ export default {
   1928: "Tudo volta ao visual inicial: fantasia, chapéu, cores e o resto.",
   1929: "Sem óculos",
   1930: "O seu visual de rider, o nome, o idioma e as outras definições acompanham esta conta nos seus outros dispositivos. Os dias de ski guardados ficam em cada telefone.",
+  // Invite your crew (#606)
+  2620: "Convide os seus amigos",
+  2621: "O seu grupo está pronto.",
+  2622: "Convide os seus amigos para entrarem e se verem uns aos outros no mapa.",
+  2623: "Esquia comigo no SkiWithMe — entra no meu grupo com o código {0}: {1}",
 };

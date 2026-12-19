@@ -996,4 +996,9 @@ export default {
   1928: "Tutto torna all’aspetto iniziale: costume, cappello, colori e tutto il resto.",
   1929: "Senza maschera",
   1930: "Il tuo look da rider, il nome, la lingua e le altre impostazioni ti seguono con questo account sugli altri dispositivi. Le giornate di sci salvate restano su ogni telefono.",
+  // Invite your crew (#606)
+  2620: "Invita la tua crew",
+  2621: "Il tuo gruppo è pronto.",
+  2622: "Invita la tua crew così può entrare e vi vedete sulla mappa.",
+  2623: "Scia con me su SkiWithMe — entra nel mio gruppo con il codice {0}: {1}",
 };

@@ -996,4 +996,9 @@ export default {
   1928: "Alles gaat terug naar het begin: kostuum, muts, kleuren en de rest.",
   1929: "Geen skibril",
   1930: "Je rider-look, naam, taal en andere instellingen gaan met dit account mee naar je andere apparaten. Opgeslagen skidagen blijven op elke telefoon.",
+  // Invite your crew (#606)
+  2620: "Nodig je crew uit",
+  2621: "Je groep is klaar.",
+  2622: "Nodig je crew uit, dan kunnen ze meedoen en zien jullie elkaar op de kaart.",
+  2623: "Ski met me op SkiWithMe — doe mee met mijn groep met code {0}: {1}",
 };

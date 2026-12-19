@@ -1503,4 +1503,9 @@ export default {
   1928: "Everything goes back to the starting look: costume, hat, colors and all.",
   1929: "No goggles",
   1930: "Your rider look, name, language and other settings follow this account to your other devices. Saved ski days stay on each phone.",
+  // Invite your crew (#606)
+  2620: "Invite your crew",
+  2621: "Your group is ready.",
+  2622: "Invite your crew so they can join and see each other on the map.",
+  2623: "Ski with me on SkiWithMe — join my group with code {0}: {1}",
 };
