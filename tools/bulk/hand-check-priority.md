@@ -44,6 +44,7 @@ independent of those checks. It records whether the published map has a resort r
 | Smugglers' Notch | 2026-12-19, tests pass; map not yet live | eight condo blocks and a community centre dropped as places; Black Snake 30 m longer at its foot (OpenStreetMap); no rating changed (aerial check done, nothing moved) |
 | Waterville Valley | 2026-12-19, tests pass; map not yet live | the two base beginner lifts drawn as carpets, as the resort's map lists them; a trailhead and a hikers' parking lot dropped as places; no run or rating changed (aerial check done, nothing moved) |
 | Wildcat Mountain | 2026-12-19, tests pass; map not yet live | map unchanged; a 'Gondola Building' label dropped as a place; 4 listed runs not in OpenStreetMap still to be drawn (aerial check done, nothing moved) |
+| Attitash Mountain | 2026-12-19, tests pass; map not yet live | whole map moved 15 m east onto the cut runs on aerial photos; 25 condo and pool buildings dropped as places; Bumper and the Snowbelt slope still to be drawn; no rating changed (aerial check done) |
 
 ## How the order was chosen
 
