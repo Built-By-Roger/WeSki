@@ -299,6 +299,14 @@ the directive and the blocked address cut to its scheme and host (or `inline`, `
 day, 30 days. Thrown away: the page and its address, the referrer, script samples, and anything about the sender. The
 daily network key only feeds the rate limit (the `limits` table, a day). Listed in the daily email.
 
+## Marketing source links (#604, 2026-12-19)
+
+`/get/<source>` (`worker/links.js`, `docs/MARKETING_LINKS.md`) keeps only a number per source per day (`get:<source>`
+in the `usage` table, 60 days). No address, cookie, id, browser name or time is stored; the browser name is read once
+to choose the App Store, Google Play or the about page. Nothing about a person is collected, so the privacy policy and
+the store privacy labels need no change. The stores' own campaign figures (App Store Connect, Play Console) are
+Apple's and Google's, under their policies.
+
 ## Accounts and payments
 
 See `docs/PAID_TIER.md`. Email, hashed session keys, first 80 characters of the browser name per signed-in phone,

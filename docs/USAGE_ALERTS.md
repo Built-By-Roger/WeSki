@@ -128,6 +128,8 @@ shut down loses up to a minute of counts; it is a guide next to Cloudflare's fig
 - `GET /api/admin/usage?days=35` with header `x-admin-key: <USAGE_SECRET>`: `{days: {date: {counter: n}}}`.
 - `POST /api/admin/usage/mail` with the same header and `{subject, text}`: sends the email (step 4).
 - Both answer 404 while `USAGE_SECRET` is not set, and 401 for a wrong key.
+- The counters `get:<source>` are taps on the marketing links (`docs/MARKETING_LINKS.md`); the report shows them as a
+  table "Marketing links: taps per source" (yesterday and the last 7 days).
 
 ## Failures: purchases, emails, Google Play (#316)
 

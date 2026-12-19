@@ -53,6 +53,8 @@ async function answer(req, env, ctx) {
     return res;
   }
   if (weatherRoute(req.method, url.pathname)) return live.fetch(req, weatherEnv(env), ctx);
+  // marketing source links (docs/MARKETING_LINKS.md), counted in the test site's own store
+  if (url.pathname.startsWith('/get/')) return live.fetch(req, testEnv(env), ctx);
   if (url.pathname.startsWith('/api/')) {
     if (req.method === 'GET') {
       const r = await fetch(LIVE + url.pathname + url.search, { headers: { 'user-agent': 'skiwithme-preview' } });

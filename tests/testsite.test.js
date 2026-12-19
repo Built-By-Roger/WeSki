@@ -317,4 +317,13 @@ describe('security headers (#323): the live site\'s, with the full policy enforc
     outside();
     for (const path of ['/api/config', '/api/weather']) expect((await setup().call(path)).headers.has('content-security-policy'), path).toBe(false);
   });
+
+  it('marketing links (/get/*) run on the test site with no provider token and no live fetch', async () => {
+    const f = outside(), s = setup({ APPLE_PROVIDER_TOKEN: '999999' });
+    const res = await s.call('/get/tiktok', { headers: { 'user-agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X)' } });
+    expect(res.status).toBe(302);
+    expect(res.headers.get('location')).toBe('https://apps.apple.com/app/apple-store/id6837861984?ct=tiktok&mt=8');
+    expect(res.headers.get('x-robots-tag')).toBe('noindex');
+    expect(f).not.toHaveBeenCalled();
+  });
 });
