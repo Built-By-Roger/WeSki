@@ -13,7 +13,9 @@
   44.0
  ],
  "skip_pois": [
-  "Waterville Valley Resort"
+  "Waterville Valley Resort",
+  "Pipeline Trail",
+  "Mt. Tecumseh from ski area"
  ],
  "rename": {
   "Pfosi's Folly": "Pfosi's Pfolly",
@@ -31,5 +33,14 @@
    "Preston's Path"
   ]
  ],
- "shared_runs_note": "Preston's Path was drawn 0-8 m beside Periphery for its whole length (one cut): the stretch is drawn once, carries both names and takes the harder rating (2026-11-23)."
+ "shared_runs_note": "Preston's Path was drawn 0-8 m beside Periphery for its whole length (one cut): the stretch is drawn once, carries both names and takes the harder rating (2026-11-23).",
+ "way_tags": {
+  "18837877": {
+   "aerialway": "magic_carpet"
+  },
+  "143938380": {
+   "aerialway": "magic_carpet"
+  }
+ },
+ "way_tags_note": "2026-12-19 (#487): the resort's 2025-26 trail map (skimap.org map 36609) shows the base beginner lifts as Lower and Upper Pasture Carpet; OpenStreetMap still tags them as J-bars (2012-13 edits), so they are drawn as carpets."
 }
