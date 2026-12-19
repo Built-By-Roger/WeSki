@@ -13,7 +13,7 @@ independent of those checks. It records whether the published map has a resort r
 | Mountain | Full check | What was fixed |
 | --- | --- | --- |
 | Vail | 2026-12-15, tests pass; map not yet live | 'BC' lines hidden, lower Vail Village Catwalk named, an information board dropped |
-| Breckenridge | 2026-12-15, tests pass; aerial check still to do; map not yet live | Freeway park kept, two restaurant names spelled right, lift buildings dropped as places |
+| Breckenridge | 2026-12-15, tests pass; live (checked 2026-12-19); aerial check 2026-12-19, tests pass, on the preview, not yet live | Freeway park kept, two restaurant names spelled right, lift buildings dropped as places; Daydream moved onto its cut (aerial photo) |
 | Park City | 2026-12-15, tests pass | map unchanged; mountain card brought up to date |
 | Palisades Tahoe | 2026-12-15, tests pass; map not yet live | 20 lift-building and staff-only places dropped; no run changed (35 feed-only runs stay untraced, aerial check still to do) |
 | Mammoth Mountain | 2026-12-15, tests pass; live (checked 2026-12-19) | Hemlock Bowl no longer climbs; one lift building dropped as a place (aerial check done 2026-12-19, nothing moved) |
