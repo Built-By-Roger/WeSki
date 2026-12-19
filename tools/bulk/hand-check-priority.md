@@ -45,6 +45,7 @@ independent of those checks. It records whether the published map has a resort r
 | Jay Peak | 2026-12-19, tests pass; map in git (changes with the merge) | map refreshed from OpenStreetMap, no run, rating or lift changed; a utility building dropped as a place (aerial check done, nothing moved) |
 | Bromley Mountain | 2026-12-19, tests pass; map unchanged for skiers | nothing changed; Finish Line still not on the map (left for the owner) (aerial check done, nothing moved) |
 | Magic Mountain | 2026-12-19, tests pass; map on the preview, held for the owner (three small OpenStreetMap redraws the moved-line check flags) | Green Line drawn 81 m further down; three building places dropped; no rating or lift changed (aerial check done, nothing moved) |
+| Pico Mountain | 2026-12-19, tests pass; map on the preview, held for the owner (Lasso's 19 m top stub) | Outlaw glade drawn; Bonanza carpets named and drawn as carpets; disused Outpost Double explained; no rating changed (aerial check done, nothing moved) |
 
 ## How the order was chosen
 

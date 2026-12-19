@@ -39,5 +39,11 @@
  "rename": {
   "Summit Glades East": "Summit Glade East",
   "Summit Glades West": "Summit Glade West"
- }
+ },
+ "way_tags": {
+  "556881011": {"piste:type": "downhill"},
+  "255729081": {"aerialway": "magic_carpet", "name": "Bonanza Carpet I"},
+  "255729082": {"aerialway": "magic_carpet", "name": "Bonanza Carpet II"}
+ },
+ "way_tags_note": "2026-12-19 (#487), from the resort's 2026 trail map (skimap.org map 45638): OpenStreetMap tags the Outlaw glade line piste:type=yes, so the build left it out; Outlaw is a black glade on the map, so it is drawn as a downhill run. The map shows two carpets, Bonanza Carpet I and II, where OpenStreetMap still has the Bonanza Double chair (2021) and the Bonanza Rope Tow (2014); the northern one is taken as I and the southern as II, as the labels lie on the map"
 }
