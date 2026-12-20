@@ -1,6 +1,6 @@
 {
- "source": "Aspen Highlands 2026-27 trail map (skimap.org/skimaps/view/49175), read by hand from 300 dpi tiles",
- "fetched": "2026-11-23",
+ "source": "Aspen Highlands 2026-27 trail map (aspensnowmass.com, 2627highlands-map-layeredfinalweb.pdf, made 2026-11-18) and the resort's grooming list (aspensnowmass.com GroomingReport feed, read 2026-12-20); first read from skimap.org 49175",
+ "fetched": "2026-12-20",
  "runs": {
   "Aces & Eights": 3,
   "Aerobie": 3,
@@ -10,9 +10,9 @@
   "B-Fore": 3,
   "Ballroom": 3,
   "Be One": 3,
-  "Bear Hollow Road": 3,
+  "Bear Hollow Road": 2,
   "Bob's Glade": 3,
-  "Boomerang": 3,
+  "Boomerang": 2,
   "Boomerang Woods": 3,
   "Boxcar": 3,
   "Broadway": 1,
@@ -24,28 +24,31 @@
   "Face of Oly": 2,
   "Flip's Leap": 3,
   "Full Curl": 3,
+  "G-1": 3,
   "G-2": 3,
   "G-3": 3,
   "G-4": 3,
   "G-6": 3,
   "G-8": 3,
+  "G-Zero": 3,
   "Garmisch": 3,
   "Golden Barrel": 1,
   "Golden Horn": 1,
   "Golden Horn Woods": 3,
   "Grahamster's": 3,
   "Grand Prix": 1,
-  "Grand Reverse": 3,
+  "Grand Reverse": 2,
   "Grand Traverse": 3,
   "Gunbarrel": 1,
   "Hayden": 1,
   "Heather-Bedlam": 1,
   "Hines-Sight": 3,
+  "Hot Y's": 3,
   "Hyde Park": 3,
   "I-70": 2,
   "Jerome": 1,
   "Jerome Bowl": 2,
-  "Jug's Hill": 2,
+  "Jug's Hill": 3,
   "Kandahar": 1,
   "Kessler's": 3,
   "Lady Luck": 3,
@@ -63,6 +66,7 @@
   "Moment Chutes": 3,
   "Moment of Truth": 3,
   "Mosh Pit": 3,
+  "Mousetrap": 3,
   "Mushroom": 3,
   "No Name": 3,
   "North Fork": 3,
@@ -101,7 +105,8 @@
   "Why": 2,
   "Why Knot": 2,
   "Willy's": 3,
-  "Wine Ridge": 1
+  "Wine Ridge": 1,
+  "Y-12": 3
  },
  "blue_black": [],
  "not_runs": {
@@ -121,9 +126,85 @@
   "Five Trees": "a chairlift in OpenStreetMap down in the valley east of the Highlands Village, not joined to the ski area and not on the resort trail map (2026-27, skimap.org 49175)"
  },
  "kept_harder": {
-  "The Wall": "the trail map read black on one look and OpenStreetMap says double; not confirmed on a close look, so the harder rating is kept",
-  "Grand Traverse": "the trail map read black on one look and OpenStreetMap says double; not confirmed on a close look, so the harder rating is kept",
-  "Grand Reverse": "the trail map read black on one look and OpenStreetMap says double; not confirmed on a close look, so the harder rating is kept",
-  "Bear Hollow Road": "the trail map read black on one look and OpenStreetMap says double; not confirmed on a close look, so the harder rating is kept"
+  "Grand Traverse": "2026-12-20: not on the resort's grooming list; the 2026-27 map draws it as a thin black catwalk line with no symbol, and a second reader could not tell More from Most Difficult from it, so the harder rating is kept",
+  "Boomerang Woods": "2026-12-20: the resort's grooming list says advanced, but the 2026-27 map draws it on a yellow expert-only line; the two disagree, so the harder rating is kept"
+ },
+ "changes": [
+  {
+   "run": "Bear Hollow Road",
+   "from": 3,
+   "to": 2,
+   "source": "Aspen Snowmass grooming list for Aspen Highlands (aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=AspenHighlands, read 2026-12-20): advanced; the 2026-27 map draws it as a plain black catwalk line, not the yellow expert-only line",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Grand Reverse",
+   "from": 3,
+   "to": 2,
+   "source": "Aspen Snowmass grooming list for Aspen Highlands (aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=AspenHighlands, read 2026-12-20): advanced; the 2026-27 map draws it as a plain black catwalk line, not the yellow expert-only line",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Boomerang",
+   "from": 3,
+   "to": 2,
+   "source": "Aspen Snowmass grooming list for Aspen Highlands (aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=AspenHighlands, read 2026-12-20): advanced; the 2026-27 map draws it as a plain black line, not the yellow expert-only line",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Jug's Hill",
+   "from": 2,
+   "to": 3,
+   "source": "Aspen Snowmass grooming list for Aspen Highlands (aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=AspenHighlands, read 2026-12-20): expert",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "G-Zero",
+   "from": null,
+   "to": 3,
+   "source": "Aspen Snowmass grooming list for Aspen Highlands (aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=AspenHighlands, read 2026-12-20): expert (Highland Bowl's west side; the 2026-27 map does not draw these lines, the list names them)",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "G-1",
+   "from": null,
+   "to": 3,
+   "source": "Aspen Snowmass grooming list for Aspen Highlands (aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=AspenHighlands, read 2026-12-20): expert (Highland Bowl's west side; the 2026-27 map does not draw these lines, the list names them)",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Hot Y's",
+   "from": null,
+   "to": 3,
+   "source": "Aspen Snowmass grooming list for Aspen Highlands (aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=AspenHighlands, read 2026-12-20): expert (Highland Bowl's west side; the 2026-27 map does not draw these lines, the list names them)",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Y-12",
+   "from": null,
+   "to": 3,
+   "source": "Aspen Snowmass grooming list for Aspen Highlands (aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=AspenHighlands, read 2026-12-20): expert (Highland Bowl's west side; the 2026-27 map does not draw these lines, the list names them)",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Mousetrap",
+   "from": null,
+   "to": 3,
+   "source": "Aspen Snowmass grooming list for Aspen Highlands (aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=AspenHighlands, read 2026-12-20): expert (Highland Bowl's west side; the 2026-27 map does not draw these lines, the list names them)",
+   "date": "2026-12-20",
+   "method": "list"
+  }
+ ],
+ "notes_trace": {
+  "The Wall": "2026-12-20: the grooming list rates it expert, so the double black kept before is confirmed",
+  "not drawn on the map": "2026-12-20: the grooming list also names Highland Bowl and Steeplechase lines OpenStreetMap does not have (A+, Child's Play, El's Wood, Fran's Love, G-Zero side zones such as Hot Ridge, Hot Spot, Mac 6, Northwoods, Shred It, Snyder's Ridge, Thermal, Turk's Delight, Finale) and catwalks (Cakewalk, Easy Street, Sashay, Upper Meadows, Moment Catwalk, Oly Bowl Catwalk, Mystery Gully); the 2026-27 map draws none of them by name, so there is nothing to place them by and they are not drawn"
  }
 }
