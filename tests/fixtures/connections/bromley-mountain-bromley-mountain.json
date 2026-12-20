@@ -1,10 +1,12 @@
 {
- "checked": "2026-11-23",
+ "checked": "2026-12-20",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
  "dead_end": {},
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
- "doubled": {}
+ "doubled": {
+  "Lower East Meadow ~ Lower East Meadow": "2026-12-20 (#487): not drawn twice. The upper part is OpenStreetMap's line down to the end of Upper East Meadow; the lower part, next to the East Meadow chair, is drawn by hand because OpenStreetMap's lower line is Finish Line's slope (renamed with split_ways, see tools/resorts/bromley-mountain-bromley-mountain.json)"
+ }
 }

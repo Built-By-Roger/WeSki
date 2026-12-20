@@ -59,6 +59,10 @@
   "Parking Shack",
   "Lift Shack"
  ],
+ "way_tags": {
+  "1373017263": {"name": "Tyro Tube"}
+ },
+ "way_tags_note": "2026-12-19 (#487): OpenStreetMap spells the tubing carpet \"Tryo Tube\"; the resort's trail map and lift list say Tyro Tube.",
  "rename": {
   "Janeway Jct.": "Janeway Junction",
   "Liftline Cut-thru": "Liftline Cut Through",

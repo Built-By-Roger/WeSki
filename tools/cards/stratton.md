@@ -1,12 +1,12 @@
 # Stratton (stratton)
 
-Built 2026-12-19 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-20 by tools/pipeline.py. Terrain: reused from the work folder.
 
 **126 runs (117 named, 72.2 km), 17 lifts. Ready.**
 
 - info: 1 joins made automatically (look at the longest ones on the map)  
   Home Run ski 5 m
-- info: audit: dead end: 1, no rating: 2, run missing: 4, stub: 4
+- info: audit: dead end: 1, lift missing: 1, no rating: 2, run missing: 4, stub: 4
 - info: same counts as the previous build
 - pass: ratings checked against the resort's own list  
   121 on the list, 194 matched, 0 corrected from OpenStreetMap
