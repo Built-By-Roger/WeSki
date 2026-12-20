@@ -21,7 +21,7 @@ describe('deploy configuration', () => {
     const wrong = (text) => {
       const [top, jobs] = text.split(/^jobs:.*\n/m);
       // the key that sends social posts to the social Worker lives in the environment "social" (#616)
-      const allowed = (part) => [...anyBranch, ...(/^ {4}environment: social\s*(#.*)?$/m.test(part) ? ['SOCIAL_UPLOAD_KEY'] : [])];
+      const allowed = (part) => [...anyBranch, ...(/^ {4}environment: social\s*(#.*)?$/m.test(part) ? ['SOCIAL_UPLOAD_KEY', 'CLAUDE_CODE_OAUTH_TOKEN'] : [])];
       return [top, ...jobs.split(/^(?= {2}[\w-]+:\s*(?:#.*)?$)/m)].filter((part) => !inProduction.test(part)
         && [...part.matchAll(/\bsecrets(?:\.(\w+)|\[\s*['"](\w+)|: *inherit)|\(\s*secrets\s*\)/g)].some((m) => !allowed(part).includes(m[1] || m[2])))
         .map((part) => part.trim().split('\n')[0]);

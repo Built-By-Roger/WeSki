@@ -133,7 +133,7 @@ function render(a) {
 export const HOLD = 'hold', LABEL = 'social-post';
 export const marker = (id) => `<!-- social-post:${id} -->`;
 
-async function github(method, url, body) {
+export async function github(method, url, body) {
   const r = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/${url}`, {
     method, body: body && JSON.stringify(body),
     headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'weski-build' },

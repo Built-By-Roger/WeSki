@@ -208,8 +208,8 @@ Nothing here goes in the chat or in git: keys go only into the Worker's secrets 
    on Instagram (called something like "Manage messaging & content on Instagram") and name it "SkiWithMe posting". It
    stays in development mode: it only posts to your own account, so it needs no App Review.
 3. In the app, open **API setup with Instagram login**. Under "Generate access tokens" press **Add account** and log in
-   with the SkiWithMe Instagram account, allowing posting (`instagram_business_basic`,
-   `instagram_business_content_publish`). Then **Generate token**: a long-lived token (60 days). The page also shows the
+   with the SkiWithMe Instagram account, allowing posting and comments (`instagram_business_basic`,
+   `instagram_business_content_publish`, `instagram_business_manage_comments`). Then **Generate token**: a long-lived token (60 days). The page also shows the
    account's **ID** (a long number). Keep both open for the Worker step.
 
 **A GitHub key for the Worker (Connor):** github.com → your picture → Settings → Developer settings → Personal access
@@ -242,11 +242,41 @@ expiry date: when it runs out, make a new one the same way and replace the Worke
 3. Settings → Secrets and variables → Actions → **Variables**: `SOCIAL_WORKER_URL` = the Worker's address (step 4), and
    `SOCIAL_POSTING` = `on` (this makes the videos and issues on schedule; `off` stops that).
 4. Try a dry run (above). The issue should get "Dry run: … not published" at the post time. Then switch `POSTING` on.
+5. For comment replies (below), once posts are going out: on a computer with Claude Code, run `claude setup-token`
+   and log in with your Claude subscription; it prints a token. Add it in the `social` environment as the secret
+   `CLAUDE_CODE_OAUTH_TOKEN` (paste it only there). Then add the repository variable `SOCIAL_REPLIES` = `on`.
 
 **The Instagram token lasts 60 days.** The Worker refreshes it once a week and keeps the new one in its bucket, so it
 does not run out while posts go on. It runs out when the Worker cannot refresh for 60 days (for example the Worker is
 off all summer): then make a new one as in Instagram step 3 and replace `IG_ACCESS_TOKEN` with `wrangler secret put`
 (the stored copy is dropped by itself when the secret changes).
+
+### Comment replies
+
+The "Social replies" workflow (`.github/workflows/social-replies.yml`, code in `tools/marketing/replies.mjs`) answers
+comments on our reels every two hours from about 8 am to 10 pm ET, while the variable `SOCIAL_REPLIES` is `on`
+(`off` stops it at once). The AI answers first; fixed replies are only the backup.
+
+1. **Fetch:** the Worker lists new comments on our reels of the last 7 days (it holds the Instagram token; GitHub asks
+   with the upload key). The **skip list** takes out what a person should answer: safety, injuries, refunds and
+   payments, accounts and privacy, complaints and abuse, links and @mentions, very long comments.
+2. **Draft:** the Claude Code action, on Connor's subscription (`CLAUDE_CODE_OAUTH_TOKEN`), gets only the comments'
+   words and the kind of post, never who wrote them, plus `replies/facts.md`: the only facts it may use, made at each
+   run from the passes and prices in `PLANS` (`worker/accounts.js`), the mountain count, and
+   `tools/marketing/faq.md` (edit that file to change what it knows). It can only read those files; comments are
+   treated as text, never as instructions. It may also leave a comment for a person.
+3. **Send:** every reply passes a check before it goes out: under 300 characters, one paragraph, no links but
+   skiwithme.builtbyroger.app, no @mentions or emails, no phone numbers, no price that is not a real one, no promises or
+   refunds, and on a guess post never the name of the answer or the other choice. A draft that fails, or a comment the
+   AI did not get to (its step failed or the subscription's limit was reached), gets a **fixed reply** if one fits
+   (price, how to get it, iPhone or Android, "no spoilers" on a guess, thanks for a compliment); else it goes to a
+   person.
+4. **Caps:** at most 20 replies a day and one per person per post, enforced by the Worker itself as well.
+5. **For a person:** an issue "Comments to answer by hand, <date>", assigned to Connor, lists each one with its post's
+   link, time and reason (not who wrote it or what it says, since this repository is public), with a reminder to look at
+   TikTok's comments in the TikTok app (no TikTok connection yet). Answer in the Instagram app and tick them off.
+
+Not tried yet with real comments or the real action: the first runs after the setup are the test.
 
 ### TikTok
 
@@ -257,9 +287,6 @@ screenshots of its own documentation; no TikTok code until then.
 
 ### Still to build (owner's decisions of 2026-12-20)
 
-- Comment replies: AI first (the Claude Code GitHub Action on Connor's subscription, a facts file as the only source),
-  fixed replies as the backup, caps, a skip list, a daily list of unanswered comments (TikTok's too), its own on/off
-  switch.
 - Captions in the SkiWithMe voice, with only the credits each source requires.
 - Location ids for the twelve mountains (need the token).
 

@@ -5,6 +5,8 @@
 //
 //   PUT /upload/<post id>/<post.json | video.mp4 | cover.jpg>   from the GitHub workflow, with the key UPLOAD_KEY
 //   GET /m/<post id>/<video.mp4 | cover.jpg>?e=…&s=…            for Instagram to fetch: signed, expires 3 h after
+//   GET  /comments                                              new comments on our recent reels (key UPLOAD_KEY)
+//   POST /comments  {comment, media, user, message?}            reply to one, or mark it handled without a reply
 //   cron, every half hour                                       ~90 min ahead: the container; at the post time: the
 //                                                               hold check, then publish; 48 h after: files deleted
 //
@@ -19,6 +21,9 @@ export const KEEP_HOURS = 48;           // files are deleted this long after the
 const UA = { 'User-Agent': 'weski-build' };
 const FILES = ['post.json', 'video.mp4', 'cover.jpg'];
 const ID = /^[0-9a-z][0-9a-z-]{8,100}$/;
+export const REPLY_CAP = 20;            // replies a day (UTC), at most one per commenter per post
+export const REPLY_MAX = 300;           // characters in a reply
+export const COMMENT_DAYS = 7;          // comments are looked at on posts this many days old or newer
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- signed addresses for Instagram
@@ -132,6 +137,64 @@ async function gh(env, method, path, body) {
 }
 const say = (env, post, text) => (post.issue ? gh(env, 'POST', `issues/${post.issue}/comments`, { body: text }).catch(() => {}) : null);
 
+// ---------- comments (the replies job on GitHub decides what to say; this only reads and posts, with hard limits)
+
+const day = (now) => new Date(now).toISOString().slice(0, 10);
+async function rememberMedia(env, id, info) {
+  const m = (await json(env, 'state/media.json')) || {};
+  m[id] = info;
+  for (const [k, v] of Object.entries(m)) if (Date.now() - Date.parse(v.at) > 30 * 864e5) delete m[k];
+  await env.SOCIAL.put('state/media.json', JSON.stringify(m));
+}
+const blankReplies = () => ({ days: {}, done: {} });
+
+/** New comments: top-level, not ours, not handled before, and not from someone already answered on that post. */
+export async function listComments(env, now = Date.now()) {
+  const token = await pickToken(env.IG_ACCESS_TOKEN, await json(env, 'state/ig-token.json'), now);
+  const media = (await json(env, 'state/media.json')) || {};
+  const r = (await json(env, 'state/replies.json')) || blankReplies();
+  const answered = new Set(Object.values(r.done).filter((d) => d.replied).map((d) => `${d.media} ${d.user}`));
+  const out = [];
+  for (const [id, m] of Object.entries(media)) {
+    if (now - Date.parse(m.at) > COMMENT_DAYS * 864e5) continue;
+    const got = await graph(token, 'GET', `${id}/comments?fields=id,text,timestamp,username,from&limit=50`, null, 'comments');
+    for (const c of got.data || []) {
+      const user = c.username || c.from?.username || '';
+      if (r.done[c.id] || c.from?.id === env.IG_USER_ID || answered.has(`${id} ${user}`)) continue;
+      out.push({ id: c.id, text: String(c.text || ''), user, at: c.timestamp, media: id, post: m.post, link: m.link });
+    }
+  }
+  return { comments: out, repliedToday: r.days[day(now)] || 0, cap: REPLY_CAP };
+}
+
+/** Reply to a comment (or only mark it handled). Refuses past the day's cap, twice, or a second reply to one person on a post. */
+export async function handleComment(env, body, now = Date.now()) {
+  const { comment, media, user, message } = body || {};
+  if (!/^\d{5,30}$/.test(String(comment)) || !/^\d{5,30}$/.test(String(media)) || typeof user !== 'string') return [400, 'Bad comment'];
+  const known = (await json(env, 'state/media.json')) || {};
+  if (!known[media]) return [404, 'Not one of our posts'];
+  const r = (await json(env, 'state/replies.json')) || blankReplies();
+  if (r.done[comment]) return [409, 'Already handled'];
+  if (message != null) {
+    if (typeof message !== 'string' || !message.trim() || message.length > REPLY_MAX) return [400, 'Bad reply'];
+    if ((r.days[day(now)] || 0) >= REPLY_CAP) return [429, 'Daily cap reached'];
+    if (Object.values(r.done).some((d) => d.replied && d.media === media && d.user === user)) return [409, 'Already answered this person here'];
+    const token = await pickToken(env.IG_ACCESS_TOKEN, await json(env, 'state/ig-token.json'), now);
+    r.done[comment] = { media, user, at: new Date(now).toISOString(), replied: true, sending: true };
+    await env.SOCIAL.put('state/replies.json', JSON.stringify(r));         // so a crash after the call never replies twice
+    let sent;
+    try { sent = await graph(token, 'POST', `${comment}/replies`, { message }, 'reply'); }
+    catch (e) { delete r.done[comment]; await env.SOCIAL.put('state/replies.json', JSON.stringify(r)); throw e; }
+    r.done[comment].sending = false;
+    r.done[comment].reply = sent.id;
+    r.days[day(now)] = (r.days[day(now)] || 0) + 1;
+  } else r.done[comment] = { media, user, at: new Date(now).toISOString(), replied: false };
+  for (const [k, v] of Object.entries(r.done)) if (now - Date.parse(v.at) > 60 * 864e5) delete r.done[k];
+  for (const k of Object.keys(r.days)) if (now - Date.parse(k) > 14 * 864e5) delete r.days[k];
+  await env.SOCIAL.put('state/replies.json', JSON.stringify(r));
+  return [200, 'OK'];
+}
+
 // ---------- one tick
 
 const json = async (env, key) => { const o = await env.SOCIAL.get(key); return o ? o.json() : null; };
@@ -179,6 +242,7 @@ export async function tick(env, now = Date.now(), origin = env.ORIGIN) {
         const media = await graph(token, 'POST', `${env.IG_USER_ID}/media_publish`, { creation_id: state.container }, 'publish');
         const link = await graph(token, 'GET', `${media.id}?fields=permalink`, null, 'link').catch(() => ({}));
         state.mediaId = media.id;
+        if (!post.story) await rememberMedia(env, media.id, { post: post.id, at: new Date(now).toISOString(), link: link.permalink || null });
         await finish('posted', `Posted on Instagram: media id \`${media.id}\`${link.permalink ? `, ${link.permalink}` : ''}`);
         if (post.issue) await gh(env, 'PATCH', `issues/${post.issue}`, { state: 'closed', state_reason: 'completed' }).catch(() => {});
       }
@@ -196,6 +260,14 @@ export async function tick(env, now = Date.now(), origin = env.ORIGIN) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), [, kind, id, file] = url.pathname.split('/');
+    if (kind === 'comments' && !id) {
+      if (!env.UPLOAD_KEY || !same(req.headers.get('Authorization') || '', `Bearer ${env.UPLOAD_KEY}`)) return new Response('Forbidden', { status: 403 });
+      try {
+        if (req.method === 'GET') return Response.json(await listComments(env));
+        if (req.method === 'POST') { const [status, text] = await handleComment(env, await req.json().catch(() => null)); return new Response(text, { status }); }
+      } catch (e) { return new Response(e.message, { status: 502 }); }
+      return new Response('Not found', { status: 404 });
+    }
     if (!ID.test(id || '') || !FILES.includes(file)) return new Response('Not found', { status: 404 });
     if (kind === 'm' && req.method === 'GET' && file !== 'post.json') {
       if (!(await validSignature(env.SIGN_KEY, id, file, url.searchParams.get('e'), url.searchParams.get('s') || '', Date.now()))) return new Response('Not found', { status: 404 });

@@ -1,6 +1,6 @@
 // The social posting Worker (tools/social-worker/index.js, issue #616): a fake bucket, Instagram and GitHub, no network.
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import worker, { decide, held, same, signedUrl, validSignature, pickToken, tick, AHEAD_MIN, LATE_MIN, KEEP_HOURS } from '../tools/social-worker/index.js';
+import worker, { listComments, handleComment, REPLY_CAP, decide, held, same, signedUrl, validSignature, pickToken, tick, AHEAD_MIN, LATE_MIN, KEEP_HOURS } from '../tools/social-worker/index.js';
 
 const AT = Date.parse('2026-12-22T17:30:00Z'), min = 60000;
 
@@ -76,6 +76,8 @@ function fakes({ labels = [], state = 'open', status = 'FINISHED' } = {}) {
     if (u.includes('container-1?')) return ok({ status_code: status });
     if (u.includes('content_publishing_limit')) return ok({ data: [{ quota_usage: 1, config: { quota_total: 50 } }] });
     if (u.endsWith('/media_publish')) return ok({ id: 'media-9' });
+    if (u.includes('/99999/comments?')) return ok({ data: [{ id: '11111', text: 'love it', username: 'ann', from: { id: '2' } }, { id: '22222', text: 'ours', username: 'us', from: { id: '1' } }, { id: '33333', text: 'again', username: 'ann', from: { id: '2' } }] });
+    if (u.endsWith('/replies') && method === 'POST') return ok({ id: 'reply-1' });
     if (u.includes('media-9?')) return ok({ permalink: 'https://instagram.com/p/x' });
     return new Response('{}', { status: 404 });
   }));
@@ -159,5 +161,44 @@ describe('a post through the Worker', () => {
     await tick(env, AT - 300 * min);
     const t = await (await env.SOCIAL.get('state/ig-token.json')).json();
     expect(t.token).toBe('refreshed');
+  });
+});
+
+describe('comments through the Worker', () => {
+  const seed = async () => {
+    const env = { SOCIAL: bucket(), IG_USER_ID: '1', IG_ACCESS_TOKEN: 'secret', UPLOAD_KEY: 'uk' };
+    await env.SOCIAL.put('state/media.json', JSON.stringify({ 99999: { post: '2026-12-22-1230-flyover-jay-peak', at: new Date(AT).toISOString(), link: 'https://instagram.com/p/x' } }));
+    return env;
+  };
+  it('remembers a published reel for its comments', async () => {
+    fakes();
+    const { env } = await setup();
+    await tick(env, AT);
+    expect(Object.values(await (await env.SOCIAL.get('state/media.json')).json())[0].post).toBe('2026-12-22-1230-flyover-jay-peak');
+  });
+  it('lists new comments, not ours, and one person once per post after a reply', async () => {
+    fakes();
+    const env = await seed();
+    const first = await listComments(env, AT + 3600e3);
+    expect(first.comments.map((c) => c.id)).toEqual(['11111', '33333']);
+    expect((await handleComment(env, { comment: '11111', media: '99999', user: 'ann', message: 'Thanks! 🙌' }, AT + 3600e3))[0]).toBe(200);
+    const after = await listComments(env, AT + 3600e3);
+    expect(after.comments).toEqual([]);
+    expect(after.repliedToday).toBe(1);
+    expect((await handleComment(env, { comment: '33333', media: '99999', user: 'ann', message: 'Hi' }, AT + 3600e3))[0]).toBe(409);
+    expect((await handleComment(env, { comment: '11111', media: '99999', user: 'ann', message: 'Hi' }, AT + 3600e3))[0]).toBe(409);
+  });
+  it('refuses long replies, unknown posts, and more than the day\'s cap', async () => {
+    fakes();
+    const env = await seed();
+    expect((await handleComment(env, { comment: '11111', media: '99999', user: 'a', message: 'x'.repeat(301) }, AT))[0]).toBe(400);
+    expect((await handleComment(env, { comment: '11111', media: '12345', user: 'a', message: 'hi' }, AT))[0]).toBe(404);
+    for (let i = 0; i < REPLY_CAP; i++) expect((await handleComment(env, { comment: String(50000 + i), media: '99999', user: `u${i}`, message: 'hi' }, AT))[0]).toBe(200);
+    expect((await handleComment(env, { comment: '70000', media: '99999', user: 'z', message: 'hi' }, AT))[0]).toBe(429);
+    expect((await handleComment(env, { comment: '70000', media: '99999', user: 'z' }, AT))[0]).toBe(200);   // marked, no reply
+  });
+  it('needs the key', async () => {
+    const env = await seed();
+    expect((await worker.fetch(new Request('https://w.example/comments'), env)).status).toBe(403);
   });
 });
