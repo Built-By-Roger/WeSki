@@ -120,12 +120,14 @@ only (no app change). Found while making the first samples (2026-12-19):
 
 ## Posting automation (issue #616)
 
-The "Social posts" workflow (`.github/workflows/social-posts.yml`, code in `tools/marketing/post.mjs`, schedule in
-`tools/marketing/schedule.json`) makes the videos and posts them to Instagram as Reels (also on the feed), and the guess
-reveals as Stories. **Posts go out by themselves unless Connor stops them** (owner, 2026-12-20: opt-out, not approval):
-each post gets its own GitHub issue as soon as its video is made, and adding the label `hold` or closing the issue stops
-it. It is free: GitHub's machines and Instagram's own API, nothing of Meta's inside the app. TikTok is posted by hand
-from the same issue for now (below).
+Two parts. The "Social posts" workflow on GitHub (`.github/workflows/social-posts.yml`, code in
+`tools/marketing/post.mjs`, schedule in `tools/marketing/schedule.json`) makes the videos, opens one issue per post and
+sends each post's files to the **social Worker**, a small Cloudflare Worker (`tools/social-worker/`) that keeps them in
+its own private R2 bucket and posts them to Instagram at the exact time: Reels (also on the feed), and the guess
+reveals as Stories. Only the Worker holds the Instagram token and talks to Instagram. **Posts go out by themselves
+unless Connor stops them** (owner, 2026-12-20: opt-out, not approval): adding the label `hold` to a post's issue, or
+closing it, stops it. It is free: GitHub's machines, Cloudflare's free Worker and R2 allowance, Instagram's own API,
+nothing of Meta's inside the app. TikTok is posted by hand from the same issue for now (below).
 
 ### The schedule (US Eastern)
 
@@ -151,21 +153,23 @@ the mountains of that week's flyovers. The weather goes through all twelve in tu
 2. The issue has the **video** and the **cover** (they open straight from the link), the **caption**, the time, and the
    location ("none" on a guess or its answer).
 3. **To stop it:** add the label `hold` (in the GitHub app: the issue → Labels → hold), or close the issue. Taking the
-   label off lets it go again. The check happens right before posting.
+   label off lets it go again. The Worker checks about 90 minutes before (before it hands the video to Instagram) and
+   again right before posting; a held post gets the comment "Held: not posted."
 4. Nothing to do otherwise: at the post time it goes out, the issue gets a comment with the media id and link, and closes.
 
-- **No late posts:** a run that gets to a post more than 10 minutes after its time does not post it.
-- Scheduled runs on GitHub can start 15 to 30 minutes late (and very rarely not at all). The making runs start hours
-  early, so that only delays the issue; the post itself waits for its exact time inside the run. (A Cloudflare Worker
-  cron for the publish call is planned, see "Still to build".)
+- **No late posts:** the Worker never posts more than 15 minutes after the time. A post it missed gets a comment saying
+  so.
+- If Instagram cannot process a video, the issue gets a comment and the post is not made.
+- A post is never posted twice: the Worker notes it is posting before the publish call, and once posted it refuses new
+  files for that post.
+- Its files are deleted from the bucket 48 hours after posting. Instagram fetches them through the Worker at addresses
+  that are signed and stop working after 3 hours; the bucket itself is private.
 - To skip one in advance, `"skip": true` in the schedule file also works.
 - Stories posted through the API have no stickers: if you want a link sticker on a reveal, hold the issue and post that
   story by hand with its video.
-- A post is never posted twice: before posting, the run looks at the account's last Reels for the same caption and at
-  today's Stories. A run that is retried and cannot check, posts nothing.
-- Each reel gets a cover (the video tool's cover image, else a frame 3.5 s in; Instagram takes a frame through
-  `thumb_offset` until the cover can be given at a public address) and its mountain's location from `locations` in the
-  schedule file (Facebook Page location ids, still to be looked up; if Instagram refuses one, it posts without).
+- Each reel gets a cover (the video tool's cover image, else a frame 3.5 s in) and its mountain's location from
+  `locations` in the schedule file (Facebook Page location ids, still to be looked up; if Instagram refuses one, it
+  posts without and says so in the Worker's log).
 
 ### Changing the schedule
 
@@ -179,75 +183,85 @@ Edit `tools/marketing/schedule.json` (a pull request like any change). Each post
 - Days after the file's last post are filled in from the rotation by themselves, so posting never stops. To see and
   change them ahead: `node tools/marketing/schedule.mjs --weeks 3` writes three weeks into the file (and drops posts over
   5 weeks old); `node tools/marketing/schedule.mjs --show 2026-12-22` lists one day.
-- The times of the posts are `times`, and of the making runs `jobs`; if you change `jobs`, change the crons in the
-  workflow to match (each job has a winter and a summer cron, because GitHub runs in UTC).
+- Post times must be on the hour or half hour (the Worker wakes at :00 and :30). The times of the posts are `times`,
+  and of the making runs `jobs`; if you change `jobs`, change the crons in the workflow to match (each job has a winter
+  and a summer cron, because GitHub runs in UTC).
 
 ### Trying it out (dry run)
 
-Actions → Social posts → **Run workflow**: pick `midday` or `evening`, a date, and leave **Dry run** ticked. It does
-everything (the videos, the issues, and with a token also the upload to Instagram and its processing) except the final
-publish call. Without a token it stops before any call to Instagram. A dry run does not wait for the post time.
+Actions → Social posts → **Run workflow**: pick `weekly` or `evening`, a date, and leave **Dry run** ticked. It makes
+the videos and the issues (titled "[dry run] …") and sends the files to the Worker, which hands the video to Instagram
+at the post time and checks it was processed, then comments "Dry run: … not published" instead of posting. While the
+Worker's `POSTING` setting is not `on`, every post is a dry run.
 
-On a machine: `node tools/marketing/post.mjs plan --task midday --date 2026-12-22`, then `post.mjs render` (with the
-maps and the app running, as for `social.mjs`), then `post.mjs publish --dry-run`.
+On a machine: `node tools/marketing/post.mjs plan --task evening --date 2026-12-22 --dry-run`, then `post.mjs render`
+(with the maps and the app running, as for `social.mjs`).
 
-### Connor's one-time setup
+### One-time setup (Connor and Zach)
 
-Nothing here goes in the chat or in git: the keys go only into GitHub's secrets.
+Nothing here goes in the chat or in git: keys go only into the Worker's secrets and GitHub's secrets.
 
-1. **Instagram:** in the Instagram app, Settings → Account type and tools → Switch to professional account → **Business**.
-2. **A Meta developer app:** at developers.facebook.com, log in with Facebook, My Apps → **Create app**. Choose the use
-   case for managing content on Instagram (it is called something like "Manage messaging & content on Instagram"), and
-   give it a name such as "SkiWithMe posting". It stays in development mode: it only posts to your own account, so it
-   needs no App Review.
-3. **Instagram Login:** in the app, open **API setup with Instagram login** (Instagram product). Under "Generate access
-   tokens" press **Add account** and log in with the SkiWithMe Instagram account, allowing posting
-   (`instagram_business_basic`, `instagram_business_content_publish`). Then **Generate token** and copy it: this is a
-   long-lived token (60 days). The page also shows the account's **ID** (a long number) next to it.
-4. **GitHub environment:** repository → Settings → Environments → **New environment** `social`. Do **not** tick
-   Required reviewers (that would make every post wait for you). Under "Deployment branches and tags" choose **Selected
-   branches and tags** and add `main`. Save.
-5. **Secrets in that environment** (same page, "Environment secrets" → Add secret):
-   - `IG_USER_ID`: the account ID from step 3.
-   - `IG_ACCESS_TOKEN`: the token from step 3.
-   - `IG_TOKEN_KEY`: a long random password you make up (a password manager can make one; 30 characters or more). It
-     locks the refreshed token (below). You never need to type it again.
-6. **Switch it on:** Settings → Secrets and variables → Actions → **Variables** → New repository variable
-   `SOCIAL_POSTING` = `on`. To pause all posting later, change it to `off`.
-7. Try a dry run (above): the run's page should end with "uploaded and processed …, not published (dry
-   run)". Then the schedule takes over.
+**Instagram (Connor):**
 
-**The token lasts 60 days.** Each posting run refreshes it once a week and keeps the new one encrypted with
-`IG_TOKEN_KEY` (a workflow artifact named `ig-token`, unreadable without the key; GitHub gives a workflow no way to
-rewrite its own secret without a key that could change every secret of the repository). The run's page says how long
-the token is good for. It runs out when nothing is posted for 60 days (the summer): then make a new one as in step 3
-and replace `IG_ACCESS_TOKEN` (the stored copy is dropped by itself when the secret changes). Without `IG_TOKEN_KEY`
-nothing is refreshed and a new token is needed every 60 days.
+1. In the Instagram app, Settings → Account type and tools → Switch to professional account → **Business**.
+2. At developers.facebook.com, log in with Facebook, My Apps → **Create app**. Choose the use case for managing content
+   on Instagram (called something like "Manage messaging & content on Instagram") and name it "SkiWithMe posting". It
+   stays in development mode: it only posts to your own account, so it needs no App Review.
+3. In the app, open **API setup with Instagram login**. Under "Generate access tokens" press **Add account** and log in
+   with the SkiWithMe Instagram account, allowing posting (`instagram_business_basic`,
+   `instagram_business_content_publish`). Then **Generate token**: a long-lived token (60 days). The page also shows the
+   account's **ID** (a long number). Keep both open for the Worker step.
 
-**If posting fails with "no upload address" or the upload is refused:** Meta documents the resumable upload (sending
-the video straight from GitHub's machine, with no public web address) for apps using Facebook Login for Business; for
-Instagram Login it is not documented, and only the first dry run with the real token will show whether Instagram accepts
-it. If not, the way out is either a Facebook Page linked to the account and the app switched to Facebook Login for
-Business (the code takes `IG_API_HOST=graph.facebook.com`; its tokens are made differently), or putting each video at a
-temporary public web address for Instagram to fetch. That decision is the owners'.
+**A GitHub key for the Worker (Connor):** github.com → your picture → Settings → Developer settings → Personal access
+tokens → **Fine-grained tokens** → Generate new token. Name "SkiWithMe social Worker", expiry up to a year,
+Resource owner `Built-By-Roger`, Repository access **Only select repositories** → WeSki, Permissions → Repository →
+**Issues: Read and write** (nothing else). It lets the Worker read a post's issue, comment and close it. Note its
+expiry date: when it runs out, make a new one the same way and replace the Worker's `GITHUB_TOKEN`.
+
+**The Worker (Zach, with Connor at hand for the keys; on a computer with the repository and Node):**
+
+1. `npx wrangler login` (the Cloudflare account that hosts the app).
+2. Create the private bucket: `npx wrangler r2 bucket create skiwithme-social`. Do not give it a public address.
+3. Add the secrets, one at a time. Each command asks for the value; paste it there, never in a chat:
+   `npx wrangler secret put IG_USER_ID --config tools/social-worker/wrangler.jsonc`, then the same for
+   `IG_ACCESS_TOKEN` (the token from Instagram step 3), `GITHUB_TOKEN` (the fine-grained token), `UPLOAD_KEY` and
+   `SIGN_KEY` (two different long random passwords, 30 characters or more, from a password manager; keep `UPLOAD_KEY`
+   for the GitHub step below, `SIGN_KEY` never needs typing again).
+4. Deploy: `npx wrangler deploy --config tools/social-worker/wrangler.jsonc`. It prints the Worker's address; if it is
+   not `https://skiwithme-social.cjmcg10.workers.dev`, put the printed address in `ORIGIN` in `wrangler.jsonc` (pull
+   request) and deploy again.
+5. It starts with `POSTING` set to `off`: everything runs as a dry run. To post for real, change `POSTING` to `on` in
+   `wrangler.jsonc` (pull request) and deploy again; to pause, back to `off`.
+
+**GitHub (Connor):**
+
+1. Repository → Settings → Environments → **New environment** `social`. Do **not** tick Required reviewers (that would
+   make every post wait). Under "Deployment branches and tags" choose **Selected branches and tags** and add `main`.
+2. In that environment, Environment secrets → Add secret `SOCIAL_UPLOAD_KEY`: the same value as the Worker's
+   `UPLOAD_KEY`.
+3. Settings → Secrets and variables → Actions → **Variables**: `SOCIAL_WORKER_URL` = the Worker's address (step 4), and
+   `SOCIAL_POSTING` = `on` (this makes the videos and issues on schedule; `off` stops that).
+4. Try a dry run (above). The issue should get "Dry run: … not published" at the post time. Then switch `POSTING` on.
+
+**The Instagram token lasts 60 days.** The Worker refreshes it once a week and keeps the new one in its bucket, so it
+does not run out while posts go on. It runs out when the Worker cannot refresh for 60 days (for example the Worker is
+off all summer): then make a new one as in Instagram step 3 and replace `IG_ACCESS_TOKEN` with `wrangler secret put`
+(the stored copy is dropped by itself when the secret changes).
 
 ### TikTok
 
 For now Connor posts or schedules each TikTok himself from the post's issue (video, cover, caption, time, location).
 TikTok's Content Posting API is ruled out: its guidelines do not accept a tool that uploads to your own accounts, and a
-direct post needs a manual privacy choice and consent for each post. TikTok's API for Business (organic accounts) is
-being looked into for posting and comment replies; see "Still to build".
+direct post needs a manual privacy choice and consent for each post. TikTok's API for Business waits for Connor's
+screenshots of its own documentation; no TikTok code until then.
 
 ### Still to build (owner's decisions of 2026-12-20)
 
-- A small Cloudflare Worker with a Cron Trigger doing only the final publish call at exactly 12:30 and 7:30 pm ET, the
-  container made hours ahead by GitHub (containers last 24 h). Its deploy needs both owners' approval.
-- If Instagram Login refuses the resumable upload: the video at a short-lived, unguessable address on our own domain
-  (`video_url`), deleted after posting. Also needed for `cover_url`.
 - Comment replies: AI first (the Claude Code GitHub Action on Connor's subscription, a facts file as the only source),
-  fixed replies as the backup, caps, a skip list, a daily list of unanswered comments, its own on/off switch.
+  fixed replies as the backup, caps, a skip list, a daily list of unanswered comments (TikTok's too), its own on/off
+  switch.
 - Captions in the SkiWithMe voice, with only the credits each source requires.
-- TikTok API for Business: publishing and replies behind a switch, and Connor's guide to applying for access.
+- Location ids for the twelve mountains (need the token).
 
 ## Not built yet
 

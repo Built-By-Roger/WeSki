@@ -1,7 +1,6 @@
 // The social posting job (tools/marketing/post.mjs, tools/marketing/instagram.mjs, issue #616): no network.
 import { describe, it, expect } from 'vitest';
-import { planOf, captionOf, timing, LATE_MINUTES, held, issueBody, marker } from '../tools/marketing/post.mjs';
-import { seal, open, pickToken, seedOf, refresh } from '../tools/marketing/instagram.mjs';
+import { planOf, captionOf, issueBody, marker, postRecord } from '../tools/marketing/post.mjs';
 import { load, loadIndex } from '../tools/marketing/schedule.mjs';
 
 const s = { ...load(), posts: [], start: '2026-12-21' }, index = loadIndex();
@@ -45,43 +44,7 @@ describe('captions', () => {
   });
 });
 
-describe('post time', () => {
-  const at = '2026-12-22T17:30:00.000Z', t = Date.parse(at);
-  it('waits when approved early', () => expect(timing(at, t - 3600e3)).toEqual({ act: 'wait', ms: 3600e3 }));
-  it('posts when approved just in time', () => expect(timing(at, t + 60e3).act).toBe('post'));
-  it('skips when approved too late, never posts', () => expect(timing(at, t + (LATE_MINUTES + 1) * 60e3).act).toBe('late'));
-});
-
-describe('the stored token', () => {
-  const pass = 'a long passphrase only the owner knows';
-  it('round-trips, and does not open with another key', () => {
-    const box = seal({ token: 'IGAA-secret' }, pass);
-    expect(box).not.toContain('IGAA');
-    expect(open(box, pass)).toEqual({ token: 'IGAA-secret' });
-    expect(open(box, 'wrong')).toBe(null);
-    expect(open('garbage', pass)).toBe(null);
-  });
-  it('is used only while it belongs to the current secret and has not run out', () => {
-    const now = Date.parse('2027-01-10T00:00:00Z');
-    const stored = { token: 'new', seed: seedOf('old'), refreshedAt: '2027-01-01T00:00:00Z', expiresAt: '2027-03-01T00:00:00Z' };
-    expect(pickToken('old', stored, now).token).toBe('new');
-    expect(pickToken('replaced', stored, now).token).toBe('replaced');
-    expect(pickToken('old', { ...stored, expiresAt: '2027-01-05T00:00:00Z' }, now).token).toBe('old');
-    expect(pickToken('old', null, now).token).toBe('old');
-  });
-  it('is not refreshed again within a week', async () => {
-    const now = Date.parse('2027-01-03T00:00:00Z');
-    expect(await refresh('old', 'new', { refreshedAt: '2027-01-01T00:00:00Z' }, now)).toBe(null);
-  });
-});
-
-describe('the post\'s issue: posts go out unless held', () => {
-  it('goes out only while the issue is open and has no hold label', () => {
-    expect(held({ state: 'open', labels: [{ name: 'social-post' }] })).toBe(false);
-    expect(held({ state: 'open', labels: [{ name: 'social-post' }, { name: 'hold' }] })).toBe(true);
-    expect(held({ state: 'closed', labels: [] })).toBe(true);
-    expect(held(null)).toBe(true);                   // no issue: Connor was never told, so it does not go out
-  });
+describe('the post\'s issue and what the Worker gets', () => {
   it('tells Connor when, how to stop it, the caption and the TikTok steps; no place on a guess', () => {
     const p = { id: '2026-12-21-1230-guess-stowe', type: 'guess', mountains: ['stowe', 'okemo'], story: false, caption: made.caption, location: null, at: '2026-12-21T17:30:00.000Z' };
     const b = issueBody(p, { ...s, index: { stowe: 'Stowe' } }, { video: 'https://v', cover: 'https://c' });
@@ -91,5 +54,12 @@ describe('the post\'s issue: posts go out unless held', () => {
     expect(b).toContain(made.caption);
     expect(b).toMatch(/Location: none/);
     expect(b).toMatch(/\[2026-12-21-1230-guess-stowe.mp4\]\(https:\/\/v\)/);
+  });
+});
+
+describe('the record sent to the Worker', () => {
+  it('carries what the Worker needs, and the dry-run mark', () => {
+    const p = { id: 'x-dry', type: 'flyover', date: '2026-12-22', time: '12:30', at: '2026-12-22T17:30:00.000Z', story: false, caption: 'c', location: '123', cover: 'posts/x.jpg', file: 'posts/x.mp4', mountains: ['jay-peak'] };
+    expect(postRecord(p, 42, true)).toEqual({ id: 'x-dry', type: 'flyover', date: '2026-12-22', time: '12:30', at: p.at, story: false, caption: 'c', location: '123', issue: 42, hasCover: true, dryRun: true });
   });
 });

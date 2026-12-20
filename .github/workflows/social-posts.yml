@@ -1,41 +1,38 @@
 name: Social posts
-# Posts the social videos to Instagram on the schedule in tools/marketing/schedule.json. Each post gets its own issue,
-# assigned to Connor, as soon as its video is made; it goes out by itself unless he adds the label "hold" or closes the
-# issue (checked right before posting). docs/MARKETING_VIDEOS.md, "Posting automation"; issue #616.
-#   Sundays 2:17 pm ET   makes the week's flyover and guess videos and opens their issues (nothing is posted)
-#   weekdays 8:07 am ET  the 12:30 pm posts: Sunday's videos (or made now), posted at 12:30 unless held
-#   daily 2:33 pm ET     tomorrow's weather video and its issue, posted at 7:30 pm unless held
+# Makes the social videos on the schedule in tools/marketing/schedule.json, opens one issue per post (assigned to Connor)
+# and sends each post to the social Worker (tools/social-worker), which posts it to Instagram at the exact time unless
+# the issue has the label "hold" or is closed. docs/MARKETING_VIDEOS.md, "Posting automation"; issue #616.
+#   Sundays 2:17 pm ET   the week's 12:30 pm posts (guesses, reveals, flyovers): videos, issues, sent to the Worker
+#   daily 2:33 pm ET     tomorrow's weather for 7:30 pm: video, issue, sent to the Worker
 # GitHub runs schedules in UTC: each job has a winter and a summer cron, and the plan step stops the one that does not
-# match US Eastern time that day. Scheduled runs can start 15 to 30 minutes late; the post itself waits for its time,
-# and a run that gets to a post more than 10 minutes late does not post it.
-# Nothing runs by itself until the repository variable SOCIAL_POSTING is "on".
+# match US Eastern time that day. A late start here only delays the issue: the Worker posts at the time, or not at all.
+# Nothing runs by itself until the repository variable SOCIAL_POSTING is "on". GitHub never holds the Instagram token.
 on:
   schedule:
     - cron: '17 19 * * 0'       # weekly, winter (EST)
     - cron: '17 18 * * 0'       # weekly, summer (EDT)
-    - cron: '7 13 * * 1-5'      # midday, winter
-    - cron: '7 12 * * 1-5'      # midday, summer
     - cron: '33 19 * * *'       # evening, winter
     - cron: '33 18 * * *'       # evening, summer
   workflow_dispatch:
     inputs:
       task:
-        description: 'weekly (the week ahead, no posting), midday (12:30 pm posts) or evening (7:30 pm weather)'
+        description: 'weekly (the 12:30 pm posts of the next 5 days), midday (the 12:30 pm posts of one day) or evening (the 7:30 pm weather)'
         type: choice
-        options: [midday, evening, weekly]
-        default: midday
+        options: [evening, midday, weekly]
+        default: evening
       date:
         description: 'Date of the posts, YYYY-MM-DD (empty: today in US Eastern time)'
         required: false
         default: ''
       dry_run:
-        description: 'Dry run: everything but the final publish call'
+        description: 'Dry run: issues marked [dry run]; the Worker makes them ready on Instagram but publishes nothing'
         type: boolean
         default: true
 permissions:
   contents: read
-# No concurrency group: a run waiting for its post time would hold up the next one. The winter/summer twins never both
-# go, and a post already on Instagram is never posted again.
+concurrency:
+  group: social-posts-${{ github.event.schedule || inputs.task }}
+  cancel-in-progress: false
 jobs:
   prepare:
     if: github.event_name == 'workflow_dispatch' || vars.SOCIAL_POSTING == 'on'
@@ -43,7 +40,6 @@ jobs:
     timeout-minutes: 120
     permissions:
       contents: read
-      actions: read             # Sunday's videos
     outputs:
       go: ${{ steps.plan.outputs.go }}
       task: ${{ steps.plan.outputs.task }}
@@ -63,20 +59,12 @@ jobs:
           CRON: ${{ github.event.schedule }}
           TASK: ${{ inputs.task }}
           DATE: ${{ inputs.date }}
+          DRY: ${{ inputs.dry_run }}
         run: |
           if ! [[ "$DATE" =~ ^([0-9]{4}-[0-9]{2}-[0-9]{2})?$ ]]; then echo "date is YYYY-MM-DD"; exit 1; fi
           if [ -n "$CRON" ]; then node tools/marketing/post.mjs plan --cron "$CRON"
+          elif [ "$DRY" = "true" ]; then node tools/marketing/post.mjs plan --task "$TASK" --date "$DATE" --dry-run
           else node tools/marketing/post.mjs plan --task "$TASK" --date "$DATE"; fi
-      - name: Sunday's videos
-        if: steps.plan.outputs.go == 'true' && steps.plan.outputs.task == 'midday'
-        env:
-          WEEK: ${{ steps.plan.outputs.week }}
-        run: |
-          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=social-week-$WEEK&per_page=20" \
-            --jq "[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == \"main\" and .workflow_run.head_repository_id == $(gh api repos/$GITHUB_REPOSITORY --jq .id))][0].id // empty")
-          if [ -z "$id" ]; then echo "no videos from Sunday's run: they are made now"; exit 0; fi
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/week.zip"
-          mkdir -p marketing-videos && unzip -o -q "$RUNNER_TEMP/week.zip" -d marketing-videos && ls marketing-videos
       - run: npm ci
         if: steps.plan.outputs.go == 'true'
       - name: Browser and video tools
@@ -122,16 +110,6 @@ jobs:
             posts/*.mp4
             posts/*.jpg
             posts/manifest.json
-      - name: The week's videos, for the weekday runs
-        id: week
-        if: steps.render.outcome == 'success' && steps.plan.outputs.task == 'weekly'
-        uses: actions/upload-artifact@v7
-        with:
-          name: social-week-${{ steps.plan.outputs.week }}
-          retention-days: 10
-          path: |
-            marketing-videos/*.mp4
-            marketing-videos/captions.json
       - name: Server log
         if: failure()
         run: tail -n 60 "$RUNNER_TEMP/vite.log" || true
@@ -141,6 +119,7 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.go == 'true' && needs.prepare.outputs.posts != ''
     runs-on: ubuntu-latest
+    environment: social           # the Worker's upload key; only main may use it, no reviewer (posts go out unless held)
     timeout-minutes: 15
     permissions:
       contents: read
@@ -170,55 +149,20 @@ jobs:
           archive: false
           retention-days: 10
       - name: Open or update the post's issue
+        id: issue
         env:
           GITHUB_TOKEN: ${{ github.token }}
           ID: ${{ matrix.id }}
           VIDEO: ${{ steps.video.outputs.artifact-url }}
           COVER: ${{ steps.cover.outputs.artifact-url }}
         run: node tools/marketing/post.mjs issue --id "$ID" --video-url "$VIDEO" --cover-url "$COVER"
-
-  publish:
-    needs: [prepare, issues]
-    if: needs.prepare.outputs.go == 'true' && needs.prepare.outputs.task != 'weekly'
-    runs-on: ubuntu-latest
-    environment: social           # holds the Instagram secrets; no required reviewer: posts go out unless held
-    timeout-minutes: 360          # it may wait up to about 5 hours for the post time
-    permissions:
-      contents: read
-      actions: read               # the stored token
-      issues: write               # the hold check, then the media id and closing the issue
-    env:
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-      - uses: actions/download-artifact@v8
-        with:
-          name: posts
-          path: posts
-      - name: The refreshed token from the last run (encrypted)
-        run: |
-          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ig-token&per_page=20" \
-            --jq "[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == \"main\" and .workflow_run.head_repository_id == $(gh api repos/$GITHUB_REPOSITORY --jq .id))][0].id // empty")
-          if [ -z "$id" ]; then echo "none stored yet: the secret IG_ACCESS_TOKEN is used"; exit 0; fi
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/t.zip"
-          mkdir -p ig-token && unzip -o -q "$RUNNER_TEMP/t.zip" -d ig-token
-      - name: Post
+      - name: Send it to the social Worker
         env:
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_TOKEN_KEY: ${{ secrets.IG_TOKEN_KEY }}
-          GITHUB_TOKEN: ${{ github.token }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          ID: ${{ matrix.id }}
+          ISSUE: ${{ steps.issue.outputs.issue }}
+          SOCIAL_WORKER_URL: ${{ vars.SOCIAL_WORKER_URL }}
+          SOCIAL_UPLOAD_KEY: ${{ secrets.SOCIAL_UPLOAD_KEY }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: |
-          if [ "$DRY_RUN" = "true" ]; then node tools/marketing/post.mjs publish --dry-run
-          else node tools/marketing/post.mjs publish; fi
-      - name: Keep the refreshed token (encrypted)
-        if: always() && hashFiles('ig-token-new/ig-token.txt') != ''
-        uses: actions/upload-artifact@v7
-        with:
-          name: ig-token
-          retention-days: 90
-          path: ig-token-new/ig-token.txt
+          if [ "$DRY" = "true" ]; then node tools/marketing/post.mjs send --id "$ID" --issue "$ISSUE" --dry-run
+          else node tools/marketing/post.mjs send --id "$ID" --issue "$ISSUE"; fi

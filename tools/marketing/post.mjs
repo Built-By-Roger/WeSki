@@ -6,20 +6,19 @@
 //            and manifest.json
 //   issue    opens one GitHub issue per post (assigned to Connor): video, cover, caption, time, location. Posts go out by
 //            themselves; the label "hold" or closing the issue stops one. TikTok is posted by hand from the issue.
-//   publish  at post time: skips a held post, posts each one once, comments the media id and closes the issue
+//   send     the post's video, cover and details to the social Worker (tools/social-worker), which makes it ready on
+//            Instagram about 90 minutes ahead and publishes it at the exact time, after checking the issue for a hold
 //
-//   node tools/marketing/post.mjs plan --task midday --date 2026-12-21
+//   node tools/marketing/post.mjs plan --task midday --date 2026-12-22 [--dry-run]
 //   node tools/marketing/post.mjs render                       (needs the maps and the app on :5311, as social.mjs)
-//   node tools/marketing/post.mjs publish --dry-run            (everything but the final publish call)
+//   node tools/marketing/post.mjs send --id <post id> --dry-run
 
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import process from 'node:process';
 import { addDays, isStory, load, loadIndex, postId, postsOn, check, taskOfCron, toUtc, zoned } from './schedule.mjs';
-import { instagram, open, pickToken, refresh, seal } from './instagram.mjs';
 
-export const LATE_MINUTES = 10;         // a run that gets to a post later than this after its time does not post it
 const MAP_LINE = /OpenStreetMap/;
 const say = (md) => { if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n'); console.log(md); };
 const output = (k, v) => { if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`); console.log(`${k}=${v}`); };
@@ -53,7 +52,8 @@ function plan(a) {
   }
   if (!['weekly', 'midday', 'evening'].includes(task)) throw new Error('--task is weekly, midday or evening');
   const p = planOf(s, task, opt(a, '--date', '') || zoned(now, s.timezone).date, index);
-  for (const x of p.posts) x.id = postId(x);
+  // a dry run's posts get ids of their own, so they never replace a real post at the Worker
+  for (const x of p.posts) { x.id = postId(x) + (a.includes('--dry-run') ? '-dry' : ''); if (a.includes('--dry-run')) x.dryRun = true; }
   mkdirSync('posts', { recursive: true });
   writeFileSync('posts/plan.json', JSON.stringify(p, null, 1));
   say(`### ${task} posts for ${p.date}${p.at ? `, posting at ${et(new Date(p.at), s)}` : ` (the week from ${p.week})`}\n`);
@@ -132,8 +132,6 @@ function render(a) {
 
 export const HOLD = 'hold', LABEL = 'social-post';
 export const marker = (id) => `<!-- social-post:${id} -->`;
-/** A post goes out only while its issue is open and has no "hold" label. */
-export const held = (issue) => !issue || issue.state !== 'open' || (issue.labels || []).some((l) => (l.name || l) === HOLD);
 
 async function github(method, url, body) {
   const r = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/${url}`, {
@@ -159,9 +157,9 @@ const when = (p, s) => new Date(p.at).toLocaleString('en-US', { timeZone: s.time
 export function issueBody(p, s, { video, cover }) {
   const place = p.location ? (s.index?.[p.mountains[0]] || p.mountains[0]) : 'none';
   return `${marker(p.id)}
-**Goes out by itself on Instagram ${when(p, s)} ET** as ${p.story ? 'a story' : 'a reel (also on the feed)'}.
+${p.dryRun ? '**Dry run:** made ready on Instagram at its time, **not published**.' : `**Goes out by itself on Instagram ${when(p, s)} ET** as ${p.story ? 'a story' : 'a reel (also on the feed)'}.`}
 
-**To stop it:** add the label \`${HOLD}\`, or close this issue. Take the label off to let it go again. Checked right before it posts.
+**To stop it:** add the label \`${HOLD}\`, or close this issue. Take the label off to let it go again. Checked about 90 minutes before and again right before it posts.
 
 - Video: ${video ? `[${p.id}.mp4](${video})` : 'see the run'}
 - Cover: ${cover ? `[${p.id}.jpg](${cover})` : 'a frame from the video'}
@@ -182,91 +180,47 @@ async function issue(a) {
   if (!p) throw new Error(`no post ${id} in posts/manifest.json`);
   const names = Object.fromEntries(loadIndex().map((r) => [r.id, r.name]));
   const body = issueBody(p, { ...s, index: names }, { video: opt(a, '--video-url', ''), cover: opt(a, '--cover-url', '') });
-  const title = `Post ${p.date} ${p.time} ET: ${p.type} ${p.mountains.map((m) => names[m] || m).join(' / ')}`;
+  const title = `${p.dryRun ? '[dry run] ' : ''}Post ${p.date} ${p.time} ET: ${p.type} ${p.mountains.map((m) => names[m] || m).join(' / ')}`;
   await github('POST', 'labels', { name: LABEL, color: '1d76db', description: 'A social post that goes out by itself (docs/MARKETING_VIDEOS.md)' });
   await github('POST', 'labels', { name: HOLD, color: 'b60205', description: 'Stops this social post' });
   const old = await issueOf(id);
-  if (old) { await github('PATCH', `issues/${old.number}`, { body }); say(`Issue #${old.number} updated: ${old.html_url}`); return; }
+  if (old) { await github('PATCH', `issues/${old.number}`, { body }); output('issue', old.number); say(`Issue #${old.number} updated: ${old.html_url}`); return; }
   const made = await github('POST', 'issues', { title, body, labels: [LABEL], assignees: s.assignee ? [s.assignee] : [] });
+  output('issue', made.number);
   say(`Issue #${made.number} opened: ${made.html_url}`);
 }
 
-// ---------- publish
+// ---------- send: the post's files to the social Worker (tools/social-worker), which posts it at its time
 
-/** What a run does with a post at `now`: wait for post time, post now, or skip it as too late (no late posts). */
-export function timing(at, now) {
-  const t = Date.parse(at) - now;
-  if (t > 0) return { act: 'wait', ms: t };
-  if (-t <= LATE_MINUTES * 60000) return { act: 'post' };
-  return { act: 'late' };
+export function postRecord(p, issue, dryRun) {
+  return { id: p.id, type: p.type, date: p.date, time: p.time, at: p.at, story: p.story, caption: p.caption, location: p.location, issue, hasCover: Boolean(p.cover), dryRun };
 }
 
-async function publish(a) {
-  const dryRun = a.includes('--dry-run'), s = load();
-  const posts = JSON.parse(readFileSync('posts/manifest.json', 'utf8'));
-  if (!posts.length) { say('Nothing to post.'); return; }
-  const secret = process.env.IG_ACCESS_TOKEN || '', userId = process.env.IG_USER_ID || '', pass = process.env.IG_TOKEN_KEY || '';
-  say(`\n### ${dryRun ? 'Dry run (nothing is published)' : 'Posting'}\n`);
-
-  if (!dryRun) {
-    if (!secret || !userId) throw new Error('IG_USER_ID and IG_ACCESS_TOKEN are not set in the environment "social": nothing posted');
-    const t = timing(posts[0].at, Date.now());
-    if (t.act === 'late') { say(`**Not posted:** this run got to it after ${et(new Date(posts[0].at), s)} plus ${LATE_MINUTES} minutes (there are no late posts).`); return; }
-    if (t.act === 'wait') { console.log(`waiting ${Math.round(t.ms / 60000)} min until post time`); await new Promise((r) => setTimeout(r, t.ms)); }
-  }
-
-  // the token: the refreshed copy from the last run while it still belongs to the secret, else the secret
-  const storeFile = opt(a, '--token-in', 'ig-token/ig-token.txt');
-  const stored = secret && pass && existsSync(storeFile) ? open(readFileSync(storeFile, 'utf8'), pass) : null;
-  const { token } = pickToken(secret, stored);
-
-  const ig = instagram({ userId, token, log: console.log });
-  if (!ig.ready()) {
-    say('No Instagram token yet: the videos and captions were checked, no call to Instagram was made.\n');
-    for (const p of posts) say(`- would post ${p.story ? 'a story' : 'a reel (also on the feed)'}: \`${path.basename(p.file)}\``);
+async function send(a) {
+  const id = opt(a, '--id'), issue = Number(opt(a, '--issue', 0)) || null, dryRun = a.includes('--dry-run');
+  const p = JSON.parse(readFileSync('posts/manifest.json', 'utf8')).find((x) => x.id === id);
+  if (!p) throw new Error(`no post ${id} in posts/manifest.json`);
+  const base = (process.env.SOCIAL_WORKER_URL || '').replace(/\/$/, ''), key = process.env.SOCIAL_UPLOAD_KEY || '';
+  if (!base || !key) {
+    if (!dryRun) throw new Error('SOCIAL_WORKER_URL or SOCIAL_UPLOAD_KEY is not set: the post was not sent, so it will not go out');
+    say(`Dry run without the Worker: would send ${p.id} (${p.story ? 'story' : 'reel'}, ${p.at}).`);
     return;
   }
-  const room = await ig.room();
-  say(`Instagram allows ${room} more posts in the next 24 hours.`);
-  if (room < posts.length) throw new Error('Instagram\'s publishing limit is reached: nothing posted');
-  const retry = Number(process.env.GITHUB_RUN_ATTEMPT || 1) > 1;
-  let failed = 0;
-  for (const p of posts) {
-    try {
-      // the hold check, right before posting; no issue means Connor was never told, so it does not go out
-      const iss = dryRun ? null : await issueOf(p.id);
-      if (!dryRun && held(iss)) { say(`- ${p.id}: **held** (${iss ? 'label or closed' : 'no issue'}), not posted`); continue; }
-      let done;
-      try { done = await ig.already(p, Date.parse(p.at) - 5 * 60000); }
-      catch (e) { if (retry) throw new Error(`cannot check whether it is already posted (${e.message}), and this run was retried`, { cause: e }); done = false; console.log(`check skipped: ${e.message}`); }
-      if (done) { say(`- ${p.id}: **already on Instagram**, not posted again`); continue; }
-      const r = await ig.publish(p, { dryRun });
-      say(dryRun ? `- ${p.id}: uploaded and processed (container ${r.container}), **not published** (dry run)` : `- ${p.id}: **posted**, media id \`${r.id}\`${r.url ? ` ${r.url}` : ''}`);
-      if (!dryRun) {
-        await github('POST', `issues/${iss.number}/comments`, { body: `Posted on Instagram: media id \`${r.id}\`${r.url ? `, ${r.url}` : ''}` });
-        await github('PATCH', `issues/${iss.number}`, { state: 'closed', state_reason: 'completed' });
-      }
-    } catch (e) { failed++; say(`- ${p.id}: **failed**: ${e.message}`); }
-  }
-
-  // keep the token alive: refresh weekly, stored encrypted for the next run (tools/marketing/instagram.mjs)
-  if (secret && pass) {
-    try {
-      const next = await refresh(secret, token, stored);
-      if (next) {
-        mkdirSync(path.dirname(opt(a, '--token-out', 'ig-token-new/ig-token.txt')), { recursive: true });
-        writeFileSync(opt(a, '--token-out', 'ig-token-new/ig-token.txt'), seal(next, pass));
-        say(`\nToken refreshed: good until ${next.expiresAt.slice(0, 10)}.`);
-      } else say(`\nToken good until ${stored.expiresAt.slice(0, 10)} (refreshed ${stored.refreshedAt.slice(0, 10)}).`);
-    } catch (e) { say(`\n**Token refresh failed:** ${e.message}. Posting works until the token runs out (60 days after it was made or last refreshed).`); }
-  } else if (secret) say('\nNo IG_TOKEN_KEY: the token is not refreshed. Make a new one within 60 days of the last (docs/MARKETING_VIDEOS.md).');
-  if (failed) process.exitCode = 1;
+  const put = async (file, body, type) => {
+    const r = await fetch(`${base}/upload/${p.id}/${file}`, { method: 'PUT', body, headers: { Authorization: `Bearer ${key}`, 'Content-Type': type, 'User-Agent': 'weski-build' } });
+    if (r.status === 409) throw new Error('already posted: not sent again');
+    if (!r.ok) throw new Error(`the Worker refused ${file}: ${r.status}`);
+  };
+  await put('video.mp4', readFileSync(p.file), 'video/mp4');
+  if (p.cover) await put('cover.jpg', readFileSync(p.cover), 'image/jpeg');
+  await put('post.json', JSON.stringify(postRecord(p, issue, dryRun)), 'application/json');   // last: the Worker acts once it is there
+  say(`Sent ${p.id} to the Worker${dryRun ? ' (dry run: made ready on Instagram, not published)' : ''}: it goes out ${et(new Date(p.at), load())} unless held.`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const [cmd, ...a] = process.argv.slice(2);
-  const run = { plan, render, issue, publish }[cmd];
-  if (!run) { console.log('usage: node tools/marketing/post.mjs plan|render|issue|publish [options]'); process.exit(1); }
+  const run = { plan, render, issue, send }[cmd];
+  if (!run) { console.log('usage: node tools/marketing/post.mjs plan|render|issue|send [options]'); process.exit(1); }
   try { await run(a); } catch (e) { say(`**Stopped:** ${e.message}`); process.exit(1); }
 }
 

@@ -1,0 +1,24 @@
+// The social posting Worker (index.js beside this file; docs/MARKETING_VIDEOS.md, "Posting automation", #616).
+// Its own Worker, not the app's: deployed by an owner by hand, never by the app's Deploy workflow:
+//   npx wrangler deploy --config tools/social-worker/wrangler.jsonc
+// Secrets (set with `npx wrangler secret put <NAME> --config tools/social-worker/wrangler.jsonc`, never in this file):
+// IG_USER_ID, IG_ACCESS_TOKEN, UPLOAD_KEY, SIGN_KEY, GITHUB_TOKEN.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "skiwithme-social",
+  "main": "index.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // every half hour: posts are at 12:30 and 7:30 pm US Eastern, on a :30 tick in winter and summer time alike
+  "triggers": { "crons": ["0,30 * * * *"] },
+  // private: nothing is listed or public; Instagram gets each file only through a signed address that expires
+  "r2_buckets": [{ "binding": "SOCIAL", "bucket_name": "skiwithme-social" }],
+  "vars": {
+    "REPO": "Built-By-Roger/WeSki",
+    // "on" posts; anything else makes every post a dry run (the container is made, nothing is published)
+    "POSTING": "off",
+    // this Worker's own address, where Instagram fetches the files (the workers.dev one, or a custom domain)
+    "ORIGIN": "https://skiwithme-social.cjmcg10.workers.dev"
+  }
+}

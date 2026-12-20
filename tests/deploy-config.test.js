@@ -20,8 +20,8 @@ describe('deploy configuration', () => {
     /** The parts of a workflow (what is above its jobs, then each job) that use a protected secret outside the environment. */
     const wrong = (text) => {
       const [top, jobs] = text.split(/^jobs:.*\n/m);
-      // the Instagram posting secrets (IG_*) live in the environment "social", which asks the owner to approve each run (#616)
-      const allowed = (part) => [...anyBranch, ...(/^ {4}environment: social\s*(#.*)?$/m.test(part) ? ['IG_USER_ID', 'IG_ACCESS_TOKEN', 'IG_TOKEN_KEY'] : [])];
+      // the key that sends social posts to the social Worker lives in the environment "social" (#616)
+      const allowed = (part) => [...anyBranch, ...(/^ {4}environment: social\s*(#.*)?$/m.test(part) ? ['SOCIAL_UPLOAD_KEY'] : [])];
       return [top, ...jobs.split(/^(?= {2}[\w-]+:\s*(?:#.*)?$)/m)].filter((part) => !inProduction.test(part)
         && [...part.matchAll(/\bsecrets(?:\.(\w+)|\[\s*['"](\w+)|: *inherit)|\(\s*secrets\s*\)/g)].some((m) => !allowed(part).includes(m[1] || m[2])))
         .map((part) => part.trim().split('\n')[0]);
@@ -32,8 +32,8 @@ describe('deploy configuration', () => {
     const use = 'run: ${{ secrets.CLOUDFLARE_API_TOKEN }}', ok = job('a:', 'environment: production', use);
     expect(wrong(`on: push\njobs:\n${ok}`)).toEqual([]);
     expect(wrong(`env:\n  T: \${{ secrets.CLOUDFLARE_API_TOKEN }}\njobs:\n${ok}`)).toEqual(['env:']);
-    expect(wrong(`on: push\njobs:\n${job('s:', 'environment: social', 'run: ${{ secrets.IG_ACCESS_TOKEN }}')}`)).toEqual([]);
-    for (const bad of [[use], ["run: ${{ secrets['CLOUDFLARE_API_TOKEN'] }}"], ['secrets: inherit'], ['run: ${{ toJSON(secrets) }}'], ['environment: production-test', use], ['environment: social', use], ['run: ${{ secrets.IG_ACCESS_TOKEN }}']]) {
+    expect(wrong(`on: push\njobs:\n${job('s:', 'environment: social', 'run: ${{ secrets.SOCIAL_UPLOAD_KEY }}')}`)).toEqual([]);
+    for (const bad of [[use], ["run: ${{ secrets['CLOUDFLARE_API_TOKEN'] }}"], ['secrets: inherit'], ['run: ${{ toJSON(secrets) }}'], ['environment: production-test', use], ['environment: social', use], ['run: ${{ secrets.SOCIAL_UPLOAD_KEY }}']]) {
       expect(wrong(`on: push\njobs:\n${ok}${job('b: # note', ...bad)}`), bad.join()).toEqual(['b: # note']);
     }
   });
