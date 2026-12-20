@@ -12,7 +12,7 @@ independent of those checks. It records whether the published map has a resort r
 
 | Mountain | Full check | What was fixed |
 | --- | --- | --- |
-| Vail | 2026-12-15, tests pass; map not yet live | 'BC' lines hidden, lower Vail Village Catwalk named, an information board dropped |
+| Vail | 2026-12-15, tests pass; live (checked 2026-12-20); aerial check 2026-12-20, tests pass; on the preview, not yet live | 'BC' lines hidden, lower Vail Village Catwalk named, an information board dropped; BC's Way and Ramshorn Road (new OpenStreetMap lines, not on the resort's map) hidden; aerial photos: none moved |
 | Breckenridge | 2026-12-15, tests pass; live (checked 2026-12-19); aerial check 2026-12-19, tests pass, live (checked 2026-12-20) | Freeway park kept, two restaurant names spelled right, lift buildings dropped as places; Daydream moved onto its cut (aerial photo) |
 | Park City | 2026-12-15, tests pass | map unchanged; mountain card brought up to date |
 | Palisades Tahoe | 2026-12-15, tests pass; map not yet live; rebuilt 2026-12-20 with today's OpenStreetMap, aerial check done, tests pass, on the preview, not yet live | 20 lift-building and staff-only places dropped; 29 runs the resort does not list gone with OpenStreetMap; Big Bend Bowl and SP Bowl reached along the ridge; Lower 40 Gullies lead to Subway; nothing moved on the photos (35 feed-only runs stay untraced) |
