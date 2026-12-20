@@ -13,7 +13,8 @@
   137706712,
   137706713,
   137706718,
-  1304551701
+  1304551701,
+  618578232
  ],
  "osm_bbox": [
   -111.6097,
@@ -42,7 +43,8 @@
  },
  "rename": {
   "Devil's Drop": "Devil's Dip",
-  "My oh My": "My-O-My"
+  "My oh My": "My-O-My",
+  "Lone Star": "Lonestar"
  },
  "links": [
   [
@@ -53,5 +55,6 @@
  ],
  "links_notes": {
   "Milly Express (top) -> trail:Solbright": "2026-11-24: Sol-Bright leaves from the top of the Milly Express towards Solitude (the trail map draws it from the Milly summit); OpenStreetMap's line starts a few hundred metres west of the lift top"
- }
+ },
+ "include_ways_note": "618578232 is Sol-Bright (Solbright), which Brighton's trail map draws from the Milly summit towards Solitude; OpenStreetMap now has most of it inside Solitude's outline (2026-12-20), so it is named here to stay on Brighton's map too."
 }
