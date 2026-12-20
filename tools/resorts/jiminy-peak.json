@@ -56,6 +56,39 @@
     [-73.288336, 42.556756]
    ],
    "note": "not in OpenStreetMap; the trail map (2026) draws it beside the Cricket Triple (lift E), on its east side: drawn as the lift line moved 35 m east (approximate)"
+  },
+  {
+   "name": "Race Arena",
+   "pts": [
+    [-73.290494, 42.550143],
+    [-73.290978, 42.550735],
+    [-73.291072, 42.551277],
+    [-73.290802, 42.551813],
+    [-73.290763, 42.552353],
+    [-73.29076, 42.552893],
+    [-73.290709, 42.553433],
+    [-73.290725, 42.553739]
+   ],
+   "note": "not in OpenStreetMap; the 2026 trail map (skimap.org 49171) draws it between Grand Slam and Lower Slingshot, from the foot of Lower Fox down to the base: drawn midway between the two runs (approximate, 2026-12-20)"
+  },
+  {
+   "name": "Kimber's Way",
+   "pts": [
+    [-73.290277, 42.551265],
+    [-73.290466, 42.551628],
+    [-73.290639, 42.551991],
+    [-73.290763, 42.552353]
+   ],
+   "note": "not in OpenStreetMap; the 2026 trail map draws it from Lower Slingshot across to Alex's Terrain Park beside Race Arena: drawn from Lower Slingshot to Race Arena (approximate, 2026-12-20)"
+  },
+  {
+   "name": "Chipmunk",
+   "pts": [
+    [-73.28936, 42.556429],
+    [-73.289112, 42.556606],
+    [-73.288802, 42.556799]
+   ],
+   "note": "not in OpenStreetMap; the 2026 trail map draws it as a short beginner slope at the base between the Cricket Triple (lift E) and the Magic Carpet (lift G): drawn ending at the Cricket Triple base (approximate, 2026-12-20)"
   }
  ],
  "skip_pois": [
