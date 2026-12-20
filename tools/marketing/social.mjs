@@ -33,9 +33,9 @@ const LIVE = process.env.SHOTS_LIVE || 'https://skiwithme.cjmcg10.workers.dev'; 
 export const FPS = 30, W = 540, H = 960, SCALE = 2;                              // 1080 x 1920
 /** Seconds: the flyover, then the end card. A story reveal is shorter. */
 export const LENGTHS = { weather: [14.4, 4], guess: [12, 4], reveal: [7, 4], flyover: [6.5, 4] };
-// the flyover's camera (owner, 2026-12-20): low across the mountain so its height shows, a little closer than the
+// the flyover's camera (owner, 2026-12-20): across the mountain so its height shows, a little further back than the
 // framing distance; FLY_PITCH and FLY_NEAR override them to try other values
-const FLY_PITCH = Number(process.env.FLY_PITCH || 14), FLY_NEAR = Number(process.env.FLY_NEAR || 0.8);
+const FLY_PITCH = Number(process.env.FLY_PITCH || 22), FLY_NEAR = Number(process.env.FLY_NEAR || 1.1);
 const FADE = 40;          // frames before the flyover's end: its words fade out (20 frames), then the end card comes in softly over 1 s, whole at the flyover's end
 
 import { loadForecast, bandOf } from '../../src/forecast/data.js';
@@ -607,7 +607,7 @@ export async function shootCover(page, file) {
  * in the picture between the title and the card) and its direction (the app's own opening view, which faces the
  * runs); window.__mkCam(k) then puts the camera at k (0 to 1) along a slow arc past the mountain face.
  */
-export function camSetup({ kind, seed, flyPitch = 14, flyNear = 0.8 }) {
+export function camSetup({ kind, seed, flyPitch = 22, flyNear = 1.1 }) {
   const m = window.__map, c = m.controls, cam = m.cam3;
   // full quality for the recording: the best step, full sharpness while moving, no haze over the mountain
   m.autoQuality = false; m.setQuality(0);
