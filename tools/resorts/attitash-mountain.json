@@ -75,5 +75,16 @@
   "Cabana"
  ],
  "shift_m": [15, 0],
- "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-12-19: share of run points on open ground 0.32 with no shift, 0.56 at 15 m east): the whole map is moved this many metres east and north"
+ "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-12-19: share of run points on open ground 0.32 with no shift, 0.56 at 15 m east): the whole map is moved this many metres east and north",
+ "extra_trails": [
+  {
+   "name": "Snowbelt",
+   "pts": [
+    [-71.23336, 44.0821],
+    [-71.23306, 44.08223],
+    [-71.23276, 44.08236]
+   ],
+   "note": "approximate (hand check 2026-12-20, #487): green learning slope the resort's 2025 trail map (skimap.org/skimaps/view/41913) shows beside the Snowbelt carpet at the Attitash base; drawn on the open grass about 12 m north of the carpet on the NAIP aerial photo"
+  }
+ ]
 }
