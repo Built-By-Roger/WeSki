@@ -64,6 +64,8 @@ independent of those checks. It records whether the published map has a resort r
 | Otis Ridge | 2026-12-20, tests pass; map not yet live | 15 runs from the 2026 map (was 6); John's Cliff kept double black (map symbol not unambiguous); three runs drawn by hand; Lift Line, Glade and J-Bar Line hidden |
 | Black Mountain of Maine | 2026-12-20, tests pass; held, waiting for the controller to list it | 39 runs from the resort's trail report; 9 drawn by hand; backcountry joined by a walk up Moxie; new connections fixture |
 
+Being checked now on `claude/hand-check-ne1` (PR #613), claimed 2026-12-20, one at a time in this order: Ischgl – Samnaun, Niseko United, Arapahoe Basin, Crested Butte, Sun Valley, Snowbasin, Solitude, Brighton, Crystal Mountain, Mt. Bachelor. Keystone (number 4) is left out: it was hand-checked on 2026-12-15 with Vail, Breckenridge and Park City (see `hand-check-method.md`) and has no row above yet.
+
 ## How the order was chosen
 
 We wanted to start with the mountains skiers open most. The server keeps a few anonymous totals per mountain (how many
