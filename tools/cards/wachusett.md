@@ -2,7 +2,7 @@
 
 Built 2026-12-20 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**35 runs (27 named, 14.8 km), 8 lifts. Ready.**
+**35 runs (27 named, 14.8 km), 7 lifts. Ready.**
 
 - info: 3 run pieces hidden (not on the resort's list and not a link)  
   (no name) (95438174, 58 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (1246414071, 17 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (95438167, 15 m): unnamed piece, not on the resort's list, leads nowhere on it
