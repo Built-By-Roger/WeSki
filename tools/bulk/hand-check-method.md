@@ -22,7 +22,8 @@ export PW_CHROMIUM=/opt/pw-browsers/chromium
 
 ## The checklist, in a fixed order (2026-12-20, #620)
 
-Every check, every time, in this order. `python3 tools/recheck.py <id>` runs the automatic ones (A) and prints a
+Every check, every time, in this order, under the "Standing rules" section of this file (the owner's rules for every
+hand-check session; a new rule there applies at once, without asking). `python3 tools/recheck.py <id>` runs the automatic ones (A) and prints a
 PASS / FAIL / LOOK / SKIP line for each, then a summary; add `--aerial` for the aerial check (slow), `--no-build` to
 check the map on disk without rebuilding. It never uploads. The judgement steps (J) are the session's.
 

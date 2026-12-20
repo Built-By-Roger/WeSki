@@ -79,12 +79,22 @@ decides. Run it yourself without writing the issue: `python3 tools/freshness_det
   with an open `studio/<id>` pull request.
 - **Taking a mountain:** the highest row with nothing in "Being checked". Open the pull request as a draft after the
   first mountain, so the queue shows the others that it is taken.
+- **Rules:** the "Standing rules" section of `tools/bulk/hand-check-method.md` holds the owner's rules for every
+  hand-check session. Read it at the start of every mountain, not from a copy: a rule added there (or sent by the
+  controller) applies at once, to the mountain you are on and every one after it, without stopping to ask.
 - **Checking it:** `python3 tools/recheck.py <id>` runs every automatic step in order and prints a summary; then the
   judgement steps of `tools/bulk/hand-check-method.md`. Always look for the resort's newest trail map first.
 - **Finishing it:** record every source and date (`python3 tools/freshness.py set <id> ...`, including
   `hand_check.date`), write the checklist row, commit. The record's newer dates take the mountain off the queue at the
   next run. A pushed map goes live at once: only the controller session pushes, once tests pass (owner's approval,
   2026-12-19).
+- **The prompt for a re-check session** (paste as is):
+  "Work the map re-check queue (issue labelled map-recheck), as `docs/MAP_FRESHNESS.md` says. Read `CLAUDE.md`, then
+  the 'Standing rules' section of `tools/bulk/hand-check-method.md`, and read that section again before each mountain:
+  new rules apply at once, without asking. Take the highest mountain with no pull request beside it, run
+  `python3 tools/recheck.py <id>`, do the judgement steps of the checklist, record every source and date with
+  `python3 tools/freshness.py set`, commit to your `claude/recheck-<n>` branch, and carry on with the next. Do not push
+  maps live: the controller session does that."
 - **Back on the queue:** any new OpenStreetMap edit after the build, a newer trail map, a feed change, a skier report
   after the check, or the next season.
 - **Pace:** a full pass of 1,343 mountains at 10 mountains per session per day takes about 45 days with three

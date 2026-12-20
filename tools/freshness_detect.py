@@ -340,8 +340,9 @@ def markdown(rows, state, today, top=100, note=""):
     looked = {k: sum(1 for s in state.values() if (s.get(k) or {}).get("checked")) for k in ("osm", "skimap", "feed", "usage")}
     L = [f"# Map re-check queue ({today})", "",
          "Made by `tools/freshness_detect.py` (the \"Map freshness\" workflow). How to work it: `docs/MAP_FRESHNESS.md`. "
-         "Take a mountain from the top that has no pull request beside it, run `python3 tools/recheck.py <id>`, and "
-         "follow `tools/bulk/hand-check-method.md`. A mountain leaves the queue when its freshness record "
+         "Take a mountain from the top that has no pull request beside it, read the \"Standing rules\" in "
+         "`tools/bulk/hand-check-method.md` (new rules apply at once, without asking), run `python3 tools/recheck.py <id>`, "
+         "and follow the checklist there. A mountain leaves the queue when its freshness record "
          "(`tools/freshness/<id>.json`) shows the newer build, trail map and full check.", "",
          f"**{len(rows)} mountains to check:** {by[0]} for safety (ratings, skier reports), {by[1]} with new data "
          f"(OpenStreetMap, trail map, feed), {by[2]} for the season or never fully checked.", "",
