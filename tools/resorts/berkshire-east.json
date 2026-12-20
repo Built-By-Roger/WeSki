@@ -31,14 +31,18 @@
   },
   {
    "name": "Horace's Grove",
+   "glade": true,
    "pts": [
-    [-72.86995, 42.61442],
-    [-72.87045, 42.61415],
-    [-72.871, 42.61392]
+    [-72.870109, 42.613653],
+    [-72.870448, 42.61339],
+    [-72.870906, 42.613182],
+    [-72.871399, 42.613011],
+    [-72.871887, 42.613002],
+    [-72.872372, 42.613147]
    ]
   }
  ],
- "extra_note": "Gronk Glades (between Roundabout and Hemlock) and Horace's Grove (below the summit between Ralicki's Run and Riva Ridge) are glades on the trail map, drawn between their neighbouring runs.",
+ "extra_note": "Gronk Glades (between Roundabout and Hemlock) and Horace's Grove are glades on the trail map, drawn between their neighbouring runs (approximate). Horace's Grove was redrawn on 2026-12-20 at its full length from the map: from the summit, between Ralicki's Run and Outback, down to Riva Ridge just above where Beast leaves it.",
  "rename": {
   "T Bar Express": "T-Bar Express Quad",
   "Wilderness Peak Quad": "Wilderness Quad"
