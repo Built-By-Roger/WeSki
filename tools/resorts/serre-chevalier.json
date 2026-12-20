@@ -111,7 +111,8 @@
   "22381786": "Cibouït line that doubles the Cibouit piste area 1104022102; checked 2026-12-20",
   "1544573928": "Cibouït line that doubles the Cibouit piste area 1104022102; checked 2026-12-20",
   "194536055": "Bois, an OpenStreetMap freeride route (piste:difficulty=freeride, edited 2026-02-05) from the Côte Chevalier top towards Fréjus; the resort's 2026-27 piste map draws no run there, only a wildlife quiet zone, except its last 340 m, which is the map's red traflèche and is drawn in extra_trails (checked 2026-12-20)",
-  "1103084234": "Bois, an OpenStreetMap freeride area (piste:difficulty=freeride, edited 2026-01-16) along the same line as route 194536055; the resort's 2026-27 piste map draws no run there except its last part, the red traflèche drawn in extra_trails (checked 2026-12-20)"
+  "1103084234": "Bois, an OpenStreetMap freeride area (piste:difficulty=freeride, edited 2026-01-16) along the same line as route 194536055; the resort's 2026-27 piste map draws no run there except its last part, the red traflèche drawn in extra_trails (checked 2026-12-20)",
+  "1097688815": "Cabane du Berger, an OpenStreetMap off-piste area (piste:grooming=backcountry, edited 2026-02-09) below the Col du Prorel; the resort's 2026-27 piste map draws no run of that name, only the black arthur bauchet, which is OpenStreetMap way 660235699 on the same slope and would otherwise be merged into this area (checked 2026-12-20; was a hide)"
  },
  "extra_trails": [
   {
@@ -138,5 +139,12 @@
  ],
  "keep_traced": [
   "Traflèche"
- ]
+ ],
+ "way_names": {
+  "254508045": "Michel Canac",
+  "655997507": "Traverse Mioumiou",
+  "656220078": "Chambran",
+  "656220079": "Chambran"
+ },
+ "way_names_note": "Names from the resort's 2026-27 piste map (read 2026-12-20, second reader agreed): 254508045 is the red stadium run OpenStreetMap calls Stade that leaves the red draye and rejoins it above Serre Ratier, which the map labels michel canac (the map's own stade is the stadium run by the Forêt chair); 655997507 is the unnamed blue from the Aya top past the Lauzières foot to the Étoile foot, labelled traverse mioumiou; 656220078 and 656220079 are the unnamed blue from the Eychauda top to the Cucumelle foot, labelled chambran."
 }
