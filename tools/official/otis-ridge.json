@@ -4,7 +4,7 @@
  "runs": {
   "Sandy's Slalom": 2,
   "Ridge Run": 2,
-  "John's Cliff": 2,
+  "John's Cliff": 3,
   "Ken's Way": 0,
   "Dutchman": 1,
   "Jim's Jog": 1,
@@ -58,20 +58,7 @@
    "kind": "not_on_map"
   }
  },
- "changes": [
-  {
-   "run": "John's Cliff",
-   "from": 3,
-   "to": 2,
-   "source": "Otis Ridge 2026 trail map (the resort's PDF, made 2026-10-22; skimap.org maps 45807 and 45808, and 49301): one black diamond (Most difficult) beside John's Cliff and Ridge Run; the map's legend has no double diamond",
-   "date": "2026-12-20",
-   "method": "eye",
-   "first_read_by": "hand check session, zoomed crop",
-   "second_read": {
-    "to": 2,
-    "by": "second reader given only the map crop and the legend",
-    "date": "2026-12-20"
-   }
-  }
- ]
+ "kept_harder": {
+  "John's Cliff": "kept double black as on the live map: the 2026 trail map (PDF made 2026-10-22, skimap.org 45807) has one black diamond left of the top of the John's Cliff label, but the upper Ridge Run label ends beside the same diamond. The second reader (given only the crop and the legend) took it as John's Cliff's, about 75% sure, and said it could be Ridge Run's. Not unambiguous, so the rating is not made easier."
+ }
 }

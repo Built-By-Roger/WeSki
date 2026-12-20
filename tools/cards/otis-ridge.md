@@ -13,7 +13,6 @@ Built 2026-12-20 by tools/pipeline.py. Terrain: reused from the work folder.
 - pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 1 runs have a moved line against the live map; 0 must go back  
    (no photo-cut scores: run align_trails.py <id> <src> --review)
-- pass: 1 ratings changed against the live map
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 18 of 18 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
