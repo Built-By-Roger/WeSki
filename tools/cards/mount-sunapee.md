@@ -1,8 +1,8 @@
 # Mount Sunapee (mount-sunapee)
 
-Built 2026-12-19 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
+Built 2026-12-20 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**87 runs (74 named, 35.6 km), 10 lifts. Ready.**
+**87 runs (74 named, 35.6 km), 8 lifts. Ready.**
 
 - info: 1 joins made automatically (look at the longest ones on the map)  
   unnamed#83 ski 62 m
@@ -12,8 +12,7 @@ Built 2026-12-19 by tools/pipeline.py. Terrain: rebuilt from the existing map (n
 - info: same counts as the previous build
 - pass: ratings checked against the resort's own list  
   66 on the list, 99 matched, 0 corrected from OpenStreetMap
-- pass: lifts on the resort's list: 7 of 8 on the map  
-   Small lifts not on the map: Little Carpet
+- pass: lifts on the resort's list: 8 of 8 on the map
 - pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 90 of 90 run pieces
