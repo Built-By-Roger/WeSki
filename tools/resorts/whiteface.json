@@ -89,9 +89,22 @@
     [-73.8913, 44.3627],
     [-73.8905, 44.3626]
    ]
+  },
+  {
+   "name": "Glen",
+   "pts": [
+    [-73.8912106, 44.3634707],
+    [-73.8909322, 44.363126],
+    [-73.8908673, 44.3629645],
+    [-73.8907064, 44.3626807],
+    [-73.8905991, 44.362535],
+    [-73.8904703, 44.3624046],
+    [-73.8902128, 44.3622588],
+    [-73.88972, 44.3620484]
+   ]
   }
  ],
- "extra_note": "Not in OpenStreetMap; placed from the 2025-26 trail map against NAIP aerial photos and the runs around them, within about 100 m. OpenStreetMap draws Sugar Valley Glades down the whole valley; the trail map's lower half is Deer Valley Glades, so the way is split.",
+ "extra_note": "Not in OpenStreetMap; placed from the 2025-26 trail map against NAIP aerial photos and the runs around them, within about 100 m. OpenStreetMap draws Sugar Valley Glades down the whole valley; the trail map's lower half is Deer Valley Glades, so the way is split. Glen (2026-12-19): OpenStreetMap's 2013 line of Glen (way 200858886 version 1, ODbL), kept because the 2026-12-16 redraw ends 78 m away from the Niagara/Victoria junction and runs across the slope on the 1 m lidar terrain (fall-line score 0.35 against 0.72); the run is in trees, so the aerial photo cannot decide; approximate",
  "split_ways_note": "1155877290: OpenStreetMap joined Lower Excelsior into Excelsior on 2026-12-17; split again where the old Lower Excelsior way began (the resort's 2025-26 trail map lists both).",
  "keep_traced": [
   "Ilmar's Alley"
@@ -102,5 +115,8 @@
  },
  "way_names_notes": {
   "1594994286": "2026-12-19: OpenStreetMap named this 47 m piece (added 2026-12-16) Ilmar's Alley, but it is the short start of Paron's Run and The Follies where they leave Excelsior (they begin at its end). On the 2025-26 trail map Ilmar's Alley leaves Excelsior further down and runs to the top of Lower Northway, so the hand-drawn Ilmar's Alley stays."
+ },
+ "drop_ways": {
+  "200858886": "2026-12-19: OpenStreetMap's 2026-12-16 redraw of Glen (changeset 193381968) ends up to 78 m from the Niagara/Victoria junction and runs across the slope on the 1 m lidar terrain (fall-line score 0.35 against 0.72); the 2013 line is drawn instead (extra_trails)"
  }
 }

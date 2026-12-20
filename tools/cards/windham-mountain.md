@@ -1,12 +1,12 @@
 # Windham Mountain (windham-mountain)
 
-Built 2026-12-19 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-20 by tools/pipeline.py. Terrain: reused from the work folder.
 
 **57 runs (56 named, 30.1 km), 10 lifts. Ready.**
 
 - info: 3 joins made automatically (look at the longest ones on the map)  
   Wosie's Way bottom ski 55 m; Whataride Glades top ski 50 m; Whataride Glades bottom ski 45 m
-- info: audit: flat black: 2, lift missing: 1
+- info: audit: flat black: 2
 - info: same counts as the previous build
 - pass: ratings checked against the resort's own list  
   52 on the list, 81 matched, 0 corrected from OpenStreetMap
