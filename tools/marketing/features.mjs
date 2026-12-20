@@ -12,6 +12,8 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node
 import path from 'node:path';
 import process from 'node:process';
 import { CSS, endCard, endAnim, encode, FPS, W, H, SCALE } from './social.mjs';
+import { crewInit } from './crew.mjs';
+import { Geo } from '../../src/geo.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const ORIGIN = process.env.SHOTS_ORIGIN || 'http://localhost:5311';
@@ -57,11 +59,95 @@ const tapRun = (...names) => async (page) => {
   return { xy };
 };
 
+/** In the page: where a friend's figure is on screen (on a lift, the figure follows its chair). */
+const friendSpot = (name) => {
+  const m = window.__map, f = [...m.friends.values()].find((x) => x.data.name === name);
+  if (!f) return { none: true, names: [...m.friends.values()].map((x) => x.data.name) };
+  const v = f.obj.position.clone(); v.y += 4; const q = v.project(m.cam3);
+  return { x: ((q.x + 1) / 2) * window.innerWidth, y: ((1 - q.y) / 2) * window.innerHeight };
+};
+const tapFriend = (name) => async (page) => ({ xy: await page.evaluate(friendSpot, name) });
+/** Tap the ground at a map point (local metres). */
+const tapAt = (pt) => async (page) => ({ xy: await page.evaluate(([x, y]) => {
+  const m = window.__map, v = m.world(x, y, 0); v.y = m.groundY(v.x, v.z); const q = v.project(m.cam3);
+  return { x: ((q.x + 1) / 2) * window.innerWidth, y: ((1 - q.y) / 2) * window.innerHeight };
+}, pt) });
+const MEET = [2146.6, 3167];   // Killington: on Superstar, just above where it meets Highlander and Flume by the K-1 Lodge
+
+// Simulated friends (videos about groups): first names only, the app's own colours and characters, riding and skiing
+// real lifts and runs (tools/marketing/crew.mjs). Nobody real, and nothing sent to a group server.
+const JAKE = { id: 'sim-jake-01', name: 'Jake', avatar: 'boy-ski', color: '#ff9f0a' };
+const EMMA = { id: 'sim-emma-02', name: 'Emma', avatar: 'girl-ski', color: '#ff2d92' };
+const SAM = { id: 'sim-sam-003', name: 'Sam', avatar: 'boy-board', color: '#34c759' };
+const ME = { id: 'sim-me-0004', name: 'Alex', avatar: 'girl-board', color: '#0a84ff' };
+
 /**
  * The videos. Each: the mountain opened, the Forecast list, how long the app part lasts (s), the hook, the captions
  * ({from, to, h, p} in seconds; shown at the top) and the steps ({at} in seconds, run between frames).
  */
 const FEATURES = {
+  friend: {
+    id: 'killington', length: 10.0, hookTo: 1.5, db: -4,
+    hook: 'Get me to<br><b>my friend</b>',
+    caption: 'Get me to my friend. Tap anyone in your group on the 3D map and SkiWithMe shows the lifts and runs to get to them, wherever they are on the mountain. Link in bio.\n#skiing #snowboarding #skitok #killington #skitrip',
+    crew: { code: 'K7M2QP', me: [990, 1860], friends: [
+      { ...JAKE, legs: [{ lift: 'K-1 Express Gondola' }], at: 200 },
+      { ...EMMA, legs: [{ run: 'Bear Cub' }], speed: 7, at: 240 },
+      { ...SAM, legs: [{ run: 'Great Northern' }], speed: 9, at: 10 },
+    ] },
+    caps: [
+      { from: 1.8, to: 4.4, h: 'Tap a <b>friend</b>', p: 'Wherever they are on the mountain' },
+      { from: 4.8, to: 9.6, h: 'The way <b>to them</b>', p: 'Every lift and run, from you to them', low: true },
+    ],
+    steps: [
+      { at: 2.4, tap: tapFriend('Emma') },
+      { at: 4.6, tap: '#sheet [data-act="nav-friend"]' },
+    ],
+    // after the tap, the camera comes down over the way from you to Emma
+    zoom: { between: ['me', 'Emma'], from: 5.0, to: 7.6, dist: 7000, pitch: 50, turn: 80, drift: 3, shift: 0, shiftX: 0.1 },
+  },
+  meet: {
+    id: 'killington', length: 16.2, hookTo: 1.5,
+    hook: 'Meet up<br><b>here</b>',
+    caption: 'Meet up here. Drop a meeting point on the 3D map and your whole group sees it, with directions to get there. Link in bio.\n#skiing #snowboarding #skitok #killington #skitrip',
+    crew: { code: 'K7M2QP', me: [990, 1860], friends: [
+      { ...JAKE, legs: [{ run: 'Superstar', until: MEET }], speed: 10, at: 81 },
+      { ...EMMA, legs: [{ run: 'Highlander' }, { to: MEET }], speed: 8, at: 64 },
+      { ...SAM, legs: [{ run: 'Flume' }, { to: MEET }], speed: 10, at: 68 },
+    ] },
+    zoom: { run: 'Superstar', frac: 0.82, from: 1.4, to: 4.0, dist: 1500, pitch: 44, turn: 14, drift: 5, shift: 0.1 },
+    caps: [
+      { from: 1.8, to: 6.6, h: 'Drop a <b>meeting point</b>', p: 'Tap the map, then share it with your group' },
+      { from: 7.0, to: 11.6, h: 'Everyone <b>sees it</b>', p: 'The flag shows on every phone in the group' },
+      { from: 12.0, to: 15.8, h: 'Directions <b>for all</b>', p: 'Every member gets directions there' },
+    ],
+    steps: [
+      { at: 4.2, tap: tapAt(MEET) },
+      { at: 6.2, tap: '#sheet [data-act="meet-here"]' },
+      { at: 12.0, tap: tapAt(MEET) },
+    ],
+  },
+  crew: {
+    id: 'killington', length: 13.6, hookTo: 1.5,
+    hook: 'Lost your<br><b>crew?</b>',
+    caption: 'Lost your crew? Make a group in SkiWithMe and everyone shows up live on the 3D map: who is on a lift, who is skiing, and which run they are on. Link in bio.\n#skiing #snowboarding #skitok #killington #skitrip',
+    // me: where the viewer's own phone is (local metres); share: their sharing is on
+    crew: { code: 'K7M2QP', me: [990, 1860], friends: [
+      { ...JAKE, legs: [{ lift: 'Superstar Express Six' }, { run: 'Superstar' }], at: 95 },
+      { ...EMMA, legs: [{ run: 'Superstar' }], speed: 8, at: 28 },
+      { ...SAM, legs: [{ run: 'Skyelark - Upper' }, { run: 'Bittersweet' }], speed: 9, at: 70 },
+    ] },
+    zoom: { run: 'Superstar', frac: 0.5, from: 1.4, to: 4.0, dist: 2600, pitch: 46, turn: 14, drift: 5, shift: 0.1 },
+    caps: [
+      { from: 1.8, to: 5.4, h: 'Your crew, <b>live</b>', p: 'Everyone in your group on the 3D map' },
+      { from: 5.8, to: 9.2, h: 'Tap a <b>friend</b>', p: 'Where they are and when they were last seen' },
+      { from: 9.6, to: 13.2, h: 'The whole <b>group</b>', p: 'Who is skiing and who is on a lift' },
+    ],
+    steps: [
+      { at: 5.9, tap: tapFriend('Emma') },
+      { at: 9.4, tap: '#tabs [data-tab="group"]', scroll: { sel: '.member', from: 9.4, to: 9.4 } },
+    ],
+  },
   forecast: {
     id: 'killington', list: ['killington', 'stowe', 'sugarbush', 'sunday-river'], length: 9.5,
     hook: 'Where should we<br>ski <b>this weekend?</b>',
@@ -127,6 +213,7 @@ if (!opt.which.length) { console.log(`usage: node tools/marketing/features.mjs $
 const MYCSS = CSS.replace(/^\s*body > :not\(#app\).*$/m, '').replace(/^\s*#map \.map-overlay.*$/m, '') + `
   #mk .fcap { position: absolute; left: 22px; right: 22px; top: 78px; text-align: center; padding: 13px 16px 14px; border-radius: 22px;
     background: linear-gradient(160deg, #0d2e52f2, #061a33f5); border: 1px solid #ffffff26; box-shadow: 0 14px 40px #000a; }
+  #mk .fcap.low { top: auto; bottom: 96px; }
   #mk .fcap h1 { margin: 0; font: 400 31px/1.08 "Bowlby One", sans-serif; text-shadow: 0 3px 0 #0b3c5d; }
   #mk .fcap h1 b, #mk .hook b { color: #3ee6c4; font-weight: 400; }
   #mk .fcap p { margin: 6px 0 0; font-weight: 800; font-size: 15px; color: #d6e6f5; }
@@ -153,13 +240,27 @@ const live = (rt) => {
 
 async function record(browser, name, F) {
   const R = index.find((r) => r.id === F.id);
-  const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE, isMobile: true, hasTouch: true, timezoneId: R.tz, locale: 'en-US' });
+  let geo = null;
+  if (F.crew) {   // the viewer's phone stands still at crew.me
+    const [latitude, longitude] = new Geo(JSON.parse(readFileSync(`public/data/${F.id}/resort.json`, 'utf8')), null).toLatLon(...F.crew.me);
+    geo = { geolocation: { latitude, longitude, accuracy: 5 }, permissions: ['geolocation'] };
+  }
+  const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE, isMobile: true, hasTouch: true, timezoneId: R.tz, locale: 'en-US', ...geo });
   await context.addInitScript(([v, fc]) => {
     const put = (k, x) => localStorage.setItem('weski:' + k, JSON.stringify(x));
     put('installSeen', true); put('ageGate', 'ok'); put('consent', { v, at: Date.now() }); put('trackNoteOff', true); put('contribAsked', false);
     if (fc) put('fcList', fc);
     window.Capacitor = { isNativePlatform: () => true };
   }, [termsV, F.list ? F.list.map(listed) : null]);
+  if (F.crew) {
+    await context.addInitScript(crewInit, { code: F.crew.code, resort: F.id, friends: F.crew.friends });
+    await context.addInitScript(([code, resort, me]) => {   // in the group already: the app opens the mountain and rejoins
+      if (sessionStorage.getItem('mk-crew')) return;
+      sessionStorage.setItem('mk-crew', '1');
+      localStorage.setItem('weski:group', JSON.stringify({ code, sharing: false, resort }));
+      localStorage.setItem('weski:profile', JSON.stringify(me));
+    }, [F.crew.code, F.id, ME]);
+  }
   const page = await context.newPage();
   page.on('pageerror', (e) => console.log('page error:', e.message));
   await page.clock.install({ time: new Date() });
@@ -171,9 +272,16 @@ async function record(browser, name, F) {
     await page.click('#tabs [data-tab="forecast"]'); await page.waitForTimeout(25000);
     await page.click('[data-act="close-sheet"]').catch(() => {}); await page.click('#tabs [data-tab="map"]').catch(() => {}); await page.waitForTimeout(2500);
   }
+  if (F.crew) {   // sharing on, as a skier in a group has it: the Group tab's switch
+    await page.waitForFunction(() => window.__crew?.room, null, { timeout: 60000 });
+    await page.click('#tabs [data-tab="group"]'); await page.waitForTimeout(1500);
+    await page.click('#f-share + i').catch(() => page.click('#f-share', { force: true }));
+    await page.waitForTimeout(2500);
+    await page.click('[data-act="close-sheet"]').catch(() => {}); await page.click('#tabs [data-tab="map"]').catch(() => {}); await page.waitForTimeout(2000);
+  }
   await page.addStyleTag({ content: MYCSS });
   const html = `<div class="hook" id="hook" style="opacity:0">${F.hook}</div>
-    ${F.caps.map((c, i) => `<div class="fcap" id="cap${i}" style="opacity:0"><h1>${c.h}</h1>${c.p ? `<p>${c.p}</p>` : ''}${c.small ? `<small>${c.small}</small>` : ''}</div>`).join('')}
+    ${F.caps.map((c, i) => `<div class="fcap${c.low ? ' low' : ''}" id="cap${i}" style="opacity:0"><h1>${c.h}</h1>${c.p ? `<p>${c.p}</p>` : ''}${c.small ? `<small>${c.small}</small>` : ''}</div>`).join('')}
     <div class="callout" id="callout"></div><div class="ring" id="ring"></div>${endCard()}`;
   await page.evaluate((h) => { const d = document.createElement('div'); d.id = 'mk'; d.innerHTML = h; document.body.append(d); }, html);
   await page.evaluate(`window.__endAnim = ${endAnim.toString()}`);
@@ -189,7 +297,11 @@ async function record(browser, name, F) {
     const fog = m.scene.fog; if (fog) { fog.near = dist * 1.1; fog.far = dist * 3.2; }
     const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
     let L = T, z = null;
-    if (Z) {
+    if (Z?.between) {
+      const w = window.__crew.where(Z.between[1]), me = m.me;   // halfway between you and that friend
+      L = m.world((w.x + me.x) / 2, (w.y + me.y) / 2, 0); L.y = m.groundY(L.x, L.z);
+      z = { ...Z, pitch: (Z.pitch * Math.PI) / 180, turn: (Z.turn * Math.PI) / 180, drift: (Z.drift * Math.PI) / 180 };
+    } else if (Z) {
       const t = m.resort.trails.filter((x) => x.name === Z.run && !x.hide).sort((a, b) => b.pts.length - a.pts.length)[0];
       const i = Math.floor((t.pts.length / 2) * Z.frac) * 2;
       L = m.world(t.pts[i], t.pts[i + 1], 0); L.y = m.groundY(L.x, L.z);
@@ -197,18 +309,18 @@ async function record(browser, name, F) {
     }
     const look = cam.position.clone(), pos = cam.position.clone();
     window.__fcCam = (s) => {                      // s: seconds into the video
-      let a = az + ((-10 + 20 * (s / len)) * Math.PI) / 180, p = pitch, D = dist * (1 - 0.06 * (s / len)), sh = 0;
+      let a = az + ((-10 + 20 * (s / len)) * Math.PI) / 180, p = pitch, D = dist * (1 - 0.06 * (s / len)), sh = 0, sx = 0;
       look.copy(T);
       if (z) {
         const g = ease((s - z.from) / (z.to - z.from)), k = Math.max(0, s - z.to) / (len - z.to);
         const a0 = az + ((-10 + 20 * Math.min(s, z.from) / len) * Math.PI) / 180, a1 = az + z.turn + z.drift * k;
         a = a0 + (a1 - a0) * g;
-        p = pitch + (z.pitch - pitch) * g; D = Math.exp(Math.log(dist) + (Math.log(z.dist) - Math.log(dist)) * g); sh = z.shift * g;
+        p = pitch + (z.pitch - pitch) * g; D = Math.exp(Math.log(dist) + (Math.log(z.dist) - Math.log(dist)) * g); sh = z.shift * g; sx = (z.shiftX || 0) * g;
         look.lerpVectors(T, L, g);
       }
       pos.set(look.x + Math.sin(a) * Math.cos(p) * D, look.y + Math.sin(p) * D, look.z + Math.cos(a) * Math.cos(p) * D);
       cam.position.copy(pos); cam.lookAt(look); cam.updateMatrixWorld();
-      cam.setViewOffset(m.w, m.h, 0, sh * m.h, m.w, m.h); cam.updateProjectionMatrix();
+      cam.setViewOffset(m.w, m.h, sx * m.w, sh * m.h, m.w, m.h); cam.updateProjectionMatrix();
       const dx = look.x - pos.x, dy = look.y - pos.y, dz = look.z - pos.z;
       let lo = 0, hi = 3;
       for (let j = 0; j < 40; j++) { const q = (lo + hi) / 2; if (pos.y + dy * q > m.groundY(pos.x + dx * q, pos.z + dz * q)) lo = q; else hi = q; }
@@ -241,8 +353,9 @@ async function record(browser, name, F) {
       await page.touchscreen.tap(x, y);
     }
     const end = Math.max(0, Math.min(1, (f - (appF - SOFT)) / SOFT)), endE = end * end * (3 - 2 * end);
-    await page.evaluate(([f, k, caps, taps, end, endF, hook]) => {
+    await page.evaluate(([f, k, caps, taps, end, endF, hook, callout]) => {
       if (k <= 1) window.__fcCam(f / 30);
+      if (window.__crew) { if (f === 0) window.__crew.go(); window.__crew.tick(); }
       window.__map.lastInput = performance.now();
       // CSS transitions (a sheet sliding in) follow the video's clock, not the machine's
       for (const a of document.getAnimations()) { if (a.__mk == null) { a.__mk = a.currentTime || 0; a.pause(); } a.__mk += 1000 / 30; a.currentTime = a.__mk; }
@@ -272,7 +385,7 @@ async function record(browser, name, F) {
       }
       // test-only words that the released app does not show (src/testtools.js): its own wording instead
       for (const el of document.querySelectorAll('#sheet small')) if (el.textContent === 'Dark or light, units, frame rate, simulated location') el.textContent = 'Dark or light, units, frame rate';
-      const co = document.getElementById('callout'), sub = document.querySelector('#sheet .sub');
+      const co = document.getElementById('callout'), sub = callout ? document.querySelector('#sheet .sub') : null;
       const sym = sub?.querySelector('span[class^="d"]'), on = sub && /On (.+?) ·/.exec(sub.textContent);
       if (sym && on && co.dataset.k !== on[1]) {
         const lv = { d0: 'Easier · green circle', d1: 'More difficult · blue square', d2: 'Most difficult · black diamond', d3: 'Extreme terrain · double black' }[sym.className.split(' ')[0]] || '';
@@ -281,7 +394,9 @@ async function record(browser, name, F) {
       }
       if (sub && !on && co.dataset.k) { co.dataset.k = ''; co.dataset.f = ''; co.style.opacity = '0'; }
       if (co.dataset.f) { const v = ease((f - Number(co.dataset.f)) / 6); co.style.opacity = String(v * (1 - end)); co.style.transform = `translateX(-50%) scale(${0.9 + 0.1 * v})`; }
-    }, [f, f / (appF - 1), caps, taps, endE, f - (appF - 8), steps[0] ? steps[0].f : fr(1.5)]);
+    }, [f, f / (appF - 1), caps, taps, endE, f - (appF - 8), F.hookTo ? fr(F.hookTo) : steps[0] ? steps[0].f : fr(1.5), !!F.callout]);
+    // a phone standing still still gets a fix every few seconds; the browser sends one only when the position changes
+    if (geo && f % 45 === 0) { const j = (f / 45) % 2 ? 2e-6 : -2e-6; await context.setGeolocation({ ...geo.geolocation, latitude: geo.geolocation.latitude + j }); }
     await page.clock.runFor(1000 / FPS);
     if (pick && !pick.includes(f)) continue;
     await page.screenshot({ path: path.join(dir, `${String(f).padStart(4, '0')}.${opt.stills ? 'png' : 'jpg'}`), type: opt.stills ? 'png' : 'jpeg', ...(opt.stills ? {} : { quality: 95 }) });
@@ -289,7 +404,7 @@ async function record(browser, name, F) {
   await context.close();
   if (opt.stills) { console.log('stills:', dir); return; }
   const file = path.resolve(opt.out, `feature-${name}.mp4`);
-  encode(dir, total, file, opt.music, { fadeAt: total / FPS - 1.4 }); rmSync(dir, { recursive: true, force: true });
+  encode(dir, total, file, opt.music, { fadeAt: total / FPS - 1.4, db: F.db || 0 }); rmSync(dir, { recursive: true, force: true });
   console.log('saved', file);
 }
 

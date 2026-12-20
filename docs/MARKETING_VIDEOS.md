@@ -15,6 +15,7 @@ take as they are.
 | `guess-<id>-story.mp4` | 11 s | The story reveal: "The answer" and the mountain's name over a flyover from the other side, held 7 s, then the end card (4 s). |
 | `flyover-<id>.mp4` | 10.5 s | Cut like the owner's Killington reference video: "Every run. Every lift. In 3D.", the name and the state at the top, a Runs / Lifts / Vertical card at the bottom, over a 6.5 s flight that starts low at one end of the mountain and pans along its length to the other end (so a mountain with two peaks, like Sugarbush, shows both and not the empty middle). Then a hard cut to the solid end card (4 s). `--flyover <ids>`. |
 | `feature-<id>.mp4` | 28 s | `tools/marketing/feature.mjs`: the real app on screen: the 3D map turning (8.5 s), the weather sheet with a scroll to the radar, the Forecast tab, the older end card (3 s). On hold until its content is agreed. Live weather, so it dates. No GPS position or friends: those would need made-up positions. |
+| `feature-<name>.mp4` | 13.5 to 20.2 s | `tools/marketing/features.mjs`, the six feature videos (supervisor's brief, 2026-12-20), each a 1.5 s hook, the feature used in the real app at Killington, then the soft fade into the end card (4 s), cut to its track from `design/promo/music/` on `claude/promo-videos`: `forecast` "Where should we ski this weekend?" (find-anything, 13.5 s), `runs` "Which run am I on?" (which-run-am-i-on, 15.5 s), `offline` "No signal on the mountain?" (works-without-signal, 16.4 s), `crew` "Lost your crew?" (find-your-friends, 17.6 s), `meet` "Meet up here" (meet-up-here, 20.2 s), `friend` "Get me to my friend" (the Flyover track, 14 s). |
 
 ## Standing rules (owner, 2026-12-19)
 
@@ -101,6 +102,22 @@ PW_CHROMIUM=/opt/pw-browsers/chromium node tools/marketing/social.mjs \
 - `SHOTS_ORIGIN` (default `http://localhost:5311`) and `SHOTS_LIVE` (where the weather comes from) as in the store tools.
 
 Each video takes about 4 minutes on a cloud session (software 3D drawing).
+
+**The feature videos:** `PW_CHROMIUM=/opt/pw-browsers/chromium node tools/marketing/features.mjs <names> --music <track>
+[--out folder] [--stills]`, the names as in the table; the tracks come with `git show
+origin/claude/promo-videos:design/promo/music/<track>.m4a > <file>` (never committed elsewhere). Captions with the
+credits are added to `<out>/captions.txt`. What to know:
+
+- The app runs locally with every `/api` call refused except the weather ones (from the live site), so it shows what a
+  pass holder sees (the 7-day forecast, directions). The one test-only wording in the More tab is swapped for the
+  released app's.
+- `crew`, `meet` and `friend` show simulated friends (owner, 2026-12-20): Jake, Emma and Sam, first names only, the app's
+  own characters and colours. `tools/marketing/crew.mjs` stands in for the group's connection inside the page and runs
+  the group server's own logic (`worker/room.js`), so every screen is the app's real one; nothing reaches the preview or
+  live group servers. The friends ride real lifts and ski real runs at lift (5 to 6 m/s) and ski (6 to 10 m/s) speeds and
+  send a position every 4 seconds, as a phone does; the viewer ("Alex") stands at the Peak Lodge with sharing on. Nothing
+  unreleased (no "Invite your crew") is on screen.
+- Every tap is a real touch on the app, shown with a white ring.
 
 **Every day, without a computer:** the "Marketing videos" GitHub workflow makes the weather videos for the mountains in
 `tools/marketing/daily.json` every morning (10:17 UTC, early morning in North America, so the card shows that day) and
