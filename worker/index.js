@@ -180,6 +180,10 @@ const providerError = {
 /** Finish an Apple or Google sign-in (or "add a way") from a checked identity. */
 async function finishProvider(request, env, url, ctx, data) {
   const extra = { refresh: data.refresh || null, client: data.client || null };
+  // the test site lets only its testers in (tools/preview/testsite.js); the live site sets no list
+  if (Array.isArray(env.SIGNIN_ONLY) && !env.SIGNIN_ONLY.includes(normEmail(data.email || ''))) {
+    return json({ error: 'This is the test site. Only testers can sign in here.' }, 403);
+  }
   if (data.mode === 'add') {
     const r = await accounts(env).addIdentity(session(request), data, extra);
     return json(r.ok ? r : { error: providerError[r.error] || 'Could not add it.', code: r.error }, r.ok ? 200 : r.error === 'signed_out' ? 401 : 409);

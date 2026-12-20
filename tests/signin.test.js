@@ -322,6 +322,19 @@ describe('sign-in routes', () => {
     expect((await call(a, '/api/auth/token', post({ provider: 'google', idToken: forged }))).status).toBe(401);
   });
 
+  it('the test site lets in only its testers\' confirmed emails (SIGNIN_ONLY)', async () => {
+    const a = store();
+    keysOnly();
+    const sign = async (extra) => {
+      const { nonce } = await (await call(a, '/api/auth/nonce', post({}))).json();
+      const idToken = await jwt(googleClaims({ nonce, exp: Date.now() / 1000 + 600, iat: Date.now() / 1000 }));
+      return call(a, '/api/auth/token', post({ provider: 'google', idToken }), extra);
+    };
+    expect((await sign({ SIGNIN_ONLY: ['someone@else.com'] })).status).toBe(403);
+    expect(a.one('SELECT COUNT(*) n FROM accounts').n).toBe(0);
+    expect((await sign({ SIGNIN_ONLY: ['skier@example.com'] })).status).toBe(200);
+  });
+
   it('the website: Apple posts back, the browser that started it gets a handoff code and signs in with it', async () => {
     const a = store();
     keysOnly();

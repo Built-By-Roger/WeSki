@@ -34,6 +34,10 @@ both Workers; the two secrets are added to each Worker separately.
 | `APPLE_SIGNIN_KEY` | **secret**, the `.p8` file (step 1.4) | Cloudflare dashboard, Worker `skiwithme-preview` | Cloudflare dashboard, Worker `skiwithme` |
 | `BREVO_API_KEY` | **secret** (step 3.5) | Cloudflare dashboard, Worker `skiwithme-preview` (optional) | Cloudflare dashboard, Worker `skiwithme` |
 
+On the test site only the confirmed emails on its `TEST_EMAILS` list can sign in with Apple or Google. To try Hide My
+Email there, add the forwarding address Apple made (iPhone Settings → your name → Sign in with Apple → SkiWithMe) to
+that list.
+
 The ids go in the files, not the dashboard: each deploy sets a Worker's plain variables from its file, so an id typed
 into the dashboard would be wiped by the next deploy. Secrets are kept across deploys. Adding the ids is a small pull
 request (Claude or anyone); the live site gets them only with the next release.
