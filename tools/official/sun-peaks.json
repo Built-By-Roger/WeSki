@@ -160,18 +160,18 @@
   "West Bowl Express"
  ],
  "confirm": {
-  "Bug Out Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; OpenStreetMap rating kept, shown as a guess",
-  "Bushwacker Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; OpenStreetMap rating kept, shown as a guess",
-  "Cahilty Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; OpenStreetMap rating kept, shown as a guess",
-  "Cariboo Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; OpenStreetMap rating kept, shown as a guess",
-  "Chillway Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; OpenStreetMap rating kept, shown as a guess",
-  "Coquihalla Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; OpenStreetMap rating kept, shown as a guess",
-  "Cruiser Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; OpenStreetMap rating kept, shown as a guess",
-  "Crystal Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; OpenStreetMap rating kept, shown as a guess",
-  "Grannie Greene's Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; OpenStreetMap rating kept, shown as a guess",
-  "Lonesome Fir Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; OpenStreetMap rating kept, shown as a guess",
-  "Three Bears Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; OpenStreetMap rating kept, shown as a guess",
-  "Bling Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; OpenStreetMap rating kept, shown as a guess; OpenStreetMap calls it Bluff Glades, matched by where the map puts glade 6"
+  "Bug Out Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Bushwacker Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Cahilty Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Cariboo Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Chillway Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Coquihalla Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Cruiser Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Crystal Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Grannie Greene's Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Lonesome Fir Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Three Bears Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Bling Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept; OpenStreetMap calls it Bluff Glades, matched by where the map puts glade 6"
  },
  "hide": {
   "Back Door Glades": {
