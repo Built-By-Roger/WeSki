@@ -49,8 +49,12 @@ describe('captions', () => {
     expect(c).not.toMatch(/ANSWER|terrain/);
     expect(c).toBe(`Guess the mountain: is it Stowe or Okemo?\n#skiing\n\n${end}`);
   });
+  it('takes out the tool\'s credits however many paragraphs they are, and uses its source ids', () => {
+    const v = { kind: 'weather', caption: 'Stowe tomorrow.\n#skiing\n\nWeather: MET Norway (CC BY 4.0)\n\nMap data © OpenStreetMap contributors', sources: { forecast: 'nws', fill: 'met', measured: ['snotel'] } };
+    expect(captionOf({ id: 'x', type: 'weather' }, v, 'USA')).toBe(`Stowe tomorrow.\n#skiing\n\n${end} · Weather: MET Norway`);
+  });
   it('refuses an empty or too long caption', () => {
-    expect(() => captionOf({ id: 'x' }, { caption: 'only credits' })).toThrow(/no text/);
+    expect(() => captionOf({ id: 'x' }, { caption: 'Map data © OpenStreetMap contributors' })).toThrow(/no text/);
     expect(() => captionOf({ id: 'x', caption: 'a'.repeat(2200) }, made)).toThrow(/2,200/);
   });
 });

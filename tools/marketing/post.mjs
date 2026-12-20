@@ -112,11 +112,14 @@ export function creditsOf(p, made, country) {
   return `${BRAND}\n${MAP_CREDIT}${weather.length ? ` · Weather: ${weather.join(' · ')}` : ''}`;
 }
 
+const CREDIT_LINE = /OpenStreetMap|^(Weather|Terrain|Map)\b|©/i;
+
 /** The caption: the schedule's own text, else the video tool's (without its credits and a guess's answer), then the credits. */
 export function captionOf(p, made, country) {
   // social.mjs notes a guess's answer for the person posting by hand ("ANSWER (for the story): …"): never posted
   const parts = made.caption.split('\n\n').filter((x) => !/^ANSWER\b/.test(x));
-  const body = p.caption ? p.caption.trim() : parts.slice(0, -1).join('\n\n').trim();
+  while (parts.length && CREDIT_LINE.test(parts.at(-1))) parts.pop();   // the tool's own credits: made again below
+  const body = p.caption ? p.caption.trim() : parts.join('\n\n').trim();
   if (!body) throw new Error(`${p.id}: the caption has no text`);
   const text = `${body}\n\n${creditsOf(p, made, country)}`;
   if (text.length > 2200) throw new Error(`${p.id}: the caption is over Instagram's 2,200 characters`);
