@@ -2672,10 +2672,10 @@
   "baseLon": -71.16539,
   "top": 749,
   "base": 380,
-  "trails": 65,
+  "trails": 59,
   "lifts": 5,
   "zones": false,
-  "bytes": 310687,
+  "bytes": 315338,
   "checked": true,
   "ext": [
    1652,
