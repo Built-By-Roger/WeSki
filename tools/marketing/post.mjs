@@ -19,7 +19,6 @@ import path from 'node:path';
 import process from 'node:process';
 import { addDays, isStory, load, loadIndex, postId, postsOn, check, taskOfCron, toUtc, zoned } from './schedule.mjs';
 
-const MAP_LINE = /OpenStreetMap/;
 const say = (md) => { if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n'); console.log(md); };
 const output = (k, v) => { if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`); console.log(`${k}=${v}`); };
 const opt = (a, name, dflt) => { const i = a.indexOf(name); return i >= 0 ? a[i + 1] : dflt; };
@@ -76,15 +75,53 @@ function videoOf(p, made) {
   return made.findLast((x) => x.kind === kind && x.id === m);          // the newest: social.mjs adds new ones last
 }
 
-/** The caption: the schedule's own text if it has one, always ending with the credits of the made video's caption. */
-export function captionOf(p, made) {
-  const credits = made.caption.split('\n\n').at(-1);
+// ---------- captions: SkiWithMe's voice, and only the credits a source requires, at the end (owner, 2026-12-20)
+
+export const BRAND = 'SkiWithMe by Built By Roger LLC';
+export const MAP_CREDIT = 'Map data © OpenStreetMap contributors';       // ODbL: every video shows the map
+/** Weather sources whose licence asks for a credit, by the forecast server's source ids. US federal data asks none. */
+export const WEATHER_CREDIT = {
+  met: 'MET Norway', frost: 'MET Norway', meteoswiss: 'MeteoSwiss', smn: 'MeteoSwiss', geosphere: 'GeoSphere Austria',
+  tawes: 'GeoSphere Austria', inca: 'GeoSphere Austria', snowgrid: 'GeoSphere Austria', imis: 'WSL Institute SLF',
+  meteofrance: 'Météo-France', swob: 'Environment and Climate Change Canada', amedas: 'Japan Meteorological Agency',
+};
+const NO_CREDIT = ['nws', 'nws-obs', 'snotel', 'ghcn'];
+// social.mjs's names for them, to read a caption made before it wrote the ids (its FORECAST_CREDIT and MEASURED_CREDIT)
+const BY_NAME = [[/US National Weather Service|NWS stations|USDA NRCS SNOTEL|NOAA NCEI/, 'nws'], [/MET Norway/, 'met'], [/MeteoSwiss/, 'meteoswiss'],
+  [/GeoSphere Austria/, 'geosphere'], [/WSL Institute SLF/, 'imis'], [/Météo-France/, 'meteofrance'], [/Environment and Climate Change Canada/, 'swob'], [/Japan Meteorological Agency/, 'amedas']];
+
+/** The weather source ids of a made video: its own list, or read back from its caption's credits. */
+export function weatherSources(made) {
+  if (made.sources) return [made.sources.forecast, made.sources.fill, ...(made.sources.measured || [])].filter(Boolean);
+  const line = (made.caption.match(/Weather: ([^\n]*?)(, adjusted[^\n]*)?(?: · Map|\n|$)/) || [])[1];
+  if (!line) return [];
+  return line.split(' · ').map((name) => {
+    const hit = BY_NAME.find(([re]) => re.test(name));
+    if (!hit) throw new Error(`weather source "${name}" has no credit rule (WEATHER_CREDIT in tools/marketing/post.mjs)`);
+    return hit[1];
+  });
+}
+
+/** The last paragraph: the brand, the map's credit, and the weather's where its licence asks for one. */
+export function creditsOf(p, made, country) {
+  if (country && country !== 'USA') throw new Error(`${p.id}: the terrain credit outside the USA is not set yet (tools/marketing/post.mjs)`);
+  const ids = made.kind === 'weather' || p.type === 'weather' ? weatherSources(made) : [];
+  const unknown = ids.find((x) => !WEATHER_CREDIT[x] && !NO_CREDIT.includes(x));
+  if (unknown) throw new Error(`${p.id}: weather source "${unknown}" has no credit rule (WEATHER_CREDIT in tools/marketing/post.mjs)`);
+  const weather = [...new Set(ids.map((x) => WEATHER_CREDIT[x]).filter(Boolean))];
+  return `${BRAND}\n${MAP_CREDIT}${weather.length ? ` · Weather: ${weather.join(' · ')}` : ''}`;
+}
+
+/** The caption: the schedule's own text, else the video tool's (without its credits and a guess's answer), then the credits. */
+export function captionOf(p, made, country) {
   // social.mjs notes a guess's answer for the person posting by hand ("ANSWER (for the story): …"): never posted
-  const own = made.caption.split('\n\n').filter((x) => !/^ANSWER\b/.test(x)).join('\n\n');
-  const text = p.caption ? `${p.caption.trim()}\n\n${credits}` : own;
-  if (!MAP_LINE.test(text.split('\n\n').at(-1))) throw new Error(`${p.id}: the caption must end with the credits line`);
+  const parts = made.caption.split('\n\n').filter((x) => !/^ANSWER\b/.test(x));
+  const body = p.caption ? p.caption.trim() : parts.slice(0, -1).join('\n\n').trim();
+  if (!body) throw new Error(`${p.id}: the caption has no text`);
+  const text = `${body}\n\n${creditsOf(p, made, country)}`;
   if (text.length > 2200) throw new Error(`${p.id}: the caption is over Instagram's 2,200 characters`);
   if ((text.match(/#\w/g) || []).length > 30) throw new Error(`${p.id}: over Instagram's 30 hashtags`);
+  if ((text.match(/@\w/g) || []).length > 20) throw new Error(`${p.id}: over Instagram's 20 @ tags`);
   return text;
 }
 
@@ -108,11 +145,12 @@ function render(a) {
     if (r.status !== 0) throw new Error('social.mjs failed');
   }
   const made = read(), manifest = [], tz = load().timezone, locations = load().locations || {};
+  const country = Object.fromEntries(loadIndex().map((r) => [r.id, r.region.split(', ').pop()]));
   mkdirSync('posts', { recursive: true });
   for (const p of plan.posts) {
     const v = videoOf(p, made);
     if (!v) throw new Error(`${p.id}: no video was made`);
-    const file = `posts/${p.id}.mp4`, cover = `posts/${p.id}.jpg`, caption = captionOf(p, v);
+    const file = `posts/${p.id}.mp4`, cover = `posts/${p.id}.jpg`, caption = captionOf(p, v, country[p.mountains[0]]);
     copyFileSync(path.join(videos, v.file), file);
     // the cover: the video tool's own cover image if it made one, else a frame 3.5 s in (no name on a guess)
     const own = path.join(videos, v.file.replace(/\.mp4$/, '-cover.jpg'));

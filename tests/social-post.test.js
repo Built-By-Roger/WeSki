@@ -1,6 +1,6 @@
 // The social posting job (tools/marketing/post.mjs, tools/marketing/instagram.mjs, issue #616): no network.
 import { describe, it, expect } from 'vitest';
-import { planOf, captionOf, issueBody, marker, postRecord } from '../tools/marketing/post.mjs';
+import { planOf, captionOf, creditsOf, weatherSources, BRAND, issueBody, marker, postRecord } from '../tools/marketing/post.mjs';
 import { load, loadIndex } from '../tools/marketing/schedule.mjs';
 
 const s = { ...load(), posts: [], start: '2026-12-21' }, index = loadIndex();
@@ -27,19 +27,30 @@ describe('which posts a run is for', () => {
 });
 
 describe('captions', () => {
-  it('uses the made caption, credits last', () => expect(captionOf({ id: 'x' }, made)).toBe(made.caption));
-  it('an own caption keeps the credits line', () => {
-    const c = captionOf({ id: 'x', caption: 'Powder day!  ' }, made);
-    expect(c).toBe(`Powder day!\n\n${made.caption.split('\n\n').at(-1)}`);
+  const end = `${BRAND}\nMap data © OpenStreetMap contributors`;
+  it('the video tool\'s text, then the brand and only the credits required: none for US weather', () => {
+    expect(captionOf({ id: 'x', type: 'weather' }, { ...made, kind: 'weather' }, 'USA')).toBe(`Stowe tomorrow: 20°F.\n#skiing\n\n${end}`);
+  });
+  it('MET Norway and other attribution sources are credited, by id or read from the caption', () => {
+    expect(creditsOf({ id: 'x', type: 'weather' }, { kind: 'weather', sources: { forecast: 'met', measured: ['frost', 'snotel'] } })).toBe(`${end} · Weather: MET Norway`);
+    expect(weatherSources({ caption: 'a\n\nWeather: MET Norway (CC BY 4.0) · NWS stations, adjusted to summit and base heights · Map © OpenStreetMap contributors' })).toEqual(['met', 'nws']);
+    expect(creditsOf({ id: 'x', type: 'weather' }, { kind: 'weather', sources: { forecast: 'meteoswiss' } })).toBe(`${end} · Weather: MeteoSwiss`);
+    expect(() => creditsOf({ id: 'x', type: 'weather' }, { kind: 'weather', sources: { forecast: 'new-source' } })).toThrow(/credit rule/);
+  });
+  it('refuses a mountain outside the USA until its terrain credit is set', () => {
+    expect(() => captionOf({ id: 'x', type: 'flyover' }, { caption: 'a\n\nMap' }, 'France')).toThrow(/terrain/);
+  });
+  it('an own caption gets the same credits', () => {
+    expect(captionOf({ id: 'x', caption: 'Powder day!  ', type: 'weather' }, { ...made, kind: 'weather' })).toBe(`Powder day!\n\n${end}`);
   });
   it('never gives away the answer of a guess', () => {
-    const g = { caption: 'Guess the mountain: is it Stowe or Okemo?\n#skiing\n\nANSWER (for the story): Stowe\n\nMap © OpenStreetMap contributors' };
+    const g = { kind: 'guess', caption: 'Guess the mountain: is it Stowe or Okemo?\n#skiing\n\nANSWER (for the story): Stowe\n\nMap © OpenStreetMap contributors' };
     const c = captionOf({ id: 'x', type: 'guess' }, g);
-    expect(c).not.toMatch(/ANSWER/);
-    expect(c).toBe('Guess the mountain: is it Stowe or Okemo?\n#skiing\n\nMap © OpenStreetMap contributors');
+    expect(c).not.toMatch(/ANSWER|terrain/);
+    expect(c).toBe(`Guess the mountain: is it Stowe or Okemo?\n#skiing\n\n${end}`);
   });
-  it('refuses a caption without the credits, or too long', () => {
-    expect(() => captionOf({ id: 'x' }, { caption: 'no credits' })).toThrow(/credits/);
+  it('refuses an empty or too long caption', () => {
+    expect(() => captionOf({ id: 'x' }, { caption: 'only credits' })).toThrow(/no text/);
     expect(() => captionOf({ id: 'x', caption: 'a'.repeat(2200) }, made)).toThrow(/2,200/);
   });
 });

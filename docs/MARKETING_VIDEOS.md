@@ -187,6 +187,20 @@ Edit `tools/marketing/schedule.json` (a pull request like any change). Each post
   and of the making runs `jobs`; if you change `jobs`, change the crons in the workflow to match (each job has a winter
   and a summer cron, because GitHub runs in UTC).
 
+### Captions and credits
+
+Each caption is the schedule's own `caption` if it has one, else the video tool's text (a guess's answer note taken
+out), then a last paragraph made by `creditsOf` in `tools/marketing/post.mjs` (owner, 2026-12-20):
+
+- `SkiWithMe by Built By Roger LLC`
+- `Map data © OpenStreetMap contributors` on every video (all of them show the map; ODbL asks for it).
+- Weather: nothing for US sources (National Weather Service, NWS stations, SNOTEL, NOAA: public data);
+  `Weather: MET Norway` for MET Norway, and likewise the name of any other source whose licence asks for a credit
+  (MeteoSwiss, GeoSphere Austria, SLF, Météo-France, Environment Canada, JMA). A source with no rule stops the post
+  instead of going out uncredited: add it to `WEATHER_CREDIT`.
+- A mountain outside the USA is refused until its terrain source's credit is added (the schedule has only US ones).
+- Instagram's limits are checked: 2,200 characters, 30 hashtags, 20 @ tags.
+
 ### Trying it out (dry run)
 
 Actions → Social posts → **Run workflow**: pick `weekly` or `evening`, a date, and leave **Dry run** ticked. It makes
@@ -287,7 +301,6 @@ screenshots of its own documentation; no TikTok code until then.
 
 ### Still to build (owner's decisions of 2026-12-20)
 
-- Captions in the SkiWithMe voice, with only the credits each source requires.
 - Location ids for the twelve mountains (need the token).
 
 ## Not built yet
