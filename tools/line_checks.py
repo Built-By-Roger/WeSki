@@ -458,7 +458,9 @@ def ratings(B, A, off):
         if not isinstance(d, (int, float)) or not isinstance(bd[n], (int, float)):
             continue
         t = {"d": d}
-        ent = next((c for c in log.get(n, []) if c.get("to") == t["d"]), None)
+        # a colour-scheme file logs the colour (0 green .. 3 black); the build's level puts green and blue both at 0
+        lvl = (lambda v: [0, 0, 1, 2, 3][v] if isinstance(v, int) and 0 <= v <= 4 else v) if off.get("scheme") == "colour" else (lambda v: v)
+        ent = next((c for c in log.get(n, []) if c.get("to") == t["d"] or lvl(c.get("to")) == t["d"]), None)
         r = {"run": n, "from": bd[n], "to": t["d"], "recorded": bool(ent and ent.get("source") and ent.get("date"))}
         if not r["recorded"]:
             probs.append(f"{n}: rating {bd[n]} -> {t['d']} with no source and date in the official json \"changes\"")
