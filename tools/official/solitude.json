@@ -287,5 +287,16 @@
   "Evergreen Chutes": "2026-11-23: traced (config extra_trails), approximate.",
   "Highway to Heaven": "2026-11-23: traced (config extra_trails), approximate."
  },
- "note": "Resort feed (mtnpowder 65) read again 2026-12-20: every rating unchanged. Grumble, Inspiration, Rumble, Stumble and Sundancer are missing from that day's feed (early season) but are drawn on the resort's 2026 trail map (skimap.org 46359), so they stay. The four runs near Brighton's base that OpenStreetMap now puts inside Brighton's outline (Exhibition, Easy Out, Evergreen, part of Main Street) are Brighton's runs (on Brighton's own list) and are no longer drawn on Solitude's map."
+ "note": "Resort feed (mtnpowder 65) read again 2026-12-20: every rating unchanged. Grumble, Inspiration, Rumble, Stumble and Sundancer are missing from that day's feed (early season) but are drawn on the resort's 2026 trail map (skimap.org 46359), so they stay. The four runs near Brighton's base that OpenStreetMap now puts inside Brighton's outline (Exhibition, Easy Out, Evergreen, part of Main Street) are Brighton's runs (on Brighton's own list) and are no longer drawn on Solitude's map.",
+ "hide": {
+  "Cathedral Cirque (permanent closure)": {
+   "reason": "The upper Cathedral Cirque lies inside the 'permanent area closure' the resort draws on its trail map, between the Summit Express and the Buckeye Junior and Black Forest trees. The OpenStreetMap line runs through it; it is cut from where Buckeye Junior leaves it to where Black Forest and Middle Slope start (safe side, edge not readable to a few metres).",
+   "sources": [
+    "Solitude 2025-26 / 2026-27 trail map, skimap.org 46359 (https://files.skimap.org/zyx2a7gag9d35tyfv33zfgtk1q9f.pdf), read 2026-12-20: orange 'Permanent area closure' over the upper cirque",
+    "USGS NAIP aerial photos, checked 2026-12-20: the cut stretch runs beside the rock bands and cliffs of the closed cirque"
+   ],
+   "kind": "closed",
+   "date": "2026-12-20"
+  }
+ }
 }
