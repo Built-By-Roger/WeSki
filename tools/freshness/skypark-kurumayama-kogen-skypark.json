@@ -1,0 +1,34 @@
+{
+ "id": "skypark-kurumayama-kogen-skypark",
+ "name": "Kurumayama Kogen SKYPARK",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "skypark-kurumayama-kogen-skypark trail map (skimap.org), symbols read by hand; Japanese scheme",
+  "url": null,
+  "skimap_area": "1627",
+  "skimap_map": null,
+  "read_on": "2026-12-15"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "skypark-kurumayama-kogen-skypark trail map (skimap.org), symbols read by hand; Japanese scheme",
+  "fetched": "2026-12-15"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "GSI Japan 5 m DEM (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

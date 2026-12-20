@@ -1,0 +1,31 @@
+{
+ "id": "naspa-garden-nasupa-suki-gaden",
+ "name": "NASPA Ski Garden",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": null,
+  "url": null,
+  "skimap_area": "1524",
+  "skimap_map": null,
+  "read_on": null
+ },
+ "feed": [],
+ "ratings": null,
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "GSI Japan 5 m DEM (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

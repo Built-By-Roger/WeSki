@@ -1,0 +1,34 @@
+{
+ "id": "roundtop-mountain",
+ "name": "Roundtop Mountain",
+ "trail_map": {
+  "season": null,
+  "year": 2024,
+  "source": "Roundtop Mountain Resort 60th anniversary trail map, skimap.org map 30641 (2024), read by hand (the key has one diamond level; paired diamonds on Upper Gunbarrel and Upper Ramrod taken as most difficult)",
+  "url": null,
+  "skimap_area": "242",
+  "skimap_map": "30641",
+  "read_on": "2026-11-24"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Roundtop Mountain Resort 60th anniversary trail map, skimap.org map 30641 (2024), read by hand (the key has one diamond level; paired diamonds on Upper Gunbarrel and Upper Ramrod taken as most difficult)",
+  "fetched": "2026-11-24"
+ },
+ "osm": {
+  "built": "2026-11-24"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

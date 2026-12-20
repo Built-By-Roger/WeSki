@@ -40,8 +40,8 @@ def find(region, name):
     return hits
 
 
-def maps(area):
-    html = page(f"/skiareas/view/{area}")
+def parse_maps(html):
+    """[(year, map id, caption)] of a ski area page, newest year first as the page lists them."""
     parts = re.split(r'id="maps-year-(\d{4})"', html)
     out = []
     for k in range(1, len(parts), 2):
@@ -49,8 +49,14 @@ def maps(area):
         seg = parts[k + 1]
         for m in dict.fromkeys(re.findall(r"skimaps/view/(\d+)", seg)):
             at = seg.index(f"skimaps/view/{m}")
-            words = " ".join(re.sub(r"<[^>]+>", " ", seg[at + len(m) + 15:at + 4000]).split())
+            start = seg.find(">", at) + 1 or at
+            words = " ".join(re.sub(r"<[^>]+>|<[^>]*$", " ", seg[start:at + 4000]).split())
             out.append((year, m, words.split("Published in")[0].strip()[:80]))
+    return out
+
+
+def maps(area):
+    out = parse_maps(page(f"/skiareas/view/{area}"))
     years = sorted({y for y, _, _ in out}, reverse=True)[:2]  # the newest map is often a summer or bike map
     for y, m, cap in out:
         if y in years:

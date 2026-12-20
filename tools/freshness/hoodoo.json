@@ -1,0 +1,34 @@
+{
+ "id": "hoodoo",
+ "name": "Hoodoo",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "Hoodoo trail map (skimap.org map 32787, the resort's own map)",
+  "url": null,
+  "skimap_area": "268",
+  "skimap_map": "32787",
+  "read_on": "2026-12-14"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Hoodoo trail map (skimap.org map 32787, the resort's own map)",
+  "fetched": "2026-12-14"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (10 m national model 100%, 1 m lidar 0%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -1,0 +1,34 @@
+{
+ "id": "magic-mountain",
+ "name": "Magic Mountain",
+ "trail_map": {
+  "season": null,
+  "year": 2026,
+  "source": "Magic Mountain 2026 trail map (skimap.org map 44134), read by hand",
+  "url": null,
+  "skimap_area": "201",
+  "skimap_map": "44134",
+  "read_on": "2026-11-18"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Magic Mountain 2026 trail map (skimap.org map 44134), read by hand",
+  "fetched": "2026-11-18"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "USGS 3DEP 1 m LiDAR DEM, Vermont Statewide 2023 (public domain)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

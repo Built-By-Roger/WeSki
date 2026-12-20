@@ -1,0 +1,40 @@
+{
+ "id": "brighton",
+ "name": "Brighton",
+ "trail_map": {
+  "season": null,
+  "year": 2025,
+  "source": "Brighton winter trail map (skimap.org map 36378, 2025), read by hand at 200 dpi with close crops",
+  "url": null,
+  "skimap_area": "222",
+  "skimap_map": "36378",
+  "read_on": "2026-11-23"
+ },
+ "feed": [
+  {
+   "kind": "mtnpowder",
+   "id": "66",
+   "read_on": null
+  }
+ ],
+ "ratings": {
+  "source": "Brighton winter trail map (skimap.org map 36378, 2025), read by hand at 200 dpi with close crops",
+  "fetched": "2026-11-23"
+ },
+ "osm": {
+  "built": "2026-11-24"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

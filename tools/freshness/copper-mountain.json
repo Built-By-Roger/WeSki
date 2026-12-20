@@ -1,0 +1,34 @@
+{
+ "id": "copper-mountain",
+ "name": "Copper Mountain",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "Copper Mountain trail map 2026-27 with Copper Bowl / Tucker and Spaulding Bowl insets (cms.coppercolorado.com), read by hand",
+  "url": null,
+  "skimap_area": "509",
+  "skimap_map": null,
+  "read_on": "2026-11-18"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Copper Mountain trail map 2026-27 with Copper Bowl / Tucker and Spaulding Bowl insets (cms.coppercolorado.com), read by hand",
+  "fetched": "2026-11-18"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "USGS 3DEP 1 m LiDAR DEM (public domain)"
+ },
+ "aerial": {
+  "date": "2026-12-15",
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": "2026-12-15",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

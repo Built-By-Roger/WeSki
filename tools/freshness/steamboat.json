@@ -1,0 +1,40 @@
+{
+ "id": "steamboat",
+ "name": "Steamboat",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": null,
+  "url": null,
+  "skimap_area": "500",
+  "skimap_map": null,
+  "read_on": null
+ },
+ "feed": [
+  {
+   "kind": "mtnpowder",
+   "id": "6",
+   "read_on": "2026-11-17"
+  }
+ ],
+ "ratings": {
+  "source": "Steamboat trail report (resort feed, mtnpowder.com resortId 6)",
+  "fetched": "2026-11-17"
+ },
+ "osm": {
+  "built": "2026-12-15"
+ },
+ "terrain": {
+  "source": "USGS 3DEP 1 m LiDAR DEM (public domain)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": "2026-12-15",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}
