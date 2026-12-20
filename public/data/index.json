@@ -24051,11 +24051,11 @@
   "baseLon": -111.85841,
   "top": 2877,
   "base": 1951,
-  "trails": 138,
+  "trails": 137,
   "lifts": 13,
   "zones": false,
-  "bytes": 1149077,
-  "checked": true,
+  "bytes": 1134013,
+  "checked": false,
   "ext": [
    4564,
    5250

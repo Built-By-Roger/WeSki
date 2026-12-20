@@ -7,6 +7,7 @@
   "60 Alp Trida-Samnaun Laret": "looked at 2026-11-24: ends at Samnaun Laret, a hamlet with no lift; skiers ride the free ski bus back to Samnaun Dorf and the Ravaisch lifts (config dead_end_notes)",
   "61": "looked at 2026-11-24: ends at Samnaun Laret, a hamlet with no lift; skiers ride the free ski bus back to Samnaun Dorf and the Ravaisch lifts (config dead_end_notes)",
   "(unnamed run 300)": "looked at 2026-11-24: ends at Samnaun Laret, a hamlet with no lift; skiers ride the free ski bus back to Samnaun Dorf and the Ravaisch lifts (config dead_end_notes); renumbered from 301 on 2026-12-20 (the same OpenStreetMap way 1582514772)",
+  "(unnamed run 301)": "looked at 2026-11-24: the same way's number on the live map; kept until the new map is live (2026-12-20)",
   "Skiweg Compatsch": "looked at 2026-11-24: ends at Samnaun Laret, a hamlet with no lift; skiers ride the free ski bus back to Samnaun Dorf and the Ravaisch lifts (config dead_end_notes)"
  },
  "outside_core": {},
