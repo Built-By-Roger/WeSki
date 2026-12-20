@@ -87,7 +87,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const req = event.request, url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
+  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/get/')) return;
   // The website and legal pages are pages of their own, straight from the server (answering them from here broke
   // when the server redirects /legal/terms.html to /legal/terms).
   if (req.mode === 'navigate' && /^\/(legal\/|about|studio)/.test(url.pathname)) return;

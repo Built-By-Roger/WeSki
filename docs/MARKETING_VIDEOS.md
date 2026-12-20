@@ -23,6 +23,35 @@ take as they are.
   free on" and the stores' official badges. No web address. Guess posts and reveals add a small "Link in bio".
 - **No source lines on screen**, in any video: the scenes show only the numbers.
 - **Credits go at the end of every caption** in `captions.txt` (see below).
+
+## Standing rules (owner, 2026-12-20)
+
+- **One example of each kind first:** before a new series, one example of each kind (flyover, weather, guess with its
+  story, each feature) goes to the owner labelled "EXAMPLE – <kind>", and their corrections are added here before the
+  rest is made.
+- **Captions** are in the brand's voice (SkiWithMe, by Built By Roger LLC), short and friendly, with a question or a
+  call to comment where it fits, then the hashtags, then the credits last.
+- **Credits only where a licence asks:** "Map data © OpenStreetMap contributors" on every video (they all show the
+  map); outside the US the terrain's credit (for example "Terrain: IGN RGE ALTI (Licence Ouverte)"); the weather only for
+  services whose licence asks for it ("Weather: MET Norway", MeteoSwiss, GeoSphere Austria, Météo-France, Environment
+  and Climate Change Canada, WSL SLF, Japan Meteorological Agency). Nothing for the US National Weather Service,
+  SNOTEL, NOAA or USGS (public domain). No other credit lines.
+- **A guess never gives the answer away:** not in its caption, its cover, or its small print (with a mountain outside
+  the US, the end card credits the terrain of both options). The answer is only in the story reveal.
+- **Pass features say so:** an ad never suggests the free app does something it does not. The 7-day forecast, offline
+  downloads and directions are pass features: their captions (and the screen, where a line fits) say "with a SkiWithMe
+  Pass". Directions to a group's meeting point or to a friend are free for every member while the group's creator has
+  a pass. Creating a group needs a pass; joining a friend's group is free.
+- **Only what is released:** a feature merged but not yet in a published release (such as "Invite your crew", #607) is
+  left out until a release includes it. Render from a checkout of the live release's tag when `main` is ahead of it
+  (`SHOTS_ORIGIN` points the tools at that checkout's server).
+- **Every video has a cover**, `<video>-cover.jpg` next to it (`flyover-jay-peak.mp4` → `flyover-jay-peak-cover.jpg`),
+  1080 x 1920, every word inside the middle 1080 x 1440 so the profile grid's 3:4 crop keeps it whole. The frame is
+  picked by a fixed rule: the middle of the flight, where the camera's arc is level and the mountain centred (feature
+  videos: the frame named in their entry, the feature's own screen). A flyover cover shows the name and the Runs / Lifts
+  / Vertical card; a weather cover "Tomorrow at" (or "Today at"), the name, the day and one headline number (snow on the
+  way if 1 in or more, else new snow of the last 3 days if 1 in or more, else the day's ski score); a guess cover
+  "Guess the mountain" and "A or B", no name or place; a feature cover its hook line. Story reveals have none.
 - **Music:** the owner's Flyover track (`design/promo/music/flyover-80s.m4a` on the `claude/promo-videos` branch; not
   copied anywhere else in git), given with `--music`. Flyovers play it at -4 dB and fade it out over the last 1.4 s.
 - **Weather videos are made on the day they are posted:** the forecast dates, so the date is in the file name.
@@ -34,7 +63,11 @@ After a flyover it is solid navy with a mountain range along the bottom, after a
 words fade out and the card fades in softly over 1 s over the blurred picture. `feature.mjs` still has the older 3 s card. Its small print names the trademarks and says SkiWithMe is
 not affiliated with the resorts shown.
 
-`captions.txt` in the same folder has a caption to paste with each video, and the answer of each guess.
+`captions.txt` in the same folder has a caption to paste with each video. `captions.json` has the same for the
+posting tool, one entry per video: `{file, kind, id, caption, cover, sources}`, where `sources` holds the weather's raw
+source ids (`{"forecast": "nws", "fill": null, "measured": ["snotel"]}`; empty for the other kinds). Forecast ids:
+`nws`, `met`, `meteoswiss`, `geosphere`; measured ids: `nws-obs`, `snotel`, `ghcn`, `swob`, `amedas`, `tawes`, `inca`,
+`snowgrid`, `smn`, `imis`, `meteofrance`, `frost`.
 
 **What the weather panels show.** They come from the app's own weather (`/api/weather`, `/api/history/<id>` and
 `/api/resort-status/<id>` of the live site), fetched when the video is made. The day shown is today at the mountain, or
@@ -44,10 +77,9 @@ summit and the base heights; wind is the day's strongest at the summit. New snow
 the app's own engine (`loadForecast` and `bandOf` in `src/forecast/data.js`), so they match the Forecast tab. The app
 itself shows more than today's and tomorrow's score only with a pass, hence the line under panel 2.
 
-**Credits in the post's text, not on screen.** Each caption in `captions.txt` ends with them, as `public/legal/credits.html` and the licences ask: the weather sources of that mountain by name
-(for example "US National Weather Service · MET Norway (CC BY 4.0) · USDA NRCS SNOTEL · NWS stations, adjusted to summit
-and base heights"), and "Map © OpenStreetMap contributors · terrain USGS 3DEP". A mountain outside the USA gets its own
-sources' credits (MeteoSwiss, GeoSphere Austria and so on); check one frame of a new country by eye.
+**Credits in the post's text, not on screen.** Each caption ends with the lines the licences ask for (rules above;
+`captionCredits` in `social.mjs`). The end card's small print keeps "Map data © OpenStreetMap contributors", and outside
+the US the terrain's credit (`screenCredit`). Check one frame of a new country by eye.
 
 **Nothing gives the guess away:** the app's whole screen is hidden (top bar with the name, buttons, tabs, the label layer
 with run, lift and lodge names); only the 3D picture is left. The region is not shown either.

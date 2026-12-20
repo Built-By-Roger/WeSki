@@ -118,6 +118,8 @@ document for that subject, and dated notes in the log. Where a note and the code
   pass ends.
 - **Directions in a group:** to a meeting point or a friend, free for every member while the group's creator has a pass.
 - **Skier data:** map help and lift waits are opt-in, never pre-ticked (`docs/PRIVACY_DATA.md`).
+- **A child under 13** joins only a parent's family group, and the server sends the child's location to that parent only
+  (consent by "email plus" depends on it; `docs/FAMILY_SHARING_PLAN.md`).
 - **New mountains:** picked with the owner's score every time (`docs/ADDING_MOUNTAINS.md`). How many are built: the
   length of `public/data/index.json`; how many are rating-checked: the entries there with `checked`.
 - **Map Studio edits are the owner's decisions:** merge or close an open `studio/<id>` pull request before rebuilding
@@ -144,6 +146,7 @@ document for that subject, and dated notes in the log. Where a note and the code
 | How the 3D map looks (trees, buildings, lifts), and its speed | `docs/VISUALS_PLAN.md`, `docs/PERFORMANCE_PLAN.md` |
 | The pass, sign-in, accounts, checkout, terms screen | `docs/PAID_TIER.md`, `docs/PAYMENTS_SETUP.md` |
 | What is stored about skiers, privacy labels | `docs/PRIVACY_DATA.md`, `docs/DATA_PROTECTION_ASSESSMENT.md` |
+| A child under 13 in a parent's group (family groups), its store forms | `docs/FAMILY_SHARING_PLAN.md`, `docs/FAMILY_STORE_STEPS.md` |
 | App Store and Google Play | `docs/STORE_RELEASE.md`, `docs/APP_STORE_COMPLIANCE.md`, `docs/APP_STORE_EULA.txt` |
 | Social videos for TikTok and Instagram (weather flyovers, guess the mountain) | `docs/MARKETING_VIDEOS.md` |
 | Forecast tab | `docs/FORECAST.md` first; it links the other `docs/FORECAST_*.md` pages |
@@ -151,5 +154,6 @@ document for that subject, and dated notes in the log. Where a note and the code
 | Radar (rerun `tools/radar_coverage.py` after adding US mountains) | `docs/RADAR.md` |
 | Security headers | `docs/SECURITY_HEADERS.md` |
 | Cloudflare usage alerts | `docs/USAGE_ALERTS.md` |
+| Marketing source links (`/get/<source>`) and their counts | `docs/MARKETING_LINKS.md` |
 | Name, trademark, logo | `docs/NAME_AND_LOGO.md` |
 | Why something was done, older results, earlier plans | `docs/PROJECT_LOG.md` |

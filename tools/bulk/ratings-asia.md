@@ -1,5 +1,12 @@
 # Ratings shard Asia (2026-12-15)
 
+**Live check, 2026-12-19.** 12 of 60 maps in Asia have a published ratings source matching the
+resort file in `tools/official`. The other 48 remain unchecked. Earlier upload notes below are historical.
+
+- Held, fanpark-bobrovy-log. The resort calls 9a [green in its opening notice](https://bobrovylog.ru/news/pervenstvo-i-chempionat-sfo-po-gornolyzhnomu-sportu?PAGEN_1=45)
+  and [blue in its answers to visitors](https://bobrovylog.ru/qna/?PAGEN_1=25). The [current overview](https://bobrovylog.ru/about/)
+  gives totals only. Verify the numbered runs against a current winter map before applying a list.
+
 Maps are the resorts' own trail maps (via skimap.org). Apply with `tools/bulk/apply_official.py`; the maps on disk are not
 pushed (the controller uploads). Tests (`tests/resorts`, `connections`, `cards`) pass with every applied map.
 

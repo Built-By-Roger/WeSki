@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { CSS, endCard, endAnim, encode, FPS, W, H, SCALE } from './social.mjs';
+import { CSS, endCard, endAnim, encode, captionCredits, FPS, W, H, SCALE } from './social.mjs';
 import { crewInit } from './crew.mjs';
 import { Geo } from '../../src/geo.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -89,7 +89,8 @@ const FEATURES = {
   friend: {
     id: 'killington', length: 10.0, hookTo: 1.5, db: -4,
     hook: 'Get me to<br><b>my friend</b>',
-    caption: 'Get me to my friend. Tap anyone in your group on the 3D map and SkiWithMe shows the lifts and runs to get to them, wherever they are on the mountain. Link in bio.\n#skiing #snowboarding #skitok #killington #skitrip',
+    caption: 'Where did they go? 📍 Tap a friend on the 3D map and SkiWithMe shows every lift and run between you and them. Directions to a friend are free for everyone in the group while the group\'s creator has a SkiWithMe Pass. Who would you go find first? 👇 Link in bio.\n#skiing #snowboarding #skitok #killington #skitrip',
+    cover: 8.0,
     crew: { code: 'K7M2QP', me: [990, 1860], friends: [
       { ...JAKE, legs: [{ lift: 'K-1 Express Gondola' }], at: 200 },
       { ...EMMA, legs: [{ run: 'Bear Cub' }], speed: 7, at: 240 },
@@ -97,7 +98,7 @@ const FEATURES = {
     ] },
     caps: [
       { from: 1.8, to: 4.4, h: 'Tap a <b>friend</b>', p: 'Wherever they are on the mountain' },
-      { from: 4.8, to: 9.6, h: 'The way <b>to them</b>', p: 'Every lift and run, from you to them', low: true },
+      { from: 4.8, to: 9.6, h: 'The way <b>to them</b>', p: 'Every lift and run, from you to them', small: 'Free for the group with the creator\'s SkiWithMe Pass', low: true },
     ],
     steps: [
       { at: 2.4, tap: tapFriend('Emma') },
@@ -109,7 +110,8 @@ const FEATURES = {
   meet: {
     id: 'killington', length: 16.2, hookTo: 1.5,
     hook: 'Meet up<br><b>here</b>',
-    caption: 'Meet up here. Drop a meeting point on the 3D map and your whole group sees it, with directions to get there. Link in bio.\n#skiing #snowboarding #skitok #killington #skitrip',
+    caption: 'Meet up here 📍 Drop a meeting point on the 3D map and your whole group sees it. Meeting points are free; directions to them are free for everyone in the group while the group\'s creator has a SkiWithMe Pass. Where does your crew always meet up? 👇 Link in bio.\n#skiing #snowboarding #skitok #killington #skitrip',
+    cover: 7.5,
     crew: { code: 'K7M2QP', me: [990, 1860], friends: [
       { ...JAKE, legs: [{ run: 'Superstar', until: MEET }], speed: 10, at: 81 },
       { ...EMMA, legs: [{ run: 'Highlander' }, { to: MEET }], speed: 8, at: 64 },
@@ -130,7 +132,8 @@ const FEATURES = {
   crew: {
     id: 'killington', length: 13.6, hookTo: 1.5,
     hook: 'Lost your<br><b>crew?</b>',
-    caption: 'Lost your crew? Make a group in SkiWithMe and everyone shows up live on the 3D map: who is on a lift, who is skiing, and which run they are on. Link in bio.\n#skiing #snowboarding #skitok #killington #skitrip',
+    caption: 'Lost your crew? 👀 In a SkiWithMe group everyone shows up live on the 3D map: who\'s on a lift, who\'s skiing, and which run they\'re on. Joining a friend\'s group is free; creating one comes with a SkiWithMe Pass. Tag the friend who always disappears 👇 Link in bio.\n#skiing #snowboarding #skitok #killington #skitrip',
+    cover: 11.0,
     // me: where the viewer's own phone is (local metres); share: their sharing is on
     crew: { code: 'K7M2QP', me: [990, 1860], friends: [
       { ...JAKE, legs: [{ lift: 'Superstar Express Six' }, { run: 'Superstar' }], at: 95 },
@@ -151,7 +154,8 @@ const FEATURES = {
   forecast: {
     id: 'killington', list: ['killington', 'stowe', 'sugarbush', 'sunday-river'], length: 9.5,
     hook: 'Where should we<br>ski <b>this weekend?</b>',
-    caption: 'Where should we ski this weekend? SkiWithMe scores every mountain for every day, so the top pick comes first. Full 7-day forecast with a SkiWithMe Pass, link in bio.\n#skiing #snowboarding #skiforecast #vermont #newengland',
+    caption: 'Where should we ski this weekend? 🤔 SkiWithMe scores every mountain for every day, so the best pick comes first. Today\'s and tomorrow\'s score are free; the full 7-day forecast for every mountain comes with a SkiWithMe Pass. Where are you skiing this weekend? 👇 Link in bio.\n#skiing #snowboarding #skiforecast #vermont #newengland',
+    cover: 6.2,
     weather: true,
     caps: [{ from: 2.2, to: 6.6, h: 'Every mountain, <b>scored</b>', p: 'Sort by any day: the top pick comes first', small: 'Full 7-day forecast with a SkiWithMe Pass' }],
     steps: [
@@ -165,7 +169,8 @@ const FEATURES = {
   offline: {
     id: 'killington', list: ['killington', 'stowe'], length: 12.4,
     hook: 'No signal<br><b>on the mountain?</b>',
-    caption: 'No signal on the mountain? The mountain you open stays on your phone that day: the 3D map, which run you are on, saved forecasts and the emergency numbers all work offline. Free, link in bio.\n#skiing #snowboarding #skitok #killington',
+    caption: 'No signal on the mountain? 📵 The mountain you open stays on your phone that day: the 3D map, which run you\'re on and the emergency numbers keep working without signal. Downloading whole mountains ahead of time and the forecast come with a SkiWithMe Pass. Where do you always lose signal? 👇 Link in bio.\n#skiing #snowboarding #skitok #killington',
+    cover: 9.5,
     zoom: { run: 'Superstar', frac: 0.3, from: 5.6, to: 7.4, dist: 2900, pitch: 46, turn: 14, drift: 4, shift: 0.1 },
     callout: true,
     caps: [
@@ -184,7 +189,8 @@ const FEATURES = {
   runs: {
     id: 'killington', length: 11.5,
     hook: 'Which run<br><b>am I on?</b>',
-    caption: 'Which run am I on? Tap any run on the 3D map: SkiWithMe shows its name and difficulty, from the resort\'s own trail map. Free, link in bio.\n#skiing #snowboarding #killington #skitok',
+    caption: 'Which run am I on? 🗺️ Tap any run on the 3D map and SkiWithMe shows its name and difficulty, from the resort\'s own trail map. Free in the app. What\'s the run you always mix up? 👇 Link in bio.\n#skiing #snowboarding #killington #skitok',
+    cover: 7.5,
     // the camera comes down close over Superstar's area, then drifts slowly
     zoom: { run: 'Superstar', frac: 0.3, from: 1.4, to: 4.0, dist: 2900, pitch: 46, turn: 14, drift: 5, shift: 0.1 },
     callout: true,
@@ -198,8 +204,6 @@ const FEATURES = {
 };
 
 // the sources' credits go in the post's text, not on screen (docs/MARKETING_VIDEOS.md)
-const MAP_CREDIT = 'Map © OpenStreetMap contributors · terrain USGS 3DEP';
-const WX_CREDIT = 'Weather: US National Weather Service · MET Norway (CC BY 4.0) · NWS stations';
 
 const opt = { out: 'marketing-videos', music: null, stills: false, which: [] };
 for (let i = 2; i < process.argv.length; i++) {
@@ -211,6 +215,8 @@ if (!opt.which.length) { console.log(`usage: node tools/marketing/features.mjs $
 
 // the app stays on screen: social.mjs's rules that hide it are left out
 const MYCSS = CSS.replace(/^\s*body > :not\(#app\).*$/m, '').replace(/^\s*#map \.map-overlay.*$/m, '') + `
+  #mk.cover .fcap, #mk.cover .callout, #mk.cover .ring { visibility: hidden !important; }
+  #mk.cover .hook { opacity: 1 !important; transform: none !important; }
   #mk .fcap { position: absolute; left: 22px; right: 22px; top: 78px; text-align: center; padding: 13px 16px 14px; border-radius: 22px;
     background: linear-gradient(160deg, #0d2e52f2, #061a33f5); border: 1px solid #ffffff26; box-shadow: 0 14px 40px #000a; }
   #mk .fcap.low { top: auto; bottom: 96px; }
@@ -333,6 +339,7 @@ async function record(browser, name, F) {
   const appF = fr(F.length), total = appF + fr(END), taps = [];
   const caps = F.caps.map((c) => ({ from: fr(c.from), to: fr(c.to) }));
   const steps = F.steps.map((s) => ({ ...s, f: fr(s.at) }));
+  const coverF = Math.min(appF - SOFT - 1, fr(F.cover ?? (F.steps.at(-1).at + 1.5)));
   const dir = path.resolve(opt.out, '.frames', `feature-${name}`);
   rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
   const pick = opt.stills ? [...new Set([fr(0.8), ...steps.map((s) => s.f + 20), ...caps.map((c) => c.from + 25), appF - SOFT - 2, appF - 12, total - 1])].sort((a, b) => a - b) : null;
@@ -398,6 +405,13 @@ async function record(browser, name, F) {
     // a phone standing still still gets a fix every few seconds; the browser sends one only when the position changes
     if (geo && f % 45 === 0) { const j = (f / 45) % 2 ? 2e-6 : -2e-6; await context.setGeolocation({ ...geo.geolocation, latitude: geo.geolocation.latitude + j }); }
     await page.clock.runFor(1000 / FPS);
+    // the cover (docs/MARKETING_VIDEOS.md): the hook over the feature's own screen, at the entry's `cover` second
+    // (default: 1.5 s after the last tap); the hook sits inside the middle 1080 x 1440
+    if (!opt.stills && f === coverF) {
+      await page.evaluate(() => document.getElementById('mk').classList.add('cover'));
+      await page.screenshot({ path: path.resolve(opt.out, `feature-${name}-cover.jpg`), type: 'jpeg', quality: 92 });
+      await page.evaluate(() => document.getElementById('mk').classList.remove('cover'));
+    }
     if (pick && !pick.includes(f)) continue;
     await page.screenshot({ path: path.join(dir, `${String(f).padStart(4, '0')}.${opt.stills ? 'png' : 'jpg'}`), type: opt.stills ? 'png' : 'jpeg', ...(opt.stills ? {} : { quality: 95 }) });
   }
@@ -412,8 +426,17 @@ const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM 
 for (const name of opt.which) await record(browser, name, FEATURES[name]);
 await browser.close();
 if (!opt.stills) {
+  // the credits last, only those a licence asks for (docs/MARKETING_VIDEOS.md); the mountains are in the US, whose
+  // weather and terrain need none
+  const text = (n) => `${FEATURES[n].caption}\n\n${captionCredits([index.find((r) => r.id === FEATURES[n].id)])}`;
   const file = path.resolve(opt.out, 'captions.txt'), old = existsSync(file) ? readFileSync(file, 'utf8') : '';
-  const add = opt.which.map((n) => `== feature-${n}.mp4\n${FEATURES[n].caption}\n\n${FEATURES[n].weather ? `${WX_CREDIT} · ` : ''}${MAP_CREDIT}\n`).join('\n');
-  writeFileSync(file, (old ? old + '\n' : '') + add);
-  console.log('captions:', file);
+  writeFileSync(file, (old ? old + '\n' : '') + opt.which.map((n) => `== feature-${n}.mp4\n${text(n)}\n`).join('\n'));
+  const jf = path.resolve(opt.out, 'captions.json'), list = existsSync(jf) ? JSON.parse(readFileSync(jf, 'utf8')) : [];
+  for (const n of opt.which) {
+    const e = { file: `feature-${n}.mp4`, kind: 'feature', id: FEATURES[n].id, caption: text(n), cover: `feature-${n}-cover.jpg`, sources: { forecast: null, fill: null, measured: [] } };
+    const at = list.findIndex((x) => x.file === e.file);
+    if (at >= 0) list[at] = e; else list.push(e);
+  }
+  writeFileSync(jf, JSON.stringify(list, null, 2) + '\n');
+  console.log('captions:', file, jf);
 }

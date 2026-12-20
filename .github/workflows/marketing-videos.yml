@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       weather:
-        description: 'Mountains for weather videos, comma separated (empty: the list in tools/marketing/daily.json)'
+        description: 'Mountains for weather videos, comma separated (empty: daily.json unless guess is set)'
         required: false
         default: ''
       guess:
@@ -32,38 +32,73 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - name: Browser and video tools
-        run: |
-          npx playwright install --with-deps chromium
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg >/dev/null
+      # Validate ids and pull maps from R2 BEFORE npm ci so no third-party install script runs before the R2 token step
+      # (same order as checks.yml; maps_r2.mjs uses only Node built-ins).
       - name: Which mountains
         id: list
         env:
           WEATHER: ${{ inputs.weather }}
           GUESS: ${{ inputs.guess }}
         run: |
-          weather="${WEATHER:-$(node -p "require('./tools/marketing/daily.json').weather.join(',')")}"
-          for x in "$weather" "$GUESS"; do
-            if ! [[ "$x" =~ ^[a-z0-9:,-]*$ ]]; then echo "mountain ids are lowercase letters, digits, - : and ,"; exit 1; fi
-          done
-          ids="$(echo "$weather,$GUESS" | tr ',:' '\n\n' | grep -v '^$' | sort -u | tr '\n' ' ')"
-          echo "weather=$weather" >> "$GITHUB_OUTPUT"
-          echo "guess=$GUESS" >> "$GITHUB_OUTPUT"
-          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          node - <<'EOF'
+          const fs = require('node:fs');
+          const index = new Set(JSON.parse(fs.readFileSync('public/data/index.json', 'utf8')).map((r) => r.id));
+          const r2 = new Set(JSON.parse(fs.readFileSync('public/data/r2.json', 'utf8')).ids);
+          const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
+          let weather = (process.env.WEATHER || '').trim();
+          const guess = (process.env.GUESS || '').trim();
+          if (!weather && !guess) weather = JSON.parse(fs.readFileSync('tools/marketing/daily.json', 'utf8')).weather.join(',');
+          const weatherIds = weather ? weather.split(',').filter(Boolean) : [];
+          const guessPairs = guess ? guess.split(',').filter(Boolean) : [];
+          const needed = new Set();
+          for (const id of weatherIds) {
+            if (!ID_RE.test(id) || !index.has(id)) { console.error(`invalid weather mountain id: ${id}`); process.exit(1); }
+            needed.add(id);
+          }
+          for (const pair of guessPairs) {
+            const parts = pair.split(':');
+            if (parts.length > 2 || !parts.every((p) => ID_RE.test(p) && index.has(p))) { console.error(`invalid guess pair: ${pair}`); process.exit(1); }
+            if (parts.length === 2 && parts[0] === parts[1]) { console.error(`guess pair must use two different mountains: ${pair}`); process.exit(1); }
+            needed.add(parts[0]); // only the filmed mountain needs its map pulled; "other" is only a label from index.json
+          }
+          const pull = [...needed].filter((id) => r2.has(id)).sort();
+          const out = process.env.GITHUB_OUTPUT;
+          fs.appendFileSync(out, `weather=${weatherIds.join(',')}\n`);
+          fs.appendFileSync(out, `guess=${guessPairs.join(',')}\n`);
+          fs.appendFileSync(out, `ids=${pull.join(' ')}\n`);
+          EOF
       - name: Download the maps from R2
+        if: steps.list.outputs.ids != ''
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_R2_READ_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           IDS: ${{ steps.list.outputs.ids }}
         run: |
+          read -r -a id_list <<< "$IDS"
           for try in 1 2 3 4 5; do
-            node tools/maps_r2.mjs pull $IDS && exit 0
-            echo "pull failed, retrying (try $((try + 1)) after a wait)"
-            sleep 90
+            node tools/maps_r2.mjs pull "${id_list[@]}" && exit 0
+            if [ "$try" -lt 5 ]; then
+              echo "pull failed, retrying (try $((try + 1)) after a wait)"
+              sleep 90
+            fi
           done
           exit 1
+      - run: npm ci
+      - name: Remember the downloaded browser
+        id: browser-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Browser and video tools
+        run: |
+          if [ "${{ steps.browser-cache.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg >/dev/null
       - name: Start the app
         run: |
           nohup npx vite --port 5311 --strictPort > "$RUNNER_TEMP/vite.log" 2>&1 &

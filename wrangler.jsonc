@@ -28,6 +28,7 @@
   // APPLE_ALLOW_SANDBOX "on" gives App Store test purchases (TestFlight, App Review) their full length; "off" (normal)
   // gives them one hour, so a free test purchase is never a real pass (#225, "Apple in-app purchases" in docs/PAID_TIER.md).
   "vars": {
+    "APPLE_PROVIDER_TOKEN": "",
     "APPLE_ALLOW_SANDBOX": "off",
     "PAYWALL": "on",
     "MAIL_FROM": "",
