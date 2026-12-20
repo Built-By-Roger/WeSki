@@ -41,6 +41,13 @@
   // APPLE_PROVIDER_TOKEN: the "pt" number of Apple's campaign links for /get/<source> (not a secret: it is in every
   // campaign link). Empty until the owner reads it in App Store Connect (docs/MARKETING_LINKS.md).
   "vars": {
+    // Sign in with Apple and Google (#625; owner's steps in docs/SIGN_IN_SETUP.md). Ids, not secrets: empty hides the
+    // button. The private Sign in with Apple key is the secret APPLE_SIGNIN_KEY; the backup email key is BREVO_API_KEY.
+    "APPLE_SERVICES_ID": "",
+    "APPLE_TEAM_ID": "",
+    "APPLE_KEY_ID": "",
+    "GOOGLE_WEB_CLIENT_ID": "",
+    "GOOGLE_IOS_CLIENT_ID": "",
     "APPLE_PROVIDER_TOKEN": "",
     "APPLE_ALLOW_SANDBOX": "off",
     "PAYWALL": "on",
