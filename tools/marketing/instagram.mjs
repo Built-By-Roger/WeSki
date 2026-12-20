@@ -17,14 +17,14 @@ const API = `https://${HOST}/${VERSION}`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** A Graph API call; throws with Meta's own message (which never contains the token). */
-async function graph(token, method, path, form) {
+async function graph(token, method, path, form, what) {
   const res = await fetch(`${API}/${path}`, {
     method, headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'weski-build' },
     body: form ? new URLSearchParams(form) : undefined,
   });
   const body = await res.json().catch(() => ({}));
-  // the account id (the start of the path) stays out of the message: run logs of a public repository are public
-  if (!res.ok || body.error) throw new Error(`Instagram ${method} ${path.split('?')[0].replace(/^\d+/, '<account>')}: ${res.status} ${body.error?.message || ''}`.trim());
+  // a fixed label, not the path: it starts with the account id, and run logs of a public repository are public
+  if (!res.ok || body.error) throw new Error(`Instagram (${what}): ${res.status} ${body.error?.message || ''}`.trim());
   return body;
 }
 
@@ -36,16 +36,16 @@ export function instagram({ userId, token, log = console.log }) {
     /** Posts already published, so a post never goes out twice: the last reels' captions, and today's stories. */
     async already(post, since) {
       if (post.story) {
-        const s = await graph(token, 'GET', `${userId}/stories?fields=timestamp`);
+        const s = await graph(token, 'GET', `${userId}/stories?fields=timestamp`, null, 'stories');
         return (s.data || []).some((x) => Date.parse(x.timestamp) >= since);
       }
-      const m = await graph(token, 'GET', `${userId}/media?fields=caption,timestamp&limit=25`);
+      const m = await graph(token, 'GET', `${userId}/media?fields=caption,timestamp&limit=25`, null, 'last reels');
       return (m.data || []).some((x) => (x.caption || '').trim() === post.caption.trim());
     },
 
     /** How many more posts Instagram allows in the next 24 hours. */
     async room() {
-      const q = await graph(token, 'GET', `${userId}/content_publishing_limit?fields=quota_usage,config`);
+      const q = await graph(token, 'GET', `${userId}/content_publishing_limit?fields=quota_usage,config`, null, 'publishing limit');
       const d = q.data?.[0] || {};
       return (d.config?.quota_total ?? 50) - (d.quota_usage ?? 0);
     },
@@ -55,7 +55,7 @@ export function instagram({ userId, token, log = console.log }) {
       const form = post.story
         ? { media_type: 'STORIES', upload_type: 'resumable' }
         : { media_type: 'REELS', upload_type: 'resumable', caption: post.caption, share_to_feed: 'true' };
-      const c = await graph(token, 'POST', `${userId}/media`, form);
+      const c = await graph(token, 'POST', `${userId}/media`, form, 'new post');
       if (!c.uri) throw new Error('Instagram gave no upload address: resumable upload may not be open to this app (see docs/MARKETING_VIDEOS.md)');
       const size = statSync(post.file).size;
       const up = await fetch(c.uri, {
@@ -66,15 +66,15 @@ export function instagram({ userId, token, log = console.log }) {
       if (!up.ok || ub.success === false) throw new Error(`upload refused: ${up.status} ${ub.message || ub.error?.message || ''}`);
       log(`  uploaded ${(size / 1e6).toFixed(1)} MB, container ${c.id}`);
       for (let i = 0; ; i++) {                                   // Meta: check about once a minute; videos take a few
-        const st = await graph(token, 'GET', `${c.id}?fields=status_code,status`);
+        const st = await graph(token, 'GET', `${c.id}?fields=status_code,status`, null, 'processing');
         if (st.status_code === 'FINISHED') break;
         if (st.status_code === 'ERROR' || st.status_code === 'EXPIRED') throw new Error(`Instagram could not process the video: ${st.status || st.status_code}`);
         if (i >= 20) throw new Error('Instagram still processing after 10 minutes');
         await sleep(30000);
       }
       if (dryRun) return { id: null, container: c.id };
-      const p = await graph(token, 'POST', `${userId}/media_publish`, { creation_id: c.id });
-      const info = await graph(token, 'GET', `${p.id}?fields=permalink`).catch(() => ({}));
+      const p = await graph(token, 'POST', `${userId}/media_publish`, { creation_id: c.id }, 'publish');
+      const info = await graph(token, 'GET', `${p.id}?fields=permalink`, null, 'link').catch(() => ({}));
       return { id: p.id, url: info.permalink || null };
     },
   };
