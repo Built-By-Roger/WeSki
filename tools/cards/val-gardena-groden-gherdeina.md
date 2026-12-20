@@ -1,20 +1,26 @@
 # Val Gardena (val-gardena-groden-gherdeina)
 
-Built 2026-11-24 by tools/pipeline.py. Terrain: not rebuilt (--checks-only).
+Built 2026-12-20 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
 
-**273 runs (169 named, 165.5 km), 84 lifts. 2 things to look at.**
+**270 runs (169 named, 165.2 km), 84 lifts. 3 things to look at.**
 
 - **LOOK**: 18 runs on the resort's list are not on the map  
   Bamby - Laurin, Ciampinoi 5 - variant, Connection Freina - Costabella, Connection Gran Paradiso - Città dei Sassi, Connection Ortisei, Connection Saslong - Sochers, Connection Slope Costabella, Dantercepies-connection, Panorama - Eurotel, Passo Sella, Piz Seteur-Plan de Gralba, Sasso Levante, Speedtrap Goldknopf, Val, Verbindung Florian - Floralpina, Verbindung Seiser Alm - Panorama, Village lift Kastelruth, connection slope - risaccia dantercepies (draw them, or explain them in the official json: same_as / not_runs / elsewhere)
+- **LOOK**: 4 runs have a moved line against the live map; 4 must go back  
+  #1258013399: no photo-cut score (no photo, or --cut missing): the move has no visible-cut evidence; joins changed: lift:Eurotel, run:Euro 70; #150856560: no photo-cut score (no photo, or --cut missing): the move has no visible-cut evidence; joins changed: lift:Puflatsch - Bullaccia, run:Puflatsch Race; #1038197323: no photo-cut score (no photo, or --cut missing): the move has no visible-cut evidence; joins changed: lift:Furnes - Seceda, lift:Ortisei - Furnes, run:Resciesa - Furnes; #1417551117: no photo-cut score (no photo, or --cut missing): the move has no visible-cut evidence; joins changed: lift:Plan da Tieja (no photo-cut scores: run align_trails.py <id> <src> --review)
 - **LOOK**: 1 shown runs rated by guess  
   (no name)
+- info: 13 joins made automatically (look at the longest ones on the map)  
+  Scuola Sci - Eurotel 1 - Panorama top ski 137 m; None bottom ski 47 m; None bottom ski 122 m; Martinelli top walk 107 m; None bottom ski 204 m; Skiweg Skilift Nives - La Poza bottom ski 112 m; None bottom ski 191 m; None bottom ski 95 m; None top ski 201 m; None bottom ski 181 m; Val Setus top ski 63 m; Martinelli ski 263 m; Skiweg Skilift Nives - La Poza ski 187 m
 - info: 12 run pieces hidden (not on the resort's list and not a link)  
   (no name) (1430453308, 1724 m): OpenStreetMap: backcountry, no name (not a resort run); (no name) (1229470253, 555 m): OpenStreetMap: backcountry, no name (not a resort run); (no name) (1479527778, 507 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (444734366, 390 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (1361973851, 348 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (1417550131, 288 m): OpenStreetMap: b
 - info: 6 lifts flagged for review were already on the previous build (checked then)
 - info: audit: lift missing: 3, no rating: 1, run climbs: 1, run missing: 2
-- info: same counts as the previous build
+- info: change from the previous build: runs 273 -> 270, km 165.5 -> 165.2
 - pass: ratings checked against the resort's own list  
   205 on the list, 269 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 47 of 47 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
+- pass: reachable from the base: 282 of 282 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
 - pass: 0 runs climb more than 12 m
