@@ -17,6 +17,42 @@ Addresses used below:
 
 Best order: try everything on the test site first, then the live site.
 
+## Every setting, per site
+
+One Apple setup and one Google project serve both sites: each console lists both addresses. The ids are the same on
+both Workers; the two secrets are added to each Worker separately.
+
+**Settings on the Workers**
+
+| Setting | What it is | Test site: Worker `skiwithme-preview` | Live site: Worker `skiwithme` |
+| --- | --- | --- | --- |
+| `APPLE_SERVICES_ID` | id (step 1.3) | in `tools/preview/wrangler.jsonc` | in `wrangler.assets.jsonc` |
+| `APPLE_TEAM_ID` | id (step 1.6) | in `tools/preview/wrangler.jsonc` | in `wrangler.assets.jsonc` |
+| `APPLE_KEY_ID` | id (step 1.6) | in `tools/preview/wrangler.jsonc` | in `wrangler.assets.jsonc` |
+| `GOOGLE_WEB_CLIENT_ID` | id (step 2.2) | in `tools/preview/wrangler.jsonc` | in `wrangler.assets.jsonc` |
+| `GOOGLE_IOS_CLIENT_ID` | id (step 2.3) | in `tools/preview/wrangler.jsonc` | in `wrangler.assets.jsonc` (also built into the iPhone app) |
+| `APPLE_SIGNIN_KEY` | **secret**, the `.p8` file (step 1.4) | Cloudflare dashboard, Worker `skiwithme-preview` | Cloudflare dashboard, Worker `skiwithme` |
+| `BREVO_API_KEY` | **secret** (step 3.5) | Cloudflare dashboard, Worker `skiwithme-preview` (optional) | Cloudflare dashboard, Worker `skiwithme` |
+
+The ids go in the files, not the dashboard: each deploy sets a Worker's plain variables from its file, so an id typed
+into the dashboard would be wiped by the next deploy. Secrets are kept across deploys. Adding the ids is a small pull
+request (Claude or anyone); the live site gets them only with the next release.
+
+**Addresses in Apple's and Google's consoles**
+
+| Console, field | Test site | Live site | Apps |
+| --- | --- | --- | --- |
+| Apple Services ID → Domains | `skiwithme-preview.cjmcg10.workers.dev` | `skiwithme.builtbyroger.app` | — |
+| Apple Services ID → Return URLs | `https://skiwithme-preview.cjmcg10.workers.dev/api/auth/apple/return` | `https://skiwithme.builtbyroger.app/api/auth/apple/return` | — |
+| Apple App ID with Sign in with Apple | — | — | `app.builtbyroger.skiwithme` (iPhone; Android uses the Services ID) |
+| Apple Email Communication → sender | `signin@builtbyroger.app` (both sites send from it) | same | — |
+| Google web client → Authorised redirect URIs | `https://skiwithme-preview.cjmcg10.workers.dev/api/auth/google/return` | `https://skiwithme.builtbyroger.app/api/auth/google/return` | — |
+| Google iOS client → Bundle ID | — | — | `app.builtbyroger.skiwithme` |
+| Google Android client → Package name + SHA-1 | — | — | `app.builtbyroger.skiwithme`, one client per signing certificate |
+| Google consent screen → Authorised domains | `cjmcg10.workers.dev` if Google asks for it when you save the test redirect (not checked: `workers.dev` addresses are shared, and Google may refuse them) | `builtbyroger.app` | — |
+
+The Android app also opens `skiwithme://signin` when Apple's sign-in finishes; nothing to register for that.
+
 ## 1. Apple (about 20 minutes)
 
 Everything is in the Apple Developer account, Certificates, Identifiers & Profiles:
