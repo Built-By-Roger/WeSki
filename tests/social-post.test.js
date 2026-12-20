@@ -1,6 +1,6 @@
 // The social posting job (tools/marketing/post.mjs, tools/marketing/instagram.mjs, issue #616): no network.
 import { describe, it, expect } from 'vitest';
-import { planOf, captionOf, timing, LATE_MINUTES } from '../tools/marketing/post.mjs';
+import { planOf, captionOf, timing, LATE_MINUTES, held, issueBody, marker } from '../tools/marketing/post.mjs';
 import { seal, open, pickToken, seedOf, refresh } from '../tools/marketing/instagram.mjs';
 import { load, loadIndex } from '../tools/marketing/schedule.mjs';
 
@@ -32,6 +32,12 @@ describe('captions', () => {
   it('an own caption keeps the credits line', () => {
     const c = captionOf({ id: 'x', caption: 'Powder day!  ' }, made);
     expect(c).toBe(`Powder day!\n\n${made.caption.split('\n\n').at(-1)}`);
+  });
+  it('never gives away the answer of a guess', () => {
+    const g = { caption: 'Guess the mountain: is it Stowe or Okemo?\n#skiing\n\nANSWER (for the story): Stowe\n\nMap © OpenStreetMap contributors' };
+    const c = captionOf({ id: 'x', type: 'guess' }, g);
+    expect(c).not.toMatch(/ANSWER/);
+    expect(c).toBe('Guess the mountain: is it Stowe or Okemo?\n#skiing\n\nMap © OpenStreetMap contributors');
   });
   it('refuses a caption without the credits, or too long', () => {
     expect(() => captionOf({ id: 'x' }, { caption: 'no credits' })).toThrow(/credits/);
@@ -66,5 +72,24 @@ describe('the stored token', () => {
   it('is not refreshed again within a week', async () => {
     const now = Date.parse('2027-01-03T00:00:00Z');
     expect(await refresh('old', 'new', { refreshedAt: '2027-01-01T00:00:00Z' }, now)).toBe(null);
+  });
+});
+
+describe('the post\'s issue: posts go out unless held', () => {
+  it('goes out only while the issue is open and has no hold label', () => {
+    expect(held({ state: 'open', labels: [{ name: 'social-post' }] })).toBe(false);
+    expect(held({ state: 'open', labels: [{ name: 'social-post' }, { name: 'hold' }] })).toBe(true);
+    expect(held({ state: 'closed', labels: [] })).toBe(true);
+    expect(held(null)).toBe(true);                   // no issue: Connor was never told, so it does not go out
+  });
+  it('tells Connor when, how to stop it, the caption and the TikTok steps; no place on a guess', () => {
+    const p = { id: '2026-12-21-1230-guess-stowe', type: 'guess', mountains: ['stowe', 'okemo'], story: false, caption: made.caption, location: null, at: '2026-12-21T17:30:00.000Z' };
+    const b = issueBody(p, { ...s, index: { stowe: 'Stowe' } }, { video: 'https://v', cover: 'https://c' });
+    expect(b.startsWith(marker(p.id))).toBe(true);
+    expect(b).toMatch(/Mon, Dec 21, 12:30 PM ET/);
+    expect(b).toMatch(/label `hold`, or close this issue/);
+    expect(b).toContain(made.caption);
+    expect(b).toMatch(/Location: none/);
+    expect(b).toMatch(/\[2026-12-21-1230-guess-stowe.mp4\]\(https:\/\/v\)/);
   });
 });

@@ -1,10 +1,12 @@
 // The social posting job (docs/MARKETING_VIDEOS.md, "Posting automation", issue #616), run by
-// .github/workflows/social-posts.yml in three steps:
+// .github/workflows/social-posts.yml in four steps:
 //
 //   plan     which posts this run is for (from tools/marketing/schedule.json), as step outputs and posts/plan.json
-//   render   makes the videos still missing (tools/marketing/social.mjs), then posts/: each video, its caption, a poster
-//            frame of the day and manifest.json, also the TikTok kit (TikTok stays manual for now)
-//   publish  after Connor's approval: waits until post time, skips if approved too late, posts each one once
+//   render   makes the videos still missing (tools/marketing/social.mjs), then posts/: each video, its cover, its caption
+//            and manifest.json
+//   issue    opens one GitHub issue per post (assigned to Connor): video, cover, caption, time, location. Posts go out by
+//            themselves; the label "hold" or closing the issue stops one. TikTok is posted by hand from the issue.
+//   publish  at post time: skips a held post, posts each one once, comments the media id and closes the issue
 //
 //   node tools/marketing/post.mjs plan --task midday --date 2026-12-21
 //   node tools/marketing/post.mjs render                       (needs the maps and the app on :5311, as social.mjs)
@@ -17,7 +19,7 @@ import process from 'node:process';
 import { addDays, isStory, load, loadIndex, postId, postsOn, check, taskOfCron, toUtc, zoned } from './schedule.mjs';
 import { instagram, open, pickToken, refresh, seal } from './instagram.mjs';
 
-export const LATE_MINUTES = 10;         // approved more than this after post time: not posted
+export const LATE_MINUTES = 10;         // a run that gets to a post later than this after its time does not post it
 const MAP_LINE = /OpenStreetMap/;
 const say = (md) => { if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n'); console.log(md); };
 const output = (k, v) => { if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`); console.log(`${k}=${v}`); };
@@ -77,7 +79,9 @@ function videoOf(p, made) {
 /** The caption: the schedule's own text if it has one, always ending with the credits of the made video's caption. */
 export function captionOf(p, made) {
   const credits = made.caption.split('\n\n').at(-1);
-  const text = p.caption ? `${p.caption.trim()}\n\n${credits}` : made.caption;
+  // social.mjs notes a guess's answer for the person posting by hand ("ANSWER (for the story): …"): never posted
+  const own = made.caption.split('\n\n').filter((x) => !/^ANSWER\b/.test(x)).join('\n\n');
+  const text = p.caption ? `${p.caption.trim()}\n\n${credits}` : own;
   if (!MAP_LINE.test(text.split('\n\n').at(-1))) throw new Error(`${p.id}: the caption must end with the credits line`);
   if (text.length > 2200) throw new Error(`${p.id}: the caption is over Instagram's 2,200 characters`);
   if ((text.match(/#\w/g) || []).length > 30) throw new Error(`${p.id}: over Instagram's 30 hashtags`);
@@ -103,48 +107,98 @@ function render(a) {
     const r = spawnSync('node', args, { stdio: 'inherit' });
     if (r.status !== 0) throw new Error('social.mjs failed');
   }
-  const made = read(), manifest = [], frames = [];
-  mkdirSync('posts/kit', { recursive: true });
+  const made = read(), manifest = [], tz = load().timezone, locations = load().locations || {};
+  mkdirSync('posts', { recursive: true });
   for (const p of plan.posts) {
     const v = videoOf(p, made);
     if (!v) throw new Error(`${p.id}: no video was made`);
-    const file = `posts/${p.id}.mp4`, caption = captionOf(p, v);
+    const file = `posts/${p.id}.mp4`, cover = `posts/${p.id}.jpg`, caption = captionOf(p, v);
     copyFileSync(path.join(videos, v.file), file);
-    copyFileSync(file, `posts/kit/${p.id}.mp4`);
-    writeFileSync(`posts/kit/${p.id}.txt`, isStory(p.type) ? `(Instagram story: no caption)\n\n${caption}\n` : `${caption}\n`);
-    const frame = `posts/.frame-${p.id}.jpg`;
-    spawnSync('ffmpeg', ['-v', 'error', '-y', '-ss', '3.5', '-i', file, '-frames:v', '1', '-vf', 'scale=360:-2', frame]);
-    if (existsSync(frame)) frames.push(frame);
-    manifest.push({ ...p, file, story: isStory(p.type), caption, at: plan.at || toUtc(p.date, p.time, load().timezone).toISOString() });
+    // the cover: the video tool's own cover image if it made one, else a frame 3.5 s in (no name on a guess)
+    const own = path.join(videos, v.file.replace(/\.mp4$/, '-cover.jpg'));
+    if (existsSync(own)) copyFileSync(own, cover);
+    else spawnSync('ffmpeg', ['-v', 'error', '-y', '-ss', '3.5', '-i', file, '-frames:v', '1', '-q:v', '3', cover]);
+    // no place on a guess or its answer (it would give the guess away); stories cannot have one
+    const location = ['guess', 'guess-reveal'].includes(p.type) ? null : locations[p.mountains[0]] || null;
+    manifest.push({ ...p, file, cover: existsSync(cover) ? cover : null, story: isStory(p.type), caption, location, at: plan.at || toUtc(p.date, p.time, tz).toISOString() });
   }
   writeFileSync('posts/manifest.json', JSON.stringify(manifest, null, 1));
-  // one poster of the run's videos side by side, to look at before approving
-  if (frames.length) spawnSync('ffmpeg', ['-v', 'error', '-y', ...frames.flatMap((f) => ['-i', f]), '-filter_complex', frames.length > 1 ? `hstack=inputs=${frames.length}` : 'null', `posts/poster-${plan.date}-${plan.task}.jpg`]);
-  output('poster', existsSync(`posts/poster-${plan.date}-${plan.task}.jpg`) ? `posts/poster-${plan.date}-${plan.task}.jpg` : '');
-  manifest.forEach((p, i) => output(`video${i + 1}`, p.file));
+  output('posts', JSON.stringify(manifest.map((p) => p.id)));
   say('\n| When (ET) | Post | Mountain | Video |\n| --- | --- | --- | --- |');
   for (const p of manifest) say(`| ${p.date} ${p.time} | ${p.story ? 'Story' : 'Reel'}: ${p.type} | ${p.mountains.join(' / ')} | \`${path.basename(p.file)}\` |`);
-  for (const p of manifest) say(`\n<details><summary>Caption of ${p.id}</summary>\n\n\`\`\`\n${p.caption}\n\`\`\`\n</details>`);
+}
+
+// ---------- one GitHub issue per post: Connor's notice, and his way to stop it (label "hold", or close it)
+
+export const HOLD = 'hold', LABEL = 'social-post';
+export const marker = (id) => `<!-- social-post:${id} -->`;
+/** A post goes out only while its issue is open and has no "hold" label. */
+export const held = (issue) => !issue || issue.state !== 'open' || (issue.labels || []).some((l) => (l.name || l) === HOLD);
+
+async function github(method, url, body) {
+  const r = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/${url}`, {
+    method, body: body && JSON.stringify(body),
+    headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'weski-build' },
+  });
+  if (!r.ok && !(method === 'POST' && url === 'labels' && r.status === 422)) throw new Error(`GitHub ${method} ${url.split('?')[0]}: ${r.status}`);
+  return r.status === 204 ? null : r.json();
+}
+
+/** The post's issue, found by the marker in its body (open or closed). */
+export async function issueOf(id) {
+  for (let page = 1; page <= 3; page++) {
+    const list = await github('GET', `issues?labels=${LABEL}&state=all&per_page=100&page=${page}`);
+    const hit = list.find((i) => (i.body || '').includes(marker(id)));
+    if (hit || list.length < 100) return hit || null;
+  }
+  return null;
+}
+
+const when = (p, s) => new Date(p.at).toLocaleString('en-US', { timeZone: s.timezone, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+export function issueBody(p, s, { video, cover }) {
+  const place = p.location ? (s.index?.[p.mountains[0]] || p.mountains[0]) : 'none';
+  return `${marker(p.id)}
+**Goes out by itself on Instagram ${when(p, s)} ET** as ${p.story ? 'a story' : 'a reel (also on the feed)'}.
+
+**To stop it:** add the label \`${HOLD}\`, or close this issue. Take the label off to let it go again. Checked right before it posts.
+
+- Video: ${video ? `[${p.id}.mp4](${video})` : 'see the run'}
+- Cover: ${cover ? `[${p.id}.jpg](${cover})` : 'a frame from the video'}
+- Location: ${place}
+
+### Caption
+\`\`\`
+${p.caption}
+\`\`\`
+
+### TikTok (by hand for now)
+Download the video and the cover, then post or schedule it in TikTok for ${when(p, s)} ET with the caption above${p.location ? ` and the location ${place}` : ', no location'}.
+`;
+}
+
+async function issue(a) {
+  const s = load(), id = opt(a, '--id'), p = JSON.parse(readFileSync('posts/manifest.json', 'utf8')).find((x) => x.id === id);
+  if (!p) throw new Error(`no post ${id} in posts/manifest.json`);
+  const names = Object.fromEntries(loadIndex().map((r) => [r.id, r.name]));
+  const body = issueBody(p, { ...s, index: names }, { video: opt(a, '--video-url', ''), cover: opt(a, '--cover-url', '') });
+  const title = `Post ${p.date} ${p.time} ET: ${p.type} ${p.mountains.map((m) => names[m] || m).join(' / ')}`;
+  await github('POST', 'labels', { name: LABEL, color: '1d76db', description: 'A social post that goes out by itself (docs/MARKETING_VIDEOS.md)' });
+  await github('POST', 'labels', { name: HOLD, color: 'b60205', description: 'Stops this social post' });
+  const old = await issueOf(id);
+  if (old) { await github('PATCH', `issues/${old.number}`, { body }); say(`Issue #${old.number} updated: ${old.html_url}`); return; }
+  const made = await github('POST', 'issues', { title, body, labels: [LABEL], assignees: s.assignee ? [s.assignee] : [] });
+  say(`Issue #${made.number} opened: ${made.html_url}`);
 }
 
 // ---------- publish
 
-/** What a run does with a post at `now`: wait for post time, post now, or skip as approved too late. */
+/** What a run does with a post at `now`: wait for post time, post now, or skip it as too late (no late posts). */
 export function timing(at, now) {
   const t = Date.parse(at) - now;
   if (t > 0) return { act: 'wait', ms: t };
   if (-t <= LATE_MINUTES * 60000) return { act: 'post' };
   return { act: 'late' };
-}
-
-/** The environment `social` must ask a person to approve before anything is posted. */
-async function approvalIsOn() {
-  const r = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/environments/social`, {
-    headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'weski-build' },
-  });
-  if (!r.ok) return false;
-  const e = await r.json();
-  return (e.protection_rules || []).some((x) => x.type === 'required_reviewers' && x.reviewers?.length);
 }
 
 async function publish(a) {
@@ -156,10 +210,9 @@ async function publish(a) {
 
   if (!dryRun) {
     if (!secret || !userId) throw new Error('IG_USER_ID and IG_ACCESS_TOKEN are not set in the environment "social": nothing posted');
-    if (!(await approvalIsOn())) throw new Error('the environment "social" has no required reviewer, so posts would go out unapproved: nothing posted');
     const t = timing(posts[0].at, Date.now());
-    if (t.act === 'late') { say(`**Not posted:** approved after ${et(new Date(posts[0].at), s)} plus ${LATE_MINUTES} minutes.`); return; }
-    if (t.act === 'wait') { console.log(`approved; waiting ${Math.round(t.ms / 60000)} min until post time`); await new Promise((r) => setTimeout(r, t.ms)); }
+    if (t.act === 'late') { say(`**Not posted:** this run got to it after ${et(new Date(posts[0].at), s)} plus ${LATE_MINUTES} minutes (there are no late posts).`); return; }
+    if (t.act === 'wait') { console.log(`waiting ${Math.round(t.ms / 60000)} min until post time`); await new Promise((r) => setTimeout(r, t.ms)); }
   }
 
   // the token: the refreshed copy from the last run while it still belongs to the secret, else the secret
@@ -180,12 +233,19 @@ async function publish(a) {
   let failed = 0;
   for (const p of posts) {
     try {
+      // the hold check, right before posting; no issue means Connor was never told, so it does not go out
+      const iss = dryRun ? null : await issueOf(p.id);
+      if (!dryRun && held(iss)) { say(`- ${p.id}: **held** (${iss ? 'label or closed' : 'no issue'}), not posted`); continue; }
       let done;
       try { done = await ig.already(p, Date.parse(p.at) - 5 * 60000); }
       catch (e) { if (retry) throw new Error(`cannot check whether it is already posted (${e.message}), and this run was retried`, { cause: e }); done = false; console.log(`check skipped: ${e.message}`); }
       if (done) { say(`- ${p.id}: **already on Instagram**, not posted again`); continue; }
       const r = await ig.publish(p, { dryRun });
       say(dryRun ? `- ${p.id}: uploaded and processed (container ${r.container}), **not published** (dry run)` : `- ${p.id}: **posted**, media id \`${r.id}\`${r.url ? ` ${r.url}` : ''}`);
+      if (!dryRun) {
+        await github('POST', `issues/${iss.number}/comments`, { body: `Posted on Instagram: media id \`${r.id}\`${r.url ? `, ${r.url}` : ''}` });
+        await github('PATCH', `issues/${iss.number}`, { state: 'closed', state_reason: 'completed' });
+      }
     } catch (e) { failed++; say(`- ${p.id}: **failed**: ${e.message}`); }
   }
 
@@ -205,8 +265,8 @@ async function publish(a) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const [cmd, ...a] = process.argv.slice(2);
-  const run = { plan, render, publish }[cmd];
-  if (!run) { console.log('usage: node tools/marketing/post.mjs plan|render|publish [options]'); process.exit(1); }
+  const run = { plan, render, issue, publish }[cmd];
+  if (!run) { console.log('usage: node tools/marketing/post.mjs plan|render|issue|publish [options]'); process.exit(1); }
   try { await run(a); } catch (e) { say(`**Stopped:** ${e.message}`); process.exit(1); }
 }
 

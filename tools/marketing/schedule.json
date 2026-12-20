@@ -1,5 +1,5 @@
 {
- "about": "Social posts (docs/MARKETING_VIDEOS.md, Posting automation). Times are US Eastern. Edit a post, add \"skip\": true to drop one, or \"caption\" to write your own (the credits are added). Days after the last post are filled in from the rotation; node tools/marketing/schedule.mjs --weeks 3 writes them here so they can be seen and changed.",
+ "about": "Social posts (docs/MARKETING_VIDEOS.md, Posting automation). Times are US Eastern. Edit a post, add \"skip\": true to drop one, or \"caption\" to write your own (the credits are added). Days after the last post are filled in from the rotation; node tools/marketing/schedule.mjs --weeks 3 writes them here so they can be seen and changed. \"assignee\" gets each post's issue (the notice, and the way to stop it). \"locations\": the Facebook Page location id of each mountain, for reels (never on a guess or its answer).",
  "timezone": "America/New_York",
  "times": {
   "midday": "12:30",
@@ -33,6 +33,8 @@
   "okemo"
  ],
  "start": "2026-12-21",
+ "assignee": "cjmcg10-lab",
+ "locations": {},
  "posts": [
   { "date": "2026-12-21", "time": "12:30", "type": "guess", "mountains": [ "stowe", "sugarbush" ] },
   { "date": "2026-12-21", "time": "19:30", "type": "weather", "mountains": [ "killington" ] },

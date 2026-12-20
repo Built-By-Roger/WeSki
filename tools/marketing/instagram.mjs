@@ -52,10 +52,18 @@ export function instagram({ userId, token, log = console.log }) {
 
     /** Upload, wait until Instagram has processed it, and publish (not in a dry run). */
     async publish(post, { dryRun = false } = {}) {
+      // a reel's cover: a frame 3.5 s in (cover_url needs the cover at a public address: not yet); its place if it has one
       const form = post.story
         ? { media_type: 'STORIES', upload_type: 'resumable' }
-        : { media_type: 'REELS', upload_type: 'resumable', caption: post.caption, share_to_feed: 'true' };
-      const c = await graph(token, 'POST', `${userId}/media`, form, 'new post');
+        : { media_type: 'REELS', upload_type: 'resumable', caption: post.caption, share_to_feed: 'true', thumb_offset: '3500', ...(post.location ? { location_id: post.location } : {}) };
+      let c;
+      try { c = await graph(token, 'POST', `${userId}/media`, form, 'new post'); }
+      catch (e) {
+        if (!form.location_id) throw e;
+        log(`  refused with its location (${e.message}): posting without one`);
+        delete form.location_id;
+        c = await graph(token, 'POST', `${userId}/media`, form, 'new post');
+      }
       if (!c.uri) throw new Error('Instagram gave no upload address: resumable upload may not be open to this app (see docs/MARKETING_VIDEOS.md)');
       const size = statSync(post.file).size;
       const up = await fetch(c.uri, {
